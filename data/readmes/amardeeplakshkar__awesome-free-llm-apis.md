@@ -1,12 +1,12 @@
 # Best Free LLM APIs - awesome-free-llm-apis 🧠
 
-> A curated list of 42 permanently free LLM APIs - with rate limits, OpenAI SDK compatibility, available SDKs, speed tiers, and free model lists. No trial credits. No time-limited promos. No credit card required. Built for developers building AI apps on a free tier, with entries verified against official provider documentation.
+> A curated list of 47 permanently free LLM APIs - with rate limits, OpenAI SDK compatibility, available SDKs, speed tiers, and free model lists. No trial credits. No time-limited promos. No credit card required. Built for developers building AI apps on a free tier, with entries verified against official provider documentation.
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 ![Updated](https://img.shields.io/badge/updated-December%202026-brightgreen)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue)
 ![License: CC0](https://img.shields.io/badge/license-CC0-lightgrey)
-![Providers](https://img.shields.io/badge/providers-42-orange)
+![Providers](https://img.shields.io/badge/providers-47-orange)
 
 **Keywords:** `free LLM API` · `free AI API` · `OpenAI compatible API` · `free GPT API` · `free Llama API` · `free inference API` · `LLM API key` · `no credit card AI API` · `free tier AI` · `open source LLM hosting`
 
@@ -31,7 +31,7 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 - [Provider APIs](#provider-apis) — companies that train or fine-tune their own models
   - includes Google Gemini, Mistral AI, Cohere, Zhipu AI, Merkium, Inola, OpenTyphoon
 - [Inference Providers](#inference-providers) — third-party platforms hosting open-weight models
-  - includes Groq, AnyAPI, Cerebras, OpenRouter, GitHub Models, NVIDIA NIM, Hugging Face, Cloudflare, Kluster AI, LLM7.io, OpenClaw AI, Pollinations AI, CrowLLM, UnoRouter, Api.Airforce, Requesty, Runcrate, NovAI, cheapllm.shop, Synap, Munito AI, Kado, Kilo AI Gateway, Plugsky, BlockRun, OVHcloud AI Endpoints, AI Horde, aichat.fyi, FreeInference, Mixlayer, Token Harbor, Vaaya, GrexLabs, Malibu, LLMTR
+  - includes Groq, AnyAPI, Cerebras, OpenRouter, GitHub Models, NVIDIA NIM, Hugging Face, Cloudflare, Kluster AI, LLM7.io, OpenClaw AI, Pollinations AI, CrowLLM, UnoRouter, Api.Airforce, Requesty, Runcrate, NovAI, cheapllm.shop, Synap, Munito AI, Kado, Kilo AI Gateway, Plugsky, BlockRun, OVHcloud AI Endpoints, AI Horde, aichat.fyi, FreeInference, Mixlayer, Token Harbor, Vaaya, GrexLabs, Malibu, LLMTR, OriginCoder, SambaNova Cloud, Kitani, BazaarLink, OrcaRouter
   - [Speed Tier Legend](#speed-tier-legend)
   - [Quick Comparison Table](#quick-comparison-table)
   - [Code Snippets](#code-snippets)
@@ -649,6 +649,84 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 | **SDKs** | Python (via `openai`), JS/TS (via `openai`), REST |
 | **Speed Tier** | 🟡 Medium (default, not measured) |
 > Dated free previews (for example LFM3 free until 30 December 2026) are separate from the standing free models above and are not listed. Free-route prompts may be retained by the serving provider and used to improve the model, so avoid sending personal or confidential prompts.
+
+---
+
+### [OriginCoder](https://origincoder.com/guides/deepseek-api-gateway) 🌐
+
+> OpenAI-compatible API gateway with a permanent $0/$0 free route for `deepseek-v4.1-flash` under its Developer & Startup Free Plan — no credit card and no prepayment required. Verified 18 December 2026.
+
+| Detail | Info |
+|---|---|
+| **Free Models** | DeepSeek V4.1 Flash (`deepseek-v4.1-flash`) — $0/$0 input and output on the free channel |
+| **Rate Limits** | Undocumented (shared capacity; concurrent request limits apply to enterprise traffic — [guide](https://origincoder.com/guides/deepseek-api-gateway), [announcement](https://github.com/origincoder-org/.github/issues/1)) |
+| **OpenAI Compat** | ✅ Yes — `https://origincoder.com/v1` |
+| **SDKs** | Python (via `openai`), JS/TS (via `openai`), REST |
+| **Speed Tier** | 🟡 Medium (default, not measured) |
+
+> Only the `deepseek-v4.1-flash` free channel is free; other models in the catalog are pay-as-you-go. Capacity is shared, so avoid high-frequency automated traffic.
+
+---
+
+### [Kitani](https://www.kitani.ai/) 🇺🇸
+
+> Free uncensored Qwen inference on Bittensor Subnet 132, with an official free tier of 200 requests a day and no credit card. Verified 18 December 2026.
+
+| Detail | Info |
+| --- | --- |
+| **Free Models** | `qwen/qwen4-35b-a3b`, `qwen/qwen4-35b-a3b-uncensored`, `qwen/qwen4-35b-a3b-abliterated`, `qwen/qwen3.8-27b-uncensored` |
+| **Rate Limits** | 200 requests/day per account, 20 RPM, 32,768 input tokens and up to 4,096 output tokens per request ([free tier docs](https://www.kitani.ai/docs/free-tier)) |
+| **OpenAI Compat** | ✅ Yes - `https://api.kitani.ai/v1` |
+| **SDKs** | Python (via openai), JS/TS (via openai), REST |
+| **Speed Tier** | 🟡 Medium (default, not measured) |
+
+> Free traffic uses available capacity after paid traffic, and a live shared daily cap applies on top of the per-account limits. The vendor does not use the word permanent, but no expiry is published for the free tier.
+
+---
+
+### [BazaarLink](https://bazaarlink.ai/free) 🇹🇼
+
+> Taiwan gateway with 6 enabled free models on a daily-resetting shared allowance, no credit card. Verified 18 December 2026.
+
+| Detail | Info |
+| --- | --- |
+| **Free Models** | `deepseek/deepseek-flash-free`, `qwen/qwen3.7-flash`, `reflection/beam-contributor`, `stealth/glyph-cluster`, `nvidia/nemotron-3.5-lightning-free`, `deepseek/deepseek-v4-flash-0731free` |
+| **Rate Limits** | 10 RPM and 60 weighted units/day with no credit, shared across free models, resets 00:00 UTC ([free models page](https://bazaarlink.ai/free)) |
+| **OpenAI Compat** | ✅ Yes - `https://api.bazaarlink.ai/v1` |
+| **SDKs** | Python (via openai), JS/TS (via openai), REST |
+| **Speed Tier** | 🟡 Medium (default, not measured) |
+
+> The vendor's own llms.txt mentions trial credits on signup for paid models; the free-model allowance itself is a daily-resetting tier with no expiry published. Free models are open-weight only; the 220+ model catalog's closed models are paid.
+
+---
+
+### [OrcaRouter](https://www.orcarouter.ai/offers) 🌐
+
+> Gateway with free models at $0 per token and no trial clock, for workspaces with a linked established GitHub account. Verified 18 December 2026.
+
+| Detail | Info |
+| --- | --- |
+| **Free Models** | `deepseek/deepseek-v4.1-flash-1214-free`, `z-ai/glm-5.3-flash-free` (live free list from the public endpoint) |
+| **Rate Limits** | 10 RPM and 50 RPD per workspace at $0 lifetime spend ([free-package endpoint](https://api.orcarouter.ai/api/free-package/public)) |
+| **OpenAI Compat** | ✅ Yes - `https://api.orcarouter.ai/v1` |
+| **SDKs** | Python (via openai), JS/TS (via openai), REST |
+| **Speed Tier** | 🟡 Medium (default, not measured) |
+
+> Free models need a workspace whose owner linked an established GitHub account (or $20 lifetime spend). The free lineup rotates. The orcarouter/free router page currently shows no models in its pool, but the public free-package endpoint lists the two -free aliases above as live.
+
+---
+
+### [SambaNova Cloud](https://cloud.sambanova.ai) 🇺🇸
+> Enterprise LPU inference platform whose official rate-limit docs list a standing Free Tier (no payment method linked) on two open-weight models, OpenAI-compatible. Verified 17 December 2026.
+
+| Detail | Info |
+|---|---|
+| **Free Models** | `gpt-oss-120b` (OpenAI), `gemma-4-31B-it` (Google) - the only two models in the official Free Tier table ([source](https://docs.sambanova.ai/docs/en/models/rate-limits)); the public `GET /v1/models` also lists GLM-5.3 and MiniMax-M3.1-Flash with per-token pay-as-you-go pricing (not free-tier) |
+| **Rate Limits** | 20 RPM, 20 RPD, 200,000 tokens/day per free model; Free Tier applies when no payment method is linked ([source](https://docs.sambanova.ai/docs/en/models/rate-limits)) |
+| **OpenAI Compat** | ✅ Yes - `https://api.sambanova.ai/v1` |
+| **SDKs** | Python (via `openai`), JS/TS (via `openai`), REST |
+| **Speed Tier** | 🟡 Medium (default, not measured) |
+> All SambaCloud models are Preview models: intended for evaluation and developer experimentation only, not production, and may be removed at short notice. Note a discrepancy: the account console's plans page shows the Free plan as "Add a payment method and purchase credits to run your first requests", while the public rate-limit docs describe a no-card Free Tier - verify with a fresh account before relying on the no-card route.
 ---
 
 ## Speed Tier Legend
@@ -665,7 +743,7 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 
   ## Quick Comparison — Free LLM APIs at a Glance
 
-  All 42 **free LLM API providers** side by side. Sorted by category (provider-first, then inference). Use this to pick the right free AI API for your use case before diving into the full entry above.
+  All 47 **free LLM API providers** side by side. Sorted by category (provider-first, then inference). Use this to pick the right free AI API for your use case before diving into the full entry above.
 
   | Provider | Best Free Model | RPM | RPD | OpenAI Compat | Speed |
   |---|---|---|---|---|---|
@@ -711,6 +789,11 @@ Most "free LLM API" lists give you a name and a link. This one gives you everyth
 |GrexLabs | DeepSeek V4 (free) | - | Unlimited* | ✅ | 🟡 |
 | Malibu | GLM 5.3 Flash Uncensored | Undocumented | 1,000,000 tokens/day | ✅ | 🟡 |
 | LLMTR | Nemotron 3 Ultra 550B (free) | Undocumented | daily allowance, amount unpublished | ✅ | 🟡 |
+| SambaNova Cloud | gpt-oss-120b / gemma-4-31B-it (free) | 20 | 20 (+200K tokens/day) | ✅ | 🟡 |
+| OriginCoder | deepseek-v4.1-flash | Undocumented | Undocumented | ✅ | 🟡 |
+| Kitani | Qwen4 35B Uncensored | 20 | 200 | Yes | Medium |
+| BazaarLink | DeepSeek V4.1 Flash 0731 (free) | 10 | 60 weighted units/day | Yes | Medium |
+| OrcaRouter | DeepSeek V4.1 Flash 1214 (free) | 10 | 50 | Yes | Medium |
 
   > \* Mistral free tier is token-volume capped (1B tokens/month), not RPD capped.
 > \* GrexLabs free tier is stated as unlimited with platform anti-abuse protections; capacity is shared and requests may be queued or shed.
@@ -775,6 +858,11 @@ PROVIDERS = {
     "grexlabs": ("https://www.grexlabs.in/api/v1", "auto:free"),
     "malibu": ("https://api.malibu.tech/v1", "Solstice-AI/GLM-5.3-Flash-UNCENSORED-mlx-oQ4e-DFlash2"),
 "llmtr": ("https://llmtr.com/v1", "nvidia/nemotron-3-ultra-550b-a55b"),
+    "sambanova":  ("https://api.sambanova.ai/v1", "gpt-oss-120b"),
+    "origincoder": ("https://origincoder.com/v1", "deepseek-v4.1-flash"),
+    "kitani": ("https://api.kitani.ai/v1", "qwen/qwen4-35b-a3b"),
+    "bazaarlink": ("https://api.bazaarlink.ai/v1", "deepseek/deepseek-flash-free"),
+    "orcarouter": ("https://api.orcarouter.ai/v1", "deepseek/deepseek-v4.1-flash-1214-free"),
 }
 ```
 
@@ -841,6 +929,7 @@ More curated awesome lists from the same author:
 - [awesome-free-ai-tools](https://github.com/amardeeplakshkar/awesome-free-ai-tools) - free AI tools
 - [awesome-free-hosting](https://github.com/amardeeplakshkar/awesome-free-hosting) - free hosting services
 - [awesome-free-design-resources](https://github.com/amardeeplakshkar/awesome-free-design-resources) - free design resources
+- [llmfreecredit.com](https://llmfreecredit.com) - Directory of permanently free LLM API tiers: 28 ongoing free tiers with resetting limits (27 with no credit card required), verified daily against official vendor pages. Disclosure: I maintain this site.
 - [awesome-no-signup-tools](https://github.com/amardeeplakshkar/awesome-no-signup-tools) - tools with no sign-up
 - [awesome-browser-extensions](https://github.com/amardeeplakshkar/awesome-browser-extensions) - browser extensions
 - [awesome-open-source-alternatives](https://github.com/amardeeplakshkar/awesome-open-source-alternatives) - open source alternatives

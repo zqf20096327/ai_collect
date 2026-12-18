@@ -39,7 +39,7 @@ The script installs to `~/.local/bin`. Set `BOTRANGE_INSTALL_DIR` to choose anot
 
 <img src="docs/assets/check.gif" alt="BotRange checks a local store. All five visitors reach the homepage and receive HTTP 403 on the sign-in page." width="100%">
 
-[Run the demo](#quickstart) · [Install](#install) · [Test actions](#test-what-happens-after-the-page-loads) · [Workbench](#review-a-report-locally) · [Documentation](#documentation)
+[Run the demo](#quickstart) · [Client profiles](#client-profiles) · [Install](#install) · [Test actions](#test-what-happens-after-the-page-loads) · [Workbench](#review-a-report-locally) · [Documentation](#documentation)
 
 ## Quickstart
 
@@ -89,6 +89,24 @@ The demo shows how BotRange reads responses. An HTTP 403 alone cannot tell you w
 
 By default, `check` tries each visitor three times and follows up to two linked pages such as sign-in or checkout. Add `--output report.html` to save a report, `--json` for machine-readable results or `--fail-on exposed` to gate a CI job. See the [usage guide](docs/usage.md#check-any-site) and [acceptable use](ACCEPTABLE_USE.md).
 
+## Client profiles
+
+`botrange check` runs four HTTP probes and one automated browser. **Only the automated browser runs page JavaScript.** A block on the Simple script row tells you how the site treated that client. Read the Automated browser row to see how headless Chrome or Chromium fared.
+
+| Visitor | Client and claimed identity | TLS and HTTP/2 profile | Runs JavaScript |
+| --- | --- | --- | --- |
+| Simple script | Go’s `net/http` client identifying as curl | Go defaults | No |
+| Fake Chrome | Go HTTP client with Chrome-style headers | Chrome 150 profile | No |
+| Fake Googlebot | Go’s `net/http` client claiming Googlebot | Go defaults | No |
+| Fake AI agent | Go’s `net/http` client claiming `ChatGPT-User` | Go defaults | No |
+| Automated browser | Locally installed headless Chrome or Chromium | Installed browser’s network stack | Yes |
+
+**Browser version matters.** Both Chrome rows advertise Chrome 150 in the User-Agent. The installed browser version can differ. The table describes configured profiles. BotRange does not capture a wire fingerprint or verify an exact match. If the browser is unavailable or disabled, the report marks it as skipped and gives the reason.
+
+The Googlebot and AI rows test self-declared identities. They cannot establish how the site treats verified Google or OpenAI traffic.
+
+[WebDecoy](https://github.com/WebDecoy) builds and maintains BotRange. See the [usage guide](docs/usage.md#check-any-site) for how BotRange interprets responses.
+
 ## Test what happens after the page loads
 
 An exposed sign-in page can still reject an automated sign-in. From a source checkout with Go 1.27+, Make and Node.js 24 with npm, run the local action checks.
@@ -123,12 +141,11 @@ Each model setup runs five independently seeded trials. The repository's tests u
 
 ### Compare saved visits offline
 
-**0.5.0 preview (source builds only).** Use one `evaluation.json` from a [paired evaluation](docs/usage.md#investigative-workflow) to see scripted and AI visits side by side. Supply two files in before-and-after order to count changed sequences, changed responses, and trials with missing evidence. Both commands work offline without a model.
+**New in 0.5.0.** Use one `evaluation.json` from a [paired evaluation](docs/usage.md#investigative-workflow) to see scripted and AI visits side by side. Supply two files in before-and-after order to count changed sequences, changed responses, and trials with missing evidence. Both commands work offline without a model.
 
 ```sh
-make build
-bin/botrange investigate compare evaluation.json
-bin/botrange investigate compare before/evaluation.json after/evaluation.json
+botrange investigate compare evaluation.json
+botrange investigate compare before/evaluation.json after/evaluation.json
 ```
 
 Add `--json` for machine-readable output. The two-run report compares responses only when both trials are complete and their step sequences match. A deviation from the expected result alone does not establish a vulnerability.
@@ -144,12 +161,11 @@ botrange visitors --block-monitor
 
 Chrome or Chromium runs the QA visit. If unavailable, that case stays untested. This [local demo](docs/usage.md#run-the-local-visitors) accepts no target URL and leaves the five visitors in `check` unchanged.
 
-**0.5.0 preview (source builds only).** [Replay the three local visitors](docs/usage.md#repeat-visits-on-a-fresh-fixture) on a fresh fixture to see whether their order or responses changed. Replay uses the saved visit order and collects new responses. The offline comparison above reads existing responses.
+**New in 0.5.0.** [Replay the three local visitors](docs/usage.md#repeat-visits-on-a-fresh-fixture) on a fresh fixture to see whether their order or responses changed. Replay uses the saved visit order and collects new responses. The offline comparison above reads existing responses.
 
 ```sh
-make build
-bin/botrange visitors --observations > visits.json
-bin/botrange visitors replay visits.json
+botrange visitors --observations > visits.json
+botrange visitors replay visits.json
 ```
 
 ## Check automation policy offline
@@ -157,6 +173,44 @@ bin/botrange visitors replay visits.json
 Can an email scanner open an invitation without using it up? Does an AI reader see the same ticket price as a browser? Run `make coverage-demo` from this checkout with Go 1.27+, Make and Python 3. It checks 12 synthetic cases against a separate policy, including permitted clients and expected restrictions.
 
 [Try three regressions or supply your own evidence](examples/coverage/README.md). Run `botrange coverage policy.json observations.json --strict` with the installed CLI. It reads local files and sends no requests.
+
+### Review the evidence behind a result
+
+**0.8.0 preview (source builds only).** [Export a coverage review](docs/usage.md#export-a-coverage-review) from the same local inputs as `coverage`. Each case shows the expected result, what was observed and why it received its verdict.
+
+```sh
+demo=examples/coverage/review
+bin/botrange coverage "$demo/policy.json" "$demo/observations.json" --report review
+```
+
+Open `review/report.html` offline or use `review/report.json` in CI. The terminal summary and `review/report.txt` match. The [six-case example](examples/coverage/review) has two passes, one failure, one inconclusive result, one skipped visit and one untested case.
+
+### Track coverage across deployments
+
+**0.6.0 preview (source builds only).** Save a snapshot of local policy results with `--record`. The history shows how many cases regressed, recovered or lost coverage. Missing evidence leaves earlier failures unresolved.
+
+```sh
+make ui
+demo=$(mktemp -d)
+python3 examples/coverage/demo.py > "$demo/first.json"
+python3 examples/coverage/demo.py --broken > "$demo/second.json"
+bin/botrange coverage examples/coverage/policy.json "$demo/first.json" --record build-231 --history-dir "$demo/runs"
+bin/botrange coverage examples/coverage/policy.json "$demo/second.json" --record build-232 --history-dir "$demo/runs"
+bin/botrange history "$demo/runs"
+```
+
+The second deployment shows three regressions across 12 synthetic cases. Add `--ui` to the last command to review both runs in the workbench. Without `--history-dir`, snapshots stay in `.botrange/history/`. [Try the three-deployment demo](docs/usage.md#track-coverage-history) or use `history --json --fail-on-regression` in CI.
+
+### Did permitted visitors get interrupted?
+
+**0.7.0 preview (source builds only).** A monitor can trigger a detector flag and still receive service. The [offline interruptions report](docs/usage.md#review-permitted-automation) shows both outcomes by visitor purpose and identity.
+
+```sh
+demo=examples/coverage/interruptions
+bin/botrange coverage "$demo/policy.json" "$demo/observations.json" --interruptions
+```
+
+Of four planned monitor visits in this synthetic example, three have results. The detector flagged two. One received service and one was blocked. The fourth stays unavailable.
 
 ## Build from source
 
@@ -270,7 +324,7 @@ The default `compare` mode and local Docker modes `run` and `run-and-compare` re
 
 ## Project status
 
-BotRange 0.4 is a stable CLI release. The GitHub Action and advanced assessment workflows remain in preview. Hosted checks cover the local reference application, assessment Action, workbench and release packaging. Independent adapter validation, unaided user trials and third-party dependency license review are still open. See the [release checklist](docs/release-readiness.md) for details.
+BotRange 0.5 is a stable CLI release. The GitHub Action and advanced assessment workflows remain in preview. Hosted checks cover the local reference application, assessment Action, workbench and release packaging. Independent adapter validation, unaided user trials and third-party dependency license review are still open. See the [release checklist](docs/release-readiness.md) for details.
 
 ## Documentation
 

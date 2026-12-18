@@ -136,6 +136,10 @@ Set `vmm.cgroup_pool_size` to precreate up to 256 empty cgroup v2 scopes for
 snapshot clones. The default is 0. Each scope has a fresh sandbox ID. The daemon
 still applies all workload limits before starting the VMM.
 
+Set `pool_refill_workers` (default 1, range 1–16) to refill disk, golden and cgroup pools concurrently within each pool. Each pool caps workers at its capacity. Higher settings can compete with foreground I/O.
+
+Set `sandbox.exec_idle_timeout: 5s` to reuse non-interactive exec connections with an updated guest agent (default off, up to 256 guests). Interactive commands and legacy agents use dedicated connections. Failed commands are never replayed.
+
 Pass `--cpuset-cpus auto` to `run`, `create` or `clone` for load-aware placement
 within the effective host CPU set. The daemon prefers one shared last-level cache,
 then one NUMA node, then multiple nodes. CPUs can be shared. This policy does
@@ -145,24 +149,68 @@ With an explicit CPU list or `auto`, KumaBox distributes writable virtio-blk
 queues across the effective CPUs for multi-queue disks. Restore and clone
 recompute queue affinity on the destination host.
 
+Set `timings: true` in the daemon config (or `KUMABOX_TIMINGS=true`) to log
+clone, snapshot save and hibernate phases. Disk and network times can overlap.
+`pause_to_resume` measures from pause confirmation through resume recovery,
+excluding a subsequent Delta merge. `native_cow_or_full` means the monitor
+chooses its write strategy. The API does not report reflink success.
+
+Run `kumabox pools` or `kumabox pools --json` to inspect idle inventory, eligible
+hits and misses, refill failures and successful refill latency in milliseconds.
+Counters reset at daemon restart. JSON hit rates are fractions between 0 and 1.
+TAP refill metrics count newly prepared background devices across queue shapes.
+
+Set `snapshots.metadata_cache_size` to cache up to 256 decoded snapshots
+(default 0). Every lookup still checks current catalog bytes and name bindings.
+
+Use one local snapshot name or ID to preclone its writable root and inherited
+data disks in the background. The daemon starts filling on startup, save,
+import or first use. Each disk set is assigned once to a fresh ID. On a miss,
+clone proceeds normally and can use the cgroup pool. New data disks are created
+on demand. Deletion drains idle disks. The default size is 0, the maximum 64.
+Without reflinks each slot may require a separate copy of the disk data.
+
+```yaml
+snapshots:
+  golden: golden
+  golden_pool_size: 4
+  metadata_cache_size: 16
+```
+
 ### Incremental memory capture
 
-`snapshot save` and `hibernate` accept `--incremental` after a private mmap
-restore (`CopyOnWrite`). The monitor must implement
-[Cloud Hypervisor Delta capture](https://github.com/cocoonstack/cloud-hypervisor/blob/e5556d2a2459875389795abe477160219543e308/vmm/src/guest_memory_delta.rs).
-KumaBox retains a hard link to the memory base for the lifetime of the VMM.
-A missing base or unsupported Delta format fails the request. Omit the flag
-for a full capture. This option is incompatible with `--filesystem-only`.
+Use `--incremental` with `snapshot save` or `hibernate` after private mmap
+restore. KumaBox checks the running VMM and retained base before pausing.
+Cloud Hypervisor v55+ automatically attempts to reflink the base and write
+private pages. It can fall back to writing all guest memory.
+
+Only for a build implementing [Delta](https://github.com/cocoonstack/cloud-hypervisor/blob/e5556d2a2459875389795abe477160219543e308/vmm/src/guest_memory_delta.rs),
+set `vmm.cloud_hypervisor.snapshot_delta: true` in the daemon configuration.
+This extension is not advertised by the version API. It requires a retained
+hard link to the base and fails if the monitor omits the requested delta.
+Both paths publish independent snapshots. The flag excludes `--filesystem-only`.
 
 ```bash
 sudo ./bin/kumabox clone golden --name worker --restore-mode mmap --cpuset-cpus auto
 sudo ./bin/kumabox snapshot save worker --name checkpoint --incremental
 ```
 
-KumaBox merges pages changed since restore into a private copy of the base.
-The published snapshot is self-contained. Without reflink support, a sparse
-copy can increase latency and disk usage. Save resumes the guest before the
-merge. Hibernate waits for a durable snapshot before stopping.
+With Delta, save resumes the guest before merging changes into a private copy.
+Hibernate waits for a durable snapshot before stopping. Without reflinks,
+making the private copy can increase latency and disk usage.
+
+### Batch cloning
+
+Use `--count` to clone a snapshot in one local RPC (`snapshot.clone-batch`).
+The following command creates `worker-1` through `worker-8`, at most four at a time.
+A batch supports 1–64 names. Parallelism defaults to 4 and is capped at 16.
+Each sandbox passes admission separately. Results follow the input order.
+If any item fails the CLI exits nonzero and keeps successful clones. Inspect
+failed names before retrying because an error can occur after launch.
+
+```bash
+sudo ./bin/kumabox clone golden --name worker --count 8 --parallelism 4 --wait-network --json
+```
 
 ## API and SDKs
 

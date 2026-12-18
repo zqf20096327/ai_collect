@@ -175,6 +175,11 @@ In the n8n **MCP Client Tool** node (stdio transport), set **Command** to `npx` 
 - **Never truncates errors or media:** `isError: true` responses, `image` items, and `resource` items pass through untouched.
 - **Local logs only:** Optional usage logs (`narrowband report`) are written locally and never leave your machine.
 
+## Listed On:
+[![Listed on getmcpindex](https://getmcpindex.com/badge/listed/io-github-ashanpicture-hue-narrowband.svg)](https://getmcpindex.com/s/io-github-ashanpicture-hue-narrowband)
+[![Listed on AgentSidekick](https://www.agentsidekick.dev/badge.svg)](https://www.agentsidekick.dev/products/ashanpicture-hue-narrowband/)
+
+
 ---
 
 ## License

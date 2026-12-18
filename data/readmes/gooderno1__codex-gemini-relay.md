@@ -2,7 +2,7 @@
 
 简体中文 · [English](README.en.md)
 
-**和 Gemini 把需求聊明白，让 Codex 动手，最后回到同一个聊天验收。** 这是一个运行在 macOS 和 Windows 上的非官方 Codex 桌面插件，当前版本为 `1.1.0`。
+**和 Gemini 把需求聊明白，让 Codex 动手，最后回到同一个聊天验收。** 这是一个运行在 macOS 和 Windows 上的非官方 Codex 桌面插件，当前版本为 `1.1.3`。
 
 Plan with Gemini in Antigravity CLI. Build with Codex. Review in the same chat.
 
@@ -20,15 +20,15 @@ Plan with Gemini in Antigravity CLI. Build with Codex. Review in the same chat.
 
 ## 安装
 
-**主插件与「agy 接待 Hooks」均为 1.1.0。** 旧窗口会保留原有工具清单。安装后选择 **文件 → 新建窗口**，在 **设置 → Hooks** 逐项审阅待确认项。在目标聊天核对三项 Hooks 均已就绪，发送 `/agy` 或 `/kiro`，再用一条普通消息验证接待。
+**主插件为 1.1.3，「agy 接待 Hooks」保持 1.1.0。** 旧窗口会保留原有工具清单。安装后选择 **文件 → 新建窗口**，在 **设置 → Hooks** 逐项审阅待确认项。在目标聊天核对三项 Hooks 均已就绪，发送 `/agy` 或 `/kiro`，再用一条普通消息验证接待。
 
 ### 🤖 让 AI 自主安装
 
 把下面这句话复制给 Codex 或其他编程助手：
 
-> 帮我在当前账户安装 Codex Gemini Relay 1.1.0。有本地仓库就用这份，否则从 https://github.com/gooderno1/codex-gemini-relay 克隆。按 docs/AI_INSTALL.zh-CN.md 先体检、预演，再安装并跑测试，最后分别报告组件安装结果、三项 Hook 的实际状态和我需要完成的桌面操作。
+> 帮我在当前账户安装 Codex Gemini Relay 1.1.3。有本地仓库就用这份，否则从 https://github.com/gooderno1/codex-gemini-relay 克隆。按 docs/AI_INSTALL.zh-CN.md 先体检、预演，再安装并核验安装结果，最后分别报告组件安装结果、三项 Hook 的实际状态和我需要完成的桌面操作。
 
-助手可按[中文安装指南](docs/AI_INSTALL.zh-CN.md)读取 JSON 结果，遇到市场路径或自定义文件冲突时会指出原因。[1.1.0 版本说明](docs/RELEASE-1.1.0.md)
+助手可按[中文安装指南](docs/AI_INSTALL.zh-CN.md)读取 JSON 结果，遇到市场路径或自定义文件冲突时会指出原因。[1.1.3 版本说明](docs/RELEASE-1.1.3.md)
 
 ### 在 macOS 终端或 Windows PowerShell 安装
 
@@ -54,7 +54,8 @@ Plan with Gemini in Antigravity CLI. Build with Codex. Review in the same chat.
 
 1. 新建 Codex 窗口加载插件，看板随插件启动。也可在原安装目录运行 `node scripts/install-mac.mjs start`，或双击 `~/.codex/codex-agy-mac/Codex Gemini Relay.app`。自定义 `CODEX_HOME` 时，用该目录替换 `~/.codex`。
 2. 点菜单栏的双环图标显示或收起看板，右键可检查更新或打开设置。看板显示时约每两分钟刷新一次，可在「使用帮助」中查看刷新说明。可选独立窗口、置顶、记住位置或吸附到 Codex。选择「吸附在 Codex 内」后，看板会对齐聊天右侧的「来源」「更改」或「输出内容」卡片，在卡片下方留出 12 点间距。空间较窄时使用紧凑布局。若留白不足或无法确认安全位置，看板会让位。右键点菜单栏双环图标可查看原因。放大窗口或关闭遮挡的预览后，看板会自动重试。再次唤出会沿用已保存的方式。
-3. 额度和更新无需辅助功能权限。若要识别聊天和吸附，在 **系统设置 → 隐私与安全性 → 辅助功能** 中为 Codex Gemini Relay 授权。请只保留一个 Codex 窗口并让目标聊天处于前台。看板核对窗口、标题和本地聊天记录，只有能唯一确认聊天或新草稿时才提供可操作的开关。多窗口、同名或无法核实时，在原聊天用 `/agy`、`/agy 任务` 或 `/agyoff`。
+3. 额度和更新无需辅助功能权限。要识别聊天和吸附，请在 **系统设置 → 隐私与安全性 → 辅助功能** 中为 Codex Gemini Relay 授权。可以同时打开多个 Codex 窗口。点回任一窗口，选择「吸附在 Codex 内」的看板会跟随当前窗口。独立窗口保留原位置，也会显示前台聊天的接待状态。
+   看板核对前台聊天地址、标题、项目和本机记录。点 **agy** 开启当前聊天的接待，点 **Codex** 关闭。切换窗口不会改变其他聊天的设置。若同名聊天或新草稿无法区分，看板会暂停开关，可在目标聊天里用 `/agy`、`/kiro` 或退出命令。
 4. 默认随 Codex 启停。点「退出组件」后，本次宿主运行期间不会自动重开，手动 `start` 可恢复。在「窗口设置」中选「登录后常驻」并保存，下次登录 macOS 时将启动菜单栏组件。也可用 `node scripts/install-mac.mjs login-on` 或 `login-off` 切换。
 5. 运行 `node scripts/install-mac.mjs status` 核对磁盘版本 `version` 与当前进程版本 `loadedVersion`。更新后若仍运行旧版，点「重新启动看板」或运行 `node scripts/install-mac.mjs restart`。若暂时无法打开看板，运行 `node scripts/quota-panel.mjs` 并打开输出的本机地址，按 Ctrl+C 关闭。
 
@@ -68,6 +69,8 @@ codex plugin marketplace remove codex-agy-local
 ```
 
 ## 更新已安装的插件
+
+**升级 1.1.0 时卡在 `verify-tests`**，请点「重新检查」后安装 1.1.1。即使当前版本已经变成 1.1.0，也可以直接升级。无需卸载或调整 PowerShell 策略。升级后新建 Codex 窗口，仅审阅待确认的 Hooks。[修复说明](docs/RELEASE-1.1.1.md)
 
 **1.1.0 增加 Kiro 开发协作与 Crew 后台作业。** 升级后新建窗口，确认三项 Hooks 就绪。[本版说明](docs/RELEASE-1.1.0.md)
 

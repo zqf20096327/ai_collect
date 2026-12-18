@@ -583,7 +583,7 @@ Slash command names are case-insensitive in the TUI and messaging backends; argu
 | `/new` | Persist the current conversation and start a fresh session in the same directory. Unavailable with `--no-session`. |
 | `/jump` | Scroll the chat to a previous turn (or `/jump <text>` to filter). |
 | `/compact` | Summarize the transcript into one message to free up context. |
-| `/copy` | Copy the latest assistant message with text as Markdown, preserving code indentation without terminal margins or display wrapping. Uses the local clipboard and is unavailable over SSH. |
+| `/copy` | Copy the latest assistant message with text as Markdown, preserving code indentation without terminal margins or display wrapping. Uses the local clipboard outside SSH. Over SSH on Unix, sends an OSC 52 request via `/dev/tty`. Requires a controlling terminal and a client terminal and any multiplexer configured to allow OSC 52 clipboard writes. Zot cannot confirm that the clipboard was updated. |
 | `/btw` | Side chat with full context that doesn't add to the main thread. |
 | `/swarm` | Spawn, monitor, and chat with background subagents. Each runs in parallel with your main session and shares its working directory. |
 | `/skills` | List discovered skills (SKILL.md files) and preview their bodies. |
@@ -1063,6 +1063,4 @@ Credential lookup order for Google:
 
 Use `/login` and pick **api key** to paste an AI Studio key. zot probes `/v1beta/models` once and stores the key under `google` in `auth.json`.
 
-> **Auth model: API key only (this provider).** Google does not issue OAuth tokens for consumer Gemini Advanced / Google One AI Premium subscriptions, so there is no "log in with your Google subscription" flow. The `/login subscription` step quietly downgrades to the api-key form when you pick Google so you don't end up in a dead end. If you need OAuth/service-account auth instead of an API key, use the `google-vertex` provider below.
-
-> **Free-tier rate limits.** AI Studio's free tier has tight per-minute
+> **Auth model: API key only (this provider).** Google does not issue OAuth tokens for consumer Gemini Advanced / Google One AI Premium subscriptions, so there is no "log in with your Google subscription" flow. The `/login subscription` step quietly downgrades to the api-key form when you pick Goog

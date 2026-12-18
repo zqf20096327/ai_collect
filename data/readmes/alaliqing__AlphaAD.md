@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--17-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1399-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--18-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1406-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1399 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1406 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 226 | 2026-12-15 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 113 | 2026-12-16 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 88 | 2026-12-15 | [View papers](#category-planning-decision-making) |
-| Control & Vehicle Dynamics | 59 | 2026-12-15 | [View papers](#category-control-vehicle-dynamics) |
+| Perception & Sensor Fusion | 228 | 2026-12-17 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 113 | 2026-12-17 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 87 | 2026-12-15 | [View papers](#category-planning-decision-making) |
+| Control & Vehicle Dynamics | 60 | 2026-12-17 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 41 | 2026-12-15 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 174 | 2026-12-16 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 195 | 2026-12-14 | [View papers](#category-safety-security-verification) |
+| End-to-End & VLA | 176 | 2026-12-17 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 197 | 2026-12-17 | [View papers](#category-safety-security-verification) |
 | Systems, Deployment & Connectivity | 153 | 2026-12-16 | [View papers](#category-systems-deployment-connectivity) |
-| Human Factors & Policy | 29 | 2026-12-13 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 321 | 2026-12-16 | [View papers](#category-cross-cutting-other) |
+| Human Factors & Policy | 31 | 2026-12-17 | [View papers](#category-human-factors-policy) |
+| Cross-cutting / Other | 320 | 2026-12-17 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -47,23 +47,45 @@ Each paper has one primary topic and may carry several method or resource tags. 
 |:--|--:|:--|
 | Dataset | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
 | Benchmark | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 203 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
-| Synthetic Data | 24 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 113 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| Simulation | 208 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Synthetic Data | 25 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
+| Cooperative / V2X | 114 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 130 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| World Model | 131 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
 | Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Hardware / Real-Time | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 86 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Explainability | 85 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 226 papers
+## Perception & Sensor Fusion · 228 papers
+
+<a id="paper-2612-28607"></a>
+
+### Objectness-Guided Adaptive Patch Tokenization for Efficient 3D Object Detection and Tracking ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Theo Zimmermann, Markus Käppeler, Abhinav Valada<br>
+**Published:** 2026-12-17<br>
+**Research tags:** Hardware / Real-Time<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.28607) | [PDF](https://arxiv.org/pdf/2612.28607.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Fast and accurate 3D object detection and tracking are essential for autonomous driving. Recent camera-based methods benefit from large pretrained vision transformers (ViTs) and high-resolution...
+
+<a id="paper-2612-28461"></a>
+
+### GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Jinlong Wang, Yuang Jia, Junhong Lin, Linhui Wang, Siyuan Lu, et al.<br>
+**Published:** 2026-12-17<br>
+**Research tags:** Simulation<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.28461) | [PDF](https://arxiv.org/pdf/2612.28461.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Joint camera and LiDAR generation supports data augmentation and simulation-based testing for autonomous driving. Existing cascaded methods rely on intermediate outputs. Although single-stage...
 
 <a id="paper-2612-25570"></a>
 
@@ -141,7 +163,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-17894"></a>
 
-### RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation ![New](https://img.shields.io/badge/New-red)
+### RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Tung Phan-Minh, Yunhao Ba, Hongyu Xu, Eric M. Wolff, Benjamin Snyder<br>
 **Published:** 2026-12-10<br>
@@ -1359,7 +1381,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-22716"></a>
 
-### ZIL: Zero-shot Image-to-LiDAR Registration ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### ZIL: Zero-shot Image-to-LiDAR Registration
 
 **Authors:** Zijun Li, Xiaotian Sun, Xuelun Shen, Yao Dai, Sheng Ao, et al.<br>
 **Published:** 2026-09-18<br>
@@ -1369,7 +1391,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-22060"></a>
 
-### Traffic Sign Recognition for Autonomous Driving Using Branched YOLOv2 and Geometric Features ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Traffic Sign Recognition for Autonomous Driving Using Branched YOLOv2 and Geometric Features
 
 **Authors:** Arefeh Rezaei<br>
 **Published:** 2026-09-18<br>
@@ -1569,7 +1591,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-04860"></a>
 
-### Mitigating Performance Discrepancy in Cross-Domain 3D Class-Incremental Learning
+### Domain3D-CIL: Evaluating and Improving Heterogeneous 3D Class-Incremental Learning
 
 **Authors:** Jinge Ma, Gautham Vinod, Bruce Coburn, Jui-Feng Chi, Siddeshwar Raghavan, et al.<br>
 **Published:** 2026-09-04<br>
@@ -1624,22 +1646,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Xin Zhou, Zongchuang Zhao, Zhibo Yang, Mingsheng Li, Humen Zhong, et al.<br>
 **Published:** 2026-08-31<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.00111) | [PDF](https://arxiv.org/pdf/2609.00111.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** We present Qwen-Drive-1.0, an initial step towards a vision-language foundation model for autonomous driving. Qwen-Drive-1.0 retains the architecture of the pretrained vision-language model (VLM) and...
-
-<a id="paper-2608-29923"></a>
-
-### Towards Continual Test-Time Adaptation of Vision-Language Models in Open-Vocabulary Semantic Segmentation
-
-**Authors:** Chandler Timm C. Doloriel, Yunbei Zhang, Sarthak Kumar Maharana, Muhammad Salman Siddiqui, Tor Kristian Stevik, et al.<br>
-**Published:** 2026-08-30<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.29923) | [PDF](https://arxiv.org/pdf/2608.29923.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Open-vocabulary semantic segmentation (OVSS) relies on vision-language alignment to recognize arbitrary text-defined categories, yet this alignment is fragile under continual test-time distribution...
-
-<a id="paper-2608-29567"></a>
-
-### MotionSync: Non-Causal Refinement of Causal Tracker for Label-Efficient 3D Perception
-
-**Authors:** Rahul Ahuja, Bala Murali Manoghar Sai Sudhakar, Shashwata Gupta, Venkatraman Narayanan, Varun
+**Links:** [arXiv abstract]

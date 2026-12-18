@@ -18,11 +18,11 @@ If you find this repository useful in your research, please kindly consider givi
   year={2026}
 }
 
-@article{zhao2026simwam,
+@inproceedings{zhao2026simwam,
   title={SimWAM: A Simple World Action Model for End-to-End Autonomous Driving},
   author={Zongchuang Zhao and Xin Zhou and Tianyang Xu and Zhengyang Sun and Kaixuan Zhou and Honglin Li and Dingkang Liang and Xiang Bai},
-  journal={arXiv preprint arXiv:2608.07468},
-  year={2026}
+  booktitle={International Conference on Learning Representations},
+  year={2027}
 }
 
 @inproceedings{zhou2025hermes,
@@ -98,6 +98,7 @@ If you find this repository useful in your research, please kindly consider givi
 - A survey on multimodal large language models for autonomous driving. **`WACVW 24`** [[Paper](https://arxiv.org/abs/2311.12320)] [[Code](https://github.com/IrohXu/Awesome-Multimodal-LLM-Autonomous-Driving)]
 - World Models: The Safety Perspective. **`ISSREW`** [[Paper](https://arxiv.org/abs/2411.07690)]
 - 3D and 4D World Modeling: A Survey. **`TPAMI 26`** [[Paper](https://arxiv.org/abs/2509.07996)] [[Code](https://github.com/worldbench/awesome-3d-4d-world-models)] [[Author](https://ldkong.com/index.html)]
+- Hierarchical Policy Learning for Dexterous Manipulation: Status and Future. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.24999)] [[Project](https://sage-physicalai.github.io/dexmanip_survey.github.io/)]
 - Code World Models: Architectures, Capabilities, and Evaluation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.01249)]
 - Physical AI through Touch: From Embodied Perception and Learning to Foundation and World Models for Robotic Manipulation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.00636)]
 - Reading, Writing, Sharing, and Interacting with the World through Video. **`arXiv 26.10`** [[Paper](https://arxiv.org/abs/2610.31668)] [[Code](https://github.com/vid-gen/awesome-video-world-model)] [[Project](https://vid-gen.github.io/video-world-model-survey/)]
@@ -132,7 +133,7 @@ If you find this repository useful in your research, please kindly consider givi
 - World Models for Autonomous Driving: An Initial Survey. **`arXiv 24.3`** [[Paper](https://arxiv.org/abs/2403.02622)]
 
 ### 2026
-- **SimWAM**: A Simple World Action Model for End-to-End Autonomous Driving. **`arXiv 26.8`** [[Paper](https://arxiv.org/abs/2608.07468)] [[Code](https://github.com/H-EmbodVis/SimWAM)]
+- **SimWAM**: A Simple World Action Model for End-to-End Autonomous Driving. **`ICLR 27`** [[Paper](https://arxiv.org/abs/2608.07468)] [[Code](https://github.com/H-EmbodVis/SimWAM)]
 - [**UniFuture**] UniFuture: A 4D Driving World Model for Future Generation and Perception. **`ICRA 26`** [[Paper](https://arxiv.org/abs/2503.13587)] [[Code](https://github.com/dk-liang/UniFuture)] [[Project](https://dk-liang.github.io/UniFuture/)] [[Proceedings](https://doi.org/10.1109/ICRA57385.2026.11697184)]
 - **HERMES++**: Toward a Unified Driving World Model for 3D Scene Understanding and Generation. **`TPAMI 26`** [[Paper](https://arxiv.org/abs/2604.28196)] [[Code](https://github.com/H-EmbodVis/HERMESV2)] [[Project](https://h-embodvis.github.io/HERMESV2/)] [[Journal](https://doi.org/10.1109/TPAMI.2026.3735606)]
 - **AgentWorld**: Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2611.22880)] [[Project](https://agentworld-ad.github.io/)]
@@ -181,11 +182,27 @@ If you find this repository useful in your research, please kindly consider givi
 - **DynVLA**: Learning World Dynamics for Action Reasoning in Autonomous Driving. **`ICML 26`** [[Paper](https://arxiv.org/abs/2603.11041)] [[Proceedings](https://proceedings.mlr.press/v306/shang26f.html)]
 - **DrivingGen**: A Comprehensive Benchmark for Generative Video World Models in Autonomous Driving. **`ICLR 26`** [[Paper](https://arxiv.org/abs/2601.01528)] [[Project](https://drivinggen-bench.github.io/)] [[OpenReview](https://openreview.net/forum?id=OrgL5DsU0f)]
 - **DPR**: Directional Pullback Regularization for Long-Horizon Rollout of Latent World Models in Autonomous Driving. **`IEEE CDC 26`** [[Paper](https://arxiv.org/abs/2610.16139)]
+- **ReWAM**: A Unified Framework for Representation-Centric Analysis of World-Action Modeling. **`ICLR 27`** [[Paper](https://arxiv.org/abs/2612.22746)] [[Project](https://wswdx.github.io/ReWAM/)] [[Code](https://github.com/AFARI-Research/ReWAM)]
 - Learn to Drive, Then Drive to Learn: Re-Querying World-Model Experts for One Closed-Loop Policy. **`AAAI 27`** [[Paper](https://arxiv.org/abs/2612.11204)]
 - **SwiftCrafter**: Convergence-Aware Token Routing for Efficient LiDAR-Guided Driving Scene Reconstruction. **`AAAI 27`** [[Paper](https://arxiv.org/abs/2612.07278)]
 - [**NaviX-WAM**] Beyond Joint Generation: Learning Visual–Action Consistency in World Action Models for Cross-Embodiment Navigation. **`AAAI 27`** [[Paper](https://arxiv.org/abs/2612.05977)]
 - **StreamOcc**: 4D Gaussian Splatting for Stream Occupancy Forecasting. **`AAAI 27`** [[Paper](https://arxiv.org/abs/2612.05243)] [[Code](https://github.com/jupwalker/StreamOcc)]
 - [**STRIDE**] Towards Self-Supervised, Generalizable and Decomposable 4D Driving Scene Reconstruction. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2612.02742)] [[Project](https://waabi.ai/research/stride)] [[Conference](https://neurips.cc/virtual/2026/loc/sydney/poster/150050)]
+- **GMWorld**: Geometry-Aware Multimodal Generation for Autonomous Driving. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.28461)]
+- End-to-End Driving via Decoupled Camera-LiDAR World Modeling. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.28093)]
+- **UniPLM**: Unified Physical Language Model for Autonomous Driving. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.28074)]
+- **JEPA-SIM**: Render-Free Closed-Loop Driving Simulation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.27831)] [[Project](https://zyt-aim.github.io/jepa-sim/)] [[Code](https://github.com/ZYT-AIM/jepa-sim)]
+- **LidarCity**: LiDAR Simulation in a Procedurally Generated World. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.27206)]
+- **LaDrive**: End-to-End Driving Can Be Simpler Than You Think with World-Action Models. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.25437)]
+- **BADAS-3-Edge**: A Driving World Model That Runs on the Dashcam. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.25011)]
+- **Scene2Flow**: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.24753)]
+- **NavHumans**: Safety-Critical Pedestrian Scenarios for Post-Training and Closed-Loop Evaluation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.24126)]
+- **DriveRSI**: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.22613)] [[Project](https://driversi.github.io/)] [[Code](https://github.com/DriveRSI/DriveRSI)]
+- **GaLaDrive**: An Efficient World-Action Model in Semantic Gaussian Latent Space. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.22137)] [[Code](https://github.com/SYangKay/GaLaDrive)]
+- Can a Driving World Model Take Both Exits? Shortcut Certificates, Interaction Thresholds, and Observer Error. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.20678)]
+- **UniDriveDreamer2**: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.20349)]
+- **ROS-EVS**: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.20007)]
+- **RigSplat**: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.17894)]
 - [**JoLI**] Boosting Driving World Models with LiDAR Supervision. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.17126)] [[Code](https://github.com/valeoai/JoLI)]
 - **DriveVerse**: Agentic Driving World Modeling for Generation, Simulation and Evaluation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.17071)] [[Project](https://young-tianyi.github.io/driveverse/)] [[Code](https://github.com/young-tianyi/driveverse)] [[Dataset](https://huggingface.co/datasets/Young857/DriveVerse-Final90)]
 - **Rig Attention**: Training-Free Multi-Camera Video Generation. **`arXiv 26.12`** [[Paper](https://arxiv.org/abs/2612.14551)] [[Project](https://orgreenberg.github.io/RigAttention/)]
@@ -338,6 +355,7 @@ If you find this repository useful in your research, please kindly consider givi
 - **Xiaomi EV World Model**: A Joint World Model Integrating Reconstruction and Generation for Autonomous Driving. **`arXiv 26.5`** [[Paper](https://arxiv.org/abs/2605.18137)]
 - **DriveCtrl**: Conditioned Sim-to-Real Driving Video Generation. **`arXiv 26.5`** [[Paper](https://arxiv.org/abs/2605.15116)]
 - **HEAT**: Heterogeneous End-to-End Autonomous Driving via Trajectory-Guided World Models. **`arXiv 26.5`** [[Paper](https://arxiv.org/abs/2605.19631)]
+- **AutoWorld**: Learning Multi-Agent Traffic Simulation with Self-Supervised World Models. **`arXiv 26.3`** [[Paper](https://arxiv.org/abs/2603.28963)]
 - **X-World**: Controllable Ego-Centric Multi-Camera World Models for Scalable End-to-End Driving. **`arXiv 26.3`** [[Paper](https://arxiv.org/abs/2603.19979)]
 - **Vega**: Learning to Drive with Natural Language Instructions. **`arXiv 26.3`** [[Paper](https://arxiv.org/abs/2603.25741)] [[Code](https://github.com/zuosc19/Vega)]
 - **DreamerAD**: Efficient Reinforcement Learning via Latent World Model for Autonomous Driving. **`arXiv 26.3`** [[Paper](https://arxiv.org/abs/2603.24587)]
@@ -602,18 +620,4 @@ Autonomous Driving.  **`ICCV 25`** [[Paper](https://arxiv.org/abs/2505.19239)] [
 - Masked Visual Actions for Unified World Modeling. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2607.19343)] [[Conference](https://neurips.cc/virtual/2026/poster/152131)]
 - **DVG-WM**: Disentangled Video Generation Enables Efficient Embodied World Model for Robotic Manipulation. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2606.32028)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/4708)]
 - **ViPSim**: Collaborating Visual and Parameter Spaces for Consistent Long-Horizon Embodied World Models. **`RSS 26`** [[Paper](https://arxiv.org/abs/2606.28804)] [[Proceedings](https://www.roboticsproceedings.org/rss22/p014.html)]
-- Persistent Robot World Models: Stabilizing Multi-Step Rollouts via Reinforcement Learning. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2603.25685)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/5951)]
-- **MMaDA-VLA**: Large Diffusion Vision-Language-Action Model with Unified Multi-Modal Instruction and Generation. **`ACM MM 26`** [[Paper](https://arxiv.org/abs/2603.25406)]
-- **Describe-Then-Act**: Proactive Agent Steering via Distilled Language-Action World Models. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2603.23149)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/4412)]
-- **WorldCache**: Content-Aware Caching for Accelerated Video World Models. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2603.22286)] [[Code](https://umair1221.github.io/World-Cache/)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/5908)]
-- **ThinkJEPA**: Empowering Latent World Models with Large Vision-Language Reasoning Model. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2603.22281)] [[Conference](https://neurips.cc/virtual/2026/poster/150698)]
-- **GigaWorld-Policy**: An Efficient Action-Centered World--Action Model. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2603.17240)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/4887)]
-- **RAE-NWM**: Navigation World Model in Dense Visual Representation Space. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2603.09241)] [[Code](https://github.com/20robo/raenwm)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/5038)]
-- **WorldCache**: Accelerating World Models for Free via Heterogeneous Token Caching. **`ICML 26`** [[Paper](https://arxiv.org/abs/2603.06331)] [[Project](https://github.com/FofGofx/WorldCache)] [[Proceedings](https://proceedings.mlr.press/v306/feng26d.html)]
-- Beyond Pixel Histories: World Models with Persistent 3D State. **`ICML 26`** [[Paper](https://arxiv.org/abs/2603.03482)] [[Proceedings](https://proceedings.mlr.press/v306/garcin26a.html)]
-- **MetaOthello**: A Controlled Study of Multiple World Models in Transformers. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.23164)] [[Proceedings](https://proceedings.mlr.press/v306/chawla26a.html)]
-- **Solaris**: Building a Multiplayer Video World Model in Minecraft. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2602.22208)] [[Project](https://solaris-wm.github.io/)] [[Conference](https://neurips.cc/virtual/2026/poster/148491)]
-- Factored Latent Action World Models. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.16229)] [[Proceedings](https://proceedings.mlr.press/v306/wang26gs.html)]
-- [**DreamZero**] World Action Models are Zero-shot Policies. **`CoRL 26`** [[Paper](https://arxiv.org/abs/2602.15922)] [[Project](https://dreamzero0.github.io/)] [[Conference](https://openreview.net/forum?id=Bshs9HDDiu)]
-- **VLAW**: Iterative Co-Improvement of Vision-Language-Action Policy and World Model. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.12063)] [[Project](https://sites.google.com/view/vlaw-arxiv)] [[Proceedings](https://proceedings.mlr.press/v306/guo26i.html)]
-- **Olaf-World**: Orienting Latent Actions for Video World Modeling. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.10104)] [[Project](https://showlab.github.io/Olaf-World/)] [[Proceedings](https:/
+- Persistent Robot World Models: Stabilizing Multi-Step Rollouts via Reinforcement Learning. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2603.25685)] [[Conference

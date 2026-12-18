@@ -93,6 +93,13 @@ troubleshooting, security, batch actions, and multi-tool reports.
 
 ![Example Cluster Status](img/screenshot-claude-desktop.png)
 
+<details>
+<summary><b>Example: the same request in OpenWebUI</b></summary>
+
+![Cluster status report in OpenWebUI](img/screenshot-example-cluster-status.png)
+
+</details>
+
 **The same project in the OpenStack Dashboard (Epoxy 2025.1)**
 
 ![OpenStack Dashboard (Epoxy 2025.1)](img/screenshot-openstack-dashboard.png)
@@ -102,6 +109,8 @@ troubleshooting, security, batch actions, and multi-tool reports.
 You need an OpenStack account (Keystone host, project, user name, password)
 whose APIs are reachable from the computer that runs the server. Pick one of
 the two paths below; both start read-only.
+
+![Flow diagram of the Quick Start](img/MCP-Workflow-of-Quickstart-Tutorial.png)
 
 <a id="claude-desktop-integration"></a>
 
@@ -617,6 +626,4 @@ live on a Kolla-Ansible cloud with Octavia, as their Notes state.
 | **L7 Policy Management** | | | |
 | `openstack loadbalancer l7policy list` | `get_load_balancer_l7_policies` | ✅ | L7 policy listing. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): listed |
 | `openstack loadbalancer l7policy create` | `set_load_balancer_l7_policy` (action="create") | ✅ | This management tool supports create/delete only. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): a `REDIRECT_TO_URL` policy with a `PATH STARTS_WITH` rule answered a matching request with 302 to the URL, and other requests with 200 |
-| `openstack loadbalancer l7policy delete` | `set_load_balancer_l7_policy` (action="delete") | ✅ | L7 policy deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone from the listing |
-| `openstack loadbalancer l7policy set` | N/A | ❌ Not implemented | No registered tool/action for this CLI operation |
-| `openstack loadbalancer l7policy show` | `get_load_balancer_l7_policies` | ✅ | L7 policy details. 2026-11-23 UTC 
+| `openstack loadbalancer l7policy delete` | `set_load_balancer_l7_policy` (action="delete") | ✅ | L7 policy deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone fr

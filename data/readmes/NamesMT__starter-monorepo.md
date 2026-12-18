@@ -124,6 +124,15 @@ the `/api/*` dev proxy. See the layer's README for the authoring rules.
 
 > ⚠️ Its crons wipe **all** threads and messages daily at 00:00 UTC for demo cost control — remove them before real use.
 
+### npm packages
+
+| Directory | Release target | Output |
+| --- | --- | --- |
+| [apps/greeting](./apps/greeting/README.md) | `@namesmt/starter-greeting` | ESM library with TypeScript declarations |
+| [apps/greeting-cli](./apps/greeting-cli/README.md) | `@namesmt/starter-greeting-cli` | Standalone `greet` executable |
+
+The CLI bundles the library from source at build time. You can ship either package first. Release the CLI again to include later library fixes.
+
 ### Local packages
 
 + [`@local/locales`](./locals/locales/README.md): a shared central locales/i18n data library powered by [**spreadsheet-i18n**](https://github.com/NamesMT/spreadsheet-i18n--mono).
@@ -160,19 +169,21 @@ By default, the access URL is set to: `127.0.0.1:3300` (`frontend`); `frontend-s
 
 For local development environment variables / secrets, create a copy of `.env.dev` to `.env.dev.local`.
 
+Before running Wrangler or deploying, [configure the two backend cookie secrets](./apps/backend/README.md#cookie-secrets). The Node dev server generates temporary keys automatically.
+
 #### Wrangler / Cloudflare Workers (Local dev via workerd)
+
+Both local setups need [two session secrets](./apps/backend/README.md#cookie-secrets). Generate two different values with `openssl rand -hex 32` and add them as `COOKIE_STATE_SECRET` and `AUTH_COOKIE_SECRET` to `.dev.vars` next to `wrangler.jsonc`. Wrangler reads local bindings separately from the Node dev server. Use different values for production.
 
 ##### API-only setup `workerd` for Workers bindings:
 
 * Initial one-time setup:
-  * Config enviroment variables and secrets for `wrangler` (refer to Cloudflare's docs).
-  * Config `frontend/.env.dev.local`: set `NUXT_PUBLIC_BACKEND_URL=https://127.0.0.1:3450`
+  * Configure `apps/frontend/.env.dev.local`: set `NUXT_PUBLIC_BACKEND_URL=https://127.0.0.1:3450`
   * Run `mkdir -p apps/frontend/.output/public` so that wrangler does not error about assets folder not found
 * Run `pnpm dlx wrangler dev` in one terminal, and `pnpm run dev` in another terminal, you can develop with HMR just like normal! (`127.0.0.1:3300`).
 
 ##### **Full** setup (everything behaves like `workerd`) for 100% Cloudflare `workerd` runtime testing:
 * Initial one-time setup:
-  * Config enviroment variables and secrets for `wrangler` (refer to Cloudflare's docs).
   * (Optional) Config [`apps/frontend/.env.workerd.dev`](apps/frontend/.env.workerd.dev) if you use convex or use different ip/port.
 * When your `frontend` change, manually build a new static dist:
   * Start the local `backend` server
@@ -187,6 +198,29 @@ For local development environment variables / secrets, create a copy of `.env.de
 For the best development experience, for VSCode and its forks, you should use the workspace's TypeScript version instead of VSCode's shipped version, to do this, open any file with TypeScript support like `.ts`, `.vue`, then, from the IDE's command palette, run the "TypeScript: Select TypeScript Version" and choose "Use Workspace Version".
 
 ### Deploy
+
+**Cloudflare Workers**
+
+Even public API routes use the session middleware. A 500 response with `Invalid session configuration` means a secret is missing, shorter than 32 characters, or identical to the other secret.
+
+For an existing Worker, open **Workers & Pages → your Worker → Settings → Variables and Secrets**. Add both names as encrypted secrets and deploy. To use Wrangler instead, run the following from the repository root with the Worker name from [wrangler.jsonc](./wrangler.jsonc). Check the account and replace the example name if you renamed the Worker.
+
+```sh
+worker=starter-monorepo
+wrangler whoami
+wrangler secret list --name "$worker"
+```
+
+Run only the lines for missing secrets. Each write updates the live Worker. Replacing a valid key invalidates sessions that depend on it.
+
+```sh
+openssl rand -hex 32 | wrangler secret put COOKIE_STATE_SECRET --name "$worker"
+openssl rand -hex 32 | wrangler secret put AUTH_COOKIE_SECRET --name "$worker"
+```
+
+If you use a named Wrangler environment, add the same `--env` selection to the list and put commands as you use for deployment. Verify that `/api/dummy/hello` on your deployed domain returns HTTP 200 if you kept the demo route.
+
+**Other deployment options**
 
 * You can add your custom deploy instructions in `deploy` script and `scripts/deploy.sh` in each app, it could be a full script that deploys to a platform, or necessary actions before for some platform integration deploys it, `frontend` will only start [build and deploy after all backends are deployed](./apps/frontend/turbo.json), to have context for SSG.
 * The repo also contains some deployment presets samples:
@@ -203,13 +237,19 @@ For the best development experience, for VSCode and its forks, you should use th
 
 Releases are **per package**, and run from **Actions → Release → Run workflow**
 ([`.github/workflows/release.yml`](./.github/workflows/release.yml)): give it a workspace package
-name (e.g. `@local/common`) and, optionally, the version to ship.
+name (e.g. `@namesmt/starter-greeting`) and, optionally, the version to ship.
 
 It resolves the package and checks the version, runs `check`, then lets
 [`repo-release`](https://github.com/namesmt/repo-release) write that package's `CHANGELOG.md`, bump
 its `package.json`, commit, tag `<package>@<version>`, push, create the GitHub release, and publish
-it to npm — publishing is skipped for a package marked `"private": true`, which every package in
-this template is. Ticking **dry-run** stops before anything is written back.
+it to npm when **publish** is selected. Private packages always skip npm. A normal push to main does not publish.
+
+1. When adapting the template, choose package names in your own scope. Update both manifests, the CLI import, TypeScript path, tsdown bundle rule, library test and repository URLs. Run `pnpm install` to refresh the workspace.
+2. Preview each target with **dry-run** and an explicit higher version such as `0.1.0`. This builds the npm tarball, checks the packed entry points with publint and prints the changelog without pushing, tagging or publishing.
+3. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) separately for each package with the GitHub owner, repository and workflow filename `release.yml`. If npm requires an initial authenticated publish to create the package, first dispatch with **publish** unchecked, then publish that tagged version from its package directory with `npm publish --access public` and configure trust before the next release.
+4. Dispatch once per package with **publish** checked and **dry-run** off. The package's `prepack` hook builds its distribution before npm packs it.
+
+Run `pnpm install` first. Supply a higher SemVer without a leading `v`, whitespace or build metadata. For example, `1.0.0-rc.10` follows `1.0.0-rc.2`. Leave the version empty for an automatic bump.
 
 Locally, `pnpm run release:check <package> [version]` validates a target before you dispatch.
 

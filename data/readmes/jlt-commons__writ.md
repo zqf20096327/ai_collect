@@ -778,7 +778,11 @@ the cap does not let it is a static error, here for
 ```
 
 and its law, `g:step:o:changes`, still runs, composed from `:in`, so
-writ may prove it and the kernel route can check it. Where writ cannot
+writ may prove it and the kernel route can check it. It compares with
+`same`, so a NaN the step passes on under a key `:in` does not name is
+kept; the kernel route models `same` too, so it checks the frame of a
+map the steps build, and of an open record assuming its other keys hold
+no seq of unknown order and no infinite seq (the report says so). Where writ cannot
 read the frame (a `merge` of a map a helper builds, a value from a
 call), the frame is the whole value, the plan says why, and the law
 alone checks the cap (`signup_blend_spec.clj`). Without `changes` the
@@ -1369,7 +1373,11 @@ relates each step's state before to its state after:
   is the value's entries under `:keep`'s keys, or `(fn [s] ..)` of the
   value; without `:keep` it is the whole state, the position and the
   value. A is `(fn [s s'] ..)` or a fn's name; an outcome in `:out` is
-  read by the value the run ended with.
+  read by the value the run ended with. The view is compared with `same`,
+  so a NaN left as it was is a stutter; where A compares a whole next
+  state, compare with `same` too, `(fn [s t] (same t (next-state s)))`: a
+  state may hold keys its type does not name, and `=` is false of a NaN
+  under one.
 - In a spec with `vars` the state carries them: A may read them,
   `(fn [s s' v v'] ..)` with the vars before and after the step (as an
   `ensures` of four), the view may, `(fn [s v] ..)`, and the whole state
@@ -1908,9 +1916,13 @@ before any law runs: `status` returning `:opne` is rejected with
 :clsoed)` where the result's `:status` is `:closed` is rejected too. A
 keyword the code computes is a `Keyword`, which may be any of them.
 
+`Any` is any data value: nil, a boolean, a number, a character, a
+string, a keyword, a symbol, or a vector, list, set, map or record of
+them, at any depth. It holds no fn: a law over `Any` says nothing of
+one, and the prover takes `fn?` to be false of a value of `Any`.
 `Float`, `Double` and `Any` hold no NaN; `Float!`, `Double!` and `Any!`
 are the same with NaN among their values, and their generators produce
-it, alone and inside vectors. Clojure's `=` says NaN is not NaN, so a law
+it, alone and inside collections. Clojure's `=` says NaN is not NaN, so a law
 that compares values of a `!` type with `=` is false at a NaN, and writ
 says so when it finds one. `writ.spec/same` is `=` with NaN the same as
 NaN, at any depth: compare with it where you mean the same value.
@@ -2054,16 +2066,26 @@ is a record type, each key with the type of its value:
 (ann award [Member Nat -> Member])
 
 (law award-touches-only-points
-  (forall [m Member, n Nat] (= (dissoc (award m n) :points) (dissoc m :points))))
+  (forall [m Member, n Nat] (same (dissoc (award m n) :points) (dissoc m :points))))
 ```
 
 A value of the record is a map with every key whose type is not `(Opt T)`,
 each holding a value of its type. An `(Opt T)` key may be absent or nil.
 The map is open: keys the record does not name may be there too, in any
-order. Generated values carry the named keys, an `(Opt T)` key now absent,
-now nil, now set, and a law's values now and then one key more,
-`:writ.spec/other`, so a law that counts or compares a whole record meets
-one with a key it did not expect. `refine` names a record, as `Member`
+order, holding any value. Generated values carry the named keys, an `(Opt
+T)` key now absent, now nil, now set, and a law's values, about one record
+in five, a key or two more: most often `:writ.spec/other`, else another
+keyword, a string or an integer, holding any value, a NaN often, nil, an
+infinity, an empty or nested collection or a record, never a fn. So a
+law that counts or compares a whole record meets one with a key it did
+not expect. A law that searches the runs from its values (`no-deadlock?`,
+`env-takes?`, `pattern-holds?`, `holds-from?`, `holds-on-runs?`) costs a
+search per distinct start, so its records' other keys come from five
+fixed by the law's seed: `:writ.spec/other` holding 0, holding a NaN,
+and three drawn as above.
+`(= (dissoc (award m n) :points) (dissoc m :points))` is false of a member
+that holds a NaN under another key, since a NaN is not `=` to itself;
+compare with `same` (see [Types](#types)), as the law above does. `refine` names a record, as `Member`
 above, and carves states out of it, as `Fresh`.
 
 A record whose values have no other keys, quint's and TLA+'s records, a map
@@ -2156,31 +2178,4 @@ A proposition is built from:
   signed fn: in `(forall [k xs] (= (* k (total xs)) (total (scale k xs))))`
   `k` and `xs` take the types `scale`'s `ann` gives those slots. A binder
   that fills slots of two types, or none, needs its type; the check says
-  which. A type is a list, a map or a capitalised symbol, so a binder name
-  is not capitalised.
-- `(exists [x T] P)`
-- `(throws? e)`, true when evaluating `e` throws (lazy seqs in what it
-  returns are realised first). Refer it from `writ.spec` with the rest. An error writ raises, an argument or result that
-  breaks a signature, is not counted: it is rethrown, and the law fails
-  with it, since the law misuses the code rather than finding it throws.
-- any other expression, which holds when it is truthy
-
-A hypothesis no generated input meets, such as `(= a (* 3 (+ b 40)))` when
-a generated `Int` stays within 50 of 0, tests nothing. writ then asks the
-solver for inputs that meet it: where the law is false there, the report
-gives the solver's counterexample, confirmed by running the code; where
-the law is proved, the proof stands on up to three inputs the solver found
-for the hypothesis, and the stand-ins are judged at them too. Only when
-the solver finds none either does the law fail with "the hypothesis never
-held".
-
-A set of integers made by `range` is read as an interval: its members,
-its count, whether it is empty, and its intersection with another range
-come from its bounds, so a law like "two spans overlap when their unit
-sets meet", `(seq (set/intersection (set (range s1 e1)) (set (range s2
-e2))))`, is proved or refuted by the solver. A spec's alias of
-`clojure.set` is read as `clojure.set`.
-
-An `exists` over a `Nat` or `Int` whose body is bounds on it, with the
-spec's own one-expression helpers read through, means the bounds meet:
-`(exists [t Na
+  which. A type is a list, a ma

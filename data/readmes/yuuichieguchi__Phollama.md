@@ -8,7 +8,7 @@ The llama.cpp backend loads GGUF files, supported Hugging Face SafeTensors direc
 
 ![Phollama Web UI showing a conversation and code output](assets/phollama-demo.gif)
 
-*Web UI demo recorded at 1.0× on an M1 Pro Mac with 32 GB of memory and an external USB SSD. The demo shows two browser prompts. See the [benchmark guide](docs/BENCHMARKS.md) for the separate three-turn terminal chat protocol.*
+*Embedded Web UI overview showcasing 475.3 GiB DeepSeek-V4.1-Flash-1214 metrics from a 32 GB M1 Pro Mac + external USB HDD (~50-70 MB/s) + local NVMe cache (2.90 tok/s 3-turn avg decode, 36.95 s 3-turn cold prefill, zero swap). See the [benchmark guide](docs/BENCHMARKS.md) for the cold three-turn terminal chat protocol.*
 
 ## Why Phollama?
 
@@ -118,7 +118,7 @@ Run `Phollama --help` for the full option list. These settings depend on the mod
 | Cache-aware MoE routing (experimental) | `--moe-cache-aware` enables guarded L1/L2 cache-aware expert routing on large MoE models while preserving exact routing on edge layers (off by default). |
 | Reduce KV cache size | `--cache-type-k q8_0 --cache-type-v q4_0` |
 | Reuse prompt prefixes across restarts | `--kv-cache-dir ~/.cache/phollama/kv --kv-cache-max-mib 4096` |
-| Serve several requests | `--parallel 4 --ctx-size 32768` increases the memory required for context. |
+| Serve several requests | `--parallel 4 --ctx-size 32768` increases the memory required for context (`serve` defaults to `--parallel 4`; pass `--parallel 1` on 4 to 8 GiB VRAM GPUs to minimize KV cache VRAM). |
 | Try speculative decoding | Use `--spec-ngram` for repeated text or `--draft-model ./draft.gguf` for a compatible draft model. Gains depend on the workload and verification cost. |
 
 For example, to serve a directory of models with a persistent KV cache, run
@@ -169,6 +169,12 @@ cd Phollama
 make -j
 make test
 ./build/Phollama --version
+```
+
+For NVIDIA CUDA builds on Linux (requires CUDA Toolkit), pass `CUDA=1`:
+
+```sh
+make CUDA=1 -j
 ```
 
 For a PHOTON-only build, use `make photon-only` and `make test-photon-only`.

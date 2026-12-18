@@ -2,9 +2,11 @@
 
 # DiffSynth-WebUI
 
-**A Visual Training Workbench for Diffusion Models**
+**An Open-Source Training WebUI for Diffusion Models**
 
-Dataset Management · AI Auto-Captioning · Visual Training Configuration · Live Monitoring · Post-Training Sampling
+Train and fine-tune image, video, and audio generation models entirely from your browser.
+
+Dataset Management · AI Auto-Captioning · LoRA Training · Real-Time Monitoring · Post-Training Sampling
 
 Built on [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio)
 
@@ -134,7 +136,7 @@ Open the **Datasets** page:
 4. Open the dataset and import your sample files. Supported import methods:
     - Single file
     - Multiple files
-    - Archive (a `.txt` file with the same name as a media file is imported as its prompt)
+    - Archive (place primary media at the archive root or put the entire dataset in one top-level folder. A matching `.txt` file supplies each sample's prompt.)
 5. Write or edit the prompt for each sample, or use **Auto-Caption** to generate captions
 6. Add extra fields such as `edit_image` to each sample as required by the model you are training
 

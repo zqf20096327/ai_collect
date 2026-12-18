@@ -28,6 +28,9 @@ tools of your PC.
   it yourself with one click.
 - See the screen, as a picture or as text, and use the mouse and keyboard.
 - Read visible text with local Windows OCR. Muse receives the recognized text.
+- Know what moves in a game or a drawn page: which way and how fast, in words
+  and without sending pictures. It does not know what the moving thing is, and
+  it takes seconds to act: it is not for games that need fast reactions.
 - Operate supported controls in the background without moving the pointer.
 - Read a whole page or conversation, without pictures, and wait until the
   other side finishes answering.
@@ -39,6 +42,69 @@ tools of your PC.
   that keeps crashing, a finished download.
 - Keep the PC awake while it works, and check whether you are at the PC
   before interrupting you.
+- Read what you copied and leave you a text ready to paste (clipboard).
+- Change the volume and brightness, lock the session and, if you turn it on,
+  sleep, restart or shut down the PC, also at a set time. Shutting down and
+  restarting always ask.
+- Place, minimize, maximize or close windows by name, without clicking
+  around. Closing is a request: the program may ask whether to save.
+
+## Talk to Muse without opening the app
+
+Your Muse's mascot can live loose on the desktop (turn it on in Settings). One
+click opens a **quick chat**, which is also in the tray icon's menu:
+
+- The reply arrives right there, with the pictures Muse creates or sends. Its
+  suggested replies show up as buttons.
+- You can send one picture per message and up to five files, with the clip
+  button, by pasting or by dragging. Details such as where a picture was taken
+  are removed from it; for other files Muse gets the path, and reads them on
+  your PC if it has permission.
+- Links are not visited by themselves: the preview shows when you ask for it.
+- When Muse writes to you, the mascot says it in a comic-style bubble that goes
+  away by itself. Click it to reply.
+- What you write to Muse elsewhere (your phone, the app's chat) shows here
+  too, so the conversation is never left half-told.
+- Everything also stays in your usual chat. A "yes" typed there does not approve
+  permissions: those are asked in the app's window.
+
+With the keyboard, from any program (you choose them in Settings):
+
+- **Open the quick chat**: Ctrl + Alt + M out of the box. Again, it closes.
+- **Snip the screen**: opens the Windows screen snip and leaves the picture in
+  the quick chat, ready for your question. Off by default. The picture also
+  stays in the clipboard, as with any snip.
+- **Dictate with your voice**: opens the quick chat with Windows voice typing
+  (Win + H). Off by default. Your voice is recognized by Windows through
+  Microsoft's service, according to your settings; the app does not record or
+  send audio.
+
+Snip and dictation are also in the quick chat's clip button.
+
+### Routines
+
+In **Routines** you save, with a name, the requests you repeat to Muse and
+send them with one click, or by themselves at a set time every day. The app
+types the request in the chat as if you wrote it, so permissions are the usual
+ones. A routine with a time only goes out if the app is open (the tray counts)
+and Muse is connected at that time; otherwise that day is skipped. Muse cannot
+create or change routines. A routine goes out by itself at most once a day: it
+is noted before it is sent, and if it cannot be noted it is not sent. If the
+app never learns whether Muse received it, the list says so and it is not
+repeated by itself.
+
+Routines carry a seal. One that shows up in the file without you having saved
+it from the app, or that changes outside it, is not sent: the app warns you,
+shows it in full and waits until you say "It's mine" or remove it. The seal
+raises the bar, it is not a wall: another program running under your same
+Windows account could forge it.
+
+<p>
+  <img src="media/screenshots/13-mascot-bubble.png" width="49%" alt="The mascot says Muse's message in a bubble with a time bar">
+  <img src="media/screenshots/14-quick-chat-working.png" width="49%" alt="Quick chat: the mascot shows that Muse is working">
+  <img src="media/screenshots/15-quick-chat.png" width="49%" alt="Quick chat: Muse's reply with suggested answers as buttons">
+  <img src="media/screenshots/16-quick-chat-picture.png" width="49%" alt="Quick chat: a chart Muse made">
+</p>
 
 ## You stay in control
 
@@ -47,7 +113,9 @@ or control: from the ones open now, the installed ones, or by choosing their
 `.exe`. It covers everything: their windows, their files and folders, and
 commands or MCP calls that name them. With any exclusions active, only allowed
 windows can be captured. In files and commands they are recognized by the
-program's name and folders: it is a brake, not a guarantee.
+program's name and folders: it is a brake, not a guarantee. With isolated
+mode (below) it is Windows that denies Muse's commands the data folders of
+those apps.
 
 Password managers and authenticators (1Password, Bitwarden, KeePass, LastPass,
 Authy and others), any browser's password pages (Edge, Chrome, Firefox and
@@ -55,6 +123,78 @@ the rest, read by the tab's address), the files where browsers keep passwords an
 Credential Manager are **blocked by default** for everything: screen, files,
 commands and MCP. You can lift it in the same tab. For commands only their
 text is checked: it is a brake, not a guarantee.
+
+In **Permissions → Closed folders**: one switch for your personal
+folders (Desktop, Documents, Downloads, Pictures, Videos, Music and OneDrive),
+another for the system ones (Windows, Program Files, ProgramData and other
+users' folders) and a list with the ones you choose. They are off by default.
+With a folder closed, Muse cannot read it, search in it or change it, even
+with files set to "without asking", and commands and MCP tools that name it
+are refused. Only you change this, from the app.
+
+How far it goes: for files and searches the lock is exact. In commands and MCP
+the folder is recognized by its path or name, so a convoluted command could
+reach it without naming it; and with mouse and keyboard on, Muse could open a
+file from there in another program. Isolated mode exists so the lock does not
+depend on reading the command.
+
+**Isolated mode** (**Permissions → Isolated mode**, off by default): a sandbox
+inside your own account. Muse's commands, the terminals it opens and the MCP
+servers the app starts run at Windows' Low integrity level and with a barrier
+only they carry. Every closed folder carries a mark that Windows checks
+whenever a file is opened. No other user and no administrator rights are
+needed. With it:
+
+- A command cannot read a closed folder, however it gets there: another path,
+  a link, another program, Explorer, a scheduled task, WMI or WSL. All of that
+  was tried and Windows refused it. It cannot remove the mark either.
+- The app's own data folder (the token, the permissions, the activity) is
+  closed the same way.
+- The data folders of excluded apps and of password managers are closed only
+  to what Muse launches: those apps keep working.
+- Commands can only **write** in your Projects (those not set to read only or
+  closed) and in a temporary folder of their own. They cannot install programs
+  or change Windows settings, and some tools do not work (`ping`, installers,
+  tools that keep a cache in your profile).
+- `curl` and PowerShell and .NET downloads do not work isolated: Windows does
+  not lend its secure connection to an isolated program. git, npm, node and
+  Python do download.
+- A command cannot read the clipboard or the titles of other windows.
+- Administrator commands are off, and whatever Muse writes with the file tools
+  outside your Projects is always asked.
+- If a folder is both a project and the folder of an excluded app, the
+  exclusion wins. A read-only project inside an open one still cannot be
+  written.
+- When you turn it on or change a folder, no command starts until Windows has
+  finished closing the folders.
+- If Windows refuses to close a folder, leaves it half done or refuses to
+  remove the mark later, the app names it and tries again.
+
+What isolated mode does **not** close, and the app tells you according to your
+settings:
+
+- With mouse and keyboard on, Muse acts in your session and can open a file
+  from another program.
+- A command can take a picture of whatever is on screen.
+- A program of yours that an MCP server drives (Blender, Unity, or one reached
+  by address) is not isolated: its tool reads whatever that program can.
+- System folders and the folders where programs are installed (Program
+  Files) cannot be closed this way: they are not yours. The brake still
+  applies to them.
+- The files where a browser keeps its passwords are only closed by Windows if
+  you exclude that browser; otherwise the brake applies.
+- While a folder is closed this way, Store apps (Photos, Media Player) cannot
+  read it on their own either.
+- On a drive without Windows permissions (FAT or exFAT USB, many network
+  drives) the mark cannot be set; the app says which ones.
+- A closed project that is your whole profile or a whole drive is not closed
+  by Windows (other programs would stop working): the app says so, and only
+  the file tools' own closing applies there.
+- Commands inherit the environment variables of your session, with or without
+  isolated mode. If you keep keys in environment variables, a command can read
+  them, unless you turn on "Hide my keys from commands" (below).
+
+Turning it off, or uninstalling the app, removes the marks.
 
 For direct actions you can authorize up to ten operations of the same kind
 in the same window for three minutes. Activating a button or ticking a box
@@ -77,9 +217,10 @@ chat. Pausing Muse revokes the grant.
   words. You can also answer from the chat when you are away from the PC.
 - Activity keeps what was done, when and with what result, with search and
   filters.
-- Out of the box, running commands, reading or changing files and seeing the
-  screen ask every time. Administrator, mouse and keyboard, approvals from the
-  chat and monitoring are off.
+- Out of the box, running commands, reading or changing files, seeing the
+  screen, the clipboard and the PC controls (volume, brightness, lock) ask
+  every time. Administrator, mouse and keyboard, sleep or shutdown, approvals
+  from the chat and monitoring are off.
 
 <p>
   <img src="media/screenshots/08-ask-command.png" width="49%" alt="Muse asks to run a command">
@@ -118,12 +259,23 @@ first.
   with the mouse set to "without asking". It reads what the button says, in
   Spanish or English: it does not see an icon without text, a keyboard shortcut
   or an Enter that sends a message. You can turn it off too.
+- **You can hide your keys from commands** (Permissions, off by default). Some
+  programs keep keys in Windows environment variables (`OPENAI_API_KEY`,
+  `GITHUB_TOKEN`...). When on, the commands, terminals, administrator commands
+  and MCP servers the app starts are born without the variables named or
+  shaped like a key; tools that use them stop finding them. It slows things
+  down, it is not a guarantee: those variables are also in the Windows
+  registry, and reading them from there is always asked, but a contrived
+  command may not name it.
 - **Each project can have its own permissions:** work without asking in one,
   read only in another, keep out of a third.
 - **A pulsing green border surrounds the screen, and Muse has its own cursor**,
   with its mascot beside it if your Muse shares it, while it looks at it or uses the
   mouse and keyboard with the app's own tools. A script or program that Muse
   starts with a command could use the screen without turning it on.
+
+  <img src="media/screenshots/17-muse-cursor.png" width="49%" alt="Muse's cursor with its mascot presses a key, with the green border around the screen">
+  <img src="media/screenshots/18-muse-points.png" width="49%" alt="Muse points at a button and says what it is for">
 - **What the app does not promise.** That brake reads the text of the command:
   it stops mistakes, not a script that hides what it does. The app protects
   its own settings and tells you if they change from outside, but it is not a
@@ -136,6 +288,33 @@ first.
 - What Muse does on your PC is your responsibility. The app comes as is, with
   no warranty (see [LICENSE](LICENSE)).
 - Use your own token and do not share it: it is a credential of your account.
+
+## Project status
+
+So you know what you are installing:
+
+- **It is a personal project**, by one person in their spare time. It is at
+  0.1.x: it changes often and it can fail.
+- **It is written with the help of AI assistants**; the repository history
+  shows it. Every change passes hundreds of automated tests, on the author's
+  PC and on GitHub, before it is published.
+- **It is used daily on a single PC**, with Windows 11 and an x64 processor.
+  It has had little testing on other machines, and none on Windows 10 or ARM.
+- **What the automated tests do not cover:** Bluetooth, WSL, pairing and a
+  real Muse. Those are tested by hand, and not for every version.
+- **Lightly tested in real use:** isolated mode (with test folders and test
+  apps, not real ones), "Hide my keys from commands", timed routines,
+  dictation, the screen snip and the PC controls (volume, brightness, sleep,
+  shut down).
+- **It has no professional security audit.** An internal review was done in
+  December 2026. What it found, what was done about each finding, and which
+  protections are firm and which only slow things down is in
+  [SECURITY.md](SECURITY.md).
+- **Known problems:** on some PC the engine does not start after updating,
+  and the cause has not been found; Diagnostics says the reason it sees.
+  RivaTuner (the FPS counter of MSI Afterburner) can close the chat's built-in
+  browser; the app reopens it by itself. The rest is in the
+  [issues](https://github.com/rody8708/zendrhax-link/issues).
 
 ## Requirements
 
@@ -206,15 +385,37 @@ About the Linux and your Bluetooth:
 |---|---|
 | ![Connection: the pairing assistant and its steps](media/screenshots/00-getting-started.png) | ![The assistant waits for you to add the device from the Muse app](media/screenshots/00b-pair-phone.png) |
 
-After that the app lives in the tray (and, if you want, as a mascot loose on
-the desktop that opens a quick chat with Muse when you click it), starts with Windows if you want, and
-updates itself from Settings when you press the button.
+After that the app lives in the tray (and, if you want, as a mascot on the
+desktop too), starts with Windows if you want, and updates itself from Settings
+when you press the button.
 
 **If it does not connect**, open **Diagnostics** in the app. It checks the
 token, the pairing, the network, the connection to Muse, Bluetooth and the
 rest, says in plain words what is failing and how to fix it, and has a
 **Copy report** button for asking for help. The report has no names, paths,
 tokens or conversations.
+
+**If it says "The engine does not start; see Diagnostics"**, the part of the
+app that talks to Muse closes as soon as it opens. Diagnostics says why
+(another copy open, the antivirus, a half-finished install or an error) and
+what to do.
+
+**To report a bug**, press **Report a problem** in Diagnostics: it copies the
+report and opens the
+[problem form](https://github.com/rody8708/zendrhax-link/issues/new?template=bug.yml)
+on GitHub (you need an account, which is free). Say what happens and paste the
+report. The app sends nothing by itself: you send it.
+
+**If it says "Muse is restarting; it comes back by itself"**, your Muse's server
+said it was restarting: it usually comes back within a couple of minutes without
+you doing anything.
+
+**If it stays on "Waiting for Muse to wake up…"** or "No connection; trying
+again…" and it worked before, your Muse's server may be asleep: Meta suspends it
+at times, and for now does not let a device
+wake it ([open report](https://github.com/facebookincubator/muse-gadget-sdk/issues/701)).
+Open Muse on your phone, on the web or in the app's chat, and the PC connects by
+itself.
 
 ## Screenshots
 
@@ -242,8 +443,19 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
   Windows cannot encrypt them, they are not written to disk. The history hides
   what looks like a password or a key, also when the same value comes back in
   an error. Neither protects you from a program that already runs as you.
+- If you ask for the preview of a link in the quick chat, your PC visits that page
+  and the page sees your IP address. If you do not ask, it is not visited.
 - Once a day the app asks GitHub whether there is a newer version. You can
   turn that off in Settings.
+- What Muse reads from your clipboard reaches Muse, like a file it reads. The
+  app does not store that text or write it to its logs.
+- Dictation is the Windows one: the audio is recognized by Windows with
+  Microsoft's service, according to your settings. The app does not record or
+  send audio.
+- Routines are stored on your PC and go out as your own messages to Muse.
+- "Report a problem" opens GitHub in your browser. The report goes to your
+  clipboard and you paste it: it carries no names, paths or conversations, and
+  the app shows the exact text before copying it.
 
 ## Limits
 
@@ -252,9 +464,18 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
   is free, has no ads, is not in any store and never ships with a token.
 - The SDK has no support from Meta and may change or stop working without
   notice.
-- Muse can send pictures to the chat from the PC, but not other files: that
-  is a limit of the SDK.
+- Pictures can be sent to the chat from the PC, but not other files: that is a
+  limit of the SDK.
+- Meta may suspend your Muse's server, and the PC then shows as not connected
+  until you open Muse.
 - Muse acts with the permissions of your Windows user.
+- The protections against commands (excluded apps, closed folders, the brake,
+  hiding keys) read the text of the command: they stop a mistake, not a
+  command that hides what it does. Only with isolated mode is it Windows that
+  denies access, and that does not cover everything either. The full table is
+  in [SECURITY.md](SECURITY.md).
+- None of this defends against a malicious program already running under your
+  Windows account.
 
 ## For developers
 

@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-1.2.3-brightgreen)](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki/Changelog)
+[![Version](https://img.shields.io/badge/Version-1.2.5-brightgreen)](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki/Changelog)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Wiki](https://img.shields.io/badge/📖-Wiki-blueviolet)](https://github.com/eduardoabreu81/sd-civitai-browser-neo/wiki)
 
@@ -36,9 +36,9 @@ Browse, download, and manage your model library directly inside Forge Neo — mu
 
 ## 🆕 What's New
 
-### v1.2.3 — No Stray Text Boxes On Gradio 6
+### v1.2.5 — More Files of an Installed Version
 
-- **No more empty text boxes under the tab** - on reForge, four boxes labelled "Textbox" that should be hidden showed up at the bottom of the CivitAI Browser Neo tab
+- **Download another file of a version you already have** - when a version ships several files (two training epochs, for example) and one of them is installed, the Local Models tab now lets you download the others. The download button follows the file picked in the File dropdown, the panel opens on the file you have, and the new file is saved next to it instead of replacing it, even with Replace installed on.
 
 The v1.0.x releases (early-access check per version, video previews, safer updates and more) are in the full changelog.
 

@@ -202,6 +202,7 @@ If an SDK is part of a monorepo, its popularity is counted as 0 stars.
 - [Frank-Masciopinto/ironheights](https://github.com/Frank-Masciopinto/ironheights) 📇 - Rule-based static scanner for agent skills (SKILL.md) and MCP configs: flags `curl|sh` or unpinned `npx` launches, literal secrets in `env` and broad filesystem roots, with file/line findings, SARIF and a GitHub Action. Also runs as a local MCP server (`npx -y ironheights mcp`) that checks a skill before install and pins MCP tool descriptions to flag drift.
 - [webinstudio-plugins/webin-mcp-guard](https://github.com/webinstudio-plugins/webin-mcp-guard) 📇 - Offline MCP config (`mcp.json`) secret scanner, unsafe-command auditor, and LLM context token-cost estimator for VS Code, Cursor, Windsurf, CLI, and GitHub Actions with `--fix` auto-remediation, SARIF 2.1.0 output, and a 100%-local browser scanner.
 - [ShmueLior/mcpprobe](https://github.com/ShmueLior/mcpprobe) #️⃣ - Test kit and CLI for .NET MCP servers built with the official C# SDK. In-memory host, assertions, tool-surface snapshots that fail on breaking changes, and lint.
+- [95xp4qk8y5-code/axivault-mcp-toolkit](https://github.com/95xp4qk8y5-code/axivault-mcp-toolkit) 🐍 - Zero-dependency Python CLI and local stdio MCP server (`uvx`) for offline MCP `tools/list` tool-poisoning & hidden-Unicode prompt-injection scanning, `.jsonl` transcript Base64 context-bloat auditing, keyless OSV.dev + FIRST.org EPSS dependency gating, and SSRF-safe HTTP 402 preflight verification.
 
 ### Authorization Testing
 > Resources for testing MCP servers with authentication and authorization
@@ -259,6 +260,7 @@ Public test endpoints:
 - [bradsward/greenlight](https://github.com/bradsward/greenlight) 🐍 - Transparent stdio/HTTP proxy that logs every MCP message to JSONL, with a colorized live trace viewer and a stats command with a CI-usable exit code.
 - [Continuum-AI-Corp/OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) 📇 - Records agent-provider traffic into a local trace library and serves it over MCP (six read-only tools: list, show, checkpoints, graph, replay, compare) so a previous run can be inspected, diffed, and replayed offline.
 - [cooldk/kunavo-examples: mcp-env-presence](https://github.com/cooldk/kunavo-examples/tree/main/mcp-env-presence) 🐍 - Local CLI reporting explicitly named environment variables as unset, empty or present without printing values; checks only its current process, not a running MCP client.
+- [joenayer/computer-use-mini](https://github.com/joenayer/computer-use-mini) 🦀 - Single-binary Rust MCP server and Chrome MV3 extension for background-first signed-in browser, OS accessibility, filesystem, and persistent PTY automation.
 - [daubesonntag-dotcom/daube-agent-bridge](https://github.com/daubesonntag-dotcom/daube-agent-bridge) 🐍 - Universal AI skill compiler and MCP bridge: compile one portable YAML capability spec into MCP plus OpenAI/Codex, Claude, Gemini, DeepSeek, Meta/Llama, and browser integration artifacts. Published in the official MCP Registry with reproducible MCPB releases.
 - [inercia/mcpshell](https://github.com/inercia/mcpshell) 🏎️ - Use shell scripts as MCP tools.
 - [ithena-one/ithena-cli](https://github.com/ithena-one/ithena-cli) 🏎️ - Wraps MCP commands to log interactions locally, facilitating debugging and interaction audits. Optional cloud.
@@ -311,3 +313,4 @@ Public test endpoints:
 
 - [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)
 - [awesome-mcp-clients](https://github.com/punkpeye/awesome-mcp-clients)
+- [open-lists/awesome-mcp-servers](https://github.com/open-lists/awesome-mcp-servers)

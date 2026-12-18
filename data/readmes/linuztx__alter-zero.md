@@ -12,7 +12,7 @@ Use the same tools for cybersecurity research, technical investigation, and ever
 <p>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Built_with-Rust-F5A97F?style=for-the-badge&amp;logo=rust&amp;logoColor=white&amp;labelColor=181825" alt="Built with Rust" height="32"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Platforms-Linux_%7C_macOS_%7C_Windows-89B4FA?style=for-the-badge&amp;labelColor=181825" alt="Platforms: Linux, macOS, and Windows" height="32"></a>
-  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.23.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.23.0" height="32"></a>
+  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.24.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.24.0" height="32"></a>
   <br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-A6E3A1?style=for-the-badge&amp;logo=apache&amp;logoColor=white&amp;labelColor=181825" alt="License: Apache 2.0" height="32"></a>
   <a href="#support-the-project"><img src="https://img.shields.io/badge/Support-Donate-CBA6F7?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white&amp;labelColor=181825" alt="Support Alter Zero" height="32"></a>
@@ -119,23 +119,25 @@ For a manual install, each release publishes a `SHA256SUMS` file beside its arch
 <details>
 <summary><strong>Run it in a Kali Linux container</strong></summary>
 
-`docker/` builds a small headless Kali Rolling image around the latest release, with a working set of command-line tools, for Docker or Podman. One command builds it and starts a container on a folder of yours:
+From your project folder, run the Kali Rolling image from [Docker Hub](https://hub.docker.com/r/linuztx/alter-zero-kali)
+with Docker or Podman. It supports Linux AMD64 and ARM64.
+Host networking lets you open the agent's development servers on
+`localhost` and lets the container reach your local services. On Docker
+Desktop 4.34+, enable host networking or
+[use bridge mode](docker/README.md#publish-selected-ports-in-bridge-mode).
 
 ```bash
-docker/build.sh ~/projects/site              # add --engine podman for Podman
-docker exec -it -e TERM -e COLORTERM -e TERM_PROGRAM -e KITTY_WINDOW_ID -e TMUX \
-  alter-zero-kali alter-zero
+docker run --rm -it --network host \
+  --cap-drop NET_RAW --security-opt no-new-privileges \
+  -e TERM -e COLORTERM -e TERM_PROGRAM -e KITTY_WINDOW_ID -e TMUX \
+  -v alter-zero-home:/root --mount type=bind,src="$PWD",dst=/workspace \
+  docker.io/linuztx/alter-zero-kali:latest alter-zero
 ```
 
-Outside a multiplexer, the `-e` flags hand over your terminal's identity so
-pictures render as real images rather than half-blocks. The
-[container guide](docker/README.md) covers workspaces, the published ports,
-pasting images, and adding tools.
-
-Inside tmux, enable `allow-passthrough` on the host and explicitly select the
-outer terminal's image protocol for that `docker exec`; the
-[tmux instructions](docker/README.md#pictures-in-your-terminal) include a
-ready-to-run Podman example.
+Edits in `/workspace` change files in the current folder. The named volume
+keeps sign-ins and sessions when you quit. With rootful Docker on Linux,
+new files can belong to root. See the [container guide](docker/README.md)
+for version tags, the clipboard and [pictures inside tmux](docker/README.md#pictures-in-your-terminal).
 
 </details>
 
@@ -244,7 +246,10 @@ Save its key with `/login` (this one is read from `GROQ_API_KEY`), then choose a
 
 ### Follow the work as it happens
 
-- **Readable file changes.** Numbered, syntax-highlighted file views and diffs highlight the characters that changed, so edits are easy to review.
+- **Readable file changes.** Numbered, syntax-highlighted file views and diffs highlight the characters that changed. Open [`/diff`](docs/slash-commands/diff.md) to review staged, unstaged, and untracked Git changes in a full-screen viewer.
+
+  <img alt="Alter Zero's full-screen Git changes viewer, with changed files on the left and highlighted additions to README.md on the right" src="assets/alter-zero-diff.png" width="100%" />
+
 - **Live commands and task progress.** Command output streams into the conversation, long results collapse into expandable previews, and a checklist tracks multi-step work.
 - **Parallel and background work.** Tool batches are announced before execution. Move a running command to the background with **Ctrl+B**, then use **Down** from an empty composer to inspect or stop it.
 - **Decisions in context.** Inline questions support multiple-choice and free-text answers. Send a message with **Enter** to steer the running turn, or use **Tab** to queue a follow-up.
@@ -264,6 +269,9 @@ Save its key with `/login` (this one is read from `GROQ_API_KEY`), then choose a
 - **Skills.** Add reusable `SKILL.md` folders, mention one with `$`, or browse them with `/skills`. Built-in `skill-creator` helps you write your own; `web-search` searches the web and reads pages through Keenable with no key, with Exa, Parallel, Tavily and Jina Reader as fallbacks; `jina-reader` reads public webpages and PDFs through Jina Reader; `yt-dlp` guides media downloads with the separately installed CLI; `alter-zero` answers questions about Alter Zero itself from its docs and drafts bug reports for you to check and submit.
 - **Public tunnels.** The built-in `flaredantic` skill guides you through exposing a local service via Cloudflare, Microsoft Dev Tunnels, or Serveo using the separately installed `flare` CLI. A tunnel makes the service publicly reachable; review what you expose.
 - **Image generation.** Signed in with ChatGPT, any model can make and edit images through the built-in `imagegen` tool and skill, ported from Codex, on your ChatGPT plan. See [image generation](docs/tools/imagegen.md).
+
+  <img alt="Alter Zero showing three generated illustrations for an anime-inspired travel site inline in the terminal: a train at dusk, a forest shrine, and a lantern-lit waterfront" src="assets/alter-zero-imagegen.png" width="100%" />
+
 - **MCP servers.** Connect tools over stdio, HTTP, or SSE, including remote servers with OAuth. Manage connections with `/mcp` or `az mcp`.
 - **Plugins.** Install Agent Plugins, Claude Code plugins and Codex plugins from any marketplace — a GitHub repository, a git URL or a directory — with `/plugins` or `az plugin`. A plugin's skills, agents, hooks and MCP servers join yours, and nothing of it runs until you have trusted it. See [plugins](docs/guides/using-plugins.md).
 - **Hooks and project instructions.** Use `hooks.json` to approve, reject, or adjust tool calls and supply context. `AGENTS.md` files carry your project's conventions; `/init` helps create one.
@@ -281,8 +289,10 @@ The guides cover each in turn: [skills](docs/guides/using-skills.md), [subagents
 - **Rich output.** Stream Markdown, tables, highlighted code, and collapsible reasoning blocks, with clickable URLs and file paths in supported terminals.
 - **Inline images.** Paste screenshots with **Ctrl+V**. Images render natively in kitty, Ghostty, iTerm2 and WezTerm, with a character-based fallback elsewhere.
 - **Inspect the session.** **Ctrl+O** opens the expanded transcript; **Ctrl+D** shows the context sent to the model. Start a line with `!` for a shell command or use `@` to pick a file.
-- **Live customisation.** Preview eleven themes with `/theme`, six animated mascots with `/mascot`, and nine spinner styles with `/spinner`. `/settings` brings the remaining controls together in a searchable menu.
-- **Works with herdr.** In a [herdr](https://herdr.dev) pane, the sidebar shows when the agent is working, waiting on your approval, or done, and a restarted herdr resumes the conversation. There is nothing to set up.
+- **Live customisation.** Preview eleven themes with `/theme`, six animated mascots with `/mascot`, and nine spinner styles with `/spinner`. In `/settings`, choose whether your terminal tab shows the thread and project, just the thread, or its own title.
+- **Works with herdr.** In a [herdr](https://herdr.dev) pane, the sidebar shows when the agent is working, waiting on your approval, or done, and a restarted herdr resumes the conversation. In a [herdr-core](https://herdr.dev/core) terminal, `hc` shows the same states under the agent's name. Herdr Desktop shows the same thread and project title as your terminal. A [local session](docs/guides/configuration.md#working-inside-herdr) automatically adds the Crest icon and an Alter Zero launcher to Herdr Desktop.
+
+  <img alt="Alter Zero in Herdr Desktop, with its Crest icon and the thread title in the agents list, the tab and the pane header" src="assets/herdr-desktop.png" width="100%" />
 
 ## Commands & shortcuts
 

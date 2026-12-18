@@ -24,7 +24,7 @@ Native Rust alternative to Electron coding-agent apps, built on [Rune](https://g
 - **Tiny and native.** GPU-accelerated on Apple Metal on macOS and native on Linux and Windows. Under 30 MB background engine, ~0% idle CPU, and idle pi processes stop after 5 minutes.
 - **Desktop, quick window, and phone.** Full window grouped by project, a floating quick window on <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd>, and an end-to-end encrypted phone web app with push notifications ([self-hostable relay](relay/README.md)).
 - **Local sessions, no lock-in.** Reads pi's own JSONL session files directly (including sessions started in terminal pi) with no accounts, analytics, or duplication.
-- **Optional agent tools.** Toggle **Tool routing**, **Background jobs**, **Second opinion**, **Browser use**, and **Computer use** in Settings.
+- **Optional agent tools.** Toggle **Codemode only**, **Background jobs**, **Second opinion**, **Browser use**, and **Computer use** in Settings.
 
 ## Resource usage
 
@@ -59,9 +59,18 @@ Choose **Link new phone** in Settings and scan the QR code to sign in with a pas
 
 </details>
 <details>
+<summary><b>How do I enable dictation?</b></summary>
+
+Turn on **Settings → General → Dictation**. [Sten](https://github.com/iyazerski/sten) downloads [Ribbon 1 Clean](https://huggingface.co/OpenWhispr/ribbon-1) if needed. Your computer transcribes up to five minutes at a time, including audio from a linked phone. Turning dictation off stops the worker and keeps the model for other apps.
+
+- **Mac:** Apple silicon, macOS 14 or newer (~556 MB).
+- **Linux and Windows:** x64 Linux or WSL with glibc 2.38 or newer, such as Ubuntu 24.04 (~508 MB). On Windows, Piron records from your Windows microphone and transcribes in WSL.
+
+</details>
+<details>
 <summary><b>What's different on Linux and Windows?</b></summary>
 
-Linux and Windows ship without macOS dictation, Computer use, or Open at login. On Windows, the engine and pi run in WSL.
+Computer use and Open at login are only available on macOS. On Windows, the engine and pi run in WSL.
 
 </details>
 <details>
@@ -74,7 +83,7 @@ Linux and Windows ship without macOS dictation, Computer use, or Open at login. 
 
 ## Build from source
 
-Requires [Rust](https://rustup.rs) and [Bun](https://bun.sh).
+Requires [Rust](https://rustup.rs) and [Bun](https://bun.sh). Linux desktop builds also need ALSA development headers (`libasound2-dev` on Ubuntu). `make engine` downloads the [pinned Sten binary](scripts/sten.sh) on supported platforms, not the dictation model.
 
 ```sh
 make test

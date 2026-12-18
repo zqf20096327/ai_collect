@@ -11,6 +11,7 @@ dependencies, and plugs into Claude Code, Claude Desktop or any MCP client.
 ```
 pip install engram-mind            # the package; you import it as engram
 pip install "engram-mind[meaning]" # adds meaning search (fastembed + numpy)
+pip install "engram-mind[rust]"    # adds the compiled core (Linux), for big memories
 claude mcp add --scope user engram -- uvx engram-mind --store ~/.engram/memory.engram
 ```
 
@@ -152,7 +153,7 @@ included; `benchmarks/` has the runners so you can test on yours.
 
 ## Status
 
-A prototype (0.12.0): 335 tests pass, the file format may still change, and it
+A prototype (0.14.0): 369 tests pass, the file format may still change, and it
 has been used by one person so far. Python 3.10+. MIT license. Issues and
 ideas are welcome.
 
@@ -379,6 +380,63 @@ with mind.session() as s:        # work in a branch, merge back at the end
   and answers only this computer (127.0.0.1). At 1,000,000 notes it takes
   about 8 s to open, then every view under 1 s.
 
+- **Faster recall** (0.13): the loops a recall spends its time in (gist
+  distances, 8-bit dot products, strength decay, word scores) run in the
+  Rust core when it is installed, and in numpy otherwise, with the same
+  answers. Meaning vectors are kept in 8 bits with a scale per vector
+  instead of 16-bit floats: the vector file is about half the size
+  (829 MB to 449 MB at 1,000,000 notes). Recall at 1,000,000 notes with
+  meaning search went from 85 ms to 49 ms (median); LongMemEval stayed at
+  91.9% without the reranker. Old vector files are still read.
+
+- **Reranker only when it matters** (0.13): the reranker is asked only when
+  the best notes are close (the best leads the third best by less than
+  `rerank_gap=0.25`). On LongMemEval's held-out half it skipped the
+  reranker on 39% of questions at the same 93.5%. `rerank_gap=None` asks
+  it every time.
+
+- **Instant open** (0.13): closing a memory (or ending a batch) rewrites the
+  file whole once the saves appended to it pass a tenth of the rest, so the
+  next open reads one snapshot instead of replaying many saves. A
+  1,000,000-note store opens in 0.14 s instead of 0.9 s; the rewrite takes
+  a few seconds at that size, once per tenth of growth.
+
+- **Embedding in the background** (0.13, with meaning search): notes are
+  embedded on a thread of their own as they are written, so a recall right
+  after writing doesn't wait for the model. With bge-small, a recall after
+  writing 5 notes went from about 230 ms to 43 ms.
+  `embed_in_background=False` turns it off.
+
+- **Sharper binary search** (0.14, past 50,000 notes): each vector's
+  1-bit gist (the sign of each number) is now scored against the query's own
+  numbers instead of counting the bits that differ from the query's gist.
+  That ranks the true neighbours so much higher that recall rereads 2,000
+  full vectors from disk instead of 5,000 and still matches an exact search
+  more often (on 89,537 real messages: the same top 10 as exact for 467 of
+  470 questions, against 464). At 1,000,000 notes, recall went from 49 to
+  46 ms and peak memory from 745 to 608 MB.
+
+- **Word search in any language** (0.14): words with accents stay whole and
+  match however they're typed ("città" and "citta" are one word; before, the
+  accented letter cut the word short), other alphabets are searched instead
+  of dropped, and Chinese, Japanese and Korean text is read in pairs of
+  characters. A few other languages' commonest words are skipped like
+  English ones. English results are the same as before.
+
+- **Faster upkeep** (next): the work that compares every note with every other
+  (`similar`, `corrections`, and so `dedupe(near=True)` and `sleep`) runs in
+  the Rust core: each note's words become a short sorted list of numbers once,
+  and the comparisons walk those lists. At 1,000,000 notes, `corrections` went
+  from 385 s to 17 s, `similar` from 44 s to 6 s and the sleep preview from 49
+  s to 12 s, with peak memory down from 2.9 GB to 1.6 GB. Adding notes to the
+  word index and packing its copy on disk run in the core too (importing
+  300,000 notes: 48 s to 27 s), its copy is compressed faster (closing a
+  1,000,000-note memory: 7.9 s to 1.7 s), and `briefing` sorts only the notes
+  it can show (1.2 s to 0.8 s). The answers are the same to the last bit, with
+  or without the core; notes in other languages give the same answers too;
+  LongMemEval gave the same answer to every question (91.9% with meaning
+  search, 93.5% with the reranker).
+
 ### Connect it to an AI client
 
 Install once on the computer that runs the client:
@@ -431,3 +489,20 @@ what was known at a commit, fading of stale notes, and pins (`pin`,
 `engram-memory-upload.zip` from the release in the Claude app's Upload a plugin
 screen), and `claude-plugin/simulate.py` for
 the simulated sessions that test it.
+
+## An opencode plugin
+
+`opencode-plugin/` holds `opencode-engram-mind`, the same memory for
+[opencode](https://opencode.ai): it registers the Engram server, briefs the
+model when a session starts, shows the notes linked to a file when it's edited,
+logs each session and asks once to save a note after a big change. It shares
+`.git/engram/` with the Claude Code plugin, so both tools see one memory. It
+carries Engram inside and needs only Python 3.10 or newer (on Windows it finds
+`py -3`). One command installs it for every project:
+
+```
+opencode plugin opencode-engram-mind -g
+```
+
+or, from a clone, `opencode plugin ./engram-mind/opencode-plugin -g`. See
+`opencode-plugin/README.md` for options.

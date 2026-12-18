@@ -1,15 +1,15 @@
 # Soulsteads Agent Workboard
 
+![Agent Workboard — See who owns the next step.](assets/masthead.svg)
+
+**[Quickstart](#quickstart) · [Operations](docs/operations.md) · [All guides](docs/guide.md)**
+
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads-agent-workboard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads-agent-workboard/actions/workflows/ci.yml)
-
-[Documentation](docs/operations.md)
 
 **Keep agent work visible and actionable in a local, auditable board.** Workboard helps teams track tasks and coordinate agent execution without hiding the underlying state.
 
 **Scope:** Workboard coordinates task ownership and status; Forge executes workflows. Use Workboard to decide what should be done and who owns it, then follow [Operations](docs/operations.md) to configure and run the board.
-
-[Operations](docs/operations.md) · [Architecture](docs/ARCHITECTURE.md) · [Validation](docs/validation.md)
 
 ## What you can do
 
@@ -100,12 +100,27 @@ All screenshots use a disposable demo workspace. To regenerate them, see
 
 ## Quickstart
 
-Prefer Docker or Podman? See the [container deployment guide](docs/containers.md).
+Run this on Linux:
+
+```bash
+(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash -s -- --install-service)
+```
+
+The installer starts your local Workboard and shows you a link and a sign-in
+key. Open the link, sign in, and choose **Create issue**. No model or
+database server needed.
+
+[Other ways to install](docs/operations.md#quickstart-options) ·
+[Docker or Podman](docs/containers.md)
+
+### Seed an example board from the CLI
+
+Use a separate disposable database for this multi-agent example.
 
 You need Rust's stable toolchain and a C compiler. SQLite is bundled; Node.js and
 Python are not runtime dependencies.
 
-### 1. Install
+#### 1. Prepare a disposable example
 
 From this repository:
 
@@ -118,7 +133,7 @@ export WORKBOARD_ACTOR="coordinator"
 Use an absolute database path so every local process opens the same board. Its
 parent directory must already exist.
 
-### 2. Create a workspace
+#### 2. Create a workspace
 
 Run these commands in a fresh database, with `WORKBOARD_API_KEY` unset:
 
@@ -135,7 +150,7 @@ Identities and project keys are stable: duplicate registrations and creations
 return a conflict. For an existing board, start with `agent_list`, `project_list`,
 and `board` instead.
 
-### 3. Issue a key and open the dashboard
+#### 3. Issue a key and open the dashboard
 
 ```bash
 soulsteads-workboard run '{"op":"api_key_create","agent":"forge","label":"Forge workstation"}'
@@ -288,8 +303,8 @@ soulsteads-workboard run '{"op":"issue_search","query":"lease timeout state:read
 | `-flaky` `-"known issue"` | Exclude matches across all alternatives. Put a positive term immediately after `OR`; for example, `packing OR shipping -draft`. |
 | `AG-12` | An issue key. |
 | `state:ready` `kind:bug` `priority:high` | Structured filters, combined with AND. Values are those of the JSON API; `in-progress` is accepted for `in_progress`. |
-| `project:AG` `sprint:ID` `parent:AG-1` `label:rust` | More filters. Quote a value with spaces: `label:"needs review"`. |
-| `assignee:forge` `assignee:none` | Owned by an agent, or unassigned. |
+| `project:AG` `sprint:ID` `parent:AG-1` `label:rust` | More filters. Quote a value with spaces: `label:"needs review"`. Double a literal quote inside: `label:"triage ""urgent"" queue"`. |
+| `assignee:forge` `assignee:none` | Owned by an agent, or unassigned. Quote a special-looking ID literally: `assignee:"unassigned"`. |
 | `is:actionable` | Ready to start: ready, not an epic, unblocked, and with an open parent if it has one. |
 
 Each result has the `issue`, a `score` (higher is better), and a `snippet` with the
@@ -507,12 +522,23 @@ scripts/build-deb.sh dist/debian
 
 The package installs `soulsteads-workboard` under `/usr/bin` and preserves the release
 license and dependency notices. Install it with `sudo apt install ./dist/debian/*.deb`
-from the checkout. Installation does not create or start a service. A build
-reflects the build host’s library ABI; use one of the stated distributions for
+from the checkout. Installation does not create or start a service. A build reflects the build host’s library ABI; use one of the stated distributions for
 portable artifacts. Published releases include `.deb` packages and Linux archives
 for amd64 (x86-64) and arm64 (64-bit ARM), with one `SHA256SUMS` file. Pull requests
 and manual runs provide both `.deb` files as CI artifacts without publishing a
 release. Choose the package that matches `dpkg --print-architecture`.
+
+## macOS archive qualification
+
+The CI workflow builds a private Apple Silicon (`arm64`) archive candidate on a
+native macOS runner. It verifies the archive checksum, extracts and runs the
+packaged executable, and performs one initial project creation/read-back against
+a disposable SQLite database. CI verifies the archive and its `SHA256SUMS` file on
+the runner; they are not uploaded or retained after the job and are not release
+assets or supported downloads. Archive creation preserves the project and
+third-party dependency notices. It does not install, register, or start a service.
+The builder is `scripts/build-macos-bundle.sh` and requires an existing scratch
+folder on an Apple Silicon Mac.
 
 ## License
 

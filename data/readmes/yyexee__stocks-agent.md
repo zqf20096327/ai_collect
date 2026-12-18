@@ -637,3 +637,5 @@ This software is for research and education. It is not investment advice, and no
 ## 📜 License
 
 [MIT](LICENSE)
+
+<!-- Last updated: 2026-12-18 -->

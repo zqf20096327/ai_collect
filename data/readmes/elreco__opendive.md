@@ -8,7 +8,7 @@
 
 OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. Ask it to work across the apps you already use. It can read a window, click a control, move between apps and type a reply. Simple commands run locally. For longer tasks, connect ChatGPT through Codex, talk to Gemini Live or run [Ollama and Whisper offline](docs/local.md).
 
-**[Download OpenDive](https://elreco.github.io/opendive/download/)** · [Quick start](#quick-start) · [Français](docs/languages/fr.md) · [74 languages](docs/languages/README.md) · [Release notes](https://github.com/elreco/opendive/releases)
+**[Download OpenDive](https://elreco.github.io/opendive/download/)** · [Quick start](#quick-start) · [Français](docs/languages/fr.md) · [74 languages](docs/languages/README.md) · [Changelog](https://github.com/elreco/opendive/releases)
 
 > “Find the studio gear that arrived this week. Add it to my expenses and draft a reimbursement email. Leave it in Drafts.”
 
@@ -29,6 +29,8 @@ OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. 
 
 ## Quick start
 
+**Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
+
 1. **Try the bar.** Choose **Skip for now**, enter `label Hello` and press Enter. Try `open downloads`. Both work without an account.
 2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking.
 3. **Preview an action.** Turn on **Settings → Preferences → Simulate actions** and ask for a change. OpenDive shows the first group of proposed actions without executing them. Turn simulation off to run a task.
@@ -43,7 +45,9 @@ Use the [local MCP server](docs/mcp.md) with a stdio client. Each screen image a
 
 | While you work | What happens |
 | --- | --- |
-| **Change request** | Correct a running text or transcribed request. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
+| **Background work** | In Settings → Preferences, choose **Find background windows** and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
+| **Action review** | Review predictable steps together in a [native Cua sequence](docs/cua-driver.md#native-sequences). With local Whisper, you can optionally answer routine prompts by voice. [Review settings and limits](SECURITY.md) |
+| **Change request** | Edit a running request or interrupt by voice. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
 | **A window changes** | Before sending input, OpenDive can wait for focus to settle or ask the model to look again. It drops stale coordinates. An uncertain click or changed text field can still stop the task. |
 | **An app name is approximate** | OpenDive asks you to confirm a unique inferred match. If several apps fit, use a more specific name. |
 | **Session activity** | Inspect up to 50 recent requests in Preferences. Check steps, durations and any usage or costs returned by the provider. Clear the list or quit to discard it. |
@@ -71,19 +75,24 @@ Use the [local MCP server](docs/mcp.md) with a stdio client. Each screen image a
 
 ## Choose a connection
 
-In **Settings → Connection**, start with the suggested models. **All compatible** expands a long list and keeps your selection when you collapse it. Suggestions use provider capabilities and your saved choice. They are not speed benchmarks. **Voice input** means the model can receive speech. It does not imply continuous video or spoken replies.
+In **Settings → Connection**, start with the suggested models. You can save a separate preference note for each provider in **Settings → Preferences**. **All compatible** expands a long list and keeps your selection when you collapse it. Suggestions use provider capabilities and your saved choice. They are not speed benchmarks. **Voice input** means the model can receive speech. It does not imply continuous video or spoken replies.
 
 | Goal | Start here |
 | --- | --- |
 | Talk while the screen changes | [Gemini Live, OpenRouter Live or OpenAI Realtime](https://elreco.github.io/opendive/guides/voice/) for native audio. Check the screen indicator for the active sharing mode. |
-| Ask about a screenshot | [ChatGPT via Codex](https://elreco.github.io/opendive/guides/) or a vision model through OpenRouter API, OpenAI API, Vercel AI Gateway or a compatible endpoint. |
+| Use Claude | [Choose a compatible Claude model](https://elreco.github.io/opendive/guides/voice/#can-i-use-claude) with an OpenRouter, Vercel AI Gateway or TrustedRouter key. Use local Whisper to speak. Gateway charges apply. |
+| Ask about a screenshot | [ChatGPT via Codex](https://elreco.github.io/opendive/#chatgpt) or a vision model through OpenRouter API, OpenAI API, Vercel AI Gateway or a compatible endpoint. |
 | Keep processing on this computer | [Local setup](docs/local.md) with a local vision model and Whisper for speech recognition. |
 
 **Live screen** can keep sending images when the microphone is muted. **Snapshots** sends images with requests and actions. Use **Stop** to end a session. Simulation can still send data to a provider. Set **Speak replies** and the voice in **Connection**. Speech recognition and spoken replies are separate choices.
 
-## What's new in 1.3
+## Speed and accuracy
 
-Ask for a task in one window and review the proposed steps together. Supported models can use [native Cua sequences](docs/cua-driver.md#native-sequences), check results, and inspect what ran if a check fails. For routine prompts, you can optionally answer by voice with local Whisper. [Review settings and limits](SECURITY.md) · [Measured timings](docs/latency.md)
+Both models ran the same ten tasks in simulated Windows apps. Each task required two correct clicks and a fresh confirmation code.
+
+[![Median first click, total time and success rates for ten shared OpenDive tasks](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
+
+[Explore each result](https://elreco.github.io/opendive/#latency) · [50-task benchmark](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
 
 ## Local commands
 
@@ -128,12 +137,14 @@ npm run driver
 npm start
 ```
 
-Run `npm run check` for the project checks and `npm run smoke` for the Electron smoke test. [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/elreco/opendive/issues/new?template=bug.yml)
+Run `npm run check` for the project checks and `npm run smoke` for the Electron smoke test.
+
+[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/elreco/opendive/issues/new?template=bug.yml)
 
 <p align="center">
   <a href="https://github.com/elreco/opendive/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/elreco/opendive/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
-  <a href="docs/linux.md"><img alt="Omarchy setup" src="https://img.shields.io/badge/Omarchy-Hyprland-165d74"></a></p>
+  <a href="docs/linux.md"><img alt="Hyprland setup" src="https://img.shields.io/badge/Hyprland-XWayland-165d74"></a></p>
 
 ## Credits
 

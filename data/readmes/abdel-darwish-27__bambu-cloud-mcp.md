@@ -7,9 +7,9 @@
 
 # Bambu Cloud MCP
 
-Find a model on MakerWorld, check how it will print, slice it with your Bambu Studio presets, and send it from your assistant. **Your printer stays in cloud mode, so Bambu Handy keeps working.**
+Find a model on MakerWorld, check how it will print, slice it with your Bambu Studio presets, and send it from your assistant. **Your printer stays in cloud mode, so Bambu Handy keeps working.** It reads every AMS tray and prints in one colour or several.
 
-[Quick start](#quick-start) · [See the workflow](#from-model-to-print) · [Compatibility](docs/compatibility.md) · [Star history](#star-history)
+[Quick start](#quick-start) · [See the workflow](#from-model-to-print) · [AMS and multi-colour](#ams-and-multi-colour) · [Compatibility](docs/compatibility.md) · [Star history](#star-history)
 
 <img src="docs/bed-inspection-photos.png" width="100%" alt="Real frames from an X1 in cloud mode: just homed, the toolhead hides the back of the plate; after lowering the bed 30 mm the plate is in clear view">
 
@@ -17,7 +17,9 @@ Find a model on MakerWorld, check how it will print, slice it with your Bambu St
 
 ## Quick start
 
-On **Linux**, install Bambu Studio from Flathub and sign in. You’ll also need Node.js 18+, `make`, `g++`, `curl`, `ffmpeg`, and Python 3 with Pillow.
+On **Linux**, install Bambu Studio from Flathub and sign in ([tested versions](#compatibility)). You’ll also need Node.js 18+, `make`, `g++`, `curl`, `unzip`, `ffmpeg`, and Python 3 with Pillow.
+
+A standalone Bambu Studio (AppImage or native install) also works: it is used when `bambu-studio` is on your `PATH` and either `flatpak` is absent or Bambu Studio is not installed as a Flatpak. Override detection with `BAMBU_STUDIO_BIN` (binary), `BAMBU_STUDIO_CONFIG` (config folder, default `~/.config/BambuStudio`) and `BAMBU_STUDIO_RESOURCES` (resources folder with `cert/slicer_base64.cer`; extracted automatically from an AppImage). `setup:signing` (pause, resume and stop in cloud mode) still needs the Flatpak.
 
 ```bash
 git clone https://github.com/abdel-darwish-27/bambu-cloud-mcp.git
@@ -60,12 +62,14 @@ preview highlights partly supported triangles in full.
 
 ### 03 · Confirm, print and watch
 
-Run `preflight_print` to see the selected plate, the matched AMS tray and a filament check. `print_file` only accepts the `preview_id` that preview returns, for the same file, printer, plate and tray, once, within 10 minutes. Nothing prints that wasn't sliced and shown first, even if your client auto-approves tool calls. Confirm the printer, material, tray and a clear bed before sending. Once a job starts, check progress, alerts and available camera stills in the assistant, or switch to Handy.
+Run `preflight_print` to see the selected plate, the matched AMS tray and a filament check. `print_file` only accepts the `preview_id` that preview returns, for the same file, printer, plate and trays, once, within 10 minutes. Nothing prints that wasn't sliced and shown first, even if your client auto-approves tool calls. Confirm the printer, material, tray and a clear bed before sending. Once a job starts, check progress, alerts and available camera stills in the assistant, or switch to Handy.
 
 - **Check the spool:** `preflight_print` previews a sliced plate and suggests a tray only if the printer reports one matching material and colour. Supply `remaining_g` and an explicit tray to compare your estimate of net filament left with the slicer's estimate. Without both weights, sufficiency is unknown.
+- **Print in several colours:** map each filament on the plate to an AMS tray with `ams_mapping`. See [AMS and multi-colour](#ams-and-multi-colour).
+- **Many parts, one plate:** `slice_for_print` auto-arranges and says when parts spill onto a second plate. To keep them together, lay them out in one STL or 3MF and pass `arrange: false`.
 - **Make another:** `save_print_recipe` keeps a local copy of the exact sliced 3MF, selected plate, printer and previous tray. `list_print_recipes` finds saved names. `prepare_reprint` checks the archived file and current AMS before showing a new preview. Keep separate names for different versions.
 
-These checks and recipes support single-filament plates. They never upload or start a print. Confirm the actual spool and a clear bed before sending.
+Spool weight checks (`remaining_g`) and recipes support single-filament plates. They never upload or start a print. Confirm the actual spool and a clear bed before sending.
 
 > Find a cable organiser on MakerWorld, check the overhangs, slice it in PLA and show me the plate before printing.
 
@@ -76,11 +80,44 @@ These checks and recipes support single-filament plates. They never upload or st
 | --- | --- |
 | Models | `makerworld_search`, `makerworld_model`, `makerworld_download`, `analyze_model` |
 | Slicing and printing | `slice_for_print`, `preview_plate`, `preflight_print`, `print_file`; `start_print` and `start_prints` for SD files in LAN mode |
-| Monitoring | `get_status`, `get_version`, `print_history`, `camera_snapshot`, `check_bed_clear`, `bed_inspection_capabilities` |
-| Control | `pause_print`, `resume_print`, `stop_print`, `set_light`; additional hardware, AMS and G-code controls in LAN mode |
+| Monitoring | [Direct X2D snapshots](#direct-x2d-snapshots), `get_status`, `get_version`, `print_history`, `camera_snapshot`, `check_bed_clear`, `bed_inspection_capabilities` |
+| AMS | `get_status` (every unit and tray), `preflight_print` tray check, `print_file` with `ams_slot` or `ams_mapping`; `change_filament` and `unload_filament` in LAN mode |
+| Control | `pause_print`, `resume_print`, `stop_print`, `set_light`; additional hardware and G-code controls in LAN mode |
 | Files and fleet | `list_files`, `upload_file`, `download_file`, `delete_file`, `list_printers`, `add_printer`, `remove_printer`, `reconnect_printer` |
 
 </details>
+
+## AMS and multi-colour
+
+The assistant knows what's loaded in every AMS and checks it against the slice before anything prints.
+
+<img src="docs/ams.png" width="100%" alt="get_status lists AMS 1 trays A1 to A4 with material and colour; preflight_print maps filament 1 to tray A1 and warns that the colour differs from the slice">
+
+- **See every tray:** `get_status` names each unit (AMS A to D, AMS HT) and lists every tray with material, colour, remaining % on RFID-tagged spools, plus the unit's temperature, humidity and drying status, the external spool and which tray is feeding.
+- **Checked before printing:** `preflight_print` reads which filaments the plate uses, suggests a tray for each one only when exactly one matches material and colour, and warns when what's loaded differs from the slice. Pass `ams_slot` to `slice_for_print` as well and the slice takes that tray's live colour, so the check compares like with like.
+- **One colour:** pass `ams_slot` (0 = A1, 1 = A2 ... 15 = D4).
+- **Several colours:** pass `ams_mapping` from the project filament number, as Bambu Studio shows it, to a tray, one entry for each filament the plate uses. For example, `{"2": 9, "5": 3}` takes filament 2 from C2 and filament 5 from A4. `preflight_print` refuses a mapping with a missing or unused filament, and `print_file` must repeat the mapping it showed. The job goes out with the same `ams_mapping` and `ams_mapping2` arrays Bambu Studio sends.
+- **Up to four AMS units** (16 trays) per printer.
+
+**Tested so far**
+
+- X1 with one AMS: status, tray checks, and sending a job with a mapping.
+- H2C with four AMS 2 Pro units (community): status, and a real three-colour print through `print_file` (filaments 1, 8 and 16 from D1, B3 and D4, on both extruders) that finished cleanly.
+
+**Not yet**
+
+- Dual-nozzle printers: Bambu Studio also sends a `nozzle_mapping`. This server leaves it empty; on the H2C the printer picked the extruders itself, but other dual-nozzle models are untested.
+- Setting a tray's filament type and colour from the assistant is [up for grabs](https://github.com/abdel-darwish-27/bambu-cloud-mcp/issues/3).
+
+## Direct X2D snapshots
+
+**Get a 1080p chamber photo over your LAN, even with LAN Only Liveview off.** Studio can stay closed. You don’t need a Bambu Cloud login or an SD recording, and you can keep using Handy.
+
+Call `camera_snapshot` with `{"printer":"your-printer-id","source":"preview"}`. It reads the X2D's preview JPEG directly, skipping video startup. The printer supplies no capture timestamp, so the result says “Age unknown”. Bed checks never use this image. Omit `source` for the usual live and recording paths.
+
+- Build with `make -C agent bambu_preview` and `npm run build`. Use the printer's private IPv4 address, serial and LAN access code. Ports 8883 and 6000 must be reachable.
+- On macOS the helper uses the standard Bambu Studio installation. On Linux it looks for the Flatpak user's networking plugin. Set `BAMBU_PREVIEW_CA` to the absolute path of Studio's `printer.cer` (under `files/share/BambuStudio/cert/` in the Flatpak installation). If needed set `BAMBU_PREVIEW_PLUGIN` to the absolute path of your trusted Studio networking library with its dependencies alongside.
+- Tested on an X2D with networking plugin 02.09.02.50. The server checks the printer certificate and serial before the plugin opens a separate LAN connection. The helper uses a temporary empty profile and passes the JPEG in memory.
 
 ## Live bed inspection
 
@@ -93,6 +130,13 @@ Use `bed_inspection_capabilities` to distinguish Y-moving beds from Z-moving pla
 **Live camera in cloud mode, no Bambu Studio running.** The bundled agent asks Bambu's networking plugin for the camera stream the same way Studio does, then reads a keyframe through Bambu's own `libBambuSource` stream library. Bambu Cloud and Handy stay on, and LAN Only Liveview is not needed. On an X1 this takes about 14 seconds for the first frame and 2 to 3 seconds after that. `camera_snapshot` uses the same path and only falls back to the SD recording when no live frame is available. If the printer has LAN Only Liveview on, the direct RTSPS stream is used as a fallback.
 
 Optional override: set `BAMBU_STUDIO_CAMERA_CAPTURE` to a trusted executable's absolute path and `BAMBU_STUDIO_CAMERA_PRINTER` to the printer ID to use your own capture command for that printer instead. It receives one argument, a private output path for a fresh JPEG, and must exit nonzero rather than return a cached image.
+
+**Experimental macOS snapshots.** Set `BAMBU_STUDIO_CAMERA_PRINTER` to your printer ID and `BAMBU_STUDIO_CAMERA_CAPTURE` to the absolute path of one of these scripts. Select the same printer in Studio, restart the MCP server and try `check_bed_clear`. Both options require Python and ffmpeg on PATH. The server passes the configured host and serial to the trusted command in `BAMBU_CAMERA_HOST` and `BAMBU_CAMERA_EXPECTED_SERIAL`.
+
+- **LAN Only Liveview** · [scripts/mac_lan_camera.py](scripts/mac_lan_camera.py) uses the X2D’s encrypted local stream on port 322. Use Python 3.10+ with OpenSSL 1.1.1+ and a private IPv4 printer address. Studio must be installed in Applications with the printer access code saved. The script checks the serial against the printer certificate on port 8883, requires that same certificate for video and passes only H.264 data to ffmpeg. Tested with Studio closed. LAN Only Liveview can be used alongside Bambu Handy and cloud printing. This script does not change printer settings.
+- **Studio virtual camera** · [scripts/mac_camera.py](scripts/mac_camera.py) uses Studio’s installed camera tools and current session. Keep `cameratools/url.txt` private. If connection error `-90` repeats, play the selected printer’s live video in Studio and retry. The adapter cannot renew the session itself.
+
+Remove the two settings to restore normal camera selection. The adapters only supply live frames. If live capture fails, `camera_snapshot` may still offer a labelled SD recording. `check_bed_clear` never uses recordings.
 
 **Supervised home, lower the bed, and look (X1).** On an X1 the toolhead hides the back of the plate, so a single frame is rarely enough. `home_and_inspect_bed` does what you would do at the printer. It homes the axes if needed, using Bambu's own signed homing command, and confirms X, Y and Z from fresh printer reports. Then it lowers the bed `lower_bed_mm` (default 30, max 60) so the toolhead stops hiding the plate, and returns a new live frame. No Studio and no extra setup are needed in cloud mode.
 
@@ -109,6 +153,15 @@ Optional override: set `BAMBU_STUDIO_CAMERA_CAPTURE` to a trusted executable's a
 - **Verified end to end:** X1 in cloud mode, firmware 01.12, with Bambu Studio 2.08.02 on Linux.
 - **Community tested:** H2S status, AMS, history, lighting, SD files and camera script. No full H2S print has been confirmed through this MCP.
 - **In progress:** [Apple Silicon/macOS](https://github.com/abdel-darwish-27/bambu-cloud-mcp/issues/1) and [more printer models](https://github.com/abdel-darwish-27/bambu-cloud-mcp/issues/2). See [compatibility notes](docs/compatibility.md) for exact configurations and limitations.
+
+**Bambu Studio versions** (the server uses the networking plugin that your Studio installs):
+
+| Studio | Status, slicing, printing, camera | Pause, resume and stop in cloud mode |
+| --- | --- | --- |
+| 2.08.02 (Linux, Flathub) | Verified | Verified |
+| 2.09.02 (Linux, Flathub) | Status, slicing, previews and SD camera stills work (community, H2C); `print_file` and the live camera untested | `setup:signing` can't find the key yet ([#41](https://github.com/abdel-darwish-27/bambu-cloud-mcp/issues/41)) |
+
+If you rely on pause, resume and stop, hold Studio at 2.08.02 for now: `flatpak update --commit=68a634d4d733ce7acf79009095db6f7ca76625f0eb810eef1e92dc7adeba7852 com.bambulab.BambuStudio`, then `flatpak mask com.bambulab.BambuStudio`. Signing files you already made are kept in `~/.bambu-mcp/signing`, but haven't been tested with 2.09 yet.
 
 <details>
 <summary><b>How it compares and what to watch for</b></summary>

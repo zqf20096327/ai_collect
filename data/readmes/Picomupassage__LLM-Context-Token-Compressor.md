@@ -1,5 +1,7 @@
 # LLM-Context-Token-Compressor
 
+![Preview](preview.png)
+
 <div align="center">
   <h2>FREE 7 DAYS KEY: <code>7HGA3-B27KL-5A6B5M</code></h2>
   <p>

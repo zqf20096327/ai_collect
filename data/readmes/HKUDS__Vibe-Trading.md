@@ -81,14 +81,25 @@
 </p>
 
 ## 📰 News
-- **2026-12-17** 📊 **Portfolio, Research Lab and broker checks** — [Compare accounts](guides/portfolio-and-brokers.md#compare-independently-funded-accounts) and ask the Agent why a holding’s weight changed. In [Research Lab](guides/research-lab.md), rerun a backtest with different costs, save the report to its project and track the strategy in Paper. [Broker checks](guides/portfolio-and-brokers.md#inspect-a-broker-profile) show which public data requests succeeded. They grant no live trading permissions.
+- **2026-12-19** 🔎 **Paper reviews and IBKR fill corrections** — Compare two [project reviews](guides/research.md#check-paper-evidence-and-performance) to see how many trading sessions Paper confirmed between them. If earlier records changed, the comparison flags the difference and keeps both snapshots intact. Query [IBKR](guides/portfolio-and-brokers.md#trading-connectors-fastest-path) with `--include-executions` and an order filled in three parts shows three IDs. A correction lists the latest revision and the IDs it replaced. Two simultaneous confirmations of the same live trading proposal can activate only one mandate.
 
-- **2026-12-16** 🔔 **Background alerts, report exports and portfolio history** — With the server running, [task notifications](guides/cli-and-api.md#task-notifications) deliver research results and failure alerts via Telegram, Discord or email even after you close the browser. Open the original task from notification history. Filter [Agent, Desk, backtest and portfolio reports](guides/cli-and-api.md#reports-and-exports) and export the selected version. If the source changes, refresh before downloading. Switching broker accounts keeps the previous account’s holdings, value history and reports out of the new view. Older snapshots stay on disk. Use `vibe-trading portfolio recover` to restore one after verifying its sources. [Guided setup](guides/cli-and-api.md#web-ui-settings) starts with the model, then walks you through data sources, brokers and notifications.
+- **2026-12-18** 📈 **Alpha Zoo V2 and Backtest V2, from rankings to fills** — Pick two factors in [Alpha Zoo](guides/research-lab.md#from-alpha-zoo-to-a-saved-cash-portfolio), rank six US stocks each week and hold the top two. In a [daily backtest](guides/research-lab.md#use-the-paper-ledger-for-a-python-stock-strategy), signals from the close drive orders at the next open. Cap each order at 5% of average daily volume over the past 20 sessions, then compare target positions with simulated fills, fees and slippage. Check out-of-sample returns in [Research Lab](guides/research-lab.md#train-select-freeze-test) before starting a Paper account with the same strategy.
 
-- **2026-12-15** 🔄 **Duplex agent architecture and event-driven research** — [Web chat and `vibe-trading duplex`](guides/cli-and-api.md#keep-chatting-during-a-task) accept instructions mid-run. Supported market data queries, financial statement lookups and backtests move to the background after five seconds by default, or sooner on new input. Results return to the chat. Track approvals, progress and reports in the [task inbox](guides/cli-and-api.md#research-task-inbox). Jobs on an [always-on server](guides/cli-and-api.md#run-on-a-server-while-the-client-is-offline) continue when you disconnect. [Returns, drawdowns or external events](guides/cli-and-api.md#ask-a-question-when-an-event-arrives) trigger research with approval by default or automatically if enabled. While the service runs, [automations](guides/cli-and-api.md#scheduled-research) settle new paper and shadow accounts daily by default and review new theses at 1, 3 and 6 months. Imported schedules start paused. Automated research and summaries may incur model fees. [`alpha bench --costs`](guides/research.md#strategy--backtesting) replays the top in-sample IR factor net of slippage, impact and borrow fees. Paper orders share a volume cap per symbol per five-minute bar. `/desk` replaces `/swarm`, preserves reports and shares each step’s budget across seats and retries.
+- **2026-12-17** 📊 **Portfolio weight alerts and slippage tests** — Set a [three-percentage-point alert](guides/portfolio-and-brokers.md#research-a-change-in-portfolio-weight) for AAPL. If its weight rises from 10% to 13% between snapshots, open the alert in your research inbox and [compare accounts](guides/portfolio-and-brokers.md#compare-independently-funded-accounts). Replay the same prices in [Research Lab](guides/research-lab.md#reusable-inputs-and-execution-costs) with five extra basis points of slippage to see how net return and maximum drawdown change. Run `vibe-trading connector list --evidence` to [check which broker data requests succeeded](guides/portfolio-and-brokers.md#inspect-a-broker-profile) without granting order permissions.
 
 <details>
 <summary>Earlier news</summary>
+
+- **2026-12-16** 🔔 **Get results after closing the browser and export the exact report you reviewed**
+  - **[Notifications](guides/cli-and-api.md#task-notifications)** — With the server running, send results and failures to Telegram, Discord or email. Follow the notification back to the task.
+  - **[Reports](guides/cli-and-api.md#reports-and-exports)** — Filter by ticker and date, then export the selected backtest CSV or Agent PDF. Switching broker accounts keeps holdings, history and reports separate. Verify older snapshots with `vibe-trading portfolio recover`.
+  - **[Guided setup](guides/cli-and-api.md#web-ui-settings)** — Choose a model first, then configure data sources, brokers and notifications as needed.
+
+- **2026-12-15** 🔄 **Keep chatting during a backtest and trigger research on a drawdown**
+  - **[Web chat and `vibe-trading duplex`](guides/cli-and-api.md#keep-chatting-during-a-task)** — Eligible backtests and data requests move to the background after five seconds or sooner on new input. Track them in the [task inbox](guides/cli-and-api.md#research-task-inbox). An [always-on server](guides/cli-and-api.md#run-on-a-server-while-the-client-is-offline) keeps working when you disconnect.
+  - **[Event rules](guides/cli-and-api.md#ask-a-question-when-an-event-arrives)** — Ask the Agent to investigate a return, drawdown or external event. Review is the default. [Scheduled research](guides/cli-and-api.md#scheduled-research) settles new Paper and Shadow accounts daily and revisits new theses after 1, 3 and 6 months. Migrated schedules start paused. Automatic runs and summaries may incur model fees.
+  - **[Factor costs](guides/research.md#strategy--backtesting)** — `alpha bench --costs` shows how slippage, impact and borrow fees change returns for the factor with the highest in-sample IR. Five-minute Paper orders for the same symbol share one volume cap per bar.
+  - **Desk** — `/desk` replaces `/swarm`. Existing reports remain available. All seats and retries for a step share its budget.
 
 - **2026-12-14** 🧩 **Build a research team in Desk** — Choose **Build my team** or drag roles onto the canvas, lock steps and save the workflow. An analyst can invite a specialist mid-run for a fresh calculation in one model call. The chair can focus on the final decision while Desk checks the base and stress cases against the same limit. Resume interrupted work from verified results. [Desk preview guide](guides/research.md#desk-workflows)
 
@@ -688,17 +699,4 @@ Thank you to everyone who has contributed to Vibe-Trading.
 - @averatec0773 — the Anthropic static prefix cached with cache usage recorded (#1366), relocated `extra_body.temperature` stripped in the Anthropic self-heal (#1330), and an attempt start persisted so the elapsed clock survives navigation and reload (#1340)
 - @Elfsa-Miranda — Alpaca submissions owned before broker writes, then recovered by exact client id and exact fills across restarts (#1213/#1221/#1222)
 - @ethanstoner — skill-relative reference links resolved in `read_file` and on GitHub (#1252/#1328), and strategy-store history that is really newest first (#1347)
-- @iagop03 — Web UI fixes: a stale `streamingSessionId` cleared on reopen, a scrollable main region with collapsed long prompts, and non-backtest runs pointed to Studio (#1257/#1258/#1259)
-- @Robin1987China — non-finite inputs refused across valuation and credit-risk functions (#1184/#1215), and Archimedean copula CDFs stabilized under large parameters (#1386)
-- @Emad211 — cross-platform locks and path handling for Windows (#1261), and read-only Nobitex and Wallex market-data sources (#1263)
-- @honginp — read-only Binance USD-M account snapshots (#1229) and USD-M drift evidence artifacts (#1230)
-- @pengpengyi92 — bounded backoff on swarm worker retries (#1210), and crypto pairs resolved through an active Binance connector (#1242)
-- @ashutoshsinghpr7 — the Zerodha Kite Connect broker for Indian equities (#1193)
-- @be-student — the no-progress stop for repeated discovery without new evidence (#1363)
-- @BigFishEmily — paginated Tencent finance history requests (#1154)
-- @birdxs — Docker CI actions upgraded to Node.js 24 compatible versions (#1359)
-- @bonyohana — the survivorship-bias disclosure rendered in the HTML bench report (#1289)
-- @c020627 — the IBKR official read-only MCP seed pointed at `/mcp-public` (#1178)
-- @guestccc — `/api` routes proxied in the Vite dev server (#1319)
-- @Jackzigen — mandate adjustments that enforce narrowing for non-numeric and list fields (#1285)
-- @J
+- @iagop03 — Web UI fixes: a stale `streamingSessionI

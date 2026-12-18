@@ -13,7 +13,7 @@
   <a href="https://github.com/josephmisiti/awesome-machine-learning#python-natural-language-processing"><img src="https://awesome.re/mentioned-badge-flat.svg" alt="Mentioned in Awesome Machine Learning"></a>
 </p>
 
-<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.es.md">Español</a></p>
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português</a></p>
 
 # SlopTotal
 
@@ -264,6 +264,10 @@ python examples/python_client.py "Paste at least 50 characters of text here..." 
 
 The response lists every engine with its score, verdict and a plain-language
 detail line, plus `overall_score` (0-100) and `overall_verdict`.
+Each engine entry also carries `elapsed_ms`, the time that engine took in
+milliseconds (absent on reports stored before it was added);
+`python scripts/engine_timings.py` prints it as a table for 100, 500 and 2,000
+word texts.
 
 From Node 18+, [`examples/node_client.mjs`](examples/node_client.mjs) uses the
 built-in `fetch` to analyse a text and print the overall score, the verdict and
@@ -279,6 +283,14 @@ and the five engines scoring highest:
 
 ```bash
 go run examples/go_client/main.go "Paste at least 50 characters of text here..." --base http://localhost:8000
+```
+
+From Rust, [`examples/rust_client`](examples/rust_client/) is a small Cargo
+project (`reqwest` blocking client plus `serde`) that prints the same summary.
+It also reads the text from stdin and honours `SLOPTOTAL_URL`:
+
+```bash
+cargo run --manifest-path examples/rust_client/Cargo.toml -- "Paste at least 50 characters of text here..." --base http://localhost:8000
 ```
 
 ## Detection Engines

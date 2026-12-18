@@ -21,7 +21,7 @@
   <p>
     <a href="https://genai-io.github.io/san/intro.html?variant=readme"><picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/san-intro-dark.gif">
-      <img src="assets/san-intro.gif" alt="San — animated intro" width="100%">
+      <img src="assets/san-intro.gif" alt="San — animated intro" width="720">
     </picture></a>
   </p>
   <sub><a href="https://genai-io.github.io/san/intro.html?variant=readme">Open the full-quality intro ↗</a></sub>
@@ -114,20 +114,21 @@ Compared with [Claude Code](https://claude.ai/code) v2.1.112 on Apple Silicon, s
 
 | Metric | San | Claude Code | Advantage |
 |--------|---------|-------------|-----------|
-| Download size | 12 MB | 63 MB (+ Node.js 112 MB) | **5x smaller** |
-| Disk footprint | 38 MB | 175 MB | **4.6x smaller** |
+| Download size* | 8.5 MB | 63 MB (+ Node.js 112 MB) | **7.4x smaller** |
+| Disk footprint* | 23 MB | 175 MB | **7.6x smaller** |
 | Startup time | ~0.01s | ~0.20s | **20x faster** |
 | Startup memory | ~32 MB | ~189 MB | **5.8x less** |
 | Simple task | ~2.4s / 39 MB | ~10.4s / 286 MB | **4.3x faster, 7.3x less memory** |
 | Tool-use task | ~3.3s / 39 MB | ~26.0s / 285 MB | **7.9x faster, 7.2x less memory** |
-| Harness context* | ~2.3k tokens | ~20.9k tokens | **~9x leaner** |
+| Harness context† | ~2.3k tokens | ~20.9k tokens | **~9x leaner** |
 
-<sub>*Context overhead is system prompt + tool schemas on an empty first turn, measured separately on San v1.22.0 vs Claude Code v2.1.220 — see [method](docs/operations/benchmark.md#7-context-overhead-first-turn). All other rows are from the v1.13.2 / v2.1.112 run.</sub>
+<sub>*Distribution size (`darwin/arm64` `.tar.gz` / binary) measured after `#954` (native HTTP drivers + `-trimpath`); download ratio excludes Node.js. †Context overhead is system prompt + tool schemas on an empty first turn, measured separately on San v1.22.0 vs Claude Code v2.1.220 — see [method](docs/operations/benchmark.md#7-context-overhead-first-turn). All other rows are from the v1.13.2 / v2.1.112 run.</sub>
 
-Comparable feature sets — the gap is client-side overhead, not capability. [`docs/operations/benchmark.md`](docs/operations/benchmark.md)
+Comparable feature sets — the gap is client-side overhead, not capability. See the [full San vs Claude Code comparison](https://genai-io.github.io/san/vs-claude-code.html) and [`docs/operations/benchmark.md`](docs/operations/benchmark.md).
 
 ## Documentation
 
+- [Online docs](https://genai-io.github.io/san/docs.html) · [Supported models](https://genai-io.github.io/san/models.html) · [San vs Claude Code](https://genai-io.github.io/san/vs-claude-code.html) · [Blog](https://genai-io.github.io/san/blog.html) — browse rendered guides, model setup, blogs, and benchmark comparison on the web.
 - [Get started](docs/guides/getting-started.md) — install San and run your first session.
 - [Features](docs/features.md) · [San blog](docs/blogs/index.md) — browse capabilities or see them in use.
 - [Guides](docs/guides/index.md) — configure and extend San.

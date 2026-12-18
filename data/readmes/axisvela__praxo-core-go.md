@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `github.com/axisvela/praxo-core/v2` |
 | Registry | [Go module proxy / pkg.go.dev](https://pkg.go.dev/github.com/axisvela/praxo-core/v2) |
 | Install | `go get github.com/axisvela/praxo-core/v2` |
-| Source version | `v2.17.0` |
-| Published version | `v2.16.0` |
-| Publication status | published v2.16.0; source tag v2.17.0; portable configuration |
-| Canonical source tag | [`v2.17.0`](https://github.com/axisvela/praxo-core/tree/v2.17.0) |
+| Current version | `v2.18.0` |
+| Registry publication | published |
+| Publication status | published v2.16.0; source tag v2.18.0; portable configuration |
+| Canonical source tag | [`v2.18.0`](https://github.com/axisvela/praxo-core/tree/v2.18.0) |
 | Tier | Core (reference) |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/ |
@@ -27,7 +27,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Quick start
 
-Install the published package:
+Install the package:
 
 ```bash
 go get github.com/axisvela/praxo-core/v2

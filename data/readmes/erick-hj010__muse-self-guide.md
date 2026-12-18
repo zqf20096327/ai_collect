@@ -11,7 +11,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/erick-hj010/muse-self-guide?style=flat-square)](https://github.com/erick-hj010/muse-self-guide/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.3-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.4-blue.svg?style=flat-square)](CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-npx%20skills%20add-green.svg?style=flat-square)](#安装)
 
 </div>
@@ -41,6 +41,8 @@ Muse 是 Meta 的个人智能体（[muse.ai](https://muse.ai) 与 App）。
 但旁聊、记忆等原生能力对应关系需自行对位，未测不冒充已测。
 
 ## 装上之后会发生什么
+
+落地先核对现行状态与默认值，再按可观察的验收标准执行；上下文轮换、常驻文件分工、技能路由和记忆候选晋升都设有检查点。
 
 | 阶段 | 她做什么 | 你做什么 |
 |---|---|---|

@@ -5,9 +5,11 @@
 [![User Guide](https://img.shields.io/badge/📖_User_Guide-English-blue?style=flat-square)](https://github.com/DingPei1995/ARPES-viewer/blob/main/docs/USER_GUIDE_en.md)
 [![Local Agent Settings](https://img.shields.io/badge/🤖_Local_Agent_Settings-blue?style=flat-square)](https://github.com/DingPei1995/ARPES-viewer/blob/main/docs/AGENTIC_WORKFLOW_en.md)
 
-**Version 1.4.3** (last modified 17 December 2026) -- what changed is in
+**Version 1.5.0** (last modified 17 December 2026) -- what changed is in
 [CHANGELOG.md](CHANGELOG.md). For non-commercial use only; see the
 [terms of use](#terms-of-use-citation-and-licence).
+
+**Version 1.5.0 has been restructured. If you are installing from the ZIP file, please delete the previous version first instead of overwriting the existing folder.**
 
 A Python/PyQt5 program for ARPES data: browse the measurements of a
 beamtime, open them in their own windows, convert to momentum, cut, fit,

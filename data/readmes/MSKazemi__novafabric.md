@@ -204,9 +204,10 @@ verifier, with **no NovaFabric runtime required**
 ([what the bundle contains](docs/architecture/sealing-and-verification.md#what-is-in-the-bundle)).
 
 **Architecture.** There are exactly two top-level formats, the Run Capsule and the
-Evidence Bundle. The capsule is the source of truth; the registry, metadata database
-and lineage graph are derived, rebuildable indexes. Local mode uses SQLite and never
-needs a server. Server mode (SQLite by default, Postgres for row-level security and
+Evidence Bundle. The capsule is the source of truth; the lineage graph and the runs index
+are derived from capsules and can be rebuilt. The asset registry (assets, eval results,
+promotions, approvals) is **not**, and the server metadata database is only partly
+rebuildable: back up both. Local mode uses SQLite and never needs a server. Server mode (SQLite by default, Postgres for row-level security and
 more than one worker) is optional and additive. See the
 [architecture overview](docs/architecture.md).
 
@@ -227,7 +228,8 @@ more than one worker) is optional and additive. See the
   dashboard are experimental).
 - A compliance *certification*. NovaFabric produces evidence that supports compliance
   workflows; it does not certify anything.
-- A frozen on-disk format today. Capsule and bundle formats are frozen at v1.0.
+- A frozen on-disk format today. The capsule and bundle formats are pre-1.0: changes are
+  additive and optional, and the v1.0 format freeze is a planned roadmap gate, not a current guarantee.
 
 NovaFabric is framework-neutral: it records what LangGraph, AutoGen, CrewAI, DSPy or the
 OpenAI Agents SDK do, and sits beside inference servers, never in the request path.
@@ -260,7 +262,7 @@ W3C PROV · C2PA (experimental). Each claim is listed, with how to check it, in
 
 ## Status
 
-**Beta: v0.112.0.**
+**Beta: v0.114.0.**
 
 - **Usable today:** local capture, replay, diff, lineage (SQLite), the trust layer
   (signing, secret scanning, redaction), the asset registry, policy and approval gates,
@@ -367,7 +369,7 @@ To cite a specific software release:
   author  = {Seyedkazemi Ardebili, Mohsen},
   title   = {{NovaFabric}: replayable, verifiable execution evidence for {AI} agents},
   url     = {https://github.com/MSKazemi/novafabric},
-  version = {0.112.0},
+  version = {0.114.0},
   license = {Apache-2.0}
 }
 ```

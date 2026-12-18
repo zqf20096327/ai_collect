@@ -10,9 +10,9 @@
 
 **[Install on Chrome Web Store (5.0★)](https://chromewebstore.google.com/detail/agentlimb/hldldfepjhljhbcneojddjkkodkjglof)** · **[Official Website](https://agentlimb.com/)** · [Offline Releases](https://github.com/hooosberg/AgentLimb/releases/latest) · [Guide & Examples](https://hooosberg.com/en/apps/agentlimb/?utm_source=agentlimb&utm_medium=readme) · [Video Courses](https://hooosberg.com/en/courses/?utm_source=agentlimb&utm_medium=readme)
 
-Current version: **v0.9.5 / l28** · **MIT Open Source (Free for personal & commercial use)** (see [CHANGELOG.md](./CHANGELOG.md)).
+Current version: **v0.9.6 / l29** · **MIT Open Source (Free for personal & commercial use)** (see [CHANGELOG.md](./CHANGELOG.md)).
 
-> **What's new in v0.9.5 / l28**: True multi-agent concurrency for sibling sessions sharing a Chrome profile (per-tab `toolLanes` without `waitingTools` 65s starvation), per-channel sticky `agentTabId` isolation, automatic `discover()` wake-up after `TASK_IDLE_MS`, and actionable `browser busy` queue-expiry reporting (125/125 tests passing).
+> **What's new in v0.9.6 / l29**: Zero-side-effect post-action state delta (`AGENTLIMB_STATE_DIGEST`) with explicit `UNCHANGED_STATE` no-op click warnings on `computer` & `form_input`, 4-layer structured fault tags (`[agent_protocol]` / `[browser_permission]` / `[bridge_runtime]` / `[target_page]`) with actionable hints across MCP & HTTP `/api/tool`, and 4-repo Tedcub open-source ecosystem cross-links (131/131 tests passing).
 
 **AgentLimb is a cross-platform, MIT open-source Chrome extension + 100% local MCP bridge (`127.0.0.1`) that lets any MCP-capable AI agent control your real Chrome browser.** Works out of the box with **Claude Code, OpenAI Codex, Cursor, Antigravity, Windsurf, Trae, Tencent WorkBuddy, Doubao MCP, Cline, Roo Code**, and any standard MCP client across **Windows, macOS, and Linux** (Chrome / Edge / Brave / Arc).
 
@@ -26,7 +26,7 @@ Current version: **v0.9.5 / l28** · **MIT Open Source (Free for personal & comm
 
 ### Comparison with Other Browser MCP Tools
 
-| Feature | **AgentLimb (v0.9.5)** | Playwright / Puppeteer MCP | Typical Single-Tab Extension MCP |
+| Feature | **AgentLimb (v0.9.6)** | Playwright / Puppeteer MCP | Typical Single-Tab Extension MCP |
 |---|---|---|---|
 | **License** | **MIT (Free & Commercial OK)** | Apache-2.0 / MIT | Varies |
 | **Chrome Web Store** | **Yes (5.0★ · 560+ users)** | No (CLI / Headless) | Often unpacked only |
@@ -230,6 +230,7 @@ Browse AgentLimb's exposed MCP tool definitions, inspect its quality score, or t
 | Companion Workflow Spec (`SOP.md`) | https://github.com/hooosberg/SOP.md |
 | SOP.md Starter Templates & Field Notes | https://hooosberg.com/sop/?utm_source=agentlimb&utm_medium=readme |
 | Guides & Practical Courses | https://hooosberg.com/en/apps/agentlimb/?utm_source=agentlimb&utm_medium=readme · https://hooosberg.com/en/courses/?utm_source=agentlimb&utm_medium=readme |
-| Native Mac & Desktop Companion Tools | [LeanTake (4.6 MB Screen Recorder)](https://leantake.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) · [NeedleVox (Offline Voice Dictation)](https://needlevox.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) · [Tedcub (Free AI Chat OS)](https://tedcub.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) |
+| Tedcub Open-Source Family | [Tedcub (Desktop Chat OS)](https://github.com/hooosberg/tedcub) · [Tedcub Robot (MuJoCo Embodied Workbench)](https://github.com/hooosberg/tedcub-robot) ([Overview](https://hooosberg.com/en/apps/tedcub-robot/?utm_source=agentlimb&utm_medium=readme)) · [SOP.md](https://github.com/hooosberg/SOP.md) |
+| Native Mac & Desktop Companion Tools | [LeanTake (4.6 MB Screen Recorder)](https://leantake.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) · [NeedleVox (Offline Voice Dictation)](https://needlevox.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) · [Tedcub Site](https://tedcub.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) |
 
 If AgentLimb saves you setup time, star the repository on GitHub: https://github.com/hooosberg/AgentLimb

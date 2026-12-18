@@ -25,6 +25,7 @@ A Go CLI tool for orchestrating AI agents (Claude, Gemini, Codex, GitHub Copilot
 - **Retry with Backoff** - Automatic retry with exponential, linear, or constant backoff
 - **Workflow Templates** - Reusable step patterns with parameters
 - **Input Validation** - Type checking, patterns, enums, file validation
+- **Versioned Workflow Schemas and Migration** - Discover [current and historical workflow schemas](docs/step-catalog.md#schema-lifecycle) with `awf schema list` and `awf schema get <version>`, and preview or explicitly save lossless migrations for historical workflows with `awf migrate`
 - **Dry-Run Mode** - Preview execution plan without running commands
 - **Interactive Mode** - Step-by-step execution with prompts
 - **Interactive Input Collection** - Automatically prompt for missing required inputs in terminal sessions
@@ -32,7 +33,7 @@ A Go CLI tool for orchestrating AI agents (Claude, Gemini, Codex, GitHub Copilot
 - **Actionable Error Hints** - Context-aware suggestions ("Did you mean?") with fuzzy matching, suppressible via `--no-hints`
 - **Audit Trail** - Structured JSONL audit log with paired start/completion records for execution attempts, normalized non-zero codes for failures and cancellations, pre-execution validation and provider-readiness checks, consistent history/audit outcomes, secret masking, configurable path, bounded records, and serialized concurrent writes. See [Audit Trail](https://docs.awf-project.ai/cli/user-guide/audit-trail/).
 - **Canonical Agent Exchange Transcript** - Append-only JSONL transcript per run (`storage/transcripts/<run-id>.jsonl`) capturing the full workflow lifecycle and agent exchange in one normalized stream; closed `EventType` vocabulary (run/step lifecycle, user/assistant messages, tool call/result) and typed `ContentBlock` (text, thinking, tool_use, tool_result, command, stream) with `fidelity` marker (`router` vs `agent_emitted`); per-provider normalization for Claude, Codex (with NUL byte tolerance), Gemini, Copilot, and OpenAI HTTP; tool capture at the `tools.Router.CallTool` seam covers builtin and plugin tools; sub-workflow linkage via `child_run_id`/`parent_run_id` with one file per run; bounded live fan-out with drop-newest policy keeps slow subscribers from stalling disk writes; atomic `O_APPEND` writes with `0o600` permissions and monotonic `Seq` ordering; coexists with `audit.jsonl` and `DisplayEvent` channels unchanged. See [Agent Exchange Transcript](https://docs.awf-project.ai/cli/user-guide/agent-exchange-transcript/).
-- **Distributed Tracing** - OpenTelemetry integration for visibility into workflow execution with spans for steps, agents, parallel/loop blocks, and shell commands; export to any OTLP-compatible backend (Jaeger, Grafana Tempo, Honeycomb) via `--otel-exporter` and `--otel-service-name` flags
+- **Distributed Tracing** - OpenTelemetry integration for visibility into workflow execution with spans for steps, agents, parallel/loop blocks, and shell commands; export to any OTLP-compatible backend (Jaeger, Grafana Tempo, Honeycomb) via `--otel-exporter` and `--otel-service-name` flags, `telemetry:` in `.awf/config.yaml`, or the standard `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_SERVICE_NAME` environment variables
 - **Plugin System** - Extend AWF with custom operations, validators, and step types via gRPC plugins (HashiCorp go-plugin); scaffold operation plugins with `awf plugin init`; automatic mutual TLS (AutoMTLS) encryption for all host-plugin communication with zero configuration; SHA-256 binary integrity verification at launch time blocks tampered or corrupted plugins; plugin subprocess log and stdout/stderr forwarding to AWF's structured logger for crash diagnostics; validators run custom rules during `awf validate`, custom step types register new `type:` values for workflow steps; event system enables plugins to subscribe to core lifecycle events (`workflow.*`, `step.*`) and emit custom inter-plugin events with glob pattern matching, per-plugin buffered channels, and cycle detection; GRPCBroker enables plugins to emit events back to the host at runtime via a dedicated reverse channel with manifest-based permission enforcement; persistent gRPC streaming delivers events to plugins over long-lived connections with automatic fallback to unary RPCs for plugins that don't support streaming; includes `sdk.Serve()` entry point for plugin authors, and install/update/remove from GitHub Releases with checksum verification
 - **Workflow Packs** - Share reusable workflows and prompts via `awf workflow install owner/repo[@version]` from GitHub Releases with manifest validation, checksum verification, and atomic installation; execute with `awf run pack/workflow` namespace syntax; `{{.awf.prompts_dir}}` and `{{.awf.scripts_dir}}` resolve context-aware with 3-tier resolution (user override → pack embedded → global); `call_workflow` within packs resolves relative to pack root; `--global` flag for user-level installation; `awf workflow remove <pack>` for cleanup; source metadata tracking and plugin dependency warnings
 - **Built-in GitHub Plugin** - Declarative GitHub operations (get_issue, create_pr, batch) with auth fallback and concurrent execution
@@ -124,11 +125,15 @@ AWF is a powerful orchestration tool that grants AI agents and workflows direct 
 |---------|-------------|
 | `awf init` | Initialize AWF in current directory |
 | `awf run <workflow>` | Execute a workflow |
+| `awf schema list` | List supported workflow schema versions |
+| `awf schema catalog <version> [--installed] [--environment]` | [Discover step forms, routes, providers and operations](docs/step-catalog.md) and [plugin metadata](docs/plugin-authoring.md) |
+| `awf schema get <version>` | Display a versioned core schema and installed plugin operation metadata |
 | `awf validate <workflow>` | Validate workflow syntax |
 | `awf diagram <workflow>` | Generate workflow diagram (DOT format) |
 | `awf error [code]` | Lookup error codes with descriptions and resolutions |
 | `awf list` | List available workflows |
 | `awf list prompts` | List available prompt files |
+| `awf migrate <workflow>` | Preview a workflow schema migration; use `--write` with the preview revision to save it |
 | `awf resume <id>` | Resume interrupted workflow with `--from` to jump to `previous` step, `current` (default), or specific step name |
 | `awf history` | Show execution history |
 | `awf status <id>` | Check workflow status |
@@ -155,6 +160,15 @@ AWF is a powerful orchestration tool that grants AI agents and workflows direct 
 | `awf completion <shell>` | Generate shell autocompletion |
 
 See [Command Reference](https://docs.awf-project.ai/cli/user-guide/cli-commands/) for all options.
+
+### Migration flags
+
+| Flag | Description |
+|------|-------------|
+| `--diagnostics-json` | Return source version candidates and structured diagnostics on migration preview errors |
+| `--to <version>` | Target workflow schema version; defaults to the latest supported version |
+| `--write` | Replace the workflow after validation and conflict checks |
+| `--source-revision <sha256>` | Revision returned by a preview; required with `--write` |
 
 **BREAKING:** Use `--verbose` instead of `-v`. Version selection now follows standard CLI conventions: `awf --version`, `awf upgrade [version]`, `awf plugin install owner/repo[@version]`, and `awf workflow install owner/repo[@version]`.
 

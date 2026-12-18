@@ -72,6 +72,8 @@
 
 ## 人物目录
 
+[热点人物与回应（30 条）](docs/people-in-the-news.md) · [数学证明争议](docs/people-in-the-news.md#science) · [模型与 Agent](docs/people-in-the-news.md#model) · [孙俊涵与 JEPA](docs/people-in-the-news.md#junhan-sun) · [交嵘智能张林与人形机器人计划](docs/people-in-the-news.md#zhang-lin) · [网页版](https://pyramiding.github.io/llm-interview-warehouse/?view=discussions&discussion_category=spotlight#library)
+
 [六家大模型团队人物](docs/people-model-teams.md) · [按研究方向查](docs/people-model-teams.md#model-directions)。收录阿里通义、腾讯混元、DeepSeek、Kimi、智谱和 MiniMax 研究者。
 
 [字节跳动与 Seed 人物](docs/people-bytedance-seed.md) · [网页版查 Seed](https://pyramiding.github.io/llm-interview-warehouse/?view=people&people_team=seed#library)
@@ -89,7 +91,21 @@
 
 ## 话题区
 
-收录算法和大模型相关的公开讨论，包括模型实测、Agent 工程经验、LLM Infra 和求职动态。回到原帖可以看完整讨论。 [话题索引](docs/discussions.md) · [只看大厂动态](https://pyramiding.github.io/llm-interview-warehouse/?view=discussions&discussion_category=bigtech#library)
+### GitHub Trending
+
+[打开项目榜](https://pyramiding.github.io/llm-interview-warehouse/trending.html) · [大模型与应用](docs/github-trending.md#trending-model) · [Agent](docs/github-trending.md#trending-agent) · [LLM Infra](docs/github-trending.md#trending-infra)
+
+每个项目都附仓库链接、用途、Star 总数和上榜周期内的新增量。网页版可按日榜、周榜、月榜分别比较。
+
+### 社区讨论
+
+[全部话题](docs/discussions.md) · [只看 GitHub](https://pyramiding.github.io/llm-interview-warehouse/?view=discussions&platform=GitHub#library) · [只看大厂动态](https://pyramiding.github.io/llm-interview-warehouse/?view=discussions&discussion_category=bigtech#library)
+
+[GitHub 话题索引](docs/github-discussions.md)把原帖和后续改动放在一起。可以从这三个问题开始读。
+
+- [Copilot 审查代码要不要等 CI 跑完？](docs/discussions.md#disc160)
+- [OpenClaw 为什么会把一次性要求学成长期规则？](docs/discussions.md#disc169)
+- [同组奖励完全相同，GRPO 怎么算出了非零优势？](docs/discussions.md#disc187)
 
 ## 裁员动态
 
@@ -103,6 +119,8 @@
 
 ## 最近更新
 
+- **2026-12-18** 收录 [50 个 GitHub Trending 项目](docs/github-trending.md)，[热点人物](docs/people-in-the-news.md)整理了 30 条讨论，附小红书、脉脉、知乎和 X 的原帖，区分本人回应、机构答复和待核实消息。
+- **2026-12-18** 新增 [45 条 GitHub 话题](docs/github-discussions.md)，涉及开源协作、Agent 记忆与自进化、强化学习、推理和评测，另附 15 条关联链接。
 - **2026-12-16** [四个方向的大厂面经](docs/interviews/frontier-cases.md)新增 51 篇记录和 153 个问题，另补充腾讯算法岗二面内容。
 - **2026-12-16** 补充[十个前沿实验](docs/technology/frontiers-2026-12.md#labs)，每篇附可运行代码、预期输出和两道面试题。
 - **2026-12-16** 新增[土豆姐 pstack 中文导读](docs/technology/lauren-tan-pstack.md)、[12 月前沿论文选读](docs/technology/frontiers-2026-12.md)和 12 道配套练习。 [网页版查教程](https://pyramiding.github.io/llm-interview-warehouse/?view=resources&q=%E5%9C%9F%E8%B1%86%E5%A7%90#library)

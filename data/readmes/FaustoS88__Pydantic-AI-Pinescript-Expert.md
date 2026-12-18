@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick Start</a> · <a href="#evaluation">Evaluation</a> · <a href="#usage">Usage</a> · <a href="#retrieval-pipeline">Retrieval</a> · <a href="#tracing-in-grafana">Tracing in Grafana</a> · <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#quick-start">Quick Start</a> · <a href="#usage">Usage</a> · <a href="#how-it-works">How It Works</a> · <a href="#evaluation">Evaluation</a> · <a href="#configuration">Configuration</a> · <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
 A [Pydantic AI](https://ai.pydantic.dev/) agent that answers questions about Pine Script v6, TradingView's language for indicators and strategies, and writes Pine Script code. It looks up the official documentation, indexed in PostgreSQL with pgvector, through a retrieval tool (RAG).
@@ -30,11 +30,165 @@ A [Pydantic AI](https://ai.pydantic.dev/) agent that answers questions about Pin
 
 ## Features
 
-- Answers and Pine Script code grounded in the v6 documentation, found by hybrid search: vector and full-text results merged by rank fusion, then picked by MMR to leave out near-duplicates
-- Three interfaces: a Streamlit web UI that keeps the chat history between sessions, an interactive shell, and single queries from the command line
-- OpenAI by default, or any OpenRouter model, with presets for common choices
-- Answers evaluated on recent Pine Script features, with and without the documents, and with RAGAS (results below)
-- Optional OpenTelemetry traces of every answer, with a Grafana dashboard of time, tokens and cost
+- Answers and Pine Script code grounded in the v6 documentation. Hybrid search combines vector and full-text results by rank fusion, then MMR drops near-duplicates.
+- Three interfaces: a Streamlit web UI that keeps the chat history between sessions, an interactive shell, and single queries from the command line.
+- OpenAI by default, or any OpenRouter model, with presets for common choices.
+- Answers evaluated on recent Pine Script features, with and without the documents, and with RAGAS (results below).
+- Optional OpenTelemetry traces of every answer to Grafana, Logfire or Langfuse Cloud; the Grafana dashboard shows time, tokens and cost.
+
+## Quick Start
+
+You need Python 3.11 or later, PostgreSQL with the pgvector extension, and an OpenAI API key for embeddings and the default model. An OpenRouter API key is optional, for the other model providers. Docker is optional; the steps below use it to run PostgreSQL.
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert.git
+   cd Pydantic-AI-Pinescript-Expert
+   ```
+
+2. **Start PostgreSQL with pgvector**
+
+   ```bash
+   docker run --name pinescript-pgvector \
+     -e POSTGRES_PASSWORD=postgres \
+     -p 54322:5432 \
+     -v pinescript_pgdata:/var/lib/postgresql/data \
+     -d pgvector/pgvector:pg16
+   ```
+
+3. **Install the dependencies and create your `.env`**
+
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # on Windows: venv\Scripts\activate
+   pip install .
+   cp -n .env.example .env   # then add your API keys
+   ```
+
+   `pip install .` installs the `pinescript_expert` package and its dependencies. The scripts
+   run from this folder.
+
+4. **Initialize the database**
+
+   ```bash
+   python db.py init
+   ```
+
+5. **Build the index of the Pine Script documentation**
+
+   ```bash
+   python crawler.py
+   ```
+
+   The crawler fetches the pages over plain HTTP. With `--browser` it renders them in a headless browser through Crawl4AI instead: install it with `pip install ".[browser]"`, then download its browser once with `crawl4ai-setup`.
+
+6. **Ask questions** in the web UI or in the terminal
+
+   ```bash
+   streamlit run streamlit_ui.py   # web UI
+   python run.py interactive       # terminal
+   ```
+
+## Usage
+
+### Web Interface
+
+The chat history is saved to `chat_history.pkl` and reloaded at the next start. The sidebar has a button that clears it.
+
+### Interactive Shell
+
+Each answer sees the earlier turns. Type `clear` to forget the conversation and `exit` to quit.
+
+### Single Query Mode
+
+```bash
+python run.py query "How do I calculate RSI in Pine Script?"
+```
+
+### Python API
+
+The `pinescript_expert` package provides the documentation search and the offline Pine check to
+other Python programs. After `pip install .`, another program can import it:
+
+```python
+import asyncio
+
+from pinescript_expert import check, retrieve
+
+findings = check(
+    """//@version=6
+indicator("EMA")
+plot(ta.ema(close, 20))
+"""
+)
+for finding in findings:
+    print(finding.line, finding.column, finding.code, finding.message)
+
+documents = asyncio.run(retrieve("How does request.security work?", limit=5))
+for document in documents:
+    print(document.title, document.url)
+```
+
+`check` returns `Finding` objects with `message`, `line`, `column` and `code`. It applies the same
+offline rules as the Expert, without a network connection.
+
+`retrieve` is async and runs the same hybrid search as the agent. It returns up to `limit`
+`Document` objects, ordered by relevance, with `url`, `title` and `content`. The search reads
+`DATABASE_URL` and `OPENAI_API_KEY` from the environment. A caller that already has an asyncpg
+pool or an `AsyncOpenAI` client can pass `pool=` or `openai_client=`; `retrieve` leaves those
+open. Resources it opens itself are closed before it returns. The other retrieval settings are
+those in `pinescript_expert/config.py`.
+
+### Database Inspection
+
+```bash
+# Validate the schema and count the stored chunks
+python run.py check
+
+# List the first 20 chunks, with their ids
+python db.py list
+
+# Print one chunk by its id
+python db.py view 508
+
+# Print the 5 chunks closest to a query by vector
+python db.py search "how to use request.security for different timeframes"
+```
+
+## How It Works
+
+### Retrieval Pipeline
+
+- **Search**: full-text and vector search with a similarity threshold, merged by rank fusion, then MMR to drop near-duplicates
+- **Chunks**: recursive chunking with overlap, fenced code blocks never split, a header with the context of each chunk, content type and metadata columns
+- **Contextual Retrieval** (optional, `--contextual`): an LLM writes a prefix for each chunk at crawl time
+
+[`docs/retrieval.md`](docs/retrieval.md) follows the pipeline step by step, and [`docs/evaluations.md`](docs/evaluations.md) has the measurements behind the chunk size and the number of chunks.
+
+### Rebuilding the Index
+
+Both commands fetch over plain HTTP; add `--browser` to render the pages through Crawl4AI.
+
+```bash
+# Standard crawl (no LLM prefix, about 3 minutes)
+python crawler.py --clear
+
+# Contextual re-crawl (one LLM call per chunk, up to 5 in parallel)
+python crawler.py --contextual --clear
+```
+
+### Key Components
+
+- **`pinescript_expert/`**: the installable package. `check` and `retrieve` are its public API;
+  the package also holds the settings, the offline rules and the hybrid search
+- **`agent.py`**: the Pydantic AI agent, its `retrieve` tool and the model selection
+- **`crawler.py`**: fetches the documentation, splits it into chunks and stores them with their embeddings
+- **`db.py`**: the database schema and connection, plus the commands to set up, inspect and clear it (`python db.py -h`)
+- **`run.py`**: the `query`, `interactive` and `check` commands
+- **`streamlit_ui.py`**: the web UI
+- **`observability.py`** and **`grafana/`**: the traces and metrics, and the Grafana stack that shows them
+- **`tests/`**: the offline tests and the two evaluations, described in [`tests/README.md`](tests/README.md)
 
 ## Evaluation
 
@@ -74,134 +228,12 @@ Measured on the same day and index, one run per row, with `gpt-6-luna` as answer
 
 In both tables each answer is one direct call to the model, with the agent's instructions and, in all but the column without documents, the retrieved chunks in the message. [`tests/README.md`](tests/README.md) has the steps to rerun them.
 
-## Prerequisites
-
-- **Python 3.11+**
-- **PostgreSQL** with pgvector extension
-- **OpenAI API key** (required for embeddings and default LLM)
-- **OpenRouter API key** (optional, for alternative LLM providers)
-- **Docker** (optional, for running PostgreSQL with pgvector)
-
-## Quick Start
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert.git
-   cd Pydantic-AI-Pinescript-Expert
-   ```
-
-2. **Start PostgreSQL with pgvector**
-
-   ```bash
-   docker run --name pinescript-pgvector \
-     -e POSTGRES_PASSWORD=postgres \
-     -p 54322:5432 \
-     -v pinescript_pgdata:/var/lib/postgresql/data \
-     -d pgvector/pgvector:pg16
-   ```
-
-3. **Install the dependencies and create your `.env`**
-
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # on Windows: venv\Scripts\activate
-   pip install .
-   cp -n .env.example .env   # then add your API keys
-   ```
-
-   `pip install .` installs the dependencies only; the scripts run from this folder.
-
-4. **Initialize the database**
-
-   ```bash
-   python db.py init
-   ```
-
-5. **Build the index of the Pine Script documentation**
-
-   ```bash
-   python crawler.py
-   ```
-
-   The crawler fetches the pages over plain HTTP. With `--browser` it renders them in a headless browser through Crawl4AI instead: install it with `pip install ".[browser]"`, then download its browser once with `crawl4ai-setup`.
-
-6. **Ask questions** in the web UI or in the terminal
-
-   ```bash
-   streamlit run streamlit_ui.py   # web UI
-   python run.py interactive       # terminal
-   ```
-
-## Usage
-
-### Web Interface
-
-The chat history is saved to `chat_history.pkl` and reloaded at the next start. The sidebar has a button that clears it.
-
-### Interactive Shell
-
-Each answer sees the earlier turns. Type `clear` to forget the conversation and `exit` to quit.
-
-### Single Query Mode
-
-```bash
-python run.py query "How do I calculate RSI in Pine Script?"
-```
-
-### Database Inspection
-
-```bash
-# Validate the schema and count the stored chunks
-python run.py check
-
-# List the first 20 chunks, with their ids
-python db.py list
-
-# Print one chunk by its id
-python db.py view 508
-
-# Print the 5 chunks closest to a query by vector
-python db.py search "how to use request.security for different timeframes"
-```
-
-## Retrieval Pipeline
-
-- **Search**: full-text and vector search with a similarity threshold, merged by rank fusion, then MMR to drop near-duplicates
-- **Chunks**: recursive chunking with overlap, fenced code blocks never split, a header with the context of each chunk, content type and metadata columns
-- **Contextual Retrieval** (optional, `--contextual`): an LLM writes a prefix for each chunk at crawl time
-
-[`docs/retrieval.md`](docs/retrieval.md) follows the pipeline step by step, and [`docs/evaluations.md`](docs/evaluations.md) has the measurements behind the chunk size and the number of chunks.
-
-### Rebuilding the Index
-
-Both commands fetch over plain HTTP; add `--browser` to render the pages through Crawl4AI.
-
-```bash
-# Standard crawl (no LLM prefix, about 3 minutes)
-python crawler.py --clear
-
-# Contextual re-crawl (one LLM call per chunk, up to 5 in parallel)
-python crawler.py --contextual --clear
-```
-
-## Key Components
-
-- **`agent.py`**: the Pydantic AI agent, its `retrieve` tool and the model selection
-- **`rag_utils.py`**: chunking and hybrid search
-- **`crawler.py`**: fetches the documentation, splits it into chunks and stores them with their embeddings
-- **`db.py`**: the database schema and connection, plus the commands to set up, inspect and clear it (`python db.py -h`)
-- **`config.py`**: the settings, read from the environment and `.env`, and the model presets
-- **`run.py`**: the `query`, `interactive` and `check` commands
-- **`streamlit_ui.py`**: the web UI
-- **`observability.py`** and **`grafana/`**: the traces and metrics, and the Grafana stack that shows them
-- **`tests/`**: the offline tests and the two evaluations, described in [`tests/README.md`](tests/README.md)
-
-## Advanced Configuration
+## Configuration
 
 ### Model Presets
 
-Switch between LLM providers using the `--model` flag. Presets are defined in `config.py`:
+Switch between LLM providers using the `--model` flag. Presets are defined in
+`pinescript_expert/config.py`:
 
 | Preset    | Model                       |
 |-----------|-----------------------------|
@@ -229,21 +261,58 @@ All presets route through [OpenRouter](https://openrouter.ai/) — add your API 
 
 Every variable, with its default and what it does, is in [`.env.example`](.env.example). Only `OPENAI_API_KEY` is required.
 
-### Tracing in Grafana
+### Tracing
 
-The Expert can send a trace of every answer to Grafana: the agent run, each model request with its tokens and cost, and each `retrieve` call, with the time each step took. Tracing stays off until `OTEL_EXPORTER_OTLP_ENDPOINT` is set.
+The Expert can send a trace of every answer over OTLP: the agent run, each model request with its tokens and cost, and each `retrieve` call, with the time each step took. Tracing stays off until one of the OTLP endpoints below is set. The tracing setup uses the `observability` extra:
 
 ```bash
 pip install ".[observability]"
+```
+
+#### Grafana
+
+`OTEL_EXPORTER_OTLP_ENDPOINT` sends traces and metrics to Grafana:
+
+```bash
 docker compose -f grafana/compose.yaml up -d
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 python run.py query "How do I plot a moving average?"
 ```
 
 The compose file starts [`grafana/otel-lgtm`](https://github.com/grafana/docker-otel-lgtm), a development image with the OpenTelemetry Collector, Tempo, Prometheus and Grafana. Grafana opens at http://localhost:3000 on the PineScript Expert dashboard. Tempo computes the dashboard's panels from the traces: the duration of each step, the input and output tokens and the estimated cost. A table lists the answers and opens the trace of each one. Prometheus also receives the token and cost metrics, as the histograms `gen_ai_client_token_usage` and `operation_cost`.
 
-<img src="assets/grafana-dashboard.png" alt="Grafana dashboard of the Expert: duration per step, input and output tokens, estimated cost and the list of answers" width="800">
+#### Logfire and Langfuse Cloud
 
-The traces hold the questions, the answers and the retrieved documentation, and go only to the OTLP endpoints set in the environment. The cost comes from the prices Pydantic AI knows: for a model without one, that panel stays empty. Pydantic AI does not trace the embedding of each search, so its time falls inside the `retrieve` step and its tokens and cost are not counted. The data lives in the container and goes away with `docker compose -f grafana/compose.yaml down`.
+`OBSERVABILITY_OTLP_TRACES_ENDPOINT` adds one more destination for those spans, over OTLP/HTTP, and takes the full traces URL. `OBSERVABILITY_OTLP_TRACES_HEADERS` is optional and uses OpenTelemetry's comma-separated `key=value` header syntax. The second destination receives traces only, not metrics; Grafana, when set, keeps both. It works with or without `OTEL_EXPORTER_OTLP_ENDPOINT`: with both set, every span goes to both, while with only the new endpoint the Expert still traces and answers. `OTEL_EXPORTER_OTLP_HEADERS` and `OTEL_EXPORTER_OTLP_TRACES_HEADERS` stay on the Grafana path.
+
+The examples need no Logfire or Langfuse SDK. They set `OTEL_SERVICE_NAME=pinescript-expert`; with Grafana also configured, its dashboard is filtered on that service.
+
+The trace of one answer shows the agent run, its two model requests and the `retrieve` step. This is how it looks in Langfuse Cloud:
+
+<img src="assets/langfuse-trace.png" alt="Langfuse Cloud trace of one answer: the agent run, two chat spans and the retrieve step, with their durations, tokens and cost" width="900">
+
+For Logfire (US region; for the EU, use `https://logfire-eu.pydantic.dev/v1/traces`):
+
+```bash
+OTEL_SERVICE_NAME=pinescript-expert \
+OBSERVABILITY_OTLP_TRACES_ENDPOINT=https://logfire-us.pydantic.dev/v1/traces \
+OBSERVABILITY_OTLP_TRACES_HEADERS="Authorization=<your write token>" \
+python run.py query "How do I plot a moving average?"
+```
+
+For Langfuse Cloud in the EU (for the US, use `https://us.cloud.langfuse.com/api/public/otel/v1/traces`):
+
+```bash
+OTEL_SERVICE_NAME=pinescript-expert \
+OBSERVABILITY_OTLP_TRACES_ENDPOINT=https://cloud.langfuse.com/api/public/otel/v1/traces \
+OBSERVABILITY_OTLP_TRACES_HEADERS="Authorization=Bearer <your secret key>,langfuse-project-id=<your project ID>,x-langfuse-ingestion-version=4" \
+python run.py query "How do I plot a moving average?"
+```
+
+The [Logfire OTLP guide](https://pydantic.dev/docs/logfire/guides/alternative-clients/) and the [Langfuse OTLP guide](https://langfuse.com/integrations/native/opentelemetry) document the headers and the other regional endpoints. Logfire and Langfuse both accept OTLP/HTTP with protocol buffers; the `x-langfuse-ingestion-version=4` header enables real-time ingestion.
+
+To check the export, run one question and open its trace in the destination you configured: the Grafana dashboard lists the answers and opens them in Tempo; in Logfire, use the project's Live view; in Langfuse, open Traces. With both `OTEL_EXPORTER_OTLP_ENDPOINT` and the second endpoint set, the same trace ID appears in both destinations.
+
+The traces hold the questions, the answers and the retrieved documentation, and go only to the OTLP endpoints set in the environment. The cost comes from the prices Pydantic AI knows: for a model without one, that panel stays empty. Pydantic AI does not trace the embedding of each search, so its time falls inside the `retrieve` step and its tokens and cost are not counted. The Grafana stack keeps its data in the container, and it goes away with `docker compose -f grafana/compose.yaml down`.
 
 ## Troubleshooting
 

@@ -474,6 +474,7 @@ See [AI Coding Subscriptions](https://github.com/dalisoft/awesome-ai-coding?tab=
 | [Friendli](https://friendli.ai)               | [Pricing](https://friendli.ai/pricing) (0.15/0.50 \$/1M token)                | -           |      |
 | [Inco AI](https://inco.ai)                    | [Pricing](https://platform.inco.ai) (0.15/0.50 \$/1M token)                   | -           | -    |
 | [LithosAI](https://lithosai.com)              | [Pricing](https://www.lithosai.com/pricing) (0.15/0.50 \$/1M token)           | -           | -    |
+| [NodeHelix](https://nodehelix.io)             | [Pricing](https://nodehelix.io/pricing) (0.15/0.50 \$/1M token)               | -           | -    |
 | [Prism](https://prisminference.com)           | [Pricing](https://prisminference.com/pricing) (0.15/0.50 \$/1M token)         | -           | -    |
 | [ScitiX](https://scitix.ai)                   | [Pricing](https://scitix.ai/inference) (0.15/0.50 \$/1M token)                | -           | -    |
 | [Fireworks.ai](https://fireworks.ai)          | [Pricing](https://fireworks.ai/pricing) (0.15/0.60 \$/1M token)               | $1 credit   |      |
@@ -558,6 +559,7 @@ while executes with Build (cheap) model.
 | [Cheap VPS Finder](https://cheapvpsfinder.com)       | VPS  | 4+        |
 | [Cheap VPS List](https://cheapvpslist.com)           | VPS  | 4+        |
 | [Cloud GPUs](https://cloud-gpus.com)                 | GPU  | ~5        |
+| [CloudCompare.dev](https://cloudcompare.dev)         | All  | 40+       |
 | [Cloudorado](https://www.cloudorado.com) ⚠️          | VPS  | -         |
 | [CompareVPS](https://www.comparevps.com)             | VPS  | 4+        |
 | [ComparisonHost](https://www.comparisonhost.com)     | All  | 55        |
@@ -565,6 +567,7 @@ while executes with Build (cheap) model.
 | [FindHost](https://www.findhost.app)                 | All  | 218       |
 | [Free LLM API Hub](https://freellmapihub.com)        | LLM  | 60+       |
 | [GetDeploying](https://getdeploying.com)             | All  | 10+       |
+| [Good Web Hosts](https://www.goodwebhosts.com)       | All  | 19        |
 | [GPU Desk](https://gpudesk.in)                       | GPU  | 22        |
 | [GPUs](https://gpus.io)                              | GPU  | ~5        |
 | [GPUVista](https://gpuvista.com)                     | GPU  | 12+       |

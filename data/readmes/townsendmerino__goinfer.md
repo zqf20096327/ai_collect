@@ -170,11 +170,15 @@ goinfer-serve -model hf:Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF:q4_k_m
 goinfer-chat  --model demo:0.5b
 ```
 
+The repository's `Dockerfile` builds the CPU server for a container, and releases after v0.27.0 publish it as `ghcr.io/townsendmerino/goinfer` ([how to run it](docs/server.md#running-in-a-container)).
+
 Interrupted transfers resume. Downloads land in your user cache dir and print the exact `--model`
 command to run them; `goinfer-chat cache` lists what is there, and `goinfer-chat cache prune-sidecars` the old-format `.giw` sidecars it can reclaim. A family that ships no GGUF (safetensors only) is fetched whole with
 `:safetensors` — `pull HuggingFaceTB/SmolLM3-3B:safetensors`, or `--model hf:…:safetensors` — as one verified set
-of config, tokenizer and weight shards; nothing lands until every file has checked out. Access is anonymous only; a gated repo is detected and named before the
-transfer starts. A plain path still means a plain path — only the `hf:` and `demo:` prefixes are
+of config, tokenizer and weight shards; nothing lands until every file has checked out. A gated or private repo needs a
+HuggingFace token: `pull --hf-token-file <file>` (or `--hf-token`, `HF_TOKEN`, or the token `huggingface-cli login` saved),
+sent only to `https://huggingface.co`, never to the download CDN. Without one, a gated repo is detected and named before
+the transfer starts. A plain path still means a plain path — only the `hf:` and `demo:` prefixes are
 special.
 
 To see the checkpoints this project has actually run:
@@ -233,7 +237,7 @@ The HTTP surface (OpenAI, Anthropic, multi-model, vision, embeddings, admin) is 
 2026-10-01, and Claude Code 2.1.268's is 19,692, over 16384 ([its recipe](docs/integrations/claude-code.md) uses `-ctx 32768`). The default GPU context holds it when the model leaves room for 16384 positions
 in each KV slot (4 on CUDA, 2 on Metal); on a model too big for that the server picks less and says so at startup in a `harness:` line,
 so start the server for an agent with `-ctx 16384` as those recipes do; a longer prompt gets a 400 that names `-ctx`. `serve check`'s two harness rows and the `tools:` line of
-`goinfer-chat models` show only that a checkpoint calls a tool named in a short request among a dozen; an agent's request is thousands of tokens and names no tool, and the 1.5B demo made no tool call for opencode (it passes the harness rows only on a server started with `-lenient-tool-calls`; on a default server it makes no call). `serve check`'s `tools, agent request` row sends a request built from opencode v2.5.1's source, and is skipped with its estimated time where that prompt would take over a minute to read (`-agent-budget 0` runs it). The one checkpoint measured to hold up under an agent: Qwen2.5-7B-Instruct `q4_k_m` on an 8 GB RTX 2070 SUPER (CUDA), the only card it has been tried on. Qwen2.5-Coder-7B-Instruct on the same card did not (opencode made no edits), so run `serve check` before trusting a checkpoint for an agent ([measured table](docs/integrations/opencode.md#picking-a-model)).
+`goinfer-chat models` show only that a checkpoint calls a tool named in a short request among a dozen; an agent's request is thousands of tokens and names no tool, and the 1.5B demo made no tool call for opencode (it passes the harness rows only on a server started with `-lenient-tool-calls`; on a default server it makes no call). `serve check`'s `tools, selection` row asks for four coding jobs without naming a tool and fails unless each gets the right call with valid arguments (the 1.5B demo fails it, with and without that flag), `tools, forced call` says how the server enforces a required call on the model, and the `tools, agent request` row sends a request built from opencode v2.5.1's source, and is skipped with its estimated time where that prompt would take over a minute to read (`-agent-budget 0` runs it). The one checkpoint measured to hold up under an agent: Qwen2.5-7B-Instruct `q4_k_m` on an 8 GB RTX 2070 SUPER (CUDA), the only card it has been tried on. Qwen2.5-Coder-7B-Instruct on the same card did not (opencode made no edits), so run `serve check` before trusting a checkpoint for an agent ([measured table](docs/integrations/opencode.md#picking-a-model)).
 
 `POST /v1/systemone` answers TypeSafe's decisions wire shape, so clients such as jevx work against
 it ([recipe](docs/integrations/typesafe-jevx.md)). By default it scores the option labels with the
@@ -371,7 +375,9 @@ Every row is a dated record on one machine, not a promise for yours.
 | Greedy decode, Apple Metal (M1 Pro), 0.5B / 1.5B / 7B, depth 128 / 2,048 / 3,900 | ahead of Ollama in all 12 cells, 1.05–1.40× | 2026-10-04 | [benchmarks, Apple Silicon Metal decode](docs/benchmarks.md) (the 2026-10-05 peer refresh) |
 | Greedy decode, Apple Metal (M1 Pro), depth 128, like for like | 1.37× / 1.10× / 1.20× Ollama on the 0.5B / 1.5B / 7B | 2026-10-17 | [benchmarks §B11](docs/benchmarks.md#b11--peer-decode-like-for-like-2026-10-1718) |
 
-Where it is behind: Phi-3 mini decode on CUDA (0.79–0.91× Ollama, 0.88× llama.cpp at depth 128), the 7B against llama.cpp on CUDA from
+Where it is behind: Phi-3 mini decode on CUDA (0.79–0.91× Ollama, 0.88× llama.cpp at depth 128), Phi-3 mini on Apple Metal (decode
+0.86–0.89× Ollama and 0.87–0.89× llama.cpp, first token after 512 tokens 0.70× / 0.71×; 2026-12-18, a build after v0.27.0,
+[benchmarks §B13](docs/benchmarks.md#b13--phi-3-mini-on-metal-against-ollama-and-llamacpp-2026-12-18)), the 7B against llama.cpp on CUDA from
 3,900 tokens (0.97× / 0.91×), and most of the CPU path on both machines.
 On x86 (Ryzen 9 5900XT, clock boost off, so a 3.3 GHz ceiling; goinfer on 32 threads, the peers on 16; [2026-12-03](docs/measurements/ks10-x86-peers-2026-12-03/README.md)) decode at depth 128 is 0.89× Ollama on the 0.5B, 0.82× on the 1.5B, 0.92× on the 7B,
 0.73× on phi3-mini and 0.90× on gpt-oss 20B, and 0.70–0.90× llama.cpp. Reading a prompt is further behind: at 512 tokens the first token comes at 0.64–0.73× Ollama's speed on the three Qwens and 0.23× on phi3-mini, and at 3,900 tokens at 0.27–0.43×.
@@ -450,7 +456,7 @@ endpoints. Notes per model, and how fast each runs, are in [docs/multimodal.md](
 
 <!-- BEGIN images-and-audio support table: generated by `go test ./decoder -run SupportTable -update` (decoder/support_table_test.go); the cells are computed from code, edit the notes there -->
 
-Each cell: where the image or audio **tower** runs / where the **decoder** runs after the image.
+Each cell: where the image or audio **tower** runs / where the **decoder** runs after the image or clip.
 
 | family (`model_type`) | CPU | CUDA | Metal | WebGPU |
 |---|---|---|---|---|
@@ -467,11 +473,14 @@ Each cell: where the image or audio **tower** runs / where the **decoder** runs 
 | GLM-OCR (`glm_ocr`) | CPU / CPU | GPU / GPU | GPU / GPU | GPU / GPU |
 | LFM2.5-VL (`lfm2_vl`) | CPU / CPU | CPU / GPU | CPU / CPU | CPU / CPU |
 | Ministral 3 (`mistral3`) | CPU / CPU | CPU / GPU | CPU / GPU | CPU / GPU |
+| Qwen3-ASR (`qwen3_asr`) | CPU / CPU | GPU / GPU | GPU / GPU | CPU / GPU |
+| Voxtral Mini (`voxtral`) | CPU / CPU | GPU / GPU | GPU / GPU | CPU / GPU |
+| Whisper (`whisper`) | CPU / CPU | GPU / GPU | GPU / GPU | CPU / CPU |
 
 <!-- END images-and-audio support table -->
 
-Not yet: video. Under `--backend webgpu` the Gemma 3, Gemma 4, Qwen2.5-VL, Qwen3.5+, Qwen3-VL and GLM-OCR towers run on the GPU by default on a unified-memory Mac (the table's WebGPU column; `--vision-device cpu` keeps them on the CPU). A discrete GPU keeps the CPU tower until `--vision-device gpu` asks, since WebGPU cannot price a card's memory, and a Qwen3.5+ `.gguf` mmproj tower likewise; the other families' towers have no WebGPU form.
-Qwen3-VL MoE (a 30B model, too large for a 16 GB Mac or an 8 GB card) has been checked against HuggingFace on the CPU; its served check on a GPU has not passed, because a two-image request on CUDA's paged path read as a fail and is still open.
+Video comes as a list of frames or an animated GIF on Qwen2.5-VL, Qwen3-VL, Qwen3.5+ and Gemma 4; no video file is decoded (docs/multimodal.md). Under `--backend webgpu` the Gemma 3, Gemma 4, Qwen2.5-VL, Qwen3.5+, Qwen3-VL and GLM-OCR towers run on the GPU by default on a unified-memory Mac (the table's WebGPU column; `--vision-device cpu` keeps them on the CPU). A discrete GPU keeps the CPU tower until `--vision-device gpu` asks, since WebGPU cannot price a card's memory, and a Qwen3.5+ `.gguf` mmproj tower likewise; the other families' towers have no WebGPU form.
+Qwen3-VL MoE (a 30B model, too large for a 16 GB Mac or an 8 GB card) has been checked against HuggingFace on the CPU and on CUDA's paged path: on an RTX 2070 SUPER (8 GB), int4 picks the same next token as HuggingFace's float32 model at 91.5% of 200 positions, against 92.5% for int4 on the CPU (2026-11-08). That comparison used one image per prompt; a two-image reply on that path has differed in wording from the CPU's, and has not itself been graded against HuggingFace.
 
 ## Docs
 

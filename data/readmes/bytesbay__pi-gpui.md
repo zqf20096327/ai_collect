@@ -69,20 +69,21 @@ Plugins can draw live views inside tool calls, in any language. [This one](examp
 - Search every session of every project (`⌘⇧F`), like Zed's project search: plain text or a regular expression, match case and whole words. Matching lines are grouped by session; `↩` or a click opens the session at that line. Your messages and pi's answers are searched, tool output is not.
 - Paste or drop files and images into the message field. They show up as chips in the text (hover an image to preview it) and are sent as paths, like in pi's terminal: a pasted image is saved to `$TMPDIR/pi-clipboard-*.png`, a file gets a temporary link. Images in messages and tool results are shown in the transcript.
 - Fork from any message, or go back to it in the same session: hover a message for both buttons. Going back to your message puts it in the message field to edit; going back to an answer continues after it. It is `/tree` in one click, and the branch you leave stays in the tree.
+- Copy a whole chat message: hover it and click the copy button at its top right, next to the time. Your messages are copied as text without attachments; pi's answers are copied as Markdown.
 - A tool call that points to other pi sessions (a subagent's, for example) gets a button that opens them, if their project is in the sidebar; see [session links](docs/PLUGINS.md#session-links).
 - Extension questions (`select`, `confirm`, `input`, `editor`) are asked inline in the transcript: pick with a click, digits or arrows, or type your own answer.
 - Plugins in any language: buttons, keybindings and status, tools for pi, and live views inside tool calls. [It runs DOOM](examples/plugins/doom). See [docs/PLUGINS.md](docs/PLUGINS.md).
 - Per-session model and thinking level, without touching pi's defaults.
 - pi setups: each project can run on a pi of its own, with its own agent folder (accounts, settings, extensions), for example one per Claude subscription. See [pi setups](#pi-setups).
 - Log pi in to model providers from the app: Settings → Model providers, or `/login` in a chat. pi's own `pi auth login` does the sign-in (browser, device code or API key) and keeps the credentials; the app shows its prompts and never reads them.
-- Markdown answers styled after Zed's agent panel, with syntax-highlighted code; all transcript text is selectable.
+- Markdown answers styled after Zed's agent panel, with syntax-highlighted code; all transcript text is selectable. A selection can run across the paragraphs, lists, code and tables of an answer, and a right click on it copies it as Markdown.
 - A context ring next to the model: context used and when pi compacts, prompt cache hit rate and expiry, subscription plan limits, and token totals for the session.
 - How fast an answer was written, in tokens per second: hover the answer, or open the context ring for the last one. Measured for answers written while the session is open.
 - Compaction shown in the transcript with token counts and the summary.
 - Command output streams into the transcript while it runs; the log button opens the full output, live or once the command ends, even past pi's 2,000-line cut.
 - Nine built-in theme palettes with light and dark variants, plus your own themes (six colors are enough) and Zed themes.
 - Scrollbars in the chat, the sidebar, Settings and the panels: drag the thumb, or click the track to jump there. They follow the system by default (on macOS they show while scrolling unless System Settings says otherwise); Settings can make them always or never visible.
-- The interface in English, Simplified Chinese, Ukrainian, Belarusian, Polish, Russian, German, Spanish, French and Brazilian Portuguese. It follows the system language, and a text file adds a language of your own; see [docs/LANGUAGES.md](docs/LANGUAGES.md).
+- The interface in English, Simplified Chinese, Ukrainian, Belarusian, Polish, Russian, German, Spanish, French, Brazilian Portuguese and Japanese. It follows the system language, and a text file adds a language of your own; see [docs/LANGUAGES.md](docs/LANGUAGES.md).
 - Sessions can be renamed, hidden, closed (⌘W stops their pi, the session stays) or deleted (to the Trash).
 - Updates for pi and its extensions next to the pi version, with versions and whether this app supports the new pi. Applied with pi's own `pi update`, only when you click.
 
@@ -119,7 +120,7 @@ On Linux and Windows `⌘` is `Ctrl` and `⌥` is `Alt`, with one exception: com
 ```jsonc
 {
   "theme": "system",              // or "Nord", "system:nord", "Ayu Dark", or a custom theme
-  "language": "system",           // or "en", "zh-CN", "uk", "be", "pl", "ru", "de", "es", "fr", "pt-BR", or your own
+  "language": "system",           // or "en", "zh-CN", "uk", "be", "pl", "ru", "de", "es", "fr", "pt-BR", "ja", or your own
   "ui_font_family": ".SystemUIFont",
   "agent_font_size": 14,          // messages and answers
   "content_max_width": 820,       // widest the chat column gets, in pixels, or "full"
@@ -186,7 +187,7 @@ A theme is a JSON file in the `themes` folder next to `settings.json`; "New them
 
 ### Languages
 
-**Settings → Language** switches between English, Simplified Chinese, Ukrainian, Belarusian, Polish, Russian, German, Spanish, French and Brazilian Portuguese, or follows the system. What pi and the model write stays as it is.
+**Settings → Language** switches between English, Simplified Chinese, Ukrainian, Belarusian, Polish, Russian, German, Spanish, French, Brazilian Portuguese and Japanese, or follows the system. What pi and the model write stays as it is.
 
 A language is a [Fluent](https://projectfluent.org) text file. "New language" on the Settings page writes one with the English texts into the `languages` folder next to `settings.json` and opens it; a file named after a built-in language (`ru.ftl`) changes single texts of it. Changes apply on save. [docs/LANGUAGES.md](docs/LANGUAGES.md) has the details, and how to send a translation.
 

@@ -91,6 +91,30 @@ Deployment profiles and hardening references:
 
 <details>
 
+<summary><strong>Sidebar redesigned, pages repaired and input handling hardened in v1.4.0</strong></summary>
+
+- The sidebar has a new look in light and dark themes: the title bar and tab keys sit in one
+  floating capsule, the Alerts panel is a popover that no longer pushes the page down, and
+  every page follows one card-and-list layout. Glass surfaces turn solid under reduced
+  transparency or forced colors. The legacy-host floating panel gained a caption bar and an
+  accessible close button.
+- Pages that did not show their data now do: Explorer Snapshots, the Explorer inventory rows,
+  the Library Packs filter, the filter highlight in Library and Approvals, and the admin
+  console's recent errors box, which now tells error lines, no error lines and an unreadable
+  log apart. Approval ids are escaped in the list buttons, and Parameter Lab queues runs again
+  on frontends that moved the queue busy flag.
+- Server and client errors answer with stable codes instead of exception text, request tokens
+  are compared as bytes, the scheduler fails closed to delegation on a public deployment, an
+  unusable audit chain key is reported instead of silently dropping events, and ids, pack
+  manifest paths and media extensions must be plain names inside their directories.
+- The test-only Vite and `ws` dependencies moved past their advisories. The pinned host
+  subjects are ComfyUI `0.48.0` with bundled frontend `1.61.17` and standalone frontend
+  `1.62.2`, source-reviewed with real-host validation pending.
+
+</details>
+
+<details>
+
 <summary><strong>Pack safety check tightened in v1.3.6</strong></summary>
 
 - The pack code-safety check now also rejects dynamic-execution calls written with whitespace
@@ -501,7 +525,7 @@ Canonical DOM/class ownership is now centered on `openclaw-*`; legacy `moltbot-*
 
 The sidebar now also resolves and stamps its active host surface (`standalone_frontend`, legacy
 `desktop`, or current managed-install `comfy_desktop`) and reference metadata at mount time, so
-Desktop `0.9.4` embedded-frontend lag against standalone frontend release `1.61.8` is explicit and
+Desktop `0.9.4` embedded-frontend lag against standalone frontend release `1.62.2` is explicit and
 testable. The current Comfy-Desktop `1.0.32-rc.1` reference keeps hosted component versions
 installation-specific and recognizes `window.__comfyDesktop2` as presence metadata only; bridge
 detection does not authorize privileged capability calls.
@@ -809,6 +833,7 @@ Notes:
 - The verifier checks the current `audit.log` and any retained rotated audit segments in the state directory.
 - When OpenClaw is not given an audit chain key explicitly, it persists a local `audit.log.key` sidecar so retained-chain verification still works across restart and rotation.
 - A failed verification should be treated as an operator-facing integrity incident and investigated before assuming the retained audit trail is trustworthy.
+- If the audit key file is unusable or could not be written, the verifier fails on purpose and prints `Chain key state: <code>` (JSON: `chain_key_state`), and the Security Doctor shows a warning row `audit_chain_key`. Only the server process that tried to write the key can see `audit_chain_key_unpersisted`, so check the doctor served by the running server for that case.
 
 ## Troubleshooting
 

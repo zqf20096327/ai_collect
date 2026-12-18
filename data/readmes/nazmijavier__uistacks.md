@@ -31,6 +31,14 @@
   <a href="https://uistacks.dev/pricing"><b>Pro</b></a>
 </p>
 
+## Updated: Frost UI
+
+<p align="center">
+  <a href="https://uistacks.dev/components/frosting-chatbox"><img alt="Frost UI: frosted settings cards with a name field, select, radios, a slider, tabs, a checkbox and a switch, above a frosted chatbox; a cursor changes the settings, applies them and sends a message" src="./.github/assets/featured/frost-ui.gif" width="100%"></a>
+</p>
+
+**[Frost UI](https://uistacks.dev/components/frosting-chatbox)** is free: thirteen React components in one file, with ice at the edges. Type to melt the ice, send to scatter snowflakes, and see a listening line while you dictate. Copy [the file](components/ai-chat/frosting-chatbox.tsx) or install it like the others [below](#install).
+
 **UI Stacks components for AI agents.** Animated React components for the screens people build most: AI chat and agent flows, dashboards and charts, forms and checkout. They are written in TypeScript with Tailwind CSS and Motion, and come in Light and Dark.
 
 This repository holds the free set: **73 components under the MIT license**, one `.tsx` file each. Copy a file, add it through the shadcn CLI, or ask your coding agent to install it. Every component also has a live demo, a props table, accessibility notes and a ready-made agent prompt at [uistacks.dev](https://uistacks.dev).
@@ -155,7 +163,7 @@ The components need **React 19.2 or later**, **Tailwind CSS 4** and the packages
 
 ### Copy the file
 
-1. For Frost Essentials run `npm install meya-icons`. Its [single file](components/ai-chat/frosting-chatbox.tsx) exports `FrostingChatbox`, `FrostButton`, `FrostInput`, `FrostSwitch` and `FrostCard`. For the other components run
+1. For Frost UI run `npm install meya-icons`. Its [single file](components/ai-chat/frosting-chatbox.tsx) exports `FrostingChatbox` and twelve controls: `FrostButton`, `FrostInput`, `FrostTextarea`, `FrostSelect`, `FrostCheckbox`, `FrostRadio`, `FrostSwitch`, `FrostSegmented`, `FrostSlider`, `FrostBadge`, `FrostTooltip` and `FrostCard`. For the other components run
 
    ```bash
    npm install motion lucide-react
@@ -207,7 +215,7 @@ All 73 free components, grouped the same way as on the site. Each name links to 
 
 | Category | Components | Source |
 | --- | --- | --- |
-| **AI Chat** (2) | [Frost Essentials](https://uistacks.dev/components/frosting-chatbox) · [Generation progress](https://uistacks.dev/components/generation-progress) | [`ai-chat/`](components/ai-chat) |
+| **AI Chat** (2) | [Frost UI](https://uistacks.dev/components/frosting-chatbox) · [Generation progress](https://uistacks.dev/components/generation-progress) | [`ai-chat/`](components/ai-chat) |
 | **AI Agents** (1) | [Approval request](https://uistacks.dev/components/approval-request) | [`ai-agents/`](components/ai-agents) |
 | **Actions** (5) | [Button](https://uistacks.dev/components/button) · [Icon button](https://uistacks.dev/components/icon-button) · [Split button](https://uistacks.dev/components/split-button) · [Bell button](https://uistacks.dev/components/bell-button) · [Copy button](https://uistacks.dev/components/copy-button) | [`actions/`](components/actions) |
 | **Text entry** (13) | [Input](https://uistacks.dev/components/input) · [Textarea](https://uistacks.dev/components/textarea) · [Chip input](https://uistacks.dev/components/chip-input) · [Currency input](https://uistacks.dev/components/currency-input) · [Password input](https://uistacks.dev/components/password-input) · [OTP input](https://uistacks.dev/components/otp-input) · [Inline edit](https://uistacks.dev/components/inline-edit) · [Number input](https://uistacks.dev/components/number-input) · [Search input](https://uistacks.dev/components/search-input) · [Phone input](https://uistacks.dev/components/phone-input) · [Time input](https://uistacks.dev/components/time-input) · [Copy field](https://uistacks.dev/components/copy-field) · [Expanding search](https://uistacks.dev/components/expanding-search) | [`text-entry/`](components/text-entry) |

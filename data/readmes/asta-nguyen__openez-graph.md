@@ -195,10 +195,10 @@ The server also sends MCP server instructions that tell agents to call `code_que
 
 ```bash
 openez init [path]          # register and index a workspace
-openez index [path]         # update changed files
+openez index [path]         # update changed files (registered workspace only)
 openez embed [path]         # create configured provider vectors
 openez reindex [path]       # rebuild the index (removes vectors; run embed after)
-openez watch [path]         # keep an index synchronized
+openez watch [path]         # keep an index synchronized (registered workspace only)
 openez status [path]        # show workspace and graph counts
 openez query "<question>"   # code_query from the shell: snippets with line numbers, symbol card (--json)
 openez callers <symbol>     # callers of a symbol with call-site lines (--json, --limit)
@@ -277,7 +277,9 @@ through.
 - C (`.c`): AST parsing with the tree-sitter C grammar, `#include "..."` import edges and unique in-workspace call resolution; `.h` headers are parsed as C++
 - Kotlin and Swift: AST parsing with tree-sitter WASM grammars and unique in-workspace call resolution, including `val c = Cart(); c.add()`. Kotlin `import pkg.Name` becomes a file import edge; Swift imports are modules and add none
 - Dart: AST parsing with a vendored tree-sitter WASM grammar, `import`/`part` edges (`package:<name>/...` resolves to that package's `lib/`), and unique in-workspace call resolution limited to what the calling file imports, directly or through `export`
+- SQL (`.sql`): each `CREATE` table, view, function, procedure, trigger, index, type, sequence, schema or package is a symbol with its own lines, as is `ALTER VIEW/FUNCTION/PROCEDURE/TRIGGER`, all found by name (`orders`, `dbo.ArchiveOrders`); the rest of the file is searchable text. No call edges between SQL symbols
 - CoffeeScript, Slim, CSS, SCSS, SASS, LESS, and Haml: scanned and chunked via fallback parser
+- HTML, Vue, Svelte, Razor (`.razor`, `.cshtml`), XAML, `.csproj`, XML, Gradle, Protocol Buffers, shell scripts and `Dockerfile`: searchable text in line windows with line numbers, no symbols
 - YAML, JSON, and TOML: structure-aware chunks
 - Markdown: section-oriented chunks
 

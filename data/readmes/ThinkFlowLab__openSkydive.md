@@ -52,8 +52,9 @@ openSkydive is a small glass overlay at the top of your screen. Press **⌥Space
 say or type a task, and an agent clicks and types through your apps to do it. The pill shows each step as it
 happens. **Esc Esc** stops it at any time.
 
-The agent is [openJiuwen computer-use](https://github.com/openJiuwen-ai/computer-use). It reads each app's
-accessibility tree and screenshots, then clicks and types through its own native drivers. You pick the model.
+The agent is openSkydive's own (v2), built on openJiuwen's `DeepAgent` and the native drivers of
+[openJiuwen computer-use](https://github.com/openJiuwen-ai/computer-use). It reads each app's accessibility tree
+and screenshots, then clicks and types through those drivers. You pick the model.
 Its harness is described in [Towards Hyper Agents for Long-Horizon Computer Use](https://arxiv.org/abs/2611.36988)
 (Yu et al., 2026).
 
@@ -326,6 +327,7 @@ provider through its OpenAI-compatible endpoint.
 | Ollama, on this computer | none |
 | LM Studio, on this computer | none |
 | Custom OpenAI-compatible URL | `OPENSKYDIVE_API_BASE`, and `OPENSKYDIVE_API_KEY` if it needs one |
+| Demo (`demo/scripted`), a scripted task | none; no model runs, nothing is sent over the network, and nothing is clicked |
 
 Error text in the overlay, in History and in the bridge's log shows `[redacted]` in place of a key. The bridge
 replaces the value of each variable above (8 characters or longer), and anything shaped like a key: a value of 16
@@ -333,17 +335,34 @@ or more characters, with a digit, after `Bearer`, after `sk-`, or after a name s
 `x-api-key` or `access_token` followed by `=` or `:`. It also replaces the password in a
 `user:password@` URL. openJiuwen writes no log files of its own; its log lines go to the bridge's log.
 
-### The jiuwen agent and the local model (opt-in)
+### The agent, and the local model (opt-in)
 
-Set `OPENSKYDIVE_AGENT=jiuwen` to run tasks with an agent assembled on openJiuwen's `DeepAgent` instead of
-the default one. It uses the same model settings, keys, modes, Private mode and checks, and adds `run_plan`,
-which carries out several steps in one app in one model call, each with its own check.
+Tasks run with the jiuwen agent (v2), assembled on openJiuwen's `DeepAgent`. It takes a new instruction in the
+middle of a task without starting it over, and besides `computer_use` (a few lines of code against the driver)
+it has `run_plan`, which carries out several steps in one app in one model call, each with its own check. The
+agent openSkydive used before (v1, the classic agent) is one setting away:
+[what it is, how to switch back, and when](docs/jiuwen-agent.md#the-classic-agent-v1). On the same tasks v2
+succeeded about as often as v1 with fewer model calls, and on a 40-ticket inbox took about half the time on
+Linux and Windows (a few runs each: a direction, not a measurement). With the local model it clicked about 140 to
+220 targets a minute in the click test, where v1 managed 11 to 16 ([Benchmarks](docs/benchmarks.md#results-at-a-glance)).
 
 With a vision model that runs on this computer (GUI-Actor-2B, off by default, about 4.5 GB, not shipped), the
-jiuwen agent can also find a described target such as "the third star" in a window (`locate`), and click the
-same kind of target again and again (`watch_and_click`).
+agent can also find a described target such as "the third star" in a window (`locate`), and click the
+same kind of target again and again (`watch_and_click`). Today the local model helps with that repeated clicking
+only: in everyday tasks the cloud model has not called it in any test so far, so it does not make them faster
+yet; that is planned for a later version. On macOS, clicking a target that moves inside an area
+uses the screen stream, a small native program that keeps the newest frame of the window in shared memory for the
+local model. It writes no file and records no video; it asks for Screen Recording because macOS puts reading the
+screen's pixels under that permission. The macOS app for Apple silicon includes the screen stream (the first time
+it is used, the app copies it to `~/Library/Application Support/openSkydive/` and runs it from there, so macOS
+lists it as `OpenSkydiveScreenStream` for Screen Recording) and what runs the model; you download the model's files yourself (about 4.5 GB, into the Hugging Face cache), with the one
+command in [docs/local-model.md](docs/local-model.md#2-download-the-files-about-45-gb-at-the-pinned-revision).
+The Windows and Linux installers include neither the model's files nor PyTorch, which only the local model uses.
+[docs/local-model.md](docs/local-model.md#with-the-installed-app) gives the steps for both: PyTorch into the
+installed app's own runtime, then the same download. The Windows steps were run on an installed app; the Linux
+steps have not been verified yet.
 
-[The jiuwen agent, `locate` and `watch_and_click`](docs/jiuwen-agent.md) · [The local model's settings and limits](docs/local-model.md)
+[The agent (v2), the classic agent (v1), `locate` and `watch_and_click`](docs/jiuwen-agent.md) · [The local model's settings and limits](docs/local-model.md)
 
 ## Appearance
 
@@ -439,11 +458,26 @@ in Settings → Updates → *Check for updates*.
 - **Notes for one app** stay on your computer and go to the model provider only with a request for that app.
   In Private mode only the shared app's notes are sent.
 - **History** stays on your computer and keeps no screenshots. Private mode writes nothing to it.
+- **Run logs** of the agent stay on your computer: one JSONL file per task, the latest 20, in the `runs` folder of
+  openSkydive's application data (`~/Library/Application Support/dev.thinkflowlab.openskydive/runs` on macOS). They hold timings and step kinds, not your task, window titles, trees or code; typed
+  text only by its length. `OPENSKYDIVE_RUN_LOGS=off` turns them off.
+- **Text recognition on Linux** (`watch_and_click` and `locate`'s check, with the `local-ocr` extra) runs on your
+  computer (RapidOCR); the window pictures it reads are not sent anywhere by it. The text it finds is used as the
+  driver's own recognition is on macOS and Windows: in the answers the agent's model gets.
+- **The screen stream** (the area mode of `watch_and_click`, where its helper is built: macOS, Linux under
+  X11, and Windows) keeps the pixels of the one window it clicks in shared memory on your computer while it
+  runs. The memory is removed when the stream stops. Nothing of it is sent anywhere. On Linux it asks the X
+  server for that window's pixels and the app in front, and needs no permission; the .deb installs it beside the
+  bridge, in `/usr/lib/openSkydive/bridge/screen-stream-linux`. On Windows it captures the
+  screen at that window's place with Windows.Graphics.Capture, into a named mapping of your login session that
+  other users cannot open, and needs no permission; Windows draws a yellow border around the captured screen
+  while it runs.
 - **The update check** is one GET request to `api.github.com` for the latest release, at launch and once a
   day, with a generic user agent and nothing else about you. Turn it off in Settings → Updates.
-- **Voice** is turned into text by the system webview's speech recognition, where the webview has it. That
-  service may send your audio to Apple (macOS) or Microsoft (Windows). Type instead to keep it local. On
-  Linux, voice works only where WebKitGTK has speech recognition.
+- **Voice** on macOS is turned into text by the system speech recogniser on your Mac only. If your language
+  cannot be recognised on the Mac, voice is off and nothing is sent. On Windows it uses the webview's speech
+  recognition, which may send your audio to Microsoft; type instead to keep it local. On Linux, voice works
+  only where WebKitGTK has speech recognition.
 
 ## Check your setup
 
@@ -478,12 +512,13 @@ your own computer with no key. See [Models](#models).
 ### Can it run with a local model?
 
 Yes. Pick Ollama or LM Studio in Settings → Models, and model calls stay on your computer. Voice is separate:
-the system's speech recognition may send your audio to Apple or Microsoft. Type the task to keep it local. See
+on macOS it stays on your Mac; on Windows the speech recognition may send your audio to Microsoft. Type the task
+to keep it local. See
 [What leaves your computer](#what-leaves-your-computer).
 
 ### Can I try it without a key?
 
-Yes, from a checkout: `scripts/start.sh --demo` plays a scripted agent. It needs no key and clicks nothing.
+Yes. Pick **Demo** in Settings → Models, or in the Permissions and key window when no key is found. It plays a scripted task: no model runs, nothing is sent over the network, and nothing is clicked. From a checkout, `scripts/start.sh --demo` does the same.
 
 ### Will it click something I did not want?
 

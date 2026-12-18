@@ -3,6 +3,19 @@
 ![visitor badge](https://visitor-badge.laobi.icu/badge?page_id=chizkidd.Karpathy-Neural-Networks-Zero-to-Hero)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/chizkidd/Karpathy-Neural-Networks-Zero-to-Hero)
 
+<!--
+> **Note:** Specialized deep-dive into neural networks here. For other topics, see the list below:
+> - RNNs/CNNs/sequence models: [deep-learning-models](https://github.com/chizkidd/deep-learning-models)
+> - Attention-based models (eg. transformers, GPT): [transformers-from-scratch](https://github.com/chizkidd/transformers-from-scratch)
+> - Micheal Nielsen Neural Networks & Deep Learning: [Course](https://github.com/chizkidd/mnielsen-neural-networks-and-deep-learning)
+> - Fast.ai Practical Deep Learning for Coders: [Course](https://github.com/chizkidd/fastai)
+> - Computer Vision: [EECS498-Deep-Learning-for-Computer-Vision](https://github.com/chizkidd/EECS498-Deep-Learning-for-Computer-Vision)
+> - Reinforcement Learning (Sutton & Barto) Notes: [Github](https://github.com/chizkidd/rl-sutton-barto-notes), [PDF](https://chizkidd.github.io/rl-sutton-barto-notes/rl-notes.pdf), [HTML](https://chizkidd.github.io/rl-sutton-barto-notes/)
+> - Deep Reinforcement Learning: [Huggingface-deep-RL-course](https://github.com/chizkidd/huggingface-deep-RL-course)
+> - Inference Engineering: [mini-vllm](https://github.com/chizkidd/mini-vllm)
+-->
+
+
 # Neural Networks: Zero to Hero
 
 This repository contains my detailed implementations of Andrej Karpathy's [Neural Networks: Zero to Hero youtube](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) lecture series & exercises in Jupyter Notebook. The notebooks go into extreme details to ensure a proper, robust fundamental understanding of the deep learning concepts being covered. This lecture series covers neural networks and how to build them from scratch in code. The course starts with the basics of backpropagation, then proceeds to multi-layer perceptrons (MLPs), convolutional neural networks (CNNs), and finally builds up to modern deep neural networks like generative pre-trained transformers (GPTs). The course also introduces and covers diagnostic tools for understanding neural networks dynamics and performance. Finally, this course covers the basics of tokenization, byte-pair encoding (BPE), and how to build a tokenizer from scratch. The field of focus in this course is language modeling (LM) because not only are language models a superb place to learn deep learning but also most of the skills learned here are immediately transferable to other fields of deep learning such as computer vision (CV). 
@@ -11,6 +24,22 @@ This repository contains my detailed implementations of Andrej Karpathy's [Neura
 [NN] ---> [MLP] ---> [CNN] ---> [GPT] ---> [BPE] ---> [GPT-2]
 ```
 
+---
+
+### Explore More of My Work
+
+This repository is part of a broader collection of implementations, learning resources, and independent ML engineering projects.
+
+**Learning Resources & Implementations**
+- **Deep Learning:** [Deep Learning Models](https://github.com/chizkidd/deep-learning-models) · [Transformers from Scratch](https://github.com/chizkidd/transformers-from-scratch) · [Computer Vision (EECS 498)](https://github.com/chizkidd/EECS498-Deep-Learning-for-Computer-Vision)
+- **Reinforcement Learning:** [Sutton & Barto Interactive Notes](https://chizkidd.github.io/rl-sutton-barto-notes/) · [Deep RL Course & 16 Trained Agents](https://github.com/chizkidd/huggingface-deep-RL-course)
+- **Other Courses:** [Michael Nielsen's Neural Networks & Deep Learning](https://github.com/chizkidd/mnielsen-neural-networks-and-deep-learning) · [fast.ai Practical Deep Learning](https://github.com/chizkidd/fastai)
+
+**Independent ML Research & Engineering**
+- **LLM Inference:** [mini-vLLM](https://github.com/chizkidd/mini-vllm) · From-scratch inference engine, serving systems, and GPU benchmarking.
+- **Low-Resource Speech:** [Igbo ASR Tonal Evaluation](https://github.com/chizkidd/igbo-asr-tonal-evaluation) · Diagnostic evaluation of tonal preservation in speech recognition.
+
+---
 
 |  | Notebook | Exercise 
 | --- | --- | --- 

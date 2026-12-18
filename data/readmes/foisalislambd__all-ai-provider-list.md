@@ -1,8 +1,8 @@
 # All AI providers
 
-**746 providers** · 9,207 model IDs · API URLs, env vars, and model names in one place.
+**750 providers** · 9,260 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-16.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-18.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 224 |
+| [Gateways and routers](#gateways-and-routers) | 228 |
 | [Aggregators](#aggregators) | 33 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **746** |
+| **Total** | **750** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -927,6 +927,10 @@ One key, many upstream providers.
 | [HopBase](https://hop-base.com) | `https://api.hop-base.com/v1` | claude-sonnet-5-5, gpt-6.2-sol, deepseek-v4.1-flash | `HOPBASE_API_KEY` |
 | [Tokenlane](https://tokenlane.de) | `https://api.tokenlane.de/v1` | tokenlane/allround, deepseek/deepseek-v4.1-flash, moonshotai/kimi-k3.1-pro | `TOKENLANE_API_KEY` |
 | [iAgent](https://ai.iagent.dev/) | `https://ai.iagent.dev/v1` | gpt-6.3-astra | `IAGENT_API_KEY` |
+| [Cingsi API](https://api.cingsi.xyz) | `https://api.cingsi.xyz/v1` | deepseek-v4.1-flash, glm-5.4, kimi-k3 | `CINGSI_API_KEY` |
+| [MixAI](https://imixai.xyz/) | `https://imixai.xyz/v1` | gpt-5.4, claude-sonnet-4-6, gemini-3.8-flash | — |
+| [DarkAPI](https://darkapi.ai) | `https://api.darkapi.ai/v1` | deepseek/deepseek-v4.1-flash, anthropic/claude-sonnet-5.5, google/gemini-4-neon | `DARKAPI_KEY` |
+| [NodeHelix](https://nodehelix.io) | `https://nodehelix.io/api/v1` | deepseek-v4.1-flash, deepseek-v4-pro, seedance-2.5 | — |
 
 ## Aggregators
 
@@ -962,7 +966,7 @@ Multi-vendor catalogs under one bill.
 | [Mammouth AI](https://mammouth.ai) | `https://api.mammouth.ai/v1` | mammouth-recommended, gpt-6-luna, claude-sonnet-5-5 | `MAMMOUTH_API_KEY` |
 | [OhMyGPT](https://www.ohmygpt.com) | `https://api.ohmygpt.com/v1` | anthropic/claude-fable-5, anthropic/claude-fable-5-1, anthropic/claude-fable-5-2 | `OHMYGPT_API_KEY` |
 | [11book](https://11book.ai/) | `https://api.11book.ai/v1` | claude-sonnet-5-5 | `BOOK_API_KEY` |
-| [Rubk](https://rubk.ai) | `https://rubk.ai/v1` | gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon | `RUBK_API_KEY` |
+| [Rubk](https://rubk.ai) | `https://rubk.ai/v1` | gpt-6.3-astra, gemini-4-carbon | `RUBK_API_KEY` |
 | [水果 AI 中转站](https://www.cscxigua.com/) | `https://api.cscxigua.com/v1` | — | — |
 | [321AI](https://321ai.cc) | `https://321ai.cc/v1` | gpt-6.1-sol, deepseek-v4.1-flash-1017 | `AI321_API_KEY` |
 | [Aimyria](https://aimyria.com) | `https://aimyria.com/v1` | deepseek-v4.1-flash, gpt-6-sol | `AIMYRIA_API_KEY` |
@@ -1111,8 +1115,4 @@ Image and video generation APIs.
 | [Krea](https://www.krea.ai) | `https://api.krea.ai` | krea/krea-3 | `KREA_API_KEY` |
 | [LTX API](https://ltx.io) | `https://api.ltx.io/v2` | ltx-2-5-pro, ltx-2-5-fast, ltx-2-3-pro | `LTX_API_KEY` |
 | [Meshy](https://www.meshy.ai) | `https://api.meshy.ai/openapi/v2` | meshy-6-lite | `MESHY_API_KEY` |
-| [ModelsLab](https://modelslab.com) | `https://modelslab.com/api/v6` | — | `MODELSLAB_API_KEY` |
-| [PixVerse](https://pixverse.ai) | `https://app-api.pixverse.ai/openapi/v2` | v5 | `PIXVERSE_API_KEY` |
-| [Prodia](https://prodia.com) | `https://inference.prodia.com/v2` | inference.flux.dev.txt2img.v2, inference.flux.schnell.txt2img.v2, inference.flux.dev.img2img.v2 | `PRODIA_API_KEY` |
-| [sync.](https://sync.so) | `https://api.sync.so/v2` | lipsync-2-pro, lipsync-2 | `SYNC_API_KEY` |
-| [Synthesia](https://www.synthesia.io) | `https://api.synthesia.io/v2` | — | `SYNTHESIA_API_KEY` 
+| [ModelsLab](https://modelslab.com) | `https://modelslab.com/api/v6` |

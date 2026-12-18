@@ -20,11 +20,12 @@ Claude Code, or Codex install.
 Phantombot is the agent runtime of [**Phantomyard**](https://phantomyard.ai):
 
 - [**Phantomyard Desktop**](https://phantomyard.ai/#desktop) — the agent
-  workspace on your machine (Windows, macOS, Linux). Spin up personas, hand
-  them local tools, and work beside them with your team.
+  workspace on your machine (Windows, macOS, Linux): personas, local tools
+  and your team, with signed Stable/Preview self-updates
+  ([`app/`](app/README.md)).
 - [**PhantomChat**](https://chat.phantomyard.ai) — peer-to-peer encrypted
-  messaging over Nostr, in the browser, on mobile, or inside Desktop. The
-  front door to your agents.
+  messaging over Nostr, in the browser, on mobile, or inside Desktop. Your
+  agents' front door, [flagging stale ones](docs/how-to/phantomchat-update-pill.md).
 - [**PhantomOps**](https://phantomops.app) — the hosted control plane that
   gives teams identity, secrets, and one gate for every AI request.
 
@@ -121,7 +122,7 @@ phantombot acp install vscode    # also: zed, jetbrains, opencode
 | `phantombot vault …` | Store encrypted, persona-scoped secrets. |
 | `phantombot notify …` | Send a background update to the owner. |
 | `phantombot start\|stop\|restart\|logs` | Manage the service. |
-| `phantombot update` | Install a verified release. |
+| `phantombot update` | Install verified releases, never `app-v*`. |
 
 Run `phantombot --help` or `phantombot <command> --help` for the current
 flags — fresher than copied docs.
@@ -131,7 +132,7 @@ Inside a turn, every harness reaches these as typed `pbot_*` tools — see
 
 ## Learn more
 
-- [Documentation](docs/README.md) — setup, daily use, operations, and concepts.
+- [Documentation](docs/README.md) — setup, use, operations, concepts.
 - [Security and trust](docs/concepts/security-and-trust.md) — the judge, holds,
   and the sandbox.
 - [Memory](docs/concepts/memory-lifecycle.md) ·
@@ -139,7 +140,8 @@ Inside a turn, every harness reaches these as typed `pbot_*` tools — see
   [Harnesses and models](docs/how-to/harnesses-and-models.md) ·
   [Editors](docs/how-to/editors.md) ·
   [Embedding the engine](docs/reference/engine.md) (harness
-  [`detect()`](docs/reference/engine.md#harnesses-engineharnesses))
+  [`detect()`](docs/reference/engine.md#harnesses-engineharnesses)) ·
+  [Desktop app](app/README.md)
 
 ## Contributing
 

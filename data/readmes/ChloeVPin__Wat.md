@@ -28,7 +28,7 @@ recorded screens and its footer says "Recorded response". Set `WAT_API_KEY`, `WA
 
 ## Install
 
-**Download: [the latest release](https://github.com/ChloeVPin/Wat/releases/latest)** (v0.1.4), built and checked by `.github/workflows/release.yml`:
+**Download: [the latest release](https://github.com/ChloeVPin/Wat/releases/latest)** (v0.1.6), built and checked by `.github/workflows/release.yml`:
 
 - **macOS** (`arm64` for Apple silicon, `x64` for Intel): open the `.dmg` and drag wat to
   Applications. It is signed ad hoc, not with an Apple Developer ID, and not notarized, so the first
@@ -90,12 +90,47 @@ What wat's terminal does on top of that:
   `✓ npm test finished in 1m 12s` or `✗ npm test failed (exit 1)`. Clicking it brings that tab
   forward, and opens the fix if the command failed. Never for full-screen programs (vim, less, htop,
   ssh and the like). The switch and the seconds are in Settings.
+- **An agent waiting on you taps its tab.** When Claude Code asks to go on, or has a question, in a
+  tab you aren't looking at, a small duck stands on that tab and its tooltip says what it asked. One
+  notification goes out too, with the switch above. A yellow dot marks a tab whose agent is done and a
+  red one an agent that stopped with an error; both go when you look at the tab. Claude Code 2.1.295
+  and later says all this through OSC 7501, the program status protocol from
+  [Rex](https://www.superlogical.com/rex/docs/build/program-status), with nothing to set up. Codex
+  taps through OSC 9 or the bell, and any program can ask for a notification with OSC 9 or OSC 777.
+  The only thing wat writes into the tab is the protocol's answer when a program asks what it
+  understands.
+- **Drop a file on the terminal to type its path.** Each file you drop from Finder or your file
+  manager is typed at the cursor as its path, quoted for the shell, with a space after it. Paste a
+  screenshot (`Cmd+V` on a Mac, `Ctrl+Shift+V` elsewhere) and wat saves it in `~/.wat/pastes` and
+  types that path, ready for an agent that reads pictures, like Claude Code. Nothing runs until you
+  press Enter.
+- **Everything wat can do, in one list.** `Cmd+P` on a Mac, `Ctrl+Shift+P` elsewhere (plain `Ctrl+P`
+  stays your shell's), opens it over the terminal: one line per command, then the questions you asked
+  lately. Type a few words in any order to find a line, `↑`/`↓` to move, `Enter` to run it, `Esc` to
+  close. A line asks the panel what typing its `wat ...` in that tab would ask, and nothing is typed
+  into your shell. `wat if` and `wat how big is` fill in the field, and you type the command or folder
+  after them.
 - **Tabs.** `Cmd+T` / `Cmd+W` / `Cmd+1`..`9` on a Mac; `Ctrl+Shift+T` / `Ctrl+Shift+W` / `Ctrl+1`..`9`
   elsewhere (plain `Ctrl+T` and `Ctrl+W` stay your shell's), `Ctrl+Tab` to cycle, drag to reorder.
   Each tab is its own shell with its own log, and `wat` typed in a tab is about that tab. The strip
   shows each tab's folder and a dot when its last command failed or one is running; closing a tab
-  with something running asks first. On quit wat writes down each tab's folder and title (no
-  commands, no output) and opens them again next time; "Fresh start" in Settings turns that off.
+  with something running asks first. On quit wat writes down each tab's folder and title, and how
+  its panes are split (no commands, no output), and opens them again next time; "Fresh start" in
+  Settings turns that off.
+- **Split a tab.** `Cmd+D` splits right and `Cmd+Shift+D` splits down on a Mac; `Ctrl+Shift+O` and
+  `Ctrl+Shift+E` elsewhere, or "Split right" / "Split down" in the palette. The new pane is its own
+  shell in the folder you were in. `Cmd+Option+arrow` (`Ctrl+Alt+arrow` elsewhere) moves between
+  panes, the line between two panes drags, and `Cmd+W` / `Ctrl+Shift+W` closes the pane in front.
+- **Closed a tab by mistake?** `Cmd+Shift+T` on a Mac, or "Reopen closed tab" in the palette
+  elsewhere, opens it again: a new shell in the same folder, with its last lines shown dimmed above
+  the prompt. A program that was running there is not started again, and the tab says so. wat keeps
+  the last 10 closed tabs in the window's memory and writes none of them to disk.
+- **It says when a new version is out.** Once a day wat asks api.github.com for the newest version
+  number. The request carries `User-Agent: wat/<version>` and nothing about you or your machine.
+  When there is a newer one, a quiet line at the right of the window's top band says
+  `wat 0.1.7 is out · What's new`. A click opens that release's page in your browser, where the
+  downloads are, and × hides that version for good. Downloading and installing it stay yours.
+  The switch, "Tell me when a new version is out", is in Settings, which also says when wat last asked.
 
 Then break something and type `wat` (in wat's terminal, or in your own once `wat setup` has run), or ask: `wat why is my disk full`. `wat doctor` checks the whole
 setup and says what to fix. Each fix wat runs draws a line in your field guide (`g` in the panel,
@@ -107,7 +142,11 @@ committed `.env`, stale build folders, merged branches); `scripts/demo-reset.sh`
 If Electron exits at start because its sandbox can't run (as root, or some Linux setups), start it
 with `pnpm --filter @wat/panel start --no-sandbox`.
 
-The first time you open the app, Settings offers **wat in your terminal**. It shows exactly what it
+The first time you open the app, a short welcome comes first, beside the terminal: pick how the
+terminal looks, bring your settings over from Ghostty, iTerm2, kitty, Alacritty or WezTerm (a button
+for each one whose config is on this machine; a click reads that file and never writes to it), and
+set up the agent guard for the coding agents that have run here. Every step can be skipped, and all
+of it is in Settings too. Then Settings offers **wat in your terminal**. It shows exactly what it
 would do (`~/.local/bin/wat`, a link to the app's own `wat` command, and the lines it adds to
 `~/.zshrc`, `~/.bashrc` (`~/.bash_profile` on macOS) or fish's config, with a backup), and changes
 nothing until you click. No Node needed: the command runs on the app's own runtime, which is what
@@ -157,10 +196,12 @@ fix = ActionButton("Stop it and rerun", "kill " + owner.pid + " && npm run dev",
 - Only your click runs a mutation, and anything destructive asks first, naming exactly what it touches.
 - Reversible first: folders go to the Trash, dropping a commit leaves a backup ref, branches go only
   once merged (`git branch -d`), a stop is SIGTERM first. Only your code roots and known caches.
-- Anything that leaves the machine (a push, deleting merged branches on origin) is its own button,
+- A change that leaves the machine (a push, deleting merged branches on origin) is its own button,
   and its question says what goes where.
 - No shell from the model: typed, validated tools, and a rerun types back exactly the command that failed.
 - Secrets are redacted before anything reaches a model, and file contents are never sent. File and folder questions return names, sizes and dates only, inside your home folder (Trash excepted); private key, mail, browser-profile and cloud-credential folders are never read.
+- Besides your model, wat asks one thing of the internet on its own: once a day, api.github.com for
+  the newest version number, with nothing about you or your machine in the request. Settings turns it off.
 - API keys stay in the app's main process, encrypted with the OS keychain where there is one; the panel
   can set a key, never read one.
 - wat never re-runs a failed command to get its output: it reads your terminal's scrollback or a pipe.
@@ -500,7 +541,9 @@ packages/cli       `wat`: shell hooks, scrollback capture, doctor, the bridge to
 apps/panel         Electron: the terminal (xterm.js, node-pty, shell integration), the panel, tray, 127.0.0.1 bridge with a bearer token, model stream, tool IPC
 apps/web-demo      the landing page, the browser demo, its gallery, the hosted model route and its deploy scripts
 evals              fixtures, eval runner, visual/flow/e2e/perf checks, screenshots
-docs               safety rules, hosting the demo, the recording above
+docs               safety rules, hosting the demo, the recording above, the folder map
 ```
+
+Folder by folder, down to what each part does: [docs/map.md](docs/map.md).
 
 MIT licensed.

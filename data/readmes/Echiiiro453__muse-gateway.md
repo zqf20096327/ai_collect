@@ -298,6 +298,9 @@ flattened by the backend.
 | `MUSE_PRESENCE_ROOTS` | your `Downloads` | Semicolon-separated root allowlist for the presence node's file commands |
 | `MUSE_WATCHDOG_S` | `120` | Seconds between internal watchdog `identity` probes and metrics snapshots. `0` disables |
 | `MUSE_WATCHDOG_FAILS` | `3` | Consecutive internal watchdog failures before emitting a `watchdog_alerta` record |
+| `MUSE_RATE_LIMIT_RPM` | `60` | Per-API-key token-bucket rate limit (requests/min) on heavy generation routes (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/images/generations`); excess gets `429` + `Retry-After`. `/healthz`, `/metrics`, `/live` are never limited. In-memory, resets on restart. `0` disables |
+| `MUSE_RATE_LIMIT_BURST` | = RPM | Token-bucket capacity (max burst) per API key |
+| `MUSE_API_KEYS` | (empty) | Extra valid API keys, comma-separated, besides the main key (`gateway-api-key.txt`); each key has its own rate-limit bucket. Empty = main key only. `GET /metrics` also reports `rate_limit` counters and in-memory estimated token `consumption` (totals, per-day UTC buckets for 7 days, top 5 sessions; resets on restart) |
 
 `GET /healthz` (requires the API key) reports VM status, Noise state and pool
 statistics. `GET /debug/tasks` (same API key) dumps suspended asyncio task
@@ -436,11 +439,26 @@ proven, not that the backend necessarily discarded the file. `file_ref`
 is `NOT_TESTED`. `--json-out probe-results.json` creates a new JSONL file;
 existing output files are never overwritten.
 
+Probe statuses: `ACCEPTED_INGESTED`/`ACCEPTED_IGNORED`, `REJECTED_HTTP`/
+`REJECTED_EVENT`, `INCONCLUSIVE_*` (429/5xx is `INCONCLUSIVE_HTTP`, except
+malformed 5xx = `REJECTED_HTTP`), `AUTH`/`NETWORK`/`TIMEOUT`, `NOT_TESTED`.
+Exit `0` = conclusive run (rejections included); exit `2` = inconclusive/
+error: `AUTH`/`NETWORK`/`TIMEOUT`/`INCONCLUSIVE_HTTP`/`INCONCLUSIVE_PARTIAL`
+abort the remaining scenarios, `INCONCLUSIVE_TOOL`/`INCONCLUSIVE` let them
+run but still exit `2`.
+
 Backend probe (2026-12-17): TXT and a valid one-page PDF recovered their
 hidden markers. A ZIP sent directly by the diagnostic client did too;
 ZIP remains excluded from the gateway allowlist. Malformed base64 returned
 HTTP 500. The PNG control completed without a marker; `file_ref` was not
 tested. These observations do not establish support for every allowed MIME.
+
+Backend probe (2026-12-18, stdlib-built fixtures): minimal DOCX, XLSX and
+PPTX plus Markdown, CSV and JSON files had their content-only markers
+recovered (`ACCEPTED_INGESTED`). A 666x66 PNG with the marker drawn **only
+as pixels** (no text chunk) also had the marker recovered by the model —
+visual reading proven. Malformed base64 still returns HTTP 500 and no
+longer aborts the remaining scenarios. `file_ref` remains `NOT_TESTED`.
 
 ## Media generation (images and video)
 
@@ -625,6 +643,12 @@ default:
    model not to store financial data, credentials, document/card numbers,
    health data or full identifiers in its memory unless you explicitly ask it
    to remember that specific item.
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the operator threat model,
+the prompt-injection surface, existing controls and operational
+recommendations. In short: the memory protection above is
+instruction-based and is **not an absolute guarantee** — treat the local
+API key as a credential for the whole Muse session.
 
 `/docs`, `/redoc` and `/openapi.json` are disabled.
 

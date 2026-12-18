@@ -74,7 +74,7 @@ It takes about a minute to try: [quick start](#quick-start).
   <a href="docs/community-results.md">Community results</a>
 </p>
 
-> **Published release: 1.25.1.** Runner selects Metal by default for supported Inkling 2 Mini and Qwen4 text inference on macOS 15 or later. It also adds CPU training for Qwen4 mixer LoRA adapters. Use `--gpu off` to select CPU inference. See the [CHANGELOG](CHANGELOG.md) for all changes and known limits.
+> **Published release: 1.26.0.** This release adds NemoChonk Nano 95B A7B Preview for single-stream text generation on CPU and supported CUDA GPUs. Runner can convert the source weights, estimate memory use and run the Q8_0/MXFP4 file with sparse attention and hybrid expert placement between the GPU and host memory. The conversion omits vision. It also adds the two-part Qwen4-35B-A3B recovered models to the model roster. See the [CHANGELOG](CHANGELOG.md) for all changes and known limits.
 
 On macOS 15 or later, a source build selects Metal for supported Inkling 2
 Mini and Qwen4 text inference under the default `--gpu auto`. Use `--gpu off`
@@ -84,7 +84,7 @@ See the [model roster](docs/model-support.md#overview) for results by file
 and the [support matrix](MANUAL.md#support-matrix) for
 placement and context limits.
 
-> **Version `1.25.1`.** The command line, the HTTP API, the record formats and
+> **Version `1.26.0`.** The command line, the HTTP API, the record formats and
 > the model files that load stay compatible across 1.x
 > ([versioning policy](docs/versioning.md)). This page is the short version;
 > every flag, endpoint, limit and measurement is in the [manual](MANUAL.md).
@@ -453,7 +453,9 @@ class, date and Runner version; earlier class runs stay in the evidence.
 - **Draft decoding.** `--draft small.gguf`, `--draft mtp`, `--draft mtp:head.gguf`
   (a NextN/MTP head shipped as a companion file) or `--draft lookup`. On CUDA
   with every layer on the device, a server request with `draft_hints` uses
-  lookup by default.
+  lookup by default. NemoChonk can draft three tokens per round with
+  `--draft mtp`. Compare it with plain decoding on your workload, as low
+  acceptance can make drafting slower.
   `RUNNER_GRAMMAR_FF=1` also drafts grammar-pinned tokens under JSON constraints,
   with the plain path's tokens ([details](MANUAL.md#runtime-and-hardware)).
   [Details](MANUAL.md#draft-defaults)
@@ -463,7 +465,7 @@ class, date and Runner version; earlier class runs stay in the evidence.
   a [Python client](python/README.md) and a
   [TypeScript client](clients/typescript/README.md).
   [Container](MANUAL.md#container-image)
-- **What loads.** 30 admitted architecture labels and 24 weight formats, verified on
+- **What loads.** 31 admitted architecture labels and 24 weight formats, verified on
   download with `-hf`. [Support matrix](MANUAL.md#support-matrix)
 - **How Runner compares.** Closer to the publisher's reference than
   llama.cpp on 20 of 23 measured rows, and level or ahead on the reference's
@@ -522,7 +524,7 @@ passing evaluation made for those exact bytes.
 git clone https://github.com/Joakimpalm-Zen/xyntetik-runner
 cd xyntetik-runner
 make
-./runner --version   # -> runner 1.25.1
+./runner --version   # -> runner 1.26.0
 ```
 
 Linux, macOS and Windows. NVIDIA GPUs need a driver with CUDA 13.0 support

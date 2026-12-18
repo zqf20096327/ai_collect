@@ -31,7 +31,7 @@
 
 ## 快速开始
 
-1. 前往 [cst-pilot.cstoa.top](https://cst-pilot.cstoa.top/) 或 [GitHub Releases](https://github.com/SCAU-Computer-Serving-Team/cst-pilot/releases/latest) 下载 `cst-pilot-v0.8.0-windows-x64.zip`（适用于 Windows 10 / 11 x64）。
+1. 前往 [cst-pilot.cstoa.top](https://cst-pilot.cstoa.top/) 或 [GitHub Releases](https://github.com/SCAU-Computer-Serving-Team/cst-pilot/releases/latest) 下载 `cst-pilot-v0.8.1-windows-x64.zip`（适用于 Windows 10 / 11 x64）。
 2. 解压到新目录后双击运行 `cst-pilot.exe`；使用说明与开源协议位于 `docs/`。
 3. 安装包不包含模型密钥，可在设置页配置提供商 API Key、自定义网关或使用 CSTOA 扫码登录。
 
@@ -106,7 +106,8 @@ pwsh -NoProfile -File scripts/dev/cargo-safe.ps1 test --workspace --locked
 
 ## 隐私与许可
 
-- **匿名遥测**：默认启用，未登录时使用匿名安装签名，不采集对话正文、凭据与机主文件名，可在设置或 `data/config/telemetry.json` 中关闭，字段边界见 [信息收集契约](doc/contract.md)。
+- **隐私与遥测**：默认启用匿名遥测，未登录时使用安装签名上传，不采集对话正文、凭据与机主文件名，可在 `data/config/telemetry.json` 中关闭。完整条款见 [隐私政策（Privacy Policy）](PRIVACY.md)，字段边界见 [信息收集契约](doc/contract.md)。
+- **构建与代码签名（Code signing policy）**：正式发行包通过本仓库无私钥工作流 [release-build.yml](.github/workflows/release-build.yml) 从公开源码构建并附带 `SHA256SUMS` 与构建证明；工作流支持接入开源 Windows 代码签名（SignPath.io / SignPath Foundation），维护者人工审批后方可执行签名，软件内原位更新另经内置 Ed25519 公钥双重验签。
 - **开源许可**：采用 [MIT 许可证](LICENSE)，第三方声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。项目名称中的 **pilot** 致敬所基于的开源项目 [pi](https://github.com/earendil-works/pi)。
 
 [更新记录](CHANGELOG.md) · [项目总览](doc/OVERVIEW.md) 

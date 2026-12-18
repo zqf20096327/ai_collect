@@ -73,9 +73,9 @@ All four are the same program underneath. What follows is for advanced users and
 
 ## Use it from DeepSeek Harness
 
-DeepSeek Harness (`dsh`) can hand a task to Reasonix as a subagent over ACP. This repository publishes a plugin index for it:
+DeepSeek Harness (`dsh`) can hand a task to Reasonix as a subagent over ACP. The plugin index ships in this repository's tree, served from the default branch:
 
-1. Run `reasonix-rs setup` on the machine that runs `dsh`. In the DSH Web UI turn on Custom plugin markets (Plugins, More) and add this index in the Discover tab: `https://raw.githubusercontent.com/1012905/DeepSeek-Reasonix-rs/studio/integrations/dsh-plugin/market-index.json`
+1. Run `reasonix-rs setup` on the machine that runs `dsh`. In the DSH Web UI turn on Custom plugin markets (Plugins, More) and add this index in the Discover tab: `https://raw.githubusercontent.com/1012905/DeepSeek-Reasonix-rs/main/integrations/dsh-plugin/market-index.json`
 2. Install "Reasonix subagent" from it.
 3. Open the plugin's page and turn its switch on. While it is off the model has no `reasonix` tool and may run `reasonix -p` in its own shell, which looks like a delegation and is not one.
 
@@ -262,13 +262,13 @@ stable Rust toolchain**; on Linux, cargo also needs the Tauri system libraries
 `librsvg2-dev`).
 
 ```sh
-pnpm -C gui/desktop-tauri tauri dev    # build and launch the app
-pnpm -C gui/desktop-tauri test          # frontend build + vitest wire-parity witness
-cargo check --manifest-path gui/desktop-tauri/src-tauri/Cargo.toml
+pnpm -C GUI/desktop-tauri tauri dev    # build and launch the app
+pnpm -C GUI/desktop-tauri test          # frontend build + vitest wire-parity witness
+cargo check --manifest-path GUI/desktop-tauri/src-tauri/Cargo.toml
 ```
 
-Packaging is unsigned locally: `pnpm -C gui/desktop-tauri tauri build` writes the
-platform installers under `gui/desktop-tauri/src-tauri/target/release/bundle/`.
+Packaging is unsigned locally: `pnpm -C GUI/desktop-tauri tauri build` writes the
+platform installers under `GUI/desktop-tauri/src-tauri/target/release/bundle/`.
 
 ## Quick start
 

@@ -1041,8 +1041,10 @@ callee Services leaves it undecided.
   caller's next check catches it.
 - A workload's calls are those in the code its images build. When one image
   runs as several workloads in different roles, map the code to workloads with
-  `roles` in `.github/compat.yaml`: code no role claims runs everywhere; code a
-  role claims runs only in that role's workloads. A denied call in a repository
+  `roles` in `.github/compat.yaml`: roles narrow the code a workload's image
+  builds. Of that code, what no role claims runs in every workload of the
+  image; what a role claims runs only in that role's workloads. A finding's key
+  names the caller, the Service, its port and the RPC. A denied call in a repository
   of several images, by a workload whose image's code is unknown, is undecided
   (`code-unattributed`) under the denial's own key.
 
@@ -1732,9 +1734,4 @@ Complete release pipeline for Go binaries: checks PR labels, generates version a
 | `build-flags` | string | No | `""` | Additional `go build` flags |
 | `ldflags` | string | No | `-s -w` | Linker flags |
 | `prerelease` | boolean | No | `false` | Select RC mode; see the compatibility entry rules |
-| `release` | boolean | No | `false` | Enable the legacy release; checker failures still stop it |
-
-#### Secrets
-
-| Secret | Required | Description |
-|--------|----------|---------
+| `release` | boolean | 

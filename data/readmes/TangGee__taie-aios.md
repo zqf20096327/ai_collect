@@ -37,14 +37,15 @@ Recorded directly on a physical Pixel 8 Pro (`user / release-keys`) with zero ex
   </tr>
 </table>
 
-Additional real-device screenshots & diagrams: [Native Debian 12 ARM64 Terminal](docs/assets/demo-debian-terminal.png) | [5-Layer SELinux Enforcing Debian Container](docs/assets/arch-debian-selinux.png) | [Pixel AoC Hardware Wakeword Tuning](docs/assets/demo-aoc-wakeword.png) | [Jianying Fullscreen Takeover](docs/assets/demo-jianying-takeover.png) | [FocusTimer Manual Handoff](docs/assets/demo-codex-apk-takeover.png)
+Additional real-device screenshots & diagrams: [Native Client UX, MCP Toggle, Voice, Multi-Hop SSH & Dev Keybar](docs/assets/demo-client-ux-live.png) | [Native Debian 12 ARM64 Terminal](docs/assets/demo-debian-terminal.png) | [5-Layer SELinux Enforcing Debian Container](docs/assets/arch-debian-selinux.png) | [Pixel AoC Hardware Wakeword Tuning](docs/assets/demo-aoc-wakeword.png) | [Jianying Fullscreen Takeover](docs/assets/demo-jianying-takeover.png) | [FocusTimer Manual Handoff](docs/assets/demo-codex-apk-takeover.png)
 
 ---
 
 ## Engineering Deep-Dives & Narrated Video Walkthroughs
 
-- **Overview & Dual Real-Device Walkthrough**
-  - Video: [YouTube Shorts (60s)](https://www.youtube.com/shorts/rT6LUzyJjJ8) | [Bilibili](https://www.bilibili.com/video/BV1vfyczoEoL/)
+- **All-In-One Full-Feature Narrated Walkthrough & Maker Story (Live Pixel 8 Pro Capture)**
+  - Video: [YouTube Shorts (EN, 2:06)](https://www.youtube.com/shorts/EPN7kpMBS4s) | [Bilibili (ZH, 2:30)](https://www.bilibili.com/video/BV1paUhzaEDo/) | [60s Quick Intro](https://www.youtube.com/shorts/rT6LUzyJjJ8)
+  - Maker Story: [DEV.to (EN)](https://dev.to/_744916e3b59240015446c/over-a-week-long-holiday-at-home-i-built-an-ai-native-android-15-os-taie-aios-daily-driven-for-4bie) | [Hashnode (EN)](https://aiopsterm.hashnode.dev/i-built-an-ai-native-android-15-os-taie-aios-open-source) | [CSDN (ZH)](https://blog.csdn.net/woai110120130/article/details/172668227) | [Qiita (JA)](https://qiita.com/leeeccoo/items/fcc80cfe41771200795f)
   - Community Thread: [XDA Forums (Pixel 8 Pro Development)](https://xdaforums.com/t/rom-15-0-husky-open-source-taie-aios-custom-aosp-15-ai-native-os-virtual-display-on-device-debian-arm64-aoc-wakeword.4812519/) | [GitHub Discussions](https://github.com/TangGee/taie-aios/discussions)
 - **Deep Dive #1: Patched `InputDispatcher`, `CodexTouchGuard` & Virtual Workspace Display (Zero Accessibility Hooks)**
   - Narrated Walkthrough: [YouTube Shorts](https://www.youtube.com/shorts/WgNi_XN_db8) | [Bilibili](https://www.bilibili.com/video/BV1BLCQzKEkZ/)

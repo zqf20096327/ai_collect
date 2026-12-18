@@ -73,7 +73,7 @@ The companion iOS app **[MetricBridge](https://www.healthexport.dev)** exports y
 |---|---|
 | **iCloud Drive** (default) | Your Mac reads the synced folder automatically |
 | **Local folder** | Any folder that syncs to your Mac (Dropbox, Google Drive, OneDrive, …) |
-| **LAN** (HTTP / WebSocket) | Direct push to the server, great over Tailscale. Carries the daily summary, your workouts (merged into `.health-workouts-cache.json`), sleep sessions, time zones and events (since 1.12) and, when you switch on Settings > Local network > Strength log, the strength log (written to `health-strength.json`), and, when you switch on Readiness and training load, the app's daily estimates (since 1.15, written to `health-scores.json`) |
+| **LAN** (HTTP / WebSocket) | Direct push to the server, great over Tailscale. Carries the daily summary, your workouts (merged into `.health-workouts-cache.json`), sleep sessions, time zones and events (since 1.12) and, when you switch on Settings > Local network > Strength log, the strength log (written to `health-strength.json`), and, when you switch on Readiness and training load, the app's daily estimates (since 1.15, written to `health-scores.json`). Since 1.18 it keeps everything the iCloud copy has: `_meta` (Apple Watch worn state, licence marker), `lo` / `hi`, `stale` / `asOf`, `v: null` days, workout `intervals` and `distancesByType`, and it takes the profile, cycles, tags, check-ins, readings and intraday documents |
 
 > Using a non-MCP tool (ChatGPT, n8n, Home Assistant)? The app can also POST to a **webhook** those tools read directly, see [Works with](#works-with-claude-cursor-chatgpt-openclaw-hermes).
 
@@ -167,15 +167,61 @@ Claude Code: `claude mcp add --transport http health-export https://health.examp
 
 What this mode does and does not do:
 
-- **Bearer token, always.** Every request needs `Authorization: Bearer <HEALTH_HTTP_TOKEN>`; there is no unauthenticated mode, even on loopback. It refuses to start without a token of 32+ characters.
+- **Bearer token, always.** In the default mode every request needs `Authorization: Bearer <HEALTH_HTTP_TOKEN>`. There is no unauthenticated mode, even on loopback, and it refuses to start without a token of 32+ characters. With `HEALTH_HTTP_OAUTH=1` the bearer is an OAuth access token, and `HEALTH_HTTP_TOKEN` when that is also set.
 - **Read-only by default.** `add_event` and `remove_event` are hidden and refused over HTTP unless `HEALTH_HTTP_ALLOW_WRITES=1`.
 - **Browsers refused.** A request with an `Origin` header gets 403 unless that origin is in `HEALTH_HTTP_ALLOWED_ORIGINS` (DNS-rebinding protection, as the spec requires). Server-to-server callers send no Origin.
 - **Binds 127.0.0.1** (`HEALTH_HTTP_HOST` / `HEALTH_HTTP_PORT` change it). It speaks plain HTTP; HTTPS is the tunnel's or proxy's job.
 - **Stateless.** One JSON-RPC message per POST, answered as `application/json`; no session id, no SSE stream (GET answers 405).
-- **Static token, not OAuth.** Clients that accept a header or token (the xAI API, Claude Code, scripts) work. Connector dialogs that only do OAuth sign-in (grok.com custom connectors, claude.ai connectors) are not supported by this mode.
+- **Static bearer by default.** Clients that accept a header or token (the xAI API, Claude Code, scripts) use `HEALTH_HTTP_TOKEN`. Connector dialogs that sign in with OAuth use the opt-in mode below.
 - `HEALTH_LISTEN=1` and Garmin sync work in this mode as they do on stdio.
 
 Anyone with the URL and the token can read your health data, so treat the token like a password, rotate it by restarting with a new one, and stop the tunnel when you do not need it. Prefer the webhook if you would rather not run a server at all: the iOS app pushes the data to your endpoint instead.
+
+### OAuth 2.1 (opt-in)
+
+Set `HEALTH_HTTP_OAUTH=1` to serve an OAuth 2.1 authorization server in front of the same `/mcp` handler. The default mode above stays a static bearer when the variable is unset. This is the path for a connector that discovers an authorization server, registers itself, and signs the user in (PKCE, no pasted token).
+
+```bash
+export HEALTH_HTTP_OAUTH=1
+export HEALTH_HTTP_BASE_URL="https://health.example.com"   # public origin, no path, no trailing slash
+export HEALTH_OAUTH_OWNER_LOGINS="you@example.com"        # Tailscale logins allowed to approve
+export HEALTH_HTTP_TOKEN="$(openssl rand -hex 32)"        # optional; also accepted as a static bearer
+npx -y health-export-mcp http                              # http://127.0.0.1:27185/mcp
+```
+
+Environment:
+
+| Variable | Role |
+|---|---|
+| `HEALTH_HTTP_OAUTH=1` | Turn the authorization server on. Any other value leaves HTTP in static-bearer mode. |
+| `HEALTH_HTTP_BASE_URL` | Public origin clients use, no path and no trailing slash. This is the issuer. Tokens are bound to the resource `{base}/mcp`. Include the port when the public URL has one (`https://host.ts.net:10000`). Unset, the issuer is `http://HOST:PORT`, which is right only when clients use that exact origin. |
+| `HEALTH_OAUTH_OWNER_LOGINS` | Comma-separated Tailscale logins (`Tailscale-User-Login`) allowed to approve. Comparison is case-insensitive. Empty: nobody can approve, and the process logs that. |
+| `HEALTH_HTTP_TOKEN` | Optional in this mode. When set it must be at least 32 characters and is accepted as a static bearer next to OAuth access tokens. A shorter value refuses startup. Unset: only OAuth access tokens are accepted. |
+| `HEALTH_OAUTH_STATE_FILE` | File for the client registry and refresh-token hashes. Mode `0600`. Default: `~/.config/health-export-mcp/oauth-state.json`. |
+| `HEALTH_OAUTH_SECRETS_DIR` | Directory for that file when `HEALTH_OAUTH_STATE_FILE` is unset. |
+| `HEALTH_HTTP_HOST`, `HEALTH_HTTP_PORT`, `HEALTH_HTTP_ALLOWED_ORIGINS`, `HEALTH_HTTP_ALLOW_WRITES` | Same as static-token mode. |
+
+The process checks the client bearer, then replaces `Authorization` with a random token that lives only in that process, and `httpmcp.mjs` checks that. The client token is dropped on the way in. `SIGTERM` and `SIGINT` flush the state file before exit.
+
+Approval uses the identity headers Tailscale injects. A request whose `Tailscale-User-Login` is an owner gets a one-tap consent screen. A public Funnel request (`Tailscale-Funnel-Request`) waits; the owner opens the approval link on a tailnet device and confirms a 4-digit code. The consent page tells the owner the app is unverified (dynamic registration) and shows where the browser will return.
+
+On `initialize`, `serverInfo` keeps `name: "health-export-ai"` and gains `title: "MetricBridge"`, `websiteUrl: "https://healthexport.dev"`, and `icons` pointing at `{base}/oauth/logo.png` (512×512, `logo-512.png`, the rendition of `assets/icon.png` the consent pages and discovery `logo_uri` use). Discovery and the logo send `Access-Control-Allow-Origin: *`. `/mcp` stays origin-gated.
+
+The authorization server, in `oauth.mjs`:
+
+- Authorization code with PKCE S256. Redirects include `iss` (RFC 9207).
+- Protected-resource and authorization-server metadata (RFC 9728, RFC 8414), including the `/mcp` suffix forms, and `/.well-known/openid-configuration`.
+- Dynamic client registration, `POST /oauth/register` (RFC 7591): `none`, `client_secret_basic`, or `client_secret_post`.
+- Resource binding (RFC 8707). The resource is `{base}/mcp`. A request that sends the bare base URL is canonicalized to that; anything else is `invalid_target`.
+- Revocation, `POST /oauth/revoke` (RFC 7009). The response is 200, including for an unknown token, and a token this client owns revokes the whole family.
+- Refresh tokens rotate. Reuse of a rotated refresh token, or replay of an authorization code, revokes the family (the refresh tokens and the live access tokens). A family cannot be refreshed after 90 days.
+- Per-IP limits on register, authorize, token, and revoke. The address is the first `X-Forwarded-For` hop, otherwise the socket address.
+- The only scope is `health:read`.
+- The state file holds clients and refresh-token hashes. Access tokens stay in memory. Do not commit the file. `secrets/` and `oauth-state.json` are gitignored for a checkout-local path.
+
+`GET /healthz` needs no credential. It reports uptime and OAuth counts (clients, live access tokens, refresh tokens) and no health data.
+
+`HEALTH_LISTEN=1` and Garmin sync work in this mode as they do on stdio.
 
 ---
 
@@ -228,7 +274,7 @@ The server ships 23 prompts over `prompts/list` / `prompts/get`: daily brief, we
 ```bash
 node server.mjs --doctor            # diagnostics: files, sizes, schema, freshness, pairing
 node server.mjs status --max-age 24 # exit 0 if data is fresh, 1 if stale or a stale iCloud copy (cron gate)
-node server.mjs http                # Streamable HTTP at /mcp instead of stdio (HEALTH_HTTP_TOKEN required)
+node server.mjs http                # Streamable HTTP at /mcp (static bearer, or OAuth 2.1 with HEALTH_HTTP_OAUTH=1)
 node server.mjs receive             # standalone LAN receiver (binds 127.0.0.1 by default)
 node server.mjs receive --print-systemd   # Linux: print a service that keeps the receiver running
 node server.mjs --help
@@ -343,7 +389,7 @@ exports keep working either way. A missing or wrong passphrase, or a file that f
 check, is reported as such (`get_mcp_status` says `encrypted: true` plus the reason, `--doctor` prints
 an `encryption:` line), never as "no data". The passphrase is never logged or echoed.
 
-**LAN receiver, workouts, context documents and the strength log.** `POST /health-cache` (and the single text frame of `/health-cache-ws`) takes these bodies. Since 1.12 it also takes the webhook's context documents and writes the same files the app writes for iCloud and a folder: `events` → `health-events.json` and `timezone.changes` → `health-days.json` (whole-state replace), `sleep.sessions` → `health-sessions.json` (replaces exactly the waking days in `data.coverage`), and since 1.15 `scores.daily` → `health-scores.json` (replaces exactly the days in `data.scores.coverage`, keeps older ones). Their values are rebuilt from allowlisted keys with capped strings, arrays and depth; the reply is `200 {"ok":true,"type":...,"count":N}`, `400` for the right type with the wrong shape. A document with `"type": "workouts"` (`data.workouts`, the same records the app writes to `.health-workouts-cache.json` for iCloud and a folder) is rebuilt from scalar fields only and merged by HealthKit `id` into `.health-workouts-cache.json`, which `get_workouts` reads; history sent in pieces (the app's Export all, or a resend) accumulates and a re-sent workout replaces itself. The reply is `200 {"ok":true,"type":"workouts","workouts":N}` with N the total now stored (1.12+; an older receiver treats it as an empty summary). The daily summary is merged into `.health-cache.json` as before. A document with `"type": "strength.log"` (the app's opt-in, off-by-default Local network > Strength log switch; same body as the webhook's `strength.log`, see [docs/SCHEMA-CONTRACTS.md](docs/SCHEMA-CONTRACTS.md) sections 10 and 14) is validated, rebuilt from an allowlist and written whole to `health-strength.json` in `HEALTH_DATA_DIR`, which `get_strength_log` already reads. It is a replace, never a merge, so a session deleted in the app disappears on the next push. The reply is `200 {"ok":true,"type":"strength.log","sessions":N}`, or `400` for a document with no `data.strengthLog.sessions`. Tokens, the Host/Origin checks, `HEALTH_EXPORT_PASSPHRASE` and `HEALTH_REQUIRE_ENCRYPTED=1` apply exactly as for the summary. No new tool and no new endpoint; an older receiver ignores the document.
+**LAN receiver, workouts, context documents and the strength log.** `POST /health-cache` (and the single text frame of `/health-cache-ws`) takes these bodies. Since 1.12 it also takes the webhook's context documents and writes the same files the app writes for iCloud and a folder: `events` → `health-events.json` and `timezone.changes` → `health-days.json` (whole-state replace), `sleep.sessions` → `health-sessions.json` (replaces exactly the waking days in `data.coverage`), and since 1.15 `scores.daily` → `health-scores.json` (replaces exactly the days in `data.scores.coverage`, keeps older ones). Since 1.18 six more, each a whole-file replace written in the exact shape the app writes to iCloud: `profile` (`data.profile`) → `health-profile.json`, `cycles` (`data.cycles`) → `health-cycles.json`, `tags` (`data.tags`) → `health-tags.json`, `check-ins` (`data.checkIns`) → `health-check-ins.json`, `readings` (`data.readings`) → `health-readings.json` and `intraday` (`data.intraday`) → `health-intraday.json`; `data.<key>: null` removes the file (the export was switched off in the app). Shapes: [docs/SCHEMA-CONTRACTS.md](docs/SCHEMA-CONTRACTS.md) section 19. Their values are rebuilt from allowlisted keys with capped strings, arrays and depth; the reply is `200 {"ok":true,"type":...,"count":N}`, `400` for the right type with the wrong shape. A document with `"type": "workouts"` (`data.workouts`, the same records the app writes to `.health-workouts-cache.json` for iCloud and a folder) is rebuilt from scalar fields only and merged by HealthKit `id` into `.health-workouts-cache.json`, which `get_workouts` reads; history sent in pieces (the app's Export all, or a resend) accumulates and a re-sent workout replaces itself. The reply is `200 {"ok":true,"type":"workouts","workouts":N}` with N the total now stored (1.12+; an older receiver treats it as an empty summary). The daily summary is merged into `.health-cache.json` as before; since 1.18 every point keeps `lo` / `hi`, `stale` / `asOf` and a `v: null` (no data, never 0) as well as `r`, `src` and `by`, and the push's `_meta` (`watch`, `license`, `schema`, `schemaMinor`, `app`, `writtenAt`, allowlisted) is stored, the newest push winning, so `get_mcp_status` and `get_freshness` report the Apple Watch worn state on a LAN-only machine too. A document with `"type": "strength.log"` (the app's opt-in, off-by-default Local network > Strength log switch; same body as the webhook's `strength.log`, see [docs/SCHEMA-CONTRACTS.md](docs/SCHEMA-CONTRACTS.md) sections 10 and 14) is validated, rebuilt from an allowlist and written whole to `health-strength.json` in `HEALTH_DATA_DIR`, which `get_strength_log` already reads. It is a replace, never a merge, so a session deleted in the app disappears on the next push. The reply is `200 {"ok":true,"type":"strength.log","sessions":N}`, or `400` for a document with no `data.strengthLog.sessions`. Tokens, the Host/Origin checks, `HEALTH_EXPORT_PASSPHRASE` and `HEALTH_REQUIRE_ENCRYPTED=1` apply exactly as for the summary. No new tool and no new endpoint; an older receiver ignores the document.
 
 The LAN receiver (`HEALTH_LISTEN=1`) decrypts encrypted pushes with the same variable and answers
 `422` with a machine `reason` (`passphrase_missing`, `passphrase_mismatch`, `tampered`, `malformed`,
@@ -406,7 +452,7 @@ Install `health-export-mcp`, export your Apple Health data with the [MetricBridg
 Not to us. The MCP server runs locally and reads only the export files or endpoints you configure, there's no developer server in the path. Where your iOS export is delivered (iCloud, your LAN, a webhook) is entirely your choice.
 
 **Which agents are supported?**
-Any MCP client, Claude Desktop, Cursor, opencode, OpenClaw, Hermes, VS Code, natively over stdio. Clients that take a URL and a token, such as a Grok bot on the xAI API, over Streamable HTTP (`node server.mjs http`). ChatGPT, Gemini, n8n, and Home Assistant consume the same data via webhook.
+Any MCP client, Claude Desktop, Cursor, opencode, OpenClaw, Hermes, VS Code, natively over stdio. Clients that take a URL, such as a Grok bot on the xAI API, over Streamable HTTP (`node server.mjs http`, a static bearer or `HEALTH_HTTP_OAUTH=1`). ChatGPT, Gemini, n8n, and Home Assistant consume the same data via webhook.
 
 **Do I need the iOS app?**
 For your own data, yes: the server reads the file the MetricBridge app writes and never talks to HealthKit itself. To evaluate first, `--demo` serves a watermarked synthetic dataset with no app and no iPhone.

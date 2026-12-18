@@ -19,7 +19,7 @@ ready issues by themselves, hand work on to each other through the issues, and w
 ## Features
 
 - **A crew on one project**, each agent with a name, a role, a colour and a state, in one app: the issues, a stage
-  with a pane per agent, and a room.
+  with a pane per agent (your favourites first, `M-*` going through them), and a room.
 - **A worktree per agent, a branch per piece of work**, named after its issue (`fix/demo-a1b-lexer-escapes`). Your
   checkout stays yours: you review and merge each branch, or the crew's reviewer does.
 - **Roles as Markdown files**: what an agent may do without asking, what it may never do, its model, permission mode,
@@ -28,7 +28,8 @@ ready issues by themselves, hand work on to each other through the issues, and w
 - **Any agent agent-shell runs**: Claude Code by default; Codex, Gemini CLI, OpenCode, Qwen Code, Copilot, Goose and
   Cursor too.
 - **The project's issues beside the agents**: in progress, ready by role and epic, blocked, done today. `t` gives one
-  to an agent.
+  to an agent; `RET` reads one below the list, or in the stage's place (`o`): who holds it, the roles it went through,
+  its story, its branch and links.
 - **Loops**: an agent takes the next ready issue of its role by itself, claimed so two never get the same one, and naps
   when nothing is left.
 - **Work handed on through issues**: builder, tester, documenter, reviewer, which merges what it approves; changes go
@@ -37,6 +38,9 @@ ready issues by themselves, hand work on to each other through the issues, and w
   (`#ada fix the test`).
 - **Raised hands answered from one place**: a permission or a question, as buttons, across the crew.
 - **A minimap**: what each agent did, minute by minute, and the files two agents change (a merge conflict later).
+- **The crew's pulse**: a bar after the agents' with the issues closed, how long they take, what they cost today and the
+  worst bottleneck; its pane the flow by role, the hands waiting on you, who did what hour by hour, closed a day, the
+  tokens and cost by role, issue and day, and the work sent back.
 - **Branches to merge**: each with its commits ahead and behind, and whether it merges cleanly, merged with one key.
 - **Agents asking each other**, through an inbox, as data: on, ask you first, or off.
 - **An inbox for events from outside**: a script, CI or a timer sends one, delivered when its agent is free.
@@ -191,8 +195,8 @@ ran a command by its processes, not by what its shell says. The crew is saved pe
 ## Documentation
 
 - [Getting started](docs/getting-started.md)
-- [The app](docs/the-app.md): opening it, the issues, the stage, the keys, the minimap, the crew under treemacs, the
-  room, raised hands, the branches to merge
+- [The app](docs/the-app.md): opening it, the issues, the stage, the pulse, the keys, the minimap, the crew under
+  treemacs, the room, raised hands, the branches to merge
 - [Agents](docs/agents.md): making one, its worktree, its states, its branches, what you do to one, its panels, the
   saved crew
 - [Roles and crews](docs/roles.md): role files, the starters, crew files, agents other than Claude Code

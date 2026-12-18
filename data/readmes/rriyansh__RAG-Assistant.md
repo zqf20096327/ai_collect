@@ -83,7 +83,7 @@ Requires Docker Engine/Desktop with Compose. Open [http://localhost:3000](http:/
 curl --fail --silent --show-error http://127.0.0.1:8000/health
 ```
 
-The API health check does not call a model. Stop the stack with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which includes a one-command loopback-only launcher. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
+The API health check does not call a model. Run `docker compose ps` to check the API before trying a provider. If you changed `PORT`, use that port in the health URL. Stop the attached stack with Ctrl+C. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which includes a one-command loopback-only launcher. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
 
 ### Local Ollama + Supabase sign-in
 
@@ -137,7 +137,7 @@ npm --prefix frontend ci
 
 On Windows, create the environment with `py -3.11 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`.
 
-For hosted NVIDIA chat, put your `NVIDIA_API_KEY` in the root `.env` and keep `LLM_PROVIDER=nvidia`. For Kilo Gateway, set `LLM_PROVIDER=kilo` and `KILO_API_KEY`, or select **Kilo Gateway** under **Settings → API Keys** for Chat or Agent mode. The default Kilo model uses its free tier; live availability and rate limits are controlled by Kilo.
+The example environment selects Groq. For hosted NVIDIA chat, set both `LLM_PROVIDER=nvidia` and `NVIDIA_API_KEY` in the root `.env`. For Kilo Gateway, set `LLM_PROVIDER=kilo` and `KILO_API_KEY`, or select **Kilo Gateway** under **Settings → API Keys** for Chat or Agent mode. The default Kilo model uses its free tier; live availability and rate limits are controlled by Kilo.
 
 Remote MCP servers can be connected from **Settings → Connectors & Tools → MCP servers**. Discovered MCP tools are registered for Agent mode and continue to use Reso's explicit consent step before execution.
 

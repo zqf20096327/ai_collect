@@ -74,7 +74,11 @@ Paste this prompt into an AI agent with local terminal access (Claude, Antigravi
 Check the current version of Inventor in this PC and install the BIMwright ipt-mcp latest release for me
 ```
 
-### Option 2: Manual install (PowerShell Setup ZIP)
+### Option 2: Manual install (Windows Setup or PowerShell ZIP)
+
+**Windows Setup (.exe, from v2.6.1):** download `IptMcp.Setup-<tag>-win-x64.exe` from [GitHub Releases](https://github.com/bimwright/ipt-mcp/releases/latest), close Inventor, run the file, then choose your Inventor versions and the AI apps to connect. No administrator rights are needed. The file is not code-signed yet, so compare it with its `.sha256` file if Windows asks before running it. To remove it later, use **Windows Settings -> Apps -> Installed apps -> ipt-mcp**.
+
+**PowerShell Setup ZIP:**
 
 1. **Download latest release:** open [GitHub Releases](https://github.com/bimwright/ipt-mcp/releases/latest), download `IptMcp.Setup-<tag>-win-x64.zip` (and `.zip.sha256` to verify), and extract it to a folder.
 2. **Run the installer:** close Inventor, open PowerShell in the extracted folder, preview with `-WhatIf`, then install:
@@ -84,7 +88,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -WhatIf
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-3. **Or build and install from source:** clone this repository, build the server (no Inventor required) or package the add-in bundle on a machine with Inventor interop (set `-Years` to the Inventor years installed there), then run `install.ps1`:
+3. **Or build and install from source:** clone this repository, build the server (no Inventor required) or package the add-ins (no Inventor required either; `-Years` limits the Inventor years), then run `install.ps1`:
 
 ```powershell
 git clone https://github.com/bimwright/ipt-mcp.git
@@ -95,6 +99,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
 **Verify:** wire `%LOCALAPPDATA%\Bimwright\ipt-mcp\server\current\ipt-mcp.exe` in your AI client, restart the client, open a file in Inventor, and ask your agent to run `inventor_get_document_info`.
+
+**Agent finds no Inventor?** Inventor blocks a new add-in until you allow it, and may not say so. In Inventor open **Tools > Add-Ins**, select **Bimwright Inventor MCP &lt;year&gt;**, clear **Block**, tick **Loaded/Unloaded** and **Load Automatically**, click **OK**, then restart Inventor.
 
 Full setup details (checksum verification, upgrades, uninstall, build from source, per-client wiring): [docs/install.md](docs/install.md) | [docs/mcp-client-wiring.md](docs/mcp-client-wiring.md).
 

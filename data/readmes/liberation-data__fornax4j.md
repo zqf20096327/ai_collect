@@ -101,7 +101,7 @@ try (var llm = new JitLlmModel("unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M")) { 
 }
 ```
 
-It needs a TornadoVM SDK for your JDK and GPU (`TORNADOVM_HOME`, 8.2.0 or newer). A JVM started with the SDK's
+It needs a TornadoVM SDK for your JDK and GPU (`TORNADOVM_HOME`, 8.3.0 or newer). A JVM started with the SDK's
 `tornado-argfile`, `--add-modules jdk.incubator.vector`, `-Duse.tornadovm=true` and
 `-Dtornado.tvm.maxbytecodesize=65536` runs the model in-process; any other JVM runs it in a
 [worker process](https://fornax4j.org/docs/guides/isolation/) that Fornax starts with those options, so a plain `java`
@@ -383,7 +383,7 @@ The aliases are Fornax's model catalogue (`ModelCatalog`), with their sizes and 
 page](https://fornax4j.org/docs/models/): `qwen3-0.6b`, `qwen3-4b`, `gpt-oss-20b`, `qwen3-coder-30b`, `hy-mt3-1.8b`,
 `hy-mt3-7b`, `deepseek-r1-8b`, `deepseek-r1-14b`, `deepseek-r1-32b`, `gpt-oss-120b`, `qwen3-vl-4b`, `paddleocr-vl`,
 `glm-ocr`, `lightonocr-2-1b`, `medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-e4b`, `gemma4-26b`,
-`qwen3.8-27b`, `inkling-2-mini`, `all-minilm-l6-v2`, `bge-small-en-v1.5`, `nomic-embed-text-v1.5`,
+`qwen3.8-27b`, `inkling-2-mini`, `qwen4-35b`, `all-minilm-l6-v2`, `bge-small-en-v1.5`, `nomic-embed-text-v1.5`,
 `qwen3-embedding-0.6b`, `bge-m3`, `qwen3-reranker-0.6b`, `kokoro`, `zonos3-mini`, `voxcpm2`, `lfm3-audio`,
 `whisper-large-v3-turbo`, `whisper-base.en`, `qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `lfm3-audio-asr`, `flux2-klein`,
 `flux3-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`, `ace-step-turbo`, `ace-step`,
@@ -571,7 +571,8 @@ models in a `ModelPool`, and serves chat (with a tool-calling demo through `chat
 YuE2), video clips with sound (LTX-2.5, whose .mp4 needs ffmpeg) and questions about an image for a vision model
 (Qwen3-VL, PaddleOCR-VL, MedGemma, OCRia-1), as text or held to a JSON schema. It transcribes a WAV too, with Whisper
 large-v3-turbo by default (each word's times on request) or base.en, or with Qwen3-ASR 0.6B or 1.7B, faster but text
-alone, as `fornax transcribe` does. The app starts it; to run it on its own:
+alone, as `fornax transcribe` does. With a Fornax4j Server, it splits a WAV into its stems there too (`POST /api/stems`);
+with none it refuses that, as Studio's own pool has no stems engine yet. The app starts it; to run it on its own:
 
 ```sh
 ./gradlew studioServer                    # http://127.0.0.1:5191; -Pport=, -Pbudget=<GB>, -Pstub=image,song,video

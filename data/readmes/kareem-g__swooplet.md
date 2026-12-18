@@ -27,7 +27,7 @@ The demo was filmed in one take and at real speed on a Mac mini M1 with 8 GB. Th
 |---|---|---|---|
 | **The app** | in testing | in testing | not yet: it can't see or control anything there |
 | **The model by itself** | yes | yes | yes |
-| Download | [**Swooplet-Mac.dmg**](https://github.com/kareem-g/swooplet/releases/latest/download/Swooplet-Mac.dmg) (1.4 GB) | [**two .deb files**](https://github.com/kareem-g/swooplet/releases/latest) (1.5 GB) | [the model](https://huggingface.co/kareemgameel/Swooplet-Omni-2B#how-to-use-it) |
+| Download | [**Swooplet-Mac.dmg**](https://github.com/kareem-g/swooplet/releases/latest/download/Swooplet-Mac.dmg) (39 MB app; model downloads on first start) | [**Swooplet_0.2.2_amd64.deb**](https://github.com/kareem-g/swooplet/releases/latest/download/Swooplet_0.2.2_amd64.deb) (62 MB app; model downloads on first start) | [the model](https://huggingface.co/kareemgameel/Swooplet-Omni-2B#how-to-use-it) |
 | How to install | [on a Mac](#install-on-a-mac) | [on Linux](#install-on-linux) | |
 | Tested on | M1 with 8 GB | Ubuntu 22.04, X11 | Windows Server 2025 (the model) |
 | Open the popup | Option+Space | Ctrl+Alt+Space | |
@@ -47,7 +47,9 @@ On Windows you can already use the model in your own programs. [Three steps on t
 | Find something by looking | `click the green circle` |
 | Work something out | `509 * 100` · `what is 12.5 percent of 840` (exact, no model needed) |
 | Ask about the screen | `what is this window about?` |
-| Look something up (web search on) | `look up the Eiffel Tower` · `who wrote Hamlet?` |
+| Chat naturally (text on screen + voice) | `can you hear me?` · `An you hear me` · `what can you do?` |
+| Analyze a pasted picture | copy an image, paste it in the popup with Ctrl+V / Cmd+V |
+| Look something up or open a site (model calls tools) | `look up the Eiffel Tower` · `who is the current CEO of OpenAI?` · `open the 2048 game` |
 | Be shown something | `where is the save button` |
 | Draw on the screen | `draw a red arrow at the save button` · `write Look here on the screen` |
 | Do many things in a row | `open the calculator, then press 7, then press times, then press 8, then press equals` |
@@ -78,7 +80,7 @@ You don't have to press anything while you talk. Open the popup, speak, and stop
 
 ## Install on a Mac
 
-For Macs with an Apple chip (M1 or newer). The app, the engine and the model are all in one file.
+For Macs with an Apple chip (M1 or newer). The app and the engine are in one file; Swooplet downloads the Swooplet-Omni-2B model from Hugging Face on first start (so model downloads count on Hugging Face).
 
 1. Download [Swooplet-Mac.dmg](https://github.com/kareem-g/swooplet/releases/latest/download/Swooplet-Mac.dmg), open it, and drag Swooplet into Applications.
 2. Open Swooplet. macOS stops it the first time, because the app is not registered with Apple. If you trust it, go to **System Settings, Privacy & Security** and choose **Open Anyway**.
@@ -94,16 +96,15 @@ After an update, macOS asks for these again. Remove the old Swooplet from both l
 
 ## Install on Linux
 
-For Debian, Ubuntu, Mint and similar systems, 64-bit. You need both files from the [newest release](https://github.com/kareem-g/swooplet/releases/latest):
+For Debian, Ubuntu, Mint and similar systems, 64-bit. You need the app from the [newest release](https://github.com/kareem-g/swooplet/releases/latest):
 
 1. the app: `Swooplet_…_amd64.deb`
-2. the model: `swooplet-model_…_all.deb` (1.4 GB)
 
 ```bash
-sudo apt install ./Swooplet_*_amd64.deb ./swooplet-model_*_all.deb
+sudo apt install ./Swooplet_*_amd64.deb
 ```
 
-Then start **Swooplet** from your apps. Starting it a second time also opens the popup, so you can bind it to any key.
+Then start **Swooplet** from your apps. On first start it pulls one quantization of the Swooplet-Omni-2B model from Hugging Face into its own data folder (Q4_K_M by default, about 1.4 GB, counted on Hugging Face); progress is shown in Settings. If a complete 8-bit (Q8_0) pair is already installed, Swooplet keeps using it and does not download the 4-bit copy, so it never keeps both quantizations. Starting it a second time also opens the popup, so you can bind it to any key.
 
 | Needs | |
 |---|---|
@@ -124,7 +125,7 @@ Keys are kept in the safe place of your system (keychain), never in a file.
 
 ## Web search
 
-Off until you switch it on in the settings. Then Swooplet answers questions about the world from the web, and shows the pages it used. Click one to open it.
+On by default; switch it off in the settings. Swooplet answers questions about the world from the web, shows the pages it used, and its model can call web search and open a URL as tools when a request needs them (for example "open the 2048 game"). Click a source to open it.
 
 - **Without a key** it searches Wikipedia (in English).
 - **With your own [Brave Search](https://brave.com/search/api/) key** it searches the whole web. Not tested with a real key yet.

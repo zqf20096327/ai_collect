@@ -261,6 +261,10 @@ openwiki --update
 <details>
 <summary><b>Reinitializing a wiki and resuming interrupted runs</b></summary>
 
+After a successful generation, OpenWiki keeps the existing page paths when the source files, `openwiki/INSTRUCTIONS.md`, and planning request are unchanged. Committing the wiki alone does not change the layout. Init regenerates every page at its existing path; update can edit a subset in place.
+
+Set `OPENWIKI_PRESERVE_LAYOUT=true` in the shell to keep the existing paths even when source files change or the wiki predates this check. Set it to `false` to allow a new layout. The setting applies when starting a run, not when resuming it. A first init without any existing pages still plans a new layout.
+
 Running `openwiki --init` again replaces the existing generated repository wiki and Claims with a brand-new generation while preserving the user-authored `openwiki/INSTRUCTIONS.md` brief. On a persistent checkout, OpenWiki records in-progress repository generation in `openwiki/.run.json`, so rerunning the same command after an interruption resumes the durable page queue. Ephemeral CI runners start fresh after failure unless their workspace is preserved. A setup failure before the new run state is durable restores the previous wiki.
 
 </details>
@@ -289,9 +293,23 @@ Concurrency defaults to `1` and accepts values from `1` to `8`. Start at `2` to 
 <details>
 <summary><b>Worker ordering, rate limits, and retries</b></summary>
 
+Each native page worker gets **100 model calls per attempt** by default. Set `OPENWIKI_MAX_PAGE_MODEL_CALLS` to a positive integer to change that limit.
+
+OpenWiki asks workers to draft from verified evidence and follow dependencies only when they affect the assigned page. It skips duplicate `ls`, `glob`, `grep`, and `read_file` calls while the lookup is running or its full result is still in the prompt. Workers can retry a lookup if it failed or if the prompt no longer contains the full result. Different read ranges count as distinct requests. A successful page write or edit allows fresh lookups.
+
+OpenWiki sends a drafting reminder after three identical requests or 12 research requests (half the configured limit if smaller, rounded up). A reminder resets these counts but doesn't unblock duplicate requests.
+
+If a worker spends half its budget without successfully writing or editing the page, OpenWiki disables `ls`, `glob`, and `grep` for the rest of the attempt. The worker can still use `read_file` for targeted verification until it spends three quarters of its budget. From then on, only `write_file`, `edit_file`, `inspect_claims`, and `submit_page` are available. Workers that draft before the cutoff keep their research tools.
+
+With five or fewer model calls left, OpenWiki prompts the worker to stop searching, finish the page, and call `submit_page`. If the worker runs out of calls without submitting, OpenWiki restores the page and retries once with a fresh budget. If both attempts fail, the next update can pick up the skipped page.
+
+The limit counts model calls for tool-call recovery and conversation summaries, but not individual tool executions or a provider's internal retries. It doesn't apply to the planner or coding-agent integrations. `OPENWIKI_MAX_INPUT_TOKENS` controls prompt size separately.
+
 Each worker owns exactly one page, and completed pages remain durable resume units. The quickstart page is written last so it can link to the pages it routes to. A worker that fails on a provider rate limit lowers the run's concurrency by one for the rest of the run; the page it was writing is restored and picked up by the next update.
 
 LangChain handles transient provider errors. Retry attempts default to `3`, or `5` when `OPENWIKI_PAGE_CONCURRENCY` is above `1`. Override with `OPENWIKI_PROVIDER_RETRY_ATTEMPTS=3` (a positive integer).
+
+When a forced OpenAI-compatible Chat Completions stream drops mid-response, workers use the same retry setting to request a fresh response. This can incur additional provider charges. OpenWiki discards the partial response without replaying earlier tools.
 
 With LangSmith tracing on, the planner and each page worker are separate traces, grouped into one LangSmith thread per run. The thread id is the run's id, which a resumed run keeps; set `OPENWIKI_TRACE_THREAD_ID` to choose it yourself, for example from CI so a run's thread can be found from the commit that triggered it.
 
@@ -643,7 +661,7 @@ the default chain. If it is not set, OpenWiki uses `DefaultAzureCredential`.
 OPENWIKI_OPENAI_COMPATIBLE_STREAMING=true
 ```
 
-It stays off by default because this provider points at arbitrary third-party endpoints, where SSE is not guaranteed to survive proxies and load balancers. Enabling it also makes the client report estimated rather than server-reported token counts.
+It stays off by default because this provider points at arbitrary third-party endpoints, where SSE is not guaranteed to survive proxies and load balancers. For streaming Chat Completions, the client estimates usage locally (roughly four characters per token) without downloading a tokenizer.
 
 **Reasoning-capable gateways.** OpenAI-compatible endpoints are user-supplied, so OpenWiki does not assume that an arbitrary model supports reasoning controls. If your gateway accepts OpenAI-style reasoning effort, opt in explicitly before setting `OPENWIKI_REASONING_EFFORT`:
 

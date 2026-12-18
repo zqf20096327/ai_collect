@@ -68,6 +68,18 @@ shows and what it does not.
 
 Study protocols need StatsPAI 1.56.0 or later.
 
+In Claude Code, the [StatsPAI plugin](docs/guides/claude_code_plugin.md)
+also checks each estimator call while the agent's script runs. `sp.preflight`
+reads the data before the fit and `sp.audit` reads the result after it. When
+a check fails, the agent is told before it writes its answer. Estimates are
+not changed. The check itself, `sp.guard`, needs StatsPAI 1.57.0 or later
+and works without the plugin too.
+
+```text
+/plugin marketplace add brycewang-stanford/statspai-plugin
+/plugin install statspai@statspai
+```
+
 ## The numbers behind it
 
 The estimators are compared with Stata and R on the same data where a
@@ -188,7 +200,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 2,274 registered functions across 99 submodules; 1088k LOC (core) + 680k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 2,278 registered functions across 99 submodules; 1088k LOC (core) + 680k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 
@@ -253,6 +265,7 @@ need that part, they are good choices.
 | [`EconML`](https://github.com/py-why/EconML) | heterogeneous treatment effects: DML, causal forests, DR learners, IV, policy learning | `sp.metalearner` is checked against EconML's S/T/X learners. |
 | [`DoWhy`](https://github.com/py-why/dowhy) | graph-based model → identify → estimate → refute workflow; graphical causal models | StatsPAI has DAG and causal-discovery tools, but is estimator-first rather than graph-first. |
 | [`CausalPy`](https://github.com/pymc-labs/CausalPy) | Bayesian-first quasi-experiments in PyMC (plus OLS via scikit-learn): DiD, synthetic control, RD, ITS, IV | StatsPAI centres frequentist econometric conventions (clustered / robust SEs, bias-corrected RD, CS-DiD aggregation) and cross-language parity evidence. |
+| [`diff-diff`](https://github.com/igerber/diff-diff), [`csdid`](https://github.com/d2cml-ai/csdid), [`differences`](https://github.com/bernardodionisi/differences), [`moderndid`](https://github.com/jordandeklerk/moderndid) | staggered DiD: Callaway–Sant'Anna and newer estimators | On the same data every Callaway–Sant'Anna implementation, StatsPAI's included, returns the R `did` number; diff-diff is faster on small panels. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/staggered-did-python-packages/). |
 | [`causallib`](https://github.com/BiomedSciAI/causallib) | scikit-learn-style IPW, standardization, doubly robust estimation, and causal evaluation | StatsPAI covers these alongside regression, panel, DiD, RD, and synthetic-control workflows in one API. |
 
 Use StatsPAI when you want one package, one function registry, and one agent
@@ -828,8 +841,8 @@ arguments. For Claude Code:
 claude mcp add statspai -- statspai-mcp
 ```
 
-Or install the server together with the `statspai-analysis` skill as a Claude
-Code plugin, from the [statspai-plugin](https://github.com/brycewang-stanford/statspai-plugin)
+Or install the server, the `statspai-analysis` skill and the estimator checks
+of `sp.guard` together as a Claude Code plugin, from the [statspai-plugin](https://github.com/brycewang-stanford/statspai-plugin)
 repository, which tracks each release:
 
 ```text
@@ -887,10 +900,10 @@ release; `sp.list_functions(validation_status=...)` gives the live numbers):
 | --- | --- | ---: |
 | `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 818 |
 | `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 530 |
-| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 922 |
+| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 926 |
 | `experimental` | method or API may still change | 4 |
 
-In other words, 1,348 of the 2,274 registered functions carry numerical
+In other words, 1,348 of the 2,278 registered functions carry numerical
 evidence. Breadth is not the same as validation; check the tier of the
 functions you depend on.
 

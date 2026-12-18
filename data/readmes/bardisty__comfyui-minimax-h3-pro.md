@@ -2,8 +2,8 @@
 
 <p align="center">
   <strong>Faster MiniMax H3 sampling in ComfyUI</strong><br>
-  <a href="#speed"><strong>3.3x faster</strong> at 768p from text and <strong>5.9x faster</strong> on a 2K hi-res pass</a><br>
-  <sub>Time per step after the first on an RTX 5080 with 16 GB VRAM</sub>
+  <a href="#speed"><strong>3.3x faster</strong> at 768p from text and <strong>5.8x faster</strong> on a 2K hi-res pass</a><br>
+  <sub>Time per step after the first on an RTX 5080 with 16 GB VRAM, compared with ComfyUI's default attention.<br>ComfyUI's INT8 and sparse attention nodes reach 2.9x and 4.8x on the same runs.</sub>
 </p>
 
 <p align="center">
@@ -16,26 +16,32 @@
   <a href="#credentials">Credentials</a>
 </p>
 
-[![The same 2K hi-res pass side by side. Stock H3 took 7 minutes 39 seconds and H3 Pro took 1 minute 23 seconds.](docs/images/race_hires.webp)](#10-race-a-2k-hi-res-pass)
+[![The same 2K hi-res pass side by side. Stock H3 took 7 minutes 31 seconds and H3 Pro took 1 minute 20 seconds.](docs/images/race_hires.webp)](#10-race-a-2k-hi-res-pass)
 
 <p align="center">
-  <strong>7m 39s → 1m 23s</strong> for all four sampling steps, including the first.<br>
+  <strong>7m 31s → 1m 20s</strong> for all four sampling steps, including the first, compared with ComfyUI's default attention.<br>
   <a href="examples/09_race_stock_against_pro.json">Run the 768p benchmark</a>&emsp;
   <a href="examples/10_race_a_hires_pass.json">Run the 2K benchmark</a>
 </p>
 
 ## Speed
 
-Add **Fast Sampling (H3 Pro)** to the `MODEL` wire right after **Load Diffusion Model** (`UNETLoader`). Leave `speed` on `auto`. One node covers both passes and reduces peak VRAM use during hi-res sampling. It works with stock H3 templates, custom workflows, H3-Image and Viggle Remake.
+Add **Fast Sampling (H3 Pro)** to the `MODEL` wire right after **Load Diffusion Model** (`UNETLoader`). Leave `speed` on `auto`. One node covers both passes. It works with stock H3 templates, custom workflows, H3-Image and Viggle Remake.
 
-The table shows **average time per step on an RTX 5080**. We excluded the first step because it includes loading the model onto the GPU.
+The table shows **average time per step on an RTX 5080** with ComfyUI 0.49.2. The times leave out the first step, because it also loads the model onto the GPU.
 
-| Benchmark | Stock | `dense int8` | `auto` (default) |
-| --- | ---: | ---: | ---: |
-| [768p from text](#09-race-stock-h3-against-h3-pro), 8 Turbo steps | 26.8 s | 12.9 s (2.1x) | 8.0 s (**3.3x**) |
-| [2K hi-res pass](#10-race-a-2k-hi-res-pass), 4 Turbo steps | 114.8 s | 46.9 s (2.4x) | 19.4 s (**5.9x**) |
+ComfyUI also ships the same INT8 and Sol-Attn kernels as two experimental nodes, **Model Attention Backend** (set to `comfy kitchen attention`) and **Model Sparse Attention**. The table compares **Fast Sampling** with those nodes too.
 
-In both races, `dense int8` and `auto` shared the same stock branch. Try `dense int8` if fine detail looks soft, or `off (stock)` to compare with the original model.
+| Benchmark | Stock | Stock INT8 node | Stock INT8 + sparse nodes | `dense int8` | `auto` (default) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [768p from text](#09-race-stock-h3-against-h3-pro), 8 Turbo steps | 24.1 s | 12.0 s (2.0x) | 8.2 s (2.9x) | 12.1 s (2.0x) | 7.4 s (**3.3x**) |
+| 768p from a first frame, 8 Turbo steps | 29.0 s | 16.1 s (1.8x) | 9.6 s (3.0x) | 13.8 s (2.1x) | 8.7 s (**3.3x**) |
+| [2K hi-res pass](#10-race-a-2k-hi-res-pass), 4 Turbo steps | 104.3 s | 43.8 s (2.4x) | 21.8 s (4.8x) | 43.4 s (2.4x) | 17.9 s (**5.8x**) |
+| [Viggle Remake edit](#11-change-the-world-around-a-long-shot), 480p, 6 steps | 14.3 s | 9.0 s (1.6x) | 7.0 s (2.0x) | 7.7 s (1.9x) | 5.5 s (**2.6x**) |
+
+`auto` runs 1.1x to 1.3x faster than stock's two nodes together, and it sets its own schedule. From noise, it uses full INT8 attention for the first steps and sparse attention after that. On a hi-res pass, every step uses sparse attention. `dense int8` matches stock's INT8 node from text and at 2K. With a pinned first frame, or with the reference video in Remake, it runs 1.17x faster. SageAttention 2.2 (`--use-sage-attention`) timed within 2% of stock's INT8 node.
+
+Try `dense int8` if fine detail looks soft, or `off (stock)` to compare with the original model.
 
 ### GPU support
 
@@ -43,15 +49,15 @@ INT8 attention and Sol-Attn run on NVIDIA GPUs starting with the GTX 16 and RTX 
 
 ### Full RTX 5080 benchmarks
 
-The chart covers video generation, hi-res refinement, Viggle Remake, quality metrics and character references. Totals for 2K and text to video match Examples 09 and 10; per-step and reference rows exclude model loading.
+The chart shows the same times as the table, each the median of up to four runs. It also compares each setup's 2K hi-res pass with the stock render, using PSNR and SSIM.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/benchmarks_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/benchmarks_light.png">
-  <img alt="On an RTX 5080, Fast Sampling cuts a 2K pass from 7m 39s to 1m 23s in auto (5.53x total, 5.9x per step after step 1) or 3m 08s in dense int8 (2.44x). Dense int8 stays closer to stock detail. Three character views take 57.2s one by one, 30.2s batched or 25.2s with a cached photo." src="docs/images/benchmarks_light.png">
+  <img alt="On an RTX 5080 with ComfyUI 0.49.2, a 2K hi-res pass takes 104.3 s per step with stock attention, 21.8 s with stock's INT8 and sparse attention nodes and 17.9 s with Fast Sampling auto. Dense INT8 attention stays closest to stock detail." src="docs/images/benchmarks_light.png">
 </picture>
 
-**What changes on screen?** At 2K, both modes preserve framing and motion. In this test, `dense int8` stayed closer to stock detail (SSIM 0.98 vs. 0.92 for `auto`). Starting from noise at 768p can change poses and framing even with the same seed.
+**What changes on screen?** At 2K, every setup keeps framing and motion. Dense INT8 attention stays closest to stock detail. Against the stock render, `dense int8`, stock's INT8 node and SageAttention all score SSIM 0.97. `auto` and stock's sparse node both score 0.88. Starting from noise at 768p can change poses and framing even with the same seed, and sparse attention also varies slightly from run to run.
 
 ## Install
 
@@ -120,7 +126,7 @@ For other workflows, check the model notes on the canvas before downloading weig
 
 MiniMax H3 Pro builds on ComfyUI's native H3 nodes. Fit a photo without stretching it, lock the first frame, and refine the shot at 2K without changing the audio. Bring a finished prompt or have Claude or a local vision model write one from your idea and keyframes.
 
-Select a thumbnail for the walkthrough or **JSON** for the workflow. For examples with input files, save the linked [sample media](examples/media) in `ComfyUI/input/`. Manager installs include the workflows and omit the media.
+Select a thumbnail for the walkthrough or **JSON** for the workflow. Each example copies its [sample media](examples/media) into `ComfyUI/input/` as it opens, from the template browser or a dragged-in JSON. A file that's already there is left as it is. The template browser opens an example zoomed out to show the whole graph, so zoom in on the note at its top left (**Read me**, or **Start here** in Example 12) first: it lists the files, models and settings the example needs.
 
 <table>
   <tr>
@@ -377,15 +383,15 @@ Run Example 03's five-second knight prompt twice with the same seed and `1344x76
 
 **Stopwatch** sits just before each guider and measures only the sampling call, excluding loaders and VAE decoding. The first branch still pays for loading weights onto the GPU during step 1. **Race Results** shows both totals, compares speed from step 2 onward and creates a labeled side-by-side video.
 
-**RTX 5080 results (stock ran first)**
+**RTX 5080 results (H3 Pro ran first)**
 
 ```text
-stock: 8 steps in 3:36 (first step 28.2 s, then 26.8 s/step)
-H3 Pro: 8 steps in 1:10 (first step 13.3 s, then 8.0 s/step)
-H3 Pro sampled 3.3x faster than stock per step after the first (3.1x in total)
+stock: 8 steps in 3:30 (first step 26.8 s, then 26.2 s/step)
+H3 Pro: 8 steps in 1:22 (first step 27.1 s, then 7.9 s/step)
+H3 Pro sampled 3.3x faster than stock per step after the first (2.6x in total)
 ```
 
-![Side-by-side 768p knight render: stock nodes in 3:36 on the left, H3 Pro in 1:10 on the right](docs/images/race.webp)
+![Side-by-side 768p knight render: stock nodes in 3:30 on the left, H3 Pro in 1:22 on the right](docs/images/race.webp)
 
 Even on the same seed, INT8 quantization and sparse attention nudge the 8 denoising steps onto a different trajectory from pure noise. Expect two distinct takes of the same shot with either `auto` or `dense int8`. Change the seed on **RandomNoise** whenever you want a fresh race. If you switch `speed` on **Fast Sampling** to `dense int8`, ComfyUI reuses the cached stock branch and only re-runs the H3 Pro side.
 
@@ -393,7 +399,7 @@ Even on the same seed, INT8 quantization and sparse attention nudge the 8 denois
 
 [Workflow JSON](examples/10_race_a_hires_pass.json)&emsp;[Knight clip](examples/media/knight_turbo.mp4)&emsp;[All examples](#examples)
 
-Sparse attention pays off most at higher resolutions, so this race benchmarks Example 06's `2016x1152` hi-res pass (4 Turbo steps at denoise `0.3`) on Example 03's saved knight clip. Save the linked knight clip as `ComfyUI/input/knight_turbo.mp4`.
+Sparse attention pays off most at higher resolutions, so this race benchmarks Example 06's `2016x1152` hi-res pass (4 Turbo steps at denoise `0.3`) on Example 03's saved knight clip. Opening the example copies the clip into `ComfyUI/input/`.
 
 - **Shared input.** **Frames to AV Latent** encodes the clip and audio. **MiniMax H3 Latent Upscale With Model** scales the latent 1.5x, then **Hi-Res Pass** freezes the audio. Both branches use this prepared latent because stock ComfyUI lacks a joint H3 encoder for existing video and audio.
 - **Both branches** use the Turbo LoRA, **ModelSamplingMiniMaxH3** at shift `12/3`, **BasicScheduler** at 4 steps and denoise `0.3`, and `res_multistep`.
@@ -403,12 +409,12 @@ Sparse attention pays off most at higher resolutions, so this race benchmarks Ex
 **RTX 5080 results (H3 Pro ran first)**
 
 ```text
-stock: 4 steps in 7:39 (first step 1:55, then 114.8 s/step)
-H3 Pro: 4 steps in 1:23 (first step 24.7 s, then 19.4 s/step)
-H3 Pro sampled 5.9x faster than stock per step after the first (5.5x in total)
+stock: 4 steps in 7:31 (first step 1:53, then 112.7 s/step)
+H3 Pro: 4 steps in 1:20 (first step 23.2 s, then 19.0 s/step)
+H3 Pro sampled 5.9x faster than stock per step after the first (5.6x in total)
 ```
 
-![Side-by-side 2K hi-res pass: stock nodes in 7:39 on the left, H3 Pro in 1:23 on the right](docs/images/race_hires.webp)
+![Side-by-side 2K hi-res pass: stock nodes in 7:31 on the left, H3 Pro in 1:20 on the right](docs/images/race_hires.webp)
 
 Because the pass starts from an existing latent at denoise `0.3`, both renders keep the same framing and motion and differ only in fine surface detail. As in Example 09, switching `speed` on **Fast Sampling** lets you compare `dense int8` without re-running the stock branch.
 
@@ -418,7 +424,7 @@ Because the pass starts from an existing latent at denoise `0.3`, both renders k
 
 Example 07 replaces the dancer. Here, Santa keeps his performance as the summer lawn becomes a snowy winter evening. Snow covers the lawn, hedges and roof, and warm light fills the windows under a gray sky.
 
-- **Source.** Save the linked Santa clip as `ComfyUI/input/santa_1949.mp4`. You can skip running Example 07.
+- **Source.** Opening the example copies the linked Santa clip into `ComfyUI/input/`, so you can skip running Example 07.
 - **Edit.** Use Viggle Remake's edit LoRA and describe the setting, weather, lighting or objects you want to change. Keep `task` set to `edit (objects, setting, weather, light)`.
 
 **How the shot is built**
@@ -443,9 +449,9 @@ Keep the dancer’s original surroundings while replacing her with Santa. FilmCo
 
 [Watch the finished composite with sound](docs/images/santa_filmcomp.mp4). The shot keeps the original 640x480 framing, all 294 frames and the 24 fps timing.
 
-Put `dancer_1949.mp4` in `ComfyUI/input/`. Install [FilmComp](https://github.com/bardisty/comfyui-filmcomp) with frame holdouts and monochrome print matching, plus [KJNodes](https://github.com/kijai/ComfyUI-KJNodes). The [FilmComp Example 09 guide](https://github.com/bardisty/comfyui-filmcomp#09-advanced-character-replacement-with-minimax-h3) explains the matte and shadow choices.
+Opening the example copies `dancer_1949.mp4` into `ComfyUI/input/`. Install [FilmComp](https://github.com/bardisty/comfyui-filmcomp) with frame holdouts and monochrome print matching, plus [KJNodes](https://github.com/kijai/ComfyUI-KJNodes). The [FilmComp Example 09 guide](https://github.com/bardisty/comfyui-filmcomp#09-advanced-character-replacement-with-minimax-h3) explains the matte and shadow choices.
 
-Use FilmComp 0.4.0 or later and MiniMax H3 Pro 0.8.0 or later. Restart ComfyUI after updating. Check for the `cleanup` output on Temporal Clean Plate in 08 and the `face_mask` input on Detail Composite in 13.
+Use FilmComp 0.4.0 or later and MiniMax H3 Pro 0.9.0 or later. Restart ComfyUI after updating. Check for the `cleanup` output on Temporal Clean Plate in 08 and the `face_mask` input on Detail Composite in 13.
 
 <details>
 <summary><strong>Adapt the workflow to your own footage and choose an export resolution</strong></summary>
@@ -535,10 +541,10 @@ All **15 nodes** appear under **MiniMax H3 Pro** with `(H3 Pro)` at the end of e
 
 **Context-IR Prompt** writes H3's structured prompt from an idea and your keyframes. You can also paste a finished prompt for validation.
 
-- **Provider.** Use your own Claude key or connect a local vision LLM. The local model loads only when `provider` is local. This node is separate from ComfyUI's paid partner node **MiniMax H3 Context IR (Prompt Enhancer)**.
+- **Provider.** Use your own Claude key or connect a local vision LLM. The local model loads only when `provider` is local, and the node shows only that provider's settings: `claude_model` and `claude_effort` for `claude`, `temperature` and `max_tokens` for local. This node is separate from ComfyUI's paid partner node **MiniMax H3 Context IR (Prompt Enhancer)**.
 - **Creative controls.** Set `sound`, `music`, `camera`, `motion` and verbatim `dialogue` to override the idea. The node enforces `sound` by setting disallowed music or soundscape fields to `N/A`.
 - **Output.** Finished prompts skip generation. The node adds the alignment line and returns a lint report on every run.
-- **Off switch.** With `enabled` off, the node writes nothing, makes no Claude call and skips every node after it, so a run stops there. Example 02 wires it to **Render the video** so you can check the reference views first.
+- **Off switch.** With `enabled` off, the node writes nothing, makes no Claude call and skips every node after it, so a run stops there. Nodes that don't wait on it, such as the video model loaders, still run, and the next run reuses what they loaded. Example 02 wires it to **Render the video** so you can check the reference views first.
 - **Checks.** Review negative phrasing, unwanted music, missing or altered dialogue, short descriptions and cut timestamps beyond the end of the clip.
 
 <details>
@@ -598,10 +604,10 @@ All **15 nodes** appear under **MiniMax H3 Pro** with `(H3 Pro)` at the end of e
 **Fast Sampling** (`MODEL → MODEL`) accelerates H3 sampling. Place it before or after LoRAs and **ModelSamplingMiniMaxH3**. It works with **Sampling Preset**, **KSampler**, **Remake Chunked Sampler** and stock ComfyUI workflows. A single node after `UNETLoader` reads each pass's sigma schedule when sampling starts.
 
 - `auto` (default). Early video steps from noise use full INT8 attention to establish layout and motion. Later steps and hi-res passes use sparse attention (Sol-Attn). Prompts, references and audio keep full attention. With a reference video, including Remake, only pictures and audio keep full attention. On H3-Image, it uses dense INT8 attention and fast blocks.
-- `dense int8`. Turns off sparse attention and runs full INT8 attention on every step, with the same VRAM savings. Switch here if `auto` softens detail on a tricky shot or you want a hi-res pass closer to stock without giving up most of the speedup.
+- `dense int8`. Turns off sparse attention and runs full INT8 attention on every step, plus the fast blocks. Switch here if `auto` softens detail on a tricky shot or you want a hi-res pass closer to stock.
 - `off (stock)`. Leaves ComfyUI's stock H3 model untouched, or removes an earlier patch from **Fast Sampling**. Handy for A/B tests or troubleshooting if something looks wrong on your GPU.
 
-See [Speed](#speed) for RTX 5080 benchmarks comparing `auto`, `dense int8`, and stock sampling, and for which GPUs get the speedup. If another node sets a custom attention backend upstream or downstream, **Fast Sampling** leaves it alone and only applies the other speed and VRAM optimizations.
+See [Speed](#speed) for RTX 5080 benchmarks comparing `auto`, `dense int8`, and stock sampling, and for which GPUs get the speedup. If another node sets a custom attention backend upstream or downstream, **Fast Sampling** leaves it alone and only applies the fast blocks.
 
 <details>
 <summary>View the Fast Sampling node</summary>
@@ -685,7 +691,7 @@ Use H3 `fl2va` with Remake's swap or edit LoRA through **Load LoRA (Bypass, Mode
 - **Validation.** The report flags missing sections or pictures, timestamps past the window's end and the word “dim”, which can darken the render.
 - **Sampler wiring.** Connect the prompt, `chunk_frames`, `overlap_frames`, `hold_frames` and `pins` to **Remake Chunked Sampler** so its windows match the text.
 - **Caching.** Claude Opus 5.5 writes windows in parallel. The 12-second example cost about 25 cents. Unchanged windows can reuse cached prompts.
-- **Off switch.** With `enabled` off, the node writes nothing and skips the sampler and everything after it, so a run stops after the repaint. Examples 07 and 11 wire it to **Render the video**.
+- **Off switch.** With `enabled` off, the node writes nothing and skips the sampler and everything after it, so a run stops after the repaint. The video model loaders still run, and the next run reuses what they loaded. Examples 07 and 11 wire it to **Render the video**.
 
 <details>
 <summary>View the Remake Prompt node</summary>
@@ -718,7 +724,7 @@ Use H3 `fl2va` with Remake's swap or edit LoRA through **Load LoRA (Bypass, Mode
 
 Keys stay out of workflow JSON, prompt caches and node reports.
 
-To use a **local vision model**, set `provider` to `local LLM (llm input)` on each prompt writer. Connect a vision model such as [Qwen3-VL 8B](https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors) to `llm`. If the example already has a bypassed local loader, select it and press <kbd>Ctrl</kbd>+<kbd>B</kbd> to enable it. Check the node report for missing dialogue or unwanted cuts before rendering.
+To use a **local vision model**, set `provider` to `local LLM (llm input)` on each prompt writer. Connect a vision model such as [Qwen3-VL 8B](https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors) to `llm`. The node then hides `claude_model` and `claude_effort` and shows `temperature` and `max_tokens`. If the example already has a bypassed local loader, select it and press <kbd>Ctrl</kbd>+<kbd>B</kbd> to enable it. Check the node report for missing dialogue or unwanted cuts before rendering.
 
 ## Prompt guides and caching
 

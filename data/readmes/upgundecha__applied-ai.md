@@ -77,6 +77,7 @@ The repository covers the lifecycle from experimentation to production: model de
 
 #### 2026
 
+* [How Airbnb evaluates coding models](https://airbnb.tech/ai-ml/how-airbnb-evaluates-coding-models/)
 * [CASTLE: training natural language search before the first real query](https://medium.com/airbnb-engineering/castle-training-natural-language-search-before-the-first-real-query-3818ef8b4828)
 * [Beyond the model: Engineering AI infra with scientific judgement](https://medium.com/airbnb-engineering/beyond-the-model-engineering-ai-infra-with-scientific-judgement-371316d43261)
 * [Eval-driven development: Lessons from evaluating GenAI at scale](https://medium.com/airbnb-engineering/eval-driven-development-lessons-from-evaluating-genai-at-scale-e817e5ae5788)
@@ -205,6 +206,49 @@ The repository covers the lifecycle from experimentation to production: model de
 </details>
 
 <details>
+  <summary>Anthropic</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)
+* [Migrating our Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust)
+* [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)
+* [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
+* [Redesigning source control at Anthropic](https://www.anthropic.com/research/redesigning-source-control)
+* [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/resources/articles/ai-code-migration)
+* [How we contain Claude across products](https://www.anthropic.com/research/how-we-contain-claude)
+* [An update on recent Claude Code quality reports](https://www.anthropic.com/research/april-23-postmortem)
+* [Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/research/managed-agents)
+* [How we built Claude Code auto mode: a safer way to skip permissions](https://www.anthropic.com/research/claude-code-auto-mode)
+* [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)
+* [Eval awareness in Claude Opus 4.6’s BrowseComp performance](https://www.anthropic.com/research/eval-awareness-browsecomp)
+* [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)
+* [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise)
+* [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
+#### 2025
+
+* [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+* [Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/research/advanced-tool-use)
+* [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/research/code-execution-with-mcp)
+* [Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing)
+* [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)
+* [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+* [A postmortem of three recent issues](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues)
+* [Writing effective tools for agents — with agents](https://www.anthropic.com/research/writing-tools-for-agents)
+* [Confidential Inference via Trusted Virtual Machines](https://www.anthropic.com/research/confidential-inference-trusted-vms)
+* [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
+
+#### 2024
+
+* [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+* [Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval)
+
+</details>
+
+<details>
   <summary>ANZ Bank</summary>
 
 ### Blog Posts
@@ -289,6 +333,7 @@ The repository covers the lifecycle from experimentation to production: model de
 
 #### 2026
 
+* [The AI SDLC transformation playbook](https://www.atlassian.com/blog/ai-at-work/ai-sdlc-transformation-playbook)
 * [Opening the door to agent autonomy: The architecture behind Rovo’s agent harness](https://www.atlassian.com/blog/rovo/agent-autonomy)
 * [Long Horizon: How Atlassian Built a Reasoning Engine for Complex AI Tasks](https://www.atlassian.com/blog/how-we-build/rovo-long-horizon-reasoning-engine)
 * [From tool to teammate: How one Atlassian team made AI a real coworker](https://www.atlassian.com/blog/context/ai-teammate-context-engineering)
@@ -546,6 +591,18 @@ The repository covers the lifecycle from experimentation to production: model de
 </details>
 
 <details>
+  <summary>Cloudflare</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [Scaling MCP adoption: Our reference architecture for simpler, safer and cheaper enterprise deployments of MCP](https://blog.cloudflare.com/enterprise-mcp/)
+* [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/)
+
+</details>
+
+<details>
   <summary>Coinbase</summary>
 
 ### Blog Posts
@@ -585,6 +642,17 @@ The repository covers the lifecycle from experimentation to production: model de
 </details>
 
 <details>
+  <summary>Cursor</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [What we’ve learned building cloud agents](https://prod.cursor.com/blog/cloud-agent-lessons)
+
+</details>
+
+<details>
   <summary>Danske Bank</summary>
 
 ### Videos
@@ -608,6 +676,12 @@ The repository covers the lifecycle from experimentation to production: model de
 
 <details>
   <summary>Datadog</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [Designing MCP tools for agents: Lessons from building Datadog’s MCP server](https://www.datadoghq.com/blog/engineering/mcp-server-agent-tools/)
 
 ### Videos
 
@@ -637,6 +711,18 @@ The repository covers the lifecycle from experimentation to production: model de
 #### 2026
 
 * [DeepSource: Next](https://deepsource.com/blog/deepsource-next)
+
+</details>
+
+<details>
+  <summary>DoorDash</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [How DoorDash Reduced LLM Search Costs by 98% Without Losing Accuracy](https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/)
+* [How DoorDash built an AI code reviewer engineers actually listen to](https://careersatdoordash.com/blog/doordash-built-an-ai-code-reviewer-engineers-actually-listen-to/)
 
 </details>
 
@@ -1139,12 +1225,31 @@ The repository covers the lifecycle from experimentation to production: model de
 
 #### 2026
 
+* [Personal Hubs for Ever-Changing Workflows](https://engineering.gusto.com/personal-hubs-for-ever-changing-workflows-54668cf37df4)
 * [The Case for AI Guardrails: How We Switched AI from Copy-Pasta to Building the Way We Want](https://engineering.gusto.com/the-case-for-ai-guardrails-how-we-switched-ai-from-copy-pasta-to-building-the-way-we-want-c4559b820e65)
+* [What Slash Commands Actually Do](https://engineering.gusto.com/what-slash-commands-actually-do-76cf4c288f5c)
 * [How Spec-Driven Development Shaped My New Way of Engineering](https://engineering.gusto.com/how-spec-driven-development-shaped-my-new-way-of-engineering-ee0acb6d02b4)
+* [Judgment-Based API Governance at Scale](https://engineering.gusto.com/judgment-based-api-governance-at-scale-43fe38e0dcb0)
+* [MCP, Explained by a Cat Plotting World Domination 😼](https://engineering.gusto.com/mcp-explained-by-a-cat-plotting-world-domination-80607945fcab)
+* [Eval-Driven Design Systems (Part 2)](https://engineering.gusto.com/eval-driven-design-systems-part-2-5b989d492281)
+* [Eval-Driven Design Systems (Part 1)](https://engineering.gusto.com/eval-driven-design-systems-8f781dc2dacb)
+* [The Model Isn't the Advantage: Five Decisions That Doubled Gusto Engineering's Throughput](https://gusto.com/company-news-ai-transformation-engineering)
 * [Storage Is the Missing Piece for Agent-Built Software](https://engineering.gusto.com/storage-is-the-missing-piece-for-agent-built-software-ede96ac7ac27)
 * [From Prompt to Classifier: A Production Case Study](https://engineering.gusto.com/from-prompt-to-classifier-a-production-case-study-8fbcaca9b1eb)
+* [Worth the Squeeze: How Agentic Workflows Make Large-Scale Refactors Justifiable](https://engineering.gusto.com/worth-the-squeeze-27ccf56777fa)
 * [Universal Document Processing at Gusto: From One-Off Parsers to a Self-Service Platform](https://engineering.gusto.com/universal-document-processing-at-gusto-from-one-off-parsers-to-a-self-service-platform-5be6c9764f09)
 * [It Takes a Village: Building Gusto’s First AI Risk Agent](https://engineering.gusto.com/it-takes-a-village-building-gustos-first-ai-risk-agent-2a6aee2e6297)
+
+#### 2025
+
+* [Is Traditional Machine Learning Dead? Comparing LLMs and Gradient Boosting](https://engineering.gusto.com/is-traditional-machine-learning-dead-comparing-llms-and-gradient-boosting-e1525a1979f9)
+* [Tackling AI Hallucinations in LLM Apps](https://engineering.gusto.com/tackling-ai-hallucinations-in-llm-apps-6d46692f8cac)
+* [The Evolution of Gus, Gusto’s AI-Powered Assistant](https://medium.com/@mr.murga/the-evolution-of-gus-gustos-ai-powered-assistant-c41ef9eb8563)
+
+#### 2024
+
+* [Tackling the Human Cost of R&D Tax Credit Qualification with AI-Powered Models](https://engineering.gusto.com/tackling-the-human-cost-of-r-d-tax-credit-qualification-with-ai-powered-models-d79b5beeaddb)
+* [Optimizing R&D Tax Credits](https://engineering.gusto.com/optimizing-r-d-tax-credits-50f38639ae6a)
 
 </details>
 
@@ -1719,6 +1824,17 @@ The repository covers the lifecycle from experimentation to production: model de
 </details>
 
 <details>
+  <summary>Nearform</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [Cutting an AI agent's cost by 70%, without losing accuracy](https://nearform.com/digital-community/cutting-an-ai-agents-cost-by-70-without-losing-accuracy/)
+
+</details>
+
+<details>
   <summary>Netflix</summary>
 
 ### Blog Posts
@@ -1813,275 +1929,29 @@ The repository covers the lifecycle from experimentation to production: model de
 <details>
   <summary>OpenAI</summary>
 
-### Videos
-
-#### 2026
-
-* [Harness Engineering: How to Build Software When Humans Steer, Agents Execute — AI Engineer Europe 2026](https://www.youtube.com/watch?v=am_oeAoUhew)
-
-</details>
-
-<details>
-  <summary>OpenClaw</summary>
-
-### Videos
-
-#### 2026
-
-* [Dark Factory: OpenClaw Ships Faster Than You Can Read the Diff — AI Engineer Europe 2026](https://www.youtube.com/watch?v=pmoDeA3RBZY)
-
-</details>
-
-<details>
-  <summary>OpenGov</summary>
-
-### Videos
-
-#### 2026
-
-* [Agents in Production: How OpenGov Built and Scaled OG Assist — AI Engineer World's Fair 2026](https://www.youtube.com/watch?v=4uFVSLgD2Q4)
-
-</details>
-
-<details>
-  <summary>Oracle</summary>
-
-### Videos
-
-#### 2026
-
-* [Total Recall: Agent Memory and Harness Engineering — AI Engineer 2026](https://www.youtube.com/watch?v=xs-ob87TTzg)
-
-</details>
-
-<details>
-  <summary>Orange</summary>
-
-### Videos
-
-#### 2026
-
-* [Orange's Agent Stack: Trusted Foundations, Evals, and Governance — Interrupt London 2026](https://www.youtube.com/watch?v=eCgau90RSq0)
-
-</details>
-
-<details>
-  <summary>PayPal</summary>
-
 ### Blog Posts
 
 #### 2026
 
-* [How my Software Factory keeps AI-written code high quality and token efficient](https://developer.paypal.com/community/blog/software-factory-blog/)
-* [A week to staging: modernizing a legacy application with a coordinated agent workflow](https://developer.paypal.com/community/blog/Rebuilding-your-entire-product-in-a-week/)
-* [What We Learned Building PayPal's MCP Gateway](https://developer.paypal.com/community/blog/PayPal_MCP_Gateway/)
-* [One connection. 2,000 tools.](https://developer.paypal.com/community/blog/One_connection_2000_tools/)
-
-#### 2025
-
-* [Meet Your New Coding Partner: Building with Agentic AI](https://developer.paypal.com/community/blog/building-with-agentic-ai/)
-
-</details>
-
-<details>
-  <summary>Paytm</summary>
-
-### Videos
-
-#### 2026
-
-* [How Paytm powers millions of customer journeys with AI agents on AWS (IND3328) — AWS re:Invent 2026](https://www.youtube.com/watch?v=bWbUFbAdy5U)
-
-</details>
-
-<details>
-  <summary>Picnic</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [Building a Modular Demand Forecast: How We Made Testing New Ideas a Breeze](https://jobs.picnic.app/en/blogs/building-a-modular-demand-forecast-how-we-made-testing-new-ideas-a-breeze)
-* [The Architecture Behind AI Impact](https://jobs.picnic.app/en/blogs/the-architecture-behind-ai-impact)
-* [From Supplier to Doorstep: The Machine Learning Behind Your Delivery](https://jobs.picnic.app/en/blogs/from-supplier-to-doorstep-the-machine-learning-behind-your-delivery)
-
-</details>
-
-<details>
-  <summary>Pinterest</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [From Activity to Intent: Generating User Journeys with LLMs](https://medium.com/pinterest-engineering/from-activity-to-intent-generating-user-journeys-with-llms-9652b9417626)
-* [Building Pinterest’s VLM Serving Stack on NVIDIA Dynamo](https://medium.com/pinterest-engineering/building-pinterests-vlm-serving-stack-on-nvidia-dynamo-0dce6e93d0f3)
-* [Achieving Near-Linear Training Scalability for Pinterest’s Foundation Models](https://medium.com/pinterest-engineering/achieving-near-linear-training-scalability-for-pinterests-foundation-models-14d4f59fe6f6)
-* [Building an MCP Ecosystem at Pinterest](https://medium.com/pinterest-engineering/building-an-mcp-ecosystem-at-pinterest-d881eb4c16f1)
-
-#### 2025
-
-* [A Decade of AI Platform at Pinterest](https://medium.com/pinterest-engineering/a-decade-of-ai-platform-at-pinterest-4e3b37c0f758)
-
-</details>
-
-<details>
-  <summary>PostHog</summary>
-
-### Videos
-
-#### 2026
-
-* [Self Driving Products: Product Signals to Pull Requests — AI Engineer Europe 2026](https://www.youtube.com/watch?v=zMiSRliEzv4)
-
-</details>
-
-<details>
-  <summary>Postman</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [How Postman governs AI agent access to 42 production systems](https://blog.postman.com/how-postman-governs-ai-agent-access-to-42-production-systems/)
-* [How we really build production-grade AI agents: beyond models, toward data and API quality](https://blog.postman.com/how-we-really-build-production-grade-ai-agents-beyond-models-toward-data-and-api-quality/)
-* [Why AI coding agents need context graphs](https://blog.postman.com/why-ai-coding-agents-need-context-graphs/)
-
-</details>
-
-<details>
-  <summary>Prudential Financial</summary>
-
-### Videos
-
-#### 2025
-
-* [AWS re:Invent 2025 - Building Prudential’s microagent platform with MCP and A2A on AWS (IND3302)](https://www.youtube.com/watch?v=9UTzSY40e9I)
-
-</details>
-
-<details>
-  <summary>Red Hat</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [Building the future: Core concepts of Red Hat’s agentic software development life cycle](https://www.redhat.com/en/blog/building-future-core-concepts-red-hats-agentic-software-development-life-cycle)
-* [Our journey to AI-centricity, part 1: Building on a stable foundation](https://www.redhat.com/en/blog/our-journey-ai-centricity-part-1-building-stable-foundation)
-
-#### 2025
-
-* [Forging the open path: How Red Hat engineering is adopting AI and what it means for open source](https://www.redhat.com/en/blog/forging-open-path)
-
-</details>
-
-<details>
-  <summary>Rippling</summary>
-
-### Videos
-
-#### 2026
-
-* [Lessons Learned Building Rippling AI — Interrupt 2026](https://www.youtube.com/watch?v=3lb_4OEOykc)
-
-</details>
-
-<details>
-  <summary>Robinhood</summary>
-
-### Videos
-
-#### 2025
-
-* [AWS re:Invent 2025 - Fine-tuning models for accuracy and latency at Robinhood Markets (IND392)](https://www.youtube.com/watch?v=vQ8P-_u2tH4)
-
-</details>
-
-<details>
-  <summary>Salesforce</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [Rebuilding the Brain of Agentforce: Inside Its Next-Generation AI Reasoning Engine](https://engineering.salesforce.com/rebuilding-the-brain-of-agentforce-inside-its-next-generation-ai-reasoning-engine/)
-* [Embracing AI: How Writing Less Code Accelerated Engineering by 10x](https://engineering.salesforce.com/embracing-ai-how-writing-less-code-accelerated-engineering-by-10x/)
-* [Inside Unified Planner: The AI Brain Behind Agentforce](https://engineering.salesforce.com/inside-unified-planner-the-ai-brain-behind-agentforce/)
-* [How Salesforce Engineering Became Truly Agentic](https://www.salesforce.com/news/stories/how-engineering-became-agentic/)
-
-#### 2025
-
-* [A Real-World Agentforce Lens on the Well-Architected Framework Pillars](https://www.salesforce.com/blog/a-real-world-agentforce-lens-on-the-well-architected-framework-pillars/)
-
-</details>
-
-<details>
-  <summary>Scribd</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [Dual-Embedding Trust Scoring](https://tech.scribd.com/blog/2026/content-trust-score.html)
-
-#### 2024
-
-* [Scribd, Inc. boosts content discovery and engagement with Claude](https://www.anthropic.com/customers/scribd)
-
-</details>
-
-<details>
-  <summary>Shopify</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [How we rebuilt the Shopify app in 12 weeks](https://shopify.engineering/shopify-app-rebuild)
-* [We gave AI agents a mobile dev environment](https://shopify.engineering/remote-dev)
-* [Helix: The internal tool powering our Shopify app's native migration](https://shopify.engineering/helix)
-* [Building an agentic harness that outlasts the model](https://shopify.engineering/building-an-agentic-harness-that-outlasts-the-model)
-* [Under the River](https://shopify.engineering/under-the-river)
-* [How River takes security work from a fix to merge](https://shopify.engineering/river-vulnerability-remediation)
-* [Cyber Chaos Monkey: Staying ahead of security threats with AI agents](https://shopify.engineering/cyber-chaos-monkey)
-* [Flow generation through natural language: An agentic modeling approach](https://shopify.engineering/fine-tuning-agent-shopify-flow)
-
-</details>
-
-<details>
-  <summary>Slack</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [Speck: We moved the agent, not the work](https://slack.engineering/speck-we-moved-the-agent-not-the-work/)
-* [Slack AI: The Path to Multi-Cloud](https://slack.engineering/slack-ai-the-path-to-multi-cloud/)
-* [Agentic Testing: Where Agents Fit in the E2E Testing Stack](https://slack.engineering/agentic-testing-where-agents-fit-in-the-e2e-testing-stack/)
-* [Managing context in long-run agentic applications](https://slack.engineering/managing-context-in-long-run-agentic-applications/)
-* [Building Context-Aware Slack Agents with MCP Server and Real-time Search (RTS) API](https://slack.dev/context-aware-agents-slack-mcp-server-real-time-search/)
-* [How We Rebuilt Slackbot](https://slack.com/blog/productivity/how-we-rebuilt-slackbot)
-
-#### 2025
-
-* [Streamlining Security Investigations with Agents](https://slack.engineering/streamlining-security-investigations-with-agents/)
-
-#### 2024
-
-* [Empowering Engineers with AI](https://slack.engineering/empowering-engineers-with-ai/)
-* [Balancing Old Tricks with New Feats: AI-Powered Conversion From Enzyme to React Testing Library at Slack](https://slack.engineering/balancing-old-tricks-with-new-feats-ai-powered-conversion-from-enzyme-to-react-testing-library-at-slack/)
-* [How We Built Slack AI To Be Secure and Private](https://slack.engineering/how-we-built-slack-ai-to-be-secure-and-private/)
-
-### Videos
-
-#### 2025
-
-* [AWS re:Invent 2025 - Slack securely powers internal AI dev tools with Bedrock and Strands (AIM3309)](https://www.youtube.com/watch?v=Zl4dRW31AoE)
-
-</details>
-
-<details>
-  <summary>Slalom Build</summary>
-
-##
+* [How OpenAI’s Performance Factory keeps ChatGPT fast](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)
+* [Inside the Codex sandbox](https://openai.com/index/inside-the-codex-sandbox/)
+* [Securing persistent agents like OpenClaw at OpenAI](https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai)
+* [Scaling Git at OpenAI](https://openai.com/index/scaling-git-at-openai/)
+* [Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II)](https://openai.com/index/scaling-storage-one-billion-users-part-two/)
+* [Maintaining software with the GPT-6 family](https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family)
+* [Rapidly scaling online storage to serve over 1 billion ChatGPT users](https://openai.com/index/scaling-storage-one-billion-users-part-one/)
+* [Automating repetitive work at OpenAI with Codex](https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex)
+* [Codex as a platform: build on the open agent harness](https://developers.openai.com/blog/codex-as-a-platform)
+* [How we built a realtime system for responsive voice AI in six months](https://openai.com/index/continuous-voice-interaction-with-gpt-live/)
+* [Separating signal from noise in coding evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
+* [Building self-improving tax agents with Codex](https://openai.com/index/building-self-improving-tax-agents-with-codex/)
+* [Building a safe, effective sandbox to enable Codex on Windows](https://openai.com/index/building-codex-windows-sandbox/)
+* [Running Codex safely at OpenAI](https://openai.com/index/running-codex-safely/)
+* [How OpenAI delivers low-latency voice AI at scale](https://openai.com/index/delivering-low-latency-voice-ai-at-scale/)
+* [An open-source spec for Codex orchestration: Symphony](https://openai.com/index/open-source-codex-orchestration-symphony/)
+* [Speeding up agentic workflows with WebSockets in the Responses API](https://openai.com/index/speeding-up-agentic-workflows-with-websockets/)
+* [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/)
+* [Run long horizon tasks with Codex](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex)
+* [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)
+* [Shell + Skills + Compaction: Tips for long-running agents that do real work](https://developers.openai.com/blog/skills-shell-tips)
+* [Unlocking the Codex

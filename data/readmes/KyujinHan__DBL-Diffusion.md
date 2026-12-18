@@ -37,9 +37,10 @@ Building on this dataset, we propose **🔥DBL-Diffusion🔥**, a dual-branch di
 We instantiate the framework in two tasks: **⭐DBL-Insert⭐** for layered object insertion, which generates explicit RGBA layers for realistic compositing and flexible post-editing, and **⭐DBL-Decompose⭐** for video layer decomposition, which recovers foreground and background layers using triplet supervision. 
 Experiments demonstrate that explicit layer modeling substantially improves both insertion fidelity and decomposition quality.
 
-**🤗We will publicly release the code, dataset, and pretrained models upon paper acceptance ([issue #1](https://github.com/KyujinHan/DBL-Diffusion/issues/1)).🤗**  
+**🤗We will publicly release the code, dataset, and pretrained models soon ([issue #1](https://github.com/KyujinHan/DBL-Diffusion/issues/1)).🤗**  
 
 # News
+**[2026. 12. 18.] - DBL-Diffusion has been accepted to [ICLR 2027](https://openreview.net/forum?id=fDWkoNKQ9E&noteId=zwwPfhSXmg)! 🎉🎉**  
 **[2026. 09. 28.] - Release the recent version of [paper](https://arxiv.org/abs/2607.25802) on arXiv! Check out our improved results and more examples!😎😎**  
 **[2026. 09. 27.] - Release the [project-page](https://kyujinhan.github.io/dual-branch-layered-diffusion/) and teaser video! Explore controllable video editing with explicit RGB and RGBA layers🔥🔥**  
 ~~[2026. 07. 26.] - Release the [paper](https://arxiv.org/abs/2607.25802v2) on arXiv!~~
@@ -117,10 +118,10 @@ To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)�
 
 # BibTex
 ```
-@article{han2026explicitlayer,
+@article{han2027explicitlayer,
   author    = {Han, kyujin and Shin, seungjoo and Cho, sunghyun},
   title     = {Explicit Layer Modeling for Video Object Insertion and Video Layer Decomposition},
-  journal   = {arxiv},
-  year      = {2026},
+  journal   = {International Conference on Learning Representations},
+  year      = {2027},
 }
 ```

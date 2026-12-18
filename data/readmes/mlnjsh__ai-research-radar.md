@@ -55,40 +55,43 @@ No manual curation needed. GitHub Actions fetches, summarizes, and categorizes n
 
 | # | Paper | Authors | Category | Date |
 |:-:|:------|:--------|:--------:|:----:|
-| 1 | [Structural Limits of Parallel Search in Continuous Chain-of-Thought](https://arxiv.org/abs/2612.26327v1) | Dinh Minh Hai, Pham Tien Kha | cs.LG | 2026-12-16 |
-| 2 | [LingDT-Decision-Extract: Unified Multi-granularity Learning for Direct Decision Models](https://arxiv.org/abs/2612.26357v1) | Wenzhe Gu, Jiawei Liu, Shaokang Dong et al. | cs.AI | 2026-12-16 |
-| 3 | [LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models](https://arxiv.org/abs/2612.26350v1) | Wenshuai Yao, Yuannuo Feng, Yizhe Chen et al. | cs.LG | 2026-12-16 |
-| 4 | [STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning](https://arxiv.org/abs/2612.26329v1) | Anxin Tian, Xing Li, Yiming Li et al. | cs.LG | 2026-12-16 |
-| 5 | [Factor Reuse Leaks: Recovering TEE-Shielded Models from Obfuscated Weights](https://arxiv.org/abs/2612.26319v1) | Hao Yang, Liuqiao Chen, Haifeng Qian et al. | cs.CR | 2026-12-16 |
-| 6 | [Mapping the Limits of Sensor-Based Human Activity Recognition](https://arxiv.org/abs/2612.26295v1) | Elian Riveros | cs.LG | 2026-12-16 |
-| 7 | [Optimizing RAG Performance through Regime-Dependent Causal Modeling](https://arxiv.org/abs/2612.26285v1) | Wioletta Stobieniecka, Łukasz Wolański, Zmnako Awrahman et al. | cs.LG | 2026-12-16 |
-| 8 | [Variational Wrapper for Predictive Resampling](https://arxiv.org/abs/2612.26240v1) | Deukhwan Cho, Yejoon Yoon, Mohammad Emtiyaz Khan et al. | cs.LG | 2026-12-16 |
-| 9 | [Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity](https://arxiv.org/abs/2612.26220v1) | Zhi Zheng, Wei Liu, Wee Sun Lee | cs.LG | 2026-12-16 |
-| 10 | [Beyond Blind Operators: Large Language Models as Semantic Guides in Evolutionary-Based Symbolic Regression](https://arxiv.org/abs/2612.26359v1) | Jiří Kubalík, Erik Derner, Naďa Fučelová et al. | cs.NE | 2026-12-16 |
-| 11 | [Online Maximization of Non-Decomposable Test and Population Utilities](https://arxiv.org/abs/2612.26310v1) | Wojciech Kotłowski, Marek Wydmuch, Krzysztof Dembczyński | cs.LG | 2026-12-16 |
-| 12 | [Rethinking Synthetic Data Hardness: Generative Models Favour Hard Samples](https://arxiv.org/abs/2612.26309v1) | Pawel Pukowski, Raffaele Marchesi, Venet Osmani | cs.LG | 2026-12-16 |
-| 13 | [PI-EMG: Enhancing Surface Electromyographic Decoding using Privileged Information](https://arxiv.org/abs/2612.26306v1) | Hannah Y. Lee, Nima Hadidi, Ebrahim Feghhi et al. | cs.HC | 2026-12-16 |
-| 14 | [FHRFounder: A Fetal Heart Rate Foundation Model across Sensing Modalities](https://arxiv.org/abs/2612.26290v1) | Jinshuai Gu, Luyao Chen, Zenghui Lin et al. | cs.LG | 2026-12-16 |
-| 15 | [Spatial Risk Patterns of PTW Collisions under Cognitive Stress: Implications for Safety Management](https://arxiv.org/abs/2612.26288v1) | Sumit Satishrao Shevtekar, Chandresh Kumar Maurya, Gourab Sil et al. | cs.LG | 2026-12-16 |
+| 1 | [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](https://arxiv.org/abs/2612.29403v1) | Subrata Ashe, Thomas Rochman, Naren Nallapareddy et al. | cs.AI | 2026-12-17 |
+| 2 | [In-Context Learning as a Rehearsal of Recovery for Depth Pruning](https://arxiv.org/abs/2612.29360v1) | Geewook Kim, Sangdoo Yun | cs.LG | 2026-12-17 |
+| 3 | [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437v1) | Andreas Bjerregaard, Ole Winther | cs.LG | 2026-12-17 |
+| 4 | [Hybrid Analytic Differentiability for Physics Simulation](https://arxiv.org/abs/2612.29429v1) | Eliot Xing, Eric Heiden, Miles Macklin | cs.RO | 2026-12-17 |
+| 5 | [Executable annotations of SAE features](https://arxiv.org/abs/2612.29416v1) | Aditya N. Singh | cs.LG | 2026-12-17 |
+| 6 | [Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion](https://arxiv.org/abs/2612.29405v1) | Benito van der Zander, Esfandiar Mohammadi, Maciej Liśkiewicz | cs.AI | 2026-12-17 |
+| 7 | [EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration](https://arxiv.org/abs/2612.29397v1) | Fanzhe Yan, An Wang, Hankun Dai et al. | cs.LG | 2026-12-17 |
+| 8 | [Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving](https://arxiv.org/abs/2612.29390v1) | Akshat Valse, Mahdi Samani, Ali Jannesari | cs.LG | 2026-12-17 |
+| 9 | [Understanding Deep One-Class Classification: A Training-Dynamics Viewpoint](https://arxiv.org/abs/2612.29385v1) | Puyu Wang, Marcio Monteiro, Dennis Wagner et al. | cs.LG | 2026-12-17 |
+| 10 | [The Discrete-Continuous Choice Neural Network (DCC-NN): A Neural Network-Assisted Kuhn-Tucker Demand Model](https://arxiv.org/abs/2612.29377v1) | José Ignacio Hernández | econ.EM | 2026-12-17 |
+| 11 | [To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges](https://arxiv.org/abs/2612.29341v1) | Adam Karvonen, Johannes Treutlein, Jan Betley et al. | cs.LG | 2026-12-17 |
+| 12 | [Classification of quantum codes from symmetry and duality](https://arxiv.org/abs/2612.29331v1) | Alexander Essery, Nikolas P. Breuckmann | quant-ph | 2026-12-17 |
 
 ### 📐 Topological Data Analysis
 
 | # | Paper | Authors | Category | Date |
 |:-:|:------|:--------|:--------:|:----:|
-| 1 | [Thom's theorem on realizability of six-dimensional homology](https://arxiv.org/abs/2612.26209v1) | Diarmuid Crowley, Mark Grant, Markus Upmeier | math.AT | 2026-12-16 |
+| 1 | *No new papers in this category* | --- | --- | --- |
 
 ### 🤖 LLMs & Agents
 
 | # | Paper | Authors | Category | Date |
 |:-:|:------|:--------|:--------:|:----:|
-| 1 | [Values Are Not Single Labels: Distributional Value Profiling Across Groups and Contexts](https://arxiv.org/abs/2612.26341v1) | Woojin Kim, Jaeyoung Do | cs.AI | 2026-12-16 |
-| 2 | [Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems](https://arxiv.org/abs/2612.26283v1) | Ilias Tsingenopoulos, Shae McFadden, Abel Rodriguez Romero et al. | cs.AI | 2026-12-16 |
-| 3 | [Bloc-Conditional Event States: Measuring Cross-Coverage Divergence for Threat-Intelligence Analysis](https://arxiv.org/abs/2612.26263v1) | Maryam Fooladi, Federico Bottino | physics.soc-ph | 2026-12-16 |
-| 4 | [Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies](https://arxiv.org/abs/2612.26367v1) | Maximilian Leutschafft, Angela Dai | cs.AI | 2026-12-16 |
-| 5 | [Cross-Client Skill Poisoning in Federated Agent Systems](https://arxiv.org/abs/2612.26296v1) | Yu Qiao, Yuyi Ou, Kaiwen Chen et al. | cs.CR | 2026-12-16 |
-| 6 | [GeoVerdict: Image Geolocalization as Dynamic Evidential Argumentation with Vision-Language Agents](https://arxiv.org/abs/2612.26261v1) | Hongling Pan, Ruoxuan Wang, Hao Tong et al. | cs.MA | 2026-12-16 |
-| 7 | [Tree Score Model](https://arxiv.org/abs/2612.26248v1) | Florent Jacquemard | cs.CL | 2026-12-16 |
-| 8 | [Digital World Models: Foresight on Cloud by Learning the Physics of Infrastructure](https://arxiv.org/abs/2612.26213v1) | Annah Augier, Arthur Chevalier, Benjamin Rey et al. | cs.AI | 2026-12-16 |
+| 1 | [Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt](https://arxiv.org/abs/2612.29398v1) | Matthew Gombolay | cs.AI | 2026-12-17 |
+| 2 | [On Post-Hoc Dimensionality Reduction of Text Embeddings](https://arxiv.org/abs/2612.29450v1) | Konstantinos Kalyfommatos, Andrianos Michail, Marius Huber et al. | cs.CL | 2026-12-17 |
+| 3 | [Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility](https://arxiv.org/abs/2612.29395v1) | Sebastian Benthall | cs.AI | 2026-12-17 |
+| 4 | [Benchmarking Embodied Fluid Intelligence](https://arxiv.org/abs/2612.29393v1) | Boyang Deng, Carl Vondrick, Raja Giryes et al. | cs.AI | 2026-12-17 |
+| 5 | [Self-Induced Livelock in LLM Agent Harnesses](https://arxiv.org/abs/2612.29384v1) | Xin Xu, Yuxiang Liu, Yang Liu et al. | cs.SE | 2026-12-17 |
+| 6 | [Entropy-Weighted Window Coverage for Auditing Language Model Watermarks](https://arxiv.org/abs/2612.29372v1) | Jun Yang | cs.CL | 2026-12-17 |
+| 7 | [Across Six Countries, Many People Feel Understood by AI, Even Though It Misjudges Their Moral Values](https://arxiv.org/abs/2612.29329v1) | Danica Dillion, Beth Anne Helgason, Baihui Wang et al. | cs.CL | 2026-12-17 |
+| 8 | [Negotiation-Based Attacks on Language Model Agents](https://arxiv.org/abs/2612.29325v1) | Abhimanyu Hans, Octavian Suciu, Kassem Fawaz et al. | cs.CR | 2026-12-17 |
+| 9 | [DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models](https://arxiv.org/abs/2612.29415v1) | Jungwon Choi, Saehoon Kim, Byungseok Roh et al. | cs.CL | 2026-12-17 |
+| 10 | [Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation](https://arxiv.org/abs/2612.29410v1) | Arnav Mantro, Leslie Barrett | cs.CL | 2026-12-17 |
+| 11 | [CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness](https://arxiv.org/abs/2612.29399v1) | Soroosh Tayebi Arasteh, Andreas Maier, Daniel Truhn | cs.CL | 2026-12-17 |
+| 12 | [Training Thermodynamic Language Models for Code by Semantic Mutational Learning](https://arxiv.org/abs/2612.29391v1) | Sai T. Reddy, Evangelos Stamkopoulos, Théo Schifferli et al. | cs.AI | 2026-12-17 |
+| 13 | [Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation](https://arxiv.org/abs/2612.29327v1) | Sambal Shikhar, Lee Ming Xiang, Zhaksylyk Kabashev et al. | cs.CL | 2026-12-17 |
+| 14 | [How Often Should ASR Systems Refresh Their Vocabulary? Evidence from Emerging Names and Repeated Rare Words](https://arxiv.org/abs/2612.29323v1) | Guanzheng Wei, Ziyi Zhao | cs.CL | 2026-12-17 |
 
 ### ⚙️ Optimization & Engineering
 
@@ -100,28 +103,27 @@ No manual curation needed. GitHub Actions fetches, summarizes, and categorizes n
 
 | # | Paper | Authors | Category | Date |
 |:-:|:------|:--------|:--------:|:----:|
-| 1 | [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](https://arxiv.org/abs/2612.26242v1) | Vishalaksh Aggarwal, Suriya Venkatesan, Jagan Varadarajan et al. | cs.IR | 2026-12-16 |
-| 2 | [Predicting a National Survey Without Its Data](https://arxiv.org/abs/2612.26238v1) | Jose Luis Florez, Veronica Lezana | physics.soc-ph | 2026-12-16 |
+| 1 | [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](https://arxiv.org/abs/2612.29411v1) | Tian Gao, Zhengxu Yan, Anubha Mahajan et al. | cs.RO | 2026-12-17 |
 
 ### 👁️ Computer Vision
 
 | # | Paper | Authors | Category | Date |
 |:-:|:------|:--------|:--------:|:----:|
-| 1 | [Anatomy in the Loop: Prior-Guided Multi-Agent Vision-Language Reasoning for Complex Pancreas and Incidental Cyst Assessment on MRI](https://arxiv.org/abs/2612.26279v1) | Hanyi Zhang, Zsófia Somogyiné Nagy, Weilu Chai et al. | cs.CV | 2026-12-16 |
-| 2 | [StreamReason: Observer-Centric Streaming Reasoning over Persistent Spatial Memory](https://arxiv.org/abs/2612.26331v1) | Guangyu Chen, Qiwei Liang, Shaolong Zhu et al. | cs.CV | 2026-12-16 |
-| 3 | [Spatial-temporal Attributes Enhanced Prompt Weighting and Fusion for Video Recognition](https://arxiv.org/abs/2612.26227v1) | Weilin Qiu, Kaiyan Cao, Andy Jin-Hua Ma | cs.CV | 2026-12-16 |
-| 4 | [Adaptive Knot Quantization with Usage-Weighted Error for Efficient Look-Up Table Compression in Image Super-Resolution](https://arxiv.org/abs/2612.26217v1) | Yuheng Xu, Jie Liu, Tong Lu | cs.CV | 2026-12-16 |
-| 5 | [Modality-Depth Routing for Visual Reasoning in VLM Post-Training](https://arxiv.org/abs/2612.26203v1) | Yiming Ren, Yiran Xu, Chufan Shi et al. | cs.CV | 2026-12-16 |
-| 6 | [SyDH: An Audiovisual Speech Corpus of Audio-Driven Digital Humans](https://arxiv.org/abs/2612.26353v1) | Dinh Nam Pham, Alexander Wißmann, Jasmin Riegel et al. | cs.HC | 2026-12-16 |
-| 7 | [Any CLUE Wheres WALDO?: Golden Circuit-Free Standard Cell Localization and Classification from Noisy IC SEM Images](https://arxiv.org/abs/2612.26352v1) | Tishya Sarma Sarkar, Shivam Choudhury, Abhishek Chakraborty et al. | cs.CV | 2026-12-16 |
-| 8 | [Beyond Token Counts: Efficient Video Encoding Across Tasks](https://arxiv.org/abs/2612.26345v1) | Michael Dorkenwald, Guillaume Le Moing, Chris Duvarney et al. | cs.CV | 2026-12-16 |
-| 9 | [PanoWorld 2.0: Closing the Loop for Whole-House Reconstruction and Generation](https://arxiv.org/abs/2612.26339v1) | Jinrang Jia, Yifeng Shi, Zhenjia Li et al. | cs.CV | 2026-12-16 |
-| 10 | [Distribution Matching for Long-tailed Dataset Distillation](https://arxiv.org/abs/2612.26322v1) | Minseok Son, Inyong Koo, Changick Kim | cs.CV | 2026-12-16 |
-| 11 | [Controlling Feature Reliance in Radiology Foundation Models through Representation Shaping](https://arxiv.org/abs/2612.26318v1) | Tristan Gallent, Ching Fang, Vera Sorin et al. | cs.CV | 2026-12-16 |
-| 12 | [NLC$^2$: A Lexical and Semantic Predicate Refinement Pipeline for Visual Genome](https://arxiv.org/abs/2612.26301v1) | Giacomo Savazzi, Agnese Chiatti, Alberto Archetti et al. | cs.CV | 2026-12-16 |
-| 13 | [Domain-Adversarial Training Under Label Shift Can Silently Invert Out-of-Distribution Detection](https://arxiv.org/abs/2612.26278v1) | Duc-Vinh Tran, Quyet-Thang Huynh | cs.CV | 2026-12-16 |
-| 14 | [EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/abs/2612.26268v1) | Dannong Xu, Xinjiang Wang, Jinglu Wang et al. | cs.CV | 2026-12-16 |
-| 15 | [CertSkip-FPS: Certified Update Skipping with Fused Scale-Adaptive Execution for Exact Farthest Point Sampling](https://arxiv.org/abs/2612.26257v1) | Mingfan Zhao, Wendong Mao, Zhongfeng Wang | cs.CV | 2026-12-16 |
+| 1 | [AMoMo: The Future as a Query for World Motion Models](https://arxiv.org/abs/2612.29449v1) | Xiaoqian Liang, Hongyuan Chen, Yongshan Zhu et al. | cs.CV | 2026-12-17 |
+| 2 | [Self-Sparsifying Representations in Joint-Embedding Predictive Architectures](https://arxiv.org/abs/2612.29447v1) | Shravan Venkatraman, Abdelrahman Shaker, Rao Muhammad Anwer et al. | cs.CV | 2026-12-17 |
+| 3 | [OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation](https://arxiv.org/abs/2612.29445v1) | Tahira Kazimi, Connor Dunlop, Shubhankar Borse et al. | cs.CV | 2026-12-17 |
+| 4 | [What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models](https://arxiv.org/abs/2612.29446v1) | Ritesh Thawkar, Sara Ghaboura, Omkar Thawakar et al. | cs.CV | 2026-12-17 |
+| 5 | [Feed-forward Novel View Synthesis using Latent Representations for In-the-Wild Images](https://arxiv.org/abs/2612.29443v1) | Jameel Hassan, Vishal M. Patel | cs.CV | 2026-12-17 |
+| 6 | [AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?](https://arxiv.org/abs/2612.29408v1) | Hanoona Rasheed, Mohammed Irfan Kurpath, Mohamed Atef Abouelhadid et al. | cs.CV | 2026-12-17 |
+| 7 | [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](https://arxiv.org/abs/2612.29342v1) | Hao Chen, Guodong Lv, Kewei Zhang et al. | cs.RO | 2026-12-17 |
+| 8 | [RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking](https://arxiv.org/abs/2612.29448v1) | Connor Dunlop, Pinar Yanardag | cs.CV | 2026-12-17 |
+| 9 | [Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring](https://arxiv.org/abs/2612.29444v1) | Umair Nawaz, Ufaq Khan, Abdelrahman M. Shaker et al. | cs.CV | 2026-12-17 |
+| 10 | [DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language](https://arxiv.org/abs/2612.29442v1) | Xin Zhou, Zongchuang Zhao, Zhibo Yang et al. | cs.CV | 2026-12-17 |
+| 11 | [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](https://arxiv.org/abs/2612.29441v1) | Yiwei Lyu, Stefano Ambrogio, Ziyun Li et al. | cs.CV | 2026-12-17 |
+| 12 | [Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes](https://arxiv.org/abs/2612.29435v1) | Zehao Chen, Guojun Liu | cs.CV | 2026-12-17 |
+| 13 | [FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation](https://arxiv.org/abs/2612.29424v1) | Qingle Liu, Chunyu Liu, Wenyi Li et al. | cs.AI | 2026-12-17 |
+| 14 | [Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding](https://arxiv.org/abs/2612.29421v1) | Tommaso Galliena, Austin T. Wang, Angel X. Chang | cs.CV | 2026-12-17 |
+| 15 | [HierGeo: Place-Aware Image-Text Retrieval for Earth Observation](https://arxiv.org/abs/2612.29418v1) | Shubham Patle, Muhammad Zaigham Zaheer, Salman Khan | cs.CV | 2026-12-17 |
 
 
 <!-- PAPERS_END -->
@@ -138,11 +140,9 @@ No manual curation needed. GitHub Actions fetches, summarizes, and categorizes n
 TRENDING TOPICS (Last 24 Hours)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  ██████████████ RAG (14)
-  ██ agentic (2)
-  █ Pareto (1)
-  █ support vector machine (1)
+  █████████████████ RAG (17)
   █ multi-agent (1)
+  █ agentic (1)
 
   Total papers scanned: 50
 ```
@@ -311,10 +311,10 @@ ai-research-radar/
 <!-- STATS_START -->
 
 ```
-Papers Scanned:     15291
+Papers Scanned:     15441
 Categories:         6
-Unique Authors:     277
-Trending Topics:    5
+Unique Authors:     248
+Trending Topics:    3
 Weekly Digests:     (auto-generated Mondays)
 ```
 

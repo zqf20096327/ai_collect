@@ -10,7 +10,7 @@ Install the ones you need.
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Version](https://img.shields.io/badge/version-v0.8.0-brightgreen.svg)](https://github.com/3IVIS/buildaharness/releases)
 [![Status](https://img.shields.io/badge/status-public%20alpha-orange.svg)](https://github.com/3IVIS/buildaharness)
-[![Tests](https://img.shields.io/badge/tests-13%2C539%20passing-brightgreen.svg)](#)
+[![Tests](https://img.shields.io/badge/tests-13%2C616%20passing-brightgreen.svg)](#)
 [![GitHub Stars](https://img.shields.io/github/stars/3IVIS/buildaharness?style=social)](https://github.com/3IVIS/buildaharness/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -32,6 +32,8 @@ and compiling it to an agent framework.
 | Use an assistant built this way | [The apps](#2--three-apps-built-from-the-libraries) |
 | Describe an app and generate its code | [Build an app from shared parts](docs/app-from-parts/README.md) |
 | Draw a harness and compile it to LangGraph, CrewAI, Mastra or MS Agent Framework | [The canvas](#3--draw-a-harness) |
+| Build, run and check a small AI app in your browser, with your own key and no account | [The Studio](https://buildaharness.com/studio/) · [what it does today](docs/platform/README.md) |
+| Put your approval, a spending limit and an audit record in front of an agent you did not build | [`bah gateway`](docs/platform/gateway.md) (the `bah` command is not released yet; it runs from this repository) |
 
 Sites: [buildaharness.com](https://buildaharness.com) (libraries and developer docs) ·
 [myaielia.com](https://myaielia.com) (the apps).

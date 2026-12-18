@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2276 tools across 317 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2295 tools across 323 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**The 22 platforms added in 0.13.0 are opt-in.** Registering all 2276 tools puts ~5205KB of tool definitions — over a million tokens — into every session before you type anything. So the default is the platform set 0.12.x already had, plus Extract, Batch and Company Enrich: 146 tools, 119KB. Upgrading never removes a tool you were using. Everything else is one env var away: see [Choosing which tools load](#choosing-which-tools-load).
+**You do not load 2295 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2295 would put ~5289KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -205,20 +205,38 @@ Add to settings (`Cmd+,`):
 
 ---
 
-## Choosing which tools load
+## How tools load
 
-Scavio exposes 2276 tools. Loading all of them costs ~5205KB of `tools/list` —
-over a million tokens of context in every session before the user has said anything,
-and more tools than some clients will accept at all. So the server registers a
-curated subset by default and lets you pick the rest. The sizes below are
-measured, not estimated: `npm run toolslist` reproduces them.
+### Remote server: every platform through 5 tools
+
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2295 with
+them:
+
+| Tool | What it does |
+|------|--------------|
+| `search_tools` | Finds tools from a plain request, e.g. `walmart product reviews`. Free. |
+| `list_tools` | Names of every tool on one or more sites, e.g. `youtube`, or of all tools (about 50KB). Free. |
+| `get_tool_details` | Full description and input schema of up to 5 tools. Free. |
+| `call_tool` | Runs a tool by name. Read-only tools only. Costs that tool's credits. |
+| `call_job_tool` | Starts or cancels a crawl or an API batch: `crawl_website`, `cancel_crawl`, `create_api_batch`, `cancel_api_batch`. |
+
+`search_google`, `extract_url` and `get_usage` need no search: the agent runs them with
+`call_tool` straight away. A tool called by its own name runs too, even though it is not
+listed. To limit what can be found and run, add `?mode=search&platforms=costco,kroger`.
+
+### Choosing which tools load
+
+To list tools in full instead, name the platforms you need. Scavio exposes 2295
+tools, and loading all of them costs ~5289KB of `tools/list`: over a million tokens
+of context in every session, and more tools than some clients accept. The sizes
+below are measured, not estimated: `npm run toolslist` reproduces them.
 
 `SCAVIO_PLATFORMS` is a comma-separated allowlist of platform keys:
 
 | Value | Registers |
 |-------|-----------|
-| *(unset)* or `default` | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
-| `all` | every platform — **2276 tools, ~5205KB** |
+| `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
+| `all` | every platform — **2295 tools, ~5289KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -234,11 +252,11 @@ tells you to call to check the server works.
 
 **Platform keys:** `extract`, `company`, `google`, `chatgpt`, `gemini`, `youtube`, `tiktok`, `instagram`,
 `reddit`, `x`, `linkedin`, `threads`, `kuaishou`, `amazon`, `walmart`, `ebay`,
-`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`,
+`target`, `homedepot`, `costco`, `heb`, `kroger`, `publix`, `ikea`, `wayfair`, `ashley`, `maisonsdumonde`, `williamssonoma`, `bedbathbeyond`, `decathlon`, `specs`, `lowes`, `acehardware`, `tractorsupply`, `michaels`, `nike`, `staples`, `samsclub`, `bjs`, `canadiantire`, `sportchek`, `marks`, `rona`, `dollargeneral`, `dollartree`, `discounttire`, `vevor`, `nellis`, `estatesales`, `bringatrailer`, `sephora`, `ulta`, `dermstore`, `bathandbodyworks`, `spacenk`, `lookfantastic`, `cultbeauty`, `yesstyle`, `notino`, `douglas`, `boots`, `aldi`, `instacart`, `pcexpress`, `microcenter`, `walgreens`, `cvs`, `wholefoods`, `harborfreight`, `autozone`, `oreilly`, `rockauto`, `carscom`, `autotrader`, `cargurus`, `carmax`, `carvana`, `truecar`, `edmunds`, `kbb`, `petsmart`, `petco`, `iherb`, `chewy`, `menards`, `nordstrom`, `nordstromrack`, `bestbuy`, `newegg`, `tcgplayer`, `nintendo`, `hm`, `zara`, `uniqlo`, `asos`, `fashionnova`, `gap`, `zappos`, `vinted`, `mercari`, `depop`, `poshmark`, `offerup`, `thredup`, `macys`, `saks`, `kohls`, `jcpenney`, `dicks`, `footlocker`, `fanatics`, `academy`, `rei`, `qvc`, `barnesandnoble`, `thriftbooks`, `belk`, `abercrombie`, `llbean`, `sweetwater`, `argos`, `mediaexpert`, `action`, `hema`, `carrefour`, `allegro`, `bolcom`, `olx`, `trendyol`, `mercadolibre`, `kabum`, `magalu`, `casasbahia`, `buscape`, `rdsaude`, `reclameaqui`, `leroymerlin`, `natura`, `boticario`, `centauro`, `enjoei`, `atacadao`, `carrefourbr`, `terabyte`, `cobasi`, `netshoes`, `estantevirtual`, `cea`, `renner`, `pichau`, `dafiti`, `riachuelo`, `petz`, `globalindustrial`, `msc`, `zoro`, `bstock`, `mcmaster`, `sallybeauty`, `liquidation`, `ferguson`, `supplyhouse`, `digikey`, `mouser`, `rscomponents`, `meijer`, `aliexpress`, `metro`, `ankorstore`, `veepee`, `alibaba`, `alibaba1688`, `mercato`, `coles`, `woolworths`, `bunnings`, `tesco`, `sainsburys`, `asda`, `marktplaats`, `cdiscount`, `otto`, `mediamarkt`, `fnac`, `darty`, `currys`, `pccomponentes`, `albertheijn`, `jumbo`, `jbhifi`, `elcorteingles`, `bigw`, `goat`, `stockx`, `ssense`, `vestiaire`, `ebid`, `bonanza`, `discogs`, `whatnot`, `grailed`, `curtsy`, `reverb`, `shopify`, `hottopic`, `spencers`, `partycity`, `fivebelow`, `familydollar`, `officedepot`, `quill`, `tjmaxx`, `albertsons`, `skatewarehouse`, `booksamillion`, `disneystore`, `buildabear`, `hallmark`, `entertainmentearth`, `journeys`, `pacsun`, `rackroomshoes`, `scheels`, `farmandfleet`, `tackledirect`, `adidas`, `coach`, `crocs`, `onrunning`, `underarmour`, `rakuten`, `tiktok-shop`, `booking`, `airbnb`, `vrbo`, `expedia`, `harleydavidson`, `yeti`, `sharkninja`, `titleist`, `taylormade`, `stoneisland`, `louisvuitton`, `supreme`, `hersheys`, `asics`, `pokemoncenter`, `subito`, `wallapop`, `victoriassecret`, `microsoftstore`, `playstationdirect`, `bhphoto`, `adorama`, `dyson`, `lenovo`, `msi`, `overclockers`, `michaelkors`, `jellycat`, `americaneagle`, `scan`, `lg`, `lululemon`, `woot`, `ugg`, `revolve`, `asus`, `dell`, `corsair`, `canadacomputers`, `ubiquiti`, `sparkfun`, `pishop`, `hpstore`, `verizon`, `canon`, `brother`, `antonline`, `canakit`, `samsung`, `razer`, `onbuy`, `waterstones`, `theworks`, `vidaxl`, `hmv`, `costway`, `overstock`, `kleinanzeigen`, `tradera`, `dhgate`, `londondrugs`, `trademe`, `shoppersdrugmart`,
 `tripadvisor`, `yelp`, `zillow`, `redfin`, `realtor`, `rightmove`, `rentcom`, `trulia`, `streeteasy`, `rentcafe`, `movoto`, `hotpads`, `apartmentlist`, `compass`, `affordablehousing`, `lennar`, `extraspace`, `publicstorage`, `uhaul`, `indeed`, `glassdoor`,
 `appstore`, `googleplay`, `g2`, `capterra`, `trustpilot`, `goodreads`, `googleads`, `metaads`, `sec`, `companieshouse`
 
-### Local (stdio)
+#### Local (stdio)
 
 ```json
 {
@@ -255,7 +273,7 @@ tells you to call to check the server works.
 }
 ```
 
-### Remote (HTTP)
+#### Remote (HTTP)
 
 The hosted server has no env var to read, so pass the allowlist per connection —
 either as a header or as a query parameter:
@@ -275,6 +293,15 @@ either as a header or as a query parameter:
 
 ```
 https://mcp.scavio.dev/mcp?platforms=all
+```
+
+#### The 146-tool list
+
+Until 18 December 2026 the remote server listed 146 tools in full. To keep that list, for
+example because your code picks tools by name from `tools/list`, connect to:
+
+```
+https://mcp.scavio.dev/mcp?platforms=default
 ```
 
 ### Upgrading from 0.12.x
@@ -1312,21 +1339,4 @@ per tire or wheel: Discount Tire publishes no set-of-four price, so 4 x price is
 arithmetic, not a Discount Tire price. Promotions are Discount Tire's own title
 and text with its end date (`ends`, ISO 8601 UTC, and `ends_text` as given); no
 start date. The vehicle chain for a 2022 Ford F-150 XLT Crew Cab 2WD is year
-2022, make Ford, `vehicle_id` 17361, `trim_id` 52455, `assembly_id` 0000E28B
-(245/70R17); a staggered vehicle such as the 2022 Corvette Stingray (245/35R19
-front, 305/30R20 rear) comes back as front / rear sets, each tire with its own
-per-tire price (a set is 2 front + 2 rear). Treadwell ranking fields (rank,
-mileage, miles per dollar, ride and stopping ratings) are Discount Tire's own
-estimates, as given. Store stock is the exact unit count per store; a store with
-0 units can still say "Available as soon as <date>". Reviews are Discount Tire's
-own, fully paged, with no reviewer names. Appointments are read only: Scavio
-never books; slot start and end times are the store's local time
-(YYYY-MM-DDTHH:MM, no time zone). Not available: the deals page text, road hazard and certificate
-prices, financing, installation and fee amounts, the Treadwell chat, fleet
-accounts, Tire Rack, price history (poll and store the answers), checkout and
-booking. Failed calls and refused inputs are not charged; a not-found (an unknown
-item, model, category, brand or store) is charged.
-
-### [Vevor](https://scavio.dev/docs/vevor-search?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
-
-Vevor API for VEVOR (vevor.com, the tools and
+2022, make Ford, `vehicle_id` 17361, `trim_i

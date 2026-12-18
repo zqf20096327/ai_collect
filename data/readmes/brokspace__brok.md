@@ -195,6 +195,7 @@ your workspaces, so `brok init` in the next project takes seconds.
 | `brok shard new \| install \| list \| info \| remove` | Shards |
 | `brok shard submit <github-url>` | List a public GitHub repository on Brokspace Hub as a Community package: no account, no login, no token (see [Publishing](docs/shards.md#publishing)) |
 | `brok hub login \| logout \| whoami \| status` | Sign in to Brokspace Hub, to publish from an account (`brok shard publish`), with an access token kept in the keyring (see [Brokspace Hub](docs/shards.md#signing-in-brok-hub)) |
+| `brok pocket new \| check \| build \| preview` | Pocket Contexts: create, check and compile curated micro-contexts, and preview what a pack would take from them (see [Pocket Context](docs/pocket-context.md)) |
 | `brok recommend [--json]` | Skills and shards that fit this workspace, worked out locally; installs nothing |
 | `brok mcp` | MCP server for coding agents (started by them) |
 | `brok completions <shell>` | Shell completions (bash, zsh, fish, powershell) |
@@ -212,6 +213,7 @@ your workspaces, so `brok init` in the next project takes seconds.
 | [Installing without internet](docs/offline.md) | Copy and check the files, then work with no network |
 | [Memory and linked workspaces](docs/memory.md) | What Brokspace remembers, and the workspaces yours depends on |
 | [Obsidian](docs/obsidian.md) | Use an Obsidian vault (local or cloud-synced) as memory and second brain |
+| [Token-efficient reads](docs/token-efficiency.md) | Read policy, focused packs, the large-read hook and measured results, all local |
 | [Integrations](docs/integrations.md) | Coding agents (MCP + skills), LLMs, storage |
 | [Troubleshooting](docs/troubleshooting.md) | Doctor, logs, metrics, common problems and reporting bugs |
 | [Skills](docs/skills.md) | Built-in workflows, writing and sharing skills |

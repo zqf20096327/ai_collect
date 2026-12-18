@@ -94,6 +94,7 @@ The honest label for today is *LLM driven, goal directed control of one real arm
 - [Which models work](#which-models-work)
   * [Pilot LLMs](#pilot-llms)
   * [Learned policies and VLAs](#learned-policies-and-vlas)
+- [CaaP: Python programs for the arm](#caap-python-programs-for-the-arm)
 - [Status](#status)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -806,6 +807,20 @@ What each family needs, its licence, where it runs and what is not served and wh
 
 <br>
 
+## CaaP: Python programs for the arm
+
+CaaP, Code as a Policy, is coming into Roboglot a part at a time, as the package `roboglot-caap` that `roboglot[caap]` installs. When it is in, a person writes a Python program for one task, and the program drives the SO-101 arm with no LLM call while it runs.
+
+**How a program runs.** It calls skills such as `look`, `move_to` and `close_gripper` from a sandboxed process of its own. A dry run tries it over a simulated arm first. Then it drives the real arm through Roboglot's own backend, as one `manipulate` segment that lasts up to its task file's `policy.segment_s`: 60 seconds at most, and 10 where no task file sets it.
+
+**How far it has got.** The sandbox, the skills and the planner under them are in, and so are the runner that plays a program, a dry run over a simulated arm, the arm's cell of taught poses and spots, `roboglot caap check`, which plays a program on the cell before the arm, and `roboglot policy serve --policy program:PATH`, which serves the programs that passed to the arm. Programs run on Windows only for now. No cell has been measured on the arm, so no program has run there through Roboglot yet.
+
+[The guide](docs/guides/caap/README.md) says what has come over and walks one program from an empty cell to a run on the arm, and [the roadmap](docs/guides/caap/roadmap.md) how far each part has got and what is paused.
+
+CaaP began as a project of its own, in which an LLM wrote the program and a simulator tested it. [What it measured](docs/guides/caap/results.md) is CaaP 0.1's, in its own harness, on 2 December 2026, and none of it through Roboglot.
+
+<br>
+
 ## Status
 
 Version 0.37, one real arm and mocks for the rest. No team and no learned policy has run on hardware, no local LLM on this project's machine, and nothing of Robot Passport on a Jetson. In the table ✅ says what is built and tested, and 🧪 how much has met the real thing.
@@ -828,6 +843,7 @@ Version 0.37, one real arm and mocks for the rest. No team and no learned policy
 | MQTT team bus (`MqttBus`, library only) | ✅ its one message kind, `TALK`, and a whole `team-hello` run on a fake broker, 🧪 exercised once between two nodes through a local broker on one machine, never a team across machines ([docs/guides/lan.md](docs/guides/lan.md)) |
 | Robot Passport on a robot's own computer (`roboglot onboard`, `roboglot[onboard]`, `roboglot passport check`) | ✅ built for an NVIDIA Jetson and tested on the `sim` board, where two simulated robots on one laptop meet over a simulated air in `roboglot onboard demo`. 🧪 nothing of it has run on a Jetson, over a real Bluetooth radio or between two machines ([docs/passport/roadmap.md](docs/passport/roadmap.md)) |
 | A learned policy as the arm's executor (`manipulate`, `roboglot policy serve`, `roboglot[lerobot-vla]`) | ✅ the policy loop, the server and its protocol, the checks the arm makes before any torque and `--controller vla`, tested against a fake arm with scripted policies. A trained ACT from the Hub, served on a laptop's CPU, answered Roboglot's own client under `serve-mcp` on 2026-09-28 and under OpenAI's `gpt-6-sol` in a `roboglot run --goal` on 2026-09-29. 🧪 `--controller vla` and its judge prompt have never run with a trained checkpoint, and no policy has driven the arm ([docs/guides/policies.md](docs/guides/policies.md)) |
+| Python programs for the arm, from CaaP (`roboglot-caap`, `roboglot[caap]`) | ✅ in part: the sandbox a program runs in, Windows only for now, tested with CaaP's red-team suite, the arm's chain, held to MuJoCo's answers, and the planner over it, held to CaaP's own. The skills and the runner that plays a program on Roboglot's loop are in, with a dry run over a simulated arm in which CaaP's seed program ends as CaaP recorded. So are the arm's cell, its taught poses and spots in one file, `roboglot caap check`, which plays a program on the cell before the arm, and `roboglot policy serve --policy program:PATH`, which serves the programs that passed to the arm. No cell has been measured on the arm ([docs/guides/caap/roadmap.md](docs/guides/caap/roadmap.md#status)). 🧪 no program has run on the arm through Roboglot. CaaP 0.1 ran two of its programs on an SO-101 in its own code on 2 December 2026 ([docs/guides/caap/results.md](docs/guides/caap/results.md#on-the-arm)) |
 | Playing a part (`--play`, `play: true` at `glot: 4`) | ✅ one section in the system prompt, built from the body, the run's verbs and its memory and never from the task's words. Tests hold the prompt to the plain one plus that section on every shipped body, and cover the record, the header and the refusals. 🧪 118 of the arm's example files play it, and no played run has run on the arm or asked a paid LLM yet ([docs/guides/play.md](docs/guides/play.md)) |
 | Learned verbs | 🗺️ v2, interface and docs only ([docs/concepts/learned-verbs.md](docs/concepts/learned-verbs.md)) |
 
@@ -889,17 +905,18 @@ uv pip install "roboglot[microduck-camera]"              # the duck plus its Web
 uv pip install "roboglot[lerobot-vla]"                   # the arm's policy server: LeRobot, torch and transformers, Python 3.12 or 3.13
 uv tool install "roboglot[onboard]"                      # on a robot's own computer: roboglot onboard, Robot Passport, with --python 3.12 on JetPack 6
 uv pip install "roboglot[anthropic]"                     # the brain: or openai, gemini, grok, mistral, deepseek, cohere, qwen, kimi, glm, meta, openrouter, all
-git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: the core and all eight adapters, editable
+git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: the core, all eight adapters and roboglot-caap, editable
 ```
 
 **The arm needs Python 3.12 or 3.13,** because those are what LeRobot has a build for. `roboglot[lerobot]` installs on every Python Roboglot runs on, 3.12 to 3.15, and on the others it leaves you with `lerobot:mock`. The install output does not say so and `roboglot doctor` does. What works on which Python: [docs/faq.md](docs/faq.md#which-python-do-i-need).
 
 <details>
-<summary>The other extras: the policy server, YOLO, LAN, onboard</summary>
+<summary>The other extras: the policy server, YOLO, LAN, onboard, CaaP</summary>
 
 - `roboglot[lerobot-vla]` belongs wherever the policy runs rather than in the process that drives the arm ([Learned policies and VLAs](#learned-policies-and-vlas)).
 - `roboglot[yolo]` is the other detector, and `roboglot[lan]` is LAN discovery.
 - `roboglot[onboard]` goes on a robot's own computer ([what it brings](#putting-a-passport-on-a-robot)), and on a laptop for the `sim` board and its demo. It is not part of `roboglot[all]`.
+- `roboglot[caap]` is `roboglot-caap`: Python programs that drive the SO-101 arm through Roboglot's real backend, with CaaP's skills, planner and sandbox, and a dry run before the arm, coming over from CaaP a part at a time. Its commands so far are `roboglot caap cell`, an arm's cell, and `roboglot caap check`, which plays a program on the cell before the arm ([docs/guides/caap/README.md](docs/guides/caap/README.md)).
 
 </details>
 
@@ -914,7 +931,7 @@ On 2026-12-03 the built wheel alone, in a new Python 3.12 environment, came to 1
 
 </details>
 
-**What a version promises.** The nine packages always ship together, with one version. A requirement that allows one minor takes every fix to it and nothing new.
+**What a version promises.** The ten packages always ship together, with one version. A requirement that allows one minor takes every fix to it and nothing new.
 
 <details>
 <summary>While Roboglot is 0.x: what a patch and a minor may change</summary>
@@ -974,6 +991,8 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 | `roboglot validate tasks/*.glot` | Check task files against the spec and a robot's manifest (`--robot`, a registered name or a spec, repeatable, `--robots` for a team, or the file's own `robots:` if it has one). Exits 1 with field level errors. `--json` prints one object per file and keeps the same exit code. See [The `.glot` file](#the-glot-file) |
 | `roboglot serve-mcp` | Expose a robot (`--robot <adapter>:<backend>` or a registered name), or a team of them with `--robots name=<adapter>:<backend>,...` or `--team NAME` for a stored one, as MCP tools over stdio. `--yes` allows confirm gated verbs but never a `dangerous` one. `--policy-url`, `--accept-other-frame`, `--no-async-chunks` and `--map-address` work as on `run`, and it refuses `--controller`, since over MCP the client is the pilot |
 | `roboglot policy list\|serve\|check\|endpoint` | A learned policy for the arm, in a process of its own, so no Roboglot command loads a checkpoint beside the arm's serial bus. `run --policy-url` points the arm at a server, and `--policy-url hf:NAME` at an endpoint. `endpoint up NAME --policy OWNER/NAME@REVISION` starts one on a GPU Hugging Face bills by the hour, and asks before it bills. Roboglot has never created one. See [docs/guides/policies.md](docs/guides/policies.md) |
+| `roboglot caap cell new\|show` | An SO-101's cell, from `roboglot[caap]`: the one file of where everything on the arm and its table is, for the Python programs that will run on it, kept under the registry as `caap/cells/NAME.yaml`. `new --robot NAME` writes its template, every value measured at the arm left empty under a line on how to read it, and never writes over a cell. `show --robot NAME` lists every value missing or wrong by its field, where the arm's chain puts the jaws' tip for each pose, spot and mark, the offsets that three marks or more fit, which it suggests and never writes, and the cell's sha256, and exits 1 on a problem. It warns, and exits as it would without, where the arm's rest pose in the registry puts a body joint outside the cell's travel or near an end of it, since a run starts a program there. `--json` for a script. See [docs/guides/caap/README.md](docs/guides/caap/README.md) |
+| `roboglot caap check` | A Python program played on an SO-101's cell before the arm, from `roboglot[caap]`: in the sandbox, through the program runner and Roboglot's real backend, over a simulated arm and table built from the cell, twice, each play one `manipulate` segment: from the cell's home, and from the arm's rest pose as the registry records it, where a run starts the program, or from home alone where it records none. `check FILE --robot NAME` prints the program's sha256, the cell's and the rest pose, every move, every plan refused and the program's log from the cell's home, and from the rest pose too where only that play fails, and each play's verdict with the arm's time against the segment, the `policy.segment_s` of the task file `--task` names or Roboglot's default. FILE may be a folder, each `.py` file in it a program. A program that returns done in time in every play passes, and its pass is recorded in the registry's `caap/passes.jsonl` for that program, that cell, that rest pose, that roboglot-caap and the roboglot-lerobot and LeRobot installed with it, so it is checked again after a change to any of them. It exits 1 unless every program passes, and programs run on Windows only for now. `--json` for a script. See [docs/guides/caap/README.md](docs/guides/caap/README.md) |
 | `roboglot doctor` | Keys, extras, adapters, local LLM servers, and every upstream assumption on this machine, ending in one line saying whether anything can run here. `--robot` is for one robot's manifest, and `--address` asks a real robot what it is running. A registered name with an address stored connects without it. `--map-address` asks a real Microduck's map too. It exits 1 when nothing here can run or nothing answers at `--map-address`, so a setup script can branch on it, and `--json` is for a script too. Before it connects the LeRobot arm it warns that connecting takes torque off every motor for a moment, and it returns the arm to its rest pose if one is recorded |
 | `roboglot list-verbs` | The vocabulary with parameters and safety classes (`--robot` for another robot, `--json` for a script) |
 | `roboglot list-adapters` | The robot adapters this build knows, their backends and status (`--json` for a script) |
@@ -1018,64 +1037,4 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 
 - **A row** is the id `--llm` takes after the colon, a label, one of five statuses (`current`, `legacy`, `preview`, `specialised`, `open`) and notes. The notes mark each vendor's default, the OpenAI LLMs that need the Responses API, and the LLMs Roboglot sends text detections to rather than a frame.
 - **`--llm NAME`** reads a whole spec or a bare LLM id for its vendor too, so `--llm claude-opus-5` prints Anthropic's rows.
-- **Local presets** have no rows, because they take any id their server serves. **OpenRouter's rows** are the ones Roboglot carries, and `--llm openrouter:` [can name others](#configuration).
-
-</details>
-
-### Your robots, by name
-
-Register a robot once, and `--robot NAME` means the same thing in every command that takes a robot. A name also carries where an arm is left when a run ends, so this is the place to look when an arm will not let go.
-
-#### An arm that is holding itself up
-
-Torque is still on, because the arm is not at its [rest pose](#where-an-arm-rests), and a run lets go by itself only there. A run whose fold missed or was cut short can leave an arm like this, and so can a probe or a dry run of an arm away from its rest pose, which used to drop it. **Do not leave it holding.** Holding heats the servos, and a servo that reaches its cut-off goes slack without announcing it. To put it down:
-
-1. **Clear whatever is in the arm's way,** and run `roboglot robot release NAME`. It says what it is about to do, and asks before it connects (`--yes` skips only that question).
-2. **Support the arm before you say yes, and while it connects,** because connecting takes torque off every motor for a moment. An arm it then refuses, such as an uncalibrated one, drops before the message is printed.
-3. **Take your hands away when it says so,** in the 3 seconds it waits before it folds. It folds the arm to its rest pose, closes the gripper and lets go of it there. A Ctrl-C or `q` stops it.
-4. **If the fold misses,** it asks you to clear the arm's way and press Enter, and folds once more. If that gets there, it lets go there.
-5. **Only if that fold misses too** does it ask whether to take torque off where the arm stands. **Enter at that question drops the arm, so hold it first.** Anything but Enter at either question leaves torque on.
-
-It then reads torque back off every motor, and exits 1 unless every one of them reads off. The other way down is to hold the arm and cut its power.
-
-**An arm with no rest pose recorded** has nothing to fold to. Its one question, which says the arm will drop, comes before anything connects, so hold the arm before you answer it.
-
-**Only a person can ask for torque off.** No verb and no MCP tool can do it, and `--by-hand` does it at the rest pose and nowhere else ([ADR-0058](docs/adr/0058-letting-go-of-the-arm-means-putting-it-down-first.md)).
-
-#### Register a robot, and a team
-
-Reaching a real robot takes a spec, an address, a token and a camera URL, and retyping them on every command puts that token in your shell history. `roboglot robot add` keeps them instead: which body, where it is, its token and its cameras, the board it uses (`--host`), where an arm should be left when a run ends, and optionally the `--llm` that pilots it. A team is a named list of those entries, and `run` and `serve-mcp` take it as `--team NAME`.
-
-```bash
-roboglot robot add duck microduck:mock
-roboglot robot add arm lerobot:mock
-roboglot robot add scout open_duck:bridge --address tcp://10.0.0.5:9871 --token 8f2c...   # a real one, when you have it
-roboglot robot rest-pose arm                                   # fold the arm by hand first, then record where it rests
-roboglot robot list --probe                                    # who is actually answering
-roboglot team create pair --robot duck --robot arm
-roboglot run team-hello --team pair --llm fake          # one pilot per member, talking
-roboglot serve-mcp --team pair                                # the same team behind one MCP server
-```
-
-`--probe` connects to every registered robot at once, asks how it is, and closes again. **Hold an arm that is holding itself up before you probe it:** the connect takes torque off every motor for a moment, and gives no warning first.
-
-```
-robots (--robot NAME)
-┌───────┬──────────────────┬─────────────────────┬───────┬───────────────────────┐
-│ name  │ robot            │ address             │ teams │ reachable             │
-├───────┼──────────────────┼─────────────────────┼───────┼───────────────────────┤
-│ arm   │ lerobot:mock     │                     │ pair  │ ✓ ok                  │
-│ duck  │ microduck:mock   │                     │ pair  │ ✓ ok, battery 88%     │
-│ scout │ open_duck:bridge │ tcp://10.0.0.5:9871 │       │ ✗ timed out after 5 s │
-└───────┴──────────────────┴─────────────────────┴───────┴───────────────────────┘
-```
-
-A mock always answers. `scout` is a real robot's address with nothing at it, which is what a robot that is switched off looks like, and it makes the command exit 1 so a script can branch on it.
-
-The robots and the teams are two files under `~/.roboglot/`, and `--registry-dir` or `ROBOGLOT_REGISTRY_DIR` moves them. **Tokens are stored there in plain text.** What a name changes, and what happens when a team's member goes missing: [docs/guides/registry.md](docs/guides/registry.md).
-
-#### Where an arm rests
-
-`roboglot robot rest-pose` records the folded pose an arm is driven to at both ends of a run. An SO-101 has no brake, and LeRobot's `disconnect()` disables torque by its own default. Until 0.24 a clean close with no rest pose recorded asked for exactly that, so the arm dropped from wherever a run ended, and the next run started from there. Now a real arm with no rest pose is refused a run, a dry run and an MCP session before anything connects.
-
-An arm that is [holding itself up](#an-arm-that-is-holding-itself-up), as `roboglot doctor` can leave one with no rest pose, has to be let go of into y
+- **Local presets** have no rows, because they take any id their server serves. **OpenRouter's rows** are the ones Roboglot carries, and `--llm openrouter:` [can na

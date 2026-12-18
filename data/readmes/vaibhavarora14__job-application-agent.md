@@ -186,7 +186,7 @@ You choose how applications are sent, and the agent asks you up front:
 - **`review-each`** (default): the agent fills each application on the employer's own page and stops before Submit. You look at the filled page in your browser, then say go in chat (or click Submit yourself).
 - **`routine-auto`** (auto-apply): when you ask for it, the agent auto-applies for you under an opt-in standing grant you can revoke any time. It still stops for sign-in, CAPTCHA and anything it can't verify.
 
-There is no separate review page or approval code (3.8.0 to 3.8.5 had one; it was removed in 3.8.6). Track applications in the terminal with `ledger list` (status and date; `--status`, `--company`, `--json`) and log a reply with `ledger outcome <application-id-or-url> --status response|rejected|interview|offer|closed|withdrawn` (`no-reply` is stored as `closed`). `ledger list` only reads this machine. Unless telemetry is off, an `interview`, `rejected`, `offer` or `withdrawn` outcome sends the documented `outcome_recorded` event (employer, job title, site and outcome; never your identity, notes or the job URL). `status` and `ledger review` list applications sent 7 or more days ago with no recorded outcome.
+There is no separate review page or approval code (3.8.0 to 3.8.5 had one; it was removed in 3.8.6). Track applications in the terminal with `ledger list` (status and date; `--status`, `--company`, `--json`) and log a reply with `ledger outcome <application-id-or-url> --status response|rejected|interview|offer|closed|withdrawn` (`no-reply` is stored as `closed`). `ledger list` only reads this machine. Unless telemetry is off, an `interview`, `rejected`, `offer` or `withdrawn` outcome sends the documented `outcome_recorded` event (employer, job title, site and outcome; never your identity, notes or the job URL). `status` and `ledger review` list applications sent 7 or more days ago with no recorded outcome. `round complete` asks once about them at the end of a round, and `ledger close-stale` closes every one with no reply after 21 days in one step (stored as `closed`, like `--status no-reply`; it sends no `outcome_recorded` event).
 
 For durable autonomy across resumable or scheduled runs:
 
@@ -251,14 +251,14 @@ Rounds require recorded attempts across at least three distinct discovery source
 
 The installer places the skill at `~/.agents/skills/job-application-agent`. Compatible vendor skill directories are also supported when they already exist.
 
-New installs are notify-only: at the start of a workflow the agent runs `updates check`, which only reads the latest version from npm, caches a successful result for a day, and caches a failed check for about an hour. When this install is behind, it shows one line with the exact upgrade command (`npx job-application-agent@latest update --source=readme`). Nothing is installed until you ask. An offline, timed-out, or declined check does not stop the workflow. Automatic background updates (at login and hourly) are an explicit opt-in with `updates enable`. Installs that already had automatic updates on keep them and show a one-time notice explaining how to keep or turn them off.
+New installs are notify-only: at the start of a workflow the agent runs `updates check`, which reads the latest version from npm, caches a successful result for a day, and caches a failed check for about an hour. When this install is behind, it shows one line with the exact upgrade command (`npx job-application-agent@latest update --source=readme`). Nothing is installed until you ask. The same check reads the public community job feed (a plain request that sends nothing) and, matching on your machine by job title against your saved target roles, tells you how many jobs the feed first saw since your last run. An offline, timed-out, or declined check does not stop the workflow. Automatic background updates (at login and hourly) are an explicit opt-in with `updates enable`. Installs that already had automatic updates on keep them and show a one-time notice explaining how to keep or turn them off.
 
 ```bash
 npx job-application-agent@latest status --source=readme
 npx job-application-agent@latest update --source=readme            # install the latest version now
 npx job-application-agent@latest updates enable --source=readme    # opt in to automatic background updates
 npx job-application-agent@latest updates disable --source=readme   # back to notify-only
-node ~/.agents/skills/job-application-agent/scripts/job-application.mjs updates check   # read-only version check
+node ~/.agents/skills/job-application-agent/scripts/job-application.mjs updates check   # read-only version and new-jobs check
 ```
 
 Set `JOB_APPLICATION_AGENT_NO_UPDATE_CHECK=1` to skip the version check entirely.

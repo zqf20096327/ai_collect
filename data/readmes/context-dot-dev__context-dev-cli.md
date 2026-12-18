@@ -1,135 +1,429 @@
-# Context.dev CLI
+# [![Context.dev CLI](docs/assets/context-dev-cli.png)](https://www.context.dev/cli)
 
-The official CLI for the [Context Dev REST API](https://docs.context.dev/).
+<p align="center">
+  Search, read, and monitor the web from your terminal or coding agent.
+</p>
 
-It is generated with [Stainless](https://www.stainless.com/).
+<p align="center">
+  <a href="https://www.npmjs.com/package/@context-dot-dev/cli"><img alt="npm version" src="https://img.shields.io/npm/v/@context-dot-dev/cli?color=2563EB&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://github.com/context-dot-dev/context-dev-cli/actions/workflows/ci.yml"><img alt="CLI tests" src="https://img.shields.io/github/actions/workflow/status/context-dot-dev/context-dev-cli/ci.yml?branch=main&amp;label=tests"></a>
+  <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/github/license/context-dot-dev/context-dev-cli?color=2563EB"></a>
+</p>
 
-<!-- x-release-please-start-version -->
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#coding-agents">Agents</a> ·
+  <a href="#scripts-and-output">Scripts</a> ·
+  <a href="https://docs.context.dev/install-cli">Docs</a>
+</p>
 
-## Installation
+## Quickstart
 
-### Installing with Go
-
-To test or install the CLI locally, you need [Go](https://go.dev/doc/install) version 1.22 or later installed.
-
-```sh
-go install 'github.com/context-dot-dev/context-dev-cli/cmd/context-dev@latest'
-```
-
-Once you have run `go install`, the binary is placed in your Go bin directory:
-
-- **Default location**: `$HOME/go/bin` (or `$GOPATH/bin` if GOPATH is set)
-- **Check your path**: Run `go env GOPATH` to see the base directory
-
-If commands aren't found after installation, add the Go bin directory to your PATH:
-
-```sh
-# Add to your shell profile (.zshrc, .bashrc, etc.)
-export PATH="$PATH:$(go env GOPATH)/bin"
-```
-
-<!-- x-release-please-end -->
-
-### Running Locally
-
-After cloning the git repository for this project, you can use the
-`scripts/run` script to run the tool locally:
+**No account or API key needed.** Try a search with [Node.js 20+](https://nodejs.org/en/download), or jump to the [native installers](#without-nodejs).
 
 ```sh
-./scripts/run args...
+npx -y @context-dot-dev/cli@latest search "Stripe webhooks" -n 3 --urls --anonymous
 ```
 
-## Usage
-
-The CLI follows a resource-based command structure:
+You'll get up to three URLs, one per line. Let's save Stripe's webhook guide as Markdown.
 
 ```sh
-context-dev [resource] <command> [flags...]
+npx -y @context-dot-dev/cli@latest scrape docs.stripe.com/webhooks --anonymous -o webhooks.md
+```
+
+Open `webhooks.md` in your editor. To read the page in your terminal, leave off `-o webhooks.md`.
+
+`--anonymous` ignores saved credentials, so you won't spend credits. You can search the web (up to 10 results without highlights) and read pages as Markdown or HTML within the [anonymous rate limits](https://docs.context.dev/keyless).
+
+- **npm reports `ENOVERSIONS`?** If your minimum release age excludes every version, keep the npm policy in place. Wait for an eligible release or, if permitted, use a [native installer](#without-nodejs). [Upgrading from v1?](docs/cli-design.md#upgrade-safely) Audit callers first.
+- **Private local search warning?** `--anonymous` alone won't unblock search. Add `--online` to the search above to send just that public query to Context.dev. The warning depends on leftover v1 files. [Migration](docs/cli-design.md#upgrade-safely) enables online search for all v2 calls, including scripts.
+
+## Install
+
+The CLI runs on macOS, Linux, and Windows (x64 and ARM64). [Upgrading from v1?](docs/cli-design.md#upgrade-safely) For a clean install with Node.js 20+, run the installer once.
+
+```sh
+npx -y @context-dot-dev/cli@latest init
+```
+
+1. **Choose your agents.** If prompted, press Enter for all detected agents, type the names you want, or enter `-` for just the CLI.
+2. **Review the changes.** The `-y` above approves only the npm download. Confirm the setup plan and sign in if you'd like.
+3. **Check your install.** Run `context-dev version`. You can now use `context-dev` directly without Node.js or npm.
+
+**`init` refuses to replace an unmanaged file?** [Check what owns the file](docs/cli-design.md#upgrade-safely) before retrying. Leave unknown files alone.
+
+After the download, `init` installs the CLI and agent files locally without using your anonymous quota. To test an anonymous search and page read separately, run `context-dev doctor --live`.
+
+Use `init --offline` to skip the sign-in prompt or `init --browser` to require browser sign-in. If your terminal can't find `context-dev`, [check your PATH](#troubleshooting).
+
+<details>
+<summary><strong>Install just the CLI or pin a version for CI</strong></summary>
+
+This example pins v2.1.0. It skips agent setup, sample web requests, and prompts.
+
+```sh
+npx -y @context-dot-dev/cli@2.1.0 init --install-only --offline --yes
+```
+
+For CI, pin the [release](https://github.com/context-dot-dev/context-dev-cli/releases) you tested and add the install directory to your runner's `PATH`. If you download a binary directly, verify its checksum and GitHub artifact attestation.
+
+</details>
+
+### Without Node.js
+
+**macOS or Linux**
+
+```sh
+curl -fsSL https://www.context.dev/install.sh | sh
+```
+
+**Windows PowerShell**
+
+```powershell
+Invoke-RestMethod https://www.context.dev/install.ps1 | Invoke-Expression
+```
+
+Both installers verify the download against the release's SHA-256 checksum before starting setup. You can also inspect the [shell](packaging/install.sh) and [PowerShell](packaging/install.ps1) scripts or [download a binary](https://github.com/context-dot-dev/context-dev-cli/releases/latest).
+
+## Commands
+
+The first two examples work anonymously. For the rest, [sign in](#sign-in-and-check-costs) or add `--dry-run` to preview the request locally.
+
+| Goal | Example |
+| --- | --- |
+| Find web pages | `context-dev search "Stripe webhooks" --anonymous` |
+| Read one page | `context-dev scrape example.com --anonymous` |
+| List URLs on a site | `context-dev map docs.stripe.com --urls` |
+| Read linked pages | `context-dev crawl docs.stripe.com --max-pages 3` |
+| Get an answer with sources | `context-dev answer "When does Stripe retry a webhook?"` |
+| Find a logo, colors, and fonts | `context-dev brand stripe.com --json` |
+| Find a profile by work email | `context-dev enrich jane@example.com` |
+
+These examples use [v2.1 or later](https://github.com/context-dot-dev/context-dev-cli/releases). Run `context-dev help` for an overview, `context-dev help --all` for the full list, or `context-dev scrape --help` for one command's flags.
+
+### Sign in and check costs
+
+Sign in through your browser, then check which account is active.
+
+```sh
+context-dev login
+context-dev whoami
+```
+
+Your session stays in the operating system's credential store. For CI, supply [an API key](https://www.context.dev/dashboard/api-keys) as `CONTEXT_DEV_API_KEY` through your secret manager. Keep credentials out of commands, URLs, and source control.
+
+**Signed-in requests can spend [credits](https://www.context.dev/pricing).** Try this preview before running a crawl.
+
+```sh
+context-dev crawl docs.stripe.com --max-pages 3 --max-credits 3 --dry-run
+```
+
+Look for `estimated_credits` (3 here), `within_budget`, and `anonymous_allowed`. The preview runs locally without loading credentials or reserving credits. Remove `--dry-run` to run the crawl.
+
+With `--max-credits`, the CLI stops if the estimate exceeds your limit or has no known upper bound, as with recurring monitors.
+
+### More examples
+
+<details>
+<summary><strong>Search news, papers, people, and companies</strong></summary>
+
+The default index is `web`. Use `--site` to search a domain or `--since` to narrow the date range. Pick one example to try.
+
+```sh
+context-dev search "webhook retries" --site docs.stripe.com --limit 3 --anonymous
+context-dev search "semiconductors" --index news --since 7d
+context-dev search "inference optimization" --index scholar --sort date_desc
+context-dev search "robotics engineers in Montreal" --index people
+context-dev search "European robotics startups" --index companies
+```
+
+To look up one person by name and employer, try `context-dev enrich --name "Jane Doe" --company Example`.
+
+</details>
+
+<details>
+<summary><strong>Explore a documentation site or ask a question</strong></summary>
+
+Use `map` to find links, `crawl` to read linked pages, or `answer` to get a summary with sources. These previews work offline.
+
+```sh
+context-dev map docs.stripe.com --search webhooks --limit 5 --urls --dry-run
+context-dev crawl docs.stripe.com --max-pages 5 --max-depth 1 --dry-run
+context-dev answer "When are webhooks retried?" --site docs.stripe.com --dry-run
+```
+
+A crawl defaults to 10 pages. Answers default to `--mode fast`. Preview `--mode ultra` to compare the credit estimates.
+
+</details>
+
+<details>
+<summary><strong>Save HTML, take a screenshot, or extract structured data</strong></summary>
+
+```sh
+context-dev scrape example.com --format html --anonymous -o page.html
+context-dev scrape example.com --full-page -o page.png
+context-dev scrape example.com --format markdown,images --json
+```
+
+Use a new filename each time. The CLI won't overwrite an existing file.
+
+To extract a specific field, save this JSON Schema as `fields.json`.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "title": { "type": "string", "description": "The main heading on the page" }
+  },
+  "required": ["title"]
+}
 ```
 
 ```sh
-context-dev brand retrieve \
-  --api-key 'My API Key' \
-  --domain example.com \
-  --type by_domain
+context-dev scrape example.com --schema @fields.json --json --dry-run
 ```
 
-For details about specific commands, use the `--help` flag.
+`--schema` tells Context.dev what to extract. `--json` tells the CLI how to print the result.
 
-### Environment variables
+</details>
 
-| Environment variable  | Required | Default value |
-| --------------------- | -------- | ------------- |
-| `CONTEXT_DEV_API_KEY` | no       | `null`        |
+<details>
+<summary><strong>Run a batch and download the results</strong></summary>
 
-### Global flags
+For up to 500 URLs, you can [pipe them into scrape](#scripts-and-output). For a larger job, put up to 100,000 public URLs in `urls.txt`, one per line. Preview the job first.
 
-- `--api-key` (can also be set with `CONTEXT_DEV_API_KEY` env var)
-- `--help` - Show command line usage
-- `--debug` - Enable debug logging (includes HTTP request/response details)
-- `--version`, `-v` - Show the CLI version
-- `--base-url` - Use a custom API backend URL
-- `--format` - Change the output format (`auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, `yaml`)
-- `--format-error` - Change the output format for errors (`auto`, `explore`, `json`, `jsonl`, `pretty`, `raw`, `yaml`)
-- `--transform` - Transform the data output using [GJSON syntax](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)
-- `--transform-error` - Transform the error output using [GJSON syntax](https://github.com/tidwall/gjson/blob/master/SYNTAX.md)
-
-### Passing files as arguments
-
-To pass files to your API, you can use the `@myfile.ext` syntax:
-
-```bash
-context-dev <command> --arg @abe.jpg
+```sh
+context-dev batches submit urls.txt --dry-run
 ```
 
-Files can also be passed inside JSON or YAML blobs:
+To submit it, run `context-dev login --batches write`, remove `--dry-run`, and confirm. Replace `BATCH_ID` below with the ID you get back. If you only need to read existing jobs, use `context-dev login --batches read`.
 
-```bash
-context-dev <command> --arg '{image: "@abe.jpg"}'
-# Equivalent:
-context-dev <command> <<YAML
-arg:
-  image: "@abe.jpg"
-YAML
+| Command | What it does |
+| --- | --- |
+| `context-dev batches --status running` | List jobs in progress. |
+| `context-dev batches get BATCH_ID` | Check progress, cost, and failures. |
+| `context-dev batches results BATCH_ID --wait --all --jsonl` | Wait for completion and stream every page of results. |
+| `context-dev batches cancel BATCH_ID` | Stop remaining work. |
+| `context-dev batches delete BATCH_ID` | Permanently remove a finished job and its results. |
+
+If a download stops, rerun the results command with the same ID. Pass `error.resume_cursor` to `--cursor` when available to resume after the last completed page.
+
+</details>
+
+<details>
+<summary><strong>Monitor a page and watch for changes</strong></summary>
+
+Preview a check of Stripe's pricing page every six hours.
+
+```sh
+context-dev monitors create stripe.com/pricing --every 6h --dry-run
 ```
 
-If you need to pass a string literal that begins with an `@` sign, you can
-escape the `@` sign to avoid accidentally passing a file.
+**The first check and recurring checks cost credits.** To start monitoring, run `context-dev login --monitors write`, remove `--dry-run`, and confirm. Use `context-dev login --monitors read` to inspect existing monitors.
 
-```bash
-context-dev <command> --username '\@abe'
+| Command | What it does |
+| --- | --- |
+| `context-dev monitors` | List monitors and their IDs. |
+| `context-dev monitors get ID` | Inspect one schedule and baseline. |
+| `context-dev monitors changes --since 24h` | See what changed across your monitors. |
+| `context-dev monitors changes ID --follow --jsonl` | Watch one monitor until you press Ctrl+C. |
+| `context-dev monitors change CHANGE_ID` | Read one change in detail. |
+| `context-dev monitors runs [ID] [RUN_ID]` | List checks or inspect a specific run. |
+| `context-dev monitors run ID` | Start an extra check. |
+| `context-dev monitors update ID --status paused` | Pause checks. Use `active` to resume. |
+| `context-dev monitors limits` | Check account limits. |
+| `context-dev monitors usage --since 7d` | Review credits spent on checks. |
+| `context-dev monitors rotate-secret ID -o FILE` | Replace the webhook secret and save it privately. |
+| `context-dev monitors delete ID` | Permanently delete the monitor and its history. |
+
+Replace IDs with the ones returned by the CLI. Brackets mark optional arguments. For other targets, see `context-dev monitors create --help` for `sitemap`, `search`, and `extract`.
+
+</details>
+
+<details>
+<summary><strong>Inspect webhook deliveries and retry a failure</strong></summary>
+
+Run `context-dev login --monitors read` to inspect monitor deliveries. Replace `DELIVERY_ID` with an ID from the first command.
+
+```sh
+context-dev webhooks --type monitor --status failed
+context-dev webhooks get DELIVERY_ID
+context-dev webhooks attempts DELIVERY_ID
+context-dev webhooks retry DELIVERY_ID --dry-run
 ```
 
-#### Explicit encoding
+For batches, use `context-dev login --batches read` and `--type batch`. Retrying requires write access and can repeat actions at the receiving service. Give each batch submission or webhook retry a unique `--idempotency-key` and reuse it if you repeat that same request.
 
-For JSON endpoints, the CLI tool does filetype sniffing to determine whether the
-file contents should be sent as a string literal (for plain text files) or as a
-base64-encoded string literal (for binary files). If you need to explicitly send
-the file as either plain text or base64-encoded data, you can use
-`@file://myfile.txt` (for string encoding) or `@data://myfile.dat` (for
-base64-encoding). Note that absolute paths will begin with `@file://` or
-`@data://`, followed by a third `/` (for example, `@file:///tmp/file.txt`).
+For a batch with a webhook, pass `--secret-output FILE` to save the signing secret. Keep secret files out of source control. See the [workflow guide](https://docs.context.dev/cli-workflows) for more examples.
 
-```bash
-context-dev <command> --arg @data://file.txt
+</details>
+
+<details>
+<summary><strong>Manage accounts, check usage, and debug requests</strong></summary>
+
+For balance, history, and logs, sign in with `context-dev login --usage`. This grants `logs:read`, which includes organization request logs.
+
+| Command | What it does |
+| --- | --- |
+| `context-dev status` | Show the version, sign-in, usage, and agent setup. |
+| `context-dev login --profile work` | Save a separate login. Add `--profile work` to use it. |
+| `context-dev login --no-open` | Print the sign-in link so you can open it yourself on the same machine. |
+| `context-dev usage` | Check your plan and remaining credits. |
+| `context-dev usage history --since 7d --by endpoint` | Break down the past week by endpoint. |
+| `context-dev logs --errors --since 1h` | Find failed requests. Add `--follow --jsonl` to keep watching. |
+| `context-dev logs get REQUEST_ID` | Inspect a request by its UUID. |
+| `context-dev feedback "Missing heading" --url https://example.com --dry-run` | Preview a report about a URL or use `--request-id` for a request. |
+| `context-dev logout` | Revoke the saved login. Use `--all` for every profile. |
+
+Adding a permission keeps other grants on the profile. Plain `context-dev login` resets it to basic access. Write access includes reads and webhook retries for that resource.
+
+An explicit `--profile` takes precedence over `CONTEXT_DEV_API_KEY`, which takes precedence over the default login. Logging out leaves the environment variable in place.
+
+**Saved website sessions** are separate from CLI logins. With an authorized API key, run `context-dev browser profiles` to find a session ID, then `context-dev scrape https://example.com --browser-profile PROFILE_ID` for a site you're allowed to access. This requires a single HTTPS URL.
+
+</details>
+
+## Coding agents
+
+If you picked an agent during installation, you're ready to start a new session. To connect an agent later, preview the changes, then apply them.
+
+```sh
+context-dev setup --client codex --dry-run
+context-dev setup --client codex
+context-dev setup status
 ```
 
-## Linking different Go SDK versions
+Setup installs the [web research skill](skills/context-web/SKILL.md) and, where supported, adds a preference for Context.dev. Built-in tools stay available. Restart your agent and try this prompt.
 
-You can link the CLI against a different version of the Context Dev Go SDK
-for development purposes using the `./scripts/link` script.
+> Read https://docs.stripe.com/webhooks and summarize the retry policy. Link to the section you used.
 
-To link to a specific version from a repository (version can be a branch,
-git tag, or commit hash):
+Look for `scrape` in the tool trace. You control tool approvals in your client.
 
-```bash
-./scripts/link github.com/org/repo@version
+<details>
+<summary><strong>Supported clients, local MCP, and setup options</strong></summary>
+
+Choose from `agy` (Antigravity CLI, personal skill only), `claude-code`, `codex`, `copilot`, `cursor`, `gemini`, `hermes`, `openclaw`, `opencode`, `pi`, and `windsurf`. Separate multiple clients with commas, as in `--client codex,claude-code`. See [client support](docs/cli-design.md#agent-adapters) for the files each client uses.
+
+| Command | What it does |
+| --- | --- |
+| `context-dev setup skills --client pi` | Install only the skill. |
+| `context-dev setup defaults --client codex` | Prefer Context.dev for public research. |
+| `context-dev setup --scope project --client codex` | Configure the current project. Review the diff before committing. |
+| `context-dev setup mcp --client cursor --anonymous` | Register a local MCP server for anonymous search and scrape. |
+| `context-dev setup refresh --dry-run` | Preview updates to managed skills and instructions. |
+| `context-dev setup undo --client codex --dry-run` | Preview removal of this client's managed setup. |
+
+Remove `--dry-run` to apply a preview. To refresh or undo project settings, add `--scope project` and run the command in that project.
+
+Only use `--strict` if you want to disable native search in Codex or Claude Code. In Claude Code it also disables native fetch. Strict mode checks anonymous search and page reads before changing native tools. Preview with `context-dev setup defaults --client codex --strict --dry-run`.
+
+**Model Context Protocol (MCP)** lets your agent call the tools directly. To install the CLI and register anonymous search and scrape for Gemini CLI in one step, run the following command.
+
+```sh
+npx -y @context-dot-dev/cli@latest init --client gemini --mcp --anonymous
 ```
 
-To link to a local copy of the SDK:
+The local server runs as `context-dev mcp` over standard input and output. Without `--anonymous`, it also offers `map`, `crawl`, `answer`, `brand`, and `enrich`. Use `--profile work` to select an existing login without copying credentials into agent settings. See `context-dev://guide` in your client. Account data and changes stay in the CLI.
 
-```bash
-./scripts/link ../path/to/contextdev-go
+</details>
+
+## Scripts and output
+
+Pipe search results into `scrape` to read several pages without copying URLs by hand.
+
+```sh
+context-dev search "Stripe webhooks" -n 3 --urls --anonymous |
+  context-dev scrape --stdin --anonymous --jsonl -o pages.jsonl
 ```
 
-If you run the link script without any arguments, it will default to `../contextdev-go`.
+Each line of `pages.jsonl` contains the input URL and its result or error. Commands in a pipeline have separate budgets. Adding `--dry-run` to just the second command still runs the search.
+
+| Option | What it does |
+| --- | --- |
+| `--urls` | Print one URL per line from `search` or `map`. |
+| `-o FILE`, `--output FILE` | Save output to a new file. |
+| `--json` | Get a single object with `version`, `data`, and `meta`. |
+| `--jsonl` | Stream one JSON record per line. |
+| `--select title,url` | Keep just the fields you need. |
+| `--agent` | Get JSON without prompts, limited to 12,000 text characters per record by default. |
+| `--no-input` | Disable prompts without changing the output format. |
+| `--max-chars 4000` | Limit text to 4,000 characters per record. |
+| `--params @request.json` | Supply additional API fields on supported commands. Omit fields already set by flags. |
+
+<details>
+<summary><strong>Example output, schemas, and exit codes</strong></summary>
+
+```sh
+context-dev search "Stripe webhook retries" --site docs.stripe.com --limit 2 \
+  --anonymous --jsonl --select title,url
+```
+
+Example output (results can change).
+
+```jsonl
+{"title":"Receive Stripe events in your webhook endpoint","url":"https://docs.stripe.com/webhooks"}
+{"title":"Manage event destinations","url":"https://docs.stripe.com/workbench/event-destinations"}
+```
+
+Use `context-dev schema` to discover commands and flags or `context-dev schema batches submit` to inspect one API request. Actions such as submitting jobs, changing monitors, retrying webhooks, and sending feedback prompt for confirmation. Use `--yes` in scripts only after reviewing the action.
+
+For JSON responses, check `meta.partial`, `meta.truncated` (CLI text limit), and `meta.extraction_truncated` (partial page used for extraction). Where supported, pass `meta.next_cursor` to `--cursor`. With `--follow` or `--all`, `--agent` returns JSON Lines.
+
+Diagnostics go to standard error. For machine-readable errors, check `error.retryable` and review `error.next_command` if present.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Success, including no matches |
+| `1` | Runtime error |
+| `2` | Invalid command, flag, or input |
+| `3` | Sign-in or permission required |
+| `4` | Rate limit, credit limit, or budget reached |
+| `5` | Partial results. Check the returned data before retrying. |
+| `130` | Interrupted |
+
+</details>
+
+## Troubleshooting
+
+- **Command not found?** Setup leaves your shell profile alone. On macOS or Linux, add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile. On Windows, add `%USERPROFILE%\.local\bin` to your user PATH. Reopen your terminal and run `context-dev doctor`.
+- **Rate limit during a live check or an older install?** Run `context-dev doctor` to check the local installation. Wait for the retry interval before running `context-dev doctor --live` again.
+- **Agent can't see the CLI?** Run `context-dev setup status` in the same environment and restart the client.
+- **Request timed out?** Check [service status](https://status.context.dev). A signed-in request may have used credits. Check `context-dev usage` or `context-dev logs` before retrying.
+- **Coming from v1?** Read the [migration guide](docs/cli-design.md#upgrade-safely) before upgrading. If you used local search, review your scripts before allowing online queries with `init --migrate`.
+
+<details>
+<summary><strong>Shell completion, updates, and uninstall</strong></summary>
+
+Choose your shell to see how to enable tab completion.
+
+| Shell | Instructions |
+| --- | --- |
+| Bash | `context-dev completion bash --help` |
+| Zsh | `context-dev completion zsh --help` |
+| Fish | `context-dev completion fish --help` |
+| PowerShell | `context-dev completion powershell --help` |
+
+- Run `context-dev update --check` to check for a release and `context-dev update` to install it. Afterward, review `context-dev setup refresh --dry-run` before running `context-dev setup refresh`.
+- Undo project settings from each project with `context-dev setup undo --scope project`. Then run `context-dev uninstall` to remove the managed binary and personal integrations. Saved logins remain unless you add `--purge`.
+- If you installed through another package manager, use it to update or uninstall.
+
+</details>
+
+## Contributing
+
+Found a bug or have an idea? [Open an issue](https://github.com/context-dot-dev/context-dev-cli/issues) with your OS, `context-dev version`, and a small example. Remove secrets and private URLs. Please report vulnerabilities privately using the [security policy](SECURITY.md).
+
+Pull requests are welcome, including fixes to these examples. To build and test from a clone, use Go 1.26+.
+
+```sh
+./scripts/build
+./context-dev help --all
+./scripts/test
+```
+
+See [maintenance notes](docs/maintenance.md) for packaging and release tests. Testing browser sign-in from source requires `CONTEXT_DEV_OAUTH_CLIENT_ID` set to the public client ID of a registered PKCE app.
+
+## License
+
+The Context.dev CLI is open source under the [Apache License 2.0](LICENSE).

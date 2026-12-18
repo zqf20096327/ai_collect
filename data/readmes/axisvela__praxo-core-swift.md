@@ -1,4 +1,4 @@
-# PRAXO-CORE Swift Core
+# PRAXO-CORE Swift Framework Implementation
 
 Swift implementation of the PRAXO-CORE contract.
 
@@ -14,12 +14,16 @@ PRAXO-CORE (also written praxocore) provides an embeddable, MIT-licensed agent f
 - MCP, OpenTelemetry, Harmovela, KELIVELA sandbox, retriever, and synchronous
   delegation seams.
 - XCTest coverage, an API snapshot, and a conformance runner.
+- Provider HTTP responses are incrementally bounded to 16 MiB (64 MiB for
+  streaming requests); non-2xx bodies are capped at 64 KiB and URLSession
+  redirection is refused. The concrete MCP HTTP transport uses the same bounded
+  delegate with 64 MiB responses, 64 KiB errors and MCP_TRANSPORT failures.
 - MIT-licensed and dependency-free.
 
 ## Package
 
 - `SPEC_VERSION`: `0.3.0`
-- Core version: `0.14.0`
+- Core version: `0.16.0`
 - Tier: core
 - License: MIT
 
@@ -30,9 +34,13 @@ Runnable Swift examples live under [`language/swift/examples`](https://github.co
 Each example has its own README with the exact `swift run` command. They are
 deterministic local checks, not live-provider or production evidence.
 
+## PII and event redaction
+
+`PiiRedactor` provides text and value redaction helpers. `PiiRedactedSink` wraps an event sink and redacts copies of emitted event data without mutating original events or execution arguments. Regex rules are not a complete DLP system; content-block structured fields remain application-owned in this implementation.
+
 ## Scope
 
-`0.13.0` implements all eleven conformance vector groups: tool-call parsing, JSON
+Current source `0.16.0` implements all eleven conformance vector groups: tool-call parsing, JSON
 Schema, plugin manifests, memory, events, stream kinds, checkpoint envelopes,
 path policy, context budgets, middleware, HITL interrupt decisions, and the
 agent loop. It also includes
@@ -43,7 +51,7 @@ seams.
 ## Install
 
 ```swift
-.package(url: "https://github.com/axisvela/praxo-core-swift.git", exact: "0.13.0")
+.package(url: "https://github.com/axisvela/praxo-core-swift.git", from: "0.16.0")
 ```
 
 ## Build and test
@@ -191,7 +199,7 @@ token authentication, health handshake, invocation timeout, and typed errors.
 - Provider credentials, authentication, retries, and durable state remain
   application-owned.
 - MCP uses caller-supplied transports; no remote MCP service is bundled.
-- The split package `0.13.0` includes the streaming scope; use the versioned split repository for SPM consumption.
+- The split package includes the streaming scope; use the versioned split repository for SPM consumption and check registry status for the recorded release.
 - Go remains the reference implementation; full Go feature parity is not
   claimed.
 
@@ -204,7 +212,7 @@ token authentication, health handshake, invocation timeout, and typed errors.
 
 ## Release
 
-Tag shape: `swift/v0.14.0`. The tag targets `SPEC_VERSION` `0.3.0`. SPM and
+Tag shape: `swift/v0.16.0`. The tag targets `SPEC_VERSION` `0.3.0`. SPM and
 Swift Package Index consumption require a split repository with root
 `Package.swift` and plain semver tags; see [PUBLISHING.md](PUBLISHING.md).
 

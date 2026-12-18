@@ -54,6 +54,19 @@ Models are pluggable through LiteLLM, so you can point it at OpenAI, Anthropic, 
 - **Live console.** The activity feed, terminals, and the agent's browser stream over WebSockets; the agent graph, findings, loot, attack surface, listeners, and proxy history refresh on a short poll. All of it updates live as the run works.
 - **Notifications.** In-app toasts, plus browser notifications when the tab is in the background so a question from the agent or a caught shell does not sit unseen.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/chat.png" alt="The operator chat: steer the orchestrator in a Codex/Claude-style thread with a live status of what the agent is doing."><br><sub><b>Operator chat</b>: steer the orchestrator; it answers and shows what it is doing right now.</sub></td>
+    <td width="50%"><img src="images/overview.png" alt="Overview dashboard: active sessions, open findings by severity, a cumulative findings chart, and recent sessions."><br><sub><b>Overview</b>: sessions, findings by severity, and the cumulative discovery trend.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/findings.png" alt="Findings triage grouped by severity with CVSS and a detail panel showing the validated CWE citation."><br><sub><b>Findings</b>: triage by severity with CVSS and validated CWE citations.</sub></td>
+    <td width="50%"><img src="images/reports.png" alt="Report view with a live executive-summary preview and findings by priority."><br><sub><b>Reports</b>: generate a PDF/JSON/SARIF write-up with a live preview.</sub></td>
+  </tr>
+</table>
+
 ## Architecture
 
 ```mermaid
@@ -80,8 +93,16 @@ Python 3.12, FastAPI, async SQLAlchemy + asyncpg, Alembic, arq, LangGraph, LiteL
 
 You will need Docker, [uv](https://docs.astral.sh/uv/), and [bun](https://bun.sh/).
 
+One command brings up infra, installs deps, migrates and seeds the database, and runs all three processes:
+
 ```bash
-# 1. infrastructure (Postgres, Redis, MinIO)
+./scripts/dev.sh
+```
+
+Then open http://localhost:5183 and sign in with `admin` / `admin`. The steps it runs, if you prefer to do them by hand:
+
+```bash
+# 1. infrastructure (Postgres, Redis, SeaweedFS)
 docker compose -f docker-compose.dev.yml up -d
 
 # 2. Python deps, database, and seed data
@@ -163,6 +184,9 @@ deploy.sh                    interactive self-host deploy
 
 ## Documentation
 
+- [How it compares](docs/COMPARISON.md) - what REDCELL does differently from a single-agent loop, advisory assistants, and scripted scanners, and where it is weaker.
+- [Knowledge corpus](docs/KNOWLEDGE.md) - load MITRE ATT&CK, OWASP WSTG, ASVS or your own JSONL into the knowledge store the planner retrieves from.
+- [Skills](docs/SKILLS.md) - composable per-technique playbooks the agent can select by objective, and how to add your own.
 - [Architecture](docs/ARCHITECTURE.md) - the components, how a run flows, cross-process coordination.
 - [Hardening & threat model](docs/HARDENING.md) - deploy safely, secrets, scope, and data retention. Read this before running REDCELL anywhere but your own machine.
 - [Pre-authentication surface](docs/PRE-AUTH-SURFACE.md) - what an unauthenticated client can observe, and how to keep that minimal.

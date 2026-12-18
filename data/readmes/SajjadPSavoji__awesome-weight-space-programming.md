@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-817-blue)
+![Entries](https://img.shields.io/badge/entries-824-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,18 +16,18 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-18** · [gogoymh/wsp-cu-dm: Weight-Space Programming for Computer-Use Decision Models](https://github.com/gogoymh/wsp-cu-dm) (Other Domains)
+- **2026-12-18** · [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333) (RL control policies)
+- **2026-12-18** · [Beyond Training in Human Activity Recognition: Weight-Space Programming with LLMs](https://arxiv.org/abs/2612.29121) (Wearable activity recognition)
+- **2026-12-18** · [Weight-Space Programming of Reusable Neural Representations for Human Activity Recognition](https://arxiv.org/abs/2612.28354) (Wearable activity recognition)
 - **2026-12-17** · [Can Weight-Space Programming Replace GRPO for LLM Post-Training?](https://arxiv.org/abs/2612.25872) (Analyses and Critiques)
+- **2026-12-17** · [Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs](https://arxiv.org/abs/2612.27474) (Benchmarks and Evaluations)
 - **2026-12-17** · [jonleinena/taladro](https://github.com/jonleinena/taladro) (Other Domains)
 - **2026-12-17** · [Weight Space Lab](https://github.com/yusufcakmak/weight-space-lab) (Repairing behavior)
+- **2026-12-17** · [MosesSymeonidis/from-code-to-weights](https://github.com/MosesSymeonidis/from-code-to-weights) (Writing networks from scratch)
 - **2026-12-16** · [noahclarkt/model-space-programming](https://github.com/noahclarkt/model-space-programming) (Tools, Harnesses and Agent Skills)
 - **2026-12-16** · [Initializing Kolmogorov-Arnold Networks by Weight-Space Programming](https://arxiv.org/abs/2612.23884) (Writing networks from scratch)
 - **2026-12-16** · [LLMs can discover symbolic features by looking at the weights of trained neural networks](https://arxiv.org/abs/2612.24624) (Reading and predicting from weights)
-- **2026-12-16** · [Day333/wsp-vs-grpo](https://github.com/Day333/wsp-vs-grpo) (Analyses and Critiques)
-- **2026-12-16** · [sensein/allineate](https://github.com/sensein/allineate) (Medical Imaging)
-- **2026-12-15** · [levenluo/weight-space-programming-reproduction](https://github.com/levenluo/weight-space-programming-reproduction) (Analyses and Critiques)
-- **2026-12-15** · [A more stable read-only agent: weight edit, system prompt and harness](https://github.com/Nicolepcx/read_only_agent_weight_space_programming) (Repairing behavior)
-- **2026-12-15** · [Weight-Space Programming Needs a Standard Library](https://arxiv.org/abs/2612.22773) (Tools, Harnesses and Agent Skills)
-- **2026-12-15** · [AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming](https://arxiv.org/abs/2612.21586) (RL control policies)
 
 ## 🧭 Milestones
 
@@ -40,18 +40,19 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (79)
+- [💬 Language Models](#-language-models) (80)
   - [Repairing behavior](#repairing-behavior) (59)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (3)
-  - [Writing networks from scratch](#writing-networks-from-scratch) (13)
+  - [Writing networks from scratch](#writing-networks-from-scratch) (14)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (4)
-- [🦾 Robotics and Control](#-robotics-and-control) (30)
+- [🦾 Robotics and Control](#-robotics-and-control) (31)
   - [Vision-language-action models](#vision-language-action-models) (10)
   - [Humanoids and locomotion](#humanoids-and-locomotion) (2)
-  - [RL control policies](#rl-control-policies) (15)
+  - [RL control policies](#rl-control-policies) (16)
   - [Autonomous driving](#autonomous-driving) (2)
-- [🧩 Other Domains](#-other-domains) (59)
+- [🧩 Other Domains](#-other-domains) (62)
   - [Classical NLP models](#classical-nlp-models) (4)
+  - [Wearable activity recognition](#wearable-activity-recognition) (2)
 - [🎮 Games](#-games) (14)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (3)
@@ -59,11 +60,11 @@
 - [🧪 Other Curated Lists](#-other-curated-lists) (5)
 - [🧪 Medical Imaging](#-medical-imaging) (3)
 - [🧪 Scientific Models](#-scientific-models) (7)
-- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (25)
+- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (26)
 - [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (28)
 - [🔍 Analyses and Critiques](#-analyses-and-critiques) (69)
-- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (193)
-  - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (18)
+- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (194)
+  - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (19)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
   - [Weight surgery and pruning](#weight-surgery-and-pruning) (14)
   - [Fast weights and self-modifying networks](#fast-weights-and-self-modifying-networks) (11)
@@ -443,12 +444,17 @@
 <a id="writing-networks-from-scratch"></a>
 
 <details>
-<summary><b>Writing networks from scratch (13)</b></summary>
+<summary><b>Writing networks from scratch (14)</b></summary>
 
 - **[Initializing Kolmogorov-Arnold Networks by Weight-Space Programming](https://arxiv.org/abs/2612.23884)**  
   NTT, Inc. · *Preprint* · 2026-12-15 · `📝 preprint`  
   [[Paper](https://arxiv.org/abs/2612.23884)]  
   An LLM sees 40 samples of a target and writes all KAN weights in one reply, without tools or gradients; standard training then starts from them. On 57 random compositions under L-BFGS, 2% of written runs end above half the constant-predictor error, versus 10% for the pykan default (exploratory).
+
+- **[MosesSymeonidis/from-code-to-weights](https://github.com/MosesSymeonidis/from-code-to-weights)**  
+  MosesSymeonidis · *GitHub* · 2026-12-14 · `💻 code / results`  
+  [[Code](https://github.com/MosesSymeonidis/from-code-to-weights)] ![GitHub stars](https://img.shields.io/github/stars/MosesSymeonidis/from-code-to-weights?style=social)  
+  LLM agents build fixed-weight neural circuits (attention-based and affine-ReLU) that reproduce three deterministic cloud workload-placement algorithms, with no gradient training. The repo compares five construction methods. It includes correctness validation against reference implementations and CPU/GPU performance benchmarking.
 
 - **[Cellular Weight-Space Programming: 115 Numbers Find Every Shortest Path in Any Maze](https://comp-minds-research.onrender.com/maze/maze.html)**  
   ibiLAB, Luleå University of Technology · *GitHub* · 2026-11-25 · `💻 code / results`  
@@ -630,7 +636,12 @@
 <a id="rl-control-policies"></a>
 
 <details>
-<summary><b>RL control policies (15)</b></summary>
+<summary><b>RL control policies (16)</b></summary>
+
+- **[WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333)**  
+  University of Michigan; Samsung Research America · *Preprint* · 2026-12-17 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.29333)]  
+  A VLM designs a small neural network and writes its weights from scratch to control a dexterous hand from joint and tactile feedback. It revises the policy between rollouts using camera images and sensor traces, without gradients. In simulation, success was within 2.5 percentage points of PPO on three tasks, using at most 32 rollouts. On hardware, six tasks took 2-13 rollouts.
 
 - **[AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming](https://arxiv.org/abs/2612.21586)**  
   Ningning Jiang, Jifeng Hu, Hechang Chen · *Preprint* · 2026-12-14 · `📝 preprint`  
@@ -731,7 +742,12 @@
 *Classifiers, small decision networks and anything else.*
 
 <details>
-<summary><b>General (55)</b></summary>
+<summary><b>General (56)</b></summary>
+
+- **[gogoymh/wsp-cu-dm: Weight-Space Programming for Computer-Use Decision Models](https://github.com/gogoymh/wsp-cu-dm)**  
+  gogoymh · *GitHub* · 2026-12-18 · `💻 code / results`  
+  [[Code](https://github.com/gogoymh/wsp-cu-dm)] [[Model](https://huggingface.co/preconquer/computer-use-2b-v1)] ![GitHub stars](https://img.shields.io/github/stars/gogoymh/wsp-cu-dm?style=social)  
+  Rust engine for a local 2B UI action-selection model. It applies fine-tuning or agent-written weight edits through one holdout gate with rollback. Like-for-like, computer-use-2b-v1 adds +3.14 points on one-pass selection over d3.1-nano and shows no significant gain with verification on. An earlier +11.52 point margin was retracted (−0.10 pp one-pass).
 
 - **[jonleinena/taladro](https://github.com/jonleinena/taladro)**  
   jonleinena · *GitHub* · 2026-12-15 · `💻 code / results`  
@@ -871,19 +887,4 @@
 - **[wsp-yolo-eel: weight-space programming on a YOLO26n eel detector](https://github.com/mrtpk/wsp-yolo-eel)**  
   mrtpk · *GitHub* · 2026-11-12 · `💻 code / results`  
   [[Code](https://github.com/mrtpk/wsp-yolo-eel)] ![GitHub stars](https://img.shields.io/github/stars/mrtpk/wsp-yolo-eel?style=social)  
-  Weight-space programming study on a 3.06M-parameter YOLO26n-seg eel detector for infrared video, with Claude Code as the agent. On held-out video, fitness goes from 1.3346 (base) to 1.4004 after a merged head and WiSE-FT interpolation. About 81% of the gain comes from peak suppression, which changes no weights.
-
-- **[waliddev23/weight_space_programming_for_remote_sensing_a_small_case](https://github.com/waliddev23/weight_space_programming_for_remote_sensing_a_small_case)**  
-  waliddev23 · *GitHub* · 2026-11-11 · `💻 code / results`  
-  [[Code](https://github.com/waliddev23/weight_space_programming_for_remote_sensing_a_small_case)] ![GitHub stars](https://img.shields.io/github/stars/waliddev23/weight_space_programming_for_remote_sensing_a_small_case?style=social)  
-  Claude Fable 5.2 wrote EuroSAT CNN weights with no tools, data or training: 49% on RGB and 60% on 13-band images, against 30% and 49% for trivial baselines. Used as initialisation, the network beat Kaiming by 3.6 to 6.8 points. With Python, Fable 5.1 identified the training regime of 9 of 9 networks from their weights.
-
-- **[Weight-space programming on EuroSAT](https://github.com/waliddev23/weight_space_programming_for_remote_sensing_a_small_case_study)**  
-  waliddev23 · *GitHub* · 2026-11-11 · `💻 code / results`  
-  [[Code](https://github.com/waliddev23/weight_space_programming_for_remote_sensing_a_small_case_study)] [[Project](https://waliddev23.github.io/weight_space_programming_for_remote_sensing_a_small_case_study/)] ![GitHub stars](https://img.shields.io/github/stars/waliddev23/weight_space_programming_for_remote_sensing_a_small_case_study?style=social)  
-  Tests whether Claude Fable 5.2 can write the weights of a EuroSAT classifier with no data or training. A one-layer CNN reached 49.4% test accuracy on RGB, against 30.4% for a mean-colour classifier. On 13-band images a two-layer CNN went from 51.8% to 59.5%. The written network also beat Kaiming initialisation by 3.6 to 6.8 points.
-
-- **[sheikhahnaf/weightspace-programming-for-material-science](https://github.com/sheikhahnaf/weightspace-programming-for-material-science)**  
-  sheikhahnaf · *GitHub* · 2026-11-11 · `💻 code / results`  
-  [[Code](https://github.com/sheikhahnaf/weightspace-programming-for-material-science)] ![GitHub stars](https://img.shields.io/github/stars/sheikhahnaf/weightspace-programming-for-material-science?style=social)  
-  A language model writes every weight of a 16-unit property-prediction network fr
+  Weight-space programming study on a 3.06M-parameter YOLO26n-seg eel detector for infrared video, with Claude Code as the agent. On held-out video, fitness goes from 1.3346 (base) to 1.4004 after a merged head and WiSE-FT interpolation. 

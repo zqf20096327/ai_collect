@@ -1,51 +1,19 @@
 # Caligrafy Quill
 ![Caligrafy: Describe it. Approve it. Ship it.](https://github.com/caligrafy/caligrafy-quill/blob/master/public/images/resources/describe-approve-ship-banner.png)
 
-**Describe it. Approve it. Ship it.** Caligrafy Quill is an open-source framework for building complete applications
-for the web and for phones. You can build with it by hand, or describe your idea to
-[Claude Code](https://claude.com/claude-code) and let Claude build it with Caligrafy. Either way, the result is the same
-plain Caligrafy code, kept in your own GitHub repository.
+**Describe it. Approve it. Ship it.** Caligrafy is an AI-native framework that turns your idea into a real app for the
+web, phones and tablets. You describe the app, you approve the plan, and AI working with Caligrafy builds it and puts
+it online. The code stays plain and readable, so you can change it or write your own.
 
-<br/>
+Pick Caligrafy to go from an idea to a working app in one conversation, whether you are new to coding, an entrepreneur
+or a developer. One app runs everywhere, and it is free, open source and yours to keep.
 
-## A framework that bridges the server and the client
+## Get started
 
-Most applications are written in several languages. The server is written in one language and talks to the database.
-The pages, the browser code and the phone apps are written in others, and a great deal of work goes into keeping them
-in step. Caligrafy bridges these languages so that you write each part of your application once.
+### With Claude
 
-You write the server side in PHP. It holds your tables, your models and every feature of your application, and each
-feature is a small class called a **capability**. A capability states what it does, which inputs it accepts with their
-rules, and who may use it.
-
-Caligrafy then carries each capability to the client side for you. A web page written in Pug receives its data on the
-server. JavaScript and Vue code in the browser calls it through a client that Caligrafy generates from your PHP, so a
-capability named `create_task` becomes the function `createTask()`. When an input is refused, the message written in
-PHP appears under the right field in the browser. Phone apps for iOS and Android, a REST API and AI agents such as
-Claude call the same capability, under the same rules and the same permissions, and every call is written to the same
-audit log.
-
-The framework also gives you what every application needs around its features. It includes routes, sign-in and
-passkeys, forms, a query builder, migrations, payments, notifications, scheduled and background jobs, translations,
-tests and a production Docker image. The `caligrafer` command creates and checks each part, and the
-[Caligrafy course](https://github.com/caligrafy/caligrafy-quill-course) teaches the framework step by step.
-
-**Why developers choose it.** You write less code, and the code you write is safe by default. The same application
-takes 471 lines in Caligrafy, 708 in Laravel and 1,076 in Symfony. Seven of eight security defaults need no code at
-all, and a new project installs only 16.6 MB.
-[Why Caligrafy](https://github.com/caligrafy/caligrafy-quill/wiki/Why-Caligrafy) explains the benefits and the
-measurements, and it also says what Caligrafy does not do yet.
-
-**Where it runs.** Caligrafy runs on your own server, or on [Caligrafy Cloud](https://deploy.caligrafy.com), which
-puts an application online at `https://<name>.caligrafy.com` with one command. Caligrafy Cloud is a hosting service
-for applications built with the framework. It is not the framework itself, and you never need it to use Caligrafy.
-
-<br/>
-
-## With Claude
-
-Claude Code is one way to build with the framework. Clone the repository, start Claude Code in it and describe your
-idea with `/caligrafy-quill:idea`:
+The fastest way is with [Claude Code](https://claude.com/claude-code). Clone the repository, start Claude Code in it
+and describe your idea with `/caligrafy-quill:idea`:
 
 ```bash
 git clone https://github.com/caligrafy/caligrafy-quill.git myapp
@@ -70,9 +38,7 @@ Claude never asks for a password or a key, and it asks before spending credits.
 **Start from a proven prompt.** The [marketplace](https://caligrafy.com/marketplace) has prompts you can start from.
 Once your own app is online, you can sell it there with `/caligrafy-quill:marketplace` and earn 25% of every sale.
 
-<br/>
-
-## By hand
+### By hand
 
 You can also build without Claude. You need Git and Docker Desktop, and Docker Desktop must be running:
 ```bash
@@ -84,7 +50,88 @@ Open http://localhost:8080/tasks to see the example app. The
 [Quickstart](https://github.com/caligrafy/caligrafy-quill/wiki/Quickstart) then takes you through the same app over
 REST and from an AI agent, and it puts the app online with `php caligrafer.php cloud deploy`.
 
-By hand, a feature is made of four small pieces:
+<br/>
+
+## What Caligrafy is
+
+You describe the app you have in mind in your own words. AI, working with Caligrafy, turns your description into a
+plan. Once you approve the plan, it builds the complete app: a website, an app for iPhone and iPad, an app for Android,
+and everything behind them, such as accounts, data, payments and notifications. Then it puts your app online at its own
+address.
+
+The code AI writes is never a black box. It is plain, readable Caligrafy code, organized the same way in every
+project. You can open it, change a line, add a feature yourself, or write a whole app from scratch without AI. The
+[Caligrafy course](https://github.com/caligrafy/caligrafy-quill-course/wiki) teaches you how, one lesson at a time.
+
+**Made for people with ideas.** If you are new to coding, start by describing and learn as you go: Caligrafy shows you
+what to check before you approve each step, and its code is simple enough that you will soon read it and change it
+yourself. If you are an entrepreneur, put your idea in front of real users quickly and keep growing the same app as
+your business grows. If you are a developer, write each feature once and use it everywhere, and let AI do the
+repetitive work or write it all by hand.
+
+<br/>
+
+## Why Caligrafy
+
+- **AI-native.** Caligrafy was designed for AI to build with. Every project carries its own instructions for AI, and
+  Caligrafy checks the work against its rules, so what AI builds works and stays safe.
+- **Easy to learn, yours to change.** Caligrafy code is short and readable. Edit what AI wrote, or write your own from
+  the first line. The framework, the docs and the course work the same way with or without AI.
+- **AI-powered.** Your app can be smart too. It can answer your customers' questions in plain words,
+  understand the photos they take, and suggest what they should do next. You don't need to be an AI expert to add any
+  of it.
+- **One app, every screen.** The same app runs on the web, on phones and on tablets, and other AI tools can use it as
+  well.
+- **Yours to keep.** Caligrafy is free and open source (MIT). Your code lives in your own GitHub account, and you can
+  host it on [Caligrafy Cloud](https://deploy.caligrafy.com) or anywhere you like.
+
+**When to choose it.** Choose Caligrafy Quill when one application needs the same features for people on the web, for
+programs through a REST API, for AI agents over MCP and for phones, and you want a coding agent to build it and put it
+online. Each feature is written once, as a capability, and served to every one of them under the same validation,
+permissions and audit log. Choose Laravel or Symfony when you need their package ecosystem or a large hiring pool
+today.
+
+**For coding agents.** Every project carries its own instructions: `AGENTS.md`, the Claude Code plugin in
+`claude-plugin/`, Agent Skills in `.agents/skills/` for Codex, Cursor and Copilot, `GEMINI.md`, and
+[`llms.txt`](https://raw.githubusercontent.com/caligrafy/caligrafy-quill/master/llms.txt) for the framework.
+`php caligrafer.php check` tells an agent, file by file, where its code breaks the framework's rules and how to fix it.
+To give the same skills to an agent outside a Caligrafy project, run `npx skills add caligrafy/caligrafy-quill`.
+
+<br/>
+
+## How it works: a framework that bridges the server and the client
+
+Most applications are written in several languages. The server is written in one language and talks to the database.
+The pages, the browser code and the phone apps are written in others, and a great deal of work goes into keeping them
+in step. Caligrafy bridges these languages so that you write each part of your application once.
+
+You write the server side in PHP. It holds your tables, your models and every feature of your application, and each
+feature is a small class called a **capability**. A capability states what it does, which inputs it accepts with their
+rules, and who may use it.
+
+Caligrafy then carries each capability to the client side for you. A web page written in Pug receives its data on the
+server. JavaScript and Vue code in the browser calls it through a client that Caligrafy generates from your PHP, so a
+capability named `create_task` becomes the function `createTask()`. When an input is refused, the message written in
+PHP appears under the right field in the browser. Phone apps for iOS and Android, a REST API and AI agents such as
+Claude call the same capability, under the same rules and the same permissions, and every call is written to the same
+audit log.
+
+The framework also gives you what every application needs around its features. It includes routes, sign-in and
+passkeys, forms, a query builder, migrations, payments, notifications, scheduled and background jobs, translations,
+tests and a production Docker image. The `caligrafer` command creates and checks each part, and the
+[Caligrafy course](https://github.com/caligrafy/caligrafy-quill-course) teaches the framework step by step.
+
+**Why developers choose it.** You write less code, and the code you write is safe by default. The same application
+takes 471 lines in Caligrafy, 708 in Laravel and 1,076 in Symfony. Seven of eight security defaults need no code at
+all, and a new project installs only 16.9 MB.
+[Why Caligrafy](https://github.com/caligrafy/caligrafy-quill/wiki/Why-Caligrafy) explains the benefits and the
+measurements, and it also says what Caligrafy does not do yet.
+
+**Where it runs.** Caligrafy runs on your own server, or on [Caligrafy Cloud](https://deploy.caligrafy.com), which
+puts an application online at `https://<name>.caligrafy.com` with one command. Caligrafy Cloud is a hosting service
+for applications built with the framework. It is not the framework itself, and you never need it to use Caligrafy.
+
+In code, a feature is made of four small pieces:
 
 | Piece | File | Example |
 | --- | --- | --- |
@@ -135,17 +182,17 @@ Around the capabilities, the framework covers the rest of an application:
 | **Languages** | [pages in each visitor's language](https://github.com/caligrafy/caligrafy-quill/wiki/9.9.8-Languages), right to left for Arabic and Hebrew, form messages, money and dates in each language's way |
 | **People** | [sign-in with a username or an email, passkeys, permissions and tokens](https://github.com/caligrafy/caligrafy-quill/wiki/9.1-Authentication) |
 | **In the box** | [payments](https://github.com/caligrafy/caligrafy-quill/wiki/9.2-Stripe-&-Cryptocurrency-Payment), AI (OpenAI, open models, Watson), face detection, machine learning, [social cards](https://github.com/caligrafy/caligrafy-quill/wiki/9.3-Metadata-&-Social-Rich-Cards), a production `Dockerfile` |
-| **Production** | a [production image](https://github.com/caligrafy/caligrafy-quill/wiki/Performance-and-Deployment) that sizes itself to its container, keeps database connections, preloads the framework and keeps public answers in memory. An experimental async server serves the API and AI agents. A 16.6 MB install, with each optional SDK added by `php caligrafer.php add <feature>` |
+| **Production** | a [production image](https://github.com/caligrafy/caligrafy-quill/wiki/Performance-and-Deployment) that sizes itself to its container, keeps database connections, preloads the framework and keeps public answers in memory. An experimental async server serves the API and AI agents. A 16.9 MB install, with each optional SDK added by `php caligrafer.php add <feature>` |
 | **Security by default** | [CSRF, bound queries, inputs, passwords, sessions, token scopes and N+1 prevention](https://github.com/caligrafy/caligrafy-quill/wiki/Security-Defaults) with no code, and [public forms that answer people, not bots](https://github.com/caligrafy/caligrafy-quill/wiki/9.5-Security-and-Upgrading#bots) with one option |
-| **Quality** | [tests](https://github.com/caligrafy/caligrafy-quill/wiki/Testing-Your-App) that call capabilities the way every channel does, and `php caligrafer.php doctor`, which also checks your libraries for security advisories |
+| **Quality** | [tests](https://github.com/caligrafy/caligrafy-quill/wiki/Testing-Your-App) that call capabilities the way every channel does, `php caligrafer.php doctor`, which also checks your libraries for security advisories, and `php caligrafer.php check`, which reads your code for the framework's rules |
 
 [How Caligrafy works](https://github.com/caligrafy/caligrafy-quill/wiki/How-Caligrafy-Works) explains how these pieces
 fit together.
 
-**Fast and small.** On the same benchmark machine (2 CPUs), Caligrafy 2.26 answers 7,998 HTML pages a second, against
-4,182 for Nuxt, 1,135 for Next.js, 1,830 for Symfony and 266 for Laravel. It is faster than Next.js on every test, and
-its experimental async server answers capability calls at 113,700 a second. A new project installs 13 packages and
-16.6 MB, and a container uses about 35 MB
+**Fast and small.** On the same benchmark machine (2 CPUs), Caligrafy 2.37 answers 7,558 HTML pages a second, against
+4,458 for Nuxt, 1,929 for Symfony, 864 for Next.js and 268 for Laravel. It is faster than Next.js on every test, and
+its experimental async server answers capability calls at about 100,900 a second. A new project installs 13 packages and
+16.9 MB, and a container uses about 33 MB
 ([release notes](https://github.com/caligrafy/caligrafy-quill/wiki/Release-notes:-2.26.0)).
 
 <br/>
@@ -189,7 +236,7 @@ The wiki documents the whole framework. Start with the page that fits what you w
 | Build a feature | [Your first capability](https://github.com/caligrafy/caligrafy-quill/wiki/Your-First-Capability) |
 | Every command | [Caligrafer](https://github.com/caligrafy/caligrafy-quill/wiki/Caligrafer) |
 | Put it online | [Putting it online](https://github.com/caligrafy/caligrafy-quill/wiki/Putting-it-Online), on Caligrafy Cloud or your own server |
-| Give the docs to a coding agent (Cursor, Codex, Copilot, Gemini) | [AGENTS.md](AGENTS.md), [llms.txt](https://github.com/caligrafy/caligrafy-quill/blob/master/llms.txt) and [llms-full.txt](https://github.com/caligrafy/caligrafy-quill/blob/master/llms-full.txt), which holds every wiki page in one file |
+| Give the docs to a coding agent (Cursor, Codex, Copilot, Gemini) | [AGENTS.md](AGENTS.md), [llms.txt](https://github.com/caligrafy/caligrafy-quill/blob/master/llms.txt) [llms-medium.txt](https://github.com/caligrafy/caligrafy-quill/blob/master/llms-medium.txt), the core pages in one file, and [llms-full.txt](https://github.com/caligrafy/caligrafy-quill/blob/master/llms-full.txt), which holds every wiki page |
 | See what changed | [Changelog](CHANGELOG.md) |
 | Contribute | [Contributing](CONTRIBUTING.md) and [how the framework is built](ARCHITECTURE.md) |
 

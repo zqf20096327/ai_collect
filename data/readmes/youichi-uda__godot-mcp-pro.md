@@ -5,7 +5,7 @@ A free [MCP](https://modelcontextprotocol.io/) server and editor plugin for Godo
 - **63 tools**, for scenes, nodes, scripts, project settings, the running game, input, tile maps, UI layout, materials, collision shapes and animations
 - **Nothing to install first.** The Windows download includes Node.js; on macOS and Linux the setup offers to fetch it. No Python, no uv, no `npm install`
 - **It can say why it does not work.** `check_connection` finds out why the AI does not reach the editor, and how to fix it; `setup.cmd doctor` does the same without an AI
-- **What the AI changed can be undone.** The plugin makes a checkpoint before the first change. Its History tab shows what tools changed, line by line, and puts back all of it or the files you choose
+- **What the AI changed can be undone.** The plugin makes a checkpoint when the editor has copied the project after it started, or else before the first change. Its History tab shows what tools changed, line by line, and puts back all of it or the files you choose
 - Works with Claude Code, Codex, Claude Desktop, Cursor, VS Code, Antigravity, Gemini CLI, Windsurf, Junie, OpenCode, Cline and other MCP clients. You bring the AI
 - No account, no telemetry. The server runs on your computer and listens there only
 
@@ -78,7 +78,7 @@ Copy `addons/godot_mcp` into your project, enable it in *Project > Project Setti
 
 ## The full version
 
-[Godot MCP Pro](https://godot-mcp.abyo.net/), the full version, costs $15 once, updates included. It has 207 tools, among them all of the above except `check_connection` (there `setup.cmd doctor` does this) and `get_edition_info`. What it has tools for and the Free Edition does not:
+[Godot MCP Pro](https://godot-mcp.abyo.net/), the full version, costs $15 once, updates included. It has 208 tools, among them all of the above except `check_connection` (there `setup.cmd doctor` does this) and `get_edition_info`. What it has tools for and the Free Edition does not:
 
 - **Bug replay**: records a bug with its input and plays the same input again after the fix; the answer is passes, still fails or inconclusive, with pictures
 - **Testing**: test scenarios with pass/fail checks, random input stress tests, comparing screenshots, running GUT suites
@@ -104,7 +104,7 @@ How it works: the client starts the server (stdio). The server listens on the fi
 |---|---|
 | `GODOT_MCP_PROJECT` | the project folder: nothing is sent to an editor that has another project open. Without it, the first editor that connects is used, so **set it when you have several projects open** |
 | `GODOT_MCP_PORT` | use exactly this port |
-| `GODOT_MCP_CONNECT_WAIT_MS` | wait this long for the editor before a call fails (default 0) |
+| `GODOT_MCP_CONNECT_WAIT_MS` | when a tool is called before the editor has connected, wait up to this many ms. Without this setting only calls in the first 5 seconds after the server started wait, until those are over; `0` never waits |
 | `GODOT_MCP_EXCLUSIVE` | `1`: the editor talks to this server only |
 
 For clients that connect by URL: `node server/build/index.js --http` and `http://127.0.0.1:8001/mcp`. Several clients can use it at a time.
@@ -113,9 +113,9 @@ For clients that connect by URL: `node server/build/index.js --http` and `http:/
 
 ## Tested on
 
-Windows 11, with Godot 4.4.1, 4.5.1, 4.6.2, 4.7.2 .NET and 4.8: every tool was called in an editor without a window, from an empty project to a game that is played, fails, is fixed and works. The screenshots were checked with a real window on 4.4.1, 4.7.2 and 4.8. C# was built and run with Godot .NET 4.4.1 and 4.7.2.
+Version 1.26.0 on Windows 11, with Godot 4.4.1, 4.5.1, 4.6.2, 4.7.2 .NET and 4.8: every tool was called in an editor without a window, from an empty project to a game that is played, fails, is fixed and works. The screenshots were checked with a real window on 4.4.1, 4.7.2 and 4.8. C# was built and run with Godot .NET 4.4.1, 4.7.2 and 4.8.
 
-Not tested for this version: macOS and Linux with a Godot editor, Windows on Arm, C# with Godot .NET 4.8.
+Not tested for this version: macOS and Linux with a Godot editor, Windows on Arm.
 
 ## Help and contributing
 

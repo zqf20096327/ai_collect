@@ -24,9 +24,39 @@ whole stack — local-first, with cloud APIs as fallback.
 **Community:** [r/LLmManager](https://www.reddit.com/r/LLmManager/) — ask questions,
 get help, and share what you're building.
 
-**[Quick start](#quick-start)** • [What you can do](#what-you-can-do) •
-[Supported backends](#supported-backends) • [Troubleshooting](#troubleshooting) •
-[For developers](#for-developers)
+**[Quick start](#quick-start)** • [What's new](#whats-new) • [Windows](#windows) •
+[What you can do](#what-you-can-do) • [Supported backends](#supported-backends) •
+[Troubleshooting](#troubleshooting) • [For developers](#for-developers)
+
+---
+
+## What's new
+
+- **Windows runs the Manager natively.** One PowerShell command, no administrator
+  rights: the dashboard, the LiteLLM gateway, the GPU monitor (NVIDIA and AMD), the
+  model installers, Hermes profiles, the Model Map, Media Curation and remote access
+  all work on Windows itself — not through a VM. The two areas that are not there yet
+  (fine-tuning, OpenViking) say so on the card and name the reason instead of failing
+  quietly.
+- **One URL in front of everything.** The **LiteLLM gateway** card publishes every
+  running model — local or cloud — as a single OpenAI-compatible endpoint, with
+  separate keys per device, per friend and per app, each revocable on its own.
+- **Reach your machine from outside it.** Pair a phone, a laptop or a second Manager
+  over **Tailscale** or the LAN; a paired device gets its own token and its own view,
+  and unpairing it takes one click.
+- **Model Map.** Every model file, adapter, dataset and data store on your drives in
+  one browsable map, with sizes, what is using what, and a **Show in folder** button
+  that lands on the right file. Downloads, the map and the file manager now agree on
+  one folder instead of three.
+- **Media Curation.** The images and videos your media backends generate, collected in
+  one place, deleted to the freedesktop Trash on Linux or the **Recycle Bin** on
+  Windows — never past it.
+- **Fine-tuning, experimentally.** The **Training Center** runs LoRA and QLoRA jobs on
+  Unsloth or LLaMA-Factory with a preset, an estimate before you start, and progress
+  read off the run log; finished adapters go straight back into the model library.
+  (Linux; AMD support varies by architecture.)
+- **Numbers, not vibes.** Benchmark any running model for tokens/s and time to first
+  token, and watch live throughput per card next to the VRAM actually in use.
 
 ---
 
@@ -42,11 +72,9 @@ generation throughput, and the one-click installers:
 
 <img src="docs/screenshots/hermes-slideshow.gif" alt="Hermes web UI — auto-advancing slideshow">
 
-**Browse every shot with the arrows** — the interactive gallery on the
-[GitHub Pages front page](https://sliverfold.github.io/LLM-Manager/):
-
-- LLM Manager Screenshots
-- Hermes Screenshots
+**Browse every shot with the arrows** — the captioned gallery on the
+[GitHub Pages front page](https://sliverfold.github.io/LLM-Manager/), for both the
+manager dashboard and the Hermes UI.
 
 ---
 
@@ -75,10 +103,11 @@ graphics are supported on selected backends (limited; see the Intel note under
 [Supported backends](#supported-backends)). Nothing else — vLLM,
 Hermes, and ComfyUI can all be installed from the UI itself (see below).
 
-### AppImage (portable — no Python or Node needed)
+### AppImage — Linux (portable, no Python or Node needed)
 
 Prefer not to install anything? The [Releases](https://github.com/SliverFold/LLM-Manager/releases)
-page carries a prebuilt `LLM-Manager-x86_64.AppImage` — or build it yourself with
+page carries the prebuilt builds, labelled by platform — the Linux one is
+`LLM-Manager-x86_64.AppImage` — or build it yourself with
 `scripts/build_appimage.sh`. Either way it's a single self-contained file with its
 own Python and Node. It works the same on any machine — it detects your GPU and
 drives whatever is installed, exactly like the service version. The
@@ -115,7 +144,7 @@ First run unpacks into `~/.local/share/llm-manager` (your config and logs live
 there; delete it to reset). On Ubuntu 24.04+ prefix with
 `APPIMAGE_EXTRACT_AND_RUN=1` (the system lacks libfuse2).
 
-### Windows (this fork, work in progress)
+### Windows
 
 One command in a PowerShell window — no administrator rights:
 
@@ -123,10 +152,15 @@ One command in a PowerShell window — no administrator rights:
 powershell -ExecutionPolicy Bypass -Command "iwr https://github.com/SliverFold/LLM-Manager/releases/latest/download/install-manager.ps1 | iex"
 ```
 
-It unpacks the release into `%LOCALAPPDATA%\Programs\llm-manager`, builds the
-Python venv and the frontend there, and registers the two logon tasks. **Re-run
-the same command to update** (the venv is kept). SmartScreen warns once — the
-package is not code-signed yet.
+On the [Releases](https://github.com/SliverFold/LLM-Manager/releases) page the files
+are marked by platform: **Linux** is `LLM-Manager-x86_64.AppImage`, **Windows** is
+`install-manager.ps1` (run that one) and `LLM-Manager-windows.zip` (the package it
+fetches). The `Source code` entries are GitHub's own archives, not builds.
+
+It downloads the release package (`LLM-Manager-windows.zip`), unpacks it into
+`%LOCALAPPDATA%\Programs\llm-manager`, builds the Python venv and the frontend there,
+and registers the two logon tasks. **Re-run the same command to update** (the venv is
+kept). SmartScreen warns once — the package is not code-signed yet.
 
 Needs Python 3.10+, Node.js 18+ and git on PATH (git is what the source-based
 media installers clone with). To have them installed for you, download that
@@ -145,19 +179,30 @@ cd LLM-Manager
 powershell -ExecutionPolicy Bypass -File windows\setup.ps1
 ```
 
-Then open **http://127.0.0.1:3000**. The manager starts at logon (two
-scheduled tasks; `-NoAutostart` skips that, `-Lan` listens on all
-interfaces). `windows\manager.ps1 status|start|stop|restart` controls it,
-`windows\uninstall.ps1` removes the tasks, logs are in
-`%USERPROFILE%\logs\llm-manager-*.log`. Works today: GPU/system monitor
-(NVIDIA), llama.cpp and Ollama services, vLLM through Docker Desktop
-(`docker pull vllm/vllm-openai:latest` first), ComfyUI start/stop, and
-installers for llama.cpp, Ollama, LM Studio, ComfyUI, Basalt, the LiteLLM
-gateway, KoboldCpp, LocalAI, llamafile and InvokeAI. Not on Windows yet: the
-Training Center and OpenViking — each refused with the reason named in the
-dashboard rather than hidden, and written up in section 5c of
-[docs/windows-parity-plan.md](docs/windows-parity-plan.md). Status and plan:
-[docs/windows-plan.md](docs/windows-plan.md).
+Then open **http://127.0.0.1:3000**. The manager starts at logon (two scheduled
+tasks; `-NoAutostart` skips that, `-Lan` listens on all interfaces), and
+`windows\manager.ps1 status|start|stop|restart` controls it. Logs live in
+`%USERPROFILE%\logs\llm-manager-*.log`, and `windows\uninstall.ps1` removes the tasks.
+
+**What runs natively on Windows** — no VM, no WSL: the dashboard and its live
+GPU/system monitor (NVIDIA and AMD adapters), llama.cpp and Ollama as Windows
+services, the **LiteLLM gateway** (Model access, LAN and remote chat), the **Hermes**
+cards including endpoint switching and profile discovery under `%LOCALAPPDATA%`,
+ComfyUI and the other media backends' start/stop, **Media Curation** with
+Recycle-Bin delete, the **Model Map** with real folder sizes, benchmarks, Tailscale
+and Manager-to-Manager peers, and one-click installers for llama.cpp, Ollama,
+LM Studio, ComfyUI, Basalt, the LiteLLM gateway, KoboldCpp, LocalAI, llamafile and
+InvokeAI.
+
+**Through Docker Desktop:** vLLM and the other container-only engines
+(`docker pull vllm/vllm-openai:latest` first) — same card, same buttons.
+
+**Not on Windows yet:** the **Training Center**, and **OpenViking's install step**
+(the package itself has Windows wheels, and either run mode works there — see
+the card explains both modes — but there is no Windows
+install script yet). Both are refused on the card with the reason named rather
+than hidden. What is being ported, and how far it has got:
+[docs/windows-parity-plan.md](docs/windows-parity-plan.md).
 
 ---
 
@@ -366,8 +411,13 @@ The **Installers** section at the bottom of the page installs:
 - **OpenViking — Hermes memory** — long-term memory for Hermes: the
   OpenViking server (port 1934), a CPU embedding service (bge-small-en-v1.5
   GGUF via llama.cpp, port 8091, zero VRAM), the Hermes memory plugin, and the
-  Hermes memory-provider config. Everything runs as systemd user services
-  with auto-restart.
+  Hermes memory-provider config. **You choose who runs them**: as a **service**
+  (systemd user units, auto-restart, still answering after a reboot with the
+  dashboard closed) or **with the Manager** (started as its children, watched and
+  restarted if they die, stopped when the Manager closes — which needs no service
+  manager at all, so it is how a Windows box runs them). One owner at a time:
+  switching hands stops and un-enables the side that loses, and the card names
+  whoever is running it right now.
 - **Hermes VCC — instant compaction** — an alternative context-compression
   engine for Hermes Agent: it compacts long sessions deterministically (zero
   LLM calls, ~milliseconds instead of minutes) with recall links back to the
@@ -525,6 +575,11 @@ Anything with a start/stop script and a port works — the backends above get
 extra integration (model scanning, chat, etc.). For fine-tuning, the
 Training Center (Experimental) offers two selectable engines with their own
 installers: **Unsloth Studio** and **LLaMA-Factory** (LLaMA Board).
+
+**On Windows**, llama.cpp, Ollama and LM Studio run as native Windows processes and
+the LiteLLM gateway installs and serves there too; the container-based engines
+(vLLM, Strata, Paiton) go through Docker Desktop with the same cards and buttons.
+The Training Center and OpenViking are the two areas not on Windows yet.
 
 Beyond those service backends (and ComfyUI, above), the Installers section
 installs **media and extra engines** — image, video, audio and additional
@@ -784,10 +839,12 @@ MIT — see [LICENSE](LICENSE).
 
 ## Changelog
 
-- 0.5.563 (2026-12-17): **LocalAI installs on Windows machines** - the second media backend ported, and the one that changed how PowerShell gets checked. Upstream is `mudler/LocalAI` (not `LocalAI/LocalAI`, which 404s) and its Windows asset name is built from the tag, so the installer resolves the live release and asks for `local-ai-<tag>-windows-amd64.exe`; because that binary is ~214 MB, the download is verified against the release's checksums file and an unverifiable download aborts the install rather than skipping the check, and the version is stamped into `local-ai.version` so the dashboard never runs a 214 MB binary just to print a version. Every shipped `.ps1` is now AST-parsed whenever PowerShell is available, which caught a `$asset:` scope-variable reference that had made the new script unparseable before it could reach anyone. Llamafile arrived in the same release: it is a Cosmopolitan/APE polyglot, so Windows runs the *same* GitHub asset Linux downloads once it is named `llamafile.exe`, with no vendor branch because the fat build bundles the CUDA and Vulkan ggml libraries; and all three single-binary backends now write the tag they installed into a `.version` file, so the card shows a version without running a 200-400 MB binary. InvokeAI came too: it publishes no release assets at all, so Windows gets the same git-checkout-plus-venv install Linux uses, with the launcher found at `Scripts\invokeai-web.exe` and the torch-stack probe finally taught that Windows venvs keep packages under `Lib\site-packages`. And Windows now has a release package: one PowerShell line downloads, installs and — on a re-run — updates it. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.562 (2026-12-17): **Hermes Desktop launches from Windows machines** — and a correction, because the Manager had it backwards: Hermes Desktop ships for Windows (Microsoft Store / signed `.appinstaller` MSIX on Windows 11 22H2+, or `install.ps1`), so the old "POSIX-only — use the Start menu entry" refusal is gone. A registered Store package starts by AUMID through `shell:AppsFolder`, a source install starts with `hermes desktop`, and the Build button hides where there is no source tree to build. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.561 (2026-12-17): **KoboldCpp installs on Windows machines** — the first media backend ported in the Windows parity push. The installer picks `koboldcpp.exe` on NVIDIA boxes and `koboldcpp-nocuda.exe` (Vulkan, for AMD/Intel) everywhere else, Install / Update / Uninstall run PowerShell there, and detection, Start and the GGUF folder all agree on one file name — so the model you download is the model it boots. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.560 (2026-12-17): **LAN peer discovery finally gets its firewall rule** — the copy-paste commands in the Network card opened TCP 3000/9000/9120 but never mDNS, so on any machine with a default-deny inbound policy the ports worked while *Other Managers on the LAN* stayed empty. All three dialects now carry a link-local UDP 5353 rule (`netsh … remoteip=LocalSubnet`, `ufw allow proto udp from <subnet>`, the firewalld rich rule). And the friend setup script now names the platform it is written for — a Windows friend installs Hermes with `install.ps1` (0.5.562 corrected the claim that Hermes had no Windows build). Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.578 (2026-12-18): **A release that failed loudly, and the CI job that should have caught it** — 0.5.577's AppImage build died in `npm ci`: `eslint-config-next` states a TypeScript peer of `>=4.8.4 <6.1.0` and we had just merged TypeScript 7, so the frontend never compiled and the release came out with the Windows package but no AppImage. TypeScript is pinned to `^6.0.3` (still an upgrade from 5.9) until upstream lifts the ceiling. `Tests` now builds the frontend — `npm ci`, `tsc --noEmit`, `npm run build` — on Node 20 to match the release workflow instead of whatever a laptop runs, because npm's peer resolver differs across majors and that is why the same lockfile passed here and failed there. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.577 (2026-12-18): **The toolchain got dragged current** — twelve dependabot upgrades merged: `next` 16.4.5 → 16.5.1, React 19.2.3 → 19.3.1, `lucide-react` across 1.0, `framer-motion` 12 → 15, `@types/node` 20 → 26, `typescript` 5.9 → 7 (native compiler), plus the CI actions (`checkout`, `setup-node`, `upload-artifact`, `setup-python`, the release action) and `pytest`/`huggingface-hub`. Nothing in CI compiles the frontend, so each was built in its own worktree — `npm ci`, `tsc --noEmit`, `next build` — and the merged union built too. **ESLint 10 was held back**: it kills `eslint .` through `eslint-config-next`, so that one stays open. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.576 (2026-12-17): **Four Windows decisions stopped being guesses** — start-at-login registers under the account Windows actually knows instead of a name the environment carries, winget's answer is read instead of inferred from an exit code, Basalt downloads are checksum-verified on both platforms, and memory on Windows asks where its embeddings come from rather than pointing at a port nothing listens on. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.575 (2026-12-17): **Memory installs on Windows now** — the OpenViking card's Install button works there: the same eight steps as on Linux (venv, packages, embedding, config, Hermes wiring), and memory runs as the Manager's own child, so it comes back whenever the Manager does. The card also answers "will it come back after a reboot?" by reading the Manager's own start-at-login instead of promising, and six Linux-only assumptions in the shared memory code were fixed — including a Start button that did nothing on a machine with no service manager. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.574 (2026-12-17): **Your memory chooses its owner: a service, or the Manager itself** — the OpenViking card now asks who should run the server and embedder: as a **service** (auto-restart, still answering after a reboot with the dashboard closed) or **with the Manager** (started as its children, restarted if they die, stopped when the Manager closes, and needing no service manager at all — which is how a Windows box can run memory). Switching hands stops *and* un-enables the side that loses, so two owners cannot fight over port 1934; the card names whoever is running it right now, in red if two are. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.560–0.5.573 (2026-12-17): **A Windows friend can set themselves up, and the backends install there too.** KoboldCpp, LocalAI, llamafile and InvokeAI got Windows installers (llamafile is a Cosmopolitan/APE polyglot, so Windows runs the *same* GitHub asset Linux downloads once it is named `.exe`), and every shipped `.ps1` is AST-parsed in CI, which caught a `$asset:` scope bug before it reached anyone; the single-binary backends stamp the tag they installed into a `.version` file so a card never runs a 200–400 MB binary just to print a version; Hermes Desktop launches from Windows too (Store/MSIX by AUMID, source installs via `hermes desktop`) — with a correction, because the Manager had claimed Hermes had no Windows build; LAN peer discovery finally got its mDNS UDP 5353 firewall rule in all three dialects; and Windows got its own release package, installed or updated from one PowerShell line. The Model access setup script ships in PowerShell as well as bash, its config rewrite is byte-exact and safe to re-run (it stopped corrupting `config.yaml` on the second pass), the data folder is probed rather than assumed, one typed line — `iwr <url> | iex` — fetches the ~5 KB script instead of carrying it between machines, and every rewrite leaves a `.bak-manager` undo behind. Those scripts are now **executed** by the tests (real PowerShell, real `python3`), not read; the Windows package workflow also fixed its own checksum grep, and a GitHub API quota refusal on a shared runner IP is no longer mistaken for a broken installer. The LiteLLM route table now follows your models on its own: Start/Stop re-syncs the gateway, so a service started after the gateway no longer has no route and a stopped one no longer falls through to the cloud chain. Windows-only system calls are gone too: every one now goes through a shared platform guard, and a source scan fails the build if a raw call comes back. The Windows installers also stopped trusting their own steps: every step is verified after it runs. Later in that span, memory's startup became a switch read from the service manager instead of whatever was last clicked — and on a machine with no service manager it says **Startup not managed** rather than nothing; model pickers print each card's readable name with its **quant**, served id and port underneath, while the friend key you mint still sends the internal name existing scripts already spell; the Chat tab's key-holding relay was removed as dead weight; and the Windows note about OpenViking was corrected — the gap was a logon task, not a compiler. Details in [CHANGELOG.md](CHANGELOG.md).
 - 0.5.532–0.5.559 (2026-12-16–17): **Friend accounts, tailnet Model access, the Manager itself behind a password, one password for chat and Manager, a real sign-in screen, and a phone drawer** — mint friends a full account (scoped LiteLLM key + pinned OpenViking memory) with a scannable `hermes://connect` QR whose Base URL / key / Model rows copy individually; serve the dashboard itself on the tailnet behind a hashed network password (the Hermes chat sign-in doubles as it, and a Serve hop can no longer masquerade as local); an unpaired Manager over LAN/tailnet shows a password card instead of a dead "couldn't load" wall; on phones the sidebar became an off-canvas drawer; the Model access QR lands a phone camera straight on the chat sign-in; Tailscale Serve moved to the Network card, the gateway installer card picked up Start/Stop and Open UI while the Media Generation engine list dropped it, Hermes Desktop gained Build/Launch, and served-model pickers default to running services, and the model search boxes refill themselves when a catalog load comes up empty, and the sharing story got a written end-to-end guide in the README (*Share your models with other devices*), the Settings account now says plainly that its one password also opens the Manager, and the Network card split into named sections that each collapse and remember on their own., and the LiteLLM gateway installer moved out of the dropdown into the first collapsible section of the Network card, and Windows machines got a PowerShell installer for the LiteLLM gateway, and a Windows box that is connected to Tailscale is no longer reported as daemon-inactive because there is no systemd unit to ask there. Details in [CHANGELOG.md](CHANGELOG.md).
 - Older releases (0.5.531 and before) live on their own page:
   **[CHANGELOG-archive.md](CHANGELOG-archive.md)** — the full per-release history.

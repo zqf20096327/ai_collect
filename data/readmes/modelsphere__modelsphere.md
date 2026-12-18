@@ -50,8 +50,16 @@ cp environments/private.yaml.example environments/mycluster.yaml   # edit it,
 #        values:
 #          - environments/default.yaml
 #          - environments/mycluster.yaml
+make helm-bootstrap ENV=mycluster   # CRDs that must exist first, chart CRDs included
 make helm-apply ENV=mycluster
 ```
+
+> **On a cluster that is not empty, read `enabled:` before you apply.**
+> `enabled.<component>: false` does not mean "leave it alone", it means
+> **uninstall it**, and the example file turns most components off. On a cluster
+> whose CNI came from here, `cilium: false` removes the CNI. Run `helm ls -A`
+> first and set every key to match what the cluster already runs. See
+> [`docs/install.md`](docs/install.md#on-a-cluster-you-already-have).
 
 ### **Step 2: deploy a model**
 
@@ -127,6 +135,7 @@ Exposing that outside the cluster is a Gateway, an Ingress or a Service of your 
 | [`docs/configuration.md`](docs/configuration.md) | what to change once it runs, and where: the cluster's environment file against a model's values file, with the guides for models, routing and rate limits, CART, autoscaling and rolling updates linked from there |
 | [`docs/higress.md`](docs/higress.md) | the OpenAI-compatible entry: installing it, adding callers (APIConsumer) and models (ModelFleet), and what each gateway plugin does |
 | [`docs/console.md`](docs/console.md) | opening the portal the first time: the address, the first login, and what the Model Serving pages need |
+| [`docs/console-plugins.md`](docs/console-plugins.md) | Console's two plugins, Model Files (`model-store`) and Model Serving (`console-inference-fleets`): switches, settings, and the upgrade from Console 0.2.x |
 | [`docker/README.md`](docker/README.md) | the same stack without Kubernetes: the routing layer as containers and one engine container per GPU server, on NVIDIA or Ascend hardware |
 
 ## Community

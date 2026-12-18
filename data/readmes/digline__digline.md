@@ -325,6 +325,7 @@ actually arrives with. Every one runs with no API key, carries its committed
 | `Before` | no call to one tool without a call to another before it: no refund of an order nobody looked up |
 | `Never` | a tool that must not be called: the account is never deleted |
 | `MaxSteps` | at most so many of the model's turns, or of its tool calls: an agent that loops is caught |
+| `EachStep` | a rule on a state the earlier steps made: no refund after the authorisation expired |
 | `CostBudget`, `LatencyBudget` | always. Graded, so a cost creeping up *within* budget is still visible |
 | `Repeated` | the judge oscillates: grade the same output `n` times and fold the votes |
 
@@ -482,7 +483,7 @@ tests, and what a change has to show before it lands.
 
 ## Status
 
-`1.9.0`. The offline cycle — write the suite, run, compare, promote,
+`1.10.1`. The offline cycle — write the suite, run, compare, promote,
 report, and commit what a person decided — is complete, covered by tests, and
 used daily on a real project, and
 since 0.5.0 the suite may be written as data as well as in Python. From 1.0.0 a

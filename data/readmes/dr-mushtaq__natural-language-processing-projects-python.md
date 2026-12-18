@@ -437,6 +437,7 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
 - **[Mastering LLM Techniques: Text Data Processing](https://developer.nvidia.com/blog/mastering-llm-techniques-data-preprocessing/)** - FREE
 - **[Mastering LLM Techniques: Evaluation](https://developer.nvidia.com/blog/mastering-llm-techniques-evaluation/)** - FREE
 - **[Easy-Vibe AI Coding Guide from Scratch](https://datawhalechina.github.io/easy-vibe/en/stage-1/learning-map/)** - FREE
+- **[🌟Google DeepMind: AI Research Foundations](https://www.skills.google/paths/3135)** - FREE
 - **[🌟Fine-Tune Your Own LLM: LoRA, QLoRA & PEFT](https://www.coursera.org/learn/fine-tune-your-own-llm-lora-qlora--peft?irclickid=RwdUCuXvfxyZRr-U1sVnd0wOUkrU5L3-GQ0gUM0&irgwc=1&afsrc=1&utm_medium=partners&utm_source=impact&utm_campaign=3401872&utm_content=b2c&utm_campaignid=thecleverprogrammer&utm_term=14726_CR_1164545_) - FREE
 
 #### Tutorial and  Videos
@@ -521,4 +522,4 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
   |**🌐1-GloVe**| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|---|---|
   |**🌐1-FastText**| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|---|---|
  |**✅3-What Are Word Embeddings?**| [**1**](https://youtu.be/hVM8qGRTaOA?si=W57t170sR0rHuO6w)[-2](https://drive.google.com/file/d/1RYwh5O6AV2-r0WCWGTWeDpm2Wrf5eyKh/view?usp=sharing)[-3](https://youtu.be/cDmCjvU_umM?si=btcdx5s-S75Rp13B)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|[1](https://github.com/dr-mushtaq/natural-language-processing-projects-python/blob/main/Understanding%20Large%20Language%20Model/What%20Are%20Word%20Embedding.m)|
- | ✅**2-Using Word Embeddings**| [1](https://drive.google.com/file/d/1eru0hAGpGZXcTpveXWad9RLXFS_GYxoa/view?usp=sharing)[-2](https://youtu.be/VXMD62LlaBU?si=vA5EcSLvP4lJELPZ)| [![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Deep-Learning/blob/master/Deep_Learning.ipynb) |
+ | ✅**2-Using Word Embeddings**| [1](https://drive.google.com/file/d/1eru0hAGpGZXcTpveXWad9RLXFS_GYxoa/view?usp=sharing)[-2](https://youtu.be/VXMD62LlaBU?si=vA5EcSLvP4lJELPZ)| [![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&lo

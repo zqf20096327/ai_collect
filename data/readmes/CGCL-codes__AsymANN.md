@@ -25,7 +25,7 @@
 
 ---
 
-**AsymANN** is a research system for **concurrent graph-based approximate nearest-neighbor (ANN) search and online updates on NVMe SSDs**, accepted to **USENIX FAST '27 (Fall Cycle)**.
+**AsymANN** is a research system for **concurrent graph-based approximate nearest-neighbor (ANN) search and online updates on NVMe SSDs**, accepted to **USENIX FAST '27**.
 
 Production deployments store billion-scale vector graph indexes on SSDs for cost efficiency, but existing buffered or direct-insertion schemes suffer severe search degradation due to heavy I/O contention. AsymANN observes that graph topology updates are **asymmetric** by nature: monolithic forward edges must be persisted immediately to keep newly inserted nodes reachable, whereas fine-grained reverse edges can be safely deferred. By treating **topology consistency as a schedulable resource rather than a hard synchronous barrier**, AsymANN achieves high-throughput concurrent updates without stalling front-end queries.
 
@@ -383,7 +383,7 @@ AsymANN/
 
 ## 📖 Citation
 
-If you use AsymANN in your research, please cite our FAST '27 paper:
+If you use AsymANN in your research, please cite our paper:
 
 ```bibtex
 @inproceedings{asymann_fast27,

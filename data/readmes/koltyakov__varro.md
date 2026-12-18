@@ -1,4 +1,4 @@
-![Varro](https://raw.githubusercontent.com/koltyakov/varro/main/assets/banner.jpg)
+![Varro](https://github.com/koltyakov/varro/blob/main/assets/banner.jpg?raw=true)
 
 # Varro: OpenCode Workbench
 
@@ -12,7 +12,7 @@ Varro runs [OpenCode](https://opencode.ai) inside VS Code. It adds project-aware
 
 OpenCode remains responsible for agents, providers, models, commands, skills, MCP servers, and their configuration. Varro reads that configuration and provides a VS Code interface for it.
 
-![The Varro OpenCode workbench in VS Code](https://raw.githubusercontent.com/koltyakov/varro/main/assets/demo.gif)
+![The Varro OpenCode workbench in VS Code](https://github.com/koltyakov/varro/blob/main/assets/demo.gif?raw=true)
 
 ## Quick start
 
@@ -31,6 +31,8 @@ VS Code and VSCodium are supported. [Other forks have limited support](https://g
 
 Varro puts a simple, straightforward UI first, with continuous attention to usability. It integrates deeply with VS Code and supported forks through editor tabs, commands, themes, diagnostics, and Source Control.
 
+![Varro feature map](https://github.com/koltyakov/varro/blob/main/assets/mindmap.svg?raw=true)
+
 - Keep your OpenCode setup: the same models, agents, skills, and MCP servers in VS Code and the TUI.
 - Run sessions side by side. Queue the next task or steer one already running.
 - Send editor context without copy-paste: selections, diagnostics, terminal output, and references to other sessions.
@@ -39,7 +41,7 @@ Varro puts a simple, straightforward UI first, with continuous attention to usab
 - Track tokens, provider quotas, and cross-project usage with `/stats`.
 - Get desktop notifications for permissions, questions, completed replies, and plans ready for review.
 
-A mobile companion PWA is coming. It is currently experimental and available by invitation only.
+**Varro App** lets you continue a VS Code chat, answer questions, and approve tool requests from your phone. This experimental mobile companion is available on request.
 
 ## OpenCode feature coverage
 
@@ -53,17 +55,17 @@ Browse workspace sessions in `Recent`, `Archive`, and `Recycle Bin`. Search hist
 
 Chat indicators and the status bar link to running sessions, requests needing attention, and completed work. When Varro is hidden, VS Code notifications report plans, failures, permissions, and questions. See the [sessions guide](https://github.com/koltyakov/varro/blob/main/docs/usage.md#sessions).
 
-![Workspace sessions with status, token, and change summaries](https://raw.githubusercontent.com/koltyakov/varro/main/assets/sessions.png)
+![Workspace sessions with status, token, and change summaries](https://github.com/koltyakov/varro/blob/main/assets/sessions.png?raw=true)
 
 ### Desktop notifications
 
-Enable banners with `varro.notifications.native` and sounds with `varro.notifications.sound`. Both are off by default. Click a banner to open the chat that requested attention in its originating VS Code window. If that window has closed, [project reopening depends on where VS Code delivers the click](docs/usage.md#desktop-notification-clicks). Alerts use the originating window's focus on every platform, including macOS.
+Enable banners with `varro.notifications.native` and sounds with `varro.notifications.sound`. Both are off by default. Click a banner to open the chat that requested attention in its originating VS Code window. If that window has closed, [project reopening depends on where VS Code delivers the click](https://github.com/koltyakov/varro/blob/main/docs/usage.md#desktop-notification-clicks). Alerts use the originating window's focus on every platform, including macOS.
 
-Requires a local desktop host, not SSH, WSL, or containers. On macOS 11+, allow the bundled [Varro helper](native/macos-notifications/README.md) in System Settings > Notifications. Linux needs `notify-send` for banners and `paplay`, `aplay`, or `canberra-gtk-play` for sound. OS notification settings apply.
+Requires a local desktop host, not SSH, WSL, or containers. On macOS 11+, allow the bundled [Varro helper](https://github.com/koltyakov/varro/blob/main/native/macos-notifications/README.md) in System Settings > Notifications. Linux needs `notify-send` for banners and `paplay`, `aplay`, or `canberra-gtk-play` for sound. OS notification settings apply.
 
 ### Experimental macOS menu-bar app
 
-The optional [companion app](native/macos-tray/README.md) shows active sessions, pending requests, and unread completions across local VS Code windows. Clicking a row opens its project window. Requires macOS 13+; run `make build` and `make install` in `native/macos-tray/`.
+The optional [companion app](https://github.com/koltyakov/varro/blob/main/native/macos-tray/README.md) shows active sessions, pending requests, and unread completions across local VS Code windows. Clicking a row opens its project window. Requires macOS 13+; run `make build` and `make install` in `native/macos-tray/`.
 
 ## Chat and context
 
@@ -71,11 +73,11 @@ The composer includes the active file and selection by default; use its context 
 
 PDF attachments require advertised PDF input support and are limited to 20 MiB in total. Varro does not silently substitute file references or convert pages. Provider delivery is not universally verified; see [PDF compatibility and tested versions](https://github.com/koltyakov/varro/blob/main/docs/pdf-compatibility.md).
 
-Remote images default to `ask`, with **Load image** and **Load all** controls. Load all applies to the current response. Set `varro.chat.remoteImages` to `on` in user settings to load nearby images automatically, or `off` to show only alt text. Downloads accept bounded public HTTPS raster images and send no cookies or authorization headers, but disclose the requested URL and extension host's IP to the image server. Workspace settings cannot enable automatic loading.
+Remote images default to `ask`, with **Load image** and **Load all** controls. Loading discloses the requested URL and the extension host's IP to the image server. Change the behavior with `varro.chat.remoteImages`; see [remote images](https://github.com/koltyakov/varro/blob/main/docs/usage.md#remote-images).
 
 Queue follow-ups, steer a run, or stop it and send a replacement. Queued prompts can be reordered, paused, edited, retried, or removed. The transcript keeps failures, questions, approvals, edits, and final responses visible while grouping routine work into expandable summaries.
 
-![Chat output, attached context, file changes, and inline questions](https://raw.githubusercontent.com/koltyakov/varro/main/assets/chat.png)
+![Chat output, attached context, file changes, and inline questions](https://github.com/koltyakov/varro/blob/main/assets/chat.png?raw=true)
 
 Use slash commands for reviews, compaction, exports, stats, skills, diagnostics, forks, and Ralph loops. Ralph uses `Full access`.
 
@@ -85,7 +87,7 @@ On v2, `/pause` interrupts the run and pauses its queue in the current view. Res
 
 Install and configure [Handy](https://github.com/cjpais/Handy) or [Hex](https://github.com/anomalyco/hex) to enable the microphone button. Start the app yourself, then click the mic to start or finish dictation; right-click to cancel. The app inserts the text into the focused composer. Varro never launches either app or changes its settings.
 
-Varro automatically uses the running app, preferring Hex when both are running. Both apps are detected in standard installation locations and on `PATH`. Handy needs CLI remote-control support; Hex needs `hex status --json` and `hex dictation start|stop|cancel --json`. Disable Handy's Auto Submit to review text before sending. Both integrations require a local desktop extension host, not SSH, WSL, or containers.
+Both integrations require a local desktop extension host, not SSH, WSL, or containers. See [dictation setup](https://github.com/koltyakov/varro/blob/main/docs/usage.md#dictation-with-handy-or-hex) for app detection and CLI requirements.
 
 ## Permissions
 
@@ -97,29 +99,25 @@ Answer requests with `Reject`, `Once`, or `Always`. Choose a permission mode per
 
 Varro starts in `Auto` unless overridden by `varro.permissions.defaultMode` or a saved selection. Child sessions inherit the nearest selected mode; their manual requests appear in the parent chat. See the [permissions guide](https://github.com/koltyakov/varro/blob/main/docs/permissions.md) for rules and automatic review.
 
-![Per-session permission modes in Varro](https://raw.githubusercontent.com/koltyakov/varro/main/assets/permissions.png)
+![Per-session permission modes in Varro](https://github.com/koltyakov/varro/blob/main/assets/permissions.png?raw=true)
 
 ## Models, providers, and MCP
 
-Connect or reauthenticate supported API-key and OAuth providers in the Models view. The picker shows known model capabilities and lets you pin, hide, or rename models locally. MCP servers come from OpenCode configuration and can be toggled per session.
+Connect or reauthenticate supported API-key and OAuth providers in the Models view. The picker shows known model capabilities and lets you pin, hide, or rename models locally.
 
-For web search on Varro-launched OpenCode V2 servers, Varro defaults to automatic provider selection (`"random"`) when no preference exists, avoiding the first-search setup prompt. Configured providers and saved choices, including disabled search, are preserved. Search queries go to external providers. See [web search settings and opt-out](https://github.com/koltyakov/varro/blob/main/docs/usage.md#web-search) and [OpenCode's web search guide](https://opencode.ai/docs/websearch).
+MCP servers come from OpenCode configuration and can be toggled per session without changing defaults. To choose which servers connect automatically, select **Manage** at the top of the MCP picker and set them globally or per project. **Manage Skills** in the Varro view's `...` menu turns discovered skills on or off the same way. See [MCP and skill defaults](https://github.com/koltyakov/varro/blob/main/docs/usage.md#mcp-and-skill-defaults).
 
-Select **Manage** at the top of the MCP picker to open MCP settings. Use the **Global** and **This project** tabs to choose which servers connect automatically; unchecked servers stay available on demand. These settings update OpenCode configuration, including the startup connection setting. A project setting takes priority over Global, and **Use global** removes it. Choosing the global value writes no project entry, and a project entry with its own connection settings is kept until you edit it in the config file. Project-only servers must be added to global OpenCode configuration before their global setting can be changed. Defaults are editable when sessions are idle and file-based configuration is available; attached servers must be configured on their host.
+Web search on Varro-launched v2 servers selects a provider automatically when no preference exists, so the first search does not stop for setup. Search queries go to external providers. See [web search settings and opt-out](https://github.com/koltyakov/varro/blob/main/docs/usage.md#web-search) and [OpenCode's web search guide](https://opencode.ai/docs/websearch).
 
-Use **Manage Skills** in the view's `...` menu to see the skills OpenCode discovered and turn them on or off with the same **Global** and **This project** tabs. Turning a skill off adds a `skill` deny rule to OpenCode permission configuration, and **Use global** removes the project rule. **Open** shows a local skill's `SKILL.md`.
+Follow-ups suggest next actions after a reply. They are on by default on v2 and send the current request and answer for extra inference, which may consume tokens or subscription quota. Opt out with `varro.followups.enabled: false`. See [follow-up suggestions](https://github.com/koltyakov/varro/blob/main/docs/usage.md#follow-up-suggestions).
 
-The MCP picker keeps its own session selection without changing defaults. On-demand servers stay visible and connect when selected. Connections are shared, so a server needed by a running session or child task remains connected until that work finishes. Selection is not per-session tool isolation.
+Inline prompt completion is off by default and requires v2 with a supported direct API-key connection. Once you assign a model, Varro sends the draft and recent chat context to it after a typing pause. See [inline prompt completion](https://github.com/koltyakov/varro/blob/main/docs/usage.md#inline-prompt-completion).
 
-Follow-ups are enabled by default using the session's model and reasoning. Override with **Use for follow-ups** in a model's context menu or `varro.followups.model`; opt out with `varro.followups.enabled: false`. Requires OpenCode V2; sends the current request and answer for extra inference that may consume tokens or subscription quota. Hover to preview prompts; click to send, preserving your agent, permissions, draft, and attachments. When two or more suggestions are compatible, an **All** button (also **Send all follow-ups** in an action's context menu) sends them as one combined request. No history backfill or helper chats.
-
-For proxy accounting, opt in to `varro.promptTracing.enabled` in user settings to add purpose and source attribution to auxiliary inference prompts. A compatible proxy hook must extract and strip the marker. See [prompt tracing and gateway integration](docs/prompt-tracing.md) for covered routes, metadata, and limitations.
-
-Inline prompt completion is off by default and requires v2 with a supported direct API-key connection. Right-click an eligible model and choose **Use for prompt completion**, or set `varro.promptCompletion.model`. After a typing pause, Varro sends the draft, up to ten recent user prompts, and the latest agent reply from that chat directly to the model. Credentials stay in the extension host. Tab accepts a suggestion; Escape dismisses it; Enter sends only typed or accepted text. Choose **Don't use for prompt completion** to disable it. **Test prompt completion** makes a sample API call that may consume usage but sends no conversation history.
+For proxy accounting, opt in to `varro.promptTracing.enabled` in user settings to add purpose and source attribution to auxiliary inference prompts. A compatible proxy hook must extract and strip the marker. See [prompt tracing and gateway integration](https://github.com/koltyakov/varro/blob/main/docs/prompt-tracing.md) for covered routes, metadata, and limitations.
 
 For image analysis with a text-only model, configure an image-capable `vision` agent and mention `@vision`. For read-only investigation, configure an `ask` agent with read and search permissions. See [vision setup](https://github.com/koltyakov/varro/blob/main/docs/usage.md#add-vision-to-a-text-only-model) and [primary agents](https://github.com/koltyakov/varro/blob/main/docs/usage.md#configure-primary-agents).
 
-![Provider and model selection in Varro](https://raw.githubusercontent.com/koltyakov/varro/main/assets/providers.png)
+![Provider and model selection in Varro](https://github.com/koltyakov/varro/blob/main/assets/providers.png?raw=true)
 
 ## Usage and limits
 
@@ -127,15 +125,15 @@ The composer shows context-window fill; its popup breaks down tokens and reporte
 
 The context popup estimates when an idle session's prompt cache expires, and a warning above the chat input says when a large context will be re-sent uncached. See [prompt cache lifetimes](https://github.com/koltyakov/varro/blob/main/docs/usage.md#prompt-cache-lifetimes).
 
-Run `Varro: Export All-Time Usage to CSV` to save daily usage by provider, model, and recorded reasoning setting, with separate input, output, reasoning, and cache token columns. It includes the usage archive without double counting live copies. Dates are UTC; unavailable reasoning settings are marked `unknown`.
+Run `Varro: Export All-Time Usage to CSV` to save daily token usage by provider, model, and reasoning setting. See [CSV export](https://github.com/koltyakov/varro/blob/main/docs/usage.md#export-all-time-usage-as-csv) for columns and limits.
 
-Run `Varro: Delete Old OpenCode Sessions` from the Command Palette to choose how many months to keep across all projects and whether to preserve trimmed, non-resumable transcripts in a separate database. It uses last activity, always archives usage before deleting, and cleans session-owned temporary files without deleting original attachments or source files. Active sessions and parents with newer children stay. See [session cleanup](docs/session-cleanup.md) for recovery and archive details.
+Run `Varro: Delete Old OpenCode Sessions` to remove history older than a chosen number of months across all projects. It archives usage before deleting, can keep trimmed transcripts, and leaves active sessions and original attachments alone. See [session cleanup](https://github.com/koltyakov/varro/blob/main/docs/session-cleanup.md) for recovery and archive details.
 
-![Context window and session token breakdown](https://raw.githubusercontent.com/koltyakov/varro/main/assets/context.png)
+![Context window and session token breakdown](https://github.com/koltyakov/varro/blob/main/assets/context.png?raw=true)
 
 Supported providers expose quota windows and reset times. After a limit error, the banner shows when the limit resets; stop retries or switch models. On v2, the `opencode-claude` plugin also supplies Claude Code limits through an authenticated local endpoint without Varro reading Claude credentials; this is unavailable in attach-only mode.
 
-![Provider quota limits and reset windows](https://raw.githubusercontent.com/koltyakov/varro/main/assets/limits.png)
+![Provider quota limits and reset windows](https://github.com/koltyakov/varro/blob/main/assets/limits.png?raw=true)
 
 ## Commit messages
 
@@ -147,7 +145,7 @@ Run `Varro: Walk Through Changes` from the Command Palette to get an AI-guided r
 
 Varro remembers a local port while `varro.server.port` is empty and reuses verified servers across reloads and updates. New managed servers require credentials. Set a fixed port to use a specific endpoint; explicit ports never silently fall back. For manual management, also disable `varro.server.autoStart` and run `opencode serve --port 4096` with the matching port.
 
-Unknown server ownership or a different OS user requires confirmation before loading sessions. This prevents accidental attachment, not unauthorized access to an unauthenticated server. See [server ownership](docs/server-ownership.md).
+Unknown server ownership or a different OS user requires confirmation before loading sessions. This prevents accidental attachment, not unauthorized access to an unauthenticated server. See [server ownership](https://github.com/koltyakov/varro/blob/main/docs/server-ownership.md).
 
 The status bar shows the connected version and updates. `varro.server.autoUpdate` updates within the installed CLI family; it does not migrate v1 to v2. Native Windows v1 prompts for updates. Stop separately managed servers before a prompted Windows update.
 
@@ -157,7 +155,7 @@ Global configuration reloads when OpenCode is idle. Project changes may need `Va
 
 - [VS Code](https://code.visualstudio.com/) or [VSCodium](https://vscodium.com/) 1.107 or newer
 - [Node.js](https://nodejs.org/) 22.22.2+ on Node 22, or Node 24.15.0+
-- [OpenCode v2 CLI](https://opencode.ai/docs/) 2.0.6+ recommended, or [v1 CLI](https://opencode.ai/v1/docs/) 1.16.0+, on `PATH` or configured through `varro.server.command`. Tested with v2 2.6.1 and v1 1.19.6
+- [OpenCode v2 CLI](https://opencode.ai/docs/) 2.0.6+ recommended, or [v1 CLI](https://opencode.ai/v1/docs/) 1.16.0+, on `PATH` or configured through `varro.server.command`. Tested with v2 2.6.4 and v1 1.19.6
 - A trusted, non-virtual workspace. Remote workspaces run Varro and OpenCode on the remote extension host
 
 ## Documentation

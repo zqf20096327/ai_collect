@@ -2,7 +2,7 @@
 
 > Galgame 聚合搜索前端 - 基于 React 19 + TypeScript + Cloudflare Kumo
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](./LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-149eca.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.0-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-38bdf8.svg)](https://tailwindcss.com/)
@@ -34,7 +34,8 @@
 ### UI 框架
 - **Tailwind CSS 4** - 实用优先的 CSS 框架
 - **[Cloudflare Kumo](https://kumo-ui.com/)** - 组件基础
-- **Lucide Icons** - 现代化 SVG 图标库
+- **[Phosphor Icons](https://phosphoricons.com/)** - 界面和站点图标
+- **[Inter](https://rsms.me/inter/)** - 站内托管的可变字体，中日文使用系统字体回退
 
 ### 功能库
 - **Artalk** - 评论系统
@@ -174,22 +175,17 @@ SVG 直接使用本地原图，不生成位图副本。位图生成时逐张比�
 
 ### API 端点配置
 
-默认使用 Cloudflare Workers API：
-```typescript
-// src/api/search.ts
-const apiUrl = 'https://cf.api.searchgal.top'
-```
-
-在站点设置中查看节点的连接耗时、选择节点或填写自定义地址。仅当当前节点连续两次无法连接、默认节点可用时才自动回退。
+搜索请求、设置里的默认节点和故障回退都使用 `VITE_API_BASE_URL`。生产环境默认连接 `https://cf.api.searchgal.top`。用户选择的节点或分享链接中指定的 `api` 优先。
 
 ### 本地开发 API
-如果使用本地 API 进行开发：
+
+在 SearchGal 后端仓库启动本地 Worker。
+
 ```bash
-# 在 SearchGal 项目中
-npx wrangler dev --local
+bun run dev --local --ip 127.0.0.1 --port 8787
 ```
 
-然后在前端使用：`http://127.0.0.1:8787`
+在前端仓库运行 `bun run dev`。`.env.development` 默认使用 `http://127.0.0.1:8787`，游戏搜索走 `/gal`，补丁搜索走 `/patch`。如需预览同样的开发配置，运行 `bun run build --mode development` 后再启动预览。远程开发时需将浏览器本机的 8787 端口转发到开发机的同一端口。
 
 ## 🌐 部署
 
@@ -274,7 +270,9 @@ vim .env
 
 ## 📄 许可证
 
-本项目采用 [MIT](LICENSE) 许可证。
+本项目的前端和实时服务采用 [GNU AGPL 第 3 版](LICENSE)（`AGPL-3.0-only`）。2026-12-18 起的授权变更见 [NOTICE](NOTICE)。此前 MIT 代码的[原始授权与版权声明](LICENSE-MIT)继续保留。第三方软件和资源按各自的许可证授权。
+
+发布修改版时，请向用户提供与运行版本一致的完整对应源码，包含修改、构建脚本、依赖清单和锁文件。关于页和管理页均提供源码与许可证入口。构建时可用 `SG_SOURCE_ARCHIVE` 指定已经审核的源码压缩包（tar.gz），或用 `SG_SOURCE_REPOSITORY` 指定公开仓库地址并提供对应提交号（`CF_PAGES_COMMIT_SHA` 或 `GITHUB_SHA`）。不要把密钥、实际数据库、访问日志或本地配置打进源码包。
 
 ## 🙏 致谢
 

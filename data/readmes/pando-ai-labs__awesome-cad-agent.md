@@ -40,13 +40,24 @@ Most "awesome CAD" lists are either static paper dumps or mechanical-only toy de
 
 ```mermaid
 flowchart LR
-    A["Spec & Requirements"] --> B["Schematic Design (ECAD)<br/>Part Selection · Netlist · BOM"]
+    A["Spec & Requirements<br/>Features · Power · Cost"] --> B["Schematic Design (ECAD)<br/>Part Selection · Netlist · BOM"]
+    A --> D["Mechanical Design (MCAD)<br/>Enclosure · Mounting · Thermal"]
+    A --> F["Firmware<br/>Pinmux · Drivers · Bootloader"]
+    A --> S["Software<br/>UI · Control Logic · Connectivity"]
+
     B --> C["PCB Artwork & Layout<br/>Placement · Routing · Stackup"]
-    C <--> D["Mechanical CAD (MCAD)<br/>Enclosure · Mounting · Thermal"]
+    C <--> D
+    B <-->|"Pins · Connectors · Power Budget"| F
+    C <--> F
+    F <-->|"Protocol · Data Model"| S
+
     B --> E["Automated Verification<br/>ERC · SPICE · SI/PI"]
-    C --> F["Automated Verification<br/>DRC · DFM · EMI"]
-    D --> G["Automated Verification<br/>FEM · Interference · Mass"]
-    E & F & G --> H["Manufacturing Outputs<br/>Gerber · Pick&Place · STEP · BOM"]
+    C --> V1["Automated Verification<br/>DRC · DFM · EMI"]
+    D --> V2["Automated Verification<br/>FEM · Interference · Mass"]
+    F --> V3["Automated Verification<br/>Static Analysis · HIL Tests"]
+    S --> V4["Automated Verification<br/>Unit · Integration Tests · CI"]
+
+    E & V1 & V2 & V3 & V4 --> H["Manufacturing & Release Outputs<br/>Gerber · Pick&Place · STEP · BOM · FW Image · SW Build"]
 ```
 
 - **Focused strictly on physical product design**: **Schematic (ECAD) → PCB Artwork → Mechanical CAD (MCAD)**.
@@ -189,8 +200,10 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 - <img src="https://github.com/contextform.png?size=40" width="22" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
 - <img src="https://github.com/neka-nat.png?size=40" width="22" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.
 - <img src="https://github.com/shinobi81.png?size=40" width="22" valign="middle">&nbsp; [fusion360-mcp-server](https://github.com/shinobi81/fusion360-mcp-server) - Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM.
+- <img src="https://github.com/mst-sg.png?size=40" width="22" valign="middle">&nbsp; [mst-cad-mcp](https://github.com/mst-sg/mst-cad-mcp) - MIT-licensed TypeScript MCP server (13 tools) for offline DXF/STEP inspection, STEP duplicate audit, SEMI F78 IGS catalog, STEP-to-SolidWorks feature tree, CNC DFM and 3D dedup.
 - <img src="https://github.com/hedless.png?size=40" width="22" valign="middle">&nbsp; [onshape-mcp](https://github.com/hedless/onshape-mcp) - Onshape cloud CAD MCP server supporting parametric sketches, FeatureScript, assemblies, and STEP export.
 - <img src="https://github.com/sergiudanstan.png?size=40" width="22" valign="middle">&nbsp; [openscad-mcp](https://github.com/sergiudanstan/openscad-mcp) - OpenSCAD MCP server for generating, previewing, and exporting code-based 3D solids.
+- <img src="https://github.com/ratchet-design.png?size=40" width="22" valign="middle">&nbsp; [ratchet](https://github.com/ratchet-design/ratchet) - Free, open-source local MCP server that runs a CalculiX FEA check on a single STEP part and returns safety factor, stress pictures and a report.
 - <img src="https://github.com/tanishqbhattad.png?size=40" width="22" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
 - <img src="https://github.com/soheil-mp.png?size=40" width="22" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
 

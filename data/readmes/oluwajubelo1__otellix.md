@@ -24,6 +24,7 @@ Most LLM observability tools tell you what you spent *after* the money is gone. 
 ## ⚡ Key Features
 
 - **🧩 One-Line SDK Middleware**: Already using the official OpenAI or Anthropic Go SDK? Add `option.WithMiddleware(otellixopenai.Middleware(...))` and every call is traced, costed and budgeted. Your calls don't change.
+- **🤖 Agent Runs**: Start a run with `otellix.StartRun` when your agent takes on a task, and every call it makes goes in one trace, under a span for the run, with what the run cost in all. Give the run a limit on cost or on calls, and an agent stuck in a loop is stopped before its next call is sent. Sub-agents count towards the limits of the agent that started them.
 - **⛓️ LangChainGo Integration**: Drop-in `callbacks.Handler` for LangChainGo. Automatic token, cost, and span capture for chains.
 - **🔌 Automatic Attribution**: Capture `user_id` and `project_id` with Gin, Echo or Fiber middleware, from your auth or a verified JWT. No more manual context plumbing, and no way for callers to forge their way past a budget.
 - **🧱 Laravel Go Package**: Add `otellixlaravel.New()` to your Laravel Go app. Every call is charged to the signed-in user, limited by budgets you set in `.env`, shared by every server through your app's Redis, and traced inside the request that made it. A call over budget answers *429 Too Many Requests*, as Laravel's rate limits do, and dispatches a `BudgetExceeded` event for your listeners. `laravel otellix:spend` shows who has spent the most, and what's left of their limits. To try it first, run the [demo app](https://github.com/oluwajubelo1/laravel-go-otellix-demo), which needs only Go. If a coding agent writes your code, `npx skills add oluwajubelo1/otellix` gives it Otellix's [agent skill](docs/laravel-go.md#with-a-coding-agent), which teaches it to set the package up.
@@ -150,13 +151,14 @@ Call `otellix.SetSemanticConventions(otellix.SemConvGenAI)`, or set `OTELLIX_SEM
 *   [**Budget Guardrails**](docs/budget-guardrails.md) — Limits, fallback actions, a hook for calls over a limit, seeing what's been spent, Redis & InMemory stores.
 *   [**Budget Reservations & Cost Estimates**](docs/budget-reservations.md) — Keeping concurrent calls within a limit, and how costs are estimated.
 *   [**Budget Windows**](docs/budget-windows.md) — Rolling, daily and monthly budgets, time zones and resets.
+*   [**Agent Runs**](docs/agent-runs.md) — One trace for each task an agent carries out, and limits on its cost and its calls that stop an agent stuck in a loop, sub-agents included.
 *   [**Unpriced Models**](docs/unpriced-models.md) — Making sure models with no price still count against budgets.
 *   [**Cost Attribution**](docs/attribution.md) — Who spent what, and capping calls with no user.
 *   [**Spend Analytics**](docs/analytics.md) — Breakdowns, monthly forecasts and cheaper-model suggestions from recent calls.
 *   [**Metric Labels & Cardinality**](docs/metric-labels.md) — Dropping the `user_id` label so metrics scale to many users.
 *   [**SDK Middleware**](docs/sdk-middleware.md) — Trace and budget existing OpenAI and Anthropic SDK clients with one option.
 *   [**Integrations**](docs/integrations.md) — LangChainGo setup.
-*   [**Middleware & Identity**](docs/middleware.md) — Gin, Echo and Fiber attribution, verified identity.
+*   [**Middleware & Identity**](docs/middleware.md) — Gin, Echo, Fiber and net/http attribution, verified identity.
 *   [**Laravel Go**](docs/laravel-go.md) — Installing Otellix in a Laravel Go app: per-user budgets from `.env`, shared across servers through Redis, 429 Too Many Requests and a `BudgetExceeded` event once a budget runs out, an `otellix:spend` command that shows who has spent the most, and LLM calls traced inside requests. The [demo app](https://github.com/oluwajubelo1/laravel-go-otellix-demo) shows it working, and an [agent skill](docs/laravel-go.md#with-a-coding-agent) teaches coding agents to set it up.
 *   [**Verified Identity & Budgets**](docs/verified-identity.md) — Why budgets only limit verified user and project IDs, and how to set them up.
 *   [**Prompt Caching**](docs/caching.md) — ROI analysis and tracking.
@@ -167,3 +169,5 @@ Call `otellix.SetSemanticConventions(otellix.SemConvGenAI)`, or set `OTELLIX_SEM
 ## 🤝 Contributing
 We love stars and contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md).
 Licensed under **MIT**.
+
+Created by [Oluwasegun Ige](https://oluwasegunige.com).

@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-17 20:43:54
+🕐 **最近更新**：2026-12-18 20:20:10
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,29 +16,29 @@
 
 ## 🔥 今日热点
 
-1. [Higgsfield 如何围绕 AI 视频建立快速增长的业务](https://aihot.bt199.com/news/6548855c1680/)
-   - Higgsfield 的联合创始人解释了是什么推动了这家人工智能视频初创公司的快速增长，以及它如何保持领先于竞争对手的目…
-   - `TechCrunch AI · 2026-12-17`
+1. [Thinking Machines 在首次展示大约七个月后推出了其实时人工智能模型的有限预览版](https://aihot.bt199.com/news/aa114080021a/)
+   - 经过坎坷的一年后，Murati 的 Thinking Machines 取得了一场小而实实在在的胜利——据称即将推出的实…
+   - `TechCrunch AI · 2026-12-18`
 
-2. [Meta 的 Muse 现在可以制作图像和视频，因此请做好迎接假期 AI 衰退的准备](https://aihot.bt199.com/news/bb86d3d2955f/)
-   - Meta 的 Muse 代理的用户现在可以生成图像和视频，并在社交媒体巨头的各种应用程序之间共享它们
-   - `TechCrunch AI · 2026-12-17`
+2. [印度深层次的科技野心与其风险投资公司的风险偏好相冲突](https://aihot.bt199.com/news/e4e38903430f/)
+   - Copperhead 的融资困境正值 2026 年获得首笔投资的印度深度科技初创公司数量下降 53% 之际
+   - `TechCrunch AI · 2026-12-18`
 
-3. [为什么世界如此担心中国对稀土的控制？](https://aihot.bt199.com/news/f1164db38a17/)
-   - 来自世界最大经济体的领导人本周在 G20 峰会上举行会议，讨论了乌克兰战争以及如何治理人工智能等重大话题。也提上日程了吗…
-   - `MIT Tech Review · 2026-12-17`
+3. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
+   - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
+   - `MIT Tech Review · 2026-12-18`
 
-4. [这 10 张图表展示了 2026 年人工智能的变化](https://aihot.bt199.com/news/f72073fbb012/)
-   - 对于人工智能来说，这是疯狂的一年。 该技术被用来在世界各地发起大规模网络攻击，解决一些最困难的数学问题，甚至改进自身…
-   - `MIT Tech Review · 2026-12-17`
+4. [数据中心繁荣的令人震惊的甲烷数学](https://aihot.bt199.com/news/e6e7798541f4/)
+   - 在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依赖一种能够大幅增加甲烷（一种强大的温室气体）排放量的发动机。正在…
+   - `MIT Tech Review · 2026-12-18`
 
-5. [现在你可以通过 Meta 的 AI 智能眼镜与 Muse 对话](https://aihot.bt199.com/news/74e06cd9b80d/)
-   - Meta 开始在美国的 AI 智能眼镜上推出 Muse，作为测试版功能，用户可以用 Muse 的名字唤醒眼镜。 Meta…
-   - `The Verge AI · 2026-12-16`
+5. [Meta 的大型人工智能数据中心正在考验国会的新许可法](https://aihot.bt199.com/news/9a38f7538f22/)
+   - 为了为 Meta 在路易斯安那州农村地区规划的数据中心供电，当地公用事业公司 Entergy 希望建造七座新的燃气发电厂…
+   - `The Verge AI · 2026-12-18`
 
-6. [谷歌放弃了强迫学校允许人工智能摘要使用搜索的计划](https://aihot.bt199.com/news/392f9472171d/)
-   - 在与联邦贸易委员会 (FTC) 达成的和解协议中，谷歌改变了要求在面向学校的产品中提供人工智能概述和其他功能的政策。周三…
-   - `The Verge AI · 2026-12-16`
+6. [国会发现了一个比黄仁勋更让他们生气的人](https://aihot.bt199.com/news/771c21f49109/)
+   - 商务部长霍华德·卢特尼克以“LFG”能量面对持怀疑态度且常常公开表示轻蔑的两党参议员小组。但在三个多小时内，他试图将英伟…
+   - `The Verge AI · 2026-12-17`
 
 7. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
@@ -47,9 +47,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、V2EX、Hacker News AI），关注焦点包括：「为什么世界如此担心中国对稀土的控制？」、「全民 AI 时代，为什么大厂反而裁员少了？」、「Higgsfield 如何围绕 AI 视频建立快速增长的业务」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「为什么人们并不总是参与长寿研究」、「谎言、该死的谎言和人工智能基准」、「野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事」。
 
-`基于 20 条新闻 · 2026-12-17`
+`基于 20 条新闻 · 2026-12-18`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -64,8 +64,9 @@
 
 ## 📈 热度飙升
 
-- [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
+- [freefall](https://github.com/walidboulanouar/freefall)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
+- [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
 - [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 - [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
 

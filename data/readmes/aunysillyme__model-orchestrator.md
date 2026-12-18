@@ -4,17 +4,44 @@
 
 **Model router for AI coding agents: routes routine work to cheaper models with routing rules, 8 subagents, hooks and a CLI runner.**
 
-Routine work can use a cheap model. Planning and difficult decisions can use a stronger one. Your agent gets editable rules for making that choice and a runner that checks whether delegated work returned a result that passes your checks.
+## Start with the agent you already use
 
-A **lane** is one AI tool or model your agent can hand work to. A **tier** describes a model's strength and cost: planning model, working model or cheap model.
+Paste this into your coding agent in the project you want to configure.
 
-```bash
-npx model-orchestrator
-```
+> Install model-orchestrator for yourself. Use the models available through my existing subscription and configure yourself to route work appropriately.
+
+If `npx model-orchestrator --help` lacks `--coverage`, run `npx model-orchestrator@latest` in place of `npx model-orchestrator`.
+
+**Prefer the terminal?** With Node.js 18+ and npm, run **one** command from your project root. Level 1 keeps work inside that tool, even if others are installed.
+
+| Choose your guide | Run this command | What changes |
+|---|---|---|
+| [Claude Code](docs/part-1-beginner.md#claude-code) | `npx model-orchestrator --level 1 --ais claude-code` | `CLAUDE.md`, eight agents and project hooks |
+| [Codex](docs/part-1-beginner.md#codex) | `npx model-orchestrator --level 1 --ais codex` | `AGENTS.md` and eight project agents |
+| [Antigravity CLI](docs/part-1-beginner.md#antigravity-cli) | `npx model-orchestrator --level 1 --ais agy` | `GEMINI.md` and eight project agents |
+| [Hermes Agent](docs/part-1-beginner.md#hermes-agent) | `npx model-orchestrator --level 1 --ais hermes` | Project instructions for your existing profile |
+| [Grok or a chat app](docs/part-1-beginner.md#manual-setup) | Follow the paste-in guide | You load the instructions manually |
+
+At the preview, type `c` to review covered models. Leave choices blank if unsure. Check the proposed files and answer `y` to install or `n` to stop. To preview without writing, append `--dry-run`.
+
+**Check the install.** Run `npx model-orchestrator --verify`. In a fresh session, before opening any file, ask which routing guide the project rule names. Expect `ai-orchestrator/ORCHESTRATOR.md`. On the next approved task, [check the completed worker and the model shown](docs/level-1-verification.md). If you only see the request, the result is still unknown.
+
+| Client | Where to check a completed task |
+|---|---|
+| Claude Code | Open `/tasks` and check the worker's result and model. |
+| Codex | Select the worker in `/subagents`. Check its result and the model in its own `/status`. |
+| Antigravity CLI | Open `/agents` and follow `invoke_subagent` to its result. Record the exact worker model only if shown. |
+| Hermes Agent | Inspect the completed `delegate_task` result for `route.model`, provider and fallback. Record missing fields as unknown. |
+
+**One model works.** Your agent can keep its current model for every job. To assign specific models, [check what your account includes](docs/part-1-beginner.md#check-coverage) before choosing them. Seeing an option in a picker does not guarantee included usage.
+
+[Agent installation commands](AGENTS.md#use-the-model-router-in-a-project) · [Choose several tools](#choose-the-setup-that-fits-your-tools) · [Undo an install](#uninstall)
 
 ![Tasks routed to the right model and effort](docs/router-trailer.gif)
 
 ## What the model router gives you
+
+A **lane** is one AI tool or model your agent can hand work to. A **tier** describes a model's strength and cost. Use a light model for routine work and stronger reasoning for difficult decisions. Level 2 adds a runner that checks the result of delegated work.
 
 | Part | What you get |
 |---|---|
@@ -29,7 +56,7 @@ The package sits **above the request layer**: your agent reads the rules and pic
 
 **For agents:** [llms.txt](llms.txt) links the reference docs; [AGENTS.md](AGENTS.md) gives headless commands.
 
-Preview a setup:
+To preview a multi-tool setup at Level 2, run
 
 ```bash
 npx model-orchestrator --yes --level 2 --ais claude-code,codex --primary claude-code --project . --dir ./ai-orchestrator --dry
@@ -39,7 +66,7 @@ npx model-orchestrator --yes --level 2 --ais claude-code,codex --primary claude-
 
 The interactive installer applies the main agent's project rules and, for Claude Code, merges its hooks. The summary names these changes before the single confirmation; existing files get timestamped backups in `<rules dir>/.backups/`. That directory is gitignored and retained by uninstall, which stores its backups there too. A local health check runs automatically after installation.
 
-- **What's left for you:** follow the remaining sign-in or setup steps printed at the end. Codex sign-in is listed only when its reliable status check cannot confirm it; other CLIs get an "if you have not signed in yet" instruction. A chat-app main agent keeps one paste step. A CLI main agent with no cataloged project rules file (for example Grok or Hermes) gets a "load the block" instruction instead of a file to copy.
+- **What's left for you:** follow the remaining sign-in or setup steps printed at the end. Codex sign-in is listed only when its reliable status check cannot confirm it; other CLIs get an "if you have not signed in yet" instruction. A chat-app main agent keeps one paste step. A CLI main agent with no cataloged project rules file (for example Grok) gets a "load the block" instruction instead of a file to copy.
 - **Your agent:** start a fresh session in the project. `ai-orchestrator/README.md` (or the README in your chosen `--dir`) explains the installed rules and activation check.
 - **Control:** use `--no-apply` or the edit screen to keep activation manual. Headless `--yes` keeps project rules and settings untouched unless you add `--apply-snippets`. Use `--dry` to preview.
 
@@ -96,10 +123,10 @@ The installer detects your AI tools, shows the proposed setup and asks **Write t
 | AI | Installer ID | What it is and gives |
 |---|---|---|
 | Claude Code | `claude-code` | Anthropic's terminal agent; project rules, subagents and routing hooks when main |
-| Codex | `codex` | OpenAI's terminal agent; read-only filesystem sandbox for `--audit`, project rules when main |
+| Codex | `codex` | OpenAI's terminal agent; project rules and Level 1 agents, read-only filesystem sandbox for `--audit` |
 | Gemini (via Antigravity CLI) | `agy` | Google's terminal agent; project rules and custom agents when main |
 | Grok | `grok` | xAI's terminal agent on a subscription |
-| Hermes | `hermes` | A terminal agent whose usage cost depends on your provider |
+| Hermes | `hermes` | Project instructions at Level 1, with delegation and billing determined by your profile |
 | Qwen Code | `qwen` | A terminal agent using your provider key; project rules when main |
 | [OpenCode](https://github.com/anomalyco/opencode) | `opencode` | Opt-in terminal agent for local or hosted models, with project rules when main |
 | Ollama | `ollama` | A model runtime that runs on your machine |
@@ -107,7 +134,7 @@ The installer detects your AI tools, shows the proposed setup and asks **Write t
 
 Every install includes **Your stack: who does what**: planning, building, independent review, verification, research, bulk work, reading and private work, plus fan-out and long-context roles when supported. One deterministic assignment uses the selected tools' capabilities, billing and selection order. Independent review requires a known different model family; private work requires a local runtime. Unavailable roles are stated explicitly.
 
-Subagent definitions name planning, working or cheap model tiers. Your plan and tool configuration select the actual models. `MANIFEST.json` stores the assignment, and `aunx route` reads it even when you keep edited routing documents. [How assignment works](docs/how-it-routes.md).
+Subagent definitions name planning, working or cheap model tiers. Check the installed role settings and the model your client actually uses. A plan name alone never pins a model. `MANIFEST.json` stores the assignment, and `aunx route` reads it even when you keep edited routing documents. [How assignment works](docs/how-it-routes.md).
 
 `npx model-orchestrator --list` prints supported IDs and setup notes. [The catalog](docs/catalog.md) lists installation, sign-in and detection details.
 
@@ -246,7 +273,7 @@ model-orchestrator coordinates multi-agent work at the task level, while a proxy
 
 ### How does an agent install and run model-orchestrator headlessly?
 
-Pass `--yes --level 2 --ais claude-code,codex --project . --dir ./ai-orchestrator` to `npx model-orchestrator`; add `--dry-run` to preview. Existing edits are preserved by default, and `--update-docs` refreshes files whose installed hashes still match.
+Use the [single-agent commands](AGENTS.md#use-the-model-router-in-a-project) to preview the requested tool. Keep `--apply-snippets` to activate project instructions and remove `--dry-run` after reviewing the plan. Use `--update-docs` on refresh to preserve edited files.
 
 ## Uninstall
 
@@ -266,7 +293,7 @@ Run `npx model-orchestrator --uninstall --dir ./ai-orchestrator --project .` (ad
 
 Node 18 or newer, with zero runtime dependencies. Works on macOS and Linux; the level 3 box templates assume Ubuntu. Windows: CI runs the suite on `windows-latest` (Node 18, 20, 22, 24), including lane execution end to end through `cli-run` against a fake CLI installed the same way npm installs a real one (a `.cmd` shim). `cli-run` never runs a lane through `cmd.exe`: it resolves the shim to the Node script underneath and spawns Node directly, so a prompt reaching a real lane never passes through a Windows shell. A `.cmd` or `.bat` lane that cannot be resolved that way (an old or hand-edited shim) is refused with exit 13 and a message saying how to fix it, rather than run through `cmd.exe`: a batch file re-reads its arguments after `cmd.exe` has parsed them once, and no escaping fully contains a prompt through both passes. Install, detection, the hooks and `cli-run`'s `taskkill` tree kill are tested on Windows too, including SIGTERM/SIGINT to the wrapper (Windows has no OS-level signals: both terminate it unconditionally, verified there rather than treated the same as POSIX). The Windows skip list covers POSIX behavior, with each skip pinned by `test/prose.test.js`: `statSync().mode`'s executable bit (NTFS has none, so that one assertion is conditional inside a test that otherwise runs everywhere); a lane dying mid-run from a real POSIX signal (a real Windows lane cannot die "by signal"); running `weekly-audit.sh`'s watchdog functions for real under Git Bash's job control, both the end-to-end run and the `bounded()` timeout check (the script itself only ever runs on the Ubuntu box it targets); and a `mkfifo` FIFO at the rules path, the one case that proves `route-gate.mjs` cannot HANG on a non-regular file, since Windows has no `mkfifo` to build one (the guard behind it is covered on every OS by a directory at the same path); and an untracked `mkfifo` FIFO in the repository `cli-run --audit` sizes, the case that proves `--effort auto` never opens a non-regular file (the symlink half of that test runs on every OS). `test/prose.test.js` counts every `skip:` in the suite and requires this list to document each one.
 
-Additional security regressions skip Windows for the project-hook symlink and manifest FIFO fixtures and the symlinked-manifest refusal message (symlink privileges and POSIX special files), the fsmonitor helper and runner lanes FIFO fixtures (POSIX executables and special files), the POSIX shell descendant timeout fixture (the argv equivalent still runs on Windows), and five weekly credential, report lifecycle and timeout marker runtime checks (the Ubuntu watchdog requires POSIX process-tree semantics). The rules-file replacement race also needs `mkfifo`. Their configuration and generated syntax remain covered on every platform. The prompt size cap regressions run the oversized-brief refusal on Linux and Windows only (macOS has no single-argument cap, so that brief runs there) and the spawn `E2BIG` fixture on Linux only (it needs a finite `ARG_MAX` to exceed); the cap arithmetic is covered on every platform.
+Additional security regressions skip Windows for the worker repair symlink, project-hook symlink and manifest FIFO fixtures and the symlinked-manifest refusal message (symlink privileges and POSIX special files), the fsmonitor helper and runner lanes FIFO fixtures (POSIX executables and special files), the POSIX shell descendant timeout fixture (the argv equivalent still runs on Windows), and five weekly credential, report lifecycle and timeout marker runtime checks (the Ubuntu watchdog requires POSIX process-tree semantics). The rules-file replacement race also needs `mkfifo`. Their configuration and generated syntax remain covered on every platform. The prompt size cap regressions run the oversized-brief refusal on Linux and Windows only (macOS has no single-argument cap, so that brief runs there) and the spawn `E2BIG` fixture on Linux only (it needs a finite `ARG_MAX` to exceed); the cap arithmetic is covered on every platform.
 
 **Privacy.** The installer sends no telemetry and makes no network call of its own once it is running. Two things around that are worth being exact about:
 

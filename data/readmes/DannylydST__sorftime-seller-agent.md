@@ -19,7 +19,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-seller-agent?label=Release&color=blue)](https://github.com/DannylydST/sorftime-seller-agent/releases/latest)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
-[![MCP](https://img.shields.io/badge/MCP-133%20tools%20%C2%B7%208%20endpoints-orange)]()
+[![MCP](https://img.shields.io/badge/MCP-147%20tools%20%C2%B7%208%20endpoints-orange)]()
 [![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~)
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
 [![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
@@ -29,6 +29,17 @@
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
 </p>
+
+---
+
+## 🆕 What's New (December 18, 2026) — v5.2.20: Consumer & Unmet Demand, Related Exposure, Shop Search (15 New Tools)
+
+- **🆕 15 new tools on the root endpoint (132 → 147)** — Amazon 55 → 67, Shopee 19 → 20, TikTok Shop 20 → 21, TEMU 11 → 12:
+  - **Amazon consumer demand family (10)**: `consumer_demand_market_search`, `consumer_demand_search`, `consumer_demand_product_request`, `unmet_demand_request`, `unmet_demand_search_from_name`, `unmet_demand_trend`, `unmet_demand_keywords`, `unmet_demand_review_insights`, `unmet_demand_return_reasons`, `unmet_demand_top_products` — demand-side market discovery with a shared `demand_id` (US-only; real data verified through the matching CLI endpoints on 2026-12-18).
+  - **Amazon +2**: `global_consumer_preference_analysis` — MCP-only global consumer preference analysis template (`product_name` / `product_definition`, no site parameter; live MCP call returned the rendered template on 2026-12-18; supersedes v5.2.18's `multisite_launch_global`, which is no longer in the live tool list); `related_product_exposure` — exposure in other products' detail-page related positions over the last 7 days (ad and organic hosts, variation family included, live data). Shared `product_reviews` filters `query_startdt` (yyyy-MM-dd start) and `star` (1–5, 10=negative 1–3 stars, 11=positive 4–5 stars, comma-separated) remain in the live schema.
+  - **Platforms +3**: Shopee `shopee_shop_search` (search shops by name / product ID / brand, live data), TikTok `tiktok_shop_query` (search sellers by store name / product ID, live data), TEMU `temu_shop_search` (documented; live returns `Code=11 No data available` — data backfilling).
+- **🔄 Schema refresh**: `tool-matrix.md`, bridge static schemas and test fixtures regenerated via `sync_manager.py`; 6 existing tool descriptions refreshed.
+- **[Full changelog →](CHANGELOG.md)**
 
 ---
 
@@ -201,7 +212,7 @@ For lower tool-selection noise, replace the root URL with any platform-scoped en
 
 Inspect the verified listing on [Glama MCP Servers](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent) before installing locally:
 
-- Browse all 133 MCP tools and review the quality & health score
+- Browse all 147 MCP tools and review the quality & health score
 - Test the server online directly via [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
@@ -457,7 +468,7 @@ Both open-source projects draw from the same Sorftime multi-marketplace data pip
 
 | Dimension | **Sorftime Seller Agent** (this repo) | **[Sorftime Data CLI](https://github.com/DannylydST/sorftime-data-cli)** |
 |---|---|---|
-| **Interface** | **133 MCP tools** across 8 platform endpoints | **148 API endpoints** via `sorftime api <Endpoint> '<json>'` |
+| **Interface** | **147 MCP tools** across 8 platform endpoints | **167 API endpoints** via `sorftime api <Endpoint> '<json>'` |
 | **Best For** | Conversational AI research, competitor deep-dives, VOC & financial modeling | Automated ETL pipelines, cron monitoring, batch ASIN/keyword scripts (`jq`/Python) |
 | **Output Style** | Agent-ready structured markdown & methodology workflows | Deterministic raw JSON responses |
 | **Runtime** | Python 3.10+ (`mcp>=1.0.0,<2.0.0`) | npm package `sorftime-cli` |

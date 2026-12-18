@@ -12,20 +12,34 @@ rigs and animates models, and exports glTF/GLB, OBJ, STL, 3MF, STEP and DXF file
 Unity, Unreal, slicers and CAD tools. It needs no GPU and no Blender install.
 
 <p align="center">
-  <img src="assets/showcase/fox_blender.png" width="32%" alt="A sitting fox with fur texture on a grassy disc, opened in Blender">
-  <img src="assets/showcase/tree.png" width="32%" alt="A tree with a bark trunk and a leafy canopy on a dirt base">
-  <img src="assets/showcase/chest.png" width="32%" alt="A wooden treasure chest with metal bands and a gold lock on a tiled floor">
-  <img src="assets/showcase/vase.png" width="32%" alt="A blue and white glazed jug with a handle and spout on a wooden board">
-  <img src="assets/showcase/landscape.png" width="32%" alt="A square of grassy rolling ground with soil sides and four boulders">
-  <img src="assets/showcase/textures.png" width="32%" alt="Nineteen balls, each showing a different procedural texture">
+  <img src="assets/showcase/retro_pc_night.jpg" width="96%" alt="A dark bedroom at night in a green haze: a beige CRT computer glows on a wooden desk beside a lamp, with city lights through the window blinds">
+</p>
+<p align="center"><b><a href="https://viczx1.github.io/viczx-sculpt/rooms/retro-pc/">Walk around this room in your browser</a></b></p>
+
+Every object in that room, from the keyboard keys and the ball mouse to the desktop on the CRT and the city
+through the blinds, comes from one 150-line script, [`examples/retro_pc/retro_pc.vzs`](examples/retro_pc/retro_pc.vzs).
+viczx-sculpt makes the geometry and paints every texture with formulas; the browser viewer adds the night grade.
+
+<p align="center">
+  <img src="assets/showcase/retro_pc_flythrough.gif" width="96%" alt="The camera glides through the same room in daylight colours: across the desk, up to the CRT screen, over to the window and back">
 </p>
 
-Every picture above is one short script in [`examples/`](examples). The fox was opened in Blender; the others
-come from the built-in preview renderer.
+## Four more scenes, one script each
 
-viczx-sculpt is a fork of [Sculta](https://github.com/wrong-nebula/sculta) by wrong-nebula, a fast, strict
-engine for mechanical parts. viczx-sculpt keeps all of that and adds what Sculta users kept asking for:
-organic shapes, textures, rigging and game-asset tools. See [What's new](#whats-new-compared-with-sculta).
+<p align="center">
+  <img src="assets/showcase/kitchen.png" width="48%" alt="A kitchen counter with wooden cabinets, a stove with an orange kettle, a sink, mugs and a fruit bowl under a pendant lamp and a window">
+  <img src="assets/showcase/zen_garden.png" width="48%" alt="A raked gravel garden with mossy rocks, a stone lantern, a red maple, a bamboo fence, stepping stones, a koi pond and a wooden deck">
+  <img src="assets/showcase/neon_alley.png" width="48%" alt="A brick alley with a NOODLES 24H sign, a fire escape ladder, an air-conditioning unit, a dumpster and crates">
+  <img src="assets/showcase/garage.png" width="48%" alt="A garage workshop with a pegboard of tools, a workbench with a vice, a red tool chest, a bicycle, tyres and shelves of paint cans">
+</p>
+
+Kitchen, zen garden, neon alley and garage: each is one file in [`examples/environments/`](examples/environments),
+built and checked watertight with `viczx-sculpt eval --strict --scene`, and rendered here by the built-in renderer
+(no GPU). The fly-through above is the same renderer: give `--camera` a few key positions and a `.gif` and it
+animates the path.
+
+It handles precise mechanical parts and organic models alike: smooth creatures, painted textures, rigs
+and game assets. See [What it adds](#what-it-adds).
 
 ## A model in seven lines
 
@@ -40,29 +54,21 @@ del("head")
 ```
 
 ```
-viczx-sculpt eval --scene --out fox.glb --render fox.png fox.sculta
+viczx-sculpt eval --scene --out fox.glb --render fox.png fox.vzs
 ```
 
 `limb` draws a tapered chain through points and radii, `blend` melts shapes into one smooth closed skin, and
 `paint` puts a texture on it that ends up in the `.glb`. The full fox, with legs and tail, is
-[`examples/creature.sculta`](examples/creature.sculta).
-
-## Same prompt, different result
-
-<p align="center">
-  <img src="assets/showcase/comparison_baseline_vs_viczx.png" width="90%" alt="Three columns of a cat, a potted cactus and a sword. Left: made from separate glued shapes. Middle and right: the cat and cactus are single smooth sculpted forms, the right-hand cat textured">
-</p>
-
-The same three requests ("a sitting cat", "a potted cactus", "a sword"), given to the same AI model (Claude Haiku)
-with each version's guide. Left: the original engine, where the cat is balls and tubes glued together. Middle and
-right: viczx-sculpt, where the cat is one sculpted form, textured in the latest run. It still isn't perfect (this
-cat has no face yet), but it is a model rather than a pile of shapes.
+[`examples/creature.vzs`](examples/creature.vzs).
 
 ## Animals in one line, any object with general tools
 
 <p align="center">
   <img src="assets/showcase/creatures.png" width="48%" alt="An orange tabby cat, a tuxedo kitten, a golden dog and a dalmatian puppy, all sitting">
   <img src="assets/showcase/water_bottle.png" width="48%" alt="A translucent blue reusable water bottle with grip ribs and a knurled cap, from four sides">
+  <img src="assets/showcase/creatures_standing.png" width="48%" alt="The same four animals standing: a striped tabby cat, a tuxedo kitten, a golden dog and a dalmatian puppy">
+  <img src="assets/showcase/turntable_cat.gif" width="30%" alt="An orange tabby cat turning slowly on a turntable">
+  <img src="assets/showcase/recipes.png" width="66%" alt="Eight everyday objects: a mug, a water bottle, a chair, a teapot, a pine tree, a sword, a snowman and a ringed planet">
 </p>
 
 `creature("cat", coat="orange_tabby")` builds a sitting cat, kitten, dog or puppy from proven proportions, with a real
@@ -101,7 +107,6 @@ cargo build --release
 The programs land in `target/release/`: `viczx-sculpt` (command line) and `viczx-sculpt-mcp` (for AI agents).
 
 Or install straight from the repository: `cargo install --git https://github.com/viczx1/viczx-sculpt viczx-sculpt-cli viczx-sculpt-mcp`.
-On macOS, build from source for now; Mac downloads are coming.
 
 ## Use it from an AI agent
 
@@ -139,21 +144,26 @@ Agents with a shell can skip MCP and run `viczx-sculpt spec` to read the languag
 
 The core language reference is under 300 words: run `viczx-sculpt spec`, or read [`SKILL.md`](SKILL.md).
 
-## What's new compared with Sculta
+## What it adds
 
-| Sculta users asked for | viczx-sculpt |
+| Feature | How |
 |---|---|
-| Smooth organic shapes instead of seams between parts ([#135](https://github.com/wrong-nebula/sculta/issues/135), [#337](https://github.com/wrong-nebula/sculta/issues/337)) | `limb`, `blend` |
-| Procedural textures ([#334](https://github.com/wrong-nebula/sculta/issues/334)) | `paint`, `layer`, texture expressions, photo projection, baked into `.glb` |
-| Rigging and animation ([#249](https://github.com/wrong-nebula/sculta/issues/249)) | `rig`, `pose`, `anim` |
-| Loops over lists, indexing ([#167](https://github.com/wrong-nebula/sculta/issues/167)) | `[f(a, b) for (a, b) in pairs]`, `xs[i]`, `len()` |
-| Single-sided sheets ([#167](https://github.com/wrong-nebula/sculta/issues/167)) | `plane()`, `sheet(..., t=0)` |
-| Textures kept on `.glb` import, image materials ([#471](https://github.com/wrong-nebula/sculta/issues/471)) | done |
-| Camera and lights in the `.glb` ([#472](https://github.com/wrong-nebula/sculta/issues/472)) | `camera()`, `light()` |
-| A way to mark intended overlaps ([#458](https://github.com/wrong-nebula/sculta/issues/458), [#396](https://github.com/wrong-nebula/sculta/issues/396)) | `allow("overlap", "rock_*", "ground")`; repeated copies no longer warn |
-| Raising the size limits for big meshes ([#196](https://github.com/wrong-nebula/sculta/issues/196)) | `--max-faces`, `--max-import-mb` |
-| Fonts, helical gears, hull and offset, DXF, turntables ([#386](https://github.com/wrong-nebula/sculta/issues/386), [#466](https://github.com/wrong-nebula/sculta/issues/466), [#354](https://github.com/wrong-nebula/sculta/issues/354), [#338](https://github.com/wrong-nebula/sculta/issues/338), [#140](https://github.com/wrong-nebula/sculta/issues/140)) | `text3d(font=)`, `gear(helix=)`, `hull()`, `offset2d()`, `.dxf`, `--turntable` |
-| A boolean cut that left a hole ([#161](https://github.com/wrong-nebula/sculta/issues/161)) | fixed |
+| Smooth organic shapes instead of seams between parts | `limb`, `blend` |
+| Procedural textures | `paint`, `layer`, texture expressions, photo projection, baked into `.glb` |
+| Rigging and animation | `rig`, `pose`, `anim` |
+| Loops over lists, indexing | `[f(a, b) for (a, b) in pairs]`, `xs[i]`, `len()` |
+| Single-sided sheets | `plane()`, `sheet(..., t=0)` |
+| Textures kept on `.glb` import, image materials | done |
+| Camera and lights in the `.glb` | `camera()`, `light()` |
+| A way to mark intended overlaps | `allow("overlap", "rock_*", "ground")`; repeated copies no longer warn |
+| Raising the size limits for big meshes | `--max-faces`, `--max-import-mb` |
+| Fonts, helical gears, hull and offset, DXF, turntables | `text3d(font=)`, `gear(helix=)`, `hull()`, `offset2d()`, `.dxf`, `--turntable` |
+| Boolean cuts that used to leave holes | retried automatically |
+| Scattering copies over a surface | `scatter(rock, on=ground, n=30)` |
+| Buildings | `wall(openings=[...])`, `roof()`, `column()`, `arch()`, `stairs()` |
+| People | `human(pose="stand"\|"sit"\|"t")` |
+| 30 ready-made everyday objects | [`examples/recipes/`](examples/recipes) |
+| Try it in the browser, nothing to install | [playground](https://viczx1.github.io/viczx-sculpt/) |
 
 The full change list is in [NOTICE.md](NOTICE.md).
 
@@ -169,7 +179,7 @@ The full change list is in [NOTICE.md](NOTICE.md).
 - [`SKILL.md`](SKILL.md): how to model with it, with tested recipes. Start here.
 - `viczx-sculpt spec`, plus `--topic deform|curves|uv|remesh|scene`: the language reference.
 - [`AGENTS.md`](AGENTS.md): agent setup in more depth.
-- [`docs/`](docs): reference guides inherited from Sculta. [`docs/sculta-upstream-readme.md`](docs/sculta-upstream-readme.md) is Sculta's own README, including its benchmarks, which were measured on Sculta and not repeated here.
+- [`docs/`](docs): reference guides and tutorials.
 
 ## Contributing
 
@@ -179,5 +189,6 @@ Security problems: see [SECURITY.md](SECURITY.md).
 
 ## License and credits
 
-GPL-3.0-or-later, the same as Sculta, which viczx-sculpt is built on. All original copyright remains with
-Sculta's authors; see [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE).
+GPL-3.0-or-later. viczx-sculpt started as a fork of [Sculta](https://github.com/wrong-nebula/sculta) by
+wrong-nebula, and the original copyright in that code remains with its authors; see [NOTICE.md](NOTICE.md)
+and [LICENSE](LICENSE).

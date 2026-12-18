@@ -9,6 +9,18 @@
 > *"fuck torch"*
 > — the header file
 
+## tl;dr
+
+```sh
+# build and run a GGUF
+make harness && ./notorch model.gguf
+
+# run it with living experts
+./notorch --experts --learn-experts --spore-out memory.gguf model.gguf
+```
+
+**Train a model:** [choose a trainer, give it a corpus, and let Chuck watch the gradients](#train-a-model).
+
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/ariannamethod/notorch)
 
 ---

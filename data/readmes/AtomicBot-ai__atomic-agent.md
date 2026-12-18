@@ -542,6 +542,21 @@ Tool calling works over this path, so the agent loop runs normally, but it is on
 </details>
 
 <details>
+<summary><b>Magnitude (local)</b></summary>
+
+Open the Magnitude app or run `magnitude serve`. In another terminal, list the models available on this computer.
+
+```bash
+curl http://127.0.0.1:10100/inference/v1/models
+```
+
+If you already use the `openai-compatible` provider ID, follow the [manual setup](https://atomicagent.io/docs/guides/magnitude/#configure-by-hand) to keep both servers.
+
+In the Atomic Agent terminal, run `/llm`, press `n` and choose **OpenAI-compatible API (custom base URL)**. Enter `http://127.0.0.1:10100/inference/v1`, leave the API key blank and choose a model ID from the list. For desktop setup and private networks, see [Use with Magnitude](https://atomicagent.io/docs/guides/magnitude/).
+
+</details>
+
+<details>
 <summary><b>OpenAI-compatible HTTP</b></summary>
 
 Run `atomic-agent` as a local HTTP service:
@@ -1044,16 +1059,4 @@ Core docs:
 - [PROMPT.md](src/prompt/README.md): prompt anatomy
 - [MEMORY_GUIDE.md](docs/user/memory.md): memory end to end, with worked examples
 - [MEMORY.md](src/memory/README.md): memory and recall internals
-- [MEMORY_FABRIC_V2.md](docs/archive/2026-10-06/MEMORY_FABRIC_V2.md) / [MEMORY_FABRIC_V2.5.md](docs/archive/2026-10-06/MEMORY_FABRIC_V2.5.md): memory fabric design
-- [SKILLS.md](src/skills/docs/skill-format.md): skill format
-- [BUNDLING.md](scripts/docs/bundling.md): release packaging
-- [AGENTS.md](AGENTS.md): contributor invariants
-- [Large-model adaptation plan](docs/plans/cloud-model-adaptation.md): proposed context, research limits, Fusion review and automatic memory changes
-
-## Acknowledgements
-
-Built on the shoulders of giants:
-
-- [llama.cpp](https://github.com/ggml-org/llama.cpp): the local inference engine TurboQuant builds on
-- [Playwright](https://github.com/microsoft/playwright): browser automation the agent drives
-- [better-sqlite3](https://github.com/WiseLibs
+- [MEMORY_FABRIC_V2.md](docs/archive/2026

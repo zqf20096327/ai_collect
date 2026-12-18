@@ -32,12 +32,12 @@ Connect a LOOI dock to give your companion a body that can turn, tilt its head, 
 
 ## Quick start
 
-### 1. Download beta (v0.2.12)
+### 1. Download beta (v0.2.14)
 
-Try Super-LOOI on any spare phone without building from source using the prebuilt packages on the [`v0.2.12` release page](https://github.com/GrinZero/super-looi/releases/tag/v0.2.12):
+Try Super-LOOI on any spare phone without building from source using the prebuilt packages on the [`v0.2.14` release page](https://github.com/GrinZero/super-looi/releases/tag/v0.2.14):
 
-- **Android (arm64):** [`Super-LOOI-android-arm64.apk`](https://github.com/GrinZero/super-looi/releases/download/v0.2.12/Super-LOOI-android-arm64.apk) — direct sideload on Android arm64 devices.
-- **iOS:** [`Super-LOOI-ios-unsigned.ipa`](https://github.com/GrinZero/super-looi/releases/download/v0.2.12/Super-LOOI-ios-unsigned.ipa) — unsigned beta build; sign and sideload with AltStore / SideStore / Sideloadly / Xcode.
+- **Android (arm64):** [`Super-LOOI-android-arm64.apk`](https://github.com/GrinZero/super-looi/releases/download/v0.2.14/Super-LOOI-android-arm64.apk) — direct sideload on Android arm64 devices.
+- **iOS:** [`Super-LOOI-ios-unsigned.ipa`](https://github.com/GrinZero/super-looi/releases/download/v0.2.14/Super-LOOI-ios-unsigned.ipa) — unsigned beta build; sign and sideload with AltStore / SideStore / Sideloadly / Xcode.
 
 **No LOOI dock is required.** The app runs in landscape mode on any spare phone, the agent and embedded Debian Linux shell run locally on the phone, and optional plugins install in-app from [`plugins-catalog`](https://github.com/GrinZero/super-looi/releases/tag/plugins-catalog).
 
@@ -137,7 +137,7 @@ Once the relevant services or devices are connected, try these requests in text 
 | Run code | “Use Python to count missing values in each column of this CSV and write a report.” |
 | Control lights | “Find the desk lamp in the study, turn it on, and set the brightness to half.” |
 | Move the dock | “Tilt your head up a little, then set the light to half brightness.” |
-| Embodied sharing (Orca / CLI) | Enable **Remote Embodied Mode** in **Orca Desktop Bridge** on the phone to share live MJPEG camera streams, JPEG snapshots, and LOOI base controls with Orca Workbench or local Agents (e.g. Codex) via [`super-looi-bridge`](integrations/orca-plugin/SKILL.md). |
+| Embodied sharing (Orca / CLI) | Enable **Remote Embodied Mode** in **Orca Desktop Bridge** on the phone to stream native LAN WebRTC H.264 video (up to 60fps), bidirectional Opus audio, and DataChannel base teleop to Orca Workbench, plus on-demand JPEG snapshots and base control for local Agents (e.g. Codex) via [`super-looi-bridge`](integrations/orca-plugin/SKILL.md). |
 | Delegate by voice | “Help me organize the files in my workspace.” Later, ask “Has that task finished?” |
 
 ### Model connections

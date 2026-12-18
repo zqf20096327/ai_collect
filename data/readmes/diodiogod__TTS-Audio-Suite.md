@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.1.0
+# TTS Audio Suite v6.3.0
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -23,7 +23,7 @@ Subtitle workflows are still a core focus: the suite can transcribe to SRT, rebu
 
 <!-- ENGINE_COMPARISON_START -->
 
-## Quick Engine Comparison — 22 Engines
+## Quick Engine Comparison — 24 Engines
 
 | Engine | Languages | Size | Key Features |
 |--------|-----------|------|--------------|
@@ -42,9 +42,11 @@ Subtitle workflows are still a core focus: the suite can transcribe to SRT, rebu
 | **Echo-TTS** | 🇺🇸 | ~5.3GB + ~1.8GB | Diffusion-based (~30s best), Force Speaker KV (speaker drift control) |
 | **Fish Audio S2 Pro** | 🌐 80+ languages | ~10.3GB / ~8.0GB | Free-form sub-word emotion/prosody tags, Native multi-speaker and multi-turn dialogue with dynamic speaker references |
 | **Dots TTS** | 🇺🇸​🇨🇳​🇩🇪​🇪🇸​🇫🇷​🇮🇹 +13 | ~6GB | Official auto language detect / language control, SOAR and MeanFlow distilled variants |
+| **Audio8 TTS** | 🌐 11 recommended languages | ~2.39 GiB | Speech with or without a reference recording, 44.1 kHz output |
 | **TADA** | 🇺🇸​🇨🇳​🇩🇪​🇪🇸​🇫🇷​🇮🇹 +4 | ~6.1GB / ~11GB with selected codec assets | Voice cloning, Optional model switching by language |
 | **DramaBox** | 🇺🇸 | ~16.4GB | Expressive scene prompting and stage directions, Native and SRT-aware duration targeting |
 | **OmniVoice** | 🌐 600+ languages | ~3.7GB | Inline non-verbal tags and pronunciation overrides, Reference-free voice design |
+| **VoxCPM** | 🌐 30 languages (V2); EN/ZH legacy | ~5.0GB / ~2.0GB / ~1.6GB | One architecture-gated engine for VoxCPM2, VoxCPM1.5, and legacy VoxCPM-0.5B, VoxCPM2 reference-only, controllable, and ultimate voice cloning |
 | **ZONOS3-Mini** | 🌐 44 languages | ~10.3GB (+4GB full_mr) | Fast CUDA-graph inference, six-axis emotion vectors, voice and delivery steering, 30 built-in voices |
 | **MOSS-TTS** | 🇺🇸​🇨🇳​🇩🇪​🇪🇸​🇫🇷​🇮🇹 +18 | ~8.5GB tokenizer + ~6.1GB/17GB/18GB model | Reference-free voice design with MOSS-VoiceGenerator, Native 1-5 speaker TTSD dialogue |
 | **MOSS-SoundEffect v2** | 🇺🇸​🇨🇳 | ~11.2GB | Durations up to 30 seconds, Native negative prompting, CFG, flow shift, and diffusion-step controls |
@@ -205,6 +207,7 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
   - [CosyVoice3 Multilingual Voice Cloning](#cosyvoice3-multilingual-voice-cloning)
   - [Qwen3-TTS - 4 Model Types with Text-to-Voice Design](#qwen3-tts---4-model-types-with-text-to-voice-design)
   - [OmniVoice + Visual Tag Builder](#omnivoice--visual-tag-builder)
+  - [VoxCPM - V2, 1.5, and Legacy 0.5B](#voxcpm---v2-15-and-legacy-05b)
   - [Echo-TTS Voice Cloning](#echo-tts-voice-cloning)
   - [Phoneme Text Normalizer](#phoneme-text-normalizer)
   - [Multiline TTS Tag Editor and Per-Segment Parameter Switching](#multiline-tts-tag-editor-and-per-segment-parameter-switching)
@@ -245,7 +248,7 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
 
 - 🎤 **Multi-Engine TTS**
 - ⚙️ **[Audio.cpp integration](#audiocpp-in-comfyui)** → Use local models for TTS, SRT-to-speech, transcription, and voice conversion in the Suite's unified nodes.
-- 🎨 **Voice Designer** → Create reusable voices with compatible Qwen3-TTS, MOSS, and OmniVoice engines
+- 🎨 **Voice Designer** → Create reusable voices with compatible Qwen3-TTS, MOSS, OmniVoice, and VoxCPM2 engines
 - 🌩️ **Sound Effects** → **[📖 Sound Effects Guide](docs/SOUND_EFFECTS_GUIDE.md)**
 - 🔄 **Voice Conversion**
 - ✏️ **ASR Transcription**
@@ -262,6 +265,24 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
 <div align="right"><a href="#-table-of-contents">Back to top</a></div>
 
 <summary><h2>What's New in this Project? (click to expand)</h2></summary>
+
+<details>
+<summary><h3>VoxCPM2: Design a voice, then direct it line by line</h3></summary>
+
+OpenBMB’s **VoxCPM2** generates 48 kHz speech in 30 languages. Clone a speaker from a recording or describe a new one in **🎨 Voice Designer**. Reuse that voice in **TTS Text** and **TTS SRT**, and change the delivery without changing the speaker:
+
+```text
+[Alice|instruction:quietly confiding a secret] I know who took the breadcrumb.
+[Alice|instruction:triumphant and playful] It was the chairman himself!
+```
+
+**New in TTS Audio Suite: experimental negative guidance.** Describe what to avoid in `negative_prompt`, such as `robotic, metallic voice`, and try `negative_strength` at **0.25**. Depending on the wording, you may get a more expressive reading at the cost of clarity or word accuracy. This is a Suite addition, not an official OpenBMB feature. It’s off by default and can be switched per segment.
+
+You can also **train and load VoxCPM2 LoRAs** in ComfyUI. The same engine supports VoxCPM1.5 and 0.5B for older cloning workflows.
+
+[Try the four previews](example_workflows/VoxCPM2%20Engine%20Integration.json) · [Switch instructions and guidance](docs/PARAMETER_SWITCHING_GUIDE.md#voxcpm2) · [Train a LoRA](example_workflows/VoxCPM2%20LoRA%20🎓%20Model%20Training.json)
+
+</details>
 
 <details>
 <summary><h3>Audio.cpp: More Local Models in the Same Unified Nodes</h3></summary>
@@ -1002,7 +1023,7 @@ Instruct: 用兴奋的语气说话。
 
 **Voice Designer Node:**
 
-The shared designer accepts Qwen3-TTS, MOSS-TTS, or OmniVoice engine configurations and outputs the same `NARRATOR_VOICE` format. The voice-design instruction lives on **🎨 Voice Designer**; the engine keeps model, language, and generation settings. Select Qwen VoiceDesign or MOSS VoiceGenerator in the engine's model dropdown, or set OmniVoice to **Voice Design** mode. The corresponding engine instruction stays visible but is disabled because it would be ignored. Incompatible modes stop with a direct correction message. OmniVoice's controlled tag vocabulary can still be assembled with **📐 Visual Tag Builder**. Connect the resulting `opt_narrator` to **💾 Save Character Voice** when persistence is wanted.
+The shared designer accepts Qwen3-TTS, MOSS-TTS, OmniVoice, or VoxCPM2 engine configurations and outputs the same `NARRATOR_VOICE` format. The voice-design instruction lives on **🎨 Voice Designer**; the engine keeps model and generation settings. Select Qwen VoiceDesign or MOSS VoiceGenerator in the engine's model dropdown, or set OmniVoice or VoxCPM2 to **Voice Design** mode. Incompatible models and modes stop with a direct correction message. OmniVoice's controlled tag vocabulary can still be assembled with **📐 Visual Tag Builder**. Connect the resulting `opt_narrator` to **💾 Save Character Voice** when persistence is wanted.
 
 **💾 Save Character Voice** accepts only `opt_narrator`, keeping persistence separate from voice construction. For existing audio, use **🎭 Character Voices** with the audio and its exact transcription, then connect its `opt_narrator` output to Save Character Voice. The save node writes the established three-file format—`name.wav`, `name.reference.txt`, and metadata in `name.txt`—under `models/voices/`.
 
@@ -1035,6 +1056,27 @@ Description: "A deep, authoritative male voice with clear articulation"
 **Practical note:**
 
 Use the built-in OmniVoice preset in **📐 Visual Tag Builder** for the canonical voice-design workflow. If you need a different tag schema, the same node now supports reusable custom presets with saved column order.
+
+</details>
+
+<details>
+<summary><h3>VoxCPM - V2, 1.5, and Legacy 0.5B</h3></summary>
+
+One **⚙️ VoxCPM Engine** supports every official OpenBMB generation through the official runtime:
+
+* **VoxCPM2 (default)**: 30 languages, 48kHz output, reference-only cloning, controllable cloning with a style description, exact-transcript “ultimate” cloning, and Voice Design
+* **VoxCPM1.5**: English/Chinese, 44.1kHz output, lower VRAM and faster inference than V2; cloning requires the exact reference transcript
+* **VoxCPM-0.5B (legacy)**: English/Chinese, 16kHz output, lowest memory requirement; retained for compatibility rather than recommended quality
+
+The suite automatically maps the selected architecture to the correct official cloning mode. It supports TTS Text, TTS SRT, Character Voices, pause tags, per-segment seed/CFG/step overrides, and reusable VoxCPM2 voices through **🎨 Voice Designer**.
+
+In VoxCPM2 Text and SRT, use `[Alice|instruction:barely whispering] Is anyone there? [Bob] Just me.` Alice's direction replaces **voice_instruction** for her segment. Bob uses the engine default. Use `[instruction:quietly amused]` for the narrator. Instructions can share a tag with `cfg`, `num_steps` and `seed`. Keep brackets and pipes out of the direction itself. Legacy models reject instructions.
+
+**Experimental negative guidance (VoxCPM2 only)** is a TTS Audio Suite extension. Try `[Alice|negative:robotic voice|negative_strength:0.25]` with CFG 2 and **optimize** off. Active guidance uses reference audio without the transcript, takes extra time and memory, and can trade clarity for expression. A blank negative prompt or strength 0 disables it. [Compare guided and stock delivery](docs/PARAMETER_SWITCHING_GUIDE.md#voxcpm2).
+
+VoxCPM2 also supports the official LoRA workflow. Use **📦 VoxCPM2 Dataset Prep** with audio/transcript pairs, optionally connect **🎛️ VoxCPM2 LoRA Config**, then run **🎓 Model Training**. Finished adapters are stored under `models/TTS/voxcpm/loras/` and appear in the engine's LoRA selector after refreshing node definitions. Start with 1–5 steps, batch size 1, and gradient accumulation enabled to measure VRAM before a real run. Exact checkpoint resume and adapter warm-start are supported.
+
+The optional upstream denoiser and bundled ASR helpers from community nodes are not installed by this engine.
 
 </details>
 
@@ -1645,10 +1687,12 @@ For offline/manual setup:
 | GigaAM ASR | `ComfyUI/models/TTS/gigaam_asr/` | ✅ | Downloads the selected ONNX or PyTorch weights on first use. |
 | Echo-TTS | `ComfyUI/models/TTS/echo-tts-base/` | ✅ | ~7.1GB total (base + dac); CC-BY-NC-SA |
 | Dots TTS | `ComfyUI/models/TTS/dots_tts/` | ✅ | Official base / soar / mf checkpoints with tokenizer, vocoder, speaker encoder |
+| Audio8 TTS | `ComfyUI/models/TTS/audio8_tts/Audio8-TTS-Preview-0.6b/` | ✅ | ~2.39 GiB official 0.6B Preview checkpoint; shared Transformers 4.57.3 runtime recommended |
 | TADA | `ComfyUI/models/TTS/tada/` | ✅ | Selected 1B or 3B-ML model plus language-specific codec assets and an exact hash-verified ungated Llama tokenizer redistribution |
 | DramaBox | `ComfyUI/models/TTS/dramabox/DramaBox/` | ✅ | ~16.4GB download; fast mode roughly 24GB VRAM; experimental FP8, staged, and sequential options can reduce VRAM, but no minimum GPU size is guaranteed; conditional LTX-2 Community License |
 | Fish Audio S2 Pro | `ComfyUI/models/TTS/fish_audio_s2_pro/` | ✅ | Official BF16 or optional community FP8 checkpoint; the official checkpoint can be quantized on load with BNB INT8/NF4; main T5 environment with process teardown for Clear VRAM; Fish Audio Research License |
 | OmniVoice | `ComfyUI/models/TTS/omnivoice/` | ✅ | Official OmniVoice model. Voice cloning in this suite requires explicit reference text. |
+| VoxCPM | `ComfyUI/models/TTS/voxcpm/` | ✅ | VoxCPM2 (recommended), VoxCPM1.5 (lower VRAM/faster), and VoxCPM-0.5B (legacy) |
 | ZONOS3-Mini | `ComfyUI/models/TTS/zonos3_mini/` | ✅ | Native Zyphra/ZONOS3-Mini files, ~10.3GB; the full_mr decoder (+4GB) and the reference-mode encoder (+0.8GB) download on first use. No reference transcript needed. |
 
 *Generated from [tts_audio_suite_engines.yaml](docs/Dev%20reports/tts_audio_suite_engines.yaml).*
@@ -1686,21 +1730,4 @@ Your support helps maintain and improve this project for the entire community!
 | **Unified 📺 TTS SRT**                      | Universal SRT processing with all TTS engines    | • ChatterBox/F5-TTS/Higgs Audio 2<br>• Multiple timing modes<br>• Multi-character switching<br>• Overlap SRT support                   | ✅ **New in v4.5**      | [📁 JSON](example_workflows/Unified%20📺%20TTS%20SRT.json)                                                                             |
 | **Unified 🔄 Voice Changer**                | Modern voice conversion with multiple engines    | • RVC + ChatterBox VC<br>• Iterative refinement<br>• Real-time conversion                                                              | ✅ **Updated for v4.3** | [📁 JSON](example_workflows/Unified%20🔄%20Voice%20Changer%20-%20RVC%20X%20ChatterBox.json)                                            |
 | **Unified ✏️ ASR Transcribe + SRT Builder** | Modular ASR + subtitle workflow                  | • Granite ASR + Qwen3 ASR examples<br>• Separate transcription and SRT building<br>• Works with the new Text to SRT Builder flow       | ✅ **New in v4.23**     | [📁 JSON](example_workflows/Unified%20✏️%20ASR%20Transcribe%20+%20SRT%20Builder.json)                                                  |
-| **Unified 🌩️ Sound Effects**               | Text-to-sound generation with compatible engines | • MOSS-SoundEffect v1 and v2<br>• Per-segment parameters and pauses<br>• Long-duration chunking and audio cache                        | ✅ **New**              | [📁 JSON](example_workflows/Unified%20🌩️%20Sound%20Effects.json)                                                                      |
-| **Unified 🎨 Voice Designer**               | Reference-free character voice creation          | • Qwen3-TTS, MOSS-TTS, and OmniVoice<br>• Free-form descriptions or Visual Tag Builder<br>• Preview and save reusable character voices | ✅ **New**              | [📁 JSON](example_workflows/Unified%20🎨%20Voice%20Designer.json) · [🖼️ Cover](example_workflows/Unified%20🎨%20Voice%20Designer.jpg) |
-
-### Specific Workflows
-
-| Workflow                               | Description                                                                                                   | Status               | Files                                                                                                               |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **🤐 Voice Cleaning**                  | Audio restoration & cleanup with dual tool pipeline                                                           | ✅ **New in v4.13**   | [📁 JSON](example_workflows/Voice%20Cleaning%20-%20🤐%20Noise%20or%20Vocal%20Removal%20+%20🤐%20Voice%20Fixer.json) |
-| **DramaBox LoRA 🎓 Model Training**    | DramaBox IC-LoRA training workflow from staged speech clips                                                   | ✅ **New**            | [📁 JSON](example_workflows/DramaBox%20LoRA%20🎓%20Model%20Training.json)                                           |
-| **MOSS LoRA 🎓 Model Training**        | Initial MOSS LoRA training workflow from clipped speech dataset                                               | ✅ **New in v4.27**   | [📁 JSON](example_workflows/MOSS%20LoRA%20🎓%20Model%20Training.json)                                               |
-| **RVC 🎓 Model Training**              | RVC voice model training workflow                                                                             | ✅ **New in v4.25**   | [📁 JSON](example_workflows/RVC%20🎓%20Model%20Training.json)                                                       |
-| **🎨 Step Audio EditX - Audio Editor** | Step Audio EditX audio editing with inline edit tags                                                          | ✅ **New in v4.14**   | [📁 JSON](example_workflows/🎨%20Step%20Audio%20EditX%20-%20Audio%20Editor%20+%20Inline%20Edit%20Tags.json)         |
-| **⚙️ Step Audio EditX Integration**    | Step Audio EditX TTS engine with zero-shot voice cloning                                                      | ✅ **New in v4.14**   | [📁 JSON](example_workflows/Step%20Audio%20EditX%20Integration.json)                                                |
-| **⚙️ Higgs Audio v3 Integration**      | Higgs Audio v3 TTS with zero-shot voice cloning and native inline tags                                        | ✅ **New in v4.27**   | [📁 JSON](example_workflows/Higgs%20Audio%20v3%20Integration.json)                                                  |
-| **⚙️ OmniVoice Engine Integration**    | OmniVoice multilingual TTS with cloning, voice design, and native duration control                            | ✅ **New in v4.28**   | [📁 JSON](example_workflows/OmniVoice%20Engine%20Integration.json)                                                  |
-| **⚙️ Fish Audio S2 Pro Integration**   | Fish S2 Pro multilingual cloning with native multi-speaker dialogue, inline control, and long-form generation | ✅ **New in v5.3**    | [📁 JSON](example_workflows/Fish%20Audio%20S2%20integration.json)                                                   |
-| **⚙️ DramaBox Integration**            | DramaBox expressive scene prompting with native SRT duration targeting                                        | ✅ **New in v5.6**    | [📁 JSON](example_workflows/DramaBox%20integration.json)                                                            |
-| **⚙️ TADA Engine Integration** | Tex
+| **Unified 🌩️ Sound Effects**               | Text-to-sound generation with compatible engines | • MOSS-S

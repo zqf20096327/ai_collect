@@ -1,10 +1,8 @@
 # human-readable-reports
 
+**English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Español](README.es.md) | [Português](README.pt-BR.md) | [Deutsch](README.de.md) | [Français](README.fr.md)
+
 **Your coding agent writes reports that are technically correct and unreadable.** Walls of jargon, `file:line` dumps, telegraphic bullets, invented terms. The team stops reading. This skill fixes that — deep content, easy reading.
-
-![skill](https://img.shields.io/badge/type-agent%20skill-3d5a99) ![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20any%20agent-2f8f5b) ![license](https://img.shields.io/badge/license-MIT-555) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/riversound)
-
-![before and after](./before-after.svg)
 
 ---
 
@@ -51,25 +49,6 @@ Full rules, checklist, and the "when NOT to use it" boundary are in [`SKILL.md`]
 
 > This README follows its own rules. That's the demo.
 
-## Install
-
-**Claude Code** — install it as a plugin, so `/plugin update` keeps it current:
-
-```
-/plugin marketplace add https://github.com/SummerRiversound/human-readable-reports.git
-/plugin install human-readable-reports@human-readable-reports
-```
-
-**Or add it to your skills directory** (any Claude agent): put this repository's
-`SKILL.md` in a folder named `human-readable-reports` under `~/.claude/skills/`
-for all your projects, or under `.claude/skills/` in one project to share it
-with your team.
-
-The agent loads it automatically when you ask for a report or analysis doc.
-
-**Cursor / other agents** — paste the rules from `SKILL.md` into your system
-prompt or rules file. They're framework- and language-agnostic.
-
 ## When NOT to use it
 
 Writing a **spec or plan an agent executes step-by-step**? Then precision beats
@@ -84,8 +63,6 @@ catch failure modes not covered here.
 ## Support
 
 If this skill saves you time, you can [buy me a coffee](https://ko-fi.com/riversound) — it helps keep the project moving. Thank you!
-
-<a href="https://ko-fi.com/riversound"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="36"></a>
 
 ## License
 

@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `PRAXO-CORE` |
-| Registry | [GitHub release (OPM listing unverified)](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.12.2) |
-| Download | [Release assets](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.12.2) |
-| Source version | `0.14.0` |
-| Archive version | `0.12.2` |
-| Publication status | published 0.12.2 GitHub OPM assets in src layout; source tag delphi/v0.14.0; portable configuration; 0.13.0 publication pending; OPM listing unverified; FPC 3.2.2 Windows i386 evidence only, Lazarus IDE/widgetsets unverified |
-| Canonical source tag | [`delphi/v0.14.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.14.0) |
+| Registry | [GitHub release (OPM listing unverified)](https://github.com/axisvela/praxo-core/releases) |
+| Install | `Download Delphi assets from https://github.com/axisvela/praxo-core/releases` |
+| Current version | `0.15.0` |
+| Registry publication | published |
+| Publication status | published 0.12.2 GitHub OPM assets in src layout; source tag delphi/v0.15.0; portable configuration; 0.13.0 publication pending; OPM listing unverified; FPC 3.2.2 Windows i386 evidence only, Lazarus IDE/widgetsets unverified |
+| Canonical source tag | [`delphi/v0.15.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.15.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/delphi/ |
@@ -31,7 +31,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Quick start
 
-Download the [published release assets](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.12.2). The registry listing is still pending; do not assume registry installation is available.
+Install the package:
+
+```text
+Download Delphi assets from https://github.com/axisvela/praxo-core/releases
+```
 
 See the [full Delphi / Free Pascal README](language/delphi/README.md) for complete installation, build, and verification commands.
 

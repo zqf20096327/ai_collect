@@ -208,6 +208,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* [Kliv](https://kliv.dev/zh) — build and host web apps or sites from a natural-language description. Includes a database, user accounts, Stripe payments, email delivery, and custom domains. Its AI can write and run automated tests. A Simplified Chinese interface and a free plan are available. Build and resource allowances vary by plan.
 	* [Taskade Genesis](https://www.taskade.com/create) — build and edit web apps by chatting with Taskade EVE. Taskade hosts the apps and supports AI agents and automations that connect to over 100 services. The [free plan](https://www.taskade.com/pricing) includes 3 apps. All plans include access to the [hosted MCP server](https://www.taskade.com/docs/mcp).
 		* [Bring your own API key](https://www.taskade.com/learn/account/byok) for OpenAI, Anthropic, or Google on Pro and above. Business and above also support DeepSeek, Moonshot AI (Kimi), Z.ai (GLM), and Alibaba Qwen. When you use your key, the provider bills you for model usage. Taskade also charges 10 credits per EVE step or built-in AI automation step.
+	* [Krut AI](https://krut.ai/) — describe a web app in English to generate a Next.js app with Google sign-in and PostgreSQL. The free plan lets you publish one app with a Krut badge, even on your own domain. Code export requires a paid plan.
 * Other tools
 	* [OpenHands (formerly OpenDevin)](https://openhands.dev/) — an open-source software engineering agent platform that reads and writes code, runs commands, and uses a browser. Its Agent Canvas manages coding tasks and automations across local, remote, and cloud environments. Its [repository](https://github.com/OpenHands/OpenHands) had over 90,000 stars by October 2026, making it a prominent open-source software engineering agent project. The MIT-licensed core can be self-hosted. Models and hosting are billed separately.
 	* [Augment Code](https://www.augmentcode.com/product) — a coding platform that uses codebase context, with a CLI and the Cosmos cloud agent. Standard costs $20/month and includes $20 in monthly usage shared across the team. [Plans and usage rules](https://www.augmentcode.com/pricing).
@@ -506,6 +507,7 @@ This list is updated regularly.
 * [Frank AI Researcher](https://www.hifrank.ai/) — teams invite their customers to voice interviews conducted by AI in more than 50 languages. The tool organizes transcripts and identifies themes. The free plan includes 60 minutes of voice interviews per month. Paid plans start at about $49/month billed annually. Offers MCP integration and supports SOC 2 and GDPR compliance.
 * [QuestionPunk](https://www.questionpunk.com/) — combine survey questions with voice or text interviews and ask follow-ups based on each response. Generate reports and cross-tabulations to compare groups. A free plan is available. Voice interviews and AI analysis use your allowance. Its MCP integration lets you create and publish surveys and view results in Claude or ChatGPT.
 * [GetYouTubeTranscript](https://getyoutubetranscript.com/) — read and copy existing YouTube captions for free without signing in. With a free account, download plain text (TXT) or timestamped subtitles (SRT or VTT). AI summaries and answers cost 1 credit each. Transcribing videos without captions costs 3 credits per minute. The $5 monthly plan includes 1,000 credits. The website, Chrome extension, REST API, and MCP server share a [credit balance](https://getyoutubetranscript.com/pricing).
+* [YouTube Transcripts API](https://apify.com/johnvc/YoutubeTranscripts) — an unofficial tool for fetching timestamped captions from YouTube videos and Shorts in bulk via REST or Apify’s MCP server. Returns JSON for analysis by language models. Requires an Apify account and charges per successful video.
 
 ### Custom Knowledge Bases and RAG
 
@@ -564,8 +566,4 @@ This list is updated regularly.
 
 ### Tutorials
 
-* [OpenAI Cookbook](https://developers.openai.com/cookbook) — OpenAI’s practical API guides and code examples. Browse by task, then download a notebook from the [repository](https://github.com/openai/openai-cookbook) to run it.
-* [Prompt Engineering Guide (in Chinese)](https://www.promptingguide.ai/zh)
-* [WayToAGI knowledge base (in Chinese)](https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e)
-* [AI coding tutorials in Chinese](https://aiworkflowtutorials.com/) — setup guides, introductions, and hands-on tutorials for Chinese-speaking developers using OpenAI Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI, and other tools.
-* [NanoBanana for Photos: product-
+* [OpenAI Cookbook](https://developers.openai.com/cookbook) — OpenAI’s practical API guides and code examples. Browse by task, then do

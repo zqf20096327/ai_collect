@@ -1,6 +1,6 @@
 # ComfyUI-Sonder-Editor
 
-**Version 0.10.1** — see the [CHANGELOG](CHANGELOG.md) for release notes.
+**Version 0.10.2** — see the [CHANGELOG](CHANGELOG.md) for release notes.
 
 Sonder Editor is a timeline-based video editing studio for ComfyUI, built for
 iterative long-form video.
@@ -154,8 +154,7 @@ through the Guides Bridge, separated AV latents, and the Masks Bridge writing
 latent noise masks so a window can be regenerated in place.
 Its matching project is
 [**Project Sample: MiniMax H3 References**](https://huggingface.co/datasets/SonderSaid/Sonder-Editor-Projects#project-sample-minimax-h3-references)
-on Hugging Face, the project behind the western showcase, and needs Sonder
-Editor 0.6.0 or newer.
+on Hugging Face, the project behind the western showcase.
 
 **[Sonder MiniMax H3 References & Swaps](example_workflows/sonder_minimax_h3_references_swaps.json)** —
 swap a person in existing footage for someone new, keeping the original
@@ -259,9 +258,8 @@ adapters, grouped under the `Sonder`, `Sonder/IO`, `Sonder/Logic`, and
 
 ## Requirements
 
-- **ComfyUI** — 0.10.1 was validated on ComfyUI **0.47.0** with frontend
-  **1.60.3**. The oldest version tested is ComfyUI **0.36.0** with frontend
-  **1.52.7**. The V3 nodes listed under Nodes load only on builds that provide
+- **ComfyUI** — 0.10.2 was validated on ComfyUI **0.49.0** with frontend
+  **1.61.21**. The V3 nodes listed under Nodes load only on builds that provide
   `comfy_api`. A View pane's **Run** needs ComfyUI 0.42.0 or newer; on older
   builds it doesn't show.
 - **Python 3.10+** (matching your ComfyUI environment; validated on 3.12).
@@ -320,8 +318,9 @@ automatically.
   [the node packs and model files](docs/sonder-app-setup.md) each workflow
   needs.
 - **[Troubleshooting](docs/troubleshooting.md)** — installation and
-  environment problems, project storage and Windows path limits, the Sonder App,
-  and playback.
+  environment problems, the Sonder Switch and nodes that run again when nothing
+  changed, project storage and Windows path limits, the Sonder App, and
+  playback.
 
 ## Security & metadata
 
@@ -341,7 +340,8 @@ automatically.
 
 ## Troubleshooting
 
-Installation, project storage, Sonder App and playback fixes are in
+Fixes for installation, nodes that run again when nothing changed, project
+storage, the Sonder App and playback are in
 [Troubleshooting](docs/troubleshooting.md).
 
 ## License

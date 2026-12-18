@@ -1,18 +1,18 @@
 # PRAXO-CORE for Erlang
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Erlang Core with source tag `erlang/v0.16.0`. It passes all eleven shared vector groups on Erlang/OTP 29 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, and human-in-the-loop interrupt decisions. It does not call Go or another Core.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Erlang Core with source tag `erlang/v0.17.0`. It passes all eleven shared vector groups on Erlang/OTP 29 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, and human-in-the-loop interrupt decisions. It does not call Go or another Core.
 
 ## At a glance
 
 | Field | Value |
 | --- | --- |
 | Package | `praxo_core_erlang` |
-| Registry | [Hex](https://hex.pm/packages/praxo_core_erlang/0.16.0) |
-| Install | `{praxo_core, "0.16.0", {pkg, praxo_core_erlang}}` |
-| Source version | `0.16.0` |
-| Published version | `0.16.0` |
-| Publication status | published 0.16.0 on Hex; source tag erlang/v0.16.0 |
-| Canonical source tag | [`erlang/v0.16.0`](https://github.com/axisvela/praxo-core/tree/erlang/v0.16.0) |
+| Registry | [Hex](https://hex.pm/packages/praxo_core_erlang) |
+| Install | `{praxo_core, "0.17.0", {pkg, praxo_core_erlang}}` |
+| Current version | `0.17.0` |
+| Registry publication | published |
+| Publication status | published 0.16.0 on Hex; source tag erlang/v0.17.0 |
+| Canonical source tag | [`erlang/v0.17.0`](https://github.com/axisvela/praxo-core/tree/erlang/v0.17.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/erlang/ |
@@ -24,10 +24,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Quick start
 
-Install the published package:
+Install the package:
 
 ```erlang
-{praxo_core, "0.16.0", {pkg, praxo_core_erlang}}
+{praxo_core, "0.17.0", {pkg, praxo_core_erlang}}
 ```
 
 ```erlang

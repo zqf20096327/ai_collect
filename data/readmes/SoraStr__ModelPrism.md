@@ -14,7 +14,8 @@ Designed for **Cloudflare Workers Paid** (`Static Assets` + zero-log stateless `
 - **Easy Mode Wizard**: 4-step guided workflow supporting third-party relays, official/cloud APIs, and A/B endpoint comparisons. Includes one-click `/models` discovery, batch sweeps (up to 6 models), per-concern checklists, clear separation between **connection/API failures** and **model anomalies**, and full JSON site-audit export.
 - **Expert Mode & Visual Forensics**: Interactive **3D RGB100 point-cloud canvas**, per-prompt **Color DNA** swatch comparison strips, Top-K candidate ranking, statistical telemetry drawer, and one-click promotion from any Easy Mode card.
 - **Zero-Key Offline Demos**: Ships 4 held-out replay scenarios (`Match`, `Swap`, `Same-Family Substitution`, `Drift`) so visitors can explore the full verification workflow without entering an API key.
-- **Built-in Reference Library**: **225 models across 48 vendors** (`214` with Stealth implicit CSS canary baselines, `136` with dual-profile CoT-low baselines), plus browser-local custom baseline enrollment and management.
+- **Built-in Reference Library**: **223 baselines across 48 vendors** (`212` with Stealth implicit CSS canary baselines, `132` with dual-profile CoT-low baselines), plus browser-local custom baseline enrollment and management.
+- The library groups these baselines into **217 entries**. GPT Base and Pro share one scoring reference for each version and codename. Requests keep the exact model ID you entered. Host-specific baselines remain selectable within an entry.
 
 ### 2. Rigorous HuePrint Verification Engine (`src/core/`)
 - **Two-Stage Independent Verification**: 30-call Quick screening followed by a fresh, independent **60-call Stage-2 confirmation** (`stage2_confirm`, reducing same-label false positives from `14/100` to `1/100` when the reference baseline has 6+ reps/cell) alongside an optional cheaper 30-call `append` mode. Statistical cutoffs (`B10_stage1`, `B10_stage2`, `B3v3`, `B6v6`) match the effective joint repetition depth `min(queryMedReps, refMedReps)` so sparse 2–3 rep baselines are never judged against tighter 6v6 cutoffs.
@@ -24,7 +25,7 @@ Designed for **Cloudflare Workers Paid** (`Static Assets` + zero-log stateless `
 - **Dual-Mode A/B Endpoint Comparison**:
   - **Same-Gateway Re-check** (`same_gateway`): Unbiased U-energy / regularized energy corroborated by multi-scale `hybrid` distance (`<= 1.30 * tau_hybrid`) for before/after drift or proxy checks.
   - **Cross-Provider Comparison** (`cross_provider`): Multi-scale `hybrid` distance calibrated against HuePrint Study S2 (`18` genuine and `135` impostor pairs locked as regression fixtures in `tests/fixtures/s2-multiprovider.json`; `0.441` is the in-sample zero-FAR cutoff on Study S2 `6v6`, with ~`1.8%–2.7%` false-pass across equivalent windows). Easy Mode defaults cross-provider comparisons to Standard (60 calls/side, 20 prompts), and Expert/CLI Deep mode runs the paper's `20×6` (120 calls/side) schedule. Quick, Standard, mixed and Stealth comparisons are preliminary (`lowBudgetScreening`). Recheck with bilingual Deep (20 groups × 6 per side). Missing groups, fewer than two valid samples in any group, or a median below six on either side keep the comparison preliminary.
-- **Observations Separated from Confirmed Causes**: Split response signatures, elevated reply dispersion (`Δ`), input-token variance, hidden system prompts, and reported-model discrepancies are surfaced as objective signals rather than over-claiming mixed underlying models (and never cap a verified `match` down to 55); same-family matches are reported direction-neutrally.
+- **Reading the score**. A high billed input count is informational. It does not reduce the score or choose which test to use. Changes across identical prompts, response ID patterns and dispersion are assessed separately. Quick screening can give similar models high scores. Use Standard when the exact version matters.
 - **CoT-Aware Dual-Profile Scoring**: Automatically detects reasoning/thinking traces and scores both `standard` and qualified `cot_low` baselines (requiring repeated cell coverage), selecting the closer profile with CoT-safe `side_jsd`.
 - **Disclosed Limitations**: Fixed public prompts, reference samples, and probe ordering cannot prevent a malicious relay from replaying colors directly from the published reference distribution (see paper Supplement L); same-family swaps exhibit ~`7%–16%` EER (Table S15), and GPT base vs. `-pro` variants share nearly indistinguishable color priors.
 
@@ -40,7 +41,7 @@ Designed for **Cloudflare Workers Paid** (`Static Assets` + zero-log stateless `
 ## Architecture & Zero-Trust Privacy
 
 1. **100% Client-Side Verification Engine**:
-   - The 225-model reference library (`/data/reference-library.json`), prompt battery (`/data/prompts.json`), calibrated thresholds (`/data/thresholds.json`), RGB100 distance metrics, 999-permutation tests, and 3D point-cloud renderer all execute **exclusively in the browser**.
+   - The library of 223 reference baselines (`/data/reference-library.json`), prompt battery (`/data/prompts.json`), calibrated thresholds (`/data/thresholds.json`), RGB100 distance metrics, 999-permutation tests, and 3D point-cloud renderer all execute **exclusively in the browser**.
 2. **Dual Transport Modes** (switchable in UI):
    - **Edge Relay (No CORS)** *(default)*: Forwards single-probe requests (`POST /api/probe`) and model-list requests (`POST /api/models`) strictly in-memory through the same-origin Cloudflare Worker, bypassing upstream CORS restrictions. Deployed with `observability.enabled = false` — **zero request logs, zero KV/D1/R2 persistence**.
    - **Browser Direct**: Sends `fetch()` directly from the browser so API keys never pass through the Worker edge. Supports CORS-enabled APIs (OpenRouter, Anthropic direct-browser header, CORS gateways) and localhost/LAN servers via W3C Local Network Access (`targetAddressSpace`).
@@ -65,7 +66,7 @@ ModelPrism/
 ├── public/
 │   ├── data/
 │   │   ├── prompts.json               # Standard & Stealth implicit CSS probe battery
-│   │   ├── reference-library.json     # 225-model reference fingerprint library
+│   │   ├── reference-library.json     # 223 reference baselines
 │   │   ├── thresholds.json            # Calibrated B10 / B3v3 / B6v6 / S2 cutoffs
 │   │   └── demo-scenarios.json        # 4 held-out offline replay scenarios
 │   ├── _headers

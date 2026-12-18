@@ -2,9 +2,9 @@
 
 <img align="right" src="assets/icon.png" alt="ComfyUI-Mie-Tela icon" width="96">
 
-[Tela upstream project](https://github.com/sfumato-ai/tela) · [Tela v0.5.23 release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.23)
+[Tela upstream project](https://github.com/sfumato-ai/tela) · [Tela v0.5.24 release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.24)
 
-**Plugin version 0.22.0** · 2026-12-17
+**Plugin version 0.23.2** · 2026-12-18
 
 [English](README.md) | [简体中文](README_CN.md)
 
@@ -14,7 +14,24 @@ Use the official Tela runtime in ComfyUI to generate videos with audio, edit ima
 
 [Examples](#generated-examples) · [Spectral results](#spectral-performance-and-visual-comparison) · [H3 starter workflows](#which-workflow-should-i-start-with) · [More models and standalone upscaling](#more-models-and-standalone-upscaling) · [Windows installation](#install-on-windows) · [Linux installation](#install-on-linux)
 
-**New Windows and Linux installations default to Tela v0.5.23 (cu128), with cu134 also available.** Updating the plugin keeps your current runtime. To upgrade, open **Tela Check Runtime → Update Tela**. [Runtime builds](runtime_release.json)
+**New Windows and Linux installations default to Tela v0.5.24 (cu128), with cu134 also available.** Updating the plugin keeps your current runtime. To upgrade, open **Tela Check Runtime → Update Tela**. [Runtime builds](runtime_release.json)
+
+**Fixed in 0.23.2** · When Windows blocks a folder move during FFmpeg or Tela installation, the plugin retries, then copies and verifies each file. [Issue #17](https://github.com/MieMieeeee/ComfyUI-Mie-Tela/issues/17) includes manual setup instructions for read-only folders.
+
+**New in 0.23.1** · [Six more examples](#generated-examples) show four H3 videos and two Ideogram edits with their input images. Nodes and workflows are unchanged.
+
+## Changes in 0.23.0 · Five new workflows for Tela v0.5.24
+
+Upgrade via **Tela Check Runtime → Update Tela**. Select your own files in the loader nodes. All five examples ran on Windows cu128. We also verified saved Spectral fixed schedules on Windows and Ubuntu under WSL2 with both cu128 and cu134. Existing workflows need no schedule edits.
+
+**Using Spectral**　Tela v0.5.24 supports Spectral only on H3. Disconnect Spectral or set it to `off` for RefVSR, other native latent upscaling or Ideogram Canvas. With Spectral enabled, you can keep the window and guidance nodes at their defaults.
+
+- [Ref2VA Spectral Speed](example_workflows/Tela%20Ref2VA%20Spectral%20Speed%20Pika%20V2.json) also scales reference images and guide videos during coarse steps when dense reference rows account for at least [10%](https://github.com/sfumato-ai/tela/blob/v0.5.24/native/src/models/h3/dit_spectral.cpp#L230) of all rows. With fewer references, `speed` and `on` may behave identically. Choose `speed fixed` for a manual schedule.
+- [LiteCa](example_workflows/Tela%20LiteCa%20V2.json) requires **Tela v0.5.24 or later**. Select `liteca` in **Tela Step Cache Settings**. The example uses a base model with 20 Euler steps. Tela recommends deterministic schedules of at least 10 steps and bypasses LiteCa for stochastic samplers such as LCM.
+- [Ideogram Canvas](example_workflows/Tela%20Ideogram%20Canvas%20V2.json) repaints the white mask region. Disconnect the mask to edit the entire image. The canvas determines the size. Additional reference pictures have separate inputs.
+- [RefVSR for an existing video](example_workflows/Tela%20RefVSR%20Video%20V2.json) and [Ref2VA generation with RefVSR](example_workflows/Tela%20Ref2VA%20RefVSR%20V2.json) both require the paired [TaoMate-RefVSR weights](https://huggingface.co/TaoLiveAIGC/TaoMate-RefVSR). Put `adapter.safetensors` in `models/loras/TaoMate-RefVSR/` and `upsampler.safetensors` in `models/latent_upscale_models/TaoMate-RefVSR/`. The one or two steps in RefVSR Settings control only refinement after upscaling. Keep Native Upscale Settings for Pika 4+2.
+
+**Tela Video Encoding Options** selects `auto`, `h264_nvenc` or `libx264` for video files written directly by Tela. H3 samplers return image frames, so the downstream ComfyUI save node handles encoding.
 
 ### Generated examples
 
@@ -29,7 +46,24 @@ The source clip is on the left. The result on the right uses the same clip and a
 | ![Original yellow cup on the left and edited blue cup with white flowers on the right](assets/viggle-edit.webp) | ![A small robot reaches for a firefly in a field of daisies](assets/fasth3-firefly.webp) |
 | [Ideogram 4.6](example_workflows/Tela%20Ideogram%20Image%20Edit.json) changed the yellow cup in the first frame to a blue cup with white flowers. Viggle Edit used that image as a pin at frame 0. The cup stays blue as it moves, though the flower pattern changes. | [H3 Image Edit](example_workflows/Tela%20H3%20Image%20Edit.json) turned a daytime scene into a moonlit meadow. Ref2VA V2 used the edited image with FastH3 Omni and eight Euler steps to animate the robot chasing a firefly. |
 
-These previews come from local renders. They are downscaled, silent loops at 12 fps. Open the linked example workflows and select your own input files.
+#### H3 · References, continuation and upscaling
+
+| [RefMod · Reuse a saved reference](example_workflows/Tela%20Ref2VA%20RefMod%20V2.json) | [Ref2VA + RefVSR · Generate and upscale](example_workflows/Tela%20Ref2VA%20RefVSR%20V2.json) |
+|---|---|
+| ![A red and yellow tram approaches and passes the camera on a narrow street](assets/examples/refmod-tram.webp) | ![A woman in a white dress turns and walks toward a sunlit courtyard](assets/examples/refvsr-garden.webp) |
+| The tram comes from a saved `tram.safetensors` reference. Ref2VA used Pika 6 with no frame pins. Try your own RefMod file and change the subject in the prompt. | Ref2VA generated the courtyard at 960 × 544 in 20 Euler steps. In the same task, RefVSR doubled the resolution to 1920 × 1088 and refined the result for two steps at denoise 0.5. |
+| **[Segment · Continue across three clips](example_workflows/Tela%20Segment%20Continuation.json)** | **[Two Stage · Refine an existing latent](example_workflows/Tela%20H3%20Two%20Stage%20V2.json)** |
+| ![A boy with a green backpack walks past rows of bread and doughnuts](assets/examples/segment-bakery.webp) | ![A tabby turns from the window to look at the camera](assets/examples/two-stage-cat.webp) |
+| Follow the boy’s stride as the bakery display changes. Each continuation reused 39 frames of video and audio history. The assembled clip runs for 294 frames (12.25 s) at 672 × 384. | Ref2VA generated the cat with Pika 6. The LMS upscaler enlarged the latent, then a separate FL2VA sampler ran three Euler steps at denoise 0.2. This shorter test produced 56 frames at 1344 × 768. |
+
+#### Ideogram 4.6 · From references to a finished image
+
+| Workflow | Input images | Result |
+|---|:---:|:---:|
+| [Image Edit](example_workflows/Tela%20Ideogram%20Image%20Edit.json)<br>Change the cup’s color and pattern<br>736 × 736 | <img src="assets/examples/cup-input.webp" alt="A woman holding a plain yellow cup in a café" width="290"> | <img src="assets/examples/cup-ideogram.webp" alt="The same café scene with a blue cup and a white daisy, used as the first frame for Viggle Edit above" width="290"> |
+| [Multi-Image Composition](example_workflows/Tela%20Ideogram%20Multi-Image%20Composition.json)<br>Furnish an empty room<br>1344 × 768 | <img src="assets/examples/room-input.webp" alt="Empty room" width="180"><br><img src="assets/examples/sofa-input.webp" alt="Leather sofa" width="88"> <img src="assets/examples/table-input.webp" alt="Oak table" width="88"> | <img src="assets/examples/room-composite.webp" alt="Furnished room with the sofa along the right wall and the table on a rug" width="406"> |
+
+All previews come from local runs. Videos are downscaled, silent loops at 12 fps. The links open workflow templates. Use your own inputs and prompts. The runs shown here also used custom sizes, durations or upscalers where noted.
 
 ### Key Features
 
@@ -49,6 +83,10 @@ These previews come from local renders. They are downscaled, silent loops at 12 
 
 [Full capability matrix and runtime requirements](#capability-matrix)
 
+### Changes in 0.22.1 · RefMod references
+
+[Tela RefMod Options](example_workflows/Tela%20Ref2VA%20RefMod%20V2.json) adds saved references to Ref2VA generation without locking frames. Select multiple files with independent strength and copy counts, connect a MiniMaxH3Mod loader, or combine both. Use the `empty latent` branch.
+
 ### Changes in 0.22.0 · Media tools and node controls
 
 - [Tela Check Runtime](#check-and-install-ffmpeg) checks FFmpeg and FFprobe separately. On supported systems, you can install them online or import a verified archive.
@@ -59,7 +97,7 @@ If you saved a development build's workflow after a reference link disappeared, 
 
 ### Changes in 0.21.0 · H3 spectral tracing
 
-**Tela Spectral Settings 🐑** starts sampling at lower latent resolution and returns to the target size for later steps. It requires [Tela v0.5.23](https://github.com/sfumato-ai/tela/releases/tag/v0.5.23). Existing workflows without this node omit the `spectral` parameter.
+**Tela Spectral Settings 🐑** starts sampling at lower latent resolution and returns to the target size for later steps. It requires [Tela v0.5.23](https://github.com/sfumato-ai/tela/releases/tag/v0.5.23) or later. Existing workflows without this node omit the `spectral` parameter.
 
 - [FL2VA text to video](example_workflows/Tela%20FL2VA%20Spectral%20Pika%20V2.json) and [Ref2VA with one picture](example_workflows/Tela%20Ref2VA%20Spectral%20Pika%20V2.json) use six-step Pika, Spark and automatic spectral tracing. Choose a reference image before running Ref2VA.
 - [Crush · Ref2VA motion transfer](example_workflows/Tela%20Ref2VA%20Crush%20Spectral%20Pika%20V2.json) uses [Tela’s official scene](https://github.com/sfumato-ai/tela/blob/v0.5.23/docs/calibration/canonical_scenes.md#L47-L79). Save the [character sheet](https://huggingface.co/datasets/sfumato-ai/tela-showcase/resolve/main/canonical/refs/dama_sheet_final.png) and [guide video](https://huggingface.co/datasets/sfumato-ai/tela-showcase/resolve/main/canonical/guides/guide-crush-3s.mp4) in ComfyUI/input. The clip supplies motion and lip sync. Keep Audio preserves its soundtrack. Toggle Spectral on/off with seed 1489 at 736×1312, 73 frames.
@@ -67,19 +105,20 @@ If you saved a development build's workflow after a reference link disappeared, 
 
 #### Wiring and modes
 
-Chain **Tela Spectral Settings 🐑** through `options` to the H3 sampler or image node. The three modes map to [Tela’s spectral option](https://github.com/sfumato-ai/tela/blob/v0.5.23/docs/cli.md#L1088).
+Chain **Tela Spectral Settings 🐑** through `options` to the H3 sampler or image node. The modes map to [Tela’s spectral option](https://github.com/sfumato-ai/tela/blob/v0.5.24/docs/cli.md#L1101).
 
 | Mode | When to use it | Settings |
 |---|---|---|
 | `on` | Start here for automatic scaling | Tela decides when to switch. The noise threshold `delta` defaults to 0.01. With `min_scale = 0`, v0.5.23 starts at its default of 0.65 per side, rounded to the latent grid |
 | `fixed` | Compare different switch points | Try `0.65@0,1.0@2`. Steps start at 0. The first two steps run at 65% of the target width and height. The remaining four steps of a six-step run use full resolution |
+| `speed` / `speed fixed` | Automatic or manual reference scaling | Requires v0.5.24. Use the same schedule format as `fixed`. Saved fixed schedules are translated for the selected runtime. |
 | `off` | Compare runs without rewiring | Explicitly sends `spectral=off`. Fix the seed and set control after generation to fixed before comparing |
 
-**Disconnect or bypass the node on older runtimes.** In tests on v0.5.20 and v0.5.22, all three modes returned `unknown option 'spectral'`, including `off`. You can also upgrade to v0.5.23 via **Tela Check Runtime → Update Tela**.
+**Disconnect or bypass the node on older runtimes.** In tests on v0.5.20 and v0.5.22, all three modes returned `unknown option 'spectral'`, including `off`. You can also upgrade to v0.5.24 via **Tela Check Runtime → Update Tela**.
 
 - **Spectral or native upscaling?** Spectral adjusts the compute resolution during sampling without an upscaler model. For [Pika 4+2 native upscaling](example_workflows/Tela%20Pika%20Native%20Upscale%20V2.json), use the separate example. Tela rejects the two together.
 - **Refinement and continuation.** Connect Spectral only to the first pass or first segment. A three-segment audio and video continuation ran successfully with Spectral on the first segment and disconnected on the next two. Tela rejected both regular and dynamic video masks when Spectral was also connected to a continuation segment.
-- **Windowing and guidance.** Leave window selection on automatic as in the examples. Force Single Pass sends an explicit window length, which conflicts with Spectral. Automatic selection can also fail if Tela actually splits the render into windows. See [Tela’s option checks](https://github.com/sfumato-ai/tela/blob/v0.5.23/native/src/models/h3/options.cpp#L976-L1001) and [request checks](https://github.com/sfumato-ai/tela/blob/v0.5.23/native/src/models/h3/dit_spectral.cpp#L71-L87) for CFG, SLG and other restrictions. The plugin passes the settings through and reports Tela’s errors.
+- **Windowing and guidance.** Leave Window Frames at 0 and Force Single Pass off. A positive frame count or Force Single Pass sends an explicit window length, which conflicts with Spectral. Tela also rejects automatic windowing if the render actually uses multiple windows. You can keep the default linear guidance with SLG off. Zero-star, TCFG, positive CFG Norm strength and active SLG conflict with Spectral. See [Tela’s option checks](https://github.com/sfumato-ai/tela/blob/v0.5.24/native/src/models/h3/options.cpp#L981-L1007) and [request checks](https://github.com/sfumato-ai/tela/blob/v0.5.24/native/src/models/h3/dit_spectral.cpp#L160-L175). The plugin passes the settings through and reports Tela’s errors.
 
 #### Spectral performance and visual comparison
 
@@ -147,6 +186,10 @@ Open **Tela Check Runtime** to verify the active version. Select **Update Tela**
 
 - **Tela Add LoRA 🐑** adds a new row when you select a file. Each adapter has its own application mode and a strength from −10 to 10. Set the strength to `0` to mute a row or select `none` to remove it.
 - [Ref2VA multimodal references V2](example_workflows/Tela%20Ref2VA%20Sampler%20V2.json) shows how to combine Pika and a character swap LoRA in one node. Existing workflows that chain nodes through `stack` still work.
+- [Ref2VA RefMod V2](example_workflows/Tela%20Ref2VA%20RefMod%20V2.json) reuses saved image, video and audio references without frame locks. Place RefMod `.safetensors` files in `ComfyUI/models/refmods/`, refresh and select a file in **Tela RefMod Options**. Bring your own RefMod and replace the tram in the example prompt.
+  - Selecting a file adds a row. Choose `none` to remove it. Set `strength` from 0 to 1 (0 skips the row) and `copies` from 1 to 10. Each copy uses more reference tokens.
+  - Optionally connect the `mods` output of [MiniMaxH3Mod](https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod) **Load H3 RefMods** or **Load H3 RefMod Axis** to `refmods`. Each node appends the loader's selected members first, followed by its own files. Duplicate references stack. Direct file selection works without the third-party plugin.
+  - Chain `options` into **Tela Ref2VA Sampler V2** for `empty latent` generation, including native upscale. Branch off before this node for separate refinement or continuation replay. Legacy **Persona Pack** still applies only to generation with locked frames.
 
 ### Changes in 0.18.2
 
@@ -186,7 +229,7 @@ Each image loaded in the examples passes through **Resize Image/Mask**. By defau
 
 **Upscaling a single clip**
 
-Open [Tela Pika Native Upscale V2 (recommended 4+2)](example_workflows/Tela%20Pika%20Native%20Upscale%20V2.json) and switch between the first three modes below in **Tela Native Upscale Settings**. Leave the main sampler at `empty latent` and `denoise = 1`. Native upscaling requires Tela v0.5.20, v0.5.22 or v0.5.23 and uses the same checkpoint and LoRAs for both stages.
+Open [Tela Pika Native Upscale V2 (recommended 4+2)](example_workflows/Tela%20Pika%20Native%20Upscale%20V2.json) and switch between the first three modes below in **Tela Native Upscale Settings**. Leave the main sampler at `empty latent` and `denoise = 1`. Native upscaling requires Tela v0.5.20, v0.5.22, v0.5.23 or v0.5.24 and uses the same checkpoint and LoRAs for both stages.
 
 | Goal | Mode or workflow | Key settings |
 | --- | --- | --- |
@@ -230,7 +273,7 @@ All five render nodes can forward VRAM and RAM budgets, GPU Limit and Preload Co
 
 These renders launch separate CLI processes. H3 model residency, TileShare, live previews and native latent upscaling do not apply. On V9, switching to these tasks releases idle H3 workers. Video output files remain available to downstream nodes and the cache. Temporary inputs are cleaned up. Existing single-node workflows still load.
 
-These examples use **Tela v0.5.23**. Restart ComfyUI after upgrading the plugin. Existing H3 graphs keep their connections. Use **Tela Check Runtime → Update Tela** for an older managed runtime. Download the weights separately under each model's access and license terms. Replace example image and video filenames with your own inputs before running.
+These examples use **Tela v0.5.24**. Restart ComfyUI after upgrading the plugin. Existing H3 graphs keep their connections. Use **Tela Check Runtime → Update Tela** for an older managed runtime. Download the weights separately under each model's access and license terms. Replace example image and video filenames with your own inputs before running.
 
 | Goal | Workflow | Settings |
 | --- | --- | --- |
@@ -270,9 +313,9 @@ These examples use **Tela v0.5.23**. Restart ComfyUI after upgrading the plugin.
 | **Two or three standalone audio references** | First-pass Ref2VA. Disconnect Keep Audio to generate sound from multiple reference tracks. | v0.5.8 or newer approved runtime (ABI 5) |
 | **Acceleration LoRAs and AV Latent upscaling** | Stack LoRAs with individual strengths. `auto` picks `fold` or `branch` per checkpoint. Use six-step Pika or refine an upscaled video latent with first-stage audio. | All approved runtimes |
 | **[Host memory and performance tips](#host-memory-and-performance-tips)** | V2 supports codec preloading and a system RAM budget. Sampler logs explain mapped weights, text encoder evictions and LoRA performance. | Preloading works on approved runtimes. Custom RAM budgets require an approved release from v0.5.16 onward. |
-| **Native upscale** | Start FL2VA or Ref2VA V2 from `empty latent`. H3 3D-Conv upscales the latent. Both stages share the model and LoRAs. | v0.5.20, v0.5.22 and v0.5.23 |
-| **[Segment Sampler audio and video continuation](SEGMENT_API.md)** | Connect the previous AV latent and select `audio_video` to continue both streams together. Dynamic masks and separate replay models still generate audio first. | One render on v0.5.20, v0.5.22 and v0.5.23, two on v0.5.19 |
-| **[Model residency](#model-residency)** | Reuse loaded model weights across video jobs and between the first pass and refinement when their model configurations match and VRAM allows. Tela releases VRAM when ComfyUI needs it. The policy is saved with the workflow. | v0.5.19, v0.5.20, v0.5.22 or v0.5.23 (ABI 5) and compatible ComfyUI memory management |
+| **Native upscale** | Start FL2VA or Ref2VA V2 from `empty latent`. H3 3D-Conv upscales the latent. Both stages share the model and LoRAs. | v0.5.20, v0.5.22, v0.5.23 and v0.5.24 |
+| **[Segment Sampler audio and video continuation](SEGMENT_API.md)** | Connect the previous AV latent and select `audio_video` to continue both streams together. Dynamic masks and separate replay models still generate audio first. | One render on v0.5.20, v0.5.22, v0.5.23 and v0.5.24, two on v0.5.19 |
+| **[Model residency](#model-residency)** | Reuse loaded model weights across video jobs and between the first pass and refinement when their model configurations match and VRAM allows. Tela releases VRAM when ComfyUI needs it. The policy is saved with the workflow. | v0.5.19, v0.5.20, v0.5.22, v0.5.23 or v0.5.24 (ABI 5) and compatible ComfyUI memory management |
 | **Sampler, scheduler, and custom `SIGMAS`** | Select `euler`, `lcm`, `piflow`, or the `pika_6` preset on V2. Connect `KSamplerSelect` for `res_multistep`. With multiple windows, use `pin` for this sampler. | `res_multistep` requires v0.5.8 or newer approved runtime (ABI 5) |
 | **VRAM budget and Spark-H3 attention** | First pass and refinement. The default VRAM budget is `auto`. V2 offers presets and a `Custom` mode for values such as 7230 MB. | All approved runtimes |
 | **Window settings and Force Single Pass** | First pass. V2 exposes length, overlap, blend, RoPE, warm-up and carry. | Warm-up and custom carry require v0.5.1 or newer approved runtime (ABI 4 or 5) |
@@ -340,7 +383,7 @@ The temporal mask protects existing video latents during sampling. The video VAE
 
 For a segmented second pass, connect the preceding shot's **refined Video Latent** to **previous** and the current shot's **upscaled AV Latent** to **target_av**. Enable **keep_target_video** and feed the result to the FL2VA or Ref2VA sampler in `input latent` mode. The mask locks the overlap during refinement, while the remaining frames start from the upscaled first pass. Trim the duplicate history before decoding the joined video.
 
-To give the video VAE temporal context on both sides of each join, concatenate the video latents before decoding. Keep all of shot A. Use **LatentCut** on the `t` axis to skip the overlapping prefix of shot B, then append its new portion with **LatentConcat** on `t`. Repeat for subsequent shots. For N history frames, skip `2 + 5 × ((N − 5) / 17)` latent time steps. A 22-frame overlap uses 7 steps. Run **VAE Decode** on the full timeline and use the audio output of **Tela Join H3 Segments**. With Tela v0.5.20, v0.5.22 and v0.5.23 INT8 weights, use an INT8 ConvRot video VAE for native first-pass rendering. Continuation and final decoding can use a separate ComfyUI-compatible FP16 video VAE.
+To give the video VAE temporal context on both sides of each join, concatenate the video latents before decoding. Keep all of shot A. Use **LatentCut** on the `t` axis to skip the overlapping prefix of shot B, then append its new portion with **LatentConcat** on `t`. Repeat for subsequent shots. For N history frames, skip `2 + 5 × ((N − 5) / 17)` latent time steps. A 22-frame overlap uses 7 steps. Run **VAE Decode** on the full timeline and use the audio output of **Tela Join H3 Segments**. With Tela v0.5.20, v0.5.22, v0.5.23 and v0.5.24 INT8 weights, use an INT8 ConvRot video VAE for native first-pass rendering. Continuation and final decoding can use a separate ComfyUI-compatible FP16 video VAE.
 
 ## When to use Tela Segment Sampler 🐑
 
@@ -350,11 +393,11 @@ For direct video output, choose **Tela FL2VA Sampler** or **Tela Ref2VA Sampler*
 
 [Open the two-segment Rooftop Chase example](example_workflows/Tela%20Segment%20Sampler.json). Select your local FL2VA weights, 8-step LoRA and FP16 video VAE for decoding. No source footage is needed. Both segments run for 124 frames. A’s `av_latent` feeds B’s `previous`. One integer controls both the history in B and the trim in **Tela Join H3 Segments**. The default 22-frame overlap gives a 226-frame MP4 at 24 fps (9.42 seconds). Try 5 or 39 frames to compare.
 
-**Continue motion with fresh audio.** B defaults to `video_only`. Connect A’s video or AV latent to B’s `previous`. With Tela v0.5.20, v0.5.22 and v0.5.23, shared model settings, drift control set to `off` or `anchor`, and Keep Audio disconnected, B automatically generates picture and sound in one render. The Audio VAE encodes silence for the overlap. Trim the overlap when joining and plan dialogue for the remaining frames.
+**Continue motion with fresh audio.** B defaults to `video_only`. Connect A’s video or AV latent to B’s `previous`. With Tela v0.5.20, v0.5.22, v0.5.23 and v0.5.24, shared model settings, drift control set to `off` or `anchor`, and Keep Audio disconnected, B automatically generates picture and sound in one render. The Audio VAE encodes silence for the overlap. Trim the overlap when joining and plan dialogue for the remaining frames.
 
 Existing workflows need no rewiring. Older runtimes, different continuation models and Keep Audio still use a fixed soundtrack before the masked picture pass. Dynamic masks still run step by step. The new sampling path can produce different results with the same seed.
 
-**Continue picture and sound.** Connect A’s `av_latent` to B’s `previous`, select `audio_video` and try 39 frames (1.625 s). Tela v0.5.20, v0.5.22 and v0.5.23 lock the overlapping video and audio latents and generate the rest in one render. Use `audio_only` for a new picture with continuing sound. Both require the previous AV latent. Leave Keep Audio disconnected. Listen for changes in dialogue and music even when the latent overlap is exact. Refinement keeps this segment’s first-pass audio.
+**Continue picture and sound.** Connect A’s `av_latent` to B’s `previous`, select `audio_video` and try 39 frames (1.625 s). Tela v0.5.20, v0.5.22, v0.5.23 and v0.5.24 lock the overlapping video and audio latents and generate the rest in one render. Use `audio_only` for a new picture with continuing sound. Both require the previous AV latent. Leave Keep Audio disconnected. Listen for changes in dialogue and music even when the latent overlap is exact. Refinement keeps this segment’s first-pass audio.
 
 **Ref2VA voice references.** With a picture or guide video, single-render continuation accepts up to three voice clips, including in `audio_only`. Keep the same model settings for `audio_video`. Changing just the video VAE in `continuation_model` switches to a separate pass. You can still choose a different VAE for final decoding. On v0.5.19, with a separate continuation model, or with dynamic masks, audio history uses a fixed track and cannot share that input with voice references.
 
@@ -422,7 +465,7 @@ Click **Check Runtime** and look for `Model residency`. `Available in Automatic 
 
 Before each render the plugin checks for loaded ComfyUI models and frees memory on the resident worker’s GPU. The sampler reuses VAEs within a segment, then releases its local references. The plugin does not keep a global copy of the text encoder.
 
-For Tela v0.5.19, v0.5.20, v0.5.22 or v0.5.23 with a compatible ComfyUI memory manager, **Automatic** (default) keeps the video sampler’s worker and model between jobs when VRAM permits. **Release After Run** closes the worker after each sample. Older workflows using `Follow Server Default` now use Automatic. If you previously set `MIE_TELA_RESIDENCY=release`, select Release After Run in the workflow.
+For Tela v0.5.19, v0.5.20, v0.5.22, v0.5.23 or v0.5.24 with a compatible ComfyUI memory manager, **Automatic** (default) keeps the video sampler’s worker and model between jobs when VRAM permits. **Release After Run** closes the worker after each sample. Older workflows using `Follow Server Default` now use Automatic. If you previously set `MIE_TELA_RESIDENCY=release`, select Release After Run in the workflow.
 
 ComfyUI may reclaim VRAM to load the text encoder, upscaler or VAE. If Tela does not confirm release within 15 seconds, the plugin logs `Could not park Tela; closing worker` and shuts down the worker. The next sample reloads the model. Check the final job status if you see this warning. If each segment waits for memory reclamation, try **Release After Run**.
 
@@ -470,7 +513,7 @@ With the same seed, the kitten’s final pose differed slightly between `branch`
 ## Install on Windows
 
 1. In the **Mie V9 launcher** or **ComfyUI Manager**, install from the Git URL [MieMieeeee/ComfyUI-Mie-Tela](https://github.com/MieMieeeee/ComfyUI-Mie-Tela.git). The manager runs the plugin’s install script. Depending on your Manager settings, it may run during the next ComfyUI startup.
-2. The installer downloads and verifies the approved official Windows x64 package, currently **v0.5.23 (cu128)**. Installed runtimes are stored by version under `.runtime/`.
+2. The installer downloads and verifies the approved official Windows x64 package, currently **v0.5.24 (cu128)**. Installed runtimes are stored by version under `.runtime/`.
 3. Start ComfyUI, add **Tela Check Runtime 🐑**, and click **Check Runtime**. The node checks the installed files and launches Tela to verify CUDA on the current ComfyUI server. If the runtime is missing, open **Update Tela** for download and installation options. When it reports **Runtime ready**, import an example workflow and select your models and references.
 
 For a manual Git installation, clone the plugin into `ComfyUI/custom_nodes` and run `python install.py` from the plugin folder using ComfyUI’s Python. For a standard Windows portable layout, use the following command from the plugin folder.
@@ -481,14 +524,14 @@ For a manual Git installation, clone the plugin into `ComfyUI/custom_nodes` and 
 
 ### If the automatic download is slow or fails
 
-1. If Python reports a TLS error or the download stalls, end the current attempt and download `tela-windows-x86_64.zip` for a version supported by your installed plugin. The unsuffixed archive is the cu128 build. The Quark Drive mirror is updated with new Windows and Linux packages. [Tela v0.5.23 release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.23) · [Quark Drive offline packages](https://pan.quark.cn/s/bdd6b7526ce2)
+1. If Python reports a TLS error or the download stalls, end the current attempt and download `tela-windows-x86_64.zip` for a version supported by your installed plugin. The unsuffixed archive is the cu128 build. The Quark Drive mirror is updated with new Windows and Linux packages. [Tela v0.5.24 release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.24) · [Quark Drive offline packages](https://pan.quark.cn/s/bdd6b7526ce2)
 2. Place the intact ZIP in the **plugin root**, next to `install.py`. Leave files from the failed attempt alone.
-3. Restart ComfyUI. For a first offline installation, use **v0.5.23 cu128** with the exact filename above. Startup checks the archive against approved SHA-256 hashes and keeps an existing working managed installation. To upgrade or switch to cu134, use **Tela Check Runtime 🐑 → Update Tela**.
+3. Restart ComfyUI. For a first offline installation, use **v0.5.24 cu128** with the exact filename above. Startup checks the archive against approved SHA-256 hashes and keeps an existing working managed installation. To upgrade or switch to cu134, use **Tela Check Runtime 🐑 → Update Tela**.
 
 ## Install on Linux
 
 1. Install the plugin with **ComfyUI Manager** or clone it into `ComfyUI/custom_nodes`. For a manual installation, activate ComfyUI’s Python environment and run `python install.py` from the plugin directory.
-2. A fresh installation downloads and verifies **Tela v0.5.23 (cu128)**. For offline installation, place the v0.5.23 `tela-linux-x86_64.tar.gz` archive intact next to `install.py` and restart ComfyUI. Use the same offline steps if your Python environment reports a TLS certificate error. [Tela v0.5.23 official release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.23) · [Quark Drive offline packages](https://pan.quark.cn/s/bdd6b7526ce2)
+2. A fresh installation downloads and verifies **Tela v0.5.24 (cu128)**. For offline installation, place the v0.5.24 `tela-linux-x86_64.tar.gz` archive intact next to `install.py` and restart ComfyUI. Use the same offline steps if your Python environment reports a TLS certificate error. [Tela v0.5.24 official release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.24) · [Quark Drive offline packages](https://pan.quark.cn/s/bdd6b7526ce2)
 3. Add **Tela Check Runtime 🐑** and click **Check Runtime** to verify CUDA before running a workflow.
 
 ### Use a local runtime
@@ -502,7 +545,7 @@ For a manual Git installation, clone the plugin into `ComfyUI/custom_nodes` and 
 
 For headless servers or Linux without Tk, set `TELA_EXECUTABLE` to the executable before starting ComfyUI. It takes precedence over the picker. Manage updates yourself while a manual runtime is selected.
 
-**ARM64 and other architectures are experimental and manual only.** Windows and Linux builds must match a listed version and ABI, and the native library must match the Python process architecture. Automatic installation remains x86_64 only. ARM64 hardware has not been tested. On Windows, Tela 0.5.23 uses `tela.dll` for H3 and does not require `h3.dll`.
+**ARM64 and other architectures are experimental and manual only.** Windows and Linux builds must match a listed version and ABI, and the native library must match the Python process architecture. Automatic installation remains x86_64 only. ARM64 hardware has not been tested. On Windows, Tela 0.5.24 uses `tela.dll` for H3 and does not require `h3.dll`.
 
 ## Check and install FFmpeg
 
@@ -517,11 +560,13 @@ When tools are missing on Windows or Linux x86_64, choose one of the following a
 
 Both paths verify SHA-256 and test both tools before installing under the plugin’s `.runtime/ffmpeg/` directory. The tools survive Tela version changes and leave the system PATH untouched. For manual setup, place both binaries in `.runtime/ffmpeg/bin/` and grant execute permission on Linux. The plugin checks absolute `TELA_FFMPEG` and `TELA_FFPROBE` overrides first, followed by the server PATH, the Tela executable directory and plugin-managed tools. Keep the standard filenames for older Tela builds. Restart ComfyUI after changing system environment variables manually.
 
+If Windows blocks a directory move, the installer retries, then copies the files into a new directory and verifies each SHA-256 checksum. This applies to both FFmpeg and Tela. If access is still denied, check that the ComfyUI account can write and delete files there. You can also copy `ffmpeg.exe` and `ffprobe.exe` from the archive directly into the plugin’s `.runtime/ffmpeg/bin/` folder and click **Check Runtime**. For a read-only plugin folder, use a local directory, set the two overrides above and restart ComfyUI.
+
 ## Update Tela
 
 The upstream runtime changed its license in Tela v0.5.2. See the terms for the version you run. [Tela v0.5.1 license](https://github.com/sfumato-ai/tela/blob/v0.5.1/LICENSE) · [Tela v0.5.8 BSL 1.1 license](https://github.com/sfumato-ai/tela/blob/v0.5.8/LICENSE)
 
-On Windows and Linux, **Update Tela** lets you select a CUDA build and defaults to the active one. New installations start with cu128. To select cu134, the NVIDIA driver must report CUDA 13.0 or later (R580+). The plugin checks the driver before downloading and verifies that the new runtime can initialize CUDA before activating it. For an offline cu134 update, place the matching archive in the plugin root (`tela-windows-x86_64-cu134.zip` or `tela-linux-x86_64-cu134.tar.gz`), select cu134 and click **Install / update**. [Official Tela archives and driver requirements](https://github.com/sfumato-ai/tela/releases/tag/v0.5.23)
+On Windows and Linux, **Update Tela** lets you select a CUDA build and defaults to the active one. New installations start with cu128. To select cu134, the NVIDIA driver must report CUDA 13.0 or later (R580+). The plugin checks the driver before downloading and verifies that the new runtime can initialize CUDA before activating it. For an offline cu134 update, place the matching archive in the plugin root (`tela-windows-x86_64-cu134.zip` or `tela-linux-x86_64-cu134.tar.gz`), select cu134 and click **Install / update**. [Official Tela archives and driver requirements](https://github.com/sfumato-ai/tela/releases/tag/v0.5.24)
 
 Click **Update Tela** in **Tela Check Runtime 🐑**, or run `python install.py --update` from the plugin directory, to install the newest release approved for your platform in the plugin manifest. New Tela versions become available once the plugin's manifest includes them. Routine ComfyUI Manager updates keep the selected runtime while it remains approved. Switching runtime versions causes workflows to rerun and can change the result for a fixed seed.
 
@@ -704,12 +749,4 @@ The first-and-last-frame example uses **Ref2VA** for both passes. Replace the tw
 Run `python -m unittest discover -s tests -v` from the plugin root.
 Run `node tests/test_workflows.mjs` to check example links, V1 widget migration and image model paths.
 
-For browser checks, start an isolated ComfyUI instance with this plugin. Replace the URL below with its address.
-
-```shell
-python -m pip install playwright
-python -m playwright install chromium
-python tests/check_media_workflows.py http://127.0.0.1:18774
-```
-
-The script loads, saves and reloads current and 0.21.0 Viggle and Ideogram templates, checking links and API inputs without submitting a render. It tries Playwright Chromium first, then system Chrome. If Git history lacks commit `5799ce9`, pass the 0.21.0 `example_workflows` directory after the URL.
+For browser checks, start an isolated ComfyUI instance wit

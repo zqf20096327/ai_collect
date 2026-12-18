@@ -641,8 +641,7 @@ Every idea is welcome, respected, and thoughtfully considered. Together, we can 
 
 <br>
 
-### <p align="center"> <img src="https://github.com/user-attachments/assets/517fc573-7607-4c5d-82a7-38383cc0537d" />
-
+### <p align="center"> <img src="https://github.com/user-attachments/assets/9100eed9-ba9b-4c1d-b685-06c66c3b85b1" />
 
 <br><br>
 
@@ -657,4 +656,4 @@ Every idea is welcome, respected, and thoughtfully considered. Together, we can 
   
 #
  
-##### <p align="center">Copyright 2026 Mindful-AI-Assistants. Code released under the  [MIT license.](https://github.com/Mindful-AI-Assistants/CDIA-Entrepreneurship-Soft-Skills-PUC-SP/blob/21961c2693169d461c6e05900e3d25e28a292297/LICENSE)
+##### <p align="center">Copyright 2027 Mindful-AI-Assistants. Code released under the  [MIT license.](https://github.com/Mindful-AI-Assistants/CDIA-Entrepreneurship-Soft-Skills-PUC-SP/blob/21961c2693169d461c6e05900e3d25e28a292297/LICENSE)

@@ -59,4 +59,4 @@
 仓库中的原创代码及原创文档采用 [MIT License](https://opensource.org/license/mit)；课程 PPT、第三方数据集及其他非原创材料不在该许可范围内，仍适用其各自的版权和使用条款。
 
 ---
-*Anonymized course archive.*
+*同济大学数据科学与大数据技术专业课程资料整理 — [@YAN-LIU05](https://github.com/YAN-LIU05)*

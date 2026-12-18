@@ -100,6 +100,11 @@ If you need to find a fact from a long chat again, fact memory does that better:
 
 ## Quickstart
 
+In a Python app, with no server to run, model or account (macOS, and Linux with glibc 2.39+; keyword search, and
+nothing leaves the machine once the server is downloaded on first use): `pip install "ampup-memory[local]"`, then
+`from ampup_memory import Memory; m = Memory(); m.add("..."); m.search("...")`
+([more](clients/sdk/python/README.md#run-it-in-process)). For coding agents and the full engine:
+
 ### 1. Install
 
 ```bash
@@ -108,7 +113,8 @@ curl -fsSL https://raw.githubusercontent.com/A79-ai/ampup-memory/main/install.sh
 
 This puts `ampup-memory` (the server and CLI) and `ampup-memory-client` (the agent side) in `~/.local/bin`. It runs
 on macOS 13.4 or newer (Apple Silicon or Intel) and on Linux with glibc 2.39 or newer (Ubuntu 24.04, Debian 13, or
-newer). Other ways to install, including Windows, are [below](#other-ways-to-install).
+newer); on an older Linux, run the [Docker image](#other-ways-to-install). Other ways to install, including Windows,
+are [below](#other-ways-to-install).
 
 ### 2. Index your Claude Code sessions and open the UI
 
@@ -118,6 +124,8 @@ a memory you can open in your browser:
 ```bash
 # Start the memory on this machine. AMPUP_MEMORY_LLM=claude runs its model calls through the
 # Claude Code you're signed in to, so there's no API key to set.
+# With no AMPUP_MEMORY_LLM, provider key or saved choice, the model is off and nothing is extracted;
+# a first run at a terminal asks which to use.
 AMPUP_MEMORY_LLM=claude ampup-memory serve --local --background   # data in ~/.ampup-memory
 
 # Index your Claude Code sessions (~/.claude/projects, the last 30 days)
@@ -200,6 +208,24 @@ server under WSL 2 (Ubuntu 24.04 or newer) or use the hosted memory.
 **Just the client.** `AMPUP_MEMORY_INSTALL=client` makes the installer fetch only `ampup-memory-client`. On Linux
 that needs glibc 2.28 or newer.
 
+**Docker**, for Linux without glibc 2.39 (Ubuntu 22.04, Debian 12, RHEL 9, ...). Each server release is also
+`ghcr.io/a79-ai/ampup-memory` (linux/amd64 and linux/arm64), the same server with the embedding model inside, so it
+downloads nothing to run:
+
+```bash
+docker run -d --name ampup-memory --restart unless-stopped --network host \
+  -v ampup-memory:/data ghcr.io/a79-ai/ampup-memory   # serve --local /data, http://127.0.0.1:8080
+```
+
+It runs `serve --local /data`: the memory lives in the `ampup-memory` volume, and like every local server it answers
+only on 127.0.0.1 with no sign-in, which is why it shares the host's network (`-p` can't reach it). For it to learn
+facts and advice, give it a model: an Ollama on the host with `-e AMPUP_MEMORY_LLM=ollama`, or `-e
+OPENROUTER_API_KEY=...` (add `-e AMPUP_MEMORY_EMBED=local` to keep embedding with the model inside)
+([models](docs/guide/configuration.md#models)). `serve --local /data org 8090` after the image name serves on another
+port. A release's tag pins it (`ghcr.io/a79-ai/ampup-memory:v<version>`); `:latest` is the newest release.
+A team's server on a catalog, with sign-in, runs from the same image as `serve org 8080` with `-p 8080:8080 -e
+AMPUP_MEMORY_SERVE_BIND=0.0.0.0` and its catalog's settings ([self-hosting](docs/guide/self-hosting.md)).
+
 **What's downloaded later.** The installed server is a slim build. On first use it fetches only what a machine needs,
 each file checked against its sha256 and kept under `~/.ampup-memory`: ONNX Runtime for local embeddings (search
 ranks by keyword until then), and the cloud build when a command needs cloud storage (`AMPUP_MEMORY_PLATFORM` set to
@@ -236,6 +262,8 @@ AMPUP_MEMORY_LLM=claude ampup-memory serve --local    # http://127.0.0.1:8080; t
 # or with a key: OPENROUTER_API_KEY=... ampup-memory serve --local
 claude mcp add --transport http ampup-memory http://localhost:8080/mcp
 ```
+
+`curl -s localhost:8080/ready` returns `{"ready":true,...}` once the server is ready for requests.
 
 `--local` needs no Docker, catalog service or sign-in, and listens only on 127.0.0.1. Anthropic, OpenAI, Gemini,
 Codex, Bedrock, Vertex AI, any OpenAI-compatible endpoint and Ollama also work

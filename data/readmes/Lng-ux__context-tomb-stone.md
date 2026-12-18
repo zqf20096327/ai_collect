@@ -95,15 +95,16 @@ Inside DeepSeek Harness there is an even cleaner layer: don't touch the request 
 
 ### 1. When it moves
 
-Three triggers, all **on demand — no background polling, no periodic scan**:
+Four triggers, all **on demand — no background polling, no periodic scan**:
 
-| When | Who triggers | Cost |
+| When | Who triggers | Notes |
 | :-- | :-- | :-- |
-| Right after a tool returns | native hooks / the DSH plugin (`ctm_compact`) | smallest — that turn is recomputed anyway |
-| Just before compaction | prefix proxy / launcher | shares the compaction request |
-| Manually | `ctm_compact` from DSH; otherwise the request boundary in `ctm proxy` | whatever you asked for |
+| Right after a tool returns | native hooks (Claude Code / Gemini CLI) | rewritten once before the client stores it; that turn is recomputed anyway |
+| After the nudge | DSH plugin: the `agent/pre-step` observer speaks once growth reaches 60 KB and cooldown + fold gate pass; the model calls `ctm_compact` | the nudge only speaks; moving is still the model's call |
+| When a request arrives | `ctm proxy` / `ctm run` | rewritten at the door per budget; `--fold-aware` rides billion-context's fold |
+| Manually | `ctm_compact` in DSH | whatever you asked for |
 
-Only **tool results** are ever moved. User messages and model replies are never touched.
+When billion-context is around, the session-layer gate allows a move only after its `foldCount` has gone up (one chance refreshed per fold); when bili is absent or cannot report, the gate stands aside and the reminder's own growth step drives. Only **tool results** are ever moved. User messages and model replies are never touched.
 
 ### 2. How much moves
 
@@ -228,7 +229,7 @@ The plugin layer is cleaner (no network, no certificates, no address rewriting),
 | Operation | lossy summary, needs a model to write it | original moved out + tombstone, **no summary** |
 | Applied at | view rewritten at request assembly | session surface (plugin) / request body (proxy) |
 | Retrieval | irreversible | `ctm show <id>`, byte-exact |
-| Cache cost | mid-history edit, must recompute | hook layer edits the fresh block, ~free |
+| Cache cost | mid-history edit, must recompute | a break too; the DSH layer rides billion-context's fold |
 | Extra cost | summary tokens | zero model calls, zero tokens |
 | Stacking | runs second | runs first; together: 43% more moved across 45 real sessions |
 
@@ -238,10 +239,10 @@ The DSH plugin adds one `agent/pre-step` observer. Each step it measures how man
 
 1. **growth**: at least 60 KB (about 17.8k tokens) of new tool output has accumulated since the previous nudge - a fixed step, independent of window size, deliberately below billion-context's own fold floor so the nudge arrives before it folds;
 2. **cooldown**: at least 20 model steps **and** 10 minutes have passed since the previous nudge (counted per session);
-3. **something left to move**: net-gainable bytes are still >= 64 KB (the same `minNetGain` filter the mover uses - movable-but-unprofitable blocks do not count);
-4. **fold gate**: billion-context must be ready for a move - the reminder shares the exact gate with `ctm_compact`, and only asks (never advances its baseline), so it does not cry wolf when the compact call would be rejected. A near-limit session can bypass this gate.
+3. **something left to move**: net-gainable bytes are above zero (the same `minNetGain` filter the mover uses - movable-but-unprofitable blocks do not count);
+4. **fold gate**: billion-context must be ready for a move — the reminder shares the exact gate with `ctm_compact` and only peeks (it does not spend the chance); it records the fold only when it actually speaks. A near-limit session can bypass this gate.
 
-One override: when tool output already fills **60% or more** of the context window, it speaks even if the growth step has not been reached.
+One override: when tool output already fills **60% or more** of the context window and at least 64 KB is net-gainable, it speaks even if the growth step has not been reached.
 
 When it does speak, it appends a single `<system-reminder>` line to the tail of that step's messages; older copies are stripped on the next step, so at most one stays in history. Whether anything actually moves is still the model's call via `ctm_compact` - the nudge never touches a tool result itself.
 
@@ -253,11 +254,16 @@ When it does speak, it appends a single `<system-reminder>` line to the tail of 
 
 This observer exists only in the DSH plugin; the proxy, hooks and log recovery do not need it.
 
-### 10. Fold-aware mode (opt-in): move on the turn billion-context folds
+### 10. Fold-aware mode (DSH plugin layer on by default; proxy opt-in): move on the turn billion-context folds
 
 Every new tombstone costs one extra cache re-pay, starting at that point in history. billion-context pays the same tax, but in small steps: its fold is triggered by the growth of **new** tokens since the previous fold (a flat 50,000-token step plus a total-size gate of about 22,500), so its re-pay is amortised and the usage curve stays smooth.
 
-Fold-aware mode rides billion-context's own fold instead of predicting it. It asks the local billion-context for the live session's `foldCount` and refreshes one move opportunity whenever that count goes up — the moment its history has been compacted anyway. The extra cache re-pay for the mid-history seam overlaps the re-pay folding already costs; on every other turn not a byte is touched. Tombstones already in the ledger keep being re-applied every turn (stepping them back to raw text would break the cache). An early guess is worse than waiting: it opens a seam that folding has already paid for, so the gate watches the fact, not an estimated threshold.
+Fold-aware mode does not predict folds; it watches the fact: it asks the local billion-context for the live session's `foldCount` and refreshes one move opportunity whenever that count goes up. An early guess is worse than waiting — it opens a seam folding has not paid for, so the gate watches the fact, not an estimated threshold. Tombstones already in the ledger keep being re-applied every turn (stepping them back to raw text would break the cache).
+
+"Riding the fold" means two different things at the two layers:
+
+- **Proxy layer (`ctm proxy --fold-aware`)**: in the same outbound request the tombstone is swapped first and billion-context folds right after — both rewrites land in one request, so upstream pays one cache break. That is genuinely the same seam.
+- **Session layer (DSH plugin, on by default)**: `ctm_compact` edits the session surface, which only goes out with the next request; by the time we see `foldCount` go up, the fold already happened on the previous request. So strictly it is two consecutive breaks — one on the fold turn (already paid anyway), one on the move turn (extra). Not the same seam; but it is one extra break only, after which the same text reuses the same tombstone byte-for-byte and things settle once billion-context folds again.
 
 The DSH plugin layer uses the same ride-the-fold gate, applied to session records instead of request bodies. Before `ctm_compact` swaps anything, the plugin asks the local billion-context at `/__bili/sessions` for the live session (matched by DSH session id, falling back to the most recently active by the real ISO `lastSeen` field) and compares today's foldCount with the one it last saw. New tombstones are allowed when that count has gone up since the last move; the reminder peeks at the same gate without spending it (it can say "now is a good time" but cannot consume the chance; only when it actually speaks does it record the fold), while the real `ctm_compact` spends it with `consume=true`. The reminder and the mover keep separate nudgedFold / movedFold markers so they never steal each other's turn. First sight of a session (or a bili restart where the count drops) only sets a baseline — folds that happened before the plugin arrived do not count. If billion-context is not running or does not know the session, the gate steps aside and the move proceeds: the plugin is self-contained, folding is only a ride. Pass `force: true` to bypass the gate, or set `CTM_FOLD_AWARE=0` to disable it.
 
@@ -419,24 +425,40 @@ Zed, Cursor, Trae IDE and amp have no rewrite hook and no stable baseURL seam. W
 
 ---
 
-### Verified in six real harnesses (2026-12-05)
+### Verified: five harnesses re-run (2026-12-18)
 
-Each of the six was run in its own Docker container (`node:22-bookworm`) against a fake upstream, one round of "tool output → next request", to see the tombstone land in the context:
+`npm test` passes 22 scripts / 99 assertions. Then each of the five goes into Docker (`node:22-bookworm`), pointed at a fake upstream, for one "tool output → next request" round — all via the `/ctm/` prefix → `ctm proxy`:
 
-| Client | Way in | What we saw |
+| Client | Requests | Request sizes | Tombstone shows up in |
+| --- | --- | --- | --- |
+| Claude Code | 2 | 87,478 → 87,938 B | round 2 `tool_result.content` |
+| Codex CLI | 2 | 40,452 → 40,941 B | round 2 `function_call_output.output` |
+| Gemini CLI | 2 | 46,923 → 47,508 B | round 2 `functionResponse.response.output` |
+| Qwen Code | 4 (first is 0 B) | 0 → 49,502 → 49,953 → 26,835 B | rounds 3 and 4, `content[].text` |
+| opencode | 4 (first is 0 B) | 0 → 2,467 → 29,925 → 30,375 B | round 4 `content` |
+| DeepSeek Harness | real machine | 496 entries / ~465k tokens in one session | native plugin `ctm_compact` |
+
+All five exited 0; the proxy and fake-upstream logs have zero errors.
+
+<details>
+<summary>First run (2026-12-05, hooks / baseURL mixed)</summary>
+
+| Client | Wiring | Result |
 | --- | --- | --- |
-| Claude Code | hook (`PostToolUse`) | 104.3 KB tool result → 87.9 KB request body; the `tool_result` carries the tombstone |
-| Codex CLI 0.174 | base URL (Responses) | `function_call_output` 12 KB → a 157-char tombstone |
-| Gemini CLI | hook (`AfterTool`) / base URL | 63.8 KB → 47.5 KB; `functionResponse.response.output` swapped |
-| Qwen Code | base URL (chat completions) | one block moved in each of two rounds; tombstone inside `content: [{type:'text'}]` |
-| opencode | base URL (chat completions) | tombstone present in a 30.5 KB request |
-| DeepSeek Harness | native plugin | desktop app, won't fit in a container; verified on a real machine (496 blocks, ~465 K tokens in one session) |
+| Claude Code | hook (`PostToolUse`) | 104.3 KB tool output → 87.9 KB request body, `tool_result` carries the tombstone |
+| Codex CLI 0.174 | baseURL (Responses) | `function_call_output` 12 KB → 157-char tombstone |
+| Gemini CLI | hook (`AfterTool`) / baseURL | 63.8 KB → 47.5 KB, `functionResponse.response.output` replaced |
+| Qwen Code | baseURL (chat completions) | one block per round, tombstone inside `content: [{type:'text'}]` |
+| opencode | baseURL (chat completions) | 30.5 KB request carries a tombstone |
+| DeepSeek Harness | native plugin | desktop app, not in the container; verified on this machine (496 entries / ~465k tokens in one session) |
+
+</details>
 
 ## Parameters
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
-| `--keep-bytes` | 256 KB (262,144 bytes) | how many bytes of tool output to keep per session |
+| `--keep-bytes` | 256 KB (262,144 bytes) for the proxy/launcher; the DSH plugin derives it from the window when omitted | how many bytes of tool output to keep per session |
 | `--min-block` | 512 B | smallest single block worth moving |
 | `--preserve-recent` | 6 results | keep the newest 6 results untouched |
 | `--mitm-hosts a,b` | empty | **add** hosts to decrypt (the 8 defaults stay) |

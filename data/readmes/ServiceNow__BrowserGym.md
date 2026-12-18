@@ -93,6 +93,13 @@ cd BrowserGym
 make install
 ```
 
+The actions used by the CI workflows are recorded in `.github/workflows/actions.lock`, GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).
+After changing a `uses:` line under `.github/workflows/` or `.github/actions/`, refresh it with the [actions-lock extension](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) of the GitHub CLI and commit it with the change:
+```sh
+gh extension install github/gh-actions-lock  # once
+gh actions-lock
+```
+
 Contributions are welcome! 😊
 
 ## 🏋 Usage
@@ -164,7 +171,7 @@ print("\n".join(env_ids))
 VisualWebArena
 ```python
 import gymnasium as gym
-import browsergym.webarena  # register webarena tasks as gym environments
+import browsergym.visualwebarena  # register visualwebarena tasks as gym environments
 
 # start a visualwebarena task
 env = gym.make("browsergym/visualwebarena.721")
@@ -178,14 +185,14 @@ print("\n".join(env_ids))
 AssistantBench
 ```python
 import gymnasium as gym
-import browsergym.workarena  # register assistantbench tasks as gym environments
+import browsergym.assistantbench  # register assistantbench tasks as gym environments
 
 # start an assistantbench task
 env = gym.make("browsergym/assistantbench.validation.3")
 ...
 
 # list all the available assistantbench tasks
-env_ids = [id for id in gym.envs.registry.keys() if id.startswith("browsergym/workarena")]
+env_ids = [id for id in gym.envs.registry.keys() if id.startswith("browsergym/assistantbench")]
 print("\n".join(env_ids))
 ```
 

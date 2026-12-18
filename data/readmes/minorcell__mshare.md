@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/minorcell/mshare"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" /></a>
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/@minorcell/mshare"><img src="https://img.shields.io/npm/v/@minorcell/mshare?color=18181B" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/@minorcell/mshare"><img src="https://img.shields.io/npm/dt/@minorcell/mshare?color=18181B" alt="npm downloads" /></a>
   <a href="https://github.com/minorcell/mshare/actions/workflows/ci.yml"><img src="https://github.com/minorcell/mshare/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -22,15 +26,13 @@
 <p align="center">
   English &nbsp;·&nbsp;
   <a href="./README.zh-CN.md">中文</a> &nbsp;·&nbsp;
-  <a href="https://share.minorcell.dev/mshare/">Live Demo</a> &nbsp;·&nbsp;
-  <a href="#self-hosting-in-3-minutes">Deploy with AI</a> &nbsp;·&nbsp;
+  <a href="https://share.minorcell.dev/mshare/">Official Website</a> &nbsp;·&nbsp;
+  <a href="#self-hosting-in-3-minutes">Self-Hosting Guide</a> &nbsp;·&nbsp;
   <a href="https://share.minorcell.dev/mshare/llms.txt">llms.txt</a> &nbsp;·&nbsp;
   <a href="https://minorcell.dev/skills/mshare">Agent Skill</a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/minorcell/mshare/main/assets/social-preview.png" alt="mshare — Share your HTML fast and privately" width="100%" />
-</p>
+https://github.com/user-attachments/assets/5ba65187-2970-416c-b3db-a9740805a7e0
 
 ---
 
@@ -82,11 +84,29 @@ mshare deploy ./q4-report.html --slug q4-report
 
 > Everything — Worker code, R2 static assets, KV metadata, and encryption secrets — stays inside your own Cloudflare account. Personal and small-team usage fits comfortably within Cloudflare's free tier.
 
-Prerequisites: a Cloudflare account with R2 enabled in the Dashboard (free tier supported; Cloudflare may ask to link a payment method to activate R2), Node.js 20+, and [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/) signed in (`wrangler login`).
+Prerequisites: a Cloudflare account with R2 enabled in the Dashboard (free tier supported; Cloudflare may ask to link a payment method to activate R2). For CLI or local deployments, also have Node.js 20+ installed.
 
-### Option 1: Let an AI Agent Deploy It for You (Recommended)
+### Option 1: One-Click Deploy to Cloudflare (Fastest — No Git Clone)
 
-Paste this prompt into **Claude Code, Cursor, Codex, or Antigravity**. The agent inspects your setup, confirms your domain and bucket name, provisions KV & R2, writes high-entropy secrets, deploys the Worker, and verifies your local `mshare` CLI login:
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/minorcell/mshare)
+
+Click the button above to fork/deploy `minorcell/mshare` directly into your own Cloudflare account from the browser. Cloudflare automatically provisions `SHARES_KV` and `ASSETS_R2` from [`wrangler.jsonc`](./wrangler.jsonc) and prompts you to set `ADMIN_TOKEN` and `ADMIN_SECRET` (generate random hex strings, e.g. `openssl rand -hex 24` and `openssl rand -hex 32`).
+
+Once deployed to your `*.workers.dev` URL:
+
+1. **Open your deployed Worker URL** in the browser and sign in to the built-in Admin Portal with `ADMIN_TOKEN`.
+2. **Sign in from the CLI** to start publishing local files and folders:
+
+```bash
+npm install -g @minorcell/mshare
+mshare login --url https://<your-worker>.workers.dev --token <ADMIN_TOKEN>
+```
+
+> Want a custom domain (e.g. `share.example.com`) or separate `ADMIN_HOST` origin isolation? Add Custom Domains in the Cloudflare Dashboard or see [`wrangler.example.jsonc`](./wrangler.example.jsonc).
+
+### Option 2: Let an AI Agent Deploy It for You
+
+Paste this prompt into **Claude Code, Cursor, Codex, or Antigravity** (requires `wrangler login`). The agent inspects your setup, confirms your custom domain and bucket name, provisions KV & R2, writes high-entropy secrets, deploys the Worker, and verifies your local `mshare` CLI login:
 
 ```text
 Please read https://minorcell.dev/skills.md to install the `mshare` skill first,
@@ -99,31 +119,27 @@ Or install the all-in-one Agent Skill (self-hosting + daily publishing) from [mi
 npx skills add minorcell/skills --skill mshare
 ```
 
-### Option 2: Manual Deployment
+### Option 3: Manual Deployment
 
 ```bash
 git clone https://github.com/minorcell/mshare.git && cd mshare
 pnpm install
 
-# 1. Create KV namespace and R2 bucket (note the KV namespace id)
-wrangler kv namespace create SHARES_KV
-wrangler r2 bucket create mshare-assets
-
-# 2. Copy the config template and fill in your domain & KV id
-#    (No custom domain yet? Set "workers_dev": true and remove "routes" to try it on *.workers.dev)
-cp wrangler.example.jsonc wrangler.jsonc
-
-# 3. Set admin token and symmetric encryption secret (stored only in Cloudflare Secrets)
+# 1. Quick deploy to *.workers.dev with automatic KV & R2 provisioning (Wrangler 4.45+)
 wrangler secret put ADMIN_TOKEN
 wrangler secret put ADMIN_SECRET
-
-# 4. Deploy the Worker
 pnpm deploy:worker
+
+# Or for a custom domain / dual-origin ADMIN_HOST setup:
+# cp wrangler.example.jsonc wrangler.local.jsonc
+# wrangler kv namespace create SHARES_KV
+# wrangler r2 bucket create mshare-assets
+# wrangler deploy --config wrangler.local.jsonc
 ```
 
-### Option 3: Automated GitHub Actions Deployment
+### Option 4: Automated GitHub Actions Deployment
 
-[.github/workflows/release.yml](./.github/workflows/release.yml) runs `pnpm check` and deploys the Worker automatically on GitHub Release (or on-demand via `workflow_dispatch` without publishing to npm). Configure:
+[.github/workflows/release.yml](./.github/workflows/release.yml) runs `pnpm check`, generates a production `wrangler.deploy.jsonc` from repository variables, and deploys the Worker automatically on GitHub Release (or on-demand via `workflow_dispatch` without publishing to npm). Configure:
 
 - **Secrets**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (optionally `NPM_TOKEN`, `CODECOV_TOKEN`)
 - **Variables**: `MSHARE_DOMAIN` (e.g. `share.example.com`), `MSHARE_KV_ID`, `MSHARE_R2_BUCKET` (defaults to `mshare-assets`), and optionally `MSHARE_ADMIN_HOST` (e.g. `admin.share.example.com` for full origin isolation) and `MSHARE_TURNSTILE_SITE_KEY` (paired with Worker secret `TURNSTILE_SECRET_KEY`)
@@ -140,9 +156,9 @@ pnpm deploy:worker
 npm install -g @minorcell/mshare
 mshare login --url https://share.example.com --token <ADMIN_TOKEN>
 
-# Publish a file or folder (defaults to token mode + 7d TTL)
+# Publish a file or folder (defaults to token mode + 7d TTL + 12-char unambiguous token)
 mshare deploy ./dist --slug demo --ttl 7d
-mshare deploy ./report.html --slug q4-report --ttl 7d          # Single file maps to index.html
+mshare deploy ./report.html --slug q4-report --desc "Q4 leadership brief" --ttl 7d
 mshare deploy ./dist --slug app-demo --spa --ttl 14d           # Enable SPA fallback routing
 mshare deploy ./dist --slug secret --mode password             # Password gate only (no ?token=)
 mshare deploy ./site --slug docs --public --indexable --ttl never
@@ -150,9 +166,9 @@ mshare deploy ./site --slug docs --public --indexable --ttl never
 # Manage shares
 mshare whoami                                                  # Check active gateway & auth status
 mshare list --status active                                    # Filter by active | expired | disabled
-mshare info q4-report                                          # Inspect visits, mode, indexable, revision & token
+mshare info q4-report                                          # Inspect description, visits, mode, indexable, revision & token
 mshare rotate q4-report                                        # Rotate token (or --all for all active shares)
-mshare update q4-report --ttl 14d --rotate-token               # Extend TTL, rotate token, or toggle --indexable/--no-indexable
+mshare update q4-report --desc "Updated Q4 brief" --ttl 14d    # Update description, extend TTL, rotate token, or toggle indexing
 mshare revoke q4-report                                        # Revoke immediately (HTTP 410)
 mshare delete q4-report                                        # Delete KV metadata and R2 objects
 mshare prune --dry-run                                         # Preview & clean up all expired shares
@@ -166,25 +182,23 @@ Once installed (`npx skills add minorcell/skills --skill mshare`), just ask your
 
 ### 3. Built-in Admin Portal
 
-Open your admin host (`https://admin.share.example.com/` when `ADMIN_HOST` is set, or `https://<your-domain>/` in single-domain mode) and sign in with `ADMIN_TOKEN` to manage all shares — copy links, toggle `Index`/`Noindex` on public shares, extend +7d, rotate tokens, revoke, delete, or trigger R2 cleanup.
+Open your admin host (`https://admin.share.example.com/` when `ADMIN_HOST` is set, or `https://<your-domain>/` in single-domain mode) and sign in with `ADMIN_TOKEN` to publish single HTML files or static folders via drag-and-drop (**+ New Share**), filter by slug or description, toggle availability with an online/offline switch, and manage modes, expiration presets, passcodes, indexing, or R2 cleanup from the slide-over **Manage** drawer.
 
 ---
 
-## Security & Architecture
+## Privacy & Security
 
-- **Full subresource blocking**: Unauthenticated, revoked, or expired shares return `401` / `410` for every file including `.js`, `.json`, `.css`, and images.
-- **Origin isolation (`ADMIN_HOST`)**: Set `ADMIN_HOST` and `SHARE_ORIGIN` to serve the Admin Portal (`/`) and Admin API (`/api/*`) on a dedicated origin, while the share domain serves `/<slug>/*` plus an Nginx-style minimal gateway page at `/`.
-- **HttpOnly session cookies & CSRF protection**: Admin Portal uses HMAC-SHA256 signed `HttpOnly; Secure; SameSite=Strict` cookies scoped to `/api` with same-origin checks on mutations (never `sessionStorage` / `localStorage`). Verified share sessions use `Path=/<slug>/; HttpOnly; Secure; SameSite=Lax`.
-- **Encrypted tokens & decoupled counters**: Share tokens are encrypted with AES-GCM in KV and verified in constant time; visit counters live in separate `visits:<slug>` KV keys so reads never overwrite share state.
-- **Opt-in indexing & Agent discovery**: All shares send `X-Robots-Tag: noindex, nofollow` by default. Only active, non-expired `public` shares marked `--indexable` omit `X-Robots-Tag`, appear in dynamic `/robots.txt`, and are listed in root `/llms.txt` when they include an `llms.txt` file.
-- **Built-in rate limiting, Turnstile & R2 cleanup**: Ships with Workers native `ratelimits` (`UNLOCK_RATE_LIMITER`, `API_AUTH_RATE_LIMITER`, `MISS_RATE_LIMITER`), optional Cloudflare Turnstile on `/_unlock`, and a daily Cron Trigger (`0 3 * * *`) + `POST /api/cleanup` to sweep expired shares (7d grace), superseded revisions, and orphan uploads (>24h).
-- **100% test coverage + real Miniflare E2E**: Enforced in CI (`pnpm check`, `pnpm test:pack`, `pnpm test:e2e:worker`).
+- **Every file is protected, not just the entry page**: Until a visitor unlocks a share — or once it expires or is revoked — every asset inside it (HTML, CSS, JS, JSON, and images) is blocked, so nobody can bypass the gate by guessing file paths.
+- **Hidden from search engines by default**: All shares stay unindexed unless you explicitly opt in for a public page, keeping internal reports and drafts out of search results and crawlers.
+- **Built-in protection against password guessing**: Unlock pages are rate-limited out of the box, with optional Cloudflare Turnstile verification for sensitive shares.
+- **Isolated admin access & zero tampering**: You can put the Admin Portal on its own separate domain (`ADMIN_HOST`) away from shared links. Your uploaded HTML is served untouched, and optional white-label mode (`HIDE_BRANDING`) removes `mshare` branding from unlock and status pages.
+- **Instant revocation & automatic cleanup**: Expired or revoked links stop working immediately, and a daily background job clears out old files and superseded versions so your R2 bucket stays tidy.
 
 ---
 
 ## Links
 
-- Live Demo & Landing Page: [share.minorcell.dev/mshare](https://share.minorcell.dev/mshare/) (hosted on `mshare` itself)
+- Official Website: [share.minorcell.dev/mshare](https://share.minorcell.dev/mshare/) (hosted on `mshare` itself)
 - LLM / Agent Brief: [share.minorcell.dev/mshare/llms.txt](https://share.minorcell.dev/mshare/llms.txt)
 - Agent Skills: [minorcell.dev/skills/mshare](https://minorcell.dev/skills/mshare)
 - Project Notes: [minorcell.dev/projects/mshare](https://minorcell.dev/projects/mshare)

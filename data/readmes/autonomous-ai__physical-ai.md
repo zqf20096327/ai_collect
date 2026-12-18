@@ -44,7 +44,7 @@ Welcome to the age of agentic robotics.
 
 ## Set up your robot
 
-On Windows, open PowerShell in the cloned repository and run `python -m pip install ./sdk/python` with Python 3.10 or newer.
+On Windows, open PowerShell and run `python -m pip install physical-ai-sdk==0.1.113rc8` with Python 3.10 or newer.
 
 On macOS or Linux, install the CLI:
 
@@ -52,7 +52,7 @@ On macOS or Linux, install the CLI:
 curl -LsSf https://autonomous.ai/pai | sh
 ```
 
-The installer lists nearby robots and stops there. Match the name on your robot’s label, then replace `lamp-1a2b` below. Use a trusted network. Anyone on it can control the robot after setup.
+Then open a new terminal, or run the `export PATH=` line it prints. The installer lists nearby robots and stops there. Match the name on your robot’s label, then replace `lamp-1a2b` below. Use a trusted network. Anyone on it can control the robot after setup.
 
 ```sh
 pai use lamp-1a2b
@@ -81,7 +81,7 @@ In Python (3.10+), make a project environment and install the SDK ([other ways](
 
 ```sh
 uv venv --seed --python 3.12 .venv && . .venv/bin/activate
-uv pip install physical-ai-sdk==0.1.113rc7
+uv pip install physical-ai-sdk==0.1.113rc8
 ```
 
 Save this as `hello.py`, run `python hello.py` and watch Mirror for the nod:
@@ -97,7 +97,7 @@ robot.gesture("nod")
 In JavaScript (Node.js 22+), install the SDK:
 
 ```sh
-npm install @autonomous-ai/physical-ai@0.1.113-rc.7
+npm install @autonomous-ai/physical-ai@0.1.113-rc.8
 ```
 
 Using a virtual lamp? Set `ROBOT` to the address shown by `pai sim status --json` before running `node first.mjs`. On macOS or Linux, `eval "$(pai sim --background)"` starts the lamp if needed and sets `ROBOT` for you.

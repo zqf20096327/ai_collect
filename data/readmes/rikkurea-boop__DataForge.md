@@ -9,16 +9,13 @@
 
 **DataForge** helps you prepare training data, fine-tune a model on your own machine and check the result before exporting to GGUF or Hugging Face.
 
-### What's new in `v1.2.0` (Latest)
+### What's new in `v1.3.0` (Latest)
 
-> Built on `v1.1.x` Local GGUF Serving & Forge Impact — adding **Behavior Lab (`dforge behavior`), Deterministic Benchmarking (`dforge bench`), Offline Trust Root (`dforge verify-bundle`), and Opt-in Agent Tool Sandboxing (`dforge sandbox`)**:
+- **ViewTuning** guides you through choosing a goal, tuning weights and checking for regressions. Weight Surgery adds biprojection, spectral LoRA merging and quantization preservation.
+- **Forge Impact** has its own view. Drag tabs to reorder them and click the version in the bottom-right corner to check for updates.
+- **Pillar A Benchmark:** `M3_DataForge_TSV_Surgery` achieves **101.18% Joint Gain Retention** and **80.5% SQL Exact Match** vs. LLaMA-Factory (`72.0%` `LinearAvg`, `p = 0.0033`). See the [full comparison below](#benchmark-weight-surgery-vs-llama-factory-pillar-a).
 
-- **Behavior Lab (`DF-033..037`):** Capture failed outputs or import redacted external JSON/JSONL transcripts, replay prompt/temperature/top-p changes deterministically against Eval Lab rubrics before training, and export SFT or preference datasets guarded against holdout split leakage (`dforge behavior`; EN/VI `BehaviorLabPanel.tsx` module included).
-- **Offline Trust Root & Deterministic Benchmark (`DF-082`, `DF-043`):** Verify offline release bundles with zero third-party crypto dependencies (`dforge verify-bundle`) and run separated cold/warm benchmarks with p95 latency and `DF-077` runtime attestation into `Forge Impact` (`dforge bench`) — never fabricating GPU/VRAM measurements when unavailable.
-- **Anti-Gaming Impact & Honest Telemetry (`DF-077`, `DF-078`):** Surface `within_aa_noise_band`, `aa_calibrated`, `prefill_vs_decode_split`, and `best_of_n_flagged` signals alongside `DF-077` serving attestation, OpenAI-compatible multi-client quick-copy cards, Vietnamese quick-start banner, and `dforge diagnose --hardware-gate`.
-- **Opt-in Agent Tool Sandbox (`DF-032`):** Enforce default-deny per-tool capabilities, separate `chat_only` vs `tool_enabled` tokens, execute child tools inside real OS sandboxes (macOS Seatbelt, Linux Landlock, Windows AppContainer), and emit redacted audit receipts (`dforge sandbox check|run`).
-
-See the [changelog](CHANGELOG.md) for release notes and [GitHub Releases (`v1.2.0`)](https://github.com/rikkurea-boop/DataForge/releases/tag/v1.2.0) for native macOS, Windows, and Linux installers.
+See the [changelog](CHANGELOG.md) for release notes and [GitHub Releases (`v1.3.0`)](https://github.com/rikkurea-boop/DataForge/releases/tag/v1.3.0) for native macOS, Windows, and Linux installers.
 
 ### Forge Impact · Why block a model that got more answers right?
 
@@ -47,9 +44,78 @@ In this synthetic example the score rose from **16 to 19 out of 24**. Five answe
 
 ---
 
+## Benchmark: Weight Surgery vs. LLaMA-Factory (Pillar A)
+
+**Core finding:** When merging two conflicting LoRA adapters (**Japanese → Vietnamese Translation** + **Text-to-SQL**) on `Qwen/Qwen3-4B-Instruct-2507` (NVIDIA A100-SXM4-40GB, zero `train`/`calib`/`test` leakage), **`M3_DataForge_TSV_Surgery`** (`TSV-M` polar whitening + Super-Weight Guard + Eval Lab Calib Pareto Sweep, `best_alpha = 0.90`) achieves **`101.18%` Joint Gain Retention** and **statistically significantly outperforms** both standard LLaMA-Factory merge baselines:
+
+- **SQL Exact Match:** **`80.5%`** vs. `72.0%` (`LinearAvg`, **+8.5 pp**, `McNemar p = 0.0033`) and `75.0%` (`LinearSum`, **+5.5 pp**, `McNemar p = 0.0127`).
+- **JA→VI Translation (`chrF++` / `BLEU`):** **`28.404 / 10.606`** vs. `27.990 / 9.857` (`LinearAvg`) and `27.377 / 8.922` (`LinearSum`).
+- **Joint Harmonic Score & Safety:** **`41.992`** (highest across all 7 arms, outperforming both single-task specialists) with **`-14.45%` Anchor ΔPPL** (`Gate: PASS`).
+
+### 1. Zero-Leakage Experimental Setup
+
+- **Base model:** `Qwen/Qwen3-4B-Instruct-2507` (`bf16`, LoRA `r=16`, `lora_alpha=32`, 7 target modules: `q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj`).
+- **Task 1 (JA→VI real-world subtitle corpus):** `16,872` train (streams 1–14), `64` calib (streams 15–17), `200` test (streams 18–20). Trained `Adapter_A_JA2VI` (`400` steps, `424.9s`).
+- **Task 2 (Text-to-SQL — `b-mc2/sql-create-context`):** `8,000` train, `64` calib, `200` test (strictly disjoint by index). Trained `Adapter_B_SQL` (`350` steps, `371.3s`).
+- **Base Anchor:** `48` general-domain prompts measuring base capability preservation (`ΔPPL_base ≤ +25%`).
+- **Full-model weight surgery runtime (`TSV-M` + `TIES` across all layers):** `22.12s`.
+
+### 2. Comprehensive 7-Arm Comparison Table
+
+> **Quick legend:** `↑` = **Higher is better** · `↓` = **Lower is better**
+
+| Variant | JA chrF++ `↑` | JA BLEU `↑` | JA PPL `↓` | SQL Exact Match `↑` | SQL Token F1 `↑` | SQL PPL `↓` | Joint Harmonic `↑` | Joint Retention `↑` | Anchor ΔPPL `↓` | Gate |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M0_Base` (Untrained) | 25.243 | 7.834 | 82.19 | 3.5% | 0.7749 | 8.58 | 6.148 | 0.00% | 0.00% | PASS |
+| `M_Spec_JA2VI` (JA→VI only) | 28.351 | 11.205 | 6.27 | 3.5% | 0.7802 | 1.63 | 6.231 | 50.00% | -15.14% | PASS |
+| `M_Spec_SQL` (SQL only) | 24.787 | 6.843 | 18.99 | 80.0% | 0.9807 | 1.03 | 37.847 | 42.66% | -9.29% | PASS |
+| `M1_LLaMAFactory_LinearAvg` (0.5A + 0.5B) | 27.990 | 9.857 | 7.03 | 72.0% | 0.9693 | 1.05 | 40.309 | 88.96% | -12.94% | PASS |
+| `M1b_LLaMAFactory_LinearSum` (1.0A + 1.0B) | 27.377 | 8.922 | 6.32 | 75.0% | 0.9750 | 1.04 | 40.112 | 81.06% | -17.05% | PASS |
+| **`M3_DataForge_TSV_Surgery`** (TSV-M, α=0.90) | **28.404** | **10.606** | 6.43 | **80.5%** | **0.9817** | **1.03** | **41.992** | **101.18%** | -14.45% | PASS |
+| `M3b_DataForge_TIES_Surgery` (TIES, α=1.20) | 27.821 | 10.312 | **6.27** | 75.5% | 0.9763 | 1.04 | 40.660 | 88.53% | -16.80% | PASS |
+
+**How to read the metrics:**
+- **`JA chrF++ ↑` / `JA BLEU ↑`:** Translation similarity to human references (`chrF++` is more sensitive to Vietnamese morphology).
+- **`JA PPL ↓` / `SQL PPL ↓`:** Perplexity on reference answers (lower = more confident, fluent outputs).
+- **`SQL Exact Match ↑` / `SQL Token F1 ↑`:** Exact query match rate and partial SQL token/column overlap (`0`–`1`).
+- **`Joint Harmonic ↑` / `Joint Retention ↑`:** Harmonic mean and retained capability gain across both tasks (`100%` = zero forgetting; `>100%` = positive transfer).
+- **`Anchor ΔPPL ↓` & `Gate`:** Perplexity shift on 48 general-domain anchor prompts (`PASS` if `≤ +25%`, blocking capability collapse).
+
+### 3. Paired Statistical Significance Tests (`n = 200` per task)
+
+| Comparison | SQL EM Wins / Losses `↑` | McNemar p-value `↓` | SQL Token F1 Δ `↑` (95% CI) | JA chrF++ Δ `↑` (95% CI) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`M3_DataForge_TSV_Surgery` vs `M1_LLaMAFactory_LinearAvg`** | **24 / 7** | **`0.003327`** (p < 0.005) | **+0.0124** `[+0.0047, +0.0210]` | +0.248 `[-1.945, +2.422]` |
+| **`M3_DataForge_TSV_Surgery` vs `M1b_LLaMAFactory_LinearSum`** | **14 / 3** | **`0.012726`** (p < 0.02) | **+0.0067** `[+0.0021, +0.0119]` | +0.842 `[-1.502, +3.193]` |
+| `M3b_DataForge_TIES_Surgery` vs `M1_LLaMAFactory_LinearAvg` | 11 / 4 | `0.118469` | +0.0070 `[+0.0011, +0.0137]` | -0.165 `[-2.440, +1.930]` |
+| `M3b_DataForge_TIES_Surgery` vs `M1b_LLaMAFactory_LinearSum` | 7 / 6 | `1.0` | +0.0014 `[-0.0041, +0.0066]` | +0.430 `[-1.681, +2.567]` |
+
+> **How to read the tests:** `McNemar p-value < 0.05` confirms DataForge's SQL accuracy gain is **statistically real** rather than random variance; `95% CI` strictly above `0` confirms consistent token-level improvement.
+
+### 4. Real Output Examples (`LinearAvg` vs. `DataForge TSV-M`)
+
+1. **Text-to-SQL (`LinearAvg` hallucinates `COUNT(...)`, `TSV-M` stays exact):**
+   - **Prompt:** *how many match points rotherham lose*
+   - **Gold:** `SELECT match_points FROM table_27987767_2 WHERE losers = "Rotherham"`
+   - **`M1_LLaMAFactory_LinearAvg`:** `SELECT COUNT(match_points) FROM table_27987767_2 WHERE losers = "Rotherham"` *(Wrong — injected `COUNT`)*
+   - **`M3_DataForge_TSV_Surgery`:** `SELECT match_points FROM table_27987767_2 WHERE losers = "Rotherham"` *(Exact Match)*
+2. **Text-to-SQL (`LinearAvg` drops string quotes on `"1963"`, `TSV-M` preserves schema types):**
+   - **Prompt:** *What's the sum of points for the 1963 season when there are more than 30 games?*
+   - **Gold:** `SELECT SUM(points) FROM table_name_8 WHERE season = "1963" AND games > 30`
+   - **`M1_LLaMAFactory_LinearAvg`:** `SELECT SUM(points) FROM table_name_8 WHERE season = 1963 AND games > 30` *(Wrong — unquoted string literal)*
+   - **`M3_DataForge_TSV_Surgery`:** `SELECT SUM(points) FROM table_name_8 WHERE season = "1963" AND games > 30` *(Exact Match)*
+3. **JA→VI Translation (37 test cases where `TSV-M` beats `LinearAvg` by `> 10 chrF++`):**
+   - **JP:** 「ママ今危険人物になってるから」 (*Ref:* `Giờ mẹ đang thành đối tượng nguy hiểm đấy.`)
+   - **`M1_LLaMAFactory_LinearAvg`:** `Mẹ ơi, giờ mẹ đang trở thành một nhân vật nguy hiểm rồi.`
+   - **`M3_DataForge_TSV_Surgery`:** `Mẹ nay đã trở thành đối tượng nguy hiểm rồi.`
+
+See [`CHANGELOG.md#pillar-a-multi-task-benchmark`](CHANGELOG.md#pillar-a-multi-task-benchmark) for additional `v1.3.0` release notes.
+
+---
+
 ## Features
 
-These readiness labels apply to DataForge `1.2.x` (current release: `1.2.0`). Public CLI, Live IPC, MCP, and `.v1` manifest contracts follow [`docs/STABILITY.md`](docs/STABILITY.md).
+These readiness labels apply to DataForge `1.3.x` (current release: `1.3.0`). Public CLI, Live IPC, MCP, and `.v1` manifest contracts follow [`docs/STABILITY.md`](docs/STABILITY.md).
 
 | Maturity | Scope | What to expect |
 | --- | --- | --- |
@@ -86,15 +152,15 @@ Mature community frameworks already excel at scale: if you need **multi-node GPU
 
 ### Desktop App (macOS, Windows & Linux)
 
-Installers are built natively per OS via [`.github/workflows/desktop-release.yml`](.github/workflows/desktop-release.yml) and published on [GitHub Releases (`v1.2.0`)](https://github.com/rikkurea-boop/DataForge/releases/tag/v1.2.0) (or built locally from source):
+Installers are built natively per OS via [`.github/workflows/desktop-release.yml`](.github/workflows/desktop-release.yml) and published on [GitHub Releases (`v1.3.0`)](https://github.com/rikkurea-boop/DataForge/releases/tag/v1.3.0) (or built locally from source):
 
 | Platform | Architecture | Installer / Direct Download | First-Launch Notes |
 | :--- | :--- | :--- | :--- |
-| **macOS** | Apple Silicon (`arm64`) | [`DataForge_1.2.0_aarch64.dmg`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/DataForge_1.2.0_aarch64.dmg) | Ad-hoc signed — right-click `DataForge.app` → **Open** (or `xattr -cr /Applications/DataForge.app`) |
-| **Windows** | `x64` | [`DataForge_1.2.0_x64-setup.exe`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/DataForge_1.2.0_x64-setup.exe) · [`DataForge_1.2.0_x64_en-US.msi`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/DataForge_1.2.0_x64_en-US.msi) | WebView2 bootstrapper included; if SmartScreen prompts on this unsigned build, choose **More info → Run anyway** |
-| **Linux** | `x64` (`amd64`) | [`DataForge_1.2.0_amd64.deb`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/DataForge_1.2.0_amd64.deb) · [`DataForge_1.2.0_amd64.AppImage`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/DataForge_1.2.0_amd64.AppImage) | `.deb`: `sudo apt install ./DataForge_1.2.0_amd64.deb` · `.AppImage`: `chmod +x` and run (requires WebKitGTK 4.1) |
+| **macOS** | Apple Silicon (`arm64`) | [`DataForge_1.3.0_aarch64.dmg`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/DataForge_1.3.0_aarch64.dmg) | Ad-hoc signed — right-click `DataForge.app` → **Open** (or `xattr -cr /Applications/DataForge.app`) |
+| **Windows** | `x64` | [`DataForge_1.3.0_x64-setup.exe`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/DataForge_1.3.0_x64-setup.exe) · [`DataForge_1.3.0_x64_en-US.msi`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/DataForge_1.3.0_x64_en-US.msi) | WebView2 bootstrapper included; if SmartScreen prompts on this unsigned build, choose **More info → Run anyway** |
+| **Linux** | `x64` (`amd64`) | [`DataForge_1.3.0_amd64.deb`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/DataForge_1.3.0_amd64.deb) · [`DataForge_1.3.0_amd64.AppImage`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/DataForge_1.3.0_amd64.AppImage) | `.deb`: `sudo apt install ./DataForge_1.3.0_amd64.deb` · `.AppImage`: `chmod +x` and run (requires WebKitGTK 4.1) |
 
-Verify downloaded installers against [`SHA256SUMS.txt`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/SHA256SUMS.txt) and [`SHA256SUMS.txt.minisig`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.2.0/SHA256SUMS.txt.minisig) (plus SLSA build provenance). Intel macOS (`x86_64`) and Linux `arm64` can be built natively from source using the instructions below.
+Verify downloaded installers against [`SHA256SUMS.txt`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/SHA256SUMS.txt) and [`SHA256SUMS.txt.minisig`](https://github.com/rikkurea-boop/DataForge/releases/download/v1.3.0/SHA256SUMS.txt.minisig) (plus SLSA build provenance). Intel macOS (`x86_64`) and Linux `arm64` can be built natively from source using the instructions below.
 
 ### CLI & Python Package (`dataforge-workbench`)
 

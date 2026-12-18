@@ -175,7 +175,16 @@ session names (for `--resume` and `sessions export`):
 ```bash
 eval "$(hukix completions bash)"   # bash: add to ~/.bashrc to keep it
 eval "$(hukix completions zsh)"    # zsh: add to ~/.zshrc, after compinit
+hukix completions fish | source    # fish
 ```
+
+On Windows, PowerShell gets the same completions:
+
+```powershell
+hukix completions powershell | Out-String | Invoke-Expression
+```
+
+Add that line to your `$PROFILE` to keep it.
 
 The scripts complete both `hukix` and `nexvora`. For zsh you can also
 save the output as `_hukix` in a directory on `$fpath` and run
@@ -469,13 +478,13 @@ project-root confinement, on-disk state) in one page.
 
 | Tool | What it does |
 |---|---|
-| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `notebook_edit` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them, and `notebook_edit` replaces/inserts/deletes notebook cells by index or cell id, preserving the other cells and metadata; `read_file` also summarises a CSV/TSV file as columns, row count and sample rows instead of dumping raw rows (a line range still shows the raw file). `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp) to the model for visual verification of a site it built. `write_file` accepts an optional one-line `purpose` when creating a new file and prepends it as a `Why: ...` comment header in the file's comment syntax — skipped for JSON, lockfiles and other files with no safe comment syntax, and never added when overwriting an existing file |
-| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root and any declared workspace roots (`--workspace-root` / `workspace_roots`); deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp) to the model for visual verification of a site it built |
+| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `notebook_edit` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them, and `notebook_edit` replaces/inserts/deletes notebook cells by index or cell id, preserving the other cells and metadata; `read_file` also summarises a CSV/TSV file as columns, row count and sample rows instead of dumping raw rows (a line range still shows the raw file). `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp, plus svg/bmp/tiff converted to png; svg falls back to its markup as text when no rasteriser is available) to the model for visual verification of a site it built. `write_file` accepts an optional one-line `purpose` when creating a new file and prepends it as a `Why: ...` comment header in the file's comment syntax — skipped for JSON, lockfiles and other files with no safe comment syntax, and never added when overwriting an existing file |
+| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root and any declared workspace roots (`--workspace-root` / `workspace_roots`); deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp, plus svg/bmp/tiff converted to png; svg falls back to its markup as text when no rasteriser is available) to the model for visual verification of a site it built |
 | `read_pdf` | Extract the text of a local PDF page by page with the standard library only (Flate, ASCII85 and ASCIIHex streams, object streams, `ToUnicode` CMaps), confined to the project root like `read_file`; at most 50 pages per call, with `start_page`/`end_page` for a range. Encrypted PDFs, scanned images and fonts without a Unicode mapping get an error that says so instead of garbled text |
 | `remember` | Save one distilled fact to auto-memory (plain Markdown) so later sessions load it into context: `scope: "project"` (default) writes `.hukix/memory.md` for project knowledge, `scope: "user"` writes `~/.hukix/memory.md` for facts about the user that load in every project; secret-looking facts are refused, and `/memory` lists facts from both scopes with their origin |
 | `log_error` | Record a failure and the lesson learned from fixing it in the error diary (`.hukix/error-diary.md`); failed tool calls are also recorded automatically, and `hukix diary weekly` promotes recurring lessons into auto-memory so later sessions start with them loaded |
 | `decision_log` | Record and search the project's big choices in the decision log (`.hukix/decisions.md`, plain Markdown): `record` saves one choice with its rationale, area and alternatives considered, `search` finds past decisions by text, `list` shows the most recent — so a later session can find why something was chosen instead of undoing it by accident; secret-looking text is refused |
-| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp) to the model for visual verification of a site it built |
+| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp, plus svg/bmp/tiff converted to png; svg falls back to its markup as text when no rasteriser is available) to the model for visual verification of a site it built |
 | `remember` | Save one distilled project fact to auto-memory (`.hukix/memory.md`, plain Markdown) so later sessions load it into context; secret-looking facts are refused, and `/memory` lists facts with their origin |
 | `remember_fix` | Save one bug-fix pair (problem and fix) to pair memory (`~/.hukix/pair-memory.md`, plain Markdown, user-level) so later sessions recall how this user fixes bugs; secret-looking fields are refused, and `/pair-memory` lists pairs with their origin |
 | `apply_patch` | Apply one structured multi-file patch document (add / update with hunks / delete) atomically — all files change or none do; a malformed patch or context mismatch names the file and hunk and writes nothing |
@@ -522,10 +531,10 @@ project-root confinement, on-disk state) in one page.
 | `loophalt_scan` | Security-scan code with Loophalt and return findings |
 | `ownership_map` | Shows an ownership map of the project: which parts of the codebase are understood by which tools or components. Reports file paths, sizes, and which loophalt rules apply, giving a view of code comprehension across the project. |
 | `run_before_ship` | Execute the generated code before declaring done: run the project's test/build command (`package.json` test/build script, Makefile test/check, `go test ./...`, `cargo test`, Python unittest discovery or `main.py`, an explicit `command`, or the `run_before_ship_command` config key) and return PASS/FAIL with output. Approved like `run_shell`; with `--require-run-before-ship` (or `require_run_before_ship: true`) the turn cannot finish until such a run passes after the last code change |
-| `git_info` | Read-only git state without shelling out: `status` (branch with ahead/behind its upstream, staged, modified and untracked files) or `log` (recent commits, `count` capped at 50). Runs fixed git commands only, so it stays available in plan mode and to the read-only sub-agent roles |
+| `git_info` | Read-only git state without shelling out: `status` (branch with ahead/behind its upstream, staged, modified and untracked files), `log` (recent commits, `count` capped at 50), `diff` (stat plus a capped patch against HEAD or `ref`, optionally limited to `file`), `branch` (local branches) or `blame` (per-line annotation of `file`). Runs fixed git commands only, so it stays available in plan mode and to the read-only sub-agent roles |
 | `trust_score` | A deterministic 0-100 trust score with itemised reasons. Action `answer` scores a piece of text: `file:line` citations checked against the project tree, links, reported tests/build/scan verification and honest uncertainty raise it; citations to missing files, absolute claims without a citation and vague assurance lower it. Action `changes` (default) scores the working-tree changes (git diff against HEAD plus untracked files) or a diff passed in `text`: scope, churn, secret-looking/sensitive paths, deletions, binaries and merge conflicts lower it, test files changed alongside source raise it. Read-only; runs nothing and writes nothing, so it is safe to run on an answer or a diff before trusting either |
 | `release_notes` | Draft release notes from the merged pull requests between two refs (default: the last tag to HEAD): squash merges, merge commits (PR title from the body) and conventional prefixes, grouped into features, bug fixes, docs and other sections with PR numbers. Read-only; `only_pull_requests` keeps only entries carrying a PR number. Also available without a session as `hukix release-notes` |
-| `git_info` | Read-only git state without shelling out: `status` (branch with ahead/behind its upstream, staged, modified and untracked files) or `log` (recent commits, `count` capped at 50); pass `path` to inspect another workspace repo. Runs fixed git commands only, so it stays available in plan mode and to the read-only sub-agent roles |
+| `git_info` | Read-only git state without shelling out: `status` (branch with ahead/behind its upstream, staged, modified and untracked files), `log` (recent commits, `count` capped at 50), `diff` (stat plus a capped patch against HEAD or `ref`, optionally limited to `file`), `branch` (local branches) or `blame` (per-line annotation of `file`); pass `path` to inspect another workspace repo. Runs fixed git commands only, so it stays available in plan mode and to the read-only sub-agent roles |
 | `make_automation` | Create a scheduled automation (spec in `.hukix/automations/`) |
 | `list_automations` | List automations and their latest outcomes, or view a job's run history |
 | `remove_automation` | Delete an automation by name |
@@ -563,8 +572,12 @@ spec in `.hukix/automations/<name>.json`:
  "enabled": true, "created_at": "2026-12-04T09:00:00", "last_run": null}
 ```
 
-A schedule is an **interval** (`15m`, `1h`, `2h`, `1d`) or a **daily
-local time** (`09:30`) — a deliberately tiny language, not cron syntax.
+A schedule is an **interval** (`15m`, `1h`, `2h`, `1d`), a **daily
+local time** (`09:30`) or a **weekly local time** (`mon 09:30`,
+`mon,thu 09:30`, `weekdays 09:30`, `weekends 09:30`) — a deliberately
+tiny language, not cron syntax. Weekly times are wall-clock local
+times, so they do not drift across DST or downtime the way a relative
+interval does.
 Names are slug-safe (`pr-watch`, `seo-crawl`).
 
 Hukix does not daemonise. Point cron, Task Scheduler or a systemd
@@ -696,7 +709,7 @@ in the CLI reference for the full payload and entry format.
 ## The family
 
 - **[loophalt/loophalt](https://github.com/loophalt/loophalt)** — the
-  security scanner (139 checks), standalone, GitHub Action, MCP server
+  security scanner (183 checks), standalone, GitHub Action, MCP server
 - **[loophalt/mergegate](https://github.com/loophalt/mergegate)** — PR
   triage for maintainers: slop scoring, duplicate-PR detection
 - **[loophalt/seo-agent-tools](https://github.com/loophalt/seo-agent-tools)**
@@ -728,8 +741,8 @@ lines like those made every merge conflict with every other open PR.
 ### Continuous integration
 
 `.github/workflows/selftest.yml` runs the full selftest on every push
-to `main` and on every pull request, on Python 3.10 (oldest supported)
-and 3.14 (current) on Linux, plus Python 3.12 on macOS
+to `main` and on every pull request, on every supported Python —
+3.10, 3.11, 3.12, 3.13 and 3.14 — on Linux, plus Python 3.12 on macOS
 (`macos-latest`) and Python 3.14 on Windows (`windows-latest`) so
 platform-sensitive paths — shell sessions, process groups/signals,
 path handling, `serve_site` port binding, and the PowerShell
@@ -738,8 +751,12 @@ needs no network, API key, or third-party packages, so the workflow installs not
 nothing; a run takes about a minute. To make failures block merge, a
 maintainer enables the checks as required status checks: repo
 Settings → Branches → branch protection for `main` → Require status
-checks → `selftest (3.10)`, `selftest (3.14)`, `selftest-macos` and
-`selftest-windows`.
+checks → `selftest (3.10)`, `selftest (3.11)`, `selftest (3.12)`,
+`selftest (3.13)`, `selftest (3.14)`, `selftest-macos` and
+`selftest-windows`. The supported Python range is 3.10–3.14
+(`requires-python = ">=3.10,<3.15"` in `pyproject.toml`): the ceiling
+moves only once a new Python release joins the Linux matrix, so an
+untested interpreter is never silently promised.
 
 ## Roadmap
 

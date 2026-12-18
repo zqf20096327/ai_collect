@@ -57,7 +57,7 @@ model file plus a few GB. Tuned and tested on AArch64 with dotprod (Ampere Altra
 CPUs build with portable C fallbacks, which are not tuned or regularly tested.
 
 For ARMv8.0 boards without SDOT (Cortex-A53/A72, many SBCs) build the portable binary instead of
-`make`:
+`make`; it uses NEON Q8/Q4 GEMV kernels (with a scalar fallback) and a 4-token batched prefill tile:
 
 ```bash
 make portable        # -> ./runq_portable, -march=armv8-a, no SDOT
@@ -137,6 +137,10 @@ Which model (decode speed on 2 x Altra Max, both sockets):
 | Qwen3.8-27B, Q4 | 18 GB | 17 tok/s | dense, the strongest answers; `-r 1` enables reasoning |
 | Llama 3.1 8B Instruct, Q8 / Q4 | 8.5 / 5.5 GB | 39 / 59 tok/s | |
 
+The speeds above are the short-context 2026-11-18 baselines. Current long-context, continuous
+batching, thread-scaling, replica and Inkling numbers are in
+[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
+
 One socket only: `-N 1` (or run under `numactl`). Fewer threads: `-T <n>`. Longer context: `-c <tokens>`.
 
 ### API server
@@ -170,21 +174,24 @@ print(r.choices[0].message.content)
   duration (the shared system-prefix slots keep agent tails short); speculative decoding is off in
   the batched path. Each session owns a full `-c` cache (i8: ~0.55 GiB at 32k for Qwen3-30B);
   `-J 1` restores the previous one-request-at-a-time behavior.
-- **Operations.** SIGINT/SIGTERM stop the accept loop (active work is not drained in v1).
+- **Operations.** SIGINT/SIGTERM stop accepting new requests; active dense/MoE decode sessions
+  are drained for up to `SRV_DRAIN_SECS` (default 10) and then finalized with a finish chunk and
+  `[DONE]`, while queued serial requests get 503. A blocking prefill still runs to completion
+  (chunked prefill is the deferred follow-up).
   `/metrics` reports request/token/cache/active/queue counters; use it for health dashboards and
   autoscaling.
 - **Scaling on many cores.** Decode is bandwidth/latency-bound: threads stop helping well before
   256 cores, and oversubscription (`-T 240`) is slower. Qwen3-30B-A3B Q4 one process: `-J 16 -T 128`
   ~229 tok/s, `-J 32` ~238. The useful unit is a **NUMA-local replica** with its own queue and KV
-  cache. Measured aggregate: 2 replicas x T64/J16 404, 4 x T32/J16 516, **8 x T16/J16 588** tok/s;
-  16 x T8/J16 drops to 365 (too many processes), and 2 x T128 is only 172. Start them with
-  `scripts/serve_replicas.sh MODEL TOKENIZER 8 16 16 19000
-  8192` (pinned with `numactl --cpunodebind/--membind`) and put
-  `scripts/replica_router.py 8080 127.0.0.1:19000 ...` in front: new `session_id`s are assigned
-  round-robin and stay sticky, so each conversation keeps its KV on one replica; SSE is relayed
-  chunk-by-chunk. The router measured 503 tok/s against 516 direct (~3% overhead). Each replica
-  loads its own model copy: budget RAM (Qwen3-30B Q4 ~19 GB each) and leave spare cores for prefill
-  or another model.
+  cache. Measured aggregate with full J16 (128 clients): **8 x T16/J16 704.3 tok/s**, 8 x T32/J16
+  668.7, 16 x T16/J16 598.9; all 256 cores are slower than the 128-core 8 x T16 layout, and
+  8 x T16/J32 (256 clients) drops to 472.8. Start them with
+  `scripts/serve_replicas.sh MODEL TOKENIZER 8 16 16 19000 8192`: each replica gets a disjoint
+  CPU slice and a node-local memory binding (`numactl --physcpubind/--membind`), so no replica
+  crosses CCIX. Put `scripts/replica_router.py 8080 127.0.0.1:19000 ...` in front: new
+  `session_id`s are assigned round-robin and stay sticky, so each conversation keeps its KV on one
+  replica; SSE is relayed chunk-by-chunk. Each replica loads its own model copy: budget RAM
+  (Qwen3-30B Q4 ~19 GB each); the remaining cores are free for the router, another model or the OS.
 - The KV cache is kept between requests: a conversation that grows turn by turn only processes the
   new messages (`usage.prompt_tokens_details.cached_tokens`). Hybrid models (Qwen3.5 / 3.8, GLM)
   can only resume from the end of the previous prompt (or the start).
@@ -321,18 +328,20 @@ Provenance, container sizes, the quality table and known limitations are in
 dequantized NVFP4/MXFP8 source at 8 bits (27.7 GB). `tests/check_inkling` writes
 `/dev/shm/inkling2/logits_ours.bin`; compare it with the llama.cpp oracle using
 `scripts/compare_inkling_logits.py oracle.bin ours.bin`. On the fixed "The capital of France is"
-prompt both containers keep top-1 Paris and 10/10 top-10 overlap; Q8 has KL 0.0535 vs 0.0594 for
-Q4 against the IQ4_NL oracle, and Q4-vs-Q8 KL is 0.0083 — expert quantization is a small part of
-the remaining implementation/format gap.
+prompt both containers keep top-1 Paris and 10/10 top-10 overlap; Q4 has KL 0.0608 and Q8 0.0588
+against the IQ4_NL oracle, and Q4-vs-Q8 KL is 0.0061 — expert quantization is a small
+part of the remaining implementation/format gap.
 
 The Inkling server handles one request at a time and keeps one multi-turn session cache (prompt
 tokens + 48-slot state + last logits); a client that sends the previous assistant turn's
 `reasoning_content` and `content` reuses it (new `session_id`s reset the cache). Streaming uses SSE
 with keep-alives during prefill and reports `reasoning_content` separately from `content`;
-`stop`, `min_p`, presence/frequency penalties, seeds and `stream_options.include_usage` are
-supported. `/metrics` exposes requests/tokens/cache hits/errors, and SIGINT/SIGTERM trigger a
+`stop`, `min_p`, presence/frequency penalties, seeds, `reasoning_effort` and
+`stream_options.include_usage` are supported; client-side tools use the model's native
+`tool_declare`/`content_invoke_tool_json` tokens and return OpenAI `tool_calls`. `/metrics` exposes
+requests/tokens/cache hits/errors, and SIGINT/SIGTERM trigger a
 graceful shutdown. Run several instances behind `scripts/replica_router.py` for concurrency.
-`-T` and `-J` do not apply to the Inkling forward yet (it is single-threaded). Because its prefill
+`-J` does not apply to the Inkling forward; `-T` sets its OpenMP threads (default min(16, cores)). Because its prefill
 is token-by-token, requests longer than `INKLING_MAX_PROMPT` (default 4096) are rejected with a
 clear 400 instead of hanging; set `INKLING_MAX_PROMPT=0` to disable the guard. For agent clients
 (opencode) use the batched Qwen/dense server.
@@ -357,7 +366,11 @@ After every reply the chat prints `[prompt N tok X tok/s | reply M tok Y tok/s |
 to stderr. Thread placement: `RUNQ_PIN=1` keeps threads pinned, `RUNQ_PIN=0` disables placement.
 `RUNQ_BARBENCH=1` prints the latency of the node and cross-node barriers at start-up.
 `RUNQ_KV_RESIDENT_MB` and `RUNQ_DUMP_SECS` set the resident session-KV budget and the dump interval
-of the continuous-batching server.
+of the continuous-batching server. `RUNQ_MEM_AVAILABLE_MB` overrides `MemAvailable` for the
+automatic context/`-J` planning (useful for testing low-end budgets on a large host).
+`-T` or `INKLING_THREADS` sets the Inkling forward's OpenMP threads (default min(32, cores)); an Inkling
+process re-execs once with the measured active-wait/thread-binding defaults, and
+`INKLING_OMP_TUNED=1` skips that pass. `make OPENMP=` builds without OpenMP. `INKLING_KV=i8` stores Inkling K/V in the i8 cache (default f32) for long-context memory. `INKLING_EXPERT_CACHE_MB=<n>` bounds the packed-expert cache with LRU eviction and transient repacking (64-256 MB saves ~9 GB of RSS for ~17-19% slower decode; unlimited by default).
 
 For Russian (and other non-English text) with small models keep the temperature around 0.6–0.7.
 

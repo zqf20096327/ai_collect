@@ -16,6 +16,11 @@ those are unrelated projects.
 Head to head: [ReadAnyDoc vs Reducto](https://readanydoc.com/docs/compare/reducto/) (85.4 against 80.9 on olmOCR-bench,
 about a third of the price, and where Reducto still wins).
 
+Tested by someone else: Nutrient ran ReadAnyDoc itself and lists it on its public
+[WholeDoc Bench leaderboard](https://www.nutrient.io/benchmarks/parse/) (480 whole documents): 55.6 overall at 0.49 cents
+a page, next to Reducto R-1 59.9, LlamaParse Agentic 56.5 and Docling 40.0. It scores 0 on barcodes and low on charts,
+which it does not read yet.
+
 ReadAnyDoc reads every page of a PDF, scan, photo or Office file with a vision model (Claude Haiku 5.5 by default;
 OpenAI models, or a local vision model through Ollama, vLLM or any OpenAI-compatible server, also work: see
 [models](https://readanydoc.com/docs/concepts/models/); the benchmark numbers are for the default) and returns typed blocks, tables, Markdown, or the fields of your schema, each with the place on the page it came
@@ -89,7 +94,7 @@ copy of this page, such as an earlier version's page on PyPI, the current number
 | RD-TableBench (1,000 tables) | 88.85 | 88.84 |
 | FUNSD, form question/answer pairs (199 forms) | **78.6** | 77.4 |
 | [ParseBench 2](https://github.com/run-llama/ParseBench), overall (4,317 pages, chart reader on, 0.4.13) | **85.43** (r-1: **88.30**) | 85.05 |
-| [WholeDoc Bench](https://github.com/PSPDFKit-labs/wholedoc-bench), overall (480 documents, run by its maintainers) | **59.9** (r-1) | 56.9 |
+| [WholeDoc Bench](https://github.com/PSPDFKit-labs/wholedoc-bench), overall ([leaderboard](https://www.nutrient.io/benchmarks/parse/), 480 documents, run by its maintainers) | **59.9** (r-1) | 55.6 |
 | Cost per page | $0.010 | $0.003-0.005 |
 
 **Extraction** (share of the answer key found, cost per document)

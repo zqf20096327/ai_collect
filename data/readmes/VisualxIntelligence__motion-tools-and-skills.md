@@ -52,11 +52,14 @@ Everything copied here keeps its upstream licence. Every folder has a `NOTES.md`
 | [`explainer-video`](skills/explainer-video/NOTES.md) | **new.** Explainer films from 132 ready style templates (maps, globes, data, science, paper cut-out; many after well-known channels), 16:9 and 9:16 at once, with an automatic text-clipping and overlap check and procedural sound |
 | [`animated-diagrams`](skills/animated-diagrams/NOTES.md) | Architecture, sequence, flowchart and code-walkthrough diagrams that animate, from text or an existing diagram; voice-over sync; Arabic RTL with mirrored flow |
 | [`anatomy`](skills/anatomy/NOTES.md) | Isometric explainer figures: a technical idea drawn as a real, detailed machine with live parts, WebGL light and a readout; records to video |
+| [`teardown`](skills/teardown/NOTES.md) | **new.** A real machine as a 3D simulator you can take apart (live panels from the same model, cutaways, an auto tour), and a 60 fps film of it with a synced score |
+| [`seecode`](skills/seecode/NOTES.md) | **new.** Diagrams in 45 types from a short JSON spec, animated and explorable, brand-matched from a URL; imports Mermaid and friends; exports SVG, PNG, GIF and MP4 |
 | [`hairline`](skills/hairline/NOTES.md) | Isometric line figures that answer the pointer: one object, one gesture, one idea, in a single stroke; also turns an SVG logo into a live figure |
 | [`talking-head-b-roll`](skills/talking-head-b-roll/NOTES.md) | Presenter graphics timed to the spoken words |
 | [`video-production-skills`](skills/video-production-skills/NOTES.md) | Eleven editorial skills: evidence-linked script, shot plan, explainer-motion brief, voice and caption sync, cover, release QA |
 | [`lower-thirds`](skills/lower-thirds/NOTES.md) | Transparent lower thirds as ProRes 4444 / VP9 alpha, with alpha and title-safe checks |
 | [`social-media-research`](skills/social-media-research/NOTES.md) | Research before production: outlier posts, trends, transcripts, comments and competitor teardowns across TikTok, Instagram, YouTube, LinkedIn and X (ScrapeCreators API key) |
+| [`treg-skills`](skills/treg-skills/NOTES.md) | **new.** AI talking-head ads and AIGC shorts in six approval-gated stages, fast UGC hook clips, a last-few-hours scroll of what's posted on a topic (for news explainers), and a brand's content teardown, all through the treg pay-per-call gateway |
 | [`cinematic-video`](skills/cinematic-video/NOTES.md) | Fact-checked documentaries and retrospectives from a one-line brief: a sourced timeline, acts that build, a score synthesised from the same timeline, and a layout probe that fails any cropped or overlapping text (Remotion) |
 | [`every-frame-is-code`](skills/every-frame-is-code/NOTES.md) | motion-kit: films drawn in one HTML file, with the best method we have for 1–3 minute films (thesis, through-line, callbacks), pixel/retro looks, chiptune and demoscene effects |
 | [`vox-director`](skills/vox-director/NOTES.md) | Vox-style paper-collage explainers from one topic: beat map and style gates, a collage poster per beat, motion, voice, music, captions; a local keyframe engine for piece-by-piece assembly with no video model (Atlas Cloud key) |
@@ -119,6 +122,9 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`brief-to-ifc/`](engineering/skills/brief-to-ifc/NOTES.md): a brief as numbers → a schema-valid IFC4 model for Revit or Archicad.
   - Grid, footings, frame, slabs, core and a facade with windows.
   - Also writes a named GLB for the film.
+- [`factory/`](engineering/skills/factory/NOTES.md): **new.** a one-line factory ("2,000 e-bike motors a day") → a live tilt-shift 3D miniature driven by a real discrete event simulation.
+  - Throughput, utilisation and the bottleneck all come from the simulation; add a machine and the bottleneck moves.
+  - Records frame by frame to MP4 with scheduled camera moves.
 - [`guides/aec-ai-workflows/`](engineering/guides/aec-ai-workflows/NOTES.md): nine AEC visualisation workflows (Chiang Ning's pack, linked not copied), the Revit and Archicad MCP servers, and the safety line for structural tools.
 
 ## [`tools/`](tools/README.md) — render, check, edit and finish
@@ -187,6 +193,7 @@ Buildings as the subject, for MAKEENA's real-estate films and AEC explainers. St
 - [`comfy-mcp/`](tools/comfy-mcp/NOTES.md): Comfy Org's official MCP: Claude runs, validates and batches our ComfyUI workflows locally, or on Comfy Cloud.
 - [`openmontage/`](tools/openmontage/NOTES.md): An agentic production system with 11 pipelines; its documentary montage cut from free archives and its clip-factory and dub pipelines are the parts worth taking. Notes only (AGPL; opens with its own ~141 skills).
 - [`waoowaoo/`](tools/waoowaoo/NOTES.md): a self-hosted AI film workspace (brief, references, generated images and video on one canvas, models through OpenRouter); preview, Elastic License 2.0.
+- [`treg/`](tools/treg/NOTES.md): one pay-per-call wallet for Seedance 2.5, Veo 3.1, Kling v3, Wan 3.0, Runway Aleph, Sora 2 Pro, FLUX Video Upscale, Lyria music, Fish Audio voices and Gemini video understanding (automatic film QA), with listed prices and `treg host` for reference files.
 
 Beat detection, cut detection, green-screen keying, SFX mixing and a synth score also live inside the skills (listed in [`tools/README.md`](tools/README.md)).
 
@@ -293,6 +300,8 @@ Each survey is listed in full, with commits and licences, in [`SOURCES.md`](SOUR
 | 22 | 13 Dec | A generative-layers route for 2.5D parallax from one illustration (banana3-25d-parallax), beside our depth-based photo pipeline |
 | 23 | 14 Dec | How to drive ten effect libraries inside HyperFrames frame-exactly (Splitting, anime.js, vivus, Rough.js, flubber, Zdog, Matter.js, mo·js, Pts, css-doodle) |
 | 24 | 15 Dec | The explainer-video skill (132 style templates, dual-aspect layout gate), notes for rea-video (reverse-engineer a reference video), the generative parallax route updated with alignment, pixel grafting and six camera presets, and a gap list from a 662-repo video-skill catalogue |
+| 25 | 16 Dec | treg, the pay-per-call gateway: four skills (AI UGC ads and AIGC shorts, UGC hooks, doomscroll for news, growth and content teardowns) and notes mapping its video, image, voice and music models with prices; its gateway and research skills went to the sibling agentic repo |
+| 26 | 18 Dec | Teardown (real machines as 3D simulators you take apart, with a film and score), SeeCode (animated diagrams in 45 types with MP4 export) and, in `engineering/`, Factory (a factory line as a tilt-shift miniature on a real event simulation); tinycharts reviewed (non-commercial), Anatomy rechecked (unchanged); a skill factory went to the sibling agentic repo |
 
 ## Licences
 
@@ -321,8 +330,10 @@ English translations of copied material stay under that material's upstream lice
 | MIT | product-launch-motion (© Abubakr Chan), saas-motion-video (© saas-motion-kit contributors), hyperframes-motion-library (© nutllwhy), design-engineering film clusters and sound scripts (© AgentsORG), huashu-design motion references (© alchaincyf) |
 | MIT | ai-camera-control (© Sirio Berati; see its `NOTICE.md` for the CC0 rig, the camera curves and Remotion), Flexoki (© Steph Ango), social-media-research (© ScrapeCreators) |
 | MIT | Fifteenth survey: blender-art-direction (© blender-skills contributors), threejs-vfx-kit (© Majid Manzarpour) |
+| MIT | Twenty-sixth survey: teardown (© elvarofficial, © whaleyxbt; its samples CC0), factory (© Air Supply Technologies Inc.; three.js r185 MIT), SeeCode (© Aryanutkarsh; gifenc, mp4-muxer and webm-muxer MIT) |
 | MIT + use permission | Herk Edit Kit: MIT (© Nate Herk) for the original kit, the Herk Edit Kit Use Permission for its pipeline resources |
 | Apache-2.0 | video-shotcraft, img2threejs, the Motion2MixamoRig retarget core, motionmaxxing (© Tejas Makwana), animated-diagrams (© Omar Kamal), the ReelForge grammar (© gongnyang), vocal-scene-cuts (© YUZUKI; see its `NOTICE`) |
+| Apache-2.0 + Additional Terms | treg-skills (© Superdesign Dev Pty Ltd; no hosted, managed or embedded service for third parties without permission) |
 | Public domain (Unlicense) | The auto-editor skills |
 | CC0 | The motion-token files |
 | CC BY 4.0 | The athemeroy research and the adapted case list |

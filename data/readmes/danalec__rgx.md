@@ -1,6 +1,6 @@
 # rgx
 
-**`ripgrep` that reads inside 162 file formats — in-process, zero helper subprocesses.**
+**`ripgrep` that reads inside 167 file formats — in-process, zero helper subprocesses.**
 
 PDFs, Word/Excel/PowerPoint, archives, disk images, AI/ML models, network captures, Event Logs, databases, 3D scenes, and media metadata — searched with the exact same `rg` flags, `path:line:text` output, and `0 / 1 / 2` exit codes.
 
@@ -54,7 +54,7 @@ Coding agents (Claude Code, Cursor, Codex, Antigravity, DeepSeek Harness) rely o
 
 `rgx` closes that gap cleanly for autonomous workflows:
 
-- **One tool call instead of throwaway glue scripts** — decode **162 binary & container formats** in-process with zero external runtimes or helper binaries required.
+- **One tool call instead of throwaway glue scripts** — decode **167 binary, container & structured formats** in-process with zero external runtimes or helper binaries required.
 - **Context-window friendly by design** — `--chunk` clamps snippets to semantic section boundaries (headings, PDF pages, sheets, mail messages, tables), `--max-tokens` ranks chunks by relevance to fit a strict token budget, `--outline` extracts a table of contents before searching full text, `--extract` dumps clean decoded text directly, `--filter` narrows by metadata first (`-u` / `--iglob` / `--adapter` / `--max-columns` handle noisy trees cleanly), and [`--mcp`](#mcp-server-for-ai-agents) spills oversized outputs into paginated `ArtifactStore` handles (`artifact_query`).
 - **Safe for autonomous runs** — bounded `#![no_std]` + `alloc` clean-room parsers, `--mcp-root` workspace confinement, and built-in secret-file blocking (`.env`, `.pem`, `.key`, credentials).
 
@@ -74,7 +74,7 @@ Or without admin rights via PowerShell:
 irm https://raw.githubusercontent.com/danalec/rgx/main/install.ps1 | iex
 ```
 
-Graphical `.msi` installers are on the [Releases page](https://github.com/danalec/rgx/releases/latest), or install via [Scoop](https://scoop.sh/):
+Graphical `.exe` setup installers (`rgx-<version>-x86_64-setup.exe`, `rgx-<version>-aarch64-setup.exe`) and standalone `.msi` packages are on the [Releases page](https://github.com/danalec/rgx/releases/latest), or install via [Scoop](https://scoop.sh/):
 
 ```powershell
 scoop bucket add danalec_scoop-alts https://github.com/danalec/scoop-alts
@@ -133,6 +133,8 @@ On NixOS you can also opt into `.#rgx-search-musl`, `.#rgx-search-avx2`, or `.#r
 | See supported formats by category | `rgx --formats` |
 | Inspect why/how a file is read | `rgx --inspect file.pdf` |
 | Filter by file metadata (`--filter`) | `rgx "total" --filter 'mime:pdf' ~/Documents` |
+| Project JSON / JSONC / NDJSON fields | `rgx "admin" --json-path '$.users[*].role' users.json` |
+| Structural TOC (PDF, DB, ML, JSON/NDJSON) | `rgx --outline report.pdf` (or `tsconfig.json` / `events.jsonl`) |
 | Interactive selection with `fzf` | `rgx "TODO" --pick` |
 | Reuse extracted PDF/Office text across runs | `rgx "clause" --cache ~/Documents` |
 | Paragraph-aware context windows for LLMs | `rgx "authentication" --chunk ~/docs` |
@@ -146,15 +148,15 @@ On NixOS you can also opt into `.#rgx-search-musl`, `.#rgx-search-avx2`, or `.#r
 
 ## What it reads
 
-`rgx` ships **162 in-process formats** organized across families (run `rgx --formats` anytime to list what your build includes):
+`rgx` ships **167 in-process formats** organized across families (run `rgx --formats` anytime to list what your build includes):
 
 | Category | Built-in formats (highlights) |
 |---|---|
-| **Documents & Office** | PDF (with xref/object streams, empty-password encrypted PDFs, hidden-text & OCR handoff), Word (`docx`/`doc`), Excel (`xlsx`/`xls`), PowerPoint (`pptx`/`ppt`), ODF, EPUB, RTF, LaTeX, Visio (`vsd`/`vsdx`), XPS, WordPerfect, AbiWord, Markdown/HTML/Jupyter (opt-in render view) |
+| **Documents & Office** | PDF (with xref/object streams, empty-password encrypted PDFs, hidden-text & OCR handoff), Word (`docx`/`doc`), Excel (`xlsx`/`xls`), PowerPoint (`pptx`/`ppt`), ODF, EPUB, RTF, LaTeX, Visio (`vsd`/`vsdx`), XPS, WordPerfect, AbiWord, Markdown/HTML/Jupyter `.ipynb` (zero-DOM `TokenOndemand` + `ipynb.*` facts) |
 | **Archives & Disk Images** | ZIP (+35 aliases), 7z, RAR/RAR5, tar, cpio, ar, deb, gz/bz2/xz/lzma/tlz/zstd/lz4/brotli, ISO 9660, SquashFS, WIM, VHD/VHDX, QCOW2, VMDK, VDI, APFS, EROFS, HFS+, DMG, git pack/bundle, Subversion dump, Borg |
-| **AI / ML Models & Tokenizers** | **ONNX** (`.onnx`), **TFLite** (`.tflite`), **CoreML** (`.mlmodel`), **SentencePiece** (`.spm`, `.model`), GGUF, Safetensors, NumPy (`.npy`), PyTorch, Keras, Pickle, Protobuf (`.pb`), tiktoken |
-| **Databases, Serialization & GIS** | SQLite, DuckDB, Parquet, Arrow, **CBOR** (`.cbor`), **MessagePack** (`.msgpack`, `.mpk`), **FlatGeobuf** (`.fgb`), BSON, Redis (RDB/AOF), LevelDB/RocksDB, LMDB, Access (`mdb`/`accdb`), DBF/FoxPro, Shapefile, Zarr, HDF5, NetCDF, MAT, CDF, DIF, SYLK, Lotus 1-2-3, Firebird |
-| **3D, CAD & Genomics** | **Pixar USD** (`.usdc`, `.usdz`), glTF/GLB, FBX, STL, PLY, PCD, LAS/LAZ, Blend, 3DS, VTK, NIfTI, MRC/CCP4, DWG, DGN, Revit, Parasolid, ACIS, DXF/STEP/IGES, BAM/SAM/BCF/CRAM, FASTA/FASTQ/VCF/GFF/PDB/mmCIF |
+| **AI / ML Models & Tokenizers** | **ONNX** (`.onnx`, incl. DAG topology), **TFLite** (`.tflite`, incl. DAG topology), **CoreML** (`.mlmodel`), **SentencePiece** (`.spm`, `.model`), GGUF, Safetensors (incl. `safetensors.layers`), NumPy (`.npy`), PyTorch, Keras, Pickle, Protobuf (`.pb`), tiktoken |
+| **Databases, Web & GIS** | SQLite, DuckDB, Parquet, Arrow, **SourceMap** (`.js.map`/`.mjs.map`/`.cjs.map`/`.css.map`/`.ts.map`), **HAR** (`.har`), **SARIF** (`.sarif`), **GeoJSON / TopoJSON** (`.geojson`, `.topojson`), **CBOR** (`.cbor`), **MessagePack** (`.msgpack`, `.mpk`), **FlatGeobuf** (`.fgb`), BSON, Redis (RDB/AOF), LevelDB/RocksDB, LMDB, Access (`mdb`/`accdb`), DBF/FoxPro, Shapefile, Zarr, HDF5, NetCDF, MAT, CDF, DIF, SYLK, Lotus 1-2-3, Firebird |
+| **3D, CAD, Graphs & Genomics** | **Pixar USD** (`.usdc`, `.usdz`), **Graphviz DOT** (`.gv`, `.dot`), glTF/GLB, FBX, STL, PLY, PCD, LAS/LAZ, Blend, 3DS, VTK, NIfTI, MRC/CCP4, DWG, DGN, Revit, Parasolid, ACIS, DXF/STEP/IGES, BAM/SAM/BCF/CRAM, FASTA/FASTQ/VCF/GFF/PDB/mmCIF |
 | **Bytecode, Network & Logs** | **Java bytecode** (`.class`), **Python bytecode** (`.pyc`), **PCAP / PCAPNG** (`.pcap`, `.pcapng`, `.cap`), **Windows Event Log** (`.evtx`), **systemd binary journal** (`.journal`), PE `.rsrc`, ELF, Mach-O, DEX, WASM, LNK, X.509 |
 | **Media & E-mail** | EXIF, PSD, JPEG 2000, JPEG XL, OpenEXR, TIFF/DjVu/CALS/JEDMICS, audio/video tags (ID3, FLAC, Vorbis/Opus, Matroska, ASF, ISO-BMFF), FITS, DICOM, fonts, MOBI/AZW, mbox, eml, emlx, msg, pst/ost, Thunderbird `.msf` |
 
@@ -162,8 +164,13 @@ New formats:
 
 | Format | Extensions | What `rgx` extracts | Filterable facts |
 |---|---|---|---|
-| **ONNX** | `.onnx` | `ModelProto` / `GraphProto` metadata, opsets, nodes, attributes, I/O shapes, functions; weight blobs skipped in O(1) | `onnx.ir_version`, `onnx.producer`, `onnx.opset`, `onnx.op`, `onnx.input`, `onnx.output`, `tensor.*` |
-| **TFLite** | `.tflite` | FlatBuffers `TFL3` metadata, `BuiltinOperator` op counts, subgraph I/O, quantization (`scale`/`zero_point`), `SignatureDef`; buffers skipped in O(1) | `tflite.version`, `tflite.op`, `tensor.*` |
+| **SourceMap v3** | `.js.map`, `.mjs.map`, `.cjs.map`, `.css.map`, `.ts.map` | Unpacks embedded `sourcesContent` (and Index Map `sections`) into searchable virtual source members | `sourcemap.version`, `sourcemap.file`, `sourcemap.sources`, `sourcemap.embedded` |
+| **HAR** | `.har` | HTTP transactions, headers, host deduplication, Top-K endpoints, and automatic Base64 response body decoding | `har.version`, `har.entries`, `har.host`, `har.method`, `har.status` |
+| **SARIF** | `.sarif` | Static-analysis findings (`[level] ruleId uri:line:col: message`) and Top-K rule frequency summary | `sarif.version`, `sarif.tool`, `sarif.results`, `sarif.rule`, `sarif.level` |
+| **GeoJSON / TopoJSON** | `.geojson`, `.topojson` | Coordinate bounding box, feature/object properties, and spatial vertex-graph component topology | `geojson.type`, `geojson.features`, `geojson.geometry`, `geojson.components`, `geojson.bbox` |
+| **Graphviz DOT** | `.gv`, `.dot` | `#![no_std]` `digraph`/`graph` parser computing DAG critical depth, connected components, cycles, degree hubs, and labels | `dot.kind`, `dot.nodes`, `dot.edges`, `dot.components`, `dot.dag_depth`, `dot.cyclic`, `dot.hub` |
+| **ONNX** | `.onnx` | `ModelProto` / `GraphProto` metadata, opsets, nodes, attributes, I/O shapes, functions, DAG critical depth & components; weight blobs skipped in O(1) | `onnx.ir_version`, `onnx.producer`, `onnx.opset`, `onnx.op`, `onnx.input`, `onnx.output`, `onnx.depth`, `onnx.components`, `onnx.max_fanout`, `tensor.*` |
+| **TFLite** | `.tflite` | FlatBuffers `TFL3` metadata, `BuiltinOperator` op counts, subgraph I/O, quantization, `SignatureDef`, DAG depth & components; buffers skipped in O(1) | `tflite.version`, `tflite.op`, `tflite.depth`, `tflite.components`, `tflite.max_fanout`, `tensor.*` |
 | **CoreML** | `.mlmodel` | `Specification.Model` inputs/outputs (`ImageFeatureType`/`ArrayFeatureType`), `NeuralNetwork` & `MLProgram` MIL op summaries; weights skipped in O(1) | `coreml.spec_version`, `coreml.type`, `coreml.author`, `coreml.license`, `coreml.input`, `coreml.output`, `coreml.op` |
 | **SentencePiece** | `.spm`, `.model` | `TrainerSpec`, `NormalizerSpec`/`DenormalizerSpec`, vocabulary pieces and scores (declines non-SentencePiece `.model` files cleanly) | `spm.model_type`, `spm.vocab_size`, `spm.normalizer` |
 | **CBOR** | `.cbor` | RFC 8949 + RFC 8742 sequences, indefinite strings/arrays/maps, tags, `f16`/`f32`/`f64`, signed integers | `cbor.items`, `cbor.key` |
@@ -247,7 +254,7 @@ $ rgx --mcp --mcp-root ~/Documents
 | `multi_search` | Search 1–32 patterns in one directory walk and one adapter pass per file |
 | `facts` | Return path/ext/MIME/adapter facts for a file and optionally evaluate a `--filter` |
 | `inspect` | Explain claimed adapters, facts, and a bounded text preview for one file (or full TOC with `outline=true`) |
-| `outline` | Print a structural table of contents (pages, sheets, headings, tables, declarations) for a file |
+| `outline` | Print a structural table of contents (pages, sheets, headings, tables, ML graphs, JSON/JSONC/NDJSON schemas, declarations) for a file |
 | `formats` | List enabled in-process adapters and extensions |
 | `artifact_query` | List, stat, slice, or search large `art-XXXX` outputs without flooding context |
 | `prompts` & `resources` | `search-documents`, `triage-file`, `build-filter` prompts; `rgx://guide/optimal-usage` and `rgx://security/policy` |
@@ -258,7 +265,7 @@ An Agent Skill playbook lives in [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md). P
 
 **If you want an always-on desktop/disk indexer, use [rgy](https://github.com/danalec/rgy).**
 `rgy` embeds `rgx`'s matching engine inside a daemon/TUI/CLI search application for instant filename and plain-text queries.
-`rgx` is the `rg`-compatible command-line tool and 162-format adapter engine underneath: use `rgx` for scripting, drop-in `rg` workflows, and searching *inside* PDFs, Office files, archives, models, captures, and logs.
+`rgx` is the `rg`-compatible command-line tool and 167-format adapter engine underneath: use `rgx` for scripting, drop-in `rg` workflows, and searching *inside* PDFs, Office files, archives, models, captures, and logs.
 
 <details>
 <summary>Side-by-side comparison between rgy and rgx</summary>
@@ -267,7 +274,7 @@ An Agent Skill playbook lives in [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md). P
 |---|---|---|
 | Shape | app — CLI, TUI (`search-ui`) and daemon (`searchd`) | single binary: `rgx PATTERN [PATHS]` |
 | Find a **file by name** | fuzzy, ranked, typo-tolerant | `--files` and `-g` globs (searches *contents*) |
-| Read **inside** binaries/containers | plain-text confirmation path | **162 in-process adapters** ([FORMATS.md](FORMATS.md)) |
+| Read **inside** binaries/containers | plain-text confirmation path | **167 in-process adapters** ([FORMATS.md](FORMATS.md)) |
 | Freshness | background index across runs | live walk per query (plus opt-in `--cache` / `--tesla-venturi`) |
 | Exit codes | 0 matches · 1 none · 2 error | identical |
 
@@ -306,7 +313,8 @@ Run `rgx --version` to list every compiled format in your binary, or `rgx --form
 The `rg` flag surface works as-is (`-i -S -F -w -v -m -o -r -l -c -q -U --files --json -g --no-ignore --max-depth -M/--max-filesize -I -A/-B/-C --files-without-match -a`, `-t`/`-T`).
 
 - **Hidden files included by default** — unlike `rg`, `rgx` walks dotfiles (such as `.zarray`, `.zattrs`, `.gitignore`, `.env`) because container metadata frequently lives in dotfiles. VCS state directories (`.git`, `.hg`, `.svn`, `.jj`) are still excluded while respecting `.gitignore`. Pass `--no-hidden` for ripgrep's exact default.
-- **`--chunk[=BYTES]`** — emits paragraph-aware match windows (default `2048` bytes) tailored for LLM RAG context.
+- **`--json-path <PATH>`** — zero-DOM Venturi Tier 1 projection over `.json`, `.jsonc` (plus automatic JSONC fallback on `.json`), `.jsonl`, and `.ndjson` via dot-paths, RFC 6901 JSON Pointers, or RFC 9535 JSONPath (`$.items[*].name`).
+- **`--chunk[=BYTES]`** — emits paragraph-aware match windows (default `2048` bytes) tailored for LLM RAG context (`--max-tokens` streams Top-K relevance-ranked chunks).
 - **`--serve`** — persistent stdin/stdout query daemon preserving the adapter registry and page cache.
 - **`--json`** — ripgrep-compatible JSON lines naming the claiming adapter and submatch spans.
 - **`.rgxrc`** — loaded before CLI arguments (bypass with `--no-config`).
@@ -336,7 +344,7 @@ bash scripts/use-with-dsh.sh --status|--apply|--restore [--rgx PATH] [--harness-
 
 | Document | Contents |
 |---|---|
-| [`FORMATS.md`](FORMATS.md) | Complete catalogue of all 162 formats, what each reveals, filter facts, and known gaps |
+| [`FORMATS.md`](FORMATS.md) | Complete catalogue of all 167 formats, what each reveals, filter facts, and known gaps |
 | [`MANUAL.md`](MANUAL.md) | Full flag reference, environment variables, `.rgxrc`, pack stores, cache, and exit codes |
 | [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md) | Agent Skill guide for using `rgx` efficiently from AI coding agents |
 | [`benchmark/status.md`](benchmark/status.md) | Parity-gated timings, corpus digests, and cross-host measurements |

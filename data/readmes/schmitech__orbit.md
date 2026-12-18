@@ -31,11 +31,11 @@
 <br/>
 
 <p align="center">
-  <strong>Chat with your data</strong>
+  <strong>ORBIT control plane</strong>
   <br />
-  <img width="700" alt="ORBIT answering questions and analyzing data from connected sources" src="https://github.com/user-attachments/assets/1f6f7cdd-992f-4ba0-93f0-030cfc9fff65" />
+  <img width="700" alt="ORBIT admin panel in action: resource monitoring, API keys, users, audit logs, and MCP tools" src="https://github.com/user-attachments/assets/9d56a174-fbf1-4caa-887b-691c4f1b07a7" />
   <br />
-  <sub>Ask questions in plain language to explore your connected data, spot trends, and uncover insights.</sub>
+  <sub>Production-ready from day one: monitoring, API keys, users, audit logs, and MCP tools in one admin UI, with no paid tier.</sub>
   <br />
 </p>
 
@@ -47,7 +47,18 @@
 ## More demos
 
 <details>
-<summary><strong>Watch documents, multi-model, admin, decision, and MCP demos</strong></summary>
+<summary><strong>Watch data chat, documents, multi-model, MCP, and decision demos</strong></summary>
+
+<br/>
+
+<p align="center">
+  <strong>Chat with your data</strong>
+  <br />
+  <img width="700" alt="ORBIT answering questions and analyzing data from connected sources" src="https://github.com/user-attachments/assets/1f6f7cdd-992f-4ba0-93f0-030cfc9fff65" />
+  <br />
+  <sub>Ask questions in plain language to explore your connected data, spot trends, and uncover insights.</sub>
+  <br />
+</p>
 
 <br/>
 
@@ -80,16 +91,6 @@
   <br />
   <sub>Configure MCP servers in one place, then call MCP tools from your ORBIT client.</sub>
   <br />
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>ORBIT control plane</strong>
-  <br />
-  <img width="700" alt="ORBIT admin panel in action: resource monitoring, API keys, users, audit logs, and MCP tools" src="https://github.com/user-attachments/assets/9d56a174-fbf1-4caa-887b-691c4f1b07a7" />
-  <br />
-  <sub>Monitor resources, manage API keys and users, review audit logs, and configure MCP tools—all in one place.</sub>
 </p>
 
 <br/>
@@ -158,7 +159,7 @@ Each prebuilt image bundles the ORBIT server, OrbitChat web UI, and document cha
 | **OpenRouter** | `schmitech/orbit-openrouter:latest` | `OPENROUTER_API_KEY` exported in your shell. Free models. |
 | **Cohere** | `schmitech/orbit-cohere:latest` | `COHERE_API_KEY` exported in your shell. |
 
-Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.2`) if you want to pin to a specific release instead of `:latest`.
+Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.3`) if you want to pin to a specific release instead of `:latest`.
 
 Cloud flavors read the API key from your shell. Replace the placeholder in the `export` line with your key, and keep `-e` followed by the variable **name**: `-e sk-...` does not work, and the container exits with `requires OPENAI_API_KEY to be set`. If that happens, run `docker rm -f orbit` before trying again.
 
@@ -249,8 +250,8 @@ Save it: removing the container deletes its log, while the admin account stays i
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
 ```bash
-curl -LO https://github.com/schmitech/orbit/releases/download/v2.3.2/orbit-2.3.2.tar.gz
-tar -xzf orbit-2.3.2.tar.gz && cd orbit-2.3.2
+curl -LO https://github.com/schmitech/orbit/releases/download/v2.3.3/orbit-2.3.3.tar.gz
+tar -xzf orbit-2.3.3.tar.gz && cd orbit-2.3.3
 ./install/setup.sh --profile default
 
 ollama pull gemma4:e2b

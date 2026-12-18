@@ -126,6 +126,15 @@ Docs-only means every changed file is added or modified `.md`, `.mdx` or `.rst`,
 (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `copilot-instructions.md`) and none is under `.github/`, `.sheriff/`, `.claude/`
 or `.cursor/`. Draft pull requests and pull requests into other branches than the default are not reviewed.
 
+Sheriff identifies PR changes from the patch between the common ancestor and the reviewed commit.
+The reviewer reads project rules from a separate checkout of the default branch, which may have advanced.
+If a teammate added a test there, its absence from an older PR alone cannot establish that the PR deleted it.
+A change that would break that test when combined can still block the PR as an integration finding.
+The reviewer sees both revisions and a flag when Sheriff truncates the patch.
+Sheriff asks reviewers to check each file and line against the reviewed commit, cite deletions from the old
+side of the patch and label references to the default branch separately. If a line number is uncertain,
+the reviewer should quote the available evidence and keep the finding.
+
 Each pull request gets 3 cheap and 3 smart reviews. After the cheap ones, the smart model reviews alone; after the smart
 ones, `Review` blocks until an admin, a maintainer or a login in `SHERIFF_UNLOCK_AUTHORS` (never the pull request's
 author) comments `/sheriff review`, which allows one more smart review. It runs on the next push, or at once with
@@ -294,6 +303,10 @@ logins on the labelled issue is the answer: Sheriff writes the next plan from it
 question is left. Replies count against the plan budget like a replan. The review blocks a pull request that builds a
 plan whose question is still open, and your agents should skip labelled issues ([Picking work](#picking-work)). Workflow files from before 1.1.0 do
 not start on replies; run `gh sheriff update`, or comment `/sheriff replan <your answer>`.
+
+**Prerequisites.** At planning time Sheriff checks the first ten direct GitHub blockers. For issues in the same
+repository it shows the planner the number, state, title and first 600 characters of the description. It flags
+omissions. The plan and tests should account for changes that have yet to land on the default branch.
 
 **Pictures.** Images attached to the issue or to a trusted comment (GitHub attachments only, at most 10, 5 MB each,
 PNG, JPEG, GIF or WebP) are downloaded for the planner, which looks at them; the plan says when one could not be read.
@@ -474,6 +487,22 @@ isolates changes but cannot sandbox an agent with access to your host.
   older definition outside the workflow directory only after draining it. Reinstalling the same definition
   preserves the worker ID and existing runs.
 
+#### Resuming a paused publication
+
+If a v1.20.0 run passed its checks and paused at `publish` because its saved report cited an earlier
+issue, v1.20.1 can render one incidental number in ordinary prose. For example, “the existing #314
+checks” becomes “the existing No. 314 checks”. Only Sheriff adds the closing link. Authors should
+still omit references. Ambiguous numbers, closing instructions and links require supervision.
+
+1. Use `t3 workflow show RUN_ID` to confirm the paused step and successful test. Check the claim,
+   pending decisions, tested worktree, branch and any existing PR. Keep the edits and the original run.
+2. Run `gh extension upgrade sheriff` and repeat the original `gh sheriff workers install` command
+   from the same checkout with **all** the same options. Preview with `--dry-run` first. The v1.20.1
+   helper refresh uses the same workflow definition as v1.20.0. Stop if the definition differs.
+3. Use `t3 workflow resume RUN_ID` once. T3 retries the failed step with the saved result and tree.
+   Confirm one PR with the expected head, verification evidence and one closing link. If publication
+   still pauses, inspect the reason privately. Leave the journal intact and avoid a second coding run.
+
 #### Optional branch updates
 
 Starting with v1.17.0, a contributor can let their personal T3 worker bring a stale PR up to date.
@@ -543,6 +572,37 @@ PR clean. If GitHub queues it instead, the worker tries to cancel its own pendin
 inspection. Check GitHub after interrupted writes. Reinstall without `--auto-merge-docs` to revoke future
 requests. Inspect any in-flight merge before changing ownership. Production verification is a
 [separate step](#following-up-on-live-checks).
+
+#### Optional automatic code merges
+
+Starting with v1.20.0, a personal worker can merge code inside paths you choose. Use an exact
+file name or a directory with a trailing slash. Repeat your other installation options.
+
+```sh
+gh sheriff workers install --login alex --check 'make check' --auto-update \
+  --auto-merge-code src/ --auto-merge-code tests/ --dry-run
+```
+
+Check the writer, paths and required checks, then repeat without `--dry-run`. By default this
+applies to new tasks only. To include existing PRs from this worker, add their numbers in preferred
+order, for example `--include-open-code 12 17`. All ownership, review and path checks still apply.
+Listing a PR cannot adopt a branch or transfer a claim. Reinstall without both code options to revoke
+permission. Keep any documentation and branch update options you still want.
+
+The worker requires serial mode, strict branch protection, no writer bypass, resolved conversations
+and pinned CI and Sheriff checks. The issue must be your own accepted P1, P2 or P3 task on the
+ordinary route, marked **Release only** or **Live check**. The complete diff must stay in scope and
+include code. Hidden paths, agent instructions, CODEOWNERS, deletions, renames, executable files
+and symlinks require supervision. Documentation-only changes follow the separate rule above.
+
+Before writing, Sheriff rechecks the task, plan, claim, PR, clean worktree, final review for this
+head and base, every required check and the merge gate. An overridden gate cannot qualify. The
+worker asks GitHub to squash the exact commit once. It leaves no pending auto-merge request.
+If a write is interrupted, inspect the PR before retrying. A live check still needs separate evidence.
+
+Earlier PRs in an existing batch get up to three five-minute waits to go first. With one coding slot,
+a successful automatic branch update gives its checks up to 30 minutes before another branch updates
+against the same base. A new base ends that wait immediately. The two-update limit still applies.
 
 ### Scheduled prompt for shared workers
 

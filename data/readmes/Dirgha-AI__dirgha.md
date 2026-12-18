@@ -12,7 +12,7 @@ The same binary is also the control layer around it. Enforcement is a set of hum
 
 For a solo developer none of that is in the way — the default profile leaves policy off and you get a fast local agent. For a team it is the same binary with a profile that fails closed.
 
-**Contents** · [Why this exists](#why-this-exists) · [Install](#install) · [Quick start](#quick-start) · [Progressive governance](#progressive-governance) · [Core capabilities](#core-capabilities) · [Browser, voice, and computer](#browser-voice-and-computer) · [Dirgha Lab](#dirgha-lab) · [Eval harness](#eval-harness) · [The Dirgha Suite](#the-dirgha-suite) · [Documentation and scope](#documentation-and-scope)
+**Contents** · [Why this exists](#why-this-exists) · [Install](#install) · [Quick start](#quick-start) · [Progressive governance](#progressive-governance) · [Core capabilities](#core-capabilities) · [Browser, voice, and computer](#browser-voice-and-computer) · [Dirgha Lab](#dirgha-lab) · [Eval harness](#eval-harness) · [The Dirgha Suite](#the-dirgha-suite) · [Community and contributing](#community-and-contributing) · [Documentation and scope](#documentation-and-scope)
 
 ## Why this exists
 
@@ -53,7 +53,7 @@ dirgha verify "fix the parser edge case" --accept "npm test"
 Or put a loopback gateway in front of an agent you already run, so its tool calls are subject to the same policy:
 
 ```bash
-dirgha gateway        # then point Claude Code, Codex, OpenCode or Gemini CLI at the local address it prints
+dirgha gateway        # then point an Anthropic- or OpenAI-wire coding agent at the local address it prints
 ```
 
 ## Progressive governance
@@ -73,7 +73,7 @@ Switch profiles per session (`--profile team`, `--lokahi`, `--arniko`), or deplo
 ## Core capabilities
 
 - **Any model, cloud or offline.** Bring your own keys for the providers above, or run fully offline against Ollama and llama.cpp.
-- **Loopback SSE gateway.** Put deterministic Lokahi enforcement in front of Claude Code, Codex, OpenCode or Gemini CLI over `127.0.0.1`, with no proxy fees and no inbound ports.
+- **Loopback SSE gateway.** Put deterministic Lokahi enforcement in front of any Anthropic- or OpenAI-wire coding agent over `127.0.0.1`, with no proxy fees and no inbound ports.
 - **Host-scoped execution with offline-verifiable receipts.** A host is identified by its Ed25519 key fingerprint, never a hostname. `dirgha-hostd` runs one verb and every action seals a per-host ledger segment that verifies offline with `dirgha evidence verify`, with the daemon stopped. **The transport off the machine is not deployed yet**: the Noise XX channel (`crates/dirgha-channel`) and the relay (`crates/dirgha-relay`) exist, but the relay runs on loopback for the demo, so today the whole path is local. See [`docs/host-exec.md`](docs/host-exec.md) and [`docs/host-transport.md`](docs/host-transport.md).
 - **A Rust MCP kernel, plus Exa search.** Connect any local stdio or remote Streamable HTTP MCP server, expose the native Rust kernel over MCP (`dirgha-native-host --mcp`) — the served [tool registry](docs/mcp-tools.md) is generated from the binary's own `tools/list` reply — or use the built-in keyless Exa MCP search.
 - **Built-in Arniko security scanning.** Run `dirgha scan --builtin --sarif` offline, or orchestrate locally installed `gitleaks`, `semgrep` and `trivy` into an OASIS SARIF v2.1.0 report. A binary that is missing is reported as missing, never as a clean result.
@@ -122,6 +122,22 @@ Repositories:
 - **[`Dirgha-AI/arniko`](https://github.com/Dirgha-AI/arniko)** ([releases](https://github.com/Dirgha-AI/arniko/releases), Apache-2.0 OR MPL-2.0) — Pre-release code, IaC, container and supply-chain scanning that states what it proved.
 - **[`Dirgha-AI/lokahi`](https://github.com/Dirgha-AI/lokahi)** ([releases](https://github.com/Dirgha-AI/lokahi/releases), Apache-2.0) — The deterministic, fail-closed policy engine for MCP and VLA robots.
 - **[`Dirgha-AI/abundance`](https://github.com/Dirgha-AI/abundance)** ([releases](https://github.com/Dirgha-AI/abundance/releases), Apache-2.0) — Non-custodial spend authority and payment rail for agents.
+
+## Community and contributing
+
+[![GitHub stars](https://img.shields.io/github/stars/Dirgha-AI/dirgha?style=social)](https://github.com/Dirgha-AI/dirgha)
+
+If Dirgha is useful, star the [repo](https://github.com/Dirgha-AI/dirgha) and
+[watch releases](https://github.com/Dirgha-AI/dirgha/releases) so other
+developers find it. New contributors can start with the
+[good first issues](https://github.com/Dirgha-AI/dirgha/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+query, [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md),
+[`SUPPORT.md`](SUPPORT.md) and the
+[contributor loop](docs/community/CONTRIBUTOR-LOOP.md).
+
+No CLA; sign off commits; contributors are credited in release notes.
+
+[CLI telemetry](docs/privacy/CLI-TELEMETRY.md) is opt-in and off by default.
 
 ## Documentation and scope
 

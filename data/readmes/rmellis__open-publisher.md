@@ -94,8 +94,12 @@ Open Publisher is a WYSIWYG (What You See Is What You Get) desktop publishing ap
   </td>
   <td align="center" valign="top">
     <img src="https://download.openpublisher.app/images/icon_macos_dmg.png" width="48" height="48" alt="macOS"/><br/>
-    <a href="https://github.com/rmellis/open-publisher/releases/download/5.1.9/openpublisher5_amd64-macos.dmg"><strong>Intel</strong> (.dmg)</a><br/>
-    <a href="https://github.com/rmellis/open-publisher/releases/download/5.1.4/openpublisher5_amd64-macos.dmg"><strong>Intel</strong> Legacy 10.15 (.dmg)</a>
+    <a href="https://github.com/rmellis/open-publisher/releases/download/5.29.1/openpublisher5_arm64-macos.dmg"><strong>Apple Silicon</strong> (.dmg)</a><br/>
+    <sub>M1+, macOS 13+ · Native arm64 · 205 MB</sub><br/>
+    <a href="https://github.com/rmellis/open-publisher/releases/download/5.29.1/openpublisher5_amd64-macos-modern.dmg"><strong>Intel Modern</strong> (.dmg)</a><br/>
+    <sub>macOS 26 Tahoe+ / 13-15 · 229 MB</sub><br/>
+    <a href="https://github.com/rmellis/open-publisher/releases/download/5.1.4/openpublisher5_amd64-macos.dmg"><strong>Intel Legacy</strong> (.dmg)</a><br/>
+    <sub>macOS 10.15 Catalina - 15 Sequoia · 222 MB</sub>
   </td>
   <td align="center" valign="top">
     <img src="https://download.openpublisher.app/images/icon_linux_deb.png" width="48" height="48" alt="Linux"/><br/>
@@ -116,6 +120,12 @@ Open Publisher is a WYSIWYG (What You See Is What You Get) desktop publishing ap
 </table>
 
 </div>
+
+> **macOS First-Launch Note (Unsigned Freeware):**
+> - **Apple Silicon (`arm64`):** Drag `OpenPublisher.app` to `/Applications`, then run `xattr -cr /Applications/OpenPublisher.app` once in Terminal (macOS labels unsigned ad-hoc `arm64` downloads as "damaged" with no GUI bypass; the app is not damaged).
+> - **Intel Macs:** If blocked on first launch, open **System Settings -> Privacy & Security** and click **Open Anyway**.
+> - **School / work Macs (no Terminal access):** Open `https://openpublisher.app` in Safari (**File -> Add to Dock**) or Chrome/Edge (**Install App**) to bypass Gatekeeper.
+> - **One-time Microphone prompt:** Click **Don't Allow** once on first launch (OpenPublisher does not use the microphone).
 
 > **Online vs. Offline Note:** The prebuilt Windows/Linux/macOS desktop packages use a **hybrid architecture** that requires an active internet connection on launch to load the latest live workspace automatically (while still processing your PDF and `.opub` files locally on your device with no server uploads). For **100% air-gapped offline use**, clone this GitHub repository and run the project locally.
 
@@ -456,12 +466,24 @@ Open Publisher is available in NW.js editions for Windows, alongside a dedicated
 
 ### macOS
 
-Open Publisher provides first-class native integration on macOS (Intel):
+Open Publisher provides first-class native integration across both **Apple Silicon (`arm64`)** and **Intel (`x86_64`)** Macs, with three dedicated `.dmg` builds:
 
-- Native macOS menu bar with commands categorized across tabs (File, Home, Insert, Page Design, Review, View, Picture).
-- Dynamic accelerator keys that automatically adapt to `Cmd` instead of `Ctrl`.
+| Package | Target Mac & OS | Size | Highlights |
+|---|---|---|---|
+| [`openpublisher5_arm64-macos.dmg`](https://github.com/rmellis/open-publisher/releases/download/5.29.1/openpublisher5_arm64-macos.dmg) | **Apple Silicon (`arm64`)**, M1+, macOS 13+ | 205 MB | Native `arm64` (`v5.29.1`), zero Rosetta 2, Chromium 159, Liquid Glass UI fixes |
+| [`openpublisher5_amd64-macos-modern.dmg`](https://github.com/rmellis/open-publisher/releases/download/5.29.1/openpublisher5_amd64-macos-modern.dmg) | **Intel (`x86_64`)**, macOS 26 Tahoe+ / Liquid Glass (also works on Intel macOS 13-15) | 229 MB | `v5.29.1` Intel modern build, Chromium 159, refreshed 9-menu bar |
+| [`openpublisher5_amd64-macos.dmg`](https://github.com/rmellis/open-publisher/releases/download/5.1.4/openpublisher5_amd64-macos.dmg) | **Intel Legacy (`x86_64`)**, macOS 10.15 Catalina - 15 Sequoia | 222 MB | Pinned `5.1.4` runtime for older macOS releases |
+
+- Refreshed 9-menu native macOS bar and dynamic accelerator keys that automatically adapt to `Cmd` instead of `Ctrl`.
+- Modern Liquid Glass window polish (20px frosted window border removed, rebuilt 1-click Maximize / Restore, and icon-only monochrome menu bar tray).
 - Authentic process identity ("Open Publisher") across the menu bar, Dock, and system task monitors.
 - Native unsaved-changes confirmation dialogs, high-DPI Retina canvas scaling, and zero-flicker boot sequencing.
+
+**First-Launch Note (Unsigned Freeware):**
+- **Apple Silicon (`arm64`):** Drag `OpenPublisher.app` to `/Applications`, then run `xattr -cr /Applications/OpenPublisher.app` once in Terminal (macOS labels unsigned ad-hoc `arm64` downloads as "damaged" with no GUI bypass; the app is not damaged).
+- **Intel Macs:** If blocked on first launch, open **System Settings -> Privacy & Security** and click **Open Anyway**.
+- **School / work Macs (no Terminal access):** Open `https://openpublisher.app` in Safari (**File -> Add to Dock**) or Chrome/Edge (**Install App**) to bypass Gatekeeper.
+- **One-time Microphone prompt:** Click **Don't Allow** once on first launch (OpenPublisher does not use the microphone).
 
 <p align="center">
   <img src="https://openpublisher.app/docs/screenshots/macos_app.png" alt="Open Publisher on macOS" width="700"/>
@@ -1196,60 +1218,4 @@ Open Publisher V5 incorporates enterprise-grade protections - including a 4-step
 - **Taskbar Progress Indication**:
   - The Windows taskbar button shows a live green progress bar during saves and document loads, matching the status bar glow animation.
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/45faebcd-49d1-4dbd-9f39-de52ea45978d" alt="Atomic Save - Backup Manager" width="500"/>
-</p>
-
-</details>
-
----
-
-<a id="document-security-and-privacy"></a>
-## Document Security and Privacy
-
-Protect sensitive publications with native **Web Crypto API (AES-GCM)** password encryption and scan documents for hidden metadata or off-canvas objects with the built-in **Document Inspector** (`File > Info > Inspect Document`).
-
-<details>
-<summary><strong>🔒 Click to expand AES-GCM Password Encryption & Document Inspector Details</strong></summary>
-<br/>
-
-### Password Protection
-
-Open Publisher encrypts documents using the **Web Crypto API (AES-GCM)**, an industry-standard algorithm implemented natively in the browser.
-
-- Encrypted files save as binary blobs, completely unreadable without the correct password.
-- A **Protected** status badge appears in the bottom status bar when a document is secured.
-- To open a protected document: open the file, enter the password in the decryption prompt.
-
-> **Warning:** There is no password recovery mechanism. If you lose the password, the document cannot be recovered. Always keep a backup of the unprotected source file.
-
-### Document Inspector
-
-**File > Info > Inspect Document** scans across all pages and checks:
-
-| Category | What It Finds |
-|---|---|
-| Document Properties | Embedded author, company, subject, and keyword metadata |
-| Off-Canvas Elements | Objects dragged partially or fully outside the page boundary |
-| Empty Text Boxes | Text boxes containing only invisible characters (e.g., non-breaking spaces) |
-
-Each category shows a colour-coded Found/Clean status with a one-click **Remove All** action to purge detected data.
-
-</details>
-
----
-
-<a id="developer-tools-and-diagnostics"></a>
-## Developer Tools and Diagnostics
-
-Open Publisher V5 includes built-in diagnostic and developer tooling (`Ctrl+Shift+D`), including a real-time memory/FPS HUD, standalone tearaway monitor window, IPC traffic sniffer, crash recovery logs, and the interactive Clippy assistant.
-
-<details>
-<summary><strong>🔧 Click to expand Developer HUD, IPC Sniffer & Crash Diagnostic Details</strong></summary>
-<br/>
-
-- **Developer HUD (`Ctrl+Shift+D`)**: Floating heads-up display showing live memory allocation graphs, RSS change rates, active DOM node counts, and frame rates.
-- **Standalone Tearaway HUD**: Pop out the Developer HUD into an independent floating window (`hud.html`) across multi-monitor setups.
-- **Bidirectional IPC Sniffer**: Real-time traffic monitor capturing and logging all communication passing between the host wrapper and webview.
-- **Automated Crash Logging**: Automatically dumps hardware specifications, memory statistics, and process uptime to `OpenPublisher-Crash-Log.txt` on the Desktop if a crash occurs.
-- **Safe Mode Actions*
+<p align="

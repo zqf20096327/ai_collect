@@ -170,7 +170,7 @@ bash install.sh --global   # installs from your local clone
 
 ```bash
 claude plugin list | grep pdlc
-# expected: pdlc@pdlc-skills  Version: 1.7.17 (or newer)  Status: ✔ enabled
+# expected: pdlc@pdlc-skills  Version: 1.7.24 (or newer)  Status: ✔ enabled
 ```
 
 In Claude Code (after restarting the session), type `/` and start typing `pdlc-` — you should see all 38 sub-commands (`/pdlc-feature`, `/pdlc-prd`, `/pdlc-tdd`, ...) in autocomplete.
@@ -198,13 +198,22 @@ curl -fsSL https://raw.githubusercontent.com/kanfu-panda/pdlc-skills/main/instal
 
 The difference: ① installs the skills exactly as they are in the repo (the frontmatter carries Claude Code's argument hint, and the argument line in the body is a `$ARGUMENTS` placeholder) — on GitHub Copilot CLI 1.0.88 it triggers and reads the arguments correctly; ② installs the standard projection, with the argument line rewritten and a trigger hint added, and passes the official validator. If unsure, use ①. **Claude Code users: install the plugin**, not ① — otherwise you get a second copy of every skill.
 
+**Native plugin install** — Codex and GitHub Copilot CLI can now install this repo the same way Claude Code does, no clone and no python3:
+
+```bash
+codex plugin marketplace add kanfu-panda/pdlc-skills && codex plugin add pdlc@pdlc-skills          # Codex 0.178
+copilot plugin marketplace add kanfu-panda/pdlc-skills && copilot plugin install pdlc@pdlc-skills  # Copilot CLI 1.0.95
+```
+
+Both install the skills as they are in the repo (all 38, including the 2 Claude Code-only ones), not the projection. What we measured in an isolated home: both load all 38 skills. On Codex, `honest-checks` passed 2/2, but in `feature-lite` the agent never called the bundled state script and hand-wrote the state file in both rounds (0 calls; the `--target codex` projection called it 8 times in the same scenario). **For Codex, keep using `--target codex`.** Copilot's native install was only checked for loading, not run through the gate.
+
 Skills trigger by description: drive PDLC in natural language (`用 pdlc 写个 PRD：<一句话需求>`, "run the pdlc review stage for F…").
 
 | Tool | Where | Status |
 |---|---|---|
 | Claude Code | plugin (this repo) | ✅ first-class |
-| Codex | `--target codex` (`npx skills add` installs into `~/.agents/skills/`; the distribution we verified reads `~/.codex/skills/`) | ✅ passed the state-integrity gate — [ADR 0004](./docs/decisions/0004-codex-loop-run.md); verified on a Codex distribution that reads `~/.codex/skills/`, vanilla OpenAI Codex unverified |
-| GitHub Copilot | `npx skills add`, or `--target agents` (`--project DIR`) | CLI 1.0.88: loads and triggers with either install · CLI 1.0.95 on v1.7.10: ✅ **passed** the state-integrity gate (3/3 rounds, default model; 1.0.88 on v1.7.0 failed 3/3) — [ADR 0007 §6](./docs/decisions/0007-agent-skills-standard.md#6-真机准入闸) · not yet built into the loop driver (use `--platform custom`) · VS Code not run |
+| Codex | `--target codex` (`npx skills add` installs into `~/.agents/skills/`; Codex 0.178 reads both `~/.codex/skills/` and `~/.agents/skills/`) · native plugin: loads, but didn't use the state script (see above) | ✅ passed the state-integrity gate — [ADR 0004](./docs/decisions/0004-codex-loop-run.md); also passed on official OpenAI Codex 0.178 (`@openai/codex`, non-default model, 1/1 round, v1.7.19) |
+| GitHub Copilot | `npx skills add`, `--target agents` (`--project DIR`), or the native plugin (loads 38 skills; gate not run) | CLI 1.0.88: loads and triggers with either install · CLI 1.0.95 on v1.7.10: ✅ **passed** the state-integrity gate (3/3 rounds, default model; 1.0.88 on v1.7.0 failed 3/3) — [ADR 0007 §6](./docs/decisions/0007-agent-skills-standard.md#6-真机准入闸) · not yet built into the loop driver (use `--platform custom`) · VS Code not run |
 | Grok CLI | nothing extra — it loads the installed Claude Code plugin by itself | 1.0.41: ✅ passed the state-integrity gate (3/3 rounds) — [ADR 0007 §6](./docs/decisions/0007-agent-skills-standard.md#6-真机准入闸) · not yet in the loop driver |
 | Antigravity CLI (`agy`) | `--target agents --dest ~/.gemini/config/skills` (1.2.9 ignores the workspace `.agents/skills/`) | 1.2.9: loads and triggers · ❌ **failed** the gate — claimed "done, state updated" without writing a single file — [ADR 0007 §6](./docs/decisions/0007-agent-skills-standard.md#6-真机准入闸) |
 | Gemini CLI · OpenCode · Amp · Goose | `npx skills add`, or `--target agents` | loads per their docs · not run by us |
@@ -246,6 +255,19 @@ Two things keep "all core flows are covered" from becoming an opinion:
 2. **PRD reconciliation** — every run diffs the P0/P1 flows in your PRDs against the declared `core_flows`, and **drift is a red light**. A stale flow list is the dangerous failure mode: the matrix goes green while reality has holes, dressing up "we don't know" as "we're covered".
 
 Anything that can't be measured is reported as **unmeasured, never as passing**. Design: [ADR 0005](./docs/decisions/0005-testing-and-quality-capability.md).
+
+**Performance evidence, not a checkbox.** N+1 queries and missing indexes slip through because "no N+1" used to be something the model ticked after reading the code. Now each stage leaves something you can check: the PRD states performance as numbers; the design lists every query with its filter/sort columns, expected row count, index and query count; `/pdlc-tdd` writes a **query-count test** for each list or batch path (run it with N rows and 2N rows — the number of SQL statements must not change), so an N+1 turns `unit` red and the state machine won't advance. An optional `perf` command (a load or benchmark test that exits non-zero over budget) runs at review and in `/pdlc-quality`, and `/pdlc-adopt scan --slow-log <file>` ranks a MySQL slow log or PostgreSQL duration log by total time — read-only, no database connection. Given EXPLAIN JSON from a test database, review and `/pdlc-perf` flag full table scans on large tables (MySQL, MariaDB, PostgreSQL). `/pdlc-db-migrate` checks every migration against a lock-safety list — index builds that don't block writes, `ALGORITHM=INSTANT`, `CONCURRENTLY`, lock timeouts, two-step column drops — and an optional `migration_lint` command (squawk, `atlas migrate lint`) runs at review. No database or ORM is assumed — Hibernate statistics, datasource-proxy, Django `assertNumQueries`, SQLAlchemy events, sqlx tracing or a statement log all work. Design: [ADR 0010](./docs/decisions/0010-performance-evidence-contract.md).
+
+### Alongside Claude Code's built-in `/code-review` and `/ship`
+
+Recent Claude Code versions ship their own `/code-review` and `/ship`. They don't replace the PDLC stages with similar names — they cover different ground, and you can use both:
+
+| | Built-in | PDLC |
+|---|---|---|
+| Review | `/code-review` hunts correctness bugs in a diff, branch or PR | `/pdlc-review` checks the code against the feature's design and tests, runs the project's checks, writes a review record and advances the state machine. Running `/code-review` first is a cheap extra pass |
+| Release | `/ship` commits, pushes, opens the PR and watches it until merged (it never merges) | `/pdlc-ship` collects reviewed features, bumps `VERSION`, writes the CHANGELOG and release notes, and tags after the merge |
+
+A typical order: `/pdlc-review` → `/pdlc-ship` prepares the release commit → `/ship` (or your usual flow) opens and watches the PR → a human merges → `/pdlc-ship` tags.
 
 ---
 
@@ -314,7 +336,7 @@ When a stage runs, it reads and writes these paths in your project:
 docs/ARCHITECTURE.md                                        # surface · whole-system overview (pdlc-arch, in-place)
 docs/GLOSSARY.md                                            # surface · project vocabulary
 docs/00_standards/                                          # surface · team conventions (pdlc-standard; read by prd / implement / tdd / code-gen / onboard)
-docs/00_standards/test-commands.yml                        # surface · single source of check commands (unit/coverage/lint/e2e) for tdd / implement / review + loop drivers
+docs/00_standards/test-commands.yml                        # surface · single source of check commands (unit/coverage/lint/e2e, optional perf budget and migration_lint) for tdd / implement / review + loop drivers
 docs/00_standards/pdlc-hooks.yml                           # optional · Claude Code guard switches (written by /pdlc-settings hooks; absent = guards off)
 ```
 

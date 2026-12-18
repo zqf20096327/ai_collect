@@ -18,7 +18,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,300+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,400+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
@@ -408,14 +408,16 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-### What's new in 0.9.37
+### What's new in 0.9.38
 
-- **Verify what an agent recalls.** Ask for [quoted evidence](docs/recall.md#request-quotes-with-a-hard-size-limit) with a size limit. Each quote links back to a memory or a specific session and includes its position in the source.
-- **Recover a worker after a crash.** File-backed [workspaces](docs/reliability/state-storage.md#workspace-recovery) save job leases and checkpoints before acknowledging them. Keep the hidden recovery directory with the store when making backups.
-- **Keep snapshots focused.** Git snapshots commit only `state.json`, even when the snapshot repository contains other staged files.
-- **Measure recall across releases.** The [benchmark workflow](.github/workflows/retrieval-benchmarks.yml) compares the candidate with the previous release and labels archived results separately.
+- **Memory tools for every agent in Orca.** The Orca plugin now brings the MCP tools to each agent Orca launches, and its panel can start the server. [Orca setup](#orca-plugin).
+- **Memory actions in the Rex terminal.** `agentmemory connect rex` adds search, save and continue-a-session actions to Rex's command palette. [Rex setup](#rex-terminal-plugin).
+- **Responsive prefix search and clearer MCP errors.** The search index maintains sorted vocabulary pages across edits instead of re-sorting on every lookup, and the MCP proxy surfaces daemon or auth failures rather than silently falling back to an empty local store.
+- **Explicit recall cap and safer summary retries.** Requests above `limit=100` report `applied_limit`, and session summarization retries only malformed XML once after a short delay instead of immediately replaying timeouts or 429s.
+- **Opt-in OpenRouter reasoning recovery.** Set `OPENROUTER_INCLUDE_REASONING=true` to recover complete, schema-validated XML answers when `message.content` is blank.
+- **Accurate viewer and routine validation.** Available internal engine services render green in the viewer, health checks read live SDK connection state, and invalid routine payloads return HTTP 400.
 
-[Upgrade notes and changes](CHANGELOG.md#0937--2026-12-15).
+[Upgrade notes and changes](CHANGELOG.md#0938--2026-12-18).
 
 <h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
 
@@ -723,16 +725,27 @@ Hermes Desktop can install it from the link `hermes://plugin/install?catalog=age
 
 `agentmemory connect hermes` installs the provider and the bundled skills from the installed package instead. Add `--with-mcp` for the full MCP tool set. Full guide: [`integrations/hermes/`](integrations/hermes/).
 
-### Orca (plugin panel)
+### Orca (plugin)
 
-The Orca plugin adds an agentmemory panel to Orca's sidebar: server status and memory counts, the latest memories of the focused workspace, search, quick saves, Send to agent, and links that open a memory's files and the viewer inside Orca.
+The Orca plugin gives every agent Orca launches agentmemory's MCP tools, and adds a sidebar panel: server status and memory counts, the latest memories of the focused workspace, search, quick saves, Send to agent, and links that open a memory's files and the viewer inside Orca.
 
 ```bash
-npx -y @agentmemory/agentmemory@latest
 orca plugin install https://github.com/rohitg00/agentmemory/tree/main/integrations/orca
 ```
 
-Capture comes from each agent's own connection, so run `agentmemory connect <agent>` for the agents you launch in Orca. For an agent you cannot connect, turn on the plugin's Capture agent tool calls setting. Full guide: [`integrations/orca/`](integrations/orca/).
+If the server isn't running, open a local workspace and press Start agentmemory in the panel, or run `npx -y @agentmemory/agentmemory` yourself. The button needs the default Server URL. Automatic capture comes from each agent's own hooks, so run `agentmemory connect <agent> --with-hooks` for the agents you launch in Orca. For an agent without hooks, turn on the plugin's Capture agent tool calls setting. Full guide: [`integrations/orca/`](integrations/orca/).
+
+### Rex (terminal plugin)
+
+The Rex plugin adds memory actions to the terminal's command palette: search the project's memories and paste one into the agent in front of you, save a decision, or continue one agent's session in another agent beside it.
+
+```bash
+npx -y @agentmemory/agentmemory@latest
+agentmemory connect rex
+rex config reload
+```
+
+Run `agentmemory connect <agent>` for each agent you use in Rex. The optional `rex-team` skill runs several agents in panes, with agentmemory tracking who has claimed what and what is finished. Full guide: [`integrations/rex/`](integrations/rex/).
 
 ### Other agents
 
@@ -1373,23 +1386,4 @@ Pass `agentId` in the JSON body for `/agentmemory/search` and `/agentmemory/smar
 
 Per-call override: `POST /agentmemory/session/start` and `POST /agentmemory/remember` accept an `agentId` in the request body that takes precedence over `AGENT_ID`. This is useful for runtimes routing many roles through one server process. The MCP `memory_save` tool exposes the same `agentId` field, the standalone stdio server forwards both `agentId` and `project`, and saved memories carry `agentId` into the search index, so agent-scoped search covers memories as well as observations.
 
-In shared mode, a call without an explicit agent or default `AGENT_ID` can use unscoped records. In isolated mode, search requires an explicit agent filter or a configured default.
-
-### Ports
-
-The API and viewer bind to loopback by default.
-
-| Port | Purpose | Env override |
-|---|---|---|
-| `3111` | REST API, MCP HTTP and live viewer events | `III_REST_PORT` |
-| `3113` | Viewer UI | `III_VIEWER_PORT` |
-
-`--port <N>` sets the REST port and defaults the viewer to `N+2`. Use `--instance N` for a separate runtime. Internal runtime listeners must remain private; see the [deployment guide](deploy/README.md) before exposing the service remotely.
-
-### Storage backend: file (default) vs Redis
-
-The default file store needs no separate database service. Redis is optional with `AGENTMEMORY_STATE_BACKEND=redis` and `AGENTMEMORY_REDIS_URL`. Changing backends does not copy existing memories. Follow the [storage and backup guide](docs/reliability/state-storage.md) for persistence settings, Redis limitations and authenticated export/import.
-
-### Config File
-
-Put agentmemory runtime configuration in `~/.agentmemory/.env` instead of exporting variables in every shell. If the viewer shows a setup hint like `export ANTHROPIC_API_KEY=...`, copy it into this file as `ANTHROPIC_API_KEY=...` wit
+In shared mode, a call without an explicit agent or default `AGENT_ID` can use unscoped 

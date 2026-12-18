@@ -120,6 +120,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 #### 2026
 
+- **Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.25599-b31b1b.svg)](https://arxiv.org/abs/2612.25599) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://zhusq20.github.io/LoopMechanism/)
+
 - **Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning**. [![arXiv](https://img.shields.io/badge/arXiv-2612.17704-b31b1b.svg)](https://arxiv.org/abs/2612.17704)
 
 - **LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine**. [![arXiv](https://img.shields.io/badge/arXiv-2612.15928-b31b1b.svg)](https://arxiv.org/abs/2612.15928)
@@ -156,7 +158,11 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **LOTUS**: "Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2606.31779-b31b1b.svg)](https://arxiv.org/abs/2606.31779) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://yingfan-bot.github.io/lotus/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/yingfan-bot/lotus) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/yingfanbot/looped-padded)
 
+- **Some Tokens Think, Others Remember: Separating Compute and Capacity in LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2605.30202-b31b1b.svg)](https://arxiv.org/abs/2605.30202v2)
+
 - **LT2: Linear-Time Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2605.20670-b31b1b.svg)](https://arxiv.org/abs/2605.20670) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/chili-lab/LT2)
+
+- **Sparse Layers are Critical to Scaling Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2605.09165-b31b1b.svg)](https://arxiv.org/abs/2605.09165) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/ml-ryanlee/looped-moe-scaling) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://neurips.cc/virtual/2026/poster/148156)
 
 - **A Mechanistic Analysis of Looped Reasoning Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2604.11791-b31b1b.svg)](https://arxiv.org/abs/2604.11791) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/HughBlayney/looped-mechanistic-analysis)
 
@@ -164,6 +170,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **Thinking in Latents: Adaptive Anchor Refinement for Implicit Reasoning in LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2603.15051-b31b1b.svg)](https://arxiv.org/abs/2603.15051) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=fyWD8DDPKE)
 - **Thinking into the Future: Latent Lookahead Training for Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2603.20219-b31b1b.svg)](https://arxiv.org/abs/2603.20219) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=6eAZXd2Rei) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://machinelearning.apple.com/research/latent-lookahead)
+
+- **Adaptive Loops and Memory in Transformers: Think Harder or Know More?**. [![arXiv](https://img.shields.io/badge/arXiv-2603.08391-b31b1b.svg)](https://arxiv.org/abs/2603.08391) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/pdf/4dc256baa47991af50557a88c5031b61646d672e.pdf)
 
 - **From Growing to Looping: A Unified View of Iterative Computation in LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2602.16490-b31b1b.svg)](https://arxiv.org/abs/2602.16490)
 - **Inner Loop Inference for Pretrained Transformers: Unlocking Latent Capabilities Without Training**. [![arXiv](https://img.shields.io/badge/arXiv-2602.14759-b31b1b.svg)](https://arxiv.org/abs/2602.14759)

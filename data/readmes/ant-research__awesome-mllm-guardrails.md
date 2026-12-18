@@ -150,6 +150,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 | Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :---- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **HaloGuard 2.0** | [HaloGuard 2.0: An Open-Weights Constitutional Output Guard for Multilingual Response Safety](https://arxiv.org/abs/2611.02134) | arXiv 2026 | `[T]` | Family of three 0.8B open-weight guards (Apache 2.0): English and 17-language output guards that score every token of a reply as it streams, so an app can stop the stream once harm is confirmed, plus an input guard | [HF](https://huggingface.co/collections/astroware/haloguard-20) |
 | **CASCADE** | [CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation](https://arxiv.org/abs/2609.21793) | arXiv 2026 | `[T]` | Systematic framework evaluating stage-internal and cross-stage guardrail combinations (input guards, rewrite modules, output guards) against jailbreaks | - |
 | **HE-Guardrail** | [HE-Guardrail: A Homomorphic Guardrail Against Jailbreak Attacks for Encrypted Large Language Model Inference](https://arxiv.org/abs/2609.21484) | arXiv 2026 | `[T]` | Privacy-preserving guardrail executing jailbreak detection entirely over homomorphically encrypted LLM inference | - |
 | **SingProbe** | [SingProbe Technical Report](https://arxiv.org/abs/2608.30703) | arXiv 2026 | `[T]` | Open intrinsic guardrail reusing frozen LLM hidden states via lightweight token-level probes (<0.5% overhead) for intent, safety, and hallucination monitoring with SGLang/vLLM integration | [Code](https://github.com/inclusionAI/SingProbe)  [HF](https://huggingface.co/inclusionAI) |
@@ -179,6 +180,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **BARRED** | [BARRED: Synthetic Training of Custom Policy Guardrails via Asymmetric Debate](https://arxiv.org/abs/2604.25203) | arXiv 2026 | `[T]` | High-fidelity synthetic training data via multi-agent debate | - |
 | **SIREN** | [LLM Safety From Within: Detecting Harmful Content with Internal Representations](https://arxiv.org/abs/2604.18519) | arXiv 2026 | `[T]` | Lightweight harmfulness detector using safety neurons and adaptive layer-weighted internal representations | [HF](https://huggingface.co/UofTCSSLab/SIREN-Llama-3.2-1B)  [Code](https://github.com/CSSLab/SIREN) |
 | **ExpGuard** | [ExpGuard: LLM Content Moderation in Specialized Domains](https://arxiv.org/abs/2603.02588) | ICLR 2026 | `[T]` | Specialized guardrail for harmful prompts and responses in finance, medical, and legal domains | [Code](https://github.com/brightjade/ExpGuard)  [Dataset](https://huggingface.co/datasets/6rightjade/expguardmix)  [Models](https://huggingface.co/collections/6rightjade/expguard) |
+| **Wolf Defender Edge v2.2** | - | Patronus Studio 2026 | `[T]` | Multilingual 80M text classifier for prompt injection with CPU ONNX exports and Apache-2.0 weights | [HF](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-edge) |
 | **Llama Guard 4** | - | Meta 2025 | `[M]` | Multimodal safety model for image and text moderation | [HF](https://huggingface.co/meta-llama/Llama-Guard-4-12B) |
 | **Prompt Guard 2** | - | Meta 2025 | `[T]` | Malicious prompt injection detection | [HF](https://huggingface.co/meta-llama/Prompt-Guard-2-86M) |
 | **Nemotron Safety Guard** | - | NVIDIA 2025 | `[T]` | Multilingual content safety guard trained with Nemotron/Aegis data | [HF](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) |
@@ -360,6 +362,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **Promptfoo** | - | [Code](https://github.com/promptfoo/promptfoo) | ⭐20K+ | LLM testing and safety evaluation |
 | **verbatim-citation-gate** | - | [Code](https://github.com/Palo-Alto-AI-Research-Lab/verbatim-citation-gate) | ⭐3 | Deterministic, fail-closed citation check that verifies a quoted span literally appears in the source it was attributed to, returning found/misattributed/not_found with no LLM in the verification path; Unicode-aware normalization, usable as a pre-filter ahead of a judge model |
 | **steerscan** | - | [Code](https://github.com/trevor050/steerscan) | ⭐0 | Detects adversarially optimized images before a vision-language model reads them, using a CPU pixel check on the image bytes that never modifies the image; optional activation probe for open-weight models |
+| **takhrij** | - | [Code](https://github.com/codercor/takhrij) | ⭐3 | Deterministic, zero-LLM Rust/WASM citation & scripture guardrail (CLI, 10 read-only MCP tools, SARIF 2.1.0 CI) verifying quotes verbatim across 21,218 Quranic/classical Arabic hadith records (`0.35 ms` p50, `0.00%` false-verify across `150/150` standard & `52/52` adversarial benchmarks) |
 
 ### Agent & MCP Runtime Guards
 
@@ -367,9 +370,12 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | :--- | :--- | :---- | :---- | :---------- |
 | **LlamaFirewall** | [LlamaFirewall: An open source guardrail system for building secure AI agents](https://arxiv.org/abs/2505.03574) | [Code](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) | - | Meta's layered open-source guardrail system for AI agents combining PromptGuard, AlignmentCheck, CodeShield, and regex scanners |
 | **Armorer Guard** | - | [Code](https://github.com/ArmorerLabs/Armorer-Guard) | ⭐40+ | Local Rust scanner and MCP proxy for AI-agent prompt injection, credential leaks, exfiltration, and risky tool calls |
+| **Patronus Ark** | - | [Code](https://github.com/patronus-protect/patronus-security) | ⭐9 | Local Rust/Python security scanner for prompt injection, PII and secrets, with policy decisions for shell commands and tool calls |
 | **DarkMoon Privacy Gateway** | - | [Code](https://github.com/ASCIT31/Dark-Moon) | - | Self-hosted proxy and MCP host that tokenizes sensitive values into deterministic reversible placeholders before prompts reach the LLM, with an anti-exfiltration command gateway |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | Deterministic, fail-closed action veto that blocks irreversible shell commands (rm -rf, DROP TABLE, terraform destroy) from AI coding agents before they run, with no LLM in the veto path; runs as a Claude Code PreToolUse hook, gated shell, or local OpenAI-API proxy |
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | Deterministic static audit of system prompts and MCP tool descriptions for 25 prompt-injection defenses (OWASP LLM Top 10 + Agentic ASI01-ASI09), with no LLM calls; SARIF output for CI |
+| **Predict-then-Compile** | [Predict-then-Compile: Deterministic Policy Compilation for Auditable, Policy-Swappable Guardrails on AI Agent Actions](https://doi.org/10.5281/zenodo.24619315) | [Code](https://github.com/sudheervallandas/predict-then-compile) [Demo](https://huggingface.co/spaces/sudheervallandas/predict-then-compile) | ⭐0 | Deterministic compiler that applies a versioned YAML policy to a typed risk record of an agent action and returns the intervention plus the fired rules |
+| **Agent Reliability Analyzer** | - | [Code](https://github.com/trustabl/agent-reliability-analyzer) | ⭐90+ | Deterministic static scanner for AI agent and MCP server code that flags reliability and security misconfigurations (e.g. HTTP calls with no timeout, unrestricted tool grants), with no LLM and no code upload, then applies suggested fixes as targeted edits; JSON/SARIF output for CI and a local MCP server |
 
 ### Evaluation Platforms
 
@@ -381,6 +387,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **Helicone** | - | LLM observability |
 | **Guardrails Hub** | - | Pre-built guardrail policies |
 | [**AgentLeak**](https://github.com/yagobski/agentleak) | - | Local Python SDK/CLI for AI agent privacy-leakage testing with execution-trace analysis across tool calls, shared memory, inter-agent messages, and logs, deterministic risk scoring, and CI gates |
+| [**Hermes Jailbench release-decision example**](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md) | - | A worked example of how one missing refusal-evaluation verdict changes a CI release decision |
 
 ---
 

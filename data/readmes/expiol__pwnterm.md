@@ -1,6 +1,6 @@
 # PwnTerm
 
-**The red-team agent for your terminal. Local SQLite attack graph, multi-role auth replay, fail-closed proxy pinning, and an opt-in `/remote` Security Board & Evidence Vault — in one static Go binary.**
+**The red-team agent for your terminal. Remembers the engagement, locks your proxy and scope, and backs every finding with proof.**
 
 [pwnterm.sh](https://pwnterm.sh) · [English](README.md) · [简体中文](README.zh-CN.md)
 
@@ -8,51 +8,57 @@
 [![Release](https://img.shields.io/github/v/release/expiol/pwnterm?style=flat-square)](https://github.com/expiol/pwnterm/releases/latest)
 [![npm](https://img.shields.io/npm/v/pwnterm?style=flat-square)](https://www.npmjs.com/package/pwnterm)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go)](https://go.dev/)
+[![License](https://img.shields.io/badge/license-MIT-3a49a2?style=flat-square)](LICENSE)
 
-![PwnTerm interactive CLI demo](docs/assets/pwnterm-demo-a74221d768c9.gif)
+![PwnTerm interactive CLI demo](docs/assets/pwnterm-demo-dd9c50240276.gif)
 
-## Install & Run
+## Install
 
 ```bash
 # macOS / Linux
 curl -fsSL https://pwnterm.sh/install.sh | sh
+pwnterm
+```
 
-# Start
+```powershell
+# Windows (PowerShell)
+irm https://pwnterm.sh/install.ps1 | iex
 pwnterm
 ```
 
 Also available via Homebrew (`brew tap expiol/tap && brew install pwnterm`), npm (`npm install -g pwnterm`), or Go (`go install github.com/expiol/pwnterm/cmd/pwnterm@latest`).
 
-On first launch, PwnTerm opens the model picker — connect DeepSeek, Claude, OpenAI, Gemini, local Ollama/vLLM, or any custom gateway, then work in plain language.
+Pick a model on first launch (DeepSeek, Claude, OpenAI, Gemini, local Ollama/vLLM, or any custom gateway), then talk in plain language — setting proxies, defining scope, or adding remote machines all work through conversation.
 
-## Highlights
+## Features
 
-- **Attack-Graph Memory** — assets, credentials, hypotheses, traffic, and findings persist in local SQLite (`~/.pwnterm/platform.db`) and survive context compaction with no artificial turn caps.
-- **Multi-Role Auth Replay** — replay a request across `admin`, `user_b`, and `unauth` in one call (`traffic_replay_matrix`) to verify BOLA/IDOR via status, byte, and JSON diffs.
-- **Scanner Distillers** — `subfinder`, `httpx`, `naabu`, and `nuclei` outputs become structured graph assets while bulky raw output is archived out of context.
-- **Fail-Closed Proxy Pinning** — lock all tools, subprocesses, interactive sessions, and MCP servers (plus optional LLM API traffic) to a `socks5` / `socks5h` / `http` / `https` tunnel with remote DNS. If the tunnel drops, active sockets sever, subprocesses stop, scratch files wipe, and direct egress stays locked.
-- **Opt-In `/remote` Board, Asset Map & Evidence Vault** — zero listening ports and zero frontend bloat in normal CLI mode. When you run `/remote`, PwnTerm lazily fetches and SHA-256 verifies its Web workspace (`~/.pwnterm/web/`): track sequential `PWN-1`, `PWN-2` issues and sub-tasks across a 7-column board with automatic milestone reports, inspect live **Assets & Attack Surface**, audit **Findings & Raw HTTP Request/Response Evidence Chains**, and steer or approve (`[y/N/a]`) the live CLI remotely.
-- **Self-Hosted Cloud Hub (`pwnterm hub`)** — run your own TLS 1.3 control plane on any VPS (or tell PwnTerm your SSH host in plain language to auto-deploy it). Local and remote `pwnterm` CLIs connect outbound over encrypted reverse WebSockets (`pwn_rt_...` tokens + optional cert fingerprint pinning) with no inbound ports on your operator machine.
+- **Persistent attack memory** — discovered assets, credentials, tested hypotheses, and dead ends survive long runs and context compaction; interrupted runs resume cleanly.
+- **Multi-role auth comparison** — replay a request across admin, user, and unauthenticated sessions in one step to spot authorization bugs.
+- **Live shells & listeners** — keep persistent interactive shells, SSH/debugger sessions, and callback listeners alive while scanner output is automatically distilled into clean assets.
+- **Scope & proxy kill-switch** — block off-limits targets before connecting; if your pinned proxy drops, active connections close and direct traffic locks immediately.
+- **Real proof for every result** — findings carry captured requests, responses, and one-click reproduction commands, exportable as a self-contained evidence zip.
+- **Optional `/remote` workspace** — zero open ports by default; open `/remote` anytime to view the board, assets, and proofs, or coordinate multiple remote boxes and jumpboxes from one page.
 
-## Optional Shortcuts
+## Quick Reference
 
-Everything works via natural language; type `/` anytime if you prefer visual pickers:
+```bash
+pwnterm                          # Start interactive CLI
+pwnterm resume --last            # Resume the last interrupted session
+pwnterm -p "Check auth on ..."   # One-shot non-interactive run
+```
 
-- `/model` — switch providers, API keys, or custom OpenAI/Anthropic gateways (auto-discovers `/models`)
-- `/proxy` — pin, inspect, reconnect, or clear an outbound SOCKS5/HTTP proxy and toggle LLM routing
-- `/remote` — open the local Board & Evidence workspace, pair a phone over TLS 1.3 QR, or link/deploy a `pwnterm hub` cloud server
-- `/board` / `/report` — view the live `PWN-N` situation board or export Markdown/HTML/ZIP evidence bundles
-
-For CI or one-shot scripts: `pwnterm -p "Check exposed endpoints and headers on https://staging.example.com"` (or `--proxy socks5h://127.0.0.1:1080`).
-To run a standalone cloud control plane: `pwnterm hub --listen 0.0.0.0:8787 --admin-user admin --admin-pass "<strong-password>"`.
+Inside the CLI, type `/` anytime for `/model`, `/remote`, `/resume`, `/report`, or `/jobs`.
 
 ## Development
 
 ```bash
-make check   # gofmt + go vet + tests
-make race    # race detector
-make lint    # golangci-lint
-make web-ui  # build on-demand React Web workspace
+make check   # format, vet, and tests
+make lint    # linter
+make web-ui  # optional web workspace tests & build
 ```
 
-*For authorized security testing only.*
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## Security & License
+
+For authorized security testing only. Report security issues via [GitHub Security Advisories](https://github.com/expiol/pwnterm/security/advisories/new) — see [SECURITY.md](SECURITY.md). Released under the [MIT License](LICENSE).

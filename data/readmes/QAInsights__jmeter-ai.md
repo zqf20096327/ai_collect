@@ -49,11 +49,13 @@
 - [Modern Chat UI & Model Picker](#-modern-chat-ui--model-picker)
 - [Special Commands](#-special-commands)
 - [Agent Mode](#-agent-mode)
+- [Connectors](#-connectors)
 - [MCP Server](#-feather-wand-as-an-mcp-server)
 - [Streaming](#-streaming-ai-responses)
 - [File Attachments](#-file-attachments)
 - [Conversation Persistence & Export](#-conversation-persistence--export)
 - [Context & Cost Stats](#-context--cost-stats)
+- [Suggested Next Message](#-suggested-next-message)
 - [Response Chime](#-response-chime)
 - [Pets](#-pets)
 - [AI CLI Terminal](#-multi-ai-cli-terminal)
@@ -78,8 +80,11 @@
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
-| 🤖 **Agent Mode** | AI autonomously edits your test plan through 25 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
+| 🤖 **Agent Mode** | AI autonomously edits your test plan through 26 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
 | 💬 **Agent questions** | When the agent needs information it cannot read from the plan, it shows a question card with option buttons, checkboxes, and a text field, then continues the same run with your answer. |
+| 📥 **API spec and HAR import** | Attach an OpenAPI 3 or Swagger 2 description or a browser `.har` recording in Agent Mode, and the agent adds its requests as HTTP Request samplers through Plan review. See [Import an API spec or HAR](#import-an-api-spec-or-har). |
+| 🔗 **Connectors** | Let the agent read Grafana metrics for the exact time a load test ran, and work with GitHub, Slack, Jira or any MCP server, with a confirmation before anything is changed. See [Connectors](#-connectors). |
+| ⌨️ **Suggested next message** | After a reply, the chat input shows the message you are most likely to send next in grey. Press **Tab** to use it. See [Suggested Next Message](#-suggested-next-message). |
 | 🛠️ **Make it pass** | Run a plan once with one user, let a restricted Agent repair failures, and verify each round with a real JMeter run. |
 | **Jev Smart Routing** | Optional TypeSafe Jev (or OpenAI Decisions, OpenRouter Decisions with Microsoft-Decision-1, or local EmbeddingGemma through Ollama) intent routing gives Agent Mode a focused tool pack, with a visible route/confidence card and automatic full-tool fallback. |
 | 🔧 **Searchable Model Picker** | Search by model or provider, inspect context/cost/capabilities, pin favorites, reuse recent models, and hide non-chat clutter. |
@@ -205,7 +210,8 @@ messages keep the model, mode, and attachments selected when you submitted them.
 The queue above the composer shows what's next. Use **×** to remove a message,
 **Resume** after a stop or error, or **Clear** to discard waiting messages after
 confirmation. With an empty composer, press **↑** to edit the last queued
-message. Press **Ctrl+Shift+Enter** to resume or **Ctrl+Shift+Backspace** to clear
+message. With nothing queued, **↑** and **↓** step through the messages you
+sent in the current conversation, so you can send one again or edit it first. Press **Ctrl+Shift+Enter** to resume or **Ctrl+Shift+Backspace** to clear
 while focused in Feather Wand (use **Cmd** instead of **Ctrl** on macOS).
 **Send immediately** keeps earlier Chat replies running on supported streaming
 providers (OpenAI and OpenRouter). Each reply has its own **Stop**; **Esc** stops
@@ -772,7 +778,7 @@ See [Agent settings](docs/configuration.md#agent-settings) for approval defaults
 
 ### Available Tools
 
-The agent has 25 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
+The agent has 26 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
 
 **Read**
 
@@ -830,6 +836,7 @@ Before a plugin-initiated run, `run_test`, `get_test_results`, Make it pass, and
 | Tool | What it does |
 |------|--------------|
 | `ask_user` | Shows up to four questions in a [question card](#questions-from-the-agent), each with up to six options, optional multiple choice, and a text field, then returns your answers. Chat panel only. |
+| `import_requests` | Adds the requests of an attached OpenAPI/Swagger document or HAR recording as HTTP Request samplers in one step: a new Thread Group with HTTP Request Defaults, or under a parent you name. Takes an optional selection and target host. Chat panel only. |
 
 #### Parameterize values through Agent Mode or MCP
 
@@ -903,6 +910,31 @@ For isolated manual testing, Feather Wand adds dev menu items under **Run → AI
 - **AI Dev: Test delete_element**: confirm, delete selected node
 - **AI Dev: Test toggle_element**: prompt for true/false, toggle selected node
 - **AI Dev: Test move_element**: prompt for destination parent id, move selected node
+
+## 🔗 Connectors
+
+Connectors let the agent use other systems while it works on your test: for example, read server metrics from Grafana for the time a load test ran and relate a latency rise to what the servers were doing. A connector is an [MCP](https://modelcontextprotocol.io) server that Feather Wand starts on your machine or reaches by URL. This is the opposite direction to [Feather Wand as an MCP Server](#-feather-wand-as-an-mcp-server), where an outside client drives JMeter.
+
+Open **More actions > Connectors…**. One window lists every connector on the left and shows the selected one's settings on the right: fill them in, tick **Use in Agent mode** and choose **Save**. Each connector's page explains where its values come from and links to the vendor's setup guide.
+
+| Connector | What you need |
+|---|---|
+| **Grafana** | [`uv`](https://docs.astral.sh/uv/) on the PATH (the default command is `uvx mcp-grafana`), your Grafana URL, and a [service account token](https://grafana.com/docs/grafana/latest/administration/service-accounts/) with Viewer access. The URL can be a local, internal or Grafana Cloud address |
+| **GitHub** | A [personal access token](https://github.com/settings/personal-access-tokens/new). Uses GitHub's hosted MCP server at `https://api.githubcopilot.com/mcp/`; a fine-grained, read-only token is enough to read issues, pull requests and code |
+| **Slack** | A user token (`xoxp-...`) from your own internal Slack app, with the scopes for what the agent should do. Uses Slack's hosted MCP server at `https://mcp.slack.com/mcp`, which only accepts internal or Marketplace apps ([Slack's guide](https://docs.slack.dev/ai/slack-mcp-server/)) |
+| **Jira** | Your Atlassian email and an [API token](https://id.atlassian.com/manage-profile/security/api-tokens). Uses Atlassian's hosted MCP server at `https://mcp.atlassian.com/v2/mcp` for Jira Cloud; an org admin must allow API token sign-in for the MCP server ([Atlassian's guide](https://support.atlassian.com/atlassian-ai-gateway/docs/configure-authentication-via-api-token/)). For a service account key, leave the email empty |
+| **Add custom server** | Any MCP server that runs as a local command over stdio (with its environment variables), or one reached by an `https` URL (the same box then holds its request headers, for example `Authorization=Bearer <token>`) |
+
+How it works:
+
+- **Agent mode only.** Chat mode and the built-in MCP server never see connector tools.
+- **Test connection** starts the server and lists its tools. For a server started as a command, such as Grafana, it does not check the URL or token; a wrong one shows up as an error the first time the agent uses a tool. For a server reached by URL, such as GitHub, a wrong token is reported right away. Tick the ones the agent may use. Read-only tools are ticked by default; tools that change data are not.
+- **Tools that change data ask first.** Each call shows the values being sent, with **Don't allow**, **Allow once** and **Always allow this tool**. Unticking the tool, or changing the connector's command or settings, takes the always-allow choice back.
+- **Run window.** The agent can read when the last test started and ended (`get_last_run_window`) and queries the connector for exactly that period. It covers tests started from this JMeter window, not Remote Start runs on other machines.
+- **Tool names** are prefixed with the connector, for example `grafana_query_prometheus`.
+- Servers start on the first Agent message that needs them and stop when JMeter closes. Results longer than 20,000 characters are cut, and the agent is told to treat what a connector returns as data, not instructions.
+
+Tokens are saved the same way as provider API keys: in plain text in JMeter's `user.properties`, as `jmeter.ai.connector.<id>.env.<NAME>`. Use a read-only token where the system offers one. A server reached by URL must use `https` (plain `http` is accepted for `localhost` only), is sent the headers you entered and nothing else, and redirects are not followed, so a token only goes to the address you typed. Servers that sign in through a browser (OAuth) are not supported.
 
 ## 🔌 Feather Wand as an MCP Server
 
@@ -984,61 +1016,4 @@ jmeter.ai.streaming.enabled=false
 
 Next to the model selector, a **Thinking** checkbox and an **effort** dropdown appear automatically when the selected model supports them - models with no reasoning support (e.g. `gpt-4o`) hide both. Reasoning streams into a collapsible **Thoughts** card above the answer, in both plain chat and Agent Mode.
 
-Effort levels shown in the dropdown come straight from the vendored per-model data (models.dev), so newer levels like `xhigh`/`max` appear automatically where supported.
-
-| Model family | Thinking checkbox | Effort levels | Notes |
-|---|---|---|---|
-| Claude 4.x (Anthropic, Bedrock) | yes | low / medium / high / max | Thinking budget per level (property-overridable); temperature is dropped and `max_tokens` auto-bumped when thinking is on |
-| Claude 5 (fable) | yes | low / medium / high / xhigh / max | Adaptive thinking + `output_config` effort; summarized thoughts shown in the Thoughts card |
-| OpenAI o1 / o3 / o4 | always on | low / medium / high | `reasoning_effort` |
-| OpenAI gpt-5* | always on | minimal / low / medium / high | `reasoning_effort` |
-| OpenAI gpt-5.x | yes (off -> `none`) | none / low / medium / high | Agent Mode still forces `none` (chat-completions rejects tools + effort) |
-| Gemini 2.5 Flash | yes | low / medium / high | `thinkingBudget`; unchecked sends budget 0 (thinking disabled) |
-| Gemini 2.5 Pro | always on | low / medium / high | `thinkingBudget` (Pro cannot disable thinking) |
-| Gemini 3 | always on | low / high | `thinkingLevel` |
-| Ollama (thinking models) | yes | low / medium / high | Capability probed live via `/api/show`; UI overrides `ollama.thinking.*` properties |
-| Grok 4.5 | always on | low / medium / high | `reasoning_effort` (cannot be disabled); summarized reasoning shown in the Thoughts card |
-| Meta Muse Spark | always on | minimal / low / medium / high / xhigh | `reasoning_effort` via the Responses API with `reasoning.summary`; summary shown in the Thoughts card (verbosity via `meta.reasoning.summary=auto\|concise\|detailed`, default `auto`) |
-| Bedrock: Claude | yes | low / medium / high / max (+ xhigh on newer) | Thinking JSON in `additionalModelRequestFields` (budget or adaptive) |
-| Bedrock: Nova 2 Lite | yes | low / medium / high | `reasoningConfig.maxReasoningEffort`; off by default; `high` drops temperature per AWS requirement |
-| Bedrock: OpenAI (gpt-oss, gpt-5.x) | gpt-5.x only | low / medium / high (+ none / xhigh / max on gpt-5.x) | `reasoning_effort` (snake_case) |
-| Bedrock: others (deepseek, qwen, glm, kimi, ...) | always on | - | No params sent; reasoning shown in the Thoughts card when streamed |
-| DeepSeek reasoner | always on | - | Reasoning is shown in the Thoughts card |
-
-**Defaults via properties:**
-
-```properties
-jmeter.ai.thinking.enabled=false
-jmeter.ai.thinking.effort=medium
-# Optional Anthropic budget overrides (tokens):
-#anthropic.thinking.budget.low=2048
-#anthropic.thinking.budget.medium=8192
-#anthropic.thinking.budget.high=16384
-```
-
-The `ollama.thinking.mode` / `ollama.thinking.level` properties now act as defaults for the Ollama toolbar controls; the UI choice wins once changed.
-
-**How capability detection works:** whether a model supports reasoning - and exactly which effort values it accepts - comes from a vendored copy of [models.dev](https://models.dev) data (`src/main/resources/org/qainsights/jmeter/ai/reasoning/model-capabilities.json`), refreshed at build time via `scripts/update-model-capabilities.sh` (review the git diff like any dependency bump). Nothing is fetched at runtime; models absent from the file simply hide the controls, and dated/variant ids from live provider APIs resolve to their family entry. Ollama is the exception: its local `/api/show` endpoint reports real per-model capabilities (`thinking`, `vision`, ...), so the toggle is probed live on selection (optimistically shown until the probe answers).
-
-## 📎 File Attachments
-
-Attach files to your chat messages and let the AI analyze them - built for performance-engineering workflows: *"why did p99 spike?"*, *"any errors in this run?"*, *"compare these two result files"*.
-
-**Ways to attach:**
-- **Paperclip menu** (bottom-left of the input box): *Attach file…*, *Attach jmeter.log* (resolved automatically from the JMeter bin directory), or *Attach recent results…* (chooser pre-pointed at bin).
-- **Drag & drop** a file onto the message field.
-- **Paste** a copied file or screenshot with `Ctrl+V` (`Cmd+V` on macOS).
-
-Pending attachments appear as **chips** above the input (name · size · mode). Click a text chip to switch **smart ↔ raw** processing; × removes it. The sent message shows the same chips in the transcript.
-
-**Image & screenshot attachments (vision models):**
-- Paste any clipboard image (Windows Snipping Tool / PrintScreen, macOS Screenshot including Retina displays, Linux X11/Wayland) or drop/paste `.png`, `.jpg`, `.jpeg`, `.webp`, or `.gif` files up to 5 MB.
-- Works in both Chat Mode and Agent Mode on vision-capable models from Anthropic Claude, OpenAI (Chat Completions and Responses API), Google Gemini, OpenRouter, Grok, and Meta Muse.
-- If the currently selected model does not support images, Feather Wand skips the upload and shows a brief inline notice above the input box without modal popups. Switching to a text-only model later in the same chat omits earlier images cleanly so text follow-ups keep working.
-- Attached images are preserved when chats are autosaved and restored from **Recent chats**.
-
-**Smart vs. raw processing:**
-
-| Mode | What the model receives |
-|---|---|
-| **smart** (default) | `.jtl`/`.csv` results → compact digest: sample count, error rate, avg/median/p90/p95/p99, throughput, per-label breakdown, slowest + failing samples. Log files → ERROR/WARN lines (ca
+Effort levels shown in the dropdown come straight from the vendored per-model data (models

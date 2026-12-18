@@ -19,13 +19,19 @@
 
 ## 看看笔记
 
-- 📄 [论文：大语言模型的情绪智力](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/emotional-intelligence.md)
-- 📄 [论文：Chain-of-Thought Prompting](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/chain-of-thought.md)
-- 🎬 [视频：Andrej Karpathy 的 LLM 入门讲座](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/intro-to-llms-video.md)
+[进入笔记馆](notes/README.md) · 按同一份材料对照不同版本的笔记，查看关键数字、引文和时间戳的核对记录。
 
-这些是维护者提供的历史笔记：两篇论文有早期项目运行记录，视频笔记的生成方式尚未确认。模型、项目版本和运行耗时未记录，它们不是当前版本的性能承诺。部分引文和时间戳已抽查、并标注了公开副本的修改；详见[示例说明](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/README.md)。
+2026 年 12 月 18 日，我们在 DSH 中用 DeepRead 0.9.0 和 **DeepSeek V4.1 Flash**（`deepseek-flash`）精读了两篇论文全文和一场讲座的英文自动字幕。
 
-![一篇论文的结构化阅读笔记](https://raw.githubusercontent.com/PensiveFei/deep-read-summarize/main/docs/showcase/showcase-paper-note-cot.png)
+| 中文笔记 | 阅读看点 | 精读用时 |
+| --- | --- | ---: |
+| [大语言模型的情绪智力](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/emotional-intelligence.md) | 高 EQ 是否意味着回答更像人类？ | 806.1 s |
+| [思维链提示与大语言模型推理](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/chain-of-thought.md) | 58.1% 的成绩里，计算器贡献了多少？ | 1414.2 s |
+| [Andrej Karpathy 的 LLM 入门讲座](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/intro-to-llms-video.md) | 从预训练到工具调用与安全风险 | 1141.0 s |
+
+三篇均未通过自动质检，笔记开头列出原文核对结果与已知问题。用时包含质检和修订，不含材料获取与提取，仅代表各自这一次运行。[查看来源、质检和分项耗时](https://github.com/PensiveFei/deep-read-summarize/blob/main/examples/README.md)。
+
+![DeepSeek 笔记节选与原文核对，PaLM 540B 在 GSM8K 上三种提示条件的准确率](https://raw.githubusercontent.com/PensiveFei/deep-read-summarize/main/docs/showcase/showcase-paper-note-cot.png)
 
 ## 它能做什么
 

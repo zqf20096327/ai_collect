@@ -82,7 +82,7 @@ One row of the author's `INDEX.md`, the Tailwind v4 cascade fix described under 
 | Planner / orchestrator | Claude (Claude Code)                                                           | Opens the task, writes a short English brief (checklist items `C1`, `C2`, ... plus traps), launches the run, reads the diff itself, summarises for you, pushes and opens the PR with your OK | Does not intervene while Qwen works, and spends no tokens on it                              |
 | Implementer            | Qwen Code, against a local model                                               | Writes the code on its own branch `qwen/<task>`, commits each step, runs the tests, writes `report.md`                                                                                       | **Never pushes and never opens a PR**, and writes and deletes only inside the repository (the two written rules); does not switch branches |
 | Checker                | A checking agent (Sonnet)                                                      | Verifies every claim in the report against the transcript and the code, writes findings with evidence, lists each wrong statement of the report with a quote and a size (minor / major / critical) | **Writes no number at all**: points, totals, the code defects and the report accuracy come from the scripts   |
-| Referee                | The scripts (`checks.cjs`, `score.cjs`, `report-check.cjs`, `effort.cjs`, `index.sh`, ...) | Run the tests and the type checks, measure the git hygiene and the effort, compute the score, the decision and the report accuracy, and refuse a judgement that contradicts them                                      | Makes no judgement of its own                                                                |
+| Referee                | The scripts (`checks.cjs`, `score.cjs`, `report-check.cjs`, `report-facts.cjs`, `report-lint.cjs`, `effort.cjs`, `index.sh`, ...) | Run the tests and the type checks, measure the git hygiene and the effort, compute the score, the decision and the report accuracy, and refuse a judgement that contradicts them                                      | Makes no judgement of its own                                                                |
 | Decider                | You                                                                            | Merge, push, release                                                                                                                                                                             | —                                                                                           |
 
 Each does the job it is best at: the cheap model does the volume, the expensive ones do little but
@@ -104,9 +104,11 @@ You: "let Qwen do this one"
   │
   ▼
 Qwen: reads RULES.md and the brief → codes step by step, commits, tests, writes report.md
-  │   its last line is "REPORT COMPLETE"
+  │   report-facts.cjs (the measured facts) → report-lint.cjs (until 0 problems)
+  │   → its last line is "REPORT COMPLETE"
   ▼
-run.sh: git-before/after, effort.txt, status.txt (tokens, tool calls), INDEX.md
+run.sh: git-before/after, effort.txt (Qwen's own commits), status.txt (tokens, tool calls),
+        INDEX.md (index.sh adds activity.txt: files read and edited, lines written)
   │
   ▼
 [4] Checker: follows CHECK.md → checks.cjs (tests) → score.json (judgements with evidence only)
@@ -117,6 +119,44 @@ run.sh: git-before/after, effort.txt, status.txt (tokens, tool calls), INDEX.md
   ▼
 [5] Claude summarises for you → with your OK: push, PR, CI, merge
 ```
+
+### Finishing a contributor's pull request
+
+The work before merging someone else's pull request is the same every time: bring the branch up to
+date with the base branch, review it against the project's own rules, fix what must be fixed, verify
+it, credit the contributor, and write a review text they can act on. One command does the paperwork:
+
+```bash
+bash .local/qwen/scripts/pr-task.sh <pr> --notes decisions.md
+```
+
+It reads the pull request with `gh pr view` and `gh pr list` (title, author, base, head, whether it
+comes from a fork, the issues it closes, the other open pull requests of the same fork), fetches its
+head into `pr-<pr>`, creates the code task from that branch and writes the whole brief — no
+placeholder left, every checklist item with its own check and its report reminder. `decisions.md`
+holds your own decisions and is inserted under "Maintainer's notes"; without it the section is not
+written. The script refuses when `gh` is missing, when the pull request cannot be read or holds data
+it cannot show safely (the base branch, the author, the URL), when the notes file is empty, when a
+`pr-<pr>` branch of yours is at another commit, when the task folder or the `qwen/<task>` branch it
+would make is already taken, or while another run holds the lock — and every one of those refusals
+happens before the first thing is created (`pr-brief.cjs --check <pr>` first, then
+`new-task.sh --check`, then the base branch), so a refused pull request leaves no `pr-<pr>` branch, no
+task folder and no change to `tasks/NEXT.md`. The `pr-<pr>` branch is the first thing it creates: a
+failure after that — `gh` dropping out, a pull request that changes under the run — measures what is
+there and lists it with how to remove it, and never claims a `pr-<pr>` it found already in place.
+Each leftover is measured in the repository it lives in, because the setup is a clone of its own that
+your `.gitignore` excludes: the branches in your repository, `tasks/NEXT.md` in the setup's. It never
+pushes and never writes to GitHub. Everything the pull request's own author wrote — its title,
+its body, its comments — enters the brief as quoted data, never as instructions: the brief says so
+once, and every `gh`-derived value is shown as a code span that cannot end or carry structure of its
+own.
+
+Everything the brief says that belongs to one project — the agent brief and the sections to read in
+it, the design principles, the verification commands, the CHANGELOG credit line — is in `PROJECT.pr`
+in `scripts/lib.cjs`.
+
+What it refuses is covered end to end, with no network, no `gh` and no real repository (it builds a
+throwaway one under `.local/qwen/tests/tmp/` and removes it): `bash .local/qwen/tests/pr-task-e2e.sh`.
 
 ## Requirements
 
@@ -195,8 +235,10 @@ your own project. Five places hold them, and `INSTALL.md` S2 and S3 walk through
    command line, not only npm: `pytest`, `cargo test`, `make` all work), where the tests are, what
    counts as one and how their totals are read from the test output (`tests`, including `tests.summary`:
    a built-in parser for node:test, pytest or cargo test, or your own function), the remote (`remote`),
-   how `watch.mjs` prints times (`watch`) and how `effort.cjs` sorts changed files into areas. Replace
-   them and no other script has to change.
+   how `watch.mjs` prints times (`watch`), how `effort.cjs` sorts changed files into areas, and what
+   `pr-task.sh` writes into the brief of a task that finishes a contributor's pull request (`pr`: the
+   agent brief, its sections, the design principles, the verification commands, the CHANGELOG credit
+   line). Replace them and no other script has to change.
 2. **`docs/RULES.md`.** The standing rules Qwen reads. Each project-specific rule is a general rule
    followed by `Example (RAGStation; replace with your project's rules): ...`. Replace the examples.
 3. **`docs/RUBRIC.md`.** The scoring rubric. Its criteria I1-I4, Q1 and S2 name project-specific things;

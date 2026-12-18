@@ -39,13 +39,19 @@ hand the legwork to cheaper ones, and step in only when a decision is actually y
 Running several agents is easy; keeping track of them is the hard part. The console answers one
 question first: **"what do I do now?"**
 
-- **Goals first** — the console opens on a dashboard of your goals note: each goal with its
-  done-when and due date, how many threads started, finished, run or wait on you, a 🟢 worked on /
-  🟡 little / 🔴 not at all reading, and the share of the last 7 / 30 days' work that serves a goal.
-  A goal can embed its own https dashboards (from origins you allow).
-  Each goal card lists the open Workspace tasks of its projects (deadline first): open the thread
-  already on one, hand it to an agent, check it off, or add a task in one box. A stalled goal
-  shows its next move.
+- **Goals** — **Goals and outcomes** lists each active goal’s success criteria before its metrics.
+  Under **AI review and next steps**, select **Review goals with AI** and confirm to start
+  a conversation using your normal AI allowance. The agent reviews recent work, suggests
+  what to prioritize or defer, and asks for approval before editing your goals note.
+  The board shows the dated report and a link to the conversation. Changing the goals note
+  hides the previous cross-project report. If you enable daily reviews, the board also
+  shows up to three recent daily reports.
+  Expand **Dates and focus** to see up to two active goals selected by date and recorded
+  focus without calling AI.
+  Open a goal to see its completion criteria, due date, milestones and linked Workspace tasks.
+  You can open a task’s thread, delegate the task, check it off or add another task.
+  Goals can embed HTTPS dashboards from origins you allow. The 7- and 30-day breakdowns
+  show the share of threads linked to goals, not time spent or progress toward completion.
 - **Focus view** — a cheap, tool-less model reads each thread with new activity and fills in
   priority, due date, the next step and whether it needs a particular place (📍 office, home).
   Your next move is pinned at the top. Anything a person sets by hand always wins.

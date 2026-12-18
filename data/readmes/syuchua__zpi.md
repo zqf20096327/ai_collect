@@ -21,6 +21,7 @@
 
 <p>
   <a href="https://zpi.yuchu.me">Website</a> ·
+  <a href="https://zpi.yuchu.me/playground/">WASM Playground</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#official-zig-plugins">Official Plugins</a> ·
@@ -90,6 +91,16 @@ zig build -Doptimize=Debug     # Debug build
 zig build -Dtui=none           # Headless binary for -p, --mode json, --mode rpc, --mode acp
 ```
 
+### Optional browser UI (`zpi-web` plugin) &amp; Live WASM Playground
+
+- **Live in your browser (zero install)**: Try the 309 KiB (~110 KiB gzip, 0 host imports) freestanding Zig WASM kernel at **[zpi.yuchu.me/playground](https://zpi.yuchu.me/playground/)** — includes 1-click BM25 Context Mode, live DOM agent, state snapshot/compaction, Anthropic wire/cache demos, and BYOK mode.
+- **Local workspace (`zpi-web`)**: [Zpi Web](docs/zpi-web.md) is an optional **pure-Zig app plugin** (`~555 KB`, zero Node.js required) with safe Markdown rendering, collapsible Thinking blocks, live tool cards &amp; native approvals, Plan Mode / Compact / token telemetry, image attachments, session history, scoped file editing, Git diffs, and a standalone WASM Chromium extension exporter:
+
+```sh
+zpi plugin install syuchua/zpi-plugins/plugins/web
+zpi web --workspace /path/to/project --open    # add --edit for manual file saves
+```
+
 ---
 
 ## Benchmarks
@@ -152,6 +163,7 @@ Official prebuilt pure-Zig plugins live in **[`syuchua/zpi-plugins`](https://git
 | **`zpi-memory`** | 475–601 KB | Dual-scope (`project` + `global`) atomic `0600` store with bilingual EN + CJK BM25 recall and silent session context injection | `zpi plugin install syuchua/zpi-plugins/plugins/memory` |
 | **`zpi-render`** | 457–567 KB | Lazy-loaded `render_block` renderer for 2D Unicode LaTeX math (`$$...$$`, ```` ```latex ````), Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram`, `pie`), and 30+ language syntax cards | `zpi plugin install syuchua/zpi-plugins/plugins/render` |
 | **`zpi-browser`** | 475–595 KB | Pure-Zig Chrome DevTools Protocol (CDP) worker (`open`, `snapshot` with `[eN]` refs, `act`, multimodal `screenshot`, `logs`, `eval`) — zero Node.js/Playwright | `zpi plugin install syuchua/zpi-plugins/plugins/browser` |
+| **`zpi-web`** | 555–678 KB | Pure-Zig standalone browser workspace (`kind: "app"`, `zpi web`): safe Markdown, Thinking, live tool approvals, Plan/Compact/stats, image paste, file editor, Git diffs & WASM extension export | `zpi plugin install syuchua/zpi-plugins/plugins/web` |
 
 Scaffold your own native Zig worker plugin in one command:
 
@@ -200,6 +212,10 @@ Supported extension hooks cover `input` (transform/handle), `tool_call` (block/m
 - `Ctrl+X` — copy last assistant reply as raw Markdown
 - `@git:diff`, `@git:staged`, `@path` — inline git & `fd`-backed fuzzy file context expansion
 
+In fullscreen mode, drag over the transcript to copy on release. Hold the pointer at the top or bottom edge to scroll through retained history. Selecting complete Markdown lines restores the source, including fences and pipe tables. Selecting part of a line keeps the selected text and restores delimiters for complete inline spans when possible.
+
+For OpenAI Chat Completions stream failures, run `ZPI_TRACE_PROVIDER=1 zpi`. The trace writes the error name, SSE event number, processing stage, parser error (if any), and cumulative payload bytes to stderr. It omits request and response bodies and headers.
+
 In fullscreen mode, typing `/` opens a searchable command drawer. Enter accepts a partial command suggestion, and a second Enter runs it. `/security`, `/sandbox`, `/thinking`, `/plan`, `/context`, and `/theme` open searchable settings menus that highlight the current value. Full Access and sandbox removal require confirmation. Short status output clears automatically while command errors remain visible. The `/help` and `/hotkeys` dialogs support arrow-key scrolling and Page Up/Page Down navigation.
 
 ### Parallel Subagent Call Example
@@ -238,9 +254,9 @@ Zpi is a daily-usable native coding agent with automated 4-platform CI (`macos-a
 - **Website**: [zpi.yuchu.me](https://zpi.yuchu.me)
 - **Community**: [LINUX DO](https://linux.do) — shared & discussed with the LINUX DO community
 - **Guides & Operations**: [Install, upgrade & remove](docs/install.md) · [Configuration (`settings.json`)](docs/settings.md) · [Security notes](docs/security.md) · [Capability & audit contract](docs/spec/security-capabilities.md) · [Execution boundaries](docs/spec/security-boundaries.md)
-- **Specs & Benchmarks**: [Compatibility matrix](docs/spec/compatibility-matrix.md) · [Performance baseline](docs/spec/performance-baseline.md) · [Platform verification](docs/spec/platform-verification.md) · [Implementation spec](docs/spec/implementation-spec.md)
+- **Specs & Benchmarks**: [Compatibility matrix](docs/spec/compatibility-matrix.md) · [Performance baseline](docs/spec/performance-baseline.md) · [Platform verification](docs/spec/platform-verification.md) · [Windows and web roadmap](docs/spec/windows-and-web.md) · [Zpi Web and RPC bridge](docs/zpi-web.md) · [Implementation spec](docs/spec/implementation-spec.md)
 - **Plugins & Protocols**: [Zpi plugin contract](docs/spec/zpi-plugin-contract.md) · [Manifest schema](docs/spec/zpi-plugin-manifest.schema.json) · [Worker protocol](docs/spec/zpi-plugin-protocol.md) · [JSONL RPC v1](docs/spec/zpi-rpc-v1.md) · [Native C/Zig ABI](docs/spec/native-plugin-abi.md) · [TypeScript extension host](docs/spec/typescript-extension-host.md)
-- **Recent Releases**: [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
+- **Recent Releases**: [v0.5.7](docs/releases/v0.5.7.md) · [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
 
 ## Development Checks
 

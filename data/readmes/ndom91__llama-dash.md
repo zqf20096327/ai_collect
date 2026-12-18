@@ -27,9 +27,12 @@ OpenAI SDK / Claude Code / Continue / Open WebUI
 https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
 
 - Monitor traffic, token usage, cost estimates, and CPU/GPU health.
-- Historical request, usage and network queries run on a separate read-only SQLite worker for file-backed deployments.
+- Historical request, usage and network queries, session lookups and model analytics use a read-only SQLite worker for file-backed deployments.
 - Track event-loop delay and request log queue pressure with [Prometheus metrics](./docs/2026_12_17_runtime_performance.md) at `/metrics`. Scrapes share database aggregates for five seconds. Queue and hardware gauges are read on every scrape.
-- Inspect request history with filters (all-selected-by-default multi-selects, so "every key except this one" is one click), sorting, shareable time ranges, payloads, and timing details. SQLite stores captured payloads separately from searchable metadata. New bodies of 4 KiB or more use Zstandard when it saves space (set `PAYLOAD_COMPRESSION_MIN_BYTES=0` to disable). Retention cleanup runs in small batches, and daily usage totals update with each completed inference and outlive raw request logs.
+- Check allocated and reusable database space, WAL size, capture storage and compression savings on **System**. Use **checkpoint** there to truncate the WAL without a full database rewrite. New databases reclaim space incrementally. On upgrades, back up first and use **Compact** once during downtime to enable incremental vacuum. Allow free space for the rewrite (up to twice the database size).
+- Inspect request history with filters (all-selected-by-default multi-selects, so "every key except this one" is one click), sorting, shareable time ranges, payloads, and timing details. SQLite stores captured payloads separately from searchable metadata. New bodies of 4 KiB or more use Zstandard when it saves space (set `PAYLOAD_COMPRESSION_MIN_BYTES=0` to disable). The payload budget defaults to 30 GiB under **Settings → Logging & Privacy**. The default retention policy keeps full captures for three days, then 32 KiB previews per body through day seven and inference metadata for 30 days. Saved limits take precedence. Daily usage totals outlive raw request logs.
+- Download a session as JSONL or Markdown from **Export** on the session page. The browser streams the file from `/api/requests/:id/session/export?format=jsonl|md`. Copying JSONL to the clipboard is limited to 4 MiB. The menu checks loaded requests and disables raw export if an input is missing. Markdown marks incomplete captures. Affected JSONL rows include `captureWarnings` for missing or truncated bodies, including those on later pages.
+- Browse session transcripts in pages sized by decoded payload bytes. Open dashboards refresh affected captures after retention runs. An affected transcript reopens at its first page.
 - Load and unload models, inspect capabilities and history, pause inference (llama-swap v268+), and edit validated configuration.
 - Control access with dashboard login, API keys, rate limits, model permissions, and MCP relay allow-lists.
 - See when each key was last used on the **API Keys** page. Hover over the relative time for the exact local timestamp. “Never” means no request for that key remains in the log.
@@ -173,6 +176,8 @@ pnpm install
 pnpm db:migrate        # creates data/dash.db
 pnpm dev               # http://localhost:5173
 ```
+
+For production behind Caddy, see the [example Caddyfile](./config/Caddyfile.example) and [reverse proxy setup](https://llama-dash.dev/docs/getting-started/manual-setup#caddy-reverse-proxy).
 
 See the [environment variables reference](https://llama-dash.dev/docs/reference/environment-variables) for all variables, defaults, and deployment notes.
 

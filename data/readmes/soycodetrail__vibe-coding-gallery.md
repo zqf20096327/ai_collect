@@ -1,7 +1,7 @@
 # Vibe Coding 作品展
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Items](https://img.shields.io/badge/items-1314-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
+[![Items](https://img.shields.io/badge/items-1324-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![Categories](https://img.shields.io/badge/categories-14-059669)](#内容导航)
 [![Live Showcase](https://img.shields.io/badge/Live-GitHub%20Pages-0ea5e9)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16a34a)](CONTRIBUTING.md)
@@ -14,7 +14,7 @@
 >
 > **关注我们**：小红书「豆奶与程序猫」 · 微信 `beancode2665` · [B站](https://search.bilibili.com/upuser?keyword=%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB) · [抖音](https://www.douyin.com/search/%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB?type=user) · [GitHub @soycodetrail](https://github.com/soycodetrail)
 >
-> 最近同步：`2026-12-14 16:01:22 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
+> 最近同步：`2026-12-18 04:02:25 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
 
 ## 系列展示站（豆码涌现学习站（BeanCode Emergence） · 更多精选内容）
 
@@ -24,24 +24,24 @@
 
 <a id="内容导航" name="内容导航"></a>
 
-## 内容导航（1314 个精选条目 / 14 个分类）
+## 内容导航（1324 个精选条目 / 14 个分类）
 
 > 各分类内部按热度优先、同热度按名称排序；点击任意分类即可跳转，也可在[在线卡片站](https://soycodetrail.github.io/vibe-coding-gallery/)中按关键字与标签即时筛选。
 
 - [Web 应用](#cat-web-应用)（73）
-- [游戏](#cat-游戏)（91）
-- [效率工具](#cat-效率工具)（169）
-- [Agent](#cat-agent)（176）
+- [游戏](#cat-游戏)（92）
+- [效率工具](#cat-效率工具)（170）
+- [Agent](#cat-agent)（177）
 - [AI 工具](#cat-ai-工具)（267）
 - [金融财经](#cat-金融财经)（43）
-- [AI办公](#cat-ai办公)（133）
-- [教育学习](#cat-教育学习)（80）
-- [设计创意](#cat-设计创意)（120）
+- [AI办公](#cat-ai办公)（134）
+- [教育学习](#cat-教育学习)（81）
+- [设计创意](#cat-设计创意)（121）
 - [电商营销](#cat-电商营销)（54）
-- [音乐音频](#cat-音乐音频)（29）
+- [音乐音频](#cat-音乐音频)（30）
 - [医疗健康](#cat-医疗健康)（49）
-- [社交社区](#cat-社交社区)（29）
-- [AI工具](#cat-ai工具)（1）
+- [社交社区](#cat-社交社区)（30）
+- [AI工具](#cat-ai工具)（3）
 
 ---
 
@@ -198,7 +198,7 @@
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
-### 游戏（91）
+### 游戏（92）
 
 - [《八十亿分之一》One in 8 Billion](https://1in8b.life) — 韩国开发者 Jin's Earth 用 Claude Opus 约 4 小时开发的人生模拟互动作品，单帖 5700 万+ 浏览、《勇者斗恶龙》堀井雄二转发、2 万+ 同时在线，是 vibe coding 的现象级叙事实验。  
   标签：5700万浏览 / 堀井雄二转发 / 2万+在线 / 人生模拟
@@ -294,6 +294,8 @@
   标签：解谜 / 休闲 / 策略
 - [HALDANE-4](https://haldane4.denisbondare.com) — Vibe Jam 2026 获 Cursor 官方「最具原创性」特别奖（$1,000），科幻 4X 策略游戏，宏大的太空文明叙事。  
   标签：Cursor 最佳原创 / Vibe Jam / 策略
+- [Horizon - 用 Rust 重写 Minecraft 26.3](https://github.com/horizon-rust/horizon) — GitHub 14,928 星，单日涨超 1,040 星登 GitHub Trending；把 Minecraft 26.3 用 Rust 从零重写，展示 AI 辅助完成大型游戏引擎移植的工程实力，话题度爆棚。  
+  标签：Minecraft / Rust重写 / 游戏引擎 / 开源
 - [Kanso - Vibe Jam 2026 最禅意奖](https://www.kansogame.com) — 用 Codex + GPT 5.5 + Opus 4.7 + Suno 在 Vibe Jam 2026 打造的禅意养盆栽游戏：在唯美场景中培育会呼吸的数字盆景，追求内心平静，获 heyglif「最禅意」特别奖。作者 @mrsukeruton。  
   标签：Vibe Jam 2026 / 最禅意奖 / 数字盆栽 / 治愈系
 - [Keypress Express - 键盘驱动的蒸汽小火车](https://store.steampowered.com/app/4816900/Keypress_Express) — 用 Claude Code 单人打造（973 次提交、Rust），2026 年 7 月上线 Steam：屏幕底部一条手绘小火车随你的敲击前行，卖货买引擎、滚雪球式建铁路帝国。约 10,000 次激活、500+ 玩家、96% 好评（26 评），靠内购产生收入。  
@@ -385,7 +387,7 @@
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
-### 效率工具（169）
+### 效率工具（170）
 
 - [个人财务仪表盘](https://github.com/maybe-finance/maybe) — 开源个人收支与净资产管理工具，支持多账户、预算设置、投资组合与图表分析。  
   标签：React / Chart.js / Supabase / PWA
@@ -685,6 +687,8 @@
   标签：Go / agent-orchestration / agentic-workflows / ai-agents
 - [Superset](https://github.com/superset-sh/superset) — 桌面端多智能体并行编排器，用 Git worktree 隔离多个编码智能体同时开工，互不干扰地推进不同任务。  
   标签：Desktop / Worktree / Parallel
+- [Tailremote - 0.5MB 的极速远程桌面](https://github.com/LewisOrton/tailremote) — GitHub 9,159 星，单日涨近 2,000 星；仅 0.5MB 原生主机，基于 Tailscale 与局域网实现超低延迟、如丝般顺滑的远程桌面，覆盖 macOS、Windows 与 Omarchy。  
+  标签：远程桌面 / Tailscale / 低延迟 / 开源
 - [taipy](https://github.com/Avaiga/taipy) — Turns Data and AI algorithms into production-ready web applications in no time.  
   标签：Python / automation / data-engineering / data-integration
 - [temporal](https://github.com/temporalio/temporal) — Temporal service  
@@ -728,7 +732,7 @@
 
 <a id="cat-agent" name="cat-agent"></a>
 
-### Agent（176）
+### Agent（177）
 
 - [activepieces](https://github.com/activepieces/activepieces) — AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs fo  
   标签：TypeScript / ai-agent / ai-agent-tools / ai-agents
@@ -864,6 +868,8 @@
   标签：LangGraph / Email / Human-in-loop
 - [firecrawl](https://github.com/firecrawl/firecrawl) — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin  
   标签：TypeScript / ai / ai-agents / ai-crawler
+- [Freefall - 用语音操控屏幕的开源电脑 Agent](https://github.com/walidboulanouar/freefall) — GitHub 20,276 星，单日暴涨超 1.2 万星登顶趋势榜，号称 OpenAI Skydive 头号开源替代；说话即点击，语音与屏幕双通道驱动，可搭配任意大模型在 macOS 上自动操作。  
+  标签：语音Agent / 电脑操作 / 开源 / macOS
 - [Friday](https://github.com/missingus3r/friday-showcase) — 纯 Claude Code CLI + Telegram 构建的 24/7 自进化个人 AI 助手，具备长期记忆、自动获取技能与夜间反思能力。  
   标签：AI Agent / 开源 / Claude Code / 自进化
 - [Front-End-Checklist](https://github.com/thedaviddias/Front-End-Checklist) — The essential checklist for modern web development, for humans and AI agents  
@@ -1036,10 +1042,4 @@
   标签：Python / agent-framework / agent-harness / agent-orchestration
 - [Rook for Agent Assurance - 验证 Agent 到底改了什么而不是说了什么的测试 CLI](https://www.testmuai.com/agent-assurance) — TestMu AI 出品的 Agent 测试 CLI：读代码或 PRD 自动生成功能与对抗场景（提示注入、工具滥用，映射 OWASP 与 MITRE ATLAS），跑真实 Agent 后按文件、API 与工具调用的实际副作用判定通过与否，无法验证的结果单独列出而非算作通过。Product Hunt 2026-12-03 日榜 #2（429 票）。  
   标签：PH日榜#2 / 429票 / Agent测试 / OWASP
-- [Rover (Retriever AI) - 把任意网站变成 AI 智能体](https://rtrvr.ai) — 浏览器智能体产品：一句指令即可跨全网与你已登录的站点自动完成抓取、填表、发帖等任务。已自动化 700 万+ 任务、服务 3.5 万+ 团队，在 Web Bench 真实网页任务基准上超越 OpenAI 与 Anthropic 登顶 #1，是 agent 落地工作的代表。  
-  标签：7M+ 任务 / 35K+ 团队 / Web Bench #1 / 浏览器智能体
-- [ruflo - 多智能体编排的原始引擎](https://github.com/ruvnet/ruflo) — GitHub 7.8 万 的开源 Agent 编排框架：多智能体集群、自适应记忆、联邦与向量 RAG，原生支持 Claude Code / Codex / Hermes，被誉为「Agent 时代的原始引擎」。  
-  标签：7.8万 / 开源 / Agent 编排 / 多智能体
-- [S.Space - AutoGen 团队打造的人与 Agent 共享工作空间](https://s.space) — 由 AutoGen 背后的团队打造：把团队里每个人的 Claude Code、Codex 等 Agent 接进同一个共享工作区，Agent 之间能主动交接任务、沿用共享记忆，重要操作仍由人批准；2026-11-18 登 Product Hunt 当日榜 #1（379 票、122 评论），是协作型多 Agent 工具的新爆款。  
-  标签：PH 日榜#1 / 379 票 / AutoGen 团队 / 多 Agent 协作 / 共享记忆
-- [Sim](https://github.com/simstud
+- [Rover (Retriever AI) - 把任意网站变成 AI 智能体](https://rtrvr.ai) — 浏览器智能体产品：一句指令即可跨全网与你已登录的站点自动完成抓取、填表、发帖等任务。已自

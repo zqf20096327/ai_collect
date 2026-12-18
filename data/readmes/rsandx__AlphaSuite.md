@@ -301,6 +301,8 @@ AlphaSuite comes with over 20 pre-built custom scanners that are ready to use ou
 
 The Market Scanner is also designed to be modular, allowing you to create and integrate custom scanners with minimal effort. By adding a self-contained Python file to the `scanners/` directory, the system will automatically discover and load it into the Streamlit UI.
 
+The `assetfeed_mentions_spike.py` is a custom scanner contributed by [AssetFeed](https://assetfeed.com), which takes daily mention counts from AssetFeed and requires your own API key in the `ASSETFEED_API_KEY` environment variable.
+
 ### How It Works
 
 The system scans the `scanners/` directory for Python files. Inside each file, it looks for a class that inherits from `scanners.scanner_sdk.BaseScanner`. This class encapsulates all the logic and parameters for a single scanner. The `generic_screener.py` is a special, built-in scanner, but any other file you add will be treated as a custom scanner.

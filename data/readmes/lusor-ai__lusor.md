@@ -1,4 +1,4 @@
-https://github.com/user-attachments/assets/16c51e96-5b00-49e8-ac95-58980c1b1686
+https://github.com/user-attachments/assets/de5c5705-5ec2-48ab-b1e8-5ccf006c7cf6
 
 <p align="center">
   <a href="https://docs.lusor.ai"><img src="https://img.shields.io/badge/docs-docs.lusor.ai-111111" alt="Docs"></a>
@@ -13,7 +13,22 @@ https://github.com/user-attachments/assets/16c51e96-5b00-49e8-ac95-58980c1b1686
   <a href="https://discord.gg/9tET4gQPV4"><img src="https://img.shields.io/badge/Join%20the%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord"></a>
 </p>
 
-**Turn mobile apps into agent-ready data.** Scrape, crawl, and interact with real iOS and Android apps on your own phone or on a Lusor Phone in the cloud. Run deterministic `page.*` scripts when the flow is known, and fall back to an AI agent when screens change.
+**Drive real iPhone and Android apps from Claude, ChatGPT, Cursor, Codex, Grok, Hermes, or Pi, or from code with `@lusor/sdk` and `npx lusor-ai`.** Scrape, crawl, and interact with real iOS and Android apps on your own phone or on a Lusor Phone in the cloud. Run deterministic Playwright-style `page.*` scripts when a flow is known, fall back to an AI agent when screens change, or connect Playwright itself to Chrome on Android over CDP.
+
+| Start with | Command or URL |
+| --- | --- |
+| Local CLI | `npx lusor-ai` |
+| Remote MCP | `https://mcp.lusor.ai/mcp` |
+| Kits and App Skills | `npx skills add lusor-ai/lusor` |
+
+- **Local Android CLI.** Run `npx lusor-ai` over Wi-Fi (`adb connect` or Wireless Debugging), USB `adb`, or an Android Emulator with no Mac and no Lusor account.
+- **Local iPhone CLI.** Running `npx lusor-ai` locally on iPhone requires a Mac with Xcode to run the Lusor WebDriverAgent runner over an isolated tunnel (`--wda-url`), USB `iproxy`, or an iOS Simulator.
+- **Personal iPhone pairing on iOS 27.** The TestFlight beta app pairs an iPhone over Wi-Fi without a computer and requires a Lusor account. On iOS 17 to 26, pair through Lusor for Mac.
+- **Lusor Cloud Phones.** Hosted Cloud Android phones ($40/month per phone) need no local hardware and require a Lusor account and plan.
+- **Opt-in local recordings.** Local CLI runs record video only when you pass `--record` and save `recording.mp4` and `steps.json` on your machine.
+- **AndroidWorld benchmark.** The 9 November 2026 production Lusor build scored 116/116 on AndroidWorld on Mobilerun's grader and 114/116 on Google's original grader, with a 48.2 s median per task and $2.95 total model cost. See [AndroidWorld results](https://lusor.ai/benchmarks/androidworld). The open-source CLI and local runner in this repository have not been benchmarked.
+
+[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Playwright on real phones](https://docs.lusor.ai/playwright) · [How Lusor compares](#how-lusor-compares)
 
 Star this repository to follow new releases.
 
@@ -221,6 +236,28 @@ Verified output from the full [`mobile-qa-checkout`](kits/mobile-qa-checkout) Ki
   "fallbackUsed": false
 }
 ```
+
+---
+
+## More real-phone demos
+
+These edited iPhone clips pair sanitized step excerpts from the original runs with separate example Kit outputs. Running locally with `--record` saves the action trace as `steps.json` beside `recording.mp4`.
+
+### TikTok startup marketing search
+
+Lusor searches TikTok for startup marketing tips and watches a video.
+
+https://github.com/user-attachments/assets/9ab62e8a-730e-4e4d-b339-a67a0677f424
+
+[Kit runner](kits/tiktok-video-research/run.ts) · [Example Kit output](kits/tiktok-video-research/sample-output.json) · [Sanitized run steps](kits/tiktok-video-research/sample-steps.json)
+
+### Airbnb Alfama, Lisbon stay search
+
+Lusor searches Airbnb stays in Alfama, Lisbon with a $180 nightly limit at 4x speed. The separate Kit example uses a $120 limit.
+
+https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
+
+[Kit runner](kits/airbnb-stay-finder/run.ts) · [Example Kit output](kits/airbnb-stay-finder/sample-output.json) · [Sanitized run steps](kits/airbnb-stay-finder/sample-steps.json)
 
 ---
 

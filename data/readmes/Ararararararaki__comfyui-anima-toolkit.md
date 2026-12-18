@@ -1,5 +1,7 @@
 # TK Toolkit
 
+> **2.39.0** 工具箱改用常驻侧栏，按 1–6 切换模块，Ctrl/Cmd + K 搜索。批量 LoRA 节点可横拖权重、折叠停用项，在「源码」中跨工作流粘贴标签，或通过「··· → 复制启用标签」只带走启用项。 [更新日志](CHANGELOG.md)
+
 > **2.38.0** 可从 Outputs 缩略图直接拖选，新图在后台整理暂停时继续显示。Agent 扩写预设、LoRA 浏览窗编辑和尺寸交换也已更新。[更新日志](CHANGELOG.md)
 
 > **2.37.0 Agent 连接管理与布局编辑**：在节点前台新建、修改、检测 API 连接，配置自己的 DSH；修复现代节点 UI 空白和输出框高度丢失，降低画廊大图重复解码的内存峰值。新增 MOSS 可视布局编辑与 Agent 选区扩写。[配置教程](services/prompt_agent/README.md) · [本版说明](docs/FEATURES.md#release-2370) · [更新日志](CHANGELOG.md)。升级后重启一次 ComfyUI 并强制刷新；日常改连接与切模型无需重启。
@@ -18,7 +20,7 @@
 
 <p align="center"><img src="screenshots/icon.png" width="140" alt="TK Toolkit"></p>
 
-当前发布版本: **2.38.0**。
+当前发布版本: **2.39.0**。
 
 ## 安装
 

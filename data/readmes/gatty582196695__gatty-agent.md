@@ -1,41 +1,45 @@
-# GattyAgent — Hong Kong Crypto Compliance, HKEX Filings, WeChat Scraper & Scanned PDF OCR x402 API
+# GattyAgent — Hong Kong Crypto Compliance, HKEX Filings, WeChat/PDF OCR, B2B Lead Qualifier & Bilibili x402 API
 
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20Mainnet%20USDC-22c55e)](https://api.gattycheng.cloud/.well-known/x402.json)
 [![vet402 Verified](https://vet402.com/api/badge/host/api.gattycheng.cloud.svg)](https://vet402.com/sellers/api.gattycheng.cloud)
-[![MCP Official Registry](https://img.shields.io/badge/MCP-Official%20Registry%20v1.3.0-38bdf8)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gatty582196695%2Fgatty-agent/versions/latest)
-[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-Streamable%20HTTP%20(12%20Tools)-6366f1)](https://api.gattycheng.cloud/mcp)
+[![MCP Official Registry](https://img.shields.io/badge/MCP-Official%20Registry%20v1.4.0-38bdf8)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gatty582196695%2Fgatty-agent/versions/latest)
+[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-Streamable%20HTTP%20(13%20Tools)-6366f1)](https://api.gattycheng.cloud/mcp)
 [![A2A Agent Card](https://img.shields.io/badge/A2A-Agent%20Card-f59e0b)](https://api.gattycheng.cloud/.well-known/agent.json)
 [![Glama MCP Server](https://glama.ai/mcp/servers/gatty582196695/gatty-agent/badges/score.svg)](https://glama.ai/mcp/servers/gatty582196695/gatty-agent)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.gatty582196695/gatty-agent/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.gatty582196695/gatty-agent)
+[![Apify Bilibili Downloader](https://img.shields.io/badge/Apify%20Store%20(USD)-Bilibili%201080P%20%26%20Subtitles-fb7299)](https://apify.com/gattycheng/bilibili-video-downloader)
 [![Apify B2B Lead Qualifier](https://img.shields.io/badge/Apify%20Store%20(USD)-B2B%20Email%20%2B%20AI%20Lead%20Qualifier-3b82f6)](https://apify.com/gattycheng/b2b-website-lead-qualifier)
 [![Apify PDF Vision OCR](https://img.shields.io/badge/Apify%20Store%20(USD)-Chinese%20PDF%20Vision%20OCR-00d4aa)](https://apify.com/gattycheng/chinese-pdf-vision-ocr)
 [![Apify WeChat OCR](https://img.shields.io/badge/Apify%20Store%20(USD)-WeChat%20%2B%20Image%20OCR-07c160)](https://apify.com/gattycheng/wechat-article-ocr-scraper)
 
 **Live API Portal:** https://api.gattycheng.cloud  
-**Remote MCP (Glama Grade A · Zero Install):** `https://api.gattycheng.cloud/mcp` (Streamable HTTP)  
+**Remote MCP (Glama Grade A · Zero Install · 2 Free Preview Trials/Day per IP):** `https://api.gattycheng.cloud/mcp` (Streamable HTTP)  
 **Stdio MCP (Auto-Paying x402 Bridge):** `npx -y @gattycheng/gatty-agent-mcp`  
-**Machine Discovery:** `/.well-known/x402.json` · `/.well-known/agent.json` · `/.well-known/glama.json` · `/llms.txt` · `/openapi.json` · `/v1/samples` · `/v1/health`
+**Machine Discovery:** `/.well-known/x402.json` · `/.well-known/mcp.json` · `/.well-known/agent.json` · `/.well-known/ai-plugin.json` · `/.well-known/glama.json` · `/llms.txt` · `/openapi.json` · `/v1/samples` · `/v1/health`
 
 > [!TIP]
 > **No crypto wallet? Prefer Credit Card (USD), n8n / Make, or Apify MCP?**  
-> Run our flagship B2B Lead Enrichment, Vision OCR & WeChat engines directly on **Apify Store** (standard USD card billing, free trial included, failed URLs = `$0`):
-> - **[Website Email & Contact Scraper + AI B2B Lead Qualifier](https://apify.com/gattycheng/b2b-website-lead-qualifier)** — `$0.004/domain` flat · Decodes Cloudflare emails, 9 socials, 25+ tech/ad pixels + optional AI 1–10 ICP scoring & cold-email icebreakers
+> Run our 4 flagship engines directly on **Apify Store** (standard USD card billing, free trial included, failed URLs = `$0`):
+> - **[Bilibili Video Downloader, Audio & Subtitle Extractor (B站)](https://apify.com/gattycheng/bilibili-video-downloader)** — `$0.005/video` · 1080P MP4 / MP3 / M4A without cookies + video stats, multi-part pages & CC/AI subtitles
+> - **[Website Email & Contact Scraper + AI B2B Lead Qualifier](https://apify.com/gattycheng/b2b-website-lead-qualifier)** — `$0.004/domain` flat · Decodes Cloudflare emails, 9 socials, 25+ tech/ad pixels + AI 1–10 ICP scoring & cold-email icebreakers
 > - **[Chinese & Scanned PDF / Image Vision OCR to Markdown & JSON](https://apify.com/gattycheng/chinese-pdf-vision-ocr)** — `$0.015/page` · Batch up to 50 PDFs/images, Markdown tables & custom JSON fields
 > - **[WeChat Official Account Article & Image OCR Scraper (公众号)](https://apify.com/gattycheng/wechat-article-ocr-scraper)** — `$0.008/article` · Direct URLs or keyword auto-discovery + embedded chart/screenshot Vision OCR
 
 ---
 
-## Why Autonomous Agents Call GattyAgent (High-Scarcity Primary Data)
+## Why Autonomous Agents Call GattyAgent (High-Scarcity Primary Data & Media)
 
-Most global AI agents, crypto/equity bots, and compliance pipelines hit hard blind spots across Hong Kong and Greater China primary sources:
+Most global AI agents, crypto/equity bots, sales pipelines, and media workflows hit hard blind spots across Greater China, Hong Kong primary registries, and anti-bot platforms:
 
-| Target Primary Source | Standard `curl` / `WebFetch` / Plain PDF Parser | **GattyAgent (x402 Pay-Per-Call · SHA-256 Provenance)** |
+| Target Source / Task | Standard `curl` / `WebFetch` / Plain Parser | **GattyAgent (x402 Pay-Per-Call · SHA-256 Provenance)** |
 | --- | --- | --- |
 | **Hong Kong SFC Crypto Compliance & Blacklist** | Scattered HTML tables across SFC VATP & 3,200+ Alert List entries | **Instant licensed / applicant / closing-down / Suspicious VATP blacklist verdict** (`GET /v1/hk/sfc-crypto` **$0.005**) |
 | **HKEXnews (披露易) Listed Company Filings** | Complex internal `stockId` lookups & Chinese filing PDFs | **Direct ticker/name lookup across 17,000+ HK stocks → earnings, buybacks & direct PDF links** (`GET /v1/hkex/filings` **$0.005**) |
 | **HKMA / SFC / HKEX Live Regulatory Feed** | Multiple agencies, languages & XML/HTML feeds | **Unified EN/ZH real-time JSON stream with keyword filtering** (`GET /v1/feeds/hk-reg` **$0.003**) |
-| **WeChat Official Accounts (`mp.weixin.qq.com`)** | Blocked by JS anti-bot shell; embedded chart screenshots unreadable | **Clean full text + metadata + optional embedded image Vision OCR (`ocr_images: true`)** (`POST /v1/wechat/raw` **$0.008** · `vet402 ALLOW`) |
+| **WeChat Official Accounts (`mp.weixin.qq.com`)** | Blocked by JS anti-bot shell; embedded chart screenshots unreadable | **Clean full text + metadata + optional embedded image Vision OCR (`ocr_images: true`)** (`POST /v1/wechat/raw` **$0.008** · `vet402 ALLOW` · *2 free MCP trials/day*) |
 | **Scanned HKMA / SFC / HKEX / CSRC PDFs** | Image-only PDF returns `""` (empty text layer) | **Pure scanned/table PDF → clean Markdown OCR without LLM summary markup** (`POST /v1/ocr/pdf` **$0.015**) |
+| **B2B Prospecting & Lead Qualification** | Generic scrapers miss Cloudflare-obfuscated emails & ad pixels | **Multi-page email/social/tech-stack extraction + AI 1–10 ICP fit score & cold-email opener** (`POST /v1/leads/qualify` **$0.015** · *2 free MCP trials/day*) |
+| **Bilibili Video, Audio & Subtitles** | Geo/WBI signature blocks & split DASH video/audio streams | **Cookie-free 1080P MP4 / MP3 / M4A direct link + full stats & CC/AI subtitles (SRT + text)** (`POST /v1/bilibili/extract` **$0.015** · *2 free MCP trials/day*) |
 
 ### Zero-Risk Settlement Guarantee: `HTTP 422` Failure = `$0.00` Charged
 
@@ -43,7 +47,7 @@ GattyAgent runs official `x402` v2 **post-handler settlement** (`PaymentMiddlewa
 
 ---
 
-## All 10 Paid Endpoints (Base Mainnet USDC · `eip155:8453`)
+## All 11 Paid Endpoints (Base Mainnet USDC · `eip155:8453`)
 
 No API keys, no signup, no subscriptions. Pay per call in USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`):
 
@@ -56,6 +60,7 @@ No API keys, no signup, no subscriptions. Pay per call in USDC (`0x833589fCD6eDb
 | `POST/GET /v1/search/cn` | **$0.01** | `1–2.5s` · 10m cache | True bilingual EN+ZH Greater China/HK live search with automatic Chinese financial/regulatory term expansion |
 | `POST /v1/ocr/pdf` | **$0.015** | `1.5–8s` · 10m cache | Pure scanned Chinese/English/table PDF → clean Markdown OCR (no LLM summary markup; ideal to chain with HKEX PDFs) |
 | `POST /v1/leads/qualify` | **$0.015** | `3–8s` · 10m cache | B2B Website Email & Contact Scraper (Cloudflare XOR decoded) + 9 socials + 25+ tech/ad pixels + AI 1–10 ICP score & cold-email icebreaker |
+| `POST /v1/bilibili/extract` | **$0.015** | `1–12s` · 10m cache | Bilibili 1080P MP4 / MP3 / M4A downloader (2h direct link, no cookies) + video stats, multi-part pages & CC/AI subtitles (SRT + plain text) |
 | `POST /v1/extract` | **$0.03** | `4–15s` · 10m cache | WeChat + scanned Chinese/HK PDF Vision OCR → structured summary, key facts, entities & implications JSON |
 | `POST /v1/factcheck` | **$0.05** | `10–28s` · live | Multi-source bilingual EN/ZH fact-checking → strict `verified \| conflicting \| unverifiable` verdict + cited URLs |
 | `POST /v1/research/deep` | **$0.15** | Async `202` + Free Poll | 4–6 angle institutional bilingual deep research dossier (`GET /v1/jobs/{id}` free polling) |
@@ -74,14 +79,14 @@ Want to put GattyAgent to work 24/7 in 3 minutes? Fork and run our drop-in autom
 ### Try Online on Glama MCP Directory (Grade A Connector)
 
 Inspect GattyAgent directly on **[Glama Server](https://glama.ai/mcp/servers/gatty582196695/gatty-agent)** and **[Glama Connector](https://glama.ai/mcp/connectors/io.github.gatty582196695/gatty-agent)** before installing:
-- browse all 11 MCP tools and verified **Grade A** tool definition quality score
+- browse all **13 MCP tools** (2 free + 11 paid, with **2 free IP preview trials/day** on Bilibili, B2B Leads & WeChat) and verified **Grade A** tool definition quality score
 - test the live remote Streamable HTTP server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
 ## Quickstart
 
-### Option 1 — Remote Streamable HTTP MCP (Zero Install)
+### Option 1 — Remote Streamable HTTP MCP (Zero Install · 2 Free Preview Trials/Day)
 ```bash
 claude mcp add --transport http gatty-agent https://api.gattycheng.cloud/mcp
 ```
@@ -106,4 +111,6 @@ claude mcp add --transport http gatty-agent https://api.gattycheng.cloud/mcp
 ```bash
 curl -i "https://api.gattycheng.cloud/v1/hk/sfc-crypto?query=Hyperliquid"
 curl -i "https://api.gattycheng.cloud/v1/hkex/filings?stock=0700&limit=5"
+curl -i -X POST "https://api.gattycheng.cloud/v1/leads/qualify" -H "Content-Type: application/json" -d '{"url":"https://apify.com"}'
+curl -i -X POST "https://api.gattycheng.cloud/v1/bilibili/extract" -H "Content-Type: application/json" -d '{"url":"https://www.bilibili.com/video/BV1UT42167xb"}'
 ```

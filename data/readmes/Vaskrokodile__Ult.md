@@ -1,0 +1,109 @@
+<div align="center">
+  <img src="assets/ult-banner.svg" alt="ult — Fused NVRTC CUDA Kernels, Zero-Crate Rust Runtime & Audited Local Inference" width="100%" />
+
+  <br /><br />
+
+  <a href="docs/AOT_ARCHITECTURE.md"><img src="https://img.shields.io/badge/AOT%20C%2B%2B20%2FCUDA-20%2F20%20CTest%20PASS-0a0f1e?style=flat-square&labelColor=050812&color=2563eb" alt="AOT C++20/CUDA" /></a>
+  <a href="rust_polyinfer/"><img src="https://img.shields.io/badge/Rust-0--Crate%20AOT%20FFI%20(10%2F10)-0a0f1e?style=flat-square&labelColor=050812&color=4f46e5" alt="Pure Rust" /></a>
+  <a href="experiments/honest_audit_2026_12_18.md"><img src="https://img.shields.io/badge/Audit-2026--12--18%20PPL%20%26%20Red--Team%20Verified-0a0f1e?style=flat-square&labelColor=050812&color=059669" alt="Audited 2026-12-18" /></a>
+  <a href="docs/SOTA_KERNEL_COMPARISON.md"><img src="https://img.shields.io/badge/SOTA%20Review-vs%20llama.cpp%20%2F%20vLLM%20%2F%20Strata-0a0f1e?style=flat-square&labelColor=050812&color=7c3aed" alt="SOTA Comparison" /></a>
+  <a href="docs/EXPERIMENTS_INDEX.md"><img src="https://img.shields.io/badge/Experiments-51%20Reports-0a0f1e?style=flat-square&labelColor=050812&color=1d4ed8" alt="51 Experiments" /></a>
+
+  <p>
+    <a href="#quick-launch"><strong>Quick Launch</strong></a> ·
+    <a href="#audited-headline-benchmarks"><strong>Benchmarks</strong></a> ·
+    <a href="docs/AOT_ARCHITECTURE.md"><strong>AOT C++/CUDA</strong></a> ·
+    <a href="experiments/honest_audit_2026_12_18.md"><strong>Honesty Audit</strong></a> ·
+    <a href="docs/REDTEAM_BUG_AUDIT.md"><strong>Red-Team Audit</strong></a> ·
+    <a href="docs/SOTA_KERNEL_COMPARISON.md"><strong>SOTA Comparison</strong></a> ·
+    <a href="AGENTS.md"><strong>Agent Manual</strong></a>
+  </p>
+</div>
+
+---
+
+## Audited Headline Benchmarks
+
+Every number below is **median-timed, non-collapsed (automated Degeneration Gate PASS), and Held-Out Perplexity (PPL) / KL-verified on a single consumer NVIDIA GeForce RTX 3060 (12 GB, `sm_86`)** following our [2026-12-18 Engineering & Honesty Audit](experiments/honest_audit_2026_12_18.md).
+
+> [!IMPORTANT]
+> **Full Transparency on Retired Claims:** Earlier versions of this README reported inflated numbers from unverified autonomous sprints (including Nanbeige `278.65 tok/s` pure-whitespace collapse, LFM3 `710.0 tok/s` repetition loops & `PPL=80.0` `alien_v8`, Qwen4 `cos=1.0000` misapplied to lossy modes + a `QSA=512` tail-truncation bug, and FlashFactor stale pre-Monarch `122.6M` param counts). All of those bugs have been fixed, all invalid numbers have been removed, and every metric below separates **Exact / High-Fidelity** from **Lossy Speed Modes** and **Real Prefill** from **Synthetic-KV Bandwidth Microbenchmarks**. See [experiments/honest_audit_2026_12_18.md](experiments/honest_audit_2026_12_18.md) for the complete before/after changelog.
+
+| Track / Model | High-Fidelity Non-Spec (`B=1`, Median) | Verified Speculative (`B=1`, Median) | Real Long Context (`B=1`) | Synthetic-KV `128K` Bandwidth *(microbench only)* | Measured Quality (Held-Out PPL / KL) |
+|---|---:|---:|---:|---:|---|
+| **[`LFM3-1.7B`](inference/)** (`alien_w4a16` Exact SiLU + INT8 Split-KV) | **`224.3 tok/s`** (`3.92×` BF16 `57.3`, `3.63 GB` VRAM) | **`382.4 tok/s`** code-edit · `226.2` code-gen · `200.3` prose (`6/6 EXACT=True`) | **`202.3 tok/s` @ `16K`** (`3,900` prefill, **`PASS`** needle) · `200.6` @ `4K` | `150.2 tok/s` Exact Full-Scan · `240.4` Quest-32 | **`PPL = 31.43`** (`+4.49` vs BF16 `26.95`, `DEGEN_PASS=True`) |
+| **[`Qwen4-35B-A3B`](qwen4_moe/)** (`UD-IQ2_S`, Fixed `QSA=2048`, Full `Q5_K`) | **Tier 1 Exact Native (`K=8`):** **`51.60 tok/s`** Prose (`4.39×` Strata `11.75`) · **`27.13`** Code | *(Lossy W24 MTP `78.5–96.7` has `exact_match=false` due to FP order drift)* | **Lossy `W2_G128` Chunked Prefill:** `767.2` @ `512` · `1,248.8` @ `4K` · `1,121.5` @ `16K` · `0.372 s` Prefix Cache (`cos=1.0`) | `86.08 tok/s` Pure Rust R4 (`PLE_SSD=ON`, lossy W2) | **Tier 1:** `PPL = 11.02` (ref) · **Tier 2 (`W2+K8`):** `PPL = 9.87` (`KL=0.128`, `cos=0.957`, `66.9` Prose / `42.8` Code) · **Tier 3 (Lossy):** `PPL = 12.25` (`KL=0.206`, `72.4` Prose / `64.3` Code) |
+| **[`Nanbeige4.3-3B`](nanbeige_engine/)** (Pure `Q4_1`, `mlp_q3=0`) | `79.10 tok/s` (Rust non-spec; `12.71` HF BF16) | **`113.39 tok/s`** median (`143.68` FibDP · `125.37` Hash · `113.39` ChatCode · `101.29` Math · `83.92` Prose) | `9.41 GiB` VRAM (`128K` INT4 KV allocated) | `31.24 ms/cyc` (`40pg` Quest = `1,280` tok) | **`PPL = 5.0338`** (`+0.85%` vs BF16 `4.9914`, `KL=0.328`, **`100%` dynamically verified `exact_match=True` `128/128`**, `5/5 DEGEN_PASS`) |
+| **[`FlashFactor v3`](training/)** (Training, synthetic 256-vocab LM, matched LR `1.2e-3`) | **Same-param `122.57M` `FlashFactor-v2`:** `16,612 tok/s` (`1.10×` Dense), `-37.5%` VRAM | **`FF-v3-Monarch-Polar` (`22.53M` actual params):** `23,567 tok/s` *(vs param-matched `22.49M` Dense `53,837 tok/s`)* | — | — | **16-batch held-out `val_loss`:** `FlashFactor-v2` `1.3888` vs Dense `1.5978` · Monarch `1.2860` vs `22.5M` Dense `1.4672` (`21/21` tests pass) |
+
+> [!NOTE]
+> **Architecture Honesty Note:** End-to-end model runners currently execute fused per-operation CUDA kernels captured inside CUDA Graphs (e.g., ~200 launches per LFM3 step in a `U=16` CUDAGraph), while our new **Production AOT C++20/CUDA 13.3 library** (`CMakeLists.txt`, `include/ult/`, `csrc/` → `ult_kernels.dll`, `19/19` CTest PASS, **zero `--use_fast_math`**) provides compiler-verified `vecdotq.cuh` GEMVs (`Q5_K` `299.5 GB/s`), Direct-Quantized INT8 TC Prefill (`20.32 TFLOP/s`), GQA-shared Split-KV attention, and a real Ampere `sm_86` Cooperative Persistent Decode Megakernel (`2.15×` over 36 unfused ops, `cos=1.00000000`). See [docs/AOT_ARCHITECTURE.md](docs/AOT_ARCHITECTURE.md) and [docs/SOTA_KERNEL_COMPARISON.md](docs/SOTA_KERNEL_COMPARISON.md).
+
+---
+
+## Quick Launch
+
+### 1. Build Production AOT C++20/CUDA Library & Run All Test Suites (`main` & `ult-desktop`)
+```powershell
+# Build ult_kernels.dll (C++20 + CUDA 13.3, sm_86, /W4, zero --use_fast_math) + 19/19 CTest PASS
+.\scripts\build_aot.ps1
+
+# Python AOT ctypes bindings + CUDAGraph parity (python/ult/) & Dashboard tests (17/17 PASS)
+python -m pytest -q python/ult/tests/ app/server/test_ult_server.py
+
+# Pure Rust AOT FFI (ult_aot.rs) + audited Qwen4 BPE unit tests (9/9 PASS)
+cd rust_polyinfer; cargo test -q; cd ..
+
+# Track 1: FlashFactor v3 unit tests (22/22 PASS) & honest matched-LR benchmark
+python -u training/tests/test_flashfactor.py
+python -u training/bench_transformer.py
+
+# Track 2: LFM3-1.7B honest PPL, needle-in-a-haystack, & exact suffix-m5 audit
+python -u inference/run_lfm3_audit_r2.py
+
+# Track 3: Qwen4-35B-A3B QSA tail-fix unit test, vecdotq tests, & 3-tier honest audit
+python -u qwen4_moe/test_qsa_tail_fix.py
+python -u qwen4_moe/test_vecdotq_upgrades.py
+python -u qwen4_moe/bench_qwen4_honest_audit.py
+
+# Track 4: Nanbeige4.3-3B honest PPL, dynamic exactness, & Degeneration Gate audit
+python -u nanbeige_engine/bench_nanbeige_honest_audit.py
+```
+
+### 2. Localhost Dashboard, `/orchestrator` & OpenAI `/v1` Gateway (`ult-desktop` branch)
+> Note: The `app/` localhost dashboard and Tauri 2 desktop app live on the **`ult-desktop`** branch (`git checkout ult-desktop`), not `main`.
+```powershell
+git checkout ult-desktop
+pip install -r app/server/requirements.txt
+cd app; npm install; npm run build; cd ..
+
+# Launch dashboard at http://127.0.0.1:8765 (OpenAI API at http://127.0.0.1:8765/v1)
+python -u app/server/ult_server.py
+```
+
+---
+
+## Repository Map & Audit Documentation
+
+| Path | Role |
+|---|---|
+| **[`docs/FULL_KERNEL_AUDIT_2026_12_18.md`](docs/FULL_KERNEL_AUDIT_2026_12_18.md)** | **Full Line-by-Line Kernel Audit & SOTA Benchmark** — empirical RTX 3060 STREAM roofline (`336.08 GB/s`), `llama-bench` & cuBLAS/SDPA head-to-head, BEFORE vs AFTER AOT kernel gains (`306.6 GB/s` W4A16 SwiGLU, `31.66 TFLOP/s` INT8 TC Prefill, `4.12 ms` 24L Persistent Megakernel), and `cuobjdump` SASS audit (`30/30` `LOCAL:0`). |
+| **[`docs/AOT_ARCHITECTURE.md`](docs/AOT_ARCHITECTURE.md)** | **Production AOT C++20/CUDA Architecture** — `CMakeLists.txt`, `include/ult/`, `csrc/`, `ult_kernels.dll`, Persistent Megakernel, Direct-Quantized INT8 TC Prefill, `python/ult/`, and Rust `ult_aot.rs`. |
+| **[`experiments/honest_audit_2026_12_18.md`](experiments/honest_audit_2026_12_18.md)** | **2026-12-18 Honesty & Audit Changelog** — every retired claim, every code fix, and before/after verified PPL/KL/speed results. |
+| **[`docs/REDTEAM_BUG_AUDIT.md`](docs/REDTEAM_BUG_AUDIT.md)** | **Hostile Red-Team Audit** — all 6 CRITICAL, 7 HIGH, 6 MEDIUM, 4 LOW bugs found across all 6 tracks + post-fix verification status. |
+| **[`docs/SOTA_KERNEL_COMPARISON.md`](docs/SOTA_KERNEL_COMPARISON.md)** | **Principal GPU Architect Comparison** — line-by-line audit of `ult` vs `llama.cpp`, `vLLM` (Marlin), `SGLang`/`FlashInfer`, and `Strata`. |
+| **[`AGENTS.md`](AGENTS.md)** | Canonical Agent Operating Manual — tracks, entrypoints, hard invariants, and rejected ablations. |
+| **[`ARCHITECTURE.md`](ARCHITECTURE.md)** | Technical architecture — NVRTC + Rust `nvcuda.dll` driver stack, custom quant bit-layouts, and 3-tier MoE memory hierarchy. |
+| **[`GPU_PORTABILITY.md`](GPU_PORTABILITY.md)** | RTX 30xx / 40xx / 50xx compatibility matrix and RTX-3060-specific defaults to tune on larger GPUs. |
+| **[`inference/`](inference/)** | `LiquidAI/LFM3-1.7B` NVRTC `sm_86` kernels (`alien_w4a16` Exact SiLU + INT8 `uint4+dp4a` Split-KV, `--suffix-m5`). |
+| **[`qwen4_moe/`](qwen4_moe/)** | `Qwen4-35B-A3B` 3-tier VRAM/RAM/SSD hybrid MoE engine (Exact Native Tier 1, `W2_G128 v3`, Fixed `QSA=2048`, Chunked Prefill & Prefix Cache). |
+| **[`nanbeige_engine/`](nanbeige_engine/)** | `Nanbeige4.3-3B` Looped Transformer engine (Pure `Q4_1` + `DFlash2` Block-8 with dynamically verified `128/128` exactness). |
+| **[`rust_polyinfer/`](rust_polyinfer/)** | Windows zero-crate Pure Rust (`rustc 1.95`) `nvcuda.dll` replay runtime + `38.45M tok/s` exact Qwen4 BPE tokenizer (`qwen4_bpe.rs`). |
+| **[`training/`](training/)** | `FlashFactor v3` (subspace & Monarch factorization, 3D batched Polar Express). See [`training/README.md`](training/README.md). |
+| **[`docs/EXPERIMENTS_INDEX.md`](docs/EXPERIMENTS_INDEX.md)** | Complete indexed catalog of all **51 experiment reports** in [`experiments/`](experiments/) (including retired & rejected ablations). |
+
+---
+
+<div align="center">
+  <sub>Full archive of all 51 reports in <a href="docs/EXPERIMENTS_INDEX.md"><code>docs/EXPERIMENTS_INDEX.md</code></a> · Honest Audit Changelog in <a href="experiments/honest_audit_2026_12_18.md"><code>experiments/honest_audit_2026_12_18.md</code></a></sub>
+</div>

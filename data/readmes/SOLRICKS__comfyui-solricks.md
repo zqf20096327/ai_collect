@@ -152,6 +152,13 @@ https://github.com/user-attachments/assets/5852ae0f-64df-43cb-82b7-2277df85f563
 
 ---
 
+## Video Text Tracking
+
+Reference-guided restoration of text, logos, and product labels in AI-generated videos.
+Adaptive surface tracking, selective print reconstruction, and occlusion protection.
+
+---
+
 ## Shot Repair
 
 `VAE Decode → Shot Repair → Video Combine`

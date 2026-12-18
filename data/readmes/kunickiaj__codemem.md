@@ -79,7 +79,10 @@ and generate hooks stay isolated. Both the default message surface and legacy
 The standard OpenCode 2 plugin does not run checkout discovery. Only
 [supervised evaluations](docs/opencode-v2-contract.md#supervised-checkout-discovery)
 can opt in through a local viewer or a custom adapter factory. Discovery
-does not affect recall.
+does not affect recall. In a separate loopback test, the adapter stages a
+one-use marker only on the outgoing copy of the context. It restores
+ordinary recall if the supervisor disables a pending turn or cannot deliver
+the selected context.
 
 1. Install the OpenCode plugin and MCP config:
 
@@ -313,6 +316,11 @@ Setup, config, uninstall, and troubleshooting: [Pi extension](docs/plugin-refere
 > user-message ID required for safe turn identity.
 > Standard startup does not register an HTTP recall hook. Turning on Adaptive
 > learning prepares reviews only. It does not change outgoing model requests.
+> In [supervised local tests](docs/opencode-v2-contract.md#supervised-http-recall),
+> the adapter hashes the exact ordinary context so the Viewer can detect edits
+> before releasing a replacement. If the turn is disabled while the adapter
+> waits for the replacement, the adapter sends ordinary context instead.
+> The recorder tests both Chat Completions and Responses over local HTTP.
 
 ## How it works
 

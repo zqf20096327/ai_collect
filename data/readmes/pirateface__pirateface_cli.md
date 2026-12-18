@@ -5,7 +5,7 @@ Downloads HF models over BitTorrent from [Pirate Face](https://pirateface.co) se
 ## Install
 
 ```sh
-uv tool install pirateface
+uv tool install pirateface && pf status
 ```
 
 For the Hugging Face hook (transformers, diffusers, `hf download` pulling from the swarm), install into the environment where you run those tools:
@@ -46,6 +46,7 @@ pf find-model FILE         # which listed models hold this file (sha256)
 pf keep publish|resolve    # a model's magnet on the DHT, found by its repo id
 pf origin <path...>        # where local files came from (--index for a trust-index.jsonl.gz offline)
 pf dedupe                  # duplicate Hugging Face cache blobs (--apply to hardlink, default dry run)
+pf status                  # local hook settings, site reachability, cache usage and index state (--json)
 ```
 
 After the first successful `pf download` or magnet seed on a machine, one line asks for a star. Set `PF_NO_STAR_HINT=1` or `PF_QUIET=1` to suppress it.
@@ -57,6 +58,10 @@ Use `pf work --hashing-threads N` (1–256, default 1) to download and hash up t
 An interrupted run resumes its private checkpoint while the lease is active. A new lease for the same revision and files can reuse it. The worker discards an invalid checkpoint and rebuilds from scratch. `pf work --clear-progress` discards the saved hashes while keeping the lease. `--name` keeps concurrent workers' checkpoints apart.
 
 Run `pf <command> --help` for every flag.
+
+## When a torrent is behind the listing
+
+A `.torrent` can be older than the revision Pirate Face lists. `pf download` and `pf seed` compare the two and print a `stale` line naming the listed revision and the files that differ. It is a warning only: a downloaded file that doesn't match Hugging Face's fingerprint still comes from Hugging Face.
 
 ## When Pirate Face is down
 
@@ -101,7 +106,7 @@ A pointer keeps up to 4 torrents, newest first; publishing keeps what others pub
 | `PF_API_BASE` | trust lookup base for `pf origin` (falls back to `PF_API`) |
 | `PF_NO_RESCUE` | `1` = don't send the rescue request for a missing model |
 | `PF_DEBUG` | `1` = verbose libtorrent alerts and debug output |
-| `PF_NO_UPLOAD` | `1` = share nothing while downloading (capped at 1 byte/s); overrides `PF_MAX_UPLOAD_RATE` |
+| `PF_NO_UPLOAD` | `1` = cap swarm uploads at 1 byte/s, not zero; cannot be combined with `PF_MAX_UPLOAD_RATE` |
 | `PF_MAX_UPLOAD_RATE` | decimal MB/s cap on swarm uploads, e.g. `5` for 5 MB/s (same range and validation as `--max-upload-rate`; invalid values are rejected at startup) |
 | `PF_NO_DHT` | `1` = no DHT: peers come from trackers and web seeds only. The DHT announces infohashes to the public distributed hash table; LSD is also disabled |
 | `PF_HASHING_THREADS` | files hashed in parallel while building a torrent (1-256; `--hashing-threads` overrides) |
@@ -109,9 +114,9 @@ A pointer keeps up to 4 torrents, newest first; publishing keeps what others pub
 | `PF_STALL_TIMEOUT` | seconds of no progress before a download gives up (default 60) |
 | `PF_ONLY_STALL_TIMEOUT` | the stall budget when the swarm is the only path (default 600) |
 
-Downloads use libtorrent's defaults: listen on `0.0.0.0:0,[::]:0` (change via `PF_LISTEN`; bind loopback only via `PF_NO_INCOMING`), DHT peer discovery (LSD is disabled), and uncapped upload while downloading. UPnP port mapping is disabled, and no port is opened for a downloading client.
+Downloads use libtorrent's defaults: listen on `0.0.0.0:0,[::]:0` (change via `PF_LISTEN`; bind loopback only via `PF_NO_INCOMING`), DHT peer discovery (LSD is disabled), and uncapped upload while downloading. UPnP and NAT-PMP port mapping are both disabled, and no port is opened for a downloading client.
 
-These settings also apply in Hugging Face hook mode, where no CLI flags are parsed: `PF_NO_UPLOAD`, `PF_MAX_UPLOAD_RATE` and `PF_NO_DHT` become the session's defaults, and explicit `pf download` flags still override them. In hook mode the fetched torrent stays open (and seeding) for the life of the Python process unless capped or disabled, so a long-running process such as a training run uploads at no limit unless you set one.
+These settings also apply in Hugging Face hook mode, where no CLI flags are parsed: `PF_NO_UPLOAD`, `PF_MAX_UPLOAD_RATE` and `PF_NO_DHT` become the session's defaults, and explicit `pf download` flags still override them. In hook mode the fetched torrent stays open (and seeding) for the life of the Python process with uploads governed by these caps, so a long-running process such as a training run uploads at no limit unless you set one.
 
 ## Development
 

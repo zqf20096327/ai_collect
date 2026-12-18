@@ -97,6 +97,16 @@ Ollama up/down, every **loaded** model with its VRAM, GPU utilisation / memory /
 
 Model changes go through a bounded stdin-framed helper. It validates the model name against Ollama's live `/api/tags` or `/api/ps` inventory before using the documented empty `/api/generate` request with `keep_alive: -1` (load) or `0` (unload). Infomarchy never pulls, deletes, or auto-loads a model.
 
+**Watch other model servers** by setting this variable in the environment inherited by the Omarchy shell before it starts. Replace the example ports with your own. Leave it unset to disable the watcher.
+
+```sh
+export INFOMARCHY_MODEL_SERVERS=llama.cpp:8080,lemonade:8000,halogen:8731,ollama:11434
+```
+
+LOCAL AI watches up to four distinct ports on `127.0.0.1`. It reads `/v1/models`, falling back to `/api/v1/models`. The label `ollama` selects `/api/ps` for loaded models. Other servers may list available models even when unloaded. Each GET has a 450 ms deadline and a 256 KiB limit. The watcher sends no prompts, follows no redirects and offers no model controls.
+
+The list shows two servers at a time. Scroll inside it for more. **UP** means the inventory API answered. **API unavailable** can indicate a stopped server, authentication requirement or incompatible endpoint. Independently, `ss` counts established non-loopback TCP connections and distinct peer addresses on each port. An idle connection still counts. The desk shows up to four addresses. Privacy mode hides addresses, server labels and model names in this list. Web viewers never receive the peer addresses.
+
 </td>
 </tr>
 </table>
@@ -169,6 +179,10 @@ All three cards are independently removable. Drag their headers left or right to
 Any meter goes **red** when it's genuinely in trouble (RAM > 90%, disk > 90%, CPU > 85%, ping dead).
 
 The three right-column cards—Usage, Local AI, and Machine—also have draggable headers. Drag one far enough up or down to swap it with its neighbor; the card snaps into place and the order persists across overlay and shell restarts. Every section can still be removed and restored from the module strip.
+
+In **Settings**, use **A−** and **A+** to change dashboard text from 80% to 150% in 10-point steps. **Transparency** adjusts card backgrounds from opaque (0%) to clear (100%). Turn **Bright** on for higher contrast on secondary labels. **Reset Display** restores 100% text, 38% transparency and normal contrast without changing your sections or access settings.
+
+These choices are saved for the desktop and overlay. Crowded dashboards still scale to fit. The settings controls, system fonts and web viewer keep their own sizing.
 
 ### ⌨️ Two surfaces, one dashboard
 
@@ -367,6 +381,8 @@ The plugin declares itself as a clone of `omarchy.background`, so Omarchy hands 
 ### Configure keyboard shortcuts
 
 Installing or enabling the plugin does **not** create Hyprland keybindings. The dashboard's `SUPER+I` and `SUPER+D` hints assume you have added the bindings below.
+
+The desk checks `hyprctl binds -j` for the commands or descriptions below and points here when either shortcut is missing. With fcitx5 enabled, `SUPER+I` may already switch input languages. Try `SUPER+ALT+I` if free. The optional privacy binding below uses `SUPER+SHIFT+I`.
 
 Check your existing shortcuts with `omarchy menu keybindings --print`, then add the fullscreen overlay and wallpaper-dashboard toggle to `~/.config/hypr/bindings.lua`. Pick free chords; if you intentionally replace an existing binding, add `hl.unbind("SUPER + I")` or `hl.unbind("SUPER + D")` before its replacement.
 

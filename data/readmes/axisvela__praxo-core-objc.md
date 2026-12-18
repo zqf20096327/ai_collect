@@ -1,6 +1,6 @@
 # PRAXO-CORE for Objective-C
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Objective-C is a native Core implementation with source tag `objc/v0.13.0`. It passes all eleven shared vector groups and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool selection, tool-call parsing, argument-aware policy, and opt-in PII redaction, structured output validation, call limits, and human-in-the-loop interrupts. Vector coverage does not establish full Core parity or production readiness.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Objective-C is a native Core implementation with source tag `objc/v0.14.0`. It passes all eleven shared vector groups and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool selection, tool-call parsing, argument-aware policy, and opt-in PII redaction, structured output validation, call limits, and human-in-the-loop interrupts. Vector coverage does not establish full Core parity or production readiness.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-objc` |
 | Registry | Source |
 | Build | See README/SETUP.md |
-| Source version | `0.13.0` |
-| Published version | not published |
-| Publication status | source-only; source tag objc/v0.13.0 |
-| Canonical source tag | [`objc/v0.13.0`](https://github.com/axisvela/praxo-core/tree/objc/v0.13.0) |
+| Current version | `0.14.0` |
+| Registry publication | not published |
+| Publication status | source-only; source tag objc/v0.14.0 |
+| Canonical source tag | [`objc/v0.14.0`](https://github.com/axisvela/praxo-core/tree/objc/v0.14.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/objc/ |
@@ -37,7 +37,7 @@ No published package is available. Follow the source build instructions in [`lan
 
 | Capability | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native | `PXROpenAIGenerate` with injectable transport; SSE streaming reassembly |
+| OpenAI-compatible model | native | `PXROpenAIGenerate` with injectable transport; default NSURLConnection transport rejects redirects and bounds reads incrementally (16 MiB regular, 64 MiB streams) but fully buffers SSE before delta callbacks |
 | Anthropic model | native | `PXRAnthropicGenerate` with injectable transport; `PXRAnthropicGenerateStream` reassembles Anthropic SSE |
 | Gemini model | native | `PXRGeminiGenerate` with injectable transport; `PXRGeminiGenerateStream` reassembles Gemini SSE |
 | MCP client | native | `PXRMcpClient`; stdio and `PXRHttpMcpTransport` for Streamable HTTP 2025-03-26 |

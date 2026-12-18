@@ -76,7 +76,7 @@ flowchart TB
         L1["OpenAI"]
         L2["Anthropic"]
         L3["Google"]
-        L4["xAI"]
+        L4["SpaceXSI"]
         L5["DeepSeek"]
         L6["Alibaba"]
         L7["Moonshot"]

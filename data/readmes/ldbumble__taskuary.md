@@ -1,27 +1,18 @@
 # Taskuary
 
-[![CI](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml/badge.svg)](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.5.0.25&asof=0.5.0.25)](https://pypi.org/project/taskuary/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://github.com/ldbumble/taskuary)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ldbumble/taskuary/blob/master/LICENSE)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ldbumble/taskuary/badge)](https://scorecard.dev/viewer/?uri=github.com/ldbumble/taskuary)
-[![GitHub stars](https://img.shields.io/github/stars/ldbumble/taskuary?style=social)](https://github.com/ldbumble/taskuary)
+**Taskuary turns email, chats and tickets into one task list.** AI agents can research a request, gather files and draft a reply. You review the work and decide what to send.
 
-**Six inboxes. What actually needs you?**
+**[Try the demo](https://taskuary.com/demo/?demo=guided)** · [Download Taskuary](#run-locally)
 
-Taskuary brings email, chats and tickets into one work list. It groups related messages, sets aside routine updates and lets AI agents get started on work you delegate.
+[![Three messages from Teams, Gmail and WhatsApp come together as one task. An agent builds a weekly vendor spending dashboard.](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/taskuary-in-motion.webp)](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/Taskuary.mp4 "Watch with sound (18 seconds)")
 
-**[Try a guided request](https://taskuary.com/demo/?demo=guided)** · [Explore the sample inbox](https://taskuary.com/demo/) · [Run locally](#run-locally) · [Docs](https://taskuary.com/docs/) · [简体中文](https://github.com/ldbumble/taskuary/blob/master/README.zh-CN.md)
+## How it works
 
-The browser demo uses fictional messages and prepared agent work. Review a suggested reply and see a simulated send. No sign-in, inbox connection or AI key is needed.
+In the video, Taskuary groups three messages from Teams, Gmail and WhatsApp into one task. An agent uses the details from all three to build a weekly spending dashboard.
 
-[![Three messages from Teams, Gmail and WhatsApp come together as one task. An agent builds a weekly vendor spending dashboard.](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/taskuary-in-motion.webp)](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/Taskuary.mp4)
+In the [sample inbox](https://taskuary.com/demo/), you can review a draft and simulate sending it. The demo uses fictional data and needs no sign-in or AI key.
 
-[▶ Watch with sound · 18s](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/Taskuary.mp4) · [Windows installer](https://github.com/ldbumble/taskuary/releases/latest/download/TaskuarySetup.exe)
-
-If you’d like more people to find Taskuary, **[⭐ give it a star on GitHub](https://github.com/ldbumble/taskuary)**.
-
-## Who decides what goes to an agent?
+### Who decides what goes to an agent?
 
 You can let agents investigate routine requests while keeping code changes for manual handoff. Taskuary checks the source, sender, conversation and your rules. Open **Came from** to see why a message landed where it did.
 
@@ -33,9 +24,14 @@ You can let agents investigate routine requests while keeping code changes for m
 | It’s a newsletter, a thank-you or a routine update | It can go to **FYI** without opening a task. |
 | The sender is unknown or the message looks like an attempt to steer the AI | Automatic work is held for your review. |
 
-**See how six messages get sorted**
+**Six messages, three approvals**
 
-![Six messages from the demo become one audit task, an investigation, a draft for review and an FYI.](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/triage.png)
+With auto-start enabled for these requests, agents gather the files, investigate the gap and draft a reply. You review each proposed send and can edit or dismiss it before anything goes out.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/triage-mobile.png">
+  <img src="https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/triage.png" alt="Three emails become one audit task. Agents prepare the audit files, explain a 4,180 gap and draft a WhatsApp reply to Sam. You decide which to send. A Teams thank-you goes to FYI.">
+</picture>
 
 ## What do you come back to?
 
@@ -83,11 +79,20 @@ Choose **Claude Code, Codex, Gemini**, an API provider or a local model. Agents 
 
 Before connecting work accounts, review [what reaches your AI provider](https://github.com/ldbumble/taskuary/blob/master/docs/PRIVACY.md) and [how approvals and saved permissions work](https://taskuary.com/docs/security). You can revoke saved permissions in **Settings → Agent permissions**.
 
+[Documentation](https://taskuary.com/docs/) · [简体中文](https://github.com/ldbumble/taskuary/blob/master/README.zh-CN.md)
+
 ## Contribute
 
 [Ask a question](https://github.com/ldbumble/taskuary/discussions) · [Report a bug](https://github.com/ldbumble/taskuary/issues/new/choose) · [Development setup](https://github.com/ldbumble/taskuary/blob/master/CONTRIBUTING.md) · [Good first issues](https://github.com/ldbumble/taskuary/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Releases](https://github.com/ldbumble/taskuary/releases) · [Code of conduct](https://github.com/ldbumble/taskuary/blob/master/CODE_OF_CONDUCT.md) · [Report a vulnerability](https://github.com/ldbumble/taskuary/blob/master/SECURITY.md)
 
-Early release **v0.5.0.25**. Breaking changes are possible before 1.0.
+Early release **v0.5.0.30**. Breaking changes are possible before 1.0.
+
+[![CI](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml/badge.svg)](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.5.0.30&asof=0.5.0.30-live)](https://pypi.org/project/taskuary/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://github.com/ldbumble/taskuary)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ldbumble/taskuary/blob/master/LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ldbumble/taskuary/badge)](https://scorecard.dev/viewer/?uri=github.com/ldbumble/taskuary)
+[![GitHub stars](https://img.shields.io/github/stars/ldbumble/taskuary?style=social)](https://github.com/ldbumble/taskuary)
 
 <details>
 <summary>Daily PyPI installs</summary>

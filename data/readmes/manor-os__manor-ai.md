@@ -21,6 +21,8 @@
 <p align="center">
   <a href="https://github.com/manor-os/manor-ai"><strong>⭐ Star Manor AI</strong></a>
   ·
+  <a href="https://app.manorai.xyz/"><strong>Try Manor in the cloud</strong></a>
+  ·
   <a href="#5-minute-quickstart"><strong>🚀 Run with Docker Compose</strong></a>
   ·
   <a href="https://github.com/manor-os/manor-ai/issues/new/choose"><strong>💬 Open an issue</strong></a>

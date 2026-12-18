@@ -173,7 +173,9 @@ curl -fsSL https://raw.githubusercontent.com/universokobana/kobana-cli/main/scri
 ```
 
 Baixa o binário da release mais recente para `~/.kobana/bin`, confere o SHA-256
-publicado no GitHub e cria o link `~/.local/bin/kobana`. Para uma versão
+publicado no GitHub e cria o link `~/.local/bin/kobana`. Se o `kobana` já
+estiver instalado pelo Homebrew, não instala outra cópia e indica o
+`brew upgrade kobana` (`KOBANA_FORCE=1` instala mesmo assim). Para uma versão
 específica, passe-a como argumento (`| bash -s -- v0.5.1`). `KOBANA_INSTALL_DIR`
 e `KOBANA_BIN_DIR` trocam as pastas. As mensagens saem em português, inglês ou
 espanhol conforme o idioma do sistema (`LC_ALL`, `LC_MESSAGES`, `LANG`);

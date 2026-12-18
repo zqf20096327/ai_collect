@@ -33,7 +33,7 @@
   <br><sub>The <a href="https://sieveaml.org/">Sanctions watch</a>, pictured every night from the live data.</sub>
 </p>
 
-Sieve fetches sanctions, export-control, debarment, wanted-person and politically exposed person (PEP) lists from 62 official sources, turns them into one entity model with relations and provenance, and screens names, crypto wallets, customers and payment messages against them. It runs as a CLI, two REST servers, an MCP server for AI assistants and a public site, **[sieveaml.org](https://sieveaml.org/)**, rebuilt from the lists every night. MIT licensed.
+Sieve fetches sanctions, export-control, debarment, wanted-person and politically exposed person (PEP) lists from 103 official sources, turns them into one entity model with relations and provenance, and screens names, crypto wallets, customers and payment messages against them. It runs as a CLI, two REST servers, an MCP server for AI assistants and a public site, **[sieveaml.org](https://sieveaml.org/)**, rebuilt from the lists every night. MIT licensed.
 
 ## Why Sieve
 
@@ -102,16 +102,16 @@ cd dashboard && npm install && npm run dev
 
 ## Data sources
 
-**62 list sources**: 28 national governments and registers, the United Nations, the European Union (7 lists, including Europol's most wanted and two ESMA registers), the World Bank, two open registries (Wikidata for PEPs, GLEIF for state-owned and sanction-linked companies) and the UK company register for companies that listed parties control. 61 are fetched every night; Ukraine's list waits on an API key. Each source's licence is checked before its records go into the [nightly downloads](https://sieveaml.org/#/downloads).
+**103 list sources**: 34 national governments and registers, the United Nations, the European Union (7 lists, including Europol's most wanted and two ESMA registers), the World Bank, the Inter-American Development Bank, two open registries (Wikidata for PEPs, GLEIF for state-owned and sanction-linked companies) and the UK company register for companies that listed parties control. 102 are fetched every night; Ukraine's NSDC list waits on an API key. Each source's licence is checked before its records go into the [nightly downloads](https://sieveaml.org/#/downloads).
 
 | Region | Lists | Includes |
 |--------|------:|----------|
-| International | 1 | UN Security Council consolidated list |
+| International | 2 | UN Security Council consolidated list, Inter-American Development Bank sanctions with the World Bank, ADB, AfDB and EBRD debarments it enforces |
 | North America | 12 | OFAC SDN and Non-SDN, US Consolidated Screening List, BIS Entity and Military End-User lists, HHS-OIG and SAM.gov exclusions, State Department terrorist lists, FBI wanted, Canada |
-| Europe and global registries | 25 | EU consolidated, Official Journal, Sanctions Map and travel bans, ESMA sanctions and trading suspensions registers, UK, Switzerland, France, Belgium, Czech Republic, Poland, Latvia, Monaco, Moldova, Netherlands, Lithuania, Europol most wanted, World Bank debarment, Wikidata PEPs, GLEIF |
-| Asia-Pacific | 9 | Australia, New Zealand, Japan, Taiwan, India |
-| Middle East & Africa | 7 | Israel (including crypto seizures), Turkey, Qatar, South Africa, Saudi Arabia, Iraq |
-| Latin America | 6 | Argentina terrorism registry, Brazil slave labour register, debarment register (CEIS), Clean Company Act register (CNEP) and TCU lists of firms unfit to bid and of people barred from office |
+| Europe and global registries | 49 | EU consolidated, Official Journal, Sanctions Map and travel bans, ESMA sanctions and trading suspensions registers, UK, Switzerland, France, Belgium, Czech Republic, Poland, Latvia, Ukraine (GUR War and Sanctions), Monaco, Moldova, Netherlands, Lithuania, Europol most wanted, World Bank debarment, Wikidata PEPs, GLEIF |
+| Asia-Pacific | 16 | Australia, New Zealand, Japan, Taiwan, India, Indonesia, Thailand |
+| Middle East & Africa | 11 | Israel (including crypto seizures), Turkey, Qatar, South Africa, Saudi Arabia, Iraq, Kenya, Nigeria, Tunisia |
+| Latin America | 11 | Argentina terrorism registry, Brazil slave labour register, debarment register (CEIS), Clean Company Act register (CNEP) and TCU lists of firms unfit to bid and of people barred from office |
 
 <details>
 <summary><b>Every list, with its publisher, format and size</b></summary>
@@ -133,6 +133,7 @@ cd dashboard && npm install && npm run dev
 | US BIS MEU | U.S. Commerce Dept — Bureau of Industry and Security Military End-User List (from the CSL) | JSON | ~70 |
 | US HHS-OIG LEIE | U.S. Dept of Health and Human Services, Office of Inspector General — people and businesses excluded from Medicare, Medicaid and other federal health care programs, with date of birth, NPI, address and the exclusion authority | CSV | ~84,000 |
 | US SAM Exclusions | U.S. General Services Administration — SAM.gov exclusions: people, companies and vessels excluded from federal contracts and assistance, with excluding agency, exclusion type, UEI, CAGE code, address and dates | CSV | ~150,000 |
+| US UFLPA Entity List | US DHS — Uyghur Forced Labor Prevention Act Entity List: entities whose goods are presumed made with forced labor and barred from US import | HTML | ~190 |
 | Canada Consolidated | Global Affairs Canada (SEMA, FACFOA, Terrorists) | XML | ~2,700 |
 | CA Listed Terrorists | Public Safety Canada — entities listed as terrorist under section 83.05 of the Criminal Code, with aliases and the listing text | XML (Atom) | ~90 |
 | US State FTO | U.S. Department of State — Foreign Terrorist Organizations under INA section 219, with designation dates; "aka" names and acronyms become aliases, delisted groups are left out | HTML | ~100 |
@@ -152,16 +153,45 @@ cd dashboard && npm install && npm run dev
 | UK HMT | FCDO — UK Sanctions List | XML | ~6,400 |
 | UK Proscribed Organisations | Home Office — organisations proscribed under Schedule 2 of the Terrorism Act 2000, from the current text on legislation.gov.uk; bracketed names become aliases | XML | ~90 |
 | UK Disqualified Directors | Companies House — register of people and companies disqualified from running a UK company (Company Directors Disqualification Act 1986), with date of birth and post town | HTML | ~10,000 |
+| UK Parliament Members | UK Parliament — current members of the House of Commons and House of Lords, from the Members API (politically exposed persons; not on the public site) | JSON | ~1,450 |
+| European Parliament Members | European Parliament — current MEPs from the open data API, with country and political group (politically exposed persons; not on the public site) | JSON | ~720 |
+| German Bundestag Members | German Bundestag — sitting members and those within five years of leaving, from the master data file of all members since 1949, with date and place of birth (politically exposed persons; not on the public site) | XML (ZIP) | ~1,000 |
+| Canada House of Commons Members | House of Commons of Canada — current MPs from the member search export, with riding and caucus (politically exposed persons; not on the public site) | XML | ~340 |
+| Ukraine Verkhovna Rada Members | Verkhovna Rada of Ukraine — deputies of the 9th convocation from the open data portal, with date of birth (politically exposed persons; not on the public site) | JSON | ~400 |
+| Poland Sejm Members | Chancellery of the Sejm — members of the current term from the Sejm API, with date and place of birth (politically exposed persons; not on the public site) | JSON | ~500 |
+| Norway Storting Members | Stortinget — today's representatives from the open data service, with date of birth (politically exposed persons; not on the public site) | JSON | ~170 |
+| Lithuania Seimas Members | Office of the Seimas — members of the current term from the Seimas open data service (politically exposed persons; not on the public site) | XML | ~150 |
+| Switzerland Federal Assembly and Federal Council Members | Parliamentary Services — sitting members of both chambers, the Federal Council and the Chancellor, with date and place of birth (politically exposed persons; not on the public site) | JSON | ~250 |
+| Netherlands House of Representatives Members | Tweede Kamer — sitting members from the open data service, with date and place of birth (politically exposed persons; not on the public site) | JSON | ~150 |
+| Brazil Chamber of Deputies Members | Câmara dos Deputados — federal deputies in office from the open data API, with CPF and date of birth (politically exposed persons; not on the public site) | JSON | ~510 |
+| Denmark Folketing Members and Ministers | Folketinget — sitting members and ministers from the open data service, with date of birth (politically exposed persons; not on the public site) | JSON | ~180 |
+| Sweden Riksdag Members | Sveriges riksdag — serving members from the open data person list, with year of birth (politically exposed persons; not on the public site) | JSON | ~350 |
+| Ireland Oireachtas Members | Houses of the Oireachtas — members of the current Dáil and Seanad from the open data API, with offices held (politically exposed persons; not on the public site) | JSON | ~240 |
+| Chile Chamber of Deputies Members | Cámara de Diputadas y Diputados — deputies of the current period from the open data web service, with date of birth (politically exposed persons; not on the public site) | XML | ~155 |
+| Czech Chamber of Deputies Members | Poslanecká sněmovna — members of the current term from the open data archive, with date of birth (politically exposed persons; not on the public site) | CSV | ~210 |
+| Brazil Federal Senate Members | Senado Federal — senators in office from the open data API, with date and place of birth (politically exposed persons; not on the public site) | JSON | ~81 |
+| Argentina National Senate Members | Senado de la Nación — senators in office from the open data export, with province, bloc and term (politically exposed persons; not on the public site) | JSON | ~72 |
+| Iceland Althingi Members | Alþingi — members seated today from the open XML service, with date of birth (politically exposed persons; not on the public site) | XML | ~67 |
+| Belgian Chamber of Representatives Members | Chamber of Representatives — members of the current legislature from the member list page, with parliamentary group (politically exposed persons; not on the public site) | HTML | ~150 |
 | CH SECO | Switzerland — State Secretariat for Economic Affairs | XML | ~5,700 |
+| CH FINMA Warning List | Switzerland — FINMA warning list of companies and websites that may be operating without authorisation | JSON | ~2,400 |
 | FR Trésor | France — Direction Générale du Trésor | JSON | ~6,000 |
 | BE FOD | Belgium — FOD/SPF Finance | JSON | ~800 |
 | CZ Terrorist List | Czech Republic — Government Regulation 210/2008 Coll. on special measures to combat terrorism, annex of people and groups, read from e-Sbírka; birth details and identity cards parsed, other names and acronyms become aliases | JSON | ~49 |
 | PL MSWiA | Poland — Ministry of Interior and Administration | HTML | ~560 |
 | PL GIIF Restrictive Measures | Poland — Ministry of Finance (GIIF) national list under art. 118(1)(2) of the AML/CFT Act; the UN lists the same page republishes are loaded from the UN | XLSX | ~2 |
+| PL Police Wanted | Poland — Police wanted persons with published wanted notices (names and nicknames) | HTML | ~54,000 |
 | LV FIU | Latvia — Financial Intelligence Unit | XML | ~160 |
+| UA GUR War and Sanctions | Ukraine — Defence Intelligence (GUR) War and Sanctions portal: shadow-fleet and other vessels (IMO), ship masters, weapons-component and drone makers, Rostec companies, war financiers, managers, engineers, kidnappers of children, propagandists | HTML | ~4,700 |
 | EU Most Wanted | Europol / ENFAST — Europe's most wanted fugitives | HTML | ~50 |
 | World Bank Debarred | World Bank Group — firms and individuals debarred from Bank-financed contracts | JSON | ~1,500 |
+| IDB Sanctions | Inter-American Development Bank Group — sanctioned firms and individuals, plus the World Bank, ADB, AfDB and EBRD debarments it enforces; sanctions in force only | CSV | ~1,300 |
 | Wikidata PEPs | Wikidata — living holders of national offices (heads of state and government, ministers, central bank governors, military chiefs, members of parliament, judges, deputy ministers, ambassadors, attorneys general, party leaders) and the heads of first-level regions (state governors, regional premiers), current or within 5 years, plus their living relatives and close associates (spouses, partners, children, parents, siblings, relatives, business partners), each linked to their PEP; each PEP's listing reasons cite the directive category of the office and the state's own entry in the EU list of prominent public functions (OJ C/2023/724), which Sieve ships as a reference table | JSON (SPARQL) | ~81,000 PEPs, ~7,500 RCAs |
+| CIA World Leaders | U.S. CIA — chiefs of state and cabinet members of foreign governments, one page per country (politically exposed persons; not on the public site) | JSON | ~5,850 |
+| US State Legislators | Open States — current members of the 50 state legislatures, DC and Puerto Rico, one CSV file per state (politically exposed persons; not on the public site) | CSV | ~7,400 |
+| US Congress Members | congress-legislators project — current members of the US Senate and House of Representatives, with Bioguide id (politically exposed persons; not on the public site) | JSON | ~540 |
+| FR Elected Officials | French Ministry of the Interior — national register of elected officials: deputies, senators, MEPs, regional and departmental councillors, territorial assemblies, mayors (politically exposed persons; not on the public site) | CSV | ~40,000 |
+| BR PEP | Comptroller General of Brazil — monthly list of politically exposed persons from the Portal da Transparência, including those within five years of leaving office (politically exposed persons; not on the public site) | CSV (ZIP) | ~106,000 |
 | GLEIF State-Owned | Global Legal Entity Identifier Foundation — companies whose direct or ultimate accounting parent in the LEI register is a government entity (states, regions, cities, sovereign and public pension funds), with their government owners and the ownership links between them; LEI, registration number and BIC as identifiers | JSON (API) + CSV (relationship file) | ~1,300 |
 | GLEIF Sanction-Linked | Global Legal Entity Identifier Foundation — companies whose accounts a party on the OFAC SDN or EU consolidated list consolidates, directly or through other companies, found by following the LEI register's relationship records down from the LEIs those lists state (the OFAC and EU 50% rules); each carries a link to the listed owner's record and is left out when it is listed itself | JSON (API) + CSV (relationship file) | ~70 |
 | UK PSC Sanction-Linked | Companies House — UK companies that a party on the UK, OFAC SDN, EU or UN list controls (more than 50% of shares or votes, or the right to appoint the board), directly or through other UK companies, found by streaming the daily register of people with significant control; people are matched by name and month and year of birth (plus nationality for short names), companies by UK company number or by name and country; each carries a link to the listed owner's record, and dissolved or listed companies are left out | JSON (2.7 GB zip, streamed) + CSV | ~30 |
@@ -176,13 +206,18 @@ cd dashboard && npm install && npm run dev
 |----------|--------|--------|----------|
 | AU DFAT | Australia — Dept of Foreign Affairs and Trade | XLSX | ~900 |
 | AU Listed Terrorist Organisations | Australia — Department of Home Affairs, organisations listed under the Criminal Code Act 1995, with listing dates; acronyms and former names become aliases | HTML | ~30 |
+| AU Sanctioned Sponsors | Australia — Australian Border Force register of sponsors sanctioned for breaching skilled visa sponsorship obligations | JSON | ~1,840 |
 | NZ Russia | New Zealand — Russia Sanctions Register | JSON | ~1,900 |
 | NZ Designated Terrorist Entities | New Zealand — Police, entities designated under the Terrorism Suppression Act 2002 (UNSCR 1373), with designation dates and aliases; revoked and expired designations are left out | HTML | ~20 |
 | JP MoF | Japan — Ministry of Finance | CSV | ~4,200 |
 | JP METI End User List | Japan — Ministry of Economy, Trade and Industry End User List (catch-all export controls), read from the table in the published PDF: country, other names and type of concern (biological, chemical, missile, nuclear, conventional weapons) | PDF | ~835 |
 | TW SHTC | Taiwan — International Trade Administration entity list for strategic high-tech commodities (export control), with aliases, names in Chinese and Cyrillic script, addresses and ID numbers | CSV | ~11,600 |
+| Japan House of Representatives Members | House of Representatives — members from the English member list, with party and district (politically exposed persons; not on the public site) | HTML | ~465 |
+| Japan House of Councillors Members | House of Councillors — members from the English member list, with parliamentary group (politically exposed persons; not on the public site) | HTML | ~246 |
+| Taiwan Legislative Yuan Members | Legislative Yuan — members of the current term from the open data platform, English and Chinese names (politically exposed persons; not on the public site) | JSON | ~123 |
 | IN MHA | India — Ministry of Home Affairs individual terrorists under UAPA | HTML | ~60 |
 | IN MHA Organisations | India — Ministry of Home Affairs banned organisations under UAPA: terrorist organisations of the First Schedule and unlawful associations under Section 3, read from the ministry's PDFs | PDF | ~75 |
+| IN NSE Debarred | India — National Stock Exchange list of entities debarred from the securities market by SEBI and other authorities (in force only) | XLS | ~5,000 |
 
 ### Middle East & Africa
 
@@ -191,8 +226,14 @@ cd dashboard && npm install && npm run dev
 | IL WMD/Terror | Israel — NBCTF (Counter Terror Financing) | XLSX | ~900 |
 | IL NBCTF Crypto Seizures | Israel — NBCTF administrative seizure orders against cryptocurrency wallets and exchange accounts; each wallet is linked to the designated people and organisations the order names as holder, and a wallet whose order names nobody stays unlinked | JSON | ~1,740 wallets, ~860 holders |
 | TR MASAK | Turkey — Financial Crimes Investigation Board | XLSX | ~1,800 |
+| TR SPK Trading Bans | Turkey — Capital Markets Board trading bans after market-abuse investigations (in force only) | JSON | ~600 |
 | QA NCTC | Qatar — National Counter Terrorism Committee | XML | ~800 |
 | ZA FIC | South Africa — Financial Intelligence Centre | XML | ~800 |
+| KE FRC | Kenya — Financial Reporting Centre domestic sanctions list (Prevention of Terrorism Act), with national ID and passport numbers | XLSX | ~13 |
+| NG NIGSAC | Nigeria — Nigeria Sanctions Committee list of individuals and entities designated under the Terrorism (Prevention and Prohibition) Act 2022 | HTML | ~70 |
+| ID DTTOT | Indonesia — PPATK list of suspected terrorists and terrorist organisations (DTTOT): domestic designations and republished UN listings | XLSX | ~530 |
+| TN CNLCT | Tunisia — National Counter-Terrorism Commission national list of persons linked to terrorist crimes (Arabic) | XLSX | ~165 |
+| TH AMLO | Thailand — Anti-Money Laundering Office list of persons designated under section 7 of the Counter-Terrorism and Proliferation Financing Act | HTML | ~390 |
 | SA PCCT | Saudi Arabia — Presidency of State Security local terrorism list of individuals, entities and vessels, with documents, IMO numbers and the organisation each is linked to | XLSX | ~330 |
 | IQ AML | Iraq — Anti-Money Laundering and Counter-Terrorism Financing Office list of persons whose funds are frozen, names in Arabic, with the freezing decision | JSON (API) | ~6,000 |
 
@@ -224,7 +265,7 @@ How data moves through Sieve:
 
 ```mermaid
 flowchart LR
-    SRC["62 publishers<br/>XML · JSON · CSV · XLSX · ODS · HTML · PDF · SPARQL"] -->|"providers fetch in parallel<br/>(virtual threads)"| ING["sieve-ingest<br/>parse · stable ids · relations<br/>country and name normalisation"]
+    SRC["103 publishers<br/>XML · JSON · CSV · XLSX · ODS · HTML · PDF · SPARQL"] -->|"providers fetch in parallel<br/>(virtual threads)"| ING["sieve-ingest<br/>parse · stable ids · relations<br/>country and name normalisation"]
     ING -->|"replace a list on refresh<br/>stamp first/last seen"| IDX[("Entity index<br/>in memory")]
     ING -->|Spring Boot server| PG[("PostgreSQL<br/>system of record<br/>removed-entity history")]
     PG -->|load at startup| IDX
@@ -291,22 +332,22 @@ The published snapshot also resolves entities across lists: records of the same 
 
 ## Performance and accuracy
 
-The [Benchmark workflow](.github/workflows/benchmark.yml) fetches every list live and measures Sieve on it. The latest published run, on 30 November 2026 on a 4-vCPU GitHub runner against 297,495 records and 537,835 names from 39 lists:
+The [Benchmark workflow](.github/workflows/benchmark.yml) fetches every list live and measures Sieve on it. The latest published run, on 18 December 2026 on a 4-vCPU GitHub runner against 567,506 records and 770,032 names from 62 lists (13 more, the EU lists among them, failed to download that day):
 
 | Measure | Result |
 |---------|--------|
-| Index build and memory | 7.7 s to build the name cache and trigram index; 1,036 MB of heap |
-| Latency, one thread | p50 55 ms, p95 140 ms, p99 214 ms |
-| Throughput, in process | about 36 screenings/s at 4 threads (3 million a day) |
-| Throughput over HTTP (Vert.x server) | about 26 requests/s from 4 clients, p50 131 ms; 4.9 GB resident with every list loaded |
-| Same entity found on another list (2,000 pairs tied by a shared identifier) | 92.9% at threshold 0.80; 84.5% when the two lists spell the name differently |
-| Spelling variants found (typos, transliteration, word order) | 97.8% at 0.80 |
-| Unlisted names that raise an alert, name only | 99.3% at 0.80, 71.4% at 0.90, 21.2% at 0.95 |
-| … screened as a person | 89.1% at 0.80, 58.2% at 0.90, 17.2% at 0.95 |
-| … as a person, with date of birth and country | 67.1% at 0.80, 19.4% at 0.90, 1.5% at 0.95 |
-| Listed people found with their own date of birth and nationality | 99.6% at 0.80 (99.5% by name only) |
+| Index build and memory | 11.6 s to build the name cache and trigram index; 2,620 MB of heap |
+| Latency, one thread | p50 57 ms, p95 165 ms, p99 261 ms |
+| Throughput, in process | about 33 screenings/s at 4 threads (2.8 million a day) |
+| Throughput over HTTP (Vert.x server) | about 22 requests/s from 4 clients, p50 149 ms; 9.4 GB resident with every list loaded |
+| Same entity found on another list (2,000 pairs tied by a shared identifier) | 81.0% at threshold 0.80; 45.5% when the two lists spell the name differently (the EU lists, a large source of these pairs, were missing) |
+| Spelling variants found (typos, transliteration, word order) | 98.1% at 0.80 |
+| Unlisted names that raise an alert, name only | 99.3% at 0.80, 75.1% at 0.90, 25.6% at 0.95 |
+| … screened as a person | 87.9% at 0.80, 59.4% at 0.90, 20.0% at 0.95 |
+| … as a person, with date of birth and country | 76.4% at 0.80, 31.1% at 0.90, 5.4% at 0.95 |
+| Listed people found with their own date of birth and nationality | 99.5% at 0.80 (99.4% by name only) |
 
-Name-only screening of common names against this many records almost always finds a similar listed name at 0.80, and 9.3% of the unlisted test names are exact namesakes of a listed person. Grading sound-alike matches by spelling (instead of a flat 0.95) cut name-only alerts at 0.95 from 52.3% to 21.2% on the same day's data; saying the customer is a person and giving a date of birth and country brings alerts at 0.90 down to 19.4% without losing listed people. Method, every table, limits of the evaluation and earlier runs are in [docs/performance/benchmarks.rst](docs/performance/benchmarks.rst); [sieve-benchmark](sieve-benchmark/README.md) reproduces them.
+Name-only screening of common names against this many records almost always finds a similar listed name at 0.80, and 10.9% of the unlisted test names are exact namesakes of a listed person. With nearly twice the records of the 30 November run, false alerts rose (name only at 0.90 from 71.4% to 75.1%; as a person with date of birth and country from 19.4% to 31.1%), most likely because the two largest new lists, US SAM.gov exclusions and Poland's wanted list, give no date of birth or nationality to clear a hit; listed people and spelling variants are still found as before. Method, every table, limits of the evaluation and earlier runs are in [docs/performance/benchmarks.rst](docs/performance/benchmarks.rst); [sieve-benchmark](sieve-benchmark/README.md) reproduces them.
 
 ## Interfaces
 
@@ -488,7 +529,7 @@ docker compose up sieve-server
 
 | Area | State |
 |------|-------|
-| Data coverage | 62 list sources, 61 fetched nightly (Ukraine waits on an API key); roadmap Phase 1 complete |
+| Data coverage | 103 list sources, 102 fetched nightly (Ukraine's NSDC list waits on an API key); roadmap Phase 1 complete |
 | Matching | Exact, Jaro-Winkler, Double Metaphone and token engines on one transliterating name key; date of birth, country, identifiers, address and gender weighed into the score; wallet addresses matched exactly; cross-list entity resolution in the published snapshot |
 | Screening | Names, crypto wallets, customers with their owners and directors (onboarding), ISO 20022 and SWIFT MT103 payment messages, and a daily rescreen of a customer file |
 | Storage | In memory (Vert.x server, CLI); PostgreSQL system of record with first-seen and last-seen per value and a hash-chained screening audit trail (Spring Boot server) |
@@ -520,6 +561,7 @@ Tagged versions are published on the [Releases page](https://github.com/AbgarSim
 - **Using Sieve?** Tell us how with the [I use Sieve](https://github.com/AbgarSim/sieve-aml/issues/new?template=adopter.yml) form - it decides what gets built next. Leave out anything confidential.
 - **Security reports:** follow [SECURITY.md](SECURITY.md), not a public issue.
 - **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build and test, how to add a data source and what a pull request needs; commits are signed off under the Developer Certificate of Origin. Issues labelled [good first issue](https://github.com/AbgarSim/sieve-aml/labels/good%20first%20issue) are a place to start. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+- **Using an AI coding agent?** It should read [AGENTS.md](AGENTS.md) first (Claude Code loads it through `CLAUDE.md`, with task guides in `.claude/skills/`); CONTRIBUTING.md has [what makes an agent-assisted pull request easy to accept](CONTRIBUTING.md#working-with-an-ai-coding-agent).
 
 ## Citing Sieve
 

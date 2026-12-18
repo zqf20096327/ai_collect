@@ -106,7 +106,7 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (552 total)
+- `hostinger-api-mcp` — unified server over every operation (555 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
 - `hostinger-ai-router-mcp` — 12 operations for ai-router
@@ -120,8 +120,8 @@ This package installs the following MCP server commands:
 - `hostinger-hosting-mcp` — 79 operations for hosting
 - `hostinger-mail-mcp` — 41 operations for mail
 - `hostinger-managed-apps-mcp` — 46 operations for managed-apps
-- `hostinger-reach-mcp` — 73 operations for reach
-- `hostinger-vps-mcp` — 68 operations for vps
+- `hostinger-reach-mcp` — 75 operations for reach
+- `hostinger-vps-mcp` — 69 operations for vps
 - `hostinger-wordpress-mcp` — 43 operations for wordpress
 
 Every binary exposes the same seven tools; a scoped binary only searches and executes its own group's operations. `hostinger-api-mcp` remains the backwards-compatible default.

@@ -29,6 +29,11 @@
   <a href="#faq"><b>FAQ</b></a>
 </p>
 
+<p align="center">
+  <a href="public/dynalm-demo.mp4"><img src="public/dynalm-demo.gif" alt="DynaLM demo: dynalm --version, pull a model, run it on the GPU and on the CPU, start the OpenAI-compatible server, call it with curl, then chat and watch live stats in DynaLM Studio" width="860"></a>
+  <br><sub>Real commands and output: pull a model, run it on the GPU and the CPU, serve it, call the API, open DynaLM Studio. <a href="public/dynalm-demo.mp4">Video (MP4)</a></sub>
+</p>
+
 </div>
 
 ---
@@ -183,11 +188,29 @@ dynalm models --available                                                       
 
 **Supported:**
 - **Families:** Llama 1–3.2, Qwen 2 / 2.5 / 3 (dense and MoE), Gemma 1–3, Phi-3 / 3.5 / 4-mini,
-  Mistral, Mixtral, IBM Granite, and the DeepSeek-R1 distills.
+  Mistral, Mixtral, IBM Granite, DeepSeek-V2 / V3 and the R1 distills, Qwen3-Next (CPU).
 - **File formats:** GGUF, Hugging Face SafeTensors, GPTQ and AWQ.
-- **Quantizations:** Q2_K to Q8_0, IQ4_NL, IQ4_XS, F16, BF16 and F32. `Q4_K_M` is recommended.
-- **Not supported yet:** the other i-quants (IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S),
+- **Quantizations:** Q2_K to Q8_0, IQ1_S, IQ2_XXS, IQ3_S, IQ4_NL, IQ4_XS, F16, BF16 and F32.
+  `Q4_K_M` is recommended.
+- **Not supported yet:** the other i-quants (IQ1_M, IQ2_XS, IQ2_S, IQ3_XXS),
   TQ1_0 / TQ2_0 and MXFP4. Such a file is refused at load with the tensor and type named.
+
+**Mixture-of-experts models larger than RAM** (CPU, in development): `--experts-from-disk` keeps
+only the experts in use in a RAM cache and reads the rest from the model file. Measured on an
+Apple M4 Pro with a 4 GB expert cache, three models run within 8 GB:
+
+| Model (Q4_K_M) | File | Peak memory | 1 user |
+|---|---:|---:|---:|
+| DeepSeek-V2-Lite | 10.4 GB | 4.8 GiB | 16.2 tok/s |
+| Qwen3-30B-A3B | 18.6 GB | 5.1 GiB | 12.4 tok/s |
+| Qwen3-Next-80B-A3B | 48.4 GB | 5.6 GiB | 9.2 tok/s |
+
+```bash
+dynalm run Qwen3-30B-A3B-Q4_K_M.gguf --experts-from-disk --expert-cache 4GB
+```
+
+Larger models (Mixtral 8x7B with 12 GB, Qwen3-235B with 16 GB) are being measured. A test on a
+real 8 GB laptop is still to come. Details and first results: [docs/perf/moe-ssd-plan.md](docs/perf/moe-ssd-plan.md#small-memory-budgets-2026-12-18).
 
 ---
 
@@ -289,6 +312,9 @@ All commands and options: [docs/cli.md](docs/cli.md).
 ```bash
 dynalm serve qwen2.5:1.5b          # http://127.0.0.1:8000/v1
 ```
+
+Open http://127.0.0.1:8000/studio for DynaLM Studio (in development): chat with the model and watch
+speed, memory and requests live, in the browser. Details: [docs/api.md](docs/api.md#dynalm-studio-studio).
 
 ```python
 from openai import OpenAI

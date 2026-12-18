@@ -50,7 +50,9 @@ homelab box or a server.
 - **Several upstreams.** List more than one, in order. When Hugging Face
   is down the registry carries on from the next, which can be another
   Model Delivery registry. A repository it holds keeps taking its
-  branches and tags from the upstream it came from.
+  branches and tags from the upstream it came from, and an upstream can be
+  limited to namespaces (`--upstream-scope`), so that a private hub's
+  names are never asked of a public one.
 - **Push and upload your own**, with `modelctl push` or with Hugging Face
   tools: `hf upload`, `upload_folder`, `create_commit`. See
   [the note on large files](#hugging-face-compatibility).
@@ -210,7 +212,11 @@ keys that are always empty on its last line (`path`, `status`, `size`,
 with `--all-refs`, also `sha`, `ref`, a `files` of `0`, and a ref's empty
 `sha`, `previous` or `detail`); they are no longer printed, and every
 other key still is. `pull`, `token revoke`, `follow stop`,
-`backup download` and `verify` print a document of their own. `mirror`,
+`backup download` and `verify` print a document of their own. The
+registry sends a listing of more than 1,000 repositories in pages; `list
+--json` then prints them as one document of the same shape, every
+repository as it was sent (an older `modelctl list` shows only the first
+page). `mirror`,
 `push`, `pull`, `list`, `inspect`, `delete`, `follow stop` and `sync` work
 on models unless given `--repo-type dataset`, the same flag `hf download`
 and `hf upload` take.
@@ -259,6 +265,15 @@ Two defaults to know before other people can reach the registry:
   reach the registry can download until you set `--require-auth`.
 - **It speaks plain HTTP.** Put it behind a reverse proxy (Caddy, nginx,
   Traefik) for HTTPS before exposing it beyond a network you trust.
+- **Logs and metrics for the tools you have.** Text or JSON logs
+  (`--log-format json`), with a request id on every line of a request and
+  in the `X-Request-Id` response header, and the trace id of a caller that
+  sends W3C `traceparent`. Prometheus metrics on `/metrics`.
+- **Bounds on what one client can use.** Requests without a token cannot
+  take every fetch slot, a stalled fetch is stopped, and
+  `--pull-through-max-total-bytes` bounds what pull-through may store.
+  There is no rate limiting: see
+  [limiting pull-through](docs/operations.md#pull-through-caching).
 
 The rest, by topic:
 
@@ -269,10 +284,11 @@ The rest, by topic:
 | S3 and Cloudflare R2 | [The settings](docs/configuration.md#s3-storage), [running on a bucket](docs/operations.md#s3-storage) |
 | Pull-through caching | [What it does](docs/configuration.md#pull-through-caching), [limiting it](docs/operations.md#pull-through-caching) |
 | Keeping mirrors up to date | [Following and syncing](docs/operations.md#keeping-mirrors-up-to-date) |
-| Several upstreams | [Order, tokens and fallback](docs/operations.md#several-upstreams) |
+| Several upstreams | [Order, tokens and fallback](docs/operations.md#several-upstreams), [scopes](docs/operations.md#scopes) |
 | Offline and air-gapped networks | [What the server connects to](docs/configuration.md#offline-and-air-gapped-networks) |
 | Backups | [Backup and restore](docs/operations.md#backup-and-restore) |
 | Monitoring | [Metrics, scraping and alerts](docs/operations.md#monitoring) |
+| Logs | [Formats, request ids and the access log](docs/operations.md#logs) |
 | Upgrading | [Upgrading](docs/operations.md#upgrading) |
 
 ## Hugging Face compatibility

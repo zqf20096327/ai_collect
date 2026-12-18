@@ -50,7 +50,7 @@ The codes below are **donation QR codes**; the WeChat QR code in "Contact & Upda
 ## External Components & Licenses
 
 - **Model mirrors**: the author keeps all models required by this pack in one place, ready to download:
-  - Quark: [https://pan.quark.cn/s/eab7cbb8e318?pwd=zQRC](https://pan.quark.cn/s/eab7cbb8e318?pwd=zQRC) (extraction code: zQRC).
+  - Quark: [https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu](https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu) (extraction code: KeEu).
   - Baidu: [https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666](https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666) (extraction code: 6666).
 - **ComfyUI-H3-Motion-Context** (GPLv3): Director Studio's latent-continuation math, tensor slicing and grid checks depend on it. A copy ships in `_h3mc/` under its own `LICENSE`; replace it with an upstream update if needed.
 - **MiniMax H3 model weights** (MiniMax H3 Community License, with territory and revenue restrictions), **NVIDIA VFX / DLSS / Topaz proprietary engines and binaries**, and **fonts** are not distributed with this repository; obtain them under their own licenses. Related nodes stay inactive without those engines.
@@ -76,6 +76,14 @@ Note: model weights carry their own license — the MiniMax H3 Community License
 Three ready-to-use workflows live in [`workflows/`](workflows/) — download a JSON and drag it into ComfyUI: a standard three-pass flow, a Tela three-pass engine flow, and an ACE Music one-click flow.
 
 ## Changelog
+
+### v2.2.3 — 2026-12-18
+
+- New: **Tela live sampling preview** — Director Studio now shows real-time Tela preview frames while keeping console output and logs clean.
+- Improved: **automatic full-film push** carries the main-render elapsed time into the downstream video-merge node.
+- Updated: **Media Rack** reference states, independent reference-audio trim duration and versioned same-name previews.
+- Fixed: **Tail Ref** stale restore records after script edits or manual image replacement; opening-composition slot conflicts now respect the 9-image limit.
+- Updated: the Quark model-mirror link.
 
 ### 2026-12-15
 
@@ -250,7 +258,7 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 ## 外部组件与许可说明
 
 - **模型网盘**：作者已把本插件所需的全部模型汇总在网盘，直接下载即可：
-  - 夸克：[https://pan.quark.cn/s/eab7cbb8e318?pwd=zQRC](https://pan.quark.cn/s/eab7cbb8e318?pwd=zQRC)（提取码 zQRC）。
+  - 夸克：[https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu](https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu)（提取码 KeEu）。
   - 百度：[https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666](https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666)（提取码 6666）。
 - **ComfyUI-H3-Motion-Context**（GPLv3）：导演台的潜空间续写算术、钉帧切片、栅格校对依赖它。仓库内 `_h3mc/` 已随包内置一份实现，遵循其自带 `LICENSE`；如需上游更新可自行替换。
 - **MiniMax H3 模型权重**（MiniMax H3 Community License，含地域与营收门槛限制）、**NVIDIA VFX / DLSS / Topaz 专有引擎与二进制**、**字体**：不随本仓库分发，需按各自许可自行获取；相关节点未装引擎时不会生效。
@@ -276,6 +284,14 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 [`workflows/`](workflows/) 目录提供三个成品工作流，下载 JSON 直接拖进 ComfyUI 即可使用：标准三采、Tela 三采引擎、ACE Music 一键流。
 
 ## 更新日志
+
+### v2.2.3 — 2026-12-18
+
+- 新增：**Tela 实时采样预览** —— 三采运行时可把实时预览帧送到导演台监视器，控制台与日志保持干净。
+- 改进：**自动推送整片**会把主渲染累计耗时带入下游视频合并节点。
+- 更新：**媒体架**引用状态、参考音频独立截取时长与同名预览版本管理。
+- 修复：**参照图替换**在文案编辑或手动换图后仍被旧记录覆盖的问题；开场构图建栏冲突遵守 9 图限制。
+- 更新：夸克模型网盘链接。
 
 ### 2026-12-15
 

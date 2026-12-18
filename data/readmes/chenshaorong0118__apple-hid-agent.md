@@ -35,10 +35,10 @@ Typical setups vary by tool and OS version. Each column describes what the contr
 | :--- | :--- | :--- | :--- |
 | **Device setup** | Developer pairing, often Developer Mode and a signed test runner | Pair a pointer and configure accessibility or shortcuts | **No app, jailbreak or Developer Mode** |
 | **Screen** | Test sessions may show an automation banner or dim the screen | Pointer may be visible; wake depends on the setup | **No `Automation Running` banner or dimming**; Home can wake a locked device |
-| **Touch** | Framework gestures depend on the driver | One pointer, often with relative movement | **In-house `0x0D` 5-finger absolute digitizer** (4-orientation sync, 0 ms travel) |
+| **Touch** | Framework gestures depend on the driver | One pointer, often with relative movement | **In-house `0x0D` 5-finger digitizer** with four-orientation sync and absolute coordinates (no cursor travel) |
 | **CJK & emoji** | Text injection depends on the driver and focused field | Paste mutates the clipboard or requires a shortcut | **In-house [`0x10` UTF-16LE](https://doi.org/10.5281/zenodo.25009719)** bypasses active IME, zero clipboard mutation |
 | **Calls** | UI automation needs a separate audio path | Pointer control carries no call audio | **Optional Classic BT HFP-HF** + isolated PipeWire sinks ($0 extra sound card) |
-| **Vision** | Screenshots or UI snapshots via the driver | Requires a separate capture source | **Local 30 fps settle & probes**, MAD ≥ 12 guard, Gemini Live or MCP on demand |
+| **Vision** | Screenshots or UI snapshots via the driver | Requires a separate capture source | **Local frame-settle checks and probes on variable frame rate (VFR) input**, MAD ≥ 12 guard, Gemini Live or MCP on demand |
 
 <a id="how-it-works"></a>
 
@@ -47,7 +47,7 @@ Typical setups vary by tool and OS version. Each column describes what the contr
 ```mermaid
 flowchart TD
   D["iPhone / iPad"]
-  subgraph Eye["Eye · local video at 30 fps"]
+  subgraph Eye["Eye · local VFR video"]
     U["UxPlay · CPU decode"] --> S["Frame diff / settle / condition probes"]
     S --> G["KVM / MCP · mutation guard (MAD ≥ 12)"]
   end
@@ -108,7 +108,12 @@ From an existing checkout, run `bash install.sh`. Add `--with-ocr` for local OCR
 
 ### 1. Connect the board and mirror the screen
 
-Connect the reference 4 MB ESP32-S3 over USB. Stop the hub and close serial monitors. Download the merged binary and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/chenshaorong0118/apple-hid-agent/releases) into the same directory. Verify before flashing, or [build with Arduino IDE](docs/hardware-and-protocol.md).
+Match the host software and firmware before flashing.
+
+- **Stable release** — For example, check out `v0.3.3` with `git switch --detach v0.3.3`, follow that tag’s installation instructions, and download the merged binary and `SHA256SUMS.txt` from the [v0.3.3 release](https://github.com/chenshaorong0118/apple-hid-agent/releases/tag/v0.3.3).
+- **Tracking `main`** — The installer above follows `main`, which includes newer firmware changes such as ease-out scrolling. Run `git rev-parse HEAD` and download the `ihidcore-hub-esp32s3-firmware` artifact from the [Firmware workflow](https://github.com/chenshaorong0118/apple-hid-agent/actions/workflows/firmware.yml) job `build-esp32s3` for that SHA, or [compile from that same commit](docs/hardware-and-protocol.md).
+
+Connect the reference 4 MB ESP32-S3 over USB. Stop the hub and close serial monitors. For a downloaded build, run these commands in the directory containing the binary and checksum file.
 
 ```sh
 sha256sum -c SHA256SUMS.txt &&
@@ -131,6 +136,7 @@ Open [the console](http://127.0.0.1:8765/) on the host. Use loopback-only **Quic
 ### 3. Choose an optional integration
 
 - **Gemini Live (recommended)**. Set `VISION_BACKEND=live` and `GEMINI_API_KEY` in Quick Setup. Try `uv run --no-sync hub run "Open Settings"` in another terminal. [Live setup and screen privacy](docs/gemini-live.md).
+- `openai_grid` requires a model that accepts images and supports function calling with `tool_choice`. Call `auto-dial` currently uses local OCR even with a grid or Live backend.
 - **OpenAI + local OCR (unchanged default)**. Keep `VISION_BACKEND=openai_ocr`, set `OPENAI_API_KEY` and run `uv sync --extra mcp --extra ocr` (or `uv sync --extra all`) before starting the server.
 - **Claude Code / Codex MCP**. Configure the client to launch `uv run --no-sync hub mcp --transport stdio` from this checkout alongside the server. [MCP setup and access controls](docs/mcp-kvm.md).
 - **Classic BT HFP calls**. Pair the Linux host separately for Classic Bluetooth HFP. [Set up audio and OpenAI Realtime](docs/hardware-and-protocol.md) before calling with consent.

@@ -110,6 +110,7 @@ Key variables (full list in [docs/CODEBASE.md](docs/CODEBASE.md) §4):
 | `CHEETAH_DEVICE` | `cpu` / `vulkan` | `cpu` (native backend) |
 | `CHEETAH_QUANT_Q8` | `1` / `0` | `0` (full precision; both backends) — works for EVERY supported model (runtime weight quantization, not a checkpoint format). Measure the quality cost with `cheetah ppl <model> --corpus <text-file>`: run it under `CHEETAH_QUANT_Q8=0` and `=1` and compare the perplexity |
 | `CHEETAH_KV_Q8` | `1` / `0` | `1` (int8 KV cache; `0` = bit-exact f32) |
+| `CHEETAH_QUANT_Q4` | `1` / `0` | `0` (runtime row-wise int4 — a quarter of the BF16 weight footprint; both backends; quality-check with `cheetah ppl` exactly like Q8) |
 | `CHEETAH_PREFILL_CHUNK` | positive integer | `256` (rows per chunked-prefill GEMM batch, native backend) |
 | `RUST_LOG` | env-filter | `info` in serve (per-request TTFT/prefill timing on stderr) |
 | `CHEETAH_VRAM_POOL_SIZE` | bytes | `838860800` (800 MiB; Vulkan C substrate pool — also bounds the device-resident KV cache; raise it for long contexts on the Vulkan path) |
@@ -117,6 +118,31 @@ Key variables (full list in [docs/CODEBASE.md](docs/CODEBASE.md) §4):
 | `CHEETAH_VK_DEVICE_KV` | `1` / `0` | `1` (Vulkan device-resident KV cache: rows append on-device and attention binds the persistent buffers; `0` = legacy host-mirror cache) |
 | `CHEETAH_VK_PROFILE` | `1` / `0` | off (print per-op dispatch/submit/byte-traffic/fence-wait statistics at Vulkan shutdown) |
 | `CHEETAH_VK_DEVICE` | name substring | unset (first eligible device) — pin a device on multi-GPU hosts: `Intel`, `NVIDIA`, `Radeon`… |
+
+### Multimodal (image-text) quickstart
+
+Models that declare the vision capability (first: LLaVA-OneVision) accept
+image content parts on `/v1/chat/completions` when built with the `image`
+feature:
+
+```sh
+cargo build --release --features image
+cheetah serve /path/to/prepared-llava-model
+curl http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{
+  "model": "llava",
+  "messages": [{"role": "user", "content": [
+    {"type": "image_url",
+     "image_url": {"url": "data:image/png;base64,<payload>"}},
+    {"type": "text", "text": "Describe this picture."}
+  ]}]
+}'
+```
+
+v1 carries one base64 data-URL image per request at the model's declared
+base resolution (the vision weights ride the model checkpoint and tier
+through Ant like every other unit); http(s) fetches ride the L4 hub later.
+Models without the declaration reject image parts with a clean error —
+never a silent fallback.
 
 ### 5. Run a chat
 
@@ -223,6 +249,15 @@ You also need a Vulkan-capable device and its driver. If `glslc` is not on `PATH
 - a Vulkan 1.0+ physical device with a compute queue;
 - a `HOST_VISIBLE | HOST_COHERENT` memory heap of at least `CHEETAH_VRAM_POOL_SIZE` (default 800 MiB — this also bounds the device-resident KV cache);
 - `maxComputeWorkGroupInvocations ≥ 256` and 16×16 workgroups (the matmul shaders).
+
+**Device selection**: devices are walked in driver enumeration order and the
+first one passing all three filters wins — a `HOST_VISIBLE | HOST_COHERENT`
+heap large enough for the pool, a compute queue, and (when set) a
+case-sensitive `CHEETAH_VK_DEVICE` name-substring match. There is no
+discrete-over-integrated preference: on iGPU+dGPU hosts the default may be
+the iGPU, so pin one explicitly with `CHEETAH_VK_DEVICE=...`. The chosen
+device is announced on stderr at startup
+(`cheetah-vulkan: device '...' (API x.y.z, discrete=N)`).
 
 **Minimum driver versions** (per vendor; the batched decode path records multi-dispatch command buffers, which one legacy driver stack is known to mishandle):
 
@@ -509,7 +544,7 @@ Run the native backend tests (`cargo test native_`) — if the backend tests pas
 No — the native CPU path is the primary backend and needs no GPU. The Vulkan backend can use a GPU but keeps weights in host memory (HOST_COHERENT design); on small models the native CPU path is often faster.
 
 **How do I enable Q8 quantization?**
-For weights, set `CHEETAH_QUANT_Q8=1` before starting. **Every supported model** can run this way — Q8 is a runtime compute mode, not a checkpoint format: linear projections are quantized to row-wise int8 at first use (roughly half the weight footprint; norms, biases and embeddings stay in original precision), on both the Vulkan and native CPU backends. Prefill runs a batched int8 GEMM (v1.3.4) at parity with bf16, and decode — which is memory-bandwidth-bound — speeds up with the halved weight bytes: same-window interleaved A/B on the reference model measured identical greedy output at **~2× decode rate** under desktop memory load (+14% on a quiet machine; the gain scales with bandwidth contention). Norms, biases and embeddings stay in full precision. The native KV cache is int8 by default: key/value rows are int8 codes with per-head scales (~4× smaller cache and prefix snapshots), at a small loss of attention precision; `CHEETAH_KV_Q8=0` restores f32.
+For weights, set `CHEETAH_QUANT_Q8=1` before starting. **Every supported model** can run this way — Q8 is a runtime compute mode, not a checkpoint format: linear projections are quantized to row-wise int8 at first use (once per process — the quantized buffers persist across generations; roughly half the weight footprint; norms, biases and embeddings stay in original precision), on both the Vulkan and native CPU backends. Prefill runs a batched int8 GEMM (v1.3.4) that measures FASTER than bf16 (1.75–1.9× on the reference models, 2026-12-18 re-run of docs/BENCHMARKS.md), and decode — which is memory-bandwidth-bound — speeds up with the halved weight bytes: same-window interleaved A/B on the reference model measured identical greedy output at **~2× decode rate** under desktop memory load (+14% on a quiet machine; the gain scales with bandwidth contention). Norms, biases and embeddings stay in full precision. The native KV cache is int8 by default: key/value rows are int8 codes with per-head scales (~4× smaller cache and prefix snapshots), at a small loss of attention precision; `CHEETAH_KV_Q8=0` restores f32.
 
 **Why does CHEETAH_DEVICE=VULKAN (uppercase) fail?**
 Older builds used case-sensitive device lookup. This was fixed — all casing now works (`vulkan`, `VULKAN`, `Vulkan`). If you still see `Unsupported CHEETAH_DEVICE`, rebuild from the latest code.

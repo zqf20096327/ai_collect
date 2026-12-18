@@ -1,146 +1,219 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/wordmark.svg" alt="Delion Bot" width="760">
+</p>
 
-<picture>
-  <img src="assets/DelionBot_white_bg.png" alt="Delion Bot" width="160">
-</picture>
+<h1 align="center">Delion Bot</h1>
+<p align="center">
+  A local-first desktop agent for editing files, reviewing code, and scheduling tasks alongside your chats.
+</p>
+<p align="center">
+  <a href="https://github.com/Inexplicable-YL/delion-bot/releases"><img src="docs/assets/download.svg" alt="Download Delion Bot for Windows or macOS"></a>
+  <a href="https://github.com/earendil-works/pi"><img src="docs/assets/pi.svg" alt="Powered by Pi"></a>
+  <a href="LICENSE"><img src="docs/assets/license.svg" alt="GPL-3.0-or-later"></a>
+</p>
+<p align="center">
+  <strong>English</strong> · <a href="docs/i18n/README.zh-CN.md">简体中文</a>
+</p>
+<p align="center">
+  <a href="#get-started">Get started</a> ·
+  <a href="#capabilities">Capabilities</a> ·
+  <a href="#chat-commands">Chat commands</a> ·
+  <a href="#data-and-permissions">Data and permissions</a> ·
+  <a href="#build-from-source">Build from source</a>
+</p>
 
-</div>
+![Atlas Docs file tree, a conversation identifying a missing install step, and the original README side by side](docs/screenshots/workspace.png)
 
----
+_Example: a teammate follows the README and the first command fails. Compare the agent’s diagnosis with the original instructions. The screenshots use sample data and show the Chinese interface._
 
-<div align="center">
+## Get started
 
-**Delion Bot · A local-first personal agent**
-</div>
+Choose a package from [GitHub Releases](https://github.com/Inexplicable-YL/delion-bot/releases). If no package is available, [run from source](#build-from-source). Read the [terms of use](docs/terms.md) and [privacy terms](docs/privacy.md) before installation. Both are in Chinese.
 
-<div align="center">
+| Desktop                | Package                     |
+| ---------------------- | --------------------------- |
+| Windows x64            | `.exe` installer (unsigned) |
+| macOS on Apple Silicon | `.dmg` or `.zip` (preview)  |
 
-_The world keeps changing. Delion Bot stays with you._
+The first release uses its own data and workspace directories. It does not import data from Dela or earlier versions. Install updates manually from GitHub Releases. There is no desktop build for Intel Macs or Linux.
 
-</div>
+### Connect a model
 
----
+You need a model provider to chat with the agent. You do not need a Delion Bot account. If you skip this step during setup, open Settings → Model services (设置 → 模型服务) later.
 
-> [!IMPORTANT]
-> 下载、安装或使用 Delion Bot，即视为你已阅读并同意本项目的[使用条款](docs/terms.md)与[隐私条款](docs/privacy.md)。
-> 如果你不同意其中部分内容，可以跳过对应服务的配置、不提供该项凭据，从而仅使用其余功能；如果你不同意全部条款，请停止使用并卸载本软件。
+- **Listed provider:** Enter your API key, choose a model, and select Save and finish (保存并完成).
+- **Custom endpoint:** Select 自定义, then enter a name, protocol, API URL, and key. Test the connection (检测连接), import models (导入模型), and choose one to save.
 
-Delion Bot 是基于 Pi 的本地优先个人 Agent 工作台。你可以在一个应用里管理项目、处理文件和使用已连接的应用。应用没有自己的账号系统；只有使用相应功能时，才连接你配置的模型或外部应用。
+Custom endpoints can use OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, or the Gemini API.
 
-## 功能概览
+### Try a project
 
-**所有侧栏功能入口可在 “设置 > 通用 > 导航入口” 中隐藏。**
+1. Choose New project → Import existing folder (新建项目 → 导入已有文件夹) and open a familiar repository. For a single document, you can also start a chat (新建聊天) and attach the file.
+2. Type `@` in the project chat and pick a file from the list. The example below uses a frontend project with pnpm. Substitute your own dependency manifest and build scripts.
+3. Select Plan mode (计划模式) from the permissions menu. Send this request and read the analysis before approving a plan.
 
-### 个人事务
+> Compare @README.md with @package.json. Where would someone following the setup instructions on a fresh checkout get stuck? List any missing steps, the evidence for each, and a proposed fix. Don’t edit anything yet.
 
-- **连接器**：从侧栏底部打开「连接器」，选择 Composio 或 Pipedream 并填入一次凭据，选择应用并完成浏览器授权；两家可分别配置，同一时间只启用一家供 Agent 使用。也可以在聊天中请 Agent 连接 Gmail 等应用。自定义 MCP 在同一页面管理。HTTP 服务提示需要授权时，点击重连在浏览器登录，凭据加密保存在本机。支持动态注册的服务可用此方式，手填 Authorization 时优先使用请求头。
-- **自动化任务**：在「资料」下方新建任务，或在对话中请 Agent 创建。可设置一次或重复投递、查看投递记录、暂停和立即运行。应用驻留托盘时继续调度，重启后每项任务最多补投一次。
-- **全局搜索**：搜索项目、会话和设置。
+In the sample project, the `dev` script calls Vite, but the README skips installing dependencies. Select Split right (向右分屏), then open `README.md` from the file tree to compare the two as shown above.
 
-### Agent 功能
+**Approving a plan switches the session to Auto-approve.** To confirm edits individually, switch to Ask for approval (请求批准) before sending the next request:
 
-Delion Bot Harness 基于 Pi 构建，可以作为一款通用 agent 产品使用，并且 Delion Bot 在 Coding 领域进行了特别加强。
+> Edit only the local development section of the README. Add the dependency installation step, keep the original startup command, and tell me how to verify the instructions in a fresh directory.
 
-- **程序化工具调用**：Agent 可以用 `run_code` 在 QuickJS 沙箱中组合文件读写、命令、联网查询、会话检索、后台任务管理、Delion 操作和 MCP 工具。程序可以暂存中间数据供后续步骤复用，筛选文本和结构化结果。读取文件或调用连接器得到的图片会按调用顺序自动传给支持视觉的模型，每次程序最多传 6 张，并遵守模型当前的整请求剩余图片额度。过长的返回值会保存在会话的只读输出目录，Agent 可以按需读回。每次子调用仍遵守会话权限和审批，展开回复里的「运行程序」可查看各次调用。可随时停止。在「设置 › 内置能力 › 程序化工具调用（PTC）」中切换模式，新会话或下一次上下文压缩后生效。「保存与复用脚本」默认关闭。关闭 PTC 后，脚本开关保留原有状态，仍可见但无法修改。启用后，Agent 可将跑通的程序存为项目或个人脚本，带参数再次运行。
-- **PTC 脚本接口**：每次调用先检查 `result.isError`，成功后读 `result.data`，失败时读 `result.error.code`，结构化结果附带的文本可从 `result.text` 读取。输出被截断或仍有后续分页时，`result.truncation.truncated` 为真。旧脚本需调整。保存的脚本可以静态导入同目录模块，例如 `import {format} from "./format.js"`。
-- **切换会话**：切走后任务继续执行，切回来即可看到最新进度。分屏时，所有可见会话都会实时更新。
-- **长对话**：向上滚动，点击「查看更早的消息」可分批展开历史。回到底部后，较早的消息会自动收起。复制会话时仍包含完整记录。
-- **运行中发送消息**：默认按 Enter 插入当前对话，按 Ctrl+Enter 排队，等当前回答完成后依次发送。在「设置 › 快捷键」可互换这两个按键的操作。排队消息可编辑、直接发送或取消，退出应用后不保留。
-- **目标**：用 `/目标 <任务描述>` 让 Agent 在当前会话持续推进并验证结果。输入 `/目标` 查看状态，也可以随时在目标栏编辑、暂停、继续或清除目标。自动续跑会消耗模型额度，每 256 轮需手动继续，重启应用后也需手动继续。
-- **代码审查**：用 `/代码审查`（`/review`）让 Agent 只读审查改动。有未提交的改动时审查工作区，否则审查当前分支相对主分支的提交；`/代码审查 <分支> [参照分支]` 审查指定分支，参照分支默认为主分支。审查方式和自定义审查准则在「设置 › 通用 › 代码审查」中调整。
-- **第三方接入**：支持导入第三方 skills、接入 MCP 服务器
-- **内置 Skills**：Agent 可以读取常见文档。安装文档编辑扩展后，可在资料页创建 Word、PowerPoint 和 Excel 文件，通过悬浮对话编辑。
-- **权限**：各权限模式共用命令并使用真实文件路径。随聊分别提供工作目录和交付目录，项目使用实际项目目录。受限模式的命令在会话目录就地运行，写入范围由系统沙箱限制，被拒绝时说明理由可逐次升权；完全访问等价于你的系统账户权限。文件工具隐藏 `.env` 等凭据路径。
-- **联网**：提供自定义的 `web_search` 工具接入（如 DeepSeek、Brave、Google，默认关闭，需自备 API KEY）与免费的 `web_fetch` 工具（默认开启）。两者在所有权限模式下均可启用。
-- **自动压缩**：按模型输出上限预留空间，最多预留半个窗口。用 `/自动压缩 8k` 提前压缩（最低 1k），用 `/自动压缩 model 模型ID` 指定同一服务商下的压缩模型，`/自动压缩 model auto` 恢复跟随会话。
-- **上下文**：用 `@` 引用文件、本地文件夹或同一项目里的其他会话，Agent 按需读取；支持上传附件和选中回复添加评论，旁问可以带着当前上下文临时提问而不进入主对话，也可以从任意一条回复分支出新会话
-- **Agent 编排**：主 Agent 可以派出上下文独立、工具相同的子 Agent 并行处理子任务，子会话可在只读标签中查看，可在「设置 › 内置能力」中关闭；也可以读取同一项目内其他会话的对话，比如派子 Agent 总结另一个会话
-- **异步执行**：长时间的命令（开发服务器、构建）和子 Agent 可以放到后台运行，结束后结果自动回到会话，Agent 会接着处理；运行中的后台任务显示在输入框工具栏，可随时停止。插入消息会立即显示在对话中，发出后无法撤回。进程中断时未送达的插入消息会在下次打开会话时回到输入框。
-- **Remote project**：把远端服务器目录登记为项目，通过 SSH 建立连接后，Delion Bot 上传 helper runtime 维持本机与服务器之间的稳定通道，Agent 的读写与命令直接在服务器上执行，远端目录变化实时同步到文件树，远端文件可在应用内预览与下载
-  共享 HOME 的多个节点可以分别建立连接，helper 运行状态按节点保存。
-- **会话导出**：会话顶部的「导出会话」可将当前分支保存为 ZIP，内含精简的 `session.jsonl` 聊天记录、图片、上传附件、文件引用和回复评论，可交给其他 Agent 接续工作；工具记录只保留名称、调用标识、时间和成败，省略参数、程序源码、工具输出和工具图片。正文和附件仍可能包含敏感信息，分享前请检查
+## Capabilities
 
-### 工作台功能
+| What you want to do                                                | Where to start                                                                  |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Inspect files, run commands, and check a change                    | [Project workspace and Git review](#project-workspace-and-git-review)           |
+| Ask a side question, compare approaches, or pick up an old thread  | [Conversations and context](#conversations-and-context)                         |
+| Collect notes, find attachments, or discuss a chart in a PDF       | [Documents and library](#documents-and-library)                                 |
+| Work toward a testable result or investigate independent questions | [Goals, background tasks, and subagents](#goals-background-tasks-and-subagents) |
+| Check links every morning or draft release notes on Fridays        | [Automation](#automation)                                                       |
+| Edit server files and preview a remote development server locally  | [Remote projects over SSH](#remote-projects-over-ssh)                           |
+| Reuse instructions, look up sources, or connect other apps         | [Skills, web access, and connectors](#skills-web-access-and-connectors)         |
+| Share a landing page or a frontend build                           | [Publish a static site](#publish-a-static-site)                                 |
 
-- **归档**：项目与聊天的状态筛选默认选中「已启用」。打开已归档的对话时，可以选择「恢复并打开」。
-- **Markdown 笔记编辑**：支持对 `.md` 文件即时渲染编辑，支持数学公式与 mermaid 流程图
-- **文件编辑**：任意文本文件都能打开编辑（包括 `.env`、`Makefile`、无后缀日志），按内容而不是扩展名识别；1 MB 以上只读预览
-- **Git 改动**：在本地项目的「改动」侧栏查看当前分支和未提交的文件。下方图表显示分支与合并记录，点击提交可查看文件列表和逐文件差异。选择「全部分支」只改变图表范围，工作区仍在原分支上。
-- **内置终端**：跟随系统 shell（Windows 优先 PowerShell 7，macOS 为登录 shell），如果是 remote project 则默认为 ssh，默认继承项目目录作为启动路径
+### Project workspace and Git review
 
-## 技术栈
+Open code, Markdown, or images from Files (文件). Split the view to compare two files or keep the conversation beside the editor. Open the project terminal (打开项目终端) to run a build or repeat a test yourself. For debugging, open the project in an external editor from the title bar.
 
-![Electron](https://img.shields.io/badge/Electron-v45-47848F?style=for-the-badge&logo=electron&logoColor=white&labelColor=1F2328)
-![React](https://img.shields.io/badge/React-v19-087EA4?style=for-the-badge&logo=react&logoColor=white&labelColor=1F2328)
-![TypeScript](https://img.shields.io/badge/TypeScript-v7-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=1F2328)
-![Vite](https://img.shields.io/badge/Vite-v8-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=1F2328)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=1F2328)
-![Pi](https://img.shields.io/badge/Pi-v1.1-1E293B?style=for-the-badge&logoColor=white&labelColor=1F2328)
-![Go](https://img.shields.io/badge/Go-v1.25-00ADD8?style=for-the-badge&logo=go&logoColor=white&labelColor=1F2328)
+Click a file in the agent’s change summary to see what changed during that turn. In a Git project, Changes (改动) shows the working tree, including uncommitted edits you or another tool made outside the chat.
 
-## 下载安装
+![README diff in the Git working tree. The added line on the right runs pnpm install --frozen-lockfile before pnpm dev](docs/screenshots/review.png)
 
-首版不配置自动更新。可按下方说明本地构建，或运行 `pnpm package:dist` 生成当前平台的安装包。首版使用独立的应用数据和工作目录，不导入旧数据。
+In this example, only the local development section changed. For a second opinion, ask for a **read-only review**:
 
-## 本地开发
+- **Review local changes.** `/review` checks staged, unstaged, and untracked files. If the working tree is clean, it compares the current branch with the default branch.
+- **Review another branch.** `/review feature/login main` reviews commits on `feature/login` relative to `main` without checking it out. Replace the branch names with your own.
+- **Trace a change.** Filter the commit graph to the current branch or show all branches. Open a commit to see its file changes. You can also fetch, pull, push, or publish a branch.
 
-从 `main` 创建功能分支，并向 `main` 提交 PR。详见 [贡献指南](CONTRIBUTING.md#分支与合并流程)。
+### Conversations and context
 
-推荐使用 [`.node-version`](.node-version) 指定的 Node.js 与 [`package.json`](package.json) 的 `packageManager` 指定的 pnpm，兼容范围见 `engines`（本机可用 `. ./scripts/use-local-tools.ps1` 启用仓库内固定版本）：
+**Ask a side question.** Try `/btw Why use --frozen-lockfile here?` A side chat (旁问) carries over the current context. Close it to discard the detour, or choose 保留为新会话 to keep it as a separate conversation.
 
-本地开发及打包需要 Go 1.25.2 或更高版本来构建文件隔离程序（CI 固定 1.27.2）。工具链放在 `.tools/go` 时，同一个脚本也会把它的 `bin` 前插 `PATH`；否则 `go` 与 `gofmt` 要在 `PATH` 上。
+**Explore a different approach.** `/fork` creates a conversation from the latest reply. Try a minimal fix in one conversation and outline a complete onboarding guide in the other. Both chats still operate on the same project files. Use separate working directories if the edits need to stay independent.
+
+**Continue a long investigation.** Expand earlier messages or tool activity to see how the agent reached a conclusion. Try `/compact Keep verified commands, failure causes, and open questions` to summarize the thread. After compaction, the agent can retrieve saved tool output by reference from the current branch. While the agent works, queue a follow-up or use Insert (插入) to add a constraint to the current task.
+
+#### Chat commands
+
+Type `/` to see what’s available in the current chat. Reviews need a Git repository. Side questions and forks need an existing conversation.
+
+| Example                                          | What it does                                                                        |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `/new`                                           | Start a fresh chat in the current project.                                          |
+| `/name Setup guide`                              | Give the chat a searchable title.                                                   |
+| `/btw What does this flag do?`                   | Ask a question on the side.                                                         |
+| `/fork`                                          | Branch the conversation without creating a Git branch.                              |
+| `/plan Trace the startup sequence` · `/plan off` | Enter or leave Plan mode.                                                           |
+| `/review` · `/review feature/login main`         | Review working tree or branch changes.                                              |
+| `/goal Fix the failing tests and rerun them`     | Work toward a result across turns.                                                  |
+| `/compact Keep the reproduction steps`           | Summarize the conversation with a specific focus.                                   |
+| `/autocompact` · `/autocompact auto`             | Inspect the current model’s automatic compaction window or reset it to the default. |
+| `/connector`                                     | Open the connector manager.                                                         |
+
+### Documents and library
+
+- **Write and revise.** Save a reply as a note (保存为笔记) and keep editing it in Markdown. Switch to source mode, insert local images, or edit tables and checklists.
+- **Discuss one chart.** Select a region in a PDF preview and send the cropped image with a question: “Does the total in this chart agree with the last row of the table? Show the arithmetic.” Choose a model that accepts images.
+- **Preview or parse.** On Windows with Microsoft PowerPoint installed, export a `.pptx` to PDF for preview. If you ask the agent to extract content from a PDF or Office document with MinerU, first check that you can share the original with that service.
+- **Find earlier work.** Filter the library (资料) by source to find notes, uploads, and files generated in chats. Global search finds projects, chats, and settings. Revisit archived conversations under Settings → Archived chats (已归档对话).
+- **Hand off a conversation.** Export the current branch as a ZIP. Check the text and attachments for private logs, screenshots, and internal links before sharing.
+
+### Goals, background tasks, and subagents
+
+| Need                                          | Use                | Example                                                                                                         |
+| --------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Reach a verifiable outcome                    | Goal               | `/goal Fix broken links, rerun the checker, and list any remaining failures`                                    |
+| Wait for a slow command                       | Background command | “Run the full test suite in the background. Group failures by cause when it finishes.”                          |
+| Investigate independent questions in parallel | Subagents          | “Have separate subagents check Windows and macOS setup instructions. Report differences without editing files.” |
+| Start at a specific time                      | Automation         | “Summarize merged changes every Friday at 4 PM.”                                                                |
+
+Goals can make repeated model calls and consume your provider quota. Use `/goal pause`, `/goal resume`, `/goal edit`, or `/goal clear` to control a goal. Resume it manually after restarting the app.
+
+Switching chats leaves running tasks in progress. Return to the original chat for progress, logs, and results. Under Settings → General (通用), enable desktop notifications for completed or failed tasks, approvals, and questions that need your input.
+
+### Automation
+
+Open Automation → New task (自动化任务 → 新建任务). Here’s how to set up a weekday documentation check:
+
+1. Enter a prompt: “Check Markdown files changed in the past day. List broken relative links with file names and line numbers. Report only.”
+2. Choose a project and destination. Start a new chat for each run to keep reports separate, reuse a thread to compare reports over time, or select an existing conversation.
+3. Set the time zone, start time, and recurrence. Run once, every few minutes or hours, daily, on weekdays, weekly, monthly, or on a custom schedule.
+4. Check the permissions and run it manually once. Review delivery history, pause or edit tasks in the list, and look for overlapping runs on the calendar.
+
+![Automation calendar with weekday link checks, daily route checks, and weekly and monthly tasks](docs/screenshots/calendar.png)
+
+The scheduler runs locally. **Keep the app running and the computer awake at the scheduled time.** When plugged in, you can enable Keep awake (保持唤醒) under General. Successful delivery means the request reached the chat. A tool that needs approval will still wait for you.
+
+### Remote projects over SSH
+
+Run the desktop app on Windows or macOS and work on a Linux x64 or arm64 host.
+
+1. Confirm that you can log in with SSH. Pick a host from `~/.ssh/config` in New remote project (新建远程项目), or enter the destination, port, and key path under Settings → Remote connections (远程连接).
+2. Connect and select the remote project directory. Delion Bot installs a helper on the host. SSH reads your credentials. File operations and commands run on the host, while chat history stays on your desktop.
+3. Start a development server on the host. Choose Open (打开) beside a listening port to create an SSH tunnel and visit the service in your local browser. Stop forwarding to close the tunnel.
+
+### Skills, web access, and connectors
+
+| Task                                   | Setup                                                                                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repeat a team workflow                 | Import a Skill under Settings → Skills (技能), then select it in chat. For example, keep the release checklist and report format together in a Skill.                     |
+| Find sources or read a known URL       | Configure a search service and select web search in the composer. `web_search` finds sources by keyword. `web_fetch` reads a specific URL.                                |
+| Use Model Context Protocol (MCP) tools | Open Connectors → Add custom connector (连接器 → 添加自定义连接器). Configure a local command or a remote MCP service and authorize it if needed.                         |
+| Access third-party apps                | Enable Composio or Pipedream under Connectors, configure your service account, and authorize individual apps. Check authorization records from the chat’s connector menu. |
+
+**Programmatic tool calling (PTC)** helps when a task produces more data than the model needs. For example, ask the agent to read several test reports, deduplicate errors, and return only failing tests and their files. With PTC enabled, the agent can combine tools in `run_code` and return the filtered results to the model. Each call follows the session permissions. A change to this setting takes effect in a new session or after the next successful compaction.
+
+### Publish a static site
+
+Start from a personal homepage, event invitation, or product page in Sites (网站). Selecting an example opens a draft request for you to edit and send. If you already have a frontend build, specify the output directory:
+
+> Check the static pages and asset references in dist. Publish only that directory. First show me the file count, size, target platform, and whether this would replace an existing site.
+
+![Five published example sites with thumbnails, URLs, hosting providers, deployment times, and Share and Manage buttons](docs/screenshots/sites.png)
+
+1. Add your Cloudflare, Netlify, Vercel, or EdgeOne credentials under Settings → Site publishing (网站发布). EdgeOne China and international accounts use separate tokens.
+2. Choose a static directory with an `index.html` at its root. Review the platform, file count, size, potential secrets, and any replacement before confirming. **Your hosting provider serves the uploaded files publicly.** Server-side rendering and serverless functions are unsupported.
+3. Copy the link from the site card in chat. From Sites, update the files, bind a custom domain, or check its status. Cloudflare, Netlify, and Vercel let you unpublish and restore a site. EdgeOne only offers deletion. See the [platform guide](docs/deploy.md) for setup and limits.
+
+## Data and permissions
+
+Delion Bot stores chats, library items, and settings on your device without cloud sync. **Local storage does not mean offline inference.** Your model provider receives conversation context, including file contents and tool results the agent uses. Search services receive queries, and connectors send tool arguments to their services. **MinerU receives the original PDF or Office file when you request parsing.** Previewing a document in the app is a separate action.
+
+| Session mode                | What to expect                                                                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plan (计划模式)             | Investigate and propose a plan. Approving the plan switches to Auto-approve.                                                                                                          |
+| Ask for approval (请求批准) | Confirm network access, connector calls, and actions that make changes individually.                                                                                                  |
+| Auto-approve (自动批准)     | Allow reads, network access, new files and edits inside the working directory, connectors, and in-app actions. Deletions and edits outside the working directory still need approval. |
+| Full Access (完全访问)      | Confirm before enabling. Commands run with your local or SSH account permissions.                                                                                                     |
+
+Restricted modes limit writes but do not isolate all reads or network access. Protect backups of the application data directory: it contains chat history, attachments, and service settings. Search API keys and custom headers reside in the local database. See the [privacy terms](docs/privacy.md) for service-specific data flows and the [security policy](SECURITY.md) for private reports.
+
+## Build from source
+
+Use Node.js [24.22.1](.node-version), [pnpm 12.3.4](package.json), and Go 1.25.2 or later. On Windows, install Git for Windows for the agent’s Bash commands.
 
 ```sh
-pnpm install
+git clone https://github.com/Inexplicable-YL/delion-bot.git
+cd delion-bot
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-| 命令                | 用途                                                  |
-| ------------------- | ----------------------------------------------------- |
-| `pnpm dev`          | 启动开发服务器和窗口，监听主进程/preload 变更         |
-| `pnpm build`        | 类型检查与 main/preload/renderer 三入口生产构建       |
-| `pnpm test`         | Vitest 单元测试                                       |
-| `pnpm smoke`        | Electron 内 SQLite、React 渲染与 preload 隔离冒烟检查 |
-| `pnpm package:dist` | 生成 Windows 安装包                                   |
+Run `pnpm check` for the project checks, then `pnpm smoke` to test the built desktop app. On a supported desktop, `pnpm package:dist` builds a local installer without publishing it.
 
-环境搭建细节、冒烟测试与代码组织约定见 [开发文档](docs/DEVELOPMENT.md)；版本与发布流程同样在其中。
+## Project links
 
-## 文档
+[Report a bug](https://github.com/Inexplicable-YL/delion-bot/issues) · [Discussions](https://github.com/Inexplicable-YL/delion-bot/discussions) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-| 文档                               | 内容                               | 读者           |
-| ---------------------------------- | ---------------------------------- | -------------- |
-| [开发文档](docs/DEVELOPMENT.md)    | 架构、各子系统约定、构建与发布流程 | 贡献者（先读） |
-| [架构决策](docs/adr/README.md)     | 架构决定的背景、内容与后果         | 贡献者         |
-| [使用条款](docs/terms.md)          | 软件性质、责任划分与免责范围       | 使用者         |
-| [隐私条款](docs/privacy.md)        | 数据存放位置与联网去向             | 使用者         |
-| [更新日志](CHANGELOG.md)           | 按版本分节的变更记录               | 贡献者         |
-| [贡献指南](CONTRIBUTING.md)        | 环境准备、提交规范与协作方式       | 贡献者         |
-| [功能边界](docs/what-we-not-do.md) | 明确不做与需先讨论的功能           | 贡献者         |
-| [安全策略](SECURITY.md)            | 漏洞报告渠道、支持范围与安全边界   | 使用者、贡献者 |
+The following guides are in Chinese:
 
-## 贡献者
+- [Contributing](CONTRIBUTING.md) · [Development](docs/DEVELOPMENT.md) · [Architecture decisions](docs/adr/README.md)
+- [Project scope](docs/what-we-not-do.md) · [Changelog](CHANGELOG.md) · [Release guide](docs/RELEASE.md)
 
-Delion Bot 基于 [Dela](https://github.com/Chang-Yo/Dela) 的源码修改，于 2026-11-20 建立独立项目。感谢原作者、上游贡献者和 Delion Bot 的维护者。
+## License and credits
 
-## 许可
+Delion Bot is based on [Dela](https://github.com/Chang-Yo/Dela) and started as a separate project on November 20, 2026. The project code is under [GPL-3.0-or-later](LICENSE). Third-party code and assets retain their original rights and licenses.
 
-本项目以 GNU General Public License v3.0（GPL-3.0-or-later）发布，全文见 [LICENSE](LICENSE)。代码与素材版权归原作者所有。
-
-## 上游赞助鸣谢
-
-您可以前往 “设置 > 关于” 页面为作者提供赞助 🙏
-
-<table>
-  <tr>
-    <td width="80" align="center" valign="middle">
-      <img src="assets/sponsors/FRAMENEO_logo_black.png" width="44" alt="FRAMENEO logo">
-    </td>
-    <td valign="middle">
-      <a href="https://www.frameneo.com/"><strong>FRAMENEO</strong></a><br>
-      曾为上游项目的软件包分发提供 CDN 服务。
-    </td>
-    <td valign="middle">
-      <a href="https://www.frameneo.com/">FRAMENEO Website</a>
-    </td>
-  </tr>
-</table>
+Thanks to the authors and contributors of Dela and Delion Bot. [FRAMENEO](https://www.frameneo.com/) provided package distribution for the upstream project.

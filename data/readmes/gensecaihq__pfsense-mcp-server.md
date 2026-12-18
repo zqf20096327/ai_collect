@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/gensecaihq/pfsense-mcp-server?label=release)](https://github.com/gensecaihq/pfsense-mcp-server/releases/latest)
 [![CI](https://github.com/gensecaihq/pfsense-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/gensecaihq/pfsense-mcp-server/actions/workflows/ci.yml)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-6E56CF.svg)](https://modelcontextprotocol.io)
-[![pfSense API v2.10.2](https://img.shields.io/badge/pfSense%20API-v2.10.2-orange.svg)](https://pfrest.org/)
+[![pfSense API v2.11.1](https://img.shields.io/badge/pfSense%20API-v2.11.1-orange.svg)](https://pfrest.org/)
 [![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3776AB.svg)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-661%20passing-brightgreen.svg)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -39,7 +39,7 @@ Letting an AI change a production firewall is only safe if the details are right
 - Every change goes through a multi-layer guardrail pipeline.
 - CI runs 661 tests on Python 3.11–3.13, plus an end-to-end MCP protocol test.
 
-**Latest release: [v1.1.0](https://github.com/gensecaihq/pfsense-mcp-server/releases/tag/v1.1.0)** · [Changelog](CHANGELOG.md)
+**Latest release: [v1.2.0](https://github.com/gensecaihq/pfsense-mcp-server/releases/tag/v1.2.0)** · [Changelog](CHANGELOG.md)
 
 > [!TIP]
 > Jump to the [Quick Start](#quick-start). Setup takes about two minutes with `uvx`, and you don't need to clone anything. If this project is useful to you, a ⭐ helps others find it.
@@ -69,7 +69,7 @@ Managing a pfSense firewall means clicking through web UI tabs, remembering fiel
 - The config revision is captured before every high-risk change. The response gives the revision ID to restore from **Diagnostics › Backup & Restore › Config History** in the webGUI, or warns explicitly if no revision could be captured.
 - Rate limits on every tool that changes configuration stop a runaway AI loop from flooding your firewall
 - Positive input validation (IP/port/MAC/CIDR) plus path-traversal/XSS screening, and secrets redacted from logs *and* API error responses
-- Wire-format verified against the pfSense REST API v2.10.2 schema by a contract-test layer, so tools send exactly what the API expects
+- Wire-format verified against the pfSense REST API v2.11.1 schema by a contract-test layer, so tools send exactly what the API expects
 
 ## Quick Start
 
@@ -84,7 +84,7 @@ Managing a pfSense firewall means clicking through web UI tabs, remembering fiel
 **Option A: run without cloning (uvx):**
 
 ```bash
-uvx --from git+https://github.com/gensecaihq/pfsense-mcp-server@v1.1.0 pfsense-mcp-server
+uvx --from git+https://github.com/gensecaihq/pfsense-mcp-server@v1.2.0 pfsense-mcp-server
 ```
 
 **Option B: clone for development:**
@@ -108,13 +108,13 @@ Using the installed entry point (Option A):
   "mcpServers": {
     "pfsense": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/gensecaihq/pfsense-mcp-server@v1.1.0", "pfsense-mcp-server"],
+      "args": ["--from", "git+https://github.com/gensecaihq/pfsense-mcp-server@v1.2.0", "pfsense-mcp-server"],
       "env": {
         "PFSENSE_URL": "https://192.168.1.1",
         "AUTH_METHOD": "basic",
         "PFSENSE_USERNAME": "admin",
         "PFSENSE_PASSWORD": "your-password",
-        "PFSENSE_VERSION": "CE_2_8_1",
+        "PFSENSE_VERSION": "CE_2_9_2",
         "PFSENSE_CA_FILE": "/path/to/pfsense-ca.pem"
       }
     }
@@ -129,14 +129,15 @@ Or running from a clone (Option B):
   "mcpServers": {
     "pfsense": {
       "command": "python3",
-      "args": ["-m", "src.main"],
+      "args": ["-m", "pfsense_mcp_server.main"],
       "cwd": "/path/to/pfsense-mcp-server",
       "env": {
+        "PYTHONPATH": "src",
         "PFSENSE_URL": "https://192.168.1.1",
         "AUTH_METHOD": "basic",
         "PFSENSE_USERNAME": "admin",
         "PFSENSE_PASSWORD": "your-password",
-        "PFSENSE_VERSION": "CE_2_8_1",
+        "PFSENSE_VERSION": "CE_2_9_2",
         "PFSENSE_CA_FILE": "/path/to/pfsense-ca.pem"
       }
     }
@@ -233,17 +234,40 @@ See [SECURITY.md](SECURITY.md) for the vulnerability-disclosure policy and deplo
 
 | Version | REST API package | Status |
 |---|---|---|
-| pfSense CE 2.9.0 | [v2.10.2](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.10.2) (latest) | Supported |
-| pfSense CE 2.8.1 | [v2.10.2](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.10.2) (latest) | Verified |
-| pfSense Plus 26.07 | [v2.10.2](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.10.2) (latest) | Supported |
-| pfSense Plus 26.03.1 | [v2.10.2](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.10.2) (latest) | Supported |
-| pfSense Plus 26.03 | [v2.10.2](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.10.2) (latest) | Verified |
-| pfSense Plus 25.11.1 | [v2.10.2](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.10.2) (latest) | Supported |
-| pfSense Plus 25.11 | [v2.7.3](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.7.3) (legacy) | Verified |
-| pfSense CE 2.8.0 | [v2.7.3](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.7.3) (legacy) | Supported |
-| pfSense Plus 24.11 | [v2.7.3](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.7.3) (legacy) | Supported |
+| pfSense CE 2.9.2 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Supported |
+| pfSense CE 2.9.1 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Supported |
+| pfSense CE 2.9.0 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Supported |
+| pfSense Plus 26.07.2 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Supported |
+| pfSense Plus 26.07.1 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Supported |
+| pfSense Plus 26.07 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Supported |
+| pfSense CE 2.8.1 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Works; Netgate EOL |
+| pfSense Plus 26.03.1 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Works; Netgate EOL |
+| pfSense Plus 26.03 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Works; Netgate EOL |
+| pfSense Plus 25.11.1 | [v2.11.1](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.11.1) (latest) | Works; Netgate EOL |
+| pfSense Plus 25.11 | [v2.7.3](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.7.3) (legacy) | Legacy |
+| pfSense CE 2.8.0 | [v2.7.3](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.7.3) (legacy) | Legacy |
+| pfSense Plus 24.11 | [v2.7.3](https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/tag/v2.7.3) (legacy) | Legacy |
 
-Requires the [pfSense REST API v2 package](https://github.com/pfrest/pfSense-pkg-RESTAPI) by [jaredhendrickson13](https://github.com/jaredhendrickson13). Package v2.8.x+ ships builds only for CE 2.8.1 and Plus 25.11.1/26.03/26.03.1; CE 2.9.0 and Plus 26.07 need v2.10.1+; v2.7.3 is the last release with builds for CE 2.8.0 and Plus 24.11/25.11.
+"Supported" follows [Netgate's release table](https://docs.netgate.com/pfsense/en/latest/releases/versions.html): only CE 2.9.x and Plus 26.07.x are currently supported there. **pfSense 26.10** (the single merged edition) is not supported here yet: pkg-RESTAPI has no build for it.
+
+Requires the [pfSense REST API v2 package](https://github.com/pfrest/pfSense-pkg-RESTAPI) by [jaredhendrickson13](https://github.com/jaredhendrickson13). v2.11.1 ships builds for every "latest" row above; CE 2.9.1/2.9.2 and Plus 26.07.1/26.07.2 need v2.11.1+, and CE 2.9.0 / Plus 26.07 need v2.10.1+. v2.7.3 is the last release with builds for CE 2.8.0 and Plus 24.11/25.11.
+
+> **Upstream status (as of 2026-12):**
+> - **pfSense 26.10 merges CE and Plus into one edition**
+>   ([Netgate, "pfSense at 20"](https://www.netgate.com/blog/pfsense-at-20), 2026-10-29).
+>   CE 2.9.x and Plus 26.07.x both upgrade to it directly. Netgate calls the
+>   built-in API "the supported path" for automation built on a third-party
+>   API package, and says the PHP GUI will be removed "with notice, once the
+>   new GUI covers everything it does". No date is given.
+> - **pkg-RESTAPI is in maintenance mode**
+>   ([announcement](https://github.com/pfrest/pfSense-pkg-RESTAPI/discussions/962)).
+>   It still gets bug-fix, security and compatibility releases, but it needs
+>   PHP and stops working once PHP is removed. As of v2.11.1 it has **no
+>   26.10 build**, so this server can't manage 26.10 yet.
+> - This server targets pkg-RESTAPI only. Support for Netgate's built-in API
+>   (e.g. the [`Netgate/pfsense-api`](https://github.com/Netgate/pfsense-api)
+>   OpenAPI spec for the multi-instance management controller) is not yet
+>   planned.
 
 > **Security note:** run REST API package **v2.10.0+**. It fixes a command-injection
 > flaw in the interface-group endpoints
@@ -270,14 +294,14 @@ Three methods supported (configure in `.env`):
 
 **stdio** (default) — for Claude Desktop and Claude Code:
 ```bash
-python3 -m src.main          # from a clone
+PYTHONPATH=src python3 -m pfsense_mcp_server.main   # from a clone
 pfsense-mcp-server           # via the installed console entry point (pip/uvx/pipx)
 ```
 
 **HTTP**: for remote access and multi-client setups. It requires `MCP_API_KEY`, and the server refuses to start with an empty, placeholder or short token.
 ```bash
 export MCP_API_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
-python3 -m src.main -t streamable-http --port 3000
+PYTHONPATH=src python3 -m pfsense_mcp_server.main -t streamable-http --port 3000
 ```
 The HTTP transport is plain HTTP. Put it behind a TLS-terminating reverse proxy before exposing it beyond localhost.
 
@@ -315,7 +339,7 @@ environments that already run one.
 | `PFSENSE_API_KEY` | * | — | REST API key |
 | `PFSENSE_USERNAME` | * | — | pfSense username (for basic/jwt) |
 | `PFSENSE_PASSWORD` | * | — | pfSense password (for basic/jwt) |
-| `PFSENSE_VERSION` | | `CE_2_8_1` | Current: `CE_2_8_1`, `CE_2_9_0`, `PLUS_25_11_1`, `PLUS_26_03`, `PLUS_26_03_1`, `PLUS_26_07`. Legacy (still accepted): `CE_2_8_0`, `PLUS_24_11`, `PLUS_25_11`, `CE_26_03` |
+| `PFSENSE_VERSION` | | `CE_2_9_2` | Current: `CE_2_9_2`, `CE_2_9_1`, `CE_2_9_0`, `PLUS_26_07_2`, `PLUS_26_07_1`, `PLUS_26_07`. Still accepted: `CE_2_8_1`, `PLUS_26_03_1`, `PLUS_26_03`, `PLUS_25_11_1`, `CE_2_8_0`, `PLUS_24_11`, `PLUS_25_11`, `CE_26_03` |
 | `VERIFY_SSL` | | `true` | `false` disables certificate checking entirely — prefer `PFSENSE_CA_FILE` |
 | `PFSENSE_CA_FILE` | | — | PEM file for pfSense's private/self-signed CA, so verification stays on |
 | `API_TIMEOUT` | | `30` | Request timeout in seconds |
@@ -377,10 +401,10 @@ Token savings on representative 30-record results (o200k tokens, lossless; repro
 
 ```bash
 python3 -m pytest tests/ -v          # 661 tests
-python3 -m pytest tests/ --cov=src   # with coverage (~50%)
+python3 -m pytest tests/ --cov=pfsense_mcp_server   # with coverage (~50%)
 ```
 
-The suite includes a **wire-contract layer** (`tests/contract/`) that asserts every tool's payload against the real pfSense REST API v2.10.2 schema (distilled from the upstream OpenAPI spec), so a wrong field name or type is a failing test rather than a silent misconfiguration. CI runs on Python 3.11/3.12/3.13 with `pip-audit` dependency scanning.
+The suite includes a **wire-contract layer** (`tests/contract/`) that asserts every tool's payload against the real pfSense REST API v2.11.1 schema (distilled from the upstream OpenAPI spec), so a wrong field name or type is a failing test rather than a silent misconfiguration. CI runs on Python 3.11/3.12/3.13 with `pip-audit` dependency scanning.
 
 In addition to the in-process suite, an **end-to-end protocol smoke test** drives
 the server over the real MCP wire protocol using the official
@@ -418,14 +442,15 @@ The pin will move to fastmcp 4 once the smoke test also covers sessionless reque
 
 ```
 src/
-  main.py              Entry point (transports, read-only filter, key validation)
-  server.py            FastMCP instance + API client
-  client.py            pfSense REST API v2 HTTP client (retry/backoff, pooling)
-  guardrails.py        Risk classification, confirm gate, rate limit, audit, redaction
-  helpers.py           Validation, parsing, pagination, safety guards
-  models.py            Data models
-  middleware.py        HTTP bearer auth + Origin validation + /health
-  tools/               34 tool modules (332 tools)
+  pfsense_mcp_server/
+    main.py            Entry point (transports, read-only filter, key validation)
+    server.py          FastMCP instance + API client
+    client.py          pfSense REST API v2 HTTP client (retry/backoff, pooling)
+    guardrails.py      Risk classification, confirm gate, rate limit, audit, redaction
+    helpers.py         Validation, parsing, pagination, safety guards
+    models.py          Data models
+    middleware.py      HTTP bearer auth + Origin validation + /health
+    tools/             34 tool modules (332 tools)
 scripts/
   generate_contract.py Regenerate the wire contract from an OpenAPI spec
   generate_token.py    Generate a secure MCP_API_KEY bearer token

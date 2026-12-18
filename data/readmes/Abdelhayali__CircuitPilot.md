@@ -18,6 +18,27 @@ CircuitPilot is an AI-assisted schematic and PCB editor. Describe a circuit in p
 | Projects and interchange | Save portable project files, import EasyEDA or KiCad projects, and export schematic and PCB files for EasyEDA. |
 | Bench tools | Follow a phone assembly guide, review a schematic draft from PCB photos, or ask the open project about pins, voltages, and bring-up steps. |
 
+## Tools
+
+Five tools work on the design that is open (press **Tools** in the app). Each keeps its settings in the design.
+
+- **SimPilot**: circuit simulation. The voltage of every net, the current of every supply rail, gain and filter corners of an analog front end, and how the supplies come up. Op-amps and regulators use simple models; a SPICE netlist can be saved for ngspice or LTspice.
+- **PowerPilot**: battery life from the parts and the share of time asleep, sampling and transmitting, with the changes that would help most. It can also read a USB current meter.
+- **CostPilot**: cost per unit at 10, 100 and 1000 pieces across parts, board, assembly, case and battery, and which lines drive the cost. Board and assembly figures are estimates.
+- **AppPilot**: a phone or web app for your device under your own name, with live plots, recording and firmware update over BLE.
+- **ChipPilot** (experimental): chip design. Write Verilog, run a testbench (Icarus Verilog, with waveforms) and build a GDS layout with cell count, fastest clock, power and the layout checks; a layout viewer shows the result layer by layer. *Full chip* adds the pad ring, bond pads, power ring, metal fill and seal ring on the IHP 130 nm process and runs the sign-off checks (DRC with the foundry's KLayout deck, LVS, antenna, density; Magic DRC optional). You can build with your own process folder, bring your own cells, IO cells and seal ring script, and place your own analog blocks (GDS and LEF). An AI assistant in the tool writes the Verilog and testbench, simulates, fixes and builds; MCP clients drive it with the `chip_*` tools. Simulation and build run on your PC with LibreLane (Yosys, OpenROAD, Magic, KLayout). **Set up** is one click: on Windows the app downloads the tools itself into a private WSL instance (1.5 GB, 5.5 GB on disk; no Docker needed); on Mac and Linux it uses Docker. *Analog mode* simulates and sizes a SPICE netlist on the IHP 130 nm process with ngspice and the foundry's own device models: ready-made tests (gain, bandwidth, noise, CMRR, PSRR, an ECG signal with mains hum and electrode offset, power), targets with pass or fail, curves and a report; the assistant or an MCP client (`chip_analog_sim`) changes sizes until the targets pass. *Make the layout* then draws the block from its netlist with the foundry's device generators and checks it with the foundry's DRC and LVS rules: you get the GDS and LEF of the block, which *Use in the digital design* hands to the Verilog side, so a full chip holds your logic and your analog blocks inside one pad ring. Starting points: ECG amplifier, receiver amplifier, envelope detector, comparator.
+
+## Saving and sync
+
+Projects are stored on your PC (the Windows app) or in the browser (the website and the Android app). Connect your own GitHub repository to keep them the same on every device:
+
+- One side changed: that side is copied. Both changed: nothing is overwritten and you choose which version to keep, or keep both.
+- A rename keeps the folder. A delete is carried to the other devices; the project stays in Deleted projects and in the GitHub history.
+- Every project keeps a long history of earlier versions, with named versions and restore from any save on GitHub.
+- The Windows app writes a daily backup of all projects and can restore a single project from any day.
+
+The rules are in `js/sync.js`. They are tested against a simulated GitHub with several PCs (`node tools/test_sync.mjs`) and in a real browser (`node tools/e2e_saving.mjs`).
+
 ## Get started
 
 ### Online
@@ -91,7 +112,7 @@ PCB Bench scores the design left by the model on 14 tasks: eight new designs and
 
 ## License
 
-CircuitPilot is source-available under the [PolyForm Strict License 1.0.0](LICENSE). See the license for permitted uses and restrictions. For commercial licensing, contact [Abdelhay Ali](mailto:abdelhay@eng.aun.edu.eg). Copyright © 2026 Abdelhay Ali.
+CircuitPilot is source-available under the [PolyForm Strict License 1.0.0](LICENSE). See the license for permitted uses and restrictions. For commercial licensing, contact [Abdelhay Ali](mailto:abdelhay@eng.aun.edu.eg). Copyright © 2026 Abdelhay Ali. Third-party components and tools keep their own licences: see [third-party licences](https://pcbgo.site/third-party-licenses.html).
 
 ## Data sources & licenses
 

@@ -1,6 +1,8 @@
 # Rosetta Valight: faster llama.cpp on AMD RX 470 / RX 580 mining cards (Polaris, Vulkan)
 
-*RX 470 / RX470 · RX 480 / RX480 · RX 570 / RX570 · RX 580 / RX580 · AMD Polaris (gfx803, GCN 4) · llama.cpp Vulkan backend · Mesa RADV · local LLM, stable-diffusion.cpp, image to 3D*
+*RX 470 / RX470 · RX 480 / RX480 · RX 570 / RX570 · RX 580 / RX580 · AMD Polaris (gfx803, GCN 4) · llama.cpp Vulkan backend · Mesa RADV · local LLM, stable-diffusion.cpp, image to 3D, LTX video*
+
+<p align="center"><img src="docs/img/ltx_i2v_husk.gif" width="280" alt="A robot drawing brought to life: LTX-2.5 image-to-video on six RX 470s"><br><sub>Image-to-video from one of our drawings: LTX-2.5 on six RX 470 mining cards, 512x768, 5 s with sound (<a href="docs/LTX_VIDEO.md">how</a>)</sub></p>
 
 **Valight** makes llama.cpp run much faster on **RX 470 / 480 / 570 / 580 (Polaris)** cards, the 8 GB mining cards that fill second-hand markets for next to nothing. It's a set of Vulkan compute kernels and a small hook into llama.cpp's Vulkan backend. Same model files and same answers, just more tokens per second.
 
@@ -57,6 +59,8 @@ Smaller MoE (OLMoE-1B-7B, one card): prompts +21 %, chat +8 %, 16 chats at once 
 | Pixal3D, 1024 with texture | 44 min | **29 min** | 25 min |
 
 (The flow stages alone run 1.5-1.9x faster, 1.8-2.2x with q4_K files; the mesh export at the end is untouched. Results are equivalent but not bit-identical, and q4_K changes them more: see the benchmarks page.)
+
+**And video with sound:** LTX-2.5 22B (text-to-video and image-to-video, with audio) runs on six RX 470s at about 140 W for the whole rig. A 5 s clip at 768x512 went from 22 min to about 6 min with resident models, a draft-and-upscale pass and decoding in a second process. Stock image-to-video needs ~70 GB per card at that size; `sdcpp_patch/ltx_i2v_frame_timesteps.patch` (53 lines, any GPU) brings it back to normal. Recipe and numbers: [docs/LTX_VIDEO.md](docs/LTX_VIDEO.md).
 
 Full tables, caveats and the 3060 comparison: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
@@ -133,6 +137,7 @@ Keep the model loaded (`sd-server`, not one `sd-cli` run per image), otherwise l
 - Skip `--vae-tiling` up to ~1 Mpx if it fits. When you do tile (SDXL at 1024 px, several images per run), add `--vae-tile-size 640 --vae-tile-overlap 0.25`: the default (256 px tiles, half overlap) decodes every pixel about 4 times.
 - For Anima / Qwen-Image / Wan, apply `sdcpp_patch/apply_wan_vae_slice.py`, which makes VAE decode on single images ~2.3x faster on any GPU.
 - On hosts with little RAM, apply `sdcpp_patch/apply_stream_load.py` too: models load in 64 MB pieces instead of whole tensors.
+- For LTX-2.5 image-to-video on 8-12 GB cards, apply `sdcpp_patch/ltx_i2v_frame_timesteps.patch` (`git apply`). See [docs/LTX_VIDEO.md](docs/LTX_VIDEO.md).
 
 ### trellis.cpp (image to 3D)
 

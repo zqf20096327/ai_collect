@@ -74,12 +74,13 @@ ZenArch (say "Zen-Arc") is **a harness, not a model**: a local web cockpit where
 | Give a goal, hand it to a lead session, and get a report with proof | [tasks.md](docs/tasks.md), [delegation.md](docs/delegation.md) |
 | Chat with a Claude Code session or with a local model | [chat.md](docs/chat.md), [local-model.md](docs/local-model.md) |
 | Connect more tools: Paperclip, OpenClaw, ACP, stdio, HTTP and REST bridges | [adapters.md](docs/adapters.md), [openclaw.md](docs/openclaw.md) |
+| Show your shared agents repo (registry, missions, Issues for the board) in the cockpit, read only | [agents-repo.md](docs/agents-repo.md) |
 | Open the cockpit on your phone in your own network, and answer there (off until you pair) | [phone.md](docs/phone.md) |
 | Get and send messages: Telegram, webhooks, one inbox | [channels.md](docs/channels.md), [webhooks.md](docs/webhooks.md) |
 | Set budgets, back up, restore, and forget one session | [budgets.md](docs/budgets.md), [backup.md](docs/backup.md) |
 | Let ZenArch repair itself, learn which repairs work, and share one if you agree | [self-repair.md](docs/self-repair.md) |
 
-**Not tried live yet.** The tests pass on Windows, macOS and Linux, but nobody has used these for real: a physical phone, a real Telegram bot, sharing a repair on GitHub, and the desktop icon and autostart on macOS and Linux. If you try one, [tell us](https://github.com/REZGUI-FOUNDATION/ZenArch/issues/new/choose).
+**Not tried live yet.** The tests pass on Windows, macOS and Linux, but nobody has used these for real: a physical phone, a real Telegram bot, sharing a repair on GitHub, and the desktop icon and autostart on macOS and Linux. If you try one, [tell us](https://github.com/REZGUI-FOUNDATION/ZenArch/issues/new/choose). What was really tried, feature by feature, with dates and evidence: [docs/VERIFIED.md](docs/VERIFIED.md).
 
 ## Why ZenArch
 Your work is spread across many AI tools: coding agents in terminals, agent companies with their own task boards, chat apps, files. Each one asks you to come to it. You lose time switching, and you miss what is waiting for your decision.
@@ -146,7 +147,9 @@ zenarch update      # check for a newer version (only when you run it)
 
 ### Open, stop, icon and autostart
 - `zenarch` starts the server in the background and returns at once; no terminal has to stay open. `--no-open` skips the browser, `--verbose` prints the address, the log file and how to stop. `zenarch serve` keeps the server in the terminal instead.
-- `zenarch stop` stops the background server.
+- `zenarch stop` stops the background server. `zenarch restart` stops it and starts it again on the same port, with the guardian if it had one, and opens no new tab (a page that is open stays signed in).
+- `zenarch tools` looks for the tools already on this PC (Claude Code, Paperclip, OpenClaw, Gemini CLI, OpenCode, Codex CLI) by a loopback address, a command on the PATH and a data folder in your home, and prints a table; `--json` prints JSON. It only reads, never runs a tool and never connects one. The **+** button on the network map (and in Connections) does the same from the cockpit: Search this computer, Add by hand, Install a tool. See [docs/tools-search.md](docs/tools-search.md).
+- `zenarch repair` shows what is wrong and what ZenArch would do about it, or says "All is well." `zenarch repair --yes` runs the repair engine with its usual levels; a repair that asks for your yes is listed as "needs you" and left for the Health page. `--json` prints JSON.
 - The first `zenarch` adds a ZenArch icon and turns on autostart at login. The icon opens the cockpit with no window left open. Windows: desktop and Start menu. Linux: a `.desktop` entry in the menu and on the desktop. macOS: `~/Applications/ZenArch.app`.
 - `zenarch shortcut on` or `off` adds or removes the icon. `zenarch autostart off --yes` stops the start at login (`on --yes` brings it back, `status` shows it). Per user only, no admin rights.
 - Server output goes to `~/.zenarch/logs/server.log`. If ZenArch does not start, the message names that file.
@@ -163,17 +166,17 @@ ZENARCH_CHAT=1 claude --dangerously-load-development-channels server:zenarch
 ```
 On Windows PowerShell: `$env:ZENARCH_CHAT = '1'; claude --dangerously-load-development-channels server:zenarch`. This uses Claude Code **channels, a research preview**; Claude Code shows a warning about development channels. Your own interactive Claude Code, no API key. Details: [docs/chat.md](docs/chat.md).
 
-Or press **New chat** in the chat bar: ZenArch opens that terminal for you, in a folder you pick, and selects the new session when it is chat ready. The first screen asks which assistant you use (Claude Code or a local model).
+Or press **New chat** in the chat bar: ZenArch opens that terminal for you, in a folder you pick, and selects the new session when it is chat ready. The first screen is the connect screen: it looks for your models by itself and connects the best one with one button (Claude Code or a local model).
 
 Chat like a modern chat app: Markdown replies with code copy, file and image attachments, optional voice dictation (off by default, uses your browser's speech service), and open the session's folder from the chat header.
 
-**Or chat with a free local model.** ZenArch works with Claude Code (via channels) and with free local models through your own OpenAI-compatible gateway on this computer (for example FreeLLMAPI, OmniRoute, Ollama or LM Studio; none is official). Pick "Local model" on the welcome card or in Settings, enter the loopback address, test it and choose a model. Off by default; loopback addresses only; the key stays in your ZenArch folder. Details: [docs/local-model.md](docs/local-model.md).
+**Or chat with a free local model.** ZenArch works with Claude Code (via channels) and with free local models through your own OpenAI-compatible gateway on this computer (for example FreeLLMAPI, OmniRoute, Ollama or LM Studio; none is official). The connect screen finds them by itself (nobody types an address), chooses the best one and connects it in one step; it also opens from the status pill in the top bar and from Settings. Off by default; loopback addresses only; the key stays in your ZenArch folder. Details: [docs/local-model.md](docs/local-model.md).
 
 ### Requirements
 - Node.js 24 or newer.
 - Windows 10 or 11, macOS, or Linux.
 - A modern browser.
-- Memory: the goal is under 200 MB idle; `npm run measure:memory` measured about 102 MB for the server on the demo data. The guardian, a small second process that starts the server again after a crash, comes on top: both together took about 160 MB on our Windows test PC.
+- Memory: the goal is under 500 MB idle; `npm run measure:memory` measured about 102 MB for the server on the demo data. The guardian, a small second process that starts the server again after a crash, comes on top: both together took about 160 MB on our Windows test PC.
 - Disk: the package is about 1 MB (about 2.7 MB unpacked), from `npm pack`, plus one dependency (zod).
 - For chat: Claude Code (channels, a research preview) or a local OpenAI-compatible gateway. Claude Code also shows your real sessions.
 - Optional: a local agent company (Paperclip is the first adapter), for the orchestrator view.

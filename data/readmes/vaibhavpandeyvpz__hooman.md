@@ -16,9 +16,9 @@
     <a href="https://github.com/vaibhavpandeyvpz/hooman/commits/main"><img src="https://img.shields.io/github/last-commit/vaibhavpandeyvpz/hooman" alt="GitHub last commit" /></a>
   </p>
   <p>
-    <img src="docs/public/screenshots/ask-mode.png" alt="Hooman CLI" width="480" />
-    <img src="docs/public/screenshots/agent-mode.png" alt="Hooman in VS Code" width="640" />
-    <img src="docs/public/screenshots/daemon-command.png" alt="Hooman daemon dashboard" width="640" />
+    <img src="docs/public/screenshots/ask-mode.png" alt="Hooman Ask mode explaining how to count unread books in JavaScript" width="640" />
+    <img src="docs/public/screenshots/agent-mode.png" alt="Hooman Agent mode reviewing a reading progress function in VS Code" width="800" />
+    <img src="docs/public/screenshots/daemon-command.png" alt="Hooman daemon showing idle, running and disposed book club sessions" width="800" />
   </p>
   <p>
     <strong><a href="https://vaibhavpandey.com/hooman/">Website</a></strong> ·
@@ -53,75 +53,9 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/vaibhavpandeyvpz/hooman/main/install.ps1 | iex
 ```
 
-Or skip the installer and run `npx hoomanjs` / `bunx hoomanjs`, or install with `npm i -g hoomanjs` / `bun add -g hoomanjs`. On first run (when `~/.hooman/config.json` is missing), a **setup** wizard asks for an inference provider and search; then chat starts. Re-run anytime with `hooman setup`. Full walkthrough: [Getting Started](https://vaibhavpandey.com/hooman/getting-started/).
+You can also run `npx hoomanjs` or `bunx hoomanjs`, install globally with `npm i -g hoomanjs` or `bun add -g hoomanjs`, or use [Docker](https://vaibhavpandey.com/hooman/guides/docker/).
 
-### Docker
-
-The multi-architecture image includes Node.js 24, the latest npm, Bun/`bunx`, uv/`uvx`, Go, Git, ripgrep, native build tools, and Playwright Chromium for JavaScript, Python, Go, and browser-based workflows. `hooman chat` is the default command.
-
-```bash
-docker run --rm -it \
-  --ipc=host \
-  -v hooman-data:/home/hooman/.hooman \
-  -v "$PWD:/workspace" \
-  ghcr.io/vaibhavpandeyvpz/hooman:latest
-```
-
-Run `setup` once to create `config.json` in the `hooman-data` volume. To use existing host configuration instead, mount it read-write with `-v "$HOME/.hooman:/home/hooman/.hooman"`. The container runs as the non-root `hooman` user (UID/GID 1000), and its working directory is `/workspace`; mount a project there so Hooman can operate on it.
-
-Pass another CLI command after the image name when needed:
-
-```bash
-docker run --rm ghcr.io/vaibhavpandeyvpz/hooman:latest --version
-docker run --rm -it -v hooman-data:/home/hooman/.hooman ghcr.io/vaibhavpandeyvpz/hooman:latest setup
-docker run --rm -i -v hooman-data:/home/hooman/.hooman -v "$PWD:/workspace" ghcr.io/vaibhavpandeyvpz/hooman:latest exec "Summarize this repository"
-```
-
-Stable release tags publish `latest`, the full version and major/minor tags. Alpine is not used because Hooman's Playwright browser features require glibc and do not support Alpine's musl runtime.
-
-## Passwords and secrets in VS Code
-
-Run **Hooman: Manage passwords and secrets** from the Command Palette or the Hooman settings menu. Search the same entries used by the CLI, edit metadata, replace values in a masked prompt or delete with confirmation. Copy places the value on the system clipboard. For agent-assisted entry, see [Passwords and secrets](https://vaibhavpandey.com/hooman/guides/credentials/), [Browser use](https://vaibhavpandey.com/hooman/guides/browser/) and [Computer use](https://vaibhavpandey.com/hooman/guides/computer/).
-
-## OS secrets
-
-Use `hooman secret` to manage values in Hooman’s OS credential store. A bare name such as `github_token` means `secret:github_token`. Use a qualified `service:name` to access another service’s entries, including those saved through masked prompts.
-
-```bash
-hooman secret create github_token
-hooman secret list
-hooman secret search github
-hooman secret get secret:github_token
-hooman secret update github_token
-hooman secret delete github_token
-```
-
-Create and update accept hidden input or stdin. They strip one trailing line ending from piped input. Create rejects existing entries, and update requires an existing entry. List and search print qualified names only. Search ignores case. Get writes the value to stdout without a trailing newline. Delete takes effect immediately. The internal encryption key is excluded from these commands.
-
-Library users can instantiate `SecretService` with an optional `SecretBackend`. The default backend opens the OS vault lazily. Pass a secret service to `new CryptService(service)` to use that vault for encryption. Use the same context string for `encrypt(value, context)` and `decrypt(ciphertext, context)`.
-
-## Local passwords
-
-Use a unique, non-sensitive name for each login. Names, optional usernames, and app names are stored in plaintext and support case-insensitive substring search. Plain list and search print only entry names. `hooman passwd list --json` includes usernames and apps. In Agent mode, `search_credentials` searches the same fields and qualified OS secret names. Omit `source_type` to search both stores or set it to `password` or `secret`. Each match provides `source_type` and `source` for `fill_credential` without returning credential values. With shell tools enabled, `fill_credential` takes `target_type` (`desktop_app` or `browser`), `target`, `source_type` (`password` or `secret`), and `source` (the saved name). Supply `field` (`username` or `password`) only for a password entry. Each call fills one field and returns only its status.
-
-```bash
-hooman passwd create work/github --username alice --app GitHub
-hooman passwd list
-hooman passwd search git
-hooman passwd get work/github
-hooman passwd get work/github --field username
-hooman passwd get work/github --field app
-hooman passwd update work/github --username alice-work
-hooman passwd update work/github --clear-app
-hooman passwd update work/github
-hooman passwd delete work/github
-```
-
-Create and update without field options read a password from a hidden prompt or stdin, removing one trailing line ending from piped input. Updating a username or app keeps the password unchanged unless you add `--password`. Use `--clear-username` or `--clear-app` to remove an optional field. By default, get writes the decrypted password to stdout without adding a newline. Avoid logging its output. Delete takes effect immediately.
-
-Hooman stores AES-256-GCM encrypted passwords in `~/.hooman/hooman.db` (or under `HOOMAN_HOME`). Hooman applies bundled Prisma migrations automatically when opening this shared database. Hooman loads the shared encryption key only when encrypting or decrypting a value and caches it for the process lifetime. When first encrypting a password in an empty vault, it generates a random 256-bit key if needed and saves it in the OS credential store. The key is shared across Hooman home directories for the same OS account. Keep the original key when migrating or restoring the database. Losing it makes the saved passwords unreadable.
-
-Library users can call `await PasswordService.open()` for Prisma with SQLite or pass a custom `PasswordBackend` to `open(backend)`. The service handles encryption before writes and decryption after reads. Call `await service.close()` when finished.
+Run `hooman` after installation. On first launch, choose an inference provider and optionally set up web search. Run `hooman setup` to change these choices later. See [Getting started](https://vaibhavpandey.com/hooman/getting-started/) for a walkthrough.
 
 ## Why Hooman
 
@@ -132,17 +66,16 @@ Library users can call `await PasswordService.open()` for Prisma with SQLite or 
 
 ## Features
 
-- **Providers:** `anthropic`, `azure`, `bedrock`, `google`, `groq`, `llama-cpp`, `minimax`, `mlx`, `moonshot`, `ollama`, `openai`, `openrouter`, `xai` — see [Models](https://vaibhavpandey.com/hooman/guides/configuration/models/)
-- **Modes:** `agent` / `plan` / `ask` / `design` plus a separate Yolo auto-approve toggle — see [Modes](https://vaibhavpandey.com/hooman/guides/modes/) and [Design](https://vaibhavpandey.com/hooman/guides/modes/design/)
-- **Computer use:** the built-in `hooman-computer-use` skill uses [Agent Browser](https://agent-browser.dev/) for browser workflows and [Agent Desktop](https://github.com/vercel-labs/agent-desktop) for desktop GUI tasks. In Agent mode, the `browser` tool batches actions in a named session and shows a page border, cursor and field highlights on desktop. With Chrome for Testing or extension-enabled Chromium, a native blue **Hooman** tab group follows the active tab in the dedicated browser. Pinned tabs and existing groups are left alone. If the group is missing, run `agent-browser install` to install Chrome for Testing and start a fresh session. Set `AGENT_BROWSER_HEADED=false` before starting Hooman for headless operation and clean captures. Linux without a display defaults to headless.
-  To reuse an authorized Chrome profile, list profiles with `commands: [["profiles"]]` and pass its `directory` as `profile` when starting a new browser session. An absolute path selects a dedicated persistent profile. Continue with the same session and `reuse: true`, omitting `profile`.
-  The `computer` tool batches native app actions using accessibility controls. It starts a session with tracing off, displays a Hooman cursor and control highlights where supported, and shares its session with `fill_credential`. Ending the session leaves the application open.
-- **MCP:** `stdio`, `streamable-http`, `sse` with OAuth (DCR + CIMD), lazy tool discovery, and `hooman daemon` channels — see [MCP](https://vaibhavpandey.com/hooman/guides/mcp/)
-- **Skills:** nine built-ins covering coding, design, browser and desktop use, credentials, session history, configuration, MCP, channels and skill management, `~/.hooman/skills`, and project-local `.hooman/skills` — see [Skills](https://vaibhavpandey.com/hooman/guides/skills/)
-- **Tools:** filesystem (respects `.gitignore`), ripgrep `grep`, background shell (`run_in_background` / `shell_output` / `shell_stop`), `ask_user`, and read-only `launch_subagent` kinds — see [Tools](https://vaibhavpandey.com/hooman/guides/tools/)
-- **Masked credentials:** Hooman uses [credicrypt](https://github.com/vaibhavpandeyvpz/credicrypt) to store masked answers in Windows Credential Manager, macOS Keychain, or Linux Secret Service (requires a D-Bus session and an unlocked provider). Pass `secret_name` to `ask_user` to save or replace a credential. For example, `github_token` is saved under service `ask_user` and returned as `ask_user:github_token`. Pass that full name as `source` to `fill_credential` with `source_type` set to `secret` across sessions. Names are visible in tool history. Run `hooman secret delete ask_user:github_token` to remove the saved copy. Revoke the token separately at its provider. The corresponding native vault key is `hooman:ask_user:github_token`. Colons are reserved in service and secret names. If the vault is unavailable, masked input fails without writing a file.
-- **Desktop notifications:** Local interactive `hooman chat` and `hooman exec` runs send branded alerts for questions, approvals, and completed turns. Use `hooman chat --quiet` or `hooman exec --quiet "prompt"` to disable only the alerts. Redirected, CI, and SSH runs stay quiet. VS Code uses the same core sender, only when its window is unfocused. On macOS 13+, Hooman downloads and caches a pinned, verified copy of Alerter in the background on the first alert eligible for **Show**. Alerter uses the Hooman icon and offers **Show**, **Review approval**, or **Answer in Hooman**. These actions bring VS Code or a recognized terminal app to the front; replies and approvals stay in Hooman. If Alerter is unavailable, Hooman falls back to an informational alert. Windows and Linux use `node-notifier` when available, with native fallbacks.
-- **VS Code:** native chat panel with Mermaid, plan checklists, Changes keep/undo, fork/copy, turn revert, and background-terminals strip — see [VS Code](https://vaibhavpandey.com/hooman/guides/vscode/)
+- [Models](https://vaibhavpandey.com/hooman/guides/configuration/models/) — run locally, connect to a hosted provider like [Google](https://vaibhavpandey.com/hooman/guides/configuration/models/google/), or use an OpenAI-compatible endpoint.
+- [Modes](https://vaibhavpandey.com/hooman/guides/modes/) — switch between Agent, Plan, Ask and [Design](https://vaibhavpandey.com/hooman/guides/modes/design/).
+- [Voice chat](https://vaibhavpandey.com/hooman/guides/voice/) — dictate requests, steer a running task and hear replies in the CLI or VS Code. While listening, Hooman can share window titles and screenshots by default.
+- [Browser](https://vaibhavpandey.com/hooman/guides/browser/) and [desktop](https://vaibhavpandey.com/hooman/guides/computer/) automation — navigate pages, interact with apps and fill forms.
+- [Passwords and secrets](https://vaibhavpandey.com/hooman/guides/credentials/) — manage encrypted logins and OS vault entries, then [reference secrets in configuration](https://vaibhavpandey.com/hooman/guides/credentials/#use-secrets-in-configuration).
+- [MCP](https://vaibhavpandey.com/hooman/guides/mcp/) — connect local and remote tools, authenticate with OAuth and automate channels with `hooman daemon`.
+- [Skills](https://vaibhavpandey.com/hooman/guides/skills/) — use built-in workflows or add your own for a project or user account.
+- [Tools](https://vaibhavpandey.com/hooman/guides/tools/) — search files, run background commands and delegate read-only tasks to subagents.
+- [Desktop notifications](https://vaibhavpandey.com/hooman/guides/cli/#desktop-notifications) — get alerts for questions, approvals and completed turns.
+- [VS Code](https://vaibhavpandey.com/hooman/guides/vscode/) — chat, track plans, review edits and manage background terminals in the editor.
 
 See the [full documentation](https://vaibhavpandey.com/hooman/) for CLI commands, configuration, provider setup, and more.
 
@@ -155,6 +88,7 @@ See the [full documentation](https://vaibhavpandey.com/hooman/) for CLI commands
 ```bash
 npm install
 npm run dev -- --help    # run the CLI with tsx
+npm run lint             # ESLint for TypeScript, including the VS Code extension
 npm run typecheck        # tsc --noEmit
 npm run build            # tsc + copy bundled assets to dist/
 ```

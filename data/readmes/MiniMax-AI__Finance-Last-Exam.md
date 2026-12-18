@@ -86,7 +86,7 @@ We release **5 open-source scenarios × 2 paired prompt tracks (`short` / `long`
 | **Maotai Valuation** | PE & Fundamental Research | [`short`](./public_tasks/maotai-valuation-short/) · [`long`](./public_tasks/maotai-valuation-long/) | `zh-CN` | 2 (`q1→q2`) | 212 | 6 (`Q1-01..03`, `Q2-01..03`) |
 | **Samsonite China Survey** | Strategy Consulting & CDD | [`short`](./public_tasks/samsonite-china-survey-short/) · [`long`](./public_tasks/samsonite-china-survey-long/) | `zh-CN` | 1 | 4 | 6 (`M1–M6`) |
 | **US Mega-Cap Earnings** | Asset Management & Risk | [`short`](./public_tasks/us-megacap-earnings-short/) · [`long`](./public_tasks/us-megacap-earnings-long/) | `en/zh` | 1 | 72 | 3 (`G03`, `S01a`, `S16`) |
-| **CN Redemption Shock** | Asset Management & Risk | [`short`](./public_tasks/cn-redemption-shock-short/) · [`long`](./public_tasks/cn-redemption-shock-long/) | `en/zh` | 1 | 35 | 3 (`R05b`, `R09b`, `R14`) |
+| **CN Redemption Shock** | Asset Management & Risk | [`short`](./public_tasks/cn-redemption-shock-short/) · [`long`](./public_tasks/cn-redemption-shock-long/) | `en/zh` | 1 | 35 | `short`: 2 (`R02`, `R06a`) · `long`: 3 (`R05b`, `R09b`, `R14`) |
 | **Canada Commercial Auto** | Insurance & Actuarial | [`short`](./public_tasks/canada-commercial-auto-actuarial-short/) · [`long`](./public_tasks/canada-commercial-auto-actuarial-long/) | `en` | 1 | 21 | 6 (`G1–G6`) |
 
 ```bash

@@ -2,14 +2,7 @@
 
 # HashGentic
 
-**A Rust coding agent for your terminal, with motion graphics and offline voice.**
-
-<a href="https://github.com/Hash-7777/HashGentic-CLI/stargazers"><img alt="Star on GitHub" src="https://img.shields.io/github/stars/Hash-7777/HashGentic-CLI?style=flat-square&amp;color=8b6d2c&amp;labelColor=373e47&amp;logo=github&amp;logoColor=ffffff&amp;label=Star"></a>
-<a href="https://github.com/Hash-7777/HashGentic-CLI/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-238636?style=flat-square&amp;logo=github&amp;logoColor=ffffff"></a>
-<a href="#quick-start"><img alt="Quick start" src="https://img.shields.io/badge/Quick%20start-373e47?style=flat-square&amp;logo=gnubash&amp;logoColor=ffffff"></a>
-<a href="docs/GUIDE.md"><img alt="Guide" src="https://img.shields.io/badge/Guide-373e47?style=flat-square&amp;logo=readthedocs&amp;logoColor=ffffff"></a>
-<a href="https://github.com/Hash-7777/HashGentic-CLI/issues"><img alt="Issues" src="https://img.shields.io/badge/Issues-373e47?style=flat-square&amp;logo=github&amp;logoColor=ffffff"></a>
-<a href="CONTRIBUTING.md"><img alt="Contribute" src="https://img.shields.io/badge/Contribute-373e47?style=flat-square&amp;logo=git&amp;logoColor=ffffff"></a>
+**A terminal coding agent written in Rust. Work with a local model or a cloud provider.**
 
 <a href="https://github.com/Hash-7777/HashGentic-CLI/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Hash-7777/HashGentic-CLI?style=flat-square&amp;color=2d333b&amp;labelColor=373e47&amp;label=release"></a>
 <a href="https://github.com/Hash-7777/HashGentic-CLI/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Hash-7777/HashGentic-CLI/ci.yml?style=flat-square&amp;labelColor=373e47&amp;logo=githubactions&amp;logoColor=ffffff&amp;branch=main&amp;label=CI"></a>
@@ -19,39 +12,16 @@
 
 <img src="docs/assets/hero.svg" width="100%" alt="Two HashGentic terminal views showing a code change and the voice language and accent picker.">
 
-<a href="https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.5/hashgentic-v1.2.5-macos.tar.gz"><img alt="macOS" src="https://img.shields.io/badge/macOS-2d333b?style=flat-square&amp;logo=apple&amp;logoColor=ffffff"></a>
-<a href="https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.5/hashgentic-v1.2.5-linux.tar.gz"><img alt="Linux" src="https://img.shields.io/badge/Linux-2d333b?style=flat-square&amp;logo=linux&amp;logoColor=ffffff"></a>
-<a href="https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.5/hashgentic-v1.2.5-windows.zip"><img alt="Windows" src="https://img.shields.io/badge/Windows-2d333b?style=flat-square"></a>
-<a href="#motion-graphics"><img alt="Motion graphics" src="https://img.shields.io/badge/Motion%20graphics-373e47?style=flat-square&amp;logo=ffmpeg&amp;logoColor=ffffff"></a>
-<a href="#offline-voice"><img alt="Offline voice" src="https://img.shields.io/badge/Offline%20voice-373e47?style=flat-square&amp;logo=audiomack&amp;logoColor=ffffff"></a>
-<a href="#build-from-source"><img alt="Build from source" src="https://img.shields.io/badge/Build%20from%20source-373e47?style=flat-square&amp;logo=rust&amp;logoColor=ffffff"></a>
+[Install](#quick-start) · [Downloads](#downloads) · [Coding](#code-you-can-review) · [Motion graphics](#motion-graphics) · [Offline voice](#offline-voice) · [Documentation](docs/README.md)
 
 </div>
 
-Ask HashGentic to fix a bug, turn a release into a motion graphic, or record a voiceover from a script. You can review the code, the frames and the narration in the same project.
-
-Bring a local model or connect a cloud provider with your own key. The agent asks before making changes by default. The standalone narrator works offline with a voice pack, even without a chat model.
-
 ## Quick start
-
-Choose one archive for your system. On macOS and Linux, use the folder for your processor.
-
-| macOS | Linux | Windows |
-| :---: | :---: | :---: |
-| [Download .tar.gz](https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.5/hashgentic-v1.2.5-macos.tar.gz) | [Download .tar.gz](https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.5/hashgentic-v1.2.5-linux.tar.gz) | [Download .zip](https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.5/hashgentic-v1.2.5-windows.zip) |
-| Apple silicon or Intel | ARM64 or x86-64 | x86-64 |
-
-The builds are unsigned and macOS builds are unnotarized. See the [release notes](docs/release-notes/v1.2.5.md) for manual installation and verification.
-
-<details>
-<summary><b>Install or update from the terminal</b></summary>
-
-The installers download the latest release, check its SHA-256 digest and print the install path. You may need to reopen your terminal.
 
 **macOS and Linux**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Hash-7777/HashGentic-CLI/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Hash-7777/HashGentic-CLI/main/scripts/install.sh | HASHGENTIC_INSTALL_DIR="$HOME/.cargo/bin" sh && export PATH="$HOME/.cargo/bin:$PATH"
 ```
 
 **Windows PowerShell**
@@ -60,23 +30,52 @@ curl -fsSL https://raw.githubusercontent.com/Hash-7777/HashGentic-CLI/main/scrip
 irm https://raw.githubusercontent.com/Hash-7777/HashGentic-CLI/main/scripts/install.ps1 | iex
 ```
 
-To uninstall, remove the executable at the printed path. Keep `~/.hashgentic/` to retain your settings and history.
+Then type `hashgentic` in the same terminal.
 
-</details>
+If the target is already on your path and reports the same or a newer stable version, the installer skips the archive transfer.
 
-Open a terminal in your project and run the following command.
+### Downloads
 
-```sh
-hashgentic -C .
-```
+**One processor, four [offline voices](#offline-voice).** The Apple silicon archive measured **81.63 MB** in a local 1.5.1 build, down **84.4%** from 522.69 MB. The older Mac and Linux archives each bundled two executables and two copies of the voice data. Version 1.5.1 ships one executable with compressed neural weights.
 
-Choose a model on first launch. For local work, start [Ollama](https://ollama.com) or LM Studio and select an available model. For cloud work, choose **add your key** under your provider.
+| System | Processor | 1.5.0 download | 1.5.1 archive limit |
+| --- | --- | ---: | ---: |
+| macOS | Apple silicon | 522.69 MB | < 100.67 MB |
+| macOS | Intel | 522.69 MB | < 100.67 MB |
+| Linux | x86-64 | 521.22 MB | < 100.67 MB |
+| Linux | ARM64 | 521.22 MB | < 100.67 MB |
+| Windows | x86-64 | 261.30 MB | < 100.67 MB |
+
+The [packaging check](scripts/bundle-release.py) caps each archive at 96 MiB. Sizes above use decimal MB. The installer follows the [latest published release](https://github.com/Hash-7777/HashGentic-CLI/releases/latest). If it prints `v1.5.0`, the larger download still applies.
+
+Unsure which Mac you have? Open **About This Mac** and look for **Chip** or **Processor**. On Linux, run `uname -m`. Choose ARM64 for `aarch64`.
+
+The binaries are unsigned and macOS builds are unnotarized. See the [release notes](docs/release-notes/v1.5.1.md) for manual installation.
+
+### First chat
+
+Run `hashgentic` for chat or `hashgentic -C .` in a project folder. Choose a model with `/model`. A cloud provider receives the context you share. For offline work, choose a local model.
+
+| To do this | In the terminal |
+| --- | --- |
+| Search without project context | `/web QUERY` |
+| Open a folder | `/project PATH`, then type `yes` at the prompt |
+| Return from web search | `/project` |
+| Inspect a saved plan locally | `/tracker` |
+| Send the plan and recorded paths to the model | `/resume` |
+| Start fresh and clear folder access | `/new` |
+
+Files stay closed until you approve a project for the chat. The terminal then opens or creates `HashGentic tracker.md` in that folder. Review the [tracker behavior](docs/GUIDE.md#project-checklist) and [privacy limits](docs/SECURITY.md#project-tracker).
 
 ## Code you can review
 
 > Find out why the cart total changes after a refresh. Reproduce it with a test, show me the patch and run the checkout tests.
 
-HashGentic reads the relevant files and shows the proposed edits. With **Prove with tests** enabled, it checks test-relevant changes using the project runner. Review the command and its result, use `/undo` to reverse an edit, or press `Shift+Tab` to change permissions.
+Review the proposed diff before accepting an edit in manual mode. With **Prove with tests** enabled, HashGentic runs the project checks after test-relevant edits. Read the result in the terminal and use `/undo` to reverse a file edit.
+
+For longer jobs, follow the checklist above the prompt. The agent adjusts its tools and planning guidance to the task and model. Small models receive less file content up front.
+
+**Project commands** require the macOS sandbox or Linux bubblewrap. On Windows you can read and edit approved files, but project shell commands are unavailable. Headless project work requires `-C PATH`.
 
 <details>
 <summary>See a file change and its test result</summary>
@@ -85,32 +84,35 @@ HashGentic reads the relevant files and shows the proposed edits. With **Prove w
 
 <img src="docs/assets/screen-proven.svg" width="100%" alt="The finished run shows the test command and its result.">
 
-The two windows at the top and these examples use sample project data drawn by [the screen renderer](tests/readme_art.rs).
+The screenshots use sample project data drawn by [the screen renderer](tests/readme_art.rs).
 
 </details>
 
-The agent uses a JavaScript project's package manager declaration or lockfile to select its test command. For repository work it gets guidance on inspecting staged changes, preserving unrelated edits and checking CI against the exact commit.
+For scripts, pass the folder explicitly. This example requests a read-only review.
+
+```sh
+hashgentic -C . -p "Review the checkout tests and list missing edge cases."
+```
 
 ## Motion graphics
 
 > Turn the release into a 15-second film. Start with the finished feature, follow one interaction and end on the release name. Show me the first cut before exporting a vertical version.
 
-The agent can consult 16 short filmmaking chapters as it works, from planning the opening shot to checking the final mix.
+1. **Compose** the scene on a local canvas. Set the timing for text, artwork and camera moves. Compose the vertical version separately to keep the subject in frame.
+2. **Review** the frames before and after each cut. Preview a short range and supply expected states at key times to catch a missing label or a check mark that moves to the wrong row.
+3. **Export** with a local Chromium browser. Choose GIF or PNG for silent output. Movie encoding uses FFmpeg. Follow progress in the terminal and press `Ctrl+K` to cancel.
 
-**Compose.** HashGentic prepares a local canvas page. Use its drawing kit for timed text, layered artwork, easing and camera moves. Compose the vertical version separately so the subject stays legible.
+When a film needs a missing tool, HashGentic shows the proposed installation command and asks permission. You run any administrator commands yourself.
 
-**Review.** Pick stills around the reveal or preview a short frame range. A brief and take number can suggest a palette, typography, tempo and camera moves. Sampled frame checks use the image and declared text boxes and effects. Supply expected states for the chosen times to flag the first sampled mismatch, such as a checked item losing its check when a list moves.
+### Music and sound design
 
-**Export.** Choose from 14 presets, including 1080p, 4K, vertical, square, transparent ProRes, WebM and GIF. A supported browser renders frames locally. `ffmpeg` encodes the movie. Add a local WAV for sound, follow progress in the terminal and press `Ctrl+K` to cancel.
+> Compose an original five-second cue. Let a three-note pluck answer the opening line, then land a low drum on the reveal. Keep the voice clear and give me the individual tracks.
+
+The agent can write an editable score, sync hits to named moments and mix a local narration WAV. Each take gets a new folder with separate stems, a mastered mix and chapter timings. Caption times derived from the script are estimates. The [music guide](src/motion/kit/guide/music.md) includes a playable example.
 
 ## Offline voice
 
-Turn a text file into a mastered **48 kHz, 24-bit stereo WAV**. The Rust engine synthesizes speech locally. Download the pack for your narrator and extract its folders into `~/.hashgentic/voices/`.
-
-| Voice pack | Language and accent |
-| --- | --- |
-| [US English](https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.0/hashgentic-english-voice-pack.zip) | `en-us` US English |
-| [Additional voices](https://github.com/Hash-7777/HashGentic-CLI/releases/download/v1.2.0/hashgentic-additional-voice-packs.zip) | `en-gb` British English · `es-es` Spanish from Spain · `it-it` Italian |
+The built-in speech engine supports **US English**, **British English**, **Spanish from Spain** and **Italian**. Narration works offline without a chat model or an account. It writes a **48 kHz, 24-bit stereo WAV**.
 
 Save a few lines as `script.txt` and choose a new filename for the audition.
 
@@ -118,20 +120,12 @@ Save a few lines as `script.txt` and choose a new filename for the audition.
 hashgentic --voice en-us --voice-sample script.txt --voice-output narration.wav
 ```
 
-The CLI reports loudness and true peak. Mastering targets −14 LUFS with a −1 dBTP ceiling. Match the script language to the chosen voice and check unusual names before the full take.
+Use `en-gb`, `es-es` or `it-it` to switch narrators. Try `--voice-pace 0.95` for a slower read. Mastering targets −14 LUFS with a −1 dBTP ceiling.
+
+Run `hashgentic --capabilities` to check local media support and `hashgentic --voice-credits` for attribution.
 
 <details>
-<summary>Adjust pace or use a different pack location</summary>
-
-- Pass `--voice-pace 0.95` for a slightly slower read. The range is 0.80 to 1.20.
-- Set `HASHGENTIC_VOICE_ROOT` to the parent folder of all voice packs.
-- Pass `--voice-pack /path/to/locale-folder` for a single run.
-
-</details>
-
-### Direct the performance
-
-The interactive agent asks for the language and accent before synthesis. The CLI requires `--voice`. The narrator adds pauses for questions, ellipses and paragraphs, and softens strong sibilants before mastering.
+<summary><b>Direct the performance with delivery cues</b></summary>
 
 Keep the script plain for a neutral read. To change delivery, start a line with a cue. It stays active until the next cue.
 
@@ -146,6 +140,8 @@ You can also use `[warm]`, `[calm]`, `[excited]`, `[hesitant]`, `[sad]` and `[ur
 
 Cues guide pacing and pauses during synthesis. Directed US English also adjusts word stress and vowel length. The narrator keeps its own pitch and timbre. Expect subtle shifts in delivery. Write reactions as spoken words. For laughter or gasps, supply a recording. Reserve square brackets for cues.
 
+</details>
+
 ## Built in Rust
 
 One compiled executable runs the terminal interface, agent, scene tools and speech engine. The asynchronous event loop keeps the screen responsive while commands run. The crate forbids unsafe Rust in its own code.
@@ -155,24 +151,16 @@ One compiled executable runs the terminal interface, agent, scene tools and spee
 
 - **Models.** A cloud provider receives the context sent to it. Use a local model for offline tasks. Web tools need a connection.
 - **Credentials.** Saved keys live in `~/.hashgentic/keys.toml` without encryption. You can supply them through the environment instead.
-- **Commands.** The sandbox uses macOS system facilities or Linux bubblewrap. Windows has no equivalent sandbox in HashGentic. Review commands and read the [security guide](docs/SECURITY.md).
+- **Commands.** Review commands before approval. See the [security guide](docs/SECURITY.md).
 
 </details>
 
 <details>
 <summary><b>More tools in the terminal</b></summary>
 
-Work with documents, spreadsheets, slides and PDFs. Inspect images, sample video frames with `ffmpeg`, search the web or investigate disk usage. The [user guide](docs/GUIDE.md) covers commands, model setup, themes and connected devices.
+Work with documents, spreadsheets, slides and PDFs. Inspect images, request up to twelve video timestamps per read with FFmpeg, search the web or investigate disk usage. The [user guide](docs/GUIDE.md) covers commands, model setup, themes and connected devices.
 
 </details>
-
-## Build from source
-
-With a current Rust toolchain, install the latest code from `main`.
-
-```sh
-cargo install --locked --git https://github.com/Hash-7777/HashGentic-CLI
-```
 
 [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 

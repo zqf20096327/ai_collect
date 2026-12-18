@@ -75,6 +75,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- CWAGraph: Retrieving What Was Never Explicitly Identified in Graph-Based RAG [paper](https://arxiv.org/abs/2612.27273) — Adds scope and exception reasoning to GraphRAG for regulatory QA. The food-safety regulations subset of SetQA contains 231 questions built from 373 regulatory articles; the method scored 64.3 versus 32.3 for the strongest baseline on this subset.
+
 - Hierarchical Encoders Outperform Large Language Models on Speaker and Role Attribution in Court Judgments [paper](https://arxiv.org/abs/2612.26491) — Uses a hierarchical encoder to distinguish speaker and rhetorical role in Indian court judgments for legal RAG. On 200 held-out judgments, corpus-weighted Core-4 F1 was 88.15% versus 83.38% for Claude Sonnet 5.5; this is attribution performance, not end-to-end legal QA.
 
 - SPECTER3: Embeddings for Scientific Search and Patent Retrieval [paper](https://arxiv.org/abs/2612.23488) — Trains language-model embeddings for scientific papers and patents, with a separate evaluation of patent retrieval including prior-art tasks. SPECTER3-large reached 0.969 nDCG@10 on PatenTEB, below the specialist baseline at 0.983; retrieval is not a patentability determination.
@@ -574,7 +576,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Is this Citation on Point? [paper](https://papers.cool/arxiv/2608.12571)
 - SoK: From Generation to Consumption of Privacy Documents in Software Systems [paper](https://papers.cool/arxiv/2608.12511)
 - Evaluating Rational Contracting in Natural Language [paper](https://papers.cool/arxiv/2608.10475)
-- Temporal Misgrounding in Legal RAG: A Versioned-Corpus Benchmark for French Tax Law [paper](https://papers.cool/arxiv/2608.09393)
-- LexKairos: Benchmarking Legal Temporal Capabilities in LLMs [paper](https://papers.cool/arxiv/2608.09106)
-- Knowing the Form, Not the Function: Automatically Auditing Answer--Authority Decoupling in Legal Benchmarks [paper](https://papers.cool/arxiv/2608.02621)
-- CrossLex: A Source-Grounded Benc
+- Temporal Misgrounding in Legal RAG: A Versioned-Corpus Be

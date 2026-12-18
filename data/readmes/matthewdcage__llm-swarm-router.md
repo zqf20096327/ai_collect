@@ -16,7 +16,7 @@
 # llm-swarm-router
 
 <p align="center">
-  <a href="https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.4.0"><img src="https://img.shields.io/badge/version-0.5.4.0-orange?style=for-the-badge" alt="Version 0.5.4.0"></a>
+  <a href="https://github.com/matthewdcage/llm-swarm-router/releases/tag/v0.5.4.1"><img src="https://img.shields.io/badge/version-0.5.4.1-orange?style=for-the-badge" alt="Version 0.5.4.1"></a>
   <a href="docs/macos-install.md"><img src="https://img.shields.io/badge/macOS-Menubar%20app-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS app"></a>
   <a href="docs/linux-install.md"><img src="https://img.shields.io/badge/Linux-deb%2Frpm%20alpha-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux alpha"></a>
   <a href="docs/windows-install.md"><img src="https://img.shields.io/badge/Windows-zip%20alpha-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows alpha"></a>
@@ -242,7 +242,7 @@ export ANTHROPIC_BASE_URL=http://127.0.0.1:11400
 export ANTHROPIC_API_KEY=netllm-local
 ```
 
-Pick a model ID from `./netllm models` (or the app **Settings → Models** tab). Full client table and per-editor steps: [docs/editor-integration.md](docs/editor-integration.md). Honcho connectors: [docs/honcho-integration.md](docs/honcho-integration.md). Hermes Agent: [docs/hermes-agent-integration.md](docs/hermes-agent-integration.md).
+Pick a model ID from `./netllm models` (or the app **Settings → Models** tab). Full client table and per-editor steps: [docs/editor-integration.md](docs/editor-integration.md). Honcho connectors: [docs/honcho-integration.md](docs/honcho-integration.md). Hermes Agent: [docs/hermes-agent-integration.md](docs/hermes-agent-integration.md). Pi: [docs/pi-agent-integration.md](docs/pi-agent-integration.md).
 
 ---
 

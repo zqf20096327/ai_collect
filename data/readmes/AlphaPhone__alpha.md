@@ -1,5 +1,7 @@
 # Alpha
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlphaPhone/alpha/badge)](https://scorecard.dev/viewer/?uri=github.com/AlphaPhone/alpha)
+
 A complete mobile agentic operating system, built by
 [Alpha Compute](https://alphacompute.ai).
 
@@ -9,10 +11,80 @@ notes, photos and files, and asks before it does anything that matters. The
 agent, its memory and its database run on the device; a cloud account
 supplies model inference, speech and Gmail.
 
+![Alpha on a phone: Home with the Ask Alpha bar and app grid, Calendar with a natural-language rescheduling prompt, and Inbox with the floating Ask Alpha pill](docs/assets/alpha-screens.png)
+
+## Contents
+
+- [Try Alpha on your Android phone](#try-alpha-on-your-android-phone) ([Verify your download](#verify-your-download))
+- [Local mode and privacy](#local-mode-and-privacy)
+- [Get involved](#get-involved)
+- [Architecture](#architecture)
+- [Setup and checks](#setup-and-checks)
+- [Operating Alpha](#operating-alpha) — [Screen awareness](#screen-awareness) · [Linux CLI bridge](#linux-cli-bridge) · [The public site](#the-public-site) · [Alpha Cloud](#alpha-cloud) · [Building the image](#building-the-image) · [The phone: flashing, checks and rollback](#the-phone-flashing-checks-and-rollback) · [Releases](#releases)
+
+## Try Alpha on your Android phone
+
+You can install the Alpha launcher APK on a regular Android phone today without
+flashing a custom OS:
+
+- **Download:** grab the current signed APK from the `apkUrl` field in
+  [`alpha-update-stable.json`](https://github.com/AlphaPhone/alpha/releases/download/app-stable-alphacompute/alpha-update-stable.json).
+- **Android version:** the APK build sets `minSdkVersion = 29` (Android 10) in
+  `apps/app/android/suite/build.gradle`; handset and launcher-update checks are
+  verified on **Android 14 or later**.
+- **Stock Android vs. Alpha OS:** on stock Android, the launcher, Ask Alpha,
+  mail, calendar, maps, notes, photos, files, browser, clock, reminders,
+  workflows, and on-device Local AI work out of the box. Agentic **Phone**,
+  **Contacts**, and **SMS** require Alpha OS (AOSP-only system roles and
+  privileged integration).
+- **Accessibility permission:** Android asks for the accessibility permission
+  so Alpha can draw the floating Ask Alpha overlay and, when you turn on
+  **See screen**, read the controls visible on your screen.
+- **Updates:** launcher updates arrive inside the app via
+  **Settings → General → Install update**.
+
 **Installing Alpha OS on a Pixel 10a?** Start at [GitHub Latest](https://github.com/AlphaPhone/alpha/releases/latest).
 If it shows a pause notice, wait for a signed factory image there. The nine
 images through v1532 have automatic OS updates disabled and are kept for recovery.
 If you already use Alpha OS, keep your installation. Launcher updates arrive separately.
+
+### Verify your download
+
+Before installing a sideloaded APK or flashing a Pixel image, verify it against
+the published release metadata:
+
+1. **Check the APK SHA-256 digest** — run `sha256sum alpha-phone-<version>.apk`
+   and confirm it matches the `sha256` field in
+   [`alpha-update-stable.json`](https://github.com/AlphaPhone/alpha/releases/download/app-stable-alphacompute/alpha-update-stable.json).
+2. **Check the signing certificate** — run
+   `apksigner verify --print-certs alpha-phone-<version>.apk` and confirm the
+   SHA-256 certificate digest matches `signerSha256` in
+   `alpha-update-stable.json`.
+3. **Verify Pixel OS images** — on the
+   [GitHub release page](https://github.com/AlphaPhone/alpha/releases/latest),
+   each completed release publishes `avb_pkmd.bin` (the AVB public key),
+   `release-record.json`, and `alpha-release-bundle.json` (which indexes the
+   SHA-256 digest of every download).
+
+## Local mode and privacy
+
+Alpha's agent, memory, and database run on your phone. For inference, you can
+run in **Local AI** mode (**Settings → Local AI** or **Account → On-Device**):
+
+- **On-device text inference with no silent cloud fallback:** in local mode, the
+  language model runs locally on the phone with `llama.cpp`, and a text turn is
+  answered on the phone or not at all — it never falls back to Alpha Cloud or a
+  paid provider ([`spec/agent/index.md`](spec/agent/index.md),
+  [`spec/app/account/provider.md`](spec/app/account/provider.md)).
+- **Network and RAM guards:** on-device models download only over unmetered
+  networks (Wi-Fi) unless you explicitly approve cellular/metered data, and only
+  when your phone has enough RAM (otherwise **Settings → Local AI** marks the
+  model **Needs more RAM** and keeps Download and Activate unavailable).
+- **What still uses Alpha Cloud when signed in:** signing in is not required for
+  local text, but while you are signed in, some features (such as describing a
+  shared photo, or cloud-backed mail, calendar, and Slack integrations) still
+  use Alpha Cloud. The app explicitly shows where each feature runs rather than
+  claiming all AI stays on the phone.
 
 ## Get involved
 
@@ -1469,72 +1541,4 @@ With signed Core and Workflows from `d00aae1fff`, Ask Alpha described
 and confirmed after the exact output appeared. **Done** returned to the
 same history in the same activity. The screen descriptions omitted the
 routine title and output. The Launcher journey also confirmed the exact
-mounted result after a delayed read and kept run dates, identities and
-output out of its screen context.
-
-Linked Inbox, Slack and Telegram composers have mounted integration
-journeys. Their installed signed-in journeys require linked test accounts.
-Signed Core from `ca3984e02a` on Android 35 first described and changed the
-Reminders sort menu, then restored the original sort. In that same
-conversation, **Describe the screen** over signed-out Inbox, **Look at my
-screen** over unlinked Slack, and **What do you see?** over signed-out
-Telegram each got the phone's unavailable answer. Dismissing Ask Alpha
-left each companion in the same activity. The earlier Core from
-`da28b9f844` had answered those screens using the Reminders exchange.
-
-With signed Core and Inbox from `0ed62d52ae` and again from `7f664d5083`,
-the standalone Inbox on Android 35 described the public **Sign in to
-Alpha** screen and issued zero action handles. When the owner opened Account, the screen
-offer expired. Android Back returned to the public description. The lab
-restored the original HOME and Assistant roles. No account was linked.
-
-With signed Core from `79ffbd889e` and native Settings from `0acac0f296`,
-Ask Alpha described the owner-opened **Cellular download confirmation**
-using its title and the **Cancel** control. **Press Cancel** returned to
-the same Local AI page with the prompt closed and no download authorized.
-The lab restored the original network policy. This pairing answered the
-screen read on the phone after the earlier model response had failed to
-describe the confirmation.
-
-With signed Core and Messages from `d3fadf1b8a`, **Press New message**
-opened the standalone draft while SMS read, SMS send and Contacts read
-access were all denied. The renderer showed the draft and Core reported
-that it could not confirm the open. **Fill To with 415-555-0139** put that exact
-synthetic text in the visible **To** field. Core replied **Done.** after the
-field was confirmed. The draft kept the number as uncommitted search text.
-An attempted **Back** reached the resident turn deadline without dispatch.
-The rendered **To** field still showed the same uncommitted search text.
-The newer readback for **New message** waits for the protected local draft
-and the actual **To** field. Its mounted journey holds the storage answer
-past the original deadline and confirms the first press when the field opens.
-With the same Core and signed Messages from `9e947e7873`, Core confirmed
-**New message** on Android 35. The rendered draft showed a blank **To**
-field and a blank message body. **Back** returned to the same Messages list
-and Core confirmed it. The resident sent the terminal frame for Back
-73 seconds after it sent `reply_ready`. SMS and Contacts access remained
-denied throughout.
-With signed Core from `79ffbd889e` and Messages from `7f49a77f98`,
-**Fill To with 415-555-0139** put the exact synthetic query in the new
-draft without committing a recipient. Ask Alpha described the draft
-without revealing the number. The first **Press Back** closed the
-recipient picker and retained the query. The second returned to a
-fresh Messages list. Nothing was sent. The lab verified the synthetic
-draft was gone and restored Core's original SMS AppOps.
-With signed Core from `46b6267493` and Messages from `f9db2ede22`, Ask Alpha
-filled **Message** in a blank New message draft after the displayed review
-was approved. The mounted field showed the exact test text, **To** was
-empty, and **Send** was unavailable. Leaving Messages and reopening New
-message restored the exact draft. SMS read, SMS send, Contacts and
-phone-state access stayed denied.
-
-Signed native Messages and Core from `5f9f53ff5d` confirmed **Press
-Attach**, described the open attachment sheet, and confirmed **Press Close
-attachments** in the same conversation. The same SMS composer still held
-the unsent synthetic draft after closing the sheet. SMS read, SMS send
-and Contacts accesses were denied throughout.
-
-With signed Core from `40ade956fd` and native Messages from `163981e5e6`,
-Ask Alpha described a filtered list and pressed **Start chat**. It filled
-**Recipient** and **Phone number** in the mounted **New conversation**
-editor. Declining the **Message (optional)** review left the field empty.
-Approving it filled the exact synthetic draft. **Cancel** returned t
+mounted result after a delayed read and kept

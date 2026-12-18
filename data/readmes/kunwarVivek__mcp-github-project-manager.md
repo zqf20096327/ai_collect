@@ -6,60 +6,65 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MseeP.ai Security Assessment Badge](https://mseep.net/pr/kunwarvivek-mcp-github-project-manager-badge.png)](https://mseep.ai/app/kunwarvivek-mcp-github-project-manager)
 
-**The task substrate for AI coding agents.** An [MCP](https://modelcontextprotocol.io) server that turns GitHub Projects v2 into an agentic project-management layer: agents register, self-assign work, heartbeat, submit work products for review, and spend against token budgets — through **<!-- count:tools -->21<!-- /count --> compound tools exposing <!-- count:actions -->195<!-- /count --> actions**, backed entirely by GitHub-native storage. No database, no Redis, no external infra.
+**The task substrate for AI coding agents.** An [MCP](https://modelcontextprotocol.io) server that turns GitHub Projects v2 into an agentic project-management layer: agents register, self-assign work, heartbeat, submit work products for review, and spend against token budgets — through **<!-- count:tools -->21<!-- /count --> compound tools exposing <!-- count:actions -->210<!-- /count --> actions**, backed entirely by GitHub-native storage. No database, no Redis, no external infra.
 
 You bring the agents (Claude Code, Codex, Cursor, Windsurf, Roo, OpenCode, any MCP client). This is the backbone that tells them what to work on and keeps them from colliding.
 
 | Surface | Detail |
 |---|---|
-| Tools | <!-- count:tools -->21<!-- /count --> compound tools, <!-- count:actions -->195<!-- /count --> actions, `action`-routed |
+| Tools | <!-- count:tools -->21<!-- /count --> compound tools, <!-- count:actions -->210<!-- /count --> actions, `action`-routed |
 | Resources | 6 read-only GitHub-backed views plus `github://attention/{role}` |
 | Prompts | 12: 6 AI templates and 6 role rituals (`pm_standup`, `worker_loop`, …) |
 | Transport | MCP v2 over stdio; optional HTTP listener: remote MCP (`/mcp`), A2A, AG-UI, dashboard, webhooks, SSE |
 | Storage | GitHub issues, project fields, comments — no external infra |
 | Runtime | Node >= 22.15.0 · MIT license |
 
-## What's new in 6.0
+## What's new in 7.0
 
-6.0 is a breaking release; upgrading from 5.x? Read the **[6.0 migration guide](docs/MIGRATION-6.0.md)** first.
+7.0 is a breaking release; upgrading from 6.x? Read the **[7.0 migration guide](docs/MIGRATION-7.0.md)** first. Coming from 5.x, read the [6.0 guide](docs/MIGRATION-6.0.md) before it.
 
-- **Strict, typed tool contract.** Every action declares its inputs (unknown parameters are refused), lists are `ListResult`s with cursor paging, mutations are `ActionOutcome`s with stable refusal codes, per-target failures and ready-to-send `nextActions`. Destructive and bulk actions take `dryRun`; AI writers preview unless `apply: true`.
-- **A work loop that arbitrates and reviews.** Claims are arbitrated on the registry branch, `complete_task` needs a different agent's approval, and a work product must name a PR that closes the issue. Both gates are team policy: `system update_policy`.
-- **Role-ranked attention.** The new `insights` tool, `analytics` briefs and the `github://attention/{role}` resource tell an exec, PM, EM, orchestrator, worker or reviewer what needs attention now, with the calls to act on it.
-- **More ways in.** Optional remote MCP over HTTP, an A2A v1 adapter, an AG-UI stream, a read-only dashboard API with a web UI, and the GitHub Copilot coding agent as an external worker.
-- **Pay only for the tools your role uses.** `MCP_TOOL_PRESET` (or `/mcp?preset=` per remote session) lists a role's tools: a worker connects with 34 KB of tool schema instead of 248 KB. Set `PROJECT_ID` once and project-scoped actions stop needing `projectId`.
-- **Operable.** `system doctor`, a queryable audit log (on by default), `MCP_READ_ONLY` / `MCP_DENY_ACTIONS`, a repository allow-list, and decision state kept on GitHub rather than in the process.
-- **Renamed:** `manage_iterations` is part of `manage_sprints`; `WEBHOOK_*` HTTP variables are `HTTP_*`; `AGENT_STALE_AFTER_MINUTES` is team policy.
+- **Decision-first briefs and preventive insights.** `analytics` adds `exec_summary`, `standup`, `capacity`, `assignment_plan`, `agent_scorecards`, `trends`, `critical_path`, `bottlenecks` and more; `insights` warns before a claim goes stale, a review misses its SLA or a release slips, and an insight push announces `high` and above every 5 minutes when `PROJECT_ID` is set.
+- **A dashboard with a page per role.** Exec, PM, EM, Orchestrator and Reviewer pages open on their own verdict, with charts (velocity, burndown, cycle time), a project switcher, and insight acknowledge/snooze in place.
+- **Stable agent identity and exact accounting.** `register` resumes the same agent after a restart, a registered budget is always explicit, a remote principal has an aggregate budget and agent limit, and project history, calibrated estimates and per-agent scorecards are kept on the registry branch.
+- **Native GitHub only.** Issue types, sub-issues and blocking dependencies use GitHub's own fields (github.com only); the label emulation is gone.
+- **Subscription AI.** `AI_<ROLE>_PROVIDER=claude-cli` or `codex-cli` runs a role's AI calls through your own Claude or Codex subscription.
+- **Hardened remote surfaces.** An unauthenticated remote caller is the `anonymous` principal, projects are fenced to `GITHUB_OWNER` and the allow-list, dashboard writes need a write scope, A2A writes obey read-only mode and the deny list, and the CLI providers run with an allow-listed environment.
+- **Breaking:** `submit_work_product` is an `agent_work` action; `status` is `open` / `closed`; unknown labels, milestones with open items and unknown sprints answer typed refusals; insight state is per project (`insights.unsnooze` takes `projectId`); `MCP_DENY_ACTIONS` is validated at startup; `AUTO_DEPENDENCY_DETECTION` and `DEFAULT_COMPLEXITY_THRESHOLD` are gone.
 
-Full list: [CHANGELOG](CHANGELOG.md#600---2026-12-08).
+Full list: [CHANGELOG](CHANGELOG.md#700---2026-12-18).
 
 ## Why this exists
 
 - **Agents need a work queue, not a chat window.** `agent_work` / `agent_manage` give agents atomic task checkout, heartbeats, and a review loop instead of "go figure it out."
 - **Budgets must be enforced somewhere the agent cannot skip.** Each agent has a token budget with warning thresholds and a hard stop; the server debits itself, and `record_usage` covers the agent's own runtime spend.
 - **AI plans are worthless if they never become issues.** `ai_generate` runs idea → PRD → tasks → materialized GitHub issues, grouped into milestones and sprints.
-- **Tool lists are a context tax.** <!-- count:tools -->21<!-- /count --> tools instead of <!-- count:actions -->195<!-- /count --> keeps the schema small; `discover_tools` expands any domain or action on demand.
+- **Tool lists are a context tax.** <!-- count:tools -->21<!-- /count --> tools instead of <!-- count:actions -->210<!-- /count --> keeps the schema small; `discover_tools` expands any domain or action on demand.
 - **State should live where the work already is.** The agent registry is a file on a dedicated branch (compare-and-swap writes), task claims are arbitrated on the same branch (the project board shows them), work products are issue comments — no new infrastructure to operate.
 
 ## Quick start
 
-Requires Node.js **>= 22.15.0** (Node 24 recommended).
+Requires Node.js **>= 22.15.0** (Node 26 recommended).
 
 ```bash
-# 1. Install (global, or use npx / pnpm dlx / docker compose — see below)
+# 0. Install (global, or use npx / pnpm dlx / docker compose — see below)
 npm install -g mcp-github-project-manager
 
-# 2. Configure — pick ONE credential (GITHUB_TOKEN is not required)
-export GITHUB_TOKEN="ghp_..."            # a PAT, or
-# mcp-github-project-manager auth login --gh   # zero registration: sets up the GitHub CLI login, or
+# 1. Authenticate — pick ONE credential (GITHUB_TOKEN is not required)
+mcp-github-project-manager auth login --gh   # zero registration: drives the GitHub CLI login, or
+# export GITHUB_TOKEN="ghp_..."              # a PAT, or
 # GITHUB_OAUTH_CLIENT_ID=<id> mcp-github-project-manager auth login   # OAuth device flow, or
-# nothing at all if `gh auth login` is already done (needs the `project` scope: `gh auth refresh -h github.com -s project`)
-export GITHUB_OWNER="your-org-or-user"
-export GITHUB_REPO="your-repo"
+# nothing at all if `gh auth login` is already done
 
-# 3. Run the MCP stdio server
-mcp-github-project-manager
+# 2. Init — infers GITHUB_OWNER/GITHUB_REPO from `git remote origin`, checks the
+#    credential, lists your projects (PROJECT_ID) and prints the client config
+mcp-github-project-manager init
+
+# 3. Doctor — verify before you connect a client: credentials and scopes,
+#    rate limits, project, agent registry, with a verdict per capability
+mcp-github-project-manager doctor
 ```
+
+Then register the server with your MCP client (`init` prints these blocks ready to paste). Running `mcp-github-project-manager` with no subcommand starts the stdio server.
 
 Register it with an MCP client:
 
@@ -99,36 +104,36 @@ Bind-mounting a host directory at `/data` requires it to be owned by uid `10001`
 
 Install paths: `npm install -g mcp-github-project-manager`, `npx -y mcp-github-project-manager`, `pnpm dlx mcp-github-project-manager`, or `docker compose up --build`.
 
-A GitHub token (if you use a PAT) needs `repo`, `project`, and `write:org` scopes. Prefer not to create one? Run `mcp-github-project-manager auth login --gh` (no OAuth app needed; it drives the GitHub CLI login and checks the `project` scope), or sign in with your own account via the OAuth device flow (`GITHUB_OAUTH_CLIENT_ID=<id> mcp-github-project-manager auth login`; see [OAuth device flow](docs/CONFIGURATION.md#oauth-device-flow-auth-login)). Full setup options live in the [Deployment Guide](docs/deployment.md) and the [Getting Started tutorial](docs/tutorials/getting-started.md).
+**Token scopes.** The credential needs `repo` and `project` (classic PAT, or `gh auth refresh -h github.com -s project`); add `read:org` for organization-owned projects. `doctor` checks exactly these. A fine-grained token cannot be scope-checked: give it repository contents, issues and pull requests (write) plus Projects (write). Prefer not to create one? Run `mcp-github-project-manager auth login --gh` (no OAuth app needed; it drives the GitHub CLI login and checks the `project` scope), or sign in with your own account via the OAuth device flow (`GITHUB_OAUTH_CLIENT_ID=<id> mcp-github-project-manager auth login`; see [OAuth device flow](docs/CONFIGURATION.md#oauth-device-flow-auth-login)). Full setup options live in the [Deployment Guide](docs/deployment.md) and the [Getting Started tutorial](docs/tutorials/getting-started.md).
 
 Works with any stdio MCP client — Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Roo Code, VS Code + Copilot, OpenCode, and custom harnesses.
 
 ## The tool surface
 
-Every tool takes an `action` string that routes to the underlying operation, so clients see <!-- count:tools -->21<!-- /count --> schemas instead of <!-- count:actions -->195<!-- /count -->.
+Every tool takes an `action` string that routes to the underlying operation, so clients see <!-- count:tools -->21<!-- /count --> schemas instead of <!-- count:actions -->210<!-- /count -->.
 
 | Tool | Group | Actions | Covers |
 |---|---|---|---|
-| `manage_project` | core | 37 | Projects v2: CRUD, close/reopen, fields, views, items, templates, repo/team linking, collaborators |
-| `manage_issues` | core | 22 | Issue CRUD, comments, drafts, advanced search, sub-issues, native blockers, issue types |
-| `manage_prs` | core | 7 | Create, get, list, update, merge (`dryRun`), reviews |
-| `manage_milestones` | core | 7 | CRUD, metrics, overdue and upcoming |
-| `manage_sprints` | core | 13 | Create, update, delete (`dryRun` or `confirm: true`), plan, add/remove issues, metrics, items, iteration config, find by date, assign items |
-| `manage_labels` | core | 2 | Create and list repository labels |
-| `manage_automation` | core | 3 | Project workflows: list, get, delete |
-| `manage_status_updates` | core | 3 | Project status updates: create, list, get |
-| `manage_branches` | core | 4 | Branch protection rules and branch listing |
-| `manage_releases` | core | 6 | Releases: create, list, get, update, delete, latest |
-| `manage_workflows` | core | 6 | GitHub Actions: list, dispatch, run status/logs, cancel |
-| `manage_events` | events | 3 | Subscribe (SSE), recent events, replay (CloudEvents) |
-| `ai_generate` | ai | 10 | PRD as an issue (draft, get, revise), tasks from a PRD, features, next task, complexity, expand, traceability, materialize |
-| `ai_analyze` | ai | 8 | Issue enrichment, triage, label suggestion, duplicate and related detection |
-| `ai_plan` | ai | 7 | Capacity, backlog priority, risk, sprint composition, roadmap, project roadmap, visualization |
-| `agent_work` | agents | 13 | Register, my state, checkout, release, complete, heartbeat, review (submit, approve, reject), task context, handoff |
-| `agent_manage` | agents | 24 | Registry, activity, work products, budgets, usage, attention and fleet budget, claims, PM coordination, convergence, Copilot delegation |
-| `system` | system | 5 | Health check, doctor, audit query, team policy (read and update) |
-| `analytics` | core | 10 | Read-only velocity, burndown, cycle time, throughput, project summary, plus milestone / sprint health, release readiness, status draft, sprint plan preview briefs |
-| `insights` | core | 5 | What needs attention, ranked for a role: list, list all, ack, snooze, unsnooze |
+| `manage_project` | core | <!-- count:actions:manage_project -->37<!-- /count --> | Projects v2: CRUD, close/reopen, fields, views, items, templates, repo/team linking, collaborators |
+| `manage_issues` | core | <!-- count:actions:manage_issues -->22<!-- /count --> | Issue CRUD, comments, drafts, advanced search, sub-issues, native blockers, issue types |
+| `manage_prs` | core | <!-- count:actions:manage_prs -->7<!-- /count --> | Create, get, list, update, merge (`dryRun`), reviews |
+| `manage_milestones` | core | <!-- count:actions:manage_milestones -->7<!-- /count --> | CRUD, metrics, overdue and upcoming |
+| `manage_sprints` | core | <!-- count:actions:manage_sprints -->13<!-- /count --> | Create, update, delete (`dryRun` or `confirm: true`), plan, add/remove issues, metrics, items, iteration config, find by date, assign items |
+| `manage_labels` | core | <!-- count:actions:manage_labels -->2<!-- /count --> | Create and list repository labels |
+| `manage_automation` | core | <!-- count:actions:manage_automation -->3<!-- /count --> | Project workflows: list, get, delete |
+| `manage_status_updates` | core | <!-- count:actions:manage_status_updates -->3<!-- /count --> | Project status updates: create, list, get |
+| `manage_branches` | core | <!-- count:actions:manage_branches -->4<!-- /count --> | Branch protection rules and branch listing |
+| `manage_releases` | core | <!-- count:actions:manage_releases -->6<!-- /count --> | Releases: create, list, get, update, delete, latest |
+| `manage_workflows` | core | <!-- count:actions:manage_workflows -->6<!-- /count --> | GitHub Actions: list, dispatch, run status/logs, cancel |
+| `manage_events` | events | <!-- count:actions:manage_events -->3<!-- /count --> | Subscribe (SSE), recent events, replay (CloudEvents) |
+| `ai_generate` | ai | <!-- count:actions:ai_generate -->10<!-- /count --> | PRD as an issue (draft, get, revise), tasks from a PRD, features, next task, complexity, expand, traceability, materialize |
+| `ai_analyze` | ai | <!-- count:actions:ai_analyze -->8<!-- /count --> | Issue enrichment, triage, label suggestion, duplicate and related detection |
+| `ai_plan` | ai | <!-- count:actions:ai_plan -->7<!-- /count --> | Capacity, backlog priority, risk, sprint composition, roadmap, project roadmap, visualization |
+| `agent_work` | agents | <!-- count:actions:agent_work -->15<!-- /count --> | Register, my state, checkout, release, complete, heartbeat, review (submit, approve, reject), task context, handoff |
+| `agent_manage` | agents | <!-- count:actions:agent_manage -->23<!-- /count --> | Registry, activity, work products, budgets, usage, attention and fleet budget, claims, PM coordination, convergence, Copilot delegation |
+| `system` | system | <!-- count:actions:system -->7<!-- /count --> | Health check, doctor, setup readiness, audit query and summary, team policy (read and update) |
+| `analytics` | core | <!-- count:actions:analytics -->22<!-- /count --> | Read-only velocity, burndown, cycle time, throughput, project summary, plus decision briefs: executive summary, standup, capacity, assignment plan, scorecards, trends, critical path, bottlenecks, milestone / sprint health, release readiness, status draft, sprint plan preview |
+| `insights` | core | <!-- count:actions:insights -->5<!-- /count --> | What needs attention, ranked for a role: list, list all, ack, snooze, unsnooze |
 | `discover_tools` | system | meta | Runtime discovery of tools, actions, and parameters |
 
 Call shape — one discriminator, action-specific parameters:
@@ -150,7 +155,7 @@ Full parameter reference: [docs/TOOLS.md](docs/TOOLS.md).
 
 ## What it can do
 
-**AI generation** (`ai_generate`) — generate a PRD from an idea, enhance an existing one, parse a PRD into tasks, add a feature with impact analysis, recommend the next task, analyze complexity and risk, expand a task into subtasks, build a traceability matrix, and materialize tasks into real GitHub issues.
+**AI generation** (`ai_generate`) — draft a PRD from an idea and store it as an issue, revise it, generate tasks from a PRD, add a feature with impact analysis, recommend the next task, analyze complexity and risk, expand a task into subtasks, build a traceability matrix, and materialize tasks into real GitHub issues.
 
 **AI analysis** (`ai_analyze`) — enrich one or many issues, triage (single or bulk), suggest labels, detect duplicates, find related issues.
 
@@ -167,9 +172,9 @@ The AI tools are optional. Without a provider key, everything else works unchang
 ```json
 { "tool": "agent_work", "arguments": { "action": "register", "name": "claude-eng-1", "role": "engineer", "runtime": "claude-code", "capabilities": ["typescript", "testing"] } }
 { "tool": "agent_work", "arguments": { "action": "checkout_task", "agentId": "agent-abc123", "strategy": "highest_priority" } }
-{ "tool": "agent_work", "arguments": { "action": "get_task_context", "issueNumber": 42 } }
+{ "tool": "agent_work", "arguments": { "action": "get_task_context", "taskId": "42" } }
 { "tool": "agent_work", "arguments": { "action": "heartbeat", "agentId": "agent-abc123", "status": "working", "taskId": "42", "progress": 60, "currentBranch": "feat/42-add-login-form" } }
-{ "tool": "agent_manage", "arguments": { "action": "submit_work_product", "agentId": "agent-abc123", "taskId": "42", "branch": "feat/42-add-login-form", "prNumber": 99, "summary": "Added login form with validation" } }
+{ "tool": "agent_work", "arguments": { "action": "submit_work_product", "agentId": "agent-abc123", "taskId": "42", "branch": "feat/42-add-login-form", "prNumber": 99, "summary": "Added login form with validation" } }
 { "tool": "agent_work", "arguments": { "action": "submit_for_review", "agentId": "agent-abc123", "taskId": "42", "summary": "Implemented and tested" } }
 { "tool": "agent_work", "arguments": { "action": "approve_task", "reviewerId": "reviewer-1", "taskId": "42", "summary": "LGTM" } }
 ```
@@ -206,8 +211,9 @@ Where the state lives — no external database:
 | `MCP_HTTP_ENABLED`, `A2A_ENABLED` (+ `A2A_PROJECT_ID`), `AGUI_ENABLED`, `DASHBOARD_ENABLED`, `COPILOT_AGENT_ENABLED` | no | Opt-in HTTP surfaces and the Copilot worker (all default off; the HTTP ones need inbound auth) |
 | `MCP_READ_ONLY`, `MCP_DENY_ACTIONS`, `GITHUB_REPO_ALLOWLIST` | no | Refuse writes or named actions; allow extra repositories |
 | `REMOTE_ORCHESTRATOR_PRINCIPALS`, `PROJECT_ID`, `INSIGHT_PUSH_INTERVAL_MS` | no | Remote principals that may act as any agent; the default project (used when `projectId` is omitted); the insight push |
+| `AGENT_REGISTER_BUDGET_CAP_TOKENS`, `PRINCIPAL_BUDGET_TOKENS`, `PRINCIPAL_MAX_AGENTS`, `DASHBOARD_WRITE_SCOPE` | no | Per-principal limits on remote callers (new-agent budget cap, aggregate AI budget, live agent count) and the OAuth scope that dashboard writes need |
 | `HTTP_HOST`, `EVENTS_AUTH_TOKEN`, `HTTP_TRUSTED_PROXIES` | no | HTTP hardening: binds `127.0.0.1` by default; `/events/*` needs the bearer token (or OAuth 2.1 settings below); `X-Forwarded-For` trusted only from listed proxies |
-| `SYNC_ENABLED`, `CACHE_DIRECTORY`, `MAX_CACHE_ENTRIES` | no | Bidirectional sync and cache tuning |
+| `CACHE_DIRECTORY` | no | Event store directory (`<dir>/events`, default `.mcp-cache`) |
 | `RATE_LIMIT_FLOOR` | no | Remaining GraphQL points below which requests back off proactively (default 100) |
 | `AUDIT_LOG_ENABLED`, `AUDIT_LOG_PATH` | no | Append-only, redacted JSONL record of every state-changing tool call (`.mcp-audit/mutations.jsonl`). On by default; `AUDIT_LOG_ENABLED=false` turns it off |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` | no | Opt-in OpenTelemetry tracing (`tool.<name>` spans) |
@@ -244,7 +250,7 @@ Every script is package-manager agnostic — `npm run X` and `pnpm run X` are id
 | Dev (watch) | `npm run dev` |
 | Coverage | `npm run test:coverage` |
 | E2E, mocked GitHub/AI | `npm run test:e2e:tools` |
-| E2E, live API (uses rate limit) | `E2E_REAL_API=true npm run test:e2e:tools:real` |
+| Live-API regression (seed, uses rate limit) | `GITHUB_TOKEN=$(gh auth token) npm run seed:smoke` |
 | AI suites | `npm run test:ai` |
 | Inspect the server | `npm run inspect` |
 
@@ -256,9 +262,9 @@ Deployment and MCP-client setup: [docs/deployment.md](docs/deployment.md). When 
 
 Four layers, dependencies pointing inward:
 
-1. **Domain** (`src/domain/`) — types, Zod schemas, errors, and rich entities (`entities/`) that carry their own invariants and state-transition logic. Orchestration and I/O live in services.
+1. **Domain** (`src/domain/`) — types, Zod schemas, errors, events, value objects and pure rule functions (no entity classes). Orchestration and I/O live in services.
 2. **Services** (`src/services/`) — business logic; `ProjectManagementService` orchestrates per-feature services, `src/services/ai/` holds the AI SDK providers.
-3. **Infrastructure** (`src/infrastructure/`) — `github/` (Octokit GraphQL/REST), `tools/` (tool definitions, registry, validators, `compound/`), plus cache, persistence, resilience, events, secrets, logger, MCP resources and prompts.
+3. **Infrastructure** (`src/infrastructure/`) — `github/` (Octokit GraphQL/REST), `tools/` (tool definitions, registry, validators, `compound/`), plus resilience, events, secrets, logger, MCP resources and prompts.
 4. **MCP** (`src/index.ts`) — boots `McpServer` (MCP v2) over stdio; every tool is registered with `registerTool` and shares one `dispatchTool` carrying the shutdown gate, in-flight tracking, and result formatting.
 
 `src/container.ts` wires the components `index.ts` owns with tsyringe DI; `src/env.ts` and `src/cli.ts` resolve configuration (CLI flags beat env vars). Tool executors self-construct through one shared factory (`createGitHubFactory()`), a documented exception to container resolution. Authentication is resolved once by `resolveGitHubAuth()` (GitHub App outranks the PAT) and all GitHub traffic goes through one `GitHubRequestExecutor` with retry and proactive rate-limit budgeting. AI providers plug in behind `AIServiceFactory`: it returns a model per role, wraps it in usage-reporting middleware, and the shared dispatcher debits the calling agent's budget once per tool call (a hard-stop budget gates AI tools with `BudgetExhausted`).
@@ -290,8 +296,9 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/contributing/index.md](d
 
 | Guide | What it covers |
 |---|---|
+| [Migrating to 7.0](docs/MIGRATION-7.0.md) | Breaking and security changes from 6.x with before/after examples |
 | [Migrating to 6.0](docs/MIGRATION-6.0.md) | Breaking changes from 5.x with before/after examples |
-| [Tool Reference](docs/TOOLS.md) | <!-- count:tools -->21<!-- /count --> compound tools, <!-- count:actions -->195<!-- /count --> actions, per-action parameters |
+| [Tool Reference](docs/TOOLS.md) | <!-- count:tools -->21<!-- /count --> compound tools, <!-- count:actions -->210<!-- /count --> actions, per-action parameters |
 | [Configuration](docs/CONFIGURATION.md) | Every environment variable and per-role AI setup |
 | [Deployment](docs/deployment.md) | Install paths, Docker, MCP client configuration |
 | [Architecture](docs/architecture.md) | Layers, patterns, data flow, agent orchestration |

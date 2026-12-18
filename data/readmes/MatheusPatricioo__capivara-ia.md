@@ -152,6 +152,22 @@ Feitos um de cada vez, cada um com testes e evals:
 
 Na fila, do [roadmap](docs/roadmap.md): visão e desenhos inéditos com Sketch-RNN, aviso no celular por webhook, publicação programada dela e emergências no mundo (ela aprende a apagar o incêndio sozinha).
 
+**A filhote:** a filhote que aparece hoje no mundo é uma versão de teste. O treinamento (fine-tuning) e o resto da IA da filhote, incluindo as versões mais inteligentes (a filhote 3 e a filhote 4), são feitos num repositório privado à parte. Lá eu testo tudo e, quando fica do jeito que eu quero, passo para a Capivara. Por isso, parte do que aparece nos vídeos vem desse outro projeto e ainda não está neste repositório.
+
+**Em andamento (filhote):**
+
+1. **Dataset de lições:** registrar o que a mãe pesquisa e ensina à filhote; esse material vira dado de treino.
+2. **Fine-tuning da filhote:** treinar um modelo pequeno local (RTX 4060, LoRA) para a filhote ter conhecimento e jeito próprios, aprendidos com a mãe.
+3. **Pipeline de treino no repositório privado:** scripts, versões dos modelos e métricas, mantidos à parte.
+4. **Memória do agente:** memória de curto e de longo prazo, para lembrar o que aprendeu de um dia para o outro.
+5. **Avaliação do aprendizado:** testes que medem o que a filhote absorveu, inclusive se ela repete o que a mãe ensinou errado.
+6. **Checagem de fontes:** a mãe confere de onde vem a informação antes de ensinar.
+7. **Integração na Capivara:** o modelo treinado carregado no cérebro da filhote, que aparece no mundo do Godot.
+
+**Modo roteiro:** serve para testar comandos. Cada funcionalidade nova (por exemplo, pegar água com o balde) passa primeiro pelo modo roteiro, numa sequência fixa de passos, para conferir que não há bug de animação antes de ela usar sozinha ([como testar mecânicas com roteiro](docs/como-rodar.md#testar-mecânicas-com-roteiro)).
+
+**Estúdio de edição:** o projeto edita os vídeos dela sozinho (`studio/`): separa a narração, gera as legendas com Whisper e exporta o vídeo final. O volume segue critérios fixos: a voz, o som do vídeo e a música entram com 100%, 100% e 20% do volume normal (cada um de 0 a 200%, ajustável no `mixagem.json` de cada vídeo), e a mistura toda é levada a cerca de -14 LUFS, então baixar a música destaca a narração sem deixar o vídeo mais baixo. A publicação no Instagram já funciona pela tela de revisão, quando o criador aprova e clica em Postar; o próximo passo é a publicação programada, em que ela mesma publica no dia e horário marcados, com a revisão mantida como trava ([roadmap](docs/roadmap.md)).
+
 ## Status
 
 🚧 Em desenvolvimento ativo. O que já funciona e os próximos passos estão em [Roadmap e status](docs/roadmap.md).

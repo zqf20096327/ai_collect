@@ -95,7 +95,7 @@ uv run python scripts/create_user.py alice --role admin --init   # 库还不存�
 ## 审计与服务端日志
 
 - **审计**（`/audit`，仅 admin）：登录（成败都记）+ 写操作，按操作者 / 动作筛选、分页。每条：时间 / 操作者 / 动作 / 对象 / 说明 / 来源 IP。**不含密码 / 令牌明文**（激活令牌只存 SHA-256）。留 45 天（`RETENTION_DAYS`）。
-- **服务端日志**（`/logs`，仅 admin）：进程内实时日志。`GET /api/logs` 取最近 N 行，`GET /api/logs/stream` SSE 先回放再推新行；级别筛选、渠道 / 凭证筛选（多账号池排障：这条错误来自哪个渠道、哪个凭证）、关键字过滤、跟随、暂停、清空、导出 CSV / JSONL。**无写入入口**。
+- **服务端日志**（`/logs`，仅 admin）：进程内实时日志。`GET /api/logs` 取最近 N 行，`GET /api/logs/stream` SSE 先回放再推新行；级别筛选、渠道 / 凭证筛选（多账号池排障：这条错误来自哪个渠道、哪个凭证）、关键字过滤、最新在上（新行实时出现在顶部）、跟随最新（在顶部时自动吸顶；向下翻看旧日志时保留位置并提示「有新日志」）、暂停、清空、导出 CSV / JSONL。**无写入入口**。
   - **导出**（`GET /api/logs/export?format=csv|jsonl`，缺省 csv，operator 及以上）：与列表同一份查询与筛选参数（`request_id` / `since` / `level` / `provider` / `credential_id`），不分页；单次上限 **5000 行**，超出按最近 N 行截断（`X-Export-Truncated: 1`，`X-Export-Row-Count` 给实际行数）。CSV 带 BOM、时间列 ISO 8601（UTC）、文本列走 `format_cell` 防公式注入；JSONL 一行一个对象。导出前每行再过一次 `redact_or_drop`（落库表可能有老版本 / 手工导入的未过滤行），命中即整行丢弃。成功后写 `logs.export` 审计，非法 `format` 返回 422。
   - **脱敏是硬前提**：每行发出前过白名单；命中 `token` / `secret` / `authorization` / `cookie` / `password` / `api_key`、`sk-…` 形状或 `Bearer <值>` → 整行丢弃。
   - 内存缓冲 `LOG_BUFFER_LINES`（默认 500，可热更，`0` 关整页）；**落库** `LOG_PERSIST_LINES`（默认 2000，可热更）写 SQLite `log_events` 环形表，重启后可回看，支持 `?request_id=` / `?since=<epoch>` / `?level=ERROR` / `?provider=<渠道>` / `?credential_id=<凭证 id>`（后两者精确匹配、与其他条件 AND；两列由日志写入时从请求上下文带出，老库历史行 / 无请求上下文的日志为 NULL 且不匹配任何值）。容量按最近 N 行裁剪。写库失败只告警一次，不上抛。
@@ -232,7 +232,7 @@ curl http://127.0.0.1:8000/v1/embeddings \
 
 - **协议**：标准 OpenAI 兼容（`/api/web/llm/v2/chat/completions`），无签名、无设备指纹；`tool_calls`、`role=tool` 回传、`include_usage` 实测通过（411K token 输入 14.2 秒）。**未知模型静默回落默认模型**（实测）→ 两层拦截：发请求前按目录校验，回包首帧比对 `model` 回显，不一致直接失败。**额度＝积分**：每笔请求扣 1 分（与 token 无关），每日 00:00 发 300 分（7 天有效）。`billing_effective_multiplier` 当倍率，**0 = 限免**（如 `sn-sensenova-6-8-flash`），调度优先选。
 - **额度明细**：上游分四个池（每日 / 奖励 / 月度 / 充值），套餐明细按发放流水逐笔展开（`type=income` 的 `daily_grant` / `reward_grant`）。上游不给逐笔剩余 → 每日积分按「到期早的先消耗」分摊（推断）；奖励积分实测「每日额度用光后才扣」，按发放额列。流水拿不到才退回四池。到期阶梯与明细同源，参与「快过期先用」排序。
-- **每日签到**：上游 2026-12 起改为网页端领每日积分。状态读 `setting_info.daily_point_claim`；`claimable` 时由可选侧车 [bridge/raccoon_captcha](bridge/raccoon_captcha/README.md) 登录官方网页点真实「领取积分」完成（滑块验证与领取写死在官方同一回调里，自己拼参数必然 `1000201`）。**主服务不再裸领**：未配侧车 / 凭证没存手机号密码 → 直接提示「需在网页端手动领取」并推到次日；侧车登录被拒 → 当天停手提示重登；验证码失败推次日，`503 claim_busy` 半小时后重试，其它临时失败走本地指数退避（同一天最多 3 次**自动**侧车尝试；管理台「立即签到」会先清零当日计数，人工不受限）。`alreadyClaimed` 按已签收口。未灰度账号回落旧流水 `daily_grant` 判定。
+- **每日签到**：上游 2026-12 起改为网页端领每日积分。状态读 `setting_info.daily_point_claim`；`claimable` 时由可选侧车 [bridge/raccoon_captcha](bridge/raccoon_captcha/README.md) 登录官方网页点真实「领取积分」完成（滑块验证与领取写死在官方同一回调里，自己拼参数必然 `1000201`）。**主服务不再裸领**：未配侧车 / 凭证没存手机号密码 → 直接提示「需在网页端手动领取」并推到次日（结果标 `manual_required`，不计失败/告警）；侧车登录被拒 → 当天停手提示重登；验证码失败推次日，`503 claim_busy` 半小时后重试，其它临时失败走本地指数退避（同一天最多 3 次**自动**侧车尝试；管理台「立即签到」会先清零当日计数，人工不受限）。`alreadyClaimed` 按已签收口。未灰度账号回落旧流水 `daily_grant` 判定。
 - **会话需重登 vs 只差绑定**（`GET /api/web/auth/v1/user_info` 的 `trusted_device`）：`device_bind_state=suspicious`（`reason=device_session_mismatch`）/ `needs_relogin=true` → 会话已绑在别的设备，心跳恒回 `400 200811 device_bind_required`、当天无 `daily_grant`，且**无自愈通道**（`devices_current_bind` 同样 400；`refresh` 只换回同一张 token），签到与活跃上报直接写「需在网页端重新登录后重新导入凭据」。而 `device_bind_state=unbound`（`session_without_bound_device`，此时 `trusted` 必为 `false`）**只差一次绑定**：签到会调 `devices_current_bind` 绑一次，绑完即 `trusted=true`、当天积分随之到账——**这两种状态不能合并判定**，否则新导入账号的 bind 入口被挡死，永远报「需重登」。**重复 bind 会永久锁死账号**：上游首次绑定自行分配 device_id，之后若再拿派生值去 bind 会被判 `device_session_mismatch`（此后 bind/心跳恒 400），故已绑会话一律沿用 `user_info` 里那台设备、不再 bind。
 - **按需登录（可选，默认关）**：凭证行「更多操作 → 账号密码」填手机号与密码（也可在导入 JSON 带 `phone`/`password` / `phone_number`），打开 `RACCOON_AUTO_LOGIN` 后，签到发现「今天没发」就调 `POST /api/web/auth/v1/login_with_password` 换新会话并重核。实测口径：`phone`/`password` 走 **AES-CFB（key `senseraccoon2023`、16 字节随机 IV 前置、Base64）**，密码 ≥8 位，**不需要验证码**。限制：每天每凭证最多一次；上游拒绝（`200004 phone_or_password_verify_error`）→ 标「需重新登录」并停手；`password_status=unset` 的账号填了也登不进。接口 `PUT /api/credentials/{id}/login-secret`（都留空 = 清除），密码加密落库、**不回显**、导出不含。登录成功后调 `devices_current_bind` 绑新会话（不绑则 `trusted=false`、心跳恒 400）；绑定失败不判登录失败。`derive_device_id` ≤64 字符（上游对超长回 `500 value too long for character varying(64)`）。
 - **活跃上报**：`POST /api/web/auth/v1/devices_current_heartbeat`，补 `x-client-*` 头族即 200、幂等。默认关，与 CodeBuddy / WorkBuddy Code 共用 `ACTIVITY_REPORT_ENABLED` / `ACTIVITY_REPORT_HOUR`。**并发上限约 5**（第 6 个回 `429 user_model_rate_limited`）→ `RACCOON_MAX_CONCURRENCY` 默认 2，独立节流器。该 429 实为账号×模型频率窗口（恢复中位数 25min），冷却首枪 60s、同链翻倍、封顶 30min。
@@ -399,7 +399,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 ### API Key
 
-- **渠道绑定**：该 Key 只在该渠道凭证里选号；模型属另一渠道 → 400 并指出实际归属。留空 = 跨渠道自动。
+- **渠道绑定**：多选，逗号分隔渠道（`trae,codebuddy`）→ 该 Key 只在选中的渠道凭证里选号；管理台勾选保持已选顺序（新选追加末尾，不按展示序重排），后端限制最多 128 条、单条 ≤128 字符（与模型白名单同一常量），超限 400；模型只属选区外的渠道 → 400 并指出实际归属；选区内有多家但模型只挂其中部分 → 自动再收窄到真正提供该模型的那几家。留空 = 跨渠道自动（全部渠道生效）。纯白名单：不支持排除写法，想避开个别渠道就先勾选其余全部（等于把剩余渠道显式写进配置）。
 - **来源 IP 白名单**：逗号分隔 IP / CIDR，写入时规范化（`10.0.0.1` → `10.0.0.1/32`），名单外 → 403。默认不采信 `X-Forwarded-For`；仅 `TRUST_PROXY=true` 按 XFF 取最后一条。
 - **模型白名单**：逗号分隔模型名或 fnmatch glob（`glm-*,kimi-k3`），大小写不敏感，`模型@渠道` 后缀不参与匹配；名单外 400，`/v1/models` 也只列名单内。
 - **到期**：epoch 秒，留空 = 永不过期；到期后 401（与「Key 不存在」同文案）。
@@ -431,6 +431,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 ### 凭证池界面
 
 - **筛选**：搜索（昵称 / 渠道 / id）× 渠道 × 状态 × 标签，四者 AND，纯前端；标签逗号分隔、≤16 个、单个 ≤24 字符，仅筛选 / 展示，不参与搜索词匹配与选号。
+- **备注名称**：行「更多操作 → 修改备注名称」改 `credentials.nickname`（列表主显示名与搜索字段），写入 `PUT /api/credentials/{id}/nickname`（`{nickname}`，空串 = 清空，审计 `credential.nickname`）。与添加 / 批量导入共用同一份校验：≤64 字符、拒绝控制字符、非字符串 400；仅展示与搜索，不参与调度 / 鉴权，**不推进 `updated_at` 编辑版本号**，避免打断正在打开的编辑页。
 - **组排序**：只重排渠道组，默认额度降序，可切回固定渠道顺序；无额度接口的免费层垫底。
 - **按渠道分组**：组头 = 紧凑仪表盘（图标、渠道名、账号数、模型数与最低倍率、状态分布、额度合计、到期积分、今日签到）。默认全折叠，筛选生效展开。列头在各展开组内部渲染并吸顶，表格限高 70vh。「成长中心」列仅 CodeBuddy / WorkBuddy Code 出现。
 - **邀请链接**：「添加凭证 → 登录 <渠道>」时，若该渠道配了邀请链接，先在新标签页打开邀请页，再走原登录流程（「换账号」不重复推）。链接靠构建期环境变量注入、默认全空 = 行为与未配时完全一致：`VITE_INVITE_CODEBUDDY` / `_CODEBUDDY_INTL` / `_TRAE` / `_QODER` / `_CODEARTS` / `_OFFICEACE` / `_ZEN` / `_KILO` / `_RACCOON` / `_LINGXI`（见 `web/src/lib/inviteLinks.ts`，只收 http(s)，未注入的渠道不跳）。
@@ -502,7 +503,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 - **变动流水**（额度数字后下箭头）= **两次额度探测之间的净变化**，非动作归因（签到、成长、对话都改余额而上游不打日志 → 界面一律写「净变化」）。首次探测只建基线，余额没变不记，变「未知」仍记但不填变化量；留 45 天。**按账本分流**：流水带 `ledger`（`pool` / `credits`）；CodeArts 与小浣熊记 `credits`，其余 `pool`。`GET /api/credentials/{id}/credit-events?ledger=`。
 - **签到记录**（「更多操作 → 签到记录」）= 签到审计日志，每轮一行（时间 / 结果 / 领取积分 / 上游业务码 / 文案 / 触发方式），保留 45 天；`GET /api/credentials/{id}/checkin-events?limit=`。这是**动作的逐次结果**，不依赖余额 diff，故「显示成功却没加积分」可直接对上游答复定位。
-- **可用性时间线**（凭证详情 →「查看时间线」）= 状态迁移历史（冷却开始 / 冷却结束 / 硬失败 / 恢复 / 启停），每行带模型（模型级冷却时）、脱敏原因、可读说明与触发请求 ID；`GET /api/credentials/{id}/timeline?since=&until=&limit=`（operator+），保留 30 天。与 `credential_model_cooldowns` 的**当前态**互补：回答「昨天 14:00 这个号为什么不可用」不必再翻服务端日志。**今日签到汇总**：`GET /api/credentials` 每条附 `checkin_today`（本地审计里今天最近一条，今日无记录 `null`）。`null` = 还没有结论（任务未轮到 / 暂停 / 无签到能力），不是失败。
+- **可用性时间线**（凭证详情 →「查看时间线」）= 状态迁移历史（冷却开始 / 冷却结束 / 硬失败 / 恢复 / 启停），每行带模型（模型级冷却时）、脱敏原因、可读说明与触发请求 ID；`GET /api/credentials/{id}/timeline?since=&until=&limit=`（operator+），保留 30 天。与 `credential_model_cooldowns` 的**当前态**互补：回答「昨天 14:00 这个号为什么不可用」不必再翻服务端日志。**今日签到汇总**：`GET /api/credentials` 每条附 `checkin_today`（本地审计里今天最近一条，今日无记录 `null`）。`null` = 还没有结论（任务未轮到 / 暂停 / 无签到能力），不是失败；`manual_required=1` = 按设计需网页端手动领取，同样不是失败。
 
 ### 分组维度
 
@@ -544,11 +545,11 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 | `off_hours` | 工作时间之外请求数达到阈值 |
 | `budget` | 当月成本达 `ALERT_BUDGET_CNY` 的某一档，只报最高档，100% 为 critical |
 | `channel_dead` | 统计窗内某渠道请求数达阈值且**一次都没成功**（抓「整条渠道挂了」，不被 fallback 稀释） |
-| `checkin_failing` | 同一凭证最近连续 N 轮签到都失败（补「任务跑成功、上游业务返回失败」的盲区） |
+| `checkin_failing` | 同一凭证最近连续 N 轮签到都失败（补「任务跑成功、上游业务返回失败」的盲区；按设计需网页端手动领取的 `manual_required` 行不计入、也不打断 streak） |
 | `credit_expiring` | `quota_expiry_ladder` 中到期时间落在 `QUOTA_EXPIRY_WINDOW_SECONDS` 内且剩余 > 0 的额度包，按「凭证 + 到期档位」聚合；已过期 / 剩余为 0 / 阶梯或窗口未配置时不报 |
 
 - **静默窗**：同一 `(规则, 对象)` 窗口内只落库 / 推送一次。**对象展示**：`alert_events.scope` 存去重用的内部标识（`pool` / 任务 key / 凭证 id / 渠道 key）。管理台「对象」列按规则换成可读名——凭证类联查 `credentials` 取当前昵称并带渠道（`045920（灵犀）`），已删除则显示短 id +「凭证已删除」；任务告警取任务名；渠道告警取渠道展示名。
-- **签到失败只看活凭证**：`checkin_failing` 只统计 `enabled=1` 且未硬禁用的凭证——暂停/禁用的号签到任务直接跳过，事件里那段失败会一直停着，不过滤会让告警每轮命中且永不恢复。
+- **签到失败只看活凭证**：`checkin_failing` 只统计 `enabled=1` 且未硬禁用的凭证——暂停/禁用的号签到任务直接跳过，事件里那段失败会一直停着，不过滤会让告警每轮命中且永不恢复。**未配侧车 / 凭证未存手机号密码**这类按设计无法自动签到的结果记为 `manual_required`（非失败）：不计入失败 streak、不触发本告警，也不让已有 streak 因它被清零；真实成功行才清零。
 - **到期额度去重**：`credit_expiring` 的 `scope` 为 `<凭证 id>:<到期 epoch>`，复用现有静默窗与落库状态：同一档位重复评估 / 重启后不重发，进入下一档位（新到期 epoch 进入窗口）时再推一次。
 - **迟滞**：连续命中 N 轮才告警，连续未命中 M 轮才确认恢复；恢复时给该 `(规则, 对象)` 全部未恢复行写 `resolved_at` 并外推 `status="resolved"`。
 - **多出口与自愈**：通用 Webhook（完整 JSON + 签名）+ 飞书机器人 + Slack Incoming Webhook 可同时配，任一失败不影响其它但整体记未投递；迟滞计数进程内维护、「哪些未恢复」从库重建，人工「标记恢复」需 admin + CSRF + 审计，保留期同明细（`RETENTION_DAYS`）。
@@ -599,6 +600,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `ADMIN_USERNAMES` | 空 | 仅引导期（库里还没有活跃 admin）：首次启动提权 `admin`。**代码默认空，但 `.env.example` 与 `docker-compose.yml` 给 `admin`**——bootstrap 要求至少一个活跃 admin，模板留空会让首次启动直接失败 |
 | `USERS_FILE` | `secrets/users.txt` | 仅引导期：老式用户文件，启动导入一次 |
 | `PUBLIC_BASE_URL` | `http://127.0.0.1:8000` | 浏览器可达地址；TRAE 登录回调用；https 下发 HSTS。不决定会话 Cookie 的 `Secure`。配回环 / `0.0.0.0` → 回调基址取当前请求 origin |
+| `OAUTH_CALLBACK_BASE` | 空 | OAuth 回调基址强制覆盖（如 `http://127.0.0.1:8000`）。设了就**无视请求 Host** 一律用它，留空 = 旧行为。远程 / NAS 部署 TRAE 登录设回环值；须为 `http(s)://主机` 形态 |
 | `DATA_DIR` | `./data` | SQLite 与运行数据目录。**裸机跑**才是 `./data`；**Docker 部署用 named volume `coding2api-data`**（容器内仍挂 `/app/data`），禁止 bind mount 宿主目录——见「[部署注意](#部署注意)」，virtiofs 上放 SQLite 会损坏库 |
 | `DEFAULT_MODEL` | `deepseek-v4.1-flash` | 模型为空 / `auto` 时默认 |
 | `QUOTA_PROBE_MINUTES` | `60` | 额度探测周期（下限 1） |
@@ -719,7 +721,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `RACCOON_ALLOWED_ENDPOINTS` | `https://xiaohuanxiong.com` | 小浣熊白名单 |
 | `RACCOON_CHAT_MIN_INTERVAL` | `0` | 小浣熊聊天最小间隔；可热更 |
 | `RACCOON_MAX_CONCURRENCY` | `2` | 小浣熊每账号在途并发上限；`0` 关闭；可热更 |
-| `RACCOON_CAPTCHA_URL` | 空 | 可选领取侧车地址（如 `http://host.docker.internal:8791`）；空=不启用，签到只提示网页端手动领取。启用需凭证同时存了手机号与密码，由侧车登录官方网页完成领取 |
+| `RACCOON_CAPTCHA_URL` | 空 | 可选领取侧车地址（如 `http://host.docker.internal:8791`）；空=不启用，签到只提示网页端手动领取（记为 `manual_required`，不计失败/告警）。启用需凭证同时存了手机号与密码，由侧车登录官方网页完成领取 |
 | `RACCOON_AUTO_LOGIN` | `false` | 按需登录：当天没拿到每日积分时用凭证里的 `phone`/`password` 登录一次。每天每凭证最多一次，被拒即停手。可热更；开启等于把账号密码纳入 `APP_SECRET` 信任面 |
 | `LINGXI_API_ENDPOINT` | `https://lingxi.wps.cn` | 灵犀上游地址 |
 | `LINGXI_ALLOWED_ENDPOINTS` | `https://lingxi.wps.cn,https://lingxi.kdocs.cn` | 灵犀白名单（对话面按两域顺序回落） |
@@ -742,7 +744,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `CODEARTS_CHAT_MIN_INTERVAL` | `5` | CodeArts 节流；可热更 |
 | `CODEARTS_MAX_CONCURRENCY` | `3` | CodeArts 每账号在途并发上限；`0` 关闭；可热更 |
 | `CODEARTS_REQUEST_WINDOW_SECONDS` | `60` | CodeArts 账号滑动窗口；`0` 关闭；可热更 |
-| `CODEBUDDY_SANITIZE_CHANNEL_MARKERS` | `true` | 出站正文/工具说明命中伪装客户端指纹或第三方 agent 身份/工具指导段 → 替换或整段摘掉（上游 11128 风控） |
+| `CODEBUDDY_SANITIZE_CHANNEL_MARKERS` | `true` | 出站正文/工具说明命中伪装客户端指纹或第三方 agent 身份/工具指导段 → 替换或整段摘掉（上游 11128 风控）。全局默认值；凭证级三态开关（`PUT /api/credentials/{id}/sanitize`，管理台凭证行「指纹清洗」）优先于此：凭证显式开/关 > 全局 env |
 | `REFRESH_SKEW_HOURS` | `24` | token 到期前该窗口预刷新；短寿命渠道自封顶 |
 | `TOKEN_EXPIRY_WARNING_SECONDS` | `3600` | 到期预警阈值；`≤0` 关。纯展示 |
 | `PACER_MIN_SECONDS` / `PACER_MAX_SECONDS` | `5` / `20` | 全局节流随机等待区间 |
@@ -781,6 +783,15 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 
 **优先级 `DB 覆盖值 > .env`**：覆盖后 `.env` 失效，页面标「DB 覆盖」；点「恢复默认」删覆盖行才回落。值存 `runtime_settings`（新增项免迁移）；白名单外 key、非法类型 / 越界值写入前即拒。启动期项不在白名单：`APP_SECRET` / `PORT` / `DATA_DIR` / `USERS_FILE` / `OPENROUTER_MODELS_URL` / 上游端点白名单。`GET /api/settings` 读快照，`PUT /api/settings` 写（admin + CSRF，`null` 恢复默认）。
 
+### 渠道配置（provider 作用域）
+
+除全局热更外，部分渠道专属项可按**渠道作用域**单独覆盖：同一 key 在渠道页写入后只影响该渠道，不污染全局默认值。**优先级：渠道（provider）覆盖 > 全局热更覆盖 > env / `.env`**。当前仅小浣熊（`raccoon`）3 项纳入：`RACCOON_CHAT_MIN_INTERVAL`、`RACCOON_MAX_CONCURRENCY`、`RACCOON_AUTO_LOGIN`；其余渠道项（含 `CHECKIN_TIMES` / `CHECKIN_SKIP_PROVIDERS`）仍是全局项。
+
+- 存储：`provider_settings(provider, key, value, updated_at)`，只存渠道页改过的行；「恢复默认」删行后回落全局再回落 env。
+- 接口：`GET /api/settings/providers` 列渠道页（scoped 项 + 启动期项「配没配」，不回显启动期值）；`PUT /api/settings/providers/{provider}` body `{"values": {key: 值 | null}}`（admin + CSRF，逐项校验，审计 detail 形如 `provider:raccoon:raccoon_chat_min_interval`）。
+- 前端：`GET /api/settings` 的 `provider_pages` 下发有渠道页的渠道 id（当前 `["raccoon"]`），据此决定是否显示「渠道配置」一级 tab；渠道列表与 key 清单均由后端下发，不在前端硬编码。
+- 启动期项（如 `RACCOON_CAPTCHA_URL`）只在渠道页显示「已配置 / 未配置」，仍需改 `.env` 并重启。
+
 ## 部署注意
 
 - **平台范围：仅 Linux / macOS**。单实例锁（`src/instance_lock.py`）依赖 `flock`，Windows 直接跑会以可读中文退出；请用 WSL2 / Docker。`data/` 的 `0700` 信任边界在 Windows 下由 `src/security/private_files.py` 改用 `icacls` 收紧 ACL。
@@ -788,7 +799,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 - **Docker 部署：`DATA_DIR` 必须用 named volume，禁止 bind mount 宿主目录**（`./data:/app/data`，默认已是 `coding2api-data`）。macOS 上 Docker（Desktop / colima，`vmType: vz` + `mountType: virtiofs`）把宿主目录 bind mount 进容器后看到的是 virtiofs/FUSE 共享 fs，SQLite 的 `flock`/POSIX 锁、`mmap`、`fsync`、原子 rename 跨 VM 不成立，WAL 会被写坏——实测反复 `database disk image is malformed`、`integrity_check` 报索引行缺失，最严重时**主库文件头整段清零**（`0000...`）只能从备份抢救；named volume 在 VM 本地 ext4 锁语义可靠。校验：`docker exec coding2api stat -f -c '%T' /app/data` 应为 `ext2/ext3` 一类本地 fs，**出现 `fuse` / `virtiofs` 就是错的**。数据迁移见 `scripts/migrate-data-to-volume.sh`。
 - **多 checkout / worktree：只在主仓目录部署**。服务实例只有一个是主仓那套（发布到主仓 `.env` 的 `PORT`，数据在主仓项目的 named volume）。`coding2api-data` 卷名带**项目名前缀**（如 `coding2api_coding2api-data`），而各 worktree / checkout 的 compose 项目名不同（由目录名决定），所以它们各自 `up` 会拿到**不同的卷 + 不同的端口**（worktree 常用自己那份 `.env`，如 `PORT=8000`）→ 变成第二个服务实例、数据与主仓分叉，还可能和主仓抢同一个宿主端口。git worktree 只用来跑 PR 测试 / 贡献代码：改完合并进 main，再在**主仓目录** `docker compose up -d --build` 重建唯一的生产容器。不要在 worktree 目录 `up` 长驻服务。
 - **挂载属主 / 时区**：容器内 uid 1001（`appuser`）→ `mkdir -p data secrets && sudo chown -R 1001:1001 data secrets`；镜像默认 `TZ=Asia/Shanghai`；签到 / 额度周期按「今天 9 点」判断 → 必须与宿主一致。
-- **TRAE 回调地址**：`PUBLIC_BASE_URL` 默认只在本机可用，远程 / 容器部署改成浏览器能开的地址。忘改也不会静默失败：基址落回环 / `0.0.0.0` → 回调改用当前请求 origin；「添加凭证」显示实际地址。浏览器侧打不开回调时（NAS / 远程常见「网络错误」），把地址栏整条链接粘回 TRAE 粘贴框即可完成登录。
+- **TRAE 回调地址**：`PUBLIC_BASE_URL` 默认只在本机可用，远程 / 容器部署改成浏览器能开的地址。忘改也不会静默失败：基址落回环 / `0.0.0.0` → 回调改用当前请求 origin；「添加凭证」显示实际地址。浏览器侧打不开回调时（NAS / 远程常见「网络错误」），把地址栏整条链接粘回 TRAE 粘贴框即可完成登录。**远程 / NAS 专用**：TRAE 授权页硬性要求回调 host 是字面量 `127.0.0.1`，LAN IP 一律「网络错误」——此时设 `OAUTH_CALLBACK_BASE=http://127.0.0.1:8000` 钉死回调（无视请求 Host），走「授权 → 复制地址栏链接 → 粘贴」三步登录，无需端口转发；若同时把 `PUBLIC_BASE_URL` 设成回环，记得 `ALLOWED_HOSTS` 放行 LAN IP。
 - **端口**：compose 里 `PORT` 同时决定容器内监听与宿主映射。
 - **多 worker / sidecar：签到尝试计数是进程内状态**。防「密码登录轰炸」的每日计数（`_bridge_attempts` / `_bridge_login_rejected`）只在 provider 单例所在进程。管理台「立即签到」会先清这份计数（响应带 `scope: process_local`），但管理台与签到 worker 不在同一进程时清不到对侧，仍可能回「今日自动领取尝试次数已用完」→ 重启真正跑签到的那个 worker（`docker compose restart` / `systemctl restart`）。重置在日志与审计里留一条 `credential.reset_checkin_attempts`。跨进程共享计数不支持（不引入 Redis / 广播）。
 - **改代码后重建镜像**：`docker compose up -d` 不带 `--build` 会跑旧代码；改 `src/` 或前端后必须 `docker compose up -d --build`。

@@ -7,7 +7,7 @@
 
 # Awesome AI Workflows
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/) ![Recipes](https://img.shields.io/badge/recipes-148-8a5a44) ![CI-verified](https://img.shields.io/badge/CI--verified-136-2f855a) [![FlowStacks](https://img.shields.io/badge/browse-flowstacks.xyz-8a5a44)](https://flowstacks.xyz) [![r/WebAfterAI](https://img.shields.io/badge/r%2FWebAfterAI-11K%20online-FF4500?logo=reddit&logoColor=white)](https://reddit.com/r/WebAfterAI)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/) ![Recipes](https://img.shields.io/badge/recipes-151-8a5a44) ![CI-verified](https://img.shields.io/badge/CI--verified-138-2f855a) [![FlowStacks](https://img.shields.io/badge/browse-flowstacks.xyz-8a5a44)](https://flowstacks.xyz) [![r/WebAfterAI](https://img.shields.io/badge/r%2FWebAfterAI-11K%20online-FF4500?logo=reddit&logoColor=white)](https://reddit.com/r/WebAfterAI)
 
 <img src="assets/verify-demo.gif" alt="A recipe breaks upstream and the CI-verified badge drops automatically" width="82%" />
 
@@ -19,7 +19,7 @@ Like it? **Star the repo** so other builders can find workflows that actually st
 
 </div>
 
-A curated index of AI workflows that real builders actually run: agent harnesses, local-inference setups, RAG pipelines, coding-agent recipes, and automations. Most lists hand you code that worked _once_; every recipe here links to a page that shows whether it still works, and 136 of them are checked by CI on every change, not by hand.
+A curated index of AI workflows that real builders actually run: agent harnesses, local-inference setups, RAG pipelines, coding-agent recipes, and automations. Most lists hand you code that worked _once_; every recipe here links to a page that shows whether it still works, and 138 of them are checked by CI on every change, not by hand.
 
 Why "verified" is the whole point: AI recipes rot fast. Models change, flags break, packages move. A recipe that ran six months ago is a coin flip today. So we wire the deterministic parts of each recipe into CI, and when a step breaks, the badge drops.
 
@@ -72,6 +72,7 @@ Why "verified" is the whole point: AI recipes rot fast. Models change, flags bre
 
 ## Agents and Orchestration
 
+- [AnyAPP: Generate a personal agent skill offline](https://flowstacks.xyz/workflows/anyapp-offline-personal-agent-skill-scaffold) - Validate 30 bilingual app blueprints and generate a repeatable flashcard skill scaffold with Python. `✓ CI-verified`. Stack: AnyAPP to Personal Agents.
 - [Obsidian Vault as the Core of Your Agent Harness](https://flowstacks.xyz/workflows/obsidian-agent-harness) - Use an Obsidian vault as the shared memory and control surface for your agents. `✓ CI-verified`. Stack: Obsidian, Hermes Agent, Claude Code.
 - [Meeting Processor: Raw Dump to Structured Note](https://flowstacks.xyz/workflows/obsidian-claude-meeting-processor) - Paste a raw meeting dump into your vault and have Claude turn it into action items, decisions, and links. `✓ CI-verified`. Stack: Obsidian, obsidian-mcp, Claude Desktop.
 - [Hermes Kanban: The Research-to-Draft Relay](https://flowstacks.xyz/workflows/hermes-kanban-research-to-draft-relay) - Two researchers work in parallel, then a writer's card unblocks once both finish. `✓ CI-verified`. Stack: Hermes Agent.
@@ -149,6 +150,7 @@ Why "verified" is the whole point: AI recipes rot fast. Models change, flags bre
 
 ## Automation
 
+- [Lead Scorer + Claude Code: check MCP sign-in before reviewing leads](https://flowstacks.xyz/workflows/lead-scorer-mcp-sign-in-and-crm-list-review) - Verify public OAuth discovery and signed-out rejection before comparing a fictional CRM list against two offers. `✓ CI-verified`. Stack: Lead Scorer, Claude Code.
 - [Invoice Chaser: calculate late fees and choose a reminder stage](https://flowstacks.xyz/workflows/kitwise-invoice-chaser-calculation-and-reminder-stage) - Check invoice age, contract-specified simple-interest fees and reminder history using Kitwise Studio's pinned free sample, with repeatable calculations kept separate from Claude and email drafting. `✓ CI-verified`. Stack: Invoice Chaser free sample, Claude.ai.
 - [Yoya + Claude Code: inspect booking tools before confirming a meeting](https://flowstacks.xyz/workflows/yoya-mcp-booking-discovery-and-confirmation) - Check Yoya's public MCP connection and advertised confirmation fields, then review availability and a booking preview before any separately approved real meeting. `✓ CI-verified`. Stack: Yoya, Claude Code.
 - [Dedupe and Rank a Keyword List with Coreutils](https://flowstacks.xyz/workflows/dedupe-and-rank-a-keyword-list) - Turn a messy keyword dump into a clean, frequency-ranked list using only shell builtins. `✓ CI-verified`. Stack: GNU Coreutils.
@@ -207,14 +209,15 @@ Why "verified" is the whole point: AI recipes rot fast. Models change, flags bre
 - [LibreChat + Fable 5: Show It a Screenshot or a PDF](https://flowstacks.xyz/workflows/librechat-fable5-vision-chat) - Run a private, self-hosted ChatGPT-style app where you drop in an image or document and let Claude Fable 5 read it. `✓ CI-verified`. Stack: LibreChat.
 - [OpenMontage: run a full AI video pipeline with zero paid APIs](https://flowstacks.xyz/workflows/openmontage-free-video-pipeline) - Wire OpenMontage's scripting-to-composition pipeline using only free sources (Piper TTS for narration, Archive.org/NASA/Wikimedia for footage, Pexels for images) so you pay nothing for the orchestration layer, and validate the pipeline config before you run it. `✓ CI-verified`. Stack: OpenMontage.
 - [Swap to a cheap image model, but guard the cases it loses](https://flowstacks.xyz/workflows/image-gen-cheap-swap-with-text-guard) - Default image generation to a cheap model for general scenes, while proving the cases the premium model dominates (text in the frame, charts, precise layout) are still routed to it, so the swap saves money without quietly degrading the work that has words in it. `✓ CI-verified`. Stack: Wan (Alibaba).
+- [Cutwise: Auto-cut and review a short creator video](https://flowstacks.xyz/workflows/cutwise-auto-cut-and-review-creator-video) - Make a first cut of an original recording, then review retained speech and save the edited MP4. `author-tested`. Stack: Cutwise.
 
 ## Tools indexed
 
 The tools these workflows are built on. Maintainers: if your tool is listed and you'd like a workflow added or corrected, open a GitHub issue.
 
 - [Hermes Agent](https://hermes-agent.nousresearch.com) - Used in 16 workflows.
+- [Claude Code](https://claude.com/claude-code) - Used in 15 workflows.
 - [Obsidian](https://obsidian.md) - Used in 15 workflows.
-- [Claude Code](https://claude.com/claude-code) - Used in 14 workflows.
 - [Ollama](https://ollama.com) - Used in 8 workflows.
 - [Claude Desktop](https://claude.ai/download) - Used in 7 workflows.
 - [MCPVault](https://github.com/bitbonsai/mcpvault) - Used in 7 workflows.
@@ -244,6 +247,7 @@ The tools these workflows are built on. Maintainers: if your tool is listed and 
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) - Used in 1 workflow.
 - [Aider](https://aider.chat) - Used in 1 workflow.
 - [anti-slop](https://github.com/miqdadbadjuber/anti-slop) - Used in 1 workflow.
+- [AnyAPP to Personal Agents](https://github.com/yuzhang-zhong/AnyAPP-to-PersonalAgents) - Used in 1 workflow.
 - [Apple Core AI Models](https://github.com/apple/coreai-models) - Used in 1 workflow.
 - [Arcmira](https://arcmira.com) - Used in 1 workflow.
 - [Claude.ai](https://claude.ai) - Used in 1 workflow.
@@ -254,6 +258,7 @@ The tools these workflows are built on. Maintainers: if your tool is listed and 
 - [Cognee](https://www.cognee.ai) - Used in 1 workflow.
 - [Context7](https://context7.com) - Used in 1 workflow.
 - [Crawl4AI](https://crawl4ai.com) - Used in 1 workflow.
+- [Cutwise](https://usecutwise.com/) - Used in 1 workflow.
 - [DeepWiki](https://deepwiki.com) - Used in 1 workflow.
 - [Docusaurus](https://docusaurus.io) - Used in 1 workflow.
 - [DSPy](https://github.com/stanfordnlp/dspy) - Used in 1 workflow.
@@ -267,6 +272,7 @@ The tools these workflows are built on. Maintainers: if your tool is listed and 
 - [Hetzner VPS](https://hetzner.com) - Used in 1 workflow.
 - [Invoice Chaser free sample](https://kitwisestudio.com/free/invoice-chaser/) - Used in 1 workflow.
 - [Khoj](https://khoj.dev) - Used in 1 workflow.
+- [Lead Scorer](https://lead-scorer.com/mcp-server) - Used in 1 workflow.
 - [LibreChat](https://www.librechat.ai) - Used in 1 workflow.
 - [LlamaIndex](https://www.llamaindex.ai) - Used in 1 workflow.
 - [Mastra](https://mastra.ai) - Used in 1 workflow.

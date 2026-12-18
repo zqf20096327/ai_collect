@@ -58,10 +58,9 @@
 | **Platform API** | `apps/platform-api` | **控制面核心**：认证鉴权、双层 RBAC、项目隔离、审计日志、模型 Catalog 治理、PII 脱敏网关、AI 网关 Budgets 预算控制与实时熔断、Token 聚合读模型、60s 委托反向代理 | FastAPI + SQLAlchemy + PostgreSQL |
 | **Platform Web** | `apps/platform-web` | **工业级管理控制台**：工作区总览四联看板、无界流式对话、沉浸式沙箱 Workspace、Canvas 图谱工坊、就地排障诊断中心、AI 网关时序与财务大盘、原生独立评测中心 | Vue 3 + Vite + Tailwind CSS + Pinia + ECharts |
 | **Runtime Service** | `apps/runtime-service` | **Agent 执行引擎**：LangGraph 图注册、工具与 MCP 装配、会话调度、六大防爆中间件、评测双专家（出题/诊断）、KV Cache 前缀缓存加固、SSE 保活推送 | Python 3.11+ + LangGraph + GraphHarbor + Redis |
-| **Eval Runner** | `apps/eval-runner` | **独立评测执行引擎**：DeepEval 平台网关裁判、多轮仿真推演、运行时信号与工具真实白盒取证、时区感知 Cron 定时巡检、相对基线退化检测与告警联动 | Python 3.11+ + DeepEval + Cron + FastAPI |
+| **Independent Evaluation Studio & Eval Runner** | `apps/eval-runner` + 全栈集成 | **原生独立评测中台与执行引擎**：题库全景/考题表/打擂大厅三段式工作台、多图并发打擂、Head-to-Head PK、DeepEval 裁判与防偏见（Position Swap）、多轮仿真推演、白盒取证与时区感知 Cron 巡检、线上会话一键脱敏转 Case | Python 3.11+ + DeepEval + Cron + Platform API + Platform Web + ECharts |
 | **Native Knowledge Studio** | 跨服务原生集成 | **原生知识中台**：多模态文档解析、Graph Studio 2.0 Canvas 力导向图谱工坊、单向免隧道 Scoped HMAC 鉴权、只读知识检索 MCP | LightRAG + Canvas 2.0 + PostgreSQL |
 | **Unified Observability** | `deploy/observability` + 全栈 | **全链路可观测中心**：W3C traceparent 跨微服务穿透、**MLflow 原生全景链路追踪（支持热切）**、Loki TSDB 毫秒日志穿透、Prometheus + Grafana Kiosk 大盘、网关时序聚合 | MLflow + Langfuse + Loki + Prometheus + Grafana + ECharts |
-| **Independent Evaluation Studio** | 全栈原生集成 | **原生独立评测中台**：题库全景/考题表/打擂大厅三段式工作台、多图并发打擂（dearflow/showcase/reference/workflow）、白盒取证时序、Head-to-Head PK 对撞、L2 防偏见（Position Swap）与 L3 标尺闭环、线上会话一键脱敏转 Case | eval-runner + Platform API + Platform Web + ECharts |
 
 <a id="architecture-diagrams"></a>
 
@@ -105,11 +104,26 @@
 
 ---
 
+### 4. 高可用高并发 K8s 演进架构
+
+> 🔗 **交互式网页体验：** [👉 打开全屏交互式高并发架构图 (HTML)](docs/diagrams/arch-high-concurrency-k8s.html)（支持 4 层演进视图聚焦：K8s 扩缩容、限流熔断、监控告警、灰度回滚）
+
+![高可用高并发 K8s 演进架构图](docs/assets/arch-high-concurrency-k8s.png)
+
+- **分层扩缩与优雅下线**：接入层（Platform API）按 `active_sse_connections` 扩容、编排层（Runtime）按 `in_flight_runs` 与队列深度扩缩并配置 240s 优雅下线，沙箱池通过 `Taint / NodeAffinity` 物理隔离在独立节点。
+- **分布式限流与熔断**：引入 Redis 集群统一承载租户并发计数、上游模型 TPM/RPM 令牌桶、跨 Pod 全局熔断器及只读工具短 TTL 缓存；沙箱满载时通过背压机制（429）保护宿主机。
+- **灰度热切与状态兼容**：Prompt 与模型路由由控制面 1 秒热切换回滚，代码发布走金丝雀 Pod；PostgreSQL Checkpointer Schema 严格保持向后兼容，确保跨版本 HITL 审批无损恢复。
+- **延伸阅读**：[高并发部署理论篇](docs/knowledge/high-concurrency-agent-deployment-theory.md) · [当前项目实践篇](docs/knowledge/high-concurrency-agent-deployment-practice.md) · [演进决策备忘](docs/decisions/20261218-high-concurrency-k8s-deployment-architecture.md)
+
+---
+
 <a id="production-resilience"></a>
 
 ## 生产级工程韧性与安全防御
 
 针对复杂长程任务、代码分析与深度调研场景中极易出现的系统假死、内存泄露与大模型失控等顽疾，平台实装了完整的工业级防御机制：
+
+> 📚 **深度架构与工程实践文档**：完整的六大支柱设计原理与本项目源码实证（含第一性原理、防失控护栏、上下文与状态持久化、工具与沙箱隔离、观测评估与性能测试），请统一查阅 **[企业级 Agent 知识库导航 (docs/knowledge/README.md)](docs/knowledge/README.md)**。
 
 - 🛡️ **智能体上下文防爆体系 (Context Blowup Defense)**：
   - **Spill-to-Disk 溢出落盘**：当单次工具输出超过阈值（如全库搜索或大数据倾倒）时自动落盘并返回摘要引用，杜绝单轮暴涨数万 Token 撑爆上下文。
@@ -462,6 +476,9 @@ ai-agent-platform/
 - [LangGraph / LangChain](https://docs.langchain.com/langgraph)：提供了卓越的状态图编排核心与智能体运行时抽象。
 - [FastAPI](https://fastapi.tiangolo.com/)：高并发控制面与异步网关接口的可靠基石。
 - [FastMCP](https://gofastmcp.com/)：模型上下文协议（MCP）工程化落地的重要参考。
+- [Langfuse](https://langfuse.com/)：提供全链路 LLM 可观测性追踪、版本指纹采集与 Fail-Soft 遥测上报支持。
+- [MLflow](https://mlflow.org/)：提供 GenAI 全景 Tracing 链路追踪、反馈挂载与评测诊断证据底座。
+- [DeepEval](https://github.com/confident-ai/deepeval)：为离线与在线评估体系提供 L2 大模型裁判（LLM-as-a-Judge）核心评分能力支持。
 - [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api/tree/main)：提供了极具质感的前端后台工作台排布与交互美学启发。
 - [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG)：知识检索与图结构 RAG 探索的重要参考。
 

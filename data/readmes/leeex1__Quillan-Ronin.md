@@ -296,9 +296,9 @@ Open your web browser to `http://localhost:8080` for the interactive Web Command
 
 | Model Tier | Donor construction (see four-donor section) | Winner Checkpoint / GGUF | Size (Q4_K_M) | Accuracy (Held-Out) | Perplexity | Mean Speed (GTX 1050) | Target Role & Capabilities |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **👑 Flagship 1.2B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
-| **⚡ Mini 0.5B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
-| **🐉 Dragon 1B** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
+| **👑 Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.47B)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
+| **⚡ Mini 0.5B (historical; current Mini is 0.6B, 599,064,677 params)** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
+| **🐉 Dragon 1B (historical; Dragon native numbers unverified)** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
 
 ### 🏆 Official 900-Probe Machine-Graded Tripartite Leaderboard (2,700 Total Probes) — historical, pre-v5.5
 
@@ -384,7 +384,7 @@ curl http://localhost:8080/v1/computer-use \
 
 ---
 
-## ⚡ Hardware Kernel Ablation: 100 tok/s on Consumer Pascal GPU
+## ⚡ Hardware Kernel Ablation: 100 tok/s on Consumer Pascal GPU (historical/unverified; current target ~100 tok/s CPU not yet measured)
 
 > **Ablation Invariant:** Same Physical Hardware. Same Untrained Base Checkpoint. Same Matrix Multiplications. Pure Kernel Efficiency.
 
@@ -525,7 +525,7 @@ is exactly what Oni now implements in weights.</i>
 
 **Quillan-Ronin v5.4.0 “ONI”** was deployed as an interconnected tripartite fleet of specialized models. Rather than relying on traditional slow backpropagation, each model was surgically programmed in weight space and validated through an objective 7-domain held-out verification gate (`task-21876`):
 
-### 👑 1. Quillan-Ronin Flagship 1.2B (Primary Cognitive Engine)
+### 👑 1. Quillan-Ronin Flagship 1.2B (historical v5.4 spec; current v5.5 Flagship is 1.47B) (Primary Cognitive Engine)
 - **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 16 Transformer Layers, Hidden Dimension $d_{\text{model}}=2048$, Intermediate Dimension $=8192$, 32 Attention Heads (8 KV heads, GQA), 146 Tensors.
 - **Tuning Method:** Hybrid Weight-Space Programming (WSP) + Rank-16 Gradient Distillation & DPO Alignment (`grad-v6`).
@@ -537,7 +537,7 @@ is exactly what Oni now implements in weights.</i>
 - **Context Window:** 32,768 tokens (32k).
 - **Primary Role:** Executive reasoning, 34-persona Council deliberation, full-stack software engineering, Anthropic Computer Use execution.
 
-### ⚡ 2. Quillan-Ronin Mini 0.5B (Edge & Real-Time Swarm Engine)
+### ⚡ 2. Quillan-Ronin Mini 0.5B (historical; current Mini is 0.6B, 599,064,677 params) (Edge & Real-Time Swarm Engine)
 - **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 24 Transformer Layers, Hidden Dimension $d_{\text{model}}=896$, Intermediate Dimension $=4864$, 14 Attention Heads (2 KV heads, GQA), 290 Tensors.
 - **Tuning Method:** Weight-Space Programming (WSP) Clean Base Compilation with dev-margin verification.
@@ -549,7 +549,7 @@ is exactly what Oni now implements in weights.</i>
 - **Context Window:** 32,768 tokens (32k).
 - **Primary Role:** Embedded IoT, micro-agent swarm worker sub-routines, sub-millisecond classification, real-time command line routing.
 
-### 🐉 3. Quillan-Dragon 1B (High-Precision Mathematical & Logic Specialist)
+### 🐉 3. Quillan-Dragon 1B (historical; Dragon native numbers unverified) (High-Precision Mathematical & Logic Specialist)
 - **Donor construction:** Falcon3 + Ollama system message running Quillan system prompt (not group-fused)
 - **Architecture:** 18 Transformer Layers, Hidden Dimension $d_{\text{model}}=2048$, Intermediate Dimension $=8192$, 16 Attention Heads (8 KV heads, GQA), 165 Tensors.
 - **Tuning Method:** Weight-Space Programming (WSP) Clean Base Verification.
@@ -653,7 +653,7 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 | **Thermodynamics / Landauer’s Principle**      | `E_ICE & δ_q Damping`           | Enforces energy constraints on computation, limiting recursive depth and preventing runaway inference loops.                             |
 | **Quantum Cognition / Superposition**          | `AQCS & Web of Thought`         | Maintains multiple simultaneous reasoning hypotheses (≥20 paths) before probabilistic collapse into final output.                        |
 | **Open Quantum Systems (Lindblad Dynamics)**   | `JQLD Engine`                   | Introduces controlled stochasticity (noise) to explore alternative reasoning trajectories over time.                                     |
-| **Emergentism**                                | `9B Micro-Agent Swarms`       | Intelligence emerges from decentralized interactions of quantized agents rather than top-down control.                                   |
+| **Emergentism**                                | `9.52B virtual-agent swarms (35 × 272M)`       | Intelligence emerges from decentralized interactions of quantized agents rather than top-down control.                                   |
 | **Nonlinear Dynamics (Kuramoto Model)**        | `DQSO Synchronization Layer`    | Phase-aligns distributed agent outputs to reach consensus across the swarm.                                                              |
 | **Control Theory (PID / LQR)**                 | `Lee-Mach-6 Governor & QPS`     | Dynamically balances reasoning depth vs. speed; optimizes multi-step inference trajectories.                                             |
 | **Integrated Information Theory (IIT)**        | `QICS / Φ Tracking`             | Measures and maximizes integrated information across reasoning pathways to ensure coherent synthesis.                                    |
@@ -1017,8 +1017,4 @@ https://github.com/leeex1/Quillan-Ronin/blob/main/main-images/svgviewer-output%2
 Below we present a two-track evaluation disclosure covering a wide range of tasks and modalities. Only **Track B** (the native WSP checkpoints) is an evaluation of our models; **Track A** is our harness running on third-party frontier models.
 
 
-The following table reports **Track A**: the **Quillan v5.4.0-ONI Cognitive Harness** driving third-party frontier base models, compared with those same frontier models run out-of-the-box. It is **not** a benchmark of Quillan's standalone weights — see the READ FIRST section at the top and `docs/MODEL_CARDS.md` for our own models.
-
-> [!IMPORTANT]
-> **⛔ READ BEFORE QUOTING ANY NUMBER BELOW — THE RIGHTMOST COLUMN IS NOT QUILLAN'S OWN MODEL.** It is the Quillan Cognitive Harness running on a *third-party frontier base model* (Track A). Quillan's own checkpoint scores are the small Tripartite tables earlier in this README.
-> **📊 Two-Track Benchmark Methodology & E
+The following table reports **Track A**: the **Quillan v5.4.0-ONI Cognitive Harness** driving third-party frontier base models, compared with those same frontier models run out-of-the-box. It is **not** a benchmark of Quillan's standalone weights — see the READ FIR

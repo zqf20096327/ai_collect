@@ -1,5 +1,7 @@
 # String AI Web Access MCP Server
 
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=string&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.usestring.ai%3Flogin%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
 The official [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server for
 [String AI](https://usestring.ai)'s Web Access API. Search the web, fetch any URL or send it a
 request, and map a site's URLs — all returned as clean, LLM-ready Markdown. Connect any
@@ -16,7 +18,8 @@ install, and you can start without an account or an API key.
 | `https://mcp.usestring.ai?login` | Sign in with your String account | Every hosted tool: search, fetch, browser actions on a page, sending requests to a URL, site crawls, your account balance and String product help |
 | `https://mcp.usestring.ai/integration` | Sign in, or an API key | Every hosted tool plus site integrations |
 
-Claude, Claude Code, ChatGPT, Codex, Grok and OpenCode v2 can sign in with String. In other
+Claude, Claude Code, ChatGPT, Codex, Grok, OpenCode v2 and the Kiro IDE and CLI can sign in with
+String. In other
 clients, connect to `https://mcp.usestring.ai` and send an API key as
 `Authorization: Bearer YOUR_API_KEY`. You can create a key in
 [String settings](https://portal.usestring.ai/settings?utm_source=self-hosted-mcp).
@@ -30,6 +33,14 @@ claude mcp login string
 
 The second command opens String's sign-in page in your browser. To try the server without an
 account, add `https://mcp.usestring.ai` and skip the second command.
+
+### Kiro
+
+Select **Add to Kiro** at the top of this page. Kiro shows the server URL,
+`https://mcp.usestring.ai?login`, and asks you to confirm before it changes your configuration.
+The Kiro IDE and CLI open String's sign-in page the first time they connect. Kiro Web and Kiro
+Mobile don't run that sign-in, so connect there to `https://mcp.usestring.ai` with an
+`Authorization: Bearer YOUR_API_KEY` header.
 
 ### Cursor
 
@@ -103,7 +114,7 @@ The tools you get depend on where you connect:
 | The npm package, run locally with no key | The same three, within the same daily allowance; see [Without a key](#without-a-key) |
 | `https://mcp.usestring.ai?login`, or `https://mcp.usestring.ai` with an API key | Those three, plus `web_access_request`, `web_access_interact`, `web_access_sitemap_quote`, `web_access_sitemap_start`, `web_access_sitemap_status` and `web_access_balance` |
 | `https://mcp.usestring.ai/integration` | All of the above, plus `web_access_integrations` and `web_access_integration_run` |
-| The npm package, run locally | `web_access_fetch`, `web_access_interact`, `web_access_search`, `web_access_product_help`, `web_access_balance`, `web_access_sitemap_quote`, `web_access_sitemap_start`, `web_access_sitemap_status`, the deprecated `web_access_sitemap` and `web_access_report` |
+| The npm package, run locally | `web_access_fetch`, `web_access_interact`, `web_access_search`, `web_access_product_help`, `web_access_balance`, `web_access_sitemap_quote`, `web_access_sitemap_start`, `web_access_sitemap_status`, `web_access_integrations`, `web_access_integration_run`, the deprecated `web_access_sitemap` and `web_access_report` |
 
 `web_access_search`, `web_access_product_help`, `web_access_balance`, `web_access_sitemap_status`
 and `web_access_integrations` are read-only. So is `web_access_fetch`, which sends only GET requests:
@@ -132,8 +143,7 @@ retry guidance.
 ### `web_access_integrations` and `web_access_integration_run` - site integrations
 
 Site integrations are maintained extractors for specific sites that return typed rows instead of a page.
-The npm package lists these two tools only when `STRING_INTEGRATIONS=1` is set in the server's environment,
-beside `STRING_API_KEY`, as the hosted server lists them only at `https://mcp.usestring.ai/integration`.
+The npm package lists these two tools whenever `STRING_API_KEY` is set.
 
 - `web_access_integrations` reads the public catalog: `list` gives every site and its actions, and `describe`
   gives one site's input and output schemas, examples, request band and billing. It is free.
@@ -236,9 +246,6 @@ STRING_API_KEY=your-key node build/index.js
 | Variable             | Required | Description                       |
 | -------------------- | -------- | --------------------------------- |
 | `STRING_API_KEY`     | No       | Your String API key, from [String settings](https://portal.usestring.ai/settings?utm_source=self-hosted-mcp). Without it, only fetch, search and product help are listed; see [Without a key](#without-a-key). Read from 1.4.1 on. `STRING_AI_API_KEY`, the only name earlier releases read, still works, and wins when both are set. |
-
-`STRING_INTEGRATIONS`, optional: set it to `1` to also list `web_access_integrations` and
-`web_access_integration_run`; see [site integrations](#web_access_integrations-and-web_access_integration_run---site-integrations).
 
 ## Client Configuration
 
@@ -356,6 +363,13 @@ tool from the UI.
 [String AI](https://usestring.ai) provides a web access API that returns any page as clean,
 LLM-ready Markdown. Get your API key at
 [usestring.ai](https://usestring.ai).
+
+## Support and privacy
+
+For help with the server or your String account, email
+[support@usestring.ai](mailto:support@usestring.ai). The
+[String privacy policy](https://usestring.ai/privacy) covers the data the hosted server and the
+Web Access API handle.
 
 ## License
 

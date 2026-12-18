@@ -760,7 +760,7 @@ We pick the scaling strategy based on our model size and traffic:
 
 This is similar to regular auto scaling, but with one big difference.
 
-In regular auto scaling, we add a new EC2 instance (a virtual server on AWS) when CPU usage crosses a threshold. This takes 30 seconds to 2 minutes.
+In regular auto scaling, we add a new EC2 instance (a virtual server on AWS) when CPU usage crosses a threshold. This takes 30 seconds to 2 minutes. We have a detailed blog on [Docker vs Kubernetes](https://outcomeschool.com/blog/docker-vs-kubernetes) that explains how Kubernetes runs containers across many servers and scales them up and down based on the load.
 
 In AI, when we add a new inference server, the GPU has to load the model first. A 70B model can take anywhere from 1 to 10 minutes to load into GPU memory, depending on whether the weights live on local SSD, network storage, or remote object storage. So we cannot just spin up a new GPU when traffic suddenly spikes.
 
@@ -1097,7 +1097,7 @@ But in AI, we deal with embeddings. An [**embedding**](https://outcomeschool.com
 
 When we want to find similar pieces of text, we cannot use SQL `WHERE`. We have to compute the similarity between two embeddings using a math formula like [**cosine similarity**](https://outcomeschool.com/blog/cosine-similarity) (which measures how close the two vectors point in the same direction) or **dot product** (which multiplies and sums the numbers in the two vectors). Both give a single similarity score we can sort by.
 
-A normal database is too slow for this. So we use a [**Vector Database**](https://outcomeschool.com/blog/how-does-a-vector-database-work).
+A normal database is too slow for this. So we use a [**Vector Database**](https://outcomeschool.com/blog/how-does-a-vector-database-work). We have a detailed blog on [Vector Database vs Relational Database](https://outcomeschool.com/blog/vector-database-vs-relational-database) that compares the two side by side.
 
 A Vector DB is specially built to:
 
@@ -1523,6 +1523,4 @@ Let me tabulate the differences between Vector RAG and Vectorless RAG for your b
 | Scales very well to millions of documents.         | Works best on long and well structured documents.      |
 | Struggles with exact codes, numbers, and negation. | Handles exact codes, numbers, and negation well.       |
 
-We must use **Vector RAG** for a very large number of short documents where speed and low cost matter, like a help center with a million articles. We must use **Vectorless RAG** for long, well structured documents where a wrong answer is expensive, like insurance policies, legal contracts, annual reports, and technical manuals. Many strong systems use both: a cheap vector or keyword search narrows millions of documents down to twenty, and then tree search finds the exact section inside those twenty.
-
-To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end with hands
+We must use **Vector RAG** for a very large number of short documents where speed and low cost matter, like a help center with a million articles. We must use **Vectorless RAG** for long, well structured d

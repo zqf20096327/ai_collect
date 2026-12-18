@@ -17,7 +17,7 @@
 
 [Try the no-key workspace](#try-workspace) or [run the offline CLI](#quickstart).
 
-[Product guide](https://hpoenixf.com/fundlix/) · [Latest release](https://github.com/hpoenixf/fundlix/releases/latest) · [Module map](#module-map)
+[Product guide](https://hpoenixf.com/fundlix/) · [No setup: verify one IVV disclosure](https://hpoenixf.com/fundlix/try/#ivv-disclosure) · [Latest release](https://github.com/hpoenixf/fundlix/releases/latest) · [Module map](#module-map)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/fundlix-report-preview.png" />
@@ -27,7 +27,7 @@
 <a id="quickstart"></a>
 ## Quickstart
 
-For the offline CLI, use **Node.js 22.23.2+ within Node 22** or **24.12.0+ within Node 24** (both verified on Linux), or **26.8.1+ within Node 26**, plus npm. The demo needs no model key after installation. Keep Node 26 for self-hosting, account setup, and other non-CLI paths; the [reproducible release build](scripts/deploy/build-open-release.sh) and optional [pinned web proxy profile](src/web/platform-profile.mts) still require **26.11.1**.
+For the offline CLI, use **Node.js 22.23.2+ within Node 22** or **24.12.0+ within Node 24** (both verified on Linux), or **26.15.1+ within Node 26**, plus npm. The demo needs no model key after installation. The Node 22 and 24 lanes are for offline CLI only. Use patched Node 26 for self-hosting, account setup, and other non-CLI paths; the [reproducible release build](scripts/deploy/build-open-release.sh) and optional [pinned web proxy profile](src/web/platform-profile.mts) are pinned to **26.15.1**.
 
 POSIX shell:
 
@@ -61,7 +61,7 @@ Without Docker, [prepare PostgreSQL](docs/local-gui.md#start), then run `npm run
 <a id="module-map"></a>
 ## What is here, and how far does it go?
 
-**Reviewed version: v1.3.13** · [Modules, source & evidence](docs/module-status.md) · [Interactive map](https://hpoenixf.com/eff-agent-article/en/open-etf-agent#module-map) · [Full matrix](docs/assets/module-map.svg) · [Six-layer article](https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md) · [Version evidence](docs/verification/README.md)
+**Reviewed version: v1.4.0** · [Modules, source & evidence](docs/module-status.md) · [Interactive map](https://hpoenixf.com/eff-agent-article/en/open-etf-agent#module-map) · [Full matrix](docs/assets/module-map.svg) · [Six-layer article](https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md) · [Version evidence](docs/verification/README.md)
 
 These six layers map the public implementation, not a completion percentage.
 <!-- module-map:end -->
@@ -72,9 +72,9 @@ These six layers map the public implementation, not a completion percentage.
 
 **Three recent GitHub releases**
 
+- **[v1.4.0](https://github.com/hpoenixf/fundlix/releases/tag/v1.4.0) · Research CLI diagnostics and offline Eval.** Inspect what direct Responses reported about token usage without altering the saved answer or guessing missing values. [Score saved CLI answers offline](https://github.com/hpoenixf/fundlix-eval/tree/835f25606173fb33803b2909d09a762d53244f2b). [Scope and verification](docs/handoffs/v1.4.0-cli-usage-diagnostics.md)
+- **[v1.3.14](https://github.com/hpoenixf/fundlix/releases/tag/v1.3.14) · Optional official sources and offline verification.** An opt-in Fed snapshot, offline portfolio export checks, and Markdown for saved Eval comparisons.
 - **[v1.3.13](https://github.com/hpoenixf/fundlix/releases/tag/v1.3.13) · Workspace recovery, tool controls, and request usage.** Resume only eligible original runs, narrow the tools exposed to a turn, and see provider-reported usage without treating missing receipts as zero.
-- **[v1.3.12](https://github.com/hpoenixf/fundlix/releases/tag/v1.3.12) · Runtime and Daily Brief diagnostics.** Keep raw tool inputs and exception text out of diagnostics, and distinguish report and email states without changing dispatch. [Scope and checks](https://github.com/hpoenixf/fundlix/blob/v1.3.12/docs/handoffs/v1.3.12-run-diagnostics.md)
-- **[v1.3.11](https://github.com/hpoenixf/fundlix/releases/tag/v1.3.11) · Read-only Owner conversation timeline.** Signed-in owners can page through ordinary turns across conversations in their own Workspace and reopen the original answer without sending another request. [Scope and checks](https://github.com/hpoenixf/fundlix/blob/v1.3.11/docs/handoffs/v1.3.11-owner-timeline.md)
 
 GitHub releases cover the open-source project; hosted environments roll out separately.
 
@@ -96,7 +96,7 @@ No trade execution. Verify findings against original sources. Trusted plugins ru
 [Verification records](docs/verification/README.md) specify what each build tested. Completion does not establish financial accuracy or production readiness.
 
 <a id="live-entry"></a>
-Live research requires your own authorized provider. The [validation runner](docs/live-validation.md) is for fixed-input verification, not ordinary use. No inherited key, data or budget access.
+Choose the [offline demo or real Research CLI](docs/research-cli-start.md). Real questions use your authorized provider and never fall back to a fixture.
 
 <a id="documentation"></a>
 ## Go deeper
@@ -118,7 +118,11 @@ Original code and accompanying original documentation are [MIT](LICENSE), Copyri
 
 ### Feedback and contributions
 
-[Repository layout and checks](CONTRIBUTING.md).
+1. **Starter issue:** check for an assignee or linked PR, then comment `/claim` and wait for confirmation. Hold one active claim at a time.
+2. **Other work:** open a PR directly; no claim is required. Use the GitHub issue number (`#123` = `FLX-123`). Use `Refs #123` for a partial change and `Closes #123` only when the default-branch merge completes the issue.
+3. **For review:** include the verification command, its result, and what you did not test. AI-assisted contributions are welcome under the same review standards.
+
+[Contributor quick reference](docs/contributor-checklist.md#checklist-en) · [Repository layout and checks](CONTRIBUTING.md).
 
 [Maintenance checks](docs/verification/README.md#repository-maintenance).
 

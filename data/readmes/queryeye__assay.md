@@ -769,7 +769,16 @@ here but can compute differently; that is for `assay quant cross` to show, not f
   the four combinations, with round-to-nearest-even and saturation. After them, one rule computed in BF16 is tried:
   `amax_div_fmax_bf16:div_bf16` (scale = BF16(float32(amax) / format max); codes = BF16(float32(x / scale)) rounded
   to the format). **It is tried only when the full-precision tensor is BF16, the stored scale is BF16 or F32, and none
-  of the float32 combinations reproduced.** One rule must reproduce all bytes of the tensor (scales and codes). The
+  of the float32 combinations reproduced.** Last, a scale rule with power-of-two scales is tried, on any tensor that
+  none of the rules above reproduced: `amax_div_fmax_pow2ceil` (scale = the smallest power of two that is at least
+  float32(amax) / float32(format max), the quotient itself when it is a power of two), as
+  `amax_div_fmax_pow2ceil:div` and then `amax_div_fmax_pow2ceil:mul_recip`. This rule is a candidate chosen because
+  it reproduced the bytes of a published FP8 file; it is not taken from a quantizer's source, and the case amax = 0
+  (scale 0, codes 0) is this tool's choice, with no evidence. With a power-of-two scale, x / scale and
+  x · (1 / scale) are the same float32 value whenever 1 / scale is finite, so a tensor reproduced by this rule
+  normally fits both code rules; it is recorded under `:div` and counted as `either` in
+  `results.fp8.requant.reproduced_by_code_op`, which does not count toward `code_op_mixed`. The width below is not
+  changed for it. One rule must reproduce all bytes of the tensor (scales and codes). The
   rule that reproduced is recorded as `requant.reproduced_by`, and the counts per rule in `results.fp8.requant`
   (`code_op_mixed` says whether `div` and `mul_recip` were mixed within the input). Re-quantization is not tried with
   `--no-requant`, without a stored scale, for tensors that are not 2-D, or with an F64 scale (scales stored as F32,
@@ -840,11 +849,16 @@ tensor, so a smaller tensor takes more bytes per element and a larger one fewer.
 **Memory guard (default).** Without `--max-tensor-elements`, before reading each tensor Assay estimates the memory it
 needs from its number of elements (about 110 bytes per element on the whole-matrix path, 22 on the piece-by-piece path
 and without the spectral ratio, 16 for EXL3; with `--full-alt`, at least 16 bytes per element per full-precision
-source), and compares it with 80% of the memory available at that moment (`MemAvailable` of the system, and what is
-left under the memory limit of the process's cgroup when there is one), divided by the number of workers. A tensor
-that does not fit is skipped without reading it, instead of the whole process being killed by the operating system
-when memory runs out (in which case nothing is left). The guard is a rough estimate: it can skip a tensor that would
-have fitted, and it cannot prevent every out-of-memory stop. When nothing is skipped, the report is the same as
+source), and compares it with 80% of the memory available (`MemAvailable` of the system, and what is left under the
+memory limit of the process's cgroup when there is one). A tensor that does not fit is skipped without reading it,
+instead of the whole process being killed by the operating system when memory runs out (in which case nothing is
+left). With `--workers` above 1 the budget is not divided among the workers: they share the one budget. Each tensor
+in progress reserves its estimate, and a tensor that does not fit beside the ones in progress waits for them to
+finish (in order of arrival, so a large tensor is not overtaken for ever by small ones). A tensor is skipped only
+when it does not fit with no other tensor in progress, the available memory being read again at that point, so what
+is skipped does not depend on the number of workers; while large tensors are being checked, fewer tensors run at the
+same time. The guard is a rough estimate: it can skip a tensor that would have fitted, and it cannot prevent every
+out-of-memory stop. When nothing is skipped, the report is the same as
 without the guard. `--no-memory-guard` turns it off. The guard reads the available memory as Linux reports it; where
 it cannot be read (in practice, outside Linux), the guard does nothing, and the screen and
 `<report name>.runinfo.json` (`memory_guard_not_applied`) say so; the report itself does not change.
@@ -858,9 +872,9 @@ as always, and with `allow_unsupported = true` the skipped tensors stay uncovere
 `not_judged` (or `partial` with `--names`), so a run that skipped a tensor is never `pass`. The number, the elements and the names of the skipped
 tensors are shown on the screen and in the verdict notes, and in `results.skipped_memory` (with the estimate and the
 budget for each tensor; the rule is in `params.memory_guard`) or `results.skipped_too_large` (the limit is in
-`params.max_tensor_elements`). To check a skipped tensor, run again on a machine with more free memory, with
-`--workers 1`, or with nothing else heavy running. To choose a limit yourself, divide the memory one worker may use by
-the bytes per element of the matching path above (the EXL3 figures for EXL3 tensors, about 110 or about 22 for the
+`params.max_tensor_elements`). To check a skipped tensor, run again on a machine with more free memory or with
+nothing else heavy running (fewer workers do not help: a skipped tensor did not fit even on its own). To choose a
+limit yourself, divide the memory the run may use by the bytes per element of the matching path above (the EXL3 figures for EXL3 tensors, about 110 or about 22 for the
 other formats), and leave a margin, more so when that memory is only a few GB (as a rough guide, at about 110 bytes per
 element a 2-D tensor of 100 million elements would need about 11 GB).
 
@@ -977,19 +991,4 @@ in "`assay quant static`" above. `assay files` and `assay shape` do not look at 
   of the iterative estimate used for large matrices. When the shorter side is above 1,024 the largest singular value is
   estimated by subspace iteration (block 16, 40 iterations), and the estimate depends on the basis; above 400,000,000
   elements the ratio is the largest over row chunks, and the two ratios may come from different chunks. On the real
-  table checked, with no padded columns, the two ratios differed in the third decimal place.
-- Pass the full-precision version as FULL. A module for which FULL also holds a tensor named `<m>.trellis` is not
-  reconstructed as EXL3: the tensors of that name are compared with each other as ordinary tensors, and the module is
-  not counted in `results.exl3`.
-- The report gives numbers only: the relative error of each tensor (`tensor_rel_error`), the same multiplied by 2^K
-  (`rel_error_over_2_pow_minus_k`), and a spectral ratio of the error in the rotated basis (about 1 for independent
-  noise). Rules on quantization steps, re-quantization and blocks do not apply to EXL3. In the files we measured, which
-  we took to be benign, the relative error was about 1.04 to 2.3 times 2^-K.
-- During development, the codebook values and the decoded states of all three codebooks were compared with the
-  reference decoder of exllamav3 (`tests/testlib/trellis.py` in its repository) and matched bit for bit, and the
-  reconstructed weights agreed with it within float32 rounding. The tests of this product keep fixed hashes of the
-  three codebooks from that comparison and check the decoding against their own reference decoder; they do not call
-  exllamav3. mcg and mul1 were also checked on real files. **It has not been checked on a real file with 3INST linear
-  layers** (only against the reference and synthetic data).
-- The decoding of embedding tables was compared during development with the torch decoder of exllamav3
-  (`exllama
+  table c

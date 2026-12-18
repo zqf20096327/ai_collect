@@ -6,7 +6,7 @@
 
 **给你的 AI 一双眼睛。** 把闲置的手机横放在桌上，小欧会跟着你的脸转动眼睛，偶尔打个哈欠，或追一只萤火虫。说声「小欧小欧」就能聊天。连上 Mac，Codex 需要你回答问题时，它还会开口叫你。
 
-[Android](android/README.md) · [iPhone](ios/README.md) · [Olo Hub](mac/README.md) · [Codex 监听](mac/AGENT_MONITOR.md) · [HTTP API](mac/CONTROL.md) · [截图与素材](docs/LAUNCH.md)
+[Android](android/README.md) · [iPhone](ios/README.md) · [Olo Hub](mac/README.md) · [Agent 监听](mac/AGENT_MONITOR.md) · [HTTP API](mac/CONTROL.md) · [截图与素材](docs/LAUNCH.md)
 
 | 追萤火虫 | 下雪 | 开心 |
 | :---: | :---: | :---: |
@@ -49,15 +49,15 @@
 
 手机和 Mac 分别保存会话，配对时不会上传手机历史。Hub 一次连接一部手机，先后配对的手机共用这台 Mac 的 Pi 记忆。可在「设置 → Pi 人格与记忆」编辑、删除记录或开始新对话。
 
-### 让小欧在 Codex 需要你时开口
+### 让小欧播报 Codex、Claude Code 和 Pi 的任务进展
 
 > 老板，Codex 有个问题等你回答，请回到电脑查看。
 
 [试听提问提醒](mac/Resources/Speech/codex-question.wav) · [试听授权提醒](mac/Resources/Speech/codex-approval.wav) · [全部 5 条预置语音](mac/Resources/Speech/README.md)
 
-按 [Codex 接入说明](mac/AGENT_MONITOR.md) 安装并审核七项用户级 Hooks。默认只提醒授权和支持的结构化提问，普通工具调用不会播报。提问提醒依赖客户端发出对应事件，授权仍在 Codex 中完成。
+按 [Agent 接入说明](mac/AGENT_MONITOR.md) 安装 Hooks 和 Pi 扩展。在 Hub 里可以按来源开关监听，分别设置提问、授权、需要关注、任务完成和中断提醒。Agent 异常中断默认播报，用户取消、原因不明的中断和普通工具调用默认静音。授权仍在原工具中完成。
 
-关闭「仅在需要我操作时提醒」，就能为任务完成设置庆祝动效和语音。可选本地 Qwen 将最终回复压缩成一句口语。固定提醒和问候语可直接播放预置音频，动态回复另行合成。
+开启「仅在需要我操作时提醒」后，只有明确提问和授权会推送。可选本地 Qwen 将最终回复压缩成一句口语。固定提醒和问候语可直接播放预置音频，动态回复另行合成。
 
 | Agent 监听 · 演示数据 | 主动控制与倒计时 |
 | :---: | :---: |
@@ -72,6 +72,8 @@ cd Olo
 
 ### 1. 选择手机端
 
+手机端共用 [Kotlin Multiplatform 连接模块](shared/README.md)，统一通信协议、四位码配对、自动重连和推送回执。iPhone 保留 SwiftUI，Android 保留 Jetpack Compose。
+
 **[Android 9+](android/README.md)**　准备 JDK 17、Android SDK、Node.js 和 npm。默认构建 ARM64 调试包，首次构建会下载并校验 Vosk 中文模型。
 
 ```sh
@@ -79,18 +81,26 @@ cd Olo
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**[iOS 17+](ios/README.md)**　用 Xcode 16 或更新版本打开 `ios/Olo.xcodeproj`。选择自己的签名团队和 Bundle ID，连接 iPhone 后按 ⌘R。
+**[iOS 17+](ios/README.md)**　准备 JDK 17，用 Xcode 16 或更新版本打开 `ios/Olo.xcodeproj`。选择自己的签名团队和 Bundle ID，连接 iPhone 后按 ⌘R。
 
 ### 2. 可选安装 Olo Hub
 
 在 macOS 13 或更新版本上安装 Xcode，然后运行以下命令。
 
 ```sh
-./mac/build.sh
-open "mac/build/Olo Hub.app"
+./mac/install.sh
 ```
 
+首次安装和后续更新使用同一条命令。Release 版安装到 `/Applications` 并自动启动，保留偏好和 Pi 记忆。两端升级后手动配对一次。此后同一局域网内，Hub 重启或手机返回前台时会自动重连。可在「设置」中开启「登录 Mac 时启动 Olo Hub」。
+
 让手机和 Mac 加入同一可信局域网。在 Hub 点「开始配对」，手机打开「设置 → 连接 Mac」并选择电脑。输入四位码，在 Mac 确认，然后让手机回到眼睛画面并保持前台。
+
+#### 退出手机 App 后还能自动连接吗？
+
+可以。iPhone 和 Android 都会记住上次配对的 Mac。看到「已记住 Mac」后，即使完全退出 Olo 再打开，只要 Hub 正在运行、双方在同一局域网，手机就会在前台自动尝试重连，无需进入设置或再输四位码。切回前台时，如果连接已断开，也会重新搜索。
+
+- **断开连接或暂停重连** 会暂时停止自动连接。点「恢复连接」即可继续。
+- **忘记设备** 会删除本端凭据。下次需重新手动配对。Hub 同时只记住一部手机。
 
 ### 3. 试一次推送
 

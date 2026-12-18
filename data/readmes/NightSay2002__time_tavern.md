@@ -13,6 +13,7 @@
 - **API**：支援 DeepSeek、OpenAI、Gemini、智譜 GLM、OpenRouter 和自訂端點。大模型可用獨立 API，亦套用破甲內容、改詞與 assistant 續寫；Gemini 自動略過續寫。
 
 本機操作紀錄保留三天，詳見[資料檔](docs/DETAILS.md#資料檔)。
+模型清單、計價與思考選項見 [API 設定](docs/DETAILS.md#環境變數)。
 
 ## 快速啟動
 

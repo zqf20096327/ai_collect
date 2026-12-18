@@ -397,7 +397,7 @@ This benchmark suite currently tests models from the following providers:
 | | qwen/qwen3.8-max-prime                    | Qwen 3.8 Max Prime; multimodal                             |
 | | xiaomi/mimo-v2.6-pro                      | MiMo V2.6 Pro (Xiaomi); multimodal                         |
 | | xiaomi/mimo-v2.6-flash                    | MiMo V2.6 Flash (Xiaomi); multimodal                       |
-| | inclusionai/ling-3.0-flash-vl             | Ling 3.0 Flash VL (inclusionAI); multimodal                |
+| | ~~inclusionai/ling-3.0-flash-vl~~         | ~~Ling 3.0 Flash VL (inclusionAI); multimodal~~ (legacy)   |
 | | perceptron/perceptron-mk1.5               | Perceptron Mk1.5; multimodal                               |
 | | elorian/glimpse                           | Glimpse (Elorian); multimodal                              |
 | | fireworks/ember-1                         | Ember 1 (Fireworks); multimodal                            |

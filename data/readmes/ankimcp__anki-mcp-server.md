@@ -459,7 +459,7 @@ Or in MCP client configuration:
 
 ### Disabling Tools (all modes)
 
-`DISABLED_TOOLS` removes tools from the server entirely. A disabled tool does not appear in the tool list, and calling it fails with an unknown-tool error. If the entries disable every tool, the server offers no tools at all, so listing or calling tools fails with a method-not-found error instead. Prompts and resources are not affected.
+`DISABLED_TOOLS` removes tools from the server entirely. A disabled tool does not appear in the tool list, and calling it fails with an unknown-tool error. If the entries disable every tool, the tool list is empty and every call fails with the same unknown-tool error. Prompts and resources are not affected.
 
 The MCPB bundle (Claude Desktop extension) has no setting for it, so it applies to npm/CLI installs, which are configured through environment variables.
 
@@ -1018,7 +1018,7 @@ This project follows [Semantic Versioning](https://semver.org/) with a pre-1.0 d
     - Will be released when the API is stable and tested
     - Breaking changes will require major version bumps (2.0.0, etc.)
 
-**Current Status**: `0.28.0` - Active beta development. Recent features include collection-wide review analysis (`review_stats` now aggregates across all decks when `deck` is omitted), model field management (`addModelField`, `removeModelField`, `renameModelField`, `repositionModelField`), batch note creation (`addNotes`), integrated ngrok tunneling (`--ngrok` flag), media file management, model/template management, and comprehensive deck statistics. APIs may change based on feedback and testing.
+**Current Status**: `0.28.1` - Active beta development. Recent features include collection-wide review analysis (`review_stats` now aggregates across all decks when `deck` is omitted), model field management (`addModelField`, `removeModelField`, `renameModelField`, `repositionModelField`), batch note creation (`addNotes`), integrated ngrok tunneling (`--ngrok` flag), media file management, model/template management, and comprehensive deck statistics. APIs may change based on feedback and testing.
 
 ### MCPB spec evolution
 

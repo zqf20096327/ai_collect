@@ -108,6 +108,10 @@ card on Windows (issue #23), together with a bigger page file. Set it before you
 
 It applies to everything that loads a model: Live, Follow one word, chat and the floors that run one.
 
+It trades load time for memory. On an RTX 3090 24 GB with 48 GB of RAM, Qwen4-35B-A3B UD-Q4_K_M with 16 layers on the
+card took 59.4 s to load with the switch and 26.0 s without, and the lowest free RAM while loading was 22.8 GiB with it
+and 14.4 GiB without (issue #23). Both loaded and answered.
+
 Known limit: with several cards, the fit calculator can spread a model over them. icecore can't follow such a plan yet. It
 then tells you how to use one card.
 
@@ -135,7 +139,7 @@ Something broken? Use the **Something is broken** form and add the start log. Mo
 | Your project | your file compared with its starting model, table by table; a LoRA adapter's targets |
 | Quiz | questions built from your model's own file |
 | The dice tray | how the next word is picked: your model's real chances, each of llama.cpp's samplers one at a time, and the die itself (floor 7, or from Live's next-word box) |
-| The tapes | two real coding agents, Pi and Mistral Vibe, around the same open model on the same task, replayed call by call from the Harness Leaderboard's public runs: every call's prompt size, the tools it called, what it wrote and what came back, and the tests' verdict at the end (floor 9; the runs download when you click) |
+| The tapes | two real coding agents, Pi and Mistral Vibe, around the same open model on the same task, replayed call by call from the Harness Leaderboard's public runs: every call's prompt size, the tools it called, what it wrote and what came back, and the tests' verdict at the end; ⏭ jumps there, and `#/tapes?at=end` opens the room there. ❄ marks where a harness cut its history to a summary, and shows what it kept (floor 9; the runs download when you click) |
 | Start here | what icecore is, how to start it, how to remove it, and why nothing leaves your PC |
 
 ### Live

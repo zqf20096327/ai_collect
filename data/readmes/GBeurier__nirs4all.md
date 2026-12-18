@@ -87,6 +87,11 @@ This installs the Python library, scikit-learn, DAG-ML, Core and Methods runtime
 The historical `[native]` extra remains accepted but is no longer required for
 portable execution. Deep learning frameworks are optional.
 
+For `nirs4all.run_multimodal`, set the Methods library path in the active
+environment. The Core wheel runs this profile and `nirs4all workspace copy-v5`
+in process. Mixed Python/R training also needs two external executables.
+See [native runtime setup](https://GBeurier.github.io/nirs4all/guide/interfaces.html#native-runtime-setup).
+
 ### With ML Backends
 
 ```bash
@@ -421,7 +426,7 @@ If you use NIRS4ALL in your research, please cite:
   author = {Gregory Beurier and Denis Cornet and Lauriane Rouan},
   title = {NIRS4ALL: Open spectroscopy for everyone},
   url = {https://github.com/GBeurier/nirs4all},
-  version = {1.7.0},
+  version = {1.8.0},
   year = {2026},
 }
 ```

@@ -71,7 +71,7 @@ flowchart LR
 
 **Windows**: [Download the ZIP](https://github.com/vancoder1/AsukaAI/archive/refs/heads/main.zip), unpack it where she should live and double-click `install.bat`. Windows may ask first, since it came from the internet.
 
-**Linux and macOS**, or anywhere with [Git](https://git-scm.com/downloads), which the updater needs:
+**Linux and macOS**, or anywhere with [Git](https://git-scm.com/downloads):
 
 ```sh
 git clone https://github.com/vancoder1/AsukaAI.git
@@ -102,7 +102,9 @@ Start her from the Start menu or with `start.bat` on Windows, and with `./start.
 - She waits up to 2 more seconds when it sounds like you aren't done yet, and shows **go on…** meanwhile.
 - To interrupt, just talk. She remembers how far she got. For the first few seconds she talks after starting up she's still learning how your room sounds, so it takes about half a second of talking to stop her.
 - Everything you say while she's busy gets one answer, not one each.
-- `Ctrl+Alt+M` mutes the mic from any window and stops her if she's talking. Windows only for now.
+- `Ctrl+Alt+M` mutes the mic from any window and stops her if she's talking. What you were saying right before is dropped too. Windows only for now.
+- **Push to talk**: Set a talk key in [her settings](#-configuration), like `f9` or `mouse4`, and she only listens while you hold it. Pauses don't matter then, she answers once you let go, and pressing it stops her. Windows only for now.
+- **Type instead**: With the mic muted, or while you don't hold the talk key, you can type to her in her window. `Enter` sends it, `Esc` clears it. Dragging over text doesn't select it while she runs, that would freeze her. Windows only for now, [`--text`](#command-line-options) works everywhere.
 - **remembering…** means she sorts her memory in a quiet moment. With **catching up on memory…** it's so full that she has to do that before she can answer.
 - Press `Ctrl+C` to quit, that also unloads the model from Ollama right away. If you close the window, Ollama lets go of it within 10 minutes.
 
@@ -119,7 +121,7 @@ On Windows she stands on the taskbar while she runs, except with `--mute` or `--
 - Move the cursor back and forth over her head to pet her, that makes up for the pokes.
 - Right-click her to mute the mic.
 
-She hides while a game or a video is fullscreen. She needs a graphics driver with OpenGL 3.3, which some virtual machines and remote desktops don't have. `pet.show = false` turns her off.
+She stays in front of fullscreen games and videos too. Only a game that has the screen all to itself covers her, set it to borderless to see her. She needs a graphics driver with OpenGL 3.3, which some virtual machines and remote desktops don't have. `pet.show = false` turns her off.
 
 Outside of text mode she's in the **tray** too, with a green dot while she listens and a yellow one while the mic is muted. Click it to hide or show her window. Right-click it for her settings, to have her start with Windows, or to quit. Started from Windows Terminal, her window gets minimized instead of hidden.
 
@@ -176,6 +178,7 @@ Changes apply the next time she starts. A misspelled setting shows a warning the
 | `stt.max_pause` | `2.0` | Seconds she waits when you stop in the middle of a sentence |
 | `stt.interrupt_after` | `0.1` | Seconds of your voice it takes to stop her while she talks |
 | `stt.mute_hotkey` | `"ctrl+alt+m"` | Mutes and unmutes the mic from any window, like `"ctrl+shift+m"` or `"f9"`. Empty for none. Windows only for now |
+| `stt.talk_key` | `""` | Hold it to talk, like `"f9"`, `"mouse4"` or `"right ctrl"`. Other apps still get the key. Empty to just start talking. Windows only for now |
 | `tts.voice` | `"jane"` | Her voice |
 | `tts.speakers` | `""` | The speakers or headphones, picked the same way as the microphone |
 | `llama.model` | `"MobiusDevelopment/Gemma4-E4B-Uncensored-A8F4-128K"` | Her language model, a missing one is pulled on start |
@@ -314,7 +317,8 @@ She keeps what she knows about you, a diary of your talks and the recent message
 - **`Failed to open the microphone`**: No microphone was found or access to it is blocked. On Windows, allow desktop apps under *Settings > Privacy & security > Microphone*. On macOS, allow your terminal app under *System Settings > Privacy & Security > Microphone*.
 - **`Failed to open audio output`**: No speakers or headphones were found, or they're turned off. `--devices` lists the ones there are.
 - **`Failed to load`** and the name of the language model: Usually it's too big for your RAM or VRAM. Pick a [smaller one](#her-brain).
-- **`Failed to set the hotkey`**: Usually another program already uses `Ctrl+Alt+M`. Pick another key in [her settings](#-configuration).
+- **`Ctrl+Alt+M` does something in another app too**: Both use the same keys. Pick another mute key in [her settings](#-configuration).
+- **The talk key does nothing in one game**: Games that run as administrator hide their keys from other apps. Start her as administrator too, or the game without it.
 - **`Failed to read stt.mute_hotkey`**: With a keyboard layout without Latin letters on, like Ukrainian or Russian, she can't find the M and doesn't start. Switch to English before you start her, or use a key like `stt.mute_hotkey = "f9"`.
 - **`PortAudio library not found`** (Linux): Install PortAudio, see [Installation](#-installation).
 - **She doesn't hear you**: Watch the meter after `● listening` while you talk. If it stays flat, she's on the wrong microphone, pick another one in [her settings](#-configuration). If it moves, start her with `--check`, then she says back what she heard.
@@ -327,7 +331,7 @@ She keeps what she knows about you, a diary of your talks and the recent message
 
 ## 🔄 Updating
 
-Double-click `update.bat` on Windows, or run `./update.sh` on Linux and macOS. Your settings, her memory and the logs stay as they are. If you got the project as a ZIP, get it again with `git clone` once and updates work from then on.
+Double-click `update.bat` on Windows, or run `./update.sh` on Linux and macOS. Your settings, her memory and the logs stay as they are. It works for a ZIP too, but there it replaces any of the project's own files you changed, so keep your settings in `config/config.toml`. If an older `update.bat` says `Git not found` or `This folder is not a git clone`, unpack a [new ZIP](https://github.com/vancoder1/AsukaAI/archive/refs/heads/main.zip) over your folder once, updates work from then on.
 
 <details>
 <summary><b>What to know when you update from an older version</b></summary>

@@ -506,6 +506,29 @@ On Windows PowerShell, create the environment with `py -m venv .venv` and activa
 
 To ask Claude Code about a drawing, keep the virtual environment active and run `claude --plugin-dir ./plugin` from the repository root. For example, ask it to run a health report on the sample DXF. The plugin invokes the local analysis commands. [Plugin guide](plugin/README.md)
 
+#### Install the CLI on a disconnected workstation
+
+On a connected computer, use the same operating system, CPU architecture and Python version as the destination. On Linux, use the same distribution and release so the native wheels are compatible. Start in an empty directory with the v1.0.0 wheel from the quickstart. Run `python -m pip hash cad_dxf_agent-1.0.0-py3-none-any.whl` and compare its SHA-256 with the wheel entry in the published [release checksums](https://github.com/jeremylongshore/cad-ai-agent/releases/download/v1.0.0/SHA256SUMS).
+
+```shell
+python -m pip download --only-binary=:all: --dest wheelhouse ./cad_dxf_agent-1.0.0-py3-none-any.whl
+python -m zipfile -c cad-cli-offline.zip wheelhouse
+python -m pip hash cad-cli-offline.zip
+```
+
+Transfer `cad-cli-offline.zip` to an empty directory on the workstation. Run `python -m pip hash cad-cli-offline.zip` there and check it against the digest you recorded on the connected computer. Once they match, extract the archive and install into a fresh environment. The commands below use a POSIX shell. In PowerShell use `.\.venv\Scripts\Activate.ps1` for the activation line.
+
+```shell
+python -m zipfile -e cad-cli-offline.zip .
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --no-index --no-cache-dir --find-links=wheelhouse ./wheelhouse/cad_dxf_agent-1.0.0-py3-none-any.whl
+python -m pip check
+cad-analyze example --output office.zip
+```
+
+The example should report **PARTITIONS +20.00 ft** and **OUTLET +1.00 ea**. This archive installs the base DXF CLI. If pip reports that it cannot find a matching distribution, check the named dependency and rebuild the wheelhouse on a matching connected computer with a compatible binary wheel available.
+
 ### Optional DWG support
 
 DWG import and export use the separately installed [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter). Install it on the computer that runs the CLI or desktop app. For browser users, the converter belongs on the API server. The [server image instructions](#host-the-browser-app-for-a-team) cover the optional ODA package.
@@ -1161,17 +1184,4 @@ Added TEXT and MTEXT labels carry their placement, height, orientation and text 
 
 Extract the ZIP and open `run_metadata.json`. The `output_drawing.filename` field names the DXF for that run, including a partial delivery. Compute its SHA-256 with `sha256sum <filename>` on Linux or `Get-FileHash <filename> -Algorithm SHA256` in PowerShell and compare the result to `output_drawing.sha256`. A run in which every attempted edit failed has a null output field.
 
-To trace a change, find the source handle in `review.operations`. Use its `op_id` to find the decision in `review.approval_set.decisions` and its application result in `apply_result.json`. New decisions record their status, reason and decision time. Rejected and pending changes have no application attempt. For an addition, the operation identifies the revision source handle and the successful application records the new handle in the delivered drawing.
-
-Browser decisions record the account ID from the session. Single-user local mode uses the shared `dev-user` identity. With the CLI, use `cad-revision bundle master.dxf revision.dxf --output-dir bundle --approve-all --reviewer "Shift B"` to label your batch decisions. The CLI label is self-reported. Automatic decisions have a confidence rule and no reviewer. Older bundles may omit the review details and output checksum.
-
-**Manual control points.** Enter each pair as `masterX,masterY:revisionX,revisionY`, using the native units of each drawing. Each CLI command reads the two drawings again. Pass the same points, profile and tolerance to each step. For example, in Bash or Zsh, reuse the picks from an inch master and a millimetre revision:
-
-```bash
-points=(--control-points "0,0:50.8,0" "10,0:304.8,0")
-cad-revision diff master.dxf revision.dxf "${points[@]}"
-cad-revision dry-run master.dxf revision.dxf "${points[@]}"
-cad-revision bundle master.dxf revision.dxf "${points[@]}" --approve-all --output-dir ./bundle
-```
-
-The same points work with `align`, `compare`, `explain` and `apply`. If a pair starts with a minus sign, attach it to the flag, for example `--control-points=-10,0:-203.2,0`. Repeat the flag to add more pairs. Anchored comparisons use a tolerance of 1 master drawing unit by default. Set `--tolerance` on each comparison command to review and deliver at a different precision. For a manually aligned bundle, `run_metadata.json` stores the points, units, toler
+To trace a change, find the source handle in `review.operations`. Use its `op_id` to find the decision in `review.approval_set.decisions` and its application result in `apply_result.json`. New decisions record their 

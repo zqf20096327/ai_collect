@@ -21,7 +21,7 @@ A full-stack job search assistant that crawls postings from major tech companies
   <img src="assets/full-journey-demo.gif" alt="Full journey: crawl → LLM analysis → skill gaps → mock interview" width="100%">
 </p>
 
-<p align="center"><em>The whole loop in one terminal run, offline: 54 sample postings crawled and structured, resume×job skill gaps, and a mock interview with a feedback report. Replay it with <code>python examples/full_journey_demo.py</code>.</em></p>
+<p align="center"><em>The whole loop in one terminal run, offline: 56 sample postings crawled and structured, resume×job skill gaps, and a mock interview with a feedback report. Replay it with <code>python examples/full_journey_demo.py</code>.</em></p>
 
 ## Try It in 2 Minutes (Demo Mode)
 
@@ -33,7 +33,7 @@ FINDJOBS_DEMO=1 python -m findjobs.api_server   # backend on :5000, seeds sample
 cd FrontEnd && npm install && npm run dev   # frontend on :5173
 ```
 
-With `FINDJOBS_DEMO=1`, the server fills an empty `jobs.db` from `data/sample_jobs.json` (54 hand-written postings from the companies the crawlers target) and routes every LLM call through `demo_llm.py`, a deterministic stub that answers from the prompt content and never touches the network, even if a key is configured. Upload the bundled `data/sample_resume.pdf` on the resume page to walk the full loop: parsing, match scores, a 3-stage mock interview, and the tracking board. While the backend runs in demo mode, a small "Demo" badge shows in the navbar.
+With `FINDJOBS_DEMO=1`, the server fills an empty `jobs.db` from `data/sample_jobs.json` (56 hand-written postings from the companies the crawlers target) and routes every LLM call through `demo_llm.py`, a deterministic stub that answers from the prompt content and never touches the network, even if a key is configured. Upload the bundled `data/sample_resume.pdf` on the resume page to walk the full loop: parsing, match scores, a 3-stage mock interview, and the tracking board. While the backend runs in demo mode, a small "Demo" badge shows in the navbar.
 
 Both fixtures can be regenerated with `python scripts/seed_demo_data.py` and `python scripts/make_sample_resume.py`.
 
@@ -52,6 +52,7 @@ Four pieces wired into one flow: a crawler pulls postings from company career si
 - **AI mock interview** — generates questions from any job description and runs a multi-turn interview with real-time feedback.
 - **Demo mode**: set `FINDJOBS_DEMO=1` to run the full app offline with seeded sample jobs, a bundled sample resume, and a deterministic stub LLM instead of a paid key.
 - **SQLite persistence** — analyzed postings are stored in a local `jobs.db`; existing CSV data is migrated automatically on first run, with CSV/JSON as fallback. Uploaded resumes and mock-interview transcripts live in the same database, so restarting the API server no longer wipes them.
+- **Structured job metadata and filters** — salaries, publication/expiry dates, remote/workplace type, and seniority from the source adapters are persisted in `jobs.db` and returned by `/api/jobs`; older databases get the new columns automatically. The jobs page shows the real salary, date, and remote badge, and can filter for remote roles or postings from the last 7/30 days and sort by match score or newest posting.
 - **Incremental crawls** — `python pipeline.py --incremental` keeps a seen-ledger in `jobs.db`: postings a previous run already fetched skip the analysis step and the LLM budget, and sources that list newest-first (Tencent, verified against the live API) stop paging once a full page is already-seen. Repeats report "pulled X, new Y" per source; a run with nothing new skips analysis and export entirely.
 
 ## Project Structure
@@ -183,6 +184,20 @@ findjobs --meituan --meituan-max 100
 python -m findjobs.meituan_source -m 50
 ```
 
+An eighth bundled source, **Arbeitnow**, reads the key-less public job board API with `page` pagination (300 rows per page, `links.next` for the next page). Each row already carries the company, title, HTML description (raw and entity-escaped markup decoded to plain text), location, tags, job types, remote flag, apply URL and creation time, so it needs no detail hydration. It is off by default:
+
+```bash
+findjobs --arbeitnow --arbeitnow-max 100
+python -m findjobs.arbeitnow_source -m 50
+```
+
+A ninth bundled source, **Himalayas**, reads the key-less public remote-job API with `nextCursor` pagination (20 rows per page; the opaque cursor is sent back unchanged). Each row already carries the company, title, HTML description, salary range and period, seniority, location and timezone restrictions, categories, publication and expiry dates, apply URL and canonical `guid`, so it needs no detail hydration. Repeated pages or cursors stop paging instead of looping. It is off by default:
+
+```bash
+findjobs --himalayas --himalayas-max 100
+python -m findjobs.himalayas_source -m 50
+```
+
 Filter vocabularies are read from `/api/v1/jobs/facets` at runtime instead of being hardcoded.
 
 ### Job data sources
@@ -205,6 +220,8 @@ Last full verification 2026-10-13 (`python scripts/verify_crawlers_v2.py` reruns
 | Lever board | `api.lever.co/v0/postings/{company}?mode=json` | key-less Postings API; each row includes title, team, location, commitment, plain-text JD and apply URL. Opt in with `--lever` (plus `--lever-companies` to pick company slugs); defaults to `palantir,spotify,shieldai`, verified live 2026-12-17 (Palantir has openings; the other two are valid empty boards) |
 | SmartRecruiters board | `api.smartrecruiters.com/v1/companies/{company}/postings` | key-less paginated Postings API plus per-job detail hydration; full JD, qualifications, released date, workplace type and apply URL. Opt in with `--smartrecruiters` (plus `--smartrecruiters-companies`); verified live 2026-12-17 with one real posting |
 | Meituan (美团) | `zhaopin.meituan.com/api/official/job/getJobList` | key-less public JSON API with nested `page` pagination; each row includes duties, requirements, cities and job family. Opt in with `--meituan` (plus `--meituan-max`), no browser required; verified live 2026-12-17 with 3,460 listed postings |
+| Arbeitnow | `arbeitnow.com/api/job-board-api` | key-less public JSON job board API with `page` pagination (300 rows per page); full JD cleaned from HTML, tags, job types, remote flag, location and apply link included. Opt in with `--arbeitnow` (plus `--arbeitnow-max`); verified live 2026-12-18 with 300 rows on page 1 and a next-page link |
+| Himalayas | `himalayas.app/jobs/api` | key-less public remote-job JSON API with `nextCursor` pagination (20 rows per page); full JD cleaned from HTML, salary range and period, seniority, categories, location and timezone restrictions, publish/expiry dates and apply link included. Opt in with `--himalayas` (plus `--himalayas-max`), verified live 2026-12-18 with 25 unique jobs across two cursor pages |
 
 `data/latest_jobs.json` holds the latest snapshot: 1,180 postings across these four (refreshed 2026-09-24), committed so the pipeline has real data to chew on without a fresh crawl. `data/latest_enriched.jsonl` is the same set after LLM analysis (degree, major requirement, scored skill tags, job family), so the site and the matcher work out of the box with zero API spend.
 

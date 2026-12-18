@@ -123,13 +123,7 @@ PyTensor is a fork of `Aesara <https://github.com/aesara-devs/aesara>`__, which 
 Contributing
 ============
 
-We welcome bug reports and fixes and improvements to the documentation.
-
-For more information on contributing, please see the
-`contributing guide <https://pytensor.readthedocs.io/en/latest/dev_start_guide.html>`__.
-
-A good place to start contributing is by looking through the issues
-`here <https://github.com/pymc-devs/pytensor/issues>`__.
+See the `contribution guide <https://github.com/pymc-devs/pytensor/blob/main/CONTRIBUTING.md>`__ for guidance on `issues and feature requests <https://github.com/pymc-devs/pytensor/blob/main/CONTRIBUTING.md#issues-and-feature-requests>`__. Read the `PyTensor AI policy <https://github.com/pymc-devs/pytensor/blob/main/CONTRIBUTING.md#ai-policy>`__ before posting and the `new contributor policy <https://github.com/pymc-devs/pytensor/blob/main/CONTRIBUTING.md#new-contributors-policy>`__ before opening a pull request.
 
 
 .. |Project Name| replace:: PyTensor

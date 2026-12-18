@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `Praxo.Core` |
-| Registry | [NuGet](https://www.nuget.org/packages/Praxo.Core/0.16.0) |
+| Registry | [NuGet](https://www.nuget.org/packages/Praxo.Core) |
 | Install | `dotnet add package Praxo.Core` |
-| Source version | `0.17.0` |
-| Published version | `0.16.0` |
-| Publication status | published 0.16.0 on NuGet; source tag csharp/v0.17.0; portable configuration; Praxo.Core.Kelivela 0.1.0 published |
-| Canonical source tag | [`csharp/v0.17.0`](https://github.com/axisvela/praxo-core/tree/csharp/v0.17.0) |
+| Current version | `0.18.0` |
+| Registry publication | published |
+| Publication status | published 0.16.0 on NuGet; source tag csharp/v0.18.0; portable configuration; Praxo.Core.Kelivela 0.1.0 published |
+| Canonical source tag | [`csharp/v0.18.0`](https://github.com/axisvela/praxo-core/tree/csharp/v0.18.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/csharp/ |
@@ -20,18 +20,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Highlights
 
-- OpenAI-compatible model: native
-- Anthropic model: native
-- Gemini model: native
-- MCP client: native
-- Harmovela sink: native
-- OpenTelemetry sink: native (transport seam)
-- Subagent delegation: native
-- Retriever: native
+- The NuGet package is `Praxo.Core`; the KELIVELA adapter is `Praxo.Core.Kelivela@0.1.0`.
 
 ## Quick start
 
-Install the published package:
+Install the package:
 
 ```bash
 dotnet add package Praxo.Core
@@ -52,7 +45,7 @@ See the [full C# README](language/csharp/README.md) for complete installation, b
 
 | Capability | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native | `Praxo.Core.OpenAiCompatible` |
+| OpenAI-compatible model | native | `Praxo.Core.OpenAiCompatible`; 16 MiB success responses, 64 KiB bounded error diagnostics |
 | Anthropic model | native | `Praxo.Core.AnthropicModel`; SSE streaming reassembly |
 | Gemini model | native | `Praxo.Core.GeminiModel`; SSE streaming |
 | MCP client | native | `Praxo.Core.Adapters.McpClient`; stdio, plus `McpStreamableHttpTransport` for Streamable HTTP 2025-03-26 |

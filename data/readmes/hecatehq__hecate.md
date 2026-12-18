@@ -90,6 +90,9 @@ The short version:
   operator-gated follow-up.
 - **Evidence:** traces, route reports, task artifacts, diffs, logs, screenshots
   where available, and final run output close to the decision that produced it.
+- **GitHub inspection:** choose **Connect GitHub** in Connections to select
+  repositories and inspect PR checks in Hecate Cloud. A self-managed runtime
+  can use a separate read-only App. [Setup and scope](docs/operator/github.md).
 
 The product goal is not just to make model calls. It is to give you a single
 place to coordinate personal and project-scoped agent work and understand what

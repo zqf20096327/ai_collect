@@ -60,7 +60,7 @@ The commands above use the ALIENTEK toolchain. For LubanCat or other RK3588 / RK
 
 ## Architecture
 
-![Edge AI Runtime Architecture](assets/architecture.svg)
+![Edge AI Runtime Architecture](docs/assets/architecture.svg)
 
 Solid lines are video frames and inference results; dashed lines are YAML and person/face signals. LLM and TTS run as independent side-path threads and do not participate in the per-frame Preprocess → Inference → Postprocess pipeline. See [docs/architecture-and-runtime.md](docs/architecture-and-runtime.md) for startup order, threading model and slot design.
 
@@ -93,7 +93,6 @@ The TTS encoder, decoder and lexicon/tokens paths default to files under `./mode
 eai-rk3588/
 ├── model/                  # yolov5.rknn, scrfd.rknn, .rkllm, TTS encoder/decoder RKNN, lexicon.txt, tokens.txt
 ├── docs/                   # architecture & runtime, TTS, LLM coordination, adapter roles, troubleshooting
-├── assets/                 # architecture diagrams and other static assets
 ├── runtime/
 │   ├── app/                # main entry and console UI
 │   ├── engine/             # pipeline, thread_pool

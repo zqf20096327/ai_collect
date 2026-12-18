@@ -2,7 +2,7 @@
   <img alt="pi-prime" src="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/icon.png" width="96">
   <h1>pi-prime</h1>
   <p><strong>THE BEST YOU CAN GET.</strong> <em>Until you build your own.</em></p>
-  <p>A one-command <a href="https://pi.dev">Pi</a> extension that delivers zero-dependency, low-intrusion core upgrades to your coding agent foundation, while letting you personalize your own agent on top of it.<br>All source code and tests are fully open source—issue reports, reproductions, and feedback are always welcome.</p>
+  <p>A one-command <a href="https://pi.dev">Pi</a> extension that delivers native tools without third-party runtime npm dependencies and leaves room to customize your agent.<br>All source code and tests are fully open source—issue reports, reproductions, and feedback are always welcome.</p>
   <p>
     <a href="https://arena.frontierharness.org/review/#run-70"><img alt="FrontierHarness Arena Lite 92% #1" src="https://img.shields.io/badge/FrontierHarness_Arena_Lite-92%25_%231-C4321D?style=flat&labelColor=101419"></a>
     <a href="https://www.npmjs.com/package/pi-prime"><img alt="npm version" src="https://img.shields.io/npm/v/pi-prime?style=flat&label=npm&color=1D3557&labelColor=101419"></a>
@@ -56,7 +56,7 @@ We compared pi-prime with [22 official baselines](https://arena.frontierharness.
 ## Core Features
 
 <details>
-<summary><strong>Persistent Rust Terminal &amp; High-Speed Filesystem</strong> — survives <code>/reload</code>, up to 91.5× faster than Codex CLI for file listings in v0.1.20 benchmarks</summary>
+<summary><strong>Persistent Rust Terminal &amp; High-Speed Filesystem</strong> — sessions survive <code>/reload</code>. In a warm Windows run, pi-prime listed VS Code’s <code>src</code> files 72.4× as fast as Codex CLI.</summary>
 
 **Persistent Rust Terminal** keeps PTY / ConPTY sessions alive across `/reload`. Use `/terminal` to reconnect. When `exec_command` returns a `session_id`, `terminal_io` reads new output and can send input if you started the command with `tty=true`.
 
@@ -74,15 +74,17 @@ The **high-speed filesystem** runs common searches, directory listings, and simp
 
 Use `rg -t ts -n 'parseConfig' src` to search TypeScript or `rg --files -g '*.ts' -g '!*.test.ts'` to list files without tests. Both can run in the helper. File types follow your installed ripgrep, and repeated searches by type can reuse the workspace index.
 
+For case-sensitive literal searches such as `rg -F 'parseConfig' src`, the warm index can skip large text files that cannot contain the query. The matcher checks every remaining candidate.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/fast-filesystem-en-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/fast-filesystem-en-light.png">
-    <img alt="High-Speed Filesystem benchmark chart comparing median latency across 5 warm runs on microsoft/vscode (22401 files): Windows list all files 66.98 ms vs Codex CLI 6126.02 ms (91.5x); Windows exact search 17.47 ms vs Codex CLI 759.09 ms (43.5x); macOS recursive grep 267.30 ms vs Codex CLI 3572.14 ms (13.4x); Linux exact search 7.68 ms vs Claude Code 102.33 ms (13.3x)." src="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/fast-filesystem-en-light.png">
+    <img alt="pi-prime 0.1.38 on VS Code (21724 tracked files). Median of 5 warm tool calls. Windows full src listing took 43.60 ms vs 3156.47 ms for Codex CLI (72.4×). Windows targeted search took 9.96 ms vs 407.47 ms for Codex CLI (40.9×). macOS recursive grep took 176.91 ms vs 3297.15 ms for Codex CLI (18.6×). Linux targeted search took 7.51 ms vs 60.45 ms for Claude Code (8.0×)." src="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/fast-filesystem-en-light.png">
   </picture>
 </p>
 
-[See full high-speed filesystem benchmark breakdown →](https://github.com/l1ngzi/pi-prime/blob/main/docs/filesystem-benchmark.md)
+[See all 21 CLI workloads and 26 shell comparisons for pi-prime 0.1.38 →](https://github.com/l1ngzi/pi-prime/blob/main/docs/filesystem-benchmark.md)
 
 </details>
 
@@ -99,7 +101,7 @@ Automatically folds passing test runs, repeated polling frames, and progress-bar
   </picture>
 </p>
 
-- **Tests, polls & progress bars**: Collapses repetitive passing entries and poll-loop updates; a 5000-redraw progress bar sends just **75 B** to the model (vs 2235–2263 B in Claude Code and 10213 B in Codex CLI).
+- **Tests, polls & progress bars** — Repeated output collapses into a short summary. In the [0.1.38 benchmark](https://github.com/l1ngzi/pi-prime/actions/runs/50308084690), 5000 progress updates sent **75 B** to the model on each platform. Claude Code sent 2235–2263 B and Codex CLI sent 10213 B.
 - **Source on failure**: Build, typecheck, and test failures automatically attach nearby source lines, saving a follow-up read turn.
 
 </details>
@@ -117,6 +119,7 @@ Automatically folds passing test runs, repeated polling frames, and progress-bar
   </picture>
 </p>
 
+- **Literal paths** keep the leading `@` in file tools and terminal working directories. Use `@types/global.d.ts` and `types/global.d.ts` for the two distinct files.
 - **Smart Read anchors**: `forEdit: true` returns a clean `{ atLine, oldText }` slice with zero pagination noise while tracking verified read ranges and UTF-8 safety.
 - **Smart Edit precision**: Disambiguate duplicate matches with `atLine`, replace long read spans via `oldText` + `through` without echoing the body, receive minimal distinguishing candidates on ambiguity, and patch single failed batch items with a `retry` ID and corrected line number.
 
@@ -141,25 +144,19 @@ After compaction, the handoff tells the next model what you asked for, what was 
 </details>
 
 <details>
-<summary><strong>Isolated Code Review (<code>/review</code>)</strong> — no main chat history, verified in a temporary Git copy</summary>
+<summary><strong>Independent code review</strong> — ask the main agent for a second opinion</summary>
 
-```text
-/review                                                 # Review staged, unstaged, and untracked changes
-/review Check whether the last commit broke pagination  # Target a specific goal (works on a clean tree too)
-/review --model=provider/model:high Check edge cases    # Override reviewer model & reasoning level once
-/review cancel                                          # Stop an active review (or press Esc)
-```
+> Have an independent reviewer check whether the last commit broke pagination. Compare it with the previous commit.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/isolated-review-en-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/isolated-review-en-light.png">
-    <img alt="Isolated Code Review diagram: /review forks a clean reviewer session with no shared chat history, tests changes inside a temporary Git copy, and merges back a file-and-line report to the main session." src="https://raw.githubusercontent.com/l1ngzi/pi-prime/main/docs/assets/launch/isolated-review-en-light.png">
-  </picture>
-</p>
+The main agent calls `spawn_agent` with `type: "reviewer"` and waits for the report. You can keep typing. Pi queues messages as it does during other tool calls. Esc interrupts the current run.
 
-- **Context & workspace isolation**: The reviewer never sees the main chat log and runs tests inside a disposable Git copy without touching your working tree; if your workspace changes mid-review, the host flags a re-review.
-- **Flexible entry & safe scope**: Invoke manually via `/review` or let the main agent call `review`; pin a dedicated model with `PI_PRIME_REVIEW_MODEL`. Requesting a review never authorizes silent code edits.
+The **Reviewer** card shows the current action and recent steps, including calls inside Code Mode. Expand it (Ctrl+O by default) for a 12-line view of the last 12 tool cards. Scroll inside it with the mouse wheel in fullscreen mode or use Alt+PgUp / Alt+PgDn in either mode. Scroll to the bottom to follow new output again. Once the review finishes, expand the card to read the original report.
+
+The reviewer gets the assignment and a repository overview, without the main chat history. It works in a disposable Git copy. If the target changes before handoff, pi-prime withholds the stale report. A review request alone does not authorize edits to your working tree.
+
+To use a dedicated reviewer, set `PI_PRIME_REVIEW_MODEL=provider/model:high`. Otherwise the reviewer inherits the main agent’s model and reasoning level.
+
+**Upgrading from the old review command** — `/review` and the `review` tool have been removed. Ask for a review in chat. If your tool settings used `-review` to disable independent reviews, change it to `-spawn_agent`.
 
 </details>
 
@@ -189,7 +186,12 @@ Run `/model` and start typing to fuzzy-search across all providers:
 
 - **Live TPS footer**: Native footer estimates streamed tokens per second across text, thinking, and tool calls with separate CJK and ASCII heuristics.
 - **Display-layer TUI redaction**: Automatically masks API keys, JWTs, private keys, and sensitive environment values on screen during screen sharing or recording—without altering model inputs or on-disk logs.
-- **Code Mode & provider hardening**: Scripts running past 12 seconds auto-background with `job_id` retrieval/cancel, dynamic tool discovery, and QuickJS line-accurate errors; includes OpenRouter transient `402` retries, Gemini prompt-prefix cache reuse (98.44% cache hit rate on Arena Lite), and Linux cgroup limit awareness.
+- **Code Mode** moves long scripts to the background after 12 seconds by default. Use `job_id` to collect or cancel them. QuickJS runs the script and V8 helps pinpoint syntax errors.
+- **Provider support** includes OpenRouter transient `402` retries, Gemini prompt-prefix cache reuse (98.44% cache hit rate on Arena Lite), and Linux cgroup limit awareness.
+
+**Interrupted during a file edit?** Reopen the saved session on the same branch or use `/reload`. If Pi shows an interrupted job, ask it to finish verification. A wait on the displayed `job_id` checks the script and the SHA-256 of written files, replays confirmed results and permits only new reads. A zero-length wait checks status. Cancelling discards the checkpoint and leaves file changes in place.
+
+Recovery covers scripts using only `read`, `edit` and `write`. It stops on an uncertain write, a changed file or a new mutation. Checkpoints can contain tool replies, including previously read text, under `pi-prime-recovery` in Pi’s agent directory. They are skipped if the secret scanner flags a reply or the snapshot exceeds 512 KiB. Collection or cancellation clears the record. Inactive records expire after 48 hours and are cleaned up when saved sessions open.
 
 </details>
 
@@ -206,7 +208,9 @@ Run `/model` and start typing to fuzzy-search across all providers:
 
 ## Installation & Updates
 
-**Upgrading to 0.1.34 on Windows** — If a previous version installed the filesystem service, run `/terminal fs uninstall` in that version before updating. The update leaves existing services untouched.
+**New in 0.1.38** — One command installs the native terminal, even with npm install scripts disabled. npm selects the helper for your operating system and CPU.
+
+**Windows upgrades from before 0.1.34** — If a previous version installed the filesystem service, run `/terminal fs uninstall` in that version before updating. The update leaves existing services untouched.
 
 <details>
 <summary><strong>Requirements, try once, and updates</strong> — Node.js 22.19+, PowerShell 7 on Windows</summary>
@@ -218,6 +222,10 @@ pi install npm:pi-prime                # Install the extension
 pi -e npm:pi-prime                     # Try once without installing
 pi update --extension npm:pi-prime     # Update the extension
 ```
+
+Windows, Linux and macOS support x64 and ARM64. A default install downloads the extension and one matching helper. No administrator privileges are required. If you omit optional dependencies, Pi keeps its built-in shell tools. To add the helper manually, review and run the `node` command shown in the `[pi-prime] Native terminal skipped` message, then run `/reload`.
+
+The extension loads one ESM bundle. Source checkouts keep the TypeScript entry point. To test a release locally, run `npm ci --legacy-peer-deps`, `npm test`, then `npm run pack:extension`. The last command uses a temporary local registry to install both tarballs through Pi with install scripts disabled and runs the integration tests.
 
 </details>
 

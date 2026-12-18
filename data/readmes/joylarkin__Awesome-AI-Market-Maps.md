@@ -50,6 +50,10 @@ OR
 
 ### December 2026
 
+
+#### Construction AI
+- [Ted Vinnitchouk — ​​​White Star Capital - Construction & Trades AI Market Map - December 2026](https://marketmaps.whitestarcapital.com/construction?utm_source=awesome-ai-market-maps)
+
 #### European AI
 - [Ivan Landabaso - 18 European AI labs that raised funding in 2026 - December 2026](https://lnkd.in/p/gQpe6QSw?utm_source=awesome-ai-market-maps)
 
@@ -103,6 +107,9 @@ OR
 #### Physical AI
 - [Will Howard Davies - The 2026 Physical AI Market Map - November 2026](https://lnkd.in/p/gnJpnz5m?utm_source=awesome-ai-market-maps)
 
+#### AI Transformation
+- [Dima Khanarin - AI Transformation Market Map v2 - November 2026](https://dealroom.co/market-maps/ai-transformation-market-map-v2-2026/?utm_source=awesome-ai-market-maps)
+
 #### Top AI 
 - [Bessemer Venture Partners + Newcomer - The AI 100 - November 2026](https://ai100.newcomer.co/?utm_source=awesome-ai-market-maps)
 - [Leonis Capital - The 2026 Leonis AI 100 - November 2026](https://www.leoniscap.com/research/the-2026-leonis-ai-100?utm_source=awesome-ai-market-maps)
@@ -115,6 +122,7 @@ OR
 ### October 2026
 
 #### AI Agents
+- [Kayla Phillips — Hivemind Capital - Agentic Commerce, 18 Months In: Where The Market Stands Today, Who Is Positioned To Win, And Where Value Is Forming - October 2026](https://www.hivemind.capital/content/agentic-commerce-18-months-in-where-the-market-stands-today-who-is-positioned-to-win-and-where-value-is-forming?utm_source=awesome-ai-market-maps)
 - [Jay Zhao & LJW & Jenny Xiao — Leonis Capital - The Agent Land Grab - October 2026](https://leonisnewsletter.substack.com/p/the-agent-land-grab?utm_source=awesome-ai-market-maps)
 - [Supplify - The Agentic AI Supply Chain Tech Map 2026 - October 2026](https://getsupplify.com/supply-chain-map/?utm_source=awesome-ai-market-maps)
 - [MightyBot - AI Agents Market Map 2026: Every Category Mapped - October 2026](https://mightybot.ai/blog/ai-automation-agents-market-maps-gone-wild/?utm_source=awesome-ai-market-maps)
@@ -1159,16 +1167,4 @@ OR
 - [a16z - AI Avatars Escape the Uncanny Valley - April 2025](https://a16z.com/ai-avatars/?utm_source=awesome-ai-market-maps)
 - [XAnge - Market Map: European AI-Enabled SalesTech - April 2025](https://www.xange.vc/knowledge-hub/ai-enabled-salestech-separating-hype-from-the-real?utm_source=awesome-ai-market-maps)
 - [CroAI - The Croatian AI Landscape - April 2025](https://map.croai.org/?utm_source=awesome-ai-market-maps)
-- [Nimble - AI Automation and Agents for ecommerce Market Map - April 2025](https://www.linkedin.com/posts/joshwood1_ecommerce-aiagents-marketmaps-activity-7318272007819653121-ewIs?utm_source=awesome-ai-market-maps)
-- [GoHub Ventures - AI Personal Assistants - April 2025](https://www.linkedin.com/posts/gohubventures_ai-startups-activity-7320034821735378944-_lJP?utm_source=awesome-ai-market-maps)
-- [Joseph Kim — GameMakers - 📍 The Definitive AI x Gaming Market Map (April 2025) - April 2025](https://www.gamemakers.com/p/the-definitive-ai-x-gaming-market?utm_source=awesome-ai-market-maps)
-- [The Wealth Mosaic - The AI WealthTech Market Map, April 2025 - April 2025](https://www.thewealthmosaic.com/vendors/the-wealth-mosaic/news/the-ai-wealthtech-market-map-april-2025/?utm_source=awesome-ai-market-maps)
-
-
----
-## AI Market Maps - Q1 2025
-
-### March 2025
-
-#### AI Agents
-- [CB Insights - AI Agent Market Map - March 2025](https://www.cbinsights.com/research/ai-agent-
+- [Nimble - AI Automation and Agents for ecommerce Market Map - April 2025](https://www.linkedin.com/posts/joshwood1_ecommerce-aiagents-marketmaps-activity-7318272007819653121-ewIs?utm_source=awesome-ai-market-m

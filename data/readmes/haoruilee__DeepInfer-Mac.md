@@ -11,26 +11,61 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-<p align="center"><img src="docs/assets/hero.svg" alt="DeepInfer-Mac: 338 GB of weights, 7.6 GB in memory" width="100%"></p>
+<p align="center"><img src="docs/assets/hero.svg" alt="DeepInfer-Mac: 338 GiB of weights, 7.6 GiB resident, and a million-token four-Mac run" width="100%"></p>
 
-DeepInfer-Mac runs **DeepSeek-V4.1-Flash** (748.5B text weights, a 750B-class model) on a single Apple Silicon Mac — built and
-tested on a **MacBook Air M4 with 24 GB** of unified memory. It re-implements the model-side features
+DeepInfer-Mac runs large-model inference on Apple Silicon, from a single laptop to a physical four-Mac pipeline. It runs **DeepSeek-V4.1-Flash**
+(748.5B text weights, a 338 GiB converted checkpoint) on a **24 GB MacBook Air**. It re-implements the model-side features
 of DeepSeek's [DeepInfer](https://github.com/deepseek-ai/DeepInfer) on [MLX](https://github.com/ml-explore/mlx),
 and replaces DeepInfer's multi-GPU expert parallelism with **SSD expert streaming**: the resident dense
-weights take 7.6 GB, and the 6 routed experts each layer picks per token are read from the SSD on demand.
+weights take 7.6 GiB, and the 6 routed experts each layer picks per token are read from the SSD on demand.
 
-Its strongest workload is **batch generation**. A decode step reads each expert that any sequence in the
-batch routes to once, and never more than the 208 GiB routed-expert store, so with enough rows the cost of a
-step stops growing while its output keeps growing. One stream decodes at 1.27 tok/s on the same Air;
-[`deepinfer-mac batch`](#batch-generation) generated 1,024 samples × 32 tokens at **29.5 tok/s** end to end,
-and four Airs averaged **103.6 tok/s** over a 1,024,000-token run. Uses: pass@k and best-of-N evaluation,
-majority voting, RL rollouts, synthetic data.
+The same storage engine supports **Qwen3-30B-A3B** and **Qwen3-14B** 4-bit checkpoints. Use resident
+Qwen for concurrent chat and cached documents, SSD-backed compact waves for queued extraction and generation,
+and DeepSeek for very large models and offline sampling. A layer's expert union grows more slowly than its
+number of requests; many rows can reuse each expert read, although computation and KV memory still grow.
 
-> This is an independent community project. It is not affiliated with or endorsed by DeepSeek.
+> DeepInfer-Mac is an independent community project inspired by DeepSeek.
+
+## Current measured results
+
+Real-model results on 24 GB MacBook Airs:
+
+| Workload | Result | Comparison |
+| :--- | :--- | :--- |
+| Qwen3-30B resident, 32 continuations | **143.86 tok/s** | 130.07 tok/s in MLX-LM, same weights and M4 |
+| Qwen3-30B, 32 streaming HTTP requests | **30.05–30.20 s** | 46.67–50.21 s in tuned llama.cpp, 4,096 tokens, different weight quantizations |
+| Qwen3-30B, 128 short SSD-backed requests | **17.15 s** | 99.01 s at the current 16-row default; 176.99 s at the historical eight-row limit; 512 MiB expert slab |
+| Qwen3-30B, 512 × 32 output tokens | **231.02 s** | 406.03 s at width 256; 512 MiB slab |
+| Qwen3-30B, one ordinary SSD continuation | **3.85 / 4.21 tok/s** | 2.99 / 3.18 before activation forecasts, explanation / fiction, identical IDs, 512 MiB slab |
+| Qwen3-30B, SSD explanation with a small neural draft | **4.66 tok/s** | 4.13 with a 1 GiB direct expert cache; approximately 1.8 GiB peak MLX allocation, identical IDs |
+| Qwen3-30B, SSD-backed numeric / JSON copying | **8.45 / 8.00 s** | 28.07 / 20.12 s plain; same IDs, 512 MiB slab |
+| Qwen3-30B, four warm 25,776-token document lookups | **3.05–3.22 s** | 12.94 s before borrowing full prefix pages; 4.46 s in MLX-LM with 8-bit KV |
+| DeepSeek, 4,096-token prefill | **71.54 s** to first token | 124.96 s before demand-first double buffering, same output IDs |
+| DeepSeek, real long prefix | **524,288 tokens, 16.52 GiB** | Bounded replay; peak Metal allocation; exact 256-token append audit |
+| DeepSeek, four physical Macs | **103.6 tok/s** | 1,024,000-token decode: 64 prompts × 160 samples × 100 steps; 90.6 tok/s in the last half |
+| DeepSeek, four Macs, fixed-length cohorts | **23.72 tok/s** | 12.00 tok/s individual waves; 2,048 identical IDs |
+| DeepSeek, four Macs, live replacements | **10.74 tok/s** | 8.95 tok/s individual waves, last half; 24 replacements, 1,280 identical IDs |
+| Qwen3-30B / Qwen3-14B, four Macs, SSD-backed | **188.5 / 314.0 tok/s** | Late decode at 256 rows/wave, 1,024 total rows |
+
+The native MLX-LM and HTTP llama.cpp comparisons use separate matched workloads. The former shares 4-bit MLX weights, while the latter compares MLX 4-bit with GGUF Q4_K_M. The exact-answer controls and [full protocol](paper/logs/night18/) accompany the timing.
+The [Metal follow-up](paper/logs/dec18-metal-followup/) measures single-row QKV fusion, the wider SIMD router and real 48-layer streamed parity.
+The [five serving optimizations](paper/logs/dec18-five-optimizations/) measure mixed expert sweeps, rolling KV slots, packed Q8 KV, fused decode graphs and prompt-lookup verification.
+The [single-stream SSD study](paper/logs/dec18-ssd-decode/) measures adjacent-gate forecasts, residual-logit transport, expert retention and cost-adaptive neural verification on ordinary text.
+
+<p align="center"><img src="docs/assets/cluster.svg" alt="Four-Mac DeepSeek million-token endurance curve and Qwen SSD-backed weak scaling" width="100%"></p>
+
+The million-token run uses 64 prompts, 10,240 concurrent samples and 100 decode steps across three M4 and one M3 Air with fan cooling. Qwen's SSD-backed weak-scaling tests use 256 rows per wave, increasing total rows from 256 to 1,024; the 30B expert budget is 1.2 GiB on one Mac and 0.6 GiB per Mac in the cluster (14B uses 0.85 GiB per Mac). For fixed total concurrency of 256 rows, one Mac is faster for streamed Qwen3-30B (55.55 versus 50.59 late tok/s on four); the pipeline favors larger batches. See [cluster logs](paper/logs/cluster_scaling.json), [per-wave traces](paper/logs/cluster_step_traces.json.gz) and [cross-model measurements](paper/logs/cross_model_generality.json).
+
+The [December 17–18 benchmark dossier](paper/logs/night18/) includes matched
+controls, answer checks, all structured trial records and real indexer captures
+for reproduction. The [current paper](paper/main.pdf) explains the algorithms and
+their operating regimes. Wider batches trade first-reply latency for throughput;
+the DeepSeek long-prefix run uses bounded old-token replay and takes about 3.9 hours.
 
 ## Batch generation
 
-For many short continuations of **one prompt**, add `--coalesce`. The transformer processes each distinct prefix once, and every sample still gets an independent draw. Set `--rows` at least as large as `--samples`. Memory grows with distinct prefixes; start smaller for long or high-temperature runs. The two-stage sampler changes the sequence for a fixed seed.
+For offline **DeepSeek** generation, use `deepinfer-mac batch`. For many short
+continuations of one prompt, add `--coalesce`. The transformer processes each distinct prefix once, and every sample still gets an independent draw. Set `--rows` at least as large as `--samples`. Memory grows with distinct prefixes; start smaller for long or high-temperature runs. The two-stage sampler changes the sequence for a fixed seed.
 
 ```bash
 python -m deepinfer_mac batch paper/logs/batch_cli_1024x32_m4.prompt.jsonl -o story.jsonl \
@@ -39,17 +74,17 @@ python -m deepinfer_mac batch paper/logs/batch_cli_1024x32_m4.prompt.jsonl -o st
 
 Whole runs of DeepSeek-V4.1-Flash on 24 GB MacBook Airs:
 
-| Setup | Workload | Rows in flight | Tokens per row | tok/s, end to end |
+| Setup | Workload | Rows in flight | Tokens per row | Reported tok/s |
 | :--- | :--- | ---: | ---: | ---: |
-| One M4 Air, one stream | chat | 1 | | 1.27 |
-| One M4 Air, `deepinfer-mac batch` ([log](paper/logs/batch_cli_1024x32_m4.log)) | 1 prompt × 1,024 samples, temperature 0.6 | 1,024 | 32 | **29.5** |
-| Four Airs, `scripts/batch_pipe.py` ([report](paper/)) | 64 prompts × 160 samples | 10,240 | 100 | **103.6** (90.6 in the second half) |
+| One M4 Air, one stream | chat | 1 | | 1.27 (decode) |
+| One M4 Air, `deepinfer-mac batch` ([log](paper/logs/batch_cli_1024x32_m4.log)) | 1 prompt × 1,024 samples, temperature 0.6 | 1,024 | 32 | **29.5** end to end |
+| Four Airs, `scripts/batch_pipe.py` ([report](paper/)) | 64 prompts × 160 samples | 10,240 | 100 | **103.6** decode (90.6 in the second half) |
 
 How fast a step runs depends on how many distinct experts its rows route to. Right after the prompt, samples
 of one prompt route almost alike; as they drift apart, a step reads more. In the Air run above a step read
 3 GB at the first token, 42 GB at the 8th and 96 GB at the 31st, and took 18.5 s, 30 s and 46 s, so longer
 generations average less per row than this 32-token run. Once the reads approach the whole store, more rows
-raise throughput up to the GPU's limit, about 55 tok/s on one Air (2,560 rows in the table below). Small batches of
+raise throughput (about 55 tok/s in the historical 2,560-row run below). Small batches of
 distinct prompts gain nothing: 16 distinct prompts at 16 rows decode at 0.94 tok/s.
 
 The first 8 decode steps after the prompt on one Air, by batch size
@@ -75,10 +110,10 @@ start. Answers are appended to `answers.jsonl` as they finish (`id`, `sample`, `
 `finished`), so rerunning the command resumes. Before allocating, the command checks that the rows' KV
 state fits in memory and otherwise says how many rows fit. Run statistics go to `answers.summary.json`.
 
-Supported models:
+## Supported models and features
 
-- DeepSeek-V4.1-Flash (`deepseek-ai/DeepSeek-V4.1-Flash-1017`, 748.5B MLA/YOCO/DSA MoE)
-- Qwen3-30B-A3B (128-expert MoE) and Qwen3-14B (dense), from the `mlx-community` 4-bit builds, through a separate out-of-core engine (`scripts/qwen_slab_engine.py`, `scripts/convert_qwen_slabs.py`) that reuses the slab store and the multi-Mac pipeline
+- DeepSeek-V4.1-Flash (`deepseek-ai/DeepSeek-V4.1-Flash-1017`, 748.5B MLA/YOCO/DSA MoE): chat, HTTP service, batch CLI and multi-Mac pipeline.
+- Qwen3-30B-A3B (128-expert MoE) and Qwen3-14B (dense), from local MLX 4-bit checkpoints: greedy OpenAI-compatible text service and the Qwen slab engine's own replay and pipeline entry points (`scripts/qwen_slab_engine.py`, `scripts/convert_qwen_slabs.py`).
 
 Supported features:
 
@@ -98,7 +133,7 @@ Supported features:
   whole pipeline. [Four-Mac replay](paper/logs/night18/#circulating-cohorts-share-reads-and-keep-the-stages-busy):
   12.00 → 23.72 tok/s at 16 rows × 8 waves, with identical IDs.
 - Other architectures (`scripts/qwen_slab_engine.py`, `paper/logs/cross_model_generality.json`): on four Airs, with the slab capped below the model size so that weights stream from the SSD, Qwen3-30B-A3B decodes at 188.5 tok/s and Qwen3-14B at 314.0 tok/s (B=1024)
-- Measurement suite (`experiments/`): launchers for a cluster of Macs, a trace-calibrated working-set model of out-of-core MoE throughput ([`experiments/THEORY.md`](experiments/THEORY.md), in Chinese), and a head-to-head harness against other engines such as [ds4](https://github.com/antirez/ds4), on distinct prompts (`e5_baselines.sh h2h`) and on sampling (`e5_baselines.sh h2hs`)
+- Measurement suite (`experiments/`): a [reusable four-Mac campaign](experiments/four_mac/README.md) for matched SSD, paged-attention, pipeline, DoSA and peer comparisons, a trace-calibrated working-set model of out-of-core MoE throughput ([`experiments/THEORY.md`](experiments/THEORY.md), in Chinese), and a head-to-head harness against other engines such as [ds4](https://github.com/antirez/ds4), on distinct prompts (`e5_baselines.sh h2h`) and on sampling (`e5_baselines.sh h2hs`)
 
 <details>
 <summary>Feature details and configuration</summary>
@@ -109,7 +144,7 @@ Supported features:
   `inference/model.py`. Prefill and decode share one code path that runs any chunk at any position.
 - **SSD expert streaming:** experts live in page-aligned records; a miss takes a slot in a
   preallocated per-layout slab and one `preadv` (`F_NOCACHE`) scatters the record straight into
-  unified memory. All routed experts of a layer then run as one `gather_qmm` per projection.
+  unified memory. Routed experts run in slab-sized groups with gathered quantized projections.
   `--cache-gb` is a hard cap on reserved expert-slab bytes. Prefill batches adapt to the
   available slots; optional reads reserve capacity for demand. The default estimates free memory
   after dense weights and a safety margin. See [cache guarantees](docs/architecture.md#a-global-budget-and-reserved-demand-capacity).
@@ -133,32 +168,22 @@ Supported hardware:
 
 - Apple Silicon Macs (M1 or later), 24 GB of unified memory or more, ~360 GB of free SSD for the conversion
 
-Not included (compared with DeepInfer):
-
-- Datacenter Attention DP/CP and EPLB; batch invariance (a sequence's greedy tokens can change with the other sequences in its batch)
+Runtime scope: laptop-oriented execution. DeepInfer's datacenter Attention DP/CP and EPLB remain separate; greedy tokens can vary with batch composition.
 
 ## What it looks like
 
-Real output of `python -m deepinfer_mac chat` on the MacBook Air M4 (24 GB), greedy decoding:
+<p align="center"><img src="docs/assets/showcase.svg" alt="Actual multilingual outputs from a four-Mac DeepSeek run: 64 prompts, 13,312 concurrent rows, 319,488 generated tokens and 139.9 tokens/s" width="100%"></p>
 
-<p align="center"><img src="docs/assets/chat.svg" alt="Real chat output on a MacBook Air M4" width="100%"></p>
+Four representative excerpts from the 64-prompt run are reconstructed from [recorded token pieces](paper/logs/live_64prompt_v5_trace.jsonl.gz). This separate, fan-cooled physical-cluster experiment ran 13,312 rows for 24 decode steps. See the [20-second trace visualization](https://github.com/haoruilee/DeepInfer-Mac/blob/28b2a44072f4255c13a994927a01577735c3c80f/docs/showcase_64prompt_multilingual_60fps.mp4).
 
 <details>
-<summary>As text</summary>
+<summary>Single-Mac interactive chat (original terminal transcript)</summary>
 
-```text
-you> 用一句话介绍一下杭州。
-ds>  杭州是中国浙江省的省会，以西湖美景、深厚的历史文化底蕴和蓬勃发展的数字经济而闻名。
-     [decode 1.23 tok/s]
-you> What is 17 * 23? Answer with the number only.
-ds>  391
-you> Write a haiku about the sea.
-ds>  Waves crash on the shore,
-     Salt and endless blue expanse,
-     Moon pulls the tide home.
-you> /img carrots.jpeg What is in this image? One sentence.
-ds>  A small pile of four fresh orange carrots with green stems rests on a white background.
-```
+Real output of `python -m deepinfer_mac chat` on the 24 GB M4 Air, including text and image input:
+
+<p align="center"><img src="docs/assets/chat.svg" alt="Real DeepSeek chat output on one M4 MacBook Air" width="100%"></p>
+
+[Recorded text](docs/benchmark_history.md#single-device-chat-transcript)
 
 </details>
 
@@ -180,7 +205,7 @@ uv pip install -e .
 ### Convert the checkpoint
 
 The converter range-reads every tensor straight from the Hugging Face Hub, converts it on the GPU
-and writes it to its final place — the 510 GB release is never stored. It is resumable at any point;
+and writes it to its final place — the 510 GB release streams tensor by tensor. It is resumable at any point;
 stalled transfers resume from the last byte and alternate between `huggingface.co` and `hf-mirror.com`.
 
 ```bash
@@ -206,7 +231,7 @@ print(llm.tokenizer.decode([o.token_id for o in outputs[0]]))
 Each output is a list of per-token `RequestOutput(token_id, token_logprobs, prompt_len, draft_tok, accept_tok)`,
 as in DeepInfer.
 
-### Chat, server and batch
+### DeepSeek chat, server and batch
 
 ```bash
 python -m deepinfer_mac chat [--think]      # multi-turn chat; /img photo.jpg <question> for images
@@ -238,22 +263,36 @@ python experiments/serve_load.py comparison.json --clients 4
 
 Use the same API at `http://127.0.0.1:8000/v1`. The gateway estimates queued work from request bytes divided by four plus the requested
 output budget (capped at 4,096 for scheduling). It weights that estimate by each worker’s
-moving average seconds per work unit. These are routing estimates, not billed tokens. An optional opaque `X-DeepInfer-Session` header favors the last replica
+moving average seconds per work unit. These estimates are used for routing. An optional opaque `X-DeepInfer-Session` header favors the last replica
 for a conversation. The gateway only retries connection failures before submission.
 `GET /stats` lists each worker and combined counters.
 
-Serve a converted Qwen3 slab through the same command:
+For DeepSeek document Q&A, keep the directory or document first and put the changing
+question last. The text engine learns a shared prefix on the second matching request
+and can reuse it from the third. See `/stats` for `reused_tokens` and
+`prefill_expert_bytes`. Use `LLM(shared_prefix=False)` to compare against ordinary conversation caching.
+
+### Qwen3 chat and document serving
+
+Convert a local MLX 4-bit checkpoint, then start a resident MoE server:
 
 ```bash
+python scripts/convert_qwen_slabs.py "$RAW" "$SLAB"
 python -m deepinfer_mac serve --backend qwen --model "$SLAB" --cache-gb 16
 ```
 
 This backend accepts greedy text chat at `/v1/chat/completions` (temperature
 zero, streaming or ordinary JSON). Greedy MoE replicas start with a
 2 ms collection window and normally decode up to four requests together.
-Prefill chunks are interleaved with active decode rows. The scheduler reuses a
-vacant KV slot when the new request fits and rebuilds the wave otherwise.
-`/stats` reports admissions into a running batch as `scheduler.refills`.
+Prefill chunks are interleaved with active decode rows. The contiguous KV
+arena keeps surviving physical slots, fills vacancies, and grows along the
+time axis as tokens are generated. Native GQA reads consecutive live spans.
+A [real-weight staggered replay](paper/logs/dec18-five-optimizations/#2-persistent-rolling-kv-slots)
+measures 3.67× faster admissions and 5.99× less retained-history copying.
+`/stats` reports admissions as `scheduler.refills`, joint streamed sweeps
+as `scheduler.mixed_steps`, explicit history transfers as
+`scheduler.contiguous_kv_copy_bytes`, and peak arena tensor size as
+`scheduler.peak_contiguous_kv_bytes`.
 
 Resident replicas reuse the previous prompt's exact matching prefix and
 keep up to 256 MiB of immutable 64-token pages for earlier prompts with
@@ -272,47 +311,120 @@ references as `peak_shared_pages` and full prefix pages read in place
 as `peak_borrowed_pages`. See the
 [30B shared-document replays](paper/logs/night18/#batched-suffixes-of-a-warmed-document).
 
+For Qwen3 deployments that routinely exceed its
+[32,768-token native context](https://huggingface.co/Qwen/Qwen3-30B-A3B#processing-long-texts),
+set the converted slab's `config.json` to use static YaRN. The tested
+41K configuration sets `"rope_scaling": {"rope_type": "yarn", "factor": 2.0,
+"original_max_position_embeddings": 32768}`. Keep the original config
+for ordinary short requests. See the
+[41K seed and warm-lookup measurements](paper/logs/night18/#qwen-41k-context).
+The lossless BF16 prefix-compression prototype is available as an experiment
+patch there. For memory-limited contiguous greedy MoE serving, add
+`--kv-bits 8` to compress the live decode arena with affine Q8 groups.
+The fused Metal attention reads packed codes directly and shares
+dequantized vectors across query heads. The arena occupies 56.25% of
+the BF16 tensor bytes; a [real-weight 16K-context replay](paper/logs/dec18-five-optimizations/#3-packed-q8-kv)
+measures 1.12× faster four-row decode through four layers. BF16 remains
+the default for precision-sensitive decoding; Q8 trades precision for capacity,
+while prompt construction and stored prompt pages retain BF16.
+
 For queued compact requests with all experts resident, use
 `--resident-compact-rows 8`, `16`, or `32`. With Qwen3-30B-A3B, `--cache-gb 16`
 fits the expert slab. The scheduler combines short fresh prompts when
 at least eight are ready, and refills the wave as requests finish.
 Choose this mode for burst throughput; the four-row default starts
 the first few replies sooner. See the
-[streaming HTTP replay](paper/logs/night18/#resident-compact-waves-over-streaming-http).
+[streaming HTTP replay](paper/logs/night18/#resident-compact-waves-over-streaming-http)
+and [same-M4 comparison with llama.cpp](paper/logs/night18/#same-m4-qwen3-30b-check-against-llamacpp).
 
 When experts stream from SSD, the scheduler combines compact requests
 in waves of up to 16. For large queued bursts, try `--compact-rows 32`,
-`64` or `128`. A compact
+`64`, `128`, `256` or `512`. A compact
 request has one message of at most 256 UTF-8 bytes and requests at most
 128 output tokens. A longer request drains the compact wave to fewer
 than four rows before admission. Each prefill iteration shares a
 token budget across pending prompts, rising from 256 for a regular
-wave to 4,096 beyond 64 prompts. Each row keeps its own
-causal KV. Prompt and decode rows share expert reads within their respective
-passes. Refill favors requests with previously observed expert overlap;
+wave to 16,384 at width 512. Use the larger limit when burst completion
+matters more than the first reply: the [256-request replay](paper/logs/night18/#256-streamed-qwen-requests)
+finishes the short burst in 43.64 s versus 71.49 s at width 128, but
+the first full reply takes 36.10 s versus 23.29 s. In the
+[512-request sustained replay](paper/logs/night18/#512-streamed-qwen-requests),
+width 512 finishes 16,384 output tokens in 231.02 s versus 406.03 s
+at width 256. Each row keeps its own
+causal KV. When new prompts arrive during decode, both kinds of tokens
+share one expert sweep per layer. A [48-layer mixed-batch replay](paper/logs/dec18-five-optimizations/)
+at 512 MiB measures 1.11–1.17× faster mixed phases with identical output
+IDs. Refill favors requests with previously observed expert overlap;
 the oldest request may be bypassed twice. Wider waves improve aggregate throughput
 but can increase first-request latency and change greedy continuations. See the
 [512 MiB burst and sustained replays](paper/logs/night18/#streaming-30b-with-a-512-mib-expert-cache).
 
-Speculative and dense replicas process one request at a time.
-For copying, add `--spec --spec-k 12`. For an experimental neural draft,
-install the `draft` extra and supply `--draft-model PATH --spec-k 4`.
-The hybrid policy tries prompt lookup before neural proposals and retires
-a slow draft. Direct decoding remains the default because
-[verification can change outputs](paper/logs/qwen_h2h/online/).
-See [document sessions](paper/logs/qwen_h2h/session/) for Python usage.
+For example, after converting the same local checkpoint, start a 128-row
+SSD-backed service:
 
-For document Q&A, keep the directory or document first and put the changing question last.
-The text engine learns a shared prefix on the second matching request and can reuse it from
-the third. See `/stats` for `reused_tokens` and `prefill_expert_bytes`. Use
-`LLM(shared_prefix=False)` to compare against ordinary conversation caching.
+```bash
+python -m deepinfer_mac serve --backend qwen --model "$SLAB" --cache-gb 0.5 --compact-rows 128
+```
+
+For a single SSD-backed Qwen3-30B-A3B conversation, the default decoder
+predicts the next layer's expert demand from the current activation and
+previous-token gate displacement. It protects likely resident experts and
+issues four to eight predicted reads behind the confirmed demand. On a
+512 MiB expert slab the explanation and fiction controls improve from
+2.99 to 3.85 and 3.18 to 4.21 tokens/s, respectively, with all output IDs
+unchanged. See the [ordinary-generation replay](paper/logs/dec18-ssd-decode/).
+The service's `/stats` reports cumulative `expert_io` bytes, reads and wait
+time, and `route_forecast` predicted and matched expert IDs.
+
+Speculative and dense replicas process one request at a time. For SSD-backed
+copying and structured extraction, enable prompt lookup:
+
+```bash
+python -m deepinfer_mac serve --backend qwen --model "$SLAB" --cache-gb 0.5 --spec --spec-k 48
+```
+
+One causal verification block shares expert reads across multiple proposed
+input tokens, and advances the KV cursor by the verified prefix. On the full
+30B model with 512 MiB for experts, a [paired replay](paper/logs/dec18-five-optimizations/#5-prompt-lookup-verification-on-ssd)
+accelerates numeric copying by 5.24× in decode (3.32× end to end) and JSON
+copying by 3.97× (2.52× end to end), with identical output IDs. The same
+open-ended explanation takes essentially the same time. `/stats` exposes
+verified proposals, accepted proposals, emitted tokens and expert bytes
+under `streamed_lookup`.
+
+To share expert reads across predictable positions of ordinary text, install
+the `draft` extra and use a small Qwen draft with the same vocabulary:
+
+```bash
+uv pip install -e '.[draft]'
+DRAFT=/path/to/Qwen3-0.6B-4bit
+python -m deepinfer_mac serve --backend qwen --model "$SLAB" --cache-gb 0.5 \
+  --draft-model "$DRAFT" --spec-k 8
+```
+
+The SSD neural verifier chooses the proposal width using draft confidence and
+measured expert-sweep cost. It shares Q4 expert tiles while preserving
+single-position target arithmetic and updates the reuse history when inputs
+commit. In a similar-allocation test, an expert slab of 512 MiB plus the
+0.6B draft reaches 4.66 tok/s for an explanation, against 4.13 with a 1 GiB
+direct expert cache. Code ties at 4.31 tok/s; Chinese and fiction favor the
+larger direct cache. Choose the direct decoder for mixed chat workloads and
+compact multi-request waves. The
+[single-stream SSD study](paper/logs/dec18-ssd-decode/) compares both modes
+and a larger direct expert cache. For resident copying use `--spec --spec-k 12`;
+for resident neural drafting try `--draft-model PATH --spec-k 4` (see
+[resident draft comparisons](paper/logs/qwen_h2h/online/)).
+See [document sessions](paper/logs/qwen_h2h/session/) for Python usage.
 
 ### Distributed index scoring
 
-DeepSeek replicas can [split independent index scoring across a trusted TCP mesh](paper/logs/dosa_gate/README.md#replicated-deepseek-generation-with-key-sharded-index-scoring).
+DeepSeek replicas can [split independent index scoring across a trusted TCP mesh](paper/logs/dosa_gate/README.md#replicated-deepseek-generation-with-hybrid-index-scoring).
 Use `python -m deepinfer_mac.distributed_index --help` for the rank launcher. Add `--shard-kv` on all ranks to trade network round trips for lower compressed KV storage.
 All ranks need the complete checkpoint. Index scoring is distributed;
 weights, index keys and sliding windows remain replicated.
+Wide causal prefills are split by query; narrower decode uses key sharding.
+[The matched two- and three-Mac experiment](paper/logs/night18/deepseek-query-axis.jsonl)
+reduces index traffic without changing the selected IDs.
 
 `--packed-kv` stores DeepSeek's compressed values in their original
 FP4 codes and scales, with no additional quantization. It uses 9 instead
@@ -322,13 +434,31 @@ with `--shard-kv` to send the same compact values over TCP. The [8K
 four-Mac replay](paper/logs/night18/#four-macs-packed-compressed-kv) reports
 memory, wire bytes and latency separately.
 
+When the query-sharded index is limited by link bandwidth, set
+`DEEPINFER_PACK_INDEX_IDS=1` on all ranks to delta-code the sorted Top-K IDs.
+The [matched 16K replay](paper/logs/night18/#lossless-index-id-packets)
+halved index payload over Wi-Fi with identical greedy IDs.
+
+For a bandwidth-limited layer pipeline, set `PIPE_PACK_ACTIVATIONS=1`
+on every rank running `scripts/batch_pipe.py` to send BF16 stage
+activations losslessly in fewer bytes. The
+[512-row Wi-Fi replay](paper/logs/night18/#lossless-stage-activations-on-wi-fi)
+reduced total decode payload by 26.6% at roughly the same throughput.
+For complete layer-pipeline launches, cohorts and experimental expert parallelism,
+see [distributed execution](docs/architecture.md#distributed-execution).
+
 ## How it works
 
-Dense weights stay in memory; a routed expert is read from the SSD only when the router picks one that is not cached — one `preadv` (`F_NOCACHE`) straight into a preallocated MLX slab, no copy. A decode step is then a chain: attention → router → read the misses → compute the experts → next layer, so the SSD idles while the GPU works. **Idle-window speculation** fills that time: after a layer's misses land, the engine reads the next layer's three most likely experts (that layer's router applied to the current hidden state), inserted at the cold end of the cache. Details in [docs/architecture.md](docs/architecture.md) and the [technical report](paper/).
+Demand-first leases reserve required expert groups before reading ahead. The expert cache exposes SSD records directly to MLX; resident Qwen reads from the same slabs. DeepSeek prefix coalescing shares identical transformer histories across samples, while Qwen page borrowing shares immutable document KV across branches. A layer pipeline distributes contiguous layer ranges and circulates waves; two-wave cohorts reuse expert reads across their separate sequence states.
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="How experts stream from the SSD, and where time and memory go" width="100%"></p>
+<p align="center"><img src="docs/assets/architecture.svg" alt="One DeepSeek layer across unified memory and SSD, and a four-Mac layer pipeline with two-wave cohorts" width="100%"></p>
 
-<p align="center"><img src="docs/assets/timeline.svg" alt="Decode timeline from real traces, without and with idle-window speculation" width="100%"></p>
+See [architecture](docs/architecture.md), [distributed execution](docs/architecture.md#distributed-execution) and the [matched cohort replay](paper/logs/night18/#circulating-cohorts-share-reads-and-keep-the-stages-busy).
+
+The original GPU and SSD trace illustrates how read-ahead occupies idle windows. The current scheduler leases
+required expert slots first, then schedules read-ahead.
+
+<p align="center"><img src="docs/assets/timeline.svg" alt="Historical single-Mac GPU and SSD timing trace illustrating idle-window read-ahead" width="100%"></p>
 
 ## Weight format
 
@@ -348,41 +478,68 @@ the format and runtime.
 
 ## Performance benchmarks
 
-MacBook Air M4, 24 GB, internal SSD, macOS 26 — everything else closed:
+<details>
+<summary>Same-M4 engine comparison</summary>
 
-| | |
-| :--- | :--- |
-| Decode, historical runs | **1.23 tok/s** at a requested 5.5 GiB cache (actually 7.091 GiB reserved); 1.35 tok/s at requested 6.5 GiB (actually 8.061 GiB) |
-| Batch generation | **29.5 tok/s** end to end for 1,024 samples × 32 tokens of one prompt; see [Batch generation](#batch-generation) |
-| Idle-window speculation, historical runs | 11–27% faster in the old interleaving; configurations used different token segments and inherited cache state, so this is not a controlled speedup estimate |
-| Time to first token: 14-token prompt / 1K / 16K | 10 s / ~49 s / ~9 min |
-| Follow-up chat turns | prefill only the new tokens |
-| SSD expert reads | 2.7 GB/s with one read in flight, ~3.0 GB/s with several; per token at 5.5 GB: 1.2 GB needed + 0.8 GB read ahead |
-| Resident memory | 7.6 GB dense weights + the expert cache (auto-sized) |
+<p align="center"><img src="docs/assets/serving.svg" alt="Same-M4 Qwen3-30B comparisons: 143.86 versus 130.07 tokens/s in MLX-LM, and 30.05–30.20 seconds versus 46.67–50.21 in llama.cpp" width="100%"></p>
 
-<p align="center"><img src="docs/assets/speed.svg" alt="Decode speed against expert cache size, with and without idle-window speculation" width="100%"></p>
+[Full MLX-LM and llama.cpp comparisons](paper/logs/night18/)
 
-The historical runs suggest SSD contention matters, but their advancing token stream prevents a controlled schedule comparison. The revised benchmark restores identical prompt state, cache warmup and continuation for each configuration. In a short real-model check at 2.493 GiB reserved, all outputs matched; overlap alone was faster than speculation. This is a correctness check, not a general speedup claim.
-Reproduce with `python scripts/spec_sweep.py`, `python scripts/spec_ablation.py` and `python -m deepinfer_mac bench`; raw logs are in [paper/logs](paper/logs).
+</details>
 
-<p align="center"><img src="docs/assets/progress.svg" alt="Decode speed across the optimizations: milestones and matched ladder" width="100%"></p>
+### Queued requests with a small expert slab
 
-How each optimization adds up. On the right, every configuration replays the same tokens from the same cache state, adding one technique at a time: decode goes from 0.77 to 1.11 tok/s on the M4 Air (+45%) and from 1.05 to 1.42 tok/s on a dedicated M3 Air (+35%) with cycle replacement on top. On the left are the numbers reported at each milestone; machine, cache accounting and token stream differ between them, so read them as history, not as controlled speedups. Decode is bounded by SSD reads (about 2 GB per token at about 3 GB/s), which is why the gains are steady rather than explosive. Figure data: `paper/figures/make_progress.py`.
+Choose the compact width for the latency and throughput objective. The 128-request short burst gives identical replies at each measured width; 125 of 128 answers are correct. The 512 × 32 fixed-output burst reaches its full 16,384-token budget at either width, with 351 matching full texts. The larger wave finishes the queue sooner while the first complete reply arrives later. See the [128-request measurements](paper/logs/night18/#one-hundred-twenty-eight-compact-requests-share-a-streamed-wave) and [512-request endurance](paper/logs/night18/#512-streamed-qwen-requests).
+
+<details>
+<summary>SSD wave-width measurements</summary>
+
+<p align="center"><img src="docs/assets/streaming.svg" alt="Qwen3-30B using a 512 MiB expert slab: 128 short queries at 17.15 seconds, 512 by 32 tokens at 231.02 seconds, and a 32,768-token follow-up" width="100%"></p>
+
+</details>
+
+### Long-context execution and warm document serving
+
+The DeepSeek prefix replay measures Metal allocation for each 4,096-token bounded-replay chunk; the final three-arm 256-token append agrees at all eight index layers and in the logits. The Qwen comparison times warm lookups after the shared document is built; borrowing full pages reduces duplicative KV work. See the [real frontier](paper/logs/night18/#real-half-million-token-deepseek-prefix) and [shared-page replay](paper/logs/night18/#read-qwen-prefix-pages-in-place).
+
+<details>
+<summary>Long-context and shared-document-page measurements</summary>
+
+<p align="center"><img src="docs/assets/context.svg" alt="Real DeepSeek 524,288-token bounded prefix at 16.52 GiB peak Metal and Qwen warm 25,776-token document queries in 3.05 to 3.22 seconds" width="100%"></p>
+
+</details>
+
+<details>
+<summary>Early single-Mac performance (original figures)</summary>
+
+<p align="center"><img src="docs/assets/progress.svg" alt="Early single-stream optimization milestones and matched-block acceleration curves" width="100%"></p>
+
+<p align="center"><img src="docs/assets/speed.svg" alt="Historical single-Mac decode rate at different expert cache sizes" width="100%"></p>
+
+See [historical single-stream benchmarks](docs/benchmark_history.md) for the original machines, cache sizes and comparison protocols.
+
+</details>
+
+Regenerate all figures from the published experiment records with `python scripts/make_figures.py`.
 
 ## Tuning for your Mac
 
 | Flag | Default | Effect |
 | :--- | :--- | :--- |
-| `--cache-gb` | auto: min(free RAM − dense − 4 GiB, RAM − dense − 9 GiB), floored at zero | Hard expert-slab budget; too-small budgets fail before allocation. This is not a process RSS cap or a guarantee of free OS memory. |
-| `--prefill-chunk N` | 4,096 (DeepSeek single request), 256 (Qwen resident) | Wider chunks share more expert reads at the cost of temporary memory. The [16K DeepSeek replay](paper/logs/night18/#prefill-width-on-a-16k-deepseek-prompt) found 8,192 faster than either 4,096 or 16,384 on a 24 GB M4 Air. |
+| `--cache-gb` | DeepSeek: automatic; Qwen server: 4 GiB | Hard expert-slab budget; too-small budgets fail before allocation. For automatic DeepSeek sizing, use min(free RAM − dense − 4 GiB, RAM − dense − 9 GiB), floored at zero. Process RSS is measured separately. |
+| `--prefill-chunk N` | 4,096 (DeepSeek single request), 256 (Qwen single resident; wide workers adapt) | Wider chunks share more expert reads but use more temporary memory. See the [16K DeepSeek width and mHC replay](paper/logs/night18/#prefill-width-on-a-16k-deepseek-prompt). |
+| `--packed-kv` | off, DeepSeek | Preserve original FP4 compressed KV codes; unpack only selected rows. |
+| `--paged-attention` | off, Qwen resident | Share full KV pages and grow private tails on demand. Requires resident greedy MoE. |
+| `--kv-bits 8` | 16 (BF16), Qwen MoE | Affine Q8 live contiguous decode cache with fused packed attention; choose this for memory-constrained greedy serving. |
+| `--resident-compact-rows` / `--compact-rows` | 4 / 16, Qwen | Resident wave up to 32, streamed wave up to 512. |
 | `--skip-miss 0.08` | off | Skip an uncached expert carrying < 8% of a token's routing weight. Earlier, non-interleaved measurement: +19% decode speed; top-1 agreement 91.2% → 88.8%. |
 | `--skip-miss 0.12` | off | +29% decode speed, agreement 88.8%, NLL +13%. |
 | `--prefill-topk 4` | off | Route prompt tokens outside the last 140 to their top-4 experts (lossy; helps only short-to-medium prompts). |
 | `DEEPINFER_CACHE_POLICY` | `cycle` | Expert replacement rule. `cycle` replaces the expert whose next use is expected latest (decode visits layers in a fixed cycle); `lru` is the previous rule. Matched decode on an M3 Air: +6% at 4.5 GiB, +36% at 3.0 GiB, where LRU's hit rate collapses to 6%. |
-| `--spec-k K` | 3 | After demand reads finish, read K predicted next-layer experts with cold insertion and reserved demand capacity. Set `0` to disable. Performance depends on workload; compare with the matched benchmark. |
-| `--lookahead K` | off | Eagerly read predicted next-layer experts alongside demand reads. This is an ablation mode, not a reproduction of prior demand-first offloading. |
+| `--spec-k K` | 3 | DeepSeek: read K predicted next-layer experts after demand reads. Qwen with `--spec` or `--draft-model`: maximum proposal width (try 48 for SSD copying or 8 with a small neural draft). `0` disables the respective feature. |
+| `--lookahead K` | off | Eagerly read predicted next-layer experts alongside demand reads. This ablation mode issues optional reads alongside demand. |
 | `--moe-topk N` | 6 | Experts per token for every token (lossy). |
-| `--spec` | off | DSpark speculative decoding (cumulative-confidence draft ranking, as DeepInfer). A throughput chooser measures speculative vs. plain steps and keeps the faster: on this 24 GB Air speculation loses (verification streams the union of the drafts' experts), so it settles on plain decoding — 1.14 tok/s. |
+| `--spec` | off | DeepSeek DSpark with cumulative-confidence ranking and measured throughput selection; Qwen prompt lookup on resident or SSD-backed replicas. |
 
 See [docs/architecture.md](docs/architecture.md) for how the pieces fit together.
 
@@ -398,7 +555,7 @@ the converted model ([`scripts/score_api.py`](scripts/score_api.py)):
 | Needle retrieval at 127 / 128 / 129 / 511 / 512 / 513 / 1023 / 1024 / 1025 / 16383 / 16384 / 16385 tokens (12) | **100%** | answer `074` correct in all 12 — crosses the sliding window, compressed-key selection and the hierarchical candidate-block boundaries |
 | **All 17** (mean per case) | **96.7%** | mean of case NLLs 0.127 (API 0.046) |
 
-Across tokens the agreement is **123/141 = 87.2%**. API vectors were collected on September 10, 2026; the converted checkpoint is V4.1-Flash-1017. These comparisons do not isolate quantization loss.
+Across tokens the agreement is **123/141 = 87.2%**. API vectors were collected on September 10, 2026; the converted checkpoint is V4.1-Flash-1017. The scores reflect both revision and quantization differences.
 
 **Against the official PyTorch reference.** [`tests/`](tests) runs DeepSeek's `inference/model.py` —
 with CPU emulations of its TileLang kernels — as the oracle:
@@ -408,7 +565,7 @@ with CPU emulations of its TileLang kernels — as the oracle:
   ≥ 0.9999; query-blocked indexer identical to the one-shot version.
 - **Vision** (`test_vision.py`): ViT + aligner identical in fp32 (cosine 1.0000000); multimodal
   forward ≥ 0.9999.
-- **DSpark** (`test_dspark.py`): draft tokens identical to the reference `forward_spec`; greedy
+- **DSpark** (`test_dspark.py`): reference draft logits, confidence and resolved greedy rankings on the same Markov history; greedy
   speculative decoding reproduces plain greedy decoding on both the reject and full-accept paths.
 - **Engine, store, server** (`test_engine.py`, `test_store.py`, `test_server.py`): the converted
   on-disk format end to end, slab/LRU invariants and regressions, the HTTP API.
@@ -445,7 +602,7 @@ and the rapid-mlx quantization study. We thank their developers.
 ```bibtex
 @misc{deepinfermac2026,
   title = {DeepInfer-Mac: Running a 750B-Class MoE on a 24 GB Laptop},
-  author = {Haorui Li and Taosong Fang},
+  author = {Haorui Li and Taosong Fang and Ruiyan Ma},
   year = {2026},
   publisher = {GitHub},
   howpublished = {\url{https://github.com/haoruilee/DeepInfer-Mac}},

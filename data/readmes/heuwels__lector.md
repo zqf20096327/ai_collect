@@ -127,6 +127,7 @@ Language packs ship for:
 - Polish
 - Portuguese
 - Russian
+- Scottish Gaelic
 - Spanish
 - Swedish
 - Turkish
@@ -172,11 +173,10 @@ If you want a file, copy `.env.example` to `.env`. Compose also reads the proces
 | `LLM_PROVIDER`                   | `anthropic` or `openai`. With no Anthropic key, a configured OpenAI-compatible backend is the default.            |
 | `OPENAI_COMPAT_URL`              | Local model endpoint. The bundled Ollama service is `http://ollama:11434`.                                        |
 | `CLASSIFY_WORKER`                | Set to `1` to fill the fluency radar. Compose sets this for you.                                                  |
-| `DICT_LANGS`                     | Dictionaries to download at start. Use `all` for every language. Unset downloads only what you add in the picker. |
+| `DICT_LANGS`                     | Dictionaries to download at start. Use `all` for every language and every pair. Unset downloads only what you add in the picker. A pair, such as `en-es`, holds meanings in a language other than English. |
 | `DICT_FETCH`                     | Set to `0` to never download a dictionary. Use it with the `:full` image.                                         |
 | `DICT_DIR`                       | Where the dictionaries live. The default is the `lector-dict` volume.                                             |
 | `TRANSCRIBE_WORKER`              | Set to `1` to transcribe podcast uploads. Needs a Whisper endpoint. See [`deploy/README.md`](deploy/README.md).   |
-| `LECTOR_PREVIEW_GLOSS_LANGUAGES` | Preview. Codes for meanings in languages beside English, for example `es,fr`. Unset means English only.           |
 | `LECTOR_PREVIEW_LANGUAGES`       | Hidden packs that the pickers offer, for example `en`. For a test deployment only. Unset offers no hidden pack.   |
 
 The app runs with no API keys. Claude is only required for rare words, phrase translation, and the tutor.

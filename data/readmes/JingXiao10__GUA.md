@@ -4,9 +4,13 @@
 
 **Conflict handling on the update that is actually applied**
 
-[About](#about) | [Paper Info](#paper-info) | [Installation](#installation) | [Quick Start](#quick-start)
+[📢 News](#news) | [About](#about) | [Paper Info](#paper-info) | [Installation](#installation) | [Quick Start](#quick-start)
 
 </div>
+
+## News
+
+- 🎉 **[Dec 2026]** Our paper has been accepted to **ICLR 2027**!
 
 ## About
 

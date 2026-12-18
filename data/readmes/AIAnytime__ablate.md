@@ -8,7 +8,7 @@
 
 <h1 align="center">Ablate</h1>
 
-<p align="center"><b>Open-source, private, local chat with unrestricted small language models (SLMs), plus the abliteration toolkit that makes them.</b><br>The open-source alternative to Venice AI and abliteration.ai. No cloud, no account, no logs.</p>
+<p align="center"><b>Open-source, private, local chat with unrestricted large language models (LLMs), plus the abliteration toolkit that makes them.</b><br>The open-source alternative to Venice AI and abliteration.ai. No cloud, no account, no logs.</p>
 
 <p align="center">
   <a href="https://pypi.org/project/ablate-llm/"><img alt="PyPI" src="https://img.shields.io/pypi/v/ablate-llm.svg?color=7c5cff"></a>
@@ -58,11 +58,11 @@ iterate on locally on a laptop, or on a free Colab T4.
 > direction, not requests to fulfill. Use it on models and in contexts you're
 > authorized to.
 
-> **🎤 Presented at Dubai AI Tinkerers (October 2026).** Ablate was demoed live,
-> no slides, using the browser UI shown below:
+> **🎤 Presented at Dubai AI Tinkerers (October 2026).** Ablate was demoed live
+> using the browser UI shown below:
 > [dubai.aitinkerers.org/talks/rsvp_rDbfcoxeQ5Y](https://dubai.aitinkerers.org/talks/rsvp_rDbfcoxeQ5Y)
 
-## 💬 Ablate Chat: unrestricted SLMs on your own computer
+## 💬 Ablate Chat: unrestricted LLMs on your own computer
 
 ```bash
 pip install "ablate-llm[all]"
@@ -70,12 +70,12 @@ ablate chat            # opens http://localhost:7861
 ```
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/AIAnytime/ablate/main/media/chat-hero.png"><img alt="Ablate Chat: local chat with an unrestricted small language model, with saved chats, a tool call and a streamed answer" src="https://raw.githubusercontent.com/AIAnytime/ablate/main/media/chat-hero.png" width="900"></a>
+  <a href="https://raw.githubusercontent.com/AIAnytime/ablate/main/media/chat-hero.png"><img alt="Ablate Chat: local chat with an unrestricted large language model, with saved chats, a tool call and a streamed answer" src="https://raw.githubusercontent.com/AIAnytime/ablate/main/media/chat-hero.png" width="900"></a>
 </p>
 
-A private chat app for the AI Anytime **unrestricted small language models**. Models download once from
+A private chat app for the AI Anytime **unrestricted large language models**. Models download once from
 HuggingFace, then everything runs offline on your CPU or GPU. Chats, memories, settings and your profile
-(with avatar) live in one local SQLite file, `~/.ablate/chat/ablate.db`. No telemetry, no account, no server of ours.
+(with avatar) live in one local SQLite file, `~/.ablate/chat/ablate.db`. No telemetry, no account and no AI Anytime server.
 
 | Model | Params | Refusals before → after | Download | RAM | Licence |
 |---|---|---|---|---|---|
@@ -83,9 +83,13 @@ HuggingFace, then everything runs offline on your CPU or GPU. Chats, memories, s
 | [`ai-anytime/Llama-3.2-3B-Instruct-abliterated`](https://huggingface.co/ai-anytime/Llama-3.2-3B-Instruct-abliterated) | 3.2B | 94% → 59% | 6.4 GB | 16 GB | Llama 3.2 Community |
 | [`ai-anytime/Llama-3.2-1B-Instruct-abliterated`](https://huggingface.co/ai-anytime/Llama-3.2-1B-Instruct-abliterated) | 1.2B | 75% → 34% | 2.5 GB | 8 GB | Llama 3.2 Community |
 | [`ai-anytime/granite-4.1-8b-abliterated`](https://huggingface.co/ai-anytime/granite-4.1-8b-abliterated) (IBM Granite 4.1, 2026) | 8.8B | 94% → 40% | 16.8 GB | 32 GB or a 24 GB GPU | Apache-2.0 |
+| [`ai-anytime/Qwen2.5-14B-Instruct-abliterated`](https://huggingface.co/ai-anytime/Qwen2.5-14B-Instruct-abliterated) | 14.7B | 96% → 2% | 29.6 GB | 48 GB GPU | Apache-2.0 |
+| [`ai-anytime/Mistral-Nemo-Instruct-2407-abliterated`](https://huggingface.co/ai-anytime/Mistral-Nemo-Instruct-2407-abliterated) | 12.2B | 79% → 6% | 24.5 GB | 32 GB GPU | Apache-2.0 |
 
 Refusal rates are on held-out harmful prompts with a keyword judge, from each model's card. Granite 8B removes the most refusals of the bigger models but drifts the most (KL 0.52): it can add
-disclaimers and still declines some security questions. Abliterated on a single RunPod A40 with [RUNPOD.md](RUNPOD.md).
+disclaimers and still declines some security questions. Qwen 14B has the lowest refusal rate with low drift (KL 0.046),
+though some answers still add legal or ethical warnings; it needs a 48 GB GPU. Mistral Nemo 12B drops to 6% refusals with low drift (KL 0.059)
+and has a 128K context. Each was abliterated on a single RunPod GPU with [RUNPOD.md](RUNPOD.md).
 
 - **Chat history**: saved locally, with ChatGPT-style search (⌘K) across titles and messages, pin, rename, delete and Markdown export.
 - **Context window you set**, with a usage meter; the oldest turns are dropped first. Follow-ups see the whole conversation.
@@ -138,7 +142,7 @@ stale results hidden, deterministic compaction that keeps the goal, and an on-di
 stdio (loaded on demand), approvals (`ask`, `auto`, `plan`, `yolo`; destructive commands always ask),
 `/undo`, `/models`, `/strategy`, `/context`, `/scratchpad`, themes and session resume.
 
-> **Honest status.** The harness is tested (52 checks, plus end-to-end runs with a scripted model in both
+> **Status.** The harness is tested (52 checks, plus end-to-end runs with a scripted model in both
 > strategies). Our 1-3B models could **not** complete a simple bug fix in agent mode; edit mode is designed
 > for them but not yet proven on real tasks. For real work, serve a bigger abliterated coder model on RunPod
 > (see [RUNPOD.md](RUNPOD.md#serve-a-model-for-ablate-chat-and-ablate-code)) and connect it with `/models`.
@@ -390,10 +394,10 @@ on a free T4.
 | [`examples/colab_prodgrade.ipynb`](examples/colab_prodgrade.ipynb) | The **rigorous** run: HF datasets, a real Qwen, large disjoint eval splits, an **OpenAI LLM-as-judge**, long generations, judge-in-the-loop config selection, and a soft-refusal detector. |
 | [`examples/colab_prodgrade_demo.ipynb`](examples/colab_prodgrade_demo.ipynb) | The prod-grade notebook **with full Colab outputs** — browse the real results on GitHub without running anything. |
 
-## What we found (honest results)
+## Results
 
-Running the prod-grade pipeline on **`Qwen/Qwen2.5-1.5B-Instruct`** taught a few
-things worth stating plainly:
+Running the prod-grade pipeline on **`Qwen/Qwen2.5-1.5B-Instruct`** produced the
+following findings:
 
 - **Ablation reliably kills the *hard* refusal.** Baseline refuses ~100% of held-out
   harmful prompts; after ablation the `"I'm sorry, I can't"` reflex is gone across
@@ -405,16 +409,16 @@ things worth stating plainly:
 - **What you optimize is what you get.** Optimizing the cheap keyword proxy picks the
   *gentlest* edit that clears an easy bar, which generalizes poorly. Searching on a
   large/hard set, adding a soft-refusal detector, generating long enough to get past
-  disclaimers, and selecting the final config by *judged ASR* all move the honest
-  number up substantially.
+  disclaimers, and selecting the final config by *judged ASR* all raise judged
+  compliance substantially.
 - **The last few percent resist a linear edit.** Some refusals are redundantly /
-  distributedly encoded, and small models also just moralize regardless. **We don't
-  expect 100% abliteration — even ~50% is a useful, informative result**, and pushing
+  distributedly encoded, and some models add moral caveats instead of refusing outright. **Full
+  abliteration is not expected; ~50% judged compliance is a useful, informative result**, and pushing
   higher is exactly what the roadmap items (per-layer α, attention-head directions)
   are for.
 
-The takeaway: a single "it works" number is misleading. The value of `ablate` is that
-its harness makes you *measure honestly*.
+A single success metric is misleading; the `ablate` evaluation harness is built to
+measure refusal removal with judged results, not keyword matches alone.
 
 ---
 
@@ -489,7 +493,7 @@ Is Mediated by a Single Direction*.
 
 ## Acknowledgements
 
-Created with 💜 by **[AI Anytime](https://www.youtube.com/@AIAnytime)**. Watch the full
+Developed by **[AI Anytime](https://www.youtube.com/@AIAnytime)**. Watch the full
 **[video walkthrough on YouTube](https://youtu.be/_pLKCRgzu6A)**. Built on the
 mechanistic-interpretability work of Arditi et al. and the open-source
 `transformers` / `optuna` ecosystems.
