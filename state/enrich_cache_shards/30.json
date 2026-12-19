@@ -267,10 +267,10 @@
   }
  },
  "brightdata/brightdata-mcp": {
-  "commit_90d": 168,
-  "commit_7d": 14,
-  "rel_ver": "v5.0.0",
-  "rel_pub": "2026-12-08",
+  "commit_90d": 176,
+  "commit_7d": 9,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-12-15",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -284,10 +284,10 @@
    "JavaScript": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -298,7 +298,7 @@
   "commit_7d": 2,
   "rel_ver": "v1.7.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 13,
+  "rel_days": 22,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -314,10 +314,10 @@
    "CSS": 2,
    "Batchfile": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1486,11 +1486,11 @@
   "commit_7d": 0
  },
  "0xSero/omarchy-local-ai": {
-  "commit_90d": 369,
+  "commit_90d": 228,
   "commit_7d": 0,
-  "rel_ver": "v6.24.0",
-  "rel_pub": "2026-10-18",
-  "rel_days": 32,
+  "rel_ver": "v7.1.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1506,10 +1506,10 @@
    "HTML": 4,
    "Makefile": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020"
@@ -5745,6 +5745,51 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "robmarkcole/coral-pi-rest-server": {
+  "rel_ver": "2.2",
+  "rel_pub": "2022-10-28",
+  "rel_days": 1513,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "Python": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "dhane1210/mindful-nlp-service": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "HTML": 10,
+   "Dockerfile": 5
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

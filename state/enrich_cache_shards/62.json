@@ -73,12 +73,12 @@
   }
  },
  "beelzebub-labs/beelzebub": {
-  "commit_7d": 4,
-  "commit_90d": 27,
-  "rel_ver": "v3.10.1",
-  "rel_pub": "2026-12-08",
-  "rel_days": 4,
-  "rel_n90": 3,
+  "commit_7d": 6,
+  "commit_90d": 31,
+  "rel_ver": "v3.10.2",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -93,10 +93,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1133,8 +1133,8 @@
   }
  },
  "openspline/openspline": {
-  "commit_7d": 4,
-  "commit_90d": 48,
+  "commit_7d": 0,
+  "commit_90d": 49,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1149,10 +1149,10 @@
    "HTML": 1,
    "Shell": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020"
@@ -4993,6 +4993,50 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Kanakbaghel/The_Data_Science_Journey": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "R": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "aliberk1/ai-interview--simulator": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 75,
+   "JavaScript": 18,
+   "HTML": 6,
+   "CSS": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

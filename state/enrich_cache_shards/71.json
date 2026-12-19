@@ -407,7 +407,7 @@
   "commit_90d": 2,
   "rel_ver": "2026.05.14",
   "rel_pub": "2026-05-14",
-  "rel_days": 187,
+  "rel_days": 219,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -423,10 +423,10 @@
    "CSS": 1,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1322,8 +1322,8 @@
   }
  },
  "BrokkAi/mjolnir": {
-  "commit_7d": 1681,
-  "commit_90d": 6888,
+  "commit_7d": 1821,
+  "commit_90d": 16306,
   "rel_ver": "v3.13.0",
   "rel_pub": "2026-12-17",
   "rel_days": 1,
@@ -1342,9 +1342,9 @@
    "Shell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
+   "commit": "20261219",
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
@@ -5408,6 +5408,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "itAlex240/rack-architect-mcp": {
+  "rel_ver": "v1.0.3",
+  "rel_pub": "2026-12-14",
+  "rel_days": 5,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 100,
+   "Dockerfile": 0,
+   "CSS": 0,
+   "JavaScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

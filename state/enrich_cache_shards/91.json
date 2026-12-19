@@ -255,11 +255,11 @@
   }
  },
  "beehive-lab/TornadoVM": {
-  "commit_90d": 1083,
-  "commit_7d": 51,
+  "commit_90d": 1026,
+  "commit_7d": 0,
   "rel_ver": "v8.3.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -275,22 +275,22 @@
    "C": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "NPC-Worldwide/npcpy": {
-  "commit_90d": 347,
-  "commit_7d": 70,
+  "commit_90d": 387,
+  "commit_7d": 45,
   "rel_ver": "v2.1.30",
   "rel_pub": "2026-11-28",
-  "rel_days": 14,
-  "rel_n90": 12,
+  "rel_days": 21,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -303,10 +303,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1562,8 +1562,8 @@
   }
  },
  "richarvey/OmniMem": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v7.2.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1576,16 +1576,20 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261119"
+   "commit": "20261219"
   },
-  "commit_90d": 196,
-  "commit_7d": 6
+  "commit_90d": 226,
+  "commit_7d": 1,
+  "rel_pub": "2026-12-13",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "The-Flash-7/open-note": {
   "rel_ver": "v1.1.0",

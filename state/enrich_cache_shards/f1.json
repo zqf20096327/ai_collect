@@ -293,12 +293,12 @@
   }
  },
  "zanllp/infinite-image-browsing": {
-  "commit_90d": 191,
-  "commit_7d": 16,
-  "rel_ver": "v1.12.1",
-  "rel_pub": "2026-11-22",
-  "rel_days": 20,
-  "rel_n90": 6,
+  "commit_90d": 212,
+  "commit_7d": 21,
+  "rel_ver": "v1.13.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 6,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -313,10 +313,10 @@
    "Rust": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1601,7 +1601,7 @@
   }
  },
  "vllm-project/vllm-torchtpu": {
-  "rel_ver": "v0.33.0",
+  "rel_ver": "v0.34.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1613,9 +1613,9 @@
    "Shell": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -1623,9 +1623,9 @@
   },
   "commit_90d": 1083,
   "commit_7d": 82,
-  "rel_pub": "2026-11-17",
-  "rel_days": 2,
-  "rel_n90": 2,
+  "rel_pub": "2026-12-04",
+  "rel_days": 15,
+  "rel_n90": 3,
   "rel_pre": false
  },
  "Jason2Brownlee/MachineLearningMischief": {
@@ -4923,8 +4923,8 @@
   }
  },
  "TandemLLM/TandemEngine": {
-  "rel_ver": "v0.16.0",
-  "rel_pub": "2026-11-18",
+  "rel_ver": "v0.23.1",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4941,9 +4941,9 @@
    "C++": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119",

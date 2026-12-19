@@ -200,11 +200,11 @@
   }
  },
  "snyk/agent-scan": {
-  "commit_90d": 188,
-  "commit_7d": 16,
+  "commit_90d": 185,
+  "commit_7d": 5,
   "rel_ver": "v0.7.4",
   "rel_pub": "2026-12-10",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -220,10 +220,10 @@
    "HTML": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -442,12 +442,12 @@
   }
  },
  "raindrop-ai/workshop": {
-  "commit_90d": 5,
-  "commit_7d": 1,
+  "commit_90d": 2,
+  "commit_7d": 0,
   "rel_ver": "v0.1.24",
   "rel_pub": "2026-11-05",
-  "rel_days": 2,
-  "rel_n90": 5,
+  "rel_days": 44,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -462,10 +462,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -524,11 +524,11 @@
   }
  },
  "alumnium-hq/alumnium": {
-  "commit_90d": 150,
-  "commit_7d": 1,
+  "commit_90d": 159,
+  "commit_7d": 19,
   "rel_ver": "0.25.0-alpha.4",
   "rel_pub": "2026-12-07",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 11,
   "rel_pre": true,
   "rel_none": false,
@@ -544,10 +544,10 @@
    "Astro": 8,
    "MDX": 7
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2005,9 +2005,9 @@
   "lang": {
    "Roff": 100
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -4739,16 +4739,16 @@
    "Python": 98,
    "HTML": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261215",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115",
-   "commit": "20261119"
+   "commit": "20261219"
   },
-  "commit_90d": 302,
-  "commit_7d": 245
+  "commit_90d": 2014,
+  "commit_7d": 0
  },
  "vizentro-labs/ddram": {
   "rel_ver": "v0.2.0",
@@ -4933,12 +4933,12 @@
   "commit_7d": 3
  },
  "enricoros/big-AGI": {
-  "commit_90d": 934,
-  "commit_7d": 74,
-  "rel_ver": "v2.1.3",
-  "rel_pub": "2026-10-27",
-  "rel_days": 46,
-  "rel_n90": 2,
+  "commit_90d": 951,
+  "commit_7d": 55,
+  "rel_ver": "v2.1.4",
+  "rel_pub": "2026-12-14",
+  "rel_days": 5,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -4956,10 +4956,10 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"

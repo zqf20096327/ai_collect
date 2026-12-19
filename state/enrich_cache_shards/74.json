@@ -314,11 +314,11 @@
   }
  },
  "TanStack/ai": {
-  "commit_90d": 645,
-  "commit_7d": 78,
+  "commit_90d": 684,
+  "commit_7d": 84,
   "rel_ver": "@tanstack/ai@1.8.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -334,10 +334,10 @@
    "Svelte": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -371,10 +371,10 @@
   }
  },
  "theopenco/llmgateway": {
-  "commit_90d": 1240,
-  "commit_7d": 106,
-  "rel_ver": "v1.29.0",
-  "rel_pub": "2026-12-07",
+  "commit_90d": 1273,
+  "commit_7d": 98,
+  "rel_ver": "v1.30.0",
+  "rel_pub": "2026-12-14",
   "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
@@ -400,10 +400,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -432,10 +432,10 @@
   }
  },
  "ashhart/TensorFold": {
-  "commit_90d": 18442,
-  "commit_7d": 4340,
-  "rel_ver": "app-v1.0.2",
-  "rel_pub": "2026-12-11",
+  "commit_90d": 24955,
+  "commit_7d": 6553,
+  "rel_ver": "v1.4.6",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -452,10 +452,10 @@
    "Python": 3,
    "Cuda": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -519,11 +519,11 @@
   }
  },
  "ZHangZHengEric/Sage": {
-  "commit_90d": 629,
-  "commit_7d": 26,
+  "commit_90d": 637,
+  "commit_7d": 18,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -539,18 +539,18 @@
    "JavaScript": 8,
    "Rust": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "currenjin/site-for-developers": {
-  "commit_90d": 76,
-  "commit_7d": 10,
+  "commit_90d": 95,
+  "commit_7d": 20,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -559,18 +559,18 @@
   "sec_ids": [],
   "contrib_n": 41,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "garylab/MakeMoneyWithAI": {
-  "commit_90d": 103,
-  "commit_7d": 9,
+  "commit_90d": 107,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -581,10 +581,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5522,6 +5522,81 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "H3xept/mubuddy": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 56,
+   "Swift": 30,
+   "Python": 10,
+   "C": 3,
+   "Makefile": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "isonlycoolie/starfall": {
+  "rel_ver": "v0.1.4",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 57,
+   "TypeScript": 22,
+   "CSS": 9,
+   "Slint": 9,
+   "Shell": 2
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "5115qwq/magpie-raccoon": {
+  "rel_ver": "v0.1.4",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "HTML": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

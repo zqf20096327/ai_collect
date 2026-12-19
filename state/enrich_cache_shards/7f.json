@@ -1187,12 +1187,12 @@
   }
  },
  "whiteducksoftware/flock": {
-  "commit_7d": 0,
-  "commit_90d": 405,
+  "commit_7d": 2,
+  "commit_90d": 379,
   "rel_ver": "0.5.800",
   "rel_pub": "2026-11-03",
-  "rel_days": 15,
-  "rel_n90": 3,
+  "rel_days": 46,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1207,10 +1207,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1786,11 +1786,11 @@
    "HTML": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
    "commit": "20261103",
    "release": "20261103",
-   "security": "20261119",
+   "security": "20261219",
    "contrib": "20261020",
    "lang": "20261020"
   }

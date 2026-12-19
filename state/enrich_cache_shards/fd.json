@@ -75,11 +75,11 @@
   }
  },
  "magefree/mage": {
-  "commit_90d": 1108,
-  "commit_7d": 46,
+  "commit_90d": 1047,
+  "commit_7d": 68,
   "rel_ver": "xmage_1.4.63V2",
   "rel_pub": "2026-11-17",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -95,10 +95,10 @@
    "Go Template": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -292,7 +292,7 @@
   }
  },
  "freestylefly/WeChatBridge": {
-  "commit_90d": 208,
+  "commit_90d": 209,
   "commit_7d": 1,
   "rel_ver": "v1.0.0-android-beta1",
   "rel_none": false,
@@ -308,16 +308,16 @@
    "PowerShell": 2,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-12-02",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": true
  },
@@ -344,11 +344,11 @@
   }
  },
  "ccfos/huatuo": {
-  "commit_90d": 691,
-  "commit_7d": 62,
+  "commit_90d": 661,
+  "commit_7d": 13,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-08-13",
-  "rel_days": 121,
+  "rel_days": 128,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -364,10 +364,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1523,9 +1523,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -4548,16 +4548,16 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261216",
    "security": "20261116",
    "contrib": "20261116",
    "lang": "20261116",
-   "commit": "20261119"
+   "commit": "20261219"
   },
-  "commit_90d": 66,
-  "commit_7d": 31
+  "commit_90d": 114,
+  "commit_7d": 19
  },
  "tungyee/overcooked-ai-teammate": {
   "rel_ver": null,

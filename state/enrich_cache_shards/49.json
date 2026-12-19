@@ -1,10 +1,10 @@
 {
  "teambit/bit": {
-  "commit_7d": 0,
-  "commit_90d": 361,
+  "commit_7d": 2,
+  "commit_90d": 338,
   "rel_ver": "v2.2.164",
   "rel_pub": "2026-10-28",
-  "rel_days": 44,
+  "rel_days": 52,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "SCSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6633,6 +6633,35 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "AIScientists-Dev/Caliper": {
+  "commit_90d": 38,
+  "commit_7d": 38,
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 58,
+   "HTML": 41,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "commit": "20261219",
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

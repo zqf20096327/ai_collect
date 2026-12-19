@@ -212,11 +212,11 @@
   }
  },
  "deepnote/deepnote": {
-  "commit_7d": 10,
-  "commit_90d": 108,
+  "commit_7d": 7,
+  "commit_90d": 110,
   "rel_ver": "@deepnote/runtime-core@0.9.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -231,10 +231,10 @@
    "Python": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -327,7 +327,7 @@
  },
  "aws-samples/amazon-bedrock-samples": {
   "commit_7d": 2,
-  "commit_90d": 9,
+  "commit_90d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -342,10 +342,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -477,10 +477,10 @@
   }
  },
  "JudgmentLabs/judgeval": {
-  "commit_7d": 13,
-  "commit_90d": 63,
-  "rel_ver": "v1.17.0",
-  "rel_pub": "2026-12-11",
+  "commit_7d": 17,
+  "commit_90d": 82,
+  "rel_ver": "v1.23.0",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -493,10 +493,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1709,7 +1709,7 @@
  },
  "xgwangdl/AI-Interview": {
   "commit_7d": 0,
-  "commit_90d": 100,
+  "commit_90d": 107,
   "rel_ver": "v0.2.0-beta.1",
   "rel_none": false,
   "sec_n": 0,
@@ -1724,16 +1724,16 @@
    "PowerShell": 5,
    "Smalltalk": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020"
   },
   "rel_pub": "2026-10-26",
-  "rel_days": 24,
+  "rel_days": 54,
   "rel_n90": 1,
   "rel_pre": true
  },

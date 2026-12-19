@@ -272,11 +272,11 @@
   }
  },
  "vercel/chat": {
-  "commit_90d": 178,
-  "commit_7d": 19,
-  "rel_ver": "chat@4.48.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_90d": 246,
+  "commit_7d": 87,
+  "rel_ver": "create-chat-sdk@0.8.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -291,10 +291,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -349,12 +349,12 @@
   }
  },
  "vllm-project/vllm-metal": {
-  "commit_90d": 491,
-  "commit_7d": 38,
-  "rel_ver": "v0.35.0.dev20261212021049",
-  "rel_pub": "2026-12-12",
-  "rel_days": 0,
-  "rel_n90": 6,
+  "commit_90d": 510,
+  "commit_7d": 40,
+  "rel_ver": "v0.35.0.dev20261218181450",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -369,10 +369,10 @@
    "Shell": 0,
    "Objective-C++": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5727,5 +5727,60 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "huggingface/oppi": {
+  "commit_90d": 4,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 49,
+   "Python": 48,
+   "Dockerfile": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "commit": "20261219",
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "ProtectorDevastate/gated-deltanet-llm-engine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 43,
+   "Rust": 33,
+   "Go": 24
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "ntars/ondra": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
  }
 }

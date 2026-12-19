@@ -294,11 +294,11 @@
   }
  },
  "langgraph4j/langgraph4j": {
-  "commit_7d": 16,
-  "commit_90d": 565,
-  "rel_ver": "v1.9.13",
-  "rel_pub": "2026-12-09",
-  "rel_days": 3,
+  "commit_7d": 9,
+  "commit_90d": 554,
+  "rel_ver": "v1.9.14",
+  "rel_pub": "2026-12-14",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -314,10 +314,10 @@
    "TypeScript": 3,
    "Mustache": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -384,8 +384,8 @@
   }
  },
  "e2b-dev/e2b-cookbook": {
-  "commit_7d": 6,
-  "commit_90d": 173,
+  "commit_7d": 38,
+  "commit_90d": 217,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -398,18 +398,18 @@
    "JavaScript": 22,
    "Python": 8
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "ArcadeAI/arcade-mcp": {
-  "commit_7d": 9,
-  "commit_90d": 55,
+  "commit_7d": 2,
+  "commit_90d": 56,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 1,
@@ -425,10 +425,10 @@
    "Jinja": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -986,8 +986,8 @@
   }
  },
  "Yzmblog/DMAD": {
-  "commit_7d": 0,
-  "commit_90d": 27,
+  "commit_7d": 2,
+  "commit_90d": 29,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -999,10 +999,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1519,7 +1519,7 @@
   }
  },
  "aloth/awesome-ai-agents": {
-  "rel_ver": "v2026.11",
+  "rel_ver": "v2026.12",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1527,19 +1527,19 @@
   "sec_ids": [],
   "contrib_n": 30,
   "lang": {},
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261119"
+   "commit": "20261219"
   },
-  "commit_90d": 55,
-  "commit_7d": 10,
-  "rel_pub": "2026-11-07",
-  "rel_days": 12,
-  "rel_n90": 1,
+  "commit_90d": 106,
+  "commit_7d": 19,
+  "rel_pub": "2026-12-01",
+  "rel_days": 18,
+  "rel_n90": 2,
   "rel_pre": false
  },
  "shawnshekari/strixite": {
@@ -5573,6 +5573,72 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "wauputr4/agent-proxmox": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-07-23",
+  "rel_days": 149,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 51,
+   "Shell": 49
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "Hoyant-Su/Spancast": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 88,
+   "Rust": 8,
+   "Cuda": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "CaiJichang212/github-readme-writer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

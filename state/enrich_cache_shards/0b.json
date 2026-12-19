@@ -305,10 +305,10 @@
   }
  },
  "roboflow/inference": {
-  "commit_7d": 38,
-  "commit_90d": 405,
-  "rel_ver": "v1.10.1",
-  "rel_pub": "2026-12-11",
+  "commit_7d": 46,
+  "commit_90d": 417,
+  "rel_ver": "v1.11.0",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -325,10 +325,10 @@
    "Shell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1386,10 +1386,10 @@
  },
  "MuzeAnisichael/minimal-local-agent": {
   "commit_7d": 0,
-  "commit_90d": 37,
+  "commit_90d": 50,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-30",
-  "rel_days": 50,
+  "rel_days": 80,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1404,10 +1404,10 @@
    "CSS": 5,
    "HTML": 2
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

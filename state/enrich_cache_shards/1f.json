@@ -51,7 +51,7 @@
  },
  "Anil-matcha/AI-Youtube-Shorts-Generator": {
   "commit_90d": 19,
-  "commit_7d": 3,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -62,10 +62,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1480,12 +1480,12 @@
   }
  },
  "marcuspat/turbo-flow": {
-  "commit_90d": 315,
+  "commit_90d": 294,
   "commit_7d": 3,
-  "rel_ver": "v5.4.0",
-  "rel_pub": "2026-10-31",
-  "rel_days": 19,
-  "rel_n90": 5,
+  "rel_ver": "v5.4.1",
+  "rel_pub": "2026-11-25",
+  "rel_days": 24,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1497,10 +1497,10 @@
    "Shell": 72,
    "Python": 28
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020"
@@ -5095,13 +5095,16 @@
    "HTML": 5,
    "JavaScript": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261219"
+  },
+  "commit_90d": 219,
+  "commit_7d": 39
  },
  "aijacob/unbot": {
   "rel_ver": "v1.0.1",

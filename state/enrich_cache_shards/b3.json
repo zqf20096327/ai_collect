@@ -191,11 +191,11 @@
   }
  },
  "trustgraph-ai/trustgraph": {
-  "commit_90d": 174,
-  "commit_7d": 26,
+  "commit_90d": 267,
+  "commit_7d": 98,
   "rel_ver": "v2.8.17",
   "rel_pub": "2026-09-08",
-  "rel_days": 95,
+  "rel_days": 102,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -216,21 +216,21 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "openai/openai-openapi": {
-  "commit_90d": 351,
-  "commit_7d": 17,
+  "commit_90d": 375,
+  "commit_7d": 45,
   "rel_ver": "2.0.0",
   "rel_pub": "2023-06-19",
-  "rel_days": 1272,
+  "rel_days": 1279,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -240,10 +240,10 @@
   "sec_ids": [],
   "contrib_n": 41,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -488,11 +488,11 @@
   }
  },
  "pytorch/tensordict": {
-  "commit_90d": 1124,
-  "commit_7d": 54,
+  "commit_90d": 1134,
+  "commit_7d": 21,
   "rel_ver": "v0.15.7",
   "rel_pub": "2026-12-10",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -504,10 +504,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5588,13 +5588,16 @@
    "HTML": 9,
    "Shell": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261216",
    "security": "20261216",
    "contrib": "20261216",
-   "lang": "20261216"
-  }
+   "lang": "20261216",
+   "commit": "20261219"
+  },
+  "commit_90d": 154,
+  "commit_7d": 154
  },
  "sairaj027/uncensored-chatbot": {
   "rel_ver": null,
@@ -5665,6 +5668,60 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "XHToken/spark-ace-harness": {
+  "rel_ver": "runtime-v1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 42,
+   "Python": 38,
+   "CSS": 19,
+   "C++": 1,
+   "CMake": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "Lotfi-2007/margin": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 88,
+   "CSS": 9,
+   "PowerShell": 3,
+   "JavaScript": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

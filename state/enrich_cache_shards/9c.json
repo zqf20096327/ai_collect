@@ -60,11 +60,11 @@
   }
  },
  "mikel-brostrom/boxmot": {
-  "commit_90d": 16,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": "v26.0.0",
   "rel_pub": "2026-10-27",
-  "rel_days": 46,
+  "rel_days": 53,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -79,10 +79,10 @@
    "CMake": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -194,12 +194,12 @@
   }
  },
  "google-deepmind/mujoco_playground": {
-  "commit_90d": 191,
-  "commit_7d": 26,
-  "rel_ver": "v1.1.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 19,
-  "rel_n90": 3,
+  "commit_90d": 200,
+  "commit_7d": 10,
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -212,10 +212,10 @@
    "Jupyter Notebook": 43,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -279,7 +279,7 @@
   }
  },
  "jieyefriic/rp-engine": {
-  "commit_90d": 3,
+  "commit_90d": 5,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -291,10 +291,10 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

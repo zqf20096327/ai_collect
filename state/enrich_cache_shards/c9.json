@@ -259,11 +259,11 @@
   }
  },
  "alicevision/AliceVision": {
-  "commit_90d": 386,
-  "commit_7d": 19,
+  "commit_90d": 403,
+  "commit_7d": 15,
   "rel_ver": "v3.4.0",
   "rel_pub": "2026-12-09",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -279,10 +279,10 @@
    "CMake": 5,
    "Modula-3": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -319,8 +319,8 @@
   }
  },
  "pinecone-io/examples": {
-  "commit_90d": 11,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -332,10 +332,10 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -372,11 +372,11 @@
   }
  },
  "kitops-ml/kitops": {
-  "commit_90d": 50,
-  "commit_7d": 7,
+  "commit_90d": 69,
+  "commit_7d": 21,
   "rel_ver": "v1.17.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 36,
+  "rel_days": 43,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -394,10 +394,10 @@
    "Dockerfile": 1,
    "Awk": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5628,6 +5628,60 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "1cli-team/one-cli": {
+  "rel_ver": "v0.1.28",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Go": 64,
+   "TypeScript": 30,
+   "CSS": 3,
+   "JavaScript": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "ek33450505/claude-agent-team": {
+  "rel_ver": "v10.9.1",
+  "rel_pub": "2026-11-23",
+  "rel_days": 26,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 51,
+   "Shell": 48,
+   "JavaScript": 1,
+   "Just": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

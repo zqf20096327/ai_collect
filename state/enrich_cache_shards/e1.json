@@ -353,12 +353,12 @@
   }
  },
  "filtalgo/Filtmall-Shopping-Skill": {
-  "commit_7d": 1,
-  "commit_90d": 26,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 3,
-  "rel_n90": 10,
+  "commit_7d": 31,
+  "commit_90d": 72,
+  "rel_ver": "v3.0.2",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -369,10 +369,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -628,12 +628,12 @@
   }
  },
  "Gabson0x/bountyforge": {
-  "commit_7d": 0,
-  "commit_90d": 22,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v4.1.0",
   "rel_pub": "2026-09-16",
-  "rel_days": 32,
-  "rel_n90": 3,
+  "rel_days": 94,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -647,10 +647,10 @@
    "Solidity": 6,
    "Shell": 3
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6685,12 +6685,32 @@
    "Python": 12,
    "Lua": 9
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
+   "lang": "20261218",
+   "commit": "20261219"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
+ },
+ "missytemmy/gguf-models": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

@@ -282,13 +282,13 @@
   }
  },
  "photon-hq/spectrum-ts": {
-  "commit_7d": 8,
-  "commit_90d": 48,
-  "rel_ver": "v12.18.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_7d": 2,
+  "commit_90d": 49,
+  "rel_ver": "spectrum-ts-staging-12.18.1-staging.48973257498.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 7,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -299,10 +299,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -422,12 +422,12 @@
   }
  },
  "chunkhound/chunkhound": {
-  "commit_7d": 14,
-  "commit_90d": 130,
+  "commit_7d": 33,
+  "commit_90d": 160,
   "rel_ver": "v6.2.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 19,
-  "rel_n90": 3,
+  "rel_days": 26,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -442,10 +442,10 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5585,6 +5585,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "RavanaYogan/nyabagam": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 76,
+   "CSS": 17,
+   "JavaScript": 3,
+   "HTML": 3,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

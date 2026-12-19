@@ -438,11 +438,11 @@
   }
  },
  "mw00/project-maya": {
-  "commit_90d": 3052,
-  "commit_7d": 616,
-  "rel_ver": "v1.2.13",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_90d": 3566,
+  "commit_7d": 464,
+  "rel_ver": "v1.2.30",
+  "rel_pub": "2026-12-19",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -458,10 +458,10 @@
    "C": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

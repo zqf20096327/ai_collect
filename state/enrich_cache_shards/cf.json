@@ -1,10 +1,10 @@
 {
  "chatboxai/chatbox": {
-  "commit_7d": 18,
-  "commit_90d": 418,
-  "rel_ver": "v1.24.4",
-  "rel_pub": "2026-11-12",
-  "rel_days": 27,
+  "commit_7d": 21,
+  "commit_90d": 563,
+  "rel_ver": "v1.25.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "EJS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -380,12 +380,12 @@
   }
  },
  "bghira/SimpleTuner": {
-  "commit_90d": 1367,
-  "commit_7d": 266,
-  "rel_ver": "v5.1.0",
-  "rel_pub": "2026-12-09",
-  "rel_days": 3,
-  "rel_n90": 8,
+  "commit_90d": 1765,
+  "commit_7d": 406,
+  "rel_ver": "v5.2.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 4,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -400,10 +400,10 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5887,10 +5887,10 @@
   }
  },
  "gogoymh/ontology-anything": {
-  "commit_90d": 282,
-  "commit_7d": 282,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 581,
+  "commit_7d": 318,
+  "rel_ver": "v0.1.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5903,14 +5903,18 @@
    "Shell": 0,
    "Swift": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
-  }
+  },
+  "rel_pub": "2026-12-13",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "BowyerHearth76/WSL2-RAM-Disk-Cleaner": {
   "rel_ver": "v4.1",
@@ -6048,6 +6052,30 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "eltonpan/zeosyn_dataset": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2024-04-09",
+  "rel_days": 984,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "Python": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

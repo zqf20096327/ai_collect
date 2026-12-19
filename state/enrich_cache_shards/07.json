@@ -278,13 +278,13 @@
   }
  },
  "steven-jianhao-li/zotero-AI-Butler": {
-  "commit_90d": 155,
-  "commit_7d": 6,
-  "rel_ver": "v5.1.2-beta.6",
-  "rel_pub": "2026-12-05",
-  "rel_days": 7,
-  "rel_n90": 11,
-  "rel_pre": true,
+  "commit_90d": 184,
+  "commit_7d": 26,
+  "rel_ver": "v5.2.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -298,10 +298,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1074,10 +1074,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1691,10 +1691,10 @@
   }
  },
  "Vxtzq/CrowdGPT": {
-  "rel_ver": "CrowdGPT",
-  "rel_pub": "2026-10-16",
-  "rel_days": 34,
-  "rel_n90": 1,
+  "rel_ver": "v4.33",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1708,9 +1708,9 @@
    "Shell": 14,
    "PowerShell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -1807,9 +1807,9 @@
   }
  },
  "linuztx/alter-zero": {
-  "rel_ver": "v0.19.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 6,
+  "rel_ver": "v0.24.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1825,9 +1825,9 @@
    "JavaScript": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -5816,6 +5816,23 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "bazongotalato-cyber/coregold-usdt-vcc-stripe-ai-agent-bin-avs-card-declined-fix-beginner-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

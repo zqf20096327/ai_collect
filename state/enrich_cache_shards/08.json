@@ -155,12 +155,12 @@
   }
  },
  "griptape-ai/griptape": {
-  "commit_90d": 21,
+  "commit_90d": 22,
   "commit_7d": 2,
-  "rel_ver": "v1.14.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 12,
-  "rel_n90": 1,
+  "rel_ver": "v1.14.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -174,20 +174,20 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "chrisryugj/kordoc": {
-  "commit_90d": 2216,
-  "commit_7d": 522,
-  "rel_ver": "v4.25.81",
-  "rel_pub": "2026-12-11",
+  "commit_90d": 2784,
+  "commit_7d": 570,
+  "rel_ver": "v4.25.106",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -204,20 +204,20 @@
    "Java": 2,
    "PowerShell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "PurpleDoubleD/locally-uncensored": {
-  "commit_90d": 2156,
-  "commit_7d": 50,
-  "rel_ver": "v3.1.6",
-  "rel_pub": "2026-12-08",
+  "commit_90d": 1893,
+  "commit_7d": 88,
+  "rel_ver": "v3.1.8",
+  "rel_pub": "2026-12-15",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -234,10 +234,10 @@
    "Python": 1,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -529,11 +529,11 @@
   }
  },
  "PacificAI/langtest": {
-  "commit_90d": 0,
+  "commit_90d": 9,
   "commit_7d": 0,
   "rel_ver": "2.8.0",
   "rel_pub": "2026-08-17",
-  "rel_days": 94,
+  "rel_days": 124,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -549,10 +549,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5544,6 +5544,60 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "AutonomOps/OpenDevv": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 50,
+   "JavaScript": 31,
+   "HTML": 17,
+   "Python": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "quackr-systems/rubber-duck": {
+  "rel_ver": "v3.2.0",
+  "rel_pub": "2026-10-13",
+  "rel_days": 67,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 34,
+   "PowerShell": 29,
+   "Python": 22,
+   "JavaScript": 11,
+   "TypeScript": 3
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

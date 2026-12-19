@@ -182,11 +182,11 @@
   }
  },
  "PAIR-code/lit": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 3,
+  "commit_90d": 12,
   "rel_ver": "v1.3.1",
   "rel_pub": "2024-12-20",
-  "rel_days": 722,
+  "rel_days": 729,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -202,22 +202,22 @@
    "JavaScript": 2,
    "Jupyter Notebook": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "777genius/agent-teams-ai": {
-  "commit_7d": 231,
-  "commit_90d": 2789,
+  "commit_7d": 9,
+  "commit_90d": 2718,
   "rel_ver": "v2.19.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 17,
-  "rel_n90": 9,
+  "rel_days": 24,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -232,10 +232,10 @@
    "CSS": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -269,11 +269,11 @@
   }
  },
  "doobidoo/mcp-memory-service": {
-  "commit_7d": 21,
-  "commit_90d": 709,
-  "rel_ver": "v13.3.0",
-  "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "commit_7d": 23,
+  "commit_90d": 685,
+  "rel_ver": "v13.5.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -298,10 +298,10 @@
    "Shell": 3,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -309,11 +309,11 @@
  },
  "Gsync/jobsync": {
   "commit_7d": 0,
-  "commit_90d": 342,
+  "commit_90d": 300,
   "rel_ver": "v1.2.2",
   "rel_pub": "2026-11-29",
-  "rel_days": 13,
-  "rel_n90": 6,
+  "rel_days": 20,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -328,10 +328,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -507,11 +507,11 @@
   }
  },
  "Kentucky-ai/opentakeoff": {
-  "commit_7d": 53,
-  "commit_90d": 241,
-  "rel_ver": "v1.0.53",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_7d": 9,
+  "commit_90d": 234,
+  "rel_ver": "v1.0.57",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -527,10 +527,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261205",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4312,10 +4312,10 @@
   }
  },
  "chuxuan861119/zhichan-xiaozhan-work": {
-  "rel_ver": "v1.1.8",
-  "rel_pub": "2026-11-17",
-  "rel_days": 2,
-  "rel_n90": 1,
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 18,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4330,9 +4330,9 @@
    "Rust": 2,
    "Python": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119",

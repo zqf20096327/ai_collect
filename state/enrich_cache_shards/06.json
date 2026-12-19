@@ -48,11 +48,11 @@
   }
  },
  "rlaope/oh-my-hermes": {
-  "commit_90d": 8378,
-  "commit_7d": 566,
-  "rel_ver": "omher-v1.3.0",
-  "rel_pub": "2026-12-12",
-  "rel_days": 0,
+  "commit_90d": 8594,
+  "commit_7d": 558,
+  "rel_ver": "omher-v1.3.6",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -68,10 +68,10 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -140,10 +140,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -205,11 +205,11 @@
   }
  },
  "kubeshop/testkube": {
-  "commit_90d": 403,
-  "commit_7d": 26,
-  "rel_ver": "2.16.0",
-  "rel_pub": "2026-11-27",
-  "rel_days": 15,
+  "commit_90d": 390,
+  "commit_7d": 41,
+  "rel_ver": "2.17.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 4,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -228,10 +228,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -432,8 +432,8 @@
   }
  },
  "gotonote/Autopilot-Notes": {
-  "commit_90d": 60,
-  "commit_7d": 0,
+  "commit_90d": 32,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -444,10 +444,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4728,13 +4728,16 @@
    "PowerShell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261219"
+  },
+  "commit_90d": 193,
+  "commit_7d": 79
  },
  "mixdive/mixdive": {
   "rel_ver": null,
@@ -5070,6 +5073,23 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "renxian-2026/fitness-weight-loss-coach": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

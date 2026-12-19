@@ -146,10 +146,10 @@
  },
  "tensorflow/datasets": {
   "commit_7d": 0,
-  "commit_90d": 22,
+  "commit_90d": 20,
   "rel_ver": "v4.9.10",
   "rel_pub": "2026-05-08",
-  "rel_days": 207,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -165,10 +165,10 @@
    "NewLisp": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5020,13 +5020,16 @@
    "Kotlin": 4,
    "Objective-C": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261219"
+  },
+  "commit_90d": 680,
+  "commit_7d": 114
  },
  "Alqudimi/IdentiFaceCore": {
   "rel_ver": null,

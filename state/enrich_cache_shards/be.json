@@ -180,7 +180,7 @@
  },
  "lmstudio-ai/lms": {
   "commit_90d": 19,
-  "commit_7d": 2,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -191,10 +191,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -319,7 +319,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.6.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -332,18 +332,18 @@
    "Go": 98,
    "Shell": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "stripe/ai": {
-  "commit_90d": 127,
-  "commit_7d": 6,
+  "commit_90d": 132,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -358,10 +358,10 @@
    "JavaScript": 10,
    "Shell": 5
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -500,12 +500,12 @@
   }
  },
  "mybigday/llama.rn": {
-  "commit_90d": 66,
-  "commit_7d": 4,
+  "commit_90d": 58,
+  "commit_7d": 0,
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 1,
-  "rel_n90": 11,
+  "rel_days": 8,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -520,17 +520,17 @@
    "Shell": 2,
    "CMake": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "microsoft/power-platform-skills": {
-  "commit_90d": 161,
+  "commit_90d": 159,
   "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
@@ -546,10 +546,10 @@
    "Go Template": 1,
    "Astro": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5627,6 +5627,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "gosuda/DalGona": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Go": 83,
+   "JavaScript": 8,
+   "TypeScript": 6,
+   "Svelte": 2,
+   "Objective-C": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

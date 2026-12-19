@@ -397,11 +397,11 @@
   }
  },
  "jgravelle/jcodemunch-mcp": {
-  "commit_7d": 54,
-  "commit_90d": 1472,
-  "rel_ver": "v1.108.536",
-  "rel_pub": "2026-12-10",
-  "rel_days": 2,
+  "commit_7d": 174,
+  "commit_90d": 1594,
+  "rel_ver": "v1.108.558",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -421,10 +421,10 @@
    "PowerShell": 0,
    "Rust": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -461,11 +461,11 @@
   }
  },
  "Nano-Collective/nanocoder": {
-  "commit_7d": 65,
-  "commit_90d": 1176,
+  "commit_7d": 43,
+  "commit_90d": 1075,
   "rel_ver": "v1.32.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 38,
+  "rel_days": 45,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -481,10 +481,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -569,12 +569,12 @@
   }
  },
  "sunlabuiuc/PyHealth": {
-  "commit_7d": 19,
-  "commit_90d": 393,
-  "rel_ver": "v2.1.0",
-  "rel_pub": "2026-10-16",
-  "rel_days": 57,
-  "rel_n90": 1,
+  "commit_7d": 47,
+  "commit_90d": 437,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -587,10 +587,10 @@
    "Cython": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -617,10 +617,10 @@
   }
  },
  "sgl-project/sglang-omni": {
-  "commit_7d": 123,
-  "commit_90d": 1303,
-  "rel_ver": "voxt-v2.2.1-beta.20261211.205",
-  "rel_pub": "2026-12-11",
+  "commit_7d": 160,
+  "commit_90d": 1413,
+  "rel_ver": "voxt-v2.2.1-beta.20261218.246",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -637,22 +637,22 @@
    "C++": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "giuseppe99barchetta/SuggestArr": {
-  "commit_7d": 15,
-  "commit_90d": 364,
+  "commit_7d": 0,
+  "commit_90d": 326,
   "rel_ver": "v3.7.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 4,
-  "rel_n90": 11,
+  "rel_days": 11,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -671,10 +671,10 @@
    "JavaScript": 4,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2018,9 +2018,9 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",

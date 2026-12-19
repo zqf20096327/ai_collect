@@ -169,11 +169,11 @@
   }
  },
  "NVIDIA-NeMo/Nemotron": {
-  "commit_90d": 31,
-  "commit_7d": 1,
+  "commit_90d": 36,
+  "commit_7d": 5,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-10-15",
-  "rel_days": 58,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -189,10 +189,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1507,13 +1507,16 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261219"
+  },
+  "commit_90d": 3,
+  "commit_7d": 0
  },
  "SEYKOOOOOO/xeno-json-response-inspector": {
   "rel_ver": null,
@@ -4862,11 +4865,11 @@
   "commit_7d": 16
  },
  "ChrisVip001/Jeeves": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 121,
+  "commit_7d": 52,
   "rel_ver": "v0.17.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 7,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4882,10 +4885,10 @@
    "Shell": 2,
    "CSS": 2
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"
@@ -5579,6 +5582,50 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "DSeaStar/awesome-kling": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 95,
+   "PowerShell": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "BayMaax-0527/Veloom": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 7,
+   "JavaScript": 0,
+   "HTML": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

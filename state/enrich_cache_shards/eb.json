@@ -54,11 +54,11 @@
   }
  },
  "tensorflow/docs": {
-  "commit_7d": 1,
-  "commit_90d": 11,
+  "commit_7d": 4,
+  "commit_90d": 15,
   "rel_ver": "2023.5.24.56664",
   "rel_pub": "2023-05-25",
-  "rel_days": 1297,
+  "rel_days": 1304,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Shell": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -147,10 +147,10 @@
  },
  "NVIDIA/NeMo-Retriever": {
   "commit_7d": 6,
-  "commit_90d": 103,
+  "commit_90d": 83,
   "rel_ver": "26.8.2",
   "rel_pub": "2026-09-30",
-  "rel_days": 73,
+  "rel_days": 80,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -166,10 +166,10 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -315,10 +315,10 @@
   }
  },
  "TencentCloudBase/CloudBase-AI-Toolkit": {
-  "commit_7d": 45,
-  "commit_90d": 1028,
-  "rel_ver": "v2.38.4",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 59,
+  "commit_90d": 1023,
+  "rel_ver": "v2.39.1",
+  "rel_pub": "2026-12-17",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -339,10 +339,10 @@
    "Shell": 1,
    "Python": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -518,12 +518,12 @@
   }
  },
  "shinthink/blitzstrike": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-12",
-  "rel_days": 65,
-  "rel_n90": 1,
+  "rel_days": 98,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -538,10 +538,10 @@
    "PHP": 0,
    "XSLT": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1381,7 +1381,7 @@
  "LudwigKienle/ai-video-production-editor": {
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-10-28",
-  "rel_days": 22,
+  "rel_days": 52,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1397,9 +1397,9 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -5483,6 +5483,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "HelloLiang-hub/OpenTrip2.0": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 73,
+   "Python": 11,
+   "CSS": 7,
+   "Vue": 7,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

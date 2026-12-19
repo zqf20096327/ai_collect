@@ -5841,5 +5841,35 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "bruc3van/dsmatrix": {
+  "commit_90d": 266,
+  "commit_7d": 72,
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 39,
+   "TypeScript": 34,
+   "Python": 25,
+   "CSS": 2,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "commit": "20261219",
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
  }
 }

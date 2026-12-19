@@ -117,11 +117,11 @@
   }
  },
  "tuya/TuyaOpen": {
-  "commit_90d": 88,
-  "commit_7d": 9,
+  "commit_90d": 96,
+  "commit_7d": 10,
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -137,10 +137,10 @@
    "Pawn": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -295,8 +295,8 @@
   }
  },
  "rociiu/talorys": {
-  "commit_90d": 162,
-  "commit_7d": 8,
+  "commit_90d": 174,
+  "commit_7d": 12,
   "rel_ver": "create-talorys@0.1.7",
   "rel_none": false,
   "sec_n": 0,
@@ -310,16 +310,16 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-10-19",
-  "rel_days": 54,
+  "rel_days": 61,
   "rel_n90": 1,
   "rel_pre": false
  },

@@ -117,11 +117,11 @@
   }
  },
  "datachain-ai/datachain": {
-  "commit_7d": 17,
-  "commit_90d": 197,
-  "rel_ver": "0.63.3",
-  "rel_pub": "2026-12-09",
-  "rel_days": 3,
+  "commit_7d": 50,
+  "commit_90d": 243,
+  "rel_ver": "0.64.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -137,10 +137,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1284,9 +1284,9 @@
   }
  },
  "PathGao/MoonDigest": {
-  "rel_ver": "v3.8.3",
-  "rel_pub": "2026-11-15",
-  "rel_days": 4,
+  "rel_ver": "v3.8.5",
+  "rel_pub": "2026-12-03",
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1302,9 +1302,9 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -5530,13 +5530,16 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261219"
+  },
+  "commit_90d": 7,
+  "commit_7d": 2
  },
  "FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2": {
   "rel_ver": "v2.0",

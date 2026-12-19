@@ -1455,7 +1455,7 @@
   }
  },
  "goosehouse-llc/redde": {
-  "rel_ver": "redde-push-1.31.0",
+  "rel_ver": "redde-mac-2.8",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1469,9 +1469,9 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -1479,9 +1479,9 @@
   },
   "commit_90d": 899,
   "commit_7d": 60,
-  "rel_pub": "2026-11-15",
-  "rel_days": 4,
-  "rel_n90": 4,
+  "rel_pub": "2026-12-10",
+  "rel_days": 9,
+  "rel_n90": 8,
   "rel_pre": false
  },
  "aimasteracc/tree-sitter-analyzer": {
@@ -4915,6 +4915,33 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "seed0001/jarvis-fast": {
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 85,
+   "CSS": 8,
+   "HTML": 3,
+   "C#": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

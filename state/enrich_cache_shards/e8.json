@@ -260,13 +260,13 @@
   }
  },
  "makecindy/cindy": {
-  "commit_90d": 21843,
-  "commit_7d": 1402,
-  "rel_ver": "v0.1.174",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_90d": 23349,
+  "commit_7d": 1927,
+  "rel_ver": "v0.1.194-beta",
+  "rel_pub": "2026-12-19",
+  "rel_days": 0,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -280,10 +280,10 @@
    "Python": 0,
    "Rust": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -372,11 +372,11 @@
   }
  },
  "neuron-core/neuron-ai": {
-  "commit_90d": 358,
-  "commit_7d": 5,
-  "rel_ver": "4.1.32",
-  "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "commit_90d": 311,
+  "commit_7d": 26,
+  "rel_ver": "4.1.39",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -397,10 +397,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -495,12 +495,12 @@
   }
  },
  "open-edge-platform/geti": {
-  "commit_90d": 337,
-  "commit_7d": 22,
+  "commit_90d": 330,
+  "commit_7d": 31,
   "rel_ver": "app/v3.3.1",
   "rel_pub": "2026-11-30",
-  "rel_days": 12,
-  "rel_n90": 3,
+  "rel_days": 19,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -515,21 +515,21 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "braindecode/braindecode": {
-  "commit_90d": 660,
-  "commit_7d": 36,
+  "commit_90d": 678,
+  "commit_7d": 19,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -541,10 +541,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5948,6 +5948,103 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "L123121/Agent-Page-Builder": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 42,
+   "Python": 34,
+   "Vue": 22,
+   "SCSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "Newzil-git/3DWorldBuilding.skill": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "zum1nok41513-dotcom/korean-feynman-tutor-skill": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 71,
+   "Python": 29
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "Solar-Beam-Studio/showscreen": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 14,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 83,
+   "HTML": 6,
+   "CSS": 4,
+   "JavaScript": 3,
+   "TypeScript": 2
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

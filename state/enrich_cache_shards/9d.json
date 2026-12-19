@@ -1,11 +1,11 @@
 {
  "codexu/note-gen": {
-  "commit_7d": 7,
-  "commit_90d": 216,
-  "rel_ver": "note-gen-v0.40.1",
-  "rel_pub": "2026-11-29",
-  "rel_days": 13,
-  "rel_n90": 9,
+  "commit_7d": 47,
+  "commit_90d": 260,
+  "rel_ver": "note-gen-v0.41.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 5,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "Kotlin": 0,
    "Swift": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -120,8 +120,8 @@
   }
  },
  "peonist-ai/halogen-flash-server": {
-  "commit_7d": 10,
-  "commit_90d": 176,
+  "commit_7d": 9,
+  "commit_90d": 154,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -133,10 +133,10 @@
    "Shell": 82,
    "Python": 18
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5644,6 +5644,75 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "web3-gpt/web3gpt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "Entangld/use_my_llm": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 65,
+   "JavaScript": 18,
+   "Python": 10,
+   "CSS": 7
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "microsoft/MultiAgent-Accelerator": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Python": 45,
+   "Bicep": 29,
+   "Shell": 24,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

@@ -5726,13 +5726,16 @@
    "HTML": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261219"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "85599/kjscreener": {
   "rel_ver": "v1.0.0",

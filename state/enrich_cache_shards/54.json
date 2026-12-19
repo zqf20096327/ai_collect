@@ -367,8 +367,8 @@
   }
  },
  "tin2tin/Pallaidium": {
-  "commit_90d": 26,
-  "commit_7d": 5,
+  "commit_90d": 29,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -380,10 +380,10 @@
    "Python": 96,
    "HTML": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -935,8 +935,8 @@
   }
  },
  "chizkidd/Karpathy-Neural-Networks-Zero-to-Hero": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 7,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -948,10 +948,10 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2092,10 +2092,10 @@
   }
  },
  "modelsphere/modelsphere": {
-  "rel_ver": "v0.1.0",
-  "rel_pub": "2026-10-15",
-  "rel_days": 35,
-  "rel_n90": 1,
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 0,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2110,9 +2110,9 @@
    "Makefile": 4,
    "Mustache": 4
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -4835,11 +4835,11 @@
   }
  },
  "poco-ai/Agentero": {
-  "commit_90d": 2793,
-  "commit_7d": 239,
-  "rel_ver": "v0.20.3",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_90d": 2845,
+  "commit_7d": 295,
+  "rel_ver": "v0.20.5",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4855,10 +4855,10 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"

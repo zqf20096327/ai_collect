@@ -108,7 +108,7 @@
   }
  },
  "modal-labs/modal-examples": {
-  "commit_90d": 71,
+  "commit_90d": 80,
   "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
@@ -124,10 +124,10 @@
    "Jupyter Notebook": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1237,9 +1237,9 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",

@@ -317,8 +317,8 @@
   }
  },
  "felladrin/awesome-ai-web-search": {
-  "commit_90d": 41,
-  "commit_7d": 4,
+  "commit_90d": 44,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -329,10 +329,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1540,8 +1540,8 @@
   }
  },
  "DevelopersGlobal/ai-agent-skills": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 21,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1552,10 +1552,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020"

@@ -245,11 +245,11 @@
   }
  },
  "trymirai/uzu": {
-  "commit_7d": 73,
-  "commit_90d": 452,
-  "rel_ver": "0.7.14",
-  "rel_pub": "2026-12-11",
-  "rel_days": 1,
+  "commit_7d": 19,
+  "commit_90d": 456,
+  "rel_ver": "0.7.15",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -265,10 +265,10 @@
    "Python": 6,
    "Metal": 5
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1261,8 +1261,8 @@
   }
  },
  "slwang-ustc/nano-vllm-v1": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 12,
+  "commit_90d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1273,10 +1273,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261019",
-   "release": "20261019",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"

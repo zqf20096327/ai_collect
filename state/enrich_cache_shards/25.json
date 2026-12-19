@@ -81,7 +81,7 @@
   "commit_7d": 0,
   "rel_ver": "0.1.44",
   "rel_pub": "2024-08-01",
-  "rel_days": 806,
+  "rel_days": 870,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -96,10 +96,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -411,8 +411,8 @@
   }
  },
  "xianshang33/llm-paper-daily": {
-  "commit_90d": 76,
-  "commit_7d": 9,
+  "commit_90d": 81,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -425,10 +425,10 @@
    "JavaScript": 7,
    "Shell": 3
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4256,8 +4256,8 @@
   }
  },
  "wici-ai/inferssd": {
-  "rel_ver": "261211.614",
-  "rel_pub": "2026-12-11",
+  "rel_ver": "261218.696",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4274,16 +4274,16 @@
    "Cuda": 5,
    "TypeScript": 3
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261212",
+   "release": "20261219",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261212"
+   "commit": "20261219"
   },
-  "commit_90d": 616,
-  "commit_7d": 118
+  "commit_90d": 697,
+  "commit_7d": 81
  },
  "ATLAS-0321/compress-fast": {
   "rel_ver": "v0.4.0",
@@ -5808,6 +5808,63 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "BerryUIKI/Omera": {
+  "commit_90d": 800,
+  "commit_7d": 71,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 42,
+   "Vue": 24,
+   "TypeScript": 17,
+   "JavaScript": 14,
+   "HTML": 2
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "commit": "20261219",
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "tony-sha/opendive": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "Swift": 18,
+   "CSS": 3,
+   "HTML": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

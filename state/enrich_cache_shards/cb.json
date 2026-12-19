@@ -271,12 +271,12 @@
   }
  },
  "MaxMiksa/Autonomous-Company": {
-  "commit_90d": 188,
-  "commit_7d": 5,
+  "commit_90d": 134,
+  "commit_7d": 0,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-11-28",
-  "rel_days": 14,
-  "rel_n90": 12,
+  "rel_days": 21,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -291,10 +291,10 @@
    "Shell": 6,
    "CSS": 5
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -356,11 +356,11 @@
   }
  },
  "pytorch/FBGEMM": {
-  "commit_90d": 590,
-  "commit_7d": 43,
+  "commit_90d": 613,
+  "commit_7d": 51,
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -376,21 +376,21 @@
    "HIP": 3,
    "CMake": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "datalevin/datalevin": {
-  "commit_90d": 476,
-  "commit_7d": 44,
-  "rel_ver": "1.2.12",
-  "rel_pub": "2026-12-10",
-  "rel_days": 2,
+  "commit_90d": 467,
+  "commit_7d": 52,
+  "rel_ver": "1.2.13",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -409,10 +409,10 @@
    "JavaScript": 4,
    "Shell": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -240,11 +240,11 @@
   }
  },
  "Capsize-Games/airunner": {
-  "commit_90d": 926,
-  "commit_7d": 27,
-  "rel_ver": "v6.1.24",
-  "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "commit_90d": 858,
+  "commit_7d": 36,
+  "rel_ver": "v6.1.29",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -260,10 +260,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4709,10 +4709,12 @@
   "rel_n90": 7,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 6,
+  "sec_n": 8,
   "sec_worst": "high",
-  "sec_last": "2026-08-11",
+  "sec_last": "2026-12-15",
   "sec_ids": [
+   "GHSA-8h5x-63rx-gch7(CVE-2026-135219,high)",
+   "GHSA-pq98-6hh5-w4qf(CVE-2026-135220,high)",
    "GHSA-f3w9-qfw3-xr32(CVE-2026-14574,medium)",
    "GHSA-62f6-wcvg-54h3(CVE-2026-60009,high)",
    "GHSA-qqc8-9538-25v4(CVE-2026-61891,high)",
@@ -4728,11 +4730,11 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261219",
   "dim_ts": {
    "commit": "20261217",
    "release": "20261217",
-   "security": "20261119",
+   "security": "20261219",
    "contrib": "20261119",
    "lang": "20261119"
   }
@@ -5499,6 +5501,31 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "ratava/wesdev-pp-software-skills": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 59,
+   "Python": 39,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

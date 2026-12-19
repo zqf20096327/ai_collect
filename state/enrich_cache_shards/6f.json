@@ -187,11 +187,11 @@
   }
  },
  "FB208/OpenBidKit_Yibiao": {
-  "commit_90d": 280,
-  "commit_7d": 13,
-  "rel_ver": "v2.34.1",
-  "rel_pub": "2026-12-12",
-  "rel_days": 0,
+  "commit_90d": 275,
+  "commit_7d": 24,
+  "rel_ver": "v2.35.3",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "C#": 5,
    "Python": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -247,11 +247,11 @@
   }
  },
  "DevXDojo/MrRSS": {
-  "commit_90d": 294,
-  "commit_7d": 0,
-  "rel_ver": "v1.4.2",
-  "rel_pub": "2026-12-04",
-  "rel_days": 8,
+  "commit_90d": 308,
+  "commit_7d": 43,
+  "rel_ver": "v1.4.5",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1179,11 +1179,11 @@
   }
  },
  "Larens94/codedna": {
-  "commit_90d": 44,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-03-16",
-  "rel_days": 246,
+  "rel_days": 278,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1199,10 +1199,10 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5493,6 +5493,29 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "RiteshNipane/HybridCoder": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 74,
+   "TypeScript": 23,
+   "PowerShell": 2,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

@@ -5041,12 +5041,12 @@
   }
  },
  "rosasynthesiz/flstudio-mcp": {
-  "commit_90d": 63,
-  "commit_7d": 27,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-05-26",
-  "rel_days": 177,
-  "rel_n90": 0,
+  "commit_90d": 90,
+  "commit_7d": 0,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-11-26",
+  "rel_days": 23,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5059,10 +5059,10 @@
    "Batchfile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"
@@ -5782,6 +5782,32 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "jtalk22/slack-mcp-server": {
+  "rel_ver": "v5.7.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "JavaScript": 88,
+   "Go Template": 11,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

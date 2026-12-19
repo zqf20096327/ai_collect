@@ -30,11 +30,11 @@
   }
  },
  "jackwener/OpenCLI": {
-  "commit_7d": 28,
-  "commit_90d": 125,
+  "commit_7d": 161,
+  "commit_90d": 286,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-12-09",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -49,18 +49,18 @@
    "HTML": 3,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/mcp-for-beginners": {
-  "commit_7d": 58,
-  "commit_90d": 812,
+  "commit_7d": 13,
+  "commit_90d": 795,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -75,10 +75,10 @@
    "Java": 3,
    "C#": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4484,11 +4484,11 @@
   }
  },
  "EvolvingLMMs-Lab/LLaVA-OneVision-2.5": {
-  "commit_90d": 166,
-  "commit_7d": 1,
+  "commit_90d": 155,
+  "commit_7d": 4,
   "rel_ver": "2.0",
   "rel_pub": "2026-08-06",
-  "rel_days": 119,
+  "rel_days": 135,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4504,11 +4504,11 @@
    "Cuda": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
-   "security": "20261119",
+   "commit": "20261219",
+   "release": "20261219",
+   "security": "20261219",
    "contrib": "20261119",
    "lang": "20261119"
   }
@@ -5294,12 +5294,15 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261218",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261219"
+  },
+  "commit_90d": 66,
+  "commit_7d": 2
  }
 }

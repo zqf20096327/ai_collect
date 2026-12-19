@@ -265,8 +265,8 @@
   }
  },
  "openvinotoolkit/openvino_notebooks": {
-  "commit_90d": 245,
-  "commit_7d": 10,
+  "commit_90d": 271,
+  "commit_7d": 33,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -281,10 +281,10 @@
    "TypeScript": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4366,16 +4366,16 @@
    "Python": 2,
    "Shell": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261130",
    "security": "20261031",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261119"
+   "commit": "20261219"
   },
-  "commit_90d": 59,
-  "commit_7d": 11
+  "commit_90d": 73,
+  "commit_7d": 1
  },
  "hiimak/git-diagram": {
   "rel_ver": null,
@@ -5625,13 +5625,16 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261219",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261219"
+  },
+  "commit_90d": 79,
+  "commit_7d": 2
  },
  "hpoenixf/fundlix": {
   "rel_ver": "v1.4.0",
@@ -5683,6 +5686,32 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "TTNAN/dianjing": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 19,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 67,
+   "CSS": 20,
+   "Python": 10,
+   "HTML": 3
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

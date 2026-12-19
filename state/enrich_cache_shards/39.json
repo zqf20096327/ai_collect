@@ -134,11 +134,11 @@
   }
  },
  "biolab/orange3": {
-  "commit_90d": 133,
+  "commit_90d": 121,
   "commit_7d": 1,
   "rel_ver": "3.41.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 34,
+  "rel_days": 41,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -154,10 +154,10 @@
    "Jupyter Notebook": 0,
    "C++": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -284,11 +284,11 @@
   }
  },
  "TNT-Likely/PanWatch": {
-  "commit_90d": 126,
-  "commit_7d": 1,
-  "rel_ver": "0.24.4",
-  "rel_pub": "2026-11-26",
-  "rel_days": 16,
+  "commit_90d": 137,
+  "commit_7d": 15,
+  "rel_ver": "0.25.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -304,18 +304,18 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "izhaorui/Zr.Admin.NET": {
-  "commit_90d": 251,
-  "commit_7d": 5,
+  "commit_90d": 253,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -330,10 +330,10 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1888,8 +1888,8 @@
   }
  },
  "Zuehlke/labview-mcp": {
-  "rel_ver": "v3.0.3",
-  "rel_pub": "2026-11-18",
+  "rel_ver": "v3.9.7",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1906,9 +1906,9 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -6148,6 +6148,60 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "feathery-org/feathery-react": {
+  "rel_ver": "v2.140.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 48,
+  "lang": {
+   "TypeScript": 98,
+   "JavaScript": 2,
+   "Python": 1,
+   "HTML": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "HoneyMeta/EasyIdea": {
+  "rel_ver": "v2.0.47",
+  "rel_pub": "2026-12-03",
+  "rel_days": 16,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "Python": 3,
+   "JavaScript": 1,
+   "HTML": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

@@ -265,12 +265,12 @@
   }
  },
  "moyangzhan/langchain4j-aideepin": {
-  "commit_90d": 121,
-  "commit_7d": 11,
-  "rel_ver": "v3.33.0",
-  "rel_pub": "2026-12-05",
-  "rel_days": 7,
-  "rel_n90": 3,
+  "commit_90d": 130,
+  "commit_7d": 9,
+  "rel_ver": "v3.34.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -287,10 +287,10 @@
    "PLpgSQL": 3,
    "Less": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5335,6 +5335,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "roccotvon/tentey": {
+  "rel_ver": "desktop-v1.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 82,
+   "CSS": 10,
+   "PLpgSQL": 5,
+   "HTML": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

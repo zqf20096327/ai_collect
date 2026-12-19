@@ -213,11 +213,11 @@
   }
  },
  "kodustech/kodus-ai": {
-  "commit_90d": 5003,
-  "commit_7d": 589,
-  "rel_ver": "2.2.20",
-  "rel_pub": "2026-12-09",
-  "rel_days": 3,
+  "commit_90d": 5029,
+  "commit_7d": 213,
+  "rel_ver": "2.2.26",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -242,21 +242,21 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "fancyboi999/ai-engineering-from-scratch-zh": {
-  "commit_90d": 117,
-  "commit_7d": 9,
+  "commit_90d": 131,
+  "commit_7d": 15,
   "rel_ver": "_gh-attach-assets",
   "rel_pub": "2026-10-29",
-  "rel_days": 44,
+  "rel_days": 51,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "HTML": 5,
    "Go": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5389,7 +5389,7 @@
   }
  },
  "tonyzedginidze/awesome-opensource-ai": {
-  "commit_90d": 251,
+  "commit_90d": 246,
   "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
@@ -5401,10 +5401,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
@@ -5759,6 +5759,52 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "MickyasTA/wheeled_quadruped_robot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "CMake": 1
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "pickywawa/cybermonkey": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-11-05",
+  "rel_days": 44,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 85,
+   "HTML": 7,
+   "JavaScript": 6,
+   "CSS": 2
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

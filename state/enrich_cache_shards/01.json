@@ -272,8 +272,8 @@
   }
  },
  "Haidra-Org/AI-Horde": {
-  "commit_90d": 283,
-  "commit_7d": 1,
+  "commit_90d": 292,
+  "commit_7d": 9,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -288,10 +288,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -448,10 +448,10 @@
   }
  },
  "strelov1/freehire": {
-  "commit_90d": 2700,
-  "commit_7d": 196,
-  "rel_ver": "deploy-20261211-2238",
-  "rel_pub": "2026-12-11",
+  "commit_90d": 2406,
+  "commit_7d": 81,
+  "rel_ver": "deploy-20261218-1332",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -468,10 +468,10 @@
    "HTML": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -558,12 +558,12 @@
   }
  },
  "adhikasp/mcp-client-cli": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v1.0.5",
-  "rel_pub": "2025-12-02",
-  "rel_days": 319,
-  "rel_n90": 0,
+  "commit_90d": 5,
+  "commit_7d": 5,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -574,10 +574,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5498,6 +5498,57 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "XNCORP/XENIDE-HARNESS": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 97,
+   "JavaScript": 2,
+   "CSS": 1,
+   "PowerShell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
+  }
+ },
+ "CaiJichang212/film-tv-narration": {
+  "rel_ver": "v3.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

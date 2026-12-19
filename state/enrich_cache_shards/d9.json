@@ -88,10 +88,10 @@
   }
  },
  "onehumanbeing/esp32-iphone-agent": {
-  "commit_90d": 468,
-  "commit_7d": 44,
-  "rel_ver": "android-app-0.2.9",
-  "rel_pub": "2026-12-11",
+  "commit_90d": 483,
+  "commit_7d": 15,
+  "rel_ver": "android-app-0.2.19",
+  "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -108,10 +108,10 @@
    "C++": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4035,11 +4035,11 @@
   }
  },
  "antvis/AVA": {
-  "commit_90d": 198,
-  "commit_7d": 58,
-  "rel_ver": "v4.0.7",
-  "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "commit_90d": 209,
+  "commit_7d": 12,
+  "rel_ver": "v4.0.8",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4055,10 +4055,10 @@
    "CSS": 3,
    "Python": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261207",
    "contrib": "20261107",
    "lang": "20261107"

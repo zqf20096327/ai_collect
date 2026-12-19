@@ -337,12 +337,12 @@
   }
  },
  "root-project/root": {
-  "commit_7d": 95,
-  "commit_90d": 1642,
-  "rel_ver": "v6-40-06",
-  "rel_pub": "2026-12-09",
-  "rel_days": 3,
-  "rel_n90": 4,
+  "commit_7d": 146,
+  "commit_90d": 1723,
+  "rel_ver": "v6-42-02",
+  "rel_pub": "2026-12-15",
+  "rel_days": 4,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -357,10 +357,10 @@
    "Python": 2,
    "CMake": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -463,8 +463,8 @@
   }
  },
  "zhnt/loushang": {
-  "commit_7d": 2200,
-  "commit_90d": 6618,
+  "commit_7d": 624,
+  "commit_90d": 7183,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -479,10 +479,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4753,6 +4753,23 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "KaynXu/awesome-ai-education": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {},
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

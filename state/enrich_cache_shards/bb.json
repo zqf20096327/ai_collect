@@ -230,11 +230,11 @@
   }
  },
  "huggingface/huggingface.js": {
-  "commit_7d": 31,
-  "commit_90d": 341,
-  "rel_ver": "tasks-v0.22.50",
-  "rel_pub": "2026-12-12",
-  "rel_days": 0,
+  "commit_7d": 49,
+  "commit_90d": 368,
+  "rel_ver": "tasks-v0.22.68",
+  "rel_pub": "2026-12-18",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -250,10 +250,10 @@
    "Python": 1,
    "Jinja": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -322,7 +322,7 @@
   "commit_90d": 61,
   "rel_ver": "v5.284.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -338,10 +338,10 @@
    "JavaScript": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -402,11 +402,11 @@
   }
  },
  "Denys88/rl_games": {
-  "commit_7d": 1,
-  "commit_90d": 50,
+  "commit_7d": 3,
+  "commit_90d": 51,
   "rel_ver": "v1.6.5",
   "rel_pub": "2026-02-20",
-  "rel_days": 295,
+  "rel_days": 302,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -419,10 +419,10 @@
    "Jupyter Notebook": 97,
    "Python": 3
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

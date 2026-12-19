@@ -118,12 +118,12 @@
   }
  },
  "YILS-LIN/short-video-factory": {
-  "commit_7d": 3,
-  "commit_90d": 49,
-  "rel_ver": "v1.4.1",
-  "rel_pub": "2026-11-23",
-  "rel_days": 19,
-  "rel_n90": 3,
+  "commit_7d": 14,
+  "commit_90d": 63,
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 7,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -138,10 +138,10 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -284,11 +284,11 @@
   }
  },
  "ArcadeData/arcadedb": {
-  "commit_7d": 399,
-  "commit_90d": 6545,
+  "commit_7d": 283,
+  "commit_90d": 6151,
   "rel_ver": "26.12.1",
   "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -313,10 +313,10 @@
    "JavaScript": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5606,6 +5606,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "TahsinCr/webai-provider": {
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 44,
+   "Python": 26,
+   "C": 16,
+   "Rust": 9,
+   "JavaScript": 5
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

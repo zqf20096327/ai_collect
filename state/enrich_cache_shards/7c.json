@@ -1,7 +1,7 @@
 {
  "microsoft/ai-agents-for-beginners": {
-  "commit_7d": 56,
-  "commit_90d": 314,
+  "commit_7d": 4,
+  "commit_90d": 356,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -49,8 +49,8 @@
   }
  },
  "deepseek-ai/3FS": {
-  "commit_7d": 1,
-  "commit_90d": 10,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -65,10 +65,10 @@
    "Python": 2,
    "C": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -283,11 +283,11 @@
   }
  },
  "nilearn/nilearn": {
-  "commit_90d": 162,
-  "commit_7d": 19,
+  "commit_90d": 170,
+  "commit_7d": 13,
   "rel_ver": "0.15.0rc0",
   "rel_pub": "2026-12-01",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -303,21 +303,21 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "milanglacier/minuet-ai.nvim": {
-  "commit_90d": 9,
-  "commit_7d": 4,
+  "commit_90d": 10,
+  "commit_7d": 1,
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "rel_days": 9,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -331,10 +331,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5620,6 +5620,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "Aotricx/Clodex": {
+  "rel_ver": "v0.2.12",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 100
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }

@@ -123,11 +123,11 @@
   }
  },
  "Javis603/token-monitor": {
-  "commit_90d": 864,
-  "commit_7d": 81,
-  "rel_ver": "v0.108.0",
-  "rel_pub": "2026-12-07",
-  "rel_days": 5,
+  "commit_90d": 981,
+  "commit_7d": 143,
+  "rel_ver": "v0.109.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -143,10 +143,10 @@
    "Swift": 1,
    "NSIS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -267,12 +267,12 @@
   }
  },
  "quixio/quix-streams": {
-  "commit_90d": 52,
-  "commit_7d": 9,
+  "commit_90d": 49,
+  "commit_7d": 1,
   "rel_ver": "v3.28.2",
   "rel_pub": "2026-12-09",
-  "rel_days": 3,
-  "rel_n90": 5,
+  "rel_days": 10,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -285,22 +285,22 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Mirascope/mirascope": {
-  "commit_90d": 169,
-  "commit_7d": 27,
-  "rel_ver": "v2.8.2",
-  "rel_pub": "2026-10-22",
-  "rel_days": 51,
-  "rel_n90": 5,
+  "commit_90d": 184,
+  "commit_7d": 16,
+  "rel_ver": "v2.8.4",
+  "rel_pub": "2026-12-16",
+  "rel_days": 3,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -315,10 +315,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -355,7 +355,7 @@
   }
  },
  "NVIDIA/dgx-spark-playbooks": {
-  "commit_90d": 22,
+  "commit_90d": 23,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -371,10 +371,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5287,6 +5287,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "Vaskrokodile/Ult": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 75,
+   "Rust": 15,
+   "Cuda": 9,
+   "C++": 0,
+   "C": 0
+  },
+  "enriched_at": "20261219",
+  "dim_ts": {
+   "release": "20261219",
+   "security": "20261219",
+   "contrib": "20261219",
+   "lang": "20261219"
   }
  }
 }
