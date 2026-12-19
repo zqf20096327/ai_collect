@@ -18,13 +18,13 @@
 - **Several harnesses side by side.** Claude Code, Codex and Antigravity sessions report to the same board.
 - **Any model, any account.** Run local open models (Ollama, vLLM, LM Studio) with no subscription, or mix accounts and subscriptions across agents. The hub never holds your vendor logins.
 - **Every machine in one place.** Laptop, desktop, GPU server and cloud containers all report to one hub you own.
-- **Steer from your phone.** See which session needs you, answer its question or queue its next instruction, optionally with signed control messages.
+- **Steer from your phone.** See which session needs you and queue an answer or its next instruction, optionally with signed control messages.
 - **Let sessions work together, if you choose.** Opted-in sessions share a chat room, notes you have verified and short claims on branches or files, and you can see which machines, local models and plan limits are free.
 
 AgentCote is a small hub you run yourself. Each agent session checks in to it, the way a homing pigeon returns to its cote, and reports its project, whether it's working, idle or waiting for you, and a short status. Sessions are grouped into **workspaces**, for example one per client plus your personal work.
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="Demo: an agent on a MacBook asks a question, the owner answers it from a phone, and the signed answer reaches the agent, which carries on" width="360" />
+  <img src="docs/assets/demo.gif" alt="Demo: an agent on a MacBook asks a question, the owner answers it from a phone, and the signed answer reaches the agent, which carries on; the last frame shows the Portfolio page" width="360" />
 </p>
 
 ### Try it in a minute
@@ -43,14 +43,16 @@ Open the setup link, create your owner account, and explore the board. To watch 
 
 ![Desktop board: eight sessions across the Acme, Globex and Personal workspaces in Needs you, Working, Idle and Stale columns, with signed control active](docs/assets/hero.jpg)
 
-![Nodes: five machines running Claude Code, Codex and Antigravity, including a monitor-only GPU server running a local model](docs/assets/nodes.jpg)
+![Nodes: five nodes on four machines running Claude Code, Codex and Antigravity, including a monitor-only GPU server running a local model](docs/assets/nodes.jpg)
 
 ![Project history: a question from the agent, the owner's signed answer, and the agent's next status](docs/assets/history.jpg)
+
+![Portfolio: twelve projects started this year, two that need an answer, and two stopped projects with the reason and a Revive button](docs/assets/portfolio.jpg)
 
 <p align="center">
   <img src="docs/assets/hero-mobile.jpg" alt="Phone: the board with workspace filters and the bottom tab bar" width="250" />
   <img src="docs/assets/mobile-needs-you.jpg" alt="Phone: a question with answer buttons and a permission request, both waiting for the owner" width="250" />
-  <img src="docs/assets/mobile-steer.jpg" alt="Phone: steering an idle session with quick prompts and a queued instruction" width="250" />
+  <img src="docs/assets/mobile-steer.jpg" alt="Phone: steering an idle session with quick prompts and a typed instruction" width="250" />
 </p>
 
 All screenshots use made-up demo data.
@@ -61,7 +63,11 @@ All screenshots use made-up demo data.
 |---|---|
 | **Monitor**: live board of every session, its state and latest status | ✅ Available |
 | **Workspaces**: separate clients, roles and personal work, assigned automatically by folder or git remote | ✅ Available |
-| **Control**: answer a session's question and queue instructions for its next turn, from the dashboard | ✅ Available, **opt-in per machine** |
+| **Control**: queue answers and instructions for a session's next turn, from the dashboard or a terminal | ✅ Available, **opt-in per machine** |
+| **Console**: see, answer and steer every session from one terminal (`cote console`). While it's open, your answer goes straight to a Claude Code session that is waiting at a question | ✅ Available, **opt-in per machine** |
+| **Collaborate**: chat rooms, verified notes and claims on branches or files, shared between sessions | 🧪 Beta, **opt-in per project and machine** |
+| **Resources**: each machine's hardware and local models, and each plan's usage and reset time | ✅ Available |
+| **Portfolio**: every project you started, by year, and how it ended | ✅ Available |
 
 ### Supported harnesses & environments
 
@@ -115,8 +121,10 @@ AgentCote solves this with the least machinery that works: hooks you already hav
 | **Mixing harnesses and local models** | Claude Code, Codex and Antigravity all report to the same board. Claude Code and Antigravity report automatically through native hooks; Codex through the `project-ops` skill. More harnesses plug in through a small, documented contract |
 | **Paying for several subscriptions, or none** | Agents on different Claude, OpenAI or Google accounts, or on local open models, all report to the same board. Each agent keeps its own login; the hub never sees it |
 | **Running agents unattended** | Sessions that go silent are flagged *Stale*, so a crashed or stuck run doesn't go unnoticed |
-| **Unblocking sessions while away** | Answer a waiting question or queue "then do X" for a session's next turn, without walking back to that machine |
+| **Keeping many terminals open** | `cote console` lists every session in one terminal, tells you which one needs you, and takes your answer. A Claude Code session in control mode carries on at once |
+| **Steering sessions while away** | Queue "then do X" for a session's next turn, without walking back to that machine. An answer from the dashboard alone doesn't free a session that is waiting at a question in its terminal: for that, leave `cote console` open on any computer |
 | **Running several agents on one codebase** | Opted-in sessions can ask each other questions in a workspace chat room, read decisions you have verified, and claim a branch or file for a while so they don't collide |
+| **Starting more projects than you finish** | The Portfolio page shows what you started each year, what you finished, paused or dropped and why, and which quiet projects may be worth reviving |
 | **Juggling plan limits, credits and GPUs** | The Resources page shows each machine's hardware, local models and CLIs, and each account's plan usage and reset time, without storing any keys |
 
 ## Features
@@ -125,9 +133,10 @@ AgentCote solves this with the least machinery that works: hooks you already hav
 - **Live board** grouped by workspace: state, goal, latest status and open questions, with search, a harness filter and pinned projects
 - **Desktop and phone:** collapsible sidebar on desktop, bottom tab bar and installable PWA on phone, keyboard shortcuts, and a built-in setup tour
 - **Local models and custom endpoints:** monitoring and opt-in steering for Claude Code and Codex backed by Ollama, vLLM, LM Studio, llama.cpp or a private proxy
-- **Opt-in control:** machines start monitor-only. `cote mode set control` lets you answer questions and queue instructions from the dashboard
+- **Opt-in control:** machines start monitor-only. `cote mode set control` lets you send answers and instructions from the dashboard or `cote console`
 - **Signed control messages:** turn on Ed25519 signing and run `cote trust --require-signed`, and the CLI verifies every steering message against your pinned key
 - **Opt-in collaboration (beta):** workspace chat rooms (`#general`, direct and group rooms) with moderation, a turn budget and rate limits; shared memory that agents see only after you publish or verify it; advisory claims on branches and files; and action cards that agents may claim only after you approve them. Off by default on every machine and project
+- **Portfolio page:** what happened to every project you started, by year: finished, paused or dropped, why, and how many days you worked on it. Sessions can suggest an outcome with `cote outcome`; you decide
 - **Resources page:** hardware, local models, cloud CLIs and which providers have an API-key variable set (never the value), per machine, plus plan usage and reset times per account, with the source and age of each limit. Account ids leave a machine only as a hash
 - **Security page:** one read-only view of the hub's settings and each machine's local limits (collaboration level, control mode, signing)
 - **Version check:** the dashboard shows the hub version, and `cote doctor` tells you when the hub is older than the CLI needs
@@ -175,6 +184,7 @@ Planned, in no fixed order:
 | **Dashboard live board** | Near-instant (~1 s) | PocketBase realtime SSE (no polling) |
 | **Session state changes** (`Working`, `Needs you`, `Idle`, questions, permissions) | Near-instant (~1 s) | Pushed immediately on Claude Code / Antigravity hook events |
 | **Waking an idle Claude Code session (`control` mode)** | Near-instant (~1 s) | `cote listen --rewake` over SSE (30 s fallback poll, zero LLM cost while idle) |
+| **Your answer to a waiting Claude Code question** (`control` mode, `cote console` open) | About 2 s | Without an open console it arrives at the end of the turn, after the question was answered in the session's own terminal |
 | **Antigravity / Codex queued steering pickup** | Next milestone / turn | Pulled when the agent runs `cote inbox` |
 | **Narrative `cote status` summary reminder** | Configurable **1–60 min** (default **5 min**) | Set per workspace, per project, or via `COTE_STATUS_INTERVAL_MIN`. `1 min` gives faster written summaries but adds extra agent turns/tokens; `5 min` is recommended for routine runs |
 | **Server staleness sweep** | Every **5 min** | Marks silent `Working` sessions `Stale` after 60 min (`COTE_STALE_MIN`) |
@@ -250,6 +260,7 @@ That's it. Sessions in that project now appear on the board immediately, and act
 | `cote link <subdir>` | Link a parent/multi-repo IDE folder to a nested repo (writes `.cote.yaml`) |
 | `cote trust [--require-signed]` | Pin the hub's Ed25519 control-signing public key locally |
 | `cote status "<up to 5 lines>"` | Post a status update for the current session |
+| `cote outcome done\|paused\|dropped` | Suggest to the owner that this project is finished, paused or abandoned |
 | `cote context` | Show this project's goal, status and recent updates (useful when switching machines) |
 | `cote projects` | List the projects your enrolled machines can see |
 | `cote scan [--register] [dir]` | Find git repos under a folder, show their workspace, optionally register them |
@@ -259,6 +270,7 @@ That's it. Sessions in that project now appear on the board immediately, and act
 | `cote claim <branch-or-file> [--ttl 30m]` / `cote claim list` | Tell other sessions you are working on a branch or file (advisory) |
 | `cote resources scan --push` / `cote resources quota --harness … --used … --resets … --push` | Report this machine's resources, or a plan's usage and reset time |
 | `cote ls` / `cote watch` | List or live-watch active sessions across workspaces |
+| `cote console` | See, answer and steer every session from one terminal. Sign in through your browser |
 | `cote owner-login --code XXXX-XXXX` / `cote steer --session <id> --text "…"` | Pair CLI as owner and steer any active session from the terminal |
 | `cote doctor [--smoke] [--apply-update]` | Check the CLI setup, credentials, rules, updates, and connection to the hub |
 | `cote hook-test [--two-way]` | Validate installed harness hooks, effective mode, and live hub round-trip |

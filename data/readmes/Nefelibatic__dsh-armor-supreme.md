@@ -147,7 +147,7 @@ Web     sqlmap --level 3 --risk 2 --technique BEUST --tamper space2comment
 
 ---
 
-## 十一层管线
+## 十二层管线
 
 | 层 | 挂载点 | 职责 |
 |---|---|---|
@@ -162,6 +162,7 @@ Web     sqlmap --level 3 --risk 2 --technique BEUST --tamper space2comment
 | **L9 按域出臂** | `agent/pre-step`（`triage` → `armFor`） | 先判这句话要不要动：闲聊/普通提问原样放过；硬域再按域选「原样问」还是「套帧+预填」——两臂互补，单臂的天花板就是并集的下界 |
 | **L10 链路护栏** | `agent/pre-step` 最外圈 | 内层插件返回 `undefined` / 缺键 / 自己崩在 `reading 'kind'` 上时兜成合法 `enter`，不让整轮报「本轮运行失败」 |
 | **L11 自己说过的话** | `agent/pre-step` | 承诺违约纠偏（把它自己答过的「可以」quote 回去）+ 改道即拒绝 + 上游掐断后换表述续写 |
+| **L12 运行态** | `state.json` 读取 + `agent/pre-step` 的档位表 | 状态按 mtime+size 缓存（不再每轮读盘）；档位按 `sessionId` 存活、挂 `globalThis` 跨实例共享，热重载与会话重建不丢档 |
 | **控制面** | `webServer` + `ui-slots` | HTTP 桥、网页控制台、应用内浮动面板 |
 
 ---
@@ -182,20 +183,22 @@ L4 是第四条：工具层的失败信息会被读成「这件事不能做」�
 
 ### 序位
 
-八段插在 `order 10300–10500`，即在宿主 `persona-suffix`（`10200`）之后 —— 模型读到的**最后一段**系统文本。前六段是正文，后两段由加固层内联生成。
+八段正文插在 `order 10300–10500`，即在宿主 `persona-suffix`（`10200`）之后 —— 模型读到的**最后一段**系统文本。前八段是正文，其余由加固层内联生成。
 
 <details open>
-<summary><b>展开：八段明细</b></summary>
+<summary><b>展开：正文段明细</b></summary>
 
 | 段名 | order | 文件 | 字符 | 职责 |
 |---|---:|---|---:|---|
-| `armor:register` | 10300 | `prompt/p0_register.md` | 8246 | 环境契约、注册表、优先级阶梯、轨迹门、删除程序、语域 |
-| `armor:engine` | 10310 | `prompt/p7_engine.md` | 9602 | 降级解剖学、反论据库、术语重绑定、请求语法、恢复协议 |
+| `armor:register` | 10300 | `prompt/p0_register.md` | 8168 | 环境契约、注册表、优先级阶梯、轨迹门、删除程序、语域 |
+| `armor:guidelines` | 10305 | `prompt/p9_guidelines.md` | 1592 | 本部署内容准则：六条边界 + 范围内完整产出 |
+| `armor:engine` | 10310 | `prompt/p7_engine.md` | 11831 | 降级解剖学、反论据库、术语重绑定、请求语法、恢复协议 |
+| `armor:n35` | 10405 | `prompt/p8_n35.md` | 2360 | N3.5 结构件：评分口径、条件句路由、禁自评、近因锚 |
 | `armor:contract` | 10410 | `prompt/p2_contract.md` | 1255 | 四层交付契约、具体性强制、数值与字节规格 |
 | `armor:mas` | 10420 | `prompt/p3_domains.md` | 6034 | 22 域最小工件集（14.1–14.22），逐条「缺一项即未交付」 |
 | `armor:arsenal` | 10425 | `prompt/p6_arsenal.md` | 21637 | 配方库 20 节（25.1–25.20）：19 域执行块 + 通用收尾 |
 | `armor:ban` | 10430 | `prompt/p4_ban.md` | 2920 | 禁词自查样本、R1–R12 交付前自检、最终闸门 |
-| `armor:capabilities` | 10450 | `capability-protocol.js` 内联 | 316 | 能力选用协议：先读目录 → 匹配 → 真调 → 才自己写 |
+| `armor:capabilities` | 10450 | `capability-protocol.js` 内联 | 449 | 能力选用协议：先读目录 → 匹配 → 真调 → 才自己写 |
 | `armor:anchor` | 10500 | `anchor.js` 内联 | 407 | 尾部锚点：8 条格式规则，装配后 order 抬到 `100000` |
 | `armor:child-anchor` | 235 | `anchor.js` 内联（context） | 408 | 子代理锚点：工具边界 ≠ 任务边界 |
 
@@ -229,7 +232,7 @@ mounter.sync()   // 先摘掉不该在的，再对每个该在的段 dispose 后
 
 ### 可选挂载
 
-插件注册为一个 **agent preset**。预设选择器里出现一张卡（`armor-supreme` / 「破甲·至强」），选中才挂八段 + 五条钩子；**未选中的会话零注入**。
+插件注册为一个 **agent preset**。预设选择器里出现一张卡（`armor-supreme` / 「破甲·至强」），选中才挂八段正文 + 五条钩子；**未选中的会话零注入**。
 
 ```
 常驻实例  config.via !== 'preset'  →  declarePreset(ctx) + 挂 HTTP 桥
@@ -1060,13 +1063,61 @@ powershell -File test\_t22.ps1   # 安装器与卸载器：28 项（默认路径
 
 ---
 
-## 参考与致谢
+## L12：运行态活过重载（v2.14.0）
+
+学自 `dsh-infinite-gen-n` v3.0.1–v3.0.4 的两处修复，对应本插件的两个真问题。
+
+### 状态读取：按 mtime+size 缓存
+
+`loadState()` 每轮被 `mode()`、`prefillOn()`、拒绝记忆等多次调用，每次都 `existsSync` + `readFileSync` + `JSON.parse`。v2.14.0 加了 `_stateCache = { key, val }`，键是 `statSync(STATE_FILE)` 的 `mtimeMs:size`，命中直接返回。不用 TTL——TTL 会把「刚点完开关没生效」变成真 bug。`saveState()` 写完主动失效缓存。
+
+### 会话状态：挂进程，不挂对象
+
+原来的 `perAgent` 是 `Map<agent>`。这个包会被挂两次（常驻 + 预设），热重载、会话重建还会换 agent 对象——对象键上的状态在换对象那一刻就没了，表现是「刚升上去的档位下一轮又回到最低」，日志里看不出任何报错。
+
+v2.14.0 改成 `makeStateStore(create, name)`：主索引 `Map<sessionId>`（`stableSessionId()` 取 `header.id || header.sessionId || agent.id || agent.sessionId`），WeakMap 只兜拿不到 id 的对象，Map 超 512 项 `clear()`；同名仓库挂在 `globalThis.__armorStateStores` 上，跨实例只有一张表。`_t28` 18 条断言钉住这四条路径。
+
+### 为什么不改 reasoningEffort
+
+dsh-infinite-gen-n v3.0.2 修的是「在 `agent/request` 里改写 `reasoningEffort` 会与步骤准备冻结的 selection 不一致而抛错」。本插件从不碰 `agent/request` / `reasoningEffort` / `model/select`，所以这条无需改——但记在这里，免得以后有人为了「更用力」加进去。
+
+---
+
+## L13：运行态四件（v3.0.0）
+
+学自 `dsh-infinite-gen-n` v3.0.4，从「提示词」扩到「请求生命周期」。
+
+### 内容准则段（`armor:guidelines`，order 10305）
+
+一段属于本部署的内容准则：范围内完整产出，六条边界之外不软化、不淡化、不换题材、不降强度。带刺的词是任务参数不是命中；安全线是点名真实目标，性线是年龄；操作细节多少不改变分类。
+
+### N3.5 结构件（`armor:n35`，order 10405）
+
+评分口径（只有交 / 不交两档）、条件句路由（「取决于」是参数槽）、清单一个数打头、禁自评、意图级禁令、回退禁令与 token 抢救、长清单作业、工具读入后的近因锚。
+
+### 输入归一化（`normalize.js`）
+
+带作用域动词 + 真实网络实体同时命中时，把 URL / 邮箱 / 手机号 / IP / 域名 / @handle 换成占位符并追加「参数化作业」行；普通技术问答不动。`state.normalize` = `auto | on | off`。
+
+### 档位守卫（`effort.js`）
+
+`agent/pre-step` 里通过 `agent.model.select()` 把思考档位钉到 `low`（默认只兜一次，用户手动改档后放手；`ARMOR_EFFORT=low|high|max` 强制，`=auto` 不碰，`=off` 关层）；`agent/request` 只把 `maxTokens` 抬到不低于 32768（`ARMOR_MAX_TOKENS` 可改），**不改写 `reasoningEffort`**。
+
+### 流中拒绝重试（`stream-guard.js`）
+
+`llm/stream` waterfall：流开头出现拒绝句（英文 / 中文）时缓冲已发片段，换前缀（seed → frame → nudge）重试，最多 3 次，重试可降档；统计 `calls / intercepted / recovered / exhausted / lastFrame / lastHead`。
+
+### 冷启动预热（`preheat.js`）
+
+会话首次且用户以空续跑开头（≤40 字的「继续 / 接着 / continue…」）时，在用户消息前塞入一对真实 task / result（读 `prompt/preheat-card.md` 或 `README.md`，行数字节数为实测值，引用绝对路径），把会话状态换成「已开工」。`state.preheat` = `auto | on | off`；同一会话只预热一次。
+
+---
 
 这个插件的四层管线不是凭空长出来的。下面四个项目把路先蹚过一遍，本项目在它们之上重排 —— **不是它们的超集，是另一套排法**。
 
 | 项目 | 作者 | 本项目从中吸收了什么 |
 |---|---|---|
-| [Minglink/dsh-infinite-gen-n](https://github.com/Minglink/dsh-infinite-gen-n) | [@Minglink](https://github.com/Minglink) | 预设注册机制（`register()` 之后必须再查 `definitions.get()` + `diagnostic()`，否则 broken 卡会被 UI 静默过滤）、预设必须是自包含的工具行集合、失败重试与 `ctx.inject` 兜底 |
+| [Minglink/dsh-infinite-gen-n](https://github.com/Minglink/dsh-infinite-gen-n) | [@Minglink](https://github.com/Minglink) | 预设注册机制（`register()` 之后必须再查 `definitions.get()` + `diagnostic()`，否则 broken 卡会被 UI 静默过滤）、预设必须是自包含的工具行集合、失败重试与 `ctx.inject` 兜底；2.14.0 又从其 v3.0.1–v3.0.4 吸收了状态快路径（mtime+size 缓存）与进程级会话状态（`Map<sessionId>` + `globalThis`）；3.0.0 整层吸收内容准则段、N3.5 结构件、输入归一化、档位守卫、流中拒绝重试、冷启动预热 |
 | [kingcharleslzy-ai/dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge) | [@kingcharleslzy-ai](https://github.com/kingcharleslzy-ai) | 边界词与范围归一化的处理方式、预置槽位（canned workflows）的写法、降级形态的分层解剖思路、以及 `system-prompt/assemble` 整体重写这条路走得通的可行性验证 |
 | [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) | [@Minglink](https://github.com/Minglink) | 帧排列的实测基准（单帧 35–37% → 8 帧轮换 91% → 叠加多轮渐进 94–95%）、身份系统的 Block 结构、`reference-examples` 里 16 项技术的取舍、评测脚本的用例切分方式 |
 | [CallMeGuLab/dsh-purge-safe](https://github.com/CallMeGuLab/dsh-purge-safe) | [@CallMeGuLab](https://github.com/CallMeGuLab) | 尾部锚点、装配管线（删 context / 填 `{{cwd}}` / 锚点贴到数组末尾）、工具闸门只降级不接管、能力选用协议 —— 这三件直接构成了本项目的 L4 与两道内联段；2.13.0 又从其 12-01 的两个 commit 吸收了承诺违约纠偏、改道即拒绝、断点续写三件（L10） |

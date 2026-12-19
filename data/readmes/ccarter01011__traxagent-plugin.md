@@ -197,6 +197,12 @@ TraxAgent is the product behind this plugin. Results can include its own message
 
 **Find the risky access in your AI agents before someone else does.** Developers' Claude Code, Cursor, Windsurf, Gemini CLI and MCP settings pile up fast: a key pasted into a config, a filesystem server pointed at `/`, a shell server added for one task, approvals switched off and never switched back. Each one is a way in: a leaked credential, a prompt-injected agent running commands, a poisoned package. TraxAgent Scan checks those settings on the developer's computer for these vulnerabilities, scores the exposure, and lists the fixes, most urgent first.
 
+<a href="assets/scan-demo-v2.svg"><img src="assets/scan-demo-v2.svg" width="760" alt="TraxAgent Scan in a terminal across 7 agents: tool poisoning, a key in plain text and a shell call in agent code; score 31/100, grade F, 5 fixes ranked by risk"></a>
+
+<sub>Click the animation to open it full size.</sub>
+
+<details><summary>Same output as text</summary>
+
 ```text
 $ traxagent scan
 TraxAgent Scan 0.1.0: 11 config file(s), 6 MCP server(s)
@@ -215,14 +221,16 @@ Findings
   HIGH     TA-PERM-005  permissions.defaultMode is bypassPermissions.  (~/.claude/settings.json:3)
 ```
 
+</details>
+
 ### Two ways to run it
 
 | | **Install it** (recommended) | **Quick look** |
 |---|---|---|
-| Checks | All 23, plus `traxagent rules update` for new ones | A smaller core set |
+| Checks | All 28, including your agents' code, plus `traxagent rules update` for new ones | A smaller core set (configs only) |
 | Needs | Python 3.9+ and git, no admin rights | Python 3 only |
 | Trust | Open source you can read before running; it only changes when you update | Runs whatever traxagent.io serves at that moment |
-| Extras | `explain`, JSON and SARIF output, CI exit codes, `connect` | `--send` to your registry |
+| Extras | `guard` (blocks risky agent actions live), `explain`, `--tools` (tool poisoning), `--ai` (attack paths from Claude, opt-in), JSON and SARIF output, CI exit codes, weekly rule updates, `connect` | `--send` to your TraxAgent registry; it finds your token in Claude Code's settings |
 | Use it for | Your team, security review, CI | A first try in one line |
 
 **Install it** (no pipx or sudo needed; it lives in `~/.traxagent`):
@@ -242,14 +250,36 @@ Have pipx? `pipx install "git+https://github.com/ccarter01011/traxagent-plugin#s
 curl -fsSL https://www.traxagent.io/agent-scan.py | python3 -
 ```
 
+Add `--send` to put the findings on your TraxAgent AI registry, where you can print or email the report: `curl -fsSL https://www.traxagent.io/agent-scan.py -o agent-scan.py && python3 agent-scan.py --send`
+
+### Block attacks as they happen: `traxagent guard`
+
+The scan finds weak settings. The guard stops the moves an attacker steers an agent into, the moment the agent tries them. It's a Claude Code hook that checks every tool call before it runs, locally, and blocks:
+
+- reading SSH keys, cloud credentials or `.env` files (`.env.example` is fine)
+- piping a download into a shell (`curl ... | bash`)
+- uploading files or sending environment variables to the network
+- editing startup files, git hooks or the agent's own settings, the usual ways to keep access
+- deleting the home folder or the whole disk
+
+```bash
+traxagent guard install            # adds the hook to ~/.claude/settings.json, keeps a backup
+traxagent guard test Bash "cat ~/.ssh/id_rsa"   # see what it would block
+traxagent guard uninstall
+```
+
+Use `--project` to install it for one repo only. Blocks are logged to `~/.traxagent/guard.log`. When you really need a blocked action, run it yourself in a terminal, or start Claude Code with `TRAXAGENT_GUARD=off`. It sends nothing anywhere.
+
 ### After it runs
 
 1. Read the score and **Top fixes**. Critical first.
 2. Found a key? Move it to an environment variable or your keychain, then rotate it: anyone who saw the file has it.
 3. Scope or remove the servers and permissions it flagged. `traxagent explain TA-PERM-002` says why each one matters.
 4. Run `traxagent scan --tools` to also check your MCP servers' tool descriptions for hidden instructions (tool poisoning). It starts each local server, so it's opt-in.
-5. Run it again until the score clears. New checks arrive automatically once a week; `traxagent rules update` gets them right away.
-6. Optional: `traxagent connect` sends findings (rule ids, never key values) to your [AI registry](https://www.traxagent.io/demodashboard#registry), where your coding agent (Claude Code, Codex, Cursor or another) can fix them all from one prompt.
+5. Run `traxagent scan --ai` for an attacker's-eye review: Claude chains your findings into attack paths, says which fixes break the most of them, and adds hardening steps for your servers. It needs `ANTHROPIC_API_KEY` and sends only the findings, with keys and tokens removed, never whole files. `--ai-show` prints exactly what would be sent and sends nothing.
+6. Run `traxagent guard install` to block risky moves as they happen (see below).
+7. Run it again until the score clears. New checks arrive automatically once a week; `traxagent rules update` gets them right away.
+8. Optional: `traxagent connect` sends findings (rule ids, never key values) to your [AI registry](https://www.traxagent.io/demodashboard#registry), where your coding agent (Claude Code, Codex, Cursor or another) can fix them all from one prompt.
 
 **Need your admin?** No. It needs no admin rights, only reads config files. Once a week it downloads the public rules file (it sends nothing about your computer; `--no-update` or `TRAXAGENT_NO_UPDATE=1` turns it off). Nothing else goes online unless you run `connect`. Your company's policy on open-source tools still applies.
 
@@ -257,7 +287,7 @@ curl -fsSL https://www.traxagent.io/agent-scan.py | python3 -
 
 ### What it checks
 
-It looks for the vulnerabilities attackers use against AI agents: credential exposure (OWASP LLM02), excessive agency and privilege escalation (LLM06), prompt injection paths to remote code execution (LLM01), and supply-chain risk (LLM03).
+It looks for the vulnerabilities attackers use against AI agents: credential exposure (OWASP LLM02), excessive agency and privilege escalation (LLM06), prompt injection paths to remote code execution (LLM01), and supply-chain risk (LLM03). It also reads the Python and TypeScript code of your own agents (files that use LangGraph, LangChain, CrewAI, AutoGen, an Agents SDK, MCP or a model SDK) for shell calls, eval, frameworks' dangerous modes, unbounded file tools and keys written in. It checks one line at a time; it doesn't trace a value through your functions yet.
 
 | Rule | Severity | Finds |
 |---|---|---|
@@ -278,12 +308,19 @@ It looks for the vulnerabilities attackers use against AI agents: credential exp
 | TA-INJ-002 | high | A fetch or browser server holding a key |
 | TA-INJ-005 | critical | Hidden instructions in an MCP tool description (tool poisoning), with `--tools` |
 | TA-INJ-006 | high | An MCP tool that changed since your last `--tools` scan (rug pull) |
+| TA-INJ-007 | high | Private data, untrusted content and a way out in one setup (toxic flow) |
+| TA-INJ-008 | critical | Hidden instructions in a skill, CLAUDE.md, AGENTS.md or Cursor rule (invisible characters, HTML comments, credentials sent to a URL) |
 | TA-SUP-001 | medium | MCP server run with `npx …@latest` or no version pin |
 | TA-SUP-004 | high | Remote MCP over plain `http://` |
 | TA-SUP-005 | high | MCP server started with `curl … \| sh` |
 | TA-SUP-006 | medium | MCP server reached through a public tunnel (ngrok, trycloudflare) |
 | TA-SUP-007 | critical | MCP server package reported as malicious (for example `postmark-mcp`) |
 | TA-SUP-008 | high | Package name a letter or two off a well-known MCP server (typo-squat) |
+| TA-CODE-001 | critical | Agent code that runs commands through a shell (`os.system`, `shell=True`, `exec`) |
+| TA-CODE-002 | critical | Agent code that evaluates generated code (`eval`, `exec`, `new Function`) |
+| TA-CODE-003 | high | Framework's dangerous mode on (`allow_dangerous_code`, Python REPL or shell tools, code execution outside Docker) |
+| TA-CODE-004 | high | LangChain file tool without `root_dir` |
+| TA-CODE-005 | critical | Key written into agent code |
 
 It reads `~/.claude.json`, `~/.claude/settings*.json`, Claude Desktop's config, `~/.cursor/mcp.json`, Windsurf's `~/.codeium/windsurf/mcp_config.json`, Gemini CLI's `~/.gemini/settings.json`, Continue's `~/.continue/config.json`, and in the scanned folder `.mcp.json`, `.claude/settings*.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.windsurf/mcp_config.json`, `.gemini/settings.json`, `.env*` and any JSON file with an `mcpServers` key.
 
@@ -325,7 +362,7 @@ More detail: [Security](https://www.traxagent.io/security?ref=github-plugin) · 
 |---|---|
 | `/spend-audit` command | Local Claude Code cost report from your session logs. No account, nothing sent |
 | `/connect-local` command | Connect TraxAgent without handing over an admin key: [`collector/traxagent_sync.py`](collector/) (in this repository, outside the plugin folder) reads your Anthropic and OpenAI usage on your computer and sends only counts and dollars, with an upload token. Plain Python, standard library only; add `--dry-run` to read the file before anything is sent |
-| [`scan/`](scan/) | TraxAgent Scan CLI (`traxagent scan`): 23 YAML rules for keys, permissions, injection paths and unpinned servers, with text, JSON and SARIF output and CI exit codes. Python, PyYAML only |
+| [`scan/`](scan/) | TraxAgent Scan CLI (`traxagent scan`): 28 YAML rules for keys, permissions, injection paths, agent code and unpinned servers, with text, JSON and SARIF output and CI exit codes. Python, PyYAML only |
 | [`collector/agent-scan.py`](collector/) | Local risky-access scan of Claude Code, Cursor and MCP settings. Runs offline; `--send` adds redacted findings (rule ids and names, never values) to your AI registry |
 | `ai-spend-demo` MCP server | The same tools on a sample company, no sign-in |
 | `ai-spend` MCP server | Read-only tools: `get_spend_summary`, `get_spend`, `get_people_spend`, `list_fixes`, `get_fix_prompt`, `get_task_quality`, `get_ai_registry`, `list_api_keys`, `check_ship_policy` |

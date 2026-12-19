@@ -26,11 +26,13 @@ OpenAI SDK / Claude Code / Continue / Open WebUI
 
 https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
 
-- Monitor traffic, token usage, cost estimates, and CPU/GPU health.
+- Monitor traffic, token usage, cost estimates, and CPU/GPU health. **System** shows telemetry sources, idle pauses and per-device memory, utilization, temperature and power limits across mixed GPU vendors.
 - Historical request, usage and network queries, session lookups and model analytics use a read-only SQLite worker for file-backed deployments.
 - Track event-loop delay and request log queue pressure with [Prometheus metrics](./docs/2026_12_17_runtime_performance.md) at `/metrics`. Scrapes share database aggregates for five seconds. Queue and hardware gauges are read on every scrape.
 - Check allocated and reusable database space, WAL size, capture storage and compression savings on **System**. Use **checkpoint** there to truncate the WAL without a full database rewrite. New databases reclaim space incrementally. On upgrades, back up first and use **Compact** once during downtime to enable incremental vacuum. Allow free space for the rewrite (up to twice the database size).
 - Inspect request history with filters (all-selected-by-default multi-selects, so "every key except this one" is one click), sorting, shareable time ranges, payloads, and timing details. SQLite stores captured payloads separately from searchable metadata. New bodies of 4 KiB or more use Zstandard when it saves space (set `PAYLOAD_COMPRESSION_MIN_BYTES=0` to disable). The payload budget defaults to 30 GiB under **Settings → Logging & Privacy**. The default retention policy keeps full captures for three days, then 32 KiB previews per body through day seven and inference metadata for 30 days. Saved limits take precedence. Daily usage totals outlive raw request logs.
+- Open `/requests/:id` to see the [context rail](./docs/2026_12_18_request_context.md). It shows where time went, explains context window errors and cold starts, and links to nearby session turns or requests on the same key. With the network proxy enabled, it also shows connections from the same client within one minute. Older requests show only the timings available in the log. **Request Anatomy** breaks complete chat and Responses captures down by tools, system instructions, messages, and parameters. It shows captured sizes and approximate token counts.
+- Check **Efficiency** on request details or in **Playground → Timing** for prompt cache reuse, fresh prefill tokens and speculative draft acceptance. Model details summarize the last 30 minutes and show decode speed. [How the metrics are calculated](./docs/2026_12_18_request_context.md#inference-efficiency).
 - Download a session as JSONL or Markdown from **Export** on the session page. The browser streams the file from `/api/requests/:id/session/export?format=jsonl|md`. Copying JSONL to the clipboard is limited to 4 MiB. The menu checks loaded requests and disables raw export if an input is missing. Markdown marks incomplete captures. Affected JSONL rows include `captureWarnings` for missing or truncated bodies, including those on later pages.
 - Browse session transcripts in pages sized by decoded payload bytes. Open dashboards refresh affected captures after retention runs. An affected transcript reopens at its first page.
 - Load and unload models, inspect capabilities and history, pause inference (llama-swap v268+), and edit validated configuration.
@@ -39,7 +41,7 @@ https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
 - Log where your agents connect: llama-dash doubles as an `HTTPS_PROXY` that records each tunnel's host, port, key, duration and bytes (metadata only, no TLS interception). Off by default.
 - Route requests to local models, peers, or direct upstreams. Rewrite model names, reject requests, inject credentials or system prompts, and limit request sizes.
 - Test chat, image, speech, transcription, and realtime voice models in the playground.
-  Chat reads sampling defaults from each local model's `cmd` in the llama-swap YAML when `INFERENCE_CONFIG_FILE` is set. Use the sampling reset button to restore those defaults. The Reasoning dropdown lets you follow the model's default, turn thinking off, or turn it on with the default or a supported effort level.
+  Chat reads sampling defaults from each local model's `cmd` in the llama-swap YAML when `INFERENCE_CONFIG_FILE` is set. Use the sampling reset button to restore those defaults. The Reasoning dropdown lets you follow the model's default, request that thinking stop, or choose an effort level. If a local model lists efforts without `off` or `none`, the dropdown shows the lowest listed effort as a fallback. For example, Muse Glimmer 1.5 ignores the thinking toggle, so **Off if supported, else Low** uses Low instead of its Extra high default. Playground and model details show the levels llama-swap advertises, including for stopped models and peers. Automatic discovery can require a first load. If the catalog lacks levels, llama-dash checks only ready local models.
 
 
 
@@ -53,7 +55,7 @@ https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
       <sub><strong>Playground</strong><br />Chat against local endpoints with request/response inspection</sub>
     </td>
     <td align="center" valign="top">
-      <sub><strong>Request detail</strong><br />Routing, attribution, latency, tokens, and payload metadata</sub>
+      <sub><strong>Request detail</strong><br />Diagnosis, lifecycle, request anatomy, related requests, and payloads</sub>
     </td>
     <td align="center" valign="top">
       <sub><strong>Logs</strong><br />Raw llama-swap, proxy, and upstream streams in one viewer</sub>
@@ -127,6 +129,8 @@ The example enables `logTimeFormat: rfc3339nano` so the Logs viewer can read ori
 
 ### 3. Start the stack
 
+Both Compose files pin llama-swap **v284** by verified image digest. Set `LLAMA_SWAP_IMAGE` in `.env` to override the complete image reference. See the [upgrade and rollback guide](./docs/2026_12_18_llama_swap_v284.md) for verification steps.
+
 #### AMD / Vulkan
 
 ```bash
@@ -145,7 +149,7 @@ docker compose -f docker-compose.nvidia.yaml pull
 docker compose -f docker-compose.nvidia.yaml up -d
 ```
 
-Uses llama-swap's `unified-cuda13` image with `gpus: all`. It supports Turing (RTX 20xx, GTX 16xx) and newer GPUs. For Pascal cards such as the GTX 10xx or P40, change the llama-swap image to `ghcr.io/mostlygeek/llama-swap:unified-cuda`.
+Uses llama-swap's `unified-cuda13` image with `gpus: all`. It supports Turing (RTX 20xx, GTX 16xx) and newer GPUs. For Pascal cards such as the GTX 10xx or P40, set `LLAMA_SWAP_IMAGE=ghcr.io/mostlygeek/llama-swap:unified-cuda` and verify the image version.
 
 ### 4. Open the dashboard
 
@@ -168,6 +172,8 @@ Both setups use llama-swap's [unified containers](https://github.com/mostlygeek/
 
 ## Manual setup
 
+The performance adapter supports both llama-swap v272 and v284. Leave performance monitoring enabled for inference-host CPU, RAM and GPU readings. Local monitoring is the fallback when readings are unavailable. The config editor validates against the v284 schema. [Bare-metal upgrade and rollback steps](./docs/2026_12_18_llama_swap_v284.md#bare-metal).
+
 For an existing llama-swap instance, install **Node 26+** and **pnpm**, then run these commands from the repository:
 
 ```bash
@@ -184,6 +190,8 @@ See the [environment variables reference](https://llama-dash.dev/docs/reference/
 ## Client setup
 
 The **Connect** page has connection examples per request type (text, image, speech, transcribe, realtime, embeddings). Each type card lists the models that support it, based on llama-swap capability metadata. Pick a client (curl, Python, TypeScript, Claude Code, opencode, Home Assistant) and a model, and the snippet fills in your base URL and key. The selection lives in the URL, so links are shareable.
+
+For Claude Code OAuth, match `/v1/messages` and `/v1/messages/count_tokens` in **Policies**. Choose **direct upstream** with `https://api.anthropic.com/v1`, use `continue` and `passthrough`, and preserve client Authorization. Direct routing bypasses llama-swap and needs no peer configuration.
 
 See the [Claude Code & Anthropic passthrough guide](https://llama-dash.dev/docs/clients/claude-code) for proxy setup.
 

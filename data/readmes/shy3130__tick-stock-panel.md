@@ -4,7 +4,7 @@
 
 # <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/logo-dark-title.svg"><img src="./brand/logo-title.svg" width="32" alt=""></picture> Tick Stock Panel
 
-**自托管 · 零运维 · 核心能力全部开放成接口的可扩展 A 股量化工作台**
+**支持自托管、开放接口与插件扩展的 A 股量化研究工作台**
 
 [![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-tsp.shy313.com-8B5CF6?style=for-the-badge&labelColor=181717&logo=googlechrome&logoColor=white)](https://tsp.shy313.com/)
 
@@ -281,7 +281,7 @@ git fetch origin && git reset --hard origin/main
 
 ## 文档与社区
 
-[操作说明书](./操作说明书.md)　 [功能手册](./docs/features.md)　 [完整文档索引](./docs/README.md)　 [0.5.2 版本说明](./docs/release-v0.5.2.md)　 [贡献指南](./CONTRIBUTING.md)　 [版本记录](https://github.com/shy3130/tick-stock-panel/releases)
+[操作说明书](./操作说明书.md)　 [功能手册](./docs/features.md)　 [完整文档索引](./docs/README.md)　 [0.5.3 版本说明](./docs/release-v0.5.3.md)　 [贡献指南](./CONTRIBUTING.md)　 [版本记录](https://github.com/shy3130/tick-stock-panel/releases)
 
 <a id="community"></a>
 <a id="️-支持与交流"></a>
@@ -299,7 +299,7 @@ git fetch origin && git reset --hard origin/main
 
 </details>
 
-联系邮箱 shy3130@qq.com。[项目网站](https://tsp.shy313.com/)　 [LINUX DO 社区](https://linux.do)
+[问题反馈](https://github.com/shy3130/tick-stock-panel/issues)　 [LINUX DO 社区](https://linux.do)
 
 <a id="license"></a>
 <a id="-license"></a>
@@ -318,4 +318,6 @@ TSP 工作台采用 [MIT 许可](./LICENSE)。分发副本或实质部分须保�
 
 TSP 的 MIT 许可不覆盖另行授权的组件。应用内可在「设置 → 关于 → 查看许可」核对说明。
 
-本项目面向学习与量化研究，回测结果不代表未来收益，不构成投资建议。使用数据前请阅读供应商条款。[TickFlow](https://tickflow.org/auth/register?ref=V3KDKGXPEA) · [fuyao](https://fuyao.aicubes.cn/docs/api-reference/)
+本项目面向学习与量化研究，回测结果不代表未来收益，不构成投资建议。工作台许可不包含第三方行情或公告的采集、复制和再分发权。使用前请按用途核对来源条款，向外部 AI、Webhook 或其他用户发送数据前还需核对传输权限。详见 [ETF 联网与本地归档](./docs/configuration.md#五档与分红自动同步)。
+
+数据服务入口包括 [TickFlow（推广链接）](https://tickflow.org/auth/register?ref=V3KDKGXPEA) · [fuyao](https://fuyao.aicubes.cn/docs/api-reference/)

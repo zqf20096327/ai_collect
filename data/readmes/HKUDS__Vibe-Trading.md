@@ -81,7 +81,9 @@
 </p>
 
 ## 📰 News
-- **2026-12-19** 🔎 **Paper reviews and IBKR fill corrections** — Compare two [project reviews](guides/research.md#check-paper-evidence-and-performance) to see how many trading sessions Paper confirmed between them. If earlier records changed, the comparison flags the difference and keeps both snapshots intact. Query [IBKR](guides/portfolio-and-brokers.md#trading-connectors-fastest-path) with `--include-executions` and an order filled in three parts shows three IDs. A correction lists the latest revision and the IDs it replaced. Two simultaneous confirmations of the same live trading proposal can activate only one mandate.
+- **2026-12-19** 🚀 **[v0.1.21](https://github.com/HKUDS/Vibe-Trading/releases/tag/v0.1.21) — A rebuilt research and trading engine.** `pip install -U vibe-trading-ai==0.1.21`
+  - [The cleanup is complete. External pull requests are welcome again.](CONTRIBUTING.md)
+  - **Paper reviews and IBKR fill corrections** — Compare two [project reviews](guides/research.md#check-paper-evidence-and-performance) to see how many trading sessions Paper confirmed between them. If earlier records changed, the comparison flags the difference and keeps both snapshots intact. Query [IBKR](guides/portfolio-and-brokers.md#trading-connectors-fastest-path) with `--include-executions` and an order filled in three parts shows three IDs. A correction lists the latest revision and the IDs it replaced. Two simultaneous confirmations of the same live trading proposal can activate only one mandate.
 
 - **2026-12-18** 📈 **Alpha Zoo V2 and Backtest V2, from rankings to fills** — Pick two factors in [Alpha Zoo](guides/research-lab.md#from-alpha-zoo-to-a-saved-cash-portfolio), rank six US stocks each week and hold the top two. In a [daily backtest](guides/research-lab.md#use-the-paper-ledger-for-a-python-stock-strategy), signals from the close drive orders at the next open. Cap each order at 5% of average daily volume over the past 20 sessions, then compare target positions with simulated fills, fees and slippage. Check out-of-sample returns in [Research Lab](guides/research-lab.md#train-select-freeze-test) before starting a Paper account with the same strategy.
 
@@ -329,6 +331,12 @@ Yahoo `4H`/`4h` requests aggregate hourly OHLCV into four-hour bars aligned to U
 
 Risk X-Ray includes `risk_contributions` in the Agent tool response and saved JSON/Markdown reports. Components use `weight × Cov(asset return, portfolio return) / portfolio volatility`, with the same sample and annualization as total volatility. Each `assets` row names its `symbol`; `risk_contribution` is annualized decimal volatility and `contribution_pct` is in percentage points. They add up to total volatility, not portfolio return. A hedge can have a negative risk share, and another holding can exceed 100%; shares are unavailable for zero volatility or an insufficient sample. This is a historical weighted-basket diagnosis, not realized PnL attribution or a forecast. The `portfolio_risk_xray` tool does not request prices for symbols with an explicit zero weight or include them in the sample.
 
+### Options Lab
+
+Observed-slice diagnostics use your spot price and continuously compounded risk-free rate and dividend yield to reconstruct European call model prices. They check vertical spread bounds and butterfly convexity within each observed expiry, report incomplete or unavailable coverage, and show up to 20 findings without reducing the check counts. The grid is unchanged. Use the read-only `quantlib_call` function `volatility.diagnose_iv_surface` or `POST /options/volatility-surface/diagnostics` with the same observations and decimal rates. These are model-price checks, not executable quotes or trading advice.
+
+See the [model scope and example](agent/src/skills/options-advanced/SKILL.md#volatility-surface).
+
 ### Accounts and trading
 
 | Feature | What you can do |
@@ -522,15 +530,24 @@ Vibe-Trading is part of the **[HKUDS](https://github.com/HKUDS)** agent ecosyste
 
 ## 🗺 Roadmap
 
-| Area | Available now | Next |
-|---|---|---|
-| Paper trading | Daily accounts persist cash, fills and NAV between sessions. A separate simulation replays an A-share session in five-minute steps. | Opt-in volume-share matching ([#2128](https://github.com/HKUDS/Vibe-Trading/pull/2128), draft). |
-| Research | Run cards record metrics and evidence for a completed backtest. Research projects keep ideas, versioned notes (structured financial facts included) and the runs behind them across sessions. | Regime evidence from holdout, shadow and live stages; only backtest evidence is computed today. |
-| Options Lab | Explore multi-leg payoffs, Greeks and spot × IV scenarios; edit IV grids and check observed slices for model-price inconsistencies at `/options`. | These checks do not calibrate or certify an arbitrage-free surface. |
+### H1 2027 · Draft
 
-Observed-slice diagnostics use your spot price and continuously compounded risk-free rate and dividend yield to reconstruct European call model prices. They check vertical spread bounds and butterfly convexity within each observed expiry, report incomplete or unavailable coverage, and show up to 20 findings without reducing the check counts. The grid is unchanged. Use the read-only `quantlib_call` function `volatility.diagnose_iv_surface` or `POST /options/volatility-surface/diagnostics` with the same observations and decimal rates. These are model-price checks, not executable quotes or trading advice.
+**From a financial agent to an investment workspace**　Individuals and teams can follow markets, research investments, track positions and trade in one place.
 
-See the [model scope and example](agent/src/skills/options-advanced/SKILL.md#volatility-surface).
+Colored squares show when work takes priority. Milestones may change.
+
+| Product area | Jan | Feb | Mar | Apr | May | Jun |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Workspace**<br>Arrange quotes, positions and research panels. Select a chart to give the agent context for your question. | 🟧 | 🟧 | 🟧 |  |  |  |
+| **Personal Agent**<br>Remember preferences and past decisions, monitor holdings and flag assumptions worth revisiting after major events. |  | 🟧 | 🟧 | 🟧 |  |  |
+| **Connected Apps**<br>Start research on a computer and read results on a phone. Open a notification to ask a follow-up in the same task. |  |  | 🟧 | 🟧 | 🟧 | 🟧 |
+| **Team Mode**<br>Edit research together, annotate evidence and track revisions. Share findings while keeping accounts and trading permissions separate. |  |  |  | 🟧 | 🟧 | 🟧 |
+| **Open Financial Data**<br>Cross-check free quotes and public filings. Aim for the accuracy and timeliness of paid feeds without requiring subscriptions where possible. | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
+| **Real-time Voice**<br>Ask for charts, check positions or place orders. Interrupt or correct a request at any time. The agent clarifies ambiguous instructions and keeps live trades within authorized risk limits. | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
+
+- **End of February · Workspace preview**　Customize the layout, call up a chart by voice and ask about selected prices.
+- **End of April · Personal Agent across devices**　Follow a watchlist and ask follow-up questions from a phone alert.
+- **End of June · Team preview**　Review a report together while each person controls their own accounts and trading permissions.
 
 ## Citation
 
@@ -550,13 +567,42 @@ If you use Vibe-Trading in your research, please cite the technical report.
 
 ## Contributing
 
-Pick a [good first issue](https://github.com/HKUDS/Vibe-Trading/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or open an issue to discuss a larger change. The [contributing guide](CONTRIBUTING.md) covers local setup and checks to run before opening a pull request.
+**The cleanup is complete. External pull requests are welcome again.** Thanks to everyone who reports and fixes bugs.
+
+**Bug fixes come first.** Submit a focused PR directly without prior approval. Include reproduction steps and a regression test. A reproducible issue helps even if you have no fix yet.
+
+We also welcome repairs to existing data sources, compatibility fixes and performance improvements. Measure performance before and after on the same workload.
+
+**We only accept new features in the six roadmap areas above.** Open an issue with the use case and scope. Wait for @warren618 to confirm the direction and mark it `accepted` before starting work. This also applies to new markets, brokers, factors and data sources.
+
+[Contributing guide](CONTRIBUTING.md) · [Report an issue](https://github.com/HKUDS/Vibe-Trading/issues/new/choose)
 
 ## Contributors
 
 Thank you to everyone who has contributed to Vibe-Trading.
 
-### v0.1.20 contributors
+### v0.1.21 contributors
+
+Thank you for the reports, reproductions and fixes behind this release.
+
+- [@warren618](https://github.com/warren618) — [v0.1.21](https://github.com/HKUDS/Vibe-Trading/compare/v0.1.20...v0.1.21)
+- [@xxxGameLifexxx](https://github.com/xxxGameLifexxx) — SEC filing dates, options fills, attribution, intraday data and session recovery ([#2529](https://github.com/HKUDS/Vibe-Trading/issues/2529), [#2539](https://github.com/HKUDS/Vibe-Trading/issues/2539), [#2551](https://github.com/HKUDS/Vibe-Trading/issues/2551), [#2560](https://github.com/HKUDS/Vibe-Trading/issues/2560))
+- [@he-yufeng](https://github.com/he-yufeng) — Alpha Zoo universes, memory, research projects and IBKR reproduction ([#2447](https://github.com/HKUDS/Vibe-Trading/issues/2447), [#2520](https://github.com/HKUDS/Vibe-Trading/issues/2520), [#2523](https://github.com/HKUDS/Vibe-Trading/issues/2523), [#2564](https://github.com/HKUDS/Vibe-Trading/issues/2564))
+- [@Shizoqua](https://github.com/Shizoqua) — Multilingual recall, compaction and stream handling ([#2489](https://github.com/HKUDS/Vibe-Trading/issues/2489), [#2491](https://github.com/HKUDS/Vibe-Trading/issues/2491), [#2493](https://github.com/HKUDS/Vibe-Trading/issues/2493))
+- [@zhiwuyazhe-fjr](https://github.com/zhiwuyazhe-fjr) — Paper NAV, options exports and SEC excerpts ([#2465](https://github.com/HKUDS/Vibe-Trading/issues/2465), [#2484](https://github.com/HKUDS/Vibe-Trading/issues/2484), [#2485](https://github.com/HKUDS/Vibe-Trading/issues/2485), [#2488](https://github.com/HKUDS/Vibe-Trading/issues/2488))
+- [@chaitanya0305](https://github.com/chaitanya0305) — Valuation, mixed trading calendars and forex margin ([#2514](https://github.com/HKUDS/Vibe-Trading/issues/2514), [#2515](https://github.com/HKUDS/Vibe-Trading/issues/2515), [#2516](https://github.com/HKUDS/Vibe-Trading/issues/2516))
+- [@alexwan02](https://github.com/alexwan02) — Strategy decay horizons and benchmark universes ([#2427](https://github.com/HKUDS/Vibe-Trading/issues/2427), [#2428](https://github.com/HKUDS/Vibe-Trading/issues/2428), [#2471](https://github.com/HKUDS/Vibe-Trading/issues/2471))
+- [@kevi726n-del](https://github.com/kevi726n-del) — Alpha Zoo universe registry ([#2428](https://github.com/HKUDS/Vibe-Trading/issues/2428))
+- [@78k4srcz95-bit](https://github.com/78k4srcz95-bit) — Instrument resolution in research teams ([#2512](https://github.com/HKUDS/Vibe-Trading/issues/2512))
+- [@JimmyJiang086](https://github.com/JimmyJiang086) — Startup network probes ([#2178](https://github.com/HKUDS/Vibe-Trading/issues/2178))
+- [@BC8](https://github.com/BC8) — Python installation compatibility ([#2472](https://github.com/HKUDS/Vibe-Trading/issues/2472))
+- [@anh-nguyenn](https://github.com/anh-nguyenn) — China futures commission calculations ([#2502](https://github.com/HKUDS/Vibe-Trading/issues/2502))
+- [@huiihao](https://github.com/huiihao) — UTF-8 Research Lab jobs ([#2495](https://github.com/HKUDS/Vibe-Trading/issues/2495))
+- [@RubberDuck-OpenSourceTeam](https://github.com/RubberDuck-OpenSourceTeam) — Intraday holding periods ([#2483](https://github.com/HKUDS/Vibe-Trading/issues/2483))
+- [@ulf63](https://github.com/ulf63) — IBKR compatibility report ([#2564](https://github.com/HKUDS/Vibe-Trading/issues/2564))
+
+<details>
+<summary>v0.1.20 contributors</summary>
 
 - @he-yufeng — 49 PRs: Research Lab cost and walk-forward studies on a finished backtest's sealed inputs, with warm-up bars kept out of scoring, saved benchmark prices, full-precision replays, out-of-sample and per-fold CSV exports, batch replay status and recovered worker reports (#2260/#2298/#2335/#2342/#2365/#2371/#2374/#2377), frozen studies that replay their saved fundamentals and events (#2296), research revision comparison and export (#2168/#2170/#2189), an Options Lab implied-volatility grid with slice diagnostics (#2172/#2186/#2209) and strategies compared on one grid with exports (#2199/#2201/#2242/#2318/#2319/#2349/#2434), Risk X-Ray drawdown periods, per-holding volatility contributions and correctly dated drawdowns (#2207/#2204/#2415/#2429), return-distribution shape metrics (#2264), `paper_trade_reconcile` and replayed paper cancellation schedules (#2197/#2210), one provider catalog for Agent, CLI, Web, Swarm and Desktop (#2236), Claude CLI verbose JSON results (#2324), chat models that close their own async connections (#2255), the newest read result kept through compaction (#2452), Swarm layer deadlines and run-index cleanup (#2285/#2279), Tencent and Eastmoney series, US multi-class symbol search and `--session-chat` resume (#2268/#2266/#2270/#2249), backtest fixes for crypto funding settlements, signed-price benchmarks, filtered-out symbols, `allow_nonpositive_prices` at load time, Strategy Comparison drawdown ranking and an early `btc-usdt` refusal (#2322/#2292/#2301/#2294/#2280/#2258/#2314), factor attribution's first-bar benchmark return and time-ordered combination weights (#2432/#2418), and strategy-store updates read inside their write transaction (#2278)
 - @Shizoqua — 18 PRs: reads that run again after a write, with memory saves leaving cached reads alone (#2411/#2310), the final-answer retry for an empty last reply (#2423), compaction on Gemini's context-overflow error (#2360), cross-process `--swarm-cancel` (#2308), memory saves that can be retried, relevant auto-recalls counted as used and non-Latin memory search (#2413/#2409/#2424), truthful stop reports, full session message counts and partly failed PDF OCR flagged `degraded` (#2284/#2326/#2231), `weights_source` for weight mappings (#2368), sentiment words next to typographic quotes and dashes (#2362), and Feishu, Mochat, Napcat and same-named-attachment channel fixes (#2251/#2283/#2230/#2250/#2307)
@@ -592,6 +638,8 @@ Thank you to everyone who has contributed to Vibe-Trading.
 - @anh-nguyenn — Sharpe and information ratio reported as 0.0 for a run with no return dispersion (#2288)
 - @Staniell — the MT5 backtest loader using the configured `symbol_suffix` (#2387)
 - @hnq-ai — wiki articles declaring the URL Cloudflare Pages serves (#2256)
+
+</details>
 
 <details>
 <summary>v0.1.19 cycle contributors</summary>
@@ -687,16 +735,4 @@ Thank you to everyone who has contributed to Vibe-Trading.
 <details>
 <summary>v0.1.15 cycle contributors</summary>
 
-- @Shizoqua — 28 PRs: NaN propagated through 16 GTJA and Alpha101 alphas instead of fabricated values (#1371/#1372/#1373/#1374/#1379/#1380/#1381/#1382/#1383) and Alpha Zoo returns no longer forward-filling gaps (#1172), missing-price gaps preserved in the SDM template and cross-market volatility weights (#1397/#1398), multi-factor and social-media factor evaluation fixes (#1399/#1400), walk-forward ML training without future-label leakage (#1392), China futures product codes parsed for digit-prefixed, month-code-colliding and lower-case symbols (#1369/#1389), composite sub-engines synced before every dispatch (#1370), per-regime position sizing in strategy discovery (#1368), MCP goal sessions isolated per connection with current-goal defaults (#1173/#1331), Codex token usage and model metadata (#1334/#1348), and swarm cancellation reaching the in-flight worker (#1175)
-- @he-yufeng — 26 PRs, mostly fail-closed live trading and backtest semantics: broker API errors and error envelopes fail closed in position reads and the halt sweep (#1212/#1232), the flatten latch persists across restarts (#1233), market-triggered ticks skip closed markets (#1253) and buy-limit orders are sized at the worse of quote and limit (#1312); the price-adjustment caliber stamped on served frames (#1317) with adjusted Yahoo prices (#1287), unresolved symbols retried down the fallback chain (#1288) and the stooq anti-bot challenge flagged (#1342); short option legs holding margin (#1306), perpetual funding settled by bar span (#1307), A-share and India rules enforced through composite state (#1309) and halted positions marked at the last traded close (#1332); Shadow Account PnL, attribution, FIFO short lots and cache keys (#1217/#1310/#1311/#1314); and each monitor's latest verdict rendered on the list (#1156)
-- @cgycorey — 23 PRs: UK (LSE `.L`) equity support (#1206), swarm replay/resume of failed runs keeping completed artifacts (#1158), market-data validation of codes, dates and sources with aligned FX/index search and fetch (#1185/#1316), dotted US class shares routed as US equity (#1351), backtest execution fixes — requested targets separated from executed fills, 1x shorts liquidated, option signals filled on the next bar, default IV for HV warm-up and over-committed baskets scaled (#1281/#1298/#1299/#1305/#1344); live halt-sweep envelopes, per-episode latches and MCP buy-limit sizing (#1244/#1254/#1361); grounding clause and metric-table gates (#1326/#1338/#1375/#1378); the registry NaN contract on declared dependencies (#1377); compaction sized by tool-call arguments (#1352); and report audits that fail closed when nothing was verified (#1362)
-- @santhreal — 16 PRs extending the quant library: factor risk decomposition, event-study rank and sign tests, OU calibration, drawdown analytics, barrier options, single-name CDS, key-rate duration, IC time series, Vasicek credit loss and group-purged CV (#1159–#1168), Heston pricing, HRP allocation, copulas and market microstructure (#1195–#1198), finite-difference barrier Greeks (#1203), and multi-segment test sets in cross-validation (#1204)
-- @AirHua-byte — multi-file drag-and-drop and paste uploads (#1179), interrupted replies recovered after a service restart (#1180), shared HTTP clients preserved during cleanup (#1182), agent-confirmed scheduled research tasks (#1187), persisted Feishu QR login credentials (#1188), explicit market context kept in grounding (#1269), and the offline harness artifact verifier (#1271)
-- @lorenzozanee — silent order-plan rejections surfaced through an `_on_plan_rejected` hook (#1245), the temperature self-heal on the OpenAI-compatible path (#1246), escalating stream retry delays that honour Retry-After (#1247), USD-M tolerance calibration (#1248), FMP's Stable endpoint with no silent fallback for an explicit source (#1276), adjusted prices on the FMP and Tiingo paths (#1320), and EPERM handled in desktop updater shutdown checks (#1284)
-- @goatyyc — the read-only multi-broker portfolio dashboard and connection framework (#1072) with connector onboarding contracts (#1250), IBKR official MCP OAuth with verified read tools (#1190), and an isolated portfolio OAuth reconnect lifecycle with classified failures (#1211/#1251)
-- @saju01 — the agent loop keeping tool results the model still needs (#1341), compacted results reconciled by exact call identity (#1358), and grounding that no longer reads percentage-point deltas as quoted prices (#1346/#1357)
-- @aminak58 — symbol identity for bare joined crypto pairs (#1265), FX, metals and futures (#1280), and spot-gold aliases (#1282)
-- @averatec0773 — the Anthropic static prefix cached with cache usage recorded (#1366), relocated `extra_body.temperature` stripped in the Anthropic self-heal (#1330), and an attempt start persisted so the elapsed clock survives navigation and reload (#1340)
-- @Elfsa-Miranda — Alpaca submissions owned before broker writes, then recovered by exact client id and exact fills across restarts (#1213/#1221/#1222)
-- @ethanstoner — skill-relative reference links resolved in `read_file` and on GitHub (#1252/#1328), and strategy-store history that is really newest first (#1347)
-- @iagop03 — Web UI fixes: a stale `streamingSessionI
+- @Shizoqua — 28 PRs: NaN propagated through 16 GTJA and Alpha101 alphas instead of fabricated values (#1371/#1372/#137

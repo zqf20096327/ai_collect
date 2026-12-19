@@ -1,0 +1,284 @@
+# Loom
+
+Loom is a lightweight, fast LLM training library for [Spindle](https://github.com/modal-labs/spindle) focused on multi-LoRA.
+
+<p align="center">
+  <a href=".github/assets/loom-training-performance-mfu.png" title="View the full chart with model FLOP utilization (MFU)">
+    <img src=".github/assets/loom-training-performance.png" alt="Loom achieved 1.24× to 10.77× Megatron’s throughput per GPU across 11 LoRA and full fine-tuning benchmarks. Peak memory varied by model.">
+  </a><br>
+  <sup><em>Performance comparison of Loom with Megatron. See the <a href="loom/models/README.md">models page</a> for a full list of supported models.</em></sup>
+</p>
+
+## Design principles
+
+- Only support FSDP, EP (MoonEP-style) and CP (AllGather-KV).
+- Training is bitwise deterministic, batch-invariant, and KL0-friendly. Use SR!
+- Always LoRA-first. Run frozen base models at native precision.
+- Kernels should be fast by default, and unnecessary options can be removed.
+- Focus on Blackwell performance (B200/GB200, B300/GB300).
+
+## Getting started
+
+[`loom.Trainer`](loom/train.py) runs microbatches and updates each adapter on its own schedule. This code snippet trains a rank-32 LoRA on GPT-OSS-20B with supervised fine tuning.
+
+```python
+import torch
+from loom import Microbatch, Trainer
+from loom.models import build_model
+
+model = build_model(
+    "gpt-oss-20b",
+    weights="pretrained",
+    expert_weights="mxfp4",
+    lora_rank=32,
+)
+
+ids = torch.randint(model.vocab_size, (4, 1024), device="cuda")
+with Trainer(model) as trainer:
+    for _ in range(2):  # Accumulate two microbatches.
+        trainer.forward_backward(Microbatch(ids))
+    trainer.optim_step(lr=1e-4, max_grad_norm=1.0)
+    trainer.save_adapter("adapter")
+```
+
+### Supported models
+
+Please see the [models page](loom/models/README.md) for a list of supported models and recommended training configuration.
+
+Unlike other libraries, tuning Loom is very simple! Usually Loom gets good out-of-the-box performance with full EP, CP, and FSDP. The `modal_bench.py` script allows you to benchmark a training step at a given context length / microbatch size and inspect Perfetto traces. Then, you can set additional options like `--activation-checkpointing` and `--offload-optimizer-state` to save memory as needed.
+
+All models and configurations run with **full bitwise determinism**, **batch invariance (KL0)**, and **balanced expert routing**. We do not support any configs that intentionally lead to non-determinism or data-dependent memory usage.
+
+### Using Loom with RL libraries
+
+Loom is the native and best-supported backend for [Spindle](https://github.com/modal-labs/spindle), an open-source Tinker-compatible API that you can self host. We've measured that Loom can run multi-LoRA training [several times faster than Megatron-LM](.github/assets/loom-training-performance-mfu.png).
+
+There is also [`loom_miles`](loom_miles/README.md), a native integration with the [Miles](https://miles.radixark.com/docs) RL framework.
+
+## Advanced features
+
+### Multiple LoRA adapters
+
+Set `num_adapters` and `max_lora_rank` to reserve space, then pass one adapter index per document. Each adapter can step on its own schedule.
+
+```python
+import torch
+from loom import LoRAConfig, Microbatch, Trainer
+from loom.models import build_model
+
+model = build_model(
+    "gpt-oss-20b", weights="pretrained", expert_weights="mxfp4",
+    num_adapters=2, max_lora_rank=32,
+)
+
+ids = torch.randint(model.vocab_size, (2, 1024), device="cuda")
+batch = Microbatch(ids, adapter_slots=torch.tensor([0, 1], device=ids.device))
+with Trainer(model, lr=1e-4) as trainer:
+    trainer.add_adapter(slot=0, config=LoRAConfig(rank=16), seed=42)
+    trainer.forward_backward(Microbatch(ids))
+    trainer.optim_step(slot=0)
+    trainer.save_adapter(slot=0, directory="adapter-16")
+    trainer.remove_adapter(slot=0)
+    trainer.add_adapter(slot=0, config=LoRAConfig(rank=8, train_mlp=False), seed=27)
+    trainer.load_adapter(slot=1, directory="adapter-16")
+    trainer.forward_backward(batch)
+    trainer.optim_step()
+```
+
+Loom runs fused, CUDA-graphable, batch invariant multi-LoRA kernels.
+
+The trainer allocates FP32 parameters and optimizer state for each LoRA slot. For fixed adapters, setting `lora_adapters` to a list of `LoRAConfig` allocates exact sizes.
+
+### Full fine-tuning
+
+> [!WARNING]
+> Loom's full fine-tuning support is not as robust as other libraries, and it may not be as optimized compared to multi-LoRA yet.
+
+For [supported models](loom/models/README.md), set `lora_rank=0` and `weights="pretrained"` to fine-tune the language model.
+
+```bash
+LOOM_GPU=B300:2 uv run modal run -m modal_train::main \
+    --model qwen3.5-4b --lora-rank 0 --cp 2 --fsdp 2
+```
+
+BF16 is the default. On Blackwell, add `--training-precision mxfp8` or set
+`TrainingConfig(training_precision=DType.MXFP8)` to run the wide decoder
+projections and routed experts in MXFP8.
+
+### Image training
+
+Training vision-language models is supported. The [Qwen example](examples/image_sft.py) decodes one still image and trains a rank-32 adapter on the answer and turn ending. The vision encoder stays frozen.
+
+```bash
+uv run python -m examples.image_sft logo.png "Which logo is this?" "Ubuntu" --model qwen3.5-9b
+```
+
+Running with `torchrun --nproc-per-node=2` enables CP2 and FSDP2, plus EP2 for MoE.
+
+For any [preset with image support](loom/models/README.md), format the prompt in your application and pass 1-D token IDs with one `encoder.image_token_id` placeholder to [`VisionEncoder`](loom/models/vision.py). Supply CPU uint8 pixels in RGB or RGBA order `[C, H, W]`.
+
+```python
+from loom import Microbatch
+from loom.models.vision import VisionEncoder
+
+encoder = VisionEncoder("inkling-2-mini", device="cuda")
+ids, image = encoder.encode(prompt_ids, pixels)
+batch = Microbatch(ids[None], images=(image,))
+```
+
+Pass one [`ImageFeatures`](loom/multimodal.py) per document, using `None` for text-only documents.
+
+### Custom losses and inputs
+
+Custom losses are supported. `forward_backward(batch, loss_fn)` calls `loss_fn(output, local_batch)` after adapter grouping and CP sharding. Return a sum over valid targets, optionally with a metrics dictionary. `local_batch` holds `target_ids` and `target_mask` (`None` selects all).
+
+By default, `trainer.forward(batch)` and custom losses receive full logits without CP and next-token log probabilities with CP. Set `head_chunk_size` explicitly to select the same output in both cases. A positive value selects next-token log probabilities and `0` selects full logits.
+
+### Checkpoints
+
+`save_adapter_async()` snapshots a single adapter slot. Each rank calls save and wait in the same order.
+
+```python
+save = trainer.save_adapter_async("step-100", slot=0, optimizer_state=True)
+trainer.forward_backward(next_batch)
+trainer.optim_step(slot=0)
+save.wait()  # Files are ready. Writer errors propagate to every rank.
+```
+
+## Benchmarking
+
+Loom's benchmark replays one batch, with microbatch packing and uniform random document sizes up to the context length.
+
+```bash
+uv run python -m examples.prepare_data --context-length 32768 --cp 2 \
+    --output .bench-data/sharegpt.npz
+
+LOOM_GPU=B300:2 uv run modal run modal_bench.py \
+    --model gpt-oss-20b --weights pretrained --token-file .bench-data/sharegpt.npz \
+    --cp 2 --ep 2 --microbatch-tokens 131072 \
+    --warmup 1 --steps 2 --output result.json
+```
+
+Set `LOOM_GPU=GB200:16` to benchmark on four hosts sharing one NVLink fabric. For offline runs, set `LOOM_HF_VOLUME` to a Modal Volume containing a Hugging Face Hub cache at its root. Loom mounts it read-only and requests 320 GiB of host RAM per full GB200 or B300 node.
+
+Set `train_attn`, `train_mlp` and `train_unembed` in `--lora-adapters` to select targets. For example, `--lora-adapters '[{"rank":32,"train_unembed":false}]'` freezes the head. `attn_targets` narrows attention to the named projections, such as `["wq_a","wkv","wo_b"]` for Tinker's DeepSeek V4.1 layout.
+
+### MoE CUDA graphs
+
+Loom replays routed experts on Hopper and Blackwell, including multi-LoRA. Adapter swaps within the reserved slot and rank limits reuse the same graphs. The default limit is 16,384 tokens per GPU. Set `--moe-cuda-graph-max-tokens 0` to disable replay.
+
+We measured GPT-OSS-20B on Modal with CP2 EP2, MXFP4 experts, rank-32 LoRA and sixteen 8,192-token documents per step.
+
+| GPUs | Tokens/GPU | MoE | Peak GiB/GPU | MFU | Tokens/s/GPU | Eager tokens/s/GPU |
+| :--- | ---: | :--- | ---: | ---: | ---: | ---: |
+| 2× B300 | 4,096 | Graph | 26.8 | 21.58% | 28,130 | 13,811 |
+| 2× B300 | 8,192 | Graph | 30.7 | 28.37% | 36,983 | 27,188 |
+| 2× B300 | 16,384 | Graph | 38.3 | 33.09% | 43,123 | 40,680 |
+| 2× B300 | 32,768 | Eager | 76.4 | 37.07% | 48,316 | 48,093 |
+| 2× B300 | 65,536 | Eager | 129.0 | 38.90% | 50,698 | 50,650 |
+| 2× GB200 | 4,096 | Graph | 26.8 | 17.13% | 24,811 | 11,065 |
+| 2× GB200 | 8,192 | Graph | 30.7 | 25.45% | 36,860 | 21,642 |
+| 2× GB200 | 16,384 | Graph | 38.3 | 30.11% | 43,606 | 37,034 |
+| 2× GB200 | 32,768 | Eager | 76.4 | 33.34% | 48,279 | 48,575 |
+| 2× GB200 | 65,536 | Eager | 129.0 | 35.85% | 51,911 | 51,829 |
+
+Each pair used the same host and training state with graphs resident.
+
+## Configuration
+
+### Parallelism
+
+Loom only implements three kinds of parallelism: `cp`, `ep`, and `fsdp`. This follows a common [minimal design](https://le.qun.ch/en/blog/2026/12/10/lotus-2611-agentsys/#slide-34-minimal-by-construction) in LLM training framework design.
+
+EP requires mutual GPU peer access within each group. On two separate eight-GPU hosts, use `--ep 8 --fsdp 16` to keep routing within each host and shard expert weights across hosts. EP also uses a [MoonEP-style planner](loom/kernels/moe/peer/placement.py) to balance expert assignments across ranks without requiring a capacity factor.
+
+### Activation checkpointing
+
+`--activation-checkpointing` applies to every decoder layer. Training and benchmarks default to `preact_mxfp8` ([`ActivationCheckpointing.PREACT_MXFP8`](loom/train.py)).
+
+| Policy | What backward recomputes |
+| --- | --- |
+| `preact_mxfp8` | SwiGLU from MXFP8 gate/up values, including LoRA updates |
+| `preact_bf16` | SwiGLU from uncompressed BF16 gate/up values |
+| `layer` | Entire layer, including attention, CP communication and MoE |
+| `layer_offload` | Same replay as `layer`, with inputs saved in pinned host memory |
+
+`layer_offload` trades host memory and two transfers per saved input for lower GPU memory use. Attention residual block boundaries stay on the GPU.
+
+Both `preact_*` policies keep attention state and any routing metadata. MXFP8 compression can change SwiGLU gradients. On Blackwell, MXFP8 and FP4 peer LoRA kernels replay the down projection for router gradients. With MXFP8 saves, they retain its exact packed input.
+
+### Optimizer offload
+
+LoRA and full fine-tuning keep AdamW moments on the GPU by default. Use
+`--offload-optimizer-state` or `TrainingConfig(offload_optimizer_state=True)`
+to store them in pinned host memory between updates. FP32 master weights
+stay on the GPU. Use `--no-offload-optimizer-state` to disable offload.
+
+### Mixture of experts
+
+There is a shared MoE runner: [`build_moe_plan`](loom/layers/moe.py) selects [kernels](loom/kernels/moe/) and sets up reusable communication buffers. Pass weights to `run_moe` each time so FSDP can release them after forward.
+
+```python
+from loom.layers import build_moe_plan, run_moe
+
+plan = build_moe_plan(device, activation="swiglu")
+try:
+    output = run_moe(plan, states, expert_ids, scores, gate_up, down)
+    loss_fn(output).backward()
+finally:
+    plan.close()
+```
+
+Pass states `[T, H]`, expert IDs and scores `[T, K]`, interleaved gate/up weights `[E, 2I, H]` and down weights `[E, H, I]`. For EP, pass both `group` and `peer=MoEWorkspace(...)` to `build_moe_plan`. Compatible layers can share a plan. Close it on all ranks after the last backward pass.
+
+Hopper and Blackwell pipeline gate/up reads over NVLink. Down and input-gradient GEMMs write directly to source GPUs. Trainable MXFP8 weights need a separate return step for FP32 weight gradients.
+
+| Frozen expert format | Blackwell | Hopper |
+| --- | --- | --- |
+| BF16 | BF16 | BF16 |
+| MXFP8 | MXFP8 | Decode to BF16 |
+| NVFP4 or MXFP4 | FP4 forward, MXFP8 input gradients | Decode to BF16 |
+| FP8 with 128×128 blocks | MXFP8 if both banks convert exactly, otherwise BF16 | Decode to BF16 |
+
+### Metrics and traces
+
+SFT restores training state after warmup. Each step reports wall time, peak memory, token counts and MFU with and without padding. MFU measures [model FLOPs](loom/flops.py) per second against the GPUs’ combined [dense BF16 peak](loom/hardware.py), even for quantized runs.
+
+Custom models must implement [`flop_count(batch: FlopBatch) -> FlopCount`](loom/flops.py). Use `device="meta"` to estimate work before loading weights. Omit `lora` for full training or set `forward_only=True` for scoring.
+
+```python
+from loom import LoRAConfig
+from loom.flops import FlopBatch
+from loom.models import build_model
+
+model = build_model("gpt-oss-20b", device="meta")
+batch = FlopBatch(lengths=(8192, 16384), lora=LoRAConfig(rank=32))
+work = model.flop_count(batch)
+print(work.forward, work.backward_activation, work.backward_weight)
+```
+
+SFT traces a separate replay per rank. Open `traces/rank-0000.json.gz` in [Perfetto](https://ui.perfetto.dev/) or skip capture with `--no-trace`. Benchmarks opt in with `--trace-dir traces`.
+
+- `--trace-activities cpu,cuda` (default) records both timelines and labels GPU work. Use `cuda` for GPU events alone, without Loom labels.
+- `--trace-stacks` adds Python call sites to CPU operators.
+- `--trace-mode phases` shows microbatches and optimizer phases. The default labels layers and head chunks.
+
+## Testing
+
+```bash
+uv sync --extra dev
+uv run pytest
+uv run pytest -m 'not gpu' -n 4
+LOOM_GPU=B300:4 uv run modal run modal_test.py --shards 2 -m gpu -n 6 --maxschedchunk=1 -rs
+uv run ruff format
+uv run ruff check
+uv run ty check
+```
+
+Place `*_test.py` beside the implementation. Leave CPU tests unmarked. Mark GPU tests with `@pytest.mark.gpu` and specify hardware requirements as needed, e.g. `count=2`, `sm=(100, 103)` or `sm_min=90`. Pytest skips tests on unsupported hardware.
+
+The [Modal runner](modal_test.py) distributes tests round-robin across hosts (`--shards`, default 1). Each host requests its own `LOOM_GPU` allocation and runs `-n` pytest workers. See the [GPU CI workflow](.github/workflows/gpu.yml) for current allocations and shard counts. For a serial run, omit `--shards`, `-n` and `--maxschedchunk`.
+
+## License
+
+Loom is [MIT licensed](LICENSE). See [NOTICE](NOTICE) for third-party credits and test data.

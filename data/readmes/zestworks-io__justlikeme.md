@@ -10,7 +10,7 @@ Your agents, working just like you.<br>It learns the standards you keep repeatin
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/zestworks-io/justlikeme/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.3.0-informational"></a>
+  <a href="https://github.com/zestworks-io/justlikeme/releases"><img alt="Version" src="https://img.shields.io/badge/version-0.4.0-informational"></a>
   <a href="https://github.com/zestworks-io/justlikeme/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/zestworks-io/justlikeme/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="macOS · Windows · Linux" src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-lightgrey">
   <img alt="Node 22.13+" src="https://img.shields.io/badge/node-%E2%89%A522.13-339933?logo=nodedotjs&logoColor=white">
@@ -47,7 +47,7 @@ jlm doctor                  # checks your agents and gh, and says what to instal
 jlm ui                      # opens the app: onboarding, then the first learning run
 ```
 
-Review the suggestions in the Inbox, then Apply (or `jlm apply --dry-run` to see the diff first, `jlm apply` to write it, `jlm undo <id>` to revert).
+Review the suggestions in the Inbox (or in the terminal: `jlm review`), then Apply (or `jlm apply --dry-run` to see the diff first, `jlm apply` to write it, `jlm undo <id>` to revert).
 
 ## Privacy
 
@@ -114,6 +114,11 @@ jlm daemon             Run the background service in the foreground
 jlm status             What was learned, and whether the background service is running
 jlm doctor             Check your agents (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Kilo Code, Cline, Antigravity) and the GitHub CLI
 jlm learn              Read new sessions and learn from them now (uses your agent, like Run now in the app)
+jlm review             Go through the suggestions waiting for you: accept, edit, not now or reject, one key each
+jlm review list        List them with their ids (jlm review accept|skip|reject <id> decides one)
+jlm rules              Your accepted rules: open one to edit, hold back, send, rescope or delete (--here: only this folder's)
+jlm add "<rule>"       Add a rule of your own, accepted at once (asks for its playbook and type when not given)
+jlm config             Your settings: choose one to change it (or config list, get <setting>, set <setting> <value>)
 jlm apply --dry-run    Show what would be written to your agents
 jlm apply              Write it (prints an id for `jlm undo <id>`)
 jlm undo <id>          Revert an apply
@@ -122,9 +127,9 @@ jlm uninstall          Remove everything JustLikeMe wrote, stop it opening at lo
 jlm uninstall --keep-data   The same, but keep ~/.justlikeme (rules, playbooks, history)
 ```
 
-Every command but `daemon` takes `--json` for machine-readable output, and all take `-h` / `--help`. `jlm undo` without an id lists recent applies, and `jlm uninstall` asks first in a terminal (`--yes` skips that, and scripts need it).
+Every command but `daemon` takes `--json` for machine-readable output, and all take `-h` / `--help`, which shows that command's forms, options and keys. `jlm undo` without an id lists recent applies, and `jlm uninstall` asks first in a terminal (`--yes` skips that, and scripts need it).
 
-While the app or `jlm daemon` runs, `jlm apply` and `jlm undo` go through it. `jlm uninstall` needs it quit first. It takes out every block, rule file, project file, skill link and ignore line an apply recorded (and anything of ours the current rules would write), but only where our marker is still there: a file you have since made your own is listed as left behind, not touched. On macOS and Linux it removes the app's login item; on Windows it tells you where to turn that off. Then it prints what it removed and what it left, and the app itself you move to the Trash.
+While the app or `jlm daemon` runs, every `jlm` command that changes something goes through it. `jlm uninstall` needs it quit first. It takes out every block, rule file, project file, skill link and ignore line an apply recorded (and anything of ours the current rules would write), but only where our marker is still there: a file you have since made your own is listed as left behind, not touched. On macOS and Linux it removes the app's login item; on Windows it tells you where to turn that off. Then it prints what it removed and what it left, and the app itself you move to the Trash.
 
 ## Add an agent
 

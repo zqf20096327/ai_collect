@@ -83,6 +83,7 @@ coban approve <id> [yes|always|no]             answer it (always = the "Yes, and
 coban key <id> <keys...>                       enter esc up down tab y 1 2 ...
 coban export [--out file.md]                   history as a Markdown report (timeline, worker table, board decisions)
 coban usage                                    per-account usage, least spent first
+coban token set|ls|rm <profile>                long-lived Claude token per profile (see Accounts)
 coban doctor [--json]                          check Node, config, profile CLIs, Claude logins, socket, git (exit 1 on failure)
 coban merge <id> [--no-test] [--rm]            merge a worker's worktree branch into the current branch (undone on conflict / failing test)
 coban kill <id> [--done|--force] · coban log   every command takes --json
@@ -177,7 +178,8 @@ Config: `"notify": false` turns it off, `"notifyDelay": 30` changes the delay (s
 Optional and off by default: with it, coban sends what needs you to Telegram, and you answer from the phone. Several
 people can be linked, each in their own private chat with the bot, all with the same rights.
 The bot long-polls Telegram (no open port on the Mac); it runs inside the coban window's process, so it only answers
-while coban is open (messages sent while it was closed are dropped, never replayed).
+while coban is open (messages sent while it was closed are dropped, never replayed, unless an
+[external update source](#external-update-source-telegramsource) keeps them).
 
 **Setup (once, by you):**
 
@@ -236,6 +238,31 @@ old). Otherwise it is `~35%? 2sa` — a token estimate against a `limit5h` you c
 that account from earlier fresh samples (kept in `~/.coban/usage-calib.json`), with the server data's age — or plain
 `? 2g` when there is nothing to base it on: the 5M default never turns into a percentage. Accounts are ordered by the tighter of the two windows,
 and the orchestrator is told to give new work to the least-spent account.
+
+### Long-lived Claude tokens (`coban token`)
+
+Claude logins (`/login`) expire and need a browser to renew. `claude setup-token` prints a one-year OAuth token
+instead; Coban keeps it per profile in the secret backend (see *Secrets* below) as `claude-token-<profile>`:
+
+```sh
+claude setup-token                 # once per account (interactive: sign in as that account in the browser)
+coban token set h1                 # paste it (not echoed), or: pbpaste | coban token set h1
+coban token ls                     # h1  var · 3 gün önce kuruldu   (never the value)
+coban token rm h1                  # back to the stored /login
+```
+
+A profile whose command is `claude` and that has such a token starts with `CLAUDE_CODE_OAUTH_TOKEN` in its
+environment only (never in argv), which Claude Code prefers over the stored `/login`. A token set in the profile's own
+`env` wins; without any, an inherited `CLAUDE_CODE_OAUTH_TOKEN` is dropped for a profile with its own
+`CLAUDE_CONFIG_DIR`, so one account never runs as another. `COBAN_SECRET_*` variables are never passed to agents.
+**runAs workers** (another OS user) get no token: their wrapper takes most variables as argv, which a process list
+shows; they keep using that user's own login. `token set/rm` refuse to run inside an agent.
+
+The setup token is made for inference only, so Coban does not use it for the usage endpoint: while the account's
+`/login` is still valid the server numbers are fetched as before; once it lapses that account shows the local
+estimate (`kalıcı token: sunucu kullanımı yok, yerel tahmin`), checked again every 5 min, not counted as an error.
+`coban doctor` shows each token's age (warns after ~11 months) and, for a profile without one whose login has
+expired, suggests `claude setup-token` → `coban token set <profile>`.
 
 An account is `LİMİTLİ` (with which window and when it opens) when an agent showed a limit banner, its logs end in an
 unanswered limit error (`apiError: usage_limit_reached`), or the server reports ≥100% for 5 hours or the week.
@@ -351,7 +378,7 @@ tells it `plan reddedildi`. Only the orchestrator (or you) may propose; only you
 
 ## Gates (`coban gate`)
 
-A gate is the human's word on an irreversible step, for tools that run inside a worker (e.g. `tavan` before submitting
+A gate is the human's word on an irreversible step, for tools that run inside a worker (e.g. a release script before submitting
 for review, changing a price or buying a domain). `coban gate "<title>" [--detail-file f] [--timeout s]` opens one and
 waits: exit **0** yes, **1** no, **2** timeout (no `--timeout` waits for as long as it takes; a timed-out or Ctrl+C'd
 gate is withdrawn, so a late yes never counts). Anyone may open one (its `from` is the caller's identity, never a stated
@@ -360,6 +387,87 @@ status bar `⛔ N gate onay bekliyor`; `ctrl+b g` opens the oldest with its full
 closes without deciding. From your own terminal, `coban gate-approve <N> [yes|no]` (confirmed in the window like other
 user-rights requests, showing the hub's record of the gate). `gate_decide` is user-only: the orchestrator and workers
 get `yalnız kullanıcıdan`. When the agent that opened a gate is killed, its gates are dropped (answered no).
+
+### Gate classes and roles
+
+Every gate has a **class**: `normal` unless the opener asks for one listed in `gateClasses` (`coban gate --class prod …`;
+names are lower case, digits and `-`, at most 20; an unknown class is refused). The gate's **owner and role** are those
+of the job that opened it (its owner's `rol`, or `defaultRole` for a job with no owner; see *Roles* under
+[Running on a headless server](#running-on-a-headless-server)), never what the request says. coban never interprets
+class or role names: what `prod` means is up to you. `gatePolicy` maps role → class → rule:
+
+| rule | effect |
+|---|---|
+| `"ask"` or none | as before: the job's owner or any linked user decides |
+| `{ "ask": ["admin"] }` | only users with one of these roles decide (the coban window counts as `defaultRole`, a Telegram user as their `rol`); anyone else's answer is refused and logged, the gate stays open |
+| `"auto"` | approved at once, `by` = `policy:<rol>`; only for classes in `gateAutoAllowed` (never `normal`) |
+
+`"auto"` outside `gateAutoAllowed`, or a rule coban can't read, is treated as `{ "ask": [<defaultRole>] }` (with no
+`defaultRole` nobody can approve it; it can still be withdrawn or time out) and is reported as a warning when the config
+is loaded. A socket caller without an agent token (`anon`) never gets an automatic yes. The other settings:
+
+- `gateNotify`: roles whose linked users get one Telegram line for each automatic approval and for each reported result.
+- `gateHumanOnly`: classes that need a person's yes: a `policy:` yes on them is not claimable (`gate_claim` → `insan`)
+  and is not run by `gateRun`.
+- `gateClaimMaxAgeMs`: how old a yes may be when it is claimed (default 15 minutes).
+- `gateRun`: the executor for approved commands of `runAs` owners (below).
+
+```json
+{
+  "defaultRole": "admin",
+  "gateClasses": ["prod", "danger"],
+  "gatePolicy": {
+    "admin":  { "prod": "auto",                "danger": { "ask": ["admin"] } },
+    "member": { "prod": { "ask": ["admin"] },  "danger": { "ask": ["admin"] } }
+  },
+  "gateAutoAllowed": ["prod"],
+  "gateHumanOnly": ["danger"],
+  "gateNotify": ["admin"],
+  "gateClaimMaxAgeMs": 900000,
+  "gateRun": { "cmd": ["/usr/local/bin/coban-gate-run"], "cwd": "/var/lib/coban-gate", "timeoutMs": 1800000 },
+  "telegram": {
+    "users": [
+      { "ad": "alice", "chatId": 111111111, "rol": "admin" },
+      { "ad": "bob", "chatId": 222222222, "rol": "member", "runAs": "sudo -n -u bob -- /usr/local/bin/coban-worker" }
+    ]
+  }
+}
+```
+
+Here alice's `prod` steps go through at once (and admins are told), bob's `prod` steps wait for an admin, and `danger`
+always waits for an admin's own yes.
+
+**The command a gate approves.** `coban gate "<title>" --class prod --run-json '["deploy","web","--ref","3f2a…"]'`
+freezes the exact argv in the gate: the approver sees it verbatim as one shell line, and a yes is a yes for that argv
+only. It must be a non-empty array of strings, at most 4 KB as JSON, without control or invisible characters, and with
+nothing redaction would mask (a secret in argv would end up on a phone and in logs: such a gate is not opened).
+`--json` prints `{ seq, decision, by?, run?, result? }`; the exit codes stay 0 yes, 1 no, 2 timeout.
+
+**`gateRun`.** A worker running as another OS user (`runAs`) must not run its approved command with anyone else's
+rights. For such an owner, a gate with a command opens only if `gateRun` is set and the rule names approving roles (or
+is `"auto"`); after the yes coban itself runs `<cmd…> <seq> -- <run…>`: no shell, in the fixed absolute `cwd` (never the
+worker's directory), with a clean environment (`PATH`, `HOME`, `LANG` and `COBAN_SOCK` = the main socket), and kills
+its process group after `timeoutMs` (default 30 minutes). It is not run when the owner approved their own command or
+when a `gateHumanOnly` class got only a `policy:` yes. `coban gate` then waits for the run too and prints its exit code
+and the last 8 KB of its output (redacted) — in `--json` as `result: { code, out }` (`code` is `null` when it was killed
+or could not start). An execution failure still exits **0** (the gate was approved): read `result.code`. Owners without
+`runAs` run their approved command themselves.
+
+**`gate_claim` / `gate_report` (socket).** The socket speaks one JSON line per request,
+`{"token": "<COBAN_TOKEN or empty>", "method": "…", "params": {…}}`, answered by `{"ok": true, "result": …}` or
+`{"ok": false, "error": "…"}`. A tool that performs an approved step (the `gateRun` executor, or a deploy script an
+owner runs) proves the yes before acting, on the **main socket only** (the `workerSocket` doesn't offer these calls):
+
+- `gate_claim` `{ seq, cls, runSha }` → `{ owner?, rol?, by?, agent, decidedAt }`. `runSha` is the hex sha256 of
+  `JSON.stringify(run)` — the compact JSON of the argv, e.g. `printf '%s' '["deploy","web"]' | sha256sum`. A claim
+  succeeds **once**, for a yes on that class and exactly that argv, no older than `gateClaimMaxAgeMs`. A refusal's
+  error is one word: `yok` (unknown gate), `karar` (not a yes, or not decided yet), `sinif` (other class), `komut`
+  (other command), `kullanildi` (already claimed), `sure` (too old), `insan` (`gateHumanOnly` class approved by policy).
+  Every claim and refusal is a feed and history line.
+- `gate_report` `{ seq, ok, summary, undo?, ms? }`, once per claimed gate: the result goes to the feed, history, the
+  gate's owner and the `gateNotify` roles (`🛠 [bob · w1 · g7] deploy web … · ✓ 2m · geri al: …`). A claimed gate with no
+  report after 2 hours gets one `g<N> sonuç bildirilmedi` line. From a shell:
+  `coban gate-report <seq> --ok|--fail --summary "<summary>" [--undo "<how to undo>"] [--ms n]`.
 
 ## Keeping context small
 
@@ -382,6 +490,201 @@ chat are forwarded when the agent asks for them.
 `ctrl+b` then: `c` input line · `y`/`a`/`r` approve / always / reject · `i` next approval · `p`/`P` approve / reject the pending plan · `g` open the oldest gate (`y`/`n`) · `n` new agent · `1-9` select · `j`/`k` next/prev · `o` orchestrator · `m` board panel ·
 `l` toggle feed · `←`/`→` (or `<`/`>`) widen / narrow the chat, arrows repeat for a second without `ctrl+b` (saved as `chatWidth`, 0.3-0.6; the `l` feed toggle is saved as `feedHidden`) · `[`/`]` narrow / widen the feed, `=` reset widths · **drag** the borders between feed│graph│chat with the mouse (hover highlights, live redraw, saved as `feedWidth`/`chatWidth`; columns keep minimum widths) · `s` select mode (release the mouse to copy text) · `u` next unread · `x` close agent · `q` quit ·
 `ctrl+b` send a literal ctrl+b.
+
+## Running on a headless server
+
+coban runs on Linux too; nothing here is specific to one setup. The examples use two people, `alice` (who runs coban)
+and `bob`.
+
+**Secrets.** The Telegram bot token (`coban/telegram-bot`) is read from a secret backend picked by `COBAN_SECRETS`:
+
+| `COBAN_SECRETS` | where the secret `<name>` lives | default on |
+|---|---|---|
+| `keychain` | macOS login Keychain, service `<name>` | macOS |
+| `file` | `$COBAN_SECRETS_DIR/<name>` (default `~/.config/coban/secrets/<name>`) | every other system |
+| `env` | `COBAN_SECRET_<NAME>` (`/`, `.`, `-` → `_`, upper case), e.g. `COBAN_SECRET_COBAN_TELEGRAM_BOT` | — |
+
+A file secret is used only if it is a regular file (no symlink), owned by the user running coban, and not readable or
+writable by group or others (`0400` or `0600`); otherwise it is refused as `izin yanlış` and the value is never read.
+Names are lower case `[a-z0-9._-]` path segments, no `..`. `coban doctor` shows the backend, the directory and the
+command that stores a missing secret, e.g.:
+
+```sh
+install -d -m 0700 ~/.config/coban/secrets/coban
+install -m 0400 /dev/stdin ~/.config/coban/secrets/coban/telegram-bot   # paste the token, then ctrl+d
+```
+
+The directory may also be filled by something else (a provisioning job writing `/run/…/alice/`): point
+`COBAN_SECRETS_DIR` at it; the same ownership and mode rules apply to each file.
+
+**Accounts and limits.** Without a Keychain, Claude Code keeps its login in `$CLAUDE_CONFIG_DIR/.credentials.json`
+(`~/.claude/.credentials.json` without one). coban only reads it for the usage call and never refreshes the token; a
+missing or unreadable file makes that account read `?`. Log in once per config dir on the server with `claude` (it
+prints a link to open in your own browser). For Codex profiles, `coban usage` and the status bar read the newest
+`rate_limits` record Codex writes to `$CODEX_HOME/sessions/YYYY/MM/DD/*.jsonl` (default `~/.codex`), read-only and
+shown with its age like any other stale figure (`~38%? 2sa`).
+
+**Telegram.** Only one process may long-poll a bot. If Telegram answers `409` (the bot is already being polled
+elsewhere), the bridge shuts down for good on this machine and says so (`bot başka bir yerde dinleniyor (409)`); stop
+the other coban and restart this one. To keep a second machine (say a laptop) from competing with the server, set
+`"telegram": { "enabled": false, … }` there: the linked users stay in its config, but no bridge starts. Without a
+desktop (anything but macOS) the notices that would be desktop notifications go as one line through the bridge to the
+first user in `telegram.users`; `"notify": false` turns both off.
+
+**Heartbeat.** While coban runs it writes the current time (ms since epoch) to `~/.coban/kalp` once a minute (atomic,
+`0600`; `COBAN_HEARTBEAT` changes the path). It is left in place on exit: a monitor that alarms when the file's
+timestamp is older than a few minutes catches a crashed or hung coban.
+
+**Roles.** A linked person may carry a `rol` (lower case, digits, `-`, at most 20). Their jobs' workers get it as
+`COBAN_ROL`, and the owner's name as `COBAN_SAHIP`; both are written to history. `defaultRole` is the role of jobs with
+no owner (started from the TUI or the machine itself); an owner without `rol` has none. coban only carries role names:
+what a role may do is up to the wrapper, the hooks or the tools that read them.
+
+**Workers as another OS user (`runAs`).** A linked person's workers can be started through a wrapper command that
+switches to another OS user. coban runs `<runAs> <cwd> env K=V… -- <cmd…>`, passing only the worker's own variables
+(`COBAN_AGENT`, `COBAN_SOCK`, the profile's `env`, `COBAN_SAHIP`, `COBAN_ROL`); the wrapper should check them again
+before it `exec`s. argv shows in a process list, so `COBAN_TOKEN` is not among them: coban puts it in the wrapper's
+environment instead, and profile `env` keys that look like secrets (`TOKEN`, `SECRET`, `KEY`, `PASSWORD` in the name)
+are left out of argv with a one-time warning. Such a worker can't open coban's `0600` socket, so `workerSocket` is required: a second
+socket that accepts only runAs workers' tokens (no `anon`, no user-only or privileged calls), for messaging and
+reading. On it each worker sees only its own owner's jobs and shared notes. In a runAs job coban never runs a command
+as itself in the worker's directory: `--worktree`, `--verify` and merges are refused, and a handoff note carries no
+git data.
+
+```json
+{
+  "defaultRole": "admin",
+  "telegram": {
+    "enabled": true,
+    "users": [
+      { "ad": "alice", "chatId": 111111111, "rol": "admin" },
+      { "ad": "bob", "chatId": 222222222, "rol": "dev", "profiller": ["h2"],
+        "runAs": "sudo -n -u bob -- /usr/local/bin/coban-worker" }
+    ]
+  },
+  "workerSocket": { "path": "/run/coban/worker.sock", "mode": 432, "group": "coban-workers" }
+}
+```
+
+`mode` is a JSON number (432 = `0o660`, the default); `group` (name or gid) owns the socket, so put `bob` in it and
+not other users. A sudoers line limits what alice may run as bob, e.g.
+`alice ALL=(bob) NOPASSWD: /usr/local/bin/coban-worker`. sudo resets the environment, so sudoers also needs
+`env_keep += COBAN_TOKEN` for that command (e.g. `Defaults!/usr/local/bin/coban-worker env_keep += "COBAN_TOKEN"`),
+or the worker reaches coban without its token. `coban doctor` reports each runAs user whose `workerSocket` is missing or whose wrapper can't be run.
+
+**Running without a terminal.** coban is a TUI; on a server keep it in tmux and attach when you want to look:
+
+```sh
+tmux new-session -d -s coban coban      # start
+ssh server -t tmux attach -t coban      # look; detach with ctrl+b d
+```
+
+With tmux's default prefix, coban's own `ctrl+b` keys need `ctrl+b` pressed twice. coban keeps working with nobody attached (the phone bridge and the agents don't need a viewer). To start it at boot, a
+systemd unit for alice:
+
+```ini
+# /etc/systemd/system/coban.service
+[Unit]
+Description=coban (tmux session "coban")
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=alice
+WorkingDirectory=/home/alice
+Environment=COBAN_SECRETS=file
+ExecStart=/usr/bin/tmux new-session -d -s coban coban
+ExecStop=/usr/bin/tmux kill-session -t coban
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`systemctl enable --now coban`. `PATH` in the unit must reach `coban`, `claude` and `codex` (add
+`Environment=PATH=…` if they live under a user-installed node).
+
+## External update source (`telegram.source`)
+
+By default the bridge long-polls Telegram itself. With `telegram.source` it runs a command of yours instead and takes
+Telegram updates from it, so they can come from anywhere (a queue, a relay, another machine) while coban was closed or
+the machine was off; coban doesn't know or care where.
+
+```json
+{
+  "telegram": {
+    "users": [{ "ad": "alice", "chatId": 111111111 }],
+    "source": { "cmd": ["/usr/local/bin/my-queue-reader"], "maxAgeSec": 900 }
+  }
+}
+```
+
+`cmd` is an argv: a non-empty list of strings whose first item is an absolute path. It runs without a shell, with
+coban's environment. `maxAgeSec` is 60–86400 (default 900). A bad `source` refuses the whole config. Without `source`
+nothing changes: the bridge polls as before and drops what was sent while it was closed.
+
+**Line protocol.** One JSON object per line, both ways:
+
+- command → coban (stdout): `{"ack": "<opaque string, 1–2048 chars>", "update": <a Telegram Update object>}`
+- coban → command (stdin): `{"ack": "<the same string>"}`
+
+coban writes the ack only **after** the update was handled; the command should delete the update from wherever it
+keeps it only then. An update never acked (coban stopped, crashed, or paused before handling it) stays with the
+command and comes again: delivery is **at least once**. Updates are handled one at a time, in order.
+
+**Filters.** Each line goes through these before it is handled; every case below is acked, so it won't come back:
+
+- *Duplicates:* an `update_id` seen among the last 2000 is acked and not handled again.
+- *Age:* a message older than `maxAgeSec` is not handled; the sender (only a linked person) gets
+  `⏳ <n> dk önceki mesajın işlenmedi; gerekiyorsa yeniden yaz.` A button press on a message sent before this coban
+  started is refused the same way, since gate and plan numbers start again with each run.
+- *Unusable lines:* not JSON, no `update`, or longer than 1 MB: dropped (and acked if they carry an `ack`), with one
+  line in the log that never contains the content.
+
+If the command exits, coban starts it again after `min(60, 2^(n-1))` seconds (`n` = exits in a row; a handled update
+resets it). Its stderr is redacted and logged, at most 10 lines a minute. On shutdown it gets `SIGTERM`, then `SIGKILL`
+after 5 s.
+
+**Webhooks.** Only one consumer can read a bot's updates. If the updates reach your command through a Telegram
+webhook, `getUpdates` answers `409` while the webhook is set: a coban without `source` on another machine stops its
+bridge, and `coban telegram link` (which reads the last chat with `getUpdates`) does not work. Link people before you
+set the webhook, or remove it while you link.
+
+## Idle state (`coban idle`, `quiesce`, `resume`)
+
+Something outside coban (a timer, a shutdown script) may want to know whether coban is busy before stopping the
+machine. coban only answers; whether and when to stop is not its decision.
+
+```sh
+coban idle [--json]          # exit 0 idle · 1 busy · 2 unreachable
+coban quiesce --for <s> --min-quiet <s> [--notice "<text>"] [--notify-role <role>]... [--json]
+                             # exit 0 paused · 1 busy or not quiet long enough · 2 error/unreachable
+coban resume                 # take updates again now
+```
+
+`coban idle` prints `boşta` or `meşgul: <reasons>`, the quiet time and the update source (`poll` or `cmd`, up or
+down, paused). `--json` gives `{ idle, reasons, quietMs, agents: { working, queued, idle }, approvals, gates, plans,
+gateRuns, source: { kind, up, paused } }`. coban is idle only when `reasons` is empty; each reason has a fixed form:
+
+| reason | meaning |
+|---|---|
+| `isci:<id>` | a worker is working (idle workers don't count) |
+| `kuyruk:<n>` | `n` jobs are queued |
+| `izin:<n>` | `n` permission prompts wait for an answer |
+| `gate:<seq>` | gate `seq` is open |
+| `plan:<seq>` | plan `seq` waits for approval |
+| `yurutme:<seq>` | gate `seq`'s run is still going |
+
+`quietMs` is the time since the last activity: coban's start, a message or button from a linked person, a key in the
+TUI, a gate opened or decided, a permission or plan answered.
+
+`coban quiesce` checks, in one step, that coban is idle and has been quiet at least `--min-quiet` seconds. If so it
+pauses taking updates for `--for` seconds (30–900): the source command is stopped (unacked updates stay with it), or
+polling stops. `--notice` is redacted and sent to the linked people with the `--notify-role` roles (`defaultRole`'s
+people without one). It then resumes by itself when the time is up, on `coban resume`, or as soon as a key is pressed
+in the TUI or a new gate or permission prompt opens (history: `quiesce iptal: <why>`). `quiesce` and `resume` are
+user-only: refused with an agent token and on the worker socket; `idle` is refused on the worker socket.
 
 ## Development
 

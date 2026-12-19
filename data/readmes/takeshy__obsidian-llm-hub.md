@@ -14,6 +14,7 @@
 - **Workflow Builder** - Automate multi-step tasks with visual node editor and 25 node types
 - **Dashboard Hub Integration** - Supply AI models, Chat, Base generation, and Workflow execution to the separate [Dashboard Hub](https://github.com/takeshy/obsidian-dashboard-hub) plugin
 - **Semantic Search (RAG)** - Local vector search with dedicated search tab, PDF preview, and result-to-chat flow
+- **[Ontologies](#ontologies)** - Check rules in chat or run saved tests locally, with or without an OKF bundle
 - **Discussion Hub Integration** - Supply API, CLI, and local models to the separate multi-provider [Discussion Hub](https://github.com/takeshy/obsidian-discussion-hub) plugin
 - **Edit History** - Track and restore AI-made changes with diff view
 - **Web Search** - Access current information with source links through Tavily or Brave Search
@@ -115,6 +116,8 @@ Talk directly with **Gemini** or **OpenAI** by voice. Live has its own provider,
 3. Choose whether to turn on **Use current chat settings**. Leave it off to configure Live separately, or turn it on to use your chat model, skills, and tools.
 4. Click **Start conversation**. Setup closes and the existing chat sidebar shows the transcript as you speak. Use the controls below the messages to **Mute** / **Unmute**, **Stop**, or **End conversation**.
 
+OpenAI defaults to `gpt-realtime-2.1`. Choose `gpt-realtime-2.1-mini` for lower cost. Both use `gpt-live-transcribe` for your speech. For simultaneous speaking and listening, choose `gpt-live-1.2` (billed by duration). With **Use current chat settings** on, GPT-Live sends spoken requests directly to the selected chat model. With it off, voice-only calls use no second model. Enabling standalone Vault, RAG, or web tools adds `gpt-6-luna` charges when GPT-Live delegates work.
+
 <img src="docs/images/llm_live.png" width="600" alt="OpenAI Live with Chat context enabled, Use current chat settings unchecked, and Vault access, Web search, and RAG off">
 
 **Share recent messages only.** In the OpenAI example above, **Chat context** lets Live follow the conversation. Vault reading and writing, Web search, and RAG are all off. Chat skills and MCP servers stay unavailable in this mode.
@@ -127,7 +130,7 @@ With **Use current chat settings** off, you can choose each Live option independ
 
 | Option | What it enables |
 |--------|-----------------|
-| **Chat context** | Include the last 20 text messages, up to 40,000 characters. |
+| **Chat context** | Include up to 20 recent messages (40,000 characters, or 7,600 UTF-8 bytes for GPT-Live). |
 | **Read vault notes** | Read and search notes within **LLM vault tool folders**, including unsaved text in the current Markdown editor. |
 | **Write vault notes** | Create notes, append dictation, or edit existing passages in the allowed folders. Off by default. Set auto-approval and its target here or in chat. Other writes show the chat diff dialog. |
 | **Web search** | Choose Tavily or Brave Search for either voice provider using the keys saved in Settings → Web search. Google Search is available for Gemini and keeps the transcript in the call. Search is off by default. |
@@ -373,6 +376,39 @@ Extend the AI with custom instructions, reference materials, and executable work
 Create skills the same way as workflows — select **+ New (AI)**, check **"Create as agent skill"**, and describe what you want. The AI generates both the `SKILL.md` instructions and the workflow.
 
 > **For setup instructions and examples, see [Agent Skills](docs/okf/llm-hub-help/features/agent-skills.md)**
+
+## Ontologies
+
+An ontology defines concepts and the rules that connect them. In the [member discount sample](docs/examples/member-discount.md), an order qualifies if it totals at least ¥3,000 and the buyer has an active membership and at least five purchases.
+
+**Try the sample without AI**
+
+1. Download the raw Markdown file from the link above and save it in your vault. Keep its `type: Ontology` frontmatter. The note itself contains the rules, so you can use it without setting up OKF.
+2. Click **+** next to **Knowledge** in chat, choose **Ontologies**, and select **Member discount**. You can select multiple notes.
+3. Click the selected name below the chat input. The diagram shows the OWL rules in the note’s JSON-LD block (`jsonld`). Use **Edit comments** to add a note (`rdfs:comment`) to the whole ontology or to any concept. Comments do not affect the verdict.
+
+<img src="docs/images/ontology-graph.png" alt="The discount rule links an eligible order to a preferred member and shows both sets of conditions" width="544">
+
+The dialog loads the test cases (`individuals`) and expected results (`expected`) from the note’s separate `json` block. Click **Run locally**. All five checks should match. `orderB` falls below the minimum. The result for `orderC` is **Unknown** because Ren’s purchase count is missing.
+
+<img src="docs/images/ontology-tests.png" alt="Five matching results, including an ineligible order and an order with missing information" width="544">
+
+Open **Results and explanations** and expand **Preferred member** under `ren`. The membership is active, but the purchase count is missing. **Missing facts** shows which condition still needs evidence.
+
+<img src="docs/images/ontology-reason.png" alt="Ren’s purchase count is missing, so membership in the preferred group is unknown." width="544">
+
+Try changing `orderB`’s `total` from `2999` to `3000` in **Test data (JSON)** and run again. Only `orderB` changes to **Applies**, so it no longer matches the saved expectation. **Reset to defaults** restores the saved inputs. Edits in the test box leave the note unchanged.
+
+**Use or create rules in chat**
+
+Use a chat model that supports tool calls. With the sample selected, ask “Aki has an active membership and five purchases. Does a ¥4,500 order qualify for the discount?”
+
+- **Standalone note** — Under **Knowledge → + → Create an ontology**, choose **Draft with AI**. This enables the `ontology` skill. Describe your rules, send the message, then choose **Review and save** on the validation card and **Save and use in chat**.
+- **OKF bundle** — Select the bundle under **Knowledge → + → OKF**, enable `okf-ontology`, and ask it to build rules from the bundle’s documents and cite the sources. Save the validated document as `ontology.md` beside the bundle’s `index.md`.
+
+Both skills ask the model to include boundary tests and expected results. Tests are optional, so check that the draft includes both blocks before saving. Here’s a prompt for a new standalone note.
+
+> Orders of ¥5,000 or more qualify for free shipping. Create the ontology and include tests for ¥4,999, ¥5,000 and a missing total. The expected results are “Does not apply”, “Applies” and “Unknown”, in that order.
 
 ---
 

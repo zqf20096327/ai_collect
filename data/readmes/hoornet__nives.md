@@ -45,7 +45,7 @@ Reading one sensor back to you is easy. Reasoning across all of them, over the w
 - **Works inside your automations.** Nives is also a Home Assistant **AI Task** provider: call `ai_task.generate_data` from any automation to get an answer or structured data, reasoned with your home's context. It can even look at a **camera snapshot** and tell you what matters (with a vision-capable model), which makes for smarter, low-false-alarm camera and doorbell alerts.
 - **Reachable from scripts and automations.** `conversation.process` works against the Nives agent without a conversation id, so a script or automation can hold a real back-and-forth, confirmations included.
 - **It can do the listening too**, with your own OpenRouter key. Optional, off by default. [See below](#using-it-by-voice).
-- **Your memories are stored on your machine.** The memory database lives on your Home Assistant box, not ours, and there's no telemetry. (To answer you, Nives does send the *relevant* memories plus your home layout to the model with each request. The add-on docs spell out exactly what goes where. Want none of it to leave the house? Run a local model via Ollama.)
+- **Your memories are stored on your machine.** The memory database lives on your Home Assistant box, not ours, and there's no telemetry. (To answer you, Nives does send what it remembers plus your home layout to the model with each request. The add-on docs spell out exactly what goes where. Want none of it to leave the house? Run a local model via Ollama.)
 - **The add-on's own API is protected.** A token is generated on first start and kept on your machine, so nothing else running on your Home Assistant box can talk to your assistant, drive your devices through it, or wipe what it remembers.
 - **Runs on your own key.** Anthropic, OpenAI, OpenRouter, Mistral, or a local Ollama model. Whichever you pick, the same server and memory run on your own machine; only the AI endpoint differs.
 
@@ -80,12 +80,12 @@ Would rather keep audio on your own hardware? Leave it off and use a local engin
 
 ![Nives architecture](assets/architecture.png)
 
-Everything that stores anything runs on your Home Assistant machine, in one container. The only thing that leaves is the request itself: what you said, the handful of memories relevant to it, and your home's layout. Your memory database never goes anywhere, and if you point Nives at Ollama on your own LAN, nothing leaves at all.
+Everything that stores anything runs on your Home Assistant machine, in one container. The only thing that leaves is the request itself: what you said, what Nives remembers about you (up to a size limit), and your home's layout. The memory database itself never goes anywhere, and if you point Nives at Ollama on your own LAN, nothing leaves at all.
 
-Two services share that container:
+Inside that container:
 
 - **Nives server**, the conversation engine. Connects to Home Assistant automatically (no URL or token to configure) and controls your devices through HA's own tools.
-- **Shodh Memory**, on-device cognitive memory with semantic search, so Nives surfaces the right context at the right moment. ([Shodh Memory](https://github.com/varun29ankuS/shodh-memory) is an independent open-source project. Nives integrates it, and the same engine powers home-mind.)
+- **Its memory**, one SQLite database file in the add-on's own data folder, next to your conversation history. Home Assistant backups of the add-on include both.
 
 ## Choosing how to power Nives
 
@@ -124,10 +124,10 @@ Then point Home Assistant at it: **Settings → Voice assistants → (your assis
 
 People regularly ask how Nives relates to **[home-mind](https://github.com/hoornet/home-mind)**, which is reasonable, since both come from the same author. Short version: **it's the same brain in a different box, and Nives has grown extra tools.**
 
-Nives started as a fork of the home-mind server, so the core (the conversation engine and the memory layer) is shared heritage. Since then they've deliberately become two independent products aimed at two kinds of people:
+Nives started as a fork of the home-mind server, so the conversation engine is shared heritage. Since then they've deliberately become two independent products aimed at two kinds of people:
 
 - **home-mind** is the DIY path: Docker Compose, run the server and [Shodh Memory](https://github.com/varun29ankuS/shodh-memory) yourself, install the integration, wire it together. Full control, every choice yours, completely hands-on.
-- **Nives** is the same stack as **one Home Assistant add-on**: one container, the companion integration installs itself, Supervisor auto-discovers it. Add repo, install, paste a key, done. In most cases you never need a terminal.
+- **Nives** is **one Home Assistant add-on**: one container, the companion integration installs itself, Supervisor auto-discovers it. Add repo, install, paste a key, done. In most cases you never need a terminal.
 
 What has actually diverged:
 
@@ -139,6 +139,7 @@ What has actually diverged:
 | **Vision** | | camera snapshots as input, so "is this expected?" on a doorbell frame |
 | **Speech-to-text** | your pipeline's own engine | same, plus optional transcription on your own OpenRouter key |
 | **Voice satellites** | | sets `continue_conversation` after a question, so the satellite reopens the mic |
+| **Memory** | Shodh Memory, running next to the server | built in, one SQLite file |
 | **arm64 / Raspberry Pi** | official Shodh Docker image is amd64-only | add-on ships arm64 binaries, so it works on a Pi or arm64 HAOS out of the box |
 | **Models** | your own key: Anthropic / OpenAI / OpenRouter / Mistral / Ollama | the same |
 
@@ -150,7 +151,7 @@ Both are AGPL-3.0 with open repos, and both are maintained. Both run on your own
 
 ## Coming from HomeMind PRO?
 
-Nives is the same add-on under a new name, since v2.0.0: same memory layer, same behaviour. The name is Slovenian, from the Latin *nives*, "snows". It's pronounced **NEE-ves**, and it's a good deal easier to say to a voice assistant than an acronym.
+Nives is the same add-on under a new name, since v2.0.0. The name is Slovenian, from the Latin *nives*, "snows". It's pronounced **NEE-ves**, and it's a good deal easier to say to a voice assistant than an acronym.
 
 Switching over is a clean install rather than an update, because the add-on's underlying slug changed:
 
@@ -166,7 +167,7 @@ The [v2.0.0 changelog](nives/CHANGELOG.md) has the full detail.
 
 - **[home-mind](https://github.com/hoornet/home-mind)**, the open-source server Nives grew from (AGPL-3.0). An independent project; run it yourself if you prefer the fully-DIY path.
 - **[Nives for Omarchy](https://github.com/hoornet/nives-omarchy)** (MIT), a desktop chat overlay for any Home Assistant Assist agent.
-- **[Shodh Memory](https://github.com/varun29ankuS/shodh-memory)**, the cognitive memory engine powering both, by [@varun29ankuS](https://github.com/varun29ankuS). We integrate it, we didn't write it, and neither project would exist without it.
+- **[Shodh Memory](https://github.com/varun29ankuS/shodh-memory)**, the memory engine home-mind runs on, by [@varun29ankuS](https://github.com/varun29ankuS). Nives ran on it too, up to version 2.12, and neither project would exist without it. The add-on still carries it, to move memories over from those versions.
 
 ## Thanks
 
@@ -187,7 +188,7 @@ Nives is in early access and we'd genuinely love to hear from you.
 
 ## License
 
-Nives, a Home Assistant add-on bundling a conversation server (a hard fork of [home-mind](https://github.com/hoornet/home-mind)) and Shodh Memory.
+Nives, a Home Assistant add-on bundling a conversation server (a hard fork of [home-mind](https://github.com/hoornet/home-mind)).
 Copyright (c) 2026 Jure Sršen.
 
 AGPL-3.0, see [LICENSE](LICENSE).

@@ -231,9 +231,11 @@ ASCEND is described in a paper that presents the four-layer architecture, the
 composite quality-gate rule, and the verification-gated synchronization loop,
 evaluated on the public benchmark above.
 
-> **Status:** accepted at the IEEE Cyber Awareness and Research Symposium
-> (CARS) 2026. The accepted PDF is in
-> [`docs/paper/cars2026/`](./docs/paper/cars2026/).
+> **Status:** published in the proceedings of the IEEE Cyber Awareness and
+> Research Symposium (CARS) 2026:
+> [IEEE Xplore](https://ieeexplore.ieee.org/document/11826952),
+> DOI [10.1109/CARS70730.2026.11826952](https://doi.org/10.1109/CARS70730.2026.11826952).
+> The accepted PDF is in [`docs/paper/cars2026/`](./docs/paper/cars2026/).
 
 **Citation:**
 
@@ -243,7 +245,9 @@ evaluated on the public benchmark above.
                AI-Assisted Synchronization},
   author    = {Gummadi, Venkata Pavan Kumar},
   booktitle = {IEEE Cyber Awareness and Research Symposium (CARS)},
-  year      = {2026}
+  year      = {2026},
+  doi       = {10.1109/CARS70730.2026.11826952},
+  url       = {https://ieeexplore.ieee.org/document/11826952}
 }
 ```
 

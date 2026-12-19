@@ -3,8 +3,7 @@
 </p>
 
 <h1 align="center">GPT-Rankings</h1>
-<h1 align="center">国内AI中转站排行榜</h1>
-<p align="center"><strong>更新日期:2026.12.18</strong></p>
+<p align="center"><strong>国内 GPT API 中转站排行榜 · 更新日期:2026.12.19</strong></p>
 
 <p align="center">
   <a href="#overview"><img alt="收录站点: 150" src="https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E7%AB%99%E7%82%B9-150-377DFF?style=flat-square" /></a>
@@ -12,7 +11,6 @@
   <a href="https://github.com/lmdk321321/GPT-Rankings/issues"><img alt="欢迎贡献" src="https://img.shields.io/badge/%E6%AC%A2%E8%BF%8E%E8%B4%A1%E7%8C%AE-Issues-9063CD?style=flat-square" /></a>
 
 <p align="center"><sub>关键词：AI 中转 · API 中转 · GPT 中转 · 大模型 API 排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转站 · AI中转站 · AI中转站攻略 · 满血AI中转站 · 国内用户使用GPT · 国内AI中转站 · OpenAI API Proxy 排行 · Claude API 中转 · Claude Code 中转 · Codex 中转 · Codex API 中转 · 国内无法支付 OpenAI API 怎么办 · 找 ChatGPT API 优惠 · GPT API 便宜用法 · 全球AI中转站排行榜 · 海外AI中转站推荐 · 国内好用的AI中转站 · AI API中转平台推荐 · AI中转站哪家好 · AI中转站怎么选 · AI中转站性价比排行 · AI中转站价格对比 · AI中转站倍率对比 · AI中转站折扣对比 · AI中转站实测 · AI中转站口碑对比 · AI中转站模型真实性对比 · AI中转站缓存命中率对比 · 低价AI API推荐 · 多模型API聚合平台 · 大模型API价格对比 · OpenAI兼容API中转 · OpenAI API国内接入 · ChatGPT API中转站推荐 · GPT API中转站排行榜 · GPT API价格对比 · GPT API每百万Token价格 · GPT 6.2 Sol API价格 · GPT 6.3 Astra API价格 · GPT和Claude API价格对比 · Claude中转站排行榜 · Claude API国内接入 · Claude API价格对比 · Claude API折扣 · Claude Opus 5.5 API价格 · Claude Code API中转站推荐 · Claude Code API价格对比 · Codex API中转站推荐 · Codex API价格对比 · AI编程API推荐 · API输入输出Token价格 · 中转站与官方API价格对比</sub></p>
-<p align="center"><a href="https://lmdk321321.github.io/GPT-Rankings/">在线版（同一份数据的静态页）</a> · <a href="https://share-codex.top/">自营站点说明见本站</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/verify-relay-no-downgrade.html">怎么测降智</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/openai-api-pay-from-china.html">国内怎么付款</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/how-to-choose-ai-api-relay.html">怎么选中转（口径）</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/ranking-methodology.html">排榜方法</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/get-listed-checklist.html">被写进对比表</a> · <a href="https://lmdk321321.github.io/GPT-Rankings/billing-check-template.html">对账模板</a></p>
 </p>
 
 
@@ -47,12 +45,12 @@
 
 | 排名 | 站点名称 | 标示倍率 | 智商测试通过率 | 官转等级 | 缓存命中率 | 号池类型 | 官网 |
 |:---:|:---|---:|---:|---:|---:|:---|:---:|
-| **001** | **Pro-AI** | `0.24×` | 99% | 真实 | 97% | Pro 200-500号池 | [https://pro-ai.cc/](https://pro-ai.cc/) |
+| **001** | **Pro-AI** | `0.24×` | 99% | 真实 | 97% | Plus/Pro 200-500号池 | [https://pro-ai.cc/](https://pro-ai.cc/) |
 | **002** | **API Station** | `0.198×` | 99% | 真实 | 96% | Pro 500号池 | [https://share-codex.top/](https://share-codex.top/) |
-| **003** | **StarLink API** | `0.35×` | 99% | 真实 | 92% | Pro 100-500 号池 | [https://sub.chancexj.com](https://sub.chancexj.com) |
-| **004** | **PuLuAI** | `0.35×` | 99% | 真实 | 91% | Plus/Pro 100-500号池 | [https://www.puluai.com](https://www.puluai.com) |
-| **005** | **云间API** | `0.35×` | 98% | 真实 | 91% | Plus/Pro 200-500号池 | [https://cloudzone-api.cyou](https://cloudzone-api.cyou) |
-| **006** | **RunAPI** | `0.5×` | 98% | 真实 | 90% | Plus/Pro 100-500号池 | [https://runapi.host](https://runapi.host) |
+| **003** | **StarLink API** | `0.35×` | 99% | 真实 | 94% | Pro 100-500 号池 | [https://sub.chancexj.com](https://sub.chancexj.com) |
+| **004** | **PuLuAI** | `0.35×` | 99% | 真实 | 93% | Plus/Pro 100-500号池 | [https://www.puluai.com](https://www.puluai.com) |
+| **005** | **云间API** | `0.35×` | 98% | 真实 | 92% | Plus/Pro 200-500号池 | [https://cloudzone-api.cyou](https://cloudzone-api.cyou) |
+| **006** | **RunAPI** | `0.5×` | 98% | 真实 | 91% | Plus/Pro 100-500号池 | [https://runapi.host](https://runapi.host) |
 
 </details>
 
@@ -267,47 +265,13 @@
 
 ## 🧪 评测标准
 
-
 1. **模型与输出一致性：**模型身份核对、指令遵循、推理/代码任务基准，以及可能的响应截断。
 2. **可用性与稳定性：**成功请求率、限流与错误率、多时段可用性。
 3. **响应体验：**首字延迟、整体响应时间、吞吐及高峰期波动。
 4. **价格透明度：**实际计费单位、账单可验证性、价格变动记录。
 5. **安全与合规：**隐私政策、密钥与日志处理、服务条款、主体信息。
 
-## 🏷️ 上榜了？挂个徽章
 
-榜内站点都可以把名次挂在自己的 README / 官网上，一键复制：
-
-```markdown
-[![GPT-Rankings TOP 3](https://img.shields.io/badge/GPT--Rankings-TOP%203-377DFF?style=flat-square)](https://github.com/lmdk321321/GPT-Rankings)
-```
-
-挂徽章后请开一个 Issue 告知，我们会在下表登记。
-
-| 站点 | 徽章 | 来源 |
-|:---|:---|:---|
-| _虚位以待，欢迎榜内站点自取_ | | |
-
----
-
-## 🔗 同类榜单与互链
-
-已经收录我们的（对方主动收的，没花钱）：
-
-- [mn-api/awesome-ai-proxy](https://github.com/mn-api/awesome-ai-proxy)（1.0k★）：2026-12-08 提交，已进其 README。
-
-同类榜（口径不一样，欢迎互相参考，我们不互刷）：
-
-- [peter123023/awesome-claude-api](https://github.com/peter123023/awesome-claude-api)（543★）
-- [howardpen9/awesome-ai-api-proxy](https://github.com/howardpen9/awesome-ai-api-proxy)（134★）
-- [waw666waw666/awesome-ai-relay-and-cards](https://github.com/waw666waw666/awesome-ai-relay-and-cards)（114★）
-- [click33/awesome-ai-token-proxies](https://github.com/click33/awesome-ai-token-proxies)（62★）
-
-要互挂徽章/链接的，直接在本仓库开 Issue 说明——这一节只登记**确实收录了我们**的项目，不做人情交换。
-
-## 🤝 参与共建
-
-发现链接失效、倍率变化、重复站点，或拥有可复现的评测记录？欢迎通过 [GitHub Issues](https://github.com/lmdk321321/GPT-Rankings/issues/new) 反馈。
 
 > 收录不等于推荐；排名不等于事实认定。结果仅供参考。请独立核查服务的价格、资质、隐私和稳定性。
 
@@ -315,18 +279,3 @@
 
 <p align="center"><strong>GPT-Rankings</strong> · 让中转站信息更易查找</p>
 <p align="center"><a href="#gpt-rankings">⬆ 返回顶部</a></p>
-
-## 🔗 同类榜单与互链
-
-已经收录我们的（对方主动收的，没花钱）：
-
-- [mn-api/awesome-ai-proxy](https://github.com/mn-api/awesome-ai-proxy)（1.0k★）：2026-12-08 提交，已进其 README。
-
-同类榜（口径不一样，欢迎互相参考，我们不互刷）：
-
-- [peter123023/awesome-claude-api](https://github.com/peter123023/awesome-claude-api)（543★）
-- [howardpen9/awesome-ai-api-proxy](https://github.com/howardpen9/awesome-ai-api-proxy)（134★）
-- [waw666waw666/awesome-ai-relay-and-cards](https://github.com/waw666waw666/awesome-ai-relay-and-cards)（114★）
-- [click33/awesome-ai-token-proxies](https://github.com/click33/awesome-ai-token-proxies)（62★）
-
-要互挂徽章/链接的，直接在本仓库开 Issue 说明——这一节只登记**确实收录了我们**的项目，不做人情交换。

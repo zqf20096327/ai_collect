@@ -27,7 +27,23 @@ Control your desktop in **Hindi, English or Hinglish**. Ask Jiwa to open an app,
 
 All versions are on the [Releases page](https://github.com/AryaBandhu/jiwa/releases).
 
-### Updates in v0.6.0
+### What's new in v0.8.0
+
+Jiwa can follow up to eight supported steps in order, show progress and remember recent requests. See the [0.8.0 command guide](releases/v0.8.0.md) for examples and privacy settings.
+
+- **Smart mouse** previews a click and returns the pointer to its starting position when you leave the mouse alone. Turn it off under **Voice** to keep the pointer at the target.
+- **Voice follow-ups** understand “thoda aur” after scrolling and “dono ko side by side laga do” after opening two apps.
+- **Window layouts** arrange two to four windows. Try “Chrome and Notepad side by side”, “tile Chrome windows”, “swap sides” or “undo last layout”.
+- On **Mac**, **Control + Space** shows or hides the floating bar. Check **Voice** for shortcut conflicts. Optional double Space still controls the voice session.
+
+### Updates in v0.6.2
+
+- The floating bar appears when you open Jiwa. Its shortcut hint fades after two seconds. Use the **Floating bar** switch in the sidebar or the shortcut shown on Home to show or hide the bar.
+- On Windows, closing Jiwa also removes its taskbar preview. The extra blank preview is gone.
+- Try *“Paint kholo aur usko left side mein laga do”* on Windows. Jiwa can open more installed apps, move the current window and check where it landed. Some apps require more than half the screen.
+- Say *“Close the second tab”* in a supported browser. Jiwa uses the tab’s close button and checks the result. Gemini Live also handles follow-up steps after opening an app.
+
+### Updating Jiwa
 
 The update icon at the top turns yellow when a new version is available. Click it to download the update and follow the progress bar. Finish any active task before restarting. If automatic installation is unavailable, use the download links above. For the portable edition, extract the new ZIP into a fresh folder.
 
@@ -42,9 +58,10 @@ The Windows build is unsigned and the Mac build is not notarized. Check the sour
 - 🎙️ **Hands-free voice.** Say **"Hey Jiwa"**, **"Hello Jiwa"** or **"Okay Jiwa"**. A soft chime tells you it's listening. Then just talk.
 - 🇮🇳 **Hindi, English, Hinglish.** *"YouTube kholo aur lofi music search karo"* works as well as *"Open YouTube and search lofi music"*. Pick **Hinglish** under Settings → Language and replies come back in Hinglish.
 - 👀 **Sees your screen.** Jiwa looks at what's on screen and finds the right button, link or search box by name.
-- 🖱️ **Clicks like a human.** The pointer moves on a natural curve and lands in the middle of the control. If the page changes or a click does nothing, Jiwa looks again and tries another way.
-- 🙌 **Hands-free by default.** Jiwa never stops to ask for approval: it opens, clicks, types, closes windows and presses shortcuts like Win + D as soon as you ask. If a click misses or something goes wrong, it looks at the screen again and fixes it itself. Press **Esc** or **Stop** to interrupt Jiwa. To review actions instead, use **Connections → Approvals**.
-- 🧩 **Floating bar.** Press **Ctrl + Space** (Windows) to type a command from anywhere.
+- 🖱️ **Named clicks.** Ask for a visible control by name. Jiwa checks the target before clicking and can look again if it moves.
+- 🙌 **Hands-free by default.** Jiwa runs routine actions directly. A label found only in a screenshot needs confirmation. Press **Esc** or **Stop** to interrupt. You can change approval settings in **Connections**.
+- **Workspaces and plans.** Arrange up to four apps and Chrome sites or follow up to eight supported steps in order. See [examples and recovery options](releases/v0.8.0.md).
+- 🧩 **Floating bar.** **Ctrl + Space** is the default shortcut on Windows and Mac. Home shows your active shortcut. Hover over the bar and click **×** to hide it.
 
 ## Getting started
 
@@ -64,6 +81,8 @@ On Windows, try *“Notepad kholo aur Chrome kholo”*. Jiwa can restore an open
 On Windows and Mac, **Voice → Use Space shortcuts** is optional. Two quick taps can start or stop a live session. One tap mutes or unmutes the microphone while listening. The active app can still receive those spaces. Screen sharing continues while the mic is muted. A Mac with a supported notch can show voice status at the top of the display.
 
 **Connections → Share desktop context with AI** is off by default. When enabled, supported AI requests can include open window titles and up to 12 recent Jiwa actions from the last 30 minutes. This history stays in memory until it expires, you turn the option off or you quit. Window titles may contain sensitive text. This setting is separate from sharing button names.
+
+**Connections → Conversation memory** keeps up to 16 recent requests, short answers and app names locally for 30 minutes in the current session. **Remember after restart** starts an encrypted history for up to seven days. When both this option and desktop sharing are enabled, supported AI requests can include the last three saved exchanges. **Clear memory** removes the local conversation history. Filters skip common sensitive text but can miss private information.
 
 With Gemini Live, try *"Chrome kholo, Connect pe click karo, phir neeche scroll karo."* Name a window for follow-up commands such as *"Chrome ko left side mein laga do"*, *"Chrome minimize karo"* or *"Chrome band kar de"*. If several Chrome windows are open, Jiwa uses the active one, otherwise the one you used last. Closing a window respects its save prompts.
 
@@ -110,7 +129,7 @@ npm test             # run the tests
 npx electron-builder --win   # build the Windows installer into dist/
 ```
 
-Mac builds must be made on a Mac (`npx electron-builder --mac`). Releases for both platforms are built automatically by GitHub Actions when a version tag such as `v0.6.0` is pushed. See [.github/workflows/release.yml](.github/workflows/release.yml).
+Mac builds must be made on a Mac (`npx electron-builder --mac`). Releases for both platforms are built automatically by GitHub Actions when a version tag such as `v0.6.2` is pushed. See [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ---
 

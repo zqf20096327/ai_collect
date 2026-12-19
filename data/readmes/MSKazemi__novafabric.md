@@ -187,7 +187,7 @@ the capsule.
 
 | `--mode` | Group | What it does | Use for |
 |---|---|---|---|
-| `mocked` (default) | Replay mode | Re-runs a Python workload. Recorded OpenAI and Anthropic replies and MCP tool results are served from the capsule; other tools run live. Fails closed on an unmatched call on an intercepted surface | CI, regression testing |
+| `mocked` (default) | Replay mode | Re-runs a Python workload. Recorded OpenAI and Anthropic replies (Anthropic: experimental, tested mostly against a stand-in SDK) and MCP tool results are served from the capsule; other tools run live. Fails closed on an unmatched call on an intercepted surface | CI, regression testing |
 | `intervention` *(experimental)* | Replay mode | Mocked replay after substituting one captured model or tool event (tools run live, so only a model substitution reaches the workload) | Counterfactual root-cause analysis |
 | `forensic` | Capsule check | Read-only inspection. No subprocess, no network | Audit, post-incident review |
 | `exact` | Capsule check | Checks whether the run is eligible for a byte-exact re-run, and why. Does not re-execute | Local, on-premises and compliance runs |
@@ -262,7 +262,7 @@ W3C PROV · C2PA (experimental). Each claim is listed, with how to check it, in
 
 ## Status
 
-**Beta: v0.114.0.**
+**Beta: v0.117.0.**
 
 - **Usable today:** local capture, replay, diff, lineage (SQLite), the trust layer
   (signing, secret scanning, redaction), the asset registry, policy and approval gates,
@@ -369,7 +369,7 @@ To cite a specific software release:
   author  = {Seyedkazemi Ardebili, Mohsen},
   title   = {{NovaFabric}: replayable, verifiable execution evidence for {AI} agents},
   url     = {https://github.com/MSKazemi/novafabric},
-  version = {0.114.0},
+  version = {0.117.0},
   license = {Apache-2.0}
 }
 ```

@@ -53,6 +53,17 @@ clients. Nothing else changes.
   agent works with it unchanged; you only change its base URL.
 - **Open WebUI filter** and **LiteLLM callback**: the same repair inside
   those tools (see below).
+- **vLLM middleware**: the same repair inside vLLM's own server, no extra
+  process (see below).
+- **Pydantic AI capability** and **LangChain middleware**: the same repair
+  inside an agent built with those frameworks (see below).
+- **Dify plugin**: an OpenAI-API-compatible model provider with the repair
+  built in, see [integrations/dify](integrations/dify).
+- **pi, OpenCode and Kilo**: a TypeScript port that runs inside those agents
+  (npm package `url-date-slash-restore`),
+  see [integrations/js](integrations/js).
+- **Qwen Code hook**: repairs tool-call arguments before Qwen Code runs a tool,
+  installable as a Qwen Code extension (see below).
 - **Hermes Agent plugin**: [hermes-url-date-slash-restore](https://github.com/Harry-2546/hermes-url-date-slash-restore)
   (same rules, wired to Hermes hooks).
 
@@ -148,6 +159,109 @@ rules as the proxy. Other LiteLLM routes are left alone; for those, put
 `url-date-slash-restore-proxy` between LiteLLM and the model server. Set
 `URL_DATE_SLASH_RESTORE_LOG=/path/repairs.jsonl` to log decisions.
 
+## Pydantic AI
+
+```
+pip install "url-date-slash-restore[pydantic-ai]"
+```
+
+```python
+from pydantic_ai import Agent
+from url_date_slash_restore.pydantic_ai_capability import URLDateSlashRestore
+
+agent = Agent("openai:qwen3", capabilities=[URLDateSlashRestore()])
+```
+
+After each model response, URLs in text and tool-call arguments are repaired
+against the URLs in the request: system prompts, instructions and successful
+tool results are trusted, user prompts untrusted, the model's own parts and
+retried or failed tool results never used. Tool-call arguments are fixed
+before the tools run, and the repaired response is what goes into the message
+history. In agent specs the capability is `URLDateSlashRestore` (registered
+under the `pydantic_ai.capabilities` entry point).
+
+Streaming: with `run_stream_events()` or an `event_stream_handler`, the
+deltas are unchanged but `result.output`, the history and tool-call
+arguments are repaired. With `run_stream()`, only tool-call arguments (and
+those turns in the history) are repaired; the final streamed text and
+`get_output()` are not.
+
+## LangChain
+
+```
+pip install "url-date-slash-restore[langchain]"
+```
+
+```python
+from langchain.agents import create_agent
+from url_date_slash_restore.langchain_middleware import URLDateSlashRestoreMiddleware
+
+agent = create_agent(model, tools=tools, middleware=[URLDateSlashRestoreMiddleware()])
+```
+
+A `wrap_model_call` middleware (sync and async) that repairs the returned
+`AIMessage`: text content and `tool_calls[].args` (in block-list content,
+only text and tool-call blocks; thinking, reasoning and citation blocks are
+left alone). Sources are the system message and successful tool messages
+(trusted) and human messages (untrusted); tool errors are not sources. As with
+Pydantic AI, tokens streamed with `stream_mode="messages"` are not changed;
+the message saved in the agent state and the tool-call arguments are.
+
+## vLLM
+
+vLLM's OpenAI-compatible server accepts ASGI middleware, so the repair can
+run inside it:
+
+```
+pip install url-date-slash-restore     # into vLLM's environment
+vllm serve Qwen/Qwen4-35B-A3B --middleware url_date_slash_restore.asgi.URLDateSlashRestoreMiddleware
+```
+
+It repairs the same routes as the proxy (`/v1/chat/completions`,
+`/v1/responses`, `/v1/messages`), plain and streamed, and produces the same
+bytes as the proxy for the same model output. It has no dependencies, so any
+other ASGI app (Starlette, FastAPI) can use it too:
+
+```python
+from url_date_slash_restore.asgi import URLDateSlashRestoreMiddleware
+app.add_middleware(URLDateSlashRestoreMiddleware)
+```
+
+vLLM's Rust frontend does not support `--middleware`; use the proxy there.
+
+## Qwen Code
+
+A PreToolUse hook repairs tool-call arguments before Qwen Code runs a tool.
+Install the package, then the extension that registers the hook:
+
+```
+pip install url-date-slash-restore
+qwen extensions install Harry-2546/url-date-slash-restore:url-date-slash-restore
+```
+
+The extension only adds the hook; it runs the `url-date-slash-restore-hook`
+command from the pip package, so that command must be on `PATH`. If it is
+missing, the hook fails and Qwen Code runs the tool unchanged.
+
+Or skip the extension and add the hook to `~/.qwen/settings.json` yourself:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": ".*", "hooks": [{ "type": "command", "command": "url-date-slash-restore-hook" }] }
+    ]
+  }
+}
+```
+
+The hook reads the session transcript for sources: tool results are trusted,
+your messages are untrusted, the model's turns are never sources. It returns
+the repaired input as `updatedInput`, which Qwen Code validates and
+permission-checks like the original, so the hook never approves a call.
+Hooks cannot change Qwen Code's reply text; for that, point Qwen Code at the
+proxy (`OPENAI_BASE_URL=http://127.0.0.1:8040/v1`).
+
 ## Library
 
 ```python
@@ -172,6 +286,9 @@ For Anthropic-format objects: `index_anthropic_request(request)`,
 `repair_message(response, idx)`, and `AnthropicStreamRepairer(idx)`, whose
 `.event()` takes each parsed SSE object and returns the list of objects to
 send (an object's SSE event name is its `type`), plus `.finish()` at the end.
+
+For any other stream of text deltas: `TextStreamRepairer(idx)`, whose
+`.feed(delta)` returns the text that can go out now and `.flush()` the rest.
 
 ## When a URL is changed
 
@@ -223,6 +340,9 @@ toward a spelling it merely thinks is more likely.
 pip install -e ".[test]"
 pytest
 ```
+
+The Pydantic AI and LangChain tests are skipped unless those packages are
+installed. The TypeScript port has its own tests: `cd integrations/js && node --test test/`.
 
 ## License
 

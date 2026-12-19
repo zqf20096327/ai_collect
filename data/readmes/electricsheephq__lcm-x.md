@@ -549,7 +549,7 @@ The catalog build follows the plugin-catalog admission rules: no self-updater
 `register()` can register (`pre_llm_call`, `pre_api_request`, `post_api_request`,
 `post_llm_call`, `subagent_start` and `subagent_stop`, all through
 `ctx.register_hook`; `post_api_request` only when the turn-start defer gate is
-set with `LCM_TURN_START_DEFER_CEILING`). On Hermes 1.0.3, Hermes 1.0.5 and the
+set with `LCM_TURN_START_DEFER_CEILING`). On Hermes 1.0.3, Hermes 1.0.5, Hermes 1.0.7 and the
 pinned upstream main, the install scanner's verdict is `safe`. Its medium-or-higher findings in
 plugin code are the committed baseline in `tests/fixtures/catalog-scanner-findings.json`:
 `python_subprocess` (medium) in `inactive_record.py` and `runtime_identity.py`.
@@ -670,6 +670,9 @@ Available commands:
 - `/lcm doctor source apply` - backup-first normalization of legacy blank-source
   rows to `unknown`
 - `/lcm doctor retention` - read-only retention analysis
+- `/lcm doctor retention archive` - read-only whole-database preview of summarized,
+  frontier-below, aged raw-row candidates plus a per-table footprint of `lcm.db` and
+  the externalized payload store; nothing is deleted or modified
 - `/lcm backup` - timestamped SQLite backup. The snapshot holds the database only; copy the externalized payload directory named in the output alongside it when moving a backup to another host.
 - `/lcm rotate` - read-only preview of an in-place tail-preserving compact of
   the active session
@@ -1489,11 +1492,4 @@ exposes retrieval tools that can drill back into exact stored sources.
 
 ## Development
 
-Important files:
-
-```text
-plugin.yaml      manifest
-__init__.py      plugin registration and optional slash-command registration
-engine.py        LCMEngine main orchestrator
-store.py         SQLite message store and FTS
-dag.py           summary DAG a
+Im

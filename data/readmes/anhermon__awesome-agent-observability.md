@@ -168,6 +168,7 @@ Harnesses that run an agent, or a whole CLI coding agent, on tasks in a sandbox 
 - [YYLO Benchmark](https://github.com/yylo-dev/yylo-benchmark) - Runs coding prompts and tasks across models and harnesses on fresh checkouts, keeps every output unchanged, and lets you re-evaluate them later with new checks or judges.
 - [AgentDojo](https://github.com/ethz-spylab/agentdojo) - ETH Zurich benchmark and framework for tool-using agents against prompt injection, with task suites and attack and defense pipelines that report utility and attack success.
 - [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) - Live-web benchmark for evaluating browser and computer-use agents on about 280 everyday tasks, with request interception and recorded execution evidence.
+- [EC2-Bench](https://github.com/OpenBMB/EC2-Bench) - Benchmark harness that runs LLM agents on 128 executable digital-workspace tasks in Docker or E2B sandboxes under six edge-cloud collaboration strategies and scores task success, cloud cost, edge compute, and privacy exposure; MIT.
 
 ## Skill evaluation
 
@@ -181,6 +182,7 @@ Tools that check whether an Agent Skill is loaded when it should be and whether 
 - [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) - NVIDIA toolkit for input, output, dialogue, and tool rails defined in Colang and Python.
 - [OpenAI Guardrails](https://github.com/openai/openai-guardrails-python) - Drop-in OpenAI client wrapper that runs configurable input and output checks (keywords, secret keys, PII, URLs, moderation, jailbreak and prompt-injection detection) and raises on a tripwire; preview release.
 - [Little Canary](https://github.com/hermes-labs-ai/little-canary) - Screens untrusted text for prompt injection and reports a routing verdict alongside which checks ran.
+- [AIGov Core](https://github.com/AIGovDev/aigov-core) - Adds OpenTelemetry trace and span identifiers to agent tool evidence so readers can correlate it with traces without treating a span as proof of a state change; AGPL-3.0.
 - [garak](https://github.com/NVIDIA/garak) - LLM vulnerability scanner probing for jailbreaks, prompt injection, and data leakage.
 - [PyRIT](https://github.com/microsoft/PyRIT) - Microsoft AI Red Team's toolkit that sends single-turn or adaptive multi-turn attacks, optionally transformed by converters such as Base64, to a model, an HTTP endpoint, or a browser-driven app, and scores the responses with deterministic or LLM-judge scorers, from Python, a CLI scanner, or a web GUI; MIT.
 - [DeepTeam](https://github.com/confident-ai/deepteam) - Red-teaming framework that simulates jailbreaks, prompt injection, and related attacks against LLM and agent apps, built on DeepEval.

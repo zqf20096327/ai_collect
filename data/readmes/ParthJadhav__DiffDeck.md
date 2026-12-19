@@ -103,8 +103,10 @@ fallback.
 The sidebar is built around the review loop. Its header states which diff you are looking at and
 how far through it you are. The Files tab lists every change as a tree or a flat list with status,
 `+/−`, note counts, and a viewed ring you can tick without leaving your place; `/` searches it.
-The Notes tab holds every note grouped by file, and once notes exist the footer offers Copy for
-agent, JSON download, and Send to terminal. Use the compact review navigator to move between
+When the diff covers commits (`main...feature`, `HEAD~3 HEAD`), a Commits tab lists them oldest
+first with their full messages, so you can read what the author intended before reading the code.
+The Notes tab holds every note grouped by file and an optional overall review summary; once either
+exists the footer offers Copy for agent, JSON download, and Send to terminal. Use the compact review navigator to move between
 visible files, unviewed files, and changed hunks, or switch to persisted focus mode when one file
 needs full attention. Review order (path, status, or change size) lives with the filters. Diff
 settings can
@@ -113,7 +115,10 @@ line changes.
 
 Each file header can create a file-level note, copy its repository-relative path or exact link, and
 open the configured editor at the selected line. The Notes tab consolidates file and line notes
-for edit, delete, reopen, and source jumps. Before handoff, expand Preview exact packet to
+for edit, delete, reopen, and source jumps. A line note can optionally be labelled Blocking, Nit,
+or FYI so the agent knows which notes must be fixed; the label travels with the note into the
+packet. After the diff changes, a review summary is left out
+of the packet until you keep or edit it. Before handoff, expand Preview exact packet to
 inspect the exact Markdown or versioned JSON that will be copied, downloaded, or sent to the launch
 terminal.
 

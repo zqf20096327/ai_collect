@@ -32,6 +32,12 @@ tools of your PC.
   and without sending pictures. It does not know what the moving thing is, and
   it takes seconds to act: it is not for games that need fast reactions.
 - Operate supported controls in the background without moving the pointer.
+- Do a predictable sequence in one go (a "Save as", an installer): Muse sends
+  all the steps at once and the PC waits for each button to show up and
+  presses it by its name, without asking Muse between steps. If something
+  does not show up in time, or what Muse said would be a bad sign appears, it
+  stops there. It only saves time on what is predictable: deciding is still
+  up to Muse, and each of its decisions takes seconds.
 - Read a whole page or conversation, without pictures, and wait until the
   other side finishes answering.
 - Point at something on the screen: ask where a button is and it draws a
@@ -78,8 +84,85 @@ With the keyboard, from any program (you choose them in Settings):
   (Win + H). Off by default. Your voice is recognized by Windows through
   Microsoft's service, according to your settings; the app does not record or
   send audio.
+- **Open or close "Act only"**: off by default, like the mode (below).
 
 Snip and dictation are also in the quick chat's clip button.
+
+### Voice call
+
+A phone button in the quick chat to talk with Muse live. It is **off** by
+default; turn it on in Settings.
+
+- While it lasts, **this PC's microphone is sent to Muse** and its voice
+  plays on your speakers. The app does not record or keep the sound.
+- What you say and what Muse answers are written in your chat (Muse
+  transcribes them), and show in the quick chat.
+- Muse can use the PC while you talk, with the same permissions as always. A
+  spoken "yes" does not approve permissions: those come up in the app's
+  window.
+- The call bar says how it is going (listening, speaking, working) and has
+  three buttons: mute your microphone, stop hearing Muse, and hang up. You
+  can also hang up from the menu of the icon next to the clock.
+- **See Muse talk** (on by default, turn it off in Settings): if the mascot
+  is on, during the call it shows live the video Muse sends, really moving
+  its mouth, instead of an animation. The video only comes down: no picture
+  leaves your PC, neither camera nor screen. The app draws it and discards
+  it; it is not saved. It uses about 1 Mbit/s, and in that mode the sound
+  and the video travel encrypted (SRTP) straight to Muse's media server,
+  not over the usual connection. If the video does not start, the call goes
+  on with voice only.
+- It hangs up by itself after a minute with nobody speaking, at 30 minutes,
+  when the app closes or when you unpair. Only you start it: Muse cannot
+  call, extend the call or reopen your microphone.
+- With speakers, the microphone closes while Muse speaks, so it does not
+  hear itself; that is why you cannot interrupt. With "I use headphones" it
+  stays open.
+- With "See Muse talk" off, or if the video does not arrive, the mascot plays
+  your Muse's call animation, which is a loop.
+
+### Act only (experimental)
+
+The same call, but **silent**: you speak to Muse and it does it on the PC,
+without you hearing it. It is **off** by default; you turn it on in Settings,
+where you can also give it a keyboard shortcut. With it on, a lightning
+button shows up in the quick chat.
+
+- While it is open, **this PC's microphone is sent to Muse**, as in a call,
+  and what you say is written in your chat. Anything said near the microphone
+  reaches Muse, and it may take it as a request.
+- Muse's voice is not played. That is why the microphone stays open all the
+  time, also with speakers, and **you can ask for something else while it
+  works**.
+- Muse does not know you cannot hear it: it still says what it is about to
+  do. That does not delay the action (the command reaches the PC while it
+  talks), and whatever it says shows up written in the quick chat. If it asks
+  you something, you read it there.
+- **The shortcut opens nothing:** only the mascot stays in view, with a small
+  microphone badge next to it, outside the figure, which covers nothing of
+  it and follows it when you move it. Green: it is listening. Blue with a bolt: it is
+  working. Red with a crossed-out microphone: you muted it. A click on the
+  badge mutes or unmutes; a click on the mascot brings up the quick chat. The
+  same badge shows in ordinary calls.
+- If the mascot is not in view (it is turned off, the app is in front,
+  something is full screen or Muse is using the screen), the sign is a pill at
+  the bottom right, next to the clock, with a cross to close.
+- The lightning button opens it in the quick chat, where the bar says whether
+  it is listening or working, and has mute-my-microphone and close. It also
+  closes with the same shortcut and from the tray icon's menu, whose tooltip
+  says the microphone is open meanwhile.
+- If it closes by itself while the quick chat is not in view, the mascot
+  tells you (or a Windows notification), unless "Do not disturb" is on.
+- If it **cannot open or is cut off by a failure**, you are always told, also
+  with "Do not disturb" on: the mascot says it and, when it is not in view,
+  a Windows notification does or, when Windows would not show one, an amber
+  pill next to the clock for a few seconds. A click on it brings up the quick
+  chat with the reason.
+- It closes by itself after 10 minutes with nobody speaking, at 30 minutes,
+  when the app closes or when you unpair. No video.
+- Permissions are the usual ones, and what cannot be undone is still asked in
+  the app's window.
+- How long each request takes is mostly up to Muse: about 3 to 5 seconds from
+  the end of your sentence until the command arrives.
 
 ### Routines
 
@@ -186,7 +269,10 @@ settings:
 - While a folder is closed this way, Store apps (Photos, Media Player) cannot
   read it on their own either.
 - On a drive without Windows permissions (FAT or exFAT USB, many network
-  drives) the mark cannot be set; the app says which ones.
+  drives) the mark cannot be set; the app says which ones. Nor on a folder or
+  file that is not yours (another Windows account or a program run as
+  administrator created it): if there is one inside a closed folder, the app
+  says that folder was left half done.
 - A closed project that is your whole profile or a whole drive is not closed
   by Windows (other programs would stop working): the app says so, and only
   the file tools' own closing applies there.
@@ -195,6 +281,39 @@ settings:
   them, unless you turn on "Hide my keys from commands" (below).
 
 Turning it off, or uninstalling the app, removes the marks.
+
+**Strict level** (same tab, off by default; it only counts with isolated mode
+on): what Muse launches also runs inside a Windows 11 container (Microsoft
+Execution Containers, by Microsoft). Normal isolated mode lets a command read
+almost the whole PC except what is closed; the container only lets it read
+what is named. With it:
+
+- A command only reads your Projects, their tools (the PATH folders), Windows
+  and installed programs. The rest of your profile and drives gets "Access is
+  denied" without you having to close it.
+- The folders where excluded apps are installed are refused too.
+- `localhost` and your home network are closed to commands; the internet
+  stays open, and `curl` works again.
+- It puts no marks on your folders: the list travels with each command.
+
+What changes and what it does **not** close:
+
+- A command can still take a picture of the screen, and Muse's mouse and
+  keyboard are unchanged.
+- A server Muse starts (a site on `localhost`) cannot be opened from your
+  browser.
+- What a command leaves running is closed when it ends, except Muse's
+  terminals.
+- git uses a copy of your `.gitconfig` and npm does not read your `.npmrc`. A
+  tool installed in your profile and outside the PATH does not start.
+- Programs installed from the Microsoft Store (winget, the Store's Python)
+  may not start inside. If your PowerShell 7 comes from the Store, Muse's
+  terminals use the PowerShell that ships with Windows (5.1).
+- It needs Windows 11 24H2 or later, fully updated. If that is missing,
+  normal isolated mode stays and the app says so.
+- The container is Microsoft's and sends Microsoft diagnostic data about each
+  run (when it starts and ends, and whether it fails). That cannot be turned
+  off; if you do not want it, leave the strict level off.
 
 For direct actions you can authorize up to ten operations of the same kind
 in the same window for three minutes. Activating a button or ticking a box
@@ -302,10 +421,17 @@ So you know what you are installing:
   It has had little testing on other machines, and none on Windows 10 or ARM.
 - **What the automated tests do not cover:** Bluetooth, WSL, pairing and a
   real Muse. Those are tested by hand, and not for every version.
-- **Lightly tested in real use:** isolated mode (with test folders and test
-  apps, not real ones), "Hide my keys from commands", timed routines,
-  dictation, the screen snip and the PC controls (volume, brightness, sleep,
-  shut down).
+- **Lightly tested in real use:** isolated mode and its strict level (with
+  test folders and test apps, not real ones), "Hide my keys from commands",
+  timed routines, dictation, the screen snip, the PC controls (volume,
+  brightness, sleep, shut down), the voice call, the live mascot and "Act
+  only" mode.
+- **It ships two third-party binaries downloaded separately**, unmodified and
+  checked by their hash when the installer is built: the Opus audio library
+  (to see Muse talk during a call) and Microsoft's container runner (for the
+  strict level of isolated mode). Microsoft's one only runs if you turn the
+  strict level on. Their licences, and those of the other dependencies, are
+  in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **It has no professional security audit.** An internal review was done in
   December 2026. What it found, what was done about each finding, and which
   protections are firm and which only slow things down is in
@@ -434,6 +560,10 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
 
 - No servers of its own and no telemetry. The app talks to Muse (Meta)
   through the official SDK and shows muse.ai without modifying it.
+- One exception, Microsoft's and off by default: with the strict level of
+  isolated mode, Microsoft's container runner sends Microsoft diagnostic data
+  on each run, and that cannot be turned off. With the strict level off, that
+  program is never run.
 - Muse receives what you allow: command output, the files it reads, pictures
   or text of windows, and the PC notices you turn on. What Meta does with
   that is covered by its [terms](https://muse.ai/terms) and
@@ -450,8 +580,16 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
 - What Muse reads from your clipboard reaches Muse, like a file it reads. The
   app does not store that text or write it to its logs.
 - Dictation is the Windows one: the audio is recognized by Windows with
-  Microsoft's service, according to your settings. The app does not record or
-  send audio.
+  Microsoft's service, according to your settings. There the app does not
+  record or send audio.
+- In a voice call, which only you start and is off by default, this PC's
+  microphone is sent to Muse until it hangs up. The app does not record the
+  sound or log what is said; Muse leaves it written in your chat, like any
+  message. With "See Muse talk", Muse's video comes down to your PC and is
+  drawn on the mascot without being saved; no picture goes up from your PC.
+- "Act only" mode, also off by default, is that same call without hearing
+  Muse: the microphone is sent to Muse while it is open (up to 10 minutes
+  with nobody speaking, 30 in total).
 - Routines are stored on your PC and go out as your own messages to Muse.
 - "Report a problem" opens GitHub in your browser. The report goes to your
   clipboard and you paste it: it carries no names, paths or conversations, and
@@ -484,6 +622,9 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
   (in `vendor/`, unmodified).
 - `app/`: the Windows app, C# and WinUI 3.
 - `installer/`: the installer, Inno Setup.
+- `tools/get_opus.py` and `tools/get_mxc.py`: when the installer is built they
+  download the Opus library and Microsoft's container runner, pinned by their
+  hash. They are not in the repository.
 
 The full technical documentation is in Spanish:
 [docs/TECNICO.md](docs/TECNICO.md).

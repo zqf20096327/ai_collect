@@ -17,7 +17,7 @@
 > [Issue](https://github.com/Alexl-git/Delphi-RAG-Lint/issues) with ideas, bugs,
 > or "I wish it could...". Not yet recommended for unattended/production use.
 
-A Delphi code index + linter + refactorer (current release 1.69.1-alpha: 625 lint rules, 486 on by default, 161 auto-fixable) that AI assistants and the IDE query instead of grepping.
+A Delphi code index + linter + refactorer (current release 1.70.0-alpha: 631 lint rules, 490 on by default, 161 auto-fixable) that AI assistants and the IDE query instead of grepping.
 Pure Object Pascal at runtime -- no Python, Node, or Rust. No cloud AI.
 
 **Use it as:** CLI tool &middot; LSP server (Zed / VS Code) &middot; MCP server (Claude / Cursor) &middot; RAD Studio 13 plugin.
@@ -256,6 +256,13 @@ the three must agree (see the DOCS-IN-SYNC rule in `CLAUDE.md`).
 > environment variable `DRAGLINT_NO_USER_DEFAULTS=1` (inherited by `index --all` workers), by
 > a file named `drag-lint.no-user-defaults` beside the exe (a copy-local marker for engine
 > copies), or by `"settings": {"ignoreLocalConfig": true}` in the engine's own `drag-lint.json`.
+>
+> **Engine isolation (1.70).** `"isolated": true` at the top of the `drag-lint.json` beside the
+> exe isolates that engine copy fully: no walked-up `.drag-lint.json` and no `%APPDATA%` manifest
+> (layout v2) -- only `DRAGLINT_MANIFEST` / `--manifest` can replace that file. The library
+> Studio is `"settings": {"studio": "<BDS key>"}` when set (it beats a `.dproj` ProjectVersion;
+> `--target-compiler` beats it), else BDS 37.0 (Delphi 13) when registered, else the newest
+> installed BDS.
 
 > **Exit codes of the read-only verbs follow grep -- `1` is an ANSWER.** `0` = answered with
 > results; `1` = answered, EMPTY or NOT FOUND (`query`, `query find-callers` -- `--json` prints
@@ -947,15 +954,15 @@ be written and writes nothing. This verb replaces `Register-DragLintProtocol.ps1
 |---|---:|---|
 | [Indexing](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#indexing) | 21 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#indexing) |
 | [Search and navigation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#search-and-navigation) | 41 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#search-and-navigation) |
-| [Linting](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#linting) | 123 (+ 625 rules, 161 fixable) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#linting) |
+| [Linting](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#linting) | 124 (+ 631 rules, 161 fixable) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#linting) |
 | [Documentation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation) | 14 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation) |
-| [Refactoring and code generation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#refactoring-and-code-generation) | 24 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#refactoring-and-code-generation) |
+| [Refactoring and code generation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#refactoring-and-code-generation) | 25 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#refactoring-and-code-generation) |
 | [Component conversion](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#component-conversion) | 26 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#component-conversion) |
 | [Graphs and reports](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#graphs-and-reports) | 35 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#graphs-and-reports) |
 | [Diagrams and charts](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#diagrams-and-charts) | 8 (+ 46 questions) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#diagrams-and-charts) |
-| [Compiler integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#compiler-integration) | 13 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#compiler-integration) |
+| [Compiler integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#compiler-integration) | 14 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#compiler-integration) |
 | [Database and Firebird](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#database-and-firebird) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#database-and-firebird) |
-| [Editor integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#editor-integration) | 33 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#editor-integration) |
+| [Editor integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#editor-integration) | 34 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#editor-integration) |
 | [Maintenance and diagnostics](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#maintenance-and-diagnostics) | 56 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#maintenance-and-diagnostics) |
 | [Uses and Dependencies](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#uses-and-dependencies) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#uses-and-dependencies) |
 <!-- dl:registry:end feature-summary -->
@@ -1041,7 +1048,7 @@ DelphiLSP advertises stays DelphiLSP's.
 
 `drag-lint-switch --vscode --status|--on|--off` toggles the `delphi-lsp` entry in a workspace's `.vscode\mcp.json` (backup on `--off`, restore on `--on`; refuses while VS Code runs).
 
-`drag-lint-switch --delphi --status|--on|--off` selects drag-lint as RAD Studio's language server for Pascal and restores the previous one (off by default; refuses while RAD Studio runs; see the wiki page lsp-proxy-merge for a known completion limit).
+`drag-lint-switch --delphi --status|--on|--off` selects drag-lint as RAD Studio's language server for Pascal and restores the previous one (off by default; refuses while RAD Studio runs). RAD Studio gives such a server no project settings, so `lsp --proxy` sends DelphiLSP the project's `.delphilsp.json` itself (`--no-project-settings` switches that off; see the wiki page lsp-proxy-merge).
 
 See **[docs/EDITORS.md](docs/EDITORS.md)**.
 
@@ -1128,5 +1135,4 @@ Win64 build.
 | `site (--db <project.sqlite> \| --project <x.dproj>) --output <dir> [--max-pages N] [--full]` | Static offline API reference site of one project index: index.html hub (unit / class tree, search), one page per unit and class / interface with DocInsight text (summary, params, returns, exceptions, remarks, see also), members and one viewer-v1 chart (nodes link to their pages, the centre opens the declaration via draglint://). Same index -> byte-identical files. --output must be new, empty or an earlier site (.drag-lint-site marker). Needs Graphviz dot.exe. Read-only. A re-run into the same folder is incremental (changed files only, unchanged charts reused, gone pages removed); --full rewrites every page. Exit 0 written, 1 index / dot failure, 2 usage / no index / not a site folder, 3 unknown flag | --db, --project, --output, --max-pages, --full |
 | `datamodule report <module> (--db <project.sqlite> \| --project <x.dproj>) [--json]` | One data module or form: components by connection / transaction, per-dataset tables, fields, SQL, code calls and .dfm bindings, consumers in code and .dfm files, links to other modules, unused components; a ViewModel with dataset fields and no .dfm is a code holder. Read-only, no re-parse (1.67) | --db, --project, --json |
 | `datamodule list [--all] (--db <project.sqlite> \| --project <x.dproj>) [--json]` | One line of sizes per data module, biggest first (components, datasets, consumers, links out, unused ...); --all adds forms holding a data component and code holders (1.67) | --all, --db, --project, --json |
-| `data modules\|probe\|list\|export\|resume\|discard [--kind <k>] [--conn-file <file.json> \| --conn-env <VAR>] [--password-stdin] [--table <T>[,...]]... [--describe <table>] [--output <new folder>] [--job-dir <folder>] [--batch-rows N] [--timeouts <name=ms,...>] [--apply] [--verbose] [--json]` | (1.67, experimental) The plug-in data modules `dl-data-<kind>.exe` (protocol dl-data 1): `modules` lists every module found (manifest `data.modules.<kind>`, then `<engine>\modules\`, then `modules\x86\`) with version, bitness and capabilities; `probe` starts one; `list` shows the tables (`--describe` one table's columns); `export` writes every (or each `--table`) table of a source into a NEW folder of CSV files through the CSV module, in journaled batches of `--batch-rows` (default 1000), checking counts and checksum chains of both ends (dry run without `--apply`; `--timeouts` overrides the host waits; `--verbose` echoes module stderr); `resume` continues an interrupted export from its last committed batch; `discard` deletes only a job-owned export folder. No credential on the command line: `--conn` and `--password` are refused; give `--conn-file` / `--conn-env` and `--password-stdin`. See [data-modules](docs/wiki/data-modules.md) |
-| `happens-before (--a <event> --b <event> \| --preset randomize\|format-settings\|before-app-run\|before-login [--a <event>]) --db <db> [--json]` | Has event A (a write, a read, 
+| `data modules\|probe\|list\|export\|resume\|discard [--kind <k>] [--conn-file <file.json> \| --conn-env <VAR>] [--password-stdin] [--table <T>[,...]]... [--describe <table>] [--output <new folder>] [--job-dir <folder>] [--batch-rows N] [--timeouts <name=ms,...>] [--apply] [--verbose] [--json]` | (1.67, experimental) The plug-in data modules `dl-data-<kind>.exe` (protocol dl-data 1): `modules` lists every module found (manifest `data.modules.<kind>`, then `<engine>\modules\`, then `modules\x86\`) with version, bitness and capabilities; `probe` starts one; `list` shows the tables (`--describe` one table's columns); `export` writes every (or each `--table`) table of a source into a NEW folder of CSV files through the CSV module, in journaled batches of `--batch-rows` (default 1000),

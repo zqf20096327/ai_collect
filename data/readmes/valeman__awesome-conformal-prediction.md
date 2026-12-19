@@ -1,5 +1,15 @@
 # Awesome Conformal Prediction
 
+> **Notice — This GitHub Repository Is Archived & Will No Longer Be Updated.**
+>
+> **Awesome Conformal Prediction** has permanently moved to **[ConformalPrediction.com/awesome](https://conformalprediction.com/awesome/)**, where it is automatically updated, searchable with fast BM25 search, and **6-gate audited** (admitting verified high-impact papers scoring `>= 72/100`).
+>
+> Visit **[ConformalPrediction.com](https://conformalprediction.com/)** for:
+> - **[Audited Awesome Conformal Prediction Directory](https://conformalprediction.com/awesome/)** (all new papers, libraries, tutorials, courses & PhD theses)
+> - **[Blazing-Fast `pyconformal` & `conformalforecasting`](https://conformalprediction.com/guides/python-libraries/)** (`106x–8,100x` faster, audited exact)
+> - **[7 In-Depth Technical Guides](https://conformalprediction.com/guides/)** & **[24-Question FAQ](https://conformalprediction.com/faq/)**
+> - **[Live Probabilistic Leaderboards (ConformalBenchmark.org)](https://conformalbenchmark.org/)** & **[Public Evidence Archive](https://conformalprediction.com/#superspreaders)**
+
 [![GitHub stars](https://img.shields.io/github/stars/valeman/awesome-conformal-prediction?style=social)](https://github.com/valeman/awesome-conformal-prediction)
 [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 [![DOI](https://zenodo.org/badge/436989758.svg)](https://zenodo.org/badge/latestdoi/436989758)
@@ -626,7 +636,4 @@ Leo Dreyfus-Schmidt (Dataiku, 2020).
 31. [Partial Causal Structure Learning for Valid Selective Conformal Inference under Interventions](https://proceedings.mlr.press/v337/asiaee26b.html) by Amir Asiaee et al. (UAI 2026). Quantifies how selective conformal coverage degrades when calibration includes target-affecting interventions and gives a correction when contamination can be bounded.
 32. [Principled Context Engineering for RAG: Statistical Guarantees via Conformal Prediction](https://arxiv.org/abs/2511.17908) by Debashish Chakraborty et al. (ECIR 2026). Applies conformal thresholds to filter retrieved context before generation and evaluates the retained evidence and downstream answers.
 33. [Reliable Conformal Prediction for Ordinal Classification Using the Ranked Probability Score](https://proceedings.mlr.press/v337/haas26a.html) by Stefan Haas et al. (UAI 2026). Uses the ranked probability score to produce contiguous prediction sets for ordered labels and evaluates the magnitude of ordinal miscoverage.
-34. [SafeImpute: Reliable Clinical Data Imputation via Conformal Selection](https://arxiv.org/abs/2607.05613) by Xinrui He et al. (KDD 2026). Uses conformal p-values and multiple-testing correction to control unacceptable errors among released clinical imputations.
-35. [Spectral and Conformal: Neural Network Methods for Calibrated Trajectory Prediction and Control-Point Intervals](https://tmlr.infinite-conf.org/paper_pages/zKLMev1mnQ.html) by Jasmine Ratchford and Raffaele Romagnoli (TMLR 2026). Uses modified conformal quantile regression for trajectory-level coverage and interval arithmetic to extend the result to control points under the specified dynamics.
-36. [Uncertainty Quantification for Named Entity Recognition via Conformal Prediction](https://proceedings.mlr.press/v300/singer26a.html) by Matthew Singer et al. (AISTATS 2026). Calibrates prediction sets over complete named-entity label sequences and tests scores tailored to sentence length and language.
-37. [A Quiet Failure in Calibrated Virtual Screening: Marginal Conformal Prediction Under-Covers the Minority Class, and a Class-Conditional Fix Recovers It](https://arxiv.org/abs/2607.
+34. [SafeImpute: Reliable Clinical Data Imputation via Conformal S

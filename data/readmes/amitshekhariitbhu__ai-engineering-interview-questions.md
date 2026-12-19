@@ -136,6 +136,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What are skip connections (residual connections) in Transformers?
   - Answer: [Skip connections (residual connections) in Transformers](https://www.linkedin.com/posts/amit-shekhar-iitbhu_machinelearning-llm-deeplearning-share-7414239846707392512-pQdQ)
 - What is the difference between open-source and closed-source LLMs? When would you choose one over the other?
+  - Answer: [Open-Source LLM vs Closed LLM](https://outcomeschool.com/blog/open-source-llm-vs-closed-llm)
 - What is the difference between encoder-only, decoder-only, and encoder-decoder Transformer architectures?
   - Answer: [Encoder vs Decoder in Transformers](https://outcomeschool.com/blog/encoder-vs-decoder-in-transformers)
 - What is KV cache, and how does it speed up inference?
@@ -674,7 +675,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is LLMOps, and how does it differ from traditional MLOps?
   - Answer: [How do LLMOps and MLOps differ?](https://outcomeschool.com/blog/llmops-vs-mlops)
 - How do you serve LLMs in production?
-  - Answer: [How does vLLM work?](https://outcomeschool.com/blog/how-does-vllm-work), [LLM Inference Optimization](https://outcomeschool.com/blog/llm-inference-optimization) and [How does Model Serving work?](https://outcomeschool.com/blog/model-serving)
+  - Answer: [How does vLLM work?](https://outcomeschool.com/blog/how-does-vllm-work), [LLM Inference Optimization](https://outcomeschool.com/blog/llm-inference-optimization), [How does Model Serving work?](https://outcomeschool.com/blog/model-serving) and [How to Deploy an LLM in Production?](https://outcomeschool.com/blog/llm-deployment-in-production)
 - What is model quantization?
   - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work)
 - Explain post-training quantization (PTQ) vs quantization-aware training (QAT). What breaks when you push weights to 2-4 bits?
@@ -1103,6 +1104,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - How do you measure the ROI of an AI feature?
 - How do you handle hallucinations when they occur in a production AI system?
 - How do you decide between using an LLM API vs self-hosting an open-source model?
+  - Answer: [Open-Source LLM vs Closed LLM](https://outcomeschool.com/blog/open-source-llm-vs-closed-llm)
 - How do you manage stakeholder expectations for AI projects?
 - Describe your approach to debugging a poor-performing RAG system.
 - How do you stay current with the rapidly evolving AI landscape?

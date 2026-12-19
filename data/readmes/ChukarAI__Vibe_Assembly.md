@@ -16,7 +16,7 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 986 tests in the workspace (984 passing locally; the 2
+**Current status:** 1110 tests in the workspace (1108 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -83,12 +83,20 @@ Observe -> Think (Boss) -> Patch (Code) -> Verify
 git clone https://github.com/ChukarAI/Vibe_Assembly.git
 cd Vibe_Assembly
 
-# Build both binaries
-cargo build --release
+# Linux (headless CLI + agent; the GPUI desktop is Windows-only today)
+cargo build --release -p va-cli -p va-agent
 
-# Optional: put `vibe-assembly` on PATH
+# Windows (desktop GUI + CLI + agent)
+cargo build --release -p va-desktop -p va-cli -p va-agent
+
+# Optional: put both CLIs on PATH
 cargo install --path crates/va-cli
+cargo install --path crates/va-agent
 ```
+
+A bare `cargo build --release` builds the whole workspace including
+the Windows desktop crate — on Linux use the `-p va-cli -p va-agent`
+form above (that is what CI builds headlessly).
 
 Release assets per platform (one shared version; download from the
 [releases page](https://github.com/ChukarAI/Vibe_Assembly/releases) or
@@ -117,14 +125,15 @@ all launch and design-preview flags in its help output.
 ## Quick start
 
 ```bash
-# From the repository root, so templates/ is discoverable
+# From the repository root, so templates/ is discoverable.
+# (With the binaries on PATH, plain `vibe-assembly` works anywhere.)
 ./target/release/vibe-assembly init my-project
 cd my-project
 
 # Inspect the workspace
 vibe-assembly status          # ticket queue + resume point
-vibe-assembly models          # model allocation for the six roles
-vibe-assembly doctor          # workspace health check
+vibe-assembly models          # model allocation for the five model roles
+vibe-assembly doctor          # workspace health check (says plainly when no Router answered)
 vibe-assembly profile         # hardware specs and adaptive storage mode
 vibe-assembly tui             # terminal dashboard with selectors (alias: top)
 
@@ -139,10 +148,13 @@ vibe-assembly prompt "How is the session DAG persisted?" \
 # Interactive read-only architect session
 vibe-assembly chat --lang rust
 
-# Full live loop with router auto-combo
+# Full live loop with router auto-combo (needs a running Router:
+# start yours, or point VIBE_ROUTER_URL at one — `vibe-assembly up`
+# only probes, it cannot start a Router you do not have)
 vibe-assembly run --live --auto-combo --tournament
 
-# Deterministic offline smoke run (never calls the router)
+# Deterministic offline smoke run (never calls the router) —
+# the first success that needs no Router at all
 vibe-assembly run --offline-mock
 
 # Default Liquid Glass desktop
@@ -362,7 +374,7 @@ Chat / Architect remains a hard read-only boundary.
 | Command | Purpose |
 |---|---|
 | `status` | Show the ticket queue and resume point (default command) |
-| `models` | Resolve model allocations for the six roles |
+| `models` | Resolve model allocations for the five model roles (judge is deterministic; finder is agent-surface only) |
 | `doctor` | Run a workspace health check |
 | `init <name>` | Create a workspace, optionally with `--template <name>` |
 | `reset` | Reset volatile `.ai/` state to pristine template defaults |
@@ -603,14 +615,25 @@ workspace is `init` (which seeds `.ai/model_knowledge.json`, so `models`
 works offline) followed by `doctor`:
 
 ```bash
-vibe-assembly-agent up --json
+vibe-assembly-agent up --json        # live_ready + next_action say what is missing
 vibe-assembly-agent init demo
+cd demo                              # doctor discovers the workspace upward
 vibe-assembly-agent doctor --json
+vibe-assembly-agent run --task "hello" --mode chat --offline-mock --json
 ```
 
+With no Router and no local node, `up --json` reports
+`live_ready: false` and `next_action: start_router_or_offline_mock`
+(`ready: true` only means standalone/offline operation); doctor's
+`router_reachable` check fails with the exact fix, and the
+offline-mock run above is the first success that needs no endpoint.
+Live runs need a running Router (or an accepted Vibe Local node):
+start yours or point `VIBE_ROUTER_URL` / `VIBE_ROUTER_HOST`+`VIBE_ROUTER_PORT`
+at one.
+
 **Configure the roles.** The per-role model map is `.ai/agent_roles.json`
-(version 3; v1/v2 files still load, the writer writes v3): each of the six
-roles — `boss`, `code`, `debug`, `judge`, `agent`, `chat` — maps to a model
+(version 3; v1/v2 files still load, the writer writes v3): each of the seven
+roles — `boss`, `code`, `debug`, `judge`, `agent`, `chat`, `finder` — maps to a model
 id and a reasoning effort, plus run limits. Each role may also declare its
 own cost cap (`max_cost_micros`) and the tools it may use
 (`tools: {patch, verify}`); a missing key means the role default.
@@ -672,12 +695,24 @@ rest of the run, and cost is tracked per model actually used. Fallbacks are
 validated against the Router pool exactly like primaries — an unknown model
 in the chain is rejected at set/validate time, never silently skipped at
 run time. Fallback never applies to `scope_denied`, `cost_exceeded`, or
-validation errors.
+validation errors. Transport retries and fallbacks together wait at most
+`limits.transport_retry_budget_ms` per step (default 180000, settable via
+`roles-set --transport-retry-budget-ms <10000..=600000>` or the MCP roles
+tool); each charged attempt is capped at a fair share of the remaining
+budget over the candidates still untried, so one hung fallback cannot eat
+the whole budget and starve the rest of the chain (ADR-151). A run that
+still dies on transport stops as `transport_retry_budget_exhausted` with
+`next_action: resume_with_different_model` — patched work stays patched,
+and the detail names the exact model/budget command before `resume`.
 
 Tool scopes (enforced in the engine, the thing that touches disk/shell):
 `patch` = writes, `verify` = shell. Defaults: boss read-only, code write /
 no shell, debug write + shell, judge read-only, agent write / no shell,
-chat read-only. A role that tries to exceed its scope fails closed with a
+chat read-only, finder read-only (search-only: the Boss may dispatch it —
+at most once per planning round, three dispatches per run — when the graph
+cannot answer where something lives; a deterministic sweep finds candidates,
+the finder model ranks them, and only workspace-verified `file:line`
+locations reach the Boss). A role that tries to exceed its scope fails closed with a
 `scope_denied` event.
 
 **Discover models.** The outer agent searches the internet and checks the
@@ -715,7 +750,11 @@ The result carries `status` (`ok` | `stagnation` | `error` |
 `error_kind` (`role_external` when a step needed an external role's model, `router_unreachable`, `cost_exceeded`, `scope_denied`, …),
 `verifications`, `judge_rejections`, `cost_micros`, `duration_ms`,
 `files_touched`, a typed `stop_reason` (resume-vs-stop without parsing error
-text), `estimated_cost_micros` + `cost_estimate_basis` (0 only when
+text), `resumable`, and `next_action` + `next_action_detail` — the structured
+next move with its exact command (`resume`, `resume_with_different_model`,
+`fix_task_then_resume`, `raise_budget_then_resume`, `inspect`,
+`none_complete`); the same fields ride `runs` list rows, `status`, and the
+run summary, so no surface makes a caller guess where the next move lives, `estimated_cost_micros` + `cost_estimate_basis` (0 only when
 every model is free or the run is offline-mock; otherwise `null` — unknown,
 never invented), and `answer` / `error`. Exit codes: 0 ok, 3 stagnation,
 1 anything else. The session is persisted to `.ai/session.jsonl`, so the
@@ -894,7 +933,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
 `va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **986 tests (984 passing locally; 2 pre-existing sandbox
+Current workspace: **1110 tests (1108 passing locally; 2 pre-existing sandbox
 UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
 Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock

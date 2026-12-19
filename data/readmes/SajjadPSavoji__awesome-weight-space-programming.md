@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-824-blue)
+![Entries](https://img.shields.io/badge/entries-825-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,7 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-19** · [Awesome-Weight-Space-Programming](https://github.com/Troymzm/Awesome-Weight-Space-Programming) (Other Curated Lists)
 - **2026-12-18** · [gogoymh/wsp-cu-dm: Weight-Space Programming for Computer-Use Decision Models](https://github.com/gogoymh/wsp-cu-dm) (Other Domains)
 - **2026-12-18** · [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333) (RL control policies)
 - **2026-12-18** · [Beyond Training in Human Activity Recognition: Weight-Space Programming with LLMs](https://arxiv.org/abs/2612.29121) (Wearable activity recognition)
@@ -27,7 +28,6 @@
 - **2026-12-17** · [MosesSymeonidis/from-code-to-weights](https://github.com/MosesSymeonidis/from-code-to-weights) (Writing networks from scratch)
 - **2026-12-16** · [noahclarkt/model-space-programming](https://github.com/noahclarkt/model-space-programming) (Tools, Harnesses and Agent Skills)
 - **2026-12-16** · [Initializing Kolmogorov-Arnold Networks by Weight-Space Programming](https://arxiv.org/abs/2612.23884) (Writing networks from scratch)
-- **2026-12-16** · [LLMs can discover symbolic features by looking at the weights of trained neural networks](https://arxiv.org/abs/2612.24624) (Reading and predicting from weights)
 
 ## 🧭 Milestones
 
@@ -57,7 +57,7 @@
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (3)
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
-- [🧪 Other Curated Lists](#-other-curated-lists) (5)
+- [🧪 Other Curated Lists](#-other-curated-lists) (6)
 - [🧪 Medical Imaging](#-medical-imaging) (3)
 - [🧪 Scientific Models](#-scientific-models) (7)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (26)
@@ -887,4 +887,4 @@
 - **[wsp-yolo-eel: weight-space programming on a YOLO26n eel detector](https://github.com/mrtpk/wsp-yolo-eel)**  
   mrtpk · *GitHub* · 2026-11-12 · `💻 code / results`  
   [[Code](https://github.com/mrtpk/wsp-yolo-eel)] ![GitHub stars](https://img.shields.io/github/stars/mrtpk/wsp-yolo-eel?style=social)  
-  Weight-space programming study on a 3.06M-parameter YOLO26n-seg eel detector for infrared video, with Claude Code as the agent. On held-out video, fitness goes from 1.3346 (base) to 1.4004 after a merged head and WiSE-FT interpolation. 
+  Weight-space programming study on a 3.06M-parameter YOLO26n-seg eel detector for infrared video, with Claude Code as the agent. On held-out video, fitness goes from 1.3346 (base) to 1.4004 after a merged head and WiSE-FT interpolation. About 81% of the gain comes from peak suppres

@@ -12,11 +12,20 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F?style=flat-square&labelColor=374151)](LICENSE)
 [![CI status](https://img.shields.io/github/actions/workflow/status/Yuch3nE/luciddesk/build.yml?style=flat-square&label=CI&labelColor=374151)](https://github.com/Yuch3nE/luciddesk/actions/workflows/build.yml)
-[![Version: 0.30.1](https://img.shields.io/badge/Version-0.30.1-8250DF?style=flat-square&labelColor=374151)](CHANGELOG.md)
+[![Version: 0.30.2](https://img.shields.io/badge/Version-0.30.2-8250DF?style=flat-square&labelColor=374151)](CHANGELOG.md)
 [![Windows: 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&labelColor=374151)](#系统与兼容性)
 [![Arch: x64](https://img.shields.io/badge/Arch-x64-64748B?style=flat-square&labelColor=374151)](docs/portable.md)
 
-[🌐 官网](https://luciddesk.bbkingdom365.com/) · [⬇️ 下载](https://github.com/Yuch3nE/luciddesk/releases/latest) · [✨ 探索功能](https://luciddesk.bbkingdom365.com/features/) · [📖 使用指南](https://luciddesk.bbkingdom365.com/guide/) · [📋 更新记录](CHANGELOG.md)
+<a href="https://apps.microsoft.com/detail/9p8kdkpvhg9j?referrer=appbadge&amp;mode=full" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/zh-cn%20light.svg" />
+    <img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200" alt="从 Microsoft Store 获取 LucidDesk" />
+  </picture>
+</a>
+
+**推荐通过商店免费安装** · [其他下载方式](https://github.com/Yuch3nE/luciddesk/releases/latest)
+
+[🌐 官网](https://luciddesk.bbkingdom365.com/) · [✨ 探索功能](https://luciddesk.bbkingdom365.com/features/) · [📖 使用指南](https://luciddesk.bbkingdom365.com/guide/) · [📋 更新记录](CHANGELOG.md)
 
 </div>
 
@@ -28,13 +37,15 @@ LucidDesk 是一款免费、开源的原生 Windows 桌面整理工具。你可�
 
 [开始使用](#开始使用) · [功能](#功能) · [界面截图](#界面截图) · [升级与备份](#升级与备份) · [常见问题](#常见问题)
 
-> **0.29.3 → 0.30.1** 修复了面板菜单误操作其他面板、退出系统截图时面板短暂前置和重命名输入框闪烁的问题。支持变化通知的 Everything 1.5 实例可自动刷新搜索结果。新版更新器能正确识别托盘窗口，普通 ZIP 文件名统一以 `-standard.zip` 结尾。详见[更新记录](CHANGELOG.md#0301--2026-12-19)。
+> **0.30.1 → 0.30.2** 选择「跟随系统」后，搜索面板会随 Windows 切换深浅色。设置页与 CLI 显示相同的登录启动状态。MSIX 版会引导你通过原安装来源更新。详见[更新记录](CHANGELOG.md#0302--2026-12-20)。
 
 <a id="开始使用"></a>
 
 ## 🚀 开始使用
 
-前往 [GitHub Releases 下载](https://github.com/Yuch3nE/luciddesk/releases/latest)，日常使用推荐 **安装版**。三种发布包功能完全一致，均支持在应用内自动校验并更新：
+推荐从 **[Microsoft Store 安装 LucidDesk](https://apps.microsoft.com/detail/9P8KDKPVHG9J)**。商店会管理安装和后续更新。
+
+如果需要自选安装目录、免安装运行或随身携带配置，可从 [GitHub Releases](https://github.com/Yuch3nE/luciddesk/releases/latest) 下载以下版本。
 
 | 发布包 | 适合场景 | 配置保存位置 |
 | --- | --- | --- |
@@ -44,7 +55,7 @@ LucidDesk 是一款免费、开源的原生 Windows 桌面整理工具。你可�
 
 **从 0.29.3 升级时**，旧更新器可能无法关闭程序。请先从托盘退出，下载对应类型的包手动更新一次。安装版无需卸载，便携版请保留 `data` 文件夹。
 
-1. 运行安装程序，或将 ZIP 压缩包完整解压到独立文件夹后启动 `luciddesk.exe`（不要直接在压缩包内运行，也不要只复制单个文件）。
+1. 商店版从开始菜单启动。使用 GitHub 版本时，运行安装程序，或完整解压 ZIP 后启动 `luciddesk.exe`。
 2. 右键任务栏右下角的 LucidDesk 托盘图标，选择 **新建面板**，再把桌面图标拖入面板即可开始收纳。
 3. 拖动面板标题栏可移动位置，拖动边缘可调整大小；点击标题栏右侧 **…** 或右键面板空白处，可调整视图、排序与图标排列方式。
 
@@ -66,6 +77,7 @@ LucidDesk 是一款免费、开源的原生 Windows 桌面整理工具。你可�
 | 搜索与空格预览 | 用 Everything 搜索本地文件，选中文件后按空格调用 QuickLook 或 PowerToys Peek |
 | 外观与专注 | 自定义应用主题、窗口材质（纯色 / 亚克力 / Mica / Mica Alt）、圆角、字体、**标题加粗** 与 **边缘吸附**；支持 **收起面板**、**自动收起**、**锁定面板** 与 **始终置顶** |
 | 双击隐藏桌面 | 在 **设置 → 通用 → 桌面操作** 开启后，双击桌面空白处隐藏所有图标与面板，再次双击恢复 |
+| 登录时启动 | 在 **设置 → 通用 → 启动** 中管理。若 Windows 已禁用启动项，可从这里打开 Windows 启动应用重新启用 |
 | 备份与恢复 | 支持自动或手动备份设置与面板布局，支持导出副本、从历史记录恢复以及 **撤销本次恢复** |
 | Agent 与命令行 | 支持通过内置 CLI 让外部 AI Agent 查看布局、预览整理方案并安全执行，或用脚本自动管理面板与备份 |
 
@@ -111,21 +123,61 @@ LucidDesk 是一款免费、开源的原生 Windows 桌面整理工具。你可�
 
 ## 📸 界面截图
 
-| 桌面面板 | 主题与材质 |
-| :---: | :---: |
-| <a href="screenshot/zh/pane.png"><img src="screenshot/zh/pane.png" height="220" alt="中文桌面面板" /></a> | <a href="screenshot/zh/setting.png"><img src="screenshot/zh/setting.png" height="220" alt="中文主题与材质设置" /></a> |
-| 拖入图标，按需收起与整理 | 调整应用主题与窗口材质 |
-| **文件夹面板** | **关于与运行状态** |
-| <a href="screenshot/zh/folder.png"><img src="screenshot/zh/folder.png" height="220" alt="中文文件夹面板列表视图" /></a> | <a href="screenshot/zh/about.png"><img src="screenshot/zh/about.png" height="220" alt="中文关于页面与运行状态" /></a> |
-| 浏览常用文件夹，查看类型、修改时间与大小 | 查看版本、项目资源与桌面连接状态 |
+点击「浅色」或「深色」可查看 1920 × 1080 的高清截图。
 
-点击任意截图可查看原图。以上展示为深色亚克力效果，实际观感会随壁纸与系统设置变化；Mica 与 Mica Alt 材质需 Windows 11。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshot/zh/pane.webp" />
+  <img src="screenshot/zh/pane-light.webp" width="100%" alt="桌面上的工具、常用文件夹、搜索框和项目资料面板" />
+</picture>
+
+<p align="center"><strong>桌面全景</strong> · <a href="screenshot/zh/pane-light.webp">浅色</a> · <a href="screenshot/zh/pane.webp">深色</a></p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="screenshot/zh/folder.webp" />
+        <img src="screenshot/zh/folder-light.webp" width="100%" alt="项目文件夹的图标视图与列表视图" />
+      </picture><br />
+      <strong>文件夹面板</strong> · <a href="screenshot/zh/folder-light.webp">浅色</a> · <a href="screenshot/zh/folder.webp">深色</a>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="screenshot/zh/search.webp" />
+        <img src="screenshot/zh/search-light.webp" width="100%" alt="搜索“设计”时的本地文件和文件夹结果" />
+      </picture><br />
+      <strong>Everything 搜索</strong> · <a href="screenshot/zh/search-light.webp">浅色</a> · <a href="screenshot/zh/search.webp">深色</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="screenshot/zh/setting.webp" />
+        <img src="screenshot/zh/setting-light.webp" width="100%" alt="应用主题、窗口材质和模糊强度设置" />
+      </picture><br />
+      <strong>主题与材质</strong> · <a href="screenshot/zh/setting-light.webp">浅色</a> · <a href="screenshot/zh/setting.webp">深色</a>
+    </td>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="screenshot/zh/folder-settings.webp" />
+        <img src="screenshot/zh/folder-settings-light.webp" width="100%" alt="文件夹导航方式、视图和列表列设置" />
+      </picture><br />
+      <strong>文件夹面板设置</strong> · <a href="screenshot/zh/folder-settings-light.webp">浅色</a> · <a href="screenshot/zh/folder-settings.webp">深色</a>
+    </td>
+  </tr>
+</table>
+
+<sub>实际效果随壁纸和系统设置变化，Mica 与 Mica Alt 需 Windows 11。</sub>
 
 <a id="升级与备份"></a>
 
 ## 🔄 升级与备份
 
-可在 **设置 → 关于** 手动或自动检查更新。检测到可用新版本时，点击 **查看更新** 阅读更新说明。选择 **下载更新**，校验完成后点击 **安装并重启**。升级前建议先在 **设置 → 备份与恢复** 创建一份备份。
+升级前建议先在 **设置 → 备份与恢复** 创建一份备份。
+
+**商店版**由 Microsoft Store 管理更新。打开 **设置 → 关于 → 在 Microsoft Store 中查看** 可直达商店详情页。
+
+**GitHub 版本**可在 **设置 → 关于** 手动或自动检查更新。点击 **查看更新** 阅读说明，选择 **下载更新**，校验完成后点击 **安装并重启**。如需手动升级，请按当前版本选择对应方式。
 
 - **安装版**：退出程序后运行新版安装程序，沿用原安装范围与目录即可。
 - **普通 ZIP**：退出程序后替换程序文件，用户配置目录会自动保留。

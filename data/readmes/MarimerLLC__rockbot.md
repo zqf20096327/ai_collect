@@ -118,6 +118,7 @@ Then chat with the CLI (`src/RockBot.Cli`), using `ROCKBOT_ACCESS_TOKEN` from `.
 export ROCKBOT_TOKEN="<ROCKBOT_ACCESS_TOKEN from .env>"
 dotnet run --project src/RockBot.Cli -- --thread demo                    # REPL
 dotnet run --project src/RockBot.Cli -- --thread demo -p "Hello"         # one message
+dotnet run --project src/RockBot.Cli -- --thread demo -p "Summarize" --attach report.pdf
 dotnet run --project src/RockBot.Cli -- listen                           # notifications
 ```
 
@@ -129,6 +130,11 @@ documents and PDFs the agent made: the sandbox has pandoc and Python libraries f
 PowerPoint and PDF baked in, since it has no internet to install them. The client is three
 files embedded in the Host (`src/RockBot.Host/ui/`), plain JavaScript with no build step;
 the token stays in the browser's local storage.
+
+Both clients can also hand files to the agent: the web client's 📎 button and the CLI's
+`--attach` upload files with `POST /workspace/uploads` (multipart, 50 MiB per file) and list
+their workspace paths in the message's `attachments` forwardedProp, where the agent reads
+them with its normal tools.
 
 The new web UI (`ui/RockBot.Ui`, Blazor Server, with v1's look) runs as the `ui` service at
 `http://127.0.0.1:5290/`. It holds the Host's token itself, so the browser never sees it, and
@@ -486,6 +492,24 @@ line names your city and current zone and message times are in that zone; `Kerne
 stays your home zone (the daily spend cap counts home days). A schedule created with
 `time_zone: local` fires in your current zone, so a repeating one moves when you travel; other
 schedules keep the zone they were made in. With no `Location`, nothing changes.
+
+### Schedules
+
+The agent creates schedules with its `schedule` tool; you manage them from the CLI or the web
+client's Schedules tab:
+
+```bash
+rockbot schedules                           # when each fires and what it does; --all for ended ones
+rockbot schedule pause schedule-1a2b3c4d    # it stops firing until resumed
+rockbot schedule resume schedule-1a2b3c4d   # it fires again, from now
+rockbot schedule update schedule-1a2b3c4d --cron "0 8 * * *"
+rockbot schedule cancel schedule-1a2b3c4d   # it never fires again
+```
+
+Updating keeps the schedule's id and its session's history; a paused schedule's missed fires are
+not caught up on resume. `GET /schedules`, `PATCH /schedules/{id}` and the pause, resume and
+cancel endpoints on the Host do the same over JSON.
+
 ### Usage
 
 Every model call's tokens and estimated cost are recorded by the Host as it happens, so usage

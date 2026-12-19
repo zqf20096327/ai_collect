@@ -10,6 +10,8 @@ Works with **Claude Code**, **Cursor**, **VS Code**, **Codex CLI**, **Windsurf**
 
 [**Install now**](#install) · [**Quickstart**](QUICKSTART.md) · [**See the evidence**](#evidence) · [**Pricing**](https://jcodemunch.com/?utm_medium=readme&utm_campaign=jcm_readme_top#pricing)
 
+![jCodeMunch demo: retrieve code by symbol, index once, see what breaks before you change it](https://raw.githubusercontent.com/jgravelle/jcodemunch-mcp/main/assets/demo/demo.gif)
+
 [![PyPI version](https://img.shields.io/pypi/v/jcodemunch-mcp)](https://pypi.org/project/jcodemunch-mcp/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/jcodemunch-mcp)](https://pypi.org/project/jcodemunch-mcp/)
 ![License](https://img.shields.io/badge/license-dual--use-blue)
@@ -179,6 +181,8 @@ Using Cursor, Windsurf, Codex CLI, JetBrains AI Assistant, Junie, Antigravity, G
 #### What `init` sets up
 
 `init` auto-detects your MCP clients (Claude Code, Claude Desktop, Cursor, Windsurf, Continue, Codex, opencode, Gemini CLI, Cline, VS Code with Copilot), writes their config entries, installs the hooks that keep the index fresh without adding anything to the model's context (re-index after an edit, a pre-compaction checkpoint, a task-complete note to you), optionally indexes your project, and audits your agent config files for token waste. Two extras are opt-in because the model reads them on every turn they apply: `--policy` writes the Code Exploration Policy into CLAUDE.md, AGENTS.md and the Cursor and Windsurf rules files, and `--guidance` adds the hooks that advise the model on Read/Grep/Glob/Bash, brief subagents and restore context after compaction. With the PreToolUse hook installed (`--guidance` or `--strict`) and `JCODEMUNCH_HOOK_GREP_ANSWER=1`, a large Grep inside an indexed repo is answered from the index once: the hook refuses it with every match counted as the reason (by file and by function or class, with less detail for a very large set; the lines themselves are not included; the answer says it came from the index, how many lines in how many files match the pattern case-insensitively, and that `JCODEMUNCH_HOOK_GREP_ANSWER=0` turns it off), and the same Grep sent again runs normally. A Grep under the size thresholds (`JCODEMUNCH_HOOK_GREP_ANSWER_MIN_LINES`, `JCODEMUNCH_HOOK_GREP_ANSWER_MIN_FILES`) runs untouched, and so does any Grep on an index the file cap cut short. It is off by default. An install that already has them keeps them; `jcodemunch-mcp init --remove-guidance` removes them, with backups.
+
+If you use TokenEconomizer, add `mcp__jcodemunch__*` to its `toolprune_protect` setting. Its default `toolprune=auto` turns off MCP tools a repository has never called, and work that jCodeMunch's hooks do for the agent doesn't count as a call.
 
 <details>
 <summary><b>Other install paths</b></summary>

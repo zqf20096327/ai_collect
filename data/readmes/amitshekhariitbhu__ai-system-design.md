@@ -414,7 +414,7 @@ Most teams do not write the inference server from scratch. They use famous open-
 
 When we use OpenAI or Anthropic API, we are not running the inference server. We are calling their inference server over the internet.
 
-When we run our own LLM (like Llama or Mistral), we run vLLM or TGI on a GPU machine, and our backend calls this inference server.
+When we run our own LLM (like Llama or Mistral), we run vLLM or TGI on a GPU machine, and our backend calls this inference server. We have a detailed blog on [How to Deploy an LLM in Production?](https://outcomeschool.com/blog/llm-deployment-in-production) that explains how to self-host an LLM step by step.
 
 So the architecture looks like below:
 
@@ -1523,4 +1523,4 @@ Let me tabulate the differences between Vector RAG and Vectorless RAG for your b
 | Scales very well to millions of documents.         | Works best on long and well structured documents.      |
 | Struggles with exact codes, numbers, and negation. | Handles exact codes, numbers, and negation well.       |
 
-We must use **Vector RAG** for a very large number of short documents where speed and low cost matter, like a help center with a million articles. We must use **Vectorless RAG** for long, well structured d
+We must use **Vector RAG** 

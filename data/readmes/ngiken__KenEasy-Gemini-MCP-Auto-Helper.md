@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <img alt="Version" src="https://img.shields.io/badge/version-v5.0.2-16a34a?logo=googlechrome&logoColor=white">
+    <img alt="Version" src="https://img.shields.io/badge/version-v5.1.2-16a34a?logo=googlechrome&logoColor=white">
     <img alt="Manifest" src="https://img.shields.io/badge/manifest-v3-00aeec">
     <img alt="License" src="https://img.shields.io/badge/license-MIT-27c499">
   </p>
@@ -38,7 +38,7 @@ Running multi-step coding or MCP workflows in Google Gemini usually means babysi
 
 - **Auto-Approve MCP Tools** — Automatically clicks **Always allow** (with optional **Allow once** fallback) for Desktop Commander, filesystem, and other MCP tools.
 - **Auto-Continue & Self-Recover** — Clicks **Continue** chips, resumes when Gemini pauses mid-task, and retries transient errors automatically.
-- **Gemini 4 & Thinking Level Lock** — Keeps your chosen model (`Auto`, `4 Hydrogen`, `4 Neon`, `4 Carbon`, `4 Argon`) and thinking level (`Low / Medium / High / XHigh`) locked, and stops with an alert if unavailable.
+- **Gemini 4 & Auto-Synced Model Lock** — Supports `Auto`, `4 Hydrogen`, `4 Helium`, `4 Neon`, `4 Carbon`, `4 Argon` and automatically syncs newly added models directly from Gemini's native picker (with `Low / Medium / High / XHigh` thinking level lock), stopping with an alert if unavailable.
 - **True Dual Background Anti-Freeze** — Mode 1 zero-intrusion stealth keepalive (WebRTC Loopback + Web Worker + SW heartbeat + Web Lock) plus optional Mode 2 CDP kernel lock & trusted clicks keep background tabs responsive, and tear down cleanly when turned off.
 - **Airtight Toggle Isolation & Safety First** — Every global or per-chat OFF switch immediately cancels in-flight flows and blocks MAIN-world/CDP execution; built-in circuit breakers halt on quota limits, completion signals, stagnant loops, or high-risk actions (`git push`, delete, publish).
 
@@ -50,11 +50,11 @@ Running multi-step coding or MCP workflows in Google Gemini usually means babysi
 
 👉 **[Install directly from Chrome Web Store](https://chromewebstore.google.com/detail/keneasy-gemini-mcp-auto-h/dbhnboponfjmdpmkdnbbkdnibghhgmga?hl=zh_CN)** — One click to install, automatic updates, no manual setup required.
 
-### Option 2: Manual Install (Developer Mode · v5.0.2)
+### Option 2: Manual Install (Developer Mode · v5.1.2)
 
 1. **Download & unzip** the latest release:
-   - **[Download v5.0.2 Manual Install Bundle (.zip)](https://github.com/ngiken/KenEasy-Gemini-MCP-Auto-Helper/releases/download/v5.0.2/KenEasy-Gemini-MCP-Auto-Helper-v5.0.2-manual-install.zip)**
-   - [Download Clean Extension Zip (.zip)](https://github.com/ngiken/KenEasy-Gemini-MCP-Auto-Helper/releases/download/v5.0.2/KenEasy-Gemini-MCP-Auto-Helper-v5.0.2-store.zip)
+   - **[Download v5.1.2 Manual Install Bundle (.zip)](https://github.com/ngiken/KenEasy-Gemini-MCP-Auto-Helper/releases/download/v5.1.2/KenEasy-Gemini-MCP-Auto-Helper-v5.1.2-manual-install.zip)**
+   - [Download Clean Extension Zip (.zip)](https://github.com/ngiken/KenEasy-Gemini-MCP-Auto-Helper/releases/download/v5.1.2/KenEasy-Gemini-MCP-Auto-Helper-v5.1.2-store.zip)
 2. Open **`chrome://extensions/`** (or **`edge://extensions/`**), enable **Developer mode** (top-right), and click **Load unpacked**.
 3. Select the extracted folder containing `manifest.json`, then open or refresh **Google Gemini**.
 
@@ -143,11 +143,11 @@ Use the language button (`EN / 简体 / 繁體 / 日本語`) and theme icon (`�
 
 ---
 
-## What's New in v5.0.2
+## What's New in v5.1.2
 
-- **Auto-Continue Unblocking & Chrome Button Filtering**: Expanded single-option continuation recognition (`开始执行`, `确认`, `Proceed`, `Go ahead`, `Resume`, `続行`, etc.) and filtered non-option UI controls (`Show thinking`, `aria-expanded` accordions, `Copy code`) so single continuation bars are never misclassified as multi-option cards.
-- **Native Single-Button Continue Pass-Through**: Explicit single-button `Continue` / `继续` FollowUp cards now run smoothly even with `autoClickFollowUpCards: false`, while multi-option choices and side suggestions (`顺便` / `by the way`) stay safely isolated.
-- **Narrowed High-Risk Gate (v15) & Non-Deadlocking MCP Mutex**: Removed overly broad bare coding tokens (`push`, `publish`, `deploy`, `delete`, `destroy`) from default high-risk keywords with v15 auto-migration, exempted inline code / `.push()` / `.delete()` / negations / past-tense summaries, and scoped `hasVisibleMcpApprovalCard()` so stale or older-turn permission buttons never deadlock Auto-Continue. Verified with **218/218** passing automated tests.
+- **Complete Chrome Web Store Compliance & Fresh Real-UI Assets**: Updated `PRIVACY.md`, reviewer permission justifications (including opt-in Mode 2 CDP `debugger` strictly scoped to active Gemini tabs), all 4 locale store listings, and regenerated all 5 `1280×800` store screenshots + promotional tiles from the latest minimalist HUD & 4-tab Popup.
+- **Explicit Per-Chat Model Pinning & Zero Global Drift**: Models and thinking levels explicitly selected for a conversation stay pinned even if they currently match Global Defaults, raised `MAX_CHAT_OVERRIDES` to 250 with active-chat LRU protection, kept `/app` landing drafts strictly tab-local (with `/app` and `/gem` migration), and added dual-channel `pointerdown + click + keydown` native model capture.
+- **Live Model Auto-Discovery (`4 Helium`+) & Summarize-Handoff Inheritance**: Automatically discovers live models from Gemini's native picker without icon garbling or MCP menu pollution, and carries over per-chat model, thinking level, toggles, `handoffMode`, and `@MCP` binding into fresh handoff chats while keeping Global Defaults clean for normal new chats. Verified with **222/222** passing automated tests.
 
 See the full release history in [CHANGELOG.md](CHANGELOG.md).
 

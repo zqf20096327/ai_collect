@@ -11,7 +11,7 @@ Self-hosted · explainable scores · your own positions · CLI, REST API and web
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml)
 [![Any LLM](https://img.shields.io/badge/LLM-any%20OpenAI--compatible%2C%20Anthropic%2C%20Azure-green)](docs/configuration.md)
 
-[Quick start](#quick-start) · [Features](#what-you-can-do) · [Docs](#documentation) · [Roadmap](#roadmap) · [Contributing](#contributing)
+**[Try the live demo](https://cvscan-2i75.onrender.com)** · [Quick start](#quick-start) · [Features](#what-you-can-do) · [Docs](#documentation) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 ![cvscan in 25 seconds: shortlist for a position, open a candidate, describe a search in words, switch to the table](docs/images/demo.gif)
 
@@ -21,6 +21,10 @@ You have three hundred PDFs and one opening. cvscan reads every CV into a struct
 scores education and experience with arithmetic you can check line by line, and shortlists the
 people who fit each of *your* positions. It never hides a reason: every score has its breakdown,
 every label says why it was given, and every claim found on the web comes with its source.
+
+> **cvscan helps people review CVs; it does not make hiring decisions.** Nobody is rejected: a
+> shortlist orders and filters a list you can always see in full. Scores and warnings are for a
+> person to check, and a warning is not proof of misconduct. See [Responsible use](#responsible-use).
 
 ## Why cvscan
 
@@ -34,11 +38,24 @@ every label says why it was given, and every claim found on the web comes with i
   [Model providers](docs/configuration.md#model-providers).
 - **Your data stays with you.** Self-hosted, with candidates' records in one SQLite file on your
   machine. CV text goes only to the model provider you configure, and with a local model it never
-  leaves the machine.
+  leaves the machine. A few lookups send a name out, and you can switch each off: ingest asks
+  [OpenAlex](https://openalex.org) for a researcher's h-index (`CVSCAN_LOOKUP_H_INDEX=0` stops it),
+  and research, run only when you ask, searches the web, GitHub and OpenAlex.
 - **Evidence over impressions.** Research a candidate's public record, then run a virtual
   interview whose every answer is graded against that evidence and folded away if it cannot stand.
 - **Three ways in.** A web app for reviewers, a REST API for integrations, and a CLI for scripts.
   They all use the same library.
+
+## How it compares
+
+| | cvscan | Pasting CVs into a chat assistant | Keyword screening |
+|---|---|---|---|
+| **Why someone ranks where they do** | Every point itemised, from facts read from the CV | A paragraph you cannot check | Which keywords matched |
+| **Same CV, same score** | Yes: arithmetic over the stored record | Varies from run to run | Yes |
+| **The rules** | A positions file you edit, or a draft from your job ad | Whatever the prompt says | The product's settings |
+| **Where CVs go** | Your machine, and the model provider you choose | The assistant's provider | The vendor's servers, usually |
+| **Text hidden in a PDF to sway the screening** | Marked as hidden for the model, and flagged for a reviewer | Read as part of the CV | Depends on the product |
+| **Cost** | Free (Apache 2.0) plus your model use, or nothing with a local model | A subscription or API use | A licence |
 
 ## What you can do
 
@@ -58,6 +75,13 @@ It works on a phone too: shortlists, records, tags and questions.
 <p align="center"><img src="docs/images/phone.png" alt="The candidate list on a phone" width="300"></p>
 
 ## Quick start
+
+### Look first: the live demo
+
+**[cvscan-2i75.onrender.com](https://cvscan-2i75.onrender.com)** is read-only, over the eight
+fictional sample CVs, with interviews and conversations prepared in advance: no model runs there,
+so buttons that would call one are switched off. After a quiet spell the first page can take about
+a minute to wake.
 
 ### Try it in Docker, no API key needed
 
@@ -99,19 +123,19 @@ cd web && npm ci && npm run dev                     # the web app on :3000
 
 ### A university ranking
 
-cvscan ships **no** university ranking, because the published ones are licensed. Without one,
-every institution is unranked and the education score rests on degree and grades. If you hold a
-ranking export, import it once: see [University rankings](docs/rankings.md).
+cvscan ships the open [CWTS Leiden Ranking](https://open.leidenranking.com) (public domain, about
+3,000 research universities), ordered by how many highly cited papers each publishes. It measures
+research output only, not teaching or reputation. If you hold a QS or THE export, import it and it
+replaces the bundled one: see [University rankings](docs/rankings.md).
 
-Extraction accuracy by model: [docs/benchmark.md](docs/benchmark.md).
+How accurately each model reads a CV, measured on 20 synthetic CVs: [docs/benchmark.md](docs/benchmark.md).
 
 ## How it works
 
-```
-PDF ──────────► text layer ──┐
-                             ├─► LLM (schema) ──► ranking lookup ──► scoring ──► SQLite + FTS5 ──► CLI / REST / web
-a description ──► web search ┘
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+  <img alt="How cvscan works: CV PDFs are read and checked for hidden text, a language model you choose fills a strict schema, plain Python scores it, SQLite stores it, and the web app, REST API and command line use it. Research, the virtual interview and chat run only on request." src="docs/images/architecture-light.svg">
+</picture>
 
 1. **Extract.** A language model fills a strict schema from the CV's text: degrees, roles with
    dates, skills, publications and contact details. Ingesting is idempotent, keyed by content
@@ -161,7 +185,6 @@ Next up, roughly in order. Each one welcomes help: comment on its issue before y
 
 - **Blind review:** hide names, photos, contact details and other identity cues while you review.
 - **MCP server:** let Claude Code, Cursor, Codex and other agents search and question your candidates.
-- **Live demo:** a read-only instance over the sample CVs.
 - **Team accounts:** a sign-in for each person, notes on candidates, and a record of who changed what.
 - **Scanned CVs on any vision model:** send page images through OpenAI-compatible endpoints too, so a scan is readable without Anthropic or Azure ([benchmark](docs/benchmark.md)).
 - **More languages:** CVs written in languages other than English, and translated interfaces.

@@ -21,10 +21,13 @@ Highly opinionated, focus on quality vs quantity.
 | [Lookma](https://github.com/liuyoshio/lookma) | ★2 | Mac | MCP+voice | — | a11y | MIT |
 | [Manina](https://github.com/Manina-AI/manina) | ★269 | iPhone+Android | CLI+MCP | local&nbsp;real&nbsp;phone | pixel | BUSL |
 | [Mobilebox](https://github.com/mobilebox-dev/mobilebox) | ★2 | Android+iOS-simulator | MCP+REST | cloud | structured | MIT |
+| [Muse&nbsp;Phone&nbsp;Relay](https://github.com/zhang1564253869/phone-relay) | ★53 | Android | CLI+HTTP | self-hosted | a11y | MIT |
+| [OpenDive](https://github.com/elreco/opendive) | ★73 | Windows+Mac+Linux | MCP+voice+text | local | a11y+pixel | MIT |
 | [Openpals](https://github.com/borjasolerme/Openpals) | ★10 | desktop | chat | self-hosted | a11y+pixel | Apache |
 | [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) | ★183 | Android | — | on-device | a11y+pixel | MIT |
 | [Openwork](https://github.com/accomplish-ai/coworker) | ★10,756 | desktop | — | — | — | MIT |
 | [optics-framework](https://github.com/mozarkai/optics-framework) | ★605 | mobile+web+TV | MCP | real-devices | pixel | Apache |
+| [PC&nbsp;Place](https://pc.place/guides/e2b-desktop-on-pc-place?utm_source=philfung-awesome-computer-use&utm_campaign=desktop) | — | Linux&nbsp;desktop-VM | REST+MCP+E2B&nbsp;Desktop&nbsp;SDK | cloud | pixel | Proprietary |
 | [POK-Agent](https://github.com/Acekorneya/POK-Agent) | ★6 | Windows | — | — | a11y+OCR | Apache |
 | [SpaceO](https://github.com/ParthJadhav/SpaceO) | ★144 | Mac | CLI+MCP | on-device | a11y+vision | MIT |
 | [starfall](https://github.com/isonlycoolie/starfall) | ★2 | Windows+Mac | voice+text | — | a11y | Apache-2.0 |
@@ -34,6 +37,7 @@ Highly opinionated, focus on quality vs quantity.
 | [Thursday](https://github.com/cgoinglove/thursday-agent) | ★60 | Mac | voice | — | — | MIT |
 | [Universal&nbsp;Computer&nbsp;Use](https://github.com/betoxf/universal-computer-use) | ★4 | Mac | MCP | local&nbsp;background | a11y | Apache |
 | [wechat-mac-rpa](https://github.com/wq19901103wq/wechat-mac-rpa) | ★169 | Mac | — | — | pixel | MIT |
+| [Windive](https://github.com/keinemhier1-sys/windive) | ★0 | Windows | voice+text | local&nbsp;or&nbsp;cloud | a11y+pixel | MIT |
 
 *Number of GitHub stars as of 12/17/2026.*
 

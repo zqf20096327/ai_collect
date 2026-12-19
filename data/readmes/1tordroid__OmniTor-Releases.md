@@ -62,7 +62,7 @@ Things no on-device chat app, AI company app or PC gateway does today, checked a
 - **Sign in with your website account, no API key.** Free plans work. ChatGPT, Gemini, Claude, Grok, DeepSeek, Microsoft Copilot, Perplexity, Kimi, HuggingChat and Poe: on the Dashboard, tap **Connect**, then **Or sign in with your website account**. The site's own Google, Microsoft and Apple buttons work there. Several accounts of each join Merge all.
 - **Merge all AIs and accounts.** One model name, `omnitor`, for all of them. Several accounts of the same AI work too (for example 3 Claude and 2 Gemini), each with its own place. Pin them as 1, 2, 3 in any order; at 99% quota the next one takes over mid-task and gets a summary of the chat, so the work carries on.
 - **An Assistant that does things.** It always uses Merge all, so a long job keeps going when one account runs out. Talk (in-app voice typing with a live bar, no Google popup) or type in English, Hindi or Hinglish, in any mix. It starts the server, merges and tests your AIs, signs into sites with your saved logins, downloads files and videos, reads your GitHub repos, installs plugins and runs real coding jobs. MCP connectors are supported. It remembers lasting facts about you, checks news, prices and versions on the web before answering, and keeps a checklist for multi-step jobs.
-- **Voice call.** Tap the phone icon in the Assistant and talk. It answers out loud, then listens again; tap while it speaks to cut in. Leave the app and a small bubble floats over other apps and shows what OmniTor is doing.
+- **Voice call.** Tap the phone icon in the Assistant and talk. It answers out loud, then listens again; tap while it speaks to cut in. Leave the app and the call keeps going; its notification shows what OmniTor is doing.
 - **Phone control.** The Assistant opens apps, reads the screen, taps, types and scrolls for you. It asks before anything that sends, pays, deletes or calls, and never types passwords.
 - **Search everything.** One box with filter chips finds chats, messages, settings, tools, AIs, tasks, memory and files.
 - **Reads almost any file up to 50 MB** (PDF, Word, Excel, PowerPoint, e-books, code, video, audio, zip) and makes PDF, Word, Excel and PowerPoint files. A damaged photo, video or audio file is repaired first: the working copy goes to Download/OmniTor Rescued, missing parts of a photo can be filled by your own image AI, and Settings → Rescued files lists every repair with its report.
@@ -149,7 +149,7 @@ Works on phones and tablets, in portrait and landscape.
 
 Coming from v1.12.7 or v1.12.8? Uninstall the old app once first. Every newer version updates over the top.
 
-**Needs:** Android 15 or newer, 64-bit. Any such phone works; the build tools need a few GB free. (12 GB RAM, a Snapdragon 8 Gen 3 or newer and 512 GB storage were recommended for the offline OmniTor AI, which is withdrawn for now; that advice applies again when it comes back.) Tested on: 2.0.9 on OP12; earlier versions also on OP15.
+**Needs:** Android 15 or newer, 64-bit (ARM64) only; there is no 32-bit version. Any such phone works; the build tools need a few GB free. (12 GB RAM, a Snapdragon 8 Gen 3 or newer and 512 GB storage were recommended for the offline OmniTor AI, which is withdrawn for now; that advice applies again when it comes back.) Tested on: 2.0.9 on OP12; earlier versions also on OP15.
 
 New to it? Read the [Guide](GUIDE.md).
 
@@ -169,3 +169,7 @@ Made by [Tordroid](https://github.com/1tordroid) · Website: [omnitor.tordroid.c
 Gateway engine: [OmniRoute](https://github.com/cheaper-inference/omniroute) (MIT).
 
 © 1tordroid (Tordroid Universal Labs). Free to use.
+
+## License
+
+OmniTor by Tordroid. Copyright (c) 2025-2026 Tordroid. All rights reserved. See [LICENSE](LICENSE). Credit is required; modified or re-signed copies do not start.

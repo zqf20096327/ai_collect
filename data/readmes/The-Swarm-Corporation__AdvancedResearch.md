@@ -1,17 +1,17 @@
+
+# Advanced Multi-Agent Research
+
 ![Anthropic Multi-Agent Architecture](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2F1198befc0b33726c45692ac40f764022f4de1bf2-4584x2579.png&w=3840&q=75)
 
-# Advanced Research System (Based on Anthropic's Paper)
 
-[![Join our Discord](https://img.shields.io/badge/Discord-Join%20our%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/EamjgSaEQf) [![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-red?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@kyegomez3242) [![Connect on LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kye-g-38759a207/) [![Follow on X.com](https://img.shields.io/badge/X.com-Follow-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](https://x.com/kyegomezb)
+[![PyPI version](https://img.shields.io/pypi/v/advanced-research?style=for-the-badge&logo=pypi&logoColor=white&color=3670A0)](https://pypi.org/project/advanced-research/)
+[![Downloads](https://img.shields.io/pypi/dm/advanced-research?style=for-the-badge&logo=pypi&logoColor=white&color=3670A0)](https://pypi.org/project/advanced-research/)
+[![Python](https://img.shields.io/pypi/pyversions/advanced-research?style=for-the-badge&logo=python&logoColor=white&color=3670A0)](https://pypi.org/project/advanced-research/)
+[![License: MIT](https://img.shields.io/github/license/The-Swarm-Corporation/AdvancedResearch?style=for-the-badge&color=3670A0)](https://github.com/The-Swarm-Corporation/AdvancedResearch/blob/main/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/The-Swarm-Corporation/AdvancedResearch?style=for-the-badge&logo=github&logoColor=white&color=181717)](https://github.com/The-Swarm-Corporation/AdvancedResearch/stargazers)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/EamjgSaEQf)
 
-[![PyPI version](https://badge.fury.io/py/advancedresearch.svg)](https://badge.fury.io/py/advanced_research)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-An implementation of the orchestrator-worker pattern from Anthropic's ["How we built our multi-agent research system"](https://www.anthropic.com/research/multi-agent-research-system), built entirely on the [Swarms API](https://docs.swarms.ai) and [Exa](https://exa.ai) search. A lead researcher plans the query, parallel search subagents research each part with Exa, the lead writes the report and decides whether gaps need another round, and a citation agent checks every claim against the sources.
-
-Every agent is one call to the Swarms API and every search is one call to Exa, so there is no agent framework or model-provider SDK to install: two API keys and `httpx`.
-
+An implementation of the orchestrator-worker pattern from Anthropic's ["How we built our multi-agent research system"](https://www.anthropic.com/research/multi-agent-research-system), built on the [Swarms framework](https://github.com/kyegomez/swarms) and [Exa](https://exa.ai) search. A lead researcher plans the query, parallel search subagents research each part with Exa, the lead writes the report and decides whether gaps need another round, and a citation agent checks every claim against the sources.
 
 
 ## Installation
@@ -25,11 +25,11 @@ pip3 install -U advanced-research
 ## Environment Variables
 
 ```bash
-SWARMS_API_KEY="your_swarms_api_key_here"   # https://swarms.world/platform/api-keys
+OPENAI_API_KEY="your_openai_api_key_here"   # or ANTHROPIC_API_KEY, GROQ_API_KEY, ...
 EXA_API_KEY="your_exa_api_key_here"         # https://dashboard.exa.ai/api-keys
 ```
 
-Models and token limits are set on `AdvancedResearch(...)`, not via environment variables. Any model from `GET https://api.swarms.world/v1/models/available` works for either role. A Swarms API request ends after 30 seconds, so a slow model with a high `max_tokens` can time out on the report step; the defaults stay well under that limit.
+Models and token limits are set on `AdvancedResearch(...)`, not via environment variables. Any model name the swarms `Agent` accepts works for either role, such as `gpt-5.4-mini`, `claude-sonnet-5` or `groq/llama-3.3-70b-versatile`; set the key for each provider you use.
 
 ## Quick Start
 
@@ -87,7 +87,7 @@ from advanced_research import AdvancedResearch
 research_system = AdvancedResearch(
     name="Medical Research Team",
     description="Specialized medical research system",
-    director_model_name="claude-sonnet-5",  # any Swarms API model
+    director_model_name="claude-sonnet-5",  # any swarms Agent model
     worker_model_name="gpt-5.4-mini",
     director_max_tokens=4000,
     max_loops=2,  # up to 2 research rounds; the lead stops early if there are no gaps
@@ -147,7 +147,11 @@ available_formats = research_system.get_output_methods()
 print(f"Available output formats: {available_formats}")
 ```
 
-## Quick Reference
+## Documentation
+
+For comprehensive API documentation, examples, and advanced usage:
+
+**[View Full API Documentation →](DOCS.md)**
 
 | Task | Code | Documentation |
 |------|------|---------------|
@@ -159,48 +163,31 @@ print(f"Available output formats: {available_formats}")
 
 ## Examples
 
-Ready-to-run examples demonstrating all features of the Advanced Research system:
+Ready-to-run examples, grouped by what they show:
 
-| Example | Description | File |
-|---------|-------------|------|
-| **Basic Usage** | Simple research with minimal configuration | [`examples/basic/basic_usage.py`](examples/basic/basic_usage.py) |
-| **Export Functionality** | Save research results to JSON files | [`examples/basic/export_example.py`](examples/basic/export_example.py) |
-| **Chat Interface** | Interactive web-based chat demo | [`examples/basic/chat_demo.py`](examples/basic/chat_demo.py) |
-| **Advanced Configuration** | Custom models, tokens, and multiple loops | [`examples/configuration/advanced_config.py`](examples/configuration/advanced_config.py) |
-| **Custom Models** | Different AI model configurations | [`examples/configuration/custom_models.py`](examples/configuration/custom_models.py) |
-| **Output Formats** | JSON, markdown, and conversation history | [`examples/configuration/output_formats.py`](examples/configuration/output_formats.py) |
-| **Batch Processing** | Process multiple queries efficiently | [`examples/advanced/batch_processing.py`](examples/advanced/batch_processing.py) |
-| **Multi-Loop Research** | Iterative research with refinement | [`examples/advanced/multi_loop_research.py`](examples/advanced/multi_loop_research.py) |
-| **Session Management** | Conversation tracking and persistence | [`examples/advanced/session_management.py`](examples/advanced/session_management.py) |
-| **Usage Tracking** | Tokens and Swarms/Exa cost attribution | [`examples/advanced/usage_tracking.py`](examples/advanced/usage_tracking.py) |
-| **Financial Research** | Domain demo for investment research | [`examples/use_cases/financial_example.py`](examples/use_cases/financial_example.py) |
+| Example | What it shows |
+|---------|---------------|
+| [`examples/getting_started/quickstart.py`](examples/getting_started/quickstart.py) | Research one question and print the cited report |
+| [`examples/getting_started/watch_the_agents.py`](examples/getting_started/watch_the_agents.py) | Print every agent's reply as it arrives (verbose=True) |
+| [`examples/configuration/choose_models.py`](examples/configuration/choose_models.py) | Models for the lead and the subagents: OpenAI, Claude or mixed presets |
+| [`examples/configuration/search_settings.py`](examples/configuration/search_settings.py) | How many subagents, search rounds and Exa results (AdvancedResearchAdditionalConfig) |
+| [`examples/configuration/output_formats.py`](examples/configuration/output_formats.py) | One run rendered as the report, a message list, JSON and Markdown |
+| [`examples/workflows/multi_round_research.py`](examples/workflows/multi_round_research.py) | Let the lead run extra rounds for the gaps it finds (max_loops) |
+| [`examples/workflows/manual_rounds.py`](examples/workflows/manual_rounds.py) | Drive each round yourself with step() and choose the gaps |
+| [`examples/workflows/batch_research.py`](examples/workflows/batch_research.py) | Research several questions in a row with batched_run() |
+| [`examples/workflows/interactive_chat.py`](examples/workflows/interactive_chat.py) | Ask questions in the terminal, with follow-ups that build on the last answer |
+| [`examples/results/export_session.py`](examples/results/export_session.py) | Save a session to JSON and load it back with ResearchExport |
+| [`examples/results/usage_and_cost.py`](examples/results/usage_and_cost.py) | Tokens and cost of every agent call and Exa search |
+| [`examples/use_cases/financial_research.py`](examples/use_cases/financial_research.py) | Compare companies for an investment thesis |
+| [`examples/use_cases/medical_research.py`](examples/use_cases/medical_research.py) | Review the clinical evidence on treatments |
 
-**Quick Start Examples:**
 ```bash
-# Basic research
-python examples/basic/basic_usage.py
-
-# With export functionality
-python examples/basic/export_example.py
-
-# Advanced configuration
-python examples/configuration/advanced_config.py
+uv run python examples/getting_started/quickstart.py
+uv run python examples/configuration/choose_models.py claude
+uv run python examples/workflows/interactive_chat.py
 ```
 
 **[View All Examples →](examples/README.md)**
-
-## Key Features
-
-| Feature | Description |
-|---------|-------------|
-| **Orchestrator-worker architecture** | A lead researcher plans the query and writes one subtask per search subagent, each with an objective, search queries, an output format and boundaries so subagents don't overlap. |
-| **Effort scaled to the query** | The lead uses 1 subagent for a simple fact, 2 to 4 for a comparison and up to `max_subagents` for open-ended research, following Anthropic's scaling rules. |
-| **Iterative Exa search** | Each subagent searches Exa, reads the page text and highlights, records cited findings and asks for narrower follow-up searches until its objective is covered. |
-| **Research rounds** | After each round the lead decides whether gaps would change the answer, and plans another round for just those gaps, up to `max_loops`. |
-| **Verified citations** | Every source gets one number shared by all agents. The citation agent checks each claim against the source text, and the references list is built from the sources the report actually cites. |
-| **Swarms API only** | Every agent is a `/v1/agent/completions` call with any model the API supports. No framework, no provider keys. |
-| **Cost tracking** | `research.get_usage()` reports input/output tokens, Swarms cost, estimated Exa search cost, and a per-call breakdown. `research.total_cost` is their sum. |
-| **Export and output formats** | JSON export of the full session and its sources, and output as the final report, the full history, JSON or Markdown. |
 
 ## Architecture
 
@@ -209,7 +196,7 @@ python examples/configuration/advanced_config.py
                                 │
                                 ▼
           ┌───────────────────────────────────────────┐
-          │  Lead researcher (Swarms API)             │
+          │  Lead researcher (swarms Agent)           │
           │  judges complexity, writes 1-N subtasks   │
           └───────────────────────────────────────────┘
                                 │ subtasks, in parallel
@@ -225,13 +212,13 @@ python examples/configuration/advanced_config.py
           └─────────────────────┼─────────────────────┘
                                 ▼ cited findings [n]
           ┌───────────────────────────────────────────┐
-          │  Lead researcher (Swarms API)             │
+          │  Lead researcher (swarms Agent)           │
           │  writes the report, lists any gaps        │──── gaps? another round
           └───────────────────────────────────────────┘     (up to max_loops)
                                 │
                                 ▼
           ┌───────────────────────────────────────────┐
-          │  Citation agent (Swarms API)              │
+          │  Citation agent (swarms Agent)            │
           │  checks every claim against the sources   │
           └───────────────────────────────────────────┘
                                 │
@@ -246,7 +233,21 @@ python examples/configuration/advanced_config.py
 3. **Report.** The lead researcher writes the report from all findings and decides whether gaps need another research round.
 4. **Cite.** The citation agent checks each claim against the source text and fixes or removes unsupported citations. A references section is added for the sources the report cites.
 
-A typical one-round run with the defaults takes 20 to 60 seconds and costs a few cents in Swarms API usage, plus Exa's per-search price.
+A typical one-round run with the defaults takes 20 to 60 seconds and costs a few cents in model usage, plus Exa's per-search price.
+
+
+### Key Features
+
+| Feature | Description |
+|---------|-------------|
+| **Orchestrator-worker architecture** | A lead researcher plans the query and writes one subtask per search subagent, each with an objective, search queries, an output format and boundaries so subagents don't overlap. |
+| **Effort scaled to the query** | The lead uses 1 subagent for a simple fact, 2 to 4 for a comparison and up to `max_subagents` for open-ended research, following Anthropic's scaling rules. |
+| **Iterative Exa search** | Each subagent searches Exa, reads the page text and highlights, records cited findings and asks for narrower follow-up searches until its objective is covered. |
+| **Research rounds** | After each round the lead decides whether gaps would change the answer, and plans another round for just those gaps, up to `max_loops`. |
+| **Verified citations** | Every source gets one number shared by all agents. The citation agent checks each claim against the source text, and the references list is built from the sources the report actually cites. |
+| **Built on the Swarms framework** | Every agent is a stateless swarms `Agent` running in your process, with any model swarms supports. Nothing is written to disk unless you export the session. |
+| **Cost tracking** | `research.get_usage()` reports input/output tokens, estimated model cost, estimated Exa search cost, and a per-call breakdown. `research.total_cost` is their sum. |
+| **Export and output formats** | JSON export of the full session and its sources, and output as the final report, the full history, JSON or Markdown. |
 
 ## Contributing
 
@@ -265,23 +266,22 @@ This implementation is part of the open-source Swarms ecosystem. We welcome cont
 git clone https://github.com/The-Swarm-Corporation/AdvancedResearch.git
 cd AdvancedResearch
 
-uv venv
-
-uv pip install -r requirements.txt pytest
+# Create .venv with the locked dependencies and the dev tools
+uv sync --group dev
 
 # Run the offline tests (no API keys needed)
-pytest tests
+uv run pytest
 
 # Setup environment variables
 cp .env.example .env
 # Edit .env with your API keys
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License. See the [LICENSE](https://github.com/The-Swarm-Corporation/AdvancedResearch/blob/main/LICENSE) file for details.
 
-## 📚 Citation
+## Citation
 
 If you use this work in your research, please cite both the original paper and this implementation:
 
@@ -302,7 +302,7 @@ If you use this work in your research, please cite both the original paper and t
   author       = {Gomez, Kye and More, Harshal, The Swarms Corporation},
   year         = {2025},
   url          = {https://github.com/The-Swarm-Corporation/AdvancedResearch},
-  note         = {Open-source implementation of Anthropic's multi-agent research system on the Swarms API and Exa}
+  note         = {Open-source implementation of Anthropic's multi-agent research system on the Swarms framework and Exa}
 }
 
 @software{swarms_framework,
@@ -313,24 +313,3 @@ If you use this work in your research, please cite both the original paper and t
 }
 ```
 
-## Documentation
-
-For comprehensive API documentation, examples, and advanced usage:
-
-**[View Full API Documentation →](DOCS.md)**
-
-## Related Work
-
-- [Original Article](https://www.anthropic.com/research/multi-agent-research-system) - Hadfield et al., "How we built our multi-agent research system" (Anthropic, Jun 2025)
-- [Swarms API](https://docs.swarms.ai) - Runs every agent in this system
-- [Exa](https://exa.ai) - Web search for the search subagents
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/The-Swarm-Corporation/AdvancedResearch/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/The-Swarm-Corporation/AdvancedResearch/discussions)
-- **Community**: [Join our Discord](https://discord.gg/EamjgSaEQf)
-
-<p align="center">
-  <strong>Built on the <a href="https://docs.swarms.ai">Swarms API</a> and <a href="https://exa.ai">Exa</a></strong>
-</p>

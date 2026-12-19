@@ -1,11 +1,12 @@
+<h1 align="center"><img src=".github/assets/hero.png" width="40" align="center" alt="dwim logo: a small robot sitting cross-legged, eyes closed, at peace"> dwim</h1>
+
+<p align="center"><b>A coding agent you control.</b></p>
+
+<p align="center">
+  <img src="https://dwim.sh/demo.gif" width="720" alt="A dwim session: the user types The tests fail. Fix slugify., the model reads the project, runs the tests and plans the fix in two steps, and replies that both tests pass now and what the bug in slugify.py was">
+</p>
+
 <div align="center">
-  <img src=".github/assets/hero.png" width="200" alt="dwim logo: a small robot sitting cross-legged, eyes closed, at peace">
-
-# dwim
-
-*Do what I mean.*
-
-**A coding agent you control.**
 
 The harness and local inference engine, in one Rust program. Local by
 default — no API key and nothing leaves your machine. Cloud on demand to
@@ -13,6 +14,8 @@ run inference via provider when you need it.
 
 [![Model: Inkling-2-Mini](https://img.shields.io/badge/Model-Inkling--2--Mini-3ec98a)](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF)
 [![Model: Inkling-2-Small](https://img.shields.io/badge/Model-Inkling--2--Small-3ec98a)](https://openrouter.ai/thinkingmachines/inkling-2-small)
+[![Model: Qwen4-35B-A3B](https://img.shields.io/badge/Model-Qwen4--35B--A3B-3ec98a)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
+[![Model: Qwen4 Max](https://img.shields.io/badge/Model-Qwen4--Max-3ec98a)](https://openrouter.ai/qwen/qwen4-max)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 
 </div>
@@ -22,7 +25,7 @@ run inference via provider when you need it.
 > run it in a secure environment such as a sandbox, and keep the code you
 > ask it to work on committed or backed up.
 
-## Installation
+## Getting started
 
 To install the latest release:
 
@@ -48,6 +51,22 @@ Hugging Face cache, where `hf download` and other tools would put it, and
 used from there if one of them already did. `dwim --download` fetches it
 ahead of time.
 
+Run `dwim` in a project directory to start an interactive shell: type what you
+want, and the model reads files, runs commands, and answers. The first time, it
+asks where the model should run: on this machine, at a cloud provider, or
+on your own server.
+
+```console
+dwim
+```
+
+Or give the prompt on the command line — dwim answers it and exits, the reply
+on stdout and everything else on stderr, so it can be redirected to a file:
+
+```console
+dwim "Explain this codebase to me in one sentence." > summary.txt
+```
+
 ## Features
 
 - **Runs on your machine by default.** Inkling-2-Mini, 26B parameters
@@ -64,65 +83,75 @@ ahead of time.
 - **Doesn't ask before running commands.** Run it in a sandbox, such as a
   container or a virtual machine.
 
-## Using dwim
+## Cheat sheet
 
-Run `dwim` in a project directory. It opens a shell: type what you want, and
-the model reads files, runs commands, and answers.
-Page Up/Down or the mouse wheel scroll through the conversation while the
-input stays at the bottom. Ctrl+End returns to the latest output.
-Drag with the mouse to select text and copy it to the clipboard.
-Work appears in one area above the input. Before there are steps, it shows
-the current command. Once there are steps, the current step leads and its
-command appears underneath. Running shell commands stay yellow and show
-their last five output lines. Finished calls fold, including failed
-attempts; their exit status and output remain available in details.
-During exploration, the latest call's preview stays visible while the
-model reads its result. Replies always appear, with verbose mode off too.
-The current state—thinking, running a tool, or writing a reply—stays on
-one line above the input, outside the scrollable work details.
+**Keys**
 
-Press Ctrl+O, click “Ctrl+O details”, or type `/details` to expand the work.
-Open a step to see its calls, and a call to read its retained output.
-Ctrl+T opens the current command directly; Up/Down selects rows and Enter
-expands or folds them. Esc closes details before interrupting work. Your
-draft stays intact. `/verbose` shows or hides thinking.
+| Key | What it does |
+| --- | --- |
+| Ctrl+O | Expand or fold the work, its steps and calls |
+| Ctrl+T | Open the current command |
+| Esc | Close details, then interrupt work |
+| Ctrl+C | Interrupt work, stop a `!` command, or clear a line |
+| Ctrl+D | Exit, on an empty line |
+| Enter | Send the message |
+| Up/Down | Recall an earlier message, or select a row with details open |
 
-Finished work folds into one record in the conversation. Its steps and
-output remain available when you start another task. If you are inspecting
-output when it finishes, the view stays open until you close it.
+**Commands**
 
-<div align="center">
-  <img src="https://dwim.sh/demo.gif" width="720" alt="A dwim session: the user types Hello!, the model thinks, and replies that it is in the dwim project and asks what to work on">
-</div>
+| Command | What it does |
+| --- | --- |
+| `/model` | Pick the model and where it runs |
+| `/provider` | Enable or disable the providers |
+| `/login` | Sign in to a provider, or sign out |
+| `/verbose` | Show or hide thinking |
+| `/compact` | Compact the conversation now |
+| `/details` | Expand the work (`/steps` is an alias) |
+| `/auto on` | Go on by itself until it is done |
+| `/help` | List the commands and keys |
 
-To ask one thing and exit, give the prompt on the command line:
+**Flags**
 
-```console
-dwim "Explain this codebase to me in one sentence."
-```
+| Flag | What it does |
+| --- | --- |
+| `--model` | Which of the four models runs |
+| `--provider` | Where it runs: local, OpenRouter, Vercel's AI Gateway, Cerebras, or your own server |
+| `--device` | `gpu` (default), `cpu`, or the GPU through `cuda`, `vulkan` or `metal` |
+| `--context` | Tokens of conversation each session has room for |
+| `--download` | Download the model and print its path, then exit |
+| `--bench` | Time the model and print tokens a second |
+| `--serve` | Run the server in the foreground |
+| `--time-limit` | Seconds the work has |
+| `--tools` | `separate` (default), or `python` |
+| `--stats` | Print where the time went, for a one-shot prompt |
 
-The [docs](https://dwim.sh/docs/) have the rest.
+A line starting with `!` runs the rest of it as a shell command: `! ls -la`.
+At an empty prompt, `!` switches to shell mode, where every line is a shell
+command. Ctrl+C stops the command started last. The
+[manual](https://dwim.sh/docs/manual.html) has everything else: every key,
+every command, every file the shell keeps.
 
 ## Benchmarks
 
-<img src=".github/assets/swebench.svg" width="46%" align="right" alt="SWE-bench Verified Mini, issues resolved of 50: dwim 32, OpenCode 26. Both with Qwen3.8-27B at Vercel's AI Gateway, 600 seconds an issue.">
+<img src=".github/assets/swebench.svg" width="46%" align="right" alt="SWE-bench Verified Mini, issues resolved of 50: OpenCode 33, dwim 32. Both with Inkling 2 Mini at OpenRouter, 600 seconds an issue.">
 
-The agent matters as much as the model. Given the same model and the same
-50 issues from SWE-bench Verified, dwim resolved 32 and OpenCode 26. Most
-of the difference is in the runs that end with nothing: OpenCode left 14
-issues without a patch and ran out of time on 8, and dwim 1 and 1.
+Given the same model and the same 50 issues from SWE-bench Verified, dwim
+resolved 32 and OpenCode 33. That is a tie: each benchmark is one run, and
+the count moves by a few from one run to the next. Each agent has 600
+seconds an issue, and one that runs out is scored on what it had changed by
+then: dwim ran out of time on 2 issues and OpenCode on 8, and took half as
+long over the 50.
 
 The table has these, and how fast the local model reads a prompt and
-writes its reply. Each benchmark is one run, and the count moves by a few
-from one run to the next.
+writes its reply.
 
 <br clear="right">
 
-| SWE-bench Verified Mini, 50 issues, Qwen3.8-27B | [OpenCode 1.19.6](evals/results/opencode-swebench-mini.md) | [dwim 0.3.0](evals/results/dwim-swebench-mini.md) |
-|-------------------------------------------------|---:|---:|
-| Issues resolved                                 | 26 | 32 |
-| Issues left without a patch                     | 14 |  1 |
-| Issues the agent ran out of time on             |  8 |  1 |
+| SWE-bench Verified Mini, 50 issues, Inkling 2 Mini | [OpenCode 2.6.4](evals/results/opencode-swebench-mini.md) | [dwim 0.6.0](evals/results/dwim-swebench-mini.md) |
+|----------------------------------------------------|---:|---:|
+| Issues resolved                                    | 33 | 32 |
+| Issues left without a patch                        |  3 |  2 |
+| Issues the agent ran out of time on                |  8 |  2 |
 
 | Inkling-2-Mini at four bits, on your machine | Reading a prompt | Writing a reply |
 |----------------------------------------------|-----------------:|----------------:|

@@ -77,6 +77,7 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | :--- | :--- | :--- | :--- | :--- |
 | **RTX 4090 24GB** | MSI MPG X670E Carbon WIFI (`7800X3D`) | 165 -> **255.0 TFLOPS** | **+54.5%** | [@Lizardon1024 in #8](https://github.com/BrightRaider/universal-gpu-unlock/issues/8) |
 | **PNY RTX 4090 24GB** | Gigabyte Z690 UD AC (`i9-13900K`) | **255.0 TFLOPS** | **+59.4%** | [@jacyzheng in #444](https://github.com/windows-GPU-UNLOCK/Windows-GPU-UNLOCK/issues/444) |
+| **ASUS ROG RTX 4090 24GB** | ASRock Phantom Gaming X870E Nova WiFi (`9950X3D`, `v2.4.1`, Pure UEFI, `ReBAR 32768 MiB`, PCIe Gen4 x16, `600 W`, S3 untested) | 140.57 -> **237.64–253.06 TFLOPS** | **+80.02%** Peak (conditions & FP32 varied) | [@SugarFluff-WildHeart in #43](https://github.com/BrightRaider/universal-gpu-unlock/discussions/43) |
 | **ZOTAC RTX 4080 Trinity OC** | Gigabyte X870 AORUS ELITE WIFI7 (`9800X3D`) | **174.29 TFLOPS** |  | [@joobadooby in #9](https://github.com/BrightRaider/universal-gpu-unlock/issues/9) |
 | **RTX 4060 Laptop 8GB** | Monster Tulpar T5 (`115 W`) | 28.5 -> **53.93 TFLOPS** | **+89.2%** | [@fadedninna in #36](https://github.com/BrightRaider/universal-gpu-unlock/issues/36) |
 | **RTX 4060 Laptop 8GB** | ASUS ROG Zephyrus G16 | 32.27 -> **53.79 TFLOPS** | **+66.7%** | [@KunalSoude in #39](https://github.com/BrightRaider/universal-gpu-unlock/issues/39) |
@@ -86,7 +87,7 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | **EVGA RTX 3080 Ti 12GB** | ASUS PRIME Z690-A | **127.61 TFLOPS** |  | [@crdobbs in #16](https://github.com/BrightRaider/universal-gpu-unlock/issues/16) |
 | **EVGA RTX 3080 Ti 12GB** | MSI X570-A PRO | 64.5 -> **119.0 TFLOPS** | **+84.5%** | [@Tank-99 in #12](https://github.com/BrightRaider/universal-gpu-unlock/issues/12) |
 | **Gainward RTX 3080 Phoenix 10GB** | ASRock A520M-HVS | 54.76 -> **106.05 TFLOPS** | **+93.7%** | [@KaengiSchmaengi in #17](https://github.com/BrightRaider/universal-gpu-unlock/issues/17) |
-| **RTX 3080 Laptop 16GB** | `155 W` TGP | 39.4 -> **73.72 TFLOPS** | **+87.1%** | [@offbyoneBB in #26](https://github.com/BrightRaider/universal-gpu-unlock/discussions/26) |
+| **RTX 3080 Laptop 16GB (`10DE:249c`)** | Mobile UEFI (Hybrid, `155 W` TGP) | 39.4 -> **73.72 TFLOPS** (`7.00x` CUDA) | **+87.1%** | [@offbyoneBB in #26](https://github.com/BrightRaider/universal-gpu-unlock/discussions/26) |
 | **RTX 3070 8GB** | ASUS TUF GAMING B550M-PLUS (`5600G`) | 36.9 -> **71.92 TFLOPS** | **+94.6%** | [@orouge97 in #37](https://github.com/BrightRaider/universal-gpu-unlock/issues/37) |
 | **RTX 3060 Ti 8GB** | MSI PRO Z790-A WIFI (`i5-14600KF`) | **61.23 TFLOPS** | **+104.4%** | [@karadeveci in #22](https://github.com/BrightRaider/universal-gpu-unlock/issues/22) |
 | **RTX 3060 Ti 8GB** | VeraCrypt + GTX 1660 SUPER | **60.95 TFLOPS** |  | [@V85Sf in #23](https://github.com/BrightRaider/universal-gpu-unlock/issues/23) |
@@ -96,14 +97,6 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | **RTX 2050 Laptop 4GB** | ASUS TUF A15 (`R5 7535HS`) | 15.44 -> **26.65 TFLOPS BF16** | **+72.6%** | [@Udder664 in #40](https://github.com/BrightRaider/universal-gpu-unlock/issues/40) |
 | **RTX 2080 Ti 11GB** | GSP | **96.0 TFLOPS** | SDXL `42s -> 33s` | [@tesintest in #31](https://github.com/BrightRaider/universal-gpu-unlock/issues/31) |
 | **RTX 2060 (`10DE:1F08`)** | ASUS TUF GAMING X570-PLUS (`5950X`, GSP, `172 W`) | 26.4 -> **40.01 TFLOPS** | **+51.6%** | [@SugarFluff-WildHeart in #38](https://github.com/BrightRaider/universal-gpu-unlock/discussions/38) |
-
-<p align="center">
-  <a href="https://github.com/BrightRaider/universal-gpu-unlock/discussions/26">
-    <img src="https://github.com/user-attachments/assets/9b17608a-89c6-40f1-8744-65a2beb0d66f" alt="RTX 3080 Laptop, 73.72 TFLOPS" width="760" />
-  </a>
-  <br>
-  <sub><b>RTX 3080 Laptop 16GB unlocked at 73.72 TFLOPS</b> (+87.1%), shared by <a href="https://github.com/BrightRaider/universal-gpu-unlock/discussions/26">@offbyoneBB</a>.</sub>
-</p>
 
 > [!TIP]
 > Measured with **`Check-GPU-Unlock.bat`** in `FP16` unless noted. Share your own result in the [Discussions](https://github.com/BrightRaider/universal-gpu-unlock/discussions) or [Issues](https://github.com/BrightRaider/universal-gpu-unlock/issues) and I will add it!
@@ -124,7 +117,7 @@ I built Universal GPU Unlock as a PC gamer who runs local AI on the same machine
 | **VRAM Copy Bandwidth** | 733.4 GB/s | **707.2 GB/s** | **Stock parity** |
 
 - **Why AI Speeds Up (and Gaming Stays Untouched):** NVIDIA only throttles the mixed-precision math (`FP16/BF16 -> FP32`) that image and video generators and AI training use. Gaming shaders (`FP32`) and VRAM run at factory speed, before and after.
-- **Better Efficiency (Clock Cap beats Power Limit):** Click **Balanced** in the Dashboard. In my MiniMax-H3 renders on the RTX 4090, that was up to **66s faster** than a `70%` power limit and used less total energy. Click **For Games / Normal** before you play.
+- **Better Efficiency (Clock Cap + Undervolt beats Power Limit):** For AI, click **Balanced** or **Economical** in the Dashboard (`2445` / `2295 MHz` on RTX 4090) and pair it with a mild **undervolt** (`~975 mV`). Compared to a `70%` power limit, `Balanced` finished **66s faster** and `Economical` still ran **34.6s faster** while using less total energy ([power & clock table](docs/DETAILS.md#performance-benchmarks-rtx-4090)). Click **For Games / Normal** before you play.
 
 More in the [technical details](docs/DETAILS.md).
 

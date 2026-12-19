@@ -16,23 +16,29 @@
 Use **Audit** to compare a session log with Git, or call **MCP** to check file changes before an agent answers.
 Works with Claude Code, Codex, DeepSeek Harness, Pi, OpenHands and SWE-agent.
 
-**Try an offline audit** from the repository root on `main` with Python 3.10+ and Git.
+**Try an offline audit** with Python 3.10+ and Git. No API key or session log required.
 
 ```bash
-python -m pip install -e .
+python -m pip install --upgrade xenon-harness==1.2.1
 xenon demo
 ```
 
 The synthetic log claims three edits. The temporary repository shows changes to `calc.py` and `test_calc.py`, but none to `CHANGELOG.md`.
 The log mentions `pytest -q` without independent evidence that it ran. Use `xenon demo --json` for the structured report.
 
-**Scope** · External audits and default MCP verification check changed paths. Optional [Codex MCP checkpoints](docs/evidence/codex-checkpoints/) also compare literal text before and after edits. Both checks run without a model call. Neither establishes behavior or task completion.
+**Scope** · Audit and default MCP verification check changed paths. Optional checkpoints can track [literal text](docs/evidence/codex-checkpoints/) or [Python symbols](docs/evidence/pi-checkpoints/). These checks run without a model call and do not establish behavior.
+
+**Try Xenon Review on GitHub.** In a PR to this repository, list the paths you expect to change in the description’s `xenon-paths` block, one per line. For pushes to `main`, Review reads each first-parent commit message. With no declaration, a green job can mean inventory only. Check the summary for the verdict.
+
+[Real review · 6 paths matched](https://github.com/xianyu-sheng/Xenon/actions/runs/50469876464) · [Example and local check](docs/evidence/pr-audit/) · [Report a mismatch](https://github.com/xianyu-sheng/Xenon/issues/540)
 
 **Follow five edits.** Keep `add` and implement `multiply` and `double`. What disappeared in edit 3, and was it restored by delivery? Xenon shows reported roles alongside observed text changes.
 
 ![Codex calls Xenon to track text that predates, survives or disappears during five edits](docs/evidence/codex-checkpoints/demo.gif)
 
-> **Research beta · development after v1.2.0** · The [nine offline cases](docs/evidence/false-completion/) use simulated receipts. The current kernel has not been re-benchmarked on SWE-bench. Do not use in production.
+**[What’s new in v1.2.1](https://github.com/xianyu-sheng/Xenon/releases/tag/v1.2.1)** · A one-time welcome, answer-first terminal and dashboard views, safer ledger continuation, and path checks that preserve case, leading dots and directories.
+
+> **Research beta · v1.2.1** · The [nine offline cases](docs/evidence/false-completion/) use simulated receipts. The current kernel has not been re-benchmarked on SWE-bench. Do not use in production.
 
 <p align="center">
   <a href="#audit-the-other-agents">Audit</a> ·
@@ -219,14 +225,14 @@ Requires **Python 3.10–3.12** and **Node.js 20+** (the interactive UI is a Typ
 
 ```bash
 pip install xenon-harness
-xenon --version   # 1.2.0
+xenon --version   # 1.2.1
 xenon             # first run: the UI tells you to type /setup if no key is configured
 ```
 
 > PyPI mirrors (Tsinghua, Aliyun, …) can lag the new release; if pip reports `No matching distribution found`, install the wheel straight from GitHub Releases (mirror-independent):
 >
 > ```bash
-> pip install https://github.com/xianyu-sheng/Xenon/releases/download/v1.2.0/xenon_harness-1.2.0-py3-none-any.whl
+> pip install https://github.com/xianyu-sheng/Xenon/releases/download/v1.2.1/xenon_harness-1.2.1-py3-none-any.whl
 > ```
 
 Windows: add pip's Scripts directory to `PATH`, or use `python -m xenon`.
@@ -276,7 +282,7 @@ cd frontend && npm ci && npm run build:release && cd ..
 
 ## What 1.1 adds
 
-1.1 is the release where the evidence becomes something you **look at** instead of read.
+These screenshots document a real v1.1 session. The layout and controls have since changed on `main`.
 
 <p align="center">
   <img src="docs/evidence/component-matrix/img/dashboard-grid.png" alt="Xenon dashboard after two real turns: the read-only answer is marked partial, the diff shows the verified calc.py patch, the execution panel shows the hash chain, and the evidence chain is complete" width="900">

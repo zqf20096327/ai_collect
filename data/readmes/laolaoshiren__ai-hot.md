@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-414-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-415-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-18 20:20:10
+🕐 **最近更新**：2026-12-20 00:48:47
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,36 @@
 
 ## 🔥 今日热点
 
-1. [Thinking Machines 在首次展示大约七个月后推出了其实时人工智能模型的有限预览版](https://aihot.bt199.com/news/aa114080021a/)
-   - 经过坎坷的一年后，Murati 的 Thinking Machines 取得了一场小而实实在在的胜利——据称即将推出的实…
+1. [a16z 明星 Martin Casado 谈为什么我们不应该担心人工智能安全灾难](https://aihot.bt199.com/news/f66a0a1a227e/)
+   - 安德森·霍洛维茨的明星人工智能投资者马丁·卡萨多 (Martin Casado) 表示，谈到所有让他困扰的人工智能问题（…
    - `TechCrunch AI · 2026-12-18`
 
-2. [印度深层次的科技野心与其风险投资公司的风险偏好相冲突](https://aihot.bt199.com/news/e4e38903430f/)
-   - Copperhead 的融资困境正值 2026 年获得首笔投资的印度深度科技初创公司数量下降 53% 之际
+2. [EFF 呼吁谷歌让所有人关闭搜索中的人工智能，并推出人工智能删除扩展程序](https://aihot.bt199.com/news/d4585979f444/)
+   - 该数字版权组织还推出了免费的浏览器扩展程序，可以从 Google 和 Bing 中删除人工智能生成的摘要
    - `TechCrunch AI · 2026-12-18`
 
-3. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
+3. [这一年人工智能变得更好，但反对声音却变得更严重](https://aihot.bt199.com/news/7266f9ca1ce3/)
+   - 今天，Verge 高级人工智能记者 Hayden Field 回来参加我们的年终人工智能回顾，我们将深入探讨您对人工智能…
+   - `The Verge AI · 2026-12-19`
+
+4. [当然AI无法制作GTA VI](https://aihot.bt199.com/news/d66321bf5f66/)
+   - 今年最大、最具影响力的文化之所以引人注目，很大程度上是因为它是由人创造的。 《侠盗猎车手 VI》是美国有史以来发行量最大…
+   - `The Verge AI · 2026-12-19`
+
+5. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
    - 想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影…
    - `MIT Tech Review · 2026-12-18`
 
-4. [数据中心繁荣的令人震惊的甲烷数学](https://aihot.bt199.com/news/e6e7798541f4/)
-   - 在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依赖一种能够大幅增加甲烷（一种强大的温室气体）排放量的发动机。正在…
-   - `MIT Tech Review · 2026-12-18`
-
-5. [Meta 的大型人工智能数据中心正在考验国会的新许可法](https://aihot.bt199.com/news/9a38f7538f22/)
-   - 为了为 Meta 在路易斯安那州农村地区规划的数据中心供电，当地公用事业公司 Entergy 希望建造七座新的燃气发电厂…
-   - `The Verge AI · 2026-12-18`
-
-6. [国会发现了一个比黄仁勋更让他们生气的人](https://aihot.bt199.com/news/771c21f49109/)
-   - 商务部长霍华德·卢特尼克以“LFG”能量面对持怀疑态度且常常公开表示轻蔑的两党参议员小组。但在三个多小时内，他试图将英伟…
-   - `The Verge AI · 2026-12-17`
-
-7. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
+6. [微软总裁表示人工智能模型使用人类无法理解的“语言”进行对话](https://aihot.bt199.com/news/e172e7165ae2/)
    - 高管提出发布前测试或停止“认为太危险”的模型
    - `Ars Technica AI · 2026-12-08`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「为什么人们并不总是参与长寿研究」、「谎言、该死的谎言和人工智能基准」、「野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、Hacker News AI），关注焦点包括：「这一年人工智能变得更好，但反对声音却变得更严重」、「有人使用苹果 ID 来支付 Claude 订阅的吗？你们目前都怎么充值的…」、「扩大对人工智能研究的保障」。
 
-`基于 20 条新闻 · 2026-12-18`
+`基于 20 条新闻 · 2026-12-20`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -67,8 +63,8 @@
 - [freefall](https://github.com/walidboulanouar/freefall)：最近值得点开的开源 AI 项目
 - [OpenClaw](https://github.com/openclaw/openclaw)：你的个人AI助手，跨平台、全功能。Any OS, Any Platform
 - [mit-institute-free-ai-api](https://github.com/rinbayconra1977/mit-institute-free-ai-api)：最近值得点开的开源 AI 项目
-- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 - [local-llm-chat-ui](https://github.com/MANMAY01-bug/local-llm-chat-ui)：最近值得点开的开源 AI 项目
+- [waifu2x-image-upscaler-windows](https://github.com/Red2076-arch/waifu2x-image-upscaler-windows)：最近值得点开的开源 AI 项目
 
 👉 [去网站看完整热度飙升榜单 →](https://aihot.bt199.com/)
 
@@ -87,10 +83,10 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（414）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（415）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
-- [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
+- [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
 

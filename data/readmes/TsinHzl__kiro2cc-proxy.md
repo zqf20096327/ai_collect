@@ -1099,6 +1099,8 @@ Authorization: Bearer your-api-key
 | `/api/admin/credentials` | POST | 添加账号 |
 | `/api/admin/credentials/:id` | DELETE | 删除账号 |
 | `/api/admin/credentials/:id/balance` | GET | 查询余额 |
+| `/api/admin/credentials/:id/test-connection` | GET | 测试单个账号连通性（SSE 流式返回；`?model=` 可指定模型） |
+| `/api/admin/credentials/:id/usage/stats` | GET | 查询单个账号的用量详情统计（`?days=` 缺省 30，`0` 表示全部） |
 
 ---
 

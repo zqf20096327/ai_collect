@@ -6,7 +6,7 @@ Cloudflare Worker with AI Search, Durable Object conversations, and OpenAI
 or DeepSeek for generation.
 
 [Try the live storefront](https://lanterncove.jaredchu.com/) ·
-[Read the four-skill workflow guide](docs/workflow-guide.md) ·
+[Try the Freehand workflow](docs/reproduce-my-workflow.md) ·
 [See the deployment checks](docs/project-context.md#hosted-verification)
 
 ![A customer asks, “I fish from the bank. What should I get?” The robot shop assistant consults the catalog and replies, “The Bank Bass kit. No loan required.”](docs/assets/lantern-cove-shop-assistant-comic.jpg)
@@ -17,17 +17,20 @@ costs, then follow up with “What about Alaska?” The guide cites the sample
 shipping policy in both answers. Ask it to add two Bank Bass kits and
 confirm the quantity before the cart changes. The demo ends at the cart.
 
-## The four-skill walkthrough
+## How I work on the chatbot
+
+[Reproduce the Freehand-led workflow](docs/reproduce-my-workflow.md) with
+Context Docs, Agents Collab and ProcLease. Try the [bass kit comparison](docs/tickets/compare-bass-kits.md)
+on the **local** Worker. The [example profile](examples/agents-collab.freehand.json)
+keeps implementation with the lead and pairs Opus and Neon for an explicit review.
+
+### The four-skill walkthrough
 
 I used Context Docs, ProbeStep, Agents Collab, and ProcLease to build and
-verify this feature. The historical [workflow guide](docs/workflow-guide.md) starts with
+verify the original storefront. The historical [workflow guide](docs/workflow-guide.md) starts with
 the live shop and includes the original Node.js support-chat exercise.
 The tags `demo-start` and `demo-finished` mark that exercise's snapshots.
 **The LiveChatAI integration on my CV is a separate project.**
-
-[Reproduce my current Codex-led setup](docs/reproduce-my-workflow.md) with
-Context Docs, Agents Collab, and ProcLease. The guide includes example prompts
-and my [December 12 collaboration profile](examples/agents-collab.profile.2026-12-12.json).
 
 ## Run it locally
 

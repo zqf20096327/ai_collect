@@ -113,6 +113,7 @@ Computational Universe for Building Intelligent Learning Machines
 - 🔒 **Full offline capability** — download a model once, chat forever without internet
 - ⚡ **GPU acceleration** — Vulkan / OpenCL on Android for real-time token streaming
 - ☁️ **24 cloud providers** — swap between OpenAI, Anthropic, Gemini, Groq, or any OpenAI-compatible endpoint
+- 🏆 **Best Artificial Output** — 2–4 cloud models read, critique, debate & vote on each other's answers to produce one consensus final answer
 - 🧩 **Extensible** — Skills for prompt injection, MCP for live tools
 - 🔌 **Built-in API server** — turn your phone into an OpenAI-compatible endpoint on port `8080`
 - 🎨 **Beautiful UI** — warm Claude-inspired palette, thinking orbs, streaming markdown
@@ -303,6 +304,7 @@ Computational Universe for Building Intelligent Learning Machines
 🤖 [Agent Workspace](#-agent-workspace-toolkit--agent-workspace)
 🧰 [Runtime & Toolchains](#-runtime--toolchains-toolkit--runtime--toolchains)
 📄 [CubicDocuments Converter](#-cubicdocuments-converter-toolkit--cubicdocuments)
+🏆 [Best Artificial Output](#-best-artificial-output-toolkit--battle-arena)
 🖥️ [Multi-Platform](#️-universal-multi-platform--one-codebase-three-shells)
 🔄 [Model Switcher](#-universal-multi-platform--one-codebase-three-shells)
 
@@ -908,7 +910,7 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | Destination | Contents |
 | :--- | :--- |
 | 🔍 **Explore** | **Model Hub** (Local / Online / Skills / MCP scopes) |
-| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · CubicSlide Maker · CubicWeb Builder · CubicApp Builder |
+| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder |
 | ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs, **auto cache clearing** — enable/disable with an every-1/3/7/15/30-days schedule and Clear now) |
 
 ### 💬 Chat & Sessions
@@ -922,6 +924,7 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | 📌 **Per-chat model pin** | Switcher-sheet toggle pins the active local/cloud model to one chat (📌 pill), auto-applied on open |
 | ⚖️ **Side-by-side compare** | One-shot challenger answers the same prompt (`⚖️` message), primary setup restored afterwards |
 | 🏟️ **Battle Arena** | Chat ⋮ menu → up to **4 cloud models** race one prompt with live monitor + overall verdict |
+| 🏆 **Best Artificial Output** | Battle Arena / Toolkit → **2–4 cloud models** answer, read & score every peer by name, debate using the full marking board, vote by %, and merge one consensus final answer (backup helper continues failed models) |
 | 🏷️ **Chat labels** | Free-form folder label per chat with drawer filter chips |
 | 🔒 **Per-chat lock** | Device-auth gate on open; **undo delete** (5s snackbar) |
 | 📄 **Whole-chat PDF** | Chat menu export alongside Markdown / .txt |
@@ -1144,6 +1147,49 @@ Every result can be **saved, shared, opened or printed**, and each tool reports 
 - **Archives** — compress the selection to ZIP, extract ZIPs in place (path-traversal safe)
 - **Open & share** — open with the system viewer, share sheets, bookmark any folder
 - **Permissions** — Android 11+ asks for *All files access* only when you open a shared-storage root; app-private folders always work
+
+---
+
+## 🏆 Best Artificial Output *(Toolkit → Battle Arena)*
+
+> **A council of AI models that cross-examines itself.** Pick 2–4 cloud models, give them one prompt, and watch them answer, read every peer's output, score and critique each other **by name**, debate with the full marking board, vote — and merge the strongest points into one final consensus answer. Open it from the **Best Artificial Output** button in the Battle Arena AppBar or the Explore → Toolkit card; the **ⓘ info button** explains the whole flow in-app.
+
+### 🎛️ Setup
+
+- **Council models (2–4, required)** — tap **＋ Add model** and pick from your configured cloud providers. The picker supports search (raw model id, provider, provider id, friendly name like “ChatGPT 4o”), provider filter chips and a **FREE**-only filter.
+- **Backup model / helper (required)** — an extra model, different from every council member. If a council model errors, times out, goes offline or returns unusable JSON at any step, the helper silently takes over **as that same participant** and continues every remaining step. The takeover is shown with a shield badge and a helper event in the feed — identity and attribution stay with the original model.
+- **Prompt** — one question for the whole council.
+- **Debate & revise round (toggle, default on)** — turn it off for a faster, cheaper run (peer review → vote → final).
+- Picks, helper and the debate toggle are **Hive-persisted**; **Clear results** resets a finished run without losing your setup.
+
+### 🔄 How a run works
+
+| Round | What happens | What you see |
+| :--- | :--- | :--- |
+| **1 · Independent answers** | Every selected model answers in parallel | Live streaming answers per model (Answers & debate) |
+| **2 · Peer review** | Every model reads **every other** model's answer and gives each a **0–10 score**, an agree/partial/disagree stance and a named critique (strongest point, main flaw, missing information, verdict) | Animated reading flows, per-rating feed entries with score + critique snippet, thought bubbles |
+| **3 · Debate & revise** *(optional)* | Each model sees the critiques about itself **plus the full marking board** (who marked whom), replies to its critics by name — defending, conceding or challenging — and may submit a revised answer | Pink reply flows, clash spark on the wire, reply snippets in the feed, “Revised” badge |
+| **4 · Final vote** | After seeing the earlier markings and debate replies, every model scores every **other** final answer and names the best one | Green vote flows, vote-share card with rank/crown and per-pair marks |
+| **Final · Consensus** | The **top-rated model** merges the strongest correct points from all answers, resolves disagreements using critiques, replies and votes, and writes the final answer | Orange merge flows; streamed final answer with copy/share (falls back to the winner's own answer if synthesis fails) |
+
+### 📊 Scoring — fully visible
+
+- **Peer rating matrix** — reviewer rows × model columns, with **Peer review / Final vote** tabs. Tap any score to read the full named critique (self-cells are never rated).
+- **Vote percentages** — each model's percentage is its **average peer score × 10**, rounded to one decimal (e.g. `78.3%`, `22.9%`). Percentages are **not normalized** across models, so they don't sum to 100%. If a model received no final votes, its peer-review average is used as a clearly labelled fallback.
+- **Live score badges** on the pipeline nodes (peer-review average while running, final vote % afterwards) and a gold ring around the council pick.
+
+### 🎨 Live pipeline / wire
+
+- Colorful animated flows travel **source → target** and change colour/direction per round: sky = reading/critique, pink = replying/defending, green = voting, orange = merging.
+- Node avatars pulse while writing/reading/thinking/scoring, show score + status chips and thought bubbles (“Writing…”, “Reading…”, “Backup Active”); the centre badge shows the current round and ready count.
+- A live **exchange spotlight** names the two models currently talking plus the latest score/critique/reply snippet; the **activity feed** (with a full log) shows every rating, reply and helper takeover as it happens. Tap any node for that model's details.
+- Animation pauses when the council is idle and honours the system **reduced-motion** setting; **Stop council** cancels even a hung provider stream immediately.
+
+### 🛡️ Reliability & cost notes
+
+- **Cloud-only participants** — a run makes many sequential peer-review calls (≈ `3N+1` without debate, `4N+1` with debate, plus retries/fallbacks), so expect more tokens and time than a single chat. Configured providers only.
+- Long answers are shown to peers with a shared per-answer budget (head + conclusion preserved, middle explicitly marked when trimmed) so conclusions are never silently cut.
+- Peer review improves and cross-checks answers, but models can still be wrong together — the matrix, feed and per-model answers let you audit exactly who claimed what.
 
 ---
 
@@ -1536,6 +1582,7 @@ lib/
 │   │   ├── agent_controller_generation.dart # project generation, plan, repair
 │   │   └── agent_controller_runtime.dart    # preview serve, dev server, terminal, CLI
 │   ├── battle_arena_controller.dart       # Side-by-side model comparison
+│   ├── best_output_controller.dart        # Best Artificial Output council + helper fallback
 │   ├── chat_controller.dart               # Chat logic (main) + 7 part files
 │   │   ├── chat_controller_sessions.dart    # sessions, folders, model pins
 │   │   ├── chat_controller_messages.dart    # selection, revisions, compare, export
@@ -1712,8 +1759,18 @@ lib/
 │   ├── system_logs_view.dart              # CubicWeb system logs
 │   ├── log_monitoring_tree.dart           # Animated feature-monitoring map for System Logs
 │   ├── task_view.dart                     # Automated tasks
-│   ├── toolkit_view.dart                  # Toolkit hub (Battle Arena, Slide Maker, CubicWeb Builder)
+│   ├── toolkit_view.dart                  # Toolkit hub (Battle Arena, Best Artificial Output, Slide Maker, CubicWeb Builder)
 │   ├── battle_arena_view.dart             # Side-by-side model comparison
+│   ├── best_output/                       # Best Artificial Output council UI
+│   │   ├── best_output_view.dart          # setup, prompt, run/stop, ⓘ info
+│   │   ├── best_output_pipeline.dart      # animated wire, live feed, spotlight
+│   │   ├── best_output_picker.dart        # council + backup helper picker
+│   │   ├── best_output_ratings_card.dart  # pairwise peer rating matrix
+│   │   ├── best_output_votes_card.dart    # vote share percentages
+│   │   ├── best_output_final_card.dart    # consensus final answer
+│   │   ├── best_output_answers.dart       # per-model answers & debate
+│   │   ├── best_output_info.dart          # how-it-works sheet
+│   │   └── best_output_shared.dart        # shared cards/status/score helpers
 │   ├── agent_ide_view.dart                # Agent IDE (main) + 7 part files + markdown builders
 │   │   ├── agent_ide_mentions.dart          # @-mention overlay + picker
 │   │   ├── agent_ide_sheets.dart            # system prompt, assets, brand, voice sheets
@@ -1814,6 +1871,7 @@ lib/
 │   ├── app_snackbar.dart                  # Top spring-animated toast
 │   ├── artifact_parser.dart               # Markdown artifact extraction
 │   ├── battle_scoring.dart                # Battle Arena scoring
+│   ├── best_output_engine.dart            # Best Artificial Output prompts, JSON parsing, tally
 │   ├── export_file.dart                   # Log export (copy/share/save)
 │   ├── history_budget.dart                # Token budget trimming
 │   ├── prompt_export.dart                 # Chat export (Markdown/PDF/TXT)
@@ -2032,190 +2090,4 @@ bash scripts/build-all.sh          # Linux/macOS
 > - ATL headers — `Microsoft.VisualStudio.Component.VC.ATL` via Visual Studio Installer
 > - Short build path if your checkout contains spaces (e.g. `C:\CLM` junction)
 > - `CL=/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS` for MSVC 14.51
-> - See [`windows/CMakeLists.txt:1,35,47`](windows/CMakeLists.txt) and [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md)
-
-> [!TIP]
-> Set `CUBICLM_ALLOW_DEBUG_RELEASE_SIGNING=true` to skip keystore validation during development.
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                        CONFIGURATION                                    -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/settings/administrative-tools.gif" width="60" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Configuration</h2>
-</div>
-
-</div>
-
-### 🔑 Cloud API Keys
-
-> Tap **Add API Key** on any provider card in the **Explore** tab.
-
-| Step | Action |
-| :---: | :--- |
-| 1️⃣ | 📋 Paste the key |
-| 2️⃣ | ✅ Hit **Verify** — live endpoint check, nothing saved |
-| 3️⃣ | 💾 **Save Key** unlocks once it shows *Verified — N models found* |
-
-**🔀 Sorting behavior:**
-- 🔝 Keyed providers sort to the top (Custom always first, then pinned, then by key-set time or A–Z)
-- 🔒 Keyless ones sit in an *Add API Key* section below and **never appear in the chat model switcher**
-
-**🔄 Refresh options:** ↻ button on a provider card, or probe every model with the activity (Test all) button.
-
----
-
-### 💾 Local Models
-
-- 📥 Download models from the **Explore** tab (with pause / resume / cancel support)
-- 📁 Or import `.gguf` / `.litertlm` / `.safetensors` files via the file picker
-- 🔐 Models are stored in **app-private storage**
-- 🛡️ Loading is guarded — missing or corrupted files are detected before reaching the native engine, and stale download pointers are cleaned up automatically
-
----
-
-### 🌐 Local API Server
-
-> Open **Settings → Nodes** and flip the switch.
-
-Once running, point any OpenAI-compatible client at `http://<device-ip>:8080` to use your local models programmatically.
-
----
-
-### 🧩 Skills
-
-> Manage in **Settings › Config → SKILLS** (next to Global System Prompt).
-
-| Method | Details |
-| :--- | :--- |
-| ✅ **Enable / disable** | Toggle built-ins |
-| 📁 **Import → From file** | `.md` via file picker |
-| 🐙 **Browse Anthropic skills** | Flat list from `anthropics/skills`, cached, rate-limit safe |
-| 🔗 **From URL** | Any raw markdown link, size/type checked |
-
-> [!NOTE]
-> Every import shows a preview before saving; skills are **pure text injection, never executable**. Nothing about installed skills is sent to any Abir/Anthropic server.
-
----
-
-### 🔌 Custom MCP Server
-
-> Configure in **Settings › Config → CUSTOM MCP SERVER**.
-
-- 🌐 Single remote HTTP/SSE URL, optional bearer token (secure storage), transport auto-detected
-- 🎛️ **Save / Test Connection / Enable-Disable** (with tool-preview dialog) **/ Remove** with live status (disconnected / connecting / connected / error)
-- 🧠 When enabled, its tools are added to OpenAI-compatible cloud requests (`tools` / `tool_choice: auto`); tool results are round-tripped via `chat_controller` and capped
-- 📴 If offline, tools are still advertised and failed calls return an error `tool_result` — **never silently omitted**
-- 🏠 Local models don't use live tools (Skills still apply)
-
----
-
-### ⚙️ Engine & App Configuration
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### 🖥️ Settings › Config
-- 🔍 Diagnostics
-- 🧮 Hardware capabilities
-- 🎯 Inference mode
-- 🪄 **Auto Tune** (context/output limits)
-- 📝 Global system prompt
-- 🧩 **Skills**
-- 🔌 **Custom MCP Server**
-
-#### 🎚️ Settings › Parameters
-- 🎨 Local model parameters
-- 🖼️ Synthetic imaging parameters
-
-</td>
-<td width="50%" valign="top">
-
-#### 📱 App Settings
-- 🎨 Theme, typography scale
-- 🔮 **Thinking Orbs** (Random or fixed state per context)
-- 🌍 **Language** (15 languages with instant switch)
-- 🚀 Startup auto-load
-- 🔒 **App Lock** re-lock timeout + biometric-only
-- 💾 **Auto backup** (silent JSON every N days, last 3 kept)
-- 📤 **Settings export/import** (no secrets)
-- ℹ️ App info (View Update center + settings)
-
-</td>
-</tr>
-</table>
-
-### 🔐 Privacy & Chat Controls
-
-- 🕵️ **Hidden chats** — stronger hide than archive (out of drawer AND search), per-chat menu toggle with show/hide reveal
-- 🌐 **Web Access toggle** — in the chat input bar; reads links from your message into the model's context
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                     SECURITY & PRIVACY                                  -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/security/security.gif" width="60" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Security & Privacy</h2>
-</div>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🛡️ What Stays On-Device
-
-| Data | Storage |
-| :--- | :--- |
-| 💬 Chat history | Hive (encrypted at rest by OS) |
-| 🤖 Local models | App-private storage |
-| 🎨 Generated images | App-private storage |
-| 📝 Skills content | Hive `skillsBox` (plain text — never uploaded) |
-| 🔑 API keys | Hive (or secure storage for MCP tokens) |
-| 📊 Usage estimates | Hive JSON, per-provider aggregated |
-
-### 🔒 Secure Storage
-
-- MCP bearer tokens use **`flutter_secure_storage`** → Android Keystore / iOS Keychain
-- **Never** written to Hive or plaintext
-- **Never** enters LLM context
-
-</td>
-<td width="50%" valign="top">
-
-### 🌐 What Leaves Your Device
-
-Only what you explicitly configure:
-
-- ☁️ **Cloud API requests** — only to providers whose keys you've saved
-- 🐙 **Skills browse** — `github.com/anthropics/skills` REST + raw fetch (cached 6h)
-- 🔗 **Web Access fetches** — direct `https://…` URLs from your message
-- 📊 **Firebase Crashlytics** — anonymous crash reports (can be disabled in build)
-- 📥 **Model downloads** — direct from Hugging Face / release URLs
-
-### 🚫 What CubicLM Never Does
-
-- ❌ No telemetry beyond Crashlytics
-- ❌ No analytics SDKs (no Google Analytics, no Mixpanel, no Amplitude)
-- ❌ No cloud sync of chats (unless you export)
-- ❌ No "phone home" pings
-- ❌ No training on your data
-
-</td>
-</tr>
-</table>
-
-> [!IMPORTANT]
-> **Skills are never executed.** They are **static markdown text** appended to the system prompt. No JavaScript, no shell, no FFI. A malicious skill can only try to influence the LLM's output — it cannot run code on your device.
-
----
-
-<!-
+> - See [`windows/CMakeLists.txt:1,35,47`](win

@@ -52,6 +52,13 @@ List of **molecules ( small molecules, RNA, peptide, protein, enzymes, antibody,
 
 
 
+* **Good Practices for Molecular Dynamics Simulations in the Era of FAIR Data** [2026]  
+A. Hospital, M. Wieczór, S. Aci-Sèche, et al.  
+[Wiley Interdiscip. Rev. Comput. Mol. Sci.(2026)](https://doi.org/10.1002/wcms.70100)  
+
+* **Simulations of Protein Structure and Dynamics Beyond AlphaFold: From Structure to Function** [2026]  
+B. Singh, G. Alvarez, J. Gaza, E. Rioual, Y. Sugita, and A. Perez.  
+[Wiley Interdiscip. Rev. Comput. Mol. Sci.(2026)](https://doi.org/10.1002/wcms.70091)  
 
 * **Simulations of Protein Structure and Dynamics Beyond AlphaFold: From Structure to Function** [2026]  
 B. Singh, G. Alvarez, J. Gaza, E. Rioual, Y. Sugita, and A. Perez.  
@@ -1182,6 +1189,12 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
+
+
+* **Transferable machine learning interatomic potential for Pd-catalyzed cross-coupling reactions** [2026]  
+Anstine, D.M., Zubatiuk, R., Gallegos, L.C. et al.  
+  [Nat Comput Sci (2026)](https://doi.org/10.1038/s43588-026-01106-6) | [code](https://github.com/isayevlab/aimnetcentral)  
+
 * **Neutron Spectroscopy Transformed: Deuterated ZIF-8 and Machine-Learned Potentials Catch Nitrogen Threading Its Gates** [2026]  
 Jeff Armstrong, Hamish Cavaye, Pankaj Sharma, Matthew E. Potter.  
   [arXiv:2611.32739 (2026)](https://doi.org/10.48550/arXiv.2611.32739)  
@@ -1508,15 +1521,4 @@ Donghee Chang, Amir Taqieddin, and Forrest Laskowski.
 
 * **Importance of Electronic Entropy for Machine Learning Interatomic Potentials** [2026]  
 Martin Hoffmann Petersen, Steen Lysgaard, Arghya Bhowmik, Kedar Hippalgaonkar, Juan Maria Garcia Lastra.  
-[arXiv:2603.26471 (2026)](https://doi.org/10.48550/arXiv.2603.26471)  
-
-* **PFP/MM: A Hybrid Approach Combining a Universal Neural Network Potential with Classical Force Fields for Large-Scale Reactive Simulations** [2026]  
-Yu Miyazaki, Atsuhiro Tomita, Akihide Hayashi, So Takemoto, Mizuki Takemoto, Hodaka Mori.  
-[arXiv:2603.16061 (2026)](https://doi.org/10.48550/arXiv.2603.16061)  
-
-* **Design Space of Self--Consistent Electrostatic Machine Learning Interatomic Potentials** [2026]  
-William J. Baldwin, Ilyes Batatia, Martin Vondrák, Johannes T. Margraf, Gábor Csányi.  
-[arXiv:2603.14700 (2026)](https://doi.org/10.48550/arXiv.2603.14700)  
-
-* **Simulating enzyme catalysis with electrostatically embedded machine learning potentials** [2026]  
-Gradisteanu, Valentin, Elliot W. Chan, Lester Hedges, Mer
+[arXiv:2603.26471 (2026)](https:

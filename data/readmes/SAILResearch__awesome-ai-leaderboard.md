@@ -126,6 +126,7 @@ Also, a leaderboard should be included if only:
 | [BenchGecko](https://benchgecko.ai) | BenchGecko is a comprehensive leaderboard that tracks thousands of models across 128 benchmarks, featuring cross-provider pricing comparisons, AI economy insights, an agent leaderboard, and an MCP server directory. |
 | [Benchmark Heaven](https://benchmarkheaven.com) | Benchmark Heaven aggregates data from multiple authoritative AI evaluation sources, including Artificial Analysis, Epoch AI, OpenRouter, and DesignArena, to help developers and enterprises choose the best models for their specific needs. |
 | [CompassRank](https://rank.opencompass.org.cn) | CompassRank is a platform to offer a comprehensive, objective, and neutral evaluation reference of foundation models for the industry and research. |
+| [cv.cm AI Model Rankings](https://cv.cm/en/rankings/ai-models/) | cv.cm AI Model Rankings republishes the Arena text, coding, vision, image, video and agent leaderboards and OpenRouter usage as sortable tables with CSV downloads, linking models to sourced profiles. |
 | [EvoClaw](https://evo-claw.com/#leaderboard) | EvoClaw is a leaderboard for evaluating and ranking AI agents across benchmark tasks. |
 | [Expert Data for AI: Models and benchmarks](https://expertdataforai.com/models-and-benchmarks/) | Expert Data for AI: Models and benchmarks is a sourced record of what AI model releases and benchmarks state in their own documents about the people behind their human data: how many took part, what they were paid, and which company found them, with CSV and JSON downloads. |
 | [FlagEval](https://flageval.baai.ac.cn/#/leaderboard) | FlagEval is a comprehensive platform for evaluating foundation models. |
@@ -606,5 +607,4 @@ Also, a leaderboard should be included if only:
 | [CharacterEval](https://github.com/morecry/CharacterEval?tab=readme-ov-file#leaderboard) | CharacterEval is a benchmark to evaluate Role-Playing Conversational Agents (RPCAs) using multi-turn dialogues and character profiles, with metrics spanning four dimensions. |
 | [CEO-Bench](https://ceobench.com/) | CEO-Bench is a benchmark to evaluate AI agents on steering a simulated AI startup over a 500-day horizon. |
 | [ClawBench](https://claw-bench.com) | ClawBench is a browser-agent benchmark covering 283 everyday web tasks (V1 153 + V2 130) across 163 live production websites in 15 categories, with two-stage scoring (HTTP-request interception + LLM judge). |
-| [Claw-Eval](https://claw-eval.github.io) | Claw-Eval is a benchmark to evaluate LLM agents on real-world tasks, featuring 139 tasks across 15 services with Docker sandbox isolation and human-verified grading. |
-| [ClawWork](https://hkuds.github.io/ClawWork) | ClawWork is a real-world economic benchmark where A
+| [Claw-Eval](https://claw-eval.github.io) 

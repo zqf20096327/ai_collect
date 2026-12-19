@@ -806,6 +806,7 @@
 #### AI System Design
 
 - Design an on-prem deployment of an open-weight model for a European bank that cannot send data to any external API.
+  - Answer: [How to Deploy an LLM in Production?](https://outcomeschool.com/blog/llm-deployment-in-production)
 
 ### Cohere
 
@@ -1240,8 +1241,4 @@
   - Answer: [How does a GPU work for Deep Learning?](https://outcomeschool.com/blog/how-does-a-gpu-work-for-deep-learning) and [How do CUDA Kernels work?](https://outcomeschool.com/blog/how-do-cuda-kernels-work)
 - Implement the block manager for a paged KV cache: allocate, append, free, and copy-on-write prefix sharing.
   - Answer: [Paged Attention in LLMs](https://outcomeschool.com/blog/paged-attention-in-llms)
-- A model runs fine in FP32 but produces garbage after conversion to FP16. Debug it.
-
-#### ML and DL Fundamentals
-
-- Explain strategies to comba
+- A model runs fine in FP32 but p

@@ -21,7 +21,7 @@ If you want an agent that does something weird (talks to one specific internal A
 ## Install
 
 ```sh
-curl -s https://prettysmart.dev/install/aw.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://prettysmart.dev/install/aw.sh | sh
 ```
 
 <details>
@@ -30,6 +30,12 @@ curl -s https://prettysmart.dev/install/aw.sh | sh
 The installer downloads the latest release for your platform, checks it against the release's `SHA256SUMS`, and asks where to put `aw`: `~/.local/bin`, or `/usr/local/bin` with `sudo`. Run it again to upgrade. In a script or a Dockerfile, `CI=true` or `-y` (`… | sh -s -- -y`) installs to `~/.local/bin` without asking.
 
 Or download the archive for your platform from [Releases](https://github.com/prettysmartdev/aw/releases), check it against `SHA256SUMS`, and put `aw` on your `PATH`. The Linux binaries are static; the macOS ones need only the system libraries.
+
+Every archive of a release after 0.1.0 has a build-provenance attestation, which shows that the release workflow of this repository built it. `SHA256SUMS` only shows that the download is intact. To verify an archive with the [GitHub CLI](https://cli.github.com):
+
+```sh
+gh attestation verify aw-<version>-<target>.tar.gz --repo prettysmartdev/aw
+```
 
 </details>
 
@@ -54,14 +60,14 @@ manifest = 1
 [[hook]]
 name = "claude"
 kind = "model"
-source = "aw:model-anthropic@0.1"
+source = "aw:model-anthropic@0.2"
 config = { model = "<model-id>", api_key = { env = "ANTHROPIC_API_KEY" } }
 permissions = { http = ["api.anthropic.com:443"] }
 
 [[hook]]
 name = "files"
 kind = "tools"
-source = "aw:tools-fs@0.1"
+source = "aw:tools-fs@0.2"
 permissions.fs = [{ host = "{cwd}", mode = "rw" }]
 ```
 
@@ -130,6 +136,7 @@ aw init / add       create a manifest / add a component to one
 aw check            validate a manifest, list every grant
 aw inspect <c>      show a component's hook kinds, imports and requested permissions
 aw update           re-pin components
+aw trust            approve a project's aw.toml without running it
 aw new / test       build and test hooks
 aw cache / explain  free cache space / explain an error code
 ```
@@ -151,7 +158,17 @@ The [documentation](docs/contents.md) is a set of guides to read in order:
 
 ## Project status
 
-The project is very early, and v0.1 was 85% vibecoded (with a lot of human review). It shouldn't be used for anything you care about. Future versions will bring better and more efficient tests, security reviews from top-tier models, and a more structured "agentic engineering" approach. The main first milestone will be getting to the point where aw can reliably used to build itself. After that, stabilizing the WIT interfaces, further reducing the size of the aw host binary, measuring a baseline of performance and planning improvements therein, and determining a good approach for managing 3rd party components safely. Please feel welcome to file issues, contribute, and send any feedback you may have!
+The project is very early, and v0.1 was 85% vibecoded (with a lot of human review). It shouldn't be used for anything you care about. v0.2 had its first security audit, and its findings are fixed. Future versions will bring better and more efficient tests, more security reviews, and a more structured "agentic engineering" approach. The main first milestone will be getting to the point where aw can reliably used to build itself. After that, stabilizing the WIT interfaces, further reducing the size of the aw host binary, measuring a baseline of performance and planning improvements therein, and determining a good approach for managing 3rd party components safely. Please feel welcome to file issues, contribute, and send any feedback you may have!
+
+## Release security
+
+Every release is built and published by GitHub Actions in this repository, not from anyone's machine:
+
+- The jobs that publish run in a protected `release` environment and wait for a maintainer's approval.
+- The SDK crates (`aw-sdk-macros`, `aw-sdk`, `aw-provider-anthropic`, `aw-provider-openai`) publish to crates.io only through trusted publishing; no API token can publish them.
+- Every release archive and component carries a GitHub build-provenance attestation: `gh attestation verify <file> --repo prettysmartdev/aw` checks one. Each binary pins every default component it loads by SHA-256.
+- Releases are immutable: once published, a release's tag and assets can't be changed or deleted. `main` and the `v*` release tags are protected.
+- Report a vulnerability privately, as [`SECURITY.md`](SECURITY.md) describes.
 
 ## For contributors:
 

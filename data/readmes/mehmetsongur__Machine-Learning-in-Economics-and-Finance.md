@@ -20,7 +20,7 @@ Weekly materials for the 14-week course **Machine Learning in Economics and Fina
 
 🇹🇷 *Kod yazmaya yeni başlayanlar için tarayıcıda çalışan, kurulumsuz bir öz çalışma ortamı: [ML Laboratuvarı](https://mehmetsongur.github.io/ml-lab/?lang=tr).*
 
-*Last updated: 17 November 2026*
+*Last updated: 19 December 2026*
 
 ## Theory block
 
@@ -32,14 +32,14 @@ Weekly materials for the 14-week course **Machine Learning in Economics and Fina
 | 4 | Regression and regularization: OLS, Ridge, Lasso | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta04_Slaytlar.pdf) | [Watch](https://youtu.be/ikeSm14HldU) | [Notebook](code/Hafta04_Ridge_ve_Lasso.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta04_Ridge_ve_Lasso.ipynb) |
 | 5 | Classification: logistic regression, confusion matrix, ROC-AUC, imbalanced data | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta05_Slaytlar.pdf) | [Watch](https://youtu.be/I_KFG54WLYQ) | [Notebook](code/Hafta05_Siniflandirma.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta05_Siniflandirma.ipynb) |
 | 6 | Trees and ensemble methods (random forest, boosting); interpretability (SHAP) | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta06_Slaytlar.pdf) | [Watch](https://youtu.be/vVVAFPZKVwg) | [Notebook](code/Hafta06_Agaclar_ve_SHAP.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta06_Agaclar_ve_SHAP.ipynb) |
-| 7 | Unsupervised learning and text analysis: k-means, PCA; turning text into numbers (bag of words, TF-IDF), dictionary-based tone measurement, intuition for topic modelling, text classification with LLMs | — | — | — |
+| 7 | Unsupervised learning and an introduction to text: k-means, PCA; turning text into numbers (bag of words, TF-IDF), dictionary-based tone measurement | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta07_Slaytlar.pdf) | [Watch](https://youtu.be/2def3WYU5s0) | [Notebook](code/Hafta07_Denetimsiz_Ogrenme.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta07_Denetimsiz_Ogrenme.ipynb) |
 | 8 | Midterm exam | | | |
 
 ## Applied block (Google Colab)
 
 | Week | Topic | Slides | Video | Code |
 |:--:|---|:--:|:--:|:--:|
-| 9 | Introduction to Colab and Python; pulling data from EVDS (CBRT) and FRED | — | — | — |
+| 9 | Introduction to Colab and Python; pulling data from FRED and EVDS (CBRT); checking a new series; reviewing AI-written code | [PDF](https://www.songurmehmet.com/assets/dersler/ml/Hafta09_Slaytlar.pdf) | No video · pre-class: [ML Lab, Module 0](https://mehmetsongur.github.io/ml-lab/?lang=tr) | [Notebook](code/Hafta09_Colab_ve_Veri_Cekme.ipynb) · [Colab](https://colab.research.google.com/github/mehmetsongur/Machine-Learning-in-Economics-and-Finance/blob/main/code/Hafta09_Colab_ve_Veri_Cekme.ipynb) |
 | 10 | Inflation forecasting: OLS and Lasso | — | — | — |
 | 11 | Credit risk: logistic regression, random forest and XGBoost; interpretation with SHAP | — | — | — |
 | 12 | Financial time series: exchange rate or BIST returns, time-based validation | — | — | — |

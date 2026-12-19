@@ -58,6 +58,8 @@ Recursive Self-Improvement (RSI) refers to processes in which AI systems improve
   - [Self-Modifying Coding Agents](#self-modifying-coding-agents)
   - [Iterative Repair & Training](#iterative-repair--training)
 - [Automated AI R&D](#automated-ai-rd)
+- [Infrastructure-level RSI](#infrastructure-level-rsi)
+  - [Inference & Serving Engine Self-Improvement](#inference--serving-engine-self-improvement)
 - [Embodied & Physical Self-Improvement](#embodied--physical-self-improvement)
 - [Evolutionary & Open-Ended RSI](#evolutionary--open-ended-rsi)
 - [Safety, Alignment & Theory](#safety-alignment--theory)
@@ -174,6 +176,7 @@ Methods that improve model weights or training behavior through self-generated f
 
 - [Learning to Self-Evolve](https://arxiv.org/abs/2603.18620) - Uses reinforcement learning to teach models how to edit their own contexts for stronger performance on future tasks. (arXiv 2026)
 - [MetaRSI / RSI2: A Meta-Recursive Self-Improving System for Recursive Self-Improving Systems Themselves](https://arxiv.org/abs/2609.06396) - Composes data, harness, and model improvement as scheduled operators whose order a two-axis optimizer sets, under a meta-level policy that revises the schedule itself across terms. (arXiv 2026)
+- [Preserving Task Principles in Recursive Self-Play](https://arxiv.org/abs/2612.14114) - Studies principle forgetting in recursive self-play and proposes retention constraints and gradient projection to preserve learned task principles, with the public code snapshot missing the API-Bank training launcher's required script and no released benchmark outputs or weights. (arXiv 2026)
 - [Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier](https://arxiv.org/abs/2611.27780) - Trains a multimodal search agent by expanding its tasks and retrievable evidence, with a reported 9B six-benchmark mean of 69.1 versus 65.9 with a frozen improver and no verified release of the round-specific indexes or trained weights. (arXiv 2026)
 - [SERPO: Self-Evolving Rubric Policy Optimization for Open-Ended Test-Time Reinforcement Learning](https://arxiv.org/abs/2607.26873) - Co-evolves response evidence, query-specific rubrics, and policy parameters in a closed test-time reinforcement-learning loop. (arXiv 2026)
 - [Teaching LLMs to Self-Evolve: Cultivating Core Meta-Skills with Reinforcement Learning](https://arxiv.org/abs/2607.21971) - Trains MetaEvolve's reflection and feedback-driven refinement skills before applying inference-time evolutionary search to open-ended optimization. (arXiv 2026)
@@ -276,6 +279,7 @@ Primarily bounded self-refinement and verification methods that serve as buildin
 - [EvoAgent: An Evolvable Agent Framework with Skill Learning and Multi-Agent Delegation](https://arxiv.org/abs/2604.20133) - Accumulates structured skills through a feedback loop and delegates complex tasks through a hierarchy of sub-agents. (arXiv 2026)
 - [Hyperagents](https://arxiv.org/abs/2603.19461) - Combines a task agent with an editable meta-agent whose self-modification procedure can itself evolve and transfer improvements across domains. (arXiv 2026)
 - [Meta^n: Recursive Self-Improvement through Emergent Depth](https://arxiv.org/abs/2608.24735) - Recursively constructs higher-level agent strategies and reusable helpers from previous code and execution traces while keeping the underlying meta-operation fixed. (arXiv 2026)
+- [MUSE-Autoskill: Self-Evolving Agents via Skill Creation, Memory, Management, and Evaluation](https://arxiv.org/abs/2605.27366) - Reuses skills and per-skill experience across tasks and refines skills from test and execution feedback, with the original implementation and main evaluation runs unavailable. (arXiv 2026)
 - [SIA: Self Improving AI with Harness & Weight Updates](https://arxiv.org/abs/2605.27276) - Uses task feedback to update both an agent's harness and its model weights within one self-improving loop. (arXiv 2026)
 - [SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution](https://arxiv.org/abs/2607.26784) - Alternates a single policy between solving tasks and curating a persistent, evolving skill document that later tasks inherit. (arXiv 2026)
 - [VideoResearcher: Self-Improving Tool Design for Long-Video Understanding](https://arxiv.org/abs/2609.19664) - Runs coupled Solving and Evolving loops in which agents read tool-use trajectories, build and validate executable video tools, and reuse them in later reasoning, with no model-parameter updates. (arXiv 2026)
@@ -355,6 +359,14 @@ Systems that automate parts of AI research and development, including experiment
 - [Towards End-to-End Automation of AI Research (The AI Scientist-v2)](https://doi.org/10.1038/s41586-026-10265-5) - Uses template-free agentic tree search to propose hypotheses, run experiments, analyze results, and write complete research papers. (Nature 2026)
 - [Towards Execution-Grounded Automated AI Research](https://arxiv.org/abs/2601.14525) - Converts LLM pre-training and post-training into executable research environments where evolutionary search learns from experimental outcomes. (arXiv 2026)
 - [The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery](https://arxiv.org/abs/2408.06292) - Automates idea generation, experimentation, paper writing, and review to create a reusable loop for machine-learning research. (arXiv 2024)
+
+## Infrastructure-level RSI
+
+Systems that improve the software infrastructure models run on, starting with inference and serving engines. The update target is engine code and configuration rather than agent harnesses; evidence centers on verified speedups retained in the shipped engine.
+
+### Inference & Serving Engine Self-Improvement
+
+- [SEIS: Self-Evolving Inference Systems](https://arxiv.org/abs/2610.04646) - Evolves a complete mini-sglang engine through iterative agent sessions that inherit code and reports; the paper reports 3.27× the original throughput for single-request Qwen3-0.6B on an H100 and that by session 20 chained sessions exceed a best-of-k independent-session reference, with no public link to the evolved code or session histories. (arXiv 2026)
 
 ## Embodied & Physical Self-Improvement
 
@@ -501,6 +513,7 @@ Benchmarks are separated into direct self-improvement evaluations, frontier-lab 
 - [HarnessDistill](https://github.com/liubendou/harness-distill) - Distills tested bug fixes from multiple coding-agent harnesses and languages into a LoRA adapter, then evaluates it in English and Chinese on 20 held-out SWE-bench Verified tasks.
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent) - Self-improving personal agent with a built-in learning loop that creates and refines skills from experience.
 - [HyperAgents](https://github.com/facebookresearch/HyperAgents) - Self-referential agent framework in which an editable meta-agent improves itself and the task agent for computable objectives.
+- [NS-RSI](https://github.com/l4rp7/ns-rsi) - Checks candidate LoRA updates for retention before activating the accepted adapter for later requests.
 - [OpenAmer](https://github.com/openamer/openamer) - Provides a personal agent runtime that checks edits to its own code and skill files, retains accepted changes on disk, and restores the previous contents when verification fails.
 - [SEAL](https://github.com/Continual-Intelligence/SEAL) - Official code for language models that generate their own adaptation data and update instructions.
 - [SIA](https://github.com/hexo-ai/sia) - Self-improving AI framework that iteratively updates an agent harness and, when configured, the target model's weights.

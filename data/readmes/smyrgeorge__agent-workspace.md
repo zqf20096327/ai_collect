@@ -21,7 +21,8 @@ ready issues by themselves, hand work on to each other through the issues, and w
 - **A crew on one project**, each agent with a name, a role, a colour and a state, in one app: the issues, a stage
   with a pane per agent (your favourites first, `M-*` going through them), and a room.
 - **A worktree per agent, a branch per piece of work**, named after its issue (`fix/demo-a1b-lexer-escapes`). Your
-  checkout stays yours: you review and merge each branch, or the crew's reviewer does.
+  checkout stays yours: you review and merge each branch, or the crew's reviewer does. A role's other repositories
+  too: an issue labelled for one gets its agent a worktree of it, on the issue's branch.
 - **Roles as Markdown files**: what an agent may do without asking, what it may never do, its model, permission mode,
   the issues it takes, where its finished work goes, and its instructions. Twelve ship with the package.
 - **Crews as Markdown files**: the agents a crew should have, made at once. Three ship with the package.
@@ -38,13 +39,23 @@ ready issues by themselves, hand work on to each other through the issues, and w
   (`#ada fix the test`).
 - **Raised hands answered from one place**: a permission or a question, as buttons, across the crew.
 - **A minimap**: what each agent did, minute by minute, and the files two agents change (a merge conflict later).
-- **The crew's pulse**: a bar after the agents' with the issues closed, how long they take, what they cost today and the
-  worst bottleneck; its pane the flow by role, the hands waiting on you, who did what hour by hour, closed a day, the
-  tokens and cost by role, issue and day, and the work sent back.
+- **The crew's pulse**: a bar after the agents' with the issues closed, how long they take, what they cost today, the
+  agent whose work has stalled and the worst bottleneck; its pane the agents stalled, the flow by role (when each
+  role's issues clear, and with one more agent), each agent (its state, for how long, what it closed and cost today),
+  the hands waiting on you, who did what hour by hour, closed a day, the tokens and cost by role, issue and day, and the
+  work sent back.
+- **Monitors**: what you'd do to the crew by hand, again and again, written once in a file: nudge a stalled agent,
+  start a workflow every morning. Each firing in the room with whether it helped; a bar after the pulse's with the last
+  firing and the next, its pane each monitor and its recent firings.
 - **Branches to merge**: each with its commits ahead and behind, and whether it merges cleanly, merged with one key.
 - **Agents asking each other**, through an inbox, as data: on, ask you first, or off.
 - **An inbox for events from outside**: a script, CI or a timer sends one, delivered when its agent is free.
 - **A lead**: a role that answers your questions about the crew, and runs it on your word.
+- **Monitors**: what you'd do by hand to the crew, written once in a file of the project's, done by the crew on a
+  schedule or when something happens (an agent stalled, a hand left raised, an agent stuck): a message sent, a
+  workflow started, your function called, you told after its last try; each said in the room with whether it helped.
+  Temporary ones too, made from the shell by an agent or a script waiting for something (an agent at rest, an issue
+  closed, CI done): its message sent once it happens, then gone.
 - **Saved crews**, per project, started again as the app opens.
 - **Driven from the shell** with one command, `bin/agent-workspace` (JSON replies): for you, your scripts, and the
   agents.
@@ -168,7 +179,7 @@ first time: `c` makes an agent, or a whole crew. [Getting started](docs/getting-
 ## Try it from a shell
 
 The command is `bin/agent-workspace` in the package's folder (its full path is in `agent-workspace-command`). Any shell
-in a project can use it while Emacs runs its server:
+in a project can use it while Emacs runs its server, and any other naming the project (`--project DIR`):
 
 ```sh
 alias agent-workspace="$(emacsclient --eval 'agent-workspace-command' | tr -d '"')"
@@ -195,13 +206,14 @@ ran a command by its processes, not by what its shell says. The crew is saved pe
 ## Documentation
 
 - [Getting started](docs/getting-started.md)
-- [The app](docs/the-app.md): opening it, the issues, the stage, the pulse, the keys, the minimap, the crew under
-  treemacs, the room, raised hands, the branches to merge
+- [The app](docs/the-app.md): opening it, the issues, the stage, the pulse, the monitors, the keys, the minimap, the
+  crew under treemacs, the room, raised hands, the branches to merge
 - [Agents](docs/agents.md): making one, its worktree, its states, its branches, what you do to one, its panels, the
   saved crew
 - [Roles and crews](docs/roles.md): role files, the starters, crew files, agents other than Claude Code
 - [Working together](docs/working-together.md): loops, work handed on through issues, agents asking each other, the
   lead, the inbox
+- [Monitors](docs/monitors.md): files that act on the crew on a schedule or an event, their trust, their outcomes
 - [The command line](docs/command-line.md)
 - [Customization](docs/customization.md), [the Emacs Lisp interface](docs/lisp.md)
 

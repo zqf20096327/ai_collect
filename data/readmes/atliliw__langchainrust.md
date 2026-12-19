@@ -22,7 +22,7 @@ call is interrupted.
 ```toml
 # Cargo.toml
 [dependencies]
-langchainrust = "0.35"
+langchainrust = "0.36"
 tokio = { version = "1", features = ["full"] }
 ```
 
@@ -73,10 +73,17 @@ use langchainrust::{
 };
 
 let operations = FileToolOperationStore::new("./tool-operations")?;
+std::fs::create_dir_all("./workspace")?;
 let executor = AgentExecutor::new(agent, tools)
     .with_run_checkpointer(Arc::new(FileRunCheckpointer::new("./runs")?), "order-42")
+    .with_workspace_directory("./workspace")?
     .with_operation_store(Arc::new(operations));
 ```
+
+In 0.36, an executor with a run checkpointer and registered tools must bind an
+existing managed workspace before `invoke`, `resume`, or `stream`. This is a
+breaking runtime requirement even when checkpoint branching is not enabled;
+see the [0.35 → 0.36 migration guide](book/src/migration/v0.35-to-v0.36.md).
 
 For a single machine, `FileToolOperationStore` is enough. When several local
 processes share the same journal, enable `sqlite-operation-store` and use
@@ -184,6 +191,45 @@ implementations, so the default build stays free of database dependencies.
 
 ---
 
+## Evaluation, feedback & experience (0.36.0)
+
+0.36 closes the loop between a durable run and the next one. Every capability
+is opt-in:
+
+- **Run → evaluation** (`durable-eval`): `annotate_run` projects a journal into
+  evaluation input with field-level completeness. Strict projection returns
+  `NotEvaluable` for unknown data instead of scoring it.
+- **Feedback** (`feedback`): idempotent records attached to a run or a specific
+  event. Allow/Deny/Modify approval decisions are recorded and can be imported
+  as feedback; event references are validated against the journal.
+- **Experience** (`experience`): `Candidate → Validated → Active →
+  Invalidated/Revoked` with evidence, CAS revisions and exact scope.
+- **Experiment** (`experiment`): offline no/validated/incorrect comparison with
+  per-case deltas and negative-transfer reporting. Execution errors are
+  incomparable, not regressions.
+- **Regression** (`regression`): freeze a run into a saved case with assertions
+  and a workspace snapshot; rerun across processes and report
+  Passed / Failed / NotExecutable.
+- **Branches** (`branch`): capture checkpoint state plus a managed workspace and
+  continue in an isolated directory with a new run id.
+- **Price catalog** (`catalog-pricing`): exact OpenAI/Anthropic rates before
+  the substring table, fixing family collisions such as `gpt-4.1-mini`.
+
+```rust
+let annotated = langchainrust::annotate_run(journal, "order-42").await?;
+if annotated.completeness.complete {
+    let trajectory = annotated.project_strict(Vec::new(), None)?;
+}
+```
+
+Checkpointed executors with registered tools must declare a managed workspace
+(`with_workspace_directory`); enable `with_strict_workspace` to require every
+tool to be rebound to it. Full walkthrough:
+[Feedback, Experience & Regression](book/src/experience-loop.md); migration:
+[0.35 → 0.36](book/src/migration/v0.35-to-v0.36.md).
+
+---
+
 ## Agent-task evaluation
 
 Final-answer accuracy is not enough for an agent. 0.34.0 introduced
@@ -208,6 +254,7 @@ being reported as zero.
 | **Retrieval** | BM25 with Chinese/English tokenization, hybrid retrieval (RRF / weighted), MMR, neural and local ColBERT reranking, GraphRAG, RAPTOR, contextual retrieval, late chunking, 15+ vector-store backends |
 | **Protocols** | MCP (stdio, Streamable HTTP, stateless HTTP, OAuth 2.1), A2A v1.0.1 (SSE/WebSocket, push, replay), OpenAI-compatible server and runtime |
 | **Quality** | Input/output guardrails, PII redaction, SSRF-guarded tools with DNS/IP pinning, trace → golden dataset → regression gate |
+| **Learning loop** | Run → evaluation projection, human feedback, validated experience, offline comparison, regression cases, checkpoint branches, exact price catalog |
 | **Providers** | 20+ chat providers behind one trait, including OpenAI, Anthropic, Gemini, DeepSeek, Qwen, Ollama, Bedrock, and any OpenAI-compatible `base_url` |
 
 Full feature map: [English](docs/features_en.html) · [中文](docs/features.html).
@@ -222,6 +269,7 @@ Full feature map: [English](docs/features_en.html) · [中文](docs/features.htm
 | [Usage guide](docs/USAGE_EN.md) | Detailed English usage for every component |
 | [中文使用指南](docs/USAGE.md) | Detailed Chinese usage for every component |
 | [API reference](https://docs.rs/langchainrust) | Rust API documentation |
+| [0.36.0 upgrade guide](book/src/migration/v0.35-to-v0.36.md) | Evaluation/feedback/experience loop, checkpoint workspace requirement |
 | [0.35.0 upgrade guide](book/src/migration/v0.34-to-v0.35.md) | SQLite operation store, A2A v1 interop, recovery verification |
 | [Examples catalog](book/src/examples.md) | All 77 runnable examples by capability |
 
@@ -295,7 +343,7 @@ and chains are always available. Extended surfaces are opt-in:
 
 ```toml
 # Production server with guardrails and OTLP export
-langchainrust = { version = "0.35", features = ["openai-server", "guardrails", "otlp"] }
+langchainrust = { version = "0.36", features = ["openai-server", "guardrails", "otlp"] }
 ```
 
 Rust **1.85+** works for the default feature set. Features that pull `ort`,

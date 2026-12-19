@@ -90,6 +90,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Distill Web Monitor](https://distill.io) - Browser-based page monitoring with email, SMS, and push alerts when selected content changes.
 
+![web](image/alg_I.png) [igtrackr](https://igtrackr.com) - Analyzes public Instagram accounts, reporting recent follows and engagement rate, with daily snapshots and email alerts on the paid Pro plan.
+
 ### Intent Data & Website Visitor ID
 
 ![web](image/alg_I.png) [6sense](https://6sense.com) - AI-driven B2B intent data that predicts which accounts are in-market for your solution.
@@ -129,6 +131,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [MentionFox](https://mentionfox.com/funding/week) - Weekly list of US companies that just filed new SEC Form D raises, with the people each filing names.
 
 ![web](image/alg_I.png) [PitchBook](https://pitchbook.com) - Private-market data on companies, deals, and funding for prospect research.
+
+![web](image/alg_I.png) [Real Data](https://realdatahq.com) - Tech stack API and CSV lists of companies using a given technology, plus monthly data on sites that added or dropped a tool.
 
 ![web](image/alg_I.png) [Remote Jobs Scraper](https://apify.com/tinyrex/remote-jobs-scraper) - Apify Actor (by me) that merges remote job posts from six boards (Himalayas, Remote OK, We Work Remotely and others) into one deduplicated list with company, skills and salary per job.
 
@@ -240,6 +244,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [LeadTrapper](https://useleadtrapper.com/google-maps-scraper/) - Windows app that collects phone numbers, websites and emails from Google Maps listings.
 
+![web](image/alg_I.png) [ScrapingRabbit Google Maps API](https://scrapingrabbit.com/apis/google-maps-business-search) - REST API and MCP server that searches Google Maps for local businesses (rating, phone, website) with separate endpoints for place details, reviews and photos, all as JSON.
+
 ![web](image/alg_I.png) [Seeably](https://seeably.ai) - Scans a niche and city across ChatGPT, Gemini, Claude, Perplexity and Google AI Mode and lists the local businesses they don't name, with contact details and CSV export.
 
 ![web](image/alg_I.png) [SerpApi](https://serpapi.com) - Real-time scraping API for Google and other search engines returning structured JSON results.
@@ -260,7 +266,7 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Apollo](https://apollo.io) - B2B contact database of 275M+ records with built-in email finding, sequencing, and CRM enrichment features.
 
-![web](image/alg_I.png) [B2B Leads Finder](https://apify.com/b2bsearch/b2b-leads-finder) - Apify actor that searches a B2B people database by job title, seniority, industry, company size and location and returns leads with a work email, company data and a profile link; also callable by AI agents over MCP.
+![github](image/alg_R.png) [B2B Prospect Research MCP](https://github.com/siopenany/just-mcps/tree/main/packages/b2b-prospect-research-mcp) - Open-source MCP server for B2B company discovery by ICP, company domain enrichment and business email lookup.
 
 ![web](image/alg_I.png) [BatchData](https://batchdata.io) - U.S. real estate data API with property search, owner skip tracing and phone verification, plus a hosted MCP server for AI agents.
 
@@ -269,6 +275,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Clearbit](https://clearbit.com) - Real-time B2B enrichment API for firmographics, contacts, and company data (now part of HubSpot).
 
 ![web](image/alg_I.png) [Cognism](https://cognism.com) - GDPR-compliant B2B database with verified emails and mobile numbers, strong on EMEA coverage.
+
+![github](image/alg_R.png) [Firmable API GTM Starter Kit](https://github.com/Firmable/firmable-api-gtm-starter-kit) - 32 runnable Python and TypeScript recipes for the Firmable B2B company and people data API: company lookups, people enrichment, yes/no decisions and tech intelligence.
 
 ![web](image/alg_I.png) [FullEnrich](https://fullenrich.com) - Waterfall enrichment across 20+ premium data providers with real-time email verification.
 
@@ -424,6 +432,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Looply](https://looplyhq.com) - Finds people showing buying signals on LinkedIn, scores them against an ideal customer profile, and runs LinkedIn and email outreach from the user's own accounts.
 
+![web](image/alg_I.png) [traxy](https://traxy.ai) - AI GTM engine for B2B teams for ICP prospecting, contact enrichment, and LinkedIn and email outbound campaigns with a remote OAuth MCP server.
+
 ![github](image/alg_R.png) [OpenOutreach](https://github.com/eracle/OpenOutreach) - Open-source AI-powered LinkedIn automation tool that finds leads based on a user-defined product description and target market.
 
 ![web](image/alg_I.png) [We-Connect](https://we-connect.io) - Cloud LinkedIn automation optimized for steady, low-risk connection and messaging campaigns.
@@ -448,6 +458,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Artisan](https://artisan.co) - AI digital worker "Ava" that runs outbound end to end: sourcing, enrichment, writing, sending, and replying.
 
+![web](image/alg_I.png) [FirstSales](https://firstsales.io) - AI SDR for cold email that finds and verifies leads, drafts each email for human review, then sends and follows up.
+
 ![github](image/alg_R.png) [harvey](https://github.com/ethanplusai/harvey) - Autonomous Python-based sales agent built on Claude Code that scrapes prospects, writes email sequences, deploys via the Instantly API, classifies replies, and auto-responds.
 
 ![web](image/alg_I.png) [Leadpoet](https://leadpoet.com) - Finds B2B companies that match an ICP and show a current buying signal, adds decision-maker contacts, and drafts email and LinkedIn outreach that is approved before it sends.
@@ -455,6 +467,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [MimikFlow](https://mimikflow.com) - AI SDR for LinkedIn that finds prospects from buying signals, sends connection requests and follow-ups, answers replies, and books meetings.
 
 ![web](image/alg_I.png) [Moab](https://moabcrm.com) - AI sales agents for founders: paste your site, approve drafts by swipe, send from Gmail or LinkedIn.
+
+![web](image/alg_I.png) [Momentum AI (AI Managed Agents)](https://agents.needmomentum.com/ai-managed-agents/) - Managed AI agents for phone answering, inbox triage, meeting follow-through, weekly reporting, and site watch with human sign-off.
 
 ![github](image/alg_R.png) [mozg-outreach](https://github.com/DoctorMozg/mozg-outreach) - Self-hosted Claude Agent SDK app that finds client companies from a brief, scores them, cites a source for every field, and drafts emails and LinkedIn messages without sending them.
 
@@ -465,6 +479,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [SellScale](https://sellscale.com) - AI platform for scaling outbound with automated prospecting and multichannel engagement.
 
 ![github](image/alg_R.png) [signal-prospecting-kit](https://github.com/julienamorgan/signal-prospecting-kit) - Six-skill Claude Code toolkit that detects buying signals for a defined ICP, identifies prospect companies exhibiting those signals, and generates personalized cold email and LinkedIn outreach drafts.
+
+![web](image/alg_I.png) [traxy](https://traxy.ai) - AI GTM engine for B2B teams with a remote MCP server to find ICP leads and draft LinkedIn and email outbound, with optional per-message approval.
 
 ![web](image/alg_I.png) [Vendo AI](https://vendo-ai.com) - AI SDR that watches hiring, funding, leadership and tech-stack signals, finds the decision-maker at each company, and drafts email and LinkedIn outreach that you review before launch.
 
@@ -485,6 +501,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Fireflies.ai](https://fireflies.ai) - AI meeting assistant that transcribes calls, analyzes conversation sentiment, and extracts CRM-ready action items.
 
 ![web](image/alg_I.png) [Gong](https://www.gong.io) - Revenue intelligence platform that records and analyzes sales calls to surface deal insights and coaching.
+
+![web](image/alg_I.png) [LookupDock](https://lookupdock.com) - Screens US phone lists for covered state Do Not Call matches, known TCPA litigators, line type and carrier before outbound calls, by CSV upload, API or MCP.
 
 ![web](image/alg_I.png) [Otter.ai](https://otter.ai) - Real-time transcription and meeting summaries with a searchable conversation history.
 

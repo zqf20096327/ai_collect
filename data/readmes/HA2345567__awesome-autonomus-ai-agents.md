@@ -407,6 +407,7 @@ graph TD
 - **[syftr](https://github.com/datarobot/syftr)** `MIT` `★348` — syftr is an agent optimizer that helps you find the best agentic workflows for your budget.
 - **[ClickHouse Loom](https://github.com/ClickHouse/loom)** `Apache-2.0` `★334` — Self-hosted MCP server that a team's coding agents share: memory linked to code, a code index, document search, decision records and run history. A lesson that names a function or class is flagged when that definition changes in a later indexed commit; a rule about a whole file is flagged only when the file moves or is removed.
 - **[llm-reader](https://github.com/m92vyas/llm-reader)** `MIT` `★320` — Turn Webpage to LLM friendly input text. Similar to Firecrawl and Jina Reader API. Makes RAG, AI web scraping, image & webpage links extraction easy.
+- **[sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory)** `MIT` `MCP Server` — MCP server that gives Claude Code, Cursor and Codex agents memory over an existing folder of markdown notes, following wikilinks as a graph in one SQLite file with no LLM API key.
 
 ### 3.6. Connectivity (Protocols & Standards)
 - **[Model Context Protocol (MCP)](https://modelcontextprotocol.io)** `Open Standard` `Anthropic` — The universal open standard ("USB-C for AI") connecting agents to external data sources, tools, and environments; primary tool contract for Claude Agent SDK and MAF 1.0.
@@ -460,6 +461,7 @@ graph TD
 - **[My-Brain-Is-Full-Crew](https://github.com/gnekt/My-Brain-Is-Full-Crew)** `Open Source` `★4k` — Built by a PhD who couldn't make any other second brain stick. You dump thoughts in chat and 8 AI agents + 14 skills organize your vault, links, meetings, email and deadlines on Claude Code, Codex CLI...
 - **[MiroFish-Offline](https://github.com/nikmcfly/MiroFish-Offline)** `AGPL-3.0` `★2.8k` — Offline multi-agent simulation & prediction engine. English fork of MiroFish with Neo4j + Ollama local stack.
 - **[LLM-VM](https://github.com/anarchy-ai/LLM-VM)** `MIT` `★495` — irresponsible innovation. Try now at https://chat.dev/.
+- **[Praxi-Bot](https://github.com/emreocell/Praxi-Bot)** `Apache-2.0` `★32` — Local-first desktop AI agent platform built with Rust and Tauri that connects to MCP servers and asks for approval before actions that change something.
 
 ### 3.8. Production MCP Servers & Registry
 *Production-ready Model Context Protocol (MCP) servers enabling seamless tool augmentation.*
@@ -614,6 +616,4 @@ graph TD
 - **[codex-with-chatgpt](https://github.com/XiaoDuoYa/codex-with-chatgpt)** `MIT` `★7.8k` — ChatGPT thinks. Codex works. Use ChatGPT as the planning brain while keeping the Codex harness.
 - **[chat-ollama](https://github.com/sugarforever/chat-ollama)** `Open Source` `★3.5k` — ChatOllama is an open source agentic app for running AI agents across local and hosted models.
 - **[muse4ai](https://github.com/andrew-babo/muse4ai)** `MIT` `★2.6k` — Muse4AI — open-source desktop app that gives your Muse accounts lasting AI employees identity, memory, skills and lets Claude, ChatGPT, Cursor and other agents brief them over MCP, REST or CLI. Local-first...
-- **[poki](https://github.com/JosssphZhou/poki)** `AGPL-3.0` `★2.6k` — Poki uses your iPhone like you do. An open-source agent app that runs on your iPhone, reads the screen, and taps, types and swipes in real apps with your own model account.
-- **[nitrostack](https://github.com/nitrocloudofficial/nitrostack)** `Apache-2.0` `★2.6k` — The full-stack TypeScript framework to build, test, and deploy production-ready MCP servers and AI-native apps.
-- **[OpenOSINT](https://github.com/OpenOSINT/OpenOSINT)** `MIT` `★2.1k` — 
+- **[poki](ht

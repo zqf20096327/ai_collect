@@ -1,0 +1,303 @@
+# 3D Poser for ComfyUI
+
+**3D Poser** is a multi-character 3D posing editor embedded directly in ComfyUI. It turns exact 3D scene layout into camera-aligned OpenPose, depth, normal, shaded-mesh, color-ID, mask, keypoint, and metadata outputs for modern image-generation workflows.
+
+**Pose the people you mean — where you mean them — without asking a detector to guess the scene back.**
+
+> **Status: v0.1 beta.** The editor, multi-character control capture, workflow persistence, and native Krea pose-control path have been locally validated. Backend workflow templates still depend on external models and third-party ComfyUI nodes; treat them as starting points and validate them against your own model stack.
+
+![Three independently posed characters in the embedded 3D Poser editor](docs/images/editor-multi-character.png)
+
+![Aligned shaded-mesh, OpenPose, depth, normal, color-ID, alpha, and per-object mask outputs](docs/images/control-pass-matrix.png)
+
+![OpenPose and depth controls beside generated scenes for one through four characters](docs/images/showcase-control-to-image.jpg)
+
+## Why use it
+
+| 3D Poser | Detector-only pose control |
+| --- | --- |
+| You choose character count, pose, placement, scale, and facing. | A detector guesses those facts from an existing image. |
+| Multiple people share one exact camera-aligned control canvas. | Crowded or occluded people can merge, vanish, or swap identity. |
+| OpenPose, depth, normals, masks, mesh, color IDs, and metadata stay aligned. | Skeleton-only control leaves spacing and occlusion ambiguous. |
+| Scenes are editable, savable, and reusable as workflows. | Every detector inference is a one-off interpretation. |
+| Pose-control metadata can carry count and facing into prompt tooling. | Prompt wording is disconnected from the control image. |
+
+## What makes it useful
+
+- Pose **0–4 built-in mannequin characters** on one aligned canvas, or load your own rigged GLB/GLTF models.
+- Mix adult female/male bodies, realistic optional adult variants, and one adjustable non-anatomical child-size mannequin in the same scene.
+- Every rigged character is captured as a separate OpenPose person and object mask.
+- Whole-object placement and facing are explicit editor controls, not prompt guesses.
+- The editor emits exact projected keypoints; no pose detector is guessing joints back from a screenshot.
+- OpenPose, depth, normal, shaded mesh, color ID, masks, and keypoints share the same camera and dimensions.
+- Workflow state is serialized into the ComfyUI workflow and restored on reload.
+- The native Krea pose-control path uses normal ComfyUI model/memory management and the normal `KSampler` rather than a separate sampler runtime.
+- Three.js is vendored locally; the editor does not depend on a CDN.
+
+## Quick start
+
+1. Install the node pack and restart ComfyUI.
+2. Add **3D Poser** from the `3D/Pose` category.
+3. In the embedded editor, choose the output resolution and the number of characters.
+4. Select a character in **Scene hierarchy**, apply a pose preset, then refine joints or IK targets.
+5. Use **Move object** for placement and the **Facing / yaw** control for whole-character orientation. Use **Seated (three-quarter)** or a 45°/side facing for readable seated poses.
+6. Drag one of the workflow JSON files from `workflows/` into ComfyUI, or wire the outputs manually as described below.
+7. Press **Send + Run**. Auto-sync normally keeps the node current; **Send to node** is the manual commit fallback.
+
+The editor shows a five-step quick-start overlay on first use. Reopen it any time with the **Quick start** button.
+
+![First-run quick-start overlay](docs/images/quick-start.png)
+
+## Installation
+
+### Manual install
+
+Copy or clone this repository into ComfyUI's `custom_nodes` folder as `Poser3D`:
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/theCosmicCrafter/ComfyUI-Poser3D.git Poser3D
+```
+
+The resulting layout should look like:
+
+```text
+ComfyUI/
+└── custom_nodes/
+    └── Poser3D/
+        ├── __init__.py
+        ├── node.py
+        ├── frontend/
+        └── ...
+```
+
+Restart ComfyUI. No separate Python package install is normally required because ComfyUI already provides Python, PyTorch, NumPy, and Pillow.
+
+### Requirements
+
+- A current ComfyUI build with V3 node API support (`io.ComfyNode` / `comfy_entrypoint`)
+- Python version supported by your ComfyUI installation
+- A WebGL-capable browser
+- Optional backend-specific models/adapters listed below
+
+### Updating
+
+Pull or replace the `Poser3D` folder, then restart ComfyUI. Frontend files are cache-versioned, but a restart is still required after Python node changes.
+
+## The important mental model
+
+The browser editor owns the scene. ComfyUI cannot execute a pose until the editor state is committed into the node.
+
+- **Auto-sync** commits changes automatically after interaction settles.
+- **Send to node** commits the exact current scene immediately.
+- **Send + Run** commits the exact current scene and then queues the workflow.
+- ComfyUI restarts clear in-memory node state, so send the scene again after a restart.
+- Changing resolution requires a fresh send because every control pass must match the pose dimensions.
+
+## Editor guide
+
+### Characters and placement
+
+- **Characters** selects 0–4 independent built-in mannequins.
+- **Body** changes the selected character body variant. Smooth stylized female/male mannequins are the defaults; realistic female/male MakeHuman CC0 variants are included as optional adult bodies. **Child adjustable** is a smooth, non-anatomical child-size mannequin for non-sexual family/layout scenes. With multiple characters and no character selected, it chooses the variant for newly added characters.
+- When **Child adjustable** is selected, the **Child size** slider scales the selected child mannequin from 70% to 110% while preserving its ground contact. The default is 82%, about 1.43 scene units tall beside the 1.75-unit adult bodies.
+- Select each character in **Scene hierarchy** before posing it.
+- **Move object** drag moves the selected object across the ground; hold Shift before dragging to adjust height.
+
+![Adult and adjustable child mannequins posed together](docs/images/editor-child-adjustable.png)
+
+- **Facing / yaw** rotates the whole selected object. Front, 45°, side, and back presets are provided.
+- Orientation is stored as the object quaternion in workflow metadata and restored with the scene.
+
+### Pose presets
+
+Built-in presets are deterministic, model-measured starting poses rather than hard-coded Euler guesses:
+
+- **Reference:** T-Pose / Neutral, A-Pose / Relaxed, Attention
+- **Locomotion:** Walking, Running, Lunge
+- **Floor and seated:** Crouching, Seated, Seated (three-quarter), Kneeling, Swimming
+- **Gestures and action:** Waving, Pointing Forward, Arms Raised, Hands on Hips, Guard / Boxing, Dance / Contrapposto
+
+Use **Seated (three-quarter)** for diffusion-oriented seated controls. A straight front-projected seated skeleton can read as a crouching or childlike figure in crowded multi-character scenes; the 45° variant produces a clearer adult seated silhouette.
+
+### Pose semantics in prompts
+
+`prompt_hint` now summarizes the visible character count, exact-count constraint, and facing labels. Concatenating it after the user prompt is recommended, but it is not magic:
+
+- OpenPose does not encode a facing arrow; visual control plus facing language work together.
+- Exact-count language reduces unwanted extra people but cannot always suppress background crowds in prompts that explicitly invite beaches, markets, or crowds.
+- For strict identity or count control, use object masks, regional prompting, or inpainting in addition to prompt text.
+
+## Outputs and what to wire them to
+
+The compact **3D Poser** node emits:
+
+| Output | Purpose |
+|---|---|
+| `pose_image` | Full composed editor render for reference, img2img, or visual inspection |
+| `background_image` | Background plate only, or black when none is loaded |
+| `scene_json` | Versioned scene metadata: camera, objects, lighting, lens, rig transforms, facing, pose labels, and control-pack summary |
+| `prompt_hint` | Generated count/facing/spatial prompt guidance |
+| `width` / `height` | Render dimensions |
+| `control_pack` | In-memory aligned control data for **3D Poser \| Control Pack Expander** |
+
+Connect `control_pack` to **3D Poser | Control Pack Expander** only when a workflow needs control images, masks, or keypoints.
+
+| Expander output | Correct use | Audit result |
+|---|---|---|
+| `openpose_image` | **Primary general-purpose pose control** | Strong Flux union OpenPose result |
+| `depth_image` | Secondary spatial/volume cue, preferably chained with OpenPose | Valid but weak alone |
+| `normal_image` | Optional secondary/tertiary body-volume cue | Useful, not ideal alone |
+| `shaded_mesh_image` | Direct 3D-body adapters such as Anima LLLite | Strongest direct 3D-body adapter result |
+| `color_id_image` | Compatible region/segmentation workflows | Good silhouette/segment cue, not universal semantic segmentation |
+| `object_masks` | Regional prompting, per-object masking, or per-character inpainting | Structurally correct |
+| `alpha_mask` | Foreground inpainting or subject replacement | Passed bounded inpainting audit |
+| `pose_keypoints_json` | Advanced/interoperability tooling | Round trips are less faithful than direct `openpose_image` |
+| `control_pack_json` | Object order, dimensions, labels, and workflow logic | **Metadata only; never a diffusion control input** |
+
+All spatial outputs are camera-aligned and helper-free. Lens postprocess effects are visual references only and are excluded from control passes.
+
+## Recommended wiring patterns
+
+- **Universal baseline:** `openpose_image` + `depth_image` into separate ControlNets.
+- **Hard poses or occlusion:** optionally add `normal_image`; more controls are not automatically better.
+- **Direct 3D-body adapter:** use `shaded_mesh_image` only with adapters trained for shaded 3D-body input.
+- **Multi-character identity:** use `object_masks` or **3D Poser \| Region Composer** with regional prompting.
+- **Inpainting:** use `alpha_mask` for the union silhouette or **Mask Selector** for one object/person.
+- **Keypoint-native tools:** use **Keypoint Formatter** when a tool expects `POSE_KEYPOINT` or OpenPose JSON instead of an image.
+- **Krea native pose control:** use **Krea Pose Renderer** plus the native pose-control nodes, not generic thick OpenPose output.
+
+## Workflow templates
+
+See [`workflows/README.md`](workflows/README.md) for detailed notes. The most useful starting points are:
+
+| File | Purpose |
+|---|---|
+| `workflows/3d-poser-control-pack-validation.json` | Inspect and validate every control output first |
+| `workflows/3d-poser-flux-openpose-depth-template.json` | Generic Flux union OpenPose + depth baseline |
+| `workflows/poser3d-krea2-fullscene-template.json` | Interactive full-scene Krea native pose-control workflow |
+| `workflows/3d-poser-krea2-native-pose-template.json` | Minimal native Krea pose-control graph |
+| `workflows/3d-poser-anima-lllite-region-template.json` | Anima shaded-mesh/3D-body adapter path |
+| `workflows/3d-poser-moss-region-depth-template.json` | MOSS native region/depth conditioning |
+| `workflows/3d-poser-flux3-klein-reference-template.json` | Flux 3 Klein reference-style composition guidance |
+| `workflows/3d-poser-ming-reference-template.json` | Ming reference/edit guidance |
+
+The model filenames inside these templates are examples from the validation machine, not mandatory dependencies. Replace them with compatible files from your own library and check each model card for text encoder, VAE, CFG, scheduler, sampling-shift, and adapter requirements.
+
+## Model and node dependency matrix
+
+| Path | Required for core Poser3D use? | Additional requirements |
+|---|---:|---|
+| Editor, scene capture, control-pack generation | Yes | None beyond ComfyUI |
+| Generic Flux union template | No | Flux checkpoint/text encoder/VAE plus a union ControlNet supporting OpenPose/depth |
+| Native Krea pose control | No | Krea-compatible model, Qwen image VAE/text encoder, and `krea2-pose-control-mix025.safetensors` |
+| Anima shaded-mesh route | No | Anima model stack and a compatible 3D-pose/LLLite adapter |
+| MOSS region/depth route | No | MOSS model stack and MOSS color/depth control adapter |
+| Flux 3 Klein / Ming reference routes | No | Corresponding model stacks and their template-specific custom nodes |
+| Regional prompting | No | Regional-prompter nodes of your choice; Poser3D supplies exact masks/regions |
+
+Poser3D does not download models automatically and does not bundle large diffusion weights.
+
+## Native Krea 2 pose control
+
+The `3D/Pose/Control` pose-control nodes implement pose control inside ComfyUI's native model and sampler path:
+
+```text
+UNETLoader (Krea 2) -> Pose Control Loader -> Pose Control Apply -> KSampler
+3D Poser control_pack -> Krea Pose Renderer -> Pose Control Encode -> Pose Control Apply
+target latent -> Pose Control Encode latent input
+```
+
+- **Pose Control Loader** converts the pose-control artifact into native fused transformer LoRA patches.
+- **Krea Pose Renderer** emits the frozen thin-line PoseBridge raster expected by the artifact.
+- **Pose Control Encode** VAE-encodes that raster at the target latent size and computes the control projection once per execution/device/dtype.
+- **Pose Control Apply** injects the contribution while preserving quantized weights, ComfyUI memory management, optimized attention, and the normal `KSampler`.
+
+This is a replacement architecture for the inefficient standalone pose sampler, not a rename of that sampler node. The trained pose-control artifact itself remains a third-party research artifact.
+
+**Do not enable inversion for native pose control.** Inversion turns the black control background white and corrupts the color-encoded pose signal. The encoder now fails fast instead of silently destroying the diffusion input.
+
+## Validation snapshot
+
+Local bounded validation on the current development machine produced:
+
+- 60/60 corrected multi-character generations successful across 1–4 characters and three resolutions.
+- Mean execution time about 18.0 seconds/image on the validation GPU stack; 720×960 averaged about 15.1 seconds and 1024×1024 about 22.9 seconds in the tested 16-step dual-control graph.
+- Correct character counts in controlled foreground characters, with no missing/merged controlled figures in inspectable outputs.
+- Strict scene-count failures remained possible in crowd-inviting prompts because models may add uncontrolled background people.
+- Dark scene prompts remained model/prompt-sensitive; lighting wording alone did not reliably rescue night alley/cabin scenes.
+
+These are validation results for this node pack's control path, not a universal speed or quality guarantee. Your model, sampler, resolution, and control stack will change both. Detailed notes are in [`docs/validation.md`](docs/validation.md); release changes are summarized in [`CHANGELOG.md`](CHANGELOG.md).
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `3D Poser has no pose to output` | Press **Send + Run** or **Send to node** before queueing; check Auto-sync |
+| Output uses an old pose after changing resolution | Send again; all control passes are resolution-locked |
+| Controls are black after ComfyUI restart | Restart clears memory; send the scene again |
+| Characters face away when you expected front-facing | Set explicit **Facing / yaw**, concatenate `prompt_hint`, and prefer 45°/side for seated poses |
+| Extra background people appear | Strengthen scene wording, avoid crowd-inviting locations, or use masks/regional inpainting |
+| `invert` errors in native pose control | Expected; inversion is invalid for color-encoded pose controls |
+| Template red/missing nodes | Install the backend-specific custom nodes or replace those nodes with your equivalent local stack |
+| Template model missing | Substitute a compatible local checkpoint/text encoder/VAE/adapter; template filenames are examples |
+| Custom `.gltf` does not restore portably | Use a self-contained `.glb`; external buffers/textures cannot be embedded in workflow state |
+| Large custom assets disappear from workflows | Workflow embedding caps are 16 MiB per asset and 24 MiB total |
+
+## Development verification
+
+Run offline tests with the Python environment that runs ComfyUI:
+
+```bash
+python tests/test_pose_control.py
+```
+
+When running outside `custom_nodes`, point the test at ComfyUI and optionally at the local pose-control artifact:
+
+```bash
+POSER3D_COMFY_ROOT=/path/to/ComfyUI \
+POSER3D_POSE_ARTIFACT=/path/to/krea2-pose-control-mix025.safetensors \
+python tests/test_pose_control.py
+```
+
+Useful static checks:
+
+```bash
+python -m compileall -q .
+node --check frontend/app.js
+node --check frontend/skeletonRig.js
+node --check frontend/controlPasses.js
+```
+
+Release screenshots/control-pass examples can be regenerated against a running local ComfyUI with:
+
+```bash
+python tools/capture_release_assets.py --url http://127.0.0.1:8188/poser3d_ui/index.html
+```
+
+The Playwright capture script is a development tool, not a runtime dependency.
+
+## Project structure
+
+```text
+Poser3D/
+├── node.py             # Core ComfyUI node and control-pack decoding
+├── companions.py       # Expander, mask, keypoint, region, and Krea renderer nodes
+├── pose_control.py     # Native Krea pose-control loader/encoder/apply nodes
+├── __init__.py         # ComfyUI extension and HTTP routes
+├── web/Poser3DUI.js    # LiteGraph iframe integration and workflow persistence hook
+├── frontend/           # Three.js editor, control capture, rig UI, camera/lens UI
+├── assets/characters/  # Bundled CC0 mannequin bodies
+├── workflows/          # Drag-and-drop example graphs
+├── docs/               # Control-pack documentation and release images
+├── tests/              # Offline regression tests
+└── tools/              # Validation and release-asset utilities
+```
+
+## License and provenance
+
+Apache License 2.0 — see `LICENSE` and `NOTICE`. This is a standalone third-party-derived ComfyUI custom-node package based on an Apache-2.0 3D pose editor codebase. It is not part of Cosmic Nodes. Modifications retain the upstream copyright/license notices.
+
+The bundled character bodies are newly generated MakeHuman Community CC0 assets. Their pinned sources, artifact hashes, variant inventory, and provenance are documented in `assets/characters/README.md`; no reuse-restricted reference body meshes are bundled. The vendored three.js license is in `frontend/vendor/THREE-LICENSE.txt`.
+
+The native pose-control node implementation is original integration code, but it uses the separate third-party trained Krea pose-control artifact/weights. That artifact is **not bundled**; users supply it locally, and its upstream model metadata identifies the license as MIT.

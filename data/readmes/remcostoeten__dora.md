@@ -84,6 +84,32 @@ the parts that differ handled per dialect rather than lowest-common-denominator.
 | Redis · Valkey | Key-value studio with TLS, cluster mode, and SSH tunneling |
 | CSV · TSV · JSON · NDJSON · Parquet | DuckDB-backed sessions: query, cross-file joins, export, save as DuckDB to edit |
 
+### Support levels
+
+Every engine has a support level. The app shows a **Beta** badge on beta engines
+in the connection dialog and the sidebar, with their known gaps in a tooltip.
+
+| Level | What it promises |
+|---|---|
+| Core | Live-tested against a real server on every pull request that touches database code |
+| Supported | Live-tested against a real server every week |
+| Beta | Works for everyday use, with known gaps listed below |
+
+| Engine | Level | Known gaps |
+|---|---|---|
+| PostgreSQL | Core | |
+| SQLite | Core | |
+| libSQL / Turso | Core | |
+| MySQL | Core | |
+| MariaDB | Supported | |
+| CockroachDB | Supported | |
+| DuckDB | Supported | |
+| Data files | Supported | |
+| Redis / Valkey | Supported | |
+| SQL Server | Beta | No CSV, JSON or Parquet import; No live monitoring |
+| Cloudflare D1 | Beta | No CSV, JSON or Parquet import; No live monitoring; No binary (blob) cell downloads |
+| PostHog | Beta | Read-only, no row editing; No CSV, JSON or Parquet import; No live monitoring; No binary (blob) cell downloads |
+
 ### Sign in instead of hunting for a connection string
 
 <p align="center">
@@ -226,9 +252,10 @@ the remote providers receive your prompt and the schema of the tables in scope,
 never row data. PostHog connections are read-only: Dora queries the HogQL API
 and never writes to it.
 
-Release builds report anonymous page views to a first-party endpoint. No query
-text, schema, credential, or row data is sent, and `Do Not Track` turns it off
-with no action. There is no in-app toggle for it yet.
+Release builds report anonymous page views and app events to a first-party
+endpoint. No query text, schema, credential, or row data is sent. Turn it off
+under **Settings > Privacy > Reporting > Share anonymous usage data**; `Do Not
+Track` turns it off too, with no action needed.
 
 ## Development
 

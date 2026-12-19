@@ -239,8 +239,48 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 ### 2026
 
+#### IJCAI
+
+- Beyond Client Clustering: Fine-Grained Preference Alignment in Federated RLHF via Self-Evolving Routing. [[PUB](https://doi.org/10.24963/ijcai.2026/552)]
+- Bridging Inter-View and Client Heterogeneity: Federated Multi-View Clustering Under Non-IID Data. [[PUB](https://doi.org/10.24963/ijcai.2026/551)] [[CODE](https://github.com/JiazhenWang-0522/H2-FedMVC)]
+- Can Quantum Federated Learning Withstand Circuit-Level Backdoors?. [[PUB](https://doi.org/10.24963/ijcai.2026/518)]
+- CE-VFAL: A Novel Framework for Communication-Efficient Vertical Federated Adversarial Learning. [[PUB](https://doi.org/10.24963/ijcai.2026/79)]
+- CoFL: Consensus Driven Human-AI Collaborative Federated Learning. [[PUB](https://doi.org/10.24963/ijcai.2026/397)] [[CODE](https://github.com/huaiguang233/CoFL)]
+- Communication-Efficient Federated Video Human Activity Recognition via Discriminative Subspace Discovery. [[PUB](https://doi.org/10.24963/ijcai.2026/189)]
+- DASFL: Dynamic Adaptive Split Federated Learning for Heterogeneous Clients. [[PUB](https://doi.org/10.24963/ijcai.2026/499)]
+- FedAMB: Adaptive Modality Balancing for Dominance-Robust Multimodal Federated Distillation. [[PUB](https://doi.org/10.24963/ijcai.2026/482)]
+- FedCARE: Federated Unlearning with Conflict-Aware Projection and Relearning-Resistant Recovery. [[PUB](https://doi.org/10.24963/ijcai.2026/621)] [[CODE](https://github.com/thechosenchu/FedCARE)]
+- FedCIGAR: A Personalized Reconstruction Approach for Federated Graph-Level Anomaly Detection. [[PUB](https://doi.org/10.24963/ijcai.2026/366)]
+- FedENC: Federated Adaptive CLIP Model via Energy Alignment and Neural Collapse. [[PUB](https://doi.org/10.24963/ijcai.2026/208)] [[CODE](https://github.com/AIPMLab/FedENC)]
+- FedEvoQ: Evolutionary Diversity Probing for Data-Quality-Aware Federated Aggregation. [[PUB](https://doi.org/10.24963/ijcai.2026/563)]
+- FedFINFO: A General Full-Informativeness Federated Graph Learning from Open Cross-Domain Data. [[PUB](https://doi.org/10.24963/ijcai.2026/594)]
+- FedGLoRA: Grassmann-Manifold Federated Learning via Dual LoRA for Large EEG Models. [[PUB](https://doi.org/10.24963/ijcai.2026/398)]
+- FediLoRA: Practical Federated Fine-Tuning of Foundation Models Under Missing-Modality Constraints. [[PUB](https://doi.org/10.24963/ijcai.2026/775)] [[CODE](https://github.com/gotobcn8/FediLoRA)]
+- FedUP: One-Shot Federated Unlearning via Centroid-Guided Plug-in Filters. [[PUB](https://doi.org/10.24963/ijcai.2026/520)] [[CODE](https://github.com/suows/FedUP-code)]
+- FedUP: Uncertainty-Aware Personalized Federated Learning via Probabilistic Prototypes. [[PUB](https://doi.org/10.24963/ijcai.2026/171)]
+- Harmonizing Federated Heterogeneous Optimization via Adaptive Objective Rectification. [[PUB](https://doi.org/10.24963/ijcai.2026/441)]
+- One-Shot Federated Class-Incremental Learning for Medical Imaging via Variational Feature Transfer. [[PUB](https://doi.org/10.24963/ijcai.2026/747)]
+- Proactive Federated Unlearning: Sensitivity-Guided Sparse Adaptation on Key Layers. [[PUB](https://doi.org/10.24963/ijcai.2026/494)]
+- Revisiting Hypernetwork in Model Heterogeneous Personalized Federated Learning. [[PUB](https://doi.org/10.24963/ijcai.2026/589)] [[CODE](https://github.com/DangDang1895/MH-pFL)]
+- Robust Federated Hyperspectral Image Clustering. [[PUB](https://doi.org/10.24963/ijcai.2026/579)]
+- SDFLoRA: Selective Decoupled Federated LoRA for Privacy-preserving Fine-tuning with Heterogeneous Clients. [[PUB](https://doi.org/10.24963/ijcai.2026/533)]
+- Single-Round Clustered Federated Learning via Data Collaboration Analysis for Non-IID Data. [[PUB](https://doi.org/10.24963/ijcai.2026/541)] [[CODE](https://github.com/soutasuga/DC-CFL)]
+- Sparsification Under Siege: Dual-Level Defense Against Poisoning in Communication-Efficient Federated Learning. [[PUB](https://doi.org/10.24963/ijcai.2026/73)]
+- Sparsity in Federated Learning: A Survey. [[PUB](https://doi.org/10.24963/ijcai.2026/884)]
+- Approximation Algorithms for the Shapley Value: Taxonomy and Properties. [[PUB](https://doi.org/10.24963/ijcai.2026/874)]
+- CoDG-Net: Structure-Guided Style Diffusion and Collaborative Learning to Mitigate Catastrophic Forgetting in Medical Image Domain Generalization. [[PUB](https://doi.org/10.24963/ijcai.2026/181)] [[CODE](https://github.com/wangprocess/CoDG-Net)]
+
 #### AAAI
 
+- A Unified Convergence Analysis for Semi-Decentralized Learning: Sampled-to-Sampled vs. Sampled-to-All Communication. [[PUB](https://doi.org/10.1609/aaai.v40i30.39705)]
+- Anti-adversarial Learning: Desensitizing Prompts for Large Language Model. [[PUB](https://doi.org/10.1609/aaai.v40i38.40447)]
+- Bayesian Network Structural Consensus via Greedy Min-Cut Analysis. [[PUB](https://doi.org/10.1609/aaai.v40i43.41000)]
+- Decentralized Online Convex Optimization with Unknown Feedback Delays. [[PUB](https://doi.org/10.1609/aaai.v40i30.39688)]
+- Enhanced Privacy Leakage from Noise-Perturbed Gradients via Gradient-Guided Conditional Diffusion Models. [[PUB](https://doi.org/10.1609/aaai.v40i10.37743)]
+- Group Fair Matchings Using Convex Cost Functions. [[PUB](https://doi.org/10.1609/aaai.v40i20.38768)]
+- MartDE: A Privacy-Preserving and Cost-Efficient Evaluation Framework for Data Marketplaces. [[PUB](https://doi.org/10.1609/aaai.v40i42.40889)]
+- Resilience in Ambient Multi-Agent LLMs via Decentralized Bio-Autonomic Control and Immune-Inspired Anomaly Detection. [[PUB](https://doi.org/10.1609/aaai.v40i44.41065)]
+- S-D-RSM: Stochastic Distributed Regularized Splitting Method for Large-Scale Convex Optimization Problems. [[PUB](https://doi.org/10.1609/aaai.v40i31.39841)]
 - A Unified Self-Regulating Training Framework for Federated Deep Reinforcement Learning. [[PUB](https://doi.org/10.1609/aaai.v40i32.39946)]
 - Bi-level Personalization for Federated Foundation Models: A Task-vector Aggregation Approach. [[PUB](https://doi.org/10.1609/aaai.v40i33.39991)]
 - BIQ: Bisection Interval Quantization for Communication-efficient Federated Learning. [[PUB](https://doi.org/10.1609/aaai.v40i25.39259)]
@@ -364,6 +404,8 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 #### AI
 
+- Mitigating data reconstruction attacks in federated learning: Conditions, bounds, and theoretical guarantees. [[PUB](https://doi.org/10.1016/j.artint.2026.104641)]
+- Towards efficient federated recommendation with discrete graph convolutional network. [[PUB](https://doi.org/10.1016/j.artint.2026.104607)]
 - Disentangling data distribution for optimal and communication-efficient federated learning. [[PUB](https://doi.org/10.1016/j.artint.2025.104455)]
 - Federated neural nonparametric point processes. [[PUB](https://doi.org/10.1016/j.artint.2025.104454)]
 
@@ -371,6 +413,7 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 #### IJCAI
 
+- Model Rake: A Defense Against Stealing Attacks in Split Learning. [[PUB](https://doi.org/10.24963/ijcai.2025/779)]
 - Exploiting Label Skewness for Spiking Neural Networks in Federated Learning. [[PUB](https://www.ijcai.org/proceedings/2025/767)]
 - FedHAN: A Cache-Based Semi-Asynchronous Federated Learning Framework Defending Against Poisoning Attacks in Heterogeneous Clients. [[PUB](https://www.ijcai.org/proceedings/2025/379)]
 - Heterogeneous Federated Learning with Scalable Server Mixture-of-Experts. [[PUB](https://www.ijcai.org/proceedings/2025/610)]
@@ -423,6 +466,10 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 #### AISTATS
 
+- Analyzing the Role of Permutation Invariance in Linear Mode Connectivity. [[PUB](https://proceedings.mlr.press/v258/zhan25a.html)]
+- Data Reconstruction Attacks and Defenses: A Systematic Evaluation. [[PUB](https://proceedings.mlr.press/v258/liu25b.html)]
+- Revisiting LocalSGD and SCAFFOLD: Improved Rates and Missing Analysis. [[PUB](https://proceedings.mlr.press/v258/luo25c.html)]
+- Some Targets Are Harder to Identify than Others: Quantifying the Target-dependent Membership Leakage. [[PUB](https://proceedings.mlr.press/v258/azize25a.html)]
 - Optimising Clinical Federated Learning through Mode Connectivity-based Model Aggregation. [[PUB](https://proceedings.mlr.press/v258/thakur25a.html)] [[CODE](https://github.com/AnshThakur/FedMode)]
 - FedBaF: Federated Learning Aggregation Biased by a Foundation Model. [[PUB](https://proceedings.mlr.press/v258/park25b.html)]
 - Global Group Fairness in Federated Learning via Function Tracking. [[PUB](https://proceedings.mlr.press/v258/rychener25a.html)] [[CODE](https://github.com/yvesrychener/Fair-FL)]
@@ -444,6 +491,13 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 #### AAAI
 
+- AI-Driven Personalized Fall Prevention for Older Adults. [[PUB](https://doi.org/10.1609/aaai.v39i28.35342)]
+- An Efficient and Accurate Dynamic Sparse Training Framework Based on Parameter-Freezing. [[PUB](https://doi.org/10.1609/aaai.v39i17.34019)]
+- Channel Merging: Preserving Specialization for Merged Experts. [[PUB](https://doi.org/10.1609/aaai.v39i21.34405)]
+- Co-Dream: Collaborative Dream Synthesis over Decentralized Models. [[PUB](https://doi.org/10.1609/aaai.v39i19.34258)]
+- Mjölnir: Breaking the Shield of Perturbation-Protected Gradients via Adaptive Diffusion. [[PUB](https://doi.org/10.1609/aaai.v39i25.34829)]
+- On the Robustness of Distributed Machine Learning Against Transfer Attacks. [[PUB](https://doi.org/10.1609/aaai.v39i15.33688)] [[CODE](https://github.com/RUB-InfSec/distributed_learning_robustness)]
+- Scalable and Trustworthy Learning in Heterogeneous Networks. [[PUB](https://doi.org/10.1609/aaai.v39i27.35110)]
 - Learning Together Securely: Prototype-Based Federated Multi-Modal Hashing for Safe and Efficient Multi-Modal Retrieval. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/34475)]
 - Single-Loop Federated Actor-Critic across Heterogeneous Environments. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/34469)]
 - Improving Federated Domain Generalization Through Dynamical Weights Calculated from Data Influences on Global Model Update. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/34468)]
@@ -557,12 +611,19 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 - The Dynamic Duo of Collaborative Masking and Target for Advanced Masked Autoencoder Learning. [[PUB](https://doi.org/10.1609/aaai.v39i18.34145)]
 - Towards Efficient Collaboration via Graph Modeling in Reinforcement Learning. [[PUB](https://doi.org/10.1609/aaai.v39i16.33813)]
 
+#### ALT
+
+- Near-Optimal Rates for O(1)-Smooth DP-SCO with a Single Epoch and Large Batches. [[PUB](https://proceedings.mlr.press/v272/choquette-choo25a.html)]
+
 ### 2024
 
 #### alt
 - Optimal Regret Bounds for Collaborative Learning in Bandits. [[PUB](https://proceedings.mlr.press/v237/shidani24a.html)]
 #### IJCAI
 
+- Budget Feasible Mechanisms: A Survey. [[PUB](https://doi.org/10.24963/ijcai.2024/899)]
+- Trustworthy Machine Learning under Imperfect Data. [[PUB](https://doi.org/10.24963/ijcai.2024/978)]
+- On Mitigating the Utility-Loss in Differentially Private Learning: A New Perspective by a Geometrically Inspired Kernel Approach (Abstract Reprint). [[PUB](https://doi.org/10.24963/ijcai.2024/952)]
 - Federated Multi-View Clustering via Tensor Factorization. [[PUB](https://www.ijcai.org/proceedings/2024/438)]
 - Efficient Federated Multi-View Clustering with Integrated Matrix Factorization and K-Means. [[PUB](https://www.ijcai.org/proceedings/2024/439)]
 - LG-FGAD: An Effective Federated Graph Anomaly Detection Framework. [[PUB](https://www.ijcai.org/proceedings/2024/416)]
@@ -605,6 +666,10 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 #### AISTATS
 
+- Communication Compression for Byzantine Robust Learning: New Efficient Algorithms and Improved Rates. [[PUB](https://proceedings.mlr.press/v238/rammal24a.html)] [[CODE](https://github.com/nikosimus/cc-for-br-learning)]
+- Efficient Conformal Prediction under Data Heterogeneity. [[PUB](https://proceedings.mlr.press/v238/plassier24a.html)]
+- EM for Mixture of Linear Regression with Clustered Data. [[PUB](https://proceedings.mlr.press/v238/reisizadeh24a.html)]
+- Minimax Excess Risk of First-Order Methods for Statistical Learning with Data-Dependent Oracles. [[PUB](https://proceedings.mlr.press/v238/scaman24a.html)]
 - BOBA: Byzantine-Robust Federated Learning with Label Skewness. [[PUB](https://proceedings.mlr.press/v238/bao24a.html)] [[PDF](https://arxiv.org/abs/2208.12932)] [[CODE](https://github.com/baowenxuan/BOBA)]
 - Federated Linear Contextual Bandits with Heterogeneous Clients. [[PUB](https://proceedings.mlr.press/v238/blaser24a.html)] [[PDF](https://arxiv.org/abs/2403.00116)] [[CODE](https://github.com/blaserethan/HetoFedBandit)]
 - Federated Experiment Design under Distributed Differential Privacy. [[PUB](https://proceedings.mlr.press/v238/chen24c.html)] [[PDF](https://arxiv.org/abs/2311.04375)] [[CODE](https://drive.google.com/file/d/1ugYQQEIOwqc1oH8cUe6rf1mV91c-cF_g/view?usp=drive_link)]
@@ -628,34 +693,9 @@ Federated Learning papers accepted by top AI(Artificial Intelligence) conference
 
 #### AAAI
 
+- Adaptive Discovering and Merging for Incremental Novel Class Discovery. [[PUB](https://doi.org/10.1609/aaai.v38i10.29006)]
+- Revisiting Gradient Pruning: A Dual Realization for Defending against Gradient Attacks. [[PUB](https://doi.org/10.1609/aaai.v38i6.28460)]
+- Frequency Oracle for Sensitive Data Monitoring (Student Abstract). [[PUB](https://doi.org/10.1609/aaai.v38i21.30507)]
 - FedMut: Generalized Federated Learning via Stochastic Mutation. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29146)]
 - Federated Partial Label Learning with Local-Adaptive Augmentation and Regularization. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29562)] [[PAGE](https://underline.io/lecture/93915-federated-partial-label-learning-with-local-adaptive-augmentation-and-regularization)]
-- No Prejudice! Fair Federated Graph Neural Networks for Personalized Recommendation. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28950)] [[PAGE](https://underline.io/lecture/93775-no-prejudice-fair-federated-graph-neural-networks-for-personalized-recommendation)] [[PDF](https://arxiv.org/abs/2312.10080)] [[CODE](https://github.com/nimeshagrawal/F2PGNN-AAAI24)]
-- Formal Logic Enabled Personalized Federated Learning through Property Inference. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28962)] [[PDF](https://arxiv.org/abs/2401.07448)]
-- Task-Agnostic Privacy-Preserving Representation Learning for Federated Learning against Attribute Inference Attacks. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28965)] [[PAGE](https://underline.io/lecture/91722-task-agnostic-privacy-preserving-representation-learning-for-federated-learning-against-attribute-inference-attacks)] [[PDF](https://arxiv.org/abs/2312.06989)] [[CODE](https://github.com/TAPPFL/TAPPFL)]
-- FairTrade: Achieving Pareto-Optimal Trade-Offs between Balanced Accuracy and Fairness in Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28971)] [[PAGE](https://underline.io/lecture/93537-fairtrade-achieving-pareto-optimal-trade-offs-between-balanced-accuracy-and-fairness-in-federated-learning)]
-- Combating Data Imbalances in Federated Semi-supervised Learning with Dual Regulators. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28974)] [[PAGE](https://underline.io/lecture/92397-combating-data-imbalances-in-federated-semi-supervised-learning-with-dual-regulators)] [[PDF](https://arxiv.org/abs/2307.05358)]
-- Fed-QSSL: A Framework for Personalized Federated Learning under Bitwidth and Data Heterogeneity. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29025)] [[PAGE](https://underline.io/lecture/93417-fed-qssl-a-framework-for-personalized-federated-learning-under-bitwidth-and-data-heterogeneity)] [[PDF](https://arxiv.org/abs/2312.13380)]
-- On Disentanglement of Asymmetrical Knowledge Transfer for Modality-Task Agnostic Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29010)]
-- FedDAT: An Approach for Foundation Model Finetuning in Multi-Modal Heterogeneous Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29007)] [[PAGE](https://underline.io/lecture/91710-feddat-an-approach-for-foundation-model-finetuning-in-multi-modal-heterogeneous-federated-learning)] [[PDF](https://arxiv.org/abs/2308.12305)] [[CODE](https://github.com/HaokunChen245/FedDAT)]
-- Watch Your Head: Assembling Projection Heads to Save the Reliability of Federated Models. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29012)] [[PAGE](https://underline.io/lecture/91776-watch-your-head-assembling-projection-heads-to-save-the-reliability-of-federated-models)] [[PDF](https://arxiv.org/abs/2402.16255)]
-- FedGCR: Achieving Performance and Fairness for  Federated Learning with Distinct Client Types via Group Customization  and Reweighting. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29031)] [[PAGE](https://underline.io/lecture/92275-fedgcr-achieving-performance-and-fairness-for-federated-learning-with-distinct-client-types-via-group-customization-and-reweighting)] [[CODE](https://github.com/celinezheng/fedgcr)]
-- Federated Modality-Specific Encoders and Multimodal Anchors for Personalized Brain Tumor Segmentation. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/27909)] [[PAGE](https://underline.io/lecture/91824-federated-modality-specific-encoders-and-multimodal-anchors-for-personalized-brain-tumor-segmentation)] [[PDF](https://arxiv.org/abs/2403.11803)] [[CODE](https://github.com/qdaiing/fedmema)]
-- Exploiting Label Skews in Federated Learning with Model Concatenation. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29063)] [[PAGE](https://underline.io/lecture/92569-exploiting-label-skews-in-federated-learning-with-model-concatenation)] [[PDF](https://arxiv.org/abs/2312.06290)] [[CODE](https://github.com/sjtudyq/FedConcat)]
-- Complementary Knowledge Distillation for Robust and Privacy-Preserving Model Serving in Vertical Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29958)] [[PAGE](https://underline.io/lecture/92937-complementary-knowledge-distillation-for-robust-and-privacy-preserving-model-serving-in-vertical-federated-learning)]
-- Federated Learning via Input-Output Collaborative Distillation. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/30209)] [[PAGE](https://underline.io/lecture/94089-federated-learning-via-input-output-collaborative-distillation)] [[PDF](https://arxiv.org/abs/2312.14478)] [[CODE](https://github.com/lsl001006/fediod)]
-- Calibrated One Round Federated Learning with Bayesian Inference in the Predictive Space. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29122)] [[PAGE](https://underline.io/lecture/92727-calibrated-one-round-federated-learning-with-bayesian-inference-in-the-predictive-space)] [[PDF](https://arxiv.org/abs/2312.09817)] [[CODE](https://github.com/hasanmohsin/betaPredBayesFL)]
-- FedCSL: A Scalable and Accurate Approach to Federated Causal Structure Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29113)] [[PDF](https://github.com/Xianjie-Guo/FedCSL)] [[CODE](https://github.com/Xianjie-Guo/FedCSL)]
-- FedFixer: Mitigating Heterogeneous Label Noise in Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29179)] [[PAGE](https://underline.io/lecture/92327-fedfixer-mitigating-heterogeneous-label-noise-in-federated-learning)] [[PDF](https://arxiv.org/abs/2403.16561)]
-- FedLPS: Heterogeneous Federated Learning for Multiple Tasks with Local Parameter Sharing. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29181)] [[PAGE](https://underline.io/lecture/93122-fedlps-heterogeneous-federated-learning-for-multiple-tasks-with-local-parameter-sharing)] [[PDF](https://arxiv.org/abs/2402.08578)] [[CODE](https://github.com/jyzgh/FedLPS)]
-- Provably Convergent Federated Trilevel Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29190)] [[PDF](https://arxiv.org/abs/2312.11835)]
-- Performative Federated Learning: A Solution to Model-Dependent and Heterogeneous Distribution Shifts. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29191)] [[PAGE](https://underline.io/lecture/93963-performative-federated-learning-a-solution-to-model-dependent-and-heterogeneous-distribution-shifts)]
-- General Commerce Intelligence: Glocally Federated NLP-Based Engine for Privacy-Preserving and Sustainable Personalized  Services of Multi-Merchants. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/30309)] [[PAGE](https://underline.io/lecture/91475-general-commerce-intelligence-glocally-federated-nlp-based-engine-for-privacy-preserving-and-sustainable-personalized-services-of-multi-merchants)]
-- EMGAN: Early-Mix-GAN on Extracting Server-Side Model in Split Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29258)] [[PAGE](https://underline.io/lecture/91709-emgan-early-mix-gan-on-extracting-server-side-model-in-split-federated-learning)] [[CODE](https://github.com/zlijingtao/SFL-MEA)]
-- FedDiv: Collaborative Noise Filtering for Federated Learning with Noisy Labels. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28095)] [[PAGE](https://underline.io/lecture/91764-feddiv-collaborative-noise-filtering-for-federated-learning-with-noisy-labels)] [[PDF](https://arxiv.org/abs/2312.12263)] [[CODE](https://github.com/lijichang/FLNL-FedDiv)]
-- Point Transformer with Federated Learning for  Predicting Breast Cancer HER2 Status from Hematoxylin and Eosin-Stained  Whole Slide Images. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28082)] [[PAGE](https://underline.io/lecture/92706-point-transformer-with-federated-learning-for-predicting-breast-cancer-her2-status-from-hematoxylin-and-eosin-stained-whole-slide-images)] [[PDF](https://arxiv.org/abs/2312.06454)] [[CODE](https://github.com/Boyden/PointTransformerFL)]
-- FedNS: A Fast Sketching Newton-Type Algorithm for Federated Learning. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29254)] [[PDF](https://arxiv.org/abs/2401.02734)] [[CODE](https://github.com/superlj666/fedns)]
-- Federated X-armed Bandit. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29267)] [[PAGE](https://underline.io/lecture/93049-federated-x-armed-bandit)] [[PDF](https://arxiv.org/abs/2205.15268)] [[CODE](https://github.com/williamlwj/pyxab)]
-- Algorithmic Foundation of Federated Learning with Sequential Data. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/30291)]
-- UFDA: Universal Federated Domain Adaptation with Practical Assumptions. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29311)] [[PAGE](https://underline.io/lecture/93578-ufda-universal-federated-domain-adaptation-with-practical-assumptions)] [[PDF](https://arxiv.org/abs/2311.15570)] [[CODE](https://github.com/Xinhui-99/UFDA)]
-- FedASMU: Efficient Asynchronous Federated Learning with Dynamic Staleness-Aware Model Update. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/29297)] [[PAGE](https://underline.io/lecture/92855-fedasmu-efficient-asynchronous-federated-learning-with-dynamic-staleness-aware-model-update)] [[PDF](https://arxiv.org/abs/2312.0
+- No Prejudice! Fair Federated Graph Neural Networks for Personalized Recommendation. [[PUB](https://ojs.aaai.org/index.php/AAAI/article/view/28950)] [[PAGE](https://underline.io/lecture/93775-no-prejudice-fair-federated-graph-neural-networks-

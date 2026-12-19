@@ -444,6 +444,26 @@ slowest while the caches fill with what you use.
   drafter; DeepSeek's kept conversations, expert loading and Engram read-ahead; MiniMax's thinking levels:
   [docs/MODELS.md](docs/MODELS.md).
 
+## CLI Flags & Settings Reference
+
+Most common `./maya.sh` flags (Windows: `START-MAYA.bat`):
+
+| Flag | What it does |
+| --- | --- |
+| `--setup --model <id>` | Set up or switch to a specific model/quant (e.g. `glm-maya-s`, `deepseek-1214-maya-xs`, `nemochonk-maya-l`, `qwen4-fitq-4.0bpw`). |
+| `--context <N>` | Context length in tokens (setup flag; use with `--setup` to change an installed model). |
+| `--gpu <id>` / `--gpus <0,1,...>` | Pin to one GPU or split layers across multiple GPUs (up to 16). |
+| `--parallel <1-8>` | Answer up to N concurrent requests together (GLM, DeepSeek, MiniMax, Inkling 2 Mini, Qwen4, Mistral 5 Nano). |
+| `--kv <auto\|f16\|q8>` | KV cache precision (`--kv` for Mistral 5 Nano, `--qwen4moe-kv` for Qwen4). |
+| `--vram-reserve-mib <N>` | VRAM left free per GPU for the driver and desktop (e.g. `2048` on Windows if VRAM spills to RAM). |
+| `--drafting <measure\|on\|off\|mtp\|dfly2>` | Control speculative drafting without waiting for calibration. |
+| `--host 0.0.0.0 --port <N> --api-key <secret>` | Serve on your network with API key authentication. |
+| `--env KEY=VALUE` | Save an engine environment variable into the model's config (repeatable). |
+| `--calibrate` / `--bench` / `--report` | Tune CPU/PCIe lanes, run the standard speed benchmark, or write `maya-report.txt`. |
+
+- **Complete CLI flag & cross-engine support reference:** [docs/FLAGS.md](docs/FLAGS.md) (every launcher, server, and per-engine flag plus key environment variables).
+- **Exhaustive environment variables & config tuning:** [docs/SETTINGS.md](docs/SETTINGS.md).
+
 ## What you need
 
 | | |
@@ -469,7 +489,7 @@ starts it again right away.
 - **Mac with Apple Silicon (experimental, GLM-5.3-Flash only):** `./maya.sh --backend metal` (on a Mac, `./maya.sh`
   picks Metal by itself) - see [docs/METAL.md](docs/METAL.md). Built and unit-tested on GitHub's Macs, not yet tested
   by us with the real model (we have no Mac): if you run it, please tell us how it went in an issue.
-- **Intel Arc (preview):** Inkling 2 Mini, Qwen4-35B-A3B and Mistral 5 Nano, and as experimental GLM-5.3-Flash · Maya-XS, Hy4-Flash · Maya-XS and DeepSeek V4.1 1214 · Maya-XS / Maya-S (`--model deepseek-1214-maya-xs` or `--model deepseek-1214-maya-s`), on a discrete Arc card (A-series or B-series, 8 GB of VRAM or more) on Windows or on
+- **Intel Arc (preview):** Inkling 2 Mini, Qwen4-35B-A3B and Mistral 5 Nano, and as experimental GLM-5.3-Flash · Maya-XS, Hy4-Flash · Maya-XS and DeepSeek V4.1 1214 · Maya-XS / Maya-S (`--model deepseek-1214-maya-xs` or `--model deepseek-1214-maya-s`), on a discrete Arc card (A-series or B-series, 8 GB of VRAM or more; Qwen4-35B-A3B and Mistral 5 Nano also split across several Arc cards) on Windows or on
   Linux through WSL2; `START-MAYA.bat` / `./setup.sh` picks it by itself on a PC without an NVIDIA or supported AMD card
   (`--backend intel`). It needs Intel's oneAPI DPC++/C++ compiler; oneMKL from the same installer gives full prompt-reading speed (optional) - see the
   v1.1.90, v1.1.93, v1.1.94 and v1.2.1 entries in [CHANGELOG.md](CHANGELOG.md). Integrated Intel graphics are not supported. Tested by us on one Arc B580.

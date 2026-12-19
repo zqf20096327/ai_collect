@@ -273,6 +273,9 @@ This section features a curated selection of data sets.
 - [The Stack](https://www.bigcode-project.org/docs/about/the-stack/)
 - [Open Ethics Data Passport](https://openethics.ai/oedp/) `Open Ethics`
 - [EU AI Act Obligation-to-Evidence Dataset](https://github.com/Kroniquedubaboo/eu-ai-act-obligation-evidence-dataset) `CC BY 4.0`
+- [Agency AI Policy Library](https://bigpipe.agency/agency-ai-policies) `CC BY 4.0`
+- [AI Obligations Registry](https://aibusinesscore.com/en/registry) `CC BY 4.0`
+- [Australian SMB AI Automation & Privacy Act APP 1.7-1.9 Benchmark (2026)](https://github.com/jeremy665/au-smb-ai-automation-benchmark-2026) `CC BY 4.0`
 
 If you are looking for public data sets for your project, this is a [curated collection](https://github.com/awesomedata/awesome-public-datasets).
 
@@ -314,11 +317,13 @@ This section is under review and the rest of entries will be added to the table 
 ## Frameworks
 
 - [A Framework for Ethical Decision Making](https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/) `Markkula Center for Applied Ethics`
+- [Agent Manifest](https://agent-manifest-spec.org/) `Hernán Alfredo Capucci`
 - [Data Ethics Canvas](https://theodi.org/insights/tools/the-data-ethics-canvas-2021/) `Open Data Institute`
 - [Deon](https://deon.drivendata.org) `Python` `Drivendata`
 - [Ethics & Algorithms Toolkit](http://ethicstoolkit.ai)
 - [Open Ethics Transparency Protocol (OETP)](https://openethics.ai/oetp/) `Open Ethics`
 - [RAI Toolkit](https://rai.tradewindai.com) `US Department of Defense`
+- [AOGF — Agent Operations Governance Framework](https://github.com/AMPM-AIOPS-HQ/agent-operations-governance-framework) `AI agents` `AmPm AiOps`
 
 ## Institutes
 
@@ -568,7 +573,7 @@ Additionally,
 
 ### United Arab Emirates 🇦🇪
 
-- [AI Principles & Ethics/Ethical AI Toolkit](https://www.digitaldubai.ae/initiatives/ai-principles-ethics)
+- [AI Principles & Ethics/Ethical AI Toolkit](https://www.digitaldubai.ae/docs/default-source/ai-principles-resources/ai-ethics.pdf)
 
 ### United States 🇺🇸
 
@@ -884,7 +889,7 @@ Licensing AI models adds new layers of complexity beyond what traditional softwa
 ### Audit
 
 - [AIR Blackbox](https://github.com/airblackbox/gateway) `Python` - Open-source EU AI Act compliance scanner and runtime trust layer for Python AI agents. HMAC-SHA256 tamper-evident audit chains, PII detection, and prompt injection blocking. Trust layers for LangChain, CrewAI, AutoGen, OpenAI, Google ADK, and Claude Agent SDK. ([Website](https://airblackbox.ai) | [PyPI](https://pypi.org/project/air-blackbox/))
-- [PRML / falsify](https://github.com/studio-11-co/falsify) `Python, JS, Go, Rust` `falsify` - Pre-Registered ML Manifest specification (CC BY 4.0). Commits an evaluation claim (metric, comparator, threshold, dataset hash, seed, producer identity) to a SHA-256 hash before the experiment runs. Tamper-evident audit trail; subcategory crosswalks for [EU AI Act Article 12](https://spec.falsify.dev/eu-ai-act/article-12/), [NIST AI RMF](https://spec.falsify.dev/nist-ai-rmf/), [ISO/IEC 42001](https://spec.falsify.dev/iso-42001/). Four byte-equivalent reference implementations across 21 conformance vectors. Zenodo DOI [10.5281/zenodo.20177839](https://doi.org/10.5281/zenodo.20177839), in [SchemaStore](https://www.schemastore.org/) catalog.
+- [PRML / falsify](https://github.com/falsify-dev/falsify) `Python, JS, Go, Rust` `falsify` - Pre-Registered ML Manifest specification (Community Specification License 1.0). Records an evaluation's pass criteria (metric, comparator, threshold, dataset hash, seed, producer identity) in a SHA-256-hashed manifest; the public registry can add an RFC 3161 timestamp, so anyone can later check whether a disclosed copy matches the recorded version. Subcategory crosswalks for [EU AI Act Article 12](https://spec.falsify.dev/eu-ai-act/article-12/), [NIST AI RMF](https://spec.falsify.dev/nist-ai-rmf/), [ISO/IEC 42001](https://spec.falsify.dev/iso-42001/). Four byte-equivalent reference implementations across 21 conformance vectors. Zenodo DOI [10.5281/zenodo.20177839](https://doi.org/10.5281/zenodo.20177839), in [SchemaStore](https://www.schemastore.org/) catalog.
 - [glassalpha](https://github.com/asibic/glassalpha) `Python`
 - [Systima Comply](https://github.com/systima-ai/comply) `TypeScript` `Systima`
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) `TypeScript` - Records an AI agent's run from outside the process — the verbatim model requests and responses, every tool call with its arguments, shell exit codes and file changes — and replays it offline so the recorded run can be re-executed and inspected rather than reconstructed from logs. Local files, nothing uploaded. Makes no compliance claim and has no tamper-evidence; it produces the underlying record, not an attestation about it.
@@ -940,14 +945,17 @@ Licensing AI models adds new layers of complexity beyond what traditional softwa
  
 - [AI Act Companion](https://github.com/JKasteele/ai-act-companion) `Python`
 - [AI Act Skills](https://github.com/abk1969/ai-act-skills) `Skills` `Gemini` `Claude` `OpenAI`
+- [AI Register](https://harishindl.github.io/ai-register/) `JavaScript`
 - [EuConform](https://euconform.eu) `Python`
 - [eu-ai-act-checklist](https://github.com/GatisOzols/eu-ai-act-checklist) `Markdown` `Python` `JSON`
+- [MedTech AI Act Navigator](https://harishindl.github.io/medtech-ai-act-navigator/) `JavaScript`
 - [YRproject](https://yrproject.nl)
 
 ### Fairness
 
 - [Aequitas' Bias & Fairness Audit Toolkit](http://aequitas.dssg.io/) `Python`
 - [AI360 Toolkit](https://github.com/Trusted-AI/AIF360) `Python` `R` `IBM`
+- [autofit2](https://github.com/neospe/autofit2) `Python`
 - [dsld: Data Science Looks at Discrimination](https://cran.r-project.org/web/packages/dsld/index.html) `R`
 - [EDFfair: Explicitly Deweighted Features](https://github.com/matloff/EDFfair) `R`
 - [EquiPy](https://github.com/equilibration/equipy) `Python`
@@ -989,15 +997,4 @@ Licensing AI models adds new layers of complexity beyond what traditional softwa
 - [Dianna](https://github.com/dianna-ai/dianna) `Python`
 - [Diverse Counterfactual Explanations (DiCE)](https://github.com/interpretml/DiCE) `Python` `Microsoft`
 - [dtreeviz](https://github.com/parrt/dtreeviz) `Python` 
-- [ecco](https://pypi.org/project/ecco/) [article](https://jalammar.github.io/explaining-transformers/) `Python`
-- [effector](https://github.com/givasile/effector) `Python`
-- [effectplots](https://github.com/mayer79/effectplots) `R`
-- [eli5](https://github.com/TeamHG-Memex/eli5) `Python`
-- [explabox](https://explabox.readthedocs.io/en/latest/index.html) `Python` `National Police Lab AI`
-- [eXplainability Toolbox](https://ethical.institute/xai.html) `Python`
-- [ExplainaBoard](https://github.com/neulab/ExplainaBoard) `Python` `Carnegie Mellon University`
-- [ExplainerHub](https://explainerdashboard.readthedocs.io/en/latest/index.html) [in github](https://github.com/oegedijk/explainerdashboard) `Python`
-- [e2tree](https://cran.r-project.org/web/packages/e2tree/index.html) `R`
-- [fastshap](https://github.com/bgreenwell/fastshap) `R`
-- [fasttreeshap](https://github.com/linkedin/fasttreeshap) `Python` `LinkedIn`
-- [FAT Forensics](https://fat-forensics.org/
+- [ecco](https://pypi.org/project/ecco/) [art

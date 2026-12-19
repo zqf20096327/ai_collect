@@ -1,8 +1,8 @@
-# MCP_CREO_MechDog 0.89.1
+# MCP_CREO_MechDog 0.92.0
 
-![version](https://img.shields.io/badge/version-0.89.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
+![version](https://img.shields.io/badge/version-0.92.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
 
-当前正式版 **0.89.1**（2026-12-18 PATCH，公开工具 130 / 默认 compact 20，内置种子 12 枚）。本版交付 `BUG-311`，修复 `FEAT-113` 500 条目查询索引单测在普通 Windows 环境下的确定性耗时断言失败（改为零读盘/索引解析计数确定性断言与环境变量开关）、强化源码包解压冒烟门禁，并同步开发与建模 skill（[功能能力地图](docs/CAPABILITY_MATRIX.md)）。[版本说明](docs/release-notes/RELEASE_NOTES_0.89.1.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.89.1)
+当前正式版 **0.92.0**（2026-12-19 MINOR，公开工具 130 / 默认 compact 20，内置种子 12 枚，重编 `creo_worker.exe`）。本版汇总火星车结构原型与简易单级齿轮泵两份 0.90.0 实机复建反馈，交付 `BUG-317`–`BUG-320`、`FEAT-190`–`FEAT-192`：新增 `sweep.constant_normal_direction`（`PRO_FRAME_CONST_Z_DIR`）与 `helical_sweep(frame_mode="constant_normal", trajectory=...)` 常量法向螺旋扫掠，修复 `Arc` 二次校验误报与 `transform_entity_2d`/`reflect_entity_v` 圆弧角旋转缺陷，增强 `hole point_on_face` 候选平面与反向外法向诊断、会话能力验证升级与 `submittable_family_count`、`startup_status` 检查期准入提示，支持 `Rectangle(center/width/height)`、`arc_reseat` 推荐 `three_points` 中点与跨计划 `revolve` 镜像回放（[功能能力地图](docs/CAPABILITY_MATRIX.md)）。[版本说明](docs/release-notes/RELEASE_NOTES_0.92.0.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.92.0)
 
 > 让 AI 客户端通过 MCP，直接在 Creo Parametric 里创建**原生可编辑的参数化特征**——不是导出死网格，也不是脚本录屏模拟。
 

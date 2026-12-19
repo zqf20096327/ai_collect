@@ -28,11 +28,15 @@ Toy [Nim](https://nim-lang.org/install.html) mockup environments (`cholecystecto
 from SRT_H.envs import make_env
 
 env = make_env(
-    'cholecystectomy',          # also 'appendectomy', 'inguinal_hernia', 'ventral_hernia', 'suturing'
+    'cholecystectomy',               # also 'appendectomy', 'inguinal_hernia', 'ventral_hernia', 'suturing'
     obs_mode = 'pixels',
     obs_image_size = (64, 64),
-    arm_config = 'dvrk',        # 7-DoF PSM + EndoWrist + cannula wrist cams & endoscopic optics
-    anatomy_variant = 'random', # chole: classic | low_parallel_duct | caterpillar_artery; append: classic | retrocecal | pelvic
+    arm_config = 'dvrk',             # 7-DoF PSM + EndoWrist + cannula wrist cams & endoscopic optics
+    appearance_config = 'randomized',# textbook | clinical | randomized (opaque Calot/meso fat sheath + Lund's node + DR)
+    physiology_config = 'living',    # off | gentle | living | living_hard (respiration + perfused-artery pulsation)
+    ecm_config = 'dvrk',             # fixed | dvrk | dvrk_hard (4-DoF stereo ECM pose/roll/zoom + drift)
+    action_frame = 'camera',         # world | camera | ee (ECM-invariant camera-frame actions & proprioception)
+    anatomy_variant = 'random',      # chole: classic | low_parallel_duct | caterpillar_artery; append: classic | retrocecal | pelvic
 )
 obs, info = env.reset(seed = 0)
 ```
@@ -57,6 +61,21 @@ $ python -m SRT_H.envs.ventral_hernia.eval_srt --obs_mode pixels --image_size 22
 <img src="./assets/chole_anatomical_variants.png" width="845px"></img>
 <img src="./assets/append_anatomical_variants.png" width="845px"></img>
 <img src="./assets/cobweb_fascia_showcase.png" width="845px"></img>
+
+### Clinical Appearance DR, Opaque Fat Dissection, Dynamic ECM & Living Physiology
+
+<img src="./assets/sim2real_clinical_showcase.png" width="845px"></img>
+<a href="./assets/living_physiology_demo.mp4"><img src="./assets/living_physiology_demo.webp" width="845px"></img></a>
+
+## Sparse-Reward Suturing (SGS + MuJoCo Warp)
+
+Bimanual dVRK curved-needle pickup and two-hole wound-lip threading learned from pure binary sparse reward via Success-Guided Sampling ([`env-ssl-wrapper`](https://github.com/lucidrains/env-ssl-wrapper)), [`x-ppo`](https://github.com/lucidrains/x-ppo), and [`mujoco_warp_lucidrains_fork`](https://github.com/lucidrains/mujoco_warp).
+
+```bash
+$ python train_suture_sgs.py --video-out assets/suture_sgs.mp4
+```
+
+<a href="./assets/suture_sgs.mp4"><img src="./assets/suture_sgs.webp" width="640px"></img></a>
 
 ## Citations
 
@@ -138,5 +157,29 @@ $ python -m SRT_H.envs.ventral_hernia.eval_srt --obs_mode pixels --image_size 22
     booktitle = {Proceedings of the 10th Conference on Robot Learning},
     year    = {2026},
     url     = {https://arxiv.org/abs/2607.08877},
+}
+```
+
+```bibtex
+@misc{zhang2026alphanistemergentassemblyskills,
+    title   = {AlphaNIST: Emergent Assembly Skills from Binary Task Rewards},
+    author  = {Octi Zhang and Iretiayo Akinola and Rosario Scalise and Mateo Guaman Castro and Patrick Yin and Tobias Widmer and Miles Macklin and Chris Amevor and Dylan Turpin and Dirk Van Gelder and Jan Carius and Ankur Handa and Gavriel State and Yunrong Guo and Yashraj Narang},
+    year    = {2026},
+    eprint  = {2610.13354},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.AI},
+    url     = {https://arxiv.org/abs/2610.13354},
+}
+```
+
+```bibtex
+@misc{zhang2026balanceddatadietaddressing,
+    title   = {A Balanced Data Diet: Addressing the Exploration Bottleneck in Mega-Scale RL for Robot Control},
+    author  = {Octi Zhang and Mateo Guaman Castro and Patrick Yin and Ignacio Dagnino and Abhishek Gupta and Rosario Scalise and Byron Boots},
+    year    = {2026},
+    eprint  = {2610.12465},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.RO},
+    url     = {https://arxiv.org/abs/2610.12465},
 }
 ```

@@ -50,6 +50,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Multi-photo Camera** — keep taking photos, review them horizontally, add an optional note, then analyze up to 10 separate images together
 - **iOS Share Extension** — send a food photo from Photos or another app directly into Fud AI for review and logging
 - **Barcode lookup** — scan packaged foods on iOS and Android and fill nutrition from Open Food Facts when product data is available
+- **USDA reference values (optional)** — when the AI names a generic food that matches the USDA database bundled in the app, its calorie and macro estimate is replaced with USDA values for the estimated weight. Matched ingredients are marked USDA; it works offline, needs no key and is off by default
 - **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
 - **Text input** — type food descriptions
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
@@ -77,7 +78,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Optional nutrient goals** — set or AI-estimate goals for the non-macro nutrients; these stay separate from the calorie and macro calculator
 - **Scrollable week calendar** — swipe to any past week, configurable start day
 - **Food log sorting** — keep the default grouped view, or sort meal sections by latest logging order from the Home screen
-- **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time)
+- **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time, or a custom range with your own start and end dates)
 - **Diet quality score and health age** — Progress scores the nutrients you log (0–100, against general dietary guidelines) and estimates a health age from weight, activity, diet quality and water; both are calculated on the device, explained in the app, and can be switched off in App Settings. Not a medical assessment. Rules: [shared/health-insights](shared/health-insights/README.md)
 - **Progress summaries** — weight and body-fat ranges show average and net change for the selected week, month, or longer window
 - **Decimal nutrition totals** — macros and detailed nutrients preserve decimal precision in logs, Home, widgets, and View More

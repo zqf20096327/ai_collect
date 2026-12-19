@@ -35,6 +35,7 @@
   <a href="#linux"><img src="https://img.shields.io/badge/Linux-x86__64%20%C2%B7%20aarch64-57606a?logo=linux&amp;logoColor=white" alt="Linux on x86_64 and aarch64"></a>
   <a href="https://www.gpui.rs/"><img src="https://img.shields.io/badge/built%20with-GPUI-0e7490" alt="Built with GPUI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-6e7781" alt="GPL-3.0 License"></a>
+  <a href="https://rustyard.store/apps/cresoedit/"><img src="https://rustyard.store/badge.svg" alt="Listed on Rustyard"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac#ides"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Mac"></a>
   <a href="https://github.com/abordage/awesome-mac#-50-rising"><img src="https://img.shields.io/badge/mentioned%20in-Awesome%20Mac%20%28abordage%29-8a3d76" alt="Mentioned in Awesome Mac by abordage"></a>
   <a href="https://github.com/zed-industries/awesome-gpui#developer-tools"><img src="https://img.shields.io/badge/mentioned%20in-Awesome%20GPUI-0e7490" alt="Mentioned in Awesome GPUI"></a>
@@ -89,7 +90,7 @@ Everything goes through the GitHub CLI (`gh`), and nothing runs while the views 
 
 ### Supported agents
 
-Install, update, enable, or disable every CLI under **Settings → Agents**. CresoEdit checks the CLIs the first time you use an agent feature and every four hours after that (nothing runs at startup if you don't use agents), and **Update All** applies them at once.
+Install, update, enable, or disable every CLI under **Settings → Providers**. Expand a provider to manage accounts and see its installation details. CresoEdit checks the CLIs the first time you use an agent feature and every four hours after that (nothing runs at startup if you don't use agents), and **Update All** applies them at once.
 
 | Provider | CLI | Multiple accounts | Notes |
 | --- | --- | :---: | --- |
@@ -99,9 +100,9 @@ Install, update, enable, or disable every CLI under **Settings → Agents**. Cre
 | Claude Code | `claude-agent-acp` | ✓ | CresoEdit downloads a standalone adapter for supported macOS and Linux systems. Only the manual `npm` fallback needs Node.js and `npm` |
 | OpenCode | `opencode acp` | | Free models work without an account; run `opencode auth login` for other providers |
 | Pi | `pi-acp` + `pi` | | CresoEdit downloads the adapter directly from the npm registry without the `npm` CLI. Running it requires Node.js 22.19+, `pi`, and a configured [model](https://docs.pi.dev/latest/models). Pi controls tool permissions |
-| GitHub Copilot | `copilot --acp` | ✓ | Needs a Copilot plan (Free included); sign in from **Settings → Agents** |
+| GitHub Copilot | `copilot --acp` | ✓ | Needs a Copilot plan (Free included); sign in from **Settings → Providers** |
 | Qwen Code | `qwen --acp` | ✓ | Run `qwen` in a terminal and use `/auth` to sign in or connect a model provider |
-| xAI Grok Build | `grok agent stdio` | ✓ | Needs SuperGrok, X Premium+, or an `XAI_API_KEY`; sign in from **Settings → Agents** |
+| xAI Grok Build | `grok agent stdio` | ✓ | Needs SuperGrok, X Premium+, or an `XAI_API_KEY`; sign in from **Settings → Providers** |
 
 Available models, permissions, and account features depend on the provider.
 
@@ -254,7 +255,7 @@ brew install --cask cresohq/tap/cresoedit
 
 **Manual download**
 
-1. Download [`CresoEdit-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/latest/download/CresoEdit-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
+1. Download [`CresoEdit-v3.5.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/CresoEdit-v3.5.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
 2. Unzip it and move `CresoEdit.app` to **Applications**.
 3. Open the app in Finder. Release builds are signed with an Apple Developer ID certificate and notarized by Apple.
 
@@ -274,11 +275,11 @@ CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. R
 
 | Package | Install |
 | --- | --- |
-| [`CresoEdit-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/latest/download/CresoEdit-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
-| [`cresoedit_amd64.deb`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
-| [`cresoedit-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
+| [`CresoEdit-3.5.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/CresoEdit-3.5.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
+| [`cresoedit_3.5.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/cresoedit_3.5.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
+| [`cresoedit-3.5.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/cresoedit-3.5.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
 
-On aarch64, download [`CresoEdit-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/latest/download/CresoEdit-aarch64.AppImage), [`cresoedit_arm64.deb`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit_arm64.deb), or [`cresoedit-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit-linux-aarch64.tar.gz). The versioned files with their checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
+On aarch64, download [`CresoEdit-3.5.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/CresoEdit-3.5.0-aarch64.AppImage), [`cresoedit_3.5.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/cresoedit_3.5.0_arm64.deb), or [`cresoedit-3.5.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v3.5.0/cresoedit-3.5.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
 
 The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES. Install `ffmpeg` from your distribution to play videos.
 

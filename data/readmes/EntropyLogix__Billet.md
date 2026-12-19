@@ -48,13 +48,10 @@ sh "$(brew --prefix)/share/blt/loop/install.sh"
 
 Add `--alias NAME` to `loop/install.sh` to install a short alias skill.
 
-With PowerShell, on Windows: it installs `blt.exe` and puts the blt-loop files
-in `$Dir\loop` (by default `%LOCALAPPDATA%\Programs\blt\loop`). Then run the
-`Next:` command that it prints, in Git Bash (add `-NoLoop` to skip blt-loop,
-or `-Alias NAME` to install a short alias skill).
-If `loop/install.sh` stops with `refusing to replace …: it
-is not a blt-loop link`, remove `~/.local/bin/blt-loop` and run it again. WSL
-has no such limit: in WSL, use the shell installer.
+With PowerShell, on Windows: it installs `blt.exe`, `blt-loop.exe`, and the
+blt-loop skill for all agents. Windows needs no Git Bash. By default they go in
+`%LOCALAPPDATA%\Programs\blt`. Add `-NoLoop` to skip blt-loop, or `-Alias NAME`
+to install a short alias skill.
 
 ```powershell
 irm https://raw.githubusercontent.com/EntropyLogix/Billet/main/install.ps1 | iex
@@ -138,25 +135,30 @@ agent, the name of another installed skill, or not a valid skill name. It
 installs nothing when the checksum does not match.
 
 On Windows, the installer accepts `-Version X.Y.Z` or `-Dir C:\Tools\blt` to
-select a release or install directory, and `-Alias NAME` to add that option
-to the printed `Next:` command. It verifies `SHA256SUMS` before it
-writes `blt.exe` and adds the directory to the user `PATH` when needed. The
+select a release or install directory, and `-Alias NAME` to install a short
+alias skill. It verifies `SHA256SUMS` before it writes `blt.exe` and
+`blt-loop.exe` and adds the directory to the user `PATH` when needed. The
 `blt-<version>-<target>.zip` archive contains `blt.exe`, `LICENSE`,
-`licenses/`, and `loop/`. The installer puts `loop` in `$Dir\loop` and prints
-the Git Bash command that installs blt-loop; `-NoLoop` skips both.
+`licenses/`, and `loop/`. The installer puts `loop/bin/loop.exe` in the
+blt-loop skill for all agents, in the same places as `loop/install.sh`, and
+puts `blt-loop.exe` next to `blt.exe`. It needs no Git Bash. `-NoLoop` skips
+`blt-loop.exe` and the skill.
 
 With Cargo and Rust 1.89 or newer, each of these commands installs `blt` and
 `blt-loop`:
 
 ```sh
 cargo install --locked blt         # from crates.io
-cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.2
+cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.4
 cargo install --path . --locked    # from a checkout
 ```
 
-To install the agent skill from a checkout, run `loop/install.sh`. It uses
-`blt-loop` next to `blt` on `PATH`. Both programs must match the checkout's
-version. If they do not, run `cargo install --path . --locked` first.
+To install the agent skill from a checkout, run `loop/install.sh`. It uses a
+`blt-loop` built from the checkout, next to `blt` on `PATH`. Both programs
+must match the checkout's version. It ignores a `blt-loop` not built from the
+checkout, even with the same version. If it finds none, it refuses, names the
+file it found, and prints a `Next:` line. If they are missing or differ, run
+`cargo install --path . --locked` first.
 Add `--alias NAME` to install a second small skill with that name next to
 `blt-loop` for each agent. A call of the alias calls `/blt-loop` with the same
 arguments and reads `../blt-loop/SKILL.md`. It has the same `allowed-tools` as
@@ -450,7 +452,8 @@ duplicate IDs, a gap in the issue numbers (a number that skips one or more
 unused numbers; give the issue the first unused number with
 `blt update KEY --number N`), conflict markers, missing blockers, dependency
 cycles, inconsistent fields, a pending or mismatched `.blt/.move` journal, an
-unreadable `memory.md`, unexpected files, a leftover legacy `/.*.tmp-*` rule in
+unreadable `memory.md`, unexpected files, a left-behind number hold (text
+output adds a `Next:` line to remove it), a leftover legacy `/.*.tmp-*` rule in
 `.blt/.gitignore` (the anchored form never ignored nested temporary files), and
 a missing `* text=auto eol=lf` rule or an old `* text eol=lf` rule in
 `.blt/.gitattributes` (`blt init` writes the new rule and replaces the old rule
@@ -591,7 +594,8 @@ Each step stops on an error:
    exist here or on `origin`.
 2. Run the gates: `cargo fmt --check`,
    `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked`
-   and `cargo package --locked`.
+   and `cargo package --locked --target-dir target/package-check`. The package
+   check builds in `target/package-check`, not `target`.
 3. Ask, then push `main` and wait for its `ci` run.
 4. Start a trial run of `.github/workflows/release.yml` on `main` and wait for
    it. A trial run tests and builds, and publishes nothing.
@@ -599,13 +603,14 @@ Each step stops on an error:
    the `.blt` change and add the tag `v1.3.0`.
 6. Ask, then push `main` and the tag, wait for the `release.yml` run of the
    tag, and show `gh release view v1.3.0`.
-7. Ask, then run `cargo publish --locked`.
+7. Ask, then run `cargo publish --locked --target-dir target/package-check`.
 8. Print `Next:` with `blt-loop archive ID...` for the issues of the
    release.
 
 If the answer to the publish question is not `y`, or `cargo publish` fails,
 the tag and the GitHub release stay, and the script stops. When you are ready,
-or after you fix the problem, run `cargo publish --locked` on the tag, then
+or after you fix the problem, run
+`cargo publish --locked --target-dir target/package-check` on the tag, then
 `blt-loop archive ID...` for the issues of the release.
 
 The script reads each answer from the terminal, after it drops input typed
@@ -707,19 +712,25 @@ worktree it appends the `Registry:` line naming the registry.
 ### blt-loop
 
 [`loop/`](loop/) is the review skill of Billet for Claude Code, Codex, Devin,
-and Google Antigravity. It runs a review loop on top of Billet; the `blt`
+Google Antigravity, OpenCode, and Pi. It runs a review loop on top of Billet; the `blt`
 binary does not depend on it. `install.sh` installs it with `blt` (see
 [Install](#install)); each release archive has `loop/`. Or run
 `loop/install.sh` from a clone. To install a short alias for the skill on your
 machine, run `loop/install.sh --alias NAME`; see [Installation
 details](#installation-details). In Google
-Antigravity (`agy`), start a role with `/blt-loop dev ID`. `blt-loop work ID`
-can run role sessions in `claude`, `codex` or `agy`; an `agy` role session
-runs with `--dangerously-skip-permissions`, so its writes are not limited to
-the project, and it has network access (see
+Antigravity (`agy`), start a role with `/blt-loop dev ID`; in OpenCode, use
+`@blt-loop dev ID`; in Pi, use `/skill:blt-loop dev ID`. `blt-loop work ID`
+can run role sessions in `claude`, `codex`, `agy`, `opencode`, `devin` or
+`pi`; `agy`, `opencode`, `devin` and `pi` role sessions are not limited to
+the project, and they have network access (see
 [`loop/README.md`](loop/README.md#supervisor)).
 Start the designer with `blt-loop design ID`, the architect with
 `blt-loop arch ID`, and the navigator with `blt-loop navigate`.
+`blt-loop stats [--by agent|role|issue] [--json]` shows round stats by
+agent, role or issue from `.blt/stats.jsonl` and the round documents not
+yet in that file. It only reads: it writes no file. The loop file `"stats"`
+setting can turn collection off (see
+[`loop/README.md`](loop/README.md#stats)).
 With the `"invoke"` setting of the person's loop file, an agent can also
 start a role when the person asks in words, in the same session or in a new
 one (see [`loop/README.md`](loop/README.md#roles-from-words)).
@@ -732,6 +743,11 @@ names that `blt` and gives the install link.
 
 Its designer, architect and contract auditor work on `open` issues, so a
 person approves a proposal before them.
+A gate audit (`blt-loop audit ID --gate`) runs first in a review round by
+a cheap agent that cannot accept: it sends the work back on
+`changes needed`, or passes it to the lead on `no findings`. Add a `gate`
+role entry to a profile to start each round of `work` or cruise with
+the gate.
 [`loop/README.md`](loop/README.md#the-loop) describes the loop, and its
 [Worktrees](loop/README.md#worktrees) section how blt-loop works with linked git
 worktrees.
@@ -740,10 +756,10 @@ In a fork, `blt-loop contribute ID` sends one closed issue to the upstream
 repository as a pull request, and `blt-loop sync` takes new upstream work and
 gives new numbers to the issues that are only in the fork (see
 [`loop/README.md`](loop/README.md#work-in-a-fork)). The owner of the upstream
-repository reviews and takes the pull request with `blt-loop receive N` in
-the main checkout: it audits only the diff, merges with "Rebase and merge"
-after the GitHub `ci` run for the exact head is green, and fast-forwards
-`main`.
+repository lists open fork pull requests with `blt-loop receive`, then
+reviews and takes one with `blt-loop receive N` in the main checkout: it
+audits only the diff, merges with "Rebase and merge" after the GitHub `ci`
+run for the exact head is green, and fast-forwards `main`.
 
 Archiving closed issue documents is an optional local step after close, not
 part of a release: `blt-loop archive ID...` writes `summary.md` and removes

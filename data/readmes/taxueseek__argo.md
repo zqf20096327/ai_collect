@@ -27,9 +27,9 @@
   <a href="https://glama.ai/mcp/servers/taxueseek/argo"><img alt="taxueseek/argo MCP server" src="https://glama.ai/mcp/servers/taxueseek/argo/badges/score.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-Apache_2.0-blue">
   <img alt="python" src="https://img.shields.io/badge/python-3.9+-green">
-  <img alt="version" src="https://img.shields.io/badge/version-2.28.0-informational">
+  <img alt="version" src="https://img.shields.io/badge/version-2.29.0-informational">
   <img alt="engines" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftaxueseek%2Fargo%2Fmain%2Fassets%2Freadme%2Fcounts.json">
-  <img alt="mcp" src="https://img.shields.io/badge/MCP-20%20tools-purple">
+  <img alt="mcp" src="https://img.shields.io/badge/MCP-15%20tools-purple">
 </p>
 
 > **Part of the [taxueseek](https://github.com/taxueseek) skill suite**: [plainspoken-writing](https://github.com/taxueseek/plainspoken-writing) (AI-tone removal) · [session-digger](https://github.com/taxueseek/session-digger) (cross-agent memory) · [taxue-invest](https://github.com/taxueseek/taxue-invest) (investment research) · [taxueskills](https://github.com/taxueseek/taxueskills) (decision framework) · [taxue-creative-style](https://github.com/taxueseek/taxue-creative-style) (illustration styles) · [ime-lexicon](https://github.com/taxueseek/ime-lexicon) (IME lexicon toolkit).
@@ -43,7 +43,7 @@
 > **For AI Agents &amp; Quick Sharing (Agent-First Search)**
 > - **Runs in**: XiaoDou (小豆), Grok bot, Claude Code, Codex, Cursor, WorkBuddy, Antigravity, DeepSeek Harness (DSH), and any MCP / CLI agent runtime.
 > - **Dual Search**: Unified **local search** (`local-seek` for local files, notes, and code) + **web search** (18 languages, domain routing, full-page `--verify`).
-> - **Built for Agent Context**: Self-describing offline flags (`argo search --schema`), lossless compact `--yaml` / `--agent` output (40%+ fewer tokens), and 20 MCP tools for zero-guesswork discovery and invocation.
+> - **Built for Agent Context**: Self-describing offline flags (`argo search --schema`), lossless compact `--yaml` / `--agent` output (40%+ fewer tokens), and 15 MCP tools for zero-guesswork discovery and invocation.
 > - **One-line install / share**: `npx skills add taxueseek/argo` (Skill) · `npx -y argo-search` (MCP)
 
 ---
@@ -161,7 +161,7 @@ Web retrieval touches untrusted pages and third-party endpoints. Argo enables fi
 - **No plaintext secrets or PII leaks**: API keys live in `~/.config/argo/env` (`0600`), logs and errors automatically scrub secrets and PII, and `--from-curl` / custom HTTP probes convert auth headers into `{ARGO_*_API_KEY}` placeholders instead of storing raw tokens.
 - **SSRF protection**: All HTTP search, fetch, and Streamable HTTP MCP calls block `localhost`, private networks, and cloud metadata endpoints by default.
 - **Prompt-injection isolation**: Search snippets and fetched pages run through fail-closed content-security checks; text outside the delivery window is never archived or exposed to offset reads.
-- **Safe defaults for high-privilege &amp; custom extensions**: Private URL access, recompute execution, and login-session `ego-search` are off by default; custom API/MCP specs live outside the repo in `~/.config/argo/engines/` (`0600`, `explicit_only: true`) so upgrades stay clean and unverified sources never enter automatic routing.
+- **Safe defaults for high-privilege &amp; custom extensions**: Private URL access, recompute execution, and login-session `argo-search` are off by default; custom API/MCP specs live outside the repo in `~/.config/argo/engines/` (`0600`, `explicit_only: true`) so upgrades stay clean and unverified sources never enter automatic routing.
 
 See [docs/SECURITY.md](docs/SECURITY.md) for the full security model, controls, and history.
 
@@ -178,19 +178,19 @@ Argo exposes **3 orthogonal Skills** (`argo`, `argo-wide-research`, `local-seek`
 | **argo-wide-research** | Standalone Skill | Multi-track parallel deep research &amp; forensics orchestration with citation ledger and quality gates |
 | **local-seek** | Standalone Skill | Hybrid BM25F rerank + FTS5 + fzf search for local notes, markdown, and code (`argo seek`) |
 | **local-search** | Internal Pipeline | 30 zero-cost local aggregation engines (`--local-first`) |
-| **ego-search** | Subcommand (`argo ego-search`) | Real-browser logged-in search for Zhihu, Xiaohongshu, WeChat Official Accounts (off by default) |
+| **argo-search** | Subcommand (`argo argo-search`; legacy alias `argo ego-search`) | Real-browser logged-in search for Zhihu, Xiaohongshu, WeChat Official Accounts (off by default) |
 | **js-run** | Internal Pipeline | Sub-millisecond headless JS execution for environment probes and pure-compute pages |
 
-### 20 MCP Tools
+### MCP Tools
 
-`argo_search`, `argo_local_search`, `argo_local_read`, `argo_recompute`, `argo_research`, `argo_evidence`, `argo_clarify`, `argo_fetch`, `argo_crawl`, `argo_screenshot`, `argo_pdf`, `argo_social_search`, `argo_article`, `argo_job`, `argo_extract`, `argo_preflight`, `argo_answer`, `argo_watch`, `argo_cite`, `argo_code`.
+`argo_search`, `argo_local_search`, `argo_local_read`, `argo_recompute`, `argo_research`, `argo_evidence`, `argo_clarify`, `argo_fetch`, `argo_crawl`, `argo_screenshot`, `argo_preflight`, `argo_answer`, `argo_watch`, `argo_cite`, `argo_code`. PDF, structured extraction, social and job search are modes of `argo_fetch` / `argo_search`, not separate tools.
 
 ---
 
 ## DSH Plugin
 
 Argo ships a first-class **DeepSeek Harness (DSH)** plugin (`@taxueseek/argo-dsh`)—continuously adapted and audited against the latest DSH host releases via [plugin-fast-adapt](https://github.com/taxueseek/plugin-fast-adapt) (upgrade scanning, breaking-change checks, and defensive code review)—with three invocation channels from one capability set:
-1. **20 `mcp__argo__*` tools** (full MCP bundle; default MCP surface exposes 4 core tools, set `ARGO_MCP_TOOLS=all` for all 20).
+1. **MCP tools** (full bundle; default MCP surface exposes 4 core tools, set `ARGO_MCP_TOOLS=all` for the full set).
 2. **Search + `wide_research` parallel orchestration** (subpackage).
 3. **Host `web_search` / `web_fetch` seam replacement** (requires explicit provider pin in the web profile; see [packages/dsh-plugin/README.md](packages/dsh-plugin/README.md)).
 
@@ -241,6 +241,7 @@ When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively wit
 
 | Version | Highlights |
 | :--- | :--- |
+| **v2.29.0** | Noise-gate relevance weighting and baseline-language coverage, PDF p |
 | **v2.28.0** | Bundled `argo-rank` v2 ranking engine, 60-case MECE evaluation gate, |
 | **v2.27.0** | Major DSH plugin & workbench upgrade (domain packs, hotspot & watch  |
 | **v2.26.0** | Smarter default source routing with cold-start exploration, full-tie |
@@ -260,9 +261,11 @@ When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively wit
 | **v2.13.0** | Documentation consolidation, 22-state-machine SSOT, dispatch tail grace |
 
 <details>
-<summary>v2.28.0 Release Summary &amp; Capability Snapshot</summary>
+<summary>v2.29.0 Release Summary &amp; Capability Snapshot</summary>
 
-### Capabilities (v2.28.0)
+### Capabilities (v2.29.0)
+
+v2.29.0 tightens result quality and tool contracts: the noise gate weights discriminating query terms over year-only matches and now covers English and Chinese queries; `argo_fetch` accepts PDF `pages`/`password`; MCP tools carry annotations with strict schemas that reject unknown parameters; fetch preserves complete tables and re-fetches stale archives; book ranking gained an authority floor (18-case golden set perfect); and the repository fast gate moved to 8 parallel shards (about 36.5s to 19.8s measured).
 
 v2.28.0 bundles the `argo-rank` v2 ranking engine by default (`ARGO_RANK_V2=1`) with intent-caliber fusion, five-dimension reranking, and syndication folding; adds code search (`argo code qa|doc|snippet`), a five-state capability ledger, an expanded source catalog with restored `nbs_stats` and enabled `local_bing_news`, and DSH `0.3.0-rc.3` support with six canonical native tools enabled by default.
 
@@ -285,6 +288,10 @@ v2.20.0 shifts the focus from capability expansion to underlying reliability —
 v2.19.0 delivers Agent-native compact YAML output (`argo search --yaml`, reducing payload size by 39.8%–46.7% with lossless evidence) and offline `--schema` self-description; upgrades local code search with identifier-aware full-text indexing (`ARGO_LOCAL_FTS=1`, 0.55 ms Top-1 symbol hits), core-definition ranking, `--block` one-hop enclosing boundaries (-47.5% latency), and syntax-aware structural matching (`ast-grep` optional); adds `argo table` read-only SQL analytics with PDF table extraction and local image indexing (`ARGO_LOCAL_IMAGE=1`); fixes hot-topic aggregation issues, polishes the DSH plugin (`plugin-fast-adapt` continuous adaptation), and strengthens cross-platform launching and release preflight.
 
 v2.18.0 unifies Agent-first entrypoints, specialized URL fetching, and community social-retrieval upgrades: adds `--agent` and `--intent` routing (`intent_router.py`), unified URL dispatch (`fetch_dispatch.py` for WeChat, X tweets, arXiv papers, and PDFs), modular `local-seek` (`--outline` spans and `--symbol-body` one-hop reads) wired directly into Argo Workbench (`/argo/api/local-inspect` and `/argo/api/note-study`), L2 change-aware test selection (`affected_tests.py`), and four community PRs from `@OMSociety` (#52/#53/#54/#55: exact Zhihu answer fetch with `--answer-offset`, verified X keyword routing &amp; single-tweet FxTwitter fallback bringing total sources to 314, agent-tier image metadata retention, and DSH lock directory initialization).
+
+### v2.29.0: Noise-gate relevance weighting and baseline-language coverage, PDF page/password
+
+See [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ### v2.28.0: Bundled `argo-rank` v2 ranking engine, 60-case MECE evaluation gate, code search
 

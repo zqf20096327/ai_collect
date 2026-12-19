@@ -59,4 +59,8 @@ weather_engine.py    # CLI entry point (backward compatible)
 
 ## Dataset
 
-Each `WeatherYYYY.txt` row contains a bias term, 11 numeric weather features, and a 4-character class code (`0001`, `0010`, `0100`, `1000`).
+Each `WeatherYYYY.txt` row contains a bias term, 11 numeric weather features, and a 4-character class code (`0001`, `0010`, `0100`, `1000`). Training fails if any expected file in the requested year range is missing.
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the temporal hold-out, class codes, limitations, and local packaging/run notes. This is a desktop app; there is no server deploy.

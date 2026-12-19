@@ -2127,6 +2127,7 @@ For those who want the council running their day:
   - Discuss priorities, calendar pressure and open decisions together; close with up to three decisions, each with an owner and next action.
   - Quill records minutes after the discussion and decisions finish. One meeting and one setup action.
   - On the first Monday of the month or quarter, expand the same meeting for monthly or quarterly planning instead of adding another meeting.
+- **Tuesday afternoon (optional)** · Medic’s [Scar Pass](skills/council/members/medic-combat-medic/SKILL.md#scar-pass) finds one recurring mistake and suggests a fix for your approval.
 - **Thursday morning**: Farseer's Horizon Check-in
   - A lighter look at how the week is tracking against Monday's plan. Adjust the back half.
 - **Friday**: Helm's Ship's Log
@@ -2686,6 +2687,4 @@ Some starter services & MCPs if you want to go basic bitch tech company vibes
 
 ## How to Cite the Tome (0.0)
 
-Every skill and council member is a numbered verse. Headings show the display name first, with the verse number in parentheses, like `Model Quirks (1c.4)`. Cite them chapter-category.verse, like scripture:
-
-- Grimoire's Tome 1c.4, Model Quirks, /grim:dev:agent
+Every skill and council member is a numbered verse. Headings show the displ

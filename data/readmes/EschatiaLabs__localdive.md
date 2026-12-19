@@ -1,47 +1,61 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/png/localdive-banner-dark.png">
-    <img src="docs/brand/png/localdive-banner.png" alt="localdive: talk to your computer. It listens, answers and does the task." width="1280">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/svg/localdive-logo-on-dark.svg">
+    <img src="docs/brand/svg/localdive-logo-on-light.svg" alt="localdive" width="260">
   </picture>
 </p>
 
-<h1 align="center">localdive</h1>
+<h1 align="center">Talk to your computer. It does the task.</h1>
 
-<p align="center"><strong>The fully local, free and open source alternative to OpenAI Skydive.</strong></p>
-
-<p align="center">Talk to your computer and it does the task. localdive listens, answers, points and clicks with models that run on your own machine, on Windows, macOS and Linux.</p>
+<p align="center">
+  <b>The #1 fully local, free and open source alternative to OpenAI Skydive.</b><br>
+  localdive listens, answers, points and clicks with models that run on your own Mac, Windows or Linux machine.
+</p>
 
 <!-- mcp-name: io.github.EschatiaLabs/localdive -->
 <p align="center">
-  <a href="https://github.com/EschatiaLabs/localdive/actions/workflows/ci.yml"><img src="https://github.com/EschatiaLabs/localdive/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License"></a>
-  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab" alt="Python 3.11, 3.12 and 3.13">
-  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-176b58" alt="macOS, Windows and Linux">
-  <a href="https://www.npmjs.com/package/localdive"><img src="https://img.shields.io/npm/v/localdive?label=npm" alt="npm version"></a>
-  <a href="https://github.com/EschatiaLabs/localdive/stargazers"><img src="https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat" alt="Stars"></a>
-  <a href="https://github.com/EschatiaLabs/localdive/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-blue" alt="Discussions"></a>
-  <a href="https://localdive.mertkayacs.com"><img src="https://img.shields.io/badge/site-localdive.mertkayacs.com-176b58" alt="Site"></a>
+  <a href="https://www.npmjs.com/package/localdive"><img alt="npm version" src="https://img.shields.io/npm/v/localdive?style=flat-square&logo=npm&label=npm&color=176B58"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-14231E?style=flat-square"></a>
+  <a href="https://github.com/EschatiaLabs/localdive/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/EschatiaLabs/localdive/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <img alt="macOS, Windows and Linux" src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-14231E?style=flat-square">
+  <img alt="Python 3.11, 3.12 and 3.13" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-14231E?style=flat-square">
+  <a href="https://github.com/EschatiaLabs/localdive"><img alt="GitHub stars" src="https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat-square&logo=github&color=8A6D3B"></a>
+  <a href="https://github.com/EschatiaLabs/localdive/discussions"><img alt="Discussions" src="https://img.shields.io/badge/Discussions-14231E?style=flat-square"></a>
+  <a href="https://github.com/EschatiaLabs/localdive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22"><img alt="Good first issues" src="https://img.shields.io/github/issues/EschatiaLabs/localdive/good%20first%20issue?style=flat-square&label=good%20first%20issues&color=176B58"></a>
+  <a href="https://github.com/EschatiaLabs/localdive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22"><img alt="Help wanted issues" src="https://img.shields.io/github/issues/EschatiaLabs/localdive/help%20wanted?style=flat-square&label=help%20wanted&color=14231E"></a>
+</p>
+
+<p align="center">
+  <a href="#install"><img alt="Install" src="https://img.shields.io/badge/Install-176B58?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTIgMjJWMTIiLz48cGF0aCBkPSJtMTYgMTcgMiAyIDQtNCIvPjxwYXRoIGQ9Ik0yMSAxMS4xMjdWOGEyIDIgMCAwIDAtMS0xLjczbC03LTRhMiAyIDAgMCAwLTIgMGwtNyA0QTIgMiAwIDAgMCAzIDh2OGEyIDIgMCAwIDAgMSAxLjcyOWw3IDRhMiAyIDAgMCAwIDIgLjAwMWwxLjMyLS43NTMiLz48cGF0aCBkPSJNMy4yOSA3IDEyIDEybDguNzEtNSIvPjxwYXRoIGQ9Im03LjUgNC4yNyA4Ljk5NyA1LjE0OCIvPjwvZz48L3N2Zz4%3D&logoColor=white"></a>
+  <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=localdive-repo&utm_content=demo-badge#demo-title"><img alt="Demo" src="https://img.shields.io/badge/Demo-176B58?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNSA1YTIgMiAwIDAgMSAzLjAwOC0xLjcyOGwxMS45OTcgNi45OThhMiAyIDAgMCAxIC4wMDMgMy40NThsLTEyIDdBMiAyIDAgMCAxIDUgMTl6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
+  <a href="#documentation"><img alt="Docs" src="https://img.shields.io/badge/Docs-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTIgNXYxNm04LjAwMS0yQTIgMiAwIDAgMCAyMiAxN1Y1YTIgMiAwIDAgMC0xLjk5OS0yTDE2IDMuMDAyQTUgNSAwIDAgMCAxMiA1YTUgNSAwIDAgMC00LTJINGEyIDIgMCAwIDAtMiAydjEyYTIgMiAwIDAgMCAxLjk5OSAySDhhNSA1IDAgMCAxIDQgMmE1IDUgMCAwIDEgNC0yeiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
+  <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=localdive-repo&utm_content=website-badge"><img alt="Website" src="https://img.shields.io/badge/Website-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik0xMiAyYTE0LjUgMTQuNSAwIDAgMCAwIDIwYTE0LjUgMTQuNSAwIDAgMCAwLTIwTTIgMTJoMjAiLz48L2c%2BPC9zdmc%2B&logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/localdive"><img alt="npm" src="https://img.shields.io/badge/npm-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTEgMjEuNzNhMiAyIDAgMCAwIDIgMGw3LTRBMiAyIDAgMCAwIDIxIDE2VjhhMiAyIDAgMCAwLTEtMS43M2wtNy00YTIgMiAwIDAgMC0yIDBsLTcgNEEyIDIgMCAwIDAgMyA4djhhMiAyIDAgMCAwIDEgMS43M3oiLz48cGF0aCBkPSJNMTIgMjJWMTIiLz48cG9seWxpbmUgcG9pbnRzPSIzLjI5IDcgMTIgMTIgMjAuNzEgNyIvPjxwYXRoIGQ9Im03LjUgNC4yNyA5IDUuMTUiLz48L2c%2BPC9zdmc%2B&logoColor=white"></a>
+  <a href="https://registry.modelcontextprotocol.io/?q=io.github.EschatiaLabs/localdive"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iOCIgeD0iMiIgeT0iMiIgcng9IjIiIHJ5PSIyIi8%2BPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjgiIHg9IjIiIHk9IjE0IiByeD0iMiIgcnk9IjIiLz48cGF0aCBkPSJNNiA2aC4wMU02IDE4aC4wMSIvPjwvZz48L3N2Zz4%3D&logoColor=white"></a>
 </p>
 
 <a id="demo"></a>
 
 <p align="center">
-  <a href="https://localdive.mertkayacs.com/">
+  <a href="https://localdive.mertkayacs.com/media/localdive-demo-v5-en.mp4">
     <img src="https://raw.githubusercontent.com/EschatiaLabs/localdive/media/demo/v5/en.webp" alt="localdive real interface demo showing an interrupted reply, a theme change, typed input and mute" width="1200">
   </a>
 </p>
-<p align="center"><sub>Real interface, scripted session. <a href="https://localdive.mertkayacs.com/">Watch the narrated demo.</a></sub></p>
+<p align="center"><sub>Real interface, scripted session.</sub></p>
 
-<p align="center">
-  <a href="#install"><strong>Install</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#talk-to-your-computer">Talk to it</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#how-it-works">How it works</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#models">Models</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#use-it-from-your-ai-agent">MCP and agents</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="docs/duplex.md">Duplex voice</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#faq">FAQ</a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="CONTRIBUTING.md">Contribute</a>
-</p>
+<div align="center">
+<details>
+<summary><b>Watch the 30-second demo with sound</b></summary>
+
+https://github.com/user-attachments/assets/b92372a7-d7c9-4b97-8861-c4478f78353d
+
+</details>
+</div>
+
+Start it once and speak. It stays ready in the background and keeps listening while it thinks, replies and works. Connect Claude, Cursor, Codex, Hermes Agent or another MCP client, and that agent gets local screen, input and voice tools.
+
+<a id="contributors"></a>
+<p align="center"><a href="https://github.com/EschatiaLabs/localdive/graphs/contributors"><img src="https://contrib.rocks/image?repo=EschatiaLabs/localdive&columns=7" alt="Avatars of the people who contributed to localdive"></a></p>
 
 <p align="center"><sub>
   <a href="README.md"><strong>English</strong></a>&nbsp;·&nbsp;
@@ -220,6 +234,13 @@ Read [Do and Show me](docs/modes.md), [voice](docs/voice.md) and [safety](docs/s
 
 localdive has four local parts. Each one is swappable, and you can use any subset:
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/how-it-works-dark.png">
+    <img src="docs/assets/readme/how-it-works-light.png" alt="You speak or type, localdive reads the screen, the decision model picks an action or asks you, and Deixis or the element box points or clicks, then the loop starts again, all on your computer." width="680">
+  </picture>
+</p>
+
 1. **Voice, optional:** VoxCPM provides speech and voice cloning. The lighter sherpa-onnx path uses Kokoro or Piper to speak and Moonshine to listen. You can type instead.
 2. **Deixis, the clicker and pointer:** sees the screen and points at or clicks the target.
 3. **Decision model:** picks each action. Choose Deem-4B for English, Karar-4B for Turkish, Wähler-4B for German, a stock Qwen model or another model with logprobs.
@@ -265,7 +286,7 @@ localdive models list
 localdive models pull balanced
 ```
 
-More open models that fit 8 GB, 16 GB and 24 GB machines are listed in the [model guide](docs/models.md#recommended-models-by-ram), each with its pull tag, license and test result.
+More open models that fit 8 GB, 16 GB and 24 GB machines are listed in the [model guide](docs/models.md#recommended-models-by-ram), each with its pull tag, license and test result. The [models page](https://localdive.mertkayacs.com/models/) compares the models for 8 GB and 16 GB machines.
 
 You can also point the brain and eyes at any OpenAI-compatible server. A custom decider endpoint must return first-token logprobs. See [models](docs/models.md) and [configuration](docs/configuration.md) for endpoint, decider and adapter settings.
 
@@ -408,7 +429,13 @@ See [ROADMAP.md](ROADMAP.md) for planned work and current platform limits.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), browse [good first issues](https://github.com/EschatiaLabs/localdive/labels/good%20first%20issue), or join [GitHub Discussions](https://github.com/EschatiaLabs/localdive/discussions). Setup questions, hardware results and documentation fixes are welcome.
+localdive is open to new contributors, and pull requests of any size are welcome, from a one-line fix to a new platform backend. There is open work in Python, desktop automation, speech and vision models.
+
+- [Good first issues](https://github.com/EschatiaLabs/localdive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) are scoped for one sitting and name the files to change and the check to run.
+- [Help wanted](https://github.com/EschatiaLabs/localdive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) issues are bigger: features, platform backends and integrations.
+- Comment `/claim` on an issue and the bot assigns it to you.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, or ask in [GitHub Discussions](https://github.com/EschatiaLabs/localdive/discussions). Setup questions, hardware results and documentation fixes are welcome too.
 
 ## FAQ
 
@@ -447,10 +474,6 @@ X11 is fully supported. On Wayland, use an X11 session or XWayland and check `lo
 ## Star history
 
 [![Star history chart](https://api.star-history.com/svg?repos=EschatiaLabs/localdive&type=Date)](https://star-history.com/#EschatiaLabs/localdive&Date)
-
-## Contributors
-
-[![Contributors](https://contrib.rocks/image?repo=EschatiaLabs/localdive)](https://github.com/EschatiaLabs/localdive/graphs/contributors)
 
 If localdive is useful, star the repository to bookmark it and help others find it.
 

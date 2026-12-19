@@ -1,6 +1,6 @@
 <div align="center">
 
-![Keyhole, an inference engine: big models through a small door](assets/banners/keyhole/tiers-1280x320.png)
+![Keyhole: local MoE inference beyond VRAM](assets/banners/keyhole/hero-banner-dark.svg)
 
 # Keyhole
 
@@ -32,7 +32,8 @@ app downloads the model, starts the engine and lets the model work in your folde
 ## Benchmarks
 
 One PC (RX 7900 GRE 16 GB, Ryzen 7 7800X3D, 32 GB DDR5, Windows 11), the same files and 1,354-token code prompt, the
-most likely token: Keyhole 0.1.19 (Flash-Next 0.1.15) against llama.cpp b13358 on Vulkan at its best placement.
+most likely token: Keyhole 0.1.19, its long read 0.1.21's (Flash-Next 0.1.15), against llama.cpp b13358 on Vulkan at its
+best placement.
 Tokens a second:
 
 | | Keyhole | llama.cpp | |
@@ -41,7 +42,7 @@ Tokens a second:
 | UD-Q4_K_XL (36 GB) | **260.5** | 43.9 | **5.9x** |
 | UD-Q5_K_M (42 GB) | **225.7** | 36.8 | **6.1x** |
 | UD-Q6_K_XL (52 GB) | **195.5** | 34.3 | **5.7x** |
-| Reading a 100,000-token prompt, UD-IQ4_XS | **1,545** | 196.8 | **7.9x** |
+| Reading a 100,000-token prompt, UD-IQ4_XS | **1,857** | 196.8 | **9.4x** |
 | Reading a tool's result, 150 to 300 tokens at a time, the four files | **825 to 993** | 139 to 442 | **2.2 to 5.9x** |
 | **Qwen3.8-Flash-Next** (IQ4_NL, 102 GB): writing | **52.3** | 5.4 | **9.7x** |
 | Writing, exact mode | **29.6** | 5.4 | **5.5x** |
@@ -72,7 +73,8 @@ at 210.8 tok/s and read at 1,096), shown over a [scripted conversation](assets/s
 1. Download the zip (about 47 MB) from the [latest release](https://github.com/iTroy0/Keyhole/releases/latest) and
    unpack it anywhere.
 2. Run `Keyhole.exe`. Nothing is installed: it carries its own Node.js and the engine.
-3. On **Models**, download a file; UD-IQ4_XS (32 GB) is the fastest. Downloads pause and resume.
+3. On **Models**, download a file; UD-IQ4_XS (32 GB), the first one, is the fastest and the default. Downloads pause and
+   resume.
 4. On **Start**, pick the file, its mode and the folder to work in, and press **Start**. The chat opens in 20 to 35
    seconds.
 
@@ -102,19 +104,7 @@ at 233 to 244 of 249 positions. Every mode: [docs/modes.md](docs/modes.md).
 Each layer of a mixture-of-experts model holds many small networks, the experts, and a token uses a few:
 Qwen4-35B-A3B uses 8 of 256 in each of its 40 layers. Keyhole keeps those close at hand and never waits for them.
 
-```
-  one layer of one token, Qwen4-35B-A3B on UD-IQ4_XS
-
-   GPU, 16 GB                               CPU, 16 GB of locked RAM
-   fixed weights, attention,                every other expert,
-   the 6,471 most used experts              computed where it sits
-        |                                         ^
-        |------- the token's 8 expert picks ----->|
-        |                                         |
-        |<-------- the CPU's sum of its own ------'
-        v
-   the next layer
-```
+![One layer, two compute paths: the Rust host loads the GGUF files and schedules the work; the GPU computes the experts in VRAM, the CPU those in locked RAM, and the CPU returns its sum to the GPU before the next layer](assets/diagrams/architecture.svg)
 
 - **Each expert where it pays.** VRAM holds the 6,471 most used of the 10,240 experts in the benchmark above;
   locked RAM holds the rest, so the drive is read only at load. Experts trade places as the conversation moves on.

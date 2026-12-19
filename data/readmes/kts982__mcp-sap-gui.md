@@ -49,6 +49,7 @@ Step by step, including updating to a new release: [Getting started](https://git
 
 - **Saves wait for your yes**, and you can make other changes wait too, for example every field write: [Confirmations](https://github.com/kts982/mcp-sap-gui/blob/master/docs/CONFIRMATIONS.md).
 - **A transaction policy** decides which transactions the assistant may start; read-only mode and profiles limit it further.
+- **Rules per SAP system** say where the assistant may work, what it may start there and whether it may save: a trial system open, saves refused on another, production not at all. An administrator can add stricter rules for every user of a PC. An example file to start from: [Rules per SAP system](https://github.com/kts982/mcp-sap-gui/blob/master/docs/SYSTEM_RULES.md).
 - **An audit log** records every call, question and answer.
 - **Everything runs as the logged-on SAP user**, under that user's authorizations, which remain the real boundary.
 
@@ -56,7 +57,7 @@ Details for admins, Basis and security teams: [Security guide](https://github.co
 
 ## Which clients show the confirmation questions
 
-Tested on 2026-10-28, the Claude desktop app again on 2026-12-01: the **Claude Code CLI**, the **GitHub Copilot CLI**, **VS Code with GitHub Copilot** and the **Codex CLI** show them. The **Claude desktop app** does not (its Code tab declines without showing anything, its Chat tab does not support them), so a save is refused there: the assistant can fill the screen, and you press Save in SAP GUI yourself. The full table: [Clients](https://github.com/kts982/mcp-sap-gui/blob/master/docs/CLIENTS.md#which-clients-show-the-confirmation-questions).
+The **Claude Code CLI**, the **GitHub Copilot CLI**, **VS Code with GitHub Copilot** and the **Codex CLI** show them. The **Claude desktop app** does not, so a save is refused there: the assistant can fill the screen, and you press Save in SAP GUI yourself. Tested versions and dates, and the other clients: [Clients](https://github.com/kts982/mcp-sap-gui/blob/master/docs/CLIENTS.md#which-clients-show-the-confirmation-questions).
 
 ## Documentation
 
@@ -70,13 +71,14 @@ Tested on 2026-10-28, the Claude desktop app again on 2026-12-01: the **Claude C
 | [Preparing SAP](https://github.com/kts982/mcp-sap-gui/blob/master/docs/SAP_SETUP.md) | Enabling scripting, also for named users or read-only; SAP Business Client |
 | [Configuration](https://github.com/kts982/mcp-sap-gui/blob/master/docs/CONFIGURATION.md) | Every option and environment variable; profiles, HTTP, code mode |
 | [Security guide](https://github.com/kts982/mcp-sap-gui/blob/master/docs/SECURITY_GUIDE.md) | Safeguards, the transaction policy, the audit log, a recommended setup |
+| [Rules per SAP system](https://github.com/kts982/mcp-sap-gui/blob/master/docs/SYSTEM_RULES.md) | Rules for single SAP systems: an example file to copy, the three keys, rules for every user of a PC |
 | [SAP GUI versions](https://github.com/kts982/mcp-sap-gui/blob/master/docs/SAP_GUI_VERSIONS.md) | Which SAP GUI releases work, and how |
 | [Tools](https://github.com/kts982/mcp-sap-gui/blob/master/docs/TOOLS.md) | Every tool the assistant can call |
 | [CHANGELOG](https://github.com/kts982/mcp-sap-gui/blob/master/CHANGELOG.md) | What changed in each release |
 
 ## What's new
 
-**0.6.3** tells you what to do when your client cannot show the server's questions: a refused save now says that your entries are still on the screen and that you can press Save in SAP GUI yourself, and the assistant learns it as soon as it attaches to a session. A script that starts the server can approve its own saves with `--client-approves save`, and the audit log now begins with the settings each run was started with. Every change: [CHANGELOG](https://github.com/kts982/mcp-sap-gui/blob/master/CHANGELOG.md).
+**0.7.0** brings rules per SAP system. One file says where the assistant may work, which transactions it may start there, and whether a save is asked about or refused: a trial system open, saves refused on another, production not at all. An administrator can set such rules for every user of a PC, and `--show-policy` prints what a start would run with. The assistant no longer acts on a window below an open popup, and the checks of element IDs and of the command field are stricter. What to check when you update, and every change: [CHANGELOG](https://github.com/kts982/mcp-sap-gui/blob/master/CHANGELOG.md).
 
 ## Contributing
 

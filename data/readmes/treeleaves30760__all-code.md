@@ -50,13 +50,13 @@ and if a session is killed before it can, the next `alc` command does it.
 ```sh
 alc --codex claude --model gpt-6-luna --effort low   # this run only
 alc --codex claude --context max                     # up to 872K; spends plan limits faster
-alc --codex opencode                                 # or pi, copilot, goose, qwen, kimi
+alc --codex opencode                                 # or pi, copilot, goose, qwen, kimi, kilo, aider
 alc codex                                            # Codex CLI itself, on its own login
 ```
 
 The same `codex login` drives every agent alc launches, with no second key.
 Claude Code switches models mid-session; OpenCode, Pi, Copilot CLI, Goose, Qwen
-Code and Kimi Code CLI pick one at launch.
+Code, Kimi Code CLI, Kilo CLI and Aider pick one at launch.
 
 alc supports Codex CLI **0.177.3 or newer** and follows Codex forward as it adds
 models, rather than keeping older releases working: `codex update` upgrades it.
@@ -101,6 +101,8 @@ Google's Antigravity CLI runs as itself: `alc agy` launches it on its own
 Google login, which alc never reads. Antigravity's terms forbid other tools
 from signing in with that login, so any other agent on it is refused;
 `alc claude --with-agy` lets Claude Code hand tasks to agy over MCP instead.
+Gemini CLI (`alc gemini`) runs on `google` profiles pointing at Google's own
+address.
 
 → [Providers](https://treeleaves30760.github.io/all-code/providers) ·
 [Agents](https://treeleaves30760.github.io/all-code/agents) ·

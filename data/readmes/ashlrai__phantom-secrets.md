@@ -10,10 +10,10 @@ Phantom Secrets replaces managed secrets in `.env` with `phm_` placeholders. Age
 [![CI](https://img.shields.io/github/actions/workflow/status/ashlrai/phantom-secrets/ci.yml?style=for-the-badge&label=CI&logo=github&labelColor=0b0b14)](https://github.com/ashlrai/phantom-secrets/actions/workflows/ci.yml)
 <!-- fresh:begin readme-release-badges -->
 [![Verified GitHub release](https://img.shields.io/badge/verified_GitHub_release-v0.8.11-2f81f7?style=for-the-badge&labelColor=0b0b14)](https://github.com/ashlrai/phantom-secrets/releases/tag/v0.8.11)
-[![Source version](https://img.shields.io/badge/source_version-v0.8.25-f5a623?style=for-the-badge&labelColor=0b0b14)](CHANGELOG.md#0825---2026-12-17)
+[![Source version](https://img.shields.io/badge/source_version-v0.8.26-f5a623?style=for-the-badge&labelColor=0b0b14)](CHANGELOG.md#0826---2026-12-19)
 <!-- fresh:end -->
 
-The independently verified GitHub release is `v0.8.11`. Source version `0.8.25` is the release candidate and is not yet a verified public release.
+The independently verified GitHub release is `v0.8.11`. Source version `0.8.26` is the release candidate and is not yet a verified public release.
 
 [![Pinned toolchain: Rust 1.95](https://img.shields.io/badge/pinned_toolchain-Rust_1.95-CE412B?style=for-the-badge&logo=rust&labelColor=0b0b14)](rust-toolchain.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&labelColor=0b0b14)](LICENSE)
@@ -387,6 +387,8 @@ After a hosted deployment is commissioned and accepted, its read-only team
 dashboard is designed to show team memberships and member lists.
 
 ## Command Reference
+
+Global flags work on every command: `-v`/`--verbose` enables debug logging, `--debug` also prints each error's numbered causes and a stack backtrace (the default `Error:` / `Caused by:` output stays short), `-q`/`--quiet` suppresses progress from `exec`, `wrap` and `unwrap`, and `--json` selects machine-readable output where a command supports it. After a `--`, flags belong to the wrapped command.
 
 | Command | Description |
 |---------|-------------|

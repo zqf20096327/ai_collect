@@ -17,9 +17,9 @@ first screen. A guide takes you from connecting Claude Code to Undo.
 
 <div align="center">
 
-[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.12.0)
-[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.12.0)
-[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.12.0)
+[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.13.2)
+[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.13.2)
+[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.13.2)
 
 </div>
 
@@ -34,17 +34,17 @@ If this would make you trust an agent with your database, a ⭐ helps others fin
 ## Install
 
 - **macOS:** `brew install --cask createdbyadham/tap/litedb`, or download the
-  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.12.0/LiteDB_2.12.0_aarch64.dmg)
-  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.12.0/LiteDB_2.12.0_x64.dmg)
+  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.13.2/LiteDB_2.13.2_aarch64.dmg)
+  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.13.2/LiteDB_2.13.2_x64.dmg)
   .dmg. Signed and notarized by Apple.
 - **Windows:** Scoop (below), `winget install AdhamEhab.LiteDB` once its winget
   listing is approved, or download the
-  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.12.0/LiteDB_2.12.0_x64-setup.exe).
+  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.13.2/LiteDB_2.13.2_x64-setup.exe).
   The installer is not code-signed yet, so SmartScreen may warn: choose
   **More info**, then **Run anyway**.
-- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.12.0/LiteDB_2.12.0_amd64.AppImage),
-  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.12.0/LiteDB_2.12.0_amd64.deb)
-  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.12.0/LiteDB-2.12.0-1.x86_64.rpm).
+- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.13.2/LiteDB_2.13.2_amd64.AppImage),
+  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.13.2/LiteDB_2.13.2_amd64.deb)
+  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.13.2/LiteDB-2.13.2-1.x86_64.rpm).
 
 ```powershell
 scoop bucket add litedb https://github.com/createdbyadham/scoop-bucket
@@ -115,6 +115,11 @@ and on [Glama](https://glama.ai/mcp/servers/createdbyadham/LiteDB).
   saved scripts.
 - **Text to SQL** (`Ctrl/Cmd+K`), **Explain** and **Fix with AI**, with OpenAI,
   Anthropic, Gemini, any OpenAI-compatible endpoint, or Ollama on your machine.
+- **Ask Star** about your data in plain words. Star runs read-only queries,
+  shows every one with its rows, and answers. Names, emails and other personal
+  values are swapped for stand-ins on your computer before a model sees them.
+  That catches most personal data, not all of it, and Star is off on a
+  connection tagged production.
 - **Table editor**: edit cells, insert and duplicate rows, filter, follow
   foreign keys, edit JSON, copy rows as CSV, JSON, INSERT or Markdown.
 - **CSV, Excel and JSON files** open like a database, read-only, and save as a
@@ -142,6 +147,21 @@ including the two that were rejected, are in [`evals/README.md`](evals/README.md
 
 85.6% is good for a 7B model on reads, which are the easy case. That is why
 generated SQL never runs unattended: see [Write safety](docs/write-safety.md).
+
+**Ask Star** has its own: 48 hard questions over a clinic database of 28 tables
+and 92,000 rows, each asked three times. Half were sealed, their answers unread
+while Star was being improved. On that half, right answers out of 72:
+
+| | Before | After |
+| --- | ---: | ---: |
+| `qwen4-35b-a3b` | 62 (86.1%) | **69 (95.8%)** |
+| `qwen3.8-27b` | 63 (87.5%) | **69 (95.8%)** |
+
+No patient or staff name, email, phone number or record number was in any of
+the 1,078 requests sent for the two halves. Most of the misses were wrong
+answers stated as plainly as the right ones, which is why every answer shows
+its queries. 24 questions is a small set: the [method, the intervals and what
+they do not show](evals/README.md#hard-questions) are written down too.
 
 ## Compared honestly
 

@@ -28,7 +28,7 @@ subscriptions, API keys, or local models.**
 [![Maintainability](https://qlty.sh/gh/marcusquinn/projects/aidevops/maintainability.svg)](https://qlty.sh/gh/marcusquinn/projects/aidevops)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/2b1adbd66c454dae92234341e801b984)](https://app.codacy.com/gh/marcusquinn/aidevops/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-3.39.443-blue.svg)](https://github.com/marcusquinn/aidevops/releases)
+[![Version](https://img.shields.io/badge/Version-3.39.446-blue.svg)](https://github.com/marcusquinn/aidevops/releases)
 [![npm version](https://img.shields.io/npm/v/aidevops)](https://www.npmjs.com/package/aidevops)
 [![Homebrew](https://img.shields.io/badge/homebrew-marcusquinn%2Ftap-orange)](https://github.com/marcusquinn/homebrew-tap)
 
@@ -429,12 +429,15 @@ aidevops model-accounts-pool rotate PROVIDER   # Switch account immediately on r
 aidevops model-accounts-pool reset-cooldowns   # Clear cooldowns once limits recover
 aidevops stats                                 # 30-day usage summary (models|projects|costs|trend)
 ~/.aidevops/agents/scripts/observability-helper.sh efficiency --days 1 --learning
+~/.aidevops/agents/scripts/observability-helper.sh efficiency --days 1 --cache
 ```
 
 `observability-helper.sh efficiency` produces a local
 [usage and memory report](.agents/reference/observability.md); `--learning`
 checks retained signals for repeated corrections without publishing
-conversations or calling a model.
+conversations or calling a model. `--cache` shows [OpenCode 2 OpenAI cache
+reuse](.agents/reference/observability.md#openai-prompt-cache) and which
+parts of the prompt changed on requests with large uncached inputs.
 
 ### Autonomous operations
 

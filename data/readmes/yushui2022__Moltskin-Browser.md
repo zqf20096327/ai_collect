@@ -29,7 +29,7 @@
   <a href="#core-2-local-first-control-plane--automation">Local Control &amp; MCP</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="docs/API.md">API Reference</a> ·
-  <a href="#community">Community</a>
+  <a href="#community">Community &amp; WeChat Group</a>
 </p>
 
 </div>
@@ -46,7 +46,7 @@
 
 | Pillar | What Ships Out of the Box |
 | :--- | :--- |
-| **Patched Chromium `159` Kernel (`39/39`)** | 10 orthogonal C++ patches (`0001`–`0010`, `105` upstream files, `+6,032/-88` diff lines) — BrowserScan `100%`, CreepJS `0% Headless / 0% Stealth`, `rebrowser-bot-detector 16/16`, `20/20` multi-surface parity, and compliant external Widevine CDM loading (`39/39` live in shipped macOS `v1.0.15` DMG & `v115` kernel). |
+| **Patched Chromium `159` Kernel (`39/39`)** | 10 orthogonal C++ patches (`0001`–`0010`, `105` upstream files, `+6,034/-89` diff lines) — BrowserScan `100%`, CreepJS `0% Headless / 0% Stealth`, `rebrowser-bot-detector 16/16`, `20/20` multi-surface parity, and compliant external Widevine CDM loading (`39/39` live in shipped macOS `v1.0.15` DMG & `v115` kernel). |
 | **300+ OS Factory Fonts + Per-Window Variation** | Blocks host user-font leaks *without* collapsing into suspicious ~50-font minimal buckets (`macOS 300+129`, `Windows 92+210`, `Linux 34+21`) — real-world BrowserScan reports `313–331` authentic macOS fonts with unique per-profile hashes. |
 | **11,474 Coherent Hardware Pool (`0` Collisions)** | `5,964` macOS Apple Silicon (`M1`–`M5 Max`, 15 OS builds, 17 displays) + `5,510` Windows x64 (`14` Intel/NVIDIA/AMD GPUs, 5 Chrome Client Hint versions) using market-share weights & **sampling without replacement** (`0` collisions across 567 macOS & 1,000 Windows profiles). |
 | **Global Template + 2,000-Row Safe Migration** | Configure coherent random hardware + fixed anti-detect recipe once across Single Create, Batch Create, and Table Import (Excel / CSV / JSON / AdsPower / BitBrowser) with `external_id` idempotent retries and per-row transactions. |
@@ -538,7 +538,7 @@ uv run python chromium/run_native_acceptance.py \
 ```text
 Moltskin/
 ├── chromium/                 # Pinned Chromium 159.0.8154.59 build, rebase, SLA & native acceptance scripts
-│   └── patches/              # 0001..0010 (10 orthogonal C++ subsystem patches, 105 Chromium files, +6,032/-88 diff lines)
+│   └── patches/              # 0001..0010 (10 orthogonal C++ subsystem patches, 105 Chromium files, +6,034/-89 diff lines)
 ├── moltskin/
 │   ├── _chromium/            # Namespaced standalone kernel catalog & helpers shipped inside Python packages
 │   ├── _platforms/           # Host OS process, window & directory-lock adapters (macOS / Windows / Linux)
@@ -555,19 +555,28 @@ Moltskin/
 
 Moltskin warmly welcomes contributors and collaborative development via [GitHub Issues](https://github.com/yushui2022/Moltskin-Browser/issues) and Pull Requests — the project is gradually transitioning toward **community-driven development and maintenance**.
 
+Welcome to join the **Moltskin Browser WeChat Group (`Moltskin浏览器开发群`)** to discuss fingerprint configurations, multi-account / AI agent workflows, development, and feedback (valid through **Dec 26, 2026**; if the QR code has expired, please open a [GitHub Issue](https://github.com/yushui2022/Moltskin-Browser/issues) for the latest invite):
+
+<p align="center">
+  <img src="docs/wechat-group-qr.png" width="240" alt="Moltskin Browser WeChat Group QR Code">
+</p>
+
+> **Community Guidelines**: The WeChat group is strictly for open-source technical discussion (Chromium patches, fingerprint isolation, MCP/Agent integration, and bug reports). Buying/selling accounts, advertising proxies/VPNs, peddling paid third-party repacks, or discussing abusive/unlawful usage is strictly prohibited and will result in immediate removal. Official maintainers never solicit fees via private messages.
+
 Thanks to the [LINUX DO](https://linux.do) community for open-source discussion and feedback.
 
 ---
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MIT License — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [TRADEMARK.md](TRADEMARK.md).
 
 ---
 
 ## Disclaimer & Compliance Notice
 
-1. **Research & Testing Use**: Moltskin is developed for browser privacy engineering research, multi-environment QA testing, and legitimate automation workflows.
-2. **Regulatory Compliance**: Do not use this software in violation of applicable local laws or regulations (including unauthorized use within Mainland China or against systems operating within Mainland China). Moltskin is a local browser environment manager and **does not include or provide any VPN, proxy, or network circumvention service**.
-3. **No Warranty**: Provided `"AS IS"` without warranty of any kind. Users are solely responsible for complying with applicable laws and third-party terms of service.
-4. **Free & MIT Open-Source Notice**: This project charges no fees and is intended for learning, researching, and advancing the role of AI in social media operations, e-commerce, and related fields. It is fully licensed under the **MIT License**; any commercial use, repackaging, or monetization by third parties has no affiliation with this project or its maintainers.
+1. **Technical Neutrality & Lawful Use**: Moltskin is a free, MIT-licensed open-source project built for browser privacy engineering research, multi-environment QA testing, and compliant AI/automation workflows.
+2. **Regulatory Compliance & No Network Services**: Do not use this software in violation of applicable local laws or regulations (including unauthorized use within Mainland China or against systems operating within Mainland China). Moltskin is a local browser environment manager and **does not include or provide any VPN, proxy, or network circumvention service**.
+3. **No Warranty & User Responsibility**: Provided `"AS IS"` without warranty of any kind. Users are solely responsible for complying with applicable laws and third-party terms of service.
+4. **Trademark Isolation & Unofficial Commercial Distributions**: The **MIT License** applies to the source code only and **does not grant rights to the `Moltskin` name, logo, or official endorsement** (see [TRADEMARK.md](TRADEMARK.md)). Third parties who commercially use, modify, repackage, or monetize derivatives must use their own brand name and icon, clearly disclose that their distribution is unofficial, and assume sole legal, security, and support responsibility — such third-party activities have **no affiliation** with this project or its maintainers.
+5. **Official Release Channel & Binary Verification**: The sole official open-source distribution channel is [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases). Official macOS builds are Apple Developer ID signed & notarized, and desktop releases ship with `SHA-256` checksums. Do not trust unsigned, checksum-mismatched, or paid third-party repacks; maintainers do not provide support or warranty for unofficial builds.

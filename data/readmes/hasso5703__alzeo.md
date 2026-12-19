@@ -6,6 +6,8 @@ One command turns a DGX Spark into a private AI server.
 
 <p align="center"><a href="https://alzeo.ai">Website</a> · <a href="docs/README.md">Documentation</a> · <a href="https://github.com/hasso5703/alzeo/releases">Releases</a> · <a href="https://github.com/hasso5703/alzeo/discussions">Discussions</a></p>
 
+<p align="center"><a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/pull%20requests-welcome-brightgreen?style=for-the-badge" alt="Pull requests welcome"></a></p>
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/tour-still.webp">
@@ -13,13 +15,10 @@ One command turns a DGX Spark into a private AI server.
   </picture>
 </p>
 
-## See it in 49 seconds
-
-https://github.com/user-attachments/assets/dce6294e-4fbd-4337-a0e6-360d552eaf29
-
-Everything in it ran on one DGX Spark and was filmed from its own cockpit: the agent wrote its service and ran
-its test on the 27B, Qwen-Image 2.1 made the image in 40 steps and MiniMax-H3 the video with its sound in
-25 min 51 s, sped up where the pill says so. It was filmed when the project had seven lanes and was named dgx-spark-qwen38.
+<a id="see-it-in-49-seconds"></a>An older tour: [a 49-second video of the cockpit](https://github.com/user-attachments/assets/dce6294e-4fbd-4337-a0e6-360d552eaf29), filmed on 17 October 2026, when
+the project had seven lanes and was named dgx-spark-qwen38. Everything in it ran on one DGX Spark: the agent wrote
+its service and ran its test on the 27B, Qwen-Image 2.1 made the image and MiniMax-H3 the video with its sound. The
+cockpit and the lanes have grown since.
 
 <details>
 <summary>What the tour shows, scene by scene</summary>
@@ -79,6 +78,53 @@ GitHub: to trust GitHub alone, run `curl -fsSL https://raw.githubusercontent.com
 <a id="️-the-gb10-unified-memory-trap-read-this-before-changing-anything"></a>The GB10 unified-memory trap: SGLang's accounting misses 25-40 GB of transient allocations, and a pool pushed to zero freezes the box until a power cycle. Read [the unified-memory trap](docs/gb10-memory.md) before changing anything.
 
 <a id="your-choices-and-how-they-combine"></a>Every requirement, what a run installs, what an update does and every choice: [Install and update](docs/install.md).
+
+## Now building
+
+**A lossless engine for Mistral 5 Nano on the DGX Spark. No quantization added:** the weights are Mistral's
+checkpoint exactly as published, and every activation keeps its original precision. The speed comes from kernels
+written for the GB10 chip and from multi-token prediction, whose drafts the full model checks before a token is
+kept, so the answers stay the model's own. Every change is proven token by token against the original engine (its
+KL divergence stays at the noise floor). On the reference box on 19 December 2026, one stream, multi-token prediction of
+depth 2 (MTP 2) on both engines: 44.1 tokens/s greedy and 41.8 with Mistral's sampling (temperature 1), against
+29.4 and 27.9 for the stock engine. Work in progress, not yet a lane.
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/img/nano-engine-still.svg"><img src="docs/img/nano-engine.svg" width="720" alt="Bar chart, one stream on one DGX Spark, Mistral 5 Nano with multi-token prediction of depth 2 on both engines: greedy, the stock engine 29.4 tokens per second and Alzeo's engine 44.1; with Mistral's sampling, 27.9 and 41.8. Lossless, no quantization added, measured on 19 December 2026."></picture></p>
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/img/nano-kernels-still.svg"><img src="docs/img/nano-kernels.svg" width="720" alt="What makes it fast, every piece of it lossless: Alzeo BF16 GEMV, Alzeo MXFP8 W8A8 GEMV, Alzeo lossless compressed GEMV, Alzeo GDP prefill, Alzeo 3-token MTP plans, Alzeo exact router, fused MTP draft graph, frequent-token drafts."></picture></p>
+
+## Coming next
+
+New models and features being brought to the box. Each model ships as a lane once it is measured on the reference
+box, like every lane below.
+
+**Pull requests are welcome**, for any line below or anything else that makes Alzeo better: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
+
+| Model | Status | What it will bring |
+|---|---|---|
+| **Mistral 5 Nano** (Mistral AI and NVIDIA, 95B with 7B active) | ![Status: in progress](https://img.shields.io/badge/status-in%20progress-orange?style=for-the-badge) | A dedicated engine for the DGX Spark's GB10 chip, lossless: the original weights at their original precision, run by kernels written for this chip, with multi-token prediction. |
+| **Muse Glimmer 1.5** (Meta, 30B, text, images and video in) | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | A lane for coding and agents, with its own draft model, measured on the reference box before it ships. |
+| [**Nemotron-Labs Cascade 3**](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) (NVIDIA, 30B MoE with 3B active) | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | A lane for coding and agents, built for its hybrid Mamba–MoE–attention architecture, with tool calling and a 1M-token context, measured on the reference box before it ships. |
+| **Granite Docling V2** (IBM, 2B, documents) | ![Status: in progress](https://img.shields.io/badge/status-in%20progress-orange?style=for-the-badge) | A second engine for the OCR lane: each page read with its layout, tables, formulas and pictures, exported to Markdown, HTML or JSON. |
+| **GLM-5.3-Flash** (Z.ai, 321B with 18B active) | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | Tested on one Spark in a 3-bit build, and in NVFP4 split across two Sparks. |
+| **LFM3-Audio-2B** (Liquid AI, speech in and out) | ![Status: studying](https://img.shields.io/badge/status-studying-yellow?style=for-the-badge) | Spoken questions and spoken answers, once an engine serves its speech output on the Spark. |
+
+And on the box itself:
+
+| Feature | Status | What it will bring |
+|---|---|---|
+| **Better authentication** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | One key for each user, with roles and sessions, managed from the cockpit. |
+| **What's new in each update** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | The cockpit shows what a new release changes, right where it says an update is out, before you update. |
+| **Update in one click** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | Update the box from the cockpit, once its sudo step is safe enough to start from a web page. |
+| **Start at boot, lane by lane** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | Choose which lane starts when the box boots, or none, from the cockpit. |
+| **One model across two Sparks** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | One model split across two boxes over their ConnectX-7 link, a beta proven by owners of two Sparks. |
+| **LoRA adapters** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | A supported way to add a LoRA adapter to a lane, which updates keep. |
+| **Talk to the agent** | ![Status: studying](https://img.shields.io/badge/status-studying-yellow?style=for-the-badge) | Speak to the agent in the cockpit and hear its answers, through the speech lane. |
+| **Podman and quadlet** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | The same pinned commands in Podman containers, for boxes without Docker. |
+| **A GB10 optimizer** | ![Status: studying](https://img.shields.io/badge/status-studying-yellow?style=for-the-badge) | System settings for the GB10 chip, each one measured on the reference box and reversible. |
+| **A complete contributor kit** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | Everything needed to develop Alzeo the way it is built: the project's rules for pull requests written with an AI agent, the setup, which tests to run for a change, and how to measure it on a box. |
+| **A public roadmap kept current** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | One page that says what is being worked on and what comes next, updated with each release. |
+| **A community GB10 matrix** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | A table of GB10 machines (maker, OS, measurements) filled from owners' reports. |
 
 ## Lanes
 

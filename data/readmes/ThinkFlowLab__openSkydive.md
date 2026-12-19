@@ -15,6 +15,7 @@ https://github.com/user-attachments/assets/86c48cc8-d33d-4a9b-8b21-6c6cd51c13e8
 <p align="center">
   <b><a href="#download">Download</a></b> ·
   <a href="#what-it-can-do">Demos</a> ·
+  <a href="#openskydive-vs-traditional-computer-use-agents">vs. traditional agents</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#openskydive-vs-openai-skydive">Compare with OpenAI Skydive</a> ·
   <a href="#frequently-asked-questions">FAQ</a> ·
@@ -44,7 +45,16 @@ https://github.com/user-attachments/assets/86c48cc8-d33d-4a9b-8b21-6c6cd51c13e8
 | --- | --- |
 | macOS 14 or later, Apple silicon | Drag openSkydive to Applications and open it. The app is not signed with an Apple Developer ID yet, so macOS blocks it once: choose **Open Anyway** in System Settings → Privacy & Security. |
 | Windows x64 | SmartScreen warns because the installer is unsigned. Choose **More info → Run anyway**. |
-| Linux x64 | `sudo apt install ./openSkydive-Linux.deb`. It needs an X11 session and a system whose python3 is 3.12, such as Ubuntu 24.04. [More on Linux](docs/linux.md) |
+| Linux x64 | `sudo apt install ./openSkydive-Linux.deb`. It needs an X11 session and a system whose python3 is 3.11 to 3.14, such as Ubuntu 24.04 or 26.04 or Debian 12 or 13. [More on Linux](docs/linux.md) |
+
+Check a download against the latest release's
+[SHA256SUMS](https://github.com/ThinkFlowLab/openSkydive/releases/latest/download/SHA256SUMS): save it next to
+the installer and run `sha256sum -c --ignore-missing SHA256SUMS` (macOS:
+`shasum -a 256 -c --ignore-missing SHA256SUMS`). `--ignore-missing` skips the installers for the other systems,
+which you did not download. On Windows, run
+`Get-FileHash openSkydive-Windows-setup.exe -Algorithm SHA256` in PowerShell and compare the hash it prints
+with the `openSkydive-Windows-setup.exe` line in `SHA256SUMS`. The comparison ignores case:
+`Get-FileHash` prints capital letters and `SHA256SUMS` has small letters.
 
 [All releases](https://github.com/ThinkFlowLab/openSkydive/releases) · [Run from source](#run-from-source) · [Build the installers yourself](docs/building.md)
 
@@ -58,11 +68,66 @@ and screenshots, then clicks and types through those drivers. You pick the model
 Its harness is described in [Towards Hyper Agents for Long-Horizon Computer Use](https://arxiv.org/abs/2611.36988)
 (Yu et al., 2026).
 
+## openSkydive vs. traditional computer-use agents
+
+A traditional computer-use agent calls the model once for every click or keystroke: take a screenshot, ask the
+model, act, and again. openSkydive's agent can carry out several steps in one model call, and with the
+[local model](#the-agent-and-the-local-model-opt-in) installed it clicks a moving target by itself. Below, the left
+side is openSkydive's classic agent ([v1](docs/jiuwen-agent.md#the-classic-agent-v1)), which works the traditional
+way. The right side is openSkydive's agent. Both use Claude Haiku 5.5 through OpenRouter.
+
+<p align="center"><img src="assets/demo/vs-click-test.gif" width="100%" alt="Side by side on Linux: the traditional agent clicks a moving blue square 10 times in one minute, openSkydive 218 times."></p>
+
+<p align="center"><sub>Click the blue square every time it moves. In one minute: 10 clicks for the traditional agent, 218 for openSkydive. Sped up 3.5 times. In repeated runs on Linux: 11 to 13 against 199 to 221.</sub></p>
+
+<p align="center"><img src="assets/demo/vs-inbox.gif" width="100%" alt="Side by side on macOS: both agents archive the unread tickets in a 40-ticket inbox; openSkydive finishes first."></p>
+
+<p align="center"><sub>Archive every unread ticket in a 40-ticket inbox. openSkydive: 57 seconds and 11 model calls. The traditional agent: 98 seconds and 18 model calls. One run each, sped up. Over repeated runs the gap changes, and on macOS it closes: see Benchmarks.</sub></p>
+
+More runs and the method are in [Benchmarks](docs/benchmarks.md#results-at-a-glance).
+
 ## What it can do
+
+These are recordings of the real agent with Claude Haiku 5.5 through OpenRouter. Parts are sped up, and the key
+moments are held and enlarged. In some takes the recording script answered the agent's question in the person's
+place.
+
+<table>
+  <tr>
+    <th width="50%">Say what you want done</th>
+    <th width="50%">Ask before paying</th>
+  </tr>
+  <tr>
+    <td><img src="assets/demo/real-hotkey-form.gif" width="100%" alt="Option+Space opens the bar, the task is typed, the screen edge turns blue while the agent fills in a form, and it asks before it submits."></td>
+    <td><img src="assets/demo/real-ask-first.gif" width="100%" alt="The agent fills in a supplier payment and asks Pay invoice INV-2041 before it presses Pay now."></td>
+  </tr>
+  <tr>
+    <td>Press ⌥Space and type the task. The screen edge is blue while the agent works and amber while it waits for you.</td>
+    <td>Before it pays, sends or deletes, the agent asks and waits for your answer.</td>
+  </tr>
+  <tr>
+    <th>Touch the mouse to pause</th>
+    <th>Driven by Claude Code over MCP</th>
+  </tr>
+  <tr>
+    <td><img src="assets/demo/real-pause-stop.gif" width="100%" alt="The person moves the mouse, the agent pauses, resumes when asked, and Esc Esc stops it."></td>
+    <td><img src="assets/demo/real-mcp.gif" width="100%" alt="Claude Code fills in a form through openSkydive's MCP tools, and Esc Esc stops its second task."></td>
+  </tr>
+  <tr>
+    <td>Move the mouse or press a key and the agent pauses. Resume when you are ready. Esc Esc stops it.</td>
+    <td>Claude Code starts tasks through openSkydive's MCP tools. Esc Esc stops them too.</td>
+  </tr>
+</table>
+
+<p align="center"><img src="assets/demo/real-everyday.gif" width="100%" alt="Five everyday tasks on Linux: archive unread mail, work out 12 times 7 in a calculator, fill in and submit a form, download a report when it is ready, and draw and drag on a whiteboard."></p>
+
+<p align="center"><sub>Not just clicking squares: an inbox, a calculator, a form, a report download and a whiteboard, on Linux. Sped up.</sub></p>
+
+### Longer workflows (scripted)
 
 Each clip is a short slice of a long workflow from [OSWorld 2.0](https://osworld-v2.xlang.ai/), a benchmark of
 computer-use tasks. These are scripted demos. The steps play from a script in `scripts/demo-grid/`. The pill is drawn
-larger than in the app so it stays readable. Recordings of the real agent will replace them.
+larger than in the app so it stays readable.
 
 <table>
   <tr>
@@ -199,6 +264,12 @@ Details for OpenAI Skydive are from OpenAI's [access guide](https://learn.chatgp
   [How sure is "asks first"?](#how-sure-is-asks-first)
 - **Stop and pause.** Esc Esc stops the task. Touching the mouse or keyboard just before the agent acts pauses
   it.
+- **Change course mid-task.** Type in the panel while it works ("not 30, make it 20") and press Enter: the agent
+  reads it before its next step. Clicking and typing in the panel is using the mouse and keyboard, so the agent
+  usually pauses meanwhile: press Resume once you have sent it. A question open then is withdrawn and asked again
+  only if still needed, and so is a guide's pointers. Words the agent did not get to before it finished come back
+  to the box. Retry, a follow-up and the history keep the changes it read. The classic agent cannot do this and
+  says so: stop it and start again.
 - **Any model.** OpenRouter, Anthropic, OpenAI, Google, Ollama, LM Studio, or any OpenAI-compatible server.
 - **MCP server.** Claude Code, Codex, Cursor and other MCP clients can start tasks that show in the overlay.
 - **Three looks.** A pill at the top of the screen, a menu bar popover, or Beebou the mascot in a corner.
@@ -263,9 +334,11 @@ the keychain. The TypeScript, Rust and Python tests all check the same contract,
 
 The screen's edge glows blue while the agent works, and amber when it needs you.
 
-If you touch the mouse or keyboard just before the agent clicks or types, it pauses. The bar says so, and
+If you touch the mouse or keyboard while the agent works, it pauses within a moment. The bar says so, and
 **Resume** (or ⌘P in the panel) continues. What you pressed to start the task or to resume doesn't count, and neither do
-the agent's own clicks. Turn it off in Settings → Privacy and safety.
+the agent's own clicks. While the agent is in the middle of one of its own steps, your input cannot be told apart from
+its clicks and keys: if you keep going, it pauses once that step ends; to stop it at once, press **Esc Esc**. Turn it
+off in Settings → Privacy and safety.
 
 ### Notes for one app
 
@@ -461,6 +534,10 @@ in Settings → Updates → *Check for updates*.
 - **Run logs** of the agent stay on your computer: one JSONL file per task, the latest 20, in the `runs` folder of
   openSkydive's application data (`~/Library/Application Support/dev.thinkflowlab.openskydive/runs` on macOS). They hold timings and step kinds, not your task, window titles, trees or code; typed
   text only by its length. `OPENSKYDIVE_RUN_LOGS=off` turns them off.
+- **The local eye** (off unless `OPENSKYDIVE_EYE=on`, from a checkout) runs on your computer: the window pictures
+  it reads for `run_plan`'s `looks` checks are not sent anywhere by it. Its files (GUI-Owl-1.5-2B, about 4.3 GB)
+  are downloaded by you from huggingface.co, never by openSkydive, and the bridge keeps links to them and a record
+  of their hashes in `~/.cache/openskydive/eye`. See [the eye](docs/local-model.md#the-eye-optional).
 - **Text recognition on Linux** (`watch_and_click` and `locate`'s check, with the `local-ocr` extra) runs on your
   computer (RapidOCR); the window pictures it reads are not sent anywhere by it. The text it finds is used as the
   driver's own recognition is on macOS and Windows: in the answers the agent's model gets.
@@ -472,8 +549,29 @@ in Settings → Updates → *Check for updates*.
   screen at that window's place with Windows.Graphics.Capture, into a named mapping of your login session that
   other users cannot open, and needs no permission; Windows draws a yellow border around the captured screen
   while it runs.
+- **Other agents through MCP** (off until you turn on *Let other agents use openSkydive (MCP)*) talk to the app
+  through a socket on 127.0.0.1. Whatever they get also goes to their own model provider. Of a task any agent
+  started, every connected agent gets the step titles, the question a step waits on, why the task paused, and the
+  summary or failure. Step titles and reasons are written from what is on your screen, so they can name what is
+  there. An agent that drives also gets the screenshots and text its own steps return. openSkydive's MCP server
+  takes keys and paths out of those titles, questions, reasons, summaries and failures, but only the paths: a
+  path in your user folder becomes `~` plus the rest (`~/Documents/Q3 report.pdf` still names the folder and
+  file), and any other path keeps its last part (`…/plan.txt`). Your name anywhere else, such as in a window
+  title or an email address on screen, goes out as it is. A program that reads the app's token and talks to the
+  socket itself gets the full paths. Of a task you
+  started yourself, an agent learns only that the task is working, waiting for you, paused or over. No agent gets
+  the picture or window text shown with a question, where a guide mark sits on your screen, what voice heard, or
+  the keys you use.
 - **The update check** is one GET request to `api.github.com` for the latest release, at launch and once a
   day, with a generic user agent and nothing else about you. Turn it off in Settings → Updates.
+- **Start at login** is in Settings → Appearance and is off by default. Turning it on adds a login item for your
+  account only, and turning it off removes it. On Windows the item is the value `openSkydive` under
+  `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. Where Windows already has the key
+  `HKEY_CURRENT_USER\...\Explorer\StartupApproved\Run`, which Task Manager's "Startup apps" reads, turning it on
+  also writes a value `openSkydive` there that marks the item enabled; that value stays after you turn it off. On
+  macOS it is the file `~/Library/LaunchAgents/openSkydive.plist`, on Linux the file
+  `~/.config/autostart/openSkydive.desktop`. Nothing about it is stored in openSkydive's own files or sent
+  anywhere.
 - **Voice** on macOS is turned into text by the system speech recogniser on your Mac only. If your language
   cannot be recognised on the Mac, voice is off and nothing is sent. On Windows it uses the webview's speech
   recognition, which may send your audio to Microsoft; type instead to keep it local. On Linux, voice works
@@ -550,7 +648,8 @@ scripts/build-linux.sh      # Linux: a .deb package
 ```
 
 On Windows, in PowerShell: `scripts\build-exe.ps1`. Each build includes the agent. GitHub builds all three
-every night from `main`, and a `v*` tag publishes them as a release.
+every night from `main`. A `v*` tag creates a draft release with the installers and `SHA256SUMS`, and a
+maintainer publishes it from the Releases page.
 [Options, signing and what each package needs](docs/building.md)
 
 ## How it is built
@@ -604,7 +703,7 @@ from [CITATION.cff](CITATION.cff).
   author  = {Yuan, Kai and Wang, Hongxing},
   title   = {{openSkydive}: An Open-Source Desktop Overlay for Computer-Use Agents},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ThinkFlowLab/openSkydive}
 }
 ```

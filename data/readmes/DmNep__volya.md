@@ -62,7 +62,7 @@ volya
 
 (In PowerShell: `$env:VOLYA_BASE_URL = "http://127.0.0.1:8094/v1"`.)
 
-`run-qwen4.ps1` starts Volya against a local Strata server with Qwen4 on port 8094.
+Tasks can run in one session from a file: `volya --queue tasks.txt` takes one task per line (`#` starts a comment), `--queue @file.txt` takes the whole file as a single task. Every task sees the context of the previous ones.
 
 ## Slash commands
 
@@ -75,6 +75,8 @@ volya
 | `/session [number or name]` | list sessions or switch |
 | `/new [name]`, `/fork [name]` | new session; copy of the current one |
 | `/undo` | undo the last turn: files and history (needs `--undo`) |
+| `/copy` | copy the last answer to the clipboard |
+| `/remember [text]` | standing notes for every session |
 | `/compact` | ask the model to summarize and reset the context |
 | `/skills` | list skills |
 | `/probe`, `/trace` | check the current server; where the session trace is |

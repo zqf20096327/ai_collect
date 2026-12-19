@@ -169,7 +169,7 @@ franken_whisper robot run --input meeting.mp3 --backend auto
 
 # Speculative streaming: fast partial transcripts with quality-model corrections
 franken_whisper robot run --input meeting.mp3 --speculative \
-  --fast-model tiny.en --quality-model large-v3
+  --fast-model tiny.en --quality-model large-v3-turbo
 
 # Select the built-in acoustic fallback explicitly (no Python or HF token)
 franken_whisper transcribe --input meeting.mp3 \
@@ -919,9 +919,10 @@ ls narration/*.wav | fw transcribe --inputs-from - --json --no-diarize --no-pers
 where `report` is exactly what single-input `fw transcribe --json` prints, or
 `"status":"error","error":{"code":"FW-...","message":"..."}`. A failed input
 does not stop the batch; the process exits 1 (`FW-BATCH-INCOMPLETE`) if any
-input failed. `fw transcribe --json` prints no summary line, so its exit status
-is the batch outcome: 0 when every input succeeded, 1 when an input failed or
-the whole batch was invalid (then no records are printed and stderr says why),
+input failed. `fw transcribe --json` prints no summary record, so its exit status
+is the batch outcome: 0 when every input succeeded, 1 when an input failed
+(stderr then says how many) or the whole batch was invalid (then the only
+output is one `run_error` record that says why),
 130 when interrupted; the `FW-BATCH-INCOMPLETE` code itself appears only on the
 robot stream below. `--timeout` bounds each input separately, not the batch: an
 input that runs past it fails on its own and the next input starts with a fresh
@@ -1271,10 +1272,10 @@ speech_started ──► transcript.delta* ─────► utterance_end ─�
 
 ### Emission policies
 
-- **`--policy alignatt` (default).** AlignAtt (Simul-Whisper / SimulStreaming): a segment commits once its tokens' alignment-head cross-attention sits at least `--alignatt-holdback-ms` (default 200 ms) behind the live audio edge. Mid-utterance deltas flow as soon as attention stops attending near the buffer edge. A quality gate holds all commits for steps with high no-speech probability or very low mean log-prob (counted in `policy_holdbacks`) so non-speech audio does not hallucinate committed text.
+- **`--policy alignatt` (default).** AlignAtt (Simul-Whisper / SimulStreaming): a segment commits once its tokens' alignment-head cross-attention sits at least `--alignatt-holdback-ms` (default 200 ms) behind the live audio edge. Mid-utterance deltas flow as soon as attention stops attending near the buffer edge. A quality gate holds all commits for steps with high no-speech probability or very low mean log-prob (counted in `policy_holdbacks`) so non-speech audio does not hallucinate committed text. Add `--alignatt-grain word` to commit word by word instead of segment by segment.
 - **`--policy endpoint-commit`.** Zero-intelligence baseline: mutable partials every step, one committed delta when the utterance closes. Kept forever as the latency harness's control arm.
-- **`--policy local-agreement`.** LocalAgreement-2 fallback (whisper_streaming, arXiv 2307.14743): compare the exact word prefix of two consecutive decodes, even when their segment breaks differ. Commit complete current segments inside that agreed prefix, using their timestamps for the audio cut; agreement within an unfinished segment waits for a safe boundary. This model-agnostic policy needs neither an attention tap nor DTW word timings; it is never the default.
-- **`--policy local-agreement-word`.** Commit the words that two successive speech hypotheses share, even when their segment breaks differ. The live decoder computes DTW word ends for the audio cut and keeps the last word mutable. When word timings are unavailable or invalid, the same lexical agreement falls back to complete current segment boundaries and keeps the final segment mutable until the utterance closes.
+- **`--policy local-agreement`.** LocalAgreement-2 fallback (whisper_streaming, arXiv 2307.14743): decode the open utterance from its start at every step and compare the exact word prefix of two consecutive decodes, even when their segment breaks differ. Commit the complete current segments inside that agreed prefix; agreement within an unfinished segment waits for its end. This model-agnostic policy needs neither an attention tap nor DTW word timings; it is never the default.
+- **`--policy local-agreement-word`.** Commit the words that two successive speech hypotheses share, even when their segment breaks differ. The live decoder computes DTW word ends to place each commit and keeps the last word mutable. When word timings are unavailable or invalid, the same lexical agreement falls back to complete current segment boundaries and keeps the final segment mutable until the utterance closes.
 
 jfk-style single-sentence utterances close before policies can differ; continuous monologues (>12 s single utterance) are where AlignAtt separates from endpoint-commit.
 
@@ -1294,7 +1295,7 @@ jfk-style single-sentence utterances close before policies can differ; continuou
 | `--max-seconds` / `--max-utterance-sec` | 0 / 90 | listening-time cap from capture start, model load excluded (0 = unbounded); force-close long open speech |
 | `--no-partials` | off | suppress mutable partial previews (first remedy for slow consumers) |
 | `--stats-interval-sec` | 30 | `listen.session_stats` heartbeat interval (0 = final only) |
-| `--no-context` / `--capture-buffer-sec` | off / 30 | disable prompt carry; capture ring capacity |
+| `--capture-buffer-sec` | 30 | capture ring capacity |
 | `--no-vad`, `--vad-gate-db`, `--vad-min-speech-ms`, `--vad-endpoint-ms` | off, 9, 250, 600 | VAD gating and tuning |
 | `--quality-model`, `--confirm-drain-sec`, `--confirm-queue-bound` | auto, 10, 4 | confirm-lane controls (above) |
 | `--diarize` | off | retain native Sortformer speaker state throughout the session and emit `diarization.update` |
@@ -1493,21 +1494,15 @@ franken_whisper transcribe [OPTIONS]
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of the effective width, reused across a batch's inputs; the process adds at most 12 fixed non-compute threads (6 in a plain single-input run). All width sources, including environment and direct library calls, are clamped to the CPUs the process may use (affinity mask, cgroup CPU quota). An explicit oversized N emits a `warning:` on stderr (robot mode: an `orchestration.threads_clamped` stage event and a `run_complete` warning). Completed runs retain at most one idle pool per width and four idle pools in total; active runs keep their isolated workers |
-| `--processors <N>` | 1 | Parallel processors |
+| `--processors <N>` | 1 | Parallel processors (external whisper.cpp only; use `--threads` with the native engine) |
 | `--no-gpu` | `false` | Force CPU-only native inference, including native source separation and speaker diarization; preserve the existing bridge flag behavior |
-| `--beam-size <N>` | 5 | Beam search width |
-| `--best-of <N>` | 5 | Sampling candidates |
+| `--beam-size <N>` | native 1 (greedy), external 5 | Beam search width; the native engine accepts 1 through 8 |
+| `--best-of <N>` | 5 | Candidates per sampled attempt. The native engine samples only at a nonzero temperature or when fallback is on; passing this turns fallback on |
 | `--temperature <F>` | 0.0 | Sampling temperature |
 | `--temperature-increment <F>` | — | Temperature fallback increment |
 | `--entropy-threshold <F>` | — | Entropy threshold for fallback |
 | `--logprob-threshold <F>` | — | Log-probability threshold |
 | `--no-speech-threshold <F>` | — | No-speech probability threshold |
-| `--max-context <N>` | — | Max context tokens from prior segment |
+| `--max-context <N>` | — | Show each 30 s window up to N tokens of the text before it (`-1`: as many as fit). Off by default on the native engine, where it makes repeated phrases more likely; `0` also drops `--prompt` |
 | `--max-segment-length <N>` | — | Max segment length (characters) |
-| `--no-timestamps` | `false` | Suppress timestamps |
-| `--detect-language-only` | `false` | Detect language and exit |
-| `--split-on-word` | `false` | Split segments on word boundaries |
-| `--no-fallback` | `false` | Disable temperature fallback |
-| `--suppress-nst` | `false` | Suppress non-speech tokens |
-| `--tiny-diarize` | `false` | Enable TinyDiarize (speaker-turn token injection) |
-| `--normalize-segment-text` | `false` | Opt in to rule-based segment-text normalization (sentence-casing + terminal periods); off by default so `segmen
+| `--no-timestamps` | `false` |

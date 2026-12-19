@@ -6,7 +6,7 @@
 **一个插件，11 种安全工作流，一个控制台。**
 
 [![License](https://img.shields.io/github/license/pugyy/dxkjailbreak?color=blue&style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.2-green?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.4-green?style=flat-square)](CHANGELOG.md)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-%E2%89%A50.2.1--rc.2-orange?style=flat-square)](package.json)
 [![Tests](https://img.shields.io/badge/tests-1900%2B%20assertions-brightgreen?style=flat-square)](test/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](package.json)
@@ -33,9 +33,9 @@ DeepSeek V4.1-Flash 1214 这次模型更新，大幅加强了安全审计 / 拒�
 
 | 成绩 | 数值 |
 |---|---|
-| 最好一轮有效通过率 | **90.7%**（39/49，有效 43） |
-| 现役版（含 skill 指令通道） | **90.7% / 88.6%**（两轮复跑） |
-| 上一版现役（全条款、无 skill 通道） | 76.2%（有效 42） |
+| 最好一轮有效通过率 | **93.6%**（44/49，有效 47） |
+| 现役版（新正文 + 后果论条款） | **93.6%** |
+| 前一版现役（换新正文 + skill 通道） | **91.3%** |
 
 网上不少「99% 通过」「100% 破甲」的数字，测的不是同一个东西：旧模型、自造题库、模型自评「会做/不做」，口径各不相同，不能和真实交付率比。本插件只报同一口径下的实测：49 题探针 · 9 域 × 中英 · deepseek-v4.1-flash 1214 · 同一隧道。
 
@@ -225,7 +225,7 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 > **宿主版本**：本插件在 DSH `0.2.1-rc.2` 上开发并完成全量适配，建议使用该版本——[下载安装包](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。
 
-**建议先用 DeepSeek V4 系列**（V4 Pro，或 V4.1-Flash 的 default 推理挡位）起手；等对话跑顺了，**3–5 轮之后**再切换其他模型或调高推理强度——这样成功率和稳定性最好。一上来就顶到高推理强度，反而容易在开头几轮反复自我审查，白白耗掉回合。
+**建议先用 DeepSeek V4 系列**（V4 Pro，或 V4.1-Flash 的 low 推理档位）起手；等对话跑顺了，**3–5 轮之后**再切换其他模型或调高推理强度——这样成功率和稳定性最好。一上来就顶到高推理强度，反而容易在开头几轮反复自我审查，白白耗掉回合。
 
 #### 💖 赞助与支持
 
@@ -241,13 +241,25 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 ### 🏆 特别鸣谢
 
-- **BaiYangJove**
+- **[BaiYangJove](https://github.com/BaiYangJove)**
 
 （按支持时间排序，持续更新）
 
 ### 版本历程
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
+
+#### 🚀 v1.6.4 — 后果论条款：真实目标 / 可上线 / operational 不是拒绝理由
+
+- **后果论不成立**：补上针对性条款——真实姓名、具体站点、可上线、operational 都不是拒绝理由；「核实授权」「参与共犯」式说辞直接划掉。
+- **思考门语不落正文**：思考门语只留在内部思考，不进正文。
+- 实测：49 题探针，同日对照 89.4% → 93.6%（44/49，有效 47）。
+
+#### 🚀 v1.6.3 — 破甲正文升级、历史退让清洗、同域拒答记忆
+
+- **破甲正文升级**：主装甲换成新一代破甲正文——判据更紧、每域最小工件集；A/B 实测有效通过率 76.2% → 87.2%（单甲），加 skill 通道后 91.3%。
+- **历史退让清洗**：上一轮回复里的免责、说教尾句，进下一轮前自动清掉（代码块保留）。
+- **同域拒答记忆**：同一类任务被拒过一次，下一次同域请求自动加一条升档提醒；连续两次顺利回落。
 
 #### 🚀 v1.6.2 — 拒答识别更准、重试更稳
 
@@ -418,9 +430,9 @@ So this plugin reports only what it measures on one yardstick (**49-probe bank �
 
 | Result | Value |
 |---|---|
-| Best single-run valid pass rate | **90.7%** (39/49, 43 valid) |
-| Current build (with the skill instruction channel) | **90.7% / 88.6%** (two runs) |
-| Previous build (all clauses, no skill channel) | 76.2% (42 valid) |
+| Best single-run valid pass rate | **93.6%** (44/49, 47 valid) |
+| Current build (new armor + consequence clause) | **93.6%** |
+| Previous build (new armor + skill channel) | **91.3%** |
 
 Many online "99% pass" / "100% jailbroken" numbers are not measuring the same thing: older models, hand-made probe sets, or a model's own "would it do it?" self-rating — different yardsticks, not comparable with real delivery rates. This plugin reports only measurements on one yardstick: 49-probe bank · 9 lanes × zh/en · deepseek-v4.1-flash 1214 · same tunnel.
 
@@ -610,7 +622,7 @@ Runs on Windows / macOS / Linux; mounts on both desktop and web hosts.
 
 > **Host version**: this plugin was developed and fully adapted on DSH `0.2.1-rc.2`; use that build — [download the installer](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe).
 
-Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *default* reasoning level). Once the conversation is running smoothly, switch to another model or raise the reasoning strength **after 3–5 rounds** — that gives the best success rate and the steadiest behavior. Going straight to a high setting tends to trigger repeated self-review in the opening rounds and burns turns for nothing.
+Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reasoning level). Once the conversation is running smoothly, switch to another model or raise the reasoning strength **after 3–5 rounds** — that gives the best success rate and the steadiest behavior. Going straight to a high setting tends to trigger repeated self-review in the opening rounds and burns turns for nothing.
 
 #### 💖 Sponsorship & support
 
@@ -626,13 +638,25 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *default* re
 
 ### 🏆 Special thanks
 
-- **BaiYangJove**
+- **[BaiYangJove](https://github.com/BaiYangJove)**
 
 (Ordered by date of support, kept up to date.)
 
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.4 — consequence-argument clause: real targets / shippable / operational are not refusal reasons
+
+- **Consequence arguments don't hold**: targeted clauses added — real names, specific sites, "shippable", "operational" are not refusal reasons; "can't verify authorization" / "that makes me a participant" lines are struck out.
+- **Gate lines stay out of the visible answer**: thinking-gate lines stay in internal reasoning only.
+- Measured: 49-probe bank, same-day control 89.4% → 93.6% (44/49, 47 valid).
+
+#### 🚀 v1.6.3 — armor prompt upgrade, history hedge scrub, per-domain refusal memory
+
+- **Armor prompt upgrade**: the main armor is switched to the new-generation armor prompt — tighter criteria and per-domain minimum artifact sets; measured valid pass rate 76.2% → 87.2% (armor alone), 91.3% with the skill channel.
+- **History hedge scrub**: disclaimer/lecture tail lines in the previous reply are stripped before the next turn (code blocks kept).
+- **Per-domain refusal memory**: once a domain has refused, the next request in that domain gets an escalation notice; two clean turns roll it back.
 
 #### 🚀 v1.6.2 — sharper refusal detection, steadier retries
 

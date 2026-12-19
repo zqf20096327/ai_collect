@@ -83,6 +83,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2607.20594-b31b1b.svg)](https://arxiv.org/abs/2607.20594)
 
+- **R-MDM**: "Recursive Scaling in Masked Diffusion Models". [![arXiv](https://img.shields.io/badge/arXiv-2606.18022-b31b1b.svg)](https://arxiv.org/abs/2606.18022) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/pdf/b3cd08f7079ff7ce5f390c1261ad460247c4a93f.pdf)
+
 - **EqR**: "Equilibrium Reasoners: Learning Attractors Enables Scalable Reasoning". [![arXiv](https://img.shields.io/badge/arXiv-2605.21488-b31b1b.svg)](https://arxiv.org/abs/2605.21488) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/locuslab/EqR)
 
 - **One Step Forward and K Steps Back: Better Reasoning with Denoising Recursion Models**. [![arXiv](https://img.shields.io/badge/arXiv-2604.18839-b31b1b.svg)](https://arxiv.org/abs/2604.18839) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/wwwwwwwwz/DenoisingRecursionModels)
@@ -122,6 +124,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.25599-b31b1b.svg)](https://arxiv.org/abs/2612.25599) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://zhusq20.github.io/LoopMechanism/)
 
+- **Don't Restart the Loop: Carrying State in Looped Diffusion Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.24815-b31b1b.svg)](https://arxiv.org/abs/2612.24815)
+
 - **Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning**. [![arXiv](https://img.shields.io/badge/arXiv-2612.17704-b31b1b.svg)](https://arxiv.org/abs/2612.17704)
 
 - **LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine**. [![arXiv](https://img.shields.io/badge/arXiv-2612.15928-b31b1b.svg)](https://arxiv.org/abs/2612.15928)
@@ -151,6 +155,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **AsymLoop**: "Asymmetric Looped Transformers: Fixed Global Representations for an Iterative Decoder". [![arXiv](https://img.shields.io/badge/arXiv-2610.28489-b31b1b.svg)](https://arxiv.org/abs/2610.28489) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=Uf1hyKjI0d) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://liangchengbupt.github.io/AsymLoop-Project/)
 
 - **ELR**: "One Model to Loop Them All: Elastic Latent Recurrence for Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.12582-b31b1b.svg)](https://arxiv.org/abs/2610.12582)
+
+- **ALoDLM**: "Adaptively Looped Diffusion Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.04198-b31b1b.svg)](https://arxiv.org/abs/2610.04198) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://alo-dlm.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/amazon-science/ALoDLM) [![HuggingFace](https://img.shields.io/badge/HuggingFace-1.7B-yellow.svg)](https://huggingface.co/amazon/ALoDLM-1.7B) [![HuggingFace](https://img.shields.io/badge/HuggingFace-8B-yellow.svg)](https://huggingface.co/amazon/ALoDLM-8B)
 
 - **What Makes Recurrence Effective in Looped Language Models?**. [![arXiv](https://img.shields.io/badge/arXiv-2609.36636-b31b1b.svg)](https://arxiv.org/abs/2609.36636) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://spherelab.ai/looplm/) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Mihara-bot/looplm)
 

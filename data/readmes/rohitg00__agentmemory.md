@@ -18,7 +18,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,400+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,500+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
@@ -417,7 +417,7 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md).
 - **Opt-in OpenRouter reasoning recovery.** Set `OPENROUTER_INCLUDE_REASONING=true` to recover complete, schema-validated XML answers when `message.content` is blank.
 - **Accurate viewer and routine validation.** Available internal engine services render green in the viewer, health checks read live SDK connection state, and invalid routine payloads return HTTP 400.
 
-[Upgrade notes and changes](CHANGELOG.md#0938--2026-12-18).
+[Upgrade notes and changes](CHANGELOG.md#0938--2026-12-19).
 
 <h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
 
@@ -733,7 +733,7 @@ The Orca plugin gives every agent Orca launches agentmemory's MCP tools, and add
 orca plugin install https://github.com/rohitg00/agentmemory/tree/main/integrations/orca
 ```
 
-If the server isn't running, open a local workspace and press Start agentmemory in the panel, or run `npx -y @agentmemory/agentmemory` yourself. The button needs the default Server URL. Automatic capture comes from each agent's own hooks, so run `agentmemory connect <agent> --with-hooks` for the agents you launch in Orca. For an agent without hooks, turn on the plugin's Capture agent tool calls setting. Full guide: [`integrations/orca/`](integrations/orca/).
+If the server isn't running, open a local workspace and press Start agentmemory in the panel, or run `npx -y @agentmemory/agentmemory@latest` yourself. The button needs the default Server URL. Automatic capture comes from each agent's own hooks, so run `agentmemory connect <agent> --with-hooks` for the agents you launch in Orca. For an agent without hooks, turn on the plugin's Capture agent tool calls setting. Full guide: [`integrations/orca/`](integrations/orca/).
 
 ### Rex (terminal plugin)
 
@@ -1386,4 +1386,4 @@ Pass `agentId` in the JSON body for `/agentmemory/search` and `/agentmemory/smar
 
 Per-call override: `POST /agentmemory/session/start` and `POST /agentmemory/remember` accept an `agentId` in the request body that takes precedence over `AGENT_ID`. This is useful for runtimes routing many roles through one server process. The MCP `memory_save` tool exposes the same `agentId` field, the standalone stdio server forwards both `agentId` and `project`, and saved memories carry `agentId` into the search index, so agent-scoped search covers memories as well as observations.
 
-In shared mode, a call without an explicit agent or default `AGENT_ID` can use unscoped 
+In shared mode, a call without an explicit agent or default `AGENT_ID` can use un

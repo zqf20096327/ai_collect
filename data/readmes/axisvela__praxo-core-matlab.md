@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `PRAXO-CORE` |
 | Registry | [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185166-praxo-core) |
 | Install | `File Exchange entry 185166` |
-| Current version | `0.15.0` |
+| Current version | `0.17.0` |
 | Registry publication | published |
-| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.15.0; MATLAB runtime unverified |
-| Canonical source tag | [`matlab/v0.15.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.15.0) |
+| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.17.0; MATLAB runtime unverified |
+| Canonical source tag | [`matlab/v0.17.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.17.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/matlab/ |

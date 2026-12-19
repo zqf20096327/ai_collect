@@ -6,7 +6,11 @@
 
 ### Turn any long video into Shorts, Reels and TikToks — on your own PC
 
-**[🌐 clipmint.dev](https://clipmint.dev/)** &nbsp;·&nbsp; **[⬇ Download](https://clipmint.dev/#download)**
+**[🌐 clipmint.dev](https://clipmint.dev/)** &nbsp;·&nbsp; **[⬇ Download](https://clipmint.dev/#download)** &nbsp;·&nbsp; **[▶ Watch the 1-minute video](https://www.youtube.com/watch?v=1VNC4W-8ls8)**
+
+<a href="https://www.youtube.com/watch?v=1VNC4W-8ls8"><img src="assets/showcase/promo-thumb.jpg" alt="Watch on YouTube: Free Opus Clip Alternative That Runs on Your PC (ClipMint), one minute. A wide stream with the webcam in the corner becomes a vertical clip with the webcam on top; $29 a month crossed out, FREE" width="640"></a>
+
+<sub>▶ ClipMint in 60 seconds, on YouTube</sub>
 
 A free, open-source AI clip generator for podcasts, interviews, vlogs,
 tutorials, gaming videos and stream VODs. It works out what kind of video it is, finds the moments
@@ -38,12 +42,12 @@ and I'll fix it. Windows is the tested build.
 
 [![Download for Linux](https://img.shields.io/badge/⬇_Download_for_Linux-x86--64-3b82f6?style=for-the-badge)](https://github.com/kleZ799/clipmint/releases/latest/download/ClipMint-linux-x86_64)
 
-**The Linux build has not been tested on a real Linux desktop.** It is built
+**I haven't tested the Linux build on a real Linux desktop.** It is built
 and run under WSL here, and every published build is started by the release
 workflow and asked for its interface before the release exists — so it does
-start, it does serve, and its ffmpeg does work. Nobody has yet sat at a
-desktop distribution and made clips with it.
-[Tell me what happens](https://github.com/kleZ799/clipmint/issues/new) and I'll fix it. It opens in your
+start, it does serve, and its ffmpeg does work. A tester runs it on
+CachyOS and found that buttons which open a website did nothing, which v1.39.1
+fixes. [Tell me what happens](https://github.com/kleZ799/clipmint/issues/new) and I'll fix it. It opens in your
 browser rather than in a window of its own.
 
 <!-- These read GitHub live, so a new release renames them on its own and
@@ -140,7 +144,8 @@ Type *"webcam at the top, vertical for Shorts, 5 clips"* and the frame updates a
 you type. Want one exact moment instead? Say *"cut 14:45 to 15:30"* and it skips
 the ranking entirely. The chips are shortcuts for phrases it already understands.
 A prompt worth keeping is one click away next time: **Save this prompt** puts it
-under the box, per channel.
+under the box, per channel. Until you've saved one, a few example prompts sit there
+instead, so an empty box has somewhere to start.
 
 ### Streams, vlogs, podcasts, tutorials, sports — it knows which
 
@@ -505,6 +510,9 @@ The same pass does the edit an editor would do next:
   Low, medium or high. ClipMint ships no music, because nothing it could ship
   would be safe from a copyright claim; **Open the music folder** and drop in
   tracks you have the rights to. A clip keeps its track when it is rendered again.
+- **Voices louder than the game** (off by default): a little or a lot. It pulls
+  the stereo game sound down, lifts the voice band and turns the clip up while
+  someone talks, so quiet players come through without the game getting louder.
 - **Sound effects** (off by default): a whoosh on each punch-in, a pop on each
   emoji and a boom on the clip's loudest moment, all made by the app itself.
   Your own meme sounds go in the **sounds folder** and play when their name is
@@ -529,6 +537,11 @@ to the prompt, and **Save it** keeps the look by name, one click away next
 time.
 
 <img src="assets/screenshots/12-edit.png" alt="The Edit box under Render: a box to paste a link and copy its look at the top, Comic captions, then the Font row with Luckiest Guy chosen, green picked for the spoken word, Placement set to Middle, Size at Medium, pauses cut and punch-ins ticked, emoji and B-roll off, and the logo on" width="880">
+
+Further down the same box: **Zoom in on the action** for gameplay with no
+webcam, and **Voices louder than the game** for players drowned out by it.
+
+<img src="assets/screenshots/20-voice-and-action.png" alt="The Edit box under Render: Zoom in on the action ticked, and Voices louder than the game set to A little, among the other edit switches" width="880">
 
 **Whisper got a name wrong?** Open the clip and press **Captions**. Type the
 line as it should read and burn it in again. Words you keep stay exactly where
@@ -824,7 +837,21 @@ same span, with the same cuts.
 
 The title or hook burned across the top is fixed the same way: press **Text**
 (or **W**), rewrite it, show the hook line or the title instead, or take it
-off. Captions, frame and trim are kept.
+off. Captions, frame and trim are kept. The same panel adds text of your own:
+your Twitch name along the bottom or a meme line, each box with its own place,
+size, font, colour and timing, on one clip or every clip in the run.
+
+**Zoom in where it matters.** Press **Zoom** (or **Z**), add a zoom at the
+second you're on, pick 1.25×, 1.5× or 2×, press **Aim** and click the video
+where it should zoom toward. It eases in and out, and it works on gameplay
+nobody is talking over, where the automatic punch-ins never fire. **Find the
+action** suggests zooms toward where the gameplay moves most, and the **Zoom in
+on the action** switch under Render (or *"follow the action"*) does it for
+every clip of a gameplay-only run.
+
+<img src="assets/screenshots/18-text.png" alt="The clip player with the Text panel open on a Valorant clip: two boxes of your own, a Twitch name in purple Bebas Neue along the bottom for the whole clip and NO WAY in huge yellow Bangers high up from 4 to 6.5 seconds, burned into the clip beside it" width="880">
+
+<img src="assets/screenshots/19-zoom.png" alt="The clip player with the Zoom panel open on a Valorant clip: a 1.5x zoom from 3.5 to 7 seconds being aimed, its marker on an enemy in the video, a 1.25x zoom from 14 to 17.5 seconds, and Add a zoom here and Find the action buttons" width="880">
 
 **Framed wrong? Move it.** Press **Frame** (or **R**) and the whole source
 picture opens with the part the Short shows marked on it. Drag the box to
@@ -988,8 +1015,9 @@ browser instead of a window of its own, and it needs glibc 2.35 or newer.
 <details>
 <summary><b>Using it on Linux — the whole thing, step by step</b></summary>
 
-**Nobody has run this on a desktop distribution yet.** It is built and
-exercised under WSL, and the release workflow starts every published build
+**I haven't run this on a desktop distribution myself.** A tester has. The
+first report, from CachyOS, was that buttons which open a website did nothing.
+That's fixed since v1.39.1. It is built and exercised under WSL, and the release workflow starts every published build
 and fetches the interface out of it — which proves it unpacks, imports,
 binds a port and serves. It does not prove a full render works on Fedora, or
 that your file manager opens where it should. If something is wrong, that is
@@ -1053,6 +1081,10 @@ place — the same as Windows. The download above is the only one you do by hand
   runtime, which is the whole reason it gets the GPU and this does not.
 - **Files live in Linux places** — `~/Videos/ClipMint` for output,
   `~/.config/ClipMint` for settings, instead of `Videos` and `%APPDATA%`.
+- **Links, folders and notifications use your desktop's own setup** (since
+  v1.39.1). The build points the library path at its own copies, and the
+  programs it started inherited that, so Firefox, notify-send and the rest
+  could fail to start without a word. They get your system's environment now.
 - **Finished-run notifications need `notify-send`.** Most desktops have it
   already, as part of `libnotify-bin`; KDE's `kdialog` is used instead when
   that is what is installed. With neither, the app says so in its log and
@@ -1629,37 +1661,4 @@ of render time. These short phrases work instantly, even with no AI key:
 
 Combine them freely — `cut 14:45 to 15:30, gameplay only, square` does all three.
 
-Under the prompt, **Shape** and **Kind of video** do the same jobs with a click, and a click beats the words.
-The **Edit** box under Render works the other way round: when the prompt names a
-caption style or an edit, the words win, and the box shows it with a *set by
-your words* tag.
-
-Clip length can be said the way you'd say it: `30 second clips`, `about a minute`, `2 minutes`, `1.5 minutes`, `20-40s`, `more than a minute` or `1 minute+` (a minimum, so every clip comes out at least that long), `under 45 seconds` or `up to a minute` (a maximum). Cutting pauses never takes a clip below the length you asked for.
-
-While you type, the preview uses a keyword pass that runs in about 70ms and costs no quota. About a second after you stop, the model reads the whole thing; its answer is cached, so starting the run doesn't ask again. Where both read the same setting, your literal words win.
-
-### Naming an exact span
-
-Give it a timecode and it **skips transcription and ranking entirely** and cuts exactly what you asked for. `14:45 to 15:30`, `1:30-2:45`, `00:14:45 - 00:15:28`, `885s to 928s`, or several at once with `14:45-15:30 and 24:55-25:40`.
-
-One span beside a count of two or more (`5 clips of 0:30-1:00`) is a clip length, not a cut: one span can only ever be one clip. Say `from` (`2 clips from 1:00 to 1:30`) to mean the place in the video. The preview says which it read: an exact cut shows an *Exact cuts — no AI ranking* box.
-
-This is the fast path: no Whisper, no LLM, straight to ffmpeg. Seconds instead of minutes, and it costs nothing. Use it when you already know where the moment is — which, after you've watched your own stream, is most of the time.
-
-Jobs run one at a time on a background worker, because Whisper and ffmpeg are both CPU-bound and racing them makes both slower. Progress streams live with the pipeline log.
-
-> Everything runs on your machine and binds to localhost only. Your VODs are never uploaded anywhere. What leaves is the transcript text and a few still frames from each clip, sent to the AI provider you chose, and, only if you turn on B-roll, a few search words sent to Pexels or Pixabay. See [PRIVACY.md](PRIVACY.md).
->
-> If you serve it to your network with `python -m webapp --host 0.0.0.0`, note there's no authentication and every job spends **your** API quota and **your** CPU.
-
----
-
-## The workflow I actually use
-
-Ranking and rendering are separate on purpose, because they fail for different reasons and cost different amounts.
-
-**First pass** — transcribe, rank, render. Slow, once per VOD.
-
-**Then read the picks.** They're plain JSON with timestamps. Nudge a start time back three seconds, drop the one that didn't land, retitle the good ones.
-
-**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler
+Under the 

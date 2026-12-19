@@ -377,6 +377,7 @@ Fabric supports a wide range of AI providers:
 - Cerebras
 - cheapaimodel
 - Cheaper Inference
+- DarkAPI
 - DeepSeek
 - DemonRoute
 - DigitalOcean
@@ -415,6 +416,7 @@ Fabric supports a wide range of AI providers:
 - Rapid-MLX
 - Requesty
 - RuAPI
+- Scrokroad
 - SiliconCloud
 - StandardCompute
 - Straitly

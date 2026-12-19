@@ -24,34 +24,42 @@ router serves both engines: llama.cpp presets as llama-server child processes, R
 Speeds are decode, greedy, from the write-ups; presets and their measurements are in
 [`models-preset.ini`](models-preset.ini) and [radiance/](radiance/).
 
-**Radiance** (2.9.0, Docker image `stilldeadcode/radiance`)
+**Radiance** (2.9.0, Docker image `stilldeadcode/radiance`; Mistral 5 Nano runs a fork build of its own, named by
+`router-image:` in its yaml)
+
+Radiance 2.10.1 (2026-12-16) was tried on 2026-12-18 and rolled back: it refuses the Qwen4 IQ6R containers (no
+kernel for their 6-bit experts on its new int8-activation MoE path, `moe_gemm_q_gated ... dtype=i8a8h`), serves the
+IQ8R ones as garbage (needle recall 0/5, 149 tok/s), and drops `checkpoint-dir`. Qwen3.8, Inkling and Gemma were fine
+on it. `latest` on this PC is retagged to 2.9.0; 2.10.1 stays pulled. Results:
+[benchmarks/radiance-prefix/verify-20261218-r2101/](benchmarks/radiance-prefix/verify-20261218-r2101/README.md).
+
+Every preset has a 256K window since 2026-12-19, one preset per model (the 128K, 512K and 1M presets' names are
+aliases of it); each recalled 5/5 facts from a ~246K-token prompt ([radiance-256k.md](radiance-256k.md)). Decode below
+is at a short prompt.
 
 | Preset | Model | Cards | Decode |
 |---|---|---|---:|
-| `qwen4-35B-A3B-radiance-iq6r-128k` (default) | Qwen4 35B-A3B, IQ6R, MTP drafter, E4M3 hyper-connection weights | both | ~366 tok/s |
-| `qwen4-35B-A3B-radiance-iq8r-128k` | Qwen4 35B-A3B, IQ8R, DFlash2 drafter | both | ~309 tok/s |
-| `qwen4-35B-A3B-radiance-iq6r-512k` | The default with a 512K window: i8 KV, 11.5 GiB locked RAM; a ~500K prompt reads in ~1 min | both | ~271 tok/s at 500K |
-| `qwen4-35B-A3B-radiance-iq6r-1m` | The default with its full 1M window (since 2026-12-18, 128 GB RAM): i8 KV, ~20 GiB locked RAM; a ~1M prompt reads in ~3 min 48 s | both | ~83 tok/s at 1M |
-| `inkling-2-mini-radiance-u6e-128k` | Inkling 2 Mini: int8 attention, 6-bit experts, DFlash2 drafter, vision | both | ~231 tok/s |
+| `qwen4-35B-A3B-radiance-iq6r-256k` (default) | Qwen4 35B-A3B, IQ6R, MTP drafter, E4M3 hyper-connection weights | both | ~366 tok/s |
+| `qwen4-35B-A3B-radiance-iq8r-256k` | Qwen4 35B-A3B, IQ8R, DFlash2 drafter | both | ~309 tok/s |
+| `inkling-2-mini-radiance-u6e-256k` | Inkling 2 Mini: int8 attention, 6-bit experts, DFlash2 drafter, vision | both | ~231 tok/s |
 | `gemma4-12B-radiance-i8g-256k` | Gemma 4 12B, int8, drafter, vision and audio | both | ~196 tok/s |
-| `qwen3.8-27B-radiance-iq8r-128k` | Qwen3.8-27B, IQ8R, DFlash2 drafter, vision | R9700 only | ~93 tok/s |
-| `huihui-qwen4-35B-A3B-abliterated-radiance-iq8r-128k` | Huihui Qwen4 35B-A3B abliterated, IQ8R (converted here), DFlash2 drafter, vision | both | ~294 tok/s |
-| `huihui-qwen4-35B-A3B-abliterated-radiance-iq8r-512k` | The huihui IQ8R with a 512K window (since 2026-12-18): i8 KV, ~19 GiB locked RAM; recall 5/5 to 503K | both | ~142 tok/s at 500K |
-| `huihui-inkling-2-mini-abliterated-radiance-u6e-128k` | Huihui Inkling 2 Mini abliterated, the stock preset's recipe (converted here), DFlash2, vision | both | ~239 tok/s |
-| `huihui-inkling-2-mini-abliterated-radiance-u6e-512k` | The huihui Inkling with a 512K window (since 2026-12-18): bf16 KV, 11 GiB host pool; recall 5/5 to 496K, slow past ~250K | both | ~34 tok/s at 500K |
-| `huihui-qwen3.8-27B-abliterated-radiance-iq8r-128k` | Huihui Qwen3.8-27B abliterated, IQ8R rounded to nearest (converted here), DFlash2, vision | R9700 only | ~92 tok/s |
+| `huihui-qwen4-35B-A3B-abliterated-radiance-iq8r-256k` | Huihui Qwen4 35B-A3B abliterated, IQ8R (converted here), DFlash2 drafter, vision | both | ~294 tok/s |
+| `huihui-inkling-2-mini-abliterated-radiance-u6e-256k` | Huihui Inkling 2 Mini abliterated, the stock preset's recipe (converted here), DFlash2, vision | both | ~239 tok/s |
+| `mistral5-nano-radiance-iq8r-256k` | Mistral 5 Nano (95B, 6.7B active, preview), 8-bit trunk + MXFP4 experts, MTP, vision; a fork build of the unmerged port with an uneven expert split, its own image (since 2026-12-19, [mistral5-nano-radiance.md](mistral5-nano-radiance.md)) | both | ~124 tok/s |
 
 **llama.cpp** (the fork's `router` branch)
 
 | Preset | Model | Decode |
 |---|---|---:|
-| `bonsai2.5-27B-ternary-vision-128k` | Ternary Bonsai 2.5 27B, Q2_0 + MTP, vision | ~92 tok/s |
-| `huihui-qwen3.8-27B-abliterated-q6-128k` | Huihui Qwen3.8-27B abliterated, UD-Q6_K_XL + MTP (back 2026-12-16) | ~61 tok/s |
+| `bonsai2.5-27B-ternary-vision-256k` | Ternary Bonsai 2.5 27B, Q2_0 + MTP, vision | ~92 tok/s |
+| `muse-glimmer-1.5-30B-int4-256k` | Muse Glimmer 1.5 30B (dense, Meta, 2026-12-18), Meta's INT4 QAT GGUF + DFlash-2 drafter, vision; R9700 alone; on test ([glimmer-cascade-3.md](glimmer-cascade-3.md)) | ~85 tok/s |
+| `nemotron-cascade-3-30B-A3B-q8-256k` | Nemotron Cascade 3 30B-A3B (NVIDIA, 2026-12-18), Q8_0 converted here, text only; both cards; on test | ~98 tok/s |
 
-Older preset names (`qwen4-128k`, `qwen3.8-27B-q8-128k`, `inkling-2-mini-q8-128k`,
-`gemma4-12B-bf16-vision-256k`, the huihui llama.cpp presets removed 2026-12-12 except `-q6-128k`, which is back, and others) are aliases of the
-Radiance presets. Write-ups:
-[radiance-qwen4.md](radiance-qwen4.md), [radiance-qwen4-profile.md](radiance-qwen4-profile.md), [radiance-qwen4-long.md](radiance-qwen4-long.md), [hyperloom-radiance.md](hyperloom-radiance.md), [radiance-128gb-ram.md](radiance-128gb-ram.md),
+Older preset names (`qwen4-128k`, `inkling-2-mini-q8-128k`, `gemma4-12B-bf16-vision-256k` and others) are aliases of the
+Radiance presets. The llama.cpp Mistral 5 Nano preset (`mistral5-nano-q8-128k`) was removed on 2026-12-19 for the Radiance one.
+Qwen3.8-27B is off the router since 2026-12-19: the stock IQ8R was deleted, and the two huihui
+abliterated builds (Radiance IQ8R and llama.cpp UD-Q6_K_XL) moved to barracuda (`llm-models/huihui/`). Write-ups:
+[radiance-256k.md](radiance-256k.md), [glimmer-cascade-3.md](glimmer-cascade-3.md), [video-input.md](video-input.md), [radiance-qwen4.md](radiance-qwen4.md), [radiance-qwen4-profile.md](radiance-qwen4-profile.md), [radiance-qwen4-long.md](radiance-qwen4-long.md), [hyperloom-radiance.md](hyperloom-radiance.md), [radiance-128gb-ram.md](radiance-128gb-ram.md),
 [radiance-inkling.md](radiance-inkling.md), [radiance-gemma4-12b.md](radiance-gemma4-12b.md),
 [radiance-qwen38-27b.md](radiance-qwen38-27b.md), [huihui-qwen3.8-27b.md](huihui-qwen3.8-27b.md),
 [huihui-qwen4-inkling.md](huihui-qwen4-inkling.md), [huihui-radiance.md](huihui-radiance.md).
@@ -1808,14 +1816,4 @@ asked for. Only two models on disk genuinely ignore the flag.
 
 **This did not invalidate the stored results, because `run-suite.sh` has always
 launched with `--reasoning-budget 1024`** (hardcoded in the server line, which
-is why it never appears in the `# flags :` header the probe files record). That
-is the server-side control, and it works on every model regardless of template.
-So reasoning was capped at 1024 tokens for every suite run ever generated.
-
-The residual risk is narrower: reasoning tokens still count against
-`max_tokens`, so a 1024-token cap ate into the budget. Worst case that left 176
-tokens of content headroom at tool-calling's old 1200, and 576 at
-code-quality's old 1600 default. Spot-checked on Muse Glimmer — the worst case,
-since it ignores the flag and defaults to `high` — both probes completed
-cleanly at the old budgets: valid parsing code at 2400, a correct tool call at
-1200. **No stored result in `benchmarks/` is known to be truncated.** Th
+is why it never appears in the `# flags :` h

@@ -1,88 +1,99 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="88" alt="Reelay">
+<img src="docs/assets/readme-hero.webp" width="100%" alt="Reelay — 把 Telegram 里的影视，接力成 115 媒体库">
 
-# Reelay
+<br>
 
-**把 Telegram 消息里的影视资源，转存成 115 网盘中整理好的媒体库。**
-
-监听来源 · AI / 规则识别 · 审批与追剧 · 转存核验 · 自动整理
-
-[![Release](https://img.shields.io/github/v/release/Derrors/reelay?color=1F9E8F&label=release)](https://github.com/Derrors/reelay/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/Derrors/reelay/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/Derrors/reelay/actions/workflows/ci.yml)
-[![Docker](https://img.shields.io/badge/ghcr.io-derrors%2Freelay-1F9E8F?logo=docker&logoColor=white)](https://github.com/Derrors/reelay/pkgs/container/reelay)
+[![Release](https://img.shields.io/github/v/release/Derrors/reelay?color=F6B83D&label=release&logo=github&logoColor=1A1405)](https://github.com/Derrors/reelay/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Derrors/reelay/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=1F9E8F)](https://github.com/Derrors/reelay/actions/workflows/ci.yml)
+[![Docker](https://img.shields.io/badge/ghcr.io-derrors%2Freelay-2496ED?logo=docker&logoColor=white)](https://github.com/Derrors/reelay/pkgs/container/reelay)
 ![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
 [![License](https://img.shields.io/badge/license-MIT-64748B)](LICENSE)
 
 **简体中文** · [English](README.en.md)
 
-[在线文档](https://derrors.github.io/reelay/) · [快速开始](https://derrors.github.io/reelay/quickstart.html) · [使用指南](https://derrors.github.io/reelay/user-guide.html) · [版本发布](https://github.com/Derrors/reelay/releases) · [社区讨论](https://github.com/Derrors/reelay/discussions) · [问题反馈](https://github.com/Derrors/reelay/issues)
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
-  <img src="docs/assets/flow-light.svg" width="860" alt="监听 Telegram 消息 → 识别资源 → 审批或按规则放行 → 转存到 115 → 整理入库">
-</picture>
+[🎬 产品介绍页](https://derrors.github.io/reelay/) · [📖 在线文档](https://derrors.github.io/reelay/introduction.html) · [🚀 快速开始](https://derrors.github.io/reelay/quickstart.html) · [🧭 使用指南](https://derrors.github.io/reelay/user-guide.html) · [💬 讨论区](https://github.com/Derrors/reelay/discussions)
 
 </div>
 
-## 简介
+---
 
-Reelay 是一个**自托管的 Telegram → 115 资源整理工具**，适合在 NAS 或家用服务器上运行。它用你自己的 Telegram 账号监听指定来源，识别片名、季集和版本，经人工确认或按规则放行后转存、核验并整理到自己的 115 网盘。
+## Reel + Relay
 
-在网页管理台配置，在网页或 Telegram 中审批、修正和追剧。**Reel**（胶片）+ **Relay**（接力）：把资源从消息流接力到媒体库。
+Reelay 是一个**自托管的 Telegram → 115 资源整理工具**，为 NAS / 家用服务器设计。它用你自己的 Telegram 账号监听指定来源，以 AI 与规则识别片名、季集和版本，经你确认或按规则放行后，完成转存、核验与整理，最终按 Jellyfin / Emby 的命名习惯归档进你自己的 115 网盘。
 
-> 不提供资源搜索、全网补集、播放器、网盘挂载或 STRM 生成。媒体服务器如何读取 115 文件，见 [对接 Emby / Jellyfin](https://derrors.github.io/reelay/deployment.html#对接-emby--jellyfin) 与 [完整能力与边界 →](https://derrors.github.io/reelay/introduction.html)
+在网页管理台配置，在网页或 Telegram 中审批、修正与追剧。**Reel**（胶片盘）+ **Relay**（接力）——把资源从嘈杂的消息流，一棒接一棒地送进整齐的媒体库。
+
+> Reelay 不提供资源搜索、全网补集、播放器、网盘挂载或 STRM 生成。媒体服务器如何读取 115 文件，见 [对接 Emby / Jellyfin](https://derrors.github.io/reelay/deployment.html#对接-emby--jellyfin) 与 [完整能力与边界](https://derrors.github.io/reelay/introduction.html)。
+
+---
+
+## 工作流程
+
+<div align="center">
+<img src="docs/assets/flow-dark.svg" width="94%" alt="监听 Telegram 消息 → 识别资源 → 审批或按规则放行 → 转存到 115 → 整理入库">
+</div>
+
+每一条资源都沿同一条轨道前进：**可看见、可干预、可核验、可回溯**，最终放行权始终在你手里。
+
+---
 
 ## 界面预览
 
-管理台采用「胶片检片台」设计，支持默认深色暗房与暖白浅色双主题（下图随 GitHub 主题自动切换），`J / K` 快捷切条、`Enter` 直接转存，底部实时显示接力通道与最近入库胶片轨：
+管理台采用「胶片检片台」设计，默认深色**暗房**主题，另附暖白**冲印室**主题；支持 `J / K` 切条、`Enter` 直接转存，底部是实时接力轨。以下均为真实界面截图。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/desk-dark.webp">
-  <img src="docs/assets/desk-light.webp" alt="Reelay 胶片检片台首页（待审批队列、AI 判定与 TMDB 匹配、原始消息节选、底部最近入库胶片轨）">
-</picture>
-
-<details>
-<summary>查看更多界面：修正详情抽屉、追剧订阅进度轨、媒体库海报墙与双主题对比</summary>
+<div align="center">
+<a href="docs/assets/desk-dark.webp"><img src="docs/assets/desk-dark.webp" width="100%" alt="Reelay 胶片检片台深色界面：待审批队列、AI 判定与 TMDB 匹配、原始消息、底部接力轨"></a>
+</div>
 
 <br>
 
-**识别修正与详情抽屉（查看 TMDB 匹配、调整落盘目录与季集字段）：**
+| 🔍 修正 / 详情抽屉 | 📺 追剧订阅轨 | 🎞️ 媒体库海报墙 |
+| :---: | :---: | :---: |
+| [![修正详情](docs/assets/detail-dark.webp)](docs/assets/detail-dark.webp) | [![追剧订阅](docs/assets/subscriptions-dark.webp)](docs/assets/subscriptions-dark.webp) | [![媒体库](docs/assets/library-dark.webp)](docs/assets/library-dark.webp) |
+| TMDB 匹配 · 目录与季集可改 | 35mm 进度轨 · 缺集追踪 | 海报墙 · 评分年份集数 |
 
-![Reelay 识别修正与详情抽屉](docs/assets/detail-dark.webp)
+<details>
+<summary>🌞 查看暖白「冲印室」浅色主题</summary>
 
-**追剧订阅（35mm 连续进度轨、缺集追踪与不再接收列表）：**
-
-![Reelay 追剧订阅页](docs/assets/subscriptions-dark.webp)
-
-**媒体库（海报墙汇总与悬停详情预览）：**
-
-![Reelay 媒体库海报墙](docs/assets/library-dark.webp)
-
-**检片台深色暗房 / 暖白浅色对比：**
+<br>
 
 | 深色暗房 | 暖白浅色 |
 | --- | --- |
-| ![检片台深色暗房](docs/assets/desk-dark.webp) | ![检片台暖白浅色](docs/assets/desk-light.webp) |
+| [![深色](docs/assets/desk-dark.webp)](docs/assets/desk-dark.webp) | [![浅色](docs/assets/desk-light.webp)](docs/assets/desk-light.webp) |
 
 </details>
 
+---
+
 ## 功能特性
 
-- **识别与筛选**：AI / 规则识别，TMDB 匹配，支持 115 分享和电驴链接，按来源设置过滤条件。
-- **审批可控**：逐条或批量确认，也可按规则自动放行；识别有误可修正或重新识别。
-- **按季追剧**：订阅新集放行，启用追更插件后查看缺集与提醒；v1.5.0 起支持仅处理订阅模式。
-- **转存核验**：先记录检查点，再执行转存；结果不明先核验，不盲目重复提交。电驴交给 115 云下载，不下载到宿主机。
-- **自动整理**：分类、命名模板、整理预览与重复版本处理，方便对接 Jellyfin / Emby 的命名习惯。
-- **多种入口**：Web 管理台、Telegram 控制 Bot、MCP；支持插件扩展与 amd64 / arm64 Docker 部署。
+| 能力 | 说明 |
+| --- | --- |
+| 🎯 **识别与筛选** | AI / 规则双引擎抽取片名、年份、季集、版本；TMDB 匹配海报与元数据；按来源设置过滤，广告噪音进队列前拦截。 |
+| ✅ **审批可控** | 逐条或批量确认，可信来源按规则自动放行；识别有误可修正字段或一键重新识别。 |
+| 📺 **按季追剧** | 订阅后新集自动放行，进度轨追踪缺集并提醒；支持「不再接收」整部作品且可恢复。**v1.5.0 起支持仅处理订阅模式**。 |
+| 🛡️ **转存核验** | 先记录检查点再动作，结果不明先读回 115 实际状态；幂等设计避免重复提交。电驴交由 115 云下载，不写入宿主机。 |
+| 🗂️ **自动整理** | 分类、命名模板、整理预览与重复版本处理；`S01E08`、`[tmdbid=…]` 命名贴合 Jellyfin / Emby 刮削习惯。 |
+| 🧩 **本地影视库索引** | 内置插件只读扫描本地实体盘 / STRM + NFO，与 115 库合并，用于转存去重、合集剔除与追剧完结判定。 |
+| 📱 **多端入口** | Web 管理台、Telegram 控制 Bot、MCP 与插件扩展；手机也能审批、查询与追剧。 |
+| 🐳 **部署友好** | MIT 开源，Python 3.12+，Docker 镜像覆盖 `amd64 / arm64`，飞牛 / 群晖 / 绿联 / 极空间均可粘贴 Compose。 |
+
+---
+
+## 本地影视库索引（可选）
+
+已经有 Emby / Jellyfin 片库，或用 MoviePilot 等工具维护 **STRM + NFO** 目录时，可启用内置「本地影视库索引」插件：把宿主机影视库目录以只读方式（`:ro`）同时挂载给 `worker` 与 `web`，Reelay 会增量扫描、解析 NFO 并合并进媒体库，转存前据此去重、剔除合集重复项，追剧进度与完结判定也更准确。
+
+> ⚠️ 请指向**本地实体盘或本地 STRM 目录**，不要直接挂载 CloudDrive2 / rclone 的 115 FUSE 目录——扫描只读取本地元信息与 NFO，不会触发网盘风控。容器默认以 UID `10001` 运行，`0700` 权限目录需按文档配置。完整 Compose 示例见 [部署文档 · 挂载本地影视库目录](https://derrors.github.io/reelay/deployment.html#挂载本地影视库目录可选)。
+
+---
 
 ## 快速开始
 
-准备可持续运行的设备、Docker Compose **v2.24+**、Telegram 个人账号与 API ID / API Hash、115 账号。AI、TMDB 和控制 Bot 的配置要求见 [完整准备清单](https://derrors.github.io/reelay/quickstart.html#开始前的准备)。
+准备一台可持续运行的设备、Docker Compose **v2.24+**、Telegram 个人账号与 API ID / API Hash、115 账号。AI、TMDB 与控制 Bot 的配置要求见 [完整准备清单](https://derrors.github.io/reelay/quickstart.html#开始前的准备)。
 
-**1. 启动管理台：**
+**1. 启动管理台**
 
 ```bash
 mkdir reelay && cd reelay
@@ -91,41 +102,48 @@ docker compose pull
 docker compose up -d web
 ```
 
-**2. 打开 [http://127.0.0.1:28080](http://127.0.0.1:28080)**，设置管理台密码，并在「设置」中配置网络、Telegram、AI / TMDB 与 115。
+**2.** 打开 [http://127.0.0.1:28080](http://127.0.0.1:28080) 设置管理台密码，并在「设置」中配置网络、Telegram、AI / TMDB 与 115。默认仅监听本机；NAS / 局域网访问见 [打开管理台](https://derrors.github.io/reelay/quickstart.html#2-打开管理台)，**不要直接暴露到公网**。
 
-默认只监听部署机器本机；NAS 或局域网访问请按 [打开管理台](https://derrors.github.io/reelay/quickstart.html#2-打开管理台) 设置，不要直接暴露到公网。
-
-**3. 在同一目录登录 Telegram 个人账号并启动后台：**
+**3. 登录 Telegram 并启动后台**
 
 ```bash
 docker compose run --rm --no-deps -it worker python -m reelay.login
 docker compose up -d
 ```
 
-**4. 配置保存目录与监听来源**，先用「人工确认 + 规则判断」测试一条有权保存的消息，再等待新消息、审批并确认文件入库。
+**4.** 配置保存目录与监听来源，先用「人工确认 + 规则判断」测试一条你有权保存的消息，确认入库符合预期后再放开自动规则。
 
-详细步骤、**NAS 面板一键粘贴 Compose**（飞牛 / 群晖 / 绿联 / 极空间）、本机安装与离线模拟，统一见 **[快速开始](https://derrors.github.io/reelay/quickstart.html)**。
+详细步骤与 **NAS 面板一键粘贴 Compose**（飞牛 / 群晖 / 绿联 / 极空间）见 [快速开始](https://derrors.github.io/reelay/quickstart.html)。
+
+---
 
 ## 在线文档
 
 | 我想做什么 | 阅读入口 |
 | --- | --- |
-| 在飞牛 / 群晖 / 绿联 / 极空间快速部署 | [NAS 面板部署](https://derrors.github.io/reelay/quickstart.html#nas-面板部署) · [快速开始](https://derrors.github.io/reelay/quickstart.html) |
-| 配置来源、审批、追剧与整理 | [使用指南](https://derrors.github.io/reelay/user-guide.html) |
-| 串联 CloudDrive2 / STRM 与 Emby / Jellyfin | [对接 Emby / Jellyfin](https://derrors.github.io/reelay/deployment.html#对接-emby--jellyfin) |
-| 排查页面、消息或转存问题 | [常见问题](https://derrors.github.io/reelay/faq.html) |
-| 查询参数、升级与备份 | [配置参考](https://derrors.github.io/reelay/configuration.html) · [部署与运维](https://derrors.github.io/reelay/deployment.html) |
-| 使用 Bot、自然语言或 MCP | [Telegram 与 Agent](https://derrors.github.io/reelay/agents.html) |
-| 了解内部机制、编写扩展 | [架构设计](https://derrors.github.io/reelay/architecture.html) · [插件开发](https://derrors.github.io/reelay/plugins.html) |
+| 🚀 NAS 快速部署 | [快速开始](https://derrors.github.io/reelay/quickstart.html) · [NAS 面板部署](https://derrors.github.io/reelay/quickstart.html#nas-面板部署) |
+| 🧭 配置来源、审批、追剧与整理 | [使用指南](https://derrors.github.io/reelay/user-guide.html) |
+| 🔗 串联 CloudDrive2 / STRM 与 Emby / Jellyfin | [对接 Emby / Jellyfin](https://derrors.github.io/reelay/deployment.html#对接-emby--jellyfin) |
+| 🧩 挂载本地影视库索引 | [部署 · 本地库目录](https://derrors.github.io/reelay/deployment.html#挂载本地影视库目录可选) |
+| ❓ 排查页面、消息或转存问题 | [常见问题](https://derrors.github.io/reelay/faq.html) |
+| ⚙️ 参数、升级与备份 | [配置参考](https://derrors.github.io/reelay/configuration.html) · [部署与运维](https://derrors.github.io/reelay/deployment.html) |
+| 🤖 Bot、自然语言或 MCP | [Telegram 与 Agent](https://derrors.github.io/reelay/agents.html) |
+| 🏗️ 内部机制与扩展开发 | [架构设计](https://derrors.github.io/reelay/architecture.html) · [插件开发](https://derrors.github.io/reelay/plugins.html) |
 
-## 使用须知
+---
 
-- 文档跟随源码更新，**未发布功能不代表正式镜像已支持**；以 [Releases](https://github.com/Derrors/reelay/releases) 和 [更新日志](CHANGELOG.md) 为准。
-- AI 功能会向你配置的接口发送相关内容；第三方服务可能收费。数据目录包含密钥和登录会话，请妥善保管、完整备份，不要公开上传。
-- 只处理有权使用的内容；自动化可能触发 Telegram 账号限制或 115 风控。使用前请阅读 [免责声明](DISCLAIMER.md)。
+## 使用须知与贡献
 
-## 参与贡献
+- 文档跟随源码更新，**未发布功能不代表正式镜像已支持**，以 [Releases](https://github.com/Derrors/reelay/releases) 与 [更新日志](CHANGELOG.md) 为准。
+- AI 功能会向你配置的接口发送相关内容，第三方服务可能收费；数据目录含密钥与登录会话，请妥善备份、勿公开上传。
+- 只处理有权使用的内容；自动化可能触发 Telegram 账号限制或 115 风控，使用前请阅读 [免责声明](DISCLAIMER.md)。
 
-欢迎在 [Discussions](https://github.com/Derrors/reelay/discussions) 交流使用经验与来源规则，或提交 Issue / PR。开发规范见 [贡献指南](CONTRIBUTING.md)，安全问题请按 [安全政策](SECURITY.md) 私下报告；反馈时不要附带密钥、Cookie 或会话文件。
+欢迎在 [Discussions](https://github.com/Derrors/reelay/discussions) 交流来源规则与使用经验，或提交 Issue / PR；开发规范见 [贡献指南](CONTRIBUTING.md)，安全问题请按 [安全政策](SECURITY.md) 私下报告，反馈时不要附带密钥、Cookie 或会话文件。
 
-[MIT](LICENSE) © Derrors
+<div align="center">
+
+**[🎬 产品介绍页](https://derrors.github.io/reelay/)** · **[⭐ Star](https://github.com/Derrors/reelay)** · **[📖 文档](https://derrors.github.io/reelay/introduction.html)**
+
+[MIT](LICENSE) © Derrors · Reel + Relay
+
+</div>

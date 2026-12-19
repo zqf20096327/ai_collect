@@ -1,49 +1,82 @@
-# AI Local Image Studio · Free v2.3.4
+# AI Local Image Studio · Free v3.0.0
 
-![Free edition · 60-second animated demo](media/tour-234.gif)
+<table>
+<tr>
+<td width="44%" valign="middle">
+<strong>Download Free</strong><br><br>
+<a href="https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v3.0.0/AI_Local_Image_Studio_Setup_v3.0.0_FREE.exe"><strong>Windows installer · Free v3.0.0 (EXE)</strong></a><br><br>
+<a href="https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v3.0.0/AI_Local_Image_Studio_3.0.0_FREE.zip"><strong>Free source code · v3.0.0 (ZIP)</strong></a><br><br>
+<a href="https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/tag/v3.0.0">Release tag v3.0.0</a> · <a href="https://github.com/etemcankvrc/AI-Local-Image-Studio/releases">All releases</a>
+</td>
+<td width="56%" align="center" valign="middle">
+<a href="https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143"><img src="media/pro-v3.gif" width="460" alt="PRO features · Illustrated tour"></a><br>
+<a href="https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143"><strong>Explore the PRO edition</strong></a>
+</td>
+</tr>
+</table>
 
-*This animated walkthrough uses sample data.*
+[Installation and release notes in Turkish](BENIOKU.md)
 
-**[Windows installer · Free v2.3.4 (EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_Setup_v2.3.4_FREE.exe)**  
-**[Free source code · v2.3.4 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_2.3.4_FREE.zip)**
+Generate images locally, train LoRAs and refine faces and hands on your PC.
 
-[Release tag v2.3.4](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/tag/v2.3.4) · [All releases](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases)
+## ComfyUI in Free
 
-[🇹🇷 Türkçe sürüm notları ve kurulum](BENIOKU.md)
+Use a preset to make your first image, or open the node editor to control each step. These illustrated guides use the same alpine lake so you can compare the two workflows. Install the local ComfyUI server and compatible models separately.
 
-Generate images, train LoRAs and refine faces and hands on your own computer. Use the desktop app or send a job from your phone.
+### Automatic ComfyUI generation
 
-*Illustrated walkthroughs of the Free interface. All images, prompts and progress values are examples.*
+![Studio connects an SD 1.5 landscape preset, sets the size and generates a sunrise over an alpine lake.](media/comfy-auto.gif)
 
-**Queue and gallery** · Choose a model, describe the scene and select **Enqueue**. Open **Queue** to pause pending requests or remove one. Select a thumbnail under **Recent images** to see it in the large preview.
+1. Open **ComfyUI → Image generation** and choose an installed **SD 1.5** model.
+2. Pick the cinematic landscape preset. Try `Alpine lake at sunrise, golden light, distant mountains` at **704 × 448**.
+3. Select **Generate image**. Studio connects the nodes and submits the job. Follow its progress, then open the latest image or image history.
 
-[Models](#model-manager) · [Face and hand correction](#face-and-hand-correction) · [Phone training](#train-from-your-phone)
+### Full ComfyUI node editor
 
-## What's new in Free v2.3.4
+![A simplified ComfyUI graph shows how changing the positive prompt turns the sunrise scene into a night scene.](media/comfy-editor.gif)
 
-- **Gallery** — Scrolling reuses thumbnails. Large previews use less memory.
-- **LoRA training** — Consecutive crops from the same image can reuse a single resized copy.
-- **Face and hand correction** — If the first scan finds no face, the app tries another scale. Rescanning matches settings to the location of each region.
+1. Open **Full ComfyUI** and load a text-to-image workflow that matches your checkpoint.
+2. Find the text node connected to **KSampler → positive**. Change `sunrise` to `night under a bright moon`. For a closer comparison, keep the seed fixed.
+3. Check that **KSampler** feeds **VAE Decode**, then **Save Image**. Select **Run** and open **Outputs** when the job finishes.
 
-### Fixes
+**More illustrated guides** · [Import a workflow with multiple images](COMFYUI_GUIDE.md#import-a-workflow) · [Turn an image into a video](COMFYUI_GUIDE.md#image-to-video)
 
-- Changing LoRAs preserves face correction when you switched it on manually.
-- Opening a new image clears old selections. Retrying a hand correction uses the last successful hand edit.
-- If a manual correction runs out of memory, the app can retry with a lower memory profile.
+## What's new in Free v3.0.0
+
+### One character across eight views
+
+![Illustrated guide to pairing reference angles](media/profiles-v3.0.0.gif)
+
+Choose **ComfyUI → Image generation → FLUX.2 Klein 4B**. Open a character profile and pick a scene. Studio selects a matching view and can add a second reference. For a right-facing full-body shot, pair the right-side body view with the right portrait. Check the proposed inputs before you generate.
+
+- **Eight scenes** cover portraits, full-body shots and front and back T-poses. Change the prompt or dimensions before submitting.
+- **Up to three LoRAs** have independent strengths. Adjust portrait strength separately or compare a single shot with and without LoRA at the same seed.
+- **Review individual shots** using the thumbnail strip. Edit the prompt or LoRA settings and retry one angle. Optional face refinement uses a 1024 × 1024 crop and skips rear views.
+- **Full ComfyUI** accepts JSON and PNG workflows. Review detected image inputs and output nodes before sending a workflow to your local editor. External workflows may require additional nodes.
+
+### A lighter Windows installer
+
+![Illustrated setup guide](media/setup-v3.0.0.gif)
+
+**Windows Setup · Build 9** fixes the white background, hard-to-read folder paths and missing checkbox labels. If you downloaded the earlier v3.0.0 installer, download the EXE again.
+
+Choose English, Turkish, German or Korean. Pick separate app and data folders. Setup prepares 41 data paths, including empty model and reference folders. Upgrades keep the configured data path. Install Free and Pro in separate application folders.
+
+**First launch** prepares the Python environment. Internet access may be needed. Model weights, the ComfyUI server and third-party nodes are separate downloads with their own licenses. Use only trusted workflows. The animations above illustrate the controls with sample data.
 
 ## Generation queue and gallery
 
-![Dark desktop interface showing the image queue and a gallery of mountain lake illustrations](media/studio-234.gif)
+![Dark desktop interface showing the image queue and a gallery of mountain lake illustrations](media/studio-v3.0.0.gif)
 
 ## Model manager
 
-![Model manager switching from image models to face and hand components](media/models-234.gif)
+![Model manager switching from image models to face and hand components](media/models-v3.0.0.gif)
 
 Check the model size, license and installation status before downloading. The **Face & hand** tab lists the detectors used by the correction tools.
 
 ## Face and hand correction
 
-![Selecting a face, drawing a hand region and saving the edited portrait](media/refine-234.gif)
+![Selecting a face, drawing a hand region and saving the edited portrait](media/refine-v3.0.0.gif)
 
 - **Faces** · Select the numbered regions you want to redraw. Choose a LoRA for each face or keep **No LoRA** to sharpen it.
 - **Hands** · Drag a box around a missed hand. Try a new seed for another version.
@@ -51,7 +84,7 @@ Check the model size, license and installation status before downloading. The **
 
 ## Train from your phone
 
-![Phone demo showing dataset selection, training progress and the results gallery](media/phone-234.gif)
+![Phone demo showing dataset selection, training progress and the results gallery](media/phone-v3.0.0.gif)
 
 Choose a dataset, start training on your PC and follow the step count and sample previews from your phone. Open **Results** to save or share generated images.
 
@@ -136,15 +169,15 @@ Use one PC's GPU and models from other devices on your network (like Ollama, but
 
 **Option 1 — Windows installer**
 
-**[Windows installer · Free v2.3.4 (EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_Setup_v2.3.4_FREE.exe)**
+**[Windows installer · Free v3.0.0 (EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v3.0.0/AI_Local_Image_Studio_Setup_v3.0.0_FREE.exe)**
 
 Once installation is complete, open the app from the Start menu or desktop shortcut.
 
-The free v2.3.4 build includes image generation, LoRA training, the 📦 model manager, the 🙂 face & hand fix studio and the phone app (including LoRA training from your phone). The editor, AI upscale, image → video and Dataset Studio are in the **[PRO build](https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143)**.
+The free v3.0.0 build includes image generation, LoRA training, the 📦 model manager, the 🙂 face & hand fix studio and the phone app (including LoRA training from your phone). The editor, AI upscale, image → video and Dataset Studio are in the **[PRO build](https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143)**.
 
 **Option 2 — Run from source**
 
-**[Free source code · v2.3.4 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_2.3.4_FREE.zip)**
+**[Free source code · v3.0.0 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v3.0.0/AI_Local_Image_Studio_3.0.0_FREE.zip)**
 
 Extract it anywhere, open the folder and run `python ai_local_image_studio.py` (Python 3.10+). On first start the app sets up its own environment in a data folder you choose.
 

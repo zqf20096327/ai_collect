@@ -164,6 +164,7 @@ In this step, we will learn how an LLM works from the inside, how it generates t
 
 In this step, we will learn that there is no single best model. The right choice depends on the customer's task, budget, latency needs, and where their data is allowed to go. We will learn the types of models and how to pick between them.
 
+- [Open-Source LLM vs Closed LLM](https://outcomeschool.com/blog/open-source-llm-vs-closed-llm)
 - [What are Small Language Models (SLMs)?](https://outcomeschool.com/blog/small-language-models-slms)
 - [What are Large Reasoning Models (LRMs)?](https://outcomeschool.com/blog/large-reasoning-models)
 - [What is Test-Time Compute? How LLMs Think Longer to Get Better Answers](https://outcomeschool.com/blog/test-time-compute)
@@ -242,6 +243,7 @@ In this step, we will learn how an LLM goes from answering questions to actually
 - [How does ChatGPT remember you?](https://outcomeschool.com/blog/how-does-chatgpt-remember-you)
 - [What is MCP (Model Context Protocol)?](https://outcomeschool.com/blog/what-is-mcp-model-context-protocol)
 - [MCP vs API](https://outcomeschool.com/blog/mcp-vs-api)
+- [What is an MCP Server and How Do You Build One?](https://outcomeschool.com/blog/mcp-server)
 - [What are Agent Skills?](https://outcomeschool.com/blog/what-are-agent-skills)
 - [What is OKF (Open Knowledge Format)?](https://outcomeschool.com/blog/what-is-okf-open-knowledge-format)
 - [What are Multi-Agent Systems?](https://outcomeschool.com/blog/multi-agent-systems)
@@ -334,6 +336,7 @@ Learn AI System Design step by step: [AI System Design](https://github.com/amits
 
 - [How does Model Serving work?](https://outcomeschool.com/blog/model-serving)
 - [How does an LLM Gateway work?](https://outcomeschool.com/blog/llm-gateway)
+- [How to Deploy an LLM in Production?](https://outcomeschool.com/blog/llm-deployment-in-production)
 - [How does a GPU work for Deep Learning?](https://outcomeschool.com/blog/how-does-a-gpu-work-for-deep-learning)
 - [How do CUDA Kernels work?](https://outcomeschool.com/blog/how-do-cuda-kernels-work)
 - [How does a Google TPU work?](https://outcomeschool.com/blog/how-does-a-google-tpu-work)

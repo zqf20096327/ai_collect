@@ -386,6 +386,16 @@ See [ROADMAP.md](docs/ROADMAP.md) for details.
 
 ---
 
+## How to cite
+
+Marinoni Moretto, F. *Clarity Gate*. Zenodo. DOI: [10.5281/zenodo.25404649](https://doi.org/10.5281/zenodo.25404649)
+
+This DOI cites all versions. Versions deposited: 1.0, [10.5281/zenodo.25404650](https://doi.org/10.5281/zenodo.25404650); 2.1.3, [10.5281/zenodo.25404761](https://doi.org/10.5281/zenodo.25404761).
+
+The same reference is in [CITATION.cff](CITATION.cff), which GitHub shows under "Cite this repository".
+
+---
+
 ## License
 
 CC BY 4.0 — Use freely with attribution.

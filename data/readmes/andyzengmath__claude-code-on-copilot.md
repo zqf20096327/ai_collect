@@ -21,7 +21,7 @@
 - **The full context window.** Opus 5.5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 get 1M tokens, the limit Copilot enforces. Token counts come from Copilot, so `/context` is exact.
 - **WebSearch that works.** Copilot rejects Claude's built-in search tool, so the proxy answers it, by default with one hosted search on GPT-6 Luna in about 3–10 seconds.
 - **Safe by default.** The proxy listens only on loopback and requires a random local API key, and the launcher never sends that key to a process that can't prove it holds it.
-- **Nothing to install.** Node.js built-ins only, so there's no `npm install`. Over 340 tests run on Linux and Windows with Node.js 22, 24 and 26.
+- **Nothing to install.** Run it with `npx`, or from a clone without `npm install`: it uses only Node.js built-ins. Over 340 tests run on Linux and Windows with Node.js 22, 24 and 26.
 - **Runs where you work.** macOS, Linux and Windows, with Node.js or Docker. Desktop apps that start Claude Code, such as Orca, and Claude Desktop through CC Switch can use it too.
 - **No slowdown.** Long Opus 5.5 replies stream at about 115 tokens per second, the same rate as in Copilot CLI.
 
@@ -40,8 +40,15 @@ You need:
 - a GitHub account with Copilot access to the requested model; organization policy may restrict access;
 - [Node.js](https://nodejs.org/) 22 or later, also with Docker, because signing in and creating the local key run on your machine;
 - [Claude Code](https://code.claude.com/docs/en/setup);
-- Bash for the launcher, as on macOS, Linux or Git Bash; in PowerShell, follow [Windows (PowerShell)](#windows-powershell) instead;
+- Bash for the launcher: on macOS and Linux, or Git for Windows, whose Bash the `npx` launcher also finds from PowerShell. Without it, follow [Windows (PowerShell)](#windows-powershell) instead;
 - optionally, [Docker](https://www.docker.com/) with the `docker compose` plugin.
+
+```bash
+npx github:andyzengmath/claude-code-on-copilot auth      # once: sign in to GitHub with a device code
+npx github:andyzengmath/claude-code-on-copilot launch    # starts the proxy if needed, then Claude Code
+```
+
+Arguments after `launch` go to Claude Code, and `--help` lists the other commands. The package isn't on npm yet, so these commands install the latest main branch from GitHub; once it is published, `npx claude-code-on-copilot` will install the release instead. Until then, use `npx github:andyzengmath/claude-code-on-copilot` wherever a message from the proxy says `npx claude-code-on-copilot`. From a clone, the same two steps are:
 
 ```bash
 git clone https://github.com/andyzengmath/claude-code-on-copilot.git
@@ -54,9 +61,25 @@ node scripts/auth.mjs    # once: sign in to GitHub with a device code
   <img src="docs/images/terminal.svg" width="100%" alt="Terminal output. node scripts/auth.mjs asks you to open https://github.com/login/device and enter a device code, then saves the token, confirms the GitHub account and reports that the Copilot model catalog is accessible. ./scripts/launch.sh starts the proxy with Node.js, notes that it stays available for other sessions, and starts Claude Code via Copilot.">
 </p>
 
-`scripts/auth.mjs` guides you through GitHub's device-code flow and stores the OAuth token privately at `~/.claude-copilot-auth.json`, or at `COPILOT_AUTH_FILE` if set.
+`scripts/auth.mjs`, or `npx github:andyzengmath/claude-code-on-copilot auth`, guides you through GitHub's device-code flow and stores the OAuth token privately at `~/.claude-copilot-auth.json`, or at `COPILOT_AUTH_FILE` if set.
 
 The launcher creates a persistent local API key on first use. It reuses a running proxy only if that proxy proves it holds the same key. The proof is an HMAC of a fresh nonce, so the launcher never sends its key to a listener that doesn't already hold it. Otherwise it starts a proxy, trying Docker before Node, waits up to 30 seconds for it to be ready, and cleans up its Node child if startup fails. It never stops an existing proxy or Docker container. Claude Code then starts with the key in `ANTHROPIC_AUTH_TOKEN` and with `ANTHROPIC_API_KEY` removed from its environment. A Node proxy the launcher started stays available when Claude Code exits, so other sessions aren't interrupted; stop it with the `kill` command the launcher prints. Export configuration variables before launching: the launcher doesn't read `.env`.
+
+### Enterprise Managed Users and Microsoft Entra ID
+
+Enterprise Managed User (EMU) accounts, whose usernames end with an underscore and the enterprise's short code (for example, `octocat_example`), use the same device code sign-in:
+
+1. Run `npx github:andyzengmath/claude-code-on-copilot auth`, or `node scripts/auth.mjs` from a clone, and open the displayed URL.
+2. If GitHub asks you to sign in, enter the managed username and choose **Sign in with your identity provider** ([GitHub documentation](https://docs.github.com/enterprise-cloud@latest/authentication/authenticating-with-single-sign-on/authenticating-with-a-managed-user-account)). Your identity provider, such as Microsoft Entra ID, completes the sign-in.
+3. Enter the code and authorize the app. The sign-in then checks that the account can reach Copilot. A managed account gets Copilot only through a Copilot Business or Copilot Enterprise seat from its enterprise; without one, the sign-in reports `Copilot not ready` and the reason.
+
+If your organization requires a registered device, Microsoft Entra ID may show a device registration or enrollment page instead of signing you in. Sign in from a normal browser window on a registered device; private or incognito windows usually can't pass the device check. If that browser is already signed in to GitHub with another account, sign out of GitHub or use another browser profile first.
+
+The sign-in keeps a saved account that still works instead of asking again. To add a managed account next to a personal one, give it its own file: set `COPILOT_AUTH_FILE` to a new path, such as `~/.claude-copilot-auth-work.json`, for both the sign-in and the proxy. A running proxy, including one the launcher reuses, keeps reading the file it started with. To switch, restart the proxy with the other file, or run a second proxy on another `COPILOT_PROXY_PORT`. Switching between saved files doesn't require signing in again.
+
+This covers managed users on GitHub.com. GitHub Enterprise Cloud with data residency, whose accounts sign in at `SUBDOMAIN.ghe.com`, isn't supported: the sign-in and the proxy use only GitHub.com's endpoints, github.com, api.github.com and api.githubcopilot.com.
+
+GitHub Copilot CLI and VS Code can also sign in with Microsoft Entra ID directly ([changelog](https://blog.github.com/changelog/2026-11-17-github-copilot-cli-adds-microsoft-entra-sign-in-as-a-preview/)). That sign-in uses [Enterprise-Managed Authorization](https://docs.github.com/enterprise-cloud@latest/admin/managing-iam/configuring-authentication-for-enterprise-managed-users/about-enterprise-managed-authorization), which GitHub currently limits to those apps, so the proxy can't reuse it. Copilot CLI's Microsoft 365 Copilot license option sends requests to Microsoft 365 instead of GitHub Copilot and isn't supported by the proxy.
 
 ### Run the proxy yourself
 
@@ -75,14 +98,14 @@ unset ANTHROPIC_API_KEY
 claude
 ```
 
-`--print-api-key` explicitly writes only the key to stdout; capture it rather than displaying it. It works without a GitHub auth file and never contacts GitHub. Normal startup does not print the key. Keep both credentials files private and out of version control.
+`--print-api-key` explicitly writes only the key to stdout; capture it rather than displaying it. It works without a GitHub auth file and never contacts GitHub. Normal startup does not print the key. Keep both credentials files private and out of version control. Without a clone, use `npx github:andyzengmath/claude-code-on-copilot` in place of `node scripts/proxy.mjs` in both commands.
 
 > [!TIP]
 > Give Claude Code the key as `ANTHROPIC_AUTH_TOKEN`, as the launcher does, and leave `ANTHROPIC_API_KEY` unset. Interactive Claude Code uses `ANTHROPIC_API_KEY` only after asking "Do you want to use this API key?", where the default answer is No, and it remembers the answer. `ANTHROPIC_AUTH_TOKEN` needs no confirmation, takes precedence over a claude.ai login, and is sent as `Authorization: Bearer`, which the proxy accepts. With both variables set, Claude Code can still ask about the API key. Set the token only together with `ANTHROPIC_BASE_URL`: without the base URL, Claude Code sends it to Anthropic.
 
 ### Windows (PowerShell)
 
-Use Node.js 22+ and the actual `scripts\proxy.mjs` entry point:
+Use Node.js 22+ and the actual `scripts\proxy.mjs` entry point. Without a clone, use `npx github:andyzengmath/claude-code-on-copilot auth` and `npx github:andyzengmath/claude-code-on-copilot` in place of `node scripts\auth.mjs` and `node scripts\proxy.mjs`, here and below. With Git for Windows installed, `npx github:andyzengmath/claude-code-on-copilot launch` also works from PowerShell, in place of these steps.
 
 ```powershell
 # First terminal: authenticate and start the proxy.
@@ -227,6 +250,75 @@ Without CC Switch, use Claude Desktop's own [configuration window](https://claud
 - **The key is stored in plain text** in CC Switch's database and in Claude Desktop's configuration (`~/Library/Application Support/Claude-3p/` on macOS, `%LOCALAPPDATA%\Claude-3p\` on Windows). If you replace the key file, import the provider again.
 - **CC Switch's Claude entry is separate.** It manages Claude Code's `~/.claude/settings.json`; the steps in [Desktop apps, such as Orca](#desktop-apps-such-as-orca) cover that.
 
+#### Share local Code history between modes (macOS)
+
+The optional history synchronizer makes local **Code** sessions available in both subscription and Gateway mode. It preserves nested parent/subsession relationships, forks, earlier conversation segments, historical cross-session messages and delivery receipts, and Git/PR badges and branch associations. It mirrors session metadata only: both modes already use the transcripts in `~/.claude/projects/`. It does not import cloud chats, Cowork data, remote sessions, credentials, connectors, or scheduled tasks, and it does not replay queued messages or restart pending work. Repository trust and PR auto-fix permissions stay local to each profile.
+
+##### One-time setup
+
+Requires macOS and Python 3.9 or later; no Python packages are needed. Open subscription mode and Gateway mode once, quitting Desktop between switches, so both local profiles exist. Then fully quit Desktop before installing. From this checkout:
+
+```bash
+python3 scripts/desktop-history-sync.py --dry-run  # preview
+python3 scripts/desktop-history-sync.py --install  # synchronize every five seconds
+python3 scripts/desktop-history-sync.py --status
+```
+
+The script uses Python's standard library because its BSD file locks interoperate with Claude Desktop's native profile lock; the proxy itself still needs only Node.js. Installation copies the standalone script into `~/.local/share/claude-code-copilot/desktop-history-sync/` and registers a per-user launchd agent. It does not depend on keeping the checkout in place.
+
+Setup pins one subscription account/org namespace and one Gateway namespace. It refuses to guess when identities are ambiguous. To select the pair explicitly, replace the UUID placeholders with the actual metadata directory names:
+
+```bash
+python3 scripts/desktop-history-sync.py --install \
+  --left "$HOME/Library/Application Support/Claude/claude-code-sessions/<account-UUID>/<org-UUID>" \
+  --right "$HOME/Library/Application Support/Claude-3p/claude-code-sessions/<gateway-account-UUID>/<gateway-org-UUID>"
+```
+
+It does not automatically merge other accounts. After updating this checkout, rerun `--install` to update the standalone copy without resetting its baseline or backups.
+
+##### Switching with CC Switch
+
+1. Fully quit Claude Desktop with `Cmd+Q`; closing its window is not enough. Finish or stop any running Code work first.
+2. Leave Desktop closed for at least five seconds so the service can mirror the latest metadata.
+3. Select **Claude Desktop Official** or your proxy provider in CC Switch, then reopen Desktop. The same local sessions, nested subsessions, historical messages, and Git/PR badges should appear.
+
+To synchronize immediately instead of waiting, run this while Desktop is closed; it works from any directory:
+
+```bash
+python3 "$HOME/.local/share/claude-code-copilot/desktop-history-sync/desktop-history-sync.py" --once
+```
+
+**Use one Desktop mode at a time.** The synchronizer never writes into a running profile; while both modes are open, changes wait. Do not run the same conversation in both modes simultaneously: its transcript is shared. New mirrors use normal default approval handling; existing destination-specific permissions and settings are preserved.
+
+Session identities, parent/task links, fork relationships, and recorded inter-session messages and receipts are preserved. This does not migrate running agent processes or replay queued messages. New live cross-session delivery through Gateway has not been tested end-to-end.
+
+##### Status, backups, and conflicts
+
+```bash
+python3 "$HOME/.local/share/claude-code-copilot/desktop-history-sync/desktop-history-sync.py" --status
+```
+
+`last_result` reports `copied`, `updated`, `deferred`, `skipped`, and `conflicts`. Deferred work waits for a busy profile or synchronizer to become available; skipped records can be nonlocal, malformed, or missing their transcript. If history is missing, fully quit Desktop, run `--once`, and reopen it. Service logs are `sync.log` and `sync.err.log` under the installation directory.
+
+Overwritten metadata is backed up privately under the installation's `backups/` directory, retaining the latest 20 ordinary backups per session. Conflicting edits are backed up without automatic deletion and neither side is overwritten. Snapshots labeled `left-conflict` and `right-conflict` sit under a `local_<session-UUID>` folder identifying the affected Desktop record. With Desktop closed, choose that record's metadata explicitly:
+
+```bash
+python3 scripts/desktop-history-sync.py --resolve 'local_<session-UUID>=left'
+# left = subscription metadata; right = Gateway metadata
+```
+
+Use the Desktop record ID, not its separate CLI transcript UUID.
+
+This never deletes either conversation transcript. Deletions are not propagated, and a previously mirrored record deleted from one profile is not recreated there. The integration uses Desktop's internal local-session format, so keep its backups when updating Desktop.
+
+##### Stopping automatic synchronization
+
+To stop automatic synchronization without deleting history or backups:
+
+```bash
+python3 scripts/desktop-history-sync.py --uninstall
+```
+
 ## Choosing a model
 
 Claude Code v2.1.280 and later start on **Claude Opus 5.5** by default. Its Claude API ID, `claude-opus-5-5`, normalizes to Copilot's `claude-opus-5.5` when your catalog offers it. Earlier Claude Code versions don't support Opus 5.5; run `claude update` to upgrade.
@@ -342,7 +434,7 @@ The Claude Code it started didn't get the proxy's variables, which the launcher 
 <details>
 <summary><b>Claude Desktop shows no projects or past chats after switching to the proxy</b></summary>
 
-That's how gateway mode works: Claude Desktop keeps a separate, local workspace and doesn't sign in to claude.ai, so your claude.ai projects and chats aren't available. Switch to **Claude Desktop Official** in CC Switch and restart Claude Desktop to see them. See [Claude Desktop, with CC Switch](#claude-desktop-with-cc-switch).
+That's how gateway mode works: Claude Desktop keeps a separate, local workspace and doesn't sign in to claude.ai, so your claude.ai projects and chats aren't available. Switch to **Claude Desktop Official** in CC Switch and restart Claude Desktop to see them. Local **Code** history can be [synchronized separately on macOS](#share-local-code-history-between-modes-macos). See [Claude Desktop, with CC Switch](#claude-desktop-with-cc-switch).
 
 </details>
 
@@ -356,14 +448,14 @@ The request did not carry the proxy's local key; the error says "A valid local p
 <details>
 <summary><b>502 "Copilot rejected the saved GitHub sign-in"</b></summary>
 
-The proxy accepted your key, but GitHub rejected the OAuth token in the auth file, for example because it expired or was revoked. Rerun `node scripts/auth.mjs` with the intended `COPILOT_AUTH_FILE`, then restart your proxy; for Docker, recreate it with `docker compose up -d --force-recreate --no-deps proxy`. Do not delete unrelated credentials.
+The proxy accepted your key, but GitHub rejected the OAuth token in the auth file, for example because it expired or was revoked. Rerun `node scripts/auth.mjs`, or `npx github:andyzengmath/claude-code-on-copilot auth`, with the intended `COPILOT_AUTH_FILE`, then restart your proxy; for Docker, recreate it with `docker compose up -d --force-recreate --no-deps proxy`. Do not delete unrelated credentials.
 
 </details>
 
 <details>
 <summary><b>503 "The proxy cannot read the saved GitHub sign-in"</b></summary>
 
-The auth file is missing or unreadable. Run `node scripts/auth.mjs` with the intended `COPILOT_AUTH_FILE`. Like the 502, it is sent with `x-should-retry: false`, because retrying cannot fix it.
+The auth file is missing or unreadable. Run `node scripts/auth.mjs`, or `npx github:andyzengmath/claude-code-on-copilot auth`, with the intended `COPILOT_AUTH_FILE`. Like the 502, it is sent with `x-should-retry: false`, because retrying cannot fix it.
 
 </details>
 
@@ -447,7 +539,9 @@ Run all suites using Node's built-in test runner on Node.js 22+:
 npm test
 ```
 
-No dependency installation, home auth token, or real provider calls are required. Tests use injected auth, temporary credentials, local fixtures, and ephemeral ports. The aggregate command explicitly lists the suites so Windows does not depend on shell glob expansion. Proxy CLI tests cover real `--print-api-key` and startup with temporary credentials; launcher tests use Bash (Git Bash on Windows) and skip if Bash is unavailable. CI runs the suites on Node.js 22, 24, and 26 on Linux and Windows without installing Claude Code, plus an isolated Ubuntu Docker smoke test with fixture credentials.
+No dependency installation, home auth token, or real provider calls are required. Tests use injected auth, temporary credentials, local fixtures, and ephemeral ports. The aggregate command explicitly lists the suites so Windows does not depend on shell glob expansion. Proxy CLI tests cover real `--print-api-key` and startup with temporary credentials, through both `scripts/proxy.mjs` and the package command, and check the npm package's contents; launcher tests use Bash (Git Bash on Windows) and skip if Bash is unavailable. CI runs the suites on Node.js 22, 24, and 26 on Linux and Windows without installing Claude Code, plus an isolated Ubuntu Docker smoke test with fixture credentials.
+
+To release, run `npm publish` from a clone, logged in to npm with `npm login --registry https://registry.npmjs.org/`; for each release after the first, raise `version` in `package.json` first. `npm publish` runs `npm test` before uploading, and `publishConfig` sends the package to registry.npmjs.org even when your npm uses another registry.
 
 <details>
 <summary>Optional tests against an installed Claude Code</summary>

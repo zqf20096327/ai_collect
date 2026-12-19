@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/version-6.2.11-0ea5e9?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-7.1.0-0ea5e9?style=flat-square)](VERSION)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 [![PersonaMem-32K](https://img.shields.io/badge/PersonaMem--32K-94.6%25-10b981?style=flat-square)](benchmarks/README.md)
 [![LongMemEval-S](https://img.shields.io/badge/LongMemEval--S-91.7%25-06b6d4?style=flat-square)](benchmarks/README.md)
@@ -46,9 +46,9 @@ Most cross-agent memory tools squeeze conversations into flat summaries, dump ke
 3. **Token blowouts** — Traditional memory only has two settings: a thin summary or 10,000 words of raw transcript.
 4. **No lessons learned** — When an agent spends two hours climbing out of a pit, the next session or next tool falls right back in.
 
-**Evolving Profile (EP 6.2)** breaks all four walls with **7 engineered combos** running 100% locally on your machine:
+**Evolving Profile (EP 7.0)** breaks all four walls with **7 engineered combos** running 100% locally on your machine:
 
-| The 7 Combos of EP 6.2 | What It Replaces | What Changes in Practice |
+| The 7 Combos of EP (from 6.2, all carried into 7.0) | What It Replaces | What Changes in Practice |
 | :--- | :--- | :--- |
 | **01. Master Router + Layered Maps** | Blindly dumping memories into context | Scans topic map, preference map & task state first — **fewest tokens, most complete & cleanest memory** |
 | **02. 5D Conditional Preferences** | Flat `"user likes concise"` note | Real-time extraction across **5 dimensions** with explicit conditions, **`hard_guardrail`** & exceptions |
@@ -57,6 +57,35 @@ Most cross-agent memory tools squeeze conversations into flat summaries, dump ke
 | **05. Tiered Retrieval (`Recall` + `Research`)** | Vector top-k only | **164 ms `Recall`** for single-point lookups; **`Research` + exhaustive paging** for 100%-coverage inventories |
 | **06. Independent Agent Process Memory** | Mixing debug logs into user facts | Stores failure triggers, fix paths & **independent verification evidence** — `"it's fixed"` without proof is stamped unverified |
 | **07. Full-Path Visual Trace Graph** | Memory black box | Live **Prompt Journey** map shows every route, hit, filtered noise, injected packet & token cost in 0.5s |
+
+---
+
+<a id="whats-new-7-0"></a>
+
+## What's new in 7.0
+
+6.2 made memory "complete and retrievable". 7.0 answers three questions that could not be answered before: did the memory we delivered make the result better? Is a change a real improvement or evaluation noise? When should something in the bank retire?
+This release does not add features for their own sake; it builds the ruler first and then uses it to change the read and write paths.
+
+- **Self-built evaluation and statistical admission**: one command runs your own question bank through the real read path with a naive baseline, reporting dev, holdout, out-of-bank, anchor and trap groups separately; a full run costs zero model tokens.
+  A "real improvement" must meet a paired statistical rule (at least 6 fixed with 0 broken, or 8 fixed with at most 1 broken), not "a few points higher on average". See the [evaluation guide](docs/EVALUATION.md).
+- **Read path: annotate, do not reject**: low-relevance candidates are no longer rejected wholesale; they are kept and annotated with confidence, source level, time and downgrade reason, and the choice is left to the model.
+  Measured on the author's single-user machine against a self-built question bank (not extrapolable; no absolute scores are published): the source-hit rate on dev, holdout and anchors rose from roughly four in ten to about three in four, and "candidates found but none returned" fell to zero;
+  the price is a median payload about six times larger; a second round (compact rows, shorter previews for low-confidence candidates) brought it back to about 60% of the first annotate version, still above the 12,000-character target.
+- **Write path with a life cycle**: supersession chain (`include_superseded`, `as_of`), source authority, re-import guard, append-only consolidation, paged mental models.
+  On the author's machine exact-duplicate memories were marked superseded, with no physical deletion and per-batch rollback; the first batches were rolled back as a whole and redone under new rules (grouping key includes the tag scope, the latest re-affirmation time is recorded).
+- **Retrieval**: CJK full text, a typed-value channel, fusion correction, exact scan and stable ordering, all behind switches (off in the shipped code, switched on in the author's environment). With them on, source-hit on the same question bank rose on dev, holdout and anchors alike. A second retrieval round (alias mining, query rewriting, embedding-model check, sufficiency and cross-layer signals) ships **off**, and its effect is not measured.
+- **Preferences, knowledge base, episode summaries, process memory, utility and flywheel**: governance layers and shadow features, mostly off by default; every mechanism that "decides for the model" is registered in the
+  [mechanism registry](config/mechanism-registry.json), stating which model shortcoming it compensates for, how to turn it off and when it is reviewed.
+- **Tool convergence**: four entry points (`ep_find`, `ep_read`, `ep_status`, `ep_write`), an internal router that decides which kinds of memory to query, a local command line `ep`, and a compatibility layer ship in this release, **off by default**: the exposed tool surface stays `legacy` (the original tool names and parameters, unchanged) until you set it to `both` or `facade`. In `facade` mode the tool list plus instructions shrink from 14,466 to 1,804 tokens on a managed host (tokenizer count; round two folded every write tool into `ep_write`). On the author's question bank, calling `ep_find` returned the same hits as the old tools question by question, with a smaller payload (about three quarters of the direct call) and a slightly higher P90 latency (within 1.5×). Host cut-over, and the global instruction files that still name the old tools, are not done in this release.
+- **Hosts and release tooling**: a machine-readable host capability matrix, model and host attribution headers, a post-compaction signal from the Claude bridge, per-host probes, a config contract with a migration script; `release-check`, a rollback plan generator, an injection-chain probe, backup coverage for the new state, retention policy and a reproducible public-benchmark runner (no public benchmark score is included yet).
+
+**Evidence boundary**: all numbers above come from the author's single-user machine and a self-built bank, with no third-party reproduction; a hit rate measures "the expected source appears in the returned candidates", not "the model answered correctly";
+the holdout and anchor groups are small, so the intervals are wide. The utility loop does not yet have enough samples to show memory making results better or worse. For the full account, migration notes and every switch default see
+**[CHANGELOG-7.1.md](CHANGELOG-7.1.md)** (latest), [CHANGELOG-7.0.md](CHANGELOG-7.0.md), the [7.0 architecture](docs/ARCHITECTURE-v7.md) and the [configuration reference](docs/CONFIG-REFERENCE.md).
+
+> On the "164 ms Recall" figure above: that is retrieval-call time in the PersonaMem-32K benchmark environment. On the author's real read path (including MCP adaptation and result shaping)
+> the end-to-end p50 with 7.0 annotation on is about one third higher than before. The two numbers are measured differently; do not substitute one for the other.
 
 ---
 
@@ -134,7 +163,7 @@ flowchart LR
         H3["Antigravity / Trae / MCP"]
     end
 
-    subgraph ControlPlane["Evolving Profile 6.2 Control Plane (127.0.0.1)"]
+    subgraph ControlPlane["Evolving Profile 7.0 Control Plane (127.0.0.1)"]
         MCP["Live-Reload MCP & Hook Bridge<br/>Prompt Binding · Schema/Failure Audit"]
         CTRL["QueryController (:12079)<br/>Navigate-First · Budgeted Recall · Readback"]
         PREF["5D Preference Engine (SQLite)<br/>Conditions · Guardrails · Immutable Revisions"]
@@ -232,7 +261,7 @@ Full per-host checklists: **[docs/AGENT-SETUP.md](docs/AGENT-SETUP.md)** · Day-
 
 - **Setup**: [Deployment Guide](docs/DEPLOYMENT.md) · [Host Setup](docs/HOST-SETUP.md) · [Claude Desktop & CLI](docs/host-integrations/CLAUDE-DESKTOP-CLI.md) · [Local Setup & Rollback](docs/LOCAL-SETUP.md)
 - **Agents**: [Agent Setup Prompts](docs/AGENT-SETUP.md) · [Agent Operating Guide](docs/AGENT-USAGE.md) · [Memory Capabilities](docs/MEMORY-CAPABILITIES.md)
-- **Engineering**: [Architecture v6](docs/ARCHITECTURE-v6.md) · [CHANGELOG 6.2](CHANGELOG-6.2.md) · [CHANGELOG 6.1](CHANGELOG-6.1.md) · [CHANGELOG 6.0](CHANGELOG-6.0.md) · [Deep Dive](docs/DEEP-DIVE.md)
+- **Engineering**: [CHANGELOG 7.1](CHANGELOG-7.1.md) · [CHANGELOG 7.0](CHANGELOG-7.0.md) · [Architecture v7](docs/ARCHITECTURE-v7.md) · [Configuration reference](docs/CONFIG-REFERENCE.md) · [Evaluation guide](docs/EVALUATION.md) · [Architecture v6](docs/ARCHITECTURE-v6.md) · [CHANGELOG 6.2](CHANGELOG-6.2.md) · [CHANGELOG 6.1](CHANGELOG-6.1.md) · [CHANGELOG 6.0](CHANGELOG-6.0.md) · [Deep Dive](docs/DEEP-DIVE.md)
 - **Governance**: [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Attribution Notice](NOTICE.md) · [MIT License](LICENSE)
 
 ---

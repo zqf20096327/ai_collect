@@ -7,16 +7,14 @@
 
 <p align="center">
   <strong>English</strong> |
-  <a href="README.zh-CN.md">简体中文</a> |
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> |
   <a href="https://nsgo.dev/scenra/">Website</a> |
   <a href="https://nsgo.dev/scenra/docs/">Docs</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/oneo-me"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-oneo--me-181717?logo=github&logoColor=white"></a>
-  <a href="https://oneo.me"><img alt="Blog" src="https://img.shields.io/badge/Blog-oneo.me-0969da"></a>
-  <a href="https://x.com/oneo666"><img alt="X" src="https://img.shields.io/badge/X-%40oneo666-000000?logo=x&logoColor=white"></a>
-  <a href="https://github.com/sponsors/oneo-me"><img alt="GitHub Sponsors" src="https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white"></a>
+  <a href="https://nsgo.dev"><img alt="Website" src="https://img.shields.io/badge/Website-nsgo.dev-0969da"></a>
+  <a href="https://nsgo.dev/sponsors/"><img alt="Sponsors" src="https://img.shields.io/badge/Sponsors-nsgo.dev-ea4aaa?logo=githubsponsors&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -101,12 +99,12 @@ Release builds send anonymous usage statistics to Umami: how often and how long 
 
 `scenraview` gives other NSGo apps Scenra's editor for `.scenra` files: an `Editor` of a folder, shown whole by `Window` or laid out from `Header`, `Sidebar`, `Workspace` and `Assistant`.
 
-- The assistant runs the agents of an [Agio](https://github.com/oneo-me/nsgo-agio) backend. Give them the `Server` and the skills in `cmd/scenra/resources/skills/`: `scenra` teaches the format, `scenra-app` the server.
+- The assistant runs the agents of an [Agio](https://github.com/nsgo-dev/nsgo-agio) backend. Give them the `Server` and the skills in `cmd/scenra/resources/skills/`: `scenra` teaches the format, `scenra-app` the server.
 - `Still`, `Showcase`, `Cover`, `Preview` and `Thumbnail` draw files, components and projects read-only on a canvas of the app's own.
 - `Check` reports a folder's problems without an editor, such as for an agent's check tool.
 
 ```sh
-go get github.com/oneo-me/nsgo-scenra
+go get github.com/nsgo-dev/nsgo-scenra
 ```
 
 ```go

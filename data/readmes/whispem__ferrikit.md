@@ -4,8 +4,8 @@ ferrikit aims to reimplement scikit-learn in Rust, with every result checked
 against scikit-learn itself.
 
 > **Early stage.** Out of the 585 public symbols of scikit-learn 1.9.1,
-> 25 are verified, 36 functionally implemented and 8 in progress; 8 are
-> marked unsupported and 508 are not started. The
+> 25 are verified, 36 functionally implemented and 10 in progress; 8 are
+> marked unsupported and 506 are not started. The
 > [compatibility matrix](docs/inventory/compatibility-matrix.md) gives the
 > status of each one.
 
@@ -163,6 +163,31 @@ web page or Node.js, enable its `wasm_js` feature in the application:
 getrandom = { version = "0.4", features = ["wasm_js"] }
 ```
 
+## Pipelines
+
+`ferrikit::pipeline::Pipeline` chains transformers and a final estimator,
+with the parameters, methods and errors of `sklearn.pipeline.Pipeline`:
+
+```rust,ignore
+use ferrikit::base::{Estimator, FitSupervised, ParamValue, Predict};
+use ferrikit::linear_model::LogisticRegression;
+use ferrikit::pipeline::{Step, make_pipeline};
+use ferrikit::preprocessing::StandardScaler;
+
+let mut model = make_pipeline(vec![
+    Step::estimator(StandardScaler::new()),
+    Step::estimator(LogisticRegression::<i64>::new()),
+]);
+model.set_params(&[("logisticregression__C", ParamValue::Float(10.0))])?;
+model.fit(x.view(), y.view())?;
+let labels: ndarray::ArrayD<i64> = model.predict(x.view())?;
+```
+
+Steps can be `"passthrough"`, parameters of steps are set as
+`logisticregression__C`, and sample weights are routed to a step as
+`<step>__sample_weight`. `memory`, `verbose=True` and `transform_input`
+are not supported.
+
 ## Loading models fitted with scikit-learn
 
 A model trained in Python can predict in Rust. Export it with
@@ -188,8 +213,12 @@ let labels = model.predict(x.view())?;
 ```
 
 The file is JSON with the parameters and fitted attributes of the model. It
-holds no code, so unlike a pickle it is safe to load. `StandardScaler` and
-`LogisticRegression` can be loaded, whatever the solver used for fitting.
+holds no code, so unlike a pickle it is safe to load. These estimators can
+be loaded, whatever the solver used for fitting:
+
+- `LinearRegression`, `Ridge` and `LogisticRegression`;
+- `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler` and `RobustScaler`.
+
 The tests export models fitted with scikit-learn 1.9.1, load them and check
 that ferrikit gives the same outputs; loading a model fitted with another
 version warns. This is a ferrikit extension, with no counterpart in
@@ -214,12 +243,16 @@ cargo test --workspace --doc --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
-- Model files can be loaded for `StandardScaler` and `LogisticRegression`
-  only, and ferrikit cannot write them yet. They do not keep
+- Model files can be loaded for seven estimators only, and ferrikit cannot
+  write them yet. They do not keep
   `feature_names_in_`: the columns of the data must be in the order used
   for fitting.
 - The tests do not run on WebAssembly targets; the CI only builds the
   library for them.
+- `Pipeline` routes only `sample_weight` to its steps, and does not
+  support `memory`, `verbose=True`, `transform_input`, `set_output` or
+  feature names. Slicing a pipeline copies its fitted steps instead of
+  sharing them.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.

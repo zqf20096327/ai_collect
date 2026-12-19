@@ -4,7 +4,7 @@
 
 # BeeBit
 
-**A ~1.7 MB single-file, zero-dependency GGUF LLM inference engine in pure Rust.**
+**A ~1.8 MB single-file, zero-dependency GGUF LLM inference engine in pure Rust.**
 
 Run local LLMs (0.5B–8B & BitNet 1.58-bit) with a built-in **Desktop App**, **Terminal UI**, **OpenAI/Ollama HTTP API**, **MCP Server**, and **C Shared Library** — with **0 external crates** and no runtime installation.
 
@@ -14,9 +14,9 @@ Run local LLMs (0.5B–8B & BitNet 1.58-bit) with a built-in **Desktop App**, **
 [![Downloads](https://img.shields.io/github/downloads/layer8labs8/beebit/total?style=flat&color=2c2c33&label=downloads)](https://github.com/layer8labs8/beebit/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0%20%2F%20Commercial-2c2c33?style=flat)](LICENSE)
 [![Dependencies: 0](https://img.shields.io/badge/crates-0%20dependencies-1f1f23?style=flat)](#architecture--simd-backends)
-[![Binary Size](https://img.shields.io/badge/binary-~1.7%20MB-1f1f23?style=flat)](#quick-start)
+[![Binary Size](https://img.shields.io/badge/binary-~1.8%20MB-1f1f23?style=flat)](#quick-start)
 
-[Quick Start](#quick-start) · [Benchmarks](#benchmarks) · [Desktop App & TUI](#desktop-app-tui--thermal-control) · [HTTP API & MCP](#http-server-security--mcp) · [C API](#c-api-shared-library) · [Sponsors](#sponsors) · [Limitations](#limitations)
+[Quick Start](#quick-start) · [Benchmarks](#benchmarks) · [Desktop App & TUI](#desktop-app-tui--thermal-control) · [HTTP API & MCP](#http-server-security--mcp) · [C API](#c-api-shared-library) · [Limitations](#limitations) · [Report a bug](#feedback--bug-reports)
 
 <br />
 
@@ -30,13 +30,21 @@ Run local LLMs (0.5B–8B & BitNet 1.58-bit) with a built-in **Desktop App**, **
 
 ## Why BeeBit?
 
-| | BeeBit (`v0.9.1`) | Typical Local LLM Stack |
+| | BeeBit (`v0.9.2`) | Typical Local LLM Stack |
 | --- | --- | --- |
-| **Executable size** | **~1.7 MB** single binary (Windows `.exe`, static Linux `musl`, macOS ARM64) | 100 MB – 2+ GB runtime & libraries |
+| **Executable size** | **~1.8 MB** single binary (Windows `.exe`, static Linux `musl`, macOS ARM64) | 100 MB – 2+ GB runtime & libraries |
 | **External dependencies** | **0 crates** (pure Rust `std` + runtime-dispatched SIMD) | CMake, C++ toolchain, Go/Python/Electron |
 | **Built-in interfaces** | **Desktop App** (`beebit app` or double-click `.exe`), **TUI** (`beebit tui`), **CLI**, **OpenAI/Ollama API**, **MCP**, **C DLL** | Separate daemon + separate Web UI + separate MCP bridge |
 | **Native quantization** | `Q4_0`, `Q4_1`, `Q5_0`, `Q4_K`, `Q5_K`, `Q6_K`, `Q8_0`, **BitNet `I2_S` (1.58-bit)** | BitNet typically requires a separate `bitnet.cpp` fork |
-| **x86-64 CPU throughput** | **+35%…+59%** prefill & **+8%…+32%** decode vs `llama.cpp` (`0.6B–8B`), **+1%…+23%** vs `Ollama` (`0.6B–4B`), **+67%** decode vs `bitnet.cpp` | Reference baselines (see [Benchmarks](#benchmarks); macOS is CPU-only NEON, no Metal yet) |
+| **x86-64 CPU throughput** | On a 4-vCPU Xeon (Kaggle): **+35%…+59%** prefill & **+8%…+32%** decode vs `llama.cpp` (`0.6B–8B`), **+1%…+23%** vs `Ollama` (`0.6B–4B`), **+67%** decode vs `bitnet.cpp`. Results vary by CPU: on a 4C/8T laptop (i7-8565U) decode is ahead but `Q4_K_M` prefill trails `llama.cpp` by 13–25% | Reference baselines (see [Benchmarks](#benchmarks); macOS is CPU-only NEON, no Metal yet) |
+
+### What's new in v0.9.2
+
+- **Context length you can change:** `-c 8192` on any command, a `ctx` picker in the Desktop App (shows the RAM each size needs), or Ollama `num_ctx` per request. Capped at the model's trained length and at free RAM, with a clear message.
+- **`--kv-type q8`:** 8-bit context memory, **44% less KV RAM**, same speed (faster at long context). Off by default.
+- **Embeddings API** (`/v1/embeddings`, `/api/embed`), **tool calling** and **JSON mode** for the OpenAI and Ollama APIs.
+- **First run on a clean PC:** starter-model offer, one models folder (`~/.beebit/models`), clear messages for a missing, broken or half-downloaded model, a busy port, or no internet.
+- **Same quality, same speed:** f16 perplexity is bit-identical to v0.9.1 on 4 models, speed equal on the same machine ([check](#4-v092-regression-check-same-quality-same-speed)). Full list in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -66,7 +74,7 @@ gh attestation verify beebit-windows-x64.zip --repo layer8labs8/beebit
 git clone https://github.com/layer8labs8/beebit.git
 cd beebit
 cargo build --release
-# Output: target/release/beebit.exe (~1.7 MB) or target/release/beebit (~1.6 MB)
+# Output: target/release/beebit.exe (~1.8 MB) or target/release/beebit (~1.7 MB)
 ```
 
 ### Run your first offline model in 30 seconds
@@ -86,6 +94,9 @@ beebit run qwen3-0.6b -p "The capital of France is" -n 32
 
 # 5. Or start the OpenAI + Ollama + MCP HTTP server (http://127.0.0.1:11434)
 beebit serve qwen3-0.6b --thermal balanced
+
+# 6. Longer context with less RAM (8192 tokens, 8-bit context memory)
+beebit app qwen3-0.6b -c 8192 --kv-type q8
 ```
 
 You can also browse any HuggingFace GGUF repo directly from CLI or inside `beebit app`:
@@ -138,6 +149,19 @@ Built from official `microsoft/BitNet` (Clang 18.1.3) on the same 4-vCPU runner 
 | `pp512` (tok/s) | **34.96** | 27.98 (-20.0%) | 28.12 (-19.6%) |
 | `tg128` (tok/s) | 12.90 | **21.57 (+67.2%)** | **15.69 (+21.6%)** |
 | WikiText-2 PPL (`20×512`) | *(unsupported upstream)* | **16.8362 ± 0.7034** | — |
+
+### 4. v0.9.2 regression check: same quality, same speed
+
+Every release is checked against the previous one on Kaggle (`Intel Xeon @ 2.20 GHz`, 4 vCPUs, `-t 4`): all Rust tests with SIMD and scalar, end-to-end tests per model, WikiText-2 PPL, and a same-machine speed A/B with versions interleaved (`v0.9.1 → … → v0.9.2 → … → v0.9.1`, 2 passes). Reports: [kaggle_v0.9.2_check.md](bench_results/kaggle_v0.9.2_check.md), [kaggle_v0.9.2_speed_ab.md](bench_results/kaggle_v0.9.2_speed_ab.md).
+
+| Model | PPL `20×512` v0.9.1 → v0.9.2 | Speed v0.9.2 vs v0.9.1 (`pp512` / `tg128`) | PPL q8 KV vs f16 (`20×512` / `4×2048`) | KV RAM @ 4096, f16 → q8 |
+| --- | ---: | ---: | ---: | ---: |
+| **Qwen3-0.6B-Q4_0** | `25.4947` → `25.4947` | +1.1% / +3.3% | +1.47% / +0.65% | 448 → **252 MiB** |
+| **Llama-3.2-1B-Q4_K_M** | `16.2172` → `16.2172` | +0.7% / −0.9% | +0.18% / +0.07% | 128 → **72 MiB** |
+| **DeepSeek-R1-Distill-1.5B** | `44.8417` → `44.8417` | −0.2% / −0.7% | +0.81% / +2.56% | 112 → **63 MiB** |
+| **BitNet-b1.58-2B-4T** | `16.8362` → `16.8362` | +0.2% / +1.3% | +0.17% / −0.03% | 300 → **169 MiB** |
+
+<sub><i>Speed differences are within run-to-run noise. q8 KV decode speed equals f16, and is faster deep into a long prompt (Qwen3-0.6B after ~1700 tokens: 13.3 → 16.7 tok/s). q8 costs most on Qwen-family models, whose keys have large outliers; f16 stays the default.</i></sub>
 
 <details>
 <summary><b>Expand full 8-model laptop CPU matrix (Intel Core i7-8565U), GPU & Scalar benchmarks</b></summary>
@@ -220,7 +244,9 @@ Run `beebit pull --list` to view built-in SHA-256 verified short names:
 
 - **Native exact-repack tile formats:** `Q4_0`, `Q4_1`, `Q5_0`, `Q4_K`, `Q5_K`, `Q6_K`, `Q8_0`, `I2_S` (plus 8-bit `Q8` tiles for `F16`/`BF16`/`F32`).
 - **Supported architectures & chat templates:** Qwen3, Qwen2/Qwen2.5 (including QKV bias and non-256-multiple widths like `d=896`), DeepSeek-R1-Distill, Llama-3/3.1/3.2, BitNet b1.58 (`ReLU^2` + sub-norms).
-- **Model search order:** explicit path → `--models-dir` → `BEEBIT_MODELS_DIR` → `D:\models` (Windows) → `.\models`.
+- **Context length:** default `2048` tokens; change it with `-c 8192` (`run`, `serve`, `app`, `tui`), from the `ctx` picker in the web UI (shows the RAM each size needs), or per request with Ollama's `options.num_ctx`. BeeBit caps it at the model's trained length and at what fits in free RAM, and says so. `--kv-type q8` (or `BEEBIT_KV_TYPE=q8`) stores the context memory as int8 instead of f16: about 44% less RAM for the same context (Qwen3-0.6B at 4096 tokens: 448 → 252 MiB). CPU only; with GPU layers it stays f16.
+- **Where models live:** downloads go to `C:\Users\<you>\.beebit\models` (`~/.beebit/models` on Linux/macOS), the same folder whichever way BeeBit is started. Portable mode: put a `models` folder next to `beebit.exe` (e.g. on a USB stick) and BeeBit uses it. Models can be named with or without `.gguf`.
+- **Model search order:** explicit path → `--models-dir` → `BEEBIT_MODELS_DIR` → `models` next to the exe → `~/.beebit/models` → `D:\models` (Windows) → `.\models`. Files that are not GGUF models are skipped.
 
 ---
 
@@ -228,8 +254,8 @@ Run `beebit pull --list` to view built-in SHA-256 verified short names:
 
 `beebit serve [model] [--models-dir <dir>] [--port 11434] [--host 127.0.0.1] [--thermal balanced] [--allow-origin <url>] [--api-key <key>]`
 
-- **OpenAI API:** `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/completions` (JSON + UTF-8-safe SSE streaming)
-- **Ollama API (with live dynamic model switching):** `HEAD /`, `GET /api/tags`, `GET /api/ps`, `GET /api/version`, `POST /api/show`, `POST /api/chat`, `POST /api/generate`
+- **OpenAI API:** `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/completions` (JSON + UTF-8-safe SSE streaming), `POST /v1/embeddings`
+- **Ollama API (with live dynamic model switching):** `HEAD /`, `GET /api/tags`, `GET /api/ps`, `GET /api/version`, `POST /api/show`, `POST /api/chat`, `POST /api/generate`, `POST /api/embed`, `POST /api/embeddings`
 - **Desktop Controls & Telemetry:** `GET /api/beebit/status`, `POST /api/beebit/thermal`, `POST /api/beebit/select`, `POST /api/beebit/gpu`, `POST /api/beebit/browse` *(loopback-only)*, `GET /api/beebit/catalog`, `POST /api/beebit/hf`, `POST /api/beebit/pull`, `GET /api/beebit/pull/status`
 - **Security defaults ([SECURITY.md](SECURITY.md)):**
   - **DNS rebinding guard:** validates HTTP `Host` headers on every request (allows `localhost`, `*.localhost` e.g. `beebit.localhost`, `127.0.0.1`, `[::1]`, the socket's bound LAN IP, and `--allow-origin` hosts; rejects unknown hosts with `403`).
@@ -295,13 +321,33 @@ Samples: [C](examples/c/main.c) · [Python `ctypes`](examples/python/ctypes_dll.
 
 ## Limitations
 
+- **Results vary by CPU:** the headline numbers come from a 4-vCPU Xeon. On the i7-8565U laptop, `Q4_K_M` prefill is 13–25% behind `llama.cpp` while decode is ahead. Please share your own numbers in an issue.
 - **macOS (Apple Silicon):** Unsigned binary (requires `xattr -d com.apple.quarantine beebit` on first run) and CPU-only ARM64 NEON with no Metal GPU backend yet — expect BeeBit on macOS to be slower than Ollama or `llama.cpp` with Metal.
 - **OpenCL GPU vs CUDA/Vulkan/Metal:** BeeBit includes a zero-dependency OpenCL 1.2 GPU backend for VRAM offload (`0 MiB` CPU layer RAM), not yet dedicated CUDA, Vulkan, or Metal backends. On weak laptop GPUs (e.g. MX230), CPU AVX2 is faster than OpenCL.
 - **Large-model memory bandwidth:** On 7B–8B models, single-token CPU decode is RAM-bandwidth bound (`~3–4 tok/s` on 4-vCPU Xeon, matching Ollama at `t=0.8`); draft-model speculative decoding (`0.6B -> 4B/8B`) is the planned lever for higher decode speed.
 - **Prefill gaps on specific formats:** `Q5_K` `pp512` (`-16%` to `-25%` vs `llama.cpp`) and BitNet `I2_S` `pp512` (`-20%` vs `bitnet.cpp`) trail their decode gains (`+24%` to `+67%`).
 - **Model families:** Gemma, Phi, Mistral, and MoE architectures are planned for `v1.0+` (see [ROADMAP.md](ROADMAP.md)).
-- **No embeddings endpoint yet:** `/v1/embeddings` and `/api/embeddings` are planned for `v1.0`.
+- **Embeddings:** last-token pooled and L2-normalised (the method used by `Qwen3-Embedding`). Chat models also return vectors, but use a dedicated embedding model for search/RAG quality.
+- **Tool calling & JSON mode:** OpenAI `tools` → `tool_calls` and Ollama `tools`; `response_format` (`json_object` / `json_schema`) and Ollama `format`. JSON is requested through the prompt and cleaned up (first valid JSON value is returned); it is not grammar-constrained decoding yet. Tool calling needs a model trained for it: `qwen3-1.7b` and larger work well, `0.6B` sometimes answers in text instead.
+- **Model names:** a request whose `model` is not found locally is answered by the loaded model (like `llama-server`), so OpenAI SDK defaults such as `gpt-4o-mini` work; the server log notes it once per name.
+- **Long chats:** when a conversation no longer fits the context window (`-c`, default 2048), the oldest messages are dropped automatically (system prompt and latest message are kept).
 - **Full-precision weights:** `F16`/`BF16`/`F32` GGUF models load cleanly and pack into 8-bit `Q8` tiles in RAM (negligible PPL difference, 2–4× smaller RAM); native unquantized float matmul kernels are not implemented.
+
+---
+
+## Testing
+
+`cargo test --release` runs the kernel, tokenizer and protocol tests (no model needed).
+Point `BEEBIT_TEST_MODEL` at a small chat GGUF to also run the end-to-end tests of the real binary
+(CLI, every HTTP endpoint, streaming, tools, JSON mode, embeddings, MCP, C API, determinism):
+
+```powershell
+$env:BEEBIT_TEST_MODEL = "D:\models\Qwen3-0.6B-Q4_0.gguf"; cargo test --release --test e2e -- --nocapture
+```
+
+## Feedback & Bug Reports
+
+BeeBit is young and moves fast. If something breaks, looks wrong or is slower than expected on your machine, please [open an issue](https://github.com/layer8labs8/beebit/issues/new/choose) with your OS, CPU, model file and the command you ran — bugs are fixed quickly.
 
 ---
 

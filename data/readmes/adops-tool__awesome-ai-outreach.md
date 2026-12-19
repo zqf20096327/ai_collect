@@ -198,6 +198,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 
 ![github](image/alg_R.png) [twscrape](https://github.com/vladkens/twscrape) - Python library and CLI for scraping X/Twitter with multi-account rotation and rate-limit handling.
 
+![web](image/alg_I.png) [twtData](https://twtdata.com) - Exports the followers, following, tweets, lists and Spaces of public X (Twitter) accounts to CSV.
+
 ![web](image/alg_I.png) [Xquik](https://xquik.com/en) - X automation platform with REST API, MCP server, webhooks, and public X data tools.
 
 ![web](image/alg_I.png) [Zyte](https://www.zyte.com) - Web scraping platform with smart proxy rotation and managed data extraction.
@@ -273,6 +275,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [LinkedCamp](https://www.linkedcamp.com) - LinkedIn and email outreach automation with an official remote MCP server and REST API for campaigns, inbox, leads and reports.
 
 ![web](image/alg_I.png) [Octopus CRM](https://octopuscrm.io) - LinkedIn automation Chrome extension with funnel building and a built-in CRM.
+
+![web](image/alg_I.png) [traxy](https://traxy.ai) - AI GTM engine for B2B teams that finds qualified leads matching your ideal customer profile and runs LinkedIn and email outreach, with nothing sent without your approval. Official remote MCP server with OAuth.
 
 ![web](image/alg_I.png) [Waalaxy](https://www.waalaxy.com) - Automated multichannel sequences combining LinkedIn connection requests and cold emails.
 

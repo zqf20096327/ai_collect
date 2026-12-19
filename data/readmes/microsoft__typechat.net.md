@@ -46,7 +46,59 @@ public class Milks
 }
 ``` 
 
+### Generated JSON inputs
+
+For object inputs, generated schemas use the default `System.Text.Json` contract.
+Writable members, `init` properties, `[JsonInclude]` inputs, constructor-bound
+members and explicitly populated collections are eligible. Computed getters,
+unbound read-only fields and inaccessible setters are not. Ignoring a member
+only when writing JSON does not remove it from the input schema.
+
+For example, if an invoice constructor binds `Quantity` but `Total` is calculated
+from it, the model is asked for `Quantity`, not `Total`. This does not change
+deserialization or manually supplied schemas.
+
+### Chat prompts in 0.3 preview
+
+`JsonTranslator<T>` now sends its schema and JSON output instructions as one **system** message.
+For a string request it sends exactly one more message: the unmodified **user** text. If you
+supply a preamble (including history) or a multi-section `Prompt`, the order is **system,
+preamble sections, request sections**. The translator neither joins those sections nor changes
+their sources. Only mark application-owned content as `system`; keep retrieved text and prior
+turns in their original roles. `ProgramTranslator` includes both the program grammar and the
+target API in its system instructions.
+
+On repair, the original prompt is followed by the raw rejected **assistant** response and a
+**user** message with the validation diagnostic. A further repair replaces that last pair,
+as before. Role separation does not prevent prompt injection, replace validation, or authorize
+the execution of a generated program.
+
+**Choosing a prompt builder:**
+
+* For different application instructions, derive from `SchemaFirstJsonTranslatorPrompts` (or
+  `SchemaFirstProgramTranslatorPrompts`) and override `CreateSystemInstructions(TypeSchema)`.
+  This hook doesn't receive request or history data.
+* An explicitly supplied `IJsonTranslatorPrompts` or translator override still controls the
+  full request. Its output is used as returned, never wrapped in a new system message. To
+  retain the previous wrapped layout, including when delegating to the translator's base
+  implementation, set `translator.Prompts = JsonTranslatorPrompts.Legacy;`. Existing
+  subclasses of `JsonTranslatorPrompts` retain their full-request base implementation.
+  The example text classifier also includes the class descriptions in legacy mode.
+  For programs use `programTranslator.Prompts = new ProgramTranslatorPrompts(programTranslator.ApiDef);`.
+* Use a chat adapter for schema-first translation. Custom `ILanguageModel` implementations
+  must forward the individual sections, not `prompt.ToString()`. The built-in chat adapters
+  treat an unspecified section source as `user`. The Semantic Kernel
+  `TextCompletionModel` can send only a single string: it rejects role-bearing or multi-message
+  prompts unless the builder explicitly allows flattening. The legacy builders do; for a
+  hand-built text prompt the opt-in is `prompt.AllowTextFlattening = true`. Textual role
+  labels (`IncludeSectionSource`) are not model roles.
+
 ### Accessing failed output
+
+The JSON validator rejects numbers that overflow their destination `float` or `double`,
+including nullable values and numbers inside collections. For example, `1e39` is finite
+as a `double` but fails for a `float`. The translator uses the existing `MaxRepairAttempts`
+budget for these failures (one repair by default). Custom number converters take precedence.
 
 Failed validator results expose optional `FailureInfo` through `Result<T>.Failure`.
 `FailureInfo.Value` is an unvalidated `object`, not a value guaranteed to conform to `T`.
@@ -147,8 +199,10 @@ The original `TranslateAsync` methods keep their throwing behavior and still cal
 `GetResponseAsync` hook returning `Task<string>`. Subclasses customizing the new opt-in translation
 path should override `GetResponseWithMetadataAsync` instead.
 
-User requests and validation errors in repair prompts are encoded as JSON strings. This hardens
-prompt delimiters; it is not a guarantee against prompt injection.
+The legacy wrapped layout JSON-encodes plain user text and multimodal text parts; opaque custom
+sections remain unchanged. Validation errors in repair prompts are also JSON-encoded. This hardens
+prompt delimiters; it is not a guarantee against prompt injection. Schema-first user requests are
+sent verbatim.
 
 ## Microsoft.TypeChat.Program ##
 TypeChat.Program translates natural language requests into simple programs (***Plans***), represented as JSON. 
@@ -341,6 +395,19 @@ For Azure, prefer a v1 endpoint such as
 deployment name. Switching between the v1 APIs preserves the v1 path. For older resource-scoped
 Azure endpoints, enabling Responses also requires an `ApiVersion` that supports Responses,
 such as `2025-04-01-preview`; the legacy default API version is not suitable.
+
+### Temperature
+
+The built-in REST `LanguageModel` sends `temperature: 0` by default. If a model
+does not support temperature, omit the field entirely on Chat Completions or Responses:
+
+```cs
+var settings = new TranslationSettings { OmitTemperature = true };
+string text = await model.CompleteAsync("Hello", settings);
+```
+
+Omission takes precedence over a configured finite value. `NaN` and infinities
+raise `ArgumentOutOfRangeException` before a request is sent.
 
 ## Using Semantic Kernel
 You can also access a LanguageModel using the SemanticKernel Kernel object you created using a KernelBuilder.

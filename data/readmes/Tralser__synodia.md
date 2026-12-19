@@ -3,13 +3,23 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Tralser/synodia/actions/workflows/tests.yml"><img src="https://github.com/Tralser/synodia/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-c9a45c" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/python-3.15%2B-5ad2c6" alt="Python 3.15 or later">
+  <img src="https://img.shields.io/badge/dependencies-none-5ad2c6" alt="No third-party dependencies">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-8a93a6" alt="Windows and Linux">
+  <img src="https://img.shields.io/badge/status-early-f0b046" alt="Status: early">
+</p>
+
+<p align="center">
   <a href="#our-goal">Our goal</a> ·
+  <a href="#features">Features</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#what-you-can-do">What you can do</a> ·
+  <a href="#everyday-commands">Commands</a> ·
   <a href="#what-a-call-really-costs">Token costs</a> ·
   <a href="#safe-by-default">Safety</a> ·
-  <a href="#project-status">Status</a> ·
-  <a href="#documentation">Docs</a>
+  <a href="#faq">FAQ</a> ·
+  <a href="#project-status">Status</a>
 </p>
 
 **Synodia is a desktop app and CLI that coordinates the AI plans and local models you already have.** It sends
@@ -70,7 +80,9 @@ things we haven't found together in one place:
 | **Rules first** | Respecting each provider's terms and limits is a design rule, not an afterthought. |
 | **Small and local** | No server, no telemetry, no Python packages: one folder on your computer. |
 
-## What you can do
+## Features
+
+Five ways to work, chosen per message:
 
 | Mode | What happens | Good for |
 |---|---|---|
@@ -82,6 +94,17 @@ things we haven't found together in one place:
 
 The orchestrator is a role, not a product. Choose who plans and who executes for each project, and set the order
 of replacements if one runs out of quota.
+
+And around them:
+
+| Area | What you get |
+|---|---|
+| **Context you can see** | Before sending, a breakdown shows what is attached (instructions, memory, files, history) and how many tokens each part weighs. Remove any part with one click. |
+| **Quick mentions** | Type `@diff`, `@staged`, `@file` or `@map` in the composer to attach exactly that, resolved locally at zero tokens. |
+| **Project memory** | A living brief, notes, decisions and knowledge files per project, shared by every model. Export or import a whole project as one bundle, including its saved templates. |
+| **Quotas and cost** | Remaining quota and reset times for every plan, the measured overhead of each provider, live cost estimates, and usage and quality panels for the last 7 and 30 days. |
+| **Safe agents** | Agents work in an isolated copy. Your project's tests run automatically when they finish, you see green or red before applying, and `undo` reverts the last applied change. |
+| **App and CLI** | A desktop app with a full English and Spanish interface, and a CLI with the same features, a guided setup and `--json` output for scripts. |
 
 ## How it works
 
@@ -118,22 +141,50 @@ how they are measured and what Synodia does to lower them.
 
 ## Quick start
 
-**Step 0 — Check prerequisites.** You need Git and **Python 3.15 or later** (see `pyproject.toml`). Check your
-version first (`python --version`, or `python3 --version` on Linux); if you need 3.15, install it from
-[python.org](https://www.python.org/downloads/). Synodia is developed on Windows 11 and tested on Windows and Linux
-in CI.
+Install [Python 3.15](https://www.python.org/downloads/) and Git, then install Synodia directly from GitHub.
+
+**Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/Tralser/synodia.git
-cd synodia
-python -m synodia setup                  # guided first-run check (0 tokens)
-python -m synodia app                    # desktop window (Windows/Edge); use `python -m synodia ui --open` on Linux or other browsers
+py -3.15 -m pip install git+https://github.com/Tralser/synodia
+synodia setup
+synodia app
 ```
 
-On first launch, Synodia creates a local `.state/` folder (ignored by Git) and opens the guided setup screen with
-**all paid providers turned off**. You can also run `pip install .` to use the shorter `synodia` command directly
-(no external packages are installed), and switch languages anytime with `python -m synodia settings language en|es`
-or in **Settings**.
+Use `synodia app --shortcut` to create a desktop shortcut with the Synodia icon. If the
+`synodia` command is missing from PATH, use `py -3.15 -m synodia` in its place.
+
+**Linux**
+
+```bash
+python3.15 -m venv ~/.venvs/synodia
+. ~/.venvs/synodia/bin/activate
+python3.15 -m pip install git+https://github.com/Tralser/synodia
+synodia setup
+synodia ui --open
+```
+
+The Linux example uses a virtual environment so it works with system-managed Python installations.
+On Windows, you can also install into a virtual environment by running `py -3.15 -m venv .venv`
+and replacing `py -3.15` with `.\.venv\Scripts\python.exe`. Use that Python with `-m synodia` or run
+`.\.venv\Scripts\synodia.exe` directly.
+
+A pip installation stores its data and `config.json` in `%LOCALAPPDATA%\Synodia` on Windows or
+`~/.local/share/synodia` on Linux. On Linux, an absolute `XDG_DATA_HOME` takes precedence. Set
+`SYNODIA_HOME` to choose a different folder. Paid providers are off by default.
+Switch languages in **Settings** or with `synodia settings language en|es`, and check your version with
+`synodia --version`. See [Changes](CHANGES.md) for the features included in each version.
+
+**Alternative: run from a checkout**
+
+```bash
+git clone https://github.com/Tralser/synodia.git
+cd synodia
+python -m synodia setup
+python -m synodia app  # Windows; use python -m synodia ui --open on Linux
+```
+
+Use a Python 3.15 interpreter for these commands. A source checkout keeps its state in its local `.state/` folder.
 
 <p align="center">
   <img src="docs/assets/cli-check.png" alt="Output of python -m synodia check showing paid plan quotas, a local Ollama model, and system health at zero tokens (example data)." width="82%">
@@ -153,13 +204,13 @@ question:
 
 ```powershell
 ollama pull qwen3.5:9b
-python -m synodia local-models discover
-python -m synodia local-models add qwen3.5:9b --name ollama
-python -m synodia ask "Explain Git worktrees in two sentences" -p ollama
+synodia local-models discover
+synodia local-models add qwen3.5:9b --name ollama
+synodia ask "Explain Git worktrees in two sentences" -p ollama
 ```
 
 With an OpenAI-compatible local server such as LM Studio or `llama.cpp`, pass `--style openai --url http://127.0.0.1:1234`.
-You can also add detected local models under **Settings → Models**, or edit `local_models` in `.state/config.json`
+You can also add detected local models under **Settings → Models**, or edit `local_models` in the state directory's `config.json`
 (see `config.example.json`; omitted keys fall back to safe defaults with paid use turned off).
 
 ### Path B — Add your paid plans (Claude / Codex / Gemini)
@@ -168,9 +219,15 @@ You can also add detected local models under **Settings → Models**, or edit `l
    [Claude Code](https://code.claude.com/docs/en/overview) (`claude`),
    [Codex CLI](https://developers.openai.com/codex) (`codex`), or
    [Antigravity CLI](https://antigravity.google/docs) (`agy`).
-2. Run `python -m synodia setup` or `python -m synodia check` (0 tokens) to verify what Synodia sees.
-   You can preview token overhead before sending with `python -m synodia ask "Explain Git worktrees" -p codex --estimate`.
-3. Enable explicit paid use in **Settings → Models** or set `"allow_commercial": true` in `.state/config.json`.
+2. Run `synodia setup` or `synodia check` (0 tokens) to verify what Synodia sees.
+   You can preview token overhead before sending with `synodia ask "Explain Git worktrees" -p codex --estimate`.
+3. Enable explicit paid use in **Settings → Models** or set `"allow_commercial": true` in the state directory's `config.json`.
+4. *Optional, for Claude:* after installing Synodia, add it as Claude Code's status line so your Claude quota is
+   read automatically at zero tokens. In `~/.claude/settings.json`:
+
+   ```json
+   "statusLine": { "type": "command", "command": "synodia statusline claude" }
+   ```
 
 Illustrative examples once paid use is enabled (run `agent` inside your own project folder, not inside Synodia's repo):
 
@@ -179,11 +236,36 @@ python -m synodia ask "Review this design" -p codex -p claude                # a
 python -m synodia agent /path/to/your-project "Add a parser test" -p agy --mode edit
 ```
 
-### Troubleshooting
+<details>
+<summary><strong>Troubleshooting</strong></summary>
 
 - **`python` is older than 3.15:** install Python 3.15+ and invoke it explicitly (`py -3.15 -m synodia check` on Windows or `python3.15 -m synodia check` on Linux).
 - **`msedge.exe` was not found:** run `python -m synodia ui --open` to open Synodia in your default browser.
-- **Ollama is not detected:** start it first (`ollama serve`) and rerun `python -m synodia local-models discover`.
+- **Ollama is not detected:** start it first (`ollama serve`) and rerun `synodia local-models discover`.
+- **A paid provider shows as limited:** its quota is used up until the reset time shown. Pick another model, or set
+  a replacement order in your orchestrator chain; Synodia never retries around a limit.
+
+</details>
+
+## Everyday commands
+
+All commands work as `synodia …` after installation, or as `python -m synodia …` from the cloned folder.
+`synodia --help` shows the essentials, and `synodia --help all` lists all primary commands.
+Existing Spanish command aliases such as `agente`, `ajustes`, and `consumo` still work.
+
+| Command | What it does |
+|---|---|
+| `synodia setup` | Guided first-run check of clients, local models and language (0 tokens) |
+| `synodia check` | Providers, quotas, limits and health at a glance (0 tokens) |
+| `synodia app` | Open the desktop app |
+| `synodia ask "…" -p auto` | Ask the best available model; repeat `-p` for a council |
+| `synodia ask "…" -p codex --estimate` | Preview what a call would cost, without sending it |
+| `synodia agent <folder> "…" -p codex --mode edit` | Run an agent in an isolated copy of a folder |
+| `synodia changes <task>` / `apply <task>` | Review an agent's diff, then apply it |
+| `synodia undo` | Revert the last change an agent applied |
+| `synodia list` / `show <task>` | Recent tasks, and one task in detail |
+| `synodia usage` | Real token usage by model and mode (0 tokens) |
+| `synodia settings language en\|es` | Switch the interface language |
 
 ### Providers
 
@@ -201,12 +283,17 @@ python -m synodia agent /path/to/your-project "Add a parser test" -p agy --mode 
   separate setting.
 - **No surprise API bills.** API keys in your environment are removed before a client starts, so work stays on the
   plan you signed in to.
-- **Your files stay yours.** Agents work in a copy, and nothing reaches your folder until you apply it.
+- **Your files stay yours.** Agents work in a copy, and nothing reaches your folder until you apply it. Applied
+  changes can be undone.
 - **Spending has brakes.** Synodia keeps a 5% quota reserve and allows up to 15 paid calls in 10 minutes. You can
   change both.
 - **Private by design.** There is no Synodia server and no telemetry. The app listens only on your own machine, and
   history stays in a local SQLite file. A prompt goes only to the provider you send it to.
 - **Work data stays local.** Anything you mark as `work` is never sent to a personal paid plan.
+- **A refusal is final.** If a provider declines a request on policy or safety grounds, Synodia stops there and
+  tells you. It never sends the same request to another provider to get around it.
+- **Locked to your machine.** The app checks where every request comes from, signs in with one-time codes and
+  refuses to read credential files.
 
 ### Respecting every provider's rules
 
@@ -216,6 +303,44 @@ stop, Synodia stops. Read the full [provider policy](docs/PROVIDER_POLICY.md).
 
 Synodia is an independent project. It is not affiliated with or endorsed by Anthropic, OpenAI or Google.
 
+## FAQ
+
+<details>
+<summary><strong>Do I need API keys?</strong></summary>
+
+No. Synodia uses the official clients you are already signed in to. API keys in your environment are removed before
+a client starts, so nothing is billed per token behind your back.
+</details>
+
+<details>
+<summary><strong>Can I use it with free models only?</strong></summary>
+
+Yes. With Ollama, LM Studio or `llama.cpp` running locally, everything works without any paid plan, and paid use
+stays off until you turn it on.
+</details>
+
+<details>
+<summary><strong>Does my code or my chat go anywhere else?</strong></summary>
+
+Only to the provider you send it to. There is no Synodia server and no telemetry; history lives in a SQLite file in
+your own local state directory.
+</details>
+
+<details>
+<summary><strong>Is this allowed by the providers?</strong></summary>
+
+Synodia drives each official client the way you would from a terminal, never touches your credentials and never
+works around a limit. Terms differ by plan and can change, so check them for yours: the
+[provider policy](docs/PROVIDER_POLICY.md) explains what Synodia does and links to each provider's terms.
+</details>
+
+<details>
+<summary><strong>Which systems does it run on?</strong></summary>
+
+Windows 11 is the main platform. The tests also run on Linux in CI, where the app opens in your browser with
+`synodia ui --open`. macOS has not been tested yet.
+</details>
+
 ## About this project
 
 Synodia is an independent side project, built with the help of the same AIs it coordinates. Claude, Codex and Gemini
@@ -224,8 +349,28 @@ its own changes, makes them in an isolated copy and tests them before they are a
 is also a test of Synodia.
 
 It is still very early. Parts of it change from week to week, and some of what this page describes is still evolving.
-There are other great options, and more will appear. Synodia isn't here to compete with them — it's here to add
-something I couldn't find in one place, built with care and meant to last.
+We know there are other options, and more will appear. Synodia isn't here to compete with them. It's here to add
+something that may not exist yet, and it's built for the simple joy of creating something we care about. It's made
+with love and care, and we will see it through.
+
+## Reuse prompts with project templates
+
+Choose **Templates** in the composer, or search by template name in **Ctrl+K**. Fill each field and insert the
+result into the draft. To save a sent prompt, open its **⋯** menu and choose **Save as template**. Add, rename,
+edit, or remove templates in **Settings** for the current project.
+
+Mark reusable fields with `{{field}}`. For a file mention, use `@file:{{file}}` and enter a relative file path.
+The same field can appear more than once. Templates travel in project ZIP bundles. Import keeps a template
+already saved under the same name.
+
+```sh
+synodia template add "Explain this error" "Explain {{error}} and suggest a fix." --project demo
+synodia template list --project demo
+synodia ask --project demo --template "Explain this error" --var "error=File not found" -p fake-a
+synodia template remove "Explain this error" --project demo
+```
+
+Use `-p fake-a` to try the flow without a real provider. Repeat `--var FIELD=VALUE` for each field.
 
 ## Project status
 
@@ -233,10 +378,12 @@ something I couldn't find in one place, built with care and meant to last.
 |---|---|
 | Chat, council, audit, plan and agent modes | Working |
 | Project memory, quotas, usage metrics, diff review and project export/import | Working |
-| Testing and committing an agent's changes from the app | Working |
+| Automatic tests after an agent, undo of applied changes, commit from the app | Working |
+| Context breakdown before sending and `@` mentions | Working |
+| Automatic Claude quota through Claude Code's status line | Working |
 | English and Spanish interface | Working |
 | Guided first run and local models (Ollama, LM Studio, llama.cpp) | Working |
-| Standalone installer (beyond `pip install .`) | Next |
+| Standalone installer | Next |
 | Linux | Unit tests pass in CI; web UI works via `synodia ui` (`synodia app` uses Edge on Windows) |
 | macOS | Not tested yet |
 

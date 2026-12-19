@@ -63,7 +63,7 @@ On first use in a folder, Easy Agent asks whether you trust it. Then type a requ
 - Long-running work: TodoWrite, persistent task graphs, sub-agents, background runs, Git worktree isolation, and [Agent Teams](./docs/agent-teams.md)
 - Context and continuity: [durable persistence](./docs/persistence.md), resume, compaction, token budgets, project memory (`AGENTS.md` / `AGENT.md`), file checkpoints, and rewind
 - Extensibility: skills, custom agents, slash commands, output styles, hooks, MCP servers, plugins, and static marketplaces
-- Interfaces: interactive terminal UI, [headless text/JSON/NDJSON output](./docs/headless-output.md), an embeddable [session SDK](./docs/sdk.md) (`eagent/sdk`), [Harness packages](./docs/harness-packages.md) (`eagent harness init`, `--harness <package>`), [JSON-RPC over stdio](./docs/rpc.md) (`eagent --rpc`) for desktop apps and other programs, the [Agent Client Protocol](./docs/acp.md) (`eagent --acp`) for Zed, JetBrains IDEs, and other ACP editors, images and screenshots, and multiple model protocols
+- Interfaces: interactive terminal UI, [headless text/JSON/NDJSON output](./docs/headless-output.md), an embeddable [session SDK](./docs/sdk.md) (`eagent/sdk`), Agents built from a Harness spec ([concepts](./docs/harness-concepts.md), [spec reference](./docs/harness-reference.md), [seeing what an Agent sends](./docs/harness-transparency.md)), [Harness packages](./docs/harness-packages.md) (`eagent harness init`, `--harness <package>`), [JSON-RPC over stdio](./docs/rpc.md) (`eagent --rpc`) for desktop apps and other programs, the [Agent Client Protocol](./docs/acp.md) (`eagent --acp`) for Zed, JetBrains IDEs, and other ACP editors, images and screenshots, and multiple model protocols
 
 ## Supported platforms
 
@@ -142,7 +142,7 @@ Named Anthropic, OpenAI-compatible, Gemini, and local profiles go in `settings.j
 }
 ```
 
-Select a saved profile with `EASY_AGENT_PROFILE=gpt`, `eagent --model gpt`, or `/model gpt`. A profile ID is distinct from its upstream model name. Unknown IDs are errors; no model or protocol is guessed. With multiple profiles, select a default. `eagent --login` creates a profile for any supported protocol using one API Key.
+Select a saved profile with `EASY_AGENT_PROFILE=gpt`, `eagent --model gpt`, or `/model gpt`. A profile ID is distinct from its upstream model name. Unknown IDs are errors; no model or protocol is guessed. With multiple profiles, select a default. `eagent --login` creates a profile for any supported protocol using one API Key, which it saves in the system credential store (`eagent credentials`, see [model profiles](docs/model-profiles.md#credential-store)).
 
 | Environment variable | Purpose |
 |---|---|
@@ -195,6 +195,8 @@ git diff | eagent -p "review this patch"         # combine stdin and a prompt
 ```
 
 Structured JSON and NDJSON messages follow the versioned [headless output schema](./docs/headless-output.md). Unknown cost is reported as `null`, not as a measured zero.
+
+To measure how often an Agent completes coding tasks with a particular model, see [running the evaluation suite](./docs/evaluation.md).
 
 Run `eagent --help` for every startup option. Useful REPL commands include:
 

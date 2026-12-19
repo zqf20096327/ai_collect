@@ -110,9 +110,11 @@ optional.
 | [Session snapshots and the prompt cache](docs/sessions.md) | saving and restoring a conversation's state |
 | [Embeddings](docs/embeddings.md) | dense, sparse and ColBERT embedding models |
 | [Typed decisions](docs/decisions.md) | the Jev decision models, over text and images |
-| [Runtime interventions](docs/interventions.md) | neuron edits, steering, abliteration, SAE features |
+| [Clef-2](docs/clef.md) | Cloudflare's decision model: typed questions about a state (text, JSON, images) scored in one pass, the SystemOne API (`--systemone`, `POST /v1/systemone`) |
+| [CellGemma](docs/cellgemma.md) | predicted gene expression responses to drugs, knockdowns and cytokines (`google/cellgemma-e4b` and its dataset decoders) |
+| [Runtime interventions](docs/interventions.md) | neuron edits, steering, abliteration, SAE features, GLP vectors ([weightless](https://weightle.ss/)) |
 | [Heretic](docs/heretic.md) | `oxinfer heretic`: an ablation with a weight per layer, found by search and kept as hooks or as a LoRA adapter (the method of Philipp Emanuel Weidmann's Heretic) |
-| [LoRA adapters](docs/lora.md) | PEFT and llama.cpp GGUF adapters on language models, at run time or merged |
+| [LoRA adapters](docs/lora.md) | PEFT and llama.cpp GGUF adapters and directional-edit files on language models, at run time or merged |
 | [Learning from outcomes](docs/learning.md) | `MODEL@PROFILE`: logged episodes, reported outcomes, a per-profile adapter on the loaded model |
 
 **Text models**
@@ -122,7 +124,8 @@ optional.
 | [Gemma 4 26B-A4B](docs/gemma-4-26b.md) | the mixture-of-experts Gemma 4 |
 | [Qwen3.5 / Qwen3.8](docs/qwen.md) | dense and MoE Qwen, MTP and DSpark speculative decoding |
 | [Mistral Large 4](docs/mistral-large-4.md) | 1T parameters streamed from storage, FP8 on the GPU |
-| [DeepSeek V4 Flash, V4.1 Flash](docs/deepseek-v4.md) | 284B MoE as GGUF; V4.1 (748B with its engram tables) streamed from a 231 GB IQ1_M, long prompts at 66-87 tok/s |
+| [Mistral 5 Nano and Flash](docs/mistral-5.md) | 95B and 422B MoE with recurrent blocks and a 1M context; the release's MXFP4 experts read in place, image input, its own MTP head |
+| [DeepSeek V4 Flash, V4.1 Flash](docs/deepseek-v4.md) | 284B MoE as GGUF; V4.1 (748B with its engram tables, image input) streamed from a 231 GB IQ1_M, long prompts at 66-87 tok/s |
 | [GLM-5.3 and GLM-5.3-Flash](docs/glm.md) | hyper-connections, KDA linear attention, MLA with the DSA indexer; text only |
 | [ERNIE 5.5 Flash Base](docs/ernie.md) | 280B MoE base model (HCA and MLA-DSA attention); on tiny checkpoints only |
 | [Kimi K3.1 Pro, Kimi K3](docs/kimi.md) | 2.8T MoE with linear and sparse attention, on tiny checkpoints only |
@@ -130,12 +133,15 @@ optional.
 | [LongCat-2.5, LongCat-2.0, LongCat-Flash-Lite-Sparse](docs/longcat.md) | 1.6T MoE with sparse attention and a hashed n-gram embedding; the 69B sibling on its real weights, LongCat-2.5 on tiny checkpoints only |
 | [Nemotron 3.5 Lightning and Transcribe](docs/nemotron.md) | Mamba-2 / attention / MoE hybrid; a 34B speech LM for speech to text |
 | [Inkling-2 Small](docs/inkling.md) | 594B MoE with images (relative-bias attention, short convolutions, attention residual); the decoder on tiny checkpoints only |
+| [MiniCPM5-15B-A2.5B](docs/minicpm.md) | 15B MoE (2.5B active) with gated attention, sigmoid-routed experts; bf16 and GGUF, CUDA decoding |
 | [Raon-1 nano](docs/raon.md) | delta-rule linear attention and gated MLA on four residual streams, per-layer embeddings |
 | [Ripple-65B Preview](docs/ripple.md) | dense 65B with sliding and full attention layers, gated attention, value residuals; run as NVFP4 |
+| [Muse Glimmer 1.5 30B](docs/muse-glimmer.md) | dense 30B with images, sliding and global layers, gated attention; NVFP4 with quantized MLP inputs, INT4, GGUF and bf16, each with a DFlash-2 drafter; CUDA decoding |
 | [Liquid LFM3 and LFM3-Omni](docs/lfm3.md) | conv and attention hybrid for small devices; Omni reads images and audio and answers in text or speech |
 | [Qwen3.8-Flash-Next](docs/qwen-flash-next.md) | 125B MoE with an n-gram embedding table |
-| [Qwen4](docs/qwen4.md) | Qwen4-35B-A3B: the release of Qwen3.8-Flash-Next's architecture, GGUF with images and MTP |
+| [Qwen4](docs/qwen4.md) | Qwen4-35B-A3B: the release of Qwen3.8-Flash-Next's architecture, GGUF with images and MTP; OpenUncensored's edit of it |
 | [Looped Qwen4](docs/looped-qwen4.md) | a loop adapter running Qwen4-35B-A3B's middle 16 layers 2 or 3 times per token (recurrent depth) |
+| [LookAtMyQuant](docs/lookatmyquant.md) | LookAtMyQuant's packed Qwen4-35B-A3B, its 3.5 GB split (cold experts and the n-gram table read from storage), router modes, iOS |
 | [Unlimited-OCR-2](docs/ocr.md) | document OCR: page images to text with layout, block-sparse attention |
 | [Unlimited-SVG](docs/unlimited-svg.md) | an image redrawn as SVG markup, on the same encoder and decoder |
 | [IBM Granite 4 and TwIL-8B](docs/granite.md) | Granite 4.1 / 4.2 and their fine-tunes, safetensors and GGUF |
@@ -160,6 +166,7 @@ optional.
 | [OmniGen2](docs/omnigen2.md), [BAGEL](docs/bagel.md), [Step1X-Edit](docs/step1x-edit.md), [Janus-Pro](docs/janus.md) | instruction editing, unified generation and understanding |
 | [Whisper](docs/whisper.md) | speech to text |
 | [Nemotron 3.5 Transcribe](docs/nemotron.md#speech-to-text-nemotron-35-transcribe) | speech to text and speech translation with a speech LM |
+| [Cohere Transcribe 2](docs/cohere-transcribe.md) | speech to text in 14 languages with word timestamps |
 | [Orpheus](docs/orpheus.md) | text to speech, batches, voice cloning, the SNAC codec |
 | [ZONOS3-Mini](docs/zonos.md) | text to speech at 44.1 kHz in 43 languages, default voices, cloning from a clip |
 | [Audio8 TTS](docs/audio8-tts.md) | text to speech at 44.1 kHz in 23 languages, cloning from a clip and its transcript, its codec |
@@ -175,6 +182,7 @@ optional.
 | | |
 |---|---|
 | [Performance](docs/performance.md) | measurements, GPU decoding, comparison with llama.cpp, quantization |
+| [Extra tests](docs/extra-tests.md) | local checkpoints, generated media, CUDA rollback and the ignored test inventory |
 | [Speculative decoding](docs/speculative-decoding.md) | drafters, MTP, multi-token passes, prompt lookup |
 | [Streaming weights from flash](docs/streaming.md) | models larger than RAM, mixed GPU / CPU decoding |
 | [Platforms and accelerators](docs/platforms.md) | what runs where; CUDA, Vulkan |

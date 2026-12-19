@@ -61,8 +61,9 @@ veasel --version
 veasel            # starts or reuses the local server, then opens the TUI
 ```
 
-Release archives include a standalone `veasel-tui` beside the V backend — Bun
-is only needed when developing the terminal client from source.
+Release archives include `veasel-tui`, its matching OpenTUI native library,
+and the upstream license notices beside the V backend. Bun is only needed when
+developing the terminal client from source.
 
 ## Quick start (from source)
 
@@ -80,11 +81,17 @@ no environment variables required. Press `s` or `/models` for full provider
 settings (endpoint and output budget). Use `/theme` to switch among mint,
 ember, slate, mono, and aurora.
 
-Headless turn with the same local server and approval rules:
+Headless read-only turn with the same local server and provider configuration:
 
 ```sh
 veasel run --prompt "Explain the request flow in this repository" --workspace . --json
 ```
+
+`veasel run` is non-interactive. In its default `ask` mode, Veasel withholds edits,
+shell commands, and MCP tools because this command cannot collect per-operation
+approval. A trusted configured MCP server can initialize without exposing its tools
+to the model. Use the interactive TUI or Desktop when a task needs MCP calls or other
+reviewable side effects. The benchmark-only `--autonomous` mode does not enable MCP.
 
 ### API authentication
 
@@ -128,6 +135,9 @@ Honesty bounds that stay in the product voice:
   not Codex-level WFP/LPAC. Trusted MCP stdio also defaults to fail-closed
   sandboxing (`VEASEL_MCP_STDIO_SANDBOX=require`); unsandboxed execution needs the explicit `VEASEL_SHELL_ALLOW_UNSANDBOXED` opt-in (see docs/SHELL_COMMANDS.md). Capabilities are shown only
   when the platform wrap will run; inspect effects before approval
+- On Linux, trusting a stdio MCP separately confirms read/write access to the
+  active session workspace. This scope is shown in the MCP inventory and can be
+  revoked without removing session trust; older trust entries stay workspace-denied.
 - Autonomous Linux shell is Bubblewrap fail-closed best-effort containment,
   not a Codex-level sandbox
 - Conversation input is capped at 1 MiB; Veasel does **not** claim Muse’s full

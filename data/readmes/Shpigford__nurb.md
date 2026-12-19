@@ -48,6 +48,8 @@ The chat inside the app runs the agent you already have: Claude Code, Codex, Ant
 
 **Fit tests before long prints.** Before your AI calls a part that takes over an hour to print ready, it makes a small test piece of just the spots that have to fit. The long part shows **Fit not tested** until you print the test and answer **Did it fit?**, and **Too loose** or **Too tight** tells your AI what to change. When the fit is a gap, the test can print it at a few sizes side by side, each labeled, so you answer **Which one fit?** and nurb keeps that number. The next project on the same printer and material is offered it as its starting point.
 
+**Fill the plate with copies.** Open the menu beside a part's Download button and pick **Print several copies**, or use **Fill with one part** on a project's print plate. nurb turns and nests as many as it can find room for on your printer's bed, or lays out the number you type. The count climbs as it searches, and you can stop at any point. Change the part and the plate fills again. The download keeps every copy where you see it, and your slicer gives the print time for the whole plate and for each copy.
+
 **Projects and the print plate.** Parts that belong together, like bins and the rail they hang on, live in one project with one tab. Each part has its own chat, and the pieces of an assembly share a chat. Use the project chat on Overview for changes across the set. The overview shows every part and what printing one of each takes. The print plate lays the set out in rows on your printer's bed: set how many of each, leave one off, or ask your AI to set it up. A set too big for one bed splits across plates, one 3MF each, and Bambu Studio or OrcaSlicer can take the whole set and pack it onto their own plates.
 
 <img width="1600" height="1000" alt="A project's print plate: thirteen parts laid out in rows across two plates, with a count for each part and the print time" src="https://raw.githubusercontent.com/Shpigford/nurb/main/.github/plate.png" />
@@ -146,7 +148,7 @@ Copyright 2026 Ordinary Systems LLC.
 
 ### Third-party notices
 
-nurb uses **Open CASCADE Technology** (OCCT) for all B-rep geometry, reached through [build123d](https://github.com/gumyr/build123d) (Apache-2.0) and the `OCP` bindings (Apache-2.0). OCCT is licensed under [LGPL-2.1 with an additional exception](https://dev.opencascade.org/resources/licensing). The Windows runtime archive includes OCCT as separate, dynamically linked libraries alongside the LGPL and exception texts. Other platforms install OCCT as a dependency. You can replace the libraries and find the license and kernel sources in Settings > About.
+nurb uses **Open CASCADE Technology** (OCCT) for all B-rep geometry, reached through [build123d](https://github.com/gumyr/build123d) (Apache-2.0) and the `nanocct` bindings (Apache-2.0). OCCT is licensed under [LGPL-2.1 with an additional exception](https://dev.opencascade.org/resources/licensing). The Windows runtime archive includes OCCT as separate, dynamically linked libraries alongside the LGPL and exception texts. Other platforms install OCCT as a dependency. You can replace the libraries and find the license and kernel sources in Settings > About.
 
 nurb **does** redistribute [three.js](https://threejs.org) (MIT), bundled into the workbench page so it works with no network. Same for the workbench's fonts, [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and [Instrument Sans](https://github.com/Instrument/instrument-sans), both SIL OFL 1.1.
 
@@ -155,3 +157,5 @@ nurb also redistributes the fonts it draws text on parts with, each under the SI
 Other dependencies: trimesh (MIT), manifold3d (Apache-2.0) for the mesh booleans behind `load_mesh`, websockets (BSD-3-Clause), numpy (BSD-3-Clause), and the official MCP SDK `mcp` (MIT), which brings starlette, uvicorn, httpx2, pydantic and jsonschema with it: 27 packages and about 27 MB in a bare venv, measured on mcp 2.2.0. Pillow (MIT-CMU) downscales reference photos before a model reads them.
 
 The drawing reader renders PDFs with [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (Apache-2.0 or BSD-3-Clause). Its wheels include PDFium and the accompanying third-party licenses.
+
+Fill the plate nests copies with [spyrrow](https://github.com/PaulDL-RS/spyrrow) (MIT), which wraps the [sparrow](https://github.com/JeroenGar/sparrow) solver (MIT) and its collision engine [jagua-rs](https://github.com/JeroenGar/jagua-rs) (MPL-2.0). The Windows runtime archive includes the published wheel unmodified, and other platforms install it. The links above have the source.

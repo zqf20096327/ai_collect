@@ -153,7 +153,7 @@ Images built from this Dockerfile include `tini` as an init process; Docker's `-
 #### Docker smoke test
 
 ```bash
-npm run test:docker
+bun run test:docker
 ```
 
 ### Installation in VS Code
@@ -169,6 +169,33 @@ For VS Code Insiders:
 ```bash
 code-insiders --add-mcp '{"name":"accessibility-scanner","command":"npx","args":["mcp-accessibility-scanner"]}'
 ```
+
+### Running on Bun
+
+The server also runs on [Bun](https://bun.com/) 1.5.0 or later. Pass `--bun` to `bunx`, before the package name:
+
+```bash
+bunx --bun mcp-accessibility-scanner
+```
+
+In an MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "accessibility-scanner": {
+      "command": "bunx",
+      "args": ["--bun", "mcp-accessibility-scanner"]
+    }
+  }
+}
+```
+
+Without `--bun`, `bunx` follows the `node` shebang of the CLI and runs the server on Node.js whenever `node` is on the `PATH`.
+
+Running on Bun is tested on Linux and macOS; Bun on Windows is untested. Versions 6.1.3 and earlier are not tested on Bun. The Docker image runs on Node.js.
+
+Playwright names an API call from its stack trace, so an error that reads `page.goto: Timeout` on Node.js reads `goto: Timeout` on Bun.
 
 ## CLI Modes
 
@@ -328,7 +355,7 @@ Use the default configuration for sign-in, clicks, typing, dialogs, uploads, scr
 | Default | 37 | 54,049 bytes |
 | Compact | 10 | 24,747 bytes |
 
-Measured over stdio with scanner 5.0.1, before navigation, with no extra `--caps`: UTF-8 bytes of `JSON.stringify(await client.listTools())`. The 54.2% cut is in discovery bytes, not per-turn tokens. Reproduce it with `npm run build && node bench/tool-surface-bench.mjs`.
+Measured over stdio with scanner 5.0.1, before navigation, with no extra `--caps`: UTF-8 bytes of `JSON.stringify(await client.listTools())`. The 54.2% cut is in discovery bytes, not per-turn tokens. Reproduce it with `bun run build && node bench/tool-surface-bench.mjs`.
 
 #### Configuration Options
 
@@ -785,7 +812,4 @@ Runs Axe scans on the same page across viewport/media/zoom variants and compares
 - If the page opens a dialog during a variant (for example `alert()` on resize) or before the scan returns, the scan stops and returns an error naming the variant and the dialog; it does not answer the dialog or write a report. The paused page accepts no commands, so answer the dialog with `browser_handle_dialog` (admitted even while an exclusive audit runs); the server then attempts to restore the original viewport, media and zoom. A restore step that fails after the dialog closes is only logged, so verify the viewport, media and zoom before continuing. Until that restore finishes, the page stays claimed and other tool calls to the same browser context are rejected as busy, so they cannot change the page only to have the restore overwrite them. `browser_close` is still admitted: it cancels the pending restore and closes the context. For a browser session, `browser_session_close` likewise cancels the restore and closes the session. If `browser_handle_dialog` is in `blockedTools`, the error's modal-state guidance says it is blocked instead of recommending it. A dialog opened while the scan reads the original state stops the scan the same way, but nothing was changed, so no restore is pending.
 - Always writes a JSON report (default filename: `scan-matrix-{timestamp}-{token}.json`)
 - JSON report and structured result schema `v2` set baseline deltas to `null` when the variant was scanned at a different URL, when either scan left frames unscanned, or when a rule recorded as a violation on either side also has incomplete results on either side. An undecidable result is not evidence that a violation was fixed, introduced, or changed in count.
-- The report’s `metadata.url` and the structured result’s `page.url` identify the baseline Axe actually scanned. If a resize or reload routed the tab elsewhere, the variant records the observed URL in `differentPageUrl` (otherwise `null`). Its findings are still available, but the table says `n/a (page URL differs from baseline)` rather than crediting the new page with a fix. Comparison uses the full URL, including the query and fragment; matching URLs do not guarantee matching application state.
-- Each variant includes `comparisonIncompleteRuleIds` in JSON and structured output: the sorted rule IDs making its comparison uncertain, or `[]` when none do. The text table distinguishes missing-frame coverage from incomplete checks. These safeguards still apply with `includeIncomplete: false`; that option hides detailed findings, not comparison validity.
-- Unrelated incomplete-only rules do not suppress comparisons of confirmed violations. The baseline self-comparison is also unavailable if the same rule has both violating and incomplete nodes.
-- Summary totals and baseline count deltas use all deduplicated violation nodes, while saved node detail
+- The report’s `metadata.url` and the structured result’s `page.url` identify the baseline Axe actually scanned. If a resize or reload routed the tab elsewhere, the variant records the observed URL in `differentPageUrl` (otherwise `null`). Its findings are still available, but the table says `n/a (page URL differs from baseline)` rather than crediting the new page

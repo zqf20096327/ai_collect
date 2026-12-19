@@ -6,9 +6,9 @@
 
 **Bolo. Mitra kar dega.**
 
-Control your desktop in **Hindi, English, or Hinglish** (plus 100+ languages). Ask Mitra to open apps, search YouTube or Google, type notes, click buttons by number, or run multi-step screen tasks while you keep your hands free.
+Control your desktop in **Hindi, English, or Hinglish** (plus 100+ languages). Ask Mitra to open apps,search YouTube or Google, type notes, click buttons by number, or run multi-step screen tasks while you keep your hands free.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Windows-Setup.exe)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Setup.exe)
 [![Download for Mac](<https://img.shields.io/badge/Download-Mac%20(Apple%20silicon)-111111?style=for-the-badge&logo=apple&logoColor=white>)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Mac-AppleSilicon.dmg)
 [![Latest Release](https://img.shields.io/github/v/release/VishalRaut2106/mitra?style=for-the-badge&logo=github&logoColor=white&label=Latest%20Release&color=6b5b4b)](https://github.com/VishalRaut2106/mitra/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/VishalRaut2106/mitra/total?style=for-the-badge&label=Downloads&color=2c7a5b)](https://github.com/VishalRaut2106/mitra/releases)
@@ -31,7 +31,7 @@ Control your desktop in **Hindi, English, or Hinglish** (plus 100+ languages). A
 
 | Platform                   | File                                                                                                                                                                                                                                                        | Notes                                                                                              |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Windows 10/11** (64-bit) | [![Mitra-Windows-Setup.exe](https://img.shields.io/badge/Installer-Mitra--Windows--Setup.exe-2563eb?style=flat-square&logo=windows&logoColor=white)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Windows-Setup.exe)              | One-click NSIS installer. Adds Mitra to the Start menu.                                            |
+| **Windows 10/11** (64-bit) | [![Mitra-Setup.exe](https://img.shields.io/badge/Installer-Mitra--Setup.exe-2563eb?style=flat-square&logo=windows&logoColor=white)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Setup.exe)              | Guided NSIS installer with MIT license agreement, Desktop &amp; Start menu shortcuts.             |
 | **Windows** (portable)     | [![Mitra-Windows-Portable.zip](https://img.shields.io/badge/Portable-Mitra--Windows--Portable.zip-0284c7?style=flat-square&logo=windows&logoColor=white)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Windows-Portable.zip)      | Unzip anywhere and run `Mitra.exe`. No install required.                                           |
 | **macOS** (Apple silicon)  | [![Mitra-Mac-AppleSilicon.dmg](https://img.shields.io/badge/Apple%20Silicon-Mitra--Mac--AppleSilicon.dmg-111111?style=flat-square&logo=apple&logoColor=white)](https://github.com/VishalRaut2106/mitra/releases/latest/download/Mitra-Mac-AppleSilicon.dmg) | Open the disk image and drag Mitra to Applications.                                                |
 | **Linux** (x64)            | [![Build Linux](https://img.shields.io/badge/Source-npm%20run%20dist%3Alinux-ea580c?style=flat-square&logo=linux&logoColor=white)](#build-from-source)                                                                                                      | Produces `AppImage` and `.tar.gz`. Supports X11, GNOME Wayland (portal), Hyprland, Sway, and niri. |
@@ -142,28 +142,28 @@ mitra/
 └── test/                # Node test suite (node --test)
 ```
 
-## Build from source
+## Build from source & contribute
 
-Requires [Node.js 22.13+](https://nodejs.org) and Git.
+Requires [Node.js 22.13+](https://nodejs.org) and Git. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ```bash
 git clone https://github.com/vishalraut2106/mitra.git
 cd mitra
 npm ci
 npm start            # launch Mitra in development
-npm test             # run the unit test suite
+npm run test:ci      # run the CI test suite
 npm run pack         # build unpacked app directory
 ```
 
 Build platform installers into `dist/`:
 
 ```bash
-npx electron-builder --win --x64 --publish never      # Windows installer & portable zip
-npx electron-builder --mac dmg zip --arm64 --publish never  # macOS (run on macOS)
-npm run dist:linux                                    # Linux AppImage & tar.gz
+npm run whisper && npx electron-builder --win --x64 --publish never  # Windows installer & portable zip
+npx electron-builder --mac dmg zip --arm64 --publish never           # macOS (run on macOS)
+npm run dist:linux                                                   # Linux AppImage & tar.gz
 ```
 
-Releases for Windows and macOS are built automatically by GitHub Actions when a matching `v*` version tag (e.g., `v0.5.1`) is pushed or when **Run workflow** is triggered in the Actions tab. See [.github/workflows/release.yml](.github/workflows/release.yml).
+Pull requests targeting `main` run automated checks via [.github/workflows/ci.yml](.github/workflows/ci.yml). Releases for Windows and macOS are built automatically by GitHub Actions when a new version is pushed to `main`, a matching `v*` tag (e.g., `v1.0.0`) is pushed, or when **Run workflow** is triggered in the Actions tab. See [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ---
 

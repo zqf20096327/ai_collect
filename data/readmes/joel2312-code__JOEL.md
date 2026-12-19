@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/joel_logo.png" alt="JOEL logo" width="160">
+
 # J.O.E.L.
 
 ### A personal voice assistant for your computer — with a glowing Iron-Man-style HUD
@@ -8,7 +10,7 @@ Say **"Hey Joel"**, click the arc reactor, or just type. He opens apps and files
 reads your email and calendar, sets reminders, looks at your screen, searches the web, and remembers what you tell him.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10-3.14](https://img.shields.io/badge/python-3.10--3.14-blue.svg)](https://www.python.org/downloads/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#platform-support)
 [![CI](https://github.com/joel2312-code/JOEL/actions/workflows/ci.yml/badge.svg)](https://github.com/joel2312-code/JOEL/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -55,7 +57,7 @@ it (no admin rights needed), sets everything up and starts JOEL, whose setup gui
 puts shortcuts on your Desktop and in the Start menu. Run it again any time to update JOEL; your settings are kept.
 (If Windows says "Windows protected your PC", click **More info → Run anyway** — the file isn't code-signed.)
 
-**You'll need:** Python 3.10 or newer, a microphone, and an API key for at least one AI provider
+**You'll need:** Python 3.10 to 3.14 (3.15 isn't supported yet), a microphone, and an API key for at least one AI provider
 (a free [Groq key](https://console.groq.com/keys) is enough to start).
 
 ```bash
@@ -73,7 +75,7 @@ The installer and `run_joel` stay in the main folder. Every other helper — cha
 accounts, update, debug, clean up, start at login — is in the **`scripts`** folder.
 
 **macOS** — double-click `install_mac.command` (if macOS says it can't be opened, run `bash install_mac_linux.sh`
-in Terminal instead; downloaded from GitHub, the `.command` files may need `chmod +x *.command *.sh scripts/*` once). It finds or installs Python 3.10+, sets everything up, asks for your API key and can add a
+in Terminal instead; downloaded from GitHub, the `.command` files may need `chmod +x *.command *.sh scripts/*` once). It finds or installs Python 3.10–3.14, sets everything up, asks for your API key and can add a
 **JOEL app** to your Applications folder. Then start JOEL from Launchpad/Spotlight, or double-click `run_joel.command`.
 
 The first time, click **Allow** when macOS asks, and switch JOEL (or Terminal) on in
@@ -99,7 +101,7 @@ bash run_joel.sh
 
 ## Choose your AI
 
-Set `BRAIN` in [`config.py`](config.py) (or run `scripts/set_api_key.bat` / `python set_api_key.py`). Each provider's key lives
+Set `BRAIN` in [`config.py`](config.py) (or run `scripts/set_api_key.bat` / `python app/set_api_key.py`). Each provider's key lives
 in `.env` under its own name, so you can store several and switch by changing one line.
 
 | `BRAIN` | Provider | Notes |
@@ -119,7 +121,7 @@ With `ROTATE_KEYS = True`, JOEL rests a key that hits a rate limit or quota and 
 returning to your main brain once its limit resets.
 
 ## Configuration
-- **API keys** — `scripts/set_api_key.bat` (or `python set_api_key.py`). Saved to a local `.env`; see [`.env.example`](.env.example).
+- **API keys** — `scripts/set_api_key.bat` (or `python app/set_api_key.py`). Saved to a local `.env`; see [`.env.example`](.env.example).
 - **Gmail / Outlook Calendar** — `scripts/connect_accounts.bat` (optional).
 - **Everything else** — edit [`config.py`](config.py): your name, city, voice, wake words, theme, quiet hours and more.
   Every setting is explained in the file.
@@ -158,7 +160,10 @@ flowchart LR
     Core --> TTS([Spoken reply])
 ```
 
-| File | What it does |
+JOEL's code is in the [`app/`](app) folder, so the main folder only holds what you use: the installers and
+`run_joel`, `config.py` (your settings) and `supervisor.py` (what the shortcuts start).
+
+| File (in `app/` unless noted) | What it does |
 |---|---|
 | `joel.py` | Main program: listening, AI brains, key rotation, conversation loop |
 | `features.py`, `extras.py`, `skills.py` | Reminders, memory, routines, news, documents and other abilities |
@@ -167,14 +172,14 @@ flowchart LR
 | `hud_web.py`, `hud_web/` | Modern web HUD — a local-only server (127.0.0.1) opened in Edge/Chrome app mode |
 | `hud.py` | Classic Tkinter HUD |
 | `wakeword.py`, `speech_detector.py`, `voiceid.py` | Wake word, voice-activity detection, and voice recognition |
-| `supervisor.py`, `startup.py`, `maintenance.py` | Crash restarts and tray/menu-bar icon, start at login, daily backups and log trimming |
+| `supervisor.py` (main folder), `startup.py`, `maintenance.py` | Crash restarts and tray/menu-bar icon, start at login, daily backups and log trimming |
 | `safety.py`, `prefs.py`, `diagnostics.py` | Approval dialogs and safety rules, in-HUD settings, and the self-check Diagnostics panel |
 | `memory.py`, `vault.py` | Long-term memory recalled by meaning, and Obsidian vault support |
 | `files.py`, `office.py`, `abilities.py` | File actions with undo, Excel and Word editing, web-page reading and Apple apps |
 | `browser.py`, `appcontrol.py` | JOEL's own Playwright browser, and control of other apps through the accessibility layer |
 | `macos.py` | The macOS layer (AppleScript-based window, keyboard, media and system control) |
 | `companion.py` | Phone companion page — off until you click **Show QR** in the HUD; home network only (see [SECURITY.md](SECURITY.md)) |
-| `config.py` | All user settings |
+| `config.py` (main folder) | All user settings |
 | `audio.py`, `brain.py`, `errlog.py` | Microphone and voice; AI providers, key rotation and brain classes; the log of ignored errors |
 | `tests/` | Offline repository-health tests |
 | `*.bat`, `*.sh`, `*.command` | Installers, launchers, and maintenance tools (Windows, macOS, Linux) |

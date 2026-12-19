@@ -28,6 +28,15 @@
   <a href="https://huggingface.co/datasets/chengpingan/masked-diffusion-decoder-results">
     <img src="https://img.shields.io/badge/Data-Table%201%20CSV-ff9d00?logo=huggingface&logoColor=white"/>
   </a>
+  <a href="https://doi.org/10.5281/zenodo.25407571">
+    <img src="https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25407571-1682d4?logo=zenodo&logoColor=white"/>
+  </a>
+  <a href="https://modelscope.cn/datasets/pingan1112321/masked-diffusion-decoder-results">
+    <img src="https://img.shields.io/badge/ModelScope-Table%201%20CSV-624aff"/>
+  </a>
+  <a href="https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb">
+    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/>
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-green.svg"/>
   </a>
@@ -42,6 +51,7 @@
 </div>
 
 <p align="center">
+  <a href="#quickstart">⚡ 30s Quickstart</a> •
   <a href="#introduction">📖 Introduction</a> •
   <a href="#news">🎉 News</a> •
   <a href="#setup">⚙️ Setup</a> •
@@ -61,9 +71,51 @@
 - **核心发现（两类解码偏差与任务依赖性）**：掩码扩散语言模型（LLaDA、Dream 等）的不确定性采样存在**刚性边界偏差**（首尾位置被提前揭开，坍缩为 U 形轨迹）与**平凡词偏差**（过度优先标点、空格等高频低信息量 token）。固定步数预算下，Confidence 采样在 GSM8K 上落后于 Semi-AR（`59.1%` vs. `77.9%`，论文 Figure 2），但在 4×4 数独上反而领先，表明解掩码顺序需匹配任务结构。
 - **方法与量化结果**：**UNCODE** 通过位置感知轨迹加权与参考语料词频校准置信度进行免训练校准（不改模型权重与架构），在 3 个 MDM 底座（含 LLaDA、Dream）× 7 项推理/规划基准上平均提升 **>7%**（如 LLaDA-8B-Instruct 均分 `33.6 → 42.7`、MATH-500 `20.8% → 34.8%`；LLaDA-1.5-8B GSM8K 达 `82.2%`）。
 - **与并行加速采样器的关系**：可免训练即插即用叠加至 `τ-leaping`、`EB-Sampler`、`Fast-dLLM` 等并行采样器，在保留原有 **2–4×** 加速比的同时额外带来 **>3%–7%** 精度增益（详见论文表 2 与附录 A.8）。
-- **直达入口**：[项目主页](https://passionate11.github.io/Uncode-project-page/) · [Unmasking Order 主题导读](https://passionate11.github.io/unmasking-order/) · [交互式 HF Space](https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models) · [Table 1 结果 CSV](https://huggingface.co/datasets/chengpingan/masked-diffusion-decoder-results)
+- **直达入口**：[项目主页](https://passionate11.github.io/Uncode-project-page/) · [Unmasking Order 主题导读](https://passionate11.github.io/unmasking-order/) · [交互式 HF Space](https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models) · [Table 1 结果 CSV](https://huggingface.co/datasets/chengpingan/masked-diffusion-decoder-results) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25407571) · [ModelScope 镜像](https://modelscope.cn/datasets/pingan1112321/masked-diffusion-decoder-results)
 
 </details>
+
+<a id="quickstart"></a>
+<a id="cpu-quickstart"></a>
+## ⚡ 30-Second Quickstart (Zero GPU)
+
+Verify UNCODE's calibration formula, bundled LLaDA &amp; Dream reference corpora, and decoding debiasing **in under 1 second on CPU — with zero GPU and zero model downloads**:
+
+### Option 1 — One-Click Colab (Zero Local Setup)
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb)
+
+Launch [`notebooks/uncode_quickstart.ipynb`](notebooks/uncode_quickstart.ipynb) directly on Free CPU Colab for interactive calibration plots, decoding bias diagnostics, and trajectory heatmaps (plus an optional 1-example LLaDA-8B-Instruct GPU smoke check).
+
+### Option 2 — 3-Line Local CPU Demo (`< 1s`, 0 GPU)
+
+```bash
+git clone https://github.com/NEUIR/Uncode.git && cd Uncode
+pip install -e .
+uncode-demo --corpus llada --gen-length 16 --steps 16   # or: python examples/cpu_demo.py
+```
+
+Switch `--corpus dream` to inspect the bundled Dream-7B reference prior, or pass `--save-plot /tmp/uncode_demo.png` to export a 4-panel trajectory heatmap.
+
+### Option 3 — Full Paper Benchmark (GPU, LLaDA &amp; Dream)
+
+```bash
+pip install -r requirements.txt && pip install --no-deps -e .
+DEVICE=cuda:0 bash scripts/eval_pc_sampler.sh
+```
+
+### Quickstart Matrix
+
+| Goal | Hardware | Time | Command |
+| :--- | :--- | :--- | :--- |
+| **Zero-GPU Debiasing Demo** (LLaDA &amp; Dream priors) | CPU only | `< 1s` | `uncode-demo --corpus llada --gen-length 16 --steps 16` |
+| **Unit &amp; Regression Tests** (all 8 decoding modes) | CPU only | `~5s` | `pip install -e ".[dev]" && pytest -q` |
+| **Full 7-Benchmark Paper Eval** (LLaDA-8B / Dream-7B) | 1× CUDA GPU | Full run | `DEVICE=cuda:0 bash scripts/eval_pc_sampler.sh` |
+
+- **Programmatic API:** `from uncode import pc_sampler_function, load_baseline_prior, generate_with_pc_sampler` exposes the core calibration and generation routines directly.
+- **Portable shell runners:** All scripts in `scripts/eval_*.sh` run from either the repository root or `scripts/` and accept `DEVICE`, `MODEL_NAME`, `BASELINE_PATH`, and `RESULTS_DIR` environment overrides.
+
+---
 
 <a id="introduction"></a>
 ## 📖 Introduction
@@ -114,6 +166,7 @@ cd Uncode
 conda create --name uncode python==3.10
 conda activate uncode
 pip install -r requirements.txt
+pip install --no-deps -e .
 ```
 
 <a id="evaluation"></a>
@@ -180,7 +233,7 @@ python eval.py \
 | Margin | `bash eval_margin.sh` | PC-Sampler | `bash eval_pc_sampler.sh` |
 | ReMDM | `bash eval_remdm.sh` | Linear-Position | `bash eval_linear_position.sh` |
 
-> All scripts live in `scripts/`. Run them from inside that folder (`cd scripts`).
+> All scripts live in `scripts/` and can be run from either the repository root (e.g. `bash scripts/eval_pc_sampler.sh`) or inside `scripts/` (`cd scripts`).
 
 ### Evaluation tools & consistency
 

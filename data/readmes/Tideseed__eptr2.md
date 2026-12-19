@@ -9,6 +9,8 @@
 
 `eptr2` (**EP**IAS **Tr**ansparency **2**.0) is a Python client for the [EPIAS Transparency Platform v2.0](https://seffaflik.epias.com.tr/home) API, covering **236 services** of the Turkish electricity and natural gas markets — prices (PTF/SMF), consumption, generation, production plans, market operations and imbalance costs.
 
+eptr2 powers many energy professionals' infrastructure, including [Robokami P1](https://p1.robokami.com).
+
 It is an unofficial package by [Robokami](https://robokami.com) / [Tideseed](https://tideseed.com), Apache License 2.0.
 
 📖 **Full documentation: <https://tideseed.github.io/eptr2/>** · 🇹🇷 **[Türkçe bölüm aşağıda](#türkçe)**
@@ -169,6 +171,8 @@ An experimental local SQLite archive is available with `EPTR2(archive=True)` or 
 
 **Data leaving the Transparency Platform list on 2027-01-01.** EPDK Decisions 14968 and 14967 change the list of data EPİAŞ must publish from 2027-01-01. Per-organization trading data (`dam-clearing`, `idm-qty`, `bi-long`, `bi-short` with `org_id`), outage and maintenance notices and several others may stop being served. eptr2 warns once per affected call with `eptr2.TransparencyListWarning`; turn it off with `transparency_warnings=False` or `EPTR2_TRANSPARENCY_WARNINGS=0`. Back up what you need before then, for example with `fill_archive`.
 
+**Dâhilî Bilgi Platformu (experimental).** Outage, maintenance and other inside-information notices move to EPİAŞ's Dâhilî Bilgi Platformu on 2027-01-01. The `epdbp` package, installed with eptr2, reads them with the same credentials: `from epdbp import EPDBP; EPDBP(is_test=True).messages("2026-12-01", "2026-12-31")`, with filters for organization, event type, unavailability type, fuel and status. Until the production service opens, use `is_test=True` (EPİAŞ's test environment). See the [Dâhilî Bilgi Platformu](https://tideseed.github.io/eptr2/latest/user-guide/dbp/) guide.
+
 `strict_params` matters more than it looks: an unknown parameter is dropped from the request, so a misspelled filter (`ppID` instead of `pp_id`) silently turns a filtered query into an unfiltered one. By default eptr2 warns and names the correct parameter; `strict_params=True` makes it an error.
 
 ---
@@ -249,6 +253,8 @@ Pin a released version with `eptr2==1.3.8` if you need to stay off dev builds.
 ## Türkçe
 
 `eptr2` (**EP**İAŞ **Tr**ansparency **2**.0), [EPİAŞ Şeffaflık Platformu 2.0](https://seffaflik.epias.com.tr/home) API'si üzerine geliştirilmiş bir Python paketidir. Türkiye elektrik ve doğal gaz piyasalarına ait **236 veri servisine** tek bir yapıyla erişim sağlar: PTF/SMF fiyatları, tüketim, üretim, üretim planları (KGÜP/KUDÜP), piyasa işlemleri (GÖP, GİP, DGP, İA) ve dengesizlik maliyetleri.
+
+eptr2, [Robokami P1](https://p1.robokami.com) dahil pek çok enerji profesyonelinin altyapısına güç veriyor.
 
 [Robokami](https://robokami.com) / [Tideseed](https://tideseed.com) tarafından geliştirilen resmi olmayan bir pakettir. Apache License 2.0 ile lisanslanmıştır; ticari kullanım dahil geniş ölçüde serbesttir.
 
@@ -362,6 +368,8 @@ EPDK'nın 14968 ve 14967 sayılı kararlarıyla EPİAŞ'ın Şeffaflık Platform
 eptr2 archive fill idm-qty --start-date 2025-01-01 --end-date 2026-11-30 -p org_id=123
 eptr2 archive info
 ```
+
+Arıza, bakım ve diğer dâhilî bilgi bildirimleri 1 Ocak 2027'de Dâhilî Bilgi Platformu'na taşınıyor. eptr2 ile birlikte kurulan deneysel `epdbp` paketi bunları aynı kullanıcı bilgileriyle okur: `from epdbp import EPDBP; EPDBP(is_test=True).messages("2026-12-01", "2026-12-31")` (organizasyon, olay türü, kesinti türü, yakıt ve durum filtreleriyle). Canlı servis açılana kadar `is_test=True` ile EPİAŞ'ın test ortamını kullanın.
 
 ### Dokümantasyon
 

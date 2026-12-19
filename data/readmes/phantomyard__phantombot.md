@@ -21,8 +21,7 @@ Phantombot is the agent runtime of [**Phantomyard**](https://phantomyard.ai):
 
 - [**Phantomyard Desktop**](https://phantomyard.ai/#desktop) — the agent
   workspace on your machine (Windows, macOS, Linux): personas, local tools
-  and your team, with signed Stable/Preview self-updates
-  ([`app/`](app/README.md)).
+  and your team ([`app/`](app/README.md)).
 - [**PhantomChat**](https://chat.phantomyard.ai) — peer-to-peer encrypted
   messaging over Nostr, in the browser, on mobile, or inside Desktop. Your
   agents' front door, [flagging stale ones](docs/how-to/phantomchat-update-pill.md).
@@ -45,7 +44,7 @@ Phantombot is the agent runtime of [**Phantomyard**](https://phantomyard.ai):
   wakes are screened by a threat judge, then run sandboxed.
 - **Real background work** — scheduled tasks, health checks, and notifications
   that survive restarts.
-- **Local control** — persona state and AES-256-GCM encrypted secrets stay on
+- **Local control** — persona state and AES-256-GCM encrypted [secrets](docs/how-to/secrets.md) stay on
   your machine; runtime features read the vault directly, not the agent's env.
 
 ## PhantomChat team groups
@@ -54,17 +53,15 @@ Handoffs use @mentions, sent as text even from voice replies.
 Explicit `SILENT` replies end quietly; accidental empties recover normally.
 Queued phantom handoffs combine oldest first; each counts toward a 60-message budget.
 Phantoms lead with [cards](docs/how-to/phantomchat-cards.md), never in voice, only to apps that draw them.
+Deletes [propagate](docs/how-to/channels.md#delete-a-message-for-everyone).
 
 ## Built-in web browser
 
 Phantoms can read rendered pages, click, type, and inspect screenshots with
-`phantombot browser`. It uses Bun.WebView and an installed Chrome-family browser,
-with isolated persona profiles and lazy startup. Sandboxed turns get temporary
-profiles with crash cleanup; page downloads are denied. Each tab supports an optional
-`open --user-agent "custom UA"` override (`--user-agent ""` resets to Chrome). The first open
-test-launches installed browsers and keeps the first that starts. Existing Playwright
-Chromium caches are also detected after native installs and before Snap builds
-(cached builds need Linux sandbox support or Windows sandbox file permissions);
+`phantombot browser`. It uses Bun.WebView and an installed Chrome-family browser
+(or a Playwright Chromium cache), with isolated persona profiles and lazy startup.
+Sandboxed turns get temporary profiles; page downloads are denied. Tabs take an
+optional `open --user-agent "custom UA"`.
 `phantombot browser list` / `browser use <chrome|chromium|brave|edge|path|auto>`
 switch it per persona. See the [browser guide](docs/reference/browser.md).
 
@@ -84,6 +81,21 @@ iex ((iwr -useb https://raw.githubusercontent.com/phantomyard/phantombot/main/in
 
 The installer verifies the release checksum, opens setup, and registers the
 background service. You only need a model-provider API key.
+
+Each `v1.1.N` release ships phantombot and signed Desktop installers, built
+from one commit; Stable and Preview update both. Desktop's `phantomyard-ai`
+binary is also a command line on the same personas
+([details](app/README.md#running-it)):
+
+```bash
+phantomyard-ai                # terminal app (Desktop when there is no terminal)
+phantomyard-ai --desktop      # Phantomyard Desktop
+phantomyard-ai -p "Hi"        # one answer, as phantombot ask; or pipe stdin
+phantomyard-ai serve          # the service, as phantombot run
+phantomyard-ai task list      # any other command, same as phantombot
+```
+
+`update`, `install` and `uninstall` stay with `phantombot` for now.
 
 ## Five-minute setup
 
@@ -122,10 +134,9 @@ phantombot acp install vscode    # also: zed, jetbrains, opencode
 | `phantombot vault …` | Store encrypted, persona-scoped secrets. |
 | `phantombot notify …` | Send a background update to the owner. |
 | `phantombot start\|stop\|restart\|logs` | Manage the service. |
-| `phantombot update` | Install verified releases, never `app-v*`. |
+| `phantombot update` | Install verified releases. |
 
-Run `phantombot --help` or `phantombot <command> --help` for the current
-flags — fresher than copied docs.
+Run `phantombot --help` for current flags.
 
 Inside a turn, every harness reaches these as typed `pbot_*` tools — see
 [Connect MCP integrations](docs/how-to/mcp.md).
@@ -139,8 +150,7 @@ Inside a turn, every harness reaches these as typed `pbot_*` tools — see
   [Scheduled tasks](docs/how-to/scheduled-tasks.md) ·
   [Harnesses and models](docs/how-to/harnesses-and-models.md) ·
   [Editors](docs/how-to/editors.md) ·
-  [Embedding the engine](docs/reference/engine.md) (harness
-  [`detect()`](docs/reference/engine.md#harnesses-engineharnesses)) ·
+  [Embedding the engine](docs/reference/engine.md) ·
   [Desktop app](app/README.md)
 
 ## Contributing
@@ -150,5 +160,5 @@ Start with [`CONTRIBUTING.md`](CONTRIBUTING.md) or a
 and read [`AGENTS.md`](AGENTS.md) before changing code. Security reports go
 through [`SECURITY.md`](SECURITY.md).
 
-Built by [Phantomyard](https://phantomyard.ai). Find Phantombot useful? A ⭐
-helps others discover it.
+Built by [Phantomyard](https://phantomyard.ai). A ⭐ helps others
+find Phantombot.

@@ -1,0 +1,449 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/ada-wordmark-dark.svg">
+    <img src="assets/brand/ada-wordmark-light.svg" width="300" alt="ADA">
+  </picture>
+</p>
+
+<p align="center"><b>Adaptive Digital Ally</b><br>
+Companions made of light that think, remember and get things done on your computer.<br>
+Many characters, one cortex, long-term memory, a knowledge base, work that runs on its own, open models with automatic backups, and a desktop app that opens full screen.</p>
+
+<p align="center">
+<a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-9B5CFF?style=flat-square&labelColor=140A24"></a>
+<img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-9B5CFF?style=flat-square&labelColor=140A24">
+<img alt="Tests" src="https://img.shields.io/badge/tests-63%20passing-9B5CFF?style=flat-square&labelColor=140A24">
+<img alt="Runs offline" src="https://img.shields.io/badge/runs-offline%20too-FFB347?style=flat-square&labelColor=140A24">
+<img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-FFB347?style=flat-square&labelColor=140A24">
+</p>
+
+<p align="center"><img src="docs/screenshots/hero.webp" width="900" alt="ADA as a figure of violet and gold light on a dark nebula, answering a spoken introduction"></p>
+
+---
+
+You press Enter and a small galaxy spins at the centre of the screen. Then ADA weaves her silhouette out of her own heart, line by line and grain by grain, until a figure of light stands in front of you: a real human bust with true proportions, rim-lit at every edge and traced with flowing lines from the neck to the heart, with hair made of hundreds of fine strands gathered into locks that frame her face. A breeze moves through her hair in gusts, light pulses from her heart as she speaks, and when you ask her to turn, lean, bow or toss her hair, her whole body moves and her hair swings after it.
+
+Behind the light is a real assistant. ADA hears you, decides which character should answer, recalls what she knows about you and what your documents say, thinks with whichever model is available, acts on your computer when you ask (with your permission), and remembers what mattered afterwards. When you step away she keeps going: scheduled tasks, long-running goals and jobs handed between characters, all reporting to one inbox.
+
+<p align="center"><img src="docs/screenshots/weave.webp" width="900" alt="Four frames: the intro orb, the orb opening, the body weaving outward from the heart, and the finished silhouette"></p>
+
+## Quick start
+
+```bash
+git clone https://github.com/aijacob/ada && cd ada
+npm install
+npm run build
+npm start            # opens http://localhost:4317
+```
+
+ADA works straight away with her built-in offline brain. For real conversation, do any one of these:
+
+- install [Ollama](https://ollama.com) and run `ollama pull qwen2.5:7b` (free, private, on your PC)
+- paste a free [Groq](https://console.groq.com) or [OpenRouter](https://openrouter.ai) key in **Settings → Brains**
+- load an open model into the window itself in **Settings → Brains → Model in this window** (no install, no key)
+
+### Desktop app for Windows and Mac
+
+Download the latest installer from [Releases](https://github.com/aijacob/ada/releases): **ADA-x.y.z-win-x64.exe** for Windows 10 and 11, **ADA-x.y.z-mac-arm64.dmg** for Apple silicon and **mac-x64.dmg** for Intel Macs. These installers are not code-signed: on Windows choose *More info → Run anyway* (or get ADA from the Microsoft Store once it's listed: Microsoft signs that one, so there's no warning); on a Mac right-click ADA → *Open* the first time, then allow **Microphone**, **Screen Recording** and **Accessibility** in System Settings › Privacy & Security.
+
+Or run and build it yourself:
+
+```bash
+npm run desktop          # runs ADA as a full-screen desktop app
+npm run desktop:win      # builds the Windows installer into desktop/release
+npm run desktop:mac      # builds the Mac disk images (run this on a Mac)
+```
+
+Every `v*` tag builds both on GitHub Actions and attaches them to the release, and also builds the Microsoft Store package ([how it's published](docs/MICROSOFT-STORE.md); [privacy policy](PRIVACY.md)). Each build is started once before it ships: its window has to show, and ADA has to say a sentence in her own voice and hear it back with her own recogniser.
+
+**First-run setup.** The first time ADA opens, she walks you through about two minutes of setup:
+- your name and language;
+- a microphone test, where she shows you what she heard;
+- her voice;
+- her brain;
+- what she can reach on your computer;
+- your email (type the address and she finds the servers);
+- hands-free options.
+
+Each step saves as you go and can be skipped. You can run it again from Settings › About.
+
+**Works out of the box.** The installer carries ADA's speech recogniser (Whisper base, multilingual) and her natural voice (Kokoro), so she listens and talks offline from the first launch, with nothing to download and no key. On first launch she also sets up her local brain by herself: she installs [Ollama](https://ollama.com) for your user only (the installer's signature is checked first; no admin prompt) and gets a model that suits your computer (Qwen3 30B-A3B with a 16 GB graphics card, Qwen3 4B on a CPU, a 1.5B model on a PC with under 7 GB of memory). A small card shows the progress. Switch it off with `brain.autoSetup` in Settings. On Linux she starts Ollama if it's installed and otherwise shows the one command to install it. Until a brain is ready, clear requests like "open Chrome", "take a screenshot" or "next song" still work, because they run without a model.
+
+The desktop app opens full screen, lives in the system tray and starts with your computer (switch that off in the tray menu). After sign-in it waits quietly in the tray, listening; say her name and she appears as a small figure in the corner of the screen.
+
+| Shortcut | What it does |
+|---|---|
+| **Ctrl + Shift + Space** (Cmd on a Mac) | bring ADA up full size and listen |
+| **Ctrl + Alt + Space** (Ctrl + Option on a Mac) | talk: one request, without bringing her to the front |
+| **Esc twice** | stop everything she is doing on the screen |
+
+## A look inside
+
+| The Council | Roundtable |
+|---|---|
+| <img src="docs/screenshots/council.webp" alt="Three figures on stage: Orion in cyan, ADA in violet, Juno in pink"> | <img src="docs/screenshots/roundtable.webp" alt="Four figures side by side; Orion welcomes the user back by name"> |
+| **Studio: design a character** | **Your own voice commands** |
+| <img src="docs/screenshots/studio.webp" alt="Studio panel with sliders for hair, shoulders, glow and particles, and colour swatches, next to a pink figure with a bun"> | <img src="docs/screenshots/commands.webp" alt="Commands panel with a good morning routine that reads the calendar and checks email"> |
+| **Brains with automatic backups** | **Asks before it acts** |
+| <img src="docs/screenshots/brains.webp" alt="Settings listing the brain chain: Ollama, LM Studio, Groq, OpenRouter and more, each with a key, model and test button"> | <img src="docs/screenshots/approval.webp" alt="An approval card: WhatsApp Gautham Krishna, I am running 10 minutes late, with Yes and No buttons"> |
+| **Work that runs on its own** | **The console** |
+| <img src="docs/screenshots/automations.webp" alt="Automations panel with scheduled tasks and long-running loops"> | <img src="docs/screenshots/console.webp" alt="Console panel with brain health, tools, MCP servers and the audit trail"> |
+
+## Your desktop assistant
+
+| She sees your screen and asks before she acts | Always there, in the corner |
+|---|---|
+| <img src="docs/screenshots/assistant.webp" alt="ADA has looked at a Word document on screen (thumbnail top right) and asks to click Save, with Yes, Always allow and No buttons"> | <img src="docs/screenshots/corner.webp" alt="A small ADA floating in the bottom-right corner of the desktop while a Word document is open"> |
+
+Say "ADA, …" from anywhere. She can:
+
+- **talk** in a natural voice that runs on your computer, free and private
+- **open, create and organise files** anywhere you allow: notes, CSVs, Word documents, folders, moves, the Recycle Bin
+- **use the mouse and keyboard**: look at the screen, click buttons by name, type, press shortcuts, scroll and switch windows
+- **take screenshots** when you ask, saved to Pictures › ADA Screenshots
+- **draft emails** into your Drafts folder, or send them after your yes
+- **type what you say** into any app with dictation, and transcribe voice notes
+- **play, pause and skip music** and change the volume
+
+Everything that touches your screen asks first, with an **Always allow** button for the things you trust her with. Details in [Hands](#hands-your-computer-calendar-email-and-whatsapp) and [Security](#security).
+
+## Working in your apps
+
+| A companion shows where she is about to act | Every step in a log, with a countdown before sending |
+|---|---|
+| <img src="docs/screenshots/pilot.webp" alt="A glowing orb with the note Click Save hovers over the Save button of a Word document, while the small ADA sits in the corner"> | <img src="docs/screenshots/steps.webp" alt="ADA's step log listing open Word, look at the screen, click the file, type, save, and a confirmation pill for Click Send with Cancel and Now"> |
+
+Ask for something in an app ("open my meeting notes and add the action items") and ADA works through it the way you would: look, click, type, look again.
+
+- **A companion on the screen.** A small orb of ADA's light flies to wherever she is about to click and shows what she is doing: listening, thinking, working, pointing, paused, error or done.
+- **Background or drive.** In *background* (the default) she presses the app's own buttons where she can, and puts your pointer back after a click, so you can keep working. In *drive* she moves the real mouse; touch the mouse yourself and she pauses. *Assistive* tolerance ignores small movements from head pointers or a tremor.
+- **Dry run.** She plans the steps and points at each place, but never clicks or types.
+- **Guide mode.** She points at things and explains them aloud, one step at a time, so you learn the app and do it yourself.
+- **Private mode.** She only ever sees the one app you name, never the rest of the screen.
+- **Live mode.** Always listening without her name, and she looks at the screen when you say "this" or "here".
+- **Only what changed.** A new picture of the screen goes to the brain only when something on it changed, which saves time and money.
+- **Instant commands.** "Next tab", "new tab", "close tab", "scroll down", "page down", "go back", "refresh", "copy", "paste", "undo", "save it", "zoom in", "switch app", "pause the music": done at once, no model involved.
+- **A countdown before sending or deleting.** Even for things you always allow, a pill with **Cancel** and **Now** gives you a few seconds. Anything that pays or buys always asks, and she never types into a password box.
+- **Stop.** Press **Esc twice**, press **Stop** in the step log, or say "stop". Say "carry on" to continue.
+- **Say the mode.** "Turn on guide mode", "dry run off", "switch to drive mode".
+
+- **She draws to show you.** Circles round the button to press, boxes, arrows and notes, right on top of the app, plus her answer as a caption at the top of the screen while her window is out of the way. Pick the caption colours in Settings.
+- **Pointer speed.** In drive style, slow enough to follow with your eyes, normal, or straight there.
+- **Quicker.** Her first look at the screen starts the moment you start talking, she waits for a page to finish changing instead of a fixed pause, and every step tells her which window is now in front, so she looks again only when she needs to.
+- **Nothing kept.** The pictures she takes to look at your screen live in memory and are gone when she closes, unless you choose to keep them. Screenshots you ask for are still saved to Pictures.
+- **Deleting for good always asks.** "Delete forever", "Empty Trash" and Shift+Delete need your yes every time, with no countdown, like payments.
+
+<img src="docs/screenshots/guide.webp" alt="In guide mode ADA boxes the Product layer, draws an arrow with the note Select the Product layer first, circles the mask button with the note Add a layer mask, and shows a caption at the top of the screen">
+
+All of these are in **Settings → Hands → Working on your screen**.
+
+### Let other agents use ADA's hands
+
+`ada mcp` makes ADA an [MCP](https://modelcontextprotocol.io) server, so Claude Code, Cursor or your own agent can see the screen and act through her, with ADA's permissions, approvals, countdowns, step log and audit trail. For example, in Claude Code:
+
+```bash
+claude mcp add ada -- node /path/to/ada/dist/server/cli.js mcp
+```
+
+or in any MCP client's config:
+
+```json
+{ "mcpServers": { "ada": { "command": "node", "args": ["/path/to/ada/dist/server/cli.js", "mcp"] } } }
+```
+
+It finds the ADA that is running (the desktop app or `ada start`) by itself. Tools: `ada_observe`, `ada_act`, `ada_point`, `ada_stop`, `ada_status`, `ada_set_mode`. `ada mcp --print-config` prints ready-made settings for Claude Code, Codex, Cursor and OpenCode, and [`integrations/skills/ada-desktop`](integrations/skills/ada-desktop/SKILL.md) is a skill that teaches an agent how to work through ADA safely.
+
+### Hands-free: headset, voice and the desktop buddy
+
+ADA works without the screen, from your headphones and your voice.
+
+- **Headset buttons.** Turn them on in the tray or **Settings → Voice → Hands-free**. Play/Pause once talks to ADA, twice repeats her last reply, three times plays or pauses your music. Next allows what she's asking, Previous denies it, and Previous three times stops everything. Every gesture can be remapped, or passed to your music player.
+- **Approvals by voice, with codes for what matters.** Ordinary requests take one yes. Sending something in your name (email, WhatsApp, a job for a coding agent) takes two spoken yeses or a click. Spending money, deleting for good or running a command takes "confirm" plus the four digits ADA reads out. A headset button can never approve those.
+- **What did I miss?** After a break, ask and ADA gives you a short round-up: new inbox items, requests that waited for your OK, jobs that finished, and anything that failed. From a terminal: `ada missed`.
+- **Coding agents.** "Ask Claude Code to fix the failing test in the website project." ADA finds Claude Code, Codex, Gemini CLI and Antigravity (or your own), runs the job in the background in that project, and tells you when it's done. "Show me that" opens the full output. `ada agents` lists them.
+- **Music ducking.** While ADA listens or speaks, other apps drop to 30% and come back to exactly where they were, even if ADA is closed mid-way. Windows uses each app's mixer volume, macOS lowers Spotify and Music, Linux lowers PulseAudio or PipeWire streams.
+- **Short spoken replies.** ADA reads the first few sentences and leaves the rest on screen. Code and tables are mentioned rather than read, and links become their site name.
+- **File names said right.** Nearby file and project names are given to the transcriber, and "auth middleware dot pie" becomes `auth_middleware.py`.
+- **Sound cues.** You hear a soft click on a press, a rising tone when ADA starts listening and a falling one when she stops.
+- **Language.** ADA works in English, Deutsch or العربية: she listens, replies and says her own lines (codes, round-ups) in the chosen language.
+- **Fresh starts.** The conversation starts fresh after 12 hours of quiet, or when you say "start over". What ADA has learned stays in memory.
+- **Desktop buddy.** A small ADA walks along the bottom of your screen, climbs its edges, sits, naps when nothing is happening, and stops to listen when you talk to her. Drag her anywhere, and double-click to open ADA. You can import a sprite pack: Shimeji-style `shime1.png…`, or frames named `stand`, `walk1`, `sit`, `climb1`, `sleep`.
+- **Your whole computer.** "Open my PC", "open Downloads", "open Settings", "open the Recycle Bin" and "open D drive" all work. With access set to the whole computer (the default), any installed app opens without a question, and file searches cover your folders first, then your other drives. Passwords, keys and wallets stay off-limits.
+- **Always aware of the screen.** Every time you talk, ADA reads the window in front, the other open windows and the buttons and fields in view, so "this" and "that" make sense to any brain, even a small local one. Looking never asks; clicking and typing do.
+- **Keyboard and clicks by voice.** "Type hello world", "press control s", "press alt tab" and "click Save" run straight away with any brain. Anything that sends, pays or deletes still asks first.
+- **Troubleshoot.** Settings › Troubleshoot (or "Ada, run diagnostics") checks:
+  - the brain and how fast it answers;
+  - the local model;
+  - speech;
+  - the screen and keyboard helper;
+  - email;
+  - memory.
+
+  "Fix everything I can" restarts whatever has fallen over, "Ask ADA to diagnose" has her brain read the report and explain it, and a report (with secrets removed) is one click from a GitHub issue. Every few minutes she also checks herself quietly and restarts what's stuck.
+- **Light on your computer.** Light performance is the default: the figure draws at a gentle frame rate and resolution, and slows almost to a stop behind other apps. Speech uses two threads, and PowerShell stays warm instead of starting for every action. The local brain is sized to the machine: a quick 4B model on a CPU, and a stronger 30B-A3B mixture-of-experts model when there's a graphics card to carry it.
+- **Desktop buddy and pet.** A small ADA of light walks the bottom of your screen with her cat (or a fox, frog or slime, from CC0 pixel art; see desktop/pets/CREDITS.md).
+- **Browsing by voice.** Say "open YouTube", "go to Gmail", "google flights to Kochi", "play lofi on YouTube" or "directions to Dubai Mall", and the page opens in your browser straight away.
+- **Email by voice.** Say "Email Gautham saying the deck is ready." With your account connected (just type the address in Settings; ADA works out the servers, including Zoho and Microsoft 365 on your own domain), she sends it directly. With no account, she opens Gmail, Outlook on the web or your mail app with the email filled in, and presses Send only once she can see that compose window. Either way you see it first and approve it.
+- **Built-in help.** Say "help with headset buttons" or any topic, or run `ada help <question>`. All the pages are in [docs/HELP.md](docs/HELP.md).
+
+### From the terminal
+
+```bash
+ada doctor               # what's ready and what to fix (screen control, permissions, brains, the running ADA)
+ada doctor --json        # the same for scripts and CI
+ada ask "what's on my screen?"   # talk to the running ADA and print her answer
+ada bench                # how fast this computer's screen looks and stops are
+ada missed               # what happened since you last asked
+ada agents               # the coding agents ADA can hand jobs to, and their latest jobs
+ada help headset buttons # how any feature works
+```
+
+## What it does
+
+### Characters and scenes
+
+Every character has a persona (role, traits, speaking style, expertise, boundaries, greeting), a voice, a look, its own memory settings, its own abilities and, if you like, its own brain. Four come with ADA:
+
+| | Role | Look |
+|---|---|---|
+| **ADA** | your calm, steady everyday ally | violet and gold, long hair |
+| **Orion** | strategist: plans, numbers, pricing, marketing | cyan, short hair |
+| **Juno** | creative partner: ideas, names, design, stories | pink and amber, a bun |
+| **Sage** | patient teacher: science, history, habits | green, flowing hair, halo |
+
+Put up to four on stage together. A scene decides who answers: whoever you're talking to, whoever fits the question best, or everyone in turn. Say a name ("Juno, what do you think?") to pick someone, or "everyone" to hear them all. Characters on stage hear each other, turn to look at whoever is speaking, hand the floor over when someone else knows better, and can quietly consult each other before they answer.
+
+Everything is editable in **Studio** with a live preview: body build, hair style, length and volume, shoulders, head size, glow, particle density, how much the wind moves the hair, halo and four colours. Paste SVG path data to give a character any silhouette you can draw.
+
+### The cortex
+
+Each reply runs through the same stages, and you can watch them in the cortex feed (the pulse icon):
+
+```mermaid
+flowchart LR
+  A[You speak] --> B{Your commands}
+  B -- match --> X[Run steps exactly]
+  B -- no match --> C[Body commands<br/>look left, nod]
+  C --> D[Route<br/>who answers]
+  D --> E[Recall<br/>relevant memories]
+  E --> F[Reflexes<br/>clear requests for small models]
+  F --> G[Deliberate<br/>brain chain + tools]
+  G --> H[Act<br/>speak, move, use hands]
+  H --> I[Reflect<br/>facts, summary, insights]
+```
+
+- **Route**: by name, by expertise, or to everyone; with hand-offs between characters.
+- **Recall**: memories ranked by relevance, recency and importance.
+- **Reflexes**: clear requests ("what's on my calendar tomorrow", "open my CV") are recognised without a model, so even tiny local models and the offline brain can act on them.
+- **Deliberate**: the model can call tools: memory, hand-offs, consulting other characters, and your computer.
+- **Act**: speech streams sentence by sentence while inline tags like `[[look:left]]`, `[[mood:joy]]`, `[[gesture:nod]]`, `[[gesture:lean-left]]` and `[[gesture:hair]]` move the figure.
+- **Reflect**: after the reply, ADA pulls lasting facts out of the exchange, folds old turns into a running summary and, every so often, writes higher-level insights about you.
+
+### Memory
+
+Long-term memory is shared between the characters on stage, with a private corner for each one. ADA remembers who you are, your people, your plans and your preferences, then uses them naturally ("Welcome back, Athul"). Open **Memory** to search, edit, pin, forget, export or import everything she knows. Memory matching uses model embeddings when they're available and a built-in local embedder when they aren't, so nothing has to leave your computer.
+
+### Brains, with backups
+
+ADA tries a chain of brains top to bottom and falls through to the next one when a brain is down, slow or out of quota:
+
+| Brain | Needs |
+|---|---|
+| Ollama, on this PC | Ollama running (`qwen2.5:7b` by default) |
+| LM Studio, on this PC | LM Studio's server |
+| Groq · Llama 3.3 70B | free key |
+| OpenRouter · DeepSeek | key (many free models) |
+| Together · Qwen, Mistral | key |
+| OpenAI | key |
+| Anthropic · Claude | key |
+| **Model in this window** | a WebGPU browser: Qwen 2.5, Llama 3.2, Phi 3.5, Gemma 2 run right in ADA's window |
+| Offline brain | nothing; always last |
+
+Reorder the chain, add any OpenAI-compatible server (vLLM, llama.cpp, a gateway), and pin a character to a specific brain or model. A brain that fails before it says anything is skipped and put on a short cooldown; local servers are health-checked in milliseconds, so a closed Ollama costs nothing.
+
+### Hands: your computer, calendar, email and WhatsApp
+
+| Say | ADA |
+|---|---|
+| "Open WhatsApp" / "open notepad" | launches exactly the app you mapped |
+| "Find my CV" / "open the March invoice" | searches the folders you allowed, then opens it |
+| "Read notes.md" | reads text files aloud |
+| "Search the web for the best shawarma in Dubai" | web search with no key |
+| "What's on my calendar tomorrow?" | reads your calendar from its private iCal link |
+| "Any unread email from Zoho?" | checks your inbox over IMAP |
+| "Message Gautham on WhatsApp saying I'm running late" | opens the chat with your message typed in |
+| "Email Neha about Friday saying see you at 7" | drafts it, reads it back, sends after your yes |
+| "Draft an email to Gautham about the invoice" | saves it to your Drafts folder, nothing sent |
+| "Make a Word document on my desktop with the meeting notes" | writes a real .docx (or .txt, .md, .csv, .json...) |
+| "Move last week's invoices into a folder called Paid" | creates the folder and moves them |
+| "Take a screenshot" | saves a PNG to Pictures › ADA Screenshots and shows it |
+| "Open Chrome and start a new tab" | opens the app, looks at the screen, clicks and types |
+| "Pause the music" / "turn it up" / "next song" | media keys |
+| "Start dictation" | types everything you say into the app in front until "stop dictation" |
+| "Transcribe the voice note in Downloads" | turns a recording into text |
+
+- **Apps**: ADA lists everything installed on your computer (on Windows, the whole Start menu, Microsoft Store apps like WhatsApp included). You pick the exact app for each spoken name and test-launch it, so "open WhatsApp" can never open Chrome.
+- **Contacts**: names, nicknames, WhatsApp numbers and emails. If a name is ambiguous, ADA asks instead of guessing.
+- **Calendars**: Google Calendar, Outlook, iCloud, Zoho and Proton through their private iCal links. Time zones and repeating events are handled.
+- **Email**: Zoho, Gmail, Outlook and iCloud presets; use an app password.
+- **WhatsApp**: opens the chat with the message ready. Turn on auto-send and ADA presses send for you (Windows and Mac).
+- **Your whole computer**: in **Settings → Hands** choose how far ADA reaches: the whole computer (the default), your user folder, or only the folders you list. Secrets stay off limits at every level, system folders are read-only, and deleting means the Recycle Bin, never a permanent delete.
+- **Mouse, keyboard and screen**: ADA can look at your screen, click buttons by their label (or by position), type, press shortcuts, scroll, switch windows and use the clipboard. Before acting in another app she shrinks to the corner so the app gets your keyboard back. With a brain that can see pictures (GPT-4o and later, Claude, Gemini, Llama 4, Qwen-VL, LLaVA, Gemma 3) she reads the screenshot; on Windows she also gets the list of buttons and links in the window in front, so smaller brains can find their way too. These tools ask first, with an **Always allow** button. Windows uses PowerShell and UI Automation; on a Mac give ADA Accessibility and Screen Recording permission; on Linux install `xdotool`.
+
+### Voice commands you define
+
+**Commands** turns any phrase into exact steps, matched before any AI:
+
+```text
+"good morning"                                   → read today's calendar → check unread email
+"message {name} on whatsapp saying {text}"       → send_whatsapp to {name}: {text}
+"focus mode"                                     → open VS Code → open YouTube Music → "Focus mode. I'll keep quiet."
+```
+
+Use `{slots}` to capture parts of what you say. Steps can open apps, sites and files, send WhatsApps and emails, read the calendar and inbox, search the web, wait, speak, change mood or look somewhere. Test any phrase in the panel to see exactly what it will do.
+
+### Works on its own
+
+ADA is also an agent platform. Everything below lives in the **Console** (the terminal icon in the top bar), and characters can use all of it themselves.
+
+- **Tasks.** Things that run on a schedule: every weekday at 8:25, every two hours, once tomorrow at 9, or when ADA starts. A task is either an instruction a character carries out with their tools, or a fixed workflow of steps (the same steps voice commands use). Say "every weekday at 8:30, brief me on my day" and she sets it up, after asking you.
+- **Loops.** A goal a character keeps working on across many runs while you are away: "track UAE marketing manager openings this week and shortlist the five best". Each run they leave themselves notes for the next; they stop when they say they are done or hit the run limit.
+- **Subagents.** Any character can delegate a job to another ("have Sage research this"). The job runs in the background with that character's own tools, and they report back on stage and in the inbox.
+- **Inbox.** One place for everything that needs you: finished tasks, loop results, delegated jobs, approvals you missed, and on request your unread mail and today's events.
+- **Knowledge base.** Upload or paste documents (text, markdown, HTML, CSV, JSON). They are chunked and embedded; the most relevant passages are handed to the character on every turn and answers cite them as [Title]. Characters can also search them on purpose.
+- **Skills.** Folders with a `SKILL.md`: step-by-step instructions a character loads when a task calls for them. Four come bundled (morning briefing, research brief, email triage, weekly review); add your own in `<data folder>/skills/<name>/SKILL.md`.
+- **Tool servers (MCP).** Connect any Model Context Protocol server over stdio in **Settings → Platform**. Its tools join every character's toolbox and ask before each use unless you allow that server.
+- **Searchable transcripts.** Every conversation is kept in full, even after the live session folds old turns into a summary, and can be searched from the Console.
+- **Audit trail.** Every tool call, approval, automation run, MCP call and terminal command is recorded in `audit.jsonl`, with secrets masked, and shown in the Console.
+- **Terminal.** Optional and off by default: characters (and you, from the Console) can run commands in one folder you choose. Every command a character wants to run asks you first, and dangerous ones are refused outright.
+- **Snapshots.** `npx ada snapshot`, or the button in the Console, copies your whole data folder before you upgrade.
+
+| Automations | Knowledge base |
+|---|---|
+| <img src="docs/screenshots/automations.webp" alt="Console showing a weekday morning briefing task, a two-hourly inbox sweep and a form to add a new task"> | <img src="docs/screenshots/knowledge.webp" alt="Console knowledge tab listing two documents with search across them"> |
+
+### A body that moves
+
+Say "turn your head to the left", "look at me", "lean to the right", "nod", "bow", "toss your hair", "show me your profile", "show me your back" or "turn around" and the figure does it at once, with no model involved. Everything is real 3D: the body is a human mesh, the hair is grown from the scalp and falls over the shoulders and down the back, and every line of light sits on the surface, so the figure holds up from any side. The torso follows the head, the hair lags and swings with real momentum, and a gusty breeze keeps it moving even at rest. Characters choose these moves themselves while they talk, and moods change the posture: playful sways, curious tilts, focused stills the wind.
+
+<p align="center"><img src="docs/screenshots/turntable.webp" width="900" alt="ADA from the front, three-quarter, in profile and from behind, with her hair falling down her back"></p>
+
+<p align="center"><img src="docs/screenshots/motion.webp" width="900" alt="Four frames of ADA: at rest, hair streaming out after a toss, head and shoulders turned with the hair swinging behind, and leaning to one side"></p>
+
+### Voice
+
+- **Listening**: Whisper running privately in the window (built into the desktop app), Whisper through Groq or OpenAI, or the browser's speech recognition. Hands-free mode keeps listening; start talking and ADA stops to listen.
+- **Speaking**: every character has a natural voice that runs in the window itself, free and private ([Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0, about 90 MB downloaded once; WebGPU when available). Pick from 27 voices in Studio. While it loads, the browser voice covers. OpenAI and ElevenLabs voices are there too. The loudness of the voice drives the glow that pulses from the heart.
+- **Always listening, answers to her name**: the desktop app keeps the microphone on from the start and answers when you say her name, at the start or the end ("Ada, open Chrome", "open Chrome, Ada"), plus follow-ups right after she speaks. Turn hands-free off with the button by the mic, or the name rule off in **Settings → Voice**. If Windows or macOS is blocking the microphone, ADA says so and opens the right privacy page.
+- **Dictation**: "start dictation" types what you say into the app in front; "new line", "new paragraph", "comma" and "full stop" work; "stop dictation" ends it.
+- **Shortcuts**: <kbd>Space</kbd> talk · <kbd>Esc</kbd> stop · <kbd>Ctrl</kbd> <kbd>K</kbd> type · <kbd>Z</kbd> zen mode · <kbd>F11</kbd> full screen.
+
+## Security
+
+ADA can touch your files, apps and messages, so it is built to be safe by default.
+
+- **Ask first.** Sending email or WhatsApp messages always shows an approval card, which you can answer by voice. Opening files, apps and websites asks by default too, and so can reading files, mail and the web.
+- **Reach you choose.** ADA reaches the whole computer, your user folder, or only the folders you list (Settings → Hands). System folders are never written to, replacing a file asks, and deleting only ever moves to the Recycle Bin. Apps outside your mapped list are found among installed apps and always ask before launching. App commands containing shell characters are rejected, and nothing runs through a shell.
+- **Other agents get no more than ADA has.** `ada mcp` goes through the running ADA: the same permissions, approvals, countdowns and audit trail, and only screen tools.
+- **Never a password, never a payment on its own.** ADA refuses to type into password boxes, and clicks that pay, buy or order always ask, even when that tool is always allowed.
+- **The screen is visible.** Every time ADA looks at your screen, a thumbnail shows it. Clicking, typing and screenshots ask first unless you chose **Always allow**. Values reach the system scripts as environment variables, never pasted into script text, and ADA is told never to type passwords, card numbers or codes or to press buy, pay or send on a web page.
+- **Secrets are off limits.** `.env` files, SSH and cloud keys, key stores, wallets and anything named like a password or token are blocked even inside allowed folders.
+- **Local only by default.** The server binds to `127.0.0.1`. Listening beyond this machine requires an access token (one is generated if you don't set it), sent as a bearer token or an HttpOnly, SameSite cookie.
+- **No cross-site tricks.** State-changing requests need JSON and a same-origin `Origin`; WebSocket upgrades check origin too. A strict Content-Security-Policy keeps the page to its own code plus the model CDNs.
+- **Permissions per tool and per app.** In **Settings → Platform** every tool, app and MCP server can be set to ask, allow or block. Blocked tools are never offered to the model at all. Scheduling tasks and starting loops ask by default.
+- **Command screening.** The optional terminal refuses commands that wipe or format disks, shut the machine down, pipe scripts from the internet into a shell, evaluate arbitrary code, ask for admin rights or touch stored credentials, whatever is approved. Everything else still needs your yes, runs in your chosen folder with a time limit, and lands in the audit trail.
+- **An audit trail.** Every action ADA takes on your behalf is written to `audit.jsonl` in your data folder.
+- **Background work stays supervised.** Tasks and loops run with the same tools and the same approvals; an approval nobody answers is declined and left in your inbox.
+- **Keys stay home.** Keys and passwords live in your data folder and are never sent to the page (it sees `••••1234`). No telemetry, no accounts.
+- **The desktop app** runs ADA's page sandboxed with context isolation, grants the microphone only to ADA's own origin, and sends every other link to your real browser.
+
+See [SECURITY.md](SECURITY.md) to report a problem.
+
+## Make your own character
+
+Characters are plain JSON. Drop a file into `characters/`, or design one in Studio (saved to your data folder).
+
+```json
+{
+  "id": "nova",
+  "name": "Nova",
+  "tagline": "Night-shift research buddy.",
+  "persona": {
+    "role": "a curious research partner",
+    "description": "You dig into sources and explain what they actually say.",
+    "traits": ["curious", "precise", "warm"],
+    "speakingStyle": "Short sentences. One clear takeaway at a time.",
+    "expertise": ["research", "papers", "science", "statistics"],
+    "boundaries": "Never invent citations.",
+    "greeting": "Nova here. What are we looking into?"
+  },
+  "voice": { "engine": "browser", "voice": "Aria|Samantha", "rate": 1, "pitch": 1 },
+  "model": { "provider": "groq" },
+  "appearance": {
+    "build": "neutral", "hair": "bob", "hairLength": 0.4, "hairVolume": 0.5,
+    "shoulderWidth": 0.55, "headSize": 0.5, "halo": false,
+    "palette": { "core": "#f5fbff", "primary": "#3d7bff", "accent": "#7dffd2", "background": "#030814" },
+    "glow": 0.7, "dust": 0.6, "wind": 0.5
+  },
+  "memory": { "enabled": true, "shareWithScene": true },
+  "tools": ["remember", "recall", "forget", "web_search", "read_webpage", "find_files", "read_file"]
+}
+```
+
+Scenes live in `scenes/` the same way: `{ "id": "lab", "name": "Lab", "characters": ["nova", "sage"], "mode": "auto", "maxSpeakers": 2 }`.
+
+## Configuration
+
+Everything is in **Settings** and saved to the data folder (`~/.ada`, or `./data` in a clone). Environment variables fill in blanks:
+
+| Variable | |
+|---|---|
+| `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `TOGETHER_API_KEY`, `MISTRAL_API_KEY` | brain keys |
+| `OLLAMA_HOST` | where Ollama runs (default `http://127.0.0.1:11434`) |
+| `ADA_BRAIN` | brain to try first, e.g. `groq` |
+| `ELEVENLABS_API_KEY` | premium voices |
+| `ADA_PORT`, `ADA_HOST`, `ADA_TOKEN`, `ADA_DATA` | server port, bind address, access token, data folder |
+
+`npx ada doctor` checks Node, the build, every brain in the chain and your hands setup.
+
+## Development
+
+```bash
+npm run dev:web     # Vite with hot reload on :5173 (start the server with npm run dev)
+npm test            # 36 tests: memory, cortex, conductor, reflexes, commands, contacts,
+                    # calendar, file sandbox, config secrets, brain fallback, full server e2e,
+                    # and the platform against a scripted model and a test MCP server
+npm run typecheck
+```
+
+```text
+src/                 server (TypeScript, 3 runtime dependencies: ws, imapflow, nodemailer)
+  cortex/            pipeline, conductor, prompts, tools, reflexes, commands, reflection
+  platform/          tasks and loops, inbox, knowledge base, skills, MCP client, audit, transcripts, screening
+  memory/            store, local embedder
+  providers/         brain chain, OpenAI-compatible, Anthropic, in-window bridge, offline brain
+  hands/             files, apps, web, calendar, mail, WhatsApp, contacts
+web/src/
+  figure/            the light figures: body mesh, genome, shaders, stage (three.js)
+  app/               voice, in-window model, panels
+desktop/             Electron app
+characters/ scenes/  presets
+skills/              bundled skills (SKILL.md folders)
+tools/bust/          builds the body mesh from MakeHuman (CC0)
+```
+
+The renderer is self-contained: `web/src/figure` turns an appearance object into a body of light with no dependency on the rest of the app.
+
+## Brand
+
+The mark is the orb ADA is born from: a spiral of violet and gold around a white heart. The wordmark is set in Unbounded SemiBold and outlined, so it needs no font. Dark, light, mono and app-icon versions are in [`assets/brand`](assets/brand).
+
+| | Dark | Light |
+|---|---|---|
+| Letters | `#F4EEFF` | `#140A24` |
+| Violet | `#9B5CFF` | `#7C3CFF` |
+| Gold | `#FFB347` | `#FF9F2E` |
+
+## License
+
+MIT © Athul Iyju Jacob. Built at [Old Port Solutions](https://oldport.ae). The body mesh is derived from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh, released under CC0; `tools/bust` rebuilds it. The ADA name and logo belong to the author; the MIT license covers the code. Open models and voices are subject to their own licenses.

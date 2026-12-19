@@ -94,9 +94,21 @@ Analyze and mark the harmony in Bach’s Prelude in C major, BWV 846.
 
 ### 1. Install Ossia
 
-> ⚠️ Current installers are unsigned and the macOS app is not notarized. macOS and Windows may block installation. Download from a trusted source and follow the platform instructions to allow installation; this is only needed the first time.
+> ⚠️ The installers are unsigned, and the macOS app is not notarized. Your system may ask for approval during installation or when you first open Ossia. Verify the download source before proceeding.
 
-Download an installer for macOS (Apple Silicon or Intel) or Windows x64 from [Releases](https://github.com/micooz/ossia/releases).
+**Install with an AI agent**
+
+If your agent can run commands on your computer, send it this prompt.
+
+```text
+Read https://ossia.apporz.com/SETUP.md, install Ossia and verify the connection to this agent.
+```
+
+Once the agent verifies the connection, skip to [step 3](#3-create-import-or-edit-a-score) to start working on a score.
+
+**Install manually**
+
+Download the installer for macOS (Apple Silicon or Intel) or Windows x64 from [Releases](https://github.com/micooz/ossia/releases). After installation, follow step 2 to connect your agent.
 
 ### 2. Connect an agent
 
@@ -135,7 +147,7 @@ Start a new agent conversation and begin your task with `$ossia` or `/ossia`. We
 
 Click a notehead to hear it, or select measures and ask your agent to edit them. You can also play the score, annotate, draw, restore earlier versions, switch scores, export, and adjust score settings.
 
-<img src="docs/readme-assets/score-zh.webp" alt="Score page and drawing tools" width="720">
+<img src="docs/readme-assets/score-en.webp" alt="Score page and drawing tools" width="720">
 
 ### 5. Export the score
 

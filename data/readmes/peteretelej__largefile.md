@@ -2,17 +2,11 @@
 
 <!-- mcp-name: io.github.peteretelej/largefile -->
 
-Navigate, search, and edit large codebases, logs, and data files that exceed AI context limits.
+**Navigate, search, and edit large codebases, logs, and data files without blowing AI context limits.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/peteretelej/largefile/ci.yml?branch=main&logo=github)](https://github.com/peteretelej/largefile/actions/workflows/ci.yml) [![PyPI version](https://img.shields.io/pypi/v/largefile.svg)](https://pypi.org/project/largefile/) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://img.shields.io/github/actions/workflow/status/peteretelej/largefile/ci.yml?branch=main&logo=github)](https://github.com/peteretelej/largefile/actions/workflows/ci.yml) [![PyPI version](https://img.shields.io/pypi/v/largefile.svg)](https://pypi.org/project/largefile/) [![crates.io](https://img.shields.io/crates/v/largefile.svg)](https://crates.io/crates/largefile) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Why Largefile?
-
-- **Go beyond context limits** - Read, search, and edit files too large to fit in AI context windows
-- **Semantic code navigation** - Tree-sitter extracts functions/classes for Python, JS/TS, Rust, Go, Java, C#, PowerShell, Bash, C/C++, Ruby, PHP, Kotlin
-- **Fewer LLM errors** - Search/replace editing eliminates line number mistakes common with line-based edits
-- **Smart search** - Fuzzy matching, regex, case-insensitive, inverted, and count-only modes
-- **No size limits** - Handles multi-GB files via tiered memory strategy (RAM → mmap → streaming)
+Largefile is a local Model Context Protocol (MCP) server that gives AI coding assistants eight tools for reading, searching, and editing files too large to paste into a prompt. It runs as a native Rust executable with Tree-sitter code outlines, streaming search, and bounded replies so multi-gigabyte logs and repositories stay within context budgets. Cold start to the first verified read takes a median 9.7 ms (down from 1,011 ms in Python 1.1.0), peak scan memory stays under 2 MiB, and every edit saves a reversible backup before writing to disk ([benchmarks](docs/performance.md)).
 
 ## Quick Start
 
@@ -31,13 +25,13 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then add 
 
 ### Faster Startup
 
-`uvx` has a slow cold start, especially on Windows. Install `largefile` once so your MCP client runs `largefile-mcp` directly instead of going through `uvx`:
+`uvx` adds launcher overhead on every connection. Install `largefile` once so your MCP client runs the native Rust `largefile-mcp` binary directly:
 
 ```bash
 # Install with uv (adds largefile-mcp to PATH)
 uv tool install largefile
 
-# Or install with pip
+# Or install with pip (Python 3.11+)
 pip install largefile
 ```
 
@@ -53,120 +47,53 @@ Then update your MCP client config to call `largefile-mcp` directly:
 }
 ```
 
-## Tools
+Prebuilt wheels cover Windows (x64, ARM64), macOS 11+ (Intel, Apple silicon), and Linux (x64/ARM64 glibc 2.35+, x64 musl 1.2+); unsupported platforms fall back to Python 1.1.0 unless pinned to `largefile>=2.0.0`.
 
-| Tool               | Use For                                                |
-| ------------------ | ------------------------------------------------------ |
-| `get_overview`     | File structure and semantic outline before diving in   |
-| `search_content`   | Finding patterns, counting occurrences, regex matching |
-| `read_content`     | Reading specific sections; tail/head modes for logs    |
-| `read_enclosing`   | Full function, class, or Markdown section for a line   |
-| `edit_content`     | Safe search/replace with automatic backups             |
-| `revert_edit`      | Recovering from bad edits                              |
-| `list_directory`   | Browse directory trees with recursive depth control    |
-| `search_directory` | Search patterns across all files in a directory        |
-| `find_files`       | Find files by name, honoring .gitignore rules          |
-
-## When to Use Largefile
-
-**Use when:**
-
-- File exceeds ~1000 lines or 100KB (supports multi-GB files)
-- Navigating large codebases with semantic structure
-- Analyzing log files (especially recent entries with tail mode)
-- Making search/replace edits across large files
-- Counting occurrences without loading full content
-
-**Don't use for:**
-
-- Small files that fit in context (AI doesn't need help with those)
-- Binary files (images, executables, compressed)
-
-## Usage Examples
-
-### Large Codebase Navigation
-
-```python
-# Get semantic structure of a large Python file
-overview = get_overview("/path/to/large_module.py")
-# Returns: 2,847 lines, 15 classes, function outline via Tree-sitter
-
-# Find all class definitions
-classes = search_content("/path/to/large_module.py", "class ", fuzzy=False)
-
-# Read the class containing a specific line
-code = read_enclosing("/path/to/large_module.py", line=412)
-```
-
-### Batch Refactoring
-
-```python
-# Preview rename across file
-preview = edit_content(
-    "/path/to/api.py",
-    changes=[
-        {"search": "process_data", "replace": "transform_data"},
-        {"search": "old_endpoint", "replace": "new_endpoint"},
-    ],
-    preview=True,
-)
-
-# Apply changes (creates automatic backup)
-result = edit_content("/path/to/api.py", changes=[...], preview=False)
-
-# Undo if needed
-revert_edit("/path/to/api.py")
-```
-
-### Log Analysis
-
-```python
-# Get log file overview
-overview = get_overview("/var/log/app.log")
-# Returns: 150,000 lines, 2.1GB
-
-# Read last 500 lines efficiently
-recent = read_content("/var/log/app.log", limit=500, mode="tail")
-
-# Count errors without loading content
-error_count = search_content("/var/log/app.log", "ERROR", count_only=True, fuzzy=False)
-
-# Find errors with regex
-errors = search_content("/var/log/app.log", r"ERROR.*timeout", regex=True)
-```
-
-## Supported Languages
-
-Tree-sitter semantic analysis for: **Python**, **JavaScript/JSX**, **TypeScript/TSX**, **Rust**, **Go**, **Java**, **C#**, **PowerShell**, **Bash**, **C/C++**, **Ruby**, **PHP**, **Kotlin**
-
-Other file types use text-based analysis with graceful fallback.
-
-## File Size Handling
-
-| Size     | Strategy                                |
-| -------- | --------------------------------------- |
-| < 50MB   | Full memory loading                     |
-| 50-500MB | Memory-mapped access                    |
-| > 500MB  | Streaming (tail/head modes recommended) |
-
-## Configuration
-
-Environment variables for tuning (see the [Configuration Guide](docs/configuration.md) for the full list):
+### Without Python
 
 ```bash
-LARGEFILE_MEMORY_THRESHOLD_MB=50      # RAM loading limit
-LARGEFILE_MMAP_THRESHOLD_MB=500       # Memory mapping limit
-LARGEFILE_FUZZY_THRESHOLD=0.8         # Match sensitivity (0.0-1.0)
-LARGEFILE_MAX_OUTPUT_TOKENS=4000      # Response token budget per tool call
-LARGEFILE_BACKUP_DIR=~/.largefile/backups
-LARGEFILE_MAX_BACKUPS=10              # Backups kept per file
-LARGEFILE_SEARCH_TIMEOUT=5            # Regex search time budget (seconds)
+# Install from crates.io (requires Rust 1.90+, Cargo, and a C/C++ toolchain)
+cargo install --locked largefile
 ```
+
+Prebuilt standalone archives are also published on [GitHub Releases](https://github.com/peteretelej/largefile/releases).
+
+## Tools
+
+| Tool | Use for |
+| --- | --- |
+| [`get_overview`](docs/API.md#get_overview) | File encoding, long-line check, raw SHA-256 hash, and code or Markdown outline |
+| [`search`](docs/API.md#search) | Literal or regex search across files and directories with counts and line locations |
+| [`read_enclosing`](docs/API.md#read_enclosing) | Full function, class, or Markdown section containing a line |
+| [`read_content`](docs/API.md#read_content) | Line range, literal match with context, semantic section, or head/tail window (`fast=true` for logs) |
+| [`edit_content`](docs/API.md#edit_content) | Preview or apply exact replacements guarded by `expected_hash` with automatic backup |
+| [`revert_edit`](docs/API.md#revert_edit) | Restore saved bytes by `backup_id` or from the most recent backup |
+| [`list_directory`](docs/API.md#list_directory) | Browse directory trees with depth control and `.gitignore` filtering |
+| [`find_files`](docs/API.md#find_files) | Match filenames by glob or optional fuzzy matching |
+
+Tree-sitter outlines cover Python, JavaScript/JSX, TypeScript/TSX, Rust, Go, Java, C#, PowerShell, Bash, C, C++, Ruby, PHP, and Kotlin, plus Markdown heading sections and line-based fallback for other files.
+
+## Upgrade from 1.1.0
+
+```bash
+# Upgrade an existing uv tool install
+uv tool upgrade largefile
+
+# Or roll back to the 1.1.0 Python server
+uv tool install --force "largefile==1.1.0"
+```
+
+- Reconnect your MCP client after upgrading to refresh the eight tools.
+- Replace `search_content` and `search_directory` with `search`, remove fuzzy and replace-all edit options, and handle compact text replies with continuation tokens (8,000-byte default budget). See [migrating saved requests](docs/API.md#migrating-saved-requests).
+- Python 1.1.0 cannot restore native `lf2.` backups; keep a 2.0 executable if you need to [restore a 2.0 backup](docs/examples.md#restore-saved-bytes).
 
 ## Documentation
 
-- [API Reference](docs/API.md) - Detailed tool documentation
-- [Configuration Guide](docs/configuration.md) - All environment variables
-- [Examples](docs/examples.md) - More workflow examples
-- [Design Document](docs/design.md) - Architecture details
-- [Contributing](docs/CONTRIBUTING.md) - Development setup
+- [API Reference](docs/API.md) - Tool parameters, response fields, and migration notes
+- [Examples](docs/examples.md) - Multi-step navigation, editing, log tailing, and recovery flows
+- [Configuration](docs/configuration.md) - Environment variables and reply size budgets
+- [Performance](docs/performance.md) - Paired 1.1.0 vs. 2.0.0 startup, search, tail, and memory benchmarks
+- [Design](docs/design.md) - Server architecture, safety invariants, and backup format
+- [Black-box Tests](smoke/README.md) - [Smokepod](https://github.com/peteretelej/smokepod) contract verification
+- [Contributing](docs/CONTRIBUTING.md) - Local build, test, and release process
+- [Changelog](CHANGELOG.md) - Release history

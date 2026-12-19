@@ -49,6 +49,16 @@ Search MakerWorld and view the model before downloading it.
 
 ### 02 · Check and slice
 
+**macOS slicing.** The slicer looks for `BambuStudio.app` in `/Applications` and then
+`~/Applications`, before trying `bambu-studio` on the PATH. Set `BAMBU_STUDIO_BIN` to
+the executable inside the bundle for a custom install. The preset exporter and
+server use `~/Library/Application Support/BambuStudio` unless you set
+`BAMBU_STUDIO_CONFIG`. Run `python3 scripts/export-presets.py --list` to check
+your presets. For a separate CLI data directory, set `BAMBU_STUDIO_DATA_DIR` to
+an absolute path. This passes `--datadir` to the native slicer and leaves preset
+discovery unchanged. Close Studio before slicing. Mac print start remains unverified.
+See the [offline Mac checks](docs/mac-preflight.md) for plugin and sliced file diagnostics.
+
 See overhangs and suggested orientations, then slice with your own Bambu Studio settings. Check the toolpath preview for layout and brim before sending.
 
 For raised lettering and other touching meshes, install Shapely 2 alongside Pillow.
@@ -94,6 +104,13 @@ The assistant knows what's loaded in every AMS and checks it against the slice b
 <img src="docs/ams.png" width="100%" alt="get_status lists AMS 1 trays A1 to A4 with material and colour; preflight_print maps filament 1 to tray A1 and warns that the colour differs from the slice">
 
 - **See every tray:** `get_status` names each unit (AMS A to D, AMS HT) and lists every tray with material, colour, remaining % on RFID-tagged spools, plus the unit's temperature, humidity and drying status, the external spool and which tray is feeding.
+- **X2D status:** In Markdown, `get_status` shows the side and diameter of the
+  nozzle fed by each directly connected AMS (A–D) when the report is unambiguous.
+  A missing label means the route or nozzle could not be confirmed. The eMMC line
+  shows firmware support for printing from internal storage, not free space.
+  These read-only details do not change print settings. See Studio’s
+  [AMS routing](https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/src/slic3r/GUI/DeviceCore/DevFilaSystem.cpp#L1442-L1466)
+  and [storage flags](https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/src/slic3r/GUI/DeviceManager.cpp#L4892-L4902).
 - **Checked before printing:** `preflight_print` reads which filaments the plate uses, suggests a tray for each one only when exactly one matches material and colour, and warns when what's loaded differs from the slice. Pass `ams_slot` to `slice_for_print` as well and the slice takes that tray's live colour, so the check compares like with like.
 - **One colour:** pass `ams_slot` (0 = A1, 1 = A2 ... 15 = D4).
 - **Several colours:** pass `ams_mapping` from the project filament number, as Bambu Studio shows it, to a tray, one entry for each filament the plate uses. For example, `{"2": 9, "5": 3}` takes filament 2 from C2 and filament 5 from A4. `preflight_print` refuses a mapping with a missing or unused filament, and `print_file` must repeat the mapping it showed. The job goes out with the same `ams_mapping` and `ams_mapping2` arrays Bambu Studio sends.
@@ -140,7 +157,8 @@ Remove the two settings to restore normal camera selection. The adapters only su
 
 **Supervised home, lower the bed, and look (X1).** On an X1 the toolhead hides the back of the plate, so a single frame is rarely enough. `home_and_inspect_bed` does what you would do at the printer. It homes the axes if needed, using Bambu's own signed homing command, and confirms X, Y and Z from fresh printer reports. Then it lowers the bed `lower_bed_mm` (default 30, max 60) so the toolhead stops hiding the plate, and returns a new live frame. No Studio and no extra setup are needed in cloud mode.
 
-- **Lowers only.** The bed never moves toward the nozzle. The move is Studio's own jog: firmware soft limits on, one relative Z move, previous mode restored. It goes through Bambu's networking plugin, which encrypts it to the printer's certificate and signs it, as cloud-mode firmware requires.
+- **After a print.** A finished print leaves the bed at the bottom, out of the camera's view. Pass `view_height_mm` instead: the bed comes up in steps (150, then at most 50 mm closer per call, e.g. 100, 60, 40) with a live frame at each step, so the assistant sees anything tall before the bed gets near the nozzle and stops there. Each move is an absolute height, so an unacknowledged one is safely resent.
+- **Otherwise lowers only.** The bed never moves toward the nozzle. The move is Studio's own jog: firmware soft limits on, one relative Z move, previous mode restored. It goes through Bambu's networking plugin, which encrypts it to the printer's certificate and signs it, as cloud-mode firmware requires.
 - **Operator present.** Call with `operator_confirmed_safe_to_home: true` only after the person at the printer confirms the chamber and travel path are clear for that attempt. It only runs when the printer is idle, the heaters are off, there are no errors, and it advertises Bambu's MQTT homing.
 - **Fails closed.** If the printer does not acknowledge a command or confirm homing within 60 s, the result is `unverified`. Further motion is then blocked until the MCP server is restarted after someone checks the printer.
 - **Never a verdict.** `bed_clearance` is always `unknown`; the agent judges the image, and a clear-looking frame is not permission to print.

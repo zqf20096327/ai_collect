@@ -115,7 +115,7 @@ $ curl -X POST localhost:8080/tickets -H 'content-type: application/json' -d '{"
 {"detail":"at `customer`: expected text of 1 to 80 characters, found \"\"","error":"invalid_body","expected":"text of 1 to 80 characters","found":"\"\"","path":"customer","refused":[{"found":"\"\"","message":"must be text of 1 to 80 characters","path":"customer","rule":"len_between(1, 80)"}]}
 ```
 
-**Now build a [reading club](examples/reading_club/README.md).** Sign in, nominate a book from the page or an assistant, and save a discussion question in SQLite. Recorded answers need no key. Use `corvid serve`. The built server still refuses `form_for`.
+**Now build a [reading club](examples/reading_club/README.md).** Sign in, nominate a book from the page or an assistant, and save a discussion question in SQLite. Recorded answers need no key. Use `corvid serve`: it has the development sign-in, and a built server signs people in through a provider only.
 
 ## Run the example above
 
@@ -193,7 +193,7 @@ The installer downloads a prebuilt `corvid` for your system into `~/.corvid/`, a
 | macOS | `xcode-select --install` |
 | Linux | `sudo apt install build-essential` on Debian or Ubuntu, `sudo dnf install gcc` on Fedora |
 
-Without one, `corvid run` uses the interpreter and says so, and `corvid doctor` tells you whether one was found. Rust is not needed. Corvid will bring its own linker so that this step goes away.
+Without one, `corvid run` uses the interpreter and says so, and `corvid doctor` tells you whether one was found. Rust is not needed, except to build a server with `corvid build --target server`, which says so and gives the install line. Corvid will bring its own linker so that this step goes away.
 
 To build Corvid itself from a checkout: `cargo install --path crates/corvid-cli`, then `corvid doctor`.
 

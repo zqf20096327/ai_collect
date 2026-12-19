@@ -21,7 +21,7 @@ tracks ...), which `cubase_status` reports ([Cubase editions](docs/compatibility
    update, uninstall: [Install, update, uninstall](#install-update-uninstall)).
    *Without admin rights* or from a terminal, the per-user installer does the same for your user only:
    `curl -fsSL https://github.com/johannhartmann/cubase-mcp/releases/latest/download/install.sh | bash`
-   (append `-s -- --connect claude-code,codex` to also add it to Claude Code and Codex).
+   (append `-s -- --connect claude-code,codex --skills` to also connect Claude Code and Codex and add the skills).
 
    > **Before the first release** these links do not work yet: build from a checkout
    > ([Build from source](#build-from-source)) and install that build with
@@ -33,8 +33,13 @@ tracks ...), which `cubase_status` reports ([Cubase editions](docs/compatibility
    curl -s http://127.0.0.1:7720/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
      -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"cubase_status","arguments":{}}}'
    ```
-4. **Connect your assistant** to the MCP endpoint `http://127.0.0.1:7720/mcp` like any other HTTP MCP server
-   ([Connect a client](#connect-a-client)). Then ask, read-only: *"Which project is open and what sections does it contain? Leave it unchanged."*
+4. **Connect your assistant.** For Claude Code:
+   ```bash
+   claude plugin marketplace add johannhartmann/cubase-mcp-plugin
+   claude plugin install cubase-mcp@cubase-mcp
+   ```
+   Codex, ChatGPT, Gemini, Claude Desktop and others: [Connect your assistant](docs/clients.md). Then open a new chat
+   and ask: *"Which project is open in Cubase, and what sections does it contain? Leave it unchanged."*
 5. **Try an edit you can hear** ([First things to try](#first-things-to-try)).
 
 <img src="docs/images/companion-setup.png" width="380" alt="The companion's setup page: five steps, each checked"> <img src="docs/images/companion-listen.png" width="380" alt="The Listen page: A rendered, changes arrived, render B">
@@ -62,66 +67,33 @@ needs no MIDI Remote scripts and opens no dialogs.
 
 ## Connect a client
 
-The extension is an ordinary MCP server (Streamable HTTP, no login) at `http://127.0.0.1:7720/mcp`. Connect it
-like any other remote MCP server; neither the stdio bridge nor the companion app is needed for that. Cubase must be
-running with the extension active.
+**[docs/clients.md](docs/clients.md)** has the steps for each assistant, with check, update, removal and what to do
+when it does not work. In short:
 
-For example:
+| Assistant | Command or step |
+|---|---|
+| Claude Code | `claude plugin marketplace add johannhartmann/cubase-mcp-plugin`<br>`claude plugin install cubase-mcp@cubase-mcp` |
+| Codex, ChatGPT desktop app | `codex plugin marketplace add johannhartmann/cubase-mcp-plugin`<br>`codex plugin add cubase-mcp@cubase-mcp` |
+| Gemini for Mac (its Antigravity button) | `/Applications/Gemini.app/Contents/Helpers/agy plugin install https://github.com/johannhartmann/cubase-mcp-plugin` |
+| Antigravity | `agy plugin install https://github.com/johannhartmann/cubase-mcp-plugin` |
+| Gemini CLI | `gemini extensions install https://github.com/johannhartmann/cubase-mcp-plugin` |
+| Claude Desktop | open `cubase-mcp.mcpb` from the release ([skills](docs/clients.md#claude-desktop)) |
+| Any other MCP client | add `http://127.0.0.1:7720/mcp` (Streamable HTTP, no login), or the [stdio bridge](docs/clients.md#other-clients) |
+| In a browser or on a phone | not possible: the server listens on your own Mac only |
 
-```bash
-claude mcp add --scope user --transport http cubase-mcp http://127.0.0.1:7720/mcp   # Claude Code
-codex mcp add cubase-mcp --url http://127.0.0.1:7720/mcp                             # Codex
-```
-
-The installer can run these for you: `install.sh --connect claude-code,codex` (also after the `.pkg`, then it only
-connects; see [Install, update, uninstall](#per-user-without-admin-rights-installsh)).
-
-In other clients, add a server with that URL. A configuration in the common `mcpServers` style (the key names,
-such as `type` and `url`, differ between clients; see your client's documentation):
-
-```json
-{
-  "mcpServers": {
-    "cubase-mcp": { "type": "http", "url": "http://127.0.0.1:7720/mcp" }
-  }
-}
-```
-
-**Optional: the stdio bridge**, only for clients that start local servers as a process and cannot connect to a
-URL. `cubase-mcp-stdio` forwards every message unchanged to the same endpoint, including progress and
-cancellation. `install.sh` puts it in `~/Library/Application Support/cubase-mcp/bin/`, the `.pkg` in
-`/Library/Application Support/cubase-mcp/bin/` (and links the per-user path to it). Use the full path; `~` is not
-expanded in JSON:
-
-```json
-{
-  "mcpServers": {
-    "cubase-mcp": {
-      "command": "/Users/YOU/Library/Application Support/cubase-mcp/bin/cubase-mcp-stdio"
-    }
-  }
-}
-```
-
-The bridge takes `--port N` (default: `CUBASE_MCP_PORT` or 7720) and `--version`. When Cubase is not running it
-starts anyway with an empty tool list and announces the tools as soon as the extension is reachable. Claude Desktop
-can also install it from `cubase-mcp.mcpb` (from the release, or `dist/` after `package_release.sh`).
-
-**Optional: the companion app** (**Cubase MCP** > Connect) writes these entries for Claude Code and Claude Desktop
-for you and tests both transports; it adds nothing a client needs.
+The [plugin](https://github.com/johannhartmann/cubase-mcp-plugin) brings the connection and the 25
+[Agent Skills](#agent-skills). Cubase must be running with the extension active. The optional companion app
+(**Cubase MCP** > Connect) shows the same commands to copy and tests the connection.
 
 ### Agent Skills
 
-[.agents/skills/](.agents/skills/) holds 13 listening workflows in the [Agent Skills](https://agentskills.io)
-format (render, hear, compare, change, revert). To use them, copy or symlink the skill folders into the folder your
-agent client loads Agent Skills from (the standard leaves that place to the client), for example:
+The 25 skills are workflows in the [Agent Skills](https://agentskills.io) format: render, hear, compare, change,
+revert. You need not call them; ask for what you want, and the assistant loads the skill that fits. What each is for:
+[docs/skills.md](docs/skills.md).
 
-```bash
-ln -s "$PWD/.agents/skills/cubase-listening" /path/your/client/loads/skills/from/
-```
-
-Start with `cubase-listening`: the other skills rely on its rules (also on how to fit a plan to the running Cubase
-edition), and its helper `scripts/listen.py` needs only Python 3. Which skill is for what: [docs/skills.md](docs/skills.md).
+They come with the plugin. Other ways, for clients without it: `install.sh --skills` links them into the folders
+clients read ([Without the plugin](docs/clients.md#without-the-plugin)), and the server itself offers them to clients
+with MCP's [Skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension). Use one way only.
 
 ## First things to try
 
@@ -190,6 +162,7 @@ limits: [docs/events.md](docs/events.md).
 | `get_mixer`, `set_mixer` | Volume, pan, mute, solo and output routing (to groups or buses) of tracks and groups, audible right away |
 | `list_plugins`, `get_inserts`, `set_insert`, `set_instrument` | Insert effects and instruments: load, bypass, remove |
 | `list_presets`, `load_preset`, `audition_sounds`, `find_similar_sounds` | Browse the MediaBay's presets, load one, hear a phrase with other sounds, find sounds like a reference |
+| `sing_melody` | A synthetic voice sings a melody with lyrics and a direction per section (needs Synthesizer V Studio by Dreamtonics with a voice) |
 | `get_plugin_params`, `set_plugin_params` | Read and set plug-in and instrument parameters (values or text such as `-12` dB or `On`) |
 | `capture_mix_setup`, `apply_mix_setup` | Save channel chains and sends as a mix setup, compare or apply it elsewhere |
 | `get_sends`, `set_send` | Sends to group/FX channels: destination, level, pre/post, on/off |
@@ -250,6 +223,9 @@ stream of `notifications/progress`, ending with the result), and they can be can
 the response stream, before that by `notifications/cancelled`. A cancelled render stops in Cubase within about a
 second and leaves no file behind.
 
+The [Agent Skills](#agent-skills) are served too (Skills extension, SEP-2640: `skills/list`, `skills/get`), each file
+as a resource `skill://<skill>/<path>` for `resources/list` and `resources/read`.
+
 ## Install, update, uninstall
 
 Quit Cubase before installing, updating or uninstalling: nothing is replaced while it runs.
@@ -309,8 +285,9 @@ Cubase MCP for all users. The `FlowMCPBridge.vst3` of versions before 0.6.0 goes
 | `--version vX.Y.Z` | Install that release instead of the latest |
 | `--from FILE.zip` | Install a downloaded or built `CubaseMCP-macos-arm64.zip` |
 | `--rollback` | Go back to the version it replaced (extension, bridge, and the companion with its MCP bundle); again: forward. If a step fails, the steps before it are undone and the message says what is installed |
-| `--connect claude-code,codex` | Also add the server to Claude Code (`claude mcp add --scope user --transport http`) and/or Codex (`codex mcp add --url`), through their own commands; an existing `cubase-mcp` entry is left alone. With the `.pkg` installed it only connects. With `--uninstall` it removes those entries |
-| `--uninstall` | Move what it installed to the Trash (`… \| bash -s -- --uninstall`); `access.json` and comparisons stay |
+| `--connect claude-code,codex,antigravity,gemini-cli` | Also add the server to these clients (one or more), through their own commands; an existing `cubase-mcp` entry is left alone. With the `.pkg` installed it only connects. With `--uninstall` it removes those entries |
+| `--skills` | Also link the [Agent Skills](#agent-skills) into `~/.agents/skills` and, if you use Claude Code, `~/.claude/skills`. A skill of the same name that is not from here is left alone. With the `.pkg` installed it only links. Not needed with the plugin |
+| `--uninstall` | Move what it installed to the Trash (`… \| bash -s -- --uninstall`) and remove the links to the skills; `access.json` and comparisons stay |
 
 **Update:** run it again. The companion's Updates page shows the installed, loaded and latest versions.
 
@@ -347,6 +324,8 @@ Build, tests with and without Cubase, scratch projects, the agent evaluation and
 [CONTRIBUTING.md](CONTRIBUTING.md). How the pieces fit together: [docs/architecture.md](docs/architecture.md).
 Cubase internals and the reverse-engineering tools: [docs/internals.md](docs/internals.md), [docs/re/](docs/re/).
 The agent and listening evaluations: [docs/evaluation.md](docs/evaluation.md).
+The skills are in [.agents/skills/](.agents/skills/), where agents that work on this repository load them;
+`scripts/build_plugin.py` makes the plugin from them.
 
 ## Troubleshooting
 
@@ -356,6 +335,7 @@ The agent and listening evaluations: [docs/evaluation.md](docs/evaluation.md).
 - **Cubase MCP is not listed among the Project Plug-ins:** check that `CubaseMCP.vst3` is in
   `~/Library/Audio/Plug-Ins/VST3/` (or `/Library/…` after the `.pkg`), that Cubase does not run under Rosetta, and
   that a hand-unpacked zip is not quarantined (install it with `install.sh --from`). Restart Cubase after installing.
+- **The assistant has no Cubase tools, has them twice, or misses one:** [docs/clients.md](docs/clients.md#when-it-does-not-work).
 - **`not connected` / host not available:** the extension is not active in Cubase.
 - **Calls hang or fail while Cubase shows a dialog:** a modal dialog in Cubase (an error message, a command that
   opens a dialog) blocks its main thread, and every tool waits for it. Close the dialog. Commands run with
@@ -371,16 +351,17 @@ The agent and listening evaluations: [docs/evaluation.md](docs/evaluation.md).
 
 ## Security
 
-The server listens on 127.0.0.1 only and rejects requests from web pages (DNS-rebinding protection). It has no
-authentication: any local process can reach it. What a client may do is your decision, in
-`~/Library/Application Support/cubase-mcp/access.json` (no tool writes this file, so a client cannot give itself
-more rights; changes apply to the next call without a restart; the companion's Access page edits it):
+The server listens on 127.0.0.1 only and rejects requests from web pages, also from web apps on this Mac
+(DNS-rebinding protection). It has no authentication: any local process can reach it. What a client may do is
+your decision, in `~/Library/Application Support/cubase-mcp/access.json` (no tool writes this file or its folder;
+changes apply to the next call without a restart; the companion's Access page edits it):
 
 ```json
 {
   "paused": false,
   "default": "assist",
   "clients": {"claude-code": "full", "some-experiment": "observe", "old-script": "paused"},
+  "keys": {"claude-code": "<64 hex digits; the companion makes them>"},
   "allow": ["run_command"]
 }
 ```
@@ -393,7 +374,13 @@ more rights; changes apply to the next call without a restart; the companion's A
 | `full` | everything (the default without the file) |
 
 Clients are matched by the start of their name (from `initialize` `clientInfo`, otherwise the HTTP User-Agent),
-the longest match wins.
+the longest match wins. A client chooses its name, so a name alone can only lower its rights below the default.
+A mode above the default counts only with the client's key from `"keys"` (at least 16 characters): sent as the
+header `X-Cubase-MCP-Key` (`claude mcp add ... --header "X-Cubase-MCP-Key: <key>"`, or `"headers"` in an HTTP
+entry), or as `CUBASE_MCP_KEY` in the stdio bridge's environment (`"env"`). Without it the client gets the
+default, and `cubase_status` says why (`access.unproven`). The companion's Access page makes and copies keys.
+This keeps a client that reaches Cubase only through MCP (an assistant steered by text it read) to its own mode;
+a program that can read your files can read the key too.
 
 <img src="docs/images/companion-access.png" width="380" alt="The companion's Access page: pause, default mode, consents in Assist and a mode per assistant">
 
@@ -401,7 +388,7 @@ the longest match wins.
 partial file) and stops delivering events. A file that is not valid JSON lets clients only read. Events
 ([docs/events.md](docs/events.md)) tell every client that is not paused what you and other clients did in the open
 project, with track and client names. `CUBASE_MCP_ACCESS=observe` (etc.) sets the default for headless setups.
-The debug tools that can call arbitrary code in Cubase are off by default
+The debug tools that can call arbitrary code in Cubase are off by default and need the mode `full`
 ([docs/internals.md](docs/internals.md#8-debug-tools)).
 
 ## License

@@ -70,15 +70,17 @@
 <br>
 
 ---
-[Meta's SAM3D Body](https://github.com/facebookresearch/sam-3d-body) is primarily for spatial computing, robotics, and biomechanics. But I found it as a perfect fit for artistic uses like fast concept work or quickly generating posed humans as distant or secondary subjects in a render.
+[Meta's SAM3D Body](https://github.com/facebookresearch/sam-3d-body) is primarily for robotics and biomechanics, but I realised it works so well even for artistic uses like quickly blocking out character poses or populating background subjects in visual novel renders.
 
-So I wanted make it more accessible to 3D artists through this desktop app. It completely packs the entire SAM3D's python and model setup process in a single "[Auto Setup](./docs/SETTINGS_DOC.md#model-paths)" button with an equally simple one click export to Blender, C4D or Daz Studio via their respective plugins.
+To make it accessible for 3D artists without dealing with all the python and technicall stuff, I packed the entire setup into a single "Auto Setup" button with equally simple one click exports to Daz Studio (Genesis 8 & 9), blender, and c4d. 
 
-The future roadmap includes retargeting the generated [MHR (Momentum Human Rig)](https://arxiv.org/html/2511.15586v3) to other standard skeletons like Mixamo and Rigify and have plans on using SAM-Body4D for videos/animation. But I will need to do something about intersecting joints first as Genesis' bone lengths differ a lot from MHR, so cant promise anything, future updates are free anyways.
+Pose transfer to Genesis figure stays faithful to SAM3D's output, so any minor inaccuracy comes down to the SAM3D's current limits.
 
-I did it for Daz's Genesis 8 & 9 figures as they're more widely used. Pose transfer/retargeting is done as accurately as possible and stays completely true to the SAM3D's generated rig. So any minor inaccuracy simply comes from the current limits of the SAM3D model itself.
+Image to pose is already good enough for its purpose. Except intersecting limbs in Daz due to different bone lengths from generated [MHR (Momentum Human Rig)](https://arxiv.org/html/2511.15586v3) and feet accuracy in some poses, both are just minor adjustments though as fingers are close to perfection.
 
-SAM3D Body can be accessed in many ways like via ComfyUI setups or it's official web interface but I couldn't find any desktop app solution for it and the [official web interface](https://aidemos.meta.com/segment-anything/editor/convert-body-to-3d) only provides mesh with no rig or camera (atleast when I made this).
+Future roadmap involves exploring possibilities of retargeting to Mixamo/Rigify (or other standard skeletons) and video to animated rig. All future updates are free.
+
+SAM3D Body can also be accessed in many ways like via ComfyUI setups or it's [official web interface](https://aidemos.meta.com/segment-anything/editor/convert-body-to-3d) but I couldn't find any desktop app solution for it and the web interface only provides mesh with no rig or camera (atleast when I started making this).
 
 <br>
 
@@ -236,6 +238,10 @@ Images are processed one after another. The AI models stay loaded between images
     - It will retarget the generated [MHR](https://github.com/facebookresearch/MHR) to the selected Genesis figure's skeleton and match the pose as accurately as possible.
     - If `CAMERA + BG` is checked it will still send the calibrated camera but the Genesis figure won't match the source silhouette, obviously.
 
+- **Batch Processing**: 
+  
+  App supports processing multiple input images for glb, blender and c4d export only. Due to the limitation of Daz Studio 6, Daz export requires user to run the 'Apply SAM3D' script (installed by this app) to complete the the import process for each generation.
+
 > [!NOTE]
 > Pose corrective morphs are applied by default. (Not for Daz)<br>
 > If you want to drastically change the pose, set their values to 0 in your DCC or turn-off the [Apply Pose Corrective Morphs](./docs/SETTINGS_DOC.md#apply-pose-corrective-morphs) checkbox in app settings for future exports.<br>
@@ -264,7 +270,9 @@ Images are processed one after another. The AI models stay loaded between images
 
 - **Facial Expressions**: Nothing is implemented for it currently, SAM3D Body doesn't provide anything but MHR has support for FACS-based facial expression system so I can potentially do something about it. Haven't looked deeper in to yet. 
 
-- **Better FOV Estimation:** Uses [MoGe2](https://github.com/microsoft/MoGe) which is also official recommend by Meta, On heavily cropped images or extreme lenses, MoGe's estimated FOV may still need minor manual adjustment. I Haven't tried any other models for this feature yet.
+- **Video to Animated Rig**: The main scope of this project was to wrap sam3d body (the core, which is image only) into a more user-friendly experience.<br>
+Technically you can do some workarounds and achieve animated rig even with image processing but the output won't be clean.<br>
+Processing videos is strong potential but it will involve going outside of sam3d body and there are not many legal options to implement them into this unified wrapper, yet. If I find one I will definitely implement it.
 
 - **Supported Image Formats:** jpg, png, webp, bmp, tif. Will be extended upon user's request.
 

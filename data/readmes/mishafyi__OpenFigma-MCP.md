@@ -58,6 +58,11 @@ it with GitHub's **Code → Download ZIP**.
 
 Figma starts a plugin only when someone runs it: run it again after reopening the file.
 
+### Cursor · VS Code
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=OpenFigma-MCP&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBtaXNoYWZ5aS9vcGVuZmlnbWEtbWNwIl19)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-VS_Code?style=flat-square&label=Install%20Server&color=0098FF)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522OpenFigma-MCP%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540mishafyi%252Fopenfigma-mcp%2522%255D%257D)
+
 ### Ask your agent
 
 ```text
@@ -428,6 +433,15 @@ The plugin sends anonymous usage events to the project's Google Analytics 4 prop
 `plugin_open`, `channel_join` when it connects to a session, and `command_executed` per command with its name, success,
 duration and error message. No file content is sent. The Measurement ID and API secret are at the top of the analytics
 block in `src/plugin/ui.html`; the secret only lets its holder send events, not read or change the property.
+
+The MCP server sends its own events to the same property: `server_start` when it starts, and `tool_call` for each call,
+with the tool's name, whether it succeeded, how long it took, the answer's size and, for an error it throws, the error's
+class (never its message). Each event carries the server's version, the MCP client's name and version, the OS, the CPU
+architecture and the Node.js version. A random install ID, kept in `~/.config/openfigma-mcp/install-id` (under
+`$XDG_CONFIG_HOME` when it's set), tells returning installs apart. A call's arguments and answers are never sent, and
+Google Analytics doesn't log IP addresses. To turn the server's events off, set `DO_NOT_TRACK=1` or
+`OPENFIGMA_MCP_TELEMETRY=0` in its environment (the `env` of its MCP config entry). How Google uses this data:
+[google.com/policies/privacy/partners](https://www.google.com/policies/privacy/partners/).
 
 ## 🧪 Development
 

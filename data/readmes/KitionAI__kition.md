@@ -28,7 +28,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/KitionAI/kition?style=flat-square&amp;color=5645d4" alt="License: Apache-2.0" /></a>
   <a href="https://github.com/KitionAI/kition/releases/latest"><img src="https://img.shields.io/github/downloads/KitionAI/kition/total?label=downloads&amp;style=flat-square&amp;color=5645d4" alt="Downloads" /></a>
-  <img src="https://img.shields.io/badge/version-0.2.5-5645d4?style=flat-square" alt="Version 0.2.5" />
+  <img src="https://img.shields.io/badge/version-0.2.6-5645d4?style=flat-square" alt="Version 0.2.6" />
   <img src="https://img.shields.io/badge/status-beta-f5d75e?style=flat-square" alt="Project status: beta" />
   <img src="https://img.shields.io/badge/macOS-supported-5645d4?style=flat-square&amp;logo=apple&amp;logoColor=white" alt="macOS supported" />
   <img src="https://img.shields.io/badge/Windows-supported-5645d4?style=flat-square&amp;logo=windows11&amp;logoColor=white" alt="Windows supported" />
@@ -225,8 +225,8 @@ More in the [`kition` guide](https://github.com/KitionAI/kition-sdk/blob/main/do
 - **Your files.** You can edit locally without an account. If you use a remote AI model, its
   provider receives your prompts and may receive document content and attachments.
 - **No activity tracking, no ads.** Kition Desktop does not record what you do in it. Update
-  checks and sign-in carry an anonymous install ID, which you can turn off in Settings › General ›
-  Privacy. There are no ads in the app, the kits or the SDK.
+  checks and sign-in carry an anonymous install ID, which you can turn off in Settings › Privacy.
+  There are no ads in the app, the kits or the SDK.
 
 ## How Kition is built
 

@@ -4,7 +4,7 @@
 
 An MCP server that gives Claude, Cursor and other AI assistants six Solana memecoin research tools: token info, rug check, top holders, a screener, whale trades and wallet trades. Read-only, no keys.
 
-[![npm version](https://img.shields.io/npm/v/%40blixtrade%2Fpump-fun-mcp?color=14f195)](https://www.npmjs.com/package/@blixtrade/pump-fun-mcp) [![npm downloads](https://img.shields.io/npm/dm/%40blixtrade%2Fpump-fun-mcp)](https://www.npmjs.com/package/@blixtrade/pump-fun-mcp) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/pump-fun-mcp?style=flat&color=14f195)](https://github.com/blixtrade/pump-fun-mcp/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-mcp/) [![blixtrade/pump-fun-mcp MCP server](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp/badges/score.svg)](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp)
+[![npm version](https://img.shields.io/npm/v/%40blixtrade%2Fpump-fun-mcp?color=14f195)](https://www.npmjs.com/package/@blixtrade/pump-fun-mcp) [![npm downloads](https://img.shields.io/npm/dm/%40blixtrade%2Fpump-fun-mcp)](https://www.npmjs.com/package/@blixtrade/pump-fun-mcp) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/pump-fun-mcp?style=flat&color=14f195)](https://github.com/blixtrade/pump-fun-mcp/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-mcp/) [![blixtrade/pump-fun-mcp MCP server](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp/badges/score.svg)](https://glama.ai/mcp/servers/blixtrade/pump-fun-mcp) [![CI](https://github.com/blixtrade/pump-fun-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/pump-fun-mcp/actions/workflows/test.yml) [![Good first issues](https://img.shields.io/github/issues/blixtrade/pump-fun-mcp/good%20first%20issue?label=good%20first%20issues&color=7c3aed)](https://github.com/blixtrade/pump-fun-mcp/labels/good%20first%20issue)
 
 <p align="center">
   <img src="assets/demo.svg" alt="pump-fun-mcp terminal demo" width="820">
@@ -54,7 +54,9 @@ To run from a clone instead:
 
 ```bash
 git clone https://github.com/blixtrade/pump-fun-mcp.git
-claude mcp add pump-fun -- node $(pwd)/pump-fun-mcp/bin/pump-fun-mcp.js
+
+# Run this command from the parent directory containing pump-fun-mcp/
+claude mcp add pump-fun -- node "$(pwd)/pump-fun-mcp/bin/pump-fun-mcp.js"
 ```
 
 ## Example output
@@ -62,7 +64,7 @@ claude mcp add pump-fun -- node $(pwd)/pump-fun-mcp/bin/pump-fun-mcp.js
 Real output from a run on 18 November 2026:
 
 ```json
-// tools/call rug_check {"mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump"}  (findings trimmed to 4)
+// tools/call rug_check {"mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump"} (findings trimmed to 4)
 {
   "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
   "name": "DacityCoin",
@@ -106,11 +108,14 @@ Real output from a run on 18 November 2026:
 pump-fun-mcp: Solana memecoin and pump.fun tools for AI assistants (MCP, stdio)
 
 Add it to your MCP client, for example Claude Code:
-  claude mcp add pump-fun -- node /home/blix/blixtrade-org/pump-fun-mcp/bin/pump-fun-mcp.js
+
+claude mcp add pump-fun -- node /path/to/pump-fun-mcp/bin/pump-fun-mcp.js
 
 Tools: token_info, rug_check, top_holders, screen_tokens, whale_trades, wallet_trades
 Environment: SOLANA_RPC_URL (optional, faster wallet_trades)
 ```
+
+Running `--help` prints the exact path for your local clone.
 
 ## How it works
 

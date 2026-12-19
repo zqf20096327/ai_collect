@@ -61,7 +61,7 @@ Every Sunday one resource from this list gets a short write-up on Telegram:
 - [Machine Learning FAQ by X](https://machinelearningfaq.com/)
 - [Minimum Viable Study Plan for Machine Learning Interviews](https://github.com/khangich/machine-learning-interview)
 - [A Guide for Machine Learning Technical Interviews (FAANG Companies)](https://github.com/alirezadir/machine-learning-interview-enlightener)
-- [Introduction to Machine Learning Interviews Book by Chip Huyen](https://huyenchip.com/ml-interviews-book/) + [Answers](https://github.com/zafstojano/ml-interview-questions-and-answers?trk=comments_comments-list_comment-text)
+- [Introduction to Machine Learning Interviews Book by Chip Huyen](https://huyenchip.com/ml-interviews-book/) + [Answers](https://github.com/zafstojano/ml-interview-questions-and-answers?trk=comments_comments-list_comment-text) <!--- comment -->
 - [Machine Learning Interviews by Susan Shu Chang](https://www.oreilly.com/library/view/machine-learning-interviews/9781098146535/)
 - [100 Machine Learning interview questions 2024](https://github.com/masmahbubalom/InterviewQuestions/tree/main/ML%20Interview%20Question)
 - [Crack the top 40 machine learning interview questions](https://www.educative.io/blog/top-machine-learning-interview-questions)
@@ -946,7 +946,7 @@ I prefer going through this book using [Amazon SageMaker](https://d2l.ai/chapter
 - [The Illustrated Transformer by Jay Alammar](https://jalammar.github.io/illustrated-transformer/)
 - [The Annotated Transformer](https://github.com/harvardnlp/annotated-transformer/blob/master/AnnotatedTransformer.ipynb) + [Neural networks by 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
 - [Elicit Machine Learning Reading List](https://github.com/elicit/machine-learning-list)
-- [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)
+- [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) <!--- comment -->
 - [llama3 implemented from scratch](https://github.com/naklecha/llama3-from-scratch)
 - [LLM Twin Course: Building Your Production-Ready AI Replica](https://github.com/decodingml/llm-twin-course)
 - [Educational resources on LLMs](https://parlance-labs.com/education/)
@@ -1240,5 +1240,4 @@ Every LLM is implemented from scratch with no abstractions and full control, mak
 - [System Design](https://balun.courses/courses/system_design#program)
 - [System Design by Karan Pratap Singh](https://github.com/karanpratapsingh/system-design) <!--- comment -->
 - [System Design 101](https://github.com/ByteByteGoHq/system-design-101)
-- [Systems Design Interview Guide](http://patrickhalina.com/posts/systems-design-interview-guide/)
-- [Designing Distributed S
+- [Systems Design Interview Guide](http://patrickhalina.com/posts/systems-design-intervie

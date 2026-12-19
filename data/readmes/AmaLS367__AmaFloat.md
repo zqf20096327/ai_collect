@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://hf.co/collections/AmaLS367/amafloat"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Ready--to--run%20.amaf%20models-FFD21E?style=for-the-badge" alt="AmaFloat models on Hugging Face"></a>
   <br>
-  <sub>SmolLM2 · Qwen2.5 / 3 / 3.5 / 4 · LFM3 · Gemma 4 · Phi-3.5 / 4-mini · Nanbeige 4.3 — from 4 GB laptops to Qwen3.5-9B on a 16 GB T4 and Qwen4-35B-A3B</sub>
+  <sub>SmolLM2 · Qwen2.5 / 3 / 3.5 / 4 · LFM3 · Gemma 4 · Phi-3.5 / 4-mini · Nanbeige 4.3 · Muse Glimmer 1.5 — from 4 GB laptops to Qwen3.5-9B on a 16 GB T4, Qwen4-35B-A3B and Muse Glimmer 1.5 30B</sub>
 </p>
 
 <p align="center">
@@ -49,14 +49,14 @@
 
 Each BF16 weight gets only the bits its exponent actually needs instead of a flat 16 bits. Weights stay Huffman-coded in VRAM and are decoded on the fly in registers inside the GEMV kernel — with zero calibration data, zero perplexity loss, and zero quantization error.
 
-- 🎯 **Bit-exact lossless BF16 (~67% size).** Compresses weights to **67.0–67.7%** of their BF16 size in `.amaf` v3 (CRC-32 per tensor) with a **SHA-256 bit-identical** roundtrip, zero perplexity loss, and no calibration dataset.
+- 🎯 **Bit-exact lossless BF16 (~67% size).** Compresses weights to **67.0–67.7%** of their BF16 size in `.amaf` v3/v4 (CRC-32 per tensor; v4 is written only when [hidden quantization](docs/hidden-quantization.md) encodings apply) with a **SHA-256 bit-identical** roundtrip, zero perplexity loss, and no calibration dataset.
 - 🚀 **Faster decode — and models that didn't fit now run at full speed.**
   - **RTX 5080 16 GB:** **+16.8% to +27.2%** faster on 4B–7B models in VRAM (`Qwen3-4B` `108.5 → 131.2`, `Gemma 4 E4B` `83.7 → 97.8`, `Mistral-7B-v0.2` `65.7 → 83.6 tok/s`, saving **2.0–3.7 GiB**), and **×15.0 to ×27.1** on 8B–9B models by keeping all weights in VRAM instead of spilling (`Llama-3.1-8B` `5.3 → 79.4`, `Qwen3-8B` `2.6 → 70.6`, `Qwen3.5-9B` `3.0 → 71.1 tok/s`).
   - **RTX 3050 4 GB:** **Gemma 4 E2B** runs losslessly at **42.5 tok/s** in `3144 MiB` (BF16 needs `4384 MiB` for weights alone and cannot fit); **LFM3-1.7B** runs **+23.3%** faster in the megakernel (`47.2 → 58.2 tok/s`) and **×16.7** faster in `mistral.rs` by keeping all 24 layers on GPU.
   - *Honest boundary:* tiny 0.6B models can be ALU-bound on very fast or low-ALU GPUs (`+15.9%` RTX 3050, `+2.0%` RTX 4080M, `−8.3%` RTX 5080, `−34.8%` RTX 2050, `~−10%` T4) — the biggest speedups come on 1.7B+ models or whenever VRAM is tight.
 - ⚡ **Full lossless acceleration stack.** **Speculative decoding (`--spec` / `--mtp`)** reaches **×2.5–×2.7** (`102 → 277 tok/s` on Qwen3.5-0.8B code edits, byte-identical output), **lossless KV cache (`--kvz`)** trims KV VRAM to **0.77–0.81×**, and **MoE expert caching (`--expert-cache`)** runs 114 GB **Qwen4-35B-A3B** at **57.1 tok/s** (**×2.6**) on a 32 GB GPU budget.
 - 🎨 **Bit-identical diffusion in `diffusers` & ComfyUI.** Drop-in `amafloat-torch` saves **−280 MiB** on SANA 600M (`+0.7%` step at 2048²) and **−896 MiB** peak VRAM on Wan2.1 1.3B on a 4 GB card, with adaptive VRAM budgeting (`set_budget`).
-- 🌐 **One-line install & broad ecosystem.** `pip install amafloat` (Vulkan on Windows & Linux), portable CUDA megakernel (`sm_75+`), Metal 3 for Apple Silicon, OpenAI / Ollama / Anthropic API server (`amafloat serve`), `mistral.rs --isq amaf`, and pure-Rust `.amaf` v3 codec (`amafloat-core`, zero ML/GPU dependencies).
+- 🌐 **One-line install & broad ecosystem.** `pip install amafloat` (Vulkan on Windows & Linux), portable CUDA megakernel (`sm_75+`), Metal 3 for Apple Silicon, OpenAI / Ollama / Anthropic API server (`amafloat serve`), `mistral.rs --isq amaf`, and pure-Rust `.amaf` v3/v4 codec (`amafloat-core`, zero ML/GPU dependencies).
 
 ---
 
@@ -86,7 +86,7 @@ Point any OpenAI client to `http://127.0.0.1:8080/v1` (the same server also hand
 > [!TIP]
 > **Want the CUDA megakernel (`--spec`, `--mtp`, maximum NVIDIA throughput)?** Build from source with `cargo build --release -p amafloat-cli -p amafloat-engine` — see [Source builds](docs/cli.md#source-builds).
 >
-> **[CLI package guide](docs/cli.md)** · [Standalone ZIP downloads](https://github.com/AmaLS367/AmaFloat/releases/latest) · [Server & clients guide](docs/serving.md) · [Diffusion & ComfyUI](docs/diffusion.md)
+> **[CLI package guide](docs/cli.md)** · [Standalone ZIP downloads](https://github.com/AmaLS367/AmaFloat/releases/latest) · [Server & clients guide](docs/serving.md) · [Diffusion & ComfyUI](docs/diffusion.md) · [Hidden quantization](docs/hidden-quantization.md)
 
 ---
 
@@ -95,7 +95,7 @@ Point any OpenAI client to `http://127.0.0.1:8080/v1` (the same server also hand
 | Backend | Status | Notes |
 | :--- | :--- | :--- |
 | **CUDA** (`sm_75+`) | ✅ Supported | Persistent megakernel (`amafloat-run` / `amafloat-serve`), speculative decoding (`--spec` / `--mtp`), and `mistral.rs --isq amaf`. One build runs on any NVIDIA GPU from Turing up (T4, A10/A10G, A100, L4, H100, B200, RTX 20xx–50xx) via `sm_75` PTX (`sm_70` V100 untested with CUDA 12). |
-| **Vulkan** (`1.2`) | ✅ Supported | Powers `pip install amafloat` & standalone ZIPs (`--backend vulkan` on AMD, Intel, NVIDIA): Llama-like, LFM3, Nanbeige, Phi-3/3.5/4-mini, Qwen3.5, Gemma 4, Qwen4 MoE with host-visible experts; BF16, `--hz`, `--kvz`, batched prefill, snapshots ([details](#vulkan-engine)). |
+| **Vulkan** (`1.2`) | ✅ Supported | Powers `pip install amafloat` & standalone ZIPs (`--backend vulkan` on AMD, Intel, NVIDIA): Llama-like, LFM3, Nanbeige, Phi-3/3.5/4-mini, Qwen3.5, Gemma 4, Muse Glimmer 1.5, Qwen4 MoE with host-visible experts; BF16, `--hz`, `--kvz`, batched prefill, snapshots ([details](#vulkan-engine)). |
 | **Metal** (`Metal 3`) | 🧪 Implemented, not run on hardware | Apple Silicon (`--backend metal`): same engine and generated MSL kernels (`ops.comp` → SPIR-V → MSL), all Vulkan models and options ([details](#metal-engine)). Verified by CPU MSL emulation and `aarch64-apple-darwin` compilation. |
 | **CPU** | ✅ Supported | `mistral.rs --cpu --dtype bf16 --isq amaf` (~46% RAM reduction over shared `HgemvLayout`), `amafloat-run --engine candle --cpu`, and `amafloat bench`. |
 | **PyTorch / ComfyUI** | ✅ Supported | `amafloat-torch` (`crates/amafloat-torch`, `import amafloat`) + [`comfyui/`](comfyui) nodes for `diffusers` / Wan2.1 / SANA ([details](#diffusion)). |
@@ -129,7 +129,7 @@ Batch 1 greedy decode, 400 tokens, Windows 11 ([community runs #4–#9](docs/com
 | **Qwen3-8B** | `2.6 tok/s` *(spills)* | **`70.6 tok/s`** | **×27.1** | `−2541 MiB` | `\|diff\|` ≤ 0.188 |
 | **Qwen3.5-9B** | `3.0 tok/s` *(spills)* | **`71.1 tok/s`** | **×23.4** | `−2160 MiB` | `\|diff\|` ≤ 0.125 |
 
-### Lossless Weight Compression (`.safetensors` → `.amaf` v3)
+### Lossless Weight Compression (`.safetensors` → `.amaf` v3/v4)
 
 <p align="center">
   <img src="docs/readme/compression.webp" width="960" alt="BF16 .safetensors weights compressed to .amaf: Qwen3.5-0.8B 1.747 → 1.177 GB, LFM3-1.7B 3.458 → 2.325 GB, SHA-256 bit-identical roundtrip">
@@ -140,10 +140,10 @@ Batch 1 greedy decode, 400 tokens, Windows 11 ([community runs #4–#9](docs/com
 | **Qwen3.5-0.8B** | `1.747 GB` | `1.177 GB` | **67.4 %** | Bit-identical (SHA-256) |
 | **LFM3-1.7B** | `3.458 GB` | `2.325 GB` | **67.2 %** | Bit-identical |
 
-Full 14-model disk compression table (up to **Qwen4-35B-A3B**: `113.647 → 76.309 GB`, **67.1%**): [docs/model-benchmarks.md#size-on-disk](docs/model-benchmarks.md#size-on-disk).
+Full disk compression table (up to **Qwen4-35B-A3B**: `113.647 → 76.309 GB`, **67.1%**; **Muse Glimmer 1.5 30B**: `59.553 → 40.126 GB`, **67.4%**): [docs/model-benchmarks.md#size-on-disk](docs/model-benchmarks.md#size-on-disk).
 
 > [!TIP]
-> **8-bit (`FP8` / `INT8`) & arbitrary bit-width coding (`1..=64` bits)**: `.amaf` v2/v3 handles every `.safetensors` dtype (`~82.6%` on `FP8 E4M3`, `~88.3–89.0%` on `INT8`, plus per-tensor CRC-32 in v3). See [docs/varbit-and-8bit.md](docs/varbit-and-8bit.md) for dynamic `LB=8/10/12` GPU kernel results.
+> **8-bit (`FP8` / `INT8`), arbitrary bit widths (`1..=64`), & hidden quantization**: `.amaf` v3/v4 handles every `.safetensors` dtype (`~82.6%` on `FP8 E4M3`, `~88.3–89.0%` on `INT8`, per-tensor CRC-32; see [docs/varbit-and-8bit.md](docs/varbit-and-8bit.md)) and automatically detects dequantized grids (`int2`–`int8`, `FP8 E4M3`, `FP4 E2M1`) and BF16-in-F32 weights (`57–71%` saved on fully quantized checkpoints; see [docs/hidden-quantization.md](docs/hidden-quantization.md)). Files without v4 encodings stay v3.
 
 <a id="mistralrs"></a>
 
@@ -222,7 +222,7 @@ Qwen3.5-0.8B decode, batch 1, BF16, RTX 3050 Laptop 4 GB (~172 GB/s measured pea
 
 - **Roofline**: 1.505 GB of weights read per token / 172 GB/s = 8.75 ms; DeltaNet states add ~36 MB of `f32` reads and writes per token (8.96 ms, of which the megakernel reaches 91%). Mean of 3 interleaved rounds × 400 tokens, 2026-12-18.
 - **Bit-exactness & VRAM (`--hz`)**: Logits and 400-token greedy text are bit-identical to BF16; VRAM `1640 → 1192 MiB` (matrices `1434 → 989 MiB` with the default HZ2 layout), **+19.0% decode speed** (`101.9 vs 121.3 tok/s` in the [benchmark suite](docs/model-benchmarks.md#rtx-3050)).
-- **WikiText-2 perplexity**: `9.52` megakernel, `9.52` `--hz`, `9.52` per-op, `9.48` candle (2048 tokens; `10.7724` in [model-benchmarks.md](docs/model-benchmarks.md#rtx-3050) uses the 1023-token suite).
+- **WikiText-2 perplexity** (`wiki.test.raw`, 2047 tokens): `12.6243` megakernel, `12.6243` `--hz`, `12.6377` per-op, `12.6363` candle (`10.8164` in [model-benchmarks.md](docs/model-benchmarks.md#rtx-3050) scores the first 1023 tokens).
 
 ---
 
@@ -239,6 +239,7 @@ One engine stack runs all major open-weight architectures — BF16, `--hz` (comp
 | **Phi-3 / Phi-3.5 / Phi-4-mini** | `phi3` | Fused `qkv_proj` / `gate_up_proj`, partial rotary, LongRoPE (short/long factors), `head_dim 96` | **T4:** Phi-4-mini `8050 → 5938 MiB`, Phi-3.5-mini `9042 → 6930 MiB`, bit-identical logits |
 | **Nanbeige 4.3** | `nanbeige` | Looped Llama layers (`num_loops` passes/token, shared weights, KV cache per pass) | **T4:** Nanbeige4.3-3B `8914 → 6706 MiB` (`−2.2 GB`), bit-identical logits |
 | **Qwen4 MoE** | `qwen4_moe*` | 40 layers (DeltaNet + QSA sparse attention), 4 hyper-connection streams, 256 routed experts (top 8), n-gram embeddings | **L40S (32 GB budget):** **Qwen4-35B-A3B** `57.1 tok/s` with `--expert-cache` (**×2.6** vs static) |
+| **Muse Glimmer 1.5** | `muse_glimmer` | Dense 52 layers (sliding-window RoPE + global NoPE, 3:1), per-channel sigmoid attention gate, weightless q/k norms, sandwich `(1 + w)` norms, normed embeddings, hidden 6656, logit multiplier + softcap | **L40S 48 GB:** **Muse-Glimmer-1.5-30B** `17.6 tok/s` in `38551 MiB` (BF16 needs `54747 MiB` and doesn't fit)<br>**A100 80 GB:** BF16 `25.8` vs `--hz` `24.7 tok/s`, `−16064 MiB` |
 
 All RTX 3050, T4, and L40S numbers side by side: [docs/model-benchmarks.md](docs/model-benchmarks.md).
 
@@ -487,11 +488,11 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 
 | Component | Role |
 | :--- | :--- |
-| [`crates/amafloat-core`](crates/amafloat-core) | Pure-Rust (zero ML/GPU deps) Huffman & varbit (`1..=64` bits) codec, `.amaf` v3 container (per-tensor CRC-32), safetensors reader, entropy stats, GPU layouts (`hgemv.rs`, `hgemv2.rs`), and rayon CPU GEMV / dequant / row gather (`cpu.rs`) |
+| [`crates/amafloat-core`](crates/amafloat-core) | Pure-Rust (zero ML/GPU deps) Huffman, varbit (`1..=64` bits) & hidden-quantization grid codec (`rowint.rs`), `.amaf` v3/v4 container (per-tensor CRC-32), safetensors reader, entropy stats, GPU layouts (`hgemv.rs`, `hgemv2.rs`), and rayon CPU GEMV / dequant / row gather (`cpu.rs`) |
 | [`crates/amafloat-cli`](crates/amafloat-cli) | `amafloat` CLI: `run`, `serve`, `benchmark`, `pull`, `models`, `list`, `doctor`, `analyze`, `compress`, `decompress`, `verify`, `check`, `info`, `bench` |
 | [`crates/amafloat-engine`](crates/amafloat-engine) | CUDA persistent megakernel (`fast.rs`, `fast_q4.rs`, `mega.cu`, `--spec`/`--mtp`, `--kvz`, batched prefill), Vulkan & Metal engines (`vkfast.rs`, `vkq4.rs`, `vkprefill.rs`), candle references (`qwen35.rs`, `llama.rs`, `qwen4.rs`), `amafloat-run`, OpenAI/Ollama/Anthropic `amafloat-serve`, `gemv-bench`, `vk-check` |
 | [`crates/amafloat-gpu`](crates/amafloat-gpu) | Vulkan (`amafloat.comp`, `vulkan.rs`) & Metal (`amafloat.metal`, `metal.rs`) kernels (BF16 / 8-bit GEMV, dequant, gather); unified engine kernels (`ops.comp` → SPIR-V / MSL) behind `device.rs`; CPU replica (`reference.rs`), `gpu-bench`, MSL CPU emulators (`tools/metal-emu`, `emu.rs`) |
-| [`crates/amafloat-torch`](crates/amafloat-torch) | PyTorch / `diffusers` package **`amafloat-torch`** (`import amafloat`, separate from the `amafloat` CLI package on PyPI): Huffman-coded BF16 weights in VRAM decoded per group (`kernels/flat.cu`) with side-stream prefetch, `save` / `load`, `set_budget`, and ComfyUI nodes in [`comfyui/`](comfyui) ([docs/diffusion.md](docs/diffusion.md)) |
+| [`crates/amafloat-torch`](crates/amafloat-torch) | PyTorch / `diffusers` package **`amafloat-torch`** (`import amafloat`, separate from the `amafloat` CLI package on PyPI): Huffman-coded BF16/FP16/F32 and packed pre-quantized grid weights in VRAM decoded per group (`kernels/flat.cu`) with side-stream prefetch, tied-weight sharing, `pin_large`, `save` / `load`, `set_budget`, and ComfyUI nodes in [`comfyui/`](comfyui) ([docs/diffusion.md](docs/diffusion.md), [docs/hidden-quantization.md](docs/hidden-quantization.md)) |
 | `mistralrs-quant` integration | `AmaFloatLayer` (`QuantMethod`), `IsqType::AmaFloat` (`--isq amaf`), CUDA kernels (`amafloat_hgemv`, `amafloat_dequant_bf16`, `amafloat_gather_rows`), CPU path via `amafloat_core::cpu`, and `UnquantLinear` fallback |
 
 ---
@@ -506,6 +507,7 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 - [ ] Metal: run and tune on Apple Silicon hardware
 - [ ] Vulkan: cooperative-matrix GEMM & prefill attention kernel; run and tune on AMD (Strix Halo)
 - [ ] Vulkan / Metal backends in `mistral.rs`
+- [ ] Support for the basalt / strata engines
 - [ ] Diffusion: FLUX.1 / Wan 14B / SD3.5 benchmarks & LoRA support on compressed layers
 - [ ] FP16 (`F16`) weight inference support (~15–17% lossless reduction over raw storage)
 - [ ] Compressed N-gram tables beyond Qwen4's block-wise `.amaf` reads: fast O(1) entry lookup for general workloads
@@ -515,11 +517,11 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 <details>
 <summary><strong>Shipped milestones (25 completed)</strong></summary>
 
-- [x] Codec & container: `.safetensors` ↔ `.amaf` v3 (per-tensor CRC-32, `1..=64` arbitrary bit widths, 8-bit `FP8`/`INT8` GEMV), CPU reference (`amafloat-core`)
+- [x] Codec & container: `.safetensors` ↔ `.amaf` v3/v4 (per-tensor CRC-32, `1..=64` arbitrary bit widths, 8-bit `FP8`/`INT8` GEMV, hidden quantization `rowint` / `f32_wide`), CPU reference (`amafloat-core`)
 - [x] `amafloat` CLI on PyPI (`pip install amafloat`) + standalone GitHub Release ZIPs with `run`, `serve`, `benchmark`, `pull`, `doctor`, and codec tools
 - [x] Fast BF16 persistent CUDA megakernel (~90% of roofline) & `--hz` in-VRAM Huffman decode (HZ2 paired streams + `L2::128B` prefetch)
 - [x] Native `K % 256 ≠ 0` in `HgemvLayout` (no zero padding)
-- [x] Architectures: Llama / Mistral / Qwen2 / Qwen2.5 / Qwen3 / SmolLM2 / K2 Horizon, Qwen3.5 (DeltaNet + Gated Attn), LFM3, Gemma 4 (dense), Phi-3 / Phi-3.5 / Phi-4-mini, Nanbeige 4.3 (looped layers), Qwen4-35B-A3B MoE (`--expert-cache`, `--kv-host`)
+- [x] Architectures: Llama / Mistral / Qwen2 / Qwen2.5 / Qwen3 / SmolLM2 / K2 Horizon, Qwen3.5 (DeltaNet + Gated Attn), LFM3, Gemma 4 (dense), Phi-3 / Phi-3.5 / Phi-4-mini, Nanbeige 4.3 (looped layers), Qwen4-35B-A3B MoE (`--expert-cache`, `--kv-host`), Muse Glimmer 1.5 30B
 - [x] Speculative decoding (`--spec` prompt lookup across all megakernel models) & Qwen3.5 MTP head (`--mtp`), byte-identical output
 - [x] Batched prefill (cuBLAS GEMM + `sm_80+` FlashAttention-2-style tensor-core kernel)
 - [x] Lossless compressed KV cache (`--kvz`) across CUDA, Vulkan, and Metal

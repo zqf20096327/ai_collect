@@ -32,6 +32,15 @@ uv run python scripts/convert.py Cactus-Compute/needle3 --recipe int8
 
 The [Needle 3 route](docs/needle3.md) converts the pinned 121M safetensors checkpoint to a 256-token CPU bundle with its SentencePiece tokenizer. Choose float32, dynamic int8 or blockwise int4. The gate compares eight single-turn tool calls with the expected JSON. See the [CPU results and WebGPU refusals](needle3_work/RESULTS.md).
 
+## Speaker diarization and segmentation
+
+```bash
+uv run --frozen python scripts/convert.py pyannote-community/speaker-diarization-community-1 --revision 8a527374977391da736e0daaef26855d949d9685 --out out/diarization
+uv run --frozen python out/diarization/run.py conversation.wav
+```
+
+The [diarization route](docs/diarization.md) recognizes PyanNet segmentation checkpoints and self-contained pyannote.audio pipelines with WeSpeakerResNet34 and VBx. It checks LiteRT against a separately locked CPU reference. The runner reads a 16 kHz mono WAV and writes RTTM.
+
 ## Kokoro speech synthesis
 
 ```bash
@@ -59,6 +68,8 @@ uv run litert-lm run out/<model>/*.litertlm --prompt "Hello"
 ```
 
 `verify_lock.py` rebuilds the `.litertlm` file from its lock file and prints MATCH when the bytes are the same.
+
+[OpenOCRv2 detection and CTC recognition](docs/openocrv2.md) converts a compatible checkpoint into two LiteRT files and compares ordered lines, boxes and crop text on the page suite.
 
 The [Inkling 2 Mini route](docs/inkling2-route.md) selects `inkling2_loop` checkpoints, including ModelOpt NVFP4 / MXFP8 weights, and PEFT LoRAs on Inkling 2 Mini or Mini-Base automatically. It builds a text-only bundle and checks 128 greedy predictions against the original on Linux CPU.
 
@@ -276,15 +287,43 @@ The same command converts Parakeet TDT, Cohere Transcribe and [Whisper and Disti
 
 [Granite Speech 4.1 NAR](docs/granite-nar.md) transcribes a clip in one parallel editing pass. Run `uv run python scripts/convert.py ibm-granite/granite-speech-4.1-2b-nar --smoke` for LiteRT graphs and a CPU host.
 
+## Haas KDA speech recognition
+
+Convert a Japanese FastConformer TDT checkpoint with a Kimi Delta Attention prediction network
+using `uv run --frozen python scripts/convert.py <org>/<model> --revision <sha> --out out/ja`.
+The [Haas route](docs/haas.md) exports fp16 LiteRT graphs, the checkpoint tokenizer and
+`transcribe.py`. It checks float32 and fp16 against the author's model on Linux CPU.
+Only the ten-second window goes to the Android check.
+
+## wav2vec 2.0 CTC transcription and forced alignment
+
+For native Transformers `Wav2Vec2ForCTC` checkpoints with a plain `vocab.json`, run
+`uv run --frozen python scripts/convert.py <org>/<model> --revision <sha> --out <out>`.
+The [CTC route](docs/wav2vec2-ctc.md) exports fp16 LiteRT weights and checks frame labels, greedy text
+and word boundaries against the float32 original on FLEURS. Run `python <out>/run.py speech.wav`
+for text or add `--transcript words.txt` for word timings in seconds.
+
 ## Text-to-speech models
 
 The same command converts Qwen3-TTS 12 Hz checkpoints (0.6B and 1.7B, Base and CustomVoice) and LoRA releases on them (cloud0day3/spero-1) to `.tflite` graphs and host tables, checked against the author's own qwen-tts output; `tts/qwen3_tts_runner.py` speaks with them ([docs/tts-route.md](docs/tts-route.md)).
 
 The VieNeu v3 Turbo route exports a cached backbone in float32 and int8, an acoustic predictor and a 48 kHz MOSS decoder. Its eight-sentence Vietnamese check compares preset speech against the author’s CPU pipeline. [Commands and measurements](docs/tts-route.md#vieneu-tts-v3-turbo)
 
-[VoxCPM2](docs/voxcpm2.md) synthesizes default-voice speech at 48 kHz. Run `uv run python scripts/convert.py openbmb/VoxCPM2 --task tts` for float32 or add `--recipe int8` or `--recipe int4` for smaller language models. The route includes CPU and Android runners and an eight-sentence speech comparison.
+[VoxCPM2](docs/voxcpm2.md) supports full BF16 and float32 checkpoints for 48 kHz default-voice speech. Run `uv run --frozen python scripts/convert.py ORG/MODEL --revision SHA --task tts --recipe int8 --out OUT` (also float32 and int4). On Linux x86-64 CPU, VoxCPM2 and AlephTTS int8 both passed with zero Whisper errors in 106 words. The gate saves the first text and diffusion calls for Android replay. Both matched exactly on Linux CPU and passed on a Pixel 8a CPU and GPU.
 
 Gradium Phonon 31M English exports a cached backbone, one-step flow head and streaming Mimi decoder. Both float32 and INT8 produce 24 kHz speech with the bundled default voice. [Phonon commands and comparison](docs/phonon-tts.md)
+
+## Chotu-TTS
+
+| Model | Output | Automatic check |
+|---|---|---|
+| [Chotu-TTS](docs/chotu-tts.md) | One streaming LiteRT graph, a voice manifest and a 24 kHz Python runner | Ten sentences, exact chunk lengths, waveform SNR, float range and Whisper word errors |
+
+```sh
+uv run --frozen python scripts/convert.py KingNish/Chotu-TTS-v0.3 --revision f3b54cf7c861d5bc3e5c64942873edb71480dba8 --out out/chotu
+```
+
+KingNish's Apache-2.0 checkpoint supplies the float32 ONNX reference. Voice files stay in the source repository and are excluded from the published bundle. The default is float32. Use `--recipe int8` to quantize large vocoder projections while keeping duration prediction in float32. [Runner, CPU measurements and license](docs/chotu-tts.md)
 
 ## Caramel-2
 
@@ -415,6 +454,10 @@ uv run python scripts/convert.py google/magenta-realtime-3 --revision d432ee581d
 
 The generator comparison covers the greedy step (temperature 0, top-k 1) with the measured conditioning, including every step’s logits and a continuation from the returned state. The upstream default sampler (temperature 1.3, top-k 40) samples differently by design. The converted weights carry Google’s attribution and CC BY 4.0 licence notice. [Streaming interface, per-clip results and licences](docs/mrt3.md)
 
+## Arabic line recognition
+
+[Waraqa and compatible readers](docs/waraqa.md) always run CPU checks against the source ONNX reader, even with `--no-gate`. The converter writes a checked float32 LiteRT file, a dynamic int8 file only when it passes, and a command to read line images in logical order.
+
 ## PaddleOCR-VL page images
 
 The conversion command supports Linux x86-64 and macOS arm64, the two platforms with `litert-converter` wheels in the root `uv.lock`. The measured runs used Linux x86-64 CPU.
@@ -422,6 +465,32 @@ The conversion command supports Linux x86-64 and macOS arm64, the two platforms 
 Run `uv run --frozen python scripts/convert.py PaddlePaddle/PaddleOCR-VL-1.8 --revision 104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5 --out out/page` or supply a compatible finetune. The converter builds one fast_vlm file for a single 560×560 page and checks `OCR:` on every page against the float32 source on CPU. Only `OCR:` replies contribute to readability and pooled edits and characters.
 
 Both engines also run `Table Recognition:` on the table page. This extra check can only fail a conversion. Detection ignores code fences. Any HTML table tag, any OTSL cell tag or two pipe rows anywhere (including separators) trigger the check. So do two records with the same delimiter (comma, tab or semicolon) and the same field count of at least two. The detector checks adjacent lines separately and parses CSV records across the whole reply and within each blank-line-separated block, including quoted fields that span lines. The bundle must independently meet the page limit and kept-units rule on the complete raw replies to that prompt. If the original lacks this structure, `table_probes` records both replies and a reason without affecting the score. Errors or crashes on either side always fail. See [PaddleOCR-VL](docs/paddleocr-vl.md) for the accepted layouts, page limits, lock replay and optional three-page Android check.
+
+## Unlimited-OCR page images
+
+This route was tested on Linux x86-64 CPU. It has not been tested on macOS arm64.
+The pinned Schift checkpoint **passed the CPU check on all nine pages**
+with zero text edits. From a clone, run
+
+```sh
+uv run --frozen python scripts/convert.py schift-io/schift-ocr-1-beta --revision 8fc26dce9ef6c0307a9067ee39a97ae15ccd1cbf --out out/schift
+```
+
+The Baidu base checkpoint **failed the CPU check** on Linux x86-64 CPU.
+The following command builds a reproducible bundle and lock, then exits 1
+with `converted_check_failed`. Two of eight pages failed. The notice split
+two boxes into four. The words stayed the same, but comparing text by box
+counted 72 edits, exceeding both the page and pool limits. On the dense
+page two right edges moved by 37 and 27 units, beyond the 20-unit limit.
+
+```sh
+uv run --frozen python scripts/convert.py baidu/Unlimited-OCR --revision 17613a82366d5139300f00cf8984aef90dbfe57f --out out/ocr
+```
+
+The converter builds one fast_vlm file for a single 1024×1024 page.
+The CPU check compares the displayed text in each box, the preamble and
+the bounding boxes from `document parsing.` with the float32 original. See [Unlimited-OCR](docs/unlimited-ocr.md)
+for the input format, limits and lock replay.
 
 ## Pleias-OCR document recognition
 

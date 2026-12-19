@@ -344,6 +344,16 @@ explore transformer architecture in the context of computer vision and learn how
 | [**7-Support Vector Machines**](https://coursesteach.com/mod/page/view.php?id=10670)| [1](https://drive.google.com/file/d/184qED1e8Uw7mUW-VdoY15ToHbshY8X3G/view?usp=sharing)[-2](https://youtu.be/Y-89hvTW6Hc?si=iMc-8yLUAoX0kM5z)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 | [**8-Image Features**](https://coursesteach.com/mod/page/view.php?id=10670)| [1](https://drive.google.com/file/d/1eoJdqElZgjqvRTfhjjlAFushb7ArsP_0/view?usp=sharing)[-2](https://youtu.be/SMsPmeGwVSQ?si=hwvneixFFDgb2690)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 
+## 👁️ Chapter 4: - **Neural Networks and Deep Learning for Image classification  **
+explore transformer architecture in the context of computer vision and learn how they compare to CNNs. Understand common vision transformers such as Swin, DETR, and CVT, along with techniques for transfer learning and fine-tuning.
+
+| Topic Name/Tutorial | Video | Code | Note|Extra Resoruces|
+|---|---|---|---|---|
+| [**1-Neural Networks**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
+| [**2-Fully Connected Neural Network Architecture**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
+| [**3-Convolutional Networks**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
+| [**4-CNN Architectures**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
+
 </details>
 
 <details> 
@@ -458,36 +468,4 @@ delve into the realm of zero-shot learning in computer vision, covering aspects 
 |[**✅13-Computer Vision Course by hugging face**](https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
 |[**✅14-Introduction to Computer Vision and Image Processing by coursera**](https://www.coursera.org/learn/introduction-computer-vision-watson-opencv?irclickid=RIMwY4SGUxycUVyXND0fZwm4UkuSMZQ473AAU80&irgwc=1&afsrc=1&utm_medium=partners&utm_source=impact&utm_campaign=3401872&utm_content=b2c&utm_campaignid=thecleverprogrammer&utm_term=14726_CR_1164545_)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
 |[**✅15-Deep Learning for Computer Vision Specialization by coursera**](https://www.coursera.org/specializations/deep-learning-computer-vision?irclickid=RIMwY4SGUxycUVyXND0fZwm4UkuSMe1873AAU80&irgwc=1&afsrc=1&utm_medium=partners&utm_source=impact&utm_campaign=3401872&utm_content=b2c&utm_campaignid=thecleverprogrammer&utm_term=14726_CR_1164545_)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
-|[**✅16-Kaggle Learn**](https://www.kaggle.com/learn)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
-
-##  🔹Chapter2: - **Important Website**
-| Title/link| Description | Code |
-|---|---|---|
-|[**✅1- Road Map**](https://coggle.it/diagram/ZO5EUOut86Irr5hc/t/computer-vision-roadmap/760d909a1f28af1782645ff9b5af1dfd4481ce08bf258b4b54f868d7f3a1b8d5)|Road Map on Coggle|---|
-|[**✅2-visionbrick**](https://visionbrick.com/deeplearning/))|Road Map on Coggle|---|
-|[**✅3-computer Vision Study Plan**](https://pixelbank.dev/cv-study-plan))|Road Map on Coggle|---|
-|[**✅4-computer Vision with keras**](https://keras.io/examples/vision/image_classification_from_scratch/)|implement all Computer In keras|---|
-|[**✅5-Teachable Machine**](https://teachablemachine.withgoogle.com/)|train a model with your webcam|---|
-
-
-##  🔹Chapter2: - **Road Map**
-| Title/link| Description | Code |
-|---|---|---|
-|[**✅1- ai-learning-roadmaps**](https://github.com/bishwaghimire/ai-learning-roadmaps)|Road Map on Coggle|---|
-
-##  🔹Chapter3: - **Important Social medica Groups**
-| Title/link| Description | Code |
-|---|---|---|
-|[**✅1- Jeff Heaton**](https://www.youtube.com/@HeatonResearch/about)|It is Videos and github|---|
-|[**✅2- First Principles of Computer Vision**](https://www.youtube.com/@firstprinciplesofcomputerv3258/playlists)|It is Videos and github|---|
-|[**✅3-Yannic Kilcher**](https://www.youtube.com/@YannicKilcher)|It is Videos and github|---|
-|[**✅4-AI-ML-Roadmap-from-scratch**](https://github.com/aadi1011/AI-ML-Roadmap-from-scratch)|It is Videos and github|---|
-
-## 🔹Chapter4: - **Free Books**
-| Title/link| Description | Code |
-|---|---|---|
-|[**✅1- Foundations of Computer Vision**](https://visionbook.mit.edu/)|Antonio Torralba, Phillip Isola, and William Freeman|---|
-|[**✅2- Computer Vision: Algorithms and Applications, 2nd ed**](https://szeliski.org/Book/)|© 2022 Richard Szeliski, The University of Washington|---|
-|[**✅3- Foundations of Computer Vision**](https://visionbook.mit.edu/)|Antonio Torralba, Phillip Isola, and William Freeman|---|
-|[**✅4- Comprehensive Study Resource**](https://github.com/Rishabh-creator601/Books/tree/master)|A curated collection of books and references for Computer Vision, Machine Learning, Deep Learning, NLP, Python, and more.
-|[**✅5- AI-ML-Roadmap-from-scratch**
+|[**✅16-Kaggle Learn**](https://www.kaggle.com/learn)|we’ll cover everything from the basics to the lat

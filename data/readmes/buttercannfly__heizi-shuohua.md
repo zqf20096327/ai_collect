@@ -160,6 +160,13 @@ export HEIZI_SHARE_ENDPOINT="https://<your-project-name>.pages.dev"
 
 ---
 
+## Related Skill Directories
+
+- [Awesome AI Skills](https://github.com/buttercannfly/awesome-ai-skills) — Cross-platform Agent Skills (`SKILL.md`) for Claude Code, Codex, Cursor, Copilot, and Antigravity.
+- [Awesome Claude Code](https://github.com/buttercannfly/awesome-claude-code) — Claude Code skills, subagents, hooks, and plugins with automated CI checks.
+
+---
+
 ## ⭐ Star History & License
 
 If `heizi-shuohua` caught a real bug or security leak before launch, give it a **Star ⭐**—PRs with sharper probes and domain hats are welcome!

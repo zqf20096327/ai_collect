@@ -29,7 +29,7 @@
 MINDS is a framework designed to integrate multimodal oncology data. It queries and integrates data from multiple sources, including clinical data, genomic data, and imaging data from the NIH NCI CRDC and IDC (Imaging Data Commons) portals.
 
 > [!IMPORTANT]
-> **TCIA Migration Notice:** As of this version, MINDS has migrated from TCIA (The Cancer Imaging Archive) to IDC (Imaging Data Commons) v2 API for imaging data access. TCIA is no longer hosting controlled-access data due to [new NIH policies](https://www.cancerimagingarchive.net/new-nih-policies-for-controlled-access-data/). All imaging data is now sourced from IDC, which provides broader access to imaging collections.
+> **Imaging data comes from IDC:** MINDS gets imaging from IDC (Imaging Data Commons) through the [idc-index](https://github.com/ImagingDataCommons/idc-index) package, which downloads from IDC's public AWS buckets. IDC retired the v1 and v2 REST APIs that MINDS 0.2 and earlier used. TCIA (The Cancer Imaging Archive) is deprecated in MINDS because it no longer hosts controlled-access data under [new NIH policies](https://www.cancerimagingarchive.net/new-nih-policies-for-controlled-access-data/).
 
 > [!NOTE]
 > We are currently updating MINDS to include more data sources and improve the user experience. If you have any suggestions or would like to contribute, please feel free to reach out to us. Here is a list of the projects to be included in MINDS (115,974 total patients).
@@ -237,7 +237,7 @@ Currently the cloud version of MINDS is in closed beta, but, you can still recre
 docker run -d --name minds -e POSTGRES_PASSWORD=my-secret-pw -e POSTGRES_DB=minds -p port:5432 postgres
 ```
 
-Finally, to install the MINDS python package use the following pip command:
+Finally, install the MINDS python package (it needs Python 3.10 or later) with the following pip command:
 
 ```bash
 pip install med-minds
@@ -250,8 +250,12 @@ HOST=127.0.0.1
 PORT=5432
 DB_USER=postgres
 PASSWORD=my-secret-pw
-DATABASE=minds   
+DATABASE=minds
 ```
+
+MINDS reads `.env` from the directory you start Python in. Instead of `.env`, you can set `MINDS_DB_HOST`, `MINDS_DB_PORT`, `MINDS_DB_USER`, `MINDS_DB_PASSWORD` and `MINDS_DB_NAME`, which take precedence. The connection opens on first use. For TLS, set libpq's `PGSSLMODE` (for example `verify-full`) and `PGSSLROOTCERT`.
+
+To run MINDS in your own AWS account, inside a private VPC, see [deploy/aws](deploy/aws/README.md).
 
 ## PostgreSQL Migration (v0.0.6)
 
@@ -277,6 +281,8 @@ import med_minds
 # Update the database with the latest data
 med_minds.update()
 ```
+
+Each update replaces the tables with GDC's latest clinical and biospecimen exports in one transaction, so you can rerun it safely, and queries keep working while it loads.
 
 ### Querying the MINDS database
 
@@ -312,6 +318,33 @@ gdc_cohort.stats()
 # you can also specify the number of threads to use and the modalities to exclude or include
 gdc_cohort.download(threads=12, exclude=["Slide Image"])
 ```
+
+GDC files go to `<output_dir>/raw/<PatientID>/<data type>/<file id>/`, IDC imaging series to `<output_dir>/raw/<PatientID>/<Modality>/<SeriesInstanceUID>/`, and PDC study reports to `<output_dir>/raw/<PatientID>/Protein Assembly/<PDC file id>/`. A file that covers several patients, such as a TCGA clinical supplement or a PDC study report, downloads once and is hard-linked into each patient's folder. `download(use_pdc=False)` skips the PDC reports.
+
+### Proteomics from PDC
+
+`update()` also loads four tables from the [Proteomic Data Commons](https://pdc.cancer.gov): `pdc_studies`, `pdc_cases` (with demographics), `pdc_diagnoses` and `pdc_files`. PDC links most CPTAC and TCGA cases to their GDC case, so `pdc_cases.gdc_case_id` joins `clinical.cases_case_id`. (Joining on submitter IDs would also match unrelated patients, because some PDC programs number their cases 1, 2, 3, and so on.)
+
+```python
+med_minds.query("""
+    SELECT c.project_project_id, COUNT(DISTINCT c.cases_case_id) AS patients
+    FROM clinical c JOIN pdc_cases p ON p.gdc_case_id = c.cases_case_id
+    GROUP BY 1 ORDER BY 2 DESC
+""")
+```
+
+A cohort's manifest lists each patient's PDC study reports (data category "Protein Assembly"): the study-level protein and peptide tables, about 0.1 GB per study. PDC's raw and processed spectra, hundreds of GB per study, aren't included.
+
+### Using the AWS data lake instead of PostgreSQL
+
+[deploy/aws](deploy/aws/README.md#data-lake) also has a data lake: GDC, PDC and IDC metadata in S3, refreshed every 12 hours by AWS Glue and queried with Amazon Athena. To use it, install the `aws` extra and set `MINDS_BACKEND`:
+
+```bash
+pip install "med-minds[aws]"
+export MINDS_BACKEND=athena   # MINDS_ATHENA_WORKGROUP and MINDS_ATHENA_DATABASE default to "minds"
+```
+
+The same functions then query Athena: `query()` takes Athena SQL, and the table and column names are the same as in PostgreSQL. `update()` isn't needed. `build_cohort()` builds the manifest from the lake's file tables, with one query per 1,000 patients instead of one GDC API call per patient.
 
 ## Please cite our work
 

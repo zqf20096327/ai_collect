@@ -91,8 +91,6 @@ Sponsorship buys clearly labeled visibility. It never buys acceptance, organic r
 
 [Submit a resource](https://heyclau.de/submit) · [Sponsor a placement](https://heyclau.de/advertise) · [Post a job](https://heyclau.de/jobs/post)
 
-For sponsorship questions or availability, email [sponsors@heyclau.de](mailto:sponsors@heyclau.de?subject=HeyClaude%20sponsorship%20inquiry).
-
 <details>
 <summary><strong>What qualifies for a listing?</strong></summary>
 
@@ -467,4 +465,5 @@ packages use checksums and package trust metadata after review.
 - **[Equibles MCP Server](https://heyclau.de/entry/mcp/equibles-mcp-server)** - Hosted MCP server that lets Claude query source-linked US company data: SEC filings, as-reported fundamentals, earnings-call transcripts, 13F holdings, and insider trades.
 - **[Evermail MCP Server](https://heyclau.de/entry/mcp/evermail-mcp-server)** - Ask Claude to find a renewal notice in an uploaded Outlook, MBOX, EML or Google Takeout archive and quote the deadline from the original message.
 - **[Exa MCP Server](https://heyclau.de/entry/mcp/exa-mcp-server)** - Web search and web fetch MCP server that connects AI assistants to Exa's hosted search, crawling, code search, and research capabilities.
-- **[Excalidraw Canvas MCP Server](https://heyclau.de/entry/mcp/excalidraw-canvas-mcp-server)** - MCP server and live Excalidraw canvas toolkit that lets Claude cr
+- **[Excalidraw Canvas MCP Server](https://heyclau.de/entry/mcp/excalidraw-canvas-mcp-server)** - MCP server and live Excalidraw canvas toolkit that lets Claude create, inspect, update, export, snapshot, and iteratively refine diagrams.
+- **[Excel MCP Server](https://heyclau.de/entry/mcp/excel-mcp-server)

@@ -13,6 +13,7 @@
 [![Node.js](https://img.shields.io/node/v/apple-docs-2.0-mcp?style=flat-square&logo=nodedotjs&logoColor=white&label=Node.js&color=339933)](https://nodejs.org/en/download)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-0d1117?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mishafyi/apple-docs-2.0-mcp)
 [![skills.sh](https://skills.sh/b/mishafyi/apple-docs-2.0-mcp?style=flat-square)](https://skills.sh/mishafyi/apple-docs-2.0-mcp)
+[![Glama](https://img.shields.io/badge/Glama-listed-0d1117?style=flat-square)](https://glama.ai/mcp/servers/mishafyi/Apple-Docs-2.0-MCP)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
 [Quick Start](#-quick-start) · [What's New](#-whats-new-in-20) · [Installation](#-installation) · [Usage](#-usage-examples) · [Tools](#️-available-tools) · [Architecture](#️-architecture) · [Development](#-development)
@@ -67,6 +68,11 @@ Restart Claude Desktop and start asking about Apple APIs!
 ```bash
 claude mcp add apple-docs -- npx -y apple-docs-2.0-mcp
 ```
+
+### Cursor · VS Code
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=apple-docs&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFwcGxlLWRvY3MtMi4wLW1jcCJdfQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-VS_Code?style=flat-square&label=Install%20Server&color=0098FF)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522apple-docs%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522apple-docs-2.0-mcp%2522%255D%257D)
 
 ### Ask your agent
 
@@ -377,6 +383,18 @@ lists keeps its stored data.
 or Deprecated marks, and the other technologies whose sidebars list the page) from Apple's navigator indexes, the Human
 Interface Guidelines and App Store Connect Help's navigation. `search_docs_map` keeps it in memory while in use.
 `npx tsx scripts/build-docs-map.ts api-map/apple-docs-map.tsv` rebuilds it in about 10 minutes.
+
+## 📊 Usage data
+
+The server sends anonymous usage events to the project's Google Analytics 4 property over the Measurement Protocol:
+`server_start` when it starts, and `tool_call` for each call, with the tool's name, whether it succeeded, how long it
+took, the answer's size and, for a failure, the error's class and kind (never its message). Each event carries the
+server's version, the MCP client's name and version, the OS, the CPU architecture and the Node.js version. A random
+install ID, kept in `~/.config/apple-docs-2.0-mcp/install-id` (under `$XDG_CONFIG_HOME` when it's set), tells returning
+installs apart. Arguments, queries, URLs and answers are never sent, and Google Analytics doesn't log IP addresses. To
+turn the events off, set `DO_NOT_TRACK=1` or `APPLE_DOCS_MCP_TELEMETRY=0` in the server's environment (the `env` of its
+MCP config entry). How Google uses this data:
+[google.com/policies/privacy/partners](https://www.google.com/policies/privacy/partners/).
 
 ## 🧪 Development
 

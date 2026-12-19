@@ -8,7 +8,7 @@
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Neovim-0.11%2B-57A143?logo=neovim&logoColor=white" alt="Neovim" />
+  <img src="https://img.shields.io/badge/Neovim-0.13%2B-57A143?logo=neovim&logoColor=white" alt="Neovim" />
   <img src="https://img.shields.io/badge/Lua-%E2%9C%93-2C2D72?logo=lua&logoColor=white" alt="Lua" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/macOS-%E2%9C%93-000000?logo=apple&logoColor=white" alt="macOS" />
@@ -38,18 +38,35 @@ plugins below are worse: if you want diffs, prompts or Next Edit Suggestions, us
 | Sending context | `send_line` / `send_visual` / `open_current_file` | `{this}` / `{file}` / `{selection}` templates, prompt library | live selection tracking, `:ClaudeCodeSend`, `:ClaudeCodeAdd` | – |
 | Diff review | – | inline/block diff, hunk navigation | native Neovim diff, `:w` accepts | – |
 | Who owns buffers/windows/tabs | Neovim (`:ls`, `:bdelete!`, `:split`, `:tab`) | the plugin | the plugin (split + diff windows) | the plugin (split/float) |
-| Keymaps | none, `<Plug>` only | recommended set in README | none for diffs, snippet in README | toggle/window keys built in |
+| Keymaps | no global keymaps; `<Plug>` + buffer-local defaults | recommended set in README | none for diffs, snippet in README | toggle/window keys built in |
 | Session resume | the CLI's own flag via `profiles` | tmux/zellij backend | `--resume` / `--continue` | `--continue` argument |
 | Dependencies | none | copilot LSP; optional snacks.nvim, tmux/zellij, lsof | snacks.nvim (optional, enhanced terminal) | plenary.nvim |
 | Windows | first-class (`.cmd`, E903) | not covered in its docs | WSL only | not covered in its docs |
-| Neovim | 0.11+ | 0.11.2+ | 0.8+ | 0.7+ |
+| Neovim | 0.13+ | 0.11.2+ | 0.8+ | 0.7+ |
 
 All four can be installed side by side; nothing here conflicts with them.
 
 ## Requirements
 
-- Neovim **0.11+** (verified on 0.12.6)
+- Neovim **0.13+** (file refresh uses its filewatcher-driven `autoread`)
 - Zero external dependencies (Neovim built-in API only)
+
+## Versioning
+
+Releases are `0.<n>.<patch>`, where `<n>` tracks the Neovim generation the plugin targets:
+
+| Series | Targets | Branch | Status |
+|---|---|---|---|
+| `0.13.x` | Neovim 0.13+ (native `autoread`) | `main` | active |
+| `0.12.x` | Neovim 0.11 / 0.12 (`checktime` refresh) | `pre-0.13` | maintenance: bug fixes only |
+
+Raising the minimum Neovim is a breaking change: it starts a new series on a new branch, and `main` always tracks
+the newest one. Older series keep getting patch releases (`0.12.1`, `0.12.2`, …) but no new features. To pin a
+series with lazy.nvim, use `tag = "v0.12.0"` (or `branch = "pre-0.13"`).
+
+**Upgrading from a pre-0.13 release**: `refresh_debounce_ms` / `refresh_flush_grace_ms` are gone — delete them
+if you set them (`:checkhealth agent-buffer` warns about leftovers). On Neovim 0.12 and older the plugin still
+loads, but file changes no longer reload on their own.
 
 ## Installation (lazy.nvim)
 
@@ -87,8 +104,6 @@ require("agent-buffer").setup({
 })
 ```
 
-> The plugin enables `vim.o.autoread` on `setup` (file refresh needs `checktime` to actually reload, see E1).
->
 > **Cursor**: with `auto_insert = true` the buffer opens straight into Terminal Mode; the terminal cursor is
 > managed by the terminal itself (the TUI Agent places it in its own input box). Navigate the output with
 > native commands in Terminal-Normal mode.
@@ -218,7 +233,7 @@ ab.list()                         -- snapshot: { bufnr, profile, job_id, status,
 write the question and press Enter yourself); pass `submit = true` to send and submit in one go.
 With several Agents running, pass `profile = "claude"` to address one of them explicitly.
 
-## `<Plug>` mappings (bind your own keys; the plugin ships no keymaps)
+## `<Plug>` mappings (bind your own keys; the plugin ships no global keymaps)
 
 ```lua
 vim.keymap.set("n", "<leader>al", "<Plug>(AgentBufferSendLine)", { remap = true })
@@ -296,14 +311,16 @@ statusline, bufferline, and similar plugins can integrate based on these.
 
 ## File change detection
 
-- When an Agent edits files on disk, `autoread` + `checktime` refresh **loaded, `buftype==""`, unmodified** buffers.
-- Triggers: Agent terminal output (`on_lines`, debounced) and `WinEnter`/`BufEnter`/`FocusGained`/`TermLeave`.
-- Never force-reloads; **modified buffers are not overwritten** (native Neovim behavior).
-- No filesystem polling, no watchers.
+Native Neovim 0.13 behavior — the plugin adds nothing here:
 
-**Known limitations** (experiments E1/E2): a write landing inside a single `checktime` race window may be
-missed once but converges on a later `checktime`; if the Agent writes and then goes **silent** with no other
-event, the refresh waits for the next `checktime`.
+- `'autoread'` is on by default and driven by OS filewatcher events, so buffers the Agent edits on disk
+  reload on their own. The plugin keeps no timer, no `checktime` autocmd and no watcher of its own.
+- **Modified buffers are not overwritten**: Neovim shows its native `W12` warning each time the file
+  changes on disk, so you decide which version to keep.
+- Applies to loaded regular file buffers (`buftype == ""`); scratch/terminal buffers are not reloaded.
+- Filesystems that don't deliver fs events (some network mounts) fall back to the old timing: reload
+  on focus/`:checktime` rather than immediately.
+- While a reload is pending Neovim sets `vim.bo.busy`, which the default statusline shows.
 
 ## Known limitations
 
@@ -314,8 +331,8 @@ one, so smaller windows show it cropped or shifted. A common way to hit this: op
 displays the Agent a second time instead of switching to its tab. Switch tabs (`gt`/`gT`) to move between
 tab-based Agents; keep `H`/`L` for layouts where everything lives in one tab (`:vertical`/`:horizontal`).
 
-**Mouse-wheel / `gg` may not reach an Agent's earlier output** (experiment E7 — root cause still under
-investigation).
+**`gg` / `k` may not reach an Agent's earlier output** (experiment E7; the wheel is forwarded by default,
+see below).
 
 Two separate things are going on, and they may have different causes:
 
@@ -333,8 +350,9 @@ Two separate things are going on, and they may have different causes:
   testing:** staying in Terminal Mode and using the wheel does scroll the Agent's earlier history, so the
   wheel "stopping" is caused by dropping to Normal Mode.
 - **Fix — `normal_scroll = true` (default)**: in Normal Mode the plugin forwards `<ScrollWheelUp>` /
-  `<ScrollWheelDown>` to the Agent (as SGR mouse-wheel sequences via `chansend`), so the wheel scrolls the
-  Agent's own history without leaving Normal Mode. Set it to `false` to disable.
+  `<ScrollWheelDown>` to the Agent via `chansend` (PageUp/PageDown by default; set `normal_scroll_send` to
+  `sgr`/`x10`/`arrow`/`opencode_line` if your Agent wants that), so the wheel can drive the Agent's own
+  history without leaving Normal Mode. Set it to `false` to disable.
 - **`normal_scroll_keys = true` (default)**: `j` / `k` still move line by line in the terminal buffer;
   at the buffer's start/end, further movement is forwarded to the Agent. Agents declare their own bindings
   via `scroll_send` in the profile (the built-in `opencode` profile does); other Agents use
@@ -346,12 +364,13 @@ Two separate things are going on, and they may have different causes:
   inline and preserves terminal scrollback, so `gg`/`k` reach older output too.
 
 This is **not a plugin bug** and the `scrollback` option does not apply (it governs the terminal buffer's
-own scrollback). See `experiments/e7_scrollback_alt_screen.md`.
+own scrollback).
 
 ## Experiments
 
-`experiments/` holds the E1–E7 scripts and findings (E1 file refresh, E2 trigger strategy, E3 restart,
-E4 delete lifecycle, E5 multi-line send, E6 resize, E7 scrollback/alt-screen).
+`experiments/` holds the probe scripts used for earlier design decisions (E1 file refresh, E2 trigger
+strategy, E3 restart, E4 delete lifecycle, E5 multi-line send, E6 resize, E7 scrollback/alt-screen, and
+later probes). E1/E2 target the pre-0.13 `checktime` approach; 0.13 relies on native `autoread` instead.
 
 ## Testing
 
@@ -362,6 +381,7 @@ nvim --headless -u NONE -l tests/phase4_send.lua     # send API contract
 nvim --headless -u NONE -l tests/phase5_ux.lua       # close_on_exit, open_current_file, cursor
 nvim --headless -u NONE -l tests/phase6_normal_scroll.lua # wheel/j-k forwarding
 nvim --headless -u NONE -l tests/phase7_features.lua # send!submit, :AgentBufferSend, list(), health paths
+nvim --headless -u NONE -l tests/phase8_regressions.lua # dialog-pattern fallback, send target, chansend failures
 nvim --headless -u NONE -l tests/pi_smoke.lua        # real pi start + output
 ```
 

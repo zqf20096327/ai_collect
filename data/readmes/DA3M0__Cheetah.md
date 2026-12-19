@@ -27,6 +27,7 @@
 
 - 👤 *I just want to run a model*: follow the [beginner tutorial](#beginner-tutorial) — five steps, ~10 minutes.
 - 🧑‍💻 *I want to contribute*: [CONTRIBUTING.md](CONTRIBUTING.md) → [docs/CODEBASE.md](docs/CODEBASE.md) (repository map) → pick a task in §3.
+- 📜 *What changed per version*: [CHANGELOG.md](CHANGELOG.md).
 - 🔬 *I want to understand the memory system*: [docs/ANT_MEMORY.md](docs/ANT_MEMORY.md).
 
 **Table of contents** — [Beginner tutorial](#beginner-tutorial) · [Build](#build) · [Chat](#chat) · [Model initialization](#model-initialization) · [Ant memory optimization](#ant-memory-optimization) · [Model inspection](#model-inspection) · [API server](#openai-compatible-api-server) · [Supported models](#supported-models-and-limitations) · [Contributing](#contributing)
@@ -82,7 +83,18 @@ cheetah init /tmp/qwen-0.5b /tmp/qwen-0.5b-prepared
 cheetah /tmp/qwen-0.5b-prepared
 ```
 
-(No `huggingface-cli`? Download the files directly from the model page.)
+(No `huggingface-cli`? With the `hub` feature, `cheetah init` downloads
+straight from the Hugging Face Hub — no external tooling:
+
+```sh
+cargo build --release --features hub
+cheetah init --endpoint hf Qwen/Qwen2.5-0.5B-Instruct /tmp/qwen-0.5b-prepared
+```
+
+`--endpoint` picks where to download from: `hf` (the default Hub),
+`hf-mirror` (the mirror for networks that cannot reach huggingface.co
+directly), or any URL. Range-resume + sha256 verification included; the
+env forms (`HF_ENDPOINT`, `HF_TOKEN`) still work and lose to the flag.)
 
 The Vulkan backend can also read raw Hugging Face directories directly (set `CHEETAH_DEVICE=vulkan`), but the native backend — which is the default and the fastest CPU path — requires the prepared layout with `.cheetah/weights/` shards and `cheetah_manifest.json`.
 
@@ -118,6 +130,14 @@ Key variables (full list in [docs/CODEBASE.md](docs/CODEBASE.md) §4):
 | `CHEETAH_VK_DEVICE_KV` | `1` / `0` | `1` (Vulkan device-resident KV cache: rows append on-device and attention binds the persistent buffers; `0` = legacy host-mirror cache) |
 | `CHEETAH_VK_PROFILE` | `1` / `0` | off (print per-op dispatch/submit/byte-traffic/fence-wait statistics at Vulkan shutdown) |
 | `CHEETAH_VK_DEVICE` | name substring | unset (first eligible device) — pin a device on multi-GPU hosts: `Intel`, `NVIDIA`, `Radeon`… |
+
+### Structured output (JSON mode)
+
+With `response_format: {"type": "json_object"}` on
+`/v1/chat/completions`, the model's output is guaranteed to be a valid
+JSON document — tokens that would break the grammar are masked before
+sampling (backend-agnostic: one implementation covers the CPU and Vulkan
+backends). `text` is the default; `json_schema` rides a later version.
 
 ### Multimodal (image-text) quickstart
 
@@ -500,7 +520,7 @@ print(response.choices[0].message.content)
 
 The chat endpoint accepts `model`, `messages`, `stream`, `temperature`, `top_p`, `top_k`, `max_tokens` or `max_completion_tokens`, `stop`, `seed`, `n` (only `1`), `tools`, and `tool_choice`. Supported roles are `system`, `developer` (mapped to system), `user`, `assistant`, and `tool`. Tool-call handling depends on where the tool lives: calls to **MCP-configured tools execute server-side** in the agentic loop (the answer incorporates their results), while **client-declared tool calls are returned to the client** in the OpenAI `tool_calls` shape for client-side execution. See [docs/MCP.md](docs/MCP.md). The text-completion endpoint supports `prompt`, `stream` (streaming is not supported), `temperature`, `top_p`, `max_tokens`, `stop`, `seed`, and `echo` (not currently supported).
 
-The server loads one model at a time. Generation requests are queued in arrival order, with concurrency limited by `--max-concurrent-generations`; raising the limit may increase memory use. Hot-loading multiple models, embeddings, audio, and image endpoints are not supported.
+The server loads one model at a time. Generation requests are queued in arrival order, with concurrency limited by `--max-concurrent-generations`; raising the limit may increase memory use. `POST /v1/embeddings` serves the embedding-model registrations (v1.5.2) and image content parts serve the declared vision models (v1.5.1). Hot-loading multiple models, audio, and video endpoints are not supported.
 
 ## Supported models and limitations
 

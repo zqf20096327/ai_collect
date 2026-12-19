@@ -63,12 +63,13 @@ RepoWiki respects `.gitignore` and `.repowikiignore` during scans. It also skips
 - **Cross-linked pages**: a backticked symbol or file path that matches another wiki page becomes a link to it, as a relative `.md` link in Markdown and as in-page navigation in the HTML export. Fenced code blocks stay untouched, and a name defined on several pages links to the first one.
 - **Symbol index**: a global index page collects every key symbol the analysis documents, grouped by kind and then by module, with each entry linking back to the module page that owns it. A project with no documented symbols skips the page.
 - **Test map**: a page that lists, for each source file, the test files that import it and the names they pull from it, plus the source files no test imports and the test files that reach no product code at all. `repowiki testmap` exposes the same analysis in text or JSON, with `--check` exit codes for CI. Deterministic, like the call and data-flow views: "untested" here means "nothing imports it from a test", which is where to look, not a coverage claim.
-- **Affected tests**: `repowiki affected-tests` maps changed files to the test files that reach them through the static import graph. Pass repo-relative files or `--diff REFSPEC`, cap traversal with `--depth`, and choose text or JSON. Intermediate helpers are traversed but only test files are listed; paths missing from the index are reported separately.
+- **Affected tests**: `repowiki affected-tests` maps changed files to the test files that reach them through the static import graph. Pass repo-relative files or `--diff REFSPEC`, cap traversal with `--depth`, and choose text or JSON. Add `--explain` to include one shortest import path from each test to the changed file. Intermediate helpers are traversed but only test files are listed; paths missing from the index are reported separately. The same report is available in the web UI from the sidebar or Diff Review page.
 - **Static callers**: `repowiki callers` answers which functions call a Python symbol, using the same-file, `self.` method and explicit-import rules of the deterministic call graph. Add `--transitive` (optionally with `--depth N`) to reach indirect callers, sorted by shortest hop count and carrying one shortest witness path each. Ambiguous bare names must be qualified, and CLI queries see the complete graph rather than the Mermaid rendering budget.
 - **Static callees**: `repowiki callees` answers which functions a Python symbol calls, using the same deterministic graph. Direct mode lists only immediate callees; `--transitive` (with optional `--depth N`) lists every reachable callee nearest first with a shortest witness path from the queried symbol to each one. It is the forward counterpart of `callers`, not a claim about runtime dispatch.
 - **Web call relations**: every entry in the web Symbol Index now has a `calls` link to a direct caller/callee view. Follow a qualified node in either direction without losing the static-call context; ambiguous short names offer the exact candidates instead of guessing. The page uses the same scanner-resolved graph as the CLI and clearly excludes dynamic dispatch.
 - **Web hotspots**: the sidebar's Hotspots button shows the same churn × blast radius ranking as `repowiki hotspots`, with touches, direct importers, the score formula, and links into each file. Filter the view to a recent window, and when local history is thin ask the server to fetch bounded GitHub commit counts. A remote project scanned from a URL can use that fallback without a full clone.
 - **Static call path**: `repowiki callpath` follows that same call graph from one function to another and prints one stable shortest route. Indexed definitions with no route return `null` instead of an error, so an honest "no path" is distinguishable from an unknown symbol. It reports scanner-resolved calls, not runtime dispatch.
+- **Class data flow**: `repowiki dataflow` lists, for each project class, the functions that create it (constructor calls or return annotations) and the functions that receive it (parameter annotations), using the same deterministic Python AST as the wiki data-flow diagram. JSON gives each class with sorted `producers` and `consumers` lists; zero LLM calls, and no Mermaid rendering budget truncates the CLI view.
 - **Offline symbol search**: `repowiki symbols` finds Python classes, functions and class methods by a case-insensitive name substring, with signatures and exact source line ranges. Filter by kind or cap the result count; JSON includes the total and whether it was truncated. No LLM calls.
 - **Relative import check**: `repowiki relative-imports` finds explicit Python relative imports whose local module target is missing, with source lines and CI exit codes. It accepts empty modules and namespace packages without executing the repository.
 - **Knowledge cards**: a cards page distills every module to one card: purpose, file count, the symbols and concepts it exposes, its internal links, the entry file to open first, and, when the repo has usable git history, the files with the most commits. It is the fastest way to pick a starting point before reading anything longer.
@@ -98,6 +99,7 @@ repowiki affected-tests . --diff main...HEAD  # tests that reach changed files t
 repowiki hotspots .                # files that keep changing and many files import
 repowiki hotspots . --format json  # churn x blast radius for agents
 repowiki hotspots . --since 30d    # rank churn inside the last 30 days
+repowiki dataflow . --format json  # which functions create and receive each class
 repowiki scan . --site             # markdown export plus a GitHub Pages-ready loader
 ```
 
@@ -142,6 +144,14 @@ repowiki callpath . src/repowiki/core/callgraph.py:build_call_edges src/repowiki
 ```
 
 `callpath` answers how one function reaches another through calls, where `trace` only follows file imports. It resolves both endpoints with the same rules as `callers` and returns one deterministic shortest route, so a loop or a longer lexicographically earlier branch cannot take over the answer. JSON contains `source`, `target`, `path` and `hops`; a function reaching itself is a single-node path with `0` hops, and an indexed pair with no route returns `null` for both fields. Unknown or ambiguous endpoints are usage errors that name the side to fix. The result describes edges found by the static scanner, not runtime dispatch or execution reachability, and partial scans still warn on stderr so stdout stays JSON.
+
+### Trace data flow through classes
+
+```bash
+repowiki dataflow . --format json
+```
+
+`dataflow` reads the same deterministic Python AST view that the wiki architecture page renders: for each project class it reports the functions that create it (a constructor call or a return annotation) and the functions that receive it (a parameter annotation). JSON contains `root` and a `classes` array sorted by class node id, each with sorted `producers` and `consumers` lists. Only classes that take part in at least one edge are listed, a function that both creates and receives the same class is treated as a transform and omitted from that class's edges, and the CLI sees the complete graph rather than the Mermaid rendering budget. Ambiguous names or dynamic construction stay unresolved instead of being guessed, and partial scans still warn on stderr so stdout stays JSON.
 
 ### Search Python symbols
 
@@ -239,11 +249,12 @@ With `--check`, known gaps exit `1`; partial coverage with no known gaps exits `
 repowiki affected-tests . src/repowiki/core/graph.py --format json
 repowiki affected-tests . --diff main...HEAD
 repowiki affected-tests . --diff main...HEAD --depth 2
+repowiki affected-tests . --diff main...HEAD --explain --format json
 ```
 
 `affected-tests` maps each changed file to the test files that reach it through the scanned import graph. Pass one or more repo-relative paths, or use `--diff REFSPEC` to read changed files from git. The two forms are mutually exclusive. `--depth` accepts a hop count of at least `1`. Intermediate helpers and modules are traversed, but only paths recognized as test files are reported; a changed test file includes itself at `0` hops. Paths absent from the current index, such as deleted files, are listed under `unindexed`.
 
-JSON includes `root`, a `changed` array with `path`, `change`, optional `old_path` and hop-sorted test hits, a deduplicated sorted `tests` list, and `unindexed`. If the scan is partial, `partial_coverage` and a stderr warning carry the same notice as the other analysis commands. Text output prints the same relationships grouped by changed file. The command is a static selection report, not a coverage claim: dynamic imports, environment-dependent imports, fixture auto-loading and test-runner discovery are outside the graph. It exits `0` unless arguments or the refspec are invalid.
+JSON includes `root`, a `changed` array with `path`, `change`, optional `old_path` and hop-sorted test hits, a deduplicated sorted `tests` list, and `unindexed`. Add `--explain` to add a `witness` path from each test to the changed file (a changed test itself gets a one-file witness); default JSON stays unchanged. If the scan is partial, `partial_coverage` and a stderr warning carry the same notice as the other analysis commands. Text output prints the same relationships grouped by changed file, with the witness indented under each hit when `--explain` is given. In the web UI, the Affected Tests page sends the same changed-files, refspec, depth and explain options to `POST /api/project/{id}/affected-tests`, links each changed file and test to the file viewer, and shows witness paths when enabled. The command and page are a static selection report, not a coverage claim: dynamic imports, environment-dependent imports, fixture auto-loading and test-runner discovery are outside the graph. The CLI exits `0` unless arguments or the refspec are invalid.
 
 ### Follow imports across Python subprojects
 
@@ -356,7 +367,7 @@ retrieval change.
 
 ## Roadmap
 
-Generation, the web interface, and the diagrams work, pages link to each other, re-runs only regenerate the pages whose source changed, `scan --site` exports a GitHub Pages-ready site, and the repo map plus diff review order run in both the CLI and the web UI. Two deterministic AST-derived views ship in the architecture page alongside the model-written diagrams: a Python call graph (who calls whom) and a data-flow graph (for each project class, which functions create it and which receive it), and a Test Map page indexes which test files import which source files, so the structural picture stays correct even when the LLM-written parts come from cache.
+Generation, the web interface, and the diagrams work, pages link to each other, re-runs only regenerate the pages whose source changed, `scan --site` exports a GitHub Pages-ready site, and the repo map plus diff review order run in both the CLI and the web UI. Two deterministic AST-derived views ship in the architecture page alongside the model-written diagrams: a Python call graph (who calls whom) and a data-flow graph (for each project class, which functions create it and which receive it), and `repowiki dataflow` exposes that data-flow view from the terminal; a Test Map page indexes which test files import which source files, so the structural picture stays correct even when the LLM-written parts come from cache.
 
 ## Related Projects
 

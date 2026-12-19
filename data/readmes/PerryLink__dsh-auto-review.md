@@ -6,13 +6,13 @@
 
 # dsh-auto-review
 
-当前版本 `0.16.1`。
+当前版本 `0.16.3`。
 
 **让第二个模型在审批链上替你裁决——人类零点击，危险操作零漏网。**
 
 面向 DeepSeek Harness 的第二模型 AI 审批插件：当动作越过沙箱边界，一个只读审查子代理读取证据并返回带理由的裁决，默认失败关闭。0.2.1+ 宿主开箱注册随包只读 Agent Preset；宿主不具备 preset 注册能力时自动降级为无工具审查，并在 `/auto-review status` 显式标注 `degraded: true`。
 
-最近对齐：DeepSeek Harness `dsh-v0.3.0-rc.3`（依赖图、测试套件与脚本模型的真实宿主合约测试，2026-12-17）；真实 provider 的审查器调用未跑。
+最近对齐：DeepSeek Harness `dsh-v0.3.0-rc.4`（依赖图、测试套件与脚本模型的真实宿主合约测试，2026-12-18）；真实 provider 的审查器调用未跑。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -113,6 +113,8 @@ dsh plugin --profile <name> add dsh-auto-review
    ```
 
 **卸载**：`dsh plugin --profile web remove dsh-auto-review`（或从 profile patch 删掉该行）。
+
+**3–5 分钟可复现 Demo**：[`docs/DEMO.md`](https://github.com/PerryLink/dsh-auto-review/blob/main/docs/DEMO.md) —— 安装/验证、脚本化真实宿主对一次 `bash` 提权的审查、预期裁决与其断言的事件/日志证据，以及该 Demo 不证明什么的限制。
 
 <details>
 <summary>从 DSH Desktop 市场安装</summary>
@@ -555,7 +557,7 @@ config:
 ## 已知限制
 
 - **仍在使用同步会话读取。** `sessionEvents` 优先调用已弃用的 `Session.snapshotEvents()`，而不是异步 `readEvents()`；决策/审计/status 路径尚未迁移。分阶段方案见 [`docs/session-events-migration.md`](docs/session-events-migration.md)。
-- **`dsh-eval` 仍使用旧 spine demo。** 独立的评估组合仍挂载 `@deepseek-ai/dsh-agent-spine-demo@0.1.1-rc.2`（通过 overrides 固定 0.3.0-rc.3 peers）；本轮改了 row id 并保留 built-bin smoke，但没有迁移到 0.3.0 原生 agent spine，也没有在 rc.2 上跑真实 eval case。
+- **`dsh-eval` 仍使用旧 spine demo。** 独立的评估组合仍挂载 `@deepseek-ai/dsh-agent-spine-demo@0.1.1-rc.2`（通过 overrides 固定 0.3.0-rc.4 peers）；本轮改了 row id 并保留 built-bin smoke，但没有迁移到 0.3.0 原生 agent spine，也没有在 rc.2 上跑真实 eval case。
 - **裁决缓存只对完全相同的参数重放。** 指纹是 `工作区 + 工具 + 参数` 的 SHA-256；归一化只排序对象键，**不剥离** `date`、`time`、`timestamp`、`uuid`、`nonce`、`requestId` 等任何字段（见 `src/cache.ts`）。仅参数格式/键顺序不同不会拆开同一动作；任何字段值不同（包括仅日期/时间不同）都不会命中同一缓存。
 - **两种不同的暴露面，两种不同的解法——彼此不能互相替代。** *注入式*上下文（工作区指令文件、第三方插件注入）会被重新注入到任何新建的 agent 会话中；宿主运行时上下文快照在 pre-step 之后被重新接纳，明确不在防火墙承诺范围内，因此在 `reviewerProvider: fork` 与 `reviewerProvider: spawn` 下抵达审查器的内容完全相同——同一请求下实测逐字节一致。关闭它的是 `agent/pre-step` 来源过滤，且在两种 provider 下都有效；**仅切换到 `spawn` 并不能阻止工作区指令进入审查器。** 另一方面，`fork` 会用委派会话已完成的回合为子会话播种：那段历史已经是子会话自己的日志，而不是进入某一步的消息，因此过滤无法触及，只有 `spawn` 能避免，两者之间由审查器提示词的“不可信记录”围栏作为缓解。在上述两次追踪中，播种并未产生额外消息，因此其实际影响尚未量化。默认 preset 路径因此要求 preset-capable provider（`spawn`），这同时避免了播种；但显式配置 `reviewerProvider: fork` 且不使用 preset 时，该暴露面仍按上述分析存在。
 - 审查器需要可用的 LLM 路由（默认继承）；没有路由时，每次审查都会按 `fallbackPolicy` 回退——绝不会静默放行。
@@ -574,7 +576,7 @@ config:
 
 ## 与其他 DSH 插件的互操作性
 
-已对照 **DSH `0.3.0-rc.3`**（依赖图与测试套件；真实宿主审查器 activation 仍待验证）与 2026-10-05 实测的高星插件集验证。
+已对照 **DSH `0.3.0-rc.4`**（依赖图与测试套件；真实宿主审查器路径由脚本化模型的合约测试覆盖，真实 provider 调用未跑）与 2026-10-05 实测的高星插件集验证。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 
@@ -595,11 +597,22 @@ config:
 
 静态证据：`dsh-plugin-doctor` 的 K10–K13 在本仓全部为 `pass`。
 
+### Trust Suite
+
+`dsh-auto-review` 是 PerryLink Trust Suite 的决策层。它写出仅日志的 `autoReview/verdict`（以及 `autoReview/rejection`）审计事件；同级插件无需代码耦合即可消费：
+
+- [dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)：在同一审批接缝上产出 `ask`；两者都挂载时，`dsh-auto-review` 负责回答这些 `ask`。
+- [dsh-audit-log](https://github.com/PerryLink/dsh-audit-log)：只追加的哈希链审计日志；默认 `autoIngest` 监听 `autoReview/verdict`（含 0.3.x 的 `plugin:` 记录拼写），供之后 `verify` 与导出。
+- [dsh-review-inbox](https://github.com/PerryLink/dsh-review-inbox)：面向 auto-review fallback 与权限规则 ask 的本地人工例外队列；它记录人的 approve/reject/supersede 决定，**不会**重放或批准工具调用本身。
+- [dsh-review-lenses](https://github.com/PerryLink/dsh-review-lenses)：审查视图滤镜（SQL 迁移、密钥泄露、IaC 风险、API 破坏），补充审查流程；不回写审批裁决。
+
+**闭环**：`permission-rules` 产出 ask → `auto-review` 给出裁决 → `review-inbox` 承载人工例外 → `audit-log` 保存证据链。各包独立安装且均为可选；`dsh-auto-review` 不导入、不启动也不依赖它们，本节不表示已完成经过认证的 GUI 端到端测试。各仓当前安装/发布状态请以其仓库为准。
+
 ## 兼容性
 
 | 方面 | 状态 |
 |---|---|
-| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.3`（依赖图、测试套件与脚本模型的真实宿主合约测试，2026-12-17；真实 provider 调用未跑）：`engines.dsh >=0.2.2-0 <0.4.0-0`；回归测试覆盖 0.3.x `agent-message` relay 与 fs-search 预设配置。 |
+| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.4`（依赖图、测试套件与脚本模型的真实宿主合约测试，2026-12-18；真实 provider 调用未跑）：`engines.dsh >=0.2.2-0 <0.4.0-0`；回归测试覆盖 0.3.x `agent-message` relay 与 fs-search 预设配置。 |
 | Node | `^24.22.3 \|\| >=26.13.1` |
 | 平台 | 全部（宿主 answerer；可选 Web 审查面板，依赖会话投影能力） |
 | 模型 | 任意生成式模型（审查器默认继承会话代理的路由；`reviewerModel` 可覆盖），或本机非生成式的 `Phocinae-Largha-150M-v1` 决策模型（`reviewerBackend: phocinae`） |

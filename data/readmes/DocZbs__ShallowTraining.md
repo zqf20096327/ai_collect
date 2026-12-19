@@ -30,16 +30,12 @@ The useful depth depends on the reward. If every sampled answer is wrong, a bina
 
 ### Image generation
 
-Shallow trains at one pass. All models run four passes on GenEval. [Table 13](https://doczbs.github.io/ShallowTraining/paper.pdf#page=14)
+Shallow trains with one pass per denoising step. We evaluate all models with four passes on GenEval. [Full results in Table 13](https://doczbs.github.io/ShallowTraining/paper.pdf#page=14)
 
 | Looped-DiT | Full | Shallow | Δ | Base |
 | :--- | ---: | ---: | ---: | ---: |
-| B/16 · seed 1 | 81.0 | **83.6** | +2.6 | 80.1 |
-| B/16 · seed 2 | 81.3 | **82.4** | +1.1 | 80.1 |
-| B/32 · seed 1 | 79.5 | **81.1** | +1.6 | 75.6 |
-| B/32 · seed 2 | 79.0 | **80.6** | +1.6 | 75.6 |
-
-The second B/16 run uses `1e-5` for Full and `3e-5` for Shallow. [Learning rates](https://doczbs.github.io/ShallowTraining/paper.pdf#page=13)
+| B/16 | 81.0 | **83.6** | +2.6 | 80.1 |
+| B/32 | 79.5 | **81.1** | +1.6 | 75.6 |
 
 <details>
 <summary><strong>Beyond GenEval</strong> · Six evaluations of the same checkpoints</summary>
@@ -161,6 +157,16 @@ Each model runs four passes. We choose the pretrained block (`B`) or the shallow
 
 DiT reports GenEval and Ouro reports seven-task mean accuracy. This experiment has its own Base evaluation. Ouro’s mixed patterns also use trained weights outside the recurrent block. [Interactive comparison](https://doczbs.github.io/ShallowTraining/#reuse-caption) · [Table 7a](https://doczbs.github.io/ShallowTraining/paper.pdf#page=7)
 
+### Where does the denoising prediction change?
+
+We give each model the same noisy input and compare its prediction with Base at the same inference depth. In the last row, the model trained with one pass still changes its prediction around the giraffe’s head after four and eight passes.
+
+<p align="center">
+  <a href=".github/readme/figure-4.webp"><img src=".github/readme/figure-4.webp" width="100%" alt="Figure 4. Each reference scene is followed by two sets of heatmaps for one-pass and eight-pass training. Each set shows differences from Base at one, four and eight inference passes."></a>
+</p>
+
+**Figure 4.** The left group shows one-pass training and the right group shows eight-pass training. Brighter areas indicate larger changes from Base. [Explore the heatmaps](https://doczbs.github.io/ShallowTraining/#prediction-change)
+
 ## Run an experiment
 
 Use Python 3.10+ and run commands from the repository root. Each guide covers the model weights, data and CUDA environment.
@@ -180,7 +186,7 @@ cd ShallowTraining
 
 1. [Set up Looped-DiT](shallow_training/image/README.md#setup) and [start the GenEval workers](shallow_training/image/README.md#start-geneval) in a separate detector environment.
 2. [Train Shallow](shallow_training/image/README.md#train-and-compare-depths) on the [8,842 prompts](data/geneval/train.jsonl). The default run saves `runs/shallow/checkpoint_00400.pt` after 400 updates. For the matched-time Full comparison, use `train_hours` from `runs/shallow/status.json` as the budget and evaluate the last saved Full checkpoint.
-3. Set `GENEVAL_METADATA` to the official held-out `evaluation_metadata.jsonl`. Compare early and late reuse with the same prompts and seeds. Add `BBBB` and `TTTT` to the loop for the Base and all-four rows in the table. Use fresh output directories.
+3. Set `GENEVAL_METADATA` to the official held-out `evaluation_metadata.jsonl`. Both runs use the same prompts and starting noise. Add `BBBB` and `TTTT` to the loop for the Base and all-four rows in the table. Use fresh output directories.
 
 ```bash
 for pattern in TTBB BBTT; do
@@ -189,7 +195,7 @@ for pattern in TTBB BBTT; do
     --text-encoder assets/flan-t5-large \
     --checkpoint runs/shallow/checkpoint_00400.pt \
     --prompts "${GENEVAL_METADATA:?Set GENEVAL_METADATA to the held-out JSONL}" \
-    --loops 4 --pattern "$pattern" --seed 0 \
+    --loops 4 --pattern "$pattern" \
     --out "runs/eval-$pattern"
 done
 ```

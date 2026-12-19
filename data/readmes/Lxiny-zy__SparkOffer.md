@@ -1,97 +1,137 @@
 # SparkOffer
 
-> **点燃你的 Offer：AI 驱动的面试训练与营销闭环。**
+**一个会记住你、跨会话持续追踪薄弱点的 AI 面试训练系统。**
 
+[![CI](https://github.com/Lxiny-zy/SparkOffer/actions/workflows/checks.yml/badge.svg)](https://github.com/Lxiny-zy/SparkOffer/actions/workflows/checks.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
-[![LangGraph](https://img.shields.io/badge/LangGraph-Powered-1C3C3C.svg)](https://www.langchain.com/langgraph)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C.svg)](https://www.langchain.com/langgraph)
 
-[English](README.en.md)
+简体中文 | [English](README.en.md)
 
----
+![SparkOffer](docs/images/landing.png)
 
-## 项目介绍
+## 在线体验
 
-SparkOffer 是一个面向技术岗求职者的 **AI 面试训练系统**。
+- 免登录演示展厅：**https://offer.lxinyer.com/demo**（页面数据均为脱敏的静态快照，不调用后端，不消耗模型额度）
+- 在线站点：https://offer.lxinyer.com（未开放公开注册）
 
-它解决的问题很具体：市面上的面试工具大多“答完即结束”——题目随机、反馈泛泛、下次再来又是从零开始。SparkOffer 把每一次训练都变成一次**可累积的能力建模过程**：AI 持续记录你的薄弱点、掌握度、思维模式与表达习惯，下一轮训练自动围绕你的短板展开，并按遗忘曲线安排复习。
+## 简介
 
-简而言之——**练得越多，AI 越懂你；越懂你，越能精准点燃你的下一个 Offer。**
+SparkOffer 面向技术岗求职者。它不把面试练习当成一次性问答，而是把每次训练串成一个跨会话的闭环：
 
----
-
-## 核心亮点
-
-### 1. 个性化出题引擎（三层信息融合）
-
-不是从固定题库随机抽题，而是在每一轮提问前融合三层上下文：
-
-```
-┌─ Layer 3 · 长期画像 ──────────────────────┐
-│  跨领域强弱项 · 思维模式 · 沟通风格        │
-├─ Layer 2 · 领域掌握度 ────────────────────┤
-│  0-100 掌握度 · 历史薄弱点 · 训练洞察      │
-├─ Layer 1 · 会话上下文 ────────────────────┤
-│  简历 · JD · 知识库 RAG · 最近 20 题去重   │
-└────────────────────────────────────────────┘
-              ↓ 注入 LangGraph 工作流
-        AI 面试官生成 10 道高度个性化的问题
+```text
+训练 → LLM 逐题评估 → 长期画像更新 → 记忆向量入库 → SM-2 复习调度 → 下一次出题融合历史上下文
 ```
 
-掌握度 0-30 主打概念辨析；30-60 进入场景应用；60-100 直接拉到系统设计与权衡分析。前 3 题精准命中历史薄弱点，再向新主题扩展。
+出题时会综合三类上下文：长期画像（强弱项、表达习惯）、领域掌握度与到期复习项，以及基于你自己知识库的检索结果（RAG）。练得越多，题目越贴近你当前真正的薄弱点。
 
-### 2. 训练 → 评估 → 画像更新 闭环
+## 核心特点
 
-每一次训练都不是孤立事件，而是一次可量化的能力迭代：
+### 🔁 跨会话训练闭环：每次练习都会被记住
 
-```
-作答 → 逐题打分 + 薄弱点提取
-     → 加权掌握度算法（confidence = 难度/5 × 得分/10）
-     → LLM 画像更新（Mem0 风格的 ADD / UPDATE / IMPROVE）
-     → 向量化记忆入库（语义检索历史洞察）
-     → SM-2 调度下一轮复习
-     → 下一次出题更精准
-```
+- 每道题由 LLM 评分并提取薄弱点，掌握度更新和 SM-2 复习排期由确定性代码完成。
+- 长期画像用两阶段合并（先抽取新发现，再逐条决定 ADD / UPDATE / NOOP）。薄弱点要**连续 3 次 ≥ 7 分**才算掌握。
+- 下次出题时，优先追问历史薄弱点和到期复习项，难度随掌握度自动调整。
 
-掌握度走的是**确定性算法**，不依赖 LLM 主观打分；画像走的是**LLM 智能合并**，避免重复堆叠、保持画像精炼。
+### 🎯 面向求职，而不是泛泛刷题
 
-### 3. 多场景训练入口
+- **简历深挖**：模拟面试按 5 个阶段推进，基于 LangGraph 状态机，可断点续接。面试官会追问简历中的说法（归属、指标、实现、架构取舍、业务结果）；**连续 2 轮拿不到新证据就止损换题**，不会原地车轮战。
+- **岗位匹配**：硬性门槛单独列出，不会被加分项抵消。差距分为表达缺口、证据缺口和真实能力缺口，不给出没有依据的"匹配度百分比"。
+- **知识卡片只基于原文**：知识库里找不到对应内容的知识点会标记为缺口，不用模型自由发挥来凑卡片。
 
-| 场景 | 用法 |
+### 🧑‍⚖️ 模型判断可以质疑，原始评分不会被篡改
+
+- 对模型判定的薄弱点有异议，可以标记质疑。被质疑的条目立即退出推荐、复习和后续出题的上下文。
+- 原始评分和历史记录保持不变，学习证据与模型评分分开存放。
+
+### 🔍 可复核的混合检索
+
+- Dense 向量与 BM25 双路召回，经 RRF 融合后按路重排。
+- 内置知识库以**共享种子 + 用户覆盖层（写时复制）**的方式提供：多个用户共用同一份只读种子索引，个人的修改和新增只影响自己。
+- 冻结检索评测基线入库（[`baseline.json`](backend/eval/reports/baseline.json)，55 条查询，top-k = 8）：**Hit@8 = 98.2%（54/55）**，Wilson 95% 置信下界 **90.4%**，**MRR = 0.8465**。指标下降或评测集漂移时，回归测试会失败。
+
+### 🤖 受控的教练 Agent
+
+- 单 Agent + **19 个工具**（17 个只读、1 个页面跳转、1 个创建训练）+ **7 套内置教练技能**。技能按需分层加载，不把所有说明一次性塞进系统提示词。
+- 每轮对话最多 **3 轮工具调用，每轮最多 4 次调用（2 个并发）**，技能资源有字符预算，每轮加载了哪些内容都有审计记录。
+- 工具按读 / 跳转 / 写分级，同一轮内不能既跳转页面又创建训练；未知工具默认按最高风险处理。
+
+### 🛠️ 能在小机器上稳定跑
+
+- Docker 默认配置按约 2 核 2 GB 的共享主机设计，容器内存上限为 backend 576 MiB / Qdrant 192 MiB / Redis 80 MiB / frontend 32 MiB。
+- 训练任务幂等、可回放；索引重建和记忆同步都有崩溃恢复。多个模型渠道按优先级自动切换，失败的渠道会自动冷却。
+- 内置运维诊断页，不依赖外部监控组件。每个请求都带 `request_id`，前端报错卡片可以直接对应到后端堆栈。
+- 提示词集中管理，静态前缀跨请求逐字节一致，便于命中网关的前缀缓存，并有专门的命中率统计。
+- 测试覆盖：1963 个后端 pytest 用例，63 个 Playwright 浏览器契约测试。
+
+## 功能
+
+| 模块 | 说明 |
 | --- | --- |
-| **弱点狙击站** | 选定领域，10 道动态生成的高针对性问题，难度随掌握度自适应 |
-| **实战模拟场** | LangGraph 状态机驱动：自我介绍 → 技术问题 → 项目深挖 → 反问 |
-| **岗位特训营** | 抽取 JD 重点，结合简历与知识库生成贴合岗位的题目 |
-| **知识训练场** | 知识库拆成记忆卡片，三档深度翻面强化，配合 SM-2 到期复习 |
-| **算法竞技场** | 题目收藏、错题回顾、AI 解题陪练 |
-| **问答演练场** | 自由追问任意技术点，好答案一键沉淀回知识库 |
+| **模拟面试** | 围绕你的简历分阶段推进（开场 → 自我介绍 → 技术问答 → 项目深挖 → 反问），基于 LangGraph 状态机，支持断点续接；会针对简历中的说法连续追问并核验证据 |
+| **专项训练** | 选定一个技术领域，按可用时间生成 5 / 10 / 15 道自适应题目，难度随掌握度调整，优先覆盖历史薄弱点和到期复习项 |
+| **岗位备战** | 粘贴目标岗位 JD，单独列出硬性门槛，区分表达、证据和真实能力三类缺口，并生成定向面试题 |
+| **知识训练场** | 从知识库原文抽取知识卡片，支持按领域抽卡和按简历锚点聚合出卡；按遗忘曲线安排复习 |
+| **成长报告** | 掌握度雷达、成长趋势、薄弱点证据；不认同的模型判断可以标记质疑，质疑项不再参与推荐和复习 |
+| **教练助手** | 悬浮侧栏助手，单 Agent + 工具调用，内置多套教练技能（岗位匹配、简历追问、学习计划等），执行轮数和调用数有上限 |
+| **知识库** | 内置 Python / Java / AI Agent 等领域的种子语料，可上传自己的文档；向量 + BM25 混合检索 |
+| **算法竞技场 / 问答演练场** | AI 解题陪练、错题收藏；围绕任意技术问题自由追问，优质问答可沉淀回知识库 |
+| **运维诊断** | 管理员面板：模型渠道状态、任务队列、索引重建、缓存命中、错误追踪（按 `request_id` 定位后端堆栈） |
 
-### 4. 双层知识增强（RAG）
+## 截图
 
-- **领域知识库**：LlamaIndex 索引你自己维护的 Markdown 知识文档，作为出题与评分的事实依据
-- **历史训练记忆**：训练产生的洞察（薄弱点、错误模式、改进建议）自动向量化入库，下次出题时语义检索召回
+| 首页 | 备战工作台 |
+| --- | --- |
+| ![首页](docs/images/home.png) | ![备战工作台](docs/images/workspace.png) |
+| **成长报告** | **知识训练场** |
+| ![成长报告](docs/images/profile.png) | ![知识训练场](docs/images/knowledge-training.png) |
+| **模拟面试（演示）** | **岗位备战（演示）** |
+| ![模拟面试](docs/images/demo-interview.png) | ![岗位备战](docs/images/demo-job-prep.png) |
+| **教练助手（演示）** | **知识卡片（演示）** |
+| ![教练助手](docs/images/demo-assistant.png) | ![知识卡片](docs/images/demo-knowledge.png) |
 
-### 5. 可观测的成长
+## 架构
 
-- 逐题评分 + 改进建议
-- 掌握度雷达图与趋势图
-- 跨领域强弱项对比
-- 长期画像（思维模式、沟通风格、习惯性问题）
-- 错题与高频题热区
+```mermaid
+flowchart LR
+    FE["前端<br/>React 19 · Vite · Tailwind v4"] --> API["FastAPI"]
+    API --> G["训练流程<br/>模拟面试（LangGraph）<br/>专项训练 · 岗位备战 · 复盘"]
+    API --> AS["教练助手<br/>单 Agent + 工具"]
+    G --> EV["评估与画像更新<br/>SM-2 复习调度"]
+    G --> RAG["混合检索<br/>Dense + BM25 → RRF → 重排"]
+    EV --> DB[("SQLite<br/>WAL")]
+    EV --> VS[("Qdrant / numpy<br/>记忆向量")]
+    RAG --> VS
+    RAG --> RD[("Redis<br/>检索缓存")]
+    API --> LLM["OpenAI 兼容<br/>LLM / Embedding / Reranker<br/>多渠道故障切换"]
+```
 
----
+- **后端**：FastAPI + LangGraph + LangChain + LlamaIndex。只有模拟面试是 LangGraph `StateGraph`（`SqliteSaver` 持久化），其余训练流程是显式的异步流水线。
+- **存储**：SQLite（WAL）保存会话、画像和任务状态；向量存储在 Docker 部署下默认用 Qdrant，本地直接运行时默认用 numpy；Redis 用作检索缓存。
+- **模型接入**：任意 OpenAI 兼容的 LLM / Embedding / Reranker 端点，可配置多个渠道，按优先级自动切换，失败渠道自动冷却。
+- **提示词**：集中在 `backend/prompts/`，静态前缀跨请求字节级一致，以命中网关前缀缓存。
+
+更多细节见 [docs/](docs/README.md)。
 
 ## 快速开始
 
-### 1. 配置环境变量
+### 准备
+
+- Docker 与 Docker Compose（推荐方式），或 Python 3.11 + Node.js 22
+- 一个 OpenAI 兼容的 LLM API，以及一个 Embedding API（Embedding 也可以在本地运行）
+
+### 1. 配置
 
 ```bash
+git clone https://github.com/Lxiny-zy/SparkOffer.git
+cd SparkOffer
 cp .env.example .env
 ```
 
-**模型配置必填**：LLM + Embedding（Embedding 必须二选一）。
+在 `.env` 中至少填写模型配置：
 
 ```env
 # LLM（任意 OpenAI 兼容端点）
@@ -99,110 +139,111 @@ API_BASE=https://your-llm-api-base/v1
 API_KEY=sk-your-api-key
 MODEL=your-model-name
 
-# Embedding
-EMBEDDING_BACKEND=api          # api | local
+# Embedding：api 或 local
+EMBEDDING_BACKEND=api
 EMBEDDING_API_BASE=https://your-embedding-api-base/v1
 EMBEDDING_API_KEY=sk-your-embedding-key
 EMBEDDING_API_MODEL=BAAI/bge-m3
 ```
 
-**Docker / 生产安全配置必填**：生产模式会拒绝空值、公开弱口令和不安全的跨域来源。以下值都是待替换的安全占位，不是可直接使用的默认凭据：
+启动后也可以在「设置」页面里管理模型渠道。
+
+### 2. 用 Docker 运行
+
+Docker 部署默认以生产模式启动，会拒绝空的或弱的安全配置。请在 `.env` 中补齐：
 
 ```env
 APP_ENV=production
-FRONTEND_BIND_ADDRESS=127.0.0.1
-JWT_SECRET=<独立生成的随机强密钥>
-DEFAULT_EMAIL=admin@sparkoffer.local
-DEFAULT_PASSWORD=<至少12字符的唯一强密码>
+JWT_SECRET=<随机强密钥，可用 openssl rand -hex 32 生成>
+DEFAULT_EMAIL=admin@example.com
+DEFAULT_PASSWORD=<至少 12 位的强密码>
 ALLOW_REGISTRATION=false
-CORS_ALLOW_ORIGINS=https://app.example.com
-QDRANT_API_KEY=<另一份独立生成的随机强密钥>
+CORS_ALLOW_ORIGINS=https://your-domain.example
+QDRANT_API_KEY=<另一份随机强密钥>
 ```
-
-可用 `openssl rand -hex 32` 分别生成 `JWT_SECRET` 和 `QDRANT_API_KEY`。HTTPS 证书、宿主反向代理、可信代理链和完整生产检查见 [DEPLOYMENT.md](DEPLOYMENT.md)。
-
-### 2. Docker 启动（推荐）
 
 ```bash
 docker compose up -d --build
 ```
 
-Compose 只把前端 HTTP 监听绑定到宿主回环地址 `127.0.0.1:9000`，供宿主 Nginx/Caddy/负载均衡器反代；它不是浏览器的生产访问入口。配置 TLS 后请访问 `https://你的域名`，不要把 9000 暴露到公网或直接访问该明文监听。完整步骤见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+前端默认只监听宿主机 `127.0.0.1:9000`，后端只在容器内网暴露。对外访问请在前面放一个 Nginx / Caddy 反向代理并配置 HTTPS，详见 [DEPLOYMENT.md](DEPLOYMENT.md)。
 
-### 3. 手动启动
+### 3. 本地开发
 
-后端：
+后端（在仓库根目录）：
+
 ```bash
 pip install -r requirements.txt
-# 如需本地 embedding：pip install -r requirements.local-embedding.txt
+# 使用本地 Embedding 时：pip install -r requirements.local-embedding.txt
 uvicorn backend.main:app --reload --port 8000
 ```
 
 前端：
+
 ```bash
 cd frontend
 npm install
-npm run dev    # http://localhost:5173
+npm run dev        # http://localhost:5173
 ```
 
----
+本地开发时请在 `.env` 中设置 `APP_ENV=development`（开发模式下不安全的配置只给出警告，不会拒绝启动），并给 `DEFAULT_PASSWORD` 设一个密码。首次启动会用 `DEFAULT_EMAIL` / `DEFAULT_PASSWORD` 创建默认账号。
 
-## 技术栈
+### 测试
 
-| 层 | 技术 |
-| --- | --- |
-| 后端 | FastAPI · LangChain · LangGraph · LlamaIndex |
-| 前端 | React 19 · React Router v7 · Vite · Tailwind CSS v4 |
-| 存储 | SQLite · 用户隔离目录 · 向量化长期记忆 |
-| 向量库 | Qdrant（Docker 部署默认）/ numpy（本地开发默认） |
-| 认证 | JWT · bcrypt |
-| LLM | 任意 OpenAI 兼容 API |
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/
 
----
+cd frontend
+npm run lint
+npm run build
+npm run test:browser   # Playwright 浏览器契约测试，需先 npx playwright install chromium
+```
 
 ## 项目结构
 
 ```text
 SparkOffer/
 ├── backend/
-│   ├── main.py                # FastAPI 入口
-│   ├── auth.py                # JWT + bcrypt 鉴权
-│   ├── memory.py              # 长期画像（Mem0 风格）
-│   ├── vector_memory.py       # 向量化历史洞察
-│   ├── indexer.py             # LlamaIndex 知识库索引（manifest 增量重建）
-│   ├── spaced_repetition.py   # SM-2 复习调度
-│   ├── graphs/                # LangGraph 工作流
-│   │   ├── resume_interview.py
-│   │   ├── job_prep.py
-│   │   ├── topic_drill.py
-│   │   └── review.py
-│   ├── prompts/               # 角色提示词
-│   ├── routers/               # FastAPI 路由
-│   └── storage/               # SQLite 持久化
-├── frontend/src/
-│   ├── pages/                 # Home/Interview/Profile/Knowledge/...
-│   ├── components/            # UI 与图表
-│   └── api/                   # API 客户端
-├── data/                      # 运行时数据（用户目录 gitignored）
-│   ├── topics.example.json
-│   ├── knowledge/             # 共享领域知识文档
-│   └── users/{user_id}/       # 每用户隔离：简历/画像/知识库/索引
+│   ├── main.py              # FastAPI 入口与生命周期
+│   ├── graphs/              # 训练流程：模拟面试、专项训练、岗位备战、复盘、混合检索
+│   ├── prompts/             # 所有 LLM 提示词与角色卡
+│   ├── routers/             # API 路由（按领域划分）
+│   ├── storage/             # SQLite 仓储
+│   ├── assistant*.py        # 教练助手：工具、策略、执行循环、技能加载
+│   ├── assistant_skills/    # 内置教练技能
+│   ├── memory.py            # 长期画像更新
+│   ├── vector_memory.py     # 记忆向量
+│   ├── indexer.py           # 知识库索引
+│   ├── seed_knowledge.py    # 共享种子知识库（写时复制视图）
+│   └── spaced_repetition.py # SM-2 复习调度
+├── frontend/src/            # React 前端（pages / features / components / api）
+├── data/knowledge/          # 内置种子知识库
+├── tests/                   # 后端测试
+├── docs/                    # 架构与设计文档
+├── deploy/                  # 部署相关示例配置
 ├── docker-compose.yml
-├── requirements.txt
-└── .env.example
+└── DEPLOYMENT.md
 ```
 
----
+## 文档
 
-## 适合谁
+- [docs/architecture.md](docs/architecture.md) — 模块地图、训练链路、检索管线与关键常量
+- [docs/design/](docs/README.md) — 模型配置、知识卡片、共享种子与混合检索、教练助手、提示词架构
+- [DEPLOYMENT.md](DEPLOYMENT.md) — Docker 部署、反向代理与 TLS、备份与健康检查
 
-- 准备后端、算法、AI 应用、Agent、RAG 等技术岗位面试的求职者
-- 已经刷过很多题，但缺乏“连续性 + 复盘闭环”的人
-- 想围绕自己的简历项目和目标 JD 做定向训练的人
-- 想长期跟踪能力曲线，而不是做一次性问答的人
+## 参与贡献
 
----
+欢迎提交 Issue 和 Pull Request。开始之前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。
 
-## License
+发现安全问题请不要公开提 Issue，按 [SECURITY.md](SECURITY.md) 私下报告。
 
-MIT
+## 致谢
+
+本项目最初基于 [TechSpar](https://github.com/AnnaSuSu/TechSpar) 2026-03-25 版本（当时以 MIT 许可证发布）开发，感谢原作者的开源工作。相关版权与许可声明见 [NOTICE](NOTICE)。
+
+## 许可证
+
+[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0-only）。
+
+你可以自由使用、修改和分发本项目，包括商业用途；但如果你修改后通过网络向他人提供服务，必须以同一许可证公开你的完整源代码。第三方代码的许可声明见 [NOTICE](NOTICE)。

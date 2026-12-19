@@ -20,6 +20,22 @@ AI makes every Compilm film, with whatever gives the best result: code, Blender,
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://www.youtube.com/shorts/7yLATkzsqY4"><img src=".github/readme/eyes.gif" width="100%" alt="An eye opens in a palm, a girl's eye widens, and the moon opens into an eye in a sky full of eyes"></a>
+      <h3>Eyes <sub>· 46 s · anime horror</sub></h3>
+      She scratches an itch in her palm, and it opens and looks at her. A vertical short that loops, with no dialogue and nothing bloody. It has flashing images.<br><br>
+      <b>Made by</b> Claude Fable 5.2 · <b>Stack</b> Three.js, GLSL + Python<br>
+      <a href="https://www.youtube.com/shorts/7yLATkzsqY4">▶ Watch on YouTube</a> · <a href="films/eyes">Code</a> · <a href="https://compilm.com/films/eyes/">About the film</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.youtube.com/shorts/dfDwRoJUsfs"><img src=".github/readme/freefall.gif" width="100%" alt="Pip flies with a ginger kitten and crashes a pigeon wedding"></a>
+      <h3>Free Fall <sub>· 60 s · cartoon</sub></h3>
+      Pip has never flown before. The kitten doesn’t know that. A vertical short with no dialogue and an original orchestral score.<br><br>
+      <b>Made by</b> GPT-6.3 Astra Fast · <b>Stack</b> Three.js, GLSL + Python<br>
+      <a href="https://www.youtube.com/shorts/dfDwRoJUsfs">▶ Watch on YouTube</a> · <a href="films/freefall">Code</a> · <a href="https://compilm.com/films/freefall/">About the film</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://youtu.be/iBwZL4NNGSI"><img src=".github/readme/anyway.gif" width="100%" alt="…anyway in motion"></a>
       <h3>…anyway <sub>· 21 s · anime meme</sub></h3>
       A crystal from space turns a giant ape into a screaming, golden anime hero. A bored giant lizard flicks him out to sea. Vertical, 9:16.<br><br>
@@ -62,13 +78,13 @@ AI makes every Compilm film, with whatever gives the best result: code, Blender,
   </tr>
 </table>
 
-Every film's sound comes from ElevenLabs, and ffmpeg makes the final encode. Each film's folder has a README that explains how to build and render it.
+The first five films use ElevenLabs for sound. Free Fall has a [score written in Python](films/freefall/music) and synthesised effects alongside eight reworked clips from earlier films. The sound of Eyes is [synthesised in Python](films/eyes/sound), apart from five short recordings from four. Each film’s folder explains how to render it and encode the result with FFmpeg.
 
 ## 🧪 How a film is made
 
-- **AI does the making.** AI models write the code, build the sets and characters, and make the images, video, voices and music, with whichever tools give the best result. The films so far (blink, satellite, seed, four and …anyway) were made entirely in code: Python driving Blender, or Three.js.
+- **AI does the making.** The first five originals were made entirely in code, with Python driving Blender or JavaScript driving Three.js. Free Fall combines 3D animation with four AI-generated [background paintings](films/freefall/art/plates.md). Every picture in Eyes is [drawn in code](films/eyes#inside-the-shots), with no image files or 3D models.
 - **One clock.** Every frame is a function of its time: shots, cameras, acting, light and sound all read the same timeline, so any frame can be rendered on its own.
-- **Open source.** Every original film can be built again from this repository, changed like software, and read line by line. Downloads are kept to a minimum and listed with each film: fonts, the Three.js library (for seed and …anyway) and, for …anyway, surface textures from Poly Haven (CC0).
+- **Open source.** You can rebuild and change every original film from this repository. Each film lists the downloads it needs, such as fonts, Three.js, Poly Haven textures for …anyway and orchestral samples for Free Fall.
 
 The details, with excerpts from the code, are on the website: [How it's made](https://compilm.com/how/) (for example [the mirror in four](https://compilm.com/how/four-the-mirror/) or [a maple grown through a thousand years](https://compilm.com/how/seed-tree-through-a-thousand-years/)).
 
@@ -89,6 +105,8 @@ Book on the website, email apoorvdarshan@gmail.com, or hire us on [Upwork](https
 
 | Folder | What it is |
 | --- | --- |
+| [`films/eyes`](films/eyes) | Eyes: the eye shader, the cel-animated hands, the girl and her sets, the shot timing, the finishing pass, the renderer, the synthesised score and sound effects. |
+| [`films/freefall`](films/freefall) | Free Fall: the characters, sets, shaders, painting prompts, shot timing, renderer, orchestral score and sound effects. |
 | [`films/anyway`](films/anyway) | …anyway: the town, the sea, the ape and the lizard, the effects, the cameras, the finish and the lettering, each piece in its own module; the renderer and the soundtrack. |
 | [`films/four`](films/four) | four: the character, the lift, the layered renderer, the compositor, the Japanese voices, the mix and the subtitles. |
 | [`films/seed`](films/seed) | seed: the film is in [`three/`](films/seed/three), drawn with Three.js; the folder above holds the first draft built in Blender, and the sound. |
@@ -135,7 +153,7 @@ Every Compilm original is open source:
 
 - **Code** (the films' scripts and shaders, and the website's source): [MIT](LICENSE).
 - **Films** (the videos, stills, sound, music and artwork in this repository and on compilm.com): [CC BY 4.0](LICENSE-FILMS.md). Share and remix them, with credit to Compilm.
-- **Other people's work** keeps its own licence: the fonts under the SIL Open Font License (JetBrains Mono and Instrument Sans in `films/blink/LICENSES/` and `site/public/fonts/`, and the fonts in `films/anyway/assets/fonts/`, each next to its licence) and …anyway's textures from Poly Haven (CC0).
+- **Other people's work** keeps its own licence: the fonts under the SIL Open Font License (JetBrains Mono and Instrument Sans in `films/blink/LICENSES/` and `site/public/fonts/`, and the fonts in `films/anyway/assets/fonts/`, each next to its licence), …anyway's textures from Poly Haven (CC0) and Free Fall's [VSCO 2 CE recordings](films/freefall/music) (CC0).
 
 Client commissions are not in this repository and are not covered by these licences.
 

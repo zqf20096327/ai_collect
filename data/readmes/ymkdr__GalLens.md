@@ -6,6 +6,12 @@ Windows 上的 Galgame 屏幕实时汉化工具：截取游戏画面 → 本地 
 
 ![界面](docs/screenshot.png)
 
+![大屏布局](docs/screenshot-wide.png)
+
+![服务与术语](docs/service.png)
+
+![窗口壁纸](docs/wallpaper.png)
+
 ![效果](docs/demo.png)
 
 ## 下载
@@ -29,6 +35,8 @@ Windows 上的 Galgame 屏幕实时汉化工具：截取游戏画面 → 本地 
 - **术语表**：随请求发送，按游戏保存；支持自动积累与手动编辑
 - **字幕历史**：`Alt+H` 查看本次运行中最近的原句与译文
 - **深色界面**：统一的控件样式与卡片层级，完整支持键盘焦点与悬停反馈
+- **两页工作台**：顶部切换「翻译工作台」与「服务与术语」（各自独立滚动）；工作台直接列出常用快捷键，大屏时内容限宽 1220 DIP 居中
+- **窗口壁纸**：本地图片或 GIF 动图当主窗口背景，可调虚化与暗化；窗口隐藏时暂停动画
 - **字幕可调**：字体、字号、颜色、描边、背景不透明度，可自由拖动
 - **托盘常驻**：点 X 收进托盘，翻译不中断
 - 单文件 exe，约 25 MB
@@ -81,6 +89,8 @@ build.cmd
 
 ## 使用
 
+主界面顶部有两个页签：「翻译工作台」集中游戏窗口、识别与译文、字幕外观、窗口背景和快捷键；「服务与术语」是独立配置页，放翻译服务与术语表。两页共用底部操作条。
+
 1. 游戏设置为**窗口化**或**无边框窗口**（独占全屏截不到图）
 2. 选游戏窗口 → 框选台词区域
 3. 填接口地址 / API Key / 模型 → 开始翻译
@@ -113,13 +123,14 @@ build.cmd
 
 ```
 GalLens/
-├── src/GalLens/          # 应用本体（WPF，19 个 .cs/.xaml 文件约 3600 行）
+├── src/GalLens/          # 应用本体（WPF，20 个 .cs/.xaml 文件约 4040 行）
 │   ├── ScreenCapture.cs  # 窗口截图（PrintWindow + BitBlt 兜底）
 │   ├── OcrService.cs     # Windows OCR 封装
 │   ├── TextUtil.cs       # OCR 结果清洗与质量判定
 │   ├── Translator.cs     # OpenAI 兼容流式客户端（文本 / 图像）
 │   ├── Pipeline.cs       # 主循环：指纹 → 稳定判定 → 翻译 → 兜底
 │   ├── OverlayWindow.cs  # 透明字幕层
+│   ├── WallpaperController.cs # 窗口背景壁纸（图片/GIF、虚化）
 │   ├── TrayIcon.cs       # 系统托盘
 │   └── ...
 ├── tests/                # 五个测试工程（E2E / Probe / TransTest / Shot / LiveTest）

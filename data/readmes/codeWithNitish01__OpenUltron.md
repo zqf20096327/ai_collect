@@ -65,7 +65,7 @@ If you want AI that works for you and not for a subscription, **a ⭐ is how mor
 | | OpenAI Skydive | **Open Ultron** |
 |---|---|---|
 | Price | Paid ChatGPT Pro or Business Premium plan | **Free** |
-| Runs on | macOS (Windows "soon") | **Windows 10/11** |
+| Runs on | macOS and Windows | **Windows 10/11** |
 | Region limits | Pro: not yet in the EEA, UK or Switzerland | **None from us** |
 | Open source | No | **Yes, Apache 2.0** |
 | Works without internet | Not stated | **The voice assistant does** (local model). Pilot needs a model to plan clicks. |
@@ -144,7 +144,7 @@ Full write-up: [SECURITY-ASSESSMENT.md](SECURITY-ASSESSMENT.md). Found a vulnera
 
 | | |
 |---|---|
-| OS | Windows 10/11 for the desktop orb, Pilot and PC control. The server, CLI and HUD also run on macOS/Linux. |
+| OS | Windows 10/11 for the desktop orb, Pilot and most PC control (opening apps by name also works on macOS). The server, CLI and HUD also run on macOS/Linux. |
 | Python | 3.11 – 3.13 |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | Python package manager |
 | [Node.js](https://nodejs.org) 22+ | HUD frontend + OmniRoute |

@@ -198,6 +198,7 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 
 ### Mechanical CAD (MCAD) MCP Servers
 - <img src="https://github.com/contextform.png?size=40" width="22" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
+- <img src="https://github.com/tjwnsdhfz.png?size=40" width="16" valign="middle">&nbsp; [DatumGuard](https://github.com/tjwnsdhfz/datumguard) - Local Python MCP server that reopens plate DXFs to check hole positions and diameters against design requirements.
 - <img src="https://github.com/neka-nat.png?size=40" width="22" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.
 - <img src="https://github.com/shinobi81.png?size=40" width="22" valign="middle">&nbsp; [fusion360-mcp-server](https://github.com/shinobi81/fusion360-mcp-server) - Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM.
 - <img src="https://github.com/mst-sg.png?size=40" width="22" valign="middle">&nbsp; [mst-cad-mcp](https://github.com/mst-sg/mst-cad-mcp) - MIT-licensed TypeScript MCP server (13 tools) for offline DXF/STEP inspection, STEP duplicate audit, SEMI F78 IGS catalog, STEP-to-SolidWorks feature tree, CNC DFM and 3D dedup.

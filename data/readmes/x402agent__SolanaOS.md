@@ -31,6 +31,16 @@ routes, including chat, threads, staged intents and provider adapters. The Go
 daemon and web/native interfaces remain active;
 this is not yet a complete Lean replacement.
 
+**December 18 milestone:** The Lean CLI, regression and parity checks passed
+on macOS after rebuilding with Apple's linker; the generated inventory passed
+after refresh. The native Lean control API matched the Go reference in **58/58
+HTTP cases**. The pinned lean-svm build produced a **1,264-byte sBPF v3 Counter
+ELF** with lowering, optimization and refinement certificates, and the pinned
+Lean Solana Client `lsc` build passed.
+
+These are local checks, not certification of the full SolanaOS runtime,
+validator readiness, or evidence of an on-chain deployment.
+
 See [Lean setup, smoke tests, and migration coverage](lean/README.md) for pinned
 toolchains, the `lean-svm`, `lean-prover`, and `lean-solana-client` integrations,
 and the remaining work. With the documented prerequisites installed, run from
@@ -2012,24 +2022,4 @@ Resources: `solanaos://soul`, `solanaos://skills`, `solanaos://tools`, `solanaos
 
 Exposes wallet vault operations directly to AI agents.
 
-```json
-{
-  "mcpServers": {
-    "agent-wallet": {
-      "command": "npx",
-      "args": ["tsx", "services/agent-wallet/mcp/index.ts"],
-      "env": {
-        "WALLET_API_URL": "http://localhost:8421/v1",
-        "WALLET_API_KEY": ""
-      }
-    }
-  }
-}
 ```
-
-Tools: `create_wallet`, `list_wallets`, `get_balance`, `transfer`, `transfer_token`, `sign_message`, `pause_wallet`, `unpause_wallet`, `deploy_sandbox`, `teardown_sandbox`, `privy_create_wallet`, `privy_sign`, `privy_send`
-
-### Docker
-
-```bash
-docker build -f services/agent-wallet/Dockerfile -t agent-wallet .

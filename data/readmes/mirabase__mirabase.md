@@ -134,9 +134,9 @@ Mirabase is an open-source context system for AI agents, licensed under Apache-2
 - **In code, with a Cloud key.** Use the [REST API or an SDK](docs/sdks.md).
 - **On your own machine.** Run it yourself, below.
 
-To try a write, version history and search without a model key, [run one Docker container](#run-it-in-one-container). To set up a coding assistant, [let your agent install the starter](#let-your-agent-set-it-up).
+**Coming from another memory system?** [Move your memories, conversations and documents over with one command](#migrate).
 
-**Coming from Mem0, Zep, Letta or Hindsight?** [Bring your data with one command](#migrate).
+To try a write, version history and search without a model key, [run one Docker container](#run-it-in-one-container). To set up a coding assistant, [let your agent install the starter](#let-your-agent-set-it-up).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/quickstart-flow-en-dark.svg">
@@ -151,12 +151,35 @@ To try a write, version history and search without a model key, [run one Docker 
 | API address | `http://127.0.0.1:4010` | `https://api.mirabase.io` |
 | Good for | Full data control: from the local Docker quickstart to production on one server, on Kubernetes or in your own cloud account ([Deploy](#deploy)) | Using Mirabase without running a server |
 
+<a id="migrate"></a>
+### Migrate from Mem0, Zep, Letta, Hindsight and more
+
+`@mirabase/migrate` reads the export on your disk. It never contacts the other service or asks for its credentials. It shows exactly what it will write, and imports it when you add `--apply`. It never mixes two end users in one Space (`--space-per-user` gives each their own), carries source ids, categories and original times onto every item, and reads a sample back from Mirabase when it finishes.
+
+```bash
+npx @mirabase/migrate mem0 memories.json            # prints the plan; nothing is sent
+npx @mirabase/migrate mem0 memories.json --apply    # imports it into the account of MIRABASE_API_KEY
+```
+
+| From | You bring | Command | Mirabase keeps |
+| --- | --- | --- | --- |
+| Mem0 (Platform or open source) | memory lists, vector-store dumps | `npx @mirabase/migrate mem0 memories.json` | every memory under its user, agent, app or run, with categories and dates |
+| Zep, Graphiti | threads, facts, episodes | `npx @mirabase/migrate zep thread.json edges.json` | conversations with their times, current facts as memories, documents as text |
+| Letta | memory directory, agent backup or agent file | `npx @mirabase/migrate letta agent.af` | memory files as files with their folders, conversations, archival passages |
+| Hindsight | bank archive, pages | `npx @mirabase/migrate hindsight bank.zip` | original documents, sessions as conversations, pages as files |
+| MemOS, LangGraph and LangMem stores | memory dumps, store rows | `npx @mirabase/migrate memos textual_memory.json` | memories, preferences, structured profiles as files |
+| Supermemory, Cognee | saved lists, export folders | `npx @mirabase/migrate cognee ./export` | current memories, documents, episodes as conversations |
+| ChatGPT, Claude | your data export | `npx @mirabase/migrate chatgpt export.zip` | every conversation with its dates, custom instructions, project documents |
+| Anything else | JSON Lines | `npx @mirabase/migrate generic export.jsonl` | memories, conversations and documents |
+
+Run it again whenever the source has grown: new memories and messages are added, memories edited in the source (rows that carry an id) are corrected in place, and nothing is written twice. **What you gain in Mirabase:** imported documents and conversations become versioned files, and every memory distilled from them cites the file version and sentence it came from and follows the file when it changes. Node.js 22 or later. [Formats, export steps and options](integrations/migrate/) · [docs](https://mirabase.io/developers/integrations)
+
 ### Let your agent set it up
 
 Open your coding agent in an empty directory and paste this prompt. Any agent that can run shell commands works: Claude Code, Codex, Cursor, Gemini CLI and others.
 
 ```text
-Run git clone --branch v0.11.4 --depth 1 https://github.com/mirabase/mirabase.git, change
+Run git clone --branch v0.11.8 --depth 1 https://github.com/mirabase/mirabase.git, change
 into the new mirabase directory and
 read AGENTS.md. Set up Mirabase on this machine as its section "If you were asked to set
 Mirabase up for someone" describes: check the prerequisites, start the starter stack with
@@ -171,20 +194,6 @@ Explain each step; if a command fails, stop and explain why.
 ```
 
 The agent creates a dedicated, limited key for your MCP client. Restart the client, or start a new session, to load Mirabase.
-
-<a id="migrate"></a>
-### How do I migrate from Mem0, Zep, Letta or Hindsight?
-
-One command per source moves your data from Mem0, Zep, Letta or Hindsight into Mirabase and keeps memories, conversations and original documents. `@mirabase/migrate` previews the export on your disk before it writes anything; add `--apply` to import it. It needs no connection to the other service and none of its credentials, and running it again skips what it has already imported.
-
-```bash
-npx @mirabase/migrate mem0 memories.json           # every memory, under its user or agent
-npx @mirabase/migrate zep thread.json edges.json   # conversations with their times, and the facts that still hold
-npx @mirabase/migrate letta agent.af               # memory blocks as files, the conversation, archival passages
-npx @mirabase/migrate hindsight bank.zip           # every document's original text under its bank (--facts: its facts as memories)
-```
-
-**What you gain in Mirabase:** imported documents and conversations become versioned files, and every memory extracted from them cites the file version and sentence it came from and follows the file when it changes. Needs Node.js 22 or later. See [what each source keeps and how to resume an import](integrations/migrate/), or the [docs](https://mirabase.io/developers/integrations).
 
 ### Run the installer
 
@@ -207,7 +216,7 @@ The first start pulls the engine image (about 600 MB) and downloads a small embe
 The engine image is also published on Docker Hub as [`mirabase/mirabase-engine`](https://hub.docker.com/r/mirabase/mirabase-engine), for the releases whose notes say "Also on Docker Hub". To run the starter with the image from Docker Hub, run this in the `mirabase` directory:
 
 ```bash
-echo 'MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.4' >> .env
+echo 'MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.6' >> .env
 docker compose -f compose.quickstart.yml up -d --wait
 ```
 
@@ -230,18 +239,18 @@ Then connect an agent and open the console, from the `mirabase` directory:
 To try Mirabase with one command, the [`mirabase/mirabase`](https://hub.docker.com/r/mirabase/mirabase) all-in-one image runs the engine, the database and a small embedding model in one container:
 
 ```bash
-docker run -d --name mirabase -p 127.0.0.1:4010:4010 -v mirabase-data:/var/lib/mirabase mirabase/mirabase:0.11.3
+docker run -d --name mirabase -p 127.0.0.1:4010:4010 -v mirabase-data:/var/lib/mirabase mirabase/mirabase:0.11.6
 docker logs -f mirabase                                               # wait for "Mirabase is ready", then Ctrl-C
 docker exec mirabase node /app/dist/starter/main.js demo
 ```
 
-This example uses the `0.11.3` all-in-one image, the newest one on Docker Hub; newer engine releases are on the [releases page](https://github.com/mirabase/mirabase/releases/latest). A release that publishes the image says so in its notes (“All-in-one image”), and this line moves to that version then.
+This example uses the `0.11.6` all-in-one image, the newest one on Docker Hub; newer engine releases are on the [releases page](https://github.com/mirabase/mirabase/releases/latest). A release that publishes the image says so in its notes (“All-in-one image”), and this line moves to that version then.
 
 The first start downloads the embedding model (610 MiB) into the volume. The demo writes and edits `/demo/launch.md`; step 4 shows the edited version and “We ship the Quokka release on Monday.” Connect a language model to run the memory and answer steps as well.
 
 Stop it with `docker stop -t 90 mirabase` to give it time for a clean shutdown; the data volume stays. A clean shutdown can take about 30 seconds, and Docker's default of 10 seconds can end the container with exit code 137, after which the database recovers from its log at the next start. `--stop-timeout 90` on `docker run` sets the same wait for every `docker stop`.
 
-Use this image for local development and evaluation, and the full stack for production ([Deploy](#deploy)). To add a model, [pass the model settings on docker run](docs/self-hosting.md#the-all-in-one-image) and reuse the same volume; the `setup-models.sh` hint in the 0.11.3 demo applies to Compose. If you need the SDK or CLI, load the root key in a separate administration shell. Keep it out of agent configurations.
+Use this image for local development and evaluation, and the full stack for production ([Deploy](#deploy)). To add a model, [pass the model settings on docker run](docs/self-hosting.md#the-all-in-one-image) and reuse the same volume. If you need the SDK or CLI, load the root key in a separate administration shell. Keep it out of agent configurations.
 
 ```bash
 eval "$(docker exec mirabase /opt/mirabase/all-in-one/start.sh env)"
@@ -330,13 +339,13 @@ For memory across sessions in Claude Code, the [mirabase/skills](https://github.
 Or start from a clone: clone the release, start the engine and database, load the API URL and key into your shell, and run the demo:
 
 ```bash
-git clone --branch v0.11.4 --depth 1 https://github.com/mirabase/mirabase.git && cd mirabase
+git clone --branch v0.11.8 --depth 1 https://github.com/mirabase/mirabase.git && cd mirabase
 docker compose -f compose.quickstart.yml up -d --wait
 eval "$(docker compose -f compose.quickstart.yml exec -T engine node dist/starter/main.js env)"
 docker compose -f compose.quickstart.yml exec engine node dist/starter/main.js demo
 ```
 
-The clone is of the release tag, so the starter pulls that release's published image. To change the code, clone `main` instead (leave out `--branch` and `--depth`). `main` usually names the published image of the latest release as well; while a new release is being published, it names that release's image before the image exists, and Compose then builds the engine from the checkout. To run the engine built from your checkout, set `MIRABASE_IMAGE=mirabase-engine:local` and add `--build` to the `up` line. The build takes about 6 to 15 minutes, depending on the machine and the network, and needs 12 GB of disk and 6 GiB of memory. To pull the image from Docker Hub instead, set `MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.4` (as shown above), or a later version if [Docker Hub lists one](https://hub.docker.com/r/mirabase/mirabase-engine/tags).
+The clone is of the release tag, so the starter pulls that release's published image. To change the code, clone `main` instead (leave out `--branch` and `--depth`). `main` usually names the published image of the latest release as well; while a new release is being published, it names that release's image before the image exists, and Compose then builds the engine from the checkout. To run the engine built from your checkout, set `MIRABASE_IMAGE=mirabase-engine:local` and add `--build` to the `up` line. The build takes about 6 to 15 minutes, depending on the machine and the network, and needs 12 GB of disk and 6 GiB of memory. To pull the image from Docker Hub instead, set `MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.6` (as shown above), or a later version if [Docker Hub lists one](https://hub.docker.com/r/mirabase/mirabase-engine/tags).
 
 </details>
 
@@ -413,6 +422,7 @@ Stop the starter with `docker compose -f compose.quickstart.yml down` (add `-v` 
 
 - **Get started**
   - [Quickstart](#quickstart)
+    - [Migrate from another memory system](#migrate)
     - [Let your agent set it up](#let-your-agent-set-it-up)
     - [Run the installer](#run-the-installer)
     - [Run it in one container](#run-it-in-one-container)
@@ -456,7 +466,7 @@ Stop the starter with `docker compose -f compose.quickstart.yml down` (add `-v` 
 | --- | --- | --- |
 | TypeScript | `npm install @mirabase/sdk` | [TypeScript SDK](docs/sdks.md#typescript) |
 | Python | `pip install mirabase` | [Python SDK](docs/sdks.md#python) |
-| Go | `go get github.com/mirabase/mirabase/sdk-go@v0.11.5` | [Go SDK](docs/sdks.md#go) |
+| Go | `go get github.com/mirabase/mirabase/sdk-go@v0.11.8` | [Go SDK](docs/sdks.md#go) |
 | CLI (macOS, Linux) | `brew tap mirabase/tap && brew trust --tap mirabase/tap && brew install mirabase/tap/mirabase` or `npm install -g @mirabase/cli` | [CLI](docs/sdks.md#cli) |
 
 On Debian, Ubuntu or Homebrew Python, install the SDK in a virtual environment (PEP 668): `python3 -m venv .venv && . .venv/bin/activate && pip install mirabase`.
@@ -555,7 +565,7 @@ Request bodies differ by operation: search takes `query`, the Context Compiler t
 | Make your first calls from TypeScript, Python or curl | [docs/quickstart.md](docs/quickstart.md): write a file, find it with a search, get an answer that cites it, connect an agent over MCP |
 | Follow a longer walk-through | [docs/walkthrough.md](docs/walkthrough.md): write a file, edit it safely, read its history, work on a branch, search, ask a question |
 | Run it on your own infrastructure | [Self-hosting](docs/self-hosting.md) |
-| Move from Mem0, Zep, Letta or Hindsight | [One command per source](#migrate) with [@mirabase/migrate](integrations/migrate/): it imports the export on your disk and keeps memories, conversations and original documents |
+| Move from Mem0, Zep, Letta, Hindsight and more | [One command](#migrate) with [@mirabase/migrate](integrations/migrate/): it detects the export on your disk and keeps memories, conversations and original documents |
 | Move between Mirabase Cloud and your own server | Code moves unchanged; each file's latest version moves with a Space export and import, and the destination rebuilds memories from them with its own models ([what moves and what stays](docs/editions.md#moving-data-between-deployments)) |
 
 ## How it works
@@ -740,9 +750,9 @@ Mirabase keeps the source as well as the memory: one Apache-2.0 engine holds ver
 | Letta | 1 of 7 | [Mirabase vs Letta](https://mirabase.io/compare/letta) |
 | Mem0 | 0 of 7 | [Mirabase vs Mem0](https://mirabase.io/compare/mem0) |
 
-### Can I bring my data from Mem0, Zep, Letta or Hindsight?
+### Can I bring my data from Mem0, Zep, Letta, Hindsight or another memory system?
 
-Yes: `npx @mirabase/migrate` imports an export from Mem0, Zep, Letta or Hindsight with one command per source, and keeps memories, conversations and original documents. It reads the export on your disk, needs no credentials for the other service, and writes nothing until you add `--apply` ([how to migrate](#migrate)).
+Yes: one command, for Mem0, Zep, Graphiti, Letta, Hindsight, MemOS, LangGraph stores, Supermemory, Cognee and ChatGPT or Claude exports, and for anything else in a documented JSON Lines format. `npx @mirabase/migrate <source> <export>` reads the export on your disk, never contacts the other service, prints what it will write, and imports it when you add `--apply`; running it again adds only what is new ([how to migrate](#migrate)).
 
 ### How does Mirabase perform on benchmarks?
 
@@ -780,7 +790,7 @@ More answers: [docs/faq.md](docs/faq.md) · [mirabase.io/faq](https://mirabase.i
 For production, run the one-machine stack: the engine with its database, vector index and object store, set up by one script. Free port 4010 first. Use `docker stop -t 90 mirabase` for the single container or `docker compose -f compose.quickstart.yml down` for the starter. Both keep the data volume. From a clone, or from the `mirabase` directory you already have (then skip the first line):
 
 ```bash
-git clone --branch v0.11.4 --depth 1 https://github.com/mirabase/mirabase.git && cd mirabase
+git clone --branch v0.11.8 --depth 1 https://github.com/mirabase/mirabase.git && cd mirabase
 ./scripts/self-host.sh up
 ./scripts/self-host.sh models
 eval "$(./scripts/self-host.sh client-env)"

@@ -9,7 +9,8 @@
 <p align="center">
   <b>Modern Radar Interferometry Environment</b><br>
   InSAR post-processing for the big data era: persistent and distributed scatterers, phase linking, deep learning
-  filters and phase unwrapping, on GPUs, on arrays you can read, with a command line that AI agents speak.
+  filters, phase unwrapping and deformation products, on GPUs, on arrays you can read, with a command line that AI agents
+  speak.
 </p>
 
 <p align="center">
@@ -41,7 +42,7 @@
 <p align="center"><sub>Campi Flegrei (Italy), Sentinel-1 descending track 22, 92 dates from 2019 to 2021: quicklooks of the
 <a href="https://kanglcn.github.io/moraine/workflows/">verified example pipelines</a>.</sub></p>
 
-moraine takes co-registered SAR images (GAMMA results) to deformation time series: it selects persistent and
+moraine takes co-registered SAR images (GAMMA or ISCE2 results) to deformation time series: it selects persistent and
 distributed scatterers, links their phases, filters them with deep learning, unwraps them and computes line of sight
 displacements. It is a collection of functions rather than a fixed workflow, made for data larger than memory and for
 GPUs, with a command line that people, scripts and AI agents can drive. It is under active development (alpha): the
@@ -55,6 +56,9 @@ API can change between versions, as the [changelog](https://kanglcn.github.io/mo
   (`n2ft`) for point clouds, trained models run with PyTorch.
 - 🌀 **Phase unwrapping**: minimum cost flow on a Delaunay network of the points, EMCF on any network of image pairs,
   unwrapping errors corrected by phase closure; moraine's own code, no GAMMA needed.
+- 📈 **Deformation products**: line of sight displacement in millimetres relative to a reference area, without the
+  troposphere (ERA5 or GACOS), the solid earth tides and the ionosphere; DEM error and velocity of every point; a
+  GeoPackage for QGIS.
 - ⚡ **CPU and GPU**: numba kernels on the CPU cores, numba.cuda kernels on one or several GPUs; most API functions take
   numpy or cupy arrays and return the same kind.
 - 📦 **Larger than memory**: zarr on disk, processed chunk by chunk by moraine's own workers; designed for tens of
@@ -91,17 +95,21 @@ Adapted from the principles of [Arch Linux](https://wiki.archlinux.org/title/Arc
 
 ## 🛠️ The processing chain
 
-Six example pipelines take GAMMA results to displacements. Each is run end to end on the sample data set and has a
-guide with the parameters to tune, the expected results and the checks.
+Ten example pipelines take GAMMA (or ISCE2) results to displacements and velocities. Each is run end to end on the sample data set
+and has a guide with the parameters to tune, the expected results and the checks.
 
 | | pipeline | what it does | main commands |
 |---|---|---|---|
-| 01 | [Load](https://kanglcn.github.io/moraine/workflows/01_load/) | GAMMA results to zarr: rslc stack, coordinates, look vectors, baselines, metadata | `load-gamma-*`, `transform` |
+| 01 | [Load](https://kanglcn.github.io/moraine/workflows/01_load/) | GAMMA results to zarr: rslc stack, coordinates, look vectors, baselines, metadata; or stacks of [ISCE2 topsStack](https://kanglcn.github.io/moraine/workflows/01_load_isce2/) | `load-gamma-*`, `load-isce2-*`, `transform` |
 | 02 | [PS](https://kanglcn.github.io/moraine/workflows/02_ps/) | amplitude dispersion and Noise2Fringe temporal coherence | `amp-disp`, `n2f`, `temp-coh` |
 | 03 | [DS](https://kanglcn.github.io/moraine/workflows/03_ds/) | statistically homogeneous pixels, coherence matrices, EMI phase linking, DS selection | `shp-test`, `emperical-co-emi-temp-coh-pc` |
-| 04 | [Refine](https://kanglcn.github.io/moraine/workflows/04_refine/) | PS and DS merged, Noise2Fringe Transformer, temporal coherence | `pc-union`, `n2ft`, `temp-coh` |
+| 04 | [Refine](https://kanglcn.github.io/moraine/workflows/04_refine/) | PS and DS merged, Noise2Fringe Transformer, temporal coherence and DEM error relative to the neighbourhood | `pc-union`, `n2ft`, `pc-su-dem-error` |
 | 05 | [Unwrap](https://kanglcn.github.io/moraine/workflows/05_unwrap/) | EMCF on a network of image pairs, phase closure correction | `emcf-pc`, `unwrap-correct-closure-pc` |
-| 06 | [Products](https://kanglcn.github.io/moraine/workflows/06_products/) | line of sight displacement in millimetres, troposphere from ERA5, reference area, DEM error, velocity, GeoPackage of the points for GIS software | `pc-disp`, `download-era5`, `pc-tropo-era5`, `pc-reference`, `pc-sc-dem-error`, `pc-velocity`, `pc-export` |
+| 06 | [Troposphere](https://kanglcn.github.io/moraine/workflows/06_troposphere/) | displacement the troposphere causes, from ERA5; optional: [GACOS](https://kanglcn.github.io/moraine/workflows/06_gacos/) instead, [solid earth tides](https://kanglcn.github.io/moraine/workflows/06_tide/), [ionosphere](https://kanglcn.github.io/moraine/workflows/06_ionosphere/) | `download-era5`, `pc-tropo-era5` |
+| 07 | [Displacement](https://kanglcn.github.io/moraine/workflows/07_displacement/) | line of sight displacement in millimetres, minus the corrections, relative to a reference area | `pc-disp`, `pc-reference` |
+| 08 | [DEM error](https://kanglcn.github.io/moraine/workflows/08_dem_error/) | DEM error of every point, displacement without it | `pc-sc-dem-error` |
+| 09 | [Velocity](https://kanglcn.github.io/moraine/workflows/09_velocity/) | velocity of every point and its standard deviation | `pc-velocity` |
+| 10 | [Export](https://kanglcn.github.io/moraine/workflows/10_export/) | GeoPackage of the points for GIS software | `pc-export` |
 
 ## 🚀 Quick start
 
@@ -119,7 +127,7 @@ repository:
 git clone https://github.com/kanglcn/moraine.git && cd moraine
 moraine run examples/01_load.toml --workdir WORK \
     --var gamma=/path/to/gamma --var reference=YYYYMMDD --var geo=YYYYMMDD
-moraine run examples/02_ps.toml --workdir WORK --var shape=NLINES,WIDTH    # then 03 to 06, in order
+moraine run examples/02_ps.toml --workdir WORK --var shape=NLINES,WIDTH    # then 03 to 10, in order
 moraine status examples/02_ps.toml --workdir WORK      # the state; run a file again to resume it
 moraine info WORK/ps/ras_adi_pyramid                   # statistics of a result, without loading it
 moraine quicklook WORK/ps/ras_adi_pyramid -o adi.png   # a picture of the whole scene
@@ -165,10 +173,10 @@ Its main pages:
 
 | page | what is there |
 |---|---|
-| [Install](https://kanglcn.github.io/moraine/start/install/) | pip or conda, the GPU packages, the deep learning models, GAMMA |
+| [Install](https://kanglcn.github.io/moraine/start/install/) | pip or conda, the GPU packages, the deep learning models, GAMMA, ISCE2 stacks |
 | [Concepts](https://kanglcn.github.io/moraine/start/concepts/) | the three layers, rasters and point clouds, chunks, pipelines, GPU or CPU |
 | [Checking results](https://kanglcn.github.io/moraine/start/checking/) | pyramids, `moraine info`, `moraine quicklook`, `moraine view` |
-| [Workflows](https://kanglcn.github.io/moraine/workflows/) | the six example pipelines with their parameters, expected results and checks |
+| [Workflows](https://kanglcn.github.io/moraine/workflows/) | the example pipelines with their parameters, expected results and checks |
 | [Tutorials](https://kanglcn.github.io/moraine/tutorials/) | the same chain as notebooks of `moraine.cli` calls with interactive maps |
 | [Command line](https://kanglcn.github.io/moraine/cli/), [Python API](https://kanglcn.github.io/moraine/api/) | every command and function, generated from the docstrings: arguments, shapes, dtypes, defaults, examples |
 | [Theory](https://kanglcn.github.io/moraine/theory/emcf/) | the principle of EMCF unwrapping and of the phase closure correction |

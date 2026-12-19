@@ -1,8 +1,8 @@
 # All AI providers
 
-**750 providers** · 9,260 model IDs · API URLs, env vars, and model names in one place.
+**750 providers** · 9,259 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-18.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-19.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -914,7 +914,7 @@ One key, many upstream providers.
 | [Brocoding](https://brocod.ing) | `https://brocod.ing/v1` | claude-opus-5.5, claude-sonnet-5.5, gpt-6.2-astra | `BROCODING_API_KEY` |
 | [ThruAPI](https://thruapi.com) | `https://thruapi.com/v1` | deepseek-v4.1-flash, glm-5.3, kimi-k3.1-pro | `THRUAPI_API_KEY` |
 | [MartLLM](https://martllm.com) | `https://api.martllm.com/v1` | z-ai/glm-5.3, deepseek/deepseek-v4-pro, moonshotai/kimi-k2.6 | `MARTLLM_API_KEY` |
-| [WAMO 万模汇](https://aiwmh.com/) | `https://aiwmh.com/v1` | gpt-4o-mini | `WAMO_API_KEY` |
+| [WAMO 万模汇](https://aiwmh.com/) | `https://aiwmh.com/v1` | — | `WAMO_API_KEY` |
 | [Shop AI Pro](https://shopaipro.tech/docs/codex-cli) | `https://shopaipro.tech/v1` | cx/gpt-6-sol | — |
 | [Norma (NormaHub)](https://normahub.cc) | `https://api.normahub.cc/v1` | gpt-6.2-sol, claude-opus-5-5, gemini-4-neon | `NORMAHUB_API_KEY` |
 | [Imagera LLM API](https://imagera.ai/llm-api) | `https://api.imagera.ai/llm/v1` | anthropic/claude-opus-5.5, google/gemini-3.8-flash, x-ai/grok-4.7 | `IMAGERA_API_KEY` |
@@ -1115,4 +1115,4 @@ Image and video generation APIs.
 | [Krea](https://www.krea.ai) | `https://api.krea.ai` | krea/krea-3 | `KREA_API_KEY` |
 | [LTX API](https://ltx.io) | `https://api.ltx.io/v2` | ltx-2-5-pro, ltx-2-5-fast, ltx-2-3-pro | `LTX_API_KEY` |
 | [Meshy](https://www.meshy.ai) | `https://api.meshy.ai/openapi/v2` | meshy-6-lite | `MESHY_API_KEY` |
-| [ModelsLab](https://modelslab.com) | `https://modelslab.com/api/v6` |
+| [ModelsLab](https://modelslab.com) | `https://modelslab.com/api/v6` | — | `MODE

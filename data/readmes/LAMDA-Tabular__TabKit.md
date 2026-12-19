@@ -120,7 +120,7 @@ result = trainer.train()
 print(f"Completed {result.steps} updates")
 ```
 
-- **Compare architectures.** Train small versions of TabPFNv2, TabICLv2 and Kumo with [one recipe](docs/develop-a-model.md#compare-architectures-with-one-recipe). Generate tasks online with the [Kumo](docs/develop-a-model.md#use-the-kumo-data-engine) or [TabICLv2](docs/develop-a-model.md#use-the-tabiclv2-data-engine) prior.
+- **Compare architectures.** Train small versions of TabPFNv2, TabICLv2 and Kumo with [one recipe](docs/develop-a-model.md#compare-architectures-with-one-recipe). Generate tasks online with the [Kumo](docs/develop-a-model.md#use-the-kumo-data-engine) or [TabICLv2](docs/develop-a-model.md#use-the-tabiclv2-data-engine) prior, or [mix both and customize the tasks](docs/priors.md).
 - **Track progress.** The [600-step pretraining example](examples/README.md#pretrain-a-model-from-scratch) compares Kumo with a random forest every 120 steps and logs learning curves in Trackio.
 - **Reuse a trained model.** [Save the processor and decoder](docs/trainer.md#save-and-reuse-the-processor) alongside the weights and reload them for prediction.
 
@@ -161,7 +161,7 @@ Support varies by model and layer. FP8 attention requires compatible CUDA hardwa
 
 TabKit requires **Python 3.12+** and **PyTorch 2.9+**. Install `tfmkit` from [PyPI](https://pypi.org/project/tfmkit/) and import it as `tabkit`.
 
-For the example below, include the [extras](docs/models.md) for Kumo-Small and Lattice-tiny.
+For the example below, include the [extras](docs/models.md) for Kumo-Small and Lattice-tiny. See [Installation](docs/installation.md) for virtual environments and CPU or CUDA builds.
 
 ```bash
 python -m pip install 'tfmkit[kumo,lattice]'
@@ -248,7 +248,7 @@ Quickstart covers 36 random and four grouped splits. Improvability measures the 
 
 </details>
 
-[Run TabArena-Lite](benchmarks/tabarena/README.md#run-a-benchmark) · [Run BeyondArena Quickstart](benchmarks/tabarena/README.md#beyondarena-quickstart) · [Explore TALENT](benchmarks/talent/README.md)
+[Run TabArena-Lite](benchmarks/tabarena/README.md#run-a-benchmark) · [Run TabArena Full](benchmarks/tabarena/README.md#tabarena-full) · [Run BeyondArena Quickstart](benchmarks/tabarena/README.md#beyondarena-quickstart) · [Explore TALENT](benchmarks/talent/README.md)
 
 <a id="applications"></a>
 
@@ -263,6 +263,10 @@ TabKit's [extensions](docs/extensions/README.md) use the same estimator interfac
 | [Unsupervised learning](docs/extensions/unsupervised.md)        | Impute missing values, detect outliers and sample new rows from mixed numerical and categorical data.                                       |
 | [Synthetic data generation](docs/extensions/tabebm.md)          | Generate numerical samples for each class with TabEBM.                                                                                      |
 | [Many-class classification](docs/extensions/many-class.md)      | Split a task that exceeds a model's class limit into smaller classification problems.                                                       |
+| [Multi-output classification and regression](docs/extensions/multioutput.md) | Predict multiple labels with `MultiOutputClassifier` or numerical targets with `MultiOutputRegressor`. |
+| [Out-of-fold learning](docs/extensions/oof.md)                | Collect held-out predictions and embeddings, calibrate probabilities and learn ensemble weights across folds. |
+| [Prediction tools](docs/extensions/prediction-tools.md)        | Review labels, measure uncertainty and distill a teacher into a smaller student. |
+| [Context tools](docs/extensions/context-tools.md)              | Sample support rows, explain their influence and compare predictions with paired intervals. |
 | [Ensembling](docs/extensions/fitted-ensemble.md)                | Combine fitted models from different families and [learn their weights](docs/extensions/ensemble-weights.md) on validation data.             |
 | [Adaptive inference](docs/extensions/adaptive-ensemble.md)      | Run additional models only on rows where the first models disagree most.                                                                    |
 
@@ -291,10 +295,10 @@ We are especially grateful to the teams whose work shaped TabKit's shared compon
 - [Hugging Face Transformers](https://github.com/huggingface/transformers) inspired TabKit's unified model interface and the way we organize model families.
 - [NVIDIA Structured Data Models](https://github.com/NVIDIA/structured-data-models) provided the foundation for parts of our attention, KV caching, and optimized inference code. We adapted its Kumo Tabular recipe and data loader for pretraining across model architectures.
 - [TabICL](https://github.com/soda-inria/tabicl) provided the original implementations of both model generations and the synthetic data generator for TabICLv2 pretraining.
-- [TabPFN Extensions](https://github.com/PriorLabs/tabpfn-extensions) provided tools for interpretability and unsupervised learning that we adapted across model families.
 - [modded-nanoTabPFN](https://github.com/borawhocodess/modded-nanotabpfn) inspired our choice of evaluation tasks and the Random Forest baseline for monitoring pretraining.
+- [TabPFN Extensions](https://github.com/PriorLabs/tabpfn-extensions) provided tools for interpretability and unsupervised learning that we adapted across model families.
 - [Lattice](https://github.com/hachure-ai/Lattice) provided methods we adapted for ensemble weighting, permutation importance, and decision threshold selection.
-- [TabArena](https://github.com/autogluon/tabarena) provides the evaluation protocols and leaderboard tools for TabArena-Lite and BeyondArena.
+- [TabArena](https://github.com/autogluon/tabarena) provides the evaluation protocols and leaderboard tools for TabArena v0.1 and BeyondArena.
 - [TALENT](https://github.com/LAMDA-Tabular/TALENT) provides the data loaders, timers, and scoring routines for our fixed-split benchmarks.
 
 ## Related Projects

@@ -36,7 +36,7 @@ Zero build step on Node.js 22.19+ (using the published release candidate and its
 ```bash
 mkdir fix && cd fix
 npm init -y && npm pkg set type=module
-npm install @smthrs/platform-node@1.0.0-rc.23 @smthrs/flows@1.0.0-rc.23 effect@4.1.1
+npm install @smthrs/platform-node@1.0.0-rc.28 @smthrs/flows@1.0.0-rc.28 effect@4.1.1
 ```
 
 Copy `fix.ts` and the real `workspace/math.test.mjs` test file from [Change a flow and keep the work](./packages/smithers/flows/docs/guides/change-a-flow-and-keep-the-work.md):
@@ -73,11 +73,13 @@ In the five-case experiment in [How Smithers Flows work](./packages/smithers/flo
 
 ## Smithers CI: CI that optimizes itself to your codebase (`smithers-ci`)
 
-[Smithers CI](https://ci.smithers.sh) is fast, correct CI that optimizes itself to your codebase, tracing exact file inputs to reuse unchanged checks and learning from past PRs to run likely failures first on your existing CI. It specializes in TypeScript projects and works with any CI. Replay supported checks in a trusted checkout on Linux with working bubblewrap, Git, Node.js 26.4 or newer and your project’s tools.
+[Smithers CI](https://ci.smithers.sh) is fast, correct CI that optimizes itself to your codebase, tracing exact file inputs to reuse unchanged checks and learning from past PRs to run likely failures first on your existing CI. Try the local preview in a trusted TypeScript checkout on Linux with working bubblewrap, Git, the Node.js release in [the quickstart](https://ci.smithers.sh/docs/getting-started/quickstart) and your project’s tools.
 
 ```bash
-bunx smithers-ci@1.0.0-rc.23 --commits 10
+bunx smithers-ci@1.0.0-rc.28 --commits 10
 ```
+
+Keep the version pin so every run uses the same CLI. Use `npx smithers-ci@1.0.0-rc.28 --commits 10` with npm.
 
 A full run needs at least 11 first-parent commits. Smithers uses one for warmup and measures the next ten. Check [which jobs ran](./packages/ci/docs/getting-started/quickstart.md) and whether their results agree before comparing times. Replay exits `1` on a mismatch. A short check can take longer to record than to run again. The [benchmarks](./packages/ci/docs/about/benchmarks.md) cover specific workloads, including warm offline checks on WhatsABI and a simulation with four workers. Keep your existing checks required while comparing workflows.
 
@@ -100,7 +102,7 @@ The libraries install from npm; start with the
 ([Installation](https://smithers.sh/docs/installation/#install-the-cli)):
 
 ```bash
-npm install -g @smthrs/cli@1.0.0-rc.23
+npm install -g @smthrs/cli@1.0.0-rc.28
 ```
 
 ## Get started
@@ -125,7 +127,7 @@ Smithers (`smithersai/smithers`, [smithers.sh](https://smithers.sh)) is the gene
 | --- | --- | --- |
 | **Core platform** | [`smithersai/smithers`](https://github.com/smithersai/smithers) ([smithers.sh](https://smithers.sh)) | Durable workflow engine, `smthrs` CLI, `@smthrs/*` Effect SDK, and Smithers Cloud coding factory (this repository). |
 | **Language layer** | [`smithersai/vibelang`](https://github.com/smithersai/vibelang) ([vibelang.sh](https://vibelang.sh)) | Domain-specific language layer (`.vibe`) on TypeScript and Effect; powers VibeLang durable flows and workspace packages. |
-| **Incremental CI** | [`smithersai/smithers-ci`](https://github.com/smithersai/smithers-ci) ([ci.smithers.sh](https://ci.smithers.sh)) | CI that optimizes itself to your codebase: kernel-recorded incremental checks (`smthrs-observe`), predictive failure ordering, replay benchmarking, cached GitHub Actions workflows, and Lighthouse backpressure (CLI package also in [`packages/ci/`](./packages/ci/README.md)). |
+| **Incremental CI** | [`smithers-ci`](./packages/ci/README.md) ([ci.smithers.sh](https://ci.smithers.sh)) | The published `smithers-ci` CLI supports kernel-recorded incremental checks (`smthrs-observe`), predictive failure ordering, replay benchmarking, and cached GitHub Actions workflows. [`smithersai/smithers-ci`](https://github.com/smithersai/smithers-ci) hosts the Factory simulator and its Lighthouse audits. |
 | **CI dispatch** | [`smithersai/action`](https://github.com/smithersai/action) | Official GitHub Action delegating repository CI workflows to Smithers Cloud. |
 | **VCS & sandbox hub** | [`smithersai/hub`](https://github.com/smithersai/hub) | Layer 1 CitC VCS Hub and sandbox coordination layer (content-addressed blobs, stacked changesets, overlays, Hub-to-Hub sync, Lean 4 verified invariants). |
 | **PTY multiplexer** | [`smithersai/zmux`](https://github.com/smithersai/zmux) ([smithers.sh/smithersai/zmux](https://smithers.sh/smithersai/zmux)) | Headless Zig PTY session multiplexer daemon (`zmuxd`) over UNIX-domain JSON-RPC 2.0. |

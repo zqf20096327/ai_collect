@@ -6,9 +6,11 @@
 
 [![Validator](https://github.com/New1Direction/OntologyEX/actions/workflows/validator.yml/badge.svg)](https://github.com/New1Direction/OntologyEX/actions/workflows/validator.yml)
 [![Rust + Lean](https://github.com/New1Direction/OntologyEX/actions/workflows/rust-proof-foundation.yml/badge.svg)](https://github.com/New1Direction/OntologyEX/actions/workflows/rust-proof-foundation.yml)
-[![Proofs](https://img.shields.io/badge/proofs-Lean%204%20%C2%B7%20Bend-8b5cf6)](docs/business-verification.md)
+[![Proofs](https://img.shields.io/badge/proofs-Lean%204%20%C2%B7%20Bend%20%C2%B7%20Rattle%2FAnTT-8b5cf6)](docs/business-verification.md)
 [![Engine](https://img.shields.io/badge/engine-Rust%20%E2%89%A1%20Python-4cc3d9)](docs/rust-engine.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-13846f)](LICENSE)
+
+**English** · [简体中文](docs/translations/README.zh-CN.md) · [日本語](docs/translations/README.ja-JP.md) · [한국어](docs/translations/README.ko-KR.md)
 
 **[Open the live subscription example](https://new1direction.github.io/OntologyEX/docs/examples/nextjs-subscription-payments.html)** ·
 **[Try it on your repository](#-give-it-to-your-agent)** ·
@@ -17,7 +19,7 @@
 [The control room](#-the-control-room) ·
 [Agent tools](#-agents-get-the-same-model) ·
 [How it stays honest](#-how-it-stays-honest) ·
-[Verified four ways](#-verified-four-ways) ·
+[Verified five ways](#-verified-five-ways) ·
 [The engine](#-the-engine) · [Ontology](ontology/README.md)
 
 </div>
@@ -49,22 +51,22 @@ When the customer returns, the [pricing page](https://github.com/vercel/nextjs-s
 reads only [active or trialing subscriptions](https://github.com/vercel/nextjs-subscription-payments/blob/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb/utils/supabase/queries.ts#L11-L19).
 That result determines [which button appears](https://github.com/vercel/nextjs-subscription-payments/blob/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb/components/ui/Pricing/Pricing.tsx#L185-L193).
 
-Explore another public example in [Saleor](https://new1direction.github.io/OntologyEX/docs/examples/saleor.html)
-to see how a merchant routes payments through apps, or [follow a FastAPI login](examples/auth-workflow/guide.md)
-from the browser to the server.
+Explore more public Business X-Ray maps in [Saleor](https://new1direction.github.io/OntologyEX/docs/examples/saleor.html)
+(how a merchant routes payments through apps) and the
+[FastAPI full-stack template](docs/examples/fastapi-full-stack.html)
+(browser login → Argon2/Bcrypt verification → HS256 JWT → `CurrentUser`, paired with the
+[curated workflow guide](examples/auth-workflow/guide.md)).
+
+<img src="docs/media/before-after.svg" alt="Raw agent grep and code-only AST graphs vs OntologyEX source-cited business rules, watermarks, and guardrails" width="100%">
 
 ## ◢ The control room
 
-Use Python 3.11 or newer. Replace `/path/to/your/repo` with the checkout you want to explore.
-You can also [run the bundled example](#run-the-example) after installing PyYAML.
+Use Python 3.11 or newer. Install the `ontologyex` CLI in one line with `uv` (or `pipx`), then trace cold-start end-to-end flows (`Route → Helper → DB Table + External Supplier + Auth Guard`) or open the local control room on any checkout:
 
 ```bash
-git clone https://github.com/New1Direction/OntologyEX.git
-cd OntologyEX
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install 'PyYAML==6.0.3'
-python ontology-extraction/scripts/operate.py up --repo /path/to/your/repo
+uv tool install git+https://github.com/New1Direction/OntologyEX.git
+ontologyex flows --repo /path/to/your/repo --markdown
+ontologyex up --repo /path/to/your/repo
 ```
 
 Open the printed **Business** link first. Inspect services, routes, data structures and outside
@@ -76,11 +78,32 @@ By default, the weekly digest records history in `REPO/.ontologyex/history.jsonl
 Add `--no-history` to disable it or `--port 8766` if the default port is busy.
 
 <details>
-<summary>Windows setup</summary>
+<summary>Run from a git checkout, on Windows, or in GitHub Actions</summary>
+
+From a source checkout (needed for [running the bundled demo](#run-the-example) and test suite):
+
+```bash
+git clone https://github.com/New1Direction/OntologyEX.git
+cd OntologyEX
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'PyYAML==6.0.3'
+python ontology-extraction/scripts/operate.py up --repo /path/to/your/repo
+```
 
 On Windows, create the environment with `py -3 -m venv .venv`, then activate it
 with `.venv\Scripts\activate` in Command Prompt or `.venv\Scripts\Activate.ps1`
 in PowerShell. Run the remaining `python` commands in that terminal.
+
+In GitHub Actions, post a source-backed blast-radius and cold-start money/auth flow summary (and optional sticky PR comment when granted `pull-requests: write`) on every pull request:
+
+```yaml
+- uses: New1Direction/OntologyEX@main
+  with:
+    base-ref: origin/main
+    head-ref: HEAD
+    post-pr-comment: 'true'
+```
 
 </details>
 
@@ -175,11 +198,11 @@ and what the model records as unresolved. Inspect the supporting lines with `get
 or trace dependents with `analyze_impact`.
 
 <details>
-<summary>16 read tools and 3 optional proposal tools</summary>
+<summary>17 read tools and 3 optional proposal tools</summary>
 
 | Purpose | MCP tools |
 |---|---|
-| Find evidence | `check_answerable`, `search_entities`, `get_entity_context`, `explain_relationship` |
+| Find evidence & flows | `check_answerable`, `trace_code_flows`, `search_entities`, `get_entity_context`, `explain_relationship` |
 | Review changes | `analyze_change`, `analyze_impact`, `source_drift`, `recent_changes` |
 | Review decisions | `list_suggestions`, `list_stale_decisions` |
 | Inspect operations | `what_needs_attention`, `weekly_digest`, `who_owns`, `compliance_status`, `operations_status`, `list_suppliers` |
@@ -191,7 +214,12 @@ See [entity context](ontology-extraction/references/entity-context.md) for acces
 
 </details>
 
-The [agent evaluations](evals/README.md) ask the same model the same questions with and without OntologyEX.
+The [three-regime mechanical benchmark](evals/results/three-regime-2026-12-18/README.md) runs 38
+deterministic, zero-API-key cases across temporal policy drift (`12/12`), unanswerable &
+missing-source traps (`10/10`), and out-of-policy & post-timeout duplicate tool calls (`16/16`
+across Python, Cargo Rust, and AnTT conformance) for **38/38** mechanical accuracy vs. **10/38**
+for static/lexical/JSON-Schema baselines (`python evals/three_regime_eval.py --check evals/results/three-regime-2026-12-18`).
+For live model sessions, the [agent evaluations](evals/README.md) ask the same model the same questions with and without OntologyEX.
 The [authentication implementation evaluation](evals/auth-implementation/README.md) also compares
 source alone, a curated Markdown guide, and the same facts delivered through native OntologyEX
 context while agents change real application code. All three conditions passed every task in the
@@ -237,13 +265,14 @@ flowchart LR
 - **Sensitive files are filtered.** The agent tools withhold common secret paths.
   Review exports before sharing them, especially when they contain source quotes.
 
-## ◢ Verified four ways
+## ◢ Verified five ways
 
 | Layer | What it checks |
 |---|---|
 | **Golden fixtures** | 19 pinned outputs on a demo, a shop and a clinic with fixed git histories. Any change to an answer fails CI with the JSON paths that moved, and an intended change must be recorded with its reason. |
-| **Rust ≡ Python** | CI compares entity context, discovery, live feeds and 3,000 seeded decision batches. A mismatch fails the check. |
+| **Rust ≡ Python** | CI compares entity context, discovery, live feeds, 3,000 seeded decision batches, and 2,000 seeded `PreToolUse` guardrail models & intent journals. A mismatch fails the check. |
 | **Lean 4 + Bend** | 122 theorems over the health rollup, grade ladder, link decisions, the decision queue, change impact, impact standing, decision batches and their undo, watermarks and stale views. Trusted statements live apart from the proofs and are pinned by hash. Lean prints its tables and CI compares them row by row with Python (1,111 rollup rows, 341 path rows, 300 impact graphs, 300 decision batches…). |
+| **Rattle + AnTT** | Dual-kernel verification (`judge` + Aeneas/Lean-verified `proved` kernel via `antt-core --kernel both`, zero axioms across 62 theorems and 4,085 kernel items), 5-gate `rattle-gate` specification & 13-mutant adversary, `#![total]` Rattle contracts (including the non-allow `PreToolUse` guardrail lattice and intent-outcome reconciliation), and 1,857 normal-form conformance rows checked against Python & Rust ([`proofs/rattle/`](proofs/rattle/README.md)). |
 | **Regression suite** | Python 3.11 and 3.13, headless-browser smoke tests, every page script parsed, the installed kit exercised from an unrelated directory. No API keys, no model calls. |
 
 See [business verification](docs/business-verification.md) · [golden fixture changes](tests/golden/CHANGES.md).
@@ -256,12 +285,12 @@ with Python. The benchmarks report wall time, CPU and correctness separately.
 <!-- benchmark:begin (generated by tests/bench_rust_engines.py --write-docs) -->
 | Job | Python | Rust | |
 |---|---|---|---|
-| Discovery of a 5,900-file repository with 125 manifests | 1.54 s | 87.6 ms | **17.6× faster**, 17.8× less CPU |
-| OTLP trace ingest, 4 client processes, 1,000 spans per request | 66,941 spans/s | 2,318,115 spans/s | **34.6× more** |
-| OTLP receiver peak memory under that load | 45.9 MiB | 11.2 MiB | 4.1× less |
-| Entity context for all 16 demo entities, as the control room asks | 2.1 ms | 81.6 ms | 40.0× slower |
+| Discovery of a 5,900-file repository with 125 manifests | 490.1 ms | 42.8 ms | **11.5× faster**, 11.9× less CPU |
+| OTLP trace ingest, 4 client processes, 1,000 spans per request | 246,888 spans/s | 10,188,023 spans/s | **41.3× more** |
+| OTLP receiver peak memory under that load | 52.8 MiB | 18.7 MiB | 2.8× less |
+| Entity context for all 18 demo entities, as the control room asks | 0.8 ms | 0.9 ms | 1.2× slower |
 
-Generated from [docs/benchmarks/latest.md](docs/benchmarks/latest.md): release builds on Intel(R) Xeon(R) Processor @ 2.80GHz, 4 usable CPUs, 2026-10-29, commit 1745e81. Answers compared on 3 of 3 workloads: the same. Your numbers will differ; the answers should not.
+Generated from [docs/benchmarks/latest.md](docs/benchmarks/latest.md): release builds on Apple M4, 10 usable CPUs, 2026-12-19, commit 816ecb2. Answers compared on 3 of 3 workloads: the same. Your numbers will differ; the answers should not.
 <!-- benchmark:end -->
 
 The engine uses tree-sitter for Python, JavaScript, TypeScript and Go. It follows router prefixes
@@ -278,9 +307,11 @@ Open `docs/examples/refund-ontology.html` in a browser from your checkout. Follo
 the next. The [ontology guide](ontology/README.md) shows how to build the example,
 compare versions and export the graph.
 
-To model your own workflow in Claude Code, install the kit in your project.
+To model your own workflow in Claude Code, Cursor, Codex, Gemini CLI, or Windsurf, install the kit into your project:
 
 ```bash
+ontologyex install --project /path/to/your-project --hosts all
+# or Claude Code only from a checkout:
 python ontology-extraction/scripts/install.py --project /path/to/your-project
 ```
 

@@ -107,7 +107,7 @@ On macOS and Linux, double-click anywhere in reading view or press `⌘E` (`Ctrl
 
 On macOS and Linux, Hortus opens and edits individual files outside Folder Mode without interfering with folder workspaces.
 
-- **Entry points**: both desktops register system file associations for Markdown (`.md`, `.markdown`), Mermaid (`.mmd`), and 7 plain-text formats (`.txt`, `.yaml`, `.yml`, `.toml`, `.json`, `.csv`, `.tsv`, up to 4 MB). Open files from Finder, Linux file managers, `hortus-gtk <path>`, or **Open File…** (`⇧⌘O` on macOS), including hidden directories (such as `~/.config/`) and symbolic links.
+- **Entry points**: both desktops register system file associations for Markdown (`.md`, `.markdown`, `.mkd`, `.mdown`, `.mkdn`), Mermaid (`.mmd`), and 7 plain-text formats (`.txt`, `.yaml`, `.yml`, `.toml`, `.json`, `.csv`, `.tsv`, up to 4 MB). Open files from Finder, Linux file managers, `hortus-gtk <path>`, or **Open File…** (`⇧⌘O` on macOS), including hidden directories (such as `~/.config/`) and symbolic links.
 - **Standalone window**: each file opens in its own window without a sidebar, tab bar, or terminal, starting directly in editing view (Live Preview for Markdown, direct monospace editing for plain text) while keeping `⌘E` / `Ctrl+E` for reading view and `⌘/` / `Ctrl+/` for Source Mode. In-place code block and table editing, Find and Replace, Mermaid Focus Mode, and an optional single-document Outline panel (collapsed by default for Markdown and hidden for other formats) all remain available.
 - **Folder routing**: when an opened file belongs to an already open folder window's visible tree, Hortus activates that folder window and opens the file in a tab instead. Clicking **Open Containing Folder** saves changes and opens the directory in Folder Mode.
 - **File saving**: external watching tracks only the active file without scanning the parent directory, and relative local images resolve directly. Saving uses isolated drafts and same-volume or cross-volume atomic replacement (preserving BOM, CRLF, permissions, and symlink targets) without altering saved Folder Mode sessions or layouts.
@@ -236,21 +236,21 @@ Measured on the original [CC0 demo folder](fixtures/demo-vault/README.md); each 
 
 ## Install
 
-All `v1.5.0` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
+All `v1.5.1` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
 
-| Platform | Requirements | Packages (`v1.5.0`) |
+| Platform | Requirements | Packages (`v1.5.1`) |
 | --- | --- | --- |
-| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.5.0-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.5.0-arm64.tar.gz`][dl-mac-cli] |
-| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.5.0_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.5.0-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.5.0-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.5.0-x86_64-linux.tar.gz`][dl-linux-cli] |
-| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.5.0-android-arm64.apk`][dl-android] |
+| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.5.1-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.5.1-arm64.tar.gz`][dl-mac-cli] |
+| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.5.1_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.5.1-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.5.1-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.5.1-x86_64-linux.tar.gz`][dl-linux-cli] |
+| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.5.1-android-arm64.apk`][dl-android] |
 
-[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/Hortus-1.5.0-arm64.dmg
-[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/hortus-cli-1.5.0-arm64.tar.gz
-[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/hortus-linux_1.5.0_amd64.deb
-[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/hortus-linux-1.5.0-1.x86_64.rpm
-[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/hortus-linux-1.5.0-x86_64-linux.tar.gz
-[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/hortus-cli-1.5.0-x86_64-linux.tar.gz
-[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.0/Hortus-1.5.0-android-arm64.apk
+[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/Hortus-1.5.1-arm64.dmg
+[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/hortus-cli-1.5.1-arm64.tar.gz
+[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/hortus-linux_1.5.1_amd64.deb
+[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/hortus-linux-1.5.1-1.x86_64.rpm
+[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/hortus-linux-1.5.1-x86_64-linux.tar.gz
+[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/hortus-cli-1.5.1-x86_64-linux.tar.gz
+[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.5.1/Hortus-1.5.1-android-arm64.apk
 
 ### macOS
 

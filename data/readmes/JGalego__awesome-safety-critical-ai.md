@@ -42,7 +42,6 @@ This isn't just another (awesome) list. It's a call to action!
 * [👾 Miscellaneous](#miscellaneous)
 * [🏁 Meta](#meta)
 * [Contributions](#contributions)
-* [Contributors](#contributors)
 * [Citation](#citation)
 
 ## <a id="introduction"></a>🐇 Introduction
@@ -64,14 +63,14 @@ These systems are expected to operate with exceptionally high levels of safety, 
 
 They're the kind of systems we rarely think about... until something goes terribly wrong 🫣
 
-<img src="assets/images/therac25.png" height="80px"/> <img src="assets/images/lufthansa2904.jpg" height="80px"/> <img src="assets/images/mars_climate_orbiter.jpg" height="80px"/> <img src="assets/images/patriot_missile_failure.jpg" height="80px"/> <img src="assets/images/knight_capital_loss.jpg" height="80px"/> <img src="assets/images/toyota_unintended_acceleration.png" height="80px"/>
+<img src="assets/images/therac25.png" height="80px" alt="Therac-25"/> <img src="assets/images/lufthansa2904.jpg" height="80px" alt="Lufthansa Flight 2904"/> <img src="assets/images/mars_climate_orbiter.jpg" height="80px" alt="Mars Climate Orbiter"/> <img src="assets/images/patriot_missile_failure.jpg" height="80px" alt="Patriot missile failure"/> <img src="assets/images/knight_capital_loss.jpg" height="80px" alt="Knight Capital"/> <img src="assets/images/toyota_unintended_acceleration.png" height="80px" alt="Toyota unintended acceleration"/> <img src="assets/images/t_mobile_sidekick_data_loss.jpg" height="80px" alt="T-Mobile Sidekick"/> <img src="assets/images/ariane_501_explosion.jpg" height="80px" alt="Ariane Flight V88"/> <img src="assets/images/f22_hickam_2007.jpg" height="80px" alt="F-22 Raptor"/> <img src="assets/images/heartbleed_xkcd.png" height="80px" alt="Heartbleed"/>
 
 | **Incident**                   | **Year**  | **Description**                                                                 | **Root Cause**                                                                 | **Industry Vertical**         | **References** |
 |--------------------------------|-----------|----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------|----------------|
 | **Therac-25 Radiation Overdose** | `1985–1987` | Radiation therapy machine gave fatal overdoses to multiple patients             | Race conditions and lack of safety interlocks; poor error handling                       | Healthcare                    | [Wikipedia](https://en.wikipedia.org/wiki/Therac-25), [Stanford](https://web.stanford.edu/class/cs208e/lectures/17-Computers-and-Ethics/Therac25.pdf) |
 | **Lufthansa Flight 2904**       | `1993`      | Airbus A320 crashed during landing in Warsaw due to thrust reverser failure     | Reversers disabled by software logic when gear compression conditions weren't met        | Aviation                      | [Wikipedia](https://en.wikipedia.org/wiki/Lufthansa_Flight_2904), [Simple Flying](https://simpleflying.com/lufthansa-flight-2904-runway-overrun-story/) |
-| **Ariane Flight V88**           | `1996`      | Ariane 5 rocket self-destructed seconds after launch                            | Unhandled overflow converting 64-bit float to 16-bit integer                             | Aerospace                     | [Wikipedia](https://en.wikipedia.org/wiki/Ariane_flight_V88), [MIT](http://sunnyday.mit.edu/nasa-class/Ariane5-report.html) |
-| **Mars Climate Orbiter**        | `1999`      | NASA probe lost due to trajectory miscalculation                                | Metric vs imperial unit mismatch between subsystems                                      | Space Exploration             | [NASA](https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf) |
+| **Ariane Flight V88**           | `1996`      | Ariane 5 rocket self-destructed seconds after launch                            | Unhandled overflow converting 64-bit float to 16-bit integer                             | Aerospace                     | [Wikipedia](https://en.wikipedia.org/wiki/Ariane_flight_V88), [MIT](https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf) |
+| **Mars Climate Orbiter**        | `1999`      | NASA probe lost due to trajectory miscalculation                                | Metric vs imperial unit mismatch between subsystems                                      | Space Exploration             | [NASA](https://web.archive.org/web/20260519145732/https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf) |
 | **Patriot Missile Failure**     | `1991`      | Failed interception of Scud missile during Gulf War                             | Rounding error in floating-point time tracking caused significant drift                  | Defence                       | [Barr Group](https://barrgroup.com/sites/default/files/case-study-patriot-missile-defects.pdf), [GAO](https://apps.dtic.mil/sti/citations/ADA344865) |
 | **Knight Capital Loss**         | `2012`      | Trading system triggered erratic market orders causing massive financial loss   | Deployment of obsolete test code; no safeguards for live operations                      | Finance / Trading             | [Henrico Dolfing](https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html), [CNN](https://edition.cnn.com/videos/bestoftv/2012/08/10/exp-erin-the-number-knight-capital.cnn) |
 | **Toyota Unintended Acceleration** | `2009–10` | Reports of unexpected vehicle acceleration and crashes                          | Stack overflow and memory corruption in embedded ECU software                            | Automotive                    | [SAE](https://www.sae.org/publications/technical-papers/content/2011-01-0995/), [Wikipedia](https://en.wikipedia.org/wiki/Toyota_vehicle_recalls) |
@@ -81,7 +80,7 @@ They're the kind of systems we rarely think about... until something goes terrib
 
 When the stakes are this high, conventional software engineering practices must be complemented by rigorous verification, validation and certification processes that are designed to ensure system integrity.
 
-<img src="assets/images/v_model.png" height="200px"/>
+<img src="assets/images/v_model.png" height="200px" alt="The V-model: the verification phase on the left (requirement gathering, system analysis, software design, module design) and the validation phase on the right (unit, integration, system and acceptance testing), joined at coding"/>
 
 **Critical systems don't forgive shortcuts**. Only engineering rigour stands between order and disaster.
 
@@ -119,7 +118,7 @@ Let's briefly recap some of the most important...
 
 #### 1. Models can and will make mistakes
 
-<img src="assets/images/broken_dish.jpg" height="100px"  width="20%"/>
+<img src="assets/images/broken_dish.jpg" height="100px"  width="20%" alt="A broken blue plate"/>
 
 Better models may make fewer mistakes, but mistakes are generally *unavoidable*.
 
@@ -129,19 +128,23 @@ Working with AI means accepting this uncertainty and designing systems that can 
 
 #### 2. Mistakes can be strange and unpredictable
 
-<img src="assets/images/jackie_chan_confused.jpg" height="100px" width="20%"/>
+<img src="assets/images/jackie_chan_confused.jpg" height="100px" width="20%" alt="A confused Jackie Chan"/>
 
 AI doesn't always fail in ways that make sense to us.
 
 It might [misclassify a stop sign with a sticker as a speed limit sign](https://spectrum.ieee.org/slight-street-sign-modifications-can-fool-machine-learning-algorithms) or [switch treatment recommendations based on the user's language](https://www.newscientist.com/article/2486372-typos-and-slang-spur-ai-to-discourage-seeking-medical-care/).
 
+<img src="assets/images/stop_signs.jpg" height="140px" alt="Stop signs altered with small stickers, shown from several angles and distances"/>
+
 Unlike traditional software, which follows explicit rules, AI learns from data and generalises. 
 
 Generalization allows models to make predictions beyond what they've seen so far, but it's ultimately imperfect because the real world is messy, ever-changing, and rarely fits nicely into learned patterns.
 
+<img src="assets/images/noisy_school_bus.png" height="100px" alt="A school bus plus imperceptible noise equals an image the model labels an ostrich"/>
+
 #### 3. Model outputs are often probabilitic
 
-<img src="assets/images/determinism.jpg" height="100px"  width="20%"/>
+<img src="assets/images/determinism.jpg" height="100px"  width="20%" alt="A chain of dominoes toppling in a spiral"/>
 
 Traditional software is predictable: identical inputs yield identical outputs.
 
@@ -157,11 +160,13 @@ Moreover, models trained on similar datasets often converge to similar represent
 
 #### 4. Data and models can change over time
 
-<img src="assets/images/time_changes.jpg" height="100px"  width="20%"/>
+<img src="assets/images/time_changes.jpg" height="100px"  width="20%" alt="An hourglass standing on pebbles"/>
 
 Data and models are not static things. They'll evolve continuously due to changes in the environment, user behavior, hardware, regulations and more.
 
 Imagine you're building a supervised learning system to [detect early signs of pneumonia in chest X-rays](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia).
+
+<img src="assets/images/chest_xray_pneumonia.png" height="140px" alt="Chest X-rays from different scanners and patients"/>
 
 Over time, several factors can cause both the data and the model to evolve:
 
@@ -179,7 +184,7 @@ By proactively addressing data and model drift, automating model updates and def
 
 #### 5. Zero-error performance is expensive and often impossible
 
-<img src="assets/images/mirage.jpg" height="100px" width="20%"/>
+<img src="assets/images/mirage.jpg" height="100px" width="20%" alt="A mirage on a desert highway"/>
 
 Here's an uncomfortable truth: **no AI system will ever be perfect**.
 
@@ -205,7 +210,7 @@ The goal isn't to eliminate failure - it's to make failure *safe*, *detectable*,
 
 #### The Bottom Line
 
-<img src="assets/images/obstacle.jpg" height="100px" width="20%"/>
+<img src="assets/images/obstacle.jpg" height="100px" width="20%" alt="A person pushing against a huge balanced boulder"/>
 
 The challenges we've outlined aren't insurmountable obstacles; they're design constraints that demand respect, discipline, and *thoughtful* engineering. Each limitation - from unpredictable failures to shifting data landscapes - represents an opportunity to build more robust, transparent, and trustworthy systems.
 
@@ -431,16 +436,16 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (Gartner, 2021) [Gartner Identifies the Top Strategic Technology Trends for 2021 ](https://www.gartner.com/en/newsroom/press-releases/2020-10-19-gartner-identifies-the-top-strategic-technology-trends-for-2021)
 * (Ground Truths, 2025) [When Doctors With AI Are Outperformed by AI Alone](https://www.nytimes.com/2025/02/02/opinion/ai-doctors-medicine.html?unlocked_article_code=1.t04.AeZg.kT0qka6kerAi&smid=url-share)
 * (Homeland Security, 2022) [Artificial Intelligence, Critical Systems, and the Control Problem](https://www.hstoday.us/featured/artificial-intelligence-critical-systems-and-the-control-problem/)
-* (Kubiya, 2025a) [Deterministic AI vs Generative AI: A Developer’s Perspective](https://www.kubiya.ai/blog/deterministic-ai-vs-generative-ai)
-* (Kubiya, 2025b) [What is Deterministic AI: Concepts, Benefits, and Its Role in Building Reliable AI Agents (2025 Guide)](https://www.kubiya.ai/blog/what-is-deterministic-ai)
-* (Kubiya, 2025c) [Top 5 Challenges in Achieving Deterministic AI and How to Solve Them](https://www.kubiya.ai/blog/Challenges-in-achieving-deterministic-ai)
-* (Lakera, 2025) [AI Red Teaming: Securing Unpredictable Systems](https://www.lakera.ai/blog/ai-red-teaming)
+* (Kubiya, 2025a) [Deterministic AI vs Generative AI: A Developer’s Perspective](https://web.archive.org/web/20260416105539/https://www.kubiya.ai/blog/deterministic-ai-vs-generative-ai)
+* (Kubiya, 2025b) [What is Deterministic AI: Concepts, Benefits, and Its Role in Building Reliable AI Agents (2025 Guide)](https://web.archive.org/web/20260314060026/https://www.kubiya.ai/blog/what-is-deterministic-ai)
+* (Kubiya, 2025c) [Top 5 Challenges in Achieving Deterministic AI and How to Solve Them](https://web.archive.org/web/20260416110607/https://www.kubiya.ai/blog/challenges-in-achieving-deterministic-ai)
+* (Lakera, 2025) [AI Red Teaming: Securing Unpredictable Systems](https://web.archive.org/web/20260618022347/https://www.lakera.ai/blog/ai-red-teaming)
 * (Learn Prompting, 2025) [What is AI Red Teaming?](https://learnprompting.org/blog/what-is-ai-red-teaming)
 * (Lynx, 2023) [How is AI being used in Aviation?](https://www.lynx.com/executive-blog/artificial-intelligence-in-avionics)
 * (MathWorks, 2023) [The Road to AI Certification: The importance of Verification and Validation in AI](https://blogs.mathworks.com/deep-learning/2023/07/11/the-road-to-ai-certification-the-importance-of-verification-and-validation-in-ai)
 * (Pivot to AI, 2025) [Vibe nuclear — let’s use AI shortcuts on reactor safety!](https://pivot-to-ai.com/2025/11/18/vibe-nuclear-lets-use-ai-shortcuts-on-reactor-safety/)
 * (Perforce, 2019) [Why SOTIF (ISO/PAS 21448) Is Key For Safety in Autonomous Driving](https://www.perforce.com/blog/qac/sotif-iso-pas-21448-autonomous-driving)
-* (Protect AI, 2025) [The Expanding Role of Red Teaming in Defending AI Systems](https://protectai.com/blog/expanding-role-red-teaming-defending-ai-systems)
+* (Protect AI, 2025) [The Expanding Role of Red Teaming in Defending AI Systems](https://web.archive.org/web/20250907120936/https://protectai.com/blog/expanding-role-red-teaming-defending-ai-systems)
 * (restack, 2025) [Safety In Critical AI Systems](https://www.restack.io/p/ai-application-safety-protocols-answer-safety-in-critical-ai-systems-cat-ai)
 * (Safety4Sea, 2024) [The risks and benefits of AI translations in safety-critical industries](https://safety4sea.com/the-risks-and-benefits-of-ai-translations-in-safety-critical-industries/)
 * (SE4ML, 2025) [Machine Learning Engineering Practices in Recent Years: Trends and Challenges](https://se-ml.github.io/blog/2025/five-y/)
@@ -483,7 +488,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (Suen, Scheinker & Enns, 2022) [Artificial Intelligence for Healthcare: Interdisciplinary Partnerships for Analytics-driven Improvements in a Post-COVID World](https://www.cambridge.org/core/books/abs/artificial-intelligence-for-healthcare/artificial-intelligence-for-healthcare/04CE337F579D3CF1EEB58DD147261DE8)
 * (Topol, 2019) [Deep Medicine: How Artificial Intelligence Can Make Healthcare Human Again](https://www.amazon.com/Deep-Medicine-Artificial-Intelligence-Healthcare/dp/1541644638)
 * (Tran, 2024) [Artificial Intelligence for Safety and Reliability Engineering: Methods, Applications, and Challenges](https://link.springer.com/book/10.1007/978-3-031-71495-5)
-* (Rierson, 2013) [Developing Safety-Critical Software: A Practical Guide for Aviation Software and DO-178C Compliance]()
+* (Rierson, 2013) [Developing Safety-Critical Software: A Practical Guide for Aviation Software and DO-178C Compliance](https://doi.org/10.1201/9781315218168)
 * (Varshney, 2021) [Trust in Machine Learning](https://www.manning.com/books/trust-in-machine-learning-cx)
 * (Visengeriyeva, 2025) [The AI Engineer's Guide to Surviving the EU AI Act: Navigating the EU Regulatory Requirements](https://www.oreilly.com/library/view/the-ai-engineers/9781098172480/)
 * (Yampolskiy, 2018) [Artificial Intelligence Safety and Security](https://www.taylorfrancis.com/books/edit/10.1201/9781351251389/artificial-intelligence-safety-security-roman-yampolskiy)
@@ -510,7 +515,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (NFM-AI-Safety-20) [NFM Workshop on AI Safety](https://sites.google.com/stanford.edu/nfm-ai-safety-20/)
 * (MLOps Community) [AI in Production 2024](https://home.mlops.community/public/collections/ai-in-production-2024-02-18)
 * (MLOps Community) [LLMs in Production 2023](https://home.mlops.community/public/collections/llms-in-production-conference-part-iii-2023)
-* (Robust Intelligence) [ML:Integrity 2022](https://www.mlintegrityconference.com/)
+* (Robust Intelligence) [ML:Integrity 2022](https://web.archive.org/web/20250803044028/https://www.mlintegrityconference.com/)
 * (SAIV'24) [7th International Symposium on AI Verification](https://aiverification.org/2024/)
 * (SCSC 2025) [Safety Critical Systems Symposium SSS'25](https://www.thescsc.org/e1099)
 * (SGAC 2023) [South Wales Safety Groups Alliance Conference and Exhibition](https://swwsafetygroup.co.uk/event/south-and-west-wales-safety-groups-alliance-conference-and-exhibition-always-think-risk/)
@@ -527,7 +532,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * [AI for Social Good](https://web.stanford.edu/class/cs21si/) @ Stanford
 * [AI Red Teaming](https://learn.microsoft.com/en-us/security/ai-red-team/) @ Microsoft
 * [Dependable AI Systems](https://courses.grainger.illinois.edu/ece598rki/fa2023/) @ University of Illinois Urbana-Champaign
-* [Ethics and policy in data science](https://docs.google.com/document/d/1GV97qqvjQNvyM2I01vuRaAwHe9pQAZ9pbP7KkKveg1o/edit) @ Cornell
+* [Ethics and policy in data science](https://web.archive.org/web/20241002214816/https://docs.google.com/document/d/1GV97qqvjQNvyM2I01vuRaAwHe9pQAZ9pbP7KkKveg1o/edit) @ Cornell
 * [Ethics of Computing](https://www.cs.princeton.edu/courses/archive/fall23/cos350/) @ Princeton
 * [Fairness in machine learning](https://fairmlclass.github.io/) @ Berkeley
 * [Fairness in machine learning](https://docs.google.com/document/d/1XnbJXELA0L3CX41MxySdPsZ-HNECxPtAw4-kZRc7OPI/edit?usp=sharing) @ Princeton
@@ -548,7 +553,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * [Security and Privacy of Machine Learning](https://secml.github.io/) @ University of Virginia
 * [Trustworthy Artificial Intelligence](https://trustworthy-ml-course.github.io/) @ University of Michigan, Dearborn
 * [Trustworthy Machine Learning](https://secure-ai.systems/courses/MLSec/W22/index.html) @ Oregon State
-* [Trustworthy Machine Learning](https://scalabletrustworthyai.github.io) @ University of Tübingen
+* [Trustworthy Machine Learning](https://web.archive.org/web/20251217091445/https://scalabletrustworthyai.github.io/) @ University of Tübingen
 * [Validation of Safety Critical Systems](https://aa228v.stanford.edu/) @ Stanford
 
 ## <a id="guidelines"></a>📙 Guidelines
@@ -580,10 +585,10 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 
 * (DARPA) [AIQ: Artificial Intelligence Quantified](https://www.darpa.mil/research/programs/aiq-artificial-intelligence-quantified)
 * (Data, Responsible) [Foundations of responsible data management](https://dataresponsibly.github.io/)
-* (DEEL) [Dependable, Certifiable & Explainable Artificial Intelligence for Critical Systems](https://www.deel.ai/)
+* (DEEL) [Dependable, Certifiable & Explainable Artificial Intelligence for Critical Systems](https://web.archive.org/web/20250916200732/https://www.deel.ai/)
 * (DSG) [Dependable Systems Group](https://www.hw.ac.uk/about/our-schools/mathematical-and-computer-sciences/research/computer-science/dependable-systems-group-dsg)
 * (FUTURE-AI) [Best practices for trustworthy AI in medicine](https://future-ai.eu/)
-* (IRT Saint Exupéry) [AI for Critical Systems Competence Center](https://www.irt-saintexupery.com/ai-for-critical-systems-competence/)
+* (IRT Saint Exupéry) [AI for Critical Systems Competence Center](https://web.archive.org/web/20260616221410/https://www.irt-saintexupery.com/ai-for-critical-systems-competence/)
 * (ITU) [AI for Good](https://aiforgood.itu.int/)
 * (Partnership on AI) [Safety Critical AI](https://partnershiponai.org/program/safety-critical-ai/)
 * (SAFE) [Stanford Center for AI Safety](https://aisafety.stanford.edu/)
@@ -745,7 +750,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * [`JPL C`](https://yurichev.com/mirrors/C/JPL_Coding_Standard_C.pdf): JPL Institutional Coding Standard for the C programming language
 * [`MISRA-C/2004`](https://github.com/sakura1083841400/MISRA-C/blob/main/MISRA%20C%202004.pdf): Guidelines for the use of the C language in critical systems
 * [`MISRA-C/2012`](https://electrovolt.ir/wp-content/uploads/2022/09/MISRA-C_2012_-Guidelines-for-the-Use-of-the-C-Language-in-Critical-Systems-Motor-Industry-Research-Association-2013-2013.pdf): Guidelines for the use of the C language in critical systems
-* [`MISRA-C++/2008`](https://github.com/zaznov/MISRA/blob/main/MISRA%20C%2B%2B%202008.pdf): Guidelines for the use of the C++ language in critical systems
+* [`MISRA-C++/2008`](https://misra.org.uk/): Guidelines for the use of the C++ language in critical systems
 * [Rules for secure C software development](https://cyber.gouv.fr/en/publications/rules-secure-c-language-software-development): ANSSI guideline
 * [`SEI CERT`](https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=88046682): Rules for Developing Safe, Reliable, and Secure Systems
 
@@ -867,15 +872,4 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (MathWorks, 2024a) [Incorporating Machine Learning Models into Safety-Critical Systems](https://www.mathworks.com/videos/incorporating-machine-learning-models-into-safety-critical-systems-1711734247499.html) with Lucas García
   - Slides available [here](https://content.mathworks.com/viewer/65762b5e4b6cb089fea1a04a)
   - (NeurIPS, 2023) [From Theory to Practice: Incorporating ML Models into Safety-Critical Systems](https://neurips.cc/virtual/2023/expo-talk-panel/78251) // older version
-* (MathWorks, 2024b) [AI Verification & Validation: Trends, Applications, and Challenges](https://neurips.cc/virtual/2024/expo-talk-panel/100351)
-* (MathWorks, 2025) [Engineering Resilient Industrial Systems: AI and Cybersecurity](https://www.mathworks.com/videos/engineering-resilient-industrial-systems-ai-and-cybersecurity-1759173980920.html) with Lucas García, Martin Becker and Rares Curatu
-* (MathWorks & Collins Aerospace, 2025) [Ensuring Machine Learning Generalization in Avionics Using Formal Methods
-](https://www.mathworks.com/videos/ensuring-machine-learning-generalization-in-avionics-using-formal-methods-1762251892095.html) with Arthur Clavière
-* (Microsoft Developer, 2024) [How Microsoft Approaches AI Red Teaming](https://www.youtube.com/watch?v=zFRn_RMSPI4) with Tori Westerhoff and Pete Bryan
-* (MLOps Community, 2025) [Robustness, Detectability, and Data Privacy in AI](https://home.mlops.community/public/videos/robustness-detectability-and-data-privacy-in-ai) with Vinu Sadasivan and Demetrios Brinkmann
-* (NeurIPS, 2024) [AI Verification & Validation: Trends, Applications, and Challenges](https://slideslive.com/39031402/ai-verification-validation-trends-applications-and-challenges) with Lucas García
-* (RCLW02, 2025) [Calibrating Data-Driven Predictions for Safety-Critical Systems](https://www.youtube.com/watch?v=Zg69TTMd1FE) by Carla Ferreira
-* (SafeExplain, 2024) [Explainable AI for systems with functional safety requirements](https://www.youtube.com/watch?v=rJPbqjbN8QQ)
-* (Simons Institute, 2022) [Learning to Control Safety-Critical Systems](https://www.youtube.com/watch?v=Jpw1JeZBu8M) with Adam Wierman
-* (Stanford, 2022) [Stanford Seminar - Challenges in AI Safety: A Perspective from an Autonomous Driving Company](https://www.youtube.com/watch?v=N5ts_HdOLMU)
-* (Stanford, 2024) [Best of - AI and safety critical systems](https://www.youtube.com/watch?v=t5NN0ilvcI
+* (MathWorks, 2024b) [AI Verification & Validation: Trends, Applications, and Challenge

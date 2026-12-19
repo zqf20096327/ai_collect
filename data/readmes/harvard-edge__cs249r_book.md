@@ -599,11 +599,11 @@ If this curriculum has helped you, there are two simple ways to help it grow.
 
 If a framework, figure, or analysis from the book shaped your work, please cite it so your readers can trace it back. The record to cite is the MIT Press edition of Volume I:
 
-> Reddi, Vijay Janapa. *Introduction to Machine Learning Systems*. MIT Press, 2027. ISBN 978-0-262-05888-9. https://mlsysbook.ai/vol1/
+> Janapa Reddi, Vijay. *Introduction to Machine Learning Systems*. MIT Press, 2027. ISBN 978-0-262-05888-9. https://mlsysbook.ai/vol1/
 
 ```bibtex
 @book{reddi2027intromlsys,
-  author    = {Reddi, Vijay Janapa},
+  author    = {Janapa Reddi, Vijay},
   title     = {Introduction to Machine Learning Systems},
   publisher = {MIT Press},
   year      = {2027},
@@ -618,15 +618,15 @@ The print edition came out on December 8, 2026, with a 2027 copyright date. Cita
 The same record is in [`CITATION.bib`](CITATION.bib) and [`CITATION.cff`](CITATION.cff), so the **Cite this repository** button in the GitHub sidebar exports it in APA or BibTeX.
 
 <details>
-<summary><b>Where the idea started: the 2024 paper</b></summary>
+<summary><b>The 2024 paper that introduced the project</b></summary>
 
 <br>
 
-The first published description of MLSysBook, an open textbook built together with hands-on tools for learning machine learning systems engineering, is a short paper at CODES+ISSS 2024. Cite it alongside the book when you write about the project or its approach. For the material itself, cite the book.
+The project was first described in a short paper at CODES+ISSS 2024. The paper presents MLSysBook as an open textbook built together with hands-on tools for learning machine learning systems engineering. Cite it when you write about the project or its approach, and cite the book for the material itself.
 
 ```bibtex
 @inproceedings{reddi2024,
-  author    = {Reddi, Vijay Janapa},
+  author    = {Janapa Reddi, Vijay},
   title     = {MLSysBook.AI: Principles and Practices of Machine Learning Systems Engineering},
   booktitle = {2024 International Conference on Hardware/Software Codesign and System Synthesis (CODES+ISSS)},
   publisher = {IEEE},
@@ -1127,4 +1127,4 @@ These people have improved the textbooks, the software, and the teaching materia
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/profvjreddi"><img src="https://avatars.githubusercontent.com/profvjreddi?v=4?s=50" width="50px;" alt="Vijay Janapa Reddi"/><br /><sub><b>Vijay Janapa Reddi</b></sub></a><br />🧑‍💻 🎨 ✍️</td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/farhan523"><img src="https://avatars.githubusercontent.com/u/62025759?v=4?v=4?s=50" width="50px;" alt="Farhan Asghar"/><br /><sub><b>Farhan Asghar</b></sub></a><br />🪲 🧑‍💻 🎨 ✍️ 🧪</td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/Shashank-Tripathi-07"><img src="https://avatars.githubusercontent.com/u/178375647?v=4?v=4?s=50" width="50px;" alt="Rocky"/><br /><sub><b>Rocky</b></sub></a><br />🪲 🧑‍💻 🎨 ✍️ 🔎</td>
-      <td align="center" valign="top" width="14.29%"><a href="https://github.com/coyaSONG"><img src="https://avatars.githubusercontent.com/u/66289470?v=4?v=4?s=50" width="50px;" alt="coyaSONG"/><br
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/coyaSONG"><img src="https://avatars.githubusercontent.com/u/66289470?v=4?v=4?s=50" width="50px;" alt="coyaSONG

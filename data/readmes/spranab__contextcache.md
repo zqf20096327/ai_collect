@@ -793,6 +793,19 @@ costs and remembers at runtime:
   roleplay client whose memory survives long campaigns via tiered
   canon/heuristic/reflex writes.
 
+**Other agent tooling:**
+
+- [brainstorm-mcp](https://github.com/spranab/brainstorm-mcp) — multi-round
+  AI brainstorming debates between multiple models, as an MCP server.
+- [saga-mcp](https://github.com/spranab/saga-mcp) — Jira-like project
+  tracker MCP server for AI agents.
+- [swarmcode](https://github.com/spranab/swarmcode) — real-time
+  cross-machine communication between Claude Code instances.
+- [mcpier](https://github.com/spranab/mcpier) — self-hosted MCP control
+  plane.
+- [icantmarket](https://github.com/spranab/icantmarket-mcp) — marketing
+  for people who can't market.
+
 ## License
 
 This work is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

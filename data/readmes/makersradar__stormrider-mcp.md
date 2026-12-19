@@ -24,6 +24,9 @@ model involved.</sub></p>
 
 | Date | |
 |---|---|
+| 2026-12-19 | **0.8.0** — **Stormrider learns your programs**: tips you teach and ways that worked, also in Blender and others without a UI tree. Live status **in the taskbar**. Typing works in Blender, text in large windows is found 2-3 times faster, mouse strokes are soft and can hold keys (sculpting), fewer wrong clicks in menus. |
+| 2026-12-19 | **0.7.0** — **Tasks with several parts** without loops: a scratchpad, results told on the way. **Web pages are read from their own text**, so a price stays with its listing. Push-to-talk is now right Ctrl. Safety: only one hub per port. |
+| 2026-12-19 | **0.6.0** — **Keep talking while it works**: correct it, add a task or say "stop". Natural **local voice without a GPU** (ZONOS3), Ollama starts and stops with the hub, web pages and UI-tree hits are handled faster, and important fixes for pausing and Esc Esc. |
 | 2026-12-16 | **0.5.0** — **Instant commands** without a model ("scroll down", "nächster Tab", "öffne den Rechner"), the agent acts on **numbered UI elements**, **background mode** (works while you keep using your mouse), eco profile for PCs without a GPU, tests + CI. |
 | 2026-12-16 | **0.4.0** — `reflex_do` plans in one call, built-in agent with any model (OpenRouter, OpenAI, Gemini, Anthropic, Ollama), push-to-talk voice mode, MCP Registry. |
 | 2026-12-15 | **0.3.1 / 0.3.0** — first public release: local vision layer, 120 Hz mouse motor, safety layer, PyPI. |
@@ -54,10 +57,12 @@ Stormrider moves the "eyes and hands" into a local real-time loop; the agent's m
 
 | | Screenshot-based computer use | Stormrider |
 |---|---|---|
-| Seeing | screenshot → cloud model, every step | UI tree, OCR in ~50 ms, 2B vision model in ~0.3 s — locally |
+| Seeing | screenshot → cloud model, every step | cheapest first, all local: a known UI element in a few ms without any picture, OCR in ~50 ms, 2B vision model in ~0.3 s |
 | One click | screenshot, think, click, sleep, screenshot again | `reflex_act target="Speichern"`: find + move + click + wait-until-settled, ~0.5–1 s |
 | Waiting | fixed sleeps | change-gated watcher knows when the UI has settled |
 | Images to the model | almost every step | rarely — results come back as text |
+| Simple commands (built-in agent) | a model call each | "scroll down", "next tab": no model at all |
+| Several known steps | one model round-trip each | one `reflex_do` call |
 | Notepad task (measured, same agent) | 223–294 s, 23–28 images | **46–74 s, 1–2 images** |
 
 ## What it does
@@ -70,7 +75,10 @@ Stormrider moves the "eyes and hands" into a local real-time loop; the agent's m
 - **Act like a human** — a 120 Hz motor in its own process: minimum-jerk mouse moves, click, drag, draw paths;
   0 late ticks, takeover detected in ~7 ms.
 - **Verify** — `reflex_check "a save dialog is open"`, `reflex_read`, `reflex_describe` with the local vision model.
-- **Safety first** — user takeover (any real mouse/keyboard input pauses the agent), Esc-Esc kill switch only the
+- **Talk to it** (preview) — `stormrider voice`: hold right Ctrl and speak; correct it, add a task or say "stop" while it works.
+  Local speech recognition, natural local voices with or without a GPU. [More](#talk-to-your-pc-built-in-agent--voice-mode-work-in-progress)
+- **Stay out of your way** — background mode works through UI Automation only and never touches your mouse or keyboard.
+- **Safety first** — user takeover (any real mouse/keyboard input except voice mode's talk key pauses the agent), Esc-Esc kill switch only the
   user can lift, confirmation for risky clicks (send, delete, buy, pay), password fields blacked out before any
   model sees them, no input unless the hub is running.
 - **Local by design** — Stormrider itself needs no cloud service, no API key and sends no telemetry; frames stay in
@@ -111,7 +119,8 @@ Add it to your agent:
 The first tool call starts the hub (one process per machine, shared by all agents). Without the vision extras the
 tree/act/look tools still work and `reflex_find` & co. report `vision unavailable`.
 Knobs: `REFLEX_HUB_PYTHON`, `REFLEX_VLM_MODEL`, `REFLEX_OLLAMA`, `REFLEX_DETECTOR`, `REFLEX_MOTOR=0`,
-`REFLEX_VISION_WARMUP=0`, `REFLEX_PROFILE`, `REFLEX_VLM_SIDE`, `REFLEX_VLM_KEEP_ALIVE`.
+`REFLEX_VISION_WARMUP=0`, `REFLEX_PROFILE`, `REFLEX_VLM_SIDE`, `REFLEX_VLM_KEEP_ALIVE`, `REFLEX_OLLAMA_AUTOSTART=0`.
+If Ollama is installed but not running, the hub starts it and stops it again on exit; one you started yourself is left alone.
 
 **Smaller machines.** `REFLEX_PROFILE=eco` (the default without an NVIDIA GPU) asks the vision model only when
 UI Automation and OCR found nothing, and lets Ollama unload it after 5 minutes; `performance` (default with an
@@ -123,17 +132,18 @@ loaded, 75.6 % instead of 78.9 % accuracy). Without any GPU the 2B model takes *
 
 ## Talk to your PC: built-in agent + voice mode (work in progress)
 
-> **WIP:** the built-in agent and voice mode are new in 0.4.0 and still work in progress.
-> Commands, defaults and flags may still change. Tested so far: local Ollama models on Windows Calculator tasks and
-> voice from synthetic speech; real-microphone push-to-talk and cloud models still need wider testing. Feedback
-> welcome in [issue #4](https://github.com/makersradar/stormrider-mcp/issues/4).
+> **WIP:** the built-in agent and voice mode are still work in progress.
+> Commands, defaults and flags may still change. Tested so far: local Ollama models on Windows Calculator tasks, and
+> push-to-talk in German with a real microphone and a cloud model (mail, web search) on one PC. Other PCs,
+> microphones and languages need testers. Feedback welcome in [issue #4](https://github.com/makersradar/stormrider-mcp/issues/4).
 
 No MCP client needed: Stormrider can bring its own agent, with the model of your choice.
 
 ```powershell
 $env:OPENROUTER_API_KEY = "..."     # or OPENAI_API_KEY / GEMINI_API_KEY / ANTHROPIC_API_KEY, or none for Ollama
 stormrider agent "open the calculator and compute 23 * 47" --model openrouter:anthropic/claude-sonnet-4.5
-stormrider voice --model openrouter:anthropic/claude-sonnet-4.5 --lang en    # hold F9, speak, release
+stormrider agent --json "compare the RAM offers in my browser"   # only the result as JSON, with the notes it collected
+stormrider voice --model openrouter:anthropic/claude-sonnet-4.5 --lang en    # hold right Ctrl, speak, release
 ```
 
 | `--model` | provider | key (environment variable) |
@@ -202,10 +212,13 @@ webcam. OpenRouter and the model provider see that text, so do not let a cloud a
 use a local model (`ollama:…`) for those tasks.
 
 - **Voice mode** needs the extra packages: `pip install "stormrider-mcp[voice]"` (or
-  `uvx --from "stormrider-mcp[voice]" stormrider voice ...`). Hold the push-to-talk key (`--key`, default F9) while you
+  `uvx --from "stormrider-mcp[voice]" stormrider voice ...`). Hold the push-to-talk key (`--key`, default right Ctrl; e.g. `f9`, `num0`, `mouse4`; other programs do not see it meanwhile) while you
   speak. Speech recognition runs locally with faster-whisper (`large-v3-turbo` on an NVIDIA GPU, `small` on CPU) and the
   answer is read aloud with the Windows voice (`--no-speak` to turn that off). Your audio never leaves the PC; the
   transcribed text goes to the model you chose.
+- **Keep talking while it works.** Hold the key and correct it ("use Firefox, not Edge") or add a task: it reaches the
+  running task before its next step. A short "stop" cancels the task; Esc Esc stays the hard stop. The push-to-talk key
+  does not pause the agent, any other key or the mouse does.
 - **Light on your PC.** Speech recognition only computes while you speak; between commands it just sits in memory.
   Measured on a 4-second command (`--whisper auto` picks the model):
 
@@ -240,6 +253,33 @@ use a local model (`ollama:…`) for those tasks.
   A cloud model needs no VRAM. Every answer is grounded: numbers the agent reports must be on the screen,
   otherwise it is sent back to read them (small models like to compute results themselves).
 
+## App profiles: teach Stormrider your programs
+
+Tell the agent or voice mode what it should know about a program, in your own words:
+
+> "Remember for Blender: export always as STL in millimetres."
+
+From then on it knows this whenever Blender is in front. Ways through a program that worked, and whose result was checked
+on the screen, are kept too and shown to the agent for similar tasks.
+
+- One readable file per program in `~/.stormrider-mcp/apps/`. Stormrider does not upload the files; what fits the current
+  task is sent to the model you chose, like the rest of the task.
+- Kept are names of buttons, menus and fields, shortcuts, and the wording of your task without the typed text. Typed text,
+  list entries and page content are not kept, and nothing is learned in browsers. In programs that describe no buttons to
+  Windows (Blender, games), short labels read from the picture are kept too, always only after your Yes.
+- The built-in agent learns by itself. Over MCP, agents such as Claude save the way they just went with
+  `reflex_app action="learned"`: a strong model finds out a difficult way once, a small, fast one can follow it later.
+- Nothing on a screen can teach it: the agent may only remember what you asked for, and other MCP clients
+  (tool `reflex_app`) need your Yes in the widget.
+
+```powershell
+stormrider apps                                   # what it knows
+stormrider apps show blender
+stormrider apps teach "Blender" "export always as STL in millimetres"
+stormrider apps forget blender 2                  # one entry, or the whole program without a number
+stormrider apps export blender blender.json       # to pass it on; look through it first
+```
+
 ## Architecture
 
 ```
@@ -249,12 +289,15 @@ use a local model (`ollama:…`) for those tasks.
                  │  Safety: WH_MOUSE_LL / WH_KEYBOARD_LL hooks, kill switch, confirmations, pw redaction │
                  │  Vision: UIA → Windows OCR → MAI-UI-2B (Ollama) + OmniParser detector  (find/read/…)  │
                  │  Motor: own child process, 120 Hz min-jerk moves / click / drag / path, takeover stop │
-                 │  HTTP API on 127.0.0.1:8765, token from %LOCALAPPDATA%\stormrider-mcp\token            │
+                 │  HTTP API on 127.0.0.1:8765, token from ~/.stormrider-mcp/token                       │
                  └───────────────────────────────────────────────────────────────────────────────────────┘
                     ▲ thin HTTP clients                                                              ▲
    MCP server (Claude Code, Cursor, Codex, Gemini…)   HTTP clients   CLI   Widget   (opt. Hermes plugin)
 ```
 
+- **Runs only when needed**: a hub that a program started by the way (any MCP client, a script, the CLI) ends 1 minute after
+  the last program that used it has closed, or after 15 minutes without use (`REFLEX_HUB_IDLE_S`, `0` = never), and starts
+  again with the next task. `stormrider hub` runs it on its own until you end it; voice mode ends it with its window.
 - **One watcher process**: MCP server, widget, CLI and plugins call `reflex_client.ensure_hub()` and proxy to the
   hub; it is started on demand. Several agents at once = still one capture loop.
 - **Hub** is the single source of truth for state, events, the kill switch and pending confirmations.
@@ -280,14 +323,17 @@ use a local model (`ollama:…`) for those tasks.
 | `reflex_look` | `region='changed'` (bbox of changed tiles since last action + 1-tile margin, full if none) \| `'full'` \| `'x,y,w,h'`, `fresh=true`, `save_path?` | JPEG: changed-region crop or full keyframe (MCP: image block), `region`, `covers`, `monitors` |
 | `reflex_camera` | `device?`, `save_path?`, `steady?`, `timeout_ms?` | webcam/HDMI frame as JPEG; `steady=true` waits until the picture stops moving (hand-held paper) |
 | `reflex_find` | `query` (visible text or visual description), `window='foreground'\|'screen'\|hwnd\|title`, `mode=precise\|fast`, `region?` | screen-px `bbox`, `point`, `conf` (≥ 0.7 ≈ 85 % right), `source` (`uia`/`ocr`/`vlm+det`/`vlm`), `ms` |
-| `reflex_read` | `window?`, `region?` | OCR `text` + `lines [{text, bbox}]` (screen px), ~40–70 ms |
+| `reflex_read` | `window?`, `region?`, `source?` | `text` in blocks + `lines [{text, bbox}]` (screen px): the page's own text in browsers/documents, else OCR (~40–70 ms) |
 | `reflex_describe` | `question?`, `window?`, `region?` | local VLM answer (picture content, UI state, chart), ~0.3–1 s |
 | `reflex_check` | `statement`, `window?`, `region?` | `answer: true/false` |
+| `reflex_app` | `action=get\|remember\|learned`, `app?`, `task?`, `text?`, `keep?` | what is known about a program: your tips and ways that worked; `remember` and new ways (`learned`) ask you first |
 | `reflex_control` | `action=resume\|stop\|status` | hub mode / safety state |
 
 `reflex_act` also takes **`target`** instead of `id`/`x,y` ("Speichern", "Zahnrad-Symbol oben rechts"): the hub runs
 `find` and acts only if `conf ≥ min_conf` (0.6), otherwise it returns `blocked: low_confidence` with the candidate.
-`click`, `drag`, `move` and `path` (`points [[x,y],…]`, `hold`, `speed`) run on the 120 Hz motor process.
+`click`, `drag`, `move` and `path` (`points [[x,y],…]`, `hold`, `speed`, `smooth`) run on the 120 Hz motor process. Strokes start and end
+softly at an even speed; bends become curves, sharp corners stay corners (`smooth: false` = exact straight lines). `hold_keys` (`shift`, `ctrl`,
+`alt`) is held during click, path and drag, `button` (`left`, `right`, `middle`) during path and drag, e.g. for sculpting and turning a 3D view.
 
 **Plans instead of single steps.** When the agent already knows the next steps, `reflex_do` saves one model round-trip
 per step: typing 23 × 47 = into the Windows Calculator and checking the display is one call that runs in ~6.7 s,
@@ -301,7 +347,8 @@ instead of seven tool calls with the model thinking between each. Checks compare
 - **User takeover**: low-level hooks (`WH_MOUSE_LL` / `WH_KEYBOARD_LL`) in the hub. Real (non-injected) input
   switches mode to `paused_by_user`; `act` calls are refused until `POST /control {"action":"resume"}` **and**
   the user has been idle ≥ 1.5 s (resume returns `ok:false, error:"user still active"` before that).
-  Injected events (our own SendInput) are ignored.
+  Injected events (our own SendInput) are ignored, and so is the push-to-talk key while voice mode runs (never Esc).
+  Giving the built-in agent a new task resumes it under the same 1.5 s rule.
 - **Kill switch**: `Esc` twice within 500 ms (real key) or the widget's **Stop** → mode `stopped`, pending
   confirmations denied, actions refused. **Only the user lifts it** (widget Start / `stormrider`); an agent's
   `reflex_control resume` is refused. After a takeover (`paused_by_user`) the agent may resume with `wait_ms`
@@ -332,10 +379,11 @@ POST /event         {"kind":"action","text":"click 120 80 Notizen"}
 POST /act           {"action":"click","id":"e3"}  (see reflex_act; safety gate applies)
 POST /control       {"action":"stop" | "resume"}
 POST /confirm       {"id":"c1","allow":true}
+POST /talk_key      {"vk":120}                     push-to-talk key that does not pause the agent (0 = none)
 POST /widget_rect   {"x":…,"y":…,"w":…,"h":…}
 ```
 ```bash
-T=$(cat "$LOCALAPPDATA/stormrider-mcp/token")
+T=$(cat ~/.stormrider-mcp/token)
 curl -s -H "X-Reflex-Token: $T" "http://127.0.0.1:8765/wait_settled?timeout_ms=3000&stable_ms=300"
 ```
 `POST /event` makes the widget flash cyan and shows the text in the panel.
@@ -343,7 +391,7 @@ curl -s -H "X-Reflex-Token: $T" "http://127.0.0.1:8765/wait_settled?timeout_ms=3
 ### CLI
 ```bash
 stormrider hub        # run the hub (started on demand otherwise)
-stormrider widget     # Fluent pill UI (hub client)
+stormrider widget     # status in the taskbar (hub client)
 stormrider doctor     # environment + one capture test
 stormrider bench      # capture/diff timings on this machine
 stormrider selftest   # flash a Tk window, verify detect -> settle
@@ -351,14 +399,17 @@ stormrider state | look --out shot.jpg | camera --list | camera --out cam.jpg [-
 stormrider mcp        # MCP stdio server
 ```
 
-## Widget (the pill)
+## Widget in the taskbar
 
-- always-on-top semi-transparent Fluent pill (140×46, `#202020`, Segoe UI Variable, accent `#60cdff`):
-  grey starting · amber changing · green settled · cyan event flash · amber `paused` · red `stopped`
-- click → panel (324×304): State / Engine / Capture / Screen rows, last 2 events, **Stop/Resume**,
-  **Ja/Nein** for pending confirmations, **Quit** (window only; hub keeps running)
-- drag anywhere (position in `%LOCALAPPDATA%\stormrider-mcp\widget.json`); alpha 0.88 (`REFLEX_WIDGET_ALPHA`)
-- pure Tk UI client: polls `/state`, `/events`, `/confirm/pending`; posts its rect for diff exclusion
+A small strip next to the clock always shows what Stormrider is doing: **Ready · Listening · Understanding · Thinking ·
+Working · Speaking · Yes or no? · Paused · Stopped** (German on a German Windows).
+
+- click → panel with the task, the answer and **Stop / Resume**; questions about risky actions open it by themselves
+  with **Yes / No**. A click never takes the keyboard away from the program you are in.
+- drag it sideways to move it along the taskbar. It hides in full-screen programs.
+- **Hide** closes it until the next start (`stormrider widget` brings it back). Without the widget, risky actions are refused.
+- Windows 11 has no official way to put something into the taskbar, so this is a small window kept on top of it.
+  `REFLEX_WIDGET_STYLE=float` puts the strip anywhere on the screen instead, `REFLEX_WIDGET=0` turns it off.
 
 ## Camera
 
@@ -403,8 +454,9 @@ synthetic frames; changed-region look crop verified (320×216 crop).
 
 ## Privacy
 
-- No network calls, no telemetry; hub binds `127.0.0.1` and needs the local token. The vision layer talks only
-  to the local Ollama (`127.0.0.1:11434`); grabs for find/read/describe/check stay in memory, password fields are
+- No telemetry; the hub makes no internet calls, binds `127.0.0.1` and needs the local token. Only `stormrider setup`
+  (downloads), the first start of speech recognition (downloads its model) and the built-in agent (talks to the model
+  you chose) go online. The vision layer talks only to the local Ollama (`127.0.0.1:11434`); grabs for find/read/describe/check stay in memory, password fields are
   blacked out before any model sees them.
 - Frames live in memory (ring of 3); files only on explicit `save_path`. Password fields are masked in tree and
   blacked out in look images.
@@ -420,8 +472,8 @@ Claude Code to do something in any app. The same works in Cursor, Codex CLI, Gem
 **Does it need a GPU or a cloud API?** No. Without a GPU it uses UI Automation and OCR first and the vision model
 only when needed (`REFLEX_PROFILE=eco`); with Ollama the whole thing runs offline.
 
-**Can I talk to my PC?** Yes: `stormrider voice` — hold F9, speak, release. Simple commands like "scroll down" run
-instantly without any model.
+**Can I talk to my PC?** Yes: `stormrider voice` — hold right Ctrl, speak, release. Simple commands like "scroll down" run
+instantly without any model, and you can correct it or say "stop" while it works.
 
 **Will it take over my mouse?** Only in the normal mode, and any real mouse movement pauses it. With
 `--background` it never touches your mouse or keyboard.
@@ -432,7 +484,8 @@ instantly without any model.
 - [x] Local vision layer (`reflex_find/read/describe/check`, `reflex_act target=…`) + 120 Hz motor
 - [x] **`reflex_do`** — hand the hub a whole plan ("2, 3, ×, 4, 7, =, then check the display") in one tool call
 - [x] **Built-in agent + voice mode** (preview) — `stormrider agent` / `stormrider voice`, any model via OpenRouter,
-      OpenAI, Gemini, Anthropic or local Ollama/LM Studio, push-to-talk with local speech-to-text
+      OpenAI, Gemini, Anthropic or local Ollama/LM Studio, push-to-talk with local speech-to-text,
+      corrections and further tasks while it works, local voices with and without a GPU
 - [ ] Voice: act while you are still talking (streaming speech recognition + early planning)
 - [ ] **macOS and Linux** ports (capture, accessibility tree, input, OCR backends)
 - [ ] DXGI Desktop Duplication capture, multi-monitor regions
@@ -448,6 +501,7 @@ Stormrider's own code is MIT. Models are **not** bundled; you download them your
   model alone. Check whether AGPL fits your use before shipping it.
 - **MAI-UI 2B** (`maternion/mai-ui:2b` on Ollama, a community package) — see the upstream model card for its
   license. Any other Ollama vision model can be set with `REFLEX_VLM_MODEL`.
+- **Voices (optional)** — Qwen3-TTS and ZONOS3 Mini, both Apache-2.0; llama.cpp, which runs ZONOS3, is MIT.
 - **Windows OCR** — part of Windows.
 
 ## Optional: Hermes Agent plugin

@@ -1,11 +1,45 @@
 # Deep Learning Resources
 
-1.   [Books](https://github.com/woctezuma/deep-learning-resources#books)
-2.   [Courses](https://github.com/woctezuma/deep-learning-resources#courses)
-3.   [Videos](https://github.com/woctezuma/deep-learning-resources#videos)
-4.   [External resources](https://github.com/woctezuma/deep-learning-resources#external-resources)
-5.   [Blogs](https://github.com/woctezuma/deep-learning-resources#blogs)
-5.   [Appendix: Python](https://github.com/woctezuma/deep-learning-resources#python)
+1.   [Start here](https://github.com/woctezuma/deep-learning-resources#start-here)
+2.   [Books](https://github.com/woctezuma/deep-learning-resources#books)
+3.   [Courses](https://github.com/woctezuma/deep-learning-resources#courses)
+4.   [Videos](https://github.com/woctezuma/deep-learning-resources#videos)
+5.   [Papers](https://github.com/woctezuma/deep-learning-resources#papers)
+6.   [External resources](https://github.com/woctezuma/deep-learning-resources#external-resources)
+7.   [Blogs](https://github.com/woctezuma/deep-learning-resources#blogs)
+8.   [Appendix: Python](https://github.com/woctezuma/deep-learning-resources#python)
+
+## Start here
+
+Choose a path based on your goal. Tags show **level · topic · format · year** when applicable; the sections below contain the full catalog.
+
+### Beginner: Python to deep learning
+
+1.   [Henry Schreiner's *Level Up Your Python*][python-level-up] — **Beginner · Python · Course**
+2.   [Google: Machine Learning Crash Course][google-crash-course] — **Beginner · ML foundations · Course**
+3.   [Deep Learning with PyTorch: A 60 Minute Blitz][pytorch-introductory-course] — **Beginner · PyTorch · Tutorial**
+4.   [Simon J. D. Prince. *Understanding Deep Learning*][udl-book] — **Intermediate · Deep learning foundations · Book · 2023**
+
+### Practitioner: build and ship models
+
+1.   [Stevens, Antiga, and Viehmann. *Deep Learning with PyTorch*][pytorch-book] — **Intermediate · PyTorch · Book · 2020**
+2.   [CS231n: Convolutional Neural Networks for Visual Recognition][cs231n-course] — **Intermediate · Computer vision · Course**
+3.   [CS224n: Natural Language Processing with Deep Learning][cs224n-course] — **Advanced · NLP · Course**
+4.   [UC Berkeley: Full-Stack Deep Learning][fullstackdeeplearning] — **Intermediate · MLOps · Course**
+
+### Theory: mathematical foundations
+
+1.   [Kevin Patrick Murphy. *Probabilistic Machine Learning: An Introduction*][pml-book1-html] — **Intermediate · Probabilistic ML · Book · 2021**
+2.   [François Fleuret. *The Little Book of Deep Learning*][fleuret-book-html] — **Intermediate · Deep learning foundations · Book · 2023**
+3.   [Francis Bach. *Learning Theory from First Principles*][bach-book-html] — **Advanced · Learning theory · Book · 2024**
+4.   [Daniel A. Roberts, Sho Yaida, and Boris Hanin. *The Principles of Deep Learning Theory*][pdlt-book-html] — **Advanced · Deep learning theory · Book · 2022**
+
+### Generative AI: transformers, LLMs, and diffusion
+
+1.   [Vaswani et al. *Attention Is All You Need*][paper-transformer] — **Intermediate · Transformers · Paper · 2017**
+2.   [Hugging Face: LLM Course][hf-llm-course] — **Intermediate · LLMs · Course**
+3.   [Ho, Jain, and Abbeel. *Denoising Diffusion Probabilistic Models*][paper-ddpm] — **Advanced · Diffusion models · Paper · 2020**
+4.   [Tianhua Chen. *The Little Book of Generative AI Foundations*][tianhua-chen-html] — **Advanced · Generative AI · Book · 2026**
 
 ## Books
 
@@ -17,11 +51,10 @@
 
 >   Deep Learning provides an authoritative, accessible, and up-to-date treatment of the subject, covering all the key topics along with recent advances and cutting-edge concepts. From machine learning basics to advanced models, each concept is presented in lay terms and then detailed precisely in mathematical form and illustrated visually. 
 
--   [[PDF][pdlt-book-pdf]] [Dan Roberts & Sho Yaida. The Principles of Deep Learning Theory. 2021][pdlt-book-html]
+-   [[PDF][pdlt-book-pdf]] [Daniel A. Roberts, Sho Yaida, and Boris Hanin. The Principles of Deep Learning Theory. 2022][pdlt-book-html]
 
->   "The Principles of Deep Learning Theory: An Effective Theory Approach to Understanding Neural Networks" is a collaboration between Sho Yaida of Facebook AI Research, Dan Roberts of MIT and Salesforce, and Boris Hanin at Princeton.
-At a fundamental level, the book provides a theoretical framework for understanding DNNs from first principles.
-This book will be published by Cambridge University Press in early 2022 and the manuscript is now publicly available. 
+>   This Cambridge University Press textbook develops an effective-theory approach to understanding deep neural networks, borrowing tools from theoretical physics.
+The print edition was published in May 2022, and a free draft is publicly available.
 
 -   [[PDF][bach-book-pdf]] [Francis Bach. Learning Theory from First Principles. 2024][bach-book-html]
 
@@ -137,7 +170,8 @@ Hosted by France Université Numérique (FUN).
 
 -   [CS224n: Natural Language Processing with Deep Learning][cs224n-course]
 
->  Natural language processing (NLP) is one of the most important technologies of the information age, and a crucial part of artificial intelligence. Applications of NLP are everywhere because people communicate almost everything in language: web search, advertising, emails, customer service, language translation, medical reports, etc. In recent years, Deep Learning approaches have obtained very high performance across many different NLP tasks, using single end-to-end neural models that do not require traditional, task-specific feature engineering. In this course, students will gain a thorough introduction to cutting-edge research in Deep Learning for NLP. Through lectures, assignments and a final project, students will learn the necessary skills to design, implement, and understand their own neural network models. This year, CS224n will be taught for the first time using PyTorch rather than TensorFlow (as in previous years). 
+>  Stanford's course introduces cutting-edge neural networks for NLP through lectures, assignments, and a final project.
+Assignments use PyTorch, and the slides and assignments are updated each year.
 
 -   [CS228: Probabilistic Graphical Models][cs228-course]
 
@@ -147,32 +181,36 @@ Hosted by France Université Numérique (FUN).
 
 >  The Numerical Tours of Data Sciences, by Gabriel Peyré, gather Python experiments to explore modern mathematical data sciences. They cover data sciences in a broad sense, including imaging, machine learning, computer vision and computer graphics. It showcases application of numerical and mathematical methods such as convex optimization, PDEs, optimal transport, inverse problems, sparsity, etc. The tours are complemented by slides of courses detailing the theory and the algorithms.
 
+-   [Hugging Face: LLM Course][hf-llm-course]
+
+> A free course on large language models and NLP with the Hugging Face ecosystem: Transformers, Datasets, Tokenizers, Accelerate, and the Hugging Face Hub.
+
 ## Videos
 
 -   [Data Flowr 🌻 on Youtube][data-flowr-videos]
 
 > Videos about deep learning. Please visit https://www.dataflowr.com/ for more material. 
 
--   [CS231n: Convolutional Neural Networks for Visual Recognition. Stanford University School of Engineering, 2017][cs231n-video]
+-   [CS231n: Convolutional Neural Networks for Visual Recognition. Stanford University School of Engineering, 2017 archive][cs231n-video]
 
 > Computer Vision has become ubiquitous in our society, with applications in search, image understanding, apps, mapping, medicine, drones, and self-driving cars. Core to many of these applications are visual recognition tasks such as image classification, localization and detection. Recent developments in neural network (aka “deep learning”) approaches have greatly advanced the performance of these state-of-the-art visual recognition systems. This lecture collection is a deep dive into details of the deep learning architectures with a focus on learning end-to-end models for these tasks, particularly image classification. From this lecture collection, students will learn to implement, train and debug their own neural networks and gain a detailed understanding of cutting-edge research in computer vision. 
 Instructors: 
 Fei-Fei Li: http://vision.stanford.edu/feifeili/ 
-Justin Johnson: http://cs.stanford.edu/people/jcjohns/ 
+Justin Johnson: https://eecs.engin.umich.edu/people/johnson-justin/ 
 Serena Yeung: http://ai.stanford.edu/~syyeung/
 
--   [MIT 6.S191: Introduction to Deep Learning. MIT, 2020][s191-video]
+-   [MIT 6.S191: Introduction to Deep Learning. MIT, 2020 archive][s191-video]
 
 >  MIT's introductory course on deep learning methods with applications to computer vision, natural language processing, biology, and more! Students will gain foundational knowledge of deep learning algorithms and get practical experience in building neural networks in TensorFlow.
 
 -   [Introduction to reinforcement learning. University College London, 2018][ucl-rl-intro-video]
 
 > Watch the lectures from DeepMind research lead David Silver's course on reinforcement learning, taught at University College London.
-Access slides, assignments, exams, and more info about the course at: http://www0.cs.ucl.ac.uk/staff/d.silver/web/Teaching.html
+Access slides, assignments, exams, and more info about the course at: https://davidstarsilver.wordpress.com/teaching/
 To learn more about DeepMind's ongoing research with reinforcement learning, visit our blog: https://deepmind.com/blog/deep-reinforcement-learning/
 For a powerful illustration of reinforcement learning in action, watch the AlphaGo documentary: https://www.alphagomovie.com/
 
--   [Advanced Deep Learning & Reinforcement Learning. University College London, 2018][ucl-rl-advanced-video]
+-   [Advanced Deep Learning & Reinforcement Learning. University College London, 2018][ucl-rl-advanced-video] ([deep learning stream][ucl-dl-2018-video])
 
 > This course, taught originally at UCL and recorded for online access, has two interleaved parts that converge towards the end of the course. One part is on machine learning with deep neural networks, the other part is about prediction and control using reinforcement learning. The two strands come together when we discuss deep reinforcement learning, where deep neural networks are trained as function approximators in a reinforcement learning setting.
 The deep learning stream of the course will cover a short introduction to neural networks and supervised learning with TensorFlow, followed by lectures on convolutional neural networks, recurrent neural networks, end-to-end and energy-based learning, optimization methods, unsupervised learning as well as attention and memory. Possible applications areas to be discussed include object recognition and natural language processing.
@@ -186,15 +224,49 @@ The reinforcement learning stream will cover Markov decision processes, planning
 
 > Generative adversarial networks (GANs) are a recently introduced class of generative models, designed to produce realistic samples. This tutorial is intended to be accessible to an audience who has no experience with GANs, and should prepare the audience to make original research contributions applying GANs or improving the core GAN algorithms. GANs are universal approximators of probability distributions. Such models generally have an intractable log-likelihood gradient, and require approximations such as Markov chain Monte Carlo or variational lower bounds to make learning feasible. GANs avoid using either of these classes of approximations. The learning process consists of a game between two adversaries: a generator network that attempts to produce realistic samples, and a discriminator network that attempts to identify whether samples originated from the training data or from the generative model. At the Nash equilibrium of this game, the generator network reproduces the data distribution exactly, and the discriminator network cannot distinguish samples from the model from training data. Both networks can be trained using stochastic gradient descent with exact gradients computed by maximum likelihood.
 
+-   [Andrej Karpathy. Neural Networks: Zero to Hero][karpathy-z2h-video]
+
+> A YouTube playlist that builds neural networks from scratch in code, spelled out step by step: micrograd, makemore, and GPT.
+
+## Papers
+
+-   [Mnih et al. Playing Atari with Deep Reinforcement Learning. 2013][paper-dqn]
+
+> The first deep learning model to learn control policies directly from raw pixels, with a convolutional Q-network applied to seven Atari 2600 games.
+
+-   [Goodfellow et al. Generative Adversarial Networks. 2014][paper-gan]
+
+> A framework for estimating generative models via an adversarial process, in which a generator and a discriminator are trained simultaneously in a minimax two-player game.
+
+-   [He et al. Deep Residual Learning for Image Recognition. 2015][paper-resnet]
+
+> A residual learning framework with skip connections that eases the training of networks substantially deeper than those used previously, winning the ILSVRC 2015 classification task.
+
+-   [Vaswani et al. Attention Is All You Need. 2017][paper-transformer]
+
+> The Transformer, a sequence transduction architecture based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.
+
+-   [Devlin et al. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. 2018][paper-bert]
+
+> A language representation model that pre-trains deep bidirectional representations from unlabeled text, reaching state-of-the-art results on eleven NLP tasks after fine-tuning.
+
+-   [Dosovitskiy et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. 2020][paper-vit]
+
+> The Vision Transformer (ViT), applying a pure transformer directly to sequences of image patches for image classification.
+
+-   [Ho, Jain, Abbeel. Denoising Diffusion Probabilistic Models. 2020][paper-ddpm]
+
+> High-quality image synthesis with diffusion probabilistic models, latent variable models inspired by considerations from nonequilibrium thermodynamics.
+
 ## External resources
 
 - [DeepMind's AtHomeWithAI: Curated Resource List][deepmind-external-resource]
 
-> A list of educational resources curated by DeepMind Scientists and Engineers for students interested in learning more about artifical intelligence, machine learning and other related topics.
+> A list of educational resources curated by DeepMind Scientists and Engineers for students interested in learning more about artificial intelligence, machine learning and other related topics.
 
 -   [[WEB][ens-external-resource]] [Stéphane Mallat's "Challenge de données"][cdf-external-resource]
 
-> We organize challenges of data sciences from data provided by public services, companies and laboratorie. This website is managed by the Data team of the École Normale Supérieure of Paris in partnership with the Collège de France. It is supported by the CFM chair and the PRAIRIE Institute. 
+> We organize challenges of data sciences from data provided by public services, companies and laboratories. This website is managed by the Data team of the École Normale Supérieure of Paris in partnership with the Collège de France. It is supported by the CFM chair and the PRAIRIE Institute.
 
 ## Blogs
 
@@ -206,13 +278,13 @@ The reinforcement learning stream will cover Markov decision processes, planning
 
 > Francis Bach is a researcher at INRIA in the Computer Science department of Ecole Normale Supérieure, in Paris, France. He has been working on machine learning since 2000, with a focus on algorithmic and theoretical contributions, in particular in optimization.
 
--   [Facebook][facebook-blog]
+-   [AI at Meta Blog][meta-ai-blog]
 
-> Facebook is an American multinational technology conglomerate based in Menlo Park, California.
+> Research, open-source projects, and AI news from Meta, filterable by topics such as computer vision, natural language processing, and speech.
 
--   [OpenAI][openai-blog]
+-   [OpenAI News][openai-news]
 
-> OpenAI is an AI research and deployment company based in San Francisco, California.
+> Research, engineering, product, and company announcements from OpenAI.
 
 -   [Gwern][gwern-blog]
 
@@ -233,12 +305,12 @@ The reinforcement learning stream will cover Markov decision processes, planning
 [ssl-book]: <https://arxiv.org/abs/2304.12210>
 [ssl-book-pdf]: <https://arxiv.org/pdf/2304.12210.pdf>
 [pdlt-book-pdf]: <https://deeplearningtheory.com/PDLT.pdf>
-[pdlt-book-html]: <https://ai.facebook.com/blog/advancing-ai-theory-with-a-first-principles-understanding-of-deep-neural-networks/>
+[pdlt-book-html]: <https://deeplearningtheory.com/>
 [bach-book-pdf]: <https://www.di.ens.fr/~fbach/ltfp_book.pdf>
 [bach-book-html]: <https://francisbach.com/my-book-is-out/>
 [fleuret-book-pdf]: <https://fleuret.org/public/lbdl.pdf>
 [fleuret-book-html]: <https://fleuret.org/francois/lbdl.html>
-[tianhua-chen-pdf]: <https://arxiv.org/pdf/2605.29713>
+[tianhua-chen-pdf]: <https://arxiv.org/pdf/2605.29713.pdf>
 [tianhua-chen-html]: <https://arxiv.org/abs/2605.29713>
 [isola-book-html]: <https://visionbook.mit.edu/>
 [dl-interviews-pdf]: <https://arxiv.org/abs/2201.00650>
@@ -259,7 +331,7 @@ The reinforcement learning stream will cover Markov decision processes, planning
 [udl-book]: <https://udlbook.github.io/udlbook/>
 [udl-book-pdf]: <https://github.com/udlbook/udlbook/releases/download/v.4.0.4/UnderstandingDeepLearning_08_28_24_C.pdf>
 
-[data-flowr-x-ens]: <https://www.dataflowr.com/>
+[data-flowr-x-ens]: <https://dataflowr.github.io/website/>
 [m2dsupsdlclass]: <https://m2dsupsdlclass.github.io/lectures-labs/>
 [m2dsupsdlclass-pytorch]: <https://github.com/ogrisel/dlclass-pytorch>
 [scikit-learn-web-mooc]: <https://inria.github.io/scikit-learn-mooc/>
@@ -277,27 +349,38 @@ The reinforcement learning stream will cover Markov decision processes, planning
 [info8010-course]: <https://github.com/glouppe/info8010-deep-learning>
 [info8006-course]: <https://github.com/glouppe/info8006-introduction-to-ai>
 [s191-course]: <http://introtodeeplearning.com/>
-[cs224n-course]: <http://web.stanford.edu/class/cs224n/>
+[cs224n-course]: <https://web.stanford.edu/class/cs224n/>
 [cs228-course]: <https://ermongroup.github.io/cs228-notes/>
 [peyre-course]: <http://www.numerical-tours.com/python/>
+[hf-llm-course]: <https://huggingface.co/learn/llm-course>
 
 [data-flowr-videos]: <https://www.youtube.com/channel/UCooNXm7hUIKnFn4oLvYXotQ/videos>
 [cs231n-video]: <https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv>
 [s191-video]: <https://www.youtube.com/watch?v=njKP3FqW3Sk&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=1>
 [ucl-rl-intro-video]: <https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ>
-[ucl-rl-advanced-video]: <https://www.youtube.com/playlist?list=PLqYmG7hTraZDNJre23vqCGIVpfZ_K2RZs>
-[goodfellow-acml-2018-slides]: <http://www.iangoodfellow.com/slides/2018-07-24.pdf>
+[ucl-rl-advanced-video]: <https://www.youtube.com/playlist?list=PLqYmG7hTraZBKeNJ-JE_eyJHZ7XgBoAyb>
+[ucl-dl-2018-video]: <https://www.youtube.com/playlist?list=PLqYmG7hTraZCkftCvihsG2eCTH2OyGScc>
+[goodfellow-acml-2018-slides]: <https://www.iangoodfellow.com/slides/2018-07-24.pdf>
 [goodfellow-acml-2018-video]: <https://www.youtube.com/watch?v=3-qazNQS2JU>
-[goodfellow-nips-2016-slides]: <http://www.iangoodfellow.com/slides/2016-12-04-NIPS.pdf>
+[goodfellow-nips-2016-slides]: <https://www.iangoodfellow.com/slides/2016-12-04-NIPS.pdf>
 [goodfellow-nips-2016-video]: <https://www.youtube.com/watch?v=HGYYEUSm-0Q>
+[karpathy-z2h-video]: <https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ>
+
+[paper-dqn]: <https://arxiv.org/abs/1312.5602>
+[paper-gan]: <https://arxiv.org/abs/1406.2661>
+[paper-resnet]: <https://arxiv.org/abs/1512.03385>
+[paper-transformer]: <https://arxiv.org/abs/1706.03762>
+[paper-bert]: <https://arxiv.org/abs/1810.04805>
+[paper-vit]: <https://arxiv.org/abs/2010.11929>
+[paper-ddpm]: <https://arxiv.org/abs/2006.11239>
 
 [deepmind-external-resource]: <https://storage.googleapis.com/deepmind-media/research/New_AtHomeWithAI%20resources.pdf>
 [ens-external-resource]: <https://challengedata.ens.fr/>
 [cdf-external-resource]: <https://www.college-de-france.fr/site/stephane-mallat/Challenge-de-donnees.htm>
 
-[facebook-blog]: <https://ai.facebook.com/blog/>
+[meta-ai-blog]: <https://ai.meta.com/blog/>
 [distill-blog]: <https://distill.pub/>
-[openai-blog]: <https://openai.com/blog/>
+[openai-news]: <https://openai.com/news/>
 [gwern-blog]: <https://www.gwern.net/tags/NN>
 [bach-blog]: <https://francisbach.com/>
 

@@ -6,13 +6,13 @@
 
 # dsh-mcp-panel
 
-当前版本 `0.7.1`。
+当前版本 `0.7.4`。
 
 **把 MCP 服务器的增删改和工具试用收进一个设置页——状态诚实、写入可逆。**
 
 官方 DeepSeek Harness MCP client 的管理控制台：不用再手改 YAML，在 **插件 → MCP** 里查看实时状态、增删改服务器、管理 OAuth、看健康诊断、试用工具调用。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.3`（2026-12-17）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -304,6 +304,7 @@ manager 条目写入走官方 Settings 的 `config.servers`（不是直接改 YA
 
 - **权限**：`dshWorkshop` manifest 声明 `network:outbound` 与 `native-code:none`。
 - **数据**：面板快照不含配置值；manager 条目通过官方 Settings 写入，旧行只写追加 patch（两者默认关闭）。凭据值只写往官方 credentials 服务，快照/预览/错误只显示引用名或 `***`。URL 查询凭据、userinfo 密码、header 值、Bearer token、JWT 在渲染前一律打码。
+- **遥测**：无。本面板不添加分析、遥测、广告或托管账户，也不向 PerryLink 发送任何数据。声明的 `network:outbound` 权限用于面板经手的官方 manager/OAuth 与已配置 MCP 端点；MCP 传输流量本身属于官方 manager/client。
 
 ## 已知限制
 
@@ -318,7 +319,7 @@ manager 条目写入走官方 Settings 的 `config.servers`（不是直接改 YA
 
 | 维度 | 状态 |
 |---|---|
-| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.3`（2026-12-17 验证）：`engines.dsh >=0.2.2-0 <0.4.0-0`；manager 路径有单元测试，0.2 兼容路径保留。 |
+| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18 验证）：`engines.dsh >=0.2.2-0 <0.4.0-0`；manager 路径有单元测试，0.2 兼容路径保留。 |
 | Node | `^24.22.3 \|\| >=26.13.1` |
 | 平台 | Web GUI（双面：Host + 浏览器） |
 | 模型 | 任意（面板内容不进入模型上下文；仅 `/mcp` 输出对模型可见） |
@@ -339,6 +340,17 @@ MCP **prompt 模板**与**资源订阅**仍待上游；能力一览中 Prompts �
 - **1024 商店渠道**：先 `npm i -g dsh1024`，再 `dsh1024 plugin --profile web add dsh-mcp-panel`（计入 [deepseek1024.com](https://deepseek1024.com) 安装排行）
 - [生态实测知识库](https://perrylink.github.io/dsh-plugin-guide/)：插件开发指南 · 选型实测数据 · 维护取舍判据
 
+### Trust Suite
+
+`dsh-mcp-panel` 是 PerryLink Trust Suite 的 MCP 可见性/控制面。它自身不产出审批或审查裁决；MCP 工具调用仍经过宿主审批链，由 suite 的其他插件在那里工作：
+
+- [dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules) 与 [dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)：在宿主审批接缝上裁决 `ask`/`ai` 工具调用（包括 MCP 工具调用）。本面板不包裹工具注册表，也不覆盖它们的决定。
+- [dsh-audit-log](https://github.com/PerryLink/dsh-audit-log)：只追加的哈希链审计日志；开启 `autoIngest` 时记录 `permissionRules/decision` 与 `autoReview/verdict` 事件，供校验与导出。
+- [dsh-review-inbox](https://github.com/PerryLink/dsh-review-inbox)：面向权限规则 ask 与 auto-review fallback 的本地人工例外队列。
+- [dsh-review-lenses](https://github.com/PerryLink/dsh-review-lenses)：面向变更的审查视图滤镜；是补充，不属于 MCP 状态或工具调用裁决。
+
+各包独立安装且均为可选；本面板不导入、不启动也不依赖它们。各仓当前安装/发布状态请以其仓库为准；本节不表示已完成经过认证的端到端测试。
+
 ## 开发
 
 ```sh
@@ -349,7 +361,7 @@ DSH_VERIFY_HOME=<seeded-home> DSH_INSTALL_ANCHOR=<harness>/apps/cli/package.json
   DSH_VERIFY_MANAGER_SMOKE=1 node scripts/verify-headless.mjs
 ```
 
-`pnpm run typecheck` 解析本地 harness checkout 的新鲜类型面（tsconfig `paths`），`typecheck:ci` 解析 npm 已发布的 `0.3.0-rc.3` 类型面；两条都要绿。`scripts/verify-headless.mjs` 启动真实 web profile 并打印 `/mcp` 实际输出。发布：`node scripts/release.mjs <x.y.z>` 跑全量门禁、提交并本地打 `v<x.y.z>` 标签（绝不推送）。
+`pnpm run typecheck` 解析本地 harness checkout 的新鲜类型面（tsconfig `paths`），`typecheck:ci` 解析 npm 已发布的 `0.3.0-rc.4` 类型面；两条都要绿。`scripts/verify-headless.mjs` 启动真实 web profile 并打印 `/mcp` 实际输出。发布：`node scripts/release.mjs <x.y.z>` 跑全量门禁、提交并本地打 `v<x.y.z>` 标签（绝不推送）。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 画 hero、手写 SVG 画结构图）：hero 输出 `docs/assets/dsh-mcp-panel-hero-{zh,en}-{light,dark}.webp`，结构图输出 `docs/assets/dsh-mcp-panel-flow-v5-{light,dark}.svg`，可重复执行。hero 自 2026-12-13 起改用真实截图 [`docs/assets/dsh-mcp-panel-hero-real.png`](docs/assets/dsh-mcp-panel-hero-real.png)（DSH Web GUI 0.3.0-rc.1，1440×900）；动图自 2026-12-13 起也改为真实 UI 动图 [`docs/assets/dsh-mcp-panel-demo-real.gif`](docs/assets/dsh-mcp-panel-demo-real.gif)（同一次真实采集，960×540，10 fps，25 帧）。旧双主题 hero webp 与旧示意动图保留为 illustrative mockup。
 

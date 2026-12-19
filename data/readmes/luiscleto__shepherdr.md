@@ -26,6 +26,7 @@
 
 - **never hunt for the stuck one** — every terminal is marked working, blocked, idle, done, or unknown. when an agent needs you, shepherdr says so.
 - **open the exact terminal** — read it, send text or shortcuts, and attach files while an agent is there. shepherdr never substitutes another pane.
+- **shortcuts for your agent** — with claude code, codex, gemini, antigravity, grok, oh-my-pi, or opencode running, a second row has its own keys and slash commands. pin your own. a command waits for you to send it.
 - **herdr tui or the herdr app** — works with both. when both run, a switch on home picks one. with the app, spaces are the rows and their tabs nest underneath.
 - **files from your agents** — an agent runs `shepherdr share` and the file shows up on your phone to preview, download, or delete. a number marks what's new.
 - **workspaces from the phone** — create a workspace, add a worktree, close what's done, delete a clean checkout. herdr still does the work.
@@ -41,20 +42,20 @@ Shepherdr needs [Herdr](https://github.com/herdrdev/herdr) 0.9.0 or later, or th
 
 Use matching Herdr CLI and server versions for terminal reads and control.
 
-Download the archive for this machine from the [latest release](https://github.com/luiscleto/shepherdr/releases/latest), plus its matching checksum file. The examples below use v0.8.6.
+Download the archive for this machine from the [latest release](https://github.com/luiscleto/shepherdr/releases/latest), plus its matching checksum file. The examples below use v0.9.0.
 
 | System | Archive |
 | --- | --- |
-| Linux x86-64 | `shepherdr_0.8.6_linux_amd64.tar.gz` |
-| Linux ARM64 | `shepherdr_0.8.6_linux_arm64.tar.gz` |
-| macOS Intel | `shepherdr_0.8.6_darwin_amd64.tar.gz` |
-| macOS Apple silicon | `shepherdr_0.8.6_darwin_arm64.tar.gz` |
+| Linux x86-64 | `shepherdr_0.9.0_linux_amd64.tar.gz` |
+| Linux ARM64 | `shepherdr_0.9.0_linux_arm64.tar.gz` |
+| macOS Intel | `shepherdr_0.9.0_darwin_amd64.tar.gz` |
+| macOS Apple silicon | `shepherdr_0.9.0_darwin_arm64.tar.gz` |
 
 macOS builds are unsigned. Expect a system warning on first run.
 
 ```sh
-archive=shepherdr_0.8.6_linux_amd64.tar.gz
-grep "  ${archive}$" shepherdr_0.8.6_checksums.txt | sha256sum -c -
+archive=shepherdr_0.9.0_linux_amd64.tar.gz
+grep "  ${archive}$" shepherdr_0.9.0_checksums.txt | sha256sum -c -
 tar -xzf "$archive"
 mkdir -p "$HOME/.local/bin"
 install -m 0755 "${archive%.tar.gz}/shepherdr" "$HOME/.local/bin/shepherdr"
@@ -69,7 +70,7 @@ To check that Shepherdr's release workflow built the archive, run `gh attestatio
 
 ```sh
 go install github.com/luiscleto/shepherdr@latest
-# or pin a version: go install github.com/luiscleto/shepherdr@v0.8.6
+# or pin a version: go install github.com/luiscleto/shepherdr@v0.9.0
 ```
 
 **From source** — Go 1.27+, Node.js 26+, npm:

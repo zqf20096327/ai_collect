@@ -164,14 +164,16 @@ For a host that cannot reach the package registry, choose **Install Agent** to d
 Codex CLI or Claude Code package on this computer or send a trusted offline package over HTTPS.
 The host runs the CLI under its own service account and needs its own credentials and API access.
 
+If the server cannot reach a model endpoint, open its HTTPS workbench, then choose **Share this computer’s network** on the desktop host card. Use a direct connection or a local HTTP proxy. Sharing applies to newly started Agents on that server that honor proxy environment variables. Closing the remote window or disconnecting ends forwarding.
+
 See the [deployment guide](docs/headless.md), [systemd unit](deploy/systemd/termexo-server.service)
 and [OpenWrt init script](deploy/openwrt/termexo).
 
 ## Latest release
 
-**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. [What's new in v0.26.1](docs/releases/v0.26.1.md)
+**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. [What's new in v0.27.0](docs/releases/v0.27.0.md)
 
-- **Paste file paths**. Copy files or folders in your file manager and paste them into a desktop agent terminal. Termexo keeps the selection order, quotes paths with spaces and lets you edit the prompt before you press Enter.
+- **Share this computer’s network**. Connect to Termexo Server from the desktop app and choose a direct connection or a local HTTP proxy. Once enabled, sharing applies to new agents on that server and stops when you close the workbench or disconnect. Update both ends to v0.27.0.
 
 [Full changelog](CHANGELOG.md).
 
@@ -534,6 +536,7 @@ identifiers still use a legacy name. This does not affect the Termexo product na
 | V0.24.1 | Paste images with Ctrl+V in desktop Codex terminals | [Release notes](docs/releases/v0.24.1.md) |
 | V0.25.0 | Git repository switching and AI tasks, sortable actions, faster mobile terminal loading and PixPin paste support | [Release notes](docs/releases/v0.25.0.md) |
 | V0.25.2 | Mobile terminal screen recovery, manual refresh and scrolling to the last terminal | [Release notes](docs/releases/v0.25.2.md) |
+| V0.27.0 | Share a direct connection or local HTTP proxy with remote agents | [Release notes](docs/releases/v0.27.0.md) |
 | V0.26.1 | Paste file and folder paths into desktop agent terminals | [Release notes](docs/releases/v0.26.1.md) |
 | V0.26.0 | Pinned actions, gradual or on-demand startup and multiline paste without automatic submission | [Release notes](docs/releases/v0.26.0.md) |
 | V0.24.0 | Amp CLI threads, Task Board runs, automatic MCP connection and cross-agent handoff | [Release notes](docs/releases/v0.24.0.md) |

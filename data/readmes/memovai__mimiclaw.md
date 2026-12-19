@@ -193,7 +193,7 @@ mimi> clear_proxy                  # remove proxy
 mimi> set_search_key BSA...        # set Brave Search API key
 mimi> set_tavily_key tvly-...      # set Tavily API key (preferred)
 mimi> config_show                  # show all config (masked)
-mimi> config_reset                 # clear NVS, revert to build-time defaults
+mimi> config_reset                 # reset connections, keep Telegram owner and offline job
 ```
 
 **Debug & maintenance:**
@@ -251,9 +251,21 @@ idf.py -p /dev/cu.usbserial-110 monitor
 
 </details>
 
+## On the board
+
+- Visit `http://BOARD_IP:18789/live` for [live activity](docs/LIVE_ACTIVITY.md). The read-only page exposes usage counts without authentication. Use a trusted network.
+- Use the serial console to [run one local Lua skill on an interval](docs/OFFLINE_SKILLS.md). Use `offline start` for a temporary job or `offline save` for verified restart without a model or network.
+- [Save or restore a Lua checkpoint](docs/SKILL_VERSION.md) with `skill_version`. Stop and disarm scheduled scripts before rolling back.
+- [Limit inbound Telegram messages](docs/TELEGRAM_OWNER.md) to your own private chat with `tg_owner set <user_id>`. This optional setting survives `config_reset`.
+- [Session rotation](docs/ARCHITECTURE.md#storage-layout-spiffs) is opt-in. It keeps the latest two file generations per chat.
+
 ## Memory
 
 The default L3 memory configuration ranks profile records against the current query and packs them into a byte budget. The board also keeps recent events, editable Markdown notes and per-chat history. The serial commands `mem_level`, `mem_stat` and `mem_dump` inspect the active configuration and its state.
+
+On the serial console, run `mem_explain "favorite book"` to preview which profile facts fit. Compare with `mem_explain "favorite book" 128` to try a smaller byte budget. Both commands leave the stored facts, recall counters and configured budget unchanged. The preview prints private profile contents to the serial terminal.
+
+Each row covers a group of related facts. The highest-scoring key (`lead`) determines its rank. The score combines recency, key category, previous uses and, when query ranking is on, 100 points per matching query token (up to four). The current matcher uses alphanumeric tokens of at least two characters and can miss non-Latin text. `KEEP` means the group fits. `SKIP` means its conservative byte estimate (`need`) exceeds the remaining space (`left`), leaving room for smaller groups. The final lines show the selected text and actual bytes. This preview covers profile slots only. Events, Markdown notes and the overall prompt limit are separate.
 
 | File | What it is |
 |------|------------|

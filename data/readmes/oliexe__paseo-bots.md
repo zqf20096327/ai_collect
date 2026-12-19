@@ -24,7 +24,7 @@ Personal bots for [Paseo](https://paseo.sh). Give each bot instructions, a model
 | **Quick access** | A Bots entry in Paseo's sidebar, plus a row with avatar and status for each bot you pin there. Search and pin bots inside Bots, and manage routines from Bot list options. |
 | **Notifications** | A Paseo notification when a reply finishes in a chat you aren't reading, per bot: for chats, for chats and routines, or off. Opening a chat clears its dot. |
 | **Generative UI** | ```` ```ui ```` cards from the [genui](https://github.com/anh-chu/paseo-plugin-genui) plugin render in bot chats, and their buttons reply to the bot. |
-| **Languages** | The UI follows Paseo's app language; Simplified Chinese is included. |
+| **Languages** | The UI follows Paseo's app language; Simplified Chinese and Korean are included. |
 
 ## Screenshots
 
@@ -89,7 +89,7 @@ Each bot keeps a `MEMORY.md` that it updates as it learns ("Remember that I pref
 
 ### Routines
 
-Under **Routines** in a bot's settings, press **New routine** and give it a prompt and a schedule: a preset, a cron expression, an interval, once, or a webhook. Each run gets its own chat; **Post results to** collects them in one place. **Bot list options → Manage routines** shows every routine with run history, pause and stop.
+Under **Routines** in a bot's settings, press **New routine** and give it a prompt and a schedule: a preset, a cron expression, an interval, once, or a webhook. Each run gets its own chat; **Post results to** collects them in one place. Enable **Archive successful runs** to move each successful run chat into history once its result posts. This is off by default. Failed or canceled runs and runs whose result could not be posted stay open. **Bot list options → Manage routines** shows every routine with run history, pause and stop.
 
 Routines run on the Paseo host while the daemon is up, and need the `paseo` CLI on its `PATH`. Webhooks accept `POST` from that computer only.
 

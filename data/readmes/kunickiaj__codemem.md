@@ -54,8 +54,8 @@ covers macOS x64/arm64, Linux x64/arm64 (glibc 2.34+ or musl), and Windows x64.
 Codemem requires OpenCode 1.18.29 or newer. One installed
 `@codemem/opencode-plugin` package serves both host generations: OpenCode 1 calls
 its `server()` entrypoint and OpenCode 2 calls its `setup()` entrypoint. OpenCode 2
-support is validated against the exact stable `@opencode/cli@2.4.3` and
-`@opencode/plugin@2.4.3` releases; Codemem labels its OpenCode 2 integration
+support is validated against the exact stable `@opencode/cli@2.6.4` and
+`@opencode/plugin@2.6.4` releases; Codemem labels its OpenCode 2 integration
 **beta** until it has shipped through a full release cycle.
 
 On OpenCode 2 the plugin captures user and assistant messages, terminal usage,
@@ -71,18 +71,32 @@ Unavailable ownership checks skip capture and recall.
 Automatic recall runs through
 `session.context`: the latest user-message ID is required, and a missing or blank
 ID skips recall safely. Each identified turn performs one fresh retrieval; retries
-and tool continuations replay retained context byte-for-byte. Compaction, title,
+and tool continuations reuse the ordinary pack and recheck correction permission. Compaction, title,
 and generate hooks stay isolated. Both the default message surface and legacy
 `CODEMEM_INJECT_SURFACE=system` surface work. See
 [OpenCode host support, troubleshooting, and rollback](docs/plugin-reference.md#opencode-host-support-troubleshooting-and-rollback).
 
-The standard OpenCode 2 plugin does not run checkout discovery. Only
-[supervised evaluations](docs/opencode-v2-contract.md#supervised-checkout-discovery)
-can opt in through a local viewer or a custom adapter factory. Discovery
-does not affect recall. In a separate loopback test, the adapter stages a
-one-use marker only on the outgoing copy of the context. It restores
-ordinary recall if the supervisor disables a pending turn or cannot deliver
-the selected context.
+With Adaptive learning enabled, you can allow **Automatic corrections** in
+the Viewer. The OpenCode 2 plugin can then replace outdated guidance in
+model context when the Viewer verifies a newer fact in the same repository.
+The Viewer checks `continue-on-error` for the same GitHub Actions job and
+exact Node.js versions committed to `.nvmrc` or `.node-version` at the
+repository root. For example, `.nvmrc pins Node.js to 24.12.0.` describes
+the file, not the runtime in your shell. Both versions must come from the
+same file. If a memory mixes a setting with history or other facts,
+the plugin can show the current setting alongside the original explanation.
+It can also correct a standalone claim about whether TypeScript test shards
+require the `ci:full` label on pull requests. The Viewer checks the
+`ts-test-shards` job in `.github/workflows/ci.yml`. If the old sentence
+also describes a command, the plugin keeps the entire sentence.
+The Viewer checks its launch checkout on `main`. Git can store other refs
+in `packed-refs`, but `main` must still have its own loose ref. If Git packs
+`main` and removes that ref, the claim is ambiguous, or the check fails,
+OpenCode keeps ordinary recall. Original memories stay intact.
+
+Turning off corrections affects the next retrieval, including in a resumed
+session. Prepared requests, earlier messages and summaries may still contain
+corrections. OpenCode handles all model requests.
 
 1. Install the OpenCode plugin and MCP config:
 
@@ -316,7 +330,8 @@ Setup, config, uninstall, and troubleshooting: [Pi extension](docs/plugin-refere
 > user-message ID required for safe turn identity.
 > Standard startup does not register an HTTP recall hook. Turning on Adaptive
 > learning prepares reviews only. It does not change outgoing model requests.
-> In [supervised local tests](docs/opencode-v2-contract.md#supervised-http-recall),
+> The [supervised client](docs/opencode-v2-contract.md#supervised-http-recall)
+> runs only with a disposable store and a local recorder. In that client,
 > the adapter hashes the exact ordinary context so the Viewer can detect edits
 > before releasing a replacement. If the turn is disabled while the adapter
 > waits for the replacement, the adapter sends ordinary context instead.

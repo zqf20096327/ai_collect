@@ -23,7 +23,7 @@
 | Command | What it does |
 | --- | --- |
 | `reta apply` (`reta a`) | Review AI code edits in a local Web Diff UI or clipboard HUD popup, with `--undo` / `--redo`. |
-| `make export` | Package source files into AI-ready Markdown with `.exportignore` rules and token estimates. |
+| `make export` | Package source files into AI-ready Markdown with `.retaexport` rules and token estimates. |
 | `reta init` | Scaffold project templates, `.retasign`, and shared `base.mk` Make targets in seconds. |
 | `reta hook` | Install a git pre-commit hook to block leaked API keys and tracked `.env` files. |
 | `reta init-env` / `env` | Generate `.env` secrets (`GENERATE_SECRET`, `AUTO_HASH`) and sync keys with `.env.example`. |
@@ -46,11 +46,11 @@
 ## Features
 
 - **Single cross-platform binary** — embeds `templates/`, `lib/base.mk`, `lib/test.sh`, and `lib/check.sh` inside the Go executable.
-- **Project scaffolding & Makefile adoption** — `reta init` copies starter templates and creates `.retasign`; `reta adopt-makefile` (or `reta init --convert`) migrates existing `Makefile`s to `base.mk` with backups; `reta init --update` updates managed blocks, `.retasign`, `.exportignore` sections, and changed agent files.
+- **Project scaffolding & Makefile adoption** — `reta init` copies starter templates (including `.retaexport`) and creates `.retasign`; `reta adopt-makefile` (or `reta init --convert`) migrates existing `Makefile`s to `base.mk` with backups; `reta init --update` updates managed blocks in `Makefile` and `.retaexport`, `.retasign`, and changed agent files.
 - **Environment & secret generation** — `reta init-env` resolves `GENERATE_SECRET` (64-char random hex), `AUTO_HASH` (bcrypt), and interactive prompts; `reta env check|list|diff|sync` checks, masks, compares, and syncs keys against `.env.example`.
 - **Secret leak protection** — `make check-secrets` and `reta hook install` scan git-tracked, staged, or working-tree files for `.env` files, private keys, and hardcoded API tokens.
 - **Shared Make & quality runners** — `lib/base.mk` provides common Docker, Git, export, and quality targets, including `make check` and `make test` powered by `lib/check.sh` (Docker-aware `ruff`, `mypy`, and `TEST_CMD`) and `lib/test.sh`.
-- **AI context exporter** — `make export`, `make export-code`, and `make export-c` export source files to Markdown with `.exportignore` (`# DETAILED` / `# HIDDEN` / `# INCLUDE`) rules, token estimates, and clipboard file copy.
+- **AI context exporter** — `make export`, `make export-code`, `make export-<name>`, and `make export-c` export source files (`export_<name>.md`) or trees (`tree_<name>.md`) using `.retaexport` rules (`##NEW`, `##NEWTREE`, `##INCLUDE`/`##DETAILED`/`##HIDDEN` with `ALL CODE DOCS TESTS` flags, `##TREE`), token estimates, and clipboard file copy.
 - **Interactive AI edit review (`reta apply` / `reta a`)** — reads edits from a file, `--stdin`, or clipboard, opens a local Web Diff UI with clickable editor links, supports a background clipboard HUD watcher (`reta config hud on`), and tracks `--undo` / `--redo` history.
 - **Prompt & export clipboard (`reta c` / `reta copy`)** — saves inline text, `--stdin` input, or live file paths with optional descriptions and order numbers, and copies prompts or `exports/` files to the system clipboard.
 - **Fast project switching** — `reta search` and the `rcd` shell hook discover `.retasign` projects recursively and jump straight to them.
@@ -62,7 +62,7 @@
 | Layer | Technology |
 | --- | --- |
 | Language | Go 1.26+ |
-| Dependencies | `github.com/eraygdev/reta-apply`, `golang.org/x/crypto`, `golang.org/x/term`, `golang.org/x/sys` |
+| Dependencies | `github.com/eraygdev/reta-apply`, `github.com/eraygdev/reta-export`, `github.com/eraygdev/reta-system`, `golang.org/x/crypto`, `golang.org/x/term`, `golang.org/x/sys` |
 | Shared Task Runner | GNU Make (`lib/base.mk`) & Bash (`lib/check.sh`, `lib/test.sh`) |
 | Shell Integration | Bash, Zsh, PowerShell |
 | Testing | Go `testing`, Bash test suite (`tests/run.sh`), PowerShell (`tests/test_windows.ps1`) |
@@ -156,7 +156,7 @@ Convert or update an existing `Makefile` using `~/.reta/lib/base.mk`:
 ```bash
 reta adopt-makefile             # Convert Makefile in-place (creates Makefile.bak)
 reta init --convert             # Copy missing templates and convert Makefile
-reta init --update              # Refresh Makefile block, .retasign, .exportignore sections, and changed agent file
+reta init --update              # Refresh Makefile block, .retaexport block, .retasign, and changed agent file
 reta init --update --dry-run    # Preview --update changes without writing files (--no-backup skips Makefile.bak)
 ```
 
@@ -256,19 +256,19 @@ reta-toolkit/
 ├── internal/
 │   ├── adopt/              # Makefile parser and converter (dynamic target matrix)
 │   ├── apply/              # CLI wrapper for Web Diff UI, HUD watcher, and undo/redo (via reta-apply)
-│   ├── clean/              # Cross-platform system cleanup
+│   ├── clean/              # CLI wrapper for cross-platform system cleanup (via reta-system)
 │   ├── cli/                # Flag parser and exit-code error helpers
 │   ├── clip/               # Cross-platform prompt & file clipboard manager (`reta c`)
 │   ├── config/             # Persistent settings manager
 │   ├── doctor/             # Installation health check and auto-fix
 │   ├── envfile/            # init-env and env check/list/diff/sync
-│   ├── exporter/           # AI context markdown exporter and token estimator
+│   ├── exporter/           # CLI wrapper for AI context exporter and token estimator (via reta-export)
 │   ├── fsutil/             # Shared file, text, and .gitignore helpers
 │   ├── hint/               # Makefile target next-step hint reader
 │   ├── hook/               # Git pre-commit hook manager
 │   ├── lifecycle/          # Self-update and uninstall workflows
 │   ├── paths/              # Centralized config, cache, and path helpers
-│   ├── port/               # Cross-platform port & Docker manager
+│   ├── port/               # CLI wrapper for port & Docker manager (via reta-system)
 │   ├── projectinit/        # Project scaffolding (`reta init`)
 │   ├── retasign/           # `.retasign` project signature helpers
 │   ├── search/             # Project discovery and jump cache

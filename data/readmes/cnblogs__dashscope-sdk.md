@@ -679,6 +679,7 @@ Console.WriteLine((await chatClient.GetResponseAsync("用一句话介绍博客�
       - [Voice Cloning and Designing](#voice-cloning-and-designing)
     - [Audio Understanding](#audio-understanding)
     - [Real-Time Voice Conversation (Qwen-Audio-Realtime)](#real-time-voice-conversation-qwen-audio-realtime)
+    - [Live Voice Agent (Qwen-Audio-Live)](#live-voice-agent-qwen-audio-live)
   - [Embedding and Rerank](#embedding-and-rerank) - Vectorize texts, images and videos, and rerank the documents a vector search recalled
     - [Text Embeddings](#text-embeddings)
     - [Multimodal Embedding](#multimodal-embedding) - tongyi-embedding-vision-plus/flash, qwen3-vl-embedding, qwen2.5-vl-embedding, multimodal-embedding-v1 (the last two retire on 2027-03-01). For embedding texts, images and videos into one vector space
@@ -2526,5 +2527,4 @@ var response = await client.GetMultimodalGenerationAsync(
             Size = "2048*2048"
         }
     });
-var url = response.Output.Choices[0].Message.Content[0].Image;
-Console.WriteLine($"Generated image url: {url}")
+var url = response.Output.Choices

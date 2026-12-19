@@ -164,7 +164,7 @@ In GitLab CI, clear the image's entry point so the job script runs:
 ```yaml
 labelint:
   image:
-    name: ghcr.io/lehuuchinh/labelint:0.15.0
+    name: ghcr.io/lehuuchinh/labelint:0.16.0
     entrypoint: [""]
   script:
     - labelint lint datasets/pets --deep
@@ -250,7 +250,10 @@ The summary says what was changed.
   polygons or pose objects with the same box can still be different objects,
   so one is removed only when it is an exact copy.
 - `box-out-of-bounds`: the box is clipped to the image, together with its
-  polygon and keypoints. An object with nothing left inside is removed.
+  polygon and keypoints. A keypoint outside the image is marked as missing;
+  with two values per keypoint (`kpt_shape: [k, 2]`), which cannot mark one,
+  it is moved to the border instead of to `0 0`, which Ultralytics would train
+  as a point in the corner. An object with nothing left inside is removed.
 
 ```text
 $ labelint fix site-cam
@@ -425,10 +428,15 @@ The format is detected from the path. You can force it with `--format`.
 | **YOLO** (Ultralytics, Darknet, Roboflow export) | `data.yaml` with `train`/`val`/`test` as directories, `.txt` image lists or lists of either. Label paths follow the Ultralytics rule (`.../images/...` becomes `.../labels/...`). Works without `data.yaml` too: `images/` + `labels/`, optional `classes.txt`. Boxes, segmentation polygons, pose keypoints (`kpt_shape`) and oriented boxes (OBB, four corners) are supported. |
 | **COCO** | `instances_*.json` files, or a directory with `annotations/*.json`, or Roboflow's `<split>/_annotations.coco.json`. The image directory is found automatically or given with `--images`. |
 | **Pascal VOC** | `Annotations/*.xml` + `JPEGImages/`, splits from `ImageSets/Main/{train,val,test}.txt`, classes from the XML files or from `--classes`. |
-| **CVAT** | `annotations.xml` of "CVAT for images 1.1" or "CVAT for video 1.1", or the unzipped export. Boxes, polygons, ellipses and masks are checked, and a turned box as an oriented box. Subsets are the splits. `not-checked` counts what is left out: lines, points, skeletons, cuboids and image tags. |
+| **CVAT** | `annotations.xml` of "CVAT for images 1.1" or "CVAT for video 1.1", or the unzipped export. Boxes, polygons, ellipses and masks are checked, and a turned box as an oriented box. A skeleton is read as keypoints in the order of its sub-labels (`outside` is missing, `occluded` is hidden), with the box around its labelled points, so `convert --to yolo` gives Ultralytics a pose dataset with `kpt_names` and `flip_idx`. Subsets are the splits. `not-checked` counts what is left out: lines, points, cuboids and image tags. |
 | **Label Studio** | The JSON or JSON-MIN export of an image project. It has only the addresses of the images, so give their directory with `--images`; the eight digits that Label Studio puts before the name of an upload may be missing. Boxes (also turned), polygons and ellipses are checked, and `not-checked` counts brush masks, keypoints and the rest. Of several annotations of a task, the oldest is checked, the one that Label Studio's YOLO export keeps. Classes are the labels in use, sorted by name, or the ones from `--classes`. |
 | **MOT** (tracking: MOT15 to MOT20, DanceTrack, SportsMOT, CVAT's "MOT 1.1" export) | One folder per video with `gt/gt.txt` and its frames in `img1/`, given as the video folder, a folder of videos, or a folder of splits of videos (`MOT17/` reads `train/` and leaves out the test videos, which have no `gt.txt`). `seqinfo.ini` gives the image size, the number of frames and where they are, and `gt/labels.txt` the classes; without it, the classes are MOT's own (1 `pedestrian` to 13 `crowd`). A box that evaluation ignores (flag 0), such as a pole or a crowd, counts as a crowd region. Every check works on the frames, and the track rules check the objects through each video, as they do for CVAT for video. MOT17 draws the whole of a person who is partly out of the picture, so `box-out-of-bounds` reports only boxes that miss the picture altogether, and a sliver at the border is someone walking out, not a `tiny-box`. `split` keeps each video in one split. `fix` leaves the files alone. |
 | **[Class folders](docs/classification.md)** (classification: torchvision `ImageFolder`, Ultralytics classify) | `<split>/<class>/<image>` with splits `train`, `val`, `valid`, `validation` and `test`, or `<class>/<image>` without splits. Each class folder is read with its subfolders, and class ids follow the sorted folder names. An image outside a class folder is reported as `missing-label`. `stats` counts the images of each class in each split, and `split --out NEW_DIR` copies the images into new splits. `convert` and `fix` work on detection datasets only. |
+
+Pose datasets (YOLO pose, COCO keypoints, CVAT skeletons) have their own
+guide: [docs/pose.md](docs/pose.md) lists the checks, what they found in
+Ultralytics' dog-pose, and how to turn a CVAT pose task into a YOLO pose
+dataset.
 
 ### Rules
 
@@ -453,6 +461,7 @@ The format is detected from the path. You can force it with `--format`.
 | `split-leakage` | error | The same image (or, with `--deep`, a near-identical one) is in two splits. |
 | `empty-class-folder` | error | Class folder has no images; torchvision's ImageFolder refuses to load the split. |
 | `box-out-of-bounds` | warning | Box extends beyond the image border. |
+| `degenerate-polygon` | warning | Polygon has (almost) zero area, leaving an empty mask. |
 | `missing-label` | warning | Image has no label file (trainers treat it as background). |
 | `duplicate-box` | warning | Two boxes of the same class cover the same object (IoU ≥ 0.95). |
 | `conflicting-labels` | warning | Two boxes of different classes cover the same object, or copies of an image are in different classes (`--deep`). |
@@ -461,6 +470,7 @@ The format is detected from the path. You can force it with `--format`.
 | `area-mismatch` | warning | COCO `area` of a box differs from its width x height by more than half; COCO evaluation sorts objects into small, medium and large by `area`. |
 | `no-flip-idx` | warning | YOLO pose dataset without `flip_idx` in `data.yaml`: Ultralytics turns off left-right flips, with a warning that is easy to miss. When the keypoint names say left and right, the message gives the list. |
 | `keypoint-at-origin` | warning | Keypoint at (0, 0) that counts as labelled. With two values per keypoint (`kpt_shape: [k, 2]`), Ultralytics cannot tell a missing point, so `0 0` trains as a point in the top-left corner; elsewhere, a point at (0, 0) with a visibility above 0. |
+| `wrong-num-keypoints` | warning | COCO `num_keypoints` of 0 for an object with labelled keypoints (pycocotools leaves it out of keypoint evaluation, MMPose's top-down training skips it), above 0 for one with nothing labelled, or missing (pycocotools stops with a KeyError). |
 | `unused-class` | warning | Class is defined but has no annotations. |
 | `duplicate-class-name` | warning | Two classes share the same name (ignoring case and outer spaces). |
 | `hidden-class-folder` | warning | Hidden folder in a split is a class for torchvision's ImageFolder. |
@@ -539,7 +549,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: lehuuchinh/labelint-rust@v0.15.0
+      - uses: lehuuchinh/labelint-rust@v0.16.0
         with:
           path: datasets/my-data/data.yaml
           args: --deep
@@ -549,7 +559,7 @@ jobs:
 | --- | --- | --- |
 | `path` | `.` | Dataset directory, `data.yaml` or COCO `.json`, relative to the repository root. |
 | `args` | | More flags for `labelint lint`, separated by spaces: `--deep -D --allow missing-label`. |
-| `version` | `latest` | The labelint release to run, such as `0.15.0`. Set it to keep the binary fixed when a new release comes out. |
+| `version` | `latest` | The labelint release to run, such as `0.16.0`. Set it to keep the binary fixed when a new release comes out. |
 | `summary` | `counts` | What to write to the job summary: `counts` is one line with the number of errors, warnings and notes; `full` is the whole Markdown report, with a table per rule. `full` runs labelint a second time, so with `--deep` it takes about twice as long. A report above 1 MiB, or a labelint before 0.11.0, gets the counts. |
 
 The action works on Linux (x86_64 and ARM64), macOS (Apple silicon) and
@@ -601,7 +611,7 @@ To lint the dataset before each commit that changes it, add a hook for
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/lehuuchinh/labelint-rust
-    rev: v0.15.0
+    rev: v0.16.0
     hooks:
       - id: labelint
         args: [datasets/my-data/data.yaml]
@@ -794,7 +804,9 @@ any new rule.
   photo across splits (#117), two decimals for the class balance (#118) and
   the Colab notebooks for detection (#119) and classification (#165); then
   fixes to the Pascal VOC writer (#181); then the Python module (#163) and
-  the benchmark for class-folder datasets (#164).
+  the benchmark for class-folder datasets (#164); then keypoint names in the
+  `data.yaml` that `convert` writes (#203), keypoint counts in `stats` (#204)
+  and `degenerate-polygon` (#207).
 - [@suirindo](https://github.com/suirindo): `stats` counts label files without
   images and versions its JSON (#57).
 - [@Aadithya-kl](https://github.com/Aadithya-kl): `--diff` prints the planned

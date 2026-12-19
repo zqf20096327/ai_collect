@@ -184,6 +184,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [Cohere](https://cohere.com/)
 - [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs) – REST API that returns YouTube video transcripts as text or timestamped JSON for LLM, RAG and summarization pipelines.
 - [Free LLM API Hub](https://freellmapihub.com/) – Dated, sourced directory of free-tier and trial-credit LLM API providers, also as a no-auth JSON API and CSV.
+- [Health Vietnam](https://healthvietnam.com/en/ai-agent) – Zero-auth OpenAPI 3.1 REST API and Streamable HTTP Remote MCP server (`https://healthvietnam.com/mcp`) exposing 5 read-only clinical tools, 37 stateless medical calculators, 5 SKILL.md agent skills, and a 15-language CC BY 4.0 health directory.
 
 ### Sales & Outreach
 - [ZeroGTM](https://www.gtm-zero.com/) – Open-source AI SDR agent for automated outbound sales prospecting and outreach
@@ -197,6 +198,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [Wavegrain](https://wavegrain.com/) – Makes TikTok slideshows and Instagram carousels from your brand and photos, then schedules and posts them.
 - [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) – Free native design app built in Rust that opens and saves .fig files and ships a local MCP server, so a coding agent can inspect and edit the open file; source-available (PolyForm Shield).
 - [Starpop](https://starpop.ai) – AI ad agent that researches customer language and winning ads, then generates UGC, static and video ads for e-commerce, apps and SaaS.
+- [SpokesX](https://www.spokesx.com/) – AI video creation and marketing workspace with brand workspaces, reusable AIGC spokesperson actors, upfront credit quotes, and pre-publish human review.
 
 ---
 

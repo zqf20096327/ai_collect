@@ -10,14 +10,11 @@
 
 [![License](https://img.shields.io/github/license/gethnet/litellm-connector-copilot)](LICENSE)
 
-## 🆕 What's New in 2.5.21
+## 🆕 What's New in 2.5.23
 
-> Version 2.5.21 delivers tool-result images to BYOK vision models, stops false "0 models" reports after a reload, and fixes the commit-model picker's empty-state warning.
+> Version 2.5.23 keeps provider- and bridge-minted `rs_` reasoning ids intact on `/responses`, so thinking continuity survives on strict deployments.
 
-- 🖼️ **Tool-result images reach BYOK vision models** — Images inside agent-mode tool results (e.g. a `view` tool screenshot) are no longer dropped by the connector; they arrive as content parts on both chat-completions and `/responses` routes. With Copilot's default image upload enabled, tool screenshots are still dropped inside Copilot's extension host before the connector sees them — set `"chat.imageUpload.enabled": false` so this fix can deliver them.
-- 🔢 **Reload no longer reports "0 models"** — `LiteLLM: Reload Models` triggers VS Code's own re-query of every configured provider group instead of racing a discovery call that could never return models; the picker refreshes as each group re-resolves.
-- 🎯 **Commit-model picker lists your models** — The `Select Model` flow for commit generation now lists the connector's last-known model list and copies the fully qualified id to the clipboard, instead of a vendor-level call that always came back empty.
-- 📦 **Telemetry dependencies modernized** — `posthog-node` moves to 6.x with the native `captureException` severity parameter; the wire shape of exception events is unchanged.
+- 🧠 **Thinking continuity survives `/responses` replay** — Reasoning item ids streamed back from LiteLLM (native OpenAI or a bridged deployment) are replayed verbatim instead of being rewritten to synthetic `reasoning_<n>` ids — strict deployments no longer reject the turn, and the bound `encrypted_content` survives. Reasoning items now precede the assistant message so the bridge attaches them to the correct assistant turn, and encrypted-reasoning inclusion is requested for every model card declaring `supports_reasoning`.
 
 See [`CHANGELOG.md`](CHANGELOG.md) for previous release notes.
 

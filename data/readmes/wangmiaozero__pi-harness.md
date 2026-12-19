@@ -71,6 +71,7 @@ and your Pi sessions, configuration, Skills and extensions keep working inside a
 
 [Pi Coding Agent](https://github.com/earendil-works/pi) works well in a terminal. On real projects you soon want more: to see what each run actually did, to get back to a good state when a run goes wrong, and to split a bigger job across several agents. Pi-Harness puts all of that in one desktop app, on top of the same Pi:
 
+- Open [SkyDive](./docs/skydive.md) from the bottom of the sidebar to talk, share a screen or request desktop actions. Sharing starts in observation mode.
 - **See every run**: Runs, Trace, Replay and Evaluation show tool activity, compare outcomes, and let you investigate failures from recorded evidence.
 - **Keep work recoverable**: Policy, Budget, Checkpoints and Recovery set tool permissions and spending limits, keep recovery points, and let you resume, fork or retry.
 - **Coordinate a team**: Agent Teams, Task DAG and Worktrees assign dependent tasks, pass results between Pi agents, and keep each agent's changes separate.
@@ -101,7 +102,7 @@ https://github.com/user-attachments/assets/98708766-f490-4506-a33f-f1376d41770f
 
 | | |
 | :-- | :-- |
-| **macOS** | The `.dmg` for Apple Silicon (`arm64`) or Intel (`x64`). Open it and drag Pi-Harness to Applications |
+| **macOS** | The `.dmg` for Apple Silicon (`arm64`). Open it and drag Pi-Harness to Applications |
 | **Windows** | The x64 `.exe` installer. Run it and choose an installation directory |
 | **Linux** | The x64 `.AppImage`. Make it executable, then open it |
 
@@ -110,7 +111,7 @@ chmod +x "./Pi-Harness-VERSION.AppImage"   # replace VERSION with the downloaded
 ./Pi-Harness-VERSION.AppImage
 ```
 
-<sub>Installers include Pi, Node.js, npm and npx: you don't need to install Pi or Node.js, clone this repository or install pnpm. Release validation covers macOS Apple Silicon, macOS Intel, Windows x64 and Linux x64, and each release's verified results decide which platforms it ships for. Linux validation targets Ubuntu 24.04; other distributions and FUSE or desktop integration need their own checks. Windows and Linux ARM64 are preview targets. Older packages may have different requirements, so follow the notes for the version you download. macOS builds are ad-hoc signed and Windows installers are unsigned: see <a href="#verify-your-download">Verify your download</a>.</sub>
+<sub>Installers include Pi, Node.js, npm and npx: you don't need to install Pi or Node.js, clone this repository or install pnpm. Release validation covers macOS Apple Silicon, Windows x64 and Linux x64, and each release's verified results decide which platforms it ships for. Linux validation targets Ubuntu 24.04; other distributions and FUSE or desktop integration need their own checks. Windows and Linux ARM64 are preview targets. Older packages may have different requirements, so follow the notes for the version you download. macOS builds are ad-hoc signed and Windows installers are unsigned: see <a href="#verify-your-download">Verify your download</a>.</sub>
 
 **2 · Check the environment.** Launch Pi-Harness and check the environment in Overview.
 

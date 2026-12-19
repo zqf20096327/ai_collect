@@ -6,7 +6,7 @@ A curated list of AI developer tools: coding agents, SDKs, MCP, gateways, local 
 
 Links go to the project's own repository or site. A weekly check flags archived, moved, broken and stale repositories. Entries are listed alphabetically inside each category and are not ranked.
 
-**150 tools.** Links last checked on 2026-12-14.
+**158 tools.** Links last checked on 2026-12-14.
 
 ## Contents
 
@@ -44,6 +44,7 @@ Assistants and agents that read, edit and run code in your terminal or editor.
 - [OpenHands](https://github.com/OpenHands/OpenHands) - Open platform for software engineering agents that work inside a sandbox. Pick it when you want an agent that takes on whole tasks and runs code safely. MIT, self-hostable, free.
 - [Orkas](https://github.com/Orkas-AI/Orkas) - Desktop app that coordinates coding agents such as Claude Code, Codex and OpenCode alongside its own agents. Pick it when you want several agents working on one project from a single desktop app. open source, freemium.
 - [SWE-agent](https://github.com/SWE-agent/SWE-agent) - Research agent that fixes issues in GitHub repositories and is used on SWE-bench. Pick it when you want to study or reproduce an issue-fixing agent. MIT, self-hostable, free.
+- [Vesper](https://github.com/Kernel-Hunter/vesper) - Terminal coding agent with a desktop app that plans before it acts, saves every session and can undo its own edits. Pick it when you want one agent that works with 17 model providers or local Ollama models and keeps a log of what it did. open source, self-hostable, free, maintainer.
 - [Zed](https://github.com/zed-industries/zed) - Fast code editor with built-in AI assistant and agent features. Pick it when you want a native, fast editor with AI built in. custom license, free.
 
 ## Agent Frameworks and SDKs
@@ -76,9 +77,12 @@ Libraries for building agents, calling models and getting structured output.
 
 Servers, SDKs and tools for the Model Context Protocol (MCP).
 
+- [A7s Analytics](https://a7s.ai/docs/mcp) - Hosted Remote MCP server for web analytics, AI crawler tracking, Search Console SEO, and revenue attribution over Streamable HTTP. Pick it when you want coding agents to query live site traffic, AI bot visits, SEO queries, and revenue via OAuth 2.1 or an API key. closed source, freemium, maintainer.
+- [BlenderAPI](https://blenderapi.com/mcp) - Hosted MCP server that renders .blend files with Blender Cycles on NVIDIA GPUs, with free quotes and a hard spend cap. Pick it when you want a coding agent to render a finished Blender scene without running a GPU yourself, and to stop at a quoted spending limit. closed source, paid, maintainer.
 - [ClickHouse Loom](https://github.com/ClickHouse/loom) - Self-hosted MCP server where a team's coding agents share memory linked to code, a code index and document search. Pick it when you want lessons your coding agents save to stay tied to the code and get flagged when that code changes. open source, self-hostable, free, maintainer.
 - [Context7](https://github.com/upstash/context7) - MCP server that gives agents up-to-date library documentation. Pick it when you want agents to read current docs instead of relying on memory. MIT, free.
 - [Docker MCP Gateway](https://github.com/docker/mcp-gateway) - Docker's gateway for running and managing MCP servers in containers. Pick it when you want MCP servers isolated in containers. MIT, self-hostable, free.
+- [Enhanciar](https://github.com/enhanciar/enhanciar-mcp) - Hosted MCP server for a company brain that answers from Slack, Gmail, Drive, Notion, Jira, Linear and GitHub with a source link. Pick it when you want Claude or Cursor to ask what your team already decided and get the thread or PR behind it. closed source, paid, maintainer.
 - [FastMCP](https://github.com/PrefectHQ/fastmcp) - High-level Python framework for building MCP servers quickly. Pick it when you want the shortest path to a Python MCP server. Apache-2.0, self-hostable, free.
 - [GitHub MCP Server](https://github.com/github/github-mcp-server) - GitHub's official MCP server for repositories, issues and pull requests. Pick it when you want an agent to work with GitHub through MCP. MIT, self-hostable, free.
 - [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) - Zero-auth health MCP server and 5 agent skills covering WHO Asia-Pacific cutoffs, clinical calculators, and Vietnam provider lookups. Pick it when you want an agent to check Asia-Pacific clinical metrics or Vietnam care info over Remote MCP without API keys. open source, free, maintainer.
@@ -116,6 +120,7 @@ Run open models on your own machine or servers.
 - [llamafile](https://github.com/mozilla-ai/llamafile) - Packages a model and runtime into one executable file. Pick it when you want to share a model that runs with a single download. custom license, self-hostable, free.
 - [LM Studio](https://lmstudio.ai) - Desktop app for downloading and running open models locally. Pick it when you want a friendly desktop app and accept closed source. closed source, self-hostable, free.
 - [LocalAI](https://github.com/mudler/LocalAI) - Self-hosted, OpenAI-compatible API for text, image and audio models. Pick it when you want a drop-in local replacement for hosted APIs. MIT, self-hostable, free.
+- [Locals](https://github.com/Generated-Computers/Locals) - MLX server for Apple silicon that runs many coding agents at once, with tool calls that always parse. Pick it when you run several coding agents on one Mac and want them on local models. open source, self-hostable, free, maintainer.
 - [mistral.rs](https://github.com/EricLBuehler/mistral.rs) - Fast inference engine written in Rust with an OpenAI-compatible server. Pick it when you want a Rust-based engine for local serving. MIT, self-hostable, free.
 - [MLX](https://github.com/ml-explore/mlx) - Array framework for machine learning on Apple silicon. Pick it when you run and tune models on a Mac. MIT, self-hostable, free.
 - [Ollama](https://github.com/ollama/ollama) - Runs open models locally behind an OpenAI-compatible API. Pick it when you want local models with one command. MIT, self-hostable, free.
@@ -152,6 +157,7 @@ Vector search, document parsing, crawling and memory for retrieval.
 
 Measure model and application quality, and test them for weaknesses.
 
+- [agentest](https://github.com/srpadmanabhuni/agentest) - Offline, deterministic pytest plugin and CLI that checks what an AI agent did, from recorded traces, no LLM judge. Pick it when you want to test agent behaviour from recorded traces in CI without paying for an LLM judge. open source, self-hostable, free, maintainer.
 - [autoevals](https://github.com/braintrustdata/autoevals) - Library of ready-made scorers for model outputs. Pick it when you want quick scorers for factuality, similarity and more. MIT, free.
 - [DeepEval](https://github.com/confident-ai/deepeval) - Python framework for unit testing language model applications. Pick it when you want pytest-style tests for LLM outputs. Apache-2.0, self-hostable, free.
 - [garak](https://github.com/NVIDIA/garak) - Scanner that probes language models for vulnerabilities. Pick it when you want to scan a model for weaknesses before release. Apache-2.0, self-hostable, free.
@@ -162,6 +168,7 @@ Measure model and application quality, and test them for weaknesses.
 - [OpenAI Evals](https://github.com/openai/evals) - Framework and registry for evaluating language models. Pick it when you want a ready set of eval patterns to adapt. custom license, free.
 - [Promptfoo](https://github.com/promptfoo/promptfoo) - Tool for testing prompts and models and red teaming applications from the command line. Pick it when you want repeatable prompt tests that run in CI. MIT, self-hostable, free.
 - [Ragas](https://github.com/vibrantlabsai/ragas) - Metrics and tooling for evaluating retrieval-augmented generation. Pick it when you need to score a RAG pipeline. Apache-2.0, self-hostable, free.
+- [Supposing](https://github.com/simulplatform-ai/supposing) - Python library and CLI that ranks texts by pairwise LLM-judge comparisons against a rubric, with a confidence interval on every rank. Pick it when you want to compare rerankers, retriever configs or prompts without relevance labels and see where the judge cannot tell them apart. open source, self-hostable, freemium, maintainer.
 - [SWE-bench](https://github.com/SWE-bench/SWE-bench) - Benchmark of real GitHub issues for testing coding agents. Pick it when you want to measure how well an agent fixes real issues. MIT, self-hostable, free.
 - [TruLens](https://github.com/truera/trulens) - Library for evaluating and tracking LLM application experiments. Pick it when you want feedback functions to compare app versions. MIT, self-hostable, free.
 
@@ -232,6 +239,7 @@ Let a model drive a browser or a computer.
 - [Midscene](https://github.com/web-infra-dev/midscene) - Drive and test interfaces with natural language and vision models. Pick it when you want vision-based UI automation for web and mobile. MIT, self-hostable, free.
 - [Open Interpreter](https://github.com/openinterpreter/openinterpreter) - Lets a model run code and control your computer from a chat interface. Pick it when you want a local agent that can run code on your machine. Apache-2.0, self-hostable, free.
 - [Playwright](https://github.com/microsoft/playwright) - Browser automation library used by many agent tools. Pick it when you need reliable browser control for tests or agents. Apache-2.0, self-hostable, free.
+- [Praxi-Bot](https://github.com/emreocell/Praxi-Bot) - Local-first, open-source Rust and Tauri agent platform that drives a browser and desktop apps, with permission checks on each action. Pick it when you want a self-hosted desktop agent that uses your browser and computer only as far as you allow. open source, self-hostable, free, maintainer.
 - [Skyvern](https://github.com/Skyvern-AI/skyvern) - Automates browser workflows using vision models. Pick it when you want to automate sites that change often. AGPL-3.0, self-hostable, freemium.
 - [Stagehand](https://github.com/browserbase/stagehand) - Framework that mixes code and natural language for browser automation. Pick it when you want to drive a browser with a mix of code and prompts. MIT, self-hostable, free.
 - [Steel Browser](https://github.com/steel-dev/steel-browser) - Open source browser API built for AI agents. Pick it when you want a self-hosted browser service for agents. Apache-2.0, self-hostable, free.

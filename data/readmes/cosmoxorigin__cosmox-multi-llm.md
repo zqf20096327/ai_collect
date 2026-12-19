@@ -4,9 +4,48 @@
 
 Connect your providers once, then choose a model in Chat or use the same gateway from a coding client. Give each app its own key and default model. Follow each request from model selection to response time in the logs.
 
-[**Download 5.0.0.29 for Windows x64**](https://github.com/cosmoxorigin/cosmox-multi-llm/releases/download/v5.0.0.29/Cosmox-Multi-LLM-Setup-5.0.0.29-x64.exe) · [Release notes and signature](https://github.com/cosmoxorigin/cosmox-multi-llm/releases/tag/v5.0.0.29) · [Report an issue](https://github.com/cosmoxorigin/cosmox-multi-llm/issues)
+[**Download 5.0.0.51 for Windows x64**](https://github.com/cosmoxorigin/cosmox-multi-llm/releases/download/v5.0.0.51/Cosmox-Multi-LLM-Setup-5.0.0.51-x64.exe) · [Release notes and signature](https://github.com/cosmoxorigin/cosmox-multi-llm/releases/tag/v5.0.0.51) · [Report an issue](https://github.com/cosmoxorigin/cosmox-multi-llm/issues)
 
-## What's new in 5.0.0.29
+## What's new in 5.0.0.51
+
+- **Keep tool data intact.** JSON compression preserves large numeric IDs, duplicate keys and spaces inside strings. Plain-text tool output keeps its indentation.
+- **Connect OpenCode Desktop.** Connector detects the bundled CLI and can sync your selected model to an existing Cosmox Desktop provider.
+- **Check local setup.** Check all now reports Claude Desktop MCP files and the OpenCode Desktop key separately. Configured means settings are in place. Use Test model to check a provider response.
+- **Reduce repeated retries.** When OpenRouter reports a daily free-model limit, Cosmox pauses free routes on that key for 15 minutes. A temporary NVIDIA screening outage pauses routes on the affected key for one minute. Provider limits can last longer.
+
+### Connector and routing features
+
+- **Check missing tools.** Open Connector → Apps → System tools to see Git, Git Bash, Node.js and agy CLI detection, what each supports and where to download it.
+- **Use OpenCode CLI.** Launch a session with a Cosmox provider and switch routes with /models.
+- **See more accurate connection status.** Claude Desktop workers no longer count as a standalone Claude Code CLI installation. Missing or unreadable configuration files prompt a resync.
+- **Give large requests more time.** Auto allows up to 75 seconds across attempts for an 87k-token input. Fast keeps its 45-second budget. Repeated timeouts trigger longer cooldowns for the affected model and key.
+- **Reduce tool output size.** Large JSON tool results can be compacted automatically when compression preferences are unset. Explicit Off is respected.
+
+### Code Projects
+
+- **Code Projects tracks active work.** Follow the current step, elapsed time and completed plan items. Skipped items stay out of the total.
+- **Recover from failed commands.** Rule-based suggestions help isolate slow tests, connection errors and failed assertions. Common test commands get up to five minutes. Ordinary commands keep the one-minute limit.
+- **Review changes before restoring files.** Preview checkpoint changes and keep an undo backup. Move and Delete approvals expire if the relevant files change.
+
+### Image follow-ups
+
+- After an image request fails or stops before a reply, send a text message in the same chat. Cosmox skips the unanswered image so it no longer forces that message onto a Vision route.
+- Choose **Regenerate** on a failed reply to resend the original image. Successful image turns still provide context for follow-up questions.
+- Chat compaction skips failed image prompts. A provider returning HTTP 503 may still need time to recover.
+
+### Chat and connectors
+
+- **Chat cancellation.** Start a new chat, switch conversations or delete the active chat to stop its stream. The composer resets so you can send another message. Compatible providers receive a cancellation signal. They may still bill for work already processed.
+- **[Claude Desktop Direct Gateway](#claude-desktop-for-windows) (experimental).** Choose a default route, prepare a dedicated key and test the gateway from Connector. MCP tools remain available separately.
+
+### Agent queue and recovery
+
+- **Review unexpected tool output.** Cosmox Agent folds recognized tool instructions returned as plain text. Choose **View raw output** to inspect the model response.
+- **Resume on your terms.** After a failed turn, queued follow-ups stay paused even if you send a separate prompt. Review the remaining tasks and choose **Resume queue** when ready.
+
+[How to recover an interrupted task](#recover-an-interrupted-agent-task)
+
+### Chat and attachment features
 
 - **File cards** keep long documents and code out of the message bubble. Expand a card to read the extracted text.
 - **Image zoom** stays centered. Send an image without a prompt to ask a vision model for a description.
@@ -36,10 +75,10 @@ After migration, keep `CosmoxHistory.bin` and the `ChatImages` folder together. 
 Run this in PowerShell from your download folder and compare the result with the SHA-256 below.
 
 ```powershell
-(Get-FileHash .\Cosmox-Multi-LLM-Setup-5.0.0.29-x64.exe -Algorithm SHA256).Hash
+(Get-FileHash .\Cosmox-Multi-LLM-Setup-5.0.0.51-x64.exe -Algorithm SHA256).Hash
 ```
 
-`3DAEC7A50EB47EBD8FA7717B6EF9CE959D796862B5FADA33FF9D5ECCB233ECB5`
+`371A3B01828B8E59690A33C98B259D9C162011B42FB18FABC92AF455D24BCA98`
 
 ## Windows startup and navigation
 
@@ -131,7 +170,21 @@ Open **Gateway settings → Gateway controls → Routing**. Choose **Custom**, a
 
 ## Connect coding apps
 
-Open **Connector → Apps**. Select Antigravity, Codex CLI, Claude Code or Hermes Agent. Choose a default model, then click **Connect & launch**. Use **Launch** for later sessions. **Sync settings** updates the profile without opening a second window.
+Open **Connector → Apps**. Select Antigravity, Codex CLI, Claude Code CLI, OpenCode CLI or Hermes Agent. Claude Desktop has its own card. Choose a default model, then click **Connect & launch**. Use **Launch** for later sessions. **Sync settings** updates the profile without opening a second window.
+
+### Check your setup
+
+Expand **System tools** to see missing apps and optional dependencies. Git Bash supports Bash hooks in Claude Code, including the Desktop Code tab. Node.js runs hooks written for Node. Git handles repository commands. The agy CLI is for Antigravity CLI model sync. Install only what your workflow needs, then click **Scan again**. If PATH changed, restart Cosmox and the affected app. Start a fresh Claude Code session after installing Git Bash.
+
+**Check all** validates configured app keys and reports Claude Desktop MCP file detection separately. It also checks an existing OpenCode Desktop provider against the local gateway. This check sends no model prompt. To confirm an end-to-end response, send a prompt from the app and check **Request logs**.
+
+### OpenCode Desktop and CLI
+
+On Windows, select **OpenCode CLI → Browse EXE** and choose **opencode-cli.exe** or **opencode-desktop.exe** in the same installation folder. Cosmox uses the bundled CLI for terminal sessions.
+
+For Desktop, set up the Cosmox provider through **MCP & CLI** first. Choose your model under **OpenCode CLI**, click **Sync Desktop model**, then restart OpenCode. This updates the Desktop default while preserving the existing key. If the check fails, verify the gateway port and key before syncing.
+
+Install [OpenCode CLI](https://opencode.ai/docs/), select **Connector → Apps → OpenCode CLI**, choose a default model and click **Connect & launch**. In the launched session, use `/models` to choose a Cosmox route. The provider applies to that session. Relaunch from Connector after changing the gateway port or model list.
 
 ![Hermes Agent in Connector with application detection, configuration and launch status](repo-assets/v5019/hermes.png)
 
@@ -167,7 +220,21 @@ For MCP, reload the client and ask it to use `ask_cosmox`. For native model sele
 
 ### Claude Desktop for Windows
 
-In **Connector**, select **Claude Desktop** and click **Scan again** if needed. Choose **Set up MCP** or **Sync MCP settings**. Fully quit Claude Desktop, then choose **Launch Claude Desktop**. Ask Claude to use **ask_cosmox** to reply OK and check **Request logs**. A live test may use provider credits. This tool leaves Claude's main model unchanged.
+Open **Connector → Apps → Claude Desktop**. Choose the tab that matches how you want to use Cosmox.
+
+**MCP tools** keeps Claude as the main model. Choose **Set up MCP** or **Sync MCP settings**, fully quit Claude Desktop and reopen it. Ask Claude to use `ask_cosmox` to reply OK. Check **Request logs** to confirm the call. This may use provider credits.
+
+**Direct Gateway (experimental)** lets you try normal chats through Cosmox in Claude Desktop’s third-party mode. Prompts and tool context may reach your selected providers. Use trusted providers and review their costs.
+
+1. Select a default model and click **Prepare gateway**. **Check key** verifies local authentication without contacting a model. **Test model** sends a real prompt and may use credits.
+2. On Claude Desktop’s sign-in screen, open **Help → Troubleshooting → Enable Developer Mode**, then **Developer → Configure Third-Party Inference**.
+3. Choose **Gateway**, **Static API key** and **Bearer**. Copy the gateway address from Cosmox without a trailing `/v1`. Paste the dedicated app key and clear the clipboard.
+4. Select **Test connection** in Claude. If it passes, save your work, choose **Apply Changes → Save & Restart**, and select third-party mode. Send a normal message and verify the route in **Request logs**.
+
+Discovery lists eligible Claude IDs. The default applies to requests that omit the model or send `auto`. Claude Desktop may reject local HTTP or custom routes such as `auto:fast`. Native picker compatibility has not been verified. If the port changes, update the address in Claude.
+
+To return to regular Claude, choose Anthropic sign-in. Use **Revoke direct key** in Cosmox to remove gateway access for that key. Your MCP configuration stays intact. See [Anthropic’s gateway setup guide](https://claude.com/docs/third-party/claude-desktop/gateway).
+
 
 ### Codex CLI and Claude Code
 
@@ -229,6 +296,20 @@ Use **API playground** to try chat or embeddings through the local gateway. Tran
 
 Other Studio tabs help you browse the model catalog, review key limits, inspect reports and manage memory. Use **Local** or **Custom API** to configure a compatible endpoint. Start your local server first, check its URL and choose a model it actually serves. Mark tool and vision support only when the model supports those inputs.
 
+## Work with Cosmox Agent
+
+1. Open **Cosmox Agent** and install the optional Harness runtime if prompted. Select a trusted folder with **Browse**. The agent can run commands and change files with your Windows permissions.
+2. Pick a model and send one task. Use **Activity** to review tool requests and results. Open **Diff** to inspect changes before committing.
+3. Send follow-ups while the agent works to queue them. Use **Sessions** to reopen a saved conversation.
+
+### Recover an interrupted agent task
+
+A model can print a tool call without executing it. For example, a printed file path alone does not establish that the file was created. Check **Activity** and the workspace before repeating a command.
+
+- Remove follow-ups that are no longer needed. **Clear all** discards pending prompts.
+- When the agent is idle, choose **Resume queue** to run the remaining prompts in order. This does not retry the failed prompt.
+- Save any pending prompts before stopping the agent, switching sessions or restarting Cosmox. The queue is held in memory.
+
 ## Work on a code project
 
 ![Code projects start screen with the Windows folder picker and path entry](repo-assets/v5019/projects.png)
@@ -236,6 +317,10 @@ Other Studio tabs help you browse the model catalog, review key limits, inspect 
 Open a trusted folder. Ask for a plan, inspect the proposed edits in **Diffs**, and review commands before approving them. Use **Terminal** to run project tests and **Git** to check repository status. Project tools such as Git, npm, PHP and Composer must be available on your computer when the project needs them.
 
 Use tasks to resume work, review the proposed plan, and switch between approval modes. Run checks in the terminal, inspect background jobs, compare changes and use checkpoints to recover work. Review commands before granting permission, especially when they can modify files or install dependencies.
+
+**If a test times out**, expand the command to read its partial output. For Laravel, try a single test with `php artisan test --filter ExampleTest` and replace `ExampleTest` with your test name. After addressing the cause, rerun the full configured check. Changing only the verbosity may trigger duplicate-command protection.
+
+**To restore a checkpoint**, save any open editor changes and stop active project tasks. Open **Code projects → Memory → File Checkpoints → Review restore**. Check which files will be replaced, recreated or removed before confirming. If a file changes after preview, review it again. To undo a restore, select the backup number shown after the operation. Checkpoints cover recorded files only. They cannot undo shell commands or database changes.
 
 ## Understand usage and troubleshoot
 
@@ -286,4 +371,4 @@ The gateway runs locally. Cloud requests send the selected content to the chosen
 
 The desktop updater checks the detached installer signature. For a manual download, compare the installer SHA-256 with the release notes.
 
-The Windows release is distributed as an installer. The public source tree and GitHub-generated source archives do not contain the full desktop 5.0.0.29 implementation. See the [earlier source setup and provider reference](https://github.com/cosmoxorigin/cosmox-multi-llm/blob/c9e25f2f46ccaace338d0276de4fef15b22cbf1e/README.md), [contributing guide](CONTRIBUTING.md) and [license](LICENSE).
+The Windows release is distributed as an installer. The public source tree and GitHub-generated source archives do not contain the full desktop 5.0.0.51 implementation. See the [earlier source setup and provider reference](https://github.com/cosmoxorigin/cosmox-multi-llm/blob/c9e25f2f46ccaace338d0276de4fef15b22cbf1e/README.md), [contributing guide](CONTRIBUTING.md) and [license](LICENSE).

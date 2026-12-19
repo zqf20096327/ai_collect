@@ -4,11 +4,11 @@
 
 **[Try the demo](https://taskuary.com/demo/?demo=guided)** · [Download Taskuary](#run-locally)
 
-[![Three messages from Teams, Gmail and WhatsApp come together as one task. An agent builds a weekly vendor spending dashboard.](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/taskuary-in-motion.webp)](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/Taskuary.mp4 "Watch with sound (18 seconds)")
+[![Taskuary traces a $4,180 gap to four transfers and drafts a reply for review. Play the 18-second demo with sound.](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/taskuary-in-motion.webp)](https://raw.githubusercontent.com/ldbumble/taskuary/master/docs/readme/Taskuary.mp4 "Watch with sound (18 seconds)")
 
 ## How it works
 
-In the video, Taskuary groups three messages from Teams, Gmail and WhatsApp into one task. An agent uses the details from all three to build a weekly spending dashboard.
+Marcus asks why the August numbers are off by $4,180. In this animated demo, Taskuary compares the bank feed with the accounting export and finds four transfers the export left out. You check the draft and choose whether to send it.
 
 In the [sample inbox](https://taskuary.com/demo/), you can review a draft and simulate sending it. The demo uses fictional data and needs no sign-in or AI key.
 
@@ -85,10 +85,10 @@ Before connecting work accounts, review [what reaches your AI provider](https://
 
 [Ask a question](https://github.com/ldbumble/taskuary/discussions) · [Report a bug](https://github.com/ldbumble/taskuary/issues/new/choose) · [Development setup](https://github.com/ldbumble/taskuary/blob/master/CONTRIBUTING.md) · [Good first issues](https://github.com/ldbumble/taskuary/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Releases](https://github.com/ldbumble/taskuary/releases) · [Code of conduct](https://github.com/ldbumble/taskuary/blob/master/CODE_OF_CONDUCT.md) · [Report a vulnerability](https://github.com/ldbumble/taskuary/blob/master/SECURITY.md)
 
-Early release **v0.5.0.30**. Breaking changes are possible before 1.0.
+Early release **v0.5.0.31**. Breaking changes are possible before 1.0.
 
 [![CI](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml/badge.svg)](https://github.com/ldbumble/taskuary/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.5.0.30&asof=0.5.0.30-live)](https://pypi.org/project/taskuary/)
+[![PyPI](https://img.shields.io/pypi/v/taskuary.svg?cacheSeconds=300&release=0.5.0.31&asof=0.5.0.31)](https://pypi.org/project/taskuary/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://github.com/ldbumble/taskuary)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ldbumble/taskuary/blob/master/LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ldbumble/taskuary/badge)](https://scorecard.dev/viewer/?uri=github.com/ldbumble/taskuary)

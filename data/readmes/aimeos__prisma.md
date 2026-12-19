@@ -12,9 +12,11 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 </ul>
 <div class="method-header"><a href="#api-usage">API usage</a></div>
 <ul class="method-list">
+    <li><a href="#provider-settings">Provider settings</a><span>: Azure, fal and Hydracept configuration</span></li>
     <li><a href="#ensure">ensure</a><span>: Ensures that the provider has implemented the method</span></li>
     <li><a href="#has">has</a><span>: Tests if the provider has implemented the method</span></li>
     <li><a href="#model">model</a><span>: Use the model passed by its name</span></li>
+    <li><a href="#observe">observe</a><span>: Get notified about each provider operation</span></li>
     <li><a href="#withclientoptions">withClientOptions</a><span>: Add options for the Guzzle HTTP client</span></li>
     <li><a href="#withclientretry">withClientRetry</a><span>: Configure automatic retry for failed HTTP requests</span></li>
     <li><a href="#withinternalhosts">withInternalHosts</a><span>: Allow requests to hosts with internal IP addresses</span></li>
@@ -29,6 +31,8 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
     <li><a href="#finish-reason">Finish reason</a><span>: Why generation stopped</span></li>
     <li><a href="#tool-steps">Tool steps</a><span>: Inspect tool call history</span></li>
     <li><a href="#rate-limit">Rate limit</a><span>: Rate limit information from providers</span></li>
+    <li><a href="#errors">Errors</a><span>: Exceptions by HTTP status</span></li>
+    <li><a href="#asynchronous-jobs">Asynchronous jobs</a><span>: Polling, queue jobs, canceling and errors</span></li>
 </ul>
 <div class="method-header"><a href="#schemas">Schemas</a></div>
 <ul class="method-list">
@@ -40,13 +44,14 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 <ul class="method-list">
     <li><a href="#creating-tools">Creating tools</a><span>: Create tools using the Tools facade</span></li>
     <li><a href="#provider-tools">Provider tools</a><span>: Built-in tools executed server-side</span></li>
-    <li><a href="#tool-state">Tool state</a><span>: Inspect the configured call limit</span></li>
+    <li><a href="#tool-approval">Tool approval</a><span>: Let a human approve tool calls</span></li>
     <li><a href="#error-handling">Error handling</a><span>: Customize how tool errors are returned</span></li>
     <li><a href="#concurrent-tools">Concurrent tools</a><span>: Run tools in parallel</span></li>
     <li><a href="#decorating-tools">Decorating tools</a><span>: Wrap tools with additional behavior</span></li>
 </ul>
 <div class="method-header"><a href="#audio-api">Audio API</a></div>
 <ul class="method-list">
+    <li><a href="#cancel">cancel</a><span>: Cancel a pending audio job</span></li>
     <li><a href="#compose">compose</a><span>: Generate music from a prompt</span></li>
     <li><a href="#demix">demix</a><span>: Separate an audio file into its individual tracks</span></li>
     <li><a href="#denoise">denoise</a><span>: Remove noise from an audio file</span></li>
@@ -60,7 +65,7 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 <div class="method-header"><a href="#image-api">Image API</a></div>
 <ul class="method-list">
     <li><a href="#background">background</a><span>: Replace background according to the prompt</span></li>
-    <li><a href="#cancel">cancel</a><span>: Cancel a pending image job</span></li>
+    <li><a href="#cancel-1">cancel</a><span>: Cancel a pending image job</span></li>
     <li><a href="#describe-1">describe</a><span>: Describe the content of an image</span></li>
     <li><a href="#detext">detext</a><span>: Remove all text from the image</span></li>
     <li><a href="#erase">erase</a><span>: Erase parts of the image</span></li>
@@ -86,7 +91,7 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 </ul>
 <div class="method-header"><a href="#video-api">Video API</a></div>
 <ul class="method-list">
-    <li><a href="#cancel-1">cancel</a><span>: Cancel a pending video job</span></li>
+    <li><a href="#cancel-2">cancel</a><span>: Cancel a pending video job</span></li>
     <li><a href="#describe-2">describe</a><span>: Describe the content of a video</span></li>
     <li><a href="#extend">extend</a><span>: Continue a video according to the prompt</span></li>
     <li><a href="#imagine-1">imagine</a><span>: Generate a video from text and optional media</span></li>
@@ -103,8 +108,9 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/)
 - [Alibaba](https://www.alibabacloud.com/help/en/model-studio/model-api-reference/)
 - [Anthropic](https://docs.anthropic.com/en/api)
+- [API4AI](https://api4.ai/docs/bg-removal)
 - [AudioPod AI](https://audiopod.ai/)
-- [Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-services/openai/)
+- [Azure](https://learn.microsoft.com/en-us/azure/ai-services/)
 - [Bedrock (AWS)](https://docs.aws.amazon.com/bedrock/)
 - [Black Forest Labs](https://docs.bfl.ai/quick_start/introduction)
 - [BytePlus ModelArk](https://docs.byteplus.com/en/docs/ModelArk)
@@ -114,13 +120,14 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [Deepgram](https://deepgram.com/)
 - [Deepseek](https://api-docs.deepseek.com/)
 - [ElevenLabs](https://elevenlabs.io/docs/overview/intro)
-- [Google Gemini](https://aistudio.google.com/models/gemini-2-5-flash-image)
+- [fal](https://fal.ai/docs)
+- [Google Gemini](https://ai.google.dev/gemini-api/docs)
 - [Google Translate](https://cloud.google.com/translate/docs/reference/rest/v2/translate)
 - [Google VertexAI](https://cloud.google.com/vertex-ai/generative-ai/docs)
 - [Groq](https://groq.com/)
-- [fal](https://fal.ai/docs)
 - [Hydracept](https://hydracept.com/)
 - [Ideogram](https://ideogram.ai/api)
+- [ImagineArt](https://platform.imagine.art/docs)
 - [Kimi](https://platform.kimi.ai/docs/overview)
 - [Kling](https://kling.ai/document-api/)
 - [Luma](https://docs.agents.lumalabs.ai/)
@@ -131,15 +138,13 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [Murf](https://murf.ai/api)
 - [Ollama](https://ollama.com/)
 - [OpenAI](https://openai.com/api/)
-- [Openrouter](https://openrouter.ai/docs/quickstart)
+- [OpenRouter](https://openrouter.ai/docs/quickstart)
 - [Perplexity](https://docs.perplexity.ai/)
 - [Photoroom](https://docs.photoroom.com/)
 - [Recraft](https://www.recraft.ai/docs/api-reference/getting-started)
 - [Requesty](https://docs.requesty.ai/api-reference/overview)
-- [RemoveBG](https://www.remove.bg/api)
 - [Replicate](https://replicate.com/docs)
 - [Runway](https://docs.dev.runwayml.com/)
-- [StabilityAI](https://platform.stability.ai/)
 - [TypeSafe](https://docs.typesafe.ai/)
 - [VoyageAI](https://docs.voyageai.com/)
 - [xAI](https://docs.x.ai/)
@@ -176,23 +181,23 @@ Chat Completions (use `ollama`):
 
 ### Audio
 
-|                       | compose | demix | denoise | describe | resume | revoice | speak | synthesize | transcribe |
-| :---                  | :---:   | :---: | :---:   | :---:    | :---:  | :---:   | :---: | :---:      | :---:      |
-| **Alibaba**           | -       | -     | -       | -        |        | -       | yes   | -          | -          |
-| **AudioPod**          | -       | yes   | yes     | -        | yes    | yes     | yes   | -          | yes        |
-| **Azure**             | -       | -     | -       | -        |        | -       | beta  | -          | beta       |
-| **Deepgram**          | -       | -     | -       | -        |        | -       | yes   | -          | yes        |
-| **ElevenLabs**        | -       | -     | -       | -        |        | yes     | yes   | -          | yes        |
-| **fal**               | beta    | beta  | beta    | beta     | beta   | beta    | beta  | beta       | beta       |
-| **Google Gemini**     | -       | -     | -       | yes      |        | -       | -     | -          | -          |
-| **Groq**              | -       | -     | -       | yes      |        | -       | yes   | -          | yes        |
-| **Hydracept**         | yes     | -     | -       | -        | yes    | -       | yes   | yes        | -          |
-| **Meta**              | -       | -     | -       | beta     |        | -       | -     | -          | beta       |
-| **Mistral**           | -       | -     | -       | yes      |        | -       | -     | -          | yes        |
-| **Murf**              | -       | -     | -       | -        |        | yes     | yes   | -          | -          |
-| **OpenAI**            | -       | -     | -       | yes      |        | -       | yes   | -          | yes        |
-| **Openrouter**        | -       | -     | -       | yes      |        | -       | yes   | -          | yes        |
-| **Z.AI**              | -       | -     | -       | -        |        | -       | -     | -          | yes        |
+|                       | cancel | compose | demix | denoise | describe | resume | revoice | speak | synthesize | transcribe |
+| :---                  | :---:  | :---:   | :---: | :---:   | :---:    | :---:  | :---:   | :---: | :---:      | :---:      |
+| **Alibaba**           |        | -       | -     | -       | -        |        | -       | yes   | -          | -          |
+| **AudioPod**          | -      | -       | yes   | yes     | -        | yes    | yes     | yes   | -          | yes        |
+| **Azure**             |        | -       | -     | -       | -        |        | -       | beta  | -          | beta       |
+| **Deepgram**          |        | -       | -     | -       | -        |        | -       | yes   | -          | yes        |
+| **ElevenLabs**        |        | -       | -     | -       | -        |        | yes     | yes   | -          | yes        |
+| **fal**               | beta   | beta    | beta  | beta    | beta     | beta   | beta    | beta  | beta       | beta       |
+| **Google Gemini**     |        | -       | -     | -       | yes      |        | -       | -     | -          | -          |
+| **Groq**              |        | -       | -     | -       | yes      |        | -       | yes   | -          | yes        |
+| **Hydracept**         | yes    | yes     | -     | -       | -        | yes    | -       | yes   | yes        | -          |
+| **Meta**              |        | -       | -     | -       | beta     |        | -       | -     | -          | beta       |
+| **Mistral**           |        | -       | -     | -       | yes      |        | -       | -     | -          | yes        |
+| **Murf**              |        | -       | -     | -       | -        |        | yes     | yes   | -          | -          |
+| **OpenAI**            |        | -       | -     | -       | yes      |        | -       | yes   | -          | yes        |
+| **OpenRouter**        |        | -       | -     | -       | yes      |        | -       | yes   | -          | yes        |
+| **Z.AI**              |        | -       | -     | -       | -        |        | -       | -     | -          | yes        |
 
 ### Image
 
@@ -200,6 +205,7 @@ Chat Completions (use `ollama`):
 | :---                  | :---:      | :---:  | :---:    | :---:  | :---: | :---:   | :---:   | :---:   | :---:     | :---:    | :---:   | :---:  | :---:  | :---:   | :---:     |
 | **Adobe Firefly**     | beta       | beta   | -        | -      | -     | beta    | beta    | -       | -         | beta     | beta    | beta   | beta   | beta    | -         |
 | **Alibaba**           | -          |        | -        | -      | -     | yes     | -       | -       | -         | -        | -       |        | -      | -       | yes       |
+| **API4AI**            | -          |        | -        | -      | -     | -       | -       | beta    | -         | beta     | -       |        | -      | -       | -         |
 | **Azure**             | -          |        | -        | -      | -     | -       | -       | -       | beta      | -        | -       |        | -      | -       | -         |
 | **Bedrock**           | -          |        | -        | -      | -     | yes     | yes     | yes     | -         | -        | -       |        | -      | -       | yes       |
 | **Black Forest Labs** | -          | -      | -        | -      | -     | beta    | beta    | -       | -         | -        | beta    | beta   | beta   | -       | -         |
@@ -210,16 +216,15 @@ Chat Completions (use `ollama`):
 | **Groq**              | -          |        | yes      | -      | -     | -       | -       | -       | -         | -        | -       |        | -      | -       | -         |
 | **Hydracept**         | -          | yes    | -        | -      | -     | yes     | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **Ideogram**          | yes        | -      | yes      | yes    | yes   | yes     | yes     | yes     | -         | -        | yes     | yes    | -      | yes     | -         |
+| **ImagineArt**        | -          |        | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **Meta**              | -          |        | -        | -      | -     | beta    | -       | -       | -         | -        | beta    |        | -      | -       | -         |
 | **Mistral**           | -          |        | -        | -      | -     | -       | -       | -       | yes       | -        | -       |        | -      | -       | -         |
 | **ModelsLab**         | -          | -      | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **OpenAI**            | -          |        | yes      | -      | -     | yes     | yes     | -       | -         | -        | -       |        | -      | -       | -         |
-| **Openrouter**        | -          |        | yes      | -      | -     | yes     | -       | -       | yes       | -        | yes     |        | -      | -       | yes       |
+| **OpenRouter**        | -          |        | yes      | -      | -     | yes     | -       | -       | yes       | -        | yes     |        | -      | -       | yes       |
 | **Photoroom**         | yes        |        | -        | yes    | -     | yes     | -       | yes     | -         | yes      | yes     |        | -      | beta    | -         |
 | **Recraft**           | yes        |        | -        | -      | yes   | yes     | yes     | yes     | -         | -        | yes     |        | yes    | yes     | -         |
-| **RemoveBG**          | -          |        | -        | -      | -     | -       | -       | yes     | -         | yes      | -       |        | -      | -       | -         |
 | **Replicate**         | -          | beta   | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
-| **StabilityAI**       | -          |        | -        | -      | yes   | yes     | yes     | yes     | -         | -        | -       |        | yes    | yes     | -         |
 | **VoyageAI**          | -          |        | -        | -      | -     | -       | -       | -       | -         | -        | -       |        | -      | -       | yes       |
 | **xAI**               | -          |        | -        | -      | -     | beta    | -       | -       | -         | -        | beta    |        | -      | -       | -         |
 | **Z.AI**              | -          |        | -        | -      | -     | yes     | -       | -       | -         | -        | -       |        | -      | -       | -         |
@@ -230,26 +235,26 @@ Chat Completions (use `ollama`):
 | :---                  | :---: | :---:  | :---:      | :---:     | :---:     | :---: | :---:     | :---:        | :---:          | :---:         | :---:           |
 | **Alibaba**           | yes   |        | yes        |           | yes       | yes   | -         | yes          | yes            | yes           | yes             |
 | **Anthropic**         | yes   |        | yes        |           | -         | yes   | yes       | yes          | yes            | yes           | yes             |
-| **Azure**             | beta  |        | beta       | beta      | beta      | beta  | -         | yes          |                | yes           | yes             |
+| **Azure**             | beta  |        | beta       | beta      | beta      | beta  | -         | beta         |                | beta          | beta            |
 | **Bedrock**           | -     |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | yes             |
 | **Cohere**            | -     |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | -               |
-| **Deepseek**          | yes   |        | yes        |           | -         | yes   | -         | yes          |                | yes           | yes             |
-| **fal**               | beta  |        | beta       | beta      | beta      | beta  | -         | yes          |                | yes           | yes             |
 | **DeepL**             |       |        |            | yes       |           |       |           |              |                |               |                 |
+| **Deepseek**          | yes   |        | yes        |           | -         | yes   | -         | yes          |                | yes           | yes             |
+| **fal**               | beta  |        | beta       | beta      | beta      | beta  | -         | beta         |                | beta          | beta            |
 | **Google Gemini**     | yes   |        | yes        |           | yes       | yes   | yes       | yes          | yes            | yes           | yes             |
-| **Google**            |       |        |            | yes       |           |       |           |              |                |               |                 |
+| **Google Translate**  |       |        |            | yes       |           |       |           |              |                |               |                 |
+| **Google VertexAI**   | beta  |        | beta       |           | beta      | beta  | beta      | beta         | beta           | beta          | beta            |
 | **Groq**              | yes   |        | yes        |           | -         | yes   | -         | yes          |                | yes           | yes             |
 | **Kimi**              | yes   |        | yes        |           | -         | yes   | -         | yes          |                | yes           | yes             |
-| **Meta**              | beta  |        | beta       |           | -         | beta  | yes       | yes          | yes            | yes           | yes             |
+| **Meta**              | beta  |        | beta       |           | -         | beta  | beta      | beta         | beta           | beta          | beta            |
 | **Mistral**           | yes   |        | yes        |           | yes       | yes   | -         | yes          | yes            | yes           | yes             |
-| **Ollama**            | beta  |        | beta       |           | beta      | beta  | -         | yes          |                | yes           | yes             |
+| **Ollama**            | beta  |        | beta       |           | beta      | beta  | -         | beta         |                | beta          | beta            |
 | **OpenAI**            | yes   |        | yes        |           | yes       | yes   | yes       | yes          | yes            | yes           | yes             |
-| **Openrouter**        | yes   |        | yes        |           | -         | yes   | -         | yes          | yes            | yes           | yes             |
+| **OpenRouter**        | yes   |        | yes        |           | -         | yes   | -         | yes          | yes            | yes           | yes             |
 | **Perplexity**        | beta  |        | beta       |           | -         | beta  | beta      | beta         | beta           | beta          | beta            |
 | **Requesty**          | yes   |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | yes             |
 | **TypeSafe**          |       | beta   |            |           |           |       |           |              |                |               |                 |
-| **Vertexai**          | beta  |        | beta       |           | beta      | beta  | yes       | yes          | yes            | yes           | yes             |
-| **xAI**               | beta  |        | beta       |           | -         | beta  | yes       | yes          | yes            | yes           | yes             |
+| **xAI**               | beta  |        | beta       |           | -         | beta  | beta      | beta         | beta           | beta          | beta            |
 | **Z.AI**              | yes   |        | -          |           | -         | yes   | -         | yes          | yes            | yes           | yes             |
 
 Thinking-budget entries indicate request mapping in Prisma. The selected model
@@ -265,13 +270,13 @@ must accept the mapped token budget or effort level; see [withThinkingBudget](#w
 | **fal**               | beta   | beta     | beta   | beta    | beta    | beta   | beta   | beta    |
 | **Google Gemini**     |        | yes      | -      | -       | -       |        | -      | -       |
 | **Google Omni**       |        | -        | -      | beta    | beta    |        | -      | -       |
-| **Google Veo**        | -      | -        | -      | beta    | -       | beta   | -      | -       |
 | **Hydracept**         | yes    | -        | -      | yes     | -       | yes    | -      | -       |
+| **ImagineArt**        | -      | -        | -      | beta    | -       | beta   | -      | -       |
 | **Kling**             | -      | -        | -      | beta    | beta    | beta   | -      | -       |
 | **Luma**              | -      | -        | -      | beta    | beta    | beta   | beta   | -       |
 | **Meta**              |        | beta     | -      | -       | -       |        | -      | -       |
 | **MiniMax**           | -      | -        | -      | beta    | -       | beta   | -      | -       |
-| **Openrouter**        | -      | yes      | -      | beta    | -       | beta   | -      | -       |
+| **OpenRouter**        | -      | yes      | -      | beta    | -       | beta   | -      | -       |
 | **Runway**            | beta   | -        | -      | beta    | beta    | beta   | -      | beta    |
 | **xAI**               | -      | -        | beta   | beta    | beta    | beta   | -      | -       |
 
@@ -289,14 +294,14 @@ Basic usage:
 use Aimeos\Prisma\Prisma;
 
 $image = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->model( '<modelname>' ) // if model can be selected
     ->ensure( 'imagine' ) // make sure interface is implemented
     ->imagine( 'a grumpy cat' )
     ->binary();
 
 $texts = Prisma::text()
-    ->using( 'deepl', ['api_key' => 'xxx'])
+    ->using( 'deepl', ['api_key' => 'xxx'] )
     ->ensure( 'translate' )
     ->translate( ['Hello'], 'de' )
     ->texts();
@@ -323,6 +328,66 @@ For gateways that expose only Chat Completions, use a matching provider such as
 Always set `model()` because the default model names won't exist there. If the
 service path has a prefix before `/v1`, the `url` must end with a slash.
 
+### Anthropic-compatible gateways
+
+The `anthropic` text provider sends the key as `x-api-key`. Gateways serving the
+Messages API with a bearer token, like the Anthropic endpoint of AWS Bedrock,
+need `'auth' => 'bearer'` and their base `url` ending with a slash:
+
+```php
+$text = Prisma::text()
+    ->using( 'anthropic', [
+        'api_key' => 'xxx', // Bedrock API key
+        'auth' => 'bearer',
+        'url' => 'https://bedrock-runtime.eu-central-1.amazonaws.com/anthropic/',
+    ] )
+    ->model( 'eu.anthropic.claude-sonnet-5' )
+    ->write( 'Summarize this document', $files, ['effort' => 'medium', 'prompt_first' => true] )
+    ->text();
+```
+
+The `effort` option is sent as `output_config.effort`. Anthropic places the files
+before the prompt; `prompt_first` sends the prompt first instead. An empty prompt
+sends the files alone.
+
+### Provider settings
+
+**Azure** uses the regional endpoint `https://{region}.api.cognitive.microsoft.com` of the
+`region` in the configuration (default: `eastus`) for speech and vision. Pass the endpoint of
+your resource as `url` instead if required (for `translate()`, see [translate](#translate)):
+
+```php
+Prisma::audio()->using( 'azure', [
+    'api_key' => 'xxx',
+    'url' => 'https://myres.cognitiveservices.azure.com',
+] );
+```
+
+**fal** hosts hundreds of models, so each method uses a default endpoint and `model()` selects
+another one. Prisma maps the prompt and media only and passes all options unchanged, so use the
+input fields documented on the model page. Files without URL larger than 5 MiB are uploaded to
+the fal storage once per file object. Behind a gateway, `url` replaces the queue host
+(`https://queue.fal.run`), `rest_url` the storage host (`https://rest.fal.ai`) and `run_url` the
+host of the text models (`https://fal.run`):
+
+```php
+Prisma::image()
+    ->using( 'fal', ['api_key' => 'xxx'] )
+    ->model( 'fal-ai/nano-banana-pro' )
+    ->imagine( 'A watercolor lighthouse at dusk', [], ['aspect_ratio' => '16:9'] );
+```
+
+**Hydracept** jobs belong to the `project_id` in the configuration. The `billingMode`,
+`credentialSource`, `executionPreference` and `maximumCharge` options control billing and
+execution, so don't pass end-user input to them unfiltered:
+
+```php
+Prisma::image()->using( 'hydracept', [
+    'api_key' => 'xxx',
+    'project_id' => 'proj-1',
+] );
+```
+
 ### ensure
 
 Ensures that the provider has implemented the method.
@@ -332,14 +397,14 @@ public function ensure( string $method ) : self
 ```
 
 * @param **string** `$method` Method name
-* @return **Provider**
+* @return **self** Provider interface
 * @throws \Aimeos\Prisma\Exceptions\NotImplementedException
 
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::image()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->ensure( 'imagine' );
 ```
 
@@ -357,17 +422,14 @@ public function has( string $method ) : bool
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::image()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->has( 'imagine' );
 ```
 
 ### model
 
-Use the model passed by its name.
-
-Used if the provider supports more than one model and allows to select
-between the different models. Otherwise, it's ignored.
+Select the model by name; ignored if the provider has only one model.
 
 ```php
 public function model( ?string $model ) : self
@@ -379,10 +441,52 @@ public function model( ?string $model ) : self
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
-    ->model( 'dall-e-3' );
+Prisma::image()
+    ->using( 'openai', ['api_key' => 'xxx'] )
+    ->model( 'gpt-image-1' );
 ```
+
+### observe
+
+Get notified after each provider operation, e.g. for logging, metrics or cost tracking.
+
+```php
+public function observe( callable $callback ) : self
+```
+
+* @param **callable** `$callback` Function receiving an `Observation` object: `fn( Observation $o ) : void`
+* @return **self** Same Prisma instance for fluent chaining
+
+Call `observe()` before `using()`; the observers apply to the provider objects created
+by that Prisma instance only:
+
+```php
+use Aimeos\Prisma\Prisma;
+use Aimeos\Prisma\Values\Observation;
+
+$response = Prisma::text()
+    ->observe( function( Observation $o ) {
+        Log::info( 'prisma', $o->toArray() );
+    } )
+    ->using( 'openai', ['api_key' => 'xxx'] )
+    ->write( 'Summarize the text' );
+```
+
+The `Observation` object offers these read-only properties:
+
+* `operation`: Method name, e.g. `write`, `imagine` or `cancel`
+* `type`: Media type (`audio`, `image`, `text` or `video`)
+* `provider`: Provider name passed to `using()`
+* `model`: Model name reported by the provider or set by `model()`, NULL if unknown
+* `durationMs`: Duration of the call in milliseconds
+* `error`: Exception thrown by the provider or NULL on success; it's rethrown afterwards
+* `usage`: `Usage` object or NULL, e.g. for jobs still running
+* `meta`: `Meta` object or NULL
+
+`toArray()` and `json_encode()` return the same data as array, with the error message instead
+of the exception. Streams are reported when they are complete, asynchronous jobs when they are
+submitted. Exceptions thrown by observers are logged with `error_log()` and don't affect the
+operation.
 
 ### withClientOptions
 
@@ -398,8 +502,8 @@ public function withClientOptions( array $options ) : self
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::image()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withClientOptions( ['timeout' => 120] );
 ```
 
@@ -424,41 +528,24 @@ and client options before the provider's first request.
 
 ```php
 // Fixed delay of 200ms between retries
-\Aimeos\Prisma\Prisma::text()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::text()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withClientRetry( 3, 200 );
 
 // Exponential backoff
-\Aimeos\Prisma\Prisma::text()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::text()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withClientRetry( 3, fn( $attempt, $response ) => 100 * pow( 2, $attempt ) );
 
 // Custom retry condition
-\Aimeos\Prisma\Prisma::text()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::text()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withClientRetry( 3, 100, fn( $response, $attempt ) => $response->getStatusCode() === 429 );
 ```
 
 ### withInternalHosts
 
 Allow requests to hosts resolving to internal IP addresses.
-
-By default, all requests are restricted to hosts resolving to public IP addresses, so users
-who can change the base URL (`url` setting) or other provider settings can't reach internal
-services like the loopback interface, private networks or the metadata service of cloud
-servers. The host of every request, redirect and retry is resolved and the connection is
-pinned to the checked address, so DNS rebinding can't bypass the check. Requests through a
-proxy are rejected because the proxy resolves the host itself. Handlers set by
-`withClientHandler()` must be Guzzle's `CurlHandler`, `CurlMultiHandler` or `StreamHandler`
-because other handlers get requests to the IP address, which fail for HTTPS.
-
-Allow internal hosts for local or private endpoints like Ollama, LM Studio or vLLM, API
-gateways in your own network or if requests must be sent through a proxy. Only do that if
-the provider settings can't be changed by untrusted users.
-
-Files returned by the provider are downloaded with the same setting and the handler set by
-`withClientHandler()`, but without the client options like the API key. Changing the
-provider afterwards doesn't affect files that were already returned.
 
 ```php
 public function withInternalHosts( bool $allow = true ) : self
@@ -467,11 +554,21 @@ public function withInternalHosts( bool $allow = true ) : self
 * @param **bool** `$allow` TRUE to allow internal hosts and proxies, FALSE to allow public hosts only
 * @return **self** Provider interface
 
+By default, requests are only sent to public IP addresses, so users who can change the `url`
+or other provider settings can't reach localhost, private networks or cloud metadata services.
+Allow internal hosts for local endpoints like Ollama, LM Studio or vLLM, gateways in your own
+network or requests through a proxy, but only if untrusted users can't change the provider settings.
+
+* Every request, redirect and retry is pinned to the checked address, so DNS rebinding can't bypass the check
+* Requests through a proxy are rejected otherwise, because the proxy resolves the host itself
+* Handlers set by `withClientHandler()` must be Guzzle's `CurlHandler`, `CurlMultiHandler` or `StreamHandler`
+* Returned files are downloaded with the same setting and handler, but without client options like the API key
+
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::text()
-    ->using( 'ollama', ['url' => 'http://localhost:11434'])
+Prisma::text()
+    ->using( 'ollama', ['url' => 'http://localhost:11434'] )
     ->withInternalHosts();
 ```
 
@@ -479,10 +576,8 @@ public function withInternalHosts( bool $allow = true ) : self
 
 Set the maximum number of bytes read for a single provider response.
 
-Bounds the bytes read through Prisma's JSON and SSE response readers, including text,
-reasoning and tool-call arguments. Defaults to 64 MiB and applies to each HTTP response,
-so each tool-loop turn has its own limit. Direct binary response reads and file downloads
-are separate; use `$file->maxSize( $bytes )` to configure a file's URL download limit (`-1` for no limit).
+Applies to JSON and SSE responses (default 64 MiB) per HTTP request, so each tool-loop turn
+has its own limit. File downloads are limited by `$file->maxSize( $bytes )` instead (`-1` for no limit).
 
 ```php
 public function withMaxResponseSize( int $bytes ) : self
@@ -494,17 +589,14 @@ public function withMaxResponseSize( int $bytes ) : self
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::text()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+Prisma::text()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withMaxResponseSize( 16 * 1024 * 1024 ); // cap responses at 16 MB
 ```
 
 ### withSystemPrompt
 
-Add a system prompt for the LLM.
-
-It may be used by providers supporting system prompts. Otherwise, it's
-ignored.
+Add a system prompt for the LLM. Providers without system prompt support ignore it.
 
 ```php
 public function withSystemPrompt( ?string $prompt ) : self
@@ -516,9 +608,9 @@ public function withSystemPrompt( ?string $prompt ) : self
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
-    ->withSystemPrompt( 'You are a professional illustrator' );
+Prisma::text()
+    ->using( '<provider>', ['api_key' => 'xxx'] )
+    ->withSystemPrompt( 'You are a friendly travel guide' );
 ```
 
 ### withMessages
@@ -526,13 +618,11 @@ public function withSystemPrompt( ?string $prompt ) : self
 Add prior conversation turns sent before the current prompt, so the model has
 context from earlier exchanges in a multi-turn chat.
 
-Each entry is an array with a `role` of `user` or `assistant` and a string
-`content`. User turns may add a `files` key with an array of `File` objects for
-multimodal input, subject to the provider's file support: images where the selected
-model supports them; PDFs additionally on Anthropic; images, audio and video on
-Openrouter; images, audio, video and PDFs on Google Gemini/Vertexai. Set system
-context via [withSystemPrompt](#withsystemprompt). The current prompt passed to
-`stream()`/`write()`/`structure()` is appended as the final user turn.
+Each entry has a `role` (`user` or `assistant`) and a string `content`. User turns can add
+`files` with `File` objects if the provider supports them: images for vision models, also PDFs
+for Anthropic, audio and video for OpenRouter, and audio, video and PDFs for Google Gemini/VertexAI.
+The prompt of `write()`, `stream()` or `structure()` is appended as the last user turn; use
+[withSystemPrompt](#withsystemprompt) for system context.
 
 ```php
 public function withMessages( array $messages ) : self
@@ -544,7 +634,7 @@ public function withMessages( array $messages ) : self
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::text()
+Prisma::text()
     ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withMessages( [
         ['role' => 'user', 'content' => 'Recommend a laptop'],
@@ -567,7 +657,7 @@ public function withMaxTokens( ?int $tokens ) : self
 **Example:**
 
 ```php
-\Aimeos\Prisma\Prisma::text()
+Prisma::text()
     ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withMaxTokens( 4096 )
     ->write( 'Tell me a story' );
@@ -575,10 +665,9 @@ public function withMaxTokens( ?int $tokens ) : self
 
 ### withReasoning
 
-Enable reasoning or ask supported providers to minimize it. Providers map
-`false` to their closest native control; for example, Google Gemini and Ollama disable
-thinking, OpenRouter excludes reasoning, and OpenAI uses minimal effort. Explicit
-provider options passed to `write()`, `stream()` or `structure()` take precedence.
+Enable reasoning or pass `false` to minimize it: Google Gemini and Ollama disable thinking,
+OpenRouter excludes reasoning and OpenAI uses minimal effort. Providers without a reasoning
+control ignore it; options passed to `write()`, `stream()` or `structure()` take precedence.
 
 ```php
 public function withReasoning( bool $enabled = true ) : self
@@ -587,23 +676,18 @@ public function withReasoning( bool $enabled = true ) : self
 **Example:**
 
 ```php
-$response = \Aimeos\Prisma\Prisma::text()
+$response = Prisma::text()
     ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withReasoning( false )
     ->write( 'Answer briefly' );
 ```
 
-Providers without a native reasoning control ignore this setting.
-
 ### withThinkingBudget
 
-Set the thinking/reasoning budget in tokens for models that support extended
-thinking. The budget is mapped to each provider's native format automatically:
-token counts for Anthropic, OpenAI, Google Gemini and Bedrock; effort levels for other
-OpenAI-API providers (&#8804; 1024 → low, &#8804; 8192 → medium, > 8192 → high).
-Kimi uses its native low/high/max levels for those same three ranges. Mistral
-applies the budget on its Chat Completions path; its Agents path for provider
-tools does not map this setting.
+Set the thinking budget in tokens for models with extended thinking. Anthropic, OpenAI,
+Google Gemini and Bedrock use the token count, other OpenAI-compatible providers an effort
+level (&#8804; 1024 low, &#8804; 8192 medium, above high; Kimi: low/high/max). Mistral ignores
+it when provider tools are used.
 
 ```php
 public function withThinkingBudget( ?int $budget ) : self
@@ -615,7 +699,7 @@ public function withThinkingBudget( ?int $budget ) : self
 **Example:**
 
 ```php
-$response = \Aimeos\Prisma\Prisma::text()
+$response = Prisma::text()
     ->using( '<provider>', ['api_key' => 'xxx'] )
     ->withThinkingBudget( 5000 )
     ->withMaxTokens( 8192 )
@@ -655,8 +739,8 @@ $base64 = $response->base64(); // first file as base64 data, waits for async req
 $file = $response->binary(); // first file as binary data, waits for async requests
 $stream = $response->stream(); // first file as a readable PHP stream; close it after use
 $url = $response->url(); // first URL, only if URLs are returned, otherwise NULL
-$mime = $response->mimeType(); // image mime type, waits for async requests
-$text = $response->description(); // image description if returned by provider
+$mime = $response->mimeType(); // mime type of the first file, waits for async requests
+$text = $response->description(); // file description if returned by provider
 $bool = $response->ready(); // FALSE for async APIs until file is available
 $file = $response->first(); // first available file object
 $array = $response->files(); // all available file objects
@@ -668,6 +752,25 @@ foreach( $response as $name => $file ) {
 ```
 
 File content is loaded and converted lazily when the requested representation is accessed.
+
+**File** objects, e.g. returned by `first()` or `files()`:
+
+```php
+$binary = $file->binary(); // file content as binary data
+$base64 = $file->base64(); // file content as base64 data
+$stream = $file->stream(); // file content as readable PHP stream
+$url = $file->url(); // file URL or NULL
+$uri = $file->uri(); // file URL or the content as data URI
+$dataUri = $file->dataUri(); // content as "data:<mime>;base64,..." URI
+$mime = $file->mimeType(); // mime type of the file or NULL
+$name = $file->filename(); // file name or NULL, set by as( 'name.png' )
+$size = $file->bytes(); // size without reading the content, NULL if unknown (e.g. URLs not fetched yet)
+
+// process large files with little memory
+foreach( $file->chunks( 1024 * 1024 ) as $chunk ) {
+    fwrite( $fh, $chunk );
+}
+```
 
 **TextResponse** objects:
 
@@ -705,9 +808,7 @@ $meta->thinking();         // extended thinking/reasoning output or NULL
 $meta->reasoningDetails(); // encrypted reasoning blocks for multi-turn continuity or NULL
 ```
 
-`meta()` returns a `Values\Meta` object with typed accessors for the fields shared across
-providers. It also behaves like the array it replaced, so provider-specific keys stay reachable
-by subscript, iteration and `json_encode()`:
+`meta()` also works like an array, so provider-specific keys remain available:
 
 ```php
 $created = $response->meta()['created'] ?? null; // raw provider key
@@ -728,10 +829,9 @@ $usage->thoughtTokens();    // reasoning/thinking tokens or NULL
 $usage->used();             // used units as float or NULL (tokens for text, credits/cost for media)
 ```
 
-`usage()` returns a `Values\Usage` object whose typed accessors normalize the differing token
-keys each provider reports (e.g. `input_tokens`, `prompt_tokens`, `promptTokenCount`,
-`inputTokens` all map to `promptTokens()`). Accessors return `NULL` when a provider does not
-report that figure. Like `meta()`, it stays array-compatible for raw keys:
+The accessors normalize the token keys of all providers (e.g. `input_tokens`, `prompt_tokens`
+and `promptTokenCount` map to `promptTokens()`) and return NULL if a provider doesn't report
+the value. Raw keys are available like for `meta()`:
 
 ```php
 $used = $response->usage()['used'];  // raw key, still works
@@ -828,9 +928,148 @@ $rateLimit?->retryAfter(); // int|null — retry after seconds
 
 Returns `null` if the provider does not return rate limit headers.
 
+### Errors
+
+A failed request throws an exception typed by its HTTP status, e.g. `RateLimitException`
+for 429 or `OverloadedException` for 502, 503, 504 and 529, and `getCode()` returns the
+status itself, so a caller running its own retries can tell a 500 from other failures.
+
+### Asynchronous jobs
+
+Most video jobs and some audio and image jobs run asynchronously. Their responses wait lazily:
+
+* `first()`, `files()`, `binary()`, `stream()` and iterating the response poll until the job is finished
+* `ready()` sends a single status request and returns TRUE once the files are available
+* `meta()` and `rateLimit()` never wait; while pending, `meta()` contains the latest status response, e.g. `progress` from 0.0 to 1.0 for Runway
+* `retryAfter()` returns the polling interval in seconds, the `Retry-After` seconds after a rate limited poll, or zero if the job is finished
+
+Rate limited polls don't abort waiting unless the `Retry-After` time exceeds the deadline.
+Alibaba, fal, Google Gemini (file processing), Hydracept, Ideogram, ImagineArt and OpenRouter
+stop waiting after 900 seconds by default. Set `poll_timeout` in the provider configuration to
+another number of seconds or `0` for no deadline:
+
+```php
+Prisma::video()->using( 'fal', ['api_key' => 'xxx', 'poll_timeout' => 300] );
+```
+
+**Queue jobs:**
+
+Pending responses can't be serialized, so pass the short `jobId()` string to the queue job and
+call `resume()` of the same provider with the same configuration there. Job IDs stay valid
+across Prisma updates. Responses that are ready immediately return NULL for `jobId()`.
+
+```php
+$video = Prisma::video()
+    ->using( 'runway', config( 'services.runway' ) )
+    ->ensure( 'resume' )
+    ->imagine( 'A paper boat crossing a rain-filled city street' );
+
+PollVideo::dispatch( $video->jobId() )->delay( 10 );
+```
+
+Laravel queue job polling once per attempt:
+
+```php
+use Aimeos\Prisma\Exceptions\FailedException;
+use Aimeos\Prisma\Exceptions\ForbiddenException;
+use Aimeos\Prisma\Exceptions\NotFoundException;
+use Aimeos\Prisma\Exceptions\RateLimitException;
+use Aimeos\Prisma\Prisma;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Storage;
+
+class PollVideo implements ShouldQueue
+{
+    use InteractsWithQueue, Queueable;
+
+    public string $jobId;
+
+
+    public function __construct( string $jobId )
+    {
+        $this->jobId = $jobId;
+    }
+
+
+    public function handle() : void
+    {
+        $video = Prisma::video()
+            ->using( 'runway', config( 'services.runway' ) )
+            ->resume( $this->jobId );
+
+        try {
+            if( !$video->ready() ) {
+                $this->release( min( 60, $video->retryAfter() * $this->attempts() ) ); // videos take minutes
+                return;
+            }
+
+            // result URLs expire, so store the file right away
+            Storage::writeStream( 'videos/boat.mp4', $video->stream() );
+        } catch( FailedException | ForbiddenException | NotFoundException $e ) {
+            $this->fail( $e ); // failed, canceled or expired jobs and files won't succeed
+        } catch( RateLimitException $e ) {
+            $this->release( $e->retryAfter() ?? $video->retryAfter() );
+        }
+    }
+
+
+    public function retryUntil() : \DateTimeInterface
+    {
+        return now()->addHour();
+    }
+}
+```
+
+* Released and failed attempts count as attempts in Laravel, so limit the polling time with `retryUntil()` instead of `$tries`; `poll_timeout` restarts with each `resume()` call
+* Each submit starts a new job you pay for, so don't submit in code that is retried automatically and store the job ID right away; `withClientRetry()` also repeats submits that failed with server errors
+
+**Security:**
+
+Job IDs are trusted input: `resume()` and `cancel()` send requests with your API key for any job ID,
+and Adobe, AudioPod, Black Forest Labs, fal, ModelsLab and Replicate use URLs or paths as job IDs.
+Never accept job IDs from users. Store them together with the user who started the job and look
+them up by your own record ID. `meta()` contains the raw status response, so don't return it or
+`json_encode( $response )` to users unfiltered.
+
+**Errors:**
+
+* `FailedException`: The job failed, was canceled or finished without results; later calls throw it again without polling
+* `NotFoundException`: The job or result file expired or was deleted (`ForbiddenException` for expired signed URLs)
+* `BadRequestException`: Empty or malformed job ID or a job that can't be canceled, e.g. a running Alibaba task
+* `RateLimitException`: Temporary; `retryAfter()` returns the `Retry-After` seconds or NULL
+
+Other exceptions like network errors may be temporary too.
+
+**Canceling:**
+
+`cancel()` stops a pending job if the provider supports it. BytePlus and Runway delete tasks that
+finished in the meantime together with their result. Canceling twice throws a `NotFoundException`
+for Adobe and Runway, which is safe to ignore:
+
+```php
+use Aimeos\Prisma\Exceptions\NotFoundException;
+
+try {
+    Prisma::video()->using( 'runway', config( 'services.runway' ) )->cancel( $jobId );
+} catch( NotFoundException $e ) {
+    // already canceled or deleted
+}
+```
+
+**Downloads:**
+
+`stream()` downloads the file into a temporary stream on each call, while `binary()` and `base64()`
+keep the whole file in memory, so prefer `stream()` for videos. Downloads are limited to 64 MiB
+(change with `$response->first()?->maxSize( $bytes )`, `-1` for no limit) and 10 minutes.
+
+To test queue jobs without provider requests, use the [Fake provider](CUSTOM-PROVIDERS.md#fake-provider).
+For `fromAsync()` in custom providers, see the [migration note](CUSTOM-PROVIDERS.md#async-operations).
+
 ## Schemas
 
-Schemas define the parameters that tools accept. They are used by `Tools::make()` to tell the LLM what arguments a tool expects.
+Schemas describe tool arguments and the result of `structure()`.
 
 ### Building schemas
 
@@ -903,10 +1142,7 @@ $schema = Schema::for( 'result', [
 ] );
 ```
 
-Prisma adapts each `anyOf` branch for the target provider: object branches are
-closed for OpenAI, Anthropic and Cohere. Google Gemini receives the JSON Schema
-without OpenAPI filtering. The schema builder supports `anyOf`; it does not
-provide a `oneOf` type.
+Each branch is adapted to the provider like any other schema. There's no `oneOf` type.
 
 **Reusable definitions** let you declare a sub-schema once and reference it from
 multiple places (JSON Schema `$defs` and `$ref`). Register a definition with
@@ -922,11 +1158,10 @@ $schema = Schema::for( 'order', [
 ] ) );
 ```
 
-`Schema::ref( 'Address' )` resolves to the pointer `#/$defs/Address`; a value
-already starting with `#` is used verbatim. Definitions are adapted to the target
-provider just like inline schemas (objects are closed for OpenAI/Anthropic/Cohere;
-Google Gemini receives the JSON Schema directly). For providers without native
-schema support, such as Bedrock, they are passed through in the prompt as-is.
+`Schema::ref( 'Address' )` resolves to `#/$defs/Address`; values starting with `#` are used
+as-is. Definitions are adapted to the provider like inline schemas: objects are closed for
+OpenAI, Anthropic and Cohere, and providers without native schema support (e.g. Bedrock)
+get them in the prompt.
 
 ### From arrays
 
@@ -977,7 +1212,7 @@ use Aimeos\Prisma\Tools;
 
 $tool = Tools::make( 'search', 'Search the web', Schema::for( 'search', [
     'query' => Schema::string()->description( 'Search query' )->required(),
-] ), fn( $args ) => file_get_contents( 'https://api.example.com/search?q=' . $args['query'] ) );
+] ), fn( $args ) => file_get_contents( 'https://api.example.com/search?q=' . urlencode( $args['query'] ) ) );
 ```
 
 **From a Laravel AI / MCP tool:**
@@ -1018,7 +1253,7 @@ $response = Prisma::text()
 
 `withMaxSteps()` controls the maximum number of tool-loop steps performed (default is 25). Raise it for workflows that need more tool calls, or lower it to cap cost.
 
-> **Note:** Tool handlers can return any value. Strings are passed through as-is; all other return types (arrays, objects, numbers) are automatically JSON-encoded.
+*Note: Tool handlers can return any value. Strings are passed as-is, all other types are JSON-encoded.*
 
 **Tool choice:**
 
@@ -1037,13 +1272,17 @@ $provider->withToolChoice( Provider::REQUIRED );
 ```
 
 The choice applies to the first tool-loop step. Supported choices vary: Deepseek,
-fal, Meta, Openrouter, Requesty and Z.AI only send `AUTO`; Groq and xAI omit `NONE`.
+fal, Meta, OpenRouter, Requesty and Z.AI only send `AUTO`; Groq and xAI omit `NONE`.
 
 **Limiting tool calls:**
 
 ```php
 $tool = Tools::make( ... )->max( 3 ); // This specific tool can only be called 3 times per request
+$tool->limit(); // 3
 ```
+
+The limit applies to each `write()`, `stream()` or `structure()` call. Every executed call counts,
+including failed ones, and further calls return an error to the model.
 
 ### Provider tools
 
@@ -1066,15 +1305,15 @@ $response = Prisma::text()
 
 | Tool name | Providers |
 | :--- | :--- |
-| `web_search` | Anthropic, OpenAI, Google Gemini, Vertexai, Meta, Mistral, xAI, OpenRouter, Perplexity, Alibaba, Z.AI |
+| `web_search` | Alibaba, Anthropic, Google Gemini, Google VertexAI, Meta, Mistral, OpenAI, OpenRouter, Perplexity, xAI, Z.AI |
 | `web_search_premium` | Mistral |
-| `code_execution` | Anthropic, OpenAI, Google Gemini, Vertexai, Mistral, xAI |
-| `web_fetch` | Anthropic, Google Gemini, Vertexai |
+| `code_execution` | Anthropic, Google Gemini, Google VertexAI, Mistral, OpenAI, xAI |
+| `web_fetch` | Anthropic, Google Gemini, Google VertexAI |
 | `file_search` | OpenAI |
 | `image_generation` | Mistral |
 | `document_library` | Mistral |
 
-Provider tool names not supported by the chosen provider are silently ignored. Providers without any provider tool support (e.g. Bedrock, Cohere, Deepseek) ignore all provider tools.
+Tools and options not supported by the chosen provider are silently ignored, e.g. Bedrock, Cohere and Deepseek ignore all provider tools.
 
 OpenAI omits `web_search` for `structure()` in both native and JSON modes.
 
@@ -1103,16 +1342,14 @@ Tools::provider( 'web_search' )->with( [
 ] );
 ```
 
-Unknown or unsupported options are silently ignored by each provider.
-
 **Normalized options** (translated automatically per provider):
 
 | Option | Description | Supported by |
 | :--- | :--- | :--- |
 | `allowed_domains` | Only include results from these domains | Anthropic, OpenAI, OpenRouter |
-| `blocked_domains` | Exclude results from these domains | Anthropic, xAI, OpenRouter |
+| `blocked_domains` | Exclude results from these domains | Anthropic, OpenRouter, xAI |
 | `search_context_size` | Search depth: `"low"`, `"medium"`, `"high"` | Meta, OpenAI, xAI |
-| `user_location` | User location object for localized results | Meta, OpenAI, Anthropic |
+| `user_location` | User location object for localized results | Anthropic, Meta, OpenAI |
 
 **Provider-specific options:**
 
@@ -1125,21 +1362,26 @@ Unknown or unsupported options are silently ignored by each provider.
 | `max_num_results` | OpenAI | file_search | Max results returned |
 | `library_ids` | Mistral | document_library | Document library IDs |
 
-### Tool state
+### Tool approval
 
-The configured call limit is available via `limit()`:
+Tools with the `needs_approval` option are only executed if a callback registered by
+`withToolApproval()` allows it, e.g. to let a user confirm actions with side effects:
 
 ```php
-$tool = Tools::make( ... )->max( 3 );
+$tool = Tools::make( 'delete', 'Delete a file', $schema, fn( $args ) => unlink( $args['path'] ) )
+    ->with( ['needs_approval' => true] );
 
-$tool->limit(); // 3 — configured maximum calls
+$response = Prisma::text()
+    ->using( 'openai', ['api_key' => 'xxx'] )
+    ->withTools( [$tool] )
+    ->withToolApproval( fn( string $name, array $arguments ) : bool => $user->confirms( $name, $arguments ) )
+    ->write( 'Remove the old log files' );
 ```
 
-The remaining budget is tracked per request, not on the tool itself: every
-`write()` / `stream()` / `structure()` call starts fresh, so a tool capped at 3 can be called
-up to 3 times in each request. Every executed call counts against the budget,
-including calls whose handler throws. Once the budget is exhausted within a
-request, further calls to that tool return an error to the model.
+The callback receives the tool name and the arguments of the model and must return `true`
+to execute the tool. Denied calls and approval-required tools without a callback return
+`Error: call to tool "..." was denied` to the model instead, so it can choose another
+action. Pass `null` to remove the callback.
 
 ### Error handling
 
@@ -1157,7 +1399,7 @@ The handler receives the thrown exception and the original arguments, and must r
 
 ### Concurrent tools
 
-Tools can be marked as concurrent so they are eligible to run in parallel when the configured concurrency strategy supports it:
+Mark tools without side effects, e.g. read-only tools, as concurrent so they can run in parallel if the concurrency strategy supports it:
 
 ```php
 $schema = Schema::for( 'tool' );
@@ -1165,34 +1407,18 @@ $schema = Schema::for( 'tool' );
 $search = Tools::make( 'search', 'Search the web', $schema, fn( $args ) => '...' )->concurrent();
 $weather = Tools::make( 'weather', 'Get weather', $schema, fn( $args ) => '...' )->concurrent();
 $save = Tools::make( 'save', 'Save to database', $schema, fn( $args ) => '...' ); // sequential (default)
+// ->concurrent( false ) makes a tool sequential again
 ```
 
 When the LLM calls multiple tools in a single step, all runnable calls are handed
 to the configured concurrency strategy in the model's call order. A custom
 strategy is responsible for checking `$step->tool()->isConcurrent()` and keeping
-other tools sequential. You can also disable concurrency again:
-
-```php
-$tool->concurrent( false );
-```
+other tools sequential.
 
 **Concurrency strategy:**
 
-Prisma uses the `Sequential` strategy by default, which runs every step one after another. To run concurrent tools in parallel, provide your own strategy (see below). You can also set the strategy explicitly:
-
-```php
-use Aimeos\Prisma\Tools\Concurrency\Sequential;
-
-$response = Prisma::text()
-    ->using( 'openai', ['api_key' => 'xxx'] )
-    ->withConcurrency( new Sequential() )
-    ->withTools( [$search, $weather] )
-    ->write( 'Search and get weather for Berlin' );
-```
-
-**Custom concurrency strategy:**
-
-Implement the `Concurrency` interface to use your own execution strategy (e.g., async I/O, thread pools, or framework-specific solutions):
+The default `Sequential` strategy runs all steps one after another. To run concurrent tools in parallel,
+implement the `Concurrency` interface (e.g. using async I/O or thread pools) and pass it to `withConcurrency()`:
 
 ```php
 use Aimeos\Prisma\Tools\Concurrency\Concurrency;
@@ -1213,13 +1439,17 @@ class CustomConcurrency implements Concurrency
         return $steps;
     }
 }
+
+$response = Prisma::text()
+    ->using( 'openai', ['api_key' => 'xxx'] )
+    ->withConcurrency( new CustomConcurrency() )
+    ->withTools( [$search, $weather] )
+    ->write( 'Search and get weather for Berlin' );
 ```
 
 This example executes sequentially. Each `$steps` entry is a `Step` object with
 `tool()`, `arguments()`, `id()`, `name()`, and `result()`. Complete the supplied
 objects with `$step->complete()`; the tool loop reads those same instances.
-
-> **Note:** Read-only tools that don't modify state should be marked as concurrent.
 
 ### Decorating tools
 
@@ -1252,6 +1482,34 @@ $tool = new LoggingTool( Tools::make( 'search', 'Search', $schema, fn( $args ) =
 Decorators delegate all `Adapter` interface methods to the wrapped tool. Override any [adapter method](https://github.com/aimeos/prisma/blob/master/src/Tools/Adapter/Adapter.php) to add custom behavior.
 
 ## Audio API
+
+### cancel
+
+Cancel an asynchronous audio job, e.g. if its result isn't needed anymore.
+
+```php
+public function cancel( string $jobId ) : void
+```
+
+* @param **string** `$jobId` Job ID returned by `jobId()` of a pending response
+
+**Supported providers:**
+
+* [fal](https://docs.fal.ai/model-apis/model-endpoints/queue#cancelling-a-request): Queued and running requests; the job ID is the response URL
+* [Hydracept](https://docs.hydracept.com): Pending and running jobs; the job ID is the Hydracept job ID
+
+**Example:**
+
+```php
+use Aimeos\Prisma\Prisma;
+
+Prisma::audio()
+    ->using( 'fal', config( 'services.fal' ) )
+    ->ensure( 'cancel' )
+    ->cancel( $jobId );
+```
+
+See [Asynchronous jobs](#asynchronous-jobs) for errors and ownership checks.
 
 ### compose
 
@@ -1305,8 +1563,6 @@ public function demix( Audio $audio, int $stems, array $options = [] ) : FileRes
 fal uses Demucs with four stems (vocals, drums, bass, other) for up to four `$stems`,
 six stems (plus guitar and piano) above, and returns the vocals only for one stem. The
 files of the response are keyed by the stem name, e.g. `$response->files()['vocals']`.
-Like all fal audio methods, `model()` selects another fal endpoint, all options are
-passed to it unchanged and pending requests can be stopped with `cancel()`.
 
 ### denoise
 
@@ -1346,13 +1602,11 @@ public function describe( Audio $audio, ?string $lang = null, array $options = [
 * Meta
 * Mistral
 * OpenAI
-* Openrouter
+* OpenRouter
 
-Google Gemini uploads audio files larger than 14 MiB to its Files API first (deleted by Gemini
-after 48 hours) and returns the description when Gemini has processed the audio. The provider
-object uploads each file object only once, so keep it to describe the same audio several times.
-Waiting for the processing stops after the `poll_timeout` of the provider configuration (900 seconds
-by default, `0` disables the deadline).
+Google Gemini uploads audio files larger than 14 MiB to its Files API (deleted after 48 hours)
+and waits until they are processed. Each file object is uploaded once per provider object, so
+reuse the provider to describe the same audio several times.
 
 ### resume
 
@@ -1396,7 +1650,7 @@ if( $audio->ready() ) {
 AudioPod transcriptions resume as a `TextResponse`, so use `text()` and `structured()`
 instead of `stream()` for job IDs of `transcribe()`.
 
-See the video [resume()](#resume-2) method for a complete queue job example.
+See [Asynchronous jobs](#asynchronous-jobs) for a complete queue job example.
 
 ### revoice
 
@@ -1438,12 +1692,14 @@ public function speak( string $text, ?string $voice = null, array $options = [] 
 * [Azure](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech#convert-text-to-speech)
 * [Deepgram](https://developers.deepgram.com/reference/text-to-speech/speak-request)
 * [ElevenLabs](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)
-* [fal](https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/api) (any fal endpoint via `model()`)
+* [fal](https://fal.ai/models/elevenlabs/tts/eleven-v4/api) (any fal endpoint via `model()`)
 * Groq
 * [Hydracept](https://docs.hydracept.com)
 * [Murf](https://murf.ai/api/docs/api-reference/text-to-speech/stream)
-* [OpenAI](https://platform.openai.com/docs/api-reference/audio/createSpeech)
-* Openrouter
+* [OpenAI](https://developers.openai.com/api/docs/guides/audio-chat-completions)
+* OpenRouter
+
+*Note: OpenAI speaks the text with `gpt-audio-1.5` via Chat Completions, as its speech models shut down on 2027-01-06. Supported options are `instructions` for the speaking style and `response_format` with `mp3` (default), `wav`, `flac`, `opus` or `pcm`. Describe the speed in `instructions` instead of using the `speed` option.*
 
 ### synthesize
 
@@ -1462,7 +1718,7 @@ ignores the rest. Provider-native options can be supplied in the same array.
 
 **Supported options:**
 
-* [fal](https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/api) (any fal endpoint via `model()`)
+* [fal](https://fal.ai/models/elevenlabs/sound-effects/v3/api) (any fal endpoint via `model()`)
 * [Hydracept](https://docs.hydracept.com)
 
 **Example:**
@@ -1502,23 +1758,15 @@ public function transcribe( Audio $audio, ?string $lang = null, array $options =
 * [Meta Muse Voice Transcribe](https://dev.meta.ai/docs/api-reference/voice/transcribe)
 * [Mistral](https://docs.mistral.ai/api/endpoint/audio/transcriptions)
 * [OpenAI](https://platform.openai.com/docs/api-reference/audio/createTranscription)
-* Openrouter
+* OpenRouter
 * [Z.AI](https://docs.z.ai/api-reference/audio/audio-transcriptions)
 
-*Note: Meta audio transcriptions only support mono 16-bit PCM WAV files at 16 or 24 kHz up to 10 minutes; `$lang` is mapped to the language name used by `languageBias`.*
+**Provider notes:**
 
-*Note: Z.AI audio transcriptions currently support only mono (single-channel) input files.*
-
-Azure uses the regional endpoint `https://{region}.api.cognitive.microsoft.com` of the
-`region` passed in the configuration (default: `eastus`). Use the endpoint of your Speech resource as
-`url` instead if required:
-
-```php
-Prisma::audio()->using( 'azure', [
-    'api_key' => 'xxx',
-    'url' => 'https://myres.cognitiveservices.azure.com',
-] );
-```
+* Azure: see [Provider settings](#provider-settings) for endpoints
+* Meta: mono 16-bit PCM WAV at 16 or 24 kHz, up to 10 minutes; `$lang` is mapped to the `languageBias` name
+* OpenAI: `gpt-transcribe` returns no timestamped segments; use Groq or OpenRouter (segments), Deepgram (sentences) or ElevenLabs (words) for timestamps
+* Z.AI: mono input files only
 
 ## Image API
 
@@ -1526,9 +1774,9 @@ Most methods require an image object as input which contains a reference to the 
 should be processed. This object can be created by:
 
 ```php
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
-$image = Image::fromUrl( 'https://example.com/image.php', 'image/png' );
+$image = Image::fromUrl( 'https://example.com/image.png', 'image/png' );
 $image = Image::fromLocalPath( 'path/to/image.png', 'image/png' );
 $image = Image::fromBinary( 'PNG...', 'image/png' );
 $image = Image::fromBase64( 'UE5H...', 'image/png' );
@@ -1552,9 +1800,7 @@ $image = Image::fromUrl( 'http://10.0.0.5/image.png' )->withInternalHosts();
 
 The optional third argument of `fromUrl()`, `bool $strict = true`, does the same if `false`.
 
-**Note:** It's best to use **fromUrl()** if possible because all other formats (binary and
-base64) can be derived from the URL content but URLs can't be created from binary/base64
-data.
+*Note: Prefer `fromUrl()` if possible, because binary and base64 data can be derived from URLs but not the other way round.*
 
 ### background
 
@@ -1574,7 +1820,7 @@ public function background( Image $image, string $prompt, array $options = [] ) 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/generateObjectCompositeV3Async)
 * Clipdrop
 * [fal](https://fal.ai/models/fal-ai/bria/background/replace/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/api-reference/api-reference/replace-background-v3#request)
+* [Ideogram](https://developer.ideogram.ai/v2/api-reference/images/replace-background/ideogram-3)
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/ai-backgrounds)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#replace-background) ([masked background](https://www.recraft.ai/docs/api-reference/endpoints#generate-background))
 
@@ -1582,12 +1828,12 @@ public function background( Image $image, string $prompt, array $options = [] ) 
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->background( $image, 'Golden sunset on a caribbean beach' );
 
 $image = $fileResponse->binary();
@@ -1621,9 +1867,7 @@ Prisma::image()
     ->cancel( $jobId );
 ```
 
-Adobe throws a `BadRequestException` for finished jobs and a `NotFoundException` for
-jobs that were already canceled. See the video [cancel()](#cancel-1) method for
-details about the exceptions.
+See [Asynchronous jobs](#asynchronous-jobs) for errors and ownership checks.
 
 ### describe
 
@@ -1643,23 +1887,31 @@ public function describe( Image $image, ?string $lang = null, array $options = [
 * [fal](https://fal.ai/models/openrouter/router/vision/api) (any OpenRouter vision model via the `model` option)
 * Google Gemini
 * Groq
-* [Ideogram V4](https://developer.ideogram.ai/api-reference/describe-prompts/describe-v4)
+* [Ideogram V4](https://developer.ideogram.ai/v2/api-reference/images/describe/ideogram-4)
 * OpenAI
-* Openrouter
+* OpenRouter
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $textResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->describe( $image, 'de' );
 
 $text = $textResponse->text();
+```
+
+fal `describe()` and `recognize()` use its OpenRouter vision endpoint, so the `model` option selects the LLM (default: `google/gemini-3.8-flash`):
+
+```php
+Prisma::image()
+    ->using( 'fal', ['api_key' => 'xxx'] )
+    ->describe( Image::fromUrl( 'https://example.com/image.png' ), 'en', ['model' => 'anthropic/claude-sonnet-5'] );
 ```
 
 ### detext
@@ -1678,19 +1930,19 @@ public function detext( Image $image, array $options = [] ) : FileResponse
 
 * Clipdrop
 * [fal](https://fal.ai/models/fal-ai/image-editing/text-removal/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/api-reference/tools/layerize-text-v3#request)
+* [Ideogram](https://developer.ideogram.ai/v2/api-reference/layerize/ideogram-3)
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/ai-text-removal)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->detext( $image );
 
 $image = $fileResponse->binary();
@@ -1716,21 +1968,20 @@ to remove.
 
 * [Clipdrop](https://clipdrop.co/apis/docs/cleanup)
 * [fal](https://fal.ai/models/fal-ai/bria/eraser/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/api-reference/tools/remove-object#request)
+* [Ideogram](https://developer.ideogram.ai/v2/api-reference/remove-object/ideogram-1)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#erase-region)
-* [StabilityAI](https://platform.stability.ai/docs/api-reference#tag/Edit/paths/~1v2beta~1stable-image~1edit~1erase/post)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 $mask = Image::fromBinary( 'PNG...' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->erase( $image, $mask );
 
 $image = $fileResponse->binary();
@@ -1749,74 +2000,54 @@ public function imagine( string $prompt, array $images = [], array $options = []
 * @param **array&#60;string, mixed&#62;** `$options` Provider specific options
 * @return **FileResponse** Response file
 
+The `size` option works for all providers except fal and Clipdrop. Pass `"WIDTHxHEIGHT"`, an aspect
+ratio like `"16:9"` (about one megapixel) or a list of them in the order of preference:
+
+* Providers with fixed sizes get the closest aspect ratio of the same orientation, then the closest pixel count, e.g. `1536x1024` for `16:9` with OpenAI
+* Providers accepting any size get the size if it's within their limits
+* If no entry fits, the option is dropped and the provider uses its default size
+
+Prisma converts the size to the provider format, e.g. `1664*928` for Alibaba or `aspect_ratio` for
+Replicate. Native values like `"auto"` are passed unchanged:
+
+```php
+Prisma::image()
+    ->using( 'gemini', ['api_key' => 'xxx'] )
+    ->imagine( 'A watercolor lighthouse at dusk', [], ['size' => ['1536x1024', '1792x1024']] );
+
+Prisma::image()
+    ->using( 'openai', ['api_key' => 'xxx'] )
+    ->imagine( 'A watercolor lighthouse at dusk', [], ['size' => '16:9'] );
+```
+
 **Supported options:**
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/firefly_image_v5_generate_async_v4) ([Image3/4](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/generateImagesV3Async))
 * [Alibaba Qwen/Wan/Z-Image](https://www.alibabacloud.com/help/en/model-studio/qwen-image-api)
 * [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-3-5-large.html)
-* [Black Forest Labs](https://docs.bfl.ai/api-reference/models/generate-or-edit-an-image-with-flux2-[pro])
+* [Black Forest Labs](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1)
 * Clipdrop
 * [fal FLUX.2](https://fal.ai/models/fal-ai/flux-2/api) ([Editing](https://fal.ai/models/fal-ai/flux-2/edit/api), any fal endpoint via `model()`)
 * [Google Gemini](https://ai.google.dev/gemini-api/docs/image-generation#optional_configurations)
 * [Hydracept](https://docs.hydracept.com)
-* [Ideogram V4](https://developer.ideogram.ai/api-reference/generate-images/generate-v4) ([V3 fallback for reference and style options](https://developer.ideogram.ai/api-reference/generate-images/generate-v3))
+* [ImagineArt](https://platform.imagine.art/docs)
+* [Ideogram 4.6](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-4-6) ([V3 fallback for reference and style options](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-3))
 * [Meta Muse Image](https://dev.meta.ai/docs/api-reference/images/create-image) ([Editing](https://dev.meta.ai/docs/api-reference/images/edit-image))
 * [ModelsLab](https://docs.modelslab.com/image-generation/community-models/text2img)
 * [OpenAI Dall-e-2](https://platform.openai.com/docs/guides/image-generation?image-generation-model=dall-e-2#customize-image-output)
 * [OpenAI Dall-e-3](https://platform.openai.com/docs/guides/image-generation?image-generation-model=dall-e-3#customize-image-output)
 * [OpenAI GPT image 1](https://platform.openai.com/docs/guides/image-generation?image-generation-model=gpt-image-1#customize-image-output)
-* OpenAI GPT image 2 (default)
-* Openrouter
+* OpenAI GPT image 2.6 (default)
+* OpenRouter
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/create-any-image)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#generate-image)
-* [Replicate](https://replicate.com/docs/topics/predictions/create-a-prediction)
-* [StabilityAI Core](https://platform.stability.ai/docs/api-reference#tag/Generate/paths/~1v2beta~1stable-image~1generate~1core/post)
-* [StabilityAI Stable Diffusion 3.5](https://platform.stability.ai/docs/api-reference#tag/Generate/paths/~1v2beta~1stable-image~1generate~1sd3/post)
-* [StabilityAI Ultra](https://platform.stability.ai/docs/api-reference#tag/Generate/paths/~1v2beta~1stable-image~1generate~1ultra/post)
+* [Replicate FLUX.2 klein](https://replicate.com/black-forest-labs/flux-2-klein-4b/api) (any Replicate model via `model()`)
 * [xAI Grok Image](https://docs.x.ai/docs/guides/image-generations) ([Multi-image editing](https://docs.x.ai/developers/model-capabilities/images/multi-image-editing))
 * [Z.AI](https://docs.z.ai/api-reference/image/generate-image)
 
-fal hosts hundreds of models, so each method uses a default endpoint and `model()` selects
-any other compatible fal endpoint. Prisma maps the prompt and images only and passes all
-options to the endpoint unchanged, so use the input fields documented on the model page.
-Files without URL larger than 5 MiB are uploaded to the
-fal storage first instead of being sent as data URI. The provider object uploads each file object
-only once, so keep it to process the same large file several times. Behind an API gateway, `url` replaces the
-queue host (`https://queue.fal.run`), `rest_url` the storage host (`https://rest.fal.ai`) and
-`run_url` the host of the text models (`https://fal.run`):
-
-```php
-Prisma::image()
-    ->using( 'fal', ['api_key' => 'xxx'] )
-    ->model( 'fal-ai/nano-banana-pro' )
-    ->imagine( 'A watercolor lighthouse at dusk', [], ['aspect_ratio' => '16:9'] );
-```
-
-The fal `describe()` and `recognize()` methods queue a request at the OpenRouter vision endpoint
-of fal and poll its result, but the text response can't be resumed. As `model()` selects the fal endpoint, the
-`model` option selects the LLM (default: `google/gemini-3.8-flash`):
-
-```php
-Prisma::image()
-    ->using( 'fal', ['api_key' => 'xxx'] )
-    ->describe( Image::fromUrl( 'https://example.com/image.png' ), 'en', ['model' => 'anthropic/claude-sonnet-5'] );
-```
-
-Hydracept jobs belong to the `project_id` passed in the configuration and are polled for up to
-900 seconds by default; set `poll_timeout` to another number of seconds or `0` to disable the
-deadline. This applies to Hydracept audio and video jobs too:
-
-```php
-Prisma::image()->using( 'hydracept', [
-    'api_key' => 'xxx',
-    'project_id' => 'proj-1',
-    'poll_timeout' => 300,
-] );
-```
-
 *Note: Bedrock uses Stable Diffusion 3.5 Large in `us-west-2` by default, the only region offering Stability text to image models. A `url` in the configuration replaces it, also for the other Bedrock image methods, which use `us-east-1` otherwise.*
 
-*Note: The Hydracept `billingMode`, `credentialSource`, `executionPreference` and `maximumCharge` options control billing and execution of a job, so don't pass end-user input to them unfiltered.*
+*Note: ImagineArt uses `imagineart-2.0` (`imagineart-2.0-edit` with reference images); other models can be set by `model()`, e.g. `imagineart-1.5-pro` for the `style` option. Prisma maps `size` to `1:1`, `16:9` or `9:16` and passes `aspect_ratio`, `style` and `resolution` unchanged. Reference images must be public HTTPS URLs.*
 
 **Example:**
 
@@ -1824,64 +2055,46 @@ Prisma::image()->using( 'hydracept', [
 use Aimeos\Prisma\Prisma;
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->imagine( 'Futuristic robot looking at a dashboard' );
 
 $image = $fileResponse->binary();
 ```
 
-Ideogram supports generating PNG images with transparency using `transparent => true`:
+Ideogram generates PNG images with transparent background for `imagine()` and `repaint()` using
+[Ideogram 4.6](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-4-6) and `transparent => true`:
 
 ```php
 $fileResponse = Prisma::image()
     ->using( 'ideogram', ['api_key' => 'xxx'] )
     ->imagine( 'A watercolor sunflower', [], [
         'transparent' => true,
-        'aspect_ratio' => '1x1',
-        'output_resolution' => '2K',
+        'quality' => 'high',
+        'size' => '1:1',
     ] );
 ```
 
-This selects [Ideogram V4 transparent generation](https://developer.ideogram.ai/api-reference/generate-images/generate-transparent-v4).
-Supported options are `aspect_ratio` (including `AUTO`), `output_resolution` (`1K`, `2K`, `4K`, or `8K`),
-`rendering_speed` (`TURBO`, `DEFAULT`, or `QUALITY`), and `enable_copyright_detection`.
-Use `output_resolution` for the output size; the ordinary `resolution` option is unavailable on this endpoint.
-Reference images and other options, including V3 style controls and `seed`, throw `BadRequestException` when
-`transparent` is true. To use reference images, generate normally and then call `isolate()` on the result.
-Omitting `transparent` or setting it to false keeps the existing V4/V3 routing.
+Supported options are then `size` (`source` keeps the input size for `repaint()`), `quality` (`very_low`, `low`,
+`medium` or `high`), `magic_prompt`, `seed` and `enable_copyright_detection`. Reference images and other options
+throw a `BadRequestException`; generate normally and call `isolate()` on the result instead.
 
-Ideogram V4 generation also supports `async => true`, independently of `transparent`.
-Omitting `async` or setting it to false keeps synchronous behavior. Both modes return a `FileResponse`.
-The async routes are [V4 generation](https://developer.ideogram.ai/api-reference/generate-images/generate-v4-async)
-and [V4 transparent generation](https://developer.ideogram.ai/api-reference/generate-images/generate-transparent-v4-async),
-with the same generation options as their synchronous counterparts.
+With `async => true`, Ideogram `imagine()` returns immediately and polls its
+[generation](https://developer.ideogram.ai/v2/api-reference/generations/get-generation) when the file is accessed,
+so several images can be generated at the same time. `background()` and `erase()` are always asynchronous,
+other methods throw a `BadRequestException` for `async`:
 
 ```php
-$provider = Prisma::image()->using( 'ideogram', [
-    'api_key' => 'xxx',
-    'poll_timeout' => 300,
-] );
+$provider = Prisma::image()->using( 'ideogram', ['api_key' => 'xxx'] );
 
-// Submit both jobs before accessing their files so generation can overlap.
 $first = $provider->imagine( 'A watercolor landscape', [], ['async' => true] );
 $second = $provider->imagine( 'A sunflower sticker', [], ['async' => true, 'transparent' => true] );
 
-$generationId = $first->meta()['generation_id']; // Available immediately after submission
-$ready = $first->ready(); // One status request; no polling loop or sleep
-$landscape = $first->binary(); // Waits for completion if needed, then downloads the image
+$generationId = $first->meta()['generation_id']; // available immediately
+$landscape = $first->binary(); // waits for completion
 $sticker = $second->binary();
 ```
 
-Each response polls its own [generation ID](https://developer.ideogram.ai/api-reference/generate-images/get-generation).
-File access, including `url()`, `first()`, `files()`, and iteration, waits for completion; completed responses do not poll again.
-Submissions and individual status requests still use blocking HTTP. Waiting polls every two seconds, with a default
-900-second deadline. Configure `poll_timeout` in the provider configuration in seconds; `0` disables the deadline.
-Failed generations, generations without images and submissions without a generation ID throw `FailedException`, malformed responses and polling timeouts throw `PrismaException`.
-To continue polling in another process, e.g. a queue job, see [resume()](#resume-1).
-Completed metadata includes the generation ID, status, image metadata, and usage cost when supplied by Ideogram.
-
-`async => true` throws `BadRequestException` for requests that require V3 reference/style options and for methods
-other than `imagine()`, including `repaint()` with or without transparency. These calls are rejected before submission.
+See [Asynchronous jobs](#asynchronous-jobs) for polling, timeouts and errors.
 
 ### inpaint
 
@@ -1906,25 +2119,24 @@ to edit.
 * [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/stable-image-services.html#stable-image-services-8)
 * [Black Forest Labs](https://docs.bfl.ai/api-reference/models/generate-an-image-with-flux1-fill-[pro]-using-an-input-image-and-mask)
 * [fal](https://fal.ai/models/fal-ai/flux-pro/v1/fill/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/api-reference/api-reference/edit-v3#request)
+* [Ideogram](https://developer.ideogram.ai/v2/api-reference/inpaint/ideogram-3)
 * [OpenAI Dall-e-2](https://platform.openai.com/docs/guides/image-generation?image-generation-model=dall-e-2#customize-image-output)
 * [OpenAI Dall-e-3](https://platform.openai.com/docs/guides/image-generation?image-generation-model=dall-e-3#customize-image-output)
 * [OpenAI GPT image 1](https://platform.openai.com/docs/guides/image-generation?image-generation-model=gpt-image-1#customize-image-output)
-* OpenAI GPT image 2 (default)
+* OpenAI GPT image 2.6 (default)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#image-inpainting)
-* [StabilityAI](https://platform.stability.ai/docs/api-reference#tag/Edit/paths/~1v2beta~1stable-image~1edit~1inpaint/post)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 $mask = Image::fromBinary( 'PNG...' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->inpaint( $image, $mask, 'add a pink flamingo' );
 
 $image = $fileResponse->binary();
@@ -1944,25 +2156,24 @@ public function isolate( Image $image, array $options = [] ) : FileResponse
 
 **Supported options:**
 
+* [API4AI](https://api4.ai/moving-from-remove-bg-api)
 * [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/stable-image-services.html)
 * [Clipdrop](https://clipdrop.co/apis/docs/remove-background)
 * [fal](https://fal.ai/models/fal-ai/birefnet/v2/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/api-reference/tools/remove-background#request)
+* [Ideogram](https://developer.ideogram.ai/v2/api-reference/remove-background/ideogram-1)
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/hd-background-removal)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#remove-background)
-* [RemoveBG](https://www.remove.bg/api#api-reference)
-* [StabilityAI](https://platform.stability.ai/docs/api-reference#tag/Edit/paths/~1v2beta~1stable-image~1edit~1remove-background/post)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->isolate( $image );
 
 $image = $fileResponse->binary();
@@ -1985,33 +2196,24 @@ public function recognize( Image $image, array $options = [] ) : TextResponse;
 * [Azure](https://learn.microsoft.com/en-us/rest/api/computervision/image-analysis/analyze-image)
 * [fal](https://fal.ai/models/openrouter/router/vision/api) (any OpenRouter vision model via the `model` option)
 * [Mistral](https://docs.mistral.ai/api/endpoint/ocr#operation-ocr_v1_ocr_post)
-* Openrouter
+* OpenRouter
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $textResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->recognize( $image );
 
 $text = $textResponse->text();
 ```
 
-Azure uses the regional endpoint `https://{region}.api.cognitive.microsoft.com` of the
-`region` passed in the configuration (default: `eastus`). Use the endpoint of your Vision
-resource as `url` instead if required:
-
-```php
-Prisma::image()->using( 'azure', [
-    'api_key' => 'xxx',
-    'url' => 'https://myres.cognitiveservices.azure.com',
-] );
-```
+*Note: For Azure endpoints, see [Provider settings](#provider-settings).*
 
 ### relocate
 
@@ -2029,21 +2231,21 @@ public function relocate( Image $image, Image $bgimage, array $options = [] ) : 
 **Supported options:**
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/preciseComposite) ([adaptive](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/adaptiveComposite))
+* [API4AI](https://api4.ai/moving-from-remove-bg-api)
 * [fal](https://fal.ai/models/fal-ai/bria/background/replace/api) (any fal endpoint via `model()`)
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/static-background)
-* [RemoveBG](https://www.remove.bg/api#api-reference)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 $bgimage = Image::fromUrl( 'https://example.com/background.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->relocate( $image, $bgimage );
 
 $image = $fileResponse->binary();
@@ -2065,12 +2267,12 @@ public function repaint( Image $image, string $prompt, array $options = [] ) : F
 **Supported options:**
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/firefly_image_v5_generate_async_v4)
-* [Black Forest Labs](https://docs.bfl.ai/flux_2/flux2_image_editing)
+* [Black Forest Labs](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1)
 * [fal](https://fal.ai/models/fal-ai/flux-pro/kontext/api) (any fal endpoint via `model()`)
 * [Google Gemini](https://ai.google.dev/gemini-api/docs/image-generation#optional_configurations)
-* [Ideogram V4](https://developer.ideogram.ai/api-reference/edit-images/remix-v4) ([V3 fallback for reference and style options](https://developer.ideogram.ai/api-reference/edit-images/remix-v3))
+* [Ideogram 4.6](https://developer.ideogram.ai/v2/api-reference/images/remix/ideogram-4-6) ([V3 fallback for reference and style options](https://developer.ideogram.ai/v2/api-reference/images/remix/ideogram-3))
 * [Meta Muse Image](https://dev.meta.ai/docs/api-reference/images/edit-image)
-* Openrouter
+* OpenRouter
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/edit-with-ai)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#image-to-image)
 * [xAI](https://docs.x.ai/developers/model-capabilities/images/editing)
@@ -2079,18 +2281,16 @@ public function repaint( Image $image, string $prompt, array $options = [] ) : F
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
-    ->repaint( $image, 'Use a van Goch style', ['transparent' => true] );
+    ->using( '<provider>', ['api_key' => 'xxx'] )
+    ->repaint( $image, 'Use a van Gogh style' );
 
 $image = $fileResponse->binary();
 ```
-
-Transparent output is only supported by a few providers.
 
 ### resume
 
@@ -2109,7 +2309,8 @@ public function resume( string $jobId ) : FileResponse
 * Black Forest Labs: The job ID is the polling URL and must be an HTTPS URL of `api.bfl.ai` or a regional host like `api.eu1.bfl.ai`
 * fal: The job ID is the response URL of the `queue.fal.run` HTTPS host or the configured API host
 * Hydracept: The job ID is the Hydracept job ID
-* Ideogram: Only for `imagine()` with the `async` option
+* Ideogram: For `imagine()` with the `async` option, `background()` and `erase()`
+* ImagineArt: The job ID is the ImagineArt generation ID
 * ModelsLab: Only for queued generations; the job ID is the fetch URL of the `modelslab.com` HTTPS host or the configured API host
 * Replicate: Only for predictions not finished while the request was open; the job ID is the prediction URL of the `api.replicate.com` HTTPS host or the configured API host
 
@@ -2135,9 +2336,8 @@ if( $image->ready() ) {
 }
 ```
 
-ModelsLab and Replicate return images directly if they finish fast enough. Then,
-`jobId()` is NULL and the response is ready, so check `jobId()` before resuming.
-See the video [resume()](#resume-2) method for a complete queue job example.
+ModelsLab and Replicate return images directly if they finish fast enough; then `jobId()`
+is NULL. See [Asynchronous jobs](#asynchronous-jobs) for a complete queue job example.
 
 ### uncrop
 
@@ -2162,18 +2362,17 @@ public function uncrop( Image $image,  int $top, int $right, int $bottom, int $l
 * Clipdrop
 * [fal](https://fal.ai/models/fal-ai/bria/expand/api) (any fal endpoint via `model()`)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#image-outpainting)
-* [StabilityAI](https://platform.stability.ai/docs/api-reference#tag/Edit/paths/~1v2beta~1stable-image~1edit~1outpaint/post)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->uncrop( $image, 100, 200, 0, 50 );
 
 $image = $fileResponse->binary();
@@ -2197,21 +2396,20 @@ public function upscale( Image $image, int $factor, array $options = [] ) : File
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/preciseUpsamplerV3Async)
 * Clipdrop
 * [fal](https://fal.ai/models/fal-ai/seedvr/upscale/image/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/api-reference/api-reference/upscale#request)
+* [Ideogram](https://developer.ideogram.ai/v2/api-reference/upscale/auto) (factor 2, 4 or 8)
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/preview-ai-upscale)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#crisp-upscale) ([creative upscale](https://www.recraft.ai/docs/api-reference/endpoints#creative-upscale))
-* [StabilityAI](https://platform.stability.ai/docs/api-reference#tag/Upscale)
 
 **Example:**
 
 ```php
 use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
+use Aimeos\Prisma\Files\Image;
 
 $image = Image::fromUrl( 'https://example.com/image.png' );
 
 $fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
+    ->using( '<provider>', ['api_key' => 'xxx'] )
     ->upscale( $image, 4 );
 
 $image = $fileResponse->binary();
@@ -2235,139 +2433,10 @@ public function vectorize( array $images, ?int $size = null, array $options = []
 * [Alibaba](https://www.alibabacloud.com/help/en/model-studio/multimodal-embedding-api-reference)
 * Bedrock
 * [Cohere](https://docs.cohere.com/reference/embed#request)
-* Openrouter
+* OpenRouter
 * [VoyageAI](https://docs.voyageai.com/reference/multimodal-embeddings-api)
 
 **Example:**
 
 ```php
-use Aimeos\Prisma\Prisma;
-use \Aimeos\Prisma\Files\Image;
-
-$images = [
-    Image::fromUrl( 'https://example.com/image.png' ),
-    Image::fromUrl( 'https://example.com/image2.png' ),
-];
-
-$vectorResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'])
-    ->vectorize( $images, 512 );
-
-$vectors = $vectorResponse->vectors();
-```
-
-## Text API
-
-### decide
-
-Answers typed questions about the given state with probabilities instead of generated text,
-e.g. yes/no questions, choices between options or ratings along levels.
-
-```php
-public function decide( string|array $state, array $questions, array $options = [] ) : DecisionResponse
-```
-
-* @param **string&#124;array&#60;int&#124;string, mixed&#62;** `$state` Text or structured data (e.g. chat logs, records) to evaluate
-* @param **array&#60;string, array&#60;string, mixed&#62;&#62;** `$questions` Map of question ID to question definition in the provider format
-* @param **array&#60;string, mixed&#62;** `$options` Provider specific options
-* @return **DecisionResponse** One typed answer per question ID
-
-Ask all questions about the same state in one call so the state is only sent once.
-The answers are probabilistic decisions, so check `confidence()` or the probabilities
-before acting on consequential answers. Pin a versioned model instead of an alias if
-you tuned thresholds for a specific model version.
-
-**Question formats:**
-
-* [TypeSafe](https://docs.typesafe.ai/api#question-types): `noul` (yes/no, value is the probability of yes), `choice` (one of up to 255 options) and `score` (rating along 2 to 10 ordered levels)
-
-**Example:**
-
-```php
-use Aimeos\Prisma\Prisma;
-
-$response = Prisma::text()
-    ->using( 'typesafe', ['api_key' => 'xxx'] )
-    ->ensure( 'decide' )
-    ->decide( 'Help! My payouts have been failing for 3 days.', [
-        'urgent' => ['type' => 'noul', 'instructions' => 'Does this convey urgency?'],
-        'team' => ['type' => 'choice', 'instructions' => 'Which team should handle this?', 'criteria' => [
-            'billing' => 'Payments, invoicing, refunds',
-            'technical' => 'Bugs, outages, integrations',
-        ]],
-        'anger' => ['type' => 'score', 'instructions' => 'How frustrated is the customer?', 'criteria' => [
-            'Calm', 'Frustrated', 'Very angry'
-        ]],
-    ] );
-
-$team = $response->answer( 'team' );
-
-if( $team->confidence() > 0.7 ) {
-    route( $team->value() ); // 'billing'
-}
-```
-
-### stream
-
-Generate text from the given prompt and stream it in text chunks. The returned `TextResponse` is backed by a live stream: iterate `TextResponse::stream()` to consume each chunk as it arrives. The text accessors (`text()`, `texts()`, `first()`, `output()`) and iterating the response drain the stream for you, so you can also ignore the live chunks and use the response like a non-streamed one. Streaming uses the provider's streaming variant of [write()](#write), with the same tools, system prompts, [conversation history](#withmessages) and options. Mistral with provider tools runs its Agents API eagerly and then yields the complete answer as one chunk.
-
-> **Consume the stream before reading body metadata.** `usage()`, `steps()`, `meta()`, `citations()`, `reason()` and `structured()` are only populated **after** the stream has been consumed - either iterate `stream()` to completion or call one of the text accessors first (e.g. `text()`/`output()`). Read before the stream is drained, they return empty/default values. `rateLimit()` is the exception: it comes from the response headers and is available immediately, as are HTTP/auth errors, which surface from the `stream()` call itself rather than during iteration.
-
-```php
-public function stream( string $prompt, array $files = [], array $options = [] ) : TextResponse
-```
-
-* @param **string** `$prompt` Input prompt for text generation
-* @param **array&#60;int, File&#62;** `$files` Files for multimodal input (images, audio, documents)
-* @param **array&#60;string, mixed&#62;** `$options` Provider specific options
-* @return **TextResponse** Streamed response text
-
-Iterating `$response->stream()` yields:
-
-* a **string** for every streamed text delta, and
-* a **Step** for every executed tool call - once before it runs (`done() === false`) and once after it completed (`done() === true`). A tool rejected because of its call limit, invalid arguments or denied approval is not executed and is reported once (completed).
-
-> The stream is single-pass and the same `Step` instance is reused for both notifications, so read `done()` / `result()` **inside** the loop (a stored reference reflects the final state).
-
-**Supported providers:**
-
-* [Alibaba](https://www.alibabacloud.com/help/en/model-studio/model-api-reference/)
-* [Anthropic](https://docs.anthropic.com/en/api/messages-streaming)
-* [Azure](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/latest#create-chat-completion)
-* [Deepseek](https://api-docs.deepseek.com/api/create-chat-completion)
-* [fal](https://fal.ai/models/openrouter/router/openai/v1/chat/completions/api)
-* [Google Gemini](https://ai.google.dev/gemini-api/docs/text-generation)
-* [Groq](https://console.groq.com/docs/text-chat)
-* [Kimi](https://platform.kimi.ai/docs/guide/utilize-the-streaming-output-feature-of-kimi-api)
-* [Meta](https://dev.meta.ai/docs/protocols/chat-completions)
-* [Mistral](https://docs.mistral.ai/api/#tag/chat/operation/chat_completion_v1_chat_completions_post)
-* [Ollama](https://github.com/ollama/ollama/blob/main/docs/openai.md)
-* [OpenAI](https://platform.openai.com/docs/api-reference/responses-streaming)
-* [Openrouter](https://openrouter.ai/docs/api-reference/streaming)
-* [Perplexity](https://docs.perplexity.ai/docs/agent-api/output-control)
-* [Requesty](https://docs.requesty.ai/features/streaming)
-* [xAI](https://docs.x.ai/api/endpoints#chat-completions)
-* Vertexai
-* Z.AI
-
-**Example:**
-
-```php
-use Aimeos\Prisma\Prisma;
-
-$textResponse = Prisma::text()
-    ->using( 'openai', ['api_key' => 'xxx'] )
-    ->ensure( 'stream' )
-    ->stream( 'Summarize the benefits of renewable energy' );
-
-foreach( $textResponse->stream() as $delta ) {
-    echo $delta; // print each text chunk as it arrives
-}
-
-$full = $textResponse->output(); // all collected text, including text across tool-loop steps
-$usage = $textResponse->usage(); // token usage
-```
-
-**Multi-turn conversation:**
-
-Pass the earl
+u

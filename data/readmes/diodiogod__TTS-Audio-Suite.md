@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.3.0
+# TTS Audio Suite v6.3.1
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -280,7 +280,7 @@ OpenBMB’s **VoxCPM2** generates 48 kHz speech in 30 languages. Clone a speaker
 
 You can also **train and load VoxCPM2 LoRAs** in ComfyUI. The same engine supports VoxCPM1.5 and 0.5B for older cloning workflows.
 
-[Try the four previews](example_workflows/VoxCPM2%20Engine%20Integration.json) · [Switch instructions and guidance](docs/PARAMETER_SWITCHING_GUIDE.md#voxcpm2) · [Train a LoRA](example_workflows/VoxCPM2%20LoRA%20🎓%20Model%20Training.json)
+[Try the four previews](example_workflows/VoxCPM2%20Engine%20Integration.json) · [Compare negative guidance](#voxcpm2-guidance) · [Train a LoRA](example_workflows/VoxCPM2%20LoRA%20🎓%20Model%20Training.json)
 
 </details>
 
@@ -1072,7 +1072,22 @@ The suite automatically maps the selected architecture to the correct official c
 
 In VoxCPM2 Text and SRT, use `[Alice|instruction:barely whispering] Is anyone there? [Bob] Just me.` Alice's direction replaces **voice_instruction** for her segment. Bob uses the engine default. Use `[instruction:quietly amused]` for the narrator. Instructions can share a tag with `cfg`, `num_steps` and `seed`. Keep brackets and pipes out of the direction itself. Legacy models reject instructions.
 
-**Experimental negative guidance (VoxCPM2 only)** is a TTS Audio Suite extension. Try `[Alice|negative:robotic voice|negative_strength:0.25]` with CFG 2 and **optimize** off. Active guidance uses reference audio without the transcript, takes extra time and memory, and can trade clarity for expression. A blank negative prompt or strength 0 disables it. [Compare guided and stock delivery](docs/PARAMETER_SWITCHING_GUIDE.md#voxcpm2).
+**Reuse a designed speaker.** Set a second VoxCPM2 engine to **Voice Design** and connect it to **🎨 Voice Designer**. Supply a description and a reference script. Connect its **opt_narrator** output to Text or SRT on the original **Text to Speech** engine. See previews 03 and 04 in the [integration workflow](example_workflows/VoxCPM2%20Engine%20Integration.json).
+
+#### VoxCPM2 guidance
+
+**Experimental negative guidance** is a TTS Audio Suite extension, not an official OpenBMB feature. Set `negative_prompt` to qualities you want to discourage and try `negative_strength` at 0.25. The blend changes how speech is generated; it does not filter recorded noise. Some wording can improve expression at the expense of clarity or word accuracy.
+
+Compare the same line with and without guidance in Text or SRT. Set **optimize** off, use CFG above 1 and at least two steps:
+
+```text
+[Alice|instruction:calm|negative:robotic, metallic voice|negative_strength:0.25|cfg:2|steps:10|seed:431] Did you find the tickets?
+[Alice|instruction:calm|negative_strength:0|cfg:2|steps:10|seed:431] Did you find the tickets?
+```
+
+A blank negative prompt or strength 0 (default) disables negative guidance. Active guidance costs extra time and memory. When cloning, a positive instruction or active negative guidance uses the recording without its transcript. Clear both to use Ultimate Cloning with a matching transcript. VoxCPM1.5 and 0.5B do not support these controls.
+
+#### VoxCPM2 LoRA training
 
 VoxCPM2 also supports the official LoRA workflow. Use **📦 VoxCPM2 Dataset Prep** with audio/transcript pairs, optionally connect **🎛️ VoxCPM2 LoRA Config**, then run **🎓 Model Training**. Finished adapters are stored under `models/TTS/voxcpm/loras/` and appear in the engine's LoRA selector after refreshing node definitions. Start with 1–5 steps, batch size 1, and gradient accumulation enabled to measure VRAM before a real run. Exact checkpoint resume and adapter warm-start are supported.
 
@@ -1344,6 +1359,16 @@ To skip the first installation, create this file before installing the suite:
 The UI and installer read the same file. With a custom ComfyUI user directory, use its **__tts_audio_suite** folder. After the suite has loaded, it remembers that location for Manager updates and reinstalls. Before the first installation with a custom user directory, set **TTS_AUDIO_SUITE_USER_DIRECTORY** to that directory in the installer's environment.
 
 </details>
+
+### Releasing TTS models
+
+Use **🧹 Release TTS Models from RAM** under **TTS Audio Suite → Text to Speech** to free RAM and VRAM. It clears the unified TTS model cache and closes its Shared Runtime TTS workers. The next generation reloads its model. Audio.cpp servers have their own stop control.
+
+Connect any output to `signal` to run cleanup after that step. The node passes the value through unchanged, for example **TTS Text → Release TTS Models from RAM → Save Audio**. An unconnected node runs independently, so use it alone for standalone cleanup. API clients can submit this body to `POST /prompt` and wait for the prompt to finish.
+
+```json
+{"prompt": {"1": {"class_type": "ReleaseTTSModelsNode", "inputs": {}}}}
+```
 
 ### Optional audio.cpp setup
 
@@ -1725,9 +1750,4 @@ Your support helps maintain and improve this project for the entire community!
 
 ### 🆕 Unified Workflows (v4.5+)
 
-| Workflow                                    | Description                                      | Features                                                                                                                               | Status                 | Files                                                                                                                                  |
-| ------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Unified 📺 TTS SRT**                      | Universal SRT processing with all TTS engines    | • ChatterBox/F5-TTS/Higgs Audio 2<br>• Multiple timing modes<br>• Multi-character switching<br>• Overlap SRT support                   | ✅ **New in v4.5**      | [📁 JSON](example_workflows/Unified%20📺%20TTS%20SRT.json)                                                                             |
-| **Unified 🔄 Voice Changer**                | Modern voice conversion with multiple engines    | • RVC + ChatterBox VC<br>• Iterative refinement<br>• Real-time conversion                                                              | ✅ **Updated for v4.3** | [📁 JSON](example_workflows/Unified%20🔄%20Voice%20Changer%20-%20RVC%20X%20ChatterBox.json)                                            |
-| **Unified ✏️ ASR Transcribe + SRT Builder** | Modular ASR + subtitle workflow                  | • Granite ASR + Qwen3 ASR examples<br>• Separate transcription and SRT building<br>• Works with the new Text to SRT Builder flow       | ✅ **New in v4.23**     | [📁 JSON](example_workflows/Unified%20✏️%20ASR%20Transcribe%20+%20SRT%20Builder.json)                                                  |
-| **Unified 🌩️ Sound Effects**               | Text-to-sound generation with compatible engines | • MOSS-S
+| Workflow                                    | Description                                      | Features                                                                                                                               | Status                 | Files                                                                                  

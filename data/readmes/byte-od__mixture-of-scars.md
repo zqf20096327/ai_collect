@@ -3,6 +3,7 @@
 **Self-Contained Native C11/SIMD, Apple Metal Zero-Copy & NVIDIA CUDA 80GB (C++20/PTX/WMMA) Stack** — Zero third-party dependencies, zero Python/PyTorch/NumPy in `native/`, zero autograd tape, strictly $O(1)$ associative streaming state ($\Delta\text{bytes} = 0$ as $T \to \infty$), and zero Gaussian initialization.
 
 [![Native CI](https://github.com/byte-od/mixture-of-scars/actions/workflows/native_ci.yml/badge.svg)](https://github.com/byte-od/mixture-of-scars/actions/workflows/native_ci.yml)
+[![Release v7.2.3](https://img.shields.io/badge/Release-v7.2.3-brightgreen)](https://github.com/byte-od/mixture-of-scars/releases/tag/v7.2.3)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25393860.svg)](https://doi.org/10.5281/zenodo.25393860)
 [![Paper 0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25334547.svg)](https://doi.org/10.5281/zenodo.25334547)
 [![Paper 0.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308166.svg)](https://doi.org/10.5281/zenodo.25308166)
@@ -40,13 +41,16 @@ All active scientific codecs, streaming memory engines, GPU training kernels, bi
 
 ## 2. Quick Start (Bare `clang` / `nvcc` + `make` or `CMake`)
 
+> **Want to test `ScarCodec` on your own `.fits`, `.nc`, `.npy`, or `.bin` files in 60 seconds?**
+> See the dedicated **[ScarCodec Scientific Quickstart (`English`)](docs/QUICKSTART_CODEC.md)** · **[Guia Rápido (`Português`)](docs/QUICKSTART_CODEC.pt.md)** (`scar-cli bench-file`, `scar-cli compress`, `cmake --install`, and `pkg-config`).
+
 ### macOS (Apple Silicon — C11 SIMD + Apple Metal Zero-Copy)
 ```bash
 # Build all C11/SIMD libraries, Apple Metal Zero-Copy dylib, CLIs & test binaries
 make -C native all
 
 # Run the complete 5-Gate Verification Suite
-# (Headers C11/C++20, 8x CUDA sm_80 LLVM IR Law-6, Static Audit + DRY Catalog, ASan+UBSan+Alignment, -O3 + Metal)
+# (Headers C11/C++20, 8x CUDA sm_80/sm_89/sm_120 LLVM IR Law-6, Static Audit + DRY Catalog, ASan+UBSan+Alignment, -O3 + Metal)
 zsh .agents/skills/scar-native-engineering/scripts/verify_native_gates.sh --full
 ```
 
@@ -61,7 +65,7 @@ make -C native -j8 cuda
 ```
 
 ### Native CLIs (`native/build/`)
-- **`scar-cli`** — Universal container CLI (`compress`/`decompress`/`gather`/`info` across `.scar v6` 1D/2D `v1/v2/v3`, `--sci2d` with 0-ULP lossless default & `--max-spikes` lossy opt-in, `--nd` `SCARNDv1`, `--zarr` `SZR6 v1/v2`, `.sfield.scar v9`, `.uscar v2`, `.stel`, `.scarshard`, plus `build-v9`, `pack-shard`, `infer`, and `point3d`).
+- **`scar-cli`** — Universal container & scientific benchmark CLI (`bench-file`/`compress`/`decompress`/`gather`/`info` with direct magic-byte `.fits`/`.nc`/`.npy` & raw `.bin` input, `.scar v6` 1D/2D `v1/v2/v3`, `--sci2d` with 0-ULP lossless default & `--max-spikes` lossy opt-in, `--nd` `SCARNDv1`, `--zarr` `SZR6 v1/v2`, `.sfield.scar v9`, `.uscar v2`, `.stel`, `.scarshard`, plus `build-v9`, `pack-shard`, `infer`, and `point3d`).
 - **`scar_lean` (`scar_lean_metal` / `scar_lean_cuda` / `scar_lean_cpu`)** — Native inference, canonical `Tsallis-1.5` `eval`, `bench`, and reference training.
 - **`scar_train`** (`CUDA`) — Autonomous `Scar Lean -> Titan` 80GB GPU trainer (`UVV(8,16)`, `ATLS`, `RRR -> .uscar v2`, `--val-shard`, `--resume`, atomic `best`+`final` export).
 - **`scar-physics-bench`** — Self-contained Physics Lab benchmark & FIPS 180-4 SHA-256 auditor (deterministic `.txt` + verified `SCARTEL1` `.stel` binary telemetry).
@@ -76,7 +80,7 @@ Run locally after fetching the SHA-256-verified archives via `paper_latex/paper1
 make -C native -f Makefile.physics clean gates
 ```
 
-Measured on Apple M2 (`-O3 -ffp-contract=off`, **`20/20` adversarial gates, `47,332` runtime assertions, `0` failures**, `25/25` SHA-256 files active across `16` Classic v2 + `9` Modern Era v3 archives, `0` external shared libraries via `otool -L`):
+Measured on Apple M2 (`-O3 -ffp-contract=off`, **`22/22` adversarial gates, `48,127` runtime assertions, `0` failures**, `25/25` SHA-256 files active across `16` Classic v2 + `9` Modern Era v3 archives, `0` external shared libraries via `otool -L`):
 
 | Subsystem | Benchmark / Domain | Verified Native Result |
 | :--- | :--- | :--- |
@@ -107,7 +111,7 @@ See [`paper_latex/PAPER_ROADMAP.md`](paper_latex/PAPER_ROADMAP.md) for full scop
 - **Paper 0 (Published — Zenodo [`10.5281/zenodo.25334547`](https://doi.org/10.5281/zenodo.25334547)):** Unified Numerical Operators for Finite-Precision Geometry (8 formal theorems, closed-form proofs, `H8` Dead-Zone + `E8-MultiShell`, Noble-8 `sqrt(7)-2`, single-command C11 suite).
 - **Paper 0.1 (Published — Zenodo [`10.5281/zenodo.25308166`](https://doi.org/10.5281/zenodo.25308166)):** Constant-RAM $O(1)$ Continuous Streaming Memory (`ScarPhysicalSCacheO1` + `.uscar v2` `mmap` spillover) across 14 public streaming archives (`SMD`, `SKAB`, `NAB`, `Shuttle`, `MIT-BIH`, `EEG`, `Noto`) and $T=10^7$ horizons.
 - **Paper 1 (Published — Zenodo [`10.5281/zenodo.25297999`](https://doi.org/10.5281/zenodo.25297999)):** Scientific Array Compression (`SC2DSCAR`, `SCARNDv1`, `SZR6 v2`, `Behrens–Scharf` oblique pre-conditioning) across 25 public observatory archives (1992–2026).
-- **Paper 2 / Paper 3 (Planned):** Post-backprop `MoS + SCache` AI training/inference; fail-closed cybersecurity, AEAD crypto-shredding & intrusion detection.
+- **Papers 2a/2b, 3 & 4–7 (Frontiers A–D — In Progress / Planned):** Sovereign post-backprop `MoS + SCache` AI (`Paper 2a`), external `Qwen3-32B` operators (`Paper 2b`), fail-closed cybersecurity & `< 1 ms` AEAD/Woodbury unlearning (`Paper 3`), and Frontiers A–D (`Papers 4–7`: symplectic integrators, federated `SCache`, unified-memory hardware co-design, and general $\alpha \in (1,2]$ Bregman–Tsallis thermodynamics).
 
 ---
 

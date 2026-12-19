@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.7-brightgreen?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-2.8-brightgreen?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
@@ -35,83 +35,72 @@
 
 Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, a verdict on every attacker, and an AI analyst that explains what just happened.**
 
-- **Manager / agent fleet** : Deploy lightweight agents anywhere, manage them from a single hive.
-- **Zero-trust by default** : Every agent talks to the manager over mTLS (ECDSA P-384), enrolled with one-time tokens.
-- **Rule-based scoring** : 14 YAML detection rules rate each IP from 0 to 100 (benign · suspicious · malicious).
+- **Manager / sensor fleet** : Deploy lightweight sensors anywhere, manage them from a single hive.
+- **Zero-trust by default** : Every sensor talks to the manager over mTLS (ECDSA P-384), enrolled with one-time tokens.
+- **Rule-based scoring** : 18 YAML detection rules rate each IP from 0 to 100 (benign · suspicious · malicious).
 - **Inspektor AI** : Optional threat analyst on AWS Bedrock + LangChain; chat with your hive, export PDF briefings. Enabled at install or later with the `inspektor` manager command.
-- **Real-time dashboard** : Live topology, GeoIP map, kill-chains, log search with logical operators, STIX 2.1 export, `Ctrl/⌘+K` command palette.
-- **7 honeypot modules** : Web (Nginx/Apache), SSH, FTP, Telnet, Modbus/ICS, MQTT, plus CVE-specific decoys.
+- **Investigation dashboard** : Attacker profiles with shell session replay and extracted IOCs, keyboard-driven alert triage, server-side search with logical operators, GeoIP map, fleet health, STIX 2.1 export and a `Ctrl/⌘+K` command palette.
+- **8 honeypot modules** : Web (Nginx/Apache), SSH, FTP, Telnet, Modbus/ICS, MQTT, plus CVE decoys: CVE-2026-24061 (Telnet auth bypass) and CVE-2021-41773 / CVE-2021-42013 (Apache path traversal to CGI command execution).
 
 <br>
 
 <details open>
-<summary><strong>📊 Dashboard Overview</strong></summary>
+<summary><strong>📊 Overview</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="935" alt="dashboard-overview" src="https://github.com/user-attachments/assets/a7152b82-eb67-4de3-ad9d-6a20bfe5d414" />
+  <img width="1920" height="935" alt="Overview: KPIs, new alerts, live topology, daily activity" src="docs/screenshots/overview.png" />
 </p>
 </details>
 
 <details>
-<summary><strong>🚨 Rule-Based Alerting</strong></summary>
+<summary><strong>🚨 Alert triage &amp; detection rules</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="936" alt="rule-based-alerting" src="https://github.com/user-attachments/assets/46e526f1-f263-46d7-b90f-1077ec8fb2b3" />
+  <img width="1920" height="935" alt="Alert queue grouped by rule and source, new since last visit" src="docs/screenshots/alerts.png" />
+</p>
+<p align="center">
+  <img width="1920" height="935" alt="Detection rules with severity, score and trigger" src="docs/screenshots/rules.png" />
 </p>
 </details>
 
 <details>
-<summary><strong>📈 Statistics & Charts</strong></summary>
+<summary><strong>🕵️ Attacker profile &amp; session replay</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="934" alt="stats-charts" src="https://github.com/user-attachments/assets/9ad682fb-bd93-4124-974c-a7391d672940" />
+  <img width="1920" height="935" alt="Attacker profile: verdict breakdown, timeline, analyst note, alerts" src="docs/screenshots/attacker-profile.png" />
 </p>
 <p align="center">
-  <img width="1919" height="934" alt="stats-charts-2" src="https://github.com/user-attachments/assets/7db1a9be-3ef9-4cc8-9ec5-0237a215e591" />
-</p>
-<p align="center">
-  <img width="1919" height="935" alt="stats-charts3" src="https://github.com/user-attachments/assets/d907675f-5516-4e1d-a59d-53e94d78f08a" />
-</p>
-<p align="center">
-  <img width="1919" height="937" alt="stats-charts4" src="https://github.com/user-attachments/assets/1aa5f1a2-1a2f-4d6d-a6ba-d8d449bf20ce" />
+  <img width="1920" height="935" alt="Shell session replay with tagged commands, extracted IOCs and credentials" src="docs/screenshots/session-replay.png" />
 </p>
 </details>
 
 <details>
-<summary><strong>🛰️ Agents Management</strong></summary>
+<summary><strong>🌍 Attackers, GeoIP map &amp; insights</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="935" alt="agent-management" src="https://github.com/user-attachments/assets/8fce3966-21c0-4558-9f60-c4ce655bff3e" />
+  <img width="1920" height="935" alt="Attackers list with verdicts, scores and STIX export" src="docs/screenshots/attackers.png" />
+</p>
+<p align="center">
+  <img width="1920" height="935" alt="GeoIP attack origins map" src="docs/screenshots/attack-map.png" />
+</p>
+<p align="center">
+  <img width="1920" height="935" alt="Insights: logins, Modbus writes, most active attackers, countries" src="docs/screenshots/insights.png" />
 </p>
 </details>
 
 <details>
-<summary><strong>🌍 GeoIP Attack Map</strong></summary>
+<summary><strong>🔎 Search</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="934" alt="geoip" src="https://github.com/user-attachments/assets/31a25d91-1f4b-4fed-9d67-570281fdb738" />
-</p>
-<p align="center">
-  <img width="1919" height="935" alt="geoip2" src="https://github.com/user-attachments/assets/044bc2bd-47bf-4b87-9ef3-daf0e61c72cc" />
+  <img width="1920" height="935" alt="Server-side search with logical operators" src="docs/screenshots/search.png" />
 </p>
 </details>
 
 <details>
-<summary><strong>🔎 Search Engine</strong></summary>
+<summary><strong>🛰️ Sensors</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="935" alt="search" src="https://github.com/user-attachments/assets/5dc76dee-c527-43f8-a44d-981d1ca4950a" />
-</p>
-</details>
-
-<details>
-<summary><strong>🧠 Threat Intelligence</strong></summary>
-<br>
-<p align="center">
-  <img width="1919" height="933" alt="threat-intel" src="https://github.com/user-attachments/assets/103fefff-673d-4061-8882-707df3b96e2d" />
-</p>
-<p align="center">
-  <img width="1918" height="934" alt="threat-intel2" src="https://github.com/user-attachments/assets/ba65750b-ffc1-47f7-81f0-4b3f2c4195c2" />
+  <img width="1920" height="935" alt="Sensor fleet health, modules and egress firewall status" src="docs/screenshots/sensors.png" />
 </p>
 </details>
 
@@ -119,9 +108,26 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 <summary><strong>🐝 Inspektor AI</strong></summary>
 <br>
 <p align="center">
-  <img width="1919" height="935" alt="inspektor" src="https://github.com/user-attachments/assets/597ee1de-ac0f-4d4c-a0da-4af10ee245a9" />
+  <img width="1920" height="935" alt="Inspektor AI briefing and chat" src="docs/screenshots/inspektor.png" />
 </p>
 </details>
+
+---
+
+## Modules
+
+| Module | Port | What attackers get | Detection highlights |
+|---|---|---|---|
+| `http` | 80 | Nginx reverse proxy in front of two Apache sites | Scanners, path probing |
+| `ssh` | 22 | OpenSSH, isolated shell | Brute force, logins, commands, post-compromise |
+| `ftp` | 21 | vsftpd | Brute force, anonymous access, uploads |
+| `telnet` | 23 | Telnet login, isolated shell | Brute force, logins, commands, post-compromise |
+| `modbus` | 502 | Modbus/TCP PLC | Register and coil writes |
+| `mqtt` | 1883 | MQTT broker | Subscriptions, publishes |
+| `cve-2026-24061` | 23 | Telnet `-f root` authentication bypass, root shell | Exploitation, root commands |
+| `cve-2021-41773` | 8080 | Apache 2.4.49 path traversal and CGI command execution (CVE-2021-41773 / CVE-2021-42013, from [vulhub](https://github.com/vulhub/vulhub/tree/master/httpd/CVE-2021-41773)) | Traversal attempts (MLS016), file disclosure (MLS017), command execution (MLS018) |
+
+`telnet` and `cve-2026-24061` both listen on port 23: enable one or the other. Modules that hand out a shell (`ssh`, `telnet`, both CVE decoys) run on an isolated network without outbound access.
 
 ---
 
@@ -137,26 +143,29 @@ cd Melissae/manager/ && chmod +x melissae-manager.sh
 ```text
 manager [0 active] > install
 manager [0 active] > start
-manager [3 active] > enroll my-agent <agent-ip>
+manager [3 active] > enroll my-sensor <sensor-ip>
 ```
 
 > After `install`, add your user to the `docker` group: `sudo usermod -aG docker <username> && newgrp docker`
 
-### 2. Agent
+### 2. Sensor
 
 > [!IMPORTANT]
-> Deploy agents on dedicated servers, properly isolated from your production infrastructure.
+> Deploy sensors on dedicated servers, properly isolated from your production infrastructure.
 
 ```bash
 git clone https://github.com/ilostmypassword/Melissae.git
-cd Melissae/agent/ && chmod +x melissae-agent.sh
-./melissae-agent.sh
+cd Melissae/sensor/ && chmod +x melissae-sensor.sh
+./melissae-sensor.sh
 ```
 ```text
-agent:? [0 active] > install https://<manager-ip>:8443 <token>
-agent:my-agent [0 active] > enable <module>
-agent:my-agent [0 active] > start
+sensor:? [0 active] > install https://<manager-ip>:8443 <token> <pin>
+sensor:my-sensor [0 active] > enable <module>
+sensor:my-sensor [0 active] > start
 ```
+
+> [!NOTE]
+> Copy the `install` line printed by `enroll` on the manager: `<pin>` (`sha256//…`) is the fingerprint of the manager's public key, checked before the sensor trusts anything it receives. The SSH, Telnet and CVE honeypots run on an isolated network and cannot open outbound connections (`firewall status`).
 
 ### 3. Open the dashboard
 
@@ -166,6 +175,21 @@ https://<manager-ip>
 
 📚 Need more? See the [**full installation guide**](https://melissae-documentation.readthedocs.io/en/latest/getting-started.html).
 
+### Upgrading to 2.8
+
+2.8 is a clean break. Plan a fresh install rather than an in-place update:
+
+- **Agents are now sensors.** The `agent/` folder is now `sensor/`, `melissae-agent.sh` is now `melissae-sensor.sh`, and the API and database use `sensor_id`. Install every sensor again from `sensor/` and enroll it with a new token. Events stored by 2.7 are not linked to a sensor.
+- **Rebuild the module images** (`stop`, `build`, then `start` on each sensor) to get the hardened SSH and Telnet modules, as well as the new `cve-2021-41773` module.
+- **The dashboard API is rate limited** by nginx and answers `429` when the limit is exceeded. The dashboard retries on its own; scripts that poll the API should do the same.
+
+### Log integrity
+
+Shell modules write their logs out of the session user's reach: the authentication log and `/dev/log` cannot be written by the attacker, and the IP comes from the connection itself, never from reverse DNS. The sensor only accepts a shell command from an IP that logged in to the same module within the last 24 hours.
+
+> [!WARNING]
+> `cve-2026-24061` hands out a real root shell inside its container, so nothing inside the container is safe from the attacker. Its events show what the attacker did, but they are not tamper-proof: an attacker can still replay commands under an IP that has logged in.
+
 ---
 
 ## Documentation
@@ -173,13 +197,13 @@ https://<manager-ip>
 | | Section | |
 |:---:|---|---|
 | 📋 | [Overview](https://melissae-documentation.readthedocs.io/en/latest/overview.html) | Features, capabilities, screenshots |
-| 🏗️ | [Architecture](https://melissae-documentation.readthedocs.io/en/latest/architecture.html) | Manager/agent model, mTLS, PKI, workflow |
+| 🏗️ | [Architecture](https://melissae-documentation.readthedocs.io/en/latest/architecture.html) | Manager/sensor model, mTLS, PKI, workflow |
 | 📦 | [Modules](https://melissae-documentation.readthedocs.io/en/latest/modules.html) | Honeypot modules, log formats, configuration |
 | 📊 | [Dashboard](https://melissae-documentation.readthedocs.io/en/latest/dashboard.html) | Pages, search engine, threat intelligence |
 | 🎯 | [Scoring](https://melissae-documentation.readthedocs.io/en/latest/scoring.html) | Detection rules, signals, verdicts |
 | 🐝 | [Inspektor](https://melissae-documentation.readthedocs.io/en/latest/inspektor.html) | AI threat analyst |
 | 🚀 | [Getting Started](https://melissae-documentation.readthedocs.io/en/latest/getting-started.html) | Installation, enrollment, configuration |
-| ⌨️ | [CLI Reference](https://melissae-documentation.readthedocs.io/en/latest/cli-reference.html) | Manager and agent commands |
+| ⌨️ | [CLI Reference](https://melissae-documentation.readthedocs.io/en/latest/cli-reference.html) | Manager and sensor commands |
 | 🤝 | [Contributing](https://melissae-documentation.readthedocs.io/en/latest/contributing.html) | Roadmap and how to contribute |
 
 ---

@@ -21,7 +21,8 @@
 
 **StoryBack** is a native app for PocketBook e-readers that helps you get back into a book you left half-read.
 It asks the AI of your choice for a recap of **what you have read up to your exact position**, and nothing
-after it, so the recap cannot spoil what comes next. The app is available in English and Spanish.
+after it, so the recap cannot spoil what comes next. The app is available in English, Spanish, German, French,
+Italian and Polish.
 
 Version 1.1.0 — see [CHANGELOG.md](CHANGELOG.md).
 
@@ -66,7 +67,8 @@ Version 1.1.0 — see [CHANGELOG.md](CHANGELOG.md).
 - **Your AI, your choice.** Google Gemini (free tier), any OpenAI-compatible service, or your own AI at home
   (Ollama, LM Studio...).
 - **No server, no account, no telemetry.** Everything happens between your reader and your AI.
-- **Saved recaps.** Read them again offline, and update them with one tap after you read further.
+- **Saved recaps.** Read them again offline, and update them with one tap after you read further: only what you
+  have read since is sent, together with the saved recap.
 
 ## Installation
 
@@ -171,7 +173,7 @@ Whichever service you choose, its own terms apply to what you send (see [Legal n
 | `endpoint` | Gemini / OpenAI URL | Base URL of the service (`https://`, or `http://` for a local server) |
 | `api_key` | none | Access token. Optional for local servers |
 | `model` | `gemini-flash-latest` | Model name. The default always points to Google's current Flash model; write a version (e.g. `gemini-3.5-flash`) to pin it. Required with `provider=openai` |
-| `language` | `auto` | App language: `en`, `es` or `auto` (the reader's language; English if unsupported) |
+| `language` | `auto` | App language: `en`, `es`, `de`, `fr`, `it`, `pl` or `auto` (the reader's language; English if unsupported) |
 | `max_chars` | `500000` | Bytes of read text sent at most (only the most recent part, about 80,000 words). Lower it for small local models |
 | `timeout` | `90` | Seconds per attempt |
 | `attempts` | `2` | Attempts for temporary errors |
@@ -187,7 +189,8 @@ Whichever service you choose, its own terms apply to what you send (see [Legal n
    AI service.
 3. Turn the recap's pages with the arrows, the page keys, or by tapping the left or right half of the text.
    The recap is saved until you finish the book or remove it; after you read further, **Update recap** brings it
-   up to date.
+   up to date by sending the saved recap and only the text read since (a full recap when that cannot be verified,
+   or when you have read more than `max_chars` since).
 
 The menu also has **Delete saved recaps**, **Check for updates** and **About**. StoryBack reads UTF-8, UTF-16
 and Latin-1 EPUBs, and follows the reader's dark mode.

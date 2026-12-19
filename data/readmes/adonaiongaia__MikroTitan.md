@@ -4,7 +4,7 @@
 
 **A dual-inference local AI desktop studio.** Run **Janas-LLM** models with SSD streaming so models larger than RAM stay usable, or run **GGUF** models with **llama.cpp** — on your own hardware, with no account and no telemetry.
 
-MikroTitan is a local AI studio with **agent mode**, **live artifacts**, a side-by-side **benchmark**, a local OpenAI-compatible **API gateway**, a local document vault, **local voice input**, a workspace **Git drawer**, **scheduled agent wakeup timers**, branching chat history, per-chat workspaces, system prompts and MCP tool scopes, crash-safe session storage, and three themes. It is built with **Tauri 2.12.6**, **Rust**, **React 18**, **TypeScript**, and **Tailwind CSS**, manages the `janas-server` and `llama-server` processes, proxies their OpenAI-compatible SSE streams into the webview, browses GGUF and pre-converted `.jns` repositories on Hugging Face, and drives `janas-convert` / upstream `gguf2jns` with a live console.
+MikroTitan is a local AI studio with **agent mode**, **live artifacts**, a side-by-side **benchmark**, a local OpenAI-compatible **API gateway**, a local document vault, **local voice input**, a workspace **Git drawer**, a local **codebase symbol index**, **scheduled agent wakeup timers**, branching chat history, per-chat workspaces, system prompts and MCP tool scopes, crash-safe session storage, and three themes. It is built with **Tauri 2.12.6**, **Rust**, **React 18**, **TypeScript**, and **Tailwind CSS**, manages the `janas-server` and `llama-server` processes, proxies their OpenAI-compatible SSE streams into the webview, browses GGUF and pre-converted `.jns` repositories on Hugging Face, and drives `janas-convert` / upstream `gguf2jns` with a live console.
 
 > **Independent, unofficial project.** MikroTitan is a community project. It is not affiliated with, sponsored by, or endorsed by the Janas project or by llama.cpp. The official Janas project lives at <https://github.com/prabanta-dev/janas>.
 
@@ -14,8 +14,10 @@ MikroTitan is a local AI studio with **agent mode**, **live artifacts**, a side-
 
 - **Dual engines.** `janas-server` streams `.jns` models from SSD, so a model larger than RAM can still run; `llama-server` runs `.gguf` models on CPU or GPU. One switch selects the engine, and the supervisor guarantees only one runs at a time.
 - **Agent mode** — a Think → Act → Observe loop with workspace tools, an optional unlimited (∞) iteration mode, three context-isolated sub-agents for exploration, verification and diff review, a live trace, risk-aware approvals (including per-workspace remembered commands), planning, auto-compaction, verification and per-file undo. An optional bubblewrap sandbox isolates the built-in shell from the rest of the home folder, and in strict mode from the network.
+- **Janas machine calibration** — an explicit **Machine calibration** card in Engine Settings measures the fastest threads and devices for the active Janas model through `janas-server`'s own calibration routes. It shows live progress, pass, devices, threads and elapsed time, supports Stop, Continue and Retune, and reports hardware changes with Retune or Keep. It never starts on startup and waits while replies stream; chat, agent and gateway requests wait while it runs.
 - **Scheduled agent wakeup timers** — the **Schedules** view runs an agent prompt on an interval, at a daily local time or once, loading the chosen model only when the timer fires. Runs wait while a chat stream or agent run is active, start in their own `[Auto]` audit chat, and follow unattended guardrails: a step limit, a timeout, a tool policy that skips approval-gated tools, and an explicit MCP tool allow-list. When **Unload model after task completes** is on, the engine stops after the run if no user activity happened in the last 5 minutes.
 - **Workspace Git** — a `branch • changes` pill on any chat whose pinned workspace is a Git repository opens a drawer with staged, unstaged and untracked files, a unified diff viewer, one-click stage and unstage, a confirmed discard, a commit box with an **AI Generate** message from the running local model, a **Review** tab that shows every change in one scroll, the last commit with a confirmed **Undo**, and the last 15 commits. **AI Generate** waits until the engine is ready. **Send Diff to Chat** drops the current diff into the composer draft, and the pill refreshes after every agent run and undo.
+- **Codebase symbol search** — a local, zero-network tree-sitter index for Rust, TypeScript/TSX, JavaScript/JSX, Python, Go, C and C++. A **Symbols** pill in the composer opens a drawer with Search and Outline tabs, a kind filter, a signature preview, and **Insert @file:start-end** (or double-click) into the draft; `Mod + Shift + O` opens it. The index caches by canonical workspace root, refreshes incrementally after agent edits, undo and Git actions, and feeds read-only `search_symbols` and `get_file_outline` agent tools plus a compact repo map.
 - **Live artifacts** — a reply that contains HTML, SVG, Mermaid, Markdown, JSON or CSV opens in a resizable preview pane with Preview, Code and Diff tabs, revision history across turns, and save-to-workspace or download. Generated HTML runs in a sandboxed frame with no network access unless you allow it for that preview.
 - **Side-by-side benchmark** — the **Bench** view runs two to four local models or engine configurations through one workload on this machine and reports time to first token, prefill and decode tokens per second, peak RSS, SSD reads and read IOPS, with saved suites you can compare after a driver or quantization change.
 - **Local API Gateway** — an OpenAI-compatible endpoint on `http://127.0.0.1:11435/v1` for Cline, Continue.dev, Cursor, Open WebUI or a script. It follows whichever engine is running, can auto-switch to the model a request names, and can inject Memory Bank facts and Document Vault chunks.
@@ -72,11 +74,11 @@ All six images were captured from the 0.2.7 debug build on Linux x86-64 with pla
 
 ## Quickstart (AppImage)
 
-1. **Launch it.** `chmod +x "MikroTitan_0.3.5_amd64.AppImage"`, then run it. The build is unsigned, and it needs FUSE 2: install `libfuse2` if mounting fails, or start it with `APPIMAGE_EXTRACT_AND_RUN=1`.
+1. **Launch it.** `chmod +x "MikroTitan_0.3.6_amd64.AppImage"`, then run it. The build is unsigned, and it needs FUSE 2: install `libfuse2` if mounting fails, or start it with `APPIMAGE_EXTRACT_AND_RUN=1`.
 2. **Let first-run setup finish.** The window opens immediately while the backend detects the CPU/GPU and downloads `llama-server` plus the current Janas release's `janas-server`, `janas-chat`, `gguf2jns`, `janas-mcp`, `janas-get`, `hf2jns_mtp` and the other managed model tools into its managed `bin` folder. Progress, installed versions and warnings are in **Settings → Automatic engine setup**; **Retry setup** runs it again. **Settings → GPU doctor** checks the resulting GPU path and tells you which piece to repair. The first run needs network access for both engines; later launches reuse the managed tools.
 3. **Get a model.** Open **Models**, search Hugging Face, or pick a **janas-get** id from the catalog strip. **Details** shows the model card, licence and languages before you choose. A pre-converted `.jns` build downloads ready to load; a `.gguf` is converted in **Compiler**. Pick a quantization and download it. If the repository lists a detached MTP head, download that file too and use **Convert MTP head** in the tray. The main file lands in your models folder and appears in **Library**. If it is already in LM Studio or Ollama, use **Library → Import models** instead; the dialog links it into the same folder and leaves the original in place.
 4. **Load it.** Press **Use** in **Library**, or pick the file in the model selector at the top of the chat. A `.gguf` loads with llama.cpp; a `.jns` loads with Janas. To run a GGUF on Janas, compile it first in the **Compiler**; the pre-flight names a missing shard, unsupported architecture, MTP block and disk requirement before the job starts. If the `.jns` has a detached MTP head, **Pair MTP** in **Library** builds `<model>-mtp.jns` beside it. The Janas / llama.cpp switch and runtime flags live in **Engine Settings** on the right.
-5. **Wait for Ready, then chat.** The bottom-left status card and the header pill show **Ready** once the engine is up. **Agent** enables agent mode, and **Tools** opens the per-chat MCP scope. A reply that contains HTML, SVG, Mermaid, Markdown, JSON or CSV opens in the **Artifacts** pane (the header button) with Preview, Code and Diff tabs and Save or Download actions.
+5. **Wait for Ready, then chat.** The bottom-left status card and the header pill show **Ready** once the engine is up. **Agent** enables agent mode, and **Tools** opens the per-chat MCP scope. A reply that contains HTML, SVG, Mermaid, Markdown, JSON or CSV opens in the **Artifacts** pane (the header button) with Preview, Code and Diff tabs and Save or Download actions. With Janas Ready on a build that supports calibration, **Engine Settings → Machine calibration** offers an explicit **Calibrate for this machine** button; nothing calibrates on startup.
 6. **Optional: set up voice input.** In **Settings → Voice**, install the managed `whisper-cli`, download a speech model, and turn on **Enable voice input in the composer** (the voice toggles save the moment you click them). The mic button then records the system-default input; `Ctrl + Space` toggles dictation from the chat view.
 7. **Optional: compare models in Bench.** **Bench** runs two to four library models through one workload, handing the single engine slot between them, and reports time to first token, prefill and decode tokens per second, peak RSS and SSD reads. A finished suite is kept in the app data folder and copies as Markdown.
 8. **Optional: use the gateway from another tool.** **Settings → Local API Gateway** starts an OpenAI-compatible endpoint on `http://127.0.0.1:11435/v1` that follows whichever engine is running, with ready-made Cline/Continue/Cursor and OpenAI SDK snippets. Leave **Allow other computers on this network** off unless you trust the network.
@@ -89,7 +91,7 @@ All six images were captured from the 0.2.7 debug build on Linux x86-64 with pla
 
 MikroTitan runs two inference engines behind one interface:
 
-- **Janas-LLM** — the experimental C engine. It runs `.jns` models and streams weights from SSD, which is what makes models larger than RAM usable. `janas-server` is launched with the selected model, host, port, optional API key and extra arguments, and its four states (`Disconnected`, `Indexing`, `LoadingModel`, `Ready`) are published over `engine://status`. Since Janas v2026.12.14 the adapter also reads the `janas-server: state:` lines it prints (`opening`, `ready`, `failed`, `stopping`), so readiness comes from the engine instead of guessed words in the log; `/health` adds the `warming` (expert-cache preload) and `calibrating` states with the preload progress in the status text. When the build advertises `--monitor`, the adapter passes it and the telemetry monitor reads `GET /metrics` (replies, prompt and predicted tokens, expert-cache bytes and hit ratio, the card's expert tier) with the `janas:` prefix.
+- **Janas-LLM** — the experimental C engine. It runs `.jns` models and streams weights from SSD, which is what makes models larger than RAM usable. `janas-server` is launched with the selected model, host, port, optional API key and extra arguments, and its four states (`Disconnected`, `Indexing`, `LoadingModel`, `Ready`) are published over `engine://status`. Since Janas v2026.12.14 the adapter also reads the `janas-server: state:` lines it prints (`opening`, `ready`, `failed`, `stopping`), so readiness comes from the engine instead of guessed words in the log; `/health` adds the `warming` (expert-cache preload) and `calibrating` states with the preload progress in the status text. When the build advertises `--monitor`, the adapter passes it and the telemetry monitor reads `GET /metrics` (replies, prompt and predicted tokens, expert-cache bytes and hit ratio, the card's expert tier) with the `janas:` prefix. When the build lists `--calibrate`, the active engine reports `calibration_supported` for the Machine calibration card; the flag itself is never passed at launch.
 - **llama.cpp** — `llama-server` runs `.gguf` models on CPU or GPU. The adapter probes the installed build and only emits flags that build advertises.
 
 Starting either engine stops the other. `EngineSupervisor` serializes every switch, stops the active engine and waits for it to release the hardware before launching the replacement.
@@ -136,7 +138,7 @@ The supervisor also writes a PID file and reconciles it on startup. A process is
 
 #### Version probing and CLI adapters
 
-Before launch, the backend asynchronously runs `{binary} --version` and `{binary} --help`. `parse_build`, `first_version_line` and the `advertises` helpers select a flag layout from what the binary actually reports. If a build advertises an unknown layout, the app still launches with the safest common flags and emits `engine://adapter-warning`; the panel shows the warning instead of failing silently. Examples of adapted flags include `--flash-attn [on|off|auto]`, `--cache-type-k/v`, `--ctx-size` versus `--ctx`, and Janas's optional `--cache-dir` and `--monitor` flags. A build that lists `--cache-dir` gets the chosen engine cache directory as that flag; an older build gets it through `JANAS_CACHE_DIR` (available since Janas v2026.12.10).
+Before launch, the backend asynchronously runs `{binary} --version` and `{binary} --help`. `parse_build`, `first_version_line` and the `advertises` helpers select a flag layout from what the binary actually reports. If a build advertises an unknown layout, the app still launches with the safest common flags and emits `engine://adapter-warning`; the panel shows the warning instead of failing silently. Examples of adapted flags include `--flash-attn [on|off|auto]`, `--cache-type-k/v`, `--ctx-size` versus `--ctx`, and Janas's optional `--cache-dir`, `--monitor` and `--calibrate` capability flags. A build that lists `--cache-dir` gets the chosen engine cache directory as that flag; an older build gets it through `JANAS_CACHE_DIR` (available since Janas v2026.12.10).
 
 ##### Vulkan KV-cache guard
 
@@ -167,7 +169,9 @@ The chat's Engine Settings panel has an explicit Janas / llama.cpp switch. The T
 - `--n-gpu-layers` with an explicit **Auto** mode. Auto sends the literal `auto` to builds that accept it, so llama.cpp's `--fit` pass sizes the layers to the free VRAM; an explicit number (capped to the selected GGUF's block count) or `0` for CPU-only still wins. Context size, Flash Attention and KV cache K/V quantization, plus llama tokens/s, KV usage and RSS sit beside it.
 - A llama-only **Direct CPU MoE Compute** toggle and a **Max CPU compute threads** field. The toggle enables llama.cpp's PR #30966 path with `--cpu-moe`, a 2 GiB `--moe-cache-mib` default, and `--moe-cache-cpu-share 1.0`; the thread value is passed as `--threads` only while the toggle is on. These are launch arguments scoped to the `llama-server` child, never Janas settings or `janas-server` flags.
 
-With Janas active, the panel mounts only Janas's own controls: Flash attention (`JANAS_ATTN`: auto, exact or fast), KV cache quantization (`JANAS_KV`: `auto`, `8`, `16`, `k8v4`, `fp16` or `bf16`), an optional engine cache directory, and live tokens/s, expert-cache hit ratio and card-tier telemetry. `auto` keeps 16 bits for Gemma 4, chooses `k8v4` when memory does not hold every expert, and otherwise uses 8 bits; `k8v4` keeps keys at 8 bits and values at 4 bits (22% less memory than `8`), `fp16` keeps half floats as llama.cpp does, and `bf16` keeps bfloat16 as the model reference does. The cache directory is where Janas keeps what it learns about the machine and its models, the NPU graphs and the GPU's self-check; it is passed as `--cache-dir`, or as `JANAS_CACHE_DIR` on a build without the flag, and empty leaves `~/.cache/janas`. Janas reads the attention and KV settings from its environment rather than accepting llama.cpp's `--flash-attn` and `--cache-type-k/v` flags. Janas has no SSD-streaming switch: it always reads experts from disk when they do not fit in memory. Its remaining launch flags — context window (`--ctx`), expert cache (`--cache`), MTP/speculation, engine mode, prompt/reply/drafts device placement, think default, NPU int8 and the draft model — stay editable in a collapsed **Advanced** card. Model path, llama port, binary URL, install, rollback and probe actions live in Settings. The panel's **Vision projector** field binds `--mmproj` for image input, and the llama section's **Extra llama arguments** box is parsed with shell-word rules; it is the place to override the default MoE cache size or thread count.
+With Janas active, the panel mounts only Janas's own controls: Flash attention (`JANAS_ATTN`: auto, exact or fast), KV cache quantization (`JANAS_KV`: `auto`, `8`, `16`, `k8v4`, `fp16` or `bf16`), an optional engine cache directory, and live tokens/s, expert-cache hit ratio and card-tier telemetry. `auto` keeps 16 bits for Gemma 4, chooses `k8v4` when memory does not hold every expert, and otherwise uses 8 bits; `k8v4` keeps keys at 8 bits and values at 4 bits (22% less memory than `8`), `fp16` keeps half floats as llama.cpp does, and `bf16` keeps bfloat16 as the model reference does. The cache directory is where Janas keeps what it learns about the machine and its models, the NPU graphs and the GPU's self-check; it is passed as `--cache-dir`, or as `JANAS_CACHE_DIR` on a build without the flag, and empty leaves `~/.cache/janas`. Janas reads the attention and KV settings from its environment rather than accepting llama.cpp's `--flash-attn` and `--cache-type-k/v` flags. Janas has no SSD-streaming switch: it always reads experts from disk when they do not fit in memory. Its remaining launch flags — context window (`--ctx`), expert cache (`--cache`), MTP/speculation, engine mode, prompt/reply/drafts device placement, think default, NPU int8 and the draft model — stay editable in a collapsed **Advanced** card.
+
+With Janas active and Ready, a **Machine calibration** card sits above the engine parameters. It reads `janas-server`'s calibration routes through the backend and never starts a run on its own: the card only polls status. It shows whether the model is uncalibrated, partly calibrated or tuned for this machine, plus live progress, the current pass (replies, drafts, prompts or short turns), devices, threads, elapsed time and a long-run warning. The main button is **Calibrate for this machine**, **Continue calibration** after a partial run, or **Retune for this machine** when fully tuned; **Stop calibration** is available while it runs, and Janas keeps the passes already measured. If Janas reports changed hardware, the card lists the changes and offers **Retune** or **Keep current tuning**. Starting and retuning are disabled while a chat or agent reply streams, and chat, agent and gateway requests wait during calibration because Janas calibrates requests one at a time. Calibration uses Auto device placement; manual Prompt on, Reply on or Drafts on settings win over the calibrated choices, and the card says so. A build whose `--help` does not list `--calibrate` shows an update message instead of the controls. Model path, llama port, binary URL, install, rollback and probe actions live in Settings. The panel's **Vision projector** field binds `--mmproj` for image input, and the llama section's **Extra llama arguments** box is parsed with shell-word rules; it is the place to override the default MoE cache size or thread count.
 
 A **Model profile** card above the engine sections remembers the active model's values. Its select lists **Default** and the model's named presets; type a name and click **Save as preset** to store the current engine values and sampler under it, and the trash button deletes the selected preset. Selecting a preset applies the sampler at once and the engine values on the next engine start, and the model keeps that preset selected when it is loaded again. Edits made while a preset is active update only that preset; **Reset to Defaults** removes the model's base profile and every preset and puts the global baseline back, with the built-in default for any value the baseline never saved. The Janas expert cache (`--cache`) is part of the profile and its presets, so a large model can reserve memory that smaller models do not use.
 
@@ -227,7 +231,7 @@ The config path stays unsuffixed; Tauri selects the file matching the build targ
 
 MikroTitan updates itself from its own GitHub Releases. It does not use the Tauri updater plugin: there is no signing key, no `latest.json` manifest and no update server. The updater is a small Rust module plus the **Settings → Updates** card.
 
-- **Check:** at startup in the background, and whenever **Check for updates** is pressed, the backend reads `https://api.github.com/repos/adonaiongaia/MikroTitan/releases`, skips drafts and pre-releases, and compares the newest version with `env!("CARGO_PKG_VERSION")`. A semantic `tag_name` (`v0.3.5`) supplies the version; for the rolling `MikroTitan` tag it is parsed from the `MikroTitan_<version>_amd64.AppImage` asset name. The asset filename must carry that exact version and an x86-64 build is required; a mismatched or ARM-only asset is not offered for in-place installation.
+- **Check:** at startup in the background, and whenever **Check for updates** is pressed, the backend reads `https://api.github.com/repos/adonaiongaia/MikroTitan/releases`, skips drafts and pre-releases, and compares the newest version with `env!("CARGO_PKG_VERSION")`. A semantic `tag_name` (`v0.3.6`) supplies the version; for the rolling `MikroTitan` tag it is parsed from the `MikroTitan_<version>_amd64.AppImage` asset name. The asset filename must carry that exact version and an x86-64 build is required; a mismatched or ARM-only asset is not offered for in-place installation.
 - **Notify once:** a startup hit emits `app://update-available` and queues the notice in Rust until the webview listener is attached, so a check that finishes before the first render is not lost. The mount and the event share a drained queue, and one version is toasted at most once per mount.
 - **Download and verify:** only `https://` assets are accepted. The file streams to a hidden `.<name>.update` beside `$APPIMAGE` with `app://update-progress` events. Before anything is replaced it must be non-empty and start with `\x7fELF`; it is then marked `0o755`.
 - **Swap:** the running AppImage is never moved. It is copied or hard-linked to `.<name>.bak` (the managed backup slot for that versioned filename, replaced each time), then the verified staged file is installed under the release asset's versioned filename on the same filesystem. A new versioned filename gets its own `.bak`, so older backups can remain. If installing the staged file fails, the provisional `.bak` is removed and the running AppImage is unchanged. The old path is removed only after desktop entries are retargeted and managed entries are synced; if that fails, the old path is kept so existing launchers still work. The running process keeps the old inode until it restarts.
@@ -242,7 +246,8 @@ MikroTitan updates itself from its own GitHub Releases. It does not use the Taur
 
 The composer's **Agent** toggle turns a chat into a tool-running loop. Instead of one completion, the model plans, calls tools, reads observations and continues until it finishes, hits its step limit (if one is set) or is stopped. The run is shown inline as a trace attached to the reply.
 
-- **Workspace tools:** `read_file`, `write_file`, `edit_file`, `list_directory`, `search_files` and `run_command`. `search_knowledge_base` joins them when the chat has document collections attached. `web_search` is exposed only when the Internet toggle is on; enabled MCP tools in the chat's scope join the same tool list.
+- **Workspace tools:** `read_file`, `write_file`, `edit_file`, `list_directory`, `search_files`, `run_command`, `search_symbols` and `get_file_outline`. `search_knowledge_base` joins them when the chat has document collections attached. `web_search` is exposed only when the Internet toggle is on; enabled MCP tools in the chat's scope join the same tool list.
+- **Symbol navigation:** `search_symbols` finds definitions by name, qualified name or path, and `get_file_outline` lists one file's definitions in line order; both are read-only and also available to `explore_codebase`. When a pinned workspace has an index, the agent system prompt receives a compact repo map budgeted to at most 800 tokens, with public/exported definitions first and up to 12 per file. If the map would push the first request past the history budget (counting tool schemas and conversation turns), the map is dropped before any history turn is trimmed. Edits, undo, `agent:done` and Git drawer refreshes update the index.
 - **Isolated sub-agents:** three delegating tools run in a fresh, bounded context and return only a capped report, so raw reads and command logs never enter the main conversation. `explore_codebase` answers a focused read-only question with exact paths and lines. `verify_changes` runs the workspace check once — `cargo check --message-format=short`, `npm run build` or `tsc --noEmit` is auto-detected when no command is given — reads the code a failure points at, and reports `STATUS: PASS/FAIL` with the first root cause per `file:line:col`. `review_diff` audits the uncommitted diff against the objective, the active plan and the files this run changed, and reports `APPROVED` or `file:line` issues (unfinished TODOs, debug prints, missed checklist items, broken callers). All three share a strict tool whitelist, Stop cancellation, a duplicate-call breaker and head/tail truncation, and the prompt tells the model to verify after edits and review before finishing.
 - **Workspace root:** file, search and shell tools stay disabled until a folder is chosen. A run pins that folder and cannot switch while it is active or has pending undo state; the lock is per chat, so another chat's pending run never blocks this picker. Picking a folder canonicalizes and validates it first. Each chat can override the global workspace, the Agent settings clear button removes both that override and the saved default, and a missing-folder error names the exact path. `AGENTS.md` or `.janas/instructions.md` in the workspace is injected into the agent prompt.
 - **Approval policies:** *destructive* (read-only tools run automatically; writes, shell and MCP ask), *all* (everything except reads asks), or *full auto*. Irreversible commands (force-push, hard reset, recursive delete, publishing, `curl | sh`) and sensitive paths (`.env`, `.git`, SSH keys, cloud credentials) always ask, even under full auto. Tool output is scrubbed for likely secrets before it reaches the trace or model.
@@ -268,6 +273,19 @@ A chat whose pinned workspace is inside a Git repository shows a compact **`bran
 - **History and branches:** the **History** tab lists the last 15 commits with author and relative time and opens `git show` with its stat and patch. The header switches branches or creates one with `git checkout -b`; a switch that would overwrite uncommitted work is refused by Git's own message, which the drawer shows.
 - **Sync:** the status re-reads after `agent:done` and after a whole-run or per-file undo, so the pill follows the agent's edits without a timer. **Send Diff to Chat** appends the current staged, unstaged and untracked diffs to that chat's composer draft, where it can be edited before it costs tokens.
 - **Safety:** every command runs in the canonical workspace after the agent's path checks, with a 30 s timeout, `GIT_TERMINAL_PROMPT=0` so no credential prompt can hang the drawer, and colour forced off. Credentials embedded in a URL are dropped from any Git message. A fixed allow-list refuses history-rewriting commands and flags (`push`, `clean`, `reset --hard`, `checkout -B`, `branch -D`, `rm` without `--cached`), and `.git` paths still need approval in Agent mode shell and file calls. The app links no Git library, so the AppImage keeps its glibc 2.35 baseline.
+
+### Codebase symbol search
+
+The composer's workspace row shows a **Symbols** pill beside the Git badge whenever a workspace is pinned. It shows the indexed definition count, or a small spinner and `…` while indexing runs. Clicking it (or pressing `Mod + Shift + O`) opens the Symbols drawer; Escape closes it. The pill and drawer only read the pinned folder and never make a network call.
+
+- **Search and preview:** the Search tab debounces text into the local index and filters by kind (function, method, struct, class, enum, trait, interface, type alias, constant or module). Each row shows the kind, qualified name, `file:start-end` and declaration signature. A single click opens a preview with the full location, signature and short doc comment; **Insert @file:start-end** appends `@path:start-end` to the current chat draft, and a double-click inserts directly. Changing the query or kind clears a stale preview so Insert cannot target a hidden row.
+- **Outline:** the Outline tab takes a workspace-relative path, or opens the selected result's file with **Outline file**, and lists that file's definitions in line order. Clearing the path clears the list.
+- **What is indexed:** static tree-sitter grammars for Rust, TypeScript/TSX, JavaScript/JSX, Python, Go, C and C++ cover functions, methods, structs, classes, enums, traits, interfaces, type aliases, constants and modules. Spans use 1-based lines, signatures keep the declaration header only, and doc comments keep up to two lines (Python keeps the docstring). Parsing is deterministic and local; hidden folders, `node_modules`, `target`, `.git`, secret files and files over 2 MiB are skipped, with a 20,000-file cap.
+- **Cache and incremental updates:** the index lives in memory keyed by canonical workspace root and in `<app data>/symbol-cache/<sha256(root)>.json.gz`, written through a unique temporary file and rename. Re-indexing reuses each file's SHA-256 and parses only new or changed files; a corrupt cache is rebuilt from source. A per-workspace lock serializes full passes, watcher batches and single-file refreshes so a slow walk cannot overwrite a newer edit. Single-file refresh rejects paths that leave the workspace, including symlink escapes.
+- **Automatic refresh:** a debounced native filesystem watcher (`notify`) watches the active workspace. Switching folders stops and removes the old watcher, and clearing the workspace stops it through `symbols_unwatch_workspace` even when the folder was deleted on disk, so watchers do not accumulate over a long session. External edits, new files and deletions refresh only their own source paths, reuse the stored SHA-256 and never re-parse unchanged content. Hidden, ignored, secret and non-source events are skipped; a directory-level event runs the normal incremental pass. The watcher emits `symbols://index-progress` with the canonical workspace root when its update finishes, so the composer count follows external edits and an open Symbols drawer reloads its search results or outline automatically.
+- **Other refresh triggers:** a new workspace indexes automatically and starts its watcher, `agent:done` and Git drawer refresh/actions re-run the incremental pass, and the drawer's refresh button forces a re-read of the index. The agent calls `reindex_single_file` after a successful file edit or undo; that refresh and the watcher share the same SHA-256 check, so the watcher skips a file the agent just updated.
+- **Agent tools and repo map:** `search_symbols` and `get_file_outline` return the same local data in a compact `file:start-end | kind | signature` form. The repo map is capped at 800 tokens, ranks exported definitions first, and is dropped before history when context is tight.
+- **Shortcut:** `Mod + Shift + O` opens the drawer from Chat and works while typing in the composer; `Esc` closes the drawer before the global cancel action.
 
 ### Local API Gateway
 
@@ -361,6 +379,7 @@ Every binding lives in one table (`src/lib/shortcuts.ts`) that both the handlers
 | `Mod + Enter` | Send the current draft |
 | `Mod + Shift + A` | Toggle Agent mode |
 | `Mod + Shift + I` | Toggle Internet search |
+| `Mod + Shift + O` | Open symbol search (Chat view, with a pinned workspace) |
 | `Mod + B` | Show or hide the sessions rail (Chat view) |
 | `Mod + .`, `Mod + ]` | Show or hide the engine panel (Chat view) |
 | `Mod + Space` | Start or finish voice dictation |
@@ -457,7 +476,7 @@ The build ends with `scripts/check-appimage-glibc.sh`, which extracts the AppIma
 The artifact is written to:
 
 ```text
-src-tauri/target/release/bundle/appimage/MikroTitan_0.3.5_amd64.AppImage
+src-tauri/target/release/bundle/appimage/MikroTitan_0.3.6_amd64.AppImage
 ```
 
 Run it with `chmod +x` and execute directly. The image bundles its WebKitGTK/GTK runtime libraries (verified with `ldd` on the extracted payload); a graphical Linux session with working display and GPU drivers is still required.
@@ -472,7 +491,7 @@ If Docker is installed but the host is not Ubuntu 22.04, build the release artif
 npm run appimage:docker
 ```
 
-This uses `Dockerfile.appimage` and writes `release/MikroTitan_0.3.5_amd64.AppImage`. The first run installs the toolchain and compiles the Rust dependencies; later runs reuse the BuildKit Cargo cache. On a small Docker Desktop VM, run `CARGO_BUILD_JOBS=2 npm run appimage:docker`; the script passes the limit into the build. The container uses the same dependency set as the **Build AppImage** workflow, runs `scripts/check-appimage-glibc.sh` before the artifact leaves the build stage, and the wrapper checks the extracted file again on the host.
+This uses `Dockerfile.appimage` and writes `release/MikroTitan_0.3.6_amd64.AppImage`. The first run installs the toolchain and compiles the Rust dependencies; later runs reuse the BuildKit Cargo cache. On a small Docker Desktop VM, run `CARGO_BUILD_JOBS=2 npm run appimage:docker`; the script passes the limit into the build. The container uses the same dependency set as the **Build AppImage** workflow, runs `scripts/check-appimage-glibc.sh` before the artifact leaves the build stage, and the wrapper checks the extracted file again on the host.
 
 ### Publishing an update
 
@@ -484,12 +503,12 @@ The updater compares the release with the version compiled into the app, so **a 
 4. Run **Actions → Build AppImage** on the release branch (or `main` after merging) with the release tag (`MikroTitan`), or build with Docker and upload it yourself.
 5. Confirm the release is published — not a draft or pre-release — and its asset name carries the new version.
 
-With the rolling `MikroTitan` tag there is no semantic version in the tag, so the updater reads it from the asset filename. A release tag such as `v0.3.5` supplies the version directly. The workflow replaces an asset on an existing release; create the GitHub Release once if it does not exist yet. No manifest or signing step is involved. Older AppImage assets may stay on the rolling release; the updater only offers an x86-64 asset whose filename matches the release version.
+With the rolling `MikroTitan` tag there is no semantic version in the tag, so the updater reads it from the asset filename. A release tag such as `v0.3.6` supplies the version directly. The workflow replaces an asset on an existing release; create the GitHub Release once if it does not exist yet. No manifest or signing step is involved. Older AppImage assets may stay on the rolling release; the updater only offers an x86-64 asset whose filename matches the release version.
 
 Upload a local Docker build with the GitHub UI (**Releases → the release → Edit → Attach binaries**) or:
 
 ```bash
-gh release upload MikroTitan release/MikroTitan_0.3.5_amd64.AppImage --clobber
+gh release upload MikroTitan release/MikroTitan_0.3.6_amd64.AppImage --clobber
 ```
 
 Older builds see the release on their next startup check. The artifact details in the [Verification summary](#verification-summary) describe the historical local Docker build that was inspected; an Actions rebuild uses the same base image but is not byte-identical, so compare the published asset's SHA-256 if you want the README to name it exactly.
@@ -508,88 +527,4 @@ The failed-update test in `src-tauri/src/engines/binary.rs` installs a deliberat
 
 `EngineRunner` is the trait both engines implement, and its surface is intentionally identical:
 
-```rust
-#[async_trait]
-pub trait EngineRunner: Send + Sync {
-    async fn spawn_process(&self, app: &AppHandle, settings: &AppSettings) -> AppResult<EngineLaunch>;
-    async fn kill_process(&self, app: &AppHandle, launch: &EngineLaunch) -> AppResult<()>;
-    async fn monitor_telemetry(&self, app: &AppHandle, launch: EngineLaunch) -> AppResult<()>;
-}
 ```
-
-<details>
-<summary><strong>Source directory tree</strong></summary>
-
-```text
-src/
-  types.ts                 shared IPC and UI types
-  lib/api.ts               typed invoke wrappers + event names
-  lib/chatSessions.ts      session normalization, branching, versions, drafts
-  lib/mcpScope.ts          per-chat MCP filtering, request inputs, reconciliation
-  lib/rag.ts               citation pills, per-chat retrieval tuning and scope helpers
-  lib/artifacts.ts         artifact detection, versioning, diffing and CSV parsing
-  lib/shortcuts.ts         every keyboard binding and the cheat-sheet data
-  lib/schedules.ts         timer schedule, countdown and last-run formatting helpers
-  hooks/                   engine, settings, chat, agent, downloads, converter, voice
-  components/chat/         workspace, messages, composer, agent trace, MCP drawer, sessions rail
-  components/artifacts/    artifact pane, sandboxed HTML frame, Mermaid/SVG and CSV viewers
-  components/schedules/    wakeup timer cards and the schedule editor
-  components/benchmark/    suite configurator, live progress, result matrix
-  components/knowledge/    knowledge vault, Docs drawer, source drawer
-  components/models/       marketplace, library, download dialog/tray
-  components/mcp/          server hub
-  components/converter/    compiler form and console
-  components/settings/     runtime, theme, voice, updates, and chat-history panels
-src-tauri/src/
-  main.rs                  Tauri setup, state, command registration
-  engine.rs                Janas lifecycle, SSE proxy, knowledge retrieval and tool loop
-  agent.rs                 agent loop, workspace tools, approvals, approval rules and safety
-  agent/checkpoint.rs      per-run file pre-images and undo state
-  schedules.rs             wakeup timer store, scheduler loop, JIT loader, unattended runs and trace reconstruction
-  rag.rs                   local document vault: indexing, hybrid retrieval and citations
-  engines/                 dual-engine supervisor, Janas/llama adapters, binary installer
-  linux_media.rs           WebKitGTK media-capture permission and stream setup
-  native_audio.rs          Linux default-source capture (parec, then pw-record)
-  whisper.rs               managed whisper.cpp runtime, WAV normalisation and transcription
-  chat_store.rs            schema-v2 chat sessions, assets, backups, export/import
-  mcp.rs                   stdio MCP client/runtime and probes
-  provision.rs             startup hardware detection and engine provisioning
-  updater.rs               GitHub release checks, AppImage staging/swap and restart cleanup
-  companions.rs            GGUF header inspector, projector/draft pairing, saved bundles
-  converter.rs             janas-convert job runner and output checks
-  conversion_plan.rs       pure GGUF → JNS pre-flight: architecture, shards, MTP and space
-  huggingface.rs           Hub search, quant discovery, downloads
-  janas_catalog.rs         built-in Janas catalog and janas-get bridge
-  mtp_head.rs              detached MTP head classification, pairing and removal
-  capabilities.rs          runtime sampling-capability probing
-  settings.rs              persisted config, Hugging Face token, binary resolution, probing
-  memory.rs                persistent memory bank + save_to_memory_bank handler
-  gateway.rs               local OpenAI-compatible API gateway
-  benchmark_runner.rs      side-by-side benchmark suite runner
-  fit.rs                   hardware profile, four-tier fit estimate and Auto-Tune
-  gpu_doctor.rs            read-only GPU, driver, backend and CUDA diagnosis
-  model_import.rs          LM Studio and Ollama model import
-  sandbox.rs               bubblewrap agent-shell sandbox detection
-  artifact_frame.rs        sandboxed artifact preview origin and document store
-  desktop_launcher.rs      desktop entry repair, sync and creation
-  system.rs                telemetry, benchmark, ingest, web search, library, model verify/delete, MCP, source opener
-  error.rs                 serializable command errors
-```
-
-</details>
-
-<details>
-<summary><strong>Rust engine modules</strong></summary>
-
-- `src-tauri/src/engines/mod.rs` — `EngineRunner` trait, `EngineKind`, `EngineSupervisor`, the `tokio::sync::Mutex` state machine, managed-path helpers, process-group cleanup, CLI probing, log forwarding and telemetry.
-- `src-tauri/src/engines/llama.rs` — version/help probe, argument adapters for legacy, transitional and modern llama.cpp builds, health/`/metrics` polling, GPU layers, context, Flash Attention, KV cache K/V, Top-K, jinja, metrics and shared-library resolution.
-- `src-tauri/src/engines/janas.rs` — wraps the original `EngineManager` without removing its log promotion, health checks or SSE proxy; it prefers `bin/janas-server` when that managed binary exists, and the launch path applies Janas's `JANAS_ATTN` and `JANAS_KV` environment overrides.
-- `src-tauri/src/engines/binary.rs` — streaming downloader, ZIP/tar.gz/single-executable extraction with path traversal and size guards, `0o755` permissions, one-step backup, post-install probe, automatic restore on failure, manual rollback and managed-binary probe.
-- `src-tauri/src/provision.rs` — startup hardware detection, GitHub release/asset selection, Janas multi-binary provisioning, cache preparation and the JSON setup report.
-- `src-tauri/src/engine.rs` — spawns `janas-server`, publishes the four engine states, streams stdout/stderr to `engine://log`, promotes state from log lines, stops with `SIGTERM` (or `kill` on Windows), waits six seconds, then force-kills, and proxies `POST /v1/chat/completions` with `stream: true` by parsing SSE in Rust and emitting `chat://delta`, `chat://done`, and `chat://error`. This avoids CORS and keeps the local engine bound to loopback.
-- `src-tauri/src/converter.rs` — launches the converter with `--input <gguf> --output <jns>`, or positional arguments when the binary is upstream's `gguf2jns`. Tracks stdout/stderr, parses percentages, emits `convert://log`, `convert://progress`, `convert://started`, and `convert://finished`, and supports cancel.
-- The `save_to_memory_bank` tool runs a bounded tool loop: streamed `tool_calls` are reassembled by index, validated, executed against the on-disk memory bank, and returned to the model for a follow-up reply. Malformed tool arguments become a normal tool error the model can correct instead of terminating the stream. Cancellation drops the HTTP stream promptly.
-
-New UI pieces: `chat/SessionsRail`, `chat/EnginePanel`, `chat/TelemetryPanel`, `chat/TokenTicker`, `chat/Composer` (multimodal), `chat/AgentTrace`, `chat/McpLogDrawer`, `models/ModelLibraryView`, `mcp/McpView`, `settings/ThemePicker`, `settings/VoiceSettings`, `settings/UpdatePanel`, and `settings/ChatHistoryPanel`.
-
-Voice capture lives in `hooks/useVoiceRecorder.ts`. On Linux it delegates to the native commands; elsewhere it uses Web Audio and encodes the same canonical WAV be

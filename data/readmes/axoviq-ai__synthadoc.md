@@ -401,7 +401,7 @@ See **[docs/docker-deploy.md](docs/docker-deploy.md)** for the full deployment g
 
 For developers modifying the Python engine, running the test suite, or developing the Obsidian plugin TypeScript.
 
-**Additional prerequisites:** Git (any). Node.js 18+ only if modifying the plugin TypeScript source.
+**Additional prerequisites:** Git (any). Node.js 22 or later (CI builds with 24) only if modifying the plugin TypeScript source.
 
 #### Step 1 — Clone and install
 
@@ -1410,6 +1410,4 @@ Synthadoc writes three log artefacts per wiki:
 | --------------- | --------------------------------- | ----------------------- | ------------------------------------------------------------------- |
 | `log.md`        | `<wiki-root>/log.md`              | Human-readable Markdown | Read inside Obsidian; shows every ingest, contradiction, lint event |
 | `synthadoc.log` | `<wiki-root>/.synthadoc/logs/`    | JSON lines (rotating)   | Structured debug/ops log; grep or pipe to jq                        |
-| `audit.db`      | `<wiki-root>/.synthadoc/audit.db` | SQLite (append-only)    | Source hashes, cost records, job history                            |
-
-**Tailing the JSON lo
+| `audit.db`      | `<wiki-root>/.synthadoc/audit.db` | SQLite (append-only)    | Source hashes, cost records, job history                        

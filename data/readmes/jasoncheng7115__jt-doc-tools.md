@@ -1,6 +1,6 @@
 **繁體中文** ｜ [English](README_en.md) ｜ [日本語](README_ja.md)
 
-# Jason Tools 文件工具箱 v1.17.78
+# Jason Tools 文件工具箱 v1.17.83
 
 > ### ⚠ 2026-09-13 之前用 git 安裝的，這一版升級前要先跑一行
 >
@@ -82,7 +82,7 @@ curl -fsSL https://raw.githubusercontent.com/jasoncheng7115/jt-doc-tools/main/in
 
 **Windows 10 / 11 — PowerShell 一行指令**（以系統管理員身分執行）:
 ```powershell
-$f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.net/gh/jasoncheng7115/jt-doc-tools@main/install.ps1' -OutFile $f -UseBasicParsing -TimeoutSec 15 -ErrorAction Stop; powershell -NoProfile -ExecutionPolicy Bypass -File $f } catch { Write-Host "[X] 下載安裝腳本失敗：$($_.Exception.Message)" -ForegroundColor Red }; Read-Host '按 Enter 關閉'
+$f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://raw.githubusercontent.com/jasoncheng7115/jt-doc-tools/main/install.ps1' -OutFile $f -UseBasicParsing -TimeoutSec 15 -ErrorAction Stop; powershell -NoProfile -ExecutionPolicy Bypass -File $f } catch { Write-Host "[X] 下載安裝腳本失敗：$($_.Exception.Message)" -ForegroundColor Red }; Read-Host '按 Enter 關閉'
 ```
 
 裝完開瀏覽器到 **<http://127.0.0.1:8765/>** 即可使用。
@@ -196,7 +196,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 - **好幾台伺服器** — 挑選策略有優先順序、平均分配、依格式、固定四種，連不上或滿了自動換下一台；同一份文件正在編輯時一律開在同一台（同一個帳號在兩台電腦開同一份會一起編輯）。
 - **正在編輯與強制中止** — 設定頁列出誰正在編輯哪一份檔案、用哪一台伺服器、開了多久；管理員可以強制中止單一份或整台伺服器的文件，使用者畫面 3 秒內出現紅字通知、先存檔再關閉，之後那份文件的權杖一律失效。
 - **設定** — 管理員到「設定 → 辦公文件編輯器設定」填伺服器網址並啟用（要先啟用登入）；「測試連線」會列出伺服器版本、能編輯的格式，以及伺服器設定檔要加的那一行。
-- **一行安裝網頁 Office 伺服器** — 在另一台 Ubuntu 24.04 用 root 執行 `curl -fsSL https://cdn.jsdelivr.net/gh/jasoncheng7115/jt-doc-tools@main/install-office.sh | sudo bash -s -- --kind cool --jtdt https://<jt-doc-tools>`（OxOffice Online 改 `--kind oxool`，NCODS 改 `--kind ncods`，用 Docker）：加官方套件庫、安裝、只允許本站存取文件、開憑證驗證，最後印出反向代理範例與接下來的步驟；設定頁有完整的簡易 SOP。OxOffice Online 不可以跟本站或 OxOffice 桌面版裝在同一台（兩者共用核心套件，之後開試算表會當掉），安裝程式偵測到會停下來。COOL / OxOffice Online 的管理後台密碼會換成隨機密碼，安裝結束時顯示，另外存在 `/root/cool-admin-password.txt` 或 `/root/oxool-admin-password.txt`（只有 root 能讀，記下後可以刪掉；忘了可以用 `coolconfig` / `oxoolconfig set-admin-password` 重設）；NCODS 不開管理後台。
+- **一行安裝網頁 Office 伺服器** — 在另一台 Ubuntu 24.04 用 root 執行 `curl -fsSL https://raw.githubusercontent.com/jasoncheng7115/jt-doc-tools/main/install-office.sh | sudo bash -s -- --kind cool --jtdt https://<jt-doc-tools>`（OxOffice Online 改 `--kind oxool`，NCODS 改 `--kind ncods`，用 Docker）：加官方套件庫、安裝、只允許本站存取文件、開憑證驗證，最後印出反向代理範例與接下來的步驟；設定頁有完整的簡易 SOP。OxOffice Online 不可以跟本站或 OxOffice 桌面版裝在同一台（兩者共用核心套件，之後開試算表會當掉），安裝程式偵測到會停下來。COOL / OxOffice Online 的管理後台密碼會換成隨機密碼，安裝結束時顯示，另外存在 `/root/cool-admin-password.txt` 或 `/root/oxool-admin-password.txt`（只有 root 能讀，記下後可以刪掉；忘了可以用 `coolconfig` / `oxoolconfig set-admin-password` 重設）；NCODS 不開管理後台。
 - **離線安裝網頁 Office 伺服器** — 伺服器連不到外網時，先在一台有網路、同一個發行版的機器執行 `sudo bash install-office.sh --kind cool --make-bundle /tmp/office-bundle` 做離線包（套件連同全部相依，NCODS 另含映像；只下載、不改那台機器），整個資料夾帶進內網（例如放在同一個路徑）後用 `sudo bash /tmp/office-bundle/install-office.sh --kind cool --jtdt https://<jt-doc-tools> --bundle /tmp/office-bundle` 安裝，套件只從離線包來、會先核對 SHA-256。步驟見 [OFFLINE.md](OFFLINE.md) 的「C. 網頁 Office 伺服器的離線包」。
 - **權限** — 只能開自己工作區裡的檔案。每一次讀寫都驗證伺服器的簽章與權杖（權杖綁使用者、那一份檔案、讀寫模式），可再限制伺服器的來源 IP；存檔檢查格式不變與工作區容量，開啟與存檔都記稽核。
 
@@ -350,6 +350,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 - **⚠ 非本機存取一律走反向代理 + HTTPS** — 只要不是「本機單人」使用（多人、內網其他電腦或對外），**一律放在 nginx（或 Caddy）反向代理 + HTTPS 後面，不要把 `:8765` 直接對網路開放**。應用程式預設只綁 `127.0.0.1:8765`（純 HTTP、沒有 TLS），直接對外等於以明文傳送帳號密碼與文件。正確做法見下方與 [OPS.md](OPS.md)。
 - **不上雲、資料留在自己手中** — 所有檔案處理發生在你的伺服器上
 - **上傳檔案檢查（選用，預設關閉）** — 設定 →「上傳檔案檢查」：病毒碼掃描（Linux / macOS 用 ClamAV，Ubuntu / Debian 可以 `sudo jtdt av install` 一行裝好；Windows 用內建的 Microsoft Defender），判定有惡意程式就拒收；掃毒服務連不上時放行並記錄、通知管理員。另有文件規則檢查（YARA-X，`sudo jtdt rules install` 另外安裝），找出 PDF 內嵌 JavaScript、Office 巨集等，命中只記錄不擋檔案
+- **處理程序隔離（Linux）** — Office 轉檔、PDF 壓縮與 PDF 解析在 bubblewrap 隔離環境裡執行：沒有網路、看不到資料目錄與其他暫存檔、系統目錄唯讀。安裝與 `jtdt update` 會自動設定（Ubuntu 23.10 起另外裝一份 AppArmor 設定檔），`jtdt sandbox status` 檢查；無法使用時照常執行、相依套件頁顯示原因
 - **資料加密：用全磁碟加密** — 上傳的檔案、工作區與資料庫，程式本身不加密（金鑰只能放在同一台，主機被入侵時擋不住）；要讓全部資料都符合加密要求，請把資料目錄放在全磁碟加密的磁碟上（Linux 用 LUKS、Windows 用 BitLocker、macOS 用 FileVault）。LDAP / AD 服務帳號密碼與遠端 OCR 伺服器權杖可以在「認證設定」改成加密存放（預設不啟用）。詳見 [COMPLIANCE.md](COMPLIANCE.md) 的「靜態資料加密」
 - **資料目錄獨立** — 不會跟使用者個人檔案混在一起，Windows 不 roam
 - **預設不啟用認證**（單機模式） — 全新安裝跟以前一樣大家直接用；要多人或內網部署再啟用

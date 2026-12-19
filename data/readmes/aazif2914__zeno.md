@@ -4,8 +4,7 @@
 
 ![tests](https://github.com/aazif2914/zeno/actions/workflows/tests.yml/badge.svg) ![license](https://img.shields.io/badge/license-MIT-blue)
 
-A local-first Windows desktop AI co-pilot for automation, business workflows, live web & YouTube learning, document knowledge, and natural conversation. Original codebase, written from scratch
-(see `PROVENANCE.md`). Runs comfortably on a 2-core / 8 GB laptop.
+A local-first desktop AI co-pilot for business operations, trading research, school management, student study, laptop & smart-home automation, and natural voice/text conversation. Original codebase, written from scratch (see `PROVENANCE.md`). Runs comfortably on a 2-core / 8 GB laptop.
 
 [Download the Windows Installer (`ZenoSetup-x64.exe`)](https://github.com/aazif2914/zeno/releases/latest/download/ZenoSetup-x64.exe) · [Portable ZIP (`Zeno-Windows-x64.zip`)](https://github.com/aazif2914/zeno/releases/latest/download/Zeno-Windows-x64.zip)
 
@@ -45,6 +44,10 @@ company mode, autostart, troubleshooting).
 
 ## What it does
 
+- **Role Modes (`zeno business mode`, `trader`, `school`, `student`, `default`)** — switch Zeno by voice or text (or in **Modes & Second Brain**) to tailor its focus, Second Brain priority, and quick tools for Founders/SMBs, Traders, School Management/Teachers, or Students.
+- **Linked Second Brain ("Two Brains, One Body")** — separate domain knowledge base (`data/domain_brain.sqlite3`) linked to Zeno's main memory across `trading`, `ecommerce`, `marketing`, `business`, `automation`, `academics`, `admin`, `events`, and `study`, with knowledge-graph links, starter packs, file ingestion (`brain2 ingest`), and automatic grounded recall in chat.
+- **Operational Suites & Backup** — persistent SQLite tools in `data/workspace_suite.sqlite3`: Founder **CRM deal pipeline** (`crm`, `deal add`, `deal due`), Trader **risk/position sizing & trade journal** (`risk`, `journal`), School **circulars, lesson plans & CSV attendance** (`circular`, `lesson`, `attendance`), Student **Leitner flashcards & exam tracker** (`cards`, `card due`, `exams`), one-click **Markdown report export** (`report`), and verified **SQLite backup/restore** (`backup create`, `backup restore`).
+- **Voice & Text Tool Calling** — natural replies and tool execution work in both voice and text chat: launch apps/Chrome profiles, inspect windows, queue approval-gated laptop/smart-home actions, search the live web, fetch market quotes/backtests, calculate ecommerce margins, and update your Second Brain or suites.
 - **Companion** — an animated presence that responds to real listening,
   thinking, and speaking states. Talk or type, continue hands-free after
   saying “Hey Zeno,” and keep separate conversations you can name, pin, and search.
@@ -200,8 +203,15 @@ model / model set <provider/model>   # OpenCode desktop brain model
 hotkey                               # global Ctrl+Space push-to-talk (pynput)
 voice test                           # hear the selected voice
 voice on                             # speak replies (REPL)
-voice list / voice set <profile>     # zeno_prime / _cold / _brief / _natural
+voice list / voice set <profile>     # oliver / zeno / emily
 autostart on|off|status              # start ZENO automatically at login
+business mode / trader mode          # switch role modes (school / student / default)
+brain2 status / brain2 list          # linked Second Brain (trading, ecom, school, study)
+crm / deal add / risk / journal      # founder CRM pipeline & trader journal/risk math
+circular / lesson / attendance       # school management & teacher toolkit
+cards / card due / exams             # student flashcards (Leitner) & exam tracker
+report business|trader|school|student # export clean Markdown reports
+backup create / list / restore       # SQLite-safe backup & verified restore
 ```
 
 ## Voice (free, no cloning) — best sound, your pick at setup
@@ -212,14 +222,17 @@ candidate, you pick by number, and only the chosen engine auto-installs
 Windows voice, setup never breaks). Reopen anytime with `voice setup` or
 the dashboard Voice Studio (with a Preview button for every profile).
 
-- `zeno_villain` — Edge neural `en-GB-RyanNeural` + villain warp v2: pitch 0.78 (floored, never cartoonish), sub-octave weight, subtle comb resonance, peak-only saturation. The deep, calm commander.
-- `zeno_offline` — Piper deep male (`en_GB-alan-medium`, downloaded once) + warp. Works fully offline.
-- `zeno_villain_sapi` — built-in Windows voice + warp. Zero install.
-- `zeno_natural` (default) — natural speech at its original pitch.
+- **Oliver** — British male neural speaker (Oliver), calm delivery.
+- **Zeno** — American male neural speaker (Guy), with an offline fallback.
+- **Emily** — Irish female neural speaker (Emily), direct delivery.
+
+These are assistant voice presets using named TTS speakers. Neural speech needs
+internet access. If a specific Windows fallback speaker is unavailable, the
+preview reports it instead of silently substituting the default voice.
 
 Engines are free (Edge neural / Piper / SAPI / espeak-ng) with automatic
 fallback. No voice cloning and no actor samples are used or shipped;
-profiles live in `config/voices.json` (see `voices.example.json`), Piper
+the three voices are defined in `zeno/voice.py`; offline model paths can be set in `config/voices.json`. Piper
 models download from upstream at setup and are not redistributed here.
 Test samples: `data/voice_*.wav`.
 

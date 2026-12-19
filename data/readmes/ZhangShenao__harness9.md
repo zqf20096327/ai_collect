@@ -1,21 +1,40 @@
-# harness9
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/harness9-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/harness9-banner.png">
+    <img alt="harness9 — embed a local-first Agent runtime in Go" src="docs/assets/harness9-banner.png" width="100%">
+  </picture>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Go Version](https://img.shields.io/badge/Go-1.25.3-00ADD8?logo=go)](go.mod)
-[![Go Reference](https://pkg.go.dev/badge/github.com/ZhangShenao/harness9/v2.svg)](https://pkg.go.dev/github.com/ZhangShenao/harness9/v2)
-[![Docs](https://img.shields.io/badge/docs-website-blue)](https://zhangshenao.github.io/harness9/)
+<h1 align="center">harness9</h1>
 
-**A local-first Agent harness you embed in Go.** Start with the public SDK (`go get github.com/ZhangShenao/harness9/v2`). The macOS desktop app and `harness9-server` are the other two ways to run it.
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
+  <a href="go.mod"><img alt="Go Version" src="https://img.shields.io/badge/Go-1.25.3-00ADD8?logo=go"></a>
+  <a href="https://pkg.go.dev/github.com/ZhangShenao/harness9/v2"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/ZhangShenao/harness9/v2.svg"></a>
+  <a href="https://zhangshenao.github.io/harness9/"><img alt="Docs" src="https://img.shields.io/badge/docs-website-blue"></a>
+</p>
 
-English | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>A local-first Agent harness you embed in Go.</strong><br>
+  Start with the public SDK: <code>go get github.com/ZhangShenao/harness9/v2</code>
+</p>
+
+<p align="center">
+  English | <a href="README.zh-CN.md">简体中文</a>
+</p>
 
 harness9 is for Go developers who want a production Agent loop inside their own service: tools, memory, and permissions, in one module. The built-in default tools, including bash, run locally unless you pass tools that do otherwise. Use the desktop app or the HTTP/SSE server when you want a UI instead of an import.
+
+The macOS desktop app and `harness9-server` are the other two ways to run it.
 
 | Entry point | Who it's for | Start |
 |---|---|---|
 | **Go SDK (`/v2`)** | Embed an Agent in a Go service | `go get github.com/ZhangShenao/harness9/v2` |
 | **macOS desktop** | A local workspace: sessions, chat, approvals, Plan/Diff | [v2.1.4 Apple Silicon app](https://github.com/ZhangShenao/harness9/releases/download/v2.1.4/harness9_2.1.4_darwin_arm64.zip) |
 | **`harness9-server`** | Any web client over HTTP/SSE | [v2.1.4 Linux and macOS binaries](https://github.com/ZhangShenao/harness9/releases/tag/v2.1.4) |
+
+**Contents:** [Why harness9?](#why-harness9) · [Quick Start](#quick-start) · [Architecture](#architecture-overview) · [Core Features](#core-features) · [Ecosystem](#ecosystem) · [SWE-bench](#swe-bench-benchmark) · [Documentation](#documentation)
 
 ---
 
@@ -30,9 +49,19 @@ Most Agent frameworks are either bloated (screens of abstraction, hundreds of de
 | **Complete** | Covers every core module an Agent needs to run. |
 | **Production-Ready** | Error recovery, context management, timeout control, concurrent tool execution — production-grade, not a demo. |
 
+The public SDK in v2.1.4 has no session-persistence option and no tool-authorization option. Earlier messages are passed by the caller via `history`. Built-in tools are not a security boundary.
+
 ---
 
 ## Quick Start
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/harness9-developer-flow-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/harness9-developer-flow.png">
+    <img alt="harness9 developer flow: install, configure, run, and extend" src="docs/assets/harness9-developer-flow.png" width="100%">
+  </picture>
+</p>
 
 ### Go SDK (Embed in Your Go Service)
 
@@ -68,7 +97,7 @@ func main() {
 }
 ```
 
-See [examples/quickstart/main.go](examples/quickstart/main.go) for custom tools and real-time event streaming (`RunStream`).
+See [examples/quickstart/main.go](examples/quickstart/main.go) for custom tools and real-time event streaming (`RunStream`). The [examples guide](examples/README.md) lists every sample program.
 
 Three more programs show how a run behaves past that basic call. Each one uses a deterministic in-process provider, so it runs with no API key:
 
@@ -117,7 +146,7 @@ v2.1.4 has no Intel Mac desktop build. Use the Intel server archive above, or bu
 
 ### Desktop App (macOS)
 
-The prebuilt Apple Silicon app is in the release above. To build the native client from source (sessions, streaming chat, approvals, Plan/Diff review, Seatbelt sandbox):
+The prebuilt Apple Silicon app is in the release above. To build the native client from source (sessions, streaming chat, approvals, Plan/Diff review). An unset sandbox setting routes bash through Docker; `SANDBOX_ENABLED=false` runs bash locally; Seatbelt (`sandbox-exec`) is used when that backend is selected:
 
 ```bash
 # Configure the API key (or put it in the project's .env)
@@ -157,11 +186,35 @@ See the [SSE Protocol design](https://zhangshenao.github.io/harness9/docs/sse-pr
 
 ---
 
+## Architecture Overview
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/harness9-architecture-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/harness9-architecture.png">
+    <img alt="harness9 architecture: public Go SDK, harness9-server, and macOS desktop" src="docs/assets/harness9-architecture.png" width="100%">
+  </picture>
+</p>
+
+The public SDK and `harness9-server` share `internal/agentengine` and run built-in tools locally. The macOS desktop app goes through `internal/appservice` and `internal/engine`. SVG sources live next to the PNG exports in [`docs/assets/`](docs/assets/).
+
+```mermaid
+flowchart LR
+  SDK[Public Go SDK] --> AgentEngine[internal/agentengine]
+  Server[harness9-server] --> AgentEngine
+  Desktop[macOS desktop] --> AppService[internal/appservice]
+  AppService --> Engine[internal/engine]
+  AgentEngine --> LocalTools[Local built-in tools]
+  Engine --> DesktopExec[Docker / local / Seatbelt]
+```
+
+---
+
 ## Core Features
 
 Each feature below links to its full technical writeup on the [documentation site](https://zhangshenao.github.io/harness9/).
 
-- **[macOS desktop app](https://zhangshenao.github.io/harness9/docs/desktop-app)** — Wails + React workspace: sessions, streaming chat, approvals, Plan/Diff review, and a native Seatbelt sandbox.
+- **[macOS desktop app](https://zhangshenao.github.io/harness9/docs/desktop-app)** — Wails + React workspace: sessions, streaming chat, approvals, and Plan/Diff review. An unset sandbox setting routes bash through Docker; `SANDBOX_ENABLED=false` runs bash locally; Seatbelt (`sandbox-exec`) is used when that backend is selected.
 - **[Web / SSE console](https://zhangshenao.github.io/harness9/docs/sse-protocol)** — standard HTTP/SSE console with reconnect, sequence dedup, and a live execution timeline.
 - **[Context Engineering](https://zhangshenao.github.io/harness9/docs/context-engineering)** — SQLite-backed session persistence, LLM-summarization compaction at an 80% threshold.
 - **[Long-Term Memory](https://zhangshenao.github.io/harness9/docs/long-term-memory)** — cross-session memory persisted to SQLite + FTS5, MEMORY.md materialized view injected into every prompt.
@@ -182,24 +235,11 @@ Each feature below links to its full technical writeup on the [documentation sit
 
 ---
 
-## Architecture Overview
-
-```mermaid
-flowchart LR
-  Client[Desktop App / Web Console] --> Runtime[harness9-server / appservice]
-  Runtime --> Engine[engine / agentengine]
-  Engine --> Provider[Provider]
-  Engine --> Tools[Tools / Sandbox / MCP]
-  Engine --> Memory[Memory / LTM / Planning]
-```
-
----
-
 ## Core Modules
 
 | Module | Description |
 |---|---|
-| **Desktop** | Native macOS workspace: sessions, streaming chat, approvals, Plan/Diff review, Seatbelt sandbox, and the bundled SSE console. |
+| **Desktop** | Native macOS workspace: sessions, streaming chat, approvals, Plan/Diff review, and the bundled SSE console. An unset sandbox setting routes bash through Docker; `SANDBOX_ENABLED=false` runs bash locally; Seatbelt is used when selected. |
 | **Web / SSE** | React + TypeScript console: EventSource subscription, sequence dedup, rAF batching, reconnect, and execution timeline. |
 | **Engine** | Standard ReAct main loop, blocking + streaming, event stream (token updates, compaction, tool results, thinking deltas). |
 | **Hooks** | Tool interceptors: HookRegistry (onion model) + OffloadHook + FilePlanWriter + DangerHook. |
@@ -244,11 +284,32 @@ flowchart LR
 
 ---
 
+## Ecosystem
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/harness9-ecosystem-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/harness9-ecosystem.png">
+    <img alt="harness9 ecosystem: provider integrations, AUR packaging, self-evaluation, and listings" src="docs/assets/harness9-ecosystem.png" width="100%">
+  </picture>
+</p>
+
+Documented relationships around harness9 are collected in [ECOSYSTEM.md](ECOSYSTEM.md). They are not a partner list and not production adoption.
+
+- **Provider integrations** ship in this repository: OpenAI, Anthropic, OpenRouter, [OrcaRouter](https://github.com/ZhangShenao/harness9/pull/115) (maintainer PR), [Nodecode](https://github.com/ZhangShenao/harness9/pull/127) (contributor disclosed a Foresight Labs affiliation), [Atlara](https://github.com/ZhangShenao/harness9/pull/128) (contributor disclosed they work on Atlara), and [Kunavo](https://github.com/ZhangShenao/harness9/pull/130) (contributor disclosed they operate Kunavo).
+- **Packaging**: [harness9-bin](https://aur.archlinux.org/packages/harness9-bin) on the AUR currently packages the v2.0.0 Linux CLI binaries. Packaging is not SDK embedding. See [Discussion #154](https://github.com/ZhangShenao/harness9/discussions/154).
+- **External SDK embedding**: GitHub code search and [pkg.go.dev](https://pkg.go.dev/github.com/ZhangShenao/harness9/v2?tab=importedby) did not show an external project importing `github.com/ZhangShenao/harness9/v2`.
+- **Adopters**: [ADOPTERS.md](ADOPTERS.md) currently records only the project's own SWE-bench self-evaluation.
+
+---
+
 ## SWE-bench Benchmark
 
-Self-evaluated **88.7%** on the full [SWE-bench Lite](https://github.com/princeton-nlp/SWE-bench) 300: **266/300**, strict pass@1, Wilson 95% CI [84.6%, 91.8%]. The run used `moonshotai/kimi-k3` via OpenRouter, the official `swebench` 4.1.0 harness, and blocked GitHub domains inside Docker so the agent could not fetch upstream answers.
+Self-evaluated **88.7%** (266/300, kimi-k3, strict pass@1; artifacts public in [ZhangShenao/swebench-lite-20260913](https://github.com/ZhangShenao/swebench-lite-20260913); official submission [SWE-bench/experiments#483](https://github.com/SWE-bench/experiments/pull/483) under review).
 
-The score belongs to the framework-plus-model pair (harness9 + Kimi K3). It is a self-evaluation, not an official leaderboard ranking. The submission [SWE-bench/experiments#483](https://github.com/SWE-bench/experiments/pull/483) is open and under review; it is not merged.
+The run used the full [SWE-bench Lite](https://github.com/princeton-nlp/SWE-bench) 300, Wilson 95% CI [84.6%, 91.8%], `moonshotai/kimi-k3` via OpenRouter, the official `swebench` 4.1.0 harness, and blocked GitHub domains inside Docker so the agent could not fetch upstream answers.
+
+The score belongs to the framework-plus-model pair (harness9 + Kimi K3). It is a self-evaluation, not an official leaderboard ranking. The submission is open and under review; it is not merged.
 
 - Technical report: [88.7% on the Full SWE-bench Lite 300](https://zhangshenao.github.io/harness9/blog/swebench-lite-887)
 - Public artifacts (predictions, logs, trajectories): [ZhangShenao/swebench-lite-20260913](https://github.com/ZhangShenao/swebench-lite-20260913)
@@ -259,6 +320,17 @@ The score belongs to the framework-plus-model pair (harness9 + Kimi K3). It is a
 ## Documentation
 
 Full documentation, architecture write-ups, and technical blog posts live on the [documentation site](https://zhangshenao.github.io/harness9/), including the [AGENTS.md](AGENTS.md) project conventions used to drive this repo's own Agent.
+
+| Doc | What it covers |
+|---|---|
+| [Quick Start](https://zhangshenao.github.io/harness9/docs/quick-start) | SDK, desktop, server, providers, FAQ |
+| [Examples](examples/README.md) | Runnable SDK programs |
+| [Sandbox](https://zhangshenao.github.io/harness9/docs/sandbox) | Which entry point sandboxes bash |
+| [Contributing](CONTRIBUTING.md) | Setup, DCO, pull requests |
+| [Ecosystem](ECOSYSTEM.md) | Provider integrations, packaging, listings |
+| [Adopters](ADOPTERS.md) | Documented production, internal, or evaluation use |
+| [Security](SECURITY.md) | Vulnerability reporting and sandbox boundaries |
+| [Roadmap](ROADMAP.md) | Public milestones |
 
 ---
 

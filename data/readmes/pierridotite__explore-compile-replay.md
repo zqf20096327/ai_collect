@@ -17,6 +17,8 @@
 
 <sub>English · [简体中文](i18n/zh-CN/README.md) · [日本語](i18n/ja/README.md) · [Español](i18n/es/README.md) · [Português](i18n/pt-BR/README.md) · [Tiếng Việt](i18n/vi/README.md) · [Türkçe](i18n/tr/README.md)</sub>
 
+<sub>Part of the agent testers built on ECR: [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · **Explore-Compile-Replay** · [home page](https://pierridotite.github.io/explore-compile-replay/)</sub>
+
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-follow-dark.svg"><img src="assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
 <a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-dark.svg"><img src="assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
@@ -164,9 +166,11 @@ What counts against ECR: one trace is not stable, and fails 3 replays of 20 on t
 
 </details>
 
+**Replayed ECR on another app?** [Show the proof](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml): the app, one trace that passes `ecr validate`, and a public run where its replay passed with no model. Each proof on a public app is listed here, credited by name, with its run. A failed replay is welcome too: it says where ECR breaks.
+
 ## Where it stands
 
-- **Works today:** the `ecr` command (`validate`, `compile`, `replay`, `repair`, `conformance`), a reference adapter, and a mobile adapter that compiles to Maestro flows. Measured on LocalSend, on Android emulators: replays with no model, and repairs that `ecr repair` checked on the device.
+- **Works today:** the `ecr` command (`validate`, `compile`, `replay`, `repair`, `diff`, `conformance`), a reference adapter, and a mobile adapter that compiles to Maestro flows. Measured on LocalSend, on Android emulators: replays with no model, and repairs that `ecr repair` checked on the device.
 - **Released:** on 26 November 2026, version 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) and the preprint of the paper ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), both on Zenodo.
 - **Since 0.1.0:** law L6 now passes on the reference adapter, a first MCP server lets an agent explore the reference adapter and get a valid trace back, and the example traces can be checked in Python. They came in 9 pull requests from [Sahinord](https://github.com/Sahinord), the first outside contributor. Details: [CHANGELOG.md](CHANGELOG.md).
 - **Not yet:** iOS, a package on npm.
@@ -191,7 +195,7 @@ ECR is a pattern, not a mobile tool: any system that an agent can use can be exp
 **Built with ECR:**
 
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), by [pierridotite](https://github.com/pierridotite), for mobile apps, the first project that writes ECR traces. Its agents explored LocalSend for the paper, and the 7 traces kept from them replay there with no model: [results](#results-on-localsend).
-- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), by [pierridotite](https://github.com/pierridotite) and [AntoninR-cmd](https://github.com/AntoninR-cmd), for websites. Persona agents use a site in desktop and phone browsers, and each path compiles to a Playwright test that replays in CI with no model.
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), by [pierridotite](https://github.com/pierridotite) and [AntoninR-cmd](https://github.com/AntoninR-cmd), for websites. Persona agents use a site in desktop and phone browsers, and each path compiles to a Playwright test that replays in CI with no model. On [Excalidraw](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/excalidraw.md), its six paths replayed 120 of 120 times with no model, and its testers found two French labels left in English on phones, with a fix proposed in [excalidraw/excalidraw#13112](https://github.com/excalidraw/excalidraw/pull/13112). On [reveal.js](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/reveal.md), ten paths replayed 200 of 200 times, and the testers found that a link to a slide opens the first slide on a phone, with a fix proposed in [hakimel/reveal.js#3986](https://github.com/hakimel/reveal.js/pull/3986).
 
 <details>
 <summary>Ideas to build</summary>

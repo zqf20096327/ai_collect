@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--18-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1406-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--19-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1402-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,18 +20,18 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1406 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1402 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 228 | 2026-12-17 | [View papers](#category-perception-sensor-fusion) |
+| Perception & Sensor Fusion | 226 | 2026-12-17 | [View papers](#category-perception-sensor-fusion) |
 | Prediction & World Models | 113 | 2026-12-17 | [View papers](#category-prediction-world-models) |
 | Planning & Decision-Making | 87 | 2026-12-15 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 60 | 2026-12-17 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 41 | 2026-12-15 | [View papers](#category-mapping-localization) |
 | End-to-End & VLA | 176 | 2026-12-17 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 197 | 2026-12-17 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 153 | 2026-12-16 | [View papers](#category-systems-deployment-connectivity) |
+| Safety, Security & Verification | 196 | 2026-12-17 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 152 | 2026-12-16 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 31 | 2026-12-17 | [View papers](#category-human-factors-policy) |
 | Cross-cutting / Other | 320 | 2026-12-17 | [View papers](#category-cross-cutting-other) |
 
@@ -45,25 +45,25 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Dataset | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
 | Benchmark | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 208 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Simulation | 209 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 25 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 114 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| Cooperative / V2X | 112 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 131 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
-| Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
+| World Model | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Imitation Learning | 30 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
 | Hardware / Real-Time | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 85 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Explainability | 84 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 228 papers
+## Perception & Sensor Fusion · 226 papers
 
 <a id="paper-2612-28607"></a>
 
@@ -599,7 +599,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-28129"></a>
 
-### Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks ![Recent](https://img.shields.io/badge/Recent-orange)
+### Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Binay Kumar Singh, Niels Da Vitoria Lobo<br>
 **Published:** 2026-11-18<br>
@@ -610,7 +610,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-24327"></a>
 
-### Pixel2Perspective: A Benchmark for Multi-Modal and Multi-View Generalization in Vision-Language Models ![Recent](https://img.shields.io/badge/Recent-orange)
+### Pixel2Perspective: A Benchmark for Multi-Modal and Multi-View Generalization in Vision-Language Models ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Aditya Gandhamal, Aniruddh Sikdar, Arya Kishor, Suresh Sundaram<br>
 **Published:** 2026-11-18<br>
@@ -1360,7 +1360,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-22857"></a>
 
-### Image Frame Dynamic Object Segmentation and Ego Motion Estimation using Radar Image Fusion ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Image Frame Dynamic Object Segmentation and Ego Motion Estimation using Radar Image Fusion
 
 **Authors:** Astik Srivastava, Suhani Grover, Avinash Sharma, Madhava Krishna<br>
 **Published:** 2026-09-19<br>
@@ -1370,7 +1370,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-22896"></a>
 
-### Combining Foundation Model Confidence and Monocular Depth for Training-Free Out-of-Distribution Segmentation ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Combining Foundation Model Confidence and Monocular Depth for Training-Free Out-of-Distribution Segmentation
 
 **Authors:** Serin Varghese, Fabian Hüger, Kira Maag<br>
 **Published:** 2026-09-19<br>
@@ -1646,4 +1646,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Xin Zhou, Zongchuang Zhao, Zhibo Yang, Mingsheng Li, Humen Zhong, et al.<br>
 **Published:** 2026-08-31<br>
-**Links:** [arXiv abstract]
+**Links:** [arXiv abstract](https://arxiv.org/abs/2609.00111) | [PDF](https://arxiv.org/pdf/2609.00111.pdf) | [↑ BackToTop](#browse-by-

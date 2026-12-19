@@ -16,17 +16,14 @@ Additionally, we understand that sometimes code can be complex, which is why we'
 <br>
 <br>
 
-<p align="center">
-About Us : 
-  <a href="https://www.qxresearch.org">
-    @qxresearch
-  </a>
+### About @qxresearch
 
-</p>
+qxresearch is an independent, non-commercial open-source AI and Python learning initiative maintained by @xiaowuc2. Every walkthrough bridges core math with transparent, open-source code implementations—built to support clear structural understanding for students, researchers, and developers.
 
-qxresearch AI is a high-fidelity systems engineering hub tracking structural AI applications. Every walkthrough bridges rigorous core math into completely transparent, open-source code executions—built to advance clear structural understanding for researchers, developers, and AI engineers alike.
+<br>
 
-For 1 to 1 Personalised training on Python (DSA,AI/ML) Contact : rohitmandal814566@gmail.com
+> **Note:** I am currently concluding active 1-on-1 training and consulting sessions ahead of starting full-time graduate studies (MS in Computer Science) in January 2027. For academic or research collaborations, feel free to reach out at `rohitmandal814566@gmail.com`.
+
 
 <br>
 <br>

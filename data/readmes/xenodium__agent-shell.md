@@ -68,6 +68,7 @@ Works with 26 agents today, and any other that speaks ACP:
 
 Do take a look at all these blog posts as they showcase most =agent-shell= features.
 
+- [[https://xenodium.com/agent-shell-1-0][agent-shell 1.0]].
 - [[https://xenodium.com/agent-shell-0-98-updates][agent-shell 0.98 updates]].
 - [[https://xenodium.com/agent-shell-0-87-updates][agent-shell 0.87 updates]].
 - [[https://xenodium.com/agent-shell-0-78-updates][agent-shell 0.78 updates]].
@@ -1550,5 +1551,4 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-send-screenshot-to                          | Like `agent-shell-send-screenshot' but prompt for which shell to use.          |
 | C-c C-s                                               | agent-shell-set-session-config-option                   | Set a session config option.                                                   |
 | C-c RET                                               | agent-shell-set-session-mode                            | Set session mode (if any available).                                           |
-| C-c C-v                                               | agent-shell-set-session-model                           | Set session model.                                                             |
-| C-c C-t                                        
+| C-c C-v                                               | agent-shell-set-session-model                           | Set session model.                                                   

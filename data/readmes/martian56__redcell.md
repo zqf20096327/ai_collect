@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/redcell-logo.svg" alt="REDCELL" width="560">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/redcell-logo-dark.svg">
+    <img src="docs/redcell-logo.svg" alt="REDCELL" width="420">
+  </picture>
 </p>
 
 <p align="center">
@@ -17,8 +20,19 @@
 </p>
 
 <p align="center">
-  <img src="images/in-action.png" alt="REDCELL operator console mid-run: the multi-agent graph, verified critical findings, live terminals with sqlmap, a caught reverse shell, and the agent asking the operator before it dumps a user table" width="900">
+  <img src="images/demo.gif" alt="A finished REDCELL run: the chat with the orchestrator, then the activity feed, agents, findings, plan, attack surface and proxy panels opened beside it one at a time." width="100%">
 </p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/chat.png" alt="The chat with the orchestrator on the left and the live activity feed on the right."><br><sub><b>Chat and activity</b>: talk to the orchestrator and watch each step the agents take.</sub></td>
+    <td width="50%"><img src="images/console.png" alt="The chat beside the findings table and the orchestrator's task plan."><br><sub><b>Findings and plan</b>: what was found, and the task list the orchestrator keeps.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="images/overview.png" alt="Overview page with session counts, open findings by severity, a findings chart and recent sessions."><br><sub><b>Overview</b>: sessions and open findings across every engagement.</sub></td>
+    <td width="50%"><img src="images/playbooks.png" alt="Playbooks page listing the built-in technique playbooks with a switch for each and a detail view."><br><sub><b>Playbooks</b>: the technique guides executors load, which you can edit or turn off.</sub></td>
+  </tr>
+</table>
 
 > [!WARNING]
 > REDCELL is provided for education, research, and legal, authorized security testing only. Use it only to test systems you own or have explicit written permission to test, and only within an agreed scope. Unauthorized access to or interference with computer systems is a crime in Azerbaijan (Criminal Code articles 271 to 273) and under the laws of most other countries. How you use it, and staying within the law, is entirely your responsibility.
@@ -41,31 +55,21 @@ Models are pluggable through LiteLLM, so you can point it at OpenAI, Anthropic, 
 ## Features
 
 - **Multi-agent engine.** A LangGraph plan/act loop. The orchestrator delegates objectives to executor agents that run shell tools and record findings, loot, and hosts as they work.
-- **Structured tools.** Dedicated tools for nmap, nuclei, directory and vhost discovery, and Metasploit search and run. Each parses its own output into the attack surface or findings, so a scan records hosts and vulnerabilities without a follow-up step. `run_command` covers anything without a dedicated tool.
+- **Structured tools.** Dedicated tools for nmap, nuclei, directory and vhost discovery, and Metasploit. Each parses its own output into the attack surface or findings, so a scan records what it found without the agent retyping it. A Metasploit exploit can hand its session to a REDCELL listener, so the shell survives after msfconsole exits.
 - **Real execution, local or remote.** Tools run in a Kali container over `docker exec`. Pick localhost or a saved server per session; a remote server runs the same container over SSH with host networking.
-- **Agent browser.** For login flows and JavaScript-heavy apps that shell tools cannot reach, an agent drives a real Chromium in the Kali container. You watch it live and can take control to click through something yourself, then hand it back.
+- **Agent browser.** For login flows and JavaScript-heavy apps that shell tools cannot reach, an agent drives a real Chromium in the Kali container. It reads response headers, cookie flags, storage and the request log as well as the page. You watch it live and can take control to click through a step yourself.
 - **Reverse shells.** An agent opens a listener, catches the shell, and gives you an interactive terminal on it. You can also open your own terminals and run commands yourself.
 - **Network pivoting.** Route tool traffic through a caught reverse shell to reach hosts that are only visible from the compromised machine. A chisel reverse SOCKS tunnel carries it, and nmap runs through the tunnel automatically.
-- **Chat drives the run.** Tell the chat what you want and it steers the live orchestrator, or reopens a finished run to take on new work. It answers questions about the engagement too.
+- **Chat drives the run.** The orchestrator is in the chat. Ask it what it is doing and it answers while the executors keep working, steer it and it changes course, and when the run ends it leaves a summary. A session keeps one continuous thread across its runs.
+- **Limits the agent cannot talk its way past.** Write "read-only" or "no exploitation" in the run instruction or the rules of engagement and the run is held to it at the tool gate, not only in the prompt. Blocked actions are logged, and only you can lift the limit.
+- **A plan you can read.** The orchestrator keeps a task list, updates it as it goes, and carries unfinished tasks into the next run of the session.
+- **Playbooks.** Executors load technique playbooks that match their task. Ten are built in; you can edit them, add your own or turn any off.
 - **Code-scan sessions.** Point a session at a public git repo or a local folder for a source-code security review, with findings mapped back to file and line.
 - **Per-session config.** Set the execution server, the model, and an optional egress proxy per session. Servers and proxies come with a real connection test so you know they work before you rely on them.
 - **Findings triage.** Verify or dismiss findings and merge duplicates the agent recorded twice. The report leaves out the dismissed ones and marks the verified ones.
 - **Reports.** Export a PDF plus JSON and SARIF. The write-up is generated by the session's model and cleaned up to read like a person wrote it, with an executive summary, methodology, findings, and remediation in priority order.
 - **Live console.** The activity feed, terminals, and the agent's browser stream over WebSockets; the agent graph, findings, loot, attack surface, listeners, and proxy history refresh on a short poll. All of it updates live as the run works.
 - **Notifications.** In-app toasts, plus browser notifications when the tab is in the background so a question from the agent or a caught shell does not sit unseen.
-
-## Screenshots
-
-<table>
-  <tr>
-    <td width="50%"><img src="images/chat.png" alt="The operator chat: steer the orchestrator in a Codex/Claude-style thread with a live status of what the agent is doing."><br><sub><b>Operator chat</b>: steer the orchestrator; it answers and shows what it is doing right now.</sub></td>
-    <td width="50%"><img src="images/overview.png" alt="Overview dashboard: active sessions, open findings by severity, a cumulative findings chart, and recent sessions."><br><sub><b>Overview</b>: sessions, findings by severity, and the cumulative discovery trend.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="images/findings.png" alt="Findings triage grouped by severity with CVSS and a detail panel showing the validated CWE citation."><br><sub><b>Findings</b>: triage by severity with CVSS and validated CWE citations.</sub></td>
-    <td width="50%"><img src="images/reports.png" alt="Report view with a live executive-summary preview and findings by priority."><br><sub><b>Reports</b>: generate a PDF/JSON/SARIF write-up with a live preview.</sub></td>
-  </tr>
-</table>
 
 ## Architecture
 
@@ -74,7 +78,7 @@ flowchart LR
   UI["Operator console<br/>React + Vite"] -->|REST + WebSocket| API["FastAPI"]
   API --> PG[(PostgreSQL)]
   API --> RS[(Redis<br/>pub/sub + queue)]
-  API --> S3[(MinIO<br/>files & reports)]
+  API --> S3[(SeaweedFS<br/>files & reports)]
   RS --> W["Worker (arq)"]
   W --> ENG["Engine<br/>LangGraph + LiteLLM"]
   ENG -->|docker exec| KALI["Kali container<br/>local or remote over SSH"]
@@ -87,44 +91,70 @@ The API does not run agents. It queues a run, the worker executes it, and the wo
 
 ## Stack
 
-Python 3.12, FastAPI, async SQLAlchemy + asyncpg, Alembic, arq, LangGraph, LiteLLM, ReportLab, PostgreSQL, Redis, MinIO, asyncssh. Frontend: React 18, Vite, TypeScript, Tailwind, TanStack Query, xterm. Tooling: uv for Python, bun for the frontend.
+Python 3.12, FastAPI, async SQLAlchemy + asyncpg, Alembic, arq, LangGraph, LiteLLM, ReportLab, PostgreSQL, Redis, SeaweedFS, asyncssh. Frontend: React 18, Vite, TypeScript, Tailwind, TanStack Query, xterm. Tooling: uv for Python, bun for the frontend.
 
 ## Quickstart
 
-You will need Docker, [uv](https://docs.astral.sh/uv/), and [bun](https://bun.sh/).
+You need Docker (Docker Desktop on macOS and Windows). Then, from the repo root:
 
-One command brings up infra, installs deps, migrates and seeds the database, and runs all three processes:
+```bash
+docker compose -f docker-compose.dev.yml up
+```
+
+This starts Postgres, Redis, SeaweedFS, the API, the worker and the web dev server. On first start it installs the Python and web dependencies into Docker volumes, runs the migrations and `rc seed` (buckets, provider catalog, admin user), so the first run takes a few minutes. Later runs are quick.
+
+Open http://localhost:5183 and sign in as `admin` / `admin`. That account is created by the first seed. To use other credentials, set `REDCELL_ADMIN_USERNAME` and `REDCELL_ADMIN_PASSWORD` in `.env` before the first start (see `.env.example`); changing them later does not touch an existing account.
+
+The source is mounted into the containers. Edits to `apps/api`, `apps/worker`, `packages/core` and `apps/web` reload on their own.
+
+With make (Linux, macOS, or Windows with make installed):
+
+| Command | What it does |
+| --- | --- |
+| `make up` | start the stack in the background |
+| `make logs` | follow the logs (`make logs s=api` for one service) |
+| `make ps` | show service status |
+| `make down` | stop the stack, keep the data |
+| `make migrate` | install deps, run migrations and the bootstrap seed again |
+| `make seed` | add the demo data (ACME, Globex, Initech) to a fresh database |
+| `make reset` | stop the stack and delete its volumes (database, files, deps) |
+
+Without make, the same commands are:
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+docker compose -f docker-compose.dev.yml logs -f --tail=100 api
+docker compose -f docker-compose.dev.yml ps
+docker compose -f docker-compose.dev.yml down
+docker compose -f docker-compose.dev.yml run --rm migrate
+docker compose -f docker-compose.dev.yml exec api rc seed --demo
+docker compose -f docker-compose.dev.yml down -v --remove-orphans
+```
+
+Runs execute real tools by default. Add a provider API key in Settings. The worker starts tool containers through the Docker socket and pulls the Kali image (`ghcr.io/martian56/redcell-kali:latest`) the first time a run needs it. To replay canned output instead, set `REDCELL_RUN_MODE=sim` in `.env` and restart with `docker compose -f docker-compose.dev.yml restart api worker`.
+
+### Running the apps on the host
+
+If you prefer to run the Python and web processes yourself (you need [uv](https://docs.astral.sh/uv/) and [bun](https://bun.sh/)), `./scripts/dev.sh` starts only the infrastructure in Docker, then installs deps, migrates, seeds and runs all three processes:
 
 ```bash
 ./scripts/dev.sh
 ```
 
-Then open http://localhost:5183 and sign in with `admin` / `admin`. The steps it runs, if you prefer to do them by hand:
+Or by hand:
 
 ```bash
-# 1. infrastructure (Postgres, Redis, SeaweedFS)
-docker compose -f docker-compose.dev.yml up -d
-
-# 2. Python deps, database, and seed data
+docker compose -f docker-compose.dev.yml up -d redis postgres seaweedfs
+cp .env.example .env
 uv sync --group live
 uv run rc db upgrade
-uv run rc seed              # admin user, provider catalog, buckets
-
-# 3. copy the env template
-cp .env.example .env
-
-# 4. run the three processes (separate terminals)
+uv run rc seed
 cd apps/api    && uv run uvicorn app.main:app --host 127.0.0.1 --port 8080
 cd apps/worker && uv run arq worker.settings.WorkerSettings
 cd apps/web    && bun install && bun run dev
 ```
 
-Or start all three at once with a process manager (they are declared in the
-`Procfile`): `pipx install honcho` then `honcho start`.
-
-Open http://localhost:5183 and sign in with `admin` / `admin`.
-
-Runs execute real tools by default. Add a provider API key in Settings and make sure Docker can pull the Kali image (`ghcr.io/martian56/redcell-kali:latest`). To dry-run against canned output instead, set `REDCELL_RUN_MODE=sim` in `.env`.
+Set `VITE_API_MODE=http` in `apps/web/.env` (see `apps/web/.env.example`) so the web app talks to the API. Do not run these next to the full dev stack: both use ports 8080 and 5183.
 
 ### Practice targets
 
@@ -135,25 +165,34 @@ docker compose -f docker-compose.targets.yml up -d
 # DVWA http://localhost:8081 · Juice Shop http://localhost:3000 · WebGoat http://localhost:8082
 ```
 
+They run as a separate compose project (`redcell-targets`), so starting, stopping or resetting them never touches the dev stack, and `make reset` never touches them. The Kali tool container uses the Docker host network, so a session can target them at the same `localhost` URLs. Stop them with `docker compose -f docker-compose.targets.yml down`.
+
 ## Deploy (self-host)
 
-Run REDCELL on a server with the published images behind a Caddy reverse proxy, so the web app and API share one origin (no CORS) and HTTPS is handled for you. On a fresh server:
+Run REDCELL on a server with the published images behind a Caddy reverse proxy, so the web app and API share one origin (no CORS) and HTTPS is handled for you. On a fresh Linux server, one command does it:
 
 ```bash
-git clone https://github.com/martian56/redcell.git
-cd redcell
-./deploy.sh
+curl -fsSL https://raw.githubusercontent.com/martian56/redcell/main/install.sh | bash
 ```
 
-The script installs Docker if it is missing, then asks how REDCELL will be reached:
+It downloads REDCELL into `~/redcell`, installs git and Docker if they are missing, then asks how REDCELL will be reached:
 
 1. **This server directly, no domain** - plain HTTP on the server IP. Good for a quick trial or a private network.
 2. **A domain pointed straight at this server** - Caddy provisions a Let's Encrypt certificate automatically (point an A or AAAA record at the server first) and serves `https://your-domain`.
 3. **A domain behind Cloudflare, Coolify, or another proxy or CDN** - the proxy provides the public HTTPS certificate and forwards to this server. The origin serves both plain HTTP (:80) and a self-signed HTTPS (:443), so it works with a proxy that connects over HTTP or one that accepts the origin's certificate (for Cloudflare, SSL mode Full; Full (strict) needs a Cloudflare Origin Certificate).
 
-It writes your answers to `.env`, pulls the images, and starts the stack. Read the generated admin password with `docker compose logs init-secrets`, then sign in as `admin` and change it. To change how it is reached later, just re-run `./deploy.sh` and pick a different option.
+It writes your answers to `.env`, pulls the images, starts the stack, and prints the address and the generated admin password. Sign in as `admin` and change it. To change how it is reached later, run `./deploy.sh` in `~/redcell` and pick a different option. Running the one-liner again updates the copy and redeploys.
 
-Only ports 80 and 443 are published; Postgres, Redis, MinIO, the API, and the web app stay on the internal network. Stored files are streamed through the API, so object storage is never exposed. See [docs/DEPLOY.md](docs/DEPLOY.md) for the details of each mode.
+To skip the questions, for example from a provisioning script, give the answers up front:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/martian56/redcell/main/install.sh \
+  | REDCELL_DEPLOY_MODE=domain REDCELL_DOMAIN=redcell.example.com REDCELL_INSTALL_DOCKER=1 bash
+```
+
+`REDCELL_DEPLOY_MODE` is `ip`, `domain` or `proxy`. The `ip` mode also needs `REDCELL_ACCEPT_HTTP=1`, because it serves plain HTTP. `REDCELL_DIR` changes where the copy lives. If you would rather read the script first, clone the repository and run `./deploy.sh` yourself; it is the same thing.
+
+Only ports 80 and 443 are published; Postgres, Redis, SeaweedFS, the API, and the web app stay on the internal network. Stored files are streamed through the API, so object storage is never exposed. See [docs/DEPLOY.md](docs/DEPLOY.md) for the details of each mode.
 
 ## Configuration
 
@@ -177,9 +216,10 @@ packages/
   api-client/          the single typed client the UI talks to (mock + HTTP)
 docker/                Kali execution image, web/api images, Caddy config
 docker-compose.yml           full stack behind a Caddy reverse proxy (self-host)
-docker-compose.dev.yml       Postgres + Redis + MinIO
+docker-compose.dev.yml       contributor stack (infra, api, worker, web)
 docker-compose.targets.yml   local vulnerable targets
-deploy.sh                    interactive self-host deploy
+install.sh                   one-line installer for a server (fetches the repo, runs deploy.sh)
+deploy.sh                    self-host deploy, interactive or answered through the environment
 ```
 
 ## Documentation

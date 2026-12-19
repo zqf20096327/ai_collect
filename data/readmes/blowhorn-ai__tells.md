@@ -12,13 +12,17 @@ Read the finished report from the page. The Raw report panel, `pre#jsonOut` with
 
 **Server.** Request headers (sensitive values redacted), client IP and Cloudflare connection data (country, colo, ASN, protocol, RTT), proxy-style headers (`Forwarded`, `Via`, `X-Forwarded-*` and similar), a datacenter ASN heuristic, optional IP intelligence for proxy, VPN, Tor and datacenter addresses, and managed bot fields when enabled.
 
-**Browser.** `navigator` facts and client hints, permissions, storage, screen and viewport, locale and timezone, automation globals and headless markers, prototype and getter checks, plugin consistency, canvas, WebGL, audio, font and CSS media fingerprints, WebGPU, `performance.memory`, Resource Timing, DRM, speech voices, Permissions Policy, sensors, media constraints, a capped, display-only catalog of known extension probes, foreign full-viewport overlays, the display-only side-chrome width gap, WebRTC candidates and browser-to-edge latency.
+**Browser.** `navigator` facts and client hints, permissions, storage, screen and viewport, locale and timezone, automation globals and headless markers, prototype and getter checks, plugin consistency, canvas, WebGL, audio, font and CSS media fingerprints, WebGPU, `performance.memory`, Resource Timing, DRM, speech voices, Permissions Policy, sensors, media constraints, a capped, display-only catalog of known extension probes (Blowhorn's own extension among them, whose files must stay unreachable from a page), foreign full-viewport overlays, the display-only side-chrome width gap, WebRTC candidates and browser-to-edge latency.
 
 **Cross-context consistency.** The same facts read in the window, a Web Worker, a Service Worker and a same-origin iframe must agree, and the request headers must agree with what the browser reports.
 
 **Fingerprint protection.** Canvas, WebGL, audio, fonts and voices are each read three times in the window and once in a same-origin iframe, and canvas and WebGL once more in a Web Worker. A solid-colour canvas and a constant audio signal act as controls. Each surface is classed as stable, randomized per session, randomized per read, blocked, or inconsistent between contexts, and only those counts and classes are sent. The Worker re-derives the class. A surface that reads differently in the window than in a worker or iframe scores `fingerprint_context_inconsistent`. Randomization is reported as `fingerprint_randomized` at 0 points, because privacy browsers randomize too.
 
 **Tracker blocking.** A hidden frame from another site writes one fixed test cookie, reads it back and deletes it, then asks `document.hasStorageAccess()`. Third-party cookies read allowed, kept per site (partitioned, as in Firefox by default) or blocked. Do Not Track comes from `navigator.doNotTrack` and the `DNT` header. Both are reported at 0 points as `third_party_cookies_blocked` and `do_not_track_on`, because privacy settings are not a bot signal. The cookie test needs a second site to frame, so it reads not measured until one is set up (see Deploy). Local runs on `127.0.0.1` frame `localhost`, which browsers treat as another site.
+
+**DNS resolver.** The page asks `edns.ip-api.com` which resolver looked up a one-off name for the browser. The Worker places the resolver in a country and compares it with the request's country. The same country, the request address itself, or a public DNS service such as Google, Cloudflare or Quad9 passes. A resolver in another country raises `dns_resolver_country_mismatch`, which scores 0 points until real human runs have calibrated it, so it warns on the row and in the verdict line and never changes the score. A lookup that failed, a blocked request or an unplaceable country reads as not available, never as a pass. This reads the resolver the browser used; it does not test for leaks around a VPN client's own tunnel.
+
+**One-line verdict.** `verdict.one_line` on the `/api/check` and `/api/report` bodies is one sentence to quote, such as `Looks human: 96/100, no signals flagged; 6 of 6 evidence checks ran.` The Worker builds it from the score, the reasons and the coverage, so it names the checks that did not run (`not run: ...`), says "no signals flagged" without qualification only when every evidence check ran, and names the largest signal when any fired. It appears under the score on the page. It is not stored in the reports catalog or shared copies, and it is not a verdict input.
 
 **Behavior.** A transparent score from pointer, key, scroll, focus and frame timing. The Worker derives that score from the evidence the page posts and uses the derived score in the verdict. An optional interaction test (press Start, type one fixed phrase, press Submit or Enter in the field; Enter or Space on either button also works) adds 15 checks of event order, click geometry, press length, key rhythm, focus and blur, and tab visibility, which stay warn-only until calibrated. Calibration on completed human runs is gated in `public/interaction-checks.js` (`INTERACTION_CALIBRATION`: the minimum run count, the count and window behind it) and fitted by `scripts/calibrate.mjs --interaction`, which refuses to adopt thresholds from fewer than 20 completed human runs or from a split half that disagrees with itself, and prints before and after verdict counts for a flag flip.
 
@@ -35,6 +39,8 @@ curl https://tells.blowhorn.ai/api/check
 | `/api/check` | GET | Server-side signals and a verdict |
 | `/api/ping` | GET | Latency sample (the page calls it while it collects) |
 | `/api/report` | POST | Full verdict for a client report the page collected |
+| `/api/share` | POST | A private link to a redacted copy of a result, after the visitor presses Share this report |
+| `/s/<id>` | GET | The shared result page, until it expires (never indexed) |
 
 `GET /api/check` and `POST /api/report` success bodies include `schema_version` (integer `1`). The report schema is `schemas/report.schema.json` and the check schema is `schemas/check.schema.json` (draft 2020-12, `$id` under `https://tells.blowhorn.ai/schemas/v1/`). The check body is the report body without `client` and `detections`. Download JSON and Copy JSON serialize that response, including `schema_version`. Check rows, `server.cloudflareBotManagement`, the interaction report, fingerprint stability, extension discovery (`schemas/extension-discovery.schema.json`, echoed at `client.surfaces.extensions` when the page collected it) and the in-browser report comparison have their own schemas in `schemas/`; unit tests validate the real Worker output against them. Extension discovery is display-only: catalog version, method, probe results, inconclusive rows, and plain-language insights. Stored catalog rows omit those probe hits.
 
@@ -57,7 +63,7 @@ No weight or threshold changes on this table: the bot side is real but small, an
 
 Open [/compare/](https://tells.blowhorn.ai/compare/) and paste or drop two files from Download JSON. The diff runs in the browser: verdict label, score and reasons, each check row's status and summary, and the flag groups the result page shows. Nothing is posted and nothing is stored. If `schema_version` is missing or the two versions differ, the page warns that scores are only comparable across the same version, and still diffs overlapping fields. A file that is not a Tells report is named as such. IP addresses, WebRTC candidates, history length, extension probe results, fingerprint hashes, GPU vendor and renderer, and font lists are omitted even when an older download still has them.
 
-The open check catalog is [`schemas/check-catalog.json`](schemas/check-catalog.json) (schema [`schemas/check-catalog.schema.json`](schemas/check-catalog.schema.json)). `catalog_version` is **1.0.9**. It lists every check row and every scored reason that already ships, including not-available rows and the 0-point `fingerprint_randomized` reason. The [/checks/changelog/](https://tells.blowhorn.ai/checks/changelog/) page records that version. `node scripts/generate-check-pages.mjs` writes the [/checks/](https://tells.blowhorn.ai/checks/) index and each catalog check page from that file. `tests/generate-check-pages.test.js` fails if a catalog check has no page, if a page drifts from the catalog, or if the index omits a check. `/checks/changelog/` and `/checks/platforms/` stay hand-written. The catalog is not a field on `/api/report`.
+The open check catalog is [`schemas/check-catalog.json`](schemas/check-catalog.json) (schema [`schemas/check-catalog.schema.json`](schemas/check-catalog.schema.json)). `catalog_version` is **1.1.0**. It lists every check row and every scored reason that already ships, including not-available rows and the 0-point `fingerprint_randomized` reason. The [/checks/changelog/](https://tells.blowhorn.ai/checks/changelog/) page records that version. `node scripts/generate-check-pages.mjs` writes the [/checks/](https://tells.blowhorn.ai/checks/) index and each catalog check page from that file. `tests/generate-check-pages.test.js` fails if a catalog check has no page, if a page drifts from the catalog, or if the index omits a check. `/checks/changelog/` and `/checks/platforms/` stay hand-written. The catalog is not a field on `/api/report`.
 
 API routes are rate limited at the Worker edge by route and client IP (30 calls a minute by default).
 
@@ -129,16 +135,17 @@ A stock headless browser is expected to exit 4. That means the check finished. `
 This is not a "nothing leaves your browser" checker. Scoring happens on the server, so the readings have to get there. This is what happens on each run:
 
 - The page runs its checks on load and posts the readings to `/api/report`. The Worker scores them and returns the report. Unless the visitor opts out, it also keeps a redacted copy of the report for 90 days (see below). Workers observability is off in `wrangler.json`, so there are no request logs.
-- The Worker sends the visitor's IP address, and nothing else, to ipapi.is to check for datacenter, proxy, VPN and Tor addresses. `/api/check` and `/api/report` both do this; `/api/ping` does not. Set `IP_INTEL_PROVIDER=none` to turn it off.
+- The Worker sends the visitor's IP address, and nothing else, to ipapi.is to check for datacenter, proxy, VPN and Tor addresses. `/api/check`, `/api/report` and `/api/share` all do this; `/api/ping` does not. Set `IP_INTEL_PROVIDER=none` to turn it off.
 - The Worker also checks a public IPv4 address against two spam lists, SpamCop and PSBL, by sending the reversed address as a DNS query to Cloudflare's DNS-over-HTTPS resolver. Only lists that name an address for spam it sent are queried, never lists that name residential or dynamic addresses. Set `IP_BLACKLIST_PROVIDER=none` to turn this off on its own; `IP_INTEL_PROVIDER=none` turns it off too.
 - The WebRTC check asks Google's public STUN server (`stun.l.google.com`) for the browser's address, as any WebRTC page can.
+- The DNS resolver check has the browser fetch `https://edns.ip-api.com/json`, a free public service that answers from its own DNS server and names the resolver that looked up the one-off name. The service sees the visitor's IP address, as any site the browser opens does. The page posts the resolver's address and label with the other readings; the Worker sends that resolver address, never the visitor's, to the IP-intelligence provider to place it in a country, unless the resolver is the request address or names a public DNS service. Set `IP_INTEL_PROVIDER=none` and the country lookup stops, so the row reads not available. The resolver address is in the report the visitor downloads and is never in the stored reports catalog, a shared copy or a capture fixture. No service in this check bills per use, and it adds no hosting.
 - Once a probe site is set up for the tracker-blocking check (none is yet), the page loads a hidden frame from that site. The frame writes one fixed test cookie, reads it back and deletes it, and tells the page only allowed, kept per site or blocked. Turning it on adds this to the footer.
 
 ### The reports catalog
 
 Collection is on by default. For each run the Worker keeps one redacted row in Cloudflare D1 (`migrations/0001_reports.sql`): the verdict score and classification, the reason ids, the detection rows, the schema and check catalog versions, a browser and operating system family, the country, a datacenter flag and the time. It never keeps the IP address, headers, WebRTC addresses, fingerprint values, the page address or the referrer. The allow list in `src/report-catalog.js` is the whole record.
 
-Once an hour a cron (`scheduled` in `src/worker.js`, `src/report-store.js`) turns the waiting rows into daily aggregates (`agg_counts`, kept forever) and writes one gzipped NDJSON object per hour of data to R2. R2 write operations therefore follow the clock, not traffic. At 03:xx UTC the same job deletes rows and objects past retention: 90 days, shortened when the budget fills. The total number of reports collected is a monotonic counter (the sum of `ledger.accepted`, never pruned), shown on the page and at `GET /api/stats`.
+Once an hour a cron (`scheduled` in `src/worker.js`, `src/report-store.js`) turns the waiting rows into daily aggregates (`agg_counts`, kept forever) and writes one gzipped NDJSON object per hour of data to R2. R2 write operations therefore follow the clock, not traffic. At 03:xx UTC the same job deletes rows and objects past retention: 90 days, shortened when the budget fills. A deleted row stays restorable by the site owner for up to 7 more days (Cloudflare D1 Time Travel, always on). The total number of reports collected is a monotonic counter (the sum of `ledger.accepted`, never pruned), shown on the page and at `GET /api/stats`.
 
 **No storage or network fee, ever.** Cloudflare has no hard spend cap, so the limits are in code (`src/report-budget.js`, design in issue #108). Every budget is 50% of a free allowance. A ledger counts what the Worker writes, and the mode below follows the fullest budget. If a counter cannot be read, or `COLLECT_DISABLED=1` is set, nothing is written.
 
@@ -155,6 +162,12 @@ Budgets: 5,000 accepted reports a day, 50,000 D1 rows written a day (an index ro
 
 A visitor opts out in the page footer ("Keep a redacted copy of my reports", kept in this browser only), with `?collect=off` on the page address, or with `tells --no-collect`. The Global Privacy Control signal is not treated as an opt-out. An opted-out run is not stored. Turning the footer setting off also removes the copy of the run already posted on that page (`POST /api/report/forget`). That removes the catalog row only: the run stays in the daily aggregates and in any hourly R2 object already written, until retention ends. The total collected does not go down, and the removal is counted separately.
 
+### Shared results
+
+Nothing is shared by default. **Share this report** on the result page is the only thing that stores a result for sharing, and each share is a separate press. It posts the same readings the page sent for scoring; the Worker scores them again (`POST /api/share`, `src/share.js`) and stores one allow-listed copy in the D1 table `shared_reports` (`migrations/0003_shared_reports.sql`): the verdict, the score, each check's status and the id of the worst reason that fired, and the schema and catalog versions. Check results are kept, so the copy can say that the address looks like a VPN, proxy, Tor, hosting, abuse-flagged or spam-listed address, or that the time zone or language region differs from the IP location. A sharer cannot delete a link before its 30 days end. It is not the full report with fields removed. The IP address, headers, WebRTC candidates and addresses, history length, extension probe results, fingerprint hashes, GPU vendor and renderer and font lists never reach the stored copy or the page, and every sentence on the page comes from a fixed table.
+
+The copy is stored under a random 128-bit id and shown at `/s/<id>`. It expires 30 days after the share. After that the link answers exactly as an unknown link does (a 404 with no result), the row is deleted when the link is opened, and the hourly job deletes the rest. A deleted copy stays restorable by the site owner for up to 7 more days (Cloudflare D1 Time Travel, always on). Every answer for `/s/` carries `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` and a matching robots meta tag, and is not cacheable. There is no listing and no sitemap. A shared link costs three D1 writes, is counted in the same ledger as the reports catalog (`ledger.shares`, one point read per request), and stops at 200 a day or when the budget mode is `count` or `off`, so sharing stays inside the free allowance. It uses no binding beyond the existing D1 `REPORTS`. The next-step links and the two share counters are a later slice.
+
 Storage is off until the bindings exist. To turn it on (an account owner does this once):
 
 ```sh
@@ -165,6 +178,8 @@ wrangler d1 migrations apply blowhorn-tells-reports --remote
 ```
 
 Then add to `wrangler.json`: a `d1_databases` entry (`binding: "REPORTS"`, the database name and the id that `d1 create` printed) and an `r2_buckets` entry (`binding: "RAW"`, `bucket_name: "blowhorn-tells-raw"`). Turn on Cloudflare usage notifications at 50% and 80% of each allowance. Check the real usage against the ledger on the first of each month. These notifications warn; the ledger is what prevents a fee.
+
+After that first setup, the deploy workflow applies migrations itself. Before each deploy, `scripts/apply-d1-migrations.mjs` lists the pending ones and applies them only if the pending set is within `EXPECTED_PENDING` in that script (now all three: the live database already held the `0001` and `0002` tables without recording them, and both only create what is missing; `0003_shared_reports.sql` adds the `shared_reports` table and the `ledger.shares` column), then lists again and fails unless none is left. A pull request that adds a migration adds its file name there. Any other pending migration, or a failed list or apply (for example a token without D1 rights), stops the job before the deploy.
 
 The page footer says the same thing. If any of this changes, update the footer and this section in the same change.
 
@@ -180,11 +195,24 @@ make test    # syntax check, unit tests, Worker end-to-end tests
 
 Service Worker checks need a secure context; `localhost` counts as one in current browsers.
 
+`src/worker.js` is the Worker's main module, and workerd accepts only handlers (functions or handler objects) as its exports. Put shared constants in their own module, as `src/schema-version.js` holds `SCHEMA_VERSION`; a constant exported from `src/worker.js` stops `wrangler dev` from starting. The other tests and the end-to-end server import `src/worker.js` in Node, which allows any export, so `tests/wrangler-dev.test.js` starts the Worker from `wrangler.json` under local workerd and calls `GET /api/ping`.
+
 `pnpm contrast` prints the WCAG contrast of the pass, warn and fail colours on every surface, in the dark and light themes and inside the dispatch card. `tests/contrast.test.js` holds them to AA (4.5:1 for text, 3:1 for icons and borders), and `tests/e2e/checks-layout.spec.js` measures the rendered verdict, status words, icons, links and dispatch card in both themes. In the light theme, warn text and icons use `--warn-ink`; `--warn` is for borders and the gauge only.
+
+### Local server
+
+`pnpm serve:local` (`scripts/local-server.mjs`) serves the real Worker and `public/` from this checkout with no network: IP lookups are off (`IP_INTEL_PROVIDER` is `none`), no report is stored (`/api/insights` answers `enabled: false`), and the shared `cards.css` link is rewritten to an empty stylesheet the server answers itself. The end-to-end suite starts it through `playwright.config.js`, with `--keep-cards-url` so the tests that route the blowhorn.ai stylesheet themselves still can.
+
+```bash
+node scripts/local-server.mjs --host 127.0.0.1 --port 8788
+node scripts/local-server.mjs --port 8443 --cert cert.pem --key key.pem   # HTTPS, under whatever name the certificate and the caller's host mapping give it
+```
+
+`E2E_PORT` sets the default port. `--cert` and `--key` go together. The server prints its origin on start and exits 2 on a bad flag.
 
 The card variants (`card-paper`, `card-dispatch`, `card-stamp`, `card-field`, `card-plain`) come from the shared stylesheet at `https://blowhorn.ai/assets/brand/cards.css`, which `public/index.html` links rather than copies. The dispatch card is near-black in both themes, so `public/styles.css` gives it the dark token set. The end-to-end tests stub that stylesheet so they never depend on the network.
 
-No two cards that sit next to each other share a variant. The result page's detail panels sit in a grid, one column and two above 900px. Their variants follow the markup order on a four-step cycle (stamp, field, plain, dispatch); adding or moving a panel means re-dealing the cycle from that point. `tests/e2e/card-neighbours.spec.js` checks the rendered layout of `/`, `/compare/`, `/methodology/` and the `/checks/` and `/agents/` pages at 320, 820 and 1280px in both themes. The e2e test server (`tests/e2e/support/worker-server.js`) serves `dir/` as `dir/index.html`, as Workers Assets does. Doc pages with five sections or fewer use each variant once. No card, panel, row, callout or quote draws a stripe on one edge; `tests/e2e/no-edge-stripes.spec.js` checks the computed styles of every card, panel, row, callout, quote and item element on `/`, `/compare/`, `/methodology/`, `/agents/`, `/checks/` and every `/checks/<name>/` page, in both themes. A code block on a doc page is one surface: `pre code` drops the inline code chip that the shared `cards.css` gives every `code` in a card, and a paragraph after a block keeps a 1em gap. `tests/e2e/doc-code-blocks.spec.js` checks both on every doc page, with the shared chip rule served in place of the empty stub.
+No two cards that sit next to each other share a variant. The result page's detail panels sit in a grid, one column and two above 900px. Their variants follow the markup order on a four-step cycle (stamp, field, plain, dispatch); adding or moving a panel means re-dealing the cycle from that point. `tests/e2e/card-neighbours.spec.js` checks the rendered layout of `/`, `/compare/`, `/methodology/` and the `/checks/` and `/agents/` pages at 320, 820 and 1280px in both themes. The e2e test server (`scripts/local-server.mjs`) serves `dir/` as `dir/index.html`, as Workers Assets does. Doc pages with five sections or fewer use each variant once. No card, panel, row, callout or quote draws a stripe on one edge; `tests/e2e/no-edge-stripes.spec.js` checks the computed styles of every card, panel, row, callout, quote and item element on `/`, `/compare/`, `/methodology/`, `/agents/`, `/checks/` and every `/checks/<name>/` page, in both themes. A code block on a doc page is one surface: `pre code` drops the inline code chip that the shared `cards.css` gives every `code` in a card, and a paragraph after a block keeps a 1em gap. `tests/e2e/doc-code-blocks.spec.js` checks both on every doc page, with the shared chip rule served in place of the empty stub.
 
 ## Known-good corpus
 
@@ -202,7 +230,7 @@ The script keeps only the headers a browser sends by itself and drops the rest, 
 
 ## Deploy
 
-`master` deploys through `.github/workflows/deploy.yml` when the repository has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Without them the workflow says so and deploys nothing. The Worker serves the `tells.blowhorn.ai` custom domain (`wrangler.json`).
+Publishing a GitHub release deploys the Worker through `.github/workflows/deploy.yml`, on the same trigger as the npm publish (see Release), so the site and the `blowhorn-tells` package go out together. A push to `master` deploys nothing; a maintainer can still run the workflow by hand from the Actions tab, which deploys the branch it is run on. The workflow deploys only when the repository has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Without them the workflow says so and deploys nothing. The Worker serves the `tells.blowhorn.ai` custom domain (`wrangler.json`).
 
 The tracker-blocking cookie test needs the same Worker on a second site, a different registrable domain, because any `*.blowhorn.ai` host is the same site. To turn it on, add that host as another custom domain in `wrangler.json`, map `https://tells.blowhorn.ai` to its origin in `PROBE_ORIGINS` (`public/tracker-blocking.js`), and update the footer and the Privacy section.
 
@@ -210,7 +238,7 @@ On Cloudflare the client address always comes from `cf-connecting-ip`. Behind an
 
 ## Release
 
-Release Drafter keeps a draft `v<semver>` release on `master`. Publishing it runs `.github/workflows/publish-blowhorn-tells.yml`, which checks out that release tag, sets the package version from it (`v0.3.12` publishes `0.3.12`; a semver prerelease such as `v0.4.0-rc.1`, or a GitHub release marked prerelease, goes to the `next` dist-tag), runs `pnpm check` and `pnpm test`, and runs `npm publish --provenance --access public`. If npm already has that version, the run skips the publish and still succeeds. A tag that is not `v` plus semver fails the run before anything is published (`scripts/release-version.mjs`). The `version` in `package.json` tracks the latest tag but the tag wins at publish time.
+Release Drafter keeps a draft `v<semver>` release on `master`. Publishing it runs `.github/workflows/publish-blowhorn-tells.yml`, which checks out that release tag, sets the package version from it (`v0.3.12` publishes `0.3.12`; a semver prerelease such as `v0.4.0-rc.1`, or a GitHub release marked prerelease, goes to the `next` dist-tag), runs `pnpm check` and `pnpm test`, and runs `npm publish --provenance --access public`. If npm already has that version, the run skips the publish and still succeeds. A tag that is not `v` plus semver fails the run before anything is published (`scripts/release-version.mjs`). The `version` in `package.json` tracks the latest tag but the tag wins at publish time. The same release also runs the Cloudflare deploy (see Deploy).
 
 The workflow authenticates with npm trusted publishing (OIDC), so there is no npm token in the repo or its secrets. npm offers the trusted publisher setting only once a package exists, so the first publish was done by hand: `blowhorn-tells` is on the public npm registry, and that first cut went out as 0.3.11, built from commit `baf90de` because `package.json` had not been bumped. Until trusted publishing is set up, a release run fails at `npm publish`. A maintainer still needs to:
 
@@ -221,15 +249,17 @@ The Homebrew tap does not need a token from this repo. Its own workflow polls th
 
 ## IP intelligence providers
 
-The default provider is `ipapi.is`, called from the Worker. Anonymous use covers light traffic; for more, set a Worker secret:
+The default provider is `ipapi.is`, called from the Worker. Since 1 September 2026 ipapi.is answers a request without a key with the address's owner and location only, and no detection flags. Tells then reports the VPN / proxy / Tor check as not run and lists `ip_intelligence` under `verdict.coverage.unchecked`; it never reads a missing flag as clean. A free ipapi.is account returns the flags; set its key as a Worker secret:
 
 ```bash
 pnpm wrangler secret put IPAPI_IS_KEY
 ```
 
+An answer that reports an error, including an ipinfo or IPQualityScore answer to a wrong token or key, or an ipinfo or IPQualityScore answer missing a flag Tells scores, is a failed lookup: the check shows as not available and `ip_intelligence` is listed as unchecked.
+
 | `IP_INTEL_PROVIDER` | Secret | Notes |
 |---|---|---|
-| `ipapi` | optional `IPAPI_IS_KEY` | Default. Returns `is_datacenter`, `is_proxy`, `is_vpn`, `is_tor` |
+| `ipapi` | `IPAPI_IS_KEY` for flags | Default. With a key returns `is_datacenter`, `is_proxy`, `is_vpn`, `is_tor`, `is_abuser`; without one, no flags |
 | `ipinfo` | `IPINFO_TOKEN` | IPinfo privacy endpoint |
 | `ipqs` | `IPQUALITYSCORE_KEY` | IPQualityScore proxy and VPN API |
 | `none` | none | No external IP intelligence |

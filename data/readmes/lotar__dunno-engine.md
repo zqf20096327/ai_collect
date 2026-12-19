@@ -247,7 +247,8 @@ dunno-engine/
 ├── colab/                          # Colab G4 (RTX PRO 6000) controller (dunno-colab), setup script, stream bench & 6-gate E2E verifier
 ├── swebench/                       # Stock-parity mini-swe-agent runner (run_swebench.sh), try/finally patch & re-grade tools
 ├── docs/assets/                    # Verified benchmark charts (dunno-hard51-vs-sonnet55.png)
-├── LICENSE                         # Apache License 2.0
+├── LICENSE                         # Apache License 2.0 (upstream & prior contributions)
+├── LICENSE-MITNC                   # MIT + NO CLAUDE License (MITNC-1.0, new original contributions from 2026-12-19)
 ├── NOTICE                          # Complete upstream & third-party license notices
 └── CREDITS.md                      # Full contributor roll, models, libraries & paper citations
 ```
@@ -256,7 +257,7 @@ dunno-engine/
 
 ## Credits & License
 
-**DUNNO Engine** is licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)).
+**DUNNO Engine** retains the **Apache License 2.0** ([`LICENSE`](LICENSE)) for all upstream components and prior contributions. New original contributions by Mladen Lotar from December 19, 2026 onward (and files marked `LicenseRef-MITNC-1.0`) are licensed under the **[MIT + NO CLAUDE License (`MITNC-1.0`)](LICENSE-MITNC)** ([`the-shop/mitnc`](https://github.com/the-shop/mitnc)).
 
 Model weights and speculative drafters are **not** included in this repository and remain subject to their respective upstream licenses (Thinking Machines Lab Apache-2.0 + Model Acceptable Use Policy, Blackfrost AI derivative terms, Inco AI Apache-2.0, Qwen / RadixArk Apache-2.0). See **[`CREDITS.md`](CREDITS.md)** and **[`NOTICE`](NOTICE)** for full upstream attribution to **TensorFold (Ash Hart & Jürgen Schmied)**, **MiaAI-Lab**, **Blackfrost AI**, **Thinking Machines Lab**, **Inco AI**, **z-lab**, **Qwen / RadixArk**, **Scale AI**, **Harbor**, **mini-swe-agent**, **Zig**, **xgrammar / dlpack / picojson**, **libjpeg-turbo**, and **libwebp**.
 
