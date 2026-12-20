@@ -195,8 +195,8 @@
   }
  },
  "qxresearch/qxresearch-event-1": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -207,10 +207,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -364,8 +364,8 @@
   }
  },
  "localgpt-app/localgpt": {
-  "commit_7d": 40,
-  "commit_90d": 509,
+  "commit_7d": 14,
+  "commit_90d": 517,
   "rel_ver": "desktop-v0.5.0",
   "rel_none": false,
   "sec_n": 0,
@@ -380,16 +380,16 @@
    "HTML": 2,
    "C": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-10",
-  "rel_days": 32,
+  "rel_days": 40,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -5826,6 +5826,26 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "openai/openai-quickstart-python": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

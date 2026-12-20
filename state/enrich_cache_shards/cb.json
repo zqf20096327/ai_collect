@@ -183,12 +183,12 @@
  },
  "tensorflow/serving": {
   "commit_90d": 52,
-  "commit_7d": 7,
-  "rel_ver": "2.22.0-rc0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 19,
-  "rel_n90": 2,
-  "rel_pre": true,
+  "commit_7d": 5,
+  "rel_ver": "2.22.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 3,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -202,10 +202,10 @@
    "Shell": 1,
    "C": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5138,6 +5138,92 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "lifeidle/mistral-5-nano-nemochonk-95b-benchmarks": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 98,
+   "PowerShell": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Nova-chen151/SIM-CDPT": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Zubair-eng-web/jobpilot-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "TypeScript": 19,
+   "PowerShell": 1,
+   "CSS": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "afifi-yusuf/lora-space": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 56,
+   "HTML": 33,
+   "Shell": 6,
+   "TeX": 5,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

@@ -726,11 +726,11 @@
   }
  },
  "chtmp223/topicGPT": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v0.2.7",
   "rel_pub": "2025-03-15",
-  "rel_days": 582,
+  "rel_days": 645,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -745,10 +745,10 @@
    "HTML": 16,
    "CSS": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5155,16 +5155,16 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 9,
-  "commit_7d": 9
+  "commit_90d": 35,
+  "commit_7d": 15
  },
  "phatstraws/freefield": {
   "rel_ver": null,
@@ -6109,6 +6109,59 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "notef-neighbor/musedive-iphone": {
+  "commit_90d": 18,
+  "commit_7d": 18,
+  "rel_ver": "ios-v0.1-build7",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Swift": 77,
+   "C": 11,
+   "JavaScript": 6,
+   "Python": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "dilolabs/nosia-nano": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Cuda": 34,
+   "Rust": 32,
+   "Python": 31,
+   "Shell": 3,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

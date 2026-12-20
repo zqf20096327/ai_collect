@@ -34,12 +34,12 @@
   }
  },
  "AgriciDaniel/claude-seo": {
-  "commit_7d": 0,
-  "commit_90d": 451,
-  "rel_ver": "v2.7.1",
-  "rel_pub": "2026-12-01",
-  "rel_days": 12,
-  "rel_n90": 11,
+  "commit_7d": 28,
+  "commit_90d": 479,
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 7,
@@ -62,10 +62,10 @@
    "PowerShell": 3,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3922,11 +3922,11 @@
   }
  },
  "github/squad": {
-  "commit_90d": 450,
+  "commit_90d": 419,
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3942,10 +3942,10 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261208",
    "contrib": "20261108",
    "lang": "20261108"
@@ -5115,6 +5115,53 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "MaRi23333/dsh-subagent-library": {
+  "rel_ver": "v0.4.4",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 98,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "utachicodes/kalangu": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 37,
+   "HTML": 35,
+   "JavaScript": 21,
+   "CSS": 5,
+   "TeX": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

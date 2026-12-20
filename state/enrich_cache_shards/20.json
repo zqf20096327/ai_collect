@@ -5221,5 +5221,82 @@
    "contrib": "20261215",
    "lang": "20261215"
   }
+ },
+ "ferdousmikdad/Mikuda": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 90,
+   "HTML": 8,
+   "JavaScript": 1,
+   "CSS": 1,
+   "NSIS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "sickboydroid/quick-draw": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 31,
+   "Jupyter Notebook": 29,
+   "Python": 20,
+   "CSS": 15,
+   "HTML": 5
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Shaitrish/rupok": {
+  "rel_ver": "v0.2.13",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 41,
+   "Rust": 40,
+   "JavaScript": 10,
+   "CSS": 7,
+   "HTML": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

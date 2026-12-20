@@ -499,8 +499,8 @@
   }
  },
  "chaitin/KoalaQA": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 4,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -515,10 +515,10 @@
    "EJS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

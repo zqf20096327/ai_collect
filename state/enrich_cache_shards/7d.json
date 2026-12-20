@@ -710,11 +710,11 @@
   }
  },
  "OliBomby/Mapperatorinator": {
-  "commit_90d": 7,
-  "commit_7d": 3,
+  "commit_90d": 9,
+  "commit_7d": 2,
   "rel_ver": "v32.0.0",
   "rel_pub": "2026-05-23",
-  "rel_days": 177,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -730,10 +730,10 @@
    "CSS": 2,
    "HTML": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

@@ -1069,10 +1069,10 @@
  },
  "fdueblab/Micro-Agent": {
   "commit_90d": 14,
-  "commit_7d": 4,
+  "commit_7d": 0,
   "rel_ver": "v2026.08.12.3",
   "rel_pub": "2026-08-12",
-  "rel_days": 100,
+  "rel_days": 130,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1087,10 +1087,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5177,6 +5177,28 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "theCosmicCrafter/ComfyUI-Poser3D": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 53,
+   "Python": 33,
+   "CSS": 12,
+   "HTML": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

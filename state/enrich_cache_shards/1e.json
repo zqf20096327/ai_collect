@@ -131,12 +131,12 @@
   }
  },
  "di-sukharev/opencommit": {
-  "commit_90d": 65,
-  "commit_7d": 1,
-  "rel_ver": "v4.0.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 13,
-  "rel_n90": 1,
+  "commit_90d": 70,
+  "commit_7d": 6,
+  "rel_ver": "v4.0.1",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -152,10 +152,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2064,10 +2064,10 @@
   }
  },
  "FredYakumo/zihuan-next": {
-  "rel_ver": "v0.0.7",
-  "rel_pub": "2026-11-02",
-  "rel_days": 18,
-  "rel_n90": 5,
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 26,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2082,16 +2082,16 @@
    "SCSS": 4,
    "JavaScript": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 426,
-  "commit_7d": 57
+  "commit_90d": 353,
+  "commit_7d": 0
  },
  "grepleaks/grepleaks": {
   "rel_ver": "v0.1.0",

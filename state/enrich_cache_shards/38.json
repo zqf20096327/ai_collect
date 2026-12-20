@@ -2043,10 +2043,10 @@
    "TypeScript": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261216",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021",
    "commit": "20261216"
@@ -5310,6 +5310,30 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "yuuki14202028/pixelgen": {
+  "rel_ver": "v1.0",
+  "rel_pub": "2026-08-23",
+  "rel_days": 119,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 95,
+   "Shell": 5
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

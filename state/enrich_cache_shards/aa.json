@@ -1431,13 +1431,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261020",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261220"
+  },
+  "commit_90d": 11,
+  "commit_7d": 0
  },
  "smartboot/feat": {
   "rel_ver": "v2.4.0",

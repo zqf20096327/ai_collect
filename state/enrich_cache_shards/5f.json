@@ -2613,8 +2613,8 @@
   }
  },
  "lucidrains/x-ppo": {
-  "commit_90d": 46,
-  "commit_7d": 5,
+  "commit_90d": 52,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2625,10 +2625,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"

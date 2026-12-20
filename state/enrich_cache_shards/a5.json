@@ -2249,11 +2249,11 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261216",
    "release": "20261216",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
   }
@@ -5660,6 +5660,33 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "ekristen/guppi-tmux": {
+  "rel_ver": "v0.1.3-beta.2",
+  "rel_pub": "2026-04-20",
+  "rel_days": 244,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 57,
+   "TypeScript": 41,
+   "CSS": 1,
+   "HTML": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

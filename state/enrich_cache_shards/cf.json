@@ -30,11 +30,11 @@
   }
  },
  "decolua/9router": {
-  "commit_7d": 51,
-  "commit_90d": 482,
+  "commit_7d": 16,
+  "commit_90d": 476,
   "rel_ver": "v0.5.35",
   "rel_pub": "2026-07-16",
-  "rel_days": 150,
+  "rel_days": 157,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -59,10 +59,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6076,6 +6076,33 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "alokemajumder/Wazuh-Autopilot": {
+  "rel_ver": "v3.3.2",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 59,
+   "TypeScript": 40,
+   "CSS": 1,
+   "Dockerfile": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

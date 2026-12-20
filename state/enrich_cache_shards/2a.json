@@ -142,12 +142,12 @@
   }
  },
  "AgriciDaniel/claude-blog": {
-  "commit_7d": 1,
-  "commit_90d": 47,
-  "rel_ver": "v2.4.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 11,
-  "rel_n90": 4,
+  "commit_7d": 4,
+  "commit_90d": 51,
+  "rel_ver": "v2.4.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -162,10 +162,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1713,11 +1713,11 @@
   }
  },
  "maximpri/mlxtop": {
-  "commit_7d": 106,
-  "commit_90d": 326,
-  "rel_ver": "v3.4.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 4,
+  "commit_7d": 46,
+  "commit_90d": 546,
+  "rel_ver": "v3.9.2",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1733,10 +1733,10 @@
    "PowerShell": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"
@@ -4248,11 +4248,11 @@
   }
  },
  "LeoYeAI/agent-master-skills": {
-  "commit_90d": 22,
-  "commit_7d": 2,
-  "rel_ver": "v0.22.17",
-  "rel_pub": "2026-12-13",
-  "rel_days": 0,
+  "commit_90d": 24,
+  "commit_7d": 3,
+  "rel_ver": "v0.22.19",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4268,10 +4268,10 @@
    "Shell": 7,
    "C": 3
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261201",
    "contrib": "20261101",
    "lang": "20261101"

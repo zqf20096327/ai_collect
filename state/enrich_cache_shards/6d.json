@@ -187,11 +187,11 @@
   }
  },
  "Ironclad/rivet": {
-  "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": "app-v1.11.3",
   "rel_pub": "2025-08-08",
-  "rel_days": 434,
+  "rel_days": 499,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "CSS": 1,
    "Rust": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5352,12 +5352,12 @@
   }
  },
  "vercel-labs/screen-relay": {
-  "commit_90d": 300,
-  "commit_7d": 31,
-  "rel_ver": "v0.1.2",
-  "rel_pub": "2026-11-19",
-  "rel_days": 1,
-  "rel_n90": 4,
+  "commit_90d": 339,
+  "commit_7d": 6,
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5372,10 +5372,10 @@
    "Objective-C++": 3,
    "Shell": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"

@@ -773,12 +773,12 @@
   }
  },
  "strands-labs/ai-functions": {
-  "commit_90d": 24,
-  "commit_7d": 0,
+  "commit_90d": 13,
+  "commit_7d": 2,
   "rel_ver": "v0.5.1",
   "rel_pub": "2026-10-20",
-  "rel_days": 28,
-  "rel_n90": 3,
+  "rel_days": 61,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -791,10 +791,10 @@
    "Lean": 2,
    "C": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -910,8 +910,8 @@
   }
  },
  "zhaoyang97/Paper-Notes-en": {
-  "commit_90d": 5,
-  "commit_7d": 1,
+  "commit_90d": 25,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -923,10 +923,10 @@
    "Python": 54,
    "HTML": 46
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1442,8 +1442,8 @@
   }
  },
  "TirendazAcademy/Awesome-Data-Science-Resources": {
-  "commit_90d": 6,
-  "commit_7d": 2,
+  "commit_90d": 21,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1452,10 +1452,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6061,13 +6061,16 @@
    "Python": 1,
    "Jinja": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261214",
    "security": "20261214",
    "contrib": "20261214",
-   "lang": "20261214"
-  }
+   "lang": "20261214",
+   "commit": "20261220"
+  },
+  "commit_90d": 681,
+  "commit_7d": 193
  },
  "xibe-ai/xibe": {
   "commit_90d": 1468,
@@ -6159,6 +6162,57 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "0xWhiteMage/local-ai-system-optimiser": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "kuobibulaien/AIcove": {
+  "rel_ver": "v0.5.7",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 83,
+   "C": 13,
+   "Python": 2,
+   "JavaScript": 1,
+   "Swift": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

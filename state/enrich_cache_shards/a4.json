@@ -252,12 +252,12 @@
   }
  },
  "jonigl/mcp-client-for-ollama": {
-  "commit_7d": 1,
-  "commit_90d": 22,
+  "commit_7d": 0,
+  "commit_90d": 8,
   "rel_ver": "v0.35.1",
   "rel_pub": "2026-09-30",
-  "rel_days": 51,
-  "rel_n90": 3,
+  "rel_days": 81,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -268,10 +268,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5882,6 +5882,23 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "freellms/awesome-freellm-apis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

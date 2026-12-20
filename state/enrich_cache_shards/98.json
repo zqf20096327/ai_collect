@@ -31,10 +31,10 @@
  },
  "chroma-core/chroma": {
   "commit_7d": 0,
-  "commit_90d": 50,
+  "commit_90d": 39,
   "rel_ver": "latest",
   "rel_pub": "2025-04-01",
-  "rel_days": 620,
+  "rel_days": 628,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Go": 5,
    "Jupyter Notebook": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5692,6 +5692,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "AndreiB180/ComfyUI-SparkStreamer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

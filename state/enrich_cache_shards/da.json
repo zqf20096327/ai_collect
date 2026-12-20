@@ -5195,5 +5195,32 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "itsramananshul/flick": {
+  "rel_ver": "v0.3.4",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 43,
+   "Swift": 27,
+   "Rust": 23,
+   "Kotlin": 5,
+   "Shell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

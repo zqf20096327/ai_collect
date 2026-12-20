@@ -463,10 +463,10 @@
  },
  "RyanAlberts/best-of-Agent-Harnesses": {
   "commit_7d": 1,
-  "commit_90d": 45,
-  "rel_ver": "digest-2026-12-06",
-  "rel_pub": "2026-12-06",
-  "rel_days": 7,
+  "commit_90d": 44,
+  "rel_ver": "digest-2026-12-13",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -479,10 +479,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

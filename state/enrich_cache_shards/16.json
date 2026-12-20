@@ -1370,8 +1370,8 @@
   }
  },
  "tomaspavlin/rohlik-mcp": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1383,10 +1383,10 @@
    "TypeScript": 81,
    "JavaScript": 19
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4735,10 +4735,10 @@
   }
  },
  "d-kavinraja/revora": {
-  "rel_ver": "v1.3.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 3,
-  "rel_n90": 2,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4753,9 +4753,9 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",

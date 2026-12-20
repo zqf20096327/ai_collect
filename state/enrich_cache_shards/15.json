@@ -515,12 +515,12 @@
   }
  },
  "woheller69/gptAssist": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "V2.40",
-  "rel_pub": "2026-03-02",
-  "rel_days": 230,
-  "rel_n90": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
+  "rel_ver": "V2.50",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -531,10 +531,10 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5244,6 +5244,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "videogames-ai/videogames-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

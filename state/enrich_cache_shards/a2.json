@@ -198,11 +198,11 @@
   }
  },
  "steipete/oracle": {
-  "commit_7d": 10,
-  "commit_90d": 109,
-  "rel_ver": "v0.26.0",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 0,
+  "commit_90d": 92,
+  "rel_ver": "v0.27.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -217,10 +217,10 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5808,6 +5808,31 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "devalexsantos/claudin": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 98,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

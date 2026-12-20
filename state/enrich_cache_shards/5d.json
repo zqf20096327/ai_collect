@@ -5111,16 +5111,16 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261218",
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201",
-   "commit": "20261213"
+   "commit": "20261220"
   },
-  "commit_90d": 31,
-  "commit_7d": 18,
+  "commit_90d": 99,
+  "commit_7d": 70,
   "rel_pub": "2026-12-13",
   "rel_days": 5,
   "rel_n90": 1,

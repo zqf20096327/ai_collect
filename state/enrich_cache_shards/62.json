@@ -284,11 +284,11 @@
  },
  "basionwang-bot/HermesPet": {
   "commit_7d": 1,
-  "commit_90d": 4,
+  "commit_90d": 5,
   "rel_ver": "v1.6.0-beta.3",
   "rel_pub": "2026-10-29",
-  "rel_days": 18,
-  "rel_n90": 4,
+  "rel_days": 52,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -302,10 +302,10 @@
    "JavaScript": 8,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5037,6 +5037,23 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "ludoro/ml-systems-at-scale": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

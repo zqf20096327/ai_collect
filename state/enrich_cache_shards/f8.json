@@ -647,11 +647,11 @@
   }
  },
  "agentscope-ai/OpenJudge": {
-  "commit_90d": 58,
-  "commit_7d": 5,
+  "commit_90d": 77,
+  "commit_7d": 19,
   "rel_ver": "v0.2.5",
   "rel_pub": "2026-11-10",
-  "rel_days": 33,
+  "rel_days": 40,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -664,10 +664,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5627,6 +5627,30 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "anne121380/ComfyUI-MOSS-MangaLayout": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 57,
+   "Python": 43
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

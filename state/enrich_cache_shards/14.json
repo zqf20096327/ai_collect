@@ -394,12 +394,12 @@
   }
  },
  "vllm-project/speculators": {
-  "commit_90d": 186,
-  "commit_7d": 21,
-  "rel_ver": "v0.9.0",
-  "rel_pub": "2026-10-19",
-  "rel_days": 55,
-  "rel_n90": 4,
+  "commit_90d": 188,
+  "commit_7d": 15,
+  "rel_ver": "v0.10.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -412,10 +412,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261206",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2174,7 +2174,7 @@
  "GroundedCoreAI/nexusdesk": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-11-02",
-  "rel_days": 18,
+  "rel_days": 48,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2190,9 +2190,9 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",

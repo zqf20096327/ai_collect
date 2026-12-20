@@ -1142,10 +1142,10 @@
   "commit_7d": 0
  },
  "p2plabsxyz/peersky-browser": {
-  "rel_ver": "v1.0.0-beta.30",
-  "rel_pub": "2026-10-11",
-  "rel_days": 8,
-  "rel_n90": 3,
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1158,13 +1158,16 @@
    "CSS": 6,
    "HTML": 4
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261220",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261220"
+  },
+  "commit_90d": 648,
+  "commit_7d": 29
  },
  "pivanov/ctx-wire": {
   "rel_ver": "0.1.73",
@@ -2031,9 +2034,9 @@
   }
  },
  "juinwei7/Shiyin": {
-  "rel_ver": "v5.0.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 3,
+  "rel_ver": "v6.3.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2049,9 +2052,9 @@
    "CSS": 3,
    "Shell": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",

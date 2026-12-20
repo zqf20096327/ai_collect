@@ -5436,5 +5436,34 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "khairan-app/khairan": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 1,
+  "sec_worst": "critical",
+  "sec_last": "2026-12-01",
+  "sec_ids": [
+   "GHSA-3pmv-65hc-v8jw(-,critical)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Rust": 59,
+   "TypeScript": 25,
+   "Svelte": 9,
+   "Swift": 5,
+   "CSS": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

@@ -528,12 +528,12 @@
   }
  },
  "pytorch/helion": {
-  "commit_7d": 207,
-  "commit_90d": 1488,
-  "rel_ver": "v1.6.2",
-  "rel_pub": "2026-12-11",
+  "commit_7d": 169,
+  "commit_90d": 1603,
+  "rel_ver": "v1.6.5",
+  "rel_pub": "2026-12-18",
   "rel_days": 2,
-  "rel_n90": 6,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -547,10 +547,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261129",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5159,6 +5159,62 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "Tears357/neko-workbench": {
+  "commit_90d": 59,
+  "commit_7d": 14,
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 5,
+   "JavaScript": 2,
+   "NSIS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "NoHarry/kmp-agent-runtime": {
+  "rel_ver": "v0.6.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 20,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 92,
+   "Python": 8,
+   "Java": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

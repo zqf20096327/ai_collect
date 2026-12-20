@@ -1836,11 +1836,11 @@
   }
  },
  "arkorlab/fine-tuning": {
-  "commit_90d": 10,
+  "commit_90d": 2,
   "commit_7d": 0,
   "rel_ver": "v0.0.3-alpha.1",
   "rel_pub": "2026-07-22",
-  "rel_days": 121,
+  "rel_days": 151,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1855,10 +1855,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"
@@ -5105,6 +5105,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Ararararararaki/TK-Prompt-Canvas": {
+  "rel_ver": "v0.16.14",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 64,
+   "TypeScript": 25,
+   "JavaScript": 7,
+   "CSS": 3,
+   "Python": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

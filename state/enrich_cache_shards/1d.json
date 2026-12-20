@@ -963,12 +963,12 @@
   }
  },
  "XMU-Kuangnan-Fang-Team/GENetLib": {
-  "commit_7d": 3,
-  "commit_90d": 18,
-  "rel_ver": "v1.3.4",
-  "rel_pub": "2026-11-19",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "commit_7d": 0,
+  "commit_90d": 12,
+  "rel_ver": "v1.3.8",
+  "rel_pub": "2026-11-22",
+  "rel_days": 28,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -979,10 +979,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

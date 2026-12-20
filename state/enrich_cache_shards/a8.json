@@ -181,11 +181,11 @@
   }
  },
  "b4rtaz/distributed-llama": {
-  "commit_90d": 17,
+  "commit_90d": 18,
   "commit_7d": 1,
   "rel_ver": "v0.17.1",
   "rel_pub": "2026-11-10",
-  "rel_days": 33,
+  "rel_days": 40,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -200,10 +200,10 @@
    "Makefile": 0,
    "C": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -633,11 +633,11 @@
   }
  },
  "anthropics/healthcare": {
-  "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-01-09",
-  "rel_days": 315,
+  "rel_days": 345,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -652,10 +652,10 @@
    "HTML": 4,
    "TypeScript": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4969,9 +4969,9 @@
  "cactus-compute/engine": {
   "commit_90d": 9,
   "commit_7d": 2,
-  "rel_ver": "v2.2.2",
-  "rel_pub": "2026-09-26",
-  "rel_days": 70,
+  "rel_ver": "v0.1.10",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4987,10 +4987,10 @@
    "C": 7,
    "Metal": 2
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261206",
    "contrib": "20261106",
    "lang": "20261106"
@@ -6134,6 +6134,26 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "Han-maker-wp/xuexitong-cli-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "JavaScript": 29
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

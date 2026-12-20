@@ -4632,11 +4632,11 @@
    "HTML": 6,
    "Rust": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261218",
    "release": "20261218",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
   }
@@ -5118,11 +5118,11 @@
   }
  },
  "ShinMegamiBoson/lookatmyquant": {
-  "commit_90d": 201,
-  "commit_7d": 21,
+  "commit_90d": 230,
+  "commit_7d": 29,
   "rel_ver": "lm2-qwen35-4b-1.2gb",
   "rel_pub": "2026-11-12",
-  "rel_days": 31,
+  "rel_days": 38,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -5136,10 +5136,10 @@
    "Swift": 5,
    "HTML": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"
@@ -5488,6 +5488,51 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "actual-computer/actual-cpp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 442,
+  "lang": {
+   "C++": 54,
+   "C": 16,
+   "Python": 7,
+   "TypeScript": 6,
+   "Cuda": 5
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "tyrrellr/SmartDBChat": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 64,
+   "TypeScript": 33,
+   "CSS": 3,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

@@ -335,12 +335,12 @@
   }
  },
  "DemonDamon/AgenticX": {
-  "commit_90d": 1027,
-  "commit_7d": 99,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-12-06",
-  "rel_days": 7,
-  "rel_n90": 2,
+  "commit_90d": 1273,
+  "commit_7d": 406,
+  "rel_ver": "v0.7.2",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -355,10 +355,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"

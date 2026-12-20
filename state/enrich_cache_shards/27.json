@@ -1919,7 +1919,7 @@
  "kukemc/bili-cli": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-11-14",
-  "rel_days": 6,
+  "rel_days": 36,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1934,9 +1934,9 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -5550,6 +5550,29 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "PHANI465/agentforge-sentinel": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "TypeScript": 17,
+   "JavaScript": 8,
+   "CSS": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

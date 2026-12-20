@@ -1068,11 +1068,11 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261217",
    "release": "20261217",
-   "security": "20261018",
+   "security": "20261220",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -5400,9 +5400,9 @@
   }
  },
  "fishaudio/fish-audio-hermes": {
-  "rel_ver": "v1.14.1",
-  "rel_pub": "2026-11-14",
-  "rel_days": 6,
+  "rel_ver": "v1.18.2",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5417,9 +5417,9 @@
    "TypeScript": 21,
    "Shell": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",
@@ -6105,6 +6105,27 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "caishi490-pixel/dsh-portable": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 56,
+   "PowerShell": 35,
+   "Batchfile": 9
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

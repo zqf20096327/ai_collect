@@ -207,7 +207,7 @@
   "commit_90d": 3,
   "rel_ver": "v3.8.1",
   "rel_pub": "2026-08-30",
-  "rel_days": 105,
+  "rel_days": 112,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -223,10 +223,10 @@
    "Python": 1,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2545,9 +2545,9 @@
   }
  },
  "lmliheng/Adelie": {
-  "rel_ver": "v0.6.11",
-  "rel_pub": "2026-11-20",
-  "rel_days": 0,
+  "rel_ver": "v0.9.8",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2563,9 +2563,9 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -6711,6 +6711,33 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "techfreaque/next-vibe": {
+  "rel_ver": "v3.3.4",
+  "rel_pub": "2026-11-29",
+  "rel_days": 21,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "Python": 0,
+   "Shell": 0,
+   "PLpgSQL": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

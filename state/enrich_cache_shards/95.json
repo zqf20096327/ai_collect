@@ -494,11 +494,11 @@
   }
  },
  "lotus-data/lotus": {
-  "commit_90d": 1,
+  "commit_90d": 2,
   "commit_7d": 1,
   "rel_ver": "v1.2.4",
   "rel_pub": "2026-07-03",
-  "rel_days": 131,
+  "rel_days": 170,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -510,10 +510,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -7182,6 +7182,86 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "xjoker/delamain": {
+  "rel_ver": "v20260724.4",
+  "rel_pub": "2026-07-24",
+  "rel_days": 149,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Java": 75,
+   "Python": 23,
+   "Rust": 1,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Sir-chawakorn/sanook-cli": {
+  "rel_ver": "v0.5.7",
+  "rel_pub": "2026-06-21",
+  "rel_days": 182,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "JavaScript": 9,
+   "Shell": 0,
+   "CSS": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Fr0zennnnnnnn/mooc-pilot": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "HTML": 2,
+   "Batchfile": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

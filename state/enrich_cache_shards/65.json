@@ -2217,18 +2217,18 @@
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 9,
+  "sec_n": 10,
   "sec_worst": "critical",
-  "sec_last": "2026-11-01",
+  "sec_last": "2026-11-22",
   "sec_ids": [
+   "GHSA-pxjw-337g-c9ww(-,critical)",
    "GHSA-2xq5-x376-qqh2(-,critical)",
    "GHSA-ffh4-qv86-xfxv(-,critical)",
    "GHSA-q5xm-fr98-g4j5(-,high)",
    "GHSA-q5m4-94jr-jwrq(-,medium)",
    "GHSA-4cj6-vfwp-8pq7(-,high)",
    "GHSA-4rj2-cgv9-3jf9(-,critical)",
-   "GHSA-r2pq-mqwg-m575(-,critical)",
-   "GHSA-55pr-c85h-3p9q(-,high)"
+   "GHSA-r2pq-mqwg-m575(-,critical)"
   ],
   "contrib_n": 29,
   "lang": {
@@ -2238,11 +2238,11 @@
    "Shell": 2,
    "Jinja": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261216",
    "release": "20261216",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
   }
@@ -5647,6 +5647,33 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "kart-io/goagent": {
+  "rel_ver": "v0.79.2",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Go": 99,
+   "Python": 1,
+   "Shell": 0,
+   "Makefile": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

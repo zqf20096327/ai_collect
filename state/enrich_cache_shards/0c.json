@@ -2243,18 +2243,18 @@
    "JavaScript": 72,
    "Shell": 28
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261216",
    "release": "20261216",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
   }
  },
  "Kamra-PMS/kamra-pms": {
   "rel_ver": "nightly",
-  "rel_pub": "2026-11-20",
+  "rel_pub": "2026-12-20",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -2275,9 +2275,9 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -5998,6 +5998,29 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "NEUIR/ExpandR": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 93,
+   "MDX": 6,
+   "Jupyter Notebook": 1,
+   "Shell": 0,
+   "Cuda": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

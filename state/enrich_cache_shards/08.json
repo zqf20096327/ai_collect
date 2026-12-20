@@ -2372,15 +2372,15 @@
    "Python": 49,
    "Batchfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 121,
+  "commit_90d": 190,
   "commit_7d": 20
  },
  "MCP-Manager/MCP-Security-Checklists": {

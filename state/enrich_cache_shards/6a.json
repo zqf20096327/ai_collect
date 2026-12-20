@@ -237,8 +237,8 @@
   }
  },
  "palxiao/poster-design": {
-  "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_90d": 2,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -253,10 +253,10 @@
    "Less": 2,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2798,10 +2798,10 @@
    "Standard ML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261217",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021",
    "commit": "20261217"
@@ -5320,13 +5320,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261128",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
-  }
+   "lang": "20261128",
+   "commit": "20261220"
+  },
+  "commit_90d": 82,
+  "commit_7d": 11
  },
  "foyzulkarim/hikma-engine": {
   "rel_ver": null,

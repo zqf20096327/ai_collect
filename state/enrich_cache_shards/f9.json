@@ -4569,12 +4569,12 @@
   "contrib_n": null
  },
  "esimov/pigo": {
-  "commit_90d": 48,
-  "commit_7d": 8,
-  "rel_ver": "v1.5.1",
-  "rel_pub": "2026-11-24",
-  "rel_days": 19,
-  "rel_n90": 2,
+  "commit_90d": 62,
+  "commit_7d": 13,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4589,10 +4589,10 @@
    "Shell": 1,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261115",
    "lang": "20261115"
@@ -5412,6 +5412,32 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "rfprod/nx-ng-starter": {
+  "commit_90d": 42,
+  "commit_7d": 4,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 83,
+   "JavaScript": 7,
+   "Shell": 5,
+   "HTML": 2,
+   "SCSS": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

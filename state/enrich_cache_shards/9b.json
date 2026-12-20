@@ -5505,5 +5505,56 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "jpezzulli/pennyroyal": {
+  "commit_90d": 987,
+  "commit_7d": 197,
+  "rel_ver": "pennyroyal-v3.3.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 443,
+  "lang": {
+   "Python": 84,
+   "Rust": 8,
+   "Cuda": 4,
+   "C++": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Carm1ne6/astra-6.3-usage-fix": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "PowerShell": 18,
+   "Shell": 13
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

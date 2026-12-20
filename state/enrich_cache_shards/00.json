@@ -5740,5 +5740,81 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "alokemajumder/Wazuh-MCP-Server": {
+  "commit_90d": 78,
+  "commit_7d": 36,
+  "rel_ver": "v5.3.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-12-19",
+  "sec_ids": [
+   "GHSA-cmrq-72r4-6g34(-,high)"
+  ],
+  "contrib_n": 16,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "monetjoe/pianos": {
+  "rel_ver": "8-class",
+  "rel_pub": "2023-12-10",
+  "rel_days": 1106,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "scupro/edgemind": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 98,
+   "JavaScript": 1,
+   "CSS": 0,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

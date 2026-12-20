@@ -5846,5 +5846,32 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "voideditor/void-legacy": {
+  "rel_ver": "v1.3.4",
+  "rel_pub": "2025-04-15",
+  "rel_days": 614,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 45,
+  "lang": {
+   "TypeScript": 95,
+   "CSS": 1,
+   "JavaScript": 1,
+   "Rust": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

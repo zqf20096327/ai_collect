@@ -183,12 +183,12 @@
   }
  },
  "TNT-Likely/BeeCount": {
-  "commit_7d": 8,
-  "commit_90d": 102,
+  "commit_7d": 5,
+  "commit_90d": 111,
   "rel_ver": "4.1.1",
   "rel_pub": "2026-12-04",
-  "rel_days": 8,
-  "rel_n90": 11,
+  "rel_days": 16,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -203,10 +203,10 @@
    "Swift": 1,
    "Ruby": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -413,11 +413,11 @@
   }
  },
  "appleboy/CodeGPT": {
-  "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_7d": 2,
+  "commit_90d": 10,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-09-28",
-  "rel_days": 19,
+  "rel_days": 83,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -433,10 +433,10 @@
    "Makefile": 1,
    "D2": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -748,11 +748,11 @@
   }
  },
  "tommy0103/obelisk": {
-  "commit_7d": 10,
-  "commit_90d": 129,
+  "commit_7d": 7,
+  "commit_90d": 109,
   "rel_ver": "v0.2.5",
   "rel_pub": "2026-10-08",
-  "rel_days": 66,
+  "rel_days": 73,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -768,10 +768,10 @@
    "CSS": 3,
    "HTML": 2
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261213",
    "contrib": "20261017",
    "lang": "20261017"

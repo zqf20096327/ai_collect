@@ -32,11 +32,11 @@
   }
  },
  "guillaumemeyer/watermarks-remover": {
-  "commit_7d": 21,
-  "commit_90d": 52,
+  "commit_7d": 1,
+  "commit_90d": 44,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-09-03",
-  "rel_days": 101,
+  "rel_days": 108,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -52,10 +52,10 @@
    "Makefile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1195,11 +1195,11 @@
   }
  },
  "lawrencewzen/wx-bot": {
-  "commit_90d": 57,
-  "commit_7d": 0,
-  "rel_ver": "v0.5.1",
-  "rel_pub": "2026-10-23",
-  "rel_days": 25,
+  "commit_90d": 90,
+  "commit_7d": 33,
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1213,10 +1213,10 @@
    "Shell": 7,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

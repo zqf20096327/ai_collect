@@ -3704,10 +3704,10 @@
   }
  },
  "Derrors/reelay": {
-  "rel_ver": "v1.1.2",
-  "rel_pub": "2026-10-25",
+  "rel_ver": "v1.7.1",
+  "rel_pub": "2026-12-19",
   "rel_days": 1,
-  "rel_n90": 7,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -3722,13 +3722,16 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261026",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261026",
+   "release": "20261220",
    "security": "20261026",
    "contrib": "20261026",
-   "lang": "20261026"
-  }
+   "lang": "20261026",
+   "commit": "20261220"
+  },
+  "commit_90d": 212,
+  "commit_7d": 48
  },
  "KardeniaPoyu/GlobexAgent": {
   "rel_ver": null,
@@ -4732,11 +4735,11 @@
   }
  },
  "johnkerl/miller": {
-  "commit_90d": 143,
-  "commit_7d": 20,
+  "commit_90d": 169,
+  "commit_7d": 30,
   "rel_ver": "v6.24.0",
   "rel_pub": "2026-12-06",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -4756,10 +4759,10 @@
    "Ruby": 0,
    "Zig": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"

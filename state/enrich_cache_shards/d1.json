@@ -1559,8 +1559,8 @@
  "Noveum/ai-gateway": {
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-08-24",
-  "rel_days": 88,
-  "rel_n90": 2,
+  "rel_days": 118,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1574,16 +1574,16 @@
    "Python": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 15,
-  "commit_7d": 1
+  "commit_90d": 9,
+  "commit_7d": 0
  },
  "sensoris/semcache": {
   "rel_ver": null,
@@ -1636,9 +1636,9 @@
   }
  },
  "mlcommons/mlperf_client": {
-  "rel_ver": "v2.0.1",
-  "rel_pub": "2026-09-24",
-  "rel_days": 25,
+  "rel_ver": "v2.5",
+  "rel_pub": "2026-12-02",
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1654,13 +1654,16 @@
    "CMake": 8,
    "Shell": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261220",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261220"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "mistralai/mistral-evals": {
   "rel_ver": null,

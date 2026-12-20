@@ -783,11 +783,11 @@
  },
  "MLCIL/scikit-fingerprints": {
   "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_90d": 4,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-08-27",
-  "rel_days": 82,
-  "rel_n90": 1,
+  "rel_days": 115,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -799,10 +799,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -584,8 +584,8 @@
   }
  },
  "datawhalechina/easy-vecdb": {
-  "commit_90d": 30,
-  "commit_7d": 6,
+  "commit_90d": 41,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -600,10 +600,10 @@
    "Cypher": 0,
    "CSS": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1509,16 +1509,16 @@
    "CMake": 0,
    "C": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 845,
-  "commit_7d": 47,
+  "commit_90d": 878,
+  "commit_7d": 48,
   "rel_pub": "2026-11-11",
   "rel_days": 37,
   "rel_n90": 1,

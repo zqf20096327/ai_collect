@@ -380,12 +380,12 @@
   }
  },
  "rockbenben/subtitle-translator": {
-  "commit_90d": 89,
-  "commit_7d": 9,
+  "commit_90d": 96,
+  "commit_7d": 17,
   "rel_ver": "v3.3.1",
   "rel_pub": "2026-12-07",
-  "rel_days": 6,
-  "rel_n90": 3,
+  "rel_days": 13,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -400,10 +400,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5362,6 +5362,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "RMNO21/daily-tech-digest": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

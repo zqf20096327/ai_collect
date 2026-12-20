@@ -54,8 +54,8 @@
   }
  },
  "ritchieng/the-incredible-pytorch": {
-  "commit_7d": 3,
-  "commit_90d": 14,
+  "commit_7d": 9,
+  "commit_90d": 20,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -64,10 +64,10 @@
   "sec_ids": [],
   "contrib_n": 94,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

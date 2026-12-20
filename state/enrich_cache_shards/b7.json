@@ -123,7 +123,7 @@
   "commit_90d": 51,
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-08-12",
-  "rel_days": 123,
+  "rel_days": 130,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -139,10 +139,10 @@
    "CMake": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4971,11 +4971,11 @@
    "Objective-C": 3,
    "TypeScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261218",
    "release": "20261218",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
   }
@@ -4995,9 +4995,9 @@
    "Shell": 2,
    "CMake": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",
@@ -5612,6 +5612,59 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "cleanunicorn/drove": {
+  "rel_ver": "v0.46.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 97,
+   "JavaScript": 1,
+   "Shell": 1,
+   "Makefile": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "hubforge-labs/ai-account-hub": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "JavaScript": 86,
+   "CSS": 9,
+   "HTML": 5,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

@@ -4847,16 +4847,16 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 21,
-  "commit_7d": 9
+  "commit_90d": 1979,
+  "commit_7d": 6
  },
  "chipfighter/context-attachment-manager": {
   "commit_90d": 411,
@@ -5028,9 +5028,9 @@
  },
  "dosco/deeporg": {
   "commit_90d": 485,
-  "commit_7d": 129,
-  "rel_ver": "v3.28.47",
-  "rel_pub": "2026-12-12",
+  "commit_7d": 13,
+  "rel_ver": "v3.28.51",
+  "rel_pub": "2026-12-19",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -5047,10 +5047,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
@@ -5604,6 +5604,28 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "THU-WingTecher/swelsp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "Shell": 2,
+   "JavaScript": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

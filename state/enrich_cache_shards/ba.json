@@ -140,11 +140,11 @@
   }
  },
  "pykeio/ort": {
-  "commit_90d": 194,
-  "commit_7d": 7,
+  "commit_90d": 211,
+  "commit_7d": 20,
   "rel_ver": "v2.0.0-rc.15",
   "rel_pub": "2026-10-19",
-  "rel_days": 55,
+  "rel_days": 62,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -159,10 +159,10 @@
    "TypeScript": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5433,6 +5433,79 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "noisesfromspace/yap": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lua": 57,
+   "Go": 41,
+   "Nix": 2,
+   "Python": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "RevibedSolutionsLLC/Local-Agent-Benchmarks": {
+  "rel_ver": "v0.1.0-16gb-baseline",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "JavaScript": 12,
+   "HTML": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "salem-m87/mpv-live-subtrans": {
+  "rel_ver": "v1.0.6",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 66,
+   "Lua": 34
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

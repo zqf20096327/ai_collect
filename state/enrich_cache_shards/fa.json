@@ -677,12 +677,12 @@
   }
  },
  "aartiq/servicenow-mcp": {
-  "commit_7d": 28,
-  "commit_90d": 42,
-  "rel_ver": "v5.0.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "commit_7d": 0,
+  "commit_90d": 72,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-11-21",
+  "rel_days": 29,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -697,10 +697,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5262,6 +5262,56 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "moming-Q/UniX-Campus": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 58,
+   "JavaScript": 21,
+   "Java": 12,
+   "CSS": 7,
+   "Python": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Souvik-Dey-2029/EpoClaim": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 38,
+   "Python": 38,
+   "CSS": 21,
+   "JavaScript": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

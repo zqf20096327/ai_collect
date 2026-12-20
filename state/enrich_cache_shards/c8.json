@@ -5645,5 +5645,52 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "cudamgr/cudamgr": {
+  "rel_ver": "v0.5.2",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 86,
+   "HTML": 11,
+   "Python": 2,
+   "Shell": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "xxDoman/llama-mi50-rocm7.2": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 72,
+   "Dockerfile": 28
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

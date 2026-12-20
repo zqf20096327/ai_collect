@@ -151,11 +151,11 @@
   }
  },
  "Netflix/metaflow": {
-  "commit_7d": 2,
+  "commit_7d": 1,
   "commit_90d": 25,
   "rel_ver": "2.19.41",
   "rel_pub": "2026-11-06",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -171,10 +171,10 @@
    "HTML": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2451,10 +2451,10 @@
    "JavaScript": 8,
    "HTML": 8
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261216",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021",
    "commit": "20261217"
@@ -4943,10 +4943,10 @@
    "JavaScript": 7,
    "PowerShell": 4
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261218",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120",
    "commit": "20261214"
@@ -5582,6 +5582,30 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "ZHFred/code-composer-studio": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Lua": 4
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

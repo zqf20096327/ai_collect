@@ -5372,11 +5372,11 @@
   }
  },
  "yile2020/fastapi-react-admin": {
-  "commit_90d": 692,
-  "commit_7d": 117,
-  "rel_ver": "v1.1.2",
-  "rel_pub": "2026-11-18",
-  "rel_days": 2,
+  "commit_90d": 958,
+  "commit_7d": 2,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 27,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5392,10 +5392,10 @@
    "JavaScript": 2,
    "Astro": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"

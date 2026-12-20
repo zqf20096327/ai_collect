@@ -155,12 +155,12 @@
   }
  },
  "x-cmd/x-cmd": {
-  "commit_90d": 33,
-  "commit_7d": 3,
-  "rel_ver": "v0.11.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 2,
-  "rel_n90": 10,
+  "commit_90d": 19,
+  "commit_7d": 2,
+  "rel_ver": "v0.11.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -175,10 +175,10 @@
    "TypeScript": 2,
    "jq": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4944,13 +4944,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261220"
+  },
+  "commit_90d": 214,
+  "commit_7d": 24
  },
  "NakileSolutions/Steno": {
   "rel_ver": "v0.9.0",

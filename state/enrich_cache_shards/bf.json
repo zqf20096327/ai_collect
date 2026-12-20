@@ -5249,7 +5249,7 @@
  },
  "rvion/CushyStudio": {
   "commit_90d": 4,
-  "commit_7d": 4,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5264,10 +5264,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"

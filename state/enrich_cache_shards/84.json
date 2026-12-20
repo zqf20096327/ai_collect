@@ -5537,5 +5537,35 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "basketikun/infinite-canvas": {
+  "commit_90d": 57,
+  "commit_7d": 22,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 19,
+  "lang": {
+   "TypeScript": 91,
+   "MDX": 4,
+   "CSS": 4,
+   "JavaScript": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

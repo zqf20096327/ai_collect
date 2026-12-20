@@ -1304,10 +1304,10 @@
   }
  },
  "NeverSight/NeverC": {
-  "rel_ver": "gki-kmi-variants-20261104",
-  "rel_pub": "2026-11-04",
-  "rel_days": 16,
-  "rel_n90": 2,
+  "rel_ver": "gki-android18-7.3-731-20261213",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1322,16 +1322,16 @@
    "Python": 2,
    "Objective-C": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 4231,
-  "commit_7d": 162
+  "commit_90d": 3530,
+  "commit_7d": 26
  },
  "chaklam-silpasuwanchai/Python-fo-Natural-Language-Processing": {
   "rel_ver": null,

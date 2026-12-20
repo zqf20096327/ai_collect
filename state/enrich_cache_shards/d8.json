@@ -379,12 +379,12 @@
   }
  },
  "ai4s-research/open-science": {
-  "commit_90d": 312,
-  "commit_7d": 20,
-  "rel_ver": "v0.7.4",
-  "rel_pub": "2026-12-10",
-  "rel_days": 2,
-  "rel_n90": 6,
+  "commit_90d": 301,
+  "commit_7d": 10,
+  "rel_ver": "v0.7.5",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -399,22 +399,22 @@
    "Python": 4,
    "PowerShell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Mcp-Brasil/mcp-brasil": {
-  "commit_90d": 8,
-  "commit_7d": 0,
-  "rel_ver": "v0.14.0",
-  "rel_pub": "2026-04-24",
-  "rel_days": 176,
-  "rel_n90": 0,
+  "commit_90d": 13,
+  "commit_7d": 13,
+  "rel_ver": "v0.15.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -428,10 +428,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -976,12 +976,12 @@
   }
  },
  "SkyNotSilent/awesome-MiniMax-H3-cases": {
-  "commit_90d": 179,
+  "commit_90d": 59,
   "commit_7d": 0,
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-08-23",
-  "rel_days": 86,
-  "rel_n90": 2,
+  "rel_days": 119,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -995,10 +995,10 @@
    "CSS": 12,
    "HTML": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

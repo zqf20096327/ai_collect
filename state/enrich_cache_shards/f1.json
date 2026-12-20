@@ -213,11 +213,11 @@
   }
  },
  "ainfosec/FISSURE": {
-  "commit_90d": 39,
+  "commit_90d": 28,
   "commit_7d": 1,
   "rel_ver": "Python3_20260921",
   "rel_pub": "2026-09-29",
-  "rel_days": 72,
+  "rel_days": 82,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -233,10 +233,10 @@
    "C": 2,
    "CMake": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

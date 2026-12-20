@@ -5940,5 +5940,28 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "lhducc/mental-model-first": {
+  "rel_ver": "v0.4.0-alpha",
+  "rel_pub": "2026-12-05",
+  "rel_days": 15,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

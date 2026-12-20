@@ -2535,9 +2535,9 @@
   }
  },
  "EvannZhongg/Nosis": {
-  "commit_7d": 17,
-  "commit_90d": 468,
-  "rel_ver": "v0.1.1",
+  "commit_7d": 33,
+  "commit_90d": 321,
+  "rel_ver": "v0.1.2",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -2551,17 +2551,17 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"
   },
-  "rel_pub": "2026-11-10",
-  "rel_days": 10,
-  "rel_n90": 1,
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 2,
   "rel_pre": false
  },
  "ezpzai/cdx": {

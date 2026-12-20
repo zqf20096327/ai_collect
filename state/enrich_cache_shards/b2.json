@@ -2116,11 +2116,11 @@
    "Shell": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261104",
    "release": "20261104",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
   }

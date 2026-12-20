@@ -138,11 +138,11 @@
   }
  },
  "satellite-image-deep-learning/techniques": {
-  "commit_7d": 1,
-  "commit_90d": 51,
+  "commit_7d": 29,
+  "commit_90d": 73,
   "rel_ver": "v1.3",
   "rel_pub": "2025-07-05",
-  "rel_days": 526,
+  "rel_days": 533,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -152,10 +152,10 @@
   "sec_ids": [],
   "contrib_n": 29,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -300,12 +300,12 @@
   }
  },
  "qwdwqfwq/topconf-paper-figure-gallery": {
-  "commit_90d": 481,
-  "commit_7d": 19,
+  "commit_90d": 483,
+  "commit_7d": 14,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-09-23",
-  "rel_days": 80,
-  "rel_n90": 4,
+  "rel_days": 88,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -319,10 +319,10 @@
    "Python": 17,
    "CSS": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5526,6 +5526,60 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "wchawkins/pumila": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 89,
+   "JavaScript": 5,
+   "CSS": 2,
+   "HTML": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "JochenYang/Nexon": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 92,
+   "JavaScript": 7,
+   "C#": 0,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

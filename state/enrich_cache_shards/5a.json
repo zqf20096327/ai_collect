@@ -1999,11 +1999,11 @@
   }
  },
  "T-Crypt/berth": {
-  "commit_90d": 945,
-  "commit_7d": 67,
-  "rel_ver": "v0.6.1",
-  "rel_pub": "2026-11-15",
-  "rel_days": 5,
+  "commit_90d": 1061,
+  "commit_7d": 3,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2019,10 +2019,10 @@
    "Python": 3,
    "HTML": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"
@@ -5520,13 +5520,16 @@
    "HTML": 2,
    "HCL": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261220"
+  },
+  "commit_90d": 518,
+  "commit_7d": 7
  },
  "azzammohammadalazzam4-maker/MI-Router": {
   "rel_ver": null,
@@ -5728,6 +5731,50 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "berserkross/socratic-midwife-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "tianyurx/agent-canvas": {
+  "rel_ver": "v0.44.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 51,
+   "Rust": 30,
+   "JavaScript": 13,
+   "CSS": 5,
+   "Objective-C": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

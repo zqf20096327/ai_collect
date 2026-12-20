@@ -430,11 +430,11 @@
   }
  },
  "Babyhamsta/Aimmy": {
-  "commit_7d": 4,
-  "commit_90d": 13,
+  "commit_7d": 3,
+  "commit_90d": 20,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-01-17",
-  "rel_days": 318,
+  "rel_days": 337,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -446,10 +446,10 @@
   "lang": {
    "C#": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5359,10 +5359,10 @@
  },
  "ethanplusai/sellbird": {
   "commit_90d": 541,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 18,
+  "rel_days": 25,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -5378,10 +5378,10 @@
    "HTML": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261208",
    "contrib": "20261108",
    "lang": "20261108"
@@ -6212,6 +6212,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "haseemajaz/ai-powered-phishing-detector": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

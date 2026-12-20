@@ -257,8 +257,8 @@
   }
  },
  "microsoft/edgeai-for-beginners": {
-  "commit_7d": 2,
-  "commit_90d": 11,
+  "commit_7d": 89,
+  "commit_90d": 99,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -273,10 +273,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1320,11 +1320,11 @@
   }
  },
  "templetongroup/radiant": {
-  "commit_7d": 3,
-  "commit_90d": 612,
+  "commit_7d": 0,
+  "commit_90d": 69,
   "rel_ver": "v0.9.72",
   "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "rel_days": 34,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1340,10 +1340,10 @@
    "Python": 4,
    "TypeScript": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5253,16 +5253,16 @@
    "JavaScript": 6,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 4,
-  "commit_7d": 4
+  "commit_90d": 16,
+  "commit_7d": 7
  },
  "zhz8888/dsh-radeon-cloud-patcher": {
   "rel_ver": "v1.4.0",

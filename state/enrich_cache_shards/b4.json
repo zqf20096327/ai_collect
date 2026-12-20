@@ -88,12 +88,12 @@
   }
  },
  "crestalnetwork/intentkit": {
-  "commit_7d": 10,
-  "commit_90d": 13,
-  "rel_ver": "v4.0.3",
-  "rel_pub": "2026-12-13",
-  "rel_days": 0,
-  "rel_n90": 4,
+  "commit_7d": 12,
+  "commit_90d": 19,
+  "rel_ver": "v4.0.12",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -108,10 +108,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5633,6 +5633,26 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "tacticodotai/Jevbridge": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 100,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

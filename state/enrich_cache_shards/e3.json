@@ -1760,11 +1760,11 @@
   }
  },
  "bopen/elevation": {
-  "commit_7d": 3,
-  "commit_90d": 219,
+  "commit_7d": 0,
+  "commit_90d": 223,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 11,
+  "rel_days": 41,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1777,10 +1777,10 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"
@@ -5628,6 +5628,52 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "emrealtindag/ai-path": {
+  "commit_90d": 105,
+  "commit_7d": 31,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 74,
+   "C++": 26
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "jankleininfo/jankleininfo.github.io": {
+  "rel_ver": "JanKlein",
+  "rel_pub": "2026-11-15",
+  "rel_days": 35,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

@@ -119,10 +119,10 @@
  },
  "microsoft/poml": {
   "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": "v0.0.8",
   "rel_pub": "2025-08-25",
-  "rel_days": 472,
+  "rel_days": 482,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -138,10 +138,10 @@
    "CSS": 2,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5385,6 +5385,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "AegeanWorks/Forgebench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

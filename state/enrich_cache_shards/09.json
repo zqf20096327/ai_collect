@@ -284,11 +284,11 @@
   }
  },
  "nano-muse/nanoMuse": {
-  "commit_7d": 99,
-  "commit_90d": 3013,
+  "commit_7d": 0,
+  "commit_90d": 3014,
   "rel_ver": "v1.0.11",
   "rel_pub": "2026-12-10",
-  "rel_days": 2,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -304,10 +304,10 @@
    "TypeScript": 9,
    "C": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

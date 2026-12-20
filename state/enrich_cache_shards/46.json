@@ -768,11 +768,11 @@
    "JavaScript": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261018",
    "release": "20261018",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261018",
    "lang": "20261018"
   }

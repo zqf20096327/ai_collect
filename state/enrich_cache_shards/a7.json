@@ -4921,9 +4921,9 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",

@@ -65,12 +65,12 @@
   }
  },
  "isl-org/Open3D": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 1,
+  "commit_90d": 2,
   "rel_ver": "v0.20.0",
   "rel_pub": "2026-09-16",
-  "rel_days": 85,
-  "rel_n90": 1,
+  "rel_days": 95,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -85,10 +85,10 @@
    "CMake": 2,
    "C": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

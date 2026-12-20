@@ -4768,13 +4768,16 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261220"
+  },
+  "commit_90d": 36,
+  "commit_7d": 24
  },
  "ArthurJZL/canpii": {
   "rel_ver": "v0.1.0",
@@ -5105,6 +5108,55 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "Zubair-eng-web/ai-briefing-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "PowerShell": 0,
+   "Shell": 0,
+   "Mako": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "offclocklabs/pi-mobile-app": {
+  "rel_ver": "v0.11.3",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 45,
+   "JavaScript": 36,
+   "CSS": 17,
+   "Java": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

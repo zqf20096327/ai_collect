@@ -151,8 +151,8 @@
   }
  },
  "eracle/OpenOutreach": {
-  "commit_7d": 9,
-  "commit_90d": 88,
+  "commit_7d": 3,
+  "commit_90d": 91,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -166,10 +166,10 @@
    "Makefile": 2,
    "Shell": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1214,12 +1214,12 @@
   }
  },
  "rayl15/OpenVision": {
-  "commit_7d": 3,
-  "commit_90d": 20,
-  "rel_ver": "v2.14.0",
-  "rel_pub": "2026-10-02",
-  "rel_days": 49,
-  "rel_n90": 1,
+  "commit_7d": 1,
+  "commit_90d": 24,
+  "rel_ver": "v2.15.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1232,10 +1232,10 @@
    "Makefile": 0,
    "Objective-C": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5265,6 +5265,45 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Galileo-Galilei/kedro-mlflow-tutorial": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "berserkross/urgent-execution-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 90,
+   "Python": 10
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

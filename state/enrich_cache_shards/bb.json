@@ -4900,16 +4900,16 @@
    "JavaScript": 8,
    "TypeScript": 3
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 89,
-  "commit_7d": 8
+  "commit_90d": 125,
+  "commit_7d": 3
  },
  "pardnchiu/ToriiDB": {
   "rel_ver": "v0.7.0",

@@ -44,10 +44,10 @@
    "Dockerfile": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -103,10 +103,10 @@
    "Kotlin": 3,
    "CMake": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1181,12 +1181,12 @@
   }
  },
  "Angel2mp3/AudioAuditor": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "V2.0.0",
-  "rel_pub": "2026-08-14",
-  "rel_days": 95,
-  "rel_n90": 0,
+  "commit_7d": 4,
+  "commit_90d": 4,
+  "rel_ver": "V3.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1197,10 +1197,10 @@
   "lang": {
    "C#": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5200,11 +5200,11 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
   }
@@ -5947,13 +5947,16 @@
    "Python": 26,
    "TypeScript": 9
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261219",
    "security": "20261219",
    "contrib": "20261219",
-   "lang": "20261219"
-  }
+   "lang": "20261219",
+   "commit": "20261220"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "kristofermeyer9-cloud/coregold-usdt-vcc-midjourney-v8-web-batch-team-workspace-beginner-guide": {
   "rel_ver": null,

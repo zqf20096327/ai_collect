@@ -30,11 +30,11 @@
   }
  },
  "CoplayDev/unity-mcp": {
-  "commit_7d": 8,
-  "commit_90d": 180,
+  "commit_7d": 14,
+  "commit_90d": 184,
   "rel_ver": "v10.3.0",
   "rel_pub": "2026-10-04",
-  "rel_days": 70,
+  "rel_days": 77,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -618,8 +618,8 @@
   }
  },
  "anuj0456/OpenArch": {
-  "commit_7d": 0,
-  "commit_90d": 43,
+  "commit_7d": 3,
+  "commit_90d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -630,10 +630,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5216,13 +5216,16 @@
    "HTML": 3,
    "PowerShell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261215",
    "security": "20261215",
    "contrib": "20261215",
-   "lang": "20261215"
-  }
+   "lang": "20261215",
+   "commit": "20261220"
+  },
+  "commit_90d": 74,
+  "commit_7d": 74
  },
  "hexsyro/late-delivery-batch-predictor": {
   "rel_ver": null,
@@ -5299,6 +5302,27 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Shallot-2009/Ketupa-EDA-Lite-1.5B": {
+  "rel_ver": "v2026.12.16",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

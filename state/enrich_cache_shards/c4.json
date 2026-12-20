@@ -401,7 +401,7 @@
  },
  "Eternaldeath/AIProductHome": {
   "commit_7d": 2,
-  "commit_90d": 15,
+  "commit_90d": 27,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -410,10 +410,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -482,10 +482,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2095,9 +2095,9 @@
    "HTML": 5,
    "CSS": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -5854,6 +5854,23 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "BenchGecko/awesome-llm-benchmarks": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

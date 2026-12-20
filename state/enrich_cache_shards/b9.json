@@ -2089,11 +2089,11 @@
   }
  },
  "skyelan1999/aide": {
-  "rel_ver": "v0.1.19.0-RC2",
-  "rel_pub": "2026-11-12",
-  "rel_days": 8,
+  "rel_ver": "v0.1.19.0-RC6",
+  "rel_pub": "2026-11-29",
+  "rel_days": 21,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -2107,9 +2107,9 @@
    "CSS": 3,
    "HTML": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261120",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -5514,13 +5514,16 @@
    "Python": 36,
    "HTML": 15
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261220"
+  },
+  "commit_90d": 16,
+  "commit_7d": 0
  },
  "maxkxd/extremely-autonomous-agents": {
   "rel_ver": "v0.4.5",

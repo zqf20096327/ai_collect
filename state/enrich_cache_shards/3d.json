@@ -696,11 +696,11 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -810,12 +810,12 @@
   }
  },
  "CVHub520/X-AnyLabeling-Server": {
-  "commit_7d": 0,
-  "commit_90d": 20,
-  "rel_ver": "v0.0.15",
-  "rel_pub": "2026-11-04",
-  "rel_days": 13,
-  "rel_n90": 2,
+  "commit_7d": 2,
+  "commit_90d": 22,
+  "rel_ver": "v0.0.16",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -827,10 +827,10 @@
    "Python": 100,
    "Cuda": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5974,6 +5974,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "erikcik/cad-print-lora": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

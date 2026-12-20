@@ -2585,10 +2585,12 @@
   "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-12-16",
+  "sec_ids": [
+   "GHSA-pjjp-896q-p638(-,high)"
+  ],
   "contrib_n": 3,
   "lang": {
    "Python": 89,
@@ -2596,11 +2598,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261217",
    "release": "20261217",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
   }

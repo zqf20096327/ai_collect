@@ -1511,16 +1511,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261210",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 0,
-  "commit_7d": 0
+  "commit_90d": 25,
+  "commit_7d": 24
  },
  "epilande/codegrab": {
   "rel_ver": "v1.1.0",
@@ -5894,6 +5894,33 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "d3ara1n/asterism": {
+  "rel_ver": "v2.2.0-prerelease.11",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 96,
+   "CSS": 3,
+   "Astro": 1,
+   "JavaScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

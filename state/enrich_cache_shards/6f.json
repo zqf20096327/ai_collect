@@ -282,11 +282,11 @@
   }
  },
  "google-github-actions/run-gemini-cli": {
-  "commit_90d": 2,
+  "commit_90d": 3,
   "commit_7d": 1,
   "rel_ver": "v0.1.22",
   "rel_pub": "2026-04-24",
-  "rel_days": 221,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -302,10 +302,10 @@
    "Shell": 34,
    "JavaScript": 14
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1124,10 +1124,10 @@
  },
  "fnnx-ai/falcon": {
   "commit_90d": 3,
-  "commit_7d": 0,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-08-18",
-  "rel_days": 61,
+  "commit_7d": 3,
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1139,10 +1139,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

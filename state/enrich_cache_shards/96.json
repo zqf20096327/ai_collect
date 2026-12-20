@@ -1560,12 +1560,12 @@
   }
  },
  "Gary2005/cs-net": {
-  "commit_90d": 38,
-  "commit_7d": 23,
-  "rel_ver": "v5.1.0",
-  "rel_pub": "2026-11-19",
-  "rel_days": 1,
-  "rel_n90": 4,
+  "commit_90d": 89,
+  "commit_7d": 12,
+  "rel_ver": "v5.2.4",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1579,10 +1579,10 @@
    "CSS": 2,
    "HTML": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5018,16 +5018,16 @@
    "Python": 0,
    "C#": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 412,
-  "commit_7d": 39
+  "commit_90d": 652,
+  "commit_7d": 2
  },
  "amosproj/amos2026ws02-engineering-knowledge-advisor": {
   "rel_ver": "sprint-03-release",
@@ -6364,6 +6364,29 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "hjl2004-10/Agent-Worlds": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 53,
+   "TypeScript": 43,
+   "CSS": 4,
+   "HTML": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

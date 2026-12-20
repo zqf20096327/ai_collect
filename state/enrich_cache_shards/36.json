@@ -402,8 +402,8 @@
   }
  },
  "scadastrangelove/awesome-ai-security-tools": {
-  "commit_7d": 80,
-  "commit_90d": 424,
+  "commit_7d": 93,
+  "commit_90d": 540,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -414,10 +414,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1527,13 +1527,16 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261220"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "wanikua/byebyeclaw": {
   "rel_ver": "v1.0.0",

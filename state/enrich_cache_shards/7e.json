@@ -350,11 +350,11 @@
   }
  },
  "Team-Commonly/commonly": {
-  "commit_7d": 148,
-  "commit_90d": 2681,
+  "commit_7d": 13,
+  "commit_90d": 2592,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -379,10 +379,10 @@
    "CSS": 3,
    "HTML": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1258,8 +1258,8 @@
   }
  },
  "opentiny/tiny-robot": {
-  "commit_7d": 3,
-  "commit_90d": 79,
+  "commit_7d": 14,
+  "commit_90d": 105,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-12-11",
   "rel_days": 7,
@@ -1278,9 +1278,9 @@
    "Less": 1,
    "CSS": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
+   "commit": "20261220",
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
@@ -2014,7 +2014,7 @@
  },
  "jgraving/selfsne": {
   "commit_7d": 0,
-  "commit_90d": 109,
+  "commit_90d": 111,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2027,10 +2027,10 @@
    "Jupyter Notebook": 3,
    "Shell": 3
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"

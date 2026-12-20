@@ -703,8 +703,8 @@
   }
  },
  "kraiskil/onnx2c": {
-  "commit_90d": 7,
-  "commit_7d": 0,
+  "commit_90d": 12,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -719,10 +719,10 @@
    "CMake": 4,
    "PureBasic": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4924,13 +4924,16 @@
    "PowerShell": 1,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261127",
    "security": "20261127",
    "contrib": "20261127",
-   "lang": "20261127"
-  }
+   "lang": "20261127",
+   "commit": "20261220"
+  },
+  "commit_90d": 8,
+  "commit_7d": 0
  },
  "the-aSak/ComfyUI-KSR-Unofficial": {
   "rel_ver": "0.1.0",

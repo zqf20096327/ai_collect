@@ -2353,7 +2353,7 @@
  "zephium-browser/Zephium": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-11-11",
-  "rel_days": 32,
+  "rel_days": 39,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2369,16 +2369,16 @@
    "JavaScript": 2,
    "CSS": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261213",
-   "security": "20261120",
+   "release": "20261220",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261213"
+   "commit": "20261220"
   },
-  "commit_90d": 4406,
-  "commit_7d": 292
+  "commit_90d": 4245,
+  "commit_7d": 27
  },
  "janderswag/docuchat.app": {
   "rel_ver": "v0.6.0",

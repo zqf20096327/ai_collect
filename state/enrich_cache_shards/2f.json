@@ -5186,11 +5186,11 @@
    "CSS": 1,
    "MDX": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
   }

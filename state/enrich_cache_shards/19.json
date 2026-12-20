@@ -93,13 +93,13 @@
   }
  },
  "Acly/krita-ai-diffusion": {
-  "commit_7d": 16,
-  "commit_90d": 104,
-  "rel_ver": "v2.0.0-beta",
-  "rel_pub": "2026-12-07",
-  "rel_days": 6,
-  "rel_n90": 2,
-  "rel_pre": true,
+  "commit_7d": 7,
+  "commit_90d": 111,
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 3,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -112,10 +112,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -345,11 +345,11 @@
   }
  },
  "valeman/awesome-conformal-prediction": {
-  "commit_90d": 7,
-  "commit_7d": 0,
+  "commit_90d": 10,
+  "commit_7d": 3,
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-04-18",
-  "rel_days": 1700,
+  "rel_days": 1707,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -359,10 +359,10 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2170,7 +2170,7 @@
   }
  },
  "XHToken/Spark-X2.6": {
-  "commit_90d": 12,
+  "commit_90d": 10,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -2180,10 +2180,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021"
@@ -5591,6 +5591,74 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "Dusk-Theory/duskcode": {
+  "rel_ver": "v0.82.0-beta.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 98,
+   "CSS": 1,
+   "Python": 1,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "3R3BOS/ComfyUI-3R3BOS-Pack": {
+  "rel_ver": "v1.0.8",
+  "rel_pub": "2026-07-19",
+  "rel_days": 154,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 83,
+   "Python": 17
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Fangjiage-1/cv-research-handbook": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

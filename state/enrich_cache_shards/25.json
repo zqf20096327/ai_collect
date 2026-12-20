@@ -651,11 +651,11 @@
   }
  },
  "FrancescoXX/rustcrab": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v0.2.1",
   "rel_pub": "2024-10-01",
-  "rel_days": 746,
+  "rel_days": 810,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -671,10 +671,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

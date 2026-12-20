@@ -5778,5 +5778,32 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "huayuechenfeng/j2me-llm": {
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-07-30",
+  "rel_days": 143,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 86,
+   "HTML": 5,
+   "JavaScript": 4,
+   "PowerShell": 4,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

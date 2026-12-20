@@ -251,11 +251,11 @@
   }
  },
  "tensorly/tensorly": {
-  "commit_90d": 101,
-  "commit_7d": 4,
+  "commit_90d": 124,
+  "commit_7d": 16,
   "rel_ver": "0.10.0",
   "rel_pub": "2026-10-05",
-  "rel_days": 69,
+  "rel_days": 76,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -269,10 +269,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4215,16 +4215,16 @@
    "WGSL": 1,
    "C": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",
-   "commit": "20261120"
+   "commit": "20261220"
   },
-  "commit_90d": 60,
-  "commit_7d": 47
+  "commit_90d": 362,
+  "commit_7d": 84
  },
  "AOSSIE-Org/Ell-ena": {
   "rel_ver": null,
@@ -4483,11 +4483,11 @@
   }
  },
  "inmve/agentic-coding-practices": {
-  "commit_90d": 53,
-  "commit_7d": 53,
+  "commit_90d": 78,
+  "commit_7d": 2,
   "rel_ver": "v0.3",
   "rel_pub": "2025-09-29",
-  "rel_days": 417,
+  "rel_days": 447,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4497,10 +4497,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"
@@ -5146,6 +5146,33 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "joyeli/yakuyomi-engine": {
+  "rel_ver": "models-v5",
+  "rel_pub": "2026-09-26",
+  "rel_days": 85,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 50,
+   "Python": 17,
+   "C": 17,
+   "C++": 15,
+   "CMake": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

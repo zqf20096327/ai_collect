@@ -111,10 +111,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -723,11 +723,11 @@
   }
  },
  "coreply/coreply": {
-  "commit_7d": 9,
-  "commit_90d": 97,
-  "rel_ver": "v3.0.0",
-  "rel_pub": "2026-09-28",
-  "rel_days": 53,
+  "commit_7d": 3,
+  "commit_90d": 122,
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 16,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -743,10 +743,10 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -2059,11 +2059,11 @@
    "SCSS": 3,
    "HTML": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261021",
    "release": "20261021",
-   "security": "20261120",
+   "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
   }
@@ -4874,9 +4874,9 @@
   }
  },
  "hyeonsang010716/OpenDocKit": {
-  "rel_ver": "v0.3.11",
-  "rel_pub": "2026-11-16",
-  "rel_days": 0,
+  "rel_ver": "v0.4.4",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4892,13 +4892,16 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261116",
+   "release": "20261220",
    "security": "20261116",
    "contrib": "20261116",
-   "lang": "20261116"
-  }
+   "lang": "20261116",
+   "commit": "20261220"
+  },
+  "commit_90d": 1803,
+  "commit_7d": 85
  },
  "QYL66/labdesk": {
   "rel_ver": null,

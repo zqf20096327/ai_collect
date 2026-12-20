@@ -243,11 +243,11 @@
   }
  },
  "rzru/nightingale": {
-  "commit_7d": 7,
-  "commit_90d": 155,
+  "commit_7d": 4,
+  "commit_90d": 159,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "rel_days": 12,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -263,10 +263,10 @@
    "Shell": 3,
    "Astro": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -502,12 +502,12 @@
   }
  },
  "tensorflow/data-validation": {
-  "commit_7d": 0,
-  "commit_90d": 1,
-  "rel_ver": "v1.21.0",
-  "rel_pub": "2026-06-11",
-  "rel_days": 128,
-  "rel_n90": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
+  "rel_ver": "v1.22.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -521,10 +521,10 @@
    "Starlark": 1,
    "Shell": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1576,8 +1576,8 @@
   }
  },
  "IIIIIllllIIIIIlllll/Qwenox": {
-  "commit_7d": 51,
-  "commit_90d": 479,
+  "commit_7d": 10,
+  "commit_90d": 679,
   "rel_ver": "v0.1.8",
   "rel_pub": "2026-12-09",
   "rel_days": 10,
@@ -1596,9 +1596,9 @@
    "Shell": 10,
    "NASL": 7
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
+   "commit": "20261220",
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
@@ -5348,13 +5348,16 @@
    "Rust": 99,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261220",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261220"
+  },
+  "commit_90d": 228,
+  "commit_7d": 228
  },
  "RavanaYogan/ravanayogan.github.io": {
   "rel_ver": null,
@@ -5375,6 +5378,50 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "k48561276-a11y/Perk-Radar": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 93,
+   "CSS": 7
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "JGRFW/comfyui-AICG3D-Music": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "JavaScript": 15
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

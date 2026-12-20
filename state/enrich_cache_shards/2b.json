@@ -278,11 +278,11 @@
   }
  },
  "ucbepic/docetl": {
-  "commit_7d": 11,
-  "commit_90d": 23,
+  "commit_7d": 7,
+  "commit_90d": 30,
   "rel_ver": "0.3.0",
   "rel_pub": "2026-06-17",
-  "rel_days": 179,
+  "rel_days": 186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -298,10 +298,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -389,8 +389,8 @@
   }
  },
  "voxelmorph/voxelmorph": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -402,10 +402,10 @@
    "Python": 98,
    "TeX": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
