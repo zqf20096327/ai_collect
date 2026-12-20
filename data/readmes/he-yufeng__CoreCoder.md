@@ -2,7 +2,7 @@
 
 # CoreCoder
 
-**The nanoGPT of coding agents. A 2.2k-line engine inside 5,047 readable lines of pure Python: understand how a coding agent actually works, then fork your own.**
+**The nanoGPT of coding agents. A 2.2k-line engine inside 5,598 readable lines of pure Python: understand how a coding agent actually works, then fork your own.**
 
 *learn from it · fork it · ship something better*
 
@@ -12,7 +12,7 @@
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Tests](https://github.com/he-yufeng/CoreCoder/actions/workflows/ci.yml/badge.svg)](https://github.com/he-yufeng/CoreCoder/actions)
-[![engine](https://img.shields.io/badge/engine-2210_LoC-blue)](article/00-index_EN.md)
+[![engine](https://img.shields.io/badge/engine-2313_LoC-blue)](article/00-index_EN.md)
 [![essays](https://img.shields.io/badge/source--reading-8_bilingual-orange)](article/00-index_EN.md)
 
 </div>
@@ -25,7 +25,7 @@
 
 | | CoreCoder | Claude Code | aider | nanoGPT |
 |---|---|---|---|---|
-| Lines of code | ~2,210 engine / 5,047 total | hundreds of thousands (closed) | tens of thousands of Python | ~600 (two files) |
+| Lines of code | ~2,313 engine / 5,598 total | hundreds of thousands (closed) | tens of thousands of Python | ~600 (two files) |
 | Time to read it all | one afternoon | can't (closed) | a few days of slogging | one afternoon |
 | Breakpoint, change, rerun? | yes, every line | no | yes, but there's a lot | yes |
 | What it's for | understand one, then fork your own | production coding assistant | terminal pair-programming | minimal GPT for teaching |
@@ -36,7 +36,7 @@ The nanoGPT column is there as a reference point: minimal, readable, but it teac
 
 I've always felt coding agents get talked about as if they were arcane. Strip a tool like Claude Code or Cursor all the way down and the core is a `while` loop wrapped around a large model, plus seven or eight tools that let it actually do things. The hard part was never the loop; it's everything the loop has to cope with once it meets the real world. CoreCoder is the minimal version that writes that core out honestly.
 
-The engine (loop, model interface, context, tools, sessions) is 2,210 lines once you drop blank lines and comments. Counting the outer CLI, config and packaging too, the whole package is 28 files: 5,047 physical lines, 4,303 net, every one short enough to read in a single sitting. The growth since the original 1,161-line snapshot went into visible features: plan mode, hooks and checkpoints, each documented below.
+The engine (loop, model interface, context, tools, sessions) is 2,313 lines once you drop blank lines and comments. Counting the outer CLI, config and packaging too, the whole package is 29 files: 5,598 physical lines, 4,794 net, every one short enough to read in a single sitting. The growth since the original 1,161-line snapshot went into visible features: plan mode, hooks and checkpoints, each documented below.
 
 And it really runs: reads and writes files, executes shell, spawns sub-agents, compacts context in three tiers, and tells you the tokens and dollars a run burned whenever you ask. Anything that would mutate your disk or run a command stops for your consent first. The offline suite runs on Linux, macOS and Windows, with a separate opt-in live smoke test. But the point of it running isn't to become your daily driver. It runs so the walkthrough can't lie: a reference that shows how an agent works has to actually work.
 
@@ -96,7 +96,7 @@ corecoder/
 ├── agent.py        agent loop + parallel tool exec       241 lines   ← start here
 ├── llm.py          streaming client + retry + cost + budget 464 lines
 ├── context.py      context compaction and usage estimate  288 lines
-├── session.py      save / resume / fork / export / title / pin / delete  709 lines
+├── session.py      save / resume / fork / export / backup / restore / title / pin / delete  825 lines
 ├── permissions.py  consent for mutating tools              83 lines
 ├── hooks.py        Pre/PostToolUse shell hooks             87 lines
 ├── shell.py        POSIX shell routing (Git Bash on Windows) 61 lines
@@ -105,8 +105,9 @@ corecoder/
 ├── prompt.py       system prompt                           54 lines
 ├── instructions.py CORECODER.md loading                    50 lines
 ├── skills.py       workspace SKILL.md loading              70 lines
-├── cli.py          REPL + slash commands + one-shot       975 lines
-├── config.py       env-var config                          77 lines
+├── cli.py          REPL + slash commands + one-shot       1055 lines
+├── config.py       env-var config                          83 lines
+├── doctor.py       offline setup diagnostics              349 lines
 ├── checkpoints.py  /undo snapshot and restore              149 lines
 ├── demo.py         offline end-to-end demo                 101 lines
 └── tools/
@@ -283,7 +284,9 @@ To add up usage across saved sessions, run `corecoder --usage-report [--json] [-
 
 To review a conversation without resuming it, run `corecoder --export-session ID > dialogue.md`. The UTF-8 Markdown includes retained user and assistant text in order. It leaves out internal summaries and structured tool data, does not change the archive, and needs no API key. Compacted turns are not recovered, and the text is not redacted.
 
-For a backup or migration, run `corecoder --export-all-sessions ./session-backup`. It writes one Markdown file per readable archive plus an `index.json` containing each ID, model, save time, filename, stored message count and retained turn count. `--here` limits the export to sessions recorded in the current directory. The destination must be new: all files are completed in a sibling staging directory before it is renamed into place, so an existing path is never replaced and a failed export does not publish a partial backup. Original archives are unchanged and the text is not redacted.
+For a readable Markdown archive, run `corecoder --export-all-sessions ./session-backup`. It writes one Markdown file per readable archive plus an `index.json` containing each ID, model, save time, filename, stored message count and retained turn count. `--here` limits the export to sessions recorded in the current directory. The destination must be new: all files are completed in a sibling staging directory before it is renamed into place, so an existing path is never replaced and a failed export does not publish a partial backup. Original archives are unchanged and the text is not redacted.
+
+To back up the archives themselves, with pins, titles, directories, usage counters and any fields this version does not know about, run `corecoder --backup-sessions ./session-backup`. It writes each readable `ID.json` byte-for-byte plus an `index.json` with each ID, model, save time, filename, SHA-256, byte size, stored message count and retained turn count. `--here` limits the backup to sessions recorded in the current directory. The destination must be new: all files are completed in a sibling staging directory before it is renamed into place. Restore missing archives into the local sessions directory with `corecoder --restore-sessions ./session-backup`. Every archive and checksum is validated before anything is written; missing IDs are copied in byte-for-byte, and existing saves are skipped instead of overwritten. Both commands work offline, change no messages and print no dialogue.
 
 To try the last prompt again without showing the model the first attempt, check the turn count and fork just before that prompt. If the original has three retained turns:
 
@@ -298,6 +301,10 @@ Use the ID printed by the second command. The fork itself is offline and leaves 
 Can't remember which saved branch you want to resume? Run `corecoder --compare-sessions ORIGINAL_ID NEW_ID`. It prints how many stored messages the two histories share at the start, how many remain on each side, and where the messages first differ if neither history has ended. It does not print message text or tool results, change either archive, or call a provider. It compares what was actually saved, including any summary; a common prefix is not proof that one branch came from the other.
 
 Session IDs are sanitized to safe characters before they become filenames, every archive lands under `~/.corecoder/sessions`, and a malicious session name can't traverse out. Undo history persists the same way: checkpoints land in `~/.corecoder/checkpoints.json`, so `/undo` still reaches back after a restart. Run `/checkpoints` to see pending undo entries newest first, whether each will restore prior contents or remove a created file, and whether the file was modified since the edit or is now missing. Use `/undo` for the top entry or `/undo N` for the last N; a conflict stops that batch and keeps the remaining checkpoints. Each checkpoint also records the bytes the edit produced; if the file changed again by hand or through bash, `/undo` keeps the newer work and the checkpoint instead of overwriting it. The cost estimate behind `/tokens` reads a built-in price table, and `~/.corecoder/pricing.json` overrides any entry in it, so a new model or a moved price lands without waiting for a release.
+
+To check or recover pending undo checkpoints without entering the REPL, run `corecoder --list-checkpoints` and `corecoder --undo-checkpoints N`. The list shows the same entries as `/checkpoints` without printing file contents; add `--json` to get an array of `index`, `path`, `action` and `state` records. `--undo-checkpoints N` restores up to N checkpoints with the same conflict protection as `/undo N`: if the newest checkpoint cannot be reverted because the file changed after the edit, it stops, keeps the checkpoint, and exits 1. Both commands work offline, need no API key, and leave saved sessions untouched.
+
+To diagnose a local setup before spending a request, run `corecoder --doctor` or `corecoder --doctor --json`. It reports the effective model and provider, whether an API key is present, the base URL with credentials, query and fragment removed, the `.env` location, `CORECODER.md`, workspace skills, hook counts, statically parsed MCP server entries, session count and pending checkpoints. It never prints key values, header values, env values or file contents, never runs hooks or starts MCP servers, and never contacts a provider. Malformed local configuration makes it exit 1; a missing API key is only a warning.
 
 ## Permissions
 

@@ -50,6 +50,7 @@ Four pieces wired into one flow: a crawler pulls postings from company career si
 - **Resume parsing & matching** — parses PDF/Word resumes, scores skills, and computes a case-insensitive job-resume match percentage.
 - **Application tracking**: keeps status and notes on a persistent board, with an optional `YYYY-MM-DD` follow-up date per job. The board flags overdue and today’s follow-ups and can filter either group; no external notification service is required.
 - **AI mock interview** — generates questions from any job description and runs a multi-turn interview with real-time feedback.
+- **Voice mock interviews** — the interview room can read interviewer replies aloud message by message or with the opt-in auto-read toggle, and a microphone button fills the answer box with browser speech recognition before you send it. It uses the browser's native speech synthesis and recognition APIs, disables controls with an explanation when a browser lacks them, reports permission and microphone errors inline, and keeps the same interview API and transcript flow. Support and microphone permission vary by browser; Chrome and Edge cover both directions, and the app needs no extra key or backend for voice.
 - **Demo mode**: set `FINDJOBS_DEMO=1` to run the full app offline with seeded sample jobs, a bundled sample resume, and a deterministic stub LLM instead of a paid key.
 - **SQLite persistence** — analyzed postings are stored in a local `jobs.db`; existing CSV data is migrated automatically on first run, with CSV/JSON as fallback. Uploaded resumes and mock-interview transcripts live in the same database, so restarting the API server no longer wipes them.
 - **Structured job metadata and filters** — salaries, publication/expiry dates, remote/workplace type, and seniority from the source adapters are persisted in `jobs.db` and returned by `/api/jobs`; older databases get the new columns automatically. The jobs page shows the real salary, date, and remote badge, and can filter for remote roles or postings from the last 7/30 days and sort by match score or newest posting.
@@ -219,6 +220,20 @@ findjobs --weworkremotely --weworkremotely-max 100
 python -m findjobs.weworkremotely_source -m 50
 ```
 
+A thirteenth bundled source, **Working Nomads**, reads the key-less public remote-job JSON list at `workingnomads.com/api/exposed_jobs/` (no pagination). Each row carries the company, title, HTML description, category, location, comma-separated tags and publish time, plus a Working Nomads job URL, so it needs no detail hydration. The adapter marks every row remote, strips the HTML description to plain text, credits Working Nomads by keeping both `source_url` and `apply_url` on the job URL, and stops at the configured limit. It is off by default:
+
+```bash
+findjobs --workingnomads --workingnomads-max 100
+python -m findjobs.workingnomads_source -m 50
+```
+
+A fourteenth bundled source, **Landing.jobs**, reads the key-less public job API at `landing.jobs/api/v1/jobs` with `limit` (up to 50 rows per page) and `offset` pagination. Each row carries the title, HTML role description, main requirements, nice-to-have items, perks, locations, remote flag, job type, tags, salary bounds with currency, publish and expiry dates, and the Landing.jobs job URL, so it needs no detail hydration. Because the list payload has no company field, the adapter extracts the company slug from `/at/<slug>/...` in the job URL and keeps it in both `company_name` and `company_slug`. It strips the HTML sections to plain text, keeps both `source_url` and `apply_url` on the job URL, and stops paging on empty or repeated pages. It is off by default:
+
+```bash
+findjobs --landingjobs --landingjobs-max 100
+python -m findjobs.landingjobs_source -m 50
+```
+
 Filter vocabularies are read from `/api/v1/jobs/facets` at runtime instead of being hardcoded.
 
 ### Job data sources
@@ -246,6 +261,8 @@ Last full verification 2026-10-13 (`python scripts/verify_crawlers_v2.py` reruns
 | Remote OK | `remoteok.com/api` | key-less public remote-job JSON list; first entry is the terms notice, job rows include company, title, HTML description, location, tags, salary range, publish date and Remote OK apply URL. Opt in with `--remoteok` (plus `--remoteok-max`), verified live 2026-12-18 |
 | Jobicy | `jobicy.com/api/jobs` | key-less public remote-job JSON API with `count` and `nextCursor` pagination (up to 50 rows per page); company, title, HTML description, industry, job types and level, location, salary range and period, publish/expiry dates and Jobicy job URL included. Opt in with `--jobicy` (plus `--jobicy-max`), verified live 2026-12-19 |
 | We Work Remotely | `weworkremotely.com/remote-jobs.rss` | key-less public remote-job RSS feed (latest 100 items, no pagination); company and title split on the first colon, region/state/country, skills, category, type, HTML description cleaned to text, publish/expiry dates, logo and canonical job URL included. Opt in with `--weworkremotely` (plus `--weworkremotely-max`), verified live 2026-12-19 with 99 unique jobs from 100 items (one repeated guid skipped) |
+| Working Nomads | `workingnomads.com/api/exposed_jobs/` | key-less public remote-job JSON list (no pagination); company, title, HTML description cleaned to text, category, location, tags and publish time, plus Working Nomads job URL included. Opt in with `--workingnomads` (plus `--workingnomads-max`), verified live 2026-12-20 with 38 unique jobs |
+| Landing.jobs | `landing.jobs/api/v1/jobs` | key-less public job JSON API with `limit` (up to 50 rows per page) and `offset` pagination; company slug parsed from `/at/<slug>/...` job URLs, HTML role description, requirements, nice-to-have items, perks, locations, tags, job type, salary bounds and currency, publish/expiry dates and job URL included. Opt in with `--landingjobs` (plus `--landingjobs-max`), verified live 2026-12-20 with 60 unique jobs across two offset pages |
 
 `data/latest_jobs.json` holds the latest snapshot: 1,180 postings across these four (refreshed 2026-09-24), committed so the pipeline has real data to chew on without a fresh crawl. `data/latest_enriched.jsonl` is the same set after LLM analysis (degree, major requirement, scored skill tags, job family), so the site and the matcher work out of the box with zero API spend.
 
@@ -273,10 +290,9 @@ Alibaba and JD stay in the registry as Selenium adapters and want a local Chrome
 
 ## Roadmap
 
-Crawl, analyze, resume match, mock interview, and the application board all work end to end. The next steps widen the funnel and get closer to a real screen:
+Crawl, analyze, resume match, mock interview, and the application board all work end to end. Voice input and playback now sit on top of the existing interview flow, so the remaining item here is widening the funnel:
 
 - **More job sources** — extend the crawler beyond the current company set to job boards and aggregators, so matching isn't limited to a fixed list.
-- **Voice mock interviews** — speech in and out for the AI interviewer, closer to a real screen than a text chat.
 
 ## Related Projects
 

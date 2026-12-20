@@ -267,6 +267,8 @@ for chunk in stream:
 
 Use `@side_effect` to prevent destructive actions (database writes, notifications, payment charges) during replay:
 
+Both `@side_effect` and `@record_tool` match the call name and sanitized arguments. A different argument list raises `SideEffectError` if no matching call remains. Values that redact to the same placeholder are indistinguishable, so include a non-sensitive identifier when calls need distinct results. `@record_tool` sanitizes exception messages before saving them and raises the original exception to the live caller.
+
 ```python
 from rerunner import side_effect
 
@@ -355,6 +357,8 @@ with RerunnerMCPClient("cassettes/mcp_agent.jsonl", mode="replay") as mcp:
 @record_mcp_tool(name="fetch_weather")
 def fetch_weather(city: str) -> dict: ...
 ```
+
+In `mode="fork"`, `RerunnerMCPClient` replays through `fork_step` (inclusive) and records subsequent calls in place of the old tail. Once an MCP call joins a recording or fork, HTTP and MCP calls on that cassette share step numbers. HTTP-only sessions keep independent sync and async counters. Tool arguments and results go through `sanitize_payload` before recording. Pass `pii_redactor=` to the client for additional redaction. The live caller receives the original result, while replay returns the stored version.
 
 #### 🤝 Microsoft AutoGen (AG2)
 ```python
@@ -635,6 +639,9 @@ rerunner diff session_v1.jsonl session_v2.jsonl --fail-on-drift
 
 # Verify cryptographic SHA-256 and HMAC-SHA256 integrity chains
 rerunner verify session.jsonl
+
+# Verify every cassette in a directory (recursive); exits 1 on the first failure
+rerunner verify cassettes/
 
 # Export cassette into OpenTelemetry (OTel) OTLP trace JSON format
 rerunner export-otel session.jsonl -o session.otel.json

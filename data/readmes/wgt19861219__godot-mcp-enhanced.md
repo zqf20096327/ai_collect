@@ -740,6 +740,45 @@ npx godot-mcp-enhanced rules --paths "D:/proj/A;D:/proj/B"
 | `GODOT_TEST_MODE` | 测试模式开关：所有 headless 工具进程（`scene` 引擎路径 / `validate_scripts` / `execute_gdscript` / `ui_*` / `run_tests` / `screenshot`）默认注入 `1` 以防项目 autoload 误写玩家真实 `user://` 存档；外部显式设 `0`/`false` 可关闭；`run_project` 与 `launch_editor` 仅透传不默认注入 | headless 工具默认 `1`；`run_project`/`launch_editor` 未设 |
 | `GODOT_MCP_CLASS_CACHE_IMPORT_TIMEOUT_MS` | `write_script` / `edit_script` 检测到新增或变更 `class_name` 时自动 `godot --headless --import` 重建类缓存的超时上限（毫秒，范围 `1000`–`120000`；留余量防撞客户端 30s 硬超时） | `15000` |
 
+**其他 / 高级开关**——多数场景用不到,排查与调优时再查。标「特性开关」的变量设了就只认 `true`(不分大小写),其余任何值都等于关闭;未设取默认值。
+
+| 变量 | 说明 | 默认值 |
+|------|------|--------|
+| `GODOT_MCP_NO_FALLBACK` | `true`=与 `GODOT_MCP_MODE=editor` 搭配——启动时连不上编辑器插件不降级 headless,直接退出进程(`exit 1`;适合必须走编辑器通道的场景) | `false`(连不上降级 headless) |
+| `GODOT_MCP_READ_ONLY` | `true`=只读模式(写类操作一律拒绝;别名 `READ_ONLY_MODE`) | `false` |
+| `GODOT_MCP_MULTI_INSTANCE` | 特性开关——`true`=多实例模式(多个 server 实例并存,跨实例请求经 HTTP 转发,超时见 `GODOT_MCP_FORWARD_TIMEOUT_MS`) | `false` |
+| `GODOT_MCP_INSTANCE_PORT_RANGE` | 多实例 HTTP 监听端口范围,格式 `起-止` | `9081-9090` |
+| `GODOT_MCP_MAX_FINISHED_SESSIONS` | 已结束运行会话的输出快照保留数(按项目分桶,超出按先进先出淘汰;关窗后 `get_debug_output` 查的就是这些快照) | `16` |
+| `GODOT_MCP_NO_DASHBOARD` | `1`/`true`=不自动弹出 Dashboard TUI(默认首次调用时在新终端窗口弹出;Web 面板激活时本就不弹) | 未设 |
+| `GODOT_MCP_WEB_GUI_PORT` | Web 面板端口起点(被占则向后顺延,最多试 20 个) | `9550` |
+| `GODOT_MCP_WEB_GUI_ENTRY` | `0`=不生成面板入口页文件 | 生成 |
+| `GODOT_MCP_BRIDGE_PERSISTENT_SECRET` | `true`=游戏 Bridge 改用固定密钥(免 5 分钟 TTL 过期后的重新握手;密钥不再轮换,仅本地长循环/测试用;由游戏进程读取,须在启动游戏前设置) | 未设 |
+| `GODOT_MCP_EDITOR_PERSISTENT_SECRET` | `true`=编辑器插件复用现有 `mcp_editor.key`(不重生成,退出时也不删除;安全降级,仅本地测试用) | `false` |
+| `GODOT_MCP_EDITOR_RECONNECT_ATTEMPTS` | 编辑器连接断开后的重连次数上限(与下面两行配套) | `20` |
+| `GODOT_MCP_EDITOR_RECONNECT_INTERVAL` | 编辑器重连的首次间隔(毫秒),之后逐次加长 | `1000` |
+| `GODOT_MCP_EDITOR_RECONNECT_MAX_INTERVAL` | 编辑器重连间隔的上限(毫秒) | `60000` |
+| `GODOT_MCP_BRIDGE_ALLOWED_PROFILES` | 允许启动 Bridge 的构建档,逗号分隔(默认只在 debug 档启动;发布版不该带 Bridge) | `debug` |
+| `GODOT_MCP_BRIDGE_EXTRA_METHODS` | 追加 Bridge 只读方法白名单,逗号分隔(项目自定义的只读查询方法要经 `game_query` 调用时登记在此;内置的硬编码黑名单仍然生效) | 未设 |
+| `GODOT_MCP_BRIDGE_CUSTOM_HOT_RELOAD` | `0`=关闭 Bridge 的自定义热重载 | 开 |
+| `GODOT_MCP_EDITOR_CALL_DENYLIST_OVERRIDE` | 追加编辑器 `call` 类操作的拒绝名单,逗号分隔(只能加不能减;显式设为空串表示完全放开,风险自担) | 未设 |
+| `GODOT_MCP_DISABLE_SAFETY` | `true`=关闭 GDScript 沙箱扫描的两个旁路开关之一(另一个是 `GODOT_MCP_ALLOW_UNSAFE`;须同时设 `GODOT_MCP_UNRESTRICTED=true` 才生效;仅本地开发用) | `false` |
+| `GODOT_MCP_EXTRA_DANGEROUS_PATTERNS` | 追加沙箱危险模式,JSON 数组(每项一个正则源串;给项目自定义的危险 API 加拦截用) | 未设 |
+| `GODOT_MCP_AUDIT_STRICT` | `true`=审计写失败时判本次调用失败(磁盘满或权限异常不再静默) | `false` |
+| `GODOT_MCP_AUDIT_EXTERNAL_DIR` | 审计日志目录覆盖 | `~/.godot-mcp/audit` |
+| `GODOT_MCP_MACHINE_AUDIT_FILE` | 机器级审计流水(machine-audit)文件路径覆盖 | `~/.godot-mcp/machine-audit.jsonl` |
+| `GODOT_MCP_RESTORE_POINTS_DIR` | 还原点目录(场景改动前的快照落在这里,供回滚) | `~/.godot-mcp/restore-points` |
+| `GODOT_MCP_QA_REPORTS_DIR` | QA 报告输出目录 | `~/.godot-mcp/qa-reports` |
+| `GODOT_MCP_TELEMETRY_ENDPOINT` | 遥测上报地址(仅 `GODOT_MCP_TELEMETRY=true` 时有意义) | 未设(不发) |
+| `GODOT_MCP_VISION_MODEL` | `screenshot(action=analyze)` 走视觉路由(需 `vision_route=true` 且设了 `GODOT_MCP_VISION_KEY`)时请求的模型名 | 未设(路由默认) |
+| `GODOT_MCP_VISION_TIMEOUT_MS` | 视觉路由单次请求超时(毫秒) | 未设(路由默认) |
+| `GODOT_MCP_TOOL_GROUPS` | 特性开关——工具组动态启停(`manage_tools` 按组激活或停用工具) | 开 |
+| `GODOT_MCP_RESPONSE_LIMIT` | 特性开关——工具输出体量上限保护(超限结果截断并提示) | 开 |
+| `GODOT_MCP_HEALTH_MONITOR` | 特性开关——连接健康监测(心跳与断线检测) | 开 |
+| `GODOT_MCP_ELICITATION` | 特性开关——确认弹窗(elicitation)中间件;关闭后这一步直接放行 | 开 |
+| `GODOT_MCP_WARN_LEGACY` | 设任意非空值即开(含 `0`,要关就不设):旧工具名迁移时打 warning | 未设(关) |
+
+> **说明**:源码里按前缀拼接读取的同族变量(`GODOT_MCP_BRIDGE_*`/`GODOT_MCP_EDITOR_*`/`GODOT_MCP_DECLARED_MB_*`)均已逐个列出;内部与测试注入项(`GODOT_MCP_SPAWN_MARKER`/`GODOT_MCP_BRIDGE_PORT_OVERRIDE`/`GODOT_MCP_BRIDGE_REGISTRY_DIR`/`GODOT_MCP_BRIDGE_OWNER_PID`)由 server 自己写进子进程环境,不要手工设置。
+
 > **内存治理采样回看(四期 v0.41.0)**:守卫开启时治理事件默认落到 `~/.godot-mcp/memory-guard-events.jsonl`(**含项目路径与 pid**);关闭设 `GODOT_MCP_MEM_SAMPLE=0`,删除文件即清空,`uninstall --purge` 清整个 `~/.godot-mcp/`。档位/阈值该不该调的回看判定标准见 [docs/memory-guard-lookback.md](docs/memory-guard-lookback.md);安装用户运行只读分析工具:`node node_modules/godot-mcp-enhanced/scripts/memguard-review.mjs`(不自动调档)。
 
 > **⚠️ BREAKING(G7)**:默认 profile 从 `full` 改 `basic`(对齐 GoPeak compact,省 AI context window)。升级后 tools/list 只暴露 basic(lite 9 组:core/bridge/animation/audio/signal/visual/code/test/profiler)。回退全量 46 工具:`GODOT_MCP_PROFILE=full`;或 AI 运行时 `manage_tools activate <groups>` 动态扩容(无需重启)。RCE action(execute_gdscript 等)始终经 action-gate gated,需 `GODOT_MCP_PRIVILEGED_GROUPS=code-execution` 解锁。
@@ -911,6 +950,8 @@ Claude Code（`mcpServers` 键，字段同形）：
 
 | 版本 | 日期 | 要点 |
 |------|------|------|
+| **v0.42.3** | 2026-12-20 | **第五轮审查遗留处置与两处测试修复**：不增删工具/action；行为变化——（a） `run_project` 的游戏进程输出与 `run_tests` 单进程路径按 UTF-8 字符流解码并按行缓冲，跨块中文不再乱码，`SCRIPT ERROR:` 开头的报错行不再被拆成两条；没收到换行的半行要等换行到来、流结束或进程退出才出现在 `get_debug_output` 里，已结束会话读到的是完整快照；（b） `setup` 的本地开发入口不再依赖 `import.meta.dirname`（Node 20.0 到 20.10 上写出的启动命令不再指错位置）；（c） `ci.yml` 顶层默认 `permissions: contents: read`（只影响 CI）。另：`check:budget` 三条阈值校准，`game-bridge.test.ts` 与 5 个新测试文件纳入类型检查；e2e 的 B2 用例不再探测机器上的 9081 端口（FLAKY-005），B1/B2 端口用例不再在系统临时目录留夹具目录。版本四件套 `0.42.2→0.42.3`（patch），`docs/tools` 46 个文档随版本重生成；`Dockerfile` 固定的安装版本前移到 0.42.3。 |
+| **v0.42.2** | 2026-12-20 | **审查遗留与反馈的修复批次**：不增删工具/action；行为变化——（a） `solve_from_current` 在场景根没有自己的布局行时按视口完整求解，带锚点的一级子不再连同子树被整个跳过（`viewport` 应等于根的实际运行时尺寸）；（b） `android` 的 `logcat` 预检查自身失败改报 `ADB_FAILED`（此前 `LOGCAT_FAILED`），`deploy` / `launch` 的失败文案带上 adb 的 stderr，一族 10 个错误码登记进全局注册表（回执多出 `error_category`）；（c） `inspect_node` 的 `signal_connections` 每条多出 `from` 与 `method`；（d） `analyze_error` 按报错原文给专属建议，编译错误后面的「加载失败」行不再重复计数，错误条数与部分 `type` / `suggestion` 可能变化；（e） `logcat` 没接设备时直接返回 `NO_DEVICES`，不再空等 20 秒；（f） `godot_list_instances` 在所选实例已从清单消失时清掉选中状态。另：Bridge 连接按 UTF-8 字符流解码，跨块中文不再乱码；插件退出时不再报 `data.tree` 为空；`inspect_node` / `query_scene_tree` 的输出标记每次调用随机生成，返回的 `path` 不再是空串；自带的六个脚本在「警告当错误」的项目里也能加载；三份文档补齐环境变量说明。版本四件套 `0.42.1→0.42.2`（patch），`docs/tools` 46 个文档随版本重生成。 |
 | **v0.42.1** | 2026-12-19 | **推送后全面审查的修复批次**：不增删工具/action；行为变化——(a) 路由路径校验放行 `http` / `https` / `ws` / `wss` 开头的属性值，不再把 Label 文本里的网址当资源路径拒掉（`file://`、`user://` 照旧拒）；(b) `remove_node` 按「解析到的节点是不是场景根」拒绝删根，`UI/..` 这类写法不再落到运行时报错（此前退出码还是 0）；(c) `save_scene` 显式路径在 Windows 上不区分大小写比对项目根，`d:/…` 不再被误拒；(d) `run_tests` 输出超过 50 万字符时仍能读到汇总行，不再被判 `no_tests`；(e) `project_replace` 回滚失败清单上限 20 → 200，超出部分写明备份命名规则；(f) `editor-e2e.yml` 工作流改名为 `Editor E2E (daily + manual)`，新增一步跑 `save_scene` 路径守卫的端到端测试（此前该测试没有任何管线执行；该测试跑完会还原被 editor 重写的夹具 `project.godot`）。另：`gdscript-check` 夹具去掉误提交的 `MCPBridge` autoload，入库的 `project.godot` 不再被执行器改写；`GODOT_TEST_MODE` 的说明统一为默认注入；补 `doctor` 版本边界值等测试缺口。版本四件套 `0.42.0→0.42.1`（patch），`docs/tools` 46 个文档随版本重生成。 |
 | **v0.42.0** | 2026-12-19 | **小件批次（五仓库借鉴点第一批 / `next_call` 结构化下一步 / `anthropic/alwaysLoad` / MCP SDK 2.6.0 / 威胁模型订正 / 规则库补两条）**：不增删工具/action；行为变化——(a) 自定义 `GODOT_MCP_PROFILE` 清单恒带 4 个引导工具；(b) 多实例没选实例时报文带实例清单与 `next_call`，实例切换进行中（至多一个转发超时加 1 秒）的动态路由返回可重试的 `BUSY`，选实例等在途请求超时也由 `SELECT_FAILED` 改报 `BUSY`；(c) `godot_get_context` 带 `anthropic/alwaysLoad`（协议低于 2025-06-18 时剥掉）；(d) `analyze_error` 可传 `project_path` 附源码片段，并修了真实引擎位置行的解析（此前行号为空）；(e) 规则库 workflow-verify 新增两条（需重新运行 `setup_project_rules`）；依赖 MCP SDK 2.3.1 → 2.6.0。 |
 | **v0.41.6** | 2026-12-18 | **Godot 4.8 列为正式支持范围**：不增删工具/action；支持范围声明由 4.5–4.7 改为 4.5–4.8——README 双语对比表、`AGENTS.md`、`server.json`、`Dockerfile` 与规则库「版本兼容与 parse-safe」段同步（跨版本验证的上限由 4.7.x 改为 4.8.x，下限 4.5 不变）；`doctor` 的版本判定与 README 系统要求等处的声明残留一并同步（第二轮独立审查 IMP-1、NIT-1）。依据：CI `godot-matrix` 已覆盖 4.8-stable 的 headless 与游戏桥两层；编辑器层按 `editor-e2e.yml` 的方式在本机把 5 个端到端测试文件逐个用真编辑器跑过，4.8-stable 与 4.7.2 都是 17 条全过。未动：`editor-e2e.yml` 每日工作流仍只跑 4.7.2，`docs` 工具的离线 API 快照仍是 4.7。版本四件套 `0.41.5→0.41.6`（patch），`docs/tools` 46 个文档随版本重生成。 |
@@ -977,19 +1018,4 @@ Claude Code（`mcpServers` 键，字段同形）：
 | **v0.31.1** | 2026-08-16 | **原型翻译层 + 视觉验收**：`ui` 工具族新 action `ui_import_prototype`（HTML 原型几何 JSON 一次调用 翻译→build(固定 persist)→measure→layout_verify;扁平视口坐标自动建树、strict schema 拒未知字段、12+1 翻译规则含 Label 垂直居中/透明壳 self_modulate/flow Holder 壳/ProgressBar 最小高 27 预警;返回 verify_coverage 覆盖率）+ `screenshot(action=diff)` 像素级双图对比（RGB 欧氏距离 threshold 默认 0.12,返回 diff_pixels/diff_ratio/bbox,可选红染差异图,零新依赖）+ 规则双副本登记（ui.md 用法+浏览器 evaluate 取数脚本模板含 textAlign→align 采集与 value 0-1 守卫、engine-quirks 4 条 UI 渲染陷阱）+ 双副本历史 drift 修复（set_anchors_preset 条目/frontmatter）。中间版 0.30.1-0.31.0 详见 CHANGELOG。43 工具/238 action。 |
 | **v0.30.0** | 2026-08-15 | **AI QA 编排 + 理解层 + 协议债（方向拍板 B/C/D,零 GDScript 改动纯 TS 批次）**：B `qa` 工具（结构化测试规范→自动装 bridge→起游戏→13 种步骤逐步执行/断言/确定性 playtest→聚合报告+回归 diff,报告落 ~/.godot-mcp/qa-reports,CLI `npm run qa` 夜间跑批;run=process 风险经 confirm+audit 一次覆盖）+ C `analysis` 工具（signal_map 全项目信号连接两来源全景 + impact_check 改信号/脚本/场景前列受影响面,免费开源版对标 GodotIQ Pro,纯静态零 Godot 依赖;tscn [connection] 补 flags/binds 解析）+ D **⚠️ MCP Roots 动态授权退役（Breaking,legacy+roots 客户端统一走 ALLOWED_PROJECT_PATHS env,modern era 零变化）** + protocol-debt 决策文档（Logging 窗口内保持/Sampling 零使用/Tasks+MCP Apps defer）。43 工具/235 action。 |
 | **v0.29.0** | 2026-08-15 | **2026-08-14 六批次审查 findings 全量修复（P0×1 + P1×10 + P2/P3,43 commits,双波终审）**：P0 editor 重连链死修复（编辑器重启后自动恢复）+ 安全面（write_script 沙箱 4 旁路入口封堵/deny-list 拼写/load_skill 白名单/nonce symlink）+ audit 工具复活（生产 bug,0.28.3 特性此前不可见）+ playtest 六项（永久暂停/owner 互斥/paused 保存等）+ 属性写入 no-op 假成功三路对齐 + bridge 订阅断线恢复 + **⚠️ autoload 键名迁移（Breaking,旧项目重跑 game_bridge_install 自动迁移）**+ debug/undo GD 修复 + 测试债（debug e2e 首跑/GD 套件/dispatcher 审计 9 场景）+ 披露对齐。发版门禁全绿（verify_delivery 3/3 + e2e L2 真跑 75 passed）。 |
-| **v0.28.3** | 2026-08-13 | **战略批收尾（14 竞品路线图 G1/G3/G7）**：G3 操作级审计日志（audit.jsonl appendFile 原子追加,危险操作可追溯/回放）+ G1 deterministic playtest control 层（freeze/unfreeze/step_until 结构化条件,规避 RCE）+ G7 能力 profile（basic=9 组/advanced/full,**BREAKING**：默认 profile 从 full 改 basic,schema 79KB→~30KB 省 ~60% context）。路线图全完成（G2/G3/G1/G7/G8 ✅,G6 实测已有移除）。 |
-| **v0.28.2** | 2026-08-12 | **安全加固 + 威胁模型 + 可观测性 + 审查修复**：G2 trace_id + 结构化错误分类 + PII 护栏（速赢批）+ S-1/S-2 bpy-sandbox 双 opt-in + spawn 清单 + S-3~S-7 多实例 registry/editor-auth/http-server 加固 + G8 威胁模型文档（10 层防护实测声明）+ P0 animtree sub_action 死代码修复（F-6 CRITICAL）+ P1 data-import timeout 钳制（F-1/F-2）+ P2 工具层校验精确化（F-3~F-8）+ CMP-13 generate-all-modules + Tier1 structuredContent/prompt + Tier2 skills/tscn parser + Vision Routing 双 opt-in。 |
-| **v0.28.1** | 2026-08-11 | **安全加固批次 C + 测试质量**：批次 C 安全加固（deny-list/symlink/path/debug.evaluate RCE 多点）+ instance_registry 目录权限 Linux 0o700（P2-4）+ 弱断言精确化与接线守护批次（P1-3~P1-5/P2-1/P2-2）+ MULTI_INSTANCE 接入 godot-matrix（P1-2）+ 全批次第三方审查文档。 |
-| **v0.28.0** | 2026-08-09 | **CMP-14 debug Phase 2/3 + 后续批次**：debug 工具组从 3 action 扩到 10（完整交互式调试器：栈帧/变量/表达式求值/step 控制/继续/暂停/热重载）+ 新建 EditorDebuggerPlugin 子类（debugger_bridge）+ handle_debug_async 异步路由 + 自动打开脚本（修 Phase 1 限制）+ CMP-16-B advanced-proxy 真动态化 + CMP-16-C drift 映射表扩到全 64 method + CMP-9 confirm gate 守护测试。 |
-| **v0.27.0** | 2026-08-08 | **CMP-9 双通道通用方法调用 + CMP-16 live schema**（竞品 regiellis/godot-mcp-go 深度对标）：CMP-9-A editor `engine call_method`（场景树节点实例方法调用,did-you-mean + 类型强转 + deny-list 护城河）+ CMP-9-B bridge `_cmd_call_method` 放宽（env 扩展写方法 + did-you-mean + 类型强转）+ CMP-16-A GD param docs metadata（13 文件 57 method docs + `list_param_docs` 聚合）+ CMP-16-B TS live schema（`dynamic-schema.ts` 从 addon 拉 docs 构建 MCP 工具 + 缓存/降级/刷新 + `registerDynamicTools`）+ CMP-16-C drift 检测 CI（debug+engine 7 method 校验）。4749 测试。 |
-| **v0.26.0** | 2026-08-08 | **P1+P2 批次修复（18 项审查 finding 闭环）**：GD-R1~R10 GDScript 健壮性（nav status 同源/_ErrorCapture 复位重构/debug 注释/engine enum 补值+search 排序/错误诊断细化/export JSON 化/recording 路由清理）+ IPC-R1~R6 可靠性（env→显式参数/删无效 gap 检测/长操作暂停 TS 心跳/重连 stale 通知/baseline 排除离群点）+ SEC-P1-1 write/edit 沙箱扫描（对齐 execute_gdscript）+ CMP-7 editor instance discovery（addon registry + pid liveness）。三次第三方审查全通过。4667 测试。 |
-| **v0.25.11** | 2026-08-08 | **实时 ClassDB 内省**：新增 `engine` 工具组（editor-only），class_info/search/get_inheritance 走 editor 层直调 ClassDB。让 AI 发现运行中引擎的实际可用类/方法/属性（补静态 docs 的 4.7 快照缺口，含第三方 addon/自定义类/版本差异）。 |
-| **v0.25.10** | 2026-08-08 | **debug 组 Phase 1 断点管理**：新增 `debug` 工具组（editor-only），set/clear/list breakpoint 走 CodeEdit gutter（gutter 可见 + game 命中 + 跨 run 同步）。从无到有的交互式调试能力。留 Phase 2 step/resume/pause + 栈帧读取。 |
-| **v0.25.9** | 2026-08-08 | **竞品 godot-mcp-go 深度对标产出**：CMP-1 editor 项目匹配检查（连接建立后校验 project_path，mismatch 拒绝降级，防跨项目误操作；覆盖首次连接 + rebuild + 自动重连三条路径 + junction realpath fallback）+ CMP-2 game bridge runtime error 捕获（`_ErrorCapture` Logger 子类 ring buffer 200，捕获全部 4 种错误类型 ERROR/SCRIPT/SHADER/WARNING，`get_errors`/`clear_errors` 两个新 method，since-seq 增量查询，re-entrancy guard 防 error storm）。两次第三方审查均 SHIPPED。4571 测试。 |
-| **v0.25.8** | 2026-08-07 | **5 批审查修复闭环**：批次1 GDScript 假成功（save_scene/load_sprite/screenshot 失败补 quit(1) + _cmd_playtest_restore Resource 反向转换 + _cleanup_peer_state 漏清 snapshot）+ 批次2 TS 可靠性（resetBridgeState 清 push 子系统 + STARTUP_CLEANUP.finally + health-monitor degraded 不被心跳过早清除 + playtest owner_pid 多 peer）+ 批次3 安全纵深（FileAccess READ 非 Godot 协议拦 + 网络回连 API 进沙箱 + stripLiterals 扩 user://）+ 批次4 测试缺口（P3-6 socket 竞态并发测试 + C# 回滚测试 + 4 CI 守门脚本）+ 批次5 文档收尾（update-checker 门控语义健壮化 + 文档漂移修正）。4534 测试。 |
-| **v0.25.7** | 2026-08-06 | **P3 选做三批**（审查 SHIPPED WITH NITS）：P3-1/P3-2 版本同步收口（server.json/Dockerfile 纳入 version-sync，根治分发产物漂移）+ P3-7 C# 阶段一收尾（project_replace 白名单/read using/edit 验证回滚）+ P3-6 subscriptions/listen（bridge 事件主动推送，watch/monitor push 模式三层改造）+ P2 第三方审查 B-1/I-2/I-3 修复。4517 测试。 |
-| **v0.25.6** | 2026-08-06 | **P2 Wave2**：P2-4 确定性 playtest 四原语（seed/fixed_delta/step/snapshot/restore）+ P2-5 SEP-2133 extensions 声明（runtime-bridge 发现性）。 |
-| **v0.25.5** | 2026-08-06 | **P2 Wave1**：P2-1 overrides 注入 autoload（启动前注入调试脚本）+ P2-6 recipe 验证闭环 + P2-2 validate_scripts autoload 纠偏 + P2-3 nodeType RCE 审计白名单收尾。 |
-| **v0.25.4** | 2026-08-05 | **P0（6/6）+ P1（7/7）协议层升级**：SDK v1→v2（`@modelcontextprotocol/server` 2.0）+ MRTR 双时代 + action 级 capability gate + runtime_assert/help 工具 + P1 全 7 项（SEP-2575 modern era/SEP-2549 cacheHints/SEP-2577 per-request logLevel/视觉成本层级/契约 CI/idempotentHint）+ 测试覆盖加固批次。 |
-| **v0.25.3** | 2026-08-01 | **全天审查收尾**（SHIPPED）：P2-12 二期 async 改造引入的 arena 前缀碰撞 BLOCKING 根治（方案 B `_mcp_test_persistent` meta opt-out，运行时对照实验闭环）+ NIT-3 抽 `_runWithOpTimeout`（含 return-await 隐藏 bug 修复）+ NIT-2 bpy-sandbox `%` 格式化构造检测 + NIT-1 删死代码。4381 测试。 |
-| **v0.25.2** | 2026-08-01 | **P2-12 McpTestSuite 移植**（editor 路线，关闭 P1-5）：AI 可写标准化 GDScript 测试套件（`extends McpTestSuite`），editor 模式 `testing` 工具执行 + 一期/二期 async coroutine 防 keepalive 饿死
+| **v0.28.3** | 2026-08-13 | **战略批收尾（14 竞品路线图 G1/G3/G7）**：G3 操作级审计日志（audit.jsonl appendFile 原子追加,危险操作可追溯/回放）+ G1 deterministic playtest control 层（freeze/unfreeze/step_until 结构化条件,规避 RCE）+ G7 能力 profile（basic=9 组/advan

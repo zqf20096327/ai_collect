@@ -190,6 +190,11 @@ Models are stored in `~/.free-antigravity/models.json`:
 
 A key you write into this file in clear text is encrypted the next time the CLI starts; saved keys look like `local-gcm:...`. See [How API Keys Are Protected](#how-api-keys-are-protected).
 
+Optional per-model fields in `models.json`:
+
+* **`reasoningEffort`** *(string, OpenAI-format providers only: `openai`, `custom`, `openrouter`, `ollama`, `groq`, etc.)*: Sets `reasoning_effort` on outgoing requests (e.g. `"low"`, `"medium"`, `"high"`). When active, `temperature` is omitted because reasoning backends reject custom sampling parameters; setting `"none"` sends `reasoning_effort: "none"` while keeping `temperature` intact. Setting `reasoningEffort` also appends `-<effort>` to the model's generated slug (`custom-<model>-<effort>`), so multiple effort variants of the same `externalModelName` stay distinct (and on `agy` 1.6.x, matching `-low`/`-medium`/`-high` slugs were observed to group under `agy`'s `/model` Effort slider). Leave unset to keep the existing slug and request shape unchanged.
+* **`maxOutputTokens`** *(positive integer)*: When set, overrides the outgoing output token limit (`max_tokens` / `max_completion_tokens` on OpenAI-format providers, `max_tokens` on Anthropic, `generationConfig.maxOutputTokens` on Google) and the advertised `maxOutputTokens` in `fetchAvailableModels`. When omitted, `agy`'s limit is passed through unchanged.
+
 Set `FREE_ANTIGRAVITY_HOME` to keep these files in a different directory.
 
 ### Subagent and Background Requests (`agent-models.json`)
@@ -236,8 +241,19 @@ Specific keys override `default` per subagent type, agent, or tier:
 Keys may be a subagent type (the `subagent_type` label, e.g. `research`), an
 agent name (matched against the agent's system instruction), a tier name, an
 internal identifier, or `default`. Values name a configured custom model (by
-`displayName`, `name`, slug, or external model name) — or `"google"` sends that
-key upstream to native Gemini instead of intercepting it.
+`displayName`, `name`, slug, or external model name) — or `"google"` (alias
+`"native"`) sends that key upstream to native Gemini unchanged instead of
+intercepting it. To target a specific built-in Google model instead of keeping
+the incoming model id, use `"google:<model_id>"` or `"native:<model_id>"`
+(for example `"google:gemini-4-neon-medium"` or `"google:gemini-4-hydrogen-low"`),
+which rewrites only the top-level `model` field before forwarding upstream.
+Run `antigravity models` and use the first-column id of any non-`custom-*`
+entry to list the built-in model ids available to your account.
+
+When a subagent inherits a custom model, an explicit mapping takes priority.
+Without a matching entry or default, it keeps the selected custom model.
+Plain `"google"` and `"native"` also keep that custom model because Google
+cannot accept its ID. Use `"google:<model_id>"` to switch to a Google model.
 
 An entry value can also be an object with an optional `contextReserve` when a
 custom backend has a smaller window than `agy`'s native tier budget:

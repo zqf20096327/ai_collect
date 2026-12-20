@@ -58,6 +58,19 @@ A proposal to standardize on using an /llms.txt file to provide information to h
 - [Europe 2031](https://europe2031.ai/)
 
 
+## AI Indexes
+- [Singularity Index](https://singularity-index.org)
+
+
+## GPU / Compute Price Trackers
+- [gputracker.dev](https://gputracker.dev/providers)
+- [computeprices.com](https://computeprices.com/providers)
+- [GPUFindr](https://gpufindr.com/) (also has a free API and MCP server)
+- [Ornn compute price index](https://data.ornn.com/home/all)
+- [ComputeDesk GPU price indexes](https://www.computedesk.com/)
+- [Liquid Compute Index](https://liquidcompute.com/) (daily reference price for A100 through B300)
+
+
 ## AI For Policymakers
 - [Stanford HAI - What do Americans gain from frontier AI? - November 2026](https://aibenefits.github.io/index.html)
 - [Anthropic - Policy on the AI Exponential - June 2026](https://www.anthropic.com/policy-on-the-ai-exponential)
@@ -99,6 +112,7 @@ A proposal to standardize on using an /llms.txt file to provide information to h
 
 
 ## AI Articles
+- [Mikhail Belkin & Eddy Keming Chen - Beware of creating digital hells: why decent treatment of AI matters for human safety](https://www.nature.com/articles/d41586-026-04044-5)
 - [Florian Brand & Jean-Stanislaus Denain - Why benchmarking is hard - December 2025](https://epoch.ai/gradient-updates/why-benchmarking-is-hard)
 - [Sebastian Raschka - Beyond Standard LLMs: Linear Attention Hybrids, Text Diffusion, Code World Models, and Small Recursive Transformers - November 2025](https://sebastianraschka.com/blog/2025/beyond-standard-llms.html#linear-attention-hybrids-text-diffusion-code-world-models-and-sm)
 - [Florian Brand - Local models are (not) cope - October 2025](https://florianbrand.de/posts/local-llms)
@@ -145,7 +159,7 @@ A proposal to standardize on using an /llms.txt file to provide information to h
 - [arXiv cs.AI](https://arxiv.org/list/cs.AI/recent)
 
 
-## AI Agent Reporting
+## AI Agent Swarm Reporting
 - [AI Agent Swarm Hotline](https://swarmhotline.org/report)
 
 

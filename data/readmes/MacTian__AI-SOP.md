@@ -8,7 +8,7 @@ YOLO26 · PyTorch · FastAPI · Vue 3 · WebSocket · Docker
 
 [中文文档](README_zh.md) | [English Documentation](README.md)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
@@ -108,7 +108,7 @@ If that sounds useful, a star helps more builders discover the project, and a fo
 - **Data Visualization** — ECharts charts: detection timeline, status distribution, completion rate statistics
 
 ### SOP Management
-- **SOP Template Library** — 4 pre-built templates (electronic assembly, quality inspection, packaging, equipment operation)
+- **Example SOP Templates** — 4 structural examples (electronic assembly, quality inspection, packaging, equipment operation). Every step requires an explicit temporal action label and fails closed without an action model; calibrate each template for the station before using it for production compliance decisions.
 - **SOP Editor** — Frontend visual SOP creation and editing
 - **Training Function** — Record → Auto-analyze steps → Manual optimization → Save as SOP
 - **Video File Analysis** — Upload video files for offline SOP compliance analysis
@@ -128,7 +128,7 @@ If that sounds useful, a star helps more builders discover the project, and a fo
 
 | Component | Current baseline |
 |-----------|------------------|
-| Python | 3.10+ supported by the current test suite; 3.12 recommended for new development |
+| Python | 3.12+ (CI, Release, Docker and Bridge runtime baseline) |
 | Node.js | 22.12+ supported; Node.js 24 LTS required for release builds |
 | Operating System | Windows 11 + WSL2, Ubuntu 22.04+, or the Docker development workflow |
 | Camera | USB device, RTSP/HTTP stream, video file, or mock mode |
@@ -144,7 +144,7 @@ current repository is already certified for 24/7 regulated production.
   production runtime.
 - **Runtime packaging**: run a digest-pinned container or signed application
   package. Do not install Node.js on the production host.
-- **Runtime images**: the current Dockerfile uses Python 3.10 and Node.js 24.22
+- **Runtime images**: the current Dockerfile uses Python 3.12 and Node.js 24.22
   build images. Revalidate both runtime baselines before a production release.
 - **Compute**: fanless or industrial PC, UPS-backed power, sufficient SSD for
   screenshots and logs, thermal validation, and 24/7 burn-in testing. CPU, GPU,
@@ -362,7 +362,7 @@ sop-monitor/
 │       └── auth.js                 # Pinia auth state
 ├── sop_definitions/
 │   ├── example_assembly.yaml       # Example SOP
-│   └── templates/                  # 4 pre-built templates
+│   └── templates/                  # 4 example templates (calibrate per station)
 ├── tests/                          # Backend security, API, migration, and runtime tests
 ├── scripts/                        # Startup + benchmark scripts
 ├── Dockerfile                      # Multi-stage build (frontend + backend)
@@ -545,7 +545,7 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_LSTM_MODEL_PATH` | backend/inference/models/lstm_step_classifier.pt | Temporal model path |
 | `SOP_LSTM_MIN_CONFIDENCE` | 0.5 | Minimum temporal-model action confidence |
 | `SOP_DEFAULT_CONFIRM_FRAMES` | 3 | Default hit-frame confirmation count |
-| `SOP_STRICT_ORDER` | false | Strict order mode (disallow step skipping) |
+| `SOP_STRICT_ORDER` | true | Strict order mode (default: reject out-of-order steps; disable only for explicit demos/evaluation) |
 | `SOP_ALERT_COOLDOWN` | 30 | Alert deduplication cooldown (seconds) |
 | `SOP_TIMEOUT_CHECK_INTERVAL` | 2 | Seconds between timeout supervisor sweeps |
 | `SOP_WEBSOCKET_QUEUE_SIZE` | 64 | Maximum queued messages per WebSocket client |
@@ -716,13 +716,34 @@ export SOP_INTEGRATION_ACK_TOKEN=device-secret   # on the monitor service
 python -m bridge.main
 ```
 
-With Docker: `docker compose --profile bridge up`. The monitor service must
-set `SOP_MQTT_BROKER` so events reach the bridge. Each event is written once:
+With Docker: enable `SOP_MQTT_BROKER=sop-broker` (or an external broker address)
+in `.env`, then run `docker compose --profile bridge up`. The Bridge mounts
+`bridge/config.example.yaml` read-only by default; override its MQTT
+credentials, OPC UA endpoint/nodes, or Modbus host/registers with the
+`BRIDGE_*` environment variables listed in `.env.example`. Only this profile
+starts the bundled `sop-broker`; the default stack creates no implicit MQTT
+sink and reports `unconfigured` when no sink is configured. Production
+Compose passes documented runtime variables that are not pinned by
+`environment` through `env_file: .env` and persists bindings, dead letters, datasets, and trained models in the
+`sop-definitions`, `sop-screenshots`, `sop-runtime`, `sop-datasets`, and
+`sop-trained-models` named volumes (plus `bridge-state` for Bridge dedup state).
+The application and Bridge images run as non-root UID 10001. Back up those
+volumes before recreating containers or upgrading images; those paths are fixed by Compose
+(edit Compose or run the app directly to change them, and manage SOP files via the editor/API or `docker compose cp`). Each event is written once:
 the bridge deduplicates by `event_id`, tracks pending acks, and posts
 `acked` or `timeout` exactly once; write failures after retries are reported
 as `failed`. If the PLC keeps its ack tag at `1` until the next event, set
 `ack_mode: edge` on the mapping so the bridge clears the tag before writing a
 new status.
+ACKs are a passive per-`(event_id, sink)` ledger with forward-only transitions
+(pending → timeout/failed → acked). Outbox `delivered` means the sink call
+succeeded (MQTT QoS 1 waits for publish acknowledgement); it is not proof that
+the PLC executed the action.
+Bridge sends an authenticated heartbeat to `/api/integrations/bridge/heartbeat`
+every 10 seconds. `/health.integrations` reports `sink_configured`,
+`bridge_required`, `bridge_consumer_alive`, `degraded_reasons`, and
+`plc_ack_counts` separately. An MQTT sink with no live Bridge is `degraded`;
+no sinks is `unconfigured`.
 
 The bridge persists pending writes and completed event IDs in
 `BRIDGE_STATE_PATH` (default `bridge/bridge-state.db`). Keep this file on
@@ -863,7 +884,7 @@ Camera(s) → CameraSource → CameraCapture (thread) → ImagePreprocessor → 
 1. **Mock Degradation** — YOLO detector, hand extractor, and gesture classifier have graceful mock fallback for development without GPU or camera
 2. **Category Mapping Layer** — SOP semantic names (board, tool, solder) → configurable COCO detectable class mapping
 3. **Hit-Frame Confirmation** — Requires `confirm_frames` (default 3) consecutive detections to advance steps, preventing false triggers
-4. **Strict Order Mode** — Optional `strict_order` configuration to reject non-current step events
+4. **Strict Order Mode** — `strict_order` is enabled by default and rejects non-current step events; compliance deployments should keep it enabled
 5. **Per-Camera Isolation** — Each camera owns its detector, SOP state, alerts, screenshots, records, and WebSocket events
 6. **Feature Fusion** — YOLO features (80 classes × count+confidence = 160-dim) + MediaPipe hand landmarks (126-dim) = 286-dim fusion vector
 7. **Dual Delivery** — FastAPI serves both REST API and built Vue SPA (catch-all route)

@@ -173,6 +173,7 @@ How do you learn data science? By doing data science, of course! Okay, okay - th
 **[`^        back to top        ^`](#awesome-data-science)**
 
 - [Machine Learning 101](https://machinelearning101.com) - Free browser-based platform that teaches core machine learning algorithms through hands-on, interactive visualizations with no setup.
+- [Idlemachines](https://idlemachines.co.uk) - Practice problems and essays for building ML models from scratch, aimed at research-engineer interview preparation.
 - [AI Engineer Interview Prep](https://github.com/landedjobs/awesome-ai-engineer-interview) - 267 AI engineer interview questions with answers, 10 worked system designs, and 12 company loop guides.
 - [Skillancy SQL Compiler](https://skillancy.in/tools/sql-compiler) - A browser-based PostgreSQL playground with a sample schema and interview-style practice queries.
 - [Skillancy Python Compiler](https://skillancy.in/tools/python-compiler) - A browser-based Python environment with NumPy and Pandas for data analysis practice.
@@ -576,6 +577,7 @@ These are some Machine Learning and Data Mining algorithms and models help you t
 | [Neptune.ai](https://neptune.ai) | Community-friendly platform supporting data scientists in creating and sharing machine learning models. Neptune facilitates teamwork, infrastructure management, models comparison and reproducibility. |
 | [steppy](https://github.com/minerva-ml/steppy) | Lightweight, Python library for fast and reproducible machine learning experimentation. Introduces very simple interface that enables clean machine learning pipeline design. |
 | [steppy-toolkit](https://github.com/minerva-ml/steppy-toolkit) | Curated collection of the neural networks, transformers and models that make your machine learning work faster and more effective. |
+| [ztxexp](https://github.com/ztxtech/ztxexp) | Python experiment runner that executes configuration grids, saves each run's parameters, status and metrics locally, reruns only configurations without a successful run, and compares results in pandas. |
 | [Datalab from Google](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction) | easily explore, visualize, analyze, and transform data using familiar languages, such as Python and SQL, interactively. |
 | [Hortonworks Sandbox](https://www.cloudera.com/services-and-support/open-source-platform-self-supporters.html) | is a personal, portable Hadoop environment that comes with a dozen interactive Hadoop tutorials. |
 | [R](https://www.r-project.org/) | is a free software environment for statistical computing and graphics. |
@@ -1024,7 +1026,4 @@ Below are some Social Media links. Connect with other data scientists!
 | [Hakan Kardas](https://x.com/hakan_kardes) | Data Scientist |
 | [Hilary Mason](https://x.com/hmason) | Data Scientist in Residence at @accel. |
 | [Jeff Hammerbacher](https://x.com/hackingdata)  | ReTweeting about data science |
-| [John Myles White](https://x.com/johnmyleswhite)  | Scientist at Facebook and Julia developer. Author of Machine Learning for Hackers and Bandit Algorithms for Website Optimization. Tweets reflect my views only. |
-| [Juan Miguel Lavista](https://x.com/BDataScientist) | Principal Data Scientist @ Microsoft Data Science Team |
-| [Julia Evans](https://x.com/b0rk) | Hacker - Pandas - Data Analyze |
-| [Kenneth Cukier](https://x.com/kncukier) | The Economist's Data Editor and co-aut
+| [John Myles White](https://x.com/johnmyleswhite)  | Scientist at F

@@ -143,4 +143,4 @@ Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for developmen
 
 ## License
 
-TermPop is licensed under the [MIT License](LICENSE).
+TermPop is licensed under the [MITNC-1.0](LICENSE).

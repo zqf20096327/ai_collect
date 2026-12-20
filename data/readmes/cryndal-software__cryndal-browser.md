@@ -23,12 +23,12 @@
   <p>
     <strong>A fast, privacy-first, open-source Android browser rebuilt in Kotlin &amp; Jetpack Compose.</strong>
     <br />
-    Zero ads · Zero telemetry · Built-in Media3 player · Smart media downloader · Encrypted password vault · BYOK AI assistant
+    Powerful ad blocker · Zero telemetry · Built-in Media3 player with PiP · Smart media downloader · Encrypted password vault · BYOK AI assistant
   </p>
 
   <p>
     <a href="https://github.com/cryndal-software/cryndal-browser/releases">
-      <img src="https://img.shields.io/badge/Version-3.1.2-0B57D0?style=flat-square" alt="Version 3.1.2" />
+      <img src="https://img.shields.io/badge/Version-3.2.1-0B57D0?style=flat-square" alt="Version 3.2.1" />
     </a>
     <a href="https://github.com/cryndal-software/cryndal-browser/actions/workflows/build.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/cryndal-software/cryndal-browser/build.yml?branch=main&style=flat-square&label=Build" alt="Build Status" />
@@ -59,19 +59,28 @@
 ---
 
 > [!TIP]
-> **Cryndal Browser v3.1.2 (`versionCode 312`) is here.** Pick what opens on launch — continue where you left off, the Home page or a specific website — and choose the browser engine: the built-in Cryndal WebView with ad blocking, extensions and userscripts, or Chrome Custom Tab. The tab grid can be reordered by holding a tab, tab previews survive a restart, and a round of bugs is fixed. It installs over 3.1.1 and keeps your data.
+> **Cryndal Browser v3.2.1 (`versionCode 321`) is here.** YouTube downloads now open in **Cryndal Tube**. If the Tube app is missing, the browser finds its latest release, downloads it with a progress bar, verifies the APK and offers to install it, with retry and cancel. YouTube and Netflix pages keep their own player instead of being taken over by the built-in one, and the new Tube strings are translated into all 20 interface languages.
 
 ---
 
 ## Overview
 
-**Cryndal Browser** is a lightweight, open-source web browser for Android built around the device's **Android System WebView** rather than bundling a second copy of Chromium. This keeps the app compact, responsive, and memory-efficient while delivering desktop-class browsing tools, privacy protections, media playback, and downloads in one clean Material 3 interface.
+**Cryndal Browser** is a lightweight, open-source web browser for Android built around the device's **Android System WebView** rather than bundling a second copy of Chromium. This keeps the app compact, responsive, and memory-efficient while delivering desktop-class browsing tools, a powerful ad blocker, media playback, and downloads in one clean Material 3 interface.
+
+The built-in ad blocker goes beyond host lists: subscribe to EasyList, EasyPrivacy, Peter Lowe's list, Fanboy's Annoyance & Popup List or any list by URL, write your own ABP / EasyList rules, hide empty ad boxes, stop popups, popunders and tap redirects, and allow sites you trust. The redesigned video player adds picture-in-picture, rotation modes, a quality picker with HLS/DASH master playlist selection, codec info and external player handoff.
 
 There are **no ads, no analytics SDKs, no account requirements, and no hidden tracking**.
 
 ---
 
 ## Key Features
+
+### Powerful Ad Blocker
+- **Filter lists that stay fresh**: subscribe to **EasyList**, **EasyPrivacy**, **Peter Lowe's Ad & Tracking List** and **Fanboy's Annoyance & Popup List**, or add any filter list by URL. Update every list in one tap, or let enabled lists refresh once a day on Wi-Fi.
+- **My filters and your own rules**: write ABP / EasyList rules such as `||ads.example.com^`, `/banner/*` or `example.com##.ad`, with import and export. Rules created with **Mark as Ad** are saved to My filters automatically.
+- **Cosmetic filtering and safe scriptlets**: hide empty ad containers and overlays as the page loads, and stop cross-origin iframe `window.open` and popunders.
+- **Popup and redirect protection**: choose a popup policy (**block**, **ask first** or **allow**), catch scripted popups and popunders that open without a tap, and guard against unexpected redirects after taps. A blocked page explains the reason in a banner.
+- **Per-site control and live counters**: Block settings has a master switch and live blocked, rule, popup and redirect counters. The site panel shows blocked, popup and redirect counts, opens Block settings, and lets you allow ads or redirects on a single site. Manage an allowlist from Block settings.
 
 ### Userscripts, Extensions & Addons
 - **Userscripts on a phone**: open a `.user.js` from Tampermonkey, GreasyFork or any link that ends in `.user.js` and the browser offers to install it. The script runs only on the sites it matches, at `document-start`, `document-end` or `document-idle`, with `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_info` and `unsafeWindow` provided.
@@ -91,13 +100,15 @@ There are **no ads, no analytics SDKs, no account requirements, and no hidden tr
 - **JavaScript Dialogs & Permissions**: `alert`, `confirm`, `prompt` and the leave-page warning show as native dialogs, site permission requests are answered in-app, and `data:` URL downloads are saved.
 
 ### Media Player & Smart Downloads
-- **Built-in Media3 ExoPlayer**: Plays `MP4`, `WebM`, `MKV`, `MOV`, `MP3`, `M4A`, `HLS (.m3u8)`, and `DASH (.mpd)` streams with gesture controls (brightness, volume, seek), aspect ratio modes (`Fit`, `Fill`, `Stretch`), `0.5x`–`2.0x` playback speed, audio track switching, and hardware/software decoder fallback.
-- **Categorized Website Media Sniffer**: Scans webpages (including DOM elements, lazy attributes, posters, iframes, and cross-origin network/resource streams) and organizes detected media into **Videos**, **Photos** (with live grid previews), **Audio**, and **Files** tabs.
+- **Built-in Media3 ExoPlayer**: Plays `MP4`, `WebM`, `MKV`, `MOV`, `MP3`, `M4A`, `HLS (.m3u8)`, and `DASH (.mpd)` streams with gesture controls (brightness, volume, seek), aspect ratio modes (`Fit`, `Fill`, `Stretch`), `0.5x`–`2.0x` playback speed, audio track switching, subtitles, loop and screen lock.
+- **Picture-in-Picture, Rotation & Quality Picker**: Picture-in-picture on Android 8.0+, rotation modes (auto sensor, landscape, portrait), and a video quality menu with Auto (High), Highest or a specific resolution that picks the right HLS/DASH master playlist and remembers your choice.
+- **Decoder & Stream Info**: Choose Auto, HW, SW or legacy decoder with automatic hardware-to-software fallback, see resolution, video/audio codec and stream format, open the stream in an external player (VLC/MX) or the browser, and get clear messages for 403/401 blocks, expired links, network errors and unsupported codecs.
+- **Categorized Website Media Sniffer**: Scans webpages (including DOM elements, lazy attributes, posters, iframes, and cross-origin network/resource streams), finds the best HLS/DASH master playlist, ranks video quality variants, stops listing the same stream twice, and organizes detected media into **Videos**, **Photos** (with live grid previews), **Audio**, and **Files** tabs.
 - **Multi-Connection Downloader**: Built-in parallel HTTP downloader with pause/resume, progress notifications, and optional handoff to external download managers (such as ADM or 1DM).
-- **YouTube Support & On-Device Muxing**: Resolves streams up to 1080p and merges separate video/audio tracks directly on the device into standard MP4 files via `MediaMuxer` (with optional `plugin/` helper support).
+- **YouTube via Cryndal Tube**: The YouTube download button opens the video in **Cryndal Tube**, which resolves streams up to 4K and 320KBPS Audio. If the Tube app is not installed, the browser downloads its latest release from GitHub, checks the APK and offers to install it, with a progress bar, retry and cancel.
 
 ### Privacy, Security & Developer Tools
-- **Built-in Ad & Tracker Blocker**: Blocks known advertising and tracking domains (`adblock.txt`), includes a **Site Panel** with a live blocked-ad counter and per-site switches, plus an interactive **Mark as Ad** selector to hide unwanted page elements.
+- **Site Panel**: Shows the encrypted connection, blocked, popup and redirect counts, per-site switches to allow ads or redirects, JavaScript, images and desktop site toggles, reader mode, view source, save offline, clear site cookies and a shortcut to Block settings.
 - **Inspector Tools**: Live **Network Log** (showing allowed vs. blocked requests) and **Resource Sniffer** for inspecting page assets.
 - **SSL Certificate Warnings**: Alerts you before loading sites with untrusted or invalid certificates.
 - **Encrypted Password Vault & Autofill**: Credentials are encrypted locally using the **Android Keystore**, protected behind **Biometric / Device Lock** authentication, with one-tap login autofill and passphrase-encrypted full backups.

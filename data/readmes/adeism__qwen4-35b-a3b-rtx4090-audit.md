@@ -77,6 +77,70 @@ baseline MTP profiles unless reconfigured.
   `scripts/run_context_sweep.py`. `README.md` baselines/T1-T6 numbers are
   unchanged historical measurements.
 
+### Probes, update check, plans and PolyStrata Phase 1 (2026-12-20)
+
+- **DSpine2 — blocked / not supported here.** None of the audited engines
+  (`llama.cpp`, `Strata`, `Basalt-RTX40`) supports DSpine2; the only official
+  path is `SGLang 1.0.0 + sglang-dspine` (not installed) and its Qwen4 target
+  sizes (`~106 GiB BF16 / ~56 GiB FP8 / ~44 GiB NVFP4` incl. PLE) do not fit a
+  24 GB RTX 4090. Read-only probe on 2026-12-20: all support checks `false`,
+  SGLang/plugin/torch absent, DSpine2-b8 draft checkpoint absent,
+  `ready_for_benchmark=false` —
+  [`results/qwen4-2026-12/dspine-probe-2026-12-20.json`](results/qwen4-2026-12/dspine-probe-2026-12-20.json).
+  Added read-only probe [`scripts/probe-dspine.ps1`](scripts/probe-dspine.ps1),
+  mock-tested benchmark client
+  [`scripts/bench-dspine.py`](scripts/bench-dspine.py) (SGLang `/generate`,
+  records `spec_accept_length`; no launcher added), and notes:
+  [`docs/engines/dspine.md`](docs/engines/dspine.md).
+- **Strata update check (2026-12-20).** Local install is Terminal `0.2.33`
+  (build `0.1.83`, `q4-lite` `0.1.83` in use; `0.1.74` still installed).
+  Upstream latest release `v0.2.35` (2026-12-19) offers `q4-lite` `0.1.84` for
+  Windows CUDA 13 and Control `0.1.85`; new 0.1.85 Qwen4 engines are AMD/Mac
+  only. No throughput rows were re-run by this check (T3–T5 already measure
+  engine `0.1.83`; the legacy matrix remains `0.1.74` / Terminal `0.2.27`).
+  Evidence:
+  [`results/qwen4-2026-12/strata-update-check-2026-12-20.json`](results/qwen4-2026-12/strata-update-check-2026-12-20.json).
+- **PolyStrata — Phase 0 smoke passed; Phase 1 throughput matrix complete
+  (2026-12-20), not promoted.** `strata-poly` 0.1.66 (`v0.2.20-poly.16`,
+  Windows CUDA 13 archive SHA-256 `0c88edbc…`) installed isolated at
+  `D:\polystrata`; setup verified the local `UD-IQ4_XS` / `UD-Q4_K_XL` shards
+  against the pinned Unsloth revision `3260a77d…` (no re-download; hardlinked
+  clean folders) and loaded them on `127.0.0.1:18096` (`--kv q8_0`,
+  `--vram-reserve-mib 1280`, embedded MTP / DFlash2 / `--no-draft`, vision
+  off). Phase 0 smoke: HTTP 200 `OK`, 15 prompt / 2 completion tokens,
+  0.458 s; ready in ~15.7 s; peak 18,251 MiB. **Phase 1: 22 arms × 3 runs
+  (66 runs), 0 failures** — 32K/64K/128K/256K; MTP, DFlash2, `--no-draft`;
+  `UD-IQ4_XS`, `UD-Q4_K_XL`, plus `GSQ-RCO-Q4_K_S` installed via
+  `--custom-gguf` (header-matched; this release's `--family qwen4-gsq` lists
+  only IQ2_S/Q2_K_XL/IQ3_XXS/IQ3_S). 3-run means:
+  - 128K `UD-IQ4_XS`: MTP **4,810 / 181.3**, DFlash2 **5,116 / 195.8**,
+    `--no-draft` 5,172 / 145.9 — below Strata 0.1.83 T4 (7,861 / 218.6 and
+    8,219 / 263.0) and legacy rows.
+  - 256K `UD-IQ4_XS`: MTP **4,819 / 169.7**, DFlash2 **5,033 / 170.0** (T4:
+    7,241 / 222.1 and 7,234 / 238.4).
+  - 128K `UD-Q4_K_XL`: MTP **5,084 / 162.6**, DFlash2 **5,492 / 190.2**
+    (T3 MTP 5,345 / 193.0); 256K `UD-Q4_K_XL`: MTP **5,347 / 147.8**,
+    DFlash2 **5,670 / 166.8** (T3 5,294 / 169.8).
+  - `GSQ-RCO-Q4_K_S` (`--custom-gguf`): 128K MTP **5,443 / 175.6**, DFlash2
+    **5,617 / 184.4**, `--no-draft` 5,465 / 137.4; 256K MTP **5,035 / 151.5**,
+    DFlash2 **5,359 / 170.7** — also below Strata 0.1.83 T5 (120K
+    7,455 / 242.7; 233K 6,872 / 222.2).
+  - Engine chose a ~17.5 GiB WDDM cliff cap, leaving ~6 GiB free VRAM
+    (IQ4_XS MTP loaded 8,849/10,496 experts in VRAM before the pressure guard
+    shrank it to 8,574; Q4_K_XL MTP 7,092/10,496, 4,051 outside in 8.1 GiB
+    pinned RAM; GSQ-Q4_K_S MTP 8,882/10,496). Default thinking (`high`)
+    applied because the request sends no `reasoning_effort` (285–1,657
+    reasoning chars/run; 4 UD runs ended with `answer_chars=0`, none GSQ);
+    prefill also declined from run 1 to run 3 in every arm (cause not
+    isolated). Cross-engine ratios are indicative, not a pure A/B.
+  - Not promoted: no throughput advantage vs current Strata 0.1.83; Phase 2
+    quality/lossless checks and Phase 3 experimental switches not run. Report:
+    [`docs/engines/polystrata.md`](docs/engines/polystrata.md); plan/handoff:
+    [`docs/polystrata-plan.md`](docs/polystrata-plan.md). Raw:
+    `results/polystrata-2026-12/` (preflight, smoke, `phase1/` 66 run JSONs,
+    `polystrata-phase1-summary-2026-12-20.json`). Upstream tok/s numbers remain
+    claims, not local data.
+
 ### Current picks from T1-T6
 
 | Need | Current pick | Why / caveat | Source |
@@ -118,7 +182,11 @@ baseline MTP profiles unless reconfigured.
 * **Still open:** T7–T12 in
   [docs/additional-testing.md](docs/additional-testing.md)
   (`ngram-mod`+MTP, KV fp8/k8v4, MTP head variants, reasoning A/B, concurrency,
-  512K feasibility).
+  512K feasibility). **Blocked / planned (2026-12-20):** DSpine2 (blocked,
+  [docs/engines/dspine.md](docs/engines/dspine.md)), Strata 0.1.84
+  re-benchmark (pending), PolyStrata Phase 1 complete / Phase 2–3 pending and
+  not promoted ([docs/engines/polystrata.md](docs/engines/polystrata.md),
+  [docs/polystrata-plan.md](docs/polystrata-plan.md)).
 
 ### T1-T6 reports
 
@@ -129,6 +197,7 @@ baseline MTP profiles unless reconfigured.
 * [T5 — GSQ-RCO Q4_K_S and Q3_K_XXS](docs/engines/gsq-rco.md)
 * [T6 — Basalt-RTX40 v0.3.3 vs v0.3.12](docs/engines/basalt-rtx40.md)
 * [Upstream snapshot and backlog T1–T12](docs/additional-testing.md)
+* [PolyStrata — Qwen4 bring-up, Phase 0–1 (strata-poly 0.1.66)](docs/engines/polystrata.md)
 * Raw JSON aggregates: `results/t1-*.json` through `results/t6-*.json`;
   per-run files and configs are listed in each report. Logs stay local
   (gitignored).
@@ -476,6 +545,32 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
 * **`--ple q8`** (21.8 GB engram) — untested; upstream reports ~6% lower KLD.
 * **UD-IQ3_XXS** — would add ~2 GB headroom for 192K+ at a quality cost.
 * **512K**, on any engine.
+* **DSpine2** — not supported by any of the three audited engines and not
+  benchmarked here. Upstream (`tencent/Qwen4-35B-A3B-DSpine2-b8`, 1.13 GiB
+  safetensors draft, block 8) reports mean accepted length 4.02 overall / 5.12
+  at 64K–128K (including the target bonus token; not tok/s) via SGLang 1.0.0 +
+  `sglang-dspine`; the official FP8 target (~56 GiB) does not fit 24 GB. Local
+  probe 2026-12-20: `ready_for_benchmark=false`
+  (`results/qwen4-2026-12/dspine-probe-2026-12-20.json`). See
+  [docs/engines/dspine.md](docs/engines/dspine.md).
+* **PolyStrata** — Phase 0 smoke and Phase 1 throughput only (2026-12-20,
+  22 arms × 3 runs / 66 runs incl. custom-`--custom-gguf` GSQ-RCO-Q4_K_S; not
+  promoted). Phase 2 quality/lossless checks and Phase 3 switches
+  (`--basinkv`, `--kv-block-cache`, QSA env, batching) were not run; Phase 1
+  used PolyStrata's default thinking (`high`, since the bench request sends no
+  `reasoning_effort`; 4 UD runs ended with `answer_chars=0`), DFlash2 loaded
+  as engine-reported `Q4_0`, GSQ-RCO-Q4_K_S was header-matched rather than
+  hash-pinned (this release's `qwen4-gsq` family lists only IQ2_S/Q2_K_XL/
+  IQ3_XXS/IQ3_S), and prefill drifted downward across runs 2–3. Upstream
+  Qwen4 tok/s claims use a different quant (`UD-IQ2_XS`), card (RTX 4090 D),
+  OS and prompt builders. See [docs/engines/polystrata.md](docs/engines/polystrata.md)
+  and [docs/polystrata-plan.md](docs/polystrata-plan.md).
+* **Strata 0.1.84 / 0.1.85** — T3–T5 measure local main engine 0.1.83 on
+  Terminal 0.2.33; the 2026-12-20 update check found upstream v0.2.35 offering
+  `q4-lite` 0.1.84 for Windows CUDA 13 and Control 0.1.85. No throughput rows
+  have been re-run on 0.1.84/0.1.85, and the legacy matrix rows remain
+  q4-lite 0.1.74 / Terminal 0.2.27
+  (`results/qwen4-2026-12/strata-update-check-2026-12-20.json`).
 * **MTP on/off as a real comparison** — one 368-token sample per cell; MTP-off
   speed depends on prompt-lookup draft acceptance and moved 22% between runs.
   The 2026-12-09 retest used the new head: Strata 128K MTP-on improved, but
@@ -494,18 +589,33 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
 | Path | Contents |
 |---|---|
 | [`README.md`](README.md) | This summary, latest T1-T6 picks, quick start, caveats |
-| [`docs/`](docs/) | [full-audit.md](docs/full-audit.md), [comparisons.md](docs/comparisons.md), [profiles.md](docs/profiles.md), [mtp-and-basalt.md](docs/mtp-and-basalt.md), [additional-testing.md](docs/additional-testing.md), [swift-benchmark.md](docs/swift-benchmark.md), [visual-qa.md](docs/visual-qa.md) |
-| [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md) |
+| [`docs/`](docs/) | [full-audit.md](docs/full-audit.md), [comparisons.md](docs/comparisons.md), [profiles.md](docs/profiles.md), [mtp-and-basalt.md](docs/mtp-and-basalt.md), [additional-testing.md](docs/additional-testing.md), [swift-benchmark.md](docs/swift-benchmark.md), [visual-qa.md](docs/visual-qa.md), [polystrata-plan.md](docs/polystrata-plan.md) |
+| [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md), [dspine.md](docs/engines/dspine.md), [polystrata.md](docs/engines/polystrata.md) |
 | [`patches/`](patches/) | [Patch conventions and index](patches/README.md) |
 | `run-*.ps1`, `strata-*.ps1` | Dry-run-by-default llama.cpp and Strata profile launchers (`-Run` to start) |
-| [`scripts/`](scripts/) | Benchmark clients, resource sampler, GGUF readers, preset drivers, portable [config.example.json](scripts/config.example.json), [config-resolve.ps1](scripts/config-resolve.ps1), and unified [run_cross_engine_eval.py](scripts/run_cross_engine_eval.py) / [run_context_sweep.py](scripts/run_context_sweep.py) |
-| [`results/`](results/) | Raw JSON/CSV for every run in this document and T1-T6 (`results/swift-2026-12/` for Swift) |
+| [`scripts/`](scripts/) | Benchmark clients, resource sampler, GGUF readers, preset drivers, portable [config.example.json](scripts/config.example.json), [config-resolve.ps1](scripts/config-resolve.ps1), [probe-dspine.ps1](scripts/probe-dspine.ps1), [bench-dspine.py](scripts/bench-dspine.py), and unified [run_cross_engine_eval.py](scripts/run_cross_engine_eval.py) / [run_context_sweep.py](scripts/run_context_sweep.py) |
+| [`results/`](results/) | Raw JSON/CSV for every run in this document and T1-T6 (`results/swift-2026-12/` for Swift; `results/qwen4-2026-12/` for live 2026-12-20 harness and probe outputs; `results/polystrata-2026-12/` for PolyStrata Phase 0–1) |
 | [`assets/`](assets/) | `vision-test.png` vision-QA image |
 | [`visual-qa/`](visual-qa/) | Two-round visual QA HTML, screenshots, evaluation JSON |
 | [`AGENTS.md`](AGENTS.md) | Repo conventions, verification, benchmark protocol, context standard |
 | [`llama-server-help.txt`](llama-server-help.txt), [`model-meta.json`](model-meta.json) | Raw `--help` and parsed GGUF metadata evidence |
 | `logs/` | Local server/engine logs and launch configs (gitignored) |
 | [`LICENSE`](LICENSE) | MIT for scripts/patches; CC BY 4.0 for reports and measurement data |
+
+## Related audit repositories
+
+All three audits run on the same RTX 4090 24 GB + 128 GB machine and share the
+context standard:
+
+| Repository | Focus / when to use |
+|---|---|
+| [`muse-glimmer-1.5-30b-rtx4090-audit`](https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit) | Muse Glimmer 1.5 30B multimodal image/video audit: Q4/Q5 llama.cpp baseline (53.40 / 41.02 tok/s, 6,075 / 891 MiB free), Q4-DFlash (103.14 / 97.42 tok/s), Basalt-RTX40 NVFP4 native DFlash 2 (143.80-152.23 tok/s short-prompt decode, 546.66-547.09 tok/s structured fixture); 32K Q4 daily / 262K Q4 long context. Pick Muse for image/video input or NVFP4/structured speed. |
+| [`deepseek-v4.1-flash-1214-rtx4090-audit`](https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit) | Memory-bound DeepSeek-V4.1-Flash-1214 feasibility (`UD-IQ3_XXS` 394.7 GB; official ISTA-DAS-Coder 178.51 GiB); Strata-only context <=32K; patched Strata 5.97 tok/s mean or official Coder 20.93 tok/s mean. Feasibility/quality work, not a daily driver. |
+
+This Qwen4/Swift audit remains the daily 262K-context coding/agent driver on
+this machine (Swift IQ3_S + MTP on Strata 0.1.83); stop one server before
+starting another (`:18099` Qwen4 Swift, `:18097` Muse/DeepSeek, `:18098`
+Basalt).
 
 ## License
 

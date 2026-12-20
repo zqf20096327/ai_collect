@@ -6,7 +6,7 @@ A curated list of AI developer tools: coding agents, SDKs, MCP, gateways, local 
 
 Links go to the project's own repository or site. A weekly check flags archived, moved, broken and stale repositories. Entries are listed alphabetically inside each category and are not ranked.
 
-**158 tools.** Links last checked on 2026-12-14.
+**165 tools.** Links last checked on 2026-12-14.
 
 ## Contents
 
@@ -96,16 +96,20 @@ Servers, SDKs and tools for the Model Context Protocol (MCP).
 - [MCP Servers](https://github.com/modelcontextprotocol/servers) - Reference collection of Model Context Protocol servers. Pick it when you want working examples of MCP servers to learn from or run. custom license, self-hostable, free.
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for building MCP servers and clients. Pick it when you build MCP servers or clients in TypeScript. custom license, self-hostable, free.
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) - MCP server that lets a model control a browser through Playwright. Pick it when you want an agent to browse and test web pages. Apache-2.0, self-hostable, free.
+- [ReMynd MCP](https://github.com/move37-com/remynd-mcp) - MIT-licensed MCP server connecting Claude Code, Codex, and MCP agents to local screen history captured by ReMynd. Pick it when you want your coding agent to look up what you saw on screen earlier while working. open source, self-hostable, free, maintainer.
+- [ZeroLog Payment Monitor MCP](https://payment-monitor.zerolog.ch/) - Hosted read-only MCP server tracking live Swiss and European payment rail status (TWINT, SIC, SEPA, T2, TIPS). Pick it when you want an agent to check live Swiss or European payment outages from official status feeds without an API key. closed source, free, maintainer.
 
 ## LLM Gateways and Clients
 
 One interface for many model providers, with routing, keys and budgets.
 
+- [ai-panel](https://github.com/ai-dashboad/ai-panel) - Self-hosted AI API gateway written in Go that exposes OpenAI- and Anthropic-compatible endpoints, with upstream key pooling and failover. Pick it when you want to run your own gateway with key pools, rate limits, and prepaid usage billing. open source, self-hostable, free, maintainer.
 - [Bifrost](https://github.com/maximhq/bifrost) - Fast gateway written in Go that unifies access to many model providers. Pick it when you want a low-overhead gateway you run yourself. Apache-2.0, self-hostable, free.
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) - Hosted gateway that adds caching, rate limits and analytics to model calls. Pick it when you already use Cloudflare and want caching and analytics. closed source, freemium.
 - [LiteLLM](https://github.com/BerriAI/litellm) - Proxy and Python SDK that calls many model providers through one OpenAI-style API. Pick it when you want one interface, keys and budgets across providers. custom license, self-hostable, free.
 - [LLM](https://github.com/simonw/llm) - Command line tool and Python library for talking to many language models. Pick it when you want to script models from the shell with plugins. Apache-2.0, self-hostable, free.
 - [OpenRouter](https://openrouter.ai) - Hosted API that gives access to many models with one key. Pick it when you want to try many models quickly without separate accounts. closed source, freemium.
+- [Outrun AI](https://outrun.to) - Prepaid OpenAI-compatible AI API for 117 text, image, video, and speech models, pay as you go with no monthly subscription. Pick it when you want one prepaid key for many text, image, video, and speech models without a monthly subscription. closed source, paid, maintainer.
 - [Portkey Gateway](https://github.com/Portkey-AI/gateway) - Open source AI gateway with routing, fallbacks and guardrails. Pick it when you want routing and fallbacks across providers. MIT, self-hostable, free.
 
 ## Local Inference
@@ -138,6 +142,7 @@ Vector search, document parsing, crawling and memory for retrieval.
 - [Docling](https://github.com/docling-project/docling) - Converts PDFs and other documents into structured text for retrieval. Pick it when you need accurate parsing of PDFs with tables and layout. MIT, self-hostable, free.
 - [FAISS](https://github.com/facebookresearch/faiss) - Library for efficient similarity search over dense vectors. Pick it when you want a fast in-process index without a server. MIT, self-hostable, free.
 - [Firecrawl](https://github.com/firecrawl/firecrawl) - Turns websites into clean Markdown and structured data for models. Pick it when you need to crawl sites to feed a model. AGPL-3.0, self-hostable, freemium.
+- [GetYouTubeTranscript](https://getyoutubetranscript.com) - YouTube transcript API and hosted MCP server: timestamped captions in any available language, plus YouTube search and channel listings. Pick it when you need YouTube video transcripts and video search in an agent or RAG pipeline through one API key. closed source, freemium, maintainer.
 - [LanceDB](https://github.com/lancedb/lancedb) - Embedded vector database built on the Lance data format. Pick it when you want an embedded store that works on local files. Apache-2.0, self-hostable, free.
 - [LightRAG](https://github.com/HKUDS/LightRAG) - Graph-based retrieval-augmented generation that is simple and fast. Pick it when you want retrieval that uses a knowledge graph. MIT, self-hostable, free.
 - [Marker](https://github.com/datalab-to/marker) - Converts PDFs and images to Markdown or JSON with good layout handling. Pick it when you want high-quality PDF to Markdown conversion. Apache-2.0, self-hostable, free.
@@ -152,6 +157,7 @@ Vector search, document parsing, crawling and memory for retrieval.
 - [txtai](https://github.com/neuml/txtai) - All-in-one embeddings database for search and language model workflows. Pick it when you want search, embeddings and pipelines in one library. Apache-2.0, self-hostable, free.
 - [Unstructured](https://github.com/Unstructured-IO/unstructured) - Library for turning many document types into clean text elements. Pick it when you ingest many file formats for retrieval. Apache-2.0, self-hostable, free.
 - [Weaviate](https://github.com/weaviate/weaviate) - Vector database with hybrid search and built-in modules. Pick it when you want hybrid keyword and vector search in one system. custom license, self-hostable, free.
+- [YouTube Transcript Scraper (Apify)](https://apify.com/johnvc/YoutubeTranscripts) - Returns the transcript of a YouTube video or Short as timestamped and plain text, with language choice. Pick it when you want video transcripts as text for retrieval, summaries or RAG pipelines. closed source, freemium, maintainer.
 
 ## Evals and Red Teaming
 
@@ -177,6 +183,7 @@ Measure model and application quality, and test them for weaknesses.
 Tracing, logging and monitoring for LLM applications.
 
 - [AgentOps](https://github.com/AgentOps-AI/agentops) - Observability for agents with session replay and cost tracking. Pick it when you want to replay agent sessions and track cost. MIT, freemium.
+- [Agnost AI](https://agnost.ai) - Hosted evals platform that judges production agent traces with plain-English checks and runs the evals as a CI check. Pick it when you want evals for a production agent that stay in step with real conversations without writing them by hand. closed source, freemium, maintainer.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Open source tool for tracing and evaluating LLM applications. Pick it when you want local tracing and evaluation while developing. custom license, self-hostable, free.
 - [Helicone](https://github.com/Helicone/helicone) - Open source platform for logging and monitoring LLM requests. Pick it when you want request logging with a proxy and a dashboard. Apache-2.0, self-hostable, freemium.
 - [Langfuse](https://github.com/langfuse/langfuse) - Open source platform for tracing, prompts and evaluation of LLM apps. Pick it when you want tracing and prompt management you can self-host. custom license, self-hostable, freemium.

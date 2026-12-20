@@ -60,7 +60,7 @@ inside a chat client. [MP4](docs/assets/hero-watch-claude-cut.mp4),
 
 </details>
 
-日本語・中文: 日本語と中国語の短い合成音声は、ローカルのWhisperで文字起こしできました (2026-12-03)。ドキュメントは英語です。中文短句(合成语音)可在本机用 Whisper 转写;文档目前为英文,欢迎用中文提 issue。
+日本語・中文: 日本語と中国語の短い合成音声は、ローカルのWhisperで文字起こしできました (2026-12-03)。ドキュメントは英語です。中文短句(合成语音)可在本机用 Whisper 转写;中文说明见 [README.zh-CN.md](README.zh-CN.md),完整文档为英文,欢迎用中文提 issue。
 
 ## What it does
 
@@ -97,6 +97,13 @@ operation is its `action` (`find.find_footage` is the `find` tool with `"action"
 | "Build a 60-second rough cut from the Interview clips and push it into Final Cut." | `generate.auto_rough_cut`, then `deliver.push_to_fcp` |
 
 More prompts, and the chain of calls behind each one: [docs/TOOLS.md](docs/TOOLS.md#prompt-cookbook).
+
+## New in 0.42.0
+
+A proxy listed before the original no longer stands in for your footage: clips read the original's path, and
+`relink_media` moves both. Found by [@HeyImBG](https://github.com/HeyImBG). `insert_clip` at the start keeps a
+timecoded spine's origin, and `reformat_timeline` resizes every project in the file. Details in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## New in 0.41.1
 
@@ -171,6 +178,22 @@ editing (local Whisper):
 ```bash
 claude mcp add fcpxml -e FCP_PROJECTS_DIR=~/Movies -- uvx --from "fcp-mcp-server[intelligence,transcribe]" fcp-mcp-server
 ```
+
+As a plugin, the server and its FCPXML skill come in one step:
+
+```bash
+# Claude Code 2.1.275 or later
+/plugin install fcpxml-mcp --marketplace DareDev256/fcp-mcp-server
+
+# Codex
+codex plugin marketplace add DareDev256/fcp-mcp-server
+codex plugin add fcpxml-mcp@fcp-mcp-server
+```
+
+[Glama](https://glama.ai/mcp/servers/DareDev256/fcp-mcp-server) lists every tool with its quality score, so you can
+look before you install.
+
+[![fcp-mcp-server MCP server](https://glama.ai/mcp/servers/DareDev256/fcp-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/DareDev256/fcp-mcp-server)
 
 <details>
 <summary>Claude Desktop, a team <code>.mcp.json</code>, or from source</summary>

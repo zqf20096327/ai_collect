@@ -9,7 +9,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/hasitpbhatt/awesome-ai-apps?style=for-the-badge&logo=git&logoColor=white&color=0EA5E9">
 </p>
 
-**Total: 161 AI apps across 11 categories**
+**Total: 164 AI apps across 11 categories**
 
 ## Contents
 
@@ -35,6 +35,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Grok](https://grok.com/)**: xAI's conversational AI with real-time access to X data and a witty style.
 - **[Kimi](https://kimi.moonshot.cn/)**: Moonshot AI's chatbot with an ultra-long context window for document analysis.
 - **[Le Chat](https://chat.mistral.ai/)**: Mistral's chatbot for general assistance and coding.
+- **[Lyncis](https://lyncis.app/)**: A Chinese take on MBTI that finds your I Ching hexagram from your birthday, with an AI guide to talk it through.
 - **[Meta AI](https://www.meta.ai/)**: Meta's assistant built into Facebook, Instagram, and WhatsApp.
 - **[Okroh](https://okroh.com/)**: Private AI chat app for Mac and Windows that keeps chats and memory encrypted on your computer and works with Claude, GPT and other models.
 - **[Poe](https://poe.com/)**: Quora's aggregator for accessing and comparing multiple AI models in one place.
@@ -149,6 +150,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 
 ## AI Audio & Voice
 
+- **[60db](https://60db.ai/)**: Voice AI API with streaming text to speech in 30 languages, real-time speech to text and voice cloning for voice agents.
 - **[Adobe Podcast](https://podcast.adobe.com/)**: AI tools like Enhance Speech that make recordings sound professional.
 - **[AssemblyAI](https://www.assemblyai.com/)**: Developer API for speech-to-text and speech understanding.
 - **[Deepgram](https://deepgram.com/)**: Speech recognition and voice AI for transcription and voice agents.
@@ -193,6 +195,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Agent QA](https://github.com/vostride/agent-qa)**: AI QA agent for natural-language web and mobile tests with persistent test memory.
 - **[Browser Use](https://browser-use.com/)**: Open-source AI agents that control real browsers.
 - **[Dify](https://dify.ai/)**: Open-source LLM app platform with visual workflows and RAG.
+- **[FirstSales](https://firstsales.io/)**: AI SDR that finds B2B leads, verifies their email addresses, drafts a personal email per prospect, and sends from warmed mailboxes.
 - **[Flatzer](https://flatzer.com/en)**: AI agent for small businesses that answers customers on the website, WhatsApp and Telegram, books appointments and hands the conversation to a person when needed.
 - **[Flowise](https://flowiseai.com/)**: Open-source drag-and-drop builder for LLM agents.
 - **[Gumloop](https://www.gumloop.com/)**: AI agent builder for marketing, sales, and ops workflows.

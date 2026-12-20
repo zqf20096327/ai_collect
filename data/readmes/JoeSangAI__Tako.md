@@ -4,53 +4,63 @@
 
 <h1 align="center">Tako · 黏人智能体</h1>
 <p align="center"><strong>你在哪个窗口做事，AI 就到哪个窗口帮忙。</strong><br>双击小章鱼，说「帮我回一下」。</p>
-<p align="center"><a href="docs/CONFIG.md#安装与连接"><strong>安装到 Mac →</strong></a>　 · 　<a href="https://www.bilibili.com/video/BV1Ez4i6iE8H/">看 55 秒介绍片</a></p>
+<p align="center"><a href="https://joesang.me/tako/#install"><strong>安装到 Mac →</strong></a>　 · 　<a href="https://joesang.me/tako/">产品官网</a>　 · 　<a href="docs/CONFIG.md">使用指南</a></p>
 
 [![播放 Tako 介绍片：黏在哪里，哪里就有了智能。](docs/assets/tako-film.jpg)](https://www.bilibili.com/video/BV1Ez4i6iE8H/)
 
-<p align="center"><sub>Apple 芯片 · macOS 14+　 / 　<a href="https://joesang.me/writing/tako/promo.mp4">MP4</a>　 · 　<a href="https://github.com/JoeSangAI/Tako/releases/download/promo-2026-11/Tako-promo-1080p.mp4">下载影片</a></sub></p>
+<p align="center"><sub>Apple 芯片 · macOS 14+ · 开源内测 · 真实任务需连接自己的 AI</sub></p>
 
-## “帮我回一下。”
+> 六组动图使用 Tako 0.3.21 的原生章鱼和交互面板。对话和结果为预写示例，外部窗口与操作由代码重现。
 
-对方刚问：“你们方案准备到哪一步了？有需要我这边提前看的吗？”
+## 起草微信回复，填入聊天框
 
-你知道该说什么，但预算、城市、代言人，三件事挤在一起。要是去另一个应用问 AI，还得把前面聊了什么再讲一遍。
+客户明早要过会，今晚就要设计和预算。把小章鱼拖到微信右边缘，等它黏住，双击交代：「六点前能给两版主视觉，预算没批，别承诺金额。」点「填入」，核对后再发。
 
-**把 Tako 拖到这段对话旁边。** 告诉它你想说的几个点，它对照当前对话，把零散的要点写成一条回复，填回输入框。
+![微信里客户临时催稿。Tako 拟好先交设计、待审批后再补预算的回复，填入输入框但不发送。](docs/assets/ui-reply.gif)
 
-[![聊天演示：小章鱼从窗口边游向输入框，把三个问题分条填好，发送键没有被按下](docs/assets/reply-in-place.gif)](https://joesang.me/writing/tako/chat.mp4)
+### 在桌面上继续改写
 
-**光标停在最后一个字。发送键，还是你来按。** 微信里来了新消息，Tako 不会自己接话。
+第一稿太正式？直接说「再短点，先说今天能给什么」。桌面面板提供「复制」，贴在微信窗口上时还可以用「填入」。
 
-<sub>虚构聊天窗口上的真机实拍，已加速。点图看原速。微信默认只能看到窗口里的消息；发送前请核对对象和内容。</sub>
+<p align="center"><img src="docs/assets/desktop-panel.png" width="520" alt="Tako 桌面面板：对同一条回复连续改写两次"></p>
 
-## 下次再聊，记得提醒我
+## 把资料做成一页 PPT，再拟好微信配文
 
-**“下次打开这个群，提醒我问场地。”** 你不用提前猜，自己几点才会再打开微信。
+开渠道会前，群里有人问：「吃、穿、用，哪类网上零售额增长最快？」把统计局数据拖给 Tako，做一页对比图，再配一句能转发的结论。制作 PPT 需相应工具。
 
-![托付示意：小章鱼记下这件事，等你再打开这个群时提醒你](docs/assets/remember-when.jpg)
+![2025 年 1—5 月，吃类网上零售额同比增长 14.5%，比实物商品网上零售额整体增速高 8.2 个百分点。](docs/assets/ui-brief.gif)
 
-Tako 在本机比对窗口和聊天标题，认出你回到那段对话，才把托付递回来。打开看一眼不算做完，点「稍后」它还会再来。
+[下载这页可编辑的 PPTX](https://joesang.me/products/tako/retail.pptx) · [国家统计局数据原文](https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202506/t20250616_1960169.html)
 
-## 它还能游到别的窗口
+## 读合同，找出关键条款
 
-![介绍片分镜：听课做脑图、在邮件里起草、在聊天框里留下回复](docs/assets/window-stories.jpg)
+展厅费 8,000 元已经付清，离活动还剩 5 天。圈出取消条款，问「能退多少？发微信算通知吗？」按这份示例合同，可退 6,400 元，还要用签约邮箱通知。
 
-**读资料，指给它看。** 按住 `⌃`，依次点一句话、一张图，接着问：“这两处说的是一回事吗？”不用描述第几页、第几行。
+![示例合同第 8 条约定扣 20%，第 9 条限定通知邮箱。Tako 给出扣款 1,600 元及退款 6,400 元的计算。](docs/assets/ui-contract.gif)
 
-**在邮件里，让它写。** 交代好收件人和要点，你去改演示稿，它在原窗口继续。需要真实鼠标的步骤会等你回来。[看填写实录 →](docs/assets/fill.gif)
+## 把表格里的信息填进网页
 
-**在课程里，让它听。** 只听指定应用的声音，在本机转成文字，再交给模型整理笔记。下课后还能做成脑图。需本地转写组件，不用于会议或通话。
+排期表里有三场会，两场在同一天。告诉 Tako「只约华东渠道复盘」。它把时段、14 人和设备需求填进预约页，提醒你确认无线麦。核对后再提交。
 
-## 这只章鱼，为什么偏偏不碰发送键？
+![从三行来访排期中选出 12 月 23 日 14:00–16:30 的华东渠道复盘。房间标有投影仪，未说明是否提供双无线麦。](docs/assets/ui-form.gif)
 
-[![播放桌面世界第一集：它什么都替你干，唯独不按发送键](docs/assets/desktop-world.jpg)](https://www.bilibili.com/video/BV13R4i6xEvw/)
+## 听英文课，整理中文笔记
 
-<p align="center"><a href="https://www.bilibili.com/video/BV13R4i6xEvw/">▶ 桌面世界 · 第一集</a>　 1 分 44 秒，一部关于 Mac 窗口边缘生物的“纪录片”。</p>
+听 Ali Ghodsi 讲 Transformer，没跟上最后一步。问 Tako：「8 个头拼起来，为什么还要乘一个矩阵？」中文笔记保留英文术语，方便回到原课核对。
 
-## 把它拖到你最常用的窗口
+![英文课原片与预写中文笔记同屏：每个头输出 m 维，8 个头拼成 8m 维，再通过可学习的输出投影映射回 m 维。](docs/assets/ui-lesson.gif)
 
-[**安装 Tako →**](docs/CONFIG.md#安装与连接)　已有可用的 Codex、WorkBuddy、Qoder 或千问办公登录时优先复用，也可以连接自己的模型密钥。模型费用和额度由所选服务商决定。还没账号？[先看改写示例](docs/CONFIG.md#免账号看示例)，应用内示例从 0.3.21 起提供。
+听课需本机转写组件，文字交给所选模型整理。示例笔记依据 [Ali Ghodsi 的原课](https://www.youtube.com/watch?v=JgWXZmQ0Q-0&t=621s) 编写。
+
+## 回到指定群聊时提醒你
+
+包装马上要锁版，照片看不出两种银色的差别。告诉 Tako：「下次打开打样群，提醒我找印厂要两套实物样。」切回这个群时它才提醒你，不会往群里发消息。
+
+![离开打样群去看团队周报，再回到指定群聊，Tako 伸出触手递来烫银和哑银的寄样提醒。](docs/assets/ui-remind.gif)
+
+## 安装与权限
+
+[**安装 Tako →**](https://joesang.me/tako/#install)　Apple 尚未公证，请按[安装指南](docs/CONFIG.md#安装与连接)使用脚本。已有可用的 Codex、WorkBuddy、Qoder 或千问办公登录时优先复用，也可以连接自己的模型密钥。模型费用和额度由所选服务商决定。还没账号？[先看改写示例](docs/CONFIG.md#免账号看示例)。
 
 **授权之前**　Tako 可以操作窗口、读本机文件和密钥配置、执行命令。任务所需的文字和截图可能发给你选的模型服务商。匿名使用统计默认开启，可关闭。请核对草稿和操作结果。
 
@@ -59,6 +69,6 @@ Tako 在本机比对窗口和聊天标题，认出你回到那段对话，才把
 <details>
 <summary>影片与素材署名</summary>
 
-品牌片及《桌面世界》为演绎，聊天动图为演示窗口实拍。介绍片中的课程片段来自 Ali Ghodsi, [Deep Learning, Transformers, Fall 2023, Lecture 10](https://www.youtube.com/watch?v=JgWXZmQ0Q-0)，CC BY，已裁切重排。
+品牌片为情境演绎。品牌片和听课演示中的原课节选来自 Ali Ghodsi, [Deep Learning, Transformers, Fall 2023, Lecture 10](https://www.youtube.com/watch?v=JgWXZmQ0Q-0)，[CC BY](https://creativecommons.org/licenses/by/3.0/)，已裁切重排。
 
 </details>

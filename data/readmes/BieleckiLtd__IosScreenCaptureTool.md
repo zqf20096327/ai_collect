@@ -34,7 +34,19 @@ cd IosScreenCaptureTool
 
 pymobiledevice3 relies on the Apple USB drivers that iTunes installs. Without them Windows cannot see the iOS device at all.
 
-Download and install iTunes from [apple.com/itunes/download/win64](https://www.apple.com/itunes/download/win64).
+Download and install iTunes from [apple.com/itunes/download/win64](https://www.apple.com/itunes/download/win64), or from the Microsoft Store:
+
+```powershell
+winget install --id 9PB2MZ1ZMB1S -s msstore
+```
+
+> **Microsoft Store iTunes only runs Apple's device service while iTunes is open.** With iTunes closed (or after a reboot) the app shows a black screen and `--capture-frame` says "No frame available yet". To have the service run all the time, also install Apple Mobile Device Support - it runs as a Windows service that starts with Windows, so iTunes never needs to be open:
+>
+> ```powershell
+> winget install --id Apple.AppleMobileDeviceSupport -s winget
+> ```
+>
+> If the new service stays on "Starting", close iTunes and end the Store copy of `AppleMobileDeviceProcess.exe` in Task Manager - it holds the same port (27015). After either service starts for the first time, **unplug and replug the device** (unlocked) so the service sees it.
 
 **Step 3 - Turn on Developer Mode on the device** (iOS 16 or later, one-time setup):
 
@@ -166,6 +178,8 @@ Exit code `0` means a real frame was successfully captured. Useful as a health-c
 | "Stream failed - Developer Mode may not be active" or "Stream interrupted" in a loop | Developer Mode is off. See above how to turn it on. |
 | Developer Mode toggle missing from Settings | Connect the device and start the app at least once. The `amfi enable-developer-mode` request makes the toggle appear. Then go to Settings and enable it. |
 | Device not detected at all | Install [iTunes](https://www.apple.com/itunes/download/win64) — it provides the USB drivers Windows needs to see iOS devices. |
+| Black screen, `--capture-frame` says "No frame available yet" | Apple's device service is not running. With Microsoft Store iTunes it only runs while iTunes is open - open iTunes, or install Apple Mobile Device Support (see Step 2) so it always runs. Then unplug and replug the device. Check with `Get-NetTCPConnection -LocalPort 27015 -State Listen`. |
+| Service running but device still not found | Unplug and replug the device while it is unlocked. A newly started service does not see a device that was already plugged in. |
 | Blank screen or stuck on "Idle" | Unlock your device and tap **Trust**. Wait a few seconds for the connection to open. |
 | No Administrator prompt appears | Launch from a normal (non-elevated) terminal. The app elevates itself. |
 | First-run install fails | Install [Python 3.12](https://www.python.org/downloads/) manually, then restart the app. |

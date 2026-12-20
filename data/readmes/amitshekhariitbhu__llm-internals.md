@@ -56,6 +56,24 @@ Let's get started: [How does an LLM work?](https://outcomeschool.com/blog/large-
 
 ---
 
+## How does ChatGPT work in Simple Terms?
+
+In this blog, we will learn about how ChatGPT works in simple terms. We will also see what a token is, how it predicts the next token, how it was trained in three stages, what happens step by step when we send a message, how it remembers our conversation, and why it sometimes gives wrong answers.
+
+We will cover the following:
+
+* The one job: predict the next token
+* What is a token?
+* How does it pick the next token?
+* How was ChatGPT trained?
+* What happens when we send a message?
+* How does ChatGPT remember the conversation?
+* Why does ChatGPT sometimes give wrong answers?
+
+Let's get started: [How does ChatGPT work in Simple Terms?](https://outcomeschool.com/blog/chatgpt)
+
+---
+
 ## Tokenization in Large Language Models (LLMs)
 
 In this video, we will learn about Tokenization and why they are essential for Large Language Models.

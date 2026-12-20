@@ -212,7 +212,7 @@ listener it does not recognise.
 
 - **"Quenchforge would like to find and connect to devices on your local network"** — Sonoma+ TCC prompt for mDNS / Bonjour advertisement (`_quenchforge._tcp.local.`). Only shown when `QUENCHFORGE_ADVERTISE_MDNS=true`. Allowing this lets cerid-ai and other LAN clients auto-discover the service.
 - **Telemetry** — none, and none is implemented: there is no telemetry, analytics, or error-reporting code in the binary today, so the default config produces zero network traffic. The design contract reserves opt-in hooks for if/when they're built — a future benchmark dashboard at `bench.quenchforge.dev` and Sentry error reporting via `QUENCHFORGE_SENTRY_DSN` — but no such code ships yet.
-- **Gatekeeper** — once signed/notarized binaries ship, `quenchforge --version` is the first run that triggers a one-time online check.
+- **Gatekeeper** — the v0.10.1 binaries are signed and notarized. `quenchforge --version` is the first run that triggers a one-time online check.
 
 ## Configuration
 

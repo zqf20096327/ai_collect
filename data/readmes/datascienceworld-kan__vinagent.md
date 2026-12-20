@@ -21,6 +21,14 @@ With its modular tool system, you can easily extend your agent's capabilities by
 
 # 2. Version
 
+* Date 20-12-2026: [Version 0.1.0](https://github.com/datascienceworld-kan/vinagent/releases/tag/v0.1.0) brings Vinagent Live, real-time and voice agents:
+    - Live runtime: `LiveChatRoom`, `LiveSession`, `AgentRegistry` and an `Orchestrator` with routing strategies, busy policies and multi-agent handoffs.
+    - Text communication over WebSocket (FastAPI/Starlette and websockets) with a JSON protocol, reconnection and resumable conversation memory.
+    - Audio pipeline and `VoiceAgent`: VAD, end-of-turn detection, STT/TTS providers and barge-in, so an existing `Agent` can listen and speak.
+    - Answers stream sentence by sentence, so speech starts while the LLM is still writing.
+    - Fully local Hugging Face providers: `HuggingFaceChatModel`, `ElianaSTT` (Vietnamese STT) and `F5TTSVietnamese` (Vietnamese TTS). See the [VoiceAgent guide](https://datascienceworld-kan.github.io/vinagent/voice_agent/vietnamese_voice_agent/).
+    - Agent Skill Evolution: generate and refine new agent skills automatically.
+
 * Date 25-03-2026: [Version 0.0.9](https://github.com/datascienceworld-kan/vinagent/releases/tag/v0.0.9) target at Autonomous Multi-Agent features:
     - You can add multiple agents as a unique Team.
     - Autonomously planning tasks for agents in the team.
@@ -752,13 +760,111 @@ An experiment dashboard of Agent will be available on your `jupyter notebook` fo
 
 [![Watch the video](https://img.youtube.com/vi/UgZLhoIgc94/0.jpg)](https://youtu.be/UgZLhoIgc94?si=qidf9fX3i4Cf0ETp)
 
-# 11. License
+# 11. Voice Agent
+
+From version 0.1.0, `VoiceAgent` lets an existing `Agent` listen and speak. It wraps the agent in an `AudioPipeline` (VAD, end-of-turn detection, STT and TTS). The reply is spoken sentence by sentence while the LLM is still writing, and the user can interrupt it (barge-in). The example below runs fully locally with Hugging Face models in Vietnamese. The models download on first use.
+
+```mermaid
+flowchart LR
+    Mic["Microphone<br/>PCM 16 kHz"] -->|AUDIO_INPUT| Room["LiveChatRoom<br/>session + orchestrator"]
+    Room --> VA
+
+    subgraph VA["VoiceAgent"]
+        direction LR
+        subgraph Pipeline["AudioPipeline"]
+            VAD["VAD +<br/>end-of-turn detection"] --> STT["STT<br/>ElianaSTT"]
+            Chunker["Sentence chunker"] --> TTS["TTS<br/>F5TTSVietnamese"]
+        end
+        STT -->|transcript| Agent["Agent<br/>LLM + tools + memory"]
+        Agent -->|streaming text| Chunker
+        VAD -.->|user speaks again: barge-in| Cancel["Cancel current answer"]
+    end
+
+    TTS -->|AUDIO_DELTA| Speaker["Speaker<br/>PCM 24 kHz"]
+    VA -->|"SPEECH_STARTED, TRANSCRIPT,<br/>TEXT_DELTA, TEXT_DONE, AUDIO_DONE"| Sub["session.subscribe()<br/>UI, captions, logs"]
+```
+
+`VoiceAgent` keeps listening while it answers. When a finished utterance is transcribed, it goes to the wrapped `Agent`, and the streaming reply is cut into sentences so speech synthesis starts before the LLM finishes. Every step is published as a `LiveEvent` to the session's subscribers.
+
+```python
+import asyncio
+from pathlib import Path
+
+from vinagent.adapters import VoiceAgent
+from vinagent.agent.agent import Agent
+from vinagent.live import HumanParticipant, LiveChatRoom, LiveEvent, LiveEventType as T
+from vinagent.modalities.audio import PCM16_MONO_16K, AudioPipeline, pcm_to_wav, wav_to_pcm
+from vinagent.providers.eliana_stt import ElianaSTT
+from vinagent.providers.f5_tts import F5TTSVietnamese
+from vinagent.providers.huggingface_llm import HuggingFaceChatModel
+
+# Brain: an ordinary vinagent Agent
+agent = Agent(
+    name="voice_assistant",
+    llm=HuggingFaceChatModel(model_id="Qwen/Qwen3.5-0.8B"),
+    description="Bạn là trợ lý giọng nói tiếng Việt. Trả lời ngắn gọn, không dùng markdown.",
+)
+
+# Ears and mouth: STT + TTS (F5-TTS clones the voice in ref.wav, 3-12 s, read ref_text exactly)
+pipeline = AudioPipeline(
+    stt=ElianaSTT(),
+    tts=F5TTSVietnamese(ref_audio="ref.wav", ref_text="Xin chào, đây là giọng nói của tôi."),
+)
+voice = VoiceAgent(agent, pipeline=pipeline, participant_id="voice")
+
+
+async def microphone(pcm: bytes, frame_ms: int = 20):
+    """Stream 16 kHz PCM16 mono in 20 ms frames, then 1.2 s of silence to end the turn."""
+    frame = PCM16_MONO_16K.frame_bytes(frame_ms)
+    audio = pcm + bytes(PCM16_MONO_16K.frame_bytes(1200))
+    for i in range(0, len(audio), frame):
+        yield audio[i : i + frame]
+        await asyncio.sleep(frame_ms / 1000)
+
+
+async def main():
+    room = LiveChatRoom(name="Voice agent")
+    room.register(voice)
+    user = HumanParticipant("user")
+    session = await room.create_session(user=user)
+
+    reply_audio = bytearray()
+
+    async def on_events(subscription):
+        async for event in subscription:
+            if event.type == T.TRANSCRIPT:
+                print("User :", event.content)
+            elif event.type == T.TEXT_DONE:
+                print("Agent:", event.content)
+            elif event.type == T.AUDIO_DELTA:
+                reply_audio.extend(event.content)  # PCM in pipeline.output_format
+
+    subscription = session.subscribe()
+    listener = asyncio.create_task(on_events(subscription))
+
+    # question.wav: a spoken question recorded as 16 kHz, mono, 16-bit PCM
+    pcm, _ = wav_to_pcm(Path("question.wav").read_bytes())
+    await room.send(LiveEvent(T.AUDIO_INPUT, session.session_id, user.participant_id, content=microphone(pcm)))
+
+    subscription.close()
+    await listener
+    Path("reply.wav").write_bytes(pcm_to_wav(bytes(reply_audio), pipeline.output_format))
+
+
+asyncio.run(main())
+```
+
+Replace `microphone(...)` with any async iterator of PCM chunks, for example a real microphone through `sounddevice`, to talk to the agent live. See the [VoiceAgent guide](https://datascienceworld-kan.github.io/vinagent/voice_agent/vietnamese_voice_agent/) and the [cookbook notebook](cookbook/huggingface_vietnamese_voice_agent.ipynb) for a complete app with a speaker, a live microphone and latency measurement.
+
+> Eliana-ASR and F5-TTS-Vietnamese are licensed CC BY-NC-SA 4.0 (non-commercial use only). Only clone your own voice or a voice you have permission to use.
+
+# 12. License
 `vinagent` is released under the MIT License. You are free to use, modify, and distribute the code for both commercial and non-commercial purposes.
 
-# 12. Contributing
+# 13. Contributing
 We welcome contributions from the community. If you would like to contribute, please read our [Contributing Guide](https://github.com/datascienceworld-kan/vinagent/blob/main/CONTRIBUTING.md). If you have any questions or need help, feel free to join [Discord Channel](https://discord.com/channels/1036147288994758717/1358017320970358864).
 
-# 13. Credits
+# 14. Credits
 
 We acknowledge the contributions of previous open-source library and platform that inspired the development of `vinagent`:
 

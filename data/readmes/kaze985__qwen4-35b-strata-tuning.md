@@ -17,7 +17,7 @@ was measured on.
 | GPU | AMD Radeon RX 9070 XT, 15.9 GiB (gfx1201), Windows 11 |
 | CPU | Ryzen 7 9800X3D, 8C/16T, AVX-512 |
 | RAM | 2 × 16 GB DDR5-6000 (31.3 GB visible) |
-| Engine | **Strata 0.1.84** (from v0.2.34; package `strata-q4-lite-0.1.84-windows-x86_64-hip-rx9070.tar.gz`) |
+| Engine | **Strata 0.1.85** (from v0.2.35; package `strata-q4-lite-0.1.85-windows-x86_64-hip-rx9070.tar.gz`; measured equal to 0.1.84 on this card — see §5) |
 | Model | Qwen4-35B-A3B abliterated, Unsloth **UD-IQ4_XS** (GGUF) |
 | Served by | `terminal/serve/server.py` from Strata v0.2.34 (the engine binary alone has no HTTP) |
 | Context | 262,144; `--kv int8 --kv-grow` |
@@ -27,7 +27,7 @@ was measured on.
 | Vision | on: `mmproj-BF16.gguf` + `strata-vision.exe` (CPU reader, ~7 s per image) |
 | env | `STRATA_HIPBLASLT_TUNING=<...>/gfx1201-hipblaslt-100500.txt`, `STRATA_ARENA_PIN_GIB=13` |
 
-Final numbers (0.1.84, same session, 16-prompt Java/Vue/Linux-ops corpus × 2 passes):
+Final numbers (measured on 0.1.84, same session, 16-prompt Java/Vue/Linux-ops corpus × 2 passes; 0.1.85 measured equal — see §5):
 
 | Metric | Value |
 |---|---:|
@@ -120,15 +120,45 @@ tokens per verify round, 1.4 ms/round drafting cost.
 
 (Old 0.1.75.1-era note "spec 2 is the sweet spot" was superseded by this.)
 
-### 5. Engine updates — 0.1.79: +17%, 0.1.84: decode +4.8% and prefill ×3.7
+### 5. Engine updates — 0.1.79: +17%, 0.1.84: decode +4.8% and prefill ×3.7; 0.1.85: no change on gfx1201
 
 | Step | Measured |
 |---|---|
 | 0.1.75.1 → 0.1.79 | decode 132.0 → **155.2 tok/s** (+17%), prefill unchanged |
 | 0.1.79 → 0.1.84 | decode 124.3 → **130.3 tok/s** (+4.8%); prefill 1182 → **4381 tok/s** (×3.7) |
+| 0.1.84 → 0.1.85 (v0.2.35) | decode 138.4 → 138.0 tok/s (paired −0.42 ± 1.11, n=32); prefill flat; **no gain on gfx1201** |
 
 0.1.84 turns **WMMA prompt attention on by default on gfx1201 Windows** (it was off in 0.1.79) —
 that is where the prefill jump comes from. 51,246-token prompt prefilled in 12.0 s (4269 tok/s).
+
+**0.1.85 (v0.2.35): nothing for gfx1201.** The release's AMD Qwen4 changes are three:
+
+- **#10187** — AMD keeps spilled experts page-locked (was CUDA-only). That is the main-route Q4S spill
+  tier; our q4_lite build already locks the whole 16.25 GiB expert arena (`expert arena: locked …;
+  pin by need: 3544 ranges registered (13308 MiB)`), so there is nothing to fix here.
+- **#10214** — cost-aware MTP draft window (`STRATA_SPEC_COST=1`) on by default for discrete RDNA3
+  (gfx1100/1101/1102) and RDNA2 (gfx103x) only. Our card is gfx1201 (RDNA4). Set by hand it measured
+  +0.48 ± 1.41 tok/s (n=32 pairs) — noise; it just trims drafts (19,546 → 16,358, acceptance 50.4% → 58.1%).
+- **#10217** — auto streamed K/V for very long contexts on HIP: only when the K/V cannot grow
+  (`--kv-grow` off), `--max-context` ≥ 65536 and the K/V would take more than a quarter of free VRAM.
+  We run `--kv-grow` (elastic K/V), so it does not trigger. It matters if you drop `--kv-grow` to load
+  1M context on 16 GB: only the newest 16384/32768 cells stay on the card, older pages live in pinned RAM.
+
+Same-session A/B (262144 ctx, `--kv int8 --kv-grow`, `--spec 4`, `--prefill 16384`, pin 13, hot profile,
+16 prompts × 2 passes, 512 new tokens, temperature 0; absolute numbers are lower than the 151 above
+because of machine-state drift — only the pairs count):
+
+| Run | decode mean | pass 1 / 2 | drafts accepted | 8,187-token prefill |
+|---|---:|---:|---:|---:|
+| 0.1.84 | 138.4 tok/s | 137.2 / 139.6 | 50.6% | 3599 / 3681 tok/s |
+| 0.1.85 | 138.0 | 137.6 / 138.4 | 50.4% | 3552 / 3581 |
+| 0.1.85 + `STRATA_SPEC_COST=1` | 138.5 | 139.3 / 137.6 | 58.1% | 3564 / 3612 |
+
+The release's own Qwen4 numbers (RX 7900 XT 95.6/101.4/90.8 → 109.1/115.3/102.6 tok/s; RX 6700 XT
+41.2 → 46.5) are RDNA3 / RDNA2 Linux builds; the author rebuilt the Windows AMD engines from the same
+code but had no Windows AMD machine to run the benchmark. Quality is unchanged (top-1 94.57 → 94.55%).
+Tool-call parsing fixes (#10174, #10203, #10195) live in the terminal's `serve/frontend.py` (v0.2.35),
+not in the engine — this setup still serves from the v0.2.34 terminal.
 
 **⚠ Package trap (the real cause of the 0.1.81 "geometry" failure):**
 
@@ -139,7 +169,8 @@ that is where the prefill jump comes from. 51,246-token prompt prefilled in 12.0
   (n_embd 2048, n_ff 512). This is the one to install.
 
 `H`/`FF` are compile-time constants (`strata::core::kCompiledGeometry`). 0.1.81 was fine; the
-wrong package had been installed.
+wrong package had been installed. The same split exists in 0.1.85: install
+`strata-q4-lite-0.1.85-windows-x86_64-hip-rx9070.tar.gz` (not the `strata-engine-0.1.85-…` one).
 
 ### 6. `STRATA_ARENA_PIN_GIB=13` (swept on 0.1.79)
 
@@ -219,6 +250,8 @@ Q8_0 as reference, 4,995 positions, HIP:
 - **`STRATA_PCIE_FAST_LINK=1`** — 122.0 tok/s (slower).
 - **`STRATA_HIP_MMVQ_IL=1`** — 130.1 (neutral).
 - **`STRATA_ROUTE_TAIL_SKIP=7`** — 132.4 (+1.6%, within noise, not adopted).
+- **`STRATA_SPEC_COST=1`** — the 0.2.35 cost-aware MTP window (default on RDNA2/RDNA3 only): 138.4 →
+  138.5 tok/s (paired +0.48 ± 1.41, n=32) at `--spec 4` on gfx1201; it only trimmed drafts.
 - **`STRATA_RESIDENT_HEADROOM_GIB`** — the engine re-derives the arena from free RAM anyway.
 
 ---
@@ -233,7 +266,7 @@ Q8_0 as reference, 4,995 positions, HIP:
 - The uniform-profile baseline was captured with `--dump-routing` active (routing dump does not
   add SSD expert reads).
 - Numbers that say "0.1.79" or "0.1.75.1" were measured on those engines; the final-state numbers
-  at the top are 0.1.84.
+  at the top were measured on 0.1.84, and 0.1.85 measured equal (§5).
 
 ## Repository contents
 

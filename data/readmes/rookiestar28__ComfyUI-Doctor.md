@@ -14,6 +14,24 @@ Contributor guide: [CONTRIBUTING.md](CONTRIBUTING.md) | Architecture: [docs/ARCH
 <summary><h2>Latest Updates - Click to expand</h2></summary>
 
 <details>
+<summary><strong>Redesigned sidebar and error report panel, workflow-safe Locate and Fix, and translated interface text</strong></summary>
+
+- Redesigned the sidebar title bar: a status dot, the **Doctor** title, the Doctor version when it is known, a GitHub link and a page switch for **Chat**, **Statistics** and **Settings**.
+- Restyled the **Chat**, **Statistics** and **Settings** pages and the right-side **Error report** panel with one shared design stylesheet. Doctor now follows ComfyUI's light or dark theme.
+- **Chat**: the error card holds the node name, the error text, the built-in suggestion and the **Locate Node on Canvas** and **Analyze with AI** buttons; chips show the AI provider (switchable in place), the privacy mode and whether personal information was removed; code blocks got a dark surface and a copy button; emoji were removed from chat labels.
+- **Statistics**: header, score box, **Trust & Health** rows, telemetry line and reset row were redrawn as cards. **Settings** are grouped as **General**, **AI connection** and **Privacy and behavior**, with native switches and a clearer **Advanced Key Store (Server-side)** section.
+- Kept **Locate Node on Canvas** and the chat fix buttons on the workflow an error came from, so two open workflows that share a node ID can no longer select or change the wrong node. A node class mismatch is no longer reported when the error is shown on a subgraph that contains the failing node.
+- Fixed Doctor behind a reverse proxy that serves ComfyUI under a sub-path (the extension never loaded and backend calls returned 404), and settings refresh on hosts that offer only the modern settings API.
+- Gave the plain fallback chat the conversation history, a **Stop Generating** button, a single request at a time and a safe hand-over when the main chat loads late.
+- Compared the admin token in constant time (hostile token input is treated as unauthorized), and kept job store reads and writes inside the checkpoint directory with the schema version saved correctly.
+- Ran diagnostics checks off the main event loop with time limits and reported runs that stopped early as incomplete. Ignored and resolved issues are no longer scored, statuses stay consistent across reruns, and reports saved by earlier versions are still read.
+- Made the privacy diagnostic judge providers and keys the way chat does: Gemini, OpenRouter and xAI are recognized, keys held in `DOCTOR_*` variables or the server key store no longer raise a false warning, and look-alike hosts are no longer taken for known providers.
+- Showed the chat empty state that matches the error state (no more **No errors detected** under an error card), let the statistics label columns fit their labels in every language, and translated the chat start sentences and the error detail text in German, Spanish, French, Italian and Korean.
+- Retook the README screenshots from the redesigned interface.
+
+</details>
+
+<details>
 <summary><strong>Safer reply rendering, opt-in workflow context, and more resilient diagnostics</strong></summary>
 
 - Rebuilt rendered chat replies from an element and attribute allowlist so entity-encoded or whitespace-split `javascript:` addresses can no longer run. Images in replies are never displayed (an image becomes a plain link with its alt text), and the statistics, settings, and chat panels keep response and stored values inert.
@@ -568,17 +586,17 @@ ComfyUI-Doctor introduced a JSON-based pattern management architecture for built
 - Built-in suggestions from 58 JSON-based error patterns, including 22 core patterns and 36 community-extension patterns.
 - Validated node context extraction for recent workflow execution errors when ComfyUI provides enough event data.
 - Stable local display summaries for known prompt-validation, aggregate host, and partner workspace-policy errors, including public-graph boundary surfacing, source provenance, grouping metadata, account-precondition filtering, duplicate suppression, and safe fallback copy for unknown validation types.
-- Doctor sidebar with Chat, Statistics, and Settings tabs.
+- Doctor sidebar with Chat, Statistics, and Settings tabs, which, like the **Error report** panel, follow ComfyUI's light or dark theme.
 - Host-compatible sidebar registration and node locate actions for current and legacy ComfyUI frontend builds, including distinct group-node and real-subgraph navigation.
 - Optional LLM analysis through OpenAI-compatible services, Anthropic, Gemini, xAI, OpenRouter, Ollama, and LMStudio, with unified provider request/response handling.
 - Privacy controls for outbound LLM requests, including path/key/email/IP sanitization modes and unconditional sensitive-header redaction.
 - LLM requests go only to operator-approved destinations, and keys stored on the server are only sent to the destination they belong to.
 - Optional server-side credential store with admin guarding and encryption-at-rest support; a store that cannot be opened with the configured key stays locked instead of being overwritten, and Settings explains a locked or rebuilt store.
-- Chat questions carry the error context but not the workflow unless you turn on **Send the workflow with chat questions** in Settings (off by default); when it is on, the workflow is sanitized with the rest of the outbound payload.
+- Chat questions carry the error context but not the workflow unless you turn on **Send the workflow with chat questions** in Settings (off by default); when it is on, the workflow is sanitized with the rest of the outbound payload, and it is not sent at all when the error came from another workflow than the one that is open.
 - Model replies are treated as untrusted text: they are rendered through an allowlist sanitizer, images from replies are never displayed, and the chat and statistics libraries load only from Doctor's own folder.
 - Local diagnostics for workflow linting, registered ComfyUI model roots/extensions, nested workflow assets, first-party dataset folders, privacy, performance, signature packs, statistics, plugin trust, bounded host fallback advisories, telemetry controls, and community feedback preview/submit tools.
 - Consistent JSON error envelopes for Doctor API failures.
-- Full UI and suggestion language support for English, Traditional Chinese, Simplified Chinese, Japanese, Korean, German, French, Italian, and Spanish.
+- UI and suggestion language support for English, Traditional Chinese, Simplified Chinese, Japanese, Korean, German, French, Italian, and Spanish.
 
 ## Host Compatibility and Diagnostics
 
@@ -635,17 +653,48 @@ Prompt-validation failures from ComfyUI are normalized into local catalog summar
 For nested workflows, Doctor can surface eligible input-level validation errors to the visible outer subgraph while retaining the concrete source node and input provenance.
 When optional LLM analysis is used, Doctor builds prompt context from the same structured pipeline that handles sanitization, node context, execution logs, workflow pruning, and system information.
 
+The right-side **Error report** panel shows the **Latest diagnosis** with its **Suggestion** and **Locate Node on Canvas**; the matching error card in the **Chat** tab adds **Analyze with AI**.
+
+<div align="center">
+<img src="assets/error-report.png" alt="Doctor error report panel">
+</div>
+
+<div align="center">
+<img src="assets/Analyze%20with%20AI.png" alt="Doctor chat error card with Locate Node on Canvas and Analyze with AI">
+</div>
+
 ### Doctor Sidebar
 
-Open **Doctor** in ComfyUI's left sidebar:
+Open **Doctor** in ComfyUI's left sidebar. The title bar shows a status dot, the Doctor version and a **GitHub** link, and you switch pages with the **Chat**, **Statistics** and **Settings** control. The sidebar and the **Error report** panel follow ComfyUI's light or dark theme.
 
-- **Chat**: review latest error context and ask follow-up debugging questions.
-- **Statistics**: inspect recent error trends, diagnostics, trust/health information, telemetry controls, and feedback tools.
+
+- **Chat**: review latest error context, use **Locate Node on Canvas** or **Analyze with AI**, ask follow-up debugging questions, apply a suggested fix with **Apply** in the **Suggested fix** box, stop a running reply with **Stop Generating**, and use **Regenerate Last** under the newest answer.
+- **Statistics**: inspect recent error trends (**Error Statistics**), **Diagnostics**, **Trust & Health** information, telemetry controls, and feedback tools (**Quick Community Feedback (GitHub PR)**).
+  **Run Diagnostics** names any check that stopped early or could not run, and its score covers only the checks that completed. A second run is refused while one is in progress. **Acknowledge** and **Ignore** on an issue are kept across reruns.
 - **Settings**: choose language, LLM provider, base URL, model, privacy mode, auto-open behavior, whether to send the workflow with chat questions (off by default), and optional server-side credential storage.
+  The settings are grouped as **General** (language and the **Enable Doctor (requires restart)** switch), **AI connection**, and **Privacy and behavior**; **Save Settings** stores the changes. Most take effect after you refresh the interface, and **Enable Doctor (requires restart)** needs a restart. **Advanced Key Store (Server-side)** is a collapsed section below **Save Settings**.
   The base URL must be one of the LLM destinations approved on the ComfyUI server: the built-in official providers, local Ollama/LM Studio, or URLs the server operator lists in `DOCTOR_LLM_ALLOWED_BASE_URLS` (see [Configuration and Security](docs/CONFIGURATION_SECURITY.md#llm-destinations)).
   Keys stored on the server are only sent to the destination they belong to: provider keys to that official provider, the generic key to official providers and the `DOCTOR_LLM_BASE_URL` endpoint; other endpoints need a key entered in Settings (see [LLM Credentials](docs/CONFIGURATION_SECURITY.md#llm-credentials)).
 
 When node context is available, locate actions use the host canvas focus APIs when possible, including graph/subgraph switching for nested execution ids while keeping executable group focus on the group host.
+
+**Locate Node on Canvas** and **Apply** act only on the workflow the error came from. With another workflow open they refuse and show a notice ("This error came from a different workflow than the one open now" or "This fix was written for a different workflow than the one open now"). When the source workflow is unknown, only the node-class check applies.
+
+<div align="center">
+<img src="assets/statistics_panel.png" alt="Doctor statistics tab">
+</div>
+
+<div align="center">
+<img src="assets/Diagnostics.png" alt="Doctor diagnostics and Trust and Health cards">
+</div>
+
+<div align="center">
+<img src="assets/feedback.png" alt="Doctor community feedback form">
+</div>
+
+<div align="center">
+<img src="assets/settings.png" alt="Doctor settings tab">
+</div>
 
 ### Smart Debug Node
 
@@ -655,19 +704,25 @@ Right-click the canvas, add **Smart Debug Node**, and place it inline to inspect
 
 Cloud providers require a credential supplied through the session-only UI field, environment variables, or the optional admin-gated server store. Local providers such as Ollama and LMStudio can run without a cloud credential.
 Doctor normalizes provider-specific request and response formats for OpenAI-compatible APIs, Anthropic, and Ollama so chat, single-shot analysis, model listing, and connectivity checks share the same backend behavior.
+The optional server store is **Advanced Key Store (Server-side)** in Settings; opening it shows where each provider's key comes from (**ENV**, **Server** or **None**).
+
+<div align="center">
+<img src="assets/key_store.png" alt="Doctor advanced key store">
+</div>
 
 Recommended defaults:
 
-- Use **Privacy Mode: Basic** or **Strict** for cloud providers.
+- Set **Privacy Mode** to **Basic (Recommended)** or **Strict (Maximum privacy)** for cloud providers.
 - Treat `Authorization` and `X-API-Key` values as always-redacted secrets; this protection remains active even for verified-local `none` mode.
 - Use environment variables for shared or production-like environments.
 - To use a self-hosted or other third-party endpoint, list its exact base URL in `DOCTOR_LLM_ALLOWED_BASE_URLS` on the ComfyUI server; see [LLM Destinations](docs/CONFIGURATION_SECURITY.md#llm-destinations).
 - Set `DOCTOR_ADMIN_TOKEN` and `DOCTOR_REQUIRE_ADMIN_TOKEN=1` on shared servers.
-- Keep local-only loopback convenience mode for single-user desktop use only.
+- Keep local-only loopback convenience mode for single-user desktop use only: it trusts the connecting address, so a reverse proxy on the same machine makes remote requests look local, and failed admin attempts are not rate limited.
 
 ## Documentation
 
 - [User Guide](docs/USER_GUIDE.md): UI walkthrough, diagnostics, privacy modes, LLM setup, and feedback flow.
+- [2.3.0 Release Notes](docs/releases/v2.3.0.md): improvements since v2.2.0 and upgrade notes.
 - [2.2.0 Release Notes](docs/releases/v2.2.0.md): improvements since v2.1.0 and upgrade notes.
 - [2.1.0 Release Notes](docs/releases/v2.1.0.md): improvements since v1.9.0 and upgrade notes.
 - [Architecture](docs/ARCHITECTURE.md): host startup, backend/frontend boundaries, data flows, security/storage boundaries, and test lanes.
@@ -713,6 +768,7 @@ The full gate covers supply-chain checks, secrets detection, pre-commit hooks, h
 - Python 3.10 or newer.
 - Node.js `>=18 <26` for frontend E2E validation only.
 - No runtime Python package dependency is required beyond ComfyUI's bundled environment and Python standard library.
+- Doctor works when ComfyUI is served under a reverse-proxy sub-path: every backend call goes through the host's own API module, so the proxy must forward `<base>/api/...`.
 
 ## License
 

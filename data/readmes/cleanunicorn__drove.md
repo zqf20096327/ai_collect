@@ -22,8 +22,9 @@ drove puts one OpenAI-compatible endpoint in front of `llama.cpp`, Apple Silicon
 
 ## Quickstart — chat with a local model in 3 commands
 
-On **Linux or macOS**, start with Git, Make and `curl`. The wizard installs
-Python 3.14 and uv. If it can't find a working `llama-server`, **press Enter
+On **Linux or macOS**, start with Git, Make and `curl`. Setup installs
+Python 3.14 and uv, and offers to install **Go 1.25+** locally for
+`drove chat`. If it can't find a working `llama-server`, **press Enter
 to install it** for the starter GGUF model. Already have Drove?
 [Install just llama-server](#install-llama-server).
 
@@ -42,6 +43,12 @@ That's it: the first message wakes the model (a short pause while weights load),
 it stays warm for 30 minutes. The wizard tunes the config to your GPU/CPU, downloads
 **Qwen3-8B** (~5 GB, 8+ GB RAM/VRAM — or pick the ~0.5 GB **Qwen3-0.6B** for a quick
 test) and sets it as your default, so `drove chat` needs no arguments.
+
+Interactive `drove chat` uses the [Go chat interface](./go/chat/README.md) and
+requires **Go 1.25 or newer** locally. During `make install`, drove builds the
+client automatically when Go is present, or asks if you want to install Go now
+(you can also run `make install-go` later). The [Go chat guide](./docs/go-migration.md)
+explains upgrading, resuming sessions, and managing a standalone client.
 
 **Same endpoint, any OpenAI client** — point it at `http://127.0.0.1:8080/v1` (use the model name from `drove models list`):
 
@@ -108,9 +115,11 @@ drove config default_model qwen
 drove serve --host 127.0.0.1 # then, in a second terminal: drove chat
 ```
 
-- `make install` bootstraps `uv` if missing and installs `drove` into an isolated
-  `uv` tool environment (your system Python is untouched), with speech-to-text and
-  Apple Silicon MLX extras (`make install DROVE_EXTRAS=` for a minimal text-only install).
+- `make install` bootstraps `uv` if missing, installs `drove` into an isolated
+  `uv` tool environment (your system Python is untouched) with speech-to-text and
+  Apple Silicon MLX extras (`make install DROVE_EXTRAS=` for a minimal text-only install),
+  and builds the Go chat client (prompting to install Go 1.25+ if missing; run
+  `make install-go` anytime).
 - `make install-llama` keeps a working installation. Use `LLAMA_FORCE=1` to
   upgrade or `LLAMA_BACKEND=cuda|rocm|vulkan|cpu` to select a Linux build.
 - Already have `.gguf` files? Skip the download: `drove config models_dir /path/to/models`,
@@ -284,12 +293,13 @@ Browse the [documentation hub](./docs/README.md) or jump straight to a topic:
 
 ## Development
 
-From a checkout with `uv` installed (targets sync the dev environment automatically):
+From a checkout with `uv` and Go 1.25+ installed (targets sync the dev environment automatically):
 
 ```bash
 make lint
 make typecheck
 make test
+make build-go-chat
 ```
 
 See [Contributing](./docs/contributing.md) for the branch and PR workflow, and

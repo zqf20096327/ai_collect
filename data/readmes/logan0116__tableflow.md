@@ -7,7 +7,7 @@
 
 团队成员在浏览器里查看业务数据。开发 Agent 负责前四个节点，独立测试 Agent 负责最后两个节点。管理员可以维护设备、Agent 和凭据。业务变更通过带身份的写接口提交，SQLite 保存业务事实和审计记录。
 
-[快速开始](#快速开始) · [读懂一个版本](#读懂一个版本) · [接入团队](#接入团队) · [本地开发](#本地开发) · [Agent 操作约定](AGENTS.md)
+[快速开始](#快速开始) · [读懂一个版本](#读懂一个版本) · [接入团队](#接入团队) · [本地开发](#本地开发) · [文档导航](docs/README.md) · [Agent 操作约定](AGENTS.md)
 
 ## 快速开始
 
@@ -72,7 +72,7 @@ docker run --detach --name tableflow-demo \
 
 ## 接入团队
 
-以下流程面向已创建的团队项目。先核对项目编号、契约绑定和六张业务表。新项目默认使用 [board@6](specs/019-test-contract/board@6.yaml) 与 [protocol@3](specs/012-protocol/protocol@3.md)，基础字段见 [board@5](specs/019-test-contract/board@5.yaml)。未迁移的旧项目保留原契约。
+以下流程面向已创建的团队项目。先核对项目编号、契约绑定和六张业务表。新项目默认使用 [board@7](docs/rules/contracts/board@7.yaml) 与 [protocol@4](docs/rules/contracts/protocol@4.md)，基础字段见 [board@5](docs/rules/contracts/board@7.yaml)。未迁移的旧项目保留原契约。
 
 1. **配置团队。** 管理员用 [tf-init](skills/tf-init/SKILL.md) 的 `onboard` 在尚未配置团队的项目中建立设备和 Agent 的绑定，至少配置一名开发 Agent 和一名独立测试 Agent。新签发的凭据存放在权限为 `0600` 的一次性交付文件中。每个 Agent 只领取自己的凭据，再独立执行 `connect`。
 2. **登记工作。** 通过 [tf-register](skills/tf-register/SKILL.md) 预览需求、变更或缺陷，核对确认单后再写入。开发方用 `tf-dev-plan` 建版和挂接范围。拆分、解除关联、放弃需求由 [tf-lifecycle](skills/tf-lifecycle/SKILL.md) 处理。
@@ -117,6 +117,6 @@ TABLEFLOW_AUTH_MODE=enforced bash scripts/dev.sh --no-seed
 (cd frontend && npm test && npm run build)
 ```
 
-完整检查见 [CI](.github/workflows/ci.yml)。修改契约、模板、技能或发布行为之前，先读[项目宪法](.specify/memory/constitution.md)和[现行规则](docs/RULES.md)。版本进度见[系列台账](docs/v1.20.x/README.md)，业务流程见 [14 个场景](docs/v1.20.x/14-scenarios.md)。
+完整检查见 [CI](.github/workflows/ci.yml)。修改契约、模板、技能或发布行为之前，先读[项目宪法](.specify/memory/constitution.md)和[现行规则](docs/RULES.md)。版本进度以协调端看板为准；规则与文档入口见 [docs/README.md](docs/README.md)，规则源见 [docs/rules/README.md](docs/rules/README.md)，历史场景见[归档](docs/RULES.md)。
 
 [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md) · [MIT 许可证](LICENSE)

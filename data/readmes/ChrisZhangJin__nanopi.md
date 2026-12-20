@@ -471,7 +471,7 @@ amounts show in the provider's own currency.
 
 ```toml
 [accounts.gateway.balance]
-provider = "litellm"        # deepseek | moonshot | siliconflow | openrouter | litellm | usage
+provider = "litellm"        # deepseek | moonshot | siliconflow | openrouter | litellm | zhipu | usage
 limit_tokens = 50000000     # optional (usage needs at least one limit)
 limit_requests = 5000       # optional
 period = "month"            # day | week | month | total; default month
@@ -586,8 +586,12 @@ example `Auto: org/coder — success 0.91 (n=14) · beats org/big 0.93 (n=9) (co
 ```toml
 [orchestrator]
 auto_explore = 0.05         # 0 disables exploration; 0..=1
-auto_strategy = "random"    # previous behaviour: uniform shuffle (default "scored")
 ```
+
+Economy ranks candidates that are estimated to succeed at least 0.6 of
+the time (the outcome layer's fallback estimate) by total score —
+cost, speed, network penalty and load/balance, plus 1 for a matching
+preference tag — and with none qualified it takes the most reliable.
 
 A preference never selects the Orchestrator. The orchestrator model never picks
 worker models either: the agent tool has no `model` field while worker routing
@@ -733,7 +737,7 @@ doesn't know to `custom`:
 
 ```json
 {
-  "generated_by": "0.19.0",
+  "generated_by": "0.19.2",
   "custom": [
     { "id": "some-new-model", "vendor": "openai", "context_window": 2000000 }
   ],
@@ -1449,5 +1453,4 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 | v0.17.2 | released | 2.3 MB | Named agents (random historical figures, never repeated); agents say why they stopped and `/agents continue` picks them up; higher sub-agent limits; Dream with a live panel and a structured summary; `/image <path>` and auto-detected inline images with the logo at startup; input history position and line-wise arrows; build tag in `--version` |
 | v0.17.1 | released | 2.2 MB | Live compaction progress with input queued until it finishes; collapsed agent reports (Ctrl+G shows all); per-agent progress bar; CJK-aware scrollback wrapping; Dream times in local time |
 | v0.17.0 | released | — | `/effort`; persistent experience library and nightly Dream; read-only agent panel and shared status checks |
-| v0.16.1 | released | 2.0 MB | `/goal` (work until a verified condition), `/loop` (fixed or self-paced), background mode (`/background`, `--foreground`); config profiles; per-command sudo gate; hybrid orchestrator; cut-off replies reported; shared input history |
-| v0.15.0 | released | — | MCP servers (stdio + St
+| v0.16.1 | released | 2.0 MB | `/goal` (work until a verified condition), `/loop` (fixed or self-paced), background

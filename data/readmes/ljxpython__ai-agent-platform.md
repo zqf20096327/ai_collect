@@ -21,6 +21,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ljxpython.github.io/ai-agent-platform-docs/" target="_blank">🌐 架构官网与文档站</a> ·
   <a href="#system-overview">系统总览</a> ·
   <a href="#demo-video">🎬 演示视频</a> ·
   <a href="#architecture-diagrams">架构与链路图解</a> ·
@@ -68,7 +69,7 @@
 
 ### 1. 系统架构全景图
 
-> 🔗 **交互式网页体验：** [👉 打开全屏交互式架构图 (HTML)](docs/diagrams/arch-system-overview.html)（基于 Archify 生成，支持节点语义聚焦、视口缩放、深浅主题切换与全要素搜索）
+> 🔗 **交互式网页体验：** [👉 打开全屏交互式架构图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/arch-system-overview.html)（基于 Archify 生成，支持节点语义聚焦、视口缩放、深浅主题切换与全要素搜索）
 
 ![系统架构全景图](docs/assets/arch-system-overview.png)
 
@@ -83,7 +84,7 @@
 
 ### 2. Agent 执行请求链路时序
 
-> 🔗 **交互式网页体验：** [👉 打开全屏交互式时序图 (HTML)](docs/diagrams/seq-agent-run.html)（支持三阶段分段探索与完整链路追踪）
+> 🔗 **交互式网页体验：** [👉 打开全屏交互式时序图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/seq-agent-run.html)（支持三阶段分段探索与完整链路追踪）
 
 ![Agent 执行请求链路时序图](docs/assets/seq-agent-run.png)
 
@@ -95,7 +96,7 @@
 
 ### 3. 二次开发扩展点全景
 
-> 🔗 **交互式网页体验：** [👉 打开全屏交互式扩展点图 (HTML)](docs/diagrams/arch-extension-points.html)（清晰划定二开边界）
+> 🔗 **交互式网页体验：** [👉 打开全屏交互式扩展点图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/arch-extension-points.html)（清晰划定二开边界）
 
 ![二次开发扩展点全景图](docs/assets/arch-extension-points.png)
 
@@ -106,7 +107,7 @@
 
 ### 4. 高可用高并发 K8s 演进架构
 
-> 🔗 **交互式网页体验：** [👉 打开全屏交互式高并发架构图 (HTML)](docs/diagrams/arch-high-concurrency-k8s.html)（支持 4 层演进视图聚焦：K8s 扩缩容、限流熔断、监控告警、灰度回滚）
+> 🔗 **交互式网页体验：** [👉 打开全屏交互式高并发架构图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/arch-high-concurrency-k8s.html)（支持 4 层演进视图聚焦：K8s 扩缩容、限流熔断、监控告警、灰度回滚）
 
 ![高可用高并发 K8s 演进架构图](docs/assets/arch-high-concurrency-k8s.png)
 
@@ -172,12 +173,24 @@
   - **前端交互**：全局浮动抽屉支持 `580px ⇄ 960px` 拖拽调节和一键宽屏，业务报错时自动带入错误上下文胶囊，支持二选一极简审批卡和推理过程折叠。
   - **安全边界**：不挂沙箱，执行严格的租户/项目 ACL 反查与敏感字段脱敏。
 
+> 🔗 **交互式网页体验：** [👉 平台助手系统架构图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/arch-platform-assistant.html) · [👉 平台助手排障工作流 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/workflow-platform-assistant.html)
+
+![Platform Assistant 系统架构](docs/assets/arch-platform-assistant.png)
+
+![Platform Assistant 排障业务工作流](docs/assets/workflow-platform-assistant.png)
+
 ### 4. 评测双专家：`Eval Copilot` & `Eval Diagnosis`
 - **定位**：支撑评测中心运行的两个专用智能体。
 - **源码位置**：`apps/runtime-service/src/runtime_service/services/eval/`
 - **分工说明**：
   - **AI 出题专家 (`eval_copilot`)**：接入线上会话脱敏快照，提炼单轮、反事实与多轮仿真 Case v3 考题，并在入库前做结构化校验与人工确认。
   - **AI 诊断分析师 (`eval_diagnosis`)**：负责评测失败归因。内置 Trace 清洗器（剥离敏感信息、生成耗时瀑布流、识别死循环段），支持拉取跨服务日志与 MLflow Trace、分析 Head-to-Head PK 退化原因并输出优化建议。
+
+> 🔗 **交互式网页体验：** [👉 评测双专家与执行引擎架构图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/arch-eval-system.html) · [👉 需求转评测集与运行闭环图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/workflow-eval-authoring-and-run.html)
+
+![评测双专家与并发执行引擎系统架构](docs/assets/arch-eval-system.png)
+
+![Agent 需求转化可执行评测集与运行闭环](docs/assets/workflow-eval-authoring-and-run.png)
 
 ### 5. 企业智能办公样板：`Enterprise Office Assistant` (`enterprise_office_assistant`)
 - **定位**：展示如何在平台落地“低延迟、强确定性、防幻觉、可审批”的企业内部办公助手。
@@ -188,11 +201,26 @@
   - **8 域并发 + 知识库校验 + HITL 审批**：覆盖会议、邮件、文档、审批、数据、项目、HR/行政、知识 8 个域；涉及制度红线必须查 LightRAG 知识库，无证据直接拦截（`kb_blocked`）；写操作暂存 `pending_writes`，经人工 `interrupt()` 批准后按幂等键落库。
   - **工作记忆注入**：实体记忆与 16 轮滚动摘要通过 `inject_turn_context` 临时注入，保持系统提示词不变以命中 KV Cache。
 
-> 🔗 **交互式网页体验：** [👉 打开企业智能办公助手架构图 (HTML)](docs/diagrams/arch-enterprise-office.html)
+> 🔗 **交互式网页体验：** [👉 打开企业智能办公助手架构图 (HTML)](https://ljxpython.github.io/ai-agent-platform-docs/diagrams/arch-enterprise-office.html)
 
 ![企业智能办公助手多 Agent 协同架构](docs/assets/arch-enterprise-office.png)
 
-### 6. 内置 Skills 矩阵
+### 6. Stage 3 混合编排生产标杆：`Enterprise Workflow Hybrid` (`enterprise_workflow_hybrid`)
+- **定位**：在 `enterprise_office_assistant` 基础上，面向多域并发、长文本隔离检索与强审计场景的 Stage 3 混合架构标杆（**混合 DAG + 有界只读 Sub-Agent + 外层硬门控**）。
+- **源码位置**：`apps/runtime-service/src/runtime_service/services/enterprise_workflow_hybrid/`
+- **核心设计**：
+  - **静态 9 节点图与零信任组合根**：基于单次静态编译的 `STATIC_HYBRID_GRAPH` 与 `StaticRunDepsStore`（`HYBRID_DEPS_STORE`）隔离运行期依赖（`HybridRunDeps`），内置 `ResilientModelCaller` 双模型容灾（`flash_caller` / `pro_caller`）、`PiiRedactionConfig` 脱敏与 `RunBudget` 预算守卫。
+  - **L0 / L1 / L2 分级路由与 Kahn 混合波次执行**：`L0` 规则/向量短路与 `L1` 分诊快速收口；进入 `L2` 后先做 Kahn 判环 DAG 规划，顶层 Planner 仅见 5 个直调业务域与 2 个 Sub-Agent 入口（`HybridDomainRegistry`），按拓扑波次并发推进（每波不超过 4 并发）。
+  - **有界只读 Sub-Agent 隔离域**：将合规特批 DOA（`compliance_approval`）与长合同跨版本法务审计（`contract_audit`）下沉为受限内部只读循环（`max_model_calls=20`、`max_tool_calls=24`），禁止 Sub-Agent 直接落库，写动作仅能以提案上交外层白名单校验；依托 `runtime/custom_graph_protocol.py` 将内部步骤与证据实时投影至前端双层可折叠追踪面板。
+  - **外层 Critic 4 路裁判与幂等 HITL**：串联 `LightRAG` 制度红线懒加载核查（无依据直接触发 `kb_blocked` 阻断）、参数歧义触发 `clarify -> l2_plan` 澄清重规划、跨系统事实冲突与利益回避自审，并通过 `interrupt()` 审批门按幂等键确认落库。
+
+> 🔗 **交互式网页体验：** [👉 打开 Stage 3 系统架构图 (HTML)](docs/diagrams/arch-enterprise-workflow-hybrid.html) · [👉 打开 Stage 3 全链路业务工作流图 (HTML)](docs/diagrams/workflow-enterprise-workflow-hybrid.html)
+
+![enterprise_workflow_hybrid 系统架构图](docs/assets/arch-enterprise-workflow-hybrid.png)
+
+![enterprise_workflow_hybrid 全链路业务工作流图](docs/assets/workflow-enterprise-workflow-hybrid.png)
+
+### 7. 内置 Skills 矩阵
 仓库自带 20+ 常用技能包，按需挂载即可使用：
 
 | 领域分类 | 核心 Skills | 能力说明 |
@@ -213,6 +241,7 @@
 ### 1. 第一步：先选对图结构，别一上来就写复杂多智能体
 - **单域问答 / 工具助手**：用单循环图（`create_agent`），一个目录放 `agent.py` + `tools.py` + `prompts.py` 即可（参考 [platform_assistant](apps/runtime-service/src/runtime_service/services/platform_assistant/)）。
 - **固定流程 / 高频多域业务**：用静态编译的 `Typed StateGraph` + `StaticRunDepsStore`，拆成 `workflow.py` / `router.py` / `domains/`，消除每轮重新构图的开销（参考 [enterprise_office](apps/runtime-service/src/runtime_service/services/enterprise_office/)）。
+- **复杂跨域审计 / 混合工作流（Stage 3）**：在静态 `StateGraph` 波次 DAG 之上将复杂域封装为有界只读 Sub-Agent，外层做提案白名单校验、Critic 审计与 HITL 审批，并通过 `runtime/custom_graph_protocol.py` 对齐前端双层步骤追踪与同 ID 流式交付（参考 [enterprise_workflow_hybrid](apps/runtime-service/src/runtime_service/services/enterprise_workflow_hybrid/) 与 [自定义 StateGraph 接入规范](apps/runtime-service/docs/standards/custom-stategraph-integration.md)）。
 - **长程调研 / 沙箱写代码**：用带规划和子智能体委派的 `create_deep_agent`（参考 [dearflow_agent](apps/runtime-service/src/runtime_service/services/dearflow_agent/)）。
 
 ### 2. 第二步：怎么装上下文和记忆？

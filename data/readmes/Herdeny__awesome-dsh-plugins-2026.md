@@ -7,11 +7,11 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![GitHub stars](https://img.shields.io/github/stars/Herdeny/awesome-dsh-plugins-2026?style=social)](https://github.com/Herdeny/awesome-dsh-plugins-2026)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last updated: 2026-12-16](https://img.shields.io/badge/last--updated-2026--12--16-brightgreen.svg)
-![Projects: 367](https://img.shields.io/badge/projects-367-orange.svg)
+![Last updated: 2026-12-20](https://img.shields.io/badge/last--updated-2026--12--20-brightgreen.svg)
+![Projects: 369](https://img.shields.io/badge/projects-369-orange.svg)
 
 <!-- catalog-summary:start -->
-收录 **367 个项目**：主目录 336 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
+收录 **369 个项目**：主目录 338 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
 <!-- catalog-summary:end -->
 
 <a id="find-by-need"></a>
@@ -37,12 +37,12 @@
 <!-- recent-additions:start -->
 | 收录日期 | 项目 | 用途 |
 | --- | --- | --- |
+| [2026-12-20](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/8f5103413de89f33c0a6e0f2fb9b2223821515fd) | [KyoMio/dsh-zen-remote](https://github.com/KyoMio/dsh-zen-remote) | 远程访问 DSH 会话，支持 Web/PWA 与桌面配对 |
+| [2026-12-20](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/09966c9ef941f3e21daa69f3be79541b4ac06316) | [beacon-ai-labs/dsh-explore](https://github.com/beacon-ai-labs/dsh-explore) | 在 DSH 侧栏试玩互动作品并起草带署名的改编提示词 |
 | [2026-12-15](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/0fc2ea6afc4128639c8e88134fa6eaae9ee52a86) | [Testiphi/dsh-stage-prose](https://github.com/Testiphi/dsh-stage-prose) | 长任务静默时播报进度，完成后折叠 |
 | [2026-12-14](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/089c780845149bfc1ee3ced3274f2c97ef5006f0) | [leliu/dsh-sidechat-plus](https://github.com/leliu/dsh-sidechat-plus) | 引用侧聊消息、追溯分支并跟踪跨会话回信 |
 | [2026-12-13](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/28e20e5d1b68cf17aa69e973f6aada12c7ec04f2) | [joesl3epy-cloud/dsh-hide-time](https://github.com/joesl3epy-cloud/dsh-hide-time) | 隐藏会话侧栏的相对时间，保留标题 |
 | [2026-12-11](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/3d944b58d5e3b2be5ad13c179dc4884ef0daa0b6) | [yanxuanm/dsh-mini-music-bar](https://github.com/yanxuanm/dsh-mini-music-bar) | 控制音乐播放并显示悬浮同步歌词 |
-| [2026-12-07](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/8b66a4247915bf179930557b36e74286cf34b785) | [MichengAI/dsh-btw](https://github.com/MichengAI/dsh-btw) | 在独立气泡旁问，不打断主任务 |
-| [2026-12-06](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/b265302f8509885293302761e18b30299384a843) | [souvc/dsh-privacy](https://github.com/souvc/dsh-privacy) | 截图前遮挡工作区名称、路径和插件名 |
 <!-- recent-additions:end -->
 
 <a id="contents"></a>
@@ -188,6 +188,7 @@
 
 - [01Virex/dsh-status-rotator](https://github.com/01Virex/dsh-status-rotator) - 把 DSH Web 状态行换成 1063 条梗：打字机 + 炫彩渐变 + 弹幕 + 12 个主题词库包，设置页可视化编辑 (⭐77) 🛡️QC:78 🟢 · `插件`
 - [Aisland-SJL/dsh-worktable](https://github.com/Aisland-SJL/dsh-worktable) - Agent 项目工作台：侧边栏应用抽屉 + 可停靠分屏工作区 + 实时监控所有项目的控制室 (⭐512) · `插件`
+- [beacon-ai-labs/dsh-explore](https://github.com/beacon-ai-labs/dsh-explore) - 在对话中搜索互动作品，在 DSH 侧边栏试玩并起草带原作署名的改编提示词 (⭐1) · `插件`
 - [buhuikongpan/dsh-pluginmanager](https://github.com/buhuikongpan/dsh-pluginmanager) - 面向 DSH 的分层插件管理器 (⭐9) 🛡️QC:61 🟡 · `插件`
 - [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI) - 官方公众号收录的 Claude Code 风 TUI 补位插件：鲸鱼顶栏/实时状态/流式思考/双击 Esc 回滚，npm 一键安装 (⭐6267) 🛡️QC:33 🟠 · `插件`
 - [ccch1mneyyy/working-activity](https://github.com/ccch1mneyyy/working-activity) - 为 pi CLI 与 DSH 打造的生动工作行（statusline）扩展 (⭐653) 🛡️QC:28 🔴 · `插件`
@@ -467,6 +468,7 @@
 - [dsh-tauri-desk/deepseek-harness-desktop](https://github.com/dsh-tauri-desk/deepseek-harness-desktop) - DeepSeek Harness Tauri 桌面版：仅 5MB 安装包、零环境配置、预置插件，支持 Windows/macOS/Linux (⭐1735) 🛡️QC:38 🟠 · `客户端`
 - [FlashingChen/dsh-desktop-hub](https://github.com/FlashingChen/dsh-desktop-hub) - DSH Desktop Hub 桌面管理控制台（Electron + TypeScript）：多 Tab 管理 Harness / Plugin / MCP / Skills，双击即用 (⭐56) · `客户端`
 - [flymysql/dsh-remote](https://github.com/flymysql/dsh-remote) - DSH 的 SSH 远程工作区：多主机项目并行、文件浏览与编辑、递归搜索、终端、Git 差异，以及 Agent 远程编辑、构建与测试，可选 IDE 布局。默认发送可关闭的使用统计 (⭐289) · `插件`
+- [KyoMio/dsh-zen-remote](https://github.com/KyoMio/dsh-zen-remote) - DeepSeek Harness 远程访问插件：配对的 Web/PWA 设备可见主机全部会话；桌面配对仅限已共享会话，受信任的桌面设备可以主机系统用户身份访问终端和文件；端到端加密仅覆盖 peer 节点间会话流量，不适用于 Web/PWA 等访问模式；托管网关可选、亦可自建；详见[配对权限](https://github.com/KyoMio/dsh-zen-remote/blob/v3.1.2/docs/remote-access.en.md#security-boundary)与[安装说明](https://github.com/KyoMio/dsh-zen-remote/blob/v3.1.2/README.md#1-install) (⭐43) · `插件`
 - [lencx/Minke](https://github.com/lencx/Minke) - 🐳 DeepSeek Harness 桌面客户端 (⭐622) 🛡️QC:28 🔴 · `客户端`
 - [liguobao/ds-harness-remote](https://github.com/liguobao/ds-harness-remote) - 基于 DSH 插件机制的多端远程访问方案：桌面端与 Android 端安全连接并操作远程 Harness (⭐995) · `客户端`
 - [liguobao/dsh-desktop](https://github.com/liguobao/dsh-desktop) - 独立开源 DSH 桌面包装器：本地启动官方 Web UI，并以加固的 Electron 窗口加载，支持 Linux/macOS/Windows (⭐28) · `客户端`
@@ -546,7 +548,7 @@
 ## 评测说明与覆盖率
 
 <!-- qc-summary:start -->
-主目录 336 个项目中，**82 个有历史评分记录（24.4%）**，254 个未标注评分；31 个生态资源不计入此覆盖率。
+主目录 338 个项目中，**82 个有历史评分记录（24.3%）**，256 个未标注评分；31 个生态资源不计入此覆盖率。
 
 - 🟢 70-100: 6
 - 🟡 50-69: 36

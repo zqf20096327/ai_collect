@@ -83,7 +83,6 @@
 - [Fluid Network Studio](https://www.fluidnetworkstudio.com) - Browser-based pipe network solver for water, gas and heat transfer, free for liquid networks up to 50 elements, and gas networks using air at a smaller size, with 41 public verification cases.
 - [HyGeoWorks](https://hygeoworks.com/en/) - Browser and Windows hydraulic, stormwater, and geotechnical tools built in Rust/WASM, with EPA SWMM 5.2 .inp export and 73/73 CC BY 4.0 public benchmarks (FHWA, ACADS, and EPA SWMM 5.2.4).
 
-
 ## Structural Analysis & Design Software
 
 - [SAP2000](https://www.csiamerica.com/products/sap2000) - General-purpose structural analysis and design by Computers and Structures, Inc.
@@ -277,6 +276,7 @@
 - [Oracle Aconex](https://www.oracle.com/construction-engineering/aconex/) - Common data environment for document control on large projects.
 - [Dynamo](https://dynamobim.org/) - Visual programming for Revit and Civil 3D.
 - [BIMvision](https://bimvision.eu/) - Free IFC model viewer.
+- [Open Structural BIM Course](https://github.com/sabaazdn73/open-structural-bim-course) - Open-source course in structural BIM modelling with FreeCAD and Bonsai, with an automatic checker that grades IFC models.
 - [ReviX](https://scorpion30.github.io/revix-for-revit/) - Free Revit add-in (2024-2027) with sheets manager, distributed export, and AI Connection.
 
 ## Reality Capture & Surveying
@@ -326,9 +326,11 @@
 - [Jupyter](https://jupyter.org/) - Interactive notebooks combining code, equations, and results.
 - [Calcs.com](https://calcs.com/) - Cloud structural calculations for beams, columns, and connections, formerly ClearCalcs.
 - [CalcTree](https://www.calctree.com/) - Collaborative engineering calculation documents.
+- [CalcBasis](https://calcbasis.com) - Open-source engineering calculation engine and MCP server for AI agents, with unit checking and standards citations. Threaded fasteners, welds and piping are available; structural steel, pressure vessels and heat exchangers, and loads are marked in progress.
 
 ## Web Calculators
 
+- [CivilCalc India](https://homeauraconstruction.github.io/civilcalc-india/) - Offline material takeoffs, bar bending schedules and bills of quantities in INR.
 - [ComplyOnSite](https://complyonsite.com/tools) - Free UK site tools: HAVS and noise calculators, RAMS builder, EWC code lookup.
 - [PolyCalc](https://www.polycalc.online/beam-calculator) - Free beam, truss and Mohr's circle calculators with diagrams; no signup.
 - [UnitConv](https://unitconv.online/) - Free engineering unit converter for length, area, pressure, energy and more.
@@ -355,6 +357,7 @@
 - [ProofGrit CMT Calculators](https://proofgrit.com/tools) - Free materials testing calculators: ASTM C39, ACI 318, Proctor, sieve, USCS.
 - [Alsaba Cloud Rebar Weight Calculator](https://alsaba.cloud/en/tools/rebar-weight) - Rebar weight per meter for 8-32 mm bars and total weight by count and length.
 - [BuilderCharts](https://buildercharts.com) - US wood-framing calculators and span charts citing their 2024 IRC tables.
+- [RoofEstimateCalc](https://roofestimatecalc.com/) - 20 free US roofing geometry, pitch, snow load & BOM PDF calculators; no signup.
 
 ### Structure Analysis
 
@@ -383,6 +386,7 @@
 - [LinceCAD](https://www.lincecad.com/en/) - Commercial 2D and 3D CAD for Windows and Linux that opens and saves DWG and DXF files natively.
 - [TrueDraft CAD](https://www.truedraftcad.com/) - Open-source (AGPL-3.0) browser-based 2D/3D floor plan CAD with DXF import/export, true-scale vector PDF blueprints, material takeoffs, and 3D OBJ/STL export.
 - [ArchLang](https://archlang.uk/) - Open-source (MIT) text language for floor plans: a plain-text .arch file, written by hand or by an AI assistant, compiles to a dimensioned plan in SVG, DXF or PDF, with a validator that reports what is wrong.
+- [DatumGuard](https://github.com/tjwnsdhfz/datumguard) - Reopens generated DXF floor plans to check wall continuity and room areas.
 
 ## 3D Modelling
 
@@ -400,6 +404,7 @@
 - [Rhino.Inside.Revit](https://www.rhino3d.com/inside/revit/1.0/) - Rhino and Grasshopper inside Revit.
 - [Fint-Revit](https://github.com/QuantumNovice/fint-revit) - Desktop utility that detects installed Revit versions and manages their add-ins.
 - [Grasshopper](https://www.grasshopper3d.com/) - Visual programming environment for Rhino.
+- [Grasshopper Site Ranker](https://github.com/tjwnsdhfz/grasshopper-site-ranker) - Compare housing massing and site coverage in Grasshopper for Rhino 8 on Windows.
 - [OpenSCAD](https://openscad.org/about.html) - Open-source script-based solid 3D CAD modeler for precise, reproducible, and parameterized geometry.
 - [Allplan](https://www.allplan.com/) - BIM software for architecture, structural engineering, precast, and bridge design.
 - [Vectorworks Architect](https://www.vectorworks.net/en-US/architect) - BIM and CAD software for architectural design, documentation, and visualization.

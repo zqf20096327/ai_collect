@@ -56,6 +56,8 @@
    Work with local changes without leaving CodexFlow: review side-by-side diffs, stage precise changes, write commits, pull/fetch/push, inspect branches and worktrees, browse the commit graph, and open commit details with changed files and patch context. It turns agent output into a clean review-to-commit workflow instead of a pile of terminal commands.
 5. **GUI Input for CLI: @Files / @Rules / Images / Drag-and-Drop**
    The input box supports **pasting images (with inline previews)**, dragging **or pasting copied** files/directories, and `@` quick selection for project files/directories. Supports full-screen expansion for crafting long and complex prompts, along with scheduled and repeating messages. **Stash drafts** to pick up in any project, even after a restart, and **switch models and reasoning effort** right in the input box.
+
+   Click `+` to attach files or window details. Type `@` to reference files, project rules, past messages or worktrees, or `@/` to search folders only. With the five built-in agents, use `$` to insert a skill into your draft and `/` to check session status, manage skills or toggle plan mode. Review any changes to approval permissions before switching modes.
 6. **One-Click Resume for History Sessions**
    Compatible with various CLI resume strategies; handles WSL/Windows path differences gracefully. Allows resuming conversations within the app or in an external console with one click. On Windows, new or resumed sessions can run as administrator when needed.
 7. **Engine Completion Notifications**
@@ -93,10 +95,10 @@
 
 ### Environment Preparation
 - Recommended: **Windows 11 + WSL** or **Windows 11 + PowerShell 7**.
-- At least one AI Programming Agent CLI runnable in WSL or PowerShell (for example `codex`, `claude`, `gemini`, `agy`, or `grok`).
+- To install a missing built-in engine, select it in the top bar, review the target and dependencies, then click **Install**. You can use an existing installation right away.
 
 ### WSL Setup Tutorial
-- [Install WSL (Ubuntu) and Codex CLI on Windows](./docs/setup-wsl-codex.en.md)
+- [Set up WSL on Windows and install an AI engine](./docs/setup-wsl-codex.en.md)
 
 ### Installation
 - If a release version is available, download the latest installer from **[Releases](https://github.com/lulu-sk/CodexFlow/releases)**.

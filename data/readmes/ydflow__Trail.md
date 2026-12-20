@@ -4,12 +4,14 @@
   Trail · 研迹
 </h1>
 
+<p align="center"><strong>本地优先的 AI 投研工作台</strong></p>
+
 <p align="center">
-  <strong><a href="#受控-rsi">受控 RSI</a> | <a href="#产品导览">产品导览</a> | <a href="#仓库导航">项目文档</a> | <a href="docs/ROADMAP.zh-CN.md">路线图</a></strong>
+  <strong><a href="#离线体验">离线体验</a> · <a href="#接入自己的模型">接入模型</a> · <a href="#受控-rsi">受控 RSI</a> · <a href="#产品导览">产品导览</a> · <a href="#仓库导航">项目文档</a> · <a href="docs/ROADMAP.zh-CN.md">路线图</a></strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydflow/Trail/releases/tag/v2.0.0-windows"><img src="https://img.shields.io/badge/release-v2.0.0-0d8468?style=flat-square&amp;logo=github&amp;logoColor=white" alt="研迹 v2.0.0 正式版" /></a>
+  <a href="https://github.com/ydflow/Trail/releases/tag/v2.0.1-windows"><img src="https://img.shields.io/badge/release-v2.0.1-0d8468?style=flat-square&amp;logo=github&amp;logoColor=white" alt="研迹 v2.0.1 正式版" /></a>
   <a href="https://github.com/ydflow/Trail/actions/workflows/pr.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydflow/Trail/pr.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="main 分支 CI 状态" /></a>
   <a href="#系统架构"><img src="https://img.shields.io/badge/Electron-39.8.9-267b99?style=flat-square&amp;logo=electron&amp;logoColor=9fe6f6" alt="Electron 39.8.9" /></a>
   <a href="#验证改动"><img src="https://img.shields.io/badge/TypeScript-5.9.3-3178c6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9.3" /></a>
@@ -18,15 +20,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydflow/Trail/releases/download/v2.0.0-windows/Trail-2.0.0-windows-x64-setup.exe"><img src="docs/assets/readme-v2/download-setup.svg" width="140" alt="下载 Windows x64 安装版" /></a>&nbsp;
-  <a href="https://github.com/ydflow/Trail/releases/download/v2.0.0-windows/Trail-2.0.0-windows-x64-portable.exe"><img src="docs/assets/readme-v2/download-portable.svg" width="140" alt="下载 Windows x64 便携版" /></a>
+  <a href="https://github.com/ydflow/Trail/releases/download/v2.0.1-windows/Trail-2.0.1-windows-x64-setup.exe"><img src="docs/assets/readme-v2/download-setup.svg" width="140" alt="下载 Windows x64 安装版" /></a>&nbsp;
+  <a href="https://github.com/ydflow/Trail/releases/download/v2.0.1-windows/Trail-2.0.1-windows-x64-portable.exe"><img src="docs/assets/readme-v2/download-portable.svg" width="140" alt="下载 Windows x64 便携版" /></a>
 </p>
 
 <p align="center">
-  <sub><a href="#离线体验">离线体验</a> &nbsp;·&nbsp; <a href="#安装与校验">安装与校验</a> &nbsp;│&nbsp; <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.tr.md">Türkçe</a></sub>
+  <sub><a href="#安装与校验">安装与校验</a> &nbsp;·&nbsp; <a href="#从源码运行">从源码运行</a> &nbsp;│&nbsp; <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.tr.md">Türkçe</a></sub>
 </p>
 
-**Trail · 研迹** 是一款[本地优先](#数据与权限)的 AI 投研工作台。研究者可以回到财报原文核对数字，追踪每次判断的变化。投研 Agent 则在[隔离实验](#评测与验证)里，根据一次次漏查和误判，提出并检验新的取证方法。
+**Trail · 研迹** 把 A 股财报、AI 分析和判断记录放在一起。导入 PDF 后，可以按披露时间查原文、复算同比，也可以[接入自己的模型](#接入自己的模型)检查结论遗漏了哪些证据。研究档案[保存在本机](#数据与权限)。
+
+**合同负债下降 32%，就能说明需求走弱吗？** [离线案例](#离线体验)里，现金流量表显示销售收现反而增长了 6%。无需账号或 API Key，就能核对两张报表、查看判断如何修订，再到[受控 RSI 实验](#受控-rsi)中验证这套核查方法能否用于其他公司。
 
 <p align="center">
   <a href="https://ydflow.github.io/Trail/trail-2.0.mp4"><img src="docs/assets/readme-v2/trail-2.0-motion.webp" width="960" alt="点击观看研迹 2.0 宣传片《开发集 8/8，为什么没通过？》" /></a>
@@ -102,24 +106,81 @@
 - **v3** 补入销售收现后，暂缓这两项判断。公司整体收到的现金无法回答某个经销商是否按期打款。
 - **下次复核** 把约定账期与实际打款日期逐笔对照，再核查渠道库存、批价和终端销量。
 
+## 接入自己的模型
+
+在 [Windows 2.0.1 正式版](#安装与校验)或[源码工作台](#从源码运行)中打开 **设置 → 模型服务**。支持 **OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini** 四种协议。
+
+1. **填写连接信息。** 选用 8 个预设之一，只需填入 API Key。自定义接口请点「添加供应商」，填写 Base URL 和 API Key。
+2. **获取模型。** 在密钥框按 Enter 或点「获取模型」，按名称或 ID 搜索并勾选。没有模型目录时可「手动添加」。
+3. **保存选择。** 指定默认模型，点「保存并使用」。新增供应商时也可以选「保留当前默认模型」，再点「仅保存」。
+
+**财报决策模型**可以单独选择。在同一页点「一键下载并启用」安装本机 MiniLM，免装 Python。也可以配置 LingDT、Zev-1、Jev、OpenAI Decisions 或云端重排序服务。新研究附上原件时会采用已选模型，可在计划里临时更改。[查看配置与权限](docs/evidence/local-filing-decisions.md)
+
+[![添加供应商窗口。已从 68 个候选模型中选中两个，并在底部指定默认模型。](docs/screenshots/model-services-2026-12-20/narrow-editor.png)](docs/screenshots/model-services-2026-12-20/narrow-editor.png)
+
+*本机模拟网关返回了 68 个可选的对话模型。图中选了两个，底部指定了默认模型。点击截图可查看原图。*
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/model-services-2026-12-20/model-services.png"><img src="docs/screenshots/model-services-2026-12-20/model-services.png" alt="模型服务主页上的两个已保存模型和八个供应商预设" /></a>
+      <br /><strong>在卡片上切换</strong><br />点击模型名即可设为默认，无需再填密钥。
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/model-services-2026-12-20/picker.png"><img src="docs/screenshots/model-services-2026-12-20/picker.png" alt="按供应商分组的模型菜单，当前模型旁有勾选标记" /></a>
+      <br /><strong>用键盘搜索</strong><br />在助手或设置里输入供应商名和模型名，用方向键选择，按 Enter 确认。
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>查看高级设置与深色模式</strong></summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/model-services-2026-12-20/advanced.png"><img src="docs/screenshots/model-services-2026-12-20/advanced.png" alt="单个模型的协议、上下文窗口、输出上限和推理能力" /></a>
+      <br /><strong>为模型指定协议</strong><br />同一网关下，每个模型都可以使用不同的协议和上下文窗口。
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/model-services-2026-12-20/dark-list.png"><img src="docs/screenshots/model-services-2026-12-20/dark-list.png" alt="深色模式下，目录有两千多个对话模型" /></a>
+      <br /><strong>筛选大型目录</strong><br />用空格分隔关键词。「全选结果」只影响匹配项，刷新时保留已选模型。
+    </td>
+  </tr>
+</table>
+
+</details>
+
+**哪些操作可能计费？** 「获取模型」只查询目录。「检测协议」和「测试已选」会在确认后发送简短请求，供应商可能计费。用外部模型复核研究时，还需单独[确认发送的资料](#哪些操作会访问外部服务)。
+
+[模型接入与故障排查](docs/model-services.zh-CN.md) · [协议对照](docs/model-services.zh-CN.md#协议和测试) · [实机截图记录](docs/screenshots/README.md#model-services)
+
 ## 用自己的财报做研究
 
-从当前源码构建时，可以在离线示例里点 **「用我的股票试一次」**。新草稿只带入可编辑的问题，需要自己选择证券、资料和截止时间。已有草稿时，点 **「继续我的草稿」** 回到原来的内容。
+在离线示例里点 **「用我的股票试一次」**。新草稿只带入可编辑的问题，需要自己选择证券、资料和截止时间。已有草稿时，点 **「继续我的草稿」** 回到原来的内容。
 
 在研究台右上角点数据来源，打开「数据与连接」。即使已有行情、档案或模型配置，也可以选择「进入离线演示」。演示助手只使用内置案例，可以直接问「最大的风险是什么？」并点击回答中的编号核对依据。选「退出离线演示」可返回自己的工作台。
 
 ### 离线演示导览
 
-从当前源码构建 2.0 桌面程序时，使用启动参数 `--trail-showcase` 可以打开 25 个可交互的示例画面。演示使用虚构的行情、财报、模型和实验结果。不会下单、发布真实方法或更改账户权限。演示中的选择在当前窗口内保留，重新加载后重置。启动参数不会切换或清空数据目录。
+Windows 上使用当前主线的 2.0 构建时，双击 `start-trail.cmd`，选择 **宣传演示**（按 1）或 **我的工作台**（按 2）。按 Esc 退出。也可用 `start-trail.cmd --trail-showcase` 或 `start-trail.cmd --workspace` 直接进入相应模式。
+
+启动器将演示和工作台分别放在 `%LOCALAPPDATA%\研迹2.0-宣传演示` 和 `%LOCALAPPDATA%\研迹2.0`。两个入口使用同一套构建。演示不继承工作台的模型密钥、服务配置或命令行工具路径。原有的 `--milvus` 命令保留服务启动流程及原数据目录。
+
+演示提供 25 个可交互的示例画面，使用虚构的行情、财报、模型和实验结果。不会下单、发布真实方法或更改账户权限。演示中的选择在当前窗口内保留，重新加载后重置。绕过启动器直接给 Electron 主进程传 `--trail-showcase` 只会切换界面，不会隔离数据目录。
 
 - **完成一次研究**　按 Ctrl + N，预览计划，查看「模型与资料权限」，返回后开始研究。可暂停、继续或点「多跳取证」查看补查路径。在「反证与裁决」打开报告，按引用编号核对两期原文。把「最多检索」改为 6 次，可演练预算不足、追加重试和保留部分报告。
 - **复核判断**　在报告中打开「版本对比」，逐条采纳或保留判断，保存后查看跟踪计划。在判断图谱中点证据卡可回到原文。
 - **比较公司**　在「机会发现」选择两到三家公司，进入对比，点证券名打开证券工作台。在日 K 图拖选区间，或用日期选项切换。进入「投资组合」可调节冲击幅度，查看模拟调仓的影响。
 - **验证研究方法**　从「补查对比」提炼经验，进入自进化实验室，切换组合搜索、协方差适应与对照评测。独立评测采用固定案例，能模拟审核、灰度应用和回滚。
 
-按 Alt + ← 返回上一步，点「研究台」回到首页。要使用自己的数据，请从首页右上角「离线演示」中选择「用我的股票试一次」，进入常规工作台。
+按 Alt + ← 返回上一步，点「研究台」回到首页。要打开个人数据，请重新运行启动器并选择「我的工作台」。演示窗口中的「用我的股票试一次」仍使用演示目录。
 
 ### 使用自己的资料
+
+需要在线行情时，在「我的工作台 → 设置 → 连接」中保存或替换 Tushare Pro 的 Token。保存后连接会停用。点击「测试并启用」会用已保存的 Token 查询 600519.SH 的最近收盘价，成功后启用，失败时保持停用。自选股优先使用本机沪深目录中的中文名，目录缺失时可使用内置的常用股票名称。切换数据源不会删除本机目录。
+
+在「新研究」中点 `@` 更新沪深目录，按证券简称、公司全称片段或六位代码选股。研究计划中可只保留 Tushare 支持的项目。沪深报价是日线收盘数据，公告、分钟行情等权限独立，核对引用时使用报告留存的快照。
 
 1. **定问题。** 点「新研究」，选择沪深证券。可以从这个问题开始。
    > 只用截至指定日期已披露的材料，核对本期与上年同期的合同负债和销售收现。请给出页码、单位和同比算式，并列出判断经销商是否延迟付款还缺哪些资料。
@@ -133,6 +194,7 @@
 
 | 研究者的问题 | 在研迹里怎么做 |
 | --- | --- |
+| 能用自己的模型复核报告吗？ | 在[模型服务](#接入自己的模型)选择供应商和默认模型，在研究计划中为需要的角色选择模型，预览本次发送内容后授权。 |
 | 下次怎么避免漏查？ | 从「补查对比」提炼方法，在[经验库](packages/ui/src/components/learning/MethodLibrary.tsx)预览适用条件，进入[自进化实验室](packages/ui/src/components/evolution/Lab.tsx)比较不同版本。 |
 | 哪些自选股也有这种背离？ | 在「机会发现」输入「合同负债下降、销售收现增长」，核对[命中条件和缺失原因](packages/ui/src/components/markets/StatementStudy.tsx)。还可使用 [17 项策略筛选规则](packages/shared/src/screening/strategies.ts)。 |
 | 哪几家公司可以直接比较？ | 在同一截止时刻对齐[合同负债、销售收现、营收、净利润和经营现金流](packages/core/src/statement-study.ts)，检查币种、期间和报表口径。 |
@@ -183,7 +245,7 @@
 
 1. **把问题转成计划。** [规划器](packages/shared/src/research/planner.ts)把策略映射到技能和取数能力。快查最多选三项，标准研究按策略展开，争议深研适合分别核对几种解释。开始前可以调整资料范围、时间、检索次数和分析预算。
 2. **按时点取数。** [数据路由](packages/shared/src/providers/router.ts)按能力选择可用来源。[时点过滤](packages/shared/src/research/as-of.ts)检查资料当时是否已经公开。指定历史时点后，无法核实时间的材料会被排除。
-3. **查原文并找反证。** 默认用 SQLite FTS5 和 BM25 检索本地财报。另行配置本机 ONNX 重排模型后，可选单轮或[多跳检索](packages/shared/src/retrieval/path.ts)。每轮最多取 6 个候选，多跳最多调用本地模型 3 次。
+3. **查原文并找反证。** 默认用 SQLite FTS5 和 BM25 检索本地财报。选用决策模型后可做单轮或[多跳检索](packages/shared/src/retrieval/path.ts)。每轮最多取 6 个候选，多跳最多打分 3 次。
 4. **复算可验证的数字。** [复算器](packages/shared/src/research/recalculation.ts)使用 BigInt 定点计算，统一元、千元、万元和亿元。计算变动率前先核对标的、币种、指标、期间和口径。分母为零或资料不全时，明确标为证据不足。
 5. **保存结果与分歧。** [研究服务](packages/shared/src/research/service.ts)记录工具执行结果、来源和报告。进入[判断复核](packages/shared/src/research/review.ts)后，研究者可以保留原判断或形成新版本，回看每一次修改的理由。
 
@@ -197,7 +259,7 @@
 
 两路独立读取原件，共享同一份时间和调用预算。预算不足以完成两路时保留首轮结果。可在「补查对比」返回原页，在「反证与裁决」查看分歧、撤回解释或放弃补查结果。变更另存报告版本。
 
-[本地模型准备与复现步骤](docs/evidence/local-filing-decisions.md) · [原件解析](packages/shared/src/filings/pdf.ts) · [数字核验](packages/shared/src/research/verification.ts)
+[决策模型配置与复现步骤](docs/evidence/local-filing-decisions.md) · [原件解析](packages/shared/src/filings/pdf.ts) · [数字核验](packages/shared/src/research/verification.ts)
 
 </details>
 
@@ -234,6 +296,8 @@
 ### 哪些操作会访问外部服务
 
 - **获取行情与公告。** [长桥](docs/longbridge-auth.zh-CN.md)或 [Tushare](packages/shared/src/providers/tushare/adapter.ts) 接收证券代码与查询参数。核对源时间，区分日线快照、上次行情和新报价。通过 Tushare 查找公告时，下载 PDF 前还需确认原件来源 `static.cninfo.com.cn`。
+- **获取和测试模型。** 「获取模型」会向所填服务地址发送带凭据的目录请求。请先核对地址。「检测协议」和「测试已选」发送固定的简短提示，不附带研究资料。
+- **财报决策模型。** 下载 MiniLM 会连接 Hugging Face，失败时尝试 HF Mirror。安装后可离线使用。选择云端决策模型时，每次检索开始前需要确认发送问题、检索词和所选文件中的原文片段。
 - **调用外部模型。** 研究计划可以为财务分析、行情核对、公告与事件、报告分析分别选择本地规则或兼容模型。点「预览发送内容」，确认本次发送的问题全文、标的、时点和公开资料片段。**插入问题的附件文字也会发送。** 日常助手对话使用外部模型时，请同样在提问前移除敏感信息。
 - **启用追踪与记忆服务。** [Langfuse](docs/langfuse-tracing.zh-CN.md) 默认关闭。[研究记忆服务](docs/mem0-research-memory.md)需单独配置。启用前检查服务地址、隐私级别和保存策略。
 
@@ -322,7 +386,7 @@ console.log(result.checks)
 
 [实验协议与离线复算](docs/benchmarks/evidence/2026-10-19/README.md) · [30 对原始耗时](docs/benchmarks/evidence/2026-10-19/pairs.csv) · [逐次执行记录](docs/benchmarks/evidence/2026-10-19/trials.jsonl)
 
-### 2.0 正式版验证记录
+### 2.0.0 正式版验证记录
 
 | 验证项目 | 可查证的内容 |
 | --- | --- |
@@ -349,32 +413,41 @@ console.log(result.checks)
 
 | Windows x64 | 适用场景与启动方式 |
 | --- | --- |
-| [下载 2.0.0 安装版](https://github.com/ydflow/Trail/releases/download/v2.0.0-windows/Trail-2.0.0-windows-x64-setup.exe) | 适合日常使用。安装后从开始菜单打开 **Trail 2** |
-| [下载 2.0.0 便携版](https://github.com/ydflow/Trail/releases/download/v2.0.0-windows/Trail-2.0.0-windows-x64-portable.exe) | 免安装试用。双击下载的便携版程序 |
+| [下载 2.0.1 安装版](https://github.com/ydflow/Trail/releases/download/v2.0.1-windows/Trail-2.0.1-windows-x64-setup.exe) | 适合日常使用。安装后从开始菜单打开 **Trail 2** |
+| [下载 2.0.1 便携版](https://github.com/ydflow/Trail/releases/download/v2.0.1-windows/Trail-2.0.1-windows-x64-portable.exe) | 免安装试用。双击下载的便携版程序 |
 
-两个文件均未签名。请从[正式发布页](https://github.com/ydflow/Trail/releases/tag/v2.0.0-windows)下载，在下载目录打开 PowerShell，计算文件哈希，与 [SHA256SUMS.txt](https://github.com/ydflow/Trail/releases/download/v2.0.0-windows/SHA256SUMS.txt) 的同名条目比对。使用便携版时将文件名中的 `setup` 改为 `portable`。
+两个文件均未签名。请从[正式发布页](https://github.com/ydflow/Trail/releases/tag/v2.0.1-windows)下载，在下载目录打开 PowerShell，计算文件哈希，与 [SHA256SUMS.txt](https://github.com/ydflow/Trail/releases/download/v2.0.1-windows/SHA256SUMS.txt) 的同名条目比对。使用便携版时将文件名中的 `setup` 改为 `portable`。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Trail-2.0.0-windows-x64-setup.exe
+Get-FileHash -Algorithm SHA256 .\Trail-2.0.1-windows-x64-setup.exe
 ```
 
-- **档案与升级**　安装版与便携版共用 `%APPDATA%\Trail 2\profile-v2`。切换前先退出程序。2.0 正式版可与 Beta 和旧版并存，旧档案不会自动迁入。升级前先备份自己的档案。
-- **模型与行情**　Windows 版内置 Pi，提供 DeepSeek、通义千问、Kimi 和智谱的 [8 个模型选项](scripts/windows-pi/llm-presets.json)。长桥需要另行安装 CLI 并完成[授权](docs/longbridge-auth.zh-CN.md)。只体验离线案例可以跳过这些设置。
-- **核对版本**　在「关于」中查看版本、通道和源码提交，与 [BUILDINFO.json](https://github.com/ydflow/Trail/releases/download/v2.0.0-windows/BUILDINFO.json) 对照。左下角「返回旧版」可切换到经典界面。
+- **进入全屏助手**　新档案首次打开时，点右上角「离线演示」→「退出离线演示」。在研迹助手中点「放大」，输入 `/` 选择研究指令。
+- **档案与升级**　安装版与便携版沿用 2.0.0 的 `%APPDATA%\Trail 2\profile-v2`。切换前先退出程序。2.0 正式版可与 Beta 和旧版并存，旧档案不会自动迁入。升级前先备份自己的档案。
+- **模型与行情**　Windows 2.0.1 发布包内置 Pi，可在设置中接入自己的模型和 Tushare。长桥需要另行安装 CLI 并完成[授权](docs/longbridge-auth.zh-CN.md)。只体验离线案例可以跳过这些设置。
+- **核对版本**　在「关于」中查看版本、通道和源码提交，与 [BUILDINFO.json](https://github.com/ydflow/Trail/releases/download/v2.0.1-windows/BUILDINFO.json) 对照。左下角「返回旧版」可切换到经典界面。
 
 ## 从源码运行
 
-在 Windows x64 上准备 Git、Node.js 24 和 Bun 1.4.2。以下 PowerShell 命令检出正式版标签，使用本地模式启动 2.0 工作台。参与开发时可省略 `--branch v2.0.0-windows`，使用默认分支。
+在 Windows x64 上准备 Git、Node.js 24 和 Bun 1.4.2。在 PowerShell 中运行以下命令。如果已有源码，请在仓库根目录从 `bun install` 开始。复现正式版时可在克隆命令中加上 `--branch v2.0.1-windows`。
 
 ```powershell
-git clone --branch v2.0.0-windows https://github.com/ydflow/Trail.git
+git clone https://github.com/ydflow/Trail.git
 Set-Location Trail
 bun install --frozen-lockfile
 $env:TRAIL_DESK_V2 = '1'
-$env:FINAGENT_AGENT_PROVIDER = 'local'
 bun run build
 .\start-trail.cmd
 ```
+
+选择 **「宣传演示」** 可离线体验，选择 **「我的工作台」** 才能使用自己的资料与[模型服务](#接入自己的模型)。若工作台显示「本地模式」，先退出应用，再在同一个 PowerShell 窗口执行以下命令。
+
+```powershell
+$env:FINAGENT_AGENT_PROVIDER = 'pi-runtime'
+.\start-trail.cmd --workspace
+```
+
+要保留此设置，可在 `%LOCALAPPDATA%\研迹2.0\trail.env` 中设置 `FINAGENT_AGENT_PROVIDER=pi-runtime`。当前终端的同名环境变量优先。API Key 在界面中填写，切勿写入仓库。[启动选项和排查步骤](docs/model-services.zh-CN.md#配置和故障排查)
 
 ### 验证改动
 
@@ -393,17 +466,17 @@ bun run test:unit
 <details>
 <summary><strong>在本机打包 Windows 正式版</strong></summary>
 
-使用干净的 `v2.0.0-windows` 工作区，在安装依赖后执行以下命令。输出目录为 `dist/windows-v2.0.0`。冒烟测试启动解包后的应用并使用独立测试档案。
+使用干净的 `v2.0.1-windows` 工作区，在安装依赖后执行以下命令。输出目录为 `dist/windows-v2.0.1`。冒烟测试启动解包后的应用并使用独立测试档案。
 
 ```powershell
 $env:TRAIL_DESK_V2 = '1'
 bun run build
 bun run --cwd apps/electron build:extension
 node scripts/package-windows.cjs
-node apps/electron/e2e/windows-package-smoke.mjs "dist/windows-v2.0.0/win-unpacked/Trail 2.exe"
+node apps/electron/e2e/windows-package-smoke.mjs "dist/windows-v2.0.1/win-unpacked/Trail 2.exe"
 ```
 
-[Windows 构建说明](docs/releases/v2.0.0-windows.md) · [打包脚本](scripts/package-windows.cjs) · [启动与档案配置](scripts/windows-entry.cjs)
+[Windows 构建说明](docs/releases/v2.0.1-windows.md) · [打包脚本](scripts/package-windows.cjs) · [启动与档案配置](scripts/windows-entry.cjs)
 
 </details>
 
@@ -412,6 +485,7 @@ node apps/electron/e2e/windows-package-smoke.mjs "dist/windows-v2.0.0/win-unpack
 | 想了解或修改的部分 | 代码入口 | 相关文档 |
 | --- | --- | --- |
 | 研究台、报告与图表 | [桌面界面](packages/ui/src/components/layout/desktop/) · [语言资源](packages/i18n/) | [界面规范](docs/UI-SYSTEM.zh-CN.md) · [国际化](docs/I18N.md) |
+| 模型接入与切换 | [供应商设置](packages/ui/src/components/settings/ModelsTab.tsx) · [协议与目录](apps/electron/src/main/modelApi.ts) · [凭据存储](apps/electron/src/main/credentialStore.ts) | [接入指南](docs/model-services.zh-CN.md) · [四种协议的桌面测试](apps/electron/e2e/model-services.mjs) |
 | 进程通信与会话 | [Electron](apps/electron/src/) · [内核](packages/shared/src/kernel/) | [中文架构说明](docs/architecture.zh-CN.md) · [API](docs/api-reference.md) |
 | 数据接入与工具扩展 | [数据源](packages/shared/src/providers/) · [Pi 扩展](packages/pi-extension/) · [技能管理](packages/skill-hub/) | [长桥技能接入](docs/longbridge-skill-setup.zh-CN.md) · [能力覆盖矩阵](docs/provider-coverage-matrix.md) |
 | 财报取证与研究执行 | [财报](packages/shared/src/filings/) · [检索](packages/shared/src/retrieval/) · [研究](packages/shared/src/research/) | [本机取证](docs/evidence/local-filing-decisions.md) · [任务恢复](docs/research-recovery.md) |
@@ -440,4 +514,4 @@ node apps/electron/e2e/windows-package-smoke.mjs "dist/windows-v2.0.0/win-unpack
 
 研迹用于整理和核验研究资料。示例、模型输出与情景测算均不构成投资建议。使用前请回到原始披露文件与数据源核实。
 
-<p align="center"><a href="#受控-rsi">回到 RSI 实验</a> · <a href="#离线体验">离线示例</a> · <a href="https://github.com/ydflow/Trail/releases/tag/v2.0.0-windows">下载 Trail 2</a></p>
+<p align="center"><a href="#受控-rsi">回到 RSI 实验</a> · <a href="#离线体验">离线示例</a> · <a href="https://github.com/ydflow/Trail/releases/tag/v2.0.1-windows">下载 Trail 2</a></p>

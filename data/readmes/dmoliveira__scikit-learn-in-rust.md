@@ -287,6 +287,7 @@ dense and CSR inputs and support `partial_fit`.
 
 `IsolationForest` runs in the default build on dense or sparse data.
 Try [a missing reading that becomes an outlier](examples/anomaly_forest.md#can-a-missing-reading-be-an-outlier).
+Use `max_features` to [sample columns once per tree](examples/anomaly_forest.md#which-columns-can-each-tree-use).
 `RandomTreesEmbedding` also runs in the default build. Trace
 [which tree and leaf produced a column](examples/anomaly_forest.md#which-tree-owns-column-three)
 with `get_feature_names_out()`. Choose `sparse_output=False` for dense NumPy output.
@@ -330,10 +331,31 @@ Both require `alpha > 0` and report `n_iter_`, `dual_gap_` and `converged_`.
 For `ElasticNet(l1_ratio=0)`, the equivalent ridge penalty is `alpha * n_samples`
 because the two estimators scale the squared error differently.
 
-`LogisticRegression` fits binary and multiclass models on dense or CSR data
-with L-BFGS. Set `alpha` for L2 regularization (equivalently `1 / C`).
-Sample weights and `class_weight="balanced"` are supported. See the
-[held-out Iris comparison](tests/test_linear_model.py).
+`LogisticRegression` fits binary and multiclass models on dense or CSR data.
+Set `alpha` (equivalently `1 / C`) for the penalty strength. In Python, use
+`l1_ratio=0` for L2, `l1_ratio=1` for L1 or a fraction for elastic net.
+Rust callers can pass the ratio to `fit_elastic`. The intercept stays free.
+With `solver="auto"`, a positive L1 penalty selects orthant-wise L-BFGS
+(`solver_="owl-qn"`); all other fits use L-BFGS. Explicit `solver="lbfgs"`
+requires zero L1 strength. See the [weighted fits and held-out Iris comparison](tests/test_linear_model.py).
+
+When refitting on the same features, set `warm_start=True` to start from
+the previous `coef_` and, if enabled, `intercept_`. For example:
+
+```python
+from sklearn_rust import LogisticRegression
+
+X, y = [[-2.], [-1.], [1.], [2.]], [0, 0, 1, 1]
+model = LogisticRegression(warm_start=True).fit(X, y)
+model.set_params(alpha=1.1).fit(X, y)
+```
+
+Rust callers can pass `Some((model.weight_matrix(), model.intercept_vec()))`
+to `fit_from`. Both APIs recompute the weights, objective and gradient
+and start with empty optimizer history. Keep the feature order and number
+of classes fixed. Coefficient rows follow sorted class positions, even
+when the labels change. Set `warm_start=False` to start over.
+[Compare cold and warm fits on Breast Cancer and Digits](docs/research/logistic-refit.md).
 
 `LogisticRegressionCV` tunes penalties and L1 ratios on stratified folds by default.
 Each path warm-starts the next fit and shares the dense or CSR matrix
@@ -501,9 +523,12 @@ by AIC or BIC. [Sign changes, interpolation and selection checks →](tests/lars
 `QuantileRegressor` estimates a conditional percentile. For example,
 `.with_quantile(0.9)` charges nine times as much for underprediction as
 for overprediction. Set `alpha` to penalize the absolute slopes. The solver
-works directly on weighted dense or CSR rows, using a small dense matrix
-for the active coefficients. Compare `objective` with `y.dot(&fit.dual)`
-to check the fit. [Dual certificates and sparse examples →](tests/quantile.rs)
+works directly on weighted dense or CSR rows. If `fit_intercept` is
+false and each row selects at most one group with a unit indicator,
+each slope has its own weighted quantile problem. Rust solves these
+independently. Other designs use a dense matrix for the active coefficients.
+Compare `objective` with `y.dot(&fit.dual)` to check the fit.
+[Dual certificates and sparse examples →](tests/quantile.rs)
 
 `HuberRegressor` fits slopes and a noise scale together. A residual beyond
 `epsilon * scale` has bounded influence on the gradient. At each trial
@@ -890,6 +915,24 @@ give the vocabulary just one column. [Which word wins?](docs/vocabulary.md)
 Pass the fitted count vectorizer's `get_feature_names_out()` to
 `TfidfTransformer.get_feature_names_out()` to keep the terms as labels.
 [Check the vocabulary order →](tests/test_text.py)
+
+For repeated searches, **index the document counts once**. This Rust
+extension to `TfidfTransformer` returns only the requested scores and
+document rows, in descending score order. Earlier rows win ties.
+
+```python
+from sklearn_rust import CountVectorizer, TfidfTransformer
+
+counts = CountVectorizer(sparse_output=True)
+docs = counts.fit_transform(["rose soil", "rose garden", "goal ball"])
+index = TfidfTransformer(sublinear_tf=True).fit_index(docs)
+scores, rows = index.top_k(counts.transform(["rose", "unseen"]), k=2)
+print(rows.tolist())  # [[0, 1], [0, 1]]
+```
+
+The second query has no matches, so both scores are zero. Keep the
+fitted vectorizer with the index. See [the SciFact comparison](docs/research/scifact-postings.md)
+for build time, memory and a partial-sort baseline.
 
 `TfidfTransformer`, `BernoulliNB`, `MultinomialNB` and `ComplementNB` accept
 sparse inputs directly. Discrete Bayes models use nonnegative scalar

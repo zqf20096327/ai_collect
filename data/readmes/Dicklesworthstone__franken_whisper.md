@@ -1503,6 +1503,5 @@ franken_whisper transcribe [OPTIONS]
 | `--entropy-threshold <F>` | — | Entropy threshold for fallback |
 | `--logprob-threshold <F>` | — | Log-probability threshold |
 | `--no-speech-threshold <F>` | — | No-speech probability threshold |
-| `--max-context <N>` | — | Show each 30 s window up to N tokens of the text before it (`-1`: as many as fit). Off by default on the native engine, where it makes repeated phrases more likely; `0` also drops `--prompt` |
-| `--max-segment-length <N>` | — | Max segment length (characters) |
-| `--no-timestamps` | `false` |
+| `--max-context <N>` | — | Show each 30 s window up to N tokens of the text before it (`-1`: as many as fit). Off by default on the native engine, where it makes repeated phrases more likely, and a recording that opens with noise can lose everything after it to one repeated tag; `0` also drops `--prompt` |
+| `--max-seg

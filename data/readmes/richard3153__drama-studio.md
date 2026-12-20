@@ -339,6 +339,91 @@ identical twins, repeated person, extra person with the same look`。
 
 ---
 
+## 本轮（#330，2026-12-20）P18 ep5 整集重跑：质检判据五处纠偏，首帧 20/20
+
+「全部重跑一遍」之后用户又说「一直在报错」。先定位"报错"是什么：浏览器 console 无 error、`/api/` 无 4xx/5xx、`tasks` 表无 failed、ComfyUI 正在正常占卡 —— **用户看到的是分镜卡上的红字「质检不通过」**。
+
+首帧重出后通过率从 16 pass 掉到 10 pass，逐镜读 `qc_note` 拆成两类：
+
+| 类别 | 镜 | 处置 |
+|---|---|---|
+| 真缺陷（6） | s6 手指畸形、s11 罗盘没入画+服装漂移、s13 灯像海报、s14 内容不符、s16 分格拼版、s17 服装漂移 | 改措辞后逐镜重出 |
+| 判据误杀（4） | s5 空镜被判 3D + 景别、s7/s8 灯与骨头算多余物、s12 尸体当活人 | 改判据 |
+
+判据纠偏（`frame_qc.py` 五处）：
+
+- **多余物词根匹配**：2-gram 落空后按共享实字放过（"骨头"↔"白骨"）→ s8 当场 pass。
+- **照明白名单**：火把/油灯/灯笼/蜡烛/烛台/灯台/火盆/壁灯/提灯/马灯不算多余物（场景卡本就写着 dim flickering torchlight）。
+- **空镜尸体**：卡片正文含尸体类词 + 画面 1 人 → 放过（VL 对死人常只描述"一张脸"）。
+- **空镜不做画风判死**：空景没有皮肤/织物参照，暖光冷调的写实空镜被判 3D 是常态。
+- **空镜景别容差 2 档**：空镜没有人物当身高尺，VL 判景别只能凭纵深猜。
+
+另外把服装措辞改成显式正向（`medium grey, clearly lighter than black, long sleeves` / `pure black, not grey, not skinny`），并给全部首帧提示词加 `single continuous frame, no panel borders, no split screen, no collage` 治拼版。
+
+还发现一个真 bug：**空镜模板会吃掉工具主语**。s7 卡片「铁锹挖出半截发黑白骨」落到提示词只剩 `half-bone emerges from earth`，铁锹和"挖"整个消失，画面自然是一根静物白骨。本轮用定点文案补强绕过，模板层通用修法记入待办。
+
+结果：首帧 **20/20 pass**（`docs/screenshots/p18_ep5_firstframes_sheet.png`），随后清空 `video_path` 跑 `batch-videos {"with_end_frame":true}`（task 2007）→ `export-final` 出成片。
+
+**首帧 cfg 1.0 → 2.5**：用户指出 s2「图多了一只手」。查证发现负向词（`extra fingers, fused fingers, malformed hands…`）虽已写进 `negative_for()`，但首帧模板 `KSampler.cfg = 1.0` —— ComfyUI 在 cfg==1 时不算 unconditional 分支，**正负条件不做差，负向词一个都没进采样**，唯一渠道是 `NAGuidance`（治质感不治手指）。改 `cfg=2.5` 后 `/history` 证实 `KSampler.cfg = 2.5`；s4 从"四指挤成一坨"变成五指结构清楚，s2 畸形手消失，代价是 s2 构图从半身退成全景。耗时 124–162 s/镜（cfg=1 时约 85–90 s）。
+
+另记一个判据盲区：`hand_qc.py` 的 MediaPipe 21 点只测指骨比与指序，测不出"指缝粘连/多指融合"（s2 被拟合成正常骨架），手掌正对镜头时还会直接检不出（s4）。
+
+完整过程：`docs/smoke_p18_ep5_rerun.md`。
+
+---
+
+## 本轮（#329，2026-12-20）分镜"各演各的"：承接 / 因果 / 像素约束三层修复
+
+P18 成片被用户判为「**所有的分镜完全没有关联性，各自演各自的，没有承接，完全不知道发生了什么**」。逐字段读库后确认是三层同时缺失：
+
+| 层 | 实证（修前） | 做法 | 修后实测 |
+|---|---|---|---|
+| 承接文案 | 20 镜 `continuity_guidance` 全是机位模板句，`prev_summary` 里中文 `action` 取不到 → 动作承接 **0/20** | `continuity.py`：取翻译层 `_en.action`，`prev_summary` 写成"上一镜 ended with: state;action，接着同一姿势/同一只手/同一道具/同一光"；新增 `entry_state`/`exit_state`（+中文版）并落库 | 动作承接 **17/20**（另 3 镜是跨场首镜），`entry/exit` **20/20** |
+| 拆解因果 | s6 `characters=[]`、`props=[]`，动作却是「手握着铁锹疯狂挖掘」——无主的手；s8 白骨凭空出现 | 三闸门升为四道：`fix_orphan_action()`（空 cast + 肢体动作 → 继承上一镜的人 → 全片首个出场角色 → 改环境动作）；拆解 prompt 加"叙事链自检"（不许重复起手 / 新道具要有铺垫 / 空镜不许写手部动作）；**rebuild 路径同跑** | s6 → `["小满"]` + 「小满双手握着铁锹疯狂挖掘」 |
+| 像素约束 | `needs_end_frame` 几乎全 0、`end_frame_path` **全空** → 每镜单帧 i2v 自由演化，镜间没有一帧相连 | `_continuation_end_frame()`：同场 + 紧邻 + 人有交集（人数差 ≤1）+ 景别跨度 ≤1 档 + **下镜首帧自身 QC 不为 fail** → **下镜首帧当本镜尾帧**走双帧 i2v；纳入 `has_end`（解除 49 帧封顶），H3/Wan 两分支都接 | 可接续镜 **0 → 5/20**（s2/s7/s10/s18/s19）；s13 因下镜首帧被判"分格拼版"而退回单帧，其余 14 镜是不同主体正反打/空镜/跨场，主动不接 |
+
+分镜页同步把承接摊开：卡片在 #323 承接条下新增一行 **`切入：… / 转出：…`**（hover 看英文原文），单看一张卡就能读出"从哪接上、交到哪去"。证据 `docs/screenshots/p18_cont_bridge.png`。
+
+**端到端验证（不只查库）**：真跑 s13 一镜视频（task 1988，`vid_h3_turbo`，`p18_s13_video_00002__lc.mp4`，960×544@24fps / 107 帧 / 4.46s，meta `end_frame: true`）。ComfyUI `/history` 里该 prompt 的原始输入确认 `first_frame = p18_s13_first_00006_.png`、`last_frame = p18_s14_first_00002_.png`、`length = 107`——首尾帧确实进了采样图。但 `docs/screenshots/p18_s13_cont_endframe.png` 三联对比显示：**turbo 4 步 LoRA 对 last_frame 收敛力弱**，末帧仍停在"人举灯"而没被拉到 s14 的静物特写。即双帧接续在 turbo 档只能保"同人同场同光"，像素级接缝要换全步数档或末帧 anchor 重采样（本轮未做，已记入文档边界）。
+
+完整诊断与实测：`docs/smoke_p18_continuity.md`。
+
+---
+
+## 本轮（#328，2026-12-20）视频→成片：两处静默截断（时长 + 音轨）
+
+P19 的 25 镜视频跑完后走成片，发现"片子比剧本短 20 秒、而且几乎没声音"。两处都是**不报错但吃内容**的截断，已在链路里修掉：
+
+| # | 现象 | 根因 | 做法 | 实测 |
+|---|---|---|---|---|
+| 1 | 拆解 4–5s 的镜，出片一律 **3.06s**（49 帧 @16fps），`export_final` 按真实长度拼 → 103s 的戏拼成 ~80s | 单帧 i2v 为防末帧跑飞封顶 49 帧，下游没人把时长补回来 | `generate_shot_video` 出片后做**时长对齐**：实测与 `shot.duration` 差 >0.25s 且 ≤1.75 倍时 `setpts` 等比重定时（动作节奏还原、不补静帧），落 `*_rt.mp4` 写回 `video_path`，meta 记 `retime`；失败只告警 | 21 镜需要对齐，全部落在 4.00s / 4.94s；逐镜 `实际/目标` **25/25 OK**，成片 **102.81s**（拆解总长 103s） |
+| 2 | **103s 成片音轨只有 4.79s / 2 kbps**，后半段完全无声，字幕时间轴却是对的 | `export_final` 台词轨 `adelay=开始时间, atrim=0:remain`：先延迟再"从 0 截 remain 秒"，截掉的正好是延迟后的台词本身 | 改 `atrim=0:{start+adur}` + `asetpts` 复位；`amix` 后再 `atrim=0:total` 掐到成片总长 | 音轨 **101.53s / 60 kbps**；ASR 复核 19 行覆盖 07s→100s |
+
+另记两次环境故障（非代码）：批量末尾 ComfyUI 自行退出，s22–s25 报 `All connection attempts failed` → 重启后 `batch-videos` 幂等补齐；s23 卡在采样 4/4 超 40 分钟且 `/interrupt` 无效（8G 卡解码换页卡死）→ 结束进程树重启、单镜补跑。**这类推理中卡死只能重启进程。**
+
+报告：`docs/smoke_p19_guoman.md` 第 4.1 节；成片抽帧联系表 `docs/screenshots/p19_video_frames_sheet.png`（25 格，标实际/目标时长）。
+
+---
+
+## 本轮（#327，2026-12-20）换风格锁冒烟：国漫（2D 族）漂成 3D 的五处修复
+
+前两轮跑的是写实摄影（P18 `cinematic_film`）与 3D 族（P17）。这轮换到 **2D 族的 `guoman`（国漫新番）**，因为它的风格锁自带 `semi-realistic cel shading`，正好卡在 2D↔3D 边界上。新建 P19（仙侠、16:9、25 镜）全链路实测，修掉 5 条：
+
+| # | 问题 | 做法 | 实测 |
+|---|---|---|---|
+| 1 | **2D 族双人合成镜漂成 3D**：单人镜是赛璐璐国漫，同场合成帧却是 3D 半写实；质检判「要 2D 动画，画面是 3D」 | 新增 `_fam_anchor(preset)`：2D 族给「句尾族锚（`single flat cel-shaded 2D animation frame, clean ink lineart…`）+ 反族负向（`3d render, cgi, octane render, unreal engine, pixar style…`）」，3D 族反向给；**合成路径与单镜路径都接**（动漫族的 `_ANTI_NEG_BY_FAM` 当初为防塑料感故意不含 3d 词，等于 3D 无人拦） | 修前 25 镜 **11 镜**被判 2D/3D 不符；修后 **0 镜**，整批 9 pass/16 fail → **17 pass/8 fail**（剩余全是内容级） |
+| 2 | **「暴雨夜外景」被写成「洞窟+火把」**：`_merge_tail` 只判"前现代+夜"就无条件写 `dark enclosed ancient interior … no daylight` | 内外景分档：室内走火把油灯原句；室外走「暴雨夜 + 火把/油灯唯一光源 + 湿石反光 + 雨丝，no electric light / no modern buildings」 | s2 合成帧：修前洞内无雨 → 修后雨丝+悬崖井台+火把油灯 |
+| 2b | 上一条首版用子串判室内，被镜头卡自身的英文骗了：`headroom` 命中 `room`、`temples` 命中 `temple`，`int_ext=外` 仍走室内 | 改成 **`int_ext` 含"内/外"时作权威**，为空才退回关键词，且用 `\b` 词边界 | s21 悬崖井边不再变砖墙洞窟 |
+| 3 | **跨表 id 撞号**：`scene 9` 与 `prop 9` 同号，道具的 `asset` 任务被去重逻辑判成场景任务的重复，直接 `cancelled`（0 秒、无产物） | `queue._target_key()` 并入 `entity_type / role` | 单资产 `POST /api/regenerate` 正常落 `p19_prop9_main_*.png` |
+| 4 | 拆解四类机械错误：主体越界、同拍重复、`定帧`（i2v 会真冻住）、自己的特效掐自己 | 新增 `services/shot_consistency.py` 三闸门（`fix_offcast_subjects / dedupe_shots / de_freeze / fix_self_vfx`）串在道具收口之后；道具侧补别名合并、body-vfx 不当道具、手持单次出现即晋升 | 首轮 32 镜 → 25 镜；主体越界修 2 处、去重 5 镜、定帧 0、自噬 0 |
+| 5 | ComfyUI 单任务卡死 30+ 分钟，后续全部积压（`/interrupt` 与删队列均无效） | 确认 8188 只有一套 ComfyUI → 结束进程树 → 原命令行重启；启动日志显示 `3.78GB free / 8.00GB total`（启动前已被其它程序占约 4.2GB），8G 卡上 3 参考合成极易换页 | 重启后在跑的那批 6 镜判失败（环境原因），已重跑补齐 |
+
+报告：`docs/smoke_p19_guoman.md`；首帧联系表 `docs/screenshots/p19_firstframes_sheet.png`（25 格，绿 pass / 橙 fail）；修前修后 `docs/screenshots/p19_s2_merge_before_after.png`。
+
+> 本轮未解决（照实记）：少将造型"现代军装感"（角色服装需年代档）、令牌没进资产库、8 镜内容级 fail（碎玉没入画/多出铁链/长剑比例/服色偏差/空镜里出现 2 人）。
+
+---
+
 ## 本轮（#326，2026-12-20）QC 内容判据接年龄表 + GPU 任务串行锁
 
 P18 收尾留下的两条尾巴，这轮都从根上改掉：

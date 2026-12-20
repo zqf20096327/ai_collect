@@ -11,31 +11,73 @@
 
 # codex go
 
-[Download for Android](https://dl.solnext.app/fast/?lang=en) · [Watch demos](https://solnext.app/demo.html) · [Press kit in 8 languages](https://solnext.app/media/codex-go-press.pdf) · [Launch announcement](https://github.com/chongyangzhang92-hub/codex-go/discussions/19)
+[Download for Android](https://dl.solnext.app/fast/?lang=en) · [Watch demos](https://solnext.app/demo.html) · [**☆ Star on GitHub**](https://github.com/chongyangzhang92-hub/codex-go/stargazers) · [**💬 Join X User Group**](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l) · [Press kit in 8 languages](https://solnext.app/media/codex-go-press.pdf) · [Launch announcement](https://github.com/chongyangzhang92-hub/codex-go/discussions/19)
 
-**Bring Codex to your phone — with a built-in on-device Skydive-class virtual-screen engine (no PC, no cloud VM).**
+> **Enjoying `codex go`?** Built independently by [@chongyangzhang92-hub](https://github.com/chongyangzhang92-hub) ([@sqr5u4](https://x.com/sqr5u4) on X) — free, BYOK, and no root required. If it saves you time or turns your phone into a real dev workstation, **please tap ★ Star in the top-right corner** to support the project, and **[💬 join the official X User Group](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l)** to swap workflows, report bugs, and preview new builds!
+
+**Bring Codex to your phone — with an on-device Skydive-class virtual-screen engine (no PC, no root), Dot (full ChatGPT Dot / Muse cloud-computer companion, BYOK), AND built-in full self-compiling source (`codex-go-source`) so the agent can modify, optimize, and recompile itself right on Android.**
 
 <a name="live-demos"></a>
 
 <table align="center">
   <tr>
     <td align="center">
-      <strong>Global Launch Reel (EN/ZH)</strong><br><sub>v0.3.8 · Build 1081 · ▶ 0:52</sub><br>
-      <a href="https://solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4"><img src="docs/media/v038/demo-v038-codex-skydive-global-reel-preview.gif" width="220" alt="codex go Global Launch Reel · Codex CLI + on-device Skydive engine · Build 1081"></a><br>
-      <a href="https://solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4">▶ HD MP4</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4">Fast</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/demo-v038-codex-skydive-global-reel.mp4">GitHub</a>
+      <strong>Global Launch Reel (EN/ZH)</strong><br><sub>v0.3.8 · Build 1084 · ▶ 0:52</sub><br>
+      <a href="https://solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4"><img src="docs/media/v038/demo-v038-codex-skydive-global-reel-preview.gif" width="220" alt="codex go Global Launch Reel · Codex CLI + on-device Skydive engine · Build 1084"></a><br>
+      <a href="https://solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4">▶ HD MP4</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-codex-skydive-global-reel.mp4">Fast</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1084/demo-v038-codex-skydive-global-reel.mp4">GitHub</a>
     </td>
     <td align="center">
       <strong>Catches Pulled-Card Contradiction</strong><br><sub>Store #1 · Unedited · ▶ 0:20</sub><br>
-      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4"><img src="docs/media/v038/demo-v038-taobao-5090-audit-bargain-preview.gif" width="220" alt="Store #1: Catches Brand-New vs pulled-card contradiction on Taobao · Build 1081"></a><br>
-      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4">▶ HD MP4</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4">Fast</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/demo-v038-taobao-5090-audit-bargain.mp4">GitHub</a>
+      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4"><img src="docs/media/v038/demo-v038-taobao-5090-audit-bargain-preview.gif" width="220" alt="Store #1: Catches Brand-New vs pulled-card contradiction on Taobao · Build 1084"></a><br>
+      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4">▶ HD MP4</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-taobao-5090-audit-bargain.mp4">Fast</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1084/demo-v038-taobao-5090-audit-bargain.mp4">GitHub</a>
     </td>
     <td align="center">
       <strong>Hidden 9% Tax Counter-Offer</strong><br><sub>Store #2 · Unedited · ▶ 0:32</sub><br>
-      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4"><img src="docs/media/v038/demo-v038-taobao-5090-bargain-preview.gif" width="220" alt="Store #2: Calculates hidden 9% tax on RTX 5090 and sends live counter-offer · Build 1081"></a><br>
-      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">▶ HD MP4</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">Fast</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/demo-v038-taobao-5090-bargain.mp4">GitHub</a>
+      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4"><img src="docs/media/v038/demo-v038-taobao-5090-bargain-preview.gif" width="220" alt="Store #2: Calculates hidden 9% tax on RTX 5090 and sends live counter-offer · Build 1084"></a><br>
+      <a href="https://solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">▶ HD MP4</a> · <a href="https://dl.solnext.app/media/v038/demo-v038-taobao-5090-bargain.mp4">Fast</a> · <a href="https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1084/demo-v038-taobao-5090-bargain.mp4">GitHub</a>
     </td>
   </tr>
 </table>
+
+
+### Dot — Full ChatGPT Dot / Muse Experience on a Cloud Computer (BYOK)
+
+<table>
+  <tr>
+    <td width="220" align="center">
+      <a href="docs/media/v038/codex-go-dot-muse-handheld.jpg"><img src="docs/media/v038/codex-go-dot-muse-handheld.jpg" width="210" alt="Dot — ChatGPT Dot / Muse cloud-computer companion running live on Android in codex go"></a><br>
+      <sub>Real Android phone · Dot on DeepSeek Flash (BYOK)</sub>
+    </td>
+    <td>
+      <strong>Dot (same proactive companion model as ChatGPT Dot / Muse)</strong> ships built right into <code>codex go</code> — zero waitlist, zero vendor lock-in:<br><br>
+      • <strong>Complete Dot / Muse companion workflow</strong>: start from anything you want followed up, organize daily todos, break down goals, prep meetings, and receive scheduled proactive check-ins &amp; alerts.<br>
+      • <strong>Runs on a real cloud computer</strong>: delegate asynchronous tasks to execute remotely on a cloud computer while your phone stays locked in your pocket.<br>
+      • <strong>Bring Your Own Model (BYOK)</strong>: shown running on <code>deepseek-flash</code>, or switch in one tap to OpenAI, Claude, Gemini, OpenRouter, or custom endpoints via CC Switch.<br>
+      • <strong>Cloud + On-Device Dual Engine</strong>: cloud computer for persistent remote jobs, paired with native on-device Codex CLI + Skydive-class background Android virtual screens for local phone apps.<br><br>
+      <sub>Independently built open-source project by Chongyang; unaffiliated with OpenAI.</sub>
+    </td>
+  </tr>
+</table>
+
+### Self-Compiling Source Built Right Into the APK (`codex-go-source`)
+
+<table>
+  <tr>
+    <td width="220" align="center">
+      <a href="docs/media/v038/codex-go-self-compile-120hz.jpg"><img src="docs/media/v038/codex-go-self-compile-120hz.jpg" width="210" alt="codex go diagnosing its own UI jank, patching Kotlin source, recompiling a preview APK on-device, and benchmarking locked 120Hz scrolling (0 Missed Vsync, p50 8ms / p99 12ms)"></a><br>
+      <sub>Real Android phone · Self-patched, self-compiled &amp; 120Hz-verified on-device</sub>
+    </td>
+    <td>
+      <strong>An AI coding agent that ships its own full compilable source code inside the APK</strong> — so <code>codex go</code> can inspect, patch, optimize, test, and recompile itself right on your phone:<br><br>
+      • <strong>Full <code>codex-go-source</code> bundle inside every APK</strong>: automatically synced to your local workspace and mirrored to <code>/sdcard/CodexGo/</code> on install or upgrade.<br>
+      • <strong>Bundled on-device self-build script (<code>scripts/self-build-on-device.sh</code>)</strong>: supports <code>--status</code>, <code>--test-web</code>, <code>--rehydrate-assets</code>, <code>--bootstrap-sdk</code>, and <code>--build-apk</code> to rebuild an installable preview APK directly on Android.<br>
+      • <strong>Proven live on a real phone (screenshot left)</strong>: the agent diagnosed its own 60Hz/120Hz touch stutter, patched Kotlin source &amp; window attributes, compiled and installed a preview APK on-device, and verified <strong>578 scroll frames · 0 Missed Vsync · p50 8ms / p99 12ms · locked 120Hz</strong>.<br><br>
+      <sub>Self-evolution loop: ask your phone agent to optimize itself — it edits its own code, compiles a new build, and benchmarks the result on the exact same device.</sub>
+    </td>
+  </tr>
+</table>
+
+
 
 <a name="watch-it-happen-on-a-real-phone"></a>
 
@@ -92,11 +134,11 @@ On a compatible phone, Taobao and JD can run side by side on separate virtual sc
 
 **What runs on the phone?** The CLI and virtual screens run locally without a computer. You choose a model provider, which may require internet access and an API key and may receive relevant text or images. You decide which app permissions to grant.
 
-[**Try a task on your phone**](https://solnext.app/try.html?src=repo) · [中文任务示例](https://solnext.app/try.html?lang=zh&src=repo) · [小红书用户群](https://api.solnext.app/go/community) · [QQ 群 1121142613](#qq-group)
+[**Try a task on your phone**](https://solnext.app/try.html?src=repo) · [中文任务示例](https://solnext.app/try.html?lang=zh&src=repo) · [**💬 X 用户交流群 / X User Group**](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l) · [小红书用户群](https://api.solnext.app/go/community) · [QQ 群 1121142613](#qq-group)
 
 Copy a task, save it for next time, or share the exact example. If it helped, give **codex go** a **Star** at the top of this repository.
 
-**Build 1081**  Sign in with a new or existing account to use codex go. Hosted models are optional. For mainland China top-ups, each ¥1 adds US$0.14 in service credit after manual verification. No automatic renewal. You can also use your own models through CC Switch. [Update in place](#release) to keep your data.
+**Build 1084**  Sign in with a new or existing account to use codex go. Hosted models are optional. For mainland China top-ups, each ¥1 adds US$0.14 in service credit after manual verification. No automatic renewal. You can also use your own models through CC Switch. [Update in place](#release) to keep your data.
 
 **DeepSeek V4.1 Flash** costs **¥0.75** per million uncached input tokens, **¥0.015** per million cached input tokens and **¥3** per million output tokens, all day. Each rate is **0.75× the official off-peak rate (25% less)** or **0.375× the official peak rate (62.5% less)** for this model, based on [DeepSeek’s CNY price list](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) as of 16 December 2026. Separate tool fees are excluded. [Compare costs for your usage](https://solnext.app/model-pricing.html?lang=en).
 
@@ -104,7 +146,7 @@ After a verified top-up, use **Credit & offers → API access** to connect a com
 
 Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
 
-**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1081-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/Sol-Next-v0.3.8-build.1081-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1081](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1081)** · **[Obtainium · ARM64](https://solnext.app/obtainium/codex-go.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1084-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1084/Sol-Next-v0.3.8-build.1084-arm64.apk)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1084](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1084)** · **[Obtainium · ARM64](https://solnext.app/obtainium/codex-go.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <p align="center">
   <a href="docs/media/codex-go-1066-en.png"><img src="docs/media/codex-go-1066-en.png" width="28%" alt="Build 1066 · Sign in"></a>
@@ -274,6 +316,15 @@ Real Android 17 captures, exactly as they appear on the device.
 
 **Made in a sentence.** The Flash Mini-App Studio; a generated app running offline with no network at all; and the searchable 36-language picker with full right-to-left support.
 
+<a name="x-user-group"></a>
+
+## Official X User Group · 官方 X 用户交流群
+
+Join the global **codex go** user & developer group chat directly on X for live builds, real-device tips, self-compilation workflows, and direct feedback with the creator ([@sqr5u4](https://x.com/sqr5u4)):
+
+- **Join X User Group (1-click invite)**: [https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l)
+- **加入官方 X 用户交流群（点击直达）**：[https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l)
+
 <a name="qq-group"></a>
 
 ## QQ group · QQ 用户群
@@ -302,10 +353,10 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64 · 1081** | 565.2 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1081-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1081/Sol-Next-v0.3.8-build.1081-arm64.apk) |
+| **ARM64 · 1084** | 577.1 MiB | Most Android phones | [Fast download](https://dl.solnext.app/fast/) · [Direct](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1084-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1084/Sol-Next-v0.3.8-build.1084-arm64.apk) |
 | **Universal · legacy Build 1059** | 779.7 MiB | ARM64 and basic x86_64 support | [Manual download](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk) |
 
-**v0.3.8 · ARM64 Build 1081** Use everyday language to direct tasks across screens, ask questions from a floating window while sharing your screen, or use AI to make and answer calls.
+**v0.3.8 · ARM64 Build 1084** Use everyday language to direct tasks across screens, ask questions from a floating window while sharing your screen, or use AI to make and answer calls.
 
 Fast ARM64 downloads use parallel connections, resume after interruptions and verify the SHA-256 checksum. You can also download the APK directly from the website or GitHub.
 
@@ -313,9 +364,9 @@ Fast ARM64 downloads use parallel connections, resume after interruptions and ve
 
 **Future updates.** ARM64 builds prefer patches. Large changes can still require most of the APK, and a full download is available if needed. Leave room to rebuild and install the APK. Automatic downloads use Wi-Fi or mobile data by default. Data charges may apply. You can turn off auto-download in Settings. Android 12 and later can try to install when idle, though the system may still ask for confirmation. Android 10 and 11 require confirmation. Universal builds use manual updates.
 
-GitHub hosts the published Android source through Build 1043. The v0.3.8-build.1081 tag does not include all source code for Build 1081. The new interface and components have their own licenses.
+GitHub hosts the published Android source through Build 1043. The v0.3.8-build.1084 tag does not include all source code for Build 1084. The new interface and components have their own licenses.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1081).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1084).
 
 ---
 
@@ -343,9 +394,10 @@ Thank you to everyone helping build, test, and improve **codex go**! Every merge
 | [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/codex-go/issues/11)) |
 | **Community Gamers & Testers** | Real-device **AskTao (`《问道》`)** live gameplay verification & cross-device testing |
 
-**Want your avatar on this wall?**
-- Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/codex-go/labels/good%20first%20issue) or [`help wanted`](https://github.com/chongyangzhang92-hub/codex-go/labels/help%20wanted) issue — OEM Android 10–17 virtual-display fixes, mobile game profiles, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and docs PRs are warmly welcomed.
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) and say hello in [Discussions #13](https://github.com/chongyangzhang92-hub/codex-go/discussions/13)!
+**Want to support `codex go` or get your avatar on this wall?**
+- **Give the repo a [☆ Star on GitHub](https://github.com/chongyangzhang92-hub/codex-go)** — it's the easiest way to help other Android & AI builders discover the project and keeps independent development moving fast.
+- **Join the community**: [**💬 Official X User Group**](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l) · Follow creator [**@sqr5u4**](https://x.com/sqr5u4) · Say hello in [Discussions #13](https://github.com/chongyangzhang92-hub/codex-go/discussions/13).
+- Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/codex-go/labels/good%20first%20issue) or [`help wanted`](https://github.com/chongyangzhang92-hub/codex-go/labels/help%20wanted) issue — OEM Android 10–17 virtual-display fixes, mobile game profiles, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and docs PRs are warmly welcomed ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 <details>
 <summary>Archived release banner</summary>

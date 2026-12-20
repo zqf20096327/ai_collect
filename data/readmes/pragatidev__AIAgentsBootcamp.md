@@ -13,7 +13,7 @@ Three builds:
 Four files a clone needs: README (this file), smoke (`deploy/smoke.py`), golden set (`eval/golden.jsonl`), the FastAPI door (`dataflow/serve/app.py`).
 
 ## Clone and test (no key)
-
+Before you download anything, check your machine: about 9.5 GB of free disk for the models and packages, at least 4 GB more for Ollama itself, and about 8 GB of free memory when a lab runs the local model. Where each number comes from: the last section of `INSTALL.md`.
 ```
 git clone https://github.com/pragatidev/AIAgentsBootcamp.git
 cd AIAgentsBootcamp

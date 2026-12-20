@@ -59,19 +59,23 @@ Check **Speak** in the channel and wait for the first model load. To isolate the
 
 ## Kiku Nerve
 
-While idle, choose **Models → API models → 9Router** or **OpenRouter**, narrow the list and click **Test latency**. A short request goes to each match, including later pages. Charges may apply. Studio ranks completed replies and shows time to first text separately. [How to compare results](docs/STUDIO.md#api-models).
+While idle, choose **Models → API models** and select **9Router**, **OpenRouter** or **OpenCode**, narrow the list and click **Test latency**. A short request goes to each match, including later pages. Charges may apply. Studio ranks completed replies and shows time to first text separately. [How to compare results](docs/STUDIO.md#api-models).
 
-Open [Models → By task](control/docs/UI.md) and choose **Conversation**, **Brain builder** or **Discord tools**. The [API models](docs/STUDIO.md#api-models) tab keeps that task selected. Choose a 9Router or OpenRouter model. Set each task to **Apply** to use the selection or **Keep** to retain its current model. You can use three different models or share one across any combination of tasks.
+Open [Models → By task](control/docs/UI.md) and choose **Conversation**, **Brain builder** or **Discord tools**. The [API models](docs/STUDIO.md#api-models) tab keeps that task selected. Choose a 9Router, OpenRouter or OpenCode model. Set each task to **Apply** to use the selection or **Keep** to retain its current model. You can use three different models or share one across any combination of tasks.
 
 Local models remain the default on new installations. To use a separate local text model for Brain or Discord, open that task and select **Choose model → Installed**. Review the provider before saving an API choice. It may receive dialogue, permitted memories or Discord context for the tasks you select. Server permissions and memory consent still apply.
 
-[![Choosing an independent Brain model in Studio with a sample 9Router catalog](docs/media/kiku-task-picker.png)](control/docs/MODELS.md#conversation-tasks)
+Studio detects supported Windows installations of OpenCode, OpenCode Dev and OpenCode Rune. Open **OpenCode** to load connected text models. Each model shows its available thinking controls. [Setup and provider limits](docs/STUDIO.md#opencode).
+
+[![Choosing an independent Brain model in Studio with a sample OpenCode catalog](docs/media/kiku-task-picker.png)](control/docs/MODELS.md#conversation-tasks)
 
 [![Conversation with Discord tools on and Brain builder off in a synthetic setup](docs/media/kiku-conversation-tasks.png)](control/docs/UI.md#voice-and-models)
 
 [![Models by task in a synthetic setup with local speech, reply, voice and memory models](docs/media/kiku-model-tasks.png)](docs/media/kiku-model-tasks.png)
 
 For group calls, [Parakeet Ultra, RNNT 1.1B and Multitalker](control/docs/MODELS.md#parakeet-for-discord-groups) use one local worker with separate audio per participant. Choose Ultra for German. Multitalker shows interim English captions.
+
+In live calls, Parakeet checks each microphone for sustained tones, noise bursts and isolated hesitation sounds before they interrupt a reply or enter Brain. The filter uses audio features across 20 ms frames and accepts any writing system. A direct “Kiku, stop” cancels speech without requesting another reply. During a temporary dialogue pause Studio can keep the latest eligible question until recovery if the call, audience and microphone are still current.
 
 Native Nemotron listens to one speaker in English or German. For several microphones, choose **Parakeet v3** in **Models → Speech recognition**. Q8_0 uses a smaller file (668 MB). F16 provides 16-bit weights (1.26 GB). In **Voices**, describe a voice or choose **Reference audio** to import an authorized 1–30 second recording. Both audio pickers detect the format and convert a local copy for the selected model. Examples include WAV, MP3, FLAC, M4A, Opus, WMA and audio-only WebM. [Voice requirements](control/docs/TTS.md) · [Model settings and upgrades](control/docs/MODELS.md#kiku-nerve-and-upgrades)
 
@@ -101,7 +105,7 @@ To free up GPU memory for other tasks, save a [Fish Audio, ElevenLabs or OpenRou
 
 Open **Models → [Compare setups](docs/STUDIO.md#compare-setups)** to compare up to three local setups and see how much GPU memory each would need. **Use next call** saves all three Cascade choices together.
 
-In a private Nerve call, Kiku can [continue after a short “mhm”](control/docs/PIPELINES.md#short-listener-responses) without generating another reply.
+During a spoken explanation Kiku can [pause and continue from the next audio frame](control/docs/PIPELINES.md#short-listener-responses) after a brief “mhm”, “I see” or “ah, okay”. This works with Parakeet in private and group calls, and with native Nemotron in private calls. Questions and corrections still take the floor.
 
 [Research plan for a single full-duplex model (German)](docs/KIKU-FULL-DUPLEX-PLAN.md) · Proposed design for voice, Studio controls, Discord and Brain.
 

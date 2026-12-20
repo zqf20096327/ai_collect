@@ -22,9 +22,9 @@
 | | |
 | :--- | :--- |
 | **Ready-to-play export** | Complete StepMania / ITGmania song folders (`.sm`, audio, `#JACKET` art, preview, `Beginner`–`Challenge`). |
-| **Built for pad play** | Musically timed holds, rolls & jumps, ergonomic footwork guardrails (`Viol=0`, `SMCol=0`, `Mono=1.000`), and zero impossible patterns. |
+| **Built for pad play** | Musically timed holds, rolls & jumps, ergonomic footwork guardrails, and verified conflict-free, playable patterns. |
 | **Zero-setup inference** | Built-in **Beat This!** beat tracking (`librosa` fallback), versioned `champion` & `fast` presets (`configs/generation/`), CLI, GUI, or Windows `.exe`. |
-| **Two-stage PyTorch stack** | Beat-aligned Tri-SSL + `.stems48` step placement → Klein-4 equivariant autoregressive arrow selection (`AllPAD 0.9151`, Blind OOD `0.9139` / `0.9180`; see [paper/main.pdf](paper/main.pdf)). |
+| **Two-stage PyTorch stack** | Beat-aligned self-supervised audio & stem step placement → symmetry-aware autoregressive arrow selection (architecture & latest benchmarks in [paper/main.pdf](paper/main.pdf) and [EXPERIMENT_LOG.md](docs/research/EXPERIMENT_LOG.md)). |
 
 ## Quick Start
 
@@ -53,7 +53,7 @@ python scripts/generate.py \
   --output_dir "output/StepMania_Songs"
 ```
 
-Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder, `--preset fast` for low-VRAM solo inference (`--list_presets` to inspect active bundles under `configs/generation/`), or `--intro_notes` to step audible bars 1–4 on songs with immediate bar-1 drops. Leaving `--preset` omitted falls back to auto-downloaded default single models.
+Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder, or `--preset fast` for low-VRAM solo inference (`--list_presets` to inspect active bundles under `configs/generation/`). Leaving `--preset` omitted falls back to auto-downloaded default single models.
 
 **Desktop GUI / Windows Executable:**
 
@@ -203,7 +203,7 @@ StepCOVNet/
 Contributions are welcome! See **[CONTRIBUTING.md](CONTRIBUTING.md)** for development setup, architecture DAG boundaries, code style, and testing guidelines. Fork the repo, branch from `master`, and run the local CI gate before opening a PR:
 
 ```bash
-python pre_submit.py --fast                     # Quick static checks (ruff + pyright)
+python pre_submit.py --fast                     # Quick static checks (ruff, pyright, mock hygiene)
 python pre_submit.py --skip-install --no-cov    # Full CI mirror before push
 python scripts/install_git_hooks.py             # Tracked pre-push CI parity hook
 ```

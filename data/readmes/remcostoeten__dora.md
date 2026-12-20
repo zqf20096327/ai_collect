@@ -43,7 +43,7 @@ keyboard-first.
 - A multi-tab SQL console on Monaco, with autocomplete, Vim keybindings, and tabs that survive a relaunch
 - **Schema-grounded AI SQL** on `⌘I` / `Ctrl+I`, through OpenAI, Anthropic, Gemini, Groq, DeepSeek, Kimi, GLM, Qwen, OpenRouter, or a fully offline Ollama
 - Write **Drizzle and Prisma queries** natively, with schema-aware autocomplete and a SQL preview
-- Diff a Drizzle or Prisma schema against the live database and generate the reconciling migration, destructive statements gated behind an explicit toggle
+- Compare a Drizzle or Prisma schema with the live database and get the SQL that reconciles them, destructive statements gated behind an explicit toggle
 - Query CSV, JSON, Parquet, TSV, and NDJSON as tables, join across files, and materialize a session into a real DuckDB file
 - Point it at a PostHog project and it becomes a desktop **HogQL client** with an analytics dashboard on top
 
@@ -78,7 +78,7 @@ the parts that differ handled per dialect rather than lowest-common-denominator.
 | CockroachDB | CockroachDB-aware introspection, live monitor auto-tuned |
 | SQL Server (beta) | SQL logins over TLS with a trust-server-certificate toggle, every schema in the database, `GO` batches, SSH tunneling. No live monitor or dump yet |
 | SQLite | Native file picker, no server needed |
-| libSQL / Turso | Local files and remote databases alike |
+| libSQL / Turso | Turso and self-hosted `sqld` over HTTP. Local files open as SQLite |
 | Cloudflare D1 | Over Cloudflare's HTTP query API, no local file |
 | DuckDB | Local `.duckdb` files, import CSV/JSON/Parquet as real tables |
 | Redis · Valkey | Key-value studio with TLS, cluster mode, and SSH tunneling |
@@ -106,9 +106,9 @@ in the connection dialog and the sidebar, with their known gaps in a tooltip.
 | DuckDB | Supported | |
 | Data files | Supported | |
 | Redis / Valkey | Supported | |
-| SQL Server | Beta | No CSV, JSON or Parquet import; No live monitoring |
-| Cloudflare D1 | Beta | No CSV, JSON or Parquet import; No live monitoring; No binary (blob) cell downloads |
-| PostHog | Beta | Read-only, no row editing; No CSV, JSON or Parquet import; No live monitoring; No binary (blob) cell downloads |
+| SQL Server | Beta | No CSV, JSON or Parquet import; No live monitoring; No dump to file or backup |
+| Cloudflare D1 | Beta | No CSV, JSON or Parquet import; No live monitoring; No binary (blob) cell downloads; No dump to file or backup |
+| PostHog | Beta | Read-only, no row editing; No CSV, JSON or Parquet import; No live monitoring; No binary (blob) cell downloads; No dump to file or backup |
 
 ### Sign in instead of hunting for a connection string
 
@@ -241,16 +241,18 @@ SmartScreen warns.
 
 ## Privacy
 
-**Your data never passes through a server of ours.** Queries run from your
-machine to your database, and results stay in the app. Connection passwords,
-provider tokens, SSH keys, and AI API keys are encrypted with AES-256-GCM under
+**Your queries and results never pass through a server of ours.** Queries run from your
+machine to your database, and results stay in the app. Connection passwords, SSH
+passwords, provider tokens, and AI API keys are encrypted with AES-256-GCM under
 a master key held in the OS keychain, falling back to a local key file only when
-the platform has no keyring available.
+the platform has no keyring available. For SSH keys, Dora stores the path to the
+key file, not the key.
 
 The AI features are inert until you add a key. Ollama runs entirely offline;
-the remote providers receive your prompt and the schema of the tables in scope,
-never row data. PostHog connections are read-only: Dora queries the HogQL API
-and never writes to it.
+the remote providers receive your prompt, the schema of the tables in scope, and
+text from the open editor. Dora does not attach query results, but row values
+that are in your prompt, the editor, or an error message are sent. PostHog
+connections are read-only: Dora queries the HogQL API and never writes to it.
 
 Release builds report anonymous page views and app events to a first-party
 endpoint. No query text, schema, credential, or row data is sent. Turn it off

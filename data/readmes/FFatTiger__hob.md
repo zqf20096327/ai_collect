@@ -10,6 +10,7 @@ hands longer work to background jobs, and checks with you when your rules say a 
 [![npm version](https://img.shields.io/npm/v/hob-bot?color=e8590c)](https://www.npmjs.com/package/hob-bot)
 [![Docker image](https://img.shields.io/badge/docker-ghcr.io%2Fffattiger%2Fhob-2496ed)](https://github.com/FFatTiger/hob/pkgs/container/hob)
 ![Requires Node.js 22 or newer](https://img.shields.io/badge/node-%E2%89%A5%2022-339933)
+[![One-click demo on CNB](https://img.shields.io/badge/CNB-30s%20demo-e8590c)](https://cnb.cool/hob-bot/hob)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [Website](https://hob-bot.com) · [WeChat Group](https://github.com/FFatTiger/hob/issues/69) · [中文说明](README.zh-CN.md) · [Quick start](#quick-start) · [Deploy](#deploy) · [Architecture](docs/architecture.md)
@@ -123,6 +124,8 @@ The host in the URL follows the address you opened Hob at, which also works behi
 
 ## Quick start
 
+**Try it in 30 seconds, no install or API key:** open the [CNB one-click launcher](https://cnb.cool/hob-bot/hob) and click **🚀 一键启动 Hob**. It starts Hob with its cloud desktop and a model bridge, configures the built-in CNB model automatically, and opens a ready-to-use workspace in about 30 seconds. Sign in with `hob123456`.
+
 You need Node.js 22 or newer and an API key for at least one model provider.
 
 ```bash
@@ -164,7 +167,7 @@ Hob is a single Node process, and all of its data lives in `HOB_HOME` (`~/.hob` 
   - **Subdomain per app**: `"apps": { "port": false, "url": "https://{app}.apps.example.com" }`. Needs wildcard DNS (`*.apps.example.com`) and a wildcard certificate, which can only be issued with DNS validation (Caddy needs a build with a DNS module, or let Cloudflare manage certificates). Cloudflare's free certificate covers only `*.example.com`, not `*.apps.example.com`, so `https://{app}-apps.example.com` works too. Keep the Host header: Hob picks the app from it.
   - **Same origin**: `"apps": { "sameOrigin": true }`. Nothing else to set up, but app pages share Hob's origin, so a script in an app page can use Hob as you. Only for apps you alone use that don't show content from elsewhere.
   - Upgrading from an older compose file: without the `30149` mapping, apps open on an address the browser can't reach. The app card and Settings → Apps say so; add the line.
-- **Claude subscription**: for npm or source installs, install Claude Code, run `claude auth login`, then enable Claude subscription under **Settings → Providers**. Usage counts against your subscription quota; Hob does not read or store Claude credentials, and Claude Code keeps its own session records in `~/.claude/projects/`. Docker images don't support this.
+- **Claude subscription**: for npm or source installs, install Claude Code, run `claude auth login`, then enable Claude subscription under **Settings → Providers**. Usage counts against your subscription quota. Hob does not read or store Claude credentials and never reads or writes Claude Code's session files directly. Claude Code writes those files under `~/.claude/projects/`; it can resume a session within the same process, while Hob replays its own history through the SDK after a restart or history rewrite. Historical images become text placeholders, which can use more tokens. Docker images don't support this.
 - **Backups and upgrades**: scheduled backups are off by default; under **Settings → Storage & backup**, fill in a destination—a local directory (or mounted NAS), SFTP/SSH, S3-compatible storage, or WebDAV (including Nextcloud/NAS with self-signed HTTPS certificate pinning)—and a passphrase (keep the recovery kit and passphrase somewhere safe) before turning on daily encrypted backups, and choose which data categories to include. You can also restore selectively from the UI (staged and applied on restart after a pre-restore snapshot) or offline via CLI when Hob is stopped:
   ```bash
   hob restore <backup-file-or-url> [--only conversations,knowledge,avatars,skills,apps,settings]

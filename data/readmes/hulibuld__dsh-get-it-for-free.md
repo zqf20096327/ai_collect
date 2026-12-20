@@ -19,25 +19,34 @@ pnpm add dsh-get-it-for-free
 
 从 3.8.2 起，`/api/get-it-for-free` 下的路由由插件自己守门：先查 Host / Origin 是否同源回环，再校验页面从 `/handshake` 拿到的一次性进程内令牌。DSH 0.3 的宿主把 `/api` 整片按 `auth: required` 处理，凭据链一出错就回 503，设置页便显示「无法连接插件后端 / admission unavailable」；3.8.1 的 npm 包里还没有这个修法，装到新机器上就会撞上，升级到 3.8.2 即可。写入类请求（改设置、登录、退出等）仍会再走一遍宿主的凭据校验。
 
+3.8.3 这一版修了几处会中断会话的毛病：CodeArts 续期加了跨进程锁，豆包只列对话类模型，热重载后取凭据改从最新的插件实例取，DevEco Code 每个会话固定 Chat-Id。
+
 ## 支持的渠道
 
 | 渠道 | 登录方式 | 备注 |
 | --- | --- | --- |
-| 华为云 CodeArts | 浏览器授权 / AK-SK | 积分制，按账号发现可用模型 |
-| 腾讯 CodeBuddy / WorkBuddy | 浏览器授权 | 免费档，含每日签到；WorkBuddy 国际版同样支持一键领取与自动签到 |
+| 华为云 CodeArts | 浏览器授权 / AK-SK | 积分制，按账号发现可用模型；临时令牌到期前自动续期，续期带跨进程锁；凭据已失效的账号标红提示重新登录 |
+| 腾讯 WorkBuddy（国内 / 国际） | 浏览器授权 / 桌面端已登录即可 | 免费档，含每日签到；国际版支持一键领取、自动签到，并可从本机 WorkBuddy AI 桌面端只读导入登录态 |
 | Qoder（国际 / 国内） | 浏览器授权 | 两版都有一键领取；每日活动 10:00 刷新，国际版走 qoder.com |
 | TRAE | 设备码 / 浏览器授权 / 桌面端已登录即可 | 含签到；可从本机桌面端只读导入并优先按桌面端方式续期 |
 | Raccoon（商汤） | 浏览器授权 | 每天可领 300 积分，网页端活动触发 |
-| LobsterAI | 浏览器授权 | — |
-| MiniMax | 浏览器授权 | — |
+| LobsterAI（有道） | 浏览器授权 | — |
+| MiniMax Code | 浏览器授权 | — |
 | Cline | 浏览器授权 | 提供免费模型档，无每日签到 |
-| ZCode | 浏览器授权 | — |
+| ZCode（智谱） | 浏览器授权 | — |
 | Loomy（讯飞） | 微信扫码 | 模型带倍率，只消耗临时积分池 |
+| Gemini（Antigravity） | 浏览器授权 | 内置渠道包通道，无每日签到；本机另有独立的 Antigravity CLI 通道 |
 | MiMo（小米） | 桌面端已登录即可 | 复用桌面端 cookie，额度按天重置 |
-| 豆包工作（字节） | 粘 cookie 或自动抓 | 活动制签到，免费号可能没有签到任务 |
-| DevEco Code（华为 CodeGenie） | 浏览器授权（本机回环回调） | 需中国区账号；模型目录由云端下发，含 GLM / DeepSeek；上游不提供余额查询，卡片不显示剩余额度 |
+| 豆包工作（字节） | 粘 cookie 或自动抓 | 活动制签到，免费号可能没有签到任务；只列对话类模型，「工作任务」通道的模型（含 `person-*`）不进选择器 |
+| 千问办公（QwenWork） | 设备码 / 浏览器授权（PKCE） | 支持多账号池、远端模型目录（拉取失败保留缓存）、思考强度档位（`low`/`medium`/`high`，映射到输出上限）、单模型开关、降智测试与账号测试；无每日签到接口 |
+| 秒悟（meoo-web） | 浏览器窗口抓取 / 粘贴 Cookie | 支持多账号池与每日登录积分领取（含自动领选项）；可选配置 `meoo_ak_` 控制面 API Key（未配置时全部走网页通道，配置后部分模型走开放平台 Agent API） |
+| DevEco Code（华为 CodeGenie） | 浏览器授权（本机回环回调） | 需中国区账号；模型目录由云端下发，含 GLM / DeepSeek；上游不提供余额查询，卡片不显示剩余额度；同一会话固定 Chat-Id |
+| CodeBuddy CLI（可选） | 本机已登录的 `codebuddy` CLI | 调用本机命令行进程，与 HTTP 通道并存；未安装时隐藏 |
+| Antigravity CLI（可选） | 本机已登录的 `agy` CLI | 调用本机命令行进程，与 `CodeBuddy CLI` 共用 `src/cli-lane.js`；未安装时隐藏 |
 
-另有聚合渠道：你自己填 key 的 76 家上游（`src/providers/registry.json`）。以及 EAC 车道，走宿主侧的 co-paid 凭据，没凭据就不出现。
+另有 EAC 车道，走宿主侧的 co-paid 凭据，没凭据就不出现。
+
+已移除的功能（不再提供）：免登录免费模型池与匿名/Kilo 车道（3.3.0 移除）、76 家 BYOK 聚合渠道（`providers` / `aggregate` / `combos` / `picks`）、自动更新器（`updater`）、旧 `meoo` CLI 封装、以及 `bili-config`。旧 `settings.json` 中残留的对应配置键会在启动时自动清理（见 `src/store.js` 的 `RETIRED_SETTINGS`）。
 
 ## 只做登录账号后的渠道
 
@@ -54,6 +63,12 @@ pnpm add dsh-get-it-for-free
 Qoder 报「领取未成功，status=BLOCKED」不一定是真失败。它有时先受理、稍后下发积分，插件会先重看一次活动列表，确认到 CLAIMED 就按成功记账，确认不到才报出来，交给后台下一轮再确认。
 
 多个腾讯账号各算各的，每个账号单独传自己的令牌，不共用本机那份。选择器里只列模型名，请求在它们之间轮流走。老会话里 `hy3@账号 id` 的写法仍然有效。
+
+## WorkBuddy 国际版桌面端
+
+本机已登录 WorkBuddy AI 桌面端时，WorkBuddy 国际版卡片上点「从桌面端导入」就会把桌面端的登录态读进账号池；账号列表也会自动看一眼桌面端有没有更新的登录态。桌面端从 5.6 起把令牌放在 `$wbEncrypted` 信封里，解封密钥来自桌面端 Electron 自身的存储在内存中取一次，不落盘；只读桌面端文件，不写回，不碰宿主凭据库。
+
+桌面端账号和插件自己登录的账号共用同一个池；池里已有同一 uid 时按 uid 合并，只有桌面端令牌确实更新才覆盖。聊天请求的 User-Agent、IDE 版本和会话身份头按桌面端安装的版本生成，免费模型和模型目录都按真实客户端版本走。
 
 ## TRAE 桌面端
 
@@ -89,6 +104,8 @@ Qoder 报「领取未成功，status=BLOCKED」不一定是真失败。它有时
 
 签到是活动制的：先 `/alice/user/launch` 认出当前账号的活动组，再拉活动详情（`pc_incentive_task_mvp_v3`）找 `daily_checkin`。找不到就说「这个账号当前没有签到任务」，很多免费号今天确实没有，这不是失败。找到了提交一次 `landing/checkin`，按 0/2/4 秒回查详情，只有详情里写着「今天已签」才算成功，回执成功但详情没更新时显示「待确认」。上游要求客户端运行时生成风控参数时直接说「需客户端手点」，不伪造那几个字段。
 
+模型目录里标着「工作任务」通道的条目不进选择器：`default_mode` 为 `3`、或 `conversation_mode_list` 里没有 `chat` 的（包括全部 `person-*` 第三方模型）都算这类。它们的执行运行时在豆包客户端进程里，外部客户端用对话模式发过去必回 `710020702 system error`。插件发请求一律用对话模式；会话里如果还指着这类模型，会直接提示改选「快速」「专家」等对话模型。
+
 ## DevEco Code
 
 华为 CodeGenie 的模型通道，走 `cn.devecostudio.huawei.com` 的 OpenAI 兼容 `/sse/codeGenie/maas/v2/chat/completions`。点卡片上的「登录」会打开华为授权页，授权后浏览器跳回本机的回环回调（端口在 10101 / 34567 起的几个里挑空闲的），插件当场换到长期令牌，再拿它换 30 分钟有效的 access token。账号必须是大陆区，插件在发请求前先说明白。账号资料里的实名标记不拿来拦请求：实测未实名（`realName:false`）的账号照样能正常出话。
@@ -100,6 +117,8 @@ Qoder 报「领取未成功，status=BLOCKED」不一定是真失败。它有时
 登录态存在 `~/.dsh/get-it-for-free/deveco.json`，权限 0600；access token 只在内存里，进程重启会静默用长期令牌续回来。
 
 这条通道没有余额或额度查询接口（接口清单里只有聊天、模型目录、退出排队位和令牌校验四类），所以卡片上不出现「剩余额度」那一项，也不会显示「未返回余额数据」。
+
+同一个 DSH 会话在上游算同一个会话：插件按会话 id 固定一组 `Session-Id` / `Chat-Id`（拿不到会话 id 时退到首条用户消息），落盘在 `~/.dsh/get-it-for-free/deveco-sessions.json`，热重载和重启后继续沿用，每轮只换任务 id。以前每轮都随机生成 Chat-Id，上游把它算成新会话，工具调用轮数一多就撞上 `UserSessionLimitExceeded`（`New session request rate exceeded…`，HTTP 200 的包体里 `error.code` 是 `"403"`）。现在这个失败归为限流（`RATE_LIMIT`），附中文说明与原文，不再显示成 `code UNKNOWN`。
 
 ## CodeBuddy CLI
 
@@ -119,21 +138,39 @@ Google 官方 `agy` 命令行。和上面那条同一个机制：本机起进程
 
 ## 本机 API 网关
 
-把所有渠道合成一个 OpenAI 兼容入口：`base_url` 是 `http://127.0.0.1:8326/v1`，`api_key` 一把，第一次打开这张卡自动生成（`~/.dsh/openai-gateway/api-key`，权限 0600）。
+渠道包内置一个 OpenAI 兼容入口：`base_url` 是 `http://127.0.0.1:8326/v1`，`api_key` 一把，第一次打开「本机 API 网关」卡自动生成（`~/.dsh/openai-gateway/api-key`，权限 0600）。`/v1/models`、`/v1/chat/completions`、`/v1/responses` 三条路由都在，开关关着时不监听 8326，key 照样能看能复制。卡上有「复制 base_url + Key」和「自检」，可验证端口连通性与错 key 拦截。
 
-`/v1/models`、`/v1/chat/completions`、`/v1/responses` 三条路由都在，任何认 OpenAI 协议的客户端都能直接用。卡上有「复制 base_url + Key」和一个「自检」，当场验证端口通不通、错 key 会不会被挡。开关关着时不监听 8326，key 照样能看能复制。
+插件自身另提供本机转发端口（`src/forward.js`，默认 `127.0.0.1:18899`，兼容 OpenAI 与 Anthropic 协议）及可选的局域网中继（`forward.lan`），用于把插件管理的模型暴露给本机或局域网其他客户端。
 
-## 修过的坑
+## 架构与目录结构
 
-Qoder 的模型表把最新旗舰一直标成旧名，还留着已经下架的预览版，所以点「刷新模型」永远刷不出正式版。现在兜底表把 `qmodel_latest` 正名为 Qwen4-Max、按官方倍率 0.4 计，并删掉了预览版那一条。
+| 路径 | 职责 |
+| --- | --- |
+| `index.js` | 纯装配入口（428 行）：挂载插件服务、可选通道、定时任务与 API 路由 |
+| `src/sdk/` | 公共底座（4 个模块）：`store.js`（原子落盘与路径解析）、`sse.js`（SSE 帧解析）、`http-client.js`（超时与 JSON/HTTP 请求）、`cdp-capture.js`（浏览器定位、CDP 连接、Cookie 提取与进程关闭，供 `src/doubao/login.js` 与 `src/meoo-web/login.js` 复用） |
+| `src/routes/` | 按领域拆分的 11 个路由模块：`index.js`、`helpers.js`、`settings.js`、`channels.js`、`models.js`、`doubao.js`、`deveco.js`、`qwenwork.js`、`meoo-web.js`、`gateway.js`、`token-saver.js` |
+| `src/app/` | 装配辅助（7 个模块）：通道挂载（`channels.js`）、控制器（`controllers.js`）、模型刷新（`model-refresh.js`）、轮询清理（`sweeps.js`）、辅助函数（`helpers.js`、`meoo-helpers.js`、`constants.js`） |
+| `src/token-saver/` | 短上下文压缩与省 Token 模块（完整保留） |
+| `src/local-optimize.js` | 本机转发前置省配额优化（保留） |
+| `src/forward.js` | 本机 OpenAI / Anthropic 兼容转发端口（默认 `127.0.0.1:18899`）与局域网中继 |
+| `src/egress.js` | 出口代理路由（订阅/客户端代理） |
+| `ui/` | 21 个前端组件源码（约 3,500 行，按 `channels/`、`panels/` 及公共模块拆分；4 个通道 RPC 的公共逻辑收在 `ui/channels/http-rpc-helpers.js`） |
+| `scripts/build-client.mjs` | 通过 `esbuild` 将 `ui/index.js` 打包为根目录 `client.js`（保持零前端运行依赖） |
+| `test/` | 离线单元测试（`node:test`）与 `test/probes/` 下 10 个回归探针（不打进发布包） |
+| `eslint.config.mjs` | ESLint 静态检查配置（覆盖 `index.js`、`src/`、`ui/`、`scripts/*.mjs`、`test/**/*.mjs`） |
+| `.github/workflows/ci.yml` | CI 工作流（依次执行 `lint`、`test` 与语法检查） |
+| `docs/维护规范.md` | 长期维护规范（`pack.js` 冻结原则、新渠道接入规范、提交前校验流程） |
+| `vendor/channel-pack/pack.js` | 内置渠道包运行时产物；已剥离内联 `undici` 与 `jose`，改为从 `package.json` 正式依赖导入 |
 
-CodeArts 的临时令牌大约两小时一换。以前面板上的余额、签到状态、一键领取直接拿存储里的凭据去请求，宿主刚启动就打开设置页时正好撞上旧令牌，两个账号一起报 `APIG.0602 the security token has expired`。现在这三条读接口发请求前先按需续期，真撞上过期就强制续期并原样重发一次。账号行的「续期」也改成真换一份新令牌，不再因为「还剩一小时」而什么都不做。
+## 开发、构建与安装依赖
 
-CodeArts 的授权本身是另一回事。它发下来的 `refresh_token` 从第一次授权起 30 天绝对到期，中途怎么续期都不会把这个时间往后推，到点只能由账号本人重新授权一次。所以账号卡片多了一枚「授权到期」徽标：直接解 `refresh_token` 里写着的到期时间，不必额外请求；剩 7 天转橙、剩 3 天转红，后台日志同时打一行 `[WARN]`。它只提醒不续期——知道哪天会断，比断了才发现好。
+根目录 `package.json` 声明了 2 个运行时依赖（`jose`、`undici`）和 2 个开发依赖（`esbuild`、`eslint`）。
 
-Raccoon 的 300 积分不是定时发的：服务端在账号当天第一次以网页客户端身份访问办公接口时才落库，账单里 `client_type` 写 `web`。所以「一键领取」先查当天账单，没有就模仿网页端请求头发几条只读办公接口，隔一会儿再看账单确认到账；已经发过的直接说「今日积分已经发过了」。还没领过的一次性桌面端登录奖励在同一按钮里顺带领。
-
-商汤 Raccoon 与 Loomy 之前被当成华为云去探活，永远测不过，现在各走各的适配器。腾讯 HTTP 通道的风控指纹在发请求前逐字替换（上游靠提示词指纹判定不是官方客户端，命中回 400），已知两处是 `DeepSeek` 这个词组和两行路径说明，都改成同义句，意思不变。
+- **拉取或覆盖源码后**：先执行 `npm install` 安装依赖。若覆盖到 DSH 宿主 profile 中运行，需确保对应依赖（尤其是 `jose`、`undici`）已在目标环境中安装。
+- **构建前端产物**：修改 `ui/` 源码后执行 `npm run build:client`，重新生成根目录 `client.js`（提交前须保持与 `ui/` 同步）。
+- **静态检查**：执行 `npm run lint`（`eslint .`），检查未声明变量、重复键、不可达代码与未使用变量。
+- **离线测试**：执行 `npm test`（`node --test test/*.test.mjs`），运行离线单元测试（包含 `cdp-capture`、`qwenwork-stream`、`store-and-sync`）与 10 个离线回归探针。
+- **自检验证**：执行 `npm run selftest`，检查入口语法、宿主半身导入、`apply()` 试跑，以及在隔离 `vm` 中加载 `client.js`、执行 `apply()`、递归渲染设置页到全部渠道卡并执行 `useEffect`/清理函数的挂载冒烟测试。
 
 ## 配置
 
@@ -143,7 +180,7 @@ Raccoon 的 300 积分不是定时发的：服务端在账号当天第一次以�
 | --- | --- |
 | `enabled` | 总开关，关掉后本插件的模型不再出服务 |
 | `hiddenModelIds` | 单独隐藏的模型 id |
-| `hideFreeModels` / `hideEacModels` | 按来源分组隐藏 |
+| `hideEacModels` | 隐藏 EAC 车道模型（`hideFreeModels` 已随 3.3.0 退役，启动时自动清除） |
 | `probeIntervalMinutes` | 模型目录探测周期，默认 15 分钟 |
 | `autoReloadWatch` | 改插件目录后自动热重载 |
 | `hiddenChannels` | 页面上收起的渠道卡 |

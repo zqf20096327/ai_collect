@@ -45,6 +45,7 @@ A huge list of great stuff you can get for free!
 | [Arize AI](https://arize.com) | Machine learning observability for model monitoring and root-causing issues such as data quality and performance drift. Free up to two models. |
 | [AssetFeed](https://assetfeed.com) | Text embedding and reranking models, an OCR model and an English AI-text detector behind one API key. Free plan has 100 credits a month. |
 | [Atlas Toolkit](https://atlastk.org) | Lightweight library to develop single-page web applications that are instantly accessible. Available for Java, Node.js, Perl, Python, and Ruby. |
+| [AutoHorse](https://autohorse.top) | Free unauthenticated GitHub README SVG card API (profile stats, repository cards, and 2026 Wrapped receipts) served from Cloudflare Workers with edge caching, plus 11 browser-local developer utilities. No signup, OAuth, or API key required. |
 | [AwardSpace](https://www.awardspace.com) | AwardSpace offers free web hosting with a free subdomain, PHP, MySQL, app installer, email sending, and no ads. |
 | [Beeceptor](https://beeceptor.com?utm_source=free-for-life) | Create a Mock API server in a few seconds. Free 50 requests per day for life, and no need of credit card. Beeceptor is a no-code solution to iterate API design faster and allow parallel development.|
 | [Calendarific](https://calendarific.com) | Enterprise-grade Public holiday API service for over 200 countries. Free plan includes 1000 calls per month. |
@@ -79,6 +80,7 @@ A huge list of great stuff you can get for free!
 | [Fair Value Calculator](https://fairvalue-calculator.com) | Fair value estimates and quality scores for 40,000+ listed stocks worldwide. A free account includes a hosted MCP server for ChatGPT, Claude and other assistants with 3 full verdicts and 30 quick snapshots a day. No credit card. |
 | [Free LLM API Hub](https://freellmapihub.com) | Open dataset (MIT) of free tiers and trial credits for LLM APIs, each entry dated and sourced to the provider's docs. Free JSON API with no key or account, plus CSV and llms.txt. |
 | [FreeFlarum](https://freeflarum.com) | FreeFlarum is a free Flarum hosting service that allows users to quickly create and manage Flarum-based forums without the need for technical expertise or server management. |
+| [FTL](https://ftl.holosol.xyz) | Real-time Solana LP firehose and DEX analytics REST API covering 37 Solana DEXs (`/api/feed` and `/api/tokens/hot`). Free public JSON endpoints with no API key, signup, or credit card required. |
 | [ImmigrationHelp](https://immigrationhelp.fyi) | Directory of DOJ-authorized immigration legal providers by US city from EOIR public registers. Free REST API and MCP endpoint, no key. |
 | [IP.City](https://ip.city) | 100 free IP geo-location requests per day. |
 | [IPASIS](https://ipasis.com) | Real-time bot detection and fraud prevention API. Combines IP reputation, VPN/proxy/Tor detection, and email validation in a single API call. Free tier includes 1,000 requests/day with no credit card required. |
@@ -89,6 +91,7 @@ A huge list of great stuff you can get for free!
 | [Mockae](https://mockae.com) | Fake REST API powered by Lua. |
 | [Noms](https://noms.sh) | Nutrition data API for 3.7M foods and 298K brands across 230 countries, with barcode lookup and up to 177 nutrients per food. Free tier: 250 requests/day, no credit card. |
 | [OntarioNet CN Test](https://cntest.ontarionet.ca) | Check if a website is blocked in China by the Great Firewall. It identifies DNS pollution by comparing DNS results and ASN information detected by servers in China versus servers in the United States. |
+| [Onyxcine PDF](https://onyxcine.com/pdf) | Convert Markdown, HTML, URLs, or JSON templates (invoices, receipts, AI reports) into commercial PDFs and 1200x630 OG images via web UI, REST API, or MCP. Free tier includes 50 monthly renders with no Puppeteer or Chromium setup. |
 | [PDFBolt](https://pdfbolt.com) | Transform templates, HTML, or URLs into professional PDFs with our AI‑powered API. Free plan includes 100 documents/month. |
 | [PendingDelete.net](https://pendingdelete.net) | Daily lists of .com and other domains in pending delete and dropping today, with free CSV/JSON downloads, WHOIS/RDAP lookups and an MCP server. |
 | [Pythonium](https://pythonium.net/mockapy) | Create a mock API using a Python rule engine. |
@@ -122,8 +125,10 @@ A huge list of great stuff you can get for free!
 | [Google Gemini](https://gemini.google.com) | Google Gemini is a assistant like ChatGPT, but you can upload photos and for free and it can access the internet. Successor of Google Bard. |
 | [Google Labs FX](https://labs.google/fx) | Google Labs FX is an experimental hub for AI-powered video, image and text tools from Google. It showcases early prototypes like ImageFX and VideoFX image/video generation and other creative AI features. |
 | [Hugging Face](https://huggingface.co) | The platform where the machine learning community collaborates on models, datasets, and applications. |
+| [HyperFrames Studio](https://hyperframes.studio) | AI video editor from HeyGen, in the browser or as a desktop app for Mac, Windows and Linux. Add your footage or describe a video, and it adds captions, cuts by editing the transcript, removes silences and builds titles and motion graphics, then exports MP4. The free plan includes unlimited local exports. |
 | [Kavel](https://www.kavel.ai) | AI image generator with a free image API that needs no API key or account. Generate from a prompt over plain HTTP; SDKs for Python, JavaScript, Go, Rust and more. |
 | [KeepThread](https://keepthread.jianlanzhiwei.com) | Local-first Chrome, Firefox, and Edge extension that exports ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok, Kimi, and GLM chats into clean Markdown, image-bundled offline ZIPs, and local Obsidian Vault folders with zero cloud servers and no account required. Single-thread Markdown/ZIP exports, Full Capture, cherry-picking turns, and 5 local vault syncs are free for life. |
+| [KobeanEngram](https://github.com/kobenguyent/KobeanEngram) | A human-like persistent memory & plain-text Markdown logbook for every AI provider on your Mac. |
 | [Lumo](https://lumo.proton.me) | Lumo is a privacy respecting AI chatbot made by Proton. |
 | [Microsoft Copilot](https://copilot.microsoft.com) | You can ask complex questions, find comprehensive answers, get summarized information, find inspiration to build upon all in a side-by-side view, with no need to flip between tabs. |
 | [Mistral](https://mistral.ai) | Mistral AI offers open-source and commercial AI models including Mistral Large 2 and Mistral Small 3.1. Features multilingual support, code generation, and can run on consumer hardware. |
@@ -133,6 +138,7 @@ A huge list of great stuff you can get for free!
 | [Phind](https://phind.com) | AI chatbot built for developers in a chat-like form. |
 | [Poe](https://poe.com) | Poe is chat-based AI. Uses GPT-3.5. |
 | [Scalekit](https://www.scalekit.com) | AI agent integrations platform and MCP gateway: connects AI agents to 1,100+ apps and 55,000+ tools, with each call made on behalf of the end user, tools scoped per agent and every call logged. Free plan: 10,000 tool calls and 10,000 trigger events a month, no credit card. |
+| [Vidmoat](https://vidmoat.com) | Browser video editor with an AI agent built in: describe the edit and it builds it on a timeline you can still change by hand, with captions, colour, music and voiceover. The Hobby plan is free; paid plans add more usage. |
 | [Yap Voice Typing](https://yapapp.cc/voice-typing-extension) | Free Chrome and Firefox extension for voice typing in any text box. OpenAI's Whisper runs inside the browser, so audio never leaves your computer. No account needed, 99 languages. |
 | [YYLO](https://yylo.dev) | YYLO is an open-source command-line orchestrator for AI coding agents, repeatable workflows and receipt-backed repository changes. It works with agents such as Claude Code, Codex and Pi, running task boards, worktrees and typed merge flows in your Git repositories. Free and open source under the MIT license. |
 
@@ -208,6 +214,7 @@ A huge list of great stuff you can get for free!
 | [Nano](https://www.nano-editor.org) | A terminal-based text editor. |
 | [Neovim](https://neovim.io) | Modern, open-source fork of the Vim text editor, designed to maximize extensibility, usability, and performance. |
 | [Notepad++](https://notepad-plus-plus.org) | A free and open-source text and source code editor for use with Microsoft Windows. |
+| [OnlineCompiler.io](https://onlinecompiler.io) | Free online compiler for 46 languages: run code in the browser with no account and no ads, and practise with problems checked by hidden tests. |
 | [OnlineGDB](https://www.onlinegdb.com) | Online compiler and debugger for C/C++ and other languages. |
 | [Positron](https://positron.posit.co) | Positron is a free IDE for data science built by Posit PBC (the creators of RStudio). |
 | [Project IDX](https://idx.dev) | An online code editor made by Google for developers which incorporates AI. |
@@ -244,6 +251,7 @@ A huge list of great stuff you can get for free!
 | [Harvard Online Courses](https://pll.harvard.edu/catalog/free) | Provides free courses in computer science and programming, among other fields. |
 | [Khan Academy](https://www.khanacademy.org) | Offers free coding classes, especially good for beginners and younger learners. |
 | [MIT OpenCourseWare](https://ocw.mit.edu) | Provides free introductory programming courses from MIT. |
+| [Paul's Python Course](https://paulspythoncourse.com) | A free, browser-based Python course where you learn by building 116 projects, from print() to machine learning, with nothing to install and no sign-up needed to start. |
 | [PY4E - Python for Everybody](https://www.py4e.com) | This web site is building a set of free materials, lectures, book and assignments to help students learn how to program in Python. |
 | [The Odin Project](https://www.theodinproject.com) | The Odin Project provides a free open source coding curriculum that can be taken entirely online. |
 | [W3Schools](https://www.w3schools.com) | Offers free tutorials on web development technologies like HTML, CSS, JavaScript, and more. |
@@ -338,9 +346,11 @@ A huge list of great stuff you can get for free!
 | [ItsPaint](https://itspaintmac.com) | Free, open-source native macOS paint and screenshot markup app. Crop, annotate, add numbered step badges, pixelate, and export to 8 formats. |
 | [kdpbook.io KDP Cover Size Calculator](https://kdpbook.io/kdp/cover-size-calculator) | Free full-wrap KDP cover size calculator for any trim, paper and page count, paperback or hardcover, with a downloadable SVG cover template (bleed, spine, safe area and barcode guides) that opens at true size in Illustrator, Affinity, Inkscape or Canva. No account needed. |
 | [Kite](https://kite.new) | Collaborative design canvas that AI agents (Claude, ChatGPT, Cursor, Codex) can draw in through a hosted MCP server, creating real editable layers next to your team. Free plan with unlimited editors, 3 files and 200 agent actions a day. |
+| [LocalFileKit](https://www.getlocalfilekit.com) | Free in-browser file tools: compress, resize and convert images (JPG, PNG, WebP, AVIF, SVG, GIF), convert or compress video and audio, and merge, split or convert PDFs. Files are processed on your device and never uploaded; no account needed. |
 | [Lucentra](https://github.com/kobenguyent/Lucentra) | Lucentra is a native, Metal-accelerated macOS studio application built with SwiftUI, CoreImage, AVFoundation, and Apple Vision for non-destructive photo & movie editing. |
 | [Lunacy](https://icons8.com/lunacy) | Free design software that keeps your flow with AI tools and built-in graphics. |
 | [MDBootstrap](https://mdbootstrap.com) | Free for personal & commercial use Bootstrap, Angular, React, and Vue UI Kits with over 700 components, stunning templates, 1-min installation, extensive tutorials & huge community. |
+| [Minecraft Pixel Art](https://minecraft-pixel-art.com/editor/blueprint) | Convert an image into a Minecraft block blueprint with material counts and a PNG reference. Free, no account needed. |
 | [Mint Free 3D Models](https://mint.gg/free-3d-models) | 8,573+ free CC0 1.0 GLB 3D models across 38 categories with a public no-key JSON catalog API and browser GLB viewer/optimizer utilities. Commercial use, no signup or attribution required. |
 | [noattributionicons](https://noattributionicons.com) | 3,700+ flat color icons in 216 themed packs. SVG and PNG, free for commercial use, no attribution, no sign-up. |
 | [Offline GIF Editor](https://offlinegifeditor.com) | Free browser-local animated GIF, WebP, and APNG editor, optimizer, resizer, text animator, and WebCodecs video-to-GIF converter with 35 tools. Files are processed locally in the browser with zero uploads and no account needed. |
@@ -428,6 +438,7 @@ A huge list of great stuff you can get for free!
 | [Stripo](https://stripo.email) | Email design platform. Free plan: 2 users, 3 projects, 10 stored emails, 4 exports/month. |
 | [Takeout](https://takeout.bysourfruit.com) | A constantly updated email service that makes sending emails extremely easy. 500 transactional emails/month free. |
 | [Tempail](https://tempail.com) | Free temporary/disposable email for 1 hour per session with qr codes to regain the session. |
+| [TempInbox](https://tempinbox.dev) | Free receive-only temporary email with up to three inboxes saved in one browser and no account required. |
 | [Temp Mail](https://temp-mail.org) | Free temporary/disposable email per session. |
 | [TempMail10min](https://temp-mail10min.online) | Free disposable temporary email generator with 5, 10, 15, and 30-minute auto-destruct inboxes for fast OTP verification. |
 | [Tutanota](https://tutanota.com) | An email service that prioritizes privacy. The free plan has restrictions such as a maximum of 1gb of storage, 1 calendar per account, and only 1 email per account with a 48 hour verification period to prevent abuse. |
@@ -464,6 +475,7 @@ A huge list of great stuff you can get for free!
 | [JetBrains](https://www.jetbrains.com/community/education) | Get free access to all JetBrains IDEs for personal use at school or at home, as long as you're a teacher or a student. |
 | [Microsoft 365](https://www.microsoft.com/education/products/office) | Students and educators at eligible institutions can sign up for Office 365 Education for free, including Word, Excel, PowerPoint, OneNote, and now Microsoft Teams, plus additional classroom tools. A valid school email is required. |
 | [Microsoft Azure](https://azure.microsoft.com) | Microsoft Azure provides a student plan that grants free access to various services, although some limitations may apply. Please note that the educational "trial" period is valid for one year. |
+| [PrismResume Free Templates](https://prismresume.com/templates/free-download) | Free single-column ATS-friendly Word (.docx) resume and academic CV templates (50+ tracks, US Letter & A4), plus a browser plain-text formatter and formatting checker. No account, no email wall, and no watermark required for template downloads or checks. |
 | [Roadmap.sh](https://roadmap.sh) | Roadmap.sh is a free platform that provides learning roadmaps for technical topics such as Blockchain, UX Design, and Frontend Development. |
 | [StudyArena](https://studyarena.com) | Compare three AI answers to a study question side by side, vote for the most helpful answer, and reveal which model wrote each one. A free account is required. |
 | [TotallyNotQuizlet](https://totallynotquizlet.codeberg.page/study) | TotallyNotQuizlet is a fast, privacy‑friendly study tool with flashcards, learn, match, type, and test learning modes. It's lightweight with no ads, no logins, and no data collection. Study sets are stored locally on-device or shared through Base64 links, making it ideal for both quick studying and classrooms. |
@@ -634,6 +646,7 @@ A huge list of great stuff you can get for free!
 | Website | Description |
 |:-:|-|
 | [Adapty.io](https://adapty.io) | One-stop solution with open-source SDK for mobile in-app subscriptions integration to iOS, Android, React Native, Flutter, Unity, or web app. Free up to $10k monthly revenue. |
+| [Bank Statement Formatter](https://bankstatementformatter.com) | Free browser-local bank statement PDF to two-sheet Excel (.xlsx) and QuickBooks/Xero CSV converter with row-by-row balance reconciliation. Digital PDFs run strictly in your browser with zero uploads and no account required (free up to 3 pages per file forever). |
 | [Coin360](https://api.coin360.com) | Provides cryptocurrency market data including latest crypto exchange rates and historical data. |
 | [CoinGecko](https://www.coingecko.com/en/api) | Provides cryptocurrency market data including latest crypto exchange rates and historical data. Free tier requires attribution. |
 | [CoinMarketCap](https://coinmarketcap.com/api) | Provides cryptocurrency market data including latest crypto and fiat currency exchange rates. Free tier offers 10K call credits/month. |

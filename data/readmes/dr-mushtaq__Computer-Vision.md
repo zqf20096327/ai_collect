@@ -311,7 +311,7 @@ If link is not working then you need to create account in couresteach.com then y
 </details>
 
 <details> 
-<summary> <h2>📕Course Title - 👁️ Course Title:Computer Vision with Machine learning</h2> </summary>
+<summary> <h2>👁️ Course Title:Computer Vision with Machine learning</h2> </summary>
 
 #### YouTube Channels
 - **[CS 198-126: Modern Computer Vision Fall 2022 (UC Berkeley)](https://www.youtube.com/playlist?list=PLzWRmD0Vi2KVsrCqA4VnztE4t71KnTnP5)** - FREE
@@ -349,7 +349,7 @@ explore transformer architecture in the context of computer vision and learn how
 
 | Topic Name/Tutorial | Video | Code | Note|Extra Resoruces|
 |---|---|---|---|---|
-| [**1-Neural Networks**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
+| [**1-Neural Networks**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1hTYqkjezHSfhvXPT9pFdoA5YN7xcwsBy/view?usp=sharing)[-2](https://youtu.be/3Jy--XWWvlk?si=VyV7h_wqhoH7oH7m) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 | [**2-Fully Connected Neural Network Architecture**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 | [**3-Convolutional Networks**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 | [**4-CNN Architectures**](https://coursesteach.com/mod/page/view.php?id=10657)| [1](https://drive.google.com/file/d/1KFnLbH22xmUURQ3xOVidlA1DqJTtthr8/view?usp=sharing)[-2](https://youtu.be/o9XrwPZI_F0?si=OkH2bh09wip2VLlo) |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
@@ -468,4 +468,4 @@ delve into the realm of zero-shot learning in computer vision, covering aspects 
 |[**✅13-Computer Vision Course by hugging face**](https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
 |[**✅14-Introduction to Computer Vision and Image Processing by coursera**](https://www.coursera.org/learn/introduction-computer-vision-watson-opencv?irclickid=RIMwY4SGUxycUVyXND0fZwm4UkuSMZQ473AAU80&irgwc=1&afsrc=1&utm_medium=partners&utm_source=impact&utm_campaign=3401872&utm_content=b2c&utm_campaignid=thecleverprogrammer&utm_term=14726_CR_1164545_)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
 |[**✅15-Deep Learning for Computer Vision Specialization by coursera**](https://www.coursera.org/specializations/deep-learning-computer-vision?irclickid=RIMwY4SGUxycUVyXND0fZwm4UkuSMe1873AAU80&irgwc=1&afsrc=1&utm_medium=partners&utm_source=impact&utm_campaign=3401872&utm_content=b2c&utm_campaignid=thecleverprogrammer&utm_term=14726_CR_1164545_)|we’ll cover everything from the basics to the latest advancements in computer vision.|[Github](https://github.com/huggingface/computer-vision-course/tree/main)|
-|[**✅16-Kaggle Learn**](https://www.kaggle.com/learn)|we’ll cover everything from the basics to the lat
+|[**✅16-Kaggle Learn**](https://www.kaggle.com/learn)|we’ll cover everything from the basics to the latest advancements

@@ -71,6 +71,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [ResearchRabbit](https://www.researchrabbit.ai/) – Visual discovery tool for academic literature networks.
 - [Scholarcy](https://www.scholarcy.com/) – AI assistant for summarizing research papers.
 - [ExplainPaper](https://www.explainpaper.com/) – Highlight sections of papers and get explanations.
+- [PaperFlow](https://paperflow.one/) — Browser-based summaries, translations, and Markdown notes from text-based research PDFs; sign-in and plan limits apply.
 - [Bibby AI](https://trybibby.com/) – AI LaTeX editor for research papers with citation search across scholarly databases and BibTeX validation.
 
 ## Dataset Tools

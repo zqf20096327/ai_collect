@@ -8,7 +8,7 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-19-2E74B5.svg)](skills/README.md)
 [![Modules](https://img.shields.io/badge/%E6%A8%A1%E5%9D%97-5-0B2545.svg)](#技能矩阵)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -150,7 +150,7 @@ Copy-Item -Recurse .\skills\papercheck "$env:USERPROFILE\.codex\skills\paperchec
 ├── manifest.yml             # 机读技能索引（id / 分类 / 入口）
 ├── CONTRIBUTING.md          # 协作规则
 ├── SECURITY.md              # 密钥和安全策略
-├── LICENSE                  # MIT License
+├── LICENSE                  # MITNC-1.0
 ├── README.md                # 中文 README（默认）
 └── README.en.md             # 英文 README
 ```
@@ -167,4 +167,4 @@ Copy-Item -Recurse .\skills\papercheck "$env:USERPROFILE\.codex\skills\paperchec
 
 ## 许可证
 
-本项目采用 [MIT License](LICENSE)。
+本项目中有权重授权的自有内容采用 [MITNC-1.0](LICENSE)。带有独立 LICENSE 或 NOTICE 的内容按其原有声明授权，第三方内容保留原有许可。

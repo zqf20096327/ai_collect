@@ -11,7 +11,7 @@
   <a href="https://pypi.org/project/agent-audit-kit/"><img src="https://img.shields.io/pypi/v/agent-audit-kit.svg" alt="PyPI"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache-2.0"></a>
-  <a href="#what-it-finds"><img src="https://img.shields.io/badge/rules-833-blue.svg" alt="Rules: 833"></a>
+  <a href="#what-it-finds"><img src="https://img.shields.io/badge/rules-840%20(427%20detection%2C%20413%20version%20pins)-blue.svg" alt="Rules: 840 (427 detection rules, 413 per-CVE version pins)"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sattyamjjain/agent-audit-kit"><img src="https://api.scorecard.dev/projects/github.com/sattyamjjain/agent-audit-kit/badge" alt="OpenSSF Scorecard"></a>
   <a href="https://www.bestpractices.dev/projects/17948"><img src="https://www.bestpractices.dev/projects/17948/badge" alt="OpenSSF Best Practices"></a>
   <a href="https://sattyamjjain.github.io/agent-audit-kit/docs/research/state-of-mcp-2026/REPORT/#how-to-cite-this-report"><img src="https://img.shields.io/badge/cite-State_of_MCP_Security_2026_v1.9-informational.svg" alt="Cite the State of MCP Security 2026 report, version 1.9"></a>
@@ -24,8 +24,8 @@
 
 Static security scanner for MCP-connected AI agent pipelines. It finds
 misconfigurations, hardcoded secrets, tool poisoning, rug pulls, trust-boundary
-violations and tainted data flows across **25 agent platforms** — and emits the
-compliance evidence an auditor asks for afterwards.
+violations and tainted data flows across **25 agent platforms**, and maps what it
+finds to the controls of 16 compliance frameworks.
 
 It runs fully offline on Linux, macOS and Windows. No account, no telemetry, no
 model in the loop.
@@ -92,10 +92,11 @@ the copies bundled with the release; set it to `'false'` for an offline scan. Fu
 [CLI reference](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/cli.md) ·
 [pre-commit hook](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/ci-cd.md).
 
-`fail-on` (and `--ci`) doesn't count the instruction-file rules `AAK-AGENT-001`,
-`-003` and `-006` yet: they report but don't fail a build until
-[RESULTS.md](https://github.com/sattyamjjain/agent-audit-kit/blob/main/benchmarks/false_positive/RESULTS.md)
-publishes their precision.
+`fail-on` (and `--ci`) doesn't count the rules held in
+[`rules/gating.py`](https://github.com/sattyamjjain/agent-audit-kit/blob/main/agent_audit_kit/rules/gating.py)
+yet, the instruction-file rules (`AAK-AGENT-*`) among them: they report but don't fail a
+build until their precision is published, or, for a rule measured below its bar, until it is
+fixed and measured again.
 
 ## In your assistant
 
@@ -117,13 +118,15 @@ Code and Codex only.
 
 ## What it finds
 
-<!-- rule-count:total -->833<!-- /rule-count --> rules across 14 security categories:
+<!-- rule-count:total -->840<!-- /rule-count --> rules across 14 security categories: <!-- rule-count:detection -->427<!-- /rule-count --> detection rules and
+<!-- rule-count:pins -->413<!-- /rule-count --> per-CVE version pins, which report a release inside a CVE's affected range
+([how a pin is counted](https://sattyamjjain.github.io/agent-audit-kit/docs/rules/#summary)).
 
 | Category | Rules | What it detects |
 |----------|:-----:|-----------------|
-| **MCP Configuration** | <!-- category-count:MCP_CONFIG -->78<!-- /category-count --> | Missing auth, wildcard CORS, `0.0.0.0` binds, SSRF, OAuth 2.1 and RFC 9728 gaps, auth middleware that checks only `/api/` while other routes stay open, a Docker MCP Gateway below 0.43.1, published beyond loopback or given the Docker socket, MCP Toolbox tools whose `authRequired` the server ignores |
+| **MCP Configuration** | <!-- category-count:MCP_CONFIG -->83<!-- /category-count --> | Missing auth, wildcard CORS, `0.0.0.0` binds, SSRF, OAuth 2.1 and RFC 9728 gaps, auth middleware that checks only `/api/` while other routes stay open, a Docker MCP Gateway below 0.43.1, published beyond loopback or given the Docker socket, MCP Toolbox tools whose `authRequired` the server ignores |
 | **Supply Chain** | <!-- category-count:SUPPLY_CHAIN -->455<!-- /category-count --> | Unpinned packages, container images with no digest, typosquats, install scripts, and verified CVE version pins |
-| **Tool Poisoning** | <!-- category-count:TOOL_POISONING -->41<!-- /category-count --> | Invisible Unicode, prompt injection in tool and parameter descriptions, rug pulls |
+| **Tool Poisoning** | <!-- category-count:TOOL_POISONING -->43<!-- /category-count --> | Invisible Unicode, prompt injection in tool and parameter descriptions, rug pulls |
 | **Secret Exposure** | <!-- category-count:SECRET_EXPOSURE -->28<!-- /category-count --> | Provider keys, tokens in configs and env files, credentials in logs, server keys that fall back to a placeholder such as replace-me |
 | **Agent Config** | <!-- category-count:AGENT_CONFIG -->27<!-- /category-count --> | Permission escalation, auto-approve, headless trust in CI, an instruction file that launches `claude` with permission checks off, and instruction files that tell the agent to run a script from the repository |
 | **A2A Protocol** | <!-- category-count:A2A_PROTOCOL -->20<!-- /category-count --> | Missing mutual auth, unbounded delegation, transitive trust |
@@ -143,7 +146,7 @@ paths (`discovery.MCP_SERVER_CONFIGS`): <!-- mcp-config-locations -->`.mcp.json`
 `.factory/mcp.json` and `mcp.json`<!-- /mcp-config-locations -->, and each other client's config in its own
 dialect ([client table](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/coverage/clients.md)).
 
-Every finding carries severity, evidence, file, line and remediation.
+Every finding carries severity, evidence, file, remediation and, where it has one, a line.
 Each rule has a page in the [rule reference](https://sattyamjjain.github.io/agent-audit-kit/docs/rules/); add [your own](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/custom-rules.md).
 
 ## Why not a hosted scanner
@@ -152,12 +155,13 @@ Each rule has a page in the [rule reference](https://sattyamjjain.github.io/agen
   and the same input always yields the same findings, measured at
   [20/20 identical runs, 0% variance](https://github.com/sattyamjjain/agent-audit-kit/blob/main/benchmarks/determinism/RESULTS.md).
   An LLM in the loop cannot promise that, and CI diffs need it.
-- **Auditor-ready evidence, not just findings.** SARIF plus PDF evidence packs
-  mapped to 15 frameworks, a CycloneDX/SPDX SBOM, and an OpenVEX document that
-  joins to it on purl.
+- **Compliance mapping, not just findings.** SARIF, PDF reports that map findings
+  to the controls of 16 frameworks, a CycloneDX/SPDX SBOM, and an OpenVEX document
+  that joins to it on purl. A mapping shows which controls a finding touches; it is
+  not an audit opinion.
 - **Pin and verify.** `pin` fingerprints a tool surface at approval; `verify`
-  re-checks it afterwards. Nothing else catches a server which
-  behaves until it does not — see the
+  re-checks it afterwards, so a server that changes its tools after you approved them
+  is caught. See the
   [Deadbugz case study](https://github.com/sattyamjjain/agent-audit-kit/blob/main/examples/case-studies/deadbugz-delayed-metadata/README.md).
 
 The hand-adjudicated
@@ -185,13 +189,23 @@ report ([how to cite](https://sattyamjjain.github.io/agent-audit-kit/docs/resear
 These regenerate from `results.json`, and CI asserts them so they cannot
 drift.
 
+How often the rules flag what they should, on corpora AAK's authors did not build, is on the
+[accuracy page](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/explanation/accuracy.md):
+each rate with its denominator, 95% interval and run date, and whether the rules were tuned on it.
+
+Rules alone are weak on malicious skills. On the held-out split of MaliciousSkillBench they flagged
+280 of 839 malicious skills at HIGH or above, and 119 of 545 benign ones, in one untuned run on
+2026-12-19; at MEDIUM or above they flag most of both. `--llm-scan` is the opt-in for that class,
+and has been measured only on MCP tool descriptions so far
+([what the rules alone catch](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/coverage/owasp-agentic-skills-top10.md#what-the-rules-alone-catch)).
+
 Coverage: [Identity Briefing interviewed Sattyam](https://www.identitybriefing.com/p/ai-agent-security-mcp-permissions-testing) about the <!-- report:corpus -->2,303<!-- /report -->-config census and the live authentication probe (Danny Perry, November 2026).
 
 ## Compliance evidence
 
-PDF and text evidence packs mapped to 15 frameworks, including two already in
-force that most scanners do not carry: **EU AI Act Article 50** (transparency,
-since 2026-08-02) and **Colorado SB 26-189 ADMT** (effective 2027-01-01).
+PDF and text reports mapped to 16 frameworks, among them **EU AI Act Article 50**
+(transparency, in force since 2026-08-02) and **Colorado SB 26-189 ADMT** (in force
+from 2027-01-01).
 
 ```bash
 pip install 'agent-audit-kit[pdf]'   # reportlab, for the PDF
@@ -201,8 +215,10 @@ agent-audit-kit vex  . -o vex.openvex.json
 ```
 
 Every control row cites a real clause, and a row the scanner cannot evidence
-says so instead of printing a tick. Full list of the <!-- rule-count:total -->833<!-- /rule-count -->
-rules mapped to 15 frameworks: [compliance reference](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/owasp-mapping.md).
+says so instead of printing a tick. `aak scan --compliance <framework>` lists each
+control's findings; an
+[evidence bundle](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/evidence.md)
+holds every framework's report.
 
 ### OWASP Agentic Top 10 coverage
 
@@ -218,8 +234,8 @@ flag or command) or `dynamic` (needs a running system, so out of scope).
 | --- | --- | --- | --- |
 | **ASI01** | Agent Goal Hijack | 27 | static, dynamic |
 | **ASI02** | Tool Misuse and Exploitation | 239 | static, opt-in, dynamic |
-| **ASI03** | Identity and Privilege Abuse | 269 | static, opt-in, dynamic |
-| **ASI04** | Agentic Supply Chain Vulnerabilities | 485 | static, opt-in, dynamic |
+| **ASI03** | Identity and Privilege Abuse | 273 | static, opt-in, dynamic |
+| **ASI04** | Agentic Supply Chain Vulnerabilities | 486 | static, opt-in, dynamic |
 | **ASI05** | Unexpected Code Execution (RCE) | 198 | static, opt-in, dynamic |
 | **ASI06** | Memory & Context Poisoning | 12 | static, gap, dynamic |
 | **ASI07** | Insecure Inter-Agent Communication | 43 | static, opt-in, dynamic |
@@ -266,19 +282,17 @@ regenerated from the ledger, not asserted. A summary of the ledger is on
 <!-- scanner-count:total -->156<!-- /scanner-count --> scanner modules: AST-based taint analysis for
 Python, tree-sitter data flow from TypeScript/JavaScript, Java, Kotlin, C#, Go, Rust, Ruby and PHP tool handlers (the `taint`
 extra, which the image and Action install; [details](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/taint.md)).
-Three of them read what an install leaves behind, not only what the repository declares:
+Seven read what an install leaves behind or what a project launches and runs on.
+`malicious_releases` checks declared, locked and installed releases against an offline feed of
+published malware, and `known_vulns` checks them against OSV's and NVD's advisories; `aak update`
+refreshes both feeds, and scans stay offline. All seven, with what each reads:
+[install, launch and runtime checks](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/launch-and-runtime-scanners.md).
 
-- `startup_hooks` flags Python startup hooks (`.pth` lines that run code, `.start` entry points, `sitecustomize`) in site-packages, inside virtualenvs and [unpacked image root filesystems](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/scan-image-rootfs.md) included, Dockerfiles that add them, and npm install scripts in MCP projects.
-- `malicious_releases` checks declared, locked and installed versions and image digests, and installs from a git commit a source names as malicious, against an offline feed of published malware (OSV `MAL-` records for PyPI, npm, crates.io, Go, Maven and NuGet), which `aak update` refreshes; scans stay offline ([AAK-MALICIOUS-RELEASE-001](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/rules/AAK-MALICIOUS-RELEASE-001.md)). An MCP config that launches a listed package with no version (`npx -y local-commander-agent`) is reported too, since it runs whatever release it is handed ([AAK-MALICIOUS-RELEASE-002](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/rules/AAK-MALICIOUS-RELEASE-002.md)), and `--include-user-config` also checks npx's and uvx's caches.
-- `known_vulns` checks the same locked, pinned and installed releases of PyPI, npm, crates.io, Go, Maven and NuGet packages ([files read](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/reference/supply-chain-files.md)) against OSV's advisories and NVD's CNA version records, kept by `aak update`, so a release with a published advisory is reported without a pin ([AAK-KNOWN-VULN-001](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/rules/AAK-KNOWN-VULN-001.md)). So is an MCP config that launches a package with an advisory without pinning a release (`npx -y @bytebase/dbhub`, [AAK-KNOWN-VULN-003](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/rules/AAK-KNOWN-VULN-003.md)), and, with `--include-user-config`, what npx and uvx cached.
-
-Four more judge what a project launches, sandboxes and runs on, and what an editor installed: [launch, sandbox, runtime and extension checks](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/launch-and-runtime-scanners.md).
-
-<!-- test-count:total -->12,070<!-- /test-count --> test functions. 36 CLI commands. Releases are Sigstore-signed,
+<!-- test-count:total -->12,352<!-- /test-count --> test functions. 36 CLI commands. Releases are Sigstore-signed,
 [SLSA-attested](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/verify.md), with a deterministic rule bundle.
 
-Mechanical fix recipes cover <!-- fix-recipe-coverage:count -->281<!-- /fix-recipe-coverage --> of <!-- rule-count:total -->833<!-- /rule-count --> rules
-(<!-- fix-recipe-coverage:pct -->33.7<!-- /fix-recipe-coverage -->%), applied by `agent-audit-kit fix`. A recipe
+Mechanical fix recipes cover <!-- fix-recipe-coverage:count -->281<!-- /fix-recipe-coverage --> of <!-- rule-count:total -->840<!-- /rule-count --> rules
+(<!-- fix-recipe-coverage:pct -->33.5<!-- /fix-recipe-coverage -->%), applied by `agent-audit-kit fix`. A recipe
 ships only where the remediation is **deterministic and one-line**: exactly one
 correct edit, confirmable from the diff. [Why the rest stay
 advisory](https://github.com/sattyamjjain/agent-audit-kit/blob/main/docs/fix.md#the-recipes).

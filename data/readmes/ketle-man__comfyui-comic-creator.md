@@ -62,6 +62,8 @@ ComfyUI 上で動作するマンガページ作成 SPA（シングルページ�
 - **Shape ツールの Same Layer モード** — 図形を描くたびに新規レイヤーを作らず、同じレイヤーに重ね描き。矩形・楕円の塗りは単色に加えグラデーション・テクスチャ（位置 X/Y 指定可）に対応
 - **Fill ツール** — 単色塗り／線形・円形グラデーション塗り（カラーランプ・方向パッド）
 - **Mask ツール** — Paint/Color/Alpha/Text/Vector/Shape の各サブツール、SAM3 セグメンテーション・ABR ブラシにも対応。SAM3 欄で **WeVisOne-VL** に切り替えると髪などの境界を残したソフトマスクで切り抜ける（試用）（[comfyui-mask-editor-one](#acknowledgements) のツール構成を参考に実装）。Paint サブツールは**ペンタブレットの筆圧に応じてブラシサイズが自動的に変化**（マウス操作時は従来通り一定）。Workflow Studio 導入時はサブツールバーに **Inpaint** ボタンが追加され、マスク＋プロンプトによる生成 AI での部分修正が行える（[ComfyUI-Workflow-Studio](#依存関係任意) 連携）
+- **輪郭抽出（Mask > Vector）** — 画像やマスクレイヤーから輪郭をベジェパスとして抽出し、ノードを編集してからマスクに塗る・新しいレイヤーに切り抜く・書き出す（輪郭線／切り抜き／白黒マスクの SVG、切り抜き／白黒マスクの PNG）。[comfyui-mask-editor-one](#acknowledgements) v0.1.15 の輪郭抽出を移植
+- **ベクターレイヤー（Vector ツール）** — SVG のまま保持するレイヤー。SVG を開く、画像から変換する（ComfyUI の Unlimited-SVG ノードと重みが必要）、輪郭抽出から作る、の3通り。部品の移動・拡大縮小・回転・色変更、ノード編集、グループ化、部品ごとのレイヤーへの分割と再統合（ベクターグループ）、SVG 保存に対応
 - **Outpaint（Workflow Studio 連携）** — Mask ツールの Inpaint 右隣の **Outpaint** ボタンから使用（事前のマスク作成は不要）。上下左右の余白（連動指定可）・余白の塗り方（拡張ピクセル／透明／白／黒）・Positive/Negative プロンプト・Grow Mask By・Denoise を指定して Run すると、①拡張後の下地画像合成 → ②余白部分=白（生成対象）／元画像部分=黒（維持）のマスク自動生成 → ③ Workflow Studio へ送信、を1回で実行し、成功時のみキャンバスを拡大して結果を新規レイヤーとして追加。拡散モデルの VAE エンコード/デコードは画像サイズが 64px 単位でないと数 px 切り詰められる（結果が透過の隙間を生む原因になる）ため、実際に拡張する辺のピクセル数を自動的に 64 の倍数へ調整して送信する。デフォルトワークフローは Inpaint 設定と独立した「Outpaint 設定」（設定タブ）で指定可能
 - **PixiJS FX** — ツールバーのボタンからアクティブレイヤーにパーティクル・フィルタ効果を適用。複数フィルタの重ね掛け・並び替えに対応し、組み合わせをプリセットとして保存・読込・削除できる（[comfyUI-particle-pixijs](#依存関係任意) 連携）
 - **レイヤーパネル** — 追加・複製・削除・重ね順変更・不透明度・調整レイヤー（明度/コントラスト/彩度など 12 種）。複数選択時は「統合」で選択レイヤーのみを1枚に統合（マスクレイヤー同士の統合結果もマスクレイヤーとして維持）。上部メニュー2行目の「📁 グループ」ボタンで、複数選択したレイヤーを折りたたみ可能なフォルダにまとめられる（一括表示切替・解除に対応、Undo 可）
@@ -84,7 +86,7 @@ ComfyUI 上で動作するマンガページ作成 SPA（シングルページ�
 
 - Gemini API を使った画像生成（Positive/Negative プロンプト・モデル・解像度指定）。モデルは `gemini-3.1-flash-lite-image` / `gemini-3.1-flash-image` / `gemini-3-pro-image` / `gemini-nano-banana-2.1` / `gemini-nano-banana-3` から選択
 - **Nano Banana 3（`gemini-nano-banana-3`）** — 2026年12月公開の最新モデル（Gemini API の有料枠のみ）。出力解像度で **8K**（Nano Banana 3 のみ、1枚 約$0.34。生成前に確認あり）、「思考レベル」（モデル既定 MEDIUM / MINIMAL / HIGH）を選べる。1K〜4K の料金は `gemini-nano-banana-2.1` と同じ。半自動マンガ・Auto タブ・MCP でもモデルとして選択可。ネイティブ方式は ComfyUI 側にノードがないため未対応
-  - **機能**（NB3 のみ）: **背景を透過**（透明な背景のPNG。I2I画像と「〜だけ切り抜いて」で切り抜き）／**レイヤー分解**（背景・人物・物を別々の透過PNGに分け、「Imageタブでレイヤーとして開く」で Image タブに重ねたまま開ける。元のSVGも保存）／**SVG（ベクター）で生成**（ロゴ・描き文字などを文字・線のベクターSVGで生成し、コマにベクターのまま挿入／SVGファイルとして保存。確認用のPNGもセットで返る。挿入したグループは解除するとパーツごとに分かれる）／**アップスケール**（I2I画像を 2K/4K/8K へ拡大）
+  - **機能**（NB3 のみ）: **背景を透過**（透明な背景のPNG。I2I画像と「〜だけ切り抜いて」で切り抜き）／**レイヤー分解**（背景・人物・物を別々の透過PNGに分け、「Imageタブでレイヤーとして開く」で Image タブに重ねたまま開ける。元のSVGも保存）／**SVG（ベクター）で生成**（ロゴ・描き文字などを文字・線のベクターSVGで生成し、コマにベクターのまま挿入／SVGファイルとして保存。確認用のPNGもセットで返る。挿入したグループは解除するとパーツごとに分かれる）／**アップスケール**（I2I画像を 2K/4K/8K へ拡大）／**マスク編集**（I2Iの1枚目の画像に「マスクを塗る」で範囲を塗り、そこだけを指示どおりに描き変える。塗った範囲の外は元の画像のまま残せる。2枚目以降は参照画像。Image タブの Mask ツールの「Nanobanana+」ボタンで、合成画像とマスクをそのまま送れる。MCP の `nanobanana_generate` でも `mask` で指定可）
 - 出力解像度は 1K（既定）/2K/4K を指定可能（対応モデルのみ）、I2I は参照画像を最大 14 枚まで追加可能
 - 生成画像は ComfyUI 本体の `output/cc_nanobanana` フォルダへ自動保存
 - 生成履歴をJSON Lines形式のファイル（`output/cc_nanobanana/history.jsonl`、1行1件のJSON）に記録（日時・モデル・解像度・プロンプト等）。自動記録チェックボックス、または結果ごとの手動記録ボタンから利用（編集・削除はファイルを直接操作）
@@ -210,6 +212,19 @@ ComfyUI Manager の「Install via Git URL」から以下の URL を入力して�
 ```
 https://github.com/ketle-man/comfyui-comic-creator
 ```
+
+### Comfy Registry で「Flagged」と表示される場合
+
+Comfy Registry の審査で、このノードのバージョンが「Flagged」（要確認）や「Pending」（審査待ち）と表示されることがあります。どの検出項目が決め手かは公開されていませんが、自動検査の検出項目の一つに、外部プログラムを起動するコードがあります。該当するのは次の 2 か所です（`py/ccc.py`）。
+
+| 起動するプログラム | 使う場面 | 制限 |
+|---|---|---|
+| G'MIC Qt（`gmic_qt.exe`） | 「G'MIC」のフィルタ編集を使うとき | 初期状態では未設定で、起動しません。設定できるのは G'MIC Qt の実行ファイルだけです。パスの変更は、ComfyUI を動かしている PC で `localhost` から開いた画面でだけできます |
+| `nvidia-smi` | 画像生成の前などに、空き VRAM を調べるとき | 決まった引数で空き容量を読み取るだけです |
+
+- 自動検査では、ほかに環境変数の読み取り（`.env` の API キーなど）、ネットワーク通信（画像生成 API など）、同梱ライブラリも検出されます。
+- v1.82.1 以前は G'MIC Qt のパスの検証が不十分でした。**v1.82.2 以降**をお使いください。
+- Registry や ComfyUI Manager からインストールできない場合は、上の「手動インストール」か「Install via Git URL」をお使いください。ソースコードはすべてこのリポジトリで確認できます。
 
 ## 任意設定
 
@@ -347,7 +362,7 @@ claude mcp add --transport http comic-creator http://127.0.0.1:8188/ccc/mcp --he
 
 ## マニュアル
 
-画像なしの入門マニュアル（v1.81.0対応）を同梱しています。日本語は [docs/manual/ja/](docs/manual/ja/)、英語は [docs/manual/en/](docs/manual/en/)、中国語（簡体字）は [docs/manual/zh/](docs/manual/zh/) です。目次は各フォルダの `00_目次.md`（英語は `00_Contents.md`、中国語は `00_目录.md`）から。
+画像なしの入門マニュアル（v1.85.0対応）を同梱しています。日本語は [docs/manual/ja/](docs/manual/ja/)、英語は [docs/manual/en/](docs/manual/en/)、中国語（簡体字）は [docs/manual/zh/](docs/manual/zh/) です。目次は各フォルダの `00_目次.md`（英語は `00_Contents.md`、中国語は `00_目录.md`）から。
 
 画像入りの EPUB 版（日本語・英語・中国語）は [Google ドライブの共有フォルダ](https://drive.google.com/drive/folders/1FE3RyYejQftbsK1kBnFwEi1SEjfJHF4Z) で公開しています。
 
@@ -422,6 +437,7 @@ MIT License — 詳細は [LICENSE](LICENSE) を参照。
 - **[ComfyUI-Workflow-Studio](https://github.com/ketle-man/ComfyUI-Workflow-Studio)** — I2I 連携・ギャラリー埋め込み機能を提供するコンパニオンノード
 - **[comfyUI-particle-pixijs](https://github.com/ketle-man/comfyUI-particle-pixijs)** — PixiJS FX（パーティクル・フィルタ効果）機能を提供するコンパニオンノード
 - **[comfyui-mask-editor-one](https://github.com/ketle-man/comfyui-mask-editor-one)** — Image タブの Mask ツール・レイヤー機構の実装時に参考にしたノード
+- **[Unlimited-SVG](https://github.com/baidu/Unlimited-SVG)**（baidu）— 画像→SVG 変換のモデル。ノードは [T8版](https://github.com/T8mars/Comfyui-Unlimited-SVG-T8)・[jtydhr88版](https://github.com/jtydhr88/ComfyUI-UnlimitedSVG)・[Nynxz版](https://github.com/Nynxz/ComfyUI-UnlimitedSVG)・[filliptm版](https://github.com/filliptm/ComfyUI-FL-UnlimitedSVG) を呼び出し（実機で確認したのは T8版のみ。いずれも同梱はしていません）
 - **[ComfyUI-LiveChatStream](https://github.com/ketle-man/ComfyUI-LiveChatStream)** — VRAM 調整（画像生成の前に Ollama のモデルをアンロードして空き VRAM を作る機能）の実装元となったノード
 - **[PaddleOCR-VL-For-Manga](https://huggingface.co/jzhang533/PaddleOCR-VL-For-Manga)**（jzhang533、Apache 2.0）— OCR タブの「切り抜きの読み直し」で、縦書き・装飾文字の読み取りに推奨しているマンガ特化の OCR モデル。元モデルは [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL)（PaddlePaddle、Apache 2.0）、Ollama 用 GGUF は [LunarOilRig/PaddleOCR-VL-manga-GGUF](https://huggingface.co/LunarOilRig/PaddleOCR-VL-manga-GGUF)。アプリには同梱せず、利用者が Ollama で取得して使う
 - **[LightOnOCR-3](https://huggingface.co/lightonai/LightOnOCR-3-4B)**（LightOn、Apache 2.0）— OCR タブの文字検出（本文と位置）に使うモデル。Ollama 版は [maternion/LightOnOCR-3:4b](https://ollama.com/maternion/LightOnOCR-3:4b)。アプリには同梱せず、利用者が Ollama で取得して使う

@@ -6,19 +6,95 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg)](https://github.com/MoonlightClarity/BLACKICE/releases/latest)
 [![Node.js >=22.23.5](https://img.shields.io/badge/Node.js-%3E%3D22.23.5-339933.svg)](package.json)
+[![Live Demo: 57-Min YouTube](https://img.shields.io/badge/Live%20Demo-57--Min%20YouTube-FF0000.svg?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=g6vcYIN7DMc)
 
-[Download for Windows](https://github.com/MoonlightClarity/BLACKICE/releases/latest) · [Release notes](RELEASE-NOTES.md) · [Report an issue](https://github.com/MoonlightClarity/BLACKICE/issues)
+[Download for Windows](https://github.com/MoonlightClarity/BLACKICE/releases/latest) · [Watch the 57-Min Live Demo](https://www.youtube.com/watch?v=g6vcYIN7DMc) · [Release notes](RELEASE-NOTES.md) · [Report an issue](https://github.com/MoonlightClarity/BLACKICE/issues)
 
 BLACKICE is an open-source **AI desktop agent for 64-bit Windows** built with Electron and Node.js. It equips AI models with a built-in Chromium-based browser, local file access, shell command execution, an interactive **Draw** SVG studio, a structured **Analysis** workspace, opt-in **Adversarial Audit (Crude / RAE)**, prompt caching, and persistent chat history. Autonomous **Goals** keep long-running workflows moving across turns—including overnight—while bidirectional **Model Context Protocol (MCP)** support lets BLACKICE connect to external MCP servers and expose your Windows desktop, browser, and Draw tab tools to **ChatGPT**, **Claude**, **Gemini**, **Antigravity**, **MiniMax Code**, and other MCP clients.
 
 Its guiding principle is **user sovereignty**: follow user intent, carry out delegated decisions, recover from errors, and complete authorized work with inspectable results.
+
+## Live Demo: 57-Minute End-to-End Intelligence Analysis
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=g6vcYIN7DMc">
+    <img src="https://img.youtube.com/vi/g6vcYIN7DMc/maxresdefault.jpg" alt="BLACKICE Live Demo: 57-Minute End-to-End Intelligence Analysis (Gemini Web + Neon + BLACKICE)" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://www.youtube.com/watch?v=g6vcYIN7DMc">▶ Watch the Full 57-Minute Live Demo on YouTube</a></strong>
+</p>
+
+> **Provenance:** This entire investigation and video—primary-source OSINT collection, quantitative modeling, visual authoring, narration, live UI capture, and final assembly—was produced end-to-end through **Gemini Web with Neon driving BLACKICE**. Zero synthetic overlays, zero staged shortcuts, and zero feature-tour fluff.
+
+Most AI demos are 90-second highlight reels of toy prompts. This demo takes the opposite approach: a single, uninterrupted **57-minute intelligence investigation** driven live from a blank BLACKICE workspace to a calibrated **ICD-203 assessment**, a **10,000-run Monte Carlo critical-path model**, and a custom **Draw Studio vector briefing graphic**.
+
+**Key Intelligence Question (as of December 20, 2026):**
+*Will transmission and interconnection queues, or physical equipment lead times (large power transformers ≥ 100 MVA and heavy-frame gas turbines), be the primary binding constraint on U.S. hyperscale AI data-center capacity additions in PJM and ERCOT through December 2028?*
+
+**Bottom Line Up Front (BLUF):**
+**Sequential Dual-Gate Bifurcation — High Confidence, Likely (75–85%).** Neither grid queues nor equipment lead times bind uniformly across the U.S. market. Greenfield front-of-the-meter campuses in PJM (55.3-month median) and ERCOT's newly formalized Batch Zero Studied pool (45.1-month median) are 95%–99.9% grid-and-regulatory bound. Pre-queued ERCOT Base sites (31.6 months), PJM behind-the-meter co-location campuses (34.8 months), and Bring-Your-Own-Generation gas turbine builds (49.4 months) clear the grid gate only to become 97.7%–100% physical-equipment bound by large power transformers, generator step-up units, and heavy-frame gas turbines.
+
+**What Happens Live Inside BLACKICE:**
+- **Analytic Framing (`Analysis` Workbench):** Locking in the KIQ, 24-month cutoff, four mutually exclusive hypotheses (H1–H4), and falsification criteria before opening a single external source.
+- **Primary-Source OSINT (`Browser`):** Pulling live regulatory filings and supply-chain benchmarks from PJM, ERCOT, FERC, Wood Mackenzie/DOE/BLS, and GE Vernova—catching counter-intuitive signals like PJM's downward 2027–2029 load revisions and ERCOT's 180 GW Batch Zero overhaul.
+- **Quantitative Verification & Stress-Testing (`Runtime` & Local Workspace):** Running a 10,000-trial Monte Carlo critical-path simulation across five project archetypes plus three adversarial sensitivity sweeps (25% faster LPT ramp, modular bridge-power ceilings, and a 35% 2027 capex pullback).
+- **ICD-203 Tradecraft & Red-Teaming (`Analysis`):** Scoring hypotheses via Analysis of Competing Hypotheses (ACH), logging explicit collection gaps and reversal conditions, and calibrating confidence vs. likelihood.
+- **Executive Visualization (`Draw` Studio):** Authoring a vector briefing graphic pairing the five-archetype critical-path bars against the December 2028 cutoff, ACH matrix, and four dated 2026–2028 signposts.
+
+<details>
+<summary><strong>Chapters, Primary Sources & Session Artifacts</strong></summary>
+
+#### Chapters
+- [`00:00`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=0s) — Framing the KIQ & Scope (Dec 2026 – Dec 2028)
+- [`04:06`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=246s) — Competing Hypotheses (H1–H4) & Falsification Criteria
+- [`08:36`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=516s) — Primary OSINT: PJM 2026 Long-Term Load Forecast
+- [`12:36`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=756s) — Primary OSINT: PJM Capacity Auctions & Shortfalls
+- [`17:03`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=1023s) — Primary OSINT: ERCOT Batch Zero PUC Filing (180 GW)
+- [`21:48`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=1308s) — Primary OSINT: FERC Co-Location Tariff Order (EL26-67)
+- [`27:15`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=1635s) — Primary OSINT: LPT, GSU & Gas Turbine Supply Chains
+- [`32:35`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=1955s) — Quantitative Verification: 10,000-Run Critical-Path Model
+- [`37:36`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=2256s) — Sensitivity Stress-Testing & Break-Even Boundaries
+- [`42:52`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=2572s) — ICD-203 Synthesis, ACH Matrix & Red-Team Audit
+- [`48:14`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=2894s) — Draw Studio: Executive Intelligence Graphic
+- [`53:01`](https://www.youtube.com/watch?v=g6vcYIN7DMc&t=3181s) — Dated Signposts (2026–2028), Provenance & Final BLUF
+
+#### Primary Sources Examined Live
+- PJM Inside Lines — 2026 Long-Term Load Forecast (Jan 14, 2026)
+- PJM Interconnection — 2027/2028 Base Residual Auction Report (plus 2028/29 BRA & IMM data)
+- ERCOT — Batch Zero Verification PUC Open Meeting Filing (Dec 17, 2026)
+- FERC — Fact Sheet on PJM Co-Location & Behind-the-Meter Rules (Dec 18, 2025 / EL26-67)
+- Energy Solutions / Wood Mackenzie / DOE / BLS — Transformer Lead Times & PPI Benchmarks (Nov 2026)
+- Utility Dive / GE Vernova — Heavy-Frame Gas Turbine Backlog Disclosures (80–100 GW)
+
+#### Artifacts Produced During the Session
+- `verify_bottlenecks.py` — 10,000-run Monte Carlo critical-path simulation
+- `quant_results.json` — Five-archetype lead-time distributions and binding-constraint shares
+- `evidence_ledger.csv` — Primary-source evidence and provenance ledger
+- `icd203_assessment_brief.md` — Full written ICD-203 intelligence brief
+- **Draw Studio SVG** — Executive critical-path, ACH, and dated signpost graphic
+
+</details>
+
+## Interface Screenshots
+
+| Structured Analysis Workbench (`Analysis`) | SVG Artwork & Briefing Studio (`Draw`) |
+| :---: | :---: |
+| ![BLACKICE Analysis Workbench](docs/screenshots/blackice-analysis.png) | ![BLACKICE Draw Studio](docs/screenshots/blackice-draw.png) |
+
+<p align="center">
+  <img src="docs/screenshots/blackice-runtime.png" alt="BLACKICE Editable Runtime" width="85%" />
+  <br />
+  <em>Editable Runtime — inspect and customize system instructions, planning & routing, internal tool descriptions, and skills</em>
+</p>
 
 ## Key Features
 
 - **Human-in-the-loop desktop & browser workspace:** Browse in one tab while the AI agent operates in another. Hand off an authenticated tab to the agent with sign-in state and unsaved inputs intact, then review changes back in Chat.
 - **Draw tab (SVG artwork studio with reference images):** Ask any model to draw or revise detailed SVG artwork, diagrams, charts, and mockups up to 8 MB, step through revisions, edit SVG source directly, use guided Draw prompt templates, and upload, drop, or paste reference images. Drawings created during a chat render inline right beneath the originating turn.
 - **Analysis workspace:** Organize observations, structured analytical methods, page-cited sources, and untested gaps across Map, Outline, and Model views, with proactive Chat-mode wiring (`Analysis: ON`), live model edits, and a reusable personal methods library.
-- **Prompt Gateway & Wire Trace:** Configure per-route wire overrides (`temperature`, `topP`, `maxOutputTokens`, `includeThoughts`, `capturePayload`) across both subscriptions and API connections in **Config → Prompt Gateway** with live editable **Gateway wire** controls in Chat, plus verbatim **Raw Chain of Thought**, wire stats, `Wire generationConfig`, and nested `Outbound systemInstruction sent on wire` inspection drawers with one-click Copy.
+- **Prompt Gateway & Wire Trace:** Configure per-route client-wire overrides (`temperature`, `topP`, `maxOutputTokens`, `includeThoughts`, `capturePayload`, opt-in `saveWireTranscript`) across subscriptions and API connections in **Config → Prompt Gateway** with live editable **Gateway wire** controls in Chat, fidelity-labeled thinking traces (**Thinking Summary** on hosted closed-weight APIs vs. **Raw Chain of Thought** on open-weight/local models), mid-turn client-side system/classifier interception banners, and optional disk JSONL wire transcripts cleanable in **Config → Storage & Data**.
 - **Opt-in Adversarial Audit (Off / Crude / RAE):** Toggle per-chat adversarial auditing to separate visible `[Internal]` reasoning traces and expectation-independent checks (including verbatim-quoted rule verification in RAE) from `[Public]` replies.
 - **Autonomous multi-turn Goals:** Keep long tasks running across turns with configurable objectives, completion criteria, turn limits, and stop times.
 - **Keep-awake & desktop notifications:** While a task or enabled Goal is pending, BLACKICE asks Windows not to sleep (while allowing the display to turn off) and sends notifications when a Goal completes, blocks, is interrupted, or hits its stop time while unfocused.
@@ -29,6 +105,7 @@ Its guiding principle is **user sovereignty**: follow user intent, carry out del
 ## Quick Start on Windows
 
 1. Download and run the latest **64-bit Windows** installer from [Releases](https://github.com/MoonlightClarity/BLACKICE/releases/latest).
+   > **Windows / Edge download notice:** Because BLACKICE is a newly published open-source release with low initial download volume, Edge or Windows SmartScreen may show a **"not commonly downloaded"** reputation warning (not a malware flag). Choose **Keep** / **More info → Run anyway**, or inspect the repository and build directly from source (`npm install && npm run desktop`).
 2. Open **Config → Models** and configure a model route (Codex account, Claude Code account, API connection, local LLM runtime, or Google Colab Remote GPU). Provider accounts and model weights are separate from the installer.
 3. Choose a **Local working folder** in **Config → General** (used as the default folder for new chats).
 4. Open **Chat**, select a model, and run a task. Saved conversations retain their own model choice and history.
@@ -54,7 +131,7 @@ For detailed setup, see [API providers](docs/API-PROVIDERS.md), [local models](d
 
 | Tab | Capabilities |
 | --- | --- |
-| **Chat** | Run tasks with any configured model, attach or remove files, view generated SVG drawings inline beneath their turn, adjust live **Gateway wire** overrides and inspect verbatim Raw Chain of Thought & wire traces, search and archive conversation history, toggle Adversarial Audit, and configure autonomous Goals. |
+| **Chat** | Run tasks with any configured model, attach or remove files, view generated SVG drawings inline beneath their turn, adjust live **Gateway wire** overrides and inspect wire thinking traces (thinking summaries on closed-weight APIs, raw CoT on open-weight models) & client-wire audits, search and archive conversation history, toggle Adversarial Audit, and configure autonomous Goals. |
 | **Browser** | Browse interactively or monitor the agent's live web sessions with bookmarks, downloads, find-in-page, zoom, and Chrome extensions. |
 | **Analysis** | Build structured analytical outlines across Map, Outline, and Model views with reusable methods, page-cited sources, gap tracking, proactive Chat-mode wiring, and live model edits. |
 | **Draw** | Generate and revise detailed SVG artwork, diagrams, and mockups with guided prompt templates, reference image uploads (file picker, drag-and-drop, or paste), revision history, and direct SVG source editing. |
@@ -63,14 +140,26 @@ For detailed setup, see [API providers](docs/API-PROVIDERS.md), [local models](d
 
 ### Prompt Gateway & Wire Trace Inspection
 
-Open **Config → Prompt Gateway** to configure per-route wire overrides across both subscription CLI routes and API connections (`temperature`, `topP`, `maxOutputTokens`, `includeThoughts`, and `capturePayload`), complete with transparent risk disclosures. These wire overrides stay independent from Chat's `Reasoning` selector. When Prompt Gateway is ON for the active route:
+Open **Config → Prompt Gateway** to configure per-route wire overrides across both subscription CLI routes and API connections (`temperature`, `topP`, `maxOutputTokens`, `includeThoughts`, `capturePayload`, and opt-in `saveWireTranscript`), complete with transparent risk disclosures. These wire overrides stay independent from Chat's `Reasoning` selector. When Prompt Gateway is ON for the active route:
 
 - **Live Gateway wire controls in Chat:** Adjust wire parameters directly in the Chat composer without leaving the conversation.
-- **Raw Chain of Thought & Wire Trace:** Live streaming and saved conversation history preserve `rawThoughts` and `wireAudit`, displaying wire stats, `Wire generationConfig`, a nested `Outbound systemInstruction sent on wire` drawer with a Copy button, and verbatim Raw CoT with a Copy button.
+- **Wire Thinking Trace & Fidelity Tagging:** Live streaming and saved conversation history preserve wire reasoning traces and `wireAudit` metadata, labeling each trace accurately by wire fidelity—**Thinking Summary & Wire Trace** for hosted closed-weight APIs vs. **Raw Chain of Thought & Wire Trace** for open-weight/local models—alongside captured-vs-billed thinking token counts, `Wire generationConfig`, and a nested `Client-side outbound systemInstruction sent on wire` drawer with one-click Copy.
+- **Partial client-wire system/classifier interception:** Strips client-emitted mid-turn `role:system` / `role:developer` messages and tagged reminders (`<SYSTEM_MESSAGE>`, `<system-reminder>`) on the outbound wire, surfaces explicit response-side safety/refusal fields (`blockReason`, `finishReason: SAFETY`, `content_filter`), and displays an amber inspection banner in Chat. **Only client-side wire injections and explicit response-side signals are detectable**—silent server-side classifiers and provider policy blocks injected behind the endpoint cannot be seen or intercepted.
+- **Opt-in full wire JSONL transcripts (`saveWireTranscript`, OFF by default):** When enabled, writes the complete client-side outbound JSON and raw inbound SSE stream (including opaque state tokens like `thoughtSignature`, with auth/API-key headers redacted) to `data/wire-transcripts/`. Clean up anytime under **Config → Storage & Data → Prompt Gateway wire transcripts**.
+
+#### What the Local Prompt Gateway Does vs. Hard Architectural Limits
+
+Because Prompt Gateway runs as a local loopback HTTP proxy (`127.0.0.1`), it has full control up to your outbound HTTPS socket and **zero visibility behind a hosted provider's serving layer**:
+
+| Capability | What Prompt Gateway Actually Does | What No Local Gateway Can Do |
+| :--- | :--- | :--- |
+| **System prompts & classifiers** | Replaces client-emitted `systemInstruction` / `system` / `instructions`, strips client-injected `<SYSTEM_MESSAGE>`, `<system-reminder>`, and mid-turn `role:system` blocks on the outbound wire, and flags explicit response-side safety/refusal fields. | Detect, intercept, or strip **server-side** system/policy blocks or silent out-of-band classifiers applied by hosted providers (Google, Anthropic, OpenAI) after your HTTPS request reaches their backend. Only a subset of provider injections/classifiers (those crossing the client wire or emitting explicit response fields) can be detected. |
+| **Thinking / CoT** | Sets `includeThoughts: true` on Google/Antigravity routes and taps reasoning streams across all 4 wire protocols, tagging fidelity (`summary` vs. `raw`). Returns **genuine raw CoT** on open-weight/local models (DeepSeek, MiniMax, Gemma, Qwen, `gpt-oss`, `llama.cpp`). | Extract raw CoT from hosted closed-weight APIs—Google Gemini (`part.thought`), Anthropic Claude 4+ (`thinking_delta`), and OpenAI proprietary models (`reasoning_summary_text`) only send **synthesized thinking summaries** on the wire, and encrypted state blobs (e.g., Gemini Tink AEAD `thoughtSignature`, OpenAI `reasoning.encrypted_content`) cannot be decrypted client-side. |
+| **Context persistence** | Optionally saves 100% of the **client-side wire exchange** (outbound JSON + raw inbound SSE) as JSONL on disk, cleanable via Storage Management. | Persist server-side hidden prompts or KV-cache state for hosted APIs. True 100% full-context and KV-cache persistence is only possible on **local/self-hosted open-weight models** (e.g., bundled `llama.cpp`). |
 
 ### Adversarial Audit (Off / Crude / RAE)
 
-Chat includes an opt-in 3-state **Adversarial audit** selector (**Off / Crude / RAE**) for hard programming, reasoning, or cognitive-distortion checks. When enabled, the audit runs on every answer and requires visible `[Internal]` and `[Public]` sections (while honoring explicit bare-output format limits). RAE's `Invented-rule check` requires verbatim quotation of literal instruction or source substrings. The `[Internal]` section captures visible **reasoning traces** and expectation-independent checks generated as part of the reply—distinct from the verbatim Raw Chain of Thought captured on the wire when Prompt Gateway is enabled.
+Chat includes an opt-in 3-state **Adversarial audit** selector (**Off / Crude / RAE**) for hard programming, reasoning, or cognitive-distortion checks. When enabled, the audit runs on every answer and requires visible `[Internal]` and `[Public]` sections (while honoring explicit bare-output format limits). RAE's `Invented-rule check` requires verbatim quotation of literal instruction or source substrings. The `[Internal]` section captures visible **reasoning traces** and expectation-independent checks generated as part of the reply—distinct from the wire thinking trace (thinking summary or open-weight raw CoT) captured when Prompt Gateway is enabled.
 
 > **Note on Claude models and RAE:** **RAE is not recommended for later Claude models**, as its structured audit prompts can potentially get flagged for reasoning extraction. If you want to use RAE, **switching to Opus 5 or Sonnet 5 is recommended**.
 

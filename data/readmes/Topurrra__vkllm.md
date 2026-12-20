@@ -1,5 +1,9 @@
 # vkllm
 
+[Documentation index](docs/README.md) · [Architecture review](docs/PHASE_0.html) · [Owner benchmark scripts](scripts/README.md)
+
+See the [engineering priorities](docs/ENGINEERING_PLAN.md) for active work, validation criteria and the path from laptops to multi-user servers. See the [validation matrix](docs/PHASE_1_VALIDATION.md) for actual device evidence. Put [`--memory-report`](docs/MEMORY_REPORT.md) first to log process memory without enabling Auto. The [text service](docs/SERVICE_RECOVERY.md) now caps default connection handlers at 16.
+
 vkllm is a native C11 inference engine for local text generation, image understanding on selected models, and JEV decisions. It also includes experimental [speech recognition and synthesis](docs/NATIVE_SERVICES.md) and [talking portrait video](#portrait-animation-experimental) from a still image and speech.
 
 The engine runs on CPU with optional Vulkan acceleration. Supported operations depend on the model and device. On compatible mixture-of-experts models, the GPU can hold dense layers and frequently used experts while the CPU handles other experts. The native runtime needs no CUDA, Python, PyTorch or ONNX Runtime. Conversion and the optional video HTTP wrapper use Python.
@@ -21,7 +25,7 @@ Keep models anywhere. Set `models_dir = D:\Models` in `vkllm.ini` or use `vkllm 
 This is a **release candidate**. [Read the release notes](docs/releases/v1.9.0-rc.1.md) before upgrading. Keep your existing configuration and a working binary available for rollback.
 
 - Use model-specific profiles, inspect Auto's memory estimates and forecast traffic before loading a model.
-- Run selected Llama 3 GGUF files directly on CPU. Experimental native packages also cover Nemotron Lightning and DiffusionGemma. Check the [support matrix](SUPPORTED_MODELS.md) for the exact limitations.
+- Run selected Llama 3 and Qwen3 GGUF files directly on CPU, and [dense LFM2 and LFM3-1.7B GGUF](docs/LFM2.md) on CPU or Vulkan. See the [support matrix](SUPPORTED_MODELS.md) for the exact limitations.
 - Serve portrait animation, transcription or Georgian speech synthesis from the same executable with independent listeners. [Native service setup and validation](docs/NATIVE_SERVICES.md) covers the experimental paths. Models and optional external tools are distributed separately.
 
 For Windows, Linux and macOS select the matching asset from [v1.9.0-rc.1](https://github.com/Topurrra/vkllm/releases/tag/v1.9.0-rc.1). Verify it against `SHA256SUMS.txt`. To stay on a stable release see [latest stable](https://github.com/Topurrra/vkllm/releases/latest).
@@ -165,8 +169,9 @@ All settings, the command line and the environment variables: [docs/SETTINGS.md]
 
 ## Autopilot (`--auto`) and one-command download (`--pull`)
 
-For supported text models, `--auto` uses hardware and model information to plan settings. Eligible options include `gpu_layers`, `gpu_experts`, `gpu_expert_cache`, `preload`, `engram_cache`, `mtp` and `draft_model`. Native v4 packages use a smaller family-specific plan. See [file routes](SUPPORTED_MODELS.md#model-file-routes).
-Explicit settings stay constraints. With a local model, `--auto --dry-run` shows a CPU planning scenario without probing the GPU, running inference, downloading, or writing configuration. Unknown costs are listed separately. `--auto-write [FILE]` saves the settings atomically.
+If your INI already selects a text model, run `vkllm --auto` for a fresh session or `vkllm --auto-optimize` to see suggested changes and exit. Both leave your files intact.
+
+**Existing users:** `--auto` now takes only the model and library location from the INI. Pass any required overrides explicitly, including `--gpu 0` for CPU-only use. Launch without Auto to keep your saved settings. See [Smart Auto modes](docs/SETTINGS.md#smart-auto-for-text) for previews, temporary files and saving.
 
 Use `--pull REPO[:FILE]` for compatible text catalogs like the examples below. It downloads the selection into `models/<repo-name>/` and can load it like `-m`. Use the [FlashHead converter or launcher](docs/FLASHHEAD.md) for portrait animation.
 

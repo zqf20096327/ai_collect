@@ -5,7 +5,7 @@
 [![Stars](https://img.shields.io/github/stars/temple-compute/pantheon?style=social)](https://github.com/temple-compute/pantheon/stargazers)
 [![Horus Runtime](https://img.shields.io/badge/runtime-horus--runtime-4B32C3)](https://github.com/temple-compute/horus-runtime)
 
-> Production-ready workflows for the **Horus Runtime**: materials properties, LLM training and fine-tuning, molecular dynamics, virtual screening, nf-core pipelines and more. Each workflow is a multi-stage pipeline that routes every stage to the right cluster type automatically: HPC, cloud, or local.
+> Production-ready workflows for the **Horus Runtime**: materials properties, CFD, LLM training and fine-tuning, molecular dynamics, virtual screening, nf-core pipelines and more. Each workflow is a multi-stage pipeline that routes every stage to the right cluster type automatically: HPC, cloud, or local.
 
 **Why Pantheon?** Stop writing glue code. Declare your pipeline once and Horus runs it across heterogeneous compute, streams logs live, retries failures, and produces typed artifacts you can trace.
 
@@ -125,6 +125,8 @@ Native Horus ports of community Nextflow pipelines outside nf-core, with the sam
 |---|---|---|
 | W-45 | [UMA Nitro Molecular Dynamics](workflows/chemistry/w01-uma-nitro-md/README.md) | Relax any structure and run NVT MD with Meta's UMA potential in its fast single-GPU UMA Nitro mode; reports the mode that ran and ns/day |
 | W-72 | [OrbMol Peptide MD](workflows/chemistry/w02-orbmol-peptide-md/README.md) | Solvate a peptide (CLN025 chignolin by default) and run explicit-water NVT MD with Orbital's open OrbMol-v2 potential; tracks Cα RMSD to the input fold, radius of gyration and native contacts |
+| W-74 | [CREST Conformer Ensembles](workflows/chemistry/w03-crest-conformer-ensembles/README.md) | Boltzmann-weighted conformer ensembles for a folder of molecules: CREST 3 iMTD-GC at GFN-FF, GFN2-xTB re-optimisation in ALPB solvent, CREGEN and a summary table per molecule |
+| W-91 | [PySCF Batch DFT](workflows/chemistry/w04-pyscf-batch-dft/README.md) | DFT energies, HOMO-LUMO gaps and dipoles for a folder of molecules with PySCF 2.15, on a CPU node or an NVIDIA L4 GPU with GPU4PySCF |
 
 ### Materials
 
@@ -138,6 +140,23 @@ Native Horus ports of community Nextflow pipelines outside nf-core, with the sam
 | W-65 | [MPMorph Amorphous Structures](workflows/materials/w06-mlff-mpmorph/README.md) | Build amorphous or liquid structures from a composition: MD per volume in parallel, equilibrium density, production MD and quench |
 | W-66 | [ApproxNEB Ion Migration](workflows/materials/w07-mlff-approxneb/README.md) | Migration barriers for a working ion in a host lattice with ApproxNEB, every image relaxed in parallel with an ML potential |
 | W-67 | [Relax and Stability Screen](workflows/materials/w08-mlff-relax-screen/README.md) | Relax a structure library in parallel with an ML potential and rank it by energy above the convex hull |
+| W-76 | [LAMMPS EAM Temperature Sweep](workflows/materials/w09-lammps-eam-temperature-sweep/README.md) | Heating, cooling and solid-liquid coexistence NPT runs with LAMMPS at every temperature in parallel: melting point bracket, thermal expansion, heat capacity and diffusion from an EAM potential |
+| W-77 | [XRD Batch](workflows/materials/w10-xrd-batch/README.md) | Peaks, d-spacings, Scherrer and Williamson-Hall crystallite sizes and a journal-style figure for every powder XRD scan in a folder, with Praxis |
+| W-78 | [Battery Cycling Batch](workflows/materials/w11-battery-cycling-batch/README.md) | Capacity fade, cycle life, coulombic efficiency and dQ/dV for every Bio-Logic cell file in a folder, with Praxis and galvani |
+| W-79 | [EIS Circuit Fit Sweep](workflows/materials/w12-eis-circuit-fit-sweep/README.md) | Lin-KK check, equivalent-circuit fit and Nyquist and Bode figures for every impedance spectrum in a folder, with Praxis and impedance.py |
+| W-80 | [QE Convergence Sweep](workflows/materials/w13-qe-convergence-sweep/README.md) | Cutoff and k-point convergence for every structure in a folder with Quantum ESPRESSO 7.6 and SSSP: one pw.x SCF per cutoff and per mesh in parallel, energy, force and stress errors, and the cheapest settings within your thresholds |
+| W-81 | [QE Equation of State](workflows/materials/w14-qe-equation-of-state/README.md) | pw.x at every volume in parallel for each structure in a folder, then a Birch-Murnaghan fit for V0, B0, B0' and the lattice constant, with Quantum ESPRESSO 7.6 and SSSP |
+| W-83 | [XPS Batch](workflows/materials/w15-xps-batch/README.md) | Binding-energy calibration, Shirley areas, atomic % and a figure for every region of every VAMAS file in a folder, with vamas |
+| W-84 | [Vibrational Spectra Batch](workflows/materials/w16-vibrational-spectra-batch/README.md) | CSV, arPLS baseline, peak table and figure for every Raman and IR file in a folder (WDF, SPA, SPC, OPUS, JCAMP-DX), with SpectroChemPy and pybaselines |
+| W-85 | [Thermal Analysis Batch](workflows/materials/w17-thermal-analysis-batch/README.md) | DSC onsets, peaks, enthalpies and Tg and TGA mass-loss steps for every NETZSCH, TA Instruments or text-export run in a folder, with pyngb |
+| W-87 | [CP2K Cutoff Convergence](workflows/materials/w19-cp2k-cutoff-convergence/README.md) | The cheapest CUTOFF and REL_CUTOFF for every structure in a folder with CP2K 2026.2: one Quickstep single point with forces per value as maps, energy and force errors against the densest setting, and the multigrid counts |
+
+### Engineering
+
+| ID | Workflow | Description |
+|---|---|---|
+| W-89 | [OpenFOAM Parameter Sweep](workflows/engineering/w01-openfoam-parameter-sweep/README.md) | The Schäfer-Turek cylinder in a channel at several Reynolds numbers in parallel (ESI v2606, pimpleFoam), then drag, lift, Strouhal number and pressure difference per Re, compared with the benchmark |
+| W-90 | [OpenFOAM Mesh Convergence](workflows/engineering/w02-openfoam-mesh-convergence/README.md) | The same cylinder on three or more meshes in parallel at one time step, plus a half-step check, then observed order, extrapolated value and grid convergence index for drag, lift and pressure difference |
 
 ### AI
 
@@ -147,6 +166,8 @@ Native Horus ports of community Nextflow pipelines outside nf-core, with the sam
 | W-29 | [Tiny LLM From Scratch - TinyStories Pretrain & Sample](workflows/ai/w02-tiny-llm/README.md) | Pretrain a small from-scratch Transformer on TinyStories (not the 900GB Pile) and sample a generated story |
 | W-46 | [Bank Transaction Categoriser - Fine-tune & Compare Runs](workflows/ai/w03-transaction-categoriser/README.md) | Fine-tune a small pretrained encoder to classify card transactions into spending categories; one report per run (metrics, confusion matrix, time, hardware, hyperparameters) for side-by-side comparison |
 | W-73 | [Fine-tune an LLM on Your Own Data with QLoRA](workflows/ai/w04-llm-qlora-finetune/README.md) | QLoRA fine-tune of an open LLM (Qwen2.5-0.5B-Instruct) on your own JSONL on an L4 GPU, base vs fine-tuned on held-out examples, and a downloadable LoRA adapter |
+| W-75 | [DDP Scaling Test with Checkpoint and Resume](workflows/ai/w05-ddp-scaling/README.md) | Train a small Transformer with PyTorch DDP through torchrun at 1, 2 and 4 processes (gloo) and on one L4 GPU (NCCL), checkpoint and resume each run with torch.distributed.checkpoint, and get the tokens/s scaling table |
+| W-82 | [vLLM Batch Generation](workflows/ai/w06-vllm-batch-generation/README.md) | Run a JSONL of prompts through an open LLM with vLLM 0.35 on an L4 GPU, sharded over a map, with replies held to a JSON schema, outputs in input order and tokens per second per shard |
 
 ### Omics
 

@@ -19,25 +19,11 @@ Official OmniTor, an OmniRoute client fork for Android: one OpenAI-compatible ad
 </p>
 
 <p align="center">
-  <img src="screenshots/omnitor-v209-home.webp" width="200" alt="OmniTor 2.0.9: Home">
-  <img src="screenshots/omnitor-v209-dashboard.webp" width="200" alt="OmniTor 2.0.9: Dashboard">
-  <img src="screenshots/omnitor-v209-build.webp" width="200" alt="OmniTor 2.0.9: Build">
-  <img src="screenshots/omnitor-v209-settings.webp" width="200" alt="OmniTor 2.0.9: Settings">
-  <img src="screenshots/omnitor-v209-chat.webp" width="200" alt="OmniTor 2.0.9: Chat">
-  <img src="screenshots/omnitor-v209-chat-answer.webp" width="200" alt="OmniTor 2.0.9: An answer in chat">
-  <img src="screenshots/omnitor-v209-search.webp" width="200" alt="OmniTor 2.0.9: Search everything">
-  <img src="screenshots/omnitor-v209-connect.webp" width="200" alt="OmniTor 2.0.9: Connect an AI">
-  <img src="screenshots/omnitor-v209-rescued.webp" width="200" alt="OmniTor 2.0.9: Rescued files: a repaired photo and video">
-</p>
-
-## Screenshots
-
-The screens above are OmniTor 2.0.9 on a phone (Coral colour, dark mode). Indigo is the default; Blue, Gold, Coral and Teal are in Settings, each in light and dark.
-
-**Withdrawn for now, coming back** (Settings → OmniTor AI → Details): offline uncensored chat with 10 models, offline video, offline photo, offline AI photo to video and offline build tools. Built, then taken out in 1.16.0 because it ran only on the phone's processor and was too slow.
-
-<p align="center">
-  <img src="screenshots/omnitor-v209-withdrawn-1.webp" width="200" alt="OmniTor 2.0.9: Phone AI, withdrawn for now">
+  <img src="screenshots/omnitor-v222-home.webp" width="200" alt="OmniTor 2.2.2: Home">
+  <img src="screenshots/omnitor-v222-build.webp" width="200" alt="OmniTor 2.2.2: Build">
+  <img src="screenshots/omnitor-v222-build-tools.webp" width="200" alt="OmniTor 2.2.2: Built-in Termux and build tools">
+  <img src="screenshots/omnitor-v222-game.webp" width="200" alt="Tiny Driver, the game OmniTor built from one typed line">
+  <img src="screenshots/omnitor-v222-ais.webp" width="200" alt="OmniTor 2.2.2: Your AIs">
 </p>
 
 ## Only in OmniTor
@@ -76,6 +62,7 @@ Things no on-device chat app, AI company app or PC gateway does today, checked a
 - **Safe accounts.** Paced requests, ban-sign detection and a 99% quota stop help keep your AI accounts in good standing.
 - **OmniTor AI, your own AI on the phone: withdrawn for now, coming back.** Offline chat, offline photo and video generation, offline AI photo to video and offline build-tool support were withdrawn on 5 December 2026 (1.16.0) because they ran on the phone's processor only and were too slow. They come back in a later update once they are fast and reliable. [What it did and why it was withdrawn](#omnitor-ai-on-the-phone-withdrawn-for-now).
 - **Photos and videos.** Quick edits on the phone, photo → video on the phone with no AI quota, a sharp photo from any video, or use your AI accounts to enhance, restyle and turn a photo into a video.
+- **One typed line, a real app.** "Make a driving game for a child" became an APK that installs, opens and plays, in 12 minutes and without a PC.
 - **Build on the phone.** One-tap toolchains for Android, iOS, Windows, Linux, macOS and media editing, plus **Coding languages**: Python, Kotlin, Java, C/C++, Go, Rust, Zig, .NET, Bun, Deno, PHP, Ruby and Lua, all newest versions.
 - **Dashboard tab.** Today's answers by the hour and your AIs in merge order. Details show today's requests, success %, tokens and cost, every account's live quota (5-hour and weekly, % left, reset time) and the latest requests. The full dashboard for providers, keys, usage and combos is one tap away.
 
@@ -149,7 +136,7 @@ Works on phones and tablets, in portrait and landscape.
 
 Coming from v1.12.7 or v1.12.8? Uninstall the old app once first. Every newer version updates over the top.
 
-**Needs:** Android 15 or newer, 64-bit (ARM64) only; there is no 32-bit version. Any such phone works; the build tools need a few GB free. (12 GB RAM, a Snapdragon 8 Gen 3 or newer and 512 GB storage were recommended for the offline OmniTor AI, which is withdrawn for now; that advice applies again when it comes back.) Tested on: 2.0.9 on OP12; earlier versions also on OP15.
+**Needs:** Android 15 or newer, 64-bit (ARM64) only; there is no 32-bit version. Any such phone works; the build tools need a few GB free. (12 GB RAM, a Snapdragon 8 Gen 3 or newer and 512 GB storage were recommended for the offline OmniTor AI, which is withdrawn for now; that advice applies again when it comes back.) Tested on: 2.2.2 on OP12; earlier versions also on OP15.
 
 New to it? Read the [Guide](GUIDE.md).
 
@@ -169,6 +156,18 @@ Made by [Tordroid](https://github.com/1tordroid) · Website: [omnitor.tordroid.c
 Gateway engine: [OmniRoute](https://github.com/cheaper-inference/omniroute) (MIT).
 
 © 1tordroid (Tordroid Universal Labs). Free to use.
+
+## More from Tordroid
+
+- [Docalto](https://docalto.tordroid.com/): offline PDF editor, scanner and converter
+- [Droid Stream](https://droidstream.tordroid.com/): media app for phones and tablets
+- [Droid Stream TV](https://droidstream.tordroid.com/tv/): media app for Android TV, Google TV and Fire TV
+- [CleanYourTV](https://cleanyourtv.tordroid.com/): clean home screen for Google TV
+- [Remote Mapper](https://tordroid.com/remote-mapper/): choose what a TV remote button opens
+- [Dialer Port](https://dialer.tordroid.com/): ColorOS dialer for OnePlus
+- [Tordroid Plus](https://tordroid.com/plus/): family drive app, invite only
+
+All apps: [tordroid.com](https://tordroid.com/)
 
 ## License
 

@@ -309,6 +309,38 @@ goa resume                                    # earlier conversations; goa resum
 
 The engine is Python 3.9+ with zero dependencies, standard library only. Answers follow your system language (`--lang ko`, `--lang en`, ...). As a library: `Agent(".goa", llm=..., decision=...)` with `submit()`, `tick()` and `run()`; add skills by subclassing `goa.skills.Skill`.
 
+### Auditing committed state
+
+Use `goa state --repo PATH --audit --ref main --history 100` to inspect up to
+100 committed snapshots along the first-parent history, newest first. The audit
+pins each starting commit and leaves refs unchanged. Repeat `--ref` to inspect
+histories in the supplied order. Each multi-ref row identifies the requested
+ref and the snapshot SHA. Omit `--history` to inspect just the tips.
+Add `--json` for a row per snapshot. Exit status 0 means every row passed.
+Status 1 means a ref or state could not be read, dependencies are missing or
+cyclic, or a confirmed Finding or Decision depends on an invalid or conflicting
+input or an in-progress Finding. The `stale` list identifies those confirmed results. A held conflict
+alone does not fail the audit.
+
+Pass `--redundant` with `--audit` (`goa state --repo PATH --audit --redundant`) to include redundant transitive `depends_on` edges while keeping the default `--audit` schema unchanged when omitted. Use `goa state --repo PATH --merge-preview req/1 [--json]` to preview a branch's 3-way merge into `main` (added and changed claims, stacked constraints, conflicts, cross-branch stale results, and merge readiness) without moving Git refs or calling paid APIs, `goa state --repo PATH --impact CLAIM_ID [--ref REF] [--json]` to trace upstream causes, provenance, history, and downstream dependents (exiting with status 1 when the claim is missing), and `goa state --repo PATH --safety [--ref REF] [--json]` to check semantic conflicts, counterfactual assumption blast radius, and unresolved issues in one pass (exiting with status 1 when issues exist and 0 when clean). Over `goa serve`, `{"type": "preview_merge", "branch": "req/1"}`, `{"type": "impact", "claim_id": "plan.hotel", "ref": "main"}`, and `{"type": "safety_audit", "ref": "main", "min_confidence": 0.7, "required_ids": []}` emit `merge_preview`, `impact`, and `safety_audit` events.
+
+With `--safety`, repeat `--ref` to inspect several snapshots or pass `--history N` to inspect up to N first-parent commits per ref, newest first. Batch JSON contains ordered rows with the requested ref, resolved SHA, and audit result or error. In serve and MCP, use `refs` in place of `ref`, or pass `history` with either form. Both return `{"rows": [...], "ok": ...}` in batch mode. Confidence and required IDs apply to every snapshot. State and safety audits report malformed JSON, including duplicate object keys and non-finite numbers, as errors for the affected snapshots.
+
+A safety report also includes `missing` (claim ID and unmatched dependency pairs),
+`cycles` (closed paths of claim IDs), and `stale` (confirmed Finding or Decision
+IDs downstream of unresolved inputs). Any nonempty list fails the snapshot.
+CLI text displays all three lists, and CLI JSON, serve, and MCP carry the same
+fields. The audit reads committed state without editing it.
+
+Run `python3 -m tests.snapshot_stream_benchmark` to measure Python allocation
+peaks and wall-clock time for 40 and 400 first-parent snapshots with distinct
+256 KiB values. The fixture is committed before tracing starts. The benchmark
+checks the full result and order and enforces a peak below 20 MiB at 400 snapshots.
+To measure the legacy implementation, copy the benchmark module into a checkout
+of `008e9bc` and run the same command with `--baseline`. Tracing excludes Git
+child memory. The reader retains diagnostics for the result rows and processes
+one complete blob at a time, so a single large blob can still raise the peak.
+
 ## Terminal UI
 
 `goa` on a terminal opens a React UI built with [Ink](https://github.com/vadimdemedes/ink), the approach Claude Code takes. It runs the engine as a child process and draws what the engine reports.
@@ -366,6 +398,13 @@ After installing GOA, register `goa mcp` as a local stdio server in your MCP cli
 - `goa_ask` takes `{"messages": ["Plan my Busan business trip next week", "Keep the budget under 500,000 won"]}` and returns interim and final answers with Git source and answer commits. All messages are submitted in order before the engine runs the work. If `needs_clarification` is true, `pending` holds the waiting question (`{"n", "question"}`) and the next call answers it; the question waits in git, so a restarted server still takes it as the reply.
 - `goa_history` takes `{}` for recent turns. Set `limit` to change the page size and pass `next_before` from the result as `before` to read an older page.
 - `goa_state` takes `{}` (or `{"ref": "req/1"}`) and returns the ontology claims, branches (`open`, `merged`, `cancelled`), `policy`, and any `pending` clarifying question at that ref or commit.
+- `goa_preview_merge` takes `{}` (or `{"branch": "req/1"}`) and previews the 3-way ontology merge of an open or cancelled request branch into `main` (`added`, `changed`, `stacked_constraints`, `conflicts`, `stale`, `semantic_conflicts`, `ready_to_merge`) without modifying Git refs.
+- `goa_impact` takes `{"claim_id": "plan.hotel"}` (with optional `"ref"`, default `"main"`) and returns the resolved `ref`, `sha`, `short`, upstream dependency chain, provenance, correction history, and downstream dependents.
+- `goa_audit` takes `{}` (or `{"refs": ["main", "req/1"], "history": 30, "redundant": true}`) and audits committed snapshots for missing dependencies, cycles, stale confirmed results, and optional redundant edges, returning `{"rows", "ok", "redundant"}` without modifying Git refs.
+- `goa_diff` takes `{}` (or `{"ref": "req/1"}`) and returns the structured ontology claim diff (`added`, `changed`, `removed`) against the branch base or parent commit without modifying Git refs.
+- `goa_safety_audit` takes `{}` (or `{"ref": "main", "min_confidence": 0.7, "required_ids": [...]}`) and runs semantic conflict detection, counterfactual assumption auditing, and unresolved issue checks in one read-only call, returning `{"ref", "sha", "short", "ok", "semantic_conflicts", "assumptions", "unresolved", "missing", "cycles", "stale"}`.
+- `goa_stop` takes `{}` (or `{"branch": "req/1"}` / `{"branch": "all"}`) to cancel open request branch(es) into `cancelled/req/<n>` without merging into `main`, returning `{"stopped", "target"}`.
+- `goa_restore` takes `{"branch": "cancelled/req/1"}` (or `"req/1"`, `"1"`) to reopen a cancelled request branch back to `req/<n>` with its history intact, returning `{"n", "branch", "title", "base"}`.
 
 The example uses the offline demo skills. Choose `--llm auto --decision auto` to use your [configured provider](#providers). Use one running server per conversation repository. Omit `--repo` for a temporary conversation that is removed on normal shutdown.
 

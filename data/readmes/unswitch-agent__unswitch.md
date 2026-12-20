@@ -38,8 +38,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```sh
 (
   set -eu
-  tag=v0.1.12
-  expected_sh=bdcd42a815f20c2422ff63ab56b9866384ed1e1ad843fd772e2c89bf95b71604
+  tag=v0.1.14
+  expected_sh=2324a7b817153dae01b7ab82fd2bddc795a93e5e435e9ed95c66f96efdc11d53
   dir=$(mktemp -d)
   trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
   curl --proto '=https' --proto-redir '=https' -fsSL -o "$dir/install.sh" "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.sh"
@@ -63,8 +63,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $tag = 'v0.1.12'
-  $expectedPs1 = '1d1bb5cdbfcc40bbb24c3fd4385b4750b57ee7a6c922036a268f81da0a9d6dda'
+  $tag = 'v0.1.14'
+  $expectedPs1 = '468b8a0d9cfec8346058d6ee490d92f9410691daed4504ca27b75bea947c759f'
   $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
   try {
     Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.ps1" -OutFile $file
@@ -85,7 +85,7 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 
 </details>
 
-If you're upgrading from v0.1.1, run the new installer once to switch to account-free updates. Earlier updaters still use GitHub CLI verification. Windows stops before switching versions if the managed WSL guest is incompatible. Use the verified Windows installer with `-FromSource -Version $tag` to rebuild it for the same release. Source builds require a local toolchain.
+Windows automatically refreshes the managed WSL guest from the signed release archive when needed. Use the verified Windows installer with `-FromSource -Version $tag` only if no prebuilt guest archive exists for your architecture. Source builds require a local toolchain.
 
 When you reinstall while Unswitch is running, the installer restarts it in the background and verifies the new build and file worker. This also applies when the version number stays the same. A stopped app stays stopped. On macOS and Linux, `unswitch status` shows whether the running build matches the installed one.
 
@@ -142,7 +142,7 @@ See [docs/connecting-apps.md](docs/connecting-apps.md) for app permissions, [doc
 
 ```text
 cli/            Cross-platform CLI wrapper (`unswitch`, `unswitch update`, `unswitch uninstall`)
-skills/         60 zero-code Markdown skills (+ locales/)
+skills/         65 zero-code Markdown skills (+ locales/)
 plugins/        Code-backed plugins: podcast, standup, music, visuals, fastforward, browser, garmin, oura, openbudget, telegram
 shared/         Brand config, i18n, local model catalog, WAV encoder, shared types
 server/         Hono runtime on loopback (127.0.0.1 and ::1, bound by the broker), Vault Broker,
@@ -159,6 +159,7 @@ tests/          Automated unit and UI test suite (`npm test`)
 - [Release Notes](RELEASE_NOTES.md) — Highlights and changes by version
 - [Security Policy & Model](SECURITY.md) — Privacy principles, process isolation, vault encryption, and reporting
 - [Architecture Overview](docs/architecture.md) — Processes, trust boundaries, tool gate, and storage
+- [Proposed Harness Roadmap](docs/harness-roadmap/README.md) — Six phases, feature priorities, requirements, and release criteria
 - [Connecting Apps & Custom MCP](docs/connecting-apps.md) — OAuth, direct connections, shared folders, and schedules
 - [Memory, Voice Mode and Live Desktop](docs/memory-and-voice.md) — Local speech, memory and what the experimental screen-sharing mode sends to Google
 - [Extending & Customizing](docs/extending.md) — Rebranding, languages, skills, plugins, and providers

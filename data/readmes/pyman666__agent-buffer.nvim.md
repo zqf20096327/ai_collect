@@ -23,6 +23,11 @@ Not tied to any specific Agent, no chat UI, no Agent manager. Buffers, windows, 
 Neovim's native mechanisms. The plugin only adds a handful of Agent-oriented defaults, lifecycle
 commands, and extension points.
 
+## Demo
+
+The same walkthrough on both hosts: [YouTube](https://www.youtube.com/watch?v=jbRW2yf5rEk) ·
+[Bilibili](https://www.bilibili.com/video/BV1hMmRzGEoh/)
+
 ## How it compares
 
 Most AI plugins put a layer between you and the agent: a chat UI, a prompt library, diff review,
@@ -35,7 +40,6 @@ plugins below are worse: if you want diffs, prompts or Next Edit Suggestions, us
 | Scope | any CLI agent as a terminal buffer | Copilot NES + AI CLI wrapper | Claude Code IDE protocol | Claude Code in a window |
 | Agents | any (5 built in) | ~11 built in | Claude Code only | Claude Code only |
 | Neovim ↔ agent link | plain terminal buffer | plugin-managed terminal window | WebSocket MCP (the protocol the VS Code extension uses) | plugin-managed terminal window |
-| Sending context | `send_line` / `send_visual` / `open_current_file` | `{this}` / `{file}` / `{selection}` templates, prompt library | live selection tracking, `:ClaudeCodeSend`, `:ClaudeCodeAdd` | – |
 | Diff review | – | inline/block diff, hunk navigation | native Neovim diff, `:w` accepts | – |
 | Who owns buffers/windows/tabs | Neovim (`:ls`, `:bdelete!`, `:split`, `:tab`) | the plugin | the plugin (split + diff windows) | the plugin (split/float) |
 | Keymaps | no global keymaps; `<Plug>` + buffer-local defaults | recommended set in README | none for diffs, snippet in README | toggle/window keys built in |
@@ -233,6 +237,10 @@ ab.list()                         -- snapshot: { bufnr, profile, job_id, status,
 write the question and press Enter yourself); pass `submit = true` to send and submit in one go.
 With several Agents running, pass `profile = "claude"` to address one of them explicitly.
 
+`send("", { submit = true })` presses Enter on its own, which is handy for confirming an Agent's default
+menu choice. Sending from an Agent buffer whose process has already exited is refused instead of being
+silently retargeted to another Agent.
+
 ## `<Plug>` mappings (bind your own keys; the plugin ships no global keymaps)
 
 ```lua
@@ -331,8 +339,7 @@ one, so smaller windows show it cropped or shifted. A common way to hit this: op
 displays the Agent a second time instead of switching to its tab. Switch tabs (`gt`/`gT`) to move between
 tab-based Agents; keep `H`/`L` for layouts where everything lives in one tab (`:vertical`/`:horizontal`).
 
-**`gg` / `k` may not reach an Agent's earlier output** (experiment E7; the wheel is forwarded by default,
-see below).
+**`gg` / `k` may not reach an Agent's earlier output** (the wheel is forwarded by default, see below).
 
 Two separate things are going on, and they may have different causes:
 
@@ -366,23 +373,17 @@ Two separate things are going on, and they may have different causes:
 This is **not a plugin bug** and the `scrollback` option does not apply (it governs the terminal buffer's
 own scrollback).
 
-## Experiments
-
-`experiments/` holds the probe scripts used for earlier design decisions (E1 file refresh, E2 trigger
-strategy, E3 restart, E4 delete lifecycle, E5 multi-line send, E6 resize, E7 scrollback/alt-screen, and
-later probes). E1/E2 target the pre-0.13 `checktime` approach; 0.13 relies on native `autoread` instead.
-
 ## Testing
 
 ```sh
-nvim --headless -u NONE -l tests/phase1_smoke.lua    # core start/exit/file refresh
-nvim --headless -u NONE -l tests/phase2_lifecycle.lua # multi-instance/restart/kill/delete cleanup
-nvim --headless -u NONE -l tests/phase4_send.lua     # send API contract
-nvim --headless -u NONE -l tests/phase5_ux.lua       # close_on_exit, open_current_file, cursor
-nvim --headless -u NONE -l tests/phase6_normal_scroll.lua # wheel/j-k forwarding
-nvim --headless -u NONE -l tests/phase7_features.lua # send!submit, :AgentBufferSend, list(), health paths
-nvim --headless -u NONE -l tests/phase8_regressions.lua # dialog-pattern fallback, send target, chansend failures
-nvim --headless -u NONE -l tests/pi_smoke.lua        # real pi start + output
+nvim --headless -u NONE -l tests/smoke.lua         # core start/exit/file refresh
+nvim --headless -u NONE -l tests/lifecycle.lua     # multi-instance/restart/kill/delete cleanup
+nvim --headless -u NONE -l tests/send.lua          # send API contract
+nvim --headless -u NONE -l tests/ux.lua            # close_on_exit, open_current_file, cursor
+nvim --headless -u NONE -l tests/normal_scroll.lua # wheel/j-k forwarding
+nvim --headless -u NONE -l tests/features.lua      # send!submit, :AgentBufferSend, list(), health paths
+nvim --headless -u NONE -l tests/regressions.lua   # dialog-pattern fallback, send target, chansend failures
+nvim --headless -u NONE -l tests/pi_smoke.lua      # real pi start + output
 ```
 
 ## License

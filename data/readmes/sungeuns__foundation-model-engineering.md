@@ -4,6 +4,8 @@
 
 A free textbook on training, serving, and evaluating foundation models. [Browse the labs and teaching materials](https://sungeuns.github.io/foundation-model-engineering/labs/) for worked examples, CPU notebooks, and printable worksheets.
 
+**[Three matches, four times the KV traffic](https://sungeuns.github.io/foundation-model-engineering/articles/kv-offload/)** · Try a five-minute exercise with a partner. [Move the first mismatch](https://sungeuns.github.io/foundation-model-engineering/chapter-12/long-context-serving/#kv-offload-lab) or run `python3 public/labs/kv_offload.py 1110 0111` from a checkout with Python 3.10+. Then [trace three parallel tool calls](https://sungeuns.github.io/foundation-model-engineering/chapter-16/function-calling-and-tool-use/#parallel-tool-calls) and find 200 ms of avoidable waiting.
+
 [Browse six topics](https://sungeuns.github.io/foundation-model-engineering/#topics) · [Follow the four-step course](https://sungeuns.github.io/foundation-model-engineering/#learning-routes-title) · [Read a short investigation](https://sungeuns.github.io/foundation-model-engineering/#short-reads)
 
 Press `/` in the book to search for a symptom such as `GPU OOM` or a method such as `SELFWRITE`. Select a heading’s `#` to share that explanation, or follow the lesson number back to its key idea.

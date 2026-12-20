@@ -10,9 +10,25 @@
 [![GitHub stars](https://img.shields.io/github/stars/HeliosDatabase/HeliosDB-Nano?style=social)](https://github.com/HeliosDatabase/HeliosDB-Nano/stargazers)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-**A single self-contained binary (~74 MB, ~28 MB download) or embeddable Rust crate unifying transactional SQL (SQL:2023 + PostgreSQL 18 with ~99% practical app & PL/pgSQL compatibility), native HNSW/PQ vector search, BM25 full-text search, copy-on-write branching, BaaS, and physical replication — speaking PostgreSQL, MySQL, and HTTP/PostgREST simultaneously.**
+**A single self-contained Rust binary or embeddable Rust crate unifying transactional SQL (SQL:2023 + PostgreSQL 18 with ~99% practical app & PL/pgSQL compatibility), native HNSW/PQ vector search, BM25 full-text search, copy-on-write branching, BaaS, and physical replication — speaking PostgreSQL, MySQL, and HTTP/PostgREST simultaneously — with a built-in SQLite compatibility subset.**
 
-[Why Nano v5](#key-differentiators--features) · [How It Compares](#how-it-compares) · [Benchmarks (v5.3.1)](#benchmarks--proven-oltp--embedded-superiority-v531) · [Quickstart](#quickstart) · [Deployment Profiles](#3-choose-a-deployment-profile) · [Agent Skills Bundle](#4-deploy-the-agent-skills-bundle--mcp) · [Documentation Index](#documentation--feature-reference) · [Release Notes](docs/release-notes/v5.3.1.md)
+[Why Nano](#why-heliosdb-nano) · [Key Features](#key-differentiators--features) · [How It Compares](#how-it-compares) · [Benchmarks (v5.3.1)](#benchmarks--proven-oltp--embedded-superiority-v531) · [Quickstart](#quickstart) · [Deployment Profiles](#3-choose-a-deployment-profile) · [Agent Skills Bundle](#4-deploy-the-agent-skills-bundle--mcp) · [Documentation Index](#documentation--feature-reference) · [Release Notes](docs/release-notes/v5.3.1.md)
+
+---
+
+## Why HeliosDB-Nano
+
+### 1. Enterprise Features, Free Forever (Apache 2.0)
+
+Enterprise capabilities vendors normally lock behind paid tiers — opt-in AES-256-GCM [encryption at rest](docs/guides/encryption-at-rest.md) (+ FIPS 140-3), [full-surface SQL RLS & TLS](docs/guides/security-and-rls.md), [physical standby HA (`SWITCHOVER TO`)](docs/guides/physical-standby.md) & [online HA ops](docs/guides/ha-operations.md), [16,384-slot sharding](docs/guides/shard-node.md), `~0.45 ms` [zero-tax CoW branching](docs/guides/branching.md), and [`AS OF` time travel](docs/guides/time-travel.md) — ship permanently free under [Apache-2.0](LICENSE) with zero Enterprise Edition paywall. Every line is open for the community to inspect, fork, and improve anytime.
+
+### 2. Embedded-First & Multi-Protocol Consolidation
+
+Embed serverless in-process via Rust (`heliosdb-nano`) with zero database container overhead, or run Server Mode (`heliosdb-nano start`) for multi-user / multi-client concurrent connections and independent explicit transactions. Unify `~99%` practical [PostgreSQL 18](docs/compatibility/plpgsql.md), [MySQL 8](docs/guides/triple-compatibility.md), HTTP/PostgREST, and a built-in [SQLite compatibility subset](docs/compatibility/sqlite.md) in one ACID store — consolidating separate apps to cut cross-database ETL and sync glue.
+
+### 3. Storage Savings & Zero Container Overhead
+
+Shrink disk and memory footprint via content-addressed deduplication (`STORAGE CONTENT_ADDRESSED` / `CAS`), multi-layer compression (`LZ4` via [`fast_ingest`](docs/guides/deployment-profiles.md), `Zstd`, and per-column `STORAGE DICTIONARY` / `STORAGE COLUMNAR` with live `EXPLAIN (STORAGE)`), and persistent [PQ-HNSW vector quantization](docs/guides/vector_persistent_indexes.md) (`0 B` pinned index RAM) — all inside a single binary with no separate database container to run.
 
 ---
 
@@ -23,9 +39,9 @@
 - **SMFI 3.0 Zero-DDL Indexing & Per-Column Storage:** Self-maintaining Bloom, ZoneMap, and hash accelerators speed up unindexed lookups automatically (`pg_stat_smfi`), alongside Zstd, `STORAGE DICTIONARY` / `COLUMNAR` / `CAS`, and live `EXPLAIN (STORAGE)`.
 - **Zero-Tax `O(1)` Git-Like Branching & Time Travel:** Fork `1` or `100+` isolated sandboxes in `~0.45 ms` each (`CREATE [SOFT|HARD|EAGER|ADAPTIVE|EPHEMERAL] BRANCH … AS OF`, `ALTER BRANCH … DETACH`, `SET branch_mode`) while `main` sustains **`~1.00×` full OLTP speed (`~62.7k TPS` at `c=8` with `100` live branches)** — zero Dolt-style Merkle write tax on `main`, zero Neon/Xata per-branch compute VMs — with live/HWM telemetry in `SHOW BRANCHES`, SQL 3-way `MERGE BRANCH`, `hdb_branch_diff`, and `AS OF` history ([branching guide](docs/guides/branching.md) · [modes guide](docs/guides/branching-modes.md) · [competitor comparison](docs/guides/branching-comparison.md)).
 - **Native Persistent Vectors (`0 B` RAM, `32×` PQ Savings) & BM25 FTS:** Run in-RAM `float32` HNSW or persistent RocksDB PQ-HNSW (`ProductPersistent` with **0 B pinned index RAM**), combined in one query with relational filters and `tsvector`/`ts_rank_cd` full-text scoring — zero extensions.
-- **Constant-Time Deep Pagination:** Indexed keyset seeks (`WHERE id > $1`) scale `O(log N)` across any table size (`10M+` rows); ART dense-PK `LIMIT … OFFSET` stays `O(1)` up to `2M` rows (**0.51 ms** at `OFFSET 999,990` on 1M rows; **17.5–26.3 µs** embedded across all 5 shapes in [pagination guide](docs/guides/pagination.md)).
-- **Built-in BaaS, 3-Level Multi-Tenancy & Enforced Security:** JWT `/auth/v1`, `/rest/v1` CRUD, `/rest/v1/rpc/:fn`, Realtime WebSockets; `SharedSchema+RLS`, `SchemaPerTenant`, `DatabasePerTenant`; full server-side `GRANT`/`REVOKE` & Row-Level Security (`CREATE POLICY`) enforced across **PG wire, MySQL wire, HTTP REST/Realtime, MCP, and physical standbys**; opt-in operator-key AES-256-GCM encryption at rest (+ FIPS 140-3 build) and hash-chained audit logs.
-- **Scale-Up HA & 16,384-Slot Sharding:** Default-enabled physical standbys (`SWITCHOVER TO`, online `pg_promote`), horizontal 16,384-slot `SHARD KEY` clusters, and `HeliosProxy` read/write & shard routing (`50,000 qps` `-S` / `9,465 tps` OLTP on 3 shards).
+- **Constant-Time Deep Pagination:** Indexed keyset seeks (`WHERE id > $1`) scale `O(log N)` across any table size (`10M+` rows); ART dense-PK `LIMIT … OFFSET` stays `O(1)` up to `2M` rows (**0.51 ms** at `OFFSET 999,990` on 1M rows; general `OFFSET` beyond `2M` rows or non-dense keys degrades toward `O(offset)` unless using `WHERE id > $1` keyset seeks; **17.5–26.3 µs** embedded across all 5 shapes in [pagination guide](docs/guides/pagination.md)).
+- **Enterprise-Grade Security, Built-in BaaS & 3-Level Multi-Tenancy (Free under Apache-2.0):** JWT `/auth/v1`, `/rest/v1` CRUD, `/rest/v1/rpc/:fn`, Realtime WebSockets; `SharedSchema+RLS`, `SchemaPerTenant`, `DatabasePerTenant`; full server-side `GRANT`/`REVOKE` & Row-Level Security (`CREATE POLICY`) enforced across **PG wire, MySQL wire, HTTP REST/Realtime, MCP, and physical standbys**; opt-in operator-key AES-256-GCM encryption at rest (+ FIPS 140-3 build) and hash-chained audit logs — no Enterprise Edition paywall.
+- **Enterprise-Grade Scale-Up HA & 16,384-Slot Sharding (Free under Apache-2.0):** Default-enabled physical standbys (`SWITCHOVER TO`, online `pg_promote`), horizontal 16,384-slot `SHARD KEY` clusters, and `HeliosProxy` read/write & shard routing (`50,000 qps` `-S` / `9,465 tps` OLTP on 3 shards) — included free under Apache-2.0.
 - **Agent-Native Operations:** Built-in role-governed MCP server (`heliosdb-nano mcp serve`), branch-scoped AST code-graph (`ast_diff`, `lsp_*` across branches) + Hybrid-RRF Graph-RAG, single-file [`docs/llms.txt`](docs/llms.txt), and **19 bundled `SKILL.md` skills** for Claude Code, Codex CLI, and OpenCode.
 
 ### How It Compares
@@ -38,7 +54,7 @@ Competitor columns reflect documented defaults as of 2026-10:
 | Vector search | Built-in HNSW & PQ | Extension (`sqlite-vec`) | Extension (`vss`) | Bundled `pgvector` | Extension |
 | Full-text search | Built-in BM25 (`tsvector`) | FTS5 | Extension | Postgres FTS | Postgres FTS |
 | Branching / time travel | Yes (`O(1)` zero-tax @ 100+ branches, 3-way `MERGE`, `AS OF`) | No | No | No | Managed vendors only |
-| Embedded + Server | Both (1 binary / crate) | Embedded only | Embedded only | Embedded / WASM | Server only |
+| Embedded + Server | Both (1 binary / crate; WASM not shipped) | Embedded only | Embedded only | Embedded / WASM | Server only |
 | HA & 16K-slot sharding | Built-in physical + shard | Add-ons | No | No | Replication + Citus |
 | Built-in BaaS & MCP | Yes (`/auth`, `/rest`, MCP) | No | No | No | Separate stack |
 | License | Apache-2.0 | Public domain | MIT | Apache-2.0 / PG | PostgreSQL |
@@ -76,8 +92,9 @@ Embedding `heliosdb-nano` directly inside your Rust/FFI process or AI agent elim
 ### 1. Install
 
 ```bash
-# Prebuilt binary (Linux x86_64/arm64 with glibc >= 2.39, macOS Apple Silicon; SHA-256 verified)
-curl -fsSL https://raw.githubusercontent.com/HeliosDatabase/HeliosDB-Nano/main/scripts/install.sh | sh
+# Prebuilt binary (Linux x86_64/arm64 glibc >= 2.28 via manylinux_2_28, macOS Apple Silicon; SHA-256 verified)
+curl -fsSL https://install.heliosdb.com/nano.sh | sh
+# Verify release asset manually: curl -fsSLO .../SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing
 
 # Docker (GHCR, required on older Linux distros or Alpine/musl; sets SCRAM auth + TLS)
 docker run -d --name nano -p 5432:5432 -e HELIOSDB_PASSWORD=change-me \
@@ -174,6 +191,7 @@ Full agent setup, MCP privileges, `profile = "agent"`, and all 19 skill descript
 | **Built-in BaaS** | [Backend-as-a-Service (Auth, PostgREST, RPC, Realtime)](docs/guides/baas.md) | `/auth/v1`, `/rest/v1`, `/rest/v1/rpc/:fn`, `/realtime/v1`, `[api] jwt_secret`, HTTP Basic & rate limits |
 | **ORMs & Drivers** | [ORM & Driver Compatibility](docs/compatibility/orm-and-drivers.md) | Python, Node.js, Java, Go, Rust, PHP drivers & ORMs + WordPress 6.9 conformance (`362/369`) |
 | **Data Types, SQL & PL/pgSQL** | [Data Types & SQL](docs/compatibility/data-types.md) · [PL/pgSQL & Enterprise Proof](docs/compatibility/plpgsql.md) | Pure-Rust PG 18 frontend, ~99% practical PL/pgSQL/trigger/cursor parity, `SET plpgsql.trace`, MySQL/SQL/PSM |
+| **Security, TLS & RLS** | [Security, TLS & RLS Scope](docs/guides/security-and-rls.md) · [Authentication](docs/guides/authentication.md) | `--require-tls` / `--tls-require` HTTP fail-closed guard, SCRAM non-bootstrap roles, MySQL `caching_sha2_password`, RLS scope |
 | **Encryption at Rest** | [Encryption at Rest (AES-256-GCM TDE & FIPS)](docs/guides/encryption-at-rest.md) | What is sealed vs unencrypted keys/sidecars/dumps, sentinel wrong-key refusal, FIPS `aws-lc-rs` build |
 | **High Availability** | [Physical Standby](docs/guides/physical-standby.md) · [Online HA Ops](docs/guides/ha-operations.md) | Verbatim WAL streaming replicas, `sync`/`semi-sync`, TLS, online `pg_promote`, `SWITCHOVER TO`, fencing |
 | **Sharding** | [Operating a Sharded Cluster](docs/guides/shard-node.md) | 16,384-slot `SHARD KEY` / `SHARD REFERENCE` / `SHARD LOCAL`, `heliosdb-nano shard`, online `NSHRD001` moves |
@@ -186,4 +204,4 @@ Full agent setup, MCP privileges, `profile = "agent"`, and all 19 skill descript
 
 ## License
 
-[Apache-2.0](LICENSE) — If Nano saves you a Postgres container, a ⭐ on [GitHub](https://github.com/HeliosDatabase/HeliosDB-Nano) helps others find it.
+[Apache-2.0](LICENSE) — If Nano saves you a Postgres container, a ⭐ on [GitHub](https://github.com/HeliosDatabase/HeliosDB-Nano) helps others find it. Community contributions are welcome anytime — open an [issue](https://github.com/HeliosDatabase/HeliosDB-Nano/issues) or submit a [pull request](https://github.com/HeliosDatabase/HeliosDB-Nano/pulls) to help improve Nano together.

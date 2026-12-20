@@ -1,14 +1,5 @@
 # codemem
 
-Coordinators install account management (**Refresh profile**, **Unlink Google account**
-and reconnect) through their normal schema path: a SQLite coordinator installs it at
-startup, and a Cloudflare D1 deployment applies numbered migrations `0045` to `0047`
-([auth schema stages](docs/cloudflare-coordinator-deployment.md#auth-schema-stages-0045-to-0047)).
-An older local authority schema still uses the [explicit auth-schema cutover](docs/contracts/coordinator-auth-protocol.md#operator-cutover):
-`codemem coordinator schema upgrade-auth --db-path coordinator.sqlite`.
-Unlink confirms once in the Viewer and uses the existing authorized device without
-Google sign-in. Link, relink and profile refresh still require Google verification.
-
 [![CI](https://github.com/kunickiaj/codemem/actions/workflows/ci.yml/badge.svg)](https://github.com/kunickiaj/codemem/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/codemem)](https://www.npmjs.com/package/codemem) [![npm downloads per month](https://img.shields.io/npm/dm/codemem?label=npm%20downloads%2Fmonth)](https://www.npmjs.com/package/codemem) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -26,13 +17,6 @@ codemem is persistent coding memory across sessions, machines, and teammates for
 - **Pi coding agent** — session capture, automatic recall, and 15 native memory tools including `memory_session_search`, which the codemem MCP server also exposes; no MCP required for Pi
 - **Built-in viewer** — browse memories, sessions, and observer output in a local web UI
 - **Remote MCP access** — advanced single-user self-hosting can expose an OAuth-protected Streamable HTTP MCP endpoint to configured remote clients; keep the localhost viewer private ([guide](docs/remote-mcp-oauth.md))
-
-Team/add-device recipient invitations support a read-only CLI review:
-`codemem coordinator invitation accept '<invite>' --review --json`. Inspect the access
-details, then accept with `--reviewed-onboarding-digest '<digest>'` using the same
-device profile and device name. Review requires an initialized device and matching keys;
-it does not accept the invitation or change local state. See the
-[recipient invitation guide](docs/user-guide.md#review-and-accept-recipient-invitations).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/docs-feed-dark.png">
@@ -67,6 +51,9 @@ between projects and worktrees without restarting. Earlier activity keeps its
 original project and sharing scope, while new activity uses the destination's.
 By default, Codemem names a Git project using the repository name from `origin`,
 so linked worktrees and renamed checkout folders use the same project label.
+Set `CODEMEM_PROJECT` to choose the project name yourself. With a sync coordinator
+configured, automatically captured memories then go to the Space the coordinator
+records for that project.
 Unavailable ownership checks skip capture and recall.
 Automatic recall runs through
 `session.context`: the latest user-message ID is required, and a missing or blank
@@ -88,7 +75,8 @@ the plugin can show the current setting alongside the original explanation.
 It can also correct a standalone claim about whether TypeScript test shards
 require the `ci:full` label on pull requests. The Viewer checks the
 `ts-test-shards` job in `.github/workflows/ci.yml`. If the old sentence
-also describes a command, the plugin keeps the entire sentence.
+also describes a command, the plugin keeps the entire sentence and adds
+the verified current schedule only if it fits without removing other context.
 The Viewer checks its launch checkout on `main`. Git can store other refs
 in `packed-refs`, but `main` must still have its own loose ref. If Git packs
 `main` and removes that ref, the claim is ambiguous, or the check fails,
@@ -336,6 +324,21 @@ Setup, config, uninstall, and troubleshooting: [Pi extension](docs/plugin-refere
 > before releasing a replacement. If the turn is disabled while the adapter
 > waits for the replacement, the adapter sends ordinary context instead.
 > The recorder tests both Chat Completions and Responses over local HTTP.
+>
+> Optional turn feedback starts off. When enabled, OpenCode 2 sends the local
+> Viewer the user message ID and a digest of the context Codemem supplied.
+> This identifies the turn for review without sending ratings to the model.
+> Native review clients use a [location-scoped RPC](docs/opencode-v2-contract.md#native-feedback-rpc)
+> separate from the notification queue.
+> The experimental Desktop plugin adds **Review context** to your messages
+> in local sessions. Interactive training is optional and starts off.
+> In the OpenCode 2 TUI, open `/codemem-review` to review a turn using
+> [keyboard shortcuts](docs/opencode-v2-contract.md#terminal-review).
+> Active and Intensive modes suggest items inside the review panel. They
+> never open it automatically or send chat messages.
+> Active prioritizes replacements and recent memories with no query match.
+> In the local Viewer, open **Learning → Interactive training and feedback**
+> to change the switch, undo a current rating or delete feedback from a past attempt.
 
 ## How it works
 
@@ -401,9 +404,9 @@ OpenCode pack and ledger HTTP failures also write structured `inject.transport` 
 
 Without explicit runner overrides, OpenCode resolves a verified same-channel CLI once and reuses its Node entrypoint for command fallbacks and Viewer startup. A compatible `codemem` command that cannot be resolved to a direct Node entrypoint, such as a version-manager shim, keeps its existing invocation without npm bootstrap. Only the default npx runner may bootstrap the pinned CLI and embeddings through npm's supported executable PATH; later requests skip npm resolution. File replacement/removal and successful backend updates invalidate the cached command, while failed resolution waits 30 seconds before retrying. Explicit `CODEMEM_RUNNER` or `CODEMEM_RUNNER_FROM` settings retain their existing execution behavior. See [runner reuse details](docs/opencode-retained-recall.md#default-cli-runner-reuse).
 
-OpenCode defaults to an approximate 800-token injection budget and reserves room for its `[codemem context]` prefix before requesting the pack. The estimate is `ceil(characters / 4)`, not the provider's tokenizer. Set `CODEMEM_INJECT_TOKEN_BUDGET` to a positive override; unset, zero, negative, and invalid values use the default. A positive override too small to leave pack capacity injects nothing instead of forwarding `0`, which means unlimited to the generic pack CLI.
+OpenCode allows about 1,200 tokens per automatic injection. It reserves five for the `[codemem context]` prefix, leaving 1,195 for the pack. The estimate is `ceil(characters / 4)`, not the provider's tokenizer. Set `CODEMEM_INJECT_TOKEN_BUDGET=800` to keep the previous limit. Unset, zero, negative, and invalid values use the default. A positive override too small to leave pack capacity injects nothing instead of forwarding `0`, which means unlimited to the generic pack CLI.
 
-Automatic message recall has an opt-in retained-context ceiling, off by default. Set `CODEMEM_INJECT_RETAINED_TOKEN_BUDGET` to a positive safe integer such as `8000` to enable it; unset, zero, or invalid values leave it off. The per-pack default remains 800 tokens. Present historical blocks, including reconstructed blocks after restart, stay byte-identical even above a lowered ceiling. Allowance and local measurements count only blocks from the current hook session; foreign-session entries are preserved but do not consume its budget. Only actual message removal releases allowance; a compaction notification does not. The legacy system surface remains per-pack only, and explicit MCP recall is unaffected. See [retained recall lifecycle](docs/opencode-retained-recall.md).
+Automatic message recall has an opt-in retained-context ceiling, off by default. Set `CODEMEM_INJECT_RETAINED_TOKEN_BUDGET` to a positive safe integer such as `8000` to enable it; unset, zero, or invalid values leave it off. Present historical blocks, including reconstructed blocks after restart, stay byte-identical even above a lowered ceiling. Allowance and local measurements count only blocks from the current hook session; foreign-session entries are preserved but do not consume its budget. Only actual message removal releases allowance; a compaction notification does not. The legacy system surface remains per-pack only, and explicit MCP recall is unaffected. See [retained recall lifecycle](docs/opencode-retained-recall.md).
 
 New automatic message blocks omit unchanged memories already retained using renderer-owned IDs, content fingerprints, and spans. Changed facts remain eligible; missing legacy metadata defaults to eligibility rather than guessing from Markdown.
 
@@ -555,7 +558,8 @@ Common overrides:
 | `CODEMEM_DB` | SQLite database path |
 | `CODEMEM_INJECT_CONTEXT` | `0` to disable automatic context injection |
 | `CODEMEM_INJECT_SURFACE` | `message` (default) to inject near the latest OpenCode user message; `system` for the legacy OpenCode system-prompt surface |
-| `CODEMEM_INJECT_TOKEN_BUDGET` | Positive approximate token cap for OpenCode's complete injected context (default `800`); unset, zero, negative, and invalid values use the default |
+| `CODEMEM_INJECT_TOKEN_BUDGET` | Positive approximate token cap for OpenCode's complete injected context (default `1200`); unset, zero, negative, and invalid values use the default |
+| `CODEMEM_INJECT_LOG_COUNTS` | Set `1`, `true` or `yes` to log [message recall counts](docs/opencode-retained-recall.md#budget-policy) locally without enabling general OpenCode plugin logging. Off by default. |
 | `CODEMEM_VIEWER_HOST`, `CODEMEM_VIEWER_PORT` | Host/port the plugin-managed viewer should start, probe, and restart |
 | `CODEMEM_VIEWER_AUTO` | `0` to disable auto-starting the viewer |
 | `CODEMEM_MCP_CALLER_CONTEXT` | `required` makes `codemem mcp` take each call's directory from an argument the host plugin adds, for a server shared by several project directories; calls without it fail. Default `process`. Same as `codemem mcp --caller-context`; see [plugin reference](docs/plugin-reference.md#shared-mcp-server-on-opencode-2-opt-in) |
@@ -695,6 +699,8 @@ After confirmed review, operators can separately run `codemem coordinator group 
 
 `codemem coordinator device revoke <group> <device>` previews coordinator-wide device-ID **and** canonical-key revocation over the network. The group supplies evidence only: confirmation revokes that device ID with any key, and that key under any device ID, across **all groups**. Another device continues only if both its ID and key differ. Confirmation defaults to **No**; JSON and noninteractive calls never commit, and there is no `--yes`. It reads credentials only from saved operator configuration, not environment overrides. Configured operator-context runtimes support these endpoints; legacy/unconfigured Workers and default `coordinator serve` do not. The CLI cannot activate server routes. See [operator device revocation](docs/user-guide.md#operator-device-revocation).
 
+`codemem coordinator project set <project> <space>` files a Project into a Space for the whole group, and `codemem coordinator project delete <project>` deletes that record; `codemem coordinator project list` shows the records, and `codemem coordinator project review` lists the Projects whose memories are split across Spaces. Both changes first preview which devices, people and Teams start or stop receiving the Project's memories, with counts, then ask for confirmation. `--yes` skips the confirmation unless the evidence is incomplete. See [Choose a Project's Space](docs/cli-reference.md#choose-a-projects-space).
+
 Ambiguous ownership stops the review; ownership records disappearing or changing during confirmation require a fresh preview. The interactive link command resolves the current configuration or environment Identity and readiness automatically. See [coordinator-backed discovery](docs/coordinator-discovery.md#optional-account-linking).
 
 Keep any `CODEMEM_SYNC_COORDINATOR_URL` or `CODEMEM_KEYS_DIR` setting unchanged when selecting existing configuration or keys. If linking returns `auth_link_review_required`, check the current Identity and coordinator status again. If it still cannot link, ask the coordinator operator; do not run an administrator command or use administrator credentials as a client workaround.
@@ -824,7 +830,10 @@ For method-based warning identities inside named, zero-argument `create*Command(
 - [Architecture](docs/architecture.md) — data flow, retrieval, observer pipeline, design tradeoffs
 - [Coordinator-backed discovery](docs/coordinator-discovery.md) — self-hosted cross-network peer discovery
 - [User guide](docs/user-guide.md) — Projects, Sharing, Devices, Health, and Advanced operations
+  - [Review and accept Team and device invitations](docs/user-guide.md#review-and-accept-recipient-invitations)
 - [Coordinator deployment](docs/coordinator-deployment.md) — advanced operator deployment and discovery
+  - [Apply Cloudflare D1 migrations 0045 to 0047](docs/cloudflare-coordinator-deployment.md#auth-schema-stages-0045-to-0047)
+  - [Upgrade the auth schema on older SQLite coordinators](docs/contracts/coordinator-auth-protocol.md#operator-cutover)
 - [Coordinator E2E runbook](docs/coordinator-e2e-runbook.md) — advanced coordinator validation
 - [Plugin reference](docs/plugin-reference.md) — plugin behavior, env vars, stream reliability
 - [Rename migration guide](docs/rename-migration.md) — this repository's former `opencode-mem` name; not an importer for `tickernelz/opencode-mem`

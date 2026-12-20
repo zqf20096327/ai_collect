@@ -50,8 +50,8 @@ From a CDN, in any page:
 </script>
 ```
 
-The current npm release contains Laya and Kev-0.8B. To load the other families
-before the next release, import the runtime that the website serves:
+To use models that your installed npm version does not support, import the runtime
+directly from the website:
 
 ```js
 import { Kevala } from "https://bvolpato.github.io/kevala/js/src/index.js";
@@ -178,6 +178,20 @@ The table includes the local Gemma GELU repair. It predates Bruv and the additio
 For GPU measurements across the seven Laya, Kev, and SemIf models on Firefox/Linux, see
 [GPU matrix tuning](docs/semif-matmul.md). Gemma 4's E2B and E4B checks are in the
 [Gemma 4 notes](docs/gemma4.md). Performance depends on the model, request, and hardware.
+
+The [FP32 performance reference](docs/performance-reference.md) records native GEMM
+measurements, browser feature limits and kernel experiments that did not earn a production change.
+The [profiling guide](docs/kernel-profiling.md) covers every catalog model and registered kernel.
+The [Clef GPU head report](docs/clef-head-performance.md) records median paired latency reductions
+of 27–37% for warm Clef-flash Q8 requests across three trials on the Linux test host, with full-logit parity.
+The [native AVX2 matrix report](docs/native-linear-performance.md) records median paired inference-time
+reductions of 17.5% for Laya Q8 and 14.9% for Kev-0.8B Q8 after load on one logical CPU.
+The follow-up [native 2×4 packing report](docs/native-2x4-performance.md) records further median paired
+reductions of 57% and 51% on the same host, with exact response parity and slower small-shape controls.
+The [native 4×4 selection report](docs/native-4x4-performance.md) records another 9.8% and 7.2%
+median paired reduction for those requests by selecting larger AVX2 tiles for large projections.
+The [Firefox submission report](docs/firefox-submission-performance.md) records a headless Laya Q8
+experiment with explicit split submission: a 512-token request's median fell from 592.5 ms to 91.5 ms.
 
 The [September 25 M4 Max kernel sweep](docs/m4-max-kernel-performance.md) compares
 all registered kernels, records rejected experiments, and validates the retained optimizations.

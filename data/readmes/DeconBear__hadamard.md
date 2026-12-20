@@ -3,7 +3,7 @@
 [![CI](https://github.com/DeconBear/hadamard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeconBear/hadamard/actions/workflows/ci.yml)
 [![Publish npm Package](https://github.com/DeconBear/hadamard/actions/workflows/publish-npm.yml/badge.svg?branch=main)](https://github.com/DeconBear/hadamard/actions/workflows/publish-npm.yml)
 [![npm version](https://img.shields.io/npm/v/hadamard-canvas)](https://www.npmjs.com/package/hadamard-canvas)
-[![Hcanvas](https://img.shields.io/badge/hcanvas-0.1.29-6d5bd0)](https://github.com/DeconBear/hadamard/releases)
+[![Hcanvas](https://img.shields.io/badge/hcanvas-0.1.31-6d5bd0)](https://github.com/DeconBear/hadamard/releases)
 [![Docs](https://img.shields.io/badge/docs-github%20pages-0f766e)](https://deconbear.github.io/hadamard/)
 
 [English](./README.md) | [Chinese](./README-zh.md)
@@ -25,29 +25,38 @@ Most visual tools end up either human-only or agent-only. Hcanvas keeps a single
 - **Agents** get a JSON-first CLI/HTTP protocol with stable IDs, patches, revisions and execution proposals.
 - **Both** work on the same pages without exporting to a second format.
 
-Hcanvas runs as its own app and keeps its own version (0.1.29) and release tags (hcanvas-v*). It connects automatically to the standalone Hadamard desktop app for the agent; Hcanvas no longer ships a built-in Agent UI.
+Hcanvas runs as its own app and keeps its own version (0.1.31) and release tags (hcanvas-v*). It connects automatically to the standalone Hadamard desktop app for the agent; Hcanvas no longer ships a built-in Agent UI.
 
 ## Quick start with AI Agents
 
-If a user asks you to install or configure Hcanvas, use this checklist. The npm path installs both the CLI and the optional Electron desktop launcher.
+If a user asks you to install or configure Hcanvas, use this checklist. Do not skip the Hcanvas Agent Skill: it teaches future agent sessions how to use the CLI. The npm path installs both the CLI and the optional Electron desktop launcher.
 
 Copy this prompt into your agent:
 
 ~~~text
-Set up Hadamard Canvas for me. Read the "Quick start with AI Agents" section at https://github.com/DeconBear/hadamard#quick-start-with-ai-agents, detect my OS, install Node.js 22.13+ if needed, install the CLI, verify it, and report the result. Ask before installing system packages or changing my PATH.
+Set up Hadamard Canvas for me. Read the "Quick start with AI Agents" section at https://github.com/DeconBear/hadamard#quick-start-with-ai-agents, detect my OS, install Node.js 22.13+ if needed, install the CLI, run `hcanvas skill install`, verify both, and report the result. Ask before installing system packages or changing my PATH.
 ~~~
 
 1. Check `node --version` is >=22.13.0; Node 24 is also supported.
 2. Install the CLI with `npm install -g hadamard-canvas`.
-3. Verify `hcanvas` prints its command list, then launch `hcanvas desktop --workspace <dir>`.
-4. Use a writable workspace (default `~/.hcanvas`) and do not delete existing documents.
-5. Report the Node/npm and `hadamard-canvas` versions, workspace path and launch mode.
+3. Install the Hcanvas Agent Skill with `hcanvas skill install`. It writes `~/.agents/skills/hcanvas/SKILL.md`, so agents that scan the `.agents/skills` convention can discover the Hcanvas CLI workflow on future sessions. Use `--project <dir>` for a project copy in `.agents/skills/hcanvas`, or `--dest <dir>` for a different skills root (for example `~/.claude/skills/hcanvas` for Claude Code).
+4. Verify `hcanvas --help` and `hcanvas guide` work, then launch `hcanvas desktop --workspace <dir>`.
+5. Use a writable workspace (default `~/.hcanvas`) and do not delete existing documents.
+6. Report Node/npm and `hadamard-canvas` versions, the installed skill path, workspace path and launch mode.
+
+The Hcanvas skill teaches the CLI contract: start from `hcanvas context --json`, read before writing, use `--base-revision` and `--dry-run`, prefer `compose` for new pages, and verify with `lint`. Reopen or start a new agent session after installing it so the skill catalog refreshes.
 
 The Page Inspector also exposes **Canvas ID** and **Page ID** with copy buttons; right-click a page for copy actions. Give those IDs to your agent when it should target a specific canvas or page.
 
-Desktop installers from [GitHub Releases](https://github.com/DeconBear/hadamard/releases) include the GUI only; install the CLI separately with the npm command above when needed.
+On **Windows**, the Hcanvas desktop installer also provisions the bundled `hcanvas` CLI and the Hcanvas Agent Skill automatically. The desktop-bundled CLI takes priority over an npm-installed CLI and shows a one-time notice on the first switch. The npm path above remains recommended for headless/CI use and for macOS/Linux. Both channels ship the same CLI code and version.
 
 ## Highlights
+
+### Git changes, branches and version diffs
+
+- A **Git** sidebar for any project inside a Git worktree: file-level stage/unstage, discard, ignore, commit/amend, branch create/switch/rename/delete, merge with conflict Continue/Abort, revert, and restore a file from an old commit.
+- A commit graph for local/remote branches and tags, first-parent commit diffs, arbitrary ref comparison, side-by-side diff toggle, and **Hcanvas-aware semantic diffs** for document JSON plus rendered Notebook previews.
+- fetch/pull/push use your system Git credentials and never force push. Hcanvas stores no tokens, never auto-commits, and exposes the same operations through `hcanvas git ...`.
 
 ### Pages that fit the work
 
@@ -91,13 +100,15 @@ Desktop installers from [GitHub Releases](https://github.com/DeconBear/hadamard/
 
 ### Desktop installers
 
-Download the standalone Hcanvas build from [GitHub Releases](https://github.com/DeconBear/hadamard/releases) — look for the hcanvas-v0.1.29 release:
+Download the standalone Hcanvas build from [GitHub Releases](https://github.com/DeconBear/hadamard/releases) — look for the hcanvas-v0.1.31 release:
 
 - **Windows:** Hadamard-Canvas-Setup-*.exe (installer) or Hadamard-Canvas-*-portable.exe
 - **macOS:** Hadamard-Canvas-*.dmg or Hadamard-Canvas-*.zip (x64 and arm64)
 - **Linux:** Hadamard-Canvas-*.AppImage or Hadamard-Canvas-*.deb (x64)
 
-The desktop installers include the Electron app only. They do **not** add `hcanvas` / `hadamard-canvas` to your PATH. If you want the CLI and agent-facing commands, install the npm package separately (next section).
+On **Windows**, the Setup installer also installs and updates the bundled `hcanvas` CLI and the Hcanvas Agent Skill. It prepends a wrapper directory to your user PATH, syncs `~/.agents/skills/hcanvas`, and refreshes both on every Hcanvas update, including auto-updates. If an npm-installed `hcanvas` already exists, the desktop-bundled CLI takes priority; the first switch shows a one-time notice. Uninstalling removes the wrapper/PATH entry and leaves the skill in place. The portable `.exe` remains self-contained and does not modify PATH.
+
+On macOS and Linux the desktop installers currently include the Electron app only; use the npm CLI there.
 
 ### npm
 
@@ -115,6 +126,17 @@ npx hadamard-canvas desktop --workspace C:\Users\<you>\hcanvas
 ~~~
 
 The `hadamard-canvas` package exposes the `hadamard-canvas`, `hcanvas` and `hcanvas-desktop` CLI entries. The supported interactive UI is the Electron desktop window; `hcanvas desktop` starts its local service and window.
+
+### CLI without the desktop app
+
+The npm CLI also works without installing the Hcanvas desktop app:
+
+- `hcanvas serve --workspace <dir> --port 4319` starts the local Hcanvas server. Its JSON startup line includes `url` (local/CLI), `token`, `urls`, `accessUrls` (tokenized browser links) and `requiresUiToken`. Add `--open` to open a local browser.
+- `hcanvas workspace init`, `hcanvas skill install`, `hcanvas doctor`, `hcanvas guide`, `hcanvas schema`, `hcanvas extension ...`, `hcanvas projects list`, `hcanvas template list`, `hcanvas audit local` and `hcanvas --version` work without a running service.
+- Document commands (`read`, `apply`, `propose`, `compose`, `export`, `skills`, ...) need a running `hcanvas serve` or another local/remote Hcanvas server; pass `--url <url> --token <token>` to target an existing server.
+- `hcanvas desktop` is the only command that needs Electron (the npm package's optional dependency).
+
+**Remote access.** The server binds `127.0.0.1` by default. For a remote headless server, the recommended setup is an SSH tunnel — run `hcanvas serve --workspace /srv/hcanvas --port 4319` on the server, then `ssh -N -L 4319:127.0.0.1:4319 user@host` locally and open `http://127.0.0.1:4319/`. For direct LAN access, use `--host 0.0.0.0`: the output keeps a loopback `url` for CLI/daemon use and adds tokenized `accessUrls` for browsers. The browser UI requires the tokenized URL (or its HttpOnly cookie) whenever the server is bound beyond loopback or reached through a non-loopback Host header; anyone with an access URL can read and edit the workspace, so use SSH, TLS, or an authenticated reverse proxy on untrusted networks. In browser mode one server serves one workspace; the Projects hub shows the `hcanvas serve --project <dir>` command for another project, while data-root changes, updates and native folder reveal remain desktop-only.
 
 ### From source
 
@@ -138,6 +160,7 @@ Each project keeps its data in .hcanvas/ inside the project folder.
 
 - Hcanvas full guide: [docs/en/hadamard-canvas.md](./docs/en/hadamard-canvas.md)
 - Hcanvas 中文文档: [docs/zh/hadamard-canvas.md](./docs/zh/hadamard-canvas.md)
+- Developer guide and repository map: [docs/developer/README.md](./docs/developer/README.md) · [docs/developer/repository-map.md](./docs/developer/repository-map.md)
 - Hadamard harness installation and development: [docs/en/hadamard-harness.md](./docs/en/hadamard-harness.md) · [中文](./docs/zh/hadamard-harness.md)
 - Docs site: https://deconbear.github.io/hadamard/
 - Harness tutorial: [docs/en/README.md](./docs/en/README.md) · [docs/zh/README.md](./docs/zh/README.md)

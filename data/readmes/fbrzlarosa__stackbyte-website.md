@@ -1,6 +1,6 @@
 # 🚀 Stackbyte.dev Website
 
-> Modern, performant portfolio website built with Next.js, React, and GSAP. Featuring smooth animations, real-time status tracking, and a beautiful gradient-based design.
+> Modern, performant portfolio website built with Next.js, React, and GSAP. Featuring smooth animations, real-time status tracking, and the Stackbyte identity built out of 512 WebGL cubes.
 
 <div align="center">
 
@@ -13,21 +13,21 @@
 
 </div>
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.0.4-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2.0-61DAFB?style=flat-square&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 
 ## ✨ Features
 
-- 🎨 **Modern UI/UX** - Beautiful gradient-based design with smooth animations
-- 🎭 **GSAP Animations** - Advanced 3D animations and scroll-triggered effects
+- 🧊 **512 cubes** - Plain WebGL2, no 3D library: they form the Stackbyte mark and rebuild themselves into a new shape for every section (`src/lib/cubes`)
+- 🎭 **GSAP Animations** - One controller (`src/components/PageMotion.tsx`) drives every scroll effect from data attributes
 - 📱 **Fully Responsive** - Optimized for all devices (mobile, tablet, desktop)
 - ⚡ **Performance Optimized** - Built with Next.js 16 for optimal speed
 - 🎯 **Real-time Status** - Live status tracking (Online/Offline/Holidays)
 - 📧 **Contact Form** - Integrated contact form with Cloudflare Turnstile
 - 🌐 **SEO Optimized** - Complete SEO setup with sitemap generation
-- 🎨 **Custom Scrollbar** - Beautiful gradient scrollbars throughout
+- ♿ **Reduced Motion** - The whole site works without animation when the system asks for it
 
 ## 🛠️ Tech Stack
 
@@ -97,7 +97,7 @@
    SMTP_USER=your_email@example.com
    SMTP_PASS=your_password
    SMTP_FROM=your_email@example.com
-   SMTP_TO=recipient@example.com
+   CONTACT_EMAIL=recipient@example.com
 
    # Cloudflare Turnstile
    NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_site_key
@@ -193,7 +193,7 @@ pm2 startup
 stackbyte-website/
 ├── public/                 # Static assets
 │   ├── favicon.ico
-│   ├── og-image.jpg
+│   ├── og-stackbyte.jpg
 │   └── sitemap.xml
 ├── scripts/               # Utility scripts
 │   ├── tracker.js         # Status tracker script
@@ -206,13 +206,14 @@ stackbyte-website/
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   ├── components/       # React components
-│   │   ├── Hero.tsx
-│   │   ├── About.tsx
-│   │   ├── SkillsShowcase.tsx
-│   │   ├── Contact.tsx
-│   │   ├── Footer.tsx
+│   │   ├── home/         # Sections of the home page
+│   │   ├── lab/          # Lab tools
+│   │   ├── terminale/    # Terminale page
+│   │   ├── CubeField.tsx
+│   │   ├── PageMotion.tsx
 │   │   └── ...
 │   ├── lib/              # Utilities
+│   │   ├── cubes/        # Shapes and WebGL2 renderer
 │   │   ├── statusStore.ts
 │   │   └── utils.ts
 │   └── types/            # TypeScript types
@@ -221,14 +222,11 @@ stackbyte-website/
 
 ## 🎨 Key Components
 
-- **Hero** - Animated hero section with 3D effects
-- **About** - Story section with timeline
-- **SkillsShowcase** - Interactive skill cards with parallax
-- **Process** - How I work section
-- **Contact** - Contact form with validation
-- **ReadyToStart** - Call-to-action section
+- **CubeField** - The 512 cubes behind every page
+- **PageMotion** - Every scroll effect, driven by data attributes
+- **ThemeButton** - The logo as a button that changes the accent colour
+- **Hero, Story, Process, Expertise, Terminale, Ready, Posts, Contact** - The sections of the home page
 - **Footer** - Footer with open source modal
-- **StatusBadge** - Real-time status indicator
 
 ## 🚀 Deployment
 
@@ -253,9 +251,9 @@ Make sure to set all environment variables in your deployment platform:
 
 ## 🔧 Configuration
 
-### Email Setup (Brevo)
+### Email Setup
 
-See [`BREVO-SMTP-SETUP.md`](BREVO-SMTP-SETUP.md) for detailed email configuration instructions.
+The contact form sends through the SMTP server set in `SMTP_*`, and `CONTACT_EMAIL` receives the messages. With Brevo, `SMTP_PASS` is the SMTP key: not the account password, nor the API key.
 
 ### Sitemap
 
@@ -273,7 +271,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+The code is under the [MIT License](LICENSE). The Stackbyte name, the logo and the texts of the site are not: all rights in them are reserved, so replace them with your own if you reuse the code.
 
 ## 🔗 Links
 

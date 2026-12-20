@@ -89,7 +89,7 @@ Bring in your other agents, search, the memory MCP server and phone access with 
 |---|---|---|
 | Basic | Always on | Shared memory (`hot.md`, recent sessions, Claude's memory) at every session start; agents search the vault with `grep` |
 | Smart search (recommended) | `--with-search keyword` or `--with-search smart` | [qmd](https://github.com/tobi/qmd) (MIT, runs locally) indexes the vault as the collection `ecx-vault`, and Claude Code and Codex get its MCP search tool. `keyword` is fast keyword search. `smart` adds vector search and reranking: it runs `qmd embed` in the background, which downloads 300 MB or more of models the first time. A bare `--with-search` means `keyword` |
-| Advanced | `--with-search advanced` (add `--with-advanced-images` for pictures) | Semantic search + knowledge graph (ChromaDB + LightRAG via Ollama), optional image and PDF search (CLIP). Also sets up qmd keyword search. Claude Code and Codex get one MCP tool, `ecx-vault-search`, that sends each question to semantic search, the graph or both. Needs Python 3.10+ and about 480 MB of disk for its Python packages in `~/.ecx/venv` (plus an 80 MB model at first index). The graph needs [Ollama](https://ollama.com/download) with `nomic-embed-text` (274 MB, pulled for you) and, by default, a free Ollama cloud model for building the graph (`ollama signin` once; set `ECX_LLM_MODEL` to a local model to keep note text on your machine). Without Ollama you still get semantic search. Images add torch and CLIP: about 600 MB on macOS, 2 GB or more on Linux, plus a 350 MB model |
+| Advanced | `--with-search advanced` (add `--with-advanced-images` for pictures) | Semantic search + knowledge graph (ChromaDB + LightRAG via Ollama), optional image and PDF search (CLIP). Also sets up qmd keyword search. Claude Code and Codex get one MCP tool, `ecx-vault-search`, that sends each question to semantic search, the graph or both. Needs Python 3.10+ and about 480 MB of disk for its Python packages in `~/.ecx/venv` (plus an 80 MB model at first index). The graph needs [Ollama](https://ollama.com/download) with `nomic-embed-text` (274 MB, pulled for you) and, by default, a free Ollama cloud model for building the graph (`ollama signin` once; set `ECX_LLM_MODEL` to a local model when you run the installer to keep note text on your machine). Without Ollama you still get semantic search. Images add torch and CLIP: about 600 MB on macOS, 2 GB or more on Linux, plus a 350 MB model |
 
 If `qmd` is missing, the installer installs it with `npm install -g @tobilu/qmd` (or `bun install -g @tobilu/qmd`). With neither npm nor Bun it says so and skips search; everything else still installs. Uninstall removes the MCP entries ECX added and the `ecx-vault` collection, and leaves qmd installed.
 
@@ -152,7 +152,8 @@ cd ~/ecx && ./install.sh
 - The watchdog runs on macOS (launchd) and Linux (systemd user service), not yet on Windows.
 - The Cline bridge needs a POSIX shell, so `--with-cline` is refused on Windows.
 - Phone sync (`--with-phone`) copies your session summaries and Claude's memory into the vault repo with `rsync`, which Git for Windows doesn't include. Without it, your notes still sync, but those two folders don't.
-- Hooks start Git Bash and Python on every call, which takes about 0.1 s on Windows.
+- In Codex, the hooks for agent-sync and doctor don't start on Windows yet ([#181](https://github.com/saksham10arora-dotcom/everything-claude-codex/issues/181)). In Claude Code both work.
+- Hooks start Git Bash and Python on every call, which takes about 0.25 s on Windows.
 
 Anything else not working on Windows? [Open an issue](https://github.com/saksham10arora-dotcom/everything-claude-codex/issues/new/choose).
 
@@ -238,18 +239,18 @@ Want the maintainer's own personal workflow (daily notes, wiki, outreach, resume
 
 ### 7. Optimize: curated packs
 
-The app's Optimize step (or `./install.sh --with-packs default`) adds skill packs from other projects. ECX vendors none of them: each pack is fetched with git from its own repo at one pinned commit into `~/.ecx/packs/<id>`, checked to be at exactly that commit, and its skill folders are linked into `~/.claude/skills` and `~/.agents/skills`. Nothing from a pack is ever run, and every pack keeps its own license.
+The app's Optimize step (or `./install.sh --with-packs default`) adds skill packs from other projects. ECX vendors none of them: each pack is fetched with git from its own repo at one pinned commit into `~/.ecx/packs/<id>`, checked to be at exactly that commit, and its skill folders are linked into `~/.claude/skills` and `~/.agents/skills`. Nothing from a pack is ever run, and every pack keeps its own license. If Claude Code or Codex already has Superpowers as a plugin, that agent's folder is left out so you don't see every skill twice.
 
 | Pack | What it adds | License | Default |
 |---|---|---|---|
 | [superpowers](https://github.com/obra/superpowers) | 15 skills: brainstorming, plans, test-driven development, systematic debugging, code review loops | MIT | on |
-| [mattpocock](https://github.com/mattpocock/skills) | 30 engineering and productivity skills: specs, tickets, TDD, triage, teaching (its in-progress folder is left out) | MIT | on |
-| [anthropic](https://github.com/anthropics/skills) | 19 skills: Word, PDF, PowerPoint and Excel files, frontend design, MCP builder, skill creator | per skill | on |
-| [openai](https://github.com/openai/skills) | 39 curated Codex skills (in `~/.agents/skills` only): deploys, Figma, Notion, Linear, Sentry, Playwright, GitHub CI fixes | per skill | on when Codex is set up |
+| [mattpocock](https://github.com/mattpocock/skills) | 14 of its 30 engineering and productivity skills: specs, tickets, TDD, triage, architecture reviews | MIT | on |
+| [anthropic](https://github.com/anthropics/skills) | 11 of its 19 skills: Word, PDF, PowerPoint and Excel files, frontend design, MCP builder, skill creator | per skill | on |
+| [openai](https://github.com/openai/skills) | 22 of its 39 curated Codex skills (in `~/.agents/skills` only): deploys, Figma, Notion, Linear, Sentry, Playwright, GitHub CI fixes | per skill | on when Codex is set up |
 | [wshobson](https://github.com/wshobson/agents) | 186 skills for languages, cloud, data and ML, plus 134 Claude Code subagents in `~/.claude/agents` | MIT | off |
 | [trailofbits](https://github.com/trailofbits/skills) | 98 security skills: static analysis, fuzzing, smart contract audits, variant analysis | CC-BY-SA-4.0 | off |
 
-`--with-packs default` means the four packs that are on; `--with-packs superpowers,trailofbits` picks packs by id. A skill name you already have (your own, or one of ECX's core skills) is never replaced; when two packs ship the same name, the pack higher in the table wins, and the installer prints every skip. The app's Setup page lists each pack as `pack:<id>` and can remove one; the full uninstall removes every pack link and `~/.ecx/packs`. `ecx doctor` checks that each installed pack is at its pin and that its links work.
+The default packs are trimmed: every skill's description is loaded into each session, so ECX leaves out skills that repeat what ECX, Superpowers or your agent already do, and ones built for a single platform or someone else's repo (the `skip` list in `scripts/ecx_packs.py`). That keeps the defaults at about 40 skills for Claude Code instead of 64. `--with-packs default` means the four packs that are on; `--with-packs superpowers,trailofbits` picks packs by id. A skill name you already have (your own, or one of ECX's core skills) is never replaced; when two packs ship the same name, the pack higher in the table wins, and the installer prints every skip. The app's Setup page lists each pack as `pack:<id>` and can remove one; the full uninstall removes every pack link and `~/.ecx/packs`. `ecx doctor` checks that each installed pack is at its pin and that its links work.
 
 **Update policy:** pins move only by pull request, after the new commit has been reviewed. After you pull such a change, re-run `./install.sh --with-packs ...` to move the checkouts to the new pins.
 

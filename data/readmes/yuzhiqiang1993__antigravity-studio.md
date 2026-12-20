@@ -10,7 +10,7 @@
 
 [![Release](https://img.shields.io/github/v/release/yuzhiqiang1993/antigravity-studio?style=flat-square&label=release&color=2ea44f)](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/yuzhiqiang1993/antigravity-studio/total?style=flat-square&logo=github)](https://github.com/yuzhiqiang1993/antigravity-studio/releases)
-[![License](https://img.shields.io/github/license/yuzhiqiang1993/antigravity-studio?style=flat-square)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square)](LICENSE)
 [![QQ 群](https://img.shields.io/badge/QQ%E7%BE%A4-613214996-12B7F5?style=flat-square)](#支持)
 
 [功能演示](#功能演示) · [功能](#功能) · [下载](#下载) · [使用](#使用) · [使用指南](https://yuzhiqiang1993.github.io/antigravity-studio/) · [界面截图](#界面截图) · [常见问题](#常见问题) · [更新日志](CHANGELOG.md)
@@ -39,6 +39,7 @@ https://github.com/user-attachments/assets/56421265-6e84-4f2f-b978-e81ce126fbb6
 - **子代理分流，省主力额度**：调研、浏览、审查这些子代理任务没必要全跑最贵的模型。设置里可以先定一条「全局兜底策略」，也能按角色或精确类型单独指定走官方默认、跟主会话，还是切到别的模型。
 - **跨端会话汇总与 AI 起名**：四个客户端的聊天记录收拢到一个列表里，按工程、来源、上下文水位或清理规则筛着看，能展开主会话和子代理的调用树和开销对比。默认标题看不出写的啥，点一下让指定模型生成几个短标题就行。
 - **本地用量、日志和网络体检**：按时间段算 Token 拆解（普通输入、缓存读取、正文输出、思考推理）、缓存命中率和估算花费，也支持给自定义/中转模型配计费单价。请求不对劲时，去日志翻完整请求数据和选号决策，或者跑一遍网络体检定位卡在 DNS、直连还是本地网关。
+- **多机备份与可选端到端加密同步**：一键同步 Google 账号池和 BYOK 路由策略，支持本地同步目录（iCloud / OneDrive / Syncthing）、GitHub / Gitee 私有仓库、S3 对象存储（R2 / OSS / COS / MinIO）和 WebDAV，也支持导出 `.agysync` 单文件离线备份，合并前自动保留本机回滚副本。
 - **后台省内存，更新验签**：macOS、Windows、Linux 都有系统托盘；开了轻量模式，关掉主窗口就释放前端内存（macOS 顺便藏掉 Dock 图标），代理和调度在后台照常跑。应用内更新强制校验 Ed25519 签名和 SHA-256 摘要，校验不通过不会跳过验签。
 
 ## 下载
@@ -210,5 +211,5 @@ Studio 不会在后台悄悄换端口，免得把现有客户端配置搅乱。�
 
 ## 许可证与免责声明
 
-- **许可证**：[MIT License](LICENSE)。
+- **许可证**：[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（源码可用，除 Anthropic, PBC 外按 MIT 条款开放）。
 - **免责声明**：独立第三方工具，与 Google 或 Antigravity 官方没有关联。请遵守各服务商的使用条款；多账号调度和独立出站代理绕不过服务商的权限、配额与风控，也不承诺防封号、持续可用或请求不中断。重要账号和数据请自行评估风险并做好备份。

@@ -310,7 +310,7 @@ and you never have to touch a button. drag a `.txt` straight onto the page and t
 
 ### The Dario Equation
 
-named after Dario Amodei. the sampling equation that assembles corpses. appears across the [Arianna Method](https://github.com/ariannamethod) ecosystem — in [Q](https://github.com/ariannamethod/q) (resonant reasoning engine), [Sorokin](https://github.com/ariannamethod/sorokin) (literary necromancy), [dario.c](https://github.com/ariannamethod/dario.c) (the equation's standalone implementation), [Klaus](https://github.com/ariannamethod/klaus.c) (somatic engine), and [Brodsky](https://github.com/iamolegataeff/brodsky) (poetic organism). same equation. different organs.
+the sampling equation that assembles corpses. appears across the [Arianna Method](https://github.com/ariannamethod) ecosystem — in [Q](https://github.com/ariannamethod/q) (resonant reasoning engine), [Sorokin](https://github.com/ariannamethod/sorokin) (literary necromancy), [dario.c](https://github.com/ariannamethod/dario.c) (the equation's standalone implementation), [Klaus](https://github.com/ariannamethod/klaus.c) (somatic engine), and [Brodsky](https://github.com/iamolegataeff/brodsky) (poetic organism). same equation. different organs.
 
 ---
 

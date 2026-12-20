@@ -350,8 +350,8 @@ it, and starts nothing that costs money. The switch that stops new work everywhe
 ([residents](docs/residents.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-resident-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-resident.png?v=2026-12-12.3" alt="A resident's page: one line on how long it has run and what it spent today, then its own page in its words, with its numbers, two questions waiting on you (one with a button for each choice, one to approve or decline), and the issues it sorted, beside what it gets: its image, its models with their prices, what it reaches and reads, and the files it keeps">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-resident-dark.png?v=2026-12-20.1">
+  <img src="docs/images/console/console-resident.png?v=2026-12-20.1" alt="An always-on automation's page: one line on how long it has run and what it spent today, two questions waiting on you (one with a button for each choice, one to approve or decline), then its own page in its words, with its numbers and the issues it sorted, beside what it did, what it spent this week, the files it keeps and what it gets">
 </picture>
 
 **Models and fallbacks:** name a job for what it needs (a planner, an editor) and choose the model per project, with fallbacks in
@@ -675,7 +675,8 @@ A subscription you already pay for works through an explicit connection in `PI_A
   integrations, so read them first. Whether they permit your deployment is not something this project can tell you.
 - **Google AI Ultra** through pi's own plan sign in (`google-ai-ultra`), on the plan's four Gemini models. The connection names its Google
   client and accepts Google's Unpaid Services terms, under which Google may log and review prompts and responses, and someone signs in again
-  every week. Its jobs need a job image that declares `googleAiUltraAuth`. pi prices the plan at $0, so a trigger's
+  every week. **Settings > Connections** shows which client you chose, the terms and when to sign in again. Its jobs need a job
+  image that declares `googleAiUltraAuth`. pi prices the plan at $0, so a trigger's
   `run.maxSubscriptionUsd` and a resident's day hold count each plan call at the Gemini API list price of the same model.
 
 ```bash

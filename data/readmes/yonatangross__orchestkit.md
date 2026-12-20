@@ -5,7 +5,7 @@
 
 **<!--ork:skills-->35<!--/ork--> skills · <!--ork:agents-->30<!--/ork--> agents · <!--ork:hooks-->9<!--/ork--> hooks**
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.345-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.350-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
 [![Guards](https://img.shields.io/endpoint?url=https%3A%2F%2Forchestkit.yonyon.ai%2Fscorecard%2Fbadge.json&style=for-the-badge)](https://orchestkit.yonyon.ai/docs/hooks/guard-scorecard)
 [![GitHub Stars](https://img.shields.io/github/stars/yonatangross/orchestkit?style=for-the-badge&logo=github)](https://github.com/yonatangross/orchestkit)
@@ -66,7 +66,7 @@ Measured 2026-09-08 on pi 0.85, Codex CLI and cursor-agent. Details, commands an
 
 | Host | Skills | Agents | Hooks | Install | Needs |
 |---|---|---|---|---|---|
-| Claude Code | 35 | 30 | 9 | plugin (CLI) | Claude Code 2.1.345 or newer |
+| Claude Code | 35 | 30 | 9 | plugin (CLI) | Claude Code 2.1.350 or newer |
 | Cursor | 35 | 30 | not yet (#4004) | plugin (Settings) |  |
 | Codex | 9 | 4 roles | not yet (#4004) | ork-codex pack |  |
 | Devin | 35 | 30 | 6 of 8 | plugin (git) |  |
@@ -565,7 +565,7 @@ Run `/ork:doctor` to diagnose.
 <details>
 <summary><strong>Claude Code version?</strong></summary>
 
-Requires **≥2.1.345** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
+Requires **≥2.1.350** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
 
 Raising this floor is a breaking change and ships as a major release. See [STABILITY.md](STABILITY.md) for the full contract, and `shared/cc-support.json` for the authoritative window.
 </details>
@@ -598,6 +598,15 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!--ork:whats-new-->
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
+
+**[v12.1.0](https://github.com/yonatangross/orchestkit/compare/v12.0.0...v12.1.0)** · 2026-12-20
+
+- **cc:** adopt Claude Code 2.1.347 (#5814)
+- **cc:** adopt Claude Code 2.1.348 to 2.1.353 (#5865)
+- **docs:** facts gate checks every catalog count on every file (#5849)
+- **hooks:** add a bounded shell tree reader (#5805)
+- **hooks:** directory readiness for the plugin directory mirror (#5788)
+- …and 68 more (see [CHANGELOG.md](CHANGELOG.md))
 
 **[v12.0.0](https://github.com/yonatangross/orchestkit/compare/v11.1.0...v12.0.0)** · 2026-12-13
 
@@ -646,10 +655,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 
 - **ci:** File Guard passes new governed files (#5643)
 - **hooks:** stop writing the antipatterns rules file into projects (#5646), closes [#5571](https://github.com/yonatangross/orchestkit/issues/5571)
-
-**[v10.25.2](https://github.com/yonatangross/orchestkit/compare/v10.25.1...v10.25.2)** · 2026-12-07
-
-- prune 158 archived playground dir(s) from main (#5640)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

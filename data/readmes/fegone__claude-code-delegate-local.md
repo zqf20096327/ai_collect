@@ -143,6 +143,12 @@ Set these variables in the Claude Code MCP environment.
 | `DELEGATE_WAIT_INTERVAL`, `DELEGATE_WAIT_TAG_LOOKBACK_S` | 5 / 600 | Watcher poll interval and tag lookback in seconds. The lookback also applies when checking tag reuse. |
 | `DELEGATE_TEST_ISOLATION`, `DELEGATE_TEST_ISOLATION_ROOT` | Unset | Test-only storage guard. Presence of the first variable requires an absolute storage root in the second. |
 
+### Mac mini test suites
+
+Set `DELEGATE_MINI_SUITE_GUARD=1` in the MCP server environment to block Jest, Vitest, Mocha, Playwright, and pytest in delegated jobs on hosts whose short name starts with `mac-mini-2`. Run suites with `suite-dispatch --mem 12G <repo> -- <command>` or in CI.
+
+Local suites are allowed under `~/develop/NeolaDental/call-crm`. Félix can allow other local suites for four hours with `touch ~/.claude/mini-heavy-ok`.
+
 ## Tools exposed
 
 | Tool | Purpose |
@@ -172,7 +178,7 @@ HTTP agent shell calls always rerun. File writes and shell calls invalidate cach
 
 - **HTTP.** Use LiteLLM, Bifrost, or an explicit compatible endpoint. Configure aliases for local inference such as llama.cpp, or cloud providers such as DeepSeek, Qwen, MiniMax, GLM, and Bedrock.
 - **Codex CLI.** Sign in with ChatGPT using `codex login`. The default is `gpt-6.2-sol` at `low`. The server accepts `gpt-6.3-astra`, `gpt-6.2-{sol,astra}`, `gpt-6.1-{sol,terra}`, `gpt-6-{sol,astra,luna}`, `gpt-5.6-{sol,terra,luna}`, `gpt-5.5`, `gpt-5.4`, and `gpt-5.4-mini`. Use `sol` or `6.2-sol` for `gpt-6.2-sol`, `astra` or `6.3-astra` for `gpt-6.3-astra`, `6.2-astra` for `gpt-6.2-astra`, `terra` for `gpt-6.1-terra`, and `luna` for `gpt-6-luna`. The minimum CLI versions are 0.177 for 6.3, 0.169 for 6.2 and 0.159 for 6.1.
-- **Antigravity CLI.** Install and sign in to `agy` before using it. Requires macOS `sandbox-exec` and `DELEGATE_GEMINI_ALLOW_DANGER=1`. The `family` values are `gemini` (default, `gemini-3.8-flash-*`), `sonnet` (`claude-sonnet-5-5-*`), and `argon`, `hydrogen`, `neon`, or `carbon` (`gemini-4-<family>-*`). Each supports `low`, `medium` (default), and `high`. A detected quota failure can return `quota_exhausted` and a suggested `failover` model for the caller.
+- **Antigravity CLI.** Install and sign in to `agy` before using it. Requires macOS `sandbox-exec` and `DELEGATE_GEMINI_ALLOW_DANGER=1`. The `family` values are `gemini` (default, `gemini-3.8-flash-*`), `sonnet` (`claude-sonnet-5-5-*`), and `argon`, `hydrogen`, `neon`, or `carbon` (`gemini-4-<family>-*`), and `helium` (`gemini-helium-*`). Each supports `low`, `medium` (default), and `high`; `helium` also accepts `xhigh`. A detected quota failure can return `quota_exhausted` and a suggested `failover` model for the caller.
 - **DeepSeek Harness.** Configure a launcher and a model allowlist. Each task requires `model`. Unknown or disabled aliases and aliases starting with `mimo` or `xiaomi` are refused. The server reads the launcher's `result.json` and reports the run directory for review.
 
 ## Completion notifications

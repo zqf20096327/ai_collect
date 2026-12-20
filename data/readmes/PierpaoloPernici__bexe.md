@@ -1,0 +1,228 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bexe-logo-dark.png"><img src="assets/bexe-logo-light.png" alt="Bexe" width="420"></picture></p>
+
+<p align="center"><strong>Your terminal cockpit for Basalt.</strong></p>
+
+<p align="center">Pick. Launch. Monitor.</p>
+
+<p align="center"><img src="assets/bexe-preview.gif" alt="Bexe monitoring live Qwen4 35B inference across Stats, Hardware and Models" width="100%"></p>
+
+Bexe is a lightweight terminal UI written in Rust for launching and monitoring [Basalt](https://github.com/jesdga95/basalt) inference servers.
+
+Browse configurations, preview model settings, launch inference servers and monitor live performance — all without leaving your terminal.
+
+- Interactive configuration picker
+- Live prefill and decode throughput
+- GPU and VRAM monitoring
+- Real-time server logs and request statistics
+- Live model loading, sleep, wake and unload controls
+- Graceful server shutdown
+- Script-friendly CLI
+- Optional Rex integration
+
+## Quick start
+
+Install the latest prebuilt binary:
+
+**Linux / macOS**
+
+```sh
+curl -fsSL https://github.com/PierpaoloPernici/bexe/releases/latest/download/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://github.com/PierpaoloPernici/bexe/releases/latest/download/install.ps1 | iex
+```
+
+Pin a release with `BEXE_VERSION=v0.1.0` or set a custom destination with `BEXE_INSTALL_DIR=...`. Alternatively, build from source from the repository root with Rust 1.88 or newer:
+
+```sh
+cargo install --locked --path .
+```
+
+Bexe targets Linux, Windows and macOS. You can build, test and preview
+configurations without Basalt, Rex or a GPU. Serving requires a working local
+[Basalt installation](https://basaltllm.com) on supported hardware and an OS
+supported by Basalt (Linux or Windows).
+
+### Onboarding
+
+Run `bexe` directly inside your Basalt root — when `bin/basalt` (or `bin/basalt.exe` on Windows) exists in the current directory, Bexe works with zero configuration.
+
+To launch from anywhere, run `bexe init` to save `~/.config/bexe/bexe.toml` (or `%APPDATA%\bexe\bexe.toml` on Windows):
+
+```sh
+bexe init
+```
+
+Pass `--local` to write `./bexe.toml`, `--basalt-root <path>` to configure non-interactively, or `--force` to overwrite an existing file (or copy [bexe.example.toml](bexe.example.toml) manually).
+
+Before launching, put your API key on the first line of `.api-key` in the Basalt root. Keep the file private (`chmod 600 .api-key` on Unix) and outside version control.
+
+Run `bexe list` to check discovery (by default Bexe looks for `basalt_config*.json` in the Basalt root), then launch the picker:
+
+```sh
+bexe
+```
+
+Select a configuration with the arrow keys and press Enter. To skip the
+picker and override the port for one session, run
+
+```sh
+bexe run basalt_config.json -- --port 9000
+```
+
+## Commands
+
+| Command | Behavior |
+| --- | --- |
+| `bexe` | Open the interactive configuration picker (prints the list if not attached to a TTY) |
+| `bexe list` | Print discovered configurations and their declared previews |
+| `bexe run <config>` | Launch the specified Basalt configuration directly |
+| `bexe run <config> -- --port 9000` | Forward extra arguments unchanged to `basalt serve` |
+| `bexe init [--basalt-root <path>] [--local] [--force]` | Create a `bexe.toml` file (user config dir by default, or `./bexe.toml` with `--local`) and run a pre-flight check |
+| `bexe --config <path> ...` | Use a specific `bexe.toml` file (global option) |
+
+For `bexe run`, relative configuration paths are searched in the current
+directory, then `config_dir`, then `basalt_root`. Absolute paths work directly.
+
+
+- When stdin and stdout are terminals, Bexe opens the supervised dashboard directly and exits with Basalt's exit status.
+- When noninteractive (piped or redirected), Bexe runs in plain mode, streaming both stdout and stderr directly and propagating the server exit status.
+- The effective API host and port come from forwarded CLI flags (`--host`, `--port`), then the configuration file, then Basalt's default port (`8080`).
+
+## Dashboard and controls
+
+During a session, the dashboard renders loading progress and active model status from `/health`, live decode and prefill rates (labeling previous request values when idle), active/queued/total requests, per-device GPU and VRAM meters reported by `/metrics`, bounded colorized server logs, and a **Stats** panel with a recent requests table, token counts, best rates, and totals. **Hardware** shows 60 seconds of per-device load, power and temperature, plus memory, clocks, PCIe traffic, system information and model weights. Missing samples leave gaps. The **Models** panel lists every model reported by `/v1/models`, including single-model configurations, and shows live state, context, requests and loading errors. The top graphs, request summary, GPU panel and tab bar stay fixed across all tabs. Tab contents keep a blank row under the tab bar and symmetric one-character side margins; Stats uses the same 50/50 horizontal split as Decode/Prefill and the GPU panel, and Models uses the same split on wide terminals (compact vertical layout on narrow ones). Success confirmations expire, while errors stay available. Bexe respects `NO_COLOR`.
+
+Bexe reads hardware data only from Basalt. Missing readings stay unavailable.
+
+**Picker**
+
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` | Move selection |
+| `e` | Edit selected configuration in the system editor, then validate it |
+| `PgUp` / `PgDn` | Scroll the preview (all validation errors stay reachable) |
+| `/` | Enter search mode (`Enter` applies filter, `Esc` closes search; `e` is a literal character here) |
+| `Enter` | Launch selected configuration |
+| `q` / `Esc` / `Ctrl+C` | Cancel and exit |
+
+### Editing and validation
+
+Pressing `e` suspends the picker and opens the selected configuration — valid or invalid — in the system editor, chosen from `VISUAL`, then `EDITOR`, then `nano` / `vim` / `vi` on Linux and macOS or Notepad on Windows. Editors with arguments (for example `EDITOR="code --wait"`) are supported, and paths with spaces are passed as a single argument. When the editor closes, even without saving, Bexe re-reads the configurations (keeping the selection and filter) and runs Basalt's own validator in the background:
+
+```sh
+bin/basalt config check <config> --json
+```
+
+using the configured `basalt_exe` and `python`. The verdict appears in the preview, under the configuration path: `◌ Validating…` while it runs, `✓ Configuration valid` (green) on success, `✗ N validation errors` (red) with Basalt's per-setting details on failure, or `⚠ Validation unavailable` (yellow) when the validator cannot run (for example an older Basalt without `config check`, a missing interpreter, or a timeout). A pending or invalid verdict blocks `Enter`; an unavailable verdict still allows launching when the local parse succeeds. Validation is never run for every configuration on picker open. Bexe never rewrites configuration files itself.
+
+**Dashboard**
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift+Tab` | Cycle **Logs → Stats → Hardware → Models → Logs**, in either direction |
+| Arrow keys in Hardware | Select the previous or next GPU |
+| `M` | Open **Models** directly |
+| `L` | Return to **Logs** from Hardware or Models. It toggles Logs and Stats elsewhere |
+| `↑` / `↓` | Scroll logs, or select a model in Models without contacting the server |
+| `PgUp` / `PgDn` | Scroll logs or the selected model's details |
+| `Home` | Jump to the oldest retained log line |
+| `End` | Resume following live logs |
+| `Enter` | Load, wake or restore the selected model in Models |
+| `U` / `S` | Unload or sleep the selected model when its state permits |
+| `Ctrl+C` | Request shutdown of the whole server (press a second time to force stop) |
+| `Enter` / `Esc` / `q` | Return to the picker (or exit after `bexe run`) once stopped |
+
+In **Logs**, the scrollbar on the right tracks the visible rows, including
+wrapped lines. The tab bar shows `↑ TOP` at the oldest retained line, a
+percentage while browsing, `● LIVE` when following new output and `↓ END`
+at the bottom after the server exits.
+
+Models are controlled only for the current session; Bexe does not rewrite the
+configuration or choose a default model for other clients. Every command names
+the selected server ID explicitly:
+
+| Action | Basalt endpoint |
+| --- | --- |
+| Load / restore a parked model | `POST /v1/load` |
+| Unload | `POST /v1/unload` |
+| Sleep | `POST /sleep` |
+| Wake | `POST /wake` |
+
+The request body is `{"model": "MODEL_ID"}`. Sleep and Unload are disabled
+while the selected model has running or queued requests. Loading, initialization
+and pending commands block other model commands, as in Basalt's web console.
+`parked_mib` identifies models parked in RAM. Commands run in the background
+with authentication from `api_key_file`; loading has a separate 30-minute
+timeout, while telemetry retains its 750 ms timeout. Outcomes are confirmed by
+subsequent Basalt status responses, not by changing the configuration or
+assuming a local allocation decision.
+
+## Configuration
+
+Bexe looks for configuration in the following order:
+
+1. `--config <path>`
+2. `./bexe.toml`
+3. `./bexe/bexe.toml`
+4. User config directory (`$XDG_CONFIG_HOME/bexe/bexe.toml`, defaulting to `~/.config/bexe/bexe.toml` on Linux/macOS, or `%APPDATA%\bexe\bexe.toml` on Windows)
+5. Zero-config fallback when `bin/basalt` (`bin/basalt.exe` on Windows) exists in the current directory
+
+Use `bexe --config /path/to/bexe.toml list` to select a file explicitly.
+
+Relative `basalt_root` paths start at the TOML file's directory (default
+`..`). Relative executable, configuration and key file paths start at
+`basalt_root`.
+
+| Field | Description |
+| --- | --- |
+| `basalt_root` | Working directory used when spawning Basalt |
+| `basalt_exe` | Basalt executable path (default: `bin/basalt` or `bin/basalt.exe` on Windows) |
+| `default_config` | Accepted but currently has no effect on selection or launch |
+| `config_dir` | Directory scanned for Basalt configuration files |
+| `config_pattern` | Glob pattern for configuration discovery (`totals` files are excluded) |
+| `api_key_file` | Path passed to `--api-key-file` and read for authenticated telemetry and model-control requests |
+| `python` | Optional override passed as `--python` to Basalt |
+| `rex` | Rex status reporting mode: `auto` (default), `always`, or `never` |
+
+Bexe discovers JSON files matching `config_pattern` (default `basalt_config*.json`) and excludes `totals` files in any naming position. Its reader accepts UTF-8 BOMs and `//` line comments outside strings, and flags invalid configurations without stopping discovery. Full engine validation is left to Basalt.
+
+**Security:** keep API keys in `api_key_file`. Do not put API keys in Basalt JSON configurations or command-line arguments. Bexe forwards extra arguments and displays server output. Review logs before sharing them.
+
+## Rex integration
+
+Rex integration is optional and runs strictly inside the current terminal. Bexe never opens, closes, or moves Rex tabs or windows.
+
+Control sequences are written only when `TERM_PROGRAM=rex` and `rex` is not `"never"`:
+
+- **OSC 2 titles:** `basalt · starting`, `basalt · ready`, `basalt · stopped`, or `basalt · failed (<code>)`.
+- **OSC 7501 Program Status Protocol** (`app=log`, Base64 UTF-8 messages):
+  - `working` while serving on the effective address and port.
+  - `done` when Basalt exits with code `0`.
+  - `idle` on intentional interruption (exit codes `130` or `143`).
+  - `error` on start failures or other non-zero exit codes.
+
+Set `rex = "never"` in `bexe.toml` to disable all Rex escape sequences.
+
+## Development
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets
+cargo test
+```
+
+**Coding agents:** read [AGENTS.md](AGENTS.md) before changing Bexe. It documents project boundaries, the hardware telemetry policy, architecture, and verification rules.
+
+### Release preview
+
+Before tagging a release, run `python3 demo/record.py` on the inference machine
+to refresh [the README animation](assets/bexe-preview.gif) with live Qwen4 35B
+metrics. See [the VHS recording guide](demo/README.md) for prerequisites.
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)

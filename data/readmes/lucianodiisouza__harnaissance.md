@@ -164,11 +164,17 @@ suite = "bench"      # evals/bench.toml; a path ending in .toml also works. Defa
 gate = true          # an update installs only if every case passes. Default: false
 every_hours = 24     # `harn serve` runs the suite when its last result is older. 0 = off
 max_cost_usd = 5.0   # a scheduled run stops before its next case once it cost this much. 0 = no cap
+gate_mode = "all-pass"  # or "no-regression". Default: all-pass
+repeat = 1           # how many times a gate run repeats the suite. Default: 1
 ```
 
-Unknown keys are rejected, `max_cost_usd` cannot be negative, and `gate` and `every_hours` need a `suite`.
+Unknown keys are rejected, `max_cost_usd` cannot be negative, and `gate` and `every_hours` need a `suite`. `repeat` is at least 1, and above 1 it needs `gate_mode = "no-regression"`; `gate_mode = "no-regression"` needs `gate = true`.
 
-- **`gate`**: the update gate (build, checks, `evals/suite.toml`) also runs the suite in the new revision's worktree. A failed or timed out case blocks the swap with `bench case failed: <name>`; skipped cases do not.
+- **`gate`**: the update gate (build, checks, `evals/suite.toml`) also runs the suite in the new revision's worktree. What blocks the swap depends on `gate_mode`.
+- **`gate_mode = "all-pass"`** (default): a failed or timed out case blocks the swap with `bench case failed: <name>`; skipped cases do not.
+- **`gate_mode = "no-regression"`**: the suite runs `repeat` times and the result is compared, as in `harn eval --compare`, with the last accepted baseline. The swap is refused only when a case is `worse` outside the noise on pass/fail, `cost_usd` or `turns`, with `regression: <case> cost_usd, <case> turns` naming each one. Duration is reported but never blocks. A case failing in both runs is no regression, and skipped cases are left out. With no baseline, the run becomes the baseline and `harn: no baseline for <suite>; this run is the baseline` goes to stderr.
+- **`repeat`**: a gate run costs and takes `repeat` times the suite. `max_cost_usd` caps only scheduled runs, so gate runs are uncapped.
+- **Baseline**: `.harn/evals/baseline-<suite>.json` holds `{"results": "<file in .harn/evals>"}`. Every swap that passes the gate, in either mode, moves it to that run's result file, so a project can switch modes without losing its baseline.
 - **`every_hours`**: each server tick starts one background run when the newest `.harn/evals/*.jsonl` for that suite is older than the interval. It never runs two at once, and not while the worker is paused or finish mode holds new cards. When `max_cost_usd` is reached the run ends with a `stopped` line in its result file saying why.
 
 ## `harn index`
@@ -470,6 +476,14 @@ Two roles are built in:
 
 From Review you can also send the card back with a comment; the agent continues on the same branch. On the command line: `harn run --agent web "task"`.
 
+### Cards that read the web
+
+A card counts as reading the web when the config it runs with (the base `[agent]`, or its profile) allows a `WebFetch` or `WebSearch` rule, or uses `permission_mode = "bypassPermissions"`. Rules added only in `.harn/allow.toml` count, for the profile they are added to. A profile's web rule does not make the base `[agent]` count. The built-in `research` profile reads the web.
+
+Such a card can both read pages someone else wrote and run the shell, so it must run isolated: an `[env]` container, or `sandbox = true` with an agent that applies the sandbox (Claude Code) and a sandbox that can start here. Otherwise the card fails before the agent starts, and the error names the reason and says to set `sandbox = true` under `[agent]` or to add `[env]`. Ordinary cards keep the old behavior: a missing sandbox only posts a note.
+
+Autopilot never merges such a card or opens a pull request for it, whatever `[autopilot] land` says. It stops in Review with the status "read web content: a person merges this", and a person reads the diff and merges by hand (Merge on the card). The reviewer is told the diff may contain changes made because of instructions found on the web, and to flag anything unrelated to the request. The board shows a "reads web" pill on these cards.
+
 ### Effort and the catalog
 
 `effort` (`low`, `medium` or `high`) sets reasoning effort in `[agent]` or in a profile, which overrides `[agent]`. harn passes it in the CLI's own way: `--effort <level>` for Claude, `-c model_reasoning_effort="<level>"` for Codex, none for Cursor. An adapter with no such setting ignores it, and the run log gets one `note` event saying so.
@@ -738,6 +752,16 @@ OPENROUTER_API_KEY=... cargo test -p harn --test approver_fake_jev -- --ignored 
 - With authentication off, `harn serve` refuses to bind to anything but `127.0.0.1`/`localhost`/`::1` unless you pass `--insecure-no-auth`, which also makes it print a loud, repeated warning to stderr while it runs that way, and shows a red banner in the web app.
 
 To reach the board from another machine, turn on the login or trusted-proxy mode, or put an authenticated proxy in front of a loopback bind (Tailscale, Cloudflare Access, or Caddy with basic auth), rather than exposing `harn serve` directly.
+
+### Redaction
+
+harn hides secrets in what a card's run writes: the run logs in `.harn/runs/`, the live feed and the card chat. Each occurrence of a secret value becomes `[redacted]`. The values come from:
+
+- every environment's project secrets;
+- each stored provider key;
+- every env var given to the agent or the checks whose name ends in `_TOKEN`, `_KEY`, `_SECRET` or `_PASSWORD`.
+
+Values under 8 characters are not redacted. This is a safety net, not a guarantee: encoded, split or otherwise transformed output, and values the agent makes up, can get through. Logs and chats written before this change are not rewritten.
 
 ### Isolation
 

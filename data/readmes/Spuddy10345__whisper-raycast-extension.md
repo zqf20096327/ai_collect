@@ -2,12 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Effortlessly convert your speech to text directly within Raycast using the power of [`whisper.cpp`](https://github.com/ggerganov/whisper.cpp). This extension provides a simple interface to record audio, transcribe and refine it locally, privately on your machine. Refine the text with custom prompts privately using ollama, or additionally with Raycast AI or any v1 (OpenAI) compatible API.
+Local Whisper transcription with your own models, optional AI refinement, and reusable prompt commands. Useful for workflows that need control over the transcription engine or AI provider.
+
+Audio is transcribed locally by [`whisper.cpp`](https://github.com/ggml-org/whisper.cpp). Refinement is optional: use a local Ollama model to keep processing on your machine, or choose Raycast AI / an OpenAI-compatible service, which receives the transcript. Model downloads require an internet connection. Dictation history stores up to 100 transcripts locally until you delete them.
+
 
 ## ✨ Features
 
 - **Local Transcription:** Uses `whisper.cpp` running locally on your machine through Raycast.
-- **Refine with AI:** Optionally refine the transcribed text using Raycast AI or any OpenAI (v1) compatible API, such as Anthropic, OpenAI, or a local Ollama server.
+- **Refine with AI:** Optionally refine the transcribed text using Raycast AI or any OpenAI (v1) compatible API, such as OpenAI or a local Ollama server.
 - **Download Models:** Download and manage a variety of Whisper models directly within the extension.
 - **Dictation History:** Saves all transcriptions locally with timestamps which can be browsed, copied, and pasted.
 - **Custom Prompts:** Select custom AI refinement prompts before dictating, assign keyboard shortcuts, and generate standalone script commands for them.
@@ -19,19 +22,33 @@ Effortlessly convert your speech to text directly within Raycast using the power
 Before installing the extension, you need the following installed and configured on your system:
 
 1.  **Raycast:** You need the Raycast app installed.
-2.  **`whisper.cpp`:** You must install whisper-cpp.
-    - The easiest way is to use [Homebrew](https://brew.sh/): `brew install whisper-cpp`
+2.  **`whisper.cpp`:** Install whisper.cpp.
+    - The easiest way is to use [Homebrew](https://brew.sh/): `brew install whisper.cpp`
     - If installed another way make sure to update the path to your whisper-cli executable in the extension's preferences.
 3.  **Whisper Model File:**
     - Download a model using the `Download Whisper Model` extension command. This will configure the model's path automatically.
-    - Alternatively, download a model yourself (`ggml-{model}.bin`) and point the extension to it's path in preferences.
+    - Alternatively, download a model yourself (`ggml-{model}.bin`) and point the extension to its path in preferences.
 4.  **`sox`:** This extension uses the SoX (Sound eXchange) utility for audio recording.
     - The easiest way to install it on macOS is with [Homebrew](https://brew.sh/): `brew install sox`
-      \*The extension currently default for `sox` to be at `/opt/homebrew/bin/sox`. If yours is installed somewhere else, point the extension to it's executable in preferences.
+      \*The extension defaults to `sox` at `/opt/homebrew/bin/sox`. If yours is installed somewhere else, point the extension to it's executable in preferences.
 
 ## 🚀 Installation
 
 **This extension is now available to download from the [Raycast Store](https://www.raycast.com/finjo/whisper-dictation). However if you'd prefer to build from source see below**
+
+### Build from source
+
+Use Node.js 22.22.2 or newer, then run:
+
+```bash
+npm ci
+npm test
+npm run typecheck
+npm run build
+npm run dev
+```
+
+`npm run build` writes a production build to `dist/`. `npm run dev` installs the development extension in Raycast and watches for changes. Run `npm run lint` before contributing; its manifest checks require access to raycast.com. See [maintenance notes](MAINTENANCE.md) for validation limits and suggested next steps.
 
 ## ⚙️ Configuration
 
@@ -42,7 +59,7 @@ After installing, you have to configure the extension preferences in Raycast, if
 3.  Find "Whisper Dictation" in the list.
 4.  Set the following required preferences:
     - **Whisper Executable Path:** Enter the _full, absolute path_ to your compiled `whisper.cpp` executable (e.g., `/path/to/your/whisper.cpp/build/bin/whisper-cli`).
-    - Or if you installed via homebrew on an intel mac: `/usr/local/bin/whisper-cpp`
+    - Or if you installed via homebrew on an intel mac: `/usr/local/bin/whisper-cli`
     - **Whisper Model Path:** Enter the _full, absolute path_ to your downloaded `.bin` model file (e.g., `/path/to/your/whisper.cpp/models/ggml-base.en.bin`).
     - **SoX executable path** Enter the _full, absolute path_ to your sox executable
     - For example if you installed SoX using homebrew on an Intel mac you would use:
@@ -51,7 +68,7 @@ After installing, you have to configure the extension preferences in Raycast, if
       - `Paste Text`: Pastes the text into the active application.
       - `Copy to Clipboard`: Copies the text to the clipboard.
       - `None (Show Options)`: Shows the transcribed text in Raycast with manual Paste/Copy actions (Default).
-5.  Configure other preferences such as wether to be asked which refinement prompt to use before each transcription, or use the prompt chosen in `Configure AI Refinement` by default.
+5.  Configure other preferences such as whether to be asked which refinement prompt to use before each transcription, or use the prompt chosen in `Configure AI Refinement` by default.
 
 ## 💡 Usage
 
@@ -99,10 +116,10 @@ Automate the formatting/style of your transcriptions by refining them using AI. 
 1.  **Enable in Preferences:** Go to Raycast Preferences > Extensions > Whisper Dictation, or head to `Configure AI Refinement` and press `Enter`.
 2.  **Choose Method:** Select your preferred AI service under "AI Refinement Method":
     - **Disabled:** No AI refinement is applied (Default).
-    - **Raycast AI:** Uses Raycast's built-in AI capabilities (Requires Raycast Pro). Select your desired model (e.g., GPT-4o mini, Claude Haiku).
+    - **Raycast AI:** Uses Raycast's built-in AI capabilities (Requires Raycast Pro). Use the Raycast default model (recommended), GPT-5.4 mini, or Claude Haiku 5.5.
     - **Ollama/v1:** Connects to a local Ollama instance running on your machine or a reachable server or any compatible API. You'll need to provide:
       - **Endpoint:** The URL of your Ollama server or external API (e.g., `http://localhost:11434`, `https://api.openai.com`).
-      - **Model:** The name of the model you want to use (e.g., `llama3.2:latest`, `gpt-4o-latest`). If using Ollama, make sure this model is pulled and available: `ollama ls`.
+      - **Model:** The name of the model you want to use (e.g., `llama3.2:latest`, `gpt-4o-mini`). If using Ollama, make sure this model is pulled and available: `ollama ls`.
       - If applicable, enter the API key for your chosen provider
 3.  **Configure Prompts:** Use the `Configure AI Refinement` command to manage how the AI refines your text.
 4.  **Optional - Script Commands Path:** To create standalone commands for your prompts, set the "Script Commands Path" in preferences to point to your Raycast script commands directory (e.g., `~/raycast-scripts`).
@@ -169,7 +186,7 @@ You can generate standalone Raycast script commands for your favorite prompts, a
 
 The generated script commands use Raycast deep links to pass the prompt context:
 
-```bash path=null start=null
+```bash
 #!/bin/bash
 
 # Required parameters:
@@ -201,7 +218,7 @@ The extension downloader currently supports the following whisper models, howeve
 
 - **"Command failed to start" / Sox Errors:**
   - Verify `sox` is installed correctly (`brew install sox`).
-  - Check if the path `/opt/homebrew/bin/sox` is correct for your installation. If not, you may need to edit `dictate.tsx` or create a symlink.
+  - Check the SoX Executable Path preference; Intel Homebrew installations may use `/usr/local/bin/sox`.
   - Ensure Raycast (or your terminal if running `sox` manually) has microphone permissions in System Settings > Privacy & Security > Microphone.
 - **"Transcription failed" / Whisper Errors:**
   - Double-check the "Whisper Executable Path" in preferences. Ensure it's the correct, full path to the _executable file_ (not just the directory).
@@ -219,9 +236,10 @@ The extension downloader currently supports the following whisper models, howeve
   - If using Ollama/External API:
     - Double check your model code, use `ollama ls` to check installed models with ollama, or find external API models in their documentation
     - Double check your API key is correct, or if you don't need one that it is empty
-    - Double check your endpoint. Only include the base URL in the endpoint e.g.:
+    - Double check your endpoint. Use an OpenAI-compatible base URL, for example:
       - **Ollama:** http://localhost:11434
-      - **External API:** https://api.anthropic.com
+      - **External API:** https://api.openai.com/v1
+    - Endpoints may include `/v1` or omit it. Native Anthropic `/v1/messages` endpoints are not supported by this OpenAI chat-completions integration.
   - If using Raycast AI make sure that you have paid for Raycast Pro
 
 ## 📄 License
@@ -231,7 +249,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## ❤️ Acknowledgements
 
 - [SHL0MS](https://github.com/SHL0MS) for implementing and fixing most of the features, including script commands, model download notifications, and waveform fixes.
-- [Georgi Gerganov](https://github.com/ggerganov) for the amazing [`whisper.cpp`](https://github.com/ggerganov/whisper.cpp) project.
+- [Georgi Gerganov](https://github.com/ggerganov) for the amazing [`whisper.cpp`](https://github.com/ggml-org/whisper.cpp) project.
 - The [Raycast](https://raycast.com/) team for the fantastic platform and API.
 - [SoX - Sound eXchange](https://github.com/chirlu/sox) developers.
 

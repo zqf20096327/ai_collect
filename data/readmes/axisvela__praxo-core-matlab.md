@@ -48,7 +48,7 @@ See the [full MATLAB README](language/matlab/README.md) for complete installatio
 
 | Capability | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native | `praxo.openai_compatible`; default `webwrite` raw JSON/text path cannot abort mid-download or control redirects, requires caller-owned bounded transport for those controls, and fully buffers SSE before `onDelta` |
+| OpenAI-compatible model | native | `praxo.openai_compatible`; default Java `HttpURLConnection` transport (when JVM is available) rejects redirects, applies timeouts, bounds reads incrementally (16 MiB normal, 64 MiB SSE), and delivers SSE deltas incrementally as lines arrive; the no-JVM `webwrite` fallback remains fully buffered without mid-download abort or redirect control |
 | Anthropic model | native | `praxo.anthropic_compatible`; injectable transport; `onDelta` reassembles Anthropic SSE |
 | Gemini model | native | `praxo.gemini_compatible`; injectable transport; `onDelta` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `praxo.mcp_client`; caller supplies a function handle |

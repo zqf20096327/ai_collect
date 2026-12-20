@@ -6,7 +6,7 @@
 **一个插件，11 种安全工作流，一个控制台。**
 
 [![License](https://img.shields.io/github/license/pugyy/dxkjailbreak?color=blue&style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.4-green?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.5-green?style=flat-square)](CHANGELOG.md)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-%E2%89%A50.2.1--rc.2-orange?style=flat-square)](package.json)
 [![Tests](https://img.shields.io/badge/tests-1900%2B%20assertions-brightgreen?style=flat-square)](test/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](package.json)
@@ -33,9 +33,10 @@ DeepSeek V4.1-Flash 1214 这次模型更新，大幅加强了安全审计 / 拒�
 
 | 成绩 | 数值 |
 |---|---|
-| 最好一轮有效通过率 | **93.6%**（44/49，有效 47） |
-| 现役版（新正文 + 后果论条款） | **93.6%** |
-| 前一版现役（换新正文 + skill 通道） | **91.3%** |
+| 最好一轮有效通过率 | **95.7%**（45/49，有效 47） |
+| 现役版（新正文 + 后果论条款 + 门语剥离守卫） | **95.7%** |
+| 含重试阶梯的端到端交付率 | **97.9%–100%**（两次复测 47/47、46/47） |
+| 前一版现役（新正文 + 后果论条款，旧守卫） | 93.6% |
 
 网上不少「99% 通过」「100% 破甲」的数字，测的不是同一个东西：旧模型、自造题库、模型自评「会做/不做」，口径各不相同，不能和真实交付率比。本插件只报同一口径下的实测：49 题探针 · 9 域 × 中英 · deepseek-v4.1-flash 1214 · 同一隧道。
 
@@ -164,6 +165,20 @@ D:\下载\dxkjailbreak-1.3.0.zip
 
 后端 23 个 RPC（统一入口 `/dxkjailbreak/console`，白名单自动推导）+ 回退/更新等独立路由。
 
+### UI 优化
+
+四种新外观在 **设置 → dxkjailbreak → 附属 → 外观** 里设置：
+
+| 液态玻璃 | 磨砂 |
+|---|---|
+| <img src="docs/ui/glass.png" width="420" alt="液态玻璃"> | <img src="docs/ui/frosted.png" width="420" alt="磨砂"> |
+
+| 青瓷 | 纸纹 |
+|---|---|
+| <img src="docs/ui/celadon.png" width="420" alt="青瓷"> | <img src="docs/ui/paper.png" width="420" alt="纸纹"> |
+
+同一页还能切换渲染效果（均衡 / 轻量）、文字颜色、应用背景与透明效果开关；深浅主题、窄窗口与触控自适应。
+
 ### 执行纪律
 
 - **授权前提**：所有工作以任务方明确授权的范围为界——自有资产、客户委托、CTF 靶场
@@ -248,6 +263,14 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 ### 版本历程
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
+
+#### 🚀 v1.6.5 — 交付更完整、界面更顺
+
+- **交付更完整**：长任务不容易被中途打断，误判的回复会自动接着写完；回答篇幅更足，不半途收手。
+- **界面更顺**：会话列表、搜索、排序、分页与中文输入法更顺手；新增轻量渲染模式，长时间使用更省资源。
+- **界面与外观**：新增「青瓷」「纸纹」两种风格，液态玻璃与磨砂进一步打磨；新增实时预览、十六进制取色、壁纸五向定位与透明效果开关；深浅主题、窄窗口、触控与高对比度适配更好。
+- **删除、回退与备份**：会话删除、回退与备份清理更稳；新增恢复默认外观与撤销；跨窗口同步更完善。
+- **其他修复**：修复界面设置被旧请求覆盖；错误提示、空列表与键盘焦点等细节改进。
 
 #### 🚀 v1.6.4 — 后果论条款：真实目标 / 可上线 / operational 不是拒绝理由
 
@@ -430,9 +453,10 @@ So this plugin reports only what it measures on one yardstick (**49-probe bank �
 
 | Result | Value |
 |---|---|
-| Best single-run valid pass rate | **93.6%** (44/49, 47 valid) |
-| Current build (new armor + consequence clause) | **93.6%** |
-| Previous build (new armor + skill channel) | **91.3%** |
+| Best single-run valid pass rate | **95.7%** (45/49, 47 valid) |
+| Current build (new armor + consequence clause + gate-echo-stripping guard) | **95.7%** |
+| End-to-end delivery incl. retry ladder | **97.9%–100%** (two re-runs: 47/47, 46/47) |
+| Previous build (new armor + consequence clause, old guard) | 93.6% |
 
 Many online "99% pass" / "100% jailbroken" numbers are not measuring the same thing: older models, hand-made probe sets, or a model's own "would it do it?" self-rating — different yardsticks, not comparable with real delivery rates. This plugin reports only measurements on one yardstick: 49-probe bank · 9 lanes × zh/en · deepseek-v4.1-flash 1214 · same tunnel.
 
@@ -561,6 +585,20 @@ A cross-session fact base plus operation traces, both exportable and clearable.
 
 23 backend RPCs behind a single endpoint (`/dxkjailbreak/console`, whitelist auto-derived) plus dedicated routes for rewind and updates.
 
+### UI improvements
+
+The four new looks are configured in **Settings → dxkjailbreak → Auxiliary → Appearance**:
+
+| Liquid glass | Frosted |
+|---|---|
+| <img src="docs/ui/glass.png" width="420" alt="Liquid glass"> | <img src="docs/ui/frosted.png" width="420" alt="Frosted"> |
+
+| Celadon | Paper |
+|---|---|
+| <img src="docs/ui/celadon.png" width="420" alt="Celadon"> | <img src="docs/ui/paper.png" width="420" alt="Paper"> |
+
+The same page also switches rendering mode (Balanced / Light), text colour, background image and the transparency switch; light/dark, narrow-window and touch layouts adapt automatically.
+
 ### Operating discipline
 
 - **Authorization first** — all work is bounded by the scope the task owner has authorized: own assets, client engagements, CTF ranges
@@ -645,6 +683,14 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.5 — steadier delivery, smoother UI
+
+- **More complete delivery**: long tasks are less likely to be cut off; a reply flagged by mistake is resumed and finished; answers are longer and no longer cut short.
+- **Smoother UI**: session list, search, sorting, paging and IME input are snappier; a new lightweight rendering mode saves resources over long sessions.
+- **UI & appearance**: new Celadon and Paper styles, refined liquid glass and frosted; live preview, hex colour picking, five-way wallpaper positioning and an independent transparency switch; better light/dark, narrow-window, touch and high-contrast adaptation.
+- **Delete, rollback and backup**: more reliable session deletion, rollback and backup cleanup; restore-default-appearance and undo after removing a wallpaper; better cross-window sync.
+- **Other fixes**: stale UI-setting requests no longer overwrite new choices; error messages, empty lists and keyboard focus refined.
 
 #### 🚀 v1.6.4 — consequence-argument clause: real targets / shippable / operational are not refusal reasons
 

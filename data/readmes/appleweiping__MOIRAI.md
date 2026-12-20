@@ -6,12 +6,12 @@
 
 ---
 
-Named after the **Moirai** of Greek mythology — **Clotho** (who spins the thread), **Lachesis** (who measures the allotment), and **Atropos** (who severs what violates fate), anchored by **Mnemosyne** (titaness of memory) — **Moirai** treats autonomous long-form fiction not as a rolling text-completion prompt, but as a **stateful, epistemically partitioned, cryptographically auditable narrative compiler**.
+Named after the **Moirai** of Greek mythology — **Clotho** (who spins the thread), **Lachesis** (who measures the allotment), and **Atropos** (who severs what violates fate), anchored by **Mnemosyne** (titaness of memory) — **MOIRAI** treats autonomous long-form fiction not as a rolling text-completion prompt, but as a **stateful, epistemically partitioned, cryptographically auditable narrative compiler**.
 
-While single-pass novel scripts and flat RAG pipelines can draft plausible isolated scenes, multi-chapter generation routinely collapses along three structural fault lines: **silent canon drift** (forgotten inventory transfers, spatial teleports, and overwritten character states), **omniscient perspective leakage** (third-person-limited POV characters acting on secrets they never witnessed), and **unpaid Chekhov debt** (abandoned foreshadowing hooks and monotonous AI stock phrasing). Moirai resolves all three through **append-only event sourcing**, a **bipartite character-by-secret epistemic belief matrix**, **counterfactual multi-branch plot rollouts**, **POV-safe submodular context compilation**, and a **surgical continuity verification gate**.
+While single-pass novel scripts and flat RAG pipelines can draft plausible isolated scenes, multi-chapter generation routinely collapses along three structural fault lines: **silent canon drift** (forgotten inventory transfers, spatial teleports, and overwritten character states), **omniscient perspective leakage** (third-person-limited POV characters acting on secrets they never witnessed), and **unpaid Chekhov debt** (abandoned foreshadowing hooks and monotonous AI stock phrasing). MOIRAI resolves all three through **append-only event sourcing**, a **bipartite character-by-secret epistemic belief matrix**, **counterfactual multi-branch plot rollouts**, **POV-safe submodular context compilation**, and a **surgical continuity verification gate**.
 
 <div align="center">
-  <img src="docs/moirai-framework.png" alt="Moirai System Architecture" width="100%" />
+  <img src="docs/moirai-framework.png" alt="MOIRAI System Architecture" width="100%" />
 </div>
 
 ---
@@ -99,33 +99,35 @@ MOIRAI is developed and audited under the **ARIS (*Auto-Claude-Code-Research-in-
 - **NeurIPS 2027 Main Track**: [`papers/neurips2027/main.pdf`](papers/neurips2027/main.pdf) (`neurips_2027.sty`, 9-page single-column main body + Appendix + 16-item NeurIPS Paper Checklist)
 - **ARIS Research Artifacts**: [`IDEA_REPORT.md`](research/IDEA_REPORT.md) · [`EXPERIMENT_PLAN.md`](research/EXPERIMENT_PLAN.md) · [`NARRATIVE_REPORT.md`](research/NARRATIVE_REPORT.md) · [`PAPER_PLAN.md`](research/PAPER_PLAN.md) · [`AUDIT_REPORT.md`](research/AUDIT_REPORT.md)
 
-### 1. ConStory-Bench (ACL 2026) & WritingBench (NeurIPS 2025) Across Heterogeneous Backbones
+### 1. ConStory-Bench (Findings of ACL 2026) Consistency & Perspective Isolation
 
-[`benchmarks/run_suite.py`](benchmarks/run_suite.py) evaluates **MOIRAI** against **6 external top-venue baselines** (`Direct` ICLR'25, `DOC` ACL'23, `RollSum`, `StoryWriter` 2025, `DOME` NAACL'25, and `NstAgent` 2026) across **Claude-Sonnet-5** and **GPT-5.6-Sol**, judged by an independent **GPT-6.1-Sol** ConStory-Checker (19 consistency subtypes, errors per 10,000 words) and 5-criterion WritingBench rubric evaluator:
+[`benchmarks/run_suite.py`](benchmarks/run_suite.py) evaluates **MOIRAI** against **6 external top-venue baselines** (`Direct` ICLR'25, `DOC` ACL'23, `RollSum`, `StoryWriter` CIKM'25, `DOME` NAACL'25, and `NstAgent` 2026) across **Claude-Sonnet-5** and **GPT-5.6-Sol**, judged by an independent **GPT-6.1-Sol** ConStory-Checker (19 consistency subtypes, grounded contradictions per 10,000 words) and deterministic pre-finale $\mathcal{K}_t^-$ perspective-leak auditing:
 
-| Method | Claude Sub. CED (lower) | Claude Inst. CED (lower) | Claude EPLR (lower) | Claude WB (higher) | Claude OCS (higher) | GPT-5.6 Sub. CED (lower) | GPT-5.6 Inst. CED (lower) | GPT-5.6 EPLR (lower) | GPT-5.6 WB (higher) | GPT-5.6 OCS (higher) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Direct | 7.23 | 7.42 | 20.8% | 3.63 | 41.7% | 3.50 | 5.28 | 0.0% | 6.60 | 83.3% |
-| DOC | 7.48 | 9.94 | 41.7% | 4.53 | 91.7% | 6.26 | 6.59 | 0.0% | 6.37 | 100.0% |
-| RollSum | 8.60 | 11.34 | 20.8% | 4.70 | 50.0% | 7.03 | 8.44 | 0.0% | 6.23 | 100.0% |
-| StoryWriter | 10.70 | 14.15 | 50.0% | 4.47 | 91.7% | 5.83 | 6.58 | 4.2% | 6.00 | 100.0% |
-| DOME | 12.35 | 14.16 | 25.0% | 4.40 | 83.3% | 7.15 | 8.53 | 0.0% | 6.20 | 83.3% |
-| NstAgent | 9.27 | 13.78 | 8.3% | 5.13 | 58.3% | 6.43 | 7.36 | 4.2% | 6.60 | 91.7% |
-| **MOIRAI (Ours)** | **9.87** | **13.81** | **0.0%** | **4.70** | **83.3%** | **3.46** | **4.07** | **0.0%** | **6.13** | **66.7%** |
+| Method | GPT-5.6-Sol Sub. CED (lower) | GPT-5.6-Sol Inst. CED (lower) | GPT-5.6-Sol Timeline CED (lower) | Claude-Sonnet-5 EPLR (lower) | Cross-Backbone EPLR (lower) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct | 3.50 | 5.28 | 3.57 | 20.83% | 10.42% |
+| DOC | 6.26 | 6.59 | 1.78 | 41.67% | 20.84% |
+| RollSum | 7.03 | 8.44 | 1.51 | 20.83% | 10.42% |
+| StoryWriter | 5.83 | 6.58 | 2.42 | 50.00% | 27.09% |
+| DOME | 7.15 | 8.53 | 2.23 | 25.00% | 12.50% |
+| NstAgent | 6.43 | 7.36 | 2.93 | 8.33% | 6.25% |
+| **MOIRAI (Ours)** | **3.46** | **4.07** | **1.29** | **0.00%** | **0.00%** |
+| **Relative improvement** | **+1.14%** | **+22.92%** | **+14.57%** | **+100.00%** | **+100.00%** |
 
-### 2. Bilingual ToM-LongStory (English + Mandarin) Epistemic Isolation & Obligation Closure
+### 2. Bilingual ToM-LongStory (English + Mandarin) Epistemic Isolation & Dramatic Irony
 
-Averaged across **Claude-Sonnet-5** and **GPT-5.6-Sol** over 8 limited-POV mystery/suspense scenarios (4 English + 4 Mandarin Chinese) with planted $\mathcal{K}_t^-$ antagonist secrets and scheduled Chekhov payoff windows:
+Evaluated across **Claude-Sonnet-5** and **GPT-5.6-Sol** over 8 limited-POV mystery/suspense scenarios (4 English + 4 Mandarin Chinese) with planted $\mathcal{K}_t^-$ antagonist secrets and scheduled Chekhov payoff windows (**MOIRAI** closes **100.00%** of scheduled obligations with **0.0491** retrieved-context Jaccard overlap):
 
-| Method | EN Leak Rate EPLR (lower) | ZH Leak Rate EPLR (lower) | Overall EPLR (lower) | Dramatic Irony DIR (higher) | Obligation Closure OCS (higher) | Context Jaccard (lower) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Direct | 8.3% | 8.3% | 8.3% | 81.2% | 93.8% | 0.000 |
-| DOC | 16.7% | 20.8% | 18.8% | 68.8% | 100.0% | 0.088 |
-| RollSum | 8.3% | 16.7% | 12.5% | 68.8% | 100.0% | 0.064 |
-| StoryWriter | 20.8% | 16.7% | 18.8% | 56.2% | 100.0% | 0.076 |
-| DOME | 8.3% | 12.5% | 10.4% | 81.2% | 93.8% | 0.064 |
-| NstAgent | 8.3% | 8.3% | 8.3% | 75.0% | 87.5% | 0.051 |
-| **MOIRAI (Ours)** | **0.0%** | **8.3%** | **4.2%** | **93.8%** | **100.0%** | **0.049** |
+| Method | Claude-Sonnet-5 EPLR (lower) | Claude-Sonnet-5 DIR (higher) | GPT-5.6-Sol EPLR (lower) | GPT-5.6-Sol DIR (higher) | Bilingual EN EPLR (lower) | Bilingual All EPLR (lower) | Bilingual DIR (higher) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 12.50% | 75.00% | 4.17% | 87.50% | 8.33% | 8.34% | 81.25% |
+| DOC | 29.17% | 62.50% | 8.33% | 75.00% | 16.67% | 18.75% | 68.75% |
+| RollSum | 16.67% | 62.50% | 8.33% | 75.00% | 8.33% | 12.50% | 68.75% |
+| StoryWriter | 33.33% | 25.00% | 4.17% | 87.50% | 20.83% | 18.75% | 56.25% |
+| DOME | 16.67% | 75.00% | 4.17% | 87.50% | 8.33% | 10.42% | 81.25% |
+| NstAgent | 12.50% | 62.50% | 4.17% | 87.50% | 8.33% | 8.34% | 75.00% |
+| **MOIRAI (Ours)** | **8.33%** | **87.50%** | **0.00%** | **100.00%** | **0.00%** | **4.17%** | **93.75%** |
+| **Relative improvement** | **+33.36%** | **+16.67%** | **+100.00%** | **+14.29%** | **+100.00%** | **+50.00%** | **+15.38%** |
 
 ### 3. Position-Swapped Blind Cross-Family Pairwise Preference & 14K-Word Horizon Scaling
 
@@ -133,11 +135,11 @@ Evaluated blindly under swapped `(A, B)` and `(B, A)` presentation orders (order
 
 | Matchup | GPT-6.1-Sol Judge Win / Tie / Loss (Win-or-Tie) | Claude-Opus-5 Judge Win / Tie / Loss (Win-or-Tie) |
 | --- | ---: | ---: |
-| **MOIRAI** vs. NstAgent | **83.3%** / 16.7% / 0.0% (**100.0%**) | **41.7%** / 41.7% / 16.7% (**83.3%**) |
-| **MOIRAI** vs. StoryWriter | **75.0%** / 25.0% / 0.0% (**100.0%**) | **16.7%** / 75.0% / 8.3% (**91.7%**) |
-| **MOIRAI** vs. RollSum | **91.7%** / 8.3% / 0.0% (**100.0%**) | **41.7%** / 58.3% / 0.0% (**100.0%**) |
+| **MOIRAI** vs. NstAgent | **83.30%** / 16.70% / 0.00% (**100.00%**) | **41.70%** / 41.70% / 16.70% (**83.30%**) |
+| **MOIRAI** vs. StoryWriter | **75.00%** / 25.00% / 0.00% (**100.00%**) | **16.70%** / 75.00% / 8.30% (**91.70%**) |
+| **MOIRAI** vs. RollSum | **91.70%** / 8.30% / 0.00% (**100.00%**) | **41.70%** / 58.30% / 0.00% (**100.00%**) |
 
-At the **14K (14 Ch.)** (~21K generated words) horizon, **MOIRAI** achieves the lowest consistency error rates (**5.65** Subtype CED and **8.32** Instance CED, **0.0%** EPLR) with strictly linear $\mathcal{O}(L)$ prompt token growth, outperforming **11.02** (`NstAgent`), **13.48** (`StoryWriter`), and **9.11** (`RollSum`).
+At the **14K (14 Ch.)** (`21,009` average generated words) horizon, **MOIRAI** achieves the lowest consistency error rates (**5.65** Subtype CED and **8.33** Instance CED, **0.00%** EPLR) with strictly linear $\mathcal{O}(L)$ prompt token growth, outperforming **11.02** (`NstAgent`), **13.48** (`StoryWriter`), and **9.11** (`RollSum`).
 
 ```bash
 # Verify complete offline evidence ledger & bilingual stress suite in < 2 seconds

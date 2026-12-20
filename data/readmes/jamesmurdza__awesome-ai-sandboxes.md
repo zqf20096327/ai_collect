@@ -105,7 +105,7 @@ Long-lived virtual machines that stick around between sessions:
 - [Heaven](https://heaven.dev): One persistent Linux VM per agent, driven by CLI, API, SSH or MCP.
 - [exe.dev](https://exe.dev): Cloud Hypervisor VMs that take about two seconds to create. Driven over SSH or HTTPS.
 - [machine0](https://machine0.io): Persistent CPU and GPU VMs driven from a CLI, MCP or OpenAPI.
-- [PC Place](https://pc.place): Always-on Linux VMs with a desktop, from 1 GB to 256 GB RAM, billed by the minute up to a monthly cap. Pause keeps memory. Driven by REST API, CLI or MCP.
+- [PC Place](https://pc.place): Always-on Linux VMs with a desktop, from 1 GB to 256 GB RAM, billed by the minute up to a monthly cap. Pause keeps memory. Driven by REST API, CLI or MCP, and E2B's, Daytona's, Vercel Sandbox's and Modal's SDKs work by changing environment variables.
 
 ## Desktop and computer-use sandboxes
 
@@ -129,6 +129,7 @@ Cloud Android and iOS devices or simulators that agents can read and control:
 - [Alibaba Cloud Phone (AgentBay)](https://www.alibabacloud.com/help/ecp/what-is-cloud-phone-mobile-use-agent): Remote Android instances with an agent layer (MobileClaw) running each task in its own isolated cloud container.
 - [Google Developer Device Platform](https://cloud.google.com/products/developer-device-platform): On-demand access to real physical Android devices and virtual emulators, pay-per-minute, with an agent skill for Claude Code, Antigravity and ChatGPT.
 - [TestMu Embody](https://www.testmuai.com/embody/): Real iPhones and Android phones, iOS simulators and Android emulators, plus macOS and Linux desktops, that agents control through one hosted MCP server.
+- [Emuly](https://emuly.xyz): Free, open-source (MIT) cloud Android phones for agents. Each phone is an isolated emulator in the user's own GitHub Codespace; agents install APKs, tap, read the screen and stream video over an HTTP API, CLI and agent skill.
 
 ## Browser-use sandboxes
 

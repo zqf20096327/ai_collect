@@ -282,13 +282,11 @@ An Agent Skill playbook lives in [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md). P
 
 ## Speed
 
-Every ratio below sits behind a strict match-count parity gate against `ripgrep`. Full per-row timings and host specs: [`benchmark/status.md`](benchmark/status.md).
+Every ratio below sits behind a strict match-count / exact-output parity gate against `ripgrep 16.0.0` (bare-metal Linux, AMD Ryzen 7 255 Zen 4, 10 CPUs, AVX-512BW, default portable release build). Full per-row timings and corpus SHA-256 digests: [`benchmark/status.md`](benchmark/status.md).
 
-- **One large file, the matcher alone** — **1.33×–2.14×** faster than ripgrep, 9/9 patterns won (246 MB file, `-j1`).
-- **A directory walk, 20,028 files** — 5/9 patterns ahead, 1 tie, 3 overlapping, **zero ripgrep wins** (isolated walker: 14.3 ms vs. 23.0 ms).
-- **Pack store (`--engine tesla-venturi` / `--tv`), same tree built once** — **2.4×–3.1×** over rgx direct search, **2.8×–3.4×** over ripgrep (breaks even around ~24 queries).
-
-**Full disclosure across hardware:** timings depend on host CPU/memory; on a second test host (Linux, Ryzen 7 255) `rgx` trailed `ripgrep` on 6/9 patterns ([`benchmark/status-linux-ryzen7-255.md`](benchmark/status-linux-ryzen7-255.md)).
+- **One large file, the engine alone (`big235.rs`, 246.5 MB, `-j1`)** — **7 separated wins (1.09×–4.00×), 1 overlap (+5.8%), 1 tie, and zero ripgrep wins** (`e.` **4.00×**, `e` **3.52×**, `a|b|c` **2.94×**, `(pub|fn) [a-z]+` **1.39×**, `pub fn` **1.35×**, `foo.*bar` **1.16×**, `e[0-9]` **1.09×**, `fn main` **1.06×**, `let mut` 0.97× tie).
+- **Directory walk & search (20,000 files, 417.7 MB, `-j10`)** — **1.91×** faster isolated `--files` walk (**3.1 ms** vs. 6.0 ms) via direct `getdents64` on Linux, **1.23×–1.87×** separated wins on dense patterns (`e.` **1.87×**, `e` **1.58×**, `a|b|c` **1.23×**), **1.50×** on repo `crates/`, and **zero ripgrep wins** across all 22 `status_table` rows.
+- **Parallel large-file, sparse alternations, JSON/JSONC/NDJSON (`tanukijson 0.8.0` + `subsig.tvs` + `JsoncDirectCursor`) & `--tv` packs** — **2.71×–3.02×** faster on 128 MB raw/log files (`-j10`), winning every sparse/alternation/regex/caseless row (`-i` sparse **3.02×**, dense `-c` **3.00×**, `-i` rare **2.94×**, sparse `-n` **2.93×**, alt rare **2.89×**, `.log` rare **2.79×**; **25/25 `EXACT` parity**), **1.92×–2.37×** vs `rg` on 64 MB `.ndjson` (`-j10`; **1.08×** vs `rg` on `-j1` 3-arm alt rare via `SharedBigram23`), **1.32×** faster than `rg` on 200×66 KiB raw `.json` directories via zero-copy `Zarr` head filtering, sub-millisecond resident `--serve` & `--mcp` `--tv` / `--tesla-venturi` queries over 200×66 KiB `.jsonc` (**0.11–0.19 ms** `--serve --tv --tv-assume-fresh`, **0.30–0.38 ms** `--serve --tv` with live stat freshness, **1.23–1.49 ms** in `--mcp` — **2.2×–2.9×** faster than unindexed MCP walks — and **2.42–3.35 ms** one-shot CLI via warm manifest/subsig/pack-mmap caching, digit-partitioned 4 KiB `subsig.tvs` windows, `\u`-exact escape diode, and zero-Stage-1 `JsoncDirectCursor`), and **3.98×–4.10×** vs `rg` on 192 MB `--tv` pack stores.
 
 ## Build only what you need
 
@@ -347,7 +345,7 @@ bash scripts/use-with-dsh.sh --status|--apply|--restore [--rgx PATH] [--harness-
 | [`FORMATS.md`](FORMATS.md) | Complete catalogue of all 167 formats, what each reveals, filter facts, and known gaps |
 | [`MANUAL.md`](MANUAL.md) | Full flag reference, environment variables, `.rgxrc`, pack stores, cache, and exit codes |
 | [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md) | Agent Skill guide for using `rgx` efficiently from AI coding agents |
-| [`benchmark/status.md`](benchmark/status.md) | Parity-gated timings, corpus digests, and cross-host measurements |
+| [`benchmark/status.md`](benchmark/status.md) | Parity-gated timings, corpus SHA-256 digests, and bare-metal benchmarks vs `ripgrep 16.0.0` |
 | [`benchmark/findings.md`](benchmark/findings.md) | Engineering ledger of optimizations tried and measured |
 | [`COPYING`](COPYING) | Licensing scope and third-party dependency overview |
 

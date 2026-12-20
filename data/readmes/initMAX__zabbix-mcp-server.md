@@ -36,7 +36,7 @@
   <b>Install:</b> <a href="#quick-start">Quick Start</a> · <a href="#installation">Installation</a> · <a href="#upgrade">Upgrade</a> · <a href="#first-time-admin-portal-access">First-time admin access</a><br>
   <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#calls-under-the-callers-own-zabbix-user-optional">Per-user Zabbix token</a> · <a href="#changing-the-configuration-without-a-restart">Reload without restart</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
   <b>Use:</b> <a href="#client-mcp-wizard-beta">Client Wizard</a> · <a href="#connecting-ai-clients">AI Clients</a> · <a href="#example-prompts">Prompts</a> · <a href="#available-tools">Tools</a> · <a href="#common-parameters-get-methods">Parameters</a> · <a href="#read-it-change-one-thing-write-it-back">Round trip</a> · <a href="#time-zones">Time zones</a> · <a href="#pdf-reports-beta">PDF Reports</a><br>
-  <b>Operate:</b> <a href="#health-check">Health check</a> · <a href="#usage-statistics">Usage statistics</a> · <a href="#audit-log">Audit log</a> · <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
+  <b>Operate:</b> <a href="#health-check">Health check</a> · <a href="#usage-statistics">Usage statistics</a> · <a href="#metrics-and-opentelemetry">Metrics</a> · <a href="#audit-log">Audit log</a> · <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
 </p>
 
 <br>
@@ -67,6 +67,7 @@ The server runs as a standalone HTTP service. AI clients connect to it over the 
 - **Configuration without a restart** - A change saved in the portal, or `systemctl reload` after editing `config.toml`, is applied to the running server without dropping a client; the few settings that need a restart are named (see [Changing the configuration without a restart](#changing-the-configuration-without-a-restart))
 - **Health of the Zabbix servers** - A background check of every configured Zabbix server (reachability, credentials, response time, API token expiry), on the Dashboard, on `/health` for a token and on `/health/ready` for a readiness probe (see [Health Check](#health-check))
 - **Usage statistics** - Requests per MCP token and tool with failures, durations and a trend, in the portal and as CSV (see [Usage statistics](#usage-statistics))
+- **Metrics and traces** (optional, off by default) - `GET /metrics` in the Prometheus format for a token that may read it, and an OpenTelemetry export over HTTP or gRPC (see [Metrics and OpenTelemetry](#metrics-and-opentelemetry))
 - **Auto-reconnect** - Transparent re-authentication on session expiry; a read whose answer was lost is asked again, a write is never sent twice
 - **Production-ready** - systemd service, logrotate, Docker support, security hardening
 - **Generic fallback** - `zabbix_raw_api_call` tool for any API method not explicitly defined
@@ -503,6 +504,22 @@ Every tool call is counted for the caller it came from and the tool it went to: 
 - **Switches**: `[server].usage_stats` (default `true`) and `usage_retention_days`, both in Settings and both applied without a restart.
 - **For monitoring**: `GET /api/usage?period=24h` on the portal port returns the same numbers as JSON for a logged-in session (`period` = `1h`, `24h`, `7d`, `30d`, `90d`, or `from` / `to` as dates; `token` and `tool` filter). The token's own page shows its last 30 days and links to its breakdown.
 
+### Metrics and OpenTelemetry
+
+Both off by default; nothing is counted or sent until one of them is switched on, and neither needs a restart.
+
+- **`GET /metrics`** on the MCP port answers a token with `allow_metrics = true` (`[tokens.<id>]`, or the switch on the token's page in the portal) with counters in the Prometheus text format: calls, errors and durations per token, OAuth client and tool, refused tokens, rate limit, sessions, expiry dates of the tokens, Zabbix API requests per server. Zabbix reads it with one HTTP agent item, Prometheus with a scrape job. Without a token 401, with a token that lacks the switch 403.
+- **`[telemetry]`** sends the same counters, a trace of every tool call with its requests to the Zabbix API, and the server's log to an OpenTelemetry collector (or a Zabbix 8.0 proxy): OTLP over HTTP or gRPC, plain or with TLS, also with a client certificate. Never the arguments, the answers or a token value. A single token or OAuth client can be left out of each of the three. A collector that is away delays no tool call. The packages are part of the Docker image; elsewhere `pip install "zabbix-mcp-server[otel]"`.
+
+```toml
+[telemetry]
+enabled = true
+otlp_endpoint = "https://otel-collector.example.com:4318"
+headers = { Authorization = "Bearer ${OTLP_TOKEN}" }
+```
+
+The series, the span attributes, a Zabbix item, a Prometheus job and the configuration for each protocol are in [docs/TELEMETRY.md](docs/TELEMETRY.md).
+
 ### Logs
 
 The application writes to the log file configured in `config.toml` (`log_file`). Startup errors before logging initialization go to the systemd journal.
@@ -690,7 +707,7 @@ If you prefer to install manually without the deploy script:
 
 ```bash
 python3 -m venv /opt/zabbix-mcp/venv
-# from PyPI (since v1.48; add [reporting] for PDF reports: "zabbix-mcp-server[reporting]")
+# from PyPI (since v1.48; add [reporting] for PDF reports, [otel] for the OpenTelemetry export: "zabbix-mcp-server[reporting,otel]")
 /opt/zabbix-mcp/venv/bin/pip install zabbix-mcp-server
 # or from a checkout of this repository
 /opt/zabbix-mcp/venv/bin/pip install /path/to/zabbix-mcp-server
@@ -1289,18 +1306,4 @@ The same contract guards the request: a sort field the method cannot sort by, a 
 
 **Identifiers are looked up, not guessed.** A tool that needs an ID or an item key says where it comes from: `history_get` and `trend_get` take item IDs from `item_get` (and `history` is the item's `value_type`), `item_history_summary_get`, `capacity_forecast` and `anomaly_detect` take an item key that exists (`item_get` with a search on `name` or `key_`), `hostgroup_overview_get` and `host_status_get` take the name directly, so no lookup is needed first.
 
-**A log comes newest first.** Zabbix answers a get without `sortfield` in the order of the database, which for a log is its old end: `history_get` with `limit: 3` returned three values a month old on a server whose newest value was a minute old, and `problem_get`, `event_get`, `alert_get` and `auditlog_get` the oldest rows or a slice from the middle (measured on 6.0 to 8.0), never the newest. Whoever asks a log for a few rows wants its end, so these five tools are sorted descending when the call names no `sortfield`: `history_get` by `clock`, `problem_get` and `event_get` by `eventid`, `alert_get` by `alertid`, `auditlog_get` by `auditid` (the columns the Zabbix 8.0 frontend sorts the same lists by; an audit ID starts with its time, so its order is the order in time). A `sortfield` of your own is left alone, `sortorder: "ASC"` alone returns the oldest first, and a count is not sorted. `history_get` is sorted only when `itemids` is given: the database keeps the values of one item in time order, while sorting those of every item reads the whole table. `trend_get` cannot be sorted at all (`trend.get` has no sort) and returns the hours in the order of the database, which is newest first on some installations and oldest first on others, so bound it with `time_from` / `time_till` instead of `limit` and order the rows by `clock`.
-
-**An argument a tool does not have is refused.** The MCP SDK drops an argument it does not know and runs the rest of the call, so `host_get` with `hostid` (for `hostids`) returned every host and `host_get` with `selectInterfaces` next to the typed parameters returned hosts without interfaces. Such a call is refused before anything is sent, as a tool error the model can read and correct, and the message says where the value belongs:
-
-| The call | The answer |
-|---|---|
-| `host_get(hostid: "10084")` | `host_get has no parameter 'hostid'; did you mean 'hostids'?` |
-| `host_get(selectInterfaces: "extend")` | `'selectInterfaces' is a parameter of host.get that host_get takes inside 'extra_params'` |
-| `host_get(host: "web01")` | `'host' is a property of the host object, not a parameter of host_get: use filter = {"host": ...} for an exact match or search = {"host": ...} for a substring` |
-| `item_get(key: "system.cpu.load")` | the same, with the property's real name `key_` |
-| `host_create(host: "web01", groups: [...])` | `the properties of the object go inside 'params', as one JSON object` |
-
-Every message ends with the tool's parameters and never repeats a value. With `schema_constraints` on, the tool schemas state the same (`additionalProperties: false`). `[server].reject_unknown_arguments = false` restores the old behaviour for a client that adds keys of its own to every call.
-
-**What a client is told before a call.** Every tool carries the four MCP annotations, set from what the call does (`src/zab
+**A log comes newest first.** Zabbix answers a get without `sortfield` in the order of the database, which for a log is its old end: `history_get` with `limit: 3` returned three values a month old on a server whose newest value was a minute old, and `problem_get`, `event_get`, `alert_get` and `auditlog_get` the oldest rows or a slice from the middle (measured on 6.0 to 8.0), never the newest. Whoever asks a log for a few rows wants its end, so these five tools are sorted descending when the call names no `sortfield`: `history_get` by `clock`, `problem_get` and `event_get` by `eventid`, `alert_get` by `alertid`, `auditlog_get` by `auditid` (the columns the Zabbix 8.0 frontend sorts the same lists by; an audit ID starts with its time, so its order is the order in time). A `sortfield` of your own is left alone, `sortorder: "ASC"` alone returns the oldest first, and a count is not sorted. `history_get` is sorted only when `itemids` is given: the database keeps the values of one item in time order, while sorting those of every item reads the whole table. `trend_get` cannot be s

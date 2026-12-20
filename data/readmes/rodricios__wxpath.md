@@ -7,6 +7,21 @@
 
 ![Wxpath TUI Demo screenshot](docs/assets/images/demo1.jpg)
 
+## Try a query
+
+```python
+import wxpath
+
+plan = wxpath.compile("url('https://quotes.toscrape.com')//span[@class='text']/text()")
+print(wxpath.explain(plan))
+quotes = wxpath.query(plan, limits=wxpath.CrawlLimits(max_results=5))
+```
+
+Use `query` for a list, `stream` for one row at a time, or `astream` in an
+async application. All three accept an expression string or a compiled plan.
+Preview the traversal offline with `wxpath --explain "url('https://example.org/')//h1"`.
+See [Getting started](https://rodricios.github.io/wxpath/getting-started/) for more examples.
+
 ## Install
 
 Requires Python 3.10+.
@@ -32,7 +47,7 @@ import wxpath
 
 expr = "url('https://quotes.toscrape.com')//a/@href"
 
-for link in wxpath.wxpath_async_blocking_iter(expr):
+for link in wxpath.stream(expr):
     print(link)
 ```
 
@@ -48,10 +63,18 @@ url('https://quotes.toscrape.com')
     //a/@href
 """
 
-for item in wxpath.wxpath_async_blocking_iter(path_expr, max_depth=1):
+for item in wxpath.stream(path_expr, max_depth=1):
     print(item)
 ```
 
+
+For JavaScript pages, install `pip install "wxpath[playwright]"` and run
+`python -m playwright install chromium`. See the [browser pagination guide](docs/guide/language-design.md#browser-click-pagination)
+for a complete example with `PlaywrightCrawler`. The new Python helpers and CLI
+select it automatically for `//wx:paginate`.
+
+For broad crawls, combine a page budget with a concurrency limit.
+See [crawl budgets and statistics](docs/guide/configuration.md#crawl-budgets-and-run-statistics).
 
 ## Why wxpath?
 
@@ -68,9 +91,10 @@ Most web scrapers force you to write crawl control flow first, and extraction se
 Extract clean, structured JSON hierarchies directly from the graph - feed your LLMs signal, not noise. Refer to [LangChain Integration](https://rodricios.github.io/wxpath/api/integrations/langchain/) for more details.
 
 
-### Deterministic
+### Execution order
 
-**wxpath** is deterministic (read: not powered by LLMs). While we can't guarantee the network is stable, we can guarantee the traversal is.
+Expressions specify the traversal rules. Concurrent requests can finish in
+different orders, so the stream does not guarantee a stable order across URLs.
 
 ## Documentation (WIP)
 
@@ -128,7 +152,7 @@ url('https://en.wikipedia.org/wiki/Expression_language')
     }
 """
 
-for item in wxpath.wxpath_async_blocking_iter(path_expr, max_depth=1):
+for item in wxpath.stream(path_expr, max_depth=1):
     print(item)
 ```
 
@@ -480,7 +504,6 @@ You can also use [settings.py](src/wxpath/settings.py) to enable caching, thrott
 The following features are not yet supported:
 
 - Automatic proxy rotation
-- Browser-based rendering (JavaScript execution)
 - Strict result ordering
 
 

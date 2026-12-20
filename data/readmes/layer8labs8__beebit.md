@@ -30,13 +30,20 @@ Run local LLMs (0.5B–8B & BitNet 1.58-bit) with a built-in **Desktop App**, **
 
 ## Why BeeBit?
 
-| | BeeBit (`v0.9.2`) | Typical Local LLM Stack |
+| | BeeBit (`v0.9.3`) | Typical Local LLM Stack |
 | --- | --- | --- |
 | **Executable size** | **~1.8 MB** single binary (Windows `.exe`, static Linux `musl`, macOS ARM64) | 100 MB – 2+ GB runtime & libraries |
 | **External dependencies** | **0 crates** (pure Rust `std` + runtime-dispatched SIMD) | CMake, C++ toolchain, Go/Python/Electron |
 | **Built-in interfaces** | **Desktop App** (`beebit app` or double-click `.exe`), **TUI** (`beebit tui`), **CLI**, **OpenAI/Ollama API**, **MCP**, **C DLL** | Separate daemon + separate Web UI + separate MCP bridge |
 | **Native quantization** | `Q4_0`, `Q4_1`, `Q5_0`, `Q4_K`, `Q5_K`, `Q6_K`, `Q8_0`, **BitNet `I2_S` (1.58-bit)** | BitNet typically requires a separate `bitnet.cpp` fork |
 | **x86-64 CPU throughput** | On a 4-vCPU Xeon (Kaggle): **+35%…+59%** prefill & **+8%…+32%** decode vs `llama.cpp` (`0.6B–8B`), **+1%…+23%** vs `Ollama` (`0.6B–4B`), **+67%** decode vs `bitnet.cpp`. Results vary by CPU: on a 4C/8T laptop (i7-8565U) decode is ahead but `Q4_K_M` prefill trails `llama.cpp` by 13–25% | Reference baselines (see [Benchmarks](#benchmarks); macOS is CPU-only NEON, no Metal yet) |
+
+### What's new in v0.9.3
+
+- **Mixture-of-experts models:** Qwen3-MoE (Qwen3-30B-A3B) and Qwen2-MoE (Qwen1.5-MoE-A2.7B). On one 4-vCPU Xeon with the model in RAM, Qwen3-30B-A3B runs at **22.5 / 7.76 tok/s** (prefill / decode) vs **18.1 / 7.32** for ik_llama.cpp and **11.4 / 6.78** for llama.cpp, same perplexity ([report](bench_results/kaggle_moe_compare.md), with the machine's measured RAM bandwidth).
+- **Models bigger than RAM:** when a MoE model does not fit, BeeBit streams experts from disk with a cache, chosen automatically. On a 16 GB PC Qwen3-30B-A3B decodes at **5.7-6.3 tok/s vs 1.6** for llama.cpp ([report](bench_results/kaggle_moe_16gb.md)).
+- **TUI Tab completion** for commands and model names (Windows and Linux).
+- **Same output on every dense model:** perplexity and greedy answers bit-identical to v0.9.2 on 10 local models (Qwen3, Qwen2.5, Llama-3.2, DeepSeek-R1-Distill, BitNet). Full list in [CHANGELOG.md](CHANGELOG.md).
 
 ### What's new in v0.9.2
 
@@ -243,7 +250,7 @@ Run `beebit pull --list` to view built-in SHA-256 verified short names:
 | `bitnet-2b` | `BitNet-b1.58-2B-4T-i2_s.gguf` | 1132.8 MiB | BitNet b1.58 / `I2_S` (1.58-bit) |
 
 - **Native exact-repack tile formats:** `Q4_0`, `Q4_1`, `Q5_0`, `Q4_K`, `Q5_K`, `Q6_K`, `Q8_0`, `I2_S` (plus 8-bit `Q8` tiles for `F16`/`BF16`/`F32`).
-- **Supported architectures & chat templates:** Qwen3, Qwen2/Qwen2.5 (including QKV bias and non-256-multiple widths like `d=896`), DeepSeek-R1-Distill, Llama-3/3.1/3.2, BitNet b1.58 (`ReLU^2` + sub-norms).
+- **Supported architectures & chat templates:** Qwen3, Qwen2/Qwen2.5 (including QKV bias and non-256-multiple widths like `d=896`), DeepSeek-R1-Distill, Llama-3/3.1/3.2, BitNet b1.58 (`ReLU^2` + sub-norms), mixture-of-experts Qwen3-MoE (Qwen3-30B-A3B) and Qwen2-MoE (Qwen1.5-MoE-A2.7B, shared experts). MoE models that do not fit in free RAM keep their experts on disk and read them on demand (automatic; the in-RAM path is unchanged when the model fits).
 - **Context length:** default `2048` tokens; change it with `-c 8192` (`run`, `serve`, `app`, `tui`), from the `ctx` picker in the web UI (shows the RAM each size needs), or per request with Ollama's `options.num_ctx`. BeeBit caps it at the model's trained length and at what fits in free RAM, and says so. `--kv-type q8` (or `BEEBIT_KV_TYPE=q8`) stores the context memory as int8 instead of f16: about 44% less RAM for the same context (Qwen3-0.6B at 4096 tokens: 448 → 252 MiB). CPU only; with GPU layers it stays f16.
 - **Where models live:** downloads go to `C:\Users\<you>\.beebit\models` (`~/.beebit/models` on Linux/macOS), the same folder whichever way BeeBit is started. Portable mode: put a `models` folder next to `beebit.exe` (e.g. on a USB stick) and BeeBit uses it. Models can be named with or without `.gguf`.
 - **Model search order:** explicit path → `--models-dir` → `BEEBIT_MODELS_DIR` → `models` next to the exe → `~/.beebit/models` → `D:\models` (Windows) → `.\models`. Files that are not GGUF models are skipped.
@@ -326,7 +333,7 @@ Samples: [C](examples/c/main.c) · [Python `ctypes`](examples/python/ctypes_dll.
 - **OpenCL GPU vs CUDA/Vulkan/Metal:** BeeBit includes a zero-dependency OpenCL 1.2 GPU backend for VRAM offload (`0 MiB` CPU layer RAM), not yet dedicated CUDA, Vulkan, or Metal backends. On weak laptop GPUs (e.g. MX230), CPU AVX2 is faster than OpenCL.
 - **Large-model memory bandwidth:** On 7B–8B models, single-token CPU decode is RAM-bandwidth bound (`~3–4 tok/s` on 4-vCPU Xeon, matching Ollama at `t=0.8`); draft-model speculative decoding (`0.6B -> 4B/8B`) is the planned lever for higher decode speed.
 - **Prefill gaps on specific formats:** `Q5_K` `pp512` (`-16%` to `-25%` vs `llama.cpp`) and BitNet `I2_S` `pp512` (`-20%` vs `bitnet.cpp`) trail their decode gains (`+24%` to `+67%`).
-- **Model families:** Gemma, Phi, Mistral, and MoE architectures are planned for `v1.0+` (see [ROADMAP.md](ROADMAP.md)).
+- **Model families:** Gemma, Phi, Mistral, OLMoE and Mixtral are planned (see [ROADMAP.md](ROADMAP.md)).
 - **Embeddings:** last-token pooled and L2-normalised (the method used by `Qwen3-Embedding`). Chat models also return vectors, but use a dedicated embedding model for search/RAG quality.
 - **Tool calling & JSON mode:** OpenAI `tools` → `tool_calls` and Ollama `tools`; `response_format` (`json_object` / `json_schema`) and Ollama `format`. JSON is requested through the prompt and cleaned up (first valid JSON value is returned); it is not grammar-constrained decoding yet. Tool calling needs a model trained for it: `qwen3-1.7b` and larger work well, `0.6B` sometimes answers in text instead.
 - **Model names:** a request whose `model` is not found locally is answered by the loaded model (like `llama-server`), so OpenAI SDK defaults such as `gpt-4o-mini` work; the server log notes it once per name.

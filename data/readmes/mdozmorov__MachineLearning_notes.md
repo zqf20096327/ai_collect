@@ -340,6 +340,11 @@ JAX is a combination of Automatic Differentiation and XLA (Accelerated Linear AL
 
 ## DL Papers
 
+- [DeepLIFT](https://github.com/kundajelab/deeplift) (Deep Learning Important FeaTures) - selecting important input features by decomposing the output prediction by backpropagating the contributions of all neurons in the network to every feature of the input. Multipliers quantify the contribution of delta x to delta t divided by delta t and conform with the chain rule. Separate positive and negative multipliers/contributions. Rescale rule to deal with nonlinearities and saturations. RevealCancel rule. Previous methods include perturbation, backpropagation (saliency maps, guided backpropagation, integrated gradients), Grad-CAM, and Guided CAM. Explains the difference in output from a reference output in terms of the difference of the input from a reference input. Connection to Shapley values. Examples include performance in digit classification and DNA motif analysis. [Slides](https://docs.google.com/file/d/0B15F_QN41VQXSXRFMzgtS01UOU0/edit?filetype=mspresentation&resourcekey=0-4orZ6gxh1_bYx7pGzgn4gA). [Video tutorial](https://youtube.com/playlist?list=PLJLjQOkqSRTP3cLB2cOOi_bQFw6KPGKML&si=mZTBAs5TI30uqabl). <details>
+  <summary>Paper</summary>
+  Shrikumar, Avanti, Peyton Greenside, and Anshul Kundaje. “Learning Important Features through Propagating Activation Differences.” In <i>Proceedings of the 34th International Conference on Machine Learning</i>, edited by Doina Precup and Yee Whye Teh, 70:3145–3153. Proceedings of Machine Learning Research. PMLR, 2017. <a href="https://proceedings.mlr.press/v70/shrikumar17a.html">https://proceedings.mlr.press/v70/shrikumar17a.html</a>.
+</details>
+
 - [Model Context Protocol](https://github.com/security-pride/MCP_Landscape) - analysis of MCP ecosystem, architecture (host, client, server), adoption (Table 1), servers (Table 2), security issues (Table 3) and recommendations. <details>
   <summary>Paper</summary>
   Hou, Xinyi, Yanjie Zhao, Shenao Wang, and Haoyu Wang. “Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions.” ACM Transactions on Software Engineering and Methodology 35, no. 10 (2026): 1–37. https://doi.org/10.1145/3796519.
@@ -861,20 +866,4 @@ https://doi.org/10.48550/arXiv.2204.14217)), [Example](https://github.com/THUDM/
 
 - [aml-london-2019](https://github.com/topepo/aml-london-2019) - Course materials for Applied Machine Learning course in 2019 in London, by Max Kuhn
 
-- [aml-training](https://github.com/tidymodels/aml-training) - The most recent version of the Applied Machine Learning notes, related to the [parsnip R package](https://github.com/tidymodels/parsnip) by Max Kuhn
-
-- [cs-video-courses](https://github.com/Developer-Y/cs-video-courses) - List of 800+ Computer Science courses with video lectures, [Tweet](https://twitter.com/PrasoonPratham/status/1367404646101184518?s=20)
-
-- [Data-Analysis-and-Machine-Learning-Projects](https://github.com/rhiever/Data-Analysis-and-Machine-Learning-Projects) - Randy Olson's data analysis and machine learning projects
-
-- [google-interview-university]((https://github.com/jwasham/google-interview-university)) - List of ML/CS courses. A complete daily plan for studying to become a Google software engineer
-
-- [H2O-3](https://github.com/h2oai/h2o-3) - The third version of H2OAI - Open Source Fast Scalable Machine Learning Platform For Smarter Applications: Deep Learning, Gradient Boosting & XGBoost, Random Forest, Generalized Linear Modeling (Logistic Regression, Elastic Net), K-Means, PCA, Stacked Ensembles, Automatic Machine Learning (AutoML), etc.
-
-- [machine-learning-for-software-engineers](https://github.com/ZuzooVn/machine-learning-for-software-engineers) - A complete daily plan for studying to become a machine learning engineer
-
-- [Machine-Learning-in-R](https://github.com/dlab-berkeley/Machine-Learning-in-R) - Workshop (6 hours): preprocessing, cross-validation, lasso, decision trees, random forest, xgboost, superlearner ensembles
-
-- [LatinR-2019-h2o-tutorial](https://github.com/ledell/LatinR-2019-h2o-tutorial) - H2O Machine Learning Tutorial in R
-
-- [lecture_i2ml](
+- [aml-training](https://github.com/tidymodels/aml-traini

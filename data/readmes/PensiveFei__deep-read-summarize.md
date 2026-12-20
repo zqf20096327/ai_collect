@@ -8,6 +8,7 @@
 [![npm total downloads](https://badgen.net/npm/dt/deep-read-summarize)](https://www.npmjs.com/package/deep-read-summarize)
 [![npm version](https://img.shields.io/npm/v/deep-read-summarize)](https://www.npmjs.com/package/deep-read-summarize)
 [![Listed in awesome-dsh-plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com/p/PensiveFei/deep-read-summarize/)
+[![Workspace](https://img.shields.io/badge/Workspace-555555?logo=github&logoColor=white)](https://deepread-workspace.ryf0602001x.workers.dev/)
 
 把论文、书籍、视频、博客文章、代码仓库或网页整理成一份**可以继续阅读、编辑和回查的 Markdown 笔记**。
 

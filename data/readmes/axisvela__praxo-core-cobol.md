@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-cobol` |
 | Registry | Source |
 | Build | Source build (see README) |
-| Current version | `0.15.0` |
+| Current version | `0.16.0` |
 | Registry publication | not published |
-| Publication status | source-only; source tag cobol/v0.15.0 |
-| Canonical source tag | [`cobol/v0.15.0`](https://github.com/axisvela/praxo-core/tree/cobol/v0.15.0) |
+| Publication status | source-only; source tag cobol/v0.16.0 |
+| Canonical source tag | [`cobol/v0.16.0`](https://github.com/axisvela/praxo-core/tree/cobol/v0.16.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/cobol/ |
@@ -37,7 +37,7 @@ No published package is available. Follow the source build instructions in [`lan
 
 | Capability | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native (transport seam) | `praxo-openai`; caller supplies a transport program and an optional delta program; SSE streaming reassembles content, tool calls, usage, and finish reason; the model callback lacks tool specs/history |
+| OpenAI-compatible model | native (transport seam) | `praxo-openai`; caller supplies a transport program and an optional delta program; SSE streaming reassembles content, tool calls, usage, and finish reason; per-message assistant tool-call history is emitted from `history.cpy`, while tool declarations remain in provider options |
 | Anthropic model | native (transport seam) | `praxo-anthropic`; caller supplies a transport program; maps system messages, tools, tool choice, text, tool use, and usage |
 | Gemini model | native (transport seam) | `praxo-gemini`; caller supplies a transport program; maps system instructions, tools, tool choice, text, function calls, usage, and Gemini SSE streaming |
 | MCP client | native (transport seam) | `praxo-mcp`; caller supplies a transport program |

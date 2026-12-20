@@ -1,4 +1,4 @@
-# PRAXO-CORE OCaml 0.18.0
+# PRAXO-CORE OCaml 0.19.0
 
 PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed AI agent framework. This standalone
 source package is its native OCaml Core, prepared as `praxo-core`; opam publication is pending.
@@ -68,7 +68,7 @@ let _paths = Praxo_core.validate_schema (Praxo_core.parse_json "{\"type\":\"stri
 let _manifest = Praxo_core.validate_manifest "{}"
 ```
 
-Public declarations are inventoried in the [API snapshot](https://github.com/axisvela/praxo-core/blob/main/language/ocaml/api/0.18.0.txt).
+Public declarations are inventoried in the [API snapshot](https://github.com/axisvela/praxo-core/blob/main/language/ocaml/api/0.19.0.txt).
 `validate_manifest` returns `Some manifest` only for a valid declaration.
 
 ## Human-in-the-loop Approval
@@ -169,7 +169,7 @@ Scenario tutorials:
 - [Documentation](https://axisvela.github.io/praxo-core/languages/ocaml/)
 - [Canonical source](https://github.com/axisvela/praxo-core/tree/main/language/ocaml)
 - [API interface](https://github.com/axisvela/praxo-core/blob/main/language/ocaml/src/praxo_core.mli)
-- [API snapshot](https://github.com/axisvela/praxo-core/blob/main/language/ocaml/api/0.18.0.txt)
+- [API snapshot](https://github.com/axisvela/praxo-core/blob/main/language/ocaml/api/0.19.0.txt)
 - [Coding agents](https://axisvela.github.io/praxo-core/getting-started/coding-agents/)
 - [Release notes](https://github.com/axisvela/praxo-core/blob/main/language/ocaml/CHANGELOG.md)
 - [Security](https://github.com/axisvela/praxo-core/blob/main/SECURITY.md)

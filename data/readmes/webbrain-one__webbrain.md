@@ -99,6 +99,12 @@ text before asking WebBrain to read it.
   current document. Use **Check these claims** to ask for supporting quotes.
   A matching quote tells you where the words appear. Read the context before
   relying on the conclusion.
+- On research papers, including arXiv, alphaXiv and PubMed, expand **More
+  paper actions** in Suggested actions or **Page actions**. Compare results
+  against the strongest reported baselines, make a reproduction checklist,
+  build a five-paper reading path or look for later studies that tested the
+  main claim. These read-only prompts use the available text. Literature
+  searches can send a published title or identifier to public research indexes.
 - **Explain an area** lets you crop a screenshot of the visible tab. Review
   the crop, edit the question and send it to a model that accepts images.
 - Select text and choose **More… → Copy & save**. You can copy the passage
@@ -178,7 +184,7 @@ preview `ollama launch webbrain --model <model>` handoff. Details:
 **Cloud APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter, and more.
-Settings → Models → LLM ships **163 built-in provider cards on Chromium** (162 on Firefox),
+Settings → Models → LLM ships **164 built-in provider cards on Chromium** (163 on Firefox),
 including an endpoint-free local WebGPU option with the tested LFM2.5 2.6B
 preset and an experimental custom Hugging Face ONNX repository option —
 see the [full catalog](docs/providers-and-models.md#extended-provider-catalog).

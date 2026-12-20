@@ -7,7 +7,7 @@ A curated list of what an AI agent can use to research, simulate and trade on Hy
 
 **For agents:** the same list is available as JSON, with every tag explained in the file: [entries.json](https://raw.githubusercontent.com/awesome-hyperliquid-agents/awesome-hyperliquid-agents/main/entries.json).
 
-Last reviewed: 2026-12-08. 108 entries. The list is reviewed weekly.
+Last reviewed: 2026-12-08. 109 entries. The list is reviewed weekly.
 
 ## Contents
 
@@ -265,7 +265,7 @@ Hyperliquid's own test network, with test funds.
 
 APIs and files. MCP servers are listed above.
 
-**Start here** (free to try, no key, no account, never touches funds): [Aperiodic](#entry-aperiodic), [DefiLlama](#entry-defillama), [Vike Data API](#entry-vike-data-api).
+**Start here** (free to try, no key, no account, never touches funds): [Aperiodic](#entry-aperiodic), [DefiLlama](#entry-defillama), [hip3-oracle-guard](#entry-hip3-oracle-guard), [Vike Data API](#entry-vike-data-api).
 
 - <a id="entry-0xarchive"></a>[0xArchive](https://0xarchive.io) - Historical and live Hyperliquid and Lighter market data by REST, WebSocket replay, webhooks and Parquet export, plus a hosted MCP server and a CLI; needs an 0xArchive API key.<br>
   `closed` · `needs: api-key` · `funds: none` · `live: no` · `pay: free-tier`<br>
@@ -282,6 +282,8 @@ APIs and files. MCP servers are listed above.
   `closed` · `needs: nothing` · `funds: none` · `live: no` · `pay: free-tier`
 - <a id="entry-dune"></a>[Dune](https://dune.com/blockchains/hyperevm) - HyperEVM tables you can query with SQL, and through the Dune API with an API key.<br>
   `closed` · `needs: api-key` · `funds: none` · `live: no` · `pay: free-tier`
+- <a id="entry-hip3-oracle-guard"></a>[hip3-oracle-guard](https://github.com/imokokok/hip3-oracle-guard) - Read-only monitor of HIP-3 deployer oracles: every 30 minutes it grades each market's oracle price for deviation from the mark, weighted by open interest, and publishes the alerts and a permanent incident history as JSONL and RSS an agent can read before trading those markets. Includes a TypeScript guard library that also checks feed staleness; no key or account.<br>
+  `MIT` · `needs: nothing` · `funds: none` · `live: no` · `pay: free`
 - <a id="entry-hydromancer"></a>[Hydromancer](https://hydromancer.xyz) - REST and WebSocket data API with L2 and L4 order book feeds, historical data and an explorer, listed in the official Builder Tools; needs an API key.<br>
   `closed` · `needs: api-key` · `funds: none` · `live: no` · `pay: paid`
 - <a id="entry-hypedexer"></a>[HypeDexer](https://hypedexer.com) - Data and node services from validator Enigma: indexed fills history, archive RPC, live streams, node peering and an MCP server with tools over the archive; needs a free API key.<br>
@@ -309,7 +311,7 @@ Libraries and command lines that an agent, or code it writes, uses to call Hyper
 ### Multi-language
 
 - <a id="entry-ccxt"></a>[CCXT](https://github.com/ccxt/ccxt) - Unified exchange library for JavaScript, TypeScript, Python, C#, PHP, Go, Java and Rust, with a Hyperliquid integration named in the official API docs.<br>
-  `MIT` · `needs: wallet-key` · `funds: you` · `simulate: testnet` · `live: auto` · `pay: free, trade-fee, referral` · code read at [a3b351f](https://github.com/ccxt/ccxt/tree/a3b351fc84702147e79d27444c484de9ea382e3e)
+  `MIT` · `needs: wallet-key` · `funds: you` · `simulate: testnet` · `live: auto` · `pay: free, trade-fee, referral` · code read at [7b05b5a](https://github.com/ccxt/ccxt/tree/7b05b5a7a4e2071a612d711d8ee785300cc98921)
 - <a id="entry-quicknode-hyperliquid-sdk"></a>[QuickNode hyperliquid-sdk](https://github.com/quiknode-labs/hyperliquid-sdk) - Community SDKs from QuickNode for Python, TypeScript, Rust and Go with one-call orders and HIP-3 and HIP-4 support; reads work on the public API, while order placement uses a QuickNode endpoint.<br>
   `MIT` · `needs: wallet-key` · `funds: you` · `live: auto` · `pay: free, trade-fee` · code read at [f6713ff](https://github.com/quiknode-labs/hyperliquid-sdk/tree/f6713ffeec6ac159a2006cef88a7b2be43694ee7)
 
@@ -372,7 +374,7 @@ Code-first frameworks with stated Hyperliquid support.
 - <a id="entry-freqtrade"></a>[freqtrade](https://github.com/freqtrade/freqtrade) - Python bot framework with backtesting, hyperopt and Telegram or web UI control; trades Hyperliquid spot and futures through an API wallet, per its exchange notes.<br>
   `GPL-3.0` · `needs: wallet-key` · `funds: you` · `simulate: backtest, forward` · `live: auto` · `pay: free, trade-fee, referral` · code read at [6aba297](https://github.com/freqtrade/freqtrade/tree/6aba2974846362a729021d053a48f0366fbfd50f)
 - <a id="entry-hummingbot"></a>[Hummingbot](https://github.com/hummingbot/hummingbot) - Market-making and algo trading framework with Hyperliquid spot and perpetual connectors, including HIP-3 markets, vaults and paper trading.<br>
-  `Apache-2.0` · `needs: wallet-key` · `funds: you` · `simulate: forward` · `live: auto` · `pay: free` · code read at [3351ada](https://github.com/hummingbot/hummingbot/tree/3351adad0a09f6a57a202219d3e52fe794672421)
+  `Apache-2.0` · `needs: wallet-key` · `funds: you` · `simulate: backtest, forward, testnet` · `live: auto` · `pay: free` · code read at [3351ada](https://github.com/hummingbot/hummingbot/tree/3351adad0a09f6a57a202219d3e52fe794672421)
 - <a id="entry-jesse"></a>[Jesse](https://github.com/jesse-ai/jesse) - Python framework for researching, backtesting, paper and live trading strategies, with a local MCP server for AI assistants and Hyperliquid on its live trading list.<br>
   `MIT` · `needs: wallet-key` · `funds: you` · `simulate: backtest, forward` · `live: auto` · `pay: free-tier` · code read at [58ff14f](https://github.com/jesse-ai/jesse/tree/58ff14ff58ba691b0733601f26a9b0e1f4f0e7d8)
 - <a id="entry-nautilustrader"></a>[NautilusTrader](https://github.com/nautechsystems/nautilus_trader) - Event-driven trading engine in Rust with Python bindings, whose Hyperliquid adapter covers live market data, order execution and testnet.<br>
@@ -380,7 +382,7 @@ Code-first frameworks with stated Hyperliquid support.
 - <a id="entry-octobot"></a>[OctoBot](https://github.com/Drakkar-Software/OctoBot) - Bot for grid, DCA, AI and TradingView strategies with backtesting and paper trading; trades Hyperliquid spot through its REST and WebSocket APIs.<br>
   `GPL-3.0` · `needs: wallet-key` · `funds: you` · `simulate: backtest, forward` · `live: auto` · `pay: free, trade-fee, referral` · code read at [fe09c95](https://github.com/Drakkar-Software/OctoBot/tree/fe09c9585519a41b420329ebe71bf867c64e8f32)
 - <a id="entry-passivbot"></a>[Passivbot](https://github.com/enarjord/passivbot) - Perpetual futures bot in Python and Rust that manages resting limit orders, with a backtester and optimizer; supports Hyperliquid.<br>
-  `Unlicense` · `needs: wallet-key` · `funds: you` · `simulate: backtest` · `live: auto` · `pay: free, trade-fee, referral` · code read at [ac1335e](https://github.com/enarjord/passivbot/tree/ac1335e7dad9163fd4ab6609cd92e7db8d81180f)
+  `Unlicense` · `needs: wallet-key` · `funds: you` · `simulate: backtest` · `live: auto` · `pay: free, trade-fee, referral` · code read at [0e94bcf](https://github.com/enarjord/passivbot/tree/0e94bcf4ab7c011d4c3aa9b1d20bd6deb28740fa)
 
 ## Infrastructure
 

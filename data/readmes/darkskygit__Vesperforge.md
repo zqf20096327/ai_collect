@@ -306,7 +306,16 @@ oMLX Lightning).
 | Qwen3.8-27B | GGUF (`Q4_0`) | 64K | 4 | Vesperforge | 325.0 | 18.3 (18.3) | 865.8 | 838.1 / 838.1 | 40.1 |
 <!-- /benchmarks:m5-pro-text -->
 
-### Image generation (M5 Ultra, M5 Max and M5 Pro)
+### Apple M6 (16 GiB): language models
+
+<!-- benchmarks:m6-text -->
+| Model | Format | Ctx | W | Runtime | Prefill tok/s | TG tok/s | E2E s | TTFT s | Memory GiB |
+| --- | --- | --- | --: | --- | --: | --: | --: | --: | --: |
+| Qwen3.8-27B | SafeTensors | 16K | 1 | Vesperforge | 297.8 | 14.0 (14.0) | 63.8 | 54.7 | 10.2 |
+| Qwen3.8-27B | SafeTensors | 16K | 1 | oMLX `0.8.7` | 99.0 | 13.8 | 173.7 | 164.5 | 12.1 |
+<!-- /benchmarks:m6-text -->
+
+### Image generation (M5 Ultra, M5 Max, M5 Pro and M6)
 
 <!-- benchmarks:images -->
 | Host | Model | Format | Size | W | Runtime | s/image | Memory GiB |
@@ -350,9 +359,10 @@ oMLX Lightning).
 | M5 Pro (64 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 189.3 | 8.0 |
 | M5 Pro (64 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 230.6 | 15.9 |
 | M5 Pro (64 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | `mflux 0.24.0` (`BF16`) | 255.5 | 25.4 |
-| M6 (16 GiB) | Anima Turbo, 10 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 12.3 | 4.5 |
+| M6 (16 GiB) | Krea 2 Turbo, 8 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 50.0 | 8.6 |
+| M6 (16 GiB) | Anima Turbo, 10 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 12.1 | 4.5 |
 | M6 (16 GiB) | Anima Turbo, 10 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 157.4 | 7.7 |
-| M6 (16 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 67.8 | 4.6 |
+| M6 (16 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 68.7 | 4.5 |
 | M6 (16 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 263.0 | 7.8 |
 <!-- /benchmarks:images -->
 
@@ -560,7 +570,7 @@ Conference-4 `W8A8` `int8_convrot` weights) with `--t5-tokenizer`,
 `--lora path[:scale]` adapters targeting both DiT blocks and `llm_adapter`.
 A `Krea 2` root accepts either Diffusers directories or single-file /
 `split_files/` `.safetensors` checkpoints (`BF16`, Conference-4 `W8A8`
-`int8_convrot`, scaled `F8_E4M3`, or `MXFP4` DiT weights for Raw and Turbo variants) with `--variant raw|turbo`,
+`int8_convrot`, scaled `F8_E4M3`, `MXFP4`, or `NVFP4` DiT weights for Raw and Turbo variants) with `--variant raw|turbo`,
 `--sampler euler|er_sde`, unified `--cfg >= 1.0` (mapped to Krea guidance
 `cfg - 1.0`), and `--lora path[:scale]` adapters. `--transformer`,
 `--text-encoder`, `--tokenizer`, `--t5-tokenizer` and `--vae` override single

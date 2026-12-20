@@ -27,7 +27,7 @@ In-chat approvals, questions, and input requests keep their actions compact; err
 
 When Hermes supplies edit previews, completed replies show a changes card with expandable file diffs. These previews can omit files or lines and are not a complete working-tree diff.
 
-While browsing chat history, prepared messages appear in order as they become ready, keeping the current reading position stable.
+While browsing chat history, prepared messages appear in order as they become ready. Your reading position stays in place as long code blocks come into view.
 Split and detached chats share one main-thread budget for preparing Markdown history.
 Completed replies reuse attachment splits prepared for nearby history.
 
@@ -415,6 +415,9 @@ Herm uses one shared workspace design across every custom skin: consistent navig
 content hierarchy, spacing, actions, and macOS system font. Skins apply their colors,
 geometry, materials, and motion on top. Liquid Glass is the default presentation;
 its light appearance lets more of the backdrop show through while retaining readable text.
+The Skins gallery previews the sidebar, selected destination, primary action,
+switch, and Bot faces together. Retro uses navy selections, Pixel uses pink,
+and Phosphor uses green. Chat rows keep status colors visible inside a matching outline.
 Action buttons keep distinct corners even on rounded skins. In GitHub, repository
 facts and pull request checks wrap when you narrow the pane.
 See [the design specification](DESIGN.md) and [UI refinement audit](docs/ui-foundation-audit.md).
@@ -578,6 +581,9 @@ visible as you resize them. Session rows stay visible while scrolling, and live 
 keep their place above the composer. The session title uses the available header space,
 with actions inside the conversation pane; the inspector's tabs extend to the top of its own pane.
 Visible status and loading animations continue during scrolling.
+Use Space or Return to toggle a focused collapsible section header. In Timeline,
+clear the search inline and continue typing in the same field.
+In a narrow plan preview, look for **Remove from rail** in the file menu.
 With several chats open side by side, ongoing replies collect text while you
 scroll and show the latest text when the gesture settles. Other windows keep updating.
 Focusing an open column keeps each chat’s reading position. Open tabs keep their
@@ -606,7 +612,8 @@ picker lists every visible bot under its gateway name. To start a chat from
 **All gateways**, click **New chat**, choose a gateway, then search for or
 select a bot on that gateway. Changing gateways keeps the
 sidebar header in place and does not switch the open chat. The sidebar stacks enabled session sections below
-search for the current scope.
+search for the current scope. Click a section title or press Space or Return
+when it has focus to expand or collapse it.
 Brief activity banners beside Chats search lead with a status icon, followed by
 the bot's avatar and name. They show running, finished, waiting for input,
 approval, and clarification.
@@ -687,6 +694,11 @@ Voice runs while the Talk tab shows. Choose **Conversation** from the inspector�
 Opening the inspector in the floating desktop panel keeps the conversation visible beside it, with the inspector tab row matching the chat header. The three panes default to roughly 25% list, 40% conversation, and 35% inspector, with adjustable dividers and minimum readable widths.
 
 Each Terminal inspector tab owns one shell; open another Terminal tab for a separate shell. Terminal options use a vertical-dots menu beside Previews.
+In a local terminal, choose **Copy saved command** from that menu to copy a
+terminal command from Workspace actions without running it. To open a web link
+in the current chat’s Browser, select the URL, right-click and choose **Open in Herm**.
+In a local, SSH or gateway terminal, select output and choose **Attach to chat**
+to add it to your draft without sending it.
 
 The session rail shows beside the transcript and composer by default; use the
 stacked-cards **Hide session rail** button beside Conversation actions to hide it. The rail and its toggle hide
@@ -698,6 +710,13 @@ The card is titled **Session overview** when no repository is selected.
 Its sections summarize pending questions and approvals, the session task plan,
 delegated subagents, workspace checkpoints (with diff and a confirmed restore),
 outputs, pinned messages, and the current workspace alongside Changes and PRs.
+Expand **Changes** to see staged edits labelled alongside working tree edits.
+With eight or more rows, filter by path or a renamed file’s previous name. Press Escape to clear the filter.
+Collapsed sections flag missing plan files, failed output or pin refreshes, and unavailable PR details.
+**Needs attention** stays first. Automatic order puts active tasks and running subagents next.
+Open the rail’s **…** menu to **Collapse all** or **Reorder sections**. Use the arrows and
+choose **Done** to save your order for all chats on this Mac. **Restore automatic order**
+returns to activity-based ordering. Expand **Workspace** to copy the full path or branch name.
 Subagents show identity and status in the rail. Live status wins, and nonterminal
 history without live evidence is shown as status not current. Click a worker or
 **Open work journal** to open the on-demand **Subagents** tab. It does not appear in
@@ -792,7 +811,7 @@ unavailable items, and links to anchors or subpages retain the browser fallback.
 - Visible reply text stays on screen when the final streaming batch is still being prepared at completion.
 - **Image previews** preserve their original proportions without square padding, so wide and tall screenshots fill their intended thumbnail size. Click a local image to open the full preview. Remote images from other than known static hosts ask you to load the preview.
 - **Website links** show an inline favicon beside their underlined label. GitHub links use a bundled, theme-aware mark; bare PR and issue URLs display as `PR #123` or `Issue #123`. Other public sites load `/favicon.ico` over HTTPS with a globe fallback.
-- **Working bot**: three diamond tiles light in sequence beneath the avatar as it leans into a hop. Core Animation moves the avatar inside a fixed footprint. Activity changes trigger reaches, tilts, and hops from the current pose and show the current activity icon. New activity rows appear immediately. Bot activity animates in every skin, including E-Ink. Reduce Motion keeps it still.
+- **Working bot**. In chat, the bot looks up while thinking, scans as it searches, taps as it edits, and nods while replying. Its face follows the current step, including approvals, questions and context compression. A completed step gets a brief acknowledgment beside its own icon. The bot moves inside a fixed space so the transcript stays put. Hover over a working bot to see it react without losing its status. Reduce Motion keeps the artwork still.
 - **Running activity** keeps duration text free of shimmer. Approximate elapsed labels update when their displayed second, minute, or hour changes. New tool rows fade in without animating the transcript's layout. The native highlight keeps moving while scrolling and is hidden under Reduce Motion or motion-free themes. Running and completed tool durations align at the right end of each chat activity row.
 - **Workspace resizing** moves pane bounds with the pointer and reflows content at a lower rate during the drag. Chat history prepares larger batches ahead of the scroll so a read position needs fewer mount and anchor corrections. Long Markdown replies reuse their ready-to-display sections across nearby scroll positions, and cached history frames are assembled in small slices. File review and GitHub refreshes stay in the panes that show them.
 - **Completed activity** starts expanded when the response has no text or images; the activity disclosure can still be toggled.
@@ -868,6 +887,10 @@ or **Show chat list** in the Tiles header to return to List. **Settings → Chat
 view** chooses which layout the Chats rail button opens. Tiles cover every bot's
 loaded sessions that need attention or review or are in progress, with no bot picker;
 with several bots each tile shows its bot avatar and name. It is not a complete historical archive.
+With multiple gateways, use the picker beside **Chats** to switch boards.
+Tiles follows the sidebar gateway selection and defaults to the primary gateway
+when the sidebar shows all. Remote tiles and **New chat** open directly in the
+selected gateway’s workspace. The sheet controls below apply to the primary gateway.
 Opening a tile from another bot switches to that bot.
 Opening a tile shows its cached transcript when available, including the currently open
 conversation while it refreshes; actions become available after the session resumes.
@@ -880,7 +903,10 @@ by project or search titles and previews. Settled chats remain available in the 
 Large boards prepare updates and search results
 in the background, keeping the previous tiles available while results load.
 
-Tiles lead with the chat title and age, followed by a compact line for status, bot and project;
+Use the single check on a review tile to mark just that chat as read. If no
+chats match, **Clear filters** resets the search, project and status together.
+
+Tiles show the bot, project, status and age above a full-width title;
 project folder icons use the same colors as the session list. Each tile shows
 a readable preview of the most recent saved reply (read from the latest eight
 messages without activating the session). Click anywhere on a tile to open its chat.
@@ -978,10 +1004,4 @@ The voice stage keeps worktree details out of the conversation view.
 - **Earlier spoken replies:** complete prose sentences begin synthesis while Hermes is still generating. The final response drains only the remaining text; cutting in or changing sessions discards queued speech. Structured output waits for completion so partial markup is not read aloud.
 - **Conversation-focused requests:** voice uses a compact spoken-response instruction instead of the visual UI catalog, asks for concise replies, and encourages available background delegation for substantial work. Hermes still owns tools, persona, memory, and approvals; delegation depends on its configured capabilities.
 - **Background completion announcements:** active-session task and subagent completions are spoken once, after the current reply or in a quiet microphone gap. They do not replace approval questions or speech already in progress.
-- **Quick voice settings:** Open **Voice** from the rail’s gear menu to switch conversation voices, choose and preview a local voice, or adjust speaking speed. Install Kokoro or download Smart turn detection from the same menu. Natural suggests Kokoro for conversational English on supported Macs. Recognizer, language, wake word, acknowledgments, announcements, and activity cards are available there too.
-- **Liquid Glass voice notch:** The open voice stage is translucent below the black camera housing, with one grouped set of call controls. It uses native Liquid Glass on macOS 26 and honors Reduce Transparency.
-- **Voice settings layout:** Preference rows have extra space around their dividers to keep longer descriptions readable.
-- **Voice model controls:** Settings → Voice exposes Hermes’ voice conversation provider, model, and reasoning effort. These affect subsequent spoken turns without replacing the main chat model. A faster configured model or lower reasoning effort can reduce model latency; provider audio latency still applies.
-- **Smart turn detection:** Herm downloads the local model automatically at launch. Settings → Voice shows progress, and Cancel or Remove keeps it off until you choose Download.
-- **Continuous conversation** with local speech recognition, voice activity detection, and Hermes-configured speech synthesis. Local recognition starts without waiting for backend recorder checks; Hermes' session recorder is used when local transcription is unavailable. Recognized requests submit after speech stops, including in a noisy room. Herm waits about two seconds after you stop speaking before committing a conversation turn and waits longer when your words trail off. This does not shorten Hermes model or synthesis latency.
-- Voice belongs only to the session where you activate it. In Talk, switching conversations or leaving Voice mode stops capture and playback, including delayed audio that finishes synthesizing afterward. The always-on wake listener skips smart-turn analysis until a call is listening for a request. Spoken requests and reply voices stay with that conversation's Bot profile. Playback returns to listening w
+- **Quick voice settings:** Open **Voice** from

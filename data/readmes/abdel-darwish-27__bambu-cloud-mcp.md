@@ -17,9 +17,11 @@ Find a model on MakerWorld, check how it will print, slice it with your Bambu St
 
 ## Quick start
 
-On **Linux**, install Bambu Studio from Flathub and sign in ([tested versions](#compatibility)). You’ll also need Node.js 18+, `make`, `g++`, `curl`, `unzip`, `ffmpeg`, and Python 3 with Pillow.
+On **Linux**, install Bambu Studio from Flathub and sign in ([tested versions](#compatibility)). You’ll also need Node.js 18+, `make`, `g++`, `curl`, `ffmpeg`, and Python 3 with Pillow.
 
 A standalone Bambu Studio (AppImage or native install) also works: it is used when `bambu-studio` is on your `PATH` and either `flatpak` is absent or Bambu Studio is not installed as a Flatpak. Override detection with `BAMBU_STUDIO_BIN` (binary), `BAMBU_STUDIO_CONFIG` (config folder, default `~/.config/BambuStudio`) and `BAMBU_STUDIO_RESOURCES` (resources folder with `cert/slicer_base64.cer`; extracted automatically from an AppImage). `setup:signing` (pause, resume and stop in cloud mode) still needs the Flatpak.
+
+On **Windows**, install Bambu Studio with the official installer and sign in once. The server finds `bambu-studio.exe` under `Program Files\Bambu Studio` (or `%LOCALAPPDATA%\Programs`, or on `PATH`) and uses `%APPDATA%\BambuStudio` for presets; the same `BAMBU_STUDIO_*` overrides apply. Install Node.js 18+, Python 3 from python.org with Pillow and shapely (or point `BAMBU_PYTHON` at `python.exe`), and `ffmpeg`. Run the preset export as `python scripts\export-presets.py`. `bambu-studio.exe` is a GUI program, so slicing reports through its exit code and `result.json` rather than console output.
 
 ```bash
 git clone https://github.com/abdel-darwish-27/bambu-cloud-mcp.git
@@ -38,6 +40,20 @@ Use `add_printer` with the IP, LAN access code and serial from the printer scree
 - **Slice with your presets:** run `python3 scripts/export-presets.py --list` to see available presets, then export your machine, process and filament presets.
 - **Download from MakerWorld:** run `npm run login` to sign in. Your token is stored locally.
 - **Pause, resume and stop in cloud mode:** see [command signing](signing/README.md) for the separate Linux setup and limitations. Handy and the printer screen still work independently.
+
+### Checking a Mac installation
+
+Close Studio first. After building, run `BAMBU_STUDIO_SLICE_SMOKE=1 node --test tests/studio-slice.test.mjs` with Python 3 and Pillow available. This opt-in test runs the actual Studio CLI via `slice_for_print`. It exports bundled X1 Carbon presets into a temporary home, slices a generated box, verifies the 3MF and toolpath preview, then removes the test files. No printer configuration is needed. To enforce offline operation, block network access for the test process and its children.
+
+Run `./agent/bambu_agent --check-plugin` to load the installed Mac networking library and report its version. The check exits before creating the agent, signing in or starting printer discovery. For a custom configuration folder, pass `BAMBU_CFG` to this standalone helper. See [Mac preflight](docs/mac-preflight.md) for the separate sandboxed version probe and 3MF checks.
+
+The Mac agent is experimental and disabled by default. Setting `BAMBU_MAC_AGENT=1` in the server environment opts in to the Studio networking plugin, which can contact Bambu's cloud and control printers. Leave it unset for discovery and slicing. The server still honours `BAMBU_TRANSPORT=lan`. A successful plugin check alone tells you nothing about live print submission or Handy notifications.
+
+### Windows (experimental)
+
+Build the helpers with `npm run build:agent:win` (instead of `build:agent`, which needs `make`). It uses MSVC (x64, `/MD`, Release, matching Bambu Studio) from the Visual Studio 2022 C++ build tools, found through `vswhere`. `agent\bambu_agent.exe --check-plugin` loads `%APPDATA%\BambuStudio\plugins\bambu_networking.dll` and prints its version without signing in.
+
+Like the Mac agent, the Windows agent stays off until you set `BAMBU_WIN_AGENT=1`; it then uses Studio's own login for cloud features such as `print_history`. Cloud HTTPS works without `SSL_CERT_FILE` on Windows. The helpers load the plugin's DLLs only from the plugins folder and System32; `--check-plugin` also loads `BambuSource.dll` to confirm the camera's DLLs resolve. For camera stills on Windows use `source=preview` on the X2D: the Windows plugin answers this server's live-video request with "The specified resource is forbidden", so the live path falls back to LAN Only Liveview (RTSPS) or SD recordings. Pause, resume and stop in cloud mode aren't available on Windows (`setup:signing` is Linux-only); use LAN mode for those. Running npm test on Windows needs openssl on PATH (Git for Windows provides it).
 
 ## From model to print
 
@@ -178,6 +194,8 @@ Remove the two settings to restore normal camera selection. The adapters only su
 | --- | --- | --- |
 | 2.08.02 (Linux, Flathub) | Verified | Verified |
 | 2.09.02 (Linux, Flathub) | Status, slicing, previews and SD camera stills work (community, H2C); `print_file` and the live camera untested | `setup:signing` can't find the key yet ([#41](https://github.com/abdel-darwish-27/bambu-cloud-mcp/issues/41)) |
+| 2.09.02 (Linux, standalone AppImage) | Status, slicing, previews, print history and live camera work (community, X2D); `print_file` untested | Not available: `setup:signing` needs the Flatpak |
+| 2.09.02 (Windows 11, installer) | Status, slicing, previews, print history (with `BAMBU_WIN_AGENT=1`) and the X2D LAN preview work (X2D); the plugin refuses live video (403); `print_file` untested | Not available: `setup:signing` needs the Linux Flatpak |
 
 If you rely on pause, resume and stop, hold Studio at 2.08.02 for now: `flatpak update --commit=68a634d4d733ce7acf79009095db6f7ca76625f0eb810eef1e92dc7adeba7852 com.bambulab.BambuStudio`, then `flatpak mask com.bambulab.BambuStudio`. Signing files you already made are kept in `~/.bambu-mcp/signing`, but haven't been tested with 2.09 yet.
 

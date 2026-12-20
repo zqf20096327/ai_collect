@@ -11,10 +11,11 @@ The published S5 recipe measured **254.7 tok/s** across four short prompts (medi
 
 ## [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/)
 
-llama.cpp / ROCm HIP · Unsloth UD-Q4_K_XL · linear DFlash2 · Q8_0 KV · 500,000-token window.
-Visible decode on short English prompts: **134.8 tok/s** on a Python task, **77.6** on a technical explanation and **47.2** on a story. The window was allocated, not filled.
+**Custom inference infrastructure by enigmalabz**, built on [Kazuho Oku’s Citri](https://github.com/kazuho/citri-museglimmer15-rx7900xtx). Our patches and serving configuration fit batch 512 and a 500,000-token window on one 24 GB card with Unsloth UD-Q4_K_XL and DFlash2.
 
-[Build and run Glimmer](muse-glimmer-1.5-30b/README.md) · [Raw results](muse-glimmer-1.5-30b/results.jsonl)
+**HIP → our Citri setup: 88.71 → 118.50 visible tok/s (+33.6%)** including prefill and reasoning across three short English tasks. Same GGUFs, different KV and outputs. [What we changed](muse-glimmer-1.5-30b/README.md#our-custom-inference-infrastructure)
+
+[Build and run Glimmer](muse-glimmer-1.5-30b/) · [English results](muse-glimmer-1.5-30b/README.md#english-chat-results) · [Raw comparison](muse-glimmer-1.5-30b/citri/launchers.jsonl)
 
 These are different workloads and timing methods, not a head-to-head ranking. Check the context limit in your client too. Neither setup requires overclocking or power tuning.
 

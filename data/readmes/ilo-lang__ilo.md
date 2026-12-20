@@ -4,7 +4,7 @@
 
 > Experimental pre 1.0 language, expect breaking changes. See [STABILITY.md](./STABILITY.md) for what's stable vs in-flight. Open-sourced February 2026.
 
-[![CI](https://github.com/ilo-lang/ilo/actions/workflows/rust.yml/badge.svg)](https://github.com/ilo-lang/ilo/actions/workflows/rust.yml)  [![codecov](https://codecov.io/gh/ilo-lang/ilo/graph/badge.svg?token=4W1SWFLXNW)](https://codecov.io/gh/ilo-lang/ilo)  [![crates.io](https://img.shields.io/crates/v/ilo)](https://crates.io/crates/ilo)  [![npm](https://img.shields.io/npm/v/ilo-lang)](https://www.npmjs.com/package/ilo-lang)  [![pi](https://img.shields.io/npm/v/pi-ilo-lang?label=pi)](https://www.npmjs.com/package/pi-ilo-lang)  [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-orange)](https://github.com/ilo-lang/ilo#agent-specific-install)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/ilo-lang/ilo/actions/workflows/rust.yml/badge.svg)](https://github.com/ilo-lang/ilo/actions/workflows/rust.yml)  [![codecov](https://codecov.io/gh/ilo-lang/ilo/graph/badge.svg?token=4W1SWFLXNW)](https://codecov.io/gh/ilo-lang/ilo)  [![crates.io](https://img.shields.io/crates/v/ilo)](https://crates.io/crates/ilo)  [![npm](https://img.shields.io/npm/v/@danieljohnmorris/ilo-lang)](https://www.npmjs.com/package/@danieljohnmorris/ilo-lang)  [![pi](https://img.shields.io/npm/v/@danieljohnmorris/pi-ilo-lang?label=pi)](https://www.npmjs.com/package/@danieljohnmorris/pi-ilo-lang)  [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-orange)](https://github.com/ilo-lang/ilo#agent-specific-install)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ```
 Python                                    ilo
@@ -14,10 +14,10 @@ def total(price, quantity, rate):          tot p:n q:n r:n>n;s=*p q;t=*s r;+s t
     tax = sub * rate
     return sub + tax
 
-4 lines, 30 tokens, 90 chars              1 line, 10 tokens, 20 chars
+4 lines, 27 tokens, 102 chars             1 line, 20 tokens, 36 chars
 ```
 
-**0.33× the tokens. 0.22× the characters. Same semantics. Type-verified before execution.**
+**0.74× the tokens and 0.35× the characters on a 4-line function (up to 0.33× tokens on full multi-function modules). Type-verified before execution.**
 
 ## Why
 
@@ -55,10 +55,10 @@ Same checksum verification as the Unix installer. Source: [`scripts/install/inst
 <summary>npm (any platform with Node 20+)</summary>
 
 ```bash
-npm i -g ilo-lang
+npm i -g @danieljohnmorris/ilo-lang
 
 # or run without installing
-npx ilo-lang 'dbl x:n>n;*x 2' 5
+npx @danieljohnmorris/ilo-lang 'dbl x:n>n;*x 2' 5
 ```
 
 > WASM mode: interpreter only. HTTP builtins (`get`, `$`, `post`) require the native binary.
@@ -184,25 +184,24 @@ cls sp:n>t;>=sp 1000 "gold";>=sp 500 "silver";"bronze"
 
 **Pipes** - left-to-right composition:
 ```
-run x:n>n;x>>dbl>>inc
+pipe-demo x:n>n;x>>dbl>>inc
 ```
 
-**Data pipeline** - fetch, parse, filter, sum:
+**Data pipeline** - parse, filter, sum:
 ```
-fetch url:t>R ? t;r=($!url);rdb! r "json"
-proc rows:L ?>n;clean=flt pos rows;sum clean
-pos x:?>b;>x 0
+pos x:n>b;>x 0
+proc rows:L n>n;rows>>flt pos>>sum
 ```
 
 **Sum types** - discriminated unions with exhaustive matching:
 ```
 type Shape = Circle n | Rect n n
-area s:Shape>n;Circle r=s;*r r  Rect w h=s;*w h
+area s:Shape>n;?s{Circle r:*r r;Rect w h:*w h}
 ```
 
 **defer / errdefer** - guaranteed cleanup regardless of exit path:
 ```
-open-file path:t>R t;f=open! path;defer close f;read! f
+read-note path:t>R t t /fs /io;defer prnt "done";rd path
 ```
 
 **Auto-unwrap `!`** - eliminates Result matching:
@@ -313,6 +312,7 @@ Per-call time (ns) across 8 micro-benchmarks. Lower is better. [Full results →
 3. **Self-contained** - each function declares its deps; no globals, no ambient state
 4. **Language-agnostic** - structural tokens (`@`, `>`, `?`, `^`, `~`, `!`, `$`) over English words
 5. **Graph-reducible** - load only the relevant subgraph per task
+6. **Structured compiler-to-agent surface** - machine-readable JSON diagnostics, typed fix plans, and signed receipts by default
 
 See the [manifesto](https://ilo-lang.ai/docs/manifesto/) for full rationale.
 

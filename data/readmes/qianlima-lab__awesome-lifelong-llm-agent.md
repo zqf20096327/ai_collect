@@ -72,6 +72,7 @@ Welcome to the repository accompanying our survey paper on **Lifelong Learning o
 ### Parametric Memory
 |Title|Venue|Date|
 |:---|:---|:---|
+|[20,000 facts learned one after another inside a 7B model's weights: answers, LLM-judge verdicts and scripts (ZsRE, Qwen2.5-7B-Instruct)](https://doi.org/10.5281/zenodo.25370389)|Zenodo|2026-12|
 |[ELDER: Enhancing Lifelong Model Editing with Mixture-of-LoRA](https://arxiv.org/pdf/2408.11869)|arXiv|2024-08|
 |[WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models](https://arxiv.org/pdf/2405.14768)|NeurIPS|2024-05|
 |[WilKE: Wise-Layer Knowledge Editor for Lifelong Knowledge Editing](https://arxiv.org/pdf/2402.10987)|ACL|2024-02|
@@ -121,6 +122,7 @@ Welcome to the repository accompanying our survey paper on **Lifelong Learning o
 #### Retrieval from Episodic memory
 |Title|Venue|Date|
 |:---|:---|:---|
+|[EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/abs/2612.26268)|arXiv|2026-12|
 |[VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs](https://arxiv.org/pdf/2406.14596)|arXiv|2024-06|
 |[Large Language Models as Tool Makers](https://arxiv.org/pdf/2305.17126)|ICLR|2023-05|
 |[On the Tool Manipulation Capability of Open-source Large Language Models](https://arxiv.org/pdf/2305.16504)|arXiv|2023-05|

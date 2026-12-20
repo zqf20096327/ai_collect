@@ -57,6 +57,24 @@
 
 <br>
 
+## Controlled verification across four public datasets
+
+| Dataset | Checks | Correct automatic decisions | Incorrect automatic decisions | Sent to review | Median latency |
+|---|---:|---:|---:|---:|---:|
+| SEC | 1,000,000 | 382,260 | 0 | 617,740 | 0.164 ms |
+| Public Jira | 200,000 | 128,000 | 0 | 72,000 | 0.170 ms |
+| NYC 311 | 200,000 | 128,000 | 0 | 72,000 | 0.259 ms |
+| FinQA | 1,344 | 1,344 | 0 | 0 | 0.102 ms |
+
+> **Sources and sampling.** [SEC](https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets) uses ten variants of each of 100,000 calculations from 79,241 annual 10-K and quarterly 10-Q filings in the U.S. Securities and Exchange Commission’s financial statement datasets.
+> [Public Jira](https://doi.org/10.5281/zenodo.15719919) uses one claim per issue from 50,000 tickets each in the Apache, Jira, Mojang and Red Hat collections of *The Public Jira Dataset*.
+> [NYC 311](https://data.cityofnewyork.us/d/erm2-nwe9) uses one claim per closed service request from New York City’s open data portal, sampled in January and July of 2021–2025.
+> [FinQA](https://github.com/czyssrs/FinQA) uses four candidate answers per question for 336 single-step financial report questions from the development and test splits, with the operation and operands supplied.
+
+These checks use controlled claims and reference decisions. Only PASS and FAIL count as automatic decisions. REVIEW includes missing evidence and unsupported wording. The results describe these test cases and do not estimate accuracy on unrestricted model output.
+
+[Benchmark methodology and limitations](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARKS.md#how-to-interpret-the-710-results)
+
 ## Quick start
 
 Python 3.10 or later. The base package runs locally without a model, API key or additional Python dependencies.
@@ -134,7 +152,11 @@ claims requiring interpretation to a reviewer or a separate judge.
 
 <br>
 
-## Verify a calculation with GroundLens 7.1
+## Verify a calculation with GroundLens 7.1.0
+
+These examples require the 7.1.0 code on this branch. Check the
+[installed version](https://groundlens.readthedocs.io/en/latest/getting-started/installation.html)
+before using the calculation or batch APIs. The package on PyPI can lag behind this branch.
 
 An agent reports an increase of 94. The ledger contains only the two balances.
 Supply the operation and both amounts in the same unit from a trusted source.
@@ -156,7 +178,22 @@ for record in verify_batch(items, policy=policy):
 ```
 
 Only 94 passes. Both alternatives fail. The evidence shows the calculation.
-The caller is responsible for selecting the right rows and operation.
+The caller selects the trusted rows, units and operation. A custom policy can
+map JSON fields, bind a statement to a formula and set decimal rounding.
+See the [service](https://github.com/groundlens-dev/groundlens/blob/main/examples/bindings/service.yaml)
+and [finance](https://github.com/groundlens-dev/groundlens/blob/main/examples/bindings/financial.yaml) examples.
+
+**What if the arithmetic is right but the agent used a subtotal?** Suppose
+revenue is 1,200 USD and costs include 400 USD in direct expenses and 100 USD
+in amortization. If the source lists total costs of only 400 USD, the
+[reconciliation policy](https://github.com/groundlens-dev/groundlens/blob/main/examples/bindings/reconciliation.yaml)
+returns REVIEW for a profit of 800 USD. With the verified total of 500 USD,
+the same answer fails and “Gross profit amounted to 700 USD.” passes.
+
+[Bind the issuer, date and currency](https://github.com/groundlens-dev/groundlens/blob/main/examples/bindings/scoped.yaml)
+from trusted metadata. The optional English grammar covers specific financial
+statements. The application supplies the accounting breakdown.
+
 [See all operations and date examples](https://groundlens.readthedocs.io/en/latest/guides/calculations.html).
 
 A batch checks 1–32 independent drafts under one policy. Python returns signed records in input order.
@@ -244,7 +281,7 @@ Spans and metrics go through the providers your application already configured: 
 <details>
 <summary><b>Claude Code, Codex, Cursor and VS Code</b> · <code>uvx --from "groundlens[mcp]" groundlens mcp</code></summary>
 
-GroundLens 7.1 exposes five read-only tools over stdio. Check one draft with `verify_answer` or up to 32 with `verify_batch`. Preflight an answer policy with `validate_policy`, evaluate a raw trace with `verify_run` or inspect a signed log with `verify_records`. Needs [uv](https://docs.astral.sh/uv/).
+GroundLens 7.1.0 exposes five read-only tools over stdio. Check one draft with `verify_answer` or up to 32 with `verify_batch`. Preflight an answer policy with `validate_policy`, evaluate a raw trace with `verify_run` or inspect a signed log with `verify_records`. Needs [uv](https://docs.astral.sh/uv/).
 
 [Browse the tool schemas on Glama](https://glama.ai/mcp/servers/groundlens-dev/groundlens) for the version Glama last inspected. For the installed version, check the tools your client lists.
 
@@ -255,7 +292,7 @@ In GroundLens 7, call `verify_answer` with `policy="groundlens_fields_v1"`
 for scoped JSON records. Check `has_support` and individual evidence entries
 before acting on a PASS. [Cursor, VS Code and MCP examples](https://groundlens.readthedocs.io/en/latest/guides/mcp-server.html).
 
-- **Claude Code** — the plugin pins its own server version. Check the [plugin configuration](https://github.com/groundlens-dev/groundlens/blob/main/plugins/groundlens/.mcp.json) before relying on 7.1 tools.
+- **Claude Code** — the plugin pins its own server version. Check the [plugin configuration](https://github.com/groundlens-dev/groundlens/blob/main/plugins/groundlens/.mcp.json) before relying on 7.1.0 tools.
 
   ```bash
   claude plugin marketplace add groundlens-dev/groundlens
@@ -326,7 +363,7 @@ Several processes: give each its own chain (`chain="worker-3"`) and verify them 
 
 ## LLM-as-a-judge
 
-The exact checks can flag incorrect figures, arithmetic errors, mismatched entities and unexpected units. They cannot catch a real figure taken from the wrong row of the right table, or a sentence the passages never say. For that you connect a model that reads: the **judge**. GroundLens ships no model; you pass the client you already use.
+The exact checks can flag incorrect figures, arithmetic errors, mismatched entities and unexpected units. A reconciliation rule can expose a partial amount used as a total. Deciding which row an unstructured passage refers to may still require a model that reads the text, the **judge**. GroundLens ships no model; you pass the client you already use.
 
 ```python
 import groundlens as gl
@@ -528,13 +565,13 @@ You can contact the developer at javier@groundlens.dev
 
 <br>
 
-## Measured on
+## Historical FinQA baseline
 
-The header reports the **6.0.5 FinQA baseline** under the default policy, without a judge.
+The header shows a separate **6.0.5 FinQA baseline** on model answers under the default policy, without a judge.
 Of 189 answers, 60 were held for review or rejected, including 17 of the 22 wrong answers.
 Five of the 129 answers that passed were wrong. Median verification latency was 10.6 ms.
 The [benchmark report](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARKS.md#605-baseline)
-describes the dataset, labels and uncertainty. These figures predate the 7.1 calculation policy.
+describes the dataset, labels and uncertainty. These figures predate the 7.1.0 calculation policy.
 
 <div align="center">
 

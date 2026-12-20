@@ -38,7 +38,7 @@ By the end of this course, students will be able to:
 |---|---|---|
 | Paper proposal | 10% | 29 Oct (extended from Week 5) |
 | Homework assignments (4 × 5%) | 20% | Weeks 5, 7, 9, 13 (22 Oct, 12 Nov, 26 Nov, 24 Dec) |
-| Project & research paper | 70% | Progress report Week 10 (3 Dec); presentations Weeks 13–14 (slides due 23 Dec); final paper in finals week (date TBA) |
+| Project & research paper | 70% | Progress report Week 10 (3 Dec); **final package** (paper + code + slides + recorded presentation video, one .zip) due **6 Jan 2027, 23:59** |
 
 The weekly practice exercises in the weekly schedule are ungraded; the four graded homework assignments each cover a block of weeks (HW1: Weeks 1–4, HW2: Weeks 5–6, HW3: Weeks 7–8, HW4: Weeks 9–12). All deadlines are 23:59 Turkey time on the date shown. The project is an original research study on transformers, LLMs and their applications, written up as a research paper; see the [project guidelines and proposal rubric](https://github.com/hemekci/AIE640#final-project-guidelines).
 
@@ -273,33 +273,28 @@ Each chapter folder follows the same pattern:
 
 ---
 
-### Week 13: Student Project Presentations I
+### Week 13: No Class (24 December)
 
-**Topic:** Final Project Presentations – Session 1
-**Content:**
-- Student presentations of final projects (Groups 1–4)
-- Peer review and feedback
-- Discussion of implementation challenges
-- Q&A and technical discussions
+**No class on Thursday, 24 December 2026.** Use the time to work on your project:
+- Implementation, evaluation and writing
+- Preparing the recorded presentation and the final package
 
-**Deliverable:** Final project presentations (Groups 1–4)
-**Due:** [HW4](https://github.com/hemekci/AIE640/tree/main/Homeworks/HW4-adapt-the-model) (covers Weeks 9–12) — 24 Dec, 23:59 · Presentation slides (all groups) — 23 Dec, 23:59
+**Due:** [HW4](https://github.com/hemekci/AIE640/tree/main/Homeworks/HW4-adapt-the-model) (covers Weeks 9–12) — 24 Dec, 23:59
+
+**Presentations are recorded, not given in class.** Each group submits a recorded presentation video (expected to be around 100 MB) inside its final package; see [Final Package](#final-package) below.
 
 ---
 
-### Week 14: Student Project Presentations II & Course Wrap-up
+### Week 14: Course Wrap-up
 
-**Topic:** Final Project Presentations – Session 2 & Course Summary
+**Topic:** Course Summary
 **Content:**
-- Student presentations of final projects (Groups 5–8)
 - Course retrospective and key learnings
 - Industry trends and future directions
 - Career paths in LLM development
 
 **Deliverable:**
-- Final project presentations (Groups 5–8)
-- Final paper and code: due in finals week
-- Peer evaluation forms
+- Final package (paper + code + slides + presentation video, one .zip): 6 Jan 2027, 23:59
 
 ---
 
@@ -330,22 +325,41 @@ research question; an application alone, or a known model applied to a new datas
 **Deliverables:**
 - Paper proposal (Week 5)
 - Progress report: draft paper with preliminary results (Week 10; graded together with the final paper)
-- Final presentation (Weeks 13–14)
-- Final paper written as a research paper (finals week)
+- Recorded presentation video (in the final package)
+- Final paper written as a research paper (final package, 6 Jan 2027)
 - Complete codebase with documentation
+
+### Final Package
+
+**Due: 6 January 2027 (Wednesday), 23:59**, through the [submission portal](https://yunus.hacettepe.edu.tr/~hakanemekci/submit/) (assignment **FINAL**). Submit **one .zip** per team containing:
+
+- `paper.pdf`: the final research paper
+- `code/`: the complete codebase with a README and run instructions
+- `slides.pdf`: the presentation slides
+- `presentation.mp4` (or another common video format): the recorded presentation, **5 minutes** (expected to be around 100 MB)
+
+### Final package rules
+
+- **One .zip, one grade.** The final package receives a single project grade worth **70% of the course grade**, made up of: final paper & code **50%**, presentation **10%**, progress report **10%** (all percentages of the course grade) (the progress report submitted on 3 Dec is graded together with the package). A missing component scores 0 for its part.
+- **One submission per team.** One member uploads the zip on the portal; the first page of the paper lists every member's name and student number. Every member receives the team's grade. If several members upload, the latest upload from the team is graded.
+- **Latest upload counts.** You may re-upload until the deadline; only the newest file is graded.
+- **Late submission:** 10% per day, up to 3 days (the portal closes on 9 Jan 2027, 23:59); not accepted after that.
+- **Reproducible code:** `code/` must reproduce the main results in the paper. Its README gives the exact setup and run steps (installation to the reported numbers and figures); dependencies are pinned (`requirements.txt` with versions, `uv.lock` or `environment.yml`) and random seeds are fixed. External data or weights: give the download link and where to put them; no hard-coded local paths, no API keys.
+- **Size:** at most 200 MB for the whole zip (video included). Do not include datasets or model weights; give a link and the download/run instructions in the code README.
+- **Video length and size:** 5 minutes at most; the video is expected to be around 100 MB, and the whole zip must stay within 200 MB. Only the first 5 minutes are graded; a video that cannot be opened scores 0 for the presentation part, so check that it plays before uploading.
 
 ### Presentation Format
 
-- **Duration:** 15 minutes presentation + 5 minutes Q&A
+- **Recorded video**, **5 minutes in total**, around 100 MB (record at 720p or compress if needed); no live presentation in class
 - **Content:** Problem statement, methodology, results, demo, challenges, future work
-- **Technical demo:** Live demonstration of working system
+- **Technical demo:** Include a short screen recording of the working system in the video
 
 ---
 
 ## Homework Policy
 
 - **Submission:** One .zip per assignment via the [submission portal](https://yunus.hacettepe.edu.tr/~hakanemekci/submit/)
-- **Late Policy:** 10% per day, up to 3 days; not accepted after that
+- **Late Policy:** 10% per day, up to 3 days; not accepted after that (the same rule applies to the final package)
 - **Collaboration:** Individual work unless specified otherwise
 - **Code Quality:** Emphasis on clean, documented, reproducible code
 
@@ -382,27 +396,31 @@ Two pages plus references in a conference template (ACL, NeurIPS, or IEEE), subm
 - **Code Quality:** 25%
 - **Analysis & Insights:** 15%
 
-### Project & Research Paper (70%)
-| Part | Weight |
+### Project & Research Paper (70% of the course grade)
+| Part | Share of the course grade |
 |---|---|
-| Progress report (Week 10) | 15% |
-| Presentation (Weeks 13–14) | 15% |
-| Final paper & code (finals week) | 40% |
+| Progress report (Week 10) | 10% |
+| Presentation (recorded video, final package) | 10% |
+| Final paper & code (final package, 6 Jan 2027) | 50% |
 
-The progress report keeps its 15% weight but is graded together with the final paper, at the end of term: the grade reflects both the draft and how the work developed from it.
+These three parts form **one grade for the final package**: the zip is graded once, from its contents, and the progress report is graded together with it (see [Final package rules](#final-package-rules)).
 
-**Final paper & code:**
+**Progress report (10% of the course grade)**, split as:
+- **Draft sections written (introduction, related work, method):** 40%
+- **Preliminary results on held-out data or a benchmark:** 40%
+- **Code repository linked and runnable:** 20%
+
+**Final paper & code (50% of the course grade)**, split as:
 - **Technical Innovation:** 35%
 - **Implementation Quality:** 30%
 - **Evaluation & Analysis:** 20%
 - **Documentation:** 5%
 - **Venue Readiness:** 10% (name a target venue (conference, workshop, or journal) on the first page and follow its template and page limit; the claimed contribution must be supported by your results, and the paper should be submittable after minor revisions. Submitting is encouraged but not required; whether you submit, and whether the paper is accepted, is not graded.)
 
-**Presentation:**
+**Presentation (10% of the course grade)**, split as:
 - **Technical Content:** 40%
-- **Clarity of Communication:** 30%
+- **Clarity of Communication:** 40%
 - **Demo Quality:** 20%
-- **Q&A Handling:** 10%
 
 ---
 

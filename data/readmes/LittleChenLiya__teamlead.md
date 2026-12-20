@@ -284,6 +284,23 @@ This project was called `dsh-superagent`, published as `@xiangyixie/dsh-superage
 
 Both names exist on npm: `@xiangyixie/teamlead` is live, and the old package is marked deprecated with a pointer to the new one.
 
+## Tests, eval and benchmark
+
+```bash
+npm run check             # what CI runs: tests + packed-file check + first-run eval
+npm test                  # tests only, no network
+npm run eval:first-run    # 5 deterministic scenarios through the real CLI entry
+npm run benchmark:parity  # stub harness only; there is no real comparison yet
+```
+
+`eval:first-run` drives `bin/teamlead.js` with the fake backend in `test/fixtures/fake-agent-cli.mjs`, isolated state and a throwaway workspace — no network, no model quota, about 12 seconds. It covers: a one-line answer, two parallel subtasks, a report-only deliverable accepted, a short reply rejected (negative control), and an auth failure classified as `auth` with a doctor/login hint. It runs once per build, from `npm run check` — not from `npm test`.
+
+It does not cover model quality, the real `claude` / `codex` / `opencode` CLIs (login, quota, rate limits), the DSH host, or the browser UI. `npm run test:host-integration` is a subset of `test/*.test.mjs`, so it already runs in `npm test` and CI and needs no login. `npm run acceptance:host-mcp` needs a login only for its `list` / `run` modes (`--mode setup` needs none), and `npm run acceptance:real-prompt` needs a real backend; all three acceptance commands stay out of CI.
+
+Reading the output: one `PASS <scenario> (<ms>)` line per scenario, then `5/5 场景通过`. A failing scenario makes the command exit 1, which fails `npm run check` and the CI job. `--json` prints a machine-readable summary; `--only=<scenario>` reruns one.
+
+`benchmark:parity` is a stub: both sides run the same deterministic fixtures, so its scores are not a comparison and should not be quoted. A real run needs `--config` with two real runners. The cases, the runner protocol and an empty result table (numbers marked 待实测, pending measurement) are in [docs/benchmark-parity.md](docs/benchmark-parity.md).
+
 ## Docs
 
 If it saves you the job of juggling sessions, a star keeps it going: [Star the repo](https://github.com/LittleChenLiya/teamlead)

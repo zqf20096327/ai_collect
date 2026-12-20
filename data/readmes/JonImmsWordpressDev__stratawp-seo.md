@@ -1145,7 +1145,7 @@ add_filter( 'swps_audit_modules', function( array $modules ): array {
 
 **`swps_meta_title`** — Filter the meta title output for a post.
 
-**`swps_meta_description`** — Filter the meta description output for a post.
+**`swps_meta_description`** — Filter the meta description output for a post. Receives `( string $description, int $post_id )` everywhere a description is printed; `$post_id` is `0` outside single posts and pages (archives, home, blog index).
 
 **`swps_meta_robots`** — Filter the robots meta directives for a post.
 
@@ -1518,7 +1518,4 @@ SWPS_Image_Provider (abstract)
   - `## Posts` — 100 most recent published posts
   - `## Pages` — top-level published pages (excluding home)
   - `## Categories` — 20 most-used categories
-- Per-entry summary uses (in order): plugin meta description → Yoast meta → RankMath meta → post excerpt → trimmed first paragraph (~200 chars at sentence boundary).
-- Filterable via `swps_llms_txt_content` and `swps_llms_txt_post_limit`.
-
-### Sitemap Manager (
+- Per-entry summary uses (in order): plugin meta description → Yoast meta → RankMath meta → post

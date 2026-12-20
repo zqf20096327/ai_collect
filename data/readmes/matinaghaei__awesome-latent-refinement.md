@@ -138,6 +138,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **MoTA: Moment-Tilted Attention for Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2611.39477-b31b1b.svg)](https://arxiv.org/abs/2611.39477)
 
+- **RLD**: "Rectifying Latent Dynamics inside Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.37814-b31b1b.svg)](https://arxiv.org/abs/2611.37814)
+
 - **Towards One-Loop Inference for Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2611.37142-b31b1b.svg)](https://arxiv.org/abs/2611.37142)
 
 - **Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2611.33468-b31b1b.svg)](https://arxiv.org/abs/2611.33468)

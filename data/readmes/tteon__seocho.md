@@ -1,6 +1,6 @@
 # SEOCHO
 
-**Graph memory for agents that share and recheck business definitions.**
+**Graph memory for agents that share verified facts and definitions.**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](https://github.com/tteon/seocho/releases)
@@ -9,24 +9,84 @@
 [Quickstart](QUICKSTART.md) · [Auto Ontology](examples/auto_ontology/README.md) ·
 [Documentation](docs/README.md) · [Examples](examples/) · [Contributing](CONTRIBUTING.md)
 
-*Revenue by region* can mean the buyer's region or the seller's. Both
-queries can produce the same grand total. How does the next agent know
-which one the team approved?
+The map collection has a new curator. One agent has read the correction.
+Another still sees the old name in the graph. Should it answer?
 
-SEOCHO is a standalone Python SDK. An ontology names the entities and
-relationships. A reviewer can approve a definition with its sources and
-allowed changes. Another agent can check that approval before running a
-new query. SQL computes the answer from the current data.
+SEOCHO is a standalone Python SDK. You define the relationships that matter
+to your application, who can approve them and which sources count as evidence.
+A second agent can check whether its graph has caught up before answering.
+It can also reconstruct the answer supported by an earlier revision.
 
 ## Try it without a server
 
-Use [uv](https://docs.astral.sh/uv/) and the **main** branch. No other
-branch, model key, graph server or Auto Ontology installation is required.
-The [PyPI 0.6.0 wheel](https://pypi.org/project/seocho/0.6.0/) predates this demo and the agent memory API.
+Run the [library example](examples/library_memory.py) with [uv](https://docs.astral.sh/uv/).
+It uses an in-memory journal and graph with three scripted roles. You need
+only the main checkout and its Python dependencies. The
+[PyPI 0.6.0 wheel](https://pypi.org/project/seocho/0.6.0/) predates the agent memory API.
 
 ```bash
 git clone --depth 1 --branch main https://github.com/tteon/seocho.git
 cd seocho
+uv run --locked --python 3.12 python examples/library_memory.py
+```
+
+```text
+original supported Lee
+before-sync stale withheld
+after-sync supported Kim
+previously-known supported Lee
+```
+
+When the editor replaces Lee with Kim, the reader withholds the answer
+until the graph catches up. Asking what was known at the first revision
+still returns Lee.
+
+## Try a different domain
+
+Start with one question that two agents need to answer consistently.
+Identify the entity named in the question and the relationship that leads
+to the answer.
+
+| Question | Relationship | Evidence to check |
+|---|---|---|
+| Who curates Maps? | `Person -[CURATES]-> Collection` | Curator assignment |
+| Who maintains the build runner? | `Team -[MAINTAINS]-> Service` | Service directory |
+| Which office owns this ticket? | `Ticket -[ASSIGNED_TO]-> Office` | Assignment record |
+
+In the library example, `Binding("CURATES", "target", ("Who curates {entity}?",))`
+starts from the collection and finds the person. Change the schema, binding,
+facts and question together. For example, a service directory could use
+`Binding("MAINTAINS", "target", ("Who maintains {entity}?",))` to find a
+team from a service name. Grant the reader access to the directory.
+The [helpdesk example](examples/reviewed_inference.py) shows why this matters.
+The requester works in East, but the ticket is assigned to West.
+
+For a service, [register your own graph](QUICKSTART.md#choose-the-server-graphs).
+For a calculation, [run a reviewed SQL report](#reuse-a-reviewed-sql-report).
+
+## Choose your next step
+
+| I want to… | Start here | What I need |
+|---|---|---|
+| Explain a relationship and test a competing path | [Helpdesk example](examples/reviewed_inference.py) · [How it works](docs/GRAPH_RAG_AGENT_HANDOFF_SPEC.md#infer-a-relationship-and-check-alternatives) | The checkout above |
+| Reuse a reviewed report | [Python example](examples/verified_report.py) | The checkout above |
+| Follow a correction back to its source | [Memory example](#see-a-correction-take-effect) | The checkout above |
+| Use NVIDIA Auto Ontology | [Import audit and metric adapter](examples/auto_ontology/README.md) | AO server dependencies for the audit, PostgreSQL for the metric sample |
+| Ask about my documents | [Live project](QUICKSTART.md#2-create-and-run-a-project) | Provider access and a dedicated graph database |
+| Serve other clients | [HTTP runtime](docs/RUNTIME_DEPLOYMENT.md) | A configured service and access policy |
+
+**Coming from Auto Ontology?** The optional examples run in your host
+application. Check which relationship paths survived an Ossie conversion
+or [offer a reviewed report by ID](examples/auto_ontology/README.md#offer-a-reviewed-report-by-id)
+on your own MCP server. Your application controls access and chooses each
+relationship. Both integrations are opt-in.
+
+## Reuse a reviewed SQL report
+
+Grouping by buyer region and grouping by seller region can yield the same
+total. A new agent needs to know which definition the reviewer approved.
+
+```bash
 uv run --locked --python 3.12 seocho demo
 ```
 
@@ -48,21 +108,6 @@ different years in the same sample database.
 [Inspect the Python calls](examples/verified_report.py) ·
 [See the schema and review](src/seocho/cli/demo.py) ·
 [Read the routing rules](docs/GRAPH_RAG_AGENT_HANDOFF_SPEC.md#reuse-a-reviewed-sql-report)
-
-## Choose your next step
-
-| I want to… | Start here | What I need |
-|---|---|---|
-| Reuse a reviewed report | [Python example](examples/verified_report.py) | The checkout above |
-| Follow a correction back to its source | [Memory example](#see-a-correction-take-effect) | The checkout above |
-| Use NVIDIA Auto Ontology | [Import audit and metric adapter](examples/auto_ontology/README.md) | AO server dependencies for the audit, PostgreSQL for the metric sample |
-| Ask about my documents | [Live project](QUICKSTART.md#2-create-and-run-a-project) | Provider access and a dedicated graph database |
-| Serve other clients | [HTTP runtime](docs/RUNTIME_DEPLOYMENT.md) | A configured service and access policy |
-
-**Coming from Auto Ontology?** The optional examples run in your host
-application. Check which relationship paths survived an Ossie conversion
-or supply a reviewed metric to SEOCHO. Neither project automatically loads
-the other. The audit reports ambiguous paths and leaves the choice to you.
 
 ## See a correction take effect
 
@@ -157,6 +202,8 @@ see [Text2Cypher](docs/QUERY_ARCHITECTURE.md#text2cypher-in-the-local-sdk).
 
 SEOCHO is **alpha**. DozerDB and the OpenAI Agents SDK are the baseline
 runtimes. The [Rust components](rust/crates/) are optional for these examples.
+For a reviewed sum across disjoint datasets, see the
+[Rust routing guide](docs/GRAPH_RAG_AGENT_HANDOFF_SPEC.md#scoped-aggregate-routing).
 See the [architecture](docs/ARCHITECTURE.md) and [decision log](docs/decisions/DECISION_LOG.md)
 for implementation choices.
 

@@ -17,7 +17,7 @@
 
 - **整理好的阅读版文字稿（`polished`）**：把视频语音自动断句、纠错并排版成了带 `# 标题` 的 Markdown 文章（共 1,797 个视频、2,088 个分P，约 2,411 万字），最适合直接阅读。
 - **原始语音转文字与字幕（`asr`）**：基于 `qwen3-asr` 转出来的纯文本 `.txt` 和带时间轴的 `.srt` 字幕（总计约 1,690 小时音频，另附逐字时间轴 `.json`）。
-- **动态、专栏、视频信息与评论（`archive`）**：B 站与 YouTube 的视频清单、2,784 条动态、71 篇专栏、21.7 万条精选评论，以及配图、封面和本地搜索数据库。
+- **动态、专栏、视频信息与评论（`archive-v2`）**：B 站与 YouTube 的视频清单、2,784 条动态、71 篇专栏、21.7 万条精选评论，以及配图、封面、独立文件和本地搜索目录。
 
 ## 怎么用？
 
@@ -40,17 +40,20 @@
 git clone https://github.com/chosenecho/weimingzi_archive.git
 cd weimingzi_archive
 
-# 先看看都有哪些包、分别有多大（这一步不会下载）
-python scripts/restore.py --preset full --list
+# 先看看当前归档基线和增量
+python scripts/restore_archive_v2.py --list
 
-# 一键下载常用轻量版（包含文字稿、字幕、Markdown 和搜索库，自动校验并合并更新）
-python scripts/restore.py --preset light
+# 下载并恢复当前 archive 归档
+python scripts/restore_archive_v2.py
+
+# 文字稿和 ASR 继续使用原入口
+python scripts/restore.py --modules polished asr --preset light
 ```
 
 下载完之后，可以直接用下面这行命令搜某句话出自哪个视频（注意：本地搜词至少要输入 3 个字，比如 `'黑格尔'`）：
 
 ```bash
-python -c "import sqlite3; c=sqlite3.connect('data/db/biliyt.db'); print(c.execute(\"SELECT kind, published_at, display_title FROM search_fts WHERE search_fts MATCH '黑格尔' LIMIT 5\").fetchall())"
+python scripts/archive_v2.py search data/archive-v2 黑格尔 --limit 5
 ```
 
 如果只想下其中一部分，可以按需要挑着下：
@@ -62,31 +65,33 @@ python scripts/restore.py --modules polished --preset light
 # 只下语音转文字（.txt 和 .srt 字幕）
 python scripts/restore.py --modules asr --preset light
 
-# 只下动态/专栏/视频归档，并且把配图和封面也一起下下来
-python scripts/restore.py --modules archive --preset media
+# 只下动态/专栏/视频归档
+python scripts/restore_archive_v2.py
 
-# 只下某一个版本、只下 YouTube 分组，或从已经下载好的本地文件夹恢复
-python scripts/restore.py --tag archive-base-2017.12.14-2026.11.27-r2 --preset media --groups yt_wujixuanshi
-python scripts/restore.py --src-dir ./downloaded_release --preset light
+# 只恢复到某个 archive-v2 版本，或从本地发布目录恢复
+python scripts/restore_archive_v2.py --tag archive-v2-base-2017.12.14-2026.12.20-r2
+python scripts/restore_archive_v2.py --release-dir ./archive-v2-base --release-dir ./archive-v2-delta
 ```
 
 ## 当前收录进度
 
-脚本会自动读取 [`catalog/releases.json`](catalog/releases.json)，把基础包和后续的每周更新包按顺序下载并拼好：
+旧 `archive` 入口与兼容程序已经删除，历史行和 Release 继续保留作查询与取证。正式归档入口读取 [`catalog/archive-v2-releases.json`](catalog/archive-v2-releases.json)，按基线、父版本和序号依次下载更新；`asr`、`polished` 仍读取 [`catalog/releases.json`](catalog/releases.json)。
 
 <!-- AUTO_SNAPSHOT_TABLE_START -->
 | 发布流 | 类型与版本 | 时间跨度 | 覆盖内容 | 在线目录与账本 |
 | --- | --- | --- | --- | --- |
 | **ASR 转录** (`asr`) | 基线 [`asr-base-2017.12.14-2026.11.26`](https://github.com/chosenecho/weimingzi_archive/releases/tag/asr-base-2017.12.14-2026.11.26) | 2017-12-14 ~ 2026-11-26 | 2,088 条记录、1,690.18h、2,088 份 `.txt`、2,088 份 `.srt`、1,983 份词级 `.json`；压缩 475.86 MiB；8 个分包；6,160 个文件 | [`asr_bili`](catalog/asr_bili_23191782.csv) · [`asr_yt`](catalog/asr_yt_wujixuanshi.csv) · [`MANIFEST`](manifests/asr-base-2017.12.14-2026.11.26/MANIFEST.json) |
-| **多平台归档** (`archive`) | 基线 [`archive-base-2017.12.14-2026.11.27-r2`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-base-2017.12.14-2026.11.27-r2) | 2017-12-14 ~ 2026-11-27 | 1,799 条视频、2,776 条动态、71 篇专栏、216,971 条精选评论、1,906 份平台 `.srt`、4,527 张图片/封面；压缩 1.20 GiB；12 个分包；23,375 个文件 | [`videos_bili`](catalog/videos_bili_23191782.csv) · [`videos_yt`](catalog/videos_yt_wujixuanshi.csv) · [`dynamics`](catalog/dynamics_bili_23191782.csv) · [`articles`](catalog/articles_bili_23191782.csv) · [`MANIFEST`](manifests/archive-base-2017.12.14-2026.11.27-r2/MANIFEST.json) |
-| **多平台归档** (`archive`) | 增量 [`archive-delta-2026.11.30-2026.12.06`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-delta-2026.11.30-2026.12.06) | 2026-11-30 ~ 2026-12-06 | 时间段新增或更新的发布内容与增量索引库；压缩 12.77 MiB；5 个分包；43 个文件 | [`MANIFEST`](manifests/archive-delta-2026.11.30-2026.12.06/MANIFEST.json) |
-| **多平台归档** (`archive`) | 增量 [`archive-delta-2026.12.06-2026.12.13`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-delta-2026.12.06-2026.12.13) | 2026-12-06 ~ 2026-12-13 | 时间段新增或更新的发布内容与增量索引库；压缩 2.22 MiB；5 个分包；73 个文件 | [`MANIFEST`](manifests/archive-delta-2026.12.06-2026.12.13/MANIFEST.json) |
+| **ASR 转录** (`asr`) | 增量 [`asr-delta-2026.12.13-2026.12.13`](https://github.com/chosenecho/weimingzi_archive/releases/tag/asr-delta-2026.12.13-2026.12.13) | 2026-12-13 ~ 2026-12-13 | 时间段新增或更新的发布内容与增量索引库；压缩 111.60 KiB；3 个分包；4 个文件 | [`MANIFEST`](manifests/asr-delta-2026.12.13-2026.12.13/MANIFEST.json) |
+| **多平台归档** (`archive-v2`) | 基线 [`archive-v2-base-2017.12.14-2026.12.20-r2`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-v2-base-2017.12.14-2026.12.20-r2) | 切换基线 | 完整公开内容与历史版本；原始 4.49 GB、压缩 1.38 GiB；11 个分包 | [`archive-v2 发布索引`](catalog/archive-v2-releases.json) · [`清单`](manifests/archive-v2-base-2017.12.14-2026.12.20-r2/ARCHIVE-V2-RELEASE.json) |
+| **多平台归档** (`archive-v2`) | 增量 [`archive-v2-delta-2026.12.20-2026.12.20`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-v2-delta-2026.12.20-2026.12.20) | 序号 1 | 913 个变化文件；压缩 5.00 MiB；只包含新增和替换的公开文件 | [`清单`](manifests/archive-v2-delta-2026.12.20-2026.12.20/ARCHIVE-V2-RELEASE.json) |
 | **润色精校** (`polished`) | 基线 [`polished-base-2017.12.14-2026.11.26-r4`](https://github.com/chosenecho/weimingzi_archive/releases/tag/polished-base-2017.12.14-2026.11.26-r4) | 2017-12-14 ~ 2026-11-26 | 1,797 条视频、2,088 个分P、24,106,964 字；压缩 24.01 MiB；3 个分包；1,798 个文件 | [`polished_bili`](catalog/polished_bili_23191782.csv) · [`polished_yt`](catalog/polished_yt_wujixuanshi.csv) · [`MANIFEST`](manifests/polished-base-2017.12.14-2026.11.26-r4/MANIFEST.json) |
 
-> 累计覆盖（基线 + 增量）：ASR 转录共 **2,088 条记录、1,690.18h、2,088 份 `.txt`、2,088 份 `.srt`、1,983 份词级 `.json`**（`2017-12-14 ~ 2026-11-26`）；多平台归档共 **1,799 条视频、2,801 条动态、71 篇专栏、217,076 条精选评论、1,501 份平台 `.srt`、4,165 张图片/封面**（`2017-12-14 ~ 2026-12-13`）；润色精校共 **1,797 条视频、2,088 个分P、24,106,964 字**（`2017-12-14 ~ 2026-11-26`）。完整统计见 [`catalog/stats.json`](catalog/stats.json)。
+> 累计覆盖（基线 + 增量）：ASR 转录共 **2,089 条记录、1,690.58h、2,089 份 `.txt`、2,089 份 `.srt`、1,984 份词级 `.json`**（`2017-12-14 ~ 2026-12-13`）；多平台归档当前公开视图共 **24,187 个文件、6,961 条结构化记录、90,598 条评论、221,621 条旧观察**；润色精校共 **1,797 条视频、2,088 个分P、24,106,964 字**（`2017-12-14 ~ 2026-11-26`）。ASR 和润色统计见 [`catalog/stats.json`](catalog/stats.json)。
 <!-- AUTO_SNAPSHOT_TABLE_END -->
 
 ## 下载选项（`--preset`）与本地文件夹说明
+
+下表适用于 `scripts/restore.py` 管理的 ASR 和 polished。`archive-v2` 使用独立入口和完整版本链。
 
 | `--preset` 选项 | 会下载什么 | 适合谁 |
 | --- | --- | --- |
@@ -103,7 +108,7 @@ data/
 ├── db/                  # 本地搜索与索引数据库
 ├── transcripts/         # 语音转文字 .txt、.srt 字幕、逐字时间轴 .json
 ├── polished/            # 整理排版好的 Markdown 阅读稿
-└── archive/             # 视频、动态、专栏 Markdown 与配图/封面
+└── archive-v2/          # archive-v2 当前内容、历史版本和 SQLite 检索目录
 ```
 
 ## 相关文档
@@ -117,6 +122,6 @@ data/
 
 **weimingzi_archive** collects public video transcripts, subtitles, posts, articles, and selected comments from creator **Weimingzi** (未明子, Bilibili [`UID 23191782`](https://space.bilibili.com/23191782) / YouTube [`@wujixuanshi`](https://www.youtube.com/@wujixuanshi)).
 
-- **What's inside**: Proofread Markdown transcripts (`polished`, ~24.1M CJK chars), ASR `.txt` / `.srt` / word-level `.json` transcripts (`asr`, ~1,690h), and multi-platform metadata, comments (~217k), images, and a local SQLite FTS5 search database (`archive`). No `.mp4`/`.mkv`/`.m4a` video or audio binaries are hosted.
-- **How to use**: Browse the CSV indexes directly on GitHub under [`catalog/`](catalog/), or run `python scripts/restore.py --preset light` (Python 3.10+ standard library only) to download and verify local copies.
+- **What's inside**: Proofread Markdown transcripts (`polished`, ~24.1M CJK chars), ASR `.txt` / `.srt` / word-level `.json` transcripts (`asr`, ~1,690h), and multi-platform metadata, comments (~217k), images, independent files, and a local SQLite FTS5 search catalogue (`archive-v2`). No `.mp4`/`.mkv`/`.m4a` video or audio binaries are hosted.
+- **How to use**: Browse the CSV indexes directly on GitHub under [`catalog/`](catalog/). Use `python scripts/restore_archive_v2.py` for `archive-v2`, or `python scripts/restore.py --modules polished asr --preset light` for transcripts (Python 3.10+ standard library only).
 - **Disclaimer**: Scripts and docs are MIT-licensed; archived content belongs to its original rights holders. **Using this project for derivative works grants no authorization from anyone.** See [`CONTENT-RIGHTS.md`](CONTENT-RIGHTS.md) for details.

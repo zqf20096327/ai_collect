@@ -66,7 +66,7 @@ docker compose up
 ## クライアント側の使い方
 
 1. サーバーを起動したPCのブラウザーで[http://localhost:8086/](http://localhost:8086/)を開きます。
-2. 会話を楽しむときは「キャラクターと話す」、自分の発話をキャラクターの声で読み上げるときは「キャラクターになる」を選び、「この体験をはじめる」を押します。
+2. 会話を楽しむときは「キャラクターと話す」、自分の発話をキャラクターの声で読み上げるときは「キャラクターになる」、リアルタイムに音声翻訳するときは「リアルタイム翻訳」を選び、「この体験をはじめる」を押します。
 3. 会話ページでマイク・カメラの利用を許可し、使用する機器を選びます。「開始」を押して、マイクに向かって話してください。
 
 360度動画やカメラを使う場合は、トップページの「360度カメラ（実験的）」を開いてください。
@@ -82,21 +82,22 @@ docker compose up
 
 既定のモデルを変更するには、サーバー上の`sincromisor-frontend/public/characters/default.vrm`を差し替えてください。
 
-## GPU音声認識モデルを切り替える
-
-新規導入時の既定はDeNA版Parakeetです。既存の `.env` に `SINCRO_RECOGNIZER_MODEL=nemo` がある環境では、引き続きReazonSpeechを使います。切り替えるには、この値を `parakeet` または `nemo` に変更し、`docker compose up -d --build speech-recognizer` で認識サービスを更新してください。切替時は進行中の認識接続が切れます。
-
-ParakeetとReazonSpeechは、確定文の固有名詞辞書補正に対応しています。読みだけでは表記を決められない語には、文脈補強と上位候補の再順位付けを個別に有効にできます。設定は[固有名詞辞書の利用ガイド](documents/guides/proper-noun-dictionary.md)を参照してください。初回取得とオフラインでの準備は[モデルキャッシュ](documents/design/infrastructure/storage.md#モデルキャッシュ)を参照してください。
-
 ## 音声認識の固有名詞辞書を追加する
 
-名前や作品名の読み方を辞書に登録できます。
-[辞書の追加手順](documents/guides/proper-noun-dictionary.md)を参照してください。
+GPU音声認識にはDeNA版Parakeetを使用します（CPUのみでチャットを利用する場合は `.env` で `SINCRO_RECOGNIZER_LAYOUT=cpu-chat` を指定できます）。初回取得とオフラインでの準備は[モデルキャッシュ](documents/design/infrastructure/storage.md#モデルキャッシュ)を参照してください。
+
+確定文の固有名詞辞書補正に対応しており、名前や作品名の読み方を辞書に登録できます。読みだけでは表記を決められない語には、文脈補強と上位候補の再順位付けを個別に有効にできます。手順は[固有名詞辞書の利用ガイド](documents/guides/proper-noun-dictionary.md)を参照してください。
 
 ## 会話の設定を変える
 
 キャラクターの話し方や指示は、同梱の管理画面で編集できます。
 [管理画面の使い方](documents/guides/mastra-studio.md)を参照してください。
+
+## リアルタイム音声翻訳を使う（任意機能）
+
+既存のチャット・シンクロに加えて、独立プロファイル `translate` を追加するとリアルタイム音声翻訳（`ja2en` / `en2ja` / `ja2ja` / `en2en`）を利用できます。自分の声への追従、同梱プリセット音声、または任意の音声ファイル（先頭 10 秒）による声色選択と、音声に同期した翻訳テロップ・リアルタイム口形同期に対応します。
+
+本番推論モデル（`tencent/LIVoice-Simul-4B`）は利用規約への同意が必要なため、既定の `full,chat` には含めていません。利用する場合は事前にモデルを `volumes/translator-models` へ配置し、`.env` の `COMPOSE_PROFILES` へ `,translate` を追加して起動します。既定の `bf16` では `speech-translator` 単体で約 14.8 GiB の VRAM を消費するため、16 GB 級 GPU でブラウザー描画と併用する場合は `SINCRO_TRANSLATOR_QUANTIZATION=thinker-int4`（約 10 GiB）、12 GB 級 GPU で単独運用する場合は `SINCRO_TRANSLATOR_QUANTIZATION=int4`（約 8 GiB）を `.env` に指定してください。既定では無通信が 300 秒続くとモデル重みをホストメモリ（CPU RAM）へ退避して待機中の VRAM を解放し、次の翻訳セッション開始時に数秒で自動復帰します（ホスト RAM を抑えたい場合や初回復帰待ちをなくしたい場合は `SINCRO_TRANSLATOR_IDLE_OFFLOAD_SECONDS=0` で常駐維持できます）。なお量子化時も含め 16 GB 級 GPU でのチャット構成との同時稼働は対象外のため、`translate` 単独で起動するか 24 GB 級以上の GPU または別 GPU ホストへ分散配置してください。モデルの取得条件・空き容量・起動手順の詳細は [Docker Compose設計](documents/design/infrastructure/compose.md) と [保存領域設計](documents/design/infrastructure/storage.md) を参照してください。
 
 ## 別の端末から使う・処理を分散させる
 

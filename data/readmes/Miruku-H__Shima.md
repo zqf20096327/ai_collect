@@ -41,7 +41,7 @@ Shima 常驻屏幕顶部中央，还原 iOS 原生灵动岛流体质感（iOS-st
 
 - **全栈低耗与电源感知调度** — 引入锁屏、息屏与全屏自动暂停渲染机制，配合排版与矢量路径缓存、异步节流落盘与全面统一 Shima 架构，在保持全岛 120fps+ 丝滑高刷的同时进一步压低后台唤醒与内存占用
 - **桌面视觉与交互打磨** — 收起态标题、副标题、歌词与时钟全面光学居中；展开时钟卡片直接展示秒数、本地日期、UTC 偏移与系统时区（无需定位）；音乐卡片内置静音、音量滑条与音频输出设备一键切换；切到其他视图时右侧悬浮 32×32 后台听歌律动小球
-- **多源精准歌词、间奏玫瑰彩窗与听歌彩蛋** — 优先匹配社区 CC0 逐字词库 AMLL TTML DB，自动回落网易云逐字 `yrc`/`ytlrc` 与 ±3s 时长强锁的 LRCLIB，内置 WASAPI 管道延迟自校准与主流蓝牙耳机 VID/PID 延迟适配；长间奏等待时收圆绽放随机五款十二瓣玫瑰彩窗并随进度点亮，人声再起前以同色光虹展幕丝滑唤醒歌词——此外还藏有若干未剧透的听歌惊喜彩蛋，留待播放时亲自发现
+- **音乐、歌词与间奏彩窗** — 支持 AMLL TTML、网易云音乐 YRC 和 LRCLIB。自动校准蓝牙延迟，扬声器和耳机可分别调节歌词时间。长间奏从六款彩窗中随机选择，包含最初的「教堂彩窗」。[在线预览六款彩窗](https://shima.miruku.tech/zh/#rose-showcase)
 - **暖米白宣纸风设置中心与托盘菜单** — 全端换装落日海湾品牌图标，设置页支持昼夜教堂交互预览、最小化/全屏顶栏按钮与免登录私密意见反馈；托盘右键菜单直显版本号并可一键热切 `EN | 中文` 与深浅外观
 - **Ed25519 离线签名自动更新** — 国内 Cloudflare 镜像与 GitHub Releases 双链智能选路、10 秒无响应秒切，安装包经离线 Ed25519 强验签，源码同步支持 Windows x64 与 ARM64 原生构建
 
@@ -56,6 +56,8 @@ Shima 常驻屏幕顶部中央，还原 iOS 原生灵动岛流体质感（iOS-st
 - **安全与可靠** — Ed25519 离线签名自动更新与国内/海外双链选路、设置页内置免登录私密意见反馈、Windows x64 / ARM64 原生支持、单实例跨进程唤醒、配置原子持久化与全屏游戏自动让位
 
 ## 界面画廊
+
+界面截图由 Shima 的 Windows 客户端以 2 倍分辨率渲染。曲目、歌词、设备状态和额度均为示例数据。
 
 ### 音乐、实时歌词与后台律动
 
@@ -73,9 +75,15 @@ Shima 常驻屏幕顶部中央，还原 iOS 原生灵动岛流体质感（iOS-st
   <tr>
     <td align="center" width="50%">
       <img src="docs/images/shima/music-lyrics-dark.png" width="420" alt="收起态实时双语歌词" /><br/>
-      <sub>收起态光学居中 · 实时双语歌词</sub>
+      <sub>深色岛 · 双语歌词在封面与六段频谱之间居中</sub>
     </td>
     <td align="center" width="50%">
+      <img src="docs/images/shima/music-lyrics-light.png" width="420" alt="浅色岛双语歌词与六段频谱" /><br/>
+      <sub>浅色岛 · 同一句歌词与频谱</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
       <img src="docs/images/shima/music-orb-light.png" width="420" alt="后台听歌 32×32 律动小球" /><br/>
       <sub>后台听歌右侧 32×32 律动小球 · 单击回音乐</sub>
     </td>
@@ -83,7 +91,7 @@ Shima 常驻屏幕顶部中央，还原 iOS 原生灵动岛流体质感（iOS-st
   <tr>
     <td align="center" width="50%">
       <img src="docs/images/shima/music-interlude-rose.png" width="360" alt="间奏等待时的十二瓣玫瑰彩窗" /><br/>
-      <sub>间奏玫瑰彩窗 · 五款随机彩玻随进度渐亮</sub>
+      <sub>间奏彩窗 · 六款设计随播放进度点亮</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/images/shima/music-interlude-exit.png" width="420" alt="间奏彩窗退场光虹展幕过渡" /><br/>
@@ -192,7 +200,7 @@ Shima 常驻屏幕顶部中央，还原 iOS 原生灵动岛流体质感（iOS-st
       <sub>G3 七次多项式连续曲率圆角 · 同心嵌套无接缝</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/morph-expand.png" width="320" alt="胶囊展开为音乐卡片的错峰物理弹簧实拍" /><br/>
+      <img src="docs/images/morph-expand.png" width="320" alt="胶囊展开为音乐卡片的 WPF 弹簧动画逐帧截图" /><br/>
       <sub>错峰物理弹簧形变 · 宽先冲出、高随后跟上</sub>
     </td>
   </tr>
@@ -258,6 +266,9 @@ dotnet run --project tools/WeatherProbe/WeatherProbe.csproj -c Release -- --self
 |---|---|---|
 | [IslandX](https://github.com/fttawa/IslandX) | MIT | 上游核心框架、弹簧引擎、G3 圆角与基础 Provider |
 | [WinIsland](https://github.com/WinIslandProject/WinIsland) | GPL-3.0 | 视觉风格启发与工具栏外观尺寸常量参照（独立实现，非源码引入） |
+
+
+感谢 [LINUX DO](https://linux.do) 社区，本项目已在社区开源推广板块分享，欢迎佬友反馈与建议。
 
 ### 贡献者
 

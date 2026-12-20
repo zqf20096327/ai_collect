@@ -71,6 +71,7 @@ A curated list of models, text encoders, and tools for the LTX-2 video generatio
   * [embriotapir](#wf-embriotapir)
   * [lvladikov](#wf-lvladikov)
   * [BennyDaBall](#wf-bennydaball)
+  * [OrientLuna](#wf-orientluna)
   * [ComfyUI](#wf-comfyui)
 
 </details>
@@ -194,6 +195,7 @@ LTX-2 models are available in various formats including full weights, transforme
 | **2.5** | `distilled` | ![int8convrot](https://img.shields.io/badge/int8_ConvRot-17a2b8?style=flat-square) | 25.11 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-INT8-ConvRot.safetensors) |
 | **2.5** | `distilled` | ![fp8][badge-fp8] | 19.06 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-FP8.safetensors) |
 | **2.5** | `distilled` | ![int8](https://img.shields.io/badge/int8-17a2b8?style=flat-square) | 25.11 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2.5-FP8/resolve/main/LTX-2.5-INT8.safetensors) |
+| **2.5** | `distilled` | ![mixed-w6w4-svdq32][badge-w6w4svdq] | 14.73 GB | [![][gh-OrientLuna]](https://huggingface.co/OrientLuna/MiniMini-LTX2.5-22B/resolve/main/ltx-2.5-22b-distilled-mixed-w6w4-svdq32.safetensors) |
 | | | | | |
 | **2.3** | `dev` | ![bf16][badge-bf16] | 46.1 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-22b-dev.safetensors) |
 | **2.3** | `dev` | ![fp8][badge-fp8] | 29.1 GB | [![][gh-Lightricks]](https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-dev-fp8.safetensors) |
@@ -224,6 +226,8 @@ LTX-2 models are available in various formats including full weights, transforme
 | **2** | `ltx-2-19b dev` | ![int8](https://img.shields.io/badge/int8-17a2b8?style=flat-square) | 19.09 GB | [![][gh-Unsloth]](https://huggingface.co/unsloth/LTX-2-FP8/resolve/main/LTX-2-INT8.safetensors) |
 
 ◦ **unsloth quant rows** — pre-quantized DiTs built from the diffusers-format releases (torchao layout; loaded strictly by diffusers / Unsloth Studio — *not* ComfyUI single-file `diffusion_models/` weights). Each file is bit-identical to quantizing the dense bf16 weights on the fly, so it skips the dense load + quantize step. Repos: [LTX-2-FP8](https://huggingface.co/unsloth/LTX-2-FP8) (dev + pre-cast fp8 text encoder) · [LTX-2.3-FP8](https://huggingface.co/unsloth/LTX-2.3-FP8) (distilled + bf16 originals) · [LTX-2.5-FP8](https://huggingface.co/unsloth/LTX-2.5-FP8) (distilled; **INT8-ConvRot recommended**).
+
+◦ **OrientLuna MiniMini-LTX2.5-22B (Mixed-W6W4 + SVDQuant r=32)** — LTX-2.5 22B distilled compressed to **14.73 GB** (`AVTransformer3DModel`, 48 blocks, `model_version 2.5.0`): **1,440 quantized layers** (`w6a8_int8` × 684 + `asym_w4a8_int8` × 756, group size 16, `convrot_groupsize` 256) with **336 rank-32 BF16 SVDQuant adapters** (`lora_A`/`lora_B`, α = 32) and 2,486 F32 scales. The `lora_A`/`lora_B` pairs are SVDQ correction factors inside the quantized weights, not a standalone LoRA. Requires the **OrbitX2V** runtime (`orbit-x2v >= 0.5.5` / [ComfyUI-OrbitX2V](https://github.com/OrientLuna/ComfyUI-OrbitX2V) `>= 0.5.5`) — stock ComfyUI `Load Diffusion Model` cannot load it. Verified on a 16 GB RTX 5060 Ti up to 1024p with the x2 spatial upscaler + tiled VAE decode; the repo also mirrors the official Gemma-4-12B INT8-ConvRot encoder (15.37 GB) and ships a [2-stage ComfyUI workflow](#wf-orientluna).
 
 Quantized to fp8_e5m2 to support older Triton with older Pytorch on 30 series GPUs. For WangGP in Pinokio
 
@@ -746,16 +750,4 @@ The int8 ConvRot H3 builds are mirrored publicly. `cicalooo`'s `_skip_edges` var
 | `Minimax-h3_Singularity_128spect-fro95_lora` | H3 | 1.28 GB | Extracted from the base hybrid pruned build with spectral dampening, against [WarmBloodAban/Minimax-h3_Singularity](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity). **Use at 0.5 strength or lower** — higher strengths can drift | [![TenStrip][gh-TenStrip]](https://huggingface.co/TenStrip/Minimax-h3_Singularity-Lora/resolve/main/Minimax-h3_Singularity_128spect-fro95_lora.safetensors) |
 | `Minimax-h3_Singularity_64-fro95_lora` | H3 | 655.31 MB | Same as above at rank 64 | [![TenStrip][gh-TenStrip]](https://huggingface.co/TenStrip/Minimax-h3_Singularity-Lora/resolve/main/Minimax-h3_Singularity_64-fro95_lora.safetensors) |
 | `H3_Wan2.2_i2v_motion_rank1024_test1` | H3 | 1.38 GB | Wan-2.2 motion LoRA grafted onto the mid-to-late H3 blocks with peak mapping (rank 1024 captures ~69% of the residual delta). Shifts motion style towards Wan's repetitive motion | [![TenStrip][gh-TenStrip]](https://huggingface.co/TenStrip/Wan2.2_H3_Motion_Lora/resolve/main/H3_Wan2.2_i2v_motion_rank1024_test1.safetensors) |
-| `H3_Wan2.2_i2v_motion_rank512_test1` | H3 | 688.14 MB | Same as above at rank 512 (~41.6% of the residual delta) | [![TenStrip][gh-TenStrip]](https://huggingface.co/TenStrip/Wan2.2_H3_Motion_Lora/resolve/main/H3_Wan2.2_i2v_motion_rank512_test1.safetensors) |
-| `lightx2v_hybrid-4to8step-Turbo_r48` | H3 | 943.95 MB | H3 PEFT turbo LoRA turning 8-step sampling into 4-step (rank 48) | [![TenStrip][gh-TenStrip]](https://huggingface.co/TenStrip/MinimaxH3-Turbo_Shenanigans/resolve/main/lightx2v_hybrid-4to8step-Turbo_r48.safetensors) |
-| `lightx2v_hybrid-4to8step-full-fusion_Turbo_pruned` | H3 | 4.46 GB | Full-fusion H3 turbo build (777 tensors: 750 `diffusion_model.blocks` + 24 `token_refiner` + 3 `final_layer`) — loads standalone instead of as a LoRA | [![TenStrip][gh-TenStrip]](https://huggingface.co/TenStrip/MinimaxH3-Turbo_Shenanigans/resolve/main/lightx2v_hybrid-4to8step-full-fusion_Turbo_pruned.safetensors) |
-
-<p id="finetune-sulphur" align="center">· · · · · · · · · · · · · ·</p>
-
-#### ❖ Sulphur-2-base
-
-Repo: [`SulphurAI/Sulphur-2-base`](https://huggingface.co/SulphurAI/Sulphur-2-base) — uncensored video generation model based on LTX 2.3 with built-in prompt enhancer. Merge base for 10Eros. T2V + I2V native.
-
-◦ **Main video model**
-
-| Ver | Build | Precision | Size | Downl
+| `H3_Wan2.2_i2v_motion_rank512_test1` | H3 | 688.14 MB | Same as above at rank 512 (~41.6% of the residual delta) | [![TenStrip][

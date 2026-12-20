@@ -23,7 +23,7 @@ brew install ambujone/tap/frugl
 *A recording on an M4 MacBook Air with the training at 20x speed. This run trained in 45 seconds.*
 
 **[Make this model in 5 minutes](#try-it-in-5-minutes)** on your computer or
-**[teach a tiny AI in your browser](https://ambujone.github.io/frugl/teach.html)**
+**[build your own AI in your browser](https://ambujone.github.io/frugl/teach.html)**
 with no login and no install.
 [Watch a recording of the page of `frugl app`](https://ambujone.github.io/frugl/app.html),
 where you train a model with a few clicks.
@@ -51,6 +51,9 @@ training step from 15.40 GiB to 8.25 GiB and then ran it on a laptop with no fan
 
 <a href="https://ambujone.github.io/frugl/"><img src="assets/llama-memory.png" width="830" alt="Fine-tune all 1.2 billion weights of Llama 3.2 1B on a 16 GB MacBook Air. One training step of 128 tokens plans 15.40 GiB as written and 8.25 GiB with frugl."></a>
 
+- **Less memory than PyTorch.** The same GPT-2 training step took 26% less memory
+  on a GPU and 18% less on a Mac. [See the test](docs/benchmarks.md#against-pytorch-on-a-tesla-t4).
+- **Tiny models train more than twice as fast** as in PyTorch on the same GPU.
 - **A bigger model on a free GPU.** frugl taught Qwen3-8B to talk like a pirate on
   a free 16 GB cloud GPU. [How it fits](docs/guide.md#qlora).
 - **It checks before it starts.** Training can need more memory than you have.
@@ -81,6 +84,10 @@ the code.
   can read and edit. A [tiny GPT](docs/language.md#a-gpt-in-84-lines) takes 84 lines.
 
 ## Try it in 5 minutes
+
+These steps teach a model that can already chat. You can also start from nothing
+and go [from a file of questions to a chat with your own tiny
+AI](docs/from-questions-to-chat.md).
 
 You need a C compiler: `xcode-select --install` on macOS or
 `sudo apt update && sudo apt install build-essential libopenblas-dev` on
@@ -157,6 +164,10 @@ not learn from. Then run the same `frugl train` line:
 {"messages": [{"role": "user", "content": "How do I reset my password?"}, {"role": "assistant", "content": "Open Settings, then Account, and choose Reset password."}]}
 ```
 
+These 100 steps teach a style. Do you want it to know facts, such as those in a
+handbook? [Turn the text into questions](docs/guide.md#teach-a-model-facts-from-your-own-text)
+and train for more steps.
+
 The guide has [longer chats and timings](docs/guide.md#the-quick-start-in-detail)
 and [tool calls](docs/guide.md#fine-tuning-on-conversations).
 
@@ -172,16 +183,20 @@ seconds the first time.
   values in 8 bits ([the run](docs/guide.md#llama-32-1b-from-hugging-face)).
 - **Qwen3-8B on a free 16 GB Kaggle GPU.** A 30-step LoRA fine-tune with the
   model's weights in 4 bits peaked at 13,363 MiB ([the run](docs/guide.md#qlora)).
-- **GPT-2 124M trained in 3.13 GiB** at batch 16x256 on the CPU of an M4 Mac with
-  `--budget 3.1GiB`. That budget takes 16% more computing.
-  PyTorch took 6.90 GiB in its default mode. Tuned by hand it took 3.82 GiB and
-  was faster than frugl ([how it was measured](docs/memory-planning.md#measured-against-pytorch)).
+- **Less memory than PyTorch tuned by hand.** GPT-2 124M trained in 3.13 GiB at
+  batch 16x256 on the CPU of an M4 Mac. You write `--budget 3.1GiB` and frugl does
+  the rest. The lowest we got PyTorch to with hand tuning was 3.82 GiB
+  ([how it was measured](docs/memory-planning.md#measured-against-pytorch)).
 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pytorch-memory-dark.svg">
-    <img src="assets/pytorch-memory-light.svg" width="830" alt="Peak memory to train GPT-2 124M: PyTorch 6.90 GiB, PyTorch with checkpointing 5.32 GiB, PyTorch tuned by hand 3.82 GiB, frugl with a 3.1 GiB budget 3.13 GiB.">
+    <img src="assets/pytorch-memory-light.svg" width="830" alt="Peak memory to train GPT-2 124M: frugl 3.13 GiB, PyTorch tuned by hand 3.82 GiB.">
   </picture>
 
+- **Less GPU memory than PyTorch too.** GPT-2 124M at batch 4x64 peaked at 1,904 MiB
+  on a Tesla T4 and at 2,564 MiB in PyTorch 2.16. A tiny GPT took 0.5 ms a step and
+  1.2 ms in PyTorch at its fastest setting. All of it in 32 bits with the same losses
+  ([the test](docs/benchmarks.md#against-pytorch-on-a-tesla-t4)).
 - **No outside packages.** All 12 packages in
   [Cargo.lock](https://github.com/ambujone/frugl/blob/main/Cargo.lock) are
   frugl's own. It needs a C compiler.
@@ -205,12 +220,12 @@ pre-alpha with one author.
 
 These are all our own so far:
 
-- [promptjit](https://github.com/ambujone/promptjit): an add-on that moves the AI
-  calls that repeat from a big AI to a tiny one that frugl trains. In one test the
-  tiny AI took 86% of the work from an AI 60 times its size
-  ([watch it](https://ambujone.github.io/promptjit/))
-- [Teach a tiny AI in your browser](https://ambujone.github.io/frugl/teach.html):
-  it learns from a list of names and invents new ones
+- [promptjit](https://github.com/ambujone/promptjit): an add-on that cuts the AI
+  bill. It moves the calls that repeat from a big AI to a tiny one that frugl trains
+  and you own. In a live run on 187 receipts the bill fell by 55% with 167 right
+  against 169 ([see it](https://ambujone.github.io/promptjit/))
+- [Build your own AI in your browser](https://ambujone.github.io/frugl/teach.html):
+  press three buttons and it learns to talk, then teach it your dog and keep it
 - [Erase an AI's brain](https://ambujone.github.io/frugl/memory.html): rub away the
   numbers of a tiny language model until it forgets that Earth is round, then make it
   believe a lie and rip that out
@@ -221,19 +236,6 @@ These are all our own so far:
 
 Made something with frugl? [Show it here](https://github.com/ambujone/frugl/issues/new?template=show_what_you_built.yml)
 and I will add it to this list.
-
-## When to use something else
-
-- **Unsloth** is faster on NVIDIA GPUs and supports many more models. In our last test
-  on a Tesla T4 one training step took it 142 ms against 166 ms for frugl. It also
-  used less memory.
-- **PyTorch** is faster on an NVIDIA GPU in its 16-bit mode: 52.6 ms a step against
-  85.8 ms for frugl, which computes this step in 32 bits.
-- **Ollama, llama.cpp or LM Studio** are for running many different models that you
-  do not want to change.
-- **MLX and mlx-lm** suit Python work on a Mac.
-
-[Benchmarks](docs/benchmarks.md) has all the tables with the method for each.
 
 ## Limits
 
@@ -252,6 +254,8 @@ and I will add it to this list.
 ## Docs
 
 - [Guide](docs/guide.md): every command, the data formats and the examples
+- [Benchmarks](docs/benchmarks.md): the speed and memory tests with the method
+  for each
 - [Memory planning](docs/memory-planning.md): how frugl makes a step fit and
   how that compares with PyTorch and JAX
 - [Language](docs/language.md): how to write a model and its training run

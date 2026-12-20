@@ -755,6 +755,10 @@ Memory stored in model parameters, learned memory modules, hidden states, attent
    Ali Behrouz, Meisam Razaviyayn, Peilin Zhong, et al. *NeurIPS 2025*. [[Paper](https://arxiv.org/abs/2512.24695)]\
    ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-Internal-orange) ![](https://img.shields.io/badge/-Latent-purple) ![](https://img.shields.io/badge/-Working-purple) ![](https://img.shields.io/badge/-Memory_Management-orange)
 
+1. **ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation**\
+   Pengcheng Huang, Zhenghao Liu, Yukun Yan, et al. *NeurIPS 2025*. [[Paper](https://arxiv.org/abs/2502.15543)] [[Code](https://github.com/OpenBMB/ParamMute)]\
+   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-Internal-orange) ![](https://img.shields.io/badge/-Parameter-purple) ![](https://img.shields.io/badge/-Semantic-green) ![](https://img.shields.io/badge/-Memory_Management-orange)
+
 1. **EpMAN: Episodic Memory AttentioN for Generalizing to Longer Contexts**\
    Subhajit Chaudhury, Payel Das, Sarathkrishna Swaminathan, et al. *ACL 2025*. [[Paper](https://aclanthology.org/2025.acl-long.574/)]\
    ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-Internal-orange) ![](https://img.shields.io/badge/-Latent-purple) ![](https://img.shields.io/badge/-Episodic-green) ![](https://img.shields.io/badge/-Memory_Management-orange)
@@ -929,8 +933,4 @@ Memory organized as entities, relations, notes, events, or episodes connected by
 
 1. **DYNA : Dynamic Episodic Memory Networks for Augmenting Large Language Models with Temporal Knowledge Graphs in Continuous Learning**\
    Ali Sarabadani, Mahtab Tajvidiyan. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2606.15778)]\
-   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Graph-purple) ![](https://img.shields.io/badge/-Episodic-green) ![](https://img.shields.io/badge/-Memory_Management-orange)
-
-1. **GitOfThoughts: Version-Controlled Reasoning and Agent Memory You Can Replay, Diff, and Merge**\
-   Pavan C Shekar, Abhishek H S, Aswanth Krishnan. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2606.14470)]\
-   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Graph-purple) ![](https://img.shields.io/badge/-Semantic-green) ![](https
+   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Graph-purple) ![](h

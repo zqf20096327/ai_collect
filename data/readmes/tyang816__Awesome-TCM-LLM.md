@@ -4,7 +4,7 @@
 
 ![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-green)  [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Stars](https://img.shields.io/github/stars/tyang816/Awesome-TCM-LLM?color=yellow)  ![Forks](https://img.shields.io/github/forks/tyang816/Awesome-TCM-LLM?color=blue&label=Fork) [![中文门户](https://img.shields.io/badge/中医资源-门户-blue)](https://tcmlm.cn/) [![Project](https://img.shields.io/badge/Project-tcmlm.cn-informational)](https://tcmlm.cn/)
 
-开源中医模型、数据、论文、专利精选，也带一点相关中文医疗。现在大概有 152 条新闻、119 个模型、147 篇综述、106 件专利、211 个数据集、501 篇方法论文、181 门公开课、[60 条专家资料](wiki/Expert.md)，以及 [517 位中医药人工智能导师](wiki/People.md)。[欢迎补条目](CONTRIBUTING.md)。
+开源中医模型、数据、论文、专利精选，也带一点相关中文医疗。现在大概有 153 条新闻、119 个模型、151 篇综述、107 件专利、211 个数据集、508 篇方法论文、186 门公开课、[65 条专家资料](wiki/Expert.md)，以及 [517 位中医药人工智能导师](wiki/People.md)。[欢迎补条目](CONTRIBUTING.md)。
 
 [项目页](https://tcmlm.cn/) · [中文项目页](https://tcmlm.cn/) · [Wiki](wiki/Home.md) · [主页](https://tyang816.github.io/zh/)
 
@@ -298,12 +298,13 @@
 ## 新闻
 
 <details>
-<summary>152 条，最近有：智慧中医医院试点项目中期推进交流会在南京 · 青海省医疗保障局新闻发布会：360项民族 · 内蒙古自治区卫生健康委印发《内蒙古自治区</summary>
+<summary>153 条，最近有：智慧中医医院试点项目中期推进交流会在南京 · 香港浸会大学与兰州大学联合发布「人工智能 · 青海省医疗保障局新闻发布会：360项民族</summary>
 
 <details>
-<summary>2026 · 112</summary>
+<summary>2026 · 113</summary>
 
 - [2026.12.18] 国家中医药管理局规划财务司工作动态，官网发布时间2026-12-18 08:56。近日，智慧中医医院试点项目中期推进交流会在江苏南京召开，国家中医药局党组成员、副局长王思成出席并讲话。会议指出，智慧中医医院试点项目旨在加快推进数智赋能中医药传承创新发展。 [[国家中医药管理局](http://www.natcm.gov.cn/guicaisi/gongzuodongtai/2026-12-18/39406.html)]
+- [2026.12.16] 香港浸会大学中医药学院卞兆祥教授团队与兰州大学世界卫生组织指南实施与知识转化合作中心陈耀龙教授团队联合发布首个以临床问题为导向的人工智能驱动中西医协作临床证据平台 ACE-iMed（AI-empowered Clinical Evidence for Integrated Chinese-Western Medicine）。 [[新闻稿](https://www.hkbu.edu.hk/zh_cn/whats-new/press-release/2026/1216-hkbu-launches-evidence-platform-for-integrated-chinese-western-medicine-to-break-down-language-barriers-support-clinical-practice-and-research-and-advance-the-internationalisation-of-chinese-medicine.html)] [[平台](https://www.aceimed.org/)]
 - [2026.12.14] 青海省人民政府网2026年12月14日刊发青海日报报道（记者王菲菲）：12月7日青海省医疗保障局举行“办好民生实事 增进民生福祉”专场新闻发布会。报道写明，青海省在国家医保药品目录96种民族药基础上增补省级藏蒙药60种，可报销民族药达156种。 [[青海省人民政府网](http://www.qinghai.gov.cn/msfw/system/2026/12/14/030114684.shtml)] [[国家中医药局各地动态](http://www.natcm.gov.cn/xinxifabu/gedidongtai/)]
 - [2026.12.10] 内蒙古自治区卫生健康委员会印发《内蒙古自治区“十五五”中医药（蒙医药）高质量发展规划》（内卫中（蒙）综合发〔2026〕8号，成文日期2026-12-09，官网发布时间2026-12-10），规划文本以附件形式公开。 [[内蒙古自治区卫生健康委](https://wjw.nmg.gov.cn/zfxxgk/fdzzgknr/wjzt/202612/t20261210_2988633.html)] [[规划附件](https://wjw.nmg.gov.cn/zfxxgk/fdzzgknr/wjzt/202612/P020261210371134489548.wps)] [[国家中医药局各地动态](http://www.natcm.gov.cn/xinxifabu/gedidongtai/)]
 - [2026.12.08] 贵州省中医药管理局2026年12月8日在官网“中医工作动态”发布消息，称贵州省大数据发展管理局发布贵州省行业大模型典型应用案例，贵州中医药大学第二附属医院“中医药大模型衍生名老中医经验数智化传承创新应用”项目入选。 [[贵州省中医药管理局](https://atcm.guizhou.gov.cn/xwzx/zyyw/202612/t20261208_91188147.html)]
@@ -481,34 +482,38 @@
 
 ## 专家资料
 
-完整列表共 60 条（含已在新闻栏收录、并在专家资料中交叉列出的条目），写在 [Wiki · 专家资料](wiki/Expert.md)。这里只保留各类数量。收录诊疗指南与共识、标准、药典与质量规范、医保与药品目录、经典名方与制剂、古籍与医案、传承与人才、科研与项目、民族医药与国际化、药材与产业等专家常查正式发布，不进论文栏。已在新闻栏的防治方案、共识、护理方案与药审指导原则等，在 Wiki 中按类列出并标注原在新闻栏，不重复建档。
+完整列表共 65 条（含已在新闻栏收录、并在专家资料中交叉列出的条目），写在 [Wiki · 专家资料](wiki/Expert.md)。这里只保留各类数量。收录诊疗指南与共识、标准、药典与质量规范、医保与药品目录、经典名方与制剂、古籍与医案、传承与人才、科研与项目、民族医药与国际化、药材与产业等专家常查正式发布，不进论文栏。已在新闻栏的防治方案、共识、护理方案与药审指导原则等，在 Wiki 中按类列出并标注原在新闻栏，不重复建档。
 
 | 分类 | 数量 |
 | --- | ---: |
-| 临床规范 | 13 |
-| 标准 | 9 |
+| 临床规范 | 14 |
+| 标准 | 10 |
 | 药典与质量规范 | 4 |
 | 医保与药品目录 | 5 |
-| 经典名方与制剂 | 5 |
+| 经典名方与制剂 | 6 |
 | 古籍与医案 | 2 |
-| 传承与人才 | 5 |
+| 传承与人才 | 6 |
 | 科研与项目 | 10 |
-| 民族医药与国际化 | 4 |
+| 民族医药与国际化 | 5 |
 | 药材与产业 | 3 |
 
 ## 综述
 
 <details>
-<summary>147 篇，按年收着</summary>
+<summary>151 篇，按年收着</summary>
 
 <details>
-<summary>2026 · 96</summary>
+<summary>2026 · 100</summary>
 
+- [*Phytotherapy Research*] **Zou Z 等 2026：中药防治放射性肠损伤的肠道菌群-代谢物-宿主轴机制综述（Phytotherapy Research）** Zou Z、Liu H、Yang Y、Shi Z 等（电子科技大学医学院附属绵阳市中心医院等）在 Phytotherapy Research 发表综述《Traditional Chinese Herbal Medicine for Radiation-Induced Intestinal Injury: The Gut Microbiota-Metaboli… [绵阳市中心医院，电子科技大学医学院] [[DOI](https://doi.org/10.1002/ptr.70577)]
 - [*Chinese Medicine*] **Liu H 等 2026：中药配体垂钓：策略、应用与未来展望（Chinese Medicine）** Haitao Liu、Zheng Wei、Haibo Hu、Xiangjian Zhong、Donghui Peng、Hao Huang、Bin Hu（赣南医科大学、赣州市人民医院等）在 Chinese Medicine 2026年第21卷第1期发表综述《Ligand fishing for Chinese herbal medicines: strateg… [赣南医科大学药学院，赣州市人民医院，郑州大学第一附属医院] [[论文](https://cmjournal.biomedcentral.com/articles/10.1186/s13020-026-01555-1)] [[DOI](https://doi.org/10.1186/s13020-026-01555-1)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13879177/)]
 - [*iMetaOmics*] **Jin L 等 2026：炭药来源碳点：连接中药与先进纳米诊疗的桥梁（iMetaOmics）** Liang Jin、Junyang Shao 等（浙江中医药大学、上海中医药大学、南京医科大学等）在 iMetaOmics 发表综述《Carbon dots from charcoal drugs: A bridge between Chinese herbal and advanced nanotheranostics》（DOI 10.1002/imo2。 [浙江中医药大学，上海中医药大学，南京医科大学] [[DOI](https://doi.org/10.1002/imo2.70162)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13879725/)]
 - [*Evidence-Based Chinese Medicine and Technology Assessment*] **Chen S 等 2026：深度学习用于中医体质分类的诊断准确性与跨情境异质性系统综述与荟萃分析（eCMTA）** Shu-cheng Chen、Wing-fai Yeung、Wing-yan Shih、Hao-xun Du、Qing-ling Yang、Han Li、Jing Qin、Li-xing Lao 在 Evidence-Based Chinese Medicine and Technology Assessment（清华大学出版社）发表系统综述与荟萃分析《Di… [香港理工大学，芝加哥大学，香港中文大学，Virginia University of Integrative Medicine] [[论文](https://www.sciopen.com/article/10.26599/eCMTA.2026.9570050)] [[PDF](https://www.sciopen.com/local/article_pdf/10.26599/eCMTA.2026.9570050.pdf)] [[DOI](https://doi.org/10.26599/eCMTA.2026.9570050)]
 - [*Frontiers in Digital Health*] **Tu et al. 2026: Publication growth and limited late-stage evidence in digital and intelligent acupuncture and moxibustion: a four-database systematic review** Tu Houshu、Hong Jing、Zhu Daocheng、Ouyang Xilin、He Ling、Ye Jing 等在 Frontiers in Digital Health 发表系统综述《Publication growth and limited late-stage evidence in digital and intelligent ac… [江西中医药大学，江西中医药大学附属医院] [[论文](https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1971781/full)] [[PDF](https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1971781/pdf)] [[DOI](https://doi.org/10.3389/fdgth.2026.1971781)]
+- [*Discover Nano*] **Guan Y 等 2026：中药源外泌体样纳米囊泡用于胃肠道疾病治疗综述（Discover Nano）** Guan Y、Li J、Wu M、Xiang D 等（南京中医药大学金陵临床医学院）在 Discover Nano 2026年第21卷发表综述《Chinese herbal medicine-derived exosome-like nanovesicles as emerging therapeutics for gastrointestinal dise… [南京中医药大学金陵临床医学院] [[DOI](https://doi.org/10.1186/s11671-026-05145-w)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13862697/)]
+- [*Phytomedicine*] **Huo D 等 2026：人工智能在人参栽培、质量评价与药理研究中的应用综述（Phytomedicine）** Huo D、Liu J、Zhang L、Liu D 等（吉林农业大学中药材学院等）在 Phytomedicine 2026年第164卷发表综述《Artificial intelligence in ginseng research: applications in cultivation, quality assessment, and pharmacolo… [吉林农业大学中药材学院] [[DOI](https://doi.org/10.1016/j.phymed.2026.159012)]
 - [*Pharmacological Research*] **Wang X 等 2026：中医药中的 RNA 修饰网络：系统药理学与精准治疗的分子框架（Pharmacological Research）** Xiaoxue Wang、Caiyun Shang、Xueqian Liu、Heng Zhang、Jingyi Zhu、Fang Zhang、Haojie Hao（湖北中医药大学药学院、湖北江夏实验室等）在 Pharmacological Research 第234卷发表综述《RNA modification networks in traditional… [湖北中医药大学药学院，湖北江夏实验室，中国科学院武汉病毒研究所] [[DOI](https://doi.org/10.1016/j.phrs.2026.109804)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/43143214/)]
+- [*Molecules*] **Xu L 等 2026：中药源碳点作为自生成纳米药物的形成、药理机制与治疗应用综述（Molecules）** Xu L、Li X、Ye J（西悉尼大学健康科学学院）在 Molecules 2026年第31卷第23期发表综述《Traditional Chinese Medicine-Derived Carbon Dots as Self-Generated Nanomedicines: Formation, Pharmacological Mechanisms, an… [西悉尼大学] [[DOI](https://doi.org/10.3390/molecules31234473)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13860711/)]
 - [*Healthcare*] **Wei等：Chinese Herbal Medicine Pretreatment for Improving Pregnancy Outcomes in Women with Diminished Ovarian Reserve Undergoing In Vitro Fertilization: A Systematic Review and Meta-Analysis of Randomized Controlled Trials** 魏佳丽、贾博超、郝巧珍、李娟、韩梅在 MDPI 期刊 Healthcare 2026 年第 14 卷第 23 期发表的系统评价与荟萃分析（DOI 10.3390/healthcare14234170），评估中药预处理能否改善卵巢储备功能减退（DOR）女性接受体外受精-胚胎移植（IVF-ET）的生殖结局、卵巢反应、储备指标、胚胎质量和安全性。 [北京中医药大学第三附属医院，北京中医药大学，广州医科大学附属第一医院] [[DOI](https://doi.org/10.3390/healthcare14234170)] [[期刊](https://www.mdpi.com/2227-9032/14/23/4170)]
 - [*新疆师范大学学报（自然科学版）*] **刘佳瑶、何丰耀 2026: 数智技术赋能中医药健康服务：应用现状、内在桎梏与突破路径** 刘佳瑶、何丰耀在《新疆师范大学学报（自然科学版）》2026年第45卷第4期发表《数智技术赋能中医药健康服务：应用现状、内在桎梏与突破路径》（52-60页），期刊文章页显示网络出版日期2026/08/31、出版日期2026/12/25；作者单位为西安财经大学统计与数据科学学院和广东省中医院海南医院。 [西安财经大学统计与数据科学学院，广东省中医院海南医院] [[论文](https://cjournal.hep.com.cn/1008-9659/CN/1301128571204989557)] [[PDF](https://cjournal.hep.com.cn/1008-9659/CN/PDF/Y2026/V45/I4/52)]
 - [*Engineering*] **He等：From Four-Diagnostic Signals to Trustworthy Clinical Intelligence: Engineering Digital Characterization and AI-Assisted Decision Support in TCM** 何志远、杨曦、鲍婷婷、陆晨霞等在《Engineering》发表的综述，通讯作者包括闫晓宇、李晓东、王振宇、赵林华和仝小林。文章把中医四诊的数字化表征视为从信号到证据的系统工程问题，梳理多模态四诊采集、语义锚定与质量校验、多模态表征学习、知识表示与动态表型等中间环节，并评述机器学习、知识图谱、大模型和临床决策支持系统在证候识别、处方推荐和风险预测中的应用，区分… [中国中医科学院广安门医院，北京中医药大学，中国科学院上海营养与健康研究所，上海交通大学医学院附属瑞金医院，湖北省中医院] [[DOI](https://doi.org/10.1016/j.eng.2026.10.014)] [[论文](https://www.engineering.org.cn/engi/EN/10.1016/j.eng.2026.10.014)]
@@ -574,13 +579,4 @@
 - [*中华中医药学刊*] **人工智能赋能中医数字化诊断：现状与挑战（中华中医药学刊）** 短文，写人工智能在中医数字化诊断里能做什么，也写了数据质量、说得清说不清、以及和中医理论怎么接上。刊在《中华中医药学刊》。 [[DOI](https://doi.org/10.13193/j.issn.1673-7717.2026.01.004)]
 - [*Chinese Medicine*] **中医为何需要可解释人工智能** 认为中医人工智能的障碍不只是预测分数，而是数据驱动模型和证候、病机这类理论推理对不上，所以需要可解释性。 [[DOI](https://doi.org/10.1186/s13020-026-01455-4)]
 - [*Healthcare*] **东亚传统医学如何进入国际卫生信息标准** 范围综述：检索 2016 年 1 月至 2026 年 3 月的英文文献，看韩医、中医和汉方概念怎样映射进主流卫生信息标准。 [[DOI](https://doi.org/10.3390/healthcare14183011)]
-- [*Integrative Medicine Research*] **Yao et al. 2026: LLM 与循证中医整合（Scoping Review）** PRISMA scoping review，纳入 12 篇（2022-11 至 2026-01），覆盖 LLM 循证中医的证据生成、合成与转化 [University of Geneva，中国医学科学院，Gansu University of Traditional Chinese Medicine，Lanzhou University] [[DOI](https://doi.org/10.1016/j.imr.2026.101349)]
-- [*Journal of Pharmaceutical Analysis*] **Xu et al. 2026: 基于 LLM 的中医智能问答系统综述** 中医智能问答系统谱系综述（KG-QA→LLM-QA、RAG） [天津大学，Tianjin haihe hospital] [[DOI](https://doi.org/10.1016/j.jpha.2025.101406)]
-- [*Engineering*] **XiangShu Omics: A Framework Based on the Spatio–Temporal Field Rhythms of Human Life and Systems Intelligence Methodology** 这篇综述首次系统提出象数组学，并写道其大模型按理、法、方、药的经典治疗逻辑整合大语言模型，例如数智岐黄。 [[DOI](https://doi.org/10.1016/j.eng.2026.02.018)]
-- [*Artificial Intelligence Review*] **Wu et al. 2026: AI 在中药材中的应用综述** 中药学×AI 全栈 survey（成分、靶点、质控，含 LLM 一节） [Northeastern University，First Hospital of China Medical University，China Medical University，Liaoning University] [[DOI](https://doi.org/10.1007/s10462-026-11513-w)]
-- [*Medical Review*] **Wang et al. 2026: 重思中医大模型评测** 指出中医大模型评测仍缺少质量底线：未筛选古籍和网页语料可能含过时或禁用建议，单病例基准也不足以代表临床 [北京中医药大学] [[DOI](https://doi.org/10.1515/mr-2026-0006)]
-- [*Chinese Medicine*] **Wang et al. 2026: 人工智能在中医药研发中的发展与应用综述** 2026年1月8日发表于 Chinese Medicine 的综述，梳理人工智能在中药研发设计、制药过程与市场准入等环节的应用与局限，并讨论与新兴技术结合的方向。 [[DOI](https://doi.org/10.1186/s13020-025-01288-7)] [[论文](https://link.springer.com/article/10.1186/s13020-025-01288-7)]
-- [*Chinese Herbal Medicines*] **Sun et al. 2026: 生成模型在中医药中的进展与应用** 综述生成模型在中医药中的进展与应用 [[DOI](https://doi.org/10.1016/j.chmed.2026.08.013)]
-- [*Information*] **Lu et al. 2026: 深度学习中医诊断方法学质量审计** 系统综述+验证缺口分析：DL 中医疾病诊断研究的方法学质量与临床转化 [香港中文大学] [[DOI](https://doi.org/10.3390/info17060554)]
-- [*ACL 2026*] **LLM-Based Multi-Agent Systems for Clinical Workflows（ACL 2026，邻近）** 工作流级多智能体综述+四层评测栈（safety/process/outcome/operations）；无TCM交集但过程评测主张方法学同构（邻近） [Sanford Health，University of Massachusetts Lowell，University of Massachusetts Amherst] [[DOI](https://doi.org/10.18653/v1/2026.acl-long.2123)]
-- [*Chinese Medicine*] **Han et al. 2026: LLM 在中医中的调优与临床应用（Sc
+- [*Integrative Medicine Research*] **Yao et al. 2026: LLM 与循证中医整合（Scoping Review）** PRISMA scoping review，纳入 12 篇（2022-11 至 2026-01），覆盖 LLM 循证中医的证据生成、合成与转化 [University of Gene

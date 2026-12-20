@@ -54,6 +54,7 @@ Enjoy 🤩
 - ![GitHub Repo stars](https://img.shields.io/github/stars/readur/readur) [readur](https://github.com/readur/readur) 文档管理系统，支持文件上传、OCR 提取文本、多语言搜索和同步，适用于需要快速处理 PDF、图像、Office 文档等的场景
 - [JOPDF](https://www.jopdf.com) (Windows, Linux, macOS) 免费的跨平台PDF编辑器
 - [PDFluent](https://pdfluent.com/) (Windows, macOS) PDF编辑器
+- ![GitHub Repo stars](https://img.shields.io/github/stars/anomalyco/darkline) [Darkline](https://github.com/anomalyco/darkline) native PDF reader. Built with Rust
 
 ### 📙Reading 看书软件 电子书
 
@@ -1275,7 +1276,4 @@ Vector Database（向量数据库）
   - ![GitHub Repo stars](https://img.shields.io/github/stars/LAION-AI/Open-Assistant) [Open-Assistant](https://github.com/LAION-AI/Open-Assistant) 2023
   - ![GitHub Repo stars](https://img.shields.io/github/stars/togethercomputer/OpenChatKit) [OpenChatKit](https://github.com/togethercomputer/OpenChatKit) 前 OpenAI 的团队打造
   - ![GitHub Repo stars](https://img.shields.io/github/stars/fuergaosi233/wechat-chatgpt) [wechat-chatgpt](https://github.com/fuergaosi233/wechat-chatgpt) ChatGPT On WeChat via wechaty
-  - ![GitHub Repo stars](https://img.shields.io/github/stars/memochou1993/gpt-ai-assistant) [GPT AI Assistant](https://github.com/memochou1993/gpt-ai-assistant) GPT LINE bot on Vercel
-
-### ✅To do list, Task, Reminder
-
+  - ![GitHub Repo stars](https://img.shields.io/github

@@ -9,7 +9,7 @@ Spindle runs [Standard Agent Specification](https://standardagentspec.org/) 0.2.
 
 ## Run an agent without a model key
 
-From the repository root, use Node 22.19.0 or later and pnpm 12. The workspace pins pnpm 12.23.0. Build once, then run the compiled CLI with Node or Bun 1.4.5. To install the global `spindle` command from a local checkout, run `npm install -g ./packages/runtime` after `pnpm build`.
+From the repository root, use Node 22.19.0 or later and pnpm 12. The workspace pins pnpm 12.23.0. Build once, then run the compiled CLI with Node or Bun 1.5.0. To install the global `spindle` command from a local checkout, run `npm install -g ./packages/runtime` after `pnpm build`.
 
 ```sh
 pnpm install
@@ -190,7 +190,9 @@ Make sure the client can find `spindle` on its PATH or use its absolute path. Pa
 
 One server process binds one workspace. If you omit `--workspace`, Spindle uses the server's starting directory. Restart the server to change workspace, registrations or routes. Edits to `agents.toml` take effect the next time you start an alias. Discovery loads trusted project code for every registered alias. If it fails, run `spindle tools describe` with the alias named in the error.
 
-The `session` and `reply` modes return the selected answer as text. A failed invocation returns a tool error with the Spindle failure code. Use `--timeout SECONDS` to change the 300-second deadline per discovery request or call. The client may impose a shorter timeout. Cancelling a call stops its worker. Closing stdin stops the server and its workers. External effects can outlive cancellation.
+Spindle supports MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`. Use `2025-06-18` or `2025-11-25` if your client reads `outputSchema` or `structuredContent`; earlier revisions receive interactive results as JSON text.
+
+The `session` and `reply` modes return the selected answer as text. A failed invocation returns a tool error with the Spindle failure code. Use `--timeout SECONDS` to change the 300-second deadline per discovery request or call. The client may impose a shorter timeout. Cancelling a call stops its worker. Closing stdin or stdout stops the server and its workers. External effects can outlive cancellation.
 
 ### Let an MCP tool ask questions
 
@@ -223,6 +225,8 @@ spindle mcp --workspace /work/app --sessions-dir "$HOME/.local/state/spindle/ses
 Call `plan_upgrade` with `{"message":"Plan the web-api upgrade"}`. A `completed` response contains the final `result`. On `needs_input`, answer every question in one `spindle_answer` call. For example, if the tool asks which Node version CI runs, send `{"continuation":"c1","answers":[{"id":"target","answer":"24"}]}`. Replace `c1` with the returned continuation. Treat it as a credential. Repeat with the new continuation if the agent asks again. No worker waits for you between calls.
 
 **If an answer reply is lost**, retry with the same continuation and answers. Starting the alias again creates a new conversation. A lost initial reply cannot be recovered. The example retains questions and saved replies for one day each. Expiry leaves the files on disk. See [retry rules and offline cleanup](docs/design/workspace-settings.md#interactive-conversations).
+
+This repository ships a complete interactive MCP specialist in [`packages/code-reviewer`](packages/code-reviewer/README.md). It inspects a Git change on its own, asks neutral questions before blocking on avoidable structural simplifications, enforces evidence-backed reconciliation in its tools, and returns a structured verdict.
 
 ## CLI reference
 

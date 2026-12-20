@@ -60,7 +60,7 @@ Run `hooman` after installation. On first launch, choose an inference provider a
 ## Why Hooman
 
 - **Full-stack, not single-surface** — CLI, VS Code, ACP, daemon channels, and Design mode share one runtime and one local config.
-- **Local-first by default** — first-run setup offers llama.cpp (GGUF) and Apple Silicon MLX; weights download on demand; no API key required to start.
+- **Local-first by default** — first-run setup offers llama.cpp (GGUF) and Apple Silicon MLX; weights download on demand; no API key required to start. Setup enables [llama.cpp prompt caching](https://vaibhavpandey.com/hooman/guides/configuration/models/llama-cpp/#sessions-and-prompt-caching) with `"promptCache": true` in provider options. Omitting the field disables prompt reuse in memory and on disk. [MLX setup](https://vaibhavpandey.com/hooman/guides/configuration/models/mlx/#sessions-and-prompt-caching) enables memory reuse with `"promptCache": {}`. Disk snapshots require `"persist": true` inside that object.
 - **Enterprise-friendly** — MIT license, BYOK, OpenAI-compatible custom base URLs, no telemetry, data residency under your control.
 - **Most-featured agent toolkit** — Agent / Plan / Ask / Design modes, MCP + OAuth, skills, subagents, approvals, background shell jobs, context & cost tracking.
 
@@ -68,7 +68,7 @@ Run `hooman` after installation. On first launch, choose an inference provider a
 
 - [Models](https://vaibhavpandey.com/hooman/guides/configuration/models/) — run locally, connect to a hosted provider like [Google](https://vaibhavpandey.com/hooman/guides/configuration/models/google/), or use an OpenAI-compatible endpoint.
 - [Modes](https://vaibhavpandey.com/hooman/guides/modes/) — switch between Agent, Plan, Ask and [Design](https://vaibhavpandey.com/hooman/guides/modes/design/).
-- [Voice chat](https://vaibhavpandey.com/hooman/guides/voice/) — dictate requests, steer a running task and hear replies in the CLI or VS Code. While listening, Hooman can share window titles and screenshots by default.
+- [Voice chat](https://vaibhavpandey.com/hooman/guides/voice/) — dictate requests, steer a running task and hear replies in the CLI or VS Code. Setup configures audio.cpp with Cohere Transcribe 2.0 Nano for transcription and Pocket TTS with Alba for spoken replies. The CLI and VS Code show download progress when you first use voice. Choose other [audio.cpp models on Hugging Face](https://huggingface.co/audio-cpp/audio.cpp-gguf) or enter a local model path in Voice settings. While listening, Hooman can share window titles and screenshots by default.
 - [Browser](https://vaibhavpandey.com/hooman/guides/browser/) and [desktop](https://vaibhavpandey.com/hooman/guides/computer/) automation — navigate pages, interact with apps and fill forms.
 - [Passwords and secrets](https://vaibhavpandey.com/hooman/guides/credentials/) — manage encrypted logins and OS vault entries, then [reference secrets in configuration](https://vaibhavpandey.com/hooman/guides/credentials/#use-secrets-in-configuration).
 - [MCP](https://vaibhavpandey.com/hooman/guides/mcp/) — connect local and remote tools, authenticate with OAuth and automate channels with `hooman daemon`.

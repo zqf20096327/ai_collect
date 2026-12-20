@@ -14,8 +14,8 @@ Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT brid
 
 <!-- GitHub only: build badges and the Marketplace button -->
 <!-- ha-marketplace:exclude-start -->
-[![Version](https://img.shields.io/badge/version-1.41.1-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
-[![Tests](https://img.shields.io/badge/tests-10237-brightgreen.svg)](#quality)
+[![Version](https://img.shields.io/badge/version-1.42.0-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-10367-brightgreen.svg)](#quality)
 [![Coverage](https://img.shields.io/badge/coverage-100.00%25-brightgreen.svg)](#quality)
 [![Ruff](https://img.shields.io/badge/ruff-clean-brightgreen.svg)](https://github.com/astral-sh/ruff)
 [![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-brightgreen.svg)](https://pylint.readthedocs.io/)
@@ -59,7 +59,7 @@ Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT brid
 
 Five cards served by the integration itself: nothing to install, nothing
 to paste, updated with every release. **Add card → search *Daikin***.
-English, Dutch, French and Italian, light and dark theme, one heat pump per card
+English, Dutch, French, Italian and German, light and dark theme, one heat pump per card
 when you have several.
 
 | Daily summary | Efficiency | Performance | Reports | Building |
@@ -117,7 +117,7 @@ These change how your heat pump runs: read the
   your room temperature.
 - **21 alerts.** Pendulum, short runs, backup heater and defrost use,
   COP drops, ML anomalies, data problems. Per-alert switches, quiet hours,
-  any notify entity, English / Dutch / French / Italian.
+  any notify entity, English / Dutch / French / Italian / German.
   [Alerts](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/ALERTS.md)
 - **Learns your installation.** A behaviour baseline per mode and outdoor
   band, adaptive thresholds and weekly clustering, all local.
@@ -252,7 +252,7 @@ Start at the [documentation index](https://github.com/elRadix/daikin_cycle_ml/bl
 
 100 % test coverage, mypy strict, Pylint 10/10 and ruff on every pull
 request; the tests replay real diagnostics files from users' installations
-and render every native card in English, Dutch, French and Italian. Integration
+and render every native card in English, Dutch, French, Italian and German. Integration
 Quality Scale: **Platinum** (self-declared, checked by tests). Details in
 [Development](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/DEVELOPMENT.md).
 
@@ -302,6 +302,10 @@ v1.36.0 remain under MIT. Full text: [LICENSE](https://github.com/elRadix/daikin
 
 ## Acknowledgements
 
+- **[@benni44](https://github.com/benni44)** contributed
+  the German Home Assistant setup and dashboard-card translations in
+  [#1416](https://github.com/elRadix/daikin_cycle_ml/pull/1416).
+  See the [German card screenshots](docs/assets/releases/v1.42.0/README.md).
 - **ESPAltherma** and [@raomin](https://github.com/raomin): the data source
   that makes this possible.
 - **Daikin Altherma users** on Tweakers, GitHub and the Home Assistant

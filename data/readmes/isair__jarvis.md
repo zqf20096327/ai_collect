@@ -19,9 +19,9 @@ Talk naturally, as if Jarvis were a third person in the room.
 
 Jarvis is built to be part of the conversation. Talk through an idea, discuss plans with a friend, then ask “Jarvis, what do you think?” While listening, it keeps a short, temporary rolling transcript of nearby speech so it can join an ongoing conversation using what was just discussed.
 
-Address Jarvis by name anywhere in a sentence and follow up naturally. Speech recognition, language models and speech synthesis run on hardware you control.
+Address Jarvis by name anywhere in a sentence and follow up naturally. If Jarvis misses a short reply, say its name again. Speech recognition, language models and speech synthesis run on hardware you control.
 
-Your diary and knowledge graph stay on your computer. Speech and chat models run locally when you use a local model server. Sensitive information is redacted before reaching model context or the saved diary. Web search, weather and connected tools use the network for those requests.
+Your diary and knowledge graph stay on your computer. Speech and chat models run locally when you use a local model server. Sensitive information is redacted before reaching model context or the saved diary. Web search, weather and connected tools use the network for those requests. If a search is blocked, Jarvis can check Wikipedia for a partial answer.
 
 <p align="center">
   <img src="docs/img/face.png" alt="Jarvis's floating amber face, with no frame or background" width="420">
@@ -39,6 +39,8 @@ Your diary and knowledge graph stay on your computer. Speech and chat models run
 | macOS · Intel | `Jarvis-macOS-x64.zip` | Extract, move to Applications, then right-click → Open |
 | Windows · x64 | `Jarvis-Windows-x64.zip` | Extract, then run `Jarvis.exe` |
 | Linux · x64 | `Jarvis-Linux-x64.tar.gz` | Extract, then run `./Jarvis/Jarvis` |
+
+Linux x64 packages are built on Ubuntu 24.04.
 
 **2. Choose your local models.** The setup wizard guides you through speech recognition and a model server. Use [Ollama](https://ollama.com/download), or connect an OpenAI-compatible server you already run, such as LM Studio, oMLX or llama.cpp.
 
@@ -70,8 +72,9 @@ For an experimental 27B alternative, see the [Bonsai 2 local setup guide](docs/B
 
 - **A third person in the room.** Bring Jarvis into an ongoing conversation with friends, talk through a problem aloud, or ask it to weigh in on a decision. “Jarvis, what do you think?” draws on the recent discussion, not just that one sentence.
 - **Remember beyond one session.** Ask about past conversations, preferences and plans. Browse your local diary and knowledge graph in the Memory Viewer.
-- **Get things done.** Built-in tools cover web search, weather, time, screenshot OCR, file access, optional search across your text and Markdown folders, nutrition tracking and optional location awareness.
-- **Connect your own tools.** MCP servers add browser automation, smart-home controls and other integrations.
+- **Get things done.** Built-in tools cover web search, weather, time, screenshot OCR, file access, optional search across your text and Markdown folders, nutrition tracking, countdown timers (until Jarvis restarts) and optional location awareness.
+- **Unlimited MCP tools, focused context.** Connect browser automation, smart-home controls and other integrations. Jarvis selects relevant tools for each request and can discover more mid-conversation, keeping unused tools out of the reply context as your toolset grows.
+- **Experimental local skills.** Reuse instructions from local `SKILL.md` packages in voice and text chat. Add a library of any size; Jarvis searches descriptions and loads relevant instructions and references within a bounded reply context.
 - **Dictate into other apps.** Hold a hotkey, speak, then release to paste locally transcribed text. See the [platform limitations](#known-limitations) first.
 - **Type when you need to.** The companion chat shares your voice conversation and memory. Text replies are silent, and you can rewind a sent message to regenerate from that point.
 - **Optional background work.** Enable Background Tasks in Settings to queue work locally, follow results and cancel requests. Off by default.
@@ -135,6 +138,16 @@ Jarvis is developed primarily on macOS. Windows and Linux behaviour may differ. 
 
 Most people can use **Settings** from the tray. Advanced setups can edit `~/.config/jarvis/config.json`.
 
+Make a sustained “shhh” sound to interrupt a spoken reply. Set `shush_detection_enabled` to `false` to turn off this shortcut. Spoken stop commands remain available.
+
+Local skills are experimental and off by default. Models can skip required
+reference reads. In Settings → Features, enable **Local Skills**
+and add **Skill Library Folders** containing skill directories, each with a
+`SKILL.md` file. Only add instructions you trust. Search matches names and
+description words; it does not translate between languages. Large instructions
+need smaller reference files (12 KiB per file, 16 KiB loaded per reply). Skills
+do not run scripts automatically or grant extra tool permissions.
+
 [**Open the configuration guide →**](docs/CONFIGURATION.md)
 
 The guide covers local model servers, speech recognition, Low Power Mode, voices, dictation, location, MCP integrations and troubleshooting.
@@ -161,8 +174,10 @@ Connect MCP servers for browser automation, Home Assistant, GitHub, databases an
 
 - 🔊 **Piper download interruptions:** Connection resets and timeouts receive bounded retries. If they persist, check connectivity and restart Jarvis; completed voice files are retained. Certificate errors require correcting the trust configuration.
 
-- 📥 **Whisper download failures:** Faster-whisper downloads run in a separate process with a five-minute limit. If a download crashes or times out, restart Jarvis to resume it; cached models stay available offline.
+- 📥 **Whisper download failures:** Faster-whisper downloads have a five-minute limit. Restart Jarvis after a crash or timeout to resume the download and keep using cached models offline. For incomplete models, Logs names the required files that are missing or empty.
 - 🎤 **Whisper cache errors:** Jarvis attempts one clean download recovery per startup. If it fails, check connectivity and free disk space, then follow the printed cache guidance and restart. Device fallbacks retain files downloaded during recovery.
+
+- 💾 **Whisper cannot allocate memory:** Close other applications or choose a smaller Whisper model in Settings, then restart Jarvis.
 
 <details>
 <summary><strong>No default microphone found</strong></summary>
@@ -175,6 +190,13 @@ Select an available microphone in Jarvis Settings, or set a default recording in
 <summary><strong>Bluetooth microphone will not start</strong></summary>
 
 Select the headset's microphone/input profile in Settings, not its playback device. Jarvis uses the selected input for listening and dictation, tries compatible mono, stereo and device-native capture formats, then converts multichannel input to mono for speech recognition. If that input is unavailable, select another microphone in Settings. If capture still fails, check that the microphone works in your system's recorder and share the error from Logs; Bluetooth driver/profile limitations can still prevent capture.
+
+</details>
+
+<details>
+<summary><strong>Listening, but speech is not recognised</strong></summary>
+
+Settings shows each microphone's audio API so you can distinguish same-named inputs. Check that the selected microphone works in your system's recorder. When reporting a problem, include the selected device, Capture format and Input signal lines from Logs after trying a spoken request. These show signal levels and counts without recording audio; enable voice debug for continuous diagnostics.
 
 </details>
 
@@ -195,7 +217,7 @@ Open **Logs** from the tray. The progress card shows transfer details when avail
 <details>
 <summary><strong>Warmup passed, but a request timed out</strong></summary>
 
-Warmup checks model loading with a small probe, not a full request. Voice intent detection has a separate timeout from chat. Check the limit shown in the log and your local server's responsiveness.
+Ollama warmup, voice and chat share a context window with tool and memory helpers to avoid reloading models mid-reply. A short probe can still succeed when a full request times out. Voice intent detection has its own deadline. Check the limit in the log and your local server's response time.
 
 </details>
 

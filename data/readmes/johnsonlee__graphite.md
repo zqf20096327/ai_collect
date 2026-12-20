@@ -202,6 +202,10 @@ graphite build --lang js ./dist -o project.graphite
 graphite verify project.graphite
 ```
 
+For JavaScript builds, the Web analyzer writes a temporary `graph.json`.
+The Rust importer validates the JSON and saves the graph. See the
+[graph construction paths](docs/universal-schema-logical-model.md).
+
 `graphite frontend install ts` and `graphite frontend install es` install the same executable.
 It includes the Bun runtime, TypeScript parser and standard library declarations,
 so building a graph requires no separate Node.js, Bun or npm installation. Saved graphs use
@@ -436,10 +440,12 @@ graphite serve --graph myapp:myapp.graphite
 For toolchain setup, directory selection, existing DerivedData and correctness
 checks on an iOS app, see [Build an iOS application graph](docs/ios-app-build.md).
 
-Under the hood every non-JVM frontend writes a **Graph IR** (`ir/graphite_ir.proto`, a
-stream of protobuf chunks) and `graphite import <ir> -o <graph>` persists it with the
-JVM frontend's writer; `build` does both steps and removes the IR. The frontend itself
-speaks a three-command protocol (`describe`, `build --out`, `version`) and can be run on
+The Apple frontend writes **Graph IR** as a stream of Protobuf chunks
+(`ir/graphite_ir.proto`). `graphite build` passes that stream to the JVM importer
+and writer, then removes the temporary IR. To import an existing stream, run
+`graphite import <ir> -o <graph>`.
+
+The Apple frontend speaks a three-command protocol (`describe`, `build --out`, `version`) and can be run on
 its own, or built from source with `frontend/apple/swift.sh build -c release`.
 
 For a project or workspace the frontend picks the scheme when there is exactly one
@@ -758,46 +764,50 @@ val graph = GraphStore.load(dir, GraphStore.LoadMode.MAPPED)  // always mmap
 
 ```kotlin
 graph.resources.list("**/*.xml").forEach { entry ->
-    println(entry.path)  // e.g., "config/application.yml"
+    println(entry.path)  // e.g., "config/application.xml"
 }
 ```
 
 ### Query Resources With Cypher
 
-Resources are also indexed into the graph, so you can query them with Cypher and
-cross-reference them with call sites:
+**JVM.** The JVM frontend indexes resource files and links them to call sites.
+It does not turn file contents into `ResourceValue` nodes. For example, package
+`application.properties` at the root of a JAR and load it with
+`ClassLoader.getResourceAsStream` and `Properties.load`. To find a subsequent
+`getProperty` call linked to that file, run this query.
 
 ```cypher
-// Structured resource values
-MATCH (r:ResourceValue {key: "feature.mode"})
-RETURN r.path, r.value
-
-// Nested JSON / XML values
-MATCH (r:ResourceValue)
-WHERE r.key IN ["feature.enabled", "service.endpoint", "service.@enabled"]
-RETURN r.path, r.key, r.value
-
-// Which call sites read a specific key
-MATCH (r:ResourceValue {key: "feature.mode"})-[:RESOURCE_LOOKUP]->(cs:CallSiteNode)
-RETURN cs.caller_signature, cs.callee_signature
-
-// Resource files opened by code
-MATCH (f:ResourceFile)-[e:RESOURCE_OPEN|RESOURCE_LOAD|RESOURCE_BUNDLE_CANDIDATE]->(cs:CallSiteNode)
-RETURN f.path, e.kind, cs.caller_signature, cs.callee_signature
+MATCH (f:ResourceFile {path: "application.properties"})-[e:RESOURCE_LOOKUP]->(cs:CallSite)
+RETURN f.path AS path, type(e) AS relation, cs.callee_name AS method
 ```
 
-Resource relationships are exposed as dedicated edge types:
+The link identifies the file. It cannot tell you which key was read or its value.
+
+**Apple.** Pass a built `.app` or `.appex` to [`--resource-bundle`](docs/ios-app-build.md#inventory-a-selected-built-applications-resources).
+The Apple frontend emits `ResourceValue` nodes for supported `Info.plist` entries
+and localized `.strings` entries. For a table containing `"welcome" = "Hello";`,
+the query below returns the bundle-qualified path and `Hello`.
+
+```cypher
+MATCH (r:ResourceValue {key: "welcome"})
+RETURN r.path AS path, r.value AS value
+```
+
+The inventory does not infer code lookups. File and value nodes share a path.
+The current schema has no `RESOURCE_CONTAINS` relationship.
+
+The JVM frontend can link a `ResourceFile` to a `CallSite` with these relationships.
 
 | Type | Meaning |
 |------|---------|
-| `RESOURCE_CONTAINS` | `ResourceFile -> ResourceValue` |
-| `RESOURCE_OPEN` | Resource file opened directly by code |
-| `RESOURCE_LOAD` | Resource content loaded by parsers/bundles |
-| `RESOURCE_BUNDLE_CANDIDATE` | `ResourceBundle.getBundle(...)` candidate resolution |
-| `RESOURCE_LOOKUP` | Concrete key/value lookup (`getProperty`, `getString`, `getObject`) |
-| `RESOURCE_KEYS` | Key enumeration (`getKeys`) |
+| `RESOURCE_OPEN` | Code opens the file |
+| `RESOURCE_LOAD` | A parser or bundle loads the file |
+| `RESOURCE_BUNDLE_CANDIDATE` | Candidate for `ResourceBundle.getBundle(...)` |
+| `RESOURCE_LOOKUP` | File associated with `getProperty`, `getString` or `getObject` |
+| `RESOURCE_KEYS` | File associated with `getKeys` |
 
-Resource path indexing currently covers:
+The JVM frontend indexes paths for these resources.
+
 - `.properties`
 - `.yml` / `.yaml`
 - Java properties XML (`Properties.loadFromXML`)
@@ -994,9 +1004,9 @@ For the proposed scope of analysis across artifacts and services, see
 
 ```
 graphite/
-├── ir/                     # graphite_ir.proto: the Graph IR other frontends write
+├── ir/                     # graphite_ir.proto: Protobuf Graph IR for Apple builds and explicit imports
 ├── frontend/
-│   ├── web/                # JavaScript artifact frontend (standalone release binary)
+│   ├── web/                # JavaScript artifact frontend (graph.json → Rust importer)
 │   ├── jvm/                # JVM frontend (Kotlin, Gradle projects keep their short names)
 │   │   ├── core/           # Graph interface, nodes, edges, analysis
 │   │   ├── ir/             # Graph IR reader (protobuf bindings + DefaultGraph builder)

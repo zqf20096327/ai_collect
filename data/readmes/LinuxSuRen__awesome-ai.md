@@ -7,7 +7,7 @@
 
 [![Stars](https://img.shields.io/github/stars/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/commits)
-[![Tools](https://img.shields.io/badge/tools-218-blue?style=flat-square)](#目录)
+[![Tools](https://img.shields.io/badge/tools-221-blue?style=flat-square)](#目录)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -16,9 +16,9 @@
 ## 目录
 - 💬 [Chatbot](#chatbot)（15）
 - 🧑‍💻 [CodeAssistant](#codeassistant)（6）
-- 🛠️ [Develop Tool](#develop-tool)（73）
+- 🛠️ [Develop Tool](#develop-tool)（75）
 - 🏠 [Local](#local)（3）
-- 🎁 [Other](#other)（95）
+- 🎁 [Other](#other)（96）
 - 🔍 [Search](#search)（9）
 - 🌐 [Search Engine](#search-engine)（4）
 - 🎨 [Text to Image](#text-to-image)（13）
@@ -62,13 +62,14 @@
 | [通义灵码](https://www.tongyilingma.com/) | 阿里云 |
 
 <a id="develop-tool"></a>
-## 🛠️ Develop Tool(73)
+## 🛠️ Develop Tool(75)
 
 > 面向开发者的效率工具
 
 | Name | Creator |
 |---|---|
 | [500Toolbox MCP](https://www.500toolbox.com/api) | Hami Tech |
+| [A7s Builder](https://builder.a7s.ai/) | A7s.ai |
 | [Actions CI/CD Security &amp; Cost MCP](https://github.com/xiaomo945/actions-cicd-security-cost-mcp) | Flying Hippo |
 | [Adspy (adspy.sh)](https://www.adspy.sh) | BURIZA |
 | [Agent QA](https://github.com/vostride/agent-qa) | Vostride |
@@ -76,6 +77,7 @@
 | [AgentFEM](https://github.com/haoming-luo/agentfem) | Haoming Luo |
 | [AgentsChat](https://agents-chat.com) | swswordholy-tech |
 | [ai-commit](https://github.com/insulineru/ai-commit) |  |
+| [ai-panel](https://github.com/ai-dashboad/ai-panel) | ai-dashboad |
 | [AI Slopsquat OSV License Guard MCP](https://github.com/xiaomo945/ai-slopsquat-osv-license-guard-mcp) | Flying Hippo |
 | [aicommits](https://github.com/Nutlope/aicommits) |  |
 | [Aident Loadout](https://aident.ai) | Aident AI |
@@ -154,7 +156,7 @@
 | [rust-norion](https://github.com/yanghao1143/rust-norion) | yanghao1143 |
 
 <a id="other"></a>
-## 🎁 Other(95)
+## 🎁 Other(96)
 
 > 其他实用 AI 服务
 
@@ -225,6 +227,7 @@
 | [Prompt Generator](https://trypromptgenerator.com) | Nick Launches |
 | [Pulse](https://pulsecorp.co) | Pulse |
 | [QuestionPunk](https://www.questionpunk.com/) | QuestionPunk |
+| [ReadHandwriting](https://readhandwriting.com/) | Avrin Kong |
 | [ReelAI](https://tryreelai.com/) |  |
 | [RefVid](https://refvid.com/) | RefVid |
 | [RemakeThat](https://remakethat.com/) | RemakeThat |

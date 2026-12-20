@@ -53,7 +53,9 @@ and [oMLX](https://github.com/jundot/omlx) is planned.
   time to first token and a chart of the last 20 requests in the panel.
 - **Models from Hugging Face.** Search as you type, see each variant's size
   and whether it fits in memory, download beside a running server, delete
-  with the space it frees.
+  with the space it frees. Splash models include Muse Glimmer 1.5 and models
+  whose vision input and DFlash2 draft were installed with custom source
+  options.
 - **Coding agents.** Claude Code, Codex, OpenCode or Pi in Terminal, Ghostty
   or Rex, already pointed at the local server of any engine.
 - **Private by default.** The server listens on this Mac only; network access
@@ -82,6 +84,53 @@ setting also keeps it still.
   <img src="docs/images/menubar-light.png" alt="The menu-bar icon: generating, ready, loading, unloaded when idle, stopped, failed to start">
 </picture>
 
+## OpenCode Desktop
+
+Start and stop local models from the OpenCode sidebar. Syntha’s built-in
+plugin lists installed models by engine and shows the quantization of each
+variant. When a model is ready, select it under **Syntha** in the chat’s
+model picker.
+
+![Syntha’s plugin switch, OpenCode’s sidebar menu grouped by engine, and the collapsed row with a Stop button for Muse Glimmer](docs/images/opencode.png)
+
+### Set up the plugin
+
+In Syntha’s **Settings → General**, enable **OpenCode Desktop plugin**.
+Restart OpenCode Desktop if necessary and approve Syntha’s `process`
+permission. The plugin uses macOS `nc` to talk to Syntha over a private
+Unix socket and `open` to reopen Syntha. It needs no API key or TCP control
+port. Tested with OpenCode Desktop 2.6.6 on macOS.
+
+Click the model name at the bottom of the sidebar, choose an installed
+variant under Splash or llama.cpp, then press Play. Syntha uses its saved
+context, drafter, LoRA and other settings for that exact model. Stop the
+running model before switching. The plugin cannot stop external servers.
+
+### How the model list stays in sync
+
+Models started from Syntha’s menu bar appear in OpenCode too.
+Switching replaces the entry; stopping the
+server, quitting Syntha or disabling the plugin removes it.
+
+If the server unloads the model to free memory while idle, the model
+stays in the picker and the sidebar still shows **Stop**. Your next
+message reloads the weights automatically, so the first reply may take
+longer.
+
+The bundled OpenCode server plugin checks Syntha’s status every two seconds,
+then reads the serving engine’s model ID, context and capabilities over
+loopback on each new run. It updates `syntha-local` in memory without
+editing configuration files or choosing a default model. It ignores
+external servers and leaves an existing `syntha-local` provider alone.
+For network mode, OpenCode needs the server key in its own `SYNTHA_API_KEY`
+environment variable; the plugin skips protected servers without it.
+Syntha never sends its Keychain key to the plugin.
+
+Syntha installs and updates its bundled plugin in
+`~/.config/opencode/plugins/syntha` (or under `$XDG_CONFIG_HOME`).
+Turning the switch off closes the socket and removes the unmodified
+plugin. If you edited those files, move them aside before reinstalling.
+
 ## Thermal alerts
 
 Turn on “Warn when Mac gets hot” in Settings → General and allow notifications
@@ -94,8 +143,9 @@ generation or change the model.
 ## Light and dark
 
 The panel follows the system theme, or the one you switch to in its header.
+Hover over the engine name for server details, including uptime.
 
-<img src="docs/images/themes.png" alt="The same llama.cpp panel with the list of the three engines open, in the light and the dark theme">
+<img src="docs/images/themes.png" alt="The same llama.cpp panel with the engine list open, in the light and the dark theme">
 
 ## Languages
 
@@ -153,20 +203,25 @@ Look for `accepted` and `source=Notarized Developer ID`.
   stops it when you quit. A server started elsewhere (for example in a
   terminal) is detected and shown as running outside the panel.
 - **State at a glance.** The menu-bar icon shows the active engine’s state.
-  The panel shows loading, ready, generating, unloaded,
-  not responding, stopping and error states, with the reason and the last
+  The model name gets the full row. When stopped, the button just says
+  Start. While running, the same button shows the state (loading, ready,
+  generating or unloaded) alongside its action. Click anywhere on it.
+  The panel warns when the server stops responding and shows the reason and the last
   log line when a start fails (port in use, missing model, not enough
   memory). Beside the address, a chip shows the model's context ("↔ 64K"):
-  the server's while it runs, else the one chosen in Settings.
-- **Model loading.** The badge counts elapsed seconds, even after a minute.
-  One line below the bar shows the latest stage reported by the engine.
-  Each new stage slides up into view unless Reduce Motion is on. Splash
-  reports weight loading, expert memory and warm-up steps. The bar fills
-  as those steps finish. For llama.cpp, Syntha runs `llama-server` with
-  `-lv 4` to show tensor loading, layers on the GPU, KV cache setup,
-  warm-up and slot initialization. This also makes the server log more
-  verbose. Without a step count, the bar shows activity. File downloads
-  have their own progress indicator.
+  the server's while it runs, else the saved choice or Auto.
+- **Quick model settings.** Click the context size to choose a preset or
+  Other… to enter a size in K tokens. The sliders beside it open the
+  available drafter and LoRA adapter choices. Each model remembers one of
+  each and can use both together. Splash always runs a drafter; choose
+  Default to use the model family's draft. Changing a quick setting while
+  loading starts the load over immediately. Once the server is running,
+  Syntha asks before saving the change and restarting.
+- **Model loading.** The Cancel button shows elapsed time and fills as
+  warm-up steps finish. Without a step count, the background shows activity.
+  Screen readers also announce the engine's current stage. Syntha runs
+  `llama-server` with `-lv 4` for these details, which makes the server log
+  more verbose. File downloads have their own progress indicator.
 - **Metrics.** Memory against the engine's budget, conversation state on
   disk, average speed over the last 10 requests, time to first token and
   prefill speed (input tokens processed per second). A chart at the bottom
@@ -247,6 +302,14 @@ Look for `accepted` and `source=Notarized Developer ID`.
   notarization ticket, and Syntha offers its updates instead. A copy that
   cannot replace itself (in a folder you cannot write to, or opened from the
   disk image) directs you to GitHub for the latest version.
+- **Draft model (Splash).** Splash always runs a DFlash2 draft. Settings →
+  Model → Draft model replaces the family's default draft with another
+  repository, passed as `splash serve --draft-model`; the list offers the
+  DFlash2 drafts in the local Hugging Face cache. A model installed with
+  `splash serve --model … --draft-model …` appears in the model list and
+  starts with its recorded draft; keep **Default** to use it. Choosing
+  another draft installs a separate selection: the first install is made by
+  Splash with the same flag (online, then Syntha can start it offline).
 - **LoRA adapters (Splash).** In Settings → Model, choose **LoRA** to load
   a PEFT adapter from the local Hugging Face cache. Select an adapter trained
   for the base model. Splash checks compatibility at startup. Syntha remembers
@@ -285,6 +348,7 @@ Syntha is written in Go with [MyGo](https://github.com/egoist/mygo).
 ```bash
 go tool mygo dev        # run a development build that restarts on change
 CGO_ENABLED=0 go test ./...
+node --test internal/opencode/server.test.mjs  # Node.js 22+ for the OpenCode server plugin test
 go tool mygo vet .
 python3 scripts/build-app.py  # build/darwin-arm64/Syntha.app
 ```

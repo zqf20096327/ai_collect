@@ -1,3 +1,10 @@
+<!--
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+SPDX-FileCopyrightText: 2026 Martin J.-D. Otis
+SPDX-FileContributor: Martin J.-D. Otis
+Created: 2026-06-11
+-->
+
 # ResearchTools — Manual
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-10243E.svg)](LICENSE)
@@ -130,7 +137,7 @@ graph LR
 | 03 | [Token management](docs/manual/03-token-management.md) | Output modes, `/slim` `/concis` `/focus` `/ctx`, switching the session identity |
 | 04 | [Commands](docs/manual/04-commands.md) | All slash commands |
 | 05 | [Agents](docs/manual/05-agents.md) | All agents, local delegation, loop engineering |
-| 06 | [Skills](docs/manual/06-skills.md) | All 31 skills, the two memories |
+| 06 | [Skills](docs/manual/06-skills.md) | All 33 skills, the two memories |
 | 07 | [Hooks and guards](docs/manual/07-hooks.md) | Every hook the toolkit declares: guards before a tool call, scanners, session hooks, git hooks |
 | 08 | [Rules and conventions](docs/manual/08-rules.md) | The rules R0 to R38 and the five files that hold them |
 | 09 | [Harnesses and mirrors](docs/manual/09-harnesses.md) | Claude Code, Copilot, OpenCode, Continue, Aider and Codex: what each receives, `mirror-policy.json`, session adapters |
@@ -172,6 +179,15 @@ so it is described here as source-available rather than open source.
 Commercial use — any use intended for or directed toward commercial advantage or monetary
 compensation — needs a separate written licensing agreement with the copyright holder
 before use begins. Contact martin_otis@uqac.ca to discuss terms.
+
+At install time the setup scripts ask for a declaration of noncommercial use, the basis of that use
+(personal, institution or company) and an ORCID or ResearchGate link, and they stop without them.
+Every file of the repository carries a licence header (identifier, holder, author, creation date)
+written by `scripts/docs/license_header.py` and checked by the offline suite, the git pre-commit
+stage, a Claude Code guard and a pull-request workflow (rule R40).
+If the status of your use changes, a notification is mandatory to comply with the licence. That
+notification is the licensor's condition of use, stated here and in the installer, and it is not a
+clause of the PolyForm text. Send it to the contact above.
 
 v0.1.0 and earlier were released under the MIT License; that release is unaffected and
 keeps its original terms. The cut-over to PolyForm Noncommercial took effect in the commit

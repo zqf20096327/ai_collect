@@ -50,6 +50,32 @@ Switching branches never means re-setting up context — context is part of the 
   <img src="assets/images/pix-multi-chat-panels.png" alt="Multi chat panels: Ctrl+double-click nodes on different branches to pin up to three side-by-side chat columns for comparison">
 </p>
 
+## Working with Pixie
+
+Tell Pixie what you want to accomplish and how to verify it. Pixie can delegate work to agents on the Canvas, track each branch and report back in the conversation where you started.
+
+1. Open a project and configure a chat model in **Settings → Model**.
+2. Click the **Pixie** sparkles icon in the left activity bar, or press `⌘E` on macOS or `Ctrl+E` on Windows or Linux. Choose a model at the bottom right of the message box. If the model supports reasoning, you can also set the thinking level.
+3. Send a request with a clear goal. For a first task, try asking Pixie to run a few tests.
+
+> Find out how to run this project's unit tests. Run a subset that covers the most recent changes. Show me the exact commands and which tests passed or failed. Leave the code unchanged for now.
+
+<p align="center">
+  <img src="assets/images/pixie-workbench.png" alt="Pixie reports three passing CSV export tests and one failure beside a canvas with branches for quoted fields and empty values.">
+  <br>
+  <em>Example project with simulated test results.</em>
+</p>
+
+**Follow the work.** Click **Nodes** at the top right of the Pixie chat and select a task to preview its canvas alongside the conversation. Choose **Open in Canvas mode** to explore the full graph. If a test failed, follow up in the same chat.
+
+> Reproduce the first failure and make the smallest fix. Have a second agent verify it independently. Report which files changed and which tests passed.
+
+**Pick up where you left off.** Use the button beside the PiX logo to open the conversation list. Select a previous conversation or click **New chat**.
+
+**Review project memory.** In a local project, send `tidy project memory` as a standalone message to review earlier project decisions. Send `continue tidying project memory` for the next batch. The selected model receives screened excerpts from past conversations during review.
+
+Learn more about [project memory](docs/pixie.md#project-memory-and-follow-ups), [personalizing Pixie with SOUL.md](docs/pixie.md#pixie-soulmd) and [coordinating agents with pstack](docs/pixie.md#pstack-branch-workflows).
+
 ## Built-in extensions
 
 PiX embeds Pi 1.10.0, including its MCP, Codemode and tool-search extensions. Existing Pi v3 JSONL sessions keep working. Tool rows show elapsed time while running and saved durations after completion. Branch chat shows tool images and nested call records. Pi saves each nested call's name, arguments, status and duration. Some outputs are omitted.
@@ -70,7 +96,7 @@ The Codemode tool access setting controls how an active Codemode tool presents o
 
 PiX also loads internal extensions: `file-changes` snapshots files before and after the agent edits or writes them to power the "Changes" panel; `git-branch` records the working Git branch for each user turn.
 
-The inline `conversation-archive` extension notifies an independent process to generate conversation-tree summaries. That process reads persisted sessions, calls Pi's native compaction and writes summaries using its own SDK services; none of that work runs on the agent event loop. It is enabled by default; **Settings → Sessions → Conversation tree summaries** turns it on or off for all open canvas sessions on the execution host. Changes apply immediately without `/reload`. Turning it off cancels summary work while agents keep running, and preserves existing summary files.
+PiX automatically indexes Canvas branches, turns and original message addresses in a separate process without calling a model. [Pixie](docs/pixie.md#project-memory-and-follow-ups) can save useful findings in private project notes and read them on demand. Use **Refresh conversation summaries** on the graph to generate detailed summaries with a model. **Settings → Sessions → Conversation index and manual summaries** controls both archive operations on the execution host. Disabling them keeps existing files and leaves agents running.
 
 ## CLI
 

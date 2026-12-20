@@ -4,9 +4,11 @@
 
 # 🪶 Feather Wand
 
-**No API key needed to start: 10 free messages + offline Extract this, Parameterize this & Workload Designer**
-
 **Build, Debug, and Fix JMeter Tests with AI.**
+
+**25 free chat messages a month and one guided Agent demo. No API key required.**
+
+Check your plan locally with [Workload Preflight](#workload-preflight), extract values from responses or parameterize requests offline.
 
 [![Release](https://img.shields.io/github/v/release/QAInsights/jmeter-ai?logo=github&style=flat-square)](https://github.com/QAInsights/jmeter-ai/releases)
 [![Downloads](https://img.shields.io/github/downloads/QAInsights/jmeter-ai/total?logo=github&style=flat-square&label=downloads)](https://github.com/QAInsights/jmeter-ai/releases)
@@ -89,7 +91,7 @@
 | **Jev Smart Routing** | Optional TypeSafe Jev (or OpenAI Decisions, OpenRouter Decisions with Microsoft-Decision-1, or local EmbeddingGemma through Ollama) intent routing gives Agent Mode a focused tool pack, with a visible route/confidence card and automatic full-tool fallback. |
 | 🔧 **Searchable Model Picker** | Search by model or provider, inspect context/cost/capabilities, pin favorites, reuse recent models, and hide non-chat clutter. |
 | ⚙️ **Fully Configurable** | Customize prompts, temperature, tokens, history, CLI timeouts/sandboxing, and more via JMeter properties. |
-| 🧠 **Thinking & Effort** | Per-model **Thinking** checkbox and effort dropdown in the toolbar; reasoning streams into a collapsible *Thoughts* card in the transcript. |
+| 🧠 **Thinking & Effort** | The **Thinking** menu beside the model controls reasoning effort. Reasoning streams into a collapsible *Thoughts* card in the transcript. |
 | 📎 **File & Image Attachments** | Attach `jmeter.log`, results (`.jtl`/`.csv`), text files, or paste screenshots/images (`Ctrl+V`/`Cmd+V`, drag-drop) on vision-capable models. Smart digests (percentiles, error breakdowns) for text files on every provider. |
 | 💾 **Conversation Persistence** | Chats autosave to `~/.jmeter-ai/sessions/` and can be restored after a JMeter restart. Export any conversation to Markdown or HTML for your test reports. |
 | 📊 **Context & Cost Stats** | A live readout shows context-window fill and estimated session cost, using server-reported usage when available and a marked local estimate otherwise. |
@@ -98,9 +100,7 @@
 
 ## 📥 Installation
 
-**No API key needed to start: 10 free messages + offline Extract this, Parameterize this & Workload Designer**
-
-Install Feather Wand, then open it from the JMeter toolbar and send your first message with [Feather Wand Free](#feather-wand-free).
+Install Feather Wand, then open it from the JMeter toolbar. [Feather Wand Free](#feather-wand-free) gives you 25 chat messages a month and one guided Agent demo without an API key.
 
 **Requirements:** Apache JMeter 5.6.3+ running on Java 17 or newer. Feather Wand is compiled for Java 17 (class version 61), although JMeter itself runs on Java 8+. On Java 8 or 11, JMeter cannot load the plugin and its toolbar button will not appear.
 Check with `java -version` or in JMeter's `jmeter.log`.
@@ -159,11 +159,9 @@ It remains in the model picker when you connect your own provider, but does not
 replace that provider as the default. You can also select it as the first option in
 **Connect a provider**, then click **Use Feather Wand Free**.
 
-Free chat allows 10 lifetime messages per starter ID and 30 per shared IP, with
-burst limits and a service-wide paid-provider budget. After each reply the chat
-shows the remaining allowance and a **Connect a provider** action. Availability
-is not guaranteed; connect your own provider for continued use and Agent Mode.
-Free is chat-only: Agent Mode and tool calls are unavailable.
+- **Chat** includes 25 messages per starter ID each month. The allowance resets on the first day of the month (UTC). Each reply shows how many messages remain.
+- **Guided First Run** includes one Agent demo with up to 10 turns, separate from your chat allowance. Choose **Guided first run (60s demo)** in the session menu, review the demo target and click **Build & Run**. Connect a supported provider for ongoing Agent Mode.
+- **Shared networks** have a monthly limit of 250 requests per public IP across chat and guided runs. Burst limits and the service-wide budget also apply.
 
 Messages are sent through jmeter.ai to DeepInfra's paid NVIDIA Nemotron model.
 DeepInfra [doesn't train on or retain inference prompts](https://docs.deepinfra.com/account/data-privacy).
@@ -192,6 +190,8 @@ docker run --rm -v "$PWD:/jmeter" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l
 1. Install the plugin using one of the methods above, then open Feather Wand with the toolbar wand button, **Ctrl+Shift+A** (**⌘⇧A** on macOS), or **Run → AI**.
 
    Use **Pop out** in the Feather Wand header or **Ctrl+Shift+D** (**⌘⇧D** on macOS) to move the panel into its own window. **Dock**, the same shortcut, or closing the window returns it to JMeter. The toolbar wand and **Ctrl+Shift+A** bring the floating window forward. JMeter remembers the window placement and size for the next time you open Feather Wand.
+
+   **Agent view** in the header or **Ctrl+Shift+J** (**⌘⇧J** on macOS) fills the JMeter window with Feather Wand's sidebar and chat. The tree, element editor, toolbar, and log are hidden. The JMeter menu bar stays available for File and Run. **IDE**, the same shortcut, or **Ctrl+Shift+A** returns to the JMeter layout with the panel hidden, docked, or floating as before. Running replies, queued messages, the draft, and agent undo carry across. Switching crossfades the window and slides the Agent / IDE switch; turn on Reduce motion to switch instantly. **Peek plan** shows the live test plan, including unsaved edits, without leaving Agent view, and marks pending review additions, changes, removals, and moves until they are accepted or rejected. Pin it to keep the peek open after sending.
 2. Click **Connect a provider** on the welcome screen, or **⋯ → Connect a provider…**.
 3. Pick a provider. For API-key providers, paste an **API key**; **Get a key** opens the provider's key page where available. **OpenAI** and **Anthropic Claude** also include a collapsible **Custom endpoint / Gateway** section (Base URL, extra headers, and custom models) for LiteLLM, Azure APIM, Kong, or internal gateways. **Ollama** and **Apple on-device** need no key; **OpenCode**, **ChatGPT / Codex**, and **Claude Code** are CLI options managed by their local CLIs with no API-key field in Feather Wand. Apple on-device appears only on supported Macs.
 4. Click **Test connection**, then **Save and connect** (or **Save** for CLI providers). For Apple on-device, use **Use Apple on-device**.
@@ -442,11 +442,14 @@ The redesigned chat panel and dialogs share a unified design system (`ThemeColor
 
 ### Composer
 
-- The model selector, per-model **Thinking/effort** controls, and favorite star live inside the rounded composer instead of a separate navigation block. The selected model uses normal body-sized text for readability.
-- The lower row keeps attachments, prompt-history navigation, context/cost status, a responsive keyboard hint, and the primary send action together. **Send** swaps to **Stop** while a request is running.
+- Use the paperclip to attach files or **@** to pick a command or test plan element. The editor grows from two to six lines as you type. Drag the grip to resize it.
+- Choose **Chat** for read-only questions or **Agent** to use JMeter tools. In Agent mode, the approval menu sits beside the mode switch.
+- The model, supported reasoning controls and context meter sit below the editor. Controls wrap when space is tight.
+- During a response, **Stop** stays available. With queueing enabled, start a follow-up to show **Queue** beside it.
 - `Enter` sends and `Shift+Enter` inserts a newline. IME composition is tracked so Enter can confirm Chinese, Japanese, or Korean input before sending.
 - The composer shows a theme-aware focus ring when active and a restrained animated gradient while the AI is processing.
 - The `@` suggestion popup scales with JMeter zoom and keeps its placement when the chat panel resizes.
+- Chat includes a short outline of the open test plan with each request. Set `jmeter.ai.chat.plan_outline=false` in JMeter's `bin/user.properties` to disable it.
 
 ### Searchable model picker
 
@@ -530,12 +533,17 @@ A new core CSV Data Set Config is placed first in the enclosing Thread Group. De
 `@load` opens a local workload designer. It parses the command without an AI call or server connection, previews the thread ramp and steady hold, and applies reviewed values to an enabled Thread Group.
 Open it from the toolbar button or Run > Workload Designer..., or type `@load` in chat.
 
+<a id="workload-preflight"></a>
+
+[Try the one-minute Preflight walkthrough](examples/preflight/README.md) to find and fix a missing CSV before running a test.
+
 Use **Workload Preflight > Check plan** to review enabled heavy results listeners, CSV availability,
 endurance EOF settings, and existing or inherited timers in the selected Thread Group's scope.
 Findings explain the risk; **Select in plan** closes the designer without applying workload changes
 and selects the affected element. Checks are read-only and require neither AI nor a test run.
 Remote generator readiness and dynamic CSV paths are marked **Not verified**, not passed.
 Local file checks do not read CSV contents. Findings are advisory and do not block Apply.
+After editing, reopen Workload Designer for the same Thread Group, restore the workload shape and generator mode, then click **Recheck**.
 
 - **Targets and inputs:** samples per second, including requests, queries and messages; `rps`, `tps`, `qps`, `requests per second`, `queries per second`, `transactions per second`, `msg/s` and `messages per second`; iterations or journeys per second, minute or hour; concurrent users or threads; response time, think time, ramp-up, hold duration, generator hosts and maximum threads per generator. Thousands separators and `k`/`m` suffixes are supported. Message targets also ask for messages per sample.
 - **Sizing:** for a sample-rate target, `threads ≈ samples/s × (response time + think time) × 1.5`. Iteration rates are multiplied by the number of enabled samplers in one iteration. The iteration estimate counts each enabled sampler once; If, Loop, Throughput and Transaction (parent sample) controllers change the actual number. A message target is converted to samples per second by dividing by messages per sample. User targets keep the requested thread count and can optionally be capped at a sample rate.
@@ -579,7 +587,7 @@ To turn Agent Mode back on, remove that override or set it to `true`, then resta
 
 ### Plan review and approval modes
 
-The approval chip next to **Chat / Agent** changes the mode for the current chat. Chat mode does not edit the test plan, so the chip is disabled in Chat.
+The approval chip next to **Chat / Agent** changes the mode for the current chat. Natural-language Chat mode requests are read-only and never change the test plan; use Agent mode to make changes. Explicit `@` commands retain their documented behavior.
 
 | Mode | What Agent Mode does |
 | --- | --- |
@@ -995,25 +1003,4 @@ Then ask the client something like *"Open checkout.jmx in JMeter, add a Response
 
 - The server needs the JMeter GUI to be open; it does not run in non-GUI (`-n`) mode.
 - It uses the MCP Streamable HTTP transport with JSON replies (protocol versions `2025-06-18`, `2025-03-26` and `2024-11-05`). It offers tools only, with no resources, prompts or SSE stream.
-- `get_test_results` and `find_correlation_candidates` run the plan and block until it finishes, so keep thread counts and durations small when a client calls them.
-- Edits and runs go one at a time, even across clients, so two clients cannot change the tree under each other. A call that waits more than 5 seconds for the previous one gets a `busy` error and can retry. Read tools wait for an edit in progress so they never see half of it, but keep working during a long run; `stop_test` always runs at once. When too many requests arrive together, the extras get HTTP 503, but `ping` and `stop_test` still get through.
-
-## 💨 Streaming AI Responses
-
-All configured AI services that support streaming provide real-time responses. AWS Bedrock uses the ConverseStream API for compatible chat models. Responses appear token-by-token as they are generated. While output grows, the transcript keeps your scroll position and text selection: reading earlier replies stays put, selections remain highlighted when the stream completes, and chat follow resumes through reply layout changes.
-
-| Control | What it does |
-|---------|--------------|
-| **Stop** | Appears next to the Send button during streaming; click to cancel mid-response. |
-
-**Disable streaming:**
-
-```properties
-jmeter.ai.streaming.enabled=false
-```
-
-## 🧠 Thinking & Effort
-
-Next to the model selector, a **Thinking** checkbox and an **effort** dropdown appear automatically when the selected model supports them - models with no reasoning support (e.g. `gpt-4o`) hide both. Reasoning streams into a collapsible **Thoughts** card above the answer, in both plain chat and Agent Mode.
-
-Effort levels shown in the dropdown come straight from the vendored per-model data (models
+- `get_test_results

@@ -28,7 +28,7 @@ The memory system is the core. Every conversation is processed into structured m
 
 The kitchen is the plainest example of what that memory is for. Tell Zynkbot what you cooked and how it went, in whatever words you like. Ask it later what to make, and it remembers what you liked, what you refused, and how you are trying to eat. If you fall off a diet, tell it to forget those weeks and start again, because the memory is yours to edit. This is the Kitchen kit: a packaged, opt-in use of the memory system that also knows what is in your kitchen, from the lists you check when it goes on and from what you buy on the Grocery kit's list. Kits run on your device, stay off unless you turn them on, and can be deleted as a group.
 
-The kitchen is one use among many. Zynkbot needs no account and no connection, so it also works where the network is poor or gone: field work, disaster response, and developing countries and rural regions where a connection is costly or unreliable ([Digital Resilience](docs/DIGITAL_RESILIENCE.md)). The case studies walk through eight settings, among them a journalist protecting sources in a restricted country, healthcare under HIPAA, an HVAC technician in the field, a private team, and four emergency scenarios: humanitarian, disaster, educational and field operations.
+The kitchen is one use among many. Zynkbot needs no account and no connection, so it also works where the network is poor or gone: field work, disaster response, and developing countries and rural regions where a connection is costly or unreliable ([Digital Resilience](docs/DIGITAL_RESILIENCE.md)). Any device that can create a hotspot can create a Zynkbot network: no router and no internet connection are needed. The case studies walk through eight settings, among them a journalist protecting sources in a restricted country, healthcare under HIPAA, an HVAC technician in the field, a private team, and four emergency scenarios: humanitarian, disaster, educational and field operations.
 
 **[→ See how these features work in practice](docs/case_studies/)**
 
@@ -72,14 +72,6 @@ Pre-built binaries are available for Android, Linux, and Windows — no compilat
 | Windows | `.exe` installer |
 
 **Android:** Download the APK and tap to install. Android will prompt you to allow installation from unknown sources — this is a one-time prompt per device.
-
-**Checking your download.** Every release from 0.9.7-beta2 on lists a small file named `SHA256SUMS.txt`. It holds the fingerprint (SHA-256) of each file in that release. A file whose fingerprint matches is the file that was published; a damaged download, or a copy from somewhere else that was changed, does not match.
-
-- **Linux:** put `SHA256SUMS.txt` in the same folder as your download and run `sha256sum -c SHA256SUMS.txt --ignore-missing`. It answers `OK` beside the file's name.
-- **Windows:** in a Command Prompt, run `certutil -hashfile Zynkbot_<version>_x64-setup.exe SHA256` and compare the line it prints with the line for that file in `SHA256SUMS.txt`.
-- **Android:** check the APK on a computer in one of the two ways above before copying it to the phone.
-
-What this does not show: that the file was built from the code in this repository. The releases are built on the developer's own computer and are not yet reproducible by others. If that matters to you, build from source with the developer install below.
 
 Once Zynkbot is on both your phone and desktop, open System Controls → ZynkSync on each device and pair them. The new device has everything within a minute; after that, a change on any device reaches the others within seconds whenever they're on the same network, and waits for any that aren't.
 

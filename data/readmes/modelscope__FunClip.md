@@ -129,6 +129,8 @@ Follow the guide below to explore LLM based clipping:
 
 <img src="docs/images/LLM_guide.png" width=360/>
 
+For direct GPT access, choose `gpt-5.6-terra` or `gpt-5.6-sol` under **LLM Model Name** and enter the corresponding API key. For a custom `moonshot-*` model, enter your Moonshot key. This route uses `https://api.moonshot.cn/v1` and requires an explicit key. Replace the key whenever you switch providers. LLM clipping sends the prompt and subtitle text to the selected service. For local editing, select the transcript manually and skip LLM inference.
+
 #### Using OrcaRouter as your LLM gateway (optional)
 
 Besides the transcript-based LLMs above, FunClip can route LLM-assisted clipping through [OrcaRouter](https://www.orcarouter.ai), an OpenAI-compatible smart-routing gateway. Select any `orcarouter/` model in the **LLM Model Name** dropdown (`orcarouter/auto` routes each request to the best model for the task), paste an OrcaRouter API key in the **APIKEY** box, and click 'LLM Inference' — FunClip sends the transcript and prompts to `https://api.orcarouter.ai/v1/chat/completions`, and the returned segments work with the existing 'AI Clip' button unchanged.
@@ -186,6 +188,8 @@ python funclip/videoclipper.py --stage 2 \
 
 For this **stage-2 video** command, exit code 0 means both `./output/res.mp4` and `./output/res.srt` were written. Choose a fresh output name: an existing MP4 or SRT is not overwritten when you specify `--output_file`. If no text matches, the command exits nonzero without creating either file. Copy the words from the saved transcript before retrying.
 
+For mixed-language subtitles such as `AI模型`, if the saved timing has separate entries for `AI`, `模` and `型`, clipping the last two entries keeps `模型` in the SRT even without a space after `AI`.
+
 A match and a subtitle are separate: a word can have a timestamp even when there is no sentence caption for that part. Download the [three-second video](docs/uncaptioned-range.mp4) and its [SRT subtitles](docs/uncaptioned-range.srt) into the same folder and open the video with subtitles enabled. The picture goes red, blue, red, with a higher tone in the middle. Only the two red seconds are captioned; the blue second is kept, not cut out.
 
 **Clipping an audio file instead (current source):** Run stage 1 on your recording first. Then reuse that same file and state directory. For example, if the recording is `talk.wav` and the saved transcript contains “later”:
@@ -198,7 +202,16 @@ This step reads the saved timing; it does not run recognition again. Success wri
 
 For audio, `--start_ost 250` trims 250 ms from the start of each match. If the cut falls inside a word, its subtitle starts at the beginning of that retained region, not in the preceding clip.
 
-To clip by speaker instead, replace `--dest_text later` with `--dest_spk spk0` **only if your recognition result lists that ID**. A speaker selection takes priority over text for both audio and video. Without speaker labels, FunClip stops instead of exporting a text match. Use text alone, or recognize the recording with speaker labels first. Leaving the selection blank does not mean “export everything.”
+**Clip by speaker (current source).** Request speaker labels in stage 1, then look in `talk-state/total.srt` for an ID such as `spk0`. The ID appears in the caption text and applies only to this recording. Use the same input and state directory in both commands.
+
+```sh
+python funclip/videoclipper.py --stage 1 --file talk.wav --output_dir ./talk-state --sd_switch yes
+python funclip/videoclipper.py --stage 2 --file talk.wav --output_dir ./talk-state --dest_spk spk0 --output_file ./talk-state/speaker.wav
+```
+
+If stage 1 ran without speaker labels, rerun it with `--sd_switch yes`. Running stage 1 again with the default `no` clears the previous speaker selection data. Use a separate directory for each recording.
+
+To adapt the text example above, replace `--dest_text later` with `--dest_spk spk0` **only if your recognition result lists that ID**. A speaker selection takes priority over text for both audio and video. Without speaker labels, FunClip stops instead of exporting a text match. Use text alone, or recognize the recording with speaker labels first. Leaving the selection blank does not mean “export everything.”
 
 <a name="Community"></a>
 ## Community Communication🍟

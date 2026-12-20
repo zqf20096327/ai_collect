@@ -184,7 +184,10 @@ in several places, or recently, ranks higher; `sleepytoken ideas` shows the list
 Each task folder is its own local git repository, with one checkpoint commit per run, so
 `git log` shows how the night went. A fix to one of your repositories is made in a git worktree on a local branch
 (`sleepytoken/2026-12-08-<task>`) and never pushed. The report says how to keep it, continue it the
-next night (`sleepytoken pin "continue <folder>"`), or throw it away. Checkpoint commits use
+next night (`sleepytoken pin "continue <folder>"`), or throw it away. In a fix, `TASK.md`, `GRILL.md`,
+`SPEC.md`, `NOTES.md` and `DONE.md` are in the worktree's `.sleepytoken/` folder, apart from your own files. To keep
+that folder out of commits, the line `.sleepytoken/` is added to your repository's `.git/info/exclude`; delete the
+line when you have no fix worktree left. Checkpoint commits use
 `--no-verify`, so your repository's `pre-commit` and `commit-msg` hooks do not run on them and a
 failing check never loses work; run your hooks on the branch before you merge or push it.
 
@@ -239,6 +242,16 @@ command = ["my-agent", "--yes", "{prompt}"]
 limit_patterns = ["(?mR)^Billing account balance exhausted$"]
 sessions = ["~/.my-agent/sessions"]  # replaces the built-in folders (.jsonl, .json, .zst); [] keeps them
 ```
+
+**A second account.** `like` runs a built-in agent again with the files of another login, for example a personal and a work Claude subscription. They work in parallel and take over from each other like any two agents:
+
+```toml
+[agents.claude-work]
+like = "claude"                 # or "codex"
+config_dir = "~/.claude-work"   # set as CLAUDE_CONFIG_DIR (CODEX_HOME for codex); sign in once with it set
+```
+
+The entry keeps the built-in command, with its disallowed tools, its limit patterns and its usage reading, and reads sessions and limit resets from `config_dir` only. `limit_patterns`, `reserve_percent` and `enabled` work as for any agent. A non-empty `command` or `sessions` is refused together with `like` (an empty one keeps the built-in value, as for any built-in agent), so the safety list cannot be dropped by accident: write a whole `[agents.<name>]` with `command` instead if you need your own. Only `claude` and `codex` have a home folder variable, so `like` names one of them. An unknown `like`, a missing `config_dir`, or a folder another agent already uses (two accounts would share their usage) stops `run` and `sleepytoken config` with a message; a folder that does not exist yet is marked `(config_dir not found)`. The account's sessions are mined for ideas like any agent's; `sources.skip = ["claude-work"]` leaves them out.
 
 sleepytoken keeps these files in `~/.sleepytoken`:
 

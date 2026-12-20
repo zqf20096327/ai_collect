@@ -17,6 +17,7 @@
 [Website](https://writerslogic.com/warm) ·
 [Docs](https://writerslogic.com/warm/docs/) ·
 [Quickstart](docs/quickstart.md) ·
+[Compatibility](docs/security.md#stability-and-compatibility) ·
 [Contribute](CONTRIBUTING.md)
 
 ---
@@ -30,20 +31,23 @@ vector-symbolic fact store. Use it inside your application, over HTTP, or from a
 library makes no network calls and sends no telemetry. Document search is conventional hybrid
 retrieval; the holographic part is the vector-symbolic layer ([concepts](docs/concepts.md)).
 
+Persistent local memory for an MCP client, with no server to run and no account:
+
+```sh
+npx -y warm-mcp
+```
+
+Configuration for Claude Code, Codex CLI, Gemini CLI, VS Code, Cursor and others is in
+[`integrations/editors`](integrations/editors).
+
 <!-- warm-packages:start -->
 ## WARM packages
 
 | Registry | Package | Use it for |
 |---|---|---|
-| npm | **[`warm-memory`](https://www.npmjs.com/package/warm-memory)** (this package) | Native engine for Node.js: local document search and vector-symbolic memory, in process |
+| npm | **[`warm-memory`](https://www.npmjs.com/package/warm-memory)** (this package) | Native engine for Node.js: local document search and vector-symbolic memory, in process, with LangChain.js, Mastra, OpenAI Agents and Vercel AI SDK adapters as subpath exports |
 | npm | [`warm-sdk`](https://www.npmjs.com/package/warm-sdk) | HTTP client for a running WARM service |
 | npm | [`warm-mcp`](https://www.npmjs.com/package/warm-mcp) | MCP server launcher: persistent local memory for MCP clients |
-| npm | [`@writerslogic/warm-core`](https://www.npmjs.com/package/@writerslogic/warm-core) | Record API (`remember`, `recall`, `get`, `list`, `forget`) over `warm-memory`, shared by the JS adapters |
-| npm | [`@writerslogic/warm-langchain`](https://www.npmjs.com/package/@writerslogic/warm-langchain) | LangChain.js adapter |
-| npm | [`@writerslogic/warm-llamaindex`](https://www.npmjs.com/package/@writerslogic/warm-llamaindex) | LlamaIndex.TS adapter |
-| npm | [`@writerslogic/warm-mastra`](https://www.npmjs.com/package/@writerslogic/warm-mastra) | Mastra adapter |
-| npm | [`@writerslogic/warm-openai-agents`](https://www.npmjs.com/package/@writerslogic/warm-openai-agents) | OpenAI Agents SDK adapter |
-| npm | [`@writerslogic/warm-vercel-ai`](https://www.npmjs.com/package/@writerslogic/warm-vercel-ai) | Vercel AI SDK adapter |
 | npm | [`@writerslogic/warm-claude-tool`](https://www.npmjs.com/package/@writerslogic/warm-claude-tool) | Backend for Anthropic's client-side memory tool (`memory_20250818`) |
 | PyPI | [`warm-python`](https://pypi.org/project/warm-python/) | Native Python bindings: vector search and vector-symbolic algebra |
 | PyPI | [`warm-models`](https://pypi.org/project/warm-models/) | Offline embedding model pack for `warm-python` |
@@ -55,7 +59,7 @@ retrieval; the holographic part is the vector-symbolic layer ([concepts](docs/co
 
 The PyPI project `warm-memory` is an unrelated third-party package. WARM's Node.js engine is the npm package `warm-memory`; its Python binding is `warm-python`.
 
-Renamed, deprecated and no longer released: `writerslogic-warm` (now `warm-memory`), and the unscoped npm `warm-core`, `warm-langchain`, `warm-llamaindex`, `warm-mastra`, `warm-openai-agents`, `warm-vercel-ai` and `warm-claude-tool` (now `@writerslogic/<name>`).
+Removed from npm: `writerslogic-warm` (now `warm-memory`); the unscoped `warm-core`, `warm-langchain`, `warm-mastra`, `warm-openai-agents`, `warm-vercel-ai` and `warm-claude-tool` (now `@writerslogic/<name>`); and the LlamaIndex.TS adapter, `warm-llamaindex` and `@writerslogic/warm-llamaindex`, whose host project is archived. From 0.8.0 the JavaScript framework adapters are subpaths of `warm-memory` (`warm-memory/core`, `/langchain`, `/mastra`, `/openai-agents`, `/vercel-ai`); `@writerslogic/warm-core` and the scoped adapter packages are no longer released.
 <!-- warm-packages:end -->
 
 ## Install
@@ -121,18 +125,24 @@ async function main() {
 main().catch(error => { console.error(error); process.exit(1) })
 ```
 
-Python, against a running `warm-server` (`WARM_API_KEY=change-me warm-server --input-dim 384`):
+Python, embedded engine (`uv pip install warm-python`). The engine runs in your process; there is
+no server to start:
 
 ```python
-from writerslogic_warm_sdk import WarmClient
+from writerslogic_warm import Warm
 
-client = WarmClient(url="http://127.0.0.1:8080", api_key="change-me", tenant_id="demo")
-client.memory.remember_many([{"id": "backups", "text": "Restore deleted documents from verified backups."}])
-print(client.memory.recall("restore backups", k=3))
+# 4,096-dimension store in ./memory; nothing leaves this machine.
+warm = Warm(4096, "./memory")
+warm.memorize_document({"id": "backups",
+                        "text": "Restore deleted documents from verified backups.",
+                        "sourceUri": "operations.md", "version": "1",
+                        "metadata": {"project": "alpha"}})
+hit = warm.search_documents("restore backups")[0]
+print(hit["documentId"], hit["sourceUri"])
 ```
 
-The [quickstart](docs/quickstart.md) covers the JavaScript client, MCP and facts that change over
-time. Runnable versions with a SQLite FTS5 comparison are in
+The [quickstart](docs/quickstart.md) covers the Python and JavaScript HTTP clients for
+`warm-server`, MCP and facts that change over time. Runnable versions with a SQLite FTS5 comparison are in
 [`examples/quickstart`](examples/quickstart).
 
 ## Benchmarks
@@ -158,7 +168,7 @@ SQLite FTS5. See [benchmarks](docs/benchmarks/index.md) for the protocol and the
 | Python native | `warm-python` |
 | MCP server | `warm-mcp` (npm and PyPI), `integrations/mcp` |
 | Python frameworks | LangChain, LangGraph, LlamaIndex, Haystack, DSPy, OpenAI Agents, Pydantic AI, smolagents, LiteLLM, CrewAI, AutoGen, Semantic Kernel, mem0, Letta (`integrations/python`) |
-| JavaScript frameworks | LangChain.js, LlamaIndex.TS, Mastra, OpenAI Agents JS, Vercel AI SDK (`integrations/js`) |
+| JavaScript frameworks | LangChain.js, Mastra, OpenAI Agents JS, Vercel AI SDK (`integrations/js`) |
 | C, Go, Java, .NET, Swift, Kotlin, WebAssembly | `bindings/` (source builds) |
 | Importers | `warm-import` for Chroma, Qdrant, Pinecone, pgvector, FAISS and others |
 

@@ -67,7 +67,7 @@ git clone https://github.com/leamariek/desktop-control && cd desktop-control
 Then press **Ctrl+Space** and say or type what you want. Programs that are signed in are connected at once. For the others, type `settings` and press Connect.
 
 - **Choose the AI** by saying its name first: *Codex, why was December so expensive? Show me*.
-- **Voice** needs Codex signed in with a ChatGPT plan. Codex writes down what you say, whichever AI does the work. The microphone is open only while the edge is open, and the sound goes to OpenAI. Press **Ctrl+Space** again or click *Send* when you are done. It also sends by itself after 4 seconds without a new word. To correct the words or type, click them.
+- **Voice** needs Codex signed in with a ChatGPT plan. Codex writes down what you say, whichever AI does the work. The microphone is open only while the edge is open, and the sound goes to OpenAI. Press **Ctrl+Space** again or click *Send* when you are done. It also sends by itself after 4 seconds without a new word. To correct the words or type, click them. When it asks before it sends, say *yes* or *no*.
 
 ## Playground
 
@@ -88,7 +88,7 @@ Click into the window and press **Ctrl+Space**. Try *Answer Mara with the Decemb
 | **Claude and Codex** | Work on Windows and Linux. The first action comes 1 to 4 seconds after the request is sent |
 | **Grok** | Works on both. Usually 4 to 10 seconds to the first action, at busy times on xAI's side over 20 |
 | **Voice** | Tested on Linux with synthetic speech, not yet with a real microphone or on Windows. It sometimes mishears a word |
-| **Windows** | New. Tested with a mail page in Edge. Office, Outlook, Explorer and a second screen are built in but untested there |
+| **Windows** | Tested with Gmail, a mail page in Edge, renaming a file in Explorer and a sum in Excel. A second screen is built in but untested |
 | **Not yet** | Wayland |
 
 The [roadmap](ROADMAP.md) has the rest. The earlier command bar for Windows and Linux is [0.2.0.dev8](https://github.com/leamariek/desktop-control/releases/tag/v0.2.0.dev8).

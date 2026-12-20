@@ -11,22 +11,15 @@
 
   <h1>OROCHI &nbsp;大蛇</h1>
 
-  <p>
-    <a href="https://github.com/1picassoai/orochi#top"><img src="https://img.shields.io/badge/%E2%98%85%20IF%20YOU%20USE%20OROCHI%2C%20SHOW%20US%20SOME%20LOVE%20BY%20DROPPING%20A%20STAR%20ON%20GITHUB%20%E2%86%97-FF6B00?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Star OROCHI on GitHub" height="46" /></a>
-  </p>
-
   <p><strong>Run Meta Muse-Glimmer-1.5 (30B) and Qwen3.5-35B on a single 8 GB GPU.</strong><br />
   Single &lt;1 MB open-source C++17 + Vulkan 1.2 binary for Windows &amp; Linux &middot; Zero CUDA &middot; Zero Python.</p>
 
   <p>
     <a href="https://github.com/1picassoai/orochi/releases/latest"><img src="https://img.shields.io/badge/Download%20v0.2.3-Windows%20%26%20Linux-FF6B00?style=for-the-badge&amp;labelColor=1B1916" alt="Download v0.2.3" /></a>
+    <a href="https://github.com/1picassoai/orochi/releases"><img src="https://img.shields.io/github/downloads/1picassoai/orochi/total?style=for-the-badge&amp;color=215440&amp;labelColor=1B1916&amp;label=Downloads" alt="Total Release Downloads" /></a>
+    <a href="https://github.com/1picassoai/orochi/stargazers"><img src="https://img.shields.io/github/stars/1picassoai/orochi?style=for-the-badge&amp;color=FF6B00&amp;labelColor=1B1916&amp;label=Stars" alt="GitHub Stars" /></a>
     <a href="https://orochi.juvina.ai"><img src="https://img.shields.io/badge/Configure%20%26%20Launch-Interactive%20Builder-215440?style=for-the-badge&amp;labelColor=1B1916" alt="Configure & Launch" /></a>
   </p>
-
-  <br />
-  <a href="https://orochi.juvina.ai">
-    <img src="./assets/orochi_muse_glimmer_poster.jpg" alt="OROCHI v0.2.3 — Run Meta Muse-Glimmer-1.5 (30B) at 19.1 tok/s on an 8 GB RTX 3070 with 262K Context" width="100%" />
-  </a>
 </div>
 
 ---

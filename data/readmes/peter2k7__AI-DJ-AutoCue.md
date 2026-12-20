@@ -1,4 +1,4 @@
-# AI DJ Auto-Cue (VirtualDJ & Serato) v2.0.7![logo](docs/images/logo.png)
+# AI DJ Auto-Cue (VirtualDJ & Serato) v3.0.0 ![logo](docs/images/logo.png)
 
 
 ![cue generator first](docs/images/cue-generator%20first.png)
@@ -9,7 +9,7 @@
 AI DJ Auto-Cue takes a local music file or folder, analyzes each track with an AI structure model or the faster TurboCueNet/spectral engine, and detects major song sections and DJ-friendly transitions. It aligns the generated cues to the track tempo and beatgrid, checks cue quality and confidence, and lets you review or edit the results in the Cue Editor before saving. Finally, it writes the cues to VirtualDJ, embeds them in Serato-compatible audio tags, exports a rekordbox XML library, or generates DJ stems; it also includes stem mixing, transition analysis, library watching, training, playback, undo/redo, and diagnostics tools.
 
 ## Downloads and Installation Modes
-  **[Download the latest release](https://github.com/peter2k7/AI-DJ-AutoCue/releases/latest)**  
+  **[Download the latest release](https://github.com/peter2k7/AI-DJ-AutoCue/releases/latest)**
   **[Download the v2.0.7 illustrated PDF User Manual](docs/AI-DJ-AutoCue-User-Manual-v2.0.7.pdf)**
   - **Windows Accelerated bootstrap (recommended):** Download `AI-DJ-AutoCue-Windows-Accelerated.exe` and run it. On NVIDIA it installs or reuses CUDA; on AMD/Intel it installs or reuses DirectML. First launch creates `C:\vdj-ai` and downloads Python 3.12, PyTorch/accelerator packages, FFmpeg, mpv, and the remaining dependencies (roughly **4 GB**). Later launches reuse the healthy runtime and only refresh the bundled app/model files.
   - **Windows NVIDIA CUDA source:** Download `AI-DJ-AutoCue-Windows-CUDA-Source.7z`, extract it with 7-Zip, run `install.bat` once, then launch with `run.bat` if you prefer the original manual setup.
@@ -63,6 +63,7 @@ Please review each upstream project's license and third-party terms before redis
 - **Cue Confidence Indicators:** TurboCueNet combines section-class probabilities with boundary probabilities for each cue; the spectral fallback uses clearly marked transition-strength estimates. Results show average confidence and low-confidence counts, while the overlay highlights cues below 65% in amber and displays per-cue percentages. Models that do not expose probabilities show `—` rather than a fabricated score; manually added cues are marked as verified.
 - **Undo, Redo & Backup History:** VirtualDJ database and rekordbox XML cue writes are saved as before/after transactions in `ai_autocue_backups`, with up to 30 persistent transactions. The Results & Review tab provides Undo, Redo, and a history browser that survives app restarts. Serato writes remain intentionally outside file rollback because a full recovery would require copying and restoring the original audio file.
 - **Section-Bar Companion Overlay:** Open compact timelines with real waveform detail and smoothly moving playheads. Waveform columns are adaptively downsampled by rendered width/DPI, and Modern glow uses one to three layers based on lane width while static scenes remain cached and moved during playback. Select a marker for keyboard nudging, drag/rename it, assign a pad slot, or choose a per-cue color. Manual edits require **Save**; Auto Turbo/system synchronization remains immediate. Standalone and VirtualDJ Live panes include four synchronized beat LEDs plus total-beat, `bar.beat`, and phrase counters; click the phrase button to cycle 4, 8, 16, or 32 bars. A clockwise line traces the counter perimeter beat by beat, green through the first half of the phrase and red through the second half.
+- **Phrase & Beat-Anchor Editing:** Visual P01, P02, and subsequent phrase guides refresh immediately when the beat-grid anchor is moved. Drag only from the red bottom triangle to avoid grabbing nearby cue-point triangles at the top. Beat marks, phrase boundaries, snapping, and beat/bar/phrase counters all use the current anchor. With VirtualDJ closed, Save writes the updated anchor atomically to both VirtualDJ's `<Scan Phase>` beatgrid metadata and a beatgrid POI; while live sync is active, direct database writes remain blocked and the edit is retained safely in local app state.
 - **Transition Assistant & Standalone Dual Decks:** Compare two VirtualDJ decks live, or choose two local files, using BPM compatibility, Camelot/key distance, cue roles, and phrase alignment. The standalone launcher starts two independent mpv playback engines with play/pause, seeking, 12 cue pads per deck, BPM sync B→A, speed reset, and an equal-power A/B crossfader. Each deck has a compact live beat/bar/phrase counter with four beat LEDs and a 4/8/16/32-bar phrase button. This is a lightweight preview/mashup tool; VirtualDJ remains the full club mixer.
 - **Cue Audition Mode:** In the cue player, live overlay, or either standalone dual-deck side, audition Current, AI, or Existing VDJ cues in 4/6/8-second before/after windows. Up/Down switches the selected cue, Space starts preview, playback stops at the window boundary, and the comparison label shows AI versus existing cue timing and delta without reloading the track.
 - **Auto-Cue Health Check:** Every analyzed result is checked for missing Trim/Outro, overlapping or unusually close cues, invalid/duplicate pad slots, repeated labels, off-grid cues, and low-confidence cues. Results show PASS/WARN/ERROR with detailed findings. ERROR blocks export/save; warnings require explicit confirmation before approval or manual Save.
@@ -91,7 +92,7 @@ AI DJ Auto-Cue automatically detects your hardware (NVIDIA CUDA GPU VRAM, Apple 
   - **Serato DJ Pro:** Embeds `Serato Markers2` (`CUE` + `COLOR`) directly into **MP3 (ID3 GEOB)**, **FLAC**, and **AIFF** tags while preserving original file timestamps (`os.utime`).
   - **rekordbox:** Exports a ready-to-import `ai_autocue_rekordbox.xml` playlist with `<TEMPO>` beatgrid anchors and RGB `<POSITION_MARK>` hot cues.
 - **Beatgrid & Sub-Bass Drop Snapping:**
-  - Snaps detected transitions onto VirtualDJ's beatgrid (`beatgrid` / `cutStart` / `Phase`) and aligns `Drop` and `Chorus` cues onto the exact bar where sub-bass energy surges.
+  - Uses VirtualDJ's beatgrid (`beatgrid` / `cutStart` / `Phase`) when available. When those anchors are missing, Turbo estimates BPM, beat phase, downbeat, and four-bar phrase phase directly from audio; low-confidence estimates remain advisory and do not override a reliable VirtualDJ grid. Drop and Chorus cues still favor the strongest nearby sub-bass bar transition.
 - **Pre-Computed DJ Stems Export:**
   - **VirtualDJ 5-Stem (`.vdjstems`):** Generates native 5-stream Matroska AAC sidecars (`vocal`, `hihat`, `bass`, `instruments`, `kick`) using the original track's sample rate, clearing stream-default flags, and stamping the exact Windows VirtualDJ `2026.9746.stems2` signature observed on native prepared stems. Existing invalid sidecars are regenerated automatically; close and reopen VirtualDJ so it refreshes prepared-stem cache indicators.
   - **Universal 4-Stem 320kbps MP3s:** Exports `Stems/<TrackName>/vocals.mp3`, `drums.mp3`, `bass.mp3`, and `melody.mp3` for mashups, acapellas, and instrumentals in Serato DJ Pro, rekordbox, or any DAW.
@@ -220,11 +221,17 @@ The queue is a persistent, sortable table of every completed, pending, failed, s
 
 ![Cue Editor page](docs/images/cue-editor%20updated.png)
 
+![Cue Editor CueSense](docs/images/cue-editor%20cuesense.png)
+
+![Cue Editor CueSense VirtualDJ](docs/images/cue-editor%20cuesense%20vdj.png)
+
 This page controls live cue overlays, standalone cue playback, deck synchronization, and player pop-out behavior.
 
 - **Auto Turbo on uncued load** analyzes tracks loaded through VirtualDJ Network Control while preserving existing cues unless overwrite is enabled.
 - **Pop Out Players** separates the standalone and live player panes into independent windows.
 - The VirtualDJ connection card exposes deck count, layout, port, bearer token, active polling rate, zoom, opacity, FPS, waveform style, visual scale, and readability mode.
+- **Compact Cue Labels D1/D2** opens two minimal borderless transparent, always-on-top strips. Use **Auto-fit Main Waveform** to align the frame, then **CueSense** to sample at least two native VirtualDJ cue colors and calculate exact per-deck scale/offset. Sensed alignment is applied only to the same loaded track and remains stable through zoom changes; use **CueSense** again after loading a different track if needed. The manual **Scale** field remains available for fine calibration. Cue zones are drawn on a separate 30%-opacity layer; the primary layer keeps bottom-aligned cue labels, beat/downbeat marks, centered playhead, and phrase triangles. Click **Lock Labels** when positioned; saved geometry and calibration are restored later.
+- **EXPERIMENTAL DO NOT USE - Install VDJ Cue Label Skin** creates a native VirtualDJ skin package by updating waveform cue definitions and, for ZIP skins, replacing the exact cue-mask regions in the skin image with clean tintable artwork. Cue labels no longer force a skin waveform color, allowing VirtualDJ to apply each cue's own color. It accepts downloaded `.zip` skins and extracted `.xml`; the source remains unchanged and the generated package is validated before use.
 - **Standard**, **High Readability**, and **DJ Booth** alter the timeline for normal, close inspection, or arm’s-length viewing.
 - Editors support marker selection, drag or nudge edits, pad-slot reassignment, per-cue colors, Save/Revert, beat-grid snapping, and beat marks.
 - The standalone and VirtualDJ Live cue players provide play/pause, seeking, volume, cue audition, and 4/6/8-second before/after preview windows. `Up` / `Down` moves cues and `Space` starts audition.

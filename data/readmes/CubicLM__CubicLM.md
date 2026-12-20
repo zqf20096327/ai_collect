@@ -204,6 +204,15 @@ Computational Universe for Building Intelligent Learning Machines
 > **🪟 Windows:** v1.19.0 is an Android/Terminal release; the Windows x64 build remains available from v1.18.0.
 > **ℹ️ Platform status:** Web (`dart:ffi`-blocked) is tracked for a future release — **Android + Windows** are the supported targets for `v1.19.0`.
 
+> **Engine capability by platform:**
+>
+> | Platform | GGUF (llama.cpp) | LiteRT-LM | Local image (Stable Diffusion) | Local API server |
+> | :--- | :--- | :--- | :--- | :--- |
+> | Android | Yes (GPU/CPU) | Yes (CPU/GPU) | Yes | Yes |
+> | Windows | Yes, via bundled llama-server sidecar | No (Android-first) | No (Android-first) | Yes |
+> | iOS | Not shipped yet | Not shipped yet | Not shipped yet | Not shipped yet |
+> | Web | No — cloud only (dart:ffi-blocked) | No | No | No |
+
 ---
 
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
@@ -2077,17 +2086,4 @@ flutter build web
 
 # Or one command for supported shells:
 pwsh -File scripts/build-all.ps1   # Windows PowerShell
-bash scripts/build-all.sh          # Linux/macOS
-```
-
-</td>
-</tr>
-</table>
-
-> [!NOTE]
-> **Windows build prerequisites (v1.2.0):**
-> - `nuget.exe` on `PATH` (`flutter_inappwebview_windows` dependency)
-> - ATL headers — `Microsoft.VisualStudio.Component.VC.ATL` via Visual Studio Installer
-> - Short build path if your checkout contains spaces (e.g. `C:\CLM` junction)
-> - `CL=/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS` for MSVC 14.51
-> - See [`windows/CMakeLists.txt:1,35,47`](win
+bash script

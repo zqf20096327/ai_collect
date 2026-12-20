@@ -62,9 +62,6 @@
 | [Fish Audio](https://fish.audio/app/developers/get-started/) | `s3-pro-free` | 搜索公共和工作区音色 |
 | [ElevenLabs](https://elevenlabs.io/app/developers/api-keys) | `eleven_v4_turbo` | 搜索账户可用音色，密钥需有音色读取和语音合成权限 |
 
-**在线选声**：Fish Audio 和 ElevenLabs 填入 API Key 后，可按名称或音色 ID 查找，按语言筛选，选中后保存。下次可从「近期」直接切换，朗读仍需联网。
-
-**网络代理**：如无法直连 Google Gemini、OpenAI 或 Fish Audio，可在对应供应商的「高级设置」中选择 HTTP 或 SOCKS，填写主机和端口。Fish Audio 的代理也用于在线选声。
 
 ## 文档
 

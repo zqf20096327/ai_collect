@@ -6,18 +6,18 @@
 [![PyPI](https://img.shields.io/pypi/v/engineering-corpus.svg)](https://pypi.org/project/engineering-corpus/)
 [![Engineering Corpus MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ymcbzrgn/engineering-corpus/badges/score.svg)](https://glama.ai/mcp/servers/ymcbzrgn/engineering-corpus)
 
-[![Engineering Corpus: real code your agent can cite. Research agents read the repos you choose, and every report ends with a receipt: a repository at a pinned commit, a file with its lines, and its license.](https://engineeringcorpus.com/og-en.png)](https://engineeringcorpus.com)
+[![Engineering Corpus lets your coding agent search 1,000+ open-source codebases. Ask in Claude Code or Codex, it searches real code, and you get the approaches with links to the lines and each license.](https://engineeringcorpus.com/og-en.png?v=2)](https://engineeringcorpus.com)
 
-Research agents that cite their sources. My agents kept forgetting the repos I told them to learn from and made up sources, so I built agents that study the public GitHub repos you choose, inside the coding agent you already use, and end every report with a receipt: the repository, the commit, the lines and the license of each source. The engine is MIT and runs on your machine, on the CPU.
+**An MCP server that lets your coding agent search 1,000+ open-source codebases.** It works inside the coding agent you already use: Claude Code, Codex or any MCP client. Ask "how do other agents remember what happened last session?" and your agent searches real code, shows you the common approaches, and links each one to its exact lines and license.
 
-On one question, search shows that deer-flow accepts a server's Retry-After of up to 24 hours while kilocode's VS Code extension caps it at 5 minutes, each cited with its lines.
+Two ways to use it. The hosted library is free: sign in with GitHub, give your agent the key, and search 1,000+ public repos, up to 50 tool calls a day. Or run it yourself: the engine is MIT and runs on your machine, on the CPU, over the repos you choose.
 
 [Docs](https://engineeringcorpus.com/docs/getting-started) ·
 [How the benchmark works](https://engineeringcorpus.com/docs/benchmark-method) ·
 [Limits](https://engineeringcorpus.com/docs/limits) ·
 [Changelog](https://github.com/ymcbzrgn/engineering-corpus/blob/main/CHANGELOG.md)
 
-Try it with one command. It indexes two small repos, runs two searches, needs no account and no key, and the first run downloads an
+Try the local engine with one command. It indexes two small repos, runs two searches, needs no account and no key, and the first run downloads an
 embedding model of about 600 MB. On a 16 GB Apple M2 Mac it took 112 seconds, about 20 of them for the download. A slower
 connection adds to that.
 
@@ -26,6 +26,12 @@ uvx engineering-corpus demo
 ```
 
 The [Quickstart](#quickstart) connects it to Claude Code or Codex.
+
+On one question, search shows that deer-flow accepts a server's Retry-After of up to 24 hours while kilocode's VS Code extension caps it at 5 minutes, each cited with its lines.
+
+## Why I built it
+
+My agents kept forgetting the repos I told them to learn from and made up sources. So the pack also has seven research agents that study the public GitHub repos you choose and end every report with a receipt: the repository, the commit, the lines and the license of each source.
 
 What an agent hands back, from hits to receipts:
 
@@ -507,7 +513,7 @@ A search or a read sends your query to nobody, and the engine never checks for u
 
 ## Limits
 
-Queries go in English: the engine is English only, so have your agent translate a question first. The HTTP server has no authentication unless you start it with `--token-file` (see Security), and a hosted version is planned, not built. Every limit, with where it comes from in the code and what to do, is on [the limits page](https://engineeringcorpus.com/docs/limits).
+Queries go in English: the engine is English only, so have your agent translate a question first. The HTTP server has no authentication unless you start it with `--token-file` (see Security), and a hosted version is open, free for now. Every limit, with where it comes from in the code and what to do, is on [the limits page](https://engineeringcorpus.com/docs/limits).
 
 ## Your data and updates
 
@@ -538,7 +544,7 @@ I have been afraid of licenses for as long as I can remember. Nothing has ever h
 
 Agents do the studying, and every report ends with a receipt for each source: repository, commit, lines, license class. I wanted every claim to be checkable.
 
-Try it and add your own stars. Report errors and send criticism; contribute if you want to. If you insist on paying me, a hosted version is planned. Everything of ours that runs on your machine, the engine, the agents and every tool, stays MIT and free, and no feature moves to a paid tier; the hosted version would charge only for hosting and a ready-made large index. The hosted beta has a [waitlist](https://engineeringcorpus.com/#waitlist).
+Try it and add your own stars. Report errors and send criticism; contribute if you want to. If you insist on paying me, a hosted version is open, free for now. Everything of ours that runs on your machine, the engine, the agents and every tool, stays MIT and free, and no feature moves to a paid tier; the hosted version would charge only for hosting and a ready-made large index. Sign in at engineeringcorpus.com to get a key.
 
 ## Contributing
 

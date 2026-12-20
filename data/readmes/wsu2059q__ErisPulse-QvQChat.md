@@ -31,7 +31,7 @@
 
 ## 简介
 
-ErisPulse 的智能体模块：装上之后 bot 就是个带工具的 AI。桌面与移动端同一套面板（对话 / 模型池 / 人格 / 知识库 / 技能 / 定时任务 / 用量 / 审计 / 存储等 19 页），并提供 OpenAI 兼容端点 `GET /v1/models` 与 `POST /v1/chat/completions`（含流式）。
+ErisPulse 的智能体模块：装上之后 bot 就是个带工具的 AI。桌面与移动端同一套面板（对话 / 模型池 / 人格 / 知识库 / 技能 / 定时任务 / 触发器 / 用量 / 审计 / 存储等 20 页），并提供 OpenAI 兼容端点 `GET /v1/models` 与 `POST /v1/chat/completions`（含流式）。
 
 生态模块声明 ErisPulse 的 service 即自动注册为智能体工具。例如 [MyServer](https://github.com/wsu2059q/ErisPulse-MyServer) 开放服务器管理功能后，聊天里即可查状态、跑命令、收告警：
 
@@ -69,26 +69,29 @@ admins = ["123456"]   # 你在聊天平台上的用户 id
 
 ## 命令
 
-主命令为 `/qvq`（别名 `/qvqchat`），子命令同时接受中英文写法。
+主命令为 `/qvq`，按分组组织；发送 `/qvq` 打开命令中心。旧扁平子命令已移除。
 
 | 命令 | 权限 | 作用 |
 |---|---|---|
-| `/qvq` | 所有人 | 交互式菜单 |
-| `/qvq card persona\|tasks\|usage` | 所有人 | 生成人格 / 任务 / 用量卡片 |
-| `/qvq status` · `/qvq whoami` | 所有人 | 运行概况 · 身份与权限诊断 |
-| `/qvq todo` | 所有人 | 查看待办，标记完成 |
-| `/qvq quota` | 所有人 | 查看自己的用量 |
-| `/qvq rewind [n]` | 所有人（上限 6） | 回溯最近若干条消息 |
-| `/qvq persona [id]` | 管理员 | 查看 / 切换人格 |
-| `/qvq reset` · `/qvq compact` | 管理员 | 重置会话 · 立即压缩上下文 |
-| `/qvq trigger [模式]` | 管理员 | 设置触发规则：all / at_only / lurk / off |
+| `/qvq` · `/qvq help [分组\|命令]` | 所有人 | 命令中心 / 查看帮助 |
+| `/qvq session status` · `/qvq session rewind [n]` | 所有人 | 会话概况 / 回溯消息 |
+| `/qvq persona` | 所有人 | 查看当前人格与可用人格 |
+| `/qvq persona set <id>` · `/qvq persona start` | 管理员 | 切换人格 / 重发开场白 |
+| `/qvq memory` | 所有人 | 查看记忆与画像 |
+| `/qvq memory clear profile\|facts confirm` | 主人 | 清空画像 / 事实 |
+| `/qvq memory clear chat confirm` | 管理员 | 清空本会话记忆 |
+| `/qvq todo` · `/qvq todo done <id>` | 所有人 | 查看待办 / 完成待办 |
+| `/qvq todo clear confirm` | 主人 | 清空待办 |
+| `/qvq usage` | 所有人 | 今日用量卡片 |
+| `/qvq task [all]` | 所有人 | 查看定时任务 |
+| `/qvq task run <id>` | 管理员 | 立即执行任务 |
+| `/qvq trigger` · `/qvq trigger set <模式>` | 所有人 / 管理员 | 查看 / 设置触发规则 |
 | `/qvq listen on\|off` | 管理员 | 本会话是否参与旁听 |
-| `/qvq mute` · `/qvq unmute` | 管理员 | 屏蔽 / 解除屏蔽本会话 |
-| `/qvq policy high\|normal\|low` | 管理员 | 会话资源优先级 |
-| `/qvq lowtoken on\|off` · `/qvq budget <n>` | 管理员 | 会话级低token模式 / 会话日限额（0 不限） |
-| `/qvq subjobs` · `/qvq health` | 管理员 | 后台任务列表 / 立即体检 |
-| `/qvq takeover [分钟]` · `/qvq release` | 管理员 | 接管 / 释放会话 |
-| `/qvq memories clear profile\|facts` | 主人 | 清空画像 / 事实 |
+| `/qvq policy [priority\|lowtoken\|budget]` | 所有人 / 管理员 | 查看 / 设置资源策略 |
+| `/qvq handover start\|status\|off` | 管理员 | 会话让渡 |
+| `/qvq session reset\|compact\|takeover\|release\|mute\|unmute` | 管理员 | 会话重置 / 压缩 / 接管 / 释放 / 屏蔽 |
+| `/qvq status` · `/qvq whoami` · `/qvq quota` | 所有人 | 运行状态 / 身份 / 配额 |
+| `/qvq health` · `/qvq jobs` · `/qvq jobs cancel <key>` | 管理员 | 健康检查 / 后台任务 |
 
 ## 能力
 

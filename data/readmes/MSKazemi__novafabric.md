@@ -129,6 +129,8 @@ fidelity has not been independently evaluated.
   env.lock              ← environment snapshot
   redaction-proof.json  ← what the secret scan checked and redacted
   replay.yaml           ← replay policy
+  replayability.json    ← what a strict mocked replay would do (experimental)
+  file-effects.json     ← Python workloads: files the run wrote, digests only
   inputs/               ← created empty (not populated by capture today)
   outputs/
     stdout.txt          ← only when the stream is non-empty
@@ -262,7 +264,7 @@ W3C PROV · C2PA (experimental). Each claim is listed, with how to check it, in
 
 ## Status
 
-**Beta: v0.117.0.**
+**Beta: v0.119.0.**
 
 - **Usable today:** local capture, replay, diff, lineage (SQLite), the trust layer
   (signing, secret scanning, redaction), the asset registry, policy and approval gates,
@@ -369,7 +371,7 @@ To cite a specific software release:
   author  = {Seyedkazemi Ardebili, Mohsen},
   title   = {{NovaFabric}: replayable, verifiable execution evidence for {AI} agents},
   url     = {https://github.com/MSKazemi/novafabric},
-  version = {0.117.0},
+  version = {0.119.0},
   license = {Apache-2.0}
 }
 ```

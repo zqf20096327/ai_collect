@@ -11,7 +11,10 @@
   </picture>
 </h1>
 
-<p align="center"><b>跑在你自己电脑上的 AI 机器人团队。任意模型，按量付费。</b></p>
+<p align="center">
+  <b>跑在你自己电脑上的 AI 机器人团队。任意模型，按量付费。</b><br>
+  Run open-source AI agents on your desktop and send them tasks from your chat apps.
+</p>
 
 <p align="center">
   <a href="https://anymodel.bot/">官网</a> |
@@ -58,9 +61,11 @@
 
 # 🤖 AnyModelBot
 
-AnyModelBot 是跑在 Windows / macOS / Linux 上的 AI 机器人团队。每个机器人有自己的人设、默认模型、工作区和记忆；可在应用内聊天，也可接入微信、飞书、Telegram、Slack、Discord、WhatsApp。它能读写文件、执行命令、在授权后操作桌面；要写到工作区以外，会先问你。
+AnyModelBot 是一款开源的多模型 AI 助手，在你的 Windows、macOS 或 Linux 电脑上运行。你可以组建自己的 AI 机器人团队，每个机器人都有自己的人设、默认模型、工作区和记忆。
 
-对话、记忆、文件和 API Key 留在你的设备上。模型可走 [Modelflare](https://modelflare.dev/?utm_source=anymodelbot&utm_campaign=amb_readme)（登录后按用量付费），或使用自己的官方 API Key 直连厂商。AnyModelBot 本身没有订阅费。
+你可以在应用内聊天，也可以从微信、飞书、Telegram、Slack、Discord 或 WhatsApp 给机器人派任务。机器人能读写文件、执行命令，获得授权后还能操作桌面。写入工作区以外的位置前，它会先问你。
+
+对话、记忆、文件和 API Key 保存在你的设备上。通过 [Modelflare](https://modelflare.dev/?utm_source=anymodelbot&utm_campaign=amb_readme) AI API 中转站，你可以用一个账号在 GPT、Claude、Gemini 和 DeepSeek 等模型之间切换，按用量付费。你也可以用自己的官方 API Key 直连厂商。AnyModelBot 本身没有订阅费。
 
 装好即可用：后台任务、定时规则和待你确认的事项都已内置。
 
@@ -76,7 +81,7 @@ AnyModelBot 是跑在 Windows / macOS / Linux 上的 AI 机器人团队。每个
   <img src="docs/assets/modelflare/modelflare-banner-zh.webp" width="100%" alt="Modelflare 横幅：点击注册 Modelflare">
 </a>
 
-最省事的用法是 **[Modelflare](https://modelflare.dev/?utm_source=anymodelbot&utm_campaign=amb_readme)**：登录即可使用模型，不用分别申请各家的 Key（想直连厂商，见[任意模型](#-任意模型通过-modelflare-或官方-api)）。可用模型、价格和当前活动以 [Modelflare](https://modelflare.dev/?utm_source=anymodelbot&utm_campaign=amb_readme) 和 [价格表](https://modelflare.dev/pricing?utm_source=anymodelbot&utm_campaign=amb_readme) 为准。
+登录 **[Modelflare](https://modelflare.dev/?utm_source=anymodelbot&utm_campaign=amb_readme)** 即可选择模型。已有厂商的 API Key？[比较中转站和官方 API 直连](#-通过-modelflare-中转站或官方-api-接入模型)。可用模型、价格和当前活动以 [Modelflare](https://modelflare.dev/?utm_source=anymodelbot&utm_campaign=amb_readme) 和 [价格表](https://modelflare.dev/pricing?utm_source=anymodelbot&utm_campaign=amb_readme) 为准。
 
 **Bot 额度**：新用户注册即送 Bot 额度，订阅 Modelflare 套餐另送套餐额度 10% 的 Bot 额度，具体以 Modelflare 页面为准。Bot 额度只能在 AnyModelBot 里使用，应用里的请求会先用它，剩余额度可在「设置 → 模型」查看。
 
@@ -258,10 +263,12 @@ npm start          # 本地管理界面：http://127.0.0.1:3600/（首次用终�
   <img src="docs/assets/features/media-generation.gif" alt="机器人生图前先问用哪个模型，用户确认后，成图作为文件交付到聊天里，并在看图窗口中打开" width="100%">
 </p>
 
-## 🌐 任意模型，通过 Modelflare 或官方 API
+<a id="-任意模型通过-modelflare-或官方-api"></a>
 
-- **登录一次**，你的 Modelflare 模型就会自动出现。
-- **或者用自己的官方 API Key。** 支持 OpenAI、Anthropic、Google Gemini、xAI、DeepSeek、Kimi、GLM、Qwen、MiniMax 和 Mistral。Key 只存在你的设备上，模型请求直接发给厂商，不经过 Modelflare，费用由厂商收取。生图和生视频目前只能通过 Modelflare 使用。
+## 🌐 通过 Modelflare 中转站或官方 API 接入模型
+
+- **使用 Modelflare。** 登录后，可用模型会自动列出。Modelflare 把请求转发给对应的模型厂商，统一按用量计费。你无需自建中转站，也不用逐家申请 API Key。
+- **用官方 API Key 直连。** 在「设置 → 模型」里添加 OpenAI、Anthropic、Google Gemini、xAI、DeepSeek、Kimi、GLM、Qwen、MiniMax 或 Mistral 的 Key。Key 只保存在你的设备上，模型请求直接发给厂商，不经过 Modelflare，费用由厂商收取。生图和生视频目前只能通过 Modelflare 使用。
 - **一个选择器，覆盖所有模型。** GPT、Claude、Gemini、Grok、DeepSeek、Kimi、GLM 等，每个都标出上下文长度、能力和参考价。
 - **按对话切换**，也可以给每个机器人设默认模型；记忆整理、上下文交接这类后台小任务，还能单独指定一个模型。
 - **三个 API 域名。** `modelflare.dev`、`origin.modelflare.dev` 和 `cf.modelflare.dev` 均可选择；可在设置中测速，AnyModelBot 不会自动切换。
@@ -281,7 +288,7 @@ npm start          # 本地管理界面：http://127.0.0.1:3600/（首次用终�
 - **长对话也能用下去。** 上下文快满之前，上下文管家会压缩，或开一个新段并带上交接摘要。
 - **账号全局共用。** 微信、飞书、Telegram、Slack、Discord、WhatsApp 的聊天账号在「设置 › 聊天渠道」里加一次，所有机器人共用，每个渠道可以加多个、起别名。在聊天软件里发一次 `/bot 名字` 就换一个机器人聊。
 - **连接应用。** 左下角头像菜单里的「应用与技能」内置飞书、腾讯文档、钉钉、高德地图、语雀、Notion、GitHub、Linear、Atlassian、Canva 的连接器，也可以添加自定义 MCP（远程服务或本地命令）。连一次，默认所有机器人都能用，可以按机器人、按工具收窄。只读直接用，写入先问你，删除和对外发送每次都问。
-- **微信和飞书。** 微信扫码连接，飞书机器人支持流式回复卡片；微信还能收发图片和文件。
+- **微信机器人和飞书机器人。** 用微信扫码连接后，可以发消息让机器人整理工作区里的文件，也能收发图片和文件。飞书机器人的回复会在卡片里实时更新。
 - **Telegram、Slack、Discord。** 在 设置 › 聊天渠道 里填 token 连接，不需要公网地址；回复边写边显示，能收发图片和文件。目前只处理单聊，审批和提问回复文字。
 - **WhatsApp。** 用手机 WhatsApp 扫码关联，不需要公网地址；在「给自己发消息」的对话里和机器人聊，能收发图片和文件，默认只回复你自己。这不是官方的机器人接口，个别账号可能被 WhatsApp 限制。
 - **语音消息。** 在 WhatsApp、Telegram、Discord、Slack 里发语音，机器人收到的是转好的文字；微信用平台自带的转写。

@@ -258,7 +258,7 @@ Run the local server, then open **http://127.0.0.1:8765/** in your browser: a li
 - **ChatGPT:** adding a custom server is **web only**, then it works on the phone. But on individual plans (Pro) access is **read only** — it reads the shared memory and cannot write to it; writing via MCP is reserved for Business/Enterprise/Edu plans. (Plus: not precisely verified from an OpenAI source.)
 - **An unavoidable technical condition:** the server must be on a **public HTTPS URL** for both apps to reach it (localhost is not enough). Hosting options: a secure tunnel (such as Cloudflare Tunnel) from your device, a free cloud service, or a cheap VPS — the decision and the next step are yours (they need your account).
 - **Two honest warnings:** (1) memory via MCP is "on demand" — the assistant calls the tools during the conversation when it decides to or when you ask; it is not a live mirror capturing everything automatically. (2) the writer identity (`agent`) in this version is declared by the client itself; in a production version it must come from sign-in (OAuth) so one agent cannot impersonate another.
-- **HTTP token protection:** when exposing the server beyond the local device, set `MIRSAD_TOKEN`; then every route (the MCP endpoint, the map and `/graph`) requires an `Authorization: Bearer <token>` header (the map accepts `?token=` and converts it to a header) — except the `/health` liveness probe, which stays open so a monitor needs no secret and still learns nothing about your memory. The server warns when binding to a non-local address without a token. A secret URL alone is not authentication. Details in SECURITY.md.
+- **HTTP token protection:** when exposing the server beyond the local device, set `MIRSAD_TOKEN`; then every route (the MCP endpoint, the map and `/graph`) requires an `Authorization: Bearer <token>` header (the map accepts `?token=` once and exchanges it for a session cookie) — except the `/health` liveness probe, which stays open so a monitor needs no secret and still learns nothing about your memory. Better, give each agent its own token so authorship comes from authentication, not from the name a caller claims: `python -m mirsad.cli token new claude`, then `MIRSAD_AGENT_TOKENS=claude:<token>:write,reader:<token>:read` (scopes read/write/owner; a write claiming another seat's name is rejected). The server warns when binding to a non-local address without a token. A secret URL alone is not authentication. Details in SECURITY.md.
 - **Resolving conflicts (owner only):** agents can list disagreements (`open_conflicts`) but there is deliberately no resolve tool over MCP — an agent can never settle a disagreement itself, or fabricate your ruling. You rule from the command line: `python -m mirsad.cli --db ~/mirsad.db conflicts`, then `python -m mirsad.cli --db ~/mirsad.db resolve <id> --winner challenger --resolution "..."` (`--winner standing` keeps the value current at ruling time). The output shows the value that was current when you ruled and every fact the ruling closed.
 - **Deleting data (owner only):** there is deliberately no delete tool over MCP — an agent can never wipe the memory. The owner, from the command line: `python -m mirsad.cli --db ~/mirsad.db purge --term school` (preview counts only), then add `--yes` for actual deletion including history, episodes and the search index.
 
@@ -271,12 +271,26 @@ Run the local server, then open **http://127.0.0.1:8765/** in your browser: a li
 
 ## Contributors
 
-Four external contributors have merged work into MIRSAD so far:
+MIRSAD was created and is maintained by **Koussay Mehdouani**
+([@amkkoussay](https://github.com/amkkoussay)), who reviews and merges every
+contribution. Four external contributors have merged work into MIRSAD so far:
 
-- **Moutia Bouguerra (gwb-forge)** — HTTP token protection and owner-only purge (PR #9, Mirsad's first external contribution), discovery + namespace filter: agent IDs in `memory_stats`, `list_subjects`, and `recall(subject_prefix=...)` (PR #18), JSON decision export (PR #19), owner-only conflict ruling with the two-current fix (PR #23), the quickstart/Termux HTTP fix (PR #24), `fact_at` via MCP and CLI (PR #25), the writer-claimed verification marker (PR #26), and attestations (PR #27). Thank you!
-- **Cristian Gîrlea** — compact recall + `fact_provenance` (PR #14) and grouped dependency updates (PR #15). Thank you!
+- **Moutia Bouguerra (gwb-forge)** — HTTP token protection and owner-only purge
+  (PR #9, Mirsad's first external contribution), discovery + namespace filter
+  (PR #18), JSON decision export (PR #19), owner-only conflict ruling (PR #23),
+  the quickstart/Termux HTTP fix (PR #24), `fact_at` via MCP and CLI (PR #25),
+  the writer-claimed verification marker (PR #26), attestations (PR #27),
+  serialized composite writes + one-current index (PR #41), token hardening
+  (PR #42), input boundary hardening (PR #43), purge leaves no residue
+  (PR #44), scaling indexes + bounded batched `why()` (PR #45), and per-agent
+  tokens (PR #46). Thank you!
+- **Cristian Gîrlea** — compact recall + `fact_provenance` (PR #14) and grouped
+  dependency updates (PR #15). Thank you!
 - **Shidori** — Windows launcher transport fix (PR #17). Thank you!
-- **Richard Watson (tradewithmeai)** — the live-map NaN fix (PR #28), the English viewer (PR #29), and the rule ledger: structured rule outcomes, `rule_health`, and `challenge_rule` (PR #30, schema v6; 19 tools on main, not yet released on PyPI). Thank you!
+- **Richard Watson (tradewithmeai)** — the live-map NaN fix (PR #28), the
+  English viewer (PR #29), the rule ledger (PR #30), `GET /health` (PR #31),
+  the project-grouped live map (PR #32), and the language toggle (PR #33).
+  Thank you!
 
 ## License and ownership
 

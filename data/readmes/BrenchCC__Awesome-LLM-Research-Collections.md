@@ -635,6 +635,12 @@
 
 ## Optimization
 
+- **In-Context Learning as a Rehearsal of Recovery for Depth Pruning** (2026.12) \
+  **Description**: To select Transformer layers for pruning, the authors use a few forward passes to measure how much removing a candidate layer impairs in-context learning and predict performance after fine-tuning. At 25% layer removal, this method achieved the best average performance across five language models under both fine-tuning objectives. \
+  <a href="https://arxiv.org/abs/2612.29360"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://naver-ai.github.io/ICL4DepthPruning/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/naver-ai/ICL4DepthPruning"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Think Less, Locally: Local Preference Learning for Reasoning Compression** (2026.11) \
   **Description**: LoCo identifies overthinking states in self-generated reasoning traces, regenerates shorter verified continuations from the same prefixes, and uses DPO on these local preference pairs to teach when to conclude. Trained only on mathematics, it cuts completion length by 41.7–45.4% on math and 23.4–36.3% on code while maintaining or improving accuracy. \
   <a href="https://arxiv.org/abs/2611.04814"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
@@ -704,6 +710,11 @@
 # Reinforcement Learning
 
 ## Policy Optimization
+
+- **REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling** (2026.12) \
+  **Description**: In asynchronous RL, stale weights and different compute kernels can cause the learner and rollout engine to assign different probabilities to the same token. REINFORCE-K keeps importance sampling unclipped and penalizes the KL divergence of the learner policy from the rollout policy, bounding the variance of importance weights when probability ratios are bounded while preserving unbiased per-token reward updates. \
+  <a href="https://arxiv.org/abs/2612.27713"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/NVIDIA-NeMo/labs-molt"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
 
 - **Bellman Policy Optimization** (2026.09) \
   **Description**: This paper introduces Bellman Policy Optimization (BPO), a critic-free RLVR method that uses the Bellman equations to reformulate Policy Mirror Descent as a trajectory-level objective with the same unique optimum, avoiding intermediate state-value estimation. Its practical loss replaces GRPO's importance-sampling ratio with a mismatch-correction weight based on smoothed complementary token probabilities. \
@@ -827,14 +838,4 @@
   **Description**: This paper shows that on-policy distillation is a special case of dense KL-constrained RL, then proposes G-OPD with a flexible reference model and reward scaling factor. Its reward extrapolation variant, ExOPD, improves over standard OPD and can let students surpass domain teachers when merging RL-trained experts. \
   <a href="https://arxiv.org/abs/2602.12125"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
   <a href="https://github.com/RUCBM/G-OPD"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
-  <a href="https://huggingface.co/datasets/Keven16/G-OPD-Training-Data"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
-
-- **Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models** (2026.01) \
-  **Description**: This paper introduces On-Policy Self-Distillation (OPSD), where a single LLM acts as teacher and student under different contexts: the teacher sees privileged verified reasoning traces while the student samples from the question-only policy. By matching per-token distributions over the student's on-policy rollouts, OPSD provides dense supervision without an external teacher and achieves stronger token efficiency than GRPO and off-policy distillation on math reasoning. \
-  <a href="https://arxiv.org/abs/2601.18734"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-  <a href="https://siyan-zhao.github.io/blog/2026/opsd/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
-  <a href="https://github.com/siyan-zhao/OPSD"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
-
-- **Self-Distillation Enables Continual Learning** (2026.01) \
-  **Description**: This paper introduces Self-Distillation Fine-Tuning (SDFT), an on-policy self-distillation method that learns from expert demonstrations by using a demonstration-conditioned model as its own teacher. It improves new-task acquisition while reducing catastrophic forgetting, enabling sequential accumulation of skills and knowledge without explicit reward functions. \
-  <a href="https://arxiv.org/abs/2601.19897"><img src="assets/icons/arxiv.svg" alt="Pa
+  <a href="https://huggingface.co/datasets/Keven16/G-OPD-Training-Data"><

@@ -180,7 +180,11 @@ Routines carry a seal. One that shows up in the file without you having saved
 it from the app, or that changes outside it, is not sent: the app warns you,
 shows it in full and waits until you say "It's mine" or remove it. The seal
 raises the bar, it is not a wall: another program running under your same
-Windows account could forge it.
+Windows account could forge it. If the app cannot save that seal the first
+time, it tells you and none goes out by itself until it can (by hand they
+do). And if a save fails halfway, the routine you had stays as it was: the
+list is written aside and swapped in at once, with the previous version kept
+as a copy.
 
 <p>
   <img src="media/screenshots/13-mascot-bubble.png" width="49%" alt="The mascot says Muse's message in a bubble with a time bar">
@@ -400,8 +404,21 @@ first.
   its own settings and tells you if they change from outside, but it is not a
   vault against an agent with free commands.
 - You can stop Muse at any time with "Pause Muse", on the icon next to the
-  clock or under Permissions: the PC refuses everything until you resume. If
+  clock or under Permissions: the PC refuses everything until you resume.
+  Pausing also hangs up any call or "Act only" and does not let you open
+  another, and timed routines do not go out: the ones that came due go out
+  when you resume, if it is still that day, you did not change them and you
+  did not close the app. If
   you choose so, pausing also closes the terminals Muse left open.
+- If you set mouse and keyboard to "Block" or "Ask" while Muse is in the
+  middle of an order with several steps, the order stops before the next
+  step.
+- In a call, the app shows the microphone as muted only once the engine
+  confirms it. Until then it says "muting…", and if no confirmation comes
+  within three seconds it says the microphone is still open. Reopening works
+  the other way round: from the moment the order goes out it is no longer
+  shown as muted, and if the engine does not answer it says it is not known
+  whether it is open. If in doubt, hang up.
 - The [Muse terms](https://muse.ai/terms) ask for human oversight: do not let
   it delete data or change system settings without reviewing it.
 - What Muse does on your PC is your responsibility. The app comes as is, with
@@ -539,7 +556,7 @@ you doing anything.
 **If it stays on "Waiting for Muse to wake up…"** or "No connection; trying
 again…" and it worked before, your Muse's server may be asleep: Meta suspends it
 at times, and for now does not let a device
-wake it ([open report](https://github.com/facebookincubator/muse-gadget-sdk/issues/701)).
+wake it ([open report](https://github.com/meta/muse-gadget-sdk/issues/701)).
 Open Muse on your phone, on the web or in the app's chat, and the PC connects by
 itself.
 
@@ -618,7 +635,7 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
 ## For developers
 
 - `engine/`: the device, in Python, built on Meta's official
-  [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)
+  [Muse Gadget SDK](https://github.com/meta/muse-gadget-sdk)
   (in `vendor/`, unmodified).
 - `app/`: the Windows app, C# and WinUI 3.
 - `installer/`: the installer, Inno Setup.

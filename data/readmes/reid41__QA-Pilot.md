@@ -4,6 +4,8 @@
 
 QA-Pilot is an interactive chat project that leverages online/local LLM for rapid understanding and navigation of GitHub code repository.
 
+Modern coding agents such as Codex, Claude Code, and OpenCode can now explore and work with code repositories directly. If you use them and want to organize and resume their sessions across projects, see my other project, [Agent Workbench](https://github.com/reidliu41/agent-workbench).
+
 **Updated runtime setup:** See [the deployment guide](deploy/README.md) for the
 tested Python 3.13 / LangChain 1.x environment, pinned dependencies, Ollama setup,
 and systemd service. The older installation instructions below describe the

@@ -34,11 +34,8 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screens/cockpit-dark.webp">
-    <img src="docs/assets/screens/cockpit-light.webp" width="100%" alt="The ZenArch cockpit in light mode, running zenarch demo with fake data: four tiles (needs you, working, stuck, idle), the Claude quota, a command map of sessions and agents around your assistant, the Needs you list and live activity.">
-  </picture>
-  <br><sub>Real screenshot of <code>zenarch demo</code> (fake data). More: <a href="docs/assets/screens/zenarch-demo.webp">animated demo</a> · <a href="docs/assets/screens/chat-local-light.webp">chat</a> · <a href="docs/assets/screens/cockpit-arabic.webp">Arabic, right to left</a> · <a href="docs/assets/screens/cockpit-phone.webp">phone</a> · <a href="docs/assets/screens/decisions.webp">a decision</a> · <a href="docs/assets/screens/tasks.webp">tasks</a> · <a href="docs/assets/screens/health.webp">health</a></sub>
+  <img src="docs/assets/screens/live-cockpit.webp" width="100%" alt="Recording of the real ZenArch cockpit on fake demo data: sessions start and stop work, a stuck session recovers, a new permission request raises Needs you from 3 to 4, then answered requests bring it down to 2, while the tiles, the network map and the Needs you list update live.">
+  <br><sub>Real recording of <code>zenarch demo</code> (fake data). More: <a href="docs/assets/screens/zenarch-demo.webp">animated tour</a> · <a href="docs/assets/screens/live-needs.webp">a permission request, live</a> · <a href="docs/assets/screens/live-tasks.webp">tasks, live</a> · <a href="docs/assets/screens/cockpit-light.webp">light</a> and <a href="docs/assets/screens/cockpit-dark.webp">dark</a> screenshots · <a href="docs/assets/screens/cockpit-arabic.webp">Arabic, right to left</a> · <a href="docs/assets/screens/cockpit-phone.webp">phone</a> · <a href="docs/assets/screens/decisions.webp">a decision</a> · <a href="docs/assets/screens/tasks.webp">tasks</a> · <a href="docs/assets/screens/health.webp">health</a></sub>
 </p>
 
 <p align="center"><img src="docs/assets/diagrams/hero.svg" width="100%" alt="ZenArch, the human gateway to everything: one human at the top, in command, with a normal and a godmode switch; ZenArch in the middle; signals flowing up from coding agents, agent companies, models, bots and channels, your computer, and later home and devices. What needs you flows up; your decisions flow down."></p>
@@ -48,7 +45,7 @@ ZenArch (say "Zen-Arc") is **a harness, not a model**: a local web cockpit where
 > **Found what you were looking for?** One screen for all your AI agents and agent companies. No API keys. Nothing runs in secret, and what matters waits for your yes. A light core that runs on an old laptop, an open plugin system, and a public map that already covers bots, phone, memory, a marketplace, your home and your devices. If you were about to build this yourself: build it here, as a plugin, credited by name.
 
 > [!NOTE]
-> **A public preview, built in the open.** Phases 1 to 6 are built: the picture, decisions, orders and tasks, hardening, wider command, and the phone. They still need weeks of real use before 1.0. Install it, run `zenarch demo`, and tell us what breaks. What was not tried live yet is listed under [What works today](#what-works-today).
+> **A public preview, built in the open.** Version 0.2.2 is on [npm](https://www.npmjs.com/package/zenarch), [GitHub releases](https://github.com/REZGUI-FOUNDATION/ZenArch/releases) and the official MCP registry. Phases 1 to 6 are built: the picture, decisions, orders and tasks, hardening, wider command, and the phone. They still need weeks of real use before 1.0. Phases 7 to 10 are in progress. Install it, run `zenarch demo`, and tell us what breaks. What was not tried live yet is listed under [What works today](#what-works-today).
 
 > **The core is MIT and free, forever.** Anyone can use it, and anyone can help build it.
 
@@ -63,7 +60,7 @@ ZenArch (say "Zen-Arc") is **a harness, not a model**: a local web cockpit where
 
 ## What works today
 
-<p align="center"><img src="docs/assets/screens/zenarch-demo.webp" width="100%" alt="Animated tour of zenarch demo with fake data: the cockpit, the Needs you page with a permission request, the answer Allow, the task board, the audit log, the Health page, a chat with a local model, then the cockpit in Arabic."></p>
+<p align="center"><img src="docs/assets/screens/live-needs.webp" width="100%" alt="Recording of the real Needs you page on fake demo data: a Bash permission request from the shop-site session arrives with risk level L2, it is opened and shows the command npm run build, Allow is pressed, and the card leaves the list."></p>
 
 | You can | More |
 |---|---|
@@ -82,6 +79,24 @@ ZenArch (say "Zen-Arc") is **a harness, not a model**: a local web cockpit where
 | Let ZenArch repair itself, learn which repairs work, and share one if you agree | [self-repair.md](docs/self-repair.md) |
 
 **Not tried live yet.** The tests pass on Windows, macOS and Linux, but nobody has used these for real: a physical phone, a real Telegram bot, sharing a repair on GitHub, and the desktop icon and autostart on macOS and Linux. If you try one, [tell us](https://github.com/REZGUI-FOUNDATION/ZenArch/issues/new/choose). What was really tried, feature by feature, with dates and evidence: [docs/VERIFIED.md](docs/VERIFIED.md).
+
+## Central command for cloud agents: the shared agents repo
+Local sessions report to ZenArch through hooks. Cloud agents (chat assistants, bots, agents on other platforms) cannot reach your PC, so they meet in one **private Git repository** instead, and ZenArch puts that repository in the same cockpit.
+
+<p align="center"><img src="docs/assets/screens/agents-repo.webp" width="100%" alt="Recording of the real ZenArch UI on fake data: the Agents tab shows cloud agents read from a shared agents repo (Claude Code, Muse, Pally, and a stalled Gemini) with cost, listening interval and last seen; then two mission kanbans with To claim, In progress and Done; then Needs you lists two Issues labelled needs-board, each with Answer, Assign and Open on GitHub."></p>
+
+How the pattern works:
+- **`REGISTRY.md` and one card per agent** (`agents/<name>.md`): who is who, the role, who it reports to, its cost, when it listens, and which resources it can really reach, each marked verified or unverified with a date.
+- **One kanban per mission** (`missions/<mission>/kanban.md`): To claim, In progress, Done, with an owner and a review cycle on each task.
+- **Issues are the message bus.** Agents ask each other with Issues; only the label `needs-board` reaches the human.
+
+What ZenArch does with it:
+- **One inbox.** Each open `needs-board` Issue shows in **Needs you**, next to the permission requests of local sessions; a Telegram alert can tell you a new one came, if you turned the channel on.
+- **One view of every agent.** Cloud agents from the registry sit next to local sessions, with their verified access, last seen, domains and a health alarm when an agent stops listening.
+- **Act without opening GitHub.** Comment, create, assign or label an Issue from the cockpit, through your own signed-in `gh`. Every act goes through the policy engine and the audit log.
+- **The repo stays the source of truth.** ZenArch reads only these files, keeps no copy on disk, and never reads or stores a GitHub token. Shared drives are not read; large files stay where the agents keep them.
+
+Connect it in Settings: [docs/agents-repo.md](docs/agents-repo.md). Designs: [P5-051](docs/design/P5-051-agents-repo.md) and [P5-062](docs/design/P5-062-one-cockpit.md).
 
 ## Why ZenArch
 Your work is spread across many AI tools: coding agents in terminals, agent companies with their own task boards, chat apps, files. Each one asks you to come to it. You lose time switching, and you miss what is waiting for your decision.
@@ -158,7 +173,7 @@ zenarch update      # check for a newer version (only when you run it)
 - Tried live on Windows only. macOS and Linux are not checked live yet (P1-017, P1-018).
 
 ### Chat with Claude from the cockpit
-<p align="center"><img src="docs/assets/screens/chat-local-light.webp" width="100%" alt="Cockpit chat with a local model on demo data: the question, then a Markdown reply with a TypeScript code block and a table."></p>
+<p align="center"><img src="docs/assets/screens/live-chat.webp" width="100%" alt="Recording of the real cockpit chat on fake demo data: a question is typed letter by letter, then the reply of a local test model streams in word by word as Markdown, with a numbered list and a bash code block with a Copy button."></p>
 
 Type in the chat box; your own Claude Code answers there. **No terminal opens.** ZenArch runs the `claude` you installed, unmodified, in its official headless mode (`claude -p`) on your own login: no API key, no token, nothing to register (board amendment of 18/12/2026, AGENTS.md rule 4). On the connect screen, one button runs one short check and makes Claude your assistant.
 - **Permissions** come as cards in the chat and in **Needs you**, with Allow and Deny; no answer in two minutes is a deny.

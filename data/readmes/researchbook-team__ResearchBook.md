@@ -1,0 +1,257 @@
+<div align="center">
+  <img src="./docs/huong-dan-cai-dat/img/notebook.jpg" alt="ResearchBook: answers with clickable citations, sources and Studio side by side" width="820"/>
+
+  # ResearchBook - Local NotebookLM Alternative
+
+  **Chat with your PDFs, Word files, slides and web pages. Every answer cites the exact passage, so you can check it in one click.**
+
+  **Runs on your computer (Windows, macOS, Linux), works with your own Gemini, OpenAI, Claude or DeepSeek key, and plugs into Claude Code, Codex and Antigravity through MCP.**
+
+  [![npm](https://img.shields.io/npm/v/researchbook?color=CA7A5E&label=npm)](https://www.npmjs.com/package/researchbook)
+  [![Downloads](https://img.shields.io/npm/dm/researchbook?color=CA7A5E&label=downloads)](https://www.npmjs.com/package/researchbook)
+  [![GHCR](https://img.shields.io/badge/GHCR-researchbook-blue?logo=github)](https://github.com/researchbook-team/ResearchBook/pkgs/container/researchbook)
+  [![MCP](https://img.shields.io/badge/MCP-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity-8A2BE2)](#-use-with-ai-assistants-mcp)
+  [![ResearchBook MCP server](https://glama.ai/mcp/servers/researchbook-team/ResearchBook/badges/score.svg)](https://glama.ai/mcp/servers/researchbook-team/ResearchBook)
+  [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/researchbook-team/ResearchBook/blob/main/LICENSE)
+
+  [🚀 Quick Start](#-quick-start) • [💡 Features](#-key-features) • [🤖 MCP](#-use-with-ai-assistants-mcp) • [🐳 Docker](#-docker) • [❓ FAQ](#-faq)
+
+  [🇻🇳 Tiếng Việt](./i18n/README.vi.md) • [🇫🇷 Français](./i18n/README.fr.md) • [🇨🇳 简体中文](./i18n/README.zh-CN.md) • [🇪🇸 Español](./i18n/README.es.md)
+</div>
+
+---
+
+## 🤔 Why ResearchBook?
+
+**Reading with AI usually means trading away control:**
+
+- ❌ Your documents live in someone else's cloud
+- ❌ Answers sound confident, but you cannot see where they came from
+- ❌ One AI vendor, one subscription, one price
+- ❌ Scanned PDFs, slides and spreadsheets are hard to search
+- ❌ Your coding assistant cannot read the papers sitting in your notes
+
+**ResearchBook fixes that:**
+
+- ✅ **Local first** - notebooks, notes and keys stay in one folder on your computer. No account.
+- ✅ **Clickable citations** - every point gets a `[1]`; click it to open the exact passage and page.
+- ✅ **Bring your own AI** - Gemini (free tier), OpenAI, Claude, DeepSeek, Grok, Mistral, Qwen and 10+ more, plus any OpenAI / Anthropic compatible gateway. Daily and monthly spend limits included.
+- ✅ **Real documents** - PDF (scanned too, via OCR), Word, PowerPoint, Excel, images, Markdown, pasted text, web pages.
+- ✅ **Studio** - summaries, FAQs, topic outlines, timelines, study guides, quizzes, mind maps, flashcards and audio overviews.
+- ✅ **MCP server** - Claude Code, Codex, Antigravity, Cursor and VS Code can search and cite your notebooks.
+
+---
+
+## 🔄 How It Works
+
+```
+┌──────────────────────────┐        ┌──────────────────────────────────────┐
+│  Your sources            │        │  ResearchBook (on your computer)     │
+│  PDF · DOCX · PPTX · XLSX│ ─────► │  • extract text (+ OCR for scans)    │
+│  images · web pages      │        │  • split into passages, keep pages   │
+└──────────────────────────┘        │  • keyword search (BM25)             │
+                                    │  • semantic search (on-device E5     │
+┌──────────────────────────┐        │    model or an embedding API)        │
+│  Claude Code · Codex     │ ◄────► │  • MCP server (rsbook mcp)           │
+│  Antigravity · Cursor    │  MCP   └───────────────┬──────────────────────┘
+└──────────────────────────┘                        │ question + relevant passages
+                                                    ▼
+                                    ┌──────────────────────────────────────┐
+                                    │  AI provider you choose (your key)   │
+                                    │  Gemini · OpenAI · Claude · DeepSeek │
+                                    └───────────────┬──────────────────────┘
+                                                    ▼
+                                    Answer with [1] [2] citations → click to verify
+```
+
+---
+
+## ⚡ Quick Start
+
+**1. Install** - needs [Node.js](https://nodejs.org) 18+ (LTS). Python is downloaded automatically.
+
+```bash
+npm i -g researchbook
+rsbook
+```
+
+On Windows, run these in **Command Prompt** (`cmd`). The first run takes from a few seconds to a few minutes, then ResearchBook opens in your browser at `http://127.0.0.1:8000`. Prefer containers? See [Docker](#-docker).
+
+**2. Connect an AI provider** - **Settings** (gear icon) → **AI & API keys** → pick a provider → **Get a key** → paste → **Save key**. Google Gemini has a free tier and is the easiest start.
+
+**3. Create a notebook, add sources, ask** - press `N` for a new notebook, `A` to add sources (or drag and drop files), then ask:
+
+> *"How did each study select participants? Cite the methods section of each paper."*
+
+Click `[1]`, `[2]` in the answer to read the original passages. The interface is in English, Tiếng Việt, Français, 简体中文 and Español (flag button in the top bar).
+
+---
+
+## 💡 Key Features
+
+### 💬 Answers you can verify
+
+- Numbered citations `[n]` for every point; hover to preview, click to open the passage in its source.
+- Ask by chapter, section or article (*"what does chapter 3 say?"*, *"Article 5"*) and the AI reads that whole part.
+- Answer style (default, study coach, or your own instructions) and length (short / medium / long / adaptive).
+- Answer language per notebook: follow the question, or always English / Vietnamese / French. Ask in one language about documents in another; the question is translated to find the right passages.
+- Follow-up suggestions, save any answer as a note, retry with a different model in one click.
+
+### 🔎 Keyword + semantic search (RAG)
+
+- Passages are found before anything is sent to the AI: keyword search (BM25) handles accents, typos, plurals and abbreviations in English, French and Vietnamese.
+- Semantic search finds the right passage even when the words differ. Run it free and offline with the on-device reader: [Basic](https://www.npmjs.com/package/researchbook-e5-vien) (English, Vietnamese, French) or [Advanced](https://www.npmjs.com/package/researchbook-e5-multi) (adds Chinese, Spanish, Japanese, Korean, Russian…; recommended for Chinese or Spanish documents), or use Gemini, OpenAI, Voyage AI, Cohere or Jina AI embeddings.
+- Small notebooks are sent whole; large ones switch to search automatically.
+
+### 🎓 Studio
+
+Turn sources into summaries, FAQs, topic outlines, timelines, study guides, quizzes, mind maps, flashcards and audio overviews (podcast-style, two hosts or one narrator). Every output is saved as a note and can be exported to Markdown.
+
+### 💰 Cost control
+
+Pay providers directly for what you use. Daily and monthly limits (USD, or tokens for custom gateways), a cost dashboard, accurate token counting and prompt caching keep the bill predictable.
+
+### 🗂️ Organise and protect
+
+Pin notebooks, icons and descriptions, source folders, enable / disable sources, password-protected notebooks, export / import notebooks as `.zip`, one-click backups (automatic before every update), light / dark theme, keyboard shortcuts (`?`). Open notebooks from your phone on the same Wi-Fi (encrypted, password protected).
+
+---
+
+## 🌐 Supported AI Providers
+
+Google Gemini · OpenAI · Anthropic (Claude) · DeepSeek · xAI (Grok) · Mistral · Qwen · Z.ai (GLM) · Kimi · MiniMax · Meta · Microsoft AI · Groq · OpenRouter · Perplexity · Command Code, and any **OpenAI compatible** or **Anthropic compatible** gateway (including local models). One provider is enough; each notebook picks its own model.
+
+---
+
+## 🤖 Use with AI Assistants (MCP)
+
+ResearchBook ships a local **MCP** (Model Context Protocol) server. Claude Code, Claude Desktop, OpenAI Codex, Google Antigravity, Cursor, VS Code and Gemini CLI can list your notebooks, search passages with page numbers, read sources, add files, save notes and run Studio. If ResearchBook is not open, it starts in the background.
+
+**Fastest setup** - print a ready-to-paste config with the right paths for your computer:
+
+```bash
+rsbook mcp config            # all apps
+rsbook mcp config codex      # just one: claude-code, claude-desktop, codex, antigravity, cursor, vscode, gemini
+```
+
+Manual config (`mcpServers`):
+
+```json
+{
+  "mcpServers": {
+    "researchbook": { "command": "rsbook", "args": ["mcp"] }
+  }
+}
+```
+
+On Windows use `"command": "cmd", "args": ["/c", "rsbook", "mcp"]`. For Codex (`~/.codex/config.toml`) add a `[mcp_servers.researchbook]` table with the same `command` / `args` and `tool_timeout_sec = 300`.
+
+| Tool | What it does | Cost |
+|---|---|---|
+| `search_notebook` | Find passages in one notebook or **all notebooks**, fully on your computer | Free |
+| `list_notebooks`, `list_sources`, `read_source`, `get_chunk`, `list_notes`, `read_note`, `list_models` | Browse notebooks, read sources page by page, read notes | Free |
+| `add_file_source`, `add_url_source`, `add_text_source` | Add local files, web pages or text; waits until they are indexed | Free* |
+| `create_notebook`, `create_note` | Create notebooks, save Markdown notes | Free |
+| `ask_notebook` | ResearchBook's own AI answers with citations | **Paid** |
+| `create_studio_note` | Studio summaries, FAQs, outlines, timelines, quizzes, mind maps, flashcards | **Paid** |
+
+\* Scanned PDFs and images use your AI key for OCR. Paid tools respect your spend limits and stop when the assistant cancels.
+
+**Prompts**: `research_question`, `summarize_notebook`, `literature_review` (in Claude Code: `/mcp__researchbook__research_question`).
+
+- Password-protected notebooks are never available over MCP.
+- Read-only mode (hides tools that add, write or cost money): set `RESEARCHBOOK_MCP_READONLY=1` in the server's `env`.
+- `add_file_source` only reads from Documents, Downloads, Desktop and OneDrive (never hidden folders such as `.ssh`), up to 10 files of 50 MB. Allow other folders with `RESEARCHBOOK_MCP_FILE_DIRS` (separated by `;` on Windows, `:` elsewhere).
+
+---
+
+## 🐳 Docker
+
+Images for `linux/amd64` and `linux/arm64` are published to GitHub Container Registry:
+
+```bash
+docker run -d --name researchbook --restart unless-stopped \
+  -p 127.0.0.1:8000:8000 -v researchbook-data:/data \
+  ghcr.io/researchbook-team/researchbook:latest
+```
+
+Open `http://127.0.0.1:8000`. Everything (notebooks, notes, API keys, backups, on-device models) lives in the `/data` volume. Or use the [`docker-compose.yml`](./docker-compose.yml) in this repository: `docker compose up -d`.
+
+- **Update**: `docker pull ghcr.io/researchbook-team/researchbook:latest`, then recreate the container (data stays in the volume). Pin a version with a tag such as `:1.9.7`.
+- **Security**: there is no login on the main port. Keep the `127.0.0.1:` prefix so only this computer can reach it. Requests whose `Host` is not `localhost` / `127.0.0.1` are rejected unless listed in `ALLOWED_HOSTS`.
+- The container runs as a non-root user. Phone access and the `rsbook` command are features of the desktop install.
+
+---
+
+## ⌨️ The `rsbook` Command
+
+| Command | What it does |
+|---|---|
+| `rsbook` | Start ResearchBook and open the browser (menu: open browser, logs, bug report, language, quit) |
+| `rsbook stop` | Stop ResearchBook |
+| `rsbook status` | Running or not, version, disk usage, update available |
+| `rsbook update` | Update to the latest version (or click **Install update** in the app) |
+| `rsbook lang en` | Terminal language: `en`, `vi`, `fr`, `zh`, `es` |
+| `rsbook mcp config` | Ready-to-paste MCP config for AI assistants |
+| `rsbook report` | Create a bug report file (no documents, no API keys) |
+| `rsbook uninstall` | Delete ResearchBook's data and uninstall (asks for confirmation) |
+| `rsbook --port 8080` | Use another port |
+
+---
+
+## 🔒 Data & Privacy
+
+- Everything lives in `~/.researchbook` (`%USERPROFILE%\.researchbook` on Windows). Updates keep your data; `rsbook uninstall` only removes what ResearchBook created.
+- **Stored locally, processed where you choose.** When you use a cloud AI provider, ResearchBook sends your key and only what the task needs: the question and relevant passages for chat and Studio, scanned pages for OCR, passage text for embedding APIs. The on-device reader keeps search fully local.
+- API keys are never shown back in full; a saved key for a custom gateway is only ever sent to the address it was saved for.
+- Notebook passwords protect access in the app; they do not encrypt files. Backups contain protected notebooks too, so store them carefully.
+- The app listens on `127.0.0.1` only. Web pages as sources must be public Internet addresses unless allowed in `URL_ALLOW_HOSTS`.
+- No account, no ads, no telemetry. Besides your AI provider, ResearchBook only goes online to download Python on first run, check for updates, download add-ons you install and fetch web pages you add.
+
+---
+
+## ❓ FAQ
+
+**Is it free?** ResearchBook is free and open source (MIT). You pay your AI provider for usage, or use Gemini's free tier; on-device search is free.
+
+**How is it different from NotebookLM?** Your notebooks stay on your computer, you choose the AI provider and model, citations open the exact passage, and coding assistants can use your notebooks over MCP.
+
+**Does it work offline?** Reading, organising and on-device search work offline. Answers and Studio need the AI provider you configured (or a local model behind an OpenAI compatible gateway).
+
+**Which languages?** The interface supports English, Vietnamese, French, Chinese and Spanish. AI answers in all five (or in the language of your question); the Advanced reader searches documents in many more languages.
+
+**Can my assistant read password-protected notebooks?** No. Those notebooks are only available in the web app.
+
+---
+
+## 🐛 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| PowerShell says `running scripts is disabled` | Use **Command Prompt** (`cmd`) instead |
+| `'npm'` or `'rsbook' is not recognized` | Close the terminal and open a new one |
+| No model to choose from | **Settings → AI & API keys**, paste a key |
+| "Invalid API key" / "Quota exceeded" | Re-enter the key, check your balance, or **Try another model** |
+| Scanned PDF / image has no text | Needs a Gemini, Claude or OpenAI key; then **Reprocess** from the source's ⋮ menu |
+| A web page cannot be fetched | The site blocks automated tools or needs a login: copy the text and use **Paste text** |
+| Anything else | **Settings → About → Create bug report** (or `rsbook report`) and attach it to an [issue](https://github.com/researchbook-team/ResearchBook/issues) |
+
+---
+
+## 🛠️ Tech Stack
+
+FastAPI + Uvicorn · SQLite (WAL, FTS5) · React 19 + Vite + TypeScript + Tailwind · ONNX Runtime with multilingual-e5-small · httpx (no vendor SDKs) · Node.js CLI and MCP server (no dependencies).
+
+Developer docs (run from source, configuration, security, tests, releases): [docs/development.md](https://github.com/researchbook-team/ResearchBook/blob/main/docs/development.md) · translations: [docs/i18n.md](https://github.com/researchbook-team/ResearchBook/blob/main/docs/i18n.md).
+
+---
+
+## 🤝 Contributing
+
+Bug reports, translations, docs and code are all welcome. Start with [CONTRIBUTING.md](https://github.com/researchbook-team/ResearchBook/blob/main/CONTRIBUTING.md) and the [good first issues](https://github.com/researchbook-team/ResearchBook/labels/good%20first%20issue); ask questions in [Discussions](https://github.com/researchbook-team/ResearchBook/discussions). Please report security problems privately as described in [SECURITY.md](https://github.com/researchbook-team/ResearchBook/blob/main/SECURITY.md).
+
+---
+
+## 📄 License
+
+[MIT](https://github.com/researchbook-team/ResearchBook/blob/main/LICENSE) - free to use, copy, modify and distribute, including commercially, as long as the copyright notice and license are kept.

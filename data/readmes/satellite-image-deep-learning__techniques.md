@@ -172,6 +172,8 @@ Image segmentation is a crucial step in image analysis and computer vision, with
 
 - 🟢 [SPADA](https://github.com/links-ads/spada) -> Dataset and code for the paper Land Cover Segmentation with Sparse Annotations from Sentinel-2 Imagery [IGARSS 2023](https://arxiv.org/abs/2306.16252)
 
+- 🟢 [MOSS](https://github.com/gatienc/MOSS) -> Predicts finer-resolution semantic labels directly from Sentinel-2 time series, without first super-resolving the imagery. Paper: MOSS: Generative Super-Resolved Semantic Segmentation from Satellite Image Time Series
+
 - 🟡 [LoveDA](https://github.com/Junjue-Wang/LoveDA) -> A Remote Sensing Land-Cover Dataset for Domain Adaptive Semantic Segmentation · *HRNet requires external challenge scoring.*
 
 - 🟡 [DeepGlobe Land Cover Classification Challenge solution](https://github.com/GeneralLi95/deepglobe_land_cover_classification_with_deeplabv3plus) · *Training dependencies not specified.*
@@ -465,6 +467,8 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 - 🟡 [wildfire-lora-gfm](https://github.com/alishibli97/wildfire-lora-gfm) -> code for paper: Low-Rank Adaptation of Geospatial Foundation Models for Wildfire Mapping Using Sentinel-2 Data. Adapts Prithvi-v2, TerraMind and DINOv3 to map burned areas from pre-fire and post-fire Sentinel-2 imagery. · *Fire imagery and labels for split 1 unclear.*
 
 - 🟡 [FireScope](https://github.com/insait-institute/FireScope) -> wildfire-risk raster prediction using a chain-of-thought oracle, with training, evaluation, and ablation code. Paper: FireScope: Wildfire Risk Raster Prediction with a Chain-of-Thought Oracle · *Fire event split and model selection unclear.*
+
+- 🟡 [Hybrid fire segmentation](https://github.com/Minoro/hybrid-fire-segmentation) -> Combines learned spectral thresholds and deep features for active fire segmentation in Landsat 8 and Sentinel-2. Paper: Exploring Contextual and Interpretable Spectral Learning for Active Fire Segmentation Using Multisensor Landsat-8 and Sentinel-2 Data · *Published checkpoint scoring procedure unclear.*
 
 ### Segmentation - Landslides
 
@@ -922,10 +926,4 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 - 🟡 [SNDF](https://github.com/mi18/SNDF) -> Superpixel-enhanced deep neural forest for remote sensing image semantic segmentation · *Runtime for compiled evaluation and forest modules unclear.*
 
 
-- 🟡 [SSRN](https://github.com/zilongzhong/SSRN) -> Spectral-Spatial Residual Network for Hyperspectral Image Classification: A 3-D Deep Learning Framework · *Hyperspectral test pixels unclear.*
-
-- 🟡 [SO-DNN](https://github.com/PanXinZebra/SO-DNN) -> Simplified object-based deep neural network for very high resolution remote sensing image classification · *Object samples and feature selection split unclear.*
-
-- 🟡 [SANet](https://github.com/mrluin/SANet-PyTorch) -> Scale-Aware Network for Semantic Segmentation of High-Resolution Aerial Images · *Training dependencies not specified.*
-
-- 🟡 [aerial-segmentation](https://github.com/alpemek/aerial-segmentation) -> Learning Aerial Image Segmentation from Online M
+- 🟡 [SSRN](https://github.com/zilongzhong/SSRN) -> Spect

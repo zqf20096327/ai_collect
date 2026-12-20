@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.8-brightgreen?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-2.9-brightgreen?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
@@ -38,8 +38,9 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 - **Manager / sensor fleet** : Deploy lightweight sensors anywhere, manage them from a single hive.
 - **Zero-trust by default** : Every sensor talks to the manager over mTLS (ECDSA P-384), enrolled with one-time tokens.
 - **Rule-based scoring** : 18 YAML detection rules rate each IP from 0 to 100 (benign · suspicious · malicious).
-- **Inspektor AI** : Optional threat analyst on AWS Bedrock + LangChain; chat with your hive, export PDF briefings. Enabled at install or later with the `inspektor` manager command.
-- **Investigation dashboard** : Attacker profiles with shell session replay and extracted IOCs, keyboard-driven alert triage, server-side search with logical operators, GeoIP map, fleet health, STIX 2.1 export and a `Ctrl/⌘+K` command palette.
+- **Campaign clustering** : Links IPs that share a payload host, a shell script, a toolkit fingerprint or a credential dictionary into campaigns, explains why they are linked, and raises the score of an IP whose campaign already counts a malicious member.
+- **Inspektor AI** : Optional threat analyst on Amazon Bedrock + LangChain; chat with your hive, export PDF briefings, browse the skills it follows. Enabled at install or later with the `inspektor` manager command, using a Bedrock API key.
+- **Investigation dashboard** : Attacker profiles with shell session replay and extracted IOCs, campaign pages, keyboard-driven alert triage, server-side search with logical operators, GeoIP map, fleet health, STIX 2.1 export and a `Ctrl/⌘+K` command palette.
 - **8 honeypot modules** : Web (Nginx/Apache), SSH, FTP, Telnet, Modbus/ICS, MQTT, plus CVE decoys: CVE-2026-24061 (Telnet auth bypass) and CVE-2021-41773 / CVE-2021-42013 (Apache path traversal to CGI command execution).
 
 <br>
@@ -48,7 +49,7 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 <summary><strong>📊 Overview</strong></summary>
 <br>
 <p align="center">
-  <img width="1920" height="935" alt="Overview: KPIs, new alerts, live topology, daily activity" src="docs/screenshots/overview.png" />
+  <img width="1920" height="935" alt="Overview: KPIs with campaigns, new alerts, live topology, daily activity" src="docs/screenshots/overview.png" />
 </p>
 </details>
 
@@ -67,10 +68,10 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 <summary><strong>🕵️ Attacker profile &amp; session replay</strong></summary>
 <br>
 <p align="center">
-  <img width="1920" height="935" alt="Attacker profile: verdict breakdown, timeline, analyst note, alerts" src="docs/screenshots/attacker-profile.png" />
+  <img width="1920" height="935" alt="Attacker profile: verdict breakdown, activity timeline, alerts and analyst note" src="docs/screenshots/attacker-profile.png" />
 </p>
 <p align="center">
-  <img width="1920" height="935" alt="Shell session replay with tagged commands, extracted IOCs and credentials" src="docs/screenshots/session-replay.png" />
+  <img width="1920" height="935" alt="Shell sessions grouped per protocol with visits, tagged commands and replay" src="docs/screenshots/session-replay.png" />
 </p>
 </details>
 
@@ -85,6 +86,14 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 </p>
 <p align="center">
   <img width="1920" height="935" alt="Insights: logins, Modbus writes, most active attackers, countries" src="docs/screenshots/insights.png" />
+</p>
+</details>
+
+<details>
+<summary><strong>🕸️ Campaigns</strong></summary>
+<br>
+<p align="center">
+  <img width="1920" height="935" alt="Campaign page: why the IPs are linked, composition, activity, shared commands and indicators" src="docs/screenshots/campaign.png" />
 </p>
 </details>
 
@@ -105,10 +114,13 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 </details>
 
 <details>
-<summary><strong>🐝 Inspektor AI</strong></summary>
+<summary><strong>🐝 Inspektor AI &amp; skills</strong></summary>
 <br>
 <p align="center">
   <img width="1920" height="935" alt="Inspektor AI briefing and chat" src="docs/screenshots/inspektor.png" />
+</p>
+<p align="center">
+  <img width="1920" height="935" alt="Skills page: the procedures Inspektor follows and the tools each one uses" src="docs/screenshots/skills.png" />
 </p>
 </details>
 
@@ -125,7 +137,7 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 | `modbus` | 502 | Modbus/TCP PLC | Register and coil writes |
 | `mqtt` | 1883 | MQTT broker | Subscriptions, publishes |
 | `cve-2026-24061` | 23 | Telnet `-f root` authentication bypass, root shell | Exploitation, root commands |
-| `cve-2021-41773` | 8080 | Apache 2.4.49 path traversal and CGI command execution (CVE-2021-41773 / CVE-2021-42013, from [vulhub](https://github.com/vulhub/vulhub/tree/master/httpd/CVE-2021-41773)) | Traversal attempts (MLS016), file disclosure (MLS017), command execution (MLS018) |
+| `cve-2021-41773` | 8080 | Apache 2.4.49 path traversal and CGI command execution | Traversal attempts, file disclosure, command execution |
 
 `telnet` and `cve-2026-24061` both listen on port 23: enable one or the other. Modules that hand out a shell (`ssh`, `telnet`, both CVE decoys) run on an isolated network without outbound access.
 
@@ -174,21 +186,6 @@ https://<manager-ip>
 ```
 
 📚 Need more? See the [**full installation guide**](https://melissae-documentation.readthedocs.io/en/latest/getting-started.html).
-
-### Upgrading to 2.8
-
-2.8 is a clean break. Plan a fresh install rather than an in-place update:
-
-- **Agents are now sensors.** The `agent/` folder is now `sensor/`, `melissae-agent.sh` is now `melissae-sensor.sh`, and the API and database use `sensor_id`. Install every sensor again from `sensor/` and enroll it with a new token. Events stored by 2.7 are not linked to a sensor.
-- **Rebuild the module images** (`stop`, `build`, then `start` on each sensor) to get the hardened SSH and Telnet modules, as well as the new `cve-2021-41773` module.
-- **The dashboard API is rate limited** by nginx and answers `429` when the limit is exceeded. The dashboard retries on its own; scripts that poll the API should do the same.
-
-### Log integrity
-
-Shell modules write their logs out of the session user's reach: the authentication log and `/dev/log` cannot be written by the attacker, and the IP comes from the connection itself, never from reverse DNS. The sensor only accepts a shell command from an IP that logged in to the same module within the last 24 hours.
-
-> [!WARNING]
-> `cve-2026-24061` hands out a real root shell inside its container, so nothing inside the container is safe from the attacker. Its events show what the attacker did, but they are not tamper-proof: an attacker can still replay commands under an IP that has logged in.
 
 ---
 

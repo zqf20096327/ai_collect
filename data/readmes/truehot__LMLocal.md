@@ -508,7 +508,7 @@ Side benefits:
 
 ### Option 1: Quick Start (Default Local Setup)
 
-Out of the box, subagents use `google_gemma-4-e4b-it` (Bartowski's GGUF: `bartowski/google_gemma-4-E4B-it-GGUF`) on the default local LM Studio server (`http://localhost:1234`). For Ollama or any other server, use **Option 2**.
+Out of the box, subagents use `google_gemma-4-e4b-it` on the default local LM Studio server (`http://localhost:1234`). For Ollama or any other server, use **Option 2**.
 
 1. **Start the Local Server:** Open LM Studio and load `google_gemma-4-e4b-it` (`bartowski/google_gemma-4-E4B-it-GGUF`).
    * **Enable MTP:** Select the draft model ([`gemma-4-E4B-it-assistant`](https://huggingface.co/AtomicChat/gemma-4-E4B-it-assistant-GGUF)) in the LM Studio settings to hit high token speeds.
@@ -541,8 +541,6 @@ Out of the box, LMLocal includes these **predefined subagents**, all enabled by 
 6. **Review skeptic** (`review_skeptic_subagent`) — Independent second opinion on the changes, called after the reviewer: checks whether the claims are true, whether the approach is justified, whether tests cover the new behavior, and whether a simpler path exists. It gives an assessment and never blocks.
 
 **Typical order:** explorer / context retriever gather evidence → architect (when enabled and an architectural decision is needed) → edits → build & test → reviewer → review skeptic.
-
-> * **Note:** The default subagent prompts are currently tested and verified only with Bartowski's `google_gemma-4-e4b-it` model (`bartowski/google_gemma-4-E4B-it-GGUF`).
 
 ---
 
@@ -1265,4 +1263,9 @@ If a configuration file cannot be read because of a typo, the next save keeps a 
 
 API keys are stored as plain text by default. To encrypt them for your Windows account, open **Settings → API Keys** and choose **Windows DPAPI**.
 
-- Before moving the settings to another computer or Windows account, switch back to **Plain text**. Otherwise the keys have to be entere
+- Before moving the settings to another computer or Windows account, switch back to **Plain text**. Otherwise the keys have to be entered again.
+- Do the same before installing an older version of the extension.
+- Provider headers, `mcp.json`, chat history, logs and old copies of the files are not encrypted.
+
+<a id="content--license--compliance--third-party"></a>
+#

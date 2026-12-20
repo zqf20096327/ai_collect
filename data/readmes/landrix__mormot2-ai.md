@@ -551,6 +551,20 @@ bash scripts/build-demo.sh           # all demos (or pass one, e.g. llm/llm-agen
   the shell finds first. Override deliberately with `FPC=<compiler>`; `FPC_EXPECT=<version>`
   still insists on a version. Unit caches live under `lib/<fpc version>`, so builds with
   different compilers never share `.ppu` files.
+- **One run per checkout at a time** (`scripts/build-snapshot.sh`). `run-fpc-tests.sh`,
+  `run-fpc-llm-tests.sh`, `run-fpc-infer-tests.sh` and `build-demo.sh` share `bin/fpc`, so
+  each takes a `flock` on `~/mormot2-ai-build/<checkout>-<hash>/mormot2-ai.lock`
+  for the build and the test run. A second run waits up to `LAI_LOCK_WAIT` seconds
+  (default 1800) and names the last registered holder. Where `flock` is missing (macOS)
+  runs go on unlocked. `embed-reference.sh` holds the lock only while it builds its demo;
+  do not run it alongside the LLM suite, which reads the reference files it writes.
+- **WSL on a Windows drive:** if the checkout lives under `/mnt/<drive>`, the scripts mirror
+  the Pascal sources with `rsync` to `~/mormot2-ai-build/<checkout>-<hash>/mormot2-ai/src` and
+  build there. The programs are copied back to `bin/fpc` and run from there; stack traces
+  show the snapshot paths. Measured on 2026-12-20: a warm MCP suite run took 5 s, against
+  20 s when building on `/mnt/d`. `LAI_BUILD_DIR` moves `~/mormot2-ai-build`. Without
+  `rsync`, or with `LAI_BUILD_IN_PLACE=1`, they
+  build in the checkout.
 - **Delphi 13** (`dcc64`, compiler 37.0) for `run-delphi-tests.ps1`; override with
   `-Dcc <path>`. On ARM64 Windows the x64 test programs run under emulation.
 
@@ -692,9 +706,11 @@ Done:
   the CPU, Vulkan or CUDA, WAV to text identical to `transformers`, demo
   `demos/asr/transcribe`; Parakeet TDT 0.6B v3 on the CPU in `mormot.ai.infer.model.parakeet`
   (steps and text identical to `transformers` on the three test cases), behind
-  `IAsrTranscriber` as `TNativeAsrParakeet`, Parakeet Ultra too; live dictation planned
-  ([docs/native-asr-live.md](docs/native-asr-live.md), window measurements with
-  `demos/asr/window-bench`; the resumable search is built).
+  `IAsrTranscriber` as `TNativeAsrParakeet`, Parakeet Ultra too; live dictation behind
+  `IAsrStream` (`TNativeAsrParakeet.OpenStream`, demo `demos/asr/dictate`; stretches cut
+  at pauses, idle in silence, memory bounded over an hour -
+  [docs/native-asr-live.md](docs/native-asr-live.md), window
+  measurements with `demos/asr/window-bench`).
 - ✓ **Telemetry and load governor** - energy and tokens per joule per phase from NVML,
   CPU load on every OS, a GPU temperature threshold in the governor.
 

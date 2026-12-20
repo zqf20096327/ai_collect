@@ -1,5 +1,5 @@
 ---
-_akf: '{"v":"1.0","claims":[{"c":"Trust metadata for README.md","t":0.7,"id":"1979cbeb","src":"unspecified","tier":5,"ver":false,"ai":true,"evidence":[{"type":"other","detail":"updated certify and github action references","at":"2026-03-18T04:21:48.869226+00:00"}]}],"id":"akf-c33254656fc5","agent":"claude-code","at":"2026-03-18T04:21:48.870623+00:00","label":"public","inherit":true,"ext":false,"sv":"1.1"}'
+_akf: '{"v":"1.0","claims":[{"c":"Trust metadata for README.md","t":0.7,"id":"ccd9fc8a","src":"unspecified","tier":5,"ver":false,"ai":true,"evidence":[{"type":"other","detail":"supported-agent list matches akf.receipts.SUPPORTED_AGENTS; e2e passed","at":"2026-12-20T15:50:57.501064+00:00"}]}],"id":"akf-96ef7932cc96","agent":"claude-code","at":"2026-12-20T15:50:57.501403+00:00","label":"public","inherit":true,"ext":false,"hash":"sha256:6466abcf4794c642","meta":{"content_hash":"sha256:2adcaaf4cfa15b5c"},"sv":"1.1"}'
 ---
 <p align="center">
   <img src="https://img.shields.io/badge/format-.akf-blue?style=for-the-badge" alt="AKF Format" />
@@ -50,10 +50,15 @@ _akf: '{"v":"1.0","claims":[{"c":"Trust metadata for README.md","t":0.7,"id":"19
 
 ## Receipts
 
+<p align="center">
+  <img src="docs/images/receipts-card.png" alt="My Claude Code audit: 1,350 test and build runs, 92% hid their own exit code, 225 printed failures but exited 0" width="700" />
+  <br/><sub>The maker's own audit across 10 projects. Make yours with <code>pipx run akf receipts --share</code>.</sub>
+</p>
+
 What did your coding agent *claim*, and what did it *actually run*? One command, no setup, nothing sent anywhere:
 
 ```console
-$ pipx run akf receipts        # or: uvx akf receipts — reads this repo's Claude Code logs
+$ pipx run akf receipts        # or: uvx akf receipts — reads this repo's coding-agent logs
 Claude Code logs for this repo: 3 sessions, 2026-11-19 → 2026-12-10
 
   Verification runs ............................ 120
@@ -66,10 +71,20 @@ Claude Code logs for this repo: 3 sessions, 2026-11-19 → 2026-12-10
 
 `npm test | grep Tests` exits with `grep`'s status, not the tests'. Above, 15 runs printed failures but reported success. (Real output from one project; run it on yours.)
 
+**Works with the coding agents you already use.** It reads the history each one keeps on your machine: Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Qwen Code, Kimi CLI, Kimi Code, iFlow CLI, Qoder, CodeBuddy, TRAE CLI, Kiro, GitHub Copilot (VS Code agent mode and the Copilot CLI), Cline, Roo Code, Kilo Code, OpenCode, Crush, Zed, Factory Droid, Auggie, Continue, Amp (local threads) and Goose. The model doesn't matter: sessions running DeepSeek, GLM, Kimi, Qwen or MiniMax inside any of these are audited the same way. Not supported: Aider (its history keeps no exit codes or command output), and the Trae and Windsurf IDEs (their agent history isn't stored in a readable form).
+
+Across every project you've used a coding agent in, as a card you can post (counts only: no project names or commands, nothing uploaded):
+
+```bash
+pipx run akf receipts --share   # opens the card: download the PNG, post the text
+akf receipts --all              # the same audit as a table, all projects
+```
+
 Then keep honest records from now on:
 
 ```bash
 akf receipts --install   # hook records every test/type-check/lint/build run in .akf/receipts.jsonl
+                         # (Claude Code; also Cursor and Gemini CLI when they're installed)
 akf receipts --last      # pytest -q · exit 0 · pass · tree 3f2a91c (current) · 4m ago
 akf receipts --pr        # Markdown block for the PR: what ran, against which tree
 ```
@@ -545,8 +560,8 @@ effective_trust = confidence × authority_weight × temporal_decay × (1 + penal
 | [VS Code](extensions/vscode/) | Syntax highlighting, hover info, validation for `.akf` files |
 | [VS Code AI Monitor](editors/vscode/) | Auto-stamp files edited by Copilot, Cursor, and other AI tools |
 | [GitHub Action](extensions/github-action/) | CI trust gate — runs `akf certify` on PRs with optional PR comments |
-| [Google Workspace](extensions/google-workspace/) | Add-on for Docs, Sheets, Slides (preview) |
-| [Office Add-in](extensions/office-addin/) | Add-in for Word, Excel, PowerPoint (preview) |
+| [Google Workspace](extensions/google-workspace/) | Experimental: not published; metadata stays inside Google Docs and is not readable by the CLI/SDK |
+| [Office Add-in](extensions/office-addin/) | Experimental: not published; stores metadata in a part the CLI/SDK does not read |
 
 ## For LLMs
 

@@ -30,7 +30,7 @@
   <img src="https://img.shields.io/badge/Blind%20HeldOut50%20(16GB%20IQ3__XXS)-36%2F50%20%E2%86%92%2044%2F50%20(88%25)-2ea043?style=flat-square" alt="Blind HeldOut50 on 16GB IQ3_XXS: 36/50 to 44/50 (88%)">
   <img src="https://img.shields.io/badge/BackendCapabilities-0%20protocol%20errors%20(non--looped%20Qwen4)-8957e5?style=flat-square" alt="BackendCapabilities: 0 protocol errors on non-looped Qwen4">
   <img src="https://img.shields.io/badge/Same--Model%20Self--Oracle%20K--Plan-Quarantined%20(b%3D0%2C%20c%3D0)-d29922?style=flat-square" alt="Same-model self-oracle K-Plan quarantined after b=0, c=0 on HeldOut50">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-d29922?style=flat-square" alt="License: Apache-2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-SE--PL--P--1.2-blue?style=flat-square" alt="License: SE-PL-P-1.2"></a>
 </p>
 
 <p align="center">
@@ -382,7 +382,7 @@ flotris-proxy \
 - **Core Invariants**: Changes must preserve (1) `0%` degradation on Stage 1 default `T=1`, (2) isolated `FLoTriS-APEX` execution (`0` source repo mutation, `0%` hidden-test leakage), and (3) Strict Pareto CEGIS (`0` regressions).
 - **Tests Required**: Run `python -m pytest -q` (and `pip install -e ".[dev]"` for the property suites) before opening a PR and add unit tests for new routing or repair rules.
 - **Security**: The APEX HTTP endpoints execute repository code. Changes to them must keep the controls in [RUNBOOK.md](RUNBOOK.md#3-security-model) and their negative tests in `tests/test_beta_hardening.py`.
-- **License**: All contributions are licensed under this repository's [Apache License 2.0](LICENSE).
+- **License**: All contributions are licensed under this repository's [SE-PL-P-1.2](LICENSE).
 
 ---
 
@@ -401,4 +401,4 @@ flotris-proxy \
 
 ## License
 
-Source code and documentation in this repository are distributed under the [Apache License 2.0](LICENSE). External models, weights, and engines retain their respective upstream licenses (MIT, Apache 2.0, etc.).
+Source code and documentation in this repository are distributed under the [SE-PL-P-1.2](LICENSE). External models, weights, and engines retain their respective upstream licenses (MIT, Apache 2.0, etc.).

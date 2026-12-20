@@ -141,6 +141,7 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [OpenRouter](https://openrouter.ai/docs/quickstart)
 - [Perplexity](https://docs.perplexity.ai/)
 - [Photoroom](https://docs.photoroom.com/)
+- [Pixel Router](https://pixelrouter.ai/docs)
 - [Recraft](https://www.recraft.ai/docs/api-reference/getting-started)
 - [Requesty](https://docs.requesty.ai/api-reference/overview)
 - [Replicate](https://replicate.com/docs)
@@ -223,6 +224,7 @@ Chat Completions (use `ollama`):
 | **OpenAI**            | -          |        | yes      | -      | -     | yes     | yes     | -       | -         | -        | -       |        | -      | -       | -         |
 | **OpenRouter**        | -          |        | yes      | -      | -     | yes     | -       | -       | yes       | -        | yes     |        | -      | -       | yes       |
 | **Photoroom**         | yes        |        | -        | yes    | -     | yes     | -       | yes     | -         | yes      | yes     |        | -      | beta    | -         |
+| **Pixel Router**      | -          | -      | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **Recraft**           | yes        |        | -        | -      | yes   | yes     | yes     | yes     | -         | -        | yes     |        | yes    | yes     | -         |
 | **Replicate**         | -          | beta   | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **VoyageAI**          | -          |        | -        | -      | -     | -       | -       | -       | -         | -        | -       |        | -      | -       | yes       |
@@ -277,6 +279,7 @@ must accept the mapped token budget or effort level; see [withThinkingBudget](#w
 | **Meta**              |        | beta     | -      | -       | -       |        | -      | -       |
 | **MiniMax**           | -      | -        | -      | beta    | -       | beta   | -      | -       |
 | **OpenRouter**        | -      | yes      | -      | beta    | -       | beta   | -      | -       |
+| **Pixel Router**      | -      | -        | -      | beta    | -       | beta   | -      | -       |
 | **Runway**            | beta   | -        | -      | beta    | beta    | beta   | -      | beta    |
 | **xAI**               | -      | -        | beta   | beta    | beta    | beta   | -      | -       |
 
@@ -945,7 +948,8 @@ Most video jobs and some audio and image jobs run asynchronously. Their response
 
 Rate limited polls don't abort waiting unless the `Retry-After` time exceeds the deadline.
 Alibaba, fal, Google Gemini (file processing), Hydracept, Ideogram, ImagineArt and OpenRouter
-stop waiting after 900 seconds by default. Set `poll_timeout` in the provider configuration to
+stop waiting after 900 seconds by default; Pixel Router after 1800 seconds for images and 5520
+seconds for videos. Set `poll_timeout` in the provider configuration to
 another number of seconds or `0` for no deadline:
 
 ```php
@@ -2040,6 +2044,7 @@ Prisma::image()
 * OpenAI GPT image 2.6 (default)
 * OpenRouter
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/create-any-image)
+* [Pixel Router](https://pixelrouter.ai/docs)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#generate-image)
 * [Replicate FLUX.2 klein](https://replicate.com/black-forest-labs/flux-2-klein-4b/api) (any Replicate model via `model()`)
 * [xAI Grok Image](https://docs.x.ai/docs/guides/image-generations) ([Multi-image editing](https://docs.x.ai/developers/model-capabilities/images/multi-image-editing))
@@ -2048,6 +2053,8 @@ Prisma::image()
 *Note: Bedrock uses Stable Diffusion 3.5 Large in `us-west-2` by default, the only region offering Stability text to image models. A `url` in the configuration replaces it, also for the other Bedrock image methods, which use `us-east-1` otherwise.*
 
 *Note: ImagineArt uses `imagineart-2.0` (`imagineart-2.0-edit` with reference images); other models can be set by `model()`, e.g. `imagineart-1.5-pro` for the `style` option. Prisma maps `size` to `1:1`, `16:9` or `9:16` and passes `aspect_ratio`, `style` and `resolution` unchanged. Reference images must be public HTTPS URLs.*
+
+*Note: Pixel Router uses the `auto` model unless another one is set by `model()` and caps each job by the `max_cost` option in USD (default: `0.10`). Prisma maps `size` to `1:1`, `16:9` or `9:16` and passes `aspect_ratio` and `resolution` unchanged. Reference images must be public HTTPS URLs.*
 
 **Example:**
 
@@ -2312,6 +2319,7 @@ public function resume( string $jobId ) : FileResponse
 * Ideogram: For `imagine()` with the `async` option, `background()` and `erase()`
 * ImagineArt: The job ID is the ImagineArt generation ID
 * ModelsLab: Only for queued generations; the job ID is the fetch URL of the `modelslab.com` HTTPS host or the configured API host
+* Pixel Router: The job ID is the Pixel Router generation ID
 * Replicate: Only for predictions not finished while the request was open; the job ID is the prediction URL of the `api.replicate.com` HTTPS host or the configured API host
 
 **Example:**
@@ -2415,28 +2423,4 @@ $fileResponse = Prisma::image()
 $image = $fileResponse->binary();
 ```
 
-### vectorize
-
-Creates embedding vectors of the images' content.
-
-```php
-public function vectorize( array $images, ?int $size = null, array $options = [] ) : VectorResponse
-```
-
-* @param **array&#60;int, \Aimeos\Prisma\Files\Image&#62;** `$images` List of input image objects
-* @param **int&#124;null** `$size` Size of the resulting vector or null for provider default
-* @param **array&#60;string, mixed&#62;** `$options` Provider specific options
-* @return **VectorResponse** Response vector object
-
-**Supported options:**
-
-* [Alibaba](https://www.alibabacloud.com/help/en/model-studio/multimodal-embedding-api-reference)
-* Bedrock
-* [Cohere](https://docs.cohere.com/reference/embed#request)
-* OpenRouter
-* [VoyageAI](https://docs.voyageai.com/reference/multimodal-embeddings-api)
-
-**Example:**
-
-```php
-u
+##

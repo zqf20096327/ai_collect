@@ -1,169 +1,145 @@
-<p align="center">
-  <img src="brand/tulipfarm-banner.png" alt="TulipFarm" width="100%" />
-</p>
+# TulipFarm
 
-<h1 align="center">TulipFarm</h1>
+**Build and run your business operations with AI.** Start with one process, then reuse the same records, knowledge and workflows across teams. Connect your tools and choose which actions need approval.
 
-<p align="center">
-  <strong>The business agent harness.</strong><br/>
-  Your business' control panel where autonomous agents run your operations.
-</p>
+**Run locally on macOS or Linux** · Requires Docker · Open source
 
-<p align="center">
-  <img src="https://shieldcn.dev/badge/status-research%20preview-orange.svg" alt="Research Preview" />
-  <img src="https://shieldcn.dev/github/release/TulipFarm/tulipfarm.svg?label=docker" alt="Docker Version" />
-  <a href="https://tulipfarm.site"><img src="https://shieldcn.dev/badge/website-tulipfarm.site-blue.svg" alt="Website" /></a>
-  <a href="LICENSE"><img src="https://shieldcn.dev/badge/license-MIT-lightgrey.svg" alt="License: MIT" /></a>
-</p>
-
-<p align="center">
-  <a href="https://docs.tulipfarm.site/">Documentation</a> ·
-  <a href="#install-self-host">Install</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
-</p>
-
-## What is TulipFarm
-
-TulipFarm is a self-hosted control panel where autonomous agents run your business
-operations. You **describe what you want in chat** — "track our customers", "create a
-support agent", "review this pull request" — and agents build and run it for you. You do
-not configure it by editing files or writing code.
-
-It runs entirely on your own infrastructure, against your own model provider keys. Agents send business data only through authorized actions. The instance also sends a one-time
-bootstrap report and optional daily product telemetry. Choose the sharing level during setup
-or in Settings → Telemetry; Level 0 keeps only the mandatory bootstrap report. See
-[product telemetry](https://docs.tulipfarm.site/security/telemetry) for the exact categories.
-
-## Features
-
-Once a model is configured, everything below is created by asking for it in chat:
-
-- **Resource types** — the things your business tracks. Describe one and its tables, forms,
-  and list screens appear.
-- **Agents** — named owners for a job, each with its own instructions, tools, and bounded
-  authority.
-- **Routines** — repeatable operations that run on a schedule, on an event, or on request.
-- **Knowledge** — a wiki your agents read from and cite, with provenance attached to every
-  answer.
-- **Skills** — installable capability packages from a git repository, audited before they
-  run.
-- **Integrations** — reach your agents where work already happens: GitHub, Slack, and Google
-  Workspace ship in the box, and any provider can be added as a manifest.
-
-See the [full documentation](https://docs.tulipfarm.site/) for a guided tour, or
-[Using TulipFarm](https://docs.tulipfarm.site/using-tulipfarm) for how these fit together.
-
-## Architecture
-
-A TulipFarm instance has two halves:
-
-- **The soul** — a git-backed configuration store. Your resource schemas, agents, skills,
-  routines, and integrations live here as files. Agents write to the soul when you ask them
-  to build something; the git history is your audit trail.
-- **The runtime** — the API and workers that load the soul, store your records, index your
-  knowledge, and run agent turns against your configured LLM providers.
-
-The codebase is a TypeScript pnpm/Turborepo monorepo:
-
-| App / package | What it does |
-| --- | --- |
-| `apps/api` | Fastify API server. PostgreSQL (pgvector + pg-boss), migration-on-boot, soul git store. |
-| `apps/web` | Remix + React web UI. |
-| `apps/worker` | Durable Run dispatch, Agent/Tool States, timers, reconciliation. |
-| `apps/integration-worker` | Integration ingress, sync, delivery, retries, reconciliation. |
-| `apps/www` | Static public website, prepared examples, guided deployment, and downloads. |
-| `apps/docs` | Independent static documentation, search, and reference. |
-| `packages/*` | Domain packages (auth, agent runtime, tool broker, knowledge, memory, soul, and more) — see [AGENTS.md](AGENTS.md) for the full layout. |
-
-Accepted architecture decisions and the boundaries between packages are recorded in
-[`docs/architecture`](docs/architecture/decision-index.md).
-
-## Install (self-host)
-
-One line stands up the full stack (the `app` image + bundled PostgreSQL 17 + pgvector)
-with Docker or Podman, generates all secrets, and prints the setup-wizard URL — zero
-config questions unless the host port is occupied, in which case it suggests a free port
-and asks you to confirm it. Re-running is the upgrade path (preserves secrets + data).
-
-**Linux / macOS:**
-```bash
-curl -fsSL https://tulipfarm.site/install.sh | sudo bash
+```sh
+curl -fsSL https://tulipfarm.ai/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+tulipfarm web
 ```
-On Linux with no engine it auto-installs Podman; on macOS install Docker Desktop or
-Podman first.
 
-**Windows (WSL2)** — from PowerShell:
-```powershell
-irm https://tulipfarm.site/install.ps1 | iex
+See [other installation options](#other-installation-options) · [Self-hosting guide](https://tulipfarm.ai/docs/self-hosting/) · [Try Cloud](https://tulipfarm.ai) · [Docs](https://tulipfarm.ai/docs/)
+
+## Inside a workspace
+
+Sales Assistant finds an overdue lead and drafts a follow-up about pricing for 25 seats. Approve the draft to save it to Leads. No email is sent.
+
+![Sales Assistant finds an overdue lead, drafts a follow-up about pricing for 25 seats and saves it to Leads after approval, without sending an email.](.github/readme/tour.gif)
+
+[Browse TulipFarm Packages](https://packages.tulipfarm.ai/) to preview sample records and install starter systems like Sales CRM and Support Desk.
+
+Want to use approvals like this on your team? [Star TulipFarm on GitHub](https://github.com/TulipFarm/tulipfarm) to find it again.
+
+Full-size screenshots with sample data: [Leads](.github/readme/leads.png) · [Sales Assistant](.github/readme/sales-assistant.png) · [Review the draft](.github/readme/review.png)
+
+## Other installation options
+
+### Run from `npm` (Node.js 22 or later)
+
+```sh
+npx @tulipfarm/cli web
 ```
-Verifies WSL2 + a distro, then runs the Linux installer inside WSL.
 
-Overrides (env vars): `TF_VERSION` (image tag, default `latest`), `TF_PORT` (default
-`8080`), `TF_INSTALL_DIR` (default `/opt/tulipfarm`), `TF_RUNTIME` (`docker`|`podman`),
-`TF_BASE_URL`/`TF_REF`. See the
-[installation guide](https://docs.tulipfarm.site/self-hosting/install) for every option.
-An explicit `TF_PORT` also moves an existing install to that host port without rotating
-its generated secrets.
+`tulipfarm web` starts TulipFarm at `http://127.0.0.1:3080` by default, signs you in locally, and opens it in your default browser. On first run it can detect local provider API keys, GitHub Copilot (`gh`), and local model servers (Ollama / LM Studio) with your confirmation. Pass `--no-open` to start without opening a browser, or run `tulipfarm promote` later to switch to a team HTTPS domain. See [self-host/README.md](self-host/README.md).
 
-> `TF_VERSION=<tag>` pins the app image. The site serves the compose file from the tip of
-> `main`; to install an exact ref instead, set
-> `TF_BASE_URL=https://raw.githubusercontent.com/TulipFarm/tulipfarm` together with
-> `TF_REF=<tag-or-branch>`. To test a local build, set `TF_LOCAL_SRC=1`.
+### Run from source
 
-**Compose by hand** (Portainer, Coolify, Dokploy, Unraid, or a plain `docker compose`) —
-grab `docker-compose.yml` from <https://tulipfarm.site/docker-compose.yml> and run it
-as-is; no `.env` and no key generation are needed. See the header of `docker-compose.yml`
-for every knob (TLS, `POSTGRES_PASSWORD`, `PUBLIC_URL`).
+To run from a repository checkout (needs Docker; see [DEVELOPMENT.md](DEVELOPMENT.md) for prerequisites):
 
-**Updating**: releases publish `ghcr.io/tulipfarm/tulipfarm:v<version>` (+ `:latest` for
-stable). Updates are always **manual** (no auto-update by design) — re-run the install
-command, or `docker compose pull && docker compose up -d && docker image prune -f`. The
-trailing prune reclaims the image the update replaced; skipping it leaves an orphaned
-~1.8 GB on disk every time. Database migrations run automatically on boot; there are **no
-down-migrations**, so back up before updating. See the
-[update guide](https://docs.tulipfarm.site/self-hosting/updating) for the full procedure and
-every deployment target.
-
-**Uninstall permanently** (deletes the database, soul, secrets, backups, volumes, and
-TulipFarm images after a typed confirmation):
-```bash
-curl -fsSL https://tulipfarm.site/uninstall.sh | bash
+```sh
+git clone https://github.com/TulipFarm/tulipfarm.git
+cd tulipfarm
+pnpm install
+pnpm dev
 ```
-See the [uninstall guide](https://docs.tulipfarm.site/self-hosting/uninstall) before running it.
 
-> You never need to clone this repository to run TulipFarm — every path above pulls a
-> published image. The source tree here is for contributors — see
-> [CONTRIBUTING.md](CONTRIBUTING.md).
+`pnpm dev` starts PostgreSQL, Temporal, object storage, and Keep via Docker Compose, then launches the API, worker, and web app.
 
-## Security & secrets
+---
 
-- The app generates its bootstrap secrets on first boot and persists them to the
-  `tulipfarm-data` volume — **back that volume up**, it holds the key that decrypts every
-  secret the instance stores.
-- The bundled database uses a default password, safe only because port 5432 is never
-  published by default — don't publish it; set `POSTGRES_PASSWORD` to change it.
-- Secrets (integration credentials, API keys) are stored encrypted and only decrypted
-  immediately before an authorized use — see
-  [`packages/secrets`](packages/secrets/AGENTS.md) and the
-  [security docs](https://docs.tulipfarm.site/security).
-- Found a vulnerability? See [SECURITY.md](SECURITY.md) — please don't file a public issue.
+## How the work moves
 
-## Contributing
+```mermaid
+flowchart LR
+  A["Assign a task to an agent"] --> B["Agent proposes a change"]
+  B --> C{"Approval required for this action?"}
+  C -->|"Yes"| D["Person approves the exact proposal"]
+  C -->|"No"| E["Change saves to the table row"]
+  D --> E
+  R["Field rules reject malformed values before any save"] -.-> E
+```
 
-Bug reports, feature requests, and PRs are welcome. Start with
-[CONTRIBUTING.md](CONTRIBUTING.md) for local dev setup, how the test/lint gates work, commit
-conventions, and how to open a PR. Please also read the
-[Code of Conduct](CODE_OF_CONDUCT.md).
+Two separate checks protect your tables:
 
-## Releases
+- **Field rules check format, not business meaning.** They stop a malformed value from saving.
+- **Approvals check judgment.** A correctly formatted value can still be wrong for the business, so hold the actions that matter for a person's OK.
 
-Releases use a release PR and a gated publication pipeline; a maintainer requests an exact
-version with `pnpm release 0.5.0`. See [docs/RELEASES.md](docs/RELEASES.md) for the
-complete release contract, and [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages) for the
-commit convention that drives it.
+Tasks are shared work recorded as rows, with short keys like `TUL-042`. Assigning a task to an agent starts a run, which moves through `queued`, `working`, `waiting for a person`, `done` or `failed`.
+
+## Example: a lead review loop
+
+Use a sample lead and a qualification guide to try this.
+
+1. **Define the records.** Create a `Leads` **Table** with typed fields such as company, contact, deal size and status. Add field rules, and set per-table permissions to control who can access it.
+   <!-- TODO: screenshot: Leads table with a field rule rejecting words in the deal size field -->
+2. **Add the source material.** Put the qualification guide in **Files and Knowledge**, so chats and agents can search and cite it. A **Project** can hold the team's chats, files and instructions together.
+3. **Create the agent.** Give it a name, instructions, a model, any **Skills** it needs and its allowed actions. Saving an agent doesn't activate it: activate it before you assign work.
+   <!-- TODO: screenshot: agent settings with instructions, skills, model and allowed actions -->
+4. **Choose what waits for approval.** Hold the record update, such as marking a lead qualified, for a person's OK.
+5. **Create and assign a task.** Create a task, such as `TUL-042`, and assign it to the agent, for example: _"Review this lead against the qualification guide in Knowledge. Cite the relevant guidance, list missing information and propose a status change."_ The run reaches `waiting for a person`, and the approval appears in your **Inbox**.
+6. **Approve and check.** Approve the proposal, then open the lead row to confirm the change was applied.
+   <!-- TODO: screenshot: the approval awaiting review -->
+7. **Make it repeatable.** Turn the process into a **Workflow** with a trigger and approval steps. Each execution is a run.
+
+## How the concepts differ
+
+| Concepts                          | How they differ                                                                                                                                                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tables vs Tasks**               | **Tables** hold business records such as `Customers` and `Orders`. **Tasks** track shared work assigned to a person or an agent.                                                                                                                  |
+| **Agents vs Bud**                 | **Agents** are saved assistants with their own instructions, model, skills and allowed actions. **Bud** is each member's built-in personal assistant.                                                                                             |
+| **Skills vs Workflows**           | **Skills** are reusable step-by-step procedures an agent follows; `SKILL.md` packages can be imported. **Workflows** are automations with triggers and approval steps.                                                                            |
+| **Files, Knowledge and Projects** | **Files and Knowledge** hold material chats and agents can search and cite. **Projects** group a team's chats, files and instructions.                                                                                                            |
+| **Access and Soul**               | Workspace controls cover members, teams, per-table permissions, per-team model choice and credits. **Soul** keeps Git-backed history of table and agent definitions. It doesn't version business rows, and doesn't yet cover workflows or skills. |
+
+See [GLOSSARY.md](GLOSSARY.md) for every term and the [docs](https://tulipfarm.ai/docs/) for guides.
+
+### Connections
+
+Bring the tools you already use and replace them at your own pace. The repository includes connections for **Slack** (ask agents from Slack), **Google Workspace** (Gmail, Drive, Calendar), **GitHub** and **Atlassian**, plus a catalog of **351 apps** with official MCP servers.
+
+## When TulipFarm fits
+
+- **Use TulipFarm** when you want agents to run parts of your operations from shared records and knowledge, with approvals where you choose.
+- **Use a workflow builder such as n8n** when you mainly need to move data between tools you already keep.
+- **Use a dedicated CRM such as Twenty** when a full CRM is the main thing you need.
+- **Compare with Sim** if you mainly want to build and deploy agents. TulipFarm centres on the records those agents change and the approvals around them.
+
+**Not a fit yet** if you need supported self-hosting, version history for business rows, or published paid plans.
+
+## Get started
+
+**Cloud.** [Sign up at tulipfarm.ai](https://tulipfarm.ai). TulipFarm Cloud is free for now within [usage limits](https://tulipfarm.ai/pricing/). No card or automatic charges. Your first workspace includes a one-time allowance. Check Usage for your balance or contact support to request more.
+
+**Self-host.** Free under MIT. Follow the [self-hosting guide](https://tulipfarm.ai/docs/self-hosting/) and [self-host/README.md](self-host/README.md). Self-hosted installs are unsupported: you run the servers, upgrades and security.
+
+**Develop locally.** `pnpm install && pnpm dev` starts PostgreSQL, Temporal and S3-compatible storage with Docker Compose, then the apps. See [DEVELOPMENT.md](DEVELOPMENT.md) for prerequisites and commands.
+
+## In this repository
+
+A TypeScript monorepo using pnpm workspaces, Turborepo, and PostgreSQL with pgvector.
+
+| Path          | Contents                                           |
+| ------------- | -------------------------------------------------- |
+| `apps/web`    | React web app                                      |
+| `apps/api`    | HTTP API                                           |
+| `apps/worker` | Temporal worker                                    |
+| `apps/cli`    | Local & self-host launcher CLI (`@tulipfarm/cli`)  |
+| `packages/`   | Shared domain packages                             |
+| `self-host/`  | Self-hosting files ([README](self-host/README.md)) |
+
+## Community
+
+Tell us what you're building and where you need help: [open an issue](https://github.com/TulipFarm/tulipfarm/issues), post in [r/TulipFarmAI](https://www.reddit.com/r/TulipFarmAI/) or email [hello@tulipfarm.ai](mailto:hello@tulipfarm.ai).
+
+[CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
 ## License
 
-[MIT](LICENSE)
+[MIT License](LICENSE) (`MIT`).
+
+<div align="center">
+<br>
+<sub>Your team's work, in full bloom 🌷</sub>
+</div>

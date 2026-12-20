@@ -1,0 +1,79 @@
+# Ollama for Claude Code
+
+Ollama models in Claude Code, in the terminal and Claude Desktop.
+
+![Claude Desktop and a terminal both using Kimi K3.1 Pro through Ollama in Full mode.](docs/screenshots/ollama-claude-code.png)
+
+## Install
+
+You need Claude Code v2.1.326 or later, a Claude account, and a local or remote Ollama server.
+
+```sh
+claude plugin install ollama --marketplace ollama/ollama-claude-code
+```
+
+## Usage
+
+In Claude Code, run `/ollama model` to choose a local or cloud model, then `/ollama full` to use it for the whole chat.
+
+Switch modes in the Ollama bar or with a command.
+
+| Mode | Command | Chat | Subagents |
+| --- | --- | --- | --- |
+| **Subagents** (default) | `/ollama subagent` | Claude | Ollama |
+| **Full** | `/ollama full` | Ollama | Ollama |
+| **Off** | `/ollama off` | Claude | Claude |
+
+By default, **Subagents** uses Inkling 2 Small and **Full** uses Kimi K3.1 Pro. Both run on Ollama Cloud. Once you choose a model, both modes use it.
+
+Use `/ollama model MODEL` to select a model by name. Open settings with `/ollama` or **…** in the bar.
+
+## Uninstall
+
+```sh
+claude plugin uninstall ollama@ollama --keep-data
+```
+
+This keeps your saved settings.
+
+<a name="approve-ollama-in-managed-settings"></a>
+
+<details>
+<summary>Managed installations</summary>
+
+If your organization uses `cc-plugin-sec-default`, ask an administrator to [approve Ollama in managed settings](https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods-and-set-the-order). Merge these entries with existing settings and preserve plugin order.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ollama": {
+      "source": { "source": "github", "repo": "ollama/ollama-claude-code" }
+    }
+  },
+  "enabledPlugins": { "ollama@ollama": true },
+  "appendPlugins": ["ollama@ollama"]
+}
+```
+
+If you use `strictKnownMarketplaces`, also add the following entry to the [marketplace allowlist](https://code.claude.com/docs/en/plugins/org#allowlist-with-strictknownmarketplaces).
+
+```json
+{ "source": "github", "repo": "ollama/ollama-claude-code" }
+```
+
+</details>
+
+<details>
+<summary>Development</summary>
+
+Use Node.js 22.18 or later and a Claude Code CLI that supports `claude plugin test`.
+
+```sh
+npm ci
+npm test
+npm run validate
+```
+
+To debug a failed request, run `claude --debug-file ./ollama-debug.log` and search for `Ollama failure:`. Check the log for sensitive data before sharing it.
+
+</details>

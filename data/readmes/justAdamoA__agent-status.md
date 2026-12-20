@@ -99,16 +99,15 @@ Click any lit light, hover row, or notification banner to **clear it and jump st
 Requires **macOS 14+** and Apple Command Line Tools (`xcode-select --install`; full Xcode is not needed).
 
 ```bash
-git clone https://github.com/justadamoa/agent-status.git
-cd agent-status
-make install
+curl -fsSL https://agentstatus.app/install.sh | bash
 ```
 
-This builds `~/Applications/AgentStatus.app` + `~/.local/bin/agent-status`, wires up hooks **only for agents already detected on your Mac**, and launches the app.
+This downloads the latest release, compiles `~/Applications/AgentStatus.app` + `~/.local/bin/agent-status` locally (no Gatekeeper warning), wires up hooks **only for agents already detected on your Mac**, and launches the app.
 
-- **Using Claude Code?** It's opt-in because it edits `~/.claude/settings.json` — run `make install-claude-hooks` (or preview first with `ARGS="--dry-run"`).
+- **Update anytime:** `agent-status update` (or `agent-status update --check` to preview).
+- **Prefer building from a clone?** `git clone https://github.com/justadamoa/agent-status.git && cd agent-status && make install`.
 - **Exact iTerm2 tab focus:** Allow **AgentStatus → iTerm2** in *System Settings → Privacy & Security → Automation*.
-- **Uninstall:** `make uninstall` (or `make uninstall-purge` to also clear preferences).
+- **Uninstall:** `agent-status uninstall` (or `agent-status uninstall --purge-prefs` to also clear preferences; `--hooks-only` or `--claude`/`--codex`/`--agy`/`--opencode`/`--pi` to remove hooks only).
 
 ## Documentation
 

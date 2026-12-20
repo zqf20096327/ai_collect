@@ -6,7 +6,7 @@
 
 # 🎨 顶会论文主图灵感画廊
 
-### 顶会论文主图灵感画廊 · ICLR · ICML · NeurIPS · CVPR · ACL · AAAI · 2023–2026
+### 顶会论文主图灵感画廊 · ICLR · ICML · NeurIPS · CVPR · ACL · AAAI · 2023–2027
 
 ### 💖 寻求赞助与资源支持
 
@@ -34,10 +34,10 @@
 </table>
 
 [![Website](https://img.shields.io/website?down_color=lightgrey&label=Gallery&up_color=blue&up_message=online&url=https://topconf-paper-figure-gallery.cn/)](https://topconf-paper-figure-gallery.cn/)
-![Figures](https://img.shields.io/badge/figures-3413-orange)
-![Best/Oral/Spotlight](https://img.shields.io/badge/Best%C2%B7Oral%C2%B7Spotlight-16%C2%B7341%C2%B7661-gold)
+![Figures](https://img.shields.io/badge/figures-5705-orange)
+![Best/Oral/Spotlight](https://img.shields.io/badge/Best%C2%B7Oral%C2%B7Spotlight-16%C2%B7349%C2%B7697-gold)
 ![Venues](https://img.shields.io/badge/venues-ICLR·ICML·NeurIPS·CVPR·ACL·AAAI-purple)
-![Years](https://img.shields.io/badge/years-2023--2026-success)
+![Years](https://img.shields.io/badge/years-2023--2027-success)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
 [![Images license](https://img.shields.io/badge/images-CC%20BY%20(attribution)-yellow.svg)](docs/IMAGES_POLICY.md)
@@ -110,10 +110,10 @@
 
 ---
 
-**顶会论文主图灵感画廊**收录六大 ML/AI 顶会 2023–2026 年的 3,413 张论文主图，供科研绘图与排版参考。每篇论文选一张图，卡片链接原文并标注会议、年份、作者和视觉模式。
+**顶会论文主图灵感画廊**收录六大 ML/AI 顶会 2023–2027 年的 5,705 张论文主图，供科研绘图与排版参考。每篇论文选一张图，卡片链接原文并标注会议、年份、作者和视觉模式。
 
 - 按会议、年份、录取等级、视觉模式筛选；瀑布流布局，点击看灯箱大图。
-- Oral / Spotlight / Best（杰出论文）主图带金、银、红角标（ICLR、ICML、NeurIPS 2023–2026）。
+- 在 2023–2027 年收录的 ICLR、ICML、NeurIPS 主图中，金、银、红色角标分别表示已核实的 Oral、Spotlight、Best（杰出论文）。
 - 标题、作者、关键词全文搜索，如 `DPO`、`robot`、`gaussian`、`agent`。
 - 优先选择能说明核心方法、模型结构或任务的图片，排除单纯展示实验数值的图表。详见[主图筛选规则](#主图筛选规则)。
 - 画廊基础浏览、筛选与关键词搜索可本地离线使用，前端无需构建；FigureForge 在线功能依赖后端服务与模型 API。
@@ -121,19 +121,19 @@
 
 ### 🛠️ FigureForge Beta
 
-FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,413 张顶会主图作为版式参考。在浏览器中操作，语义检索由后端服务提供；论文解析、参考图分析与图像生成等模型功能需联网调用 API。**[立即试用 →](https://topconf-paper-figure-gallery.cn/forge/)**
+FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，5,705 张顶会主图作为版式参考。在浏览器中操作，语义检索由后端服务提供；论文解析、参考图分析与图像生成等模型功能需联网调用 API。**[立即试用 →](https://topconf-paper-figure-gallery.cn/forge/)**
 
 <p align="center">
   <img src="docs/figureforge-examples/figureforge-workflow.gif" alt="FigureForge 流程演示：输入论文、检索参考图、生成位图初稿" width="920">
 </p>
 
-**[▶ 完整演示视频，3 分 23 秒，有声音](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html)**
+**[▶ 完整演示视频，3 分 23 秒](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html)**
 
 [![▶ FigureForge 演示视频](assets/figureforge-demo-poster-gallery-zh.png)](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html)
 
 1. **输入论文**：粘贴标题和摘要、上传 PDF（步骤一的模型直接阅读，按概览、架构、流程、结果总结相关章节），或写一句话讲清「输入 → 方法 → 输出」。
 2. **选模式**：系统或多智能体总览选 `framework`，端到端流程选 `pipeline`，模型内部结构选 `architecture`，视觉隐喻选 `conceptual`；另有 `teaser`、`taxonomy`。
-3. **勾选参考图**：CLIP + BM25 混合检索全量 3,413 张图，卡片上显示相关度评分。两阶段模式勾至少 4 张同类型图（最多 10 张，越接近 10 张版式参考越充分），直接模式勾 2–4 张。
+3. **勾选参考图**：CLIP + BM25 混合检索全量 5,705 张图，卡片上显示相关度评分。两阶段模式勾至少 4 张同类型图（最多 10 张，越接近 10 张版式参考越充分），直接模式勾 2–4 张。
 
    ![挑选参考图](docs/figureforge-examples/02_pick_refs.png)
 
@@ -151,15 +151,15 @@ FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,413 张�
 
 ## 📊 收录规模
 
-| 会&#8288;议 | 2023 | 2024 | 2025 | 2026 | 主&#8288;图&#8288;合&#8288;计 | Best&nbsp;/&nbsp;Outstanding | Oral | Spotlight | 等&#8288;级&#8288;合&#8288;计 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 🟣&nbsp;**ICLR** | 108 | 134 | 274 | 223 | **739** | 6 | 169 | 155 | **330** |
-| 🟢&nbsp;**ICML** | 63 | 131 | 215 | 316 | **725** | 7 | 140 | 277 | **424** |
-| 🔴&nbsp;**NeurIPS** | 235 | 358 | 364 | — | **957** | 3 | 32 | 229 | **264** |
-| 🟠&nbsp;**CVPR** | 65 | 64 | 96 | 83 | **308** | — | — | — | — |
-| 🔵&nbsp;**ACL** | 84 | 73 | 168 | 58 | **383** | — | — | — | — |
-| 🟡&nbsp;**AAAI** | 59 | 66 | 139 | 37 | **301** | — | — | — | — |
-| **总&#8288;计** | **614** | **826** | **1256** | **717** | **3413** | **16** | **341** | **661** | **1018** |
+| 会&#8288;议 | 2023 | 2024 | 2025 | 2026 | 2027 | 主&#8288;图&#8288;合&#8288;计 | Best&nbsp;/&nbsp;Outstanding | Oral | Spotlight | 等&#8288;级&#8288;合&#8288;计 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 🟣&nbsp;**ICLR** | 108 | 134 | 274 | 223 | 1000 | **1739** | 6 | 169 | 155 | **330** |
+| 🟢&nbsp;**ICML** | 63 | 131 | 215 | 316 | — | **725** | 7 | 140 | 277 | **424** |
+| 🔴&nbsp;**NeurIPS** | 235 | 358 | 364 | 1000 | — | **1957** | 3 | 40 | 265 | **308** |
+| 🟠&nbsp;**CVPR** | 65 | 64 | 96 | 83 | — | **308** | — | — | — | — |
+| 🔵&nbsp;**ACL** | 84 | 73 | 168 | 58 | — | **383** | — | — | — | — |
+| 🟡&nbsp;**AAAI** | 59 | 66 | 139 | 37 | 292 | **593** | — | — | — | — |
+| **总&#8288;计** | **614** | **826** | **1256** | **1717** | **1292** | **5705** | **16** | **349** | **697** | **1062** |
 
 按当前展示清单统计。每篇论文只计入一个等级，优先计入 Best / Outstanding，其次计入口头报告或焦点论文。— 表示画廊没有对应记录。
 
@@ -224,7 +224,12 @@ python -m http.server 8000
 
 例如，DTO-KD 原先展示两组实验曲线，现改用[论文第 4 页 Figure 2](https://proceedings.iclr.cc/paper_files/paper/2026/file/e546ce4230c15bc422a500bb47b341ea-Paper-Conference.pdf#page=4) 的[方法框架图](images/iclr/final/iclr2026-0039-fig2.jpg)。
 
-### 复现本次复核
+<!--
+### 2026 年 12 月新增收录
+
+本批精选 AAAI 2027 主图 **292 张**、NeurIPS 2026 主图 **1000 张**、ICLR 2027 主图 **1000 张**，合计 **2292 张**，均提供拆分元素的 PPT。画廊当前总计 **5705 张**，按 [`data/figures.json`](data/figures.json) 展示清单统计。三届均为选录，核验方式见[选图方法](docs/METHODOLOGY.md)。
+
+### 复现此前的 3,449 条记录复核
 
 3,449 条原记录中，104 条改选 Figure 2–6，93 条重裁 Figure 1，16 条只更新分类，36 条移出展示清单。其余图片和分类沿用原记录。5 篇使用同名 OpenReview 投稿版辅助核对，均保留原图。展示范围以 `data/figures.json` 为准，旧图片保留以兼容已有链接。
 
@@ -240,7 +245,7 @@ python curation/review.py apply --input before.json --pdf pdf --out staged
 `scan` 检索每篇前 18 页，第 5 页起遇到参考文献标题就停止。输出包含候选图号、页码、图注块坐标、正文引用片段和排序分数。双栏排版、扫描页和特殊图注可能造成误识别或漏检，疑似数据图仍需查看页面。
 
 `apply` 读取[已复核的决定](curation/reviewed.json)，未列出的记录保持不变。只需提供涉及重裁和换图的 PDF，版本校验不符时须重新检查页码与裁剪框。输出目录须为空，生成的两份完整清单和 197 张新图需与既有图片一起使用。
-
+-->
 
 ### 🌟 贡献者
 
@@ -261,7 +266,7 @@ python curation/review.py apply --input before.json --pdf pdf --out staged
 
 ```bibtex
 @misc{topconf_figure_gallery,
-  title  = {Top-Conf Figure Gallery: A Curated Gallery of Figure 1 / Teaser Designs from ICLR, ICML, NeurIPS, CVPR, ACL and AAAI (2023-2026)},
+  title  = {Top-Conf Figure Gallery: A Curated Gallery of Figure 1 / Teaser Designs from ICLR, ICML, NeurIPS, CVPR, ACL and AAAI (2023-2027)},
   year   = {2026},
   url    = {https://github.com/qwdwqfwq/topconf-paper-figure-gallery}
 }
@@ -270,7 +275,7 @@ python curation/review.py apply --input before.json --pdf pdf --out staged
 <details>
 <summary><strong>🖼️ 精选图录</strong></summary>
 
-各会议与年份的主图示例。完整 3,413 张见[在线画廊](https://topconf-paper-figure-gallery.cn/)。
+各会议与年份的主图示例。完整 5,705 张见[在线画廊](https://topconf-paper-figure-gallery.cn/)。
 
 <br>
 

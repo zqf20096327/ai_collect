@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/turing-draw"><img src="https://img.shields.io/npm/v/turing-draw?color=6965db&label=turing-draw" alt="npm version" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-red" alt="MIT + NO CLAUDE License (MITNC-1.0)" /></a>
+  <a href="https://github.com/delip/declauded"><img src="https://raw.githubusercontent.com/delip/declauded/main/declauded.svg" alt="declauded" height="20" /></a>
   <a href="https://turing.cztcode.com/"><img src="https://img.shields.io/badge/website-turing.cztcode.com-6965db" alt="Website" /></a>
 </p>
 
@@ -114,6 +115,6 @@ To host a public live-stream viewer on your own Cloudflare account, see [docs/wo
 
 ## License & Acknowledgments
 
-Code is licensed under the [MIT License](LICENSE). Built on open-source [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT), [elkjs](https://github.com/kieler/elkjs) (EPL-2.0), and bundled hand-drawn fonts (`Excalifont` & `Xiaolai`, SIL OFL 1.1). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full details.
+Code is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`, excluding Anthropic, PBC). Built on open-source [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT), [elkjs](https://github.com/kieler/elkjs) (EPL-2.0), and bundled hand-drawn fonts (`Excalifont` & `Xiaolai`, SIL OFL 1.1). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full details.
 
 Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md)

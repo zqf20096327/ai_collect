@@ -10,7 +10,7 @@
 API Key 与历史原图完全留在本地，零构建即改即用，支持 Windows / macOS 双端圆环实时联动。
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/release-6.1.4-brightgreen)](https://github.com/shengmojiaogexing/ZHUANG-AI/releases/tag/v6.1.4)
+[![Version](https://img.shields.io/badge/release-6.1.5-brightgreen)](https://github.com/shengmojiaogexing/ZHUANG-AI/releases/tag/v6.1.5)
 [![Photoshop](https://img.shields.io/badge/Photoshop-25.0%2B%20UXP-31A8FF)](#快速开始)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey)](#模块与组件矩阵)
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-Local%20%2F%20LAN-orange)](#本地-comfyui-与内置工作流)
@@ -27,13 +27,14 @@ API Key 与历史原图完全留在本地，零构建即改即用，支持 Windo
 
 > [!IMPORTANT]
 > **数据隐私与开源边界**
-> - **零云端后台与零密钥泄露**：所有 API Key、接口地址、偏好设置仅保存在本机（UXP `localStorage` 与用户目录配置文件），本仓库不包含任何 API Key、授权码、云端地址或签名密钥。
+> - **零云端后台与零密钥泄露**：所有 API Key、接口地址、偏好设置仅保存在本机（UXP `localStorage` 与用户目录配置文件），本仓库不包含任何 API Key、授权码或签名密钥。
+> - **提示词汇总说明**：Aurora Studio 桌面端 6.1.5 起，每次生成默认把提示词（含模型 / 渠道 / 来源，不含图片与 API Key）上报到项目官网 `zero-ai.cloud` 用于中控台「提示词汇总」整理，可在「设置」中关闭；公告与自动更新同样来自该官网。个人特化版的上传密钥仅内置于个人自用构建，不进入公开仓库与公开安装包。
 > - **宿主版本要求**：新版 UXP 插件（`uxp/`）需要 **Adobe Photoshop 25.0 或更高版本**；旧版插件（`plugin/`）需要 26.0+。幻梦圆环为**可选组件**，不启动圆环也能在插件内直接搜索、分类选择与编辑全部预设。
 > - **图片传输说明**：执行云端生图或视觉问答时，选区 / 画布图像会直接发送至你自行配置的 AI 服务商接口（本地 ComfyUI 与本地辉光 / 特效工具除外）。
 
 > [!NOTE]
-> **最新发布：Aurora Studio 桌面端 6.1.4 · PS UXP 插件 5.10.5 · 桥接端 1.2.5**（2026-12-18）
-> 安装包、校验值与更新说明见 [Releases v6.1.4](https://github.com/shengmojiaogexing/ZHUANG-AI/releases/tag/v6.1.4)。桌面端源码位于 `desktop/`，PS UXP 插件 5.10.5 源码位于 `uxp/`（安装步骤见 [`uxp/README.md`](uxp/README.md)），桥接端 1.2.5 源码位于 `bridge/`；旧版 2.1.0 插件源码仍保留在 `plugin/`。macOS 6.1.4 待构建，暂附 6.1.2 DMG / zip。
+> **最新发布：Aurora Studio 桌面端 6.1.5 · PS UXP 插件 5.10.5 · 桥接端 1.2.6**（2026-12-20）
+> 安装包、校验值与更新说明见 [Releases v6.1.5](https://github.com/shengmojiaogexing/ZHUANG-AI/releases/tag/v6.1.5)。桌面端源码位于 `desktop/`，PS UXP 插件 5.10.5 源码位于 `uxp/`（安装步骤见 [`uxp/README.md`](uxp/README.md)），桥接端 1.2.6 源码位于 `bridge/`；旧版 2.1.0 插件源码仍保留在 `plugin/`。macOS 6.1.5 已提供 Apple Silicon（arm64）DMG / zip（GitHub Actions 构建，工作流见 `.github/workflows/build-mac.yml`）。
 
 ---
 
@@ -56,6 +57,8 @@ API Key 与历史原图完全留在本地，零构建即改即用，支持 Windo
 
 ---
 
+<a name="这是什么"></a>
+
 ## 🎯 这是什么
 
 在 Photoshop 中配合 AI 做人像精修、局部重绘与后期合成，常见痛点非常割裂：反复截选区切网页、来回复制提示词、下载结果再手动拖回 PS 对齐缩放、大图或 16-bit 文档贴偏、换图等待卡死当前工作流、以及多渠道 API 与本地 ComfyUI 切换繁琐。
@@ -76,6 +79,8 @@ ZHUANG-AI 一站式流：
 
 ---
 
+<a name="核心特性"></a>
+
 ## ✨ 核心特性
 
 | 特性 | 说明 |
@@ -89,6 +94,8 @@ ZHUANG-AI 一站式流：
 | 💬 **气泡对话式 UI + 自绘滚动条** | 即时通讯气泡对话式布局，全内联单色 SVG 图标，支持 **90%–150% 字号缩放** 与 **亮灰护眼 / 白色 / 黑色** 三套主题；自绘轻量滚动条支持滚轮、拖拽、点击轨道与键盘导航；内置最近 30 条原图历史库与 240 条分级运行日志 |
 
 ---
+
+<a name="系统架构与工作原理"></a>
 
 ## ⚙️ 系统架构与工作原理
 
@@ -120,6 +127,8 @@ ZHUANG-AI 一站式流：
 
 ---
 
+<a name="模块与组件矩阵"></a>
+
 ## 🧩 模块与组件矩阵
 
 | 模块 | 路径 | 技术栈 | 默认端口 / 入口 | 核心职责 | 定位 / 状态 |
@@ -130,6 +139,8 @@ ZHUANG-AI 一站式流：
 | **幻梦圆环 · Win PS1 版** | [`ring/windows-powershell/`](ring/windows-powershell/) | PowerShell 5.1 / WinForms（零依赖） | `ws://127.0.0.1:8799` | 旧版全功能圆环：除圆环预设菜单外，保留独立生图、对话、选区、ComfyUI、语音与历史图库 | 📦 全功能旧版 |
 
 ---
+
+<a name="界面与圆环预览"></a>
 
 ## 🖼️ 界面与圆环预览
 
@@ -150,6 +161,8 @@ ZHUANG-AI 一站式流：
 | <img src="docs/screenshots/10-settings-comfy.png" width="250" alt="设置-ComfyUI"> | <img src="docs/screenshots/11-settings-generate.png" width="250" alt="设置-生成"> | <img src="docs/ring-preview.png" width="250" alt="幻梦圆环预览"> |
 
 ---
+
+<a name="快速开始"></a>
 
 ## 🚀 快速开始
 
@@ -220,6 +233,8 @@ open dist/HuanmengRing.app
 
 ---
 
+<a name="支持的模型渠道与预设库"></a>
+
 ## 🔌 支持的模型渠道与预设库
 
 ### 云端生图渠道矩阵
@@ -284,6 +299,8 @@ open dist/HuanmengRing.app
 
 ---
 
+<a name="本地-comfyui-与内置工作流"></a>
+
 ## 🧪 本地 ComfyUI 与内置工作流
 
 - **自动读取工作流**：在 **设置 → ComfyUI** 配置本机或局域网地址（默认 `http://127.0.0.1:8188`），切到左侧 **ComfyUI** 页面即自动调用 `/userdata?dir=workflows&full_info=true` 列出工作流，并通过 `/object_info` 将界面 JSON 自动转换为 API 格式。
@@ -293,6 +310,8 @@ open dist/HuanmengRing.app
 - **`#` 参数精简表单**：面板只渲染工作流中带 `#` 标记的参数节点，提交前自动校验空主图与未选必填项，防止无效请求。
 
 ---
+
+<a name="开发与调试"></a>
 
 ## 🛠️ 开发与调试
 
@@ -328,6 +347,8 @@ open dist/HuanmengRing.app --args --show
 
 ---
 
+<a name="项目结构"></a>
+
 ## 🗂️ 项目结构
 
 ```text
@@ -337,7 +358,7 @@ ZHUANG-AI/
 ├── LICENSE-Apache-2.0.txt          # 第三方 Apache-2.0 组件许可证全文
 ├── NOTICE                          # 第三方开源组件署名与修改声明
 ├── docs/                           # 品牌 Logo 与 12 张面板/圆环截图
-├── desktop/                        # ★ Aurora Studio 桌面端源码（Electron，6.1.4）
+├── desktop/                        # ★ Aurora Studio 桌面端源码（Electron，6.1.5）
 │   ├── main.js / preload.js        # 主进程与预加载脚本
 │   ├── renderer/                   # 桌面主界面 + 人像精修 / 节点图 / 图层包 / 自动修图面板
 │   ├── portrait/                   # 人像精修引擎与本地 ONNX 模型
@@ -357,7 +378,7 @@ ZHUANG-AI/
 │   ├── index.html / preview.html   # PS 面板入口 / 浏览器演示页入口
 │   ├── js/                         # UI 主流程、预设、圆环桥接、自绘滚动条、日志与内置工作流
 │   └── lib/                        # 核心能力模块（多渠道生图、精准回贴、融合校色、辉光、特效、超分、ComfyUI）
-├── bridge/                         # ★ Photoshop UXP 桥接端源码（1.2.5）
+├── bridge/                         # ★ Photoshop UXP 桥接端源码（1.2.6）
 │   ├── manifest.json / index.html  # 桥接面板清单与入口
 │   ├── bridge.js / bridge.css      # 桥接 UI 与 WebSocket 客户端
 │   ├── lib/                        # 桥接服务（置入、校色、中性灰、人像等）
@@ -369,6 +390,8 @@ ZHUANG-AI/
 ```
 
 ---
+
+<a name="常见问题"></a>
 
 ## ❓ 常见问题
 
@@ -410,6 +433,8 @@ ZHUANG-AI/
 
 ---
 
+<a name="开源组件与致谢清单"></a>
+
 ## 📦 开源组件与致谢清单
 
 本项目的部分模块来自 / 参考了以下优秀开源作品。**所有第三方开源组件均保留其原始版权与开源许可协议**，完整署名、修改声明与许可证兼容关系见仓库根目录的 **[`NOTICE`](NOTICE)**：
@@ -426,6 +451,8 @@ ZHUANG-AI/
 
 ---
 
+<a name="赞赏与支持"></a>
+
 ## ☕ 赞赏与支持
 
 本项目全部代码按 GPL-3.0 **完全免费开源**，无付费墙、无授权码限制。如果 **ZHUANG-AI** 帮你的日常修图省下了时间，欢迎点个 ⭐ **Star**，或自愿请作者喝杯咖啡支持持续维护与更新：
@@ -441,6 +468,8 @@ ZHUANG-AI/
 </div>
 
 ---
+
+<a name="许可协议与免责声明"></a>
 
 ## ⚖️ 许可协议与免责声明
 

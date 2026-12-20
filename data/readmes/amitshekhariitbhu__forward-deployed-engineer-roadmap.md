@@ -137,6 +137,7 @@ In this step, we will learn how an LLM works from the inside, how it generates t
 
 - [What is Generative AI?](https://outcomeschool.com/blog/what-is-generative-ai)
 - [How does an LLM work?](https://outcomeschool.com/blog/large-language-model-llm)
+- [How does ChatGPT work in Simple Terms?](https://outcomeschool.com/blog/chatgpt)
 - [What are Autoregressive Models?](https://outcomeschool.com/blog/autoregressive-models)
 - [How does Pretraining work?](https://outcomeschool.com/blog/llm-pretraining)
 - [Tokenization in LLMs](https://outcomeschool.com/blog/tokenization-in-llms)
@@ -232,6 +233,7 @@ In this step, we will learn how an LLM goes from answering questions to actually
 - [LLM vs AI Agent](https://outcomeschool.com/blog/llm-vs-ai-agent)
 - [AI Agent vs Chatbot](https://outcomeschool.com/blog/ai-agent-vs-chatbot)
 - [AI Agent vs Agentic AI](https://outcomeschool.com/blog/ai-agent-vs-agentic-ai)
+- [What is an Agentic Workflow? AI Agent vs Workflow Explained](https://outcomeschool.com/blog/agentic-workflow)
 - [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms)
 - [How does Constrained Decoding work?](https://outcomeschool.com/blog/constrained-decoding)
 - [What is an AI Agent Loop?](https://outcomeschool.com/blog/ai-agent-loop)

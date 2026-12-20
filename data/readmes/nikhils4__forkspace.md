@@ -40,7 +40,7 @@ Forkspace is a third party app, so it signs in with an API key. Anthropic asks t
 
 | Part | What it does |
 |---|---|
-| **Sidebar** | Two parts. **Active**: every agent you're working on, from all your projects, with its project's icon in front. An agent stays there while it runs, waits on you or has an open pull request, and for 4 hours after it finished and you saw the result. Drag an agent, or right click it, to move it between Active and idle yourself. **Projects**: each project with its idle agents under it. The order stays put: hover a project's icon to fold it, drag agents to reorder, **+** starts an agent in that project. Each agent shows if it needs you, failed, is ready or is working. Sub-agents show under their agent while they work. History, Journal, Notes, Repeats and Settings sit at the bottom. |
+| **Sidebar** | **Active**: every agent you're working on, from all your projects, with its project's icon in front. An agent stays there until you close it, or put it away from its menu. Finishing, a merge or a commit never moves it. Active is grouped by the work each agent is on, across projects: a small Haiku call names the groups when your open agents change, and agents with nothing related sit under Other. **New agent** at the top starts one in the project you're in. In the new thread box, **Also in** lets the agent work in other projects too: each gets its own copy on the agent's branch, so their folders stay as they are. The phones pick several projects the same way. Projects aren't listed: press **⌘P** (Ctrl+P elsewhere), or click **Open a project**, to search them and start an agent in one. The same box has **Add a project**, the agents you put away, and each project's settings when you type its name. Each agent shows if it needs you, failed, is ready or is working. Sub-agents show under their agent while they work. History, Journal, Notes, Repeats and Settings sit at the bottom. |
 | **Tabs** | One per agent. Drag to reorder, pin the ones you keep coming back to, `←` `→` to move between them. The selected tab and its sidebar row always match. |
 | **Panes** | Each agent reads like a terminal: what you asked on a shaded line, then what it said and did, with each result under it and edits as red and green lines. **Split** puts another agent beside it, up to three. ⌘ click an agent in the sidebar to open it beside the one you're on. |
 | **Status line** | Where you are, how many agents are idle or working, theme, **Terminal** and `⌘K`. |
@@ -53,8 +53,13 @@ Projects are for code. **Home**, at the top of the left bar, is for the rest. It
 
 - **Everyday jobs:** "move the PDFs on my Desktop into a Bills folder", "fill in this job application in Chrome". It is told to stop and ask before anything that submits, sends, buys or deletes, and to end with a screenshot of the result (the booking, the sent form). Screenshots are saved on your Mac.
 - **Coding goes to the right project.** Home starts an agent in that project, with its own context and rules, and checks on it for you. A new idea gets its own folder and project first.
+- **Where was that agent?** Ask Home and it answers with a link to the agent. Click or tap it to open that project and the agent's tab, on the Mac or your phone. It searches agent names, what they were asked, branches and pull requests on every project.
 - **Your tracker, if you connect one.** With a to-do and project tracker connected as an MCP server, Home keeps it current. It checks that new work has a project and a to-do. It adds them when you ask, and suggests them otherwise.
 - It runs in Auto mode, and it's on your phone like any project. Remove it like a project if you don't want it.
+
+## Summary of a chat
+
+Click **Summary** in the chat's header for what happened, every decision and why, how the code is built now, the ideas used and what's still open. One plain line per point. Haiku keeps it current after each step.
 
 ## Know what needs you
 
@@ -62,6 +67,7 @@ Projects are for code. **Home**, at the top of the left bar, is for the rest. It
 - A question or permission card shows in the pane. Answer with `Y` allow, `N` skip, or `A` always when it's offered. `Esc` stops the agent.
 - A team that needs your approval or is stuck, and a pull request that needs you, chime and show a note in the browser too.
 - The browser tab title counts what needs you: questions, teams and pull requests.
+- Claude Code got logged out? The step that stopped shows **Log in**. Your browser opens to sign in, and once you're in, the agents that stopped for it start again. On your phone, or if the browser didn't open, open the login page there and paste the code it gives you.
 
 ## Branch any step
 
@@ -95,7 +101,9 @@ When an agent hands work to a sub-agent, it shows inside the pane as its own sma
 
 Every agent has a **review** tool. It reads everything on the branch against the branch a pull request would merge into, committed or not, the way the pull request's bots and reviewers will. It also reads the repo's own review rules (BUGBOT.md, .cursor/rules, AGENTS.md, CLAUDE.md, nested ones next to the changed files) and what reviewers flagged on the repo's recent pull requests. It hunts for paths over the same data that disagree, statuses and error kinds left out, values the caller controls trusted for access, screens that keep stale state, and what breaks outside the test run. Then a checker opens each finding, tries to prove it, merges repeats and drops the wrong ones. What's left comes back with where, how it breaks and the smallest fix. A big branch gets one reviewer per kind of problem. It never edits files.
 
-Agents run it before they report a bigger change and before any push. In Go mode Forkspace holds a push or a new pull request until the review has read everything being pushed and nothing it must fix is left. A finding the agent thinks is wrong goes back with its evidence, and the checker judges it. After 3 rounds that still find problems, the push is your call. Set `FORKSPACE_PR_REVIEW=off` to turn the hold off.
+**After every step that changes code, in every mode, Forkspace runs this review itself.** One pass misses things, so nobody has to remember to ask. A line under the step shows it reading, then what it found. What it must fix goes back to the same agent as its next step, under the project's own mode, and the review reads the change again when that step ends. After 3 rounds that still find problems, it stops and shows what's left with **Fix these** and **Review again**; the thread says Needs you. A step that changed no code, a step you followed with a message of your own, and Team mode (it has its own adversary) aren't reviewed. **Skip** stops a review that's running. Each review costs a few dollars of usage; turn it off per project in its settings under **Review every change**.
+
+Agents also run it before any push. In Go mode Forkspace holds a push or a new pull request until the review has read everything being pushed and nothing it must fix is left. A finding the agent thinks is wrong goes back with its evidence, and the checker judges it. After 3 rounds that still find problems, the push is your call. Set `FORKSPACE_PR_REVIEW=off` to turn the hold off.
 
 Every agent can also call an **adversary**: a sub-agent whose only job is to break the work, for a quick look mid-task. It checks each claim, runs the tests, tries nasty inputs and reports what breaks, most serious first, with a verdict. It never edits files. Press **Adversarial review** on an agent and it writes an instruction to run the review into the message box. Add what to focus on, change anything you like, then send.
 
@@ -132,7 +140,7 @@ Each pull request shows under its agent in the sidebar: failing checks, new comm
 - **Go mode:** the agent fixes, commits and pushes, then keeps watching.
 - **Other modes:** the agent fixes and ends with the commit and push commands. Run them, and it keeps watching.
 
-**Comments are always your call, in every mode.** When a reviewer or a bug finder comments, the agent reads the comment and the code, says whether it's right and what it suggests, and changes nothing. The pull request shows **Needs you** and you get a notification. Answer in the chat ("1 yes, 2 leave it") and it does only that. **Do what it suggests** says yes to all of it.
+**Comments are always your call, in every mode.** When a reviewer or a bug finder comments, the agent reads the comment and the code, says whether it's right and what it suggests, and changes nothing. The pull request shows **Needs you** and you get a notification. Needs you lists each comment with three parts: **Comment** (what the reviewer said, in plain words), **Fix** (what solves it, or the reply to post when nothing should change) and **Plan** (what the agent will do once you say yes). The phones show the same. Answer in the chat ("1 yes, 2 leave it") and it does only that. **Do what it suggests** says yes to all of it.
 
 **The main chat is on the left, its pull requests on the right**, a card each: the number, the title, where it stands, its own chat and its own reply box. The card says what it needs from you, shows the open comments and failing checks, and has the button that moves it on. Click a pull request in the sidebar and its card lights up; click a card's name to fold it. All of them take messages at any time, whatever the others are doing, and a message to a pull request without a chat starts one. The cards come up by themselves when there is something in them. Hide them with the x, and the button in the main chat's header brings them back. ⌘-click a pull request in the sidebar for GitHub.
 
@@ -213,6 +221,8 @@ A tab is named after the command it's running or the one that failed, with a dot
 
 Each command is its own block: a line above every prompt, and a bar beside each command that pulses while it runs, turns green when it works, and red with its exit code when it fails. This comes from a small hook added after your own zsh or bash startup files; set `FORKSPACE_SHELL_INTEGRATION=0` to turn it off.
 
+**From your phone**, ⋯ → **Terminal** opens the agent's terminal on your Mac. The name at the top switches to any other terminal in the project: another agent's, or one you opened on the Mac. Each command shows as its own card with Ran or Failed, and long output shows its last 40 lines until you ask for all. Type a command at the bottom; while something runs, what you type answers it, and Stop is beside it. ⋯ has Clear, Restart and Copy all. Closing it loses nothing. It needs Settings → Phone → **Run commands from your phone**.
+
 On Linux the terminal needs build tools for `node-pty`. Everything else works without it.
 
 ## Safety
@@ -240,6 +250,8 @@ On Linux the terminal needs build tools for `node-pty`. Everything else works wi
 In Go mode, opening the pull request and commenting on it are part of the job and don't ask.
 
 In Go mode you can also turn on **Merge pull requests when ready** in the project's settings (off unless you do). Once an agent's pull request has every check passed, no open comments, any approval it needs, and GitHub says it can merge, Forkspace merges it with the repo's own merge method. It waits a couple of minutes on the same commit first, merges only that commit, never overrides the repo's rules, and leaves the branch in place. If GitHub refuses, the pull request says why.
+
+It only does plain merges. Right before merging it reads the description, labels, comments, reviews and open review threads again. It leaves the merge to you, and says why, if any of them has a warning or caution, a "don't merge" or WIP, an order to keep (a deploy request or migration that goes first, "merge after #12", "depends on"), or a step outside the merge, or if the pull request doesn't merge into the repo's main branch.
 
 In Go mode, a database on your Mac, or in a container on it, is the agent's: it can migrate, seed, reset and wipe it without asking. That holds when the command or the project's `.env` points at this machine. A database anywhere else, or one Forkspace can't place, still waits for your yes, migrations included.
 
@@ -275,7 +287,8 @@ Already worked in a folder with Claude Code? **Bring in Claude Code sessions** (
 |---|---|
 | `Enter` | Send (`Shift+Enter` for a new line) |
 | `/` | Focus the message box |
-| `⌘K` or `⌘P` | Search projects, agents, files and actions |
+| `⌘K` | Search projects, agents, files and actions |
+| `⌘P` | Open a project: pick one and start an agent in it |
 | `1` `2` `3` | Agents, Code, Map |
 | `←` `→` | Previous or next tab |
 | `Y` `N` `A` | Allow, skip, always (on a question) |
@@ -286,7 +299,7 @@ Already worked in a folder with Claude Code? **Bring in Claude Code sessions** (
 
 ## Updating
 
-When a new version is out, the status line shows **Update to x.y.z**. Open Settings, read what's new and click **Update**. Forkspace downloads, rebuilds and restarts itself. It won't update while agents are running.
+When a new version is out, the status line shows **Update to x.y.z**. Open Settings, read what's new and click **Update**. Forkspace downloads, rebuilds and restarts itself. While agents are working, Settings lists them (click one to open its tab) and the button becomes **Stop all and update**.
 
 **Settings → Move to another Mac** puts your projects and their settings, steps, notes, to-dos, journal, repeating tasks, attached files and each branch's code into one file to import on the other machine. Uncommitted work in the branches comes along and is still uncommitted there. What can't come along is listed when you export, with why.
 

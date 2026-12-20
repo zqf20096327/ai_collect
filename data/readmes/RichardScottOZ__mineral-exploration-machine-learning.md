@@ -373,6 +373,7 @@ Suggestions welcome: open a discussion, issue or pull request.
   * [paper](https://www.researchgate.net/profile/Hakim-Saibi-2/publication/392579623_Comparison_of_Deep_Learning_Models_for_1D_Magnetotelluric_Inversion/links/6849494ac33afe388acb5380/Comparison-of-Deep-Learning-Models-for-1D-Magnetotelluric-Inversion.pdf)
 * [GP-Cubed](https://github.com/williamjsdavis/GP-cubed/tree/main/neural-operator-geophysics) -> Gaussian Processes for GeoPhysics and Geology Playground
   * [article](https://posgeo.wordpress.com/2026/02/13/using-neuraloperator-for-geophysical-surrogate-modeling/) -> Using NeuralOperator for Geophysical Surrogate Modeling
+* [pyregtools](https://github.com/eric-brandao/pyregtools) -> Python tools for solving, regularizing and investigating discrete inverse problems.
 
 #### Euler deconvolution
 - https://legacy.fatiando.org/gallery/gravmag/euler_moving_window.html
@@ -398,18 +399,18 @@ Suggestions welcome: open a discussion, issue or pull request.
 	* [paper](https://www.researchgate.net/publication/348697645_3D_geological_structure_inversion_from_Noddy-generated_magnetic_data_using_deep_learning_methods)
 
 ### Seismic
-* [StorSeismic](https://github.com/swag-kaust/storseismic) -> An approach to pre-train a neural network to store seismic data features
 * [PINNtomo](https://github.com/tianyining/PINNtomo) -> Seismic tomography using physics-informed neural networks
 	* [paper](https://arxiv.org/abs/2104.01588)
+* [StorSeismic](https://github.com/swag-kaust/storseismic) -> An approach to pre-train a neural network to store seismic data features
+* [torchseis](https://github.com/JintaoLee-Roger/torchseis) -> 3D Deep Learning Framework for Seismic and Subsurface Modeling
+  * [paper](https://www.nature.com/articles/s44172-025-00576-2) -> Memory-efficient full-volume inference for large-scale 3D dense prediction without performance degradation
+
 ### Seismology
 * [obspy](https://github.com/obspy/obspy) -> framework for processing seismological
 
 ### Petrophysics
 * [ML4Rocks](https://github.com/clberube/ml4rocks) -> Some intro work
 
-### Seismic
-* [torchseis](https://github.com/JintaoLee-Roger/torchseis) -> 3D Deep Learning Framework for Seismic and Subsurface Modeling
-  * [paper](https://www.nature.com/articles/s44172-025-00576-2) -> Memory-efficient full-volume inference for large-scale 3D dense prediction without performance degradation
 
 ### Tectonics
 * [Discern detachment of the subducting slab in an ancient subduction zone using machine learning](https://github.com/dzheng2333/basalt_geochemistry) -> Notebook
@@ -593,6 +594,14 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
   * [GeoSIRR: Geological Section Interpretation, Reconstruction & Refinement](https://zenodo.org/records/18097054) -> Zenodo Code 
   * [paper](https://egusphere.copernicus.org/preprints/2026/egusphere-2025-6545/) -> GeoSIRR 1.0: Conversational Geological Cross-Section Modeling Using Large Language Models 
 
+### Petrophysics
+* [WellLogBench](https://github.com/RichardScottOZ/WelllLogBench) -> Training dataset for models
+  * [model(https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench) -> Model Repository
+  * [paper](https://arxiv.org/abs/2612.29327v1)
+  * [website](https://welllogbench.com/)
+* [petrophys](https://github.com/sambalshikhar/petrophys) -> petrophysics from well logs via llm
+  * [website - petrophysics](https://welllogbench.com/petrophys/) 
+  * [harness](https://github.com/sambalshikhar/PetroHarness) -> harness for petrophysics
 
 ### Agents
 * [GeoAgent](https://github.com/Yusin2Chen/GeoAgent) -> An LLM Agent for Automatic Geospatial Data Analysis
@@ -687,11 +696,10 @@ bands in a multispectral image
 * [Pysptools](https://github.com/RichardScottOZ/pysptools) -> also has useful heuristic algorithms
 * [Spectral Python](https://github.com/spectralpython/spectral)
 * [Spectral Dataset RockSL](https://github.com/RichardScottOZ/spectral-dataset-RockSL) -> Open spectral dataset
+* [Spectral Library Viewer](https://solve-geosolutions.github.io/datarock_speclib_viewer/?types=Minerals) -> Website for viewing spectral reference library data from USGS etc.
 * [Unmixing](https://github.com/RichardScottOZ/unmixing)
 * [Unmamba](https://github.com/Preston-Dong/UNMamba) -> Cascaded Spatial–Spectral Mamba for Blind Hyperspectral Unmixing
   * [paper](https://ieeexplore.ieee.org/document/10902420)
-
-A Joint Multi-Scale Graph Attention and Classify-Driven Autoencoder Framework for Hyperspectral Unmixing
 
 ## Hyperspectral
 * [CasFormer: Cascaded Transformers for Fusion-aware Computational Hyperspectral Imaging](https://github.com/danfenghong/Information_Fusion_CasFormer)
@@ -883,6 +891,7 @@ If listed it is assumed they are generally data, if just pictures like WMS it wi
 
 ## World
 * [Critical Minerals and Deposits](https://portal.ga.gov.au/metadata/geochemistry/inorganic-geochemistry/critical-minerals-deposits-and-geochemistry/345cfeb7-9832-4c95-9f2e-59ec20cb1d91)
+* [Global AEM Catalog](https://apps.usgs.gov/aemcatalog/) -> Growing collection of links to AEM surveys globally
 * [PANGAEA](https://www.pangaea.de/api/v1/) -> Data Publisher for Earth & Environmental Science
 
 ## Australia
@@ -1189,19 +1198,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 ### Bolivia
 * [SERGEOMIN IDE](http://ide.sergeomin.gob.bo/) -> Bolivia Geological Mining Service geospatial data
 ### Brazil
-* [CPRM](https://www.cprm.gov.br/en/Geology-53) -> Brazil Geological Survey
- * [Downloads](https://geosgb.cprm.gov.br/geosgb/downloads_en.html) -> Brazil Geological Survey Downloads
-* [Rigeo](https://rigeo.cprm.gov.br/) -> Institutional Repository of Geosciences
-### Chile
-* [Portalgeomin](https://portalgeomin.sernageomin.cl/)
-### Colombia
-* [Geportal](https://srvags.sgc.gov.co/JSViewer/Recursos_Minerales_Ingles/)
-### Ecuador
-* [IIGE Geoenergia](https://www.geoenergia.gob.ec/) -> Ecudaor energy institute geological, mineral and energy resources
-### Mexico
-* [GeoInfo](https://www.sgm.gob.mx/GeoInfoMexGobMx/)
-### Paraguay
-* [Geology of Paraguay](https://www.geologiadelparaguay.com.py/Mapas.htm)
-### Peru
-* [Ingemmet GeoPROMINE](https://ingemmet-peru.maps.arcgis.com/apps/webappviewer/index.html?id=95abc980a2ad441191fde60d66266d2b) -> Geological Survey of Peru
- * [GeoMAPE](https://ingemmet-per
+* [CPRM](https://www.cprm.gov.br/

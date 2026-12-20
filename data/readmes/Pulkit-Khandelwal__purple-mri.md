@@ -24,7 +24,7 @@ Open source toolkit for surface reconstruction, segmentation, parcellation, regi
 | Docker directly | Docker and GPU access for DL | [Direct Docker examples](https://purple-mri.readthedocs.io/en/latest/docker.html) |
 | Singularity / Apptainer | Compatible Linux runtime and GPU access for DL | [SIF download and usage](https://purple-mri.readthedocs.io/en/latest/singularity.html) |
 
-The local Docker routes use **`pulks/docker_purple_mri:v1.2.1`**. The image supplies
+The local Docker routes use **`pulks/docker_purple_mri:v1.2.2`**. The image supplies
 trained models, FreeSurfer, Convert3D, atlas resources and the custom pial binary.
 The Python package supplies the launcher. Use a Linux Docker host with NVIDIA GPU
 support for inference and a FreeSurfer license for surfaces and atlas processing.
@@ -34,7 +34,7 @@ support for inference and a FreeSurfer license for surfaces and atlas processing
 ```bash
 python3 -m venv ~/venvs/purple-mri
 source ~/venvs/purple-mri/bin/activate
-python -m pip install 'purple-mri==1.2.1'
+python -m pip install 'purple-mri==1.2.2'
 purple-mri pull
 purple-mri doctor
 
@@ -54,7 +54,51 @@ adds cortical tissue refinement.
 
 Add `--dry-run` to print the command. `--preflight-only` runs container input/model
 checks; use a separate output directory for its record. See the
-[package guide](pkg_src/README.md) for full options and migration from 1.1.0.
+[package guide](pkg_src/README.md) for the full option list and supported combinations.
+
+### Choose optional outputs in v1.2.2
+
+For a right-hemisphere FLASH scan, this command saves coarse tissue and MTL scores,
+color MP4s and volumetric depth. It runs all five segmentation models. Only the
+two selected models write probability archives.
+
+```bash
+purple-mri run exvivo_dl --contrast flash --hemi rh \
+  --input /absolute/path/inputs --output /absolute/path/new_dl \
+  --threads 8 --gpus device=0 \
+  --save-probabilities --probability-tasks tissue,mtl \
+  --probability-dtype uint8 --save-videos --depth volume
+```
+
+To include surface reconstruction, seven atlas merges and both depth methods,
+use the full run below. This example keeps all applicable raw model scores.
+Allow extra storage for the float16 files and keep the MRI previews private.
+
+```bash
+purple-mri run exvivo_dl exvivo_surface --contrast flash --hemi rh \
+  --input /absolute/path/inputs --output /absolute/path/new_full \
+  --license /absolute/path/license.txt --threads 8 --gpus device=0 \
+  --save-probabilities --probability-tasks all \
+  --probability-dtype float16 --save-videos --depth both
+```
+
+| Option | What you get |
+|---|---|
+| `--save-probabilities` | Compressed scores for all applicable raw models by default. Choose `tissue` (283), `topology` (279), `mtl` (269), `subcortical` (2732) or `flash` (278, FLASH/T2* only). |
+| `--save-videos` | Sagittal MP4s with the MRI beside each color-coded segmentation. |
+| `--depth volume` | Native-grid cortical depth, thickness, central GM bands, superficial WM masks and an ITK-SNAP workspace. |
+| `--depth surface` | Supported cortical and WM samples, display meshes and a Freeview launcher. Include `exvivo_surface`. |
+| `--depth both` | Both sets of files. Run `bash view_depth_freeview.sh overlay` from the complete depth case directory. |
+
+These options default to off. The merged 31-label map combines models and cleanup
+steps. Individual probabilities come from raw predictions. Use `surf/*.valid.label`
+for supported vertices and reserve `preview/` meshes for visual review.
+
+[Offline analysis guide](scripts/probability/PurpleProbabilityGuide.md) ·
+[Download the tools](https://raw.githubusercontent.com/Pulkit-Khandelwal/purple-mri/main/docs/source/_static/releases/PurpleProbabilityTools-1.2.2.zip) ·
+[Label reference PDF](docs/source/_static/releases/Purple_MRI_Label_Reference.pdf) ·
+[ITK-SNAP labels for the detailed merge](docs/source/_static/releases/final_labels.txt) ·
+[Depth guide](docker/v1.2.2/assets/README_depth.md)
 
 ### Run stages separately
 
@@ -74,7 +118,7 @@ purple-mri run exvivo_flash_gm_wm --contrast flash \
 
 Surface processing uses the complete DL root and its `12_surface_labels` map;
 it also merges the atlases. Use `exvivo_atlas_merge` with `--dl-dir` and
-`--surface-dir` to reuse completed v1.2.1 projections. `exvivo_all` means DL only.
+`--surface-dir` to reuse completed v1.2.2 projections. `exvivo_all` means DL only.
 
 ### Find results
 
@@ -85,6 +129,9 @@ it also merges the atlases. Use `exvivo_atlas_merge` with `--dl-dir` and
 | FLASH/T2* raw and cleaned predictions | `dl/13_flash_task278/`, `dl/13b_flash_task278_cleaned/` |
 | Surfaces, annotations, projections and metrics | `surface/SUBJECT/{surf,label,mri,stats,qc}/` |
 | Seven final atlas merges and lookup tables | `atlases/SUBJECT/` |
+| Label reference and per-stage dictionaries | `Purple_MRI_Label_Reference.pdf`, `dl/<stage>/labels.tsv` and `labels_itksnap.txt` |
+| Saved scores and color videos, when requested | `dl/<stage>/` with a summary in `dl/purple_exports.json` |
+| Depth and viewing files, when requested | `depth/SUBJECT/` |
 | Individual-model predictions | `predictions/` |
 | Container identity, input hashes and actual exit status | `purple_run.json` |
 
@@ -103,9 +150,14 @@ long runs. Check completion markers, reports and anatomical alignment.
 The published Singularity image is available at:
 
 ```bash
-singularity pull purple_mri_v1.2.1.sif \
-  oras://registry-1.docker.io/pulks/singularity_purple_mri:v1.2.1
+singularity pull purple_mri_v1.2.2.sif \
+  oras://registry-1.docker.io/pulks/singularity_purple_mri:v1.2.2
+printf '%s  %s\n' '46710591b43ed47f12fed4cb42f559a9a286a8a94694829d00c2073a0934df41' 'purple_mri_v1.2.2.sif' | sha256sum -c -
 ```
+
+See the [Singularity run guide](docker/v1.2.2/singularity/SINGULARITY.md),
+[direct Docker commands](docker/v1.2.2/USER_GUIDE.md) and
+[versioned sources](docker/v1.2.2/README.md).
 
 For ITK-SNAP, select **Tools → Distributed Segmentation Service**, connect to
 `https://dss.itksnap.org`, and use the purple service registered for your account.
@@ -117,7 +169,7 @@ Service availability depends on provider and account access.
 Read the Docs is the detailed user manual. The [repository container guide](docker/exvivo_docker.md)
 also documents direct Docker commands using the older project-folder layout.
 The [package README](pkg_src/README.md) covers the Python launcher, and the
-[container build guide](docker/docker_files/README.md) is for maintainers.
+[container build guide](docker/v1.2.2/README.md) is for maintainers.
 
 The repository also contains workflows beyond the container commands:
 
@@ -169,6 +221,24 @@ See the documentation homepage for additional background:
 
 https://purple-mri.readthedocs.io/en/latest/
 
+
+## Example outputs
+
+[![Sagittal MRI and seven atlas overlays across CISS, T2w and FLASH.](docs/source/_static/examples/01_volume_atlas_comparison.png)](docs/source/_static/examples/01_volume_atlas_comparison.png)
+
+Sagittal MRI and seven atlas overlays across CISS, T2w and FLASH.
+
+[![Cortical parcellations across the same three contrasts, first view.](docs/source/_static/examples/02_surface_parcellations_view1.png)](docs/source/_static/examples/02_surface_parcellations_view1.png)
+
+Cortical parcellations across the same three contrasts, first view.
+
+[![Cortical parcellations across the same three contrasts, second view.](docs/source/_static/examples/03_surface_parcellations_view2.png)](docs/source/_static/examples/03_surface_parcellations_view2.png)
+
+Cortical parcellations across the same three contrasts, second view.
+
+[![Paired registration from postmortem to antemortem MRI, with the deformation grid.](docs/source/_static/examples/04_antemortem_postmortem_registration.png)](docs/source/_static/examples/04_antemortem_postmortem_registration.png)
+
+Paired registration from postmortem to antemortem MRI, with the deformation grid.
 
 ## Introductory Video
 

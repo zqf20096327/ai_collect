@@ -29,9 +29,12 @@
 
 ## What's new
 
-### [AFM v0.9.19](https://github.com/scouzi1966/maclocal-api/releases/tag/v0.9.19)
+### [AFM v0.9.21](https://github.com/scouzi1966/maclocal-api/releases/tag/v0.9.21)
 
-[![AFM v0.9.19 release highlights, installation instructions, new capabilities, and recently released models](assets/afm-0.9.19-release-infographic.png)](https://github.com/scouzi1966/maclocal-api/releases/tag/v0.9.19)
+- `afm mlx` defaults to MLX. Use `--mlx-runtime dwarfstar` to select DwarfStar.
+- The CLI and terminal chat show download size, progress, rate, ETA and filenames. Interrupted model weights resume from the saved bytes when the server supports range requests. Xet can save data in batches. AFM measures the average rate from bytes saved during this run and hides the ETA during pauses.
+- The WebUI shows Send when you type and cancels active streams on Stop. On mobile, tap Send or press Control+Enter. By default, Enter adds a newline.
+- Affected Qwen2.5 checkpoints can answer with browser tools enabled. Fixed-model servers report unsupported model changes instead of claiming success.
 
 AFM turns an Apple Silicon Mac into a private, OpenAI-compatible AI server. Run Hugging Face MLX models or Apple’s on-device Foundation Model, then connect the clients and SDKs you already use.
 
@@ -47,45 +50,49 @@ AFM turns an Apple Silicon Mac into a private, OpenAI-compatible AI server. Run 
 ## Install
 
 > [!NOTE]
-> **Stable v0.9.19 is the recommended release.** It expands model support,
-> OpenAI Responses and Anthropic Messages compatibility, image endpoints,
-> native checkpoint conversion, and runtime reliability. Install `afm-next`
-> only to preview changes made after v0.9.19.
->
-> Use this stable release unless a newer nightly explicitly lists a
-> post-v0.9.19 change you need.
+> **Stable v0.9.21 is the recommended release.** Use `afm-next` only to
+> try a change that a later nightly adds. Check the release dates before switching.
 
-|  | Stable (v0.9.19) | Nightly (afm-next) |
+|  | Stable (v0.9.21) | Nightly (afm-next) |
 |---|---|---|
 | **Homebrew** | `brew install scouzi1966/afm/afm` | `brew install scouzi1966/afm/afm-next` |
 | **pip** | `pip install macafm` | `pip install --extra-index-url https://maclocal-ai.pages.dev/afm/wheels/simple/ macafm-next` |
-| **Release notes** | [v0.9.19](https://github.com/scouzi1966/maclocal-api/releases/tag/v0.9.19) | [Latest nightly](https://github.com/scouzi1966/maclocal-api/releases) |
+| **Release notes** | [v0.9.21](https://github.com/scouzi1966/maclocal-api/releases/tag/v0.9.21) | [Latest nightly](https://github.com/scouzi1966/maclocal-api/releases) |
 
 ### Install a previous version
 
 Older stable releases are kept as pinned formulae in the Homebrew tap and as version-pinned wheels on PyPI. This is useful for reproducing an issue against a specific build or rolling back without waiting for a new release.
 
-**Homebrew (pinned stable formulae):** `afm@<version>` — available for `0.9.0`, `0.9.1`, and `0.9.3`–`0.9.10`.
+**Homebrew** keeps older stable builds in versioned formulae such as `afm@0.9.20`.
+The [0.9.20 formula](https://github.com/scouzi1966/homebrew-afm/blob/main/afm%400.9.20.rb) can coexist with stable AFM.
+Skip linking it and run its binary by the full path to keep your current `afm` command unchanged.
 
 ```bash
-brew install scouzi1966/afm/afm@0.9.10
-brew uninstall afm
-brew link afm@0.9.10
-afm --version
+brew install --skip-link scouzi1966/afm/afm@0.9.20
+"$(brew --prefix scouzi1966/afm/afm@0.9.20)/bin/afm" --version
 ```
 
-**Homebrew (pinned nightly formulae):** `afm-next@<full-version>` — for example, `afm-next@0.9.15-next.20260808.e70cc52`. See the [Homebrew tap](https://github.com/scouzi1966/homebrew-afm) for available pinned nightlies.
+The [Homebrew tap](https://github.com/scouzi1966/homebrew-afm) also lists pinned nightlies.
+The October 25 formula conflicts with `afm`, `afm-next` and `afm-staging`. Use the Python
+example below to keep your current Homebrew installation.
+
+**Python** packages for stable and nightly builds both install the `afm` command.
+These examples create separate virtual environments and call each binary directly.
+To test the previous stable version, run
 
 ```bash
-brew install scouzi1966/afm/afm-next@0.9.15-next.20260808.e70cc52
+python3 -m venv .venv-afm-0920
+.venv-afm-0920/bin/python -m pip install macafm==0.9.20
+.venv-afm-0920/bin/afm --version
 ```
 
-**pip (version-pinned wheels):** install any published release by version.
+For the October 25 nightly, use a second environment.
 
 ```bash
-pip install macafm==0.9.10
-pip install --extra-index-url https://maclocal-ai.pages.dev/afm/wheels/simple/ \
-  macafm-next==0.9.15.dev20260808
+python3 -m venv .venv-afm-oct25
+.venv-afm-oct25/bin/python -m pip install --extra-index-url https://maclocal-ai.pages.dev/afm/wheels/simple/ \
+  macafm-next==0.9.20.dev20261025+54a1548
+.venv-afm-oct25/bin/afm --version
 ```
 
 ## Start in two minutes
@@ -169,9 +176,9 @@ can display local images inline; Terminal.app uses an explicit `/image` Quick Lo
 
 | Runtime | Best for | Start it |
 |---|---|---|
-| **MLX** | Open models, VLMs, agent controls, performance tuning | `afm mlx -m <model>` |
+| **MLX** (default for `afm mlx`) | Open models, VLMs, agent controls, performance tuning | `afm mlx -m <model>` |
 | **Apple Foundation Models** | Zero-download system model and `.fmadapter` LoRA adapters | `afm` |
-| **DwarfStar** | Compatible fixed-schedule Metal checkpoints | `afm mlx -m <owner/repo>` (auto-resolved) or `afm mlx -m <checkpoint.gguf> --mlx-runtime dwarfstar` |
+| **DwarfStar** | Compatible fixed-schedule Metal checkpoints | `afm mlx -m <owner/repo> --mlx-runtime dwarfstar` or `afm mlx -m <checkpoint.gguf> --mlx-runtime dwarfstar` |
 | **Gateway** | One model list for Ollama, LM Studio, Jan, and other local servers | `afm --gateway` |
 
 Model IDs without an organization default to `mlx-community`, so `Qwen3-0.6B-4bit` and `mlx-community/Qwen3-0.6B-4bit` both work. For stable, general-purpose MLX models, use `mlx-community`; experimental [`scouzi1966`](https://huggingface.co/scouzi1966) MLX artifacts require an unreleased maclocal-api version and are described in [Experimental `scouzi1966` MLX models](docs/experimental-mlx-models.md).
@@ -279,7 +286,7 @@ afm radio -s "Late night in Montreal, mellow swing, warm club acoustics" --bpm 9
 ~~~
 
 You can also pass `--ace-models` directly to either command. For an app that uses only
-AFMKit, see [MusicDemo](https://github.com/scouzi1966/AFMKit/tree/541a2fb1675285a702de550bfdbb42f0ce67725d/Examples/MusicDemo).
+AFMKit, see [MusicDemo](https://github.com/scouzi1966/AFMKit/tree/v0.1.22/Examples/MusicDemo).
 
 To use the service instead, unset `AFM_ACE_MUSIC_MODELS` and start the official
 [ACE Music V1 Flash service](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/INSTALL.md)
@@ -348,11 +355,26 @@ From another terminal, send a JSON request.
 
 ~~~sh
 curl --fail http://127.0.0.1:9999/v1/audio/music -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: piano-take-001' \
   -d '{"model":"ACE-Music/ACE-Music-V1-Flash","prompt":"Gentle piano","lyrics":"","duration":15,"seed":42,"response_format":"wav"}' \
   -o piano.wav
 ~~~
 
 Only `prompt` is required. The duration defaults to 30 seconds. Service mode supports 0.08 to 600 seconds. The default output is WAV. Allow time for generation. In service mode, if a client disconnects or polling times out, check the ACE Music library before retrying because the song may still be running.
+
+Send a unique `Idempotency-Key` for each new take. Use up to 128 ASCII letters,
+digits, dots, underscores, colons or hyphens. If a connection drops or saving the
+response fails, retry with the same key and options. AFM shares the active render
+and can replay its audio in memory for ten minutes. This applies only to the
+running server process. Requests without a key always request a new render.
+
+A changed request, an uncertain outcome or evicted audio returns HTTP 409.
+Check the service library before starting another take. The server retains up
+to 64 keys and 256 MiB of audio. HTTP 429 means to retry later with the same
+key. The CLI does not share this cache.
+
+For an offline native generation check with installed weights, run
+`python3 Scripts/test-ace-music.py --models /path/to/ACE-Music-V1-Flash`.
 
 ## Apple-native tools
 
@@ -376,6 +398,31 @@ afm embed
 ```
 
 For vision-language models, add `--vlm` and pass one or more files with `--media`.
+
+### Muse Glimmer 1.5 30B
+
+The [4-bit MLX conversion](https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit)
+uses the vision loader for both text and images. Pass a local model folder
+in place of the repository ID to reuse an existing download. The first run
+downloads about 19.5 GB of weights. The terminal shows progress on stderr
+and prints the answer on stdout.
+
+```bash
+model=mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit
+afm mlx -m "$model" --vlm --reasoning-effort low -s "What is the capital of Canada?"
+afm mlx -m "$model" --vlm --reasoning-effort medium --media photo.jpg -s "Describe this image."
+```
+
+Choose `low`, `medium`, `high` or `xhigh`. The template defaults to `xhigh`.
+`--max-tokens` counts reasoning and answer tokens together. Use `low` for a
+short reply. `--no-think` also selects `low` on Muse. Video is unsupported.
+
+After building AFM, run the offline CLI, four reasoning levels, streaming,
+image and tool checks with a local copy of this checkpoint.
+
+```bash
+python3 Scripts/test-muse-glimmer.py --model /path/to/Muse-Glimmer-1.5-30B-MLX-4bit
+```
 
 ## Performance controls
 
@@ -460,8 +507,7 @@ This maclocal-api consumer package separately defines its application adapters:
 - `AFMServer` — Vapor HTTP layer
 - `afm` — CLI executable
 
-The development build pins the merged AFMKit commit for Qwen4 and ACE Music.
-Public releases require an exact SwiftPM version. See
+AFM pins [AFMKit v0.1.22](https://github.com/scouzi1966/AFMKit/releases/tag/v0.1.22) by exact SwiftPM version. See
 [AFMKit URL consumption](docs/afmkit-url-consumption.md) for the dependency and
 publication policy. Release tooling fails closed unless the manifest, lock,
 public tag, and anonymously fetchable revision all agree.

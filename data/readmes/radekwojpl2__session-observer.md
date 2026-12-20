@@ -91,6 +91,7 @@ npx session-observer@latest update
 - **Overview**: totals, cost, turns and context use of a session
 - **Route**: a turn through its tool calls and parallel subagents
 - **Chat**: prompts, thinking, tool calls and replies
+- **Changes**: the commits and the uncommitted files of a session, as diffs, each file with its turn
 - **Context**: what fills the context window
 - **Compare**: up to three sessions side by side
 - **Usage**: cost and tokens per day, by agent, model and project
@@ -133,7 +134,7 @@ Press **?** for the full list.
 | **j** / **k** | Next / previous turn |
 | **Shift+J** / **Shift+K** | Next / previous session |
 | **u** | Next session that needs you |
-| **1**–**8** | Home, Usage, Compare, Overview, Route, Chat, Context, Analyze |
+| **1**–**9** | Home, Usage, Compare, Overview, Route, Chat, Changes, Context, Analyze |
 | **\*** | Pin or unpin the session |
 | **c** | Add the session to Compare, or take it out |
 | **/** | Search |
@@ -172,7 +173,7 @@ More: [Cost estimates](docs/guide.md#cost-estimates).
 ## Privacy and stored data
 
 - Sessions are stored in `~/.claude/session-observer/sessions/`. They can hold prompts, commands and tool output: treat them as sensitive.
-- The dashboard listens on `127.0.0.1` only. Nothing is sent anywhere, with three exceptions: **Analyze** gives the session to the agent you choose, on the dev channel the server asks GitHub for a newer dev build once an hour, and **⚙ Settings → Model…** (off by default) sends the last turns of a session, with secrets hidden, to the model you pick, to sum it up and tag the kind of work it is.
+- The dashboard listens on `127.0.0.1` only. Nothing is sent anywhere, with three exceptions: **Analyze** gives the session to the agent you choose, on the dev channel the server asks GitHub for a newer dev build once an hour, and **⚙ Settings → Model…** (off by default) sends the last turns of a session, with secrets hidden, to the model you pick, to sum it up and tag the kind of work it is, and an error you click **✦ Explain** on, with its step and prompt.
 - To delete old sessions: **⚙ Settings → Storage…**, or set `OBSERVER_KEEP_DAYS`. Pinned sessions are kept. Your agents' own transcripts are not touched.
 
 More: [Privacy and stored data](docs/guide.md#privacy-and-stored-data).

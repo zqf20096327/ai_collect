@@ -17,14 +17,14 @@
 <em>a mechub project — sovereign network-security automation</em></p>
 
 <p align="center">
-  <img alt="skills" src="https://img.shields.io/badge/skills-35-0D9488">
-  <img alt="reviewed" src="https://img.shields.io/badge/reviewed-26%2F35-262B38">
+  <img alt="skills" src="https://img.shields.io/badge/skills-38-0D9488">
+  <img alt="reviewed" src="https://img.shields.io/badge/reviewed-26%2F38-262B38">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-262B38">
   <img alt="vendors" src="https://img.shields.io/badge/vendors-Cisco%20%C2%B7%20Fortinet%20%C2%B7%20Palo%20Alto%20%C2%B7%20Juniper%20%C2%B7%20HPE%20Aruba-262B38">
 </p>
 <!-- brand:header:end -->
 
-Agent skills for real firewall work: parsing, auditing, converting, running Juniper SRX, and deploying Security Director On-Prem and ClearPass. They pin the agent to device-checked vendor syntax, one shared schema across four vendors, and compliance mappings that don't overpromise. Copy the two you need or all 35.
+Agent skills for real firewall work: parsing, auditing, converting, running Juniper SRX, and deploying Security Director On-Prem and ClearPass. They pin the agent to device-checked vendor syntax, one shared schema across four vendors, and compliance mappings that don't overpromise. Copy the two you need or all 38.
 
 <!-- brand:disclaimer:start -->
 > **Unofficial / community project.** Not affiliated with, endorsed by, or supported by Cisco, Fortinet, Palo Alto Networks, Juniper Networks, or HPE. See [License and Provenance](#license-and-provenance) for the full notice and the trademark disclaimer.
@@ -39,7 +39,7 @@ Agent skills for real firewall work: parsing, auditing, converting, running Juni
 Read [Before you install](./guides/before-you-install.md) first: skills are instructions your agent follows, and pasted configs are untrusted input.
 
 ```bash
-git clone --branch v1.15.0 --depth 1 https://github.com/mechubsec/fwskillsshare.git
+git clone --branch v1.16.1 --depth 1 https://github.com/mechubsec/fwskillsshare.git
 cd fwskillsshare
 ./install.sh
 ```
@@ -58,7 +58,7 @@ The agent follows [Agent-guided install](./guides/agent-install.md).
 
 ## Reference
 
-**35 skills** across five families, all model-invoked. Call one explicitly with `/srx-nat` (Claude Code, Hermes) or `$srx-nat` (Codex). Versions: v0.x is a draft; v1.0.0 and later has been validated at least once ([details](./CONTRIBUTING.md#skill-versions-and-drafts)). Longer notes on the compliance and SRX playbooks are in [SKILLS.md](./SKILLS.md).
+**38 skills** across five families, all model-invoked. Call one explicitly with `/srx-nat` (Claude Code, Hermes) or `$srx-nat` (Codex). Versions: v0.x is a draft; v1.0.0 and later has been validated at least once ([details](./CONTRIBUTING.md#skill-versions-and-drafts)). Longer notes on the compliance and SRX playbooks are in [SKILLS.md](./SKILLS.md).
 
 ### Config parsers
 
@@ -79,7 +79,7 @@ Junos commands, design guidance, verification and troubleshooting.
 | Skill | Version | What it does |
 |---|---|---|
 | [srx-initial-setup](./skills/srx-initial-setup/SKILL.md) | 1.4.3 | First-time bring-up of a new or factory-reset SRX |
-| [srx-policy](./skills/srx-policy/SKILL.md) | 1.3.5 | Security policy, AppID/AppFW, web filtering, SecIntel, hit counts |
+| [srx-policy](./skills/srx-policy/SKILL.md) | 1.4.0 | Security policy, AppID/AppFW, web filtering, SecIntel, hit counts |
 | [srx-nat](./skills/srx-nat/SKILL.md) | 1.1.7 | Source, destination, static NAT, NAT64, CGN, hairpin, proxy ARP |
 | [srx-ips](./skills/srx-ips/SKILL.md) | 0.1.8 draft | IDP detection triage and custom signatures via a Junos MCP server |
 | [srx-mnha](./skills/srx-mnha/SKILL.md) | 1.4.0 | Multi-Node High Availability design and troubleshooting |
@@ -87,8 +87,10 @@ Junos commands, design guidance, verification and troubleshooting.
 | [srx-cluster-to-mnha](./skills/srx-cluster-to-mnha/SKILL.md) | 1.0.5 | Convert a chassis-cluster config to MNHA (offline) |
 | [srx-mnha-ipsec-builder](./skills/srx-mnha-ipsec-builder/SKILL.md) | 0.1.7 draft | Route-based IPsec from an MNHA hub to a spoke |
 | [srx-inline-ipsec](./skills/srx-inline-ipsec/SKILL.md) | 0.1.0 draft | SRX4700 inline IPsec, IPsec-in-IPsec, IPsec over MACsec |
+| [srx-remote-access-ikev2](./skills/srx-remote-access-ikev2/SKILL.md) | 0.1.0 draft | Native IKEv2 (Android) and Juniper Secure Connect remote access |
+| [srx-sse-ipsec-link](./skills/srx-sse-ipsec-link/SKILL.md) | 0.1.0 draft | Resilient IPsec from an SRX to HPE SSE POPs: DPD, dual tunnels, fail-open |
 | [srx-advpn](./skills/srx-advpn/SKILL.md) | 1.1.6 | ADVPN spoke-to-spoke shortcuts |
-| [srx-autovpn-full-tunnel](./skills/srx-autovpn-full-tunnel/SKILL.md) | 1.2.0 | AutoVPN hub-and-spoke full-tunnel backhaul |
+| [srx-autovpn-full-tunnel](./skills/srx-autovpn-full-tunnel/SKILL.md) | 1.2.1 | AutoVPN hub-and-spoke full-tunnel backhaul |
 | [srx-ipsec-hub-spoke](./skills/srx-ipsec-hub-spoke/SKILL.md) | 1.0.6 | Static route-based IPsec hub-and-spoke |
 | [srx-chassis-cluster-proxmox](./skills/srx-chassis-cluster-proxmox/SKILL.md) | 1.2.2 | Chassis cluster with nodes as Proxmox VE guests |
 | [srx-mpls-in-flow](./skills/srx-mpls-in-flow/SKILL.md) | 1.0.8 | MPLS L3VPN in flow mode (secure PE/CPE) |
@@ -129,10 +131,11 @@ Install with `--family deployment`.
 | [sd-onprem-proxmox-deploy](./skills/sd-onprem-proxmox-deploy/SKILL.md) | 1.2.3 | Juniper Security Director On-Prem on Proxmox VE |
 | [clearpass-proxmox-deploy](./skills/clearpass-proxmox-deploy/SKILL.md) | 0.2.6 draft | HPE Aruba ClearPass Policy Manager 6.14 on Proxmox VE |
 | [csrx-proxmox-deploy](./skills/csrx-proxmox-deploy/SKILL.md) | 0.1.4 draft | Juniper cSRX as a Docker workload on a Proxmox VE guest |
+| [vsrx-kvm-deploy](./skills/vsrx-kvm-deploy/SKILL.md) | 0.1.0 draft | Juniper vSRX on generic Linux KVM and HPE hypervisor hosts |
 
 ## Quality and Review
 
-26 of the 35 packages have passed independent technical review. The exceptions are `parsing-firepower-configs`, `srx-syslog-logging`, `srx-cluster-to-mnha`, `srx-ips`, `srx-mnha-builder`, `srx-mnha-ipsec-builder`, `srx-inline-ipsec`, `clearpass-proxmox-deploy`, and `csrx-proxmox-deploy`. Review rounds and live-device runs are in [QUALITY.md](./QUALITY.md).
+26 of the 38 packages have passed independent technical review. The exceptions are `parsing-firepower-configs`, `srx-syslog-logging`, `srx-cluster-to-mnha`, `srx-ips`, `srx-mnha-builder`, `srx-mnha-ipsec-builder`, `srx-inline-ipsec`, `srx-remote-access-ikev2`, `srx-sse-ipsec-link`, `clearpass-proxmox-deploy`, `csrx-proxmox-deploy`, and `vsrx-kvm-deploy`. Review rounds and live-device runs are in [QUALITY.md](./QUALITY.md).
 
 These are research, operational and assessment-support skills, not certified products. Check their output against current vendor documentation, live device behavior and, for compliance work, a qualified assessor.
 

@@ -14,6 +14,7 @@
   <img alt="Xbox One and Series S in Developer Mode" src="https://img.shields.io/badge/Xbox%20One%20%7C%20Series%20S-Developer%20Mode-107c10">
   <img alt="GPU: OpenCL, Direct3D 12 or Vulkan, optional" src="https://img.shields.io/badge/GPU-OpenCL%20%7C%20Direct3D%2012%20%7C%20Vulkan%2C%20optional-f5a05a">
   <a href="#lfm3-audio-2b-speech-input-and-output-experimental"><img alt="Speech in and out with LFM3-Audio" src="https://img.shields.io/badge/speech-LFM3--Audio%20in%20%26%20out-14b8a6"></a>
+  <a href="#lfm3-omni-2b-sees-hears-and-speaks-experimental"><img alt="LFM3-Omni-2B: sees, hears and speaks (experimental)" src="https://img.shields.io/badge/omni-LFM3--Omni%20sees%2C%20hears%20%26%20speaks-f43f5e"></a>
   <a href="#d1-2b-decisions-experimental"><img alt="d1-2B decisions (experimental)" src="https://img.shields.io/badge/decisions-d1--2B%20%28experimental%29-0ea5e9"></a>
   <a href="#qwen36-35b-a3b-experimental"><img alt="Qwen3.6-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen3.6--35B--A3B%20%28experimental%29-6366f1"></a>
   <a href="#qwen4-35b-a3b-experimental"><img alt="Qwen4-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen4--35B--A3B%20%28experimental%29-4f46e5"></a>
@@ -39,8 +40,8 @@
 | **About 1.9× faster than llama.cpp** | 17–22 tok/s against 11 tok/s with CUDA, on the same laptop and model ([head-to-head](#head-to-head-with-llamacpp-v04-2026-10-24)) |
 | **Runs a 13.5 GB model on 16 GB of RAM** | experts stream from disk, the hot ones live in a 4 GB GPU |
 | **Agents included** | Pandora in the browser, and a terminal agent that runs commands, fixes code and checks its own work |
-| **Hears and speaks** | with LFM3-Audio-2B: transcription and translation in 18 languages, streamed speech (WAV, PCM, MP3) and voice conversations on the `/talk` page ([speech](#lfm3-audio-2b-speech-input-and-output-experimental)) |
-| **Decides** | with d1-2B: typed answers about a text, a JSON record or a photo, each with its probability, in one pass and about a second; try them on the `/decide` page ([d1-2B](#d1-2b-decisions-experimental)) |
+| **Hears and speaks** | with LFM3-Audio-2B: transcription and translation in 18 languages, streamed speech (WAV, PCM, MP3) and voice conversations on the `/talk` page ([speech](#lfm3-audio-2b-speech-input-and-output-experimental)); with LFM3-Omni-2B it also sees pictures and videos, and talks in its own voice in 18 languages ([omni](#lfm3-omni-2b-sees-hears-and-speaks-experimental)) |
+| **Decides** | with d1-2B: typed answers about a text, a JSON record, a photo or a video, each with its probability, in one pass and about a second; with d1-Omni-2B also about a recording, and to spoken questions; try them on the `/decide` page ([d1-2B](#d1-2b-decisions-experimental), [d1-Omni-2B](#d1-omni-2b-decisions-that-also-hear-experimental)) |
 | **Runs on an Xbox** | an OpenAI-compatible server for your home network, on the console's GPU: on an Xbox One S 29.5 tok/s generation with LFM3-1.7B, on an Xbox Series S (experimental) 64-90 tok/s with LFM3-Audio-2B; you talk to it through the controller's headset ([Xbox One and Series S](#xbox-one-and-series-s)) |
 
 Pithos is an inference engine written from scratch in C11 with **no dependencies**: no external
@@ -51,11 +52,14 @@ are validated too: [LFM2.5-8B-A1B](#lfm25-8b-a1b-the-middle-ground), a mixture o
 in 8 GB of RAM (about 25 tokens per second on the CPU alone), and the small
 [LFM3-1.7B](#lfm3-17b-small-and-fast): about 83 tokens per second with the GPU, 25 on the CPU alone.
 [LFM3-Audio-2B](#lfm3-audio-2b-speech-input-and-output-experimental) (experimental) adds speech: it
-transcribes, translates, speaks and holds voice conversations. Two models of other families run too,
+transcribes, translates, speaks and holds voice conversations, and
+[LFM3-Omni-2B](#lfm3-omni-2b-sees-hears-and-speaks-experimental) (experimental) also sees pictures and
+videos. Two models of other families run too,
 as experimental: [Qwen3.6-35B-A3B](#qwen36-35b-a3b-experimental), the largest, and
 [Inkling 2 Mini](#inkling-2-mini-experimental), a looped mixture of experts. And
 [d1-2B](#d1-2b-decisions-experimental) (experimental), Liquid AI's decision model, answers typed
-questions about a text, a JSON value or a picture in one pass, each with its probabilities.
+questions about a text, a JSON value or a picture in one pass, each with its probabilities;
+[d1-Omni-2B](#d1-omni-2b-decisions-that-also-hear-experimental) also hears recordings and spoken questions.
 
 **Pithos** is the engine and the server (in the myth, the *pithos* is Pandora's jar: it holds the
 model). **Pandora** is the agent in the web interface.
@@ -163,7 +167,8 @@ Three models are validated, and Qwen3.6, Inkling 2 Mini and Qwen4 are experiment
 
 For speech, [LFM3-Audio-2B](#lfm3-audio-2b-speech-input-and-output-experimental) (experimental,
 1.2 GiB with its audio projector, 4 GB of RAM) transcribes, translates, speaks and holds voice
-conversations.
+conversations; [LFM3-Omni-2B](#lfm3-omni-2b-sees-hears-and-speaks-experimental) (experimental, 1.9 GiB
+with its projector) does the same and also sees pictures and videos.
 
 Pithos uses by default the file **`LFM2.5-24B-A2B-Q4_K_M.gguf`** from Liquid AI's public repository
 [LiquidAI/LFM2.5-24B-A2B-GGUF](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF). No account
@@ -376,6 +381,77 @@ one. On test recordings in English and Italian (16, 22 and 44.1 kHz, up to a min
 transcriptions are the same as llama.cpp's on the CPU, OpenCL and Vulkan, and what Pithos says is
 transcribed back word for word.
 
+### LFM3-Omni-2B: sees, hears and speaks (experimental)
+[LiquidAI/LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B) is LFM3-Audio with eyes: one
+model that reads text, pictures, videos and speech, and answers in text or in speech. Everything in
+the [LFM3-Audio section](#lfm3-audio-2b-speech-input-and-output-experimental) works the same way
+(transcription, translation, `--tts`, spoken answers and `/talk`), and a message may also carry
+pictures and videos:
+
+```json
+{"messages": [{"role": "user", "content": [
+   {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,..."}},
+   {"type": "video", "frames": ["data:image/jpeg;base64,...", "..."], "fps": 2},
+   {"type": "input_audio", "input_audio": {"data": "<base64 WAV>", "format": "wav"}},
+   {"type": "text", "text": "What do you see and hear?"}]}]}
+```
+
+- Pictures are OpenAI's `image_url` parts with a data URL (PNG or JPEG), read at their own size up
+  to 2 megapixels (2,048 tokens), as the model's processor reads them. From the command line,
+  `--image photo.jpg` (up to 8).
+- Videos are their frames, in the format of the [d1 models](#d1-2b-decisions-experimental): 2 a
+  second, at most 384, each pair of frames after its time. The soundtrack is not heard; it can go
+  along as a separate `input_audio` part.
+- In Pandora an attach button, shown when the model sees, takes pictures and videos (the browser
+  takes a video's frames: 2 a second, at most 64, 512 pixels across). They stay in the page: a
+  saved conversation keeps their names only.
+- On `/talk` the model answers in its own voice in all 18 languages of its speech, Italian
+  included, where LFM3-Audio speaks English only, and it uses tools while it answers: the time, a
+  calculation, a web search, a page, the workspace's files (the tools that need no confirmation;
+  Settings turns them off). The page runs its calls and sends the results back, up to 3 steps a
+  turn, then the model says its answer. Asked the time, it checks it and says it about 7 s after
+  the question; a web search with the pages it opens takes much longer.
+- Over the API, a spoken answer (`"modalities": ["text", "audio"]`) with `tools` leaves the model
+  its first token, as the model card does: a tool call ends the answer with `finish_reason`
+  `tool_calls`, otherwise it speaks.
+- The model does not reason: every answer opens with the template's empty `<think></think>`.
+
+```
+build/pithos -m models/LFM3-Omni-2B-Q4_K_M.gguf --image photo.jpg -p "Describe this picture."
+build/pithos -m models/LFM3-Omni-2B-Q4_K_M.gguf --audio speech.wav -s "Perform ASR in English."
+build/pithos -m models/LFM3-Omni-2B-Q4_K_M.gguf --audio speech.wav -s "Please translate the following spoken Italian into English text."
+build/pithos -m models/LFM3-Omni-2B-Q4_K_M.gguf --tts "Ciao a tutti!" --tts-lang it -o ciao.wav
+build/pithos -m models/LFM3-Omni-2B-Q4_K_M.gguf --server      # Pandora with pictures and videos, /talk
+```
+
+`bash build.sh --download-model=lfm3-omni-2b` fetches the model and its projector
+`mmproj-LFM3-Omni-2B-F16.gguf` (1.1 GB and 0.95 GB, license LFM1.0): one file holds the vision
+encoder, the audio encoder and the speech decoder. Use the F16 projector, as with the d1 models: the
+quantized ones read pictures less precisely. The speech is sampled as the model card says
+(temperature 0.4, a penalty of 1.2 on the codes of the last 64 frames), read from the projector.
+
+| LFM3-Omni-2B Q4_K_M on the reference laptop | Vulkan (default here) | CPU only (`--gpu off`) |
+|---|---:|---:|
+| an 11-second recording transcribed | 1.6 s | 4.9 s |
+| a 640 x 480 picture described in a sentence | 3.2 s | 11.8 s |
+| speech synthesis | 1.7–2.4 times real time | 1.0 times real time |
+| generation | 58–77 tok/s | 22–24 tok/s |
+
+Spoken answers in the `/talk` style start 0.7 s after the request with Vulkan. Validated:
+the prompts of 7 conversations (text, several turns, a picture, two videos, a recording, all of
+them together) are the same tokens as those of Liquid's processor, every picture, frame pair and
+clip expanded alike; the template gives the same text as the Jinja one in the 18 cases of
+`tests/test_server.py`; llama.cpp b12179 with the same files gives the same picture description
+and the same transcription; what the model says is transcribed back word for word (English and
+Italian, synthesized and spoken answers). Its encoders are those of d1-Omni-2B, checked against
+Liquid's float32 ones. Not compared with Liquid's own Python code: its 4.3 GB weights were not
+run.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `LFM3-Omni-2B-Q4_K_M.gguf` | 1,099,630,080 | `9f8d30e9d4fd7a9349d586e077988229b3ca0a0e4ad730897563d1eccc9893e2` |
+| `mmproj-LFM3-Omni-2B-F16.gguf` | 949,841,248 | `361bc95192c7d9156b566fcd4e48930363b78218e493fb1be607456bd51586e3` |
+
 ### Qwen3.6-35B-A3B (experimental)
 [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) is the largest model Pithos runs:
 35 billion parameters, 256 experts of which 8 (plus a shared one) work on each token, about 3 billion
@@ -581,6 +657,16 @@ questions are read together after their state, as the model was trained (`--set-
 `"set_size"` in the request; 1: each question in its own pass, as llama.cpp reads them). The model is
 not meant for questions that need knowledge the state does not hold.
 
+**Videos** go in `files` as their frames, `{"type": "video", "frames": ["data:image/jpeg;base64,...",
+...], "fps": 30}`: PNG or JPEG pictures of one size and the rate they were taken at (from the command
+line, also file paths). Pithos has no video decoder. It picks the frames as Liquid's processor does,
+2 a second evenly over the clip (at least 4; at most 768, 384 for d1-Omni-2B), and reads them in
+pairs: each pair is one picture's worth of tokens after its time (`<1.2 seconds>`). Frames are not
+capped like pictures, so a long or large video takes many tokens: 80 per second at 320 x 240. On the
+`/decide` page a **Videos** card takes video files (MP4, WebM and whatever else the browser plays)
+and takes their frames in the browser, 2 a second (at most 64, 512 pixels across); the soundtrack
+is not heard.
+
 `bash build.sh --download-model=d1-2b` fetches both files (1.1 GB and 0.4 GB, license LFM1.0). On a
 discrete NVIDIA GPU the whole pass runs on Vulkan, the vision encoder too:
 
@@ -596,12 +682,70 @@ a box edge 2.8% of the picture off and estimates over 100+ values, whose 10% and
 the 4-bit weights (the distributions agree within 0.05); probabilities within 0.011 of llama.cpp's.
 The pictures decode and resize to the same pixels as Python's (PIL and torchvision), the vision
 encoder's outputs are within 1e-5 of Liquid's float32 ones, and the value parser gives the same
-results as Liquid's `parsing.py` on 52,000 test cases.
+results as Liquid's `parsing.py` on 52,000 test cases. Videos (a square crossing the frame, a light
+changing color, an odd number of frames) give the same tokens as Liquid's code, with the vision
+encoder's outputs for each frame pair within 1e-6 of its float32 ones, and the same answers except
+one estimate's 10% point (the 4-bit weights again).
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
 | `d1-2B-Q4_K_M.gguf` | 1,099,629,888 | `adca5789ad30ae6027e8e936749bb9f19673097492ab26fa1c5b69643ca50b4b` |
 | `mmproj-d1-2B-F16.gguf` | 378,995,744 | `c54d0c0cc66c7e5b6b516204cab556e41d1da9e9cd970245a57d7b509af68ab3` |
+
+### d1-Omni-2B: decisions that also hear (experimental)
+[LiquidAI/d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) is d1-2B with ears: built on
+LFM3-Omni-2B, it answers the same questions, in the same format, about a state that may also hold
+**recordings**, and a question may be **spoken** instead of written. Everything in the
+[d1-2B section](#d1-2b-decisions-experimental) applies; a recording is one more input:
+
+```json
+{"state": null,
+ "files": ["data:audio/wav;base64,..."],
+ "questions": {
+   "beeps":  {"type": "number", "instructions": "How many beeps are there?", "range": [0, 10], "step": 1},
+   "speech": {"type": "noul", "instructions": "Does someone speak in the recording?"},
+   "refund": {"type": "noul", "instructions": {"type": "input_audio", "input_audio": {"data": "<base64 WAV>", "format": "wav"}}}}}
+```
+
+- `files` holds the recordings as WAV data URLs (any sample rate, mono or stereo); they follow the
+  pictures at the head of the state. From the command line (`--decide`) they can also be file paths.
+- A spoken question has a clip as its `instructions`: an `input_audio` part as above (llama-server's
+  form), or `{"type": "audio", "path": "question.wav"}` from the command line (Liquid's form).
+- On the `/decide` page an **Audio** card takes files (WAV, MP3 and whatever else the browser
+  decodes, converted to WAV in the page) or records from the microphone, and each question has a
+  microphone button to speak it. The browser lends the microphone only to pages on `localhost` or
+  https.
+
+```
+build/pithos -m models/d1-Omni-2B-Q8_0.gguf --decide request.json
+build/pithos -m models/d1-Omni-2B-Q8_0.gguf --server     # POST /v1/systemone, and the /decide page
+```
+
+`bash build.sh --download-model=d1-omni-2b` fetches the model and its projector
+`mmproj-d1-Omni-2B-F16.gguf` (1.8 GB and 0.6 GB, license LFM1.0): one file holds both the vision
+encoder and the audio encoder. It is the Q8_0 file, as Liquid advises for numbers and boxes (the
+4-bit ones move them). Without recordings, d1-2B stays the better choice: Liquid finds it stronger on
+text and single boxes, and better calibrated.
+
+| d1-Omni-2B Q8_0 on the reference laptop | Vulkan (default here) | CPU only (`--gpu off`) |
+|---|---:|---:|
+| 6 questions over a text (288 tokens) | 0.9–1.0 s | 4.6–5.6 s |
+| an 11-second recording and 3 questions | 1.2 s | 5.1–5.2 s |
+| 3 questions, 2 of them spoken, over a text | 0.8 s | 3.7 s |
+| a 4-second 320 x 240 video (8 frames) and 3 questions | 3.6–3.8 s | 17.4–17.7 s |
+
+Validated against Liquid's own Python code (bf16) on a text, beeps, a speech, a spoken complaint,
+spoken questions, a picture and three videos (one before a recording): the same tokens for every
+request (so the same number of audio tokens, the same frame times and the same markup), the same
+answers to every question (choices, texts and their spans, numbers, boxes), probabilities within
+0.01 (0.02 with videos); the vision encoder's outputs for a frame pair are within 1e-5 of Liquid's
+float32 ones. The model's calibration tables are read from its GGUF file. Videos follow the d1-2B
+rules above.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `d1-Omni-2B-Q8_0.gguf` | 1,846,242,656 | `a8c0c2ecddd5276b3301c1065f0a65b6146ac237864e6efdf778d70815160d53` |
+| `mmproj-d1-Omni-2B-F16.gguf` | 609,957,216 | `ffc2468cac34eef9a3753ec56aab9de5b5a296b785bed778a0501539117e5967` |
 
 ## Results
 
@@ -1191,6 +1335,8 @@ dependency-free HTTP server (Winsock / POSIX sockets) with:
   - multi-turn conversations saved in the browser;
   - streaming answers with Markdown (tables, code with a Copy button) and a collapsible reasoning section;
   - a reasoning level selector next to the message box (High, Medium, Low, Off);
+  - with [LFM3-Omni](#lfm3-omni-2b-sees-hears-and-speaks-experimental), an attach button for pictures and
+    videos, which stay in the page (a saved conversation keeps their names);
   - with [LFM3-Audio](#lfm3-audio-2b-speech-input-and-output-experimental), a microphone button for dictation:
     speak, click again, and the transcription lands in the message box to check before sending
     (browsers allow the microphone on `localhost` or https only);
@@ -1207,9 +1353,10 @@ dependency-free HTTP server (Winsock / POSIX sockets) with:
     `tools` / `tool_calls`, `stop`, `stream_options.include_usage` and
     `chat_template_kwargs.preserve_thinking`, the reasoning controls described below;
   - `POST /v1/completions` and `GET /v1/models`;
-  - with a decision model ([d1-2B](#d1-2b-decisions-experimental)), `POST /v1/systemone` instead of
-    the chat endpoints: named questions over a state and its pictures, llama-server's format; `GET /props`
-    says `"decision": true` (and `modalities.vision` when the vision projector is loaded);
+  - with a decision model ([d1-2B](#d1-2b-decisions-experimental), [d1-Omni-2B](#d1-omni-2b-decisions-that-also-hear-experimental)),
+    `POST /v1/systemone` instead of the chat endpoints: named questions over a state, its pictures,
+    videos (as frames) and (d1-Omni) recordings, llama-server's format; `GET /props` says `"decision": true` (and
+    `modalities.vision` and `modalities.audio` when the projector is loaded);
   - like llama-server, also `GET /health`, `GET /props`, `POST /tokenize`, `POST /apply-template`
     and the `timings` / `prompt_progress` fields (`return_progress: true`);
   - with [LFM3-Audio](#lfm3-audio-2b-speech-input-and-output-experimental) and its projector next to it, speech:
@@ -1218,7 +1365,10 @@ dependency-free HTTP server (Winsock / POSIX sockets) with:
     `verbose_json`, `temperature`); `POST /v1/audio/translations` (the same fields: the speech as
     English text; `language`, optional, names the language spoken); `POST /v1/audio/speech`
     (`input`, `voice` `female` or `male`, `language`, `response_format` `wav`, `pcm` or `mp3`,
-    `stream_format` `audio` or `sse`). `GET /props` says so under `modalities`.
+    `stream_format` `audio` or `sse`). `GET /props` says so under `modalities`, and names the
+    languages of the model's own spoken answers (`voice_languages`);
+  - with [LFM3-Omni](#lfm3-omni-2b-sees-hears-and-speaks-experimental), also `image_url` parts (data URLs)
+    and video parts (`{"type": "video", "frames": [...], "fps": N}`) in chat messages;
 
     The speech streams: a `pcm` or `mp3` body grows as it is generated, so a player starts about
     half a second after the request instead of after the whole text; with `"stream_format": "sse"`
@@ -1405,155 +1555,4 @@ The format is the same one used by Claude Desktop and other MCP clients:
 
 | Field | Meaning |
 |---|---|
-| key (`myserver`) | server name; its tools appear to the model as `myserver__toolname` |
-| `command` | program to start: `npx` (Node.js), `uvx` (Python, from [uv](https://docs.astral.sh/uv/)), `python`, or any executable |
-| `args` | command-line arguments; relative paths are resolved from the folder Pithos runs in |
-| `env` | extra environment variables for that server only (optional) |
-| `disabled` | `true` keeps the entry without starting it (optional) |
-
-How it works:
-- **Starting:** each server is started as a child process and talks JSON-RPC over stdin/stdout (the
-  stdio transport). Remote HTTP servers are not supported yet.
-- **Tools:** the server's tools are added to the agent's list, and they can be switched on and off one
-  by one in the web interface.
-- **Confirmation:** tools that declare `readOnlyHint` run without asking; all the others ask for
-  confirmation.
-- **Shutdown:** the servers stop together with Pithos, including the processes they start themselves
-  (`npx` → `node`). Windows uses a job object, Linux a process group.
-
-Checking a configuration without loading the model:
-
-```
-build\pithos.exe --tools-list                          lists built-in and MCP tools, with each server's state
-build\pithos.exe --tool myserver__toolname "{\"arg\": 1}"   calls one tool and prints the result
-```
-
-Over HTTP: `GET /v1/tools` returns the list in the OpenAI `tools` format plus the MCP server state,
-and `POST /v1/tools/call` takes `{"name", "arguments"}`.
-
-To write your own server, `tests/mcp_test_server.py` is a minimal one in plain Python (no SDK), and
-`tests/mcp_test.json` shows how to load it. Ready-made servers are listed in the
-[official MCP registry](https://registry.modelcontextprotocol.io) and in the
-[reference servers repository](https://github.com/modelcontextprotocol/servers).
-
-**Security.** A local MCP server runs with your user's permissions, and its tool descriptions and
-results go straight into the model's context.
-- Prefer official or well-known servers.
-- Pin an exact version (`@1.2.3`, `==1.2.3`) instead of always pulling the latest one.
-- Check the package's security advisories before updating.
-- Give file-system servers a single folder, not your whole home.
-- Do not leave test or debug servers running while secrets are in the environment: some of them
-  can read environment variables back to the model.
-
-### Coding agents: opencode
-[opencode](https://opencode.ai) works with the server as it is, through its OpenAI-compatible
-provider: streaming, tool calls and prompt reuse. The folder `opencode/` has a ready-made
-configuration. Install opencode once (`npm install -g opencode-ai`, which needs Node.js), then:
-
-1. **Start the server** with a 32k context, from the Pithos folder, and leave its terminal open.
-   `--reasoning low` keeps each step of a reasoning model short.
-
-   ```
-   build\pithos.exe -m models\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --server --ctx 32768 --reasoning low
-   ```
-
-   On Linux: `build/pithos -m models/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --server --ctx 32768 --reasoning low`.
-   The server is ready when it prints `Press Ctrl+C to stop.`
-2. **Copy the two files into your project folder**, in a second terminal, from the Pithos folder:
-
-   ```
-   copy opencode\opencode.json, opencode\pithos-prompt.txt C:\path\to\your\project
-   ```
-
-   That is PowerShell; on Linux: `cp opencode/opencode.json opencode/pithos-prompt.txt ~/path/to/your/project/`.
-
-   They expect the server on port 8080: with `--port`, change `baseURL` in `opencode.json` too.
-3. **Run opencode in the project folder:** `cd` into it and run `opencode`, then type the
-   task. For a single task without the interface: `opencode run "fix the failing test"`.
-
-The configuration replaces opencode's own instructions with the short ones in `pithos-prompt.txt`
-and turns off four tools a local model does not need (`todowrite`, `task`, `skill`, `webfetch`).
-The prompt drops from about 17,000 tokens to about 4,600, and the first step of a session takes
-about 2 minutes instead of 7 on a laptop. The rest (reading, editing, `bash`, `glob`, `grep`) stays.
-Later steps only process what is new, and a new session, even after a server restart, reuses the
-instructions and the tools ([Prompt reuse](#prompt-reuse)).
-
-Tested with opencode 1.14.25 on the reference laptop (6-core CPU, 16 GB, 4 GB laptop GPU, Vulkan):
-
-| Model | Task | Result |
-|---|---|---|
-| **[Qwen4-35B-A3B](#qwen4-35b-a3b-experimental)** UD-IQ2_XXS | fix a bug in a function | fixed with opencode's `edit` and checked by running it: 3.5 min |
-| | add a function and its tests (`unittest`), run them | done, 7 tests pass: 2 min |
-| | add a function, after a server restart | done and checked: 1 min (4,551 of 4,584 tokens reused from disk) |
-| [Inkling 2 Mini](#inkling-2-mini-experimental) UD-IQ1_M | fix a bug in a function | fixed through `bash` and `sed` instead of `edit`; the first step took 4 min |
-| LFM2.5-8B-A1B | fix a bug in a function | not fixed: wrong argument names in the tool calls |
-
-Qwen4 is the one to use: it calls the tools correctly, reads before it edits and checks its work.
-Without the configuration, opencode's own instructions work too, only slower (Qwen4: 8.5 min for
-the first task).
-
-### Prompt reuse
-The model is hybrid. The KV cache of the 10 attention layers can be cut at any point, but the state
-of the 30 convolution layers is recurrent, and going back needs a copy of it (480 KB) taken at that
-point. So the server keeps the token sequence that is in the context and a **checkpoint of the
-recurrent state at the start of every message**. Each request restarts from the longest common
-checkpoint and only processes the rest:
-
-- **New turn of a chat:** only the new message is processed, e.g. 4–25 tokens instead of 100–200.
-- **Regenerate or edit the last message:** processing restarts from the previous message.
-- **While you read an answer:** the context is rewritten the way the template presents past turns
-  (without reasoning), so the next turn matches exactly.
-- **On disk:** conversations are saved to `MODEL.gguf.pithos-cache/` (KV + checkpoints,
-  ~20 KB per token) and reloaded when a request continues one. This works after a server restart
-  too, and when switching between chats.
-  - A file always keeps the checkpoint where the first user message starts (after the system
-    prompt and the tools, shared by every conversation of an agent) and the last one, so a new
-    conversation reuses that prefix after a restart too. A request that adds fewer than 64 tokens to a stored conversation
-    (such as the agent warm-up) writes no new file.
-  - `--cache-mb` sets the budget (default 4 GB); the least recent conversations are deleted first.
-  - `--no-cache` keeps reuse in memory only.
-
-## Usage
-
-| Option | Effect |
-|---|---|
-| `-m PATH` | GGUF file. Without it: `models/LFM2.5-24B-A2B-Q4_K_M.gguf` if present, otherwise the only `.gguf` in `models/`; with several, Pithos lists them. Also looked up in `../models` and `../../models` |
-| `-p TEXT` / `-f FILE` | single prompt with the model's chat template |
-| `-i` | interactive chat (default without a prompt). Commands `/reset`, `/exit` |
-| `-s TEXT` | system prompt |
-| `--audio FILE` | a WAV file the model hears before the prompt (LFM3-Audio); without `-p`, the audio alone is the message |
-| `--mmproj FILE` | the audio or vision projector (default: `mmproj-<model name>*.gguf` next to the model) |
-| `--decide FILE` | a decision model ([d1-2B](#d1-2b-decisions-experimental)): answer the request in FILE (JSON: `state`, `images`, `questions`) |
-| `--set-size N` | decision models: questions read together after their state (default 16; 1: one a pass) |
-| `--tts TEXT`, `-o FILE` | speak TEXT into a 24 kHz WAV file (LFM3-Audio; default `speech.wav`) |
-| `--tts-voice V`, `--tts-lang L`, `--tts-temp F` | `female` (default) or `male`; the language as an ISO code (`en`, `it`, `fr`, ...); the temperature of the speech codes (default 1.0) |
-| `--raw` | plain text completion without the template |
-| `-n N` | max tokens per answer (default 4096, reasoning included) |
-| `-c N` | context in tokens (default 8192, max 131072) |
-| `-t N` | threads (default: physical cores) |
-| `-b N` | prompt-processing batch (default 64; 256 when OpenCL alone takes the prompt on a dedicated GPU) |
-| `--temp --top-k --top-p --min-p --repeat-penalty --seed` | sampling (defaults from the model card: 0.1 / 50 / 1.05) |
-| `--reasoning R` | reasoning level: `high` (default), `medium`, `low`, `off`, or a budget in tokens (on the server, `off` with the LFM2.5 models: up to 128 tokens) |
-| `--hide-think` | do not print the reasoning (`<think>…</think>`) |
-| `--keep-think` | keep the reasoning of past turns in the context |
-| `--gpu B` | the GPU backend: `auto` (default), `off`, `vulkan`, `d3d12`, `opencl`, `opencl+vulkan`, `opencl+d3d12` ([Choosing the GPU](#choosing-the-gpu)) |
-| `--cpu` | CPU only (same as `--gpu off`) |
-| `--gpu-device N` | device N of the `--gpu` backend, integrated GPUs too (numbers from `--list-gpus`; in a combination, the OpenCL device) |
-| `--list-gpus` | list the OpenCL, Direct3D 12 and Vulkan devices |
-| `--gpu-mem MB` | OpenCL: VRAM budget (default: VRAM - 900 MB) |
-| `--no-gpu-dense` | OpenCL: in generation, use the GPU only for experts (attention, convolutions and output on the CPU) |
-| `--no-gpu`, `--d3d12`, `--vulkan`, `--vulkan-device N` | the options before `--gpu`, still accepted with their old meaning ([Choosing the GPU](#choosing-the-gpu)) |
-| `--kernels K` | force the CPU kernels: `auto`, `scalar` or `avx` (the set for CPUs without AVX2) |
-| `--prefetch` / `--no-prefetch` | expert read-ahead (default: on when the model exceeds the free RAM) |
-| `--mlock` | try to lock the model in RAM |
-| `--stream-experts MB` | models with routed experts: at most MB of experts in memory, the others read from the file when a token needs them ([Memory and disk](#memory-and-disk-model-larger-than-ram)); ignored, with a note, for a model without experts |
-| `--bench [PP,TG]` | benchmark with a per-operation profile (the context grows to fit PP unless `--ctx` is given) |
-| `--ppl FILE` | perplexity with the same method as `llama-perplexity` |
-| `--tokenize TEXT` | print the token ids |
-| `--stats`, `-v` | detailed statistics |
-| `--server`, `--host`, `--port` | HTTP server (default 127.0.0.1:8080; `--host 0.0.0.0` for the local network) |
-| `--open` | open the web interface when the server is ready |
-| `--alias NAME`, `--api-key KEY` | model name in the API, key required on `/v1` |
-| `--cache-dir DIR`, `--cache-mb N`, `--no-cache` | prompt reuse on disk |
-| `--ui FILE` | serve an external HTML file instead of the embedded interface |
-| `--agent`, `--auto`, `--yolo` | terminal agent: safe mode, autonomous mode, auto
+| key (`myserver`) | server name; its tools appe

@@ -222,7 +222,7 @@ This repository combines five forms of knowledge:
 5. **Evals** — scenarios that test whether an AI agent applies the rules.
 
 Every C++ change also follows the [Core Guidelines applicability map](docs/agent/CORE_GUIDELINES.md)
-and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-040, including hardware-aware extreme performance engineering and [C++26 SIMD](docs/agent/performance/SIMD.md)):
+and the [performance engineering policy](docs/agent/PERFORMANCE.md) (PERF-001–PERF-041, including hardware-aware extreme performance engineering and [C++26 SIMD](docs/agent/performance/SIMD.md)):
 efficient defaults, measured optimization, safety-preserving decisions and
 regression evidence. The guide includes [visual models of data layout, SIMD, memory, and hardware ceilings](docs/agent/PERFORMANCE.md#extreme-performance-engineering-perf-009perf-035). See the [performance and guidelines evals](evals/core_guidelines_and_performance.md).
 
@@ -722,10 +722,9 @@ The reference implementation demonstrates and enforces:
 
 - C++26 as the primary path, with modern C++20+ policy for derived work.
 - C++ modules by default.
-- Minimal standard-library headers in global module fragments remain the
-  portable default. CMake 4.5+ enables an optional, non-experimental
-  `import std;` path only for verified toolchains; project `.cppm` modules
-  remain mandatory.
+- New projects start with [`import std;`](examples/import-std-starter/README.md)
+  on CMake 4.5+, Ninja and qualified toolchains. Required textual headers
+  remain allowed; project-owned `.cppm` modules remain mandatory.
 - Declaration in `.cppm` and non-trivial implementation in `.cpp`.
 - Dotted lowercase module identities and matching namespaces.
 - PascalCase enum-class enumerators and `m_`-prefixed private members.
@@ -834,7 +833,11 @@ The complete C++ syntax and identifier contract is documented in
 [`docs/agent/SYNTAX_AND_STYLE.md`](docs/agent/SYNTAX_AND_STYLE.md).
 Structured source layout, declaration spacing, module section layout and
 Doxygen formatting are required by
-[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-032).
+[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-004, SYN-017, SYN-024–SYN-033).
+See the [C++23 and C++26 tests](tests/systems_policy_tests.cpp) for compact
+states, grouped wire codes, checked flags, derived constants and octet rows.
+Review [instrumentation and benchmark evidence](docs/agent/PERFORMANCE.md)
+before reporting performance changes.
 Build `tools/source_audit` and run `cmake -DAUDIT=build/source-audit/aimcpp_source_audit -P scripts/check-format.cmake` for the formatting gate.
 Modern aggregate and domain modeling, meaningful defaults, designated
 initialization, semantic composition, lifetime and compile-time architectural
@@ -873,8 +876,8 @@ memory-safety guarantee.
 
 The reference build retains one deterministic architecture: project-owned
 modules plus minimal standard headers, with no UUID gates or delivery switches.
-CMake 4.5+ additionally supports opt-in `import std;` in separately approved,
-tested projects; see
+For new projects, copy the [import-first starter](examples/import-std-starter/README.md)
+and qualify the promised targets with
 [`IMPORT_STD_CMAKE45.md`](docs/agent/IMPORT_STD_CMAKE45.md).
 
 ```bash
@@ -930,11 +933,11 @@ secrets. See [`docs/MCP.md`](docs/MCP.md).
 
 ## Portability Notes
 
-- Project-owned modules use minimal standard headers in global module
-  fragments on every toolchain.
-- The default header-based build requires no standard-library module metadata
-  or experimental CMake gate. CMake 4.5 import-std builds still need a supported
-  installed compiler, standard library, and Ninja generator.
+- This repository's historical reference uses minimal standard headers in
+  global module fragments. New projects use the import-first starter.
+- Header-based compatibility builds do not need stdlib module metadata.
+  Import-first builds need a qualified compiler, standard library, SDK and
+  Ninja; neither path uses an experimental CMake gate.
 - Avoid `std::views::enumerate` in portable examples until the active standard
   library is verified to provide it.
 

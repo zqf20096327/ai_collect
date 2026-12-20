@@ -11,7 +11,7 @@ Production-oriented Python application for weather feature prediction and classi
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.12+
 - Dependencies in `requirements.txt`
 
 ## Install

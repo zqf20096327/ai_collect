@@ -1,8 +1,8 @@
 <div align="center">
 
-https://github.com/user-attachments/assets/99598ba5-b593-4502-bcd5-5cddd6102739
+[![Watch the Kiro v9 demo (70 seconds)](docs/media/poster.webp)](https://fruyorsan.github.io/Kiro/media/kiro-demo.mp4)
 
-<sub>68 seconds: the notch, live panels, seasonal effects, AI in the notch and the dock.</sub>
+<sub>70 seconds: the notch, live panels, seasonal effects, desktop widgets, AI in the notch and the dock.</sub>
 
 <br />
 
@@ -41,9 +41,9 @@ level and boosts the game instead of competing with it.
 
 </div>
 
-<img src="docs/screenshots/season-winter.webp" alt="Kiro over Red Dead Redemption 2: the notch at the top, the Control Center and the dock on top of the game" />
+<img src="docs/screenshots/desktop-hero.webp" alt="Kiro full-screen desktop with Snow &amp; Ice Control Center, dock, snowman and System, Clock, Weather and Focus widgets" />
 
-<div align="center"><sub>The notch, the Control Center and the dock over Red Dead Redemption 2, with the Snow &amp; Ice seasonal effect on the rim. Go fullscreen and it all steps aside at the OS level, so the game keeps its direct-to-screen flip.</sub></div>
+<div align="center"><sub>The Control Center notch, dock, snowman and System, Clock, Weather and Focus widgets over the desktop with the Snow &amp; Ice seasonal effect. Go fullscreen and it all steps aside at the OS level, so the game keeps its direct-to-screen flip.</sub></div>
 
 ## Why Kiro
 
@@ -76,10 +76,10 @@ out of the way the moment a game goes fullscreen.
 
 | What you get | How it works |
 | --- | --- |
-| **A notch that does things** | Music, a Control Center you arrange yourself, status, a calendar and a file shelf in one spring-animated island. |
+| **A notch that does things** | Music with animated synced lyrics, artist marquee and a pin button, a Control Center you arrange yourself, Keep Awake, power controls, status, a calendar and a file shelf in one spring-animated island. |
 | **A dock that replaces your taskbar** | Mirrors your real taskbar, same pinned apps and order, with real icons and names, and a dot on apps that want your attention. |
 | **Themes and seasons** | Solid, Frosted Glass, Liquid Glass or Material You; Snow &amp; Ice, Rain Ivy, Autumn or Blossom on every edge; nine colour presets, your own accent and your own mascot picture. |
-| **Ask AI from the notch** | Seven providers — Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek, Mistral — with up to four screenshots attached. The panel shows elapsed time and can be stopped at any moment. |
+| **Ask AI from the notch &amp; pet** | Seven providers — Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek, Mistral — from the notch or the cursor-following pet (with screen region snip and up to four screenshots attached). The panel shows elapsed time and can be stopped at any moment. |
 | **A calendar that knows your day** | Day, week, month and agenda views, plus real events from Google, iCloud, Outlook, Proton, Nextcloud or any ICS/CalDAV feed. |
 | **Native where it counts** | The tray opens the real Windows flyout, and Quit ends an app like Task Manager's End task. |
 | **Out of your way** | Fixed, Smart or Peek modes, and both stay hidden over fullscreen games. |
@@ -88,8 +88,9 @@ out of the way the moment a game goes fullscreen.
 | **Notes with pictures** | A small notebook in the dock: name a note, give it a colour, attach up to six pictures and export it as text. Pictures are downscaled so the notebook stays light. |
 | **Pictures in, PDF out** | Drop pictures on the notch and convert them to PDF, JPG, PNG, WebP or ICO. Several images merge into one PDF in the order you dropped them, and the same panel compresses heavy files. |
 | **Focus, without a timer app** | Pomodoro, guided breathing and a daily water intake tracker live in the notch: 25/5, 50/10 and 15/3 presets or your own, pause and restart, break alerts, 4-4-4, box and 4-7-8 breathing, and Do Not Disturb switched on for you while a session runs. |
+| **Desktop widgets** | Pin compact Clock, Weather, System, Media, Note, Water, Calendar, Pomodoro and Prayer Times widgets right onto your desktop, with lock, pin-on-top and theme matching. |
 | **Offline prayer times** | Optional status widget computed locally (Diyanet angles, no network or API key required) showing the next prayer time, with the full day's schedule on hover. |
-| **Startup greeting &amp; UI font** | Optional time-of-day greeting animation when the notch opens, plus a live interface font switcher (**Modern / Plus Jakarta Sans** or **Classic / Inter**) in Settings › General. |
+| **Startup greeting, mascot eyes &amp; UI font** | Optional time-of-day greeting animation when the notch opens, animated mascot eyes with a customizable colour picker in **Settings › Appearance**, plus a live interface font switcher (**Modern / Plus Jakarta Sans** or **Classic / Inter**) in Settings › General. |
 | **Automatic Performance Mode** | When a fullscreen game or app is in front, Kiro stops capturing previews/icons, slows background polling, disables blur and animation work, stops trimming memory, and hides its always-on-top windows at the OS level so the game keeps direct-to-screen flip. Everything returns on exit. |
 
 <div align="center"><sub>Kiro's core is free and open source. Optional premium themes and pets are sold as one-time purchases; sponsoring or a star keeps the weekly releases coming.</sub></div>
@@ -121,8 +122,8 @@ and brightness sliders. Screen corners and a UI &amp; font scale round it out.
 they shatter into shards and slowly grow back. **Rain Ivy** grows stems,
 dew and wet leaves. **Autumn** hangs leaves and berries. **Blossom** adds petals
 and closed buds. Free alongside them: **Aurora**, **Gilded**, **Black
-Eclipse** and **Solar Halo**; the store adds **Venom**, **Blood**, **Black
-Tentacles**, **Great Wave**, **Marble Ivy**, **RDR Frontier**, **Minecraft
+**Eclipse** and **Solar Halo**; the store adds **Toxic Vine**, **Blood**, **Black
+Tentacles**, **Great Wave**, **Marble Ivy**, **Wild Frontier**, **Pixel
 Lantern**, **Christmas**, **Wizarding**, **Mosaic**, **Onyx**, **Blush**, **Lotus**, **Autumn Deluxe (Maple)** and **Blossom Deluxe (Sakura)**. Each theme brings its own pet. **Automatic** follows the
 calendar month, or pin one effect, or turn the layer off. The effect is about
 twenty composited spans per window — no canvas, no timers, no per-frame React
@@ -141,13 +142,13 @@ Autumn, Blossom, Gilded, Black Eclipse, Solar Halo). The store adds fifteen more
 delivered as signed external `.kiropack` bundles — sold individually or as one
 lifetime bundle:
 
-- **Venom** — toxic green, spider pet
+- **Toxic Vine** — toxic green, spider pet
 - **Blood** — deep crimson, raven pet
 - **Black Tentacles** — dark violet, octopus pet
 - **Great Wave** — Hokusai ocean crest, crab pet
 - **Marble Ivy** — warm veined marble &amp; gold leaves, cat pet
-- **RDR Frontier** — Wild West sunset ridge, rolling tumbleweeds, Mustang horse pet
-- **Minecraft Lantern** — pixel vines &amp; warm glowing lanterns, bee pet
+- **Wild Frontier** — Wild West sunset ridge, rolling tumbleweeds, Mustang horse pet
+- **Pixel Lantern** — pixel vines &amp; warm glowing lanterns, bee pet
 - **Christmas** — pine garland, holly berries, fairy lights &amp; gingerbread/reindeer charms
 - **Wizarding** — midnight indigo, brass stars, glowing parchment &amp; owl/cat charms
 - **Mosaic** — bright white card feed, rounded photo tiles, heart reactions &amp; chat bubbles, photo-card buddy pet
@@ -237,9 +238,33 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 
 <div align="center">
 
+<img src="docs/screenshots/eyes-snow.webp" height="104" alt="Mascot eyes inside the idle notch with the Snow &amp; Ice theme" />
+<img src="docs/screenshots/eyes-minecraft.webp" height="104" alt="Winking mascot eyes with blush inside the notch with Pixel Lantern theme" />
+<img src="docs/screenshots/eyes-venom.webp" height="104" alt="Mascot eyes inside the idle notch with the Toxic Vine theme" />
+<img src="docs/screenshots/greeting-autumn.webp" height="104" alt="Startup greeting inside the notch with the Autumn Deluxe (Maple) garland" />
+<br />
+<sub><b>Notch mascot eyes &amp; Startup greeting</b> — animated eyes peek inside the idle notch across themes (with a colour picker in Settings › Appearance), plus a time-of-day greeting on launch.</sub>
+
+<br />
+<br />
+
 <img src="docs/screenshots/desktop-night.webp" alt="The Kiro desktop at night with a warm accent theme on the notch and the dock" />
 <br />
 <sub><b>The whole desktop</b> — notch, dock and theme, with nothing else on the screen.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/desktop-bottom-right-autumn.webp" alt="Kiro Control Center and dock in bottom-right layout with Autumn Deluxe (Maple) theme over a moon wallpaper" />
+<br />
+<sub><b>Bottom-right Control Center &amp; dock (Autumn Deluxe / Maple)</b> — floating pill layout with falling leaves, glowing garland and fox companion over the moon wallpaper.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-bordeaux-cc.webp" width="560" alt="Blood (Bordeaux) theme on the Control Center notch with the raven pet and crimson droplets" />
+<br />
+<sub><b>Blood (Bordeaux) Control Center</b> — crimson droplets and raven pet wrapped around the live Control Center panel.</sub>
 
 <br />
 <br />
@@ -251,9 +276,11 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <br />
 <br />
 
-<img src="docs/screenshots/music.webp" width="560" alt="Music" />
+<img src="docs/screenshots/music-lyrics.webp" width="400" alt="Music player with synced lyrics (Farzet — Sertab Erener) in Autumn Deluxe theme with fox pet" />
+&nbsp;&nbsp;&nbsp;
+<img src="docs/screenshots/music-christmas.webp" width="400" alt="Music player in Christmas theme with reindeer pet" />
 <br />
-<sub><b>Music</b> — album art, playback controls and a live visualizer.</sub>
+<sub><b>Music &amp; Synced Lyrics</b> — adaptive album glow, smoothly scrolling karaoke lyrics synced live without lag, artist marquee, compact pin toggle, playback controls, volume slider, live visualizer and seasonal companions.</sub>
 
 <br />
 <br />
@@ -280,8 +307,10 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <br />
 
 <img src="docs/screenshots/dock-menu.webp" width="280" alt="Dock right-click menu" />
+&nbsp;&nbsp;&nbsp;
+<img src="docs/screenshots/desktop-widgets-sakura.webp" width="210" alt="Compact desktop widgets (System, Weather, Focus) above the Sakura collapsed notch" />
 <br />
-<sub><b>Dock menu</b> — pin, add an app, open Settings or toggle FPS Boost.</sub>
+<sub><b>Dock menu &amp; Desktop widgets (Sakura)</b> — pin, add an app, open Settings or toggle FPS Boost, alongside compact System, Weather and Focus widgets matching the dark surface.</sub>
 
 <br />
 <br />
@@ -300,16 +329,44 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <br />
 <br />
 
-<img src="docs/screenshots/season-minecraft.webp" alt="The Kiro dock with the Minecraft lantern seasonal effect over a running game" />
+<img src="docs/screenshots/season-minecraft.webp" alt="The Kiro dock with the Pixel Lantern seasonal effect over a running game" />
 <br />
-<sub><b>Minecraft Lantern</b> — pixel lanterns on the dock rim, each with a warm glow.</sub>
+<sub><b>Pixel Lantern</b> — pixel lanterns on the dock rim, each with a warm glow.</sub>
 
 <br />
 <br />
 
-<img src="docs/screenshots/season-rdr.webp" alt="The Kiro dock with the RDR Frontier seasonal effect" />
+<img src="docs/screenshots/season-rdr.webp" alt="The Kiro dock with the Wild Frontier seasonal effect" />
 <br />
-<sub><b>RDR Frontier</b> — tumbleweeds and desert dust rolling along the dock edge.</sub>
+<sub><b>Wild Frontier</b> — tumbleweeds and desert dust rolling along the dock edge.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-lotus.webp" alt="The Kiro dock with the Lotus seasonal effect and swan pet" />
+<br />
+<sub><b>Lotus</b> — dark emerald vines, lotus blossoms and the swan pet gliding across the dock and clock.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-maple.webp" alt="The Kiro dock with the Autumn Deluxe (Maple) garland and fox pet" />
+<br />
+<sub><b>Autumn Deluxe (Maple)</b> — glowing maple leaves, warm amber lights and the fox companion along the dock edge.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-sakura.webp" alt="The Kiro dock with the Blossom Deluxe (Sakura) cherry branch garland and bird pet" />
+<br />
+<sub><b>Blossom Deluxe (Sakura)</b> — blooming cherry branches, drifting petals and the blossom bird companion on the dock and clock.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-blush.webp" alt="The Kiro dock with the Blush theme and bunny pet" />
+<br />
+<sub><b>Blush</b> — pastel pink pearl cards, floating hearts and the blush bunny pet wrapping the dock and clock.</sub>
 
 </div>
 
@@ -374,7 +431,7 @@ at all, [build it from source](#build-from-source) — it takes two commands.
 
 | Panel | What it does |
 | --- | --- |
-| **Music** | Album art, track info, playback controls, a visualizer, and a switch between several playing apps. |
+| **Music** | Album art, track info, synced lyrics, playback controls, a visualizer, and a switch between several playing apps. |
 | **Control Center** | Wi-Fi, Bluetooth, Do Not Disturb, volume and brightness. Drag tiles, buttons and sliders into your own layout, and open AI from here. |
 | **Status** | Battery (hidden on desktops without one) and weather, in a layout you choose. |
 | **Calendar** | Day, week, month and agenda views, a timer, a stopwatch and Pomodoro, with synced events from Google, iCloud, Outlook, Proton, Nextcloud and any ICS or CalDAV feed. |
@@ -463,27 +520,20 @@ bun run tauri dev
 
 `bun run tauri build` makes a release build. Before a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## What's new in 1.10.20
+## What's new in 1.20.33
 
-- **External `.kiropack` theme &amp; pet delivery.** Premium themes and pets now
-  sync directly as external `.kiropack` packs once a Polar licence key is
-  activated in **Settings → Store**, while Kiro's core and all eight built-in
-  seasonal themes remain free and open source.
-- **RDR Frontier overhaul &amp; Aurora polish.** RDR Frontier now features a Wild
-  West sunset ridge silhouette, outlaw &amp; frontier charms, and live rolling
-  tumbleweeds along the dock edge; Aurora and Minecraft Lantern visuals were
-  refined as well.
-- **Natural cursor-following pets &amp; richer interactions.** Triple-click a pet on
-  the dock or notch to invite it beside your cursor with smooth grounded
-  movement, curious head-tilts, sniffing, and idle animations.
-- **Improved breathing break in the notch.** Smoother phase cues and calmer
-  visual pacing during guided breathing sessions.
-- **Frame-synced dock &amp; notch spring animations.** Seasonal perimeter overlays
-  and glass edges now stay locked to the panel box on every frame of opening and
-  closing without right-edge tearing or post-animation pops.
-- **Windows 10 drag &amp; focus stability.** Fixed modal-drag cursor freezes on
-  Notepad, Calendar, and Settings, prevented dock/notch click-through hijacks
-  during Alt+Tab or window moves, and kept drag regions responsive everywhere.
+- **Top-notch Screen Corners fix.** Enabling Screen Corners with the top notch
+  now expands the notch window to full monitor width so the rounded corner masks
+  sit cleanly at the monitor corners instead of floating next to the notch.
+- **Reliable `.kiropack` downloads.** Cross-window sync locking, device
+  condition forwarding, automatic retries on transient errors, and missing-pet
+  recovery make premium themes and pets sync reliably across every window.
+- **Local fonts &amp; Lucide icons.** Inter, Plus Jakarta Sans and Playfair
+  Display are now bundled locally (zero external font CDN requests) and the
+  media controls use Lucide icons.
+- **Desktop widgets &amp; mascot eyes.** Compact Clock, Weather, System, Media,
+  Note, Water, Calendar, Pomodoro and Prayer Times cards plus customizable
+  animated notch mascot eyes and startup greeting.
 
 ## Roadmap
 

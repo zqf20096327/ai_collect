@@ -39,35 +39,63 @@ CLI you are signed in to, such as Claude Code or Codex.
 uv tool install --python '>=3.13' hmz
 ```
 
-Three backends need a package of their own: `[dsh]` for DeepSeek Harness, `[kimi]` for Kimi
-Code, `[litellm]` for litellm, `[all]` for all three.
+The default `hmz` install includes the local Unix-socket daemon (`hmz-daemon`), `hmz-coganchor`,
+and the command line (`hmz-cli`). Install optional extras for interfaces, remote connectors, or
+Python-packaged agent backends:
+
+- Interfaces and SDK: `[tui]` for the terminal interface, `[web]` for the browser page server,
+  `[sdk]` for the thin Python RPC SDK (`hmz-sdk`).
+- Remote connectors: `[connector-tcp]` for TLS 1.3 PSK over TCP, `[connector-p2p]` for WebRTC
+  P2P with TLS 1.3 PSK.
+- Agent backends: `[dsh]` for DeepSeek Harness, `[kimi]` for Kimi Code, `[litellm]` for litellm.
+- `[all]` for every extra above.
 
 ```sh
+uv tool install --python '>=3.13' 'hmz[tui,web]'
 uv tool install --python '>=3.13' 'hmz[all]'
 ```
 
 `hmz update` moves it to the newest release, keeping the extras it was installed with.
+Running a plugin command whose extra is not installed exits with status `4` and prints the
+install hint.
 
 Or run it without installing, from a copy uv caches -- `@latest` asks for the newest release:
 
 ```sh
-uvx --python '>=3.13' hmz@latest
-uvx --python '>=3.13' --from 'hmz[all]' hmz web
+uvx --python '>=3.13' hmz@latest version
+uvx --python '>=3.13' --from 'hmz[web]' hmz web
 ```
 
 ## Usage
 
-Open the terminal interface in a repository, on a chat with your coding agent; `$<flow>` or
-`/flow <flow> <task>` starts a flow from there, and `/chat` comes back to the chat:
+Run `hmz` with no arguments for the command and installed-plugin overview, `hmz version` for
+versions, and `hmz doctor` to check this machine's setup.
+
+Open the terminal interface in a repository (with `hmz[tui]`), on a chat with your coding agent;
+`$<flow>` or `/flow <flow> <task>` starts a flow from there, and `/chat` comes back to the chat:
 
 ```sh
-hmz
+hmz tui
 ```
 
-Or open every epic on this machine in a browser:
+Or open every epic on this machine in a browser (with `hmz[web]`):
 
 ```sh
 hmz web
+```
+
+Or supervise the local Unix-socket controller (`hmz ctl`) together with any configured remote
+connectors (`hmz connector {stdio,tcp,p2p}`) in the foreground or as a login service:
+
+```sh
+hmz serve
+hmz service install
+```
+
+Target a remote daemon from any command with `-t` / `--target`:
+
+```sh
+hmz -t box chat list
 ```
 
 Or say one thing to an agent from your shell:
@@ -108,11 +136,13 @@ Agents run with approvals bypassed, so start in a scratch repository. The
 
 ## Contributing
 
+Join the [Discord server](https://discord.gg/sYEKA8SDZb) for questions and discussion.
+
 Pull requests are welcome: the organization's [contributing
 guide](https://github.com/humanfia/.github/blob/main/CONTRIBUTING.md) says how to propose one,
 and the [Maintainer Guide](https://humanfia.ai/humanize/maintainer/) how to set
 up a checkout and run the checks. The code follows
-[`prot/`](https://github.com/humanfia/humanize/tree/main/prot), which states every interface of
+[`protocol/`](https://github.com/humanfia/humanize/tree/main/prot), which states every interface of
 each part of Humanize in the standard spec of its kind, and what each part touches outside
 itself in `effects.yaml`. Report a bug or request a feature through the [issue
 forms](https://github.com/humanfia/humanize/issues/new/choose), and report a vulnerability

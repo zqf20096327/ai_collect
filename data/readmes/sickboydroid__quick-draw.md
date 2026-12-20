@@ -1,40 +1,18 @@
 # Quick Draw
 
-A small neural network that guesses what I'm drawing in real time.
+Draw a sketch and watch a neural network guess what it is in real time.
 
-[**Try it in your browser**](https://sickboydroid.github.io/quick-draw/)
+[**Try Quick Draw**](https://sickboydroid.github.io/quick-draw/)
 
-![Drawing an apple, a tree and a butterfly with live class predictions](assets/demo.gif)
+![Live drawing predictions](assets/demo.gif)
 
-I built this while learning neural networks with TensorFlow. The idea was to take a simple dense classifier beyond a training notebook and see how it behaves on actual drawings. The canvas accepts mouse and touch input and updates the five most likely classes as the sketch takes shape.
+The project uses 64 × 64 grayscale drawings from Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset). The default CNN recognizes 200 curated categories. The 200- and 345-category CNNs use four convolution and pooling blocks and a 256-unit dense layer. The 20-category CNN uses three blocks and a 128-unit dense layer. The original 11-category model uses dense layers.
 
-## How it works
+The browser demo runs inference on the device using TensorFlow.js and WebAssembly. It downloads compact 16-bit browser weights and converts them back to float32 for inference.
 
-- The input is a flattened 64 × 64 grayscale image, with white strokes on a black background.
-- Drawings are cropped, centered, resized, and normalized before inference.
-- The model uses three dense ReLU layers (128, 128, and 64 units), followed by 11 output logits. Softmax converts those logits into class probabilities.
-- Training uses Adam, sparse categorical cross-entropy, L2 regularization, and early stopping.
-- The browser demo uses the same trained weights, exported as a small binary file. Matrix multiplication, ReLU and softmax are implemented in JavaScript, so the demo runs locally in the browser without a model server.
+## Train a model
 
-The included trained model recognizes **apple, butterfly, car, clock, elephant, flower, guitar, octopus, sailboat, snowman, and tree**. Other objects can produce unexpected guesses, and even familiar classes can be confused when a drawing is unusual. A car being mistaken for an elephant in the recording shows there is still plenty to explore.
-
-## Getting started
-
-The browser demo includes the trained weights. To run it locally:
-
-```bash
-git clone https://github.com/sickboydroid/quick-draw.git
-cd quick-draw
-python -m http.server 8000 --directory web_interface
-```
-
-Open `http://localhost:8000`.
-
-## Dataset and training
-
-The data comes from Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset). I selected 30 familiar categories and rasterized their original simplified stroke coordinates at 64 × 64. The complete subset contains 4,627,848 drawings and occupies about 19 GB as NumPy arrays.
-
-To download the dataset and train a model, install the Python dependencies from the project directory:
+From the project directory:
 
 ```bash
 python -m venv .venv
@@ -43,29 +21,31 @@ pip install -r requirements.txt
 python download/download_data.py
 ```
 
-For a smaller experiment, download a limited number of drawings for each of the 30 categories:
+The downloader saves one NumPy array per category. By default it downloads 10,000 drawings for each of 345 categories. See the [download instructions](download/README.md) for smaller datasets.
+
+Train with three settings:
 
 ```bash
-python download/download_data.py --limit 5000
+python train.py --categories 200 --samples 250 --epochs 15
 ```
 
-Individual categories can also be selected with `--classes`, for example `--classes apple butterfly tree`. The script writes one `.npy` file per category to `Data/`. See [the data format and category counts](download/README.md).
+Alternatively, set the same three values in [train.ipynb](train.ipynb). The trainer uses successive groups of drawings, reserves fixed validation and test examples and automatically keeps the highest validation-accuracy checkpoint. Running it again starts from the saved best model. The 200-category selection is recorded in [categories_200.json](categories_200.json).
 
-Open `guess_me.ipynb` for the training experiment. It loads up to 10,000 drawings per category for the 11 target classes. The notebook saves the model and matching JSON class labels when training finishes. To export your own trained model to the web demo, run:
+## Run the demo locally
+
+With the saved models and Python dependencies available:
 
 ```bash
-python web_interface/export_model.py --model model_11_final.keras --labels model_11_final.labels.json
+python web_interface/export_model.py
+python -m http.server 8000 --directory web_interface
 ```
 
-## Project structure
+Open [localhost:8000](http://localhost:8000). The model selector starts with the 200-category checkpoint and loads other models only when selected. The four model options are listed by category count.
 
-```text
-quick-draw/
-├── guess_me.ipynb         # Training and evaluation
-├── download/              # Dataset downloader and documentation
-├── web_interface/         # Browser demo, weights and model exporter
-├── requirements.txt      # Dataset and notebook dependencies
-└── assets/                # Demo recording
-```
+Open the category gallery to browse example drawings for all 345 categories. Generate the gallery images from the dataset with `python web_interface/generate_examples.py`. Each category uses the most confidently recognized drawing from a seeded sample of the full dataset.
 
-Data source and attribution: [Google Creative Lab — Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset).
+## Saved models
+
+See [saved_models/README.md](saved_models/README.md) for the available checkpoints and label mappings. The published checkpoints are included in this repository.
+
+GitHub Pages exports the published checkpoints automatically whenever a model or the browser interface changes.

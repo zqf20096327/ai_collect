@@ -92,7 +92,7 @@ The search combines meaning-based matching with keyword matching, including file
 | Automatic indexing | Checks for changes every five minutes by default, reprocesses only changed content and preserves progress through failures. The interval and active hours, including overnight windows, are configurable. |
 | Automatic deduplication | Identical text is not embedded twice; stale copies are cleaned up from the index. |
 | Adaptive text splitting | An optional mode tries to split code and documents at natural boundaries rather than in the middle of a function or section. |
-| Multiple embedding models | Compare search models without stopping the stack, using a separate Qdrant collection for each model. |
+| Multiple embedding models | Plan several embedding models: the indexer writes every chunk into each model's own Qdrant collection, and a search can query one model or fan out over several and merge the results — without stopping the stack. Details: [docs/INDEXING.md](docs/INDEXING.md). |
 | Context budget | A configurable budget for retrieved excerpts (2,048 tokens by default) is measured with a tokenizer rather than estimated from text length. |
 | Query caching | An optional cache serves repeated requests within a configured lifetime without recomputing embeddings or querying Qdrant again. |
 
@@ -111,6 +111,8 @@ The search combines meaning-based matching with keyword matching, including file
 | Multi-tenancy and quotas | Per-tenant index isolation behind `RAG_TENANT_ISOLATION` ([ADR-0001](docs/adr/0001-per-tenant-index-isolation.md)), per-principal rate limits and token quotas, and per-tenant backup tooling (`python -m rag.backup`). Off by default. |
 | REST, MCP and SDKs | Connect AI agents and custom applications with Python and TypeScript clients and ready-to-use configuration snippets from the management API. |
 | Qdrant or SQLite | Use Qdrant as the default vector store or choose SQLite for smaller installations, subject to its limitations. |
+| Swappable search components | Embedding backends (the local model or an external OpenAI-compatible API), the reranker and document processors sit behind provider interfaces and a registry, so a component can be replaced without touching the search core. Document formats (ODF, RTF, EPUB, images through an external OCR endpoint) plug in the same way. Details: [docs/PROVIDERS.md](docs/PROVIDERS.md). |
+| Unified document pipeline | PDF, Office (DOCX/XLSX/PPTX), ODF, RTF and EPUB feed one text pipeline: document metadata (title, author, dates) becomes searchable, PDF pages carry markers, and Excel formulas are extracted together with cached values; scanned pages and embedded Word images are recognized through an optional external OCR endpoint. Details: [docs/INDEXING.md](docs/INDEXING.md). |
 | Distributed indexing | Multiple indexing workers can share source processing when needed. |
 | Management and observability | Service and resource management APIs, audit logs, metrics, notifications, backups and restore. See the management section below. |
 
@@ -245,6 +247,7 @@ Guides for installing, configuring, operating and extending RAG.
 | [Custom connectors](docs/CONNECTORS.md) | Extend the service with new data sources |
 | [Search engine](docs/SEARCH.md) | Semantic and hybrid search, ranking and caching |
 | [Indexing](docs/INDEXING.md) | Data processing, deduplication and update schedules |
+| [Providers](docs/PROVIDERS.md) | Swappable embedding backends, reranker and document processors |
 | [Monitoring](docs/MONITORING.md) | Metrics, logs, Grafana, Prometheus, Loki and notifications |
 | [Service control](docs/CONTROL.md) | Service operations and indexing control |
 | [Web panel backend](docs/WEB-PANEL.md) | Management API, authentication and permissions |

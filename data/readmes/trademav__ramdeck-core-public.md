@@ -1,9 +1,9 @@
-> ### 🚀 [RAMDeck Hardware Hub is live on Indiegogo — pool your RAM, run bigger AI →](https://www.indiegogo.com/en/projects/trademav/ramdeck-pool-your-ram-run-bigger-ai)
+> ### 🚀 [RAMDeck Hardware Hub is funded on Indiegogo and available to order — pool your RAM, run bigger AI →](https://ramdeck.com/)
 
 # RAMDeck Core Engine
 
 **Source-Available Reference Snapshot**  
-Licensed under Apache 2.0 with the [Commons Clause](#terms--license-summary) condition. Product support, official installers, and turnkey hardware are available exclusively through [ramdeck.com](https://ramdeck.com) and our [Indiegogo campaign](https://www.indiegogo.com/en/projects/trademav/ramdeck-pool-your-ram-run-bigger-ai).
+Licensed under Apache 2.0 with the [Commons Clause](#terms--license-summary) condition. Product support, official installers, and turnkey hardware are available exclusively through [ramdeck.com](https://ramdeck.com).
 
 ---
 
@@ -62,7 +62,7 @@ pip install -r requirements.txt
 ```bash
 python -m daemon.ramdeck.node_agent
 ```
-By default, the node agent supervises a local `ggml-rpc-server` on ports `50052` (GPU) and `50053` (CPU), and exposes standard llama.cpp RPC endpoints.
+By default, the node agent supervises a local `ggml-rpc-server` on local GPU and CPU RPC ports, and exposes standard llama.cpp RPC endpoints.
 
 ### 3. Verification Test
 The repository includes a sanity verification script at `examples/test_rpc_inference.sh`. This script runs a minimal 9MB test model against the local node's RPC port to verify tensor offload connectivity.
@@ -75,6 +75,6 @@ This project is released under the **Apache License, Version 2.0** with the **Co
 
 - **Permitted:** You may view, audit, study, test, and adapt this code for private evaluation, security reviews, and non-commercial research.
 - **Restricted (Commons Clause):** You may **not** sell, license, host as a paid service, or commercially distribute products or services derived from this software.
-- **Commercial Licensing:** If you require commercial licensing, enterprise integration, or turnkey hardware deployment, please visit [ramdeck.com](https://ramdeck.com) or back the [RAMDeck Hardware Hub campaign](https://www.indiegogo.com/en/projects/trademav/ramdeck-pool-your-ram-run-bigger-ai).
+- **Commercial Licensing:** If you require commercial licensing, enterprise integration, or turnkey hardware deployment, please visit [ramdeck.com](https://ramdeck.com) or explore the [RAMDeck Hardware Hub](https://ramdeck.com/buy/).
 
 For complete legal terms, see the [LICENSE](LICENSE) file.

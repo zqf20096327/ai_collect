@@ -57,6 +57,7 @@ beside it; the table below gives each model's peak memory.
 | --- | --- | ---: | --- | --- |
 | [DeepSeek V4.1 Flash](docs/models/deepseek-v4.1-flash.md) | Frontier | 123 GiB | Text and images, experts streamed from SSD | MIT |
 | [Qwen3.8 Flash-Next](docs/models/qwen3.8-flash-next.md) | Large MoE | 91-96 GiB | Text and images | [Qwen Community License 1.0](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE) |
+| [NemoChonk Nano 95B-A7B](docs/models/nemochonk-nano.md) | Large MoE | 61-70 GiB | Text and images | [Mistral 5 Ecosystem Open Weight License](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md); model-as-a-service providers and companies over $1B in revenue need a separate license |
 | [Qwen3.8 27B](docs/models/qwen3.8-27b.md) | Medium dense | 35-38 GiB | Text and images | Apache 2.0 |
 | [Qwen4 35B-A3B](docs/models/qwen4-35b-a3b.md) | Medium MoE | 35-39 GiB | Text and images | Apache 2.0 |
 | [Inkling 2 Mini](docs/models/inkling-2-mini.md) | Medium MoE | 32-34 GiB | Text and images | Apache 2.0 |
@@ -94,46 +95,46 @@ license.
 
 ## Quickstart
 
-Download Qwen3.8 Flash-Next and its DFlash2 draft model:
+This is the short form of the [quickstart](docs/quickstart.md): it runs Gufo in
+its container and serves Qwen4 35B-A3B, which needs about 40 GiB of free memory.
+
+Define `gufo` to run in the container, with the GPU and a writable models folder:
 
 ```sh
-hf download unsloth/Qwen3.8-Flash-Next-GGUF \
-  --revision d96201194f103c906994f283f504209dc8d2a10c \
-  --include "UD-Q4_K_XL/*" \
-  --local-dir models/flash-next
-hf download incoai/Qwen3.8-Flash-Next-DFlash2-GGUF \
-  --revision 4f5a39be8f0a9e9a573ac9824251830a8f4096d9 \
-  --include "Qwen3.8-Flash-Next-DFlash2-Q4_K_M.gguf" \
-  --local-dir models/flash-next
-```
-
-Define `gufo` to run in the container, with the GPU and the models folder:
-
-```sh
+mkdir -p models
 gufo() {
   podman run --rm -it --network host \
     --userns=keep-id:uid=1000,gid=1000 --group-add keep-groups \
     --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
     --ulimit memlock=-1 \
-    -v ./models:/models:ro \
+    -e GUFO_MODELS_DIR=/models -v ./models:/models \
     -v gufo-extensions:/home/gufo/.local/share/gufo/extensions \
     ghcr.io/gufo-org/toolboxes/gufo-runtime:latest gufo "$@"
 }
 ```
 
+Download the model and its DFlash2 draft model, about 37 GB; Gufo checks every
+file:
+
+```sh
+gufo model install qwen4-35b-a3b-q4
+```
+
 Serve the model, then ask it something from another terminal:
 
 ```sh
-gufo serve llm --served-model-name flash-next \
-  --model /models/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf \
-  --speculative dflash2 --dflash-model /models/flash-next/Qwen3.8-Flash-Next-DFlash2-Q4_K_M.gguf
+gufo serve llm --model qwen4-35b-a3b-q4 --served-model-name qwen \
+  --speculative dflash2 \
+  --dflash-model /models/qwen4-35b-a3b-q4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf
 
 curl http://localhost:8080/v1/chat/completions -H "Content-Type: application/json" \
-  -d '{"model": "flash-next", "messages": [{"role": "user", "content": "Say something"}]}'
+  -d '{"model": "qwen", "messages": [{"role": "user", "content": "Say something"}]}'
 ```
 
 Any OpenAI client works with the base URL `http://localhost:8080/v1`: Open
-WebUI, the OpenAI SDKs, Codex and other agents. If the GPU isn't found, see
+WebUI, the OpenAI SDKs, Codex and other agents. With less than 64 GiB of
+memory, pick a model that fits from [models](docs/models/README.md#memory). If
+the GPU isn't found, run `gufo diagnose` and see
 [troubleshooting](docs/troubleshooting.md#the-gpu-isnt-found). For the Debian
 or Arch Linux package, Nix, a source build or Windows, see
 [install](docs/install/README.md).

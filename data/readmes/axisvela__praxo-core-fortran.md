@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-fortran` |
 | Registry | Source / CMake |
 | Build | Source build (see README) |
-| Current version | `0.19.0` |
+| Current version | `0.20.0` |
 | Registry publication | not published |
-| Publication status | source-only; source tag fortran/v0.19.0 |
-| Canonical source tag | [`fortran/v0.19.0`](https://github.com/axisvela/praxo-core/tree/fortran/v0.19.0) |
+| Publication status | source-only; source tag fortran/v0.20.0 |
+| Canonical source tag | [`fortran/v0.20.0`](https://github.com/axisvela/praxo-core/tree/fortran/v0.20.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/fortran/ |
@@ -37,7 +37,7 @@ No published package is available. Follow the source build instructions in [`lan
 
 | Capability | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native (transport seam) | `openai_compatible`; caller supplies HTTP transport; `generate_stream` reassembles SSE content, tool calls, usage, and finish reason |
+| OpenAI-compatible model | native (transport seam) | `openai_compatible`; caller supplies HTTP transport; `generate_stream` reassembles SSE content, tool calls, usage, and finish reason; `chunk_transport` with `openai_chunk_transport` adds interruptible chunked delivery and incremental delta callbacks |
 | Anthropic model | native (transport seam) | `anthropic_compatible`; caller supplies HTTP transport; `generate_stream` reassembles Anthropic SSE |
 | Gemini model | native (transport seam) | `gemini_compatible`; caller supplies HTTP transport; `generate_stream` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `mcp_client`; caller supplies transport |

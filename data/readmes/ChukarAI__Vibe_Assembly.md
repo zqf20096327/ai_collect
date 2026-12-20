@@ -16,7 +16,7 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 1110 tests in the workspace (1108 passing locally; the 2
+**Current status:** 1198 tests in the workspace (1196 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -89,14 +89,21 @@ cargo build --release -p va-cli -p va-agent
 # Windows (desktop GUI + CLI + agent)
 cargo build --release -p va-desktop -p va-cli -p va-agent
 
-# Optional: put both CLIs on PATH
+# Put the built CLIs on PATH for this shell (every command below
+# assumes this step; without it, bare `vibe-assembly` is not found)
+export PATH="$PWD/target/release:$PATH"          # Linux / macOS
+# $env:Path = "$PWD\target\release;$env:Path"    # Windows PowerShell
+
+# Or install both CLIs onto PATH permanently
 cargo install --path crates/va-cli
 cargo install --path crates/va-agent
 ```
 
-A bare `cargo build --release` builds the whole workspace including
-the Windows desktop crate — on Linux use the `-p va-cli -p va-agent`
-form above (that is what CI builds headlessly).
+Bare cargo commands follow the workspace `default-members`
+(`va-core`, `va-cli`, `va-agent`, `va-harness`) and skip the GPUI
+desktop crate and its dependency graph — name it explicitly with
+`-p va-desktop` when you want it (ADR-154). CI still checks, tests,
+and builds every package by name.
 
 Release assets per platform (one shared version; download from the
 [releases page](https://github.com/ChukarAI/Vibe_Assembly/releases) or
@@ -112,8 +119,9 @@ Honest labels: the GPUI desktop (including Chat mode, beta) and the Win32
 computer-use overlay are Windows-only today; Linux ships the headless CLI
 and agent binary (chat included via `chat list|show|handoff`); macOS has
 no signed/notarized assets yet, so source build only. Every release also
-carries a `SHA256SUMS` checksum file. First run on any platform:
-`vibe-assembly-agent up --json`, `init <name>`, `doctor --json` — doctor
+carries a `vibe-assembly-v<version>-SHA256SUMS.txt` checksum file
+covering every asset. First run on any platform:
+`vibe-assembly-agent up --json`, `init <name>` (or `init .` inside an existing project), `doctor --json` — doctor
 states the next step for every check that is not green, including when
 no Router and no local node exist yet; a local model is optional and is
 offered, never silently added.
@@ -125,10 +133,13 @@ all launch and design-preview flags in its help output.
 ## Quick start
 
 ```bash
-# From the repository root, so templates/ is discoverable.
-# (With the binaries on PATH, plain `vibe-assembly` works anywhere.)
-./target/release/vibe-assembly init my-project
+# From the repository root, with target/release on PATH (Install
+# above), so templates/ is discoverable and the bare commands
+# below resolve after `cd`.
+vibe-assembly init my-project
 cd my-project
+# Already standing in your project? `vibe-assembly init .` seeds .ai/ in place
+# (refuses if .ai/ already exists; your files are untouched).
 
 # Inspect the workspace
 vibe-assembly status          # ticket queue + resume point
@@ -137,7 +148,9 @@ vibe-assembly doctor          # workspace health check (says plainly when no Rou
 vibe-assembly profile         # hardware specs and adaptive storage mode
 vibe-assembly tui             # terminal dashboard with selectors (alias: top)
 
-# Execute one task in a chosen mode and language lens
+# Execute one task in a chosen mode and language lens (live:
+# needs a running Router, see Router integration; without one,
+# start from `run --offline-mock` below)
 vibe-assembly prompt "Add a health endpoint and its test" \
   --mode code --lang rust
 
@@ -157,10 +170,11 @@ vibe-assembly run --live --auto-combo --tournament
 # the first success that needs no Router at all
 vibe-assembly run --offline-mock
 
-# Default Liquid Glass desktop
+# Default Liquid Glass desktop (Windows only today; on Linux use
+# the CLI/agent above — there is no Linux desktop build yet)
 cargo run -p va-desktop
 
-# Paper & Ink editor workbench for a workspace
+# Paper & Ink editor workbench for a workspace (Windows only)
 cargo run -p va-desktop -- --workbench --root . --mode web --lang ts
 
 # Visual-only Computer Use overlay demo (Windows; Esc aborts)
@@ -375,8 +389,8 @@ Chat / Architect remains a hard read-only boundary.
 |---|---|
 | `status` | Show the ticket queue and resume point (default command) |
 | `models` | Resolve model allocations for the five model roles (judge is deterministic; finder is agent-surface only) |
-| `doctor` | Run a workspace health check |
-| `init <name>` | Create a workspace, optionally with `--template <name>` |
+| `doctor [--json]` | Run a workspace health check (`--json`: checks, failures, router_live, next_action) |
+| `init <name>` / `init .` | Create a workspace, or initialise the current directory in place; optionally with `--template <name>` |
 | `reset` | Reset volatile `.ai/` state to pristine template defaults |
 | `up` | Ensure Vibe Router + Vibe Local readiness, report authentication status, and discover LAN workers |
 | `repomap` | Print the token-budgeted, hash-anchored repository symbol map |
@@ -425,11 +439,19 @@ verification command and judge guardrails:
 
 | Lens | Verification example |
 |---|---|
-| Rust | `cargo check --all-targets` |
+| Rust | `cargo check --all-targets` + `cargo test` |
 | C / C++ | `cmake --build build`, `make`, or `cc -fsyntax-only *.c` |
 | Python | `python -m compileall -q .` |
 | TS / JS | `npx tsc --noEmit` or `node --check .` |
 | Go | `go build ./...` |
+
+For a cargo workspace, the gate is scoped to the members the
+workspace itself selects (`default-members`) plus any
+`limits.gate_exclude_packages` in `.ai/agent_roles.json` — a heavy
+GUI member need not cold-compile for an unrelated patch. Touching
+an excluded package (or any Cargo manifest) expands the terminal
+gate back to `--workspace`, and baseline signature exclusions do
+not carry to the expanded commands (ADR-154).
 
 ## The `.ai/` contract
 
@@ -542,6 +564,36 @@ Model resolution order: pinned `--model`, per-mode override
 (`.ai/models/<mode>.txt` or `.ai/model_<mode>.txt`), live router assignment,
 `.ai/model_combo.txt`, then a conservative default. The judge is always
 deterministic and independent; `--judge-model` is reported for audit and display.
+
+**Proving the Router path end to end.** Assignment answering is not
+completion proof: a role can read `status: ready` while its
+`readiness` says `never_observed` with a last upstream error (bad
+key, exhausted free quota). `up --json` therefore claims
+`live_ready` only when `GET /v1/assignment` returns a usable role
+map (a bare TCP listener on the port is `fix_router_endpoint`,
+never live), doctor's `router_assignment` check warns on
+unproven readiness, and `doctor --probe` sends one tiny
+completion per distinct assigned model even with no role map.
+The exact sequence, against your Router's real address (the
+zero-config default is `127.0.0.1:20128`; set the URL when yours
+listens elsewhere):
+
+```bash
+export VIBE_ROUTER_URL=http://127.0.0.1:20140   # your Router's address
+vibe-assembly-agent up --json        # live_ready + router_assignment roles
+vibe-assembly-agent init proof && cd proof
+vibe-assembly-agent doctor --json    # router_assignment: ready vs never_observed
+vibe-assembly-agent doctor --probe --json   # completion proof per assigned model
+vibe-assembly-agent run --task "Reply with OK" --mode chat --json
+vibe-assembly-agent run --task "Add a health endpoint." --mode code --dry-run --json
+# then the same code task without --dry-run in a real repository
+```
+
+Proof is: probe passes for every assigned model, the chat run
+returns `status: ok`, and the code run completes with its gate
+green. Anything less (probe 403/404/429, chat error) is an
+upstream key/quota problem to fix at the Router, stated as such
+by doctor — not a live-ready claim.
 
 ## Vibe Local integration
 
@@ -698,9 +750,19 @@ run time. Fallback never applies to `scope_denied`, `cost_exceeded`, or
 validation errors. Transport retries and fallbacks together wait at most
 `limits.transport_retry_budget_ms` per step (default 180000, settable via
 `roles-set --transport-retry-budget-ms <10000..=600000>` or the MCP roles
-tool); each charged attempt is capped at a fair share of the remaining
-budget over the candidates still untried, so one hung fallback cannot eat
-the whole budget and starve the rest of the chain (ADR-151). A run that
+tool); each attempt with untried candidates behind it, the first
+included, is capped at a fair share of the budget over the candidates
+still untried (180000 / 4 candidates = 45000 ms at defaults; a failed
+first attempt is charged, a slow first success is not, and a
+single-candidate first attempt keeps its full call timeout), so one
+hung model cannot eat the whole budget and starve the rest of the
+chain (ADR-151, ADR-167). A refused connect to a local
+endpoint (a restarting gateway) waits inside the same budget for the
+endpoint to accept connections again, one fair share per candidate,
+instead of aborting in milliseconds with the budget unspent; remote
+endpoints, timeouts and 5xx never wait, and a gateway still refusing
+after the wait ends `upstream_unavailable` with the wait stated
+(ADR-174). A run that
 still dies on transport stops as `transport_retry_budget_exhausted` with
 `next_action: resume_with_different_model` — patched work stays patched,
 and the detail names the exact model/budget command before `resume`.
@@ -742,7 +804,7 @@ vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancell
 vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
 vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
 vibe-assembly-agent runs diff run-9f2c41ab77     # bounded unified diff of what the run changed
-vibe-assembly-agent doctor --probe               # prove each role model answers, not just that it is advertised
+vibe-assembly-agent doctor --probe               # prove each mapped (or, unmapped, assignment-resolved) model answers
 ```
 
 The result carries `status` (`ok` | `stagnation` | `error` |
@@ -840,8 +902,14 @@ cost, files — ~20 lines, derived from the record + event log, never
 invented). `runs summary <id>` returns it for the next run to read.
 
 **Doctor.** `vibe-assembly-agent doctor --json` pre-flights the workspace:
-workspace initialised, role map parses, caps set, depth sane, Router
-reachable, models resolvable, Vibe Local reachable — each check
+workspace initialised, role map parses, caps set, depth sane, gate
+scope (`gate_scope`: which workspace members the canonical gate
+covers), gate toolchain (`gate_toolchain`: the gate tools resolve on
+the gate child's PATH and answer their version probe), Router
+reachable, Router assignment + observed readiness
+(`router_assignment`: assigned roles/classes, warning when a
+`ready` role has never been observed completing), models
+resolvable, Vibe Local reachable — each check
 `{name, status pass|warn|fail, detail, fix}`. Exit 0 unless any check fails.
 Every failure on the agent surface reports a structured error
 `{"error": {"code", "message", "fix", "suggestions", "alternatives"}}`,
@@ -925,7 +993,7 @@ with did-you-mean suggestions for close model/role/run names.
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-cargo build --release
+cargo build --release -p va-desktop -p va-cli -p va-agent
 ```
 
 GitHub Actions runs the full workspace on Windows (with unlimited Bash stack)
@@ -933,7 +1001,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
 `va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **1110 tests (1108 passing locally; 2 pre-existing sandbox
+Current workspace: **1198 tests (1196 passing locally; 2 pre-existing sandbox
 UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
 Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock

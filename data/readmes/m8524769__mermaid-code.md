@@ -1,4 +1,4 @@
-[![GitHub Release](https://img.shields.io/github/v/release/m8524769/mermaid-code?style=flat-square)](https://github.com/m8524769/mermaid-code/releases) [![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fm8524769%2Fmermaid-code%2Fstats%2Fdownloads-badge.json&style=flat-square)](https://mermaid-code.com/download)
+[![GitHub Release](https://img.shields.io/github/v/release/m8524769/mermaid-code?style=flat-square)](https://github.com/m8524769/mermaid-code/releases) [![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fm8524769%2Fmermaid-code%2Fstats%2Fdownloads-badge.json&style=flat-square)](https://mermaid-code.com/download) [![Mermaid](https://img.shields.io/github/package-json/dependency-version/m8524769/mermaid-code/mermaid?style=flat-square&label=mermaid)](https://github.com/mermaid-js/mermaid/releases)
 
 English | [简体中文](README.zh-CN.md)
 
@@ -71,6 +71,7 @@ brew install --cask mermaid-code
 ### Editor
 
 - **Double-click to jump to source** — double-click a node, edge, or message in the preview to highlight its label in the code editor
+- **ASCII diagram preview & copy** — render diagrams as Unicode or pure ASCII text and copy in one click
 - **Color preview swatches** — inline color chips with a click-to-edit picker for `style` / `classDef` colors
 - **Vim mode** — toggle with the VIM ON/OFF button in the status bar
 
@@ -92,7 +93,7 @@ Mermaid Code includes a built-in [MCP](https://modelcontextprotocol.io) server t
 **Enable the MCP server:**
 Open Mermaid Code → click the menu icon → toggle **MCP Server** on. The server starts on `http://localhost:37079/mcp`. (No need to install Node.js or Python environment on your machine)
 
-**Configure your MCP client** (e.g. Claude Code, Cursor, Windsurf):
+**Configure your MCP client** (e.g. Antigravity, Cursor, or any standard HTTP MCP client):
 
 ```json
 {
@@ -108,7 +109,7 @@ Open Mermaid Code → click the menu icon → toggle **MCP Server** on. The serv
 For Claude Code:
 
 ```sh
-claude mcp add --transport http mermaid-code-mcp http://localhost:37079/mcp
+claude mcp add --transport http --scope user mermaid-code-mcp http://localhost:37079/mcp
 ```
 
 **Available tools:**
@@ -150,26 +151,24 @@ claude mcp add --transport http mermaid-code-mcp http://localhost:37079/mcp
 
 ---
 
-## Development Requirements
+## Development
 
-- [Node.js](https://nodejs.org/en/) ≥ 24
-- [pnpm](https://pnpm.io/) — install with `corepack enable pnpm`
-- [Rust](https://rustup.rs/) — required for Tauri desktop build
+### Prerequisites
 
-### Desktop Development
+- [Node.js](https://nodejs.org/en/) — version specified in [`.node-version`](.node-version) (see `engines.node` in [`package.json`](package.json))
+- [pnpm](https://pnpm.io/installation) — version specified in `packageManager` in [`package.json`](package.json)
+- [Rust](https://rustup.rs/) and [Tauri system prerequisites](https://v2.tauri.app/start/prerequisites/)
+- [Bun](https://bun.sh/) — required to build the bundled MCP server sidecar
+
+### Run & Build
 
 ```sh
-source ~/.cargo/env   # load Rust toolchain if needed
+pnpm install
+pnpm build:mcp   # required once before running or building Tauri
 pnpm tauri:dev
 ```
 
-### Desktop Build
-
-```sh
-pnpm tauri:build
-```
-
-Build with MCP server binary included:
+To build the desktop installer (including the MCP server sidecar):
 
 ```sh
 pnpm tauri:build:full

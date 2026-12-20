@@ -23,16 +23,18 @@
 
 ## Quick Install
 
+If the main branch is ahead of the [latest release](https://github.com/zou172866/Antigravity-agy-cmd/releases/latest), use the installation commands for that release.
+
 Requires **Google Antigravity Desktop** and **Node.js 20+** (no Python). Run the pinned one-liner (verifies `SHA256SUMS.txt` before unpacking), then reload Antigravity:
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.16.6/install.ps1 | iex
+irm https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18.0/install.ps1 | iex
 ```
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.16.6/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18.0/install.sh | sh
 ```
 
 **Active immediately after reload:** **Free-Tier Protection**, **Auto-Retry (3×)**, and the zero-quota **Anti-Shortcut Integrity Guard** turn on by default—failing tests, fake-green masking (`|| true`), or unimplemented stubs bounce the agent back to fix instead of stopping early, and the right-hand **agy-cmd Auto-Router** panel (`sidecar://agy-cmd/panel/`) opens live controls.
@@ -41,7 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.16
 <summary>Other install options (offline SHA-256 ZIP, Git clone, standalone rules, optional MCP stdio)</summary>
 
 - **Offline stable ZIP (with SHA-256 verification)**: download the official ZIP and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/zou172866/Antigravity-agy-cmd/releases/latest):
-  - Verify and install directly: `.\install.ps1 --archive .\agy-cmd-v2.16.6.zip --checksums .\SHA256SUMS.txt` (Windows) or `sh ./install.sh --archive ./agy-cmd-v2.16.6.zip --checksums ./SHA256SUMS.txt` (macOS / Linux).
+  - Verify and install directly: `.\install.ps1 --archive .\agy-cmd-v2.18.0.zip --checksums .\SHA256SUMS.txt` (Windows) or `sh ./install.sh --archive ./agy-cmd-v2.18.0.zip --checksums ./SHA256SUMS.txt` (macOS / Linux).
   - Or extract and run `.\install.ps1` (Windows) / `sh ./install.sh` (macOS / Linux) inside the unpacked folder.
 - **Manual Git clone** (a `.git` checkout inside `plugins/agy-cmd` disables Sidecar self-update to protect your working tree; update with `git pull` or use the one-line installer above):
 
@@ -84,7 +86,7 @@ Coding agents still announce "all done" on red tests, mask failures with `|| tru
 - **Anti-shortcut Integrity Guard & Strict Delivery**: blocks fake-green test masking, weakened assertions, executable stubs, and zero-edit false completions at zero extra quota; opt-in **Strict Delivery Mode** combines test gates with bounded independent blind review.
 - **Fresh-perspective recovery**: repeated failures stop blind edits immediately—switching to read-only diagnosis on free tiers or Boost subagents on Pro / Ultra.
 - **Hard approval & free-tier guards**: forces inline plans and blocks `exit_plan_mode` bypasses in read-only Plan Mode, while keeping paid-only commands off by default.
-- **Plan-High / Execute-Light & Sidecar panel**: optionally delegates implementation to built-in 1× `self` (`flash` / `flash_lite`) behind a 6-dimension ROI gate, with live controls and verified self-updates in the right-hand panel.
+- **Plan-High / Execute-Light & Sidecar panel**: optionally delegates implementation to built-in 1× `self` (`flash` / `flash_lite` / `same_low`) behind a 6-dimension ROI gate, with live controls and verified self-updates in the right-hand panel.
 
 ## First Two Settings to Check
 
@@ -141,10 +143,12 @@ To override the retry budget for a single turn, include `这次最多重试 5 �
 
 - **Plan and quota**: Google restricts `/boost` and `/teamwork` to paid tiers, while `/swarm` and `/run-workflow` are open on all App tiers. In free mode, `agy-cmd` runs sequentially by default to conserve weekly quota; you can still invoke the latter two explicitly in supported App sessions. In the IDE or unknown hosts, routing stays safely in the main session. [Boost and plan comparison](https://antigravity.google/docs/boost/) · [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/)
 - **Plan-High / Execute-Light 3-mode switch**: keep your high-reasoning standalone main session for architecture and planning, then delegate implementation and tests to the built-in `self` subagent (`flash` or `flash_lite`, 1× standard quota—avoiding custom-agent quota premiums) only when a built-in 6-dimension ROI gate clears (auto-skips native Orchestrator, trivial micro-edits, and tight debug loops; dispatches multi-file work on price spread, auto single-file edits at XHigh ≥60k / standard ≥100k, and same-tier isolation only at ≥120k).
+- **Flash reuse**. In auto and approved-plan modes, follow-up edits and rechecks prefer the confirmed `flash` worker via `send_message`. New tasks or missing worker history use normal dispatch. If the worker is unavailable or delivery is explicitly rejected, try one replacement, then finish in the main session if it fails. Wait on uncertain delivery to avoid duplicate writers. Independent reviews still use read-only `research`. Session reuse does not guarantee cache hits.
+- **Same-model execution**. Select `same_low` to request the current model's exact Low option, including Gemini Helium. High and Extra can step down. Medium and Low require ≥120k for isolation. Minimal stays in the main session. If no matching Low is available, the main session finishes and explains why. The default remains `flash`.
 - **Optional pre-plan cold review & post-edit reconciliation**: available on all tiers and off by default: (1) **Pre-code plan cold review** dispatches at most 1 round of the built-in read-only `research` subagent (1× standard quota, zero chat history) before ≥3-file/high-risk plan approval or light-executor dispatch to surface hidden assumptions, missing requirements, and boundary contradictions (say `skip plan review` or `跳过计划审查` to bypass for one turn); (2) **Post-code blind review** reconciles every approved plan clause against the actual diff (`已实现 / 遗漏 / 偏离原方案`) while preserving test-assertion weakening audits, raw terminal evidence checks, and `Stop`-phase invocation enforcement (prompting at most once if `research` was skipped); (3) **External annotation revision guard** accurately classifies structured rejection/redline feedback (such as Plannotator exports) as revision-requested instead of approved, preventing accidental light-executor or Boost dispatch. If `research` is unavailable, the main agent notes the skip without blocking.
 - **Stuck-loop circuit breaker**: on free plans (or with Boost off), 3 consecutive command failures or 2 edit-fail cycles pause blind edits and switch to read-only root-cause diagnosis. With paid Boost enabled, explicit hard debugging tasks, 3 consecutive command failures, or 3 edit-fail cycles (leaving Orchestrator's native 2-failure planner hand-back room to self-heal) dispatch `DeepInvestigator` / `DeepCoder` while the main session verifies the fix.
 
-Historical design & architecture archive: [Routing research](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.16.6/docs/research/multi-agent-routing-best-practices.md) · [Free-tier v2.3 proposal](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.16.6/docs/proposals/free-tier-v2.3.md)
+Historical design & architecture archive: [Routing research](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.18.0/docs/research/multi-agent-routing-best-practices.md) · [Free-tier v2.3 proposal](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.18.0/docs/proposals/free-tier-v2.3.md)
 
 ### 5. Sidecar panel & verified self-updates
 
@@ -194,9 +198,10 @@ node skills/agy-cmd/scripts/setup-auto-router.mjs --pre-plan-review on
 # Enable one independent blind review (1x built-in research) after an approved plan or light-executor run on any tier (with approved plan-vs-diff clause reconciliation)
 node skills/agy-cmd/scripts/setup-auto-router.mjs --free-plan-review on
 
-# Configure Plan-High / Execute-Light mode (off / plan_approved / auto) and built-in 1x self tier (flash / flash_lite)
+# Configure Plan-High / Execute-Light mode (off / plan_approved / auto) and built-in 1x self tier (flash / flash_lite / same_low)
 node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor plan_approved --light-executor-model flash
 node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor auto --light-executor-model flash_lite
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor auto --light-executor-model same_low
 node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor off
 
 # Toggle background automatic GitHub Releases check (on by default)
@@ -235,6 +240,79 @@ npm run pack:release
 ## Recent Updates
 
 See [GitHub Releases](https://github.com/zou172866/Antigravity-agy-cmd/releases) for full release history and verified packages.
+
+### v2.18.0
+
+#### What's changed
+
+- Follow-up edits and verification can return to the same Flash worker. Unrelated tasks get a fresh worker. Session reuse does not guarantee a cache hit.
+- If the original worker is unavailable or delivery is rejected, the main session tries one replacement. If delivery is uncertain, it waits to avoid concurrent edits.
+- Choose same-model Low execution to delegate within the current model family. The main session takes over when no matching Low option is available.
+- Asking for skipped-test counts or prohibiting test skips keeps verification active.
+
+#### How to update
+
+Select **Check Update** and **Update Now** in the side panel. Your settings are preserved. Flash reuse needs no additional configuration.
+
+#### English Summary
+
+- Follow-up edits and rechecks prefer the original Flash worker. Uncertain delivery waits to avoid duplicate work.
+- If the worker is unavailable, the main session tries one replacement and takes over if that fails.
+- The optional same-model Low setting and improved test-skip detection are included in this release.
+
+<details>
+<summary>Technical Details & Verification</summary>
+
+Regression tests cover automatic and approved-plan dispatch, multiline desktop messages, task changes, rejected delivery and independent reviews. A delivery acknowledgement alone cannot establish that a reused worker completed the task.
+
+</details>
+
+### v2.17.1
+
+#### What's changed
+
+- The Stop hook now uses test results when a prompt lists skipping tests among prohibited actions.
+- Requests to report pass, fail and skip counts keep checks for removed assertions and disabled tests active. Explicit requests to skip verification for a turn still work.
+
+#### How to update
+
+Once published, select **Check Update** and **Update Now** in the side panel. Your settings are preserved.
+
+#### English Summary
+
+- Test prohibitions retain their meaning in lists and across line breaks.
+- Long prompts retain their full context when the plugin checks permission to weaken tests.
+
+<details>
+<summary>Technical Details & Verification</summary>
+
+Isolated replays of both the Flash and same_low requests covered successful and failed verification with fresh input and saved turn signals.
+
+</details>
+
+### v2.17.0
+
+#### What's changed
+
+- Choose `same_low` to delegate implementation to the Low tier of the current model family, including Gemini Helium. The default stays `flash`.
+- If a matching Low model is unavailable or a launch fails, the plugin asks the main session to explain why and continue the work. A failed launch no longer counts as successful delegation.
+- A request to implement a feature while leaving plugin settings untouched now keeps execution and verification active. Read-only and approval requirements still apply.
+
+#### How to update
+
+Once the release is available, select **Check Update** and **Update Now** in the side panel. Your settings are preserved. Select `same_low` under light execution to opt in.
+
+#### English Summary
+
+- The panel, CLI and MCP now support same-family Low execution.
+- Scoped edit restrictions and failed launches no longer cause incorrect verification exemptions.
+
+<details>
+<summary>Technical Details & Verification</summary>
+
+In the desktop app, Neon High delegated to Neon Low and reran all 21 ledger tests successfully. Isolated hook replays covered unsupported models and rejected launches.
+
+</details>
 
 ### v2.16.6
 

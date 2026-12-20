@@ -1,0 +1,188 @@
+<h1 align="center">Commons</h1>
+
+<p align="center">
+  <b>Cache-aware memory for LLM apps, in a local gateway on your own keys.</b><br>
+  It remembers across conversations without breaking your provider's prompt cache, records every call, routes between models and shows what it all costs.
+</p>
+
+<p align="center">
+  <a href="https://github.com/eyalshub/commons-/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/eyalshub/commons-/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/eyalshub/commons-/releases"><img alt="Release" src="https://img.shields.io/github/v/release/eyalshub/commons-"></a>
+  <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A5%2022.18-3c873a">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#updating">Updating</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+Commons runs on your machine, between your chat UIs and agents and the model providers you pay. Every request passes through one place, so Commons can record it, price it, add what it remembers, pick the model and fall back when a provider fails. Your keys and data stay on your machine; only the calls to your providers leave it.
+
+## Why Commons
+
+A common way to add memory is to rewrite the system prompt, which changes the start of every request and throws away the provider's prompt cache. Commons adds what it remembers to the **newest user message** instead, so the cached prefix stays byte-identical: a replayed conversation keeps the same cache-read share (`test/replay.test.ts`). When a fact changes, the old memory is **superseded, never overwritten**, and a judge model decides whether two notes are the same, distinct or in conflict. Details are [below](#memory-in-detail).
+
+<p align="center"><img alt="The Commons dashboard: spend and clients side by side" src="assets/screenshots/overview.png" width="80%"></p>
+<p align="center"><sub>Demo data.</sub></p>
+
+## Install
+
+**You need:** [Node.js](https://nodejs.org) ≥ 22.18 (it runs TypeScript directly: no build step), git, and one provider key (OpenRouter, Anthropic or OpenAI), or [Ollama](https://ollama.com) to use none.
+
+```bash
+git clone https://github.com/eyalshub/commons-.git commons
+cd commons
+npm install
+npx commons serve
+```
+
+Commons is now running at `http://localhost:4000` (loopback only; `--port 4100` to change it). **The first run sets itself up:**
+
+1. `serve` writes a default `commons.yaml` and starts even with no key.
+2. It prints a **dashboard link**. Open it: a setup dialog asks for a provider and a key, tests it with one call and saves it. **Skip** keeps only a local Ollama.
+3. The key goes to a `.env` file in this folder (owner-only, never logged), and the config reloads without a restart.
+
+**Where your keys go.** Pick one; a shell variable wins over `.env`:
+
+| Way | How |
+|---|---|
+| Setup dialog (default) | Paste the key in the dashboard on first run; Commons writes `.env` for you |
+| `.env` file | `cp .env.example .env`, then fill in `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY` and/or `OPENAI_API_KEY` |
+| Shell variable | `export OPENROUTER_API_KEY=...` before `npx commons serve` |
+
+`commons.yaml` only names a key as `$NAME`; the value is never in it, and both `.env` and `commons.yaml` are git-ignored. If a key the config references is missing, `serve` stops and names the variable.
+
+**Check it works:**
+
+```bash
+curl http://localhost:4000/v1/models      # the models Commons serves
+npx commons cost --last                   # what the last conversation cost, request by request
+npx commons dashboard                     # a fresh one-time link to the dashboard (the chat app is there too)
+```
+
+**Point a client at it:** Claude Code with `ANTHROPIC_BASE_URL=http://localhost:4000`; anything OpenAI-compatible with `OPENAI_BASE_URL=http://localhost:4000/v1`; or just use the chat built into the dashboard.
+
+## What you get
+
+| | |
+|---|---|
+| **Record** | Every request and response in SQLite plus one JSONL file per conversation: tokens, cost, latency, tool calls, typed errors. Secrets are masked before anything is stored. |
+| **Cost** | Per-request pricing from your catalog or the provider's report, cache hits counted, a daily warning and a hard cap, per-client budgets. Unknown cost is shown as unknown, never $0. |
+| **Memory** | Project-scoped memories, added by hand or drawn from finished conversations, injected into the newest message (never `system`, so the prompt cache survives). Hybrid vector and keyword search. |
+| **Routing** | `commons-auto` picks a model from the first message (a small classifier, or the optional Jev router), allows one upgrade, and falls back to the next model when a provider answers 429 or 5xx. Outcomes are graded, so the choice is measured. |
+| **Any model** | Claude Code on any OpenAI-compatible model (OpenRouter, DeepSeek, Ollama) through Anthropic ↔ OpenAI translation, streaming and tools included. |
+| **Commons App** | A chat in the dashboard with branches, web search and citations, tools, tasks and, for each reply, what Commons did (route, memory, cost). |
+| **Dashboard** | `/_commons/`: spend, conversations, memory, routing, errors and evaluations. It reads the database on its own thread and never slows a request. |
+| **Tools** | A token-protected tool server at `/tools` (web read and search, YouTube subtitles, cookbook), also over MCP at `/tools/mcp`. Each family is off until enabled. |
+| **Evaluation** | `compare` runs one prompt on several models; `eval`, `baseline`, `judge` and `eval-retrieval` measure routing, cost and memory search. |
+
+```mermaid
+flowchart LR
+  C["Clients<br/>Claude Code · chat UIs · curl"] --> G
+  subgraph G["Commons · 127.0.0.1:4000"]
+    direction TB
+    P["spend guard → route → memory → forward → record"]
+    D[("SQLite + JSONL<br/>secrets masked")]
+    W["Reflection worker<br/>conversations → memories"]
+    P --> D --> W
+    W -- memories --> P
+  end
+  G --> M["Your providers<br/>Anthropic · OpenRouter · OpenAI · Ollama"]
+```
+
+Every step is bounded and fails open: Commons never makes a request slower without limit or pricier than a plain passthrough.
+
+## Memory in detail
+
+- **Example.** You say "I moved from Haifa to Tel Aviv". The reflection worker saves the new fact, the judge sees the old "lives in Haifa" note as a conflict, and the old row becomes *superseded*: kept in the history, out of the prompt. `npx commons memory restore <id>` undoes a wrong supersede.
+- **Where it goes.** Into the newest user message that has person text (even when tool results follow it), never into `system`, as a short note that says the user's message wins on conflict. A conversation's memory has a byte budget.
+- **When the judge fails.** It has a deadline (5 s by default). If it is silent or its answer cannot be read, Commons falls back to distance rules and never decides `conflict` by guess; a failed reflection counts as a failure, never as "nothing to remember".
+- **What is stored, and how to see it.** Memories are masked before they are written, scoped to a project (plus global preferences), and live in the SQLite file in `data_dir` (`~/.commons`). Inspect and edit them in the dashboard's Memory page or with `npx commons memory list | show | search | add | delete | restore`.
+- **Untrusted input.** Results of web tools are withheld from reflection, so a fetched page cannot write itself into memory. Commons is single-user and loopback-only: it is not built to keep several people's memories apart ([SECURITY.md](SECURITY.md)).
+- **What is not proven yet.** The cache guarantee is a test, not a published benchmark, and memory quality (conflict handling, retrieval) has no public numbers yet; see the [roadmap](ROADMAP.md).
+
+## Clients
+
+| Client | Setup |
+|---|---|
+| **Commons App** | Built into the dashboard; nothing to install |
+| **Claude Code** | `ANTHROPIC_BASE_URL=http://localhost:4000` (needs an API key login, not a claude.ai subscription) |
+| **Open WebUI** (optional) | A ready Docker setup with SearXNG search, page extraction and voice: [`deploy/chat-uis/`](deploy/chat-uis/README.md) |
+| **Anything else** | `http://localhost:4000` (Anthropic format) or `http://localhost:4000/v1` (OpenAI format) |
+
+## Configuration
+
+One file, `commons.yaml`, written on first run. [`commons.example.yaml`](commons.example.yaml) documents every option. Each model has a provider, a price in USD per million tokens and a tier (`fast`, `balanced`, `code`, `deep`):
+
+```yaml
+providers:
+  openrouter: { kind: openai, url: https://openrouter.ai/api/v1, key: $OPENROUTER_API_KEY, discover: true }
+models:
+  - { name: deepseek/deepseek-v4-flash, provider: openrouter, tier: fast }
+aliases:
+  commons-auto: { pick: balanced }
+spend:
+  warn_usd: 1
+  hard_usd: 3
+```
+
+## Updating
+
+```bash
+git pull
+npm install        # only changes anything when package-lock.json changed
+```
+
+Then restart `serve`. The database migrates itself when `serve` opens it; your `commons.yaml`, `.env` and data folder are never touched by a pull, and options an older config lacks take their defaults. Read [CHANGELOG.md](CHANGELOG.md) first when a release lists a breaking change, and set `backup.dir` in `commons.yaml` for a daily copy of the database.
+
+## Measured on real use
+
+`commons baseline` snapshots the engine's metrics over a date range; `baseline diff` compares two. These are the maintainer's own traffic, as three windows of 30 days or less: **observations, not a controlled experiment** (the mix of work differs between windows).
+
+| Window | Conversations | Turns | Cost per turn, p50 | p95 | Cost per conversation, p50 | p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026-10-21 → 11-15 (before cost-aware routing) | 38 | 67 | $0.0038 | $0.031 | $0.0013 | $0.134 |
+| 2026-11-11 → 12-10 (routing and memory on) | 137 | 262 | $0.0064 | $0.264 | $0.0124 | $1.016 |
+| 2026-11-17 → 12-16 (v0.1.0) | 128 | 294 | $0.0044 | $0.205 | $0.0101 | $0.554 |
+
+Between the last two windows the median turn got 31% cheaper and the 95th-percentile conversation 45% cheaper. The first window is a smaller, different kind of use. Rows with unknown cost are left out of the percentiles, never counted as $0. Measure your own: `npx commons baseline --range 30d --label mine`.
+
+## Security and privacy
+
+- **Loopback only.** The gateway and dashboard never listen on another address; the dashboard opens with a one-time token and pins the Host header.
+- **Your credential stays at the edge.** A key a client sends is dropped and replaced with the configured provider key; it is never forwarded, stored or logged.
+- **Masked before stored.** Bodies are masked (your keys first, then pattern rules) before they reach the database or the JSONL files.
+- **Bounded own spending.** Dashboard actions that call a model show an estimate and ask first, under their own daily cap.
+- **Web text stays out of memory.** Results of web tools are withheld from reflection, so a fetched page cannot write itself into memory.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Command line
+
+`npx commons` prints the full usage. The main commands: `serve`, `dashboard`, `init`, `cost`, `memory`, `reflect`, `compare`, `eval`, `baseline`, `benchmark`, `judge`, `eval-retrieval`, `check`.
+
+## Development
+
+```bash
+npm test            # fixtures replayed through the real server against a mock provider
+npm run typecheck
+npm run check       # fails if any file mentions private material
+```
+
+All three run in CI on Linux and Windows. No test calls the network or a paid API. Runtime dependencies: `zod` and `yaml`. See [CONTRIBUTING.md](CONTRIBUTING.md); for questions, ideas or a provider you need, [open an issue](https://github.com/eyalshub/commons-/issues/new/choose).
+
+## Limits
+
+- No Docker image for Commons itself yet (Docker is only for the optional helpers); install is Node and `npm install`.
+- No claude.ai subscription login: Commons replaces the client's credential with a configured API key.
+- No OpenAI Responses API (`/v1/responses`).
+- Translation runs one way: an Anthropic-format client can use an OpenAI-format model, not the reverse.
+
+## License
+
+[MIT](LICENSE)

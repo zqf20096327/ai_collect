@@ -12,7 +12,8 @@
 <h3 align="center">Learn an app once. Your coding agent then uses it with one tested tool call per task.</h3>
 
 <p align="center">
-  <img src="docs/videos/hero.gif" alt="A real run, sped up: nightskill learn todo --lite verifies 8 tools in 3.8 minutes for $0.08 and connects them to Claude Code; then Claude Code adds and completes tasks with one tool call each, and a delete waits until the user runs nightskill approve" width="100%">
+  <img src="docs/videos/gimp-short.gif" alt="A real run, sped up: Claude Code uses GIMP with no plugin. One request opens photos/sunset.png, reads its size, mirrors, rotates, scales it to half, brightens it and exports it. Before that, nightskill explored GIMP by itself for 39.5 minutes, $0.89, and shipped 32 tools that each passed its test" width="480">
+  <br><sub>A real run, sped up. <a href="docs/videos/gimp.mp4">The full 87 second video</a></sub>
 </p>
 
 nightskill explores a web or desktop app in a sandbox and writes an MCP server and Agent Skills for it. A tool
@@ -100,6 +101,13 @@ nightskill schedule my-app --at 03:00         # the same, every night
 nightskill export my-app --as openapi,rest    # OpenAPI, OpenAI or Anthropic tools, Python, a CLI, a REST server
 nightskill badge my-app                       # a "learned by nightskill" badge for the app's README
 ```
+
+**Connecting an app later.** `--connect claude` gives the tools to Claude Code at the end of `learn`. If you left it out,
+`nightskill install-skills my-app` does the same afterwards: it copies the skills and prints the command that registers
+the tools (`--agent codex`, `gemini`, `copilot` or `all` for other agents).
+
+**Updating.** `pip install -U "nightskill[lite]"` is all. The apps you already learned update themselves, without
+learning them again.
 
 ## Learn more
 

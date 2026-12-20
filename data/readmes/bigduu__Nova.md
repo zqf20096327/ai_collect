@@ -1,17 +1,17 @@
 # Nova
 
+[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/nova/)
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**Let any MCP agent use your real Mac or Windows apps.** Nova is a single Rust
-binary, with no Python runtime, that gives Claude Desktop, Cursor, Codex, Claude
-Code and other MCP clients screenshots, native OCR, keyboard and mouse input,
-clipboard access, window/app control and Accessibility/UIA actions on macOS and
-Windows.
+**Control macOS, Windows and Linux desktops through MCP.** Nova provides
+screenshots, OCR, input, clipboard access, window management and accessibility
+actions. The Linux desktop edition supports X11 and Wayland.
 
 [Releases](https://github.com/bigduu/Nova/releases/latest) · Part of [Bodhi](https://github.com/bigduu/Zenith) · [Bodhi desktop app](https://github.com/bigduu/Bodhi-AI/releases/latest) · [MIT](LICENSE)
 
-- **Your real desktop, not a VM:** macOS 14+ (Apple Silicon and Intel) and
-  Windows x64/ARM64.
+- **Your real desktop, not a VM:** macOS 14+ (Apple Silicon and Intel),
+  Windows x64/ARM64 and Linux (X11 and Wayland).
 - **Reads before it clicks:** Accessibility/UIA controls, Apple Vision or
   Windows OCR, and per-window screenshots with zoom. Clicks are given in the
   screenshot's pixel space and mapped back to the screen.
@@ -31,6 +31,23 @@ navigation/click calls). It was captured on Linux, so it does not show native
 macOS/Windows desktop control or model reasoning. The reproduction notes explain
 the `--npx` adapter and isolated browser.
 
+
+## Quick start
+
+After [installing Nova 0.3.8](#install), run `nova live` to open the floating
+orb. Click it, type a task and press Enter. Run `nova settings` to open the
+model center and choose a model or configure a connection.
+
+Passing a task to `nova live` previews it in the terminal. The first command
+below shows the proposed action without launching Chrome. To proceed, run
+`nova live --execute "Open Chrome"` and confirm in the terminal. In the window
+example, replace `Demo` and `Save` with a visible window title and button label.
+
+```sh
+nova live "Open Chrome"
+nova live --search --engine bing "Rust programming language"
+nova live --window "Demo" --local-only "Click Save"
+```
 
 ## Model center
 
@@ -73,13 +90,14 @@ or `nova models infer dexter --image screenshot.png "Find Search"`.
 
 ## Floating desktop assistant (development preview)
 
-Run `nova overlay` or choose **Show / Hide Nova Live** from the Nova.app menu on macOS.
+Run `nova live` to open the floating orb. The original `nova overlay` command
+still works. On macOS you can also choose **Show / Hide Nova Live** from the Nova.app menu.
 Drag the orb or logo to move the translucent panel above ordinary windows. Click it
 to expand or collapse. Type in the single-line field and press Enter. Replies appear
 above the field and scroll if needed. Esc stops a turn or collapses an idle panel.
 Close it with ⌘W or Alt+F4.
 
-With the default backend, press Enter once for `Open Chrome` or
+In the panel with the default backend, press Enter once for `Open Chrome` or
 `Open Chrome and search Bing for Hangzhou weather`. Clear launch and public search
 commands run locally without another approval. A search sends the terms to the
 selected engine in your regular Chrome profile and may appear in browser history.
@@ -180,7 +198,7 @@ authorized tool or accessible desktop content. Use the matching Bamboo source
 build for direct loopback MCP execution. An older host may list a tool and
 return HTTP 404 on execution.
 
-## Nova Live on macOS and Windows (v0.3.3 preview)
+## Nova Live in the terminal
 
 With `--window`, Live selects a route automatically. Omit `--execute` for preview.
 
@@ -207,8 +225,9 @@ confirmation.
 Use `--local-only` to keep the task and images on this device. For connected
 enterprise tools such as calendars use `nova agent`.
 
-With no `--window`, Nova sends only the
-task text. The model can propose one public web search, ask for a missing
+Without `--window`, Nova recognizes explicit Chrome launch requests such as
+`nova live "打开 Chrome"` locally. When planning a search with a model, Nova sends
+only the task text. The model can propose one public web search, ask for a missing
 detail or stop. Check the engine and keywords before approving. Use
 `--search` for literal keywords without contacting Bamboo.
 
@@ -418,11 +437,43 @@ confirmation, input and status verification. Set `BAMBOO_PORT` for a custom port
 
 | Platform | Install source |
 | --- | --- |
+| macOS 14+ (standalone app) | [Nova.app development preview](#novaapp-development-preview) for Apple Silicon and Intel |
 | macOS 14+ (Homebrew) | `brew install bigduu/tap/nova` |
-| macOS 14+ (manual) | `nova-v<version>-universal-apple-darwin.tar.gz` from [Releases](https://github.com/bigduu/Nova/releases/latest) |
-| Windows x86_64 | `nova-v<version>-x86_64-pc-windows-msvc.zip` |
-| Windows ARM64 | `nova-v<version>-aarch64-pc-windows-msvc.zip` |
-| Linux | Desktop control is not supported (headless protocol checks only) |
+| macOS 14+ (manual) | [`nova-v0.3.8-universal-apple-darwin.tar.gz`](https://github.com/bigduu/Nova/releases/download/v0.3.8/nova-v0.3.8-universal-apple-darwin.tar.gz) |
+| Windows x86_64 | [`nova-v0.3.8-x86_64-pc-windows-msvc.zip`](https://github.com/bigduu/Nova/releases/download/v0.3.8/nova-v0.3.8-x86_64-pc-windows-msvc.zip) |
+| Windows ARM64 | [`nova-v0.3.8-aarch64-pc-windows-msvc.zip`](https://github.com/bigduu/Nova/releases/download/v0.3.8/nova-v0.3.8-aarch64-pc-windows-msvc.zip) |
+| Linux | [x64](https://github.com/bigduu/Nova/releases/download/v0.3.8/nova-v0.3.8-x86_64-unknown-linux-gnu.tar.gz) · [ARM64](https://github.com/bigduu/Nova/releases/download/v0.3.8/nova-v0.3.8-aarch64-unknown-linux-gnu.tar.gz) · [Setup](#linux-desktop) |
+
+### Linux desktop
+
+The prebuilt archives target Ubuntu 24.04 or compatible systems. Install GTK 4.14+, OpenSSL 3 and the runtime dependencies below. Extract the archive and run `./nova --selftest`.
+
+Use Rust 1.97+, GTK 4.14+ and an active desktop session. On Debian 13 or
+Ubuntu 24.04 run these commands from the Nova source directory.
+
+```sh
+sudo apt install build-essential pkg-config libgtk-4-dev libssl-dev libglib2.0-bin \
+  xdotool xclip libsecret-tools at-spi2-core python3-gi gir1.2-atspi-2.0 tesseract-ocr
+cargo install --locked --path . --features linux-desktop
+nova settings
+nova live
+```
+
+- **Model center** runs in a native NSH GTK window. Download, resume or verify model files and select Bamboo or an OpenAI-compatible HTTP endpoint (SSE or JSON). For local inference connect a local server. The Apple silicon inference scripts and voice input are unavailable on Linux. Saving keys requires a D-Bus session and an unlocked Secret Service keyring. You can also configure an environment variable name.
+- **Floating panel** supports dragging, click to expand, Enter to submit and Esc to cancel or fold. Right-click the logo for settings or quit. Ctrl+Enter approves one step and Ctrl+Q quits. Nova requests always-on-top from the X11 window manager.
+- **X11** requires XTEST and an EWMH window manager. Run `nova --selftest` to check capture, windows and pointer. Input uses the foreground desktop. Live rechecks window ownership before input and requires a verified editable field for typing. AT-SPI reads controls and activates buttons via system Python bindings. Install Tesseract language packs for OCR. Preview with `nova live --window "Window title" --local-only "Click Save"`.
+- **Wayland accessibility** uses AT-SPI to inspect windows, activate buttons and fill ordinary text fields in apps exposing accessible controls. The panel uses the active window reported by the app. If it is unavailable, preview with `nova live --window "Window title" --local-only "Click Save"` and add `--execute` to approve each step. Live operates on named buttons. AT-SPI bounds are relative to the window and cannot be used for screen clicks.
+- **Wayland capture and input** require PipeWire and the XDG Desktop Portal backend for your desktop. Install the packages below. Run `nova --selftest` for an independent check. In `nova mcp`, call `screenshot` without `window` and with `marks=false`, then select one monitor in the system dialog. Each MCP session uses its own grant. Screenshot results report pointer and keyboard availability. ScreenCast alone enables capture, zoom and OCR.
+- **Input scope** follows the grant. Move, click and scroll in the latest image's pixels. Keyboard events go to the focused app. Prefer `ax_set_value` for complex text because key handling depends on the layout and compositor. Named window capture, global pointer queries and background key or pointer injection are unavailable on Wayland. The compositor controls stacking. Stop sharing via the desktop indicator. Nova does not persist grants or fall back to XWayland.
+
+```sh
+sudo apt install xdg-desktop-portal pipewire wl-clipboard gstreamer1.0-pipewire \
+  gstreamer1.0-plugins-base python3-gst-1.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
+```
+
+- **Headless servers** can omit the feature. The Docker image still builds without GTK.
+
+### Other platforms
 
 **Homebrew (macOS):**
 
@@ -437,15 +488,23 @@ MCP client or grant macOS permissions. Run `which nova` to find the path to use
 below: usually `/opt/homebrew/bin/nova` on Apple Silicon and
 `/usr/local/bin/nova` on Intel Macs.
 
-**npm (macOS and Windows):** Homebrew stays the recommended macOS install.
-`@bigduu/nova` is a Node launcher that downloads the GitHub Release binary
-matching its package version and the host platform. It supports universal
-macOS and Windows x64 / ARM64. It does not install a
-Linux desktop binary. The MCP Registry name is `io.github.bigduu/nova`.
+**npm on macOS, Windows and Linux**
+
+Starting with 0.3.8, the CLI and compatible Bamboo hosts install **`@bigduu/nova`**.
+It includes the universal macOS executable, Windows and Linux x64 and ARM64
+executables, and the signed Bamboo integration. The CLI selects the bundled
+program for this computer without install scripts or a second download.
+The MCP Registry name is `io.github.bigduu/nova`.
+
+In Bamboo, use the Nova card to install or update. Bamboo verifies the signed
+release and manages the host executable separately from a global CLI install.
+Older hosts can keep their existing Nova installation until the host updates.
+The macOS managed MCP service still requires a separate Nova.app installation.
 
 ```sh
-npx @bigduu/nova --version
-npm i -g @bigduu/nova
+npm install --global @bigduu/nova@latest
+nova --version
+nova live
 ```
 
 An MCP client that cannot answer an install prompt should call `npx` with `-y`:
@@ -512,6 +571,9 @@ unrelated project. The npm package is `@bigduu/nova` (see above).
 | Path | What you get |
 | --- | --- |
 | [Published v0.3.0](https://github.com/bigduu/Nova/releases/tag/v0.3.0) (Homebrew and release archives) | Screenshots, `zoom_region`, OCR, numbered marks with `click_mark`, mouse/keyboard input, AX/UIA actions including `ax_read` / `read_ui` / `ax_activate`, `inspect_app`, managed `nova mcp`, Nova.app development preview, optional Chrome DevTools sidecar, consent-based [Chrome bridge](chrome/README.md), windows/apps, clipboard, `batch_actions` (64-step limit + structured failure), `wait`. |
+| [v0.3.8](https://github.com/bigduu/Nova/releases/tag/v0.3.8) | One npm package for Nova Live, the CLI and Bamboo. |
+| [v0.3.7](https://github.com/bigduu/Nova/releases/tag/v0.3.7) | Run `nova live` to open the floating orb or pass a task for a terminal preview. `nova overlay` remains available. |
+| [v0.3.6](https://github.com/bigduu/Nova/releases/tag/v0.3.6) | Ships Linux x64 and ARM64 desktop builds with the native model center, floating panel, X11, Wayland screen sharing and accessible actions. |
 | [v0.3.5](https://github.com/bigduu/Nova/releases/tag/v0.3.5) | Adds the native NSH model center, verified downloads, local inference, HTTP streaming and voice input in Nova Live. |
 | [v0.3.4](https://github.com/bigduu/Nova/releases/tag/v0.3.4) | Signs plugin release metadata so Bamboo can verify npm updates independently. |
 | [v0.3.3](https://github.com/bigduu/Nova/releases/tag/v0.3.3) | Adds streaming button plans across pages, verified Jiandu routines and a separate Agent verification step without another planning request. |
@@ -584,7 +646,7 @@ and tell me which buttons you can see."*
 }
 ```
 
-Windows and Linux headless builds serve ordinary stdio MCP. On macOS, `mcp`
+Windows and Linux builds serve ordinary stdio MCP. On macOS, `mcp`
 only connects to the independent Nova.app, launching it through LaunchServices
 when needed. Install the app separately, open it once, and grant
 **Accessibility** to Nova; **Screen Recording** is needed for capture, OCR, and
@@ -819,9 +881,7 @@ and `ax_read` still return the requested content.
 
 ## Requirements
 
-- **Linux:** the source builds a headless MCP server for protocol checks; native
-  desktop actions return an unsupported/headless error. This is not Linux
-  desktop automation.
+- **Linux** See [Linux desktop](#linux-desktop).
 - **macOS 14+** for the macOS desktop backend. The release archive is universal
   and runs on Apple Silicon and Intel Macs.
 - **Windows x86_64 or ARM64** for the Windows desktop backend. GitHub Releases
@@ -894,41 +954,37 @@ cargo run -- --http --addr 127.0.0.1:8080
 
 ## Nova.app development preview
 
-Releases cut from a revision containing the app packaging workflow also attach:
-
-`nova-v<version>-universal-apple-darwin-development-app.zip`
-
-This archive contains a universal `Nova.app` that runs Nova's per-user app
-service without a Dock icon. It gives Screen Recording and Accessibility a Nova
-application identity instead of making the MCP host (for example, Bodhi) the
-permission subject. Install and start it with:
-
-```sh
-shasum -a 256 -c nova-v*-universal-apple-darwin-development-app.zip.sha256
-unzip nova-v*-universal-apple-darwin-development-app.zip
-ditto Nova.app /Applications/Nova.app
-open -gj -b com.zenith.nova
-```
-
-Install the app independently of Bodhi and the plugin's downloaded CLI. Keep it
-at `/Applications/Nova.app` (or `~/Applications/Nova.app`), outside Bodhi.app and
-the plugin directory. The plugin still downloads the CLI archive and uses it
-only as the connector on macOS; installing/updating the plugin does not install
-or update Nova.app. Use a CLI and app built from the same current version.
-
-Configure a stdio MCP client with `nova mcp`, as shown in
-[Use it from an MCP client](#use-it-from-an-mcp-client) below. If no app archive
-has been published for the current code, build both macOS architectures,
-combine them into a universal binary, then assemble the app with
-[`package-development-app.sh`](packaging/macos/package-development-app.sh),
-which requires a universal binary and the matching Cargo version as arguments.
+Nova.app runs from the macOS menu bar and includes the matching MCP executable.
+You can use it without installing Bamboo, Bodhi, Homebrew or a separate CLI.
 
 > [!WARNING]
-> The app archive is **DEVELOPMENT ONLY**. It is ad-hoc signed, not Developer ID
-> signed, not notarized, and not stapled. Gatekeeper can block it, and replacing
-> it with a differently signed build can require granting TCC permissions again.
-> The existing universal CLI `.tar.gz` remains the supported artifact consumed
-> by Homebrew and Bamboo; the app `.zip` does not replace it.
+> The DMG and ZIP contain the same **DEVELOPMENT ONLY** app. It is ad-hoc
+> signed, without Developer ID signing, notarization or stapling. Gatekeeper
+> may block it. Updates can require granting permissions again.
+
+1. In [Releases](https://github.com/bigduu/Nova/releases/latest), download
+   `nova-v<version>-universal-apple-darwin-development-app.dmg` and its
+   `.sha256` file. For releases with only a development app ZIP, use that
+   archive and its checksum instead.
+2. Verify the download with `shasum -a 256 -c <filename>.sha256`. Open the
+   disk image or extract the ZIP. Drag Nova.app to Applications. If you
+   already use `~/Applications/Nova.app`, keep a single copy in that location.
+   Quit the running app before replacing it and eject the disk image.
+3. Open the installed Nova.app. Look for **Nova** in the menu bar. Use
+   **Models & Connections** to configure a model or **Show / Hide Nova Live**
+   to bring up the floating panel. Grant Accessibility and Screen Recording
+   to Nova as needed.
+4. To connect an MCP client, set its command to
+   `/Applications/Nova.app/Contents/MacOS/nova` with arguments `["mcp"]`.
+   Use the absolute installation path if you chose your own Applications folder.
+
+The ZIP remains the input for `nova app install`. Homebrew and the Bamboo
+plugin still use the universal CLI `.tar.gz`. Updating that CLI does not
+update the app. Keep any separate connector on the same version as Nova.app.
+
+To package a local universal binary, run
+`packaging/macos/package-development-app.sh ./nova <version> app-dist` followed
+by `packaging/macos/package-development-dmg.sh app-dist <version>`.
 
 #### Initial app setup and explicit local signing
 
@@ -936,7 +992,7 @@ Use the app archive and connector from the same release.
 
 ```sh
 nova app status
-nova app install --archive /absolute/path/to/nova-v0.3.3-universal-apple-darwin-development-app.zip \
+nova app install --archive /absolute/path/to/nova-v0.3.8-universal-apple-darwin-development-app.zip \
   --sha256 <64-hex-digits-from-a-trusted-release-or-catalogue>
 ```
 
@@ -1302,15 +1358,36 @@ x86_64/ARM64 archives and the Bamboo plugin bundle. The CLI `.tar.gz` name and
 checksum outputs stay unchanged for Homebrew and the Bamboo plugin
 manifest.
 
-After signed stable plugin assets are uploaded, Release dispatches
-`publish-plugin-npm.yml` on `master` for `@bigduu/nova-plugin`. Configure the
-npm trusted publisher for `bigduu/Nova`, that workflow file and the
-`npm-plugin` environment, restricted to `master`. The CLI token is separate.
-To check or retry a release without rebuilding, run **Publish Nova plugin to npm**
-on `master` with its version (omit `v`) and `verify` or `publish`. Existing
-versions must match the signed contents. Only newer stable versions can advance
-`latest`. The one-time `activate` operation uses release `0.3.1` to publish
-`0.3.1-oidc.0` under `oidc-check`, preserving the signed plugin and `latest`.
+### Publishing Nova to npm
+
+After signing the release, the release workflow dispatches [Publish Nova to npm](https://github.com/bigduu/Nova/actions/workflows/publish-cli-npm.yml)
+on `master`. A read-only job verifies the immutable tag, commit, signed bundle,
+release receipt and all five native programs. It packages them with the tagged
+launcher and README. The `npm-cli` job uses GitHub OIDC to publish this single
+archive with provenance. The workflow verifies the exact tarball and `latest`.
+The old `@bigduu/nova-plugin` package stays available for existing hosts through
+0.3.7 and receives no further releases.
+
+**One-time setup.** Restrict the GitHub environment `npm-cli` to the `master`
+branch. In [npm package settings](https://www.npmjs.com/package/@bigduu/nova/access),
+add a [GitHub Actions trusted publisher](https://docs.npmjs.com/trusted-publishers/)
+for `bigduu/Nova`, workflow filename `publish-cli-npm.yml`, environment `npm-cli`.
+Allow direct `npm publish`. Keep account 2FA enabled. No npm token is needed in
+GitHub. Keep the workflow filename and environment aligned with the trusted publisher.
+
+**Verify or retry.** Run the Nova workflow on `master` with the stable version,
+its full tag commit and `operation=verify`. To publish, change the operation to
+`publish`. This reuses the signed GitHub Release without rebuilding it.
+
+```sh
+version=0.3.8
+gh workflow run publish-cli-npm.yml --repo bigduu/Nova --ref master \
+  -f version="$version" -f release_commit="$(git rev-parse "v$version^{commit}")" -f operation=verify
+```
+
+The command queues verification only. After a successful `publish` run, check
+`npm view @bigduu/nova dist-tags.latest`. A retry for an existing version fails
+if `latest` is missing or behind. Check registry propagation before retrying.
 
 Run the hermetic release checks before tagging:
 

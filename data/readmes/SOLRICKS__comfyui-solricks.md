@@ -152,10 +152,14 @@ https://github.com/user-attachments/assets/5852ae0f-64df-43cb-82b7-2277df85f563
 
 ---
 
-## Video Text Tracking
+## Video Text Lock
 
 Reference-guided restoration of text, logos, and product labels in AI-generated videos.
-Adaptive surface tracking, selective print reconstruction, and occlusion protection.
+Adaptive surface tracking, print reconstruction, and occlusion protection.
+
+![Video Text Lock — Surface Tracking](assets/video-text-lock-tracking.gif)
+
+*Reference artwork replacement with adaptive surface tracking.*
 
 ---
 

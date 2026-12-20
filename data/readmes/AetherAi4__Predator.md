@@ -15,7 +15,7 @@
 
 **Aether AI LLC** maintains Predator and all of its open-source tools. The Console and operator software are private. This repository includes [public verification tools](packages/README.md), [sample evidence](tools/mission-pack-vectors/valid) and [research](docs/README.md#gen4-validation-records).
 
-**Demos** · [R4D](#engagement-demo) · [Console](#console-demo) · [F4CUS](#f4cus) · [P-BOX](#ghostlink-p-box) · [BLU4](#blu4-demo) · [ATL4S](#atl4s-demo)
+**Demos** · [R4D](#engagement-demo) · [Console](#console-demo) · [T4LON](#t4lon-demo) · [DNS → R4D](#t4lon-dns-demo) · [P-BOX](#ghostlink-p-box) · [BLU4](#blu4-demo) · [ATL4S](#atl4s-demo)
 
 <a id="how-it-works"></a><a id="how-a-mission-becomes-reusable-evidence"></a>
 <a id="predator-subsystem-map"></a>
@@ -37,11 +37,15 @@ flowchart LR
     G --> I["Signed report"]
 ```
 
-A reviewer can [check the operator’s signature and the files in a report](#verify-a-mission) without access to the Console. Closing a finding still requires independent evidence that the repair worked.
+Anyone can [check the signature and files in a report](#verify-a-mission) without the Console. A finding stays open until independent evidence shows the repair worked.
 
-P-BOX provides a disposable environment for rehearsing a change. BLU4 checks signed observations against the owner’s response policy. ATL4S delivers approved repairs to disconnected sites.
+Each part has one job:
 
-[F4CUS](#f4cus) brings System 1 computer interaction to Predator. Its private Studio prototype follows a user’s corrections and checks the result in the application.
+- **[R4D](#security-workflows)** tests what the owner approved and records every step.
+- **[T4LON](#t4lon)** shows what outsiders can see. [R4D starts from it](#t4lon-r4d), and BLU4 learns its blind spots. Its control part, [F4CUS](#t4lon-control), works inside software the way a person does and checks each result.
+- **[P-BOX](#p-box)** gives you a throwaway Linux machine to rehearse a change.
+- **[BLU4](#defensive-swarm-and-watchdog)** checks what the sensors report against the owner’s response policy.
+- **[ATL4S](#atlas-delivery)** delivers approved repairs to sites with no internet connection.
 
 [Open the subsystem map](docs/assets/predator-subsystem-map.svg) · [Find a workflow by role](docs/guides/reference.md#where-to-start) · [Glossary](docs/guides/reference.md#glossary)
 
@@ -55,7 +59,10 @@ P-BOX provides a disposable environment for rehearsing a change. BLU4 checks sig
 | --- | --- |
 | Trace a finding or inspect coverage | [R4D engagement review](#r4d-engagement) · [Console](#r4d-console) |
 | Run an authorized penetration test | [R4D · Autonomous AI red team](#security-workflows) |
-| Trace duplicate receipts to a single payment | [F4CUS · Continuous computer intelligence](#f4cus) |
+| Find what outsiders can learn about your systems | [T4LON · Recon and map](#t4lon) |
+| See what your DNS tells an attacker | [T4LON · DNS layer](#t4lon-dns) |
+| Start a test from what outsiders can see | [T4LON → R4D](#t4lon-r4d) |
+| Trace duplicate receipts to a single payment | [T4LON · F4CUS control](#t4lon-control) |
 | Open a desktop or build a lab | [P-BOX](#p-box) |
 | Investigate an incident | [BLU4](#defensive-swarm-and-watchdog) |
 | Deliver a repair offline | [ATL4S](#atlas-delivery) |
@@ -81,7 +88,7 @@ R4D coordinates AI agents on an authorized engagement. The owner specifies the s
 - **Analysis.** Keep model suggestions separate from observations that a reviewer can verify.
 - **Reporting.** Trace each finding to its source, record conflicting evidence and follow the repair through retest in the [Console](#investigations-and-reports).
 
-[Enterprise security](#enterprise-security) · [Diagnostics](#diagnostics-and-evidence) · [Operator tools](#engineering-and-operator-tools) · [Crucible](#crucible-adaptive-quantum-threat-modeling) · [Attack-chain map](#attack-chain-library) · [CVE catalog](#cve-catalog-and-database) · [Nano × R4D](#nano-language-and-its-search-mechanics)
+[T4LON](#t4lon) · [Enterprise security](#enterprise-security) · [Diagnostics](#diagnostics-and-evidence) · [Operator tools](#engineering-and-operator-tools) · [Crucible](#crucible-adaptive-quantum-threat-modeling) · [Attack-chain map](#attack-chain-library) · [CVE catalog](#cve-catalog-and-database) · [Nano × R4D](#nano-language-and-its-search-mechanics)
 
 <a id="r4d-engagement"></a>
 
@@ -112,13 +119,142 @@ In the [recorded example](#engagement-demo), the signed scope lists **two entrie
 
 A repair and a retest can both be recorded while their relationship remains unknown. Check the [evidence behind the decision](#investigations-and-reports) before closing a finding.
 
+<a id="t4lon"></a>
+
+### T4LON · See your systems the way an outsider does
+
+<p align="center">
+  <a href="docs/assets/t4lon-logo.jpg"><img src="docs/assets/t4lon-logo.jpg" width="260" alt="T4LON. A black and red claw above the word T4LON in white pixel letters, with the 4 in red."></a>
+</p>
+
+**What can a stranger on the internet learn about your systems?** T4LON, Predator’s open-source intelligence (OSINT) layer, helps you find out first. It reads what is already public about your own assets, puts it on a map and lets Predator act on it inside software, with your approval.
+
+<a id="t4lon-demo"></a>
+
+<p align="center">
+  <a href="docs/media/t4lon/t4lon-demo.mp4"><img src="docs/media/t4lon/t4lon-demo.gif" width="960" alt="T4LON runs Recon on a synthetic domain and maps its names and servers at an office in Lakewood Ranch, Florida and the DigitalOcean NYC1 region. F4CUS then finds the server no sensor watches, flags a dangling DNS name and files a fix that Predator Verify checks."></a><br>
+  <sub>Scripted local demo · Synthetic names, hosts and findings · Map view in development · <a href="docs/media/t4lon/t4lon-demo.mp4">Watch with playback controls (57 seconds)</a></sub>
+</p>
+
+<a id="t4lon-recon"></a><a id="t4lon-map"></a>
+
+<p align="center">
+  <a href="docs/guides/t4lon.md#recon"><img src="docs/assets/card-t4lon-recon.svg" width="32%" alt="Recon: what outsiders can see. Nine checks on names, DNS, mail, certificates, code and servers. Your assets only, signed evidence."></a>
+  <a href="docs/guides/t4lon.md#map"><img src="docs/assets/card-t4lon-map.svg" width="32%" alt="Map: where your systems are. Every proven name on your sites, with each site's sensor coverage. In development, nothing guessed."></a>
+  <a href="#t4lon-control"><img src="docs/assets/card-t4lon-control.svg" width="32%" alt="Control, F4CUS: Predator at the keyboard. Works in software like a person, checks each result, stops on cue. You approve, it verifies."></a><br>
+  <sub>Recon is built and tested on test data · The map is in development · F4CUS is a private Studio prototype</sub>
+</p>
+
+<a id="t4lon-red-and-blue"></a>
+
+```mermaid
+flowchart LR
+    S["Your signed scope"] --> R
+    A["Your approval"] --> C
+    subgraph T4LON["T4LON"]
+        R["Recon · OSINT<br/>what outsiders can see"] --> M["Map<br/>where your systems are"]
+        C["Control · F4CUS<br/>works in software for you"]
+    end
+    R --> RED["R4D · red<br/>tests start from outside evidence"]
+    R --> BLUE["BLU4 · blue<br/>blind spots and outside changes"]
+    M --> BLUE
+    C --> RED
+    C --> BLUE
+    C --> X["Other work<br/>investigations, checks and reports"]
+    classDef part fill:#161616,stroke:#e11d2a,color:#ffffff
+    classDef input fill:#111827,stroke:#9ca3af,stroke-dasharray:4 3,color:#ffffff
+    classDef other fill:#1f2430,stroke:#9ca3af,color:#ffffff
+    classDef red fill:#7f1d1d,stroke:#f87171,color:#ffffff
+    classDef blue fill:#1e3a8a,stroke:#60a5fa,color:#ffffff
+    class R,M,C part
+    class S,A input
+    class X other
+    class RED red
+    class BLUE blue
+    style T4LON fill:#0b0b0b,stroke:#e11d2a,color:#ffffff
+    linkStyle default stroke:#9ca3af,stroke-width:1.6px
+```
+
+<a id="t4lon-dns"></a>
+
+#### The DNS layer · The internet’s phone book
+
+**What does your DNS tell an attacker?** Every name you publish is a listing in the internet’s phone book. It gives the address a computer should call, or forwards to another name, an alias. Anyone can read those listings, and attacks usually start there. T4LON reads them first. It takes your names from the public certificate logs, never guesses one, looks each one up once through a single resolver, and checks every answer against your signed scope.
+
+A synthetic example for `aether-demo.test`:
+
+| Listing | Points to | What T4LON sees |
+| --- | --- | --- |
+| `api` | `203.0.113.21` | **Proven yours.** The address is inside your signed ranges. |
+| `status` | `203.0.113.13` | **New** since your last accepted look. Did your team add it? |
+| `promo` | `192.0.2.44` | **Not proven.** The address is outside your signed ranges, so nothing contacts it. |
+| `legacy-cdn` | an alias to `aether-demo.cdn-old.example`, which no longer exists | **Dangling alias.** Whoever registers that name could answer as yours. T4LON flags it and claims nothing. |
+| Mail records | DMARC `none`, changed from `quarantine` | **Mail changed.** Mail that fakes your domain is no longer held back. |
+
+Names in a certificate that aren’t under your domains are counted and dropped, never looked up. Every answer is recorded once and replays offline. [More on the DNS layer](docs/guides/t4lon.md#the-dns-layer)
+
+<a id="t4lon-r4d"></a>
+
+#### Red · How T4LON feeds R4D
+
+**Where does an attack start?** With what anyone can see, so R4D starts there too. T4LON’s evidence opens an authorized engagement. It adds evidence, never permission.
+
+<a id="t4lon-dns-demo"></a>
+
+<p align="center">
+  <a href="docs/media/t4lon/t4lon-dns-r4d.mp4"><img src="docs/media/t4lon/t4lon-dns-r4d.gif" width="960" alt="T4LON reads the DNS phone book for a synthetic domain: seven names are proven, one alias dangles, one name answers from outside the signed ranges and the mail policy weakened. The evidence goes to R4D engagement ENG-07, which matches each change to attack chains, leaves the out-of-scope name alone and drafts a verified finding for the dangling alias."></a><br>
+  <sub>Scripted local demo · Synthetic names, addresses and findings · Screens drawn for the demo · <a href="docs/media/t4lon/t4lon-dns-r4d.mp4">Watch with playback controls (45 seconds)</a></sub>
+</p>
+
+<p align="center">
+  <a href="docs/guides/t4lon.md#red"><img src="docs/assets/t4lon-r4d-path.svg" width="960" alt="From T4LON to R4D in five steps. 1, Seal: what T4LON saw, as signed evidence. 2, Admit: into an authorized R4D engagement, with your approval. 3, Match: each change leads to attack chains. 4, Test: only inside your signed scope. 5, Trace: every finding back to the outside fact."></a><br>
+  <sub>Built and tested on synthetic data in the private Gen4 build · No live engagement has used T4LON evidence yet · <a href="docs/guides/t4lon.md#red">The whole path</a></sub>
+</p>
+
+R4D’s scanner sorts every change into one of twelve kinds, and each kind leads to the attack chains that use it. A dangling alias leads to chains about taking over a DNS name. A weakened mail policy leads to spoofed-sender phishing. The model pinned to each chain sees outside text only as quoted data, a step that touches a host needs your approval, and a name outside your scope is left alone.
+
+<a id="t4lon-blue"></a>
+
+#### Blue · How T4LON helps BLU4
+
+T4LON shows your defenders what they can’t see from inside: names with no sensor behind them, and outside changes nobody on your team made. It only informs. It never starts, raises or extends a BLU4 response; BLU4’s own response policy decides that.
+
+**T4LON’s ground rules.** It looks only at assets your signed scope proves are yours. It keeps nothing about people and never touches anyone else’s systems. Every answer is recorded once and replayed offline. Nothing runs without your approval, and a model never picks the target.
+
+<a id="t4lon-control"></a><a id="f4cus"></a><a id="what-f4cus-can-review"></a>
+
+#### Control · F4CUS
+
+**Your computer. Your context. Your control.** F4CUS works in software the way a person does: it reads the screen, takes a step and checks the result before going on. That lets Predator take on red missions, blue investigations and everyday tasks outside security. The aim is any software you can see on a screen. Today it runs in browsers in the private Gen4 research build, where you can describe a task, correct it as the screen changes and take control at any step.
+
+<a id="f4cus-demo"></a>
+
+<p align="center">
+  <a href="docs/media/f4cus/f4cus-one-order.mp4"><img src="docs/media/f4cus/f4cus-one-order.gif" width="960" alt="F4CUS, T4LON’s control part, traces two receipts to one $128 payment, checks guest checkout and reopens the report attached to case NS-042."></a><br>
+  <sub>Scripted local demo · Synthetic orders · <a href="docs/media/f4cus/f4cus-one-order.mp4">Watch with playback controls (53 seconds)</a></sub>
+</p>
+
+**One order, two receipts.** Did the customer pay twice? F4CUS reproduces the checkout in a local lab and follows the order into the payment ledger. A retry sent a second receipt, and the ledger shows **one $128 charge**.
+
+| Mode | Who controls the next step? |
+| --- | --- |
+| **Show me** | F4CUS highlights the control. You make the change. |
+| **Work with me** | Review each proposed action before it runs. |
+| **Handle it** | Delegate approved, reversible actions. Other changes still require review. |
+
+In offline tests, F4CUS verified **800 of 800** drafts where the previous controller managed 400, refused all **200** revoked attempts, recovered its evidence after **100 of 100** restarts and took no new action in **1,000** takeovers. Its median review in local Chromium tests was **30% faster**. The draft simulation used one sample app and made no model calls. Live model accuracy and desktop control are still being evaluated.
+
+[T4LON guide](docs/guides/t4lon.md) · [F4CUS guide](docs/guides/f4cus.md) · [How F4CUS was measured](docs/guides/f4cus.md#how-the-results-were-measured) · [Outside-view format note](docs/research/blu4-outside-view-v1.md) · [↑ Explore](#explore-predator)
+
 <a id="the-cli-crucible-and-the-research-loop"></a><a id="crucible-adaptive-modeling-and-quantum-depth"></a>
 <a id="crucible-adaptive-quantum-threat-modeling"></a><a id="crucible--adaptive-quantum-threat-modeling"></a>
 <a id="adaptive-quantum-threat-modeling--crucible"></a>
 
-### Crucible · Review a decision
+<a id="crucible-adaptive-lockpick"></a><a id="crucible--review-a-decision"></a>
 
-**What evidence changed the reviewer’s mind?** Crucible saves the question, source revision and supporting observations at each checkpoint. Reopen one to compare a model’s suggestion with what the software actually did.
+### Crucible · Adaptive lockpick
+
+**How does R4D choose what to try next?** The way a lockpick works a lock. Crucible holds on to what is already proven, tries the most promising pin first and adapts after every click or miss.
 
 <a id="crucible-fan-out-depth"></a><a id="the-lock-part-by-part"></a>
 
@@ -130,12 +266,16 @@ A repair and a retest can both be recorded while their relationship remains unkn
 <a id="what-happens-in-one-cycle"></a><a id="the-compounding-loop"></a>
 <a id="the-compounding-loop-quantum-depth-over-ratchet-cycles"></a><a id="quantum-depth"></a>
 
-- **Checkpoint.** The tension wrench represents evidence already gathered, passing tests and open questions.
-- **Candidate explanations.** Each pin represents a hypothesis. A scoring model can rank checks when one is available.
-- **Verification.** A click represents a confirmed result backed by a receipt from the software. Crucible keeps misses, conflicts and inconclusive results too.
-- **Repair review.** A proposed correction gets its own regression test. Reopen the original decision to see what was known before a change or rollback.
+- **Tension wrench · evidence gathered, tests that pass and questions still open. It holds the lock steady between rounds.
+- **Pins · Each pin is one candidate the models idea from the checkpoint: a possible explanation of an attack, failure, or a possible repair.
+- **Choosing the next pin · the ranking.** When a scoring model is available, Crucible turns the candidates into one scoring problem, a QUBO (quadratic unconstrained binary optimization), and tries the best-scoring pin first. The problem can be solved classically, in a quantum circuit simulator or on IBM quantum hardware, and every run records which method it used. The score only sets the order.
+- **The click · the proof.** A pin sets only when a check on the real software returns a receipt. Misses, conflicts and inconclusive results are kept too.
+- **Ratchet · the next round.** Each result becomes the next checkpoint (C0 → Q1 → C1 → Q2 → …), so every round starts from verified evidence instead of from scratch. Quantum depth counts how many quantum-method steps build on each other this way.
+- **Working the set pin · the repair.** A proposed fix gets its own regression test. Reopen the original decision to see what was known before a change or rollback.
+the result produces an attack and repair chain to pinned fixes.
+In the [CharLS study](docs/research/charls-q3.md), on real image-codec source with faults put in on purpose, the third round closed a repair left open at the second checkpoint. Protected tests went from 16 of 24 to 24 of 24, with every earlier pass kept. None of these studies has shown a quantum advantage yet.
 
-[Crucible review cycle](docs/guides/r4d.md#what-happens-in-one-cycle) · [Crucible evidence rules](docs/research/crucible-evidence-contract.md)
+[How one round works](docs/guides/r4d.md#what-happens-in-one-cycle) · [Quantum depth](docs/guides/r4d.md#quantum-depth) · [Crucible evidence rules](docs/research/crucible-evidence-contract.md)
 
 <a id="engineering-and-operator-tools"></a><a id="clean-worktrees-and-unlimited-context"></a>
 <a id="predator-rc-browser-views-and-ctf-work"></a><a id="the-private-cli-around-it"></a>
@@ -144,21 +284,21 @@ A repair and a retest can both be recorded while their relationship remains unkn
 
 ### Operator tools and shared context
 
-- **Predator CLI.** Tie each task to an approved mission, source revision, workspace and evidence pool.
-- **Predator RC.** Watch an approved session, take control and hand it back. RC is in private preview.
-- **CodePro.** Assign work within the approved scope and supply each model with the relevant mission records.
-- **System-2.** Bring workers’ claims, sources and unresolved questions into [one shared record](docs/research/quantum-comm-ops.md#system2-evidence-accounting).
-- **Protocol 1.** Request an advisory review from JEV. A check on the software determines the result.
+- **Predator CLI.** Every task runs against an approved mission, a pinned source revision, its own workspace and its own evidence pool.
+- **Predator RC.** Watch a live session, take the controls and hand them back. Private preview.
+- **CodePro.** Hands out work inside the approved scope and gives each model the mission records it needs.
+- **System-2.** Keeps [one shared record](docs/research/quantum-comm-ops.md#system2-evidence-accounting) of what each worker claimed, the sources behind it and what is still open.
+- **Protocol 1.** Ask JEV for a second opinion. It only advises; a check on the real software decides.
 
 <a id="ucl"></a><a id="ucl--model-agnostic-context-and-memory"></a>
 <a id="model-agnostic-context-and-memory--ucl"></a><a id="agentpool-circuitpool-and-protocol-1"></a>
 
 #### Memory and coordination
 
-- **[Unlimited Context (UCL)](docs/guides/r4d.md#ucl).** Preserve mission records with their sources across sessions. In engagement review, an authenticated host can enable recall of approved summaries. Recall checks current access, expiry and revocation. A summary cannot verify a finding.
-- **AgentPool.** [Coordinate workers](docs/guides/r4d.md#engineering-and-operator-tools) and collect evidence for the approved mission.
-- **CircuitPool.** Save verified procedures alongside failed attempts. Before replay, check compatibility, current evidence and authorization. Each new repair needs separate approval.
-- **[GenPool](#genpool-research).** Turn unresolved findings into proposed follow-up experiments. Local training requires separate consent in [Training Studio](#training-studio).
+- **[Unlimited Context (UCL)](docs/guides/r4d.md#ucl).** Keeps mission records and their sources across sessions. When a host turns on recall of approved summaries, every recall checks access, expiry and revocation again. A summary never counts as proof of a finding.
+- **AgentPool.** [Coordinates the workers](docs/guides/r4d.md#engineering-and-operator-tools) on a mission and collects their evidence.
+- **CircuitPool.** Keeps procedures that worked next to the attempts that failed. Before one is reused, it checks compatibility, current evidence and authorization. Every new repair needs its own approval.
+- **[GenPool](#genpool-research).** Turns open findings into proposed follow-up experiments. Training on them locally needs separate consent in [Training Studio](#training-studio).
 
 <a id="agent-browser-and-http"></a>
 
@@ -305,66 +445,7 @@ The **V17 catalog covers 426 research chains in 18 categories**. Each chain desc
 - **Signed reports.** Choose from 12 designs and export PDF, DOCX, HTML, Markdown or JSON. Check the revision, files and signer offline.
 - **Control references.** Map report items to NIST SP 800-171 requirements and flag unmapped items. The mapping uses synthetic examples and awaits assessor review.
 
-**Locally verified.** Predator Verify accepted a [sample report pack](docs/research/mission-pack-v1.md) offline. It rejected a one-byte change and a signer outside the trusted set. The repair shown still awaits independent confirmation.
-
 [Nine Console chapters](docs/guides/console.md) · [Approval trial](docs/research/console-approvals-v1.md) · [Report formats](docs/guides/console.md#investigations-and-reports) · [↑ Explore](#explore-predator)
-
-<a id="f4cus"></a>
-
-## F4CUS · Continuous computer intelligence
-
-<p align="center">
-  <a href="docs/guides/f4cus.md"><img src="docs/assets/f4cus-banner.svg" width="960" alt="F4CUS by Aether AI. Four violet focus brackets surround a camera aperture."></a>
-</p>
-
-**Your computer. Your context. Your control.**
-
-F4CUS is Predator’s computer operator, built on **System 1**. In the private Gen4 research build, you can describe a supported task, correct it as the screen changes and take control at any step.
-
-**One order, two receipts.** Did the customer pay twice? F4CUS reproduces the checkout in a local lab and follows the order into the payment ledger. A retry sent a second receipt. The ledger shows **one $128 charge**.
-
-<p align="center">
-  <a href="docs/media/f4cus/f4cus-one-order.mp4"><img src="docs/media/f4cus/f4cus-one-order.gif" width="960" alt="F4CUS traces two receipts to one $128 payment, checks guest checkout and reopens the report attached to case NS-042."></a><br>
-  <sub>Scripted local demo · Synthetic orders · <a href="docs/media/f4cus/f4cus-one-order.mp4">Watch with playback controls (53 seconds)</a></sub>
-</p>
-
-Midway through the run, the operator asks F4CUS to check guest checkout too. F4CUS compares both orders with [Predator Verify](#try-predator-verify), saves the evidence and reopens the report it attached to the case.
-
-| Mode | Who controls the next step? |
-| --- | --- |
-| **Show me** | F4CUS highlights the control. You make the change. |
-| **Work with me** | Review each proposed action before it runs. |
-| **Handle it** | Delegate approved, reversible actions. Other changes still require review. |
-
-### What F4CUS can review
-
-- **Engagements and Labs.** Ask the configured Predator text model to suggest a task from a short goal. You can inspect failed baseline checks, review a lab retest or compare the two runs. The Console sends the goal and task descriptions to the model when an authenticated host enables suggestions.
-- **Studio and [P-BOX](#ghostlink-p-box).** Open the offline review workspace in Studio or select a review profile for a local or server P-BOX guest. An operator approves guest startup and selects the reports. The model has no shell access through this workflow.
-- **Perception and control.** F4CUS checks that a control stays visible and in place before acting, then reads the result on screen. In the review workspace, press **P** to pause or resume and **Escape** to stop. A changed control or lost focus stops the sequence.
-- **Memory.** Unlimited Context (UCL) can recall a verified review after a restart. The host checks the current task, operator and evidence pair again before showing the earlier result.
-
-### Local performance
-
-| Chromium test | Previous median | F4CUS median |
-| --- | ---: | ---: |
-| Find a known control among 240 controls | 47.29 ms | **5.62 ms** |
-| Complete a review and verify the displayed result | 857 ms | **597 ms** |
-| Confirm a stop after operator input | 35.63 ms | **32.95 ms** |
-
-Median review time fell **30.38%**. Both builds produced the expected outcome in **27 of 27 trials**, including nine scripted interruptions per build. Neither took a wrong or late action. The test repeated nine synthetic cases three times on one machine. The control lookup ran separately. These timings exclude model inference, VM startup and remote transport.
-
-### Early qualification results
-
-| Controlled evaluation | Result |
-| --- | --- |
-| Verified drafts in the offline simulation | **800/800** solvable attempts, compared with **400/800** for the previous controller |
-| Permission withdrawn | Each controller correctly refused **200/200** revoked attempts |
-| Evidence recovered after restart | **100/100** sessions across **500,000** background events |
-| Simulated takeovers | **1,000** trials, zero new actions accepted after control was withdrawn |
-
-The draft simulation used one sample application and made no model calls. Memory and takeover trials ran separately. Live model accuracy, real local and server VM boots, managed [Agent Browser](https://github.com/AetherAi4/agent-browser) sessions, native desktop control and live voice remain under evaluation.
-
-[Follow the investigation](docs/guides/f4cus.md#one-order-two-receipts) · [Check the evaluation method](docs/guides/f4cus.md#how-the-results-were-measured) · [↑ Explore](#explore-predator)
 
 <a id="p-box-htb-training"></a><a id="p-box"></a>
 <a id="disposable-pwnbox-for-autonomous-missions"></a><a id="p-box-predators-disposable-linux-vm"></a>
@@ -426,32 +507,30 @@ Choose **Systems → Launch P-BOX** on a configured Linux/KVM workstation. The 1
 
 ### Build your own lab
 
-**Will a new policy break checkout?** Save a working shop as a baseline, change one rule and compare the same customer journey in both versions. [Watch the simulated shop demo](docs/media/pbox-studio/build-your-own-lab.mp4)
+**Will a new policy break checkout?** Save a working copy of your shop, change one rule, then run the same customer journey on both versions and see exactly what changed. [Watch the simulated shop demo](docs/media/pbox-studio/build-your-own-lab.mp4)
 
-- **Environment Studio.** Choose from 12 templates and 36 defensive exercises, or connect your own components.
-  - Review permissions and resource needs, save a blueprint and restore an earlier revision.
-- **Experiment Studio.** Specify what must keep working. Compare browser results, HTTP responses and neighboring services.
-  - Schedule repeat checks, suppress duplicates and reopen signed evidence after an interruption.
-- **Research Director.** Turn an unresolved question into a [GenPool experiment](#genpool-research). Review the proposed checks before authorizing a campaign.
-- **Session controls.** Pause at a checkpoint, resume an approved session or cancel the exercise. Simulated sessions released their reservations when approval expired or the owner revoked access.
+- **Environment Studio · build the lab.** Start from one of 12 templates or 36 defensive exercises, or plug in your own components. Check what the lab needs before it runs, save it as a blueprint and go back to an earlier version whenever you like.
+- **Experiment Studio · test a change.** List what must keep working, then compare browser results, HTTP responses and nearby services before and after. Repeat checks run on a schedule, duplicates are folded together, and signed evidence can be reopened after an interruption.
+- **Research Director · chase an open question.** Turn it into a [GenPool experiment](#genpool-research). You review the proposed checks before anything runs.
+- **You stay in control.** Pause at a checkpoint, resume or cancel. In simulated runs, the lab gave back its resources as soon as approval expired or the owner revoked access.
 
 <a id="creator-studio"></a><a id="research-grounds"></a>
 
 ### Teach and practice
 
-- **[Creator Studio](docs/guides/p-box.md#creator-studio).** Choose from 14 original exercises or write a private lesson. Preview the learner’s view and freeze a course revision.
-- **[Research Grounds](docs/guides/p-box.md#research-grounds).** Preserve the learner’s first decision and cited evidence. Compare later attempts and check whether a proposed fix restored the expected behavior.
-- **Offline practice.** Export signed lessons, workbooks and printable PDFs. Sending reviewed practice to [Training Studio](#training-studio) requires separate consent.
+- **[Creator Studio](docs/guides/p-box.md#creator-studio) · write a course.** Start from 14 original exercises or write your own private lesson, see it the way a learner will and freeze a version.
+- **[Research Grounds](docs/guides/p-box.md#research-grounds) · see how people solve it.** Keeps each learner’s first decision and the evidence behind it, so you can compare later attempts and check whether a fix really brought back the expected behavior.
+- **Offline practice.** Export signed lessons, workbooks and printable PDFs. Sending practice to [Training Studio](#training-studio) needs separate consent.
 
 ### Portable labs
 
-- **Package a lab.** Choose from five profiles, review the recipient and sign a `.pbox` file.
-- **Inspect before importing.** Check the publisher, signature and revision before opening a new design. Running, sharing and training each require separate approval.
-- **Manage transfers.** Resume an interrupted transfer or revoke future access. Downloaded copies remain with their recipients.
+- **Package it.** Pick one of five profiles, choose who receives it and sign it as a `.pbox` file.
+- **Check it before you open it.** Confirm who published it, its signature and its version first. Running, sharing and training on it each need their own approval.
+- **Share it safely.** An interrupted transfer picks up where it stopped, and you can revoke future access. Copies already downloaded stay with the people who have them.
 
 <a id="p-box-verification"></a><a id="defensive-verification-for-national-security-programs"></a>
 
-**Local evaluation.** Aether tested the studios with local applications and simulated resources. The transfer preview used synthetic data. Native Linux/KVM qualification, independent cleanup on customer hardware and disconnected transfers under customer keys remain pending.
+**Where this stands.** Aether has tested the studios on local apps with simulated resources, and the transfer preview on synthetic data. Still to come: qualification on native Linux/KVM, independent cleanup checks on customer hardware and offline transfers under a customer’s own keys.
 
 [P-BOX guide](docs/guides/p-box.md) · [Defensive verification](docs/guides/p-box.md#p-box-verification) · [Package formats](docs/guides/p-box.md#portable-labs) · [↑ Explore](#explore-predator)
 

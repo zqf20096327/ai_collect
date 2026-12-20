@@ -2,9 +2,11 @@
 
 ![Agent Huang banner](thumbnail.png)
 
-Agent Huang is a browser-native AI agent for Chrome (Manifest V3). It lives in the sidebar and can open and read tabs, click, fill forms, scroll, run JavaScript, take screenshots, download files, edit the DOM, manage userscripts, schedule tasks, and keep persistent session memory.
+Meet Agent Huang — a free, browser-native AI agent for Chrome (Manifest V3) that lives in your sidebar and actually uses the browser for you.
 
-It speaks the OpenAI-compatible API, so it works with NVIDIA NIM, OpenAI, Claude, Gemini, OpenRouter, local servers, and more.
+It can click, scroll, fill forms, read tabs, run JS, edit the DOM, take screenshots, download files, manage userscripts, schedule tasks, and remember your sessions. Better yet: record your actions and tell it to emulate you so it can play games, learn, and automate pretty much anything while you sleep.
+
+Works with any OpenAI-compatible API (NVIDIA NIM, OpenAI, Claude, Gemini, OpenRouter, local servers, etc.). Grab a free key at build.nvidia.com and let it loose.
 
 ## What's new in v0.6
 

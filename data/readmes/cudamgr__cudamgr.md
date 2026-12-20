@@ -53,7 +53,7 @@ what your driver actually supports *before* you download the wrong toolkit.
 ## Install
 
 ```bash
-# Linux (installs the static musl build, no runtime dependencies)
+# Linux, x86_64 and aarch64 (installs the static musl build, no runtime dependencies)
 curl -fsSL https://raw.githubusercontent.com/cudamgr/cudamgr/main/install.sh | sh
 
 # CUDAMGR_LIBC=gnu sh install.sh   # native build instead, needs glibc 2.39+
@@ -66,7 +66,9 @@ cargo install --path .        # from a checkout
 ```
 
 Both scripts download a prebuilt binary from GitHub Releases, verify its published SHA256, and drop
-it in `~/.local/bin` (or `%LOCALAPPDATA%\cudamgr\bin`). No Rust toolchain needed.
+it in `~/.local/bin` (or `%LOCALAPPDATA%\cudamgr\bin`). No Rust toolchain needed. A mirror or an
+air-gapped install can point the Linux script elsewhere with `CUDAMGR_BASE_URL=<url>`; the checksum
+is still enforced against whatever serves the file.
 
 Then install the shell hook once, so `.cuda-version` is applied automatically when you `cd`:
 
@@ -83,6 +85,7 @@ eval "$(cudamgr init)"        # add the printed lines to your shell profile
 | `cudamgr use <version>` | Make a version the default |
 | `cudamgr pin [<version>]` | Pin a version for this directory tree (`.cuda-version`) |
 | `cudamgr env [<version>]` | Print shell code that activates a version — `eval "$(cudamgr env)"` |
+| `cudamgr env --shell github` | `KEY=value` lines for `$GITHUB_ENV` instead of shell code |
 | `cudamgr current` | Which version is active, where it came from, whether `nvcc` is reachable |
 | `cudamgr init [shell]` | Print the shell hook for bash, zsh, fish or PowerShell |
 | `cudamgr list` | Installed versions (including system-detected ones) |
@@ -90,6 +93,7 @@ eval "$(cudamgr init)"        # add the printed lines to your shell profile
 | `cudamgr cudnn install <version>` | Install cuDNN into a toolkit, verified, no root |
 | `cudamgr cudnn list` | Which cuDNN each toolkit has |
 | `cudamgr --json <command>` | One JSON document on stdout, for CI and editors |
+| `cudamgr completions <shell>` | Print a completion script for bash, zsh, fish, PowerShell or elvish |
 | `cudamgr download <version>...` | Fetch redistributables without installing |
 | `cudamgr uninstall <version>` | Remove a version |
 
@@ -149,6 +153,42 @@ manages) from `detected[]` (anything else on the box), so a tool can tell the
 difference. The full contract is in
 [docs/kb/json-schema.md](docs/kb/json-schema.md).
 
+### CI: `env --shell github`
+
+`cudamgr env --shell github` prints `KEY=value` lines with no shell quoting,
+ready to append to `$GITHUB_ENV`:
+
+```bash
+cudamgr use 12.6
+cudamgr env --shell github >> "$GITHUB_ENV"
+cudamgr current --json | jq -r '.data.path + "/bin"' >> "$GITHUB_PATH"
+```
+
+`PATH` is deliberately not in that output: GitHub ignores a `PATH` set through
+`$GITHUB_ENV` and has a separate `$GITHUB_PATH` file for directories. Emitting
+one would look like it worked. The [Setup CudaMgr
+action](https://github.com/cudamgr/setup-cudamgr) does all three lines for you.
+
+### Shell completions
+
+`cudamgr completions <shell>` prints a script on stdout. There is no installer
+side effect and no shell-specific magic — redirect it wherever your shell expects:
+
+```bash
+# bash, per-user
+cudamgr completions bash > ~/.local/share/bash-completion/completions/cudamgr
+# zsh (anywhere on $fpath)
+cudamgr completions zsh > "${fpath[1]}/_cudamgr"
+# fish
+cudamgr completions fish > ~/.config/fish/completions/cudamgr.fish
+# PowerShell, appended to your profile
+cudamgr completions powershell >> $PROFILE
+```
+
+Completes subcommands, flags and the fixed-value arguments (`--shell`,
+`completions <shell>`). Version arguments are free-form, so they are not
+completed — a list would be stale the day NVIDIA ships a release.
+
 ## How switching works
 
 A CLI cannot change its parent shell's environment, so CudaMgr prints shell code and lets your shell
@@ -184,10 +224,45 @@ Found a problem? See [SECURITY.md](SECURITY.md).
 |---|---|---|
 | Windows x86_64 | ✅ | Installs under `%USERPROFILE%\.cudamgr`; PATH updated in your user environment |
 | Linux x86_64 | ✅ | Installs under `~/.cudamgr`; bash, zsh and fish hooks |
-| Linux aarch64 | 🚧 | Refused with a clear message: NVIDIA's redistributables are resolved for x86_64 |
+| Linux aarch64 | ✅ | Static build; resolves `linux-aarch64` (Jetson) or `linux-sbsa` (Grace/Hopper) per component |
 | macOS | ❌ | CUDA dropped macOS support after 10.2; NVIDIA publishes no modern toolkit |
 
 Requires Rust 1.89+ to build from source, or no toolchain at all when installing a release binary.
+
+### When `nvcc` refuses to compile
+
+Installing a toolkit and being able to compile with it are two different
+problems. Two of the three gates are decided by your **host**, and `cudamgr
+doctor` reports both before you download anything:
+
+```console
+$ cudamgr doctor --json | jq '.data.system_info | {
+    driver: .driver.max_cuda_version,
+    compiler: .compiler.is_compatible,
+    glibc: .glibc.can_compile_cuda12 }'
+{
+  "driver": "13.5",
+  "compiler": false,
+  "glibc": false
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `driver` | The newest CUDA this **driver** can run — not the toolkit you installed |
+| `compiler` | `false`: this GCC is too new for CUDA 12.x |
+| `glibc` | `false`: this libc cannot parse CUDA 12.x headers at all |
+
+- **`compiler: false`** — CUDA 12.x accepts GCC 13 or older.
+  `sudo apt-get install -y g++-13` and build with `nvcc -ccbin g++-13`. Do not
+  use `-allow-unsupported-compiler`; it fails later inside libstdc++.
+- **`glibc: false`** — glibc 2.41 and newer conflict with CUDA 12.x's math
+  headers for *every* compiler, and no flag fixes it. Compile inside an image
+  whose libc CUDA understands, with your toolkit mounted in:
+  `docker run --rm -v "$CUDA_HOME:/cuda:ro" -v "$PWD:/src" -w /src ubuntu:24.04 bash -c 'apt-get update -qq && apt-get install -y -qq g++-13 && PATH=/cuda/bin:$PATH nvcc -ccbin g++-13 hello.cu -o hello'`
+
+Both are measured, not guessed: [docs/kb/toolchain-compatibility.md](docs/kb/toolchain-compatibility.md)
+has the images, the compiler versions and the exact errors.
 
 ## Where things live
 

@@ -213,6 +213,51 @@ means it exists and has tests, but we did not re-run it that day.
 Not there: lip sync, timeline editing, accounts. Where the table says "none" for MCP, an assistant can
 still drive that feature through the HTTP API.
 
+## Optional sources for real places
+
+Films of a real place (`film direct`) use public data and, when you give a key, more. Each key goes
+in `cloud.env` of your studio folder; none is needed to run, and the film carries no per-model credit
+line (the tool only fetches what its licences allow you to use in your own films).
+
+| Source | Used for | Key in `cloud.env` |
+| --- | --- | --- |
+| OpenStreetMap | Streets, buildings, parks, water of the place | none |
+| Terrarium height tiles (Mapzen, AWS Open Data) | The shape of the land: roads, buildings, cameras and things stand on it; `film place --flat` turns it off | none |
+| Overture Maps building tiles | Houses the street map lacks (outlines found by machines in aerial pictures), added only on empty ground; `film place --osm-only` turns it off | none |
+| Wikimedia Commons | Reference photographs of a building or object | none |
+| Mapillary | Street photographs of a building, for its signs and front | `MAPILLARY_TOKEN` |
+| Kenney and Quaternius packs | Ready-made models, searched before anything is drawn | none (packs in your assets folder) |
+| Sketchfab | Ready-made models, looked at as thumbnails before anything is drawn | `SKETCHFAB_TOKEN` |
+
+Where each thing comes from is chosen by `film object ... --source auto|library|models|recipe`:
+`auto` (the default) tries the studio's own library, then the model packs and Sketchfab, and only
+when none fits draws it from a reference picture as a recipe.
+
+A place film is one command, one page, one API call or one MCP tool, all the same pipeline:
+
+| Where | How |
+| --- | --- |
+| CLI | `sanggar film make "Malioboro Yogyakarta at dusk, batik shops and a becak" <folder>` writes `<folder>/film.mp4` and `progress.json` |
+| Web | The card "Film of a place" on the start page: type the sentence, watch the six stages, watch and download the film, read what the scene still lacks |
+| HTTP | `POST /api/places {"request": "..."}` returns an id; `GET /api/places/<id>` shows the stage, `/video` and `/sheet` serve the results |
+| MCP | `make_place_film` starts it and returns an id; `get_place_film` reports the stage and, when done, where the video is |
+
+The six stages are: directing and finding objects, fetching the map and recording the voice, checking
+each shot, rendering, reviewing the colour, cutting. Only one place film is made at a time.
+
+Quality gates for a place film, each an agent that looks at pictures and answers as data:
+
+- `film shoot <out>`: one still per shot, one question per still (does it show what the narration
+  names?). It moves the camera in small steps, keeps the best try of every shot (possibly the
+  first), and lists what no camera can mend (a missing crowd or object) as a fix for the scene.
+- `film grade <out>`: colour review on a contact sheet; the grade is kept in `grade.json` and
+  applied by `film assemble`, so no frame is rendered again.
+- Narration of `film resolve` is spoken by the voice of the Mac (Indonesian: Damayanti), free of
+  charge. ElevenLabs is used only with `--voice cloud`.
+
+Google Photorealistic 3D Tiles are deliberately not used: their terms forbid storing the data and
+building models from it.
+
 ## Status and limits
 
 Early (0.1). Real, measured, and still rough: faces and details drift between scenes, the Wan model

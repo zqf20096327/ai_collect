@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.7.8** / 現在のソース版: **v8.7.8**
+> Current source version: **v8.7.9** / 現在のソース版: **v8.7.9**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -281,6 +281,8 @@ The achievable cast size and detail depend on panel space, dialogue volume and t
 
 ### Revisiting a room / 同じ室内を別の位置から描く
 
+STEP2 also accepts camera height relative to a named surface, such as a close-up from the front right, slightly above the display table top. The camera check keeps elevation, horizontal bearing and shot size distinct. / STEP2は「展示台の天板より少し高い右前方からの寄り」のような、物の面を基準にした撮影の高さも読み取ります。高さ・水平方向・寄りの画角はそれぞれの指定として照合します。
+
 A background reference can establish where the door, cabinet or window belongs. Describe where the camera moved and what it now looks toward. Stepping around a cabinet can reveal a clock behind it. The panel can still use a long lens, a low wide-angle shot, camera roll, a figure crossing a frame or motion blur. For an authored layout, the MCP guide gives the optional coordinate format and its limits. / 背景資料の扉や家具を目印にして、台本に撮影地点と見る先を書きます。たとえば机の横へ回って棚の裏が見えるコマなら、画面内の左右が変わっても部屋を同じ場所として描けます。人物の枠越え、強パース、モーションブラーはコマごとの演出を引き継ぎます。見取り図がある場合の座標指定と計算範囲はMCPガイドにあります。[MCP guide / MCPガイド](mcp/README.md#room-views)
 
 Review the saved PNG before delivery. The storage index includes the cover, while printed numbering follows the page settings. For example, the first numbered page after an unnumbered cover can show 1. Trace who passes an object and who receives it across cuts. For a disputed finding, compare a crop with the full page. Keep the original finding and record the decision separately. / 納品前に保存したPNGを開きます。表紙を含む通番と誌面の番号は別です。例えば、番号のない表紙の次を1ページにできます。切り返しでは、誰が物を渡して誰が受け取ったかを追います。判断が分かれる場合は全体と拡大図を比較し、自動査読の指摘と採否の理由を別々に残します。
@@ -470,6 +472,4 @@ The right footer keeps the scenario-model attribution and shows the current imag
 
 Mosaic targets are existing-work characters actually depicted in the scripted Action. Reference sheets, art style, resemblance or a shared name alone do not authorize masking original cast members. An intentional source instruction applies only to its specified person and region. Check both masked and unmasked subjects in the final image. The independent OpenAI model selectors before STEP1 start STEP1, STEP2 and STEP3 at GPT-6 Luna. Local Luna validation stops on failure without automatic model substitution for STEP2 and STEP3. / モザイク対象は台本のActionで実際に描く既存作品の人物描写です。参照キャラクターシートの存在、画風、外見の類似、同名だけを根拠にオリジナルの登場人物を隠しません。原文で本人への意図的なモザイクを指定した場合は、その対象・領域だけに適用します。最終画像で対象と非対象の両方を確認してください。STEP1の前にある独立したOpenAIモデル選択はSTEP1・STEP2・STEP3ともGPT-6 Lunaが初期値です。ローカル検証版でSTEP2・STEP3にLunaを選んだ場合、失敗しても別モデルへ自動切替しません。
 
-STEP2の「✏️ 🎙️ 自由入力　文章／音声」では、文章を直接入力するか、入力欄右下のマイクで最大60秒録音できます。停止すると選択中のOpenAIまたはGemini APIに音声を送り、文字起こし結果を既存の文章の末尾に追記します。送信時にAPI料金が発生します。結果はSTEP2を実行する前に編集できます。録音データはアプリの履歴に保存しません。 / In STEP2 free input, type normally or record up to 60 seconds with the microphone inside the text field. Stopping sends the audio to the selected OpenAI or Gemini API for paid transcription and appends editable text without replacing what you typed. Recordings are not added to app history.
-
-If you bring a scenario from Story Maker, check the Camera entry in the scenario and the STEP3 prompt
+STEP2の「✏️ 🎙️ 自由入力　文章／音声」では、文章を直接入力するか、入力欄右下のマイクで最大60秒録音できます。停止すると選択中のOpenAIまたはGemini APIに音声を送り、文字起こし結果を既存の文章の末尾に追記します。送信時にAPI料金が発生します。結果はSTEP2を実行する前に編集できます。録音データはアプリの履歴に保存しません。 / In STEP2 free input, type normally or record up to 60 seconds with the microphone insi

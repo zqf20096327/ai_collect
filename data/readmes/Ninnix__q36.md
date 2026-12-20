@@ -239,7 +239,8 @@ targets, and matching encoders. Vision currently requires Vulkan. With the
 encoder passed as `--vision FILE`, use `/read image.png` in the CLI or
 `view_image` in the agent.
 
-Use `--mtp` for embedded Qwen heads or `--mtp FILE` for the separate Inkling DSpark head.
+Use `--mtp` for embedded Qwen heads or `--mtp FILE` for a separate Inkling DSpark
+or [Muse DFlash2](docs/SPECULATIVE_DECODING.md#muse-glimmer-15-on-the-bc-250) head.
 On one or two resident Vulkan boards, Qwen4 normally verifies two tokens at a time.
 When the recent text matches an earlier passage with a unique continuation,
 it checks up to eight tokens together. Use `--mtp-draft 2` to keep pairs only.
@@ -251,9 +252,8 @@ for setup and the difference between opportunistic and ordinary sampling.
 Thinking is enabled by default. Use `--nothink` or `/nothink` for direct
 answers, and `--think` or `/think` to enable it again. Qwen4 defaults to
 temperature 1, top-k 20, top-p 0.95, and min-p 0. Use `--temp 0` for
-greedy output. Qwen4, Qwen3.8 and Inkling 2 Mini support reasoning effort levels.
-At an empty, idle `q36-agent` prompt, press Tab to cycle levels. Qwen4 starts
-at `high` and cycles through `xhigh`, `off`, `low`, then back to `high`.
+greedy output. At an empty, idle `q36-agent` prompt, press Tab to cycle
+the model's supported thinking levels without changing the budget.
 See the [agent guide](docs/AGENT.md#generation-and-thinking) and
 [server controls](docs/SERVER.md#thinking-modes).
 

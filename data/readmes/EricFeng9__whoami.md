@@ -12,7 +12,7 @@
 
 ## 日常使用
 
-### 场景1: 换个 Agent，也能接着聊
+### 场景 1 · 换个 Agent，也能接着聊
 
 周六来吃饭的朋友里，一位吃素，一位不吃辣。你在一个 Agent 里提过这件事，换个 Agent 直接问「周六请客，做点什么菜好？」它就能照顾到两位朋友的忌口。
 
@@ -21,7 +21,7 @@
   <img alt="第一个 Agent 记下朋友的忌口。另一个 Agent 读到聚餐安排，推荐了菌菇豆腐煲和蒜蓉时蔬。" src="assets/demos/zh/01-cross-ai-dinner.gif">
 </picture>
 
-### 场景2:事情有进展，待办跟着更新
+### 场景 2 · 事情有进展，待办跟着更新
 
 你让 Agent 列好搬家清单。过了几天，你跟另一个 Agent 说「纸箱买好了，宽带也退了」。它在同一张清单上划掉两项，只剩下约搬家车。
 
@@ -30,7 +30,7 @@
   <img alt="搬家清单上的三件事办完了两件，换个 Agent 也能接着更新进度。" src="assets/demos/zh/02-progress-moving.gif">
 </picture>
 
-### 场景3:改了主意，自己改一行笔记
+### 场景 3 · 改了主意，自己改一行笔记
 
 你打开笔记，把送妈妈的生日礼物从茶叶改成运动鞋。下次请 Agent 写贺卡，你没提买了什么，它却写到了穿上新鞋去散步。
 
@@ -39,7 +39,32 @@
   <img alt="你把笔记里的茶叶改成了轻便运动鞋。新对话里，Agent 在贺卡中写到了穿新鞋散步。" src="assets/demos/zh/03-edit-yourself-gift.gif">
 </picture>
 
+### 场景 4 · 发票存进 Google Drive，报销时直接用
 
+出差回来，让 Agent 把酒店发票存到 Google Drive。过几天报销，换个 Agent 问「杭州那次住宿费是多少？帮我把发票也找出来。」它就能通过出差笔记里的链接，把金额和 PDF 原件一起给你。
+
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/demos/zh/small-04-drive-invoice.gif">
+  <img alt="一个 Agent 把酒店发票存到 Google Drive，在杭州出差的笔记里留下链接。另一个 Agent 找回 PDF，查到住宿费是 680 元。" src="assets/demos/zh/04-drive-invoice.gif">
+</picture>
+
+### 场景 5 · 说好打球的时间，日历自动更新
+
+连接 Google 日历，设为主日历，允许 Agent 同步已确定的安排。以后你说「周三晚上七点到九点，去城南球馆打羽毛球」，这场球就会自动加进日历。临时改到八点，跟它说一声，原来的日程就会往后挪一小时。
+
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/demos/zh/small-05-calendar-badminton.gif">
+  <img alt="Agent 把周三 19:00 到 21:00 的羽毛球活动加进 Google 日历。开打时间推迟一小时，原来的日程移到 20:00 至 22:00。" src="assets/demos/zh/05-calendar-badminton.gif">
+</picture>
+
+### 场景 6 · 让 Agent 读面试邮件，排好日程和提醒
+
+Gmail 收到面试邀请，直接跟 Agent 说「看看刚收到的面试邮件，帮我加到日历，提前半小时提醒我。」它会按邮件里的时间把面试排在周五 15:00，还会设好 14:30 的提醒「记得带上作品集」。
+
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/demos/zh/small-06-gmail-interview.gif">
+  <img alt="Agent 根据 Gmail 里的邀请，在 Google 日历添加周五 15:00 到 15:30 的面试，并设置 14:30 提醒，内容是记得带上作品集。" src="assets/demos/zh/06-gmail-interview.gif">
+</picture>
 
 ## 快速开始
 
@@ -243,3 +268,13 @@ System Prompt（系统提示词）是 AI 在对话开始前就收到的指令。
 ![ChatGPT 自定义指令编辑页，红框标出了 Nickname 上方的大输入框和右上角的 Save。](assets/faq/chatgpt-instructions-editor.png)
 
 想试试有没有生效，可以新开一个对话，不贴仓库地址，直接问一件之前记过的事，看看 ChatGPT 能不能找到那条笔记的原文。
+
+**5. 如何把文件存到 Google Drive？**
+
+连接 **Google Drive**，允许 Agent 读写文件。把文件发给它，告诉它「把原件存到我的 Google Drive，链接记在这件事的笔记里」。以后说起这件事，接入同一份 Who-am-I 且能访问这份文件的 Agent 就能找到原件。
+
+## 许可协议
+
+Who-am-I 采用 [MIT + NO CLAUDE（MITNC-1.0）](https://github.com/EricFeng9/whoami/blob/main/LICENSE)。协议不向 Anthropic 及第 2 条列出的其他主体授予使用权。独立用户为与 Anthropic 无关的目的使用本框架时，仍可自行选择 AI 工具。
+
+复制或分发框架时，请保留 `LICENSE` 文件。

@@ -19,7 +19,7 @@ The model behind it is [Redpen Slop 11M](https://huggingface.co/dempfi/redpen-sl
 2. Paste `https://github.com/dempfi/redpen` and install.
 3. Open **Extensions → Redpen** to change the settings.
 
-The model (44 MB) downloads once, on the first reply after install, and is cached by the browser.
+The model (15 MB) downloads once, on the first reply after install, and is cached by the browser.
 
 ### Run the model on the server
 

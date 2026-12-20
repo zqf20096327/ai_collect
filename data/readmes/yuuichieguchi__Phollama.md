@@ -18,11 +18,19 @@ The llama.cpp backend loads GGUF files, supported Hugging Face SafeTensors direc
 
 ## Installation
 
-Install on an Apple Silicon Mac. For Windows, Linux, Docker and updates, see [Updating and other platforms](#updating-and-other-platforms).
+**macOS (Apple Silicon) & Linux x86-64** (NVIDIA CUDA 12, driver-only, no CUDA Toolkit required):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/yuuichieguchi/Phollama/main/install.sh | sh
 ```
+
+**Windows x86-64** (PowerShell, auto-detects NVIDIA CUDA 12 driver or falls back to CPU):
+
+```powershell
+irm https://raw.githubusercontent.com/yuuichieguchi/Phollama/main/install.ps1 | iex
+```
+
+For Docker, source builds, platform details and updates, see [Updating and other platforms](#updating-and-other-platforms).
 
 ## Quick Start
 
@@ -43,6 +51,12 @@ Phollama serve --port 11435
 
 ```sh
 Phollama serve /path/to/manifests/registry.ollama.ai/library/qwen4/35b-a3b --fast --moe-quant q2_k --port 11435
+```
+
+**Running `Muse-Glimmer-1.5-30B` on a 32 GB Mac with `--hyper-fast`:** Quantizes dense weights to Q4_0 with a Q8_0 KV cache and automatically pairs a local sibling `Muse-Glimmer-1.5-30B-assistant` SafeTensors directory (or downloads the companion INT4 DFlash-2 draft GGUF into `~/.phollama/drafts/`) for lossless speculative decoding (`13.69 tok/s` 3-turn cold chat average, up to `17.41 tok/s` on code turns vs `10.58 tok/s` with `--fast`, `17.65 GiB` Process Mem, zero swap on a 32 GB Apple M1 Pro + external USB SSD + local NVMe cache).
+
+```sh
+Phollama serve /path/to/Muse-Glimmer-1.5-30B --hyper-fast --port 11435
 ```
 
 **Running `deepseek-ai/DeepSeek-V4.1-Flash-1214` on an M1 Pro (32 GB RAM) + external storage (Experimental):** On `<= 40 GiB` RAM, Phollama auto-tunes `--cpu-moe`, `--dense-quant q4_k`, `--moe-cache-mib` (up to `10240`), `--moe-cache-aware`, `--lazy-mode on`, `F_NOCACHE=1` Direct-I/O for both MXFP4 experts & 256 MiB Engram lookup cache, Q8_0 KV cache, and `--batch-size 256` with no extra flags required:
@@ -116,6 +130,7 @@ Run `Phollama --help` for the full option list. These settings depend on the mod
 | Reduce KV cache size | `--cache-type-k q8_0 --cache-type-v q4_0` |
 | Reuse prompt prefixes across restarts | `--kv-cache-dir ~/.cache/phollama/kv --kv-cache-max-mib 4096` |
 | Serve several requests | `--parallel 4 --ctx-size 32768` increases the memory required for context (`serve` defaults to `--parallel 4`; pass `--parallel 1` on 4 to 8 GiB VRAM GPUs to minimize KV cache VRAM). |
+| Accelerate `Muse-Glimmer-1.5-30B` with companion DFlash-2 | `--hyper-fast` applies Q4_0 dense quantization, Q8_0 KV cache, and single-slot UMA defaults, and auto-pairs the official DFlash-2 drafter (using a local `Muse-Glimmer-1.5-30B-assistant` directory or downloading the INT4 draft GGUF into `~/.phollama/drafts/`). |
 | Try speculative decoding | Use `--spec-ngram` for repeated text or `--draft-model ./draft.gguf` for a compatible draft model. Gains depend on the workload and verification cost. |
 
 For example, to serve a directory of models with a persistent KV cache, run
@@ -140,21 +155,19 @@ Phollama run ./photon-model-q8.phuf --mode hiergen -p "Explain hierarchical cont
 
 ## Updating and other platforms
 
-### Apple Silicon macOS
+### Apple Silicon macOS & Linux x86-64
 
 Use the [Installation](#installation) command above. If it prints an instruction to update `PATH`, run that command before starting Phollama. Set `PHOLLAMA_VERSION` or `PHOLLAMA_INSTALL_DIR` to override the release or installation directory.
 
-Run `Phollama update --check` to check for a new version and `Phollama update` to install it. Restart running servers to use the new executable.
+Run `Phollama update --check` to check for a new version and `Phollama update` to install it (supported on Apple Silicon macOS and prebuilt Linux x86_64 CUDA). Restart running servers to use the new executable.
+
+On Linux x86_64, the prebuilt CUDA 12 archive bundles `libcudart.so.12`, `libcublas.so.12`, and `libcublasLt.so.12`, so only a CUDA 12 compatible NVIDIA driver is required (no CUDA Toolkit). `install.sh` places the binary in `${INSTALL_DIR}` and the runtime libraries in the sibling `lib/phollama/` directory (or `${INSTALL_DIR}/lib/` for non-`bin` directories).
 
 ### Windows x86-64
 
-The native Windows build uses the CPU. Install the latest Windows x86-64 release from PowerShell, and close Phollama before rerunning the installer to update.
+Use the [Installation](#installation) PowerShell command above. When an NVIDIA GPU driver is detected and the release includes the CUDA 12 package (`phollama-windows-x86_64-cuda.zip`, driver-only, no CUDA Toolkit required), `install.ps1` selects it automatically; otherwise it installs the CPU package. Set `$env:PHOLLAMA_BACKEND = 'cuda'` or `'cpu'` to override, and close Phollama before rerunning the installer to update.
 
-```powershell
-irm https://raw.githubusercontent.com/yuuichieguchi/Phollama/main/install.ps1 | iex
-```
-
-See [Windows build and testing](docs/WINDOWS.md) to build the executable from source.
+See [Windows build and testing](docs/WINDOWS.md) to build CPU or CUDA executables from source.
 
 ### Linux and macOS source builds
 

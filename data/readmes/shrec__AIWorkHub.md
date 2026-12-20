@@ -264,12 +264,17 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.38
+## What's new in 0.13.42
 
-- Accept no longer blocks the manager: `accept_review` returns at once and delivers its outcome by callback, and the neighbour test stage is bounded, with at most 12 neighbour test files per card, one wall-clock budget, reuse of finalization results, and a test that only names a module's path ranked instead of pinned.
-- A cheaper idle server: the process-event ledger is replayed by appends instead of re-read whole with every archive, archives have retention, and the dashboard snapshot no longer re-runs full aggregates over the task database or resolves the repository root 14 times per refresh.
-- Safer autonomy: the auto-accept lane earns eligibility from a per-class streak of clean accepts, a recent-accept clobber detector flags a candidate that removes lines a just-accepted card wrote, and reviewer lenses can be evaluated against recorded history.
-- Fewer stuck cards: reviewers launch, retry and release their slots without the manager, rework sees its base-drift conflicts, stranded worker trees are reclaimed, and the extension provisions Python itself.
+- Cheaper accepts: a neighbour test or quality check whose inputs did not change reuses its result, accept carries over declared validation rows whose inputs did not change since finalization, and a red row is rerun in isolation to tell a host-load flake from a real failure.
+- Restart-safe accepts and host jobs: a detached accept can be read and restarted by job id, is restarted by itself after a server restart, and keeps its correction; host jobs resume from their first unfinished step.
+- Faster launches: the launch lock covers only the admission decision, so parallel cards no longer queue behind each other's worktree setup.
+- Easier review decisions: a manager tool builds a hash-verified correction patch, a confirmed LOW finding can be recorded as debt, and a correction-accepted card unblocks its dependants.
+- Fewer stuck cards: callback wakes carry only decidable work, reviewers fall back past lanes that fail authentication, a card waiting on quota moves to another lane in place, a reviewer parked on quota resumes when the quota resets, and replays survive a transient write-lease timeout.
+- Faster task store and dashboard: per-task callback lookups and the earned-autonomy history use indexes, new indexes are installed on existing stores, duplicate indexes are dropped, the dashboard no longer rebuilds its snapshot on bookkeeping-only writes, and the repository registers its own SQLite index-audit and query-plan tools.
+- Restart recovery: after an MCP server restart, dead required reviewers are relaunched and lost workers retried once, and bootstrap says whether a window reload is safe.
+- Recipes from the first run: Init Repo installs the universal tool recipes and the project's `tools/` recipes, and the manager bootstrap seeds the rest of the catalogue in the background; an optional text parameter may be left empty.
+- OpenCode Go runs in parallel: no provider is capped at one process by default; set `AIWORKHUB_PROVIDER_LAUNCH_LIMITS` to cap one.
 - The full release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Documentation
@@ -281,6 +286,7 @@ inherit the manager's launch capability.
 | [Source Graph](docs/SOURCE_GRAPH.md) | Index, query modes and semantic edit |
 | [Manager Context Graph](docs/CONTEXT_GRAPH.md) | Opt-in manager conversation evidence |
 | [Callbacks](docs/CALLBACKS.md) | Callback delivery per client |
+| [Review and accept](docs/REVIEW_AND_ACCEPT.md) | How a worker candidate becomes canonical code |
 | [Benchmarks](docs/BENCHMARKS.md) | Measured benefits and their limits |
 | [Publishing](docs/PUBLISHING.md) | Release channels and owner setup |
 | [Roadmap](docs/PRODUCT_ROADMAP.md) | Where the product is going |

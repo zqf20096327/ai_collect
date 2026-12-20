@@ -7,7 +7,7 @@ English | [中文](README_CN.md)
 <p align="center"><img alt="Typing SVG" src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&amp;weight=500&amp;size=22&amp;duration=4000&amp;pause=700&amp;color=4176E6&amp;center=true&amp;vCenter=true&amp;width=680&amp;lines=DeepSeek+Harness+Code;Terminal+Coding+Interface+for+the+DSH+Core"></p>
 <p align="center">
   <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek-Harness-4176E6?style=for-the-badge&amp;logo=deepseek&amp;logoColor=white&amp;labelColor=1c1917"></a>
-  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh"><img alt="dsh version" src="https://img.shields.io/badge/dsh-0.2.2--rc.5-4176E6?style=for-the-badge&amp;logo=deepseek&amp;logoColor=white&amp;labelColor=1c1917"></a>
+  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh"><img alt="dsh version" src="https://img.shields.io/badge/dsh-0.3.0--rc.4-4176E6?style=for-the-badge&amp;logo=deepseek&amp;logoColor=white&amp;labelColor=1c1917"></a>
   <a href="https://github.com/UNLINEARITY/dsh-code/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/UNLINEARITY/dsh-code?label=Stars&amp;style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;color=4176E6&amp;labelColor=1c1917"></a>
   <a href="https://www.npmjs.com/package/dsh-code"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-code?label=npm&amp;style=for-the-badge&amp;logo=npm&amp;color=cb3837&amp;labelColor=1c1917"></a>
   <a href="https://github.com/UNLINEARITY/dsh-code/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/UNLINEARITY/dsh-code?label=License&amp;style=for-the-badge&amp;logo=opensourceinitiative&amp;color=4176E6&amp;labelColor=1c1917"></a>
@@ -23,19 +23,19 @@ DeepSeek Harness registers models, tools, storage, policies, and interfaces as p
 
 ## 2. Quick start
 
-[2.2.0 release notes](docs/releases/2.2.0.md)
+[3.0.0 release notes](docs/releases/3.0.0.md)
 
-Requires Node `>=24.9.0` and the preview `dsh` CLI (current release line: `@deepseek-ai/dsh@0.2.2-rc.5`). You can still enter the TUI, browse sessions, and use non-model features without configuring a model; press `Tab` in `/model` to manage API keys, OAuth, device-code sign-in, endpoints, and models.
+DSH-Code 3.0.0 requires Node.js `^24.22.3 || >=26.13.1` and `@deepseek-ai/dsh@0.3.0-rc.4`. You can still enter the TUI, browse sessions, and use non-model features without configuring a model; press `Tab` in `/model` to manage API keys, OAuth, device-code sign-in, endpoints, and models.
 
 ### 1. Install and update
 
-The commands below install `dsh-code@2.2.0` with its matching Harness version. Close all running `dsh` / `deepseek` sessions before installing or upgrading.
+The commands below install `dsh-code@3.0.0` with its matching Harness version. Close all running `dsh` / `deepseek` sessions before installing or upgrading.
 
 ```sh
-npm install -g --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs @deepseek-ai/dsh@0.2.2-rc.5 pnpm
-npm install -g dsh-code@2.2.0
-deepseek repair-deps
-dsh plugin --profile cli add dsh-code@2.2.0
+npm install -g --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs @deepseek-ai/dsh@0.3.0-rc.4 pnpm
+npm install -g dsh-code@3.0.0
+deepseek setup
+deepseek doctor
 ```
 
 Use `/update` or `deepseek update --apply` for later updates. See [installation and upgrade troubleshooting](docs/installation.md) for version alignment, dependency repair, and migration errors.
@@ -75,7 +75,7 @@ DSH-Code brings DSH Agents, models, tools, and durable sessions directly into th
 ### 2. Agents, models, and extensions
 
 - Select an independent Agent Preset for each session to compose tools, prompt sections, skills, context compaction, plan mode, and subagent capabilities
-- Use `/mode` to select `standard`, `ptc`, `minimal`, `cordis`, or a user-defined Preset (the legacy `code` id maps to `ptc`)
+- Use `/mode` to select `standard`, `chat`, `ptc`, `minimal`, `cordis`, or a user-defined Preset (the legacy `code` id maps to `ptc`)
 - Use `/model` to switch models and manage providers, API keys, OAuth/device-code sign-in, endpoints, available models, and context windows
 - In the `/model` provider list, press `Enter` to configure the selected provider. In `Subscription` mode, press `Tab` to sign in or open the sign-out confirmation
 - Automatically load commands and skills available in DSH; use `/help` to find them and `/plugin` to inspect extension status
@@ -124,7 +124,7 @@ The difference is **when the model sees it**: a queued message is read once the 
 How to send each way:
 
 - Press `Tab` on an empty composer to switch between them. The prompt glyph (`❯` / `↳`), the placeholder text, and the notice shown on switching all say which one is selected. With text in the box, `Tab` still completes commands and references.
-- `/queue` opens the queue panel: press `Enter` on a message to send it as steering instead, `e` to edit its text (attachments are kept as they are), or `d` to remove it.
+- `/queue` opens the queue panel: press `Enter` on a message to send it as steering instead, `Space` to edit its text (attachments are kept as they are), or `Backspace` ×2 to remove it.
 - Press `Delete` on an empty composer to cancel the newest queued message.
 - Pressing `Esc` to cancel the turn keeps **queued messages and sends them next**, while steered messages are dropped with the turn.
 
@@ -140,7 +140,7 @@ Start the TUI:
 
 ```sh
 dsh --profile cli                    # create a standard session
-dsh --profile cli --mode ptc         # start with the specified Agent Preset (standard/minimal/cordis/ptc)
+dsh --profile cli --mode ptc         # start with the specified Agent Preset (standard/chat/ptc/minimal/cordis)
 dsh --profile cli --continue         # resume the latest session for the current directory
 dsh --profile cli --resume abc123    # resume by id or unique prefix
 dsh --profile cli --session my-id    # create a session with an explicit id
@@ -180,9 +180,11 @@ The following built-in commands are available inside the TUI. Additional Harness
 | `/diff [--staged\|ref]` | Inspect the working-tree, staged, or specified-ref Git diff by file |
 | `/review [note]` | Bare /review opens a candidate picker (uncommitted changes / pick a branch / pick a commit / custom focus); any argument becomes a review note over the uncommitted diff (`/review in Chinese`). The diff is pasted into the current session under read-only permissions, and findings arrive with P0-P3 priorities and file anchors |
 | `/todos` | View the complete todo list for the current session |
-| `/queue` | See the messages waiting for the next turn: enter sends one as steering instead, `e` edits its text, `d` removes it; `↑↓`/`PageUp`/`PageDown`/`g`/`G` move |
+| `/queue` | See the messages waiting for the next turn: enter sends one as steering instead, `Space` edits its text, `Backspace` ×2 removes it; `↑↓`/`PageUp`/`PageDown`/`g`/`G` move |
 | `/usage` | See this session's token usage: the four disjoint buckets (uncached input, cache write, cache read, output), the totals merged by model, and the per-turn breakdown |
 | `/agents` | View subagent sessions created by the current session |
+| `/spawn <task>` | Delegate a task to a new subagent that can take follow-up messages |
+| `/tell <target> <message>` | Continue a subagent conversation by name or unique session ID prefix |
 | `/jobs` | View background jobs and their runtime status |
 | `/copy` | Copy the latest complete assistant response |
 
@@ -192,7 +194,7 @@ The following built-in commands are available inside the TUI. Additional Harness
 | --- | --- |
 | `/plugin [query]` | Inspect loaded extensions and their status |
 | `/update` | Checks npm for a newer version and confirms the upgrade |
-| `/statusline` | Select the items displayed in the status bar |
+| `/statusline` | Select status bar items or press `Backspace` twice to restore defaults |
 | `/vscode-keys` | Pass Ctrl+R through VS Code-family terminals (idempotent user-level keybindings.json write) |
 | `/theme` | Switch colors: `dark` / `light` / `prismatic` / `rainbow` / `auto` |
 | `/rainbow [seed]` | Reroll or pin the rainbow theme seed; a bare `/rainbow` rolls a new seed and switches to rainbow |
@@ -257,7 +259,7 @@ The following official plugins are installed but opt-in (append rows in the user
   ```
 
   (HTTP transports use `transport: streamable-http` plus `url`; an unreachable server degrades to a reconnect loop and never breaks startup.)
-- **Claude Code / Codex hooks bridges** (`@deepseek-ai/dsh-hooks-claude-code` / `-codex`): run existing hooks configurations at the interception seams; a missing hooks file is a silent no-op. Since 0.2.1 the host no longer bundles the bridges: install a bridge with its protocol peer first (`dsh plugin --profile cli add @deepseek-ai/dsh-hooks-claude-code@0.2.2-rc.5 @deepseek-ai/dsh-hook-protocol@0.2.2-rc.5`; the Codex bridge needs the same peer). `/hooks` refuses to write a row while either package is missing and prints this command. Then add the row:
+- **Claude Code / Codex hooks bridges** (`@deepseek-ai/dsh-hooks-claude-code` / `-codex`): run existing hooks configurations at the interception seams; a missing hooks file is a silent no-op. Since 0.2.1 the host no longer bundles the bridges: install a bridge with its protocol peer first (`dsh plugin --profile cli add @deepseek-ai/dsh-hooks-claude-code@0.3.0-rc.4 @deepseek-ai/dsh-hook-protocol@0.3.0-rc.4`; the Codex bridge needs the same peer). `/hooks` refuses to write a row while either package is missing and prints this command. Then add the row:
 
   ```yaml
   - insert:
@@ -288,8 +290,9 @@ The following official plugins are installed but opt-in (append rows in the user
 The Host owns the shared infrastructure—registries, persistence, session queries, permissions, and sandbox policies—while each session receives an isolated Agent scope composed by an **Agent Preset**:
 
 - `standard` — a full-featured general-purpose coding Agent
+- `chat` — conversation and research with only `web_search` and `web_fetch`. Omits the routine working directory prompt.
 - `ptc` — multi-operation workflows designed for PTC (formerly Code Mode); the legacy `code` id still works
-- `minimal` — a single-tool composition keeping only the persistent shell
+- `minimal` — a persistent shell with image reading and no web tools
 - `cordis` — the full Agent plus runtime inspection and Preset-authoring guidance
 - user Presets — custom tools, prompt sections, skills, context compaction, plan mode, and subagent behavior
 
@@ -334,10 +337,11 @@ The whale glyph is generated from the DeepSeek FishLogo geometry vendored in `sc
 For a local checkout:
 
 ```sh
-npm install -g --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs @deepseek-ai/dsh@0.2.2-rc.5
-pnpm install
+npm install -g --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,@google/genai,protobufjs @deepseek-ai/dsh@0.3.0-rc.4
+pnpm install --frozen-lockfile
 pnpm build
 npm install -g .
+deepseek repair-deps
 dsh plugin --profile cli add .
 ```
 

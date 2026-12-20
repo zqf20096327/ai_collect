@@ -10,14 +10,14 @@ Search any folder by what its images contain. Use natural language, an example i
 cd ~/images  # rclip searches the current directory and its subdirectories
 rclip "an orange cat"
 # score  filepath
-# 0.307  "/Users/me/images/DSC06415.JPG"
-# 0.306  "/Users/me/images/DSC03514.JPG"
-# 0.287  "/Users/me/images/DSC05871.JPG"
+# 0.310  "/Users/me/images/DSC03514.JPG"
+# 0.300  "/Users/me/images/DSC05871.JPG"
+# 0.298  "/Users/me/images/DSC06415.JPG"
 ```
 
-<img alt="rclip interactive UI showing a grid of orange cat photos ranked by similarity to the query &quot;an orange cat&quot;" src="https://raw.githubusercontent.com/yurijmikhalevich/rclip/main/resources/rclip-tui.webp" />
+<img alt="rclip demo: searching for &quot;an orange cat&quot;; piping JSON results for &quot;a cake&quot; into jq; previewing the top match for &quot;a person jumping in the snow&quot; and &quot;a kitten peeking from behind a brick&quot;; and searching for &quot;celebration&quot; in the interactive UI, browsing the grid of fireworks, glasses, and cakes and opening a preview, with each key press shown" src="https://raw.githubusercontent.com/yurijmikhalevich/rclip/main/resources/rclip-demo.webp" />
 
-<sub>`rclip -i`. The interactive UI needs Kitty, Ghostty, or latest iTerm2; previews (`-p`) also work in Konsole. Search and scripting work in any terminal.</sub>
+<sub>The interactive UI (`-i`) needs Kitty, Ghostty, or latest iTerm2; previews (`-p`) also work in Konsole. Search and scripting work in any terminal.</sub>
 
 ## Why rclip
 
@@ -29,6 +29,41 @@ rclip "an orange cat"
 ## Installation
 
 ### Linux
+
+The apt, dnf, and zypper repositories below are signed with the key
+`E043 356B 7C89 0F22 D876 CCD6 15C3 5091 A370 2C41`.
+
+#### Debian and Ubuntu
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://packages.mikhalevi.ch/signing-key.asc | sudo tee /etc/apt/keyrings/yurij-mikhalevich.asc > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/yurij-mikhalevich.asc] https://packages.mikhalevi.ch/deb stable main" |
+  sudo tee /etc/apt/sources.list.d/yurij-mikhalevich.list
+sudo apt update && sudo apt install rclip
+```
+
+`sudo apt upgrade` updates it. Debian 11, Ubuntu 20.04, and later are supported.
+
+#### Fedora and RHEL
+
+```bash
+sudo curl -fsSL -o /etc/yum.repos.d/yurij-mikhalevich.repo https://packages.mikhalevi.ch/rpm/yurij-mikhalevich.repo
+sudo dnf install rclip
+```
+
+`sudo dnf upgrade` updates it. Current Fedora and RHEL 8 or later, including derivatives such as Rocky Linux, are
+supported.
+
+#### openSUSE
+
+```bash
+sudo rpm --import https://packages.mikhalevi.ch/signing-key.asc
+sudo zypper addrepo https://packages.mikhalevi.ch/rpm/yurij-mikhalevich.repo
+sudo zypper install rclip
+```
+
+`sudo zypper update` updates it. openSUSE Leap 15.6 and Tumbleweed are supported.
 
 #### Standalone binary
 
@@ -44,28 +79,29 @@ Run the same commands to update it.
 
 #### Unraid
 
-In **Plugins › Install Plugin**, install
+In **Apps**, search for rclip and install it. Or, in **Plugins › Install Plugin**, install
 `https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip.plg`. Unraid updates it
 from **Plugins**. rclip keeps its model and indexes in `/mnt/user/appdata/rclip`. To keep them
 elsewhere, add a line like `DATADIR="/mnt/cache/rclip"` to `/boot/config/plugins/rclip/rclip.cfg`.
 
-#### Snap
-
-Updates automatically:
-
-```bash
-sudo snap install rclip
-```
-
-The snap can only search non-hidden folders in your home directory and, after
-`sudo snap connect rclip:removable-media`, drives mounted under `/media`, `/run/media`, and `/mnt`.
-
 <details>
-  <summary>Moving the index from the snap to the standalone binary</summary>
+  <summary>Alternative options (Snap, Cargo, and PyPI)</summary>
+
+  **Snap**
+
+  ```bash
+  sudo snap install rclip
+  ```
+
+  It updates automatically. The snap can only search non-hidden folders in your home directory and, after
+  `sudo snap connect rclip:removable-media`, drives mounted under `/media`, `/run/media`, and `/mnt`.
+
+  <details>
+    <summary>Moving the index from the snap to another install</summary>
 
   The snap keeps its own index. If you've already searched with the snap since it updated to
   rclip 5, it has rebuilt its index for rclip 5, and you can keep it: copy it before you run the
-  standalone binary for the first time and before you remove the snap. Otherwise, there's nothing to
+  new install for the first time and before you remove the snap. Otherwise, there's nothing to
   keep, since rclip 5 rebuilds older indexes anyway. This keeps the snap if the copy fails:
 
   ```bash
@@ -73,10 +109,20 @@ The snap can only search non-hidden folders in your home directory and, after
     rm -rf ~/.local/share/rclip.partial && cp -r ~/snap/rclip/common/rclip ~/.local/share/rclip.partial &&
     mv ~/.local/share/rclip.partial ~/.local/share/rclip && sudo snap remove rclip
   ```
-</details>
+  </details>
 
-<details>
-  <summary>Alternative option (PyPI)</summary>
+  **Cargo**
+
+  ```bash
+  cargo install --locked rclip
+  ```
+
+  This builds rclip from source, which needs Rust 1.100.1 or newer, a C and C++ compiler, CMake, pkg-config, OpenSSL's
+  development files, and glibc 2.38 or newer, such as Ubuntu 24.04. With
+  [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall rclip` downloads the prebuilt binary
+  instead.
+
+  **PyPI**
 
   ```bash
   pipx install rclip  # or: uv tool install rclip
@@ -86,19 +132,13 @@ The snap can only search non-hidden folders in your home directory and, after
 ### macOS
 
 ```bash
-brew install yurijmikhalevich/tap/rclip
+brew install rclip
 ```
 
 **Note:** only Apple Silicon (arm64) Macs are supported.
 
 <details>
-  <summary>Alternative options (PyPI and standalone binary)</summary>
-
-  **PyPI**
-
-  ```bash
-  pipx install rclip  # or: uv tool install rclip
-  ```
+  <summary>Alternative options (standalone binary, Cargo, and PyPI)</summary>
 
   **Standalone binary**
 
@@ -106,6 +146,22 @@ brew install yurijmikhalevich/tap/rclip
   curl -fsSL https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-aarch64-apple-darwin.tar.gz | tar xz
   sudo mkdir -p /usr/local/bin
   sudo mv rclip-aarch64-apple-darwin/rclip /usr/local/bin/
+  ```
+
+  **Cargo**
+
+  ```bash
+  cargo install --locked rclip
+  ```
+
+  This builds rclip from source, which needs Rust 1.100.1 or newer, a C and C++ compiler, and CMake. With
+  [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall rclip` downloads the prebuilt binary
+  instead.
+
+  **PyPI**
+
+  ```bash
+  pipx install rclip  # or: uv tool install rclip
   ```
 </details>
 
@@ -120,13 +176,23 @@ Or download and run the installer for [x64](https://github.com/yurijmikhalevich/
 **Note:** Windows 10 or newer is required.
 
 <details>
-  <summary>Alternative options (portable and PyPI)</summary>
+  <summary>Alternative options (portable, Cargo, and PyPI)</summary>
 
   **Portable**
 
   Extract [rclip-x86_64-pc-windows-msvc.zip](https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-x86_64-pc-windows-msvc.zip)
   (x64) or [rclip-aarch64-pc-windows-msvc.zip](https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-aarch64-pc-windows-msvc.zip)
   (ARM) and add the extracted folder to your `PATH`.
+
+  **Cargo**
+
+  ```bash
+  cargo install --locked rclip
+  ```
+
+  This builds rclip from source, which needs Rust 1.100.1 or newer, a C and C++ compiler, and CMake. With
+  [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall rclip` downloads the prebuilt binary
+  instead.
 
   **PyPI**
 
@@ -156,8 +222,6 @@ Search the current directory with a natural-language query:
 ```bash
 cd photos && rclip "search query"
 ```
-
-<img alt="rclip usage demo" src="https://raw.githubusercontent.com/yurijmikhalevich/rclip/main/resources/rclip-usage.gif" width="640px" />
 
 The first run in a directory indexes its images. How long it takes depends on the number of images and your hardware:
 
@@ -250,9 +314,9 @@ Open the interactive UI and type a query:
 rclip --interactive
 ```
 
-<img alt="rclip interactive UI recording: launching with rclip -i, searching for &quot;a cat sleeping&quot; and then &quot;celebration&quot;, and browsing results in the grid and detail views, and downloading one, with each key press shown" src="https://raw.githubusercontent.com/yurijmikhalevich/rclip/main/resources/rclip-tui-demo.webp" />
+<img alt="rclip interactive UI showing a grid of orange cat photos ranked by similarity to the query &quot;an orange cat&quot;, with the shortcut bar below" src="https://raw.githubusercontent.com/yurijmikhalevich/rclip/main/resources/rclip-tui.webp" />
 
-**The UI requires Kitty graphics with Unicode-placeholder support.** With an empty query it browses recently modified images, loading more as you scroll. It supports text queries and shows up to the 1,000 best matches; use the CLI for image queries.
+**The UI requires Kitty graphics with Unicode-placeholder support.** With an empty query it browses recently modified images, loading more as you scroll. It takes queries as the command line does, e.g. `./beach.jpg + sunset - 2:people`, without quoting multi-word text, and shows up to the 1,000 best matches. Paths and URLs are underlined: in red if the search left them out because it can't read them, and dimmed for a URL until Enter downloads its image.
 
 <details>
   <summary>Keyboard shortcuts and details</summary>
@@ -264,11 +328,12 @@ rclip --interactive
 | Copy image | Ctrl+Y | y |
 | Copy image path | Ctrl+P | p |
 | Download image | Ctrl+S | s |
+| Search for more/fewer like the image | | + / - |
 | Quit | Ctrl+C | |
 
-In search, Enter runs the query, and Down or Esc focuses the results. The search field takes the shell's editing keys: Ctrl+A/E go to the start/end, Alt+B/F or Ctrl/Alt+Left/Right move by word, Alt+Backspace or Ctrl+W deletes the word before the cursor, Alt+D the word after it, and Ctrl+U/K everything before/after it. In the grid, arrows or hjkl navigate and Enter opens detail; in detail, Left/Right or h/l browse and Esc returns to the grid. With a mouse, double-click a grid image to open it and the detail image to go back; click a filmstrip thumbnail to select it.
+In search, Enter runs the query, and Down or Esc focuses the results. While you type a path, the folders and images it completes to are listed under it, and the rest of the path Tab completes to is shown dimmed; Up/Down select one, Enter chooses it, and Esc closes the list. The search field takes the shell's editing keys: Ctrl+A/E go to the start/end, Alt+B/F or Ctrl/Alt+Left/Right move by word, Alt+Backspace or Ctrl+W deletes the word before the cursor, Alt+D the word after it, and Ctrl+U/K everything before/after it. In the grid, arrows or hjkl navigate and Enter opens detail; in detail, Left/Right or h/l browse and Esc returns to the grid. With a mouse, double-click a grid image to open it and the detail image to go back; click a filmstrip thumbnail to select it.
 
-Copy and download act on the focused grid result or the detail image, and are unavailable while the grid's search input is focused. In detail, their Ctrl shortcuts work while typing, and Ctrl+O keeps search focus and cursor position in either view. Copying images requires Kitty 0.27+ and a discoverable `kitten` executable.
+`+` adds the focused grid result or the detail image to the query, and `-` subtracts it, then searches; the query shows its path, relative to the searched folder, to edit. Copy and download act on the focused grid result or the detail image, and are unavailable while the grid's search input is focused. In detail, their Ctrl shortcuts work while typing, and Ctrl+O keeps search focus and cursor position in either view. Copying images requires Kitty 0.27+ and a discoverable `kitten` executable.
 
 Over SSH, download saves the original file to `~/Downloads` on your local machine after Kitty asks for confirmation. It requires Kitty 0.30+ and a remote `kitten` executable (`kitten ssh` provides it). Locally, download only shows the file path.
 
@@ -280,11 +345,11 @@ Run `rclip --help` (`-h`) to see this list in your terminal.
 
 | Option | Description |
 | --- | --- |
-| `query` | A text query or a path/URL to an image file. Cannot be used with `--interactive` or `--index-only`. A relative path must be prefixed with `./` (e.g. `./cat.jpg`). Any query can be prefixed with a multiplier, e.g. `2:cat` or `0.5:./cat.jpg`. |
+| `query` | A text query or a path/URL to an image file. Cannot be used with `--interactive` or `--index-only`. A relative path must be prefixed with `./` or `../` (e.g. `./cat.jpg`), and `~/` is the home folder, even quoted; on Windows, `.\`, `..\` and `~\` work too. Any query can be prefixed with a multiplier, e.g. `2:cat` or `0.5:./cat.jpg`. |
 | `--add`, `-a`, `+` `QUERY` | A query to add to the main query. Can be used multiple times. |
 | `--subtract`, `--sub`, `-s`, `-` `QUERY` | A query to subtract from the main query. Can be used multiple times. |
 | `--top`, `-t` `N` | Number of top results to display, or search results to load per batch with `--interactive`. Default: `10`, or `100` with `--interactive`; interactive maximum: `100`. |
-| `--interactive`, `-i` | Open the interactive terminal UI and enter text queries there. Does not accept a positional query or `--add`/`--subtract`. |
+| `--interactive`, `-i` | Open the interactive terminal UI and enter queries there. Does not accept a positional query or `--add`/`--subtract`. |
 | `--force-interactive` | Force interactive mode even if the terminal is not recognized as supporting Kitty graphics with Unicode placeholders. |
 | `--preview`, `-p` | Preview results in the terminal using Kitty graphics (e.g. Kitty, Ghostty, latest iTerm2, Konsole). |
 | `--force-preview` | Force image previews even if the terminal is not recognized as supporting Kitty graphics. |

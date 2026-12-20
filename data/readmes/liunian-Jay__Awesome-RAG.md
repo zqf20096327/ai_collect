@@ -34,7 +34,7 @@
 <a name="2026"></a>
 |                                 |                                 |                                 |                                 |                                 |                                 |
 |---------------------------------|---------------------------------|---------------------------------|---------------------------------|---------------------------------|---------------------------------|
-| [2026.10](#2026-October) | | | | | |
+| [2026.12](#2026-December) | [2026.10](#2026-October) | | | | |
 | 2026.06       | 2026.05       | 2026.04       | [2026.03](#2026-March)        | [2026.02](#2026-February)  | [2026.01](#2026-January)   |
 
 
@@ -98,8 +98,14 @@
 
 - [PageVM](https://github.com/yichen11818/pagevm) - MIT-licensed pure-Rust zero-chunk, zero-vector LLM virtual memory engine and 17-tool MCP server (~7.5 MiB single binary) using a compressed FM-Index self-index (~39–42% of raw size, lossless SHA-256 export), demand-paged `mmap` structural page tables (0% severed code fences), verbatim quote verification, and MemR³ context GC.
 - [AI Web Markdown Lead Extractor](https://apify.com/epistemedeus/ai-web-markdown-lead-extractor) - Apify Actor that turns one public URL into Markdown. A run that saves no page is not charged.
+- [ClickHouse Loom](https://github.com/ClickHouse/loom) - Apache-2.0 self-hosted context plane and MCP server for coding agents (Claude Code, Codex, Cursor, Gemini CLI) combining shared memory, decision records, code indexing, and hybrid document search on ClickHouse/chDB, with automatic stale-memory detection when referenced code changes.
 
 ## 🔥Latest Papers
+### 🔥2026 December
+<a name="2026-December"></a>
+
+- Dec 17 [Ontology-RAG: Zero-LLM-Index Subject-Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning](https://arxiv.org/abs/2612.05414) [\[Code\]](https://github.com/WillCaptain/Ontology-RAG)
+
 ### 🔥2026 October
 <a name="2026-October"></a>
 
@@ -439,6 +445,7 @@ $fingdings$
 ### 🥇EMNLP 2025
 
 - [ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance](https://arxiv.org/pdf/2502.17057) [\[Code\]](https://github.com/NEUIR/ExpandR)
+- [ESGenius: Benchmarking LLMs on Environmental, Social, and Governance (ESG) and Sustainability Knowledge](https://arxiv.org/pdf/2506.01646) [\[Code\]](https://github.com/ANGEL-NTU/ESGenius)
 
 
 
@@ -915,6 +922,4 @@ $findings$
 
 ## Star History
 
-[![Star History Chart](https://star-history.dera.page/svg?repos=liunian-Jay/Awesome-RAG&type=Date)](https://star-history.dera.page/#liunian-Jay/Awesome-RAG&type=date)
-
-Welcome to communicate with us by email at jiangyijcx@163.com
+[![Star History Chart](https://star-history.dera.page/svg?repos=liunian-Jay/Awesome-RAG&t

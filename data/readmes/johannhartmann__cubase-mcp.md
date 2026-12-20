@@ -22,10 +22,6 @@ tracks ...), which `cubase_status` reports ([Cubase editions](docs/compatibility
    *Without admin rights* or from a terminal, the per-user installer does the same for your user only:
    `curl -fsSL https://github.com/johannhartmann/cubase-mcp/releases/latest/download/install.sh | bash`
    (append `-s -- --connect claude-code,codex --skills` to also connect Claude Code and Codex and add the skills).
-
-   > **Before the first release** these links do not work yet: build from a checkout
-   > ([Build from source](#build-from-source)) and install that build with
-   > `bash dist/install.sh --from dist/CubaseMCP-macos-arm64.zip`.
 2. **Activate.** Start Cubase, open the right zone and switch **Cubase MCP** on among the Project Plug-ins. Cubase
    loads it at every start from then on.
 3. **Check that it runs.** One read-only call (it changes nothing; the answer contains `"running_in_cubase": true`):
@@ -158,8 +154,9 @@ limits: [docs/events.md](docs/events.md).
 | `get_chords_and_keys`, `write_chords`, `follow_chord_track` | Chord track and key signature events; write native chords; make tracks follow the chord track |
 | `get_arranger`, `write_arranger`, `write_arranger_chain` | Arranger sections and chains (play orders), arranger mode |
 | `get_expression_maps`, `set_expression_map`, `delete_expression_map`, `get_articulations`, `set_articulations` | Expression maps and articulations on notes |
-| `add_track`, `update_track` | Add (MIDI, instrument, audio, folder, group or FX channel), rename, move into folders, delete tracks or switch their Track Version |
+| `add_track`, `duplicate_track`, `update_track` | Add (MIDI, instrument, audio, folder, group or FX channel), copy with parts, channel and sound, rename, move into folders, delete tracks or switch their Track Version |
 | `get_mixer`, `set_mixer` | Volume, pan, mute, solo and output routing (to groups or buses) of tracks and groups, audible right away |
+| `get_recording_setup`, `set_recording_setup` | Prepare a recording: arm tracks, choose inputs, monitoring, metronome and count-in; says what is still missing |
 | `list_plugins`, `get_inserts`, `set_insert`, `set_instrument` | Insert effects and instruments: load, bypass, remove |
 | `list_presets`, `load_preset`, `audition_sounds`, `find_similar_sounds` | Browse the MediaBay's presets, load one, hear a phrase with other sounds, find sounds like a reference |
 | `sing_melody` | A synthetic voice sings a melody with lyrics and a direction per section (needs Synthesizer V Studio by Dreamtonics with a voice) |
@@ -170,11 +167,14 @@ limits: [docs/events.md](docs/events.md).
 | `list_automation_targets`, `get_automation`, `write_automation`, `automation_gesture` | Automation of volume, pan, mute, send levels and plug-in parameters; delay throws, reverb swells, filter rises |
 | `get_markers`, `write_markers` | Markers and cycle markers (song sections) |
 | `edit_time` | Insert time, cut a section out, or clear it, across all tracks |
-| `create_part`, `edit_arrangement` | Create empty (named) MIDI parts; move, copy, duplicate, split or delete MIDI parts and audio events |
+| `create_part`, `edit_arrangement` | Create empty (named) MIDI parts; move, copy (also onto another track), duplicate, split or delete MIDI parts and audio events |
 | `update_events` | Rename and trim parts and audio events; mute; volume, fade-in/out, pitch (transpose, fine-tune) and realtime time stretch of audio events |
 | `set_tempo`, `set_time_signature` | Tempo of the song or a section (also ramps); time signature changes |
 | `get_channel_strip`, `set_channel_eq`, `set_channel_strip` | Channel EQ, gate, compressor, saturation, limiter |
 | `import_audio` | New audio track with WAV/AIFF files at given positions |
+| `save_project` | Save the open project, or write a copy of it next to it before bigger changes; never replaces another file |
+| `import_midi` | A MIDI file (.mid) onto new tracks or an existing one, on request with its tempo and time signatures; a preview says what is in it |
+| `export_midi` | Notes and controllers of the project or a passage as a MIDI file (.mid) with tempo and time signatures, for other programs or notation |
 | `export_mix` | Render a range of the mix (or of some tracks: a stem, or an arranger chain) to a file to listen to |
 | `render_contexts` | The same passage as full mix, solo and mix-minus views, sample-aligned, ready to preview |
 | `preview_audio` | Part of a render (or an approved reference) as an audio excerpt, waveform or spectrogram, on request (`media: true`) |
@@ -370,7 +370,7 @@ changes apply to the next call without a restart; the companion's Access page ed
 |---|---|
 | `paused` | nothing but `cubase_status` and `diagnostics` (a revoked client) |
 | `observe` | read, render and analyze, play and stop, dry runs and revert plans; no changes |
-| `assist` | changes that can be taken back (undo or restore); `run_command`, recording and `discard: true` only if listed in `allow` |
+| `assist` | changes that can be taken back (undo or restore); `run_command`, recording (`record`), `discard: true` and saving over the project's file (`save`) only if listed in `allow` |
 | `full` | everything (the default without the file) |
 
 Clients are matched by the start of their name (from `initialize` `clientInfo`, otherwise the HTTP User-Agent),

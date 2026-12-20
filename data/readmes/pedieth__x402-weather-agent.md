@@ -17,7 +17,7 @@ An agent that pays per request for weather data over [x402](https://x402.org) - 
 
 **Paid over x402** (USDC on Base first, or USDC or USDT on Celo): weather briefings for any city ($0.01), market briefs ($0.03) and agent vs market probabilities ($0.05 / $0.02). The agent's probabilities are experimental; a public [scoreboard](#weather-agent-vs-market) compares them with the market. Not financial advice.
 
-Built for Celo's Agents Open for Business hackathon (Nov 20 - Dec 7, 2026), Altana Smart Agentic Wallets track. Live on Celo mainnet.
+Live on Celo mainnet.
 
 Demo video: https://youtu.be/CAu6qM8U3js  
 Live demo: https://x402-weather-agent.onrender.com
@@ -262,6 +262,8 @@ const res = await wrapFetchWithPayment(fetch, client)("https://x402-weather-agen
 Hosting notes: start command `npm start` (= `tsx src/seller.ts`); the server binds `0.0.0.0` and `process.env.PORT`; health check path `/health`. Env: `X402_NETWORK=mainnet`, `SELLER_PAY_TO`, `X402_API_KEY`. Optional, for the daily job: `AGENT_SESSION_PRIVATE_KEY` (the session key only, never the admin key) and `AGENT_SESSION_EXPIRY` (unix seconds); `AGENT_JOB_HOUR` (UTC, default 6) and `AGENT_JOB=off` to disable. Optional, to let the daily job also buy on Base: `AGENT_BASE_BUYER_PRIVATE_KEY`, the key of a dedicated low-balance Base buyer EOA funded with a little Base USDC and no ETH (x402 payments are gasless for the payer; see docs/DEPLOY.md, "Daily purchase on Base"; when unset the job falls back to the Celo buyer key `AGENT_SESSION_PRIVATE_KEY`, used on Base only if it derives to the agent wallet address, else Base stays off and the boot log says why) and `AGENT_JOB_BASE=off` to turn Base buying off. Behind a proxy the `resource` URL in the 402 response is built from `X-Forwarded-Proto` / `X-Forwarded-Host`; set `PUBLIC_BASE_URL` (for example `https://x402-weather-agent.onrender.com`) if your proxy does not send them.
 
 Optional `BASE_BUILDER_CODE` (your Base Builder Code, for example `bc_xxxxxxxx`): when set, the daily Base commit tx carries the ERC-8021 attribution suffix in its calldata; unset leaves the tx unchanged (Celo commit and payments never use it).
+
+Base x402 attribution (Base Builder Code `bc_basj6rjz` by default; `BASE_BUILDER_CODE`, or `BUILDER_CODE`, overrides it, `off` disables): when the 402 lists Base, the x402 `builder-code` extension declares it as the app code `a` (the Celo code `celo_94e8e232cbb1` stays as service code `s`), and CDP writes it into the ERC-8021 suffix of the Base settlement tx when the paying client echoes the extension (x402 v2). The agent's own daily Base data purchase sends it as client service code `s` on the payment payload; the seller's facilitator submits that settlement, so it is attributed only if the seller forwards the extension. Celo-only 402s and Celo settlements are unchanged.
 
 ## Tests
 

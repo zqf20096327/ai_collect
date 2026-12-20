@@ -158,6 +158,9 @@ are just different `CLAUDE_CONFIG_DIR`s:
 
 `model` is appended as `--model <model>`; `orchestratorModel` overrides it for the profile running as orchestrator —
 coordination is mostly reading and routing, so a cheaper model there saves the most.
+`autoOrchestrator` (optional, default off): `true` starts the `orchestrator` profile as soon as coban opens, without
+waiting for the picker; a profile id starts that profile instead. Meant for a hub with no one at the screen (see
+[Running on a headless server](#running-on-a-headless-server)); an unknown profile is one line in the feed.
 
 ## Notifications
 
@@ -524,9 +527,15 @@ prints a link to open in your own browser). For Codex profiles, `coban usage` an
 `rate_limits` record Codex writes to `$CODEX_HOME/sessions/YYYY/MM/DD/*.jsonl` (default `~/.codex`), read-only and
 shown with its age like any other stale figure (`~38%? 2sa`).
 
-**Telegram.** Only one process may long-poll a bot. If Telegram answers `409` (the bot is already being polled
-elsewhere), the bridge shuts down for good on this machine and says so (`bot başka bir yerde dinleniyor (409)`); stop
-the other coban and restart this one. To keep a second machine (say a laptop) from competing with the server, set
+**Orchestrator.** With no one at the screen to press Enter in the picker, set `"autoOrchestrator": true` (or a
+profile id): coban then starts the orchestrator as soon as it opens, and the notice about unfinished work from the last
+session goes to it as usual. Run it inside `tmux`/`screen` (or any pty) as before; the TUI is still there to attach to.
+
+**Telegram.** Only one process may long-poll a bot. Telegram also answers `409` once when the same client's previous
+long-poll hasn't closed yet, so a `409` is first retried silently after 5 s, 15 s, 45 s and 95 s (about 2½ minutes
+in all); any successful poll in between resets the count and nothing is said. Only when the `409` lasts the whole
+window (the bot is really being polled elsewhere) does the bridge shut down for good on this machine and say so
+(`bot başka bir yerde dinleniyor (409)`); stop the other coban and restart this one. To keep a second machine (say a laptop) from competing with the server, set
 `"telegram": { "enabled": false, … }` there: the linked users stay in its config, but no bridge starts. Without a
 desktop (anything but macOS) the notices that would be desktop notifications go as one line through the bridge to the
 first user in `telegram.users`; `"notify": false` turns both off.
@@ -621,7 +630,7 @@ the machine was off; coban doesn't know or care where.
 ```
 
 `cmd` is an argv: a non-empty list of strings whose first item is an absolute path. It runs without a shell, with
-coban's environment. `maxAgeSec` is 60–86400 (default 900). A bad `source` refuses the whole config. Without `source`
+coban's environment (HOME is filled in from the user database if coban was started without one). `maxAgeSec` is 60–86400 (default 900). A bad `source` refuses the whole config. Without `source`
 nothing changes: the bridge polls as before and drops what was sent while it was closed.
 
 **Line protocol.** One JSON object per line, both ways:
@@ -642,8 +651,11 @@ command and comes again: delivery is **at least once**. Updates are handled one 
 - *Unusable lines:* not JSON, no `update`, or longer than 1 MB: dropped (and acked if they carry an `ack`), with one
   line in the log that never contains the content.
 
-If the command exits, coban starts it again after `min(60, 2^(n-1))` seconds (`n` = exits in a row; a handled update
-resets it). Its stderr is redacted and logged, at most 10 lines a minute. On shutdown it gets `SIGTERM`, then `SIGKILL`
+If the command exits, coban starts it again after `min(60, 2^(n-1))` seconds (`n` = exits in a row; a handled update,
+or a minute of running without stderr, resets it). Its stderr is redacted and logged, at most 10 lines a minute. A
+source that keeps failing is not repeated to you line by line: the first trouble gives one notice, while it lasts at
+most one `hâlâ başarısız (N kez)` summary every 10 minutes, and once it works again one
+`✓ telegram kaynağı yeniden çalışıyor`. On shutdown it gets `SIGTERM`, then `SIGKILL`
 after 5 s.
 
 **Webhooks.** Only one consumer can read a bot's updates. If the updates reach your command through a Telegram

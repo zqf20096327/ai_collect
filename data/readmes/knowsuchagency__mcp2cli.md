@@ -80,8 +80,10 @@ mcp2cli --graphql https://api.example.com/graphql --oauth --oauth-scope "read wr
 mcp2cli --spec ./openapi.json --base-url https://api.example.com --oauth --list
 ```
 
-Tokens are persisted in `~/.cache/mcp2cli/oauth/` so subsequent calls reuse existing tokens
-and refresh automatically when they expire.
+Tokens are cached in `~/.cache/mcp2cli/oauth/` and refresh automatically when they expire.
+Each server URL, client ID and grant type has a separate cache. Dynamic registration has
+its own entry. Older caches keyed only by URL cannot reliably identify the client that
+received a token, so you may need to sign in once after upgrading.
 
 #### Headless hosts — no browser on the machine running mcp2cli
 
@@ -252,6 +254,9 @@ echo '{"name": "Fido"}' | mcp2cli --spec ./spec.json create-pet --tag dog --stdi
 
 # Local YAML spec
 mcp2cli --spec ./api.yaml --base-url http://localhost:8000 --list
+
+# Swagger 2.0 specs work the same way
+mcp2cli --spec https://petstore.swagger.io/v2/swagger.json get-pet-by-id --pet-id 1
 ```
 
 ### GraphQL mode

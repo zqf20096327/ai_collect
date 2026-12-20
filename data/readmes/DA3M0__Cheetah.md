@@ -47,9 +47,35 @@ This section walks a new user from a clean machine to the first generated respon
 | +30 min | Serve an OpenAI-compatible endpoint and hit it with curl or the Python client | [API server](#openai-compatible-api-server) |
 | First PR | Add a native model family or a kernel tweak | [CONTRIBUTING.md](CONTRIBUTING.md) → [docs/CODEBASE.md](docs/CODEBASE.md) |
 
-### 1. Install prerequisites
+### 1. Install Cheetah
 
-You need a Rust toolchain (2024 edition or newer), a C compiler and linker, and Git. On Ubuntu or Debian:
+**The one-command path (recommended)** — the installer provisions a minimal
+Rust toolchain itself (the rustc + cargo + rust-std component tarballs from
+the official dist, no rustup), detects your CPU tier, builds the
+machine-optimal binary and installs it to `~/.local/bin`. The only
+prerequisites: a C compiler and curl or wget.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/DA3M0/Cheetah/main/install.sh | sh
+```
+
+Or from a clone — the same installer, building the checkout:
+
+```sh
+git clone https://github.com/DA3M0/cheetah.git
+cd cheetah
+sh install.sh
+```
+
+The knobs (all optional): `CHEETAH_VULKAN=1` builds the Vulkan backend in
+(the installer checks for a GLSL compiler + the Vulkan headers and tells
+you exactly what to install), `CHEETAH_VERSION` pins the source tag for the
+`curl | sh` path (`main` tracks the branch), `CHEETAH_FEATURES="avx512 hub"`
+overrides the feature set wholesale, `CHEETAH_RUST_MIRROR` points the
+toolchain download at a mirror.
+
+**The manual path** — you need a Rust toolchain (2024 edition or newer), a
+C compiler and linker, and Git. On Ubuntu or Debian:
 
 ```sh
 sudo apt update
@@ -59,6 +85,8 @@ sudo apt install -y build-essential git
 Install Rust via [rustup](https://rustup.rs/) and verify with `rustc --version` and `cargo --version`.
 
 ### 2. Build Cheetah
+
+Used the installer? Skip ahead to [3. Get a model](#3-get-a-model).
 
 ```sh
 git clone https://github.com/DA3M0/cheetah.git
@@ -78,6 +106,13 @@ huggingface-cli download Qwen/Qwen2.5-0.5B-Instruct --local-dir /tmp/qwen-0.5b
 
 # Prepare it for the native backend
 cheetah init /tmp/qwen-0.5b /tmp/qwen-0.5b-prepared
+
+# ── Peak-performance build (recommended for known hardware) ──────────
+# The tier features + the native targeting: the whole crate compiles for
+# YOUR CPU (the auto-vectorization + the guaranteed instructions). The
+# resulting binary requires that CPU. Without the tier features the
+# build stays runtime-dispatched (runs everywhere, ~85-95% of peak).
+RUSTFLAGS="-C target-cpu=native" cargo build --release --features avx2
 
 # Chat with the prepared model
 cheetah /tmp/qwen-0.5b-prepared
@@ -130,6 +165,18 @@ Key variables (full list in [docs/CODEBASE.md](docs/CODEBASE.md) §4):
 | `CHEETAH_VK_DEVICE_KV` | `1` / `0` | `1` (Vulkan device-resident KV cache: rows append on-device and attention binds the persistent buffers; `0` = legacy host-mirror cache) |
 | `CHEETAH_VK_PROFILE` | `1` / `0` | off (print per-op dispatch/submit/byte-traffic/fence-wait statistics at Vulkan shutdown) |
 | `CHEETAH_VK_DEVICE` | name substring | unset (first eligible device) — pin a device on multi-GPU hosts: `Intel`, `NVIDIA`, `Radeon`… |
+
+### The distribution philosophy
+
+**Source-first**: the self-compiled build (the tier features +
+`-C target-cpu=native`) is the PEAK-performance path — the
+machine-targeted compilation beats the generic binaries by ~5-15% (the
+kernels are per-function optimized either way; the generic code's
+auto-vectorization is the difference). `cargo install` (crates.io,
+planned) gives the Rust users the self-compiled performance with the
+version-discovery convenience. The pre-built binaries are the deferred
+convenience option (the shader-embedding prerequisite noted in the
+release-engineering issue).
 
 ### Structured output (JSON mode)
 
@@ -574,7 +621,7 @@ Older builds used case-sensitive device lookup. This was fixed — all casing no
 
 Cheetah is distributed under the [Apache-2.0](LICENSE) license.
 
-**Third-party code:** the Windows directory shim (`platform/dirent.h`) is
+**Third-party code:** the Windows directory shim (`substrate/platform/dirent.h`) is
 vendored from [tronkko/dirent](https://github.com/tronkko/dirent)
 (© Toni Ronkko, MIT license) — full license text in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

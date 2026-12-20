@@ -20,6 +20,7 @@
 | 🎵 **Music** | ✅ Tested on real hardware - works |
 | 💬 **Local LLM** (chat, screenplays, ✨ Enhance) | ✅ Tested on real hardware - works |
 | 📦 **Installing from this repository** (Windows, the setup wizard: ComfyUI, PyTorch, the node packs) | ✅ Tested on a fresh install - works |
+| ☁️ **RunPod pods** (remote generation) | ✅ Tested on a real RunPod A40 pod - works: create / start / stop / terminate, ComfyUI installed on a new pod, models downloaded by the pod from Hugging Face and Civitai, LoRAs sent from your computer, Krea 2 pictures rendered, YuE2's model on the same pod |
 | 🖌️ **The editors** (image editor, timeline, CAD sketches and 3D bodies) | ⚠️ Built and covered by the automated tests, but **not yet tested enough with real projects** |
 | 📏 **Sketcher** (3D modelling, rooms, profiles, cameras) | ⚠️ Built and covered by the automated tests, but **not yet tested enough with real projects** |
 | 🎮 **Unreal Engine and Daz Studio bridges** | 🧪 Experimental - tested only against stand-in servers, not inside the real programs |
@@ -103,8 +104,10 @@ else and opens the setup window. Run the same file any time later to open the st
 3. **Get bitGen Studio** - open a terminal in the folder you want it in (a big, fast drive is best: ComfyUI and the
    models need about 100 GB) and run:
    ```
-   git clone https://github.com/Tim-byte-dev/Bitgen-Studio
+   git clone -b stable https://github.com/Tim-byte-dev/Bitgen-Studio
    ```
+   `stable` holds the versions a tester has checked; every new version lands on `main` first, for the testers
+   (💬 Community ▸ ⋯ ▸ 🧪 Testing).
 4. **Run `start.bat`** in the new `Bitgen-Studio` folder. Start installs bitGen Studio if it is not installed yet and
    runs it if it is - so from now on, `start.bat` is also how you open the studio. The first time it:
    - checks for **Python** (3.10 or newer). If it is not found, start says so: install it from
@@ -132,7 +135,7 @@ troubleshooting.
 1. **Install**: use a **[one-file installer](#install-with-one-file-windows-linux-macos)** or follow **[Install from GitHub](#install-from-github-windows)** above: **clone** this repository and run `start.bat` (Windows) or `misc/bitgen-studio.sh` (Linux / macOS). Later, Settings ▸ General ▸ **⟳ Updates** ▸ ⤓ Update now (or `git pull`) brings the newest version. Either way you need Node.js 18+, Python 3.10+ and Git. On first start it installs its Node packages and Python environment; Settings ▸ ComfyUI and the setup wizard bring in ComfyUI, its node packs and the models. To build the one-file installers yourself (they bring their own Node.js, Python, git and ffmpeg), use `scripts/build-installers.sh`. [docs/INSTALL.md](docs/INSTALL.md) has every step, the LLM set-up and troubleshooting.
 2. **Make something**: type a prompt and press **Generate**, or ask the assistant to *create a screenplay* and render the scenes on the board. The **[user guide](docs/USAGE.md)** (also as a [PDF](docs/bitGen-Studio-Guide.pdf)) walks through every docker.
 3. **Found a bug or have an idea?** Please open an issue. This is a beta, and every report helps.
-4. **UI dragged off the screen, or a black window?** Close bitGen Studio and run `misc\reset-layout.bat` (in the app folder). It puts back the default layout and theme, and clears the desktop app's caches. Your projects, settings and models are kept, and everything it resets is copied to `backups\layout-<time>\` first.
+4. **UI dragged off the screen, or a black window?** Close bitGen Studio and run `misc\reset-layout.bat` (in the app folder). It puts back the default layout and theme, and clears the desktop app's whole cache folder (%APPDATA%\bitgen-studio-shell - its look settings are backed up first). Your projects, settings and models are kept, and everything it resets is copied to `backups\layout-<time>\` first.
 
 **Optional bridges** (each in its own folder):
 - `blender/bitgen_bridge`: the Blender add-on.
@@ -147,6 +150,45 @@ troubleshooting.
 | GPU | NVIDIA with CUDA. Developed on an RTX 5090 (32 GB). 24 GB+ is the realistic floor for MiniMax H3 video; the image editor, CAD and timeline editing run on any GPU. |
 | RAM / disk | 32 GB RAM or more; ~100 GB free disk for ComfyUI, the models and your projects. |
 | Software | Node.js 18+, Python 3.10+, Git and ffmpeg on the PATH. Optional: Blender 4.x (the Blender engine, bakes, add-on), Daz Studio, Unreal Engine 5.8. |
+
+### How fast is it? (RTX 5090, 32 GB)
+
+| Job | Time |
+|---|---|
+| Picture edit, Qwen Image 2.1 | about 16 s |
+| Picture edit, Qwen Image 2.1 Turbo8 | about 11 s |
+| Video, MiniMax H3 Fast Omni (10 steps), 540p | 10 s clip in about 1 min 12 s; 15 s clip in about 1 min 48 s |
+| Video, MiniMax H3 pi-H3 (2 steps), 540p | 15 s clip in about 50 s - faces drift more than with Fast Omni |
+| Video, MiniMax H3 pi-H3 (4 steps), 540p | 15 s clip in about 1 min 30 s - closer to Fast Omni |
+| Video, MiniMax H3 from reference pictures (H3_Video_Ref, 15 steps), 540p | 15 s clip in about 6 min 20 s |
+| Video, MiniMax H3 native audio (MMH3_NativeAudio_MV, 15 steps), 540p | 15 s clip in about 10 min 35 s - the best picture, and it stayed one continuous shot |
+| Video, MiniMax H3 pi-H3 (2 steps), 1080p | 15 s clip in under 7 min |
+| Talking avatar, LongCat Avatar 1.6 (8 steps), 540p | a 34 s clip, lip-synced to the voice, in about 10 min |
+
+The 15-second H3 clips all used the same prompt with two reference pictures and one reference sound. **pi-H3 makes video
+from the words, or from a first frame and a last frame (fl2va) - it cannot take reference pictures (ref2va)**, so in this
+test it used the two pictures as its first and last frames (since 3.18.4 it renders from the words instead unless a picture's
+Type is set to *first frame*). For video from reference pictures and sound, use **Fast Omni** or **H3_Video_Ref**.
+
+### Don't have the hardware?
+
+bitGen Studio can rent what your computer lacks and still run everything else at home:
+
+- **[RunPod](https://runpod.io?ref=gbj9zxqh)** - render on a GPU you rent by the hour. Pick a style and press Generate: bitGen
+  makes the pod, installs ComfyUI on it, puts the style's models and node packs there, and your render starts by itself
+  when the pod is ready. **A new pod is ready in about 3 minutes (ComfyUI is already in the bitGen pod image), plus the time to transfer
+  your models to it** (a 20 GB checkpoint downloads in a few minutes on the pod; files sent from your computer go at your
+  upload speed). Stop the pod when you are done. (The link is bitGen's referral link - signing up with it helps fund
+  bitGen Studio.) Every pod bitGen makes uses the bitGen pod image (`ghcr.io/tim-byte-dev/bitgen-pod`, ComfyUI and the
+  common node packs already in it) - nothing to set up; a template of your own is optional
+  ([misc/pod-image/README.md](misc/pod-image/README.md)).
+- **[OpenRouter](https://openrouter.ai)** - run the language model (screenplays, ✨ Enhance, the prompt chat, picture
+  descriptions) on OpenRouter instead of your card. One key, hundreds of models, many of them free. Its paid picture and
+  video models work too: pick the ones you want in 🖥 GPU ▸ OpenRouter models… - bitGen shows the price
+  before each render.
+
+Step by step, with pictures: [Render on a RunPod GPU](https://tigerart.com.au/tutorials.php#runpod) and
+[The LLM on OpenRouter](https://tigerart.com.au/tutorials.php#openrouter).
 
 ## How it fits together
 
@@ -195,7 +237,7 @@ licence when you do. Without cadrille, the app's own local LLM writes the code i
 | Blender | [blender.org](https://www.blender.org) | The bitGen Blender add-on: scenes and renders both ways, a .blend opened in the preview canvas, ✨ Build a scene with AI, and Send to Blender from SolidCraft. |
 | Unreal Engine | [unrealengine.com](https://www.unrealengine.com) | The bitGen Bridge plugin: Unreal / MetaHuman layers in the image editor and timeline, renders from a camera, and SolidCraft parts imported as Static Meshes. |
 | Daz Studio | [daz3d.com](https://www.daz3d.com) | The bitGen Daz bridge: renders, pictures, scenes (open / merge) and figures. |
-| SolidCraft | [solidcraft.io](https://solidcraft.io) ([source](https://github.com/tangency-labs/solidcraft)) | Open-source parametric CAD in its own 📐 docker: designs in the project, pictures to the image editor, 3D layers to the timeline, parts to the Sketcher, Blender and Unreal. |
+| SolidCraft | [solidcraft.io](https://solidcraft.io) ([source](https://github.com/tangency-labs/solidcraft)) | Open-source parametric CAD in its own 📐 docker (removed for now in 3.131.0 - the Sketcher is to take its place): designs in the project, pictures to the image editor, 3D layers to the timeline, parts to the Sketcher, Blender and Unreal. |
 | cadrille + CadQuery | [cadrille](https://github.com/col14m/cadrille) · [CadQuery](https://github.com/CadQuery/cadquery) | ✨ Generate in SolidCraft: a description or a picture becomes CadQuery code, rebuilt as editable SolidCraft features. cadrille's weights are CC BY-NC 4.0 (non-commercial). |
 | Civitai | [civitai.com](https://civitai.com) | The 🧩 Model manager: details, trigger words, thumbnails, example pictures and videos for your models, plus search and download. |
 | Hugging Face | [huggingface.co](https://huggingface.co) | Where the model files come from (Settings ▸ Models, Add-ons, the Model manager's downloads). |

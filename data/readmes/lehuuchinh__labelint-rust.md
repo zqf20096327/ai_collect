@@ -164,7 +164,7 @@ In GitLab CI, clear the image's entry point so the job script runs:
 ```yaml
 labelint:
   image:
-    name: ghcr.io/lehuuchinh/labelint:0.16.0
+    name: ghcr.io/lehuuchinh/labelint:0.17.0
     entrypoint: [""]
   script:
     - labelint lint datasets/pets --deep
@@ -243,7 +243,7 @@ The summary says what was changed.
 
 ### Fix what has one right answer
 
-`labelint fix` shows the changes for three rules, and `--write` makes them:
+`labelint fix` shows the changes for four rules, and `--write` makes them:
 
 - `degenerate-box`: a box without area is removed.
 - `duplicate-box`: the second copy is removed and the first one kept. Two
@@ -254,6 +254,9 @@ The summary says what was changed.
   with two values per keypoint (`kpt_shape: [k, 2]`), which cannot mark one,
   it is moved to the border instead of to `0 0`, which Ultralytics would train
   as a point in the corner. An object with nothing left inside is removed.
+- `wrong-num-keypoints`: a COCO `num_keypoints` that does not match the keypoints
+  is set to the number of keypoints with visibility above 0. A file with an
+  annotation that has no `num_keypoints` is left alone.
 
 ```text
 $ labelint fix site-cam
@@ -466,10 +469,12 @@ dataset.
 | `duplicate-box` | warning | Two boxes of the same class cover the same object (IoU ≥ 0.95). |
 | `conflicting-labels` | warning | Two boxes of different classes cover the same object, or copies of an image are in different classes (`--deep`). |
 | `tiny-box` | warning | Box is smaller than `--min-box` pixels (default 2) in width or height. |
+| `vanishing-box` | warning | YOLO box that shrinks to 2 px or less at the size Ultralytics trains at (`--imgsz`, default 640): its augmentation drops such boxes, so the object is trained on rarely or never. |
 | `extreme-aspect-ratio` | warning | Box aspect ratio is above `--max-aspect` (default 20). |
 | `area-mismatch` | warning | COCO `area` of a box differs from its width x height by more than half; COCO evaluation sorts objects into small, medium and large by `area`. |
 | `no-flip-idx` | warning | YOLO pose dataset without `flip_idx` in `data.yaml`: Ultralytics turns off left-right flips, with a warning that is easy to miss. When the keypoint names say left and right, the message gives the list. |
 | `keypoint-at-origin` | warning | Keypoint at (0, 0) that counts as labelled. With two values per keypoint (`kpt_shape: [k, 2]`), Ultralytics cannot tell a missing point, so `0 0` trains as a point in the top-left corner; elsewhere, a point at (0, 0) with a visibility above 0. |
+| `keypoint-never-labelled` | warning | A keypoint that no object labels (visibility above 0 in none, in any split), so the model never learns it. One issue per dataset, naming the keypoints. |
 | `wrong-num-keypoints` | warning | COCO `num_keypoints` of 0 for an object with labelled keypoints (pycocotools leaves it out of keypoint evaluation, MMPose's top-down training skips it), above 0 for one with nothing labelled, or missing (pycocotools stops with a KeyError). |
 | `unused-class` | warning | Class is defined but has no annotations. |
 | `duplicate-class-name` | warning | Two classes share the same name (ignoring case and outer spaces). |
@@ -491,7 +496,7 @@ dataset.
 | `unusable-prediction` | note | Predictions that cannot be read or match no image (`--predictions`). |
 
 Skip rules with `--allow missing-label,empty-label`. Thresholds can be changed
-with `--iou`, `--min-box`, `--max-aspect`, `--bounds-tolerance`,
+with `--iou`, `--min-box`, `--max-aspect`, `--imgsz`, `--bounds-tolerance`,
 `--hash-distance` and `--pred-conf`.
 
 ### Settings and baselines
@@ -549,7 +554,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: lehuuchinh/labelint-rust@v0.16.0
+      - uses: lehuuchinh/labelint-rust@v0.17.0
         with:
           path: datasets/my-data/data.yaml
           args: --deep
@@ -559,7 +564,7 @@ jobs:
 | --- | --- | --- |
 | `path` | `.` | Dataset directory, `data.yaml` or COCO `.json`, relative to the repository root. |
 | `args` | | More flags for `labelint lint`, separated by spaces: `--deep -D --allow missing-label`. |
-| `version` | `latest` | The labelint release to run, such as `0.16.0`. Set it to keep the binary fixed when a new release comes out. |
+| `version` | `latest` | The labelint release to run, such as `0.17.0`. Set it to keep the binary fixed when a new release comes out. |
 | `summary` | `counts` | What to write to the job summary: `counts` is one line with the number of errors, warnings and notes; `full` is the whole Markdown report, with a table per rule. `full` runs labelint a second time, so with `--deep` it takes about twice as long. A report above 1 MiB, or a labelint before 0.11.0, gets the counts. |
 
 The action works on Linux (x86_64 and ARM64), macOS (Apple silicon) and
@@ -599,6 +604,34 @@ the repository, not from forks:
           gh pr comment ${{ github.event.pull_request.number }} --body-file labelint.md
 ```
 
+`--output sarif` writes [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html),
+the format GitHub code scanning reads. Uploaded with
+`github/codeql-action/upload-sarif`, every finding becomes an alert in the
+repository's Security tab, not only the first 10 of a step, and an alert that a
+later run no longer finds is closed. Each alert points at the label file and
+line, with the image as a related location; an issue about the whole dataset
+points at the dataset path. Code scanning is free on public repositories.
+Run labelint from the repository root, so that the paths in the report match
+the repository's files:
+
+```yaml
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      # ... the steps above, then:
+      - if: always()
+        run: labelint lint datasets/my-data/data.yaml --deep -o sarif --output-file labelint.sarif || [ $? = 1 ]
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: labelint.sarif
+          category: labelint
+```
+
+GitHub takes at most 25,000 results in one run, so a larger report keeps the
+first 25,000, errors first, and says so on standard error.
+
 On other CI systems, download a binary as shown in [Install](#install) and run
 `labelint lint`. It exits with status 1 when it finds errors.
 
@@ -611,7 +644,7 @@ To lint the dataset before each commit that changes it, add a hook for
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/lehuuchinh/labelint-rust
-    rev: v0.16.0
+    rev: v0.17.0
     hooks:
       - id: labelint
         args: [datasets/my-data/data.yaml]
@@ -805,8 +838,9 @@ any new rule.
   the Colab notebooks for detection (#119) and classification (#165); then
   fixes to the Pascal VOC writer (#181); then the Python module (#163) and
   the benchmark for class-folder datasets (#164); then keypoint names in the
-  `data.yaml` that `convert` writes (#203), keypoint counts in `stats` (#204)
-  and `degenerate-polygon` (#207).
+  `data.yaml` that `convert` writes (#203), keypoint counts in `stats` (#204),
+  `degenerate-polygon` (#207) and the count of vanishing boxes in `stats`
+  (#226).
 - [@suirindo](https://github.com/suirindo): `stats` counts label files without
   images and versions its JSON (#57).
 - [@Aadithya-kl](https://github.com/Aadithya-kl): `--diff` prints the planned
@@ -838,7 +872,9 @@ any new rule.
   the file list (#145), the container image (#147), the full report in the job
   summary (#144) and the FiftyOne example (#149).
 - [@jay23606](https://github.com/jay23606): `show --other` draws a duplicate or
-  leaked pair side by side (#142).
+  leaked pair side by side (#142), `keypoint-never-labelled`, keypoints that
+  no object labels (#222), and `fix` setting a wrong COCO `num_keypoints`
+  (#224).
 - [@IBCDuc](https://github.com/IBCDuc): the JSON Schema that lets editors complete
   and check `labelint.toml` (#160).
 - [@kanalia7355](https://github.com/kanalia7355): `labelint completions`, Tab
@@ -852,6 +888,8 @@ any new rule.
   and how long the tracks are (#189).
 - [@Moaz-Khur](https://github.com/Moaz-Khur): `class-folders-differ` says which
   class ids an extra class folder shifts (#194).
+- [@shiwng](https://github.com/shiwng): `convert --to coco` writes keypoint
+  visibility as integers, as COCO does (#218).
 
 ## License
 

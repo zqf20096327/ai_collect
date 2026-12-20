@@ -6,7 +6,7 @@
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-20 00:48:47
+🕐 **最近更新**：2026-12-21 01:04:56
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,20 +16,20 @@
 
 ## 🔥 今日热点
 
-1. [a16z 明星 Martin Casado 谈为什么我们不应该担心人工智能安全灾难](https://aihot.bt199.com/news/f66a0a1a227e/)
-   - 安德森·霍洛维茨的明星人工智能投资者马丁·卡萨多 (Martin Casado) 表示，谈到所有让他困扰的人工智能问题（…
-   - `TechCrunch AI · 2026-12-18`
+1. [a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界](https://aihot.bt199.com/news/1ff1f6219ebb/)
+   - 马丁·卡萨多 (Martin Casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他…
+   - `TechCrunch AI · 2026-12-20`
 
-2. [EFF 呼吁谷歌让所有人关闭搜索中的人工智能，并推出人工智能删除扩展程序](https://aihot.bt199.com/news/d4585979f444/)
-   - 该数字版权组织还推出了免费的浏览器扩展程序，可以从 Google 和 Bing 中删除人工智能生成的摘要
-   - `TechCrunch AI · 2026-12-18`
+2. [美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”](https://aihot.bt199.com/news/d833a9899808/)
+   - 美国联邦航空管理局的一名空中交通管制员表示，一种名为 SMART 系统的人工智能工具的“仓促整合”让他的同事们“感到困惑…
+   - `TechCrunch AI · 2026-12-19`
 
-3. [这一年人工智能变得更好，但反对声音却变得更严重](https://aihot.bt199.com/news/7266f9ca1ce3/)
+3. [OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题](https://aihot.bt199.com/news/e3c49bf4f529/)
+   - OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如…
+   - `The Verge AI · 2026-12-20`
+
+4. [这一年人工智能变得更好，但反对声音却变得更严重](https://aihot.bt199.com/news/7266f9ca1ce3/)
    - 今天，Verge 高级人工智能记者 Hayden Field 回来参加我们的年终人工智能回顾，我们将深入探讨您对人工智能…
-   - `The Verge AI · 2026-12-19`
-
-4. [当然AI无法制作GTA VI](https://aihot.bt199.com/news/d66321bf5f66/)
-   - 今年最大、最具影响力的文化之所以引人注目，很大程度上是因为它是由人创造的。 《侠盗猎车手 VI》是美国有史以来发行量最大…
    - `The Verge AI · 2026-12-19`
 
 5. [为什么人们并不总是参与长寿研究](https://aihot.bt199.com/news/b30a1dcf6f44/)
@@ -43,9 +43,9 @@
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、Hacker News AI），关注焦点包括：「这一年人工智能变得更好，但反对声音却变得更严重」、「有人使用苹果 ID 来支付 Claude 订阅的吗？你们目前都怎么充值的…」、「扩大对人工智能研究的保障」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 V2EX、The Verge AI、TechCrunch AI），关注焦点包括：「a16z 的 Martin Casado 在人工智能领域非常成功，他正在…」、「OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题」、「做 FDE 精力消耗过大太疲劳怎么缓解？」。
 
-`基于 20 条新闻 · 2026-12-20`
+`基于 20 条新闻 · 2026-12-21`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 

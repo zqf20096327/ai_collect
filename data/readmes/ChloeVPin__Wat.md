@@ -28,7 +28,7 @@ recorded screens and its footer says "Recorded response". Set `WAT_API_KEY`, `WA
 
 ## Install
 
-**Download: [the latest release](https://github.com/ChloeVPin/Wat/releases/latest)** (v0.1.7), built and checked by `.github/workflows/release.yml`:
+**Download: [the latest release](https://github.com/ChloeVPin/Wat/releases/latest)** (v0.1.8), built and checked by `.github/workflows/release.yml`:
 
 - **macOS** (`arm64` for Apple silicon, `x64` for Intel): open the `.dmg` and drag wat to
   Applications. It is signed ad hoc, not with an Apple Developer ID, and not notarized, so the first
@@ -105,11 +105,11 @@ What wat's terminal does on top of that:
   types that path, ready for an agent that reads pictures, like Claude Code. Nothing runs until you
   press Enter.
 - **Everything wat can do, in one list.** `Cmd+P` on a Mac, `Ctrl+Shift+P` elsewhere (plain `Ctrl+P`
-  stays your shell's), opens it over the terminal: one line per command, then the questions you asked
-  lately. Type a few words in any order to find a line, `↑`/`↓` to move, `Enter` to run it, `Esc` to
-  close. A line asks the panel what typing its `wat ...` in that tab would ask, and nothing is typed
-  into your shell. `wat if` and `wat how big is` fill in the field, and you type the command or folder
-  after them.
+  stays your shell's), opens it over the terminal: one line per command, in a few groups under small
+  headings, then the questions you asked lately. Type a few words in any order to find a line (one list
+  then, best first), `↑`/`↓` to move, `Enter` to run it, `Esc` to close. A line asks the panel what
+  typing its `wat ...` in that tab would ask, and nothing is typed into your shell. `wat if` and
+  `wat how big is` fill in the field, and you type the command or folder after them.
 - **Tabs.** `Cmd+T` / `Cmd+W` / `Cmd+1`..`9` on a Mac; `Ctrl+Shift+T` / `Ctrl+Shift+W` / `Ctrl+1`..`9`
   elsewhere (plain `Ctrl+T` and `Ctrl+W` stay your shell's), `Ctrl+Tab` to cycle, drag to reorder.
   Each tab is its own shell with its own log, and `wat` typed in a tab is about that tab. The strip
@@ -326,6 +326,18 @@ Every button asks first, naming what it touches:
 - **Replace it at GitHub** (or Anthropic, OpenAI, AWS, Google Cloud, Stripe, Slack) opens that site's
   page for keys. A key that has left the machine works until you replace it there.
 
+### Hand it to your agent
+
+Some failures are bigger than a button. On a failure's screen, or lines you selected, the button
+under wat's fix hands the problem to the coding agent running in one of wat's tabs: **Hand to Claude
+Code** (or Codex, Gemini CLI, and so on). A click types it into the agent's input and brings that tab
+to the front, and nothing is sent: it waits there for your Enter. What is typed is a few lines, as you
+would write them: the command, its folder and exit code, the lines of output that matter (15 at
+most, from the first error), wat's reading of it, the file and line it points at, and "Can you fix
+it?". Keys are hidden before it is typed, the same way as everything wat sends a model. With several
+agents running, the one in the same folder gets it. With none, the button is **Copy for your agent**
+and copies the same words. The rule is [`handoff.ts`](packages/tools/src/handoff.ts), tested on its own.
+
 ## What's running
 
 Start a dev server, a watcher or `docker compose up` in one of wat's tabs and a strip appears along
@@ -337,6 +349,16 @@ is starting, up (and for how long) or crashed (with the exit code).
 - **Restart**, on a chip that ended, types the same command back into its tab after your click,
   where you can see it, and only when that tab is at a prompt.
 - A crash gets a duck: click it for the fix screen of that command.
+- Click a server's name for its peek: the last lines it printed, read from its tab's log. It only
+  reads. **Ask wat about these lines** asks about them as a selection of them would.
+  **Restart pnpm dev** (the button names the command) sends Ctrl+C to its tab, waits for the prompt,
+  then types the same command there. If the tab isn't back at a prompt within 5 seconds, nothing more
+  is typed and the peek says so. Esc or a click anywhere else closes it.
+- A server that restarts 3 times or more within a minute says so on its chip ("restarted 4 times in
+  a minute"), in red. Once or twice says nothing. wat counts a restart when its port goes and comes
+  back or another process takes it over, and when its watcher prints a crash line (nodemon's "app
+  crashed", for one). A restart a watcher makes because you saved a file isn't counted, unless the
+  server keeps setting one off itself. The rule is [`restarts.ts`](packages/tools/src/restarts.ts), tested on its own.
 - What counts as a service is one tested rule, [`services.ts`](packages/tools/src/services.ts): the
   tab's command once something under it listens on a TCP port, or a command line known to run until
   stopped (`npm run dev`, `vite`, `tsc --watch`, `docker compose up`...). wat looks about once a

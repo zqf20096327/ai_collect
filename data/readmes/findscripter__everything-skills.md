@@ -17,7 +17,7 @@
 <summary>Library coverage</summary>
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="assets/brand/stats-mobile.svg" /><img src="assets/brand/stats.svg" alt="1115 skills · 11 volumes · 6797 relation edges · 7010 indexed entries" width="1200" /></picture>
+  <picture><source media="(max-width: 600px)" srcset="assets/brand/stats-mobile.svg" /><img src="assets/brand/stats.svg" alt="1115 skills · 11 volumes · 6797 relation edges · 7084 indexed entries" width="1200" /></picture>
 </p>
 </details>
 <!-- END GENERATED:brand -->
@@ -80,8 +80,8 @@ Open the skill's `SKILL.md` for its scope, inputs, and required tools. [Worked e
 [Select skills in the browser](https://findscripter.github.io/everything-skills/#online), or use the lightweight CLI with **Node.js 22+ and npm**:
 
 ```sh
-npx --yes --package=https://findscripter.github.io/everything-skills/everything-skills-remote-0.1.5.tgz everything-skills search "review a REST API" --json
-npx --yes --package=https://findscripter.github.io/everything-skills/everything-skills-remote-0.1.5.tgz everything-skills bundle api-design-reviewer api-security-best-practices
+npx --yes --package=https://findscripter.github.io/everything-skills/everything-skills-remote-0.1.6.tgz everything-skills search "review a REST API" --json
+npx --yes --package=https://findscripter.github.io/everything-skills/everything-skills-remote-0.1.6.tgz everything-skills bundle api-design-reviewer api-security-best-practices
 ```
 
 Search returns metadata and matching skill IDs. `bundle` retrieves the selected instructions (up to 10 skills) as JSON on stdout; use `show <id>` for one body or `compose api-review --json` for a plan. `npx` caches only the small client. Your agent reads the instructions, checks their requirements and runs the task in its own environment.
@@ -169,7 +169,7 @@ node bin/everything-skills.mjs show api-design-reviewer --json
 
 Volume plugins offer **1094 current skills**. The catalog also retains **21 archived entries** for source history and migration, making **1115 bundled skill folders** in total. Their bodies retain their native language.
 
-**7010 external repository entries** provide discovery metadata for upstream projects. Their skill bodies are not included in the volume plugins. Daily repository collection expands this directory; bundled skill additions and revisions follow a separate curation workflow.
+**7084 external repository entries** provide discovery metadata for upstream projects. Their skill bodies are not included in the volume plugins. Daily repository collection expands this directory; bundled skill additions and revisions follow a separate curation workflow.
 
 The [catalog](INDEX/catalog.md), [tags](INDEX/tags.md), [graph](INDEX/graph.md), [search.json](INDEX/search.json), and [quality.json](INDEX/quality.json) are generated navigation and evidence views. Review status, freshness, licenses, and runtime dependencies are separate facets; `unknown` or `unreviewed` is not a verification claim. Read the selected skill's prerequisites and [source/license record](INDEX/sources.md) before running it.
 
@@ -184,18 +184,18 @@ Missing a useful skill or found a broken workflow? [Open an issue](https://githu
 <!-- BEGIN GENERATED:skill-repos -->
 ## Skill repos directory
 
-Browse **7010** indexed entries for external GitHub skill libraries, marketplaces, and curated lists. Their skill bodies are not bundled here.
+Browse **7084** indexed entries for external GitHub skill libraries, marketplaces, and curated lists. Their skill bodies are not bundled here.
 
 Open a category below for the complete tables, including summaries, licenses, recorded stars, and review status. [Full repository index](INDEX/skill-repos.md).
 
 | Category | Indexed entries |
 | --- | ---: |
 | [Official](INDEX/skill-repos.md#1-official) | 952 |
-| [Collections](INDEX/skill-repos.md#2-collections) | 1064 |
-| [Domain skills](INDEX/skill-repos.md#3-vertical) | 3501 |
-| [Installers / registries / infrastructure](INDEX/skill-repos.md#4-infra) | 1269 |
+| [Collections](INDEX/skill-repos.md#2-collections) | 1065 |
+| [Domain skills](INDEX/skill-repos.md#3-vertical) | 3563 |
+| [Installers / registries / infrastructure](INDEX/skill-repos.md#4-infra) | 1280 |
 | [Other skill libraries](INDEX/skill-repos.md#5-other) | 25 |
 | [Names without skill / agent](INDEX/skill-repos.md#6-unnamed-repo-name-lacks-skill--agent) | 199 |
 
-Recorded upstream status: 6 upstream archived · 19 unavailable; history preserved · 1 historical source only.
+Recorded upstream status: 5 upstream archived · 3 upstream accessible, historical source only · 16 unavailable; history preserved · 1 upstream archived, historical source only.
 <!-- END GENERATED:skill-repos -->

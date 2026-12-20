@@ -26,6 +26,14 @@ pixelmon "a knight" --palette PICO-8 --size 32 --transparent
 **Making pictures**
 - **Pixel art that's really pixel art**: SDXL + the Pixel Art XL LoRA (or any LoRA you pick), then a
   true downscale to the size you ask for (`--size`, `--out` up to 4096), palette-locked and cleaned up.
+- **A second engine, FLUX.2 klein** (`--engine klein`): follows long prompts (who, where, doing what), draws
+  better, 4 steps; each picture in a palette made for it (`--colors`). See [Engines](#engines--sdxl-or-flux2-klein---engine).
+- **Game portraits that move** (`--portrait wasteland --animate blink,smoke`): the small EGA / VGA portraits of old
+  role-playing games. Or make a picture you have blink, talk and smoke (`--animate-from`).
+- **Layers** (`--layers "the knight, the gate"`): lifts things off a picture and paints what was behind, saved as a
+  layered DRAW / Photoshop / Krita / GIMP file plus a parallax GIF.
+- **Maps from depth** (`--maps-from scene.png --maps-depth`): height, normal, roughness and AO for lighting a
+  scene, a face or a sprite in a game, with a GIF of a lamp going round it.
 - **56 bundled palettes** (PICO-8, NES, ENDESGA-32, DawnBringer, EGA, C64, Game Boy…), a custom hex
   palette, or **an old sprite's own colours** (`--palette-from`). Perceptual (OKLab) colour matching.
 - **13 dithers** (Bayer 2–16, clustered, Floyd-Steinberg, Jarvis, Stucki, Atkinson, Sierra…) with an
@@ -85,7 +93,7 @@ pixelmon "a knight" --palette PICO-8 --size 32 --transparent
   walls, floors, ceilings that tile; doors, paintings, posters, banners, stained glass),
   **GAME TEXTURES HD** (512 px tiling materials with height / normal / rough / AO maps) and
   **GAME ANIMATION** (🎞 Animate presets: platformer heroes and enemies, 4-way RPG walkers, an 8-way
-  turnaround, fire / explosion / smoke / sparkle effects, portrait loops); import/export as `.zip`.
+  turnaround, fire / explosion / smoke / sparkle effects, portraits that blink, talk and smoke); import/export as `.zip`.
 - **Gallery** with search, filter chips, ★ ratings, **Load** / **Again**, and backups;
   **Queue** with live progress, logs and real cancelling on the GPU.
 - **🎚 Sets**: N takes per sprite beside the one the game has now — pick, flag, re-roll, then
@@ -332,9 +340,9 @@ commands into place (`pixelmon`, `pixelmon-gui`), and copies the shipped preset 
 ```bash
 ./download-models.sh --list     # what you have / what's missing
 ./download-models.sh            # core: SDXL + the style LoRAs              (~7.9 GB)
-./download-models.sh --all      # + LAB, steering, Juggernaut XL           (~25 GB)
+./download-models.sh --all      # + LAB, steering, klein, Juggernaut XL …  (~40 GB)
 ```
-Pick groups with `--lab`, `--steer`, `--depth`, `--juggernaut` instead of `--all`. Files you already have are
+Pick groups with `--lab`, `--steer`, `--depth`, `--juggernaut`, `--klein` instead of `--all`. Files you already have are
 skipped. If a Civitai download asks for a login, make a free key at civitai.com (Account → API
 keys) and run `CIVITAI_TOKEN=<key> ./download-models.sh`.
 
@@ -353,6 +361,9 @@ keys) and run `CIVITAI_TOKEN=<key> ./download-models.sh`.
 | `--depth` | `controlnet/controlnet-depth-sdxl-1.0.safetensors` — [ControlNet depth SDXL](https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0) | 2.5 GB | Steering tab depth lock, `--depth` |
 | `--depth` | `background_removal/birefnet.safetensors` — [BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet) | 444 MB | `--depth-mask-bg` |
 | `--juggernaut` | `checkpoints/juggernautXL_v9.safetensors` — [Juggernaut XL v9](https://huggingface.co/RunDiffusion/Juggernaut-XL-v9) | 6.6 GB | optional alternative checkpoint (⚙ Advanced) |
+| `--klein` | `diffusion_models/flux-2-klein-4b-fp8.safetensors` — [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8) | 4.1 GB | `--engine klein` |
+| `--klein` | `loras/pixelart_klein4b.safetensors` — [pixel-art LoRA for klein](https://huggingface.co/adirik/pixel-art-lora-flux.2-klein-4B) | 370 MB | `--engine klein`, pixel art |
+| `--klein` | `text_encoders/qwen_3_4b_fp8_mixed.safetensors` ([Qwen3 4B](https://huggingface.co/Comfy-Org/z_image_turbo)), `vae/flux2-vae.safetensors` | 5.9 GB | `--engine klein` |
 | automatic | Depth Anything V2 (via [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux)) | ~1.3 GB | `--depth`; fetched on first use |
 | automatic | CLIPSeg ([CIDAS/clipseg-rd64-refined](https://huggingface.co/CIDAS/clipseg-rd64-refined)) | ~600 MB | LAB "select by words", `--animate`; fetched on first use |
 
@@ -405,6 +416,8 @@ Run `pixelmon --help` for the full, colorized list. The essentials:
 | `-n, --number N` | how many to make, each a different seed | `1` |
 | `--size N\|WxH` | square `N` (128 = sharpest), or non-square `WxH` e.g. `32x48` for tall character sprites | `128` |
 | `--palette NAME` | `none` (model's colors), `random` (a different one per image), one of **56 bundled** (PICO-8, DAWNBRINGER-16, ENDESGA-32, NES, …, `--list-palettes`), or `Custom` | `none` |
+| `--engine NAME` | the image model: `sdxl`, or `klein` (FLUX.2 klein 4B) — see [Engines](#engines--sdxl-or-flux2-klein---engine) | `sdxl` |
+| `--colors N` | with no `--palette`: draw the picture in its own N best colours (dither works with it); 0 = keep every colour | 32 with klein, else 0 |
 | `--style NAMES` | append proven style guide(s), comma-separated (e.g. `geometric,detailed`) — `--list-styles` | — |
 | `--batch "a,b,c"` | round-robin subjects, one of each per pass, each into its own folder (`-n` = how many of each) | — |
 | `--batch-file FILE` | a sprite list, one per line: `key \| prompt` (or `key \| style \| size \| prompt`); files are named by key — see [Batches](#batches--organizing-output) | — |
@@ -421,7 +434,7 @@ Run `pixelmon --help` for the full, colorized list. The essentials:
 | `--color-match M` | how the palette lock picks each pixel's nearest color: `oklab` (perceptual: keeps hue and lightness as the eye sees them) or `redmean` (the pre-1.9 RGB approximation) | `oklab` |
 | `--init IMG` / `--denoise F` | img2img: start from a picture (keeps its composition; `--denoise` 0–1 = how much changes). Without `--size`/`--out` the result takes the picture's shape (a 320×200 screen → 128×80) | — / `0.6` |
 | `--depth IMG` | **depth lock**: keep a reference's camera angle + geometry, the prompt sets the rest — see [Depth lock](#depth-lock--camera-angle--geometry-from-a-reference---depth) | — |
-| `--despeckle N` | after the palette lock, recolor stray same-color islands of ≤ N px (removes speckle noise); 0 = off | `2` |
+| `--despeckle N` | after the palette lock, recolor stray same-color islands of ≤ N px (removes speckle noise); 0 = off | `2` (0 with klein) |
 | `--transparent` | cut out the background → transparent PNG | off |
 | `--cutout` | cut the subject out with BiRefNet (a background-removal model on the render server); copes with any background — see [Cut-outs](#cut-outs--remake-a-games-sprites-at-the-same-size---cutout---fit-to) | off |
 | `--cutout-key [TOL]` | with `--cutout`, also keep anything further than TOL from the background colour (parts as grey as the backdrop) | off (34 when given) |
@@ -447,11 +460,36 @@ Run `pixelmon --help` for the full, colorized list. The essentials:
 | `--fast` | LCM mode: ~5× faster (8 steps), slightly softer | off |
 | `--server NAME\|host` | render on a remote ComfyUI (alias from `servers.json`, or `host[:port]`/URL); results fetched back over HTTP — see [Render from another machine](#render-from-another-machine---server) | `servers.json` `"_default"`, else local |
 | `--seed N` | lock / repeat a result | random |
-| `--steps`, `--cfg` | refinement steps / prompt adherence | 25 / 7 |
+| `--steps`, `--cfg` | refinement steps / prompt adherence | 25 / 7 (klein: 4 / —) |
 | `--lora-strength N` | how strongly to pixelate | 1.0 |
 | `--custom-hex "…"` | colors for `--palette Custom` | — |
 | `--dry-run` / `--print-graph` | show the jobs, prompts and destinations / print the ComfyUI API graph (JSON) — nothing is sent | — |
 | `--list-servers` | every render server: up?, GPU, queue, can it render this command? | — |
+
+### Engines — SDXL or FLUX.2 klein (`--engine`)
+
+```bash
+./download-models.sh --klein          # once, on the render box (~10.4 GB)
+pixelmon "a knight holding a bridge against three trolls, storm clouds, a burning village behind" \
+         --engine klein --out 320x200 --no-sprite-suffix
+pixelmon "a goblin archer drawing a bow" --engine klein --size 64 --cutout
+```
+
+| | `sdxl` (default) | `klein` (FLUX.2 klein 4B) |
+|---|---|---|
+| Long prompts: several figures, actions, places | gets some of it | gets most of it |
+| LoRAs, styles with their own LoRA, steering, depth lock, ControlNet, LAB, tiles, effects, 3D | all of it | none (refused with a message) |
+| Sprite animation (`--moves`) | ~20 s a frame | ~10 s a frame, and the character stays itself far better: [how](#sprite-animation---moves---effect) |
+| Negative prompt, `--cfg`, `--fast` | yes | not used: always 4 steps |
+| 1024 render on an RTX 3070 8 GB | ~13 s | ~7 s; a 512×512 canvas ~30 s |
+
+Write klein's prompt as a plain sentence. `--style` words, palettes, dither, `--cutout`, `--fit-to`, `--fit-subject`,
+`--art`, `--raw`, batches and the farm work as usual. It sometimes signs a picture or adds lettering: try another seed.
+
+Klein paints the *look* of pixels, in blocks that drift off any fixed grid. So its renders go through `--smooth cells`:
+the grid's lines move onto the edges it really drew and each cell takes its main colour. With no `--palette` the
+picture is then drawn in its own 32 best colours (`--colors 16` suits small sprites, 48–64 rich scenes). Both work
+with SDXL too. They need this version's `custom_nodes/pixelart_palette` on the render box.
 
 ### Style guides (`--style`)
 
@@ -472,7 +510,67 @@ by editing `styles.json` (`{"name": {"prompt": "...", "negative": "..."}}`).
 **Workflow tip:** explore with `--fast`, then re-run the `--seed` you liked
 *without* `--fast` for the full-quality keeper.
 
-### EGA / Wasteland portrait look
+### Game portraits, still and moving (`--portrait`)
+
+The small encounter portraits of old role-playing games, painted by FLUX.2 klein.
+
+```bash
+pixelmon "a raider with an eyepatch and a cigar in the mouth" --portrait wasteland --animate blink,smoke
+pixelmon "a green dragon" --portrait bardstale --animate "blink; a jet of fire comes out of the mouth"
+pixelmon "a stern dwarf fighter" --portrait goldbox -n 6                      # six stills to pick from
+pixelmon --animate-from dwarf_s12.png --animate look,blink                    # then move the one you like
+```
+
+| Look | Size | Colours |
+|---|---|---|
+| `wasteland` | 96×84 | EGA, hard black shadows, bright flat backdrop |
+| `bardstale` | 112×88 | EGA, glowing pink / violet / cyan light |
+| `goldbox` | 88×88 | EGA, clean and flat |
+| `vga` | 96×96 | its own 32 |
+| `plain` | `--size` (128) | `--palette`, or its own 32 |
+
+`--size` and `--palette` override a look's own.
+
+**How it moves.** The portrait is painted once. For each gesture klein looks at it and paints the same picture with
+one change ("the eyes are closed"); only the pixels that really changed are kept, as a layer over the portrait. So
+nothing else flickers, and each gesture runs on its own clock: a blink now and then, smoke all the time.
+
+- **Gestures:** `blink talk look smoke glow growl breathe`, several with commas. Your own words work too, with `;`
+  between them: `--animate "blink; the candle flame flickers"`. Each picture is a render of about 10 s on an RTX 3070
+  (blink 1, smoke 2, talk 2, your own 2, breathe none).
+- **`--animate-from PICTURE`** moves a picture you have: a portrait made here, or any pixel art (one saved enlarged is
+  read at its true size). A picture over 256 px is made small first.
+- **Saved:** `NAME_sSEED.png`, and with gestures a `.gif`, a bigger `_x4.gif` and `_frames.png` (every picture in a
+  row, for a game). klein's full-size painting stays in a hidden `.full/` folder beside them, for `--animate-from`.
+- **Look it over:** pale skin often turns plain white in EGA (say "tanned"), and klein sometimes ignores a change; it
+  tries three times, then leaves that picture out and says so.
+
+### Layers (`--layers`)
+
+A picture split into layers, ready for DRAW, parallax scrolling, or a game where somebody walks behind the gate.
+
+```bash
+pixelmon "a red dragon on a rock above a village, green hills, clouds" --out 320x180 \
+         --layers "the dragon, the rock, the village, the hills, the clouds"
+pixelmon --layers-from scene.png --layers "the detective, the street lamp, the cars"     # a picture you have
+pixelmon --layers-from raider.png                                                        # just the main figure
+```
+
+Name the things from the nearest to the furthest. FLUX.2 klein paints the picture again without the first one; what
+disappeared becomes its layer, and klein's idea of what was behind it goes on to the next step. Everything else keeps
+the picture's own pixels, so the layers on top of each other are the picture again, exactly. About 15 s per thing.
+
+- **Saved:** `NAME.png`, every layer as a see-through PNG (`NAME_0-background.png`, `NAME_1-…`), `NAME.draw` with all
+  of them, and `NAME_parallax.gif`. `--layers-format draw,psd,ora,xcf` for Photoshop, Krita and GIMP.
+- **Limits:** pixel art up to 640 px, up to 8 things. Things count as one layer when you name them together ("the cars").
+- **Look it over:** shadows and glows go with the thing that cast them. Dark things in front of dark things, and things
+  that fill the picture (a forest), are the hardest; when nothing (or everything) disappears after three tries, that
+  layer is left out and it says so. Wording helps: name it as it looks, and list what's really in front first (the
+  cauldron before the witch behind it).
+
+In the GUI: with Engine on FLUX.2 klein, tick **🧅 in layers** and name the things; or click a picture you have, then **🧅 Layers**.
+
+### EGA / Wasteland portrait look (SDXL)
 
 The vibrant 16-color **EGA / Wasteland** aesthetic — bold black outlines,
 *purposeful* ordered dithering, saturated colors, like the 1988 game *Wasteland* —
@@ -743,10 +841,40 @@ Game-ready animation strips. `--size` is one frame (default 64).
 pixelmon "a knight in blue armour with a red cape" --moves walk,attack           # side-on, facing right
 pixelmon "a green goblin with a club" --moves walk,idle --directions 8 --view topdown   # an RPG's 8 ways
 pixelmon "a robot" --moves stand --directions 8                                   # a turnaround
+pixelmon "a knight holding one longsword" --moves walk,attack --engine klein      # FLUX.2 klein: better, twice as fast
 pixelmon "green magic fire" --effect fire --size 48                               # a looping effect
 ```
 
-How a character stays one character:
+**With `--engine klein`** (the form's Engine in the GUI):
+
+1. The character is painted once, standing with its hands in front (`NAME_ref.png`).
+2. Every frame is painted new while klein looks at two pictures: the pose as a stick figure, and the character
+   cropped tight and enlarged. At the same size and place as the frame, klein kept the old arm and weapon there
+   and added new ones; with the seed the character was painted with, too, so frames never use it.
+3. Walk and run: the leg further away is darkened, or the left and right steps look the same.
+4. Idle breathes by a pixel, made from the standing picture, so it doesn't shimmer; it costs no renders.
+5. `--directions 4` / `8`: the left-facing sides are the right-facing ones flipped, as old games did. A shield
+   changes hands; the weapon stays the same weapon.
+6. Every frame is drawn in the character's own colours (32, `--colors N`), or your `--palette`. A frame with a limb
+   too many at the feet, hardly any character, feet off the floor, or cut off below is painted again, up to three tries.
+
+Say what it holds in the prompt ("holding one longsword"). Look the frames over: now and then one has a second weapon,
+or the weapon changes length (more often with `--directions`; another `--seed` helps), and the stick figure gives every
+character human proportions.
+`--pose-strength` and `--pose-end` do nothing here; `--fill` is 0.7.
+
+**One frame came out wrong?** Paint just that one again:
+
+```bash
+pixelmon --redo knight_attack_e.png:3       # a new frame 3 (from 1; 2,5 for two): ~10 s
+pixelmon --redo knight_attack_e.png:undo    # back to the strip before (again: forward)
+```
+
+The other frames stay as they are, your own touch-ups too. The GIFs and the mirrored direction follow. It works from a
+hidden `.anim/` folder beside the strips, so keep that with them. In the GUI: click a strip or its GIF, then **🎞 Frames**.
+A fault in the standing picture (`NAME_ref.png`, `NAME_turnaround.png`) is in every frame: start over with another `--seed`.
+
+**With SDXL**, how a character stays one character:
 
 1. **The character is painted once, standing** (`NAME_ref.png`), at full size on a grey backdrop.
 2. **Each frame is painted beside it**: a two-cell picture with the full-size reference on the left and
@@ -773,7 +901,7 @@ Each move saves `NAME_MOVE[_DIR].png` (a strip, true size), `.gif` and `_x4.gif`
 preview). Moves: `walk run idle attack hurt death jump stand`; directions are named `s se e ne n nw w sw`.
 Speeds are per move (walk 8 fps, run 12…) unless `--anim-fps`; `--anim-frames` changes the frame count.
 A frame takes about 20 s on an RTX 3070, so a 6-frame walk is ~2 minutes and an 8-way walk ~19
-(48 frames plus 7 turnaround pictures).
+(48 frames plus 7 turnaround pictures). With klein: ~10 s, and an 8-way walk is 35 pictures, about 6 minutes.
 
 Effects (`fire`, `explosion` — plays once —, `sparkle`, `smoke`) are drawn as one sheet steered by depth
 shapes that loop (rising flame tongues, a growing fireball, twinkling stars, a rising puff), each frame
@@ -801,14 +929,23 @@ pixelmon --maps-from crate.png --tile                                           
 - `--maps` writes `_height`, `_normal` (OpenGL, +y up), `_rough` and `_ao` beside each picture; with
   `--tile` they wrap too. `--maps-strength` (normal steepness), `--maps-detail` (broad shapes vs. grain),
   `--maps-invert` (light seams).
+- **Scenes, faces, sprites:** add `--maps-depth`. Plain maps read the height off the brightness, which suits a wall but
+  only embosses a face. With it the shapes come from the picture's real depth (Depth Anything V2 on the render server,
+  about 5 s) and only the small relief from its pixels. Works on pixel art at its own size; see-through parts stay flat.
+  Also saves `NAME_lamp.gif`. With a new render: `--maps --maps-depth`. In the GUI: click a picture, then
+  **🗺 Maps from depth**; or ⚙ Advanced › Maps from depth for every render.
+  ```bash
+  pixelmon --maps-from scene.png raider.png --maps-depth
+  ```
 - Non-square art (and `--tile` strips) is painted at about one megapixel in its own shape and resized —
   a 1024×256 strip is painted at 2048×512. (It used to be painted at 1024×256, far under SDXL's size,
   which made burnt, blobby textures.) A tiling picture is resized with its edges wrapped, so the seam
   survives, and its 3×3 check is made after.
 
-### Animation (experimental)
+### Animation with SDXL (experimental)
 
-`--animate` makes a **looping portrait-gesture GIF**, the way the original Wasteland
+For portraits, [`--portrait`](#game-portraits-still-and-moving---portrait) with klein draws small motion far better.
+Without it (and without `--engine klein`), `--animate` makes a **looping portrait-gesture GIF**, the way the original Wasteland
 portraits animated: generate one base portrait, then re-paint *only* a small masked
 region across a few frames while the rest stays frozen. It auto-masks the region
 with text-prompted segmentation (CLIPSeg), so it understands `"the cigar"` /
@@ -1062,12 +1199,16 @@ local copy at `/docs/3d-guide.html`).
     idle, attack, hurt, death, jump, stand), and choose directions (1 / 4 / 8), facing, camera (side or
     top-down) and frame size. It shows how many pictures that is and about how long it takes.
   - **💥 Effect:** fire, explosion, sparkle or smoke, with an optional look ("green magic fire").
-  - **🙂 Portrait loop:** the picture in the prompt box with one part moving (blink, talk, glow,
-    smoke, breathe), the old `--animate`.
+  - **🙂 Portrait loop:** pick a **look** (Wasteland, Bard's Tale, Gold Box, VGA) and tick what moves (blink, talk,
+    smoke…), or say it in your own words: FLUX.2 klein paints whoever is in the prompt box. Tick nothing for a still.
+    "The form's settings (SDXL)" is the older way, one gesture with the form's LoRA.
+
+  In the picture viewer, **🎞 Make it move** brings any picture here, and **🎞 Frames** (on a klein strip or its GIF)
+  repaints the frames you pick, with undo. **🧅 Layers** there splits a picture into layers for DRAW.
 
   **Fine tuning** holds frames, speed, character height, backdrop, colour lock and pose strength.
-  Character and effect jobs use the form's LoRA and palette and nothing else (tiles, steering and
-  cut-outs don't go with them). Press **🎞 Animate**; the strips and GIFs land in the Queue and Gallery.
+  Characters are painted by the form's Engine (FLUX.2 klein is better and twice as fast). Character and effect jobs
+  use the form's LoRA (SDXL) and palette and nothing else (tiles, steering and cut-outs don't go with them). Press **🎞 Animate**; the strips and GIFs land in the Queue and Gallery.
 - **Gallery / Queue:** every render with its settings and CLI command; hover for a
   blown-up preview, 🧬 to **evolve** variations of any result, reload or re-run a seed.
 - **⚙ Advanced:** every remaining pixelmon setting (sampler, scheduler, checkpoint,
@@ -1121,6 +1262,7 @@ USAGE
 
 EXAMPLES
   pixelmon "a fierce dragon"                     best quality (the default)
+  pixelmon "a knight on a bridge" --engine klein  FLUX.2 klein: follows the prompt better
   pixelmon "a fierce dragon" --art               full-res digital art, not pixels
   pixelmon "a spider" --style geometric          sharp, angular style guide
   pixelmon "a goblin" -n 8 --palette random      8 variations, random palettes
@@ -1147,6 +1289,8 @@ OPTIONS
   --palette NAME      none / random / a name (--list-palettes)  [none]
   --palette-from IMG  lock to a reference picture's own colours (sets --palette Custom)
   --palette-max N     --palette-from: most colours to take  [all up to 64, else 32]
+  --engine NAME       sdxl, or klein = FLUX.2 klein: follows the prompt better, draws better, 4 steps  [sdxl]
+  --colors N          no --palette: draw it in its own N best colours (0 = keep all)  [32 klein / 0]
   --style NAMES       append proven style guide(s) — see --list-styles
   --transparent       cut out background -> transparent PNG
   --cutout            cut out the subject with BiRefNet on the render server (any background)
@@ -1182,14 +1326,14 @@ OPTIONS
   --snap-method M     unfake (model's own grid, reduced to --out) or snapper  [unfake]
   --color-match M     palette lock: oklab (perceptual) or redmean (classic)  [oklab]
   --fit-subject       crop to the subject first so it fills the frame — tiny sprites stay readable
-  --despeckle N       remove stray color islands of <= N px (0 = off)  [2]
+  --despeckle N       remove stray color islands of <= N px (0 = off)  [2 / 0 klein]
   --pixel-angles F    EXPERIMENTAL: clean pixel-art edge angles (0 off, ~1.5)  [0]
   --angle-grid G      pixel / square / diagonal / isometric / hex / triangle  [pixel]
   --pixel-size WxH    exact art pixel size: 1x1, 2x1, 2x2, 4x1 … (fixes huge snapped pixels)  [auto]
   --thin-lines N      1-px outlines: thin dark strokes up to N px (0 off, ~4)  [0]
   --fast              LCM mode: ~5x faster, slightly softer
   --seed N            lock / repeat a result (re-run a favorite)  [random]
-  --steps N           refinement steps (more = slower)  [25]
+  --steps N           refinement steps (more = slower)  [25 / 4 klein]
   --cfg N             prompt adherence (higher = stricter)  [7]
   --lora-strength N   how strongly to pixelate  [1.0]
   --bg-tolerance N    bg color match for --transparent  [16]
@@ -1205,19 +1349,19 @@ ADVANCED
   --no-check          don't check the server has every node / input / model first
   --dry-run           show the jobs, prompts and where files go; send nothing
   --print-graph       print the first job's ComfyUI API graph (JSON) and exit
-  --smooth MODE       pre-downscale flatten: mode / median / none  [mode]
+  --smooth MODE       render -> art pixels: mode / median / none, or cells (grid fitted to the picture)  [mode / cells klein]
   --filter MODE       downscale: nearest (crisp) / box (soft)  [nearest]
   --preview           also save an enlarged zoomed-in PNG
   --view-scale N      enlarge factor for --preview  [8]
   --negative "..."    negative prompt (what to avoid)
   --name NAME         output filename base  [from prompt]
-  --res N             SDXL generation resolution  [1024]
+  --res N             generation resolution, long side  [1024 / klein: by size]
   --pixel-grid N      art-grid long side before the resize to --size (0 = auto)  [0]
   --snap-colors N     colour cap for --snap-pixels (0 = auto)  [0]
   --sampler NAME      ksampler sampler  [euler / lcm]
   --scheduler NAME    ksampler noise schedule (karras, exponential …)  [normal / sgm_uniform]
-  --base FILE         SDXL checkpoint  [sd_xl_base_1.0]
-  --lora FILE         pixel-art LoRA  [pixel-art-xl]
+  --base FILE         base model for the --engine  [sd_xl_base_1.0 / flux-2-klein-4b-fp8]
+  --lora FILE         pixel-art LoRA for the --engine  [pixel-art-xl / pixelart_klein4b]
   --lcm-lora FILE     LCM LoRA (used with --fast)  [lcm-lora-sdxl]
   --no-lora           base model only (skip pixel LoRA)
   --steer DIR         steer toward a folder of reference images (IPAdapter)
@@ -1306,161 +1450,4 @@ is done, so none of it changes what gets drawn:
 6. **pixel-art angles** (`--pixel-angles`, `--angle-grid`) — region edges are redrawn
    along clean integer-ratio angles (1:1, 2:1, 3:1 …, as in DRAW).
 7. **transparent** (optional) — border flood-fill removes the background (hard 1-bit alpha).
-8. **final resize** — each art pixel is scaled up to its `--pixel-size` (e.g. 2×1 wide
-   pixels) to land exactly on `--out`.
-
-The [settings atlas](docs/settings-atlas.html) shows each of these layers with real renders.
-
-Palettes **auto-load** from `custom_nodes/pixelart_palette/gpl/*.GPL` — 56 are
-bundled (PICO-8, DAWNBRINGER, ENDESGA, NES, Game Boy, C=64, VGA, QUAKE, and more).
-To add one, drop a GIMP `.GPL` file (export from GIMP/Aseprite, or grab one from
-[lospec.com](https://lospec.com/palette-list)) into that folder and restart — the
-filename minus its ` (N)` count becomes the palette name. You can also add hex
-lists directly to the `MY_PALETTES` dict in `palettes.py`.
-
----
-
-## Lessons learned (the gotchas)
-
-These cost real time; they're why the setup looks the way it does. **Items 1, 2,
-4, 5 are AMD/ROCm-specific** — `install.sh`/`launch-comfyui.sh` handle them
-automatically on AMD and skip them on NVIDIA. Item 3 applies to every vendor.
-
-1. **`render` group, not just `video`.** ROCm talks to the GPU through `/dev/kfd`,
-   which is owned by the `render` group. Without membership, `torch.cuda.device_count()`
-   is `0` and `rocminfo` says *"not a member of render group"*. Fix:
-   `sudo usermod -aG render $USER` then **log out/in**.
-2. **`HSA_OVERRIDE_GFX_VERSION=10.3.0`.** The RX 6600 is **gfx1032**, which ROCm
-   doesn't officially support — only gfx1030. This *runtime* env var makes it
-   masquerade as gfx1030. (`PYTORCH_ROCM_ARCH` is build-time and does nothing here.)
-3. **The model is everything.** SD 1.5 / SDXL-base downscaled = crushed photo, not
-   pixel art. The **Pixel Art XL LoRA on SDXL** is what produces genuine sprites.
-4. **SDXL can crash an 8 GB card.** A full-load run hung the `amdgpu` driver and
-   green-screened the machine (a known RDNA2 + ROCm risk under sustained load).
-   Fix/cushion: launch ComfyUI with **`--lowvram`** (streams the model from the
-   62 GB of system RAM). Slightly slower, much safer. Remove it once you trust it.
-5. **Enable persistent logs** so the *next* GPU hang is diagnosable:
-   `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald`,
-   then on a crash: `journalctl -k -b -1 | grep -i amdgpu`.
-
----
-
-## Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| Wrong vendor detected | force it: `PIXELMON_GPU=nvidia\|amd\|cpu ./install.sh` (and same env for `launch-comfyui.sh`) |
-| **(AMD)** `torch.cuda.is_available()` False / 0 devices | not in `render` group, or missing `HSA_OVERRIDE_GFX_VERSION=10.3.0` |
-| **(AMD)** `rocminfo`: *"not a member of render group"* | `sudo usermod -aG render $USER`, log out/in |
-| **(AMD)** machine hangs / green-screens during generation | run with `--lowvram` (auto on AMD in `launch-comfyui.sh`); prefer `--fast` |
-| **(NVIDIA)** `torch.cuda.is_available()` False | NVIDIA driver not installed/loaded (`nvidia-smi` must work), or you got a CPU torch wheel — re-run `install.sh` |
-| **(NVIDIA)** torch errors about unsupported arch (old card) | pin an older CUDA wheel: `cu124` → `cu121` on the torch line in `install.sh` |
-| Output looks like a blurry photo, not pixels | you're not using the Pixel Art XL LoRA (`--no-lora` is on, or base model only) |
-| First generation is slow | normal — it loads the 6.9 GB SDXL model; later runs reuse it |
-| `Illegal instruction (core dumped)` when ComfyUI starts (older CPU) | a prebuilt wheel uses CPU instructions (e.g. AVX2) your CPU lacks. Find the culprit (`python -c "import kornia"` etc.) and remove it if optional — e.g. `pip uninstall -y kornia kornia_rs` (only used by ComfyUI post-processing nodes pixelmon doesn't need) |
-| Server dies when you log out / close SSH | `loginctl enable-linger "$USER"` once, then run ComfyUI under `tmux` (see [Keep it running headless](#running-on-an-nvidia-box)) |
-| `--server` job runs but no file appears locally | the result is fetched to `~/ComfyUI/output/pixelmon/` on the *client*; make sure that path is writable, or pass `--output-to DIR` |
-| `… can't render this: PixelArtPalette doesn't know inputs …` | that box runs an older `pixelart_palette` node (or its ComfyUI wasn't restarted after an update): update `custom_nodes/` there and restart its ComfyUI. `pixelmon --list-servers` shows every box at once |
-| `… isn't installed (LoraLoader)` / `(ControlNetLoader)` | the model isn't on that render server: run the `./download-models.sh --…` line printed under it on that box |
-| `[pixelmon] ComfyUI exited while starting` | the end of `~/ComfyUI/server.log` is printed with it (a missing venv, the port taken, a bad flag) |
-| a stopped run keeps the GPU busy | it shouldn't any more: Ctrl-C / Cancel clears this run's prompts. Prompts from runs killed with `kill -9` stay — clear them from the GUI's ⛔ or ComfyUI's queue |
-
----
-
-## Repo layout
-
-```
-pixelmon/
-├── README.md
-├── README-WINDOWS-NVIDIA.md   Windows + NVIDIA (WSL2) setup guide
-├── install.sh                 reproducible setup — auto-detects NVIDIA/AMD/CPU (venv + torch + links)
-├── download-models.sh         fetch SDXL + Pixel Art XL + LCM + EGA-style LoRA (HF + Civitai)
-├── pixelmon.py                the CLI brains (talks to ComfyUI's API); `pixelmon --version`
-├── animate.py                 experimental --animate engine (region inpaint + CLIPSeg auto-mask → GIF)
-├── sprites.py                 --moves / --effect: sprite animation (reference, per-frame inpaint, strips + GIFs)
-├── poses.py                   the 3D stick figure: moves, directions, OpenPose drawing
-├── textures.py                --surface / --flatten / --maps: seam-safe resize, even light, material maps
-├── sheet.py                   --sheet: contact sheets
-├── colors.py                  a picture's colours (--palette-from, and the GUI's palette pick / .gpl export)
-├── manifest.py                sprite lists (--batch-file, and the GUI's Sets tab)
-├── tools/selfcheck.py         offline invariants (no server): run after touching pixelmon.py / animate.py / bin/
-├── turnaround.py              --mesh / --turnaround: picture → 3D model (Hunyuan3D 2) → N angles → painted sprites
-├── upscale.py                 --upscale / --repair / --pixel-art: JPEG repair, pixel-art clean, upscaling
-├── tools/openmodeldb.py       download-models.sh --openmodeldb: find a model's direct download + checksum
-├── blender/turnaround.py      the Blender side: renders a model from every angle (+ depth maps), low-poly, .glb export
-├── shapes.py                  --shape: a model built from the picture's outline (extrude / lathe), glTF writer, preview
-├── blender/texture.py         --texture: retopology, UV map, the picture baked into a texture
-├── blender/open_model.py      the GUI's 🧊 Blender button: imports a model into Blender, framed
-├── styles.json                --style guide snippets (edit / add your own)
-├── servers.example.json       template for --server aliases (copy to servers.json, gitignored)
-├── bin/pixelmon               wrapper: ensures the server is up, then runs pixelmon.py
-├── bin/pixelmon-gui           launches the web GUI (gui/server.py)
-├── gui/                       pixelmon-gui: server.py (stdlib), index.html, sets.py (Sets tab), presets.json (LoRA presets),
-│                              make_starter_presets.py (builds the factory presets), presets_sync.py (tuned
-│                              presets ↔ repo), layered.py (reads/writes layered PSD · XCF · ORA · DRAW files)
-├── native/                    build_dataset.py: native-pixel EGA training sets from the LoRA dataset (experimental, not used by pixelmon yet)
-├── docs/                      settings-atlas.html (every setting + how a render is built) and its pipeline/ images;
-│                              3d-guide.html (3D for 2D artists) and its 3d-guide/ images
-├── launch-comfyui.sh          ComfyUI launcher — auto-detects vendor (AMD: gfx override + render group + lowvram)
-├── custom_nodes/
-│   └── pixelart_palette/       the finishing node (smooth→downscale→palette/dither→cleanup→outlines→angles→transparent)
-│       ├── nodes.py
-│       ├── palettes.py         palette registry — add your own here
-│       ├── thin_lines.py       1-px outlines (Zhang–Suen thinning)
-│       ├── pixel_angles.py     pixel-art angle snapping + grids
-│       ├── seamless.py         --tile: circular-padding UNet / VAE decode + 3x3 seam preview
-│       └── web/                ComfyUI extension: loads the running pixelmon job onto the canvas
-└── examples/                   sample sprites + the full style gallery (examples/README.md)
-```
-
----
-
-## Credits & licenses
-
-- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) — the engine (GPL-3.0)
-- [SDXL base 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) — Stability AI (CreativeML Open RAIL++-M)
-- [Pixel Art XL](https://huggingface.co/nerijs/pixel-art-xl) — nerijs
-- [LCM-LoRA SDXL](https://huggingface.co/latent-consistency/lcm-lora-sdxl) — Latent Consistency
-- [EGA retro style SDXL](https://civitai.com/models/290771/ega-retro-style-sdxl) — the EGA/Wasteland look (commercial use + derivatives OK, no credit required)
-- [CLIPSeg](https://huggingface.co/CIDAS/clipseg-rd64-refined) — CIDAS, text-prompted segmentation for `--animate` auto-masking
-- [OpenModelDB](https://openmodeldb.info) — the upscale models `--upscale` uses; each keeps its own licence; [2x-AnimeSharpV4-Fast-RCAN-PU](https://openmodeldb.info/models/2x-AnimeSharpV4-Fast-RCAN-PU) by Kim2091 does `--pixel-art` (CC-BY-NC-SA)
-  (Real-ESRGAN: BSD-3; 1x-DeJPG / 4x-Nomos2: CC-BY-4.0; Jaywreck3: WTFPL; UltraSharpV2: CC-BY-NC-SA-4.0)
-- [spritefusion-pixel-snapper](https://github.com/Hugo-Dz/spritefusion-pixel-snapper) — Hugo Duprez (MIT), used by `--snap-pixels`
-
-The code in this repo (the CLI, wrapper, launcher, and custom node) is released
-under the MIT License — see `LICENSE`.
-
----
-
-## Style gallery
-
-Every `--style` rendered against the **same 12 subjects** (`castle, knight, dragon,
-spaceship, starbase, alien, cowboy, bandit, banker, thug, treasure, halloween`) — and
-crucially, with the **same seed per subject across every style**, so the *only* variable
-between sheets is the style itself. `castle` in `dark` and `castle` in `mario` share an
-identical seed/composition; the difference you see is purely the style. Full details +
-the regenerate scripts: [`examples/`](examples/README.md).
-
-> Hardware-palette looks (Game Boy, EGA, NES) are *exact* color sets — a text prompt
-> can only nudge hue, so those styles **lock to a real palette** via `--palette`; the
-> prompt just sets the vibe. Prompt-driven styles keep the model's own colors.
-
-### Palette-locked (true hardware palettes)
-
-| | |
-|---|---|
-| **8bit** — NES palette | **gameboy** — Game Boy DMG 4-shade green |
-| ![8bit](examples/styles/8bit.png) | ![gameboy](examples/styles/gameboy.png) |
-| **ega** — 16-color IBM EGA | **wasteland** — EGA, 1988 Wasteland CRPG |
-| ![ega](examples/styles/ega.png) | ![wasteland](examples/styles/wasteland.png) |
-
-### LoRA-driven
-
-| | |
-|---|---|
-| **dosega** — dosegafx EGA LoRA + EGA palette | **r3tr0** — retro-game-art LoRA |
-| ![dosega](examples/styles/dosega.png) | ![r3tr0](examples/styles/r3tr0.png) |
-| **pixelartredmond** — PixelArtRedmond LoRA | |
-| ![pixelartredmond](examples/styles/pixelartredmond.png) | |
-
-### Prompt-driven (
+8

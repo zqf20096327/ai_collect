@@ -268,6 +268,10 @@ to use a managed PostgreSQL.
 ## GitHub App setup
 
 Create the GitHub App before starting the bot; its credentials go in `.env`.
+Unlike SaaS reviewers where the vendor owns and operates one shared App, a
+self-hosted instance signs API calls with your own App private key and receives
+webhooks directly from GitHub on your host — so each self-hosted deployment
+creates its own GitHub App.
 
 ### Option A: manifest install (recommended)
 
@@ -280,20 +284,34 @@ Create the GitHub App before starting the bot; its credentials go in `.env`.
    local `/api/webhook`. After registration GitHub redirects to
    `http://localhost:8080` with the one-time code, never to smee.io.
 
-   The installer also has two optional fields. **Organization** registers the
-   App under that organization instead of your personal account. **GitHub
-   address** (default `https://github.com`) takes a plain `https://host` and
-   changes where the manifest is sent. For another address the page also shows
-   the `GITHUB_URL` line to set in the bot's `.env`, from which the bot derives
-   its API addresses. Other addresses have not been tested on a real GitHub
-   Enterprise instance
-   ([#1487](https://github.com/devops-thiago/ThrillhouseBot/issues/1487)).
+   The installer has optional fields for custom setups:
+
+   - **App name** (default `ThrillhouseBot`) sets the GitHub App name. GitHub
+     derives the App slug from it; when the slug differs from the default
+     (`thrillhousebot` / `thrillhouse-bot`), set
+     `GITHUB_BOT_LOGINS=<slug>[bot]` in `.env` (multiple logins are
+     comma-separated; otherwise loop protection, `/resolve` and summary
+     deduplication will not recognize the bot's own activity).
+   - **Webhook host** overrides the public HTTPS host (or Smee channel URL)
+     where GitHub delivers `/api/webhook`.
+   - **Dashboard / OAuth callback host** overrides the host used for the App
+     URL, setup redirect and OAuth callback (`/api/auth/callback`) — useful
+     when the dashboard stays private behind Cloudflare Access or Tailscale.
+   - **Organization** registers the App under that organization instead of your
+     personal account.
+   - **GitHub address** (default `https://github.com`) takes a plain
+     `https://host` and changes where the manifest is sent. For another address
+     the page also shows the `GITHUB_URL` line to set in the bot's `.env`, from
+     which the bot derives its API addresses. Other addresses have not been
+     tested on a real GitHub Enterprise instance
+     ([#1487](https://github.com/devops-thiago/ThrillhouseBot/issues/1487)).
 
    <details>
    <summary>Offline alternative: serve the installer locally</summary>
 
    Replace every `<your-host>` in `manifest.json` with your public hostname (no
-   trailing slash) and serve the repository root:
+   trailing slash) — or fill both **Webhook host** and **Dashboard / OAuth
+   callback host** on the installer page — and serve the repository root:
 
    ```bash
    java -m jdk.httpserver -p 8081
@@ -315,10 +333,17 @@ Create the GitHub App before starting the bot; its credentials go in `.env`.
      | java scripts/GenEnv.java --host <your-host>
    ```
 
-   The script also writes a new random `DASHBOARD_SESSION_KEY`, which dashboard
-   login needs, and leaves `AI_API_KEY` and `DB_PASSWORD` for you to fill in. It
-   overwrites an existing `.env`, so running it again on a bot in use rotates
-   the key and signs every dashboard user out.
+   When webhooks and the dashboard use separate hosts, pass the **dashboard
+   host** to `--host` (it sets `DASHBOARD_URL`; loopback hosts like
+   `localhost:8080` default to `http://`, and an explicit `https://` scheme —
+   or `http://` on loopback hosts `localhost`, `127.0.0.1` and `[::1]` — is
+   preserved). If the App slug differs from
+   the default (`thrillhousebot` / `thrillhouse-bot`), the script also writes
+   `GITHUB_BOT_LOGINS=<slug>[bot]`. It also writes a new random
+   `DASHBOARD_SESSION_KEY`, which dashboard login needs, and leaves `AI_API_KEY`
+   and `DB_PASSWORD` for you to fill in. It overwrites an existing `.env`, so
+   running it again on a bot in use rotates the key and signs every dashboard
+   user out.
 
    For an app registered on another GitHub address, ask that GitHub for the
    conversion and pass its web address, so the `.env` gets `GITHUB_URL`
@@ -332,7 +357,7 @@ Create the GitHub App before starting the bot; its credentials go in `.env`.
 
 > Once the bot is running, `install.html` on its own URL
 > (`https://<your-host>/install.html`, or `http://localhost:8080/install.html`)
-> detects the URL and builds the manifest for you. It has the same two optional
+> detects the URL and builds the manifest for you. It has the same optional
 > fields; left empty, its GitHub address is the one the bot is configured with.
 
 ### Option B: manual registration
@@ -355,6 +380,27 @@ commit or branch. An app registered with Contents: Read keeps reviewing, but
 cannot resolve its own threads or run `/fix`; change it under **Settings → Developer
 settings → GitHub Apps → your app → Permissions & events → Repository
 permissions**, then accept the new permission on each installation.
+
+### Public webhook, private dashboard
+
+In a homelab or private-network setup you do not need to expose the dashboard on
+the public internet:
+
+- **Public host (tunnel or reverse proxy):** expose **only**
+  `POST /api/webhook` to GitHub (`https://<webhook-host>/api/webhook`). GitHub
+  signs every delivery with `GITHUB_WEBHOOK_SECRET`, and the bot verifies the
+  HMAC signature before processing.
+- **Private host (Cloudflare Access, Tailscale, VPN or internal proxy):** serve
+  the dashboard and register `https://<dashboard-host>/api/auth/callback` as the
+  App's OAuth **Callback URL**. Set `DASHBOARD_URL=https://<dashboard-host>` in
+  `.env` (or pass `--host <dashboard-host>` to `scripts/GenEnv.java`).
+- **Keep `/metrics` private:** when `PROMETHEUS_METRICS_ENABLED=true`,
+  `GET /metrics` is **unauthenticated** and belongs behind the same private gate
+  as the dashboard (never expose `/metrics` on the public webhook host).
+- **Custom App name/slug:** if you set a custom **App name** in the installer,
+  keep `GITHUB_BOT_LOGINS=<slug>[bot]` in `.env` (`scripts/GenEnv.java` writes
+  it automatically) so loop protection, `/resolve` and summary deduplication
+  recognize the bot's own comments.
 
 ## Configuration
 
@@ -1550,41 +1596,4 @@ for one. A finding is read on its own file only: one on a file the pull request
 removes, or on a path no changed file has, is kept, and so is one raised on the
 lines the pull request removes, such as one quoting a written-out value the
 change replaced. Every finding on a workflow that `pull_request_target` or
-`workflow_run` can start is kept, since such a run can hand the repository's
-secrets to a pull request's code. The lines read are the
-finding's own line, the lines its suggestion quotes, in a Dockerfile the whole
-instructions they belong to and the later instructions of the stage that name a
-build argument declared with no value (`ARG API_TOKEN`) or a key an `ENV` or
-`ARG` instruction copies it into, and of a later stage built on that one
-(`FROM base`), which keeps what its `ENV` instructions set, or that declares the
-argument again, with or without a default, and in YAML the lines below an `env:`
-key with no value, with the `run:` values of the step, job or workflow that key
-sets them for, and the value of a `run:` key; a step that runs an action
-(`uses:`) passes the entries to it, and the finding is kept. When those lines
-run past what the diff shows, the file is read at the head commit; when it
-cannot be read, the finding is kept. The screen spends at most 128 KB on one
-file in a review, parsing a line and judging it each counting the line's length,
-up to 1000 characters (so about 64 KB of lines read), and reads a file whole for a copied variable
-only up to 512 KB; past either, the finding is kept. A finding reports a secret when its title
-uses a secret word ("token", "password", "hardcoded" and the like), or when its
-description uses two and its title names a key its own line assigns. A title
-that names a key another of those lines assigns or a variable they copy, or that
-uses a secret word while the finding's own line assigns no credential-named key
-(a bare `ARG`, an `env:` key), must also say the value is baked, persisted,
-exported, injected, exposed, leaked, hardcoded, committed or embedded. The
-finding is kept when one of those lines writes out a value that reads as a
-credential under any key, whatever marks it holds (a value made only of
-lower-case words and numbers, such as an image reference or a host and port, or
-an ARN, does not read as one), when one of them runs a command that uses the
-key, such as a `RUN` or `run:` line naming it, or hands it to an action, as a
-`with:` input naming it does, when one of them builds another value on the build
-argument rather than copying it, as `ENV AUTH="Bearer $API_TOKEN"` does, when
-one beyond the finding's own line takes a credential's value from a source the
-screen does not read, such as a workflow input (`${{ inputs.api_token }}`),
-another step's output, a template or a command, and when a line of the file
-gives the copied variable a written-out value. The file is read at the head commit for that when
-the diff does not show all of it, and when it cannot be read there, only the
-lines the diff shows are checked.
-
-An open finding from an earlier review is held to the same rule on every later
-review. When it matches, it is closed as `reso
+`workflow_run` can start is kept, since such a ru

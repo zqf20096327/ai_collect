@@ -42,9 +42,16 @@ question first: **"what do I do now?"**
 - **Goals** — Enter a request in the same box you use in Focus. Select a goal to link
   the task to it. Check **AI starts right away** to start work on submission, or leave
   it unchecked to save a to-do.
+  Choose **Social destinations** in the sidebar or with the gear next to **Post to social networks**.
+  This browser saves each network’s language choice (**Original**, **Japanese** or **English**).
+  Check the box for one request and confirm the original text, attachment count,
+  destinations and any language choices. When work starts, the agent uses its
+  existing integrations to publish. Check the thread for results.
   In **Goals and outcomes**, answer decision cards directly below each goal’s success criteria.
   Select **All** in the axis filter to see **Unlinked decisions** for work without a goal.
-  Under **AI review and next steps**, select **Review goals with AI** and confirm to start
+  With the **Goal tree** preview on, **Reconcile all goals** under **AI review and next steps**
+  immediately starts updating progress and tasks for every goal, even in a filtered view.
+  Select **Review goals with AI** and confirm to start
   a conversation using your normal AI allowance. The agent reviews recent work, suggests
   what to prioritize or defer, and asks for approval before editing your goals note.
   The board shows the dated report and a link to the conversation. Changing the goals note
@@ -189,7 +196,9 @@ Each conversation is an isolated, persistent agent session. The relay injects co
 every one of them, regardless of backend:
 
 1. **Worktree isolation** — every session is told to create a git worktree and never touch the
-   main working directory.
+   main working directory. For a Git-backed Workspace, the relay also [checks session notes](docs/vault-guard.md)
+   at turn end. If every pending commit at a session branch tip has a delivery request, the relay
+   reports pending delivery. Missing requests, uncommitted edits or failed checks trigger a warning.
 2. **Active session registry** — sessions can see who else is running and where.
 3. **AI Lounge** — a shared breakroom where sessions announce intent before acting, and which they
    check before disruptive operations such as restarts or force pushes.

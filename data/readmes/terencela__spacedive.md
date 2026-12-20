@@ -15,11 +15,7 @@
 <p align="center"><b>Say the task. Your Mac does it.</b><br>Skydive jumps from 4,000 m. We jump from 39,000, the edge of space.</p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/spacedive-hook-dark.gif">
-    <source media="(prefers-color-scheme: light)" srcset="assets/spacedive-hook-light.gif">
-    <img src="assets/spacedive-hook-light.gif" alt="Hold Control-Space and say “Archive the mail from Lena”. The words fill a black pill at the top of the screen, the Spacedive arrow flies to the Archive button with its comet tail, clicks, and the mail is gone." width="420">
-  </picture>
+  <img src="assets/spacedive-demo.gif" alt="One minute of Spacedive at real speed: it checks the weather in Lucerne, writes a packing list, does math in Calculator, opens LinkedIn, answers a question out loud, clears an inbox, finds a train and texts Lena the platform." width="720">
 </p>
 
 Spacedive is a voice agent for your Mac. Hold ⌃Space, say what you want, let go: it clicks, types, picks menus and presses shortcuts in any app, with any model you like, or none to start.
@@ -150,6 +146,18 @@ spacedive live
 
 Nothing gets looser in Live: risky steps still pause for your OK, ⌃Space or Esc ends it, and touching the mouse puts you back in control. Your voice and the front window go to the model only while Live runs.
 
+## Use it from other agents
+
+`spacedive mcp` lets Claude Code, Codex, Cursor or any MCP client hand a task to Spacedive on your Mac.
+
+```sh
+claude mcp add spacedive -- spacedive mcp
+```
+
+Other clients take the same command: `{"mcpServers": {"spacedive": {"command": "spacedive", "args": ["mcp"]}}}`.
+
+Tools: `run_task` (a goal; `app` keeps every step in one app; `max_steps`, `max_seconds`), `screenshot`, `controls`, `status` and `stop`. Risky steps still pause for your OK on the Mac itself, so the other agent can never approve them. The app that runs the agent needs Accessibility and Screen Recording.
+
 ## In the menu bar
 
 <p align="center">
@@ -203,6 +211,8 @@ Spacedive lives in the menu bar. The first launch is a short descent from 39,000
 | **Local** | Any of the above with a model on your own Mac (Ollama or a compatible server), so nothing goes out | Same as the mode you run |
 
 Pick a mode in Settings › General, or per run: `spacedive --mode background`, `spacedive --dry-run "open Notes"`, `spacedive --local`.
+
+Keep a task in one app with `--app Notes`, and cap its time with `--max-seconds 120`.
 
 **⌃Space or Esc** ends a task in any mode. Before anything permanent, like sending or deleting, it pauses for review: Cancel, or Now to go ahead. If you don't answer, the answer is no.
 

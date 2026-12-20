@@ -23,7 +23,7 @@ uv pip install saturate        # or: pip install saturate
 uv pip install 'saturate[hf]'  # adds huggingface_hub + datasets for hf:// outputs and dataset_rows
 ```
 
-> **Experimental (0.x).** APIs can change without deprecation — pin `saturate==0.3.7` and read
+> **Experimental (0.x).** APIs can change without deprecation — pin `saturate==0.4.0` and read
 > [CHANGELOG.md](https://github.com/davanstrien/saturate/blob/main/CHANGELOG.md) before upgrading.
 
 Jump to: [Quickstart](#quickstart) · [Why saturate](#why-saturate) ·
@@ -371,10 +371,14 @@ pipeline framework** (no scheduler, no DAG, no `.compute()`).
 
 Resume isn't tied to Parquet — any sink implementing `existing_ids(retry_errors=False)`,
 `append(record)`, and `flush()` gets exact resume. Alongside `ParquetSink`, `saturate` ships
-`FileSink` (defaults `ext=".txt"`, `key="text"`): one file per row, named by id. Failed rows
-leave no file and retry next run (there is no error record — that's the trade). If the first 32
-rows are all unwritable (an unsafe filename id or missing `key`), the run stops with a
-`RuntimeError`: check `key=`.
+`FileSink` (defaults `ext=".txt"`, `key="text"`): one file per row, named by id. Values must be
+`str` (written as UTF-8) or `bytes`/`bytearray`/`memoryview` (written raw — e.g. `.png`, `.wav`,
+`.mp4`); other types are rejected rather than converted with `str()`. (If upgrading from an older
+release that wrote `str(bytes)` text into a binary output directory, start in a fresh directory
+because resume trusts existing filenames.) Failed rows leave no file and retry next run (there is
+no error record — that's the trade). If the first 32 rows are all unwritable (an unsafe filename
+id, missing `key`, or unsupported value type), the run stops with a `RuntimeError`: check `key=`
+and `parse()`.
 
 ```python
 from saturate import FileSink
@@ -468,14 +472,16 @@ def to_request(row):
 ```
 
 A multipart request whose files are bytes (or a `BytesIO`) is retried like any other; one
-holding an open file is sent once, so a failure becomes an error row that `retry_errors=True`
-retries next run.
+holding an open file is sent once, so a closed-circuit failure (or a non-breaker trial response
+such as `422`/`429`, which closes the breaker) becomes an error row that `retry_errors=True`
+retries next run, while a breaker-failing open-circuit recovery trial raises
+`FatalTransportError` instead so the consumed row stays resumable.
 
 ## Operational guide
 
 Deep dives live in [docs/guide.md](https://github.com/davanstrien/saturate/blob/main/docs/guide.md):
 
-- **[Tuning the window](https://github.com/davanstrien/saturate/blob/main/docs/guide.md#tuning-the-window)** — `Fixed(n)`, `Auto(initial=..., max_limit=...)`, engine gauge detection (vLLM, SGLang, llama.cpp, TensorRT-LLM) and capacity auto-detection (SGLang, llama.cpp, TEI, TensorRT-LLM), `stats.final_limit`, timeouts/`retry_budget_s`/`fail_fast`/`proxy`, and hosted-API circuit-breaker probes.
+- **[Tuning the window](https://github.com/davanstrien/saturate/blob/main/docs/guide.md#tuning-the-window)** — `Fixed(n)`, `Auto(initial=..., max_limit=...)`, engine gauge detection (vLLM, SGLang, llama.cpp, TensorRT-LLM) and capacity auto-detection (SGLang, llama.cpp, TEI, TensorRT-LLM), `stats.final_limit`, timeouts/`retry_budget_s`/`fail_fast`/`proxy`, and route-agnostic half-open circuit-breaker recovery.
 - **[Ids and output paths](https://github.com/davanstrien/saturate/blob/main/docs/guide.md#ids-and-output-paths)** — custom ids vs content-hash bytes, stable ids across shards/revisions, and buckets vs dataset repos.
 - **[About `Engine`](https://github.com/davanstrien/saturate/blob/main/docs/guide.md#about-engine)** — optional server helper, `wait_for_health()`, SGLang Python discovery, `health_route=`, and workload-gated `ready_route=`/`ready_accept=`.
 - **[Preparing input](https://github.com/davanstrien/saturate/blob/main/docs/guide.md#preparing-input)** — streaming Parquet safely without OOM or PyArrow exit hangs, `prepare_workers=`, `prepare_ahead` with `ProcessPoolExecutor` (`spawn`), and reading `bound_by` telemetry.
@@ -502,8 +508,9 @@ or [bench/](https://github.com/davanstrien/saturate/blob/main/bench/README.md):
 | real-engine checks | complete, 2048 in flight, kill+resume, engine restart: all pass on vLLM and SGLang ([bench/live_checks.py](https://github.com/davanstrien/saturate/blob/main/bench/live_checks.py)) |
 
 Not yet tested / known bounds: hosted-API **rate-limit pacing** (deliberately deferred —
-discovering a published quota by backoff is the wrong tool), **binary response routes** (TTS
-worked via the documented bring-your-own-transport seam, not the built-in one), the controller's
+discovering a published quota by backoff is the wrong tool), live GPU **binary response**
+benchmarks on the built-in `Request(response="bytes")` transport (prior TTS receipt used the
+`AdaptiveLimiter` seam), the controller's
 **queue thresholds** (see [docs/design.md](https://github.com/davanstrien/saturate/blob/main/docs/design.md);
 they need more workload traces), and resume id-sets beyond ~10M rows in memory. On Python 3.12
 with pyarrow 26, exiting soon after an early-stopped Hub stream (`dataset_rows(limit=)`) can hit

@@ -1,6 +1,6 @@
 # Swarmed
 
-![Swarmed, get swarmed by agents: a bear in power armour facing a swarm](docs/cover.jpg)
+![Swarmed, get swarmed by agents: a bear and a bunny in power armour facing a swarm, the bear with a rifle and the bunny with a slingshot](docs/cover.jpg)
 
 **Run coding agents side by side, each on a branch and in a worktree of its own.**
 
@@ -68,7 +68,9 @@ Swarmed then updates itself: it installs a new version when you quit, or from Ab
 (Settings → About turns that off). Running the install script again updates it too.
 
 `cargo install swarmed` builds the command alone. The releases are built for macOS so far, so
-elsewhere that is how to get the command.
+elsewhere that is how to get the command. Its first build downloads libghostty-vt, Ghostty's
+terminal library. Ghostty publishes no prebuilt one for Linux, so there it is built from its
+source, which needs Zig 0.17 on the `PATH`.
 
 Swarmed is not signed with an Apple Developer ID yet. Installed with Homebrew or downloaded by
 hand, macOS stops it the first time it opens: allow it under System Settings → Privacy & Security

@@ -71,6 +71,41 @@ your PATH. For Node.js, run `npm install plasmate`. For Python, follow the
 [pinned SDK installation](sdk/python/README.md#install) to avoid a first-fetch
 failure in the PyPI release.
 
+### Try the Go SDK without creating a module
+
+With Go 1.21+ and the native engine on your PATH, run this from any empty
+directory. Go downloads the pinned [example](sdk/go/examples/compile/main.go)
+on first use. The SDK compiles the HTML locally without visiting the link.
+
+```bash
+printf '%s' '<title>Demo</title><main><a href="/plans">Plans</a></main>' | go run github.com/plasmate-labs/plasmate/sdk/go/examples/compile@v0.0.0-20261220110127-0bdda6eebaae
+```
+
+Expect `Title: Demo` and `Links: 1`. To use the typed document in your own
+program, [install the Go SDK and call CompileHTML](sdk/go/README.md#install).
+
+### Install on an offline runner
+
+Copy this repository’s `install.sh` to the runner. In a trusted directory
+called `release` beside it, put `checksums.txt` and the binary for the runner
+(for example, `plasmate-x86_64-linux`) from the same
+[GitHub release](https://github.com/plasmate-labs/plasmate/releases).
+Keep the original filenames. If you have the release workflow’s staged
+artifacts, you can also point `PLASMATE_RELEASE_DIR` at the directory containing
+`checksums.txt` and leave the binary in its subdirectory (for example,
+`plasmate-x86_64-linux/plasmate-x86_64-linux`).
+
+From the directory containing the script, run
+
+```sh
+PLASMATE_RELEASE_DIR="$PWD/release" PLASMATE_INSTALL_DIR="$PWD/bin" sh install.sh
+printf '%s\n' '<main>Hello</main>' | ./bin/plasmate compile
+```
+
+The installer checks the binary against the local manifest before running it.
+If either file is missing or the checksum fails, installation stops without
+contacting GitHub.
+
 ## Quick Start
 
 ### Fetch a page and get structured output

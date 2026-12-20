@@ -21,9 +21,19 @@
   <a href="https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe"><img src="https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe/badges/score.svg" alt="LLMScribe MCP server quality score on Glama"></a>
 </p>
 
-**The filesystem layer for AI agents.**
+**Repository infrastructure for AI coding agents.**
 
-Your agent's only interface to your code is a shell — built for a human reading a terminal, different on every operating system, and text it has to re-parse. LLMScribe gives it one interface instead: map, search, read with line ranges, trace dependencies, see the diff, and change files. The same operations and the same JSON everywhere.
+Every harness writes its own `ls`, `grep` and `read`, and then gets path traversal, encodings,
+truncation and Windows wrong in its own way. LLMScribe is one safe, deterministic interface
+instead: map, search, read with line ranges, trace dependencies, see the diff, and change files —
+the same operations and the same JSON on Linux, macOS and Windows.
+
+<p align="center">
+  <a href="https://llmscribe.vercel.app/playground">Try the playground</a> ·
+  <a href="https://llmscribe.vercel.app/compare">Why not build it yourself</a> ·
+  <a href="https://llmscribe.vercel.app/integrations">Integrations</a> ·
+  <a href="https://llmscribe.vercel.app/writing">Writing</a>
+</p>
 
 <img src="docs/public/demo.gif" alt="LLMScribe in a terminal: the tree without .gitignore matches, two lines out of a file, secrets masked, and a dependency graph" width="100%">
 
@@ -33,7 +43,7 @@ pip install llmscribe
 
 No AI, no embeddings, no ranking, no network access, no account. Apache-2.0.
 
-An MCP server, a command line tool and a Python library from one core, plus a desktop app for Windows. Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest.
+An MCP server, a command line tool and a Python library from one core. Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest.
 
 Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe), or try the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
@@ -82,9 +92,23 @@ LLMScribe replaces that with fourteen structured operations that behave the same
 7. **Write**: create, edit, move, delete and make directories.
 8. **Return everything as JSON**, with truncation always reported.
 
+<img src="https://raw.githubusercontent.com/AMRITO-KUNDU/llmscribe/main/docs/public/architecture.svg" alt="Where LLMScribe sits: coding agents on top, three surfaces beneath them (MCP server, CLI, Python API), one core of fourteen operations, and the local filesystem at the bottom with no network access" width="100%">
+
 It reads **and** writes, so an agent can fix the bug it just found instead of switching to shell commands. Every write goes through the same path guards as a read: no absolute paths, no `..`, no symlinks, nothing outside the project. Writes are atomic, and an edit is an exact string replacement that fails loudly rather than changing the wrong place.
 
-**Why this matters in practice.** On a 1.4-million-line codebase, one benchmark agent burned 6,000 seconds and produced nothing — no analysis, no output. The same model, given structured code search instead of free-form file reading, finished the same task in **89 seconds** and scored 0.90. Across another benchmark, Codex CLI completed its whole turn sequence without ever reaching the file that would have solved the task in **27–29% of runs**. The bottleneck is not the model. It is what goes into the context window.
+**Why this matters in practice.** Retrieval, not reasoning, is where agents fail on large
+codebases, and that is measured by other people, on other tools. Sourcegraph's
+CodeScaleBench reports one run: an agent tracing Kubernetes' Dynamic Resource Allocation
+system through 1.4 million lines of Go explored for 6,000 seconds and produced nothing;
+the same model, given index-backed keyword and semantic search plus find-references,
+finished in 89 seconds and scored 0.90 ([why coding agents fail in large
+codebases](https://sourcegraph.com/blog/why-coding-agents-fail-large-codebases), from
+1,281 scored runs). The [Agent Retrieval Bench](https://arxiv.org/abs/2607.24882) reports
+that logged Codex CLI runs never touched the file that would have answered the task in
+27–29% of 287 samples. Neither result is LLMScribe's, and the first one in particular was
+won with semantic search and symbol indexes, which this project deliberately does not do —
+our own numbers are [below](#benchmarks). What they show is the thing this project is
+built on: what goes into the context window matters more than how big it is.
 
 ## Features
 
@@ -112,8 +136,6 @@ pip install 'llmscribe[adapters]'  # adds LangChain, LlamaIndex, PydanticAI and 
 ```
 
 The core package has a single dependency (`pathspec`). The MCP server and framework adapters are optional extras, so a library user never pays for a protocol server they do not run. If you run `llmscribe-mcp` without the `server` extra, it prints the install command and exits instead of raising an `ImportError`.
-
-A standalone Windows EXE is also available from the [Releases page](https://github.com/AMRITO-KUNDU/llmscribe/releases). The desktop GUI ships either as that EXE or as `pip install 'llmscribe[gui]'`, which provides the `llmscribe-gui` command.
 
 Git is only needed for the `diff` tool.
 
@@ -479,13 +501,13 @@ llmscribe search "auth" --json           # machine-readable output
 llmscribe -V                             # print the version
 ```
 
-**Paths are flexible.** Every command takes an optional directory, so `--path` is never required:
+**Pointing it at a project.** Every command takes `--path`, and defaults to the current
+directory:
 
 ```bash
-llmscribe .                       # map the current directory
-llmscribe ./src                   # map a specific directory
-llmscribe map ./src               # the same, spelled out
-llmscribe search "auth" ./src     # search inside a directory
+llmscribe map                     # the current directory
+llmscribe map --path ./src        # a specific directory
+llmscribe search "auth" --path .  # search inside a directory
 ```
 
 **Aliases** for verbs you already type:
@@ -614,33 +636,38 @@ python benchmarks/fixture.py /tmp/fixture
 python benchmarks/bench.py /tmp/fixture
 ```
 
-On a 300-file, 1.5 MB test repository:
+On a 300-file, 1.5 MB test repository (1,510,663 bytes), tokens counted as bytes / 4:
 
-| Tool | locate | targeted | full dump |
-| --- | ---: | ---: | ---: |
-| **LLMScribe** | 714 | 958 | **118,401** |
-| official filesystem server | 54 *(paths only)* | 54 | n/a |
-| shell (`grep -rn`) | **201** | 261 | n/a |
-| repomix | n/a | n/a | ≥374,804 *(not measured here)* |
+| Tool | navigate | locate | targeted | full dump |
+| --- | ---: | ---: | ---: | ---: |
+| **LLMScribe** | 316 | 493 | 683 | **118,158** |
+| official filesystem server | *cannot* | *cannot* | 54 | n/a |
+| shell (`grep -rn`) | **68** | **201** | **261** | n/a |
+| gitingest | n/a | n/a | n/a | 390,006 |
+| repomix | n/a | n/a | n/a | ≥377,666 *(byte floor, not measured)* |
 
-**Where we lose, plainly:** `grep -rn` finds a string for 201 tokens against our 714, and the
-official server's search returns paths for 54 because it returns nothing else. **Where we
-win:** handing over a whole project costs 118,401 tokens instead of 374,804, because
-`project_overview` caps content and says what it cut.
+**Where we lose, plainly:** `grep -rn` finds a string for 201 tokens against our 493, and
+the official server's `targeted` call costs 54 because it returns a list of paths and
+nothing else — its search matches file names at the top level of the directory you pass,
+so it cannot answer "where is this function defined" at any price. **Where we win:**
+handing over a whole project costs 118,158 tokens instead of 390,006 from gitingest
+(3.3×), and no packer can return less than the repository's own 1,510,663 bytes —
+377,666 tokens — because `project_overview` caps content and says what it cut, while a
+packer does not.
 
 Methodology, machine specs, the fixture and the raw JSON are in
 [`benchmarks/`](benchmarks/README.md). Run it and disagree with us.
 
-## The tool definitions cost about 3,100 tokens
+## The tool definitions cost about 3,000 tokens
 
 A client pays for your tool schemas on every request, whether it uses them or not.
-LLMScribe's fourteen definitions total roughly **3,114 tokens** in OpenAI format, and
-a little less in Anthropic and MCP shape. A 14-tool filesystem server was measured at
-~7,000 tokens in a recent independent survey, so this is roughly half.
+LLMScribe's fourteen definitions are 11,862 characters of compact JSON in OpenAI format —
+about **2,965 tokens** at bytes / 4 — and 11,456 characters (2,864 tokens) in Anthropic
+shape. Measure it yourself: `llmscribe schema --format openai | jq -c . | wc -c` prints
+11,863, the last byte being the newline.
 
-That follows from keeping the surface small and the descriptions specific — and from
-putting the path constraint in a `pattern` rather than a paragraph. If you pay per token,
-measure your own.
+That number stays small because the surface is fourteen tools and the path constraint is
+a `pattern` rather than a paragraph. If you pay per token, measure your own.
 
 ## Secret redaction
 
@@ -953,15 +980,15 @@ All interfaces share one core engine, so behavior is consistent everywhere.
                              ▼
                      LLMScribe Core
                              │
-       ┌─────────────────────┼─────────────────────┐
-       │                     │                     │
-       ▼                     ▼                     ▼
-      CLI                   MCP                   GUI
-       │                     │
-       └──────────────┬──────┘
-                      ▼
-              Structured Output
-                   / JSON
+        ┌────────────────┼────────────────┐
+        │                │                │
+        ▼                ▼                ▼
+       CLI              MCP           Python API
+        │                │                │
+        └────────────────┼────────────────┘
+                         ▼
+                 Structured Output
+                      / JSON
 ```
 
 **In scope:** repository extraction, literal search, structured project data, file retrieval, dependency information, Git information and multiple interfaces.

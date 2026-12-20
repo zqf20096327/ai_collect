@@ -1,23 +1,23 @@
-# Mu
+# Micro
 
-Mu is a personal AI workspace for building and using apps, agents and workflows. It runs on an open source, self-hostable runtime.
+Micro is your personal AI workspace: open-source, self-hostable software with apps, services and an assistant that works for you.
 
 ## Overview
 
 **Home** is your personal workspace for using apps, asking agents and keeping up with your day. **Studio** is the composer for creating and managing what runs in that workspace. 
 
-Mu hosts apps, agents, workflows and the services they use together. [Micro.mu](https://micro.mu) is the live hosted site, with Micro as a built-in assistant. 
+Micro hosts apps, agents, workflows and the services they use together. [micro.mu](https://micro.mu) is the hosted version of Micro, with the same built-in assistant.
 
 [XYZ](https://github.com/micro/xyz) is a catalogue of apps and other installable packages on GitHub.
 
-![Mu product architecture: Home includes Feed, Inbox and Calendar; Studio is where you build, test and iterate. They share apps, agents, workflows, services and platform capabilities in Mu.](docs/images/ecosystem.svg)
+![Micro product architecture: Home includes Feed, Inbox and Calendar; Studio is where you build, test and iterate. They share apps, agents, workflows, services and platform capabilities in Micro.](docs/images/ecosystem.svg)
 
 ## Features
 
 | Feature | What you can do |
 | --- | --- |
 | Home | Use your personal workspace, check the feed and keep up with your day. |
-| Inbox | Read email, including connected Gmail, browse chats and contacts, and receive agent updates. |
+| Inbox | Read email, including connected Gmail, browse chats, and receive agent updates. |
 | Studio | Build, test, iterate and publish apps; create agents and manage workflows. |
 | Apps | Discover, open or install interactive experiences. |
 | Agents | Talk to Micro and other agents, track delegated work and schedule prompts. |
@@ -42,11 +42,12 @@ an AI model.
 
 See [installation](docs/INSTALL.md) for setup,
 [hosting and maintenance](docs/HOSTING.md) for an internet-facing server,
-and [mail and messaging](docs/CHANNELS.md) for mail configuration.
+and [clients and protocols](docs/CHANNELS.md) for connecting mail, chat, file and terminal clients.
+Account → Clients shows connection details for your own instance. Use the web workspace, the [native downloads](https://micro.mu/download), or compatible external clients without creating a second copy of your data. Calendar and contacts are native services; direct CalDAV and CardDAV sync is planned, not yet available.
 
 ## How it fits together
 
-Mu runs as one Go binary, hosting accounts, data and a shared web interface.
+Micro runs as one Go binary, hosting accounts, data and a shared web interface.
 
 - **Services** provide capabilities and data, including the core workspace tools,
   search and weather. Use them through their web pages or APIs.
@@ -75,7 +76,9 @@ Maintained app packages live in [micro/xyz](https://github.com/micro/xyz).
 
 </details>
 
-## Build on Mu
+<a id="build-on-mu"></a>
+
+## Build on Micro
 
 Services are available through HTTP APIs and MCP, with account permissions
 applied to calls. Connect external assistants to `/mcp` using a Services token
@@ -86,8 +89,8 @@ Both hosts use the same runtime; supported metered calls on Micro can also
 return an x402 payment challenge.
 
 - [Developer guide](https://micro.mu/developers) — API usage and client commands.
-- [TypeScript](client/typescript) and [Python](client/python) SDKs — call Mu from your software.
-- [Apps SDK](service/apps) — build interfaces hosted within Mu.
+- [TypeScript](client/typescript) and [Python](client/python) SDKs — call Micro from your software.
+- [Apps SDK](service/apps) — build interfaces hosted within Micro.
 - [Agent integration](docs/AGENT-API.md) — embed or communicate with an agent.
 - [Agents and workflows](docs/SPECIALISTS.md) — portable agent and workflow templates.
 - [Architecture](docs/ARCHITECTURE.md) and [MUCP](docs/MUCP.md) — runtime design and protocol.
@@ -99,6 +102,6 @@ Report bugs and discuss changes in [GitHub issues](https://github.com/micro/mu/i
 
 ## Licence and support
 
-Mu is available under the [GNU AGPL v3](LICENSE), including for commercial use
+Micro is available under the [GNU AGPL v3](LICENSE), including for commercial use
 under its terms. See [commercial licensing and support](COMMERCIAL.md) for
 alternative licensing and support options, or [sponsor the project](https://github.com/sponsors/asim).

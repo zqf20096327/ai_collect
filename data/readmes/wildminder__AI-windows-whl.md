@@ -82,7 +82,7 @@ Follow these simple steps to use the wheels from this repository.
 
 ### ⌬ Prerequisites
 
-1.  **Python for Windows**: Ensure you have a compatible Python version installed (PyTorch currently supports **Python 3.9 - 3.14** on Windows). You can get it from the [official Python website](https://www.python.org/downloads/windows/).
+1.  **Python for Windows**: Ensure you have a compatible Python version installed (the latest PyTorch stable supports **Python 3.11 - 3.15** on Windows). You can get it from the [official Python website](https://www.python.org/downloads/windows/).
 
 
 ### ⌬ Installation
@@ -110,21 +110,37 @@ Here is the list of tracked packages.
 The foundation of everything. Install this first from the official source.
 *   **Official Install Page**: [https://pytorch.org/get-started/locally/](https://pytorch.org/get-started/locally/)
 
-For convenience, here are direct installation commands for specific versions on Linux/WSL with an NVIDIA GPU. For other configurations (CPU, macOS, ROCm), please use the official install page.
+For convenience, here are direct installation commands for specific versions on Windows with an NVIDIA GPU. For other configurations (CPU, macOS, ROCm), please use the official install page.
 
-#### ⌗ Stable 2.14
+#### ⌗ Stable 2.16.0
 This is the recommended version for most users.
 
 | CUDA Version | Pip Install Command                                                                                      |
 |:-------------|:---------------------------------------------------------------------------------------------------------|
-| **CUDA 13.2**  | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132` |
-| **CUDA 13.0**  | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130` |
-| **CUDA 12.6**  | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126` |
+| **CUDA 13.5**  | `pip install torch --index-url https://download.pytorch.org/whl/cu135` |
+| **CUDA 13.4**  | `pip install torch --index-url https://download.pytorch.org/whl/cu134` |
+| **CUDA 13.2**  | `pip install torch --index-url https://download.pytorch.org/whl/cu132` |
+| **CPU only**   | `pip install torch` |
 
 <details>
-  <summary>Previous Stable Version</summary>
+  <summary>Previous Stable Versions</summary>
 
-#### ⌗ Stable 2.13
+#### ⌗ Stable 2.15.0
+
+| CUDA Version | Pip Install Command                                                                                      |
+|:-------------|:---------------------------------------------------------------------------------------------------------|
+| **CUDA 13.4**  | `pip install "torch>=2.15.0.dev,<2.16.0" torchvision --index-url https://download.pytorch.org/whl/cu134` |
+| **CUDA 13.2**  | `pip install "torch>=2.15.0.dev,<2.16.0" torchvision --index-url https://download.pytorch.org/whl/cu132` |
+
+#### ⌗ Stable 2.14.1
+
+| CUDA Version | Pip Install Command                                                                                      |
+|:-------------|:---------------------------------------------------------------------------------------------------------|
+| **CUDA 13.2**  | `pip install "torch>=2.14.0.dev,<2.15.0" torchvision --index-url https://download.pytorch.org/whl/cu132` |
+| **CUDA 13.0**  | `pip install "torch>=2.14.0.dev,<2.15.0" torchvision --index-url https://download.pytorch.org/whl/cu130` |
+| **CUDA 12.6**  | `pip install "torch>=2.14.0.dev,<2.15.0" torchvision --index-url https://download.pytorch.org/whl/cu126` |
+
+#### ⌗ Stable 2.13.0
 
 | CUDA Version | Pip Install Command                                                                                      |
 |:-------------|:---------------------------------------------------------------------------------------------------------|
@@ -133,7 +149,6 @@ This is the recommended version for most users.
 | **CUDA 12.6**  | `pip install "torch>=2.13.0.dev,<2.14.0" torchvision --index-url https://download.pytorch.org/whl/cu126` |
 
 #### ⌗ Stable 2.12.1
-This is the recommended version for most users.
 
 | CUDA Version | Pip Install Command                                                                                      |
 |:-------------|:---------------------------------------------------------------------------------------------------------|
@@ -165,7 +180,7 @@ This is the recommended version for most users.
 | **CUDA 12.8**  | `pip install "torch>=2.9.0.dev,<2.10.0" torchvision --index-url https://download.pytorch.org/whl/cu128` |
 | **CUDA 12.6**  | `pip install "torch>=2.9.0.dev,<2.10.0" torchvision --index-url https://download.pytorch.org/whl/cu126` |
 
-##### ⌗ Stable 2.8.0
+#### ⌗ Stable 2.8.0
 
 | CUDA Version | Pip Install Command                                                              |
 |:-------------|:---------------------------------------------------------------------------------|
@@ -173,7 +188,7 @@ This is the recommended version for most users.
 | **CUDA 12.8**  | `pip install "torch>=2.8.0.dev,<2.9.0" torchvision --index-url https://download.pytorch.org/whl/cu128`           |
 | **CUDA 12.6**  | `pip install "torch>=2.8.0.dev,<2.9.0" torchvision --index-url https://download.pytorch.org/whl/cu126`           |
 
-##### ⌗ Stable 2.7.1
+#### ⌗ Stable 2.7.1
 
 | CUDA Version | Pip Install Command                                                                                      |
 |:-------------|:---------------------------------------------------------------------------------------------------------|
@@ -189,12 +204,13 @@ This is the recommended version for most users.
 #### ⌗ Nightly Versions
 Use these for access to the latest features, but expect potential instability.
 
-**PyTorch 2.15 (Nightly)**
+**PyTorch 2.17 (Nightly)**
+
 | CUDA Version | Pip Install Command                                                                                      |
 |:-------------|:---------------------------------------------------------------------------------------------------------|
-| **CUDA 13.2**  | `pip install --pre torch torchvision --index-url https://download.pytorch.org/whl/nightly/cu132` |
-| **CUDA 13.0**  | `pip install --pre torch torchvision --index-url https://download.pytorch.org/whl/nightly/cu130` |
-| **CUDA 12.6**  | `pip install --pre torch torchvision --index-url https://download.pytorch.org/whl/nightly/cu126` |
+| **CUDA 13.5**  | `pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cu135` |
+| **CUDA 13.4**  | `pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cu134` |
+| **CUDA 13.2**  | `pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cu132` |
 
 <p id="torchaudio" align="center">■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■</p>
 
@@ -203,6 +219,8 @@ Use these for access to the latest features, but expect potential instability.
 <!-- This table is auto-generated. Do not edit manually. -->
 | Package Version | PyTorch Ver | Python Ver | CUDA Ver | Download Link |
 |:---:|:---:|:---:|:---:|:---:|
+| `2.11.0a0` | `2.16.0` | `N/A` | `13.4` | [Link](https://huggingface.co/Wildminder/AI-windows-whl/resolve/main/torchaudio/torchaudio-2.11.0a0+d20261211.cu134torch2.16.0cxx11abi1-py3-none-win_amd64.whl) |
+| `2.11.0a0` | `2.15.0` | `N/A` | `13.2` | [Link](https://huggingface.co/Wildminder/AI-windows-whl/resolve/main/torchaudio/torchaudio-2.11.0a0+d20261119.cu132torch2.15.0cxx11abi1-py3-none-win_amd64.whl) |
 | `2.11.0a0` | `2.14.0` | `3.14` | `13.2` | [Link](https://huggingface.co/Wildminder/AI-windows-whl/resolve/main/torchaudio/torchaudio-2.11.0a0+d20260331.cu132torch2.14.0cxx11abi1-cp314-cp314-win_amd64.whl) |
 | `2.11.0a0` | `2.14.0` | `3.13` | `13.2` | [Link](https://huggingface.co/Wildminder/AI-windows-whl/resolve/main/torchaudio/torchaudio-2.11.0a0+d20260331.cu132torch2.14.0cxx11abi1-cp313-cp313-win_amd64.whl) |
 | `2.11.0a0` | `2.14.0` | `3.14` | `13.0` | [Link](https://huggingface.co/Wildminder/AI-windows-whl/resolve/main/torchaudio/torchaudio-2.11.0a0+d20260331.cu130torch2.14.0cxx11abi1-cp314-cp314-win_amd64.whl) |
@@ -644,7 +662,7 @@ Triton is a language and compiler for writing highly efficient custom deep-learn
 [![GitHub](https://img.shields.io/badge/triton--lang-triton--windows-blue?style=flat)](https://github.com/triton-lang/triton-windows)
 
 > [!NOTE]
-> **Latest: v3.8.0-windows** (Triton 3.8) — works with PyTorch 2.14 / 2.15, adds Windows ARM64 with Nvidia backend support, and fixes misaligned-address issues on sm_120/121 (RTX 50xx Blackwell). Install with `pip install -U "triton-windows<3.9"`.
+> **Latest: v3.9.0-windows.post30** (Triton 3.9) — works with PyTorch 2.15, drops Python 3.10 (EOL), builds Python >= 3.12 wheels with the Stable ABI (ABI3), and improves AMD RDNA2 / RDNA3 / RDNA3.5 / RDNA4 support. The repo moved to [triton-lang/triton-windows](https://github.com/triton-lang/triton-windows). Install with `pip install -U "triton-windows<3.10"`.
 
 **Supported GPUs**:
 > [!NOTE]
@@ -652,6 +670,7 @@ Triton is a language and compiler for writing highly efficient custom deep-learn
 
 | Triton Version | Supported GPUs | Compute Capability |
 |:---:|:---|:---:|
+| `3.9.x` | RTX 50xx (Blackwell), RTX 40xx, Ada Lovelace, Hopper | SM 8.9, 9.0, 10.0, 12.0, 12.1 |
 | `3.8.x` | RTX 50xx (Blackwell), RTX 40xx, Ada Lovelace, Hopper | SM 8.9, 9.0, 10.0, 12.0, 12.1 |
 | `3.6.x` | RTX 50xx (Blackwell), RTX 40xx, Ada Lovelace, Hopper | SM 8.9, 9.0, 10.0 |
 | `3.5.x` | RTX 30xx, 40xx, Ada Lovelace, Hopper | SM 8.0, 8.9, 9.0 |
@@ -662,14 +681,15 @@ Triton is a language and compiler for writing highly efficient custom deep-learn
 
 | Package Version | PyTorch Ver | Compute Capability | Install |
 |:---:|:---:|:---:|:---|
-| `3.8.x` | 2.14 / 2.15 | SM 8.9+ | `pip install -U "triton-windows<3.9"` |
-| `3.7.x` | >= 2.12 | SM 8.9+ | `pip install -U "triton-windows<3.8"` |
-| `3.6.x` | >= 2.10 | SM 8.9+ | `pip install -U "triton-windows<3.7"` |
-| `3.5.x` | >= 2.9 | SM 8.0+ | `pip install -U "triton-windows<3.6"` |
-| `3.4.x` | >= 2.8 | SM 7.5+ | `pip install -U "triton-windows<3.5"` |
-| `3.3.x` | >= 2.7 | SM 7.5+ | `pip install -U "triton-windows<3.4"` |
-| `3.2.x` | >= 2.6 | SM 7.5+ | `pip install -U "triton-windows<3.3"` |
-| `3.1.x` | >= 2.4 | SM 7.5+ | `pip install -U "triton-windows<3.2"` |
+| `3.9.x` | 2.15 | SM 8.9+ | `pip install -U "triton-windows<3.10"` |
+| `3.8.x` | 2.14 | SM 8.9+ | `pip install -U "triton-windows<3.9"` |
+| `3.7.x` | 2.12 / 2.13 | SM 8.9+ | `pip install -U "triton-windows<3.8"` |
+| `3.6.x` | 2.10 / 2.11 | SM 8.9+ | `pip install -U "triton-windows<3.7"` |
+| `3.5.x` | 2.9 | SM 8.0+ | `pip install -U "triton-windows<3.6"` |
+| `3.4.x` | 2.8 | SM 7.5+ | `pip install -U "triton-windows<3.5"` |
+| `3.3.x` | 2.7 | SM 7.5+ | `pip install -U "triton-windows<3.4"` |
+| `3.2.x` | 2.6 | SM 7.5+ | `pip install -U "triton-windows<3.3"` |
+| `3.1.x` | 2.4 / 2.5 | SM 7.5+ | `pip install -U "triton-windows<3.2"` |
 
 **Python libs**:
 > [!IMPORTANT]
@@ -682,6 +702,9 @@ Triton is a language and compiler for writing highly efficient custom deep-learn
 | `3.11` | [Link](https://github.com/woct0rdho/triton-windows/releases/download/v3.0.0-windows.post1/python_3.11.9_include_libs.zip) |
 | `3.10` | [Link](https://github.com/woct0rdho/triton-windows/releases/download/v3.0.0-windows.post1/python_3.10.11_include_libs.zip) |
 | `3.9` | [Link](https://github.com/woct0rdho/triton-windows/releases/download/v3.0.0-windows.post1/python_3.9.13_include_libs.zip) |
+
+> [!NOTE]
+> No pre-built ZIP is provided for **Python 3.14+**. For those versions, copy the `include` and `libs` folders from a full Python installation of the **same minor version** (the patch version may differ). The `3.9` / `3.10` packages above are only needed for older Triton releases — Triton 3.9 dropped Python 3.10 (EOL).
 
 <p id="bitsandbytes" align="center">■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■□■</p>
 

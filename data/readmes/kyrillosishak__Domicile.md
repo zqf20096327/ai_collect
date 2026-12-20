@@ -38,16 +38,15 @@ npm install @kyrillosishak/domicile
 ```
 
 ```typescript
-import Domicile from '@kyrillosishak/domicile';
+import { createDomicile } from '@kyrillosishak/domicile';
 
-// A private, in-browser custody layer
-const db = new Domicile({
-  storage:   { dbName: 'matter-files' },
-  index:     { dimensions: 384, metric: 'cosine' },
-  embedding: { model: 'Xenova/all-MiniLM-L6-v2', device: 'webgpu' },
+// A private, in-browser custody layer (auto-selects WebGPU or WASM)
+const db = await createDomicile({
+  storage:    { dbName: 'matter-files' },
+  dimensions: 384,
+  metric:     'cosine',
+  embedding:  { model: 'Xenova/all-MiniLM-L6-v2' },
 });
-
-await db.initialize();
 
 await db.insert({
   text: 'Privileged communication — attorney work product',
@@ -60,12 +59,14 @@ console.log(results);
 
 ## Features
 
-- **Vector Database**: Persistent client-side storage in IndexedDB with a pure-TypeScript HNSW graph index. Hold and search 100K+ documents with cosine, euclidean or dot metrics — real similarity scores, non-rebuilding deletes — all in residence on the device.
+- **Vector Database & Persistent Custody**: Persistent client-side storage in IndexedDB (`IndexedDBStorage`) and atomic Node.js disk custody (`FileStorage`) with a pure-TypeScript HNSW graph index (Malkov–Yashunin diversity heuristic, real similarity scores, non-rebuilding deletes).
+- **At-Rest Encryption (`EncryptedStorage`)**: WebCrypto AES-256-GCM encryption wrapping any `StorageManager` with PBKDF2-SHA256 key derivation (210,000 default iterations), fresh 96-bit IVs and AAD binding per record and index write, zero plaintext or embedding leakage to inner storage, and explicit `zeroize()`.
+- **Multi-Format Document Parsing (`parseDocument`)**: Zero-dependency client and Node extractor for `.pdf`, `.docx`, `.eml`, `.html`, `.md`, `.csv`, `.json`, and `.txt` returning normalized text, per-page chunks, and structured metadata.
 - **Local Embeddings**: Transformers.js with WebGPU acceleration and a WASM fallback. Model weights cached on-device, so repeat queries never reach the network.
 - **Dual LLM Runtime**: WebLLM for GPU-fast inference, Wllama for CPU portability — automatic fallback so generation works on any workstation.
-- **RAG with Citations**: Answers grounded in your source documents, with citations linking every claim back to the document that grounded it — auditable, not black-box.
-- **MCP Integration**: Expose your custody layer as Model Context Protocol tools — wire Domicile into Claude Desktop and the agent stacks your team already builds on.
-- **Resident by Design**: Data domiciled on the device — no cloud egress, no third-party processors, no residency drift. The boundary is architectural, not a configuration someone can forget to check.
+- **RAG with Grounded Citations & Abstention**: Hybrid BM25 + dense retrieval (RRF), optional cross-encoder reranking, inline `[n]` citation marking (`citation.cited`), streaming citations on completion, and configurable `minScore` abstention (`result.metadata.abstained`) so weak matches abstain instead of hallucinating.
+- **Live Residency Telemetry (`ResidencyGuard`)**: Enabled by default across browser and Node environments; instruments `fetch`, `XMLHttpRequest`, `navigator.sendBeacon`, and `WebSocket`, restricts outbound egress to allowlisted model-weight hosts, and exposes `getMetrics()`, `getAuditLog()`, and `onEvent()`.
+- **MCP Integration**: Expose your custody layer as Model Context Protocol tools (`stdio`, `sse`, `streamable-http`) with optional non-bypassable per-matter scoping — wire Domicile into Claude Desktop and agent stacks.
 
 ## For Whom
 
@@ -77,6 +78,8 @@ console.log(results);
 
 ### Vector Search
 ```typescript
+import type { IndexStats } from '@kyrillosishak/domicile';
+
 // Retrieval with metadata filtering
 const results = await db.search({
   text: 'indemnification clauses',
@@ -88,40 +91,128 @@ for (const r of results) {
   console.log(r.score.toFixed(3), r.metadata);
 }
 
-// Inspect custody state
+// Direct lookup and custody state inspection
+const record = await db.get(results[0].id);
 const stats: IndexStats = await db.stats();
-console.log(stats.vectorCount, stats.memoryUsage);
+console.log(record?.id, stats.vectorCount, stats.memoryUsage);
 ```
 
-### RAG Pipeline
+### At-Rest Encryption & Persistent Node Custody
 ```typescript
-import { RAGPipelineManager, WllamaProvider } from '@kyrillosishak/domicile';
+import {
+  createDomicile,
+  EncryptedStorage,
+  FileStorage,
+} from '@kyrillosishak/domicile';
 
-const llm = new WllamaProvider({ model: '...' });
-const rag = new RAGPipelineManager(db, llm, embedding);
+// Atomic disk custody in Node.js (or pass IndexedDBStorage in the browser)
+const disk = new FileStorage({ directory: './custody/matter-204' });
 
-// Ask questions grounded in your documents
-const result = await rag.query('Summarize the position.', {
+// Wrap any StorageManager with WebCrypto AES-256-GCM at-rest encryption
+const encrypted = new EncryptedStorage({
+  storage: disk,
+  passphrase: process.env.MATTER_PASSPHRASE!,
+});
+
+const db = await createDomicile({
+  storageAdapter: encrypted,
+  dimensions: 384,
+  metric: 'cosine',
+  embedding: { model: 'Xenova/all-MiniLM-L6-v2' },
+});
+
+// Zeroize key material from memory when closing a matter session
+await db.dispose();
+encrypted.zeroize();
+```
+
+### Multi-Format Document Parsing
+```typescript
+import { parseDocument } from '@kyrillosishak/domicile';
+
+// Supports .pdf, .docx, .eml, .html, .md, .csv, .json, and .txt with zero dependencies
+const parsed = await parseDocument({
+  name: 'engagement-letter.pdf',
+  content: pdfArrayBuffer,
+});
+
+console.log(parsed.metadata.format, parsed.metadata.pageCount);
+for (const page of parsed.pages) {
+  await db.insert({
+    text: page.text,
+    metadata: { source: parsed.metadata.name, page: page.pageNumber },
+  });
+}
+```
+
+### RAG Pipeline (Grounded Citations & Abstention)
+```typescript
+import {
+  RAGPipelineManager,
+  TransformersEmbedding,
+  WllamaProvider,
+} from '@kyrillosishak/domicile';
+
+const embedding = new TransformersEmbedding({ model: 'Xenova/all-MiniLM-L6-v2' });
+const llm = new WllamaProvider({ modelUrl: 'https://...' });
+const rag = new RAGPipelineManager({
+  vectorDB: db,
+  llmProvider: llm,
+  embeddingGenerator: embedding,
+  hybridByDefault: true,
+});
+
+// Keep BM25 sparse index synced with metadata for filter-enforced hybrid retrieval
+rag.indexDocument('doc-1', 'Indemnification cap is limited to fees paid.', {
+  matter: 'M-204',
+});
+
+// Ask grounded questions with abstention when no passage meets minScore
+const result = await rag.query('Summarize the indemnification cap.', {
   topK: 3,
-  generateOptions: { maxTokens: 256, temperature: 0.7 },
+  minScore: 0.35,
+  abstentionMessage: 'Insufficient evidence in the matter files.',
+  generateOptions: { maxTokens: 256, temperature: 0.2 },
 });
 
 console.log(result.answer);
-console.log(result.sources); // Cited source documents
+console.log(result.metadata.abstained); // true if evidence fell below minScore
+console.log(result.citations.filter((c) => c.cited)); // Inline [n]-grounded citations
+```
+
+### Live Residency Telemetry
+```typescript
+import { ResidencyGuard } from '@kyrillosishak/domicile';
+
+// Enabled by default; blocks non-allowlisted egress across fetch, XHR, sendBeacon, WebSocket
+const guard = new ResidencyGuard();
+guard.install();
+
+const unsubscribe = guard.onEvent((entry) => {
+  console.log(entry.transport, entry.host, entry.allowed, entry.bytes);
+});
+
+const metrics = guard.getMetrics();
+console.log(metrics.egressBytes, metrics.blockedRequests, metrics.allowedRequests);
+console.log(guard.getAuditLog());
+
+unsubscribe();
+guard.restore();
 ```
 
 ### MCP Integration
 ```typescript
 import { MCPServer } from '@kyrillosishak/domicile';
+import type { MCPTool } from '@kyrillosishak/domicile';
 
 // Expose your custody layer as tools for AI agents
-const mcp = new MCPServer(db, rag);
+const mcp = new MCPServer({ vectorDB: db, ragPipeline: rag });
 
 const tools: MCPTool[] = mcp.getTools();
-// → [search, insert, rag_query, ...]
+// → [search_vectors, insert_document, delete_document, rag_query]
 
-// Wire into Claude Desktop or any MCP-aware agent
-mcp.serve({ transport: 'stdio' });
+// Wire into Claude Desktop or any MCP-aware agent ('stdio' | 'sse' | 'streamable-http')
+await mcp.serve('stdio');
 ```
 
 ## Architecture
@@ -131,7 +222,8 @@ A layered, resident-by-design stack. Each layer is swappable and runs without a 
 - **Interface**: Your application talks to a clean TypeScript API, or to AI agents over MCP — Claude Desktop, ChatGPT, anything that speaks the protocol.
 - **Intelligence**: The RAG pipeline manager orchestrates retrieval and generation, with WebLLM and Wllama runtimes and automatic GPU-to-CPU fallback.
 - **Retrieval**: Transformers.js produces embeddings; the pure-TS HNSW index returns nearest neighbours with real scores. A BM25 sparse index fuses with dense via reciprocal-rank fusion, and a cross-encoder reranker sharpens the top-k — all filtered by metadata.
-- **Custody**: IndexedDB storage manager with quota-aware eviction and JSON/binary export-import for migration and client hand-off.
+- **Custody**: Pluggable `StorageManager` adapters — `IndexedDBStorage` in the browser, atomic `FileStorage` on Node.js disk, and `EncryptedStorage` (WebCrypto AES-256-GCM) wrapping either — plus JSON/binary export-import for migration and client hand-off.
+- **Residency**: `ResidencyGuard` enforces zero non-allowlisted egress by default across `fetch`, `XMLHttpRequest`, `navigator.sendBeacon`, and `WebSocket`, with live audit logs and byte metrics.
 - **Acceleration**: GPU compute when WebGPU is available, WASM SIMD fallback otherwise, with a worker pool for batched parallelism.
 - **Reliability**: A typed error hierarchy, LRU caches, a memory manager, and a built-in benchmark runner to measure it all.
 
@@ -212,9 +304,13 @@ npm run build
 
 # Type check
 npm run type-check
+npm run type-check:desktop
+
+# Lint
+npm run lint
 
 # Run benchmarks
-npm run benchmark
+npm run build && node dist/cli/index.js bench
 ```
 
 ## Browser Support

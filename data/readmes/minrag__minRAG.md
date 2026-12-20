@@ -8,8 +8,9 @@ minRAG 是一个简洁的智能体工作区。每个用户可以拥有多个智�
 
 - 多用户、多智能体、多会话。每个会话一个 FIFO 队列，同一会话串行，不同会话及不同 Agent 可并发执行，并带全局与单 Agent 并发上限。
 - 全部署共用一个 `CODEX_HOME`；每个 Agent 的 `cwd` 为 `minragdatadir/codex-app-server/agents/<agentID>`。
-- 知识库保存在本地，由用户拥有并通过关联关系供智能体使用。Office 文件可选 MarkItDown 转换。
+- 知识库保存在本地，由用户拥有并通过关联关系供智能体使用。原始文档保存在 `minragdatadir/knowledgebase/raw/<用户ID>/<知识库ID>/`，各类文档可由 MarkItDown 转换为 Markdown 保存在 `minragdatadir/knowledgebase/markdown/<用户ID>/<知识库ID>/`。
 - 提供 OpenAI 兼容的 `/v1/models` 与 `/v1/chat/completions`，使用应用 API Key 认证。
+- 支持 Agent 互调：默认允许调用同用户其他启用 Agent，也可在 Agent 设置中显式指定可调用 Agent 限制范围，执行时通过内置 MCP 工具 `list_agents` / `call_agent` 委派任务并获取结果，调用记录可查询与追踪。
 - 默认 SQLite，兼容 PostgreSQL，两套初始化 SQL 保持同一结构。
 
 ## 环境要求
@@ -19,7 +20,7 @@ minRAG 是一个简洁的智能体工作区。每个用户可以拥有多个智�
 | Go | 1.27（构建基线 1.27.4，启用 CGO） |
 | Node.js / npm | 22.22.0 / 10.9.4 |
 | Codex App Server | Windows x86_64 独立版 ，位于 `minragdatadir/codex-app-server/` |
-| MarkItDown | 可选，用于转换 `.docx`、`.xlsx`、`.pptx` |
+| MarkItDown | 可选，用于将 PDF、Word、Excel、PPT 等各类文档转换为 Markdown，见 [minragdatadir/markitdown说明.md](./minragdatadir/markitdown说明.md) |
 
 ## 快速开始
 
@@ -33,6 +34,10 @@ npm --prefix front run build
 
 # 3. 在项目根目录启动
 go run .
+
+# 4. 编译可执行文件
+go build -ldflags "-w -s"
+
 ```
 
 访问 `http://127.0.0.1:738/`。测试管理员为 `admin@admin.com` / `admin`，正式部署前请修改密码与 `settings.jwt_secret`。
@@ -84,6 +89,7 @@ routes.go / response.go  管理接口与响应
 codex.go / runtimeSettings.go  App Server JSON-RPC 适配
 runs.go / runRoutes.go   每个会话的 FIFO 队列、SSE、OpenAI 兼容
 agentDirectories.go      Agent 工作目录创建与路径校验
+agentCalls.go / agentCallMCP.go  Agent 互调、调用记录与内置 MCP 桥接
 knowledgeFiles.go        知识库文件与 MarkItDown
 frontend.go              单页应用与静态资源
 front/                   React + TypeScript + Tailwind 4 + shadcn/ui

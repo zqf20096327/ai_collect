@@ -10,7 +10,7 @@ Silent failures are what the LGD Three Laws （有籍·有证·有门禁 / regis
 
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: All Rights Reserved](https://img.shields.io/badge/content-All%20Rights%20Reserved-lightgrey.svg)](LICENSE-CONTENT)
-[![Entries](https://img.shields.io/badge/entries-15-14B8A6)](failures/)
+[![Entries](https://img.shields.io/badge/entries-19-14B8A6)](failures/)
 [![Zero dependency](https://img.shields.io/badge/deps-stdlib%20only-0B1F3A)](#quick-start)
 <!-- The gate runs in CI now, so the badge below can point at a run that exists.
      It was withheld until it did: a badge claiming a validation run that does not
@@ -20,7 +20,7 @@ Silent failures are what the LGD Three Laws （有籍·有证·有门禁 / regis
 [![Catalog validation](https://img.shields.io/badge/validation-check--catalog%20--selftest-0B1F3A)](tools/check-catalog.py)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23301091.svg)](https://doi.org/10.5281/zenodo.23301091)
 
-[Start here](docs/start-here.md) · [Taxonomy](docs/taxonomy.md) · [Question Map](docs/question-map.md) · [Catalog index](failures/) · [Take the challenge](docs/take-the-challenge.md) · [Contributing](CONTRIBUTING.md)
+[Start here](docs/start-here.md) · [Where to find us](docs/where-to-find-us.md) · [Taxonomy](docs/taxonomy.md) · [Question Map](docs/question-map.md) · [Catalog index](failures/) · [Take the challenge](docs/take-the-challenge.md) · [Contributing](CONTRIBUTING.md)
 
 `silent-failure` `false-green` `verification-gap` `ci-cd` `testing` `ai-agents` `observability` `data-quality`
 
@@ -58,6 +58,8 @@ Silent failures are what the LGD Three Laws （有籍·有证·有门禁 / regis
 > **Gate-register crosswalk.** The UC-21 scenario's own Q0-Q6 register (Annex S5 sections 7-10) now runs as an executable crosswalk to that four-case matrix, reproducing the published capability-absent and ineffective-control traces and killing four gate-layer mutants: [`examples/S5-Qregister/`](examples/S5-Qregister/README.md).
 >
 > **Clinical-delegation transfer proof.** The same fail-closed authority-preservation gate, ported to a high-stakes clinical-delegation context where authority is laundered across a context handoff; a selftest asserts four mutant-kills and a negative-control: [`examples/clinical-handoff/`](examples/clinical-handoff/README.md). *(Included in the immutable release tag `v0.1.3`.)*
+>
+> **Reference implementation.** A dependency-free state machine for evidence-gated lifecycle governance — entity registry spine with a hash-chained audit trail, transitions that are invalid (not merely discouraged) when their evidence is unmet, named silent-failure detectors, and human-authorized capability expansion: [`evidence-gated-state-machine/`](evidence-gated-state-machine/README.md). It is a demonstration of expressibility, not a security product, and it declares its own measured limits in [`Known limits`](evidence-gated-state-machine/README.md#known-limits-measured-not-asserted) rather than leaving them to be found. This folder is also the artifact that gate 18 (`tools/state-machine-negative-control.py`) exists for: before that gate was added, every check in this repository could be green while the verifier inside it had been hollowed out — the measurement and the fix are recorded in [`VERIFICATION.md`](evidence-gated-state-machine/VERIFICATION.md). *(Not part of the immutable release tag `v0.1.3`.)*
 
 ---
 
@@ -65,7 +67,7 @@ Silent failures are what the LGD Three Laws （有籍·有证·有门禁 / regis
 >
 > If you found this through one of our other projects, [`docs/start-here.md`](docs/start-here.md) maps a symptom to the entry that answers it, and [`docs/where-to-find-us.md`](docs/where-to-find-us.md) is the one page that carries all of our channels.
 >
-> The tooling here found **eleven defects in itself** while being built — and every one is now a closed entry in [`docs/defect-ledger.json`](docs/defect-ledger.json), with the narrative record in [`docs/building-this-catalog.md`](docs/building-this-catalog.md). The count is stated there and not repeated here, on purpose: a catalog about silent passes that was itself silently passing would be worth nothing.
+> The tooling here found **twelve defects in itself** while being built — and every one is now a closed entry in [`docs/defect-ledger.json`](docs/defect-ledger.json), with the narrative record in [`docs/building-this-catalog.md`](docs/building-this-catalog.md). The count is stated there and not repeated here, on purpose: a catalog about silent passes that was itself silently passing would be worth nothing.
 
 ---
 
@@ -102,7 +104,7 @@ python tools/gate-lint.py --selftest      # proves the linter itself works
 
 | Family | What it is | Entries |
 |---|---|---|
-| **A · Vacuous Verification** | The check runs, but has no discriminating power | [SF-001](failures/SF-001-zero-items-pass.md) · [SF-002](failures/SF-002-early-return-as-skip.md) · [SF-003](failures/SF-003-swallowed-exception.md) · [SF-004](failures/SF-004-sentinel-value.md) |
+| **A · Vacuous Verification** | The check runs, but has no discriminating power | [SF-001](failures/SF-001-zero-items-pass.md) · [SF-002](failures/SF-002-early-return-as-skip.md) · [SF-003](failures/SF-003-swallowed-exception.md) · [SF-004](failures/SF-004-sentinel-value.md) · [SF-016](failures/SF-016-swallowed-failure-returned.md) · [SF-017](failures/SF-017-truthiness-type-confusion.md) · [SF-018](failures/SF-018-unchecked-encoded-as-not-revoked.md) · [SF-019](failures/SF-019-stale-status-counted-as-fresh.md) — swallowed failure returned as the result; truthiness type confusion; unchecked encoded as not revoked; stale status counted as fresh |
 | **B · Uncounted Absence** | Something required is missing, and missing does not count as failure | [SF-005](failures/SF-005-neutral-marker-not-counted.md) · [SF-006](failures/SF-006-undeclared-not-checked.md) · [SF-007](failures/SF-007-empty-value-is-silent.md) |
 | **C · Wrong Evidence** | The signal used cannot prove the conclusion drawn from it | [SF-008](failures/SF-008-loading-artifact-as-evidence.md) · [SF-009](failures/SF-009-exposure-counted-as-usage.md) · [SF-010](failures/SF-010-local-green-not-remote-green.md) |
 | **D · Drifting Oracle** | The check itself degrades — exemption, substring match, mis-attribution | [SF-011](failures/SF-011-always-green-oracle.md) · [SF-012](failures/SF-012-misattributed-failure.md) |
@@ -161,13 +163,49 @@ python tools/check-catalog.py
 
 Both scripts are **stdlib-only** — no install, no network, Python 3.9+.
 
-Example output — a **verbatim** run against the fixtures shipped in `tools/samples/bad/`, not a mock-up. Reproduce it yourself with the two commands below:
+Fastest first verdict — one command, both directions, and it does not need a file of yours:
+
+```bash
+python tools/gate-lint.py --selftest
+```
+
+<!-- quoted-output: python tools/gate-lint.py --selftest -->
+```
+gate-lint selftest
+------------------
+  ✅ bad/no_exit.py             fires SFL-001
+  ✅ bad/swallow.py             fires SFL-002
+  ✅ bad/unchecked_empty.py     fires SFL-003
+  ✅ bad/counter_unused.py      fires SFL-004
+  ✅ bad/zero_items.py          fires SFL-005
+  ✅ bad/tainted_swallow.py     fires SFL-007
+  ✅ good/strict_gate.py        clean
+  ✅ unparseable source         fires PARSE (and the id resolves)
+  ✅ rule registry              every RULES key matches its declared id
+
+SELFTEST PASSED: every rule fires on its bad sample and stays quiet on its good sample.
+```
+
+That output is verbatim, not a mock-up — and it is now **checked**, not merely claimed: the `<!-- quoted-output: … -->` marker above the block tells gate 18 (`tools/check-quoted-output.py`) to run that command and diff the result, so this block cannot drift again without the gate going red. `--selftest` is not a self-congratulation: it asserts **symmetry** — every fixture in `samples/bad/` that is meant to be caught must be caught, `samples/good/strict_gate.py` must stay silent, and a rule whose samples do not behave is reported as a failure of the **linter**, not of the sample. Either side failing exits `1`. Measured at 0.11 s on one laptop, stdlib only, no network.
+
+One trap, stated here rather than discovered by you: passing the fixtures directory as a path argument (`python tools/gate-lint.py tools/samples/bad`) lints **nothing**, because `samples/` is skipped by design — you get `FAIL — nothing was linted, so nothing is verified.` and exit `1`. That message is correct and it is not a bug; to see the fixtures flagged, `cd` into the directory first, which is what the reproduction below does.
+
+Example output — a **verbatim** run against the fixtures shipped in `tools/samples/bad/`, not a mock-up, and checked the same way as the block above. Reproduce it yourself with the two commands below:
 
 ```bash
 cd tools/samples/bad
 python ../../gate-lint.py . --tree .
 ```
 
+> **Why `cd` first** — `tools/samples/` is deliberately skipped by the directory
+> walk (they are intentional fixtures, and linting them is meaningless). Running
+> `python tools/gate-lint.py tools/samples/bad` from the repo root therefore
+> reports "nothing was linted" and exits 1 — that is the fail-closed behaviour,
+> not a bug. Change into the directory first, as above, so `.` is not under
+> `samples/`, and the fixtures are linted.
+
+
+<!-- quoted-output: [tools/samples/bad] python ../../gate-lint.py . --tree . -->
 ```
 counter_unused.py
   🔴 SFL-001  no-nonzero-exit              cannot fail: no exit()/raise/assert anywhere in this file
@@ -179,6 +217,11 @@ no_exit.py
 swallow.py
   🔴 SFL-001  no-nonzero-exit              cannot fail: no exit()/raise/assert anywhere in this file
   🔴 SFL-002  swallow-exception            except block only does: pass
+  🔴 SFL-007  swallowed-failure-returned   silent except leaves checked to be returned as a result
+
+tainted_swallow.py
+  🔴 SFL-002  swallow-exception            except block only does: pass
+  🔴 SFL-007  swallowed-failure-returned   silent except leaves cfg to be returned as a result
 
 unchecked_empty.py
   🟡 SFL-003  unchecked-empty              not <expr> branch in check() has no failure path — empty/false is treated as OK
@@ -188,7 +231,7 @@ zero_items.py
 
   🟡 SFL-006  no-negative-control          no negative-control sample found under . — nothing here demonstrates that any check in this tree is capable of failing
 
-8 finding(s): 4 high, 2 medium, 2 low.
+11 finding(s): 7 high, 2 medium, 2 low.
 2 low-severity finding(s) did NOT affect the exit code. Pass --strict to make them fail.
 Run with --explain for the fix and the known false positives.
 ```

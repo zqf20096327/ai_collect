@@ -865,7 +865,7 @@ Cache Miss (data not in cache, call the LLM and store)
    Client  <---  Server  <--------+
 ```
 
-The win from caching is the size of the gap between a cache hit and a cache miss. In AI, that gap is huge - a hit costs us a few milliseconds in Redis, a miss costs us a full LLM call (seconds and tokens).
+The win from caching is the size of the gap between a cache hit and a cache miss. In AI, that gap is huge - a hit costs us a few milliseconds in Redis, a miss costs us a full LLM call (seconds and tokens). We have a detailed blog on [How does Redis work?](https://outcomeschool.com/blog/redis) that explains why Redis is so fast.
 
 We have four major types of cache.
 
@@ -1521,6 +1521,4 @@ Let me tabulate the differences between Vector RAG and Vectorless RAG for your b
 | Very fast and very cheap for each question.        | Slower and costlier, because it needs a few LLM calls. |
 | Hard to explain why a chunk was picked.            | Easy to explain, because the LLM gives its reason.     |
 | Scales very well to millions of documents.         | Works best on long and well structured documents.      |
-| Struggles with exact codes, numbers, and negation. | Handles exact codes, numbers, and negation well.       |
-
-We must use **Vector RAG** 
+| Struggles with
