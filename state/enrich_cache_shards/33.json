@@ -188,10 +188,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5736,13 +5736,16 @@
    "Rust": 0,
    "C": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261221"
+  },
+  "commit_90d": 18,
+  "commit_7d": 3
  },
  "newfound-labs/SkillsAllYouNeed": {
   "rel_ver": "v1.1.0",

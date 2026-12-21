@@ -6118,5 +6118,35 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "ZSeven-W/op-studio": {
+  "commit_90d": 860,
+  "commit_7d": 47,
+  "rel_ver": "v0.10.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 21,
+  "lang": {
+   "Rust": 86,
+   "JavaScript": 4,
+   "Python": 3,
+   "TypeScript": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

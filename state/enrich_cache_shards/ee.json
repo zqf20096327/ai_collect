@@ -282,8 +282,8 @@
   }
  },
  "tingaicompass/AI-Compass": {
-  "commit_90d": 20,
-  "commit_7d": 3,
+  "commit_90d": 30,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -295,10 +295,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261219",
    "contrib": "20261017",
    "lang": "20261017"

@@ -30,12 +30,12 @@
   }
  },
  "blader/humanizer": {
-  "commit_7d": 22,
-  "commit_90d": 77,
-  "rel_ver": "v5.0.0",
-  "rel_pub": "2026-12-13",
-  "rel_days": 0,
-  "rel_n90": 4,
+  "commit_7d": 9,
+  "commit_90d": 85,
+  "rel_ver": "v5.0.2",
+  "rel_pub": "2026-12-19",
+  "rel_days": 2,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -387,11 +387,11 @@
   }
  },
  "CopilotKit/aimock": {
-  "commit_90d": 1182,
-  "commit_7d": 296,
-  "rel_ver": "v1.59.0",
-  "rel_pub": "2026-12-14",
-  "rel_days": 0,
+  "commit_90d": 1171,
+  "commit_7d": 128,
+  "rel_ver": "v1.60.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -411,10 +411,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

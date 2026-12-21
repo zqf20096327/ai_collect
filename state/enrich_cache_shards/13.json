@@ -222,10 +222,10 @@
   }
  },
  "montanaflynn/stats": {
-  "commit_90d": 35,
-  "commit_7d": 7,
-  "rel_ver": "v0.15.0",
-  "rel_pub": "2026-11-30",
+  "commit_90d": 54,
+  "commit_7d": 24,
+  "rel_ver": "v0.16.1",
+  "rel_pub": "2026-12-20",
   "rel_days": 1,
   "rel_n90": 5,
   "rel_pre": false,
@@ -240,10 +240,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

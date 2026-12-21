@@ -4824,11 +4824,11 @@
   }
  },
  "nika-open/nika": {
-  "commit_90d": 343,
-  "commit_7d": 4,
-  "rel_ver": "v0.124.5",
-  "rel_pub": "2026-11-20",
-  "rel_days": 1,
+  "commit_90d": 384,
+  "commit_7d": 54,
+  "rel_ver": "v0.128.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4844,10 +4844,10 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"

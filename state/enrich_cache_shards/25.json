@@ -5866,5 +5866,31 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "DiTingAI/obsidian-aiditing": {
+  "rel_ver": "0.1.22",
+  "rel_pub": "2026-12-06",
+  "rel_days": 15,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 62,
+   "JavaScript": 32,
+   "Shell": 5,
+   "CSS": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

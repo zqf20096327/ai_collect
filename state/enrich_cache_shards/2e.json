@@ -6008,5 +6008,32 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "skylight0331/RisuPost": {
+  "rel_ver": "v1.3.6",
+  "rel_pub": "2026-12-19",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 81,
+  "lang": {
+   "TypeScript": 56,
+   "Svelte": 21,
+   "Rust": 15,
+   "JavaScript": 6,
+   "CSS": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

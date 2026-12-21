@@ -135,10 +135,10 @@
    "Makefile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -227,12 +227,12 @@
   }
  },
  "arabold/docs-mcp-server": {
-  "commit_7d": 54,
-  "commit_90d": 598,
+  "commit_7d": 20,
+  "commit_90d": 589,
   "rel_ver": "v3.6.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 4,
-  "rel_n90": 8,
+  "rel_days": 12,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -247,10 +247,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -922,12 +922,12 @@
   }
  },
  "panaversity/ksor": {
-  "commit_7d": 0,
-  "commit_90d": 710,
+  "commit_7d": 4,
+  "commit_90d": 7,
   "rel_ver": "@panaversity/ksor@0.0.61",
   "rel_pub": "2026-10-01",
-  "rel_days": 17,
-  "rel_n90": 12,
+  "rel_days": 81,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -942,10 +942,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -568,11 +568,11 @@
    "CSS": 8,
    "HTML": 7
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261117",
    "release": "20261117",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261018",
    "lang": "20261018"
   }

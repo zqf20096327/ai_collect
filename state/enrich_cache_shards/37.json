@@ -137,8 +137,8 @@
   }
  },
  "dkozlov/awesome-knowledge-distillation": {
-  "commit_90d": 7,
-  "commit_7d": 1,
+  "commit_90d": 12,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -147,10 +147,10 @@
   "sec_ids": [],
   "contrib_n": 29,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -361,8 +361,8 @@
   }
  },
  "wildminder/AI-windows-whl": {
-  "commit_90d": 12,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -371,10 +371,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261017",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5199,6 +5199,52 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "storyicon/comfyui_segment_anything": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "Strawbang/semtree": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-08-07",
+  "rel_days": 136,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 100,
+   "Tape": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

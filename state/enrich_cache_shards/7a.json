@@ -954,13 +954,13 @@
   }
  },
  "sfortis/openai_tts": {
-  "commit_90d": 141,
-  "commit_7d": 6,
-  "rel_ver": "v3.12",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_90d": 37,
+  "commit_7d": 3,
+  "rel_ver": "v3.13b1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -970,10 +970,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

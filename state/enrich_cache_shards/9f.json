@@ -364,10 +364,10 @@
  },
  "codeaholicguy/ai-devkit": {
   "commit_7d": 1,
-  "commit_90d": 263,
+  "commit_90d": 251,
   "rel_ver": "cli@0.78.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 18,
+  "rel_days": 27,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -383,10 +383,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6162,6 +6162,33 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "ShadowHorn-io/ShadowHorn": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 53,
+   "JavaScript": 46,
+   "CSS": 0,
+   "Dockerfile": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

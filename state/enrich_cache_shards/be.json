@@ -4930,11 +4930,11 @@
   }
  },
  "INK-Q/agy-fast": {
-  "commit_90d": 346,
-  "commit_7d": 30,
-  "rel_ver": "v0.3.5",
-  "rel_pub": "2026-12-08",
-  "rel_days": 6,
+  "commit_90d": 395,
+  "commit_7d": 15,
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4950,10 +4950,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"
@@ -5677,6 +5677,29 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "SeseyqOw/Captcha-Bypass-Tool": {
+  "rel_ver": "release",
+  "rel_pub": "2026-06-01",
+  "rel_days": 203,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 100
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

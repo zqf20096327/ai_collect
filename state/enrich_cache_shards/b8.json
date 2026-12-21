@@ -6042,5 +6042,60 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "teo-nex/Sky": {
+  "commit_90d": 507,
+  "commit_7d": 81,
+  "rel_ver": "v0.1.0-beta.5.0.9",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Rust": 72,
+   "Python": 21,
+   "HTML": 6,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "verrysimatupang99/dev-mcp-suite": {
+  "rel_ver": "v3.6.2",
+  "rel_pub": "2026-12-14",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 98,
+   "Rust": 1,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

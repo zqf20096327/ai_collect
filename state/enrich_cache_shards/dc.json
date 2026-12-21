@@ -5083,11 +5083,18 @@
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
-  "sec_worst": "high",
-  "sec_last": "2026-11-05",
+  "sec_n": 30,
+  "sec_worst": "critical",
+  "sec_last": "2026-12-14",
   "sec_ids": [
-   "GHSA-q4j5-2wwq-gmq5(-,high)"
+   "GHSA-hcmg-76vw-8c4v(-,high)",
+   "GHSA-6w8h-v86c-5jrj(-,high)",
+   "GHSA-vfc2-m2rg-f8r3(-,high)",
+   "GHSA-8539-g4w3-pxwv(-,high)",
+   "GHSA-7c4v-2522-f6rj(-,high)",
+   "GHSA-hqrc-f9r3-vvh9(-,medium)",
+   "GHSA-2g2h-8m8f-8r6c(-,medium)",
+   "GHSA-mrm4-399q-c43x(-,low)"
   ],
   "contrib_n": 40,
   "lang": {
@@ -5097,11 +5104,11 @@
    "PLpgSQL": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261219",
    "release": "20261219",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261121",
    "lang": "20261121"
   }
@@ -5959,6 +5966,60 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "itsrodio/lora-studio": {
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 51,
+   "Python": 47,
+   "Rust": 1,
+   "Shell": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "maliktafheem/progravity": {
+  "rel_ver": "v1.0.10",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 68,
+   "TypeScript": 25,
+   "JavaScript": 6,
+   "CSS": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

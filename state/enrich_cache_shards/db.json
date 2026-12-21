@@ -5713,5 +5713,31 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "TheGhostOfSmittyWerbenjagermanjensen/ComfyUI-Region-Genie": {
+  "rel_ver": "v0.62.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 23,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 75,
+   "Python": 25,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

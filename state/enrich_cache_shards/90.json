@@ -5605,5 +5605,32 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "DotNetAge/mindx": {
+  "rel_ver": "v2.6.64",
+  "rel_pub": "2026-12-12",
+  "rel_days": 9,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 93,
+   "Python": 5,
+   "Makefile": 1,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

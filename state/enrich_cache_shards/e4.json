@@ -5413,5 +5413,28 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "Yasas-Sri/MethodGraph": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 38,
+   "Python": 35,
+   "Rust": 27,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

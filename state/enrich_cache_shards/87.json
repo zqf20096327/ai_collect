@@ -168,11 +168,11 @@
   }
  },
  "jundizhou/easy-stock": {
-  "commit_90d": 238,
-  "commit_7d": 4,
-  "rel_ver": "v1.8.3",
-  "rel_pub": "2026-12-07",
-  "rel_days": 5,
+  "commit_90d": 229,
+  "commit_7d": 5,
+  "rel_ver": "v1.8.6",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -188,10 +188,10 @@
    "JavaScript": 6,
    "Python": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

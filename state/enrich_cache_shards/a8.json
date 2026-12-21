@@ -3157,11 +3157,11 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022"
   }

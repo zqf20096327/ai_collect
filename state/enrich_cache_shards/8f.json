@@ -143,10 +143,10 @@
  },
  "n4ze3m/page-assist": {
   "commit_7d": 5,
-  "commit_90d": 83,
-  "rel_ver": "v1.5.95",
-  "rel_pub": "2026-12-06",
-  "rel_days": 5,
+  "commit_90d": 77,
+  "rel_ver": "v1.5.97",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +161,10 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -248,11 +248,11 @@
   }
  },
  "BehaviorTree/BehaviorTree.CPP": {
-  "commit_7d": 16,
-  "commit_90d": 96,
+  "commit_7d": 12,
+  "commit_90d": 82,
   "rel_ver": "4.11.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 36,
+  "rel_days": 43,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -267,10 +267,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -861,7 +861,7 @@
  },
  "Superior-Trade/trading-terminal": {
   "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_90d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -874,10 +874,10 @@
    "JavaScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6126,6 +6126,26 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "FeijiangHan/PaperForge": {
+  "commit_90d": 51,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

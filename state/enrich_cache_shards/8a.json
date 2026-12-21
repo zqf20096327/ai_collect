@@ -4189,7 +4189,7 @@
   }
  },
  "RustingStudio/RustingStrata": {
-  "rel_ver": "v1.8.4",
+  "rel_ver": "v1.8.7",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4203,17 +4203,17 @@
    "Python": 3,
    "Shell": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261214",
+   "release": "20261221",
    "security": "20261214",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261214"
+   "commit": "20261221"
   },
-  "commit_90d": 2165,
-  "commit_7d": 430,
-  "rel_pub": "2026-12-13",
+  "commit_90d": 2372,
+  "commit_7d": 191,
+  "rel_pub": "2026-12-20",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false

@@ -375,10 +375,12 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-12-10",
+  "sec_ids": [
+   "GHSA-7pfw-58m6-2r49(-,high)"
+  ],
   "contrib_n": 7,
   "lang": {
    "Shell": 71,
@@ -386,11 +388,11 @@
    "Perl": 1,
    "Python": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261216",
    "release": "20261216",
-   "security": "20261017",
+   "security": "20261221",
    "contrib": "20261017",
    "lang": "20261017"
   }

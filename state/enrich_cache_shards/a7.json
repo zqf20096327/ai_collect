@@ -178,8 +178,8 @@
   }
  },
  "Leonxlnx/unlazy": {
-  "commit_90d": 49,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -190,10 +190,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -690,12 +690,12 @@
   }
  },
  "judahpaul16/gpt-home": {
-  "commit_90d": 6,
-  "commit_7d": 0,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-09-13",
-  "rel_days": 34,
-  "rel_n90": 6,
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -710,10 +710,10 @@
    "Dockerfile": 1,
    "CSS": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1508,16 +1508,16 @@
    "Python": 2,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261121"
+   "commit": "20261221"
   },
-  "commit_90d": 3932,
-  "commit_7d": 152
+  "commit_90d": 3970,
+  "commit_7d": 186
  },
  "icon-lab/I2I-Mamba": {
   "rel_ver": null,
@@ -4921,15 +4921,15 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",
-   "commit": "20261121"
+   "commit": "20261221"
   },
-  "commit_90d": 3,
+  "commit_90d": 7,
   "commit_7d": 3
  },
  "enricoros/big-AGI": {
@@ -4941,12 +4941,16 @@
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 2,
+  "sec_n": 6,
   "sec_worst": "high",
-  "sec_last": "2026-10-25",
+  "sec_last": "2026-12-15",
   "sec_ids": [
    "GHSA-m7c8-qj9h-663m(-,medium)",
-   "GHSA-73r7-jqgh-pm36(-,high)"
+   "GHSA-73r7-jqgh-pm36(-,high)",
+   "GHSA-c2pp-358g-m9pc(-,medium)",
+   "GHSA-hxj2-4jpg-qwm2(-,high)",
+   "GHSA-93q9-5g7j-383q(-,high)",
+   "GHSA-8w5p-f8vm-hvv2(-,high)"
   ],
   "contrib_n": 63,
   "lang": {
@@ -4956,11 +4960,11 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261219",
    "release": "20261219",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261121",
    "lang": "20261121"
   }
@@ -5657,6 +5661,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "eyalshub/commons-": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 11,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "JavaScript": 11,
+   "Python": 5,
+   "CSS": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

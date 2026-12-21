@@ -65,8 +65,8 @@
   }
  },
  "Fosowl/agenticSeek": {
-  "commit_7d": 1,
-  "commit_90d": 64,
+  "commit_7d": 14,
+  "commit_90d": 83,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -81,10 +81,10 @@
    "Shell": 3,
    "Batchfile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

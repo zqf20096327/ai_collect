@@ -5465,5 +5465,32 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "JerryXiong/agy-bot": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 53,
+   "Swift": 41,
+   "CSS": 3,
+   "HTML": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

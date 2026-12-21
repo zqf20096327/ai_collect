@@ -5613,5 +5613,55 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "tryopendata/openchart": {
+  "rel_ver": "core-v10.0.0-rc.2",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 90,
+   "MDX": 4,
+   "JavaScript": 3,
+   "CSS": 1,
+   "Astro": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "o-valo/ollamaskope": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "JavaScript": 26,
+   "Shell": 8,
+   "CSS": 6,
+   "HTML": 5
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

@@ -450,12 +450,12 @@
   }
  },
  "SciML/NeuralPDE.jl": {
-  "commit_90d": 43,
-  "commit_7d": 3,
-  "rel_ver": "v7.7.0",
-  "rel_pub": "2026-12-13",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "commit_90d": 50,
+  "commit_7d": 9,
+  "rel_ver": "v7.7.3",
+  "rel_pub": "2026-12-18",
+  "rel_days": 3,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -466,10 +466,10 @@
   "lang": {
    "Julia": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -738,12 +738,12 @@
   }
  },
  "uoftcprg/pokerkit": {
-  "commit_90d": 14,
-  "commit_7d": 5,
+  "commit_90d": 19,
+  "commit_7d": 0,
   "rel_ver": "v0.7.8",
   "rel_pub": "2026-11-20",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_days": 31,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -754,10 +754,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2657,11 +2657,11 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261022",
    "release": "20261022",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022"
   }
@@ -5422,6 +5422,51 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "lvzaixian/jobflow": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 77,
+   "JavaScript": 18,
+   "CSS": 3,
+   "HTML": 1,
+   "TeX": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "prateekjaindev/90DaysOfInference": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Astro": 67,
+   "TypeScript": 18,
+   "CSS": 14,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

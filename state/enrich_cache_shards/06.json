@@ -2244,13 +2244,16 @@
    "Python": 72,
    "Cuda": 28
   },
-  "enriched_at": "20261022",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261022",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
-   "lang": "20261022"
-  }
+   "lang": "20261022",
+   "commit": "20261221"
+  },
+  "commit_90d": 121,
+  "commit_7d": 5
  },
  "gregorydickson/pickle-rick-claude": {
   "rel_ver": "v2.2.2",

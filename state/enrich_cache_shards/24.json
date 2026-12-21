@@ -533,7 +533,7 @@
  },
  "microsoft/Generative-AI-for-beginners-java": {
   "commit_7d": 0,
-  "commit_90d": 23,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -548,10 +548,10 @@
    "JavaScript": 2,
    "PowerShell": 2
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

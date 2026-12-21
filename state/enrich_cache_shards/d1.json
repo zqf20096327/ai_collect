@@ -6267,5 +6267,59 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "SirBNL/jinx-harness": {
+  "rel_ver": "v2.6.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 3,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 98,
+   "Python": 1,
+   "PHP": 0,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "CavemanMakeDo/tdeck-agents": {
+  "rel_ver": "v0.1.2",
+  "rel_pub": "2026-12-18",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "C++": 47,
+   "Python": 42,
+   "C": 8,
+   "HTML": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

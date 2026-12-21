@@ -36,7 +36,7 @@
   "commit_90d": 0,
   "rel_ver": "v2.1.0-vscode",
   "rel_pub": "2026-06-19",
-  "rel_days": 176,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -52,10 +52,10 @@
    "Python": 2,
    "Rust": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4980,12 +4980,12 @@
   }
  },
  "Anton2025-11-06/DRAGON-AI": {
-  "commit_90d": 116,
-  "commit_7d": 20,
-  "rel_ver": "tag-release-1.0.2",
-  "rel_pub": "2026-11-13",
-  "rel_days": 8,
-  "rel_n90": 3,
+  "commit_90d": 135,
+  "commit_7d": 1,
+  "rel_ver": "v2.0.3",
+  "rel_pub": "2026-12-14",
+  "rel_days": 7,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5000,10 +5000,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"
@@ -5763,6 +5763,29 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Lummenna/Lummenna": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "HTML": 4,
+   "JavaScript": 1,
+   "Bicep": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

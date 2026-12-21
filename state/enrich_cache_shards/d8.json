@@ -54,12 +54,12 @@
   }
  },
  "wanshuiyin/Auto-claude-code-research-in-sleep": {
-  "commit_7d": 15,
-  "commit_90d": 209,
+  "commit_7d": 18,
+  "commit_90d": 180,
   "rel_ver": "v0.4.28",
   "rel_pub": "2026-09-28",
-  "rel_days": 77,
-  "rel_n90": 5,
+  "rel_days": 84,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -73,10 +73,10 @@
    "HTML": 8,
    "PowerShell": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5782,5 +5782,25 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": null
+ },
+ "grasp-labs/commons": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 58,
+   "Shell": 42
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

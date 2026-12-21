@@ -936,8 +936,8 @@
   }
  },
  "yaoliliu/FreeFuse": {
-  "commit_90d": 21,
-  "commit_7d": 0,
+  "commit_90d": 20,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -951,10 +951,10 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5722,6 +5722,31 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "PierpaoloPernici/bexe": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 97,
+   "PowerShell": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

@@ -81,11 +81,11 @@
   }
  },
  "Usagi-org/ai-goofish-monitor": {
-  "commit_7d": 1,
-  "commit_90d": 19,
+  "commit_7d": 2,
+  "commit_90d": 21,
   "rel_ver": "2.5",
   "rel_pub": "2026-10-09",
-  "rel_days": 66,
+  "rel_days": 73,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -101,10 +101,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -953,12 +953,12 @@
   }
  },
  "doudou770/flyreq-image-studio": {
-  "commit_90d": 58,
-  "commit_7d": 0,
-  "rel_ver": "v3.0.12",
-  "rel_pub": "2026-09-25",
-  "rel_days": 23,
-  "rel_n90": 10,
+  "commit_90d": 7,
+  "commit_7d": 5,
+  "rel_ver": "v3.0.13",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -972,10 +972,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2468,10 +2468,10 @@
  },
  "lss233/kirara-ai": {
   "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": "v3.2.1",
   "rel_pub": "2026-10-22",
-  "rel_days": 0,
+  "rel_days": 60,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2486,11 +2486,11 @@
    "Shell": 0,
    "Mako": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261022",
-   "release": "20261022",
-   "security": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022"
   }
@@ -5686,6 +5686,49 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "liuxiaomingskm/MedRedact": {
+  "commit_90d": 32,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 63,
+   "CSS": 23,
+   "HTML": 14
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "Mavic-Pro/full-auto-malware-feed": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "YARA": 100
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

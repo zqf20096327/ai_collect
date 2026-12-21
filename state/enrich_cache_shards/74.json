@@ -5598,5 +5598,31 @@
    "contrib": "20261219",
    "lang": "20261219"
   }
+ },
+ "Ronitdoes/oracle-course-automation": {
+  "rel_ver": "v1.1",
+  "rel_pub": "2026-10-12",
+  "rel_days": 70,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 89,
+   "HTML": 10,
+   "Batchfile": 1,
+   "Inno Setup": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

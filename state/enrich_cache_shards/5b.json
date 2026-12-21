@@ -430,8 +430,8 @@
   }
  },
  "EthicalML/awesome-artificial-intelligence-regulation": {
-  "commit_90d": 83,
-  "commit_7d": 4,
+  "commit_90d": 107,
+  "commit_7d": 17,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -440,10 +440,10 @@
   "sec_ids": [],
   "contrib_n": 48,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2794,9 +2794,9 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261208",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",

@@ -186,12 +186,12 @@
   }
  },
  "qdrant/qdrant-client": {
-  "commit_7d": 5,
-  "commit_90d": 151,
+  "commit_7d": 0,
+  "commit_90d": 98,
   "rel_ver": "v1.20.1",
   "rel_pub": "2026-12-11",
-  "rel_days": 3,
-  "rel_n90": 3,
+  "rel_days": 10,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -205,10 +205,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -423,11 +423,11 @@
   }
  },
  "awangwang123/jianhao-travel-planner": {
-  "commit_7d": 16,
-  "commit_90d": 99,
+  "commit_7d": 2,
+  "commit_90d": 102,
   "rel_ver": "v1.20",
   "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "rel_days": 35,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -441,10 +441,10 @@
    "HTML": 46,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5054,6 +5054,30 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "ErEbusE/dsh-termux": {
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 2,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 87,
+   "Python": 13
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

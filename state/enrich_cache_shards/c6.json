@@ -171,8 +171,8 @@
   }
  },
  "amitshekhariitbhu/llm-internals": {
-  "commit_90d": 18,
-  "commit_7d": 3,
+  "commit_90d": 23,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -181,10 +181,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2443,9 +2443,9 @@
   }
  },
  "KenKaiii/gg-framework": {
-  "rel_ver": "v0.117.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 2,
+  "rel_ver": "v0.162.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2461,9 +2461,9 @@
    "CSS": 3,
    "Rust": 2
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",

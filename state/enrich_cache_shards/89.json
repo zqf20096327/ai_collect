@@ -6065,13 +6065,16 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261214",
    "security": "20261214",
    "contrib": "20261214",
-   "lang": "20261214"
-  }
+   "lang": "20261214",
+   "commit": "20261221"
+  },
+  "commit_90d": 45,
+  "commit_7d": 36
  },
  "sundew-sh/sundew": {
   "rel_ver": "v0.3.1",

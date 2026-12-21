@@ -398,8 +398,8 @@
   }
  },
  "ant-research/AntOmniEvo": {
-  "commit_7d": 22,
-  "commit_90d": 112,
+  "commit_7d": 4,
+  "commit_90d": 105,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -414,10 +414,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4868,7 +4868,7 @@
   "commit_7d": 0,
   "rel_ver": "nightly",
   "rel_pub": "2026-06-14",
-  "rel_days": 183,
+  "rel_days": 190,
   "rel_n90": 4,
   "rel_pre": true,
   "rel_none": false,
@@ -4884,10 +4884,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
@@ -5256,11 +5256,11 @@
   }
  },
  "mankidev/antialgorithm": {
-  "commit_90d": 92,
-  "commit_7d": 3,
+  "commit_90d": 94,
+  "commit_7d": 2,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-12-13",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -5272,11 +5272,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
-   "security": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
    "contrib": "20261121",
    "lang": "20261121"
   }

@@ -731,11 +731,11 @@
    "Rust": 1,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261216",
    "release": "20261216",
-   "security": "20261017",
+   "security": "20261221",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -5422,13 +5422,16 @@
    "Python": 1,
    "CSS": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261124",
    "security": "20261124",
    "contrib": "20261124",
-   "lang": "20261124"
-  }
+   "lang": "20261124",
+   "commit": "20261221"
+  },
+  "commit_90d": 1855,
+  "commit_7d": 136
  },
  "umbapalur-cloud/dsh-mind": {
   "rel_ver": "v1.1.0",

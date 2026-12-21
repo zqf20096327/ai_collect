@@ -6053,5 +6053,26 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "hdhadhiudhw/Slowlight-release": {
+  "rel_ver": "v0.2.7",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

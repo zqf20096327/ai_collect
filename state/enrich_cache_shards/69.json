@@ -1245,12 +1245,12 @@
   }
  },
  "Kinds-of-Intelligence-CFI/animal-ai": {
-  "commit_90d": 3,
-  "commit_7d": 1,
-  "rel_ver": "v4.4.0",
-  "rel_pub": "2026-10-09",
-  "rel_days": 43,
-  "rel_n90": 1,
+  "commit_90d": 13,
+  "commit_7d": 10,
+  "rel_ver": "v4.5.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1259,10 +1259,10 @@
   "sec_ids": [],
   "contrib_n": 12,
   "lang": {},
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5343,6 +5343,29 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "intelligentnode/IntelliJava": {
+  "rel_ver": "release0.8.2",
+  "rel_pub": "2023-04-16",
+  "rel_days": 1345,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Java": 100
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

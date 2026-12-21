@@ -150,8 +150,8 @@
   }
  },
  "TheLastBen/fast-stable-diffusion": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -163,11 +163,11 @@
    "Python": 80,
    "Jupyter Notebook": 20
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
-   "security": "20261115",
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -6052,6 +6052,33 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "BG8CFB/TradingAgents-CN": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-08-21",
+  "rel_days": 122,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 18,
+  "lang": {
+   "Python": 77,
+   "Vue": 16,
+   "TypeScript": 6,
+   "SCSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

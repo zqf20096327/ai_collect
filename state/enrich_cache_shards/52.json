@@ -1399,11 +1399,11 @@
   }
  },
  "zereight/gitlab-mcp": {
-  "commit_7d": 150,
-  "commit_90d": 1494,
-  "rel_ver": "v3.1.4",
-  "rel_pub": "2026-12-12",
-  "rel_days": 2,
+  "commit_7d": 79,
+  "commit_90d": 1519,
+  "rel_ver": "v3.4.2",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1428,10 +1428,10 @@
    "Python": 0,
    "Nix": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5778,6 +5778,32 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "SPujol98/lazyhunt": {
+  "rel_ver": "v2.0.0-beta.13",
+  "rel_pub": "2026-11-28",
+  "rel_days": 23,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 94,
+   "JavaScript": 5,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

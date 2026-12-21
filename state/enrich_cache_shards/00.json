@@ -4926,16 +4926,16 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
-   "commit": "20261120"
+   "commit": "20261221"
   },
-  "commit_90d": 129,
-  "commit_7d": 7
+  "commit_90d": 137,
+  "commit_7d": 13
  },
  "awelist/awesome-ai-agents": {
   "rel_ver": "v2.0.0",

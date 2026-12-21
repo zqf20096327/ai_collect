@@ -1415,16 +1415,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261218",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261121"
+   "commit": "20261221"
   },
-  "commit_90d": 103,
-  "commit_7d": 5
+  "commit_90d": 92,
+  "commit_7d": 7
  },
  "3dlg-hcvc/multi3drefer": {
   "rel_ver": null,

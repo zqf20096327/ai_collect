@@ -5282,5 +5282,55 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "Heron4gf/FastAI": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 46,
+   "Rust": 25,
+   "Python": 23,
+   "HTML": 5,
+   "CSS": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "MinhOmega/sochi": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 64,
+   "JavaScript": 16,
+   "CSS": 13,
+   "Python": 4,
+   "Astro": 3
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

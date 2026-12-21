@@ -5556,5 +5556,28 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "purpleprobe/purpleprobe": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 46,
+   "TypeScript": 24,
+   "HTML": 13,
+   "SCSS": 10,
+   "Shell": 4
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
  }
 }

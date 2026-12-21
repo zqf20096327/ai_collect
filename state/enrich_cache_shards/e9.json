@@ -4732,11 +4732,11 @@
   }
  },
  "scumble-app/scumble": {
-  "commit_90d": 1590,
-  "commit_7d": 146,
-  "rel_ver": "v0.1.59",
-  "rel_pub": "2026-11-20",
-  "rel_days": 1,
+  "commit_90d": 1464,
+  "commit_7d": 25,
+  "rel_ver": "v0.1.65",
+  "rel_pub": "2026-12-18",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4752,10 +4752,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"
@@ -5444,6 +5444,25 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "shivankarnitish/paste-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

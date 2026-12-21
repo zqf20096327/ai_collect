@@ -2029,9 +2029,9 @@
   }
  },
  "Shikasar7/CicaTavern": {
-  "rel_ver": "v2.6.2",
-  "rel_pub": "2026-11-18",
-  "rel_days": 3,
+  "rel_ver": "v3.2.2",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2047,9 +2047,9 @@
    "Java": 1,
    "C++": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261221",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",

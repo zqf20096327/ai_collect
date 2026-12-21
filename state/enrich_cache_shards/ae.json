@@ -325,10 +325,10 @@
    "TypeScript": 12,
    "CSS": 8
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -421,7 +421,7 @@
   "commit_90d": 0,
   "rel_ver": "v4.20.0",
   "rel_pub": "2025-06-13",
-  "rel_days": 491,
+  "rel_days": 556,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -436,10 +436,10 @@
    "Lean": 10,
    "Shell": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5632,6 +5632,54 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "Link2theWorld/Myntra": {
+  "rel_ver": "concord-v3.3.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Dart": 85,
+   "Rust": 6,
+   "Go": 4,
+   "Kotlin": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "slevin48/gta": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 97,
+   "Python": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

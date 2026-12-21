@@ -243,7 +243,7 @@
   }
  },
  "VersusControl/devops-ai-guidelines": {
-  "commit_7d": 2,
+  "commit_7d": 1,
   "commit_90d": 6,
   "rel_ver": null,
   "rel_none": true,
@@ -259,10 +259,10 @@
    "Shell": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -674,12 +674,12 @@
   }
  },
  "nlpodyssey/openai-agents-go": {
-  "commit_7d": 3,
-  "commit_90d": 7,
-  "rel_ver": "v0.1.0",
-  "rel_pub": "2025-10-27",
-  "rel_days": 390,
-  "rel_n90": 0,
+  "commit_7d": 0,
+  "commit_90d": 11,
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 28,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -690,10 +690,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2645,12 +2645,12 @@
   }
  },
  "vidispine/hull": {
-  "commit_90d": 40,
+  "commit_90d": 65,
   "commit_7d": 0,
-  "rel_ver": "hull-demo-1.36.2",
-  "rel_pub": "2026-10-25",
-  "rel_days": 27,
-  "rel_n90": 10,
+  "rel_ver": "hull-demo-1.37.4",
+  "rel_pub": "2026-12-10",
+  "rel_days": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2665,10 +2665,10 @@
    "Ruby": 4,
    "Java": 2
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022"
@@ -5791,6 +5791,52 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "yixuzang01-design/xuan": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 70,
+   "HIP": 24,
+   "Python": 5,
+   "CMake": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "Udaykumar2374/bankrupt": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "TypeScript": 6
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

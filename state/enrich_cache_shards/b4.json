@@ -229,11 +229,11 @@
   }
  },
  "eugene1g/agent-safehouse": {
-  "commit_7d": 0,
-  "commit_90d": 74,
+  "commit_7d": 6,
+  "commit_90d": 73,
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-12-05",
-  "rel_days": 7,
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -246,10 +246,10 @@
    "Shell": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2595,11 +2595,11 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261217",
    "release": "20261217",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022"
   }
@@ -5653,6 +5653,63 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "Rimagination/h3lite": {
+  "commit_90d": 28,
+  "commit_7d": 1,
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 21,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 88,
+   "JavaScript": 9,
+   "CSS": 2,
+   "HTML": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "commit": "20261221",
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "EliisWilis/Frostgate": {
+  "rel_ver": "v0.1.0-alpha.1",
+  "rel_pub": "2026-11-27",
+  "rel_days": 24,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 83,
+   "TypeScript": 16,
+   "JavaScript": 0,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

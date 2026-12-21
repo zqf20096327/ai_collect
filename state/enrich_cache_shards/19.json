@@ -4703,8 +4703,8 @@
   }
  },
  "sysnet4admin/_Book_k8sInfra": {
-  "commit_90d": 7,
-  "commit_7d": 2,
+  "commit_90d": 16,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4719,10 +4719,10 @@
    "Dockerfile": 2,
    "Java": 1
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"
@@ -5659,6 +5659,33 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "yunjingyu/TruthBenchmark": {
+  "rel_ver": "v1.4.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 0,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 44,
+   "Rust": 26,
+   "Python": 13,
+   "CSS": 7,
+   "PowerShell": 5
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

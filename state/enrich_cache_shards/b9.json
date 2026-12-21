@@ -1204,8 +1204,8 @@
   }
  },
  "AI-sandbox/gnomix": {
-  "commit_90d": 6,
-  "commit_7d": 1,
+  "commit_90d": 8,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1217,10 +1217,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

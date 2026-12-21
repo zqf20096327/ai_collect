@@ -474,8 +474,8 @@
   }
  },
  "carlos-algms/agentic.nvim": {
-  "commit_90d": 12,
-  "commit_7d": 0,
+  "commit_90d": 10,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -490,10 +490,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5763,6 +5763,74 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "ArifiLabs/llama.cpp": {
+  "rel_ver": "v1.3.0-b13203",
+  "rel_pub": "2026-12-19",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 447,
+  "lang": {
+   "C++": 56,
+   "C": 17,
+   "Python": 7,
+   "TypeScript": 5,
+   "Cuda": 4
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "hdmotionpersonal/REDsMiniMaxOutpaint": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "JavaScript": 37,
+   "CSS": 2
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "gaberil-org/gaberil": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 70,
+   "HTML": 30
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

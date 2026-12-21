@@ -4576,9 +4576,9 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261214",
+   "release": "20261221",
    "security": "20261203",
    "contrib": "20261031",
    "lang": "20261031",
@@ -5790,6 +5790,52 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "starixs/StarDive": {
+  "rel_ver": "v0.0.7",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 17,
+  "lang": {
+   "Python": 54,
+   "Swift": 30,
+   "Rust": 14,
+   "C#": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "harishbabu2007/computer-use-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

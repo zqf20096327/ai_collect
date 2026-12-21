@@ -1937,9 +1937,9 @@
   }
  },
  "erhanmeydan/kilnframe": {
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-11-18",
-  "rel_days": 3,
+  "rel_ver": "v0.7.1",
+  "rel_pub": "2026-11-23",
+  "rel_days": 28,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1955,9 +1955,9 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
@@ -2028,9 +2028,9 @@
   }
  },
  "postmill-ai/postmill-app": {
-  "rel_ver": "v1.5.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 9,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -2046,9 +2046,9 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
@@ -2342,11 +2342,11 @@
   }
  },
  "amurgola/LumaBrowser": {
-  "commit_90d": 37,
-  "commit_7d": 12,
-  "rel_ver": "v2.2.5",
-  "rel_pub": "2026-11-21",
-  "rel_days": 0,
+  "commit_90d": 54,
+  "commit_7d": 1,
+  "rel_ver": "v2.3.9",
+  "rel_pub": "2026-12-15",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2362,10 +2362,10 @@
    "Kotlin": 1,
    "NSIS": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022"
@@ -5544,6 +5544,77 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "JimmyWangJimmy/claude-code-source-analysis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "vtnguyen04/neuralPilot": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-04-15",
+  "rel_days": 250,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "TypeScript": 1,
+   "MDX": 0,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
+  }
+ },
+ "TahsinCr/siopechat": {
+  "rel_ver": "v2.5.3",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 98,
+   "PowerShell": 1,
+   "Shell": 1,
+   "Ruby": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

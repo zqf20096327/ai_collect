@@ -60,11 +60,11 @@
   }
  },
  "shap/shap": {
-  "commit_7d": 4,
-  "commit_90d": 102,
+  "commit_7d": 0,
+  "commit_90d": 101,
   "rel_ver": "v0.54.1",
   "rel_pub": "2026-10-16",
-  "rel_days": 56,
+  "rel_days": 66,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -80,10 +80,10 @@
    "JavaScript": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2692,11 +2692,11 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022"
   }
@@ -5712,5 +5712,14 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "PassByYou888/zAnalysis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
  }
 }

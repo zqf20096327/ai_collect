@@ -5222,16 +5222,16 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261220",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",
-   "commit": "20261121"
+   "commit": "20261221"
   },
-  "commit_90d": 42,
-  "commit_7d": 26
+  "commit_90d": 46,
+  "commit_7d": 6
  },
  "brianh014/inkandthread": {
   "rel_ver": "v0.5.2",

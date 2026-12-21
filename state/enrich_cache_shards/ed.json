@@ -82,11 +82,11 @@
   }
  },
  "mylxsw/aidea": {
-  "commit_7d": 4,
-  "commit_90d": 7,
+  "commit_7d": 23,
+  "commit_90d": 30,
   "rel_ver": "2.0.0",
   "rel_pub": "2025-02-20",
-  "rel_days": 662,
+  "rel_days": 669,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -102,10 +102,10 @@
    "CMake": 1,
    "Inno Setup": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1870,8 +1870,8 @@
   }
  },
  "DemonGatanjieu/Anomalous_Model_Browser": {
-  "commit_7d": 100,
-  "commit_90d": 1191,
+  "commit_7d": 93,
+  "commit_90d": 1315,
   "rel_ver": "v1.68.2",
   "rel_pub": "2026-12-15",
   "rel_days": 3,
@@ -1888,9 +1888,9 @@
    "Python": 24,
    "CSS": 13
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
+   "commit": "20261221",
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
@@ -2430,16 +2430,16 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261121"
+   "commit": "20261221"
   },
-  "commit_90d": 1444,
-  "commit_7d": 61
+  "commit_90d": 749,
+  "commit_7d": 6
  },
  "ShenzheZhu/A2A-NT": {
   "rel_ver": null,
@@ -4996,11 +4996,11 @@
   }
  },
  "TheSpaghettiDetective/obico-server": {
-  "commit_90d": 122,
+  "commit_90d": 117,
   "commit_7d": 0,
   "rel_ver": "2026.12.5",
   "rel_pub": "2026-12-05",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5016,10 +5016,10 @@
    "HTML": 10,
    "SCSS": 2
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"

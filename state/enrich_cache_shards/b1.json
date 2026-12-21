@@ -1531,7 +1531,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.1.2",
   "rel_pub": "2026-02-10",
-  "rel_days": 284,
+  "rel_days": 314,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1543,10 +1543,10 @@
   "lang": {
    "C#": 100
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

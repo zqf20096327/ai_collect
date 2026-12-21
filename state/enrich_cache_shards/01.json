@@ -366,11 +366,11 @@
   }
  },
  "data-goblin/power-bi-agentic-development": {
-  "commit_90d": 155,
-  "commit_7d": 0,
-  "rel_ver": "v26.45",
-  "rel_pub": "2026-11-07",
-  "rel_days": 22,
+  "commit_90d": 294,
+  "commit_7d": 32,
+  "rel_ver": "v0.27.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -386,10 +386,10 @@
    "Shell": 7,
    "PowerShell": 3
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

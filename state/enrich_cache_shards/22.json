@@ -2041,16 +2041,16 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261214",
+   "release": "20261221",
    "security": "20261130",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261214"
+   "commit": "20261221"
   },
-  "commit_90d": 223,
-  "commit_7d": 18
+  "commit_90d": 247,
+  "commit_7d": 24
  },
  "AimeBox/aime-box": {
   "rel_ver": "v0.1.8",
@@ -5487,6 +5487,29 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "Nisyro/Nisyro-Harness": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 96,
+   "Go": 2,
+   "CSS": 1,
+   "JavaScript": 1,
+   "NSIS": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

@@ -260,7 +260,7 @@
   }
  },
  "OpenKore/openkore": {
-  "commit_90d": 248,
+  "commit_90d": 258,
   "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
@@ -276,10 +276,10 @@
    "C++": 4,
    "PHP": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5161,13 +5161,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261221",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261221"
+  },
+  "commit_90d": 18,
+  "commit_7d": 11
  },
  "huxiaohei/Galley": {
   "rel_ver": null,
@@ -5303,6 +5306,33 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "azaleakita/Baitizhan": {
+  "rel_ver": "v4.3.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 71,
+   "C#": 21,
+   "Python": 6,
+   "Shell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

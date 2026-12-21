@@ -607,7 +607,7 @@
   }
  },
  "luochang212/dive-into-langgraph": {
-  "commit_90d": 9,
+  "commit_90d": 33,
   "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
@@ -622,10 +622,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5173,6 +5173,33 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "oskar26/hain": {
+  "rel_ver": "nightly",
+  "rel_pub": "2026-12-16",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 82,
+   "HTML": 7,
+   "Python": 4,
+   "TypeScript": 3,
+   "C++": 1
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

@@ -1767,9 +1767,9 @@
   }
  },
  "rawsun007/claude-notch": {
-  "rel_ver": "v0.44.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 4,
+  "rel_ver": "v0.46.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1785,16 +1785,16 @@
    "Python": 4,
    "JavaScript": 1
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261221",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261121"
+   "commit": "20261221"
   },
-  "commit_90d": 469,
-  "commit_7d": 104
+  "commit_90d": 662,
+  "commit_7d": 0
  },
  "anmolksachan/LLMInjector": {
   "rel_ver": "LLM_Injector_v4.0",

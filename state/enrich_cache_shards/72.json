@@ -5416,11 +5416,11 @@
    "Makefile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
    "commit": "20261121",
    "release": "20261121",
-   "security": "20261121",
+   "security": "20261221",
    "contrib": "20261121",
    "lang": "20261121"
   }
@@ -6078,6 +6078,29 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "everhush/nixship": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 99,
+   "Shell": 1,
+   "Nix": 0,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261221",
+  "dim_ts": {
+   "release": "20261221",
+   "security": "20261221",
+   "contrib": "20261221",
+   "lang": "20261221"
   }
  }
 }

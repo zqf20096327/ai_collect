@@ -2530,8 +2530,8 @@
   }
  },
  "AIPMAndy/FreeToken": {
-  "commit_90d": 10,
-  "commit_7d": 3,
+  "commit_90d": 41,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2543,10 +2543,10 @@
    "HTML": 94,
    "Python": 6
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261221",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261221",
+   "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022"
