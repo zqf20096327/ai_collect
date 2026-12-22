@@ -41,6 +41,8 @@ memini local ui
 
 One installation includes [file readers](docs/collectors.md) for text, WhatsApp excerpts, ChatGPT exports and `.eml` messages. They start disabled. Run `memini collectors list` and choose a reader per instance. For example, `memini collectors enable mail` permits manual imports from selected files without opening an account.
 
+Browse [connectors by source](integrations/) for prerequisites and disabled examples. Run `memini sources list` to see the profiles included in your build. An existing GitHub CLI login can read selected project boards. Google APIs and agent profiles require an [authorized instance binding](docs/sources.md#bind-a-trusted-reader). Try an example offline before granting access. No account is linked by installing the package.
+
 Open [the local map](http://127.0.0.1:8787/) while the last command runs. Press Ctrl-C to stop the viewer. The offline writer quotes each note with its source. Keep using the same `--root` if you chose a custom directory.
 
 [Connect an assistant](docs/standalone.md#connect-an-assistant) · [Add a note](docs/standalone.md#first-note) · [Choose a model](docs/standalone.md#choose-a-model) · [Import a file](docs/collectors.md) · [Encrypted backups](docs/backups.md) · [Classify and review exports](docs/export-policy.md) · [Customize an instance](docs/instance-extensions.md) · [Try the two-week beta](docs/beta.md)
@@ -173,6 +175,10 @@ An **extractor** reads one source and publishes evidence to **Raw**. The framewo
 
 MCP capture and account imports also feed Raw. Dreamer reads new evidence, checks proposed edits against their sources and commits cited Markdown to the Wiki. Indexer picks up that revision on its own schedule. This is why a saved note can have a Git receipt before it appears in search.
 
+An optional [review of isolated pages](docs/dreamer-graph.md#review-isolated-pages) can add a verified navigation link between two cited notes. It runs only on request.
+
+[Dreamer can follow Wiki links](docs/dreamer-graph.md) to check dependent decisions before publishing an update. It can read up to two extra pages from the same context. The original evidence and validated edits stay in Git.
+
 Each installation decides which document sources and operations it permits. [Check how the scheduled Dreamer accesses a connector](docs/dreamer-sources.md#can-dreamer-use-my-existing-connector). The standard worker can use a [native Claude Code connector](docs/dreamer-sources.md#use-a-native-claude-code-connector) or a direct MCP endpoint to clarify a reference in Raw. [Pin a native connector](docs/dreamer-sources.md#pin-one-connector) to limit the session to one server. The Wiki keeps the original evidence and a dated document citation.
 
 [![Memory view from the Memini control room showing agents, retrieval, Git stores, processing and ingestion](docs/screenshots/components.png)](docs/screenshots/components.png)
@@ -193,6 +199,8 @@ Ask **“Perché la boa campiona all’alba?”** The relevant field note is in 
 | What changed since last time? | `changes` | Inspect net file changes since a known commit and restart if the cursor is invalid |
 
 Try the [100-question benchmark](benchmarks/README.md) in English, Italian, Spanish and Portuguese. See [MCP examples and permissions](mcp/README.md#retrieval-contract) for the read tools, capture and optional integrations.
+
+A [topic hint](mcp/README.md#retrieval-contract) can point back to the first page when a question closely matches a passage. Search still returns its usual results when the hint is absent. Check the linked evidence before relying on a detail.
 
 When a lexical question in English or Italian has no matches, PostgreSQL can compare word stems in a shortlist of up to 40 passages. For example, “Where can I extend the loan of a book?” can match a note about borrowed books. Check the returned passage and its citations. For an answer on a specific day, request `valid_at` on dated claims.
 
@@ -252,6 +260,7 @@ Start with the [deployment guide](docs/deployment.md) for the deployment view, a
 | Use an existing model subscription | [Claude-only or Codex with quota fallback and job scheduling](docs/workers.md) |
 | Inspect the graph, runs and usage | [Control room, local receipts and optional Grafana Cloud](docs/monitoring.md) |
 | Connect ChatGPT to your instance | [Package the optional plugin and verify Ideas consent](integrations/chatgpt-plugin/README.md) |
+| Connect a source | [Browse connectors](integrations/) · [Direct and agent access](docs/sources.md) · [Selected files](docs/collectors.md) |
 | Configure an extractor | [Guide](docs/extractors.md) · [Instance templates](integrations/extractors/instances.example.yaml) · [Custom adapter](integrations/extractors/custom.py) |
 | Add a source or a proposal queue | [Agent capture](integrations/README.md) · [Project sources](docs/project-sources.md) · [Ideas](docs/ideas.md) |
 
@@ -262,6 +271,8 @@ Supabase and Grafana Cloud both offer free tiers with usage limits. Neither is r
 Memini is a personal project shared for technical review. See the [development notes](docs/development.md) for checks and limitations. The name comes from the Latin *meminī*, “I remember.”
 
 ## Design influences
+
+The [GitHub Projects schema](https://docs.github.com/en/graphql/reference/projects) informs the optional issue-card reader. [MCP tool discovery](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) and the [Work IQ entity model](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/entity-model) inform checks on tool schemas and resource paths. Only the direct project reader requires `gh`. Agent clients remain under instance control.
 
 [Microsoft's query rewriting guidance](https://learn.microsoft.com/en-us/azure/search/semantic-how-to-query-rewrite) informed the decision to preserve the original question and keep identifiers intact. [Bruch, Gai and Ingber](https://arxiv.org/abs/2210.11934) motivated comparing rank fusion with fixed-position insertion. The [MCP comparison](mcp/README.md#shadow-evaluation) runs with the existing search service. It adds no translation provider or external search dependency.
 
@@ -303,6 +314,8 @@ Hindsight's [retraction checks](https://github.com/hindsightai/hindsight/blob/39
 [vault-engine](https://github.com/svdepasquale/vault-engine) by [@svdepasquale](https://github.com/svdepasquale) takes a similar approach to [Ideas](#ideas). Its [dream script](https://github.com/svdepasquale/vault-engine/blob/8605a0c946ee31941b1c0a40b057d7274e11ce8d/maintenance/dream.py) pairs related Markdown pages that don’t link to each other and asks a model to propose ideas supported by both. Its [retrieval tests](https://github.com/svdepasquale/vault-engine/blob/8605a0c946ee31941b1c0a40b057d7274e11ce8d/eval/run-eval.py) check whether an updated fact ranks above the one it replaced.
 
 [@svdepasquale](https://github.com/svdepasquale)'s [lexical reproduction](https://github.com/cattanisimone/memini/issues/1) and [retrieval experiments](https://github.com/cattanisimone/memini/issues/2) prompted our [same-language questions, negative controls and changed-answer checks](benchmarks/README.md#question-recovery). We implemented these independently using PostgreSQL's built-in dictionaries and the existing index. They require no vault-engine installation.
+
+[Silvio De Pasquale](https://github.com/cattanisimone/memini/issues/67) suggested testing semantic evidence for topic hints. [Cohen et al.](https://arxiv.org/abs/2105.04651) motivated checking the reliability of scores separately from ranking. [Kamath, Jia and Liang](https://aclanthology.org/2020.acl-main.503/) inspired measuring precision alongside how often the system abstains. The [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small#faq) explains the narrow cosine range. Our [evaluation](benchmarks/README.md#topic-hints) uses a local rule for this encoder. It adds no trained calibrator, external service or borrowed code.
 
 [svdepasquale’s notes on vault-engine](https://github.com/cattanisimone/memini/issues/2) prompted two checks. [Idea review](docs/ideas.md#review-by-purpose) now distinguishes an invitation to reflect from a practical recommendation. A [topic hint](mcp/README.md#retrieval-contract) can reuse an existing search. Neither feature runs vault-engine or adds a model call.
 

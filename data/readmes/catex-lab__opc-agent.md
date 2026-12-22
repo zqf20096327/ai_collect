@@ -53,7 +53,7 @@ OPC Agent 把它们收进一个 IM 界面：通讯录里每个 Agent 是一个�
 | Antigravity CLI | DevEco Code | Qwen Code | Grok Build |
 | Devin CLI |  |  |  |
 
-接入以**写死的白名单**为准，不做自由发现：CLI 探测只认定义里写死的命令名，在 `PATH` 与各自约定目录里查找；另有官方 SDK 直连（WorkBuddy / Claude Code / Codex）与 ACP（Hermes / DeepSeek Harness）两类。名单外的 CLI 即使装了也不会被自动发现 —— 这是刻意的，避免把 IDE 的图形启动器误判成 CLI。SDK 自带平台二进制，不依赖本机 `PATH`；Claude / Codex 的本体改为按需安装，不随包分发（见 [THIRD-PARTY.md](./THIRD-PARTY.md)）。
+接入以**写死的白名单**为准，不做自由发现：CLI 探测只认定义里写死的命令名，在 `PATH` 与各自约定目录里查找；另有官方 SDK 直连（WorkBuddy / Claude Code / Codex）与 ACP（Hermes / DeepSeek Harness）两类。名单外的 CLI 即使装了也不会被自动发现 —— 这是刻意的，避免把 IDE 的图形启动器误判成 CLI。SDK 自带平台二进制，不依赖本机 `PATH`；Claude / Codex 的本体改为按需安装，不随包分发（见 [THIRD-PARTY.md](./docs/THIRD-PARTY.md)）。
 
 ![通讯录](docs/screenshots/01-contacts.png)
 
@@ -67,7 +67,7 @@ OPC Agent 把它们收进一个 IM 界面：通讯录里每个 Agent 是一个�
 2. **本机至少装一个 Agent CLI**。这个应用本身不含任何模型，它只是把你自己装好的 Agent 收进一个界面。一个 CLI 都没装的话，打开会是空通讯录。
 
 > **本仓库提供源码，GitHub Releases 另提供预编译完整包**（`*-full.zip`，可直接运行，也用于应用内更新）。
-> 随包组件的许可与署名见 [THIRD-PARTY.md](./THIRD-PARTY.md)；Claude Code、Codex 等组件不随包分发，
+> 随包组件的许可与署名见 [THIRD-PARTY.md](./docs/THIRD-PARTY.md)；Claude Code、Codex 等组件不随包分发，
 > 改为首次使用时自行下载。也可自行 `npm run electron:build` 打包。
 >
 > **安装包未做代码签名**（2026-11-26 的决定：不购买证书）。Windows SmartScreen 可能提示
@@ -104,7 +104,7 @@ npm run electron:build # 产物在 release/
 opc-agent/
 ├── electron/          主进程：窗口、托盘、CDP、终端、更新
 ├── server/            内联后端：路由、Agent 注册表、数据库、运行中枢
-│   └── agents/        16 条 Agent 定义与探测逻辑
+│   └── agents/        17 条 Agent 定义与探测逻辑
 ├── shared/            前后端共用的类型与事件协议
 ├── src/               渲染进程（React）
 │   ├── components/    界面组件
@@ -123,22 +123,21 @@ npm run dev            # 热重载开发态（同时起前端 5173 与后端 300
 npm run screenshots    # 重新生成 README 里的截图（离线夹具，不碰真实数据）
 ```
 
-更细的构建、打包与验证说明见 [DEVELOPMENT.md](./DEVELOPMENT.md)。
+更细的构建、打包与验证说明见 [DEVELOPMENT.md](./docs/DEVELOPMENT.md)。
 
 ## 验证
 
 仓库里有一套自建的验证链，不是单元测试，而是**在真实界面里断言可观测行为**：用 Playwright 驱动本机 Chrome 打开真实页面，必要时用真实鼠标坐标点击并自证命中。
 
 ```bash
-npm run verify:ui      # 主链，当前 139 段串行（段数以 package.json 为准）
+npm run verify:ui      # 主链（段数以 package.json 为准）
 npm run verify:logo    # 图标资产与界面标记的一致性
 npm run verify:package # 打包产物逐字节核对
 ```
 
-当前 **192 条** `verify:*` 脚本（不含 `verify:ui` 自身），其中 139 段挂在 `verify:ui`、
-4 条进 CI；其余按 `scripts/gate-registry.json` 逐条登记链外原因，由
-`verify:gate-registry` 守着「新增脚本不许漏挂」。覆盖并发、主题、密度、深链、停止链路等
-易回归点。条数与段数会随版本变化，改动前先看 `package.json` 的实际值。
+仓库提供一套 `verify:*` 脚本：主链挂在 `verify:ui`，部分进 CI，其余按 `scripts/gate-registry.json`
+逐条登记链外原因，由 `verify:gate-registry` 守着「新增脚本不许漏挂」。覆盖并发、主题、密度、
+深链、停止链路等易回归点。脚本条数与段数以 `package.json` 为准。
 
 ## 数据与隐私
 
@@ -159,18 +158,18 @@ npm run verify:package # 打包产物逐字节核对
 
 ![权限门禁](docs/screenshots/04-settings.png)
 
-*CLI 通道内置 23 类危险命令 + 14 条需确认，`rm -rf`、强推主分支这类直接拒绝；SDK / ACP 通道按各自协议弹审批卡，未登记的工具一律拒绝。越权操作必须人工放行。*
+*CLI 通道内置 23 类危险命令 + 14 条需确认，`rm -rf`、强推主分支这类直接拒绝；SDK 通道按各自协议弹审批卡；ACP 通道在未声明工具白名单时默认放行。越权操作必须人工放行。*
 
 ## 许可
 
 [MIT](./LICENSE) —— 可自由使用、修改、分发、商用，保留版权声明即可。
 
 `src/assets/agent-logos/` 下的图标是各 Agent 厂商的商标，**不在 MIT 范围内**，
-详见 [TRADEMARKS.md](./TRADEMARKS.md)。
+详见 [TRADEMARKS.md](./docs/TRADEMARKS.md)。
 
 安装包里打进去的第三方组件（Electron、express、node-pty 等）各自适用自己的许可，
 完整清单见 [THIRD-PARTY-LICENSES.txt](./THIRD-PARTY-LICENSES.txt)，
-应用内「设置 → 关于与隐私 → 第三方许可」也能看到主要组件。说明见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
+应用内「设置 → 关于与隐私 → 第三方许可」也能看到主要组件。说明见 [THIRD-PARTY.md](./docs/THIRD-PARTY.md)。
 
 ## 安全
 
@@ -186,4 +185,4 @@ npm run verify:package # 打包产物逐字节核对
 
 ## 状态
 
-版本 `1.0.29`（`v1.0.29` 为当前线上最新已发版，变化见 `CHANGELOG.md`）。
+最新版本见 [GitHub Releases](https://github.com/catex-lab/opc-agent/releases)，变化见 [CHANGELOG.md](./CHANGELOG.md)。

@@ -38,20 +38,31 @@ The model is trained to minimize the reconstruction loss between the input image
 
 The end-to-end pipeline:
 
-```
-                 ┌──────────────────────── 训练 (离线) ───────────────────────┐
-raw images ──SAM cutting──> cropped targets ──manual curation──> train_images/ (normal only)
-                                                                   │  augmentation + simulated defects
-                                                                   ▼
-                                                          VAE-GAN training
-                                                                   │
-                                                    saved_model/VAE.pth + Discriminator.pth
-                 └───────────────────────────────────────────────────────────┘
-                 ┌──────────────────────── 推理 (在线) ───────────────────────┐
-image to inspect ──SAM cutting──> VAE reconstruction ──compare with original (SSIM + difference)
-                                                                   │
-                                              defect mask *_bin.png + mark.txt
-                 └───────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph train["Offline Training / 训练 (离线)"]
+        T1["Raw Images<br/>input/"]
+        T2["Cropped Targets<br/>output/"]
+        T3["Normal Samples<br/>train_images/"]
+        T4["VAE-GAN Training<br/>train.py"]
+        T5["Checkpoints (saved_model/)<br/>VAE.pth + Discriminator.pth"]
+
+        T1 -->|"SAM cutting<br/>cut_targets.py"| T2
+        T2 -->|"Manual curation"| T3
+        T3 -->|"Augmentation +<br/>simulated defects"| T4
+        T4 --> T5
+    end
+
+    subgraph infer["Online Inference / 推理 (在线)"]
+        I1["Image to Inspect<br/>input/"]
+        I2["Cropped Target"]
+        I3["VAE Reconstruction"]
+        I4["Outputs (output/)<br/>*_bin.png, *_compare.png, mark.txt"]
+
+        I1 -->|"SAM cutting +<br/>Discriminator_trained.pth"| I2
+        I2 -->|"VAE.pth"| I3
+        I3 -->|"Compare with original<br/>SSIM + difference"| I4
+    end
 ```
 
 ## 架构

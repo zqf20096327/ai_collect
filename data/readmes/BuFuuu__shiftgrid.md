@@ -12,7 +12,7 @@
 An open-source **harness** for agentic pentesting with human oversight. You point your agent (or agents) at shiftGRID's API and from there it knows the scope, follows the prompts and works through the checklists. 
 Test observations, notes.md and a findings list help keep track of all actions and provide transparency and traceability. At any point, you can switch agents or continue testing yourself. The shiftGRID is the extended context window. *(This text is typed by actual fingers)* [MIT license](LICENSE): no strings attached, forever free.
 
-https://github.com/user-attachments/assets/4921572d-4fac-4cd7-acdb-0679c20daa03
+https://github.com/user-attachments/assets/5334d3d4-d784-491f-aead-cb91fb046566
 
 # Installation
 
@@ -67,6 +67,6 @@ Projects are stored in `~/shiftgrid-projects`. Run `shiftgrid -h` for the option
 - **Deepdives:** follow one lead from an origin (what is known) to a goal (what to prove). Each explored intent yields exactly one fact; the planner reasons over the facts until one proves the goal.
 - **Notes, findings, scope:** project-wide memory, findings written along the way, and scope owned by the operator.
 
-**Roles (optional).** Without a role header an agent may do everything. With `X-Agent-Role: planner` it plans and decides but never runs tools. Planners never see tool output either, so their context window stays uncluttered and they stay focused. A `worker` tests one item and reports back. `GET /api/v1/work` lists the open work that fits the role.
+**Roles.** The Agents switch on the Scope page decides who may work on a project: one general agent that does everything (the default for new projects), or a planner with workers. With `X-Agent-Role: planner` it plans and decides but never runs tools. Planners never see tool output either, so their context window stays uncluttered and they stay focused. A `worker` tests one item and reports back. `GET /api/v1/work` lists the open work that fits the role.
 
 **Skills (optional).** Three ready-made skills in [`Skills/`](Skills) wrap the API guide: [`shiftgrid-agent`](Skills/shiftgrid-agent/SKILL.md) plans and tests on its own, [`shiftgrid-planner`](Skills/shiftgrid-planner/SKILL.md) steers the test and starts one [`shiftgrid-worker`](Skills/shiftgrid-worker/SKILL.md) per item. They are convenience wrappers: pointing an agent at `/api/v1/help` is enough.

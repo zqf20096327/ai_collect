@@ -18,11 +18,62 @@ Built on [GPUI](https://github.com/zed-industries/gpui) through
   <img src="assets/brand/coris-social-preview.png" alt="Coris: run agents in parallel, review what they changed, merge it.">
 </p>
 
-**Status:** early alpha. The app opens the main window shell with placeholder
-data; features arrive by milestone, see
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Builds for macOS and Linux are on
-the [Releases](https://github.com/corisdev/coris/releases) page (see
-[Install](#install)). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+**Status:** early alpha. Coris works with Claude Code and Codex on macOS and
+Linux; expect bugs and changes between versions. Builds are on the
+[Releases](https://github.com/corisdev/coris/releases) page (see
+[Install](#install)), changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Features
+
+- **Agents side by side.** Run several sessions at once, each in your folder
+  or in its own git worktree, and see which ones need you. Give the same task
+  to more than one agent, compare the results and keep one.
+- **You decide what runs.** The mode and rules you set for each folder say
+  what an agent may do alone; for the rest it asks, and you allow or deny.
+- **Review what changed.** Keep or reject the agent's changes by hunk, file or
+  turn, and comment on lines to send them back.
+- **Checkpoints.** In a git repository, go back to the code as it was before a
+  message, or fork a session from there. With an agent that supports it, the
+  conversation goes back too.
+- **Git built in.** Stage by hunk, commit, resolve conflicts, and work from a
+  commit graph with interactive rebase, stashes and tags. An agent can draft
+  the commit message or pull request.
+- **Editor, search and terminal.** Tabs, splits, search across folders,
+  previews of images and Markdown, and language servers that you turn on per
+  folder.
+- **Tasks.** Run what your project already defines (Cargo, npm scripts,
+  justfile, Makefile and more) and send a failed run's output to the agent.
+- **Timeline.** See a file's commits, agent edits and your own saves in one
+  list, compare them and restore an earlier version.
+- **MCP servers.** Add them in Settings, sign in from the chat and choose which
+  tools an agent gets. Secrets stay in the system keychain.
+- **Your own agents and logins.** Add any agent that speaks the
+  [Agent Client Protocol](https://agentclientprotocol.com). Each agent signs in
+  with its own CLI; Coris stores no API keys for them.
+
+<p align="center">
+  <img src="assets/readme/main-window.png" alt="The main window: sessions on the left, a chat with a permission request in the middle, files on the right.">
+</p>
+
+<p align="center"><sub>The design of the main window, with sample data. Details differ in the app.</sub></p>
+
+### Planned
+
+Specified next, not in the app yet; details and order may change:
+
+- **Plan review.** Read the agent's plan, comment on it and approve it before
+  it changes anything.
+- **Tests by the code.** Run one test from its line, see the result there and
+  hand failures to the agent. If you turn it on, tests run after each turn.
+- **Follow-up on agent work.** See and stop what an agent leaves running, and
+  bring a pull request's failed checks and reviews back to the chat.
+- **Review without losing your place.** Peek at definitions and references
+  inside a diff, and see who calls a changed function.
+- **Quick fixes, rename and format** from the language server, or ask the agent
+  for a fix.
+- **Find, replace and hand over.** Replace across folders, open file links from
+  the terminal, and send search results to the agent.
+- **Diagrams.** Mermaid drawn in messages, plans and Markdown previews.
 
 ## Install
 
@@ -131,6 +182,54 @@ have no updater: install one with it by hand once.
 A Linux install by the script and a macOS app in a folder Coris can write to
 update themselves; any other copy (a folder Coris cannot write to, a build
 from source, a distribution's package) only tells you a new version is out.
+
+### Command line
+
+`coris` opens folders and files in the running Coris, or starts it:
+
+```sh
+coris .                  # this folder
+coris api web            # two folders in one workspace
+coris src/main.rs:42     # a file at a line
+coris --help             # the options
+```
+
+The install script puts `coris` on your `PATH`. If you downloaded the macOS
+app, open the command palette and run **Shell Command: Install 'coris' command
+in PATH**; it is also in the Coris menu and in **Settings → General**. In
+Coris's own terminals it works without installing, unless your shell's start
+files replace `PATH`.
+
+To write commit messages in Coris:
+
+```sh
+git config --global core.editor "coris --wait"
+```
+
+**Uninstall** in the same places removes the link Coris made. The install
+script's link is removed with `rm ~/.local/bin/coris`.
+
+### Worktree setup and Run
+
+A folder can tell Coris how to prepare each new worktree an agent session
+gets, and how to run the project, in `.coris/worktree.toml` in its main
+checkout:
+
+```toml
+[setup]
+copy = [".env", "web/.env.local"]          # ignored files, copied from the folder
+run = ["pnpm install --frozen-lockfile"]   # run in order in the new worktree
+
+[run]
+api = "cargo run -p api -- --port $PORT"   # Run in the session header
+web = "pnpm --dir web dev --port $PORT"
+```
+
+Copied paths must stay inside the folder. Setup finishes before the agent
+gets its first message. Each `[run]` command runs in a **Run** terminal tab
+with `PORT` set to a port of its own for that worktree. Commands from this
+file run only in a folder you trust, and only after you approve them; Coris
+asks again whenever they change. Coris never writes this file.
 
 ## Build
 

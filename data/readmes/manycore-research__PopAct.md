@@ -24,12 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/manycore-research/PopAct/releases"><img alt="Release" src="https://img.shields.io/github/v/release/manycore-research/PopAct?style=flat-square&color=0077E6"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-0077E6?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.luxreal.ai/popact"><img alt="Download PopAct" src="https://img.shields.io/badge/Download%20PopAct-0077E6?style=for-the-badge"></a>
+  <a href="https://www.luxreal.com/popact#download"><img alt="Download PopAct Pro" src="https://img.shields.io/badge/Download%20PopAct%20Pro-0077E6?style=for-the-badge"></a>
   <a href="https://discord.gg/AqF64ahcH9"><img alt="Join our Discord" src="https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
 </p>
 
@@ -52,19 +51,10 @@ PopAct is an open-source **3D product video studio**. Drop in your product's 3D 
 
 [Watch the PopAct walkthrough (MP4)](https://qhstaticva-cos.kujiale.com/media/yun/help/video/UID_0687282b_ecb1_4ead_1797425769594.mp4)
 
-### Download Desktop App
+### Get PopAct
 
-Download the installer for your platform from the [PopAct website](https://www.luxreal.ai/popact) (**macOS Apple Silicon / Intel** and **Windows x64**).
-
-<details>
-<summary>Seeing a security warning during installation or on first launch?</summary>
-
-Confirm you downloaded the installer from the PopAct website before continuing.
-
-- **macOS** — ExaCloud Co., Ltd. signed PopAct 1.0.0 with its Developer ID. This version has not been notarized by Apple. If macOS says Apple could not verify that PopAct is free of malware on first launch, click **Done**. Go to **System Settings → Privacy & Security**, find the message about PopAct, click **Open Anyway**, and confirm when prompted.
-- **Windows** — The PopAct 1.0.0 Windows x64 installer is unsigned. If Microsoft Defender SmartScreen displays “Windows protected your PC,” select **More info**, then **Run anyway**.
-
-</details>
+- **PopAct Pro** · [Download PopAct Pro](https://www.luxreal.com/popact#download) for macOS (Apple Silicon or Intel) or Windows x64.
+- **Open-source edition** · [Build from source](#build-from-source).
 
 Verify the PopAct connection, choose from three GitHub examples with models, prompts and reference images, and have your agent create the first shot. [Quick start in English](./docs/quick-start/README.en.md) · [简体中文](./docs/quick-start/README.md)
 
@@ -74,7 +64,7 @@ Verify the PopAct connection, choose from three GitHub examples with models, pro
    - **Video & stills:** Built-in FFmpeg renders silent H.264 video locally (**MP4 / MOV**, 480p / 720p / 1080p, 30 fps) as well as single-frame PNGs.
    - **Project archive & DCC handoff:** Save versioned `.o3studio` project packages (keep v1 intact, save v2 separately, and hand off to teammates with everything included), or export a full `.glb` back into Blender, C4D, Unity, or Rhino.
 
-> **Local-first & optional services:** Core scene editing, 3D preview, local MP4/MOV/PNG/GLB export, and MCP control run **100% locally for free—no login required**, no per-render fees, and no watermarks. Optional 3D/image/video generation APIs (bring your own Tripo, Meshy, Fal.ai, or Volcengine Ark API keys) and optional LuxReal cloud services are available in the sidebar and billed directly by your chosen provider.
+Scene editing, 3D preview, MCP control and local exports work offline. Optional third-party generation uses your own provider API key and is billed by that provider. LuxReal sign-in, official generation, cloud asset registration, KE rendering and cloud material editing belong to the separate PopAct Pro distribution. Visit the [PopAct website](https://www.luxreal.com/popact) for the Pro installer and open your existing project in Pro.
 
 ## Examples
 

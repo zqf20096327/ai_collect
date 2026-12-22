@@ -13,8 +13,11 @@ v2606, gmsh 4 and Docker on Windows.
 - **A validated dataset:** 6,988 steady RANS simulations of 1,444 airfoils
   above a moving ground, at ride heights of 0.05–0.6 chords, angles of 0–10°
   and Reynolds numbers of one to five million, checked against
-  high-resolution LES, wind-tunnel tests of an F1 wing (the downforce gained
-  near the ground within 4%) and finer meshes.
+  high-resolution LES, finer meshes and wind-tunnel tests of an F1 wing
+  (within about 5% once corrected for the wing's tips, less certain closest
+  to the ground). The 12.3% of the runs that found no steady solution, mostly
+  close to the ground, are left out, so the models do not cover those
+  conditions.
 - **Models compared:** a U-Net predicts the whole flow around 28 airfoils it
   has not seen with a 0.99% error; small networks predict the downforce
   within 1.2% and the drag within 1.6%, in under a millisecond; a network for
@@ -32,7 +35,7 @@ are explained in the [glossary](docs/glossary.md).
 
 ## Workflow
 
-The study in nineteen steps, each with its own page:
+The study in twenty steps, each with its own page:
 
 1. **[Reproduction](docs/01-reproduction.md):** Thuerey et al.'s free-air
    study on current software, with the paper's errors.
@@ -42,7 +45,8 @@ The study in nineteen steps, each with its own page:
 3. **[Mesh study](docs/03-mesh-study.md):** a mesh on which the downforce is
    converged (GCI 0.04%), with skin friction within 7–8% of high-resolution LES.
 4. **[Wind-tunnel validation](docs/04-wind-tunnel.md):** the Tyrrell 026 F1
-   wing; the downforce gained near the ground within 4% of the tunnel's.
+   wing; within about 5% of the tunnel down to 0.18 chords from the ground,
+   once corrected for the tips of the tunnel's wing.
 5. **[Airfoil shapes](docs/05-airfoil-shapes.md):** all airfoil files
    smoothed (1,462 used).
 6. **[Parameter scan](docs/06-parameter-scan.md):** where steady RANS
@@ -75,6 +79,9 @@ The study in nineteen steps, each with its own page:
 19. **[Classical regressions](docs/19-classical-baselines.md):** polynomial,
     random forest and support vector regression, three to five times less
     accurate than the networks.
+20. **[Pre-trained models](docs/20-pretrained-models.md):** two modern
+    networks for tables, as published: 1.8–2.0% for the downforce, against
+    the small network's 1.2%.
 
 **Data:** the simulations, the trained models, the ride-height sweeps and the
 map of the peaks are on Zenodo, https://doi.org/10.5281/zenodo.24424328. All commands are in
@@ -100,13 +107,14 @@ the pressure and the friction along the wing
 
 | | Result | Details |
 |---|---|---|
-| CFD checks | skin friction within 7–8% of high-resolution LES; the downforce gained near the ground within 4% of the wind tunnel (Tyrrell 026 F1 wing); numerical uncertainty of the downforce 0.04–3% | [Steps 3 and 4](docs/03-mesh-study.md) |
+| CFD checks | skin friction within 7–8% of high-resolution LES; against the wind tunnel (Tyrrell 026 F1 wing), 14–19% too much downforce in 2D, within about 5% once corrected for the wing's tips; less certain below 0.18 chords; numerical uncertainty of the downforce 0.04–3%, of the drag about 10% | [Steps 3 and 4](docs/03-mesh-study.md) |
 | Flow fields | the U-Net: 0.99% error on 28 unseen airfoils (Thuerey et al.'s error; the free-air model as it is: 24%) | [Step 16](docs/16-final-models.md) |
 | Downforce | a small network on the shape, ride height, angle and speed: 1.2% off OpenFOAM's force, against 4.0% for the U-Net's; 0.65 ms per prediction, against 318 s for a simulation | [Steps 14 and 16](docs/16-final-models.md) |
-| Drag | a small network of its own: 1.6%, against 7.5% for the drag added up along the surface | [Step 17](docs/17-drag-model.md) |
+| Drag | a small network of its own: 1.6% off OpenFOAM's drag, which itself carries about 10% numerical uncertainty; 7.5% for the drag added up along the surface | [Step 17](docs/17-drag-model.md) |
 | Pressure along the wing | downforce 1.2%, moment 2.2%, and where the flow separates | [Steps 15 and 16](docs/16-final-models.md) |
 | Little data | a Gaussian process is the most accurate with up to about 200 samples (7.4% with 97, the small network 12.4%), and says how sure it is | [Step 16](docs/16-final-models.md) |
 | Classical regressions | polynomial, random forest and support vector regression: 3.8–6.9% for the downforce and 5.4–8.7% for the drag | [Step 19](docs/19-classical-baselines.md) |
+| Pre-trained models | TabPFN v2 and TabICL v2, as published: 1.8–2.0% for the downforce and 2.1–2.2% for the drag | [Step 20](docs/20-pretrained-models.md) |
 | Unseen wings | at every ride height of the NACA 4412 and the Tyrrell 026 F1 wing: the U-Net within 1.9% and 3.0% of OpenFOAM's force, the small models within 0.9% | [Step 16](docs/16-final-models.md) |
 | Where the downforce peaks | the peak's ride height rises with the angle (median h/c 0.107, 0.146 and 0.204 at 2°, 5° and 8°), the camber and the thickness; within 1.4% of 264 new simulations | [Step 18](docs/18-ride-height-map.md) |
 

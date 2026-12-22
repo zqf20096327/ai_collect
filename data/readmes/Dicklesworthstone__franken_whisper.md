@@ -131,7 +131,7 @@ Agent workflows make the problem worse. Modern LLM agents need **structured**, *
   for video and exotic codecs, and is auto-provisioned on Linux x86_64 if
   missing.
 - **Native engine rollout governance.** In-process Rust replacements follow a 5-stage rollout (Shadow → Validated → Fallback → Primary → Sole). The shipped default is `Sole`, so bridges run only after an explicit operator opt-out or rollout override.
-- **TTY audio transport.** Compressed audio (mu-law + zlib + base64) over PTY links with handshake, integrity hashes, deterministic retransmission, and an adaptive bitrate controller. A transcript-streaming control-frame vocabulary (protocol v2) is defined with library emitters and parsers; no CLI command yet streams a live transcription over the link (handshakes still negotiate v1).
+- **TTY audio transport.** Compressed audio (mu-law + zlib + base64) over PTY links with handshake, integrity hashes, and deterministic retransmission. Live transcripts travel the same way: `ssh HOST 'fw robot listen --tty-frames' | fw tty-audio decode-transcript`.
 - **Word-level timestamps.** First-class support via `whisper.cpp`'s word-timestamp pipeline, with the cancellation token threaded into the inner extraction loop.
 
 ### Why franken_whisper?
@@ -141,7 +141,7 @@ Agent workflows make the problem worse. Modern LLM agents need **structured**, *
 | Streaming output | partial | — | — | **sequenced NDJSON stage events** |
 | Machine-readable errors | exit code only | exceptions | exceptions | **13 exact `FW-*` error codes** |
 | Adaptive backend selection | — | — | — | **Bayesian decision contract** |
-| Run persistence | — | — | — | **SQLite + JSONL replay packs** |
+| Run persistence | — | — | — | **SQLite + JSONL export** |
 | Diarization | TinyDiarize hints | yes (HF token) | yes | **native Sortformer default + Rust acoustic fallback + explicit ECAPA** |
 | Compute acceleration | CUDA / Metal | CUDA / MPS | CUDA | **FrankenTorch CPU kernels + automatic Metal on macOS** |
 | Cancellation | `SIGKILL` | `KeyboardInterrupt` | `SIGKILL` | **cooperative `CancellationToken`** |
@@ -157,6 +157,9 @@ Agent workflows make the problem worse. Modern LLM agents need **structured**, *
 # Native Whisper transcription plus native Sortformer diarization is the default.
 # MP3 / FLAC / OGG / AAC are decoded in process; no ffmpeg is needed.
 franken_whisper transcribe --input meeting.mp3 --json
+
+# The meeting as a conversation to read, with speakers and times: ./meeting.md
+franken_whisper transcribe --input meeting.mp3 --output-md
 
 # Skip diarization when only a transcript is needed.
 franken_whisper transcribe --input meeting.mp3 --no-diarize --json
@@ -189,6 +192,12 @@ franken_whisper robot backends
 # System health check (backends, ffmpeg, database, resources)
 franken_whisper robot health
 
+# Watch your own words appear in the terminal, live from the microphone
+franken_whisper tui listen
+
+# Browse and search the transcripts of earlier runs
+franken_whisper tui
+
 # Query run history
 franken_whisper runs --limit 10 --format json
 
@@ -206,7 +215,7 @@ cat frames.ndjson | franken_whisper tty-audio decode --output restored.wav
 
 ### Agent-First, Human-Optional
 
-The primary interface is `robot`. Every command in robot mode emits sequenced, timestamped NDJSON on stdout with schema version `1.1.0` (bumped additively from `1.0.0` when the listen event family landed; batch events are unchanged). Human-friendly output (`transcribe` without `--json`) is the exception. Robot mode never mixes decorative stderr into the data stream; structured `run_error` envelopes replace human prose even for argument-parsing failures.
+The primary interface is `robot`. Every command in robot mode emits sequenced, timestamped NDJSON on stdout with schema version `1.1.0` (bumped additively from `1.0.0` when the listen event family landed; batch events are unchanged). Human-friendly output (`transcribe` without `--json`) is the exception; on a terminal it also shows how far the run is while it works. Robot mode never mixes decorative stderr into the data stream; structured `run_error` envelopes replace human prose even for argument-parsing failures.
 
 ### Deterministic by Default
 
@@ -234,7 +243,7 @@ measurements are retained in
 
 ### Adaptive Controllers With Conservative Fallbacks
 
-Every adaptive controller in the system (the backend router, the speculative window controller, the budget tuner, the TTY adaptive bitrate controller, the correction tracker) ships with an explicit *alien-artifact engineering contract*: state space, action space, loss matrix, posterior, calibration metric, deterministic fallback, and an evidence ledger. When models drift, the system **falls back to a deterministic policy** rather than confidently making bad decisions.
+Every adaptive controller in the system (the backend router, the speculative window controller, the budget tuner, the correction tracker) ships with an explicit *alien-artifact engineering contract*: state space, action space, loss matrix, posterior, calibration metric, deterministic fallback, and an evidence ledger. When models drift, the system **falls back to a deterministic policy** rather than confidently making bad decisions.
 
 ---
 
@@ -295,7 +304,7 @@ Most tools occupy one level. `franken_whisper` is the orchestration layer: it wr
 | Run history | — | — | — | — | **SQLite WAL + JSONL export/import** |
 | Decision audit trail | — | — | — | — | **200-entry evidence ledger** |
 | Replay envelopes | — | — | — | — | **SHA-256 content + output hashes** |
-| Replay packs | — | — | — | — | **4-artifact deterministic reproducibility bundle** |
+| Replay packs | — | — | — | — | **request, environment and hashes per run (`--replay-pack`)** |
 | Structured errors | exit code | exceptions | exceptions | — | **13 exact terminal `FW-*` codes** |
 | NDJSON streaming | partial | — | — | WebSocket | **sequenced stage events** |
 | Cancellation | `SIGKILL` | `KeyboardInterrupt` | — | — | **cooperative `CancellationToken`** |
@@ -401,22 +410,22 @@ cargo build --locked --release --bin fw
 # Optional std::simd implementation, using the repository's pinned nightly
 cargo "+$(cat scripts/nightly-toolchain)" build --locked --release --bin fw --features nightly-simd
 
-# with TUI support
-cargo build --release --features tui
+# Without the terminal UI, which is on by default
+cargo build --locked --release --bin fw --no-default-features
 ```
 
 The native engine always uses FrankenTorch CPU kernels. On macOS, large eligible
 matrix operations automatically use the target-gated Metal kernel when a Metal
 device is available; `FRANKEN_WHISPER_GPU=0` forces CPU execution. Audio preprocessing, the mel FFT and projection, and
 layer normalization use eight-lane `wide` vectors by default. The optional
-`nightly-simd` feature selects `std::simd` for those kernels. The `tui` feature
-enables the terminal UI and `fj-oracle` enables the FrankenJAX test oracle. The release
+`nightly-simd` feature selects `std::simd` for those kernels. The default `tui`
+feature is the terminal UI and `fj-oracle` enables the FrankenJAX test oracle. The release
 profile uses `opt-level = 3`, full LTO, one codegen unit, `panic = "unwind"`, and
 stripped symbols.
 
 ### Prerequisites
 
-- **Rust 1.95.0 or later** for the default source build. The checkout pins 1.95.0 for the CLI, Apple bindings, and serial WebAssembly builds. The optional `nightly-simd` backend and threaded WebAssembly build use the dated nightly in `scripts/nightly-toolchain`. The threaded build also needs that toolchain’s `rust-src` component.
+- **Rust 1.100.0 or later** for the default source build. The checkout pins 1.100.0 for the CLI, Apple bindings, and serial WebAssembly builds. The optional `nightly-simd` backend and threaded WebAssembly build use the dated nightly in `scripts/nightly-toolchain`. The threaded build also needs that toolchain’s `rust-src` component.
 - **ALSA on Linux.** Version 0.10.0 adds native microphone capture through CPAL. Both Linux executables require the ALSA runtime library `libasound.so.2` at startup, including for file transcription. Install your distribution's ALSA runtime package before using a prebuilt release; source builds also require the ALSA development headers and `pkg-config`. The installer validates both executable names before replacing an existing installation and reports this prerequisite if executable validation fails.
 - **ffmpeg** (optional): needed for video files, exotic codecs `symphonia` cannot decode, batch `transcribe --mic`, and as the fallback live-capture backend when cpal cannot open the device. On Linux x86_64 it is auto-provisioned on first use unless `FRANKEN_WHISPER_AUTO_PROVISION_FFMPEG=0`.
 - **Translate speech into English.** Install the multilingual checkpoint with `fw pull tiny`, then run `fw transcribe --input recording.wav --translate`. Native translation selects the authenticated tiny package by default. An explicit `--model` or `FRANKEN_WHISPER_NATIVE_DEFAULT_MODEL` takes precedence. English-only and large-v3-turbo checkpoints support transcription and are rejected for translation.
@@ -444,11 +453,11 @@ checkout.
 | `franken-kernel` | crates.io `=0.7.0` | Budget, TraceId, time utilities |
 | `franken-evidence` | crates.io `=0.7.0` | Evidence ledger primitives |
 | `franken-decision` | crates.io `=0.7.0` | Decision contract framework |
-| `fsqlite` / `fsqlite-types` | crates.io `^0.5.1`; source path `../frankensqlite` | Pure-Rust SQLite persistence and value types |
+| `fsqlite` / `fsqlite-types` | crates.io `^0.6.0`; source path `../frankensqlite` | Pure-Rust SQLite persistence and value types |
 | `ft-core` / `ft-kernel-cpu` | crates.io `0.1.0`; source path `../frankentorch` | Required tensor types and native Whisper CPU kernels |
 | `ft-kernel-metal` *(macOS)* | crates.io `0.1.0`; source path `../frankentorch` | Automatic Metal compute for eligible large operations |
 | `ftts-kernels` | crates.io `0.1`; source path `../frankentts` | Required FastEnhancer-S denoising kernels |
-| `ftui` *(feature: `tui`)* | crates.io `0.7.0`; source path `../frankentui` | Optional terminal UI framework |
+| `ftui-core`, `ftui-layout`, `ftui-render`, `ftui-style`, `ftui-text` *(default feature: `tui`)* | crates.io `0.11.1`; source path `../frankentui` | Terminal UI framework, without the parts that need nightly Rust |
 | `fj-lax` / `fj-core` *(feature: `fj-oracle`)* | source path `../frankenjax` | Independent differential oracle for native-kernel conformance tests (seeded, 1e-4 tolerance; see [docs/conformance-contract.md](docs/conformance-contract.md)) |
 
 ---
@@ -1485,6 +1494,7 @@ franken_whisper transcribe [OPTIONS]
 | `--output-json-full` | Extended JSON with metadata |
 | `--output-lrc` | LRC karaoke format |
 | `--output-rttm` | Labeled speaker turns from the finalized diarization report, including overlapping voices |
+| `--replay-pack DIR` | `DIR/RUN_ID/` with the request, the program and platform, and hashes of the audio and the result |
 
 **Storage:**
 
@@ -1502,10 +1512,4 @@ franken_whisper transcribe [OPTIONS]
 | `--processors <N>` | 1 | Parallel processors (external whisper.cpp only; use `--threads` with the native engine) |
 | `--no-gpu` | `false` | Force CPU-only native inference, including native source separation and speaker diarization; preserve the existing bridge flag behavior |
 | `--beam-size <N>` | native 1 (greedy), external 5 | Beam search width; the native engine accepts 1 through 8 |
-| `--best-of <N>` | 5 | Candidates per sampled attempt. The native engine samples only at a nonzero temperature or when fallback is on; passing this turns fallback on |
-| `--temperature <F>` | 0.0 | Sampling temperature |
-| `--temperature-increment <F>` | — | Temperature fallback increment |
-| `--entropy-threshold <F>` | — | Entropy threshold for fallback |
-| `--logprob-threshold <F>` | — | Log-probability threshold |
-| `--no-speech-threshold <F>` | — | No-speech probability threshold |
-| `--max-context <N>` | — | Show each 30 s window up to 
+| `--best-of <N>` | 5 | Candidates per 

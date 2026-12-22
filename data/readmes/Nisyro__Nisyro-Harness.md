@@ -158,11 +158,13 @@ Open Automated tasks → New task. Here’s how to set up a weekday documentatio
 
 The scheduler runs locally. **Keep the app running and the computer awake at the scheduled time.** When plugged in, you can enable Stay awake under General. Successful delivery means the request reached the chat. A tool that needs approval will still wait for you.
 
+**Run a rule when an event occurs.** In [Settings → Plug-in → Hooks](docs/hooks.md), choose all local sessions, general chats, or one project. For example, you can require approval before the agent runs `git push` in a specific project. Imported rules start disabled. Review commands before enabling them: they run with your operating system permissions.
+
 ### Remote projects over SSH
 
 Run the desktop app on Windows or macOS and work on a Linux x64 or arm64 host.
 
-1. Confirm that you can log in with SSH. Pick a host from `~/.ssh/config` in New remote project, or enter the destination, port, and key path under Settings → Remote connection.
+1. Confirm that you can log in with SSH. Pick a host from `~/.ssh/config` in New remote project, or enter the destination and optional port under Settings → Remote connection. Choose default SSH authentication, a private key file, or a password. Remembered passwords are encrypted on this device. Otherwise, enter the password again after restarting Nisyro.
 2. Connect and select the remote project directory. Nisyro installs a helper on the host. SSH reads your credentials. File operations and commands run on the host, while chat history stays on your desktop.
 3. Start a development server on the host. Choose Open beside a listening port to create an SSH tunnel and visit the service in your local browser. Stop forwarding to close the tunnel.
 
@@ -193,12 +195,16 @@ Start from a personal homepage, event invitation, or product page under Website.
 
 Nisyro stores chats, library items, and settings on your device without cloud sync. **Local storage does not mean offline inference.** Your model provider receives conversation context, including file contents and tool results the agent uses. Search services receive queries, and connectors send tool arguments to their services. **MinerU receives the original PDF or Office file when you request parsing.** Previewing a document in the app is a separate action.
 
-| Session mode     | What to expect                                                                                                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Plan mode        | Investigate and propose a plan. Approving the plan switches to Auto-approve.                                                                                                          |
-| Ask for approval | Confirm network access, connector calls, and actions that make changes individually.                                                                                                  |
-| Auto-approve     | Allow reads, network access, new files and edits inside the working directory, connectors, and in-app actions. Deletions and edits outside the working directory still need approval. |
-| Full access      | Confirm before enabling. Commands run with your local or SSH account permissions.                                                                                                     |
+| Session mode     | What to expect                                                                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plan mode        | Investigate and propose a plan. Approving the plan switches to Auto-approve.                                                                                                            |
+| Ask for approval | Routine inspection commands and saved grants run directly. Review other commands, web and connector requests, and changes on a card.                                                    |
+| Auto-approve     | Local rules handle routine reads and workspace edits. The current model checks other eligible commands and connector calls. Sensitive actions and inconclusive checks come back to you. |
+| Full access      | Confirm before enabling. Commands run with your local or SSH account permissions. Destructive operations against filesystem roots remain blocked.                                       |
+
+Use **Always allow** on eligible cards to remember a choice for the session or project. Session grants expire when the app exits. Review or revoke grants in the permissions menu. A request to widen the sandbox applies to one run only.
+
+Automatic checks may send your latest request and the proposed action to your selected model provider and consume tokens. The checker receives no tools, attachments or tool history.
 
 Restricted modes limit writes but do not isolate all reads or network access. Protect backups of the application data directory: it contains chat history, attachments, and service settings. Search API keys and custom headers reside in the local database. See the [privacy terms](docs/privacy.md) for service-specific data flows and the [security policy](SECURITY.md) for private reports.
 

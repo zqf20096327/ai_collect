@@ -59,7 +59,7 @@ try {
 }
 ```
 
-- `model` is either model settings like the ones above or your own `LlmClient`. Any OpenAI-style Chat Completions endpoint with streaming and tool calls works; `compatPresets` covers the differences between providers.
+- `model` is either model settings like the ones above or your own `LlmClient`. Any OpenAI-style Chat Completions endpoint with streaming and tool calls works; `compatPresets` covers the differences between providers. You define the agent in code: the library reads no provider variables and no config file (that is what [Sakura Code](code/README.md), the program, does).
 - The default agent has the `read`, `write`, `edit` and `bash` tools, loads `AGENTS.md`, compacts the conversation when the context fills and recovers from replies that were cut off or came back empty.
 - Give it a `sessionFile` to keep the conversation on disk; to resume, create an agent with the same file and call `agent.run()` without a prompt.
 - Always call `agent.close()`. It stops commands still running in the background, releases the session file and closes the environment.
@@ -127,6 +127,10 @@ const agent = await createAgent({
 - With `reviewPlugin` installed, every sub-agent's tool calls are reviewed too, and `redaction` carries over the same way. Nothing is reimplemented, and the `agents` plugin does not import the `review` plugin.
 - By default a sub-agent does not inherit `agents`, `limits`, `context` and `tools`; set `subAgents.notInherited` to choose that list yourself.
 - A sub-agent receives the parent's plugin objects, not copies, so a plugin that keeps state shares it between parent and sub-agents.
+- What sub-agents spend counts in the parent's `usage()` and against its token and cost limits. A time limit also stops the sub-agent the parent waits for. `agent.close()` stops them all.
+- Each sub-agent has a shell of its own: its commands run beside the agent's, and `cd` and `export` stay on their side. Files, the sandbox and the review are the same.
+- The agent can write to a sub-agent at any time (`delegate` with `to`): one that is working reads it before its next step. A sub-agent answers only by ending, also when it has a question; the agent then continues the same one.
+- The report of a background sub-agent comes to the agent when it ends. It is a claim: the agent should check what matters.
 
 ## Architecture
 

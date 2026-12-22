@@ -441,7 +441,7 @@ solid = meshioplusplus.fit_cad(fit, "part_cad.step")         # trimmed and check
 meshioplusplus.fit_cad(meshioplusplus.read("bracket.stl"), "bracket.step")  # raw skin, one face per surface
 ```
 
-**`meshioplusplus.face_support(solid, scan)`** says how much of each face of a fitted solid the scan supports (measured, partial or inferred, `repair`'s fills counting as unmeasured), **`fit_cad_iterate(scan)`** segments, fits and builds in rounds towards a target share within tolerance, re-segmenting the worst faces finer, and **`constrain_primitives(skin)`** relates fitted primitives under control (forced and forbidden relations, tolerances, a report of every relation with its residual). See [closing the CAD loop](doc/fit_cad_loop.md) and [constraining primitives](doc/constrain_primitives.md). **`profile_solid(sketch, features)`** extrudes or revolves a `fit_curves` sketch into a solid and fillets, chamfers or shells it, through OpenCASCADE, written as STEP ([profile solids](doc/profile_solid.md)).
+**`meshioplusplus.face_support(solid, scan)`** says how much of each face of a fitted solid the scan supports (measured, partial or inferred, `repair`'s fills counting as unmeasured), **`fit_cad_iterate(scan)`** segments, fits and builds in rounds towards a target share within tolerance, re-segmenting the worst faces finer, and **`constrain_primitives(skin)`** relates fitted primitives under control (forced and forbidden relations, tolerances, a report of every relation with its residual). See [closing the CAD loop](doc/fit_cad_loop.md) and [constraining primitives](doc/constrain_primitives.md). **`recognize_holes(skin, solid)`** reads the drilled holes off a fitted skin (through, blind, counterbore, or unclassified with a reason) and the rectangular grids and bolt circles they make, with dimensions, empty sites and outliers; the desktop application rebuilds a plate from an edited pattern. See [recognising holes](doc/recognize_holes.md). **`profile_solid(sketch, features)`** extrudes or revolves a `fit_curves` sketch into a solid and fillets, chamfers or shells it, through OpenCASCADE, written as STEP ([profile solids](doc/profile_solid.md)).
 
 <!--pytest-codeblocks:skip-->
 
@@ -686,6 +686,10 @@ Pieces keep the input's block structure 1:1, so they recombine into the input: e
 out = meshioplusplus.geodesic_distance(skin, "inlet")   # the points of a region
 d = out.point_data["geodesic:distance"]
 ```
+
+#### Intrinsic Delaunay triangulation
+
+**`meshioplusplus.intrinsic_delaunay(mesh)`** returns the cotangent Laplacian and lumped mass of a triangle surface over its intrinsic Delaunay triangulation: edges are flipped in the metric of their lengths alone, so needle and cap triangles leave no negative weight on an interior edge while no point moves. `mesh_operator`, `geodesic_distance`, `laplacian_eigenmodes` and `spectral_descriptors` take it as `intrinsic_delaunay=True`. C++ core only, on every binding. See `doc/intrinsic_delaunay.md`.
 
 #### Streamlines
 
@@ -970,12 +974,4 @@ Three methods. **Laplacian** (`x <- x + lambda*L(x)`, the edge-neighbour centroi
 relaxed = meshioplusplus.smooth(mesh)                          # 10 Taubin iterations
 harder = meshioplusplus.smooth(mesh, iterations=40)            # shrink-free even so
 lap = meshioplusplus.smooth(mesh, method="laplacian", lambda_=0.4)  # note the underscore
-odt = meshioplusplus.smooth(tet_mesh, method="odt", iterations=10)  # tet-only, C++-core only
-out, report = meshioplusplus.smooth(mesh, return_report=True)  # nodes moved, max displacement
-```
-
-`lambda_` carries a trailing underscore because `lambda` is a Python keyword, and a negative value means "this method's own default" (0.5 Laplacian, 0.33 Taubin). Point and cell counts, connectivity, `cell_data`, `field_data`, `point_data` values and the points array's dtype all come through unchanged, and output is byte-identical across mesh backends and thread counts.
-
-#### Field transfer (interpolation)
-
-**`meshioplusplus.interpolate`** samples a **source** mesh's data arrays onto a **target** mesh — the first cross-mesh operation that transfers data (diff compares, merge concatenates). The result is a copy of the target, its own geometry/data/sets preserved exactly, with the requested source arrays sampled on: source `point_data` at the t
+odt = meshioplusplus.smooth(tet_mesh, method="odt", ite

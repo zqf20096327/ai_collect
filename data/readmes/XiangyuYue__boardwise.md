@@ -44,17 +44,42 @@ subcircuit, move a functional block.
 pick-and-place and BOM together. (There is no netlist export command;
 the netlist is read internally for review, not written out as a file.)
 
-**Draw.** You state the circuit intent — a divider, an RC low-pass, an
-LDO; parts, values, which pin joins which net — and the drawing
-compiler turns it into a sheet a human can read: where parts sit, how
-wires run, where text goes so it doesn't sit on a wire. Wrong
-connectivity, not enough room, a conflict with your locked placement —
-it refuses rather than hand you a bad drawing. It compiles offline, and
-it can also land into the open editor itself — placement, pin readback
-before any wire, save, and a render of the result. Several modules
-compose onto one page: what is already on the page becomes keep-outs,
-your locked placements are honoured, every rail gets a flag, and one
-`draw discard` takes a landed page back off.
+**Draw.** You or your agent check the parts, values and pin connections,
+then decide how to group the circuit by function, which path the reader
+should follow and where the supporting parts belong. The compiler uses
+those instructions to place parts, route wires and check an offline draft.
+It can reject a draft for wiring errors, lack of space or conflicts with
+locked positions. Check the result pin by pin and read the rendered sheet.
+
+With your permission, Boardwise can also place parts in the open editor,
+read back pins before wiring, save and render the result. Multiple modules
+can share a page. Existing objects act as keep-outs, locked positions stay
+fixed and power rails use flags. Use `draw discard` to undo the page placement.
+
+### Try an offline power review
+
+From the repository root, install the current source with `python -m pip install -e .`
+in a virtual environment. This example uses the bundled parts library and needs
+no editor or connector. Run either command independently.
+
+```bash
+boardwise review reviewsets/injected/ldo-no-headroom.epro2
+boardwise checkup --file reviewsets/injected/ldo-no-headroom.epro2 --out outputs/review/ldo-demo
+```
+
+**Expect exit code `1` from both commands.** The sample ties regulator U5's input
+and output to the same 3.3 V rail. The `path-ldo-dropout` rule reports **0 mV**
+of headroom where the regulator needs **400 mV**.
+
+`review` prints the finding. `checkup` also writes `report.md` and `report.json`
+under `outputs/review/ldo-demo`. In `power_paths.boards[]`, follow `paths` from
+`U5.5` to `U1.16`, then read `questions`. The wiring identifies the load, but
+the engineer still needs to confirm its operating mode (`Boardwise.SupplyMode`).
+
+For your own project, replace the sample path and choose a fresh output directory.
+See the [power review guide (Chinese)](tasks/l4_usage.md) for operating conditions,
+missing evidence and the limits of the estimates. Verify startup, protection
+and temperature on hardware before sign-off.
 
 ### Try an offline power review
 
@@ -344,13 +369,35 @@ boardwise checkup
 **导出。** 一条 `export-fab` 同时出 Gerber、坐标文件和 BOM 三样。
 （网表没有单独的导出命令；它在内部读取供审查，不落文件。）
 
-**画图。** 你写电路意图——分压、RC 低通、LDO，器件、参数、哪个脚接
-哪个网——画法编译器负责把它变成一张能给人看的图：器件怎么摆、线怎么
-走、字放哪不压线。接法错、空间不够、和你的锁定冲突，它宁可拒绝也不交
-出一张烂图。离线出图之外，它已经能直接落进开着的编辑器——放件、
-拉线前先回读引脚、保存、再出一张渲染图。多个模块能组合进同一页：
-页上已有的图元自动变成禁布区、你锁定的位置被尊重、每条电源轨都有
-旗标，一条 `draw discard` 能把落好的整页撤下来。
+**画图。** 你或 Agent 先核对器件、参数和引脚连接，再按功能分组，确定读图时要顺着哪条主链走、
+每个附件跟着哪个器件。编译器按这些意图放件、布线、检查，生成离线首稿。接线错误、空间不足或与锁定位置冲突时，
+编译器可以拒绝出图。出图后仍要逐脚核对，并看渲染图能否读懂电路。
+
+经你授权，Boardwise 也可以在已打开的编辑器里放件，拉线前先回读引脚，保存后再渲染。
+多个模块可以共用一页，已有图元作为禁布区，锁定位置保持不动，电源轨用旗标表示。
+一条 `draw discard` 能把落好的整页撤下来。
+
+### 试跑离线供电审查
+
+在仓库根目录激活虚拟环境，用 `python -m pip install -e .` 安装当前源码。
+样例使用仓库自带的器件库，无需打开编辑器或连接扩展。下面两条命令可以单独运行。
+
+```bash
+boardwise review reviewsets/injected/ldo-no-headroom.epro2
+boardwise checkup --file reviewsets/injected/ldo-no-headroom.epro2 --out outputs/review/ldo-demo
+```
+
+**两条命令都应返回 `1`。** 样例故意把稳压器 U5 的输入和输出接在同一条 3.3 V
+电源轨上。`path-ldo-dropout` 报出输入输出压差只有 **0 mV**，而这颗稳压器需要 **400 mV**。
+
+`review` 在终端列出问题。`checkup` 还会在 `outputs/review/ldo-demo` 下生成
+`report.md` 和 `report.json`。在 JSON 的 `power_paths.boards[]` 中，先看 `paths`
+里从 `U5.5` 到 `U1.16` 的通路，再看 `questions`。接线能确认 U1 的供电脚，
+但要判断它在该工况下需要多大电流，仍需工程师确认工作模式 `Boardwise.SupplyMode`。
+
+审自己的板时，替换样例路径并指定新的输出目录。工况怎么填、缺证项怎么核对、
+估算有哪些限制，见[供电与功能联合审查指南](tasks/l4_usage.md)。上电时序、保护动作
+和温升仍需实板验证。
 
 ### 试跑离线供电审查
 

@@ -8,8 +8,8 @@
 by [**Daniel Uzcategui**](https://doctoradoia.cl/cuerpo-academico/daniel-uzcategui/), PhD in Physics
 
 [![Status: in progress](https://img.shields.io/badge/status-course_in_progress-e8a33d)](#about)
-[![Lectures](https://img.shields.io/badge/lectures-10-2b6cb0)](#course-map)
-[![Pages](https://img.shields.io/badge/handwritten_pages-280-805ad5)](#course-map)
+[![Lectures](https://img.shields.io/badge/lectures-11-2b6cb0)](#course-map)
+[![Pages](https://img.shields.io/badge/handwritten_pages-309-805ad5)](#course-map)
 [![Notebooks](https://img.shields.io/badge/notebooks-9-f37626?logo=jupyter&logoColor=white)](#code)
 [![PyMC](https://img.shields.io/badge/PyMC-6-1f4e79)](https://www.pymc.io/)
 [![JAX](https://img.shields.io/badge/JAX-inference_from_scratch-a855f7)](#code)
@@ -56,9 +56,10 @@ hierarchical models.
 | 7 | **Gaussian Processes** | Bayesian linear regression, GP prior and posterior, prediction at new inputs, kernels | [PDF](lecture07_gaussian_processes/lecture07_gaussian_processes.pdf) · 17 pp · [typeset](lecture07_gaussian_processes/lecture07_gaussian_processes_typeset.pdf) | [1 notebook](lecture07_gaussian_processes/code) |
 | 8 | **Markov Chain Monte Carlo** | sampling instead of integrating, Metropolis–Hastings and detailed balance, Hamiltonian Monte Carlo, leapfrog, Gelman–Rubin R̂ | [PDF](lecture08_mcmc/lecture08_mcmc.pdf) · 20 pp · [typeset](lecture08_mcmc/lecture08_mcmc_typeset.pdf) | [3 notebooks](lecture08_mcmc/code) |
 | 9 | **Variational Inference** | KL divergence, ELBO via Jensen, mean-field VI, ADVI, score-function gradients | [PDF](lecture09_variational_inference/lecture09_variational_inference.pdf) · 11 pp · [typeset](lecture09_variational_inference/lecture09_variational_inference_typeset.pdf) | [1 notebook](lecture09_variational_inference/code) |
-| 10 | **Hierarchical Models** | complete, no and partial pooling, plate diagrams, the eight-schools model | [PDF](lecture10_hierarchical_models/lecture10_hierarchical_models.pdf) · 10 pp | [1 notebook](lecture10_hierarchical_models/code) |
+| 10 | **Hierarchical Models** | complete, no and partial pooling, plate diagrams, the eight-schools model, leave-one-out model selection | [PDF](lecture10_hierarchical_models/lecture10_hierarchical_models.pdf) · 14 pp · [typeset](lecture10_hierarchical_models/lecture10_hierarchical_models_typeset.pdf) | [1 notebook](lecture10_hierarchical_models/code) |
+| 11 | **Probabilistic Graphical Models** | chain rule factorization, Bayesian networks, the Markov condition, d-separation, Markov blankets, Markov random fields, variable elimination | [PDF](lecture11_pgms/lecture11_pgms.pdf) · 25 pp · [typeset](lecture11_pgms/lecture11_pgms_typeset.pdf) · [d-separation slides](lecture11_pgms/slides/d_separation.pdf) | — |
 
-Lectures 1–9 also have a typeset LaTeX version, with its source in each folder's `latex/`. Each lecture folder has its own README with a short outline and a description of its notebooks.
+All lectures also have a typeset LaTeX version, with its source in each folder's `latex/`. Each lecture folder has its own README with a short outline and a description of its notebooks.
 
 ## How the lectures connect
 
@@ -74,6 +75,7 @@ flowchart LR
     L5 -->|non-conjugate posteriors| L9[9 · Variational Inference]
     L8 --> L10[10 · Hierarchical Models]
     L9 --> L10
+    L10 -->|plate diagrams| L11[11 · Graphical Models]
 ```
 
 ## Code
@@ -110,7 +112,7 @@ Or with pip: `pip install -r requirements.txt`.
 bayesian-modelling-notes/
 ├── lecture01_set_theory/
 │   ├── lecture01_set_theory.pdf      # handwritten notes
-│   ├── lecture01_set_theory_typeset.pdf  # typeset version (Lectures 1–9)
+│   ├── lecture01_set_theory_typeset.pdf  # typeset version
 │   ├── latex/                        # LaTeX source of the typeset version
 │   └── README.md                     # outline of the lecture
 ├── ...

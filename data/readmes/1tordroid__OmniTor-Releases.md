@@ -1,36 +1,122 @@
 <p align="center">
-  <img src="screenshots/omnitor-icon-192.webp" width="96" height="96" alt="OmniTor icon">
+  <img src="screenshots/omnitor-icon-192.webp" width="96" height="96" alt="OmniTor logo">
 </p>
 
 <h1 align="center">OmniTor</h1>
 
-<p align="center"><img alt="Downloads" src="https://img.shields.io/github/downloads/1tordroid/OmniTor-Releases/total?label=downloads"> <img alt="Latest" src="https://img.shields.io/github/v/release/1tordroid/OmniTor-Releases?label=version"></p>
-
-<p align="center"><b>The first all-in-one AI app for Android.</b><br>
-Connect Claude, ChatGPT, Gemini, Grok and 390+ more, merge them into one, and let the Assistant do the work.<br>
-Official OmniTor, an OmniRoute client fork for Android: one OpenAI-compatible address for every app.</p>
+<p align="center">
+  <b>Claude, ChatGPT, Gemini, Grok and 390+ AIs in one free Android app.</b><br>
+  Full on-device OmniRoute AI gateway, 99% quota failover, an Assistant that acts, and on-phone app building — no PC, no server, no monthly fee.
+</p>
 
 <p align="center">
-  <a href="https://github.com/1tordroid/OmniTor-Releases/releases/latest"><b>Download the latest APK</b></a> ·
+  <a href="https://github.com/1tordroid/OmniTor-Releases/releases/tag/v2.2.4"><img src="https://img.shields.io/badge/release-v2.2.4%20stable-e8b84a?style=flat&labelColor=15181e" alt="Release: v2.2.4 stable"></a>
+  <a href="https://github.com/1tordroid/OmniTor-Releases/releases/download/v2.2.4/OmniTor-2.2.4.apk"><img src="https://img.shields.io/badge/Android-15%2B%20%C2%B7%20arm64--v8a-5fd38d?style=flat&labelColor=15181e" alt="Android 15+ arm64-v8a"></a>
+  <a href="https://github.com/1tordroid/OmniTor-Releases/releases"><img src="https://img.shields.io/github/downloads/1tordroid/OmniTor-Releases/total?label=downloads&color=17b897&labelColor=15181e" alt="Downloads"></a>
+  <a href="https://omnitor.tordroid.com/"><img src="https://img.shields.io/badge/website-omnitor.tordroid.com-29a9eb?style=flat&labelColor=15181e" alt="Website: omnitor.tordroid.com"></a>
+  <a href="https://github.com/cheaper-inference/omniroute"><img src="https://img.shields.io/badge/engine-OmniRoute%20%28MIT%29-cfffcf?style=flat&labelColor=15181e" alt="Engine: OmniRoute MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/1tordroid/OmniTor-Releases/releases/download/v2.2.4/OmniTor-2.2.4.apk"><b>Download APK (v2.2.4 · 155 MB)</b></a> ·
+  <a href="https://github.com/1tordroid/OmniTor-Releases/releases/tag/v2.2.4">Release Notes</a> ·
   <a href="https://omnitor.tordroid.com/">Website</a> ·
   <a href="GUIDE.md">Guide</a> ·
-  <a href="FEATURES.md">All features</a> ·
+  <a href="FEATURES.md">All Features</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <img src="screenshots/omnitor-v222-home.webp" width="200" alt="OmniTor 2.2.2: Home">
-  <img src="screenshots/omnitor-v222-build.webp" width="200" alt="OmniTor 2.2.2: Build">
-  <img src="screenshots/omnitor-v222-build-tools.webp" width="200" alt="OmniTor 2.2.2: Built-in Termux and build tools">
-  <img src="screenshots/omnitor-v222-game.webp" width="200" alt="Tiny Driver, the game OmniTor built from one typed line">
-  <img src="screenshots/omnitor-v222-ais.webp" width="200" alt="OmniTor 2.2.2: Your AIs">
+  <b>Made by Tordroid</b> · <a href="https://tordroid.com">tordroid.com</a> · <a href="https://github.com/1tordroid">github.com/1tordroid</a><br>
+  Official OmniTor — an Android client fork built on <a href="https://github.com/cheaper-inference/omniroute">OmniRoute</a> (MIT): one OpenAI-compatible address (<code>http://127.0.0.1:20128/v1</code>) for every app on your phone.
 </p>
+
+---
+
+## Download
+
+Direct APK download from GitHub Releases (tracks download counts and verifies cleanly).
+
+| Version | File | Size | Requirements | SHA-256 |
+|---|---|---|---|---|
+| **v2.2.4 (Stable)** | [`OmniTor-2.2.4.apk`](https://github.com/1tordroid/OmniTor-Releases/releases/download/v2.2.4/OmniTor-2.2.4.apk) | 155 MB | Android 15+, 64-bit (`arm64-v8a`) | `3123706166cc3fa401a8145d1fedc7f54d4c759fbfa53b356e423a8c80d13ce1` |
+
+Package: `com.tordroid.omnitor` · [View v2.2.4 on GitHub](https://github.com/1tordroid/OmniTor-Releases/releases/tag/v2.2.4) · [Website](https://omnitor.tordroid.com/)
+
+---
+
+## Screenshots (v2.2.4)
+
+Real screens of **OmniTor 2.2.4** captured on a OnePlus 12 (dark mode, account emails blurred), plus Tiny Driver — a playable Android game OmniTor built on a phone. Works on phones and tablets, in portrait and landscape.
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/omnitor-v224-home.webp" width="220" alt="OmniTor 2.2.4 Home: server running, live AI status with real error display, Ways to ask, and search bar"><br>
+      <b>Home</b><br><sub>Gateway status, Ways to ask &amp; live voice/search</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/omnitor-v224-build.webp" width="220" alt="OmniTor 2.2.4 Build Studio: Linux version gating, finished APK with Install and Share, targets, and prompt box"><br>
+      <b>Build Studio</b><br><sub>One-tap Android, Web, Windows &amp; Linux builds</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/omnitor-v224-build-tools.webp" width="220" alt="OmniTor 2.2.4 Build Tools: Built-in Termux On, Ubuntu 26.04 gated, and installed toolchains"><br>
+      <b>Build Tools</b><br><sub>Built-in Termux On &amp; gated Ubuntu 26.04</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/omnitor-v224-ais.webp" width="220" alt="OmniTor 2.2.4 Your AIs: Merge all AIs at 99% failover, answer order, live usage, and Sign in again"><br>
+      <b>Your AIs</b><br><sub>Merge all AIs (99% failover) &amp; answer order</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/omnitor-v224-themes.webp" width="220" alt="OmniTor 2.2.4 Settings and Appearance: 5 switchable themes including Android Dynamic, Docalto Fresh, Apple Frost, Warm Coral, and Midnight OLED"><br>
+      <b>5 Live Themes</b><br><sub>Android Dynamic, Docalto Fresh, Apple Frost &amp; more</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/omnitor-v222-game.webp" width="220" alt="Tiny Driver, the driving game OmniTor built on a phone"><br>
+      <b>Tiny Driver</b><br><sub>Playable game built by OmniTor on a phone</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## What's new in 2.2.4
+
+- **Gemini sign-in &amp; `Test now` fixed:** Gemini opens directly on the free **Google AI Studio API key** flow (recommended by upstream OmniRoute), the bundled engine restores all missing `test` routes (including `providers/[id]/test/route.js`), newly connected AIs auto-test immediately, and real error messages appear on the card instead of a bare count.
+- **ChatGPT &amp; log patches:** Includes upstream OmniRoute's stable ChatGPT `session_id` fix and request-log `session_id` header masking.
+- **Built-in Termux ON by default + full root power:** Termux is enabled out of the box and automatically uses full root access when you grant root permission.
+- **Safe Linux version gating &amp; smart delta tool updates:** Ubuntu 26.04 is never force-upgraded automatically; toolchains support Start, Pause, Cancel, Delete, and shared package savings.
+- **Built Apps Vault:** Every app you build is saved to a dedicated vault so deleting a chat never deletes your built APKs or outputs.
+- **5 switchable themes + Global Search:** Pick **Android Dynamic** (default), **Docalto Fresh**, **Apple Frost**, **Warm Coral**, or **Midnight OLED** in **Settings → Appearance**, with System / Light / Dark mode and unified search.
+
+---
+
+## Start here — what OmniTor gives you
+
+| What you want to do | How OmniTor handles it |
+|---|---|
+| **Use all your AIs as one model** | **Merge all AIs** exposes one OpenAI-compatible model (`omnitor`) at `http://127.0.0.1:20128/v1`. Pin accounts in order; at **99% quota** the next takes over mid-task with a chat handoff. |
+| **Connect without an API key** | Sign in with your own Claude, ChatGPT, Grok, DeepSeek, Copilot, Perplexity, Kimi, HuggingChat or Poe account — or paste an API key for Gemini and 390+ providers. |
+| **Let an Assistant do real work** | Speak or type in English, Hindi or Hinglish. It runs deep research, compares AIs side by side, lets **two AIs debate**, edits photos/videos on the phone, controls apps (with confirmation), and supports MCP servers. |
+| **Build real apps on your phone** | Built-in **Termux** + **Ubuntu 26.04** toolchains for Android (`.apk`/`.aab`), Websites, Windows `.exe`, Linux binaries, and CLI tools — saved safely in **Built Apps Vault**. |
+| **Repair damaged media before AI reads it** | **OmniRescue** repairs truncated photos and broken videos into a working copy without touching the original file. |
+
+---
+
+## Built for unrooted &amp; rooted phones
+
+- **No root required:** Everything — the OmniRoute gateway, Merge all AIs, Assistant, voice call, media editing, built-in Termux, and Ubuntu 26.04 build toolchains — works out of the box on stock unrooted Android 15+ phones.
+- **Rooted phones (optional):** If your phone is rooted (e.g. KernelSU / Magisk) and you grant root permission to OmniTor, built-in Termux, Linux, and root-capable tools automatically run with full root power.
+
+---
 
 ## Only in OmniTor
 
 Things no on-device chat app, AI company app or PC gateway does today, checked against what they publicly offer:
 
-- **Gateway, sign-in and Assistant on one phone.** A full OmniRoute AI gateway, sign-in with your own Claude, ChatGPT, Gemini and Grok accounts (no API key), and an Assistant that acts. No PC, no server.
+- **Gateway, sign-in and Assistant on one phone.** A full OmniRoute AI gateway, sign-in with your own Claude, ChatGPT, Gemini and Grok accounts (no API key required for web sign-in), and an Assistant that acts. No PC, no server.
 - **Two of your AIs talk to each other.** Gemini and ChatGPT (or any two you connect) take turns in a debate, review or brainstorm.
 - **Merge all, on the phone.** One model name for every AI and account. At 99% quota the next takes over mid-task with a summary of the chat.
 - **Photo → video with no AI quota.** The Assistant makes a short video from a photo right on the phone, free and unlimited.
@@ -41,32 +127,7 @@ Things no on-device chat app, AI company app or PC gateway does today, checked a
 - **The Assistant uses your phone like you do.** It opens apps, reads the screen, taps and types, and asks before anything that sends, pays, deletes or calls.
 - **Damaged files, repaired before the AI reads them.** A cut-off photo or a broken video becomes a working copy; the original is never touched.
 
-## What it does
-
-- **One AI gateway on your phone.** A full OmniRoute server runs on the phone at `http://127.0.0.1:20128/v1`. Any app that speaks the OpenAI API can use it. No PC, no cloud, no monthly fee.
-- **Connect any AI your way.** Sign in with the account you already pay for, or paste an API key. Your password goes only to the AI company.
-- **Sign in with your website account, no API key.** Free plans work. ChatGPT, Gemini, Claude, Grok, DeepSeek, Microsoft Copilot, Perplexity, Kimi, HuggingChat and Poe: on the Dashboard, tap **Connect**, then **Or sign in with your website account**. The site's own Google, Microsoft and Apple buttons work there. Several accounts of each join Merge all.
-- **Merge all AIs and accounts.** One model name, `omnitor`, for all of them. Several accounts of the same AI work too (for example 3 Claude and 2 Gemini), each with its own place. Pin them as 1, 2, 3 in any order; at 99% quota the next one takes over mid-task and gets a summary of the chat, so the work carries on.
-- **An Assistant that does things.** It always uses Merge all, so a long job keeps going when one account runs out. Talk (in-app voice typing with a live bar, no Google popup) or type in English, Hindi or Hinglish, in any mix. It starts the server, merges and tests your AIs, signs into sites with your saved logins, downloads files and videos, reads your GitHub repos, installs plugins and runs real coding jobs. MCP connectors are supported. It remembers lasting facts about you, checks news, prices and versions on the web before answering, and keeps a checklist for multi-step jobs.
-- **Voice call.** Tap the phone icon in the Assistant and talk. It answers out loud, then listens again; tap while it speaks to cut in. Leave the app and the call keeps going; its notification shows what OmniTor is doing.
-- **Phone control.** The Assistant opens apps, reads the screen, taps, types and scrolls for you. It asks before anything that sends, pays, deletes or calls, and never types passwords.
-- **Search everything.** One box with filter chips finds chats, messages, settings, tools, AIs, tasks, memory and files.
-- **Reads almost any file up to 50 MB** (PDF, Word, Excel, PowerPoint, e-books, code, video, audio, zip) and makes PDF, Word, Excel and PowerPoint files. A damaged photo, video or audio file is repaired first: the working copy goes to Download/OmniTor Rescued, missing parts of a photo can be filled by your own image AI, and Settings → Rescued files lists every repair with its report.
-- **Pictures and videos from text** with your strongest AI, or with two or three AIs at once to keep the best. **Audio overview** makes a two-voice spoken summary on the phone, with no AI quota.
-- **Projects, Study mode, Translator, your own personas, chat import** from ChatGPT and Claude, a preview for web pages the AI writes, and replies that finish in the background.
-- **Research and compare.** Deep research writes a report with sources from many web pages, and web answers cite sources [1] [2]. **Compare all my AIs** shows each AI's answer side by side, and **Two AIs talk** lets two of your AIs (for example Gemini and ChatGPT) take turns in a debate, review or brainstorm.
-- **Scheduled tasks.** For example "every day at 08:00 give me the news". The result arrives as a notification and a new chat.
-- **Your phone's assistant.** Long-press the power button to talk to OmniTor (Settings → Phone assistant). Quick-settings tile, app-icon shortcuts, Share to OmniTor and Ask OmniTor on selected text.
-- **Phone actions.** Alarms and timers (OmniTor rings itself if the phone has no clock app), flashlight, music, battery, calendar, SMS, email and calls by contact name, maps, navigation, apps and the Wi-Fi, Bluetooth and volume panels. Calls, SMS and email open for you to confirm; nothing is sent by itself.
-- **Home-screen widgets:** Ask, Talk, Photo, Video and File, plus a 1×1 Talk button.
-- **Safe accounts.** Paced requests, ban-sign detection and a 99% quota stop help keep your AI accounts in good standing.
-- **OmniTor AI, your own AI on the phone: withdrawn for now, coming back.** Offline chat, offline photo and video generation, offline AI photo to video and offline build-tool support were withdrawn on 5 December 2026 (1.16.0) because they ran on the phone's processor only and were too slow. They come back in a later update once they are fast and reliable. [What it did and why it was withdrawn](#omnitor-ai-on-the-phone-withdrawn-for-now).
-- **Photos and videos.** Quick edits on the phone, photo → video on the phone with no AI quota, a sharp photo from any video, or use your AI accounts to enhance, restyle and turn a photo into a video.
-- **One typed line, a real app.** "Make a driving game for a child" became an APK that installs, opens and plays, in 12 minutes and without a PC.
-- **Build on the phone.** One-tap toolchains for Android, iOS, Windows, Linux, macOS and media editing, plus **Coding languages**: Python, Kotlin, Java, C/C++, Go, Rust, Zig, .NET, Bun, Deno, PHP, Ruby and Lua, all newest versions.
-- **Dashboard tab.** Today's answers by the hour and your AIs in merge order. Details show today's requests, success %, tokens and cost, every account's live quota (5-hour and weekly, % left, reset time) and the latest requests. The full dashboard for providers, keys, usage and combos is one tap away.
-
-See every feature in [FEATURES.md](FEATURES.md).
+---
 
 ## OmniTor AI on the phone: withdrawn for now
 
@@ -77,16 +138,9 @@ See every feature in [FEATURES.md](FEATURES.md).
 > - **When it comes back:** in a later update, once it is fast and reliable. There is no date yet; What's new in the app will say when it is back.
 > - **Until then:** the Assistant and Builder use the online AIs you connect. In the app these features are greyed out as Coming soon, and models you downloaded can be deleted in Settings → OmniTor AI to free space.
 
-**What OmniTor AI did before it was withdrawn (versions 1.14.0 to 1.15.1):**
-- Offline, uncensored chat with no internet, account, quota or monthly bill: OmniTor AI Mini (4B, 2.5 GB), Max (8B, 5 GB), Pro (14B, 9 GB) and Ultra (35B).
-- More uncensored models: Gemma 3 12B and Gemma 3n (Google), Mistral Nemo 12B, DeepSeek R1 14B, Dolphin 3 8B and Llama 3.1 8B (Meta).
-- Sat last in Merge all and answered when every online AI was out of quota. The Assistant worked offline out of the box.
-- Picked the right model for the phone's RAM, marked bigger ones Experimental and went back to the recommended one by itself if one crashed.
-- The engine shipped inside the app, tuned for the phone's AI instructions (about 5x faster in 1.15.1): Max loaded in about 2 seconds and answered at about 10 words a second.
-- Every app on the phone could use it at `http://127.0.0.1:20128/v1`; model downloads had Pause, Resume and Cancel.
-- Uncensored offline photo generation and offline video were being built when it was withdrawn.
-
 Built on Qwen3 (Alibaba, Apache-2.0), uncensored by huihui-ai, GGUF by mradermacher, engine llama.cpp (MIT).
+
+---
 
 ## How OmniTor compares
 
@@ -123,22 +177,20 @@ OmniTor is the first all-in-one AI app of its kind: a full AI gateway, your own 
 
 <sub>Based on what these apps publicly offer as of December 2026. Names are examples of each kind of app.</sub>
 
-
+---
 
 ## Install
 
-1. Download `OmniTor-<version>.apk` from the [latest release](https://github.com/1tordroid/OmniTor-Releases/releases/latest) or from [omnitor.tordroid.com](https://omnitor.tordroid.com/).
-2. Open it and allow installs from your browser or file manager if Android asks.
+1. Download [`OmniTor-2.2.4.apk`](https://github.com/1tordroid/OmniTor-Releases/releases/download/v2.2.4/OmniTor-2.2.4.apk) from the [v2.2.4 release](https://github.com/1tordroid/OmniTor-Releases/releases/tag/v2.2.4) or from [omnitor.tordroid.com](https://omnitor.tordroid.com/).
+2. Open the APK and allow installs from your browser or file manager if Android asks.
 3. Open OmniTor. The first start unpacks the server (about a minute), then it runs by itself.
 4. Tap **Connect**, pick an AI and sign in or paste a key.
 
-Works on phones and tablets, in portrait and landscape.
+Works on phones and tablets, in portrait and landscape. Coming from v1.12.7 or v1.12.8? Uninstall the old app once first. Every newer version updates cleanly over the top.
 
-Coming from v1.12.7 or v1.12.8? Uninstall the old app once first. Every newer version updates over the top.
+**Needs:** Android 15 or newer, 64-bit (`arm64-v8a`) only; there is no 32-bit version. The build tools need a few GB of free storage. **Tested on:** v2.2.4 on OnePlus 12 (DerpFest 17); earlier versions also on OnePlus 15.
 
-**Needs:** Android 15 or newer, 64-bit (ARM64) only; there is no 32-bit version. Any such phone works; the build tools need a few GB free. (12 GB RAM, a Snapdragon 8 Gen 3 or newer and 512 GB storage were recommended for the offline OmniTor AI, which is withdrawn for now; that advice applies again when it comes back.) Tested on: 2.2.2 on OP12; earlier versions also on OP15.
-
-New to it? Read the [Guide](GUIDE.md).
+New to OmniTor? Read the [Guide](GUIDE.md) or browse [All Features](FEATURES.md).
 
 ## Updates
 
@@ -152,7 +204,7 @@ Read the [privacy page](https://omnitor.tordroid.com/privacy/) and the [terms](h
 
 ## Credits
 
-Made by [Tordroid](https://github.com/1tordroid) · Website: [omnitor.tordroid.com](https://omnitor.tordroid.com/)
+Made by [Tordroid](https://github.com/1tordroid) · Website: [omnitor.tordroid.com](https://omnitor.tordroid.com/)  
 Gateway engine: [OmniRoute](https://github.com/cheaper-inference/omniroute) (MIT).
 
 © 1tordroid (Tordroid Universal Labs). Free to use.

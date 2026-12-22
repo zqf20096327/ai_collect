@@ -4,7 +4,7 @@ Coding agents forget. A new session does not know what you decided yesterday. It
 already happened and asks you the same question again. Compound keeps your goals, decisions, work
 and evidence in local files, so the next session starts from what is already known.
 
-**Status: public alpha, version 0.1.4.** One user, one machine, plain files. Compound works with
+**Status: public alpha, version 0.1.5.** One user, one machine, plain files. Compound works with
 Claude Code, Codex, OpenCode and oh-my-pi. Compound does not yet prove that your later work got easier.
 
 ## Install (one line; macOS on Apple chips, Linux on x86-64; not Windows)
@@ -57,6 +57,8 @@ Compound sends nothing anywhere; what it keeps is in `~/.compound`. The agent re
 and notes into the chat, and the chat goes to the agent's company as always.
 
 - `compound receipt last` shows what the last session did.
+- `compound orient --harness claude-code --brief`, run in a project folder, shows what the next
+  session there is told at its start: your rules and the newest handoff.
 - `compound init --check` checks the setup again. It changes nothing, and exits 1 if something still
   needs `compound init`.
 - `compound hook uninstall --harness claude-code` removes Compound's hooks and leaves the rest of
@@ -84,7 +86,8 @@ installed.
 4. **Session end.** Compound writes a receipt: what changed, and where the transcript is. The
    session start asks the agent to save a handoff before it stops: what was decided and what is
    left to do. The next session in the same folder is shown the newest handoff when the start text
-   has room. `compound orient --brief` and `compound handoff show` print it at any time. Unattended
+   has room. `compound handoff show` prints it at any time, and
+   `compound orient --harness claude-code --brief` prints the whole start text. Unattended
    (enforced) sessions do not get it at session start.
 
 Nothing becomes a shared fact on a model's word alone. As `compound init` installs it, Compound never
@@ -93,9 +96,14 @@ asks for your approval before an action: your harness's own permission settings 
 ## Day to day
 
 - Work in your harness as usual. Give the agent one goal and its limits.
+- To keep a decision for later sessions, ask the agent to record it, or record it yourself:
+  `compound handoff write --decided "Tasks stay in one JSON file"` keeps it for this folder, and
+  `compound rules add --section "Already decided" "<one line>"` keeps it for every project. The
+  next session is shown both at its start.
 - For a job that spans sessions, ask the agent to track it as a Compound work item.
 - `compound workbench` shows open and finished work.
-- `compound doctor` checks the setup, including harnesses that are installed but not wired.
+- `compound init --check` is the short setup check. `compound doctor` is the long report: it also
+  checks harnesses that are installed but not wired.
   `compound home doctor` checks the Compound home.
 - `compound home backup` saves your Compound home to one archive. Restore and upgrades are in
   [Recovery](docs/operations/recovery.md).

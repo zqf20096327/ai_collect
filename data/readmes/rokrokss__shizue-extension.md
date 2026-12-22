@@ -36,6 +36,7 @@ Shizue provides a free, open-source alternative to commercial services (e.g., [S
 ### 💬 AI Chat Sidebar:
   - Quickly launch the sidebar using a keyboard shortcut (default: Ctrl/Cmd+Shift+E) to interact with LLMs via a side panel for queries, brainstorming, or information retrieval without navigating away from the current page.
   - Attach pages, open tabs, images, PDFs, and Word, Excel, PowerPoint, HWPX, and EPUB files.
+  - Answers about attached pages and PDFs show where each part comes from: a button finds the line on the page, or opens the PDF at that page.
   - Turn on "Find in open tabs" or "Search history" in the Tools menu, and each question brings in the open tabs, past chats, and visited pages that answer it. History is searched on your computer, and you choose whether to send what it found.
   - A new chat offers to pick up recent chats whose pages are still open, and text you typed but didn't send stays in the chat box for 7 days.
 
@@ -53,6 +54,7 @@ Shizue provides a free, open-source alternative to commercial services (e.g., [S
 ### ✏️ Selection Toolbar:
   - Select text on a page and a small toolbar opens beside it. Translate, explain, summarize, or ask about what you read, with the answer in a card next to the text. Copy it, save it to memos, or continue in the side panel chat.
   - In a text field, fix the grammar with each change marked, rewrite in another tone, or translate what you wrote. Replace puts the result in the field.
+  - Right-click a text field and pick Draft a reply: Shizue reads the mail, comment or chat around the field and drafts an answer in its language. Say what to write to have it drafted again. Insert puts it at the caret, and sending is left to you.
   - Look up a name or term in the page, using only what you've read so far, so nothing ahead is given away.
   - Press Alt (Option) over text to select the word or sentence under the mouse. Choose how and where the toolbar shows, or turn it off on a site, from its menu.
 

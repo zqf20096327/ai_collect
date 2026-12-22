@@ -244,11 +244,12 @@ MCP 客户端配置见 [MCP 接入指南](docs/MCP接入指南.md)，记忆抽�
 
 ## 测试与质量门禁
 
-[GitHub Actions](.github/workflows/ci.yml) 在 main 提交与 PR 上运行五组检查；下表命令在对应子目录执行。
+[GitHub Actions](.github/workflows/ci.yml) 在 main 提交与 PR 上运行六组检查；下表命令在对应子目录执行。
 
 | 子项目 | 检查 |
 | --- | --- |
 | `kb-rag-server` | `mvn -B -ntp verify -DexcludedGroups=browser` |
+| 检索引擎适配器 | 真实 Qdrant 与 Elasticsearch 上的 `*IT` 用例，见 [主服务 README](kb-rag-server/README.md#构建与运行) |
 | `kb-rag-parser` | `pytest -q` |
 | `kb-rag-parse-java` | `mvn -B -ntp verify` |
 | `kb-rag-web` | `npm test`、`npm run lint`、`npm run build`、安装 Chromium 后 `npm run test:e2e` |
@@ -270,7 +271,7 @@ MCP 客户端配置见 [MCP 接入指南](docs/MCP接入指南.md)，记忆抽�
 
 ## 安全与许可
 
-真实密钥和口令放在已忽略的 `.env` 或部署配置中；安全问题按各子项目 `SECURITY.md` 渠道私下报告。
+真实密钥和口令放在已忽略的 `.env` 或部署配置中；安全问题按 [`SECURITY.md`](SECURITY.md) 私下报告。
 项目代码采用 [Apache-2.0](LICENSE)。Python 解析服务依赖 PyMuPDF，Java 实现使用 PDFBox；
 第三方许可分别见 [Python NOTICE](kb-rag-parser/NOTICE) 与 [Java NOTICE](kb-rag-parse-java/NOTICE)。
 

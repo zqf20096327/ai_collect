@@ -50,7 +50,7 @@ dsh plugin --profile web add dsh-composer-plus
 
 Then restart dsh. (The CLI can't install into the desktop profile; the app manages it.)
 
-> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.51.0`.
+> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.52.2`.
 
 ## Features
 
@@ -274,7 +274,7 @@ Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2` and `0.2.3-alpha.3` (web). The deskt
 - **No branch pill on a chat row:** the sidebar is not in “In one list” (in “WorkSpace” and “Workspace Tree”, no chat row shows a pill), the chat had no turn since you installed this version, its folder is not a git repository, or **Git branch on chat rows** is off. After an update, restart dsh (the Host half records the branch).
 - **Goal check says the test exited with code 127 or "not found":** dsh started from the Finder or the Dock can have a shorter PATH than your terminal, so it does not find `npm`, `pnpm` or `cargo`. Start dsh from a terminal, or set your own test command with the full path under **Goal check** → **Edit**. **Run now** shows the result at once.
 - **The goal does not close and the agent keeps working:** **Goal check** found a failing test or missing work; the row under the goal shows why (hover the result for the details). Fix the cause or the test command, or complete the goal yourself with `/goal` or the goal bar (that is not checked).
-- **Install fails right after a release:** add the version (`dsh-composer-plus@1.51.0`), see the install note above.
+- **Install fails right after a release:** add the version (`dsh-composer-plus@1.52.2`), see the install note above.
 - **Back up now says "another backup action is running":** an action runs in another dsh window or in the rescue console (they share a lock file, `.composer-plus.lock`, in the backup folder). Wait for it. If no action runs, the lock of a closed process is taken over at the next click.
 - **The rescue console says "dsh is running":** quit dsh first. If dsh is really closed, the file named in the message is left from a crash: remove it and try again.
 - **After a restore, dsh does not start or a plugin is missing:** the plugin packages of a profile must be installed again. The rescue console offers it after a restore; or run `pnpm install` in each folder under `$DSH_HOME/profiles/` that it lists. Secrets that were not in the vault (another computer) must be entered again: the console lists them.
@@ -313,7 +313,7 @@ If delivery is uncertain, check the linked chat first. The prompt may have arriv
 
 On desktop, enable Automatic queue review, filter by the project and leave the composer empty. On an eligible card assigned to you, choose “Give to the assistant” and send the unchanged draft while the two-minute grant is valid. This opens a project chat directly, without another Damon turn or approval for starting the chat. Typed commands and model tool permissions stay unchanged. The chat keeps read-only restrictions and asks for approval (ask). If the grant expires or a request fails, check the task before retrying. Tether sends the draft through normal chat.
 
-Saved lists and bare titles request review only. For a project, send `Queue: [workspaceId] title` with the workspace ID and exact title. Use `Queue: title` for an unassigned item. If two projects have the same title, specify the workspace. Ambiguous matches are skipped. Each eligible item gets at most one start attempt. Native approvals still apply. An attempt does not mean completion. Stopping review clears pending work but cannot undo work already started.
+While on, new eligible items of Damon join the queue automatically without a reminder; a batch starts up to 8 exact tasks (chat_new with branch:true for project items, subagent for unassigned ones), skipping only the own ask card of Composer Plus for the exact queue-authorized call; live-deploy-looking items stay out and still need explicit approval. For a project, send `Queue: [workspaceId] title` with the workspace ID and exact title. Use `Queue: title` for an unassigned item. If two projects have the same title, specify the workspace. Ambiguous matches are skipped. Each eligible item gets at most one start attempt. Native approvals still apply. An attempt does not mean completion. Stopping review clears pending work but cannot undo work already started.
 
 **How do I add a Changes / git diff panel to DeepSeek Harness?** Install `dsh-composer-plus`, then right sidebar → `+` → **Changes**.
 

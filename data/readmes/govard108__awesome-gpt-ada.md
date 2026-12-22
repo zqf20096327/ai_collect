@@ -1,0 +1,145 @@
+<div align="center">
+  <img src="media/banner.png" width="880" alt="Awesome GPT-Ada: an engraving of Ada Lovelace beside the Analytical Engine, its punched card feeding a glowing neural network">
+  <br>
+  <br>
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <br>
+  <br>
+</div>
+
+> Announcements, access channels, benchmarks, coverage and discussions about **GPT-Ada**, OpenAI's invite-only frontier model.
+
+OpenAI introduced GPT-Ada on December 21, 2026, as the first model of **Voyager**, a program that gives selected companies and research groups early access to unreleased models. GPT-Ada is not in ChatGPT and has no public API: approved partners reach it through Codex, the OpenAI API and partner platforms. OpenAI rates it **Critical** for cybersecurity under its Preparedness Framework, the main reason given for the gated rollout.
+
+- **Access:** invitation only, through Voyager. Private previews run in Microsoft Foundry and GitHub Copilot.
+- **Launch partners named by OpenAI:** AMD, Epic Games, Shopify, Higgsfield and Diode Computers. Press reports add Mazda and Datadog.
+- **Price:** not published. Press reports describe paid, usage-based deals, possibly with revenue sharing.
+- **Model ID, context window, release date for everyone else:** not published.
+
+> [!WARNING]
+> The model is days old and nobody outside the partner program can test it. Every benchmark below was published by OpenAI or a partner and has not been reproduced independently.
+
+> [!NOTE]
+> GPT-Ada is unrelated to OpenAI's older `ada` models, such as `text-ada-001` and `text-embedding-ada-002`. This list covers only the December 2026 model.
+
+**Legend:** 🎖️ Official, from OpenAI. 🤝 From a launch or platform partner.
+
+## Contents
+
+- [Official](#official)
+  - [Announcements](#announcements)
+  - [Safety](#safety)
+  - [Showcases](#showcases)
+  - [Videos](#videos)
+  - [Background](#background)
+- [Access](#access)
+- [Benchmarks and Leaderboards](#benchmarks-and-leaderboards)
+- [Reported Results](#reported-results)
+- [News Coverage](#news-coverage)
+- [Analysis](#analysis)
+- [Discussions](#discussions)
+
+## Official
+
+### Announcements
+
+- [Introducing OpenAI Voyager](https://openai.com/index/voyager/) 🎖️ - Launch post for the program and GPT-Ada, with results in chip design, kernels, games, robotics, engineering, forecasting and software.
+- [The next generation of game development](https://openai.com/index/next-generation-game-development/) 🎖️ - Two research-preview games built with GPT-Ada in two weeks: a CRITTERZ game and the Unreal Engine prototype Bite Size Town.
+- [GPT-Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/) 🎖️ - Physicists' work on long-standing open problems with the model.
+- [OpenAI Developer Community announcement](https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596) 🎖️ - Forum thread for questions about the launch.
+
+### Safety
+
+- [Addendum to GPT-6.3 Astra System Card: GPT-Ada](https://deploymentsafety.openai.com/gpt-ada) 🎖️ - Preparedness ratings, evaluations and safeguards: Critical for cybersecurity, High for biology, chemistry and AI self-improvement.
+- [System card PDF](https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf) 🎖️ - Same addendum as a 102-page PDF.
+
+### Showcases
+
+- [jillclimb](https://github.com/openai/jillclimb) 🎖️ - Experimental JavaScript and WebAssembly engine in safe Rust; OpenAI says it was built in two days by about 70 parallel agents. ([Browser demo](https://jillclimb.openai.chatgpt.site/))
+- [CRITTERZ game studios](https://nativeforeign.co/) 🤝 - Native Foreign, which made the CRITTERZ game with OpenAI and [Amersia](https://amersia.ai/).
+- [How jillclimb was built](https://voyager-javascript.openai.chatgpt.site/) 🎖️ - Interactive log of the conversation between the developer and the agents that built the engine.
+- [A Frontier de Sitter model in M theory](https://arxiv.org/abs/2612.30255) - Preprint by De Luca, Silverstein and Torroba behind the accelerating-universe result; the paper itself credits "a frontier OpenAI model".
+- [Hamiltonian Formulation of Chiral Lattice Gauge Theories](https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf) 🎖️ - Preprint by Nathaniel Craig on simulating the Standard Model, obtained with "extensive assistance of GPT-Ada".
+
+### Videos
+
+- [The future of game development](https://www.youtube.com/watch?v=Fe1KhJWR-UI) 🎖️ - How the two games were made.
+- [How physicists are using GPT-Ada](https://www.youtube.com/watch?v=X4SyCMN4P8Y) 🎖️ - Researchers on their results with the model.
+
+### Background
+
+_Earlier OpenAI posts that the Voyager announcement links to. They describe the same work with GPT-6.3 Astra or an unnamed "Voyager candidate model", not GPT-Ada by name._
+
+- [Advancing chip design with OpenAI models](https://openai.com/index/advancing-chip-design-with-our-models/) 🎖️ - Chip design with models, including PPA gains on AMD GPU IP and a Synopsys partnership.
+- [How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra/) 🎖️ - Source of the 9.3% simulated drag reduction on the CX-5.
+
+## Access
+
+_Every channel is a private preview. Each one reviews the use case before granting access._
+
+- [OpenAI Voyager](https://openai.com/form/voyager/) 🎖️ - Interest form for direct access through Codex and the OpenAI API; registering does not guarantee access.
+- [Microsoft Foundry](https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/) 🤝 - Private preview with Global Standard and Data Zone Standard (US, EU) deployments. ([Interest form](https://aka.ms/trustedaccessinterest))
+- [GitHub Copilot](https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/) 🤝 - Private preview for selected Copilot Business and Enterprise customers, in IDEs, the CLI, the cloud agent and github.com.
+
+## Benchmarks and Leaderboards
+
+_Public boards that list GPT-Ada or that OpenAI cites. Scores come from the board owners and partners._
+
+- [GDPx](https://gdpx.semianalysis.com/) - SemiAnalysis chip-design benchmark; GPT-Ada leads the public board.
+- [Higgsfield Arena](https://higgsfield.ai/arena?board=llm) 🤝 - Lists GPT-Ada first in Code to Video (LLM), without a score.
+- [PCB Gym](https://pcbgym.diode.computer/) 🤝 - Diode Computers' circuit board design benchmark that OpenAI cites; GPT-Ada is not on the public board yet.
+- [Vals RSI Index](https://www.vals.ai/benchmarks/rsi_index) - Vals AI's index of models doing LLM research on their own; GPT-Ada leads its enwik8 compression and language model training tasks.
+- [Epoch AI: GPT-Ada](https://epoch.ai/models/gpt-ada) - Scorecard with the Epoch Capabilities Index, FrontierMath and game benchmarks, next to GPT-6.3 Astra, Claude Fable 5.2 and Gemini 4 Neon.
+
+## Reported Results
+
+_Numbers OpenAI published on launch day, collected in one place. None has been reproduced outside OpenAI and its partners._
+
+| Area              | Claim                                                                                                                                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RISC-V core       | At maximum effort, 90% of GPT-Ada's 64-bit processor designs met all three criteria. Passing designs averaged 5.0× the reference core's throughput, against 2.1× for GPT-6.3 Astra and 1.6× for GPT-6.2 Astra. |
+| GDPx              | 37.1 in persistent mode, against 15.6 for Claude Fable 5.2. The public board shows 33.6% under a different setting.                                                                                            |
+| Kernels           | Agent teams raised GPT-6.3 Astra's serving throughput in Codex by more than 30%. OpenAI estimates a $100M hardware bill could fall to $28M for the same traffic.                                               |
+| JavaScript engine | More than 98% of 99,162 conformance tests pass in jillclimb.                                                                                                                                                   |
+| Games             | Two playable games in two weeks. Epic Games reported tens of thousands of production-ready assets.                                                                                                             |
+| Robotics          | A piano task went from 12 of 59 notes missed to all 59 correct in under 20 minutes.                                                                                                                            |
+| Safety            | 93.9% safe responses on adversarial agentic cyber tasks and 96.5% on cyber prompts, against 97.1% and 99.2% for GPT-6.3 Astra.                                                                                 |
+
+## News Coverage
+
+- [SCOOP: OpenAI, Anthropic float multi-million dollar deals for unreleased frontier AI](https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models) - Axios on nine-figure access deals and businesses that called the pitch coercive.
+- [OpenAI offers select firms access to powerful internal AI models days after agents go off-script](https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/21/openai-offers-select-firms-access-to-powerful-internal-ai-models-days-after-agents-go-off-script/) - Reuters on the launch, the risk ratings and the incident with internal agents the day before.
+- [OpenAI launches Voyager, bringing advanced models and capabilities to select companies](https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html) - CNBC with the partner list, a Sam Altman quote and criticism from Hugging Face's CEO.
+- [OpenAI to give select clients access to unreleased AI models](https://uk.investing.com/news/stock-market-news/openai-to-give-select-clients-access-to-unreleased-ai-models-5047154) - Relays Bloomberg's interview with Greg Brockman on pricing, revenue sharing and a US government preview.
+- [OpenAI Expands Access To Frontier Research Through 'Voyager' Program](https://www.theinformation.com/briefings/openai-expands-access-frontier-research-voyager-program) - The Information on labs holding back full releases. Paywalled.
+- [GPT-Ada can build chips, robots and games. OpenAI just won't let you near it.](https://www.digitaltrends.com/computing/gpt-ada-can-build-chips-robots-and-games-openai-just-wont-let-you-near-it/) - Digital Trends on the gap between capability and access.
+- [OpenAI opens its unreleased GPT-Ada model to select partners via Voyager](https://thenextweb.com/news/openai-voyager-gpt-ada-unreleased-model-partners-axios) - The Next Web with both the critique of paid early access and the counterargument.
+- [OpenAI just released its most capable model yet, but you can't use it](https://www.makeuseof.com/openai-built-its-best-ai-yet-and-you-cant-use-it/) - MakeUseOf compares the benchmark claims and asks whether they are like-for-like.
+- [OpenAI wants partners for GPT-Ada, a powerful unreleased AI model](https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/) - TechCrunch on unclear IP terms for partners, the Vals RSI result and the lack of outside alignment testing.
+- [OpenAI unveils powerful new model GPT-Ada for math, chip and game design](https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program) - VentureBeat with system card numbers, safety regressions against GPT-6.3 Astra and a disputed Higgsfield Arena score.
+- [OpenAI Voyager debuts for AI-assisted chip design and the 'next generation of game development'](https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model) - Tom's Hardware on the chip design and game results.
+- [OpenAI debuts GPT-6.2 Cyber and GPT-Ada](https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/) - Fortune puts GPT-Ada next to GPT-6.2 Cyber and OpenAI's 51 model releases in 2026.
+- [OpenAI launches Voyager to give select partners access to its newest AI model](https://qz.com/openai-voyager-gpt-ada-select-partners-access-122126) - Quartz.
+- [OpenAI introduces GPT-Ada, a powerful new AI model you can't access yet](https://www.neowin.net/news/openai-introduces-gpt-ada-a-powerful-new-ai-model-you-cant-access-yet/) - Neowin.
+- [OpenAI launches GPT-Ada, its powerful new AI model under Voyager program](https://windowsreport.com/openai-launches-gpt-ada-its-powerful-new-ai-model-under-voyager-program/) - Windows Report.
+
+## Analysis
+
+- [OpenAI launches Voyager program to sell access to unreleased AI models](https://theinference.org/article/openai-starts-selling-its-unreleased-gpt-ada-model-to-a-hand-picked-list-of-companies) - Investor angle: revenue before the IPO and what the kernel results could mean for GPU demand.
+- [OpenAI Voyager and GPT-Ada: Who Is Getting Access](https://www.datacamp.com/blog/openai-voyager-and-gpt-ada) - DataCamp explainer with a side-by-side table against GPT-6.3 Astra and a comparison with Anthropic's Project Glasswing.
+- [OpenAI Voyager and GPT-Ada: One Hour for a Quest, Two Weeks for a Game Prototype](https://github.com/Quriosity-agent/articles) - Commentary on the game results, in English and Chinese, under `2026-12-21/`.
+- [OpenAI's jillclimb pauses JavaScript and finishes it later](https://news.sulat.com/2026/12/22/jillclimb/) - Hands-on test of snapshots, resource limits, Test262 conformance, and speed against five other engines, by an OpenAI ambassador.
+- [OpenAI has unnamed models that beat prediction markets and made a Mazda slipperier](https://www.siliconreport.com/openai-voyager-results-not-gpt-ada) - Silicon Report sorts the launch results into those credited to GPT-Ada and those credited to an unnamed candidate model.
+- [GPT-Ada's code got three times the work out of Nvidia's chips](https://www.siliconreport.com/gpt-ada-gpu-code-nvidia-amd-tokens-per-dollar) - Silicon Report estimates tokens per dollar on Nvidia and AMD hardware from OpenAI's kernel chart data.
+
+## Discussions
+
+- [OpenAI Voyager announced](https://news.ycombinator.com/item?id=50990681) - Hacker News thread on the launch.
+- [GPT-Ada helps physicists make progress on decades-old problems](https://news.ycombinator.com/item?id=50990663) - Hacker News thread on the physics results.
+- [OpenAI on X: launch](https://x.com/openai/status/2135014457265009092) 🎖️ - Launch post with the robotics demo.
+- [OpenAI on X: safety](https://x.com/OpenAI/status/2135014462595944703) 🎖️ - Safety testing and the system card addendum.
+- [Higgsfield on X](https://x.com/higgsfield_ai/status/2135022621385441312) 🤝 - GPT-Ada's debut on Higgsfield Arena.
+
+## Contributing
+
+There are no community tools or libraries for GPT-Ada yet, because almost nobody can call the model. When they appear, they go here. Read the [contribution guidelines](contributing.md) first, or [suggest a resource](https://github.com/govard108/awesome-gpt-ada/issues/new?template=suggest-a-resource.yml) in an issue.

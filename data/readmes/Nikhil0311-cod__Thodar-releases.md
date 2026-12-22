@@ -9,15 +9,15 @@
 
   <p>
     <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 10+" />
-    <img src="https://img.shields.io/badge/Release-v1.2.2-FF6F61?style=for-the-badge" alt="Release v1.2.2" />
+    <img src="https://img.shields.io/badge/Release-v1.2.3-FF6F61?style=for-the-badge" alt="Release v1.2.3" />
     <img src="https://img.shields.io/badge/Ads-Zero-111111?style=for-the-badge" alt="Zero Ads" />
     <img src="https://img.shields.io/badge/Curation-Private%20%26%20On--Device-2563EB?style=for-the-badge" alt="Private & On-Device" />
     <img src="https://img.shields.io/badge/Languages-6-7C3AED?style=for-the-badge" alt="6 Languages" />
   </p>
 
   <p>
-    <a href="https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-arm64-v8a-release.apk">
-      <img src="https://img.shields.io/badge/Download%20APK%20(arm64--v8a%20%E2%80%A2%2013.9%20MB)-FF6F61?style=for-the-badge&logo=android&logoColor=white" alt="Download arm64-v8a APK" />
+    <a href="https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-arm64-v8a-release.apk">
+      <img src="https://img.shields.io/badge/Download%20APK%20(arm64--v8a%20%E2%80%A2%2013.93%20MB)-FF6F61?style=for-the-badge&logo=android&logoColor=white" alt="Download arm64-v8a APK" />
     </a>
     &nbsp;
     <a href="https://github.com/Nikhil0311-cod/Thodar-releases/releases/latest">
@@ -64,22 +64,22 @@ Punchy, idiomatic localization across **English**, **Tamil (தமிழ்)**, 
 
 ---
 
-## Download Thodar v1.2.2
+## Download Thodar v1.2.3
 
 Pick the APK that matches your device. Not sure? Most Android phones released after 2018 use **`arm64-v8a`**.
 
 | Build | Architecture | Size | Best For |
 |---|---|---:|---|
-| **[Download arm64-v8a](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-arm64-v8a-release.apk)** | `arm64-v8a` | **13.92 MB** | **Recommended** — Modern Android phones & tablets |
-| [Download Universal](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-universal-release.apk) | Universal | **35.86 MB** | Works on any Android architecture |
-| [Download armeabi-v7a](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-armeabi-v7a-release.apk) | `armeabi-v7a` | 13.31 MB | Older 32-bit ARM devices |
-| [Download x86_64](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-x86_64-release.apk) | `x86_64` | 15.17 MB | 64-bit emulators & x86 tablets |
-| [Download x86](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-x86-release.apk) | `x86` | 15.18 MB | 32-bit emulators |
+| **[Download arm64-v8a](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-arm64-v8a-release.apk)** | `arm64-v8a` | **13.93 MB** | **Recommended** — Modern Android phones & tablets |
+| [Download Universal](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-universal-release.apk) | Universal | **35.87 MB** | Works on any Android architecture |
+| [Download armeabi-v7a](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-armeabi-v7a-release.apk) | `armeabi-v7a` | 13.31 MB | Older 32-bit ARM devices |
+| [Download x86_64](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-x86_64-release.apk) | `x86_64` | 15.18 MB | 64-bit emulators & x86 tablets |
+| [Download x86](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-x86-release.apk) | `x86` | 15.19 MB | 32-bit emulators |
 
 > **Verification:** Every APK in this release is signed with the official Thodar release certificate (`CN=Thodar, O=Thodar, C=IN`, SHA-256 `f631cf4025d21c8c5633810cb2b8447fde6830b9327e6fafec14e5f582488ad3`) and optimized with R8 full-mode shrinking.
 
 ### Quick 3-Step Install
-1. **Download** [`app-arm64-v8a-release.apk`](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.2/app-arm64-v8a-release.apk) on your Android 10+ device.
+1. **Download** [`app-arm64-v8a-release.apk`](https://github.com/Nikhil0311-cod/Thodar-releases/releases/download/v1.2.3/app-arm64-v8a-release.apk) on your Android 10+ device.
 2. **Open** the downloaded file and allow *"Install unknown apps"* for your browser or file manager if prompted.
 3. **Launch Thodar**, pick your language and favorite topics, and start reading.
 

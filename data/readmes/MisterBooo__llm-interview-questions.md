@@ -4,7 +4,7 @@
 
 **100 道题、100 张 SVG 概念图，配直接回答和可回查资料**
 
-[![完整题库](https://img.shields.io/badge/完整题库-851%20道-blue)](https://www.wushixiongai.com/questions?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-questions)
+[![完整题库](https://img.shields.io/badge/完整题库-870%20道-blue)](https://www.wushixiongai.com/questions?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-questions)
 [![项目面试题](https://img.shields.io/badge/项目面试题-RAG%20%2F%20Agent-green)](https://www.wushixiongai.com/questions/project?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-projects)
 [![学习路线](https://img.shields.io/badge/学习路线-2026-orange)](https://www.wushixiongai.com/roadmap?utm_source=github&utm_medium=referral&utm_campaign=interview_100&utm_content=readme-badge-roadmap)
 

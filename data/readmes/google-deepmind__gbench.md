@@ -60,6 +60,7 @@ It works with any OpenAI-compatible `/v1` server through `--remote-endpoint` (va
 - [Academic and custom eval suites](https://github.com/google-deepmind/gbench/blob/main/docs/eval-suites.md) (`--evals`), with one setup and scoring guide per suite in [docs/evals/](https://github.com/google-deepmind/gbench/tree/main/docs/evals), plus [toolchains.md](https://github.com/google-deepmind/gbench/blob/main/docs/evals/toolchains.md) (optional dependencies), [docker-sandboxes.md](https://github.com/google-deepmind/gbench/blob/main/docs/evals/docker-sandboxes.md) (Docker address pools for the containerized suites) and [large-sweep-setup.md](https://github.com/google-deepmind/gbench/blob/main/docs/evals/large-sweep-setup.md) (host limits for long sweeps).
 - [Golden Set capability smoke test](https://github.com/google-deepmind/gbench/blob/main/docs/golden-set.md) (`--golden-only`).
 - [Agentic quality suite](https://github.com/google-deepmind/gbench/blob/main/docs/quality.md) (`--quality-only`).
+- [Benchmark selection skill](.agents/skills/gbench-benchmark-selection/SKILL.md) for choosing what to run. It checks suite IDs, scoring, prerequisites and comparability against the checkout before recommending a plan, and never runs a suite. Codex and OpenCode read `.agents/skills/` in a gBench checkout (mention `$gbench-benchmark-selection` in Codex). Claude Code reads `.claude/skills/`: link the skill there with `mkdir -p .claude/skills && ln -s ../../.agents/skills/gbench-benchmark-selection .claude/skills/`, or copy the directory where symlinks are unavailable. For example, consider [`ifeval`](docs/evals/ifeval.md) for verifiable text instructions such as format and length, or [`mmmu_pro`](docs/evals/mmmu_pro.md) for reasoning over image inputs with a vision-capable endpoint.
 
 **Background**
 
@@ -91,7 +92,7 @@ git clone https://github.com/google-deepmind/gbench.git
 cd gbench && pip install -e ".[evals]"
 ```
 
-The [installation guide](https://github.com/google-deepmind/gbench/blob/main/docs/installation.md) covers the requirements, conda, the optional installs per suite and the test environment.
+The [installation guide](https://github.com/google-deepmind/gbench/blob/main/docs/installation.md) covers cross-platform requirements (Linux, macOS, and Windows for client orchestration / `--remote-endpoint`; Linux for local vLLM GPU serving), conda, the optional installs per suite, and the test environment. On macOS, code-execution eval suites (`codeforces`, `cruxeval`, `humaneval_base`, `lcb`, `mbpp_base`, `scicode`) isolate model code through built-in Seatbelt (`/usr/bin/sandbox-exec`, nothing to install; see [toolchains.md](https://github.com/google-deepmind/gbench/blob/main/docs/evals/toolchains.md#macos-seatbelt)).
 
 ---
 
@@ -172,7 +173,7 @@ gbench --quality-only --remote-endpoint http://127.0.0.1:8000/v1 --tokenizer goo
 
 ## Developer guide and contribution workflow
 
-1. Install development environment (in a test environment, see tests/README.md): `pip install -e ".[dev,evals,omnidocbench]" transformers` and `python -m nltk.downloader punkt punkt_tab`; the system tools the tests exercise are bubblewrap, a Java runtime and Docker (the Unit Tests workflow installs exactly this)
+1. Install development environment (in a test environment, see tests/README.md): `pip install -e ".[dev,evals,omnidocbench]" transformers` and `python -m nltk.downloader punkt punkt_tab`; the system tools the tests exercise are bubblewrap (on Linux; built-in Seatbelt on macOS), a Java runtime and Docker (the Unit Tests workflow runs on Linux, macOS and Windows)
 2. Run code style check: `ruff check gbench/`
 3. Run type checker: `mypy gbench/`
 4. Run unit test suite: `pytest tests/` (the Gemma 4 chat-template artifact check is not a unit test; it lives in `tools/template_checks/`, see its README)

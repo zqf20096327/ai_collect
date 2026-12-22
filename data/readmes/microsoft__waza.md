@@ -988,7 +988,7 @@ waza new eval code-explainer --output evals/custom-code-explainer/eval.yaml
 
 ### `waza new task from-prompt <prompt> <task-path>`
 
-Run a prompt through Copilot and generate a task YAML with inferred validators based on observed behavior (response text, tool usage, and invoked skills).
+Run a prompt through Copilot and generate a task YAML with inferred validators based on observed behavior (response text, tool usage, and invoked skills). Generated `tool_constraint` validators normalize recorded paths inside the temporary recording workspace to relative `path_pattern` regexes that match whole path components with portable `[/\\]` separators, and omit `path_pattern` when a tool targets the workspace root.
 
 | Flag | Description |
 |------|-------------|
@@ -1020,7 +1020,7 @@ Run an evaluation benchmark from a spec file.
 | `--context-dir <dir>` | | Fixture directory (default: `./fixtures` relative to spec) |
 | `--workspace-root <dir>` | | Parent directory for private task workspaces. Relative paths resolve from the caller's current directory. `WAZA_WORKSPACE_ROOT` supplies the default when the flag is omitted; an explicit empty flag uses the OS temp directory. |
 | `--engine <name>` | | Override executor: `copilot-sdk`, `mock`, or `harbor` |
-| `--output <file>` | `-o` | Save results to JSON |
+| `--output <file>` | `-o` | Save results to JSON (missing parent directories are created) |
 | `--output-dir <dir>` | | Directory for structured output; each run creates a UTC-timestamped subdirectory of `<dir>`. Mutually exclusive with `--output`. |
 | `--verbose` | `-v` | Detailed progress output |
 | `--transcript-dir <dir>` | | Save per-task transcript JSON files; with several trials, each trial's events, output, validations and session are under `trials` |
@@ -1033,8 +1033,8 @@ Run an evaluation benchmark from a spec file.
 | `--cache` | | Enable result caching to speed up repeated runs |
 | `--no-cache` | | Explicitly disable result caching |
 | `--cache-dir <dir>` | | Cache directory (default: `.waza-cache`) |
-| `--reporter <spec>` | | Output reporters: `json` (default), `junit:<path>` (repeatable) |
-| `--baseline` | | A/B testing mode — runs each task twice (without skill = baseline, with skill = normal) and computes improvement scores |
+| `--reporter <spec>` | | Output reporters: `json` (default), `junit:<path>` (repeatable; missing parent directories are created) |
+| `--baseline` | | A/B testing mode — runs each task twice (without skill = baseline, with skill = normal) and computes improvement scores. With `--trials N`, run N of each arm is paired into `skill_impact.trials` with descriptive win/tie/loss and score-delta summaries plus actor-session efficiency deltas (tokens, AI credits, duration, tool calls) ([details](https://microsoft.github.io/waza/reference/cli/#repeated-baseline-trials)) |
 | `--discover` | | Auto skill discovery — walks directory tree for SKILL.md + eval.yaml (root/tests/evals) |
 | `--strict` | | Fail if any SKILL.md lacks eval coverage (use with `--discover`) |
 | `--suggest` | | Generate a Copilot suggestion report based on test outcomes (`mock` engine emits a deterministic fake report) |
@@ -1301,18 +1301,24 @@ waza run eval.yaml --snapshot ./snapshots/
 # Re-check internal consistency (offline, fast)
 waza replay ./snapshots/my-task-run1.json
 
-# Bisect two snapshots and find first divergent turn
+# Find the first divergent turn in two snapshots' tool-call sequences
 waza replay ./snapshots/a.json --bisect ./snapshots/b.json --json
 ```
 
 | Flag | Description |
 |------|-------------|
 | `--mode <mode>` | Replay mode: `model-replay` (default, offline consistency check) or `live` (unsupported; exits `2`) |
-| `--bisect <file>` | Path to second snapshot to bisect against the primary |
+| `--bisect <file>` | Compare the ordered tool names and arguments in a second snapshot against the primary |
 | `--json` | Emit machine-readable JSON instead of human summary |
-| `--strict` | Re-check final status against explicitly recorded grader and checkpoint outcomes (default true) |
+| `--strict` | In `model-replay` mode, re-check final status against explicitly recorded grader and checkpoint outcomes (default true) |
 
-Exit codes: `0` match, `1` divergence, `2` snapshot load/parse/I/O, JSON output, unsupported live mode, or unknown mode error.
+With `--bisect`, a match means only that the ordered tool names and arguments
+match, including the number of calls; it does not mean the snapshots or their
+outcomes match. JSON keeps `match` and identifies its scope with
+`"comparison_scope": "tool_names_and_arguments"`.
+
+Exit codes: `0` tool-call sequences match or replay succeeds, `1` divergence,
+`2` snapshot load/parse/I/O, JSON output, unsupported live mode, or unknown mode error.
 
 ### `waza adversarial`
 
@@ -1520,8 +1526,26 @@ Performs five types of checks:
 The optional [`compatibility` field](https://agentskills.io/specification#compatibility-field)
 must be a YAML string containing 1-500 decoded, untrimmed Unicode code points.
 Omitting the field passes; an empty string, `null`, or a mapping, sequence, number,
-or boolean produces an advisory spec warning. The check command still exits
-successfully for that warning, but the affected skill is not readiness-compliant.
+or boolean produces an advisory spec warning. By default the check command still exits
+successfully for that warning, but the affected skill is not readiness-compliant;
+`--strict` turns it into a failing exit.
+
+**Gating CI on spec compliance:** add `--strict` to exit 1 when any checked skill
+fails an Agent Skills spec check (`spec-*`, including an invalid optional
+`compatibility`). Heuristic readiness (compliance level, token budget, eval presence,
+links) and best-practice notes such as a missing `license` never affect the exit.
+Without `--strict`, output and exit codes are unchanged.
+
+| Exit code | Meaning |
+|-----------|---------|
+| `0` | Check completed; with `--strict`, every checked skill is spec-valid |
+| `1` | `--strict` only: at least one skill failed a spec check (all skills are still reported) |
+| `2` | Usage, configuration, or runtime error, such as an unknown flag or a missing `SKILL.md` |
+
+```bash
+waza check skills/my-skill --strict             # single skill
+waza check --strict --format json > check.json  # every workspace skill, JSON report kept
+```
 
 Provides a plain-language summary and actionable next steps to improve the skill.
 
@@ -1834,40 +1858,4 @@ The dashboard surfaces these as **AI Credits** (run rows, the Avg AI Credits KPI
 
 Cache hits retain historical task diagnostics but do not contribute historical credits to the new evaluation. The additive `evaluation_usage.sessions` result field identifies current executions, including an empty ledger for a fully cached task-only run; such a run has no reported current-session billing total. Resuming a session from a previous evaluation subtracts its known starting counters. Missing starting metrics or counter resets leave affected billing unavailable. Final usage is captured before responder/grader session deletion; an RPC timeout cannot consume the independently bounded shutdown fallback's timeout.
 
-Dashboard evaluation-level token and request totals, along with legacy cost API fields, use the same current-evaluation scope. Individual cached task rows retain their historical diagnostics.
-
-A run total is unavailable if any contributing session lacks final credits, and each model total is unavailable if its contributing credits or model attribution are incomplete. Reporting uses the pinned Go SDK's typed API; legacy artifacts and runtimes without metrics show `—` instead of an estimate. The KPI averages only complete reporting runs; trends visibly count unavailable runs. Display preserves up to nine fractional digits, and CSV preserves the numeric API value (empty when unavailable). Estimated USD is not shown on primary dashboard billing surfaces; legacy cost fields remain in the API for compatibility.
-
-Dashboard CSV exports also keep unrounded durations in seconds and numeric pass rates and scores instead of rounded percentages. Run-detail filenames include the full run ID.
-
-Storage-backed dashboard listings preserve outcome usage rather than relying on metadata-only summaries. Azure Blob listings use known blob paths and bounded concurrent downloads, avoiding a repeated container scan for each run; storage errors surface explicitly instead of yielding partial billing summaries.
-
-For detailed documentation on the dashboard and result visualization, see [docs/GUIDE.md](docs/GUIDE.md).
-
-### `waza results`
-
-Manage evaluation results stored in cloud or local storage.
-
-#### `waza results list`
-
-List all evaluation runs from configured cloud storage or local results directory.
-
-| Flag | Description |
-|------|-------------|
-| `--limit <n>` | Maximum results to display (default: 20) |
-| `--format <fmt>` | Output format: `table` or `json` (default: `table`) |
-
-```bash
-# List recent results
-waza results list
-
-# List with custom limit
-waza results list --limit 20
-
-# Output as JSON
-waza results list --format json
-```
-
-#### `waza results compare <id1> <id2>`
-
-Compare two evaluati
+Dashboard evaluation-level token and request tota

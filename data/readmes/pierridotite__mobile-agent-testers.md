@@ -69,7 +69,7 @@ Measured on the 30 Sonnet agents of the two largest published runs ([LocalSend](
 
 - **Model usage per phone:** median $0.27, 90th percentile $0.48, highest $0.56. Since the cache and tool cuts of December, the same LocalSend agents cost $0.14 each ([cost page](docs/runs/cost-2026-12.md)). On a Claude subscription this counts against your plan instead.
 - **Agent time per phone:** median 4 minutes, 90th percentile 8 minutes, plus the build and the boot of each device. GitHub's runners are free for public repos; on a private repo, macOS minutes count ten times.
-- **Stop rules:** at most 400 turns per agent, 120 minutes per job, hosts you list in `block_hosts` dropped inside the phone.
+- **Stop rules:** at most $3 and 400 turns per agent, no more screenshots after 12 in a row with nothing new, 120 minutes per job, hosts you list in `block_hosts` dropped inside the phone. A run only warns, unless you choose what turns it red ([docs/ci.md](docs/ci.md)).
 - **Repeated runs:** the same 10 personas run twice cost $2.19 and $2.08; kept paths replayed on an unchanged build gave what they recorded 137 times out of 140; reports that came from the test setup, not the app: 4 of 103 on LocalSend, 17 of 83 on AnkiDroid. Whether two runs find the same bugs is not measured yet. Every number with its run: [the reliability ledger](docs/reliability.md).
 
 What breaks most often, and how each case shows up on the run page instead of passing silently: [docs/failure-modes.md](docs/failure-modes.md). Replays of an agent's path are experimental: 4 of 10 replayed first time on LocalSend, 0 of 10 on AnkiDroid, where a screen shown only at first launch stops them.
@@ -78,7 +78,7 @@ What breaks most often, and how each case shows up on the run page instead of pa
 
 The app under test is treated as untrusted. Each agent can only use the tools of its brief (`adb` on its own disposable emulator, a screenshot script, a typing script) and write under `results/`. Reports, screenshots and traces are encrypted on the runner with your public key; the public log shows counts and statuses only. There is no server and nothing is added to your app. Components and trust boundaries: [docs/architecture.md](docs/architecture.md). Reporting a vulnerability: [SECURITY.md](SECURITY.md).
 
-The tool tests itself: 421 offline tests on Python 3.9 and 3.13 at every push, about 90 of them on these boundaries (symlinks and `..` in archives, XML entities, secrets kept off command lines, the agents' allowed tools). [docs/self-tests.md](docs/self-tests.md)
+The tool tests itself: 587 offline tests on Python 3.9 and 3.13 at every push, about 90 of them on these boundaries (symlinks and `..` in archives, XML entities, secrets kept off command lines, the agents' allowed tools). [docs/self-tests.md](docs/self-tests.md)
 
 ## Adopting it
 

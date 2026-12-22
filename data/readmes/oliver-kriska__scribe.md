@@ -237,17 +237,19 @@ scribe reindexes qmd but does not create the collection. Register the KB once, n
 qmd collection add ~/my-kb --name my-kb
 ```
 
-Then keep scribe's scratch out of search. `output/` holds drop-file staging and absorb chunks, often tens of thousands of near-duplicates of real articles. qmd only takes ignore patterns from its config, so add an `ignore` list under the collection in `~/.config/qmd/index.yml` and run `qmd update`:
+Then keep scribe's scratch out of search. `output/` holds drop-file staging and absorb chunks, often tens of thousands of near-duplicates of real articles. qmd only takes ignore patterns from its config, so add an `ignore` list under the collection in `~/.config/qmd/index.yml` and run `qmd update`. Leave out `wiki/_index.md` too: it only lists the pages, but it changes on almost every sync and qmd embeds the whole file again each time:
 
 ```yaml
 collections:
   my-kb:
     path: /Users/you/my-kb
     pattern: "**/*.md"
-    ignore: ["output/**"]
+    ignore: ["output/**", "wiki/_index.md"]
 ```
 
 `scribe doctor` warns when no collection covers the KB, when `output/` is indexed, and when the index trails the newest markdown commit by more than two days.
+
+qmd never drops the vectors of old page versions by itself, and they crowd real pages out of semantic search. The weekly `scribe dream` runs `qmd cleanup` for you, at most once every six days per machine. The first cleanup of a large, old index can take 15 minutes or more.
 
 ---
 
@@ -366,6 +368,8 @@ The default schedule includes this report at **07:30 local time** for every regi
 The same section also watches the *input* side. `scribe doctor --section freshness` compares ccrider's newest indexed session per coding agent and warns when one agent goes quiet while the others keep flowing — the shape of an importer that broke rather than a machine that was idle. It can't know whether you simply stopped using that agent, so the row says both; it only fires while another provider was indexed in the last 48h, ignores agents with fewer than 5 sessions, and stops nagging after 90 days (that's an abandoned tool, not a broken one).
 
 `scribe doctor --section telemetry` reads the dream rows of the cost ledger (`output/costs/`, last 30 days) and warns on two kinds of silent drift. **Model drift:** the latest `dream` (or `dream-hot`) run resolved its alias to different model ids than the previous run under the same alias, e.g. `sonnet: claude-sonnet-5 → claude-sonnet-5-5 (since 2026-10-18)`. **Denial spike:** the latest run's refused tool calls exceed `max(3, 2 × median)` of the previous 5 runs of the same op, the usual sign that a Claude Code update narrowed the dream's tool grant. Rows written before 0.6.0 carry no envelope telemetry and are ignored.
+
+With `absorb.atomic_facts` on, the same section has an `atomic facts` row. It reads the newest files in `output/facts/` (about 50 chapters, last 30 days) and warns when 25% or more of the chapters got no usable facts, for example because a hosted reasoning model spent its whole output cap before answering. It needs at least 8 chapters to warn, and clears as new articles are absorbed with facts.
 
 ---
 
@@ -653,15 +657,43 @@ model is *serverless* before pinning it (a one-off `curl` to
 call returned `400 endpoint_not_configured`; `scribe doctor` and the run
 records (`status: degraded`/`error`) show it, and the fix is a new slug.
 
-**Best quality (2026-12): `thinkingmachines/Inkling-2-Small`** ($0.30 / $1.00).
-It won the 2026-12-09 benchmark below: best blind quality on Together for both
-absorb and session mining, 24/24 valid replies and no truncated pages.
-**Budget pick: `MiniMaxAI/MiniMax-M3.1-Flash`** ($0.15 / $0.60), at about a
-third of the cost per call. Absorb pass 2 dominates hosted spend: about two
+**Default pick (2026-12): `thinkingmachines/Inkling-2-Small`** ($0.30 / $1.00).
+In the 2026-12-22 benchmark it was the only model with no failed session or
+absorb page-writing calls.
+**Budget pick: `deepseek-ai/DeepSeek-V4.1-Flash-1214-spot`** ($0.06 / $0.24).
+It matched Inkling in blind scoring on absorb, contextualize and session mining,
+at about a sixth of the cost per call. On project extract, a second judging round
+put Inkling ahead by about 0.8 points. With `absorb.atomic_facts` on, it needs
+`absorb.facts_reasoning: off`. Together documents no terms for the `-spot` tier; if
+the slug disappears, use `DeepSeek-V4.1-Flash-1214` ($0.24 / $0.96).
+`MiniMaxAI/MiniMax-M3.1-Flash`, the previous budget pick, scored lowest on every
+step. Absorb pass 2 dominates hosted spend: about two
 thirds of it on the reference KB, which runs ~$22/month on MiniMax. A split is
 cheap: set `llm.model` to Inkling-2-Small and pin the absorb passes
-(`absorb.pass1_model`, `facts_model`, `pass2_model`) to MiniMax. That adds
-about $5/month there. Moving absorb as well brings it to about $70/month.
+(`absorb.pass1_model`, `facts_model`, `pass2_model`) to the budget pick. With
+MiniMax as the absorb pin, that split added about $5/month there; Inkling for
+absorb as well would bring it to about $70/month.
+
+**Follow-up benchmark (2026-12-22, Together).** Same harness, more steps, 12 calls
+or more per model and step. Scores are 0–10 from blind Opus judges and cover valid
+replies only.
+
+| Step | Inkling-2-Small | V4.1-Flash-1214 | V4.1-Flash-1214-spot | MiniMax-M3.1-Flash |
+| ---- | --------------- | --------------- | -------------------- | ------------------ |
+| Absorb planning (pass 1) | 7.3 · 19/24 valid | 7.6 · 24/24 | 7.7 · 24/24 | 7.2 · 24/24 |
+| Absorb pages (pass 2) | 8.3 · 24/24 | 8.7 · 24/24 | 8.4 · 24/24 | 6.2 · 24/24 |
+| Contextualize | 8.4 · 24/24 | 8.6 · 24/24 | 8.4 · 24/24 | 7.7 · 24/24 |
+| Project extract, first try | 8.1 · 13/18 | 7.7 · 12/18 | 7.9 · 15/18 | 6.0 · 18/18 |
+| Session mining | 7.4 · 24/24 | 7.7 · 23/24 | 7.2 · 23/24 | 6.0 · 21/24 |
+| $ per pass-2 call | $0.0097 | $0.0057 | **$0.0015** | $0.0025 |
+
+Gaps under about half a point are within noise. **`absorb.atomic_facts` needs
+`absorb.facts_reasoning` on these models:** by default they spend the pass's 8,192
+output tokens on hidden reasoning, and only 5 of 96 facts calls returned usable
+JSON. With `facts_reasoning: off`, 60 of 60 worked on the three models tried (both
+V4.1-Flash builds and MiniMax); with `low`, 24 of 24 on Inkling. Extract ran with
+a 16,384-token output cap here. scribe now sends 32,768 for extract, where Inkling
+returned 6 of 6, and for absorb pass 1 and dreams.
 
 **Hosted-model benchmark (2026-12-09, Together + SubQ).** The harness drives scribe's
 real code paths:

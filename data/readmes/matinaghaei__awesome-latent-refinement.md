@@ -71,6 +71,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **Looped mdlARC**: "Autoregressive transformer trained from scratch w/o LLMs". [![Paper](https://img.shields.io/badge/Paper-ARC%20Prize-blue.svg)](https://www.kaggle.com/competitions/arc-prize-2026-paper-track/writeups/looped-mdlarc-autoregressive-transformer-trained) [![Website](https://img.shields.io/badge/Website-Blog-blue.svg)](https://mvakde.github.io/blog/looped-mdlarc/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mvakde/mdlARC) [![Website](https://img.shields.io/badge/Website-Weights%20%26%20Data-blue.svg)](https://github.com/mvakde/mdlARC/releases/tag/v3.1-nov2026) [![Website](https://img.shields.io/badge/Website-Kaggle%20Notebook-blue.svg)](https://www.kaggle.com/code/mithilavakde/440e-1024d) [![Website](https://img.shields.io/badge/Website-ARC%20Data%20Squeeze-blue.svg)](https://github.com/mvakde/arc-data-squeeze)
 
+- **BoD**: "Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.04663-b31b1b.svg)](https://arxiv.org/abs/2611.04663)
+
 - **InfiLoop**: "Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals". [![arXiv](https://img.shields.io/badge/arXiv-2610.11570-b31b1b.svg)](https://arxiv.org/abs/2610.11570) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/pixeli99/InfiLoop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Sudoku-yellow.svg)](https://huggingface.co/pengxiang/InfiLoop-Sudoku)
 
 - **PaTh**: "Think Before You Paint: Recursive Latent Reasoning for Diffusion Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.09876-b31b1b.svg)](https://arxiv.org/abs/2610.09876)
@@ -82,6 +84,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 - **LRT**: "Latent Recurrent Thoughts: Recurrent Refinement of Proposed Latents for Reasoning with Frozen LLMs". [![arXiv](https://img.shields.io/badge/arXiv-2609.01117-b31b1b.svg)](https://arxiv.org/abs/2609.01117) [![Paper](https://img.shields.io/badge/Paper-ACL-blue.svg)](https://aclanthology.org/2026.findings-emnlp.578/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/czl-david/latent-recurrent-thoughts)
 
 - **When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2607.20594-b31b1b.svg)](https://arxiv.org/abs/2607.20594)
+
+- **FPRM**: "Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2606.18206-b31b1b.svg)](https://arxiv.org/abs/2606.18206) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=s66nL9PEw1) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/nilskiKonjIzDunava/fprm)
 
 - **R-MDM**: "Recursive Scaling in Masked Diffusion Models". [![arXiv](https://img.shields.io/badge/arXiv-2606.18022-b31b1b.svg)](https://arxiv.org/abs/2606.18022) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/pdf/b3cd08f7079ff7ce5f390c1261ad460247c4a93f.pdf)
 
@@ -173,6 +177,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **LT2: Linear-Time Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2605.20670-b31b1b.svg)](https://arxiv.org/abs/2605.20670) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/chili-lab/LT2)
 
 - **Sparse Layers are Critical to Scaling Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2605.09165-b31b1b.svg)](https://arxiv.org/abs/2605.09165) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/ml-ryanlee/looped-moe-scaling) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://neurips.cc/virtual/2026/poster/148156)
+
+- **Parcae**: "Scaling Laws For Stable Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2604.12946-b31b1b.svg)](https://arxiv.org/abs/2604.12946) [![Paper](https://img.shields.io/badge/Paper-COLM-blue.svg)](https://proceedings.colm.cc/paper_files/paper/2026/hash/881259965dacb9f42967aae84a157283-Abstract-Conference.html) [![Website](https://img.shields.io/badge/Website-Project-blue.svg)](https://sandyresearch.github.io/parcae/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/sandyresearch/parcae) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/SandyResearch/parcae)
 
 - **A Mechanistic Analysis of Looped Reasoning Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2604.11791-b31b1b.svg)](https://arxiv.org/abs/2604.11791) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/HughBlayney/looped-mechanistic-analysis)
 

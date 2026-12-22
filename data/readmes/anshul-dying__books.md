@@ -2,7 +2,7 @@
 
 A personal library of technical and non-fiction books. English only.
 
-**132 books across 16 categories** — last organized December 2026.
+**138 books across 16 categories** — last organized December 2026.
 
 ---
 
@@ -10,19 +10,19 @@ A personal library of technical and non-fiction books. English only.
 
 | Folder | Count | Topics |
 |--------|------:|-------|
-| ai-ml | 9 | ML systems, deep learning, AI, statistics |
+| ai-ml | 12 | ML systems, deep learning, AI, statistics |
 | algorithms-cs-fundamentals | 17 | Algorithms, CS theory, interview prep, probability |
 | business-entrepreneurship | 3 | Startups, entrepreneurship |
-| devops-agile | 1 | Engineering org performance |
+| devops-agile | 2 | Engineering org performance, SRE |
 | economics-politics | 10 | Hayek, Graeber, political economy |
 | finance-quant | 4 | Quantitative finance, investing |
 | languages | 1 | English grammar |
 | medicine-forensics | 1 | Forensic medicine, toxicology |
 | philosophy | 1 | Genetics & human nature |
-| physics-math | 11 | Linear algebra, analysis, topology, geometry |
+| physics-math | 12 | Linear algebra, analysis, topology, geometry, optimization |
 | programming-languages | 13 | Java, JavaScript, Python, Scala, C++ |
 | research-papers | 4 | Foundational distributed systems papers |
-| security | 2 | Network security, social engineering |
+| security | 3 | Network security, social engineering, security engineering |
 | self-help-productivity | 15 | Mindset, habits, learning, performance |
 | software-engineering | 22 | Clean code, design patterns, TDD, refactoring |
 | system-design-architecture | 18 | Distributed systems, microservices, databases, OS, networking |
@@ -32,8 +32,11 @@ A personal library of technical and non-fiction books. English only.
 - [AI Engineering by Chip Huyen](https://github.com/anshul-dying/books/blob/main/ai-ml/AI%20Engineering%20by%20Chip%20Huyen.pdf)
 - [AI_A_Modern_Approach_3rdEd](https://github.com/anshul-dying/books/blob/main/ai-ml/AI_A_Modern_Approach_3rdEd.pdf)
 - [Designing Machine Learning Systems](https://github.com/anshul-dying/books/blob/main/ai-ml/Designing%20Machine%20Learning%20Systems.pdf)
+- [Foundations of Data Science - Blum Hopcroft Kannan](https://github.com/anshul-dying/books/blob/main/ai-ml/Foundations%20of%20Data%20Science%20-%20Blum%20Hopcroft%20Kannan.pdf)
 - [Human compatible](https://github.com/anshul-dying/books/blob/main/ai-ml/Human%20compatible.pdf)
 - [ISLP_website](https://github.com/anshul-dying/books/blob/main/ai-ml/ISLP_website.pdf)
+- [Information Theory, Inference, and Learning Algorithms - MacKay](https://github.com/anshul-dying/books/blob/main/ai-ml/Information%20Theory%2C%20Inference%2C%20and%20Learning%20Algorithms%20-%20MacKay.pdf)
+- [Pattern Recognition and Machine Learning - Bishop](https://github.com/anshul-dying/books/blob/main/ai-ml/Pattern%20Recognition%20and%20Machine%20Learning%20-%20Bishop.pdf)
 - [The human machine team how to create synergy between human amd artificial intelligence that will](https://github.com/anshul-dying/books/blob/main/ai-ml/The%20human%20machine%20team%20how%20to%20create%20synergy%20between%20human%20amd%20artificial%20intelligence%20that%20will.pdf)
 - [Understanding Deep Learning](https://github.com/anshul-dying/books/blob/main/ai-ml/Understanding%20Deep%20Learning.pdf)
 - [deeplearningbook](https://github.com/anshul-dying/books/blob/main/ai-ml/deeplearningbook.pdf)
@@ -68,6 +71,7 @@ A personal library of technical and non-fiction books. English only.
 ## Devops Agile
 
 - [Accelerate The Science of Lean Software and DevOps Building and Scaling High Performing Technology Organizations by Nicole Forsgren Jez Humble Gene Kim](https://github.com/anshul-dying/books/blob/main/devops-agile/Accelerate%20The%20Science%20of%20Lean%20Software%20and%20DevOps%20Building%20and%20Scaling%20High%20Performing%20Technology%20Organizations%20by%20Nicole%20Forsgren%20Jez%20Humble%20Gene%20Kim.pdf)
+- [The Site Reliability Workbook - Google](https://github.com/anshul-dying/books/blob/main/devops-agile/The%20Site%20Reliability%20Workbook%20-%20Google.pdf)
 
 ## Economics Politics
 
@@ -104,6 +108,7 @@ A personal library of technical and non-fiction books. English only.
 ## Physics Math
 
 - [Algebraic Topology - Hatcher](https://github.com/anshul-dying/books/blob/main/physics-math/Algebraic%20Topology%20-%20Hatcher.pdf)
+- [Convex Optimization - Boyd and Vandenberghe](https://github.com/anshul-dying/books/blob/main/physics-math/Convex%20Optimization%20-%20Boyd%20and%20Vandenberghe.pdf)
 - [Galois Theory - Leinster](https://github.com/anshul-dying/books/blob/main/physics-math/Galois%20Theory%20-%20Leinster.pdf)
 - [Graph Theory - West](https://github.com/anshul-dying/books/blob/main/physics-math/Graph%20Theory%20-%20West.pdf)
 - [Introduction to Differentiable Manifolds - Boothby](https://github.com/anshul-dying/books/blob/main/physics-math/Introduction%20to%20Differentiable%20Manifolds%20-%20Boothby.pdf)
@@ -140,6 +145,7 @@ A personal library of technical and non-fiction books. English only.
 
 ## Security
 
+- [Security Engineering (3rd Ed) - Ross Anderson](https://github.com/anshul-dying/books/blob/main/security/Security%20Engineering%20%283rd%20Ed%29%20-%20Ross%20Anderson.pdf)
 - [Silence on the wire](https://github.com/anshul-dying/books/blob/main/security/Silence%20on%20the%20wire.pdf)
 - [The Art of Deception](https://github.com/anshul-dying/books/blob/main/security/The%20Art%20of%20Deception.pdf)
 

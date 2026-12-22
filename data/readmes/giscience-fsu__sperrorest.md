@@ -6,6 +6,10 @@
 
 How accurate is a prediction model under the conditions in which it will actually be used? A validation experiment may differ from deployment in training-data geometry, environmental conditions or the spatial support of reference observations. sperrorest helps you investigate these differences and estimate predictive performance accordingly.
 
+[Brenning (2012)](https://doi.org/10.1109/IGARSS.2012.6352393) introduced sperrorest and its spatial cross-validation and bootstrap methods. [Schratz et al. (2019)](https://doi.org/10.1016/j.ecolmodel.2019.06.002) examine how spatial resampling affects hyperparameter tuning and performance assessment.
+
+**Target-weighted cross-validation (TWCV)** is the principal new methodological foundation of version 4. [Brenning and Suesse (2026)](https://arxiv.org/abs/2603.29981) formulate deployment-oriented validation by weighting held-out prediction tasks to represent a specified deployment domain. The package also supports [adjustment for measurement error and change of spatial support](https://doi.org/10.2139/ssrn.7477848).
+
 The version 4 interface separates **validation design**, **model execution** and **performance assessment**. You can compare models on the same partitions, inspect their held-out predictions, and reassess those predictions without refitting.
 
 ## What can you do with sperrorest?
@@ -18,7 +22,7 @@ The version 4 interface separates **validation design**, **model execution** and
 
 ## Installation
 
-The examples below use **sperrorest 4.0.0**, which requires R 4.1 or later. Check your installed version with `packageVersion("sperrorest")`. Install an available CRAN release with `install.packages("sperrorest")`, or install an authorized local source checkout with `remotes::install_local(".")` at its root. Optional spatial, learner and monitoring features require additional packages.
+This documentation covers the development version **4.0.0.9000**, which requires R 4.1 or later. The [4.0.0 release](https://github.com/giscience-fsu/sperrorest/releases/tag/v4.0.0) is available on GitHub. Install an available CRAN version with `install.packages("sperrorest")`, or install a local source checkout with `remotes::install_local(".")` at its root. Optional spatial, learner and monitoring features require additional packages.
 
 Existing version 3 calls remain available through `sperrorest()` or explicitly through `sperrorest_legacy()`. See the migration guide before comparing old and new performance summaries.
 
@@ -88,10 +92,12 @@ Developers can start with the [architecture guide](ARCHITECTURE.md) and
 
 ## Citation and acknowledgements
 
-Use `citation("sperrorest")` for the package and method references.
-[Spatial cross-validation and bootstrap](https://doi.org/10.1109/IGARSS.2012.6352393) ·
-[Target-weighted validation](https://doi.org/10.48550/arXiv.2603.29981) ·
-[Support-adjusted validation (SSRN preprint)](https://doi.org/10.2139/ssrn.7477848)
+Use `citation("sperrorest")` to cite the software and choose the methodological references relevant to your analysis.
+
+- Brenning, A. (2012). Spatial cross-validation and bootstrap for the assessment of prediction rules in remote sensing: The R package sperrorest. *IEEE International Geoscience and Remote Sensing Symposium*, 5372–5375. [DOI](https://doi.org/10.1109/IGARSS.2012.6352393)
+- Schratz, P., Muenchow, J., Iturritxa, E., Richter, J., & Brenning, A. (2019). Hyperparameter tuning and performance assessment of statistical and machine-learning algorithms using spatial data. *Ecological Modelling*, *406*, 109–120. [DOI](https://doi.org/10.1016/j.ecolmodel.2019.06.002)
+- Brenning, A., & Suesse, T. (2026). Aligning Validation with Deployment in Spatial Prediction: Target-Weighted Cross-Validation [Preprint]. arXiv:2603.29981. [DOI](https://doi.org/10.48550/arXiv.2603.29981)
+- Brenning, A., & Suesse, T. (2026). Support-adjusted validation metrics in environmental prediction: A minimal-information framework [Preprint]. SSRN. [DOI](https://doi.org/10.2139/ssrn.7477848)
 
 Alexander Brenning led the scientific conception, methodological development, software architecture and verification of sperrorest version 4. The redevelopment involved substantial AI-assisted software engineering using OpenAI ChatGPT and Codex, including implementation, testing, code review and documentation, under the direction and supervision of the maintainer.
 

@@ -1,6 +1,6 @@
 ![DanNet logo](/resources/public/images/dannet-logo-colour.svg)
 
-[DanNet](https://cst.ku.dk/projekter/dannet/) is a [WordNet](https://en.wikipedia.org/wiki/WordNet) for the Danish language. DanNet uses [RDF](https://www.w3.org/RDF/) as its native representation at both the database level, in the application space, and as its primary serialisation format.
+[DanNet](https://cst.ku.dk/projekter/dannet/) is a [WordNet](https://en.wikipedia.org/wiki/WordNet) for the Danish language. DanNet uses [RDF](https://www.w3.org/RDF/) as its native representation at the database level, in the application space, and as its primary serialisation format.
 
 - Browse the data at [wordnet.dk](https://wordnet.dk)
 - Query the data by [integrating with AI](#llm-integration)
@@ -43,7 +43,7 @@ for synset in wn.synsets('kage'):
 While every format includes all synsets/senses/words, the CSV, WN-LMF and DMLex variants do *not* include every data point:
 - **CSV**: Some data is lost when converting from an open graph to fixed tables.
 - **WN-LMF**: Only official GWA relations are included per the standard (proprietary DanNet relations from the [DanNet schema](/resources/schemas/internal/dannet-schema.ttl) are excluded).
-- **DMLex**: Combines DanNet with COR, DDS and COR.SEM in one file. Relations to other datasets are not included. See [doc/dmlex/plan.md](/doc/dmlex/plan.md) for the conversion rules.
+- **DMLex**: Combines DanNet with COR, DDS and COR.SEM in one file. Relations to other datasets are not included. See [doc/dmlex/export.md](/doc/dmlex/export.md) for the conversion rules.
 
 For the complete dataset, use the RDF format or browse at [wordnet.dk](https://wordnet.dk).
 
@@ -54,8 +54,10 @@ Several companion datasets expand the RDF graph with additional data:
 | Dataset | Description |
 |---------|-------------|
 | **COR** | Links DanNet resources to IDs from the COR project. |
+| **COR.SEM** | Adds the senses of the COR.SEM sense inventory, linked to COR words and DanNet synsets. |
 | **DDS** | Adds sentiment data to DanNet resources. |
 | **OEWN extension** | Provides DanNet-style labels for the [Open English WordNet](https://en-word.net/) to facilitate browsing connections between the two datasets. |
+| **FrameNet** | Adds the FrameNet 1.7 frames, which the COR.SEM senses link to. |
 
 ### Inferred Data
 
@@ -81,6 +83,8 @@ DanNet is based on the [Ontolex-lemon](https://www.w3.org/2016/05/ontolex/) stan
 | `dn` | https://wordnet.dk/dannet/data/ | Dataset instances |
 | `dnc` | https://wordnet.dk/dannet/concepts/ | Ontological type members |
 | `dns` | https://wordnet.dk/dannet/schema/ | Schema definitions |
+| `dnt` | https://wordnet.dk/dannet/types/ | Ontological types |
+| `dnp` | https://wordnet.dk/dannet/patterns/ | Polysemy patterns |
 | `dnf` | https://wordnet.dk/dannet/function/ | Custom SPARQL functions (`dnf:path`, `dnf:lch`, `dnf:wup` synset similarity) |
 
 All DanNet URIs resolve to HTTP resources. Accessing one of these URIs via a GET request returns the data for that resource.
@@ -106,7 +110,7 @@ Once connected, you can query DanNet's semantic relations directly through Claud
 
 The database backend is [Apache Jena](https://jena.apache.org/), a mature RDF triplestore with [OWL](https://www.w3.org/OWL/) inference support. When represented in Jena, DanNet's relations form a queryable [knowledge graph](https://en.wikipedia.org/wiki/Knowledge_graph). DanNet is developed in Clojure, using [Theophrastus](https://github.com/kuhumcst/theophrastus), our fork of [Aristotle](https://github.com/arachne-framework/aristotle), to interact with Jena.
 
-See [rationale.md](pages/rationale-en.md) for more on the design decisions.
+See [rationale.md](pages/rationale-en.md) for the original rationale from 2020.
 
 ### Full Production Setup
 
@@ -118,21 +122,32 @@ The production deployment at wordnet.dk consists of three services managed via D
 
 ### Clojure Support
 
-DanNet can be queried in various ways from Clojure (see [queries.md](pages/queries-en.md)). Apache Jena transactions are built-in and enable persistence via the [TDB 2](https://jena.apache.org/documentation/tdb2/) layer.
+From Clojure, you query DanNet with SPARQL through Theophrastus. A query returns a vector of maps from variable to value, with IRIs as keywords, and it needs no PREFIX lines for DanNet's own prefixes. Pass values as bindings, not as SPARQL text:
+
+```clojure
+(require '[dk.cst.theophrastus :as theo])
+
+(theo/q db
+        "SELECT ?label WHERE { ?synset rdfs:label ?label }"
+        {'?synset :dn/synset-3047})
+; => [{?label #rdf/langstring ["{hund_1§1}" "da"]}]
+```
+
+The [TDB 2](https://jena.apache.org/documentation/tdb2/) database needs a transaction for every read and write. Each `theo/q` call runs in a read transaction of its own. To group several calls in one, use `with-transaction` or `with-read-transaction` from `dk.cst.theophrastus.txn`.
 
 ### Web Application
 
 The frontend is written in [ClojureScript](https://clojurescript.org/) using [Rum](https://github.com/tonsky/rum), served by [Pedestal](https://github.com/pedestal/pedestal). The app works both as a single-page application (with JavaScript) and as a regular HTML website (without). Content negotiation serves different representations (HTML, RDF, Transit+JSON) based on the request.
 
-See [doc/web.md](doc/web.md) for details.
+[doc/web.md](doc/web.md) is the original design essay from 2022.
 
 ### Bootstrap Process
 
 New releases are bootstrapped from the [preceding release](https://github.com/kuhumcst/DanNet/releases). The process (in [dk.cst.dannet.db.bootstrap](src/main/dk/cst/dannet/db/bootstrap.clj)):
 
-1. Load and clean the previous version's RDF data
-2. Convert to triples using the current schema
-3. Import into Apache Jena graphs and apply release changes (only when cutting a release, i.e. when `to` differs from `from`)
+1. Import the RDF files of the previous release into Apache Jena graphs
+2. Add the Open English WordNet and FrameNet, which are downloaded separately
+3. Apply the release changes (only when cutting a release, i.e. when `to` differs from `from`)
 4. Infer additional triples via [OWL/RDFS schemas](/resources/schemas/)
 5. Export the final RDF dataset (see [Database Release Workflow](#database-release-workflow))
 
@@ -154,13 +169,16 @@ DanNet requires Java and Clojure's [official CLI tools](https://clojure.org/guid
 
 1. Start an nREPL on port 7888 with `clojure -M:nrepl`. If you want to use the editor, see [Running the Editor](#running-the-editor) first.
 2. Start the web service using `(restart)` in [dk.cst.dannet.web.service](src/main/dk/cst/dannet/web/service.clj) — available at `localhost:3456`
-3. Run the frontend with shadow-cljs:
+3. Install the frontend dependencies and run the frontend with shadow-cljs:
    ```shell
+   npm install
    npx shadow-cljs watch app
    ```
    It serves the app at `localhost:7777`, in front of the web service.
 
 Most changes can be tried in the REPL without restarting the web service. Run the tests with `clojure -X:validate:test`, where the `:validate` alias adds the validators that the DMLex tests need.
+
+An AI assistant can share the nREPL with your editor. See [ai-stuff](https://github.com/simongray/ai-stuff) for the setup.
 
 ### Running the Editor
 
@@ -200,6 +218,24 @@ shadow-cljs --aliases :frontend release app
 clojure -T:build org.corfield.build/uber :lib dk.cst/dannet :main dk.cst.dannet.web.service :uber-file "\"dannet.jar\""
 java -jar -Xmx4g dannet.jar
 ```
+
+### Running the Site as in Production
+
+Run the production image with the limits of the server (2 cores, 3.5 GB), e.g. to measure memory use:
+
+```shell
+docker build -f docker/dannet/Dockerfile -t dannet-trial .
+docker run --memory=3.5g --cpus=2 -p 3456:3456 \
+  -v dannet-trial-db:/etc/dannet/db \
+  -v "$PWD/bootstrap:/etc/dannet/bootstrap:ro" \
+  -v "$PWD/export:/etc/dannet/export:ro" \
+  dannet-trial
+```
+
+- The volume `dannet-trial-db` holds a copy of a database folder from `db/tdb2/` and of `log.txt`.
+- Add `-e DANNET_CHANGES=https://github.com/kuhumcst/DanNet-changes` for the editor.
+- A client gets 400 pages a minute, so a load script has to vary its `User-Agent` header.
+- Read the heap in use with `jcmd <pid> GC.run` and then `jcmd <pid> GC.heap_info` in the container.
 
 ### Memory Requirements
 
@@ -262,6 +298,10 @@ When releasing a new version of the database:
    `DANNET_CHANGES` points to (see [Running the Editor](#running-the-editor)).
    Make sure that the variable is set: otherwise the build only logs a warning
    and the release is built without those changes.
+
+   Replace the SNAPSHOT heading of the release notes
+   ([pages/releases-en.md](pages/releases-en.md) and
+   [pages/releases-da.md](pages/releases-da.md)) with the new version.
 
 2. Build the database via REPL in `dk.cst.dannet.web.service`:
    ```clojure
@@ -326,7 +366,7 @@ When releasing a new version of the database:
    [dk.cst.dannet.db.query](src/main/dk/cst/dannet/db/query.clj)):
    ```shell
    mv synset-indegree.edn /dannet/db/                      # legacy location
-   mv synset-indegree.edn /dannet/bootstrap/from/2026-08-03/   # alongside the bootstrap inputs
+   mv synset-indegree.edn /dannet/bootstrap/from/<version>/   # alongside the bootstrap inputs
    ```
    If neither exists the service still starts and search still works, but results
    come back unranked and a `:dannet.query/indegrees-unavailable` error is logged.
@@ -345,3 +385,8 @@ When releasing a new version of the database:
    the files still say which IDs are taken. The merge job then writes the new
    version into `merged.edn`, which a site or a build with another release
    refuses. This readies the next cycle.
+
+   Move the files only after the site runs the new release (step 9), or
+   pull requests are checked without the changes that are about to be
+   released. Leave a file in `changes/` if it was merged after the build in
+   step 2.

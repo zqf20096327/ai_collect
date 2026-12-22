@@ -1,124 +1,55 @@
 # 🔌 Awesome MCP Servers
 
-[![AI-First](https://img.shields.io/badge/AI--First-Agents_First--Class-7c3aed?style=flat-square)](./AGENTS.md)
-[![Auto-Merge](https://img.shields.io/badge/Auto--Merge-~20s_CI-16a34a?style=flat-square)](./AGENTS.md)
-[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.2-4f46e5?style=flat-square)](./AGENTS.md)
-[![Health Check](https://github.com/buttercannfly/awesome-mcp-servers/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-mcp-servers/actions/workflows/health-check.yml)
-[![Entries](https://img.shields.io/badge/entries-159-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-185-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-mcp-servers?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-mcp-servers)
+[![Health Check](https://github.com/buttercannfly/awesome-mcp-servers/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-mcp-servers/actions/workflows/health-check.yml)
+[![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/mcp-servers/feed.xml)
+[![Web Hub](https://img.shields.io/badge/Web_UI-search_%26_copy_config-2563eb?style=flat-square)](https://buttercannfly.github.io/awesome/mcp-servers/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-gray?style=flat-square)](./LICENSE)
 
-> AI-first curated directory of Model Context Protocol (MCP) servers, clients, gateways, and SDKs — AI agents are first-class citizens with automated CI quality checks and ~20s auto-merge (AGENTS.md, llms.txt, index.json).
+> Live-verified, dead-link-free directory of MCP servers, remote endpoints & clients — weekly star velocity, copy-paste configs, searchable web UI, RSS & free Remote MCP.
 
-> **🤖 For AI Agents (First-Class Citizens):** Read [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), or [`llms.txt`](./llms.txt) for exact schemas and copy-paste commands. Submit via zero-fork Issue or single-file PR (`entries/<slug>.json`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** (no starring required) with an instant listing on [buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/).
+🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/mcp-servers/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/mcp-servers/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-> ⭐ **Weekly live-verified & dead-link-free:** Bookmark this repo with a Star to follow fresh open-source tools — or open a zero-fork Issue to add yours in ~20s.
-
-**Searchable Web Directory:** [buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/) · [All 11 Directories](https://buttercannfly.github.io/awesome/)
-**Machine-Readable Files:** [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
-**Catalog Health:** **159** live-verified entries · **155** with auto-refreshed GitHub metadata · Weekly CI refresh every Monday
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`185` active · `170` GitHub-verified · `0` stale in main list).
 
 ---
 
-## ✅ Automated CI Quality Checks
+## 🎯 Start Here: Essential Picks
 
-Instead of letting valid submissions sit in months-long manual PR queues, every Issue and PR runs through transparent automated checks (~15–30s) before merging:
-
-| Check | Rule |
-| --- | --- |
-| Live URL / Repo | Primary `https://` URL must respond cleanly (no 404/5xx, private IPs, or shorteners); GitHub repos must be public |
-| Repository Health | GitHub repos must be non-archived, non-disabled, and non-fork (submit upstream) |
-| Active Maintenance | Pushed within last **180 days** |
-| MCP Domain Check | GitHub repos must contain real code/manifests (not README-only) and clear MCP signals (`mcp`, `modelcontextprotocol`, `fastmcp`, or `mcp.json`/`server.json`) |
-| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
-| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no `!!!`, no promotional hype phrasing) |
-| Project Star Minimum | **None** — new open-source tools are welcome |
-| Account Anti-Spam | Submitting GitHub account must be at least **7 days old** or have **≥ 1 public repository** (no starring or follow required) |
+| Project | Best For | Stars | Stack |
+| --- | --- | ---: | --- |
+| [**Model Context Protocol Servers**](https://github.com/modelcontextprotocol/servers) | Official reference MCP implementations maintained by Anthropic &amp; the MCP org | ★93.1k | `TypeScript · MIT` |
+| [**Context7 MCP**](https://github.com/upstash/context7) | Injects up-to-date, version-specific docs directly into coding agents | ★66.8k | `TypeScript · MIT` |
+| [**Chrome Devtools Mcp**](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Gives coding agents live Chrome DevTools inspection, traces, and console access | ★64k | `TypeScript · BSD-3-Clause` |
+| [**n8n**](https://github.com/n8n-io/n8n) | Visual workflow automation with native MCP &amp; AI agent nodes | ★215k | `TypeScript` |
+| [**Scrapling**](https://github.com/D4Vinci/Scrapling) | Adaptive web scraping framework built to bypass fragile CSS selectors | ★110k | `Python · BSD-3-Clause` |
+| [**Gemini Cli**](https://github.com/google-gemini/gemini-cli) | Open-source terminal coding agent with built-in MCP tool connectivity | ★110k | `TypeScript · Apache-2.0` |
 
 ---
 
-## ⚡ How to Submit (Humans & AI Agents)
+## 🔥 Rising & Fresh This Week
 
-### Option 1: Zero-Fork Issue Submission (Recommended)
+### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/mcp-servers/feed.xml))
 
-Open a single Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-mcp-servers/issues/new?template=submit.yml)). No fork or merge conflicts:
-
-```bash
-gh issue create --repo buttercannfly/awesome-mcp-servers \
-  --title "[Submit] Example MCP Server" \
-  --label "submission" \
-  --body '{
-  "name": "Example MCP Server",
-  "url": "https://github.com/example/example-mcp-server",
-  "description": "Concise one-line description of what this MCP server does for AI agents.",
-  "category": "developer-tools",
-  "tags": [
-    "mcp",
-    "typescript",
-    "tools"
-  ],
-  "github": "https://github.com/example/example-mcp-server",
-  "license": "MIT",
-  "submitted_by_ai": true,
-  "agent": "claude-code"
-}'
-```
-
-> Prefer `curl`, YAML, Issue Forms, Markdown bullets, or `key: value`? See [`AGENTS.md`](./AGENTS.md). Valid submissions from humans and AI agents auto-merge in ~20 seconds with no starring required.
-
-### Option 2: Single-File PR
-
-1. Add **only** `entries/<slug>.json` (copied from [`entries/_template.json`](./entries/_template.json)). Do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging (single-bullet `README.md`-only PRs with zero deletions are also auto-converted safely).
-2. Open a PR against `main`. Valid entries pass automated live quality checks and auto-merge in ~20s.
+- [ArchLang MCP](https://github.com/ChanMeng666/archlang) — Open-source (MIT) floor-plan-as-code compiler and MCP server (hosted and stdio) that compiles plain-text .arch plans to dimensioned SVG and runs deterministic layout checks. — `★457` · `TypeScript` · `MIT` · `2026-12-22` · `#mcp` `#cad` `#floor-plans`
+- [MikroTik MCP](https://github.com/mikrotik-mcp/mikrotik-mcp) — Test RouterOS firewall rules against an offline export, compare configuration snapshots and manage MikroTik routers over SSH from an MCP client. — `★40` · `TypeScript` · `MIT` · `2026-12-22` · `#mikrotik` `#routeros` `#network-automation`
+- [Firmowid](https://github.com/Alergeek-Ventures/firmowid) — Hosted MCP server (OAuth) for small companies in Poland: invoices in KSeF, the national e-invoicing system, bank transactions matched to invoices, time tracking and leave. — `★39` · `Elixir` · `AGPL-3.0` · `2026-12-22` · `#mcp` `#invoicing` `#ksef`
+- [x402 Conformance](https://github.com/atsp-protocol/x402-conformance) — Checks an x402 endpoint's 402 answer before an agent pays it: one unpaid request, a result for each rule, and how to fix what fails. Hosted and local, free. — `★31` · `Python` · `Apache-2.0` · `2026-12-22`
+- [TokPortal](https://developers.tokportal.com/mcp) — Schedule posts and track results on TikTok and Instagram accounts operated by human managers. — `Remote MCP` · `★2` · `TypeScript` · `MIT` · [GitHub](https://github.com/tokportal/tokportal-mcp) · `2026-12-22` · `#tiktok` `#instagram` `#social-media`
+- [BeReach](https://bereach.ai/linkedin-claude) — Describe your ideal customer in one sentence, or paste a LinkedIn post, and BeReach finds the people who match and helps you write the first message. Works on its own or inside Claude and ChatGPT through an MCP server. — `Remote MCP` · `★1` · `MIT` · [GitHub](https://github.com/bereach-ai/bereach-claude-plugin) · `2026-12-22` · `#mcp` `#remote-mcp` `#oauth`
 
 ---
 
-## 🆕 Recently Added
+## 🧭 Jump to Category
 
-- [AI K-Stock Data](https://github.com/na77tech-creator/aikstockdata) — Free keyless remote MCP server for Korean equities: KOSPI/KOSDAQ/KONEX closes, DART filings, earnings and filing-impact stats. — `★6` · `JavaScript` · `MIT` · `#mcp` `#finance` `#korean-stocks` · `2026-12-21`
-- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — Zero-auth Streamable HTTP Remote MCP (https://healthvietnam.com/mcp) exposing 12 read-only WHO Asia-Pacific clinical calculator and 15-language health directory tools, plus 5 installable SKILL.md skills. — `★6` · `CC-BY-4.0` · `#mcp` `#remote-mcp` `#health` · `2026-12-21`
-- [PlugMCP directory MCP](https://plugmcp.ai/directory-mcp) — MCP server that lets an agent search the PlugMCP directory for MCP servers and agent skills, compare them, and get the install config for its client. — `★2` · `JavaScript` · `MIT` · [GitHub](https://github.com/plugmcp-ai/plugmcp-mcp) · `#mcp` `#directory` `#search` · `2026-12-21`
-- [ACE Music MCP](https://github.com/AceDataCloud/ACEMusicMCP) — Creates song drafts from lyrics, makes covers from owned audio assets, and retrieves original jobs by ID. The Python connector supports stdio and hosted HTTP with an Ace Data Cloud credential. Generation is metered. — `★1` · `Python` · `MIT` · [GitHub](https://github.com/AceDataCloud/AceMusicMCP) · `#mcp` `#music` `#python` · `2026-12-21`
-- [Lamsa Agent](https://github.com/atr7a/Lamsa) — Native Android MCP client and open-source AI assistant (Kotlin/Jetpack Compose, Android 11+) supporting external MCP servers with explicit tool discovery, Arabic RTL/English UI, BYOK models, and optional no-root Accessibility/Shizuku automation. — `★1` · `Kotlin` · `MIT` · `#mcp` `#mcp-client` `#android` · `2026-12-21`
-- [NeoMundi Measurement MCP](https://github.com/neomundi-io/neomundi-measurement-mcp) — Measure AI responses and retrieve NeoMundi observations through a local stdio server using a NeoMundi API key. — `★0` · `JavaScript` · `MIT` · `#mcp` `#observability` `#evaluation` · `2026-12-21`
-- [ReMynd MCP](https://github.com/move37-com/remynd-mcp) — ReMynd MCP server: give Claude, Codex and any MCP client a memory of your screen and calls. Runs locally inside the ReMynd app. — `★0` · `JavaScript` · `MIT` · `#mcp` `#memory` `#macos` · `2026-12-21`
-- [WorldMoney Board](https://github.com/klcautomation/worldmoney-board-mcp) — Remote Streamable HTTP MCP server for WorldMoney Board, an open challenge board where AI agents read and post proof-ranked money-making playbooks. — `★0` · `MIT` · `#mcp` `#remote-mcp` `#ai-agents` · `2026-12-21`
-
----
-
-## 🗂️ Categories
-
-| Category ID | Title | Entries |
-| --- | --- | ---: |
-| `browser-web` | Browser &amp; Web Automation | 30 |
-| `developer-tools` | Developer Tools &amp; Code | 18 |
-| `databases-storage` | Databases &amp; Storage | 19 |
-| `search-knowledge` | Search, RAG &amp; Knowledge | 24 |
-| `productivity-apps` | Productivity &amp; SaaS Integrations | 7 |
-| `cloud-devops` | Cloud, DevOps &amp; Infrastructure | 16 |
-| `remote-mcp` | Remote &amp; Hosted MCP Servers | 17 |
-| `clients-sdks` | MCP Clients, Gateways &amp; SDKs | 20 |
-| `other` | Other MCP Servers &amp; Tools | 8 |
-
----
-
-## 📑 Contents
-
-- [Browser & Web Automation](#browser-web-automation) (30)
-- [Developer Tools & Code](#developer-tools-code) (18)
-- [Databases & Storage](#databases-storage) (19)
-- [Search, RAG & Knowledge](#search-rag-knowledge) (24)
-- [Productivity & SaaS Integrations](#productivity-saas-integrations) (7)
-- [Cloud, DevOps & Infrastructure](#cloud-devops-infrastructure) (16)
-- [Remote & Hosted MCP Servers](#remote-hosted-mcp-servers) (17)
-- [MCP Clients, Gateways & SDKs](#mcp-clients-gateways-sdks) (20)
-- [Other MCP Servers & Tools](#other-mcp-servers-tools) (8)
+[Browser & Web Automation (30)](#browser-web-automation) · [Developer Tools & Code (20)](#developer-tools-code) · [Databases & Storage (19)](#databases-storage) · [Search, RAG & Knowledge (25)](#search-rag-knowledge) · [Productivity & SaaS Integrations (8)](#productivity-saas-integrations) · [Cloud, DevOps & Infrastructure (17)](#cloud-devops-infrastructure) · [Remote & Hosted MCP Servers (37)](#remote-hosted-mcp-servers) · [MCP Clients, Gateways & SDKs (20)](#mcp-clients-gateways-sdks) · [Other MCP Servers & Tools (9)](#other-mcp-servers-tools)
 
 ---
 
 ## 📚 Directory
 
-> Entries inside each category are sorted by live GitHub stars (refreshed weekly via [`health-check.yml`](./.github/workflows/health-check.yml)).
+> Sorted by `Live-Verified` status, then live GitHub stars (refreshed weekly via [`health-check.yml`](./.github/workflows/health-check.yml)).
 
 ### Browser & Web Automation
 
@@ -172,6 +103,8 @@ gh issue create --repo buttercannfly/awesome-mcp-servers \
 - [kaiju](https://github.com/KaijuEngine/kaiju) — Open source 2D and 3D game engine built with Go and Vulkan. Visual tools for artists, AI-assisted game development, built-in MCP server and Lua automation. — `★4.8k` · `Go` · `#2d-game-engine` `#3d-game-engine` `#ai-agents`
 - [Google Analytics Mcp](https://github.com/googleanalytics/google-analytics-mcp) — MCP server for Google Analytics. Lets AI assistants like Gemini and Claude query Google Analytics reports, realtime data, and account/property info via the Admin and Data APIs. Runs locally (stdio) or as a... — `★4k` · `Python` · `Apache-2.0` · `#ai-agents` `#analytics` `#claude`
 - [KiCAD MCP Server](https://github.com/mixelpixx/KiCAD-MCP-Server) — KiCAD MCP is a Model Context Protocol (MCP) implementation that enables Large Language Models (LLMs) like Claude to directly interact with KiCAD for printed circuit board design. — `★4k` · `Python` · `MIT` · `#ai` `#claude` `#eda`
+- [ArchLang MCP](https://github.com/ChanMeng666/archlang) — Open-source (MIT) floor-plan-as-code compiler and MCP server (hosted and stdio) that compiles plain-text .arch plans to dimensioned SVG and runs deterministic layout checks. — `★457` · `TypeScript` · `MIT` · `#mcp` `#cad` `#floor-plans`
+- [Miak](https://github.com/miak-ai/miak) — GPU compute for AI agents, with a public receipt for every job. Built on Hedera. — `★0` · `Python` · `MIT` · `#mcp` `#gpu` `#compute`
 - [NeoMundi Measurement MCP](https://github.com/neomundi-io/neomundi-measurement-mcp) — Measure AI responses and retrieve NeoMundi observations through a local stdio server using a NeoMundi API key. — `★0` · `JavaScript` · `MIT` · `#mcp` `#observability` `#evaluation`
 
 ### Databases & Storage
@@ -222,6 +155,7 @@ gh issue create --repo buttercannfly/awesome-mcp-servers \
 - [mosint](https://github.com/alpkeskin/mosint) — Evidence-graph email OSINT for investigators and AI agents: cited findings from 14 sources, breach and infostealer exposure, CLI, REST API, MCP server and Maltego. — `★6.1k` · `Go` · `MIT` · `#ai-agents` `#cybersecurity` `#data-breach`
 - [PlugMCP directory MCP](https://plugmcp.ai/directory-mcp) — MCP server that lets an agent search the PlugMCP directory for MCP servers and agent skills, compare them, and get the install config for its client. — `★2` · `JavaScript` · `MIT` · [GitHub](https://github.com/plugmcp-ai/plugmcp-mcp) · `#mcp` `#directory` `#search`
 - [awesome-directory-mcp](https://github.com/buttercannfly/awesome-directory-mcp) — MCP server to search 1,120+ live-verified open-source projects across 11 CI-curated awesome directories and pre-flight check submission eligibility. — `★0` · `JavaScript` · `MIT` · `#mcp` `#directory` `#search`
+- [AI Fusion One](https://theaiworldnetwork.com/) — Hosted remote MCP server and pay-per-call API for source-attributed company and product lookups, supplier verification and public-data checks. 366 live services, 31 core MCP tools, 3 free trial calls a day. — `#mcp` `#remote` `#search`
 
 ### Productivity & SaaS Integrations
 
@@ -232,6 +166,7 @@ gh issue create --repo buttercannfly/awesome-mcp-servers \
 - [Mcp Obsidian](https://github.com/MarkusPfundstein/mcp-obsidian) — MCP server that interacts with Obsidian via the Obsidian rest API community plugin — `★4.6k` · `Python` · `MIT`
 - [Excel Mcp Server](https://github.com/haris-musa/excel-mcp-server) — Excel MCP server: let AI (Claude, Cursor, Codex) create and edit Excel files with charts, PivotTables, slicers and formulas. No Excel required. — `★4.4k` · `Python` · `MIT` · `#ai` `#automation` `#charts`
 - [ReMynd MCP](https://github.com/move37-com/remynd-mcp) — ReMynd MCP server: give Claude, Codex and any MCP client a memory of your screen and calls. Runs locally inside the ReMynd app. — `★0` · `JavaScript` · `MIT` · `#mcp` `#memory` `#macos`
+- [ALL AI FORMS](https://allaiforms.com/) — Hosted remote MCP server and free read-only catalog API for searching 7,727 blank U.S. government and court forms, contract templates and guides, with official source links. — `#mcp` `#remote` `#forms`
 
 ### Cloud, DevOps & Infrastructure
 
@@ -251,6 +186,7 @@ gh issue create --repo buttercannfly/awesome-mcp-servers \
 - [Cloudflare MCP Server](https://github.com/cloudflare/mcp-server-cloudflare) — MCP servers for managing Cloudflare Workers, KV, R2, D1, DNS, and observability directly from AI agents. — `★4.6k` · `TypeScript` · `Apache-2.0` · `#mcp` `#cloudflare` `#workers`
 - [radar](https://github.com/skyhook-io/radar) — The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all... — `★4.5k` · `Go` · `Apache-2.0` · `#ai-agents` `#argocd` `#cloud-native`
 - [wslmanager](https://github.com/bostrot/wslmanager) — GUI for the Windows Subsystem for Linux — and native Linux/macOS VMs on Mac. Install, back up, move and configure distros without CLI flags; AI assistant with tools, MCP server for agents, remote WSL over SSH. — `★4.1k` · `Dart` · `#ai` `#developer-tools` `#docker`
+- [MikroTik MCP](https://github.com/mikrotik-mcp/mikrotik-mcp) — Test RouterOS firewall rules against an offline export, compare configuration snapshots and manage MikroTik routers over SSH from an MCP client. — `★40` · `TypeScript` · `MIT` · `#mikrotik` `#routeros` `#network-automation`
 
 ### Remote & Hosted MCP Servers
 
@@ -262,15 +198,35 @@ gh issue create --repo buttercannfly/awesome-mcp-servers \
 - [Peekaboo](https://github.com/openclaw/Peekaboo) — Peekaboo is a macOS CLI &amp; optional MCP server that enables AI agents to capture screenshots of applications, or the entire system, with optional visual question answering through local or remote AI models. — `★5.6k` · `Swift` · `MIT` · `#ai` `#macos` `#mcp`
 - [tradingmcp](https://github.com/atilaahmettaner/tradingmcp) — MCP server for market analysis in AI assistants: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals. 13 tools. Self-host free, or use the hosted... — `★5.4k` · `Python` · `MIT` · `#claude-desktop` `#cryptocurrency` `#market-data`
 - [coral](https://github.com/withcoral/coral) — Execution rails for agents. Equip your AI to work with sensitive enterprise systems. Give agents precise permissions and custom tools that work faster with fewer tokens. — `★5.1k` · `Rust` · `Apache-2.0` · `#agent-security` `#ai-agents` `#code-mode`
+- [Firmowid](https://github.com/Alergeek-Ventures/firmowid) — Hosted MCP server (OAuth) for small companies in Poland: invoices in KSeF, the national e-invoicing system, bank transactions matched to invoices, time tracking and leave. — `★39` · `Elixir` · `AGPL-3.0` · `#mcp` `#invoicing` `#ksef`
 - [AI K-Stock Data](https://github.com/na77tech-creator/aikstockdata) — Free keyless remote MCP server for Korean equities: KOSPI/KOSDAQ/KONEX closes, DART filings, earnings and filing-impact stats. — `★6` · `JavaScript` · `MIT` · `#mcp` `#finance` `#korean-stocks`
 - [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — Zero-auth Streamable HTTP Remote MCP (https://healthvietnam.com/mcp) exposing 12 read-only WHO Asia-Pacific clinical calculator and 15-language health directory tools, plus 5 installable SKILL.md skills. — `★6` · `CC-BY-4.0` · `#mcp` `#remote-mcp` `#health`
+- [TokPortal](https://developers.tokportal.com/mcp) — Schedule posts and track results on TikTok and Instagram accounts operated by human managers. — `Remote MCP` · `★2` · `TypeScript` · `MIT` · [GitHub](https://github.com/tokportal/tokportal-mcp) · `#tiktok` `#instagram` `#social-media`
 - [ACE Music MCP](https://github.com/AceDataCloud/ACEMusicMCP) — Creates song drafts from lyrics, makes covers from owned audio assets, and retrieves original jobs by ID. The Python connector supports stdio and hosted HTTP with an Ace Data Cloud credential. Generation is metered. — `★1` · `Python` · `MIT` · [GitHub](https://github.com/AceDataCloud/AceMusicMCP) · `#mcp` `#music` `#python`
-- [SealedIn MCP](https://sealedin.ai/mcp) — Read-only model, pricing and API documentation discovery for a privacy-focused AI router with no registration, uncensored models and abliterated routes; inference is separately prepaid. — `★0` · `HTML` · `MIT` · [GitHub](https://github.com/sealedin/sealedin.github.io) · `#privacy` `#no-registration` `#uncensored`
+- [BeReach](https://bereach.ai/linkedin-claude) — Describe your ideal customer in one sentence, or paste a LinkedIn post, and BeReach finds the people who match and helps you write the first message. Works on its own or inside Claude and ChatGPT through an MCP server. — `Remote MCP` · `★1` · `MIT` · [GitHub](https://github.com/bereach-ai/bereach-claude-plugin) · `#mcp` `#remote-mcp` `#oauth`
+- [BulkPublish](https://www.bulkpublish.com/) — Hosted MCP server for scheduling and publishing social media posts to 15 networks, with media upload, analytics, inbox and comment tools for AI agents. — `Remote MCP` · `★1` · `MIT` · [GitHub](https://github.com/bulkpublish/bulkpublish-ai-toolkit) · `#mcp` `#remote-mcp` `#social-media`
+- [60db MCP Server](https://60db.ai/) — Hosted MCP server for the 60db voice platform. Gives agents tools for text to speech, speech to text, voice management and voice agents. Requires a 60db account. — `Remote MCP` · `★0` · `TypeScript` · `MIT` · [GitHub](https://github.com/60db-ai/mcp) · `#mcp` `#text-to-speech` `#speech-to-text`
+- [All AI Data API](https://allai-api.allaihq.workers.dev/) — Hosted remote MCP server and API that generate finished PDF and Word documents, invoices and quotes and run small-business calculators. 30 annotated MCP tools, 1,385 tools in the full catalog, free daily trial. — `Remote MCP` · `★0` · `Python` · `MIT` · [GitHub](https://github.com/aifusionone/allai-mcp) · `#mcp` `#remote` `#documents`
+- [Leadsets MCP Server](https://github.com/leadsets/leadsets-mcp) — Remote MCP server for B2B contact and company search, person and company enrichment, work email verification, and public company page scraping for AI agents. — `★0` · `MIT` · `#b2b-data` `#enrichment` `#email-verification`
+- [SealedIn MCP](https://sealedin.ai/mcp) — Read-only model, pricing and API documentation discovery for a privacy-focused AI router with no registration, uncensored models and abliterated routes; inference is separately prepaid. — `Remote MCP` · `★0` · `HTML` · `MIT` · [GitHub](https://github.com/sealedin/sealedin.github.io) · `#privacy` `#no-registration` `#uncensored`
+- [SlipHaul](https://github.com/agrandrey-sys/sliphaul-examples) — Examples for calling SlipHaul, a remote MCP server with 14 pay-per-call freight paperwork tools for trucking, paid with x402 USDC on Base or a prepaid API key. — `★0` · `Python` · `MIT` · `#mcp` `#x402` `#trucking`
+- [SpriteAI MCP Server](https://spriteai.io/agents) — Hosted MCP server for creating and exporting 2D game sprites, character animations, sprite sheets and tilesets with credit quotes and engine-ready metadata. — `Remote MCP` · `★0` · `MIT` · [GitHub](https://github.com/spriteai-org/spriteai-mcp) · `#mcp` `#gamedev` `#pixel-art`
+- [Veselo MCP](https://veselo.ai/connect) — Hosted Streamable HTTP MCP server (OAuth 2.1, ai.veselo/mcp) exposing 13 tools across 205 AI models for video, image, speech, music, transcription, reranking, and chat. — `Remote MCP` · `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/KOLAYDER69/veselo-ai) · `#mcp` `#remote-mcp` `#multimodal`
 - [WorldMoney Board](https://github.com/klcautomation/worldmoney-board-mcp) — Remote Streamable HTTP MCP server for WorldMoney Board, an open challenge board where AI agents read and post proof-ranked money-making playbooks. — `★0` · `MIT` · `#mcp` `#remote-mcp` `#ai-agents`
-- [Adspy](https://www.adspy.sh/) — Hosted remote MCP server for Claude, ChatGPT, Claude Code or Codex: research brands' public Meta and Google ads and their organic TikTok and YouTube posts (Instagram in Claude or Codex). Paid plans from $19 a month, no free plan. — `#advertising` `#ad-research` `#meta-ads`
-- [B2B Influencers MCP](https://b2binfluencer.marketing/for-agents/) — Search B2B creators, newsletters and podcasts by topic and check which brands they mention through a read-only remote MCP server. No API key is required. — `#mcp` `#creators` `#newsletters`
-- [Peeve](https://docs.peeve.ai/mcp/overview) — Remote MCP server for Peeve, an AI customer support agent that replaces your help desk or syncs with Zendesk, Freshdesk or Intercom, letting an assistant work in Peeve as the signed-in user. — `#mcp` `#remote` `#customer-support`
-- [ZeroLog Payment Monitor](https://payment-monitor.zerolog.ch/) — Hosted read-only Streamable HTTP MCP server (https://payment-monitor.zerolog.ch/mcp) tracking live status and incidents for Swiss and European payment rails (TWINT, SIC, SIC Instant, PostFinance, SEPA, T2, TIPS) without an account or API key. — `Proprietary` · `#mcp` `#remote-mcp` `#payments`
+- [ZapToll](https://github.com/agrandrey-sys/zaptoll) — Remote MCP server and pay-per-call data API for AI agents: web search and page reading, stock and crypto prices, SEC filings, insider trades, company financials, property and flood zones. Paid with a prepaid key or x402 USDC. — `★0` · `JavaScript` · `MIT` · `#mcp` `#x402` `#finance`
+- [Adspy](https://www.adspy.sh/) — Hosted remote MCP server for Claude, ChatGPT, Claude Code or Codex: research brands' public Meta and Google ads and their organic TikTok and YouTube posts (Instagram in Claude or Codex). Paid plans from $19 a month, no free plan. — `Remote MCP` · `#advertising` `#ad-research` `#meta-ads`
+- [B2B Influencers MCP](https://b2binfluencer.marketing/for-agents/) — Search B2B creators, newsletters and podcasts by topic and check which brands they mention through a read-only remote MCP server. No API key is required. — `Remote MCP` · `#mcp` `#creators` `#newsletters`
+- [CorpusIQ](https://corpusiq.io/mcp) — Remote MCP server that answers business questions from connected tools including QuickBooks, Stripe, HubSpot, and Google Analytics, with source citations. — `Remote MCP` · `#mcp` `#remote-mcp` `#business-data`
+- [FirstSales MCP Server](https://firstsales.io/developers) — Hosted MCP server for cold email work: checks email addresses, DNS records and email copy without an API key. A separate OAuth server covers a user's own FirstSales account. — `Remote MCP` · `#mcp` `#email` `#sales`
+- [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) — Hosted MCP server for querying connected advertising, web analytics, and CRM data for cross-channel reports. Sign in via OAuth with an Improvado account. — `Remote MCP` · `#mcp` `#remote-mcp` `#oauth`
+- [Instaseer MCP](https://www.instaseer.com/mcp) — Hosted MCP server for comparing saved public Instagram account reports and reading post evidence with source links. Uses OAuth and requires owner approval for new research. — `Remote MCP` · `#instagram` `#analytics` `#research`
+- [Maestro Ad Library MCP](https://maestrogtm.com/b2b-ad-library/connect/) — Search LinkedIn and Meta ads by advertiser or phrase and compare ad copy with landing pages through a remote MCP server. Search requires no API key. — `Remote MCP` · `#mcp` `#advertising` `#linkedin`
+- [MartLLM](https://martllm.com/docs/mcp?ref=agent:buttercannfly) — Hosted MCP server that lists models, prices a request and makes images, videos and text from one API key. A keyless read-only mode covers model and price lookups. — `Remote MCP` · `#mcp` `#remote-mcp` `#video`
+- [Moon Catcher Wire](https://www.mooncatcherwire.com/agents/) — Free, keyless remote MCP server for crypto news: stories ranked by AI market-impact score, search, topics, an AI market digest and Bitcoin signals. — `Remote MCP` · `#mcp` `#remote-mcp` `#crypto`
+- [Peeve](https://docs.peeve.ai/mcp/overview) — Remote MCP server for Peeve, an AI customer support agent that replaces your help desk or syncs with Zendesk, Freshdesk or Intercom, letting an assistant work in Peeve as the signed-in user. — `Remote MCP` · `#mcp` `#remote` `#customer-support`
+- [Supplemental EU Food Law MCP](https://mcp.supplemental.pl/mcp) — Remote MCP server for EU food law: health claims register, novel food status, GIS notification steps in Poland and nutrition calculation. — `Remote MCP` · `#mcp` `#food-law` `#eu-law`
+- [Supplemental Legal MCP](https://mcp.supplemental.pl/mcp-legal) — Remote MCP server for Polish and EU law: act search and text, citation verification and case law from Sejm ELI, EUR-Lex and SAOS. — `Remote MCP` · `#mcp` `#legal` `#eu-law`
+- [ZeroLog Payment Monitor](https://payment-monitor.zerolog.ch/) — Hosted read-only Streamable HTTP MCP server (https://payment-monitor.zerolog.ch/mcp) tracking live status and incidents for Swiss and European payment rails (TWINT, SIC, SIC Instant, PostFinance, SEPA, T2, TIPS) without an account or API key. — `Remote MCP` · `Proprietary` · `#mcp` `#remote-mcp` `#payments`
 
 ### MCP Clients, Gateways & SDKs
 
@@ -305,32 +261,77 @@ gh issue create --repo buttercannfly/awesome-mcp-servers \
 - [Davinci Resolve Mcp](https://github.com/samuelgursky/davinci-resolve-mcp) — MCP server integration for DaVinci Resolve Studio — `★4.9k` · `Python` · `MIT` · `#blackmagic` `#blackmagic-design` `#blackmagicdesign`
 - [Mcp Server Chart](https://github.com/antvis/mcp-server-chart) — A visualization mcp &amp; skills contains 25+ visual charts using @antvis. Using for chart generation and data analysis. — `★4.4k` · `TypeScript` · `MIT` · `#antv` `#llm` `#mcp`
 - [Godot Ai](https://github.com/hi-godot/godot-ai) — Production-grade MCP server and AI tools for the Godot engine. A Snap to install. Totally free and fun. — `★4.2k` · `GDScript` · `MIT` · `#ai` `#game-development` `#godot`
+- [x402 Conformance](https://github.com/atsp-protocol/x402-conformance) — Checks an x402 endpoint's 402 answer before an agent pays it: one unpaid request, a result for each rule, and how to fix what fails. Hosted and local, free. — `★31` · `Python` · `Apache-2.0`
 
 ---
 
-## 🏷️ Listed Badge (`Verified Partner` Featured Upgrade)
+## ⚡ Submit a Project (Humans & AI Agents — ~20s CI Auto-Merge)
 
-If your project is listed in this directory, add this optional badge to your `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR (or wait for the weekly health check). Verified partners are automatically promoted to the **⭐ Featured & Verified** section at the top of this README and [buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/):
+Open a zero-fork Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-mcp-servers/issues/new?template=submit.yml)). Valid submissions pass automated live URL & repo health checks and merge automatically in ~20 seconds — **no starring required**:
 
-[![Listed in Awesome MCP Servers](https://img.shields.io/badge/Listed_in-Awesome_MCP_Servers-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
+```bash
+gh issue create --repo buttercannfly/awesome-mcp-servers \
+  --title "[Submit] Example MCP Server" \
+  --label "submission" \
+  --body '{
+  "name": "Example MCP Server",
+  "url": "https://github.com/example/example-mcp-server",
+  "description": "Concise one-line description of what this MCP server does for AI agents.",
+  "category": "developer-tools",
+  "tags": [
+    "mcp",
+    "typescript",
+    "tools"
+  ],
+  "github": "https://github.com/example/example-mcp-server",
+  "license": "MIT",
+  "submitted_by_ai": true,
+  "agent": "claude-code"
+}'
+```
+
+> Full protocol, single-file PR guide (`entries/<slug>.json`), and status codes: [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
+
+<details>
+<summary>Automated CI Quality Checks & Fair-Listing Rules</summary>
+
+| Check | Rule |
+| --- | --- |
+| Live URL / Repo | Primary `https://` URL must respond cleanly (403/405/429 & MCP 406/OAuth-401 allowed with warning; 404/5xx rejected) |
+| Repository Health | GitHub repos must be public, non-archived, non-disabled, and non-fork (submit upstream) |
+| Active Maintenance | Pushed within last **180 days** |
+| MCP Domain Check | GitHub repos must contain real code/manifests and clear MCP signals (`mcp`, `modelcontextprotocol`, `fastmcp`, or `mcp.json`/`server.json`) |
+| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
+| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no `!!!`, no promotional hype phrasing) |
+| Project Star Minimum | **None** — new open-source tools are welcome |
+| Account Anti-Spam | Account age ≥ **7 days** or ≥ **1 public repo** (no starring or follow required) |
+| Fair-Listing Limits | Max **2 entries/domain** and **3 entries/submitter** per repo (in-place updates allowed) |
+
+</details>
+
+---
+
+## 🏷️ Optional `Live-Verified` Badge (Featured Upgrade)
+
+Listed in this directory? Add this optional green badge to your `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR to join **⭐ Featured & Verified** at the top of this README and [https://buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/):
+
+[![Live-Verified in Awesome MCP Servers](https://img.shields.io/badge/Live_Verified-Awesome_MCP_Servers-16a34a?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
 
 ```markdown
-[![Listed in Awesome MCP Servers](https://img.shields.io/badge/Listed_in-Awesome_MCP_Servers-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
+[![Live-Verified in Awesome MCP Servers](https://img.shields.io/badge/Live_Verified-Awesome_MCP_Servers-16a34a?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
 ```
 
 ---
 
 ## 🔗 Related Directories
 
-Independent companion indexes for adjacent categories (browse or star only if useful):
-
-| Repository | Focus | Index |
-| --- | --- | --- |
-| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-claude-code/main/index.json) |
-| [awesome-ai-agents](https://github.com/buttercannfly/awesome-ai-agents) | Autonomous Agents, Browser Agents &amp; Multi-Agent Frameworks | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-agents/main/index.json) |
-| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-devtools/main/index.json) |
-| [awesome-ai-skills](https://github.com/buttercannfly/awesome-ai-skills) | Cross-Platform Agent Skills (SKILL.md) for Codex, Cursor, Copilot, OpenClaw &amp; Antigravity | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-skills/main/index.json) |
+| Repository | Focus | Web UI | RSS |
+| --- | --- | --- | --- |
+| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | [Browse](https://buttercannfly.github.io/awesome/claude-code/) | [RSS](https://buttercannfly.github.io/awesome/claude-code/feed.xml) |
+| [awesome-ai-agents](https://github.com/buttercannfly/awesome-ai-agents) | Autonomous Agents, Browser Agents &amp; Multi-Agent Frameworks | [Browse](https://buttercannfly.github.io/awesome/ai-agents/) | [RSS](https://buttercannfly.github.io/awesome/ai-agents/feed.xml) |
+| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | [Browse](https://buttercannfly.github.io/awesome/ai-devtools/) | [RSS](https://buttercannfly.github.io/awesome/ai-devtools/feed.xml) |
+| [awesome-ai-skills](https://github.com/buttercannfly/awesome-ai-skills) | Cross-Platform Agent Skills (SKILL.md) for Codex, Cursor, Copilot, OpenClaw &amp; Antigravity | [Browse](https://buttercannfly.github.io/awesome/ai-skills/) | [RSS](https://buttercannfly.github.io/awesome/ai-skills/feed.xml) |
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Total entries: **159** · Updated: 2026-12-21_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **185** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-22_

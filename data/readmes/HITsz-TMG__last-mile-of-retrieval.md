@@ -10,7 +10,7 @@
 
 In traditional search, retrieval serves as **Output**: the system returns a ranked list, and the user takes it from there. We call the work between finding relevant material and using it to complete a task **the last mile of retrieval**.
 
-LLMs take on more of that work across three roles. In **Context**, the model answers using passages selected by a retriever. In **Tool**, the model decides when and what to search for, while the retriever selects the results. In **Test-Time Compute (TTC)**, the model exercises greater agency by computing over corpus material at test time and using intermediate results to decide what to do next.
+LLMs take on more of that work across three roles. In **Context**, the model answers using passages selected by a retriever. In **Tool**, the model decides when and what to search for, while the retriever selects the results. In **Test-Time Compute (TTC)**, the model exercises greater agency by computing over corpus material at test time and using intermediate results to guide further exploration. This extends the last mile to include work traditionally handled by specialized retrieval systems.
 
 Our survey reviews representative methods and benchmarks across all four retrieval roles and outlines what IR research should focus on in the post-RAG era.
 
@@ -55,11 +55,11 @@ Consider a user looking for an answer in a document collection. In the **Output*
 
 In the **Tool** setting, the model decides when to search and what to request. The underlying retriever matches each request against the corpus and selects candidates. With **test-time compute (TTC)**, the model decides which operations to run on accessible corpus material and how to combine the results. These roles can coexist. A model can use an index to find documents and then use code to filter, read, and compare their contents.
 
-### Defining Capabilities and Relative Reliance
+### Shifting Responsibilities in the Last Mile of Retrieval
 
 <!-- Match both comparisons to the survey table titled "Defining capabilities and relative reliance across the four retrieval roles". -->
 
-**Defining capabilities.** A check mark (✓) indicates a defining model capability. A cross (×) means the role does not require that capability.
+**Defining capabilities.** A check mark (✓) indicates a capability typically associated with the role. A cross (×) means the role does not require that capability.
 
 | Retrieval role | Answer generation | Retrieval agency | Corpus interaction |
 | -------------- | :---------------: | :--------------: | :----------------: |
@@ -76,6 +76,15 @@ In the **Tool** setting, the model decides when to search and what to request. T
 | **Context**    |     Low     |       High        |     Medium      |
 | **Tool**       |     Low     |      Medium       |      High       |
 | **TTC**        |     Low     |        Low        |      High       |
+
+**Shifts in responsibility.** LLMs increasingly take on work previously left to users. In TTC, the last mile extends to work traditionally handled by specialized retrieval systems.
+
+| Retrieval role | User → LLM | Retrieval system → LLM |
+| --- | --- | --- |
+| **Output** | — | — |
+| **Context** | Answer generation | — |
+| **Tool** | Answer generation + retrieval agency | — |
+| **TTC** | Answer generation + retrieval agency | **Corpus interaction** |
 
 ### Evaluation Protocols by Role
 
@@ -234,7 +243,6 @@ _The left panel shows a retrieval pipeline selecting evidence for the model. The
 - **Chain-of-Retrieval Augmented Generation** [![NeurIPS 2025](https://img.shields.io/badge/NeurIPS-2025-blue)](https://proceedings.neurips.cc/paper_files/paper/2025/hash/566aad4fac1acf17fd1ae8c3aef75326-Abstract-Conference.html) [![GitHub code](https://img.shields.io/badge/GitHub-white)](https://github.com/microsoft/LMOps/tree/main/corag)
 - **Supervising the search process produces reliable and generalizable information-seeking agents** [![Nature Communications 2026.10](https://img.shields.io/badge/Nat%20Commun-2026.10-blue)](https://doi.org/10.1038/s41467-026-78807-z) [![arXiv v3 2026.05](https://img.shields.io/badge/arXiv%20v3-2026.05-red)](https://arxiv.org/abs/2502.13957v3) [![GitHub repository](https://img.shields.io/github/stars/RAG-Gym/RAG-Gym.svg?style=social)](https://github.com/RAG-Gym/RAG-Gym)
 - **R1-Searcher: Incentivizing the Search Capability in LLMs via Reinforcement Learning** [![arXiv 2025.03](https://img.shields.io/badge/arXiv-2025.03-red)](https://arxiv.org/abs/2503.05592) [![GitHub repository](https://img.shields.io/github/stars/RUCAIBox/R1-Searcher.svg?style=social)](https://github.com/RUCAIBox/R1-Searcher)
-- **Search-o1: Agentic Search-Enhanced Large Reasoning Models** *(prompt-based search at inference time)* [![EMNLP 2025.11](https://img.shields.io/badge/EMNLP-2025.11-blue)](https://aclanthology.org/2025.emnlp-main.276/) [![GitHub repository](https://img.shields.io/github/stars/RUC-NLPIR/Search-o1.svg?style=social)](https://github.com/RUC-NLPIR/Search-o1)
 
 **Web research**
 
@@ -521,9 +529,9 @@ _Papers are grouped by first submission. The analysis uses the titles and abstra
 
 ### Current Limitations
 
-- **Scope.** This survey examines how the role of retrieval evolves as LLMs assume greater responsibility for information retrieval. It covers individual research areas and techniques selectively.
-- **Coverage.** Rapid growth in the TTC literature makes a complete inventory of relevant studies difficult.
-- **Depth across roles.** TTC receives the most detailed method comparison. Output, Context, and Tool receive shorter treatments.
+- **Coverage.** The rapid emergence of new work, particularly on retrieval as TTC, makes it difficult to provide exhaustive coverage.
+- **Depth across roles.** We focus mainly on retrieval as TTC. Our discussion of retrieval as output, context, and tool is relatively concise, as these areas have been extensively reviewed in prior surveys.
+- **Empirical findings.** Our empirical synthesis draws on experiments reported in prior studies. The effects of workspace design, information organization, and computational budgets may vary across models, tasks, and corpora.
 
 ### Future Research Directions
 

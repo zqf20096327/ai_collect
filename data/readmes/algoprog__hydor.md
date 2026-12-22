@@ -97,7 +97,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-answers.webp" alt="The Trip planner app's answer: four days in Lisbon on a map, day by day" />
       <p><b><a href="docs/guide/10-apps.md">Answers you can use</a></b><br />
-      232 dynamic UIs (charts, maps, tables, quizzes, code you can run) and 46 ready-made apps that open their answer in a view of their own.</p>
+      232 dynamic UIs and 46 ready-made apps grouped by task. Search by question or result, try an example, then refine the answer in place.</p>
     </td>
   </tr>
   <tr>
@@ -147,7 +147,7 @@ Six reasons to move your work here:
     <td width="50%" valign="top">
       <img src="docs/media/readme-experiments.webp" alt="Experiments: a sweep's runs on shared charts, with the queue and the GPUs at the left" />
       <p><b><a href="docs/guide/24-experiments.md">Experiments</a></b><br />
-      Follow training and evaluation runs by status or project. See progress, queue reasons and failures across your GPUs, clusters and Hugging Face Jobs. Compare runs with live charts, sweeps and results tables. Expand the summary in an agent’s reply to check each run and see what it’s waiting for.</p>
+      Follow training and evaluation runs by status or project. Select a status to see progress, wait times and failures. Switch from the live list to a table of metrics and settings, compare curves, and read the findings alongside what changed from the parent experiment.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/media/readme-browser.webp" alt="The desktop app's own browser: tabs grouped in a column, and a review article open" />

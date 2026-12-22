@@ -1,14 +1,12 @@
-<h1><img src="ui/public/icon.svg" width="36" height="36" alt=""> Agentpack</h1>
+<h1><img src="assets/icon.svg" width="36" height="36" alt=""> Agentpack</h1>
 
 Pin skills, plugins, and MCP servers for your coding agents. Agentpack stages the same packages for your team from `pack.lock`. Its gateway lets you manage projects and run agent sessions across your machines.
-
-[![Agentpack control plane showing a pinned skill in the library](docs/demo/control-plane-poster.png)](docs/demo/control-plane.png)
 
 ## Install
 
 ### macOS app
 
-[Download the Agentpack DMG from GitHub Releases](https://github.com/olegpustovit/agentpack/releases). The app requires Apple Silicon and macOS 13 or later. Drag **Agentpack** into **Applications**, open it, and click **Start Gateway**.
+[Download the Agentpack DMG from GitHub Releases](https://github.com/olegpustovit/agentpack/releases). The app requires Apple Silicon and macOS 15 or later. Drag **Agentpack** into **Applications**, open it, and click **Start Gateway**.
 
 ### Command line
 
@@ -64,7 +62,7 @@ Agentpack's gateway lets you view and control sessions and manage your package l
 ap gateway install
 ```
 
-With the CLI, open the URL it prints. Claim the gateway with your email and a password, or sign in to your existing account. See [gateway services](docs/src/guides/gateway-services.md) for startup and sharing, and [gateway deployment](docs/src/guides/gateway-deployment.md) for a public server.
+Open the Agentpack app and connect to the gateway address printed by the CLI. Claim the gateway with your email and a password, or sign in to your existing account. You can also claim locally with `ap gateway claim EMAIL`. See [gateway services](docs/src/guides/gateway-services.md) for startup and sharing, and [gateway deployment](docs/src/guides/gateway-deployment.md) for a public server.
 
 ## Learn more
 

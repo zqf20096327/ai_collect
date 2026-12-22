@@ -22,12 +22,13 @@ CircuitPilot is an AI-assisted schematic and PCB editor. Describe a circuit in p
 
 ## Tools
 
-Five tools work on the design that is open (press **Tools** in the app). Each keeps its settings in the design.
+Six tools work on the design that is open (press **Tools** in the app). Each keeps its settings in the design.
 
 - **SimPilot**: circuit simulation. The voltage of every net, the current of every supply rail, gain and filter corners of an analog front end, and how the supplies come up. Op-amps and regulators use simple models; a SPICE netlist can be saved for ngspice or LTspice.
 - **PowerPilot**: battery life from the parts and the share of time asleep, sampling and transmitting, with the changes that would help most. It can also read a USB current meter.
 - **CostPilot**: cost per unit at 10, 100 and 1000 pieces across parts, board, assembly, case and battery, and which lines drive the cost. Board and assembly figures are estimates.
 - **AppPilot**: a phone or web app for your device under your own name, with live plots, recording and firmware update over BLE.
+- **BreadPilot**: your schematic on a 3D breadboard, built one step at a time. It places the parts, adds the wires and shows which leg goes in which hole. With a shopping list, a multimeter check and a printable guide. See [the guide](docs/BREADPILOT.md).
 - **ChipPilot** (beta): chip design, analog and digital. See [ChipPilot](#chippilot-beta) below and the [ChipPilot guide](docs/CHIPPILOT.md).
 
 ## ChipPilot (beta)
@@ -40,10 +41,13 @@ ChipPilot designs chips: analog blocks and digital logic, up to a full chip layo
 
 | Step | What ChipPilot does |
 | --- | --- |
-| Analog blocks | Simulates and sizes a SPICE netlist with ngspice and the foundry's device models: gain, bandwidth, noise, CMRR, PSRR, an ECG signal with hum and offset, supply current, all corners. Targets with pass or fail, a readable schematic, your own tests. Templates: ECG amplifier, receiver amplifier, envelope detector, comparator, ramp ADC. |
+| Analog blocks | Simulates and sizes a SPICE netlist with ngspice and the foundry's device models: gain, bandwidth, noise, CMRR, PSRR, an ECG signal with hum and offset, supply current, all corners. Targets with pass or fail, a readable schematic, your own tests. Auto-size changes the sizes until every target passes. |
+| Library | 50 analog blocks (op-amps, comparators, ADCs, references, oscillators, on-off keying radio …) and 40 digital blocks (RISC-V microcontroller, UART, SPI, I2C, memories, neural network accelerators …): [the list](docs/CHIP_LIBRARY.md). |
+| Analog and digital together | A test can run your Verilog together with the transistors, for example a complete SAR ADC. |
 | Block layout | Draws the block from its netlist and runs DRC and LVS, then gives you its GDS and LEF to use in the Verilog design. |
 | Digital logic | Verilog editor, testbench simulation with waveforms (Icarus Verilog), synthesis, placement and routing with LibreLane (Yosys, OpenROAD, Magic, KLayout). |
 | Full chip | Analog blocks and logic inside one pad ring with bond pads, power ring, metal fill and seal ring; DRC, LVS, antenna, density and timing checks. |
+| Circuit board and datasheet | Puts the finished chip into a CircuitPilot schematic as a packaged part with the parts it needs around it, and writes its datasheet with the schematics of everything. |
 | AI assistant | Writes the netlist, Verilog and tests from a prompt, sizes the circuit until the targets pass, and fixes layout errors. Drive it from the chat or from MCP clients with the `chip_*` tools. Use a local model for a process under NDA. |
 | Your own process | Private process profiles on your PC (models, device names, layout rules, KLayout or Calibre checks), never uploaded: [Process profiles](docs/PROCESS_PROFILE.md). |
 

@@ -58,6 +58,7 @@ right shape for a front door. Pick your row.
 | Contributing a change | [CONTRIBUTING.md](CONTRIBUTING.md), then `./scripts/get-maintainer.sh <file>` |
 | Maintaining an area | [MAINTAINERS](MAINTAINERS) and [docs/kb/process.md](docs/kb/process.md) |
 | Packaging, auditing or shipping the binary | [docs/kb/releasing.md](docs/kb/releasing.md) and [SECURITY.md](SECURITY.md) |
+| Wondering what ships next, and what the last ten releases proved | [ROADMAP.md](ROADMAP.md) |
 
 The rest of this file is the tour. Every claim in it was produced by a command whose
 output is in the repository, and `docs/kb/` is where the reasoning lives.
@@ -131,17 +132,19 @@ write, it says so and points at `install.sh`.
 
 | Command | What it does |
 |---|---|
-| `cudamgr doctor` | Check GPU, driver, compiler and disk; tells you the newest CUDA your driver supports |
+| `cudamgr doctor` | Check GPU, driver, compiler and disk; tells you the newest CUDA your driver supports, and which `nvcc` your shell actually runs |
 | `cudamgr install <version>` | Download, verify and unpack a toolkit |
 | `cudamgr use <version>` | Make a version the default |
 | `cudamgr pin [<version>]` | Pin a version for this directory tree (`.cuda-version`) |
 | `cudamgr env [<version>]` | Print shell code that activates a version. `eval "$(cudamgr env)"` |
 | `cudamgr env --shell github` | `KEY=value` lines for `$GITHUB_ENV` instead of shell code |
-| `cudamgr current` | Which version is active, where it came from, whether `nvcc` is reachable |
-| `cudamgr init [shell]` | Print the shell hook for bash, zsh, fish or PowerShell |
+| `cudamgr current` | Which version is active, where it came from, and which `nvcc` wins in `PATH` |
+| `cudamgr init [shell]` | Print the shell hook for bash, zsh, fish or PowerShell (`--shell bash` works too) |
+| `cudamgr bugreport` | One redacted document to paste in an issue: version, an "At a glance" block, `doctor`/`list`/`current` JSON, log tail. Nothing is uploaded |
+| `cudamgr explain "<nvcc error>"` | What a compiler error means and what to do about it, from the same classification `verify` uses. Reads a file or stdin too |
 | `cudamgr list` | Installed versions (including system-detected ones) |
-| `cudamgr list --available` | Versions available to install |
-| `cudamgr verify <version>` | Prove an installed tree works: `nvcc`, header, runtime, and `--compile` to build a kernel |
+| `cudamgr list --available` | Versions available to install, with the driver ceiling and a note on any version this driver cannot run |
+| `cudamgr verify <version>` | Prove an installed tree works: `nvcc`, header, runtime, whether this toolkit can build for this card, whether this driver can run it, and `--compile` to build a kernel. `--all` does the same for every installed toolkit |
 | `cudamgr update` | Replace this binary with the newest release (`--check` to only ask) |
 | `cudamgr logs` | Print the end of the log file this tool keeps (`--path` to find it) |
 | `cudamgr cudnn install <version>` | Install cuDNN into a toolkit, verified, no root |
@@ -152,8 +155,10 @@ write, it says so and points at `install.sh`.
 | `cudamgr tensorrt list` | Which TensorRT each toolkit has |
 | `cudamgr --json <command>` | One JSON document on stdout, for CI and editors |
 | `cudamgr completions <shell>` | Print a completion script for bash, zsh, fish, PowerShell or elvish |
-| `cudamgr download <version>...` | Fetch redistributables without installing |
+| `cudamgr download <version>...` | Fetch redistributables ahead of time; a later `install` uses them instead of downloading again |
 | `cudamgr uninstall <version>` | Remove a version |
+| `cudamgr adopt <version>` | Register a tree the registry lost, after verifying it, without downloading anything |
+| `cudamgr gc [--yes]` | Reclaim disk from trees and partial downloads no registry entry claims. Reports unless `--yes` |
 
 ### Environment
 
@@ -389,7 +394,8 @@ cargo test
 ```
 
 See [DEVELOPER.md](DEVELOPER.md) for architecture and [CONTRIBUTING.md](CONTRIBUTING.md) before
-opening a PR. [LAUNCH.md](LAUNCH.md) tracks release and launch readiness.
+opening a PR. [ROADMAP.md](ROADMAP.md) says what shipped and what is planned, and a test
+holds it to the crate version. [LAUNCH.md](LAUNCH.md) tracks release and launch readiness.
 
 How decisions are made is in [GOVERNANCE.md](GOVERNANCE.md): one maintainer today, a
 kernel-style [MAINTAINERS](MAINTAINERS) map, and tests as the contract. The maintainer's

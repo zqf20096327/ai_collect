@@ -13,7 +13,7 @@ Structured JSON, STDIO and Streamable HTTP, with built-in Sandbox and OAuth 2.1 
 [![Build status](https://img.shields.io/github/actions/workflow/status/toolsdk-ai/toolsdk-mcp-registry/test.yaml?style=flat-square&label=build)](https://github.com/toolsdk-ai/toolsdk-mcp-registry/actions/workflows/test.yaml)
 [![MCP servers](https://img.shields.io/badge/MCP_servers-6620-0078D4?style=flat-square)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-239B56?style=flat-square)](./LICENSE)
-[![ToolSDK MCP Community](https://badges.toolsdk.ai/badge/toolsdk-mcp-registry)](https://github.com/toolsdk-ai/toolsdk-mcp-badges)
+[![ToolSDK MCP Community](https://badges.toolsdk.ai/badge/toolsdk-mcp-registry)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/)
 [![Listed on SubmitMCP](https://img.shields.io/badge/SubmitMCP-Listed-2563eb?style=flat-square)](https://submitmcp.com/#lists)
 
 <a href="https://www.producthunt.com/products/toolsdk-ai">
@@ -208,15 +208,22 @@ See the [submission wrap-up](./docs/CONTRIBUTING.md#finish-your-submission).
 
 ### Add a Badge to Your MCP Server
 
-Show your server's registry status in its README with [ToolSDK MCP Badges](https://github.com/toolsdk-ai/toolsdk-mcp-badges).
+Show your server's registry status in its README with a ToolSDK MCP badge.
 Start with a Community badge, even before your server is indexed:
 
-[![ToolSDK MCP Community badge example](https://badges.toolsdk.ai/badge/your-mcp-server)](https://github.com/toolsdk-ai/toolsdk-mcp-badges)
+[![ToolSDK MCP Community badge example](https://badges.toolsdk.ai/badge/your-mcp-server)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/)
 
 Replace `<registry-key>` with your server's package name or published registry key:
 
 ```markdown
 [![ToolSDK MCP Registry](https://badges.toolsdk.ai/badge/<registry-key>)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/)
+```
+
+For a scoped key such as `@toolsdk-remote/dexra`, keep both `@` and `/` literal in the badge URL.
+Encoding the entire key as one path segment can display the wrong badge.
+
+```markdown
+[![ToolSDK MCP Registry](https://badges.toolsdk.ai/badge/@toolsdk-remote/dexra)](https://toolsdk-ai.github.io/toolsdk-mcp-registry/)
 ```
 
 Badges update automatically: **Community** for keys not found in the index, **Registered** for
@@ -754,4 +761,4 @@ Simplify data analysis and exploration with tools for data science workflows.
 - [✅ code-context-provider-mcp](https://github.com/ab498/code-context-provider-mcp): Analyzes project directories to extract code structure and symbols using Tree-sitter parsers, providing tools for generating directory trees and performing deep code analysis of JavaScript, TypeScript, and Python files.  (1 tools) (node)
 - [✅ kaggle-mcp](https://github.com/54yyyu/kaggle-mcp): Integrates with Kaggle's API to enable competition participation, dataset management, kernel operations, and model submissions for data scientists and machine learning practitioners.  (1 tools) (python)
 - [✅ mcp-excel-server](https://github.com/yzfly/mcp-excel-server): Enables Excel file operations and data analysis with tools for statistical analysis, data filtering, pivot table creation, and visualization through charts and plots.  (8 tools) (python)
-- [✅ optuna-mcp](https://github.com/optuna/optuna-mcp): Provides automated hyperparameter optimization and analysis using Optuna framework with support for multiple samplers, multi-objective optimization, parameter importance analysis, and interactive visualizations including optimization history and Pareto fronts.  (26 t
+- [✅ optuna-mcp](https://github.com/optuna/optun

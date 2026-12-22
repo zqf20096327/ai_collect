@@ -36,21 +36,21 @@
 </p>
 
 <p align="center">
-  <img src="assets/figure1.png" alt="Overview" width="750">
+  <img src="assets/figure1.png" alt="Benchmark accuracy, average TPF, and average AUP for LightningRL and baselines" width="750">
 </p>
 
 ---
 
 ## TL;DR
 
-We propose **LightningRL**, a reinforcement learning framework that breaks the accuracy–parallelism trade-off of block-wise diffusion Large Language Models (dLLMs). LightningRL optimizes both speed and generation quality simultaneously through three key modifications to GRPO: **per-reward decoupled normalization**, **token-level NLL regularization**, and **TPF-aware filtering**. Applied to SDAR-8B, LightningRL achieves an average TPF of **7.32** and AUP of **497.9**, significantly outperforming EAGLE-3, Fast-dLLM-v2, and other leading baselines across math and code benchmarks.
+We propose **LightningRL**, a reinforcement learning framework that breaks the accuracy–parallelism trade-off of block-wise diffusion Large Language Models (dLLMs). LightningRL optimizes both speed and generation quality simultaneously through three key modifications to GRPO: **per-reward decoupled normalization**, **token-level NLL regularization**, and **TPF-aware filtering**. On SDAR-8B with a block size of 32, LightningRL achieves **7.32** average TPF, **437.8** average AUP, and **71.1%** average accuracy across four math and code benchmarks.
 
 ## Highlights
 
-- **Breaking the Trade-off**: LightningRL achieves **7.32** average TPF and **497.9** AUP, simultaneously improving both speed and accuracy of block-wise dLLMs
+- **Parallel Decoding** reaches up to **11.10** tokens per forward on MBPP.
 - **Three Key Innovations**: Per-reward decoupled normalization, token-level NLL loss, and TPF-aware filtering work synergistically to stabilize multi-objective RL training
-- **Strong Generalization**: Consistent improvements across math (GSM8K, MATH500) and code (MBPP, HumanEval) benchmarks
-- **Practical Speed**: **336.03** TPS on H100 GPUs, 3.2x faster than the SDAR baseline (deployed using SGLang)
+- **Evaluation Benchmarks** include GSM8K, the full 5,000-problem MATH test split, MBPP, and HumanEval.
+- **Wall-Clock Speed** reaches **336.0** TPS for GSM8K on one H100 GPU, **3.2×** the SDAR baseline.
 
 ## Method
 
@@ -68,7 +68,7 @@ We advocate a post-training approach for pre-trained block-wise dLLMs that direc
 
 ### LightningRL vs RL Methods
 
-Compared with existing RL approaches for dLLMs (TraceRL, GRPO), LightningRL delivers substantial improvements across both math and code benchmarks, achieving the best Acc, TPF, and AUP simultaneously.
+LightningRL achieves the highest TPF and AUP across all four benchmarks in Table 1. Accuracy for every method is averaged over four runs per benchmark.
 
 <p align="center">
   <img src="assets/table1.png" alt="Table 1: LightningRL vs RL Methods" width="750">
@@ -76,7 +76,7 @@ Compared with existing RL approaches for dLLMs (TraceRL, GRPO), LightningRL deli
 
 ### Full Comparison with Baselines
 
-LightningRL consistently advances the Pareto frontier against all categories of baselines — vanilla dLLMs (Dream, LLaDA), AR models (Qwen, EAGLE-3), and block-wise dLLMs (Fast-dLLM-v2, SDAR).
+LightningRL-8B-b32 reaches **437.8** average AUP, compared with **211.2** for SDAR-8B-b32 at comparable average accuracy. Accuracy and TPF for the cited baselines follow [d3LLM](https://arxiv.org/abs/2601.07568).
 
 <p align="center">
   <img src="assets/table2.png" alt="Table 2: Full Comparison" width="750">
@@ -84,7 +84,7 @@ LightningRL consistently advances the Pareto frontier against all categories of 
 
 ### Wall-Clock Speed (H100 GPUs)
 
-LightningRL achieves **336.03** TPS on a single H100 GPU, **3.2x** faster than the SDAR baseline and significantly outperforming all other methods while maintaining the highest accuracy (**90.3%**).
+On GSM8K, LightningRL achieves **336.0** TPS and **90.3%** accuracy on a single H100 GPU. SDAR reaches **105.6** TPS and **88.9%** accuracy.
 
 <p align="center">
   <img src="assets/table7.png" alt="Table 7: Wall-Clock Speed" width="750">

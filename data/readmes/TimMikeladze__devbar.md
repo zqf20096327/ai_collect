@@ -25,6 +25,7 @@ owns its own overlays.
 
 ```tsx
 import { Devbar } from "devbar.sh";
+import "devbar.sh/styles.css";
 
 function App() {
 	return (
@@ -36,13 +37,7 @@ function App() {
 }
 ```
 
-The stylesheet ships as a separate file — import it once alongside the
-component:
-
-```tsx
-import "devbar.sh/styles.css";
-```
-
+The stylesheet ships as a separate file, imported once alongside the component.
 The CDN build (`devbar.sh/cdn`) inlines its own styles, so it needs no separate
 import.
 
@@ -216,6 +211,9 @@ Pick a tool, mark up the page, then export everything as a single prompt.
 | **Capture** | A region screenshot — press `F` (or the minibar button) for the page |
 | **Record**  | A recording of this tab; the browser's picker also offers the screen |
 
+Reports are text, so a recording travels as its thumbnail and length. Open its row
+in the Annotations panel and choose **Save video** for the file itself.
+
 While the **Select** tool is active, a badge follows the cursor showing the
 element's tag and pixel size. `↑` widens the selection to the parent element,
 `↓` narrows it to the first child, and `←` / `→` step between siblings, so you
@@ -229,6 +227,10 @@ annotate without the note popover.
 saves them with a screenshot of what was underneath:
 
 ![The Draw tool: a red box and arrow over a checkout form, with the draw toolbar's shapes, colours and sizes at the top](https://raw.githubusercontent.com/TimMikeladze/devbar/main/docs/images/draw.png)
+
+A batch can span several pages of the same site. Pins, outlines and drawings show
+only on the page they were made on, the list says where the others are from, and
+the report names the page of each one.
 
 Everything you capture collects in the dedicated **Annotations** panel, alongside
 **History** for past exports. **Agent**, **Settings** and **Shortcuts** live in a
@@ -371,28 +373,30 @@ contract, and [examples/nextjs](./examples/nextjs) for a working app.
 
 ### Keyboard shortcuts
 
-| Keys                            | Action                                                    |
-| ------------------------------- | --------------------------------------------------------- |
-| `Alt+S` / `M` / `D` / `C` / `R` | Select / Marker / Draw / Capture / Record                 |
-| `⇧Alt+C`                        | Full-page screenshot (no region step)                     |
-| `↑` `↓`                         | Widen / narrow the selection (Select tool)                |
-| `←` `→`                         | Previous / next sibling (Select tool)                     |
-| `↵`                             | Annotate the current element, or save the note            |
-| `⇧ click` / `⇧↵`                | Annotate the element without a note (Select tool)         |
-| `F`                             | Capture the whole page (Capture tool)                     |
-| `↵`                             | Finish the drawing (Draw tool)                            |
-| `Esc`                           | Discard the note, exit the tool, or close the open panel  |
-| `Alt+A`                         | Toggle the annotations panel                              |
-| `Alt+T`                         | Focus the task field                                      |
-| `Alt+P`                         | Preview the report                                        |
-| `Alt+W`                         | Open the Workspace shell, or exit it from inside          |
-| `Alt+H`                         | Hide / show the toolbar                                   |
-| `Alt+,`                         | Settings                                                  |
-| `Alt+/`                         | Keyboard shortcuts                                        |
-| `⌘Z`                            | Undo — a removal, a clear, an export, or the last capture |
-| `⌘↵`                            | Copy the report — or submit it when a server is set       |
+| Keys                            | Action                                                                     |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `Alt+S` / `M` / `D` / `C` / `R` | Select / Marker / Draw / Capture / Record                                  |
+| `⇧Alt+C`                        | Full-page screenshot (no region step)                                      |
+| `↑` `↓`                         | Widen / narrow the selection (Select tool)                                 |
+| `←` `→`                         | Previous / next sibling (Select tool)                                      |
+| `↵`                             | Annotate the current element, or save the note                             |
+| `⇧ click` / `⇧↵`                | Annotate the element without a note (Select tool)                          |
+| `F`                             | Capture the whole page (Capture tool)                                      |
+| `↵`                             | Finish the drawing (Draw tool)                                             |
+| `Esc`                           | Discard the note, exit the tool, or close the open panel; stop a recording |
+| `Alt+A`                         | Toggle the annotations panel                                               |
+| `Alt+T`                         | Focus the task field                                                       |
+| `Alt+P`                         | Preview the report                                                         |
+| `Alt+W`                         | Open the Workspace shell, or exit it from inside                           |
+| `Alt+H`                         | Hide / show the toolbar                                                    |
+| `Alt+,`                         | Settings                                                                   |
+| `Alt+/`                         | Keyboard shortcuts                                                         |
+| `⌘Z`                            | Undo — a removal, a clear, an export, or the last capture                  |
+| `⌘↵`                            | Copy the report — or submit it when a server is set                        |
 
-An `Alt+<tool>` shortcut switches tools while another tool is active. You can
+An `Alt+<tool>` shortcut switches tools while another tool is active, and
+`Alt+A`, `T`, `P`, `,` and `/` leave the tool for the panel. While recording, only
+**Stop**, **Done** and `Esc` end it, and all three keep the recording. You can
 also switch with one click in the minibar, which follows the toolbar's
 orientation and dragged position.
 On macOS the shortcuts use the physical key, so `Option+S` works even though the

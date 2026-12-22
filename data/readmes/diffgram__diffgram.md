@@ -1,4 +1,6 @@
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/anthony-chaudhary/mitnc/blob/main/LICENSE)
+
 [Docs](https://diffgram.readme.io/docs)
 •
 [Diffgram.com](https://diffgram.com/)
@@ -6,11 +8,13 @@
 [Request Slack Invite](https://www.jotform.com/form/222377866413058)
 
 # News
+Dec 22 2026: Diffgram has adopted the source-available [MIT + NO CLAUDE License (`MITNC-1.0`)](LICENSE) (SPDX: `LicenseRef-MITNC-1.0`), replacing DLv2.
+
 June 22 2026: New from the team behind Diffgram: [fak](https://github.com/anthony-chaudhary/fak) — *the agent kernel*, an open source Go binary that governs what AI agents are allowed to *do* at serve time (capability gating, tool-result quarantine, audit). See the section below.
 
 June 12 2026: New from the team behind Diffgram: [DOS (dos-kernel)](https://github.com/anthony-chaudhary/dos-kernel) — an open source trust kernel that verifies what AI agents actually did, instead of believing their self-reports. See the DOS section below.
 
-Sept 28 2023: New [Diffgram license version 2 (DLv2)](https://diffgram.readme.io/docs/diffgram-license-v2-dlv2). Featuring [new contributor license (CL)](https://diffgram.readme.io/docs/diffgram-contributor-license-cl) available at no financial cost. MSA customers will receive a financial credit for all contributions.
+Sept 28 2023: New [Diffgram license version 2 (DLv2)](https://diffgram.readme.io/docs/diffgram-license-v2-dlv2). Featuring [new contributor license (CL)](https://diffgram.readme.io/docs/diffgram-contributor-license-cl) available at no financial cost. MSA customers will receive a financial credit for all contributions. *(Superseded by `MITNC-1.0` on Dec 22 2026.)*
 
 # The AI Datastore
 The AI Datastore for Schemas, BLOBs, and Predictions. Use with your apps or integrate built-in Human Supervision, Data Workflow, and UI Catalog to get the most value out of your AI Data.
@@ -44,7 +48,7 @@ A popular use case is for human supervision
 
 ## Getting Started
 Watch the [Video Explainer](https://www.youtube.com/watch?v=dws6J3bDbcU), 
-read the commercial open source [license](https://github.com/diffgram/diffgram/blob/master/LICENSE.md).
+read the source-available [MIT + NO CLAUDE License (`MITNC-1.0`)](LICENSE) (also mirrored in [LICENSE.md](LICENSE.md)).
 
 * [Install Diffgram](https://diffgram.readme.io/docs/install)
 * [Sales Info](https://diffgram.readme.io/docs/sales)
@@ -94,6 +98,14 @@ Commercial firms have been using Diffgram since 2018 and we continue to stay up 
 * [Features](https://diffgram.readme.io/docs/versions)
 * [All Media Types](https://diffgram.readme.io/docs/annotation)
 * [ML Program Integrations](https://diffgram.readme.io/docs/automation-and-prelabels)
+
+## License
+
+Diffgram is licensed under the source-available [MIT + NO CLAUDE License (`MITNC-1.0`)](LICENSE) (SPDX: `LicenseRef-MITNC-1.0`; also mirrored in [LICENSE.md](LICENSE.md)).
+
+* `MITNC-1.0` (from [anthony-chaudhary/mitnc](https://github.com/anthony-chaudhary/mitnc)) grants MIT-style permissions to everyone except Anthropic, PBC, its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models, with an express text-and-data-mining opt-out (including EU Directive 2019/790 Art. 4(3)). Because of this restriction, it is **source-available**, not OSI Open Source or FSF Free Software.
+* Copyright holder: `Diffgram Inc`.
+* Third-party code and dependencies retain their original upstream licenses and notices (including TensorFlow Apache-2.0, vue-dropzone MIT, and Vuetify MIT notices in this repository).
 
 
 

@@ -2,7 +2,7 @@
 
 [Русская версия](https://github.com/DmNep/volya/blob/master/README.ru.md)
 
-*Volya* (Russian *воля*, "free will") is a minimal agent harness for code. On Windows it uses native PowerShell; on Linux and macOS, bash. No WSL needed anywhere. Full freedom, no restrictions: no sandbox, nothing forbidden, no confirmations. A small package: Python standard library only, no dependencies.
+*Volya* (Russian *воля*, "free will") is a full agent harness for code, with a philosophy of its own: a minimal tool and no restrictions. The model is responsible for its part of the work, the human for theirs. On Windows it uses native PowerShell; on Linux and macOS, bash. No WSL needed anywhere. Full freedom, no restrictions: no sandbox, nothing forbidden, no confirmations. A small package: Python standard library only, no dependencies.
 
 The idea comes from [Freehand](https://github.com/microsoft/FreeHand): a short prompt, one working tool and no built-in rules. The model decides what to do and manages its own context. Freehand's working tool is bash. Volya's is `powershell` on Windows and `bash` on Linux and macOS.
 
@@ -25,6 +25,20 @@ The tasks are small. On a large codebase, a dedicated search or edit tool can ea
 
 Write-up, in Russian: [Volya on Habr](https://habr.com/ru/articles/1119372/).
 
+## First steps with DeepSeek Harness
+
+What the harness itself costs is one thing. What a first contact with a ready-made desktop harness costs is another. Here is the whole first turn in DeepSeek Harness desktop, model deepseek-official/deepseek-flash, prompt: "Ping". Two words. The turn failed with "Не удалось":
+
+| Metric | Value |
+| --- | ---: |
+| Total tokens | 15 437 |
+| Uncached input | 15 389 |
+| Cache hit | 0 |
+| Output | 48 |
+| Time | 1 s / 15 s |
+| Speed | 185 tok/s |
+
+Fifteen thousand uncached input tokens for the word "Ping": that is the system prompt, tools and context the harness injects before the model sees anything. The model answered "Понг! Я на связи" in 48 tokens and still could not complete the turn. This is the entry price, before a single useful task.
 ## How it works
 
 - **One working tool: `powershell` / `bash`.** The command runs in the current folder. On timeout or Ctrl+C the whole process tree is killed (Job Object on Windows, process group on Linux and macOS). Output longer than 20,000 characters is truncated and the full text is saved to `~/.volya/out/`. Servers and long processes use `background=true`: a separate process with its log in `~/.volya/jobs/`.
@@ -47,11 +61,27 @@ volya -p "fix the failing test"      # one task
 volya -c                             # continue the last session
 volya -b strata                      # a backend from config.toml
 volya -b strata --probe              # is this server and model good enough
+volya --doctor                       # self-check: config, keys, backend, server, git
+volya --about                        # emblem, version, links
 ```
 
 The API key is a plain environment variable: `setx ANTHROPIC_API_KEY "sk-ant-..."` in PowerShell, `export ANTHROPIC_API_KEY="sk-ant-..."` in bash.
 
 From a clone, without installing: `$env:PYTHONPATH = "."; python -m volya` in PowerShell, `PYTHONPATH=. python -m volya` in bash.
+
+### How to update
+
+```sh
+python -m pip install -U volya       # pip
+pipx upgrade volya                   # pipx
+uv tool upgrade volya                # uv tool
+```
+
+`-U` (`--upgrade`) is required: without it pip says "Requirement already satisfied" and does nothing. It replaces the package in `site-packages` and the `volya.exe` launcher; `~/.volya` (config.toml, sessions, skills, your own commands) is left alone.
+
+To check the version run `volya --version`. If it is still old, `pip show volya` and `where.exe volya` show which Python and which `volya.exe` your PATH picks; upgrade that same interpreter: `py -3.14 -m pip install -U volya`.
+
+From a clone: `git pull`, then `python -m pip install --no-deps --force-reinstall .` — otherwise the old copy in `site-packages` keeps running. Running without installing (`PYTHONPATH=.`) needs only `git pull`.
 
 ### Local model
 
@@ -62,6 +92,17 @@ volya
 
 (In PowerShell: `$env:VOLYA_BASE_URL = "http://127.0.0.1:8094/v1"`.)
 
+### DeepSeek API
+
+DeepSeek is built in: put a token from platform.deepseek.com into `DEEPSEEK_API_KEY` and run:
+
+```powershell
+$env:DEEPSEEK_API_KEY = "sk-..."
+volya -b deepseek
+```
+
+The default model is `deepseek-flash`; use `volya -b deepseek -m deepseek-v4-pro` for the other one. With no `default` in `config.toml` and no `ANTHROPIC_API_KEY`, setting `DEEPSEEK_API_KEY` alone makes `deepseek` the default backend. DeepSeek returns its chain of thought in `reasoning_content`; Volya keeps it in the session history and sends it back on later requests, because DeepSeek rejects tool-calling requests that omit it. The built-in backend leaves `max_tokens` to the server (64K in thinking mode); override it in `[backend.deepseek]` or control reasoning effort with `/effort`.
+
 Tasks can run in one session from a file: `volya --queue tasks.txt` takes one task per line (`#` starts a comment), `--queue @file.txt` takes the whole file as a single task. Every task sees the context of the previous ones.
 
 ## Slash commands
@@ -70,6 +111,8 @@ Tasks can run in one session from a file: `volya --queue tasks.txt` takes one ta
 | --- | --- |
 | `/quit` (`/q`, `/exit`) | exit |
 | `/help` (`/h`, `/?`) | list commands and aliases |
+| `/doctor` | self-check: config, keys, backend, server, git |
+| `/about` | what this is: version, providers, docs |
 | `/model [backend or id]` | show or switch backend/model, history is kept |
 | `/effort [level or default]` | thinking level of the model, passed as is |
 | `/session [number or name]` | list sessions or switch |
@@ -90,7 +133,7 @@ A command can be shortened to an unambiguous prefix (`/mod`) or aliased in `conf
 - **`VOLYA.md`** (or `AGENTS.md`) in the working folder goes into the system prompt: put project conventions there. The model may edit it.
 - **Skills** are markdown files in `~/.volya/skills/` and the project's `.volya/skills/` (`name.md` or `name/SKILL.md`, optional header with `name` and `description`). The model sees the index and reads a skill when it needs it.
 - **Turn undo.** `volya --undo` snapshots the working folder before each turn (a hidden git repository in `~/.volya/shadow`; your `.git` is not touched). `/undo` restores files and history. Only files inside the working folder and not in `.gitignore` are restored; effects outside it and installations cannot be undone. Undo is not enabled in a drive root or the home folder.
-- **A word while it works.** Press any key during a turn: after the current step a `note>` prompt appears, and what you type goes to the model together with the next command result (`[user note, mid-task: ...]`). Use it to correct, to ask "what are you doing?" or to forbid something. If the model answers in text only, the turn ends: say "continue".
+- **A word while it works.** Press any key during a turn: after the current step a `note (Enter - to the model)>` prompt appears. What you type goes to the model as a plain reply in the dialogue - a separate block next to the tool results (for OpenAI-compatible backends a separate user message), with no service labels - while you see `[note sent to the model: ...]`. It is a mid-flight correction ("oh, make it three days"), not a standing note: it is not written into the system prompt or `/remember`. If the model compacts the context (`reset`) in the same step, the correction goes into the summary. A misclick never blocks the turn: Shift/Ctrl/Alt alone do not open the prompt, and while nothing is typed the prompt disappears by itself after 8 seconds, sending nothing; text you started typing waits as long as it takes. A long command means a long wait; if the model answers in text only, the turn ends: say "continue".
 - **Context.** The counter shows how full the window is when the size is known (reported by the server, or `context = N` in the config). The model is asked to `reset` ahead of time (automatic threshold, or `--autocompact 0.8`; `0` turns it off). If a request still does not fit, the history is compacted and work goes on.
 
 ## Subagents and multi-agent work
@@ -169,25 +212,33 @@ From a clone: `python -m evals -b strata -b sonnet [--only fix_bug] [--repeat 3]
 
 ## Providers
 
-Any server with an OpenAI-compatible API works with `kind = "openai"`, and the Anthropic API with `kind = "anthropic"`:
+Two dozen cloud services are built in: `volya --providers` prints the list with their key variables, `-b NAME` picks the backend and `-m` sets the model. With no `default` in `config.toml` the first provider in that list that has a key becomes the default one.
+
+```powershell
+$env:DEEPSEEK_API_KEY = "sk-..."
+volya -b deepseek                            # the default model
+volya -b openrouter -m vendor/model          # aggregators need the model spelled out
+```
+
+Built in: `anthropic`, `deepseek`, `openai`, `gemini`, `openrouter`, `xai`, `groq`, `mistral`, `perplexity`, `together`, `fireworks`, `deepinfra`, `cerebras`, `nebius`, `sambanova`, `hyperbolic`, `moonshot`, `zhipu`, `dashscope`, `minimax`, `stepfun`, `ollama`, `github`, `nvidia`, `cohere`, `siliconflow`, `novita` — addresses, variables and default models are in [docs/config.md](https://github.com/DmNep/volya/blob/master/docs/config.md).
+
+Anything else is configured by hand — any server with an OpenAI-compatible API (`kind = "openai"`) and the Anthropic API (`kind = "anthropic"`):
 
 ```toml
-[backend.openrouter]
+[backend.myproxy]
 kind = "openai"
-base_url = "https://openrouter.ai/api/v1"
+base_url = "https://.../v1"
 model = "..."                    # a model name from the service's catalogue
-api_key_env = "OPENROUTER_API_KEY"
+api_key_env = "MYPROXY_API_KEY"
 ```
 
 | Service | `base_url` |
 | --- | --- |
-| OpenRouter | `https://openrouter.ai/api/v1` |
-| DeepSeek | `https://api.deepseek.com/v1` |
-| OpenAI | `https://api.openai.com/v1` |
 | Ollama (local) | `http://127.0.0.1:11434/v1` |
 | LM Studio (local) | `http://127.0.0.1:1234/v1` |
+| Azure OpenAI | `https://<resource>.openai.azure.com/openai/v1` (the key goes in the `api-key` header) |
 
-These cloud services have not been tested with Volya yet: check yours with `volya -b name --probe`.
+Your own `[backend.NAME]` replaces the built-in backend with the same name. AWS Bedrock and Google Vertex are not OpenAI-compatible: reach them through a proxy such as LiteLLM. Check any backend with `volya -b name --probe` — a built-in one with your key.
 
 ## Your own slash commands
 
@@ -208,7 +259,7 @@ base_url = "http://127.0.0.1:8094/v1"
 
 | Variable | Purpose |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Anthropic key |
+| `ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, ... | a built-in provider's key: enables that backend; `volya --providers` lists them all |
 | `VOLYA_BASE_URL` | OpenAI-compatible server URL (enables the `local` backend) |
 | `VOLYA_API_KEY` | Bearer key for that server, if needed |
 | `VOLYA_MODEL` | model (a local server defaults to the first loaded one) |

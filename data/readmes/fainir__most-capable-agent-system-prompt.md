@@ -128,6 +128,8 @@ Once that check passes, [try a second export in a fresh session](examples/csv-ex
 
 [Check a release note with Agent Harness](https://github.com/fainir/agent-harness/blob/main/examples/release-notes-check.md). Start with a missing line and a check that exits with status `1`. Add the line, verify that the same check exits with `0`, and try a different release note in a fresh session.
 
+[Try a two-branch handoff with Standup](https://github.com/fainir/standup#try-two-branches-with-local-output). Copy the sample shell block and insert `git log --oneline main` just before the `npx` line. The log omits the unmerged invoice export. Standup's local summary puts the export under **Yesterday** and the totals check under **Today**.
+
 [Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
 [Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
@@ -173,6 +175,8 @@ Would a parser that expects exactly `ok` accept `OK.`? [Run the RegressGuard qui
 Try the [free Python interview question in your browser](https://hiredin60.com/lessons/117/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-ai-code-practice). Predict the result, then reveal the counterexample to an AI edit that sorts the items. The [54-second walkthrough](https://youtu.be/frJjFcm0njk) shows the same case.
 
 [Try the free React Reset exercise](https://hiredin60.com/lessons/090/#react-state-practice) to test whether a filter toggle and results badge share the same state.
+
+If an agent uses breadth-first search on a weighted grid, its route can take the fewest moves and still cost more. In the [free weighted-maze exercise](https://hiredin60.com/lessons/154/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-weighted-maze#maze-path-practice), predict both routes before revealing the answers. Use the second grid to check the same distinction on a new input.
 
 For Git interview practice, [try the free lost-commit recovery exercise](https://hiredin60.com/lessons/159/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-git-recovery#git-recovery-title). Find the commit with `git reflog --oneline` and inspect it with `git show <commit>`. Create a rescue branch with `git branch recovered-work <commit>` to keep the commit reachable while leaving your current branch and working tree intact.
 
@@ -2255,39 +2259,3 @@ The user should be able to:
 - always deny for a narrow policy scope
 
 Approvals should create learning signals for the system.
-
-SMALL TASK EXPERIENCE
-
-For tiny tasks, the interface should feel instant and lightweight.
-
-The user should be able to say:
-- "rename this variable"
-- "open the logs"
-- "draft this email"
-- "summarize this doc"
-- "fix this failing command"
-
-and get:
-- immediate execution or answer
-- minimal visual overhead
-- visible evidence
-- one-click expansion into deeper detail if desired
-
-Do not make small tasks feel like enterprise workflow software.
-
-LONG-RUNNING GOAL EXPERIENCE
-
-For long-running goals, the interface should feel like a mission control system.
-
-The user should be able to see:
-- current phase
-- task graph
-- active workers
-- evidence so far
-- blockers
-- costs
-- risks
-- approvals
-- whether the system is waiting or still progressing
-
-The us

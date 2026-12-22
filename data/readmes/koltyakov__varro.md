@@ -31,8 +31,6 @@ VS Code and VSCodium are supported. [Other forks have limited support](https://g
 
 Varro puts a simple, straightforward UI first, with continuous attention to usability. It integrates deeply with VS Code and supported forks through editor tabs, commands, themes, diagnostics, and Source Control.
 
-![Varro feature map](https://github.com/koltyakov/varro/blob/main/assets/mindmap.svg?raw=true)
-
 - Keep your OpenCode setup: the same models, agents, skills, and MCP servers in VS Code and the TUI.
 - Run sessions side by side. Queue the next task or steer one already running.
 - Send editor context without copy-paste: selections, diagnostics, terminal output, and references to other sessions.
@@ -155,7 +153,7 @@ Global configuration reloads when OpenCode is idle. Project changes may need `Va
 
 - [VS Code](https://code.visualstudio.com/) or [VSCodium](https://vscodium.com/) 1.107 or newer
 - [Node.js](https://nodejs.org/) 22.22.2+ on Node 22, or Node 24.15.0+
-- [OpenCode v2 CLI](https://opencode.ai/docs/) 2.0.6+ recommended, or [v1 CLI](https://opencode.ai/v1/docs/) 1.16.0+, on `PATH` or configured through `varro.server.command`. Tested with v2 2.6.6 and v1 1.19.6
+- [OpenCode v2 CLI](https://opencode.ai/docs/) 2.0.6+ recommended, or [v1 CLI](https://opencode.ai/v1/docs/) 1.16.0+, on `PATH` or configured through `varro.server.command`. Tested with v2 2.6.7 and v1 1.19.6
 - A trusted, non-virtual workspace. Remote workspaces run Varro and OpenCode on the remote extension host
 
 ## Documentation

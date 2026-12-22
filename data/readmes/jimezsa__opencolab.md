@@ -24,6 +24,7 @@ _Accelerating Scientific Discovery_ — Turn your research into an always-on aut
 ## Next feature direction
 
 - ✅ OpenColab Studio: clean local web interface for projects, agents, conversations, documents, artifacts, workflows, GPU runs, and gateway/provider health.
+- ✅ Scheduled tasks: per-agent cron and one-time tasks in `schedule.json`, enabled only with human approval and delivered to the project's Telegram chat (see [Scheduled Tasks](#scheduled-tasks)).
 - ✅ Workflow runtime: project-scoped XML workflows with bounded loops, decision steps, human gates, and CLI/runtime/web control surfaces (see [docs/workflows.md](docs/workflows.md)).
 - ✅ Research asset library: first-class views for downloaded papers, figures, diagrams, LaTeX PDFs, experiment logs, metrics, and generated reports.
 - HuggingFace integration skill: future shared skill for discovering, downloading, pinning, and tracking models and datasets for reproducible experiments.
@@ -516,11 +517,12 @@ Notes:
 
 - Each project keeps shared project context in `projects/<project_id>/PROJECT-AND-TEAM.md`
 - Agent directories live under `projects/<project_id>/AGENTS/<agent_id>/`
-- Required agent files: `AGENTS.md`, `BOOTSTRAP.md`, `IDENTITY.md`, `ALMA.md`, `TOOLS.md`, `USER.md`, `TODO.md`, `MEMORY.md`, `HEARTBEAT.md`, plus agent-local `SKILLS/`
+- Required agent files: `AGENTS.md`, `BOOTSTRAP.md`, `IDENTITY.md`, `ALMA.md`, `TOOLS.md`, `USER.md`, `TODO.md`, `MEMORY.md`, `HEARTBEAT.md`, `schedule.json`, plus agent-local `SKILLS/`
 - `HEARTBEAT.md` is seeded empty for every agent and stays off by default; heartbeat activates only when the user adds a valid `after:` duration such as `after: 30m`
 - `HEARTBEAT.md` may also include `notify: digest` to send one compact follow-up after a meaningful heartbeat completion, timeout, failure, or clear blocker, or `notify: live` to show the existing Telegram live-status surface during the heartbeat turn; if `notify:` is omitted, heartbeat stays silent in Telegram. The follow-up goes to the bot bound to that project, and is skipped when the project has no bot.
 - `HEARTBEAT.md` may include `message: <plain text>` to replace the default heartbeat prompt `continue`; a valid `after:` line is still required
 - Agents should modify `HEARTBEAT.md` only with explicit user approval
+- `schedule.json` is seeded with no tasks for every agent; see [Scheduled Tasks](#scheduled-tasks)
 - On first contact, agents must read `BOOTSTRAP.md` before `ALMA.md` whenever `BOOTSTRAP.md` still exists
 - The shared `ALMA.md` template sets a completeness-first bar: search before building, test before shipping, prefer permanent fixes over nearby workarounds, and finish the whole task when the real solution is within reach
 - `TODO.md` is a lean, actively maintained working list for current focus, top priorities, and live blockers only; agents should rewrite it as priorities change and delete completed or stale items instead of keeping backlog or done-history there
@@ -538,11 +540,66 @@ Notes:
 - Previous-day summaries live in `<agent_path>/memory/Daily/<YYYY-MM-DD>.md`
 - Long-term durable facts belong in `MEMORY.md`
 
-Built-in shared workflows include `fast-research`, `pro-research`, `deep-research`, `paper-summary`, `pageindex-grounded`, `pdf-figure-extract`, `latex-paper-writer`, `image-gen`, `block-diagram`, `autoresearch`, and `runpod-job`. Research skills return stable `findings.md` outputs plus a companion literature-map diagram, store each distinct topic in a dated `research/<YYYY-MM-DD>-<topic-slug>/` folder, and maintain `research/INDEX.md` plus each run's `RUN.md` so later agents can recognize what prior folders contain. `pageindex-grounded` handles exact follow-up QA over already-downloaded papers, `pdf-figure-extract` handles local figure extraction with PyMuPDF, `latex-paper-writer` creates and edits Git-versioned scientific LaTeX paper/report workspaces with venue-aware templates, experiment tables, `latexmk` PDF builds, and research-to-PDF summaries, `image-gen` generates and edits images with Gemini Nano Banana or OpenAI GPT Image models using the model picked in `ignite`, `block-diagram` renders deterministic D2 diagrams and includes an optional ML/LLM architecture template for neural-network, transformer, training, and quantization diagrams, `autoresearch` handles iterative keep/discard experiment loops over one explicitly configured repo without assuming `train.py` or `uv run train.py` and includes a progress-graph helper for plotting the configured key metric over experiments, and `runpod-job` now defaults to a user-managed Runpod Pod workflow where the human creates the Pod, shares the `pod_id`, and the agent uses saved `gpu ssh profile` plus transcript-backed `gpu ssh session` commands as the default control path, while reserving raw `scp`, `rsync`, or one-shot `ssh` for bounded helper use and keeping the OpenColab-managed `gpu server` and `gpu job` flow available as an explicit opt-in when the user wants `run_id` tracking and managed lifecycle behavior. Any agent may use `autoresearch`, but the built-in `autoresearch` specialist is the default owner for sustained experiment-loop work.
+Built-in shared workflows include `fast-research`, `pro-research`, `deep-research`, `paper-summary`, `pageindex-grounded`, `pdf-figure-extract`, `latex-paper-writer`, `image-gen`, `block-diagram`, `autoresearch`, `runpod-job`, and `schedule`. Research skills return stable `findings.md` outputs plus a companion literature-map diagram, store each distinct topic in a dated `research/<YYYY-MM-DD>-<topic-slug>/` folder, and maintain `research/INDEX.md` plus each run's `RUN.md` so later agents can recognize what prior folders contain. `pageindex-grounded` handles exact follow-up QA over already-downloaded papers, `pdf-figure-extract` handles local figure extraction with PyMuPDF, `latex-paper-writer` creates and edits Git-versioned scientific LaTeX paper/report workspaces with venue-aware templates, experiment tables, `latexmk` PDF builds, and research-to-PDF summaries, `image-gen` generates and edits images with Gemini Nano Banana or OpenAI GPT Image models using the model picked in `ignite`, `block-diagram` renders deterministic D2 diagrams and includes an optional ML/LLM architecture template for neural-network, transformer, training, and quantization diagrams, `autoresearch` handles iterative keep/discard experiment loops over one explicitly configured repo without assuming `train.py` or `uv run train.py` and includes a progress-graph helper for plotting the configured key metric over experiments, and `runpod-job` now defaults to a user-managed Runpod Pod workflow where the human creates the Pod, shares the `pod_id`, and the agent uses saved `gpu ssh profile` plus transcript-backed `gpu ssh session` commands as the default control path, while reserving raw `scp`, `rsync`, or one-shot `ssh` for bounded helper use and keeping the OpenColab-managed `gpu server` and `gpu job` flow available as an explicit opt-in when the user wants `run_id` tracking and managed lifecycle behavior. Any agent may use `autoresearch`, but the built-in `autoresearch` specialist is the default owner for sustained experiment-loop work.
+
+## Scheduled Tasks
+
+Each agent can run recurring or one-time tasks on its own, for example a paper scan every weekday
+morning or a reminder on a given date. Tasks live in the agent's
+`projects/<project_id>/AGENTS/<agent_id>/schedule.json`:
+
+```json
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "weekday-paper-scan",
+      "description": "Weekday scan for new diffusion LM papers",
+      "cron": "0 8 * * 1-5",
+      "timezone": "Europe/Madrid",
+      "prompt": "Use fast-research to find diffusion language model papers from the last 24 hours. Reply with at most five bullets, or one line if nothing new.",
+      "notify": "final",
+      "enabled": true
+    }
+  ]
+}
+```
+
+- Ask an agent for something like "every weekday at 8, scan for new papers on X". It follows the
+  shared `schedule` skill: it writes the task with `"enabled": false`, runs
+  `opencolab schedule validate`, shows you the next run times, and enables the task only after you
+  say yes. You can also edit the file yourself.
+- Each task has exactly one of `cron` (5 fields, at least 15 minutes apart) or `at`
+  (`YYYY-MM-DDTHH:MM`, one run), an IANA `timezone`, a `prompt`, and a required `enabled`.
+  Optional: `description`, `notify` (`final` by default, `live`, or `quiet`), and `maxDelay`
+  (default `1h`). At most 20 tasks per agent.
+- The gateway checks the files every minute and runs due tasks while it is running. A run that
+  cannot start within `maxDelay` (gateway down, agent busy) is skipped and recorded as missed, never
+  caught up later. Enabling or changing a task never fires a time that already passed.
+- Results go to the Telegram chat of the bot bound to the task's project, with a
+  `⏰ <agent> · <description>` header. `quiet` tasks only write to the agent's session memory.
+  `/stop` in that chat stops a scheduled run of the chat's agent.
+- Times follow the task's zone, including daylight saving: a time skipped in spring does not run
+  that day, and a time repeated in autumn runs once.
+
+```bash
+# What is scheduled, with status, next runs, and last outcome
+opencolab schedule list
+opencolab schedule list --all
+
+# Check the file after every edit; exits 1 on errors
+opencolab schedule validate --project-id <project_id> --agent-id <agent_id>
+
+# Preview an expression or one task's upcoming runs
+opencolab schedule next --cron "0 8 * * 1-5" --timezone Europe/Madrid
+opencolab schedule next --task-id weekday-paper-scan --count 10
+```
+
+The design is in [docs/schedule-spec.md](docs/schedule-spec.md).
 
 ## Configuration and Development
 
-- `opencolab.json` stores active project state, project and agent maps, per-agent provider config, project-scoped execution targets, optional per-project pending heartbeat wake-up state, and the Telegram bot registry at the runtime root
+- `opencolab.json` stores active project state, project and agent maps, per-agent provider config, project-scoped execution targets, optional per-project pending heartbeat wake-up state, per-task scheduled-run history (`projects.<id>.schedule`; task definitions stay in each agent's `schedule.json`), and the Telegram bot registry at the runtime root
 - `.env.local` stores secrets such as `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `MINIMAX_API_KEY`, `XAI_API_KEY`, `RUNPOD_API_KEY`, and one `TELEGRAM_BOT_TOKEN*` key per Telegram bot at the runtime root
 - Remote run manifests, status, logs, sync metadata, and fetched artifacts live under `projects/<project_id>/experiments/`
 - Secret values should not be committed to git

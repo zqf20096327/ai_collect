@@ -1,5 +1,10 @@
 # MORPH
 
+![MORPH](assets/morph-logo.svg)
+
+The official MORPH mark is available as an SVG at
+[`assets/morph-logo.svg`](assets/morph-logo.svg). It contains no text.
+
 MORPH is a research compiler and deterministic decompiler for mathematical
 statements and proof sketches. Authors write proofs in a restricted Python proof
 DSL, a mathematical TeX subset, or an **experimental** controlled mathematical

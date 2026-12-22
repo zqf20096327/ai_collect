@@ -1,7 +1,7 @@
 # TTV Companion Finder
 
-[![PyPI](https://img.shields.io/pypi/v/umbra-ttv)](https://pypi.org/project/umbra-ttv/)
-[![Python](https://img.shields.io/pypi/pyversions/umbra-ttv)](https://pypi.org/project/umbra-ttv/)
+[![PyPI](https://img.shields.io/pypi/v/ttv-companion-finder)](https://pypi.org/project/ttv-companion-finder/)
+[![Python](https://img.shields.io/pypi/pyversions/ttv-companion-finder)](https://pypi.org/project/ttv-companion-finder/)
 [![CI](https://github.com/victoria-lpt/umbra/actions/workflows/ci.yml/badge.svg)](https://github.com/victoria-lpt/umbra/actions/workflows/ci.yml)
 [![Docs](https://github.com/victoria-lpt/umbra/actions/workflows/docs.yml/badge.svg)](https://victoria-lpt.github.io/umbra/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/victoria-lpt/umbra/blob/main/LICENSE)
@@ -28,12 +28,14 @@ and does not fit transit shapes (no photodynamical modelling). See
 
 ## Install
 
-Python 3.11–3.13. Earlier versions were published on PyPI as `umbra-ttv`; the
-old command name `umbra` still works as an alias.
+Python 3.11–3.13.
 
 ```bash
 pip install "ttv-companion-finder[all]"     # add --extra-index-url https://download.pytorch.org/whl/cpu for CPU-only torch
 ```
+
+Versions up to 0.2.0 were published as `umbra-ttv`; the old command name `umbra`
+still works as an alias.
 
 ## Quickstart
 
@@ -84,7 +86,7 @@ Tests and limitations: [validation](https://victoria-lpt.github.io/umbra/validat
 - Documentation: [victoria-lpt.github.io/umbra](https://victoria-lpt.github.io/umbra/)
 - Demo: [Hugging Face Space](https://huggingface.co/spaces/victoria-lpt/ttv-companion-finder)
 - Article: [Hugging Science blog](https://huggingface.co/blog/hugging-science/ttv-companion-finder)
-- Software DOI (v0.2.0): [10.5281/zenodo.25058541](https://doi.org/10.5281/zenodo.25058541)
+- Software DOI (v0.3.0): [10.5281/zenodo.25524805](https://doi.org/10.5281/zenodo.25524805)
 - Kepler-396 predictions DOI: [10.5281/zenodo.25021272](https://doi.org/10.5281/zenodo.25021272)
 
 ## Citing

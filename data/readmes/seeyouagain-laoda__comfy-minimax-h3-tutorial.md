@@ -138,6 +138,18 @@
 |---|---|
 | **Motion Context latent 接续** | ✅ 接缝 14 帧连贯（不是末帧续接，没有 decode 抖动） |
 | **Trim 帧数核算** | ✅ 第 2 段实际交付 `243 − 22 = 221` 帧，成片 `243 + 221 = 464` 帧 |
+
+---
+
+## 案例 03 · 31 秒三角色三段接续（《最后一碗白饭！》）
+
+第三支成片，验证的是**多角色（深深 × Claude × 正常紫瞳 GPT）+ 统一 3 头身 + `MiniMaxH3Director` 原生 `guide` 潜空间接续** —— **31.37 秒 / 753 帧 / `864×480` / 双接缝 `MAD = 3.11 / 4.65`**：
+
+<https://github.com/seeyouagain-laoda/comfy-minimax-h3-tutorial/raw/main/examples/case-03-ai-girls-30s/01_output_31s.mp4>
+
+![case-03 18 frames](examples/case-03-ai-girls-30s/02_verify_18frames.jpg)
+
+完整参数、4 种长视频接续路线对比、6 条多角色防漂移经验、两处接缝 14 帧证据与实测不足见 [`examples/case-03-ai-girls-30s/README.md`](examples/case-03-ai-girls-30s/README.md)。
 | **第 2 段开头复述上段结尾** | ✅ 这是接缝成功的**直接原因**（姿势/光位/道具逐项复述，变化点推到 1.6s 后） |
 | **接缝落在静止点** | ✅ 「剑风掀飞零食袋 → 呆住」，两段都定格，钉帧最友好 |
 | **道具不进公共段** | ✅ 零食袋只在具体镜写，角色 20 帧全程在画内（案例 01 踩过的坑） |

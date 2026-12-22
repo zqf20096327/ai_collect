@@ -26,6 +26,7 @@
 
 ## News
 
+- **Dec 17, 2026**: We released an interactive blog post, [Beyond the Words: A Continuous View of Language Generation](https://continuous-lm.github.io/blog/) that introduces continuous LMs from the perspective of image diffusion.
 - **Nov 9, 2026**: The survey is live on [alphaXiv](https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models).
 - **Nov 9, 2026**: Our [Map of Continuous Language Models](https://continuous-lm.github.io/map/) and [paper list](https://github.com/sophtang/Awesome-Continuous-Language-Models) are live.
 
@@ -35,7 +36,9 @@
 
 These representations include learned embeddings, compressed latents, points on the probability simplex or sphere, and one-hot or binary encodings. A continuous model can refine many token positions in parallel while preserving the dependencies between them. By contrast, autoregressive models predict one token at a time, and discrete diffusion models operate directly on token sequences. This collection also includes hybrid models that combine discrete and continuous dynamics, as well as applications such as reasoning and biological sequence design.
 
-For a comprehensive understanding of the field, read our [survey paper](https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models). Also be sure to check out some of the amazing blog posts on ideas in this field:
+For a comprehensive understanding of the field, read our [survey paper](https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models). 
+
+To complement our survey, we also released an interactive blog post, [Beyond the Words: A Continuous View of Language Generation](https://continuous-lm.github.io/blog/), which explores how techniques from image diffusion transfer or break down for text generation. Be sure to also check out some of the other amazing blog posts on ideas in this field:
 - [Continuous Diffusion Language Models](https://sander.ai/2026/08/24/continuous-dlms.html) by Sander Dielman (24 Aug 2026)
 - [How to Generate Text in One Step](https://one-step-lm.github.io/blog/index.html) by Jinwoo Kim and Nicholas M. Boffi (4 Apr 2026)
 - [An Intuitive Introduction to Flow-Based Language Generation](https://flow-based-llms.github.io/) by Floor Eijkelboom (Apr 2026)
@@ -78,21 +81,32 @@ Papers added after the survey's literature cutoff (November 2, 2026) will appear
 
 | Added | Paper | Links | Family |
 |:--|:--|:--|:--|
+| 2026‑12‑21 | <b>AdaELF</b>: Adaptive Sampling for Efficient Embedded Language Flows via Convergence-Aware Early Stopping and $\hat{x}_0$-Decoding | <a href="https://arxiv.org/abs/2612.23806">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.23806">alphaXiv</a> | 🧭 Guidance &amp; inference |
+| 2026‑12‑21 | <b>SC-dLLM</b>: Into the Continuum: Efficient Semi-Continuous Diffusion LLMs | <a href="https://arxiv.org/abs/2612.16310">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.16310">alphaXiv</a> · <a href="https://github.com/xyangzhou/SC-dLLM"><img src="https://img.shields.io/github/stars/xyangzhou/SC-dLLM?style=social&label=Code" alt="Code"></a> | 🔀 Hybrid &amp; scheduled |
+| 2026‑12‑21 | <b>Unified Continuous Diffusion</b> for Multimodal Modeling | <a href="https://arxiv.org/abs/2612.06732">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.06732">alphaXiv</a> · <a href="https://cvlab-kaist.github.io/Unified-Continuous-Diffusion/">Project</a> | 🧠 Reasoning, multimodal &amp; evaluation |
+| 2026‑12‑21 | <b>FLUNG</b>: Towards Training Your Language Flow Model from Scratch | <a href="https://arxiv.org/abs/2612.06003">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.06003">alphaXiv</a> · <a href="https://huggingface.co/black-forest-labs/flung-8b">Model</a> | 🌊 Vocabulary embeddings |
+| 2026‑12‑21 | <b>SwaFlow</b>: A Fully Open Suite for Studying Riemannian Flow Language Models Across Training and Scale | <a href="https://arxiv.org/abs/2611.38244">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2611.38244">alphaXiv</a> · <a href="https://github.com/swallow-llm/swaflow-suite"><img src="https://img.shields.io/github/stars/swallow-llm/swaflow-suite?style=social&label=Code" alt="Code"></a> | 🔺 Simplex &amp; sphere |
+| 2026‑12‑21 | <b>Open CDLM</b>: A Benchmark and Library for Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2611.27536">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2611.27536">alphaXiv</a> · <a href="https://github.com/polyadic-research/open_cdlm"><img src="https://img.shields.io/github/stars/polyadic-research/open_cdlm?style=social&label=Code" alt="Code"></a> | 🧠 Reasoning, multimodal &amp; evaluation |
+| 2026‑12‑21 | <b>The Generative Gap Between Speculative Drafter and Continuous Diffusion Language Model</b> | <a href="https://arxiv.org/abs/2610.40847">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.40847">alphaXiv</a> | 🧠 Reasoning, multimodal &amp; evaluation |
+| 2026‑12‑21 | <b>LAW</b>: Loopholing All the Way: Language Modeling with pure Self-Conditioning | <a href="https://arxiv.org/abs/2610.30068">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.30068">alphaXiv</a> · <a href="https://github.com/ilievanadezhda/law"><img src="https://img.shields.io/github/stars/ilievanadezhda/law?style=social&label=Code" alt="Code"></a> | 🌊 Vocabulary embeddings |
+| 2026‑12‑21 | <b>Learned Relay Representations</b> for Forward-Thinking Discrete Diffusion Models | <a href="https://arxiv.org/abs/2605.22967">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2605.22967">alphaXiv</a> · <a href="https://github.com/jacopo-minniti/relay"><img src="https://img.shields.io/github/stars/jacopo-minniti/relay?style=social&label=Code" alt="Code"></a> | 🔀 Hybrid &amp; scheduled |
 | 2026‑11‑20 | <b>ChainFlow</b>: Few-Step Latent Flow Matching for Speculative Decoding | <a href="https://arxiv.org/abs/2611.08669">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2611.08669">alphaXiv</a> | 🧭 Guidance &amp; inference |
 | 2026‑11‑20 | <b>StepTune</b>: A Step in the Right Place: Understanding and Optimizing Timestep Placement in Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2610.15527">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.15527">alphaXiv</a> · <a href="https://github.com/collapsar-z/StepTune-reproducibility"><img src="https://img.shields.io/github/stars/collapsar-z/StepTune-reproducibility?style=social&label=Code" alt="Code"></a> | 🧭 Guidance &amp; inference |
 
 ## 📚 More papers
 
-These are the remaining 116 papers, grouped by model family and listed newest first. Click a family to open its table.
+These are the remaining papers, grouped by model family and listed newest first. Click a family to open its table.
 
 <details>
-<summary><b>🌊 Vocabulary embeddings</b> (12 papers)</summary>
+<summary><b>🌊 Vocabulary embeddings</b> (14 papers)</summary>
 <br>
 
 | Date | Paper | Links | Venue |
 |:--|:--|:--|:--|
+| 2026‑12‑03 | <b>FLUNG</b>: Towards Training Your Language Flow Model from Scratch | <a href="https://arxiv.org/abs/2612.06003">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.06003">alphaXiv</a> · <a href="https://huggingface.co/black-forest-labs/flung-8b">Model</a> | arXiv 2026 |
 | 2026‑10‑27 | <b>SERF</b>: Self-Regularized Flow Language Models | <a href="https://arxiv.org/abs/2610.37115">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.37115">alphaXiv</a> | arXiv 2026 |
 | 2026‑10‑24 | <b>ReLF</b>: Rectified Language Flow | <a href="https://arxiv.org/abs/2610.33811">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.33811">alphaXiv</a> | arXiv 2026 |
+| 2026‑10‑21 | <b>LAW</b>: Loopholing All the Way: Language Modeling with pure Self-Conditioning | <a href="https://arxiv.org/abs/2610.30068">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.30068">alphaXiv</a> · <a href="https://github.com/ilievanadezhda/law"><img src="https://img.shields.io/github/stars/ilievanadezhda/law?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑10‑20 | <b>Lafa</b>: Large Flow Language Models | <a href="https://arxiv.org/abs/2610.28559">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.28559">alphaXiv</a> · <a href="https://github.com/lafa-gh/large-flow-lms"><img src="https://img.shields.io/github/stars/lafa-gh/large-flow-lms?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑10‑15 | <b>LangDiT</b>: Designing Transformers for Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2610.22330">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.22330">alphaXiv</a> | arXiv 2026 |
 | 2026‑08‑24 | <b>ConvergeFlow</b>: Language Flow with Provable Convergence to Token Embeddings | <a href="https://arxiv.org/abs/2608.23551">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2608.23551">alphaXiv</a> · <a href="https://github.com/Na-Li66/ConvergeFlow"><img src="https://img.shields.io/github/stars/Na-Li66/ConvergeFlow?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
@@ -137,11 +151,12 @@ These are the remaining 116 papers, grouped by model family and listed newest fi
 </details>
 
 <details>
-<summary><b>🔺 Simplex &amp; sphere</b> (9 papers)</summary>
+<summary><b>🔺 Simplex &amp; sphere</b> (10 papers)</summary>
 <br>
 
 | Date | Paper | Links | Venue |
 |:--|:--|:--|:--|
+| 2026‑11‑27 | <b>SwaFlow</b>: A Fully Open Suite for Studying Riemannian Flow Language Models Across Training and Scale | <a href="https://arxiv.org/abs/2611.38244">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2611.38244">alphaXiv</a> · <a href="https://github.com/swallow-llm/swaflow-suite"><img src="https://img.shields.io/github/stars/swallow-llm/swaflow-suite?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑10‑26 | <b>SBD</b>: Spherical Brownian Diffusion for Language Modeling | <a href="https://arxiv.org/abs/2610.35101">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.35101">alphaXiv</a> | arXiv 2026 |
 | 2026‑10‑23 | <b>LLaCO</b>: Continuous Diffusion for Large Language Models with Competition-Aware Semantic Scheduling | <a href="https://arxiv.org/abs/2610.32604">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.32604">alphaXiv</a> · <a href="https://github.com/WhenGIX/LLaCO"><img src="https://img.shields.io/github/stars/WhenGIX/LLaCO?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑09‑28 | <b>SDM</b>: Simplex Diffusion Models | <a href="https://arxiv.org/abs/2609.35553">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2609.35553">alphaXiv</a> | arXiv 2026 |
@@ -204,17 +219,19 @@ These are the remaining 116 papers, grouped by model family and listed newest fi
 </details>
 
 <details>
-<summary><b>🔀 Hybrid &amp; scheduled</b> (13 papers)</summary>
+<summary><b>🔀 Hybrid &amp; scheduled</b> (15 papers)</summary>
 <br>
 
 | Date | Paper | Links | Venue |
 |:--|:--|:--|:--|
+| 2026‑12‑10 | <b>SC-dLLM</b>: Into the Continuum: Efficient Semi-Continuous Diffusion LLMs | <a href="https://arxiv.org/abs/2612.16310">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.16310">alphaXiv</a> · <a href="https://github.com/xyangzhou/SC-dLLM"><img src="https://img.shields.io/github/stars/xyangzhou/SC-dLLM?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑10‑01 | <b>Clock Diffusion</b>: Efficient Semi-Autoregressive Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2610.00894">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.00894">alphaXiv</a> | arXiv 2026 |
 | 2026‑10‑01 | <b>HC-DLM</b>: Hierarchical Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2610.02193">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.02193">alphaXiv</a> · <a href="https://github.com/rhfeiyang/HC-DLM"><img src="https://img.shields.io/github/stars/rhfeiyang/HC-DLM?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑07‑12 | <b>Sticky Jump Diffusions</b>: A Unifying View of Masked, Continuous, and Hybrid Diffusion | <a href="https://arxiv.org/abs/2607.10951">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2607.10951">alphaXiv</a> · <a href="https://github.com/PascalJD/sticky-jump-diffusions"><img src="https://img.shields.io/github/stars/PascalJD/sticky-jump-diffusions?style=social&label=Code" alt="Code"></a> | NeurIPS 2026 |
 | 2026‑06‑27 | <b>$x$-Prediction Flow</b>: Efficient Continuous Decoding for Masked Diffusion Language Models | <a href="https://arxiv.org/abs/2606.29066">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2606.29066">alphaXiv</a> | arXiv 2026 |
 | 2026‑05‑31 | <b>DSL-LLaDA</b>: Scaling Continuous Denoising to 8B Masked Diffusion LMs | <a href="https://arxiv.org/abs/2606.01024">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2606.01024">alphaXiv</a> | Findings of EMNLP 2026 |
 | 2026‑05‑22 | <b>DiLaDiff</b>: Distilled Latent-Augmented Diffusion for Language Modeling | <a href="https://arxiv.org/abs/2605.23605">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2605.23605">alphaXiv</a> | arXiv 2026 |
+| 2026‑05‑21 | <b>Learned Relay Representations</b> for Forward-Thinking Discrete Diffusion Models | <a href="https://arxiv.org/abs/2605.22967">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2605.22967">alphaXiv</a> · <a href="https://github.com/jacopo-minniti/relay"><img src="https://img.shields.io/github/stars/jacopo-minniti/relay?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑05‑07 | <b>TTCD</b>: Token Time Continuous Diffusion for Language Modeling | <a href="https://arxiv.org/abs/2607.14106">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2607.14106">alphaXiv</a> | arXiv 2026 |
 | 2026‑03‑21 | <b>Random CSPs</b>: Generating from Discrete Distributions Using Diffusions: Insights from Random Constraint Satisfaction Problems | <a href="https://arxiv.org/abs/2603.20589">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2603.20589">alphaXiv</a> | arXiv 2026 |
 | 2026‑03‑02 | <b>CRoCoDiL</b>: Continuous and Robust Conditioned Diffusion for Language | <a href="https://arxiv.org/abs/2603.20210">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2603.20210">alphaXiv</a> | arXiv 2026 |
@@ -226,11 +243,12 @@ These are the remaining 116 papers, grouped by model family and listed newest fi
 </details>
 
 <details>
-<summary><b>🧭 Guidance &amp; inference</b> (16 papers)</summary>
+<summary><b>🧭 Guidance &amp; inference</b> (17 papers)</summary>
 <br>
 
 | Date | Paper | Links | Venue |
 |:--|:--|:--|:--|
+| 2026‑12‑15 | <b>AdaELF</b>: Adaptive Sampling for Efficient Embedded Language Flows via Convergence-Aware Early Stopping and $\hat{x}_0$-Decoding | <a href="https://arxiv.org/abs/2612.23806">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.23806">alphaXiv</a> | arXiv 2026 |
 | 2026‑11‑05 | <b>ChainFlow</b>: Few-Step Latent Flow Matching for Speculative Decoding | <a href="https://arxiv.org/abs/2611.08669">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2611.08669">alphaXiv</a> | arXiv 2026 |
 | 2026‑10‑30 | <b>RangeSWA</b>: Training-Free Length Extrapolation for Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2610.42084">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.42084">alphaXiv</a> | arXiv 2026 |
 | 2026‑10‑21 | <b>GRAFT</b>: Restoring the Missing Sampling Interface in Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2610.29136">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.29136">alphaXiv</a> | arXiv 2026 |
@@ -251,11 +269,14 @@ These are the remaining 116 papers, grouped by model family and listed newest fi
 </details>
 
 <details>
-<summary><b>🧠 Reasoning, multimodal &amp; evaluation</b> (14 papers)</summary>
+<summary><b>🧠 Reasoning, multimodal &amp; evaluation</b> (17 papers)</summary>
 <br>
 
 | Date | Paper | Links | Venue |
 |:--|:--|:--|:--|
+| 2026‑12‑04 | <b>Unified Continuous Diffusion</b> for Multimodal Modeling | <a href="https://arxiv.org/abs/2612.06732">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2612.06732">alphaXiv</a> · <a href="https://cvlab-kaist.github.io/Unified-Continuous-Diffusion/">Project</a> | arXiv 2026 |
+| 2026‑11‑20 | <b>Open CDLM</b>: A Benchmark and Library for Continuous Diffusion Language Models | <a href="https://arxiv.org/abs/2611.27536">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2611.27536">alphaXiv</a> · <a href="https://github.com/polyadic-research/open_cdlm"><img src="https://img.shields.io/github/stars/polyadic-research/open_cdlm?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
+| 2026‑10‑29 | <b>The Generative Gap Between Speculative Drafter and Continuous Diffusion Language Model</b> | <a href="https://arxiv.org/abs/2610.40847">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.40847">alphaXiv</a> | arXiv 2026 |
 | 2026‑10‑20 | <b>JUICE</b>: Unified Multimodal Modeling in Pretrained Representation Spaces | <a href="https://arxiv.org/abs/2610.28801">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.28801">alphaXiv</a> · <a href="https://github.com/Ced3-han/JUICE-Code"><img src="https://img.shields.io/github/stars/Ced3-han/JUICE-Code?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑10‑09 | <b>Multimodal CoBit</b>: Multimodal Co-Generation With Continuous Bitstream Diffusion | <a href="https://arxiv.org/abs/2610.14349">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.14349">alphaXiv</a> · <a href="https://github.com/GBATZOLIS/BitstreamDiffusion"><img src="https://img.shields.io/github/stars/GBATZOLIS/BitstreamDiffusion?style=social&label=Code" alt="Code"></a> | arXiv 2026 |
 | 2026‑10‑07 | <b>Efficient FLM Reasoning</b>: Efficient Reasoning with Flow Language Models | <a href="https://arxiv.org/abs/2610.09416">arXiv</a> · <a href="https://www.alphaxiv.org/abs/2610.09416">alphaXiv</a> | arXiv 2026 |

@@ -81,6 +81,19 @@ SOS has two modes:
   </tr>
 </table>
 
+In Sane or Slop Discussion, agents can delegate independent work to subsessions or use a
+[one-off flow](docs/product-contracts.md#one-off-flows) for tasks with dependencies.
+By default only the main agent can delegate. Raising the subsession depth lets
+subsessions coordinate their own flows, still read-only in Sane Discussion.
+
+## Exploring source
+
+Agents can request `read` with `outline: true` to see signatures and original
+line ranges before reading selected bodies. `grep` can find syntax candidates
+for definitions, methods and calls. The parsers run inside `sosd`, including
+on remote hosts. No project setup or language server is needed.
+See [source exploration](docs/outline.md) for examples and coverage.
+
 ## Contributing
 
 For building from source or contributing, see [CONTRIBUTING.md](CONTRIBUTING.md).

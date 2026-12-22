@@ -21,7 +21,9 @@ Native Rust hooks and a shared MCP index for Antigravity, Claude Code, Codex, op
 
 ## Quick start
 
-Use **Python 3.10+** for the runtime and **3.11+** to build the Codex marketplace. The core runtime uses the standard library. Rust is optional. The installer can reuse, build, or download the native accelerator. Pass `--no-native` for Python hooks.
+Use **Python 3.10+** for the runtime and **3.11+** to build the Codex marketplace. The core runtime uses the standard library. The installer can reuse, build, or download the native accelerator. Pass `--no-native` for Python hooks.
+
+On **Claude Code**, all hooks and the common MCP actions run natively in Rust, so Python is only needed to run the installer, the `terse` CLI, and the remaining Python features listed in [docs/hooks.md](docs/hooks.md#claude-code-without-python).
 
 ```bash
 git clone https://github.com/HyperExtendedReality/terser.git
@@ -31,7 +33,7 @@ cd terser
 | Host | Install | What you get |
 | --- | --- | --- |
 | **Antigravity 2.0 / IDE / `agy`** | `python scripts/install.py --antigravity` | Plugin under `~/.gemini/config/plugins/terser/`, native launchers, Counter MCP, and sidebar HUD |
-| **Claude Code** | `python scripts/install.py --claude`, then run the two marketplace commands it prints | Hooks, Counter MCP, slash commands, and skills. Install the HUD separately from the same marketplace. |
+| **Claude Code** | `python scripts/install.py --claude`, then run the marketplace commands it prints | Native Rust hooks and MCP server in `dist/claude`, slash commands, and skills. Install the HUD separately from the same marketplace. |
 | **Codex** | `python scripts/install.py --codex`, then run the two marketplace commands it prints | Local marketplace in `dist/codex` with hooks, MCP, and skills |
 | **opencode** | `python scripts/install.py --opencode`, then add the MCP entry it prints | V1 tool hooks and Counter MCP |
 | **Cursor** | `python scripts/install.py --cursor` | Hooks and MCP merged into your Cursor config |
@@ -57,7 +59,7 @@ Set `TERSER_BASH` in the MCP server environment to use a specific interpreter.
 <summary><strong>Host-specific setup and compatibility</strong></summary>
 
 - **Antigravity** installs in place and launches hooks without Windows console flashes. Open **Terser HUD** from the sidebar.
-- **Claude Code** supports `claude plugin update terser@terser` after pulling. For a one-session test, use `claude --plugin-dir "/path/to/terser"`. The optional `--statusline` installer flag adds Terser’s status line if the slot is free.
+- **Claude Code**: after pulling, run `python scripts/install.py --claude` again, then `claude plugin update terser@terser`. Installing straight from GitHub also works, but it has no native binaries and runs on Python. For a one-session test, use `claude --plugin-dir "/path/to/terser/dist/claude/terser"`. The optional `--statusline` installer flag adds Terser’s status line if the slot is free.
 - **Codex** exposes registered hooks via `/hooks` in the CLI and **Settings → Hooks** in the desktop app. Its `PostToolUse` receives the original tool result. Use `terse exec` or the MCP actions for reduced output. `codex_form_repair` and `codex_mcp_refetch_guard` are opt-in.
 - **opencode** uses the V1 plugin API. It passes MCP results through and preserves ranged file reads. `OPENCODE_CONFIG_DIR` sets the config location.
 - **Cursor** supports read outlines, shell form repair, loop hints, and edit recovery. Shell output passes through unchanged. MCP output rewriting is opt-in through `cursor_mcp_output_rewrite`. `CURSOR_HOME` sets the config location.
@@ -91,6 +93,18 @@ Measured locally on Windows comparing `bin/terser-fast.exe` and `bin/terser-exec
 | `PreToolUse` (subagent route) | 128.5 ms | 9.0 ms | **14.3x** |
 | `PreToolUse` (`run_command` wrap) | 126.3 ms | 40.2 ms | **3.1x** |
 | Exec & compress (`git status`) | 164.9 ms | 72.8 ms | **2.3x** |
+
+Claude Code hooks, median of 7 runs on Windows 11, whole process including startup. "GitHub install" is the launcher script plus Python:
+
+| Claude Code hook | GitHub install | Native bundle | Speedup |
+| --- | ---: | ---: | ---: |
+| `SessionStart` | 629 ms | 85 ms | **7.4x** |
+| `UserPromptSubmit` | 693 ms | 41 ms | **17x** |
+| `PreToolUse` (Bash) | 389 ms | 12 ms | **32x** |
+| `PreToolUse` (Read) | 393 ms | 18 ms | **22x** |
+| `PostToolUse` (Bash) | 527 ms | 31 ms | **17x** |
+| `PostToolUse` (Edit) | 498 ms | 49 ms | **10x** |
+| `Stop` | 465 ms | 34 ms | **14x** |
 
 <details>
 <summary><strong>Exact workload totals and Codex measurements</strong></summary>

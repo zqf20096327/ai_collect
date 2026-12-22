@@ -41,23 +41,35 @@ A typical loop for one task: edit code → `pnpm check` → `node tools/shot/sho
 | `@dream/engine` | WebGPU renderer with two shading paths (toon and physically based), shadows, water, particles and trails, image sprites for 2D and 2.5D games, ground marks, floating text, world-space bars, the UI layer, post-processing, BC7 / ASTC texture compression, KTX2 textures transcoded on the device | Knows nothing about game rules |
 | `@dream/anim` | Standard humanoid skeleton, clip sampling and blending, IK, spring chains, the pose-description language, retargeting (Mixamo, Unreal, SMPL-H, SOMA), player, procedural feedback, shared pose banks for crowds, generic moves | No DOM, no GPU |
 | `@dream/ui` | UI tree, layout, hit-testing, gestures; produces a draw list | No DOM, no GPU |
-| `@dream/procgen` | Procedural geometry toolbox, the mannequin, mesh validation | Produces `format` data only |
+| `@dream/procgen` | Procedural geometry toolbox, the mannequin, mesh validation, coarse far-away versions of skinned characters | Produces `format` data only |
+| `@dream/nature` | Outdoor scenes: blade grass that turns into cards with distance, forests of tens of thousands of trees, hillside scrub, a day cycle with five kinds of weather, fireworks | Uses the renderer; works with no assets |
+| `@dream/sound` | Ambience (wind, birds, insects, water, crowd, rain), footsteps, a small generative composer and one-shot effects, all synthesized in code | Web Audio only; no audio files |
+| `@dream/traverse` | Character collision against boxes and curved surfaces, and a movement model from walking to wall-running, gliding and vaulting onto roofs; each ability can be switched off | No DOM, no GPU, no engine dependency |
 | `@dream/i18n` | Text lookup by source sentence with `{variables}` and a plural picker; language choice from the address, the stored choice and the browser; helpers for a player-facing switch | No DOM, no GPU |
+| `@dream/input` | Optional input layer: a game declares actions once and reads the same state from keyboard and mouse, gamepad or touch. Contexts, interaction prompts with the right key caption, automatic device switching, an on-screen stick and buttons, a gamepad cursor for menus, rebinding | No DOM outside `dom*.ts`; nothing depends on it |
 | `tools/shot` | Screenshot self-check and storyboards | Writes to the host repo's `tools/shot/out/` |
 | `tools/assets` | Asset pipeline: GLB → `.wxm`, decimation and re-rigging of generated characters, LODs, KTX2 textures, portraits, motion import, contact sheets ([its README](tools/assets/README.md), in Chinese) | Node only |
 | `tools/i18n` | `extract` collects translatable strings, `check` reports unhandled strings, missing translations and lost variables, `probe` opens the page in a language and lists untranslated text on the canvas and in the DOM | Run from the host repo's root |
 | `tools/buildinfo` | Build version: round + commit as one id, a Vite plugin that defines `__BUILD__` and writes `build.json`, and a corner badge that copies the id | Plain JS, no dependencies |
 | `tools/comfy` | ComfyUI driver: HTTP client, model registry (per-VRAM variants, licence entries), `doctor`, text to image / image edit / background removal / sound / music, a generation record per output ([its README](tools/comfy/README.md)) | Plain JS, no dependencies; runs outside the workspace |
-| `apps/gallery` | Test pages: `pbr`, `crowd`, `feedback`, `model`, `texcodec`, `ui`, `sprites` | |
+| `apps/gallery` | Test pages: `pbr`, `crowd`, `feedback`, `model`, `nature`, `texcodec`, `ui`, `sprites` | |
 
 **Two looks from one renderer.** A material's `kind` picks the path, and the two can be mixed in a scene.
 
 - Toon (`toon`, `ground`): banded lighting, hull and edge-detect outlines, ink-wash ground.
 - Physically based (`pbr`, `pbr3`): metallic / roughness with GGX, environment maps, normal and ORM maps, triplanar projection for geometry without UVs, soft bounded shadows, filmic tone mapping, screen-space ambient occlusion and reflections, volumetric light.
 
+For large outdoor scenes, each of these is a setting you turn on:
+
+- **Sun shadows** in up to four cascades (`r.shadow.cascades`), moving sun spots under a leaf canopy (`dapple`), and screen-space contact shadows for small things on the ground (`r.post.contact`).
+- **Point lights** in a clustered grid, up to 2,048 at once (`r.lights`).
+- **Weather** on every static material: snow on upward faces, wet surfaces and puddles, with sheltered places staying dry (`r.weather`).
+- **Foliage** that sways in the wind and bends around people, and grass that stays flattened where they walked (`r.wind`, `r.pusher`, `r.trample`).
+- **Water** that reflects the environment map and the scene, **ground mist** that thickens with distance, and **stars** drawn per pixel.
+
 New features are off by default, so a game that upgrades the engine renders the same pixels until it opts in.
 
-**What is not here:** physics, audio, networking, an input layer, a rule kernel or ECS, a WebGL fallback, a runtime glTF loader. Games bring their own; several of the ones below synthesize all their sound in code and one ships its own deterministic billiard physics.
+**What is not here:** a physics engine, audio files, networking, a rule kernel or ECS, a WebGL fallback, a runtime glTF loader. Games bring their own; several of the ones below synthesize all their sound in code and one ships its own deterministic billiard physics.
 
 ## Assets and ComfyUI
 

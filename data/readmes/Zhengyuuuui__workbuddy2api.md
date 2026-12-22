@@ -634,15 +634,47 @@ server/install_clean_cron.sh uninstall   # 卸载
 > 想改频率/保留期就编辑 `server/install_clean_cron.sh` 顶部的 `HOUR` / `MINUTE` /
 > `RETAIN_DAYS` / `MAX_SIZE_MB`，重新 `install` 即可（会先卸载旧的）。
 
+### Web Console / 多账号
+
+启动后访问 `http://127.0.0.1:8787/`（国内）或 `http://127.0.0.1:8788/`（海外）即可打开 Web Console：
+
+- **概览**：网关状态、在线账号数、今日用量、熔断/限速状态；**同时聚合 CN（8787）与 Globe（8788）两个独立账号池**，并按账号显示余额（积分、已用、套餐数）
+- **账号**：浏览器 OAuth 添加、粘贴 session JSON 添加（添加时可选写入 CN 或 Globe 号池）、启用/停用、删除、单账号签到
+- **自定义限额**：每个账号可单独设置每日请求上限与每日 token 上限（`0` 表示不限制）；达到上限的账号会被跳过，所有账号都到上限才返回 `429`
+- **自动签到**：默认每天 `09:00` / `21:00`（UTC+8）自动签到，可在 Console 关闭或改整点；也可手动「全部签到」
+- **日志**：查看最近代理日志
+
+账号数据保存在 `~/.workbuddy2api/<realm>/accounts.json`（`realm` 为 `cn` / `globe`），权限 0600；每个账号的 session 存在 `~/.workbuddy2api/<realm>/sessions/<id>.json`。首次启动会自动把原来的 `--session-file` 导入为 `default` 账号，保持兼容。
+
+两个 realm 各自运行一个网关进程，但控制台会通过本机回环 CORS 跨端口聚合展示：CN 网关（`8787`）的控制台会同时读取 `8788` 的 `/api/accounts`、`/api/credits`、`/api/overview`、`/api/checkin`，因此打开 `http://127.0.0.1:8787/` 就能看到 CN + Globe 两个账号及其余额。余额由 `GET /api/credits` 返回（服务端缓存 120 秒，`?refresh=1` 强制刷新），国内版使用 `https://www.codebuddy.cn/v2/billing/meter/get-user-resource` 并带 `User-Agent: CodeBuddy/...` 与 `X-Client-Platform: web`。
+
+调度规则：同一会话（`conv_id`）优先粘性使用同一账号；遇到限频/冷却时自动切换到其它可用账号；所有账号都在冷却时仍会 fail-open 继续尝试，不会直接拒绝请求。
+
+常用启动参数：
+
+```bash
+# 默认：全局限速/熔断关闭，自动签到开启
+uv run server/codebuddy_proxy.py --desensitize
+
+# 需要时可重新打开全局熔断（默认不再自动熔断）
+uv run server/codebuddy_proxy.py --desensitize --enable-breaker
+
+# 关闭后台自动签到
+uv run server/codebuddy_proxy.py --desensitize --no-auto-checkin
+
+# 自定义账号池存储位置
+uv run server/codebuddy_proxy.py --desensitize --accounts-file /path/to/accounts.json
+```
+
 ### 防护策略与阈值
 
-proxy 有三层防护，都遵循同一个原则：**只在确有异常时介入，不打扰正常使用**。
+默认情况下 **全局限速与全局熔断都是关闭的**（`--rate-qps 0`、`breaker_enabled=false`），避免正常使用被误拦；上游 429/6004 会按 reset 时间给对应账号打冷却，多账号池会自动切换账号。需要更保守的保护时可显式开启：
 
 | 防护 | 默认值 | 触发条件 | 动作 |
 |---|---|---|---|
-| 全局限速 | 3 QPS / 突发 10 / 抖动 0.5s | 令牌桶耗尽 | 排队等待，不拒绝 |
-| 熔断器 | 连续 8 次 5xx / 冷却 60s | 上游连续 5xx | 快速失败 429 |
-| 429 熔断 | 按上游 reset 时间（默认 300s） | 上游返回 429/6004 | 快速失败 429 |
+| 全局限速 | 关闭（`--rate-qps 0`） | 仅在指定 `--rate-qps` / `--rate-jitter` 后启用 | 令牌桶排队等待，不拒绝 |
+| 全局熔断 | 关闭（`--enable-breaker` 开启） | 连续 8 次 5xx / 冷却 60s | 快速失败 429 |
+| 上游 429 冷却 | 按上游 reset 时间（默认 300s） | 上游返回 429/6004 | 标记该账号冷却，优先切换其它账号；全部冷却时 fail-open |
 | 消耗告警 | 1,000,000 tokens / 10min | 窗口消耗超阈值 | **只记日志，不拒绝** |
 
 #### 阈值是怎么定的
@@ -657,7 +689,7 @@ proxy 有三层防护，都遵循同一个原则：**只在确有异常时介入
 
 **消耗告警 1,000,000 tokens / 10min**：这里曾有一个**单位 bug** ——
 阈值用 `credits_remain × 0.3` 算，窗口却累加 `tokens`，两个单位直接比较。
-国内版计费接口返回 403（`code 10085`）拿不到 credits，于是走兜底值 500，
+国内版计费接口（`/v2/billing/meter/get-user-resource`，需带 `X-Client-Platform: web`）现在可以正常返回余额；此前拿不到 credits 时曾走兜底值 500，
 而 500 是 **token 数**：一次真实请求（大 system prompt + 代码上下文）轻松上万 token，
 结果一两个请求就报 `credit_burn_warning`。现在：
 

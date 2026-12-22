@@ -110,6 +110,12 @@ GUI／新 WebUI 的“设置 → 关于”提供项目地址、当前版本、�
 
 使用 0.8.0 及以上扩展时，选择“传统翻译”即可在画布上校对。
 
+支持整卷自动处理的扩展会在「翻译整卷」侧栏提供三种工作流。默认「智能审校」完成后定位到问题页。「全自动」直接提供阅读稿和报告。「专业精修」停在台词稿。可以勾选同一语言方向的其他工程，按选择顺序连续处理，卷号递增，每卷分别限制调用次数。离开工作台后仍由扩展运行，请保持主程序和扩展开启。旧扩展沿用原有流程。
+
+「设置 → 漫画翻译 → 高级选项 → 自动修复」默认开启。开关保存在本机，作用于新任务。每个文字框最多尝试两轮局部清字、重排和核字。关闭后仍保留正常处理与质检。云端精简对白和整页视觉复核默认不勾选，需要单独授权，可能产生额外费用。终端新建传统任务可指定 `--no-auto-repair`。
+
+阅读稿按原页序生成，优先保留有效人工定稿。建议检查的页面保留译图，无法安全交付的页面会标明原图占位。打开「待复核」可对照原图、清字底图和译图，并跳到有问题的台词。自动交付不改变人工采纳记录。严格导出仍要求所有页面已采纳或已确认无字。
+
 - **调整文字框**　点“框选文字”，在原图或译图上拖出至少 9 × 9 个原图像素的矩形。拖动框内移动，拖边或角缩放。两侧和“位置与属性”共用一组坐标。方向键微移，按住 Shift 用方向键调整右下角。
 - **编辑文字**　双击原图上的框改原文，双击译图上的框改译文。Enter 结束，Shift+Enter 换行，Esc 撤销本次输入。清空译文可保留原图。编辑和预览不生成候选，点“保存并合成”后再审校、采纳。
 - **补译一处**　点“框选重译”拖出范围，或选中已有框点“重译此框”。识别使用原图裁片，在本机完成。核对文字后可只回填原文，或确认费用后只提交这段文字。覆盖多个框时可选择替换或新增，请避开锁定框、水印和角标。失败或版本冲突时保留原稿。
@@ -119,7 +125,29 @@ GUI／新 WebUI 的“设置 → 关于”提供项目地址、当前版本、�
 
 支持精细排版的扩展可在“排版与字号”中开启“仅调排版”。拖动虚线框只改变译文位置和范围，原文字框和清字底图不变。“恢复自动排版”清除该框的手动排版设置，保留台词和人工换行。已有字号继续作为上限。固定字号放不下时，调整排字区、方向或换行后再保存。旧扩展不显示这些选项，含固定字号的新稿请使用兼容的扩展打开。
 
-传统排版参考 (https://github.com/koharu-rs/koharu) 的整段断行、竖排混排和气泡分行思路，使用本地字体测量和现有分割蒙版独立实现。竖排从右向左齐头，短数字和成对问叹号可合占一格。缺少可靠气泡轮廓时退回矩形，保留人工检查和调整入口。
+传统排版参考 [Koharu](https://github.com/koharu-rs/koharu) 的整段断行、竖排混排和气泡分行思路，使用本地字体测量和现有分割蒙版独立实现。竖排从右向左齐头，短数字和成对问叹号可合占一格。缺少可靠气泡轮廓时退回矩形，保留人工检查和调整入口。
+
+**HighRes** 是来自 [Koharu](https://github.com/koharu-rs/koharu) 的高分辨率漫画版面检测模型。[ONNX 权重](https://huggingface.co/erdeneetemp/koharu-layout-highres-onnx) 约 175 MB，采用 Apache-2.0。单模型标识仍为 `koharu_layout_highres`。
+
+#### 选择运行预设与下载模型
+
+打开「设置 → 漫画翻译 → 本地模型」，选择预设和推理设备，下载缺少的组件，再启用漫画扩展。已在运行时，等任务结束后停用并重新启用。识别方式选自动，优先使用可用的 Hayai，缺少时用 RapidOCR。未下载的组件不会自动安装。侧栏和总设置共用本机偏好。勾选「固定启动表单」并首次确认后，本次工程会话中再次点击同一翻译操作可直接提交并产生费用。单页、整卷和重译分别固定，可随时取消固定。
+
+| 预设 | 主要组件 | 建议整机内存 | 使用 CUDA 时建议显存 |
+| --- | --- | ---: | ---: |
+| 轻量 light | 内置 RapidOCR、OpenCV | 4 GiB | 无需独显 |
+| 均衡 recommended（默认） | CTD、气泡分割、Hayai | 8 GiB | 4 GiB |
+| 高质量 quality | 均衡加 LaMa 修复 | 12 GiB | 6 GiB |
+| HighRes highres | HighRes、Hayai、LaMa | 24 GiB | 16 GiB |
+
+以上是单页依次处理的建议值，不含本地翻译大模型，长图和并行任务请多留余量。两张 1260 × 1834 样页在 RTX 2080 Ti 上的均衡、高质量、HighRes 峰值显存增量约为 1.7、2.3、11 GiB，包含识别和可选修复探针。其他设备未实测。
+
+- **GTX 10 系**　先用 CPU 和均衡。尝试 CUDA 前核对具体驱动和 cuDNN 版本是否支持 Pascal，[NVIDIA 兼容表](https://docs.nvidia.com/deeplearning/cudnn/backend/v9.10.2/reference/support-matrix.html) 可供参考。自检失败选 CPU。
+- **RTX 20、30、40、50 系**　Windows 或 Linux x64、Python 3.12 环境可选装 cuda。更新驱动，准备 [CUDA 12 和 cuDNN 9](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html)。Windows 可运行 `Windows media prepare.bat cuda:0` 准备复用的媒体运行库。再从组件列表安装 cuda，通过自检后选自动并重新启用。50 系需核对运行库对 Blackwell 的支持。
+- **AMD、Intel 核显、Apple 和纯 CPU**　选 CPU，日文竖排推荐均衡，内存紧张选轻量。漫画 ONNX 识别和修复没有接入实时同传的 Vulkan、DirectML 或 Metal 加速。点工作台进度并展开任务详情，逐项查看实际设备。RapidOCR 显示 CPU 属于正常现象。
+- **手动安装**　选择组合或单个组件，展开「手动下载与离线安装」，按原文件名放入界面所示的 offline 目录，再点「校验并离线安装」。Hugging Face 权重从 HF Mirror 发起请求，镜像可能重定向至上游。也可运行 `uv run ainiee_cli.py manga models install recommended --offline 目录`。使用 `uv run ainiee_cli.py manga doctor` 查看依赖，终端任务可指定 `--preset recommended --device cpu`。
+
+本地 Hayai 按块识别普通对白。工程首尾页与有密集资料的页面会额外检查横向行框，属性表和技能列表可与竖排对白共存。识别后的换行和数值请在台词编辑器核对。该流程不会自动启用云端识图。复杂背景按遮罩连通块局部修补，纯色和网点优先用本地填充。
 
 排版设计调研参考了 [Koharu](https://github.com/koharu-rs/koharu) 的文字、气泡与修补分层，[Manga Translator UI](https://github.com/hgmzhn/manga-translator-ui/blob/main/doc/SETTINGS.md) 的排版参数分组，[BallonsTranslator](https://github.com/dmMaze/BallonsTranslator/blob/dev/README_EN.md) 的气泡区域排版与样式编辑，以及 [Saber Translator](https://github.com/MashiroSaber03/Saber-Translator) 的单气泡调整与批量样式应用。以上为交互和流程参考。可用 `uv run ainiee_cli.py manga models list` 查看模型清单。
 
@@ -191,7 +219,7 @@ python Tools/Skills/cli.py list
 
 - [AiNiee](https://github.com/NEKOparapa/AiNiee)：本项目基于其核心翻译逻辑开发，感谢原作者 NEKOparapa 及贡献者。
 - [manga-translator-ui](https://github.com/hgmzhn/manga-translator-ui)（[Gitee 备份](https://gitee.com/hgmzhn/manga-translator-ui)）：漫画自动处理流程、阶段拆分与运行时资产组织参考。
-- [Koharu](https://github.com/mayocream/koharu)：漫画工程、图层、文本块编辑和人工精修流程参考。
+- [Koharu](https://github.com/koharu-rs/koharu) 提供了 HighRes 版面检测模型，其漫画工程、图层、文本块编辑和人工精修流程也为本项目提供了参考。
 
 相关来源说明与鸣谢会持续保留，引用与复用遵循各项目的开源协议。
 

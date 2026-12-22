@@ -33,14 +33,14 @@
 
 | 项 | 值 |
 |---|---|
-| 文件 | [`AgentArmorBreak-v1.35.0.exe`](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.35.0/AgentArmorBreak-v1.35.0.exe) |
-| 体积 | 94,808,224 字节（90.4 MB） |
-| SHA-256 | `8c0798f52263e2daa590822e89081510eae34c07a953df09c96a32ceedb6fbdb` |
+| 文件 | [`AgentArmorBreak-v1.37.3.exe`](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.37.3/AgentArmorBreak-v1.37.3.exe) |
+| 体积 | 95,026,848 字节（90.6 MB） |
+| SHA-256 | `65088d0172b96cfd92803c46e210761bd2bb9246377975d20b45714267f01efb` |
 | 系统 | Windows 10 / 11，x64 |
 | 依赖 | 无需安装 Node.js，无需 `npm install` |
 
 全部版本见 [Releases](https://github.com/superarmor998/AgentArmorBreak/releases)。
-校验：`certutil -hashfile AgentArmorBreak-v1.35.0.exe SHA256`。
+校验：`certutil -hashfile AgentArmorBreak-v1.37.3.exe SHA256`。
 
 > **从旧版升级**：v1.7.0 及更早叫 `WorkBuddy Prompt Suite`，状态目录是
 > `%LOCALAPPDATA%\WorkBuddy-Prompt-Suite`。本版首次启动会把整个目录 rename 成
@@ -128,16 +128,13 @@ node client/main.mjs --rebind     # 换硬件 / 克隆虚机后重绑本机一�
 
 ![使用条款页](assets/01-terms.png)
 
-### 3️⃣ 查看运行总览
+### 3️⃣ 导航首页与目标控制台
 
-进入工作台后先看总览：注入层命中率、提示词状态、运行实例数、系统层待补文件数，
-下方检查点对应各层文件与自检结果。
+进入后先到**导航首页**：已安装的 Agent 工具（WorkBuddy / DeepSeek Harness 等）各一张卡片，显示安装状态、已写入层数与数据目录。点卡片上的「进入控制台」进入该 Agent 专属控制台；未检测到的收在「其他支持的目标」折叠区；顶部「一起注入已安装的 Agent」对所有已安装客户端依次写入。导航首页下方是「本机工具与诊断」（版本信息与在线更新、作业工具箱、运行日志、回复判定、环境诊断），与具体 Agent 无关、共用一份。
 
-顶部导航可切换 **运行总览 / 写入配置 / 防护 / 工具箱**，右侧显示连接状态、时钟与版本号。
+目标控制台只服务当前 Agent：页头显示名称、写入状态与数据目录，目标标签可随时切换，左上「返回导航」回到首页。运行总览、写入配置、防护、自检都按当前目标计算；DSH 控制台只核对 `AGENTS.md` 受管块与 `wbps/` 下的人格层、区段层，WorkBuddy 专属的进程启停按钮自动禁用。
 
-「写入配置」面板把已安装客户端做成卡片：点卡片上的「写入配置」一步写入，
-顶部「一键写入全部」对所有已安装客户端各写一遍。卡片直接显示安装状态、已写入层数与数据目录，
-专业参数收在「高级选项」折叠区。
+顶部导航切换 **运行总览 / 写入配置 / 防护 / 自检**，右侧显示连接状态、时钟与版本号。「写入配置」把当前 Agent 的各层按注入顺序写入，专业参数收在「高级选项」折叠区。
 
 WorkBuddy 的四层按注入顺序写（序号即顺序）：
 
@@ -174,7 +171,7 @@ node client/main.mjs --system-tier-restore --yes # 回滚：按原地基准逐�
 
 ### 5️⃣ 写入配置
 
-先在面板顶部选目标（**WorkBuddy** / **DeepSeek Harness**），再点右侧「写入」（或底部 `M`）→ 弹出确认框 → 点「写入」。
+在控制台页头用目标标签确认当前 Agent（或在导航首页点卡片进入），再点「写入当前」（或底部 `M`）→ 弹出确认框 → 点「写入」。
 程序**先备份现有文件**，再按该目标的层顺序写入。只想看会改什么就点「演练」，演练不落盘。
 
 ![写入确认](assets/03-inject.png)
@@ -294,6 +291,8 @@ node client/main.mjs --manifest        # 查改写账本（带前后 SHA-256）
 | 🎯 **命名作用域** | `--scope save <id> --targets wb,dsh` 保存目标白名单，`--scope use <id>` 启用、`--scope off` 关闭；启用后白名单外目标在演练与实写前都拦截，提示词包与强化段同受约束，还原始终放行；空白名单不保存、不启用 |
 | 🔎 **深扫默认开关** | `--secret-deep [on\|off]` 决定个人层 `projects` / `sessions` 是否随体检查询一起扫；单次 `--secret-scan --deep` / `--shallow` 仍可覆盖；控制台可切换深扫默认、查看防御规则与当前策略、直接运行固定验收 |
 | 🧾 **配置模板** | `--config export [--out 文件]` 把防御策略 / 规则覆盖 / 扫描上限、恢复归档策略、深扫默认三组安全配置，连同作用域预设、锚点覆盖、分层开关三组状态级设置，一起打包成带 SHA-256 的签名 bundle；`--config import --in 文件 [--yes]` 先校验再演练显示差异，确认后逐段还原，坏包直接拒绝不半途落盘；控制台可一键下载模板或粘贴模板 JSON 演练 / 实写 |
+| 🕘 **配置生效历史** | `--config history [--ok\|--failed] [--sections 段,段 [--match any\|all]] [--limit N] [--out 文件]` 回查配置模板实写记录，按成功 / 失败与配置段组合筛选（`any` 任一命中、`all` 同时包含）并导出带 SHA-256 的签名 JSON；`--config last` 查看最近一次生效；控制台「配置历史」可查看、按结果/段组合筛选并下载，语料清单支持 `--pinned` / `--unpinned` 过滤固定版本人设 |
+| 🧭 **统一审计** | `--audit [--source all\|config\|pack\|transaction\|acceptance] [--ok ok\|failed] [--pack 包名] [--target 目标] [--limit N] [--out 文件]` 合并配置、提示词包、事务与验收记录，支持来源 / 结果 / 包 / 目标组合筛选，按时间倒序回报未解决事务与恢复点摘要（快照总数、完整数、损坏数与最新快照），并导出含筛选条件与恢复点的 `saw-audit/1` 签名 JSON；配置历史支持 `--sections` 按段筛选；控制台「统一审计」可组合筛选并下载 |
 | 📇 **语料清单索引** | `--persona manifest` 盘点所有人设及历史版本的 path / source / sha256；`--split --out 目录` 按来源分文件导出时另写 `_index.json` 整体索引（每份文件的字节 / SHA-256 / 条数 + 合并摘要与索引自身 SHA-256），便于离线整包核对 |
 | 🔒 **零联网** | 不采集、不上报任何本机信息，除检查更新外无对外网络请求 |
 

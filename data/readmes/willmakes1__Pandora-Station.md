@@ -4,167 +4,76 @@
 
 **A desktop workbench for local AI agents.**
 
-Choose a model. Give it tools. See what it does.
+[![Release v2.0.1](assets/docs/release.svg)](https://github.com/willmakes1/Pandora-Station/releases/tag/v2.0.1) [![Download for Windows and WSL2](assets/docs/windows.svg)](https://github.com/willmakes1/Pandora-Station/releases/download/v2.0.1/Pandora-Station-Windows-v2.0.1.zip) [![Download for macOS 13 and later](assets/docs/macos.svg)](https://github.com/willmakes1/Pandora-Station/releases/download/v2.0.1/Pandora-Station-macOS-v2.0.1.zip)
 
-[![Release](https://img.shields.io/github/v/release/willmakes1/Pandora-Station?color=b32f49&label=release)](https://github.com/willmakes1/Pandora-Station/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-3574b9)](docs/guide/Installation.md)
-[![Original code license](https://img.shields.io/badge/original%20code-0BSD-66717e)](LICENSE)
-
-[Download v1.2.1](https://github.com/willmakes1/Pandora-Station/releases/tag/v1.2.1) · [Get started](docs/guide/Getting-Started.md) · [Documentation](docs/guide/Home.md) · [Wiki](https://github.com/willmakes1/Pandora-Station/wiki)
+[Quick start](docs/guide/Getting-Started.md) · [Visual tour](docs/guide/Feature-Showcase.md) · [Wiki](https://github.com/willmakes1/Pandora-Station/wiki) · [What's new](docs/guide/Release-v2.0.1.md)
 
 </div>
 
-![Pandora Station: agent conversation, avatar, project shortcuts and generation stream](assets/docs/workspace.png)
+Ask **Harley**, the built-in agent, to build a game, compare two spreadsheets or turn notes into a report. Watch the files change, inspect tool calls and steer the work as it happens.
 
-Pandora Station combines local models, persistent memory and sandboxed tools in a Python/Qt app. Ask for a script, research a topic, build a 3D project or prepare a report. Follow the work in Kanban, inspect the files and adjust the workflow behind it.
+**Local by default.** Your model runs on your hardware. Pandora Station stores memory and project files locally. [Web access and email](docs/guide/Connections.md) are off until you enable them separately.
 
-**Harley is the starter agent.** Change the name, personality and model, or create separate agents for different work. Pandora Station provides the workspace; your profiles hold their identities, knowledge and projects.
+![Pandora Station’s main window with Harley, the prompt panel and the live activity stream](assets/docs/station.png)
 
-> **v1.2.1** improves live previews, adds tool-to-tool handoffs and flags conflicting research records. [What's new →](docs/guide/Release-v1.2.0.md) Screenshots are real Windows application views with clean profiles or labeled sample data—not completed agent projects or benchmark scores.
+**New in [v2.0.1](docs/guide/Release-v2.0.1.md)** · [Pair a second computer](docs/guide/Swarm.md) and ask both agents to review the same brief. Compare their answers in **Team**.
 
-## What you can do
+## Get started
 
-| Start with | Then go further |
+| Download | First step |
 | --- | --- |
-| **A local conversation** | Attach files, use persistent knowledge, queue clarifications and inspect the generation stream. |
-| **A coding task** | Edit shared source and run Python, Godot, web or C++ projects with isolated previews. |
-| **A design idea** | Combine image references, Blender/CAD, mesh editing, renders and artifact checks. |
-| **A report** | Create PDFs, formula-based spreadsheets and slide decks from saved project material. |
-| **A research question** | Browse allowed sites, retain sources, compare evidence and record uncertainty. |
-| **An agent experiment** | Edit the Harness, share reusable workflows and compare visual trials with recorded configurations. |
+| [Windows x64 + WSL2](https://github.com/willmakes1/Pandora-Station/releases/download/v2.0.1/Pandora-Station-Windows-v2.0.1.zip) | Extract the entire ZIP and open `Pandora.cmd`. [Windows guide](docs/guide/Installation.md) |
+| [macOS 13+ · Apple silicon or Intel](https://github.com/willmakes1/Pandora-Station/releases/download/v2.0.1/Pandora-Station-macOS-v2.0.1.zip) | Install native Python 3.12, then run `bash Pandora.command setup` in the extracted folder. [Mac guide](docs/guide/macOS.md) |
+| [Source](https://github.com/willmakes1/Pandora-Station/releases/download/v2.0.1/Pandora-Station-Source-v2.0.1.zip) | [Run from source](docs/guide/Installation.md#run-from-source) or [explore the code](docs/guide/Agent-Guide.md). |
 
-Tools and models are separate components: install the capabilities you need. Output quality depends on the model and task; open the deliverables and review their checks. [Practical workflow examples →](docs/guide/Workflows.md)
+Open **Models → Setup** to see what fits your hardware. Review the download size, then choose your installed model in **Agent Config**.
 
-## Get running
+You can rename Harley in **Persona Lab** or create another profile in **Manage agents**. Upgrading? [Back up your agent first](docs/guide/Agent-Profiles.md).
 
-### Downloads
+## Inside the agent
 
-| Platform | Download | Launcher and guide |
-| --- | --- | --- |
-| Windows x64 + WSL2 | [Windows installer](https://github.com/willmakes1/Pandora-Station/releases/download/v1.2.1/Pandora-Station-Windows-v1.2.1.zip) | Extract and run `Pandora.cmd`. [Windows installation](docs/guide/Installation.md) |
-| macOS · Apple Silicon or Intel | [Mac package](https://github.com/willmakes1/Pandora-Station/releases/download/v1.2.1/Pandora-Station-macOS-v1.2.1.zip) | Native Python 3.12; `bash Pandora.command setup`. [Mac installation and compatibility](docs/guide/macOS.md) |
-| Developers | [v1.2.1 source](https://github.com/willmakes1/Pandora-Station/archive/refs/tags/v1.2.1.zip) | [Run from source](docs/guide/Agent-Guide.md). The automatic GitHub source ZIP is not the Windows installer. |
+Open [Kanban](docs/guide/Harness-Quickstart.md) to see how Harley uses tools. Follow the **Core map** from working memory through reasoning to execution. Select a step to inspect its settings, or build your own workflow and connect the steps yourself.
 
-Follow [Getting Started](docs/guide/Getting-Started.md). Previous [v1.0.0 downloads](https://github.com/willmakes1/Pandora-Station/releases/tag/v1.0.0) and [release notes](docs/guide/Release-v1.0.0.md) remain available. On Mac, Apple-silicon avatar rendering is verified; hosted Intel graphics could not run WebGL2. See the [platform checks and limits](docs/guide/macOS.md#supported-paths-and-current-limits).
+![Kanban’s node editor with the Reasoning step selected and its controls on the right](assets/docs/harness.png)
 
-1. Open **Models → Setup**. Review the hardware recommendation, required software and download sizes before approving model files.
-2. In **Agent Config**, choose a compatible provider and installed model, then save. Start with the recommended hardware and context settings.
-3. Open the agent tab and send a short prompt. The model loads when needed. Enable **Settings → Activity → Run autonomous activity** if you want the agent to continue saved work between conversations.
-4. Send a small task. Follow it in **Kanban**, and use **VM Files** to inspect outputs. Code/file tools need the profile's sandbox installed first.
+### What would you like to share?
 
-No model weights are bundled. Memory caches use a **1 GiB minimum** and adapt to the host; existing profiles keep their saved allocations. The sandbox artifact disk defaults to **32 GiB**; downloaded models use separate storage. CPU and low-memory configurations are available. llama.cpp, Ollama and supported Strata configurations have different architecture, vision and platform support—check the [installation guide](docs/guide/Installation.md) or [Mac capability table](docs/guide/macOS.md).
-
-<details>
-<summary><strong>See model selection and optional creative tools</strong></summary>
-
-![Agent Config: provider, local model, reasoning level and context](assets/docs/agent-config.png)
-
-*Basic keeps everyday choices together. Advanced retains device, sampling, runtime and context controls.*
-
-![Images: generation controls, references, saved image library and optional mesh settings](assets/docs/images.png)
-
-*An empty profile starts without generated images or downloaded creative models. Optional components report their own setup requirements.*
-
-</details>
-
-### Try a small, checkable task
-
-With the sandbox installed, send:
-
-> Create a Python command-line tool that converts Celsius to Fahrenheit. Save the source and usage instructions. Run it with 0, 100 and -40 Celsius, then tell me the file paths and actual test results. Do not use the internet.
-
-The expected values are **32, 212 and -40 °F**. This exercises tool use, file creation and verification before a larger project. [First session →](docs/guide/Getting-Started.md)
-
-## See how the agent works
-
-The **Harness** is everything around the model: prompts, memory retrieval, tool contracts, workflows and checkpoints. **Kanban** puts the task board and these controls in one place.
-
-![Kanban Harness map with typed nodes, connections and an editable settings inspector](assets/docs/harness.png)
-
-Use the **Core map** to understand built-in stages and edit their exposed settings, prompts and schemas. Create executable workflows with supported nodes and connections. Colors identify code, settings, prompts, schemas, tools and checkpoints; built-in code connections are explanatory, not arbitrary executable wiring.
-
-Import and export `.pandora-harness.json` bundles to share eligible workflows, skills, templates and tuning without transferring project memories. Review the changes and dependencies before importing. [Harness quickstart →](docs/guide/Harness-Quickstart.md) · [Sharing tutorial →](docs/guide/Sharing.md) · [Advanced reference →](docs/guide/Harness.md)
-
-The guides follow the current source, including features prepared for the next release. The [sharing tutorial](docs/guide/Sharing.md) also covers complete Project Examples, which include selected files and a starting prompt. For ideas, see [three projects to build and share](docs/guide/Project-Examples.md). Check your installed version before following newer controls.
-
-Try [Orbit Garden](docs/guide/Orbit-Garden.md), a supplied offline project with an importable build-and-preview workflow. The [Code workspace guide](docs/guide/Code-Workspace.md) covers editing with your agent, the optional IDE and playing supported games through the VM preview.
-
-## Separate agents, shared installed models
-
-Use **Manage agents** to create a clean profile or save a private `.pandora-agent` backup. Profiles keep memory, identity, projects and workflow progress together while reusing installed models and runtimes.
-
-![Agent profiles: create, import, export and set up an independent sandbox](assets/docs/agent-profiles.png)
-
-A backup restores into a **new, inactive profile**. Set up its separate sandbox, review models and connections, then choose when to resume saved work. Model weights and managed credentials are excluded; the archive contains private work and is **not encrypted**. Use a Harness bundle to share capabilities with someone else. [Backup, restore and move between machines →](docs/guide/Agent-Profiles.md)
-
-## Turn saved work into project sites
-
-The **Status Page** button opens local project updates. Its **Profile** link shows selected completed work. Saved tables, artifacts and verification records supply the content, so the agent does not spend extra turns maintaining HTML.
-
-<table>
-<tr><td width="50%"><a href="assets/docs/project-site-blueprint.png"><img src="assets/docs/project-site-blueprint.png" alt="Blueprint project site showing saved values and uncertainty ranges"></a></td><td width="50%"><a href="assets/docs/project-site-sculpture.png"><img src="assets/docs/project-site-sculpture.png" alt="Sculpture House project site showing an interactive relationship chart"></a></td></tr>
-<tr><td><strong>Blueprint</strong> · the default theme</td><td><strong>Sculpture House</strong> · an alternate theme</td></tr>
-</table>
-
-*Actual template views with synthetic demonstration values. These charts illustrate the interface, not research findings or investment results. Click either image for a larger view.*
-
-Explore numeric comparisons and saved ranges, sort tables, open documents, or view supported design artifacts with galleries and 3D previews. Choose a theme in **Settings → Workspace**. The sites remain local unless you separately publish them. [Feature tour →](docs/guide/Feature-Showcase.md)
-
-## Keep memory and connections under your control
-
-**Memory** holds conversations, notes and Kuzu-backed knowledge. **Settings → Connections** groups web access, allowed sites, browser interaction, email and optional knowledge imports. Network permissions start off; managed credentials are separate from project data and are not included in agent backups.
-
-<details>
-<summary><strong>See Memory and Connections</strong></summary>
-
-![Memory: conversation history, searchable knowledge and selected records](assets/docs/memory.png)
-
-![Connections: separate permissions for allowed websites, interaction, email and knowledge bridge](assets/docs/settings-connections.png)
-
-</details>
-
-Use **Agent Browser** to watch permitted web interactions. Use **Private file** for temporary analysis; use credential references for sign-ins instead of putting passwords in prompts. [Connections and permissions →](docs/guide/Connections.md)
-
-## Compare models and Harness changes
-
-The ARC visual trial interface separates **Set up**, **Watch** and **Results**. Review progress by level and compare moves, elapsed time, outcomes and technical failures alongside the saved hardware/model/runtime configuration.
-
-<details>
-<summary><strong>See trial setup and its Harness map</strong></summary>
-
-![ARC visual trial setup with protocol, model, attempt and observer controls](assets/docs/arc-trials.png)
-
-![Visual trial Harness: observation, scoped recall, decisions, validation and checkpoints](assets/docs/harness-visual.png)
-
-*Setup and flow views only; no trial has been run for these screenshots.*
-
-</details>
-
-Local practice, offline rehearsal and online competition are distinct. Carried notes make a run a learning experiment; a separate vision observer makes it a composed system. Compare like-for-like protocols. No competition certification or benchmark score is claimed here. [Benchmarking guide →](docs/guide/ARC-Benchmarks.md)
-
-## What's new in v1.2.0
-
-- Separate profiles, portable private backups and explicit sandbox restore/resume.
-- A consolidated Settings workspace, searchable controls and Basic/Advanced organization.
-- Automatic project sites with interactive numeric views and shared themes.
-- Broader native Mac setup paths and clearer capability checks for optional components.
-- More visible, editable and shareable Harness workflows.
-
-[Release notes and checks →](docs/guide/Release-v1.2.0.md) Software installation checks do not establish model inference quality or speed.
-
-## Documentation and contributing
-
-| Learn the app | Configure and extend it |
+| Goal | What to export |
 | --- | --- |
-| [Documentation home](docs/guide/Home.md) | [Harness quickstart](docs/guide/Harness-Quickstart.md) |
-| [Getting started](docs/guide/Getting-Started.md) | [Profiles and backups](docs/guide/Agent-Profiles.md) |
-| [Practical workflows](docs/guide/Workflows.md) | [Connections and permissions](docs/guide/Connections.md) |
-| [Screenshot tour](docs/guide/Feature-Showcase.md) | [Source and development guide](docs/guide/Agent-Guide.md) |
-| [Windows installation](docs/guide/Installation.md) · [macOS](docs/guide/macOS.md) | [ARC protocols and reporting](docs/guide/ARC-Benchmarks.md) |
+| Let a teammate run your process on their own data | A [Harness](docs/guide/Sharing.md) with selected workflows, prompts, skills and settings. |
+| Give them a working example | A [Project Example](docs/guide/Sharing.md) with the workflow, scripts and files you choose. Review the files before sharing. |
+| Move your agent to another computer | A [full agent backup](docs/guide/Agent-Profiles.md) from **Manage agents**. Keep it private. It’s unencrypted and can include conversations, memory and project files. |
 
-[Report an issue](https://github.com/willmakes1/Pandora-Station/issues) with your OS, app version, model/backend and steps to reproduce it. Remove personal data and credentials from logs before sharing them. Focused fixes, documentation and reproducible model/runtime reports are welcome.
+## Mothlight · From code to a playable game
 
-Public packages exclude developer memories, projects, trial histories, credentials, recordings and model weights. Your agent data stays local by default; services you enable can send data outside the machine. Review generated code, designs and machine instructions before using them.
+HarleyQwen built **Mothlight** in Godot. In **Code**, you can follow the edits, read the console and run the project. Look for `GOAL_MOTES = 20` in the script.
 
-Original code and documentation use [0BSD](LICENSE). Original artwork is CC0 where contributors hold the rights. Third-party software, models and character rights retain their own terms; PyQt's GPLv3 obligations apply to redistribution of the combined application. See [LICENSES](LICENSES/) and the included upstream notices.
+![Mothlight in Code with the Godot scene, script and symbol outline](assets/docs/code-workspace.png)
+
+Now look at the counter in the top left. The moth has collected its first light. **Visual Monitor** lets you watch the running game, take control or go back through earlier frames.
+
+![Mothlight in Visual Monitor. A tiny moth flies among lights and purple creatures under a starry sky. The counter shows one of twenty.](assets/docs/mothlight.png)
+
+These screenshots show a real project in progress. Your workspace starts empty. [Set up the coding tools](docs/guide/Code-Workspace.md) or import [Orbit Garden](docs/guide/Orbit-Garden.md) for an offline example you can run and change.
+
+## Did the change help? Try ARC-AGI
+
+Use the built-in [ARC-AGI trials](docs/guide/ARC-Benchmarks.md) to test a change to your agent. Run a baseline, change one setting in Kanban’s **Visual trials** workflow, then start a fresh batch with the same games and memory policy. Compare levels completed, moves and time. Technical errors are tracked separately.
+
+In a [self-improvement workflow](docs/guide/Improve.md), Harley can use `benchmark_report` to compare saved metrics and settings without seeing game notes or solutions. The report is read-only. You decide which changes to keep.
+
+<details>
+<summary>See the Trials setup</summary>
+
+![ARC-AGI trial setup with demonstration data](assets/docs/arc-trials.png)
+
+</details>
+
+## Explore more
+
+[How the agent loop works](docs/guide/Home.md#how-the-pieces-fit) · [Research, documents and 3D design](docs/guide/Workflows.md) · [Project examples](docs/guide/Project-Examples.md)
+
+[Report a bug](https://github.com/willmakes1/Pandora-Station/issues) with your OS, model, runtime and steps to reproduce it. Remove private information from logs first.
+
+Original code and documentation use [0BSD](LICENSE). Third-party software, models and assets retain their own terms, including PyQt's GPLv3 obligations for redistribution. [Licenses and notices](LICENSES/).
 

@@ -5,7 +5,7 @@
 ## Understanding the Spring Petclinic LangChain4j application
 
 A chatbot using **Generative AI** has been added to the famous Spring Petclinic application.
-This version uses the **[LangChain4j project](https://docs.langchain4j.dev/)** and currently supports **OpenAI** or **Azure's OpenAI** or **Ollama** (partial) as the **LLM provider**.
+This version uses the **[LangChain4j project](https://docs.langchain4j.dev/)** and currently supports **OpenAI**, **OpenRouter** (free tier for demos), **Azure's OpenAI**, or **Ollama** (partial) as the **LLM provider**.
 This is a fork from the **[spring-petclinic-ai](https://github.com/spring-petclinic/spring-petclinic-ai)** based on Spring AI.
 
 This sample demonstrates how to **easily integrate AI/LLM capabilities into a Java application using LangChain4j**.
@@ -46,7 +46,7 @@ Here are **some examples** of what you could ask:
 
 ## Choosing the LLM provider
 
-Spring Petclinic currently supports **OpenAI** or **Azure's OpenAI** or **Ollama** (partial support) as the LLM provider.
+Spring Petclinic currently supports **OpenAI**, **OpenRouter** (free demo tier via OpenAI-compatible API), **Azure's OpenAI**, or **Ollama** (partial support) as the LLM provider.
 **OpenAI** is the **default**.
 
 Please note that the Spring Petclinic is not fully functional with the `llama3.1` model.
@@ -81,14 +81,31 @@ in the `build.gradle` file, depending on the LLM provider they want to use.
 #### OpenAI
 
 Create an OpenAI API key by following the [OpenAI's quickstart](https://platform.openai.com/docs/quickstart).
-If you don't have your own OpenAI API key, don't worry!
-You can temporarily use the `demo` key, which OpenAI provides free of charge for demonstration purposes.
-This `demo` key has a quota, is limited to the gpt-4o-mini model, and is intended solely for demonstration use.
 
 Export your OpenAI API key as environment variable:
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
- ```
+```
+
+#### OpenRouter (free tier for demos)
+
+If you want to try the application without a paid OpenAI account or a local Ollama setup, you can use [OpenRouter](https://openrouter.ai/) with the default `openai` Maven/Gradle dependency and the dedicated `openrouter` Spring profile ([application-openrouter.properties](src/main/resources/application-openrouter.properties)).
+
+1. Create a free API key at [OpenRouter Keys](https://openrouter.ai/keys) (no credit card required for free models).
+2. Export your OpenRouter API key as an environment variable:
+   ```bash
+   export OPENROUTER_API_KEY="your_api_key_here"
+   ```
+3. Run the application with the `openrouter` Spring profile:
+   ```bash
+   ./mvnw spring-boot:run -Dspring-boot.run.profiles=openrouter
+   ```
+   Or with Gradle:
+   ```bash
+   SPRING_PROFILES_ACTIVE=openrouter ./gradlew bootRun
+   ```
+
+The `openrouter` profile points LangChain4j to `https://openrouter.ai/api/v1` and uses the `openrouter/free` model router, which automatically selects an available free model compatible with tool calling.
 
 #### Azure OpenAI
 

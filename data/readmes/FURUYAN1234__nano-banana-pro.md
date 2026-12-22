@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.8.0** / 現在のソース版: **v8.8.0**
+> Current source version: **v8.8.1** / 現在のソース版: **v8.8.1**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -20,7 +20,11 @@ OpenAI and Gemini support free page composition with four to eight panels in col
 
 [![Download the Windows local app ZIP / Windows用ローカルアプリZIPをダウンロード](docs/assets/local-download-banner.png)](https://github.com/FURUYAN1234/nano-banana-pro/archive/refs/heads/main.zip)
 
-**Local app ZIP / ローカルアプリZIP:** Extract the whole ZIP and double-click `start_app.bat` in the extracted app folder on Windows. After the first setup, use its Desktop shortcut. The launcher obtains a compatible official Node.js runtime if needed. Ordinary single-page creation needs neither the skill nor MCP control permission. API generation requires internet access and a provider key; fees are separate. Developers can use `npm ci` and `npm run dev` from the source folder. / ZIP全体を展開し、Windowsでは展開したアプリフォルダー直下の `start_app.bat` をダブルクリックします。初回導入後はデスクトップのショートカットから起動できます。必要なNode.jsはランチャーが公式配布から取得します。通常の1ページ制作にはスキル導入もMCPの操作許可も不要です。API生成にはネット接続とAPIキーが必要で、料金は別途かかります。開発時はソースフォルダーで `npm ci` と `npm run dev` を使えます。
+**One ZIP for Windows** — The app includes the local MCP server and the manga production skill. The launcher downloads and verifies the runtime on first use. You only need to download the app ZIP yourself.
+
+**Windowsで手動ダウンロードするのは本体ZIPひとつです。** MCPサーバーと単体の漫画制作スキルを同梱しています。初回起動時にランチャーが実行用パッケージを自動で取得・検証します。
+
+**Windows setup / Windowsでの導入** Extract the whole ZIP and double-click `start_app.bat` in the extracted app folder on Windows. After the first setup, use its Desktop shortcut. The launcher obtains a compatible official Node.js runtime if needed. Ordinary single-page creation needs neither the skill nor MCP control permission. API generation requires internet access and a provider key; fees are separate. Developers can use `npm ci` and `npm run dev` from the source folder. / `nano-banana-pro-main.zip` 全体を展開し、Windowsでは展開したアプリフォルダー直下の `start_app.bat` をダブルクリックします。初回導入後はデスクトップのショートカットから起動できます。必要なNode.jsはランチャーが公式配布から取得します。通常の1ページ制作にはスキル導入もMCPの操作許可も不要です。API生成にはネット接続とAPIキーが必要で、料金は別途かかります。開発時はソースフォルダーで `npm ci` と `npm run dev` を使えます。
 
 OneDrive-managed Desktop folders are supported for the managed shortcut. If shortcut creation fails, the launcher warns and continues app startup; installer path and link protections are unchanged. / OneDrive管理のデスクトップでも共通ショートカットを扱います。作成できない場合は警告して本体起動を続け、インストール先のパス・リンク保護は維持します。
 
@@ -33,13 +37,15 @@ Demo URL / デモサイト: [https://furuyan1234.github.io/nano-banana-pro/](htt
 
 ### Production skill guides / 制作スキルの説明書（PDF）
 
+The five-app skill is optional and distributed separately. / 5アプリ連携スキルは連携するときだけ別途導入します。
+
 Use the standalone skill to draft a scenario or produce pages with this app's local MCP. Use the five-app skill when you want to connect research, scripting, character reference sheets, drawing and translation. Both guides cover installation, the first request, checking accepted pages, and saving. / 台本だけの相談や漫画アプリ単体のMCP作画には単体版、題材調査・台本・人物設定・作画・翻訳をつなぐ場合は5アプリ連携版を使います。両方の説明書で、導入、最初の依頼、採用原稿の確認、保存を案内します。
 
 [![Open the standalone production skill guide PDF / 単体アプリの制作スキル説明書PDFを開く](docs/assets/manga-standalone-skill-guide-button.png)](https://furuyan1234.github.io/nano-banana-pro/downloads/manga-standalone-skill-guide-ja.pdf)
 
 [![Open the five-app production skill guide PDF / 5アプリ連携の制作スキル説明書PDFを開く](docs/assets/manga-five-app-skill-guide-button.png)](https://furuyan1234.github.io/nano-banana-pro/downloads/manga-five-app-skill-guide-ja.pdf)
 
-In the app toolbar, open either skill menu to find its ZIP and PDF. The five-app menu lists each app and its role. / アプリ上部のスキルボタンを開くと、対応するZIPとPDFへ進めます。5アプリ連携版では対象アプリと役割も確認できます。
+For manual skill installation, open either skill menu in the app toolbar to find its ZIP and PDF. The five-app menu lists each app and its role. / スキルを手動で導入する場合は、アプリ上部のスキルボタンを開くと、対応するZIPとPDFへ進めます。5アプリ連携版では対象アプリと役割も確認できます。
 
 ### Character text without reference images / 人物参照画像なしの人物設定
 
@@ -158,6 +164,8 @@ For an outstretched hand, trace the shoulder, sleeve, wrist and base of the thum
 
 When a panel reveals a clue, an off-center subject and a smaller existing prop or reaction can lead the eye across open space while preserving the action and reading order. / 手掛かりを見せるコマでは、片側の主役から小さな小道具や反応へ、余白と明暗で視線をつなぎます。動作に必要な位置関係と読順は保ちます。
 
+For each crossing in a new story, identify the source and receiving panels and the part that passes in front. For example, let a diagonal border run behind a leaning character’s shoulders so the face overlaps an empty wall in the next panel. Use foregrounds for a large figure or breakouts for a local gesture. The skill uses Python 3 to compare the page script, applied scenario and STEP3 prompt. Open the saved PNG to verify that the silhouette continues across the gutter. / 新作で人物がコマ枠を越えるときは、どのコマからどこへ出るか、何が手前に見えるかを台本に記します。例えば、身を乗り出す人物の両肩の後ろに斜辺を通し、顔を隣のコマの空いた壁に重ねます。体を大きく見せる場合は foregrounds、腕など一部だけなら breakouts を使います。スキルは Python 3 でページ台本、適用後の台本、STEP3の最終指示を照合します。保存PNGでは人物の輪郭が枠をまたいで続いているか確認してください。
+
 Plan action across several panels. Mark which moment needs a wide or telephoto view, a high or low viewpoint, a tilted horizon, strong perspective or motion blur. Bleed and diagonal panels are available when they lead the eye to the next beat. For local motion blur, name the moving part and its on-screen direction in the panel action. Keep faces, contact points and lettering readable. Place sound effects at their source and leave room for a quiet reaction. / アクションは一連のコマで上下左右・前後の視点、望遠と広角、ダッチアングル、枠越え、強いパース、モーションブラーを割り振ります。動きと読順に合う場面ではタチキリや斜め割りを選べます。局所ブラーを使うコマでは、状況欄に動く部位と画面上の向きを書きます。顔・接点・文字は読めるように残します。擬音は音源に置き、次の反応を無音で見せる間も取ります。
 
 STEP3 carries local blur instructions from the full panel action into the drawing prompt for the corresponding panel. When a foreground figure crosses an inset, the inset keeps its own cast. An object left behind can identify its owner without adding that person to the shot. / STEP3は複数行の状況欄からも局所ブラーを読み取り、該当コマの作画指示に渡します。人物が差し込み枠を越える場合、差し込みの登場人物はその場面の演技で決まります。置かれた道具に持ち主の名前が書かれていても、その場に持ち主を足す指示にはなりません。
@@ -172,13 +180,20 @@ For requested G-pen work, strengthen key contours in everyday panels at reading 
 
 For a disconnected local MCP session, the AI checks the active tab and queued job, pairs again in the same tab and reloads it only if necessary after safeguarding production data. It verifies that the pending job resumes. When the AI has no control of the visible browser, it asks the reader to press the specific control. A fresh pairing link can switch away from an idle app with user approval. / ローカルMCPが切れたときは、AIが対象タブとジョブを確認して同じタブで再接続します。再読み込みが必要な場合は原稿を退避してからAIが行い、待機中のジョブが実行に入ったことを確かめます。AIが操作できない場合は本人に画面上のボタンを案内します。旧画面が待機中なら、本人の許可を得て新しいURLで切り替えられます。
 
-[![Download the manga scenario-writing skill ZIP / 漫画シナリオ制作スキルをダウンロード](docs/assets/manga-skill-download-button.png)](https://github.com/FURUYAN1234/nano-banana-pro/releases/latest/download/SuperFURU-Manga-Skill.zip)
+The app ZIP includes the MCP server and the complete standalone skill. If you already use the app, check the installed skill and MCP connection before downloading anything else. / 本体ZIPにMCPサーバーと単体スキルが入っています。導入済みの方は、起動時に表示されるスキルの配置先とMCP接続を確認してください。
 
 **Normal Windows startup / 普段のWindows起動:** Extract the whole app ZIP, run its root `start_app.bat` once, then use the single Desktop shortcut. It handles update checks, MCP service startup and opening the app together; you do not need to launch them separately. A running MCP service does not lock manual controls: **Allow AI control** enables AI operation separately. / アプリZIPを全体展開し、直下の `start_app.bat` を一度実行します。以後はデスクトップのショートカット1つで、更新確認・MCPサービス起動・アプリ表示まで進みます。別々に起動する必要はありません。MCPサービスが動いているだけでは手動操作はロックされず、「AI操作を許可」は別の操作です。
 
+<details>
+<summary>Optional download for manual skill installation / 補助ダウンロード（単体スキルだけを手動で入れる場合）</summary>
+
+[![Download the manga scenario-writing skill ZIP / 漫画シナリオ制作スキルをダウンロード](docs/assets/manga-skill-download-button.png)](https://github.com/FURUYAN1234/nano-banana-pro/releases/latest/download/SuperFURU-Manga-Skill.zip)
+
 If you downloaded only the skill ZIP, its supplementary entry is `Launch-Manga.cmd` beside `SKILL.md` in the extracted folder. This uses the same launcher; do not run both entries. / スキルZIPだけを取得した場合の補足入口は、展開先で `SKILL.md` と同じフォルダーの `Launch-Manga.cmd` です。同じランチャーを使うため、両方を押す必要はありません。
 
-**Ask Codex to install it / Codexに導入を任せる:** Attach the downloaded ZIP, or give Codex its local path, and ask: “Extract this ZIP, install the complete manga-book-production skill folder, and configure its MCP connection.” This requires a Codex environment that can access local files and MCP settings; follow any actual confirmation request. / ダウンロードしたZIPを添付するか保存場所を伝え、Codexに「このZIPを展開して、manga-book-productionをスキルとして導入し、MCP接続を設定して」と依頼できます。ローカルファイルとMCP設定を扱える環境が必要です。確認が表示された場合は内容を確認して進めます。
+</details>
+
+**Ask Codex to install it / Codexに導入を任せる:** Attach the app ZIP, or give Codex its local path, and ask: “Extract this ZIP, install the complete manga-book-production skill folder, and configure its MCP connection.” This requires a Codex environment that can access local files and MCP settings; follow any actual confirmation request. / 本体ZIPを添付するか保存場所を伝え、Codexに「このZIPを展開して、manga-book-productionをスキルとして導入し、MCP接続を設定して」と依頼できます。ローカルファイルとMCP設定を扱える環境が必要です。確認が表示された場合は内容を確認して進めます。
 
 The Windows launcher installs the complete skill for a detected client. For a manual setup, install the whole folder containing `SKILL.md`. Register the MCP connection separately. After settings reload, have Codex confirm the manga tools, connect the API in the app, and enable **Allow AI control**. Review the outline and detailed plan before approving generation; PNG/JSON are then saved through MCP. / Windowsのバッチで対応クライアントのスキル一式を導入できます。手動導入では `SKILL.md` を含むフォルダー一式を配置し、MCP接続を別途登録します。設定の再読込後に漫画ツールの認識を確認し、アプリでAPIに接続して「AI操作を許可」を有効にします。あらすじ・詳細案を確認して承認してから生成し、PNG／JSONを保存します。
 
@@ -465,11 +480,4 @@ STEP3’s 「吹き出しに句点をつける」 setting is ON by default. It c
 
 MCP uses the same setting through `showBubblePeriods`, with a default of `true`. Set it to `false` to omit 「。」 from rendered speech balloons. / MCPでも `showBubblePeriods` の既定は `true` です。吹き出しの「。」を省く場合は `false` を指定します。
 
-Bottom credits are lower priority than the manga artwork: they may overlay the image or be partly/fully obscured or clipped. These visibility differences alone do not trigger automatic repair. Dialogue, title and story-required lettering remain protected; turning watermarking OFF still removes both credit instructions. / 下部クレジットは漫画の絵より優先度を下げ、絵の上への重なりや、一部・全部の遮蔽、端の見切れを許容します。この見え方だけでは自動修正を行いません。台詞・タイトル・物語に必要な文字は引き続き保護し、ウオーターマークOFFでは左右のクレジット指示を外します。
-
-The right footer keeps the scenario-model attribution and shows the current image engine first, for example `ChatGPT Images 2.6 / GPT-6.1 Sol / FURU AI 4-koma v7.3.8`. Changing image quality/model updates the image-engine prefix for API and Web-copy instructions; existing images are retained. / 右フッターはシナリオモデル名を残し、先頭に現在の画像生成エンジン名を記載します。例：`ChatGPT Images 2.6 / GPT-6.1 Sol / FURU AI 4-koma v7.3.8`。画像モデルを変更すると、API・Webコピー用の表記をその選択へ同期します。生成済み画像は保持します。
-
-
-Mosaic targets are existing-work characters actually depicted in the scripted Action. Reference sheets, art style, resemblance or a shared name alone do not authorize masking original cast members. An intentional source instruction applies only to its specified person and region. Check both masked and unmasked subjects in the final image. The independent OpenAI model selectors before STEP1 start STEP1, STEP2 and STEP3 at GPT-6 Luna. Local Luna validation stops on failure without automatic model substitution for STEP2 and STEP3. / モザイク対象は台本のActionで実際に描く既存作品の人物描写です。参照キャラクターシートの存在、画風、外見の類似、同名だけを根拠にオリジナルの登場人物を隠しません。原文で本人への意図的なモザイクを指定した場合は、その対象・領域だけに適用します。最終画像で対象と非対象の両方を確認してください。STEP1の前にある独立したOpenAIモデル選択はSTEP1・STEP2・STEP3ともGPT-6 Lunaが初期値です。ローカル検証版でSTEP2・STEP3にLunaを選んだ場合、失敗しても別モデルへ自動切替しません。
-
-STEP2の「✏️ 🎙️ 自由入力　文章／音声」では、文章を直接入力するか、入力欄右下のマイクで最大60秒録音できます。停止すると選択中のOpenAIまたはGemini APIに音声を送り、文字起こし結果を既存の文章の末尾に追記します。送信時にAPI料金が発生します。結果はSTEP2を実行する前に編集できます。録音データはアプリの履歴に保存しません。 / In STEP2 free input, type normally or record up to 60 seconds with the microphone insi
+Bottom credits are lower priority than the manga artwork: they may overlay the image or be partly/fully obscured or clipped. These visibility differences alone do not trigger automatic repair. Dialogue, title and story-required lettering remain protected; turning watermarking OFF still removes both credit instructions. / 下部クレジットは漫画の絵より優先度を下げ、絵の上への重なりや、一部・全部の遮蔽、端の見切れを許容します。この見え方だけでは自動修正を行いません。台詞・タイトル・物語に必要な文字は引き続き保護し、ウオーターマークOFFでは左右のクレジット指示を外しま

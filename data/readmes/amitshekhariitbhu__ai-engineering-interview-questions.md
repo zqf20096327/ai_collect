@@ -403,7 +403,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is the difference between MCP and an API?
   - Answer: [MCP vs API](https://outcomeschool.com/blog/mcp-vs-api)
 - What is the A2A (Agent-to-Agent) Protocol, and how is it different from MCP?
-  - Answer: [How does the Agent-to-Agent (A2A) Protocol work?](https://outcomeschool.com/blog/agent-to-agent-protocol-a2a)
+  - Answer: [How does the Agent-to-Agent (A2A) Protocol work?](https://outcomeschool.com/blog/agent-to-agent-protocol-a2a) and [MCP vs A2A](https://outcomeschool.com/blog/mcp-vs-a2a)
 - What are AI SubAgents?
   - Answer: [AI SubAgents](https://outcomeschool.com/blog/ai-subagents)
 - What are the different types of agent memory (short-term, long-term, episodic)?
@@ -423,6 +423,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How AI Agents Communicate](https://outcomeschool.com/blog/how-ai-agents-communicate)
 - What are Agent Skills?
   - Answer: [What are Agent Skills?](https://outcomeschool.com/blog/what-are-agent-skills)
+- What is the difference between MCP and Agent Skills?
+  - Answer: [MCP vs Agent Skills](https://outcomeschool.com/blog/mcp-vs-agent-skills)
 - How do you evaluate and test AI agents?
   - Answer: [AI Agent Evaluation](https://outcomeschool.com/blog/ai-agent-evaluation)
 - What are the security risks of agentic systems, and how do you mitigate them?

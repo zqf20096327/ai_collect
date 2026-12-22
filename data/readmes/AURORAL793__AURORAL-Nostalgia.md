@@ -46,12 +46,14 @@ https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostal
 
 （浏览器/下载器会自动编码中文，直接复制 HF 页面上的文件名拼到 `resolve/main/` 后面也能用；GitHub Release 那边仍是 ASCII 文件名，内容完全相同。）
 
-## v1.3 预售中（2026-12-16 → 2026-12-22）
+## v1.3 已免费开放下载（2026-12-23 起）
 
-v1.3 已上架：修复服饰 / 阴阳脸缺陷，画面质感提升（服饰与光影问题的根源在基础模型，v1.3 已尽量缓解）。Civitai 预售 **2500 Buzz**，**2026-12-23 起免费**。
+v1.3：修复服饰 / 阴阳脸缺陷，画面质感提升（服饰与光影问题的根源在基础模型，v1.3 已尽量缓解）。**2026-12-23 起免费**，四档文件已提供。
 
-- v1.3 说明仓库（**预售期只放说明，12-23 起上传文件**）：[GitHub AURORAL-Nostalgia-v1.3](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3) ｜ [Hugging Face](https://huggingface.co/wangyunf/AURORAL-Nostalgia-v1.3)
-- C 站预售页：<https://civitai.com/models/3001800?modelVersionId=3518667>
+- v1.3 仓库（文档 + 下载）：[GitHub AURORAL-Nostalgia-v1.3](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3) ｜ [Hugging Face](https://huggingface.co/wangyunf/AURORAL-Nostalgia-v1.3)
+- v1.3 Release：<https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/tag/v1.3>
+- C 站版本页：<https://civitai.com/models/3001800?modelVersionId=3518667>
+- v1.1 使用教程（B 站，通用流程）：<https://www.bilibili.com/video/BV15zk9zeEpU/>
 
 ## 购买 v1.2（付费版）
 

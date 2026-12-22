@@ -325,7 +325,7 @@ The core DP aligns a CTC token sequence `S` (blank-interleaved: `⟨blank, c₁,
 
 **Reachability band pruning** avoids touching unreachable cells — at each time step `t`, only states in `[curr_start, curr_end]` need to be evaluated. This is significant for long sequences.
 
-**Backpointer storage** uses only 2 bits per cell. Backtrace reconstructs the full path in O(T).
+**Backpointer storage** uses 1 byte (`u8`) per cell on both CPU and CUDA (with 64-bit offset indexing on GPU). Backtrace reconstructs the full path in O(T).
 
 ### Three Viterbi backends
 
@@ -337,11 +337,13 @@ There is no strong performance reason for having both the wgpu and CUDA backends
 
 **wgpu** (`wgpu-dp` feature) — A single compute shader dispatch runs the entire T-step DP in one workgroup of 256 threads using `workgroupBarrier()` synchronization. Only the T-length path buffer is copied back to host. Supports Vulkan, DX12, and Metal.
 
-**CUDA** (`cuda-dp` feature) — Three kernels compiled at runtime via NVRTC: `log_softmax_rows` (shared-memory reduction), `viterbi_forward` (wavefront DP in dynamic shared memory), and `viterbi_backtrace` (single-thread O(T) path extraction). When ORT runs on CUDA, the entire log-softmax → Viterbi → backtrace pipeline executes on device with zero-copy — only the final path array transfers to host.
+**CUDA** (`cuda-dp` feature) — Four kernels compiled at runtime via NVRTC: `log_softmax_rows` (power-of-2 shared-memory reduction supporting arbitrary vocab sizes), `viterbi_forward` (wavefront DP in dynamic shared memory up to 48 KB), `viterbi_forward_global` (automatic device global-memory fallback for long sequences above 48 KB), and `viterbi_backtrace` (single-thread O(T) path extraction). When ORT runs on CUDA, the entire log-softmax → Viterbi → backtrace pipeline executes on device with zero-copy — only the final path array transfers to host. If CUDA Viterbi cannot run, `ForcedAligner` falls back to the host sequence aligner.
 
 ### Tokenization
 
-`build_token_sequence_case_aware` detects vocabulary casing (uppercase-only, lowercase-only, or mixed) and normalizes the transcript accordingly. It produces a blank-interleaved token sequence with a parallel `chars` array mapping each position to its character (or `None` for blanks).
+`build_token_sequence_case_aware` detects vocabulary casing (uppercase-only, lowercase-only, or mixed) and normalizes the transcript accordingly while tracking exact UTF-8 byte spans (`TextSpan`) back into the original transcript. Inter-word prose punctuation (such as em-dashes, hyphens, slashes, and ellipses) splits words when absent from the vocabulary, and interior typographic apostrophes (`’`, `ʼ`) normalize to ASCII `'` when supported by the vocabulary. It produces a blank-interleaved token sequence with parallel `chars` and `word_spans` arrays, propagated into `WordTiming.source_span`.
+
+For long recordings (such as audiobook chapters), `ForcedAligner::align_windowed` runs overlap-discard acoustic inference on stride-aligned windows (keeping wav2vec2 attention memory bounded and avoiding ONNX Runtime's `int32` Softmax limit on >4 min audio) before a single global CTC Viterbi pass — requiring no pre-computed anchors. When pre-computed anchors exist, `ForcedAligner::align_segments` aligns each `(audio, transcript)` window independently and shifts word timestamps and `source_span` offsets back into full-track coordinates. `AlignmentOutput::quality_summary` computes median/p10/min confidence, low-confidence ratio, and max inter-word gap for automated drift gating.
 
 ### Word grouping and blank expansion
 

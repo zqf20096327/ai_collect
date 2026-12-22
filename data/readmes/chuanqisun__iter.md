@@ -31,8 +31,8 @@ Recreate the UI of Airbnb with a single screenshot
   - ✅ GPT-6 Luna
 - Anthropic
   - ✅ Claude Fable 5.2
-  - ✅ Claude Opus 5.5
-  - ✅ Claude Sonnet 5.5
+  - ✅ Claude Opus 5.6
+  - ✅ Claude Sonnet 5.6
   - ✅ Claude Haiku 5.5
 - Google Generative AI
   - ✅ Gemini 4 Neon
@@ -44,16 +44,14 @@ Recreate the UI of Airbnb with a single screenshot
   - ✅ Grok 4.6
   - ✅ Grok 4.5
 - Cerebras
+  - ✅ Inkling 2 Small
   - ✅ Qwen 3.8 27B
   - ✅ GPT OSS 120B
-- Inception\*\*
-  - ✅ Mercury 3
 - OpenRouter
   - All chat models
   - Auto/free/pareto modes
 
-\*xAI models do not support PDF document  
-\*\*Inception models are text only
+\*xAI models do not support PDF document
 
 ## Keyboard shortcuts
 

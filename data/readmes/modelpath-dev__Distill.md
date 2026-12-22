@@ -15,6 +15,34 @@ own history. Once it can, the answer costs nothing, works offline, and never
 leaves the laptop. distill does the watching, training and
 testing for you, and only hands a task over when the tests say it's ready.
 
+## Try capture without a model
+
+Want to inspect what gets saved before setting up training? This local demo
+sends a synthetic response through the real proxy, scrubs a made-up token,
+and groups the capture as a commit-message task.
+
+```bash
+git clone https://github.com/modelpath-dev/Distill
+cd Distill
+python3 -m venv .venv   # Python 3.12+
+.venv/bin/python -m pip install .
+.venv/bin/python examples/capture_demo.py
+```
+
+```text
+Teacher reply: fix: handle empty input
+Reply passed through unchanged: yes
+Captured examples: 1
+Stored prompt: Write a commit message for: handle empty input. Token: <SECRET_1>
+Task: commit-message (collecting)
+```
+
+The [demo](examples/capture_demo.py) runs on Mac or Linux without a GPU, API
+key, model download, or configuration changes. Installation downloads Python
+dependencies; the demo itself runs offline. It uses a temporary database and
+removes it on exit. The teacher reply is synthetic: this demonstrates capture
+and grouping, not trained-model quality or readiness.
+
 ## Quick start (Apple Silicon Mac)
 
 ```bash
@@ -30,14 +58,24 @@ uninstall.
 Without Homebrew (Python 3.12+):
 `uv tool install 'distill[mlx] @ git+https://github.com/modelpath-dev/Distill'`.
 
+On Linux with an NVIDIA GPU, install the `cuda` extra instead:
+`uv tool install 'distill[cuda] @ git+https://github.com/modelpath-dev/Distill'`.
+
 `distill init` checks your machine, lets you pick a small model and precision,
 downloads it from Hugging Face and writes `~/.distill/config.yaml`.
 
-`distill start` runs a capture proxy on `http://localhost:7777` (a launchd job) and offers to
+`distill start` runs a capture proxy on `http://localhost:7777` and offers to
 point Claude Code (`env.ANTHROPIC_BASE_URL` in `~/.claude/settings.json`) and
 Codex (`openai_base_url` in `~/.codex/config.toml`, backed up first) at it. Then
 use them as usual. Replies stream through untouched; each request and reply is
 scrubbed of secrets and saved to `~/.distill/distill.db`.
+
+On macOS the background proxy uses launchd. On Linux, install Distill without
+the `mlx` extra and run `distill start` from a session with a systemd user manager.
+It enables `dev.distill.proxy.service` for your account. Use
+`journalctl --user -u dev.distill.proxy.service` to view the proxy logs.
+If your Linux session has no systemd user manager, use
+`distill start --foreground`. Scheduled training is currently available on macOS.
 
 `init` asks where you code besides the terminal. Claude Code reads its settings
 file wherever it runs, so it's captured in the terminal, the VS Code, Cursor and
@@ -53,9 +91,9 @@ distill status
 ```
 
 Groups what's been captured into task types and shows how many examples each
-has. Common chores (commit messages, PR descriptions, docstrings, unit tests,
-lint fixes, explanations) are detected directly; everything else is clustered by
-a small local embedding model and shows up as `cluster-N` until you name it with
+has. Common chores (commit messages, PR descriptions, changelog entries,
+docstrings, unit tests, lint fixes, explanations) are detected directly.
+A small local embedding model groups the remaining tasks as `cluster-N` until you name one with
 `distill tasks rename cluster-N <name>`. Steps of multi-step agent sessions
 (including server-side tools like web search) and follow-up turns are grouped as
 `other` and never trained on. Answers that were cut off (token limit, a dropped
@@ -66,7 +104,9 @@ distill train commit-message
 ```
 
 Trains a LoRA adapter for one task on the small model (with
-[mlx-lm](https://github.com/ml-explore/mlx-lm) on Apple Silicon). The small model
+[mlx-lm](https://github.com/ml-explore/mlx-lm) on Apple Silicon, or
+[PEFT](https://github.com/huggingface/peft) with a 4-bit or 8-bit bitsandbytes base model on an
+NVIDIA GPU). The small model
 only sees the instruction, not the cloud model's long system prompt and tool list.
 15% of each task's inputs are held out and never trained on, so they can be
 used for testing. The same input always lands on the same side. Adapters are saved in `~/.distill/adapters/`.
@@ -88,15 +128,26 @@ distill eval commit-message
 shows the scores and five examples side by side, each labelled with the model
 that wrote it (e.g. `claude-opus-5-5` vs `Qwen3 4B`).
 
+Use `distill eval commit-message --scores-only` to print the metrics, held-out count
+and readiness reasons without example prompts or answers. This only changes the
+display. Saved examples stay intact. Review the summary before sharing it because
+it still includes model names.
+
 - **match**: how close the trained model's answers are to the cloud model's, by
   embedding similarity (local, free). The untrained base model is scored the same
   way and the trained one has to beat it, so a pass means training actually helped.
-- **format**: task checks, e.g. a commit message's subject line is at most 72
-  characters and isn't markdown; for other tasks the answer must have the same
-  shape as the cloud model's (same JSON keys, one line if its answers are).
+- **format**: task checks include the length of a commit message's subject,
+  whether a PR description opens with text rather than a heading or code fence,
+  and whether a Python function or class has a docstring. Tasks without a
+  dedicated check follow the cloud model's answer shape (for example, the same
+  JSON keys or a single line).
 - **code parses**: for code tasks, how often the trained model's Python parses on
   the examples where the cloud model's answer parsed. Other languages aren't
   checked, so a task with none shows no score here.
+- **median generation time**: how long the trained model took per held-out answer,
+  in milliseconds. It isn't part of the readiness test. The first answer includes
+  loading the model, and `distill run` and the commit hook load it again each time,
+  so expect them to take longer. Older tests show no time.
 
 A task is ready when it has at least 30 held-out examples, match ≥
 `ready.match_score` (0.5), beats the untrained model, and format ≥
@@ -130,19 +181,54 @@ hook does nothing.
 | `distill model set <key>` | Switch model (catalog key or `org/repo`) |
 | `distill start` | Start the capture proxy and hook up Claude Code / Codex |
 | `distill stop` | Stop the proxy and restore their config |
-| `distill status` | Task types, example counts, readiness |
+| `distill status [--json]` | Task types, example counts, readiness |
 | `distill tasks rename <old> <new>` | Name a task type |
 | `distill train [task]` | Train now instead of waiting for the schedule |
-| `distill eval <task>` | Scores and side-by-side examples |
+| `distill eval <task> [--scores-only]` | Scores and readiness, with examples unless `--scores-only` is set |
 | `distill approve <task> [--hook]` | Hand the task to the trained local model |
 | `distill rollback <task>` | Hand the task back to the cloud model |
 | `distill run <task> [input]` | Run the trained model directly (for hooks and scripts) |
-| `distill export <task> [-o dir]` | Write the trained model out as an mlx-lm model directory |
+| `distill export <task> [-o dir]` | Write the trained model out as an mlx-lm (transformers on Linux) model directory |
 
 Set `DISTILL_HOME` to keep config and data somewhere other than `~/.distill`.
 The `fallback` and `scrub_secrets` settings from 0.1.x configs did nothing and
 are now ignored: scrubbing is always on, and the cloud model is never replaced in
 the proxy.
+
+### Status for scripts
+
+`distill status --json` writes one object to stdout. For example, a store with
+one small cluster and one evaluated task might return
+
+```json
+{
+  "total_captured": 121,
+  "model": "qwen3-4b",
+  "precision": "4bit",
+  "tasks": [
+    {"id": 1, "name": "commit-message", "detector": "builtin", "status": "ready", "example_count": 120, "latest_match_score": 0.91},
+    {"id": 2, "name": "cluster-1", "detector": "cluster", "status": "collecting", "example_count": 1, "latest_match_score": null}
+  ]
+}
+```
+
+Each task has its stored status and latest numeric match score, or `null`
+before evaluation. Small clusters get separate entries even when the table
+groups them under `unsorted`. An empty store returns `"total_captured": 0`
+and `"tasks": []`. The output omits prompts, responses and example snippets.
+Progress messages go to stderr.
+
+To print one task name per line, filter by the stored status. An empty task
+list or a list with no ready tasks produces no output.
+
+```sh
+distill status --json | python -c '
+import json, sys
+for task in json.load(sys.stdin)["tasks"]:
+    if task["status"] == "ready":
+        print(task["name"])
+'
+```
 
 ## Privacy
 

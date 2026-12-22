@@ -32,6 +32,8 @@ pixelmon "a knight" --palette PICO-8 --size 32 --transparent
   role-playing games. Or make a picture you have blink, talk and smoke (`--animate-from`).
 - **Layers** (`--layers "the knight, the gate"`): lifts things off a picture and paints what was behind, saved as a
   layered DRAW / Photoshop / Krita / GIMP file plus a parallax GIF.
+- **Paint out, paint in** (`--paint-out scene.png --mask leftover.png`): takes away what you marked and paints what was
+  behind it, or paints something new there (`--paint-in`). Every other pixel stays as it is.
 - **Maps from depth** (`--maps-from scene.png --maps-depth`): height, normal, roughness and AO for lighting a
   scene, a face or a sprite in a game, with a GIF of a lamp going round it.
 - **56 bundled palettes** (PICO-8, NES, ENDESGA-32, DawnBringer, EGA, C64, Game Boy…), a custom hex
@@ -93,7 +95,7 @@ pixelmon "a knight" --palette PICO-8 --size 32 --transparent
   walls, floors, ceilings that tile; doors, paintings, posters, banners, stained glass),
   **GAME TEXTURES HD** (512 px tiling materials with height / normal / rough / AO maps) and
   **GAME ANIMATION** (🎞 Animate presets: platformer heroes and enemies, 4-way RPG walkers, an 8-way
-  turnaround, fire / explosion / smoke / sparkle effects, portraits that blink, talk and smoke), and **KLEIN** (31 presets
+  turnaround, fire / explosion / smoke / sparkle effects, portraits that blink, talk and smoke), and **KLEIN** (36 presets
   for the FLUX.2 klein engine: scenes, old machines, sprites, icons, portraits, layers, maps, characters that move);
   import/export as `.zip`.
 - **Gallery** with search, filter chips, ★ ratings, **Load** / **Again**, and backups;
@@ -312,6 +314,7 @@ pixelmon --list-palettes            # available palettes
 Output PNGs land in `~/ComfyUI/output/pixelmon/`:
 - `*_sprite_*.png` — the **true-size** sprite (e.g. real 128×128) — your game asset
 - `*_preview_*.png` — an **enlarged** copy to eyeball easily — only with `--preview`
+- `*_painting_*.png` — the model's own **full-size** picture, before any pixel step — only with `--keep-painting`
 
 The seed is in every filename, so to make a full-quality version of a fast draft
 you liked, just re-run that seed:
@@ -453,6 +456,7 @@ Run `pixelmon --help` for the full, colorized list. The essentials:
 | `--blender CMD` | how to run Blender (3D) | `$PIXELMON_BLENDER`, `blender`, the `org.blender.Blender` flatpak, or a usual install folder |
 | `--tile [x\|y]` | **seamless tileable texture**: the model and VAE wrap at the edges (circular padding) and the pixel pass filters across them, so the result repeats with no seam (both axes, or just `x` / `y`). Drops the sprite wording and adds an edge/object negative. Also saves a 3×3 `_tiled_` preview for checking seams. Needs the updated `pixelart_palette` nodes on the render server | off |
 | `--preview` | also save an enlarged, zoomed-in PNG (else only the true-size sprite) | off |
+| `--keep-painting` | also save the model's full-size painting (`*_painting_*.png`) next to the pixel art, to shrink or touch up yourself | off |
 | `--output-to DIR` / `--move-to-dirs` / `--create-dirs` | where finished files go — see [Batches](#batches--organizing-output) | — |
 | `--dither [NAME]` | dither between palette colors: `bayer2/4/8/16`, `clustered`, `floyd-steinberg`, `jarvis`, `stucki`, `burkes`, `sierra`, `sierra2`, `sierra-lite`, `atkinson` (bare = floyd-steinberg) | off |
 | `--dither-amount F` | dither strength 0..1 | `0.75` |
@@ -492,6 +496,17 @@ Klein paints the *look* of pixels, in blocks that drift off any fixed grid. So i
 the grid's lines move onto the edges it really drew and each cell takes its main colour. With no `--palette` the
 picture is then drawn in its own 32 best colours (`--colors 16` suits small sprites, 48–64 rich scenes). Both work
 with SDXL too. They need this version's `custom_nodes/pixelart_palette` on the render box.
+
+Klein also draws its outlines 2–3 px thick, in several near-blacks, so with klein **1-px outlines are on by default**:
+every shade darker than 40/255 (`--thin-dark`) is thinned as outline, strokes up to 3 px (`--thin-lines`). Dark
+pixels touching near-white (pupils, the edge of a glint) and a cut-out's outer outline are kept; dark areas thicker
+than 3 px (shadows) are left alone. On a 320×200 scene that about doubles the 1-px outline runs. `--thin-lines 0`
+keeps klein's lines as it drew them. This only tidies what klein drew: lines that are 1 px from the start would
+need a klein LoRA trained on true 1:1 pixel art.
+
+Painting at the canvas's own size (`--res 320`) doesn't give finer pixels: klein works in 16 × 16 blocks and was
+trained near a megapixel, so it smudges the details and leaves parts unpainted. To shrink it yourself, take the
+painting: `--raw` (the painting only) or `--keep-painting` (the painting *and* the pixel art).
 
 ### Style guides (`--style`)
 
@@ -571,6 +586,29 @@ the picture's own pixels, so the layers on top of each other are the picture aga
   cauldron before the witch behind it).
 
 In the GUI: with Engine on FLUX.2 klein, tick **🧅 in layers** and name the things; or click a picture you have, then **🧅 Layers**.
+
+### Paint out, paint in (`--paint-out`, `--paint-in`)
+
+klein left a reindeer's head hanging in the sky? Mark it and take it away.
+
+```bash
+pixelmon --paint-out scene.png --mask leftover.png                                       # no words needed
+pixelmon "a small pine tree covered in snow" --paint-in scene.png --mask place.png       # something new there instead
+```
+
+The mask is a picture as big as the other one, white where it should change (a loose shape round the thing, its shadow
+and outline included). FLUX.2 klein sees that place as a flat hole, so it never knows what was there and can't put it
+back. About 10 s each.
+
+- **Saved:** the whole picture, and `NAME_patch.png` with just the new pixels, see-through around them. `--patch-only`
+  saves only that one. `-n 4` paints four, each with its own seed.
+- **What changes:** with `--paint-out` only the marked pixels, everything else is the same to the pixel. With `--paint-in`
+  a tip that sticks out of the mark (a tree a little taller) comes along. A picture of up to 256 colours keeps to its own;
+  `--palette` picks others.
+- **See-through pictures** stay so: where nothing was behind the thing, the picture becomes see-through.
+- **Any size:** klein looks at the marked place and what's around it, not at the whole of a big picture.
+- **In [DRAW](https://github.com/grymmjack/DRAW):** select it, then AI > Paint Out Selection or Paint In Selection. The new
+  pixels come in on their own layer.
 
 ### EGA / Wasteland portrait look (SDXL)
 
@@ -1332,7 +1370,8 @@ OPTIONS
   --pixel-angles F    EXPERIMENTAL: clean pixel-art edge angles (0 off, ~1.5)  [0]
   --angle-grid G      pixel / square / diagonal / isometric / hex / triangle  [pixel]
   --pixel-size WxH    exact art pixel size: 1x1, 2x1, 2x2, 4x1 … (fixes huge snapped pixels)  [auto]
-  --thin-lines N      1-px outlines: thin dark strokes up to N px (0 off, ~4)  [0]
+  --thin-lines N      1-px outlines: thin dark strokes up to N px (0 off, ~4)  [0 / 3 klein]
+  --thin-dark L       with --thin-lines: every shade darker than L (0-255) is outline  [0 / 40 klein]
   --fast              LCM mode: ~5x faster, slightly softer
   --seed N            lock / repeat a result (re-run a favorite)  [random]
   --steps N           refinement steps (more = slower)  [25 / 4 klein]
@@ -1396,57 +1435,4 @@ ADVANCED
   --no-keep-outside   --mask: don't paste the result back onto the original
   --denoise F         with --init: how much to change, 0..1  [0.6]
   --steer-strength N  how strongly the refs influence the result  [0.7]
-  --no-open           don't auto-open the result
-  --show-prompt       print the exact positive/negative prompts sent to the model
-  --exact-prompt      send the prompt + --negative word for word: no added prefix/suffix/styles/default negative
-  --no-sprite-suffix  drop 'game sprite … solid background' (auto for 'scene background')
-  --output-to DIR     move outputs into DIR (relative to cwd)
-  --move-to-dirs      put a run in its own ./<prompt>/ folder
-  --create-dirs       create output folders if missing
-  --no-subdirs        with --batch/--output-to: dump all into one flat folder
-
-ANIMATION  (EXPERIMENTAL — looping portrait gestures → GIF; best for glow/light. for crisp sprites, hand-animate a static render)
-  --animate GESTURE   preset (blink/talk/glow/smoke/breathe) or free text
-  --anim-region WHAT  what to auto-mask, e.g. "the cigar" (CLIPSeg)  [guessed]
-  --anim-frames N     2 = toggle (blink); 3-5 = motion (smoke)  [preset]
-  --anim-fps N        loop SPEED (frames/sec during the gesture)  [6]
-  --anim-hold S       seconds the resting pose lingers  [1.2]
-  --anim-denoise D    region change strength 0.3 subtle .. 0.9 strong  [0.65]
-  --anim-loop MODE    pingpong / cycle / once-return  [preset]
-  --anim-box L,T,R,B  manual mask box (fractions) if auto-mask misses
-  --anim-res N        base/inpaint gen resolution (detail)  [768]
-
-OUTPUT
-  ~/ComfyUI/output/pixelmon/
-  true-size _sprite_ PNG  (add --preview for an enlarged _preview_ PNG)
-
-  TIP  explore with --fast, then re-run the --seed you liked (without --fast) for the full-quality keeper.
-```
-
----
-
-## How it works
-
-```
-prompt ──► ComfyUI API
-            CheckpointLoader (SDXL base)
-              └─ LoraLoader (Pixel Art XL / ega-art / dosart-vga …)  [─ LoraLoader (LCM) if --fast]
-                   └─ [IPAdapter --steer] ─ [ControlNet --control] ─ [depth ControlNet --depth] ─ KSampler ─► VAEDecode ─► PixelArtPalette ─► SaveImage
-                                                                        ▲
-                                                   [--init img2img / --mask inpaint]
-```
-
-The custom **`PixelArtPalette`** node (`custom_nodes/pixelart_palette/`) is the
-finishing pass that makes output a *true* sprite. Everything in it runs after the model
-is done, so none of it changes what gets drawn:
-
-1. **smooth** (mode/median filter) — flattens soft gradients so backgrounds don't
-   shatter into speckle when quantized.
-2. **downscale**, grid-aware, to the art grid (output size ÷ `--pixel-size`) — this
-   is what keeps edges **crisp** instead of soft. (`--filter box` gives a soft look.)
-3. **palette** lock — perceptual (redmean) color matching to a palette, optionally with
-   **dithering** (Bayer, clustered or error diffusion) done in palette space.
-4. **despeckle** — stray single-color islands of ≤ N px take their surroundings' color.
-5. **1-px outlines** (`--thin-lines`) — strokes of the darkest color are skeletonized to
-   single-pixel lines; wider dark areas are kept.
-6. **pixel-art angles** (`--pixel-angles
+  --no-open           don't auto-op

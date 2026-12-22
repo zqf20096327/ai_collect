@@ -25,7 +25,7 @@
 - **One wallet, every provider.** Anthropic, OpenAI, Gemini, Mistral and nine more, plus local models through Ollama and LM Studio. Add a key once and use it in every Byoky-enabled app.
 - **Apps connect instead of copying keys.** No more pasting `sk-...` into a settings page. Approve an app, see every request it makes, set spending caps, revoke it with one click.
 - **No servers.** No accounts, no cloud sync, no relay. Byoky doesn't run anything that sits between you and your provider. The wallet talks only to the AI providers you add.
-- **Groups.** Bucket connected apps by purpose ("Personal", "Work"), pin each group to a credential, then drag apps between groups to switch which key they use. Live sessions reroute without code changes.
+- **Groups.** Bucket connected apps by purpose ("Personal", "Work"), pin each group to a credential and, if you like, to one of the models your key can use, then drag apps between groups to switch. Live sessions reroute without code changes.
 - **Cross-provider routing.** Drag an app from a Claude group into a GPT group and the wallet translates on the fly: Anthropic ↔ OpenAI ↔ Gemini ↔ Cohere request bodies, response bodies and SSE streams.
 - **Fully open source.** Every component, including the mobile apps, is in this repo under MIT.
 
@@ -95,7 +95,7 @@ const client = new Anthropic({
 
 // Everything works exactly like normal, including streaming
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: 'claude-sonnet-5-5',
   max_tokens: 1024,
   messages: [{ role: 'user', content: 'Hello!' }],
 });
@@ -130,7 +130,7 @@ wss.on('connection', async (ws) => {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
+        model: 'claude-sonnet-5-5',
         max_tokens: 1024,
         messages: [{ role: 'user', content: 'Hello!' }],
       }),

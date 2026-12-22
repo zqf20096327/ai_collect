@@ -125,6 +125,28 @@ smartbench unified run --project . --base-ref origin/main --ir-cache
 
 `--base-ref` uses the Git merge base and includes reverse local import dependents. Deleted files and untracked files are included in the change set. `--changed-only` is shorthand for `--base-ref HEAD`. An invalid base fails instead of returning a clean report. `--ir-cache` stores successful per-file lowering under the user cache directory. Cache keys include the package version, semantic contract version, interpreter, parser dependency versions, source hash, frontend source, and parser mode. A cache hit must produce the same report as a cold run.
 
+Go module roots are matched using local `go.mod` declarations. A change to
+`go.mod`, `go.sum`, `go.work` or `go.work.sum` selects all discovered Go files
+within the requested scope and budget. Import selection is conservative and
+does not implement the Go module resolver. For compiler type information,
+use the SmartBench checkout's own typeprobe build or set
+`SMARTBENCH_GO_TYPEPROBE` to a trusted local binary.
+
+**Incremental performance budget**
+
+Run `python scripts/benchmark_incremental.py --output incremental-report.json` after installation. The two-commit Python fixture has 100 files and 991 functions at HEAD. One changed file affects two local dependents. The benchmark checks that all four modes find the same two unused imports and that deterministic output is byte-identical within each scope.
+
+| Windows 11, Python 3.14.3 | Median time | Peak working set |
+|---|---:|---:|
+| Full, cache off | 1.427 s | 60.5 MiB |
+| Full, warm cache | 1.252 s | 63.5 MiB |
+| Changed files and dependents, cache off | 0.876 s | 49.1 MiB |
+| Changed files and dependents, warm cache | 0.878 s | 48.8 MiB |
+
+The reference targets are ≤2.0 s and ≤80 MiB per mode. Each row covers three fresh processes including startup, excluding one warm-up for cached runs. CI stores `incremental-report.json` in `historical-benchmark-report`. Compare timings on similar hardware. CI enforces output consistency and treats timings as informational.
+
+With the `graph` extra installed, run `python scripts/benchmark_incremental.py --suite mixed --output incremental-mixed.json`. The fixture changes three of 99 Go, JavaScript and TypeScript files. The benchmark checks the exact nine affected paths, including six dependents. TODO markers check scope and report consistency. Measuring defect recall requires separate evidence. CI stores both JSON files in the same artifact.
+
 **Python library (deterministic, no LLM):**
 
 ```python
@@ -287,7 +309,7 @@ That last finding drove the type-checker adapter (`tools/typeprobe` + `GoTypeChe
 - Exception flow, async scheduling, dynamic dispatch, alias analysis, goroutine happens-before, and interprocedural channel aliases are incomplete.
 - The ProjectReader lifecycle analyzer proves normalized defer-style cleanup only.
 - The Python frontend lowers direct-call `with` and `async with` resources into explicit acquire, binding, and context-exit registration operations; indirect context-manager expressions remain unknown.
-- Large-repository latency and memory use do not have a published budget.
+- The published incremental budget covers the 100-file Python reference fixture. Other languages, dynamic behavior, and larger repositories can have different costs and need their own measurements.
 - Local vector/TF-IDF caches are not portable across every optional-dependency change; delete the repository's `.smartbench/` cache if it was created with scikit-learn and is later opened without it.
 - Repository content sent through `quick` is visible to the configured remote model provider.
 - A clean report can mean "no supported finding", not "the repository has no bugs".
@@ -336,7 +358,7 @@ Finding bugs is not the end product. The goal is a **verifiable audit trajectory
 - [x] **Document the bug classes** the deterministic layer can find today (see above) and file the four post-audit directions as claimable issues ([#45](https://github.com/xianyu-sheng/SmartBench/issues/45)–[#48](https://github.com/xianyu-sheng/SmartBench/issues/48)).
 - [x] **Measurement** — negative corpus ([#11](https://github.com/xianyu-sheng/SmartBench/issues/11)), honest precision / recall / abstention / cost numbers ([#10](https://github.com/xianyu-sheng/SmartBench/issues/10), [#12](https://github.com/xianyu-sheng/SmartBench/issues/12)), and the evaluation matrix below.
 - [x] **Trajectory schema** — every `quick`/`unified` run can be recorded as `smartbench.trajectory/v1`, with redaction, local storage, export and deterministic replay ([#46](https://github.com/xianyu-sheng/SmartBench/issues/46)). This is the starting point of the data asset.
-- [x] **Feedback events** — human confirm/reject recorded as `smartbench.feedback/v1`; offline ranking and advisory thresholds (no training, no suppression) ([#45](https://github.com/xianyu-sheng/SmartBench/issues/45), phase 1).
+- [x] **Feedback events** — record human decisions as `smartbench.feedback/v1` and [compare ranking offline](smartbench/feedback/README.md#offline-evaluation) with precision@k and NDCG@k. Feedback never suppresses findings. Further work is tracked in [#45](https://github.com/xianyu-sheng/SmartBench/issues/45).
 - [x] **Publish Audit Trajectories v0** — 50-case benchmark + 14 negative fixtures in [`trajectories/v0`](trajectories/v0/), with a dataset card, CC-BY-4.0 license, redaction and takedown policy. The real-world split is **withdrawn pending explicit consent** (currently zero published), with a consent ledger, email outreach bot and data-contributor leaderboard ([policy](trajectories/CONSENT.md)).
 - [x] **Container sandbox** — a rootless container backend with network isolation, read-only root, env allowlist and resource limits for dynamic verification ([#47](https://github.com/xianyu-sheng/SmartBench/issues/47)); see [docs/SANDBOX.md](docs/SANDBOX.md).
 - [x] **Sharded review** — deterministic shard plan + bounded parallel sub-agents + mechanical lead merge, opt-in via `--max-workers` (default 1 = sequential), with partial/deadline statuses ([#48](https://github.com/xianyu-sheng/SmartBench/issues/48)).

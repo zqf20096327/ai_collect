@@ -1,6 +1,6 @@
 # Universal Unity Game Translator (Beta)
 
-> **Install in a few clicks with [UnityGameTranslator Manager](https://github.com/djethino/unitygametranslator-manager)** (Windows, Linux, SteamOS) — [download](https://github.com/djethino/unitygametranslator-manager/releases/latest)
+> **Install in a few clicks with [UnityGameTranslator Manager](https://github.com/djethino/unitygametranslator-manager)** (Windows, Linux, SteamOS, macOS) — [download](https://github.com/djethino/unitygametranslator-manager/releases/latest)
 >
 > It finds the Unity games on your PC, tells you if each one is Mono or IL2CPP, installs the right
 > mod loader and the right build of this mod, and shows the community translations already
@@ -9,7 +9,7 @@
 
 **Website:** [unitygametranslator.asymptomatikgames.com](https://unitygametranslator.asymptomatikgames.com) — [browse game translations](https://unitygametranslator.asymptomatikgames.com/games) · [user documentation](https://unitygametranslator.asymptomatikgames.com/docs)
 
-A mod that players install into any Unity game to play it in their language — the game doesn't need to support it, and the developer doesn't need to do anything. Use translations shared by the community, or translate live with your own AI: a free local server (Ollama, LM Studio — Vulkan covers NVIDIA, AMD and Intel GPUs) if your machine can run the game and the model together, or any OpenAI-compatible online provider (Groq, Gemini, OpenAI, OpenRouter…), Google Translate or DeepL with your own key. Fully offline with a local AI: no API key, no internet, no cost. Supports all writing systems and any language direction.
+A mod that players install into any Unity game to play it in their language — the game doesn't need to support it, and the developer doesn't need to do anything. It works in two ways: **while you play**, the mod translates each text as the game displays it; **before you play**, [UGT Manager](https://github.com/djethino/unitygametranslator-manager) prepares the translation from the game's files (Smart, in beta). Use translations shared by the community, or translate with your own AI: a free local server (Ollama, LM Studio — Vulkan covers NVIDIA, AMD and Intel GPUs) if your machine can run the game and the model together, or any OpenAI-compatible online provider (Groq, Gemini, OpenAI, OpenRouter…), Google Translate or DeepL with your own key. Fully offline with a local AI: no API key, no internet, no cost. Supports all writing systems and any language direction.
 
 <p align="center">
   <img src="docs/screenshots/one-window.webp" alt="The mod's window in a game: the bar of sections on the left, Translation Tools open on its Tools tab" width="720">
@@ -21,6 +21,8 @@ A mod that players install into any Unity game to play it in their language — 
 
 ### Translation Engine
 - **Runtime translation** — text is translated as you encounter it in-game
+- **Or prepared before you play (beta)** — [UGT Manager](https://github.com/djethino/unitygametranslator-manager)'s Smart reads the game's files and prepares a whole translation with an AI model, or improves one that exists (one word per name, linked sentences, lines with a slot); the mod shows the result like any translation.
+- **New lines stay linked** — a line translated in game is linked to the names the file already knows, so it shows the word chosen for each
 - **Multiple backends** — community downloads only, free local AI, or online services with your own key (OpenAI-compatible providers, Google Translate, DeepL)
 - **Instant cache hits** — cached translations apply synchronously with zero latency
 - **Number normalization** — "Kill 5 enemies" and "Kill 10 enemies" share the same translation
@@ -146,7 +148,7 @@ The full set of measures, and who sees each, is published at `/docs`.
   <img src="docs/screenshots/mod-options-translation.webp" alt="Mod Options, Translation tab: a local AI server, its model and the game context" width="640">
 </p>
 
-> **Note:** Only text displayed during gameplay is translated. Play through the game to build the translation cache.
+> **Note:** While you play, a text is translated when it is displayed: the translation grows as you go through the game. To have it ready before you play, prepare it with Smart in UGT Manager.
 
 ## Installation
 
@@ -155,12 +157,17 @@ The full set of measures, and who sees each, is published at `/docs`.
 Download it from the
 [UnityGameTranslator Manager releases](https://github.com/djethino/unitygametranslator-manager/releases/latest):
 the `.zip` for Windows (run `UnityGameTranslatorManager.exe`), the `.AppImage` for Linux, SteamOS
-and Bazzite (allow it to run as a program, then open it). Pick your game in the list and press
+and Bazzite (allow it to run as a program, then open it), the `.tar.gz` for macOS (`osx-arm64` for
+Apple Silicon, `osx-x64` for Intel). Pick your game in the list and press
 **Install**: the mod loader and the matching build of this mod are set up for you.
 It never replaces a mod loader that is already there, and it refuses games that ship an anti-cheat.
+It can also prepare a translation before you play, from the game's files (Smart, in beta), so the mod has
+less to translate while you play. A Smart pass with a local model can take hours; online AI
+services bill every request, and the cost is yours.
 
-On Linux it also does the part a mod loader needs there — see [Linux and SteamOS](#linux-and-steamos).
-On macOS, or if you want to control every file, follow the manual steps below.
+On Linux and macOS it also does the part a mod loader needs there — see
+[Linux and SteamOS](#linux-and-steamos) and [macOS](#macos). If you want to control every file,
+follow the manual steps below.
 
 ### Manual installation
 
@@ -175,6 +182,9 @@ On macOS, or if you want to control every file, follow the manual steps below.
 **How to identify your game type:**
 - `GameAssembly.dll` (Windows) or `GameAssembly.so` (Linux) in game folder → **IL2CPP**
 - `<Game>_Data/Managed/Assembly-CSharp.dll` → **Mono**
+- macOS: `<Game>.app/Contents/Frameworks/GameAssembly.dylib` → **IL2CPP**,
+  `<Game>.app/Contents/Resources/Data/Managed/` → **Mono**. The mod loader goes in the folder that
+  holds `<Game>.app`, not inside it.
 
 > **Cross-platform:** The mod's DLLs are .NET assemblies that work on Windows, macOS, and Linux.
 
@@ -188,6 +198,8 @@ Download the release matching your mod loader from [GitHub Releases](https://git
 | MelonLoader | `<Game>/Mods/` (DLLs directly, **no subfolder**) | `<Game>/UserData/UnityGameTranslator/` |
 
 > **MelonLoader warning:** Do NOT place the DLLs inside `Mods/UnityGameTranslator/`. MelonLoader only scans the root `Mods/` folder and will not find mods inside subdirectories.
+
+> **BepInEx 6 IL2CPP:** the archive also holds a `patchers/` folder. Move `UnityGameTranslator.InteropPatcher.dll` from it to `<Game>/BepInEx/patchers/UnityGameTranslator/`. Some games (recent Unity versions, macOS builds) close at start-up without it.
 
 ### Linux and SteamOS
 
@@ -208,6 +220,24 @@ Bottles), add `WINEDLLOVERRIDES` as an environment variable in the game's settin
 the mod has a way of its own, bind a button to Shift + F10 in the game's controller settings in
 Steam — a back button works well, since games do not see them: set the button to Shift, then add
 F10 as an extra command with the gear icon. The on-screen keyboard (Steam + X) has no F keys.
+
+### macOS
+
+As on Linux, a mod loader does not start by itself, and Steam on macOS opens a game in a way that
+drops the setting the loader needs. UnityGameTranslator Manager sets this up for you; by hand, it is
+one Steam launch option, with the **full path** of the loader's script (Steam on macOS does not
+accept a relative one):
+
+| Mod loader | Launch option |
+|---|---|
+| BepInEx | `"<game folder>/run_bepinex.sh" %command%` (make it executable first) |
+| MelonLoader | `"<game folder>/melonloader-launch.sh" %command%` |
+
+Known limits: MelonLoader 0.7.3 stops on macOS IL2CPP games before loading any mod (a MelonLoader
+issue). Tested on an Intel Mac; Apple Silicon Macs and Windows games through CrossOver or Whisky
+should work but are untested — feedback is welcome. For a Windows game in a bottle, install the
+Windows build of the mod loader and set `winhttp` (BepInEx) or `version` (MelonLoader) to
+"native, builtin" in the bottle's Wine configuration, under Libraries.
 
 ### First Launch
 
@@ -330,7 +360,7 @@ Or override at runtime in `config.json`:
 | `UniverseLib/` | `UniverseLib.Mono.dll` | Compiling the Core. Written there by the build from the `UniverseLib` submodule |
 | `BepInEx5/` | `BepInEx.dll`, `0Harmony.dll` | The BepInEx 5 adapter |
 | `BepInEx6-Mono/` | `BepInEx.Core.dll`, `BepInEx.Unity.Mono.dll`, `0Harmony.dll` | The BepInEx 6 Mono adapter |
-| `BepInEx6-IL2CPP/` | `BepInEx.Core.dll`, `BepInEx.Unity.IL2CPP.dll`, `Il2CppInterop.Runtime.dll`, `0Harmony.dll` | The BepInEx 6 IL2CPP adapter |
+| `BepInEx6-IL2CPP/` | `BepInEx.Core.dll`, `BepInEx.Preloader.Core.dll`, `BepInEx.Unity.IL2CPP.dll`, `Il2CppInterop.Runtime.dll`, `Il2CppInterop.Common.dll`, `Iced.dll`, `0Harmony.dll` | The BepInEx 6 IL2CPP adapter and its patcher |
 | `MelonLoader-Mono/` | `MelonLoader.dll`, `0Harmony.dll` | The MelonLoader Mono adapter |
 | `MelonLoader-IL2CPP/` | `MelonLoader.dll`, `Il2CppInterop.Runtime.dll`, `0Harmony.dll` | The MelonLoader IL2CPP adapter |
 | `UnityFloor/2018.1.0f2/` | `UnityEngine.dll`, every `UnityEngine.*Module.dll`, `UnityEngine.UI.dll` — all from **Unity 2018.1.0f2** | The Unity API floor check (below). The modules come from Unity's Windows build support package for that version, `UnityEngine.UI.dll` from its editor, in `UnityExtensions/Unity/GUISystem/Standalone/` |

@@ -25,10 +25,10 @@
 ### 🔥 Featured Hands-On Project
 
 <a href="https://github.com/Ak-cybe/splunk-hands-on-project">
-<img src="https://img.shields.io/badge/🛡️_Splunk_SIEM_—_8_Dashboards-View_Project-1f6feb?style=for-the-badge&logo=splunk&logoColor=white&labelColor=0d1117" alt="Splunk Dashboard Project"/>
+<img src="https://img.shields.io/badge/🛡️_Splunk_SIEM_—_10_Dashboards-View_Project-1f6feb?style=for-the-badge&logo=splunk&logoColor=white&labelColor=0d1117" alt="Splunk Dashboard Project"/>
 </a>
 
-> **📊 [Splunk SIEM — 8 Dashboard Hands-On Project](https://github.com/Ak-cybe/splunk-hands-on-project)**
+> **📊 [Splunk SIEM — 10 Dashboard Hands-On Project](https://github.com/Ak-cybe/splunk-hands-on-project)**
 > SSH Brute-Force • Web Traffic • DNS • FTP • SMTP • DHCP • Tunnel • AWS GuardDuty
 > `8,701 sample events` · `SPL queries` · `Importable XML` · `MITRE ATT&CK mapped`
 

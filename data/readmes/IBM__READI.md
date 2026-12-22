@@ -1,0 +1,181 @@
+# 🔒 READI - Risk Evaluation and De-Identification
+
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13%20|%203.14-blue.svg)](https://www.python.org/downloads/)
+[![CI](https://github.com/IBM/READI/actions/workflows/ci.yml/badge.svg)](https://github.com/IBM/READI/actions/workflows/ci.yml)
+[![Publish to PyPI](https://github.com/IBM/READI/actions/workflows/publish.yml/badge.svg)](https://github.com/IBM/READI/actions/workflows/publish.yml)
+[![PyPI](https://img.shields.io/pypi/v/READI.svg)](https://pypi.org/project/readi-privacy/)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+> **The privacy engine for AI data pipelines** — detect, mitigate, and assess privacy risk in Python, from free text to tabular data.
+
+READI is a pip-installable engine that slots into data and ML pipelines: find personal and sensitive information, apply de-identification, and quantify residual privacy risk. It descends from the [IBM Data Privacy Toolkit](https://github.com/IBM/data-privacy-toolkit) lineage and is built for modern compliance workflows (GDPR, HIPAA, EU AI Act) and AI model training pipelines.
+
+---
+
+## ⚙️ What it does
+
+### 1. Detect — find PII and PHI in text and tables
+
+40+ identifier types across six locales (US, UK, IT, GR, JP + international) — SSN, IBAN, ICD-9/10/11, DEA numbers, credit cards, VIN, SWIFT and more — combined with pluggable NER extractors (Hugging Face transformers, spaCy, Stanza, Microsoft Presidio) and relation-extraction filtering for messy clinical text.
+
+```python
+from risk_assessment.readi.analyzer import READIAnalyzer
+
+analyzer = READIAnalyzer()  # PHI out of the box; use DetectionType.PII for PII
+entities = analyzer.detect("John Doe can be reached at john.doe@example.com")
+```
+
+### 2. Mitigate — mask text, anonymize tables
+
+For free text, a policy-driven masking framework (redaction, tagging, hashing, format-preserving):
+
+```python
+from risk_assessment.masking import cleanse_dataframe_field
+from risk_assessment.masking.actions import format_preserving_redact, tagging_factory
+
+policy = {"Email": tagging_factory(), "CreditCardNumber": format_preserving_redact}
+cleaned = cleanse_dataframe_field(df, "notes", "./nlp_reports/", transformations=policy)
+```
+
+For tabular data, lattice-based anonymization with formal privacy constraints (k-anonymity, l-diversity, t-closeness) via Mondrian, OLA and FLASH:
+
+```python
+from risk_assessment.anonymization import KAnonymity, TCloseness
+from risk_assessment.anonymization.mondrian import Mondrian, MondrianOptions
+
+constraints = [KAnonymity(k=5), TCloseness(t=0.2)]
+options = MondrianOptions(privacy_constraints=constraints)
+anonymized_df, report = Mondrian(options).anonymize(df, column_information)
+```
+
+### 3. Assess risk — quantify what remains
+
+Quasi-identifier discovery (DUCC and brute-force search), re-identification and uniqueness estimation, and information-loss metrics that quantify the utility/privacy trade-off of every mitigation — the analysis your DPIA and data-governance reviews need.
+
+---
+
+## 🚀 Installation
+
+```bash
+pip install readi-privacy
+```
+
+Or with [uv](https://docs.astral.sh/uv/) (10–100x faster): `uv pip install readi-privacy`. Requires Python 3.11+. Install from source with `pip install -e .` after cloning.
+
+| Optional extra | What it adds |
+|-------|-------------|
+| `stanza` | [Stanza](https://stanfordnlp.github.io/stanza/) NLP extractors. The Python package is Apache 2.0; Stanza can optionally connect to the [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/) Java server, which is GPL-licensed. READI does not use that server bridge, but be aware of the GPL implications if you enable it separately. |
+| `rest` | FastAPI server for the REST API below |
+| `presidio` | Microsoft Presidio analyzer integration |
+| `dev` | Development tools (pytest, ruff, ty, …) |
+
+Combine freely: `pip install "readi-privacy[stanza,rest]"`.
+
+---
+
+## 🌐 REST API
+
+For remote and service-oriented processing:
+
+```bash
+pip install 'readi-privacy[rest]'
+uvicorn risk_assessment.entry_points.rest.api:app
+```
+
+```bash
+curl -H 'Content-Type: application/json' \
+     http://localhost:8000/detect_phi \
+     --data-raw '{"text":"My text with email: john@gmail.com"}'
+```
+
+Interactive documentation is served at `http://localhost:8000/docs`.
+
+---
+
+## 📚 Documentation & tutorials
+
+- **API reference** — mkdocs-based portal in this repository: `uv run mkdocs serve` after installing `dev` extras (a hosted portal is planned)
+- **Tutorials** — Jupyter notebooks in [`notebooks/`](./notebooks): [unstructured classification](https://github.com/IBM/READI/blob/main/notebooks/example-unstructured-data-classification.ipynb), [structured classification](https://github.com/IBM/READI/blob/main/notebooks/example-structured-data-classification.ipynb), [unstructured masking](https://github.com/IBM/READI/blob/main/notebooks/example-unstructured-masking.ipynb), [structured masking](https://github.com/IBM/READI/blob/main/notebooks/example-structured-data-masking.ipynb)
+- **Docstrings** — every public module is documented (numpy style)
+
+### Evaluation
+
+Detection quality and utility preservation are evaluated with academic-grade benchmarks on public de-identification corpora; results will be published alongside the [research](#-research-publications--funding) below. READI's detection and anonymization components come from peer-reviewed work, and rigorous evaluation is a design requirement here — not an afterthought.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for code style, testing requirements, and the PR process. Development setup: `uv pip install -e ".[dev]"` then `pre-commit install`. Good first issues are marked on the [issue tracker](https://github.com/IBM/READI/issues).
+
+---
+
+## 📄 License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
+
+---
+
+## 🎓 Research, publications & funding
+
+READI is built on years of privacy research at IBM, and its components are grounded in peer-reviewed work. If you use READI in academic work, cite the most relevant publication below, or the software itself:
+
+```bibtex
+@software{readi_ibm,
+  title        = {READI: Risk Evaluation and De-Identification},
+  author       = {Stefano Braghin and Liubov Nedoshivina and Anisa Halimi and Naoise Holohan and Kieran Fraser},
+  year         = {2025},
+  url          = {https://github.com/IBM/READI}
+}
+```
+
+For unstructured document de-identification specifically, prefer:
+
+```bibtex
+@article{nedoshivina2024pragmatic,
+  title   = {Pragmatic De-Identification of Cross-Domain Unstructured Documents: A Utility-Preserving Approach with Relation Extraction Filtering},
+  author  = {Liubov Nedoshivina and Anisa Halimi and Joa Bettencourt-Silva and Stefano Braghin},
+  journal = {AMIA Summits on Translational Science Proceedings},
+  volume  = {2024},
+  pages   = {85},
+  year    = {2024}
+}
+```
+
+**Key publications**
+
+1. **Nedoshivina, L., Halimi, A., Bettencourt-Silva, J., & Braghin, S.** (2024). *Pragmatic De-Identification of Cross-Domain Unstructured Documents: A Utility-Preserving Approach with Relation Extraction Filtering.* AMIA Summits on Translational Science Proceedings, 2024, 85.
+
+2. **Pachilakis, M., Antonatos, S., Levacher, K., & Braghin, S.** (2020). *PrivLeAD: Privacy Leakage Detection on the Web.* Intelligent Systems and Applications. IntelliSys 2020. Advances in Intelligent Systems and Computing, vol 1250. Springer, Cham. [DOI: 10.1007/978-3-030-55180-3_32](https://doi.org/10.1007/978-3-030-55180-3_32)
+
+3. **Braghin, S., Bettencourt-Silva, J. H., Levacher, K., & Antonatos, S.** (2019). *An Extensible De-Identification Framework for Privacy Protection of Unstructured Health Information: Creating Sustainable Privacy Infrastructures.* MEDINFO 2019: Health and Wellbeing e-Networks for All (pp. 1140-1144). IOS Press. [DOI: 10.3233/SHTI190404](https://doi.org/10.3233/SHTI190404)
+
+4. **Antonatos, S., Braghin, S., Holohan, N., Gkoufas, Y., & Mac Aonghusa, P.** (2018). *PRIMA: An End-to-End Framework for Privacy at Scale.* 2018 IEEE 34th International Conference on Data Engineering (ICDE), pp. 1531-1542. [DOI: 10.1109/ICDE.2018.00171](https://doi.org/10.1109/ICDE.2018.00171)
+
+5. **Gkoulalas-Divanis, A., & Braghin, S.** (2016). *IPV: A system for identifying privacy vulnerabilities in datasets.* IBM Journal of Research and Development, vol. 60, no. 4, pp. 14:1-14:10. [DOI: 10.1147/JRD.2016.2576818](https://doi.org/10.1147/JRD.2016.2576818)
+
+6. **Gkoulalas-Divanis, A., Braghin, S., & Antonatos, S.** (2016). *FPVI: A scalable method for discovering privacy vulnerabilities in microdata.* 2016 IEEE International Smart Cities Conference (ISC2), pp. 1-8. [DOI: 10.1109/ISC2.2016.7580849](https://doi.org/10.1109/ISC2.2016.7580849)
+
+7. **Gkoulalas-Divanis, A., & Braghin, S.** (2015). *Efficient algorithms for identifying privacy vulnerabilities.* 2015 IEEE First International Smart Cities Conference (ISC2), pp. 1-8. [DOI: 10.1109/ISC2.2015.7366170](https://doi.org/10.1109/ISC2.2015.7366170)
+
+**Funding** — this project is partly supported by the Innovative Health Initiative Joint Undertaking (IHI JU) under Grant Agreement No. 101172997 – SEARCH, and by the European Union's Horizon research and innovation programme under Grant Agreement No. 101298664 - RegulAIze.
+
+---
+
+## 💬 Support & Community
+
+- 🐛 **Issues**: [GitHub Issues](https://github.com/IBM/READI/issues)
+- 💡 **Discussions**: [GitHub Discussions](https://github.com/IBM/READI/discussions)
+- 📧 **Contact**: For enterprise support, please contact the IBM Research team
+
+---
+
+<div align="center">
+
+**Built with ❤️ by IBM Research**
+
+[Documentation](./docs) • [Tutorials](./notebooks) • [Contributing](CONTRIBUTING.md) • [License](LICENSE)
+
+</div>

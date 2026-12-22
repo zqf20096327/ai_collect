@@ -21,6 +21,10 @@
 
 Linetest is an open-source video editor for macOS and Windows. Connect Codex, Claude or your own model and describe the video you want. The AI director builds the visuals, voiceover, captions and music together. To change something, select that part of the timeline and say what you want.
 
+https://github.com/user-attachments/assets/f0933bd2-01ce-40d9-89f8-9f63968cd143
+
+One sentence makes a sunrise at sea. A second turns it orange and adds a flock of birds. This promo was made in Linetest too, with the interface redrawn as animation and the waiting shortened.
+
 <img src=".github/assets/workbench.jpg" alt="The Linetest workbench. The chat on the right holds the request for a science short on why the sky is blue and the director's summary. The noon segment is selected, with a new request to add a gold dot gliding toward the lighthouse.">
 
 This is a real project. The director went from a blank project to the exported film in 13 minutes. We then selected the noon segment and sent the request shown in the input box. Two minutes later it was done.
@@ -48,7 +52,7 @@ The director here was Codex. Other agents and models will cut differently and ta
 
 **The desktop interface is currently in Simplified Chinese.** The [walkthrough](#make-your-own) pairs the on-screen labels with English instructions.
 
-| Platform                  | Linetest 0.9.0 beta                             |
+| Platform                  | Linetest 0.9.2 beta                             |
 | ------------------------- | ----------------------------------------------- |
 | macOS 13+ · Apple silicon | [Download DMG][mac]                             |
 | Windows 10/11 · x64       | [Download installer][win] · [Portable ZIP][zip] |
@@ -116,6 +120,6 @@ Linetest’s original code, director skills, templates and documentation are [MI
 [Third-party components](docs/architecture/OVERVIEW.md#第三方依赖与开源协议边界), [bundled models](apps/desktop/resources/composition/THIRD_PARTY_NOTICES.txt) and media retain their own terms. Check the rights to footage, music and voices before publishing. The license grants no trademark rights to the Linetest name or logo.
 
 [latest]: https://github.com/codexiaoke/linetest/releases/latest
-[mac]: https://github.com/codexiaoke/linetest/releases/download/v0.9.0/Linetest-0.9.0-arm64.dmg
-[win]: https://github.com/codexiaoke/linetest/releases/download/v0.9.0/Linetest-0.9.0-win-x64.exe
-[zip]: https://github.com/codexiaoke/linetest/releases/download/v0.9.0/Linetest-0.9.0-win-x64.zip
+[mac]: https://github.com/codexiaoke/linetest/releases/download/v0.9.2/Linetest-0.9.2-arm64.dmg
+[win]: https://github.com/codexiaoke/linetest/releases/download/v0.9.2/Linetest-0.9.2-win-x64.exe
+[zip]: https://github.com/codexiaoke/linetest/releases/download/v0.9.2/Linetest-0.9.2-win-x64.zip

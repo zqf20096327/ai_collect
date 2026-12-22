@@ -45,13 +45,13 @@ agent-native control plane for ComfyUI (MCP server + agent orchestrator). Full d
 Type "add a KSampler and wire it to my checkpoint" in the panel and watch nodes
 appear on the canvas. Every edit is undoable with **Ctrl+Z**.
 
-**No API keys. No extra LLM costs.** The agent runs on your Claude *or* ChatGPT
-subscription — a background [comfyui-mcp](https://github.com/artokun/comfyui-mcp)
-**orchestrator** the panel starts for you when you click **Connect**. The panel
-is just its window into your graph.
+Claude and ChatGPT can use your existing subscription. Other providers,
+including those configured through [DeepSeek Harness (DSH)](docs/native-dsh.md),
+may require API keys and charge for usage. The panel starts the background
+[comfyui-mcp](https://github.com/artokun/comfyui-mcp) orchestrator when you click **Connect**.
 
 ```
-this panel ⇄ loopback bridge ⇄ comfyui-mcp orchestrator (background, Claude OR ChatGPT — your subscription) ⇄ your graph
+this panel ⇄ loopback bridge ⇄ comfyui-mcp orchestrator ⇄ your graph
 ```
 
 Every provider shares one orchestrator on one loopback port (default
@@ -104,7 +104,9 @@ Restart ComfyUI. A new **Agent** tab (💬) appears in the sidebar.
 
 ## Connect
 
-Sign in to the provider you want once so the agent can run on your subscription (Node ≥ 22):
+For [DeepSeek Harness (DSH)](docs/native-dsh.md), configure the ACP
+profile and check the CLI's Node requirements on the orchestrator host.
+For Claude or ChatGPT, sign in once with Node ≥ 22.
 
 ```bash
 claude        # Claude — or: claude setup-token
@@ -186,6 +188,11 @@ which receives `panel_*` by a different route.
 | `panel_set_property` | Set a node **property** (right-click → Properties), e.g. rgthree Fast Groups Bypasser `matchTitle` — the counterpart to `panel_set_widget` |
 | `panel_edit_node` | Atomically move, resize, retitle, recolor, reshape, collapse, or pin one or more nodes |
 | `panel_clear` | Remove every node — the whole wipe is one Ctrl+Z |
+
+For a custom component, pass `verify_serialization: true` on the original
+`panel_set_widget` call to compare the edited scalar with the workflow and
+prompt serializers. See the [component state contract](docs/design/component-state.md)
+for the limits of the check and the rule for new controls.
 
 **Subgraphs**
 
@@ -269,6 +276,11 @@ identical across providers.
 
 ## Working in the panel
 
+- **Explore a workflow from a card.** Click a node reference or focus it and
+  press Enter to jump to the node. Navigation buttons can also select several
+  nodes, zoom, fit the graph or enter a subgraph. These controls leave the
+  card open and send no chat message. They work only in the original graph
+  with the original nodes. Reply and submit buttons still send a message.
 - **Rewind & rollback.** Hover any past message for a **✎ edit** button that
   opens a modal to roll back **code** (the graph), **conversation**
   (fork the session), or **both**, then resend an edited message. Plus
@@ -307,11 +319,36 @@ identical across providers.
   so changing it applies without a reconnect. The standalone orchestrator fallback
   remains 180s when no Panel value is supplied.
 
+### MiniMax H3 reference video
+
+With SageAttention active, long MiniMax H3 reference videos can abort
+ComfyUI during sampling. For agent runs on the standard
+`MiniMaxH3ReferenceToVideo` → `SamplerCustomAdvanced` → `VAEDecode` path,
+the panel uses PyTorch attention for the H3 model and video decoder.
+This also covers tiled decoding. The guard applies from 192 aligned frames
+(eight seconds) and a 1344 × 768 pixel budget, including the stock template's
+duration and resolution controls. It can increase render time.
+
+This requires the panel pack on the ComfyUI server. Manual runs, other
+models and unrecognized graph paths keep their existing backend. The
+guard leaves the workflow and server launch flags unchanged. For a custom
+path, select PyTorch attention at startup instead of SageAttention.
+If an illegal memory access has already occurred, restart ComfyUI before
+trying again.
+
 ## Security notes
 
 - The bridge binds to `127.0.0.1` only — nothing is reachable from your LAN.
 - The panel executes a fixed command set; no `eval`, no DOM access for the agent.
-- No tokens or keys are stored anywhere in this pack.
+- CivitAI sign-in stores your OAuth session on the ComfyUI server, normally
+  in `comfyui-mcp-panel/civitai-oauth.json` under the ComfyUI user directory.
+  If the user directory is unavailable, the panel uses its installation
+  directory. Treat this file as private. Sign out from the CivitAI account
+  menu to remove it. The panel keeps a renewal token only if you choose to
+  stay signed in and CivitAI grants it.
+- Before a Like or Unlike, the server checks the session with CivitAI's
+  OAuth issuer. If the issuer rejects the token, the panel tries to renew
+  it before sending the reaction. The panel never repeats the reaction.
 
 ## Requirements
 

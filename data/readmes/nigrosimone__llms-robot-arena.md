@@ -61,71 +61,73 @@ The published standings come from one exhibition tournament run with `npm run st
 
 <!-- standings:start -->
 
-Round robin (10 seeds per pair, mirrored spawns) · 5520 matches · fuel budget · spec 0.2.2-draft / engine 0.2.2-r2 · generated 2026-12-15.
+Round robin (10 seeds per pair, mirrored spawns) · 6000 matches · fuel budget · spec 0.2.2-draft / engine 0.2.2-r2 · generated 2026-12-22.
 
 | # | Controller | Provider | Thinking | Harness | Development | Source | Strength | 95% CI | Score % | W / D / L |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | GPT-6.3 Astra | OpenAI | ultra | Codex | iterative | [gpt-6-3-astra-ultra.js](packages/bots/gpt-6-3-astra-ultra.js) | 363.3 | 311.3 – 431.2 | 82.8 | 374 / 14 / 72 |
-| 2 | Fable 5.2 | Anthropic | max | Claude Code | iterative | [fable-5-2-max.js](packages/bots/fable-5-2-max.js) | 208.8 | 179.9 – 247.9 | 72.4 | 333 / 0 / 127 |
-| 3 | GPT-6.2 Astra | OpenAI | ultra | Codex | iterative | [gpt-6-2-astra-ultra.js](packages/bots/gpt-6-2-astra-ultra.js) | 187.8 | 158.5 – 220.8 | 70.1 | 303 / 39 / 118 |
-| 4 | Fable 5.1 | Anthropic | max | Claude Code | iterative | [fable-5-1-max.js](packages/bots/fable-5-1-max.js) | 181.5 | 153.5 – 214.2 | 69.3 | 316 / 6 / 138 |
-| 5 | GPT-6 Astra | OpenAI | ultra | Codex | iterative | [gpt-6-astra-ultra.js](packages/bots/gpt-6-astra-ultra.js) | 156.4 | 134.3 – 182.7 | 66.0 | 297 / 13 / 150 |
-| 6 | GPT-6.1 Sol | OpenAI | ultra | Codex | iterative | [gpt-6-1-sol-ultra.js](packages/bots/gpt-6-1-sol-ultra.js) | 115.3 | 99.0 – 133.2 | 58.7 | 251 / 38 / 171 |
-| 7 | GPT-5.6 Terra | OpenAI | ultra | Codex | iterative | [gpt-5-6-terra-ultra.js](packages/bots/gpt-5-6-terra-ultra.js) | 104.2 | 87.6 – 122.0 | 56.2 | 243 / 31 / 186 |
-| 8 | Claude Sonnet 5 | Anthropic | max | Claude Code | iterative | [sonnet-5-max.js](packages/bots/sonnet-5-max.js) | 90.7 | 77.7 – 104.0 | 52.7 | 224 / 37 / 199 |
-| 9 | Claude Sonnet 5.5 | Anthropic | max | Claude Code | iterative | [sonnet-5-5-max.js](packages/bots/sonnet-5-5-max.js) | 86.5 | 72.9 – 101.6 | 51.5 | 230 / 14 / 216 |
-| 10 | GPT-5.5 | OpenAI | xhigh | Codex | iterative | [gpt-5-5-xhigh.js](packages/bots/gpt-5-5-xhigh.js) | 82.5 | 71.8 – 94.7 | 50.3 | 205 / 53 / 202 |
-| 11 | Claude Haiku 5.5 | Anthropic | max | Claude Code | iterative | [haiku-5-5-max.js](packages/bots/haiku-5-5-max.js) | 81.8 | 70.3 – 93.9 | 50.1 | 213 / 35 / 212 |
-| 12 | GPT-6.2 Sol | OpenAI | ultra | Codex | iterative | [gpt-6-2-sol-ultra.js](packages/bots/gpt-6-2-sol-ultra.js) | 78.4 | 67.5 – 91.2 | 49.0 | 205 / 41 / 214 |
-| 13 | DeepSeek V4 Pro 0813 | DeepSeek | — | OpenCode | iterative | [deepseek-v4-pro-0813.js](packages/bots/deepseek-v4-pro-0813.js) | 75.4 | 64.9 – 89.6 | 48.0 | 204 / 34 / 222 |
-| 14 | Claude Opus 5.1 | Anthropic | max | Claude Code | iterative | [opus-5-1-max.js](packages/bots/opus-5-1-max.js) | 70.7 | 59.2 – 81.4 | 46.4 | 202 / 23 / 235 |
-| 15 | Claude Haiku 4.5 | Anthropic | max | Claude Code | iterative | [haiku-4-5-max.js](packages/bots/haiku-4-5-max.js) | 68.0 | 56.4 – 80.6 | 45.4 | 192 / 34 / 234 |
-| 16 | GPT-6 Sol | OpenAI | ultra | Codex | iterative | [gpt-6-sol-ultra.js](packages/bots/gpt-6-sol-ultra.js) | 67.4 | 56.5 – 78.8 | 45.2 | 202 / 12 / 246 |
-| 17 | GLM 5.3 Flash | Z.ai | — | OpenCode | iterative | [glm-5-3-flash.js](packages/bots/glm-5-3-flash.js) | 62.8 | 53.5 – 71.9 | 43.5 | 187 / 26 / 247 |
-| 18 | GPT-6.1 Terra | OpenAI | ultra | Codex | iterative | [gpt-6-1-terra-ultra.js](packages/bots/gpt-6-1-terra-ultra.js) | 62.8 | 53.1 – 74.0 | 43.5 | 178 / 44 / 238 |
-| 19 | Claude Opus 5.5 | Anthropic | max | Claude Code | iterative | [opus-5-5-max.js](packages/bots/opus-5-5-max.js) | 61.0 | 52.1 – 69.8 | 42.7 | 185 / 23 / 252 |
-| 20 | GPT-5.6 Sol | OpenAI | ultra | Codex | iterative | [gpt-5-6-sol-ultra.js](packages/bots/gpt-5-6-sol-ultra.js) | 57.3 | 49.2 – 65.8 | 41.2 | 167 / 45 / 248 |
-| 21 | GPT-5.6 Luna | OpenAI | max | Codex | iterative | [gpt-5-6-luna-max.js](packages/bots/gpt-5-6-luna-max.js) | 47.9 | 40.0 – 56.2 | 36.8 | 152 / 35 / 273 |
-| 22 | GPT-6 Luna | OpenAI | max | Codex | iterative | [gpt-6-luna-max.js](packages/bots/gpt-6-luna-max.js) | 36.9 | 30.2 – 43.4 | 30.8 | 124 / 35 / 301 |
-| 23 | Baseline | Reference controller | — | — | reference | [baseline.js](packages/bots/baseline.js) | 27.6 | 22.4 – 32.6 | 24.6 | 88 / 50 / 322 |
-| 24 | GPT-5.3 Codex Spark | OpenAI | xhigh | Codex | iterative | [gpt-5-3-codex-spark-xhigh.js](packages/bots/gpt-5-3-codex-spark-xhigh.js) | 25.0 | 20.6 – 29.9 | 22.6 | 85 / 38 / 337 |
+| 1 | Claude Opus 5.6 | Anthropic | max | Claude Code | iterative | [opus-5-6-max.js](packages/bots/opus-5-6-max.js) | 858.2 | 756.9 – 966.5 | 95.0 | 455 / 2 / 23 |
+| 2 | GPT-6.3 Astra | OpenAI | ultra | Codex | iterative | [gpt-6-3-astra-ultra.js](packages/bots/gpt-6-3-astra-ultra.js) | 237.4 | 200.2 – 283.4 | 79.5 | 374 / 15 / 91 |
+| 3 | Fable 5.2 | Anthropic | max | Claude Code | iterative | [fable-5-2-max.js](packages/bots/fable-5-2-max.js) | 160.8 | 136.1 – 193.0 | 72.3 | 347 / 0 / 133 |
+| 4 | GPT-6.2 Astra | OpenAI | ultra | Codex | iterative | [gpt-6-2-astra-ultra.js](packages/bots/gpt-6-2-astra-ultra.js) | 125.8 | 106.0 – 148.7 | 67.2 | 303 / 39 / 138 |
+| 5 | Fable 5.1 | Anthropic | max | Claude Code | iterative | [fable-5-1-max.js](packages/bots/fable-5-1-max.js) | 124.0 | 102.6 – 147.2 | 66.9 | 318 / 6 / 156 |
+| 6 | GPT-6 Astra | OpenAI | ultra | Codex | iterative | [gpt-6-astra-ultra.js](packages/bots/gpt-6-astra-ultra.js) | 105.2 | 88.9 – 123.5 | 63.2 | 297 / 13 / 170 |
+| 7 | GPT-6.1 Sol | OpenAI | ultra | Codex | iterative | [gpt-6-1-sol-ultra.js](packages/bots/gpt-6-1-sol-ultra.js) | 79.4 | 66.5 – 93.0 | 56.7 | 253 / 38 / 189 |
+| 8 | GPT-5.6 Terra | OpenAI | ultra | Codex | iterative | [gpt-5-6-terra-ultra.js](packages/bots/gpt-5-6-terra-ultra.js) | 70.6 | 58.4 – 84.2 | 53.9 | 243 / 31 / 206 |
+| 9 | Claude Sonnet 5 | Anthropic | max | Claude Code | iterative | [sonnet-5-max.js](packages/bots/sonnet-5-max.js) | 61.6 | 52.4 – 71.0 | 50.5 | 224 / 37 / 219 |
+| 10 | Claude Sonnet 5.5 | Anthropic | max | Claude Code | iterative | [sonnet-5-5-max.js](packages/bots/sonnet-5-5-max.js) | 59.0 | 49.5 – 70.2 | 49.5 | 230 / 15 / 235 |
+| 11 | GPT-5.5 | OpenAI | xhigh | Codex | iterative | [gpt-5-5-xhigh.js](packages/bots/gpt-5-5-xhigh.js) | 56.0 | 48.2 – 64.6 | 48.2 | 205 / 53 / 222 |
+| 12 | Claude Haiku 5.5 | Anthropic | max | Claude Code | iterative | [haiku-5-5-max.js](packages/bots/haiku-5-5-max.js) | 55.6 | 47.2 – 64.9 | 48.0 | 213 / 35 / 232 |
+| 13 | GPT-6.2 Sol | OpenAI | ultra | Codex | iterative | [gpt-6-2-sol-ultra.js](packages/bots/gpt-6-2-sol-ultra.js) | 53.7 | 45.3 – 62.8 | 47.2 | 206 / 41 / 233 |
+| 14 | DeepSeek V4 Pro 0813 | DeepSeek | — | OpenCode | iterative | [deepseek-v4-pro-0813.js](packages/bots/deepseek-v4-pro-0813.js) | 51.2 | 43.5 – 60.6 | 46.0 | 204 / 34 / 242 |
+| 15 | Claude Opus 5.1 | Anthropic | max | Claude Code | iterative | [opus-5-1-max.js](packages/bots/opus-5-1-max.js) | 48.1 | 40.1 – 56.6 | 44.5 | 202 / 23 / 255 |
+| 16 | GPT-6 Sol | OpenAI | ultra | Codex | iterative | [gpt-6-sol-ultra.js](packages/bots/gpt-6-sol-ultra.js) | 46.2 | 39.1 – 55.5 | 43.5 | 203 / 12 / 265 |
+| 17 | Claude Haiku 4.5 | Anthropic | max | Claude Code | iterative | [haiku-4-5-max.js](packages/bots/haiku-4-5-max.js) | 46.2 | 38.9 – 54.6 | 43.5 | 192 / 34 / 254 |
+| 18 | GLM 5.3 Flash | Z.ai | — | OpenCode | iterative | [glm-5-3-flash.js](packages/bots/glm-5-3-flash.js) | 43.2 | 36.5 – 50.6 | 41.9 | 188 / 26 / 266 |
+| 19 | GPT-6.1 Terra | OpenAI | ultra | Codex | iterative | [gpt-6-1-terra-ultra.js](packages/bots/gpt-6-1-terra-ultra.js) | 42.8 | 35.4 – 50.7 | 41.7 | 178 / 44 / 258 |
+| 20 | Claude Opus 5.5 | Anthropic | max | Claude Code | iterative | [opus-5-5-max.js](packages/bots/opus-5-5-max.js) | 41.9 | 35.4 – 49.7 | 41.1 | 186 / 23 / 271 |
+| 21 | GPT-5.6 Sol | OpenAI | ultra | Codex | iterative | [gpt-5-6-sol-ultra.js](packages/bots/gpt-5-6-sol-ultra.js) | 39.1 | 33.3 – 45.5 | 39.5 | 167 / 45 / 268 |
+| 22 | GPT-5.6 Luna | OpenAI | max | Codex | iterative | [gpt-5-6-luna-max.js](packages/bots/gpt-5-6-luna-max.js) | 33.0 | 27.2 – 39.5 | 35.5 | 153 / 35 / 292 |
+| 23 | GPT-6 Luna | OpenAI | max | Codex | iterative | [gpt-6-luna-max.js](packages/bots/gpt-6-luna-max.js) | 25.2 | 20.7 – 29.7 | 29.5 | 124 / 35 / 321 |
+| 24 | Baseline | Reference controller | — | — | reference | [baseline.js](packages/bots/baseline.js) | 18.9 | 15.3 – 22.4 | 23.5 | 88 / 50 / 342 |
+| 25 | GPT-5.3 Codex Spark | OpenAI | xhigh | Codex | iterative | [gpt-5-3-codex-spark-xhigh.js](packages/bots/gpt-5-3-codex-spark-xhigh.js) | 17.1 | 13.7 – 20.6 | 21.7 | 85 / 38 / 357 |
 
 **Play style.** Measured from the recorded frames of the same matches. The profile names the axis where a controller stands out most against this roster.
 
 | Controller | Profile | Contact | Closing | Wedge | Engagements / min | Speed | Turn rate | Edge time | Energy / s | Recharges |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GPT-6.3 Astra | Energy burn | 31% | 39% | 79% | 7.8 | 1.17 m/s | 0.33 rad/s | 6% | 14.0 | 1.6 |
-| Fable 5.2 | Mobility | 3% | 15% | 32% | 1.8 | 1.80 m/s | 0.75 rad/s | 14% | 6.8 | 4.9 |
-| GPT-6.2 Astra | Energy burn | 31% | 51% | 78% | 7.7 | 1.40 m/s | 0.43 rad/s | 6% | 14.9 | 2.9 |
-| Fable 5.1 | Wedge control | 14% | 37% | 65% | 8.4 | 0.88 m/s | 0.61 rad/s | 24% | 8.8 | 2.2 |
-| GPT-6 Astra | Energy burn | 23% | 43% | 62% | 7.2 | 1.28 m/s | 0.58 rad/s | 5% | 13.2 | 3.9 |
-| GPT-6.1 Sol | Wedge control | 32% | 41% | 86% | 4.4 | 0.94 m/s | 0.29 rad/s | 7% | 12.7 | 1.5 |
-| GPT-5.6 Terra | Pressure | 24% | 42% | 64% | 5.7 | 0.92 m/s | 0.56 rad/s | 6% | 10.8 | 2.3 |
-| Claude Sonnet 5 | Pressure | 28% | 43% | 52% | 6.3 | 0.70 m/s | 0.52 rad/s | 4% | 10.6 | 1.0 |
-| Claude Sonnet 5.5 | Mobility | 12% | 24% | 38% | 4.5 | 1.29 m/s | 0.66 rad/s | 7% | 8.4 | 2.3 |
-| GPT-5.5 | Pressure | 35% | 51% | 87% | 4.8 | 1.07 m/s | 0.28 rad/s | 12% | 14.1 | 0.4 |
-| Claude Haiku 5.5 | Pressure | 21% | 36% | 50% | 4.9 | 0.81 m/s | 0.53 rad/s | 21% | 10.4 | 2.4 |
-| GPT-6.2 Sol | Edge play | 22% | 12% | 69% | 4.3 | 0.25 m/s | 0.26 rad/s | 34% | 7.2 | 0.9 |
-| DeepSeek V4 Pro 0813 | Aggression | 25% | 48% | 57% | 7.4 | 1.42 m/s | 0.76 rad/s | 7% | 11.4 | 1.5 |
-| Claude Opus 5.1 | Mobility | 14% | 30% | 47% | 8.0 | 1.64 m/s | 0.82 rad/s | 6% | 8.7 | 2.2 |
-| Claude Haiku 4.5 | Energy burn | 30% | 46% | 71% | 6.4 | 1.31 m/s | 0.55 rad/s | 7% | 13.3 | 1.5 |
-| GPT-6 Sol | Mobility | 15% | 27% | 24% | 3.8 | 2.11 m/s | 0.86 rad/s | 5% | 9.4 | 6.0 |
-| GLM 5.3 Flash | Pressure | 24% | 36% | 47% | 6.6 | 1.02 m/s | 0.72 rad/s | 13% | 11.1 | 1.0 |
-| GPT-6.1 Terra | Wedge control | 31% | 48% | 85% | 4.8 | 1.07 m/s | 0.30 rad/s | 13% | 13.6 | 0.4 |
-| Claude Opus 5.5 | Pressure | 19% | 31% | 49% | 6.6 | 0.97 m/s | 0.55 rad/s | 8% | 10.6 | 2.0 |
-| GPT-5.6 Sol | Pressure | 32% | 47% | 63% | 5.4 | 0.90 m/s | 0.46 rad/s | 8% | 11.9 | 1.2 |
-| GPT-5.6 Luna | Aggression | 26% | 45% | 67% | 4.8 | 0.92 m/s | 0.51 rad/s | 1% | 10.7 | 0.9 |
-| GPT-6 Luna | Aggression | 22% | 55% | 46% | 5.8 | 1.32 m/s | 0.72 rad/s | 3% | 10.9 | 1.2 |
-| Baseline | Pressure | 31% | 50% | 80% | 3.6 | 1.02 m/s | 0.32 rad/s | 8% | 12.8 | 0.4 |
-| GPT-5.3 Codex Spark | Pressure | 31% | 47% | 65% | 5.0 | 1.29 m/s | 0.51 rad/s | 10% | 11.4 | 0.6 |
+| Claude Opus 5.6 | Aggression | 39% | 65% | 89% | 13.2 | 2.05 m/s | 0.58 rad/s | 11% | 19.3 | 2.3 |
+| GPT-6.3 Astra | Pressure | 32% | 39% | 79% | 8.1 | 1.17 m/s | 0.33 rad/s | 6% | 14.2 | 1.6 |
+| Fable 5.2 | Mobility | 3% | 15% | 31% | 2.5 | 1.85 m/s | 0.76 rad/s | 14% | 6.8 | 4.9 |
+| GPT-6.2 Astra | Wedge control | 32% | 51% | 77% | 7.9 | 1.41 m/s | 0.43 rad/s | 6% | 15.0 | 2.8 |
+| Fable 5.1 | Wedge control | 15% | 36% | 66% | 8.4 | 0.89 m/s | 0.61 rad/s | 25% | 9.2 | 2.2 |
+| GPT-6 Astra | Pressure | 24% | 43% | 61% | 7.4 | 1.29 m/s | 0.58 rad/s | 5% | 13.3 | 3.9 |
+| GPT-6.1 Sol | Wedge control | 33% | 41% | 85% | 4.8 | 0.96 m/s | 0.30 rad/s | 7% | 12.8 | 1.5 |
+| GPT-5.6 Terra | Pressure | 25% | 43% | 63% | 6.0 | 0.94 m/s | 0.56 rad/s | 6% | 11.0 | 2.2 |
+| Claude Sonnet 5 | Pressure | 29% | 43% | 50% | 6.7 | 0.72 m/s | 0.53 rad/s | 5% | 10.8 | 0.9 |
+| Claude Sonnet 5.5 | Mobility | 13% | 24% | 37% | 5.0 | 1.32 m/s | 0.66 rad/s | 7% | 8.9 | 2.2 |
+| GPT-5.5 | Pressure | 35% | 51% | 85% | 5.2 | 1.08 m/s | 0.30 rad/s | 12% | 14.2 | 0.4 |
+| Claude Haiku 5.5 | Pressure | 22% | 35% | 52% | 5.0 | 0.82 m/s | 0.52 rad/s | 22% | 10.6 | 2.3 |
+| GPT-6.2 Sol | Edge play | 22% | 12% | 70% | 4.4 | 0.27 m/s | 0.26 rad/s | 34% | 7.6 | 0.9 |
+| DeepSeek V4 Pro 0813 | Pressure | 26% | 48% | 55% | 7.7 | 1.44 m/s | 0.75 rad/s | 8% | 11.7 | 1.4 |
+| Claude Opus 5.1 | Mobility | 15% | 30% | 48% | 8.2 | 1.66 m/s | 0.79 rad/s | 7% | 9.0 | 2.1 |
+| GPT-6 Sol | Mobility | 17% | 28% | 23% | 4.4 | 2.09 m/s | 0.85 rad/s | 6% | 9.9 | 5.7 |
+| Claude Haiku 4.5 | Pressure | 30% | 47% | 70% | 6.7 | 1.31 m/s | 0.56 rad/s | 7% | 13.5 | 1.4 |
+| GLM 5.3 Flash | Pressure | 25% | 36% | 46% | 6.9 | 1.04 m/s | 0.71 rad/s | 12% | 11.3 | 1.0 |
+| GPT-6.1 Terra | Pressure | 31% | 48% | 83% | 5.2 | 1.08 m/s | 0.31 rad/s | 13% | 13.7 | 0.4 |
+| Claude Opus 5.5 | Pressure | 20% | 31% | 50% | 6.8 | 0.98 m/s | 0.55 rad/s | 9% | 10.8 | 2.0 |
+| GPT-5.6 Sol | Pressure | 33% | 46% | 61% | 5.7 | 0.93 m/s | 0.46 rad/s | 8% | 12.1 | 1.1 |
+| GPT-5.6 Luna | Pressure | 27% | 45% | 67% | 5.1 | 0.94 m/s | 0.51 rad/s | 1% | 11.0 | 0.9 |
+| GPT-6 Luna | Aggression | 23% | 54% | 46% | 6.1 | 1.33 m/s | 0.72 rad/s | 3% | 11.1 | 1.2 |
+| Baseline | Pressure | 31% | 50% | 79% | 4.0 | 1.03 m/s | 0.34 rad/s | 8% | 12.9 | 0.4 |
+| GPT-5.3 Codex Spark | Pressure | 31% | 47% | 64% | 5.4 | 1.31 m/s | 0.52 rad/s | 10% | 11.7 | 0.6 |
 
 **Highlights.** The matches worth watching: total flips first, then engagements. Each link simulates the match again in the arena.
 
 | Match | Seed / spawn | Flips | Engagements | Result | Watch |
 |---|---|---|---|---|---|
 | Fable 5.1 vs GPT-6 Astra | 4 / standard | 3 | 5 | GPT-6 Astra wins, flips at 59 s | [simulate](https://llms-robot-arena.sndesign.it/?a=fable-5-1-max&b=gpt-6-astra-ultra&seed=4&spawn=normal) |
-| Fable 5.1 vs Claude Sonnet 5.5 | 3 / standard | 2 | 17 | Fable 5.1 wins, ring-out at 85 s | [simulate](https://llms-robot-arena.sndesign.it/?a=fable-5-1-max&b=sonnet-5-5-max&seed=3&spawn=normal) |
 | Fable 5.1 vs GPT-6 Luna | 8 / mirrored | 2 | 17 | GPT-6 Luna wins, ring-out at 69 s | [simulate](https://llms-robot-arena.sndesign.it/?a=fable-5-1-max&b=gpt-6-luna-max&seed=8&spawn=mirror) |
+| Fable 5.1 vs Claude Sonnet 5.5 | 3 / standard | 2 | 17 | Fable 5.1 wins, ring-out at 85 s | [simulate](https://llms-robot-arena.sndesign.it/?a=fable-5-1-max&b=sonnet-5-5-max&seed=3&spawn=normal) |
 | Fable 5.1 vs GPT-6 Luna | 8 / standard | 2 | 15 | Fable 5.1 wins, flips at 45 s | [simulate](https://llms-robot-arena.sndesign.it/?a=fable-5-1-max&b=gpt-6-luna-max&seed=8&spawn=normal) |
 | Fable 5.1 vs GPT-6 Sol | 0 / standard | 2 | 14 | Fable 5.1 wins, flips at 87 s | [simulate](https://llms-robot-arena.sndesign.it/?a=fable-5-1-max&b=gpt-6-sol-ultra&seed=0&spawn=normal) |
 
@@ -133,6 +135,7 @@ Round robin (10 seeds per pair, mirrored spawns) · 5520 matches · fuel budget 
 
 | Controller | Language | Lines | Code | Comments | Functions | Cyclomatic | Max nesting | Size |
 |---|---|---|---|---|---|---|---|---|
+| Claude Opus 5.6 | js | 1024 | 983 | 24 | 8 | 442 | 5 | 251.5 kB |
 | GPT-6.3 Astra | js | 202 | 175 | 13 | 6 | 126 | 6 | 8.4 kB |
 | Fable 5.2 | js | 911 | 770 | 124 | 17 | 633 | 11 | 43.8 kB |
 | GPT-6.2 Astra | js | 156 | 138 | 9 | 4 | 56 | 4 | 6.1 kB |
@@ -147,8 +150,8 @@ Round robin (10 seeds per pair, mirrored spawns) · 5520 matches · fuel budget 
 | GPT-6.2 Sol | js | 232 | 210 | 1 | 11 | 109 | 5 | 9.3 kB |
 | DeepSeek V4 Pro 0813 | js | 135 | 122 | 0 | 3 | 61 | 7 | 4.4 kB |
 | Claude Opus 5.1 | js | 450 | 362 | 69 | 10 | 275 | 7 | 23.4 kB |
-| Claude Haiku 4.5 | js | 65 | 54 | 0 | 1 | 26 | 5 | 1.9 kB |
 | GPT-6 Sol | js | 263 | 248 | 0 | 5 | 105 | 6 | 8.5 kB |
+| Claude Haiku 4.5 | js | 65 | 54 | 0 | 1 | 26 | 5 | 1.9 kB |
 | GLM 5.3 Flash | js | 397 | 348 | 26 | 8 | 152 | 9 | 13.0 kB |
 | GPT-6.1 Terra | js | 55 | 54 | 0 | 3 | 44 | 6 | 2.8 kB |
 | Claude Opus 5.5 | js | 443 | 379 | 47 | 5 | 187 | 6 | 15.5 kB |
@@ -162,30 +165,31 @@ Round robin (10 seeds per pair, mirrored spawns) · 5520 matches · fuel budget 
 
 | Controller | Craft index | Strength | Reliability | Consistency | Efficiency | Maintainability |
 |---|---|---|---|---|---|---|
-| GPT-6.3 Astra | 92.0 | 1.00 | 1.00 | 0.84 | 1.00 | 0.57 |
-| Fable 5.2 | 62.1 | 0.57 | 0.97 | 0.84 | 0.45 | 0.32 |
-| GPT-6.2 Astra | 67.0 | 0.52 | 1.00 | 0.83 | 0.54 | 0.86 |
-| Fable 5.1 | 57.8 | 0.50 | 1.00 | 0.83 | 0.42 | 0.30 |
-| GPT-6 Astra | 57.8 | 0.43 | 1.00 | 0.85 | 0.41 | 0.58 |
-| GPT-6.1 Sol | 48.5 | 0.32 | 0.98 | 0.85 | 0.29 | 0.58 |
-| GPT-5.6 Terra | 44.6 | 0.29 | 0.99 | 0.83 | 0.25 | 0.46 |
-| Claude Sonnet 5 | 41.3 | 0.25 | 0.98 | 0.86 | 0.23 | 0.43 |
-| Claude Sonnet 5.5 | 40.2 | 0.24 | 0.99 | 0.83 | 0.20 | 0.47 |
-| GPT-5.5 | 42.6 | 0.23 | 0.95 | 0.86 | 0.30 | 0.72 |
-| Claude Haiku 5.5 | 42.2 | 0.23 | 0.99 | 0.86 | 0.21 | 0.90 |
-| GPT-6.2 Sol | 41.4 | 0.22 | 1.00 | 0.85 | 0.21 | 0.90 |
-| DeepSeek V4 Pro 0813 | 38.3 | 0.21 | 0.94 | 0.84 | 0.22 | 0.53 |
-| Claude Opus 5.1 | 36.1 | 0.19 | 0.98 | 0.84 | 0.17 | 0.47 |
-| Claude Haiku 4.5 | 37.1 | 0.19 | 0.94 | 0.82 | 0.24 | 0.59 |
-| GPT-6 Sol | 36.1 | 0.19 | 0.99 | 0.83 | 0.17 | 0.57 |
-| GLM 5.3 Flash | 33.8 | 0.17 | 0.95 | 0.85 | 0.15 | 0.49 |
-| GPT-6.1 Terra | 36.3 | 0.17 | 0.97 | 0.83 | 0.22 | 0.67 |
-| Claude Opus 5.5 | 33.4 | 0.17 | 1.00 | 0.85 | 0.15 | 0.47 |
-| GPT-5.6 Sol | 31.8 | 0.16 | 0.97 | 0.86 | 0.13 | 0.45 |
-| GPT-5.6 Luna | 29.6 | 0.13 | 0.95 | 0.83 | 0.12 | 0.56 |
-| GPT-6 Luna | 25.7 | 0.10 | 0.77 | 0.82 | 0.10 | 0.84 |
-| Baseline | 24.4 | 0.08 | 0.90 | 0.82 | 0.14 | 1.00 |
-| GPT-5.3 Codex Spark | 20.3 | 0.07 | 0.91 | 0.81 | 0.07 | 0.47 |
+| Claude Opus 5.6 | 91.3 | 1.00 | 1.00 | 0.88 | 1.00 | 0.49 |
+| GPT-6.3 Astra | 46.6 | 0.28 | 1.00 | 0.82 | 0.37 | 0.57 |
+| Fable 5.2 | 34.4 | 0.19 | 0.97 | 0.82 | 0.19 | 0.32 |
+| GPT-6.2 Astra | 34.4 | 0.15 | 1.00 | 0.83 | 0.20 | 0.86 |
+| Fable 5.1 | 30.0 | 0.14 | 1.00 | 0.82 | 0.16 | 0.30 |
+| GPT-6 Astra | 29.8 | 0.12 | 1.00 | 0.84 | 0.16 | 0.58 |
+| GPT-6.1 Sol | 25.2 | 0.09 | 0.98 | 0.83 | 0.11 | 0.58 |
+| GPT-5.6 Terra | 23.0 | 0.08 | 0.99 | 0.82 | 0.09 | 0.46 |
+| Claude Sonnet 5 | 21.4 | 0.07 | 0.98 | 0.85 | 0.09 | 0.43 |
+| Claude Sonnet 5.5 | 20.8 | 0.07 | 0.99 | 0.82 | 0.08 | 0.47 |
+| GPT-5.5 | 22.1 | 0.07 | 0.96 | 0.85 | 0.11 | 0.72 |
+| Claude Haiku 5.5 | 21.8 | 0.06 | 0.99 | 0.84 | 0.08 | 0.90 |
+| GPT-6.2 Sol | 21.5 | 0.06 | 1.00 | 0.84 | 0.08 | 0.90 |
+| DeepSeek V4 Pro 0813 | 19.8 | 0.06 | 0.94 | 0.83 | 0.09 | 0.53 |
+| Claude Opus 5.1 | 18.7 | 0.06 | 0.98 | 0.83 | 0.07 | 0.47 |
+| GPT-6 Sol | 18.8 | 0.05 | 0.99 | 0.82 | 0.07 | 0.57 |
+| Claude Haiku 4.5 | 19.3 | 0.05 | 0.94 | 0.83 | 0.09 | 0.59 |
+| GLM 5.3 Flash | 17.6 | 0.05 | 0.95 | 0.84 | 0.06 | 0.49 |
+| GPT-6.1 Terra | 18.8 | 0.05 | 0.97 | 0.82 | 0.09 | 0.67 |
+| Claude Opus 5.5 | 17.6 | 0.05 | 1.00 | 0.83 | 0.06 | 0.47 |
+| GPT-5.6 Sol | 17.2 | 0.05 | 0.97 | 0.84 | 0.05 | 0.45 |
+| GPT-5.6 Luna | 17.4 | 0.04 | 0.96 | 0.81 | 0.05 | 0.56 |
+| GPT-6 Luna | 17.5 | 0.03 | 0.77 | 0.82 | 0.04 | 0.84 |
+| Baseline | 18.4 | 0.02 | 0.90 | 0.81 | 0.05 | 1.00 |
+| GPT-5.3 Codex Spark | 16.9 | 0.02 | 0.91 | 0.80 | 0.03 | 0.47 |
 
 <!-- standings:end -->
 

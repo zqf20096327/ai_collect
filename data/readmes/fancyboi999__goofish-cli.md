@@ -163,14 +163,14 @@ claude /plugin marketplace add fancyboi999/goofish-cli
 ## OpenClaw / ClawHub
 
 OpenClaw `2026.6.1` 及以上可把本仓库作为 compatible bundle 加载。已发布到
-[ClawHub](https://clawhub.ai/plugins/openclaw-goofish)，安装：
+[ClawHub](https://clawhub.ai/fancyboi999/plugins/goofish)，从 ClawHub 安装需要 OpenClaw `2026.7.1` 及以上：
 
 <!-- x-release-please-start-version -->
 ```bash
-openclaw plugins install clawhub:openclaw-goofish
+openclaw plugins install clawhub:@fancyboi999/openclaw-goofish
 
 # 登录态由用户在终端初始化，不交给 Agent 覆盖
-uvx --from goofish-cli==0.12.2 goofish auth login --qr
+uvx --from goofish-cli==0.12.5 goofish auth login --qr
 
 openclaw plugins inspect goofish --json
 openclaw gateway restart
@@ -229,7 +229,8 @@ goofish message list-chats --format json
 goofish message history <cid> --limit 20 --timeout 30 --format json
 ```
 
-`list-chats` 默认 `--watch-secs 5`，在一个已就绪的连接中补齐真人会话的最近消息页；
+`list-chats` 默认最多监听 5 秒，积压推送到齐即提前结束，再补齐真人会话的最近消息页；
+`--watch-secs N` 显式指定时监听满 N 秒，可捕捉期间出现的新会话。
 `--watch-secs 0` 关闭 WS 会话发现，结果可能遗漏 HTTP 未返回的会话。
 `--timeout` 限制摘要读取阶段。历史输出保留 `cid`、`message_id` 和毫秒时间 `created_at`，
 `--limit 0` 保留完整翻页行为，其他正数只读最近 N 条。

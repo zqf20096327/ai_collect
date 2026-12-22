@@ -25,6 +25,19 @@
 当前正式版为 **1.2.0**，安装包请前往 [GitHub Releases](https://github.com/Bai-Cute/big-blue-fish-desktop-pet/releases/latest) 下载。
 
 <p align="center">
+  <a href="https://www.bilibili.com/video/BV16USFzVEKJ/"><img src="docs/images/bigbluefish-1.2.0-trailer.jpg" width="640" alt="蓝色大肥鱼 1.2.0 宣传片《和鱼鱼约好了》冬装封面" /></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://www.bilibili.com/video/BV16USFzVEKJ/">观看 1.2.0 宣传片《和鱼鱼约好了》</a></strong>
+</p>
+
+<p align="center">
+  堆个大雪人，去灯塔看日落，晚上回家涮火锅。<br>
+  主人的心愿单明明只有三件事，鱼鱼写好的计划里，怎么有四行？
+</p>
+
+<p align="center">
   <img src="docs/images/bigbluefish-rest-transparent.png" width="38%" alt="蓝色大肥鱼休息状态" />
   <img src="docs/images/bigbluefish-speaking-transparent.png" width="58%" alt="蓝色大肥鱼吐字状态" />
 </p>
@@ -219,7 +232,7 @@ dotnet build ./code/BigBlueFish.Windows/BigBlueFish.Windows.csproj -c Release -p
 
 ## 开源许可与第三方权利信息
 
-本项目以 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 发布。鱼鱼的形象来自对 DeepSeek 的二创虚拟形象“蓝色大肥鱼”；项目使用的动画、模型、运行时、字体和数据分别来自以下项目，各自遵循其原有许可：
+本项目以 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 发布。协议原文及说明见 [MITNC 原始仓库](https://github.com/the-shop/mitnc)。鱼鱼的形象来自对 DeepSeek 的二创虚拟形象“蓝色大肥鱼”；项目使用的动画、模型、运行时、字体和数据分别来自以下项目，各自遵循其原有许可：
 
 - 角色动画：106 段透明 WebM 动画来自 [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，MIT 许可，播放素材经本项目提升至 1280×720、60 帧/秒，并保留原始分辨率与帧率的兼容素材，动作的选择与触发逻辑为本项目定制；
 - 本地模型：Qwen3.5-4B 及其衍生的 heretic 版本与 GGUF 转换，Apache-2.0 许可，模型文件由用户另行下载；

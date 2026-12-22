@@ -15,7 +15,7 @@
 
 > **Enjoying `codex go`?** Built independently by [@chongyangzhang92-hub](https://github.com/chongyangzhang92-hub) ([@sqr5u4](https://x.com/sqr5u4) on X) — free, BYOK, and no root required. If it saves you time or turns your phone into a real dev workstation, **please tap ★ Star in the top-right corner** to support the project, and **[💬 join the official X User Group](https://x.com/i/chat/group_join/g2134654169860718706/D3pmacEv3l)** to swap workflows, report bugs, and preview new builds!
 
-**Bring Codex to your phone — now across Android, native iOS (SwiftUI · `.ipa`), and native HarmonyOS NEXT (ArkTS).** Android delivers the full on-device Skydive-class virtual-screen engine (no PC, no root), Dot (full ChatGPT Dot / Muse cloud-computer companion, BYOK), and built-in self-compiling source (`codex-go-source`). **Note: iOS and HarmonyOS versions do not support virtual-screen tasks yet (`iOS 和鸿蒙版本暂不支持虚拟屏任务`)** — see the [Multi-Platform Download & Install Guide](#platforms) below for exact files and step-by-step installation.
+**Built for everyone — Skydive-grade real-time mobile voice & background virtual screens WITHOUT requiring an official ChatGPT login.** Many mobile apps claiming "strongest mobile Skydive" simply hook into ChatGPT's official login and official realtime stream — locking out everyday users without a paid ChatGPT account. `codex go` removes that barrier completely: even a lightweight model like **DeepSeek V4.1 Flash (1214)** runs live real-time voice & isolated Android virtual screens on-device (no PC, no cloud phone, no root), while also natively supporting official ChatGPT login, Claude, Gemini, Qwen, local models, **built-in free trial credit** (no concurrency limits), on-device Codex CLI, Dot cloud-computer companion, and bundled self-compiling source (`codex-go-source`). Also ships native **iOS (SwiftUI · `.ipa`)** and **HarmonyOS NEXT (ArkTS)** editions (**Note: iOS and HarmonyOS versions do not support virtual-screen tasks yet / `iOS 和鸿蒙版本暂不支持虚拟屏任务`** — see the [Multi-Platform Download & Install Guide](#platforms)).
 
 ### NEW in Build 1086: Full Mobile Skydive Experience — No ChatGPT Official Sign-In Required
 
@@ -234,7 +234,7 @@ Copy a task, save it for next time, or share the exact example. If it helped, gi
 
 After a verified top-up, use **Credit & offers → API access** to connect a compatible Chat Completions client to the same balance. [Set up a separate API key](docs/API.md#english) · [电脑和手机共用额度](docs/API.md).
 
-Chongyang (重阳) publishes codex go independently. The project is unaffiliated with OpenAI.
+codex go publishes codex go independently. The project is unaffiliated with OpenAI.
 
 **[Fast ARM64 download](https://dl.solnext.app/fast/)** · **[Direct ARM64](https://dl.solnext.app/v0.3.8/Sol-Next-v0.3.8-build.1086-arm64.apk)** · **[GitHub ARM64](https://github.com/chongyangzhang92-hub/codex-go/releases/download/v0.3.8-build.1086/Sol-Next-v0.3.8-build.1086-arm64.apk)** · **[iOS ARM64 `.ipa`](https://dl.solnext.app/v0.3.8/CodexGo-v0.3.8-build.1085-iOS.ipa)** · **[HarmonyOS NEXT (`harmonyos/`)](harmonyos/README.md)** · **[Universal APK (legacy Build 1059, manual)](https://dl.solnext.app/v0.3.8-build.1059/Sol-Next-v0.3.8-build.1059-universal.apk)** · **[v0.3.8 · Build 1086](https://github.com/chongyangzhang92-hub/codex-go/releases/tag/v0.3.8-build.1086)** · **[Obtainium · ARM64](https://solnext.app/obtainium/codex-go.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
@@ -481,7 +481,7 @@ Thank you to everyone helping build, test, and improve **codex go**! Every merge
 
 | Contributor | Role & Contributions |
 | --- | --- |
-| [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub) (重阳) | Creator & Core Maintainer |
+| [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub) (codex go) | Creator & Core Maintainer |
 | [**@Zockim**](https://github.com/Zockim) | Early Community Bug Reporter ([#7](https://github.com/chongyangzhang92-hub/codex-go/issues/7) English localization feedback) |
 | [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/codex-go/issues/11)) |
 | **Community Gamers & Testers** | Real-device **AskTao (`《问道》`)** live gameplay verification & cross-device testing |
@@ -503,6 +503,6 @@ Thank you to everyone helping build, test, and improve **codex go**! Every merge
 
 ## License and research
 
-© 2026 重阳 (Chongyang). The published codex go source code is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](LICENSE) · [Notice](NOTICE)
+© 2026 codex go. The published codex go source code is licensed under the Apache License 2.0. Use, modification, distribution and commercial use are permitted under that license. Retain applicable copyright and NOTICE statements. Third-party components and the research paper retain their own licenses. [License](LICENSE) · [Notice](NOTICE)
 
 For technical and academic questions, request access to the AES-256-GCM encrypted companion paper. [Encrypted reader](https://solnext.app/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

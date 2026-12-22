@@ -56,6 +56,10 @@ client one URL that doesn't change.
 
 **Full guide with diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).**
 
+<p align="center">
+  <img src="docs/assets/architecture/overview-animated.gif" alt="Animated Cuttle local LLM cluster architecture: AI and coding clients route through Cuttle Router (:4000), LiteLLM Proxy (:4001), and Model Controller (:8099) to local inference engines and token-gated remote node agents (:8100), backed by cluster.yaml" width="100%">
+</p>
+
 ```
 cuttled (native user service — launchd / systemd)
  ├─ router        :4000   OpenAI-compatible · model:"auto" · streaming
@@ -84,6 +88,8 @@ Setup shows what it found and asks before making changes. It can reuse a
 configured chat model or suggest a download based on the workload and machine.
 Use `--use-case coding` or `--use-case reasoning` for a new model.
 `cuttle verify` sends a real request through `auto` and reports who answered.
+Use `cuttle verify --host NAME` for proof of inference on one machine or
+`cuttle verify --all --json` for a report on every configured host.
 `cuttle connect` verifies the gateway before changing detected client settings.
 
 **Another computer still in the cupboard?** Save it now with
@@ -110,31 +116,18 @@ Open the gateway web UI anytime in your default browser with `cuttle gateway` (o
 
 ## Agent skills
 
-cuttle ships five skills — embedded in the binary — that teach a coding
-agent to install, run, and repair the cluster:
+Cuttle bundles six skills. Four work through the CLI in a client with terminal access. Setup guides installation, Admin manages a running cluster, Troubleshoot diagnoses failures and Benchmark compares routing and worker capacity.
 
-| Skill | Covers |
-|---|---|
-| `cuttle-setup` | install, first run, adding machines |
-| `cuttle-admin` | day-2 operations: loads, unloads, sweeps, routing checks |
-| `cuttle-troubleshoot` | diagnosis and recovery |
-| `cuttle-swarm` | parallel local workers: light delegate pass, or multi-file feature delivery with spec lock and cross-family review |
-| `cuttle-dream` | local consolidation of recent swarm runs into PITFALLS and skill proposals; a draft pull request is opt-in |
+`cuttle-swarm` requires a managed worker adapter. Currently Pi has one. `cuttle-dream` is an optional review of the current project's run history on a named local model. It requires no project wiki.
 
 ```bash
-cuttle skills list                              # what ships
-cuttle skills install                  # shared user skills in ~/.agents/skills
-cuttle skills install --dest <dir>     # alternative for clients without shared discovery
-cuttle install-prompt                           # the canonical setup prompt
+cuttle skills clients
+cuttle skills install --dry-run
+cuttle skills install
+cuttle skills status
 ```
 
-The setup skill is the supported way to let an agent install, join, and verify
-the cluster end to end — including the one-line worker bootstrap. The skills
-encode the ownership rules — adopt, never clobber; every config write
-validates and backs up first; a 409 is reported, never worked around.
-`cuttle install-prompt` prints the brief that points an agent at the skills
-and makes it verify the result with a real `model: "auto"` completion. Details:
-[docs/install.md#agent-skills-and-the-install-prompt](docs/install.md#agent-skills-and-the-install-prompt).
+See [client compatibility](docs/harnesses/skills.md) for discovery paths and worker requirements. The [install prompt](docs/install.md#agent-skills-and-the-install-prompt) guides a coding agent through setup.
 
 ## Supported engines
 

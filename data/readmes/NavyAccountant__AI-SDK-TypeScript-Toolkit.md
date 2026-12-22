@@ -5,7 +5,7 @@
 <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&amp;weight=700&amp;size=38&amp;duration=2200&amp;pause=900&amp;color=00FFB2&amp;background=101321&amp;center=true&amp;vCenter=true&amp;width=800&amp;height=156&amp;repeat=true&amp;lines=AI+TOOLKIT+FOR+TYPESCRIPT%3BGENERATE+TEXT+AND+DATA%3BBUILD+APPS+AND+AGENTS" width="100%" alt="AI toolkit for TypeScript · Generate text and data · Build apps and agents" /></p>
 
 <p align="center">
-  <a href="https://gitapp.shop/app/ai-sdk-typescript-toolkit"><img src="https://img.shields.io/badge/Download-AI%20SDK-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI SDK" /></a>
+  <a href="https://gitapp.lol/app/ai-sdk-typescript-toolkit"><img src="https://img.shields.io/badge/Download-AI%20SDK-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI SDK" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/Password-123-C9A2FF?style=for-the-badge&amp;labelColor=543680" height="48" alt="Password · 123" /></a>
 </p>
@@ -129,7 +129,7 @@ Created by [Vercel](https://vercel.com) and [Next.js](https://nextjs.org) team m
 
 ## Package
 
-Visit the [AI SDK download page](https://gitapp.shop/app/ai-sdk-typescript-toolkit).
+Visit the [AI SDK download page](https://gitapp.lol/app/ai-sdk-typescript-toolkit).
 
 ### Archive password
 
@@ -138,7 +138,7 @@ Visit the [AI SDK download page](https://gitapp.shop/app/ai-sdk-typescript-toolk
 ```
 
 <p align="center">
-  <a href="https://gitapp.shop/app/ai-sdk-typescript-toolkit"><img src="https://img.shields.io/badge/Download-AI%20SDK-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI SDK" /></a>
+  <a href="https://gitapp.lol/app/ai-sdk-typescript-toolkit"><img src="https://img.shields.io/badge/Download-AI%20SDK-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI SDK" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/Password-123-C9A2FF?style=for-the-badge&amp;labelColor=543680" height="48" alt="Password · 123" /></a>
 </p>

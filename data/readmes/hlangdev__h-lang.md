@@ -25,7 +25,7 @@
 `h-lang` is the repository for the **H** programming language (`.hln`).
 
 ## Key Features of H
-
+- **H is relatively stable now**
 - **Readable syntax:** `def ... end` blocks, `for ... in` loops, string interpolation, and method chaining
 - **Static typing & nil safety:** Non-nullable types by default, verified at compile time with `?`
 - **Native compilation:** Compiles ahead of time via LLVM or C (`--backend c`) to executables, `--shared`, and `--static-lib` for Linux, Windows, macOS, and FreeBSD
@@ -75,7 +75,7 @@ end
 Run it with `hlc run sample.hln` (output: `player: pos=(4, 3) len2=25 sum=15`).
 
 > [!NOTE]
-> The **H** language features, syntax, and grammar are frozen. No major features will be added, ongoing work focuses on bug fixes and improving existing features without trying to break existing codebases. AI was used throughout development of this project, mainly for Docs/Code, however everything generated is heavily audited.
+> The **H** language features, syntax, and grammar are frozen. No major features will be added, ongoing work focuses on bug fixes and improving existing features without trying to break existing codebases. AI was used throughout development of this project, mainly for Docs/Code, however everything generated is audited.
 
 ## Installing H
 

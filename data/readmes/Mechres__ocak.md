@@ -170,6 +170,8 @@ ocak inspect --models-dir ~/models
 # Will it fit? VRAM/RAM split, KV cache and the context a load gets, without loading it
 # (--ctx N, --backend vk|hip|cpu, --vram GiB to plan for another card, --json)
 ocak assess Qwen3-30B-A3B --ctx 32768
+# Before downloading: reads only the header from Hugging Face
+ocak assess unsloth/Qwen3-30B-A3B-GGUF:Q4_K_M
 
 # Generate from the command line (raw prompt, no chat template applied)
 ocak run --model ~/models/Qwen3.5-4B-Q4_K_M.gguf \
@@ -180,8 +182,8 @@ ocakd --models-dir ~/models --port 8090
 ```
 
 Then point any OpenAI-compatible client at `http://127.0.0.1:8090/v1` or open the dashboard at
-`http://127.0.0.1:8090/ui`. `ocak connect` (new after v0.14.0; build from source until the next
-release) writes the settings for coding agents:
+`http://127.0.0.1:8090/ui`. `ocak connect` (v0.15.0 and newer) writes the
+settings for coding agents:
 
 ```bash
 ocak connect claude --model Qwen3.5-4B   # Claude Code, in ./.claude/settings.local.json (--global: ~/.claude)
@@ -236,7 +238,10 @@ run `cargo build --release`.
 - **Model and feature requests:** [Model architecture & feature requests](https://github.com/Mechres/ocak/discussions/20)
 - **Benchmarks on your GPU:** [Share your GPU & ocak bench results](https://github.com/Mechres/ocak/discussions/19)
 - **Bugs:** [Issues](https://github.com/Mechres/ocak/issues), with your `ocak hw` and `ocak --version` output
+- **Pull requests:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Security problems:** report privately, see [SECURITY.md](SECURITY.md)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Release packages list the licences of the included Rust crates in
+`THIRD-PARTY-LICENSES.txt`.

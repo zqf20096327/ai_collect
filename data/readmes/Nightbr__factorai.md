@@ -8,20 +8,20 @@ Agentic Development Environment for the AI era
 
 [![site: factorai.build](https://img.shields.io/badge/site-factorai.build-FFB020?style=flat-square&labelColor=272B31)](https://factorai.build)
 [![status: alpha](https://img.shields.io/badge/status-alpha-FFB020?style=flat-square&labelColor=272B31)](https://github.com/Nightbr/factorai/releases)
-[![platform: macOS, Linux and Windows through WSL 2](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Linux%20%C2%B7%20WSL%202-3A4048?style=flat-square&labelColor=272B31)](#install)
+[![platform: macOS, Linux and Windows](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-3A4048?style=flat-square&labelColor=272B31)](#install)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nightbr/factorai/quality.yml?branch=main&style=flat-square&labelColor=272B31&color=FFB020&label=CI)](https://github.com/Nightbr/factorai/actions/workflows/quality.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-3A4048?style=flat-square&labelColor=272B31)](LICENSE)
 
-[Download](https://factorai.build/#download) · [Guide](https://factorai.build/docs/first-run) · [Roadmap](https://github.com/users/Nightbr/projects/1) · [Contributing](CONTRIBUTING.md)
+[Download](https://factorai.build/?modal=download) · [Guide](https://factorai.build/docs/first-run) · [Roadmap](https://github.com/users/Nightbr/projects/1) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 > [!NOTE]
-> **Early, and used daily by several senior engineers.** Two update channels,
-> switched in **Settings → Advanced**: **Stable** (default) gets a release once
-> alpha users have run it; **Alpha** gets every passing change on `main`, often
-> several a day. Leaving alpha never downgrades. Point factorai at work your
-> version control can recover.
+> **Early, and used daily by several senior engineers.** New installs follow
+> **Stable**, even if you downloaded an Alpha. To get prereleases, choose
+> **Settings → Advanced → Update channel → Alpha** and press **Save**.
+> Alpha can ship several times a day. Switching back to Stable never
+> downgrades. Point factorai at work your version control can recover.
 
 You stopped writing most of the code. Your editor never noticed.
 
@@ -33,8 +33,8 @@ Free, open source, community-driven: no company, no paid tier.
 
 Each session is the real `claude` or `codex` CLI in a real terminal, and keeps
 running when you look away. A dot says whether it is *working*, *waiting for
-you* or *stopped*, and a desktop notification reaches you when one waits while
-you are elsewhere.
+you* or *stopped*, and a desktop notification reaches you when one is
+blocked on your decision while you are elsewhere.
 
 ![Three sessions open as tabs, one agent mid-task in its terminal, and the sidebar's dots saying which is working, waiting or stopped](assets/images/factorai-sessions.png)
 
@@ -69,19 +69,41 @@ an agent mid-edit.
 
 ### Local and private
 
-No telemetry, no account, no server. factorai drives the CLIs you already
-logged into and never touches their credentials. A Linear key you give it goes
-to your system keychain, or to a file only you can read on a Linux system that
-has none. Closing the window kills every agent it started.
+No telemetry, no factorai account, no cloud service. factorai drives the CLIs
+you already logged into and never touches their credentials. A Linear key goes
+to Windows Credential Manager, the macOS login keychain or the Linux Secret
+Service. Linux hosts, including WSL, use a user-only file if no keychain is
+available. Closing the window kills every agent it started.
 
 ## Install
 
-Download from [factorai.build](https://factorai.build/#download) or
-[Releases](https://github.com/Nightbr/factorai/releases): `.dmg` for macOS,
-`.AppImage` for Linux (glibc 2.39+), `factorai-setup.exe` for Windows, which
-installs the Linux build into WSL 2. It updates itself and asks before
-restarting. You need [Claude Code](https://claude.com/claude-code) or
+[Download factorai](https://factorai.build/?modal=download) for macOS (`.dmg`),
+Linux (`.AppImage`, glibc 2.39+) or Windows x64. You need
+[Claude Code](https://claude.com/claude-code) or
 [Codex](https://developers.openai.com/codex/cli), already logged in.
+factorai downloads and verifies updates in the background. You choose when to restart.
+
+### Windows x64
+
+Choose `factorai_<version>_x64-setup.exe` for Windows 10 21H2 or Windows 11
+with WebView2. Native Windows debuted in `0.58.0-alpha.39`. SmartScreen may
+warn because the installer lacks a Windows publisher signature.
+
+Use a native agent executable for Windows projects. WSL is optional.
+To work with a Linux checkout, choose **Windows** in the top bar and open
+its WSL 2 distribution, or select `\\wsl.localhost\Ubuntu\home\…` when adding
+a folder. The app starts a separate window and installs its own backend in
+the distribution. Use the agent login inside that distribution.
+
+Manage [updates](https://factorai.build/docs/installation#updates) in the
+Windows workspace. Close the other factorai windows, including WSL windows,
+before clicking **Update ready**. If you used the `0.58.0` test build, run
+the official installer once to switch to a `0.58.0-alpha.N` release.
+
+**Switching from the old WSLg installer?** Quit factorai, uninstall
+**factorai (WSL 2)** and choose **No** when asked to delete your data.
+Install the native build and open the same distribution to reuse its projects.
+Older releases named `factorai-setup-<version>.exe` still use WSLg.
 
 Something look broken? See [installation](https://factorai.build/docs/installation)
 and [troubleshooting](https://factorai.build/docs/troubleshooting). Building from

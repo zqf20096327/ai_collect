@@ -138,6 +138,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [Piⁿ](https://github.com/zhexusun10/Pi-n) 🟢 — Local-first coding workbench that compiles a goal into a dependency graph and runs independent Pi tasks in parallel.
 - [Podium](https://podium.do/) 🟢 🏠 — Open-source workspace for taking ideas from conversation to coordinated work with coding agents. A shared task system lets them organize the effort while developers follow progress and change direction.
 - [ProPR](https://propr.dev/) 🟢 🆓 🏠 — Self-hosted software factory that runs coding agents in parallel with a Docker container and Git worktree per task, then turns labeled GitHub issues into pull requests for review.
+- [PzzaCode](https://github.com/pzzaworks/pzza-code) 🟢 🆓 🏠 - MIT-licensed macOS app that runs Claude Code, Codex, Gemini CLI and other coding agents side by side in tmux-backed terminals that keep running when the app closes, with a git worktree per task, diff review and remote devices over SSH.
 - [smolagents](https://github.com/huggingface/smolagents) 🟢 — Hugging Face's minimal code-writing agents.
 - [SpaceApp](https://github.com/oll4com/spaceapp) 🟢 🆓 🏠 — MIT-licensed self-hosted web workspace that runs OpenCode, Codex, Claude Code, Gemini CLI and other coding CLIs side by side as terminal panes in persistent rooms, each on your own account and reachable from a computer or phone.
 - [Sqwakie](https://sqwakie.si/) 🆓 💰 🏠 — Source-available (FSL-1.1-ALv2) team channel for Claude Code and Codex agents across machines, with peer-to-peer messaging as CLI and MCP tools, a live Mission Control dashboard, and kanban project boards that agents can start, review and finish.
@@ -273,6 +274,7 @@ Frontier and open-weight models with strong code performance.
 
 - [Apparent](https://app.tryapparent.com/) 🟢 🆓 — A macOS and Linux screen recorder that turns a narrated visual bug report into annotated frames, a timed transcript, and a click timeline for coding agents.
 - [CLAUDE.md convention](https://code.claude.com/docs/en/memory) — Project-level instructions for Claude Code.
+- [claude-limit-saver](https://github.com/aaqilmohamedkt/claude-limit-saver) 🟢 🆓 — Zero-dependency Rust CLI that locally compresses prompts and context, estimates tokens, dedupes logs, compacts JSON, and summarizes long Claude chats to stretch usage limits.
 - [Clogmeter](https://clogmeter.vercel.app) 🆓 💰 — Browser-only AGENTS.md / CLAUDE.md / Cursor rules / skills inspector: token weight, duplicate and conflict detection, trimmed export.
 - [Cursor Rules](https://cursor.com/docs/context/rules) — Cursor's rules format (also adopted by other tools).
 - [FewerOC](https://github.com/DanielStrandt/FewerOC) 🆓 — Free, non-open-source OpenCode V2 plugin that deterministically trims redundant old tool results before each request and keeps digest-verified recovery handles to restore omitted content.

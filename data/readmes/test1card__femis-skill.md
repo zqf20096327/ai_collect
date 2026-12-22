@@ -1,324 +1,157 @@
-# FEMis — an Agent Skill for FEM/CAE (structural · thermal · CFD · EM · multiphysics, across many solvers)
+# FEMis — A practical CAE playbook for engineers and AI coding agents
 
 <p align="center">
-  <img src="assets/brand/femis-readme-hero.png" alt="FEMis — FEM claim governance" width="100%">
+  <img src="assets/brand/femis-readme-hero.png" alt="FEMis — Practical CAE playbook for engineers and AI agents" width="100%">
 </p>
 
-> **FEMis** is an open-source, text-portable **Agent Skill** for **finite-element analysis (FEA / FEM) and CAE
-> governance**: mesh-independence (GCI), verification & validation (V&V), and a precise headless-vs-human automation
-> contract across **Ansys, Abaqus, MSC / Simcenter Nastran, OpenFOAM, COMSOL, LS-DYNA, Simcenter and Thermal Desktop**.
-> It is a **governance / decision layer, not a solver driver**. The entrypoint `SKILL.md` is plain instruction text and
-> the calculators are dependency-free Python. It is tested primarily under **Claude Code** and **OpenAI Codex**; other
-> agents can use it by loading the same text and scripts — see [Using with other agents](#using-with-other-agents).
+> Start with a STEP assembly, a solver model, or existing results. **FEMis** (*FEM* + *Themis*, Θέμις)
+> guides your agent through material assignments, boundary conditions, modeling choices, and verification.
+> It pairs solver-specific field notes with small, tested Python calculators. You choose the physical
+> assumptions and make the engineering decision. Your existing CLI, API, or MCP runs the solver — and
+> your host or driver enforces any execution sandbox and exposes raw run evidence.
 
-**The name.** *FEMis* = **FEM** (finite-element method) + **Themis** (Greek Θέμις), the goddess of justice who holds
-the scales. Fitting for a skill that weighs the numerical evidence before any engineering claim is called **VERIFIED**.
+---
 
-<!-- Machine-readable skill metadata for AI agents and search engines. Canonical manifest: skills_index.json -->
-```yaml
-name: femis
-kind: Agent Skill — CAE/FEM governance & V&V layer (text-portable)
-tested_agents: [Claude Code, OpenAI Codex]
-portable_to: [opencode, Gemini CLI, GLM/Z.ai, Kimi, any LLM agent that loads instructions]
-entrypoint: SKILL.md
-purpose: Turn an AI coding agent into a disciplined FEM/CAE analyst that governs engineering claims.
-when_to_use:
-  - finite-element (FEM / FEA) and CAE analysis; element / solver / unit selection
-  - mesh-independence / Grid Convergence Index (GCI); verification & validation (V&V) and UQ
-  - headless / batch solving; parsing .rst / .rth / .op2 / .f06 results
-  - deciding what an agent may run headless vs what requires human engineering judgment
-not_for: [driving solvers (pair with an executor), pure CAD modeling, closed-form hand calcs]
-pair_with: [PyMAPDL, PyMechanical, PyFluent, Abaqus, OpenFOAM, MSC/Simcenter Nastran, COMSOL, OASiS, CAE MCP]
-physics: [structural, thermal, CFD, electromagnetics, vibro-acoustics/NVH, multibody, multiphysics, fracture, fatigue, composites, buckling, explicit-dynamics]
-manifests: [skills_index.json, references_index.json, agents/openai.yaml]
-license: Apache-2.0
-repo: https://github.com/test1card/femis-skill
-```
+## How you actually use it
 
-An open **Agent Skill** (`SKILL.md` + `references/` + `scripts/`) that turns an AI coding agent into a disciplined
-finite-element analyst. It encodes the full CAE workflow — idealization → meshing → connections →
-solve controls → convergence → mesh independence → V&V — plus the **headless/batch automation and result-parsing
-gotchas** that usually cost hours to rediscover.
+Connect your solver CLI, API, or MCP server, load `femis`, and work from a real engineering task instead
+of repeating the same setup and verification instructions every session:
 
-For the current verification boundary, see [`EVIDENCE.md`](EVIDENCE.md). It distinguishes tested calculators and
-metadata checks from sourced guidance, partial provenance tags, live A/B evidence, and unproven executor integration.
-For concrete behavior, see [`examples/`](examples/) for runnable GCI and units examples plus a single-mesh claim
-refusal template.
+> *"Ansys MAPDL MCP is connected, `$femis` is loaded, here is `cryostat.step`. Let's check part materials
+> and boundary conditions, defeature fasteners, run a steady thermal + radiation solve, and verify the
+> shield temperatures."*
 
-Beyond textbook methodology it adds two things. First, a precise **agent-headless-vs-human contract**: what an
-automation agent may run unattended, and what a person still has to do in the GUI. Second, selected
-confidence-tagged failure-mode recipes — for example, headless thermal-contact settings that pass the solve and
-return a wrong answer. Provenance tagging is currently partial, strongest in execution-sensitive automation
-recipes; untagged reference guidance should be treated as source-backed notes, not author-executed evidence.
+[`SKILL.md`](SKILL.md) routes the agent by situation (*new assembly*, *modifying an existing model*, or
+*reviewing existing results*) through five practical steps:
 
-**How it fits.** femis is the *methodology / decision layer*, not a solver driver. Pair it with an executor (PyMAPDL,
-PyMechanical, PyFluent, a driver skill, or an Ansys / Abaqus / OpenFOAM MCP server). femis governs that executor: it
-guides and audits the idealization, element, mesh, and connection choices, enforces the execution-mode gates and
-V&V, and uses the headless-vs-human contract to separate what the executor may run unattended from what needs a
-person. The judgment calls (load basis, contact type, defeature scope, allowables, release acceptance) stay with a qualified
-engineer. It is the brain; the executor is the hands.
+1. **Before the first solve — materials, BCs & defeaturing table** — lists assembly parts with two separate
+   sources (*what it is made of* from drawing/engineer vs *property table & range* from handbook/NIST)
+   against what is actually assigned in the model, flags unresolved choices ordered by QoI impact, and
+   checks actual tagged faces, normals, areas, and load integrals against independent targets before launch.
+   On subsequent iterations, it summarizes only what changed and which checks need repeating.
+2. **Smoke test & visual checkpoints** — runs a minimal analytical check (1 element / 2 faces) and reads
+   back echoed solver options when authoring a new deck template, BC syntax, wrapper, or extractor. Drops
+   labeled renders/plots directly in chat for risky spots (part/material map, defeatured regions, BC/contact
+   faces, thin-wall meshes, solved contours); if rendering is unavailable, it shares extracted numeric
+   summaries and notes the limitation.
+3. **Five checks before relying on a result** — consistent units & 1g mass (`scripts/units_check.py`),
+   global force/moment/heat/mass balance (`ΣF_applied + ΣR ≈ 0` — exit code 0 proves nothing), fixed-location
+   QoI (no singular peaks, no *"N elements away"*), discretization uncertainty (`scripts/gci.py --abs-tol 0.2 --json`
+   with an independently justified `--formal-order` or 4th grid for `PASS`), and an independent physical
+   sanity check.
+4. **Compact run note & independent review (optional)** — keeps a short run note beside the calculation
+   (objective, agreed choices, sources, changes, QoI ± uncertainty or grid sensitivity). Before marking a
+   critical claim **QUALIFIED**, use a fresh read-only reviewer thread that sees only the requirement, deck,
+   raw outputs, and calculator results (never the executor's chat rationale); if subagents are unavailable,
+   do not role-play a reviewer in the same context — rely on deterministic calculators and state the omission.
+5. **Clear two-state status language** — every reported quantity is labeled **DIAGNOSTIC** (setup check,
+   defect, open conflict, or incomplete evidence) or **QUALIFIED** (fit for the stated purpose after all
+   five checks: either an absolute-accuracy claim with `gci.py PASS` / reference bound, or a comparison
+   claim with reported `grid_span_abs`, fixed-mesh sensitivity, and decision margin — never claiming
+   `h → 0` accuracy without GCI or a reference). A qualified engineer always owns load basis, material
+   choices, idealization, allowables, baseline overwrites, and final design release.
 
-It covers **structural / mechanical, thermal, CFD/fluids, electromagnetics, vibro-acoustics/NVH, multibody,
-coupled multiphysics, and the failure & durability disciplines** (fracture, fatigue, composites, buckling,
-crash/explicit dynamics). The methodology is **solver-agnostic**; worked depth is in Ansys (Mechanical/MAPDL, Fluent,
-CFX), Siemens Simcenter (3D, Nastran, STAR-CCM+, TMG) and Ansys Thermal Desktop (SINDA/FLUINT), with breadth +
-a cross-solver map for **Abaqus, LS-DYNA, MSC Nastran, COMSOL, OpenFOAM, SU2, CalculiX, Code_Aster** and more.
-It also includes the **optimization / calibration / model-updating** layer (optiSLang, DesignXplorer,
-PyMAPDL+SciPy, HEEDS/SHERPA, Simcenter & TMG Correlation, Nastran SOL 200) incl. **transient T(t) curve
-calibration**, a **V&V/UQ** layer (ASME V&V 10/20/40, NAFEMS), and — importantly — a precise
-**agent-can/can't + headless-vs-human contract** so it's unambiguous what an automation agent runs headless
-versus what a person must do in the GUI.
+---
 
-## Why it exists
+## Quick install
 
-Most FEA errors happen in pre-processing — wrong units, a mesh that's too coarse, the wrong contact, a missing
-constraint — and the solver still reports exit code 0, so they slip through. FEMis enforces **5 hard engineering rules**
-and a two-state status model (**DIAGNOSTIC** vs **VERIFIED**): it won't quote a bare single-mesh number, it converges
-the quantity of interest instead of a singular peak, it checks equilibrium and residual history rather than exit code,
-and for physical assumptions (load case, allowable, contact type, defeaturing) it asks a human instead of guessing.
-It also defines a **fail-closed solver MCP contract** (zero `exec()`/`eval()`, strict path-jail, APDL `/SYS` denylist,
-real `.rth`/`.rst` parsing, deterministic `PASS`/`FAIL` validators). The eval set (`evals/prompts.json`) records the
-expected behavior; CI checks the set's structure — schema, valid statuses, and that every referenced file exists — and
-`scripts/live_eval.py` runs a skill-on vs skill-off A/B to measure the actual change (`evals/RESULTS.md`).
-
-## What's inside
-
-```
-SKILL.md                 # lean router: DIAGNOSTIC/VERIFIED model, 5 hard rules, fail-closed MCP contract, domain router, triage
-EVIDENCE.md              # what is verified, sourced, and not yet proven
-CHANGELOG.md             # release notes
-SECURITY.md              # private reporting guidance for unsafe automation/security issues
-CODE_OF_CONDUCT.md       # community conduct expectations
-README_ASSETS.md         # brand asset inventory and GitHub social-preview guidance
-assets/brand/            # README hero, logo, mark, and social-preview PNG assets
-references/
-  # — sourcing & coverage —
-  claims-validation.md            # sourcing map for router claims (claim -> source -> source-backed/qualified verdict)
-  provenance-coverage.md          # generated coverage table for confidence tags across references/*.md
-  # — core workflow —
-  meshing-convergence.md          # element tech, quality metrics, mesh independence (GCI/ZZ-SPR), p-/hp-refinement, DWR, singularities
-  material-modeling.md            # constitutive models (plasticity/creep/hyperelastic/composite/damage), data sources, calibration
-  solver-numerics.md              # equation/eigen solvers, nonlinear, time integration (implicit/explicit), parallelism, diagnostics
-  mechanical-connections.md       # contact types/formulations, mortar/Nitsche, RBE2 vs RBE3, bolts (VDI 2230)/welds (hot-spot)/joints
-  thermal-contact-resistance.md   # TCR/TCC physics, value tables, cryo, correlations
-  thermal-and-coupling.md         # transient thermal, radiation, phase change, spacecraft/vacuum, ECSS correlation, coupling
-  dynamics-nvh-acoustics.md       # modal/harmonic/random/shock, NVH, vibro-acoustics, rotordynamics, flutter
-  cfd.md                          # turbulence (+UQ), y+/near-wall, CFD meshing, discretization, multiphase, compressible, CHT/FSI
-  # — failure & durability disciplines —
-  fracture-mechanics.md           # LEFM/EPFM, K/J extraction, crack-tip mesh, contour-integral vs VCCT/XFEM/CZM/SMART, FCG
-  fatigue-durability.md           # S-N / ε-N, notch & mean-stress, rainflow/Miner, multiaxial critical-plane, spectral, TMF, FKM
-  composites-analysis.md          # progressive damage (Hashin/Puck/LaRC), crack-band regularization, delamination, sandwich, draping
-  plasticity-inelastic-assessment.md # shakedown/ratcheting/Bree, limit-load, ASME VIII-2 elastic-plastic, stress linearization, springback
-  buckling-stability.md           # LBA vs GNA-GNIA vs GMNIA, knockdown factors, imperfection seeding, post-buckling, stiffened panels
-  explicit-dynamics-impact.md     # when explicit, contact for explicit, erosion, hourglass, mass-scaling, Lagrangian/SPH/ALE/CEL, blast/drop/ballistic
-  # — additional physics —
-  electromagnetics.md             # CEM by frequency regime, FEM-vs-MoM/FDTD, edge elements, ports/radiation BCs, machines/antenna/RF
-  acoustics-fem.md                # duct acoustics, mufflers, absorption, infinite elements vs PML, acoustics-FEM mistakes
-  coupled-process-simulation.md   # battery/fuel-cell, additive manufacturing, welding, curing, molding, casting/forming process coupling
-  ml-surrogates-and-rom.md        # data-driven ROM (POD/DMD/operator-inference), GP/PCE/neural-operator/PINN surrogates, digital twins
-  # — overview, optimization, V&V —
-  specialized-analyses.md         # overview/router to failure disciplines + submodeling, hyperelastic, cyclic symmetry, creep, DOE/topology
-  advanced-methods.md             # substructuring/CMS/ROM, multibody, optimization/topology, loads & BC catalog
-  optimization-calibration.md     # optimizer/calibration tool map (PyAEDT/OSS too); transient-T(t) calibration; objective gate
-  topology-optimization.md        # SIMP/RAMP density methods, filtering & min-length-scale, manufacturing/AM constraints, level-set/lattice
-  vv-uq.md                        # V&V/UQ, credibility scales, ASME V&V 10/20/40, ECSS, SPDM, Bayesian calibration, NAFEMS, governance
-  software-landscape.md           # popular CAE tools (+Physics-AI): use/license/headless/formats + which-tool-for-which-job
-  # — automation & platform —
-  agent-automation-boundary.md    # per-operation agent-headless vs human-GUI contract across every platform
-  platform-commands.md            # MAPDL / Mechanical / Nastran / NX-Open / OpenTD cheat-sheet
-  pymechanical-headless.md        # PyMechanical/Workbench headless gotchas
-  ansys-thermal-contact-pitfalls.md # headless fix for thermally-inert structural contacts (CONTA174 KEYOPT(1))
-  driving-live-sessions.md        # driving live solver sessions: inspect→step→re-inspect, debug-on-failure
-  comsol.md                       # COMSOL automation: JPype/Java API, .mph offline introspection, batch
-scripts/
-  gci.py                          # Grid Convergence Index (mesh/time-step independence) calculator
-  yplus.py                        # y+ first-cell-height estimator for wall-bounded CFD meshing
-  units_check.py                  # consistent-units + 1g mass sanity check (catches wrong-system density)
-  rainflow.py                     # ASTM E1049 rainflow cycle counting + Palmgren-Miner damage
-  mac.py                          # Modal Assurance Criterion + COMAC (auto/cross-MAC, complex modes, mode pairing)
-  hourglass_check.py              # explicit-dynamics energy-quality gate (hourglass % / energy balance / KE-IE)
-  provenance_coverage.py          # generate/check references/provenance-coverage.md
-  run_skill_evals.py              # validate the activation/behavior eval set + score live agent responses, including numeric checks when present
-  live_eval.py                    # optional live A/B harness (skill-on vs skill-off) — measures behavior change
-  run_manifest_template.json      # per-solve traceability manifest (NAFEMS R0033)
-examples/
-  gci-known-values/               # runnable GCI example with checked numeric output
-  units-density-corruption/       # runnable density/unit-system warning example
-  single-mesh-claim-refusal/      # governance example for refusing a single-mesh peak claim
-evals/
-  prompts.json                    # 23 adversarial activation/behavior eval cases (expected refs, mode, refuse/claim/escalate; one numeric GCI case)
-  RESULTS.md                      # measured skill-on vs skill-off A/B results (live behavior-change evidence)
-skills_index.json                 # master machine-readable manifest (router, references, scripts, evals)
-references_index.json             # machine-readable index of references/ (file → title)
-tests/
-  test_examples.py                # keeps examples runnable and expected outputs synchronized
-  test_scripts.py                 # 70 pytest calculator tests across the 6 helper scripts (known-good values + error paths)
-  test_eval_scoring.py            # scorer regression tests, including numeric ground-truth matching
-  test_provenance_coverage.py     # keeps provenance coverage table generated from references/*.md
-  test_skill_metadata.py          # validates SKILL.md YAML frontmatter and required discovery metadata
-.github/workflows/
-  ci.yml                          # CI: pytest + script self-tests + eval-set validation + source-hygiene gate (placeholders/caches/links/banned-domains/TOCs), Python 3.10-3.13
-```
-
-Progressive disclosure: `SKILL.md` stays lean (a routing layer); the agent loads a `references/` file only when
-that topic is in play.
-
-The `scripts/` are covered by 70 calculator test functions in `tests/test_scripts.py` (87 collected pytest items
-total across all test modules), covering calculators, examples, `SKILL.md` metadata, the eval scorer, and the
-provenance coverage table. CI runs the suite across Python 3.10–3.13, so the runnable calculators, examples, skill
-entrypoint, eval harness, and evidence dashboard stay checked.
-
-Current evidence boundaries: pytest covers the calculators, metadata, and eval harness; it does **not** prove that
-every governance instruction is followed by every agent. `evals/prompts.json` is mostly an activation/behavior suite;
-it now includes one numeric GCI ground-truth case, but it is not a full engineering benchmark set. `evals/RESULTS.md`
-is a single-family live A/B snapshot, not a portability certificate.
-
-## Recommended Agentic CAE Workflow
-
-`femis` is designed to sit at the top of an agentic CAE stack as the **governance layer**. It works best when
-paired with solver executors, geometry/mesh tools, and post-processing scripts.
-
-A robust workflow looks like this:
-
-1. **Intake / requirements** — define the objective, quantity of interest, load cases, constraints, materials,
-   environment, acceptance criteria, solver, and consequence level.
-   *Human-owned decisions:* load basis, allowables, design code, idealization, and final design acceptance.
-
-2. **Governance / status discipline** — use `femis` to classify every run as **DIAGNOSTIC** (setup/debug check; never
-   quoted as an engineering result) or **VERIFIED** (all 5 hard engineering rules satisfied).
-
-3. **Geometry and meshing** — use the appropriate geometry/meshing tool (FreeCAD, Gmsh, PyPrimeMesh,
-   PyMechanical, or a commercial meshing API). `femis` governs mesh adequacy; it is not itself a mesher.
-
-4. **Solver execution** — pair with a fail-closed executor/MCP that runs models (zero `exec()`/`eval()`, strict
-   path-jail, APDL `/SYS` denylist, real binary result parsing), for example:
-   - [OASiS](https://github.com/Hereon-InstituteMS/OASiS)
-   - PyMAPDL / PyMechanical / PyFluent
-   - Abaqus Python or `noGUI`
-   - OpenFOAM scripts or MCPs
-   - COMSOL batch / API workflows
-   - Nastran + pyNastran
-   - PyAEDT for electromagnetics
-   - internal CAE driver skills or MCP servers
-
-   The executor runs the solve. `femis` governs the claim.
-
-5. **Verification** — run units, mass, reaction/balance, residual-history convergence, singularity, and discretization
-   checks. For final/critical VERIFIED conclusions, require a 3-grid GCI study (`r >= 1.3`, `0 < R < R_crit`, non-degenerate
-   asymptotic check via `scripts/gci.py`).
-
-6. **Post-processing & minimal trace** — extract only the quantities of interest and a minimal trace (solver version,
-   launch command, input/result SHA-256, QoI ± error band — 4-line header or compact `run_manifest.json`). Do not
-   paste full solver logs into the agent context.
-
-7. **V&V / credibility review** — state validation evidence, uncertainty, applicability limits, model-form
-   risk, and the weakest credibility factor.
-
-8. **Human engineering decision** — the agent prepares the verified evidence; a qualified engineer owns final
-   design acceptance.
-
-This separation is intentional: solver executors run models; `femis` decides whether the resulting numbers
-are **DIAGNOSTIC** checks or **VERIFIED** engineering evidence.
-
-### Pairing With OASiS
-
-[OASiS](https://github.com/Hereon-InstituteMS/OASiS) is a natural companion for open-source FEM execution.
-It is an MCP server for multiple FEM backends; `femis` sits above that layer and governs claim quality,
-convergence evidence, provenance, and human-judgment boundaries. **Use OASiS to execute; use `femis` to
-decide what may be claimed** — one recommended executor, not a blessed default.
-
-## Install
-
-This repository **is** the skill: `SKILL.md` lives at the repo root, with `references/` and `scripts/`
-beside it. Install it by placing the repo contents into a directory named `femis` under a `skills/`
-folder, so the path ends up `…/skills/femis/SKILL.md`.
-
-**Personal (all projects):** copy the repo contents into `~/.claude/skills/femis/` (macOS/Linux) or
-`%USERPROFILE%\.claude\skills\femis\` (Windows), with `SKILL.md` at that folder's root.
-
-**Project-scoped:** copy the repo contents into `./.claude/skills/femis/` (again with `SKILL.md` at
-that folder's root).
-
-**Pin a version** for reproducibility — install from a known tag or commit so an analysis always runs
-against a fixed revision of the methodology (after cloning a published copy: `git -C <skill-dir> checkout <tag-or-sha>`).
-
-Or **clone it directly** into the skill path — note the repo is `femis-skill` but the skill folder is
-`femis`:
+Clone into your project's skill directory, keeping `SKILL.md`, `references/`, `scripts/`, and `examples/` together:
 
 ```bash
-# personal (all projects)
-git clone https://github.com/test1card/femis-skill ~/.claude/skills/femis
-# project-scoped
+# OpenAI Codex (invoke with $femis)
+git clone https://github.com/test1card/femis-skill .agents/skills/femis
+
+# Claude Code (invoke with /femis; personal install: ~/.claude/skills/femis)
 git clone https://github.com/test1card/femis-skill .claude/skills/femis
 ```
 
-Then pin a revision for reproducibility: `git -C <skill-dir> checkout <tag-or-sha>`. See
-[`PRE-PUBLISH.md`](PRE-PUBLISH.md) for the publishing checklist (the repo must be created and pushed first).
+For reproducible runs, record the exact commit SHA (`git -C <skill-dir> rev-parse HEAD`) and pin it with
+`git -C <skill-dir> checkout <sha>`.
 
-Under Claude Code, the skill activates automatically when the agent's task matches the `description` in `SKILL.md` (e.g. "run a
-transient thermal solve", "calibrate a cooldown curve", "mesh-independence study", ".rth parse"). No manual
-invocation needed.
+**Other agents (opencode, Gemini CLI, Cursor, Kimi, GLM/Z.ai, custom harnesses):** `femis` is plain Markdown
+plus zero-dependency Python 3.10+ stdlib calculators (only the optional `scripts/live_eval.py` Anthropic
+runner requires an external SDK). Load `SKILL.md` as instructions, open files from `references/` on demand
+(indexed in `references_index.json`), and invoke `scripts/*.py` directly. Live behavior has only been
+exercised on a subset of hosts; treat untested hosts as compatible in principle, not certified.
 
-> Layout note: a bare skill is just the `femis/` folder (with `SKILL.md` at its root) dropped into a
-> `skills/` directory. To distribute it as an installable Claude Code **plugin** (`/plugin` + a marketplace
-> listing), wrap it with a `.claude-plugin/plugin.json`.
+**30-second smoke prompt** (start a new session with `$femis` or `/femis`):
 
-## Using with other agents
+> *Assess mesh independence for a finite element simulation with `(h, peak K)` of `(1, 305.20)`, `(2, 306.10)`,
+> `(4, 308.50)`. Run the bundled GCI calculator and explain the verdict.*
 
-FEMis is text-portable to any agent that can read instructions and (optionally) run Python, but live behavior has
-only been exercised on a small set of hosts. Treat untested hosts as compatible in principle, not certified:
+Expected result: the agent invokes `scripts/gci.py`, reports **WARN** (exit `3`), and keeps the claim **DIAGNOSTIC**.
 
-- **`SKILL.md`** is the router / system prompt — plain Markdown. Prepend it to the system prompt or context of
-  **OpenAI Codex, opencode, Gemini CLI, GLM / Z.ai, Kimi, Cursor, Continue,** etc.
-- **`references/`** load on demand — have the agent open the file `SKILL.md` names for a topic; `references_index.json`
-  lists every file + title for programmatic lookup.
-- **`scripts/`** are dependency-free **Python 3.10+ stdlib** calculators (GCI, y+, units, rainflow, MAC/COMAC,
-  hourglass) — call them from any tool, no SDK required.
-- **`agents/openai.yaml`** mirrors the `SKILL.md` frontmatter for OpenAI Codex-style hosts; **`skills_index.json`**
-  is the canonical machine-readable manifest for discovery.
+---
 
-The Claude Code plugin packaging (`.claude-plugin/plugin.json`, `/plugin` install) is just one convenience
-wrapper — not a requirement.
+## Pairing with CAE MCP servers, APIs & batch drivers
 
-## Scope
+`femis` does not run solvers itself. Pair it with whichever CLI, API, or MCP server matches your stack
+(check each server's actual capability scope — CAD vs solve vs post — and enforce host isolation per
+[`references/driving-live-sessions.md`](references/driving-live-sessions.md)):
 
-**Use for:** static / modal / buckling / nonlinear structural; steady & transient thermal & radiation; **CFD**
-(RANS/LES, conjugate heat transfer); **vibro-acoustics / NVH**; **electromagnetics** (machines, antenna/RF);
-**multibody**; coupled multiphysics (thermo-mechanical, FSI) and **coupled process simulation** (AM, welding,
-curing, battery/fuel-cell); **failure & durability** (fracture, fatigue, composites, crash/explicit-dynamics);
-contact & thermal contact resistance; bolted/welded/rigid connections; meshing & GCI; substructuring / ROM and
-**ML-surrogates / data-driven ROM / digital twins**; headless/batch solving and result parsing; optimization,
-calibration / inverse parameter ID & model updating; V&V/UQ; cryogenic / vacuum / spacecraft thermal.
+| Ecosystem | Public MCP servers & scriptable drivers | Typical capability scope |
+|---|---|---|
+| **Ansys** | Official Apache-2.0 MCPs: [`ansys/pymapdl-mcp`](https://github.com/ansys/pymapdl-mcp), [`ansys/pymechanical-mcp`](https://github.com/ansys/pymechanical-mcp), [`ansys/pyfluent-mcp`](https://github.com/ansys/pyfluent-mcp); PyMAPDL / PyMechanical / PyFluent / PyAEDT / PyDPF; batch (`ansys -b`, `fluent -g`) | Pre, solve & post (note PyMAPDL/PyMechanical MCPs can execute Python — sandbox at the host) |
+| **Siemens NX & Simcenter** | Community MCPs: [`DreamEnding/NX_MCP`](https://github.com/DreamEnding/NX_MCP), [`skyf0l/siemens-nx-mcp`](https://github.com/skyf0l/siemens-nx-mcp), [`RHerAle/starccm-mcp`](https://github.com/RHerAle/starccm-mcp), [`SometingGBBB/Simcenter-Amesim-MCP`](https://github.com/SometingGBBB/Simcenter-Amesim-MCP); Simcenter Nastran (`nastran`) & NXOpen journals | Varies by repo: NX MCPs target CAD/STEP; STAR-CCM+ / Amesim MCPs target their solvers; Simcenter 3D `.sim` often needs a GUI-seeded template |
+| **CAD & Open-Source CAE** | Community CAD MCPs: [`neka-nat/freecad-mcp`](https://github.com/neka-nat/freecad-mcp), [`sandraschi/freecad-mcp`](https://github.com/sandraschi/freecad-mcp); CLI/API stack: Gmsh, CalculiX, Elmer, OpenFOAM, FEniCSx, Code_Aster, ParaView (`pvbatch`) | FreeCAD MCP for STEP inspection & defeaturing; Linux-native batch meshing, solving & post |
+| **Other commercial solvers** | Abaqus (`abaqus cae noGUI=` / `odbAccess`), COMSOL (`comsol batch` / JPype), Thermal Desktop (`OpenTD`), LS-DYNA, MSC Nastran | Pre, solve & post via native CLI/API |
 
-**Not for:** pure CAD modeling, or problems better served by a closed-form hand calc.
+*Listing third-party MCP repositories is interoperability guidance, not an end-to-end certification or
+security endorsement. For academic PDE stacks (`FEniCSx`, `deal.II`, `NGSolve`, `4C`, `FEBio`, `Kratos`,
+`DUNE-fem`, `scikit-fem`, `SPARTA`), note [`open-PASO/openPASO`](https://github.com/open-PASO/openPASO)
+bundles its own MCP server and verification layer.*
 
-## Provenance & honesty
+---
 
-Some headless/automation recipes are tagged by confidence: `[AUTHOR-VERIFIED]` (run on a real model), `[DOCS-ONLY]`
-(from documentation, not executed here), `[VERIFIED-web]` / `[NEEDS-HW-TEST]` (vendor-documented; reproduce on
-your licensed install before relying on it in a VERIFIED run). Coverage is not yet uniform across the
-reference set; see `references/provenance-coverage.md`. Treat any non-`[AUTHOR-VERIFIED]` or untagged automation
-recipe as a hypothesis and run a DIAGNOSTIC reproducer first.
+## Try the deterministic GCI calculator (no solver required)
 
-The short version is:
+Python 3.10+ stdlib only. Arguments are `(h, f)` pairs, finest grid first:
 
-| Layer | Current evidence |
+```bash
+# Uncorroborated 3-grid check -> WARN (exit code 3: 3-grid AR algebraically reduces to |f1/f2|)
+python scripts/gci.py 1 305.20 2 306.10 4 308.50
+
+# Corroborated check with formal order, scale-invariant --abs-tol (K vs °C), and --json -> PASS (exit 0)
+python scripts/gci.py 1 100.1 2 100.4 4 101.6 --formal-order 2 --abs-tol 0.2 --json
+```
+
+Only a corroborated **PASS** exits `0` (`INCONCLUSIVE` = `1`, `REJECT`/`FAIL` = `2`, `WARN`/`MARGINAL` = `3`).
+
+---
+
+## What's inside
+
+| Component | Purpose |
 |---|---|
-| Helper scripts and small examples | Author-tested in CI with known values and error paths. |
-| Router claims | Source-backed in `references/claims-validation.md`; not an independent audit certificate. |
-| Reference corpus | Cited guidance with partial provenance tags; 7/31 files currently tagged. |
-| Agent behavior | One Claude-family live A/B snapshot plus structural eval cases. |
-| Executor pairing | Documented, but not yet demonstrated end-to-end in this repo. |
+| [`SKILL.md`](SKILL.md) | Lean playbook router: 3 entry situations, pre-solve material/BC/defeature table, run-note template, 5 checks before relying on a result, visual checkpoints, failure triage. |
+| `references/` ([`references_index.json`](references_index.json)) | **30** domain & solver field-note files loaded on demand (structural/nonlinear, thermal/cryo/radiation, CFD, EM, acoustics/NVH, fracture, fatigue, composites, plasticity, buckling, explicit/crash, coupled processes, topology opt, calibration, ROM/surrogates, V&V/UQ, solver landscape, live/MCP sessions) + generated [`references/provenance-coverage.md`](references/provenance-coverage.md). |
+| `scripts/` | **6** stdlib engineering calculators (`gci.py`, `yplus.py`, `units_check.py`, `rainflow.py`, `mac.py`, `hourglass_check.py`), `scripts/run_manifest_template.json`, provenance & eval helpers — covered by **82** calculator test functions in `tests/test_scripts.py` (CI on Python 3.10–3.13). |
+| [`examples/`](examples/) | Two runnable calculator examples (`gci-known-values`, `units-density-corruption`) and one text refusal template (`single-mesh-claim-refusal`). |
+| [`evals/`](evals/) | **23** frozen offline decision/routing cases (`evals/prompts.json`), neutral JSON scorer (`scripts/run_skill_evals.py`), and opt-in paired runner (`scripts/live_eval.py`). |
+| Manifests | `skills_index.json`, `references_index.json`, `agents/openai.yaml`, `.claude-plugin/plugin.json`. |
 
-For the full boundary, see [`EVIDENCE.md`](EVIDENCE.md).
+- **Scope:** static, modal, buckling, nonlinear, contact, thermal/cryogenic/vacuum, CFD/CHT, EM, vibro-acoustics/NVH,
+  multibody, failure/durability, coupled processes, optimization/calibration, ROM/surrogates, V&V/UQ.
+- **Not for:** pure CAD modeling or problems better served by a closed-form hand calculation.
 
-## License
+---
 
-Apache-2.0 — see [LICENSE](LICENSE). Engineering values quoted are textbook orders-of-magnitude; verify against
-your own materials and standards.
+## Evidence & honesty
 
-## Contributing
+| Layer | Current status |
+|---|---|
+| Calculators & examples | Automated CI tests (`82` calculator test functions + example/metadata/eval tests) on Python 3.10–3.13. |
+| Router claims | Selected claims mapped in [`references/claims-validation.md`](references/claims-validation.md): 39 `SOURCE-BACKED` and 14 `QUALIFIED` (not an independent audit certificate). |
+| Reference provenance | Partial confidence tagging (`[AUTHOR-VERIFIED]`, `[DOCS-ONLY]`, `[VERIFIED-web]`, `[NEEDS-HW-TEST]`); **7/30** guidance files tagged ([`references/provenance-coverage.md`](references/provenance-coverage.md)). Smoke-test untagged automation recipes on your own install first. |
+| Measured agent uplift | Not yet proven end-to-end on a 3D multi-solver benchmark; [`evals/RESULTS.md`](evals/RESULTS.md) records historical text trials and a frozen offline rubric. |
 
-Issues and PRs welcome — especially additional `[AUTHOR-VERIFIED]` headless recipes and platform gotchas. Keep
-`SKILL.md` a lean router; put depth in `references/`. Follow the skill-authoring conventions in
-Anthropic's [Agent Skills best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
+Full boundaries and open gaps are documented in [`EVIDENCE.md`](EVIDENCE.md).
+
+---
+
+## License & contributing
+
+Apache-2.0 — see [`LICENSE`](LICENSE). Engineering values in references are textbook orders of magnitude; verify
+against your own materials, codes, and solver manuals. Issues and PRs are welcome (see [`CONTRIBUTING.md`](CONTRIBUTING.md)),
+especially `[AUTHOR-VERIFIED]` MCP/headless recipes and real solver failure notes. Keep `SKILL.md` lean and put
+depth in `references/`.

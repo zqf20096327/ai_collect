@@ -9,7 +9,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/hasitpbhatt/awesome-ai-apps?style=for-the-badge&logo=git&logoColor=white&color=0EA5E9">
 </p>
 
-**Total: 164 AI apps across 11 categories**
+**Total: 167 AI apps across 11 categories**
 
 ## Contents
 
@@ -130,6 +130,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[CapCut](https://www.capcut.com/)**: Popular AI video editor with auto-captions and effects.
 - **[D-ID](https://www.d-id.com/)**: Creates realistic AI presenters and avatar videos via API.
 - **[Descript](https://www.descript.com/)**: Edit video by editing the transcript, with AI audio cleanup.
+- **[Everygen](https://everygen.ai/)**: Makes AI videos and images with models like Seedance, Kling and Wan, on the web or from Claude and ChatGPT over MCP.
 - **[GetYouTubeTranscript](https://getyoutubetranscript.com)**: Gets the transcript of any YouTube video, with AI summaries, translation and chat.
 - **[Google Veo](https://deepmind.google/technologies/veo/)**: Google's cinematic video generation with native audio.
 - **[HeyGen](https://www.heygen.com/)**: AI avatar video generation with voice cloning and multi-language support.
@@ -170,6 +171,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 
 - **[Beautiful.ai](https://www.beautiful.ai/)**: AI presentation design that auto-formats slides as you build.
 - **[DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/)**: Free, source-available (PolyForm Shield) Rust design app. Opens and saves .fig files, runs your coding agent on the file, and ships an MCP server.
+- **[Dutify Hub](https://hub.dutify.ai/)**: AI notetaker that records meetings from a desktop or phone app, with an optional on-device mode.
 - **[Fathom](https://fathom.video/)**: Free AI notetaker that joins Zoom/Meet/Teams and summarizes.
 - **[Fireflies.ai](https://fireflies.ai/)**: AI notetaker across video-conferencing platforms.
 - **[Frank AI Researcher](https://www.hifrank.ai/)**: Voice-first tool that runs AI-moderated voice interviews with a team's own customers, in 50+ languages.
@@ -194,6 +196,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Activepieces](https://www.activepieces.com/)**: Open-source AI workflow builder across 1000+ apps.
 - **[Agent QA](https://github.com/vostride/agent-qa)**: AI QA agent for natural-language web and mobile tests with persistent test memory.
 - **[Browser Use](https://browser-use.com/)**: Open-source AI agents that control real browsers.
+- **[BulkPublish](https://www.bulkpublish.com/)**: Social media tool that drafts, schedules and publishes posts across 15 social networks, with a hosted MCP server for AI assistants.
 - **[Dify](https://dify.ai/)**: Open-source LLM app platform with visual workflows and RAG.
 - **[FirstSales](https://firstsales.io/)**: AI SDR that finds B2B leads, verifies their email addresses, drafts a personal email per prospect, and sends from warmed mailboxes.
 - **[Flatzer](https://flatzer.com/en)**: AI agent for small businesses that answers customers on the website, WhatsApp and Telegram, books appointments and hands the conversation to a person when needed.

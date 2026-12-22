@@ -200,6 +200,7 @@ How do you learn data science? By doing data science, of course! Okay, okay - th
 - [Train LLM From Scratch](https://github.com/FareedKhan-dev/train-llm-from-scratch) - A straightforward method for training your LLM, from downloading data to generating text.
 
 - [AgentFEM Simulation-to-Surrogate Mini-Lab](https://haoming-luo.github.io/agentfem/examples/simulation_to_surrogate/) - Compare raw and physics-informed features in a NumPy regression exercise using ten finite-element cases and a held-out split.
+- [The Data Science Journey](https://github.com/Kanakbaghel/The_Data_Science_Journey) - An open-source learning hub with structured notes, cheat sheets, and curated tutorials covering Python, SQL, Machine Learning algorithms, NLP, Business Analytics, and GenAI.
 
 ### Free Courses
 **[`^        back to top        ^`](#awesome-data-science)**
@@ -1023,7 +1024,4 @@ Below are some Social Media links. Connect with other data scientists!
 | [Greg Reda](https://x.com/gjreda)  | Working @ _GrubHub_ about data and pandas |
 | [Gregory Piatetsky](https://x.com/kdnuggets) |  KDnuggets President, Analytics/Big Data/Data Mining/Data Science expert, KDD & SIGKDD co-founder, was Chief Scientist at 2 startups, part-time philosopher. |
 | [Hadley Wickham](https://x.com/hadleywickham) |  Chief Scientist at RStudio, and an Adjunct Professor of Statistics at the University of Auckland, Stanford University, and Rice University. |
-| [Hakan Kardas](https://x.com/hakan_kardes) | Data Scientist |
-| [Hilary Mason](https://x.com/hmason) | Data Scientist in Residence at @accel. |
-| [Jeff Hammerbacher](https://x.com/hackingdata)  | ReTweeting about data science |
-| [John Myles White](https://x.com/johnmyleswhite)  | Scientist at F
+| [Hakan Kardas](https://x.com/hakan

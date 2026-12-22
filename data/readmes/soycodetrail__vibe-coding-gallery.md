@@ -8,19 +8,20 @@
 
 > 精选全球爆火的 AI 辅助开发作品——好玩、实用、灵感满满
 >
-> 隶属于 **豆码涌现学习站（BeanCode Emergence）** — 面向青少儿与终身学习者的 AI 教育生态（AI 素养筑基 + AI 编程 / AI 创作 / AI 办公三大实战方向）。
+> 隶属于 **豆码涌现（BeanCode Emergence）** — 面向青少儿与终身学习者的 AI 教育生态（AI 素养筑基 + AI 编程 / AI 创作 / AI 办公三大实战方向）。
 >
 > **快捷直达**：[主站模块](https://soycodetrail.top/vibe-coding) · [在线浏览（可搜索筛选）](https://soycodetrail.github.io/vibe-coding-gallery/) · [豆码涌现全站](https://soycodetrail.top) · [推荐资源](CONTRIBUTING.md)
 >
 > **关注我们**：小红书「豆奶与程序猫」 · 微信 `beancode2665` · [B站](https://search.bilibili.com/upuser?keyword=%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB) · [抖音](https://www.douyin.com/search/%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB?type=user) · [GitHub @soycodetrail](https://github.com/soycodetrail)
 >
-> 最近同步：`2026-12-18 04:02:25 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
+> 最近同步：`2026-12-18 04:02:25 UTC`（由脚本自动同步自 豆码涌现（BeanCode Emergence））
 
-## 系列展示站（豆码涌现学习站（BeanCode Emergence） · 更多精选内容）
+## 系列展示站（豆码涌现（BeanCode Emergence） · 更多精选内容）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块](https://soycodetrail.top/dsh-plugins) · [在线浏览](https://soycodetrail.github.io/deepseek-harness-plugins/)
 - [AI 技能工坊](https://github.com/soycodetrail/ai-skills-workshop) · [主站模块](https://soycodetrail.top/skills) · [在线浏览](https://soycodetrail.github.io/ai-skills-workshop/)
 - [开源书籍宝库](https://github.com/soycodetrail/ai-books-treasury) · [主站模块](https://soycodetrail.top/books) · [在线浏览](https://soycodetrail.github.io/ai-books-treasury/)
+- [AI 视频工具与 Skill](https://github.com/soycodetrail/ai-video-tools-and-skills) · [主站模块](https://soycodetrail.top/ai-video) · [在线浏览](https://soycodetrail.github.io/ai-video-tools-and-skills/)
 
 <a id="内容导航" name="内容导航"></a>
 
@@ -1040,6 +1041,4 @@
   标签：Python / Recommender / LLM
 - [rocketride-server](https://github.com/rocketride-org/rocketride-server) — RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in  
   标签：Python / agent-framework / agent-harness / agent-orchestration
-- [Rook for Agent Assurance - 验证 Agent 到底改了什么而不是说了什么的测试 CLI](https://www.testmuai.com/agent-assurance) — TestMu AI 出品的 Agent 测试 CLI：读代码或 PRD 自动生成功能与对抗场景（提示注入、工具滥用，映射 OWASP 与 MITRE ATLAS），跑真实 Agent 后按文件、API 与工具调用的实际副作用判定通过与否，无法验证的结果单独列出而非算作通过。Product Hunt 2026-12-03 日榜 #2（429 票）。  
-  标签：PH日榜#2 / 429票 / Agent测试 / OWASP
-- [Rover (Retriever AI) - 把任意网站变成 AI 智能体](https://rtrvr.ai) — 浏览器智能体产品：一句指令即可跨全网与你已登录的站点自动完成抓取、填表、发帖等任务。已自
+- [Rook for Agent Assurance - 验证 Agent 到底改了什么而不是说了什么的测试 CLI](https://www.testmuai.com/agent-assurance) — TestMu AI 出品的 Agent 测试 CLI：读代码或 PRD 自动生成功能与对抗场景（提示注入、工具滥用，映射 OWASP 与 MITRE ATLAS），跑真实 Agent 后按文件、API 与工具调用的实际副作用判定通过与否，无法验证的结果单独列出而非算作通过。Pr

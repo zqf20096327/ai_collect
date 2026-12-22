@@ -286,8 +286,140 @@ The gate (`scripts/permission-gate-hook.ts`) is **opt-in** – an extra layer of
 - **You want extra protection** (a new or third-party agent, a shared host, you want to confirm sensitive commands with a Telegram button) – install the gate and configure the policy file as described below.
 - **You don't** – skip the gate. The channel works fully on ordinary Claude Code hooks (the agent's own PreToolUse hooks, `settings.json`); there are no Allow / Deny cards in Telegram.
 - **To remove an installed gate** – delete the `PreToolUse` entry with marker `dashi-permission-gate-hook` from the agent's `settings.json` and restart the channel.
+- **After a change of the webhook port or of the plugin's path** – run `install-hooks.sh` again with `--permission-gate`. A run without that flag keeps the installed gate entry exactly as it is, with the webhook address and the script path it was installed with. Until it is reinstalled, the gate cannot reach the plugin and denies every call the policy sends for confirmation.
 
 Everything below applies only if you installed the gate.
+
+### Claude Code's own dialogs in Telegram (the `PermissionRequest` hook)
+
+Even in `bypassPermissions` mode Claude Code sometimes raises a permission dialog itself – it has built-in safety checks. The dialog shows in the terminal, the owner in Telegram does not see it, and the agent waits until somebody answers.
+
+The hook `scripts/permission-request-hook.ts` sends such a dialog to the owner's private chat: the same message the gate uses, «Нужно твоё разрешение» with the buttons «Разрешить» and «Отклонить». The press is the answer to the dialog.
+
+How it differs from the gate above: the hook **asks nothing of its own**. It fires only where Claude Code was going to ask anyway. Whatever runs without a question today keeps running without a question.
+
+**Switch on** (both steps):
+
+1. In the plugin config set `permission_gate.enabled = true`. The wait for an answer is `permission_gate.timeout_ms`.
+2. Register the hook in the agent's `settings.json`:
+
+```bash
+bash plugin/scripts/install-hooks.sh \
+  --settings /path/to/agent/settings.json \
+  --chat-id <your Telegram id> \
+  --webhook-url http://127.0.0.1:8093/hooks/agent \
+  --permission-request
+```
+
+`settings.json` gets this entry (the token is not written – the hook reads `TELEGRAM_WEBHOOK_TOKEN` from the session's environment):
+
+```json
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "marker": "dashi-permission-request-hook",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "TELEGRAM_WEBHOOK_URL='http://127.0.0.1:8093' PERMISSION_REQUEST_TIMEOUT_MS='300000' bun '/path/to/plugin/scripts/permission-request-hook.ts'",
+            "timeout": 320
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+`timeout` (seconds) is deliberately above the wait: the hook answers with a deny before Claude Code would stop it. Another wait – the flag `--permission-request-timeout-ms` together with `--permission-request` (milliseconds, digits only); the plugin never waits longer than `permission_gate.timeout_ms`. A later run of `install-hooks.sh` without flags (`update.sh` does one) keeps the entry.
+
+**Switch off:** `install-hooks.sh` with the same arguments and `--no-permission-request` (or delete the entry with marker `dashi-permission-request-hook` by hand). If you only switch off `permission_gate.enabled` and leave the entry, the hook answers every dialog with a deny.
+
+**Restart.** Yes, once: the new plugin code and the new `settings.json` entry are picked up when the channel session starts.
+
+**The message:** the title «Нужно твоё разрешение», one sentence of what will happen («Агент хочет выполнить команду.»; a tool with no sentence of its own is named), the agent's own words ("Со слов агента" – nobody checked them), the working directory, a separate line with the remaining arguments (for example `dangerouslyDisableSandbox=true`), then in a code block the exact command, the file with its new content (Write) or the change (Edit), or the whole input of any other tool, the reason when one was given, and as the last line the wait: «Без ответа 5 минут – не выполняю.». The buttons are in one row: «Разрешить» (green) and «Отклонить» (red). Invisible characters show as `[U+202E]`. A long text is cut in the message, the message says so, and the full text arrives as a file. If the file cannot be delivered or the text is longer than 100,000 characters, the agent gets a deny and no buttons are shown.
+
+**Secrets** are replaced with their kind and length, for example `[скрыто: 40 знаков]`, in the message and in the file; the message says that a part is hidden. Commit hashes and other long strings look like secrets too. If the name of the program or more than half of the call is hidden, there is nothing to judge: no message is sent, the agent gets a deny with an explanation.
+
+**Safety:**
+
+- Only a press on «Разрешить» by the owner (`permission_gate.allowed_user_ids`), in that same private chat and on that same message, allows.
+- Plugin not running, an error, an unreadable answer, the wait is over – always a deny. The agent gets the deny text and carries on; the Telegram message is marked «Истёк».
+- A second press or a button on an old message changes nothing; the press takes the buttons off a closed message, also after a plugin restart. While the message is still being sent, a press answers «Подожди секунду». Two requests at once are two messages, each decided on its own.
+- There is no "always allow": the hook writes no rules.
+- Residual risk: the hook does not verify who answers on the local port. A program of the same user on the same host could answer instead of the plugin; it could read the token and edit the settings anyway.
+
+**Limits:**
+
+- When the dialog is answered in the terminal, Claude Code stops the hook, the hook withdraws the request, and the message is marked «Закрыт». This works when the hook receives an ordinary stop signal (`SIGTERM`, `SIGINT`, `SIGHUP`). If the process is killed without a signal, or Claude Code does not stop the hook, the message keeps its buttons until the wait is over; a press on it starts nothing beyond the decision already taken in the terminal.
+- The `PermissionRequest` event does not fire in headless mode (`claude -p`) – there are no dialogs there.
+- The event carries no reason for the dialog, so such a message has no «Причина» line.
+- Dialogs for which Claude Code sends no event do not reach Telegram through this hook. The screen watchdog catches them, see the next section.
+
+**Check on your Claude Code version.** The event's behaviour depends on the version. In a test session with its own settings directory (`CLAUDE_CONFIG_DIR`), add a `PermissionRequest` hook with the command `cat >> /path/to/probe.jsonl`, start `claude --permission-mode bypassPermissions` in an empty project and ask it to write a file into that project's `.claude/` or `.git/` directory. If the dialog appears and `probe.jsonl` gets a line, the event fires; the line shows all of its fields.
+
+### Dialogs on the session's screen: the watchdog and the buttons (`dialogs`)
+
+Not every question Claude Code asks has an event. Folder trust, the bypass-mode warning, the model picker, the list of conversations show up only on the screen. The session stands and waits while Telegram is silent.
+
+**The watchdog** reads the session's screen every 5 seconds. When a dialog is there and no message with buttons covers it in Telegram, the owner gets one message:
+
+- **a known menu** – «Сессия ждёт выбора», one line with the question and one button per option. A menu that can be closed without a change also has the red button «Закрыть без изменений» and the line «Без ответа 5 минут закрою, ничего не меняя.»;
+- **any other dialog** – after 20 seconds: «Сессия ждёт ответа на экране», the text of the screen (secrets hidden) and the `/keys` keypad. Options are never guessed from the text.
+
+While a question message (AskUserQuestion) or a permission message (the gate, the `PermissionRequest` hook) is waiting, the watchdog stays silent: that message is the question. No series: one message per dialog, and a short reminder only when the same dialog still blocks the session after 10 minutes and after 1 hour. On top of that there is a cap of 6 screen-text messages an hour.
+
+One more case: the session works but no hook event arrives for 2 minutes – one message «события от неё не приходят» (at most once an hour). It usually means the hooks are not registered.
+
+**Which menus arrive as buttons** (the table in `plugin/src/dialogs/detector.ts`, checked against the screens of Claude Code 2.1.354):
+
+| Dialog | What the owner sees | With no answer |
+|---|---|---|
+| Model picker (`/model`) | «Какую модель включить», buttons with the names, the current one marked «(сейчас)» | closed without a change after 5 minutes |
+| Effort picker (`/effort`) | «Насколько глубоко думать над задачами», buttons low … max | closed without a change after 5 minutes |
+| Conversation list (`/resume`) | «Какой разговор продолжить», buttons with the titles | closed without a change after 5 minutes |
+| Folder trust | «Доверять ли этой папке», the path, «Нет, выйти» / «Да, доверяю этой папке», the line «Источник: экран сессии» | nothing is pressed; reminders at 10 minutes and 1 hour |
+| Bypass-mode warning | «Включить ли режим без подтверждений», «Нет, выйти» / «Да, принимаю» | nothing is pressed; reminders |
+| Permission prompt | its own message «Нужно твоё разрешение» (the `PermissionRequest` hook); without the hook, the screen text and the keypad | denied when the hook times out |
+| Everything else (`/permissions`, MCP server approval, limits, login) | the screen text and the keypad | nothing is pressed; reminders |
+
+The model and effort choice is confirmed with Enter, which in these menus also saves the choice for new sessions; the message says so after the choice.
+
+**How a press is applied.** This way and no other:
+
+1. the press comes from a user in `allowed_user_ids`, in their own private chat, on the very message that is open now;
+2. a press counts once;
+3. the screen is read again and must show the same dialog (the same fingerprint: pane, kind of dialog, options). Otherwise – «Уже неактуально» and not a single key;
+4. arrows move the cursor to the option, the screen is read once more, the cursor must be on that option – only then one Enter.
+
+A dialog that grants something (folder trust, bypass mode) asks for a second press «Да, выбрать» and is never pressed by the plugin itself, on a timeout either.
+
+**Text that looks like a dialog.** A web page or a file can print an exact copy of a dialog. Such text never becomes buttons: a dialog replaces the input box and is the last block of the screen under a full-width rule, while tool output sits above the input box and is indented. Trust dialogs are accepted only on an empty screen (before the session starts, when nothing can print yet), pickers only right under their own command (`❯ /model`). Whatever does not match the table whole goes out as text with the keypad, and the owner reads the screen.
+
+**Switch on.** In the plugin's `config.json`:
+
+```json
+{
+  "dialogs": {
+    "watchdog": { "enabled": true },
+    "relay": { "enabled": true }
+  }
+}
+```
+
+`watchdog` is the watchdog, `relay` is the buttons for known menus (it does nothing without the watchdog). Other keys: `watchdog.after_ms` (20000), `watchdog.poll_ms` (5000), `relay.after_ms` (3000), `picker_timeout_ms` (300000). Messages go to the owner's private chat: the first id of `owner_chat_ids` (or `allowed_user_ids`) that is also in `allowed_user_ids`. The screen is read from the same tmux pane `/keys` presses into.
+
+**Is a restart needed.** Yes, one: the config and the plugin code are read when the channel starts. There are no new hooks; the agent's `settings.json` does not change.
+
+**Switch off:** `dialogs.watchdog.enabled = false` (or remove the block) and restart.
+
+**Limits:**
+
+- Dialogs before the session starts (folder trust, bypass mode) are seen only when the plugin is already running. The plugin is started by the Claude Code session itself, so it is not there yet on the very first screen: these dialogs are still handled by the start script (`scripts/confirm-startup-screen.sh`) or the settings. The buttons for them work only when such a dialog comes up while the plugin is already running.
+- The menu table is tied to the look of the 2.1.354 screens. After a Claude Code update an unfamiliar menu arrives as text with the keypad, not as buttons.
+- Not checked on a live session: whether a digit alone confirms a choice (so digits are not used), the MCP server approval screen (so text and keypad only), arrow movement in the conversation list (when the cursor does not land on the option, Enter is not pressed).
+- The «More models» row of the model picker is not offered as a button.
 
 ### Secret-path allowlist for the permission gate (`DASHI_SECRET_PATH_ALLOWLIST`)
 
@@ -351,6 +483,7 @@ The full, authoritative list lives in the code: `plugin/src/commands/oob.ts` (`h
 | `/reset force` | Resets the session. With a pane resolvable it types Claude Code's own `/clear` into the session (fresh context); otherwise it relays the reset signal. Bare `/reset` only re-asks for confirmation. | `/reset force` — wipe context and start clean. |
 | `/new force` | Starts a "new session". Claude Code has no separate new-session primitive, so this is the same `/clear` action as `/reset force`. Bare `/new` only re-asks. | `/new force` |
 | `/mirror on\|off\|status` | Toggles the terminal mirror (section 6) at runtime — no plugin restart. `status` (or bare `/mirror`) prints enabled/off, message_id, last-poll age, last error. | `/mirror on` · `/mirror off` · `/mirror status` |
+| `/live on\|off` | Live message: the agent's steps in Russian as one silent message that folds into one line ([`plugin/docs/live-progress.md`](plugin/docs/live-progress.md)). It replaces the terminal mirror: one chat runs one of the two. Bare `/live` shows the state. The command exists only when the config has a `live_progress` block. | `/live off` · `/live on` |
 | `/keys` | Opens a one-tap inline-button keypad of **whitelisted** keystrokes in the agent's tmux pane — the way you **answer a native Claude Code dialog** from Telegram. One tap = one key into the session; the panel isn't consumed (tap repeatedly across a multi-step dialog). Includes `⌫ backspace` and `🧹 clear`. | `/keys`, then tap a button. The easy way to answer a dialog. |
 | `/cc <command>` | Passes a command through to **Claude Code's own slash commands** by typing it into the session (`/compact`, `/model`, `/context`, custom skills, …). Narrow charset — no shell metacharacters, can't compose a shell command. | `/cc compact` · `/cc model opus` · `/cc context` |
 
@@ -472,13 +605,52 @@ When the agent needs the bytes, it calls the `download_attachment(file_id, chat_
 
 ### Voice → transcription
 
-`maybeTranscribeVoice` (`src/telegram/media.ts`) transcribes via **Groq Whisper** (an OpenAI-compatible endpoint):
+The bot turns a voice message into text, and the agent reads it like a normal message. A Whisper model does the recognition. **The audio itself is sent to the service you choose for recognition.** The recommended service is Loore; Groq is the alternative.
 
-- **What to use:** the `GROQ_API_KEY` variable. The model is `config.voice.model` (a working pick: `whisper-large-v3-turbo`), the language is `config.voice.language` (e.g. `ru`).
-- Endpoint: `POST https://api.groq.com/openai/v1/audio/transcriptions`, `response_format=text`.
-- Hard cap 25 MB (Groq's limit), checked against Telegram metadata **before** downloading.
-- Telegram serves voice as `.oga` (Ogg/Opus) — Groq rejects that extension, so the file is renamed to `.ogg` before upload.
-- The key is redacted from any error messages. Exceptions are not propagated — the descriptor always carries a status.
+#### Loore (recommended): step by step
+
+1. Sign up: <https://loore.ai/register>.
+2. Open <https://app.loore.ai/cabinet/management-keys>, press «Создать ключ» (create key) and choose **«Ключ агента»** (agent key), not «Главный ключ» (main key). The key begins with `loore_live_` and is shown **once** – copy it right away. Tip: make a separate key for the bot and give it a spending limit.
+3. Open the plugin's env file – the `channel.env` that holds the bot token (after `./install.sh` it is `~/.claude/channels/<agent-name>/channel.env`) – and add one line without quotes or spaces:
+
+   ```bash
+   LOORE_API_KEY=loore_live_your_key
+   ```
+
+   The key gives access to your coins: do not send it to the bot in a chat and do not commit it to git.
+4. Restart the bot. Linux: `sudo systemctl restart channel-<agent-name>`. macOS: `launchctl kickstart -k gui/$(id -u)/com.dashi-plugin.channel-<agent-name>`. If you launch it by hand, stop it and start it again after reloading the env file.
+5. Check: send the bot a voice message saying «repeat word for word what I said». The agent should repeat your words.
+
+**Models and prices.** Coins are spent from your Loore balance per **started** minute, and only when text comes back (silence is free):
+
+| Model | `voice.model` in `config.json` | Price |
+|---|---|---|
+| Whisper Large V3 Turbo (default) | `whisper-large-v3-turbo` or `fast` | 1 coin per started minute |
+| Whisper Large V3 | `whisper-large-v3` or `accurate` | 2 coins per started minute |
+
+Limits: a file up to 25 MB, a recording up to 30 minutes. The language comes from `voice.language` (default `ru`) and is sent only when it is two letters.
+
+**If it fails.** The agent sees `transcription_status="failed"` and the reason in `transcription_error`: the key is wrong or revoked, not enough coins (top up at Loore), the key has no right to this tool, too many requests, the service is temporarily unavailable. The bot does not retry by itself (so you are not charged twice), never confirms a paid call for you and never sends the audio to the other service. A management key (`loore_mgmt_…`) cannot transcribe – you need the agent key.
+
+#### Groq (alternative)
+
+If Groq is already set up, change nothing: with only `GROQ_API_KEY` everything works as before. The model is `voice.model` (`whisper-large-v3-turbo`), the language is `voice.language`, the request goes to `POST https://api.groq.com/openai/v1/audio/transcriptions`.
+
+#### Which service is used
+
+`voice.provider` in `config.json`:
+
+- `auto` (default) – Loore when `LOORE_API_KEY` is set; otherwise Groq when `GROQ_API_KEY` is set;
+- `loore` or `groq` – that service only;
+- `none` – transcription is off.
+
+If both keys are set and you want Groq, put `"voice": { "provider": "groq" }` into `config.json`.
+
+#### What else the plugin does (`src/telegram/media.ts`)
+
+- The size is checked against Telegram metadata **before** downloading.
+- Telegram serves voice as `.oga` (Ogg/Opus); the file is renamed to `.ogg` before upload.
+- Keys are cut out of error messages and logs and are not passed to per-chat sessions. Exceptions are not propagated – the descriptor always carries a status.
 
 The result in the prompt:
 
@@ -486,7 +658,7 @@ The result in the prompt:
 <media kind="voice" mime="audio/ogg" duration_sec="5" transcript="hi operator" transcription_status="ok" />
 ```
 
-Without `GROQ_API_KEY` → `transcription_status="missing_key"` (no error — Claude decides whether to ask you to enable it).
+Without a suitable key → `transcription_status="missing_key"` (no error – Claude decides whether to ask you to enable it).
 
 ---
 
@@ -537,7 +709,7 @@ Defence is layered — several independent barriers:
 
 **Anti-spoof addressing** (`src/telegram/addressing.ts`). In groups the bot reacts only to an explicit @mention or a reply-to one of its own messages (validated by `is_bot` + username). `mention_allowlist` further restricts who may summon the bot at all. An empty allowlist = no one. Forged reply metadata does not bypass the check.
 
-**Secret redaction** (`src/safety/redact.ts`). Before sending, and in the mirror, the following are masked: the Telegram bot token, Groq/OpenAI/GitHub PAT/Resend/Slack keys, Firebase private_key/client_email, `Bearer …`, query-string tokens (`?token=`, `&api_key=`), IPv4 (middle octets), secret paths (`secrets/***`), the Supabase host, and any long token (≥24 chars). Masking is idempotent.
+**Secret redaction** (`src/safety/redact.ts`). Before sending, and in the mirror, the following are masked: the Telegram bot token, Loore/Groq/OpenAI/GitHub PAT/Resend/Slack keys, Firebase private_key/client_email, `Bearer …`, query-string tokens (`?token=`, `&api_key=`), IPv4 (middle octets), secret paths (`secrets/***`), the Supabase host, and any long token (≥24 chars). Masking is idempotent.
 
 **Path traversal** (`src/security/paths.ts`). `resolveInsideWorkspace()` canonicalizes the path via `realpathSync` (resolving symlinks) and requires the file to live inside the workspace — otherwise a user-facing error without a stack trace. A 50 MB cap per attachment.
 
@@ -592,7 +764,7 @@ cd dashi-plugin-claude-code/plugin && bun install
 # 4. config + token
 cp ../examples/channel.env.example ~/.claude-lab/myagent/secrets/channel.env
 chmod 600 ~/.claude-lab/myagent/secrets/channel.env
-$EDITOR ~/.claude-lab/myagent/secrets/channel.env   # TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USER_IDS, GROQ_API_KEY
+$EDITOR ~/.claude-lab/myagent/secrets/channel.env   # TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USER_IDS, LOORE_API_KEY (voice messages, see section 7)
 
 # 5. Launch (production variant — Claude Code hosts the runtime)
 set -a; . ~/.claude-lab/myagent/secrets/channel.env; set +a

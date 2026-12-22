@@ -48,26 +48,37 @@ Experiments demonstrate that explicit layer modeling substantially improves both
 # Table of Contents📖
 1. [TriLayer Datasets📚](https://github.com/KyujinHan/DBL-Diffusion#trilayer-dataset)
 2. [Conda🤖](https://github.com/KyujinHan/DBL-Diffusion#conda)
-3. [Training🤗](https://github.com/KyujinHan/DBL-Diffusion#training)
-4. [Inference🌊](https://github.com/KyujinHan/DBL-Diffusion#inference)
+3. [Inference🌊](https://github.com/KyujinHan/DBL-Diffusion#inference)
+4. [Training🤗](https://github.com/KyujinHan/DBL-Diffusion#training)
 5. [ComfyUI🌠](https://github.com/KyujinHan/DBL-Diffusion#comfyui)
 6. [BibTex](https://github.com/KyujinHan/DBL-Diffusion#comfyui)
 
   
 # TriLayer Dataset📚
-![](./images/dataset.jpg)   
-To support learning layered representations that capture both object appearance and object-induced visual effects, **🔥TriLayer🔥** provides aligned composite, background, and foreground videos for each sample. The composite video contains the original scene with the object present. The foreground video and its alpha matte capture both opaque object regions and semi-transparent effects such as shadows and reflections. The background video contains neither the object nor its associated effects, serving as a clean reference for decomposition and as the input for layered object insertion. Although each sample contains three aligned videos, these are not independent layers; the composite is physically formed by alpha-compositing the foreground layer onto the background. Each sample additionally provides the object name and a VLM-generated caption describing its appearance and associated effects, which serve as conditioning signals for both **DBL-Insert** and **DBL-Decompose**. The dataset contains 3,908 video triplets spanning diverse objects, motions, environments, and lighting conditions.
-  
-```python
-(To be continue...)
-```  
-  
+| ![](./images/dataset.jpg) | 
+|:--:| 
+| *🔥TriLayer🔥 provides aligned composite, background, and foreground videos for each sample.* |
+
+The composite video contains the original scene with the object present. The foreground video and its alpha matte capture both opaque object regions and semi-transparent effects such as shadows and reflections. The background video contains neither the object nor its associated effects, serving as a clean reference for decomposition and as the input for layered object insertion. Although each sample contains three aligned videos, these are not independent layers; the composite is physically formed by alpha-compositing the foreground layer onto the background. The dataset contains **3,908 video triplets** spanning diverse objects, motions, environments, and lighting conditions.
+
+```
+# TriLayer file structure (recommendation)
+(TODO)
+```
+
+| Dataset | **Link🤗** | Number of videos | Frames | Resolution | Public |
+| --- | --- | --- | --- | --- | --- |
+| **TriLayer** | **[kyujinpy/TriLayer-RGBA🤗](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA)** | 3,908 | 81 | 480 x 832 | ❌(TODO) |
+| **VLD-Benchmark** | **[kyujinpy/VLD-Benchmark🤗](https://huggingface.co/datasets/kyujinpy/VLD-Benchmark)** | 50 | 81 | 480 x 832 | ❌(TODO) |
+> VLD-Benchmark: Independent video layer decomposition benchamark
+
 ## Background refinement
 | ![](./images/agbi.jpg) | 
 |:--:| 
-| *Comparison of background refinement with inpainting-based results (Figure S25 in the paper).* |
+| *Comparison of background refinement with inpainting-based results.* |
 
 Existing video object removal methods can remove the target object and their visual effects, but often leave residual artifacts (e.g., afterimage and ghosting) in the reconstructed background.   
+  
 To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)✨** for refining residual artifacts in object-removed backgrounds with appearance guidance from the source video.
 
 ```python
@@ -80,7 +91,18 @@ To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)�
 (To be continue...)
 ```
   
-# Training🤗
+# Inference🌊
+```
+# Model weights location (recommendation)
+(TODO)
+```
+
+| Model | **Link🤗** | Frames | Resolution | CFG | Public |
+| --- | --- | --- | --- | --- | --- |
+| **DBL-Insert** | **[kyujinpy/DBL-Insert🤗](https://huggingface.co/kyujinpy/DBL-Insert)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
+| **DBL-Decompose** | **[kyujinpy/DBL-Decompose🤗](https://huggingface.co/kyujinpy/DBL-Decompose)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
+> ⚠️Inference time (`one A100 80GB`): about 60 min per video.
+
 ## DBL-Insert⭐
 ```python
 (To be continue...)
@@ -91,7 +113,10 @@ To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)�
 (To be continue...)
 ```
 
-# Inference🌊
+# Training🤗
+First, you need to prepare [TriLayer](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA) dataset and ensure that its directory structure matches the format above.  
+Our training scripts are configured for `four NVIDIA A100 80GB GPUs`.  
+
 ## DBL-Insert⭐
 ```python
 (To be continue...)
@@ -112,7 +137,7 @@ To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)�
 # TO-DO list
 - [x] Release demo video
 - [ ] Release inference code and weights
-- [ ] Release dataset
+- [ ] Release dataset and benchmark
 - [ ] Release training code
 - [ ] Release ComfyUI
 

@@ -33,6 +33,8 @@
 * [CivitAI extension](https://github.com/civitai/sd_civitai_extension)
 * [CivitAI Browser+ extension](https://github.com/BlafKing/sd-civitai-browser-plus)
 * [Stable Diffusion Dynamic Thresholding (CFG Scale Fix) extension](https://github.com/mcmonkeyprojects/sd-dynamic-thresholding)
+* [LoRA Block Weight extension](
+  https://github.com/hako-mikan/sd-webui-lora-block-weight) d9a20b0
 * [inswapper_128.onnx](
   https://github.com/facefusion/facefusion-assets/releases/download/models/inswapper_128.onnx)
 * [runpodctl](https://github.com/runpod/runpodctl)
@@ -154,6 +156,7 @@ Replace `cu124-py311-1.10.1` with your preferred variant and version. See [Avail
 | JUPYTER_LAB_PASSWORD | Set a password for Jupyter lab                   | not set - no password  |
 | DISABLE_AUTOLAUNCH   | Disable Web UIs from launching automatically     | (not set)              |
 | DISABLE_SYNC         | Disable syncing if using a RunPod network volume | (not set)              |
+| A1111_EXTRA_ARGS     | Extra command line arguments for A1111             | (not set)              |
 
 ## Logs
 

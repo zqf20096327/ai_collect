@@ -106,7 +106,7 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (561 total)
+- `hostinger-api-mcp` — unified server over every operation (564 total)
 - `hostinger-agency-hosting-mcp` — 49 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
 - `hostinger-ai-router-mcp` — 12 operations for ai-router
@@ -115,7 +115,7 @@ This package installs the following MCP server commands:
 - `hostinger-domains-mcp` — 48 operations for domains
 - `hostinger-ecommerce-mcp` — 67 operations for ecommerce
 - `hostinger-feedback-mcp` — 2 operations for feedback
-- `hostinger-gpu-mcp` — 12 operations for gpu
+- `hostinger-gpu-mcp` — 15 operations for gpu
 - `hostinger-horizons-mcp` — 11 operations for horizons
 - `hostinger-hosting-mcp` — 79 operations for hosting
 - `hostinger-mail-mcp` — 41 operations for mail

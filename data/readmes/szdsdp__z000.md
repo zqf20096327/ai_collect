@@ -19,8 +19,8 @@ AI 低代码 零代码 工作流 组件库 快速开发
 
 ## 技术支持
 
-使用中遇到技术问题可以提交issue 
-[Issues](https://github.com/szdsdp/z000/issues)
+使用中遇到技术问题可以提交
+[议题](https://github.com/szdsdp/z000/issues)
 
 - 官方网站：https://www.szdsoft.cn
 - 平台介绍：https://www.szdsoft.cn/platform/home
@@ -4021,4 +4021,4 @@ this.szdUpload(updParams).then(res => {
  *  field:列字段,
  *  label:列名称,
  *  type:数据类型-可选["string", "number", "boolean", "date", "datetime", "time", "year", "month"],
- *
+ *  numDec:小

@@ -8,7 +8,7 @@
 
 给 `modao-d2c` 一个墨刀画板链接，就能拿到整板 PNG、图层坐标、文字样式和前端参考代码。需要复用图标或装饰时，按图层 ID 导出 PNG 或 SVG，无需设计师提前设置切图。
 
-例如，按钮里的图标看起来只有 16 × 16 px，设计图层却是 24 × 24 px。导出完整图层后，如果透明边缘已经占了每侧 4 px，直接按 24 × 24 px 显示即可。再加一层 CSS `padding` 就会把按钮撑大。
+例如，图标肉眼看只有 16 × 16 px，离右侧文字大约 12 px；但设计稿里图标图层实际是 24 × 24 px（每侧带 4 px 透明留白），图层到文字的真实间距只有 8 px。若按截图目测写 `gap: 12px`，放进导出的 24 × 24 px 完整切图后视觉间距会变成 16 px；若强行把切图缩成 16 × 16 px，图标本体又会被压小。用 `modao-d2c` 读取真实图层尺寸、透明边界与边到边间距，就能直接按 24 × 24 px 占位配 `gap: 8px` 一次对齐。
 
 **为什么这么快且不需要浏览器？**
 
@@ -17,31 +17,31 @@
 - **游戏引擎级渲染管线**：采用单帧缓冲直绘 + Scissor 裁剪、透明容器 SaveLayer 消除、AABB 视锥裁剪、瞬态 Render Target 内存池与多核并行子树渲染，Apple M3 上 3× 整板（4320 × 3693）完整重绘约 343 ms，内存分配下降 80%。
 - **按需解码与离线成品复用**：本地 `.pixkw` 按查询范围缓存节点子集，配合 `--reuse-offline` 校验快照与成品 SHA-256，同快照重复导出可降至约 7 ms。
 
-[下载 CLI](https://github.com/yuantongkang/modao-d2c/releases/latest) · [npm](https://www.npmjs.com/package/@yuantongkang/modao-d2c) · [接入 AI 助手](#接入-ai-助手) · [使用参考](GUIDE.md) · [远程采稿](SERVER.md) · [反馈问题](https://github.com/yuantongkang/modao-d2c/issues)
+[npm](https://www.npmjs.com/package/@yuantongkang/modao-d2c) · [接入 AI 助手](#接入-ai-助手) · [使用参考](GUIDE.md) · [远程采稿](SERVER.md) · [反馈问题](https://github.com/yuantongkang/modao-d2c/issues)
 
 ## 快速开始
 
-支持 macOS、Windows 和 Linux。采用按平台拆分的分发方式（与 Bun 一致）：npm 主包仅包含轻量启动器，通过 `optionalDependencies`（`os`/`cpu` 过滤）只下载当前平台二进制；也可通过一键脚本零 Node 直接安装：
+无需安装，直接运行（推荐，Node.js 22+）：
 
 ```sh
-# npm / pnpm / bun（推荐，Node.js 22+，按当前平台按需下载二进制）
+npx -y @yuantongkang/modao-d2c version
+```
+
+需要在终端长期使用 `modao-d2c` 命令时再全局安装：
+
+```sh
 npm install -g @yuantongkang/modao-d2c
-modao-d2c version
-
-# macOS / Linux 一键安装（零 Node 依赖，自动校验 SHA-256）
-curl -fsSL https://raw.githubusercontent.com/yuantongkang/modao-d2c/main/scripts/install.sh | bash
-
-# Windows PowerShell 一键安装（零 Node 依赖，自动校验 SHA-256）
-irm https://raw.githubusercontent.com/yuantongkang/modao-d2c/main/scripts/install.ps1 | iex
 ```
 
 在墨刀中选中目标画板，复制有权访问的分享链接。以下示例使用 fish；Bash 或 Zsh 请把第一行改成 `url='…'`。
 
 ```fish
 set url 'https://modao.cc/design/share/REPLACE_WITH_SHARE_ID?item-id=1:2'
-modao-d2c auth ensure --url "$url"
-modao-d2c capture --url "$url" --pack-dir ./out/home
+npx -y @yuantongkang/modao-d2c auth ensure --url "$url"
+npx -y @yuantongkang/modao-d2c capture --url "$url" --pack-dir ./out/home
 ```
+
+全局安装后，下文示例可省略 `npx -y @yuantongkang/modao-d2c` 前缀，直接使用 `modao-d2c`。
 
 `auth ensure` 会检查权限，需要登录时打开独立 Chrome。之后查询图层和渲染 PNG 默认无需启动浏览器。`capture` 会访问墨刀服务生成参考代码。
 

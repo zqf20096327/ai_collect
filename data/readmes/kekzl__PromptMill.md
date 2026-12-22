@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="PromptMill" width="320">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+  <img src="assets/logo.svg" alt="PromptMill" width="280">
+</picture>
 
 <br/>
 
@@ -26,9 +29,9 @@ PromptMill is a self-contained web UI that runs **entirely locally** - no API ke
 <div align="center">
 <table>
 <tr>
-<td align="center"><b>169</b><br><sub>Prompt Targets</sub></td>
-<td align="center"><b>7</b><br><sub>LLM Tiers</sub></td>
-<td align="center"><b>1B-8B</b><br><sub>Parameters</sub></td>
+<td align="center"><b>194</b><br><sub>Prompt Targets</sub></td>
+<td align="center"><b>8</b><br><sub>LLM Tiers</sub></td>
+<td align="center"><b>2B-27B</b><br><sub>Parameters</sub></td>
 <td align="center"><b>100%</b><br><sub>Local</sub></td>
 </tr>
 </table>
@@ -59,12 +62,12 @@ docker compose --profile cpu up -d    # CPU only
 Or without cloning anything, straight from the published image:
 
 ```bash
-docker run -d --name promptmill -p 7610:7610 \
+docker run -d --name promptmill -p 127.0.0.1:7610:7610 \
   -v promptmill-models:/app/models \
   ghcr.io/kekzl/promptmill:cpu
 
 # GPU (needs nvidia-container-toolkit)
-docker run -d --name promptmill --gpus all -p 7610:7610 \
+docker run -d --name promptmill --gpus all -p 127.0.0.1:7610:7610 \
   -v promptmill-models:/app/models \
   ghcr.io/kekzl/promptmill:gpu
 ```
@@ -80,9 +83,15 @@ Open **http://localhost:7610** - API docs at **http://localhost:7610/docs**.
 | Image | Base | Use |
 |:------|:-----|:----|
 | `ghcr.io/kekzl/promptmill:cpu` | `python:3.14-slim-trixie` | No GPU required |
-| `ghcr.io/kekzl/promptmill:gpu` | `nvidia/cuda:13.4.1-ubuntu26.04` | NVIDIA GPU, CUDA offload |
+| `ghcr.io/kekzl/promptmill:gpu` | `nvidia/cuda:13.5.1-runtime-ubuntu26.04` | NVIDIA GPU, CUDA offload |
 
-Version-pinned tags follow releases: `ghcr.io/kekzl/promptmill:3.4.1-cpu`.
+Version-pinned tags follow releases: `ghcr.io/kekzl/promptmill:3.6.0-cpu`.
+
+Images carry an SBOM and a signed build provenance:
+
+```bash
+gh attestation verify oci://ghcr.io/kekzl/promptmill:cpu -R kekzl/PromptMill
+```
 
 ### Building from source
 
@@ -99,16 +108,17 @@ compiler. The GPU image compiles it against CUDA, which takes a while.
 ## ✨ Features
 
 - **Smart GPU Detection** - Automatically selects the best model for your VRAM
-- **8 LLM Tiers** - From 1B (CPU) to 24B parameters (24GB+ VRAM) using uncensored Dolphin models
-- **169 Specialized Targets** - Video (43), Image (40), Audio (26), 3D (26), Creative (34)
-- **Category Filter** - Narrow 169 targets down to one category, or type to search
+- **8 LLM Tiers** - From 2B (CPU) to 27B parameters (24GB+ VRAM) using uncensored Qwen and Gemma models
+- **194 Specialized Targets** - Video (52), Image (46), Audio (32), 3D (30), Creative (34)
+- **Category Filter** - Narrow 194 targets down to one category, or type to search
 - **Per-Category Examples** - The starter ideas match the selected target, not just video
 - **Session History** - The last 20 generations, restorable with their inputs
 - **REST API** - Generate prompts from scripts, streaming or buffered
 - **Model Cleanup** - Delete downloaded models to free disk space
 - **Zero Config** - Prebuilt images, one start script
-- **Fully Offline** - No API keys or internet required after the first model download
-- **Thread-Safe** - Concurrent request handling with proper locking
+- **Offline After Setup** - No API keys, no telemetry, no internet needed after the first model download (only `/docs` loads its viewer from a CDN)
+- **Safe Defaults** - Reachable from your machine only, optional password, pinned and checksum-verified models
+- **Request Queue** - One generation at a time, up to 8 running or waiting, then a clear "busy" answer
 
 ---
 
@@ -119,12 +129,12 @@ compiler. The GPU image compiles it against CUDA, which takes a while.
 ### Main Interface
 <img src="assets/screenshot-main.png" alt="PromptMill Main Interface" width="800">
 
-*Clean dark UI with quick examples and customizable generation settings*
+*Category filter, matching examples and the generated prompt*
 
-### AI Model Targets
-<img src="assets/screenshot-models.png" alt="PromptMill Model Selection" width="800">
+### Target Selection
+<img src="assets/screenshot-models.png" alt="PromptMill target list filtered to Video" width="800">
 
-*Support for Video, Image, Audio, 3D, and Creative AI tools*
+*Filter 194 targets by category, or type to search*
 
 </div>
 
@@ -136,20 +146,20 @@ compiler. The GPU image compiles it against CUDA, which takes a while.
 <tr>
 <td width="50%">
 
-### 🎬 Video (43)
-Wan2.1, Wan2.2, Wan2.5, Hunyuan Video, Hunyuan Video 1.5, Runway Gen-3, Runway Gen-4.5, Kling AI, Kling 2.1, Kling 2.5, Kling Video O1, Pika Labs, Pika 2.1, Pika 2.2, Luma Dream Machine, Luma Ray2, Luma Ray3, Sora, Sora 2, Veo, Veo 3, Veo 3.1, Hailuo AI, Hailuo 02, Grok Imagine, Vidu Q1, Seedance, SkyReels V1, Mochi 1, CogVideoX, LTX Video, LTX-2, Open-Sora, MovieGen, Pyramid Flow, Allegro, Kling 3.0, Seedance 2.0, Wan 2.6, Hailuo 2.3, PixVerse V5, Midjourney Video, Runway Aleph
+### 🎬 Video (52)
+Wan2.1, Wan2.2, Wan2.5, Hunyuan Video, Hunyuan Video 1.5, Runway Gen-3, Runway Gen-4.5, Kling AI, Kling 2.1, Kling 2.5, Kling Video O1, Pika Labs, Pika 2.1, Pika 2.2, Luma Dream Machine, Luma Ray2, Luma Ray3, Sora, Sora 2, Veo, Veo 3, Veo 3.1, Hailuo AI, Hailuo 02, Grok Imagine, Vidu Q1, Seedance, SkyReels V1, Mochi 1, CogVideoX, LTX Video, LTX-2, Open-Sora, MovieGen, Pyramid Flow, Allegro, Kling 3.0, Seedance 2.0, Wan 2.6, Hailuo 2.3, PixVerse V5, Midjourney Video, Runway Aleph, Kling 4.0, Seedance 2.5, Wan 3.0, HappyWan, LTX-2.5, PixVerse V7, Gemini Omni Flash, Runway Aleph 2, Muse Video 2
 
-### 🖼️ Image (40)
-Stable Diffusion, SDXL, SD 3.5, Midjourney, Midjourney v7, FLUX, FLUX 2, FLUX 2 Max, FLUX Pro, FLUX Kontext, DALL-E 3, ComfyUI, Ideogram, Ideogram 3, Leonardo AI, Adobe Firefly, Adobe Firefly 3, Recraft, Recraft V3, Imagen 3, Imagen 4, GPT-4o Images, GPT Image 1.5, Reve Image, HiDream-I1, Qwen-Image, Qwen-Image Edit, Grok Image, Hunyuan Image 3.0, Seedream 4.5, Gemini 3 Pro Image, Playground v3, Krea AI, Luma Photon, Z-Image, GPT Image 2, Nano Banana 2, Midjourney V8, Ideogram 4, Reve 2.1
+### 🖼️ Image (46)
+Stable Diffusion, SDXL, SD 3.5, Midjourney, Midjourney v7, FLUX, FLUX 2, FLUX 2 Max, FLUX Pro, FLUX Kontext, DALL-E 3, ComfyUI, Ideogram, Ideogram 3, Leonardo AI, Adobe Firefly, Adobe Firefly 3, Recraft, Recraft V3, Imagen 3, Imagen 4, GPT-4o Images, GPT Image 1.5, Reve Image, HiDream-I1, Qwen-Image, Qwen-Image Edit, Grok Image, Hunyuan Image 3.0, Seedream 4.5, Gemini 3 Pro Image, Playground v3, Krea AI, Luma Photon, Z-Image, GPT Image 2, Nano Banana 2, Midjourney V8, Ideogram 4, Reve 2.1, GPT Image 2.6, Nano Banana 3, FLUX 3, Ideogram 4.6, Seedream 5.5, Qwen-Image-2.1
 
 </td>
 <td width="50%">
 
-### 🔊 Audio (26)
-Suno AI, Suno v4.5, Suno v5, Udio, Udio 2.0, ElevenLabs, ElevenLabs SFX, Eleven Music, Mureka AI, SOUNDRAW, Beatoven.ai, Stable Audio 2.0, Stable Audio 2.5, MusicGen, Google MusicFX, Riffusion, Bark, ACE Studio, AIVA, Boomy, Suno v5.5, Lyria 3, MiniMax Music 2.5, ElevenLabs v3, ACE-Step, MMAudio
+### 🔊 Audio (32)
+Suno AI, Suno v4.5, Suno v5, Udio, Udio 2.0, ElevenLabs, ElevenLabs SFX, Eleven Music, Mureka AI, SOUNDRAW, Beatoven.ai, Stable Audio 2.0, Stable Audio 2.5, MusicGen, Google MusicFX, Riffusion, Bark, ACE Studio, AIVA, Boomy, Suno v5.5, Lyria 3, MiniMax Music 2.5, ElevenLabs v3, ACE-Step, MMAudio, Suno v6, Lyria 4, Eleven Music v2.5, ElevenLabs v4, Stable Audio 3.0, MiniMax Music 3.0
 
-### 🧊 3D (26)
-Meshy, Meshy 4, Meshy 5, Tripo AI, Tripo 2.0, Tripo 3.0, Rodin, Rodin Gen-2, Spline, Sloyd, 3DFY.ai, Luma Genie, Masterpiece X, Hunyuan3D, Hunyuan3D 2.1, Trellis, TripoSR, Unique3D, SF3D, InstantMesh, CSM 3D, Hunyuan3D 3.0, TRELLIS.2, SAM 3D, Meshy 6, Marble
+### 🧊 3D (30)
+Meshy, Meshy 4, Meshy 5, Tripo AI, Tripo 2.0, Tripo 3.0, Rodin, Rodin Gen-2, Spline, Sloyd, 3DFY.ai, Luma Genie, Masterpiece X, Hunyuan3D, Hunyuan3D 2.1, Trellis, TripoSR, Unique3D, SF3D, InstantMesh, CSM 3D, Hunyuan3D 3.0, TRELLIS.2, SAM 3D, Meshy 6, Marble, Meshy 7.5, Hunyuan3D 3.6, Tripo H3.5, Rodin Gen-2.5
 
 ### ✍️ Creative (34)
 Story Writer, Code Generator, Technical Writer, Marketing Copy, SEO Content, Screenplay Writer, Social Media, Podcast Script, UX Writer, Press Release, Poetry, Data Analysis, Business Plan, Academic Writer, Tutorial Writer, Newsletter, Legal Documents, Grant Writing, API Documentation, Course Content, Pitch Deck, Meeting Notes, Changelog, Recipe Writer, Travel Guide, Workout Plan, Resume/CV, Cover Letter, Product Description, Email Template, Speech Writer, FAQ Writer, Bio Writer, Testimonial
@@ -162,18 +172,20 @@ Story Writer, Code Generator, Technical Writer, Marketing Copy, SEO Content, Scr
 
 ## 🧠 LLM Options
 
-PromptMill automatically selects a tier based on detected VRAM. All tiers are **uncensored Dolphin 3.0** builds. The VRAM column is weights plus KV cache at the listed context length, not weights alone. The chat template is read from the GGUF, not hardcoded.
+PromptMill automatically selects a tier based on detected VRAM. All tiers are **uncensored** builds of Qwen 3.5, Gemma 4 and Qwen 3.8, with thinking switched off. The Needs column is the whole process measured on an RTX 5090 at the listed context length (the CPU row is an estimate). The chat template is read from the GGUF, not hardcoded.
 
 | VRAM | Model | Context | Needs | Quality |
 |:-----|:------|:--------|:------|:--------|
-| CPU | Dolphin 3.0 Llama 3.2 1B Q8 | 4K | ~1.5GB | ⭐ |
-| 4GB | Dolphin 3.0 Llama 3.2 3B Q4_K_M | 4K | ~2.5GB | ⭐⭐ |
-| 6GB | Dolphin 3.0 Llama 3.2 3B Q8 | 4K | ~4GB | ⭐⭐⭐ |
-| 8GB | Dolphin 3.0 Llama 3.1 8B Q4_K_M | 8K | ~6GB | ⭐⭐⭐⭐ |
-| 12GB | Dolphin 3.0 Llama 3.1 8B Q6_K_L | 8K | ~8GB | ⭐⭐⭐⭐ |
-| 16GB | Dolphin 3.0 Llama 3.1 8B Q8 | 16K | ~10GB | ⭐⭐⭐⭐⭐ |
-| 24GB | Dolphin 3.0 Mistral 24B Q4_K_M | 32K | ~21GB | ⭐⭐⭐⭐⭐ |
-| 32GB+ | Dolphin 3.0 Mistral 24B Q6_K_L | 32K | ~25GB | ⭐⭐⭐⭐⭐ |
+| CPU | Qwen 3.5 2B Q6_K | 8K | ~2GB | ⭐ |
+| 4GB | Qwen 3.5 2B Q8 | 8K | ~3.1GB | ⭐⭐ |
+| 6GB | Qwen 3.5 4B Q6_K | 8K | ~4.6GB | ⭐⭐⭐ |
+| 8GB | Qwen 3.5 9B Q4_K_M | 8K | ~6.1GB | ⭐⭐⭐⭐ |
+| 12GB | Qwen 3.5 9B Q8 | 8K | ~9.3GB | ⭐⭐⭐⭐ |
+| 16GB | Gemma 4 12B Q6_K | 8K | ~12.9GB | ⭐⭐⭐⭐⭐ |
+| 24GB | Qwen 3.8 27B Q4_K | 32K | ~18.1GB | ⭐⭐⭐⭐⭐ |
+| 32GB+ | Qwen 3.8 27B Q6_K | 32K | ~23.1GB | ⭐⭐⭐⭐⭐ |
+
+Upgrading from 3.5 or older: the new model is downloaded on first use. The old Dolphin files stay in the model volume until you press **Delete All** in the model management panel, which removes every downloaded model.
 
 ---
 
@@ -207,15 +219,26 @@ curl -s http://localhost:7610/api/generate \
 
 Optional fields: `model`, `temperature` (0.1-2.0), `max_tokens` (100-2000). Omitting `model` uses the VRAM-selected tier.
 
+With `PROMPTMILL_PASSWORD` set, add `-H 'Authorization: Bearer <password>'`. `/health` never needs it.
+
+| Status | Meaning |
+|:-------|:--------|
+| `401` | Password missing or wrong |
+| `403` | Request came from another website |
+| `404` | Unknown target, model or category |
+| `411`, `413` | Body without `Content-Length`, or larger than 1 MiB |
+| `422` | Invalid field, for example input over 10,000 characters |
+| `503` | Generation failed, or the queue is full (then with `Retry-After`) |
+
 Health response:
 
 ```json
 {
   "status": "healthy",
-  "version": "3.4.1",
+  "version": "3.6.0",
   "model_loaded": false,
   "model_path": null,
-  "roles_count": 169,
+  "roles_count": 194,
   "disk_usage_bytes": 0
 }
 ```
@@ -227,7 +250,7 @@ Health response:
 The app auto-configures based on your hardware:
 
 - **GPU detected** → Uses all layers on GPU, selects model by VRAM
-- **No GPU** → CPU mode with the lightweight 1B model
+- **No GPU** → CPU mode with the lightweight 2B model
 
 The UI overrides both: pick any tier, and set GPU layers manually (changing it reloads the model with the new split).
 
@@ -236,6 +259,9 @@ The UI overrides both: pick any tier, and set GPU layers manually (changing it r
 | Variable | Default | Description |
 |:---------|:--------|:------------|
 | `PROMPTMILL_PORT` | `7610` | Host port published by docker compose |
+| `PROMPTMILL_BIND` | `127.0.0.1` | Host address published by docker compose, `0.0.0.0` for the network |
+| `PROMPTMILL_PASSWORD` | empty | Password for UI, API and docs. Browser: any user name. Scripts: `Authorization: Bearer <password>` |
+| `ALLOWED_HOSTS` | empty | Comma-separated host names to answer to (DNS rebinding protection). `localhost` always works |
 | `SERVER_HOST` | `127.0.0.1` (`0.0.0.0` in the images) | Server bind address |
 | `SERVER_PORT` | `7610` | Port the app listens on |
 | `MODELS_DIR` | `/app/models` | Directory for model storage |
@@ -243,7 +269,9 @@ The UI overrides both: pick any tier, and set GPU layers manually (changing it r
 
 Copy `.env.example` to `.env` to set them for docker compose.
 
-> **Security Note**: Outside Docker the default `127.0.0.1` only allows local access. The container images bind `0.0.0.0` because a container port is only reachable through `-p` anyway. Put a reverse proxy in front for anything public.
+> **Security Note**: PromptMill is reachable from the local machine only, both outside Docker and through docker compose. To use it from other devices, set `PROMPTMILL_BIND=0.0.0.0` together with `PROMPTMILL_PASSWORD`. Put an HTTPS reverse proxy in front for anything public, see [SECURITY.md](SECURITY.md).
+>
+> **Upgrading from 3.4 or older**: docker compose used to publish on all interfaces. Set `PROMPTMILL_BIND=0.0.0.0` to keep network access.
 
 ---
 
@@ -265,12 +293,13 @@ PromptMill/
 │   ├── infrastructure/      # Infrastructure layer (adapters, config)
 │   │   ├── adapters/        # LlamaCpp, HuggingFace, NvidiaSmi adapters
 │   │   ├── config/          # Settings, ModelConfigs
-│   │   └── persistence/     # RolesData (169 prompt templates)
+│   │   └── persistence/     # RolesData (194 prompt templates)
 │   └── presentation/        # Presentation layer
 │       ├── gradio_app.py    # Gradio UI
 │       ├── api.py           # REST API router
 │       ├── examples.py      # Per-category starter examples
 │       ├── history.py       # Per-session prompt history
+│       ├── security.py      # Password, host and cross-site checks
 │       └── theme.py         # Dark theme configuration
 ├── tests/                   # Unit & integration tests
 ├── start.sh                 # One-command launcher
@@ -279,7 +308,8 @@ PromptMill/
 ├── Dockerfile.gpu           # CUDA build
 ├── Dockerfile.cpu           # CPU build
 ├── Dockerfile.test          # Lint + test image (no llama-cpp compile)
-└── pyproject.toml           # Project config & dependencies
+├── pyproject.toml           # Project config & dependencies
+└── uv.lock                  # Exact, hash-checked dependency versions
 ```
 
 ---
@@ -341,6 +371,16 @@ PromptMill uses **Hexagonal Architecture** (Ports and Adapters) with **Domain-Dr
 - Try a smaller model (lower VRAM tier)
 - Close other GPU-intensive applications
 - The model auto-unloads after 10 seconds of inactivity
+
+### Not Reachable From Other Devices
+The default is local access only. Set in `.env`, then run `./start.sh` again:
+```bash
+PROMPTMILL_BIND=0.0.0.0
+PROMPTMILL_PASSWORD=<long random password>
+```
+
+### 403 "Cross-site request blocked" Behind a Proxy
+The proxy must pass the original host name as `Host` or `X-Forwarded-Host`.
 
 ### Port Already in Use
 ```bash

@@ -1,5 +1,7 @@
 <img src=".github/assets/banner.png" alt="Kombinat: routines in your repo, run by AI agents 24/7" width="100%" />
 
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/8d9fefe1e3c64b2c9e2e241e2d6f6b67)](https://app.codacy.com/gh/Danilqa/kombinat?utm_source=github.com&utm_medium=referral&utm_content=Danilqa/kombinat&utm_campaign=Badge_Grade)
+
 > 🏃‍♀️ Run AI agents on a schedule or webhook, from markdown files in your repo. On your Mac or Linux machine, with the plan you already pay for.
 
 [Live demo](https://kombinat.tech/) · [Docs](https://kombinat.tech/docs) · [80-second video](https://www.youtube.com/watch?v=P6f0QCEyr68) · [Quickstart](#-quickstart) · [Design system](https://kombinat.tech/design-system/) · ⭐ [Star on GitHub](https://github.com/Danilqa/kombinat)
@@ -59,15 +61,15 @@ You need Node 24 and Claude Code or Codex, logged in. On Linux, see [the Linux s
    npx kombinat serve
    ```
 
-   Open http://localhost:7433. To keep it running in the background and after reboots, stop it and run `npx kombinat install`.
+   Open <http://localhost:7433>. To keep it running in the background and after reboots, stop it and run `npx kombinat install`.
 
-3. Add your own routines to `routines/`, see [Writing a routine](#-writing-a-routine). No restart needed.
+3. Add your own routines to `routines/`, see [Writing a routine](#%EF%B8%8F-writing-a-routine). No restart needed.
 
 ## 👀 Monitoring
 
 <img src=".github/assets/dashboard.gif" alt="A tour of the Kombinat dashboard: routines, calendar, runs, inbox, daemon status, search and a run transcript" width="100%" />
 
-The daemon serves a dashboard at http://localhost:7433.
+The daemon serves a dashboard at <http://localhost:7433>.
 
 - Routines
 - Flows

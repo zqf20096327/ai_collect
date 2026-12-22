@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>Compare model answers, accuracy and token usage on the same questions.</strong><br>
-  <sub>Windows x64 &nbsp;·&nbsp; OpenAI-compatible API &nbsp;·&nbsp; English / 한국어 &nbsp;·&nbsp; <a href="https://github.com/yunjingyu">BaireDon</a></sub>
+  <sub>Windows x64 + Linux x64 &nbsp;·&nbsp; OpenAI-compatible API &nbsp;·&nbsp; English / 한국어 &nbsp;·&nbsp; <a href="https://github.com/yunjingyu">BaireDon</a></sub>
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
   <a href="#install">One-line install</a> &nbsp;·&nbsp;
   <a href="#world-benchmark-rankings">Rankings</a> &nbsp;·&nbsp;
   <a href="assets/comparison.png">Comparison board</a> &nbsp;·&nbsp;
+  <a href="docs/linux.md"><strong>Linux x64</strong></a> &nbsp;·&nbsp;
   <a href="docs/video.md">Video export</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT</a>
@@ -31,6 +32,26 @@
 
 **One GPU is enough.** Run one model, switch models on your server and open both records together. If you have several servers, you can run them in parallel and watch each model progress independently.
 
+
+## 1.5.3 · Publish or withdraw in one confirmation
+
+Select **Publish** or the world rank beside a saved Truth 200 or Truth Challenge 150 run. With GitHub connected, choose **Confirm** or **Cancel**. Saved settings and scores are read automatically, including the original `max` reasoning effort. No model form is required. Answer text stays private by default. Withdrawing a result leaves the Gist and your local run intact.
+
+## 1.5.2 · Manage published benchmark runs
+
+Select **Publish** beside a completed run to submit it later. The project list shows the world accuracy rank for that pack, using the same highest-bit model average as the leaderboard.
+
+In a project's **··· → Manage world rankings** menu, connect GitHub to publish or withdraw individual full Truth 200 and Truth Challenge 150 runs. Deleting a project defaults to removing only the local project. To withdraw results too, select the individual submissions. Runs shared with other projects are marked.
+
+Withdrawal closes the selected submission issue. The next rankings refresh reflects the change. Saved answers and the public GitHub Gist remain available. To delete the public original separately, copy its URL and manage it on GitHub. Deleting that Gist prevents restoration of the original submission.
+
+## 1.5.1 · Truth Challenge 150
+
+Choose a pack and section in Projects or Rankings. Challenge includes 40 tool calls, 40 situational reasoning tasks, 40 instruction-following tasks and 30 coding questions. The prompt targets twice the recommended token budget. The enforced cap is four times the recommendation, with no per-question deadline.
+
+World rankings show section scores from full runs. Section-only runs stay local. Enable automatic Challenge publishing separately in ranking settings. Expand a Truth Performance model to compare quantizations, GPUs and engines. See [dataset credits](NOTICE.txt).
+
+
 ## [World Benchmark Rankings](https://yunjingyu.github.io/TruthBenchmark-Results/)
 
 Search community results by model or quantization and rank them by accuracy, speed, token use or size. This replay follows two Mistral 5 Nano builds through 200 questions, then switches to decode speed.
@@ -40,6 +61,12 @@ Search community results by model or quantization and rank them by accuracy, spe
 </p>
 
 ## Install
+
+**[Linux x64 · installation](docs/linux.md)**
+
+Thanks to [AstroMao](https://github.com/AstroMao/TruthBenchmark/tree/web-linux) for the Linux port. Both platforms run and grade benchmarks with the same Rust engine.
+
+### Windows x64
 
 [Download the latest release](https://github.com/yunjingyu/TruthBenchmark/releases/latest) and run the setup EXE, or extract the portable ZIP and open `truth-benchmark.exe`. To choose a folder in **Command Prompt**, change the last path to a new or empty directory.
 

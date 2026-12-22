@@ -332,7 +332,7 @@ or maybe it's just fun toto watch language come apart at the seams.
 
 ### License
 
-GNU GPL 3.0. you can do whatever you want but you should open your code. that's a deal.
+GNU AGPL 3.0. you can do whatever you want but you should open your code. that's a deal.
 
 ---
 

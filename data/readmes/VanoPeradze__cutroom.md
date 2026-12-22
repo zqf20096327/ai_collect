@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.9%20Beta-1bd9ce?style=flat-square" alt="Version 1.9 Beta"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.0%20Beta-1bd9ce?style=flat-square" alt="Version 2.0 Beta"></a>
   <a href="docs/BETA_STATUS.md"><img src="https://img.shields.io/badge/status-beta-d6c247?style=flat-square" alt="Beta software"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a38bd0?style=flat-square" alt="MIT license"></a>
   <a href="docs/PLATFORMS.md"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20(source)-2b3740?style=flat-square" alt="Windows, macOS and Linux from source"></a>
@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://cutroom-studio.expo.app/"><strong>Website</strong></a> ·
-  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.9-beta-20261221-captions1/CUTROOM-1.9-Beta-Windows-67407b9.zip"><strong>Windows ZIP</strong></a> ·
-  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.9-beta-20261221-captions1/CUTROOM-1.9-Beta-combined-67407b9.zip"><strong>Mac ZIP</strong></a> ·
+  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v2.0-beta-20261222-review1/CUTROOM-2.0-Beta-Windows-d092c85.zip"><strong>Windows ZIP</strong></a> ·
+  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v2.0-beta-20261222-review1/CUTROOM-2.0-Beta-combined-d092c85.zip"><strong>Mac ZIP</strong></a> ·
   <a href="docs/USER_GUIDE_EN.md">User guide</a> ·
   <a href="docs/README_HE.md">Hebrew README</a>
 </p>
@@ -32,6 +32,8 @@
 [What's new](#whats-new) · [Highlights](#highlights) · [Quick start](#quick-start) · [How it works](#how-it-works) · [AI, your way](#ai-your-way) · [Privacy](#privacy) · [Requirements](#requirements) · [Beta status](#beta-status) · [Documentation](#documentation) · [Contributing and support](#contributing-and-support) · [License and credits](#license-and-credits)
 
 ## What's new
+
+**2.0 Beta · Caption review.** Review manual and imported captions in **Captions**. Choose **Needs review** to find overlaps, lines under 0.8 seconds and lines above 20 characters per second. These are suggestions. Search and press **Enter** for the next match or **Shift+Enter** for the previous one. **Save VTT** and **Save SRT** include all enabled custom captions, even when filtered.
 
 **1.9 Beta · Write captions without AI.** Place the playhead, press **Shift+C**, type a line and press **Enter**. Choose **Save SRT** to download your enabled manual and imported captions. [Caption shortcuts and timing](docs/USER_GUIDE_EN.md#write-captions-without-ai).
 
@@ -51,7 +53,7 @@ Before you try another cut, save a named version from **Projects**. Restoring a 
 
 **Choose what you hear.** Open **Audio** and look under **Sound at playhead**. Keep your mic on A, bring in B for a single highlight, or mute an added video while the music continues. **Auto** restores the default for that source clip.
 
-**Check the cut.** Press **Shift+P** to play across the nearest cut and return to it. Use **Previous** and **Next** in **Clip tools** to review the sequence. Saved AI proposals show matching transcript excerpts from source A. [1.9 Beta downloads and checks](https://github.com/VanoPeradze/cutroom/releases/tag/v1.9-beta-20261221-captions1).
+**Check the cut.** Press **Shift+P** to play across the nearest cut and return to it. Use **Previous** and **Next** in **Clip tools** to review the sequence. Saved AI proposals show matching transcript excerpts from source A. [2.0 Beta downloads and checks](https://github.com/VanoPeradze/cutroom/releases/tag/v2.0-beta-20261222-review1).
 
 **December 2026 Pro editor beta.** Switch between lightweight editing proxies and original footage, link media in place, and tailor the workspace with saved panel layouts. Roll and Slide are available on the Pro timeline. Preview LUTs live and check color with scopes.
 
@@ -146,8 +148,8 @@ These ten views show the main editing windows. [Open the original Clips screensh
 
 | Platform | Download | Launcher |
 | --- | --- | --- |
-| **Windows** | [Windows ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.9-beta-20261221-captions1/CUTROOM-1.9-Beta-Windows-67407b9.zip) | **START CUTROOM.bat** |
-| **macOS** | [Mac ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.9-beta-20261221-captions1/CUTROOM-1.9-Beta-combined-67407b9.zip) | **START CUTROOM.command** |
+| **Windows** | [Windows ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v2.0-beta-20261222-review1/CUTROOM-2.0-Beta-Windows-d092c85.zip) | **START CUTROOM.bat** |
+| **macOS** | [Mac ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v2.0-beta-20261222-review1/CUTROOM-2.0-Beta-combined-d092c85.zip) | **START CUTROOM.command** |
 
 1. Extract the entire ZIP into a fresh folder. Keep **App**, **START HERE.html** and the launcher together.
 2. Open the launcher beside **App** and let setup finish. In a combined ZIP, open **windows** or **mac** first.
@@ -225,7 +227,7 @@ See the [platform guide](docs/PLATFORMS.md) for exact prerequisites, commands an
 
 ## Beta status
 
-CUTROOM 1.9 Beta is for testing. Start with a short recording, keep your originals, and review captions, AI selections, synchronization, sound and the exported MP4 before publishing. The default YouTube cleanup keeps your recording's order.
+CUTROOM 2.0 Beta is for testing. Start with a short recording, keep your originals, and review captions, AI selections, synchronization, sound and the exported MP4 before publishing. The default YouTube cleanup keeps your recording's order.
 
 With two recordings, confirm that both sources show the same moment. A camera appears only where its track has footage. Added media and custom text do not generally follow source reordering; **Together → Close gaps** moves them with the edit. Saved transcript-caption corrections follow surviving source speech. See [timeline controls and limits](docs/INDEPENDENT_TRACKS.md).
 

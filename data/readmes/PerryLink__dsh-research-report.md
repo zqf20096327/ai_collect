@@ -14,6 +14,10 @@
 > 兼容性：DSH `>=0.2.2-0 <0.4.0-0` · Node `^24.22.3 || >=26.13.1` · 协议 `Apache-2.0` · 最近核验 `dsh-v0.3.0-rc.4`（2026-12-18）
 <!-- /automd:compat -->
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**28,227**（2026-08-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-19:2026-12-21/dsh-research-report)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 [简体中文](README.md) · [English](README-en.md)
 
 ```sh
@@ -205,7 +209,7 @@ kind=sealed; verdicts[0]={"claimId":"c1","status":"unverified","note":"claim bin
 | 平台 | 全平台（宿主工具 + 可选浏览器结果卡 + 独立 `dsh-research-verify` CLI） |
 | 模型 | 确定性核查无需模型；可选 advisory 复核使用捕获的会话模型路由 |
 
-版本注记：npm 历史上跳过 `0.4.8`–`0.4.12`，当前发布线为 `0.5.6`。
+版本注记：npm 历史上跳过 `0.4.8`–`0.4.12`，当前发布线为 `0.5.7`。
 
 ## 开发与生态
 

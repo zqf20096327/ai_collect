@@ -2,7 +2,7 @@
 
 **English** | [中文](./README_ZH.md)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/honestDS/MonoLight)
+[![Ask DeepWiki](https://img.shields.io/badge/-Ask_DeepWiki-007ec6?logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAACIUlEQVRYw%2B2XP2gUQRTGv7d3JhYWQawkIBaCVWzETos0gmAnVoKNTSoLK0E7EQQrC20sBVFBtLPQRgTBtBaKjYgIQUSxiJq7fT%2BLvCGPJZdNLt4dQj5Y3u7sznzfzLw%2Fs9IO%2FicANiniCujEfWdsQgBLxAbsbraPZcmBfcAt4DNwKQsZNfEUsAB8YRV12LfA6ZHuedg7AO7ed%2Fc%2BUBcbQhbiu%2B6wXIM6EnZWkszMJe2Ke0n6I2la0v51hFeSMLN6OwIK6jJwEBdUYb2MAxRSz6sY4geiahFgLe1Hwq6YWe3us8AN4FQQU4QM64SPY69Xyr43fADgNjAPXHb3peSsD4FDQ0VLEjAHvIhBPS6AHvA1bBO9JPAXcHFbIRtJ5yzwIQZ9CZwAusDJENIkLqsG8DpNyIZJwSUk9wLHgakcesC1JCCjiHm1kYDNOEjptCxpSVK%2F8f73OFLxPLAYM3oCzEX7MXf%2FlJbc%2F8kWpA4HgQdpYI9IWAbeh83whi84cHXL%2B58EPBoQhnmm94EzwE3gZ2p%2FDhzdbhg%2BTaRr01x7ftb4%2FjBwFzjXrCvDpmLW9crVLNeR9CaapoGemb2TdCERW1tNaBNQ8jktwmozqwtpqRNtdWAjARYk39IS12ZWRX7vmJmA71nQZgi36gN7gCvAj5xc3P0jcH7kx7Ik5IC73wsh14GZsZySow5002l4Jr0b6%2Bm4eSyvpAn8lEzsx2QHo8RfUrlN%2BuPq4ksAAAAASUVORK5CYII%3D&labelColor=000000)](https://deepwiki.com/honestDS/MonoLight)
 
 **A self-hosted AI assistant for running commands, editing files, and automating tasks.**
 
@@ -17,7 +17,7 @@ MonoLight separates **the AI that proposes actions from the AI that reviews thei
 Use MonoLight in the web dashboard, or scan a QR code to connect it to WeChat and assign tasks from anywhere. The self-hosted service manages model settings, prompts, conversations, and files, and sends model requests to the providers you configure.
 
 > [!IMPORTANT]
-> **Pull requests and feedback**: The project is still in early development and its architecture changes frequently. **We're not accepting pull requests yet.** Please open an issue to report a problem or suggest an improvement. Every piece of feedback matters.
+> **Pull requests and feedback**: Please open an issue to report a problem or suggest an improvement. Submit PRs to `dev`; maintainers review and merge them, then follow the `dev → test → main` workflow for testing and release. Read the [Contributing Guide](./CONTRIBUTING.md) before submitting.
 
 ---
 
@@ -155,7 +155,6 @@ Running `python start.py` checks for the prebuilt frontend assets and initialize
 
 In `general`, session replies, background and scheduled tasks, message-platform configuration, and outbox delivery are woken by post-commit notifications, the next due time, and periodic rechecks. The database remains responsible for saving jobs, claiming them, renewing leases, and recovering from failures.
 
-Within the `memory` process, the long-term-memory and knowledge-job consumers share the notification integration, subscribe to their respective topics, and use the same wake-up pattern. They recheck the database on initial connection and reconnect; knowledge-organization parent jobs continue processing as their child jobs change. The Web service and `terminal` Worker share the notification publisher, while the terminal's own task-consumption flow remains unchanged.
 
 #### Shared notification center across machines
 
@@ -306,17 +305,11 @@ Real-time logs for monitoring and troubleshooting:
 
 ---
 
-## Documentation and AI Agent Development Rules
+## Documentation
 
+- Contributing guide (PR submission and merge process): [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Architecture: [ARCHITECTURE.md](./ARCHITECTURE.md)
 - Development guide: [DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)
-
-> [!IMPORTANT]
-> **AI Agent development rules**: All AI Agents contributing to this project must strictly follow these development standards and architectural principles:
-> 1. Read and follow the naming conventions, code style requirements (Ruff), and testing requirements in [DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md).
-> 2. Refer to [ARCHITECTURE.md](./ARCHITECTURE.md) to ensure changes comply with the system design and module dependency rules.
-> 3. Before submitting any code, ensure that both `ruff check` and `ruff format` pass.
-> 4. Every added or modified test must be based strictly on the actual implementation of the target code. Before writing tests, an AI Agent must fully read and understand the relevant source code so that mocks and business flows match the real implementation. Tests based on assumptions or experience rather than the actual code are prohibited.
 
 ---
 

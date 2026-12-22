@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [�
 
 Curated AI coding agent skills and `CLAUDE.md` / `AGENTS.md` playbooks for Codex, Claude Code, Cursor, OpenClaw, Autohand Code, Trae, and other `SKILL.md`-compatible tools.
 
-This repo currently bundles **20 reusable skills**, all maintained as top-level skill directories in this repo. Clone it into `~/.agents/skills/ok-skills`; the directories inside already match the layout expected by `AGENTS.md`-driven workflows, and [`CLAUDE_AGENTS.md`](CLAUDE_AGENTS.md) provides a Claude Code-oriented agent playbook.
+This repo currently bundles **17 reusable skills**, all maintained as top-level skill directories in this repo. Clone it into `~/.agents/skills/ok-skills`; the directories inside already match the layout expected by `AGENTS.md`-driven workflows, and [`CLAUDE_AGENTS.md`](CLAUDE_AGENTS.md) provides a Claude Code-oriented agent playbook.
 
 If you are looking for **Codex skills**, **Claude Code skills**, **Cursor skills**, **OpenClaw skills**, reusable **CLAUDE.md / AGENTS.md** playbooks, or practical **SKILL.md** examples, this repository is designed to be both searchable and immediately usable.
 
@@ -87,15 +87,12 @@ Then ask naturally:
 - [exa-search](exa-search/SKILL.md): web, code, and company research with Exa search tools.
 - [reverse-engineer-anything](reverse-engineer-anything/SKILL.md): investigate shipped applications and binaries when source code does not explain behavior; use REA's CLI/MCP to gather evidence and compare versions.
 - [get-api-docs](get-api-docs/SKILL.md): fetch current third-party API and SDK documentation before coding.
-- [find-skills](find-skills/SKILL.md): discover existing skills when a user asks for a capability.
 
 ### Planning & Prompting
 
 - [planning-with-files](planning-with-files/SKILL.md): persistent markdown planning with `task_plan.md`, `findings.md`, and `progress.md`.
-- [deep-research](deep-research/SKILL.md): professional deep research report generation with parallel chapter writing, latest-data targeting, multilingual output, and built-in quality checks.
 - [diagnosing-bugs](diagnosing-bugs/SKILL.md): disciplined diagnosis loop for hard bugs and performance regressions.
 - [grilling](grilling/SKILL.md): reusable one-question-at-a-time interview loop for direct grill sessions.
-- [teach](teach/SKILL.md): run a stateful teaching workspace with missions, resources, lessons, and learning records.
 - [domain-modeling](domain-modeling/SKILL.md): build and sharpen project domain terminology, `GLOSSARY.md`, and ADRs.
 - [karpathy-guidelines](karpathy-guidelines/SKILL.md): behavioral coding guidelines that reduce overcomplication, hidden assumptions, and unverifiable changes.
 - [ponytail](ponytail/SKILL.md): Minimal coding with YAGNI, code reuse, standard libraries, and native platform features.
@@ -118,9 +115,9 @@ Then ask naturally:
 
 [`ponytail/`](ponytail/) tracks [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail) at `96608e078b2d5ea607c5c3b8b5a54d1c1fba6846`, retaining its MIT license. Only the standalone main skill is included, unchanged.
 
-[`unslop/`](unslop/) vendors [heydamir/unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) at `620163eedb3529d9cd23a3994ed8d287d06f760d`, created by [Damir Sokolovsky](https://x.com/heydamir). The skill is unchanged; the upstream [CC BY 4.0 license](unslop/LICENSE) is included.
+[`unslop/`](unslop/) vendors [heydamir/unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) at `7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd`, created by [Damir Sokolovsky](https://x.com/heydamir). The skill is unchanged; the upstream [CC BY 4.0 license](unslop/LICENSE) is included.
 
-[`security-audit/`](security-audit/) adapts Cloudflare’s source-review guidance and findings schema, and includes the coverage-ledger validator. [Cloudflare @ c1c8a8c](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit) · [MIT](security-audit/LICENSE)
+[`security-audit/`](security-audit/) adapts Cloudflare’s source-review guidance and findings schema, and includes the coverage-ledger validator. [Cloudflare @ ff8913c](https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit) · [MIT](security-audit/LICENSE)
 
 
 
@@ -142,8 +139,7 @@ Then ask naturally:
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | [ax](ax/SKILL.md)                                                   | AI-era curl for agents: fetch URLs, discover page structure, and extract structured data without throwaway parsers.                                                                  | [yusukebe/ax](https://github.com/yusukebe/ax/tree/main/skills/ax)                                                              |
 | [agent-browser](agent-browser/SKILL.md)                             | Browser automation CLI for AI agents: navigation, form filling, screenshots, extraction, and web testing.                                                                               | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser)                       |
-| [security-audit](security-audit/SKILL.md) | Review security controls in source code, cite evidence, and validate structured findings. | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit) |
-| [deep-research](deep-research/SKILL.md)                             | Professional deep research report generation with parallel chapter writing, latest-data targeting, multilingual output, and built-in quality checks.                                 | [hoolulu/deep-research](https://github.com/hoolulu/deep-research)                                                               |
+| [security-audit](security-audit/SKILL.md) | Review security controls in source code, cite evidence, and validate structured findings. | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit) |
 | [better-icons](better-icons/SKILL.md)                               | Search 200+ Iconify libraries and retrieve SVG icons through CLI or MCP tools.                                                                                                          | [better-auth/better-icons](https://github.com/better-auth/better-icons/tree/main/skills)                                       |
 | [unslop](unslop/SKILL.md) | Audit and refine AI-generated interfaces with a product-specific design direction, visual references, live-page snapshots, and optional story videos. | [heydamir/unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) |
 | [kimi-webbridge](kimi-webbridge/SKILL.md)                           | Control the user's real browser through a local daemon for navigation, forms, screenshots, page reading, and authenticated sessions.                                                   | [install.sh](https://cdn.kimi.com/webbridge/install.sh)                                                             |
@@ -151,10 +147,8 @@ Then ask naturally:
 | [find-docs](find-docs/SKILL.md)                                     | Use the Context7 CLI for current documentation lookup, API references, and code examples.                                                                                              | [upstash/context7](https://github.com/upstash/context7/tree/master/skills/find-docs)                                           |
 | [exa-search](exa-search/SKILL.md)                                   | Use Exa for web, code, and company research.                                                                                                                                            | Custom                                                                                                                         |
 | [reverse-engineer-anything](reverse-engineer-anything/SKILL.md) | Investigate shipped applications and binaries when source code does not explain behavior; use REA's CLI/MCP to gather evidence and compare versions. | [morluto/rea](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
-| [find-skills](find-skills/SKILL.md)                                 | Discover existing skills when users need specialized capabilities.                                                                                                                      | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills)                                       |
 | [get-api-docs](get-api-docs/SKILL.md)                               | Fetch current third-party API or SDK docs before writing code.                                                                                                                          | [andrewyng/context-hub](https://github.com/andrewyng/context-hub/tree/main/cli/skills/get-api-docs)                            |
 | [grilling](grilling/SKILL.md)                               | Reusable one-question-at-a-time interview loop for direct grill sessions.                                                                                      | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)                                |
-| [teach](teach/SKILL.md) | Teach a user a skill or concept through a stateful workspace of missions, resources, lessons, and learning records. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
 | [domain-modeling](domain-modeling/SKILL.md)                   | Build and sharpen project domain terminology, `GLOSSARY.md`, and ADRs.                                                                                         | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)                          |
 | [karpathy-guidelines](karpathy-guidelines/SKILL.md)                 | Behavioral coding guidelines that reduce overcomplication, hidden assumptions, and unverifiable changes.                                                                                                           | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines)               |
 | [ponytail](ponytail/SKILL.md) | Minimal coding with YAGNI, code reuse, standard libraries, and native platform features. | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail) |

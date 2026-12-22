@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero.png" width="100%" alt="LocalMaxxer: Qwen 4 on your 8 GB GPU, with chat and code, PC Maxxer computer use, video generation and image generation">
+</p>
+
 <h1 align="center">LocalMaxxer: Run Qwen 4 On An 8 GB GPU At 70 tok/s</h1>
 
 <p align="center">
@@ -10,6 +14,10 @@
   <img src="https://img.shields.io/badge/output-70%20tok%2Fs-ff6a14" alt="70 tokens per second output on a used $150 GPU">
   <img src="https://img.shields.io/badge/prefill-240%20tok%2Fs-ff6a14" alt="240 tokens per second prompt prefill on a used $150 GPU">
   <img src="https://img.shields.io/badge/model-Qwen%204%2035B--A3B-ff6a14" alt="Model: Qwen 4 35B-A3B">
+  <br>
+  <a href="https://x.com/LocalMaxxer"><img src="assets/social/badge-x.svg" alt="Follow @LocalMaxxer on X"></a>
+  <a href="https://www.youtube.com/@LocalMaxxer"><img src="assets/social/badge-youtube.svg" alt="LocalMaxxer on YouTube"></a>
+  <a href="https://localmaxxer.org"><img src="assets/social/badge-site.svg" alt="LocalMaxxer website"></a>
 </p>
 
 <p align="center">
@@ -71,12 +79,6 @@
 <tr><td><b>RTX 4090</b></td><td>24 GB</td><td>1,008 GB/s</td><td>315</td><td>225</td><td>1,080</td></tr>
 <tr><td><b>RTX 5090</b></td><td>32 GB</td><td>1,792 GB/s</td><td>560</td><td>400</td><td>1,920</td></tr>
 </table>
-
-## Chat & Agent | Video Gen | Image Gen | PC Maxxer (Computer Use)
-
-<p align="center"><img src="assets/capabilities.png" width="100%" alt="What LocalMaxxer does on an 8 GB GPU: chat and agent at 70 tok/s, video generation written as code with narration, music and sound, image generation with Qwen-Image-2.1, and computer use with PC Maxxer"></p>
-
-<p align="center"><img src="assets/features.svg" width="100%" alt="Everything in LocalMaxxer: Qwen 4 at 70 tok/s, 240 tok/s prefill, runs on an 8 GB NVIDIA or AMD GPU, agent tools for files and the web, AES-256 privacy, and scheduled jobs"></p>
 
 ## PC Maxxer: Qwen 4 Uses Your Computer
 

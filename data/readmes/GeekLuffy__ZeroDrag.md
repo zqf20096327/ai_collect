@@ -1,0 +1,209 @@
+<div align="center">
+
+<img src="assets/zerodrag-hero.svg" alt="ZeroDrag — Windows-native voice and screen agent" width="100%" />
+
+<br />
+
+[![Release](https://img.shields.io/badge/Release-v1.3.1-c9956b?style=flat-square&labelColor=242426)](https://github.com/GeekLuffy/ZeroDrag/releases/tag/v1.3.1)
+[![Website](https://img.shields.io/badge/Website-zerodrag.pro-6ba8dc?style=flat-square&labelColor=242426)](https://zerodrag.pro)
+[![Platform](https://img.shields.io/badge/Platform-Windows_11-5b8def?style=flat-square&labelColor=242426&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![Rust](https://img.shields.io/badge/Built_with-Rust-d97757?style=flat-square&labelColor=242426&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-34a87e?style=flat-square&labelColor=242426)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/GeekLuffy/ZeroDrag?style=flat-square&labelColor=242426&color=f5b041)](https://github.com/GeekLuffy/ZeroDrag/stargazers)
+
+<h1>ZeroDrag — Open-Source OpenAI Skydive Alternative for Windows</h1>
+<h3>Talk. It drives Windows.</h3>
+<p>A fast, open-source <strong>Windows 11 alternative to OpenAI Skydive</strong> — a voice-and-screen <strong>desktop computer-use agent</strong> compiled to a <strong>single ~7.3 MB pure-Rust executable</strong>.<br />Local &lt;50 ms fast-path, BYOK &amp; offline Ollama support, pre-JPEG password redaction, and a built-in MCP server. No Python. No Node.js. No Docker.</p>
+
+<p>
+  <a href="https://github.com/GeekLuffy/ZeroDrag/releases/latest/download/zerodrag.exe"><strong>Download zerodrag.exe</strong></a> ·
+  <a href="https://zerodrag.pro"><strong>Website</strong></a> ·
+  <a href="#why-zerodrag">Why ZeroDrag</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#safety">Safety</a> ·
+  <a href="#providers">Providers</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#mcp-server-mode">MCP</a>
+</p>
+
+<br />
+
+<img src="assets/zerodrag-demo.gif" alt="ZeroDrag live demo — voice command, cursor automation, pre-JPEG password redaction, and 7.3 MB Rust binary" width="840" />
+
+</div>
+
+---
+
+## Why ZeroDrag?
+
+Most desktop agents ship hundreds of megabytes of Python environments, browser containers, or fragile scripts. **ZeroDrag is one portable `zerodrag.exe`** built directly on native Windows APIs in pure Rust—so common commands run locally in **under 50 ms**, your API keys stay encrypted in Windows Credential Manager, and you stay in complete control.
+
+| | OpenAI Skydive | Typical desktop agents | **ZeroDrag** |
+| :--- | :--- | :--- | :--- |
+| **Platform** | macOS first (Pro rollout) | Cross-platform wrapper | **Windows 11 native** |
+| **Pricing & License** | $100–$500/mo Pro (closed) | Varies | **Free, MIT open source** |
+| **Install size** | ChatGPT desktop app | Python + Playwright (500 MB+) | **Single ~7.3 MB `.exe`** |
+| **Common commands** | Cloud round-trip | Cloud LLM round-trip | **Local `<50 ms` fast-path** (0 API calls) |
+| **Models** | OpenAI only | Usually 1–2 providers | **BYOK + Local (Ollama / LM Studio / vLLM)** |
+| **API key storage** | Account-bound | `.env` plaintext files | **Windows Credential Manager (DPAPI)** |
+| **Password safety** | Live video stream | Screenshots sent raw | **Auto-redacted `#000000` before encoding** |
+| **MCP server** | — | Rarely included | **Built-in (`--mcp`, 9 stdio tools)** |
+| **Emergency stop** | Move mouse / `Esc` | Alt-Tab & kill terminal | **`Esc × 2` kill switch + physical mouse pause** |
+
+---
+
+## Architecture
+
+<p align="center">
+  <img src="assets/zerodrag-pipeline.svg" alt="ZeroDrag execution pipeline: Voice/Text to Local Fast-Path to SafetyGate to Windows Native executor with automatic BYOK fallback" width="100%" />
+</p>
+
+ZeroDrag is a single native binary organized as a clean **6-crate Cargo workspace** (`zerodrag-app`, `zerodrag-core`, `zerodrag-llm`, `zerodrag-win`, `zerodrag-ui`, `zerodrag-test-fixture`) powered directly by `DXGI Desktop Duplication`, `Windows.Graphics.Capture`, `IUIAutomation` (dedicated STA thread), `WASAPI`, `SendInput`, and `Windows DPAPI`.
+
+---
+
+## Features
+
+- **Voice Control That Doesn't Hallucinate** — Hold **`Right Ctrl`** for Push-to-Talk or click **Start** for continuous listening. Built-in 20 ms frame slicing, adaptive noise gating, `850 ms` endpointing, decoupled background STT worker, stateful resampling, silence trimming, and transcript-gated barge-in ignore fans, coughs, and filler words so background noise never cuts off or kills running tasks.
+- **Instant Local Fast-Path** — Everyday actions execute immediately without burning API quota:
+  - Open apps & Windows Settings (`open Spotify`, `bluetooth settings`, `task manager`)
+  - Control media & volume natively via Core Audio (`stop spotify`, `pause spotify`, `volume 40%`, `mute`)
+  - Jump straight to Gmail sender searches (`open mail from GitHub`) or YouTube searches
+  - Solve math, snap windows, take screenshots, and run follow-up commands (`undo`, `redo`, `again`)
+- **Three Modes & Local Permissions**
+  - **Drive** *(default)*: Acts directly with semantic UI Automation and smooth, visible cursor movement.
+  - **Dry-Run**: Previews every planned step and waits for approval before executing.
+  - **Guide**: Highlights where to click without ever touching your mouse or keyboard.
+  - **Permissions (`Request Review | Auto | Turbo`)**: Choose confirmation level in Settings; approve or deny directly from the **inline Dynamic Island** pill without switching windows.
+- **Background Mode, Private Capture & Excluded Apps** — Toggle **Background mode** in Settings to send clicks without hijacking your physical mouse pointer *(mutually exclusive with cursor glide)*, enable **Private capture** to mask everything outside the active window, and add **Excluded apps** to redact sensitive windows on every frame.
+- **Saved Routines, Per-App Notes & Aliases** — Manage **Excluded apps**, **Per-app notes**, and **Custom aliases** in **Privacy & Rules**, auto-record successful tasks into `routines.json`, create/preview routines on **`Ctrl+4`**, and launch top 3 pinned routines right from Command.
+- **Usage & Savings Ledger (`Ctrl+2`)** — Built-in token, cost, and local fast-path savings dashboard with per-model breakdown, frame-skip counts, and disk log tailing/search (`tail_logs` / `open_log_dir`).
+- **In-App Streaming Auto-Updater & Interactive Onboarding** — Bottom-right update toast with release notes, HTTPS/SHA-256 verified streaming updates (`100 MiB` cap), one-click **Restart Now** (`relaunch_app`), interactive 3-step setup guide with safe **Dry-Run** default, and `zerodrag.exe --doctor` readiness checks including a 20-token API ping.
+- **Customizable Workspace & Compact HUD** — Dark & light themes with true window transparency (`70%–100%`), CSS `zoom` UI scale (`90%–110%`), compact/comfortable density, 5 AA-contrast accent colors, system tray support, Dynamic Island status/approval pill, and an always-on-top **`Ctrl+H`** compact capsule HUD.
+
+---
+
+## Safety
+
+ZeroDrag is built around defense-in-depth—it pauses or asks whenever risk appears:
+
+- **Double-`Esc` Kill Switch** — Aborts active runs and releases held modifier keys immediately from anywhere.
+- **Physical Takeover** — Moving your mouse or typing in Drive mode pauses automation instantly.
+- **Password & Secret Redaction** — Password fields are blacked out in memory *before* screenshot encoding, and values are replaced with `[REDACTED]`.
+- **4-Tier Risk Gate** — Shells, installers, deletes, and sensitive actions always require explicit confirmation; email drafts pause before clicking Send.
+- **Strict URL & Domain Hygiene** — Blocks unknown bare-domain misfires and malformed URLs before launching your browser.
+
+For deeper technical details, see [ARCHITECTURE.md](ARCHITECTURE.md) and [SECURITY.md](SECURITY.md).
+
+### Data Boundary
+
+| Mode | Data leaving your PC | Destination |
+| :--- | :--- | :--- |
+| **Local fast-path / `--doctor`** | None *(API ping only if key configured)* | Local machine |
+| **Ollama / LM Studio / vLLM** | None | `127.0.0.1` / your LAN |
+| **Cloud BYOK (Gemini / OpenAI / Anthropic / OpenRouter)** | Password-redacted frames + prompt text | Your configured API endpoint |
+| **Live Voice (WebSocket)** | Mic audio while active | Gemini Live API |
+
+---
+
+## Providers
+
+Bring your own API key (**BYOK**) or run completely offline. Keys are encrypted with **Windows DPAPI** and never leave your machine in plaintext.
+
+| Provider | Notes |
+| :--- | :--- |
+| **Google Gemini** *(Recommended)* | Fast REST SSE planner (`gemini-3.5-flash-lite`) + persistent Live Voice WebSocket |
+| **OpenAI** | Modern GPT presets (`gpt-6-luna`, `gpt-4.1`, `gpt-4o-mini`, `o4-mini`) |
+| **Anthropic** | Claude Messages API (`claude-haiku-5.5`, `claude-sonnet-4`) |
+| **OpenRouter** | Unified multi-vendor routing |
+| **DeepSeek · Qwen · GLM · Kimi** | Region-matched OpenAI-compatible endpoints |
+| **Local (Ollama / LM Studio / vLLM)** | 100% offline via custom OpenAI-compatible URL |
+
+---
+
+## Quick Start
+
+### Option 1: Download the Binary (Recommended)
+
+1. Download the latest [`zerodrag.exe`](https://github.com/GeekLuffy/ZeroDrag/releases/latest/download/zerodrag.exe) (Windows 11 x64).
+2. *(Optional)* Verify integrity against [`SHA256SUMS.txt`](https://github.com/GeekLuffy/ZeroDrag/releases/latest/download/SHA256SUMS.txt):
+   ```powershell
+   Get-FileHash .\zerodrag.exe -Algorithm SHA256
+   ```
+3. Launch `zerodrag.exe` — the **3-step zero-key onboarding** starts safely in **Dry-Run** mode. Try **`See it work first`** with no API key, pick a **`Quiet / Normal / Noisy`** Voice preset in **Settings → Voice**, or press **`Ctrl + 3`** to add your key.
+4. *(Optional)* Run a quick readiness check (mic, admin/UIPI, Ollama, and 20-token API ping):
+   ```powershell
+   .\zerodrag.exe --doctor
+   ```
+
+> **Note:** ZeroDrag is not code-signed yet, so Windows SmartScreen may show a warning on first launch (*More info → Run anyway*).
+
+### Option 2: Build from Source
+
+Requires **Windows 11 (x64)**, stable **Rust** (`x86_64-pc-windows-msvc`), and Visual Studio C++ Build Tools.
+
+```powershell
+cargo build --release -p zerodrag-app
+.\target\release\zerodrag.exe
+```
+
+---
+
+## Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Right Ctrl` *(hold)* | **Push-to-Talk** — speak anytime, even while paused |
+| `Esc × 2` | **Emergency Stop** — abort immediately & release keys |
+| `Ctrl + H` | Toggle **Compact HUD** |
+| `Ctrl + 1` | Command Workspace |
+| `Ctrl + 2` | **Usage & Savings Ledger** + Execution Logs |
+| `Ctrl + 3` | AI Providers & BYOK |
+| `Ctrl + 4` | Open Windows, Safety & **Saved Routines** |
+| `Ctrl + 5` | Settings (General, Appearance, Voice, Privacy & Rules, Shortcuts) |
+
+---
+
+## MCP Server Mode
+
+Expose ZeroDrag's window enumeration, sanitized UI Automation snapshots, local fast-path actions, CSV reading, and Google Workspace draft/Sheets tools to MCP clients over stdio (shares the live **`Esc × 2`** kill switch and active config mode):
+
+- `zerodrag_list_windows` · `zerodrag_snapshot_uia` · `zerodrag_fast_action` · `office_read_csv`
+- `gmail_list_threads` · `gmail_get_message` · `gmail_create_draft` · `sheets_read_range` · `sheets_update_range`
+
+```json
+{
+  "mcpServers": {
+    "zerodrag": {
+      "command": "C:\\path\\to\\zerodrag.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+---
+
+## Community & Contributing
+
+Contributions are welcome — especially if you want to help make native Windows desktop agents faster, safer, and rock-solid:
+
+- **Testing & bug reports:** Multi-monitor / mixed-DPI scaling (`125%–200%`) and real-world app automation feedback
+- **Provider adapters:** Expanding model presets and realtime support in `crates/zerodrag-llm`
+- **Fast-path & safety rules:** Adding deterministic local commands and stricter guards in `crates/zerodrag-core`
+- **UI Automation tests:** Tightening targeting and password-redaction coverage in `crates/zerodrag-test-fixture`
+
+Links:
+- **Releases & Changelog:** [Releases](https://github.com/GeekLuffy/ZeroDrag/releases) · [CHANGELOG.md](CHANGELOG.md)
+- **Bug reports & ideas:** [Open an issue](https://github.com/GeekLuffy/ZeroDrag/issues)
+- **Contributing guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Security policy:** [SECURITY.md](SECURITY.md)
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
+
+<div align="center">
+  <sub>If ZeroDrag saves you time, consider giving it a ⭐ on GitHub!</sub>
+</div>

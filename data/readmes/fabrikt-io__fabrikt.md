@@ -255,6 +255,7 @@ Usage: <main class> [options]
 |                                         | CHOOSE ONE OF: |
 |                                         |   `ONLY_WHEN_REQUESTED` - Use additional properties only when declared by the schema |
 |                                         |   `UNLESS_EXPLICITLY_DISABLED` - Allow additional properties unless explicitly disabled by the schema |
+|   `--aggregate-client-name`             | Set the class name for AGGREGATE_CLIENT. The default comes from info.title with the Client suffix. |
 |   `--api-file`                          | This must be a valid Open API v3 spec. All code generation will be based off this input. Accepts either a local file path or a resolvable http(s) URL. |
 |   `--api-fragment`                      | A partial Open API v3 fragment, to be combined with the primary API for code generation purposes. Accepts either a local file path or a resolvable http(s) URL. |
 |   `--auth`                              | Authorization header(s) sent when fetching a remote --api-file, --api-fragment, or remote `$ref`. Repeatable, format 'Name: value'. Value may contain `${ENV_VAR}` placeholders, name an env var, or contain !cmd (at start or after whitespace) to run a shell command and substitute its trimmed stdout (e.g. --auth "Authorization: Bearer !generate-fresh-auth-token"). |
@@ -275,6 +276,7 @@ Usage: <main class> [options]
 |                                         |   `SPRING_RESPONSE_ENTITY_WRAPPER` - This option adds the Spring-ResponseEntity generic around the response to be able to get response headers and status (only for OpenFeign clients). |
 |                                         |   `SPRING_CLOUD_OPENFEIGN_STARTER_ANNOTATION` - This option adds the @FeignClient annotation to generated client interface |
 |                                         |   `GROUP_BY_TAG` - This option groups clients based on the first tag rather than paths |
+|                                         |   `AGGREGATE_CLIENT` - Generates one class in the base package with a property for each generated client |
 |                                         |   `OKHTTP_NON_NULL_RESPONSE_PAYLOADS` - This option makes ApiResponse.data non-null. Responses declared with a body must return one: a missing body, or one that deserializes to null, throws ApiException. An operation that declares both a body response and an empty success response (e.g. 200 and 204) throws on the empty success. Binary responses return an empty ByteArray for an empty body (only for OkHttp clients) |
 |                                         |   `RESPONSE_MEDIA_TYPE_FUNCTIONS` - This option adds, for each operation whose success responses declare a different JSON schema per media type, one function per media type. The function always sends that media type as the Accept header and returns that schema's type instead of JsonNode. Its name is the operation's function name plus the media subtype, e.g. getItemsVndCustomJson for application/vnd.custom+json (only for OkHttp, OpenFeign and Spring HTTP Interface clients) |
 |                                         |   `DYNAMIC_BASE_URL` - This option makes ApiConfiguration.basePath empty, allowing you to set the base URL at runtime (only for Ktor clients) |
@@ -295,6 +297,10 @@ Usage: <main class> [options]
 |                                         |   `SSE_EMITTER` - This option makes generated controller functions have Type SseEmitter (works only with Spring Controller generator) |
 |                                         |   `WEBFLUX_FILE_PARTS` - Use `FilePart` for binary multipart uploads in Spring WebFlux controllers. Defaults to `MultipartFile` |
 |                                         |   `RESPONSE_MEDIA_TYPE_VERSIONS` - This option emits one abstract method per API version for an operation whose success responses are versioned variants of a single media type (keys carrying a `version` parameter), each with a narrow `produces` and `@RequestMapping(version = "...")` (works only with Spring Controller generator) |
+|                                         |   `KTOR_OPERATION_METADATA_ON` - Emits OperationMetadata, OperationMetadataKey, ApplicationCall.operationMetadata, and attaches per-operation metadata to Ktor Route.attributes (works only with Ktor Controller generator) |
+|                                         |   `KTOR_OPERATION_METADATA_OFF` - Disables Ktor operation metadata generation. Default; takes precedence over KTOR_OPERATION_METADATA_ON (works only with Ktor Controller generator) |
+|                                         |   `KTOR_WRAP_ROUTE_ON` - Adds a wrapRoute parameter to generated Ktor *Routes functions to wrap each route with custom logic such as authentication or plugins; implies KTOR_OPERATION_METADATA_ON (works only with Ktor Controller generator) |
+|                                         |   `KTOR_WRAP_ROUTE_OFF` - Disables the wrapRoute parameter on generated Ktor *Routes functions. Default; takes precedence over KTOR_WRAP_ROUTE_ON (works only with Ktor Controller generator) |
 |   `--http-controller-target`            | Optionally select the target framework for the controllers that you want to be generated. Defaults to Spring Controllers |
 |                                         | CHOOSE ONE OF: |
 |                                         |   `SPRING` - Generate for Spring framework. |
@@ -340,6 +346,7 @@ Usage: <main class> [options]
 |                                         |   `ADD_FILE_DISCLAIMER` - This option adds a disclaimer to the generated files. |
 |                                         |   `ADD_GENERATED_ANNOTATION` - Annotate generated types and top-level functions with javax.annotation.processing.Generated. |
 |   `--resources-path`                    | Allows the path for generated resources to be overridden. Defaults to `src/main/resources` |
+|   `--schema-type-mapping`               | Map a named schema in components/schemas that Fabrikt generates no class for, such as a string id, to a Kotlin type. Use SchemaName=KotlinFqcn. Fabrikt uses the Kotlin type wherever the schema is referenced. Optionally add ;kotlinx=SerializerFqcn for kotlinx.serialization. Takes precedence over --custom-type-mapping. Generated clients send the type's toString() as a path, query or header value. A server needs a converter from String. Fabrikt adds no constraint annotations from the schema, such as minimum or pattern. The Kotlin type must enforce them. |
 |   `--serialization-library`             | Specify which serialization library to use for annotations in generated model classes. Default: JACKSON_3 |
 |                                         | CHOOSE ONE OF: |
 |                                         |   `JACKSON` - Use Jackson 2 for serialization and deserialization |
@@ -370,6 +377,9 @@ Usage: <main class> [options]
 |                                         |   `DATE_AS_STRING` - Ignore string format `date` and use `String` as the type |
 |                                         |   `DATE_AS_LOCALDATE` - Use `java.time.LocalDate` as the date type. Default for Jackson |
 |                                         |   `DATE_AS_KOTLINXLOCALDATE` - Use `kotlinx.datetime.LocalDate` as the date type. Default for kotlinx.serialization |
+|                                         |   `TIME_AS_STRING` - Use `String` for the `time` format. Default |
+|                                         |   `TIME_AS_OFFSETTIME` - Use `java.time.OffsetTime` for the `time` format and preserve the UTC offset |
+|                                         |   `TIME_AS_LOCALTIME` - Use `java.time.LocalTime` for offset-free times. The type discards any offset information |
 |                                         |   `DATETIME_AS_STRING` - Ignore string format `date-time` and use `String` as the type |
 |                                         |   `BYTEARRAY_AS_INPUTSTREAM` - Use `InputStream` as ByteArray type. Defaults to `ByteArray` |
 |                                         |   `ANY_AS_JSONELEMENT` - Use `kotlinx.serialization.json.JsonElement` for untyped (any) schemas and `JsonObject` for untyped objects. Requires the KOTLINX_SERIALIZATION serialization library. Default for kotlinx.serialization |

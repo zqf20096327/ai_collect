@@ -8,19 +8,26 @@
   <a href="https://www.npmjs.com/package/whale-memory-core">npm</a>
 </p>
 
-> **English summary.** whale-memory is an autobiographical memory library for AI characters and long-running agents. It keeps the original experience (`then`), appends later changes of mind instead of overwriting them (`later`), reads memory as of any past date (`asOf`), and supports reversible sealing and search of past conversations, in Chinese and English. Data stays on your machine; connect through MCP, CLI, JavaScript or a local HTTP API. **[Read the full English README →](README.en.md)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/whale-memory-core"><img alt="npm 版本" src="https://img.shields.io/npm/v/whale-memory-core"></a>
+  <a href="https://github.com/firefly1office/whale-memory/actions/workflows/check.yml?query=branch%3Amain"><img alt="自动检查" src="https://img.shields.io/github/actions/workflow/status/firefly1office/whale-memory/check.yml?branch=main&amp;label=CI"></a>
+  <a href="LICENSE"><img alt="许可证 MIT" src="https://img.shields.io/npm/l/whale-memory-core"></a>
+  <a href="https://glama.ai/mcp/servers/firefly1office/whale-memory"><img alt="whale-memory 在 Glama 上的评分" src="https://glama.ai/mcp/servers/firefly1office/whale-memory/badges/score.svg"></a>
+</p>
 
 # AI 可以改主意，过去不必重写。
 
-**whale-memory** 是为 AI 角色和长期运行的 Agent 设计的**自传体记忆库**。支持中英文检索，数据保存在本机，可通过 MCP、CLI 或 JavaScript 接入。
+AI 角色换个会话，就不记得自己经历过什么。**whale-memory 给它一本自己的日记**：当时怎么想的原样留着，后来改了主意就写在后面，随时能翻回那一天。
 
-> **初读**　我以为守灯人怕黑。
->
-> **两天后**　现在觉得，她是在给晚归的船留灯。
+[![守灯人的读书笔记：初读时写「我以为守灯人怕黑」，两天后添上「现在觉得，她是在给晚归的船留灯」；把时间拨回初读那天，只剩第一句](docs/assets/timeline-zh.gif)](https://firefly1office.github.io/whale-memory/)
 
-她一开始就觉得守灯人在等船吗？翻开今天的读书笔记，两句话都在。**把时间拨回初读那天，只能读到第一句。**
+初读时，她以为守灯人怕黑。两天后，她改了主意。**把时间拨回初读那天，只能读到第一句。**
 
-**[▶ 拖动时间轴，看看她怎么改了主意](https://firefly1office.github.io/whale-memory/)**　无需安装。网页用虚构笔记模拟回看、封存和想象。
+**[▶ 自己拖一拖这条时间轴](https://firefly1office.github.io/whale-memory/)**　无需安装，网页用的是虚构笔记，还能试试封存和想象。
+
+这是一个**自传体记忆库**，适合 AI 角色、AI 伴侣和长期运行的 Agent。中英文都能检索，数据存在本机，不需要 API 密钥，可以通过 MCP、CLI 或 JavaScript 接入。
+
+> **English summary.** whale-memory is an autobiographical memory library for AI characters and long-running agents. It keeps the original experience (`then`), appends later changes of mind instead of overwriting them (`later`), reads memory as of any past date (`asOf`), and supports reversible sealing and search of past conversations, in Chinese and English. Data stays on your machine; connect through MCP, CLI, JavaScript or a local HTTP API. **[Read the full English README →](README.en.md)**
 
 ## 在本机试一试
 
@@ -50,6 +57,7 @@ node --test tests/autobiographical-demo.test.mjs
 | 当初为什么这么想？ | `then` 保留最初的经历、想法和感受。 |
 | 后来改过几次主意？ | `later` 按时间追加后记，可以分别查到原文。 |
 | 到那天为止，已经知道什么？ | `asOf` 只读截止当时写下的内容，之后的后记不会提前出现。 |
+| 当时的依据，后来变了吗？ | 用 `refs` 引用过的经历又添了后记，读引用它的那条时会提示「依据后来有更新」。 |
 | 如果她今天封存了这件事呢？ | 默认读取会跳过它，即使把时间拨回封存之前。解封后可以再读。 |
 | 她想象过的未来，后来发生了吗？ | `imagined` 单独存放设想，默认关闭。是否发生，要看经历记录。 |
 
@@ -129,11 +137,13 @@ console.log(entry.later[0].thought)
 
 用 npm 包跟着教程做能力自检时，请运行 `npx -y -p whale-memory-core whale-memory selftest`。
 
-[从零接入](docs/tutorial.md) · [参考宿主](examples/reference-host/host.mjs) · [本机服务](adapters/http/README.md) · [Python 客户端](adapters/python/whale_memory_http.py) · [宿主集成](docs/integrate-zh.md)
+[从零接入](docs/tutorial.md) · [参考宿主](examples/reference-host/host.mjs) · [本机服务](adapters/http/README.md) · [Python 客户端](adapters/python/whale_memory_http.py) · [Python 守灯人示例](examples/python-lighthouse/README.md) · [宿主集成](docs/integrate-zh.md)
 
 ## 查过去的对话
 
 实验工具 `memory_search` 按会话找原文，按时间排列，超出字数预算时提示省略的数量。库接口是 `searchMemory(dir, query, { allows, limit, maxChars, asOf, lang })`。推荐把返回的 `text` 原样交给模型；要自己取材料时注意，`items` 跟 `text` 一样按时间排列，相关性名次在每项的 `rank`（1 最相关）。实验接口可能变化，接入时请固定版本。
+
+对话最好按会话存：给每句的 `then.state.episode` 写同一个会话名，查到时会带着上下文一起交出来。没标会话、逐句存的对话，排序会参考前后五分钟内的句子；问句点到谁的名字，就偏向谁说的话。程序靠「名字: 原话」这种写法认对话，重复写的「标签: 内容」（例如多条「地点: …」「天气: …」）也会按对话算。
 
 中文查询在原有结果装满以后，如果字数预算还有剩，会给交出的每一组最多再挂两条「比这组晚、跟这组相连」的记录：`items[].after`，`text` 里放在该组后面，带一行说明。`after` 不在相关性名次里，只表示跟这组有相同的具体字词、或者引用了这组的记录，不是答案，也不一定是同一件事；原有的内容一个字都不会为它让位。英文查询没有这一段。
 

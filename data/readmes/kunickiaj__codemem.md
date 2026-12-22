@@ -331,21 +331,38 @@ Setup, config, uninstall, and troubleshooting: [Pi extension](docs/plugin-refere
 >
 > Optional turn feedback starts off. When enabled, OpenCode 2 sends the local
 > Viewer the user message ID and a digest of the context Codemem supplied.
+> It also sends the IDs of any memories left out because the session already has
+> them, so you can still rate the new ones.
 > This identifies the turn for review without sending ratings to the model.
 > Native review clients use a [location-scoped RPC](docs/opencode-v2-contract.md#native-feedback-rpc)
 > separate from the notification queue.
-> The experimental Desktop plugin adds **Review context** to your messages
+> The experimental Desktop plugin adds **Review Codemem context** to your messages
 > in local sessions. Interactive training is optional and starts off.
+> **On demand** keeps review manual. **Active** offers
+> selected turns and **Intensive** offers each eligible turn above the
+> composer without moving focus. Choose **Helpful**, **Not helpful**,
+> **Add correction** or **Skip**. Desktop hides the card while you switch windows
+> and checks access when you return. Starting another turn clears the card
+> and any draft correction. An open review panel also hides its text while you
+> switch windows, then returns to the same item and unsent correction.
+> If you already enabled it, new turns can include older memories, memories
+> from your other devices and memories shared with you. Your ratings stay
+> on this device. Rating a memory does not edit it or change anyone else's ranking.
 > On macOS and Linux, OpenCode V2 automatically registers each verified
 > session with a compatible local Viewer running under the same OS account.
 > It sends checkout paths over a [private Unix socket](docs/opencode-v2-contract.md#local-checkout-registration)
 > so you can review sessions in different Git checkouts. Older Viewers use
 > the launch checkout. Ordinary recall still works if registration fails.
+> When training is on, the first retrieval in a session waits up to 250 ms for
+> registration so you can review that turn in any checkout. If the Viewer restarts, the next
+> retrieval registers the session again and waits the same way.
 > In the OpenCode 2 TUI, open `/codemem-review` to review a turn using
 > [keyboard shortcuts](docs/opencode-v2-contract.md#terminal-review).
-> Active and Intensive modes suggest items inside the review panel. They
-> never open it automatically or send chat messages.
-> Active prioritizes replacements and recent memories with no query match.
+> Press `h` for Helpful, `n` for Not helpful, `w` for Wrong or `o` for Outdated.
+> On demand keeps review manual. Active offers feedback above the prompt on
+> selected new turns. Intensive offers one item per eligible new turn.
+> Click **Helpful**, **Not helpful**, **Add correction** or **Skip**, or keep typing.
+> Feedback stays private, including ratings of shared or synced memories.
 > In the local Viewer, open **Learning → Interactive training and feedback**
 > to change the switch, undo a current rating or delete feedback from a past attempt.
 
@@ -378,7 +395,7 @@ In MCP and native OpenCode tools, pass `compact: true` to `memory_get_observatio
 
 After OpenCode compacts a conversation, codemem skips the checkpoint summary when searching for memories. When combining the opening prompt with a new request, codemem drops the opener if the full query would exceed 250 characters or contain angle brackets.
 
-**Injection** happens automatically. The plugin builds a query from the current session context (first prompt, latest prompt, project, recently modified files), asks the long-lived local viewer to build the pack, and appends the result to the latest user message via `experimental.chat.messages.transform`. Before sending prompt-derived POST data, it performs a payload-free viewer/profile handshake and rejects redirects. Retryable viewer transport, version, database-target, effective identity/config-target, compression-setting, embedding-setting mismatch, or pre-handshake structured request failures fall back to the existing CLI path; structured request errors become terminal only after compatibility is established. Prior injected message blocks are replayed byte-for-byte on later turns so provider prompt caches can keep the stable prefix. Set `CODEMEM_INJECT_SURFACE=system` to use the legacy system-prompt surface. Raw-event capture uses a separate queue-first path: Viewer durably accepts the envelope before SQLite ingestion and returns `202`; if Viewer is unavailable, OpenCode saves the exact envelope to a private local spool and retries it over HTTP without launching a per-event CLI process. Bounded database, identity, contract, and connection notices omit target values, paths, payloads, subprocess output, and addresses. Each retrieval and current-request cache reuse is recorded through the viewer-backed local evidence ledger with bounded memory identities, machine-readable reason codes, delivery status, and safe repository-relative working-set paths; retryable ledger transport failures retain the CLI fallback. Repository-contained absolute tool paths are converted to repository-relative `/` paths before retrieval; outside-repository, traversing, blank, and overlong paths are omitted. Prompts, pack text, memory content, and absolute paths are not copied into the ledger, historical message reconstruction creates no new attempts, and recording failures never block injection. After a plugin restart, usable context also remains fail-open when fresh ledger-identity repair fails; fallback bytes are injected without attributing delivery to either the conflicted or failed attempt.
+**Injection** happens automatically. The plugin builds a query from the current session context (first prompt, latest prompt, project, recently modified files), asks the long-lived local viewer to build the pack, and appends the result to the latest user message via `experimental.chat.messages.transform`. Before sending prompt-derived POST data, it performs a payload-free viewer/profile handshake and rejects redirects. Retryable viewer transport, version, database-target, effective identity/config-target, compression-setting, embedding-setting mismatch, or pre-handshake structured request failures fall back to the existing CLI path; structured request errors become terminal only after compatibility is established. OpenCode waits up to 20 seconds for the Viewer to build the pack before it uses the CLI, because a large store can be slow to read from a cold disk. The profile and ledger requests wait 2 seconds. When a lookup takes longer than one second, OpenCode Desktop and the terminal show "Looking up memories…" next to the prompt until it finishes. The model does not see this message. In Desktop, a feedback card closes when you send the next prompt. Set `CODEMEM_INJECT_HTTP_MAX_TIME_S` to use one timeout for all of them. Prior injected message blocks are replayed byte-for-byte on later turns so provider prompt caches can keep the stable prefix. Set `CODEMEM_INJECT_SURFACE=system` to use the legacy system-prompt surface. Raw-event capture uses a separate queue-first path: Viewer durably accepts the envelope before SQLite ingestion and returns `202`; if Viewer is unavailable, OpenCode saves the exact envelope to a private local spool and retries it over HTTP without launching a per-event CLI process. Bounded database, identity, contract, and connection notices omit target values, paths, payloads, subprocess output, and addresses. Each retrieval and current-request cache reuse is recorded through the viewer-backed local evidence ledger with bounded memory identities, machine-readable reason codes, delivery status, and safe repository-relative working-set paths; retryable ledger transport failures retain the CLI fallback. Repository-contained absolute tool paths are converted to repository-relative `/` paths before retrieval; outside-repository, traversing, blank, and overlong paths are omitted. Prompts, pack text, memory content, and absolute paths are not copied into the ledger, historical message reconstruction creates no new attempts, and recording failures never block injection. After a plugin restart, usable context also remains fail-open when fresh ledger-identity repair fails; fallback bytes are injected without attributing delivery to either the conflicted or failed attempt.
 
 **Private text** wrapped in `<private>` and `</private>` is removed before codemem stores an event or sends it to the observer. The OpenCode, Claude Code, Codex and Pi integrations also remove it before writing an event to a retry spool or saving session hints. A block protects only the message or tool field it is written in. Text stored before upgrading, explicit remember-tool saves, imported prompts and artifacts, and routing identifiers are not covered. See [Keep text out of memory](docs/user-guide.md#keep-text-out-of-memory-with-private) for the rules.
 

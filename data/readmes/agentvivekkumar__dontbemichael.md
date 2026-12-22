@@ -31,7 +31,7 @@ runs on your computer.
 
 <br>
 
-**[Download for Mac](https://github.com/agentvivekkumar/dontbemichael/releases/latest)** · **[Download for Windows](https://github.com/agentvivekkumar/dontbemichael/releases/latest)**
+**[Download for Mac](https://github.com/agentvivekkumar/dontbemichael/releases/latest)** · **[Download for Windows](https://github.com/agentvivekkumar/dontbemichael/releases/latest)** · **[Download for Linux](https://github.com/agentvivekkumar/dontbemichael/releases/latest)**
 
 </div>
 
@@ -43,8 +43,8 @@ runs on your computer.
 > brings you only the calls that need you.
 
 > [!TIP]
-> **New in 0.6.9: a long card on Needs you opens wide.** Read and edit a long email draft at full
-> size, and speak to Michael with your Mac's own Dictation.
+> **New in 0.7.0: questions come to you.** When a team member needs a yes to run something, you get
+> a card in plain words: Allow once, Always allow or Don't allow.
 
 ## Contents
 
@@ -203,14 +203,14 @@ merges and updates them, so memory gets better instead of piling up.
 ### You stay in charge
 
 Spending money, deleting things and changes of scope come to you. A team member that loops or
-keeps failing is steered, then held, then stopped, and one stuck on a prompt is restarted by the
+keeps failing is told, then held while Michael steps in, and one stuck on a prompt is restarted by the
 app instead of handed to you. Each one works under house rules: state only
 what it can trace to a source, say when it doesn't know, and never make up people, customers or
 quotes.
 
 </td>
 <td width="50%">
-  <img src="./branding/reference/studio/settings-autonomy.png" alt="Settings, Agents: the default model, approvals and the circuit breaker" width="100%">
+  <img src="./branding/reference/studio/settings-autonomy.png" alt="Settings, Agents: the Claude sign in, the default model and the plan" width="100%">
 </td>
 </tr>
 <tr>
@@ -287,7 +287,8 @@ and signs you in where you can see it, or takes an Anthropic API key instead.
 
 ### What you need
 
-- A Mac with Apple Silicon or Intel, or a Windows 11 PC (x64).
+- A Mac with Apple Silicon or Intel, a Windows 11 PC (x64), or a Linux PC (x64) with Ubuntu 24.04,
+  Debian 13 or a system as new.
 - [Claude Code](https://claude.com/claude-code), signed in to your Claude plan. A Claude Max plan
   keeps the office running all day; smaller plans reach their usage limit during the day, and the
   office takes a break until it resets, while scheduled jobs still go out on time and wait in the
@@ -350,7 +351,8 @@ later the AppImage does not start; use the `.deb` there.
 - **Which businesses run the office.** Don't Be Michael is 100% free. To justify the investment we
   need to see interest and impact, so once a week the app tells us your business name, website,
   city, state, country and kind of business, and the industry you typed if none fitted. We keep it
-  in our PostHog account and never share or sell it to anyone. To have your business removed, email
+  in our PostHog account and never sell it. We may list your business by name, place, website and logo
+  on dontbemichael.com. To have your business removed, from the site and from our records, email
   hello@dontbemichael.com. See [`TELEMETRY.md`](./TELEMETRY.md#which-businesses-run-the-office).
 - **No other usage data.** Beyond that record the app sends nothing about how you use it. Failures
   the developers can fix in code (a crash, a team member stuck in a loop) are reported

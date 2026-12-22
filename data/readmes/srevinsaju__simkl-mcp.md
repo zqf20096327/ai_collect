@@ -90,7 +90,15 @@ cargo test --workspace
 - [`crates/simkl-mcp`](crates/simkl-mcp): the server: tools, authorization server, and views.
 - [`ui`](ui): the MCP Apps views, built into single-file HTML.
 
-The previous TypeScript server (`src/`) still deploys from this repository until the switch is complete.
+### Add a language
+
+The landing page's words are in [`crates/simkl-mcp/locales`](crates/simkl-mcp/locales), one [Fluent](https://projectfluent.org/fluent/guide/) file per language.
+
+1. Copy `en.ftl` to `<language tag>.ftl`, for example `de.ftl` or `pt-BR.ftl`.
+2. Translate what follows each `=`. Messages you leave out are shown in English.
+3. Run `cargo test -p simkl-mcp`, which fails if the file has a mistake in its syntax.
+
+The page is then served at `/<language tag>`, and linked from the others.
 
 ## License
 

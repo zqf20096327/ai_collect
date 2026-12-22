@@ -1,0 +1,185 @@
+<p align="center">
+  <img alt="Mistral 5 Nano 95B on one DGX Spark: 80 tokens per second on agent turns, 3 times Mistral's vLLM build" src="media/header.jpg">
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> · <a href="#speed">Speed</a> · <a href="#quality">Quality</a> · <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+# Mistral 5 Nano (NemoChonk 95B) on a Single NVIDIA DGX Spark
+
+<p align="center">
+  <a href="https://x.com/iamprestonlogan"><img alt="Follow @iamprestonlogan on X" src="https://img.shields.io/badge/Follow-%40iamprestonlogan-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+</p>
+
+Run Mistral's [NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+(95B total, 7B active) on **one DGX Spark** at **80 tokens per second** on agent turns,
+3 times the speed of Mistral's own vLLM build on the same Spark. It serves
+an OpenAI-compatible API with the [Hibana](https://github.com/sharar-project/hibana)
+engine.
+
+The published weights are used as they are, and in testing the answers were as
+good as the published model's. Long context (up to 1M tokens), image input, tool
+calling, all reasoning levels and the model's own drafter all work.
+
+## Quickstart
+
+You need a DGX Spark with about 100 GB of free memory and 90 GB of free disk,
+the CUDA 13 toolkit that ships with it, `git`, and
+[uv](https://docs.astral.sh/uv/getting-started/installation/). Stop any other
+model first.
+
+```bash
+git clone https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark.git
+cd Mistral5-NemoChonk-Nano-Single-DGX-Spark
+./start.sh             # installs, downloads the weights and starts the server
+./tools/check.py       # tests chat, reasoning, tools, streaming, images and a long prompt
+```
+
+The first run downloads about 63 GB of weights and 8 GB of packages. After that,
+starting takes about 90 seconds. `./stop.sh` stops the server.
+
+The server listens on `http://127.0.0.1:8000/v1` and only on this machine. To
+change that, copy `.env.example` to `.env` and edit it. There is no password, so
+only open it to a network you trust. Already have the weights? Set `MODEL_PATH`.
+
+## Speed
+
+Measured on the same DGX Spark with the same test scripts, at the model card's
+sampling settings with high reasoning. Tokens per second, higher is better.
+
+| | Mistral's vLLM build | This recipe | Speedup |
+|---|---:|---:|---:|
+| **Agent turns** | 26.5 | **79.9** | 3.0× |
+| Chat | 19.3 | **62.6** | 3.2× |
+| Code | 20.8 | **67.3** | 3.2× |
+| Reasoning | 21.7 | **67.5** | 3.1× |
+| Four users at once, total | 65.6 | **133.5** | 2.0× |
+| Reading a 27K-token prompt | 2,457 | **4,223** | 1.7× |
+
+The first token of a short prompt arrives in 218 ms, against 477 ms.
+
+An **agent turn** is one step of an AI agent: it reads what happened so far, then
+calls a tool or replies. Most turns in this test are short tool calls, which are
+easy for the drafter to predict, so they run faster than chat. When an agent
+writes a long file, expect something closer to the code speed.
+
+<details><summary><b>How this was measured</b></summary>
+
+- **Agent turns:** `bench/bench_agent.py`, four coding tasks with tools, two turns
+  each, one at a time. Median of 40 tasks for this recipe (69.4 to 90.7) and of 8
+  for vLLM (23.1 to 31.1).
+- **Chat, code, reasoning:** `bench/eval_suite.py --mode bench`, two prompts of each
+  kind, 512 tokens each, averaged over two runs.
+- **Four users:** 384 tokens each, total output divided by wall time.
+- **Prompt reading:** prompt tokens divided by time to first token, nothing cached.
+  The first long prompt after installing can take a few seconds more.
+- **Setup:** this recipe ran from a clean install of this version on 2026-12-21. The vLLM
+  build is the one Mistral published, with its drafter on (agent turns measured
+  2026-12-19, the rest 2026-12-17).
+
+Raw results are in [`bench/results`](bench/results).
+</details>
+
+## Quality
+
+This recipe is **quality-matched, not bit-exact**. Some of the weights also get a
+smaller 6-bit or 8-bit copy that is used while writing the answer, and some math
+runs in a different order. Both setups got the same questions with the same seeds:
+
+| Test | Mistral's vLLM build | This recipe |
+|---|---:|---:|
+| Math | 80/80 | 80/80 |
+| Python code that must run and pass | 60/64 | 64/64 |
+| Tool calling | 32/32 | 32/32 |
+| Long answers without repetition loops | 31/32 | 30/32 |
+| JSON, 32K needle, images, reasoning levels | 30/32 | 29/32 |
+| **Total** | **233/240** | **235/240** |
+| 4,096-token answers without a loop | 44/48 | 45/48 |
+
+Gaps this small can easily be chance, in either direction, and tests this size
+cannot rule out a small real difference. Both setups sometimes repeat themselves
+in very long answers.
+
+On 3,072 fixed positions, next-token predictions differed from the published
+build's by a mean KL of 0.009 while writing and 0.010 while reading the prompt.
+Two runs of the published build differ from each other by 0.010. This check ran
+on a second DGX Spark.
+
+Drafted tokens are always checked exactly, so drafting does not change the
+output distribution. To go back to the 8-bit copies v1.0.0 used, put
+`HIBANA_NEMOCHONK_MXFP6_FAMILIES=none` and `HIBANA_NEMOCHONK_Q8_6BIT=0` in
+`.env`. That is slower.
+
+## Using it
+
+```bash
+curl http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
+  "model": "NemoChonk-Nano-95B",
+  "messages": [{"role": "user", "content": "What is 17*23?"}],
+  "reasoning_effort": "high",
+  "temperature": 1.0,
+  "min_p": 0.005
+}'
+```
+
+- **Sampling:** the model card recommends `temperature` 1.0, `top_p` 1.0 and
+  `min_p` 0.005. Send `min_p` yourself; the server's default is 0.
+- **Reasoning:** `reasoning_effort` can be `low`, `high` or `max`. The model has no
+  thinking-off mode. Reasoning comes back in `reasoning_content`.
+- **Short limits:** reasoning counts toward `max_tokens`, so a small limit can
+  run out before the answer starts. Allow at least 1,024.
+- **Tools and images** use the normal OpenAI fields. Send images as base64
+  `data:` URLs.
+
+## Memory
+
+The server uses most of the Spark: the whole machine peaked at 113 GiB of its 123
+GiB in these tests, which included a 952,604-token prompt and two 250K-token
+prompts at once. `start.sh` refuses to start with less than 100 GiB available,
+and a watchdog stops the server if available memory falls below 3 GiB, because a
+Spark that runs out of memory can freeze.
+
+If Docker and the `busybox:1` image are present, `start.sh` also clears the file
+cache first. It skips that step otherwise.
+
+## What it runs
+
+| Part | Version |
+|---|---|
+| Weights | `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `734979ee6f2e51b194a223139ce58b00f7a6dde2` |
+| Engine | [prestonlogan/hibana](https://github.com/prestonlogan/hibana/tree/recipe/nemochonk-v1.1) @ `09c401a1e9cf05f0a2640de7d7200a1a61b70fc7`, a fork of Hibana |
+| Kernel library | [b12x](https://github.com/local-inference-lab/flashinfer) @ `5c93d1018ecea3faacf9feacf222daf058a4e535` plus the one-line fix in `patches/` |
+| PyTorch, CUDA | 2.13.0, 13.0 (every Python package is locked in the engine's `uv.lock`) |
+| Tested on | NVIDIA driver 580.196.07 |
+
+Hibana itself also supports this model since version 0.4.0. This recipe pins a
+separate fork with its own kernels.
+
+- `start.sh`, `stop.sh`: install, start and stop
+- `.env.example`: address, port, folders and limits
+- `tools/engine.env`: every engine setting, with what it does
+- `bench/`: the speed and quality tests and their results
+
+## Credits and license
+
+- [Hibana](https://github.com/sharar-project/hibana) by Chi-Chih Chang, Yahya Emara
+  and contributors. One of the prompt-reading kernels here is adapted from Chi-Chih
+  Chang's NemoChonk work.
+- [b12x](https://github.com/local-inference-lab/flashinfer) by Luke Alonso.
+- The prediction-difference test is adapted from
+  [tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark](https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark)
+  (Apache-2.0).
+
+The files in this repo are under the [MIT License](LICENSE), except the adapted parts of
+`bench/eval_kl_and_loops.py` and the b12x excerpt in `patches/`, which stay under
+Apache-2.0. The weights are downloaded from Mistral and have
+[their own license](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
+Read it before commercial use: companies with over $1 billion in yearly revenue, and anyone
+selling access to the model itself, need a separate license from Mistral.
+
+Unofficial community recipe, not affiliated with Mistral AI, NVIDIA or the Hibana project.
+
+More recipes for the same machine:
+[Qwen4-35B](https://github.com/prestonlogan/Qwen4-35B-Single-DGX-Spark) and
+[Qwen4-35B FP8](https://github.com/prestonlogan/Qwen4-35B-FP8-Single-DGX-Spark).

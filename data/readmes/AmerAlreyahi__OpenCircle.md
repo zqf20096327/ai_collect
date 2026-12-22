@@ -78,7 +78,7 @@ Click a clip to watch the whole feature. More in the [gallery](docs/gallery/READ
 - Turn steps into a guide: images, Markdown, HTML, or a GIF / MP4 / WebM walkthrough.
 
 **Everywhere**
-- English and Arabic (right to left); 12 themes, Sapphire Glow, widget sizes S to XL.
+- English, Arabic (right to left), Spanish, French, German and Portuguese (Brazil); 12 themes, Sapphire Glow, widget sizes S to XL.
 - Every action can have its own key; `F1` shows what OpenCircle can do; search Settings with `Ctrl+K`.
 - Signed automatic updates (opt-in); the Microsoft Store copy updates through the Store.
 - Labs (off by default): song search and live pins.
@@ -114,7 +114,7 @@ Keys stay in your system's keyring; snips and recordings stay on your PC. [Priva
 
 ## Install
 
-- **Windows 10 / 11:** [Microsoft Store](https://apps.microsoft.com/) (coming soon), or the setup / portable exe from
+- **Windows 10 / 11:** [Microsoft Store](https://apps.microsoft.com/detail/9P2SD5QMXQ35), or the setup / portable exe from
   [Releases](https://github.com/AmerAlreyahi/OpenCircle/releases/latest); winget and Scoop coming soon.
 - **Linux:** `.AppImage`, `.deb`, `.rpm` from [Releases](https://github.com/AmerAlreyahi/OpenCircle/releases/latest), or one
   command (no `sudo`, checks the signature):

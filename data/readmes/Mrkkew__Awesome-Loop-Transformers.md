@@ -11,7 +11,7 @@
 
 <p align="center"><strong><a href="https://arxiv.org/abs/2612.21644">Looped Transformers: From Parameter Efficiency to Inference-Time Scaling</a></strong><br>Companion survey · <a href="https://arxiv.org/pdf/2612.21644">PDF</a> · <a href="#citation">BibTeX</a></p>
 
-<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 393 papers</a> · <a href="#tutorial">Tutorial</a></p>
+<p align="center"><strong><a href="#essential-reading">8 key papers</a></strong> · <a href="#complete-catalog">All 394 papers</a> · <a href="#tutorial">Tutorial</a></p>
 
 <p align="center"><sub>10 topics · Updated 2026-12-16 · <a href="#sources">Paper sources</a></sub></p>
 
@@ -91,7 +91,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 | **[Systems & Applications (69)](#systems--applications)** | Serving, KV memory, parallel loops, code, and tool use. |
 | **[Looped Vision, Diffusion & Multimodal (35)](#looped-vision,-diffusion--multimodal)** | Diffusion, video, vision-language, retrieval, robotics, and scientific imaging built on repeated depth. |
 | **[Safety & Monitoring (10)](#safety--monitoring)** | Depth-dependent jailbreaks, latent monitoring, steering, and depth-robust alignment. |
-| **[Broader Latent Reasoning (46)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
+| **[Broader Latent Reasoning (47)](#broader-latent-reasoning)** | Continuous thoughts, implicit CoT, hierarchical recurrence, HRM, and TRM. |
 
 <a id="foundations--theory"></a>
 
@@ -585,7 +585,7 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
 - **[Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts](https://arxiv.org/abs/2610.01153)**<br>
   Di He et al. · *arXiv 2026*<br>
   Diagnoses why looped MoE stops paying off past two passes - residual variance growth and expert-selection collapse - then stabilizes recurrence with scaled residual updates, input re-injection, per-loop routers and a looping residual to reach 9-12 stable loops from 100M to 1.7B.<br>
-  [Paper](https://arxiv.org/abs/2610.01153) · [Code](https://github.com/hed-ucas/LOOM)
+  [Paper](https://arxiv.org/abs/2610.01153)
 
 - **[The Surprising Effectiveness of Shared Memory in Looped Transformers](https://arxiv.org/abs/2610.02383)**<br>
   Giovanni Monea et al. · *arXiv 2026*<br>
@@ -970,4 +970,5 @@ Choose a topic, then expand a year to see the newest papers first. The [searchab
   [Paper](https://arxiv.org/abs/2611.31481)
 
 - **[Rethinking Fixed-Horizon Latent Reasoning](https://arxiv.org/abs/2611.24001)**<br>
-  Tianxiang Chen, Jingyuan Zhou, Weiming Yang, Kaidi Ya
+  Tianxiang Chen, Jingyuan Zhou, Weiming Yang, Kaidi Yang · *arXiv 2026*<br>
+  Shows that running 

@@ -18,6 +18,7 @@ lifefetch --caps
 ```bash
 lifefetch --verbose --caps       # Component lifecycle and model fit at 8k
 lifefetch --caps --context 32k   # See what changes with a longer context
+lifefetch -C --all-models        # Show the full 13-tier model catalog in the HUD
 lifefetch --classic              # Classic two-column layout
 lifefetch --roast                # Bring back the EXPIRED treatment
 ```
@@ -28,24 +29,21 @@ On the 24 GiB RTX 3090 above, Qwen 2.5 32B Q4_K_M needs an estimated **22.7 GiB 
 <summary>Desktop output in plain text</summary>
 
 ```text
+
        ╔═══════════════╗         user@linux  [LVL 6 • Heavy Battlestation]
      ╔═╝  ▄▄▄▄▄▄▄▄▄▄▄  ╚═╗       ══════════════════════════════════════════════
     ╔╝   █  ▄▄   ▄▄  █   ╚╗      OS: Pop!_OS 24.04 LTS (x86_64)
     ║    █  ▀▀   ▀▀  █    ║      Rig: Alienware Aurora Ryzen Edition (Desktop)
     ║  ╔═╩═══════════╩═╗  ║      CPU: AMD Ryzen 9 5950X 16-Core Processor (16C/32T)
     ║  ║  ♥  LIFE  ♥   ║  ║      GPU: NVIDIA GeForce RTX 3090 (24 GiB)
-    ║  ║  ▄█▄ ▄█▄ ▄█▄  ║  ║      RAM: [█████░░░░░] 13.9/30.2 GiB
+    ║  ║  ▄█▄ ▄█▄ ▄█▄  ║  ║      RAM: [████░░░░░░] 13.1/30.2 GiB
     ║  ║   ▀   ▀   ▀   ║  ║      Storage: 2 drives (5024 GB total)
-    ║  ╚═╦═══════════╦═╝  ║      Uptime: 8d 1h 26m
+    ║  ╚═╦═══════════╦═╝  ║      Uptime: 3d 11h 49m
     ║   ╔╩═══════════╩╗   ║
     ╚╗  ║  ◄►  ▲▼  ●  ║  ╔╝      ══[ HARDWARE ERA & LIFECYCLE ]════════════════
      ╚═╗╚═════════════╝╔═╝       Era: [♥♥♥♡♡♡♡♡♡♡] 35/108 MOS (32%) [MATURE]
        ╚═══════════════╝         Timeline: CPU Launched Nov 2020 (6y 1m old) | Typical Lifecycle Nov 2029 (2y 11m left)
         [ HARDWARE HUD ]         Buffs: + Multi-Core Titan (16C/32T)  + High-RAM (30 GiB)  + All-Flash NVMe/SSD  + Fresh Firmware
-
-                                 ══[ COMPONENT LIFECYCLE ]═════════════════════
-                                 CPU / Platform: [███░░░░░░░]  32% | Typical Nov 2029 | 2y 11m left
-                                 Storage: [░░░░░░░░░░]   0% | Typical Nov 2026 | +1m overtime
 
                                  ══[ CAPABILITIES: GAMING & LOCAL AI ]═════════
                                  Gaming: [██████████] 4K Ultra / Ray Tracing (95/100)
@@ -54,11 +52,13 @@ On the 24 GiB RTX 3090 above, Qwen 2.5 32B Q4_K_M needs an estimated **22.7 GiB 
                                  GPU LLM: Up to 32B (Q4_K_M) / 14B (Q8)
                                  Hybrid: Up to 70B (Q4 w/ CPU offload)
                                  LLM Fit @ 8k ctx (weights + FP16 KV + 0.8G overhead)
-                                 Mistral 7B    Q4_K_M: 4.4+1.0KV=6.2G [GPU]  |  Q8: 7.7+1.0KV=9.5G [GPU]
-                                 Llama 3.1 8B  Q4_K_M: 4.9+1.0KV=6.7G [GPU]  |  Q8: 8.5+1.0KV=10.3G [GPU]
-                                 Qwen 2.5 14B  Q4_K_M: 9.0+1.5KV=11.3G [GPU]  |  Q8: 15.7+1.5KV=18.0G [GPU]
-                                 Qwen 2.5 32B  Q4_K_M: 19.9+2.0KV=22.7G [GPU (Tight)]  |  Q8: 34.8+2.0KV=37.6G [Hybrid]
-                                 Llama 3.1 70B Q4_K_M: 42.5+2.5KV=45.8G [Hybrid]  |  Q8: 75.0+2.5KV=78.3G [No Fit]
+                                 Note: tok/s are bandwidth-based estimates, not measured benchmarks
+                                 Llama 3.1 8B  Q4_K_M: 4.9+1.0KV=6.7G [GPU] ~115-153 tok/s (fast)          |  Q8: 8.5+1.0KV=10.3G [GPU] ~66-88 tok/s (fast)
+                                 Qwen 2.5 14B  Q4_K_M: 9.0+1.5KV=11.3G [GPU] ~62-83 tok/s (fast)           |  Q8: 15.7+1.5KV=18.0G [GPU] ~36-48 tok/s (fast)
+                                 Qwen3 30B-A3B Q4_K_M: 18.6+0.8KV=20.2G [GPU] ~267-357 tok/s (fast)        |  Q8: 32.0+0.8KV=33.5G [Hybrid] ~38-53 tok/s (fast)
+                                 Qwen3 32B     Q4_K_M: 20.0+2.0KV=22.8G [GPU (Tight)] ~28-37 tok/s (fast)  |  Q8: 34.9+2.0KV=37.7G [Hybrid] ~5-7 tok/s (usable)
+                                 Llama 3.3 70B Q4_K_M: 42.5+2.5KV=45.8G [Hybrid] ~3-5 tok/s (crawl)        |  Q8: 75.0+2.5KV=78.3G [No Fit]
+                                 Showing 5 featured tiers; use --all-models for full catalog
 ```
 
 </details>
@@ -236,18 +236,34 @@ The Linux desktop and MacBook Pro outputs come from native runs with usernames a
     "context_length": 8192,
     "max_gpu_llm": "Up to 32B (Q4_K_M) / 14B (Q8)",
     "max_hybrid_llm": "Up to 70B (Q4 w/ CPU offload)",
-    "recommended_models": "Mistral 7B • Llama 3.1 8B • Qwen 2.5 14B • Qwen 2.5 32B • Llama 3.1 70B",
+    "recommended_models": "Mistral 7B • Llama 3.1 8B • Generic 8B dense • Qwen 2.5 14B • Generic 14B dense • Qwen3 30B-A3B • Generic 30B-A3B MoE • Qwen 2.5 32B • Generic 32B dense • Qwen3 32B • Llama 3.1 70B • Llama 3.3 70B • Generic 70B dense",
     "llm_models": [
-      { "model": "Mistral 7B", "quant": "Q4_K_M", "weights_gb": 4.4, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 6.2, "verdict": "GPU", "gpus_used": 1 },
-      { "model": "Mistral 7B", "quant": "Q8", "weights_gb": 7.7, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 9.5, "verdict": "GPU", "gpus_used": 1 },
-      { "model": "Llama 3.1 8B", "quant": "Q4_K_M", "weights_gb": 4.9, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 6.7, "verdict": "GPU", "gpus_used": 1 },
-      { "model": "Llama 3.1 8B", "quant": "Q8", "weights_gb": 8.5, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 10.3, "verdict": "GPU", "gpus_used": 1 },
-      { "model": "Qwen 2.5 14B", "quant": "Q4_K_M", "weights_gb": 9.0, "kv_cache_gb": 1.50, "overhead_gb": 0.8, "total_gb": 11.3, "verdict": "GPU", "gpus_used": 1 },
-      { "model": "Qwen 2.5 14B", "quant": "Q8", "weights_gb": 15.7, "kv_cache_gb": 1.50, "overhead_gb": 0.8, "total_gb": 18.0, "verdict": "GPU", "gpus_used": 1 },
-      { "model": "Qwen 2.5 32B", "quant": "Q4_K_M", "weights_gb": 19.9, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 22.7, "verdict": "GPU (Tight)", "gpus_used": 1 },
-      { "model": "Qwen 2.5 32B", "quant": "Q8", "weights_gb": 34.8, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 37.6, "verdict": "Hybrid", "gpus_used": 1 },
-      { "model": "Llama 3.1 70B", "quant": "Q4_K_M", "weights_gb": 42.5, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 45.8, "verdict": "Hybrid", "gpus_used": 1 },
-      { "model": "Llama 3.1 70B", "quant": "Q8", "weights_gb": 75.0, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 78.3, "verdict": "No Fit", "gpus_used": 1 }
+      { "model": "Mistral 7B", "quant": "Q4_K_M", "weights_gb": 4.4, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 6.2, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 127.6, "tok_s_max": 170.2, "speed_tier": "fast", "featured": false },
+      { "model": "Mistral 7B", "quant": "Q8", "weights_gb": 7.7, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 9.5, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 72.9, "tok_s_max": 97.2, "speed_tier": "fast", "featured": false },
+      { "model": "Llama 3.1 8B", "quant": "Q4_K_M", "weights_gb": 4.9, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 6.7, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 114.6, "tok_s_max": 152.8, "speed_tier": "fast", "featured": true },
+      { "model": "Llama 3.1 8B", "quant": "Q8", "weights_gb": 8.5, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 10.3, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 66.1, "tok_s_max": 88.1, "speed_tier": "fast", "featured": true },
+      { "model": "Generic 8B dense", "quant": "Q4_K_M", "weights_gb": 4.9, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 6.7, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 114.6, "tok_s_max": 152.8, "speed_tier": "fast", "featured": false },
+      { "model": "Generic 8B dense", "quant": "Q8", "weights_gb": 8.5, "kv_cache_gb": 1.00, "overhead_gb": 0.8, "total_gb": 10.3, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 66.1, "tok_s_max": 88.1, "speed_tier": "fast", "featured": false },
+      { "model": "Qwen 2.5 14B", "quant": "Q4_K_M", "weights_gb": 9.0, "kv_cache_gb": 1.50, "overhead_gb": 0.8, "total_gb": 11.3, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 62.4, "tok_s_max": 83.2, "speed_tier": "fast", "featured": true },
+      { "model": "Qwen 2.5 14B", "quant": "Q8", "weights_gb": 15.7, "kv_cache_gb": 1.50, "overhead_gb": 0.8, "total_gb": 18.0, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 35.8, "tok_s_max": 47.7, "speed_tier": "fast", "featured": true },
+      { "model": "Generic 14B dense", "quant": "Q4_K_M", "weights_gb": 9.0, "kv_cache_gb": 1.50, "overhead_gb": 0.8, "total_gb": 11.3, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 62.4, "tok_s_max": 83.2, "speed_tier": "fast", "featured": false },
+      { "model": "Generic 14B dense", "quant": "Q8", "weights_gb": 15.7, "kv_cache_gb": 1.50, "overhead_gb": 0.8, "total_gb": 18.0, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 35.8, "tok_s_max": 47.7, "speed_tier": "fast", "featured": false },
+      { "model": "Qwen3 30B-A3B", "quant": "Q4_K_M", "weights_gb": 18.6, "kv_cache_gb": 0.75, "overhead_gb": 0.8, "total_gb": 20.2, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 267.4, "tok_s_max": 356.6, "speed_tier": "fast", "featured": true },
+      { "model": "Qwen3 30B-A3B", "quant": "Q8", "weights_gb": 32.0, "kv_cache_gb": 0.75, "overhead_gb": 0.8, "total_gb": 33.5, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 37.7, "tok_s_max": 53.4, "speed_tier": "fast", "featured": true },
+      { "model": "Generic 30B-A3B MoE", "quant": "Q4_K_M", "weights_gb": 18.6, "kv_cache_gb": 0.75, "overhead_gb": 0.8, "total_gb": 20.2, "verdict": "GPU", "gpus_used": 1, "tok_s_min": 267.4, "tok_s_max": 356.6, "speed_tier": "fast", "featured": false },
+      { "model": "Generic 30B-A3B MoE", "quant": "Q8", "weights_gb": 32.0, "kv_cache_gb": 0.75, "overhead_gb": 0.8, "total_gb": 33.5, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 37.7, "tok_s_max": 53.4, "speed_tier": "fast", "featured": false },
+      { "model": "Qwen 2.5 32B", "quant": "Q4_K_M", "weights_gb": 19.9, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 22.7, "verdict": "GPU (Tight)", "gpus_used": 1, "tok_s_min": 28.2, "tok_s_max": 37.6, "speed_tier": "fast", "featured": false },
+      { "model": "Qwen 2.5 32B", "quant": "Q8", "weights_gb": 34.8, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 37.6, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 5.2, "tok_s_max": 7.5, "speed_tier": "usable", "featured": false },
+      { "model": "Generic 32B dense", "quant": "Q4_K_M", "weights_gb": 19.9, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 22.7, "verdict": "GPU (Tight)", "gpus_used": 1, "tok_s_min": 28.2, "tok_s_max": 37.6, "speed_tier": "fast", "featured": false },
+      { "model": "Generic 32B dense", "quant": "Q8", "weights_gb": 34.8, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 37.6, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 5.2, "tok_s_max": 7.5, "speed_tier": "usable", "featured": false },
+      { "model": "Qwen3 32B", "quant": "Q4_K_M", "weights_gb": 20.0, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 22.8, "verdict": "GPU (Tight)", "gpus_used": 1, "tok_s_min": 28.1, "tok_s_max": 37.4, "speed_tier": "fast", "featured": true },
+      { "model": "Qwen3 32B", "quant": "Q8", "weights_gb": 34.9, "kv_cache_gb": 2.00, "overhead_gb": 0.8, "total_gb": 37.7, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 5.2, "tok_s_max": 7.5, "speed_tier": "usable", "featured": true },
+      { "model": "Llama 3.1 70B", "quant": "Q4_K_M", "weights_gb": 42.5, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 45.8, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 3.2, "tok_s_max": 4.7, "speed_tier": "crawl", "featured": false },
+      { "model": "Llama 3.1 70B", "quant": "Q8", "weights_gb": 75.0, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 78.3, "verdict": "No Fit", "gpus_used": 1, "tok_s_min": null, "tok_s_max": null, "speed_tier": null, "featured": false },
+      { "model": "Llama 3.3 70B", "quant": "Q4_K_M", "weights_gb": 42.5, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 45.8, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 3.2, "tok_s_max": 4.7, "speed_tier": "crawl", "featured": true },
+      { "model": "Llama 3.3 70B", "quant": "Q8", "weights_gb": 75.0, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 78.3, "verdict": "No Fit", "gpus_used": 1, "tok_s_min": null, "tok_s_max": null, "speed_tier": null, "featured": true },
+      { "model": "Generic 70B dense", "quant": "Q4_K_M", "weights_gb": 42.5, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 45.8, "verdict": "Hybrid", "gpus_used": 1, "tok_s_min": 3.2, "tok_s_max": 4.7, "speed_tier": "crawl", "featured": false },
+      { "model": "Generic 70B dense", "quant": "Q8", "weights_gb": 75.0, "kv_cache_gb": 2.50, "overhead_gb": 0.8, "total_gb": 78.3, "verdict": "No Fit", "gpus_used": 1, "tok_s_min": null, "tok_s_max": null, "speed_tier": null, "featured": false }
     ]
   }
 }
@@ -267,6 +283,9 @@ The Linux desktop and MacBook Pro outputs come from native runs with usernames a
   - Surfaces RPG **Era**, **Class**, **Level**, **Buffs** (including `Silicon Veteran`), and real **Debuffs** — or pass `--roast` for the cheeky `HARDWARE EOL / EXPIRED` mode.
 - **Omarchy-Inspired Power & Battery Telemetry**: Live wattage draw, battery health %, cycle count, firmware charge cap, and active power profile.
 - **Gaming & Local AI/LLM Capabilities (`--caps`, `--context`)**: Scores gaming resolution/FPS tier and computes per-model fit verdicts (`GPU`, `GPU (Tight)`, `Hybrid`, `CPU`, `No Fit`) across `Q4_K_M` and `Q8` using model weights + FP16 GQA KV-cache at your chosen `--context` length (`8k`, `32k`, etc.).
+  - **Bandwidth-based token estimates**: Estimates decode speed as a range (`tok_s_min`/`tok_s_max` plus `crawl`/`usable`/`fast` tier) from nominal GPU/SoC memory bandwidth or a conservative system-RAM fallback, scaled by backend efficiency. Hybrid offload blends VRAM and RAM bandwidth with a PCIe penalty. These are bandwidth-based estimates, not measured benchmarks.
+  - **Compact HUD & full catalog**: The default `-C` HUD shows five featured tiers (Llama 3.1 8B, Qwen 2.5 14B, Qwen3 30B-A3B, Qwen3 32B, Llama 3.3 70B) with a footer hint; add `--all-models` or `-v` to show all 13 catalog entries. `--json` always includes the full catalog.
+  - **MoE & updatable catalog**: Dense and Mixture-of-Experts models come from a versioned embedded `models.json`. MoE memory fit uses total weights while speed uses active weights, with an extra conservative penalty for MoE experts spilled to CPU in hybrid offload. Override with `--models <PATH>`, load `~/.config/lifefetch/models.json` when present, or opt in to `--update-models`.
   - **Multi-GPU**: Gaming scores each GPU independently and uses the highest score. Model rules take precedence for the RTX 3060 and 3070. Local AI pools VRAM only across discrete GPUs of the **same vendor** (CUDA across NVIDIA, ROCm/Vulkan across AMD; one llama.cpp/vLLM build typically targets one backend, so mixed-vendor rigs use the largest same-vendor pool and report other discrete cards as not pooled). iGPUs and AMD APU carve-outs are not counted as VRAM. Splitting across `k` cards adds `~0.5 GiB` of runtime/compute overhead per extra GPU (`0.8 + 0.5 * (k - 1)` GiB); verdict thresholds remain `GPU` ≤ 90% of pooled VRAM, `GPU (Tight)` ≤ 100%, `Hybrid` ≤ VRAM + 85% RAM on discrete GPUs only. These are fit estimates only—real layer splits are uneven and throughput depends on PCIe/NVLink bandwidth. Intel Arc VRAM detection is best-effort.
 
 ---
@@ -276,10 +295,13 @@ The Linux desktop and MacBook Pro outputs come from native runs with usernames a
 | Flag | Description |
 | :--- | :--- |
 | *(default)* | Gaming HUD with hardware era, buffs, debuffs and lifecycle timeline |
-| `-v`, `--verbose` | Show per-component lifecycle estimates |
+| `-v`, `--verbose` | Show per-component lifecycle estimates; with `-C`, show the full model catalog |
 | `-C`, `--caps` | Show Gaming & Local AI/LLM hardware capabilities |
-| `-x`, `--context <TOKENS>` | Context length for per-model LLM fit (`8k`, `32k`, `16384`) [default: `8k`] |
+| `--all-models` | Show all model tiers in the HUD (default shows 5 featured tiers; `--json` always has all) |
+| `-x`, `--context <TOKENS>` | Context length for per-model LLM fit (`8k`, `32k`, `16384`) [default: `8k`]. Enables `--caps`. |
 | `--unified-memory-pct <N>` | Apple Silicon AI memory budget, 1–100% (default 70%). Enables `--caps`. |
+| `--models <PATH>` | Load a custom models.json catalog |
+| `--update-models` | Fetch and save the latest models.json catalog (network access) |
 | `-c`, `--classic` | Use classic neofetch-style layout |
 | `--roast` | Use cheeky `HARDWARE EOL / EXPIRED` roast wording |
 | `-j`, `--json` | Output full report as JSON |
@@ -299,7 +321,7 @@ The Linux desktop and MacBook Pro outputs come from native runs with usernames a
 - **Rated Lifespan Baselines**: Applies typical useful-life baselines by chassis type — **9 years** (Desktop), **6 years** (Laptop), **9 years** (Server), **5 years** (VM). Machines running past their typical lifecycle window are celebrated as **Veteran** (`+overtime`), not marked broken.
 - **Storage**: Rated at **6 years** (NVMe/SSD) or **5 years** (HDD), anchored to platform birth because rootless probing does not invoke `smartctl` for drive power-on hours.
 - **Battery** *(laptops)*: Uses live `sysfs` / `ioreg` capacity (`full / design`), treating **70% design capacity** as battery EOL. When capacity counters are missing or invalid, lifefetch shows `health unknown` and skips the battery lifespan estimate. Charge and cycle readings remain visible when available. JSON reports `battery_health_pct` as `null` when health is unavailable.
-- **Gaming & Local AI (`--caps`)**: Detects each GPU separately via `lspci -D`, `nvidia-smi`, and `/sys/class/drm/card*` (or `system_profiler` / 70% of unified RAM by default on Apple Silicon). Gaming scores are rough tiers, not FPS benchmarks. Local AI pools VRAM within the largest same-vendor discrete GPU pool (+0.5 GiB overhead per extra card) and estimates `Q4_K_M` / `Q8` fit—not token/s speed. Intel Arc VRAM probing is best-effort.
+- **Gaming & Local AI (`--caps`)**: Detects each GPU separately via `lspci -D`, `nvidia-smi`, and `/sys/class/drm/card*` (or `system_profiler` / 70% of unified RAM by default on Apple Silicon). Gaming scores are rough tiers, not FPS benchmarks. Local AI pools VRAM within the largest same-vendor discrete GPU pool (+0.5 GiB overhead per extra card), estimates `Q4_K_M` / `Q8` fit, and reports bandwidth-based token/s ranges—not measured benchmarks. Intel Arc VRAM probing is best-effort.
 
 > **Missing hardware, wrong CPU launch date, or running a multi-GPU rig?** Multi-GPU detection and VRAM pooling (2×/4×/8× NVIDIA, multi-AMD, mixed-vendor, Intel Arc) are new in `v0.2.3` and need real-world feedback—please [open an issue](https://github.com/bhanuprassad/lifefetch/issues/new) with your `lifefetch --caps --json` output after removing the `host` field.
 
@@ -312,9 +334,9 @@ The Linux desktop and MacBook Pro outputs come from native runs with usernames a
 brew install --build-from-source https://raw.githubusercontent.com/bhanuprassad/lifefetch/main/Formula/lifefetch.rb
 ```
 
-**Prebuilt Linux `x86_64` Binary (`v0.2.5`):**
+**Prebuilt Linux `x86_64` Binary (`v0.2.6`):**
 ```bash
-mkdir -p ~/.local/bin && curl -fsSL https://github.com/bhanuprassad/lifefetch/releases/download/v0.2.5/lifefetch-v0.2.5-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/bhanuprassad/lifefetch/releases/download/v0.2.6/lifefetch-v0.2.6-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin
 ```
 
 **Arch Linux / Omarchy (`lifefetch-bin` — prebuilt `x86_64`, no Rust toolchain required):**
@@ -331,14 +353,14 @@ mkdir -p /tmp/lifefetch-aur && cd /tmp/lifefetch-aur && curl -fsSL https://raw.g
 **Debian / Ubuntu (`.deb`, `x86_64` and `arm64`):**
 ```bash
 # Set VER to the latest release that lists .deb/.rpm files under Assets
-VER=0.2.5
+VER=0.2.6
 curl -fsSLO https://github.com/bhanuprassad/lifefetch/releases/download/v${VER}/lifefetch_${VER}-1_amd64.deb   # arm64: ..._arm64.deb
 sudo apt install ./lifefetch_${VER}-1_amd64.deb
 ```
 
 **Fedora / RHEL / openSUSE (`.rpm`, `x86_64` and `aarch64`):**
 ```bash
-VER=0.2.5
+VER=0.2.6
 sudo dnf install https://github.com/bhanuprassad/lifefetch/releases/download/v${VER}/lifefetch-${VER}-1.x86_64.rpm   # aarch64: ...-1.aarch64.rpm
 ```
 Each release also lists `SHA256SUMS-x86_64.txt` and `SHA256SUMS-aarch64.txt`; verify with `sha256sum -c`.

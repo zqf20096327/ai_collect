@@ -17,7 +17,7 @@ An n8n community node for DuckDuckGo search. Search the web, find images, discov
 >
 > This node recognises that page and says so, then **backs off locally for about a
 > minute** instead of sending requests that would only extend the block. Datacenter and
-> shared IPs — n8n Cloud, most VPS hosts, CI — hit it soonest. An empty array from this
+> shared IPs — most VPS hosts, CI — hit it soonest. An empty array from this
 > node means no results, and nothing else.
 >
 > Details, and how to stay under the limit: [Bot-detection challenge](#bot-detection-challenge-rate-limiting).
@@ -38,7 +38,7 @@ An n8n community node for DuckDuckGo search. Search the web, find images, discov
 - **Extract Page Content operation**: Give any URL → clean main text + metadata (a "read any page" tool for AI Agents)
 - **Instant Answer operation**: Direct answers, abstracts, and definitions from DuckDuckGo's free Instant Answer API
 - **Search Suggestions operation**: Query autocomplete from DuckDuckGo's suggestion endpoint — the surface least affected by rate limiting
-- **Ranking rules**: Boost, downrank or discard results by domain or URL, applied locally to results already fetched — no extra requests, no service
+- **Ranking rules**: Boost, downrank or discard results by domain or URL, applied locally, with no outside service
 
 ---
 
@@ -48,12 +48,14 @@ An n8n community node for DuckDuckGo search. Search the web, find images, discov
 - **Works as an n8n AI Agent tool** — attach it to any Agent node; no extra setup needed
 - **Four search types in one node** — Web, Image, News, and Video from a single, consistent interface
 - **Clean JSON output designed for automation** — predictable field names, no noise, easy to wire into downstream nodes
-- **A short result set says why** — if the node returns fewer results than you asked for because something stopped it, it warns on the canvas with how many it asked for, how many it got and why, rather than handing back a quietly short list. **News and Video fetch further pages** when you ask for more than the first page holds (for News, 26–30 results a page in tests), following DuckDuckGo's own next-page pointer, dropping results DuckDuckGo repeats across pages, and stopping at five pages to spare your IP's rate limit
+- **A short result set says why** — if the node returns fewer results than you asked for because something stopped it, it warns on the canvas with how many it asked for, how many it got and why, rather than handing back a quietly short list. **Web, News and Video fetch further pages** when you ask for more than the first page holds (in tests, 10–15 results a page for Web and 26–30 for News), following DuckDuckGo's own next-page pointer, dropping results DuckDuckGo repeats across pages, and stopping at five pages to spare your IP's rate limit
 - **Fallback labels for News and Video** — when results come from the fallback path, `isFallback: true` tells you so
 
 ---
 
 ## 📦 Installation
+
+This is a self-hosted n8n node: n8n Cloud does not run community nodes that n8n has not verified. On n8n 3, [set one variable first](#n8n-3-allow-unverified-community-nodes).
 
 ### Via n8n Interface (recommended)
 
@@ -61,6 +63,16 @@ An n8n community node for DuckDuckGo search. Search the web, find images, discov
 2. Enter: `n8n-nodes-duckduckgo-search`
 3. Click **Install**
 4. Restart n8n if required
+
+### n8n 3: allow unverified community nodes
+
+This node is not verified by n8n. Since n8n 3.0, `N8N_UNVERIFIED_PACKAGES_ENABLED` defaults to `false`, so set it to `true` on your n8n instance before you install or update the node, and before you upgrade n8n from 2.x (for a container, `-e N8N_UNVERIFIED_PACKAGES_ENABLED=true`):
+
+```bash
+N8N_UNVERIFIED_PACKAGES_ENABLED=true
+```
+
+n8n's [v3 breaking changes](https://docs.n8n.io/changelog/v30-breaking-changes) say that without it unverified community nodes cannot be installed and installed ones stop loading. In our test with n8n 3.0.0, 3.4.1 and 3.7.4, a copy that had been put into `~/.n8n/nodes` with `npm install` still loaded and ran without the variable, but do not rely on that: n8n's own code refuses to install, update or reinstall an unverified package without it.
 
 ### Via npm
 
@@ -91,7 +103,7 @@ Searches DuckDuckGo and returns organic web results.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `query` | string | required | Search terms |
-| `maxResults` | number | 10 | How many results to ask for (1–100). An upper bound, not a promise — DuckDuckGo may simply have fewer |
+| `maxResults` | number | 10 | How many results to ask for (1–100). An upper bound, not a promise — DuckDuckGo may simply have fewer. Up to 10 is one request. Above 10, further result pages are requested if the first holds too few, at most five in all, with a pause of one to two seconds before each; a page has held 10–15 results, so five pages are not expected to reach 100, and the node warns when it stops there |
 | `safeSearch` | options | Strict | `Strict`, `Moderate`, or `Off` |
 | `region` | string | wt-wt | Locale code (e.g. `de-de`, `fr-fr`) |
 | `timeFilter` | string | (all time) | **Time Period** in the editor: asks DuckDuckGo to limit the results to pages from `d` (past day), `w` (past week), `m` (past month) or `y` (past year); empty is all time and sends no limit. Pages without a date can be left out too, so the list may be shorter. Unlike News Search, whose Time Period defaults to the past week, Web Search without the option is not limited. Any other value is an error, not an unfiltered search |
@@ -259,6 +271,10 @@ Searches DuckDuckGo video results.
 | `maxResults` | number | 10 | How many results to ask for (1–100). An upper bound, not a promise — DuckDuckGo may simply have fewer. Fetched a page at a time (DuckDuckGo stepped by 60 in a live test), at most five pages |
 | `safeSearch` | options | Strict | `Strict`, `Moderate`, or `Off` |
 | `region` | string | wt-wt | Locale code |
+| `timeFilter` | string | (all time) | **Time Period** in the editor: only videos published in the past day (`d`), week (`w`) or month (`m`) |
+| `durationFilter` | string | (any) | **Duration** in the editor: `short` (mostly under 4 minutes), `medium` (4 to 20 minutes) or `long` (over 20 minutes) |
+
+**About the two filters.** Both were checked against DuckDuckGo on 2026-12-22 with one query: every result was inside the chosen period, and inside the length for `medium` and `long`; with `short` 7 of 51 videos were between 4 and 20 minutes (filter on `duration` afterwards if the limit matters). A short period can leave few videos (8 for the past day in that test). A value outside the lists is an error before any request. When nothing matches, the output carries `filtersRequested` and the canvas shows a warning. When a filtered search fails, the node reports the failure and does **not** use the [HTML fallback](#-fallback-behavior), which cannot filter. DuckDuckGo's definition and license filters are not offered: in the same test the definition values changed almost nothing and the two license values returned one identical list.
 
 **Example:**
 
@@ -309,6 +325,9 @@ Fetches **any URL** (not a search) and extracts its main readable text — usefu
 | `pageContentMaxLength` | number | 2000 | Truncate extracted text to N characters (0 = no limit) |
 | `pageContentTimeout` | number | 8000 | Time allowed for the whole download, in ms |
 | `includePageMetadata` | boolean | false | Also return title/author/published/excerpt/siteName when the page is an article |
+| `pageContentStart` | number | 0 | **Start Character** in the editor: where in the extracted text to begin, to read a long page in pieces |
+
+**Reading a long page in pieces.** When text is left out because of `pageContentMaxLength`, the output has `pageContentNextStart` (give it as `pageContentStart` to get the next piece) and `pageContentLength` (characters in the extracted text; for a page over 2 MB, of the part that was read). A piece with neither `pageContentNextStart` nor `error` is the last one. A piece that is not the last ends with `…`, which is not part of the page, and is normally cut between words: to join pieces, remove the `…` and put a space between them (line breaks at the joins are not kept). Each piece downloads and extracts the page again, so a page that changes between two calls can shift the pieces (a different `pageContentLength` is the sign), and very small pieces mean many downloads; where the whole page fits your model, raising `pageContentMaxLength` or setting it to `0` is simpler. An AI Agent can choose the start itself if Start Character holds `{{ $fromAI('start_character', 'Where to continue reading a long page; 0 for the beginning', 'number', 0) }}`. A start past the end gives an empty `content` and an `error` that names the length.
 
 The node reads at most the first 2 MB of a page's HTML. A longer page is read up to there - where the article text normally starts - and the result has `pageContentTruncated: true`. If those 2 MB hold no readable text, `content` is empty and the `error` field says `No readable text in the first 2 MB of the page`.
 
@@ -431,8 +450,8 @@ This uses DuckDuckGo's suggestion endpoint, which needs no VQD token and returns
 | Web Search | `useSearchOperators`, `searchOperators`, `timeFilter` (`d`, `w`, `m`, `y`), `fetchPageContent` (+ `pageContentMaxResults`, `pageContentMaxLength`, `pageContentTimeout`) |
 | News Search | `timePeriod` (`d`, `w`, `m`, `y`), `fetchPageContent` (+ `pageContentMaxResults`, `pageContentMaxLength`, `pageContentTimeout`) |
 | Image Search | `timeFilter` (`Day`, `Week`, `Month`, `Year`), `sizeFilter`, `colorFilter`, `typeFilter`, `layoutFilter`, `licenseFilter` (values in [Image Search](#image-search)) |
-| Video Search | *(none beyond common)* |
-| Extract Page Content | `url`, `pageContentMaxLength`, `pageContentTimeout`, `includePageMetadata` |
+| Video Search | `timeFilter` (`d`, `w`, `m`), `durationFilter` (`short`, `medium`, `long`) |
+| Extract Page Content | `url`, `pageContentMaxLength`, `pageContentTimeout`, `includePageMetadata`, `pageContentStart` |
 | Instant Answer | `instantAnswerQuery` |
 
 ### Cache Settings
@@ -546,8 +565,9 @@ Available on Web, News and Video Search under **Options → Ranking Rules**.
 - **Rules run before Maximum Results**, which is the reason to do this here
   rather than in a Filter node afterwards — there, discarding two of ten leaves
   you with eight. How much that buys depends on the operation: **Web Search**
-  fetches everything the request returned and cuts afterwards, so a discard is
-  backfilled from further down and you still get the number you asked for.
+  cuts after the rules, so a discard is backfilled from further down; with
+  Maximum Results above 10 it also goes on fetching pages until enough results
+  survive the rules, and at 10 or less it has only the first page to fill from.
   **News and Video** fetch pages until they hold about as many results as you
   asked for, so a discard can leave you short; raise **Maximum Results** to
   compensate, bearing in mind that each extra page is one more request.
@@ -557,13 +577,14 @@ Available on Web, News and Video Search under **Options → Ranking Rules**.
 - Rules apply to fallback results too, since which site a result came from does
   not depend on which path fetched it.
 
-Nothing here contacts anything. No rule causes a request, and none of this is
-sent anywhere — it is applied to the list already in memory.
+Nothing is sent anywhere: a rule is applied to the list in memory. The one
+effect on requests is Web Search with Maximum Results above 10, which may fetch
+further result pages to make up for what the rules discard.
 
 > Two things rules do **not** apply to: **Image Search**, which has no ranking
 > option, and **Return Raw Results**, which returns DuckDuckGo's response before
-> the node processes it — for News and Video, the pages collected with repeated
-> results removed.
+> the node processes it — when several pages were fetched, the pages collected
+> with repeated results removed.
 
 ### Example
 
@@ -620,7 +641,7 @@ anything risks breaking a working link for no gain.
 
 **News Search** and **Video Search** request DuckDuckGo's `news.js` and `v.js` directly, the way DuckDuckGo's own results page does.
 
-If the primary path fails (e.g. DuckDuckGo returns a server error or no parseable results), the node automatically attempts an alternative HTML-based fallback search.
+If the primary path fails (e.g. DuckDuckGo returns a server error or no parseable results), the node automatically attempts an alternative HTML-based fallback search. The exception is a Video Search with a Time Period or Duration filter: the fallback cannot apply them, so the node returns the error instead.
 
 When fallback results are returned:
 
@@ -651,25 +672,25 @@ The node surfaces specific, actionable error messages rather than generic failur
 | HTTP 403 | `Access denied. DuckDuckGo may have detected unusual search patterns.` |
 | HTTP 400 | `Invalid search query or parameters. Please check your input and try again.` |
 
-Most other failures keep their own description after `Error during <operation>:` — for example `Error during web search: DuckDuckGo server error. Please try again later.` for an HTTP 5xx on Web Search. The 429, 403 and 400 wording above is the same in all four searches; News and Video Search try their HTML fallback first, so these appear in the item only when the fallback finds nothing either. Wait before retrying a 429 or a 403: DuckDuckGo is refusing requests from this IP address, and an immediate retry only adds to them.
+Most other failures keep their own description after `Error during <operation>:` — for example `Error during web search: DuckDuckGo server error. Please try again later.` for an HTTP 5xx on Web Search. The 429, 403 and 400 wording above is the same in all four searches; News and Video Search try their HTML fallback first, so these appear in the item only when the fallback finds nothing either (a Video Search with filters has no fallback). Wait before retrying a 429 or a 403: DuckDuckGo is refusing requests from this IP address, and an immediate retry only adds to them.
 
 ### Bot-detection challenge (rate limiting)
 
 DuckDuckGo answers a client it considers automated with a human-verification page instead of results. That page is served with **HTTP 202**, which ordinary HTTP clients treat as success — so earlier versions parsed it, found no result blocks, and returned an **empty array with no error at all**.
 
-The node now detects that page and returns, in `error` (Web and Image Search on the request that meets it):
+The node now detects that page and returns, in `error` (Web and Image Search on the request that meets it; a Web Search that meets it on a later result page instead returns what it already has and warns with this reason):
 
 > `DuckDuckGo served a bot-detection challenge instead of results. This blocks the IP address your n8n instance sends requests from, typically for tens of minutes. Wait before retrying, and reduce how frequently this node runs — shared or cloud IP addresses are affected sooner.`
 
 **What triggers it:** roughly fifteen or more requests from the same IP within a few minutes. The block is tied to the **IP address** — not to your account, query or region — lasts tens of minutes, and is not cleared by retrying or by changing User-Agent. The node therefore marks this error **non-retryable**: an immediate retry only prolongs the block.
 
-**Automatic back-off.** Once a challenge is seen, the node refuses further DuckDuckGo requests locally for about a minute instead of sending them, and says how many seconds remain: `DuckDuckGo served a bot-detection challenge moments ago, so this request was not sent. ... Requests resume automatically in 42s; reduce how frequently this node runs.` That is also what a News or Video Search item carries when the challenge arrives, because its HTML fallback is refused by the back-off the challenge just started. Every request made during a block is wasted and prolongs it, so this protects the shared IP rather than your workflow's throughput — requests resume on their own.
+**Automatic back-off.** Once a challenge is seen, the node refuses further DuckDuckGo requests locally for about a minute instead of sending them, and says how many seconds remain: `DuckDuckGo served a bot-detection challenge moments ago, so this request was not sent. ... Requests resume automatically in 42s; reduce how frequently this node runs.` That is also what a News or Video Search item carries when the challenge arrives, because its HTML fallback is refused by the back-off the challenge just started (a filtered Video Search has no fallback and carries the challenge text itself). Every request made during a block is wasted and prolongs it, so this protects the shared IP rather than your workflow's throughput — requests resume on their own.
 
 **If you hit it regularly:**
 
 - Space executions out, and put a **Wait** node between iterations of a loop
-- Reduce **Max Results** and avoid re-running the same workflow in tight cycles
-- On n8n Cloud or shared hosting you share an outbound IP with other tenants, so the threshold is reached sooner
+- Reduce **Max Results** (for Web, News and Video Search, each further page is one more request) and avoid re-running the same workflow in tight cycles
+- On shared hosting you share an outbound IP with other tenants, so the threshold is reached sooner
 - Enable **Cache Settings** so repeated identical queries do not reach DuckDuckGo again
 - The **Search Suggestions** operation uses a different, much lighter endpoint and is the least affected by this limit
 
@@ -804,7 +825,7 @@ The following UI options were removed because they had no effect on execution or
 | Separate `searchFilters` collection | The UI collection was exposed but never read or applied |
 | Web Search `timePeriod` | The date-filter parameter was not included in the web search request body. **Since 32.19.0** Web Search has a working Time Period, stored as `timeFilter`; an old `timePeriod` in saved JSON is still ignored |
 | Image filter options (`size`, `color`, `type`, `layout`) | The `i.js` filter parameter is undocumented; smoke testing showed unreliable/silent behavior. **Since the Image Search filters were added** (see [Image Search](#image-search)) they exist again under new names, with every value tried once against the live endpoint and checked by the node against a fixed list. The new names are (`sizeFilter`, `colorFilter`, `typeFilter`, `layoutFilter`, plus `timeFilter` and `licenseFilter`); an old `size`, `color`, `type` or `layout` in saved JSON is still ignored |
-| Video filter options (`duration`, `resolution`, `publishedTime`) | Removed with the reliability and filter cleanup |
+| Video filter options (`duration`, `resolution`, `publishedTime`) | Removed with the reliability and filter cleanup. Video Search now has `durationFilter` and `timeFilter` (see [Video Search](#video-search)); the old names in saved JSON are still ignored |
 | Top-level `locale` option | Redundant with each operation's `Region` option; the per-operation Region (or the `wt-wt` default) is used instead |
 
 ### Output field changes
@@ -865,7 +886,7 @@ DuckDuckGo answered the request with HTTP 429 or 403 (see [Rate limit and refusa
 
 The node has no proxy option. Its search requests are made with axios, which reads the standard proxy environment variables of the n8n process, so a proxy is set where n8n starts (for example `-e HTTPS_PROXY=http://proxy.example:3128` for a container) and applies to every node of that n8n, not to this one alone. A proxy changes the IP address DuckDuckGo sees, which is the address a [bot-detection block](#bot-detection-challenge-rate-limiting) is tied to; a proxy that many people share is blocked sooner, not later.
 
-What was checked (a local test against a loopback HTTP proxy, with axios 1.20.0, the version installed for this release; no request reached DuckDuckGo):
+What was checked (a local test against a loopback HTTP proxy, with axios 1.20.0 and again with 1.22.0, the oldest version the package now accepts; no request reached DuckDuckGo):
 
 | Environment | Request to an `https://` address |
 |---|---|
@@ -955,7 +976,7 @@ Extraction runs in a worker thread, one page at a time, with a 10-second limit p
 | Web Search | `directWebSearch` (html.duckduckgo.com POST) | None |
 | Image Search | `directImageSearch` (duckduckgo.com + i.js) | None |
 | News Search | `searchNews` (duckduckgo.com + news.js, paged) | HTML-based fallback |
-| Video Search | `searchVideos` (duckduckgo.com + v.js, paged) | HTML-based fallback |
+| Video Search | `searchVideos` (duckduckgo.com + v.js, paged) | HTML-based fallback (unfiltered searches only) |
 | Search Suggestions | `getAutocomplete` (duckduckgo.com/ac/) | None |
 
 There is no user-configurable backend selector. Each operation type uses the most reliable path available. Every path — primary and fallback — talks only to DuckDuckGo; no third-party search API is used.

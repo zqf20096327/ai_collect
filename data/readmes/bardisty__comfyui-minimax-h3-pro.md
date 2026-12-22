@@ -17,7 +17,7 @@
   <a href="#nodes">Nodes</a>
 </p>
 
-**MiniMax H3 Pro** is a free, open-source community project independent of MiniMax. Its [15 nodes](#nodes) extend ComfyUI's built-in H3 support for generating, editing and refining video. Each of the [12 workflows](#examples) includes a prompt, so you can [make your first video](#quick-start) without an account, subscription or API key.
+**MiniMax H3 Pro** is a free, open-source community project independent of MiniMax. Its [17 nodes](#nodes) extend ComfyUI's built-in H3 support for generating, editing and refining video. Each of the [12 workflows](#examples) includes a prompt, so you can [make your first video](#quick-start) without an account, subscription or API key.
 
 On an RTX 5080, [Fast Sampling](#speed) ran **3.3x faster** at 768p from text and **5.8x faster** on a 2K hi-res pass. I compared time per step with ComfyUI's default attention, excluding the first step.
 
@@ -79,14 +79,14 @@ Claude sends your photo and text to Anthropic. Writing the original prompt cost 
 ## Requirements
 
 - **Software.** Python 3.10+ and ComfyUI 0.45.0 or newer, which has the built-in MiniMax H3 and H3-Image nodes this pack builds on. The local prompt writers, Fast Sampling and Generate Character References use ComfyUI internals that older builds lack, and the pack logs a warning at startup on an older ComfyUI. The [benchmarks](#speed) used ComfyUI 0.49.2.
-- **Disk.** The five [Quick start](#quick-start) files take about **42 GB**. Allow extra space for outputs. You can reuse matching files you already have.
+- **Disk.** The five [Quick start](#quick-start) files take about **42 GB**. Allow extra space for outputs. You can reuse matching files you already have, including ones in subfolders.
 - **Memory.** The examples were run on an **RTX 5080 with 16 GB VRAM and 64 GB system RAM**. Minimum requirements and peak usage are unmeasured. For 8 or 12 GB VRAM or 32 GB system RAM, see [ways to reduce memory use](#out-of-memory).
 
 ### GPU support
 
 | Hardware | What Fast Sampling can use |
 | --- | --- |
-| NVIDIA GTX 16 series, RTX 20 series or newer | INT8 attention and Sol-Attn with CUDA |
+| NVIDIA GTX 16 series, RTX 20 series or newer | INT8 attention and Sol-Attn with CUDA (PyTorch cu130 or newer) |
 | AMD with matrix cores, such as Radeon RX 7000 series or newer | INT8 attention and Sol-Attn under ROCm |
 | Apple Silicon (MPS) and other devices | Fast blocks only. Speedup is unmeasured. |
 
@@ -98,7 +98,7 @@ Whether a clip fits in memory also depends on its size, duration and the models 
 | --- | --- | --- |
 | Included or finished prompt, the default in **all 12 examples** | Nothing | None |
 | [Local vision model](#local-prompt-writing) | Nothing | None. The optional 8B model adds 10.59 GB. |
-| [Claude](#claude) for a new prompt | Scene text and any relevant keyframes, references or contact sheets go to Anthropic | About $0.07 to write the prompt for 01 and $0.25 for 07 in the sample runs. Costs vary. |
+| [Claude](#claude) for a new prompt | Scene text and any relevant keyframes, references or contact sheets go to Anthropic | About $0.07 to write the prompt for 01 and $0.25 for 07 in the sample runs on Claude Opus 5.5. Sonnet 5.6, the default, costs half as much per token. Costs vary. |
 
 For private footage, use finished prompts or set **every** writer to local before queueing. In 08 and 12, check both `provider` menus. To work offline, download the models first and check which [prompt guides](#prompt-guides-and-caching) you need.
 
@@ -149,7 +149,7 @@ Restart ComfyUI. The only extra Python package is `anthropic`, used by the Claud
 ### Make it your own
 
 - **Start with one sentence.** On **Context-IR Prompt**, set `provider` to [Claude or a local model](#credentials). Clear `dialogue` and `music`, then replace `idea` with “A tired astronaut at a roadside diner on Mars taps her empty cup on the counter.” [Preview the prompt](#check-a-prompt-before-rendering) before rendering.
-- **Change a line without a writer.** Copy the full text from **Prompt** or [the included knight prompt](minimax_h3_pro/example_03.txt) into `idea`. Clear the separate `dialogue` and `music` fields. In the pasted text, replace `Obviously. I am not a barbarian.` with `Of course. Make it two.` Keep the surrounding `<d>[English]` and `</d>` tags. The node recognizes a finished prompt and skips the writer.
+- **Change a line without a writer.** Copy the full text from **Prompt** or [the included knight prompt](minimax_h3_pro/example_03.txt) into `idea`. In the pasted text, replace `Obviously. I am not a barbarian.` with `Of course. Make it two.` Keep the surrounding `<d>[English]` and `</d>` tags. The node recognizes a finished prompt, skips the writer and ignores the separate `dialogue` and `music` fields.
 - **Try another take.** Change only the **RandomNoise** seed in group 3 to reuse the same prompt. When you like a take, load the saved video in [Example 06](#06-add-a-hi-res-pass-to-a-finished-video) and paste the full text from the green **Prompt** preview into `idea` there. The only extra model is the [0.69 GB latent upscaler](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/resolve/main/minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors).
 
 ## Examples
@@ -219,7 +219,7 @@ Select a thumbnail for the walkthrough, **Watch** for a clip with sound or **JSO
 
 Opening a template or dragging in its JSON copies any missing [sample media](example_workflows/media) into `ComfyUI/input/`. If you see the wrong file in a preview, [restore the original sample](#restore-a-sample).
 
-Zoom in on **Start here** at the top left. In **Workflow Overview**, the **Parameters** tab collects the first settings to try. Blue nodes are editable, green nodes show previews and red nodes save files.
+Zoom in on **Start here** at the top left. In **Workflow Overview**, the **Parameters** tab collects the first settings to try. Its last entries, `filename_prefix`, set the names of the files you save. Change them for your own clips, except in 09 and 10, where the names say which render is which. Blue nodes are editable, green nodes show previews and red nodes save files.
 
 <details>
 <summary>Node colors and keyboard shortcuts</summary>
@@ -389,23 +389,24 @@ The **Prompt** preview shows the full text H3 uses. To change the action, edit y
 ### Direct the shot
 
 - **Action.** Give the subject a starting pose, an action and a reaction. H3 has no negative prompt. Write “the camera stays fixed” to hold the frame. Try `camera` set to `static` and `motion` set to `subtle` for a living portrait.
-- **Dialogue.** Enter one line per speaker, for example `knight: [English] Obviously. I am not a barbarian.` Read the lines aloud against the clip duration. If the last word gets cut off, shorten the line or increase `seconds`. To keep a particular voice, [use a recording](#05-make-a-photo-speak-a-recording).
+- **Dialogue.** Enter one line per speaker, for example `knight: [English] Obviously. I am not a barbarian.` The report warns when the lines are too long for the clip, even for a fast speaker. If the last word still gets cut off, shorten the line or increase `seconds`. To keep a particular voice, [use a recording](#05-make-a-photo-speak-a-recording).
 - **Sound.** Choose `effects & ambience, no music` for natural sound. For silence, select `silent` and clear the dialogue. Remove any `<d>` lines from a finished prompt, since speech lives in the scene description. To export without an audio track, disconnect `audio` on **Create Video**.
 - **Cuts and faces.** Describe one continuous shot if you want the camera to stay with the subject. For a cut to a new angle, use [character references](#02-keep-faces-through-a-cut) and check the picture numbers and cut times.
 
 ### Check a prompt before rendering
 
-Keep the green prompt preview active and mute the red video outputs with <kbd>Ctrl</kbd>+<kbd>M</kbd>.
+Select a green preview node, such as **Prompt**, and press the blue play button above it. ComfyUI runs only the nodes that preview needs, so no video is rendered. Nothing has to be muted.
 
-- In [01](#01-animate-an-old-photo) and [04](#04-fill-the-gap-between-two-frames), mute **Save pass 1** and **Save hi-res video**. Look for the fitted frames in group 1 and **Prompt** in group 2.
-- In [02](#02-keep-faces-through-a-cut), mute **Save pass 1** and **Save hi-res video**. Leave **Render the video** on to see the four portraits in group 2 and **Prompt** in group 3. Turn it off to check just the portraits.
-- In [03](#03-make-a-scene-from-text) and [06](#06-add-a-hi-res-pass-to-a-finished-video), mute **Save video**. Look for **Prompt** beside **Context-IR Prompt** in group 2.
-- In [05](#05-make-a-photo-speak-a-recording), mute **Save pass 1** and **Save hi-res video**. Play **Trimmed recording** in group 1 and compare it with the words in **Prompt** in group 2.
-- In [07](#07-animate-a-new-character-through-a-long-shot) and [11](#11-change-the-world-around-a-long-shot), leave **Render the video** on and mute **Save video**. Compare the original frame and repaint in group 2, then read all three window prompts in group 3. Turn **Render the video** off to check only the repaint.
-- In [08](#08-make-a-film-shot-from-text), mute **Save the finished 2K shot** and **Write the ProRes master**. Leave **Before the 2K pass** muted. Queue to read **Keyframe caption** in group 1. Approve the still in group 3 to save it and see **Video prompt** in group 4. For the caption alone, also mute **Save the keyframe** and **Video prompt** before queueing.
-- In [12](#12-composite-santa-back-into-the-film), read the [swap prompts](minimax_h3_pro/example_12.txt) and [face prompt](minimax_h3_pro/example_12_face.txt) before queueing. The live **Face prompt** in 11 depends on the rendered swap. To check just the repaint, turn off `enabled` on **Remake Prompt** in 05, then turn it back on for the swap.
+| Example | What to preview |
+| --- | --- |
+| [01](#01-animate-an-old-photo), [03](#03-make-a-scene-from-text), [04](#04-fill-the-gap-between-two-frames), [06](#06-add-a-hi-res-pass-to-a-finished-video) | **Prompt**. In 01 and 04, the fitted frames work the same way. |
+| [02](#02-keep-faces-through-a-cut) | **Pictures 2 and 3** and **Pictures 4 and 5** make just those portraits. **Prompt** makes all four, then shows the full text. Leave **Render the video** on. |
+| [05](#05-make-a-photo-speak-a-recording) | **Trimmed recording** plays the excerpt without running a writer. Compare it with the words in **Prompt**. |
+| [07](#07-animate-a-new-character-through-a-long-shot), [11](#11-change-the-world-around-a-long-shot) | **Repainted frame** runs just the repaint. **Prompt** adds the text for all three windows. Leave **Render the video** on. |
+| [08](#08-make-a-film-shot-from-text) | **Keyframe caption** shows the caption. **Video prompt** renders the still and waits for you to approve it in **QA Gate**. |
+| [12](#12-composite-santa-back-into-the-film) | **Repainted frame** in 04, then **Swap prompts** in 05. **Face prompt** in 11 depends on the rendered swap, so read the [included face prompt](minimax_h3_pro/example_12_face.txt) instead. |
 
-Green text previews start blank. After you queue, check each writer's report for warnings. Claude can still charge for writing a new prompt. To edit the text directly, paste the full prompt into `idea` and make your changes there. Unmute the video outputs and queue again to render.
+Green text previews start blank. Check each writer's report for warnings. Claude can still charge for writing a new prompt. To edit the text directly, paste the full prompt into `idea` and make your changes there. When you're ready to render, queue the whole workflow. It reuses the prompt you just checked.
 
 | Control | What happens when you turn it off |
 | --- | --- |
@@ -421,12 +422,12 @@ You can skip this section for all 12 examples as supplied. To write a new prompt
 ### Local prompt writing
 
 1. Save [Qwen3-VL 8B](https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors) in `ComfyUI/models/text_encoders/`. Keep the required 32B H3 text encoder in place.
-2. Select **Local prompt LLM** (**Optional local writer** in 12) and press <kbd>Ctrl</kbd>+<kbd>B</kbd> to enable the bypassed loader. In your own graph, connect the loader's `CLIP` output to `llm` on the writer.
-3. Set `provider` to `local LLM (llm input)` on each writer. You should see `temperature` and `max_tokens` in place of the Claude settings. Review the text for missing dialogue or unwanted cuts.
+2. Set `provider` to `local LLM (llm input)` on each writer. This turns on the bypassed **Local prompt LLM** loader (**Optional local writer** in 12) if its file is installed. The writer tells you when the file is missing. In your own graph, connect the loader's `CLIP` output to `llm` on the writer.
+3. Review the text for missing dialogue or unwanted cuts. Start lines in `dialogue` that aren't in English with their language, such as `[French]`. H3's speech tags name it, and the node adds them when the model forgets. If the node can't tell a line's language, it asks you before the model loads. If a reply leaves out dialogue or changes its order, **Context-IR Prompt** asks again with up to two more seeds and keeps the best reply. If nobody would speak even then, or a reply isn't a complete prompt, the run stops before rendering and says why. Try a new `seed` or a stronger model, or a higher `max_tokens` if the reply was cut off.
 
 ### Claude
 
-New prompt nodes default to Claude. The example workflows open with their included prompts. [Review what gets sent](#privacy-and-cost) before queueing with Claude. Create a key in the [Claude Console](https://platform.claude.com). The writers use the first available credential in this order.
+New prompt nodes default to Claude Sonnet 5.6. The example workflows open with their included prompts, and use the same model if you switch `provider` to Claude. [Review what gets sent](#privacy-and-cost) before queueing with Claude. Create a key in the [Claude Console](https://platform.claude.com). The writers use the first available credential in this order.
 
 1. `ComfyUI/user/anthropic_api_key.txt` (read only by ComfyUI, handy if you want a dedicated key separate from your shell).
 2. The `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` environment variable. ComfyUI only sees variables set before it starts, so restart ComfyUI after adding one.
@@ -441,7 +442,7 @@ For **offline use**, all 12 examples work as supplied once you have the required
 - **Video prompt guides.** Claude writers download these on first use from a pinned commit of [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3) and cache them in `ComfyUI/user/minimax_h3_pro/guides/`.
 - **H3-Image expander prompts.** `system_prompt.txt` and `task_prompt.txt` are downloaded from [MiniMaxAI/MiniMax-H3-Image-PE](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE), verified against MiniMax's published SHA-256 hashes, and cached in `ComfyUI/user/minimax_h3_pro/guides/h3_image_pe/`.
 
-Claude prompts and captions are cached in `ComfyUI/user/minimax_h3_pro/prompts/` across restarts. Repeating the same request reuses the text. Changing the idea, images, settings or the writer's `seed` can trigger a new API call, as can an update to the writer's instructions.
+Prompts and captions from Claude and local models are kept in `ComfyUI/user/minimax_h3_pro/prompts/` across restarts. Repeating the same request reuses the text without calling Claude or loading the local model. Changing the idea, images, settings or the writer's `seed` writes a new prompt, as can an update to the writer's instructions. With Claude, that's a new API call.
 
 ## Troubleshooting
 
@@ -455,7 +456,7 @@ Claude prompts and captions are cached in `ComfyUI/user/minimax_h3_pro/prompts/`
 
 ### Is Fast Sampling working?
 
-Read the report on **Fast Sampling** after running. On H3 video with `auto`, `INT8 + Sol-Attn` means both optimizations are available. `INT8` alone is expected for H3-Image or `dense int8`. If you see only `fast blocks`, check [GPU support](#gpu-support), ComfyUI's `comfy_kitchen` package and any other node that selects an attention backend. [Example 09](#09-race-stock-h3-against-h3-pro) measures your own speedup.
+Read the report on **Fast Sampling** after running. On H3 video with `auto`, `INT8 + Sol-Attn` means both optimizations are available. `INT8` alone is expected for H3-Image or `dense int8`. When something is missing, the node says why, such as a PyTorch build older than cu130, a ComfyUI older than 0.47 or a GPU that isn't [supported](#gpu-support). `upstream attention kept` means that another node already chose the attention backend. [Example 09](#09-race-stock-h3-against-h3-pro) measures your own speedup.
 
 ### Restore a sample
 
@@ -471,8 +472,9 @@ If a download link in an older workflow returns 404, look for the same file in [
 
 | Symptom | What to try |
 | --- | --- |
-| A model is missing | Check the file and folder in [Quick start](#quick-start) or [Additional downloads](#additional-downloads). Refresh the model list or restart ComfyUI. Select the file in its loader if you keep it in a subfolder. |
+| A model is missing | Check the file and folder in [Quick start](#quick-start) or [Additional downloads](#additional-downloads). Refresh the model list or restart ComfyUI. Files in subfolders are found by name when you open the workflow. If two folders hold a file with the same name, select one in the loader. |
 | A sample is missing or the preview shows the wrong file | [Restore the original sample](#restore-a-sample). Rename any different file with the same name first. |
+| A node says `Run failed` | The reason is in the same box. For memory errors, see [Out of memory](#out-of-memory). |
 | ComfyUI asks for Claude credentials | [Switch each active writer to local](#local-prompt-writing), use a finished prompt or [configure Claude](#claude). Enabling the local loader alone leaves the provider unchanged. |
 | Example 01, 03, 04 or 05 says the included prompt no longer matches | [Choose a writer](#credentials) for your changes or reopen the original template to reset the settings. If you replaced a photo or recording, [restore the sample](#restore-a-sample). In 04, check the frame order. In 05, check the start time (13.55) and length (6.45). |
 | Example 02 stops after the portraits | Turn on **Render the video** in group 2. If the prompt no longer matches, check the ship photo and [picture order](#02-keep-faces-through-a-cut). Choose a writer for changed subjects, views or dialogue. |
@@ -483,7 +485,7 @@ If a download link in an older workflow returns 404, look for the same file in [
 | I changed the idea but got the knight again | Older copies of 03 and 06 use a **Write a new prompt** switch. Turn it on to use your chosen writer, or click **Templates** in the sidebar and open the updated example. |
 | The run stopped after a repaint or reference sheet | Turn **Render the video** back on. In a custom graph, check `enabled` on the writer. |
 | Faces or fine details look soft | Try `dense int8`. If identity changes across cuts, check [the reference views](#02-keep-faces-through-a-cut). |
-| My video plays at the wrong speed or the node reports an fps error | Supply 24 fps footage to **Frames to AV Latent** and Remake. Connect the source `fps` so the nodes can check it. |
+| My video plays at the wrong speed or the node reports an fps error | Put **Video to 24 fps** right after **Load Video**. Connect the `fps` of **Get Video Components** so the nodes can check it. |
 | Repeating a benchmark takes no time | ComfyUI reused the previous result. Change **Shared seed** to run both branches again. |
 
 ### Frequently asked questions
@@ -520,11 +522,11 @@ If sampling fails, set **Fast Sampling** to `off (stock)` and try again. Include
 
 **Canvas & Timing** fits the photograph to `960x768` and snaps 5 seconds to 124 frames. On **Context-IR Prompt**, `camera` is `auto`, `motion` is `natural` and `sound` is `effects & ambience, no music`.
 
-**Image to Video** locks frame 0 to the original photograph so the clip opens on the couple exactly as framed on the canvas. Pass 1 renders in 30 steps at 768p, then **Hi-Res Pass** refines the video at `1440x1152` in 4 Turbo steps while keeping pass 1's audio untouched.
+**Image to Video** locks frame 0 to the original photograph so the clip opens on the couple exactly as framed on the canvas. Pass 1 renders in 30 steps at 768p, then **Hi-Res Pass** refines the video at `1440x1152` in 4 Turbo steps while keeping pass 1's audio untouched. To try another size, change `hires_scale` on **Hi-Res Size**. If pass 1 is still in ComfyUI's cache, only the hi-res pass runs again.
 
 ![The man's face in pass 1, enlarged, and after the Hi-Res Pass](docs/images/hires.jpg)
 
-![The workflow in ComfyUI, one row from the photo to the saved video, shown in two bands](docs/images/workflow_animate.png)
+![The workflow in ComfyUI from the photo to the saved video, shown in two bands. Hi-Res Size sits at the start of the optional hi-res pass.](docs/images/workflow_animate.png)
 
 ### 02. Keep faces through a cut
 
@@ -619,8 +621,8 @@ Leave `provider` on `included example prompt` to run without an API key or local
 **To use your own recording**
 
 1. Load your portrait and recording in group 1. Set `start_index` to the start of the line, or `0` if the file starts there. **Length (seconds)** controls both the trim and the video duration.
-2. Mute **Save pass 1**, **Save hi-res video** and **Prompt** with <kbd>Ctrl</kbd>+<kbd>M</kbd>. Queue once and play **Trimmed recording**. You can adjust the trim and listen again without running a writer.
-3. Type the words you hear into `dialogue` and describe [how the person speaks](#write-your-own-scene) in `idea`. [Choose a writer](#credentials) and unmute **Prompt**. Queue once to check the text. Unmute both saves when you're ready to render.
+2. Select **Trimmed recording** and press the blue play button above it, then play the excerpt. You can adjust the trim and listen again without running a writer.
+3. Type the words you hear into `dialogue` and describe [how the person speaks](#write-your-own-scene) in `idea`. [Choose a writer](#credentials). Select **Prompt** and press the play button to check the text. Queue when you're ready to render.
 
 Claude receives the portrait and text. The recording stays on your ComfyUI machine. Writing the original prompt cost about $0.07. Changing the recording, trim, portrait or direction with the included prompt selected stops the run before sampling.
 
@@ -634,12 +636,12 @@ Leave `provider` on `included example prompt` and queue once. In group 2, compar
 
 **Use your own video**
 
-Load a **24 fps** clip in **Finished video**. The workflow counts the frames and sets the duration automatically. The included prompt checks for the original knight clip, so choose one of these options for your own take.
+Load your clip in **Finished video**. **Video to 24 fps** converts it if it has another frame rate. The workflow counts the frames and sets the duration automatically. The included prompt checks for the original knight clip, so choose one of these options for your own take.
 
-- **Have the original prompt?** Copy the full text from the green **Prompt** preview in the workflow that created the clip. Paste it into `idea` in Example 06 and clear `dialogue` and `music`. This skips the writer.
+- **Have the original prompt?** Copy the full text from the green **Prompt** preview in the workflow that created the clip. Paste it into `idea` in Example 06. This skips the writer.
 - **No prompt?** [Choose a writer](#credentials), describe the shot in `idea` and replace or clear the knight's `dialogue` and `music`. With the default wiring the writer sees only your text. The saved video keeps your clip's audio.
 
-**If you started with a photo**, connect that photo to `first_frame` on **Canvas & Timing** in place of the video frames. Connect its `first_frame` output to **Context-IR Prompt** and **Image to Video**. Connect `hires_first_frame` to **Hi-Res Pass** and turn on `lock_first_frame` there to keep the photo as frame 0.
+**If you started with a photo**, connect that photo to `first_frame` on **Canvas & Timing** in place of the video frames, and to `first_frame` on **Hi-Res Size**. Connect the `first_frame` output of **Canvas & Timing** to **Context-IR Prompt** and **Image to Video**. Connect the `hires_first_frame` output of **Hi-Res Size** to **Hi-Res Pass** and turn on `lock_first_frame` there to keep the photo as frame 0.
 
 **Why does the canvas sometimes show extra frames?** **Frames to AV Latent** repeats the last frame to reach H3's `17k+5` grid. **Image From Batch** trims the decoded video back to the original frame count before saving.
 
@@ -663,9 +665,9 @@ Claude used that sentence, the repaint and frames from the clip to write **over 
 
 1. Turn **Render the video** off. In **Repaint instructions**, replace “a man dressed as Santa Claus” with “a sailor in a white uniform and cap”. Queue once and check the sailor's pose, size and position against the original frame.
 2. In **Remake Prompt**, set `idea` to “The dancer becomes a sailor in a white uniform and cap.” [Choose Claude or a local vision model](#credentials) in `provider`. The writer sees your text, the repaint and a contact sheet for each window. Writing the three original prompts with Claude cost about $0.25.
-3. Turn **Render the video** on. To [check the prompts before sampling](#check-a-prompt-before-rendering), mute **Save video** and queue once. Unmute it and queue again to render.
+3. Turn **Render the video** on. [Check the prompts](#check-a-prompt-before-rendering) before you queue the render.
 
-For your own 24 fps clip, choose a clear **Reference frame** in group 1. Counting starts at zero. The same control sets the frame to repaint and the frame where Remake uses it as a keyframe. Update the person and background in **Repaint instructions** to match your shot.
+For your own clip, choose a clear **Reference frame** in group 1. Counting starts at zero, after **Video to 24 fps** has converted the clip. The same control sets the frame to repaint and the frame where Remake uses it as a keyframe. Update the person and background in **Repaint instructions** to match your shot.
 
 <details>
 <summary>Why are there three prompts?</summary>
@@ -698,7 +700,7 @@ Leave both `provider` menus on `included example prompt`. You'll need [seven mod
 
 - **Keep the still and change her line.** [Choose a writer](#credentials) in group 4 only. Replace `dialogue` with `cook: [English] Hungry? Grab a bowl.` The writer sees your approved frame and text.
 - **Direct a new shot.** Choose a writer in both groups. In group 1, try “A baker holds up a fresh loaf in the morning light.” In group 4, try “She breaks it in half and smiles as steam rises.” Clear the cook's dialogue. If you select Claude for both, Anthropic receives the still idea first, then the approved frame and video instructions.
-- **Edit the text yourself.** Paste the caption into `idea` in group 1 and turn off `enhance` there. Paste the full video prompt into `idea` in group 4 and clear `dialogue`. Edit the words inside the `<d>` tags to change what she says.
+- **Edit the text yourself.** Paste the caption into `idea` in group 1 and turn off `enhance` there. Paste the full video prompt into `idea` in group 4. Edit the words inside the `<d>` tags to change what she says.
 
 **How the two passes work**
 
@@ -766,7 +768,7 @@ The **5.9x** figure compares the average time for steps 2 through 4. The **5.6x*
 
 - **Run both rows again.** Change **Shared seed** in group 2. Queueing unchanged settings can reuse both results and their times.
 - **Compare attention modes.** Keep the seed and change only `speed` in group 4B to `dense int8`. ComfyUI can then reuse the cached stock result.
-- **Use your own clip.** Load a short **24 fps** video in group 1. The workflow counts its frames to set the duration and trims any padding before saving. Replace the knight text in **Shared prompt** with the full prompt for your clip. Changing dialogue here leaves the recorded voices intact.
+- **Use your own clip.** Load a short video in group 1. **Video to 24 fps** converts other frame rates. The workflow counts its frames to set the duration and trims any padding before saving. Replace the knight text in **Shared prompt** with the full prompt for your clip. Changing dialogue here leaves the recorded voices intact.
 - **Need a prompt?** Load the same clip in [Example 06](#06-add-a-hi-res-pass-to-a-finished-video), choose a writer and describe the shot. Replace or clear the sample dialogue and music. [Preview without rendering](#check-a-prompt-before-rendering), then copy the green **Prompt** text into **Shared prompt** in 10.
 
 ### 11. Change the world around a long shot
@@ -791,9 +793,9 @@ Claude used the idea, the repaint and frames from the clip to write **over 3,200
 
 1. Turn **Render the video** off. Replace **Repaint instructions** with “Edit `<Picture 1>`. Cover the lawn with dry autumn leaves. Keep Santa, his pose, the house and the black-and-white film grain unchanged.” Queue and compare the two frames.
 2. Set `idea` to “Dry autumn leaves cover the lawn. Santa keeps dancing exactly as before.” Keep `task` on `edit (objects, setting, weather, light)` and [choose Claude or a local vision model](#credentials) in `provider`. Writing the three winter prompts with Claude cost about $0.27.
-3. Turn **Render the video** on. To [check the prompts before sampling](#check-a-prompt-before-rendering), mute **Save video** and queue. Unmute it and queue again to render.
+3. Turn **Render the video** on. [Check the prompts](#check-a-prompt-before-rendering) before you queue the render.
 
-For your own 24 fps clip, pick a clear **Reference frame** in group 1, counting from zero. Update both text fields and choose a writer. To edit the prompts by hand, paste all three parts from **Prompt** into `idea` and keep the `---` lines between them.
+For your own clip, pick a clear **Reference frame** in group 1, counting from zero after **Video to 24 fps** has converted it. Update both text fields and choose a writer. To edit the prompts by hand, paste all three parts from **Prompt** into `idea` and keep the `---` lines between them.
 
 ### 12. Composite Santa back into the film
 
@@ -830,11 +832,11 @@ Leave both providers on `included example prompt`. The green text previews start
 <details>
 <summary><strong>Adapt the workflow to your own footage and choose an export resolution</strong></summary>
 
-1. In 01, load one short, continuous take at a constant frame rate. A mostly static background with small camera shifts works best. Use 24 fps footage for Remake.
+1. In 01, load one short, continuous take at a constant frame rate. A mostly static background with small camera shifts works best. Use 24 fps footage for Remake. FilmComp reads the original file, so convert other frame rates first. Connect **Load Video**, **Video to 24 fps** and **Save Video** in a new workflow, then load the saved copy here.
 2. Replace the sentence in **Change the character here**. For example, “Turn the man leaning on the tree into a park ranger.” Choose a writer as shown above.
 3. Pick a clear reference frame, counting from zero. This sets the camera reference, repaint, swap pin, head reference and comparison frame.
 4. Turn off **Replace ground and shadow** and **Use face exclusions** until you've adapted the ground matte in 09 and the frame ranges in 13. Set **Match monochrome print** independently for your footage.
-5. Choose a new output prefix in 16.
+5. Choose a new name for the output files in `filename_prefix`, at the bottom of the **Parameters** tab.
 
 **Working resolution and delivery**
 
@@ -852,8 +854,7 @@ Skip this setup for the included prompts. For a new character, **Claude** sends 
 **To write prompts locally**
 
 1. Put [Qwen3-VL 8B](https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors) in `ComfyUI/models/text_encoders/`.
-2. In 05, select **Optional local writer** and press Ctrl+B to enable it.
-3. Set `provider` to `local LLM (llm input)` on both prompt writers in 05 and 11.
+2. Set `provider` to `local LLM (llm input)` on both prompt writers in 05 and 11. This turns on **Optional local writer** in 05.
 
 </details>
 
@@ -894,22 +895,22 @@ Select a muted green player and press Ctrl+M to enable it.
 
 ## Nodes
 
-All **15 nodes** appear under **MiniMax H3 Pro** with `(H3 Pro)` at the end of each name. After a run, check the node for the actual canvas size and duration, prompt warnings, acceleration settings or window boundaries. While a long node runs, the same box shows the stage it's on, such as the window **Remake Chunked Sampler** is rendering or the prompt Claude is writing.
+All **17 nodes** appear under **MiniMax H3 Pro** with `(H3 Pro)` at the end of each name. After a run, check the node for the actual canvas size and duration, prompt warnings, acceleration settings or window boundaries. While a long node runs, the same box shows the stage it's on, such as the window **Remake Chunked Sampler** is rendering or the prompt Claude is writing. If a node fails, the box says why.
 
 [Canvas and prompts](#canvas-and-prompts)&emsp;[Generation](#generation-and-character-references)&emsp;[Sampling and refinement](#sampling-hi-res-and-refinement)&emsp;[Long shots](#long-shots-viggle-remake)&emsp;[Benchmarking](#benchmarking)
 
-<img src="docs/images/nodes/chain.webp" width="944" alt="Canvas &amp; Timing wired into Context-IR Prompt after a run. Canvas &amp; Timing reads 960x768, 124 frames = 5.167 s; hi-res pass 1440x1152. Context-IR Prompt reports the task, the sound setting, the Claude tokens and cost, and the dialogue line it read.">
+<img src="docs/images/nodes/chain.webp" width="944" alt="Canvas &amp; Timing wired into Context-IR Prompt after a run. Canvas &amp; Timing reads 960x768, 124 frames = 5.167 s. Context-IR Prompt reports the task, the sound setting, that it used the included example prompt, and the dialogue line it read.">
 
 *Canvas & Timing and Context-IR Prompt from [Example 01](#01-animate-an-old-photo), after a run.*
 
 ### Canvas and prompts
 
-**Canvas & Timing** fits the canvas to your image's aspect ratio and crops to fill by default. At the native setting, the short edge targets `768` px, the area tops out at `768x1344`, and both dimensions are multiples of `32`. The node snaps duration to H3's `17k+5` frame grid at 24 fps and returns matching hi-res dimensions and keyframes for the second pass.
+**Canvas & Timing** fits the canvas to your image's aspect ratio and crops to fill by default. At the native setting, the short edge targets `768` px, the area tops out at `768x1344`, and both dimensions are multiples of `32`. The node snaps duration to H3's `17k+5` frame grid at 24 fps. The size of the second pass is set on [**Hi-Res Size**](#sampling-hi-res-and-refinement). The four `hires_` outputs here are for older workflows, and their `hires_scale` setting appears only while one of them is connected.
 
 <details>
 <summary>View the Canvas &amp; Timing node</summary>
 
-<img src="docs/images/nodes/canvas_timing.webp" width="334" alt="Canvas &amp; Timing node with first_frame and last_frame inputs, its ten canvas and keyframe outputs, and the resolution, seconds, fit, aspect_without_image and hires_scale settings">
+<img src="docs/images/nodes/canvas_timing.webp" width="334" alt="Canvas &amp; Timing node with first_frame and last_frame inputs, its canvas and keyframe outputs, and the resolution, seconds, fit and aspect_without_image settings">
 
 </details>
 
@@ -921,7 +922,7 @@ All **15 nodes** appear under **MiniMax H3 Pro** with `(H3 Pro)` at the end of e
 - **Creative controls.** Set `sound`, `music`, `camera`, `motion` and verbatim `dialogue` to override the idea. The node enforces `sound` by setting disallowed music or soundscape fields to `N/A`.
 - **Output.** Finished prompts skip generation. The node adds the alignment line and returns a lint report on every run.
 - **Off switch.** With `enabled` off, the node writes nothing, makes no Claude call and skips every node after it, so a run stops there. Nodes that don't wait on it, such as the video model loaders, still run, and the next run reuses what they loaded. Example 02 wires it to **Render the video** so you can check the reference views first.
-- **Checks.** Review negative phrasing, unwanted music, missing or altered dialogue, short descriptions and cut timestamps beyond the end of the clip.
+- **Checks.** Review negative phrasing, unwanted music, missing or altered dialogue, dialogue too long for the clip, short descriptions and cut timestamps beyond the end of the clip.
 
 <details>
 <summary>View the Context-IR Prompt node</summary>
@@ -942,6 +943,19 @@ All **15 nodes** appear under **MiniMax H3 Pro** with `(H3 Pro)` at the end of e
 </details>
 
 ### Generation and character references
+
+**Video to 24 fps** brings a clip to the only frame rate H3 works at. Put it right after **Load Video**. Examples 06, 07, 10 and 11 have it in place.
+
+- **How it converts.** It picks the frame filmed nearest to each 24 fps frame, so speed, length and sound stay the same. Phone clips whose frame rate varies stay in sync, too.
+- **What you may notice.** Dropping every fifth frame of a 30 fps clip can make a fast pan stutter slightly. A clip below 24 fps repeats frames.
+- **24 fps clips** pass through untouched, including 23.976 fps.
+
+<details>
+<summary>View the Video to 24 fps node</summary>
+
+<img src="docs/images/nodes/video_to_24.webp" width="369" alt="Video to 24 fps node with its video input and output">
+
+</details>
 
 **Image to Video** uses ComfyUI's native H3 conditioning. Leave both frame inputs disconnected for text-to-video.
 
@@ -1015,6 +1029,19 @@ At `0`, `steps` and `denoise` use the preset's value, which their labels show as
 
 </details>
 
+**Hi-Res Size** sets how large the second pass is. Connect `width` and `height` from **Canvas & Timing** and the original photo, not the fitted one, to `first_frame`. Its outputs go to **MiniMax H3 Latent Upscale With Model** and **Hi-Res Pass**.
+
+- **Scale.** `hires_scale` multiplies the canvas. At `1.5`, 768p becomes about 2K. The latent upscaler gets worse below that.
+- **Try another size.** The setting is separate from **Canvas & Timing** so that a change here leaves pass 1 and the prompt alone.
+- **Older workflows.** Copies that use the `hires_` outputs on **Canvas & Timing** still work, but a new size renders pass 1 again. Reopen the template, or add this node and move those connections to it.
+
+<details>
+<summary>View the Hi-Res Size node</summary>
+
+<img src="docs/images/nodes/hires_size.webp" width="394" alt="Hi-Res Size node with its width, height and frame inputs, the hires_scale setting, and the hi-res size and keyframe outputs">
+
+</details>
+
 **Hi-Res Pass** takes the first pass's audio and video latent from **MiniMax H3 Latent Upscale With Model**. It re-encodes keyframes at the larger size, optionally locks frame 0 again and freezes the audio by default. It reuses pass 1's text conditioning so Qwen3-VL doesn't run again. If the latent already has a strength mask, the node preserves it and reports when the mask controls frame 0.
 
 <details>
@@ -1024,32 +1051,4 @@ At `0`, `steps` and `denoise` use the preset's value, which their labels show as
 
 </details>
 
-**Frames to AV Latent** prepares an existing video for refinement in H3's joint audio and video latent.
-
-- **Frame rate.** Use 24 fps footage. A connected `fps` input with another value raises an error.
-- **Soundtrack.** Connect audio to keep it frozen during refinement.
-- **Length.** The node repeats the last frame to reach H3's `17k+5` grid. Trim the decoded result to the original `frame_count` output.
-- **Regional control.** Connect a `strength` mask. A value of `0` preserves a region and `1` refines it fully. The mask applies at the footage's own size. **MiniMax H3 Latent Upscale With Model** drops it during resizing. For regional refinement, encode the footage at the target size and use **Region Hi-Res Latent**.
-
-<details>
-<summary>View the Frames to AV Latent node</summary>
-
-<img src="docs/images/nodes/frames_to_av_latent.webp" width="344" alt="Frames to AV Latent node with frames, vae, strength, audio, audio_vae and fps inputs, and its LATENT and frame_count outputs">
-
-</details>
-
-**Region Hi-Res Latent** prepares a second pass for masked regional edits. It places an upscaled low-res preview latent into the full-res footage latent inside the masked region while leaving everything outside untouched for a refine pass around denoise `0.4`. Used in [FilmComp](https://github.com/bardisty/comfyui-filmcomp)'s Example 06 (*Change a sign in a moving shot*).
-
-### Long shots (Viggle Remake)
-
-**Remake Chunked Sampler, latent hold** re-renders a shot of any length with [Viggle Remake](https://huggingface.co/Viggle/Viggle-Remake). The source supplies motion, camera movement, framing and audio. Up to four pictures, often repainted frames, supply the new look.
-
-Use H3 `fl2va` with Remake's swap or edit LoRA through **Load LoRA (Bypass, Model Only)**, the H3 text encoder and both VAEs. The node includes Viggle's conditioning, ported under Apache 2.0, so no separate Viggle node pack is required.
-
-- **Window size.** Set `chunk_frames` to fit available VRAM. Try 124 frames at `short_edge` 480 on a 16 GB card. A single window covers up to 345 frames.
-- **Overlap.** `overlap_frames` sets how much footage adjacent windows share. With `hold_frames` at 17, each new window holds a cycle of the previous window's raw latent from before its degraded tail. This keeps motion smooth across joins.
-- **Keyframes.** Use `pins` to assign each picture to a frame. It acts as a keyframe in the window containing that frame and a look reference elsewhere. Repaint a pinned frame at the shot's aspect ratio, for example with **Scale Image to Total Pixels**, so it lines up with the frame. The sampler warns when the shapes differ.
-- **Schedule.** The swap and edit LoRAs each have their own 6-step schedule, which the `sigmas` tooltip lists. The sampler warns when `sigmas` is the other task's schedule.
-- **Frame rate.** Connect **Get Video Components**' `fps` to `fps` here and on **Remake Prompt**, so footage that isn't 24 fps stops with an error before Claude writes or the sampler renders.
-- **Prompt timing.** Timestamps restart in each window. Give `prompt` one part per window, separated by lines containing only `---`. **Remake Prompt** writes these parts automatically. Check `window_map` for the window boundaries.
-- **Retrie
+**Frames

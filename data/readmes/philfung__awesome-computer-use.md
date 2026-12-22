@@ -7,6 +7,7 @@ Highly opinionated, focus on quality vs quantity.
 | Name | Github Stars | Target | Interface | Host | Method | License |
 |---|---|---|---|---|---|---|
 | [Agent&nbsp;QA](https://github.com/vostride/agent-qa) | ★841 | web+mobile | test-harness | — | — | FSL |
+| [Aglit](https://github.com/Aglit-AI/monorepo) | ★7 | Mac+Windows | CLI+skill | real&nbsp;computers | — | AGPL+Apache (open&nbsp;core) |
 | [computer-use-linux](https://github.com/m3lonxd/computer-use-linux) | ★14 | Linux+Windows+Mac | MCP+CLI+HTTP | local | a11y+pixel | MIT |
 | [computer-use-mini](https://github.com/joenayer/computer-use-mini) | ★5 | Linux+Windows+Mac | MCP+CLI | local | a11y+DOM+pixel | MIT |
 | [deskwright](https://github.com/tristanmuzzu/deskwright) | ★14 | Linux | MCP | local | a11y | Apache |
@@ -22,6 +23,7 @@ Highly opinionated, focus on quality vs quantity.
 | [Manina](https://github.com/Manina-AI/manina) | ★269 | iPhone+Android | CLI+MCP | local&nbsp;real&nbsp;phone | pixel | BUSL |
 | [Mobilebox](https://github.com/mobilebox-dev/mobilebox) | ★2 | Android+iOS-simulator | MCP+REST | cloud | structured | MIT |
 | [Muse&nbsp;Phone&nbsp;Relay](https://github.com/zhang1564253869/phone-relay) | ★53 | Android | CLI+HTTP | self-hosted | a11y | MIT |
+| [Nimbus](https://github.com/manikanta248/nimbus-desktop-agent) | ★0 | Windows | voice+GUI | local | a11y+pixel | MIT |
 | [OpenDive](https://github.com/elreco/opendive) | ★73 | Windows+Mac+Linux | MCP+voice+text | local | a11y+pixel | MIT |
 | [Openpals](https://github.com/borjasolerme/Openpals) | ★10 | desktop | chat | self-hosted | a11y+pixel | Apache |
 | [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) | ★183 | Android | — | on-device | a11y+pixel | MIT |
@@ -33,9 +35,10 @@ Highly opinionated, focus on quality vs quantity.
 | [starfall](https://github.com/isonlycoolie/starfall) | ★2 | Windows+Mac | voice+text | — | a11y | Apache-2.0 |
 | [Swai](https://github.com/shuwei-ai/swai) | ★72 | HarmonyOS | — | on-device | structured+OCR | Apache |
 | [TestMu&nbsp;Embody](https://github.com/LambdaTest/embody) | ★109 | iOS+Android+Mac+Linux | MCP | cloud | pixel+a11y | Apache |
-| [TODO&nbsp;for&nbsp;AI](https://github.com/todoforai/edge) | ★86 | browser | extension | local | — | MIT |
 | [Thursday](https://github.com/cgoinglove/thursday-agent) | ★60 | Mac | voice | — | — | MIT |
+| [TODO&nbsp;for&nbsp;AI](https://github.com/todoforai/edge) | ★86 | browser | extension | local | — | MIT |
 | [Universal&nbsp;Computer&nbsp;Use](https://github.com/betoxf/universal-computer-use) | ★4 | Mac | MCP | local&nbsp;background | a11y | Apache |
+| [Updraft](https://github.com/supunsandeepa97/updraft) | ★0 | Windows | voice+text | local&nbsp;app,&nbsp;Gemini&nbsp;API&nbsp;key | a11y+pixel | MIT |
 | [wechat-mac-rpa](https://github.com/wq19901103wq/wechat-mac-rpa) | ★169 | Mac | — | — | pixel | MIT |
 | [Windive](https://github.com/keinemhier1-sys/windive) | ★0 | Windows | voice+text | local&nbsp;or&nbsp;cloud | a11y+pixel | MIT |
 

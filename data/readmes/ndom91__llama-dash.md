@@ -63,7 +63,7 @@ https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
   </tr>
   <tr>
     <td valign="top">
-      <img alt="Dark - Dashboard" src="./.github/assets/dashboard_001.png" />
+      <img alt="Dark - Dashboard" src="./.github/assets/dashboard.png" />
     </td>
     <td valign="top">
       <img alt="Dark - Playground" src="./.github/assets/playground-chat.png" />
@@ -72,12 +72,12 @@ https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
       <img alt="Dark - Request Details" src="./.github/assets/request-details.png" />
     </td>
     <td valign="top">
-      <img alt="Dark - Logs" src="./.github/assets/logs_2.png" />
+      <img alt="Dark - Logs" src="./.github/assets/logs.png" />
     </td>
   </tr>
   <tr>
     <td align="center" valign="top">
-      <sub><strong>Model detail</strong><br />Load history, stats, recent requests, weights size, and config context</sub>
+      <sub><strong>Models</strong><br />Every model with its state, capabilities, and load controls</sub>
     </td>
     <td align="center" valign="top">
       <sub><strong>Session History</strong><br />View detailed session history</sub>
@@ -91,13 +91,13 @@ https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
   </tr>
   <tr>
     <td valign="top">
-      <img alt="Dark - Model Details" src="./.github/assets/model-details.png" />
+      <img alt="Dark - Models" src="./.github/assets/models.png" />
     </td>
     <td valign="top">
-      <img alt="Dark - Session History" src="./.github/assets/session_history_001.png" />
+      <img alt="Dark - Session History" src="./.github/assets/sessions.png" />
     </td>
     <td valign="top">
-      <img alt="Dark - Policies" src="./.github/assets/policies_2.png" />
+      <img alt="Dark - Policies" src="./.github/assets/policies.png" />
     </td>
     <td valign="top">
       <img alt="Dark - Requests" src="./.github/assets/requests.png" />

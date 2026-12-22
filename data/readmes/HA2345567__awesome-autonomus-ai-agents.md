@@ -409,6 +409,7 @@ graph TD
 - **[ClickHouse Loom](https://github.com/ClickHouse/loom)** `Apache-2.0` `★334` — Self-hosted MCP server that a team's coding agents share: memory linked to code, a code index, document search, decision records and run history. A lesson that names a function or class is flagged when that definition changes in a later indexed commit; a rule about a whole file is flagged only when the file moves or is removed.
 - **[llm-reader](https://github.com/m92vyas/llm-reader)** `MIT` `★320` — Turn Webpage to LLM friendly input text. Similar to Firecrawl and Jina Reader API. Makes RAG, AI web scraping, image & webpage links extraction easy.
 - **[sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory)** `MIT` `MCP Server` — MCP server that gives Claude Code, Cursor and Codex agents memory over an existing folder of markdown notes, following wikilinks as a graph in one SQLite file with no LLM API key.
+- **[Memos MCP](https://memos.day/docs/integrations/mcp/)** `Freemium` `Streamable HTTP` — Personal notebook across Web, macOS, and iOS exposing 36 Streamable HTTP MCP tools for Claude, Cursor, and Codex to search, read, create, and tag thoughts, photos, and voice notes.
 
 ### 3.6. Connectivity (Protocols & Standards)
 - **[Model Context Protocol (MCP)](https://modelcontextprotocol.io)** `Open Standard` `Anthropic` — The universal open standard ("USB-C for AI") connecting agents to external data sources, tools, and environments; primary tool contract for Claude Agent SDK and MAF 1.0.
@@ -499,7 +500,7 @@ graph TD
 - **[nginx-ui](https://github.com/0xJacky/nginx-ui)** `AGPL-3.0` `★12k` — Yet another WebUI for Nginx.
 - **[mobile-mcp](https://github.com/mobile-next/mobile-mcp)** `Apache-2.0` `★11.4k` — Mobile MCP: let AI agents drive your iOS and Android apps. MCP server for simulators, emulators and real devices. Works with Claude Code, Codex, Cursor and any MCP client.
 - **[openstatus](https://github.com/openstatusHQ/openstatus)** `AGPL-3.0` `★9.3k` — Open-source status page, incident response and uptime monitoring.
-- **[f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers)** `MIT` `★8.5k` — f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.
+- **[f*ck data brokers](https://databrokers.dev/)** `MIT` `Local stdio` — Free local Python/MCP tool that drafts and tracks data-broker opt-out and deletion requests from official registry records, with user review before sending ([source](https://github.com/gary23w/f-ck_data_brokers)).
 - **[osaurus](https://github.com/osaurus-ai/osaurus)** `MIT` `★8.3k` — Own your AI. The open-source agent harness for macOS. Run local or cloud models with persistent memory, skills, tools, and autonomous execution. Built in Swift.
 - **[fast-anything](https://github.com/EL4CTEO/fast-anything)** `Apache-2.0` `★7.6k` — Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for...
 - **[unstract](https://github.com/Zipstack/unstract)** `AGPL-3.0` `★7.5k` — LLM-Driven Extraction of Unstructured Data — Built for API Deployments & ETL Pipeline Workflows.
@@ -539,6 +540,8 @@ graph TD
 - **[cli-agent-orchestrator](https://github.com/awslabs/cli-agent-orchestrator)** `Apache-2.0` `★2k` — Multi-agent orchestration for AI coding CLIs — Claude Code, Kiro, Codex, and more, coordinated in isolated tmux sessions.
 - **[cve-mcp-server](https://github.com/mukul975/cve-mcp-server)** `Apache-2.0` `★1.8k` — Production-grade MCP server giving Claude 27 security intelligence tools across 21 APIs — CVE lookup, EPSS scoring, CISA KEV, MITRE ATT&CK, Shodan, VirusTotal, and more.
 - **[code-mode](https://github.com/universal-tool-calling-protocol/code-mode)** `MPL-2.0` `★1.8k` — 🔌 Plug-and-play library to enable agents to call MCP and UTCP tools via code execution.
+- **[Can MCP](https://can.zeeland.studio/mcp)** `Free` `Local-First` — Local-first infinite canvas MCP server that lets AI agents read selected cards, edit notes/documents, and build or arrange visual mind maps and flowcharts on Web and macOS.
+- **[Cublet Cleaner MCP](https://github.com/Undertone0809/Cublet)** `MIT` `macOS` — Open-source local Rust MCP server for macOS disk diagnostics and safe reclamation of Xcode, Docker, and AI tool caches on APFS volumes.
 
 #### Web Search, Scraping & Browser Capture
 - **[Brave Search MCP Server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search)** `MIT` `Official` — Real-time web index querying and citation retrieval for grounded research agents.
@@ -611,9 +614,4 @@ graph TD
 - **[dashboard-icons](https://github.com/homarr-labs/dashboard-icons)** `Apache-2.0` `★9.3k` — 3,400+ curated icons and logos for dashboards and AI agents. SVG, PNG and WEBP on a free CDN, plus an MCP server for Claude Code, Codex, ChatGPT, Cursor, Hermes and OpenClaw.
 - **[waha](https://github.com/devlikeapro/waha)** `Apache-2.0` `★8.1k` — WAHA - WhatsApp HTTP API REST API you can configure in a click with multiple engines available!
 - **[lemonade](https://github.com/lemonade-sdk/lemonade)** `Apache-2.0` `★6.5k` — Lemonade helps users discover and run local AI apps by serving optimized LLMs right from their own GPUs and NPUs. Join our discord: https://discord.gg/5xXzkMu8Zk.
-- **[mosint](https://github.com/alpkeskin/mosint)** `MIT` `★6.1k` — Evidence-graph email OSINT for investigators and AI agents: cited findings from 14 sources, breach and infostealer exposure, CLI, REST API, MCP server and Maltego.
-- **[nanobot](https://github.com/HKUDS/nanobot)** `MIT` `★50.8k` — Your lightweight open-source personal agent.
-- **[ha-mcp](https://github.com/homeassistant-ai/ha-mcp)** `MIT` `★8.4k` — Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.
-- **[codex-with-chatgpt](https://github.com/XiaoDuoYa/codex-with-chatgpt)** `MIT` `★7.8k` — ChatGPT thinks. Codex works. Use ChatGPT as the planning brain while keeping the Codex harness.
-- **[chat-ollama](https://github.com/sugarforever/chat-ollama)** `Open Source` `★3.5k` — ChatOllama is an open source agentic app for running AI agents across local and hosted models.
-- **[muse4ai](https://github.com/andrew-babo/muse4ai)** `MIT` `★2.6k` — Muse4AI — open-sour
+- **[mosint](https://github.com/alpkeskin/mosint)** `MIT` `★6.1k` — Evidence-graph email OSINT for investigators and AI agents: cited findings from 14 sources, br

@@ -132,7 +132,7 @@ Over **$1.3B+** has flowed into AI-native hardware design, simulation, and manuf
 
 Hardware agents must pass **three distinct physical tests**: design a valid circuit (**Schematic**), route a manufacturable board (**PCB Artwork**), and model a load-bearing part (**MCAD**).
 
-> **Snapshot `2026-12-14`** from public leaderboards. For sortable tables, cost-vs-accuracy views, and interactive paper TL;DR animations, open the **[Interactive Benchmark Portal →](https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html)**
+> **Snapshot `2026-12-14`** from public leaderboards, plus GPT-Ada results added `2026-12-21` (separate vendor-reported subsection below). For sortable tables, cost-vs-accuracy views, and interactive paper TL;DR animations, open the **[Interactive Benchmark Portal →](https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html)**
 
 **Key Takeaway:** Frontier models now clear **89%** on pilot PCB tasks (`PCBBench`) and **84%** on physics-graded circuit tasks (`EEBench`), while FEM-constrained mechanical design (`CADAgentBench`) tops out at **75%**—showing that **tool harnesses and automated verification loops** matter as much as raw model scale.
 
@@ -186,6 +186,34 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 
 <sub>† Partial public run (118/120). Pilot results; always verify against the live source leaderboards.</sub>
 
+### Chip & Physical Engineering — GPT-Ada vs Astra
+
+[OpenAI Voyager](https://openai.com/index/voyager/) (2026-12-21) introduces **GPT-Ada**, the first Voyager model — invitation-only enterprise preview, **no public price or API listing at launch**, so treat these as vendor-reported early results, not leaderboard entries. Ada beats GPT-6.3 Astra on every hardware task OpenAI charted:
+
+OpenAI internal physical engineering eval (mean task score, 0–100):
+
+| Task group | GPT-Ada | GPT-6.3 Astra |
+|---|---:|---:|
+| Circuit board layout | 45.48 | 23.57 |
+| FreeCAD design | 17.74 | 13.07 |
+| Equipment design | 5.49 | 3.28 |
+| Fluid & structural design | 36.32 | 31.45 |
+| Physics prediction | 28.21 | 19.94 |
+
+Diode [PCB Gym](https://pcbgym.diode.computer/) — hardest layouts, placement & routing (0–100, OpenAI chart):
+
+| Model | Score |
+|---|---:|
+| GPT-Ada | 62.6 |
+| GPT-6.3 Astra | 33.1 |
+| GPT-6.2 Astra | 30.6 |
+| Claude Fable 5.2 | 24.5 |
+| Gemini 4 Neon | 11.0 |
+
+Chip design: from a written spec, Ada designed a **64-bit RV64GC out-of-order RISC-V core** (RTL via EDA tools, checked against the Spike simulator); at max reasoning, **90%** of designs met all criteria and beat the reference on every held-out workload. Passing designs averaged **5.0× the reference core's estimated throughput** (simulated IPC × estimated max clock — not measured silicon), vs **2.1×** for GPT-6.3 Astra and **1.6×** for GPT-6.2 Astra. On SemiAnalysis [GDPx](https://gdpx.semianalysis.com/) chip design (34 tasks, Persistent mode for both OpenAI models; Ada has no public price): **GPT-Ada 37.1 vs GPT-6.3 Astra 29.4** — note Claude Opus 5.6 leads this domain overall at 61.0 under a different harness.
+
+<sub>Vendor-reported (OpenAI Voyager charts, 2026-12-21) except GDPx (SemiAnalysis official leaderboard). Effort/harness settings differ between models on some charts — check the source footnotes before quoting a gap. Equipment design is still below 6/100 for both models.</sub>
+
 ---
 
 ## 🤖 AI Agents & MCP Servers
@@ -212,6 +240,7 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 
 ### Open-Source Agents & Generative CAD
 - <img src="https://github.com/amagine-ai.png?size=40" width="22" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
+- <img src="https://github.com/BackplaneWorks.png?size=40" width="22" valign="middle">&nbsp; [BackplaneWorks/Backplane](https://github.com/BackplaneWorks/Backplane) - Open-source (Rust, MIT) agentic hardware workspace: agents edit KiCad boards/schematics via an IPC fork plus SolidCraft/FreeCAD mechanical files, with live board/schematic/3D review and bundled [KiStack](https://github.com/BackplaneWorks/kistack) KiCad skills.
 - <img src="https://github.com/Adam-CAD.png?size=40" width="22" valign="middle">&nbsp; [CADAM](https://github.com/Adam-CAD/CADAM) - Open-source text-to-CAD web application by Adam for generating parametric 3D models.
 - <img src="https://github.com/ghbalf.png?size=40" width="22" valign="middle">&nbsp; [freecad-ai](https://github.com/ghbalf/freecad-ai) - AI assistant workbench embedded directly inside FreeCAD.
 - <img src="https://github.com/Pan-Chera.png?size=40" width="22" valign="middle">&nbsp; [Multi-Agent CAD (MAC)](https://github.com/Pan-Chera/Multi-Agent-CAD) - Decoupled multi-agent framework for iterative text-to-CAD generation.
@@ -401,8 +430,10 @@ Agents without physics or rule feedback hallucinate unmanufacturable boards and 
 - [EEBench](https://www.eebench.org/) — **atopile** · Physics-graded electrical engineering benchmark for LLMs.
 - [ENGDESIGN](https://proceedings.neurips.cc/paper_files/paper/2025/file/664f777548205fb6e0cbb0965e8d2e16-Paper-Datasets_and_Benchmarks_Track.pdf) — **NeurIPS, 2025** · Simulation-verified engineering design benchmark across nine domains.
 - [Fusion 360 Gallery](https://github.com/AutodeskAILab/Fusion360GalleryDataset) — **TOG, 2021** · Parametric modeling sequences, assemblies, and segmentation benchmarks.
+- [GDPx](https://gdpx.semianalysis.com/) — **SemiAnalysis** · Cross-industry agentic benchmark (chip design & hardware design domains).
 - [HWE-Bench](https://arxiv.org/abs/2603.18102) — **arXiv, 2026** · 300 board-level schematic design tasks, 2,914 real IC datasheets; static ERC + SPICE transient verification.
 - [PCB-Bench](https://openreview.net/forum?id=051f3997af1dd65da8e14397b6a72f8e) — **ICLR, 2026** · ~3,700 text Q&A, ~500 image-text problems, and 170+ complete PCB projects for LLM evaluation.
+- [PCB Gym](https://pcbgym.diode.computer/) — **Diode Computers** · KiCad board placement & routing benchmark (hard-layout scores charted in OpenAI Voyager).
 - [PCBBench](https://pcbbench.org/) — **ProtoFlow** · 120-task, 10-suite end-to-end PCB engineering & ERC/DRC benchmark. *(Distinct from PCB-Bench above and PCBSchemaGen's internal PCBBench.)*
 - [PCBInnoBench](https://neurips.cc/virtual/2026/loc/sydney/poster/139034) — **NeurIPS, 2026** · 372 expert-built KiCad design-and-upgrade tasks with hidden validators; best agent 22.0% / 7.3% Pass@1.
 - [PCBWorld](https://arxiv.org/abs/2607.05915) — **KDD Workshop, 2026** · KiCad-based Gym environment with 58 native APIs, 679 real boards, synthetic generators, and 8 engine-checked metrics.

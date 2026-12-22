@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="#one-minute-cpu-lab">6 CPU experiments</a> ·
-  <a href="https://hkust-sail.github.io/tinyexp/play/tiny-vlm/?lang=en">TinyVLM demo</a> ·
+  <a href="https://hkust-sail.github.io/tinyexp/#one-minute-cpu-lab">Playground</a>: <a href="https://hkust-sail.github.io/tinyexp/play/tiny-gpt/">Tiny GPT</a> / <a href="https://hkust-sail.github.io/tinyexp/play/tiny-vlm/">TinyVLM</a> ·
   <a href="https://hkust-sail.github.io/tinyexp/">Docs</a>
 </p>
 
@@ -31,7 +31,7 @@ python -m tinyexp.examples.vision_3d.gaussian_splat_exp
 <p align="center">
   <a href="docs/experiments/3d-vision/gaussian_splat.md"><img src="https://huggingface.co/datasets/zengarden/tinyexp-assets/resolve/7abef44216603d3b230831a73d8dc227ee77ffff/docs/gaussian-splat-training.webp" width="604" alt="Four of 24 training images on the left. On the right, 96 Gaussian splats learn to render four unseen views."></a><br>
   Left: four of the 24 training photos bundled with their camera poses. Right: 96 Gaussian splats learn to draw the duck from four new angles.<br>
-  <a href="tinyexp/examples/vision_3d/gaussian_splat_exp.py">Read the Python file</a> · <a href="https://colab.research.google.com/github/HKUST-SAIL/tinyexp/blob/v0.3.1/notebooks/gaussian_splat.ipynb">Orbit the duck in Colab</a>
+  <a href="https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/vision_3d/gaussian_splat_exp.py">Read the Python file</a> · <a href="https://colab.research.google.com/github/HKUST-SAIL/tinyexp/blob/v0.3.1/notebooks/gaussian_splat.ipynb">Orbit the duck in Colab</a>
 </p>
 
 Open `output/gaussian_splat_exp/comparison.png`. Look at the beak in the second column. Which is closer to the target, the nearest training photo or the model's rendering?
@@ -42,23 +42,31 @@ Open `output/gaussian_splat_exp/comparison.png`. Look at the beak in the second 
 
 Open any experiment in the first column. One Python file holds the run commands, settings and training loop. Some experiments share model or data code.
 
-| Python file | What to try | CPU time |
+| Python file | What we found (seed 42) | CPU time |
 | --- | --- | ---: |
-| [CLIP](tinyexp/examples/vision_language/clip_exp.py) | [Find a blue triangle the model never saw in training.](docs/experiments/vision-language/clip.md) | 8 s |
-| [3D Gaussian splatting](tinyexp/examples/vision_3d/gaussian_splat_exp.py) | [Compare the duck’s beak after 120 and 720 updates.](docs/experiments/3d-vision/gaussian_splat.md) | 10 s |
-| [U-Net](tinyexp/examples/image_understanding/unet_seg_exp.py) | [Remove skip connections. Can it still trace a three-pixel bar?](docs/experiments/image-understanding/unet_seg.md) | 17 s |
-| [DQN](tinyexp/examples/reinforcement_learning/dqn_exp.py) | [Turn off experience replay. How long can the cart balance the pole?](docs/experiments/reinforcement-learning/dqn.md) Install `tinyexp[rl]` for this one. | 18 s |
-| [TinyVLM](tinyexp/examples/vision_language/tiny_vlm_exp.py) | [Shuffle the images. Do the answers change?](docs/experiments/vision-language/tiny_vlm.md) | 25 s |
-| [Tiny GPT](tinyexp/examples/language_models/tiny_gpt_exp.py) | [Predict the letter after `Alic` with 8 or 64 characters of context.](docs/experiments/language-models/tiny_gpt.md) | 35 s |
+| [CLIP](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/vision_language/clip_exp.py) | [For unseen color–shape pairs, text searches ranked the right image first 97.9% of the time.](docs/experiments/vision-language/clip.md) | 8 s |
+| [3D Gaussian splatting](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/vision_3d/gaussian_splat_exp.py) | [On four new views, 96 splats beat the nearest training photo: 22.46 vs. 18.64 dB PSNR.](docs/experiments/3d-vision/gaussian_splat.md) | 10 s |
+| [U-Net](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/image_understanding/unet_seg_exp.py) | [Skip connections cut boundary error from 14.64% to 5.10%.](docs/experiments/image-understanding/unet_seg.md) | 17 s |
+| [DQN](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/reinforcement_learning/dqn_exp.py) | [Without replay, the score fell from 141.4 to 25.5 in the last 900 updates.](docs/experiments/reinforcement-learning/dqn.md) Requires `tinyexp[rl]`. | 18 s |
+| [TinyVLM](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/vision_language/tiny_vlm_exp.py) | [Shuffling images cut caption accuracy on unseen pairs from 86.5% to 4.2%.](docs/experiments/vision-language/tiny_vlm.md) | 25 s |
+| [Tiny GPT](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/language_models/tiny_gpt_exp.py) | [More context helped across a chapter, but lowered the probability of `e` after `Alic`.](docs/experiments/language-models/tiny_gpt.md) | 35 s |
 
 All six train and evaluate offline after installation. [Times](tinyexp/examples/README.md#cpu-experiments) cover one default run on an Intel Xeon Silver 4314, not both sides of a comparison. Your times will vary.
 
-### Does TinyVLM look at the image?
+### Can Tiny GPT write the next word?
 
-**In your browser:** [Cover one more column of pixels](https://hkust-sail.github.io/tinyexp/play/tiny-vlm/?color=orange&shape=diamond&cover=12&lang=en). TinyVLM still gets the color and shape right. What changes in the caption? The trained model runs locally without a login or installation.
+**[Watch Tiny GPT finish `…when suddenly a White ___`](https://hkust-sail.github.io/tinyexp/play/tiny-gpt/).** It trained on the first 11 chapters of *Alice in Wonderland*. Try three lines from chapter one and see what changes between steps 750 and 1,500. Both playgrounds run on your device without a login or installation.
 
 <p align="center">
-  <a href="https://hkust-sail.github.io/tinyexp/play/tiny-vlm/?color=orange&shape=diamond&cover=12&lang=en"><img src="docs/assets/tiny-vlm-lab.png" width="520" alt="With 13 columns hidden, TinyVLM answers orange and diamond separately but describes an orange circle."></a>
+  <a href="https://hkust-sail.github.io/tinyexp/play/tiny-gpt/"><img src="docs/assets/tiny-gpt-lab.png" width="520" alt="After ‘when suddenly a White’, Tiny GPT writes ‘was’ at step 750 and ‘Rabbit’ at step 1,500."></a>
+</p>
+
+### Does TinyVLM look at the image?
+
+**[Cover one more column of pixels](https://hkust-sail.github.io/tinyexp/play/tiny-vlm/).** TinyVLM still answers `orange` and `diamond` separately. What does it say when you ask it to describe the whole picture?
+
+<p align="center">
+  <a href="https://hkust-sail.github.io/tinyexp/play/tiny-vlm/"><img src="docs/assets/tiny-vlm-lab.png" width="520" alt="With 13 columns hidden, TinyVLM answers orange and diamond separately but describes an orange circle."></a>
 </p>
 
 **On CPU:** Train from scratch with the same installation. TinyVLM draws its own training images.
@@ -86,7 +94,7 @@ python -m tinyexp.examples.mnist_exp launcher=mp optimizer_cfg.lr_per_img=0.0 ex
   <a href="docs/getting-started.md#read-the-results"><img src="docs/assets/mnist-before-after.png" width="520" alt="After three epochs, the model with zero learning rate guesses 0 for all five digits. With the default learning rate it recognizes 7, 2, 1, 0 and 4."></a>
 </p>
 
-Compare the last `eval_metric` in `output/mnist_exp/log.txt` and `output/mnist_frozen/log.txt`. After three passes, our model recognized **98.83%** of 10,000 test digits. At zero learning rate it stayed at **8.42%**. [See both runs](docs/getting-started.md#read-the-results) or [read the training loop](tinyexp/examples/mnist_exp.py).
+Compare the last `eval_metric` in `output/mnist_exp/log.txt` and `output/mnist_frozen/log.txt`. After three passes, our model recognized **98.83%** of 10,000 test digits. At zero learning rate it stayed at **8.42%**. [See both runs](docs/getting-started.md#read-the-results) or [read the training loop](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/mnist_exp.py).
 
 <a name="pick-a-task"></a><a name="example-experiments"></a><a name="run-a-recipe"></a><a name="which-recipe-should-i-try"></a><a name="recipes-by-task"></a><a name="three-experiments-to-explore"></a>
 
@@ -119,7 +127,7 @@ Tiny GPT and CLIP (left) train on CPU. The facade and car examples (right) used 
 
 ## From CPU to multiple GPUs
 
-With two CUDA GPUs and a CUDA build of PyTorch, run the [same MNIST file](tinyexp/examples/mnist_exp.py) with one process per GPU:
+With two CUDA GPUs and a CUDA build of PyTorch, run the [same MNIST file](https://github.com/HKUST-SAIL/tinyexp/blob/v0.3.1/tinyexp/examples/mnist_exp.py) with one process per GPU:
 
 ```bash
 torchrun --nproc-per-node=2 -m tinyexp.examples.mnist_exp launcher=mp accelerator_cfg.accelerator=ddp exp_name=mnist_torchrun_ddp

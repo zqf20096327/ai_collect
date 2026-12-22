@@ -1069,18 +1069,13 @@ Write operations (create, edit, delete, deploy, SSL, etc.) are asynchronous on t
 
 **How long it waits:** as long as the server lets the job run, and a minute more — two hours for `deploy` (the frontend build of a release alone has 30 minutes, and up to an hour where the app asks for it), ten minutes for every other command. A job the API stops there ends as failed and the CLI says why. If the wait itself is over first, the command says that the job is still running and how to pick it up again: `cipi-cli jobs wait <id>`, which waits for as long as a deploy may take. (Before, the CLI stopped after 120 polls — under nine minutes — and a deploy with a long build "timed out after polling" while it was still going.)
 
-## Releases
+## Changelog and releases
 
-Releases are automated via GitHub Actions. To publish a new version:
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md). A pull request that changes what cipi-cli does adds its entry under `## [Unreleased]`.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+A release is a pull request that runs `python3 .github/scripts/changelog.py release`: Unreleased becomes the new version's section, and the version follows from what it holds (Breaking or Removed: major; Added, Changed or Deprecated: minor; anything else: patch). When it is merged, the **Release** workflow tags `vX.Y.Z`, builds the binaries for Linux, macOS and Windows on amd64 and arm64 with their SHA-256 checksums, and publishes the GitHub release with the version's section as its notes. Nothing is pushed to `main`.
 
-Prefer tags with a `v` prefix (`v1.0.0`). The pipeline builds binaries for Linux (amd64/arm64) and macOS (amd64/arm64), generates SHA-256 checksums, and creates a GitHub Release with all artifacts attached.
-
-If a release is missing binaries, re-run the **Release** workflow manually from GitHub Actions (workflow dispatch) using the tag name.
+A `v` tag pushed by hand is built and released the same way. If a release is missing binaries, run the **Release** workflow from GitHub Actions with its tag.
 
 ### Manual cross-compilation
 
@@ -1136,7 +1131,4 @@ A token only has the abilities it was created with: a feature added later (backu
 | `.env` order (`apps env order`, `apps env set --order`), paused commit in `deploy status`, `backup profile --exclude-paths`, MySQL in `db engines`, basic auth agent in `apps basicauth status` | 5.13.0 | 1.43+ |
 | Optional packages install / remove (`packages install`, `packages remove`), PROVIDES, VERSION and missing in `packages` | 5.14.0 | 1.44+ (`packages-manage`) |
 | Page cache (`cache`), Octane PHP (`octane show|php|restart`), Valkey per app (`valkey`), notification time zone and server name (`notifications settings|timezone|server-name`) | 5.17.0 | 1.47+ (no new ability: `nginx-*`, `php-*`, `services-*`, `notifications-*`) |
-| The page cache in memory (`cache storage`, `cache on --storage`), the WordPress object cache (`cache object`) | 5.20.0 | 1.50+ (no new ability: `nginx-*`, `services-*`) |
-| PHP functions disabled for one app (`apps disable-functions list|add`) | 5.28.1 | 1.56+ (`apps-view`, `apps-edit`) |
-| The SBOM of an app (`apps sbom`) | 5.29.0 | 1.57+ (`apps-view`) |
-| The audit trail (`audit-log`, `audit-log --verify`) | — | 1.57+ 
+| The page cache in memory (`cache stora

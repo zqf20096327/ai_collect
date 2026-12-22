@@ -433,8 +433,18 @@ driver** behind the same `ILlmClient` seam:
 
 - **Anthropic** (`mormot.ai.llm.anthropic`, `TAnthropicClient`): the native Messages API —
   top-level `system`, mandatory `max_tokens`, `input_schema`/`tool_use`/`tool_result`,
-  `x-api-key` + `anthropic-version`, event-typed SSE. The agent loop, RAG and structured
-  output stay provider-agnostic; only the `ILlmClient` instance changes.
+  `x-api-key` + `anthropic-version` (`TLlmProviderConfig.ApiVersion`, by default
+  `2023-06-01`), event-typed SSE. A response keeps its `content` array as written in
+  `ProviderRaw` (a stream puts it together from its blocks); an assistant message carrying it
+  sends it back byte for byte, with thinking and its signature and any server tool blocks
+  (the same content with its signature was accepted back: `msg-thinking-tool-followup` in
+  `tests/data/llm`, sent re-serialized by its recorder). The thinking text
+  goes to `Reasoning`, the stop word to `StopReason`, `container.id` to `ContainerId`, which
+  `TLlmChatRequest.ContainerId` sends back (the agent does so from round to round); the
+  input of a server tool streams like a tool call but is not reported as one;
+  `pause_turn` is `lfrPauseTurn`, and `TLlmAgent` sends a paused turn back and asks again.
+  The agent loop, RAG and structured output stay provider-agnostic; only the `ILlmClient`
+  instance changes.
 - **Native** (`mormot.ai.llm.native`, `TNativeLlmClient`): a model from a folder
   (safetensors) or one GGUF file on this machine, run by the native engine - Qwen3,
   Qwen3-MoE, Qwen2.5, gpt-oss, Gemma 4 (E2B and E4B too), Qwen3.5 or Qwen3.8, on the CPU and
@@ -448,7 +458,8 @@ driver** behind the same `ILlmClient` seam:
   `<think>` block after the last user query); the OpenAI wire reads `reasoning_content` or
   `reasoning` and sends it back in `TLlmProviderConfig.ReasoningField` - `reasoning_content`
   by default (DeepSeek requires it in requests with tools), `reasoning` for Ollama; the
-  Anthropic wire neither reads nor sends it. `ChatComplete` and
+  Anthropic wire reads it from its thinking blocks and sends the turn back as
+  `ProviderRaw` instead. `ChatComplete` and
   `ChatStream` share one decoding path. Thinking is switched per request through
   `Extra.chat_template_kwargs.enable_thinking`, as with vLLM. Sampling follows the model's
   `generation_config.json` (as vLLM does) unless a request sets `Temperature` (0 = greedy)
@@ -479,6 +490,45 @@ driver** behind the same `ILlmClient` seam:
 `LlmImageUrl`); both wires serialise them (OpenAI `image_url` including base64 `data:` URIs,
 Anthropic an `image` block with a typed `source`; an empty `MediaType` falls back to
 `image/png`).
+
+**Time limits and cancellation:** `TLlmProviderConfig` has a limit per phase -
+`ConnectTimeoutMs` (30 s by default), `FirstByteTimeoutMs` (120 s for `ChatStream`, 600 s
+for `ChatComplete` and `Embeddings`), `IdleTimeoutMs` between two parts of a stream
+(120 s; in `msg-stream-omitted`, 54 s of thinking with display `omitted`, the stream
+carried only `ping` events, at most 30 s apart, which keep the limit from passing) - and
+`TotalTimeoutMs` for the whole request (off by default). A set `TimeoutMs`
+stands for the first three. One watchdog thread, shared by all requests, enforces
+`TotalTimeoutMs` and the connect limit during the TLS handshake, which does not keep to
+the socket's timeout. A request is stopped through `TLlmChatRequest.Cancel`
+(`NewLlmCancel`), from any thread or from inside the stream callback: a TLS handshake or a
+blocking read is woken at once and no further event is delivered; during the TCP connect
+itself a cancel takes effect when the connect ends, at the latest after its limit.
+Every failure raises `ELlmClient` with a `Kind` (`lekConnect`, `lekTimeoutFirstByte`,
+`lekTimeoutIdle`, `lekTimeoutTotal`, `lekCancelled`, `lekTransport`, `lekHttpStatus` with
+`HttpStatus` and the start of the `Body`, `lekProvider`, `lekProtocol`) and
+`PossiblySent` - false only when the request certainly did not reach the provider, so it
+cannot have been billed. An answer sent with a Content-Length reaches the client only in
+complete blocks: until the first block is complete the first-byte limit applies to each
+wait, and `TotalTimeoutMs` bounds the whole answer. The
+native client checks the token and `TotalTimeoutMs` before each new token; computing the
+prompt is not interrupted. `Embeddings` takes no token. Tests: `tests/test.llm.call.pas`,
+built on the oracles of `tests/test.llm.transport.pas`.
+
+**Usage per part:** `TLlmChatResponse.UsageDetail` and `TLlmStreamDelta.UsageDetail`
+split the usage of a call into disjoint parts (`mormot.ai.llm.usage`): input not read from
+or written to a cache, cache reads, cache writes (Anthropic also by lifetime, 5 minutes or
+1 hour), output, reasoning, and the web search and web fetch requests of server tools. The
+set `Known` tells a reported 0 from a part the provider did not report; the tier, region and
+speed, the usage object as written (`Raw`; on the Anthropic stream the two usage events merged) and every non-zero count that maps to no part
+(`Unrated`) come along. `LlmUsageFromResponse` reads it from a whole OpenAI Chat, OpenAI
+Responses or Anthropic Messages response - also without the client, for a proxy that
+prices calls. Each split rests on a recorded response (`tests/data/llm`): OpenAI counts
+the cached tokens inside the prompt tokens and the reasoning inside the completion,
+Anthropic leaves the cache out of `input_tokens` and counts the thinking inside
+`output_tokens`. The cache writes of the Responses API go to `Unrated`: no recording shows
+whether they are part of `input_tokens`. Numbers that contradict each other (a part larger
+than its whole) give `false` and only `Raw`, never an exception. Tests:
+`tests/test.llm.usage.pas`.
 
 **Structured output** and **embeddings** run through the same seam; RAG combines
 `IEmbedder` with `IVectorStore` (native store or sqlite-vec today, pgvector only when a
@@ -669,7 +719,7 @@ provider or runtime, not only against tests.
 | GPU backends (`mormot.ai.infer.vulkan`, `.cuda`, `.model.qwen3.vulkan`, `.model.qwen3.cuda`) | **works** | the whole forward pass, experts included, checked against the CPU on every run (logits cosine, argmax, for MoE the expert choice separately); Vulkan on an RTX 5090, an Adreno X1-85 and an M2 Pro (MoltenVK), CUDA on the RTX 5090 - mixture of experts with Qwen3-30B-A3B on the RTX 5090, on the other GPUs with the tiny MoE model; flash attention, F16 KV cache, the experts of a decode step chosen on the device, a decode step as one CUDA graph; every GGUF weight type the CPU reads (Q8_0, Q4_0, Q5_0, Q5_1, Q4_K, Q6_K, MXFP4); gpt-oss on Vulkan and CUDA (attention sinks, the output, router and expert biases, the clamped SwiGLU, MXFP4 weights) |
 | Load governor (`mormot.ai.governor`) | **works** | tested on a fake clock and a fake sysfs tree; the CPU temperature path needs a Linux CPU sensor, which WSL2 does not expose - not yet seen on real sensor hardware; the GPU temperature threshold reads NVML (one latch per source, one shared wait budget) |
 | Telemetry (`mormot.ai.telemetry`) | **works** | NVML values equal to `nvidia-smi` in the same seconds under steady load on an RTX 5090 (Windows; during a load change readings a fraction of a second apart differ), NVML under WSL too; CPU load against a known load on Windows, WSL (equal to `vmstat`) and macOS (beside `top`); `llm-bench` with `LAI_TELEMETRY=1` prints energy and tokens per joule per phase (CUDA and Vulkan find their board by its PCI address). Not yet: CPU clock and temperature on Windows and macOS, the Linux clock and temperature on real hardware, AMD and Apple GPUs (backlog B12) |
-| Embeddings via `lembed` (local GGUF) | **works, needs a native library** | shared per model name; calls are serialised (its context is not re-entrant); kept as fallback and as the oracle of the native engine |
+| Embeddings via `lembed` (local GGUF) | **works, needs a native library** | shared per model name; calls are serialised (its context is not re-entrant); kept as fallback and as the oracle of the native engine until independent quality and speed checks replace it (backlog B34) |
 | Vector store `sqlite-vec` | **works, needs a native library** | superseded by the native store; real-extension test is env-gated (`SQLITE_EXT_DIR`) |
 | pgvector backend, Ollama embedder | **not built** | the `IVectorStore` / `IEmbedder` seams exist; built when a deployment needs them |
 

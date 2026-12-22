@@ -5,13 +5,15 @@
 **Write evals like unit tests, compare agents like experiments**
 
 [![typescript](https://img.shields.io/badge/typescript-5.6-blue?style=flat-square)](packages/niceeval/tsconfig.json)
-[![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](package.json)
+[![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![docs](https://img.shields.io/badge/docs-niceeval.com-111827?style=flat-square)](https://niceeval.com/docs/introduction)
 [![discord](https://img.shields.io/badge/discord-join%20chat-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/yTMdZjFFJ)
 
 [中文](README.zh.md) | [Deutsch](assets/README.de.md) | [Español](assets/README.es.md) | [français](assets/README.fr.md) | [日本語](assets/README.ja.md) | [한국어](assets/README.ko.md) | [Português](assets/README.pt.md) | [Русский](assets/README.ru.md)
 
 </div>
+
+![Three lines define what correct means, five models run the same evals, and a cheaper model with a plugin outscores a pricier one](assets/promo/niceeval.en.webp)
 
 You revised a prompt, switched models, wrote a new Skill for Claude Code, or tuned the prompts for NPCs in a game. Did it actually get better?
 

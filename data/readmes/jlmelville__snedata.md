@@ -11,10 +11,16 @@ This package provides functions for generating simple simulation datasets for us
 Neighbor Embedding and related dimensionality reduction methods, most obviously the very popular
 [t-SNE](https://lvdmaaten.github.io/tsne/).
 
+![Six scatter plots showing a regular grid, a coiled helix, a tight cluster inside a diffuse one, a spiral, an S-shaped curve and a three-lobed knot.](man/figures/README-datasets.png)
+
+You can generate all six datasets locally. The plots show the first two
+coordinates of each dataset except for the S-curve, which is easiest to see
+in the x-z plane.
+
 ## Datasets
 
 The package includes simulation datasets, the datasets from
-[How to use t-SNE Effectively](http://distill.pub/2016/misread-tsne/), optional Frey and Olivetti
+[How to use t-SNE Effectively](https://distill.pub/2016/misread-tsne/), optional Frey and Olivetti
 face helpers, MNIST-like datasets, CIFAR-10, Small NORB, mammoth point clouds, 20 Newsgroups,
 COIL object-image datasets, historical Isomap datasets, and a few other examples used in
 dimensionality reduction papers.
@@ -25,15 +31,26 @@ notes, and longer examples.
 
 ## Install
 
+To install version 0.1.0 from GitHub, use the release tag.
+
 ```R
-install.packages("pak")
+install.packages("pak") # if needed
+pak::pak("jlmelville/snedata@v0.1.0")
+```
+
+Omit the tag to get the latest development version.
+
+```R
 pak::pak("jlmelville/snedata")
 ```
+
+The Isomap and COIL examples below also need `R.matlab` and `png`,
+respectively. You can install both with `pak::pak(c("R.matlab", "png"))`.
 
 ## Documentation
 
 ```R
-package?snedata # lists all the functions
+help(package = "snedata") # list the help topics
 ?snedata::gaussian_data # contains links to all the other distill.pub functions
 ```
 
@@ -71,7 +88,7 @@ misread_tsne <- list(
     trefoil_knot = trefoil_data(n = 150)
 )
 
-# fetch the MNIST data set from the MNIST website
+# fetch the MNIST data set from the fgnt/mnist mirror on GitHub
 mnist <- download_mnist()
 
 # view the fifth digit
@@ -94,9 +111,9 @@ text(pca$x[, 1:2], labels = mnist_r1000$Label, cex = 0.5,
 # save to disk
 save(mnist, file = "mnist.Rda")
 
-# To avoid a very wide data frame and retain explicit split metadata:
+# Keep training images and their labels together
 mnist_list <- download_mnist(as = "list")
-mnist_train <- mnist_list$data[mnist_list$meta$split == "training", ]
+mnist_train <- subset_images(mnist_list, mnist_list$meta$split == "training")
 
 # download the original Isomap Swiss Roll dataset from the Internet Archive
 # requires the optional R.matlab package
@@ -121,4 +138,4 @@ show_coil_object(coil20, object = 5, pose = 4)
 
 ## License
 
-This package is licensed under [the MIT License](http://opensource.org/licenses/MIT).
+This package is licensed under [the MIT License](https://opensource.org/license/mit).

@@ -25,6 +25,7 @@ Edu-RAG 是一个面向 K12 教材、教辅和校本资料的本地 RAG 系统�
 - [代码结构](#代码结构)
 - [生产化注意事项](#生产化注意事项)
 - [常见问题](#常见问题)
+- [许可证](#许可证)
 
 ---
 
@@ -32,7 +33,7 @@ Edu-RAG 是一个面向 K12 教材、教辅和校本资料的本地 RAG 系统�
 
 ### 1. 准备环境
 
-推荐 Python `3.11` 到 `3.13`。首次运行会下载 Embedding / Reranker 模型，国内网络建议在 `.env` 中保留：
+要求 Python `>= 3.11`（推荐 `3.11` 到 `3.13`）。项目使用了 `typing.NotRequired` 等 Python 3.11+ 特性，更低版本会在导入阶段直接报错；版本要求同时声明在 [pyproject.toml](pyproject.toml) 与 `.python-version` 中。首次运行会下载 Embedding / Reranker 模型，国内网络建议在 `.env` 中保留：
 
 ```bash
 HF_ENDPOINT=https://hf-mirror.com
@@ -621,3 +622,9 @@ RETRIEVAL_GATE_MODE=observe
 - `.run/`
 
 删除数据库或向量库会丢失已入库文档、QA 历史和评估记录。
+
+---
+
+## 许可证
+
+本项目基于 [MIT](LICENSE) 协议开源。

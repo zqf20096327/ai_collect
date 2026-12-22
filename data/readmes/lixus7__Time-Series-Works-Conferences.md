@@ -89,21 +89,21 @@ To reduce repetition, some data are in abbreviated form. Some terms may not repr
 
 # Recent Time Series Works Grouped by Task
 
-- <a href = "#Multivariat-Time-Series-Forecasting">Multivariat Time Series Forecasting</a>
-- <a href = "#Multivariat-Probabilistic-Time-Series-Forecasting">Multivariat Probabilistic Time Series Forecasting</a>
-- <a href = "#Time-Series-Imputation">Time Series Imputation</a>
-- <a href = "#Time-Series-Anomaly-Detection">Time Series Anomaly Detection</a>
-- <a href = "#Demand-Prediction">Demand Prediction</a>
-- <a href = "#Time-Series-Generation">Time Series Generation</a>
-- <a href = "#Travel-Time-Estimation">Travel Time Estimation</a>
-- <a href = "#Traffic-Location-Prediction">Traffic Location Prediction</a>
-- <a href = "#Event-Prediction">Event Prediction</a>
-- <a href = "#Stock-Prediction">Stock Prediction</a>
-- <a href = "#Other-Forecasting">Other Forecasting</a>
+- [Multivariat Time Series Forecasting](#multivariat-time-series-forecasting)
+- [Multivariat Probabilistic Time Series Forecasting](#multivariat-probabilistic-time-series-forecasting)
+- [Time Series Imputation](#time-series-imputation)
+- [Time Series Anomaly Detection](#time-series-anomaly-detection)
+- [Demand Prediction](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#demand-prediction)
+- [Time Series Generation](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#time-series-generation)
+- [Travel Time Estimation](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#travel-time-estimation)
+- [Traffic Location Prediction](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#traffic-location-prediction)
+- [Event Prediction](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#event-prediction)
+- [Stock Prediction](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#stock-prediction)
+- [Other Forecasting](https://github.com/lixus7/Time-Series-Works-Conferences/blob/main/README.md#other-forecasting)
 
   
 
-# [Multivariat Time Series Forecasting](#content)
+# [Multivariat Time Series Forecasting](#recent-time-series-works-grouped-by-task)
 |   Venue    |    Code    | Paper   |   Model  |  Task  |    Data |
 | - | :-: | :-: | :-: | :-: | :-: |
 |   <img width=30/> |   | <img width=80/>  | <img width=10/>  | <img width=10>  | <img width=10/> |
@@ -342,4 +342,4 @@ To reduce repetition, some data are in abbreviated form. Some terms may not repr
 | WWW<br>2026 | [Code](https://github.com/lxy-PhD2022/SPM) <br>![Stars](https://img.shields.io/github/stars/lxy-PhD2022/SPM?color=critical&style=social) <br>![Forks](https://img.shields.io/github/forks/lxy-PhD2022/SPM?color=critical&style=social) | [Modeling Point-to-Point Dependency for High-Dimensional Long-Term Series Forecasting](https://doi.org/10.1145/3774904.3792503) | | Multivariat | [TimesNet](https://github.com/thuml/Time-Series-Library)
 | WWW<br>2026 | [Code](https://github.com/IcurasLW/WWW2026-LLM4TS_Mitigate_Pseudo_Alignment) <br>![Stars](https://img.shields.io/github/stars/IcurasLW/WWW2026-LLM4TS_Mitigate_Pseudo_Alignment?color=critical&style=social) <br>![Forks](https://img.shields.io/github/forks/IcurasLW/WWW2026-LLM4TS_Mitigate_Pseudo_Alignment?color=critical&style=social) | [Lifting Manifolds to Mitigate Pseudo-Alignment in LLM4TS](https://doi.org/10.1145/3774904.3792280) <br>[Preprint](https://arxiv.org/abs/2510.12847) | | Multivariat | [TimesNet](https://github.com/thuml/Time-Series-Library)
 | WWW<br>2026 | None | [QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting](https://doi.org/10.1145/3774904.3792141) <br>[Preprint](https://arxiv.org/abs/2508.06915) | QuiZSF | Foundation <br> Multivariat | [TimesNet](https://github.com/thuml/Time-Series-Library)
-| WWW<br>2026 | [Code](https://github.com/Meteor-Stars/SEMixer) <br>![Stars](https://img.shields.io/github/stars/Meteor-Stars/SEMixer?color=critical&style=social) <br>![Forks](https://img.shields.io/github/forks/Meteor-Stars/SEMixer?color=critical&style=social) | [SEMixer: Semantics Enhanced MLP-Mixer for Multiscale Mixing and Long-term Time Series Forecasting](https://arxiv.org/abs/2602.16220) | SEMixer | Multivariat | [TimesNet](htt
+| WWW<br>2026 | [Code](

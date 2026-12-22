@@ -42,15 +42,17 @@
 3. **导出模型清单**：克隆 [colab-gpu-llm-service](https://github.com/incredible404-rgb/colab-gpu-llm-service)，填好 `.secrets.json` 的 4 个必填项（`api_key`、`ts_client_id`、`ts_client_secret`、`tailnet_fqdn`），运行 `python -X utf8 scripts/colab_kernel.py --all`（macOS 用 `python3`）。它会自动写入 `%LOCALAPPDATA%\Colab-yoga\colab_kernel_runners.json`（macOS 为 `~/Library/Application Support/Colab-yoga/colab_kernel_runners.json`），管理台随即列出模型。
 4. **开用**：回到管理台点「唤醒 G4」，加载模型后即可网页对话，或调用 `/v1` API。
 
+**添加别的模型**：点左栏「模型」旁的「添加」，贴一个 Hugging Face 链接。它会列出仓库里的每个版本，标出 G4 放不放得下、能用多长的上下文，并推荐一个；贴的是原版权重时，会给出别人做好的 GGUF 版本。选好后模型立刻出现在左栏，正在运行的 G4 也会收到新清单，不用重新唤醒。这一步只登记，加载时才下载。自己添加的模型可以在同一个窗口里移除。
+
 不装 colab-gpu-llm-service 也能用 Colab-yoga 单独登录、唤醒、保活和释放实例，只是没有模型可加载。
 
 ## 部署
 
-两种方式，都不依赖任何别的软件的安装目录；运行时的 Python 和依赖由 Colab-yoga 自己带。支持 **Windows 10/11 x64** 与 **macOS Apple Silicon (`darwin-arm64`)**。
+两种方式，都不依赖任何别的软件的安装目录；运行时的 Python 和依赖由 Colab-yoga 自己带。支持 **Windows 10/11 x64** 与 **macOS 13+ Apple Silicon (`darwin-arm64`)**。
 
 ### 方式一：下载免安装包
 
-1. 在 [Releases](https://github.com/incredible404-rgb/Colab-yoga/releases) 下载对应系统的免安装包：`Colab-yoga-<版本>-windows-amd64.zip` 或 `Colab-yoga-<版本>-darwin-arm64.zip`（旁边有 `.sha256`）。
+1. 在 [Releases](https://github.com/incredible404-rgb/Colab-yoga/releases) 下载对应系统的免安装包：`Colab-yoga-<版本>-mygo-windows-amd64.zip` 或 `Colab-yoga-<版本>-mygo-darwin-arm64.zip`（旁边有 `.sha256`）。
 2. 解压到任意位置，运行里面的 `Colab-yoga.exe`（Windows）或打开 `Colab-yoga.app`（macOS；若从浏览器下载被 Gatekeeper 拦截，在终端执行一次 `xattr -cr Colab-yoga`）。不需要另外安装 Python；整个文件夹可以整体移动，但不要把 `Colab-yoga.exe` / `Colab-yoga.app` 单独拿出去。
 3. 设置和状态保存在 `%LOCALAPPDATA%\Colab-yoga`（Windows）或 `~/Library/Application Support/Colab-yoga`（macOS），不在解压目录里。免安装包不建快捷方式、不写注册表，删掉文件夹即卸载。
 4. 模型清单 `colab_kernel_runners.json`（colab-gpu-llm-service 的 `colab_kernel.py` 导出，含 API 密钥）和本机 MCP 配置 `local_mcp_bridge.json` 默认都写到上述配置目录，管理台从那里自动读取，所以免安装包放在任意目录都不用手动拷文件；放在可执行程序旁边的同名文件优先。包里不带这两个文件；没有模型清单时，模型列表为空并提示如何导出。
@@ -89,7 +91,7 @@ py -3 tools/package.py --out <仓库之外的目录>
 python3 tools/package.py --out <仓库之外的目录>
 ```
 
-按安装同样的流程在临时目录里组好，压成 `Colab-yoga-<版本>-windows-amd64.zip` 或 `Colab-yoga-<版本>-darwin-arm64.zip`（同目录有 `.sha256`），并审计内容：不含 `colab_kernel_runners.json`、`settings.json`、`keeper.json`、token 或凭据类文件、`.pyc`、密钥特征字符串，发现就删掉 zip 并报错。
+按安装同样的流程在临时目录里组好，压成 `Colab-yoga-<版本>-mygo-windows-amd64.zip` 或 `Colab-yoga-<版本>-mygo-darwin-arm64.zip`（同目录有 `.sha256`），并审计内容：不含 `colab_kernel_runners.json`、`settings.json`、`keeper.json`、token 或凭据类文件、`.pyc`、密钥特征字符串，发现就删掉 zip 并报错。
 
 ## 本机 MCP 桥
 
@@ -119,7 +121,11 @@ python3 tools/package.py --out <仓库之外的目录>
 - 关窗口会缩到托盘，GPU 不受影响。托盘图标的提示里显示是否在计费和当前余额；右键菜单可以打开网页对话、续时、释放（会先打开窗口确认）、退出。
 - 第一次使用：没绑定 Google 账号时，窗口只有一个登录页。点「用 Google 账号登录」会打开浏览器，授权后把页面上的授权码粘贴回来。暂时不想登录可以点「先不登录，进入控制台」：日志和手填服务地址照常可用，唤醒和查余额要先登录。登录之后账号在左栏最下面，点开可以换号、刷新余额、退出。令牌与 colab-gpu-llm-service 共用（系统凭据库里 colab CLI 的条目：Windows 凭据管理器 / macOS 钥匙串；旧版留下的 `~/.config/colab-cli/token.json` 会自动迁入并删除），已经绑定过就不用再绑；同一个账号重新授权不会动正在运行的会话。
 - 一次使用的几步都在顶栏，从左到右：「唤醒 G4」（箭头换 GPU 型号）→「加载模型」→「打开网页对话」→「续时」→「释放」。任何时候只有下一步是实心按钮，做完的步骤留在原位、变暗打勾；现在用不了的按钮是灰的，鼠标停上去会说原因。「加载模型」点第一下会展开模型列表并默认选中上次用的那个，再点一下同一个按钮就开始加载；想换别的，先在列表里点选。唤醒和装载模型的进度在仪表盘的「当前模型」卡里分阶段显示，唤醒失败会停在出错的那一步并写明原因。
+- **抢机器**：Colab 没有空闲的 G4 时，在「唤醒」按钮的箭头菜单、唤醒失败的卡片或「连接」页点「一直抢 G4」。Colab 会把没法满足的申请挂约 30 秒再拒绝，所以这里上一次一返回就立刻再申请，中间不留空档；抢到就自动部署并**开始计费**，同时弹系统通知。关掉窗口会继续抢，点「停止抢」或退出程序就停，最多抢 6 小时。它不会为了换型号先释放你手上的实例。从没在网页上用过 Colab 的账号要先去 colab.research.google.com 同意一次条款，否则每次都会被拒。
 - 接入地址（Tailscale Service 域名）会从模型清单的脚本里自动识别（先找 `SERVICE_FQDN`，再找任意 `*.ts.net` 域名）；识别不到就在「连接 → 接入地址」里手填。
+- **GPU 留多久由你定**（「连接 → 留多久」）：「闲置就释放」（15、30 或 60 分钟）、「留到几点」、「一直留着」。选择只对这一台有效，每台新机器都从「闲置 30 分钟释放」开始；还没有机器时选的，给下一台用一次。选了「一直留着」，没有模型、没人用、云端服务出错都不会释放它，只有你点「释放」或 Colab 自己收回（一般约 12 小时，Pro+ 最长约 24 小时）才会结束。
+- **防忘**：一直留着时，托盘图标带橙点；花到你设的提醒线、1 小时没人用（之后越隔越久）、满 11 和 23 小时、心跳断了 10 分钟都会弹通知，**只提醒，不释放**。退出管理台时，如果还在计费会先问一句。
+- Windows 上有一个计划任务 `Colab-yoga keeper`，每 5 分钟检查一次，保活意外退出时把它拉起来；没有实例时自动删除。
 - 实例保活由独立的 keeper 进程负责，关掉或退出管理台都不影响；只用命令行 `bridge wake` 唤醒时，wake 成功后也会自己把 keeper 拉起来。服务端的完整状态和控制接口（加载、卸载、改闲置时间、释放）要带随机生成的 Bearer 令牌，由唤醒时下发并保存在 `%LOCALAPPDATA%\Colab-yoga\server_token.json`，管理台会自动携带。只有 `GET /health` 公开最小健康状态，完整 `/api/status` 和日志需要令牌。本地更新后如果仍连接着旧版云端服务，请用「重新部署」同步服务端；下一次唤醒会自动部署匹配版本。云端看门狗把网页、Magpie、MCP 里的对话都算作在用，闲置到设定时间（默认 30 分钟）才会释放实例；剩 5 分钟时会弹系统通知。
 
 ## 开发
@@ -137,7 +143,8 @@ py -3 tools/install.py
 
 - 截图自检：`cd console && SNAP_DIR=<目录> go test -run Snapshots`，会输出深色、浅色、多种尺寸、各种状态的 PNG。
 - 主页动图：`cd console && FRAMES_DIR=<目录> go test -run ReadmeFrames` 输出一次完整使用过程（唤醒、加载模型、切换配色）的逐帧 PNG，合成后就是 `docs/motion.gif`。
-- 动效：都在 `console/motion.go`。位移走弹簧（中途再点会顺着原速度转向），颜色和透明度走短曲线，系统开了「减少动画」时位移直接到位；卡片入场只升起、不淡入（GPU 渲染下大面积的透明度动画会逐帧闪，深色下很明显）；脉冲和流光只在唤醒、释放、装载、推理时出现，静止时窗口不画帧（`TestIdleWindowIsStill` 守着）。动画中间帧截图：`cd console && SNAP_DIR=<目录> go test -run MotionSnapshots`。
+- 界面每个窗口只构建一次（MyGo 1.0），元素跟随信号更新。状态仍是 `App` 的普通字段：绑定里用 `a.follow(...)` 读，后台用 `a.apply(...)` 改，事件处理里用 `a.on(...)` 改；漏掉 `a.follow` 的绑定不会再更新；`TestAWindowFollowsTheState` 逐个状态对照一直开着的窗口和新开的窗口来查这个，新增状态时在那里补一条。
+- 动效：都在 `console/motion.go`。位移走弹簧（中途再点会顺着原速度转向），颜色和透明度走短曲线，系统开了「减少动画」时位移直接到位；卡片入场只升起、不淡入（GPU 渲染下大面积的透明度动画会逐帧闪，深色下很明显）；每秒都在变的时间原地更新、不滚动，滚动只留给余额、花费和占用；抢机器的圆环一圈是一次申请；脉冲和流光只在唤醒、释放、装载、推理时出现，静止时窗口不画帧（`TestIdleWindowIsStill` 守着）。动画中间帧截图：`cd console && SNAP_DIR=<目录> go test -run MotionSnapshots`。
 - 图标：`cd console && go run ./cmd/makeicon`，用 MyGo 的画笔生成 `resources/icon.png` 和 `tray.png`。
 - 改了 `server/` 要重新唤醒才会生效：在「连接」页点「重新部署服务端」，会复用同一台机器，:8081 上的模型和 MCP 转发都不会中断。
 

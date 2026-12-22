@@ -16,10 +16,10 @@ model's page linking to its raw logs: [models](https://covfefe.au/models),
 R9700 (48.9 GB VRAM, both PCIe 5.0 x8), CachyOS, ROCm 10.2 (since 2026-12-12; 7.2.4 before). The llama-server
 router serves both engines: llama.cpp presets as llama-server child processes, Radiance presets in a Docker container started by
 [radiance/radiance-child.py](radiance/radiance-child.py). **Default model: Qwen4-35B-A3B on Radiance**
-(`qwen4-35B-A3B-radiance-iq6r-128k`, since 2026-12-10), used by `pi-local.sh`, `claude-local.sh`,
+(`qwen4-35B-A3B-radiance-iq6r-256k`, since 2026-12-10), used by `pi-local.sh`, `claude-local.sh`,
 `aider-local.sh` and the Qwen Code and DeepSeek Harness templates.
 
-## Models in the router (2026-12-12)
+## Models in the router (2026-12-22)
 
 Speeds are decode, greedy, from the write-ups; presets and their measurements are in
 [`models-preset.ini`](models-preset.ini) and [radiance/](radiance/).
@@ -75,7 +75,7 @@ abliterated builds (Radiance IQ8R and llama.cpp UD-Q6_K_XL) moved to barracuda (
 | Gemma 4 31B (dense) | Q6_K + MTP, 128K | 52 tok/s (19 without MTP); 279 tok/s prefill at 128K depth (removed 2026-11-05) |
 | Qwen3.6 35B-A3B | UD-Q6_K, 128K | 72 tok/s, only 2% below Q4 for 2.3x lower KLD; **3,170 tok/s prefill** at 128K depth (removed 2026-11-05) |
 | Qwen3.8 27B (dense) | IQ4_XS + MTP | 71 tok/s, 85% draft acceptance (file since replaced by UD-Q6_K) |
-| Qwen3.8 27B | **UD-Q6_K** + MTP | 57 tok/s; KLD vs BF16 0.0020 (IQ4_XS: 0.0179); as good as Q8_0 in Claude Code, 12% faster (file removed 2026-12-05; Qwen3.8 now runs at Q8_0) |
+| Qwen3.8 27B | **UD-Q6_K** + MTP | 57 tok/s; KLD vs BF16 0.0020 (IQ4_XS: 0.0179); as good as Q8_0 in Claude Code, 12% faster (file removed 2026-12-05; Qwen3.8 is off the router since 2026-12-19) |
 | GLM-4.7-Flash 30B-A3B | Q4/Q8, 128K | 75 tok/s in an empty context, but **154 tok/s prefill** at 128K depth (attention-bound; removed) |
 | Nemotron 3.5 Lightning 30B-A3B | Q8_0 + MTP, 128K | **167 tok/s**, 83% draft acceptance (1.70x); 128K costs only 2.7 GB more than 32K — but 28K thinking tokens per coding task (removed 2026-11-06) |
 | Inkling-2-Mini | UD-Q8_K_XL, 128K, R9700 | 31 -> **62 tok/s** in llama.cpp over two rounds of kernel fusion (KLD 0); 63 since the 2026-11-27 rebase onto upstream; reads a 33K prompt at **711 tok/s**, 11% faster than Strata 0.2.22 (642); Strata still generates 10% faster empty (68 against 61.7 served) |
@@ -102,7 +102,7 @@ in the linked files.
 | [ddr5-9800x3d.md](ddr5-9800x3d.md) | What moving from DDR4 to DDR5 (5950X to 9800X3D) did to CPU-offloaded MoE |
 | [llama-b11434.md](llama-b11434.md), [llama-a868c3e3c.md](llama-a868c3e3c.md) | llama.cpp version-to-version changes, measured before upgrading |
 | [gsq-rco.md](gsq-rco.md) | ISTA-DASLab GSQ-RCO quants (Qwen3.8-27B and Qwen3.8-Flash-Next) against Unsloth's |
-| [strata.md](strata.md) | Qwen3.8-Flash-Next on the Strata engine: IQ3_XXS at 107-114 tok/s with 12 GiB RAM headroom; Coder IQ1_M tried and deleted |
+| [strata.md](strata.md) | Qwen3.8-Flash-Next on the Strata engine: IQ3_XXS at 107-114 tok/s with 12 GiB RAM headroom; Coder IQ1_M tried and deleted. No Strata model is installed since 2026-12-22 |
 | [dflash2-qat-q2.md](dflash2-qat-q2.md) | DFlash2 speculative drafter and QAT Q2_0 for Qwen3.8-27B on 16 GB |
 | [turboquant.md](turboquant.md) | TurboQuant 2-4 bit KV-cache quantization |
 | [instella-moe.md](instella-moe.md) | AMD Instella-MoE-16B-A3B |
@@ -1806,6 +1806,4 @@ qwen3.8-27B, on a prompt built to overrun the budget. Measured, not assumed.
 The only control that works is server-side: `--reasoning-budget`, or
 `reasoning-budget =` in `models-preset.ini`.
 
-Which templates actually honour `enable_thinking`, read from the GGUFs on disk:
-
-| Honours `enable_thinking` | Ignores it (other knob)
+Which templates actually honour `enable_thinking`, read from the GGUF

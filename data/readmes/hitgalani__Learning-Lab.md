@@ -16,7 +16,7 @@ A personal learning workspace for programming fundamentals, Python, object-orien
 | CS50 Artificial Intelligence | DFS, BFS, greedy search, A*, minimax and alpha-beta practice | [CS50/](CS50/) |
 | Machine Learning | EDA, linear regression, logistic regression, One-vs-Rest and softmax examples | [Machine-Learning/](Machine-Learning/) |
 | NeuralNine | Python beginner tutorial example | [NeuralNine/](NeuralNine/) |
-| Git and GitHub | Login-page project and Git practice notes | [Git-GitHub-Learning-Lab/](Git-GitHub-Learning-Lab/) |
+| Git and GitHub | Login-page project and Git practice notes | [Git-GitHub/](Git-GitHub/) |
 | Web Development | HTML, CSS, Bootstrap, student registration and college-site projects | [Web/](Web/) |
 | R Programming | CSV data, aggregation, plots and SQLite examples | [R/](R/) |
 | Washera Academy | Hello World, built-ins and Python operators | [Washera-Academy/](Washera-Academy/) |
@@ -26,7 +26,7 @@ A personal learning workspace for programming fundamentals, Python, object-orien
 ```text
 Learning-Lab/
 ├── CS50/
-├── Git-GitHub-Learning-Lab/
+├── Git-GitHub/
 ├── Machine-Learning/
 ├── NeuralNine/
 ├── Python/
@@ -84,7 +84,7 @@ Learning-Lab/
 - [Learning progress tracker](LEARNING-TRACKER.md)
 - [CS50 learning materials](CS50/README.md)
 - [NeuralNine materials](NeuralNine/README.md)
-- [Git and GitHub practice](Git-GitHub-Learning-Lab/README.md)
+- [Git and GitHub practice](Git-GitHub/README.md)
 
 ## Git Workflow
 

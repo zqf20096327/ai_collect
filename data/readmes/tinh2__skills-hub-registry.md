@@ -27,6 +27,14 @@ Browse all 554 skills from this repo on [skills-hub.ai](https://skills-hub.ai/u/
 - [ux](ux/README.md): 32 skills, 32 with a skills-hub.ai page
 <!-- END GENERATED: skills-hub-index -->
 
+## Check what your agent built
+
+[Projects](https://skills-hub.ai/projects) maps your repository into features, runs your own tests and shows which features have passing checks, what is failing and what a change could break. It comes from the [`skills-hub-projects`](analysis/skills-hub-projects) skill in this repo:
+
+```bash
+npx @skills-hub-ai/cli install skills-hub-projects
+```
+
 ## Directory Structure
 
 ```
@@ -481,6 +489,4 @@ Duplicated names: `backend-spec` (analysis, docs), `design-to-code` (ux, combo).
 | [vendor-coordination](analysis/vendor-coordination/)               | 2.0.0   | Analyze vendor and contractor coordination systems for performance scoring, competitive bid evaluation, SLA compliance tracking, and vendor risk assessment. Covers scorecard...       |
 | [vendor-management](analysis/vendor-management/)                   | 2.0.0   | Analyze vendor management systems for performance scorecards, third-party risk assessment, SLA enforcement, vendor rationalization, and relationship governance. Evaluates vendor...   |
 | [volunteer-coordination](analysis/volunteer-coordination/)         | 2.0.0   | Analyze volunteer management platforms for skill-based matching algorithms, shift scheduling optimization, availability tracking, and retention analysis. Evaluates training...        |
-| [warehouse-flow](analysis/warehouse-flow/)                         | 2.0.0   | Audit warehouse flow design and material movement -- evaluate pick path optimization algorithms, ABC velocity-based slotting compliance, zone configuration and boundary balancing,... |
-| [warehouse-ops](analysis/warehouse-ops/)                           | 2.0.0   | Audit warehouse management system operations -- evaluate WMS platform architecture (Manhattan, Blue Yonder, SAP EWM, Korber, Infor), inbound receiving and ASN processing, putaway...  |
-| [workplace-risk-scoring](analysis/workplace-r
+| [warehouse-flow](analysis/warehouse-flow/)                         | 2.0.0   | Audit warehouse flow design and material movement -- evaluate pick path optimization algorithms, ABC velocity-based s

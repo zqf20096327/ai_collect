@@ -21,9 +21,10 @@
   <img src="https://img.shields.io/badge/Scale-1.5M+_Records-brightgreen?style=flat-square&logo=database" alt="1.5M+ Records" />
   <a href="https://github.com/pavanbadempet/AI-Healthcare-System/stargazers"><img src="https://img.shields.io/github/stars/pavanbadempet/AI-Healthcare-System?style=flat-square&color=f59e0b" alt="Stars" /></a>
   <a href="https://github.com/pavanbadempet/AI-Healthcare-System/actions/workflows/ci.yml"><img src="https://github.com/pavanbadempet/AI-Healthcare-System/actions/workflows/ci.yml/badge.svg" alt="CI/CD Build Status" /></a>
-  <img src="https://img.shields.io/badge/Compliance-HIPAA%20%2F%20GDPR-brightgreen?style=flat-square&logo=security" alt="HIPAA / GDPR" />
+  <img src="https://img.shields.io/badge/Architecture-HIPAA%20%2F%20GDPR%20Aligned-brightgreen?style=flat-square&logo=security" alt="HIPAA / GDPR Aligned Architecture" />
   <img src="https://img.shields.io/badge/Latency-Sub--1ms-purple?style=flat-square&logo=speedtest" alt="Sub-1ms Latency" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?style=flat-square" alt="AGPL v3 License" /></a>
+  <a href="COMMERCIAL.md"><img src="https://img.shields.io/badge/Commercial-Dual_Licensed-0ea5e9?style=flat-square" alt="Commercial Dual License" /></a>
 </p>
 
 <p align="center">
@@ -39,6 +40,10 @@
 </p>
 
 </div>
+
+---
+
+> **💼 Commercial Licensing & Custom Deployments:** Free for open-source, research, and personal use under **AGPLv3**. Need a **closed-source commercial license**, **branded clinic workflow setup**, or **custom RAG integration**? See [`COMMERCIAL.md`](COMMERCIAL.md) or email [pavanbadempet@gmail.com](mailto:pavanbadempet@gmail.com).
 
 ---
 
@@ -243,8 +248,8 @@ cargo test --manifest-path rust_gateway/Cargo.toml
 python scripts/pre_commit_secret_scanner.py
 ```
 
-* **Test Pass Rate:** 100% Green across all 2,364+ unit, integration, and property-based test suites.
-* **Security & Secret Integrity:** 0 leaks detected across all 1,784 tracked files.
+* **Test Pass Rate:** See the live CI/CD badge above for current unit, integration, and E2E suite status.
+* **Security & Secret Integrity:** 0 leaks detected across tracked files via `scripts/pre_commit_secret_scanner.py`.
 
 ---
 
@@ -293,7 +298,8 @@ If you utilize this architecture, benchmarks, or clinical lakehouse implementati
 
 ## 📄 License & Community
 
-Distributed under the **GNU Affero General Public License v3.0 (AGPLv3)**. See [`LICENSE`](LICENSE) for details.  
+Dual-licensed under the **GNU Affero General Public License v3.0 (AGPLv3)** for open-source use (see [`LICENSE`](LICENSE)) and optional **Commercial Licenses** for closed-source, SaaS, or clinic deployments (see [`COMMERCIAL.md`](COMMERCIAL.md)). Standalone libraries under `packages/` remain **MIT**-licensed. External contributions are covered by [`CLA.md`](CLA.md).
+
 Maintained by **[Pavan Badempet](https://github.com/pavanbadempet)**.
 
 ⭐ **If you find this lakehouse architecture or clinical platform valuable, consider starring the repository!**

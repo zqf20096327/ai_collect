@@ -842,7 +842,9 @@ model there is labelled `_885k` ([hypotheses §48 H48a](docs/hypotheses.md)).
   ones it leaves five minutes later, drops a conversation 30 minutes after its last request
   (`M365_RUNTIME_CONVERSATION_TTL_MINUTES`; the next request replays the history into a fresh one), and
   on startup deletes the ones a proxy that's no longer running left (it lists its own in
-  `~/.config/opencode-m365/runtime-conversations/`). It deletes nothing else. `M365_SAVE_HISTORY=1`
+  `~/.config/opencode-m365/runtime-conversations/`). For a proxy in a container this takes five minutes,
+  because its process ID doesn't show whether it still runs: a running proxy writes its list again every
+  minute, and one not written in that time counts as left. It deletes nothing else. `M365_SAVE_HISTORY=1`
   keeps them all ([hypotheses §48 F140](docs/hypotheses.md)). An open Copilot app keeps listing a
   deleted task until it reloads or restarts; only Chat models stay out of the list entirely.
 - A failed request's conversation isn't continued: the runtime keeps a message once it's posted, so the
@@ -1182,5 +1184,4 @@ pnpm run test:live    # Run live integration tests against M365
 - **M365 "disengages" on large tool payloads** — heavy agent harnesses (e.g. opencode's ~15-tool prompt) get empty `Disengaged` responses. Keep the toolset lean (this is why [pi](https://pi.dev/) works well). A heavy harness can be trimmed to fit, though opencode in particular needs that done in the proxy rather than through its own config, and its tool count has since dropped — see [docs/m365-copilot-api.md](docs/m365-copilot-api.md#the-disengaged-filter).
 - Tool calling is emulated (prompt injection + a Copilot Studio agent), not native function calling — robust with the agent, unreliable without it
 - The `think-deeper` / `*_Reasoning` models take 10-30s per response
-- Hard quota of ~600 messages **per conversation** (mitigated by session reuse + delta sends)
-- `claude-opus` needs a paid/premium seat and has its own small priority-access quota (40 turns a day, 75 a week; every tool call is a turn) that resets at midnight UTC (weekly on Monday)
+- Hard quota of ~600 messages **per conversation** (mitigated by 

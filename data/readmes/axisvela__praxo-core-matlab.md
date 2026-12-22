@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `PRAXO-CORE` |
 | Registry | [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185166-praxo-core) |
 | Install | `File Exchange entry 185166` |
-| Current version | `0.19.0` |
+| Current version | `0.20.0` |
 | Registry publication | published |
-| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.19.0; MATLAB runtime unverified |
-| Canonical source tag | [`matlab/v0.19.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.19.0) |
+| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.20.0; MATLAB runtime unverified |
+| Canonical source tag | [`matlab/v0.20.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.20.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/matlab/ |
@@ -48,7 +48,7 @@ See the [full MATLAB README](language/matlab/README.md) for complete installatio
 
 | Capability | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native | `praxo.openai_compatible`; default Java `HttpURLConnection` transport (when JVM is available) rejects redirects, applies timeouts, bounds reads incrementally (16 MiB normal, 64 MiB SSE), and delivers SSE deltas incrementally as lines arrive; the no-JVM `webwrite` fallback remains fully buffered without mid-download abort or redirect control |
+| OpenAI-compatible model | native | `praxo.openai_compatible`; JVM `HttpURLConnection` rejects redirects, configures connect/read timeouts, applies the 16 MiB normal / 64 MiB SSE budget during byte reads with a 1 MiB single-line cap and 64 KiB bounded error diagnostics, and calls SSE handlers as lines arrive. Without a JVM, the default transport fails before sending and requires an injected transport. Whole-request/write deadlines are not established; native MATLAB runtime acceptance is not recorded |
 | Anthropic model | native | `praxo.anthropic_compatible`; injectable transport; `onDelta` reassembles Anthropic SSE |
 | Gemini model | native | `praxo.gemini_compatible`; injectable transport; `onDelta` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `praxo.mcp_client`; caller supplies a function handle |

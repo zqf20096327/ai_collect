@@ -72,14 +72,14 @@ When ComfyUI listens on the network, Manager can block packs flagged by its secu
 
 Find the result in `ComfyUI/output/photo_finish_examples/mother-and-children-1903-color-only/`.
 
-**To use your own restoration**, load your scan and its restoration in the two **Load Image** nodes. In **Perspective Correct**, click **Reset** for a full scan or drag the corners to match the restoration's crop. Change `photo_name` in **Output Names**.
+**To use your own restoration**, load your scan and its restoration in the two **Load Image** nodes. In **Perspective Correct**, click **Reset** for a full scan or drag the corners to match the restoration's crop. The result is named after your scan.
 
 ### Try a faded slide
 
 Open [Example 01](docs/examples.md#01-restore-the-color-of-a-faded-color-photo) in ComfyUI's template browser or drag the [workflow JSON](example_workflows/01_restore_the_color_of_a_faded_color_photo.json) onto the canvas. Click **Run**. In the [1974 slide](example_workflows/media/albuquerque_pennies_1974.jpg), the pavement should go from tan to gray and the mauve sky should turn bluer. Find the result in `ComfyUI/output/photo_finish_examples/albuquerque-pennies-1974/`.
 
 > [!TIP]
-> Click an empty spot on the canvas, then open the properties panel at the top right. Its **Parameters** tab lists the main controls. When you switch to your own photo, update **Output Names** and replace any sample **Known facts** and web caption.
+> Click an empty spot on the canvas, then open the properties panel at the top right. Its **Parameters** tab lists the main controls. When you load your own photo, the result is named after its file, and a message offers to clear anything that still describes the sample, such as **Known facts** and the web caption.
 >
 > For the comparison slider, enable **Settings → Comfy → Nodes 2.0 → Modern Node Design**. On the classic canvas, use the **Save Image** preview.
 
@@ -283,9 +283,10 @@ Chain the nodes you need in the order below. Put **Smart Grain** last, after res
 
 | Node | What it does |
 | --- | --- |
-| [Load Photo From Folder](docs/nodes.md#load-photo-from-folder) | Loads one photo and its matching `.txt` notes per run. Resume a batch or jump to the next held photo. |
+| [Load Photo From Folder](docs/nodes.md#load-photo-from-folder) | Loads one photo and its matching `.txt` notes per run. **Queue folder** lines up every photo that still needs one. |
 | [Batch Status](docs/nodes.md#batch-status) | Checks a folder without running models. Find unfinished photos, held takes, source mismatches and missing web exports. |
 | [Output Names](docs/nodes.md#output-names) | Keeps each photo's intermediate files, review copies and final exports together with consistent filenames. |
+| [Reuse Restoration](docs/nodes.md#reuse-restoration) | Saves the restore model's result and uses it again when only the finish changed, so a batch gets a new finish in seconds per photo. |
 | [QA Gate](docs/nodes.md#qa-gate) | Pauses for a before-and-after comparison or auto-approves by face score. Records how each photo was approved. |
 | [QA Video Gate](docs/nodes.md#qa-video-gate) | Lets you watch a clip with audio and request another take before upscaling. |
 | [Web Export](docs/nodes.md#web-export) | Writes matched before-and-after stills, a JSON manifest with review and repair details, and optional H.264 video and poster. |

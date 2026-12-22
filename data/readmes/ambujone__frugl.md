@@ -45,7 +45,7 @@ with no login and no install.
 
 **An AI for your work that you own and that costs nothing for each call.** Pick what
 you want to make first. Install frugl once on a Mac with Apple silicon or on Linux
-x86_64. For Windows see [other ways to install](docs/guide.md#install).
+x86_64 or arm64. For Windows see [other ways to install](docs/guide.md#install).
 
 ```
 brew install ambujone/tap/frugl
@@ -137,6 +137,36 @@ brew install ambujone/tap/promptjit
 promptjit check calls.jsonl
 ```
 
+### Let your coding agent do it
+
+Put your questions and answers in a file such as `questions.csv`. Then add the
+[frugl skill](docs/skills/frugl/SKILL.md) to Claude Code, Codex, Cursor or another
+coding agent. It needs Node.js:
+
+```
+npx skills add ambujone/frugl
+```
+
+Or put this line in the `AGENTS.md` or `CLAUDE.md` of your project:
+
+```
+To make a small AI model that sorts texts, pulls out fields or answers questions use frugl. Run `frugl skill` first and follow it.
+```
+
+Ask your agent: "Make me a small AI that answers the questions in questions.csv."
+It trains the AI on your computer, asks it every question and shows you the wrong
+answers. With 24 questions the training took 15 seconds on a MacBook Air and every answer
+was right. This tiny AI knows only the questions in your file. For questions in other
+words ask your agent to teach a small open model.
+
+It can also learn to sort your support tickets or pull the fields out of your
+receipts from a table with examples. Then your agent tests it on rows that it never
+saw. It shows you how many are right and how many you get right by always giving the
+most common answer.
+
+The training sends your data nowhere, but the company behind your agent gets what the
+agent reads.
+
 ### Free notebooks
 
 Each one teaches Qwen3-0.6B one job on a free Colab GPU. Open it and click
@@ -162,7 +192,7 @@ training step from 15.40 GiB to 8.25 GiB and then ran it on a laptop with no fan
 
 - **Less memory than PyTorch.** The same GPT-2 training step took 26% less memory
   on a GPU and 18% less on a Mac. [See the test](docs/benchmarks.md#against-pytorch-on-a-tesla-t4).
-- **Tiny models train more than twice as fast** as in PyTorch on the same GPU.
+- **Tiny models train more than twice as fast** as in PyTorch on the same GPU in 32 bit.
 - **A bigger model on a free GPU.** frugl taught Qwen3-8B to talk like a pirate on
   a free 16 GB cloud GPU. [How it fits](docs/guide.md#qlora).
 - **It checks before it starts.** Training can need more memory than you have.
@@ -227,7 +257,7 @@ echo "Where should I go on holiday?" |
 ```
 
 ```
-Arr, choose a port on the open sea, or a small island on the mainland.
+Arr, choose a port city or island, matey, where the sea be calmer.
 ```
 
 On an M4 MacBook Air the training took 48 seconds plus 14 seconds of compiling
@@ -308,8 +338,9 @@ line that makes it fit:
 
 A training run is one file that frugl writes for you and you can change. frugl
 runs on Macs with Apple silicon and on Linux x86_64 with or without an NVIDIA
-GPU. On Windows x86_64 it runs [on the CPU](docs/guide.md#windows). It is
-pre-alpha with one author.
+GPU. It also runs on Linux arm64, where we have not tried an NVIDIA GPU yet. On
+Windows x86_64 it runs [on the CPU](docs/guide.md#windows). It is pre-alpha with
+one author.
 
 ## Built with frugl
 
@@ -339,7 +370,9 @@ and I will add it to this list.
   The guide lists the [models checked so far](docs/guide.md#models-checked-against-transformers).
 - A model as small as the pirate gets many facts wrong.
 - The big runs were short. The largest full one is Qwen2.5-3B for 5 steps and the
-  largest with an add-on is Qwen3-8B for 30 steps.
+  largest with an add-on is Qwen3-30B-A3B for 30 steps.
+- In a mixture-of-experts model train an add-on on the attention. Training the
+  experts themselves takes [far more memory](docs/guide.md#training-the-experts).
 - The memory check covers a training step. Your data and the program itself come
   on top.
 - If you allow it, frugl stores some numbers less exactly to save memory. That

@@ -29,12 +29,12 @@ Requires **Google Antigravity Desktop** and **Node.js 20+** (no Python). Run the
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18.1/install.ps1 | iex
 ```
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18.1/install.sh | sh
 ```
 
 **Active immediately after reload:** **Free-Tier Protection**, **Auto-Retry (3×)**, and the zero-quota **Anti-Shortcut Integrity Guard** turn on by default—failing tests, fake-green masking (`|| true`), or unimplemented stubs bounce the agent back to fix instead of stopping early, and the right-hand **agy-cmd Auto-Router** panel (`sidecar://agy-cmd/panel/`) opens live controls.
@@ -43,7 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/v2.18
 <summary>Other install options (offline SHA-256 ZIP, Git clone, standalone rules, optional MCP stdio)</summary>
 
 - **Offline stable ZIP (with SHA-256 verification)**: download the official ZIP and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/zou172866/Antigravity-agy-cmd/releases/latest):
-  - Verify and install directly: `.\install.ps1 --archive .\agy-cmd-v2.18.0.zip --checksums .\SHA256SUMS.txt` (Windows) or `sh ./install.sh --archive ./agy-cmd-v2.18.0.zip --checksums ./SHA256SUMS.txt` (macOS / Linux).
+  - Verify and install directly: `.\install.ps1 --archive .\agy-cmd-v2.18.1.zip --checksums .\SHA256SUMS.txt` (Windows) or `sh ./install.sh --archive ./agy-cmd-v2.18.1.zip --checksums ./SHA256SUMS.txt` (macOS / Linux).
   - Or extract and run `.\install.ps1` (Windows) / `sh ./install.sh` (macOS / Linux) inside the unpacked folder.
 - **Manual Git clone** (a `.git` checkout inside `plugins/agy-cmd` disables Sidecar self-update to protect your working tree; update with `git pull` or use the one-line installer above):
 
@@ -86,7 +86,7 @@ Coding agents still announce "all done" on red tests, mask failures with `|| tru
 - **Anti-shortcut Integrity Guard & Strict Delivery**: blocks fake-green test masking, weakened assertions, executable stubs, and zero-edit false completions at zero extra quota; opt-in **Strict Delivery Mode** combines test gates with bounded independent blind review.
 - **Fresh-perspective recovery**: repeated failures stop blind edits immediately—switching to read-only diagnosis on free tiers or Boost subagents on Pro / Ultra.
 - **Hard approval & free-tier guards**: forces inline plans and blocks `exit_plan_mode` bypasses in read-only Plan Mode, while keeping paid-only commands off by default.
-- **Plan-High / Execute-Light & Sidecar panel**: optionally delegates implementation to built-in 1× `self` (`flash` / `flash_lite` / `same_low`) behind a 6-dimension ROI gate, with live controls and verified self-updates in the right-hand panel.
+- **Plan-High / Execute-Light and the side panel**. Select a mode and a built-in `self` tier (`flash`, `flash_lite`, or `same_low`) in the right-hand panel. Delegation is off by default.
 
 ## First Two Settings to Check
 
@@ -142,13 +142,14 @@ To override the retry budget for a single turn, include `这次最多重试 5 �
 ### 4. Free-tier safety & stuck-loop recovery
 
 - **Plan and quota**: Google restricts `/boost` and `/teamwork` to paid tiers, while `/swarm` and `/run-workflow` are open on all App tiers. In free mode, `agy-cmd` runs sequentially by default to conserve weekly quota; you can still invoke the latter two explicitly in supported App sessions. In the IDE or unknown hosts, routing stays safely in the main session. [Boost and plan comparison](https://antigravity.google/docs/boost/) · [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/)
-- **Plan-High / Execute-Light 3-mode switch**: keep your high-reasoning standalone main session for architecture and planning, then delegate implementation and tests to the built-in `self` subagent (`flash` or `flash_lite`, 1× standard quota—avoiding custom-agent quota premiums) only when a built-in 6-dimension ROI gate clears (auto-skips native Orchestrator, trivial micro-edits, and tight debug loops; dispatches multi-file work on price spread, auto single-file edits at XHigh ≥60k / standard ≥100k, and same-tier isolation only at ≥120k).
+- **Plan-High / Execute-Light** offers three modes (off, after plan approval, and automatic). Auto keeps small edits, read-only requests, tight debugging loops and unclear work in the main session. File count or context length alone cannot trigger delegation. Multiple targets also need explicit implementation or test work. Single-file work needs both development and tests, plus at least 60k context at XHigh or 100k otherwise. Same-tier isolation still requires 120k. Native Orchestrator skips this route.
 - **Flash reuse**. In auto and approved-plan modes, follow-up edits and rechecks prefer the confirmed `flash` worker via `send_message`. New tasks or missing worker history use normal dispatch. If the worker is unavailable or delivery is explicitly rejected, try one replacement, then finish in the main session if it fails. Wait on uncertain delivery to avoid duplicate writers. Independent reviews still use read-only `research`. Session reuse does not guarantee cache hits.
+- **Dispatch badges** should appear only after a confirmed launch or delivery to an existing worker. The main session verifies edits and test results. Planning, handoff and verification add overhead, so time and quota savings vary by task.
 - **Same-model execution**. Select `same_low` to request the current model's exact Low option, including Gemini Helium. High and Extra can step down. Medium and Low require ≥120k for isolation. Minimal stays in the main session. If no matching Low is available, the main session finishes and explains why. The default remains `flash`.
 - **Optional pre-plan cold review & post-edit reconciliation**: available on all tiers and off by default: (1) **Pre-code plan cold review** dispatches at most 1 round of the built-in read-only `research` subagent (1× standard quota, zero chat history) before ≥3-file/high-risk plan approval or light-executor dispatch to surface hidden assumptions, missing requirements, and boundary contradictions (say `skip plan review` or `跳过计划审查` to bypass for one turn); (2) **Post-code blind review** reconciles every approved plan clause against the actual diff (`已实现 / 遗漏 / 偏离原方案`) while preserving test-assertion weakening audits, raw terminal evidence checks, and `Stop`-phase invocation enforcement (prompting at most once if `research` was skipped); (3) **External annotation revision guard** accurately classifies structured rejection/redline feedback (such as Plannotator exports) as revision-requested instead of approved, preventing accidental light-executor or Boost dispatch. If `research` is unavailable, the main agent notes the skip without blocking.
 - **Stuck-loop circuit breaker**: on free plans (or with Boost off), 3 consecutive command failures or 2 edit-fail cycles pause blind edits and switch to read-only root-cause diagnosis. With paid Boost enabled, explicit hard debugging tasks, 3 consecutive command failures, or 3 edit-fail cycles (leaving Orchestrator's native 2-failure planner hand-back room to self-heal) dispatch `DeepInvestigator` / `DeepCoder` while the main session verifies the fix.
 
-Historical design & architecture archive: [Routing research](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.18.0/docs/research/multi-agent-routing-best-practices.md) · [Free-tier v2.3 proposal](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.18.0/docs/proposals/free-tier-v2.3.md)
+Historical design & architecture archive: [Routing research](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.18.1/docs/research/multi-agent-routing-best-practices.md) · [Free-tier v2.3 proposal](https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.18.1/docs/proposals/free-tier-v2.3.md)
 
 ### 5. Sidecar panel & verified self-updates
 
@@ -240,6 +241,31 @@ npm run pack:release
 ## Recent Updates
 
 See [GitHub Releases](https://github.com/zou172866/Antigravity-agy-cmd/releases) for full release history and verified packages.
+
+### v2.18.1
+
+#### 本次更新了什么
+
+- 「全自动一条龙」优先让主会话处理小改动。仅凭上下文长或提到了多个文件，不再自动建议派工。
+- 长消息中间的只读和拒绝委派要求也会参与判断。禁止修改的文件不再增加派工和自动冷审的工作量估计。
+- 调整轻执行徽标的显示提示，要求确认助手启动或复用消息送达后再显示。
+
+#### 怎么更新
+
+已开启「自动静默更新」的 v2 用户可等待后台更新。其他用户请在右侧 agy-cmd 自动路由面板点击「检查更新」，再点「立即更新」。原设置会保留。
+
+#### English Summary
+
+- Small tasks stay in the main session even when context is long or multiple files are mentioned.
+- Routing respects constraints throughout long requests and excludes prohibited work.
+- The assistant is instructed to show the badge only after a confirmed handoff.
+
+<details>
+<summary>技术细节与验证 / Technical Details & Verification</summary>
+
+与 v2.18.0 对照回放 118 组模拟请求。73 组小任务及对照输入中，派工建议从 47 次降至 0 次。27 组明确开发或已获批的任务均保留派工建议。回放统计的是路由建议，实际耗时和额度随任务而变化。
+
+</details>
 
 ### v2.18.0
 

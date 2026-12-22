@@ -118,7 +118,7 @@ imagine video "make this photo move" --image ./holiday.jpg
 imagine music "warm lo-fi hip hop with a dusty piano loop" --duration 30
 ```
 
-Each command queues the work, shows live progress, downloads the results and prints their paths on stdout, one per line, so `for f in $(imagine image "..." -n 4)` works. A single result goes to `./imagine-<id>.png` (or `.mp4`); with `-n 4 --out mug.png` you get `mug-1.png`, `mug-2.png` and so on. `--no-download` prints URLs instead.
+Each command queues the work, shows live progress, downloads the results and prints their paths on stdout, one per line, so `for f in $(imagine image "..." -n 4)` works. A single result goes to `./imagine-<id>.png` (video: `.mp4`, music: `.mp3`); with `-n 4 --out mug.png` you get `mug-1.png`, `mug-2.png` and so on. `--no-download` prints URLs instead.
 
 ### Reference images
 
@@ -192,7 +192,7 @@ imagine video "a paper boat drifting down a gutter in the rain" --model veo-3.1 
 | Cline | bridge | `cline_mcp_settings.json` |
 
 - **Remote:** the app gets the server URL and handles sign-in itself.
-- **Bridge:** the app runs `imagine-mcp serve`, a local process that holds your sign-in and forwards to the server. Force it for any app with `--bridge`.
+- **Bridge:** the app runs `npx -y @imagineartofficial/mcp@latest serve`, a local process that holds your sign-in and forwards to the server. It fetches the newest npm release each time the app starts, not your installed copy. Force it for any app with `--bridge`.
 - **Manual:** the app only accepts remote servers through its own settings, so `install` prints the steps.
 
 By hand, for Claude Code:
@@ -251,7 +251,7 @@ imagine agent --setup hermes
 | `IMAGINE_MCP_HOME` | Where sign-in tokens are stored (default `~/.imagine-mcp`). |
 | `IMAGINE_MCP_PORT` | Local port for the sign-in callback (default `45817`). |
 
-Tokens live in `~/.imagine-mcp/credentials.json` with owner-only permissions and refresh automatically.
+Tokens live in `~/.imagine-mcp/credentials.json` and refresh automatically. On macOS and Linux the file is owner-only (`0600`); on Windows it keeps your user folder's default permissions.
 
 ## Updating
 
@@ -279,7 +279,7 @@ npm uninstall -g @imagineartofficial/mcp     # or: brew uninstall imagineart
 - **Codex CLI** uses bridge mode for now; `install` sets this up automatically.
 - **Claude Code** first sign-in needs a terminal: `claude mcp login ImagineArt`, or type `/mcp` inside a session.
 - **Claude Desktop** adds remote servers only through Settings → Connectors, so `install` prints those steps. `--bridge` writes a config entry instead.
-- **Hermes Agent** needs its MCP extra: `uv tool install 'hermes-agent[mcp]'`. First sign-in must run in a terminal: `hermes mcp login ImagineArt`.
+- **Hermes Agent** needs its MCP extra: `uv tool install 'hermes-agent[mcp]'`. `install` uses bridge mode for Hermes, so sign in with `imagine login`. Only with a remote setup does first sign-in run in a terminal: `hermes mcp login ImagineArt`.
 - **File too large:** reference images are capped at 6 MB each; resize and try again.
 
 Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).

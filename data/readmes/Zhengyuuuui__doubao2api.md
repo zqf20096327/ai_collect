@@ -2,11 +2,17 @@
 
 > 豆包工作模式 / 网页协议网关 — 多账号号池、OpenAI / Anthropic / Responses 协议兼容、工具调用桥、图片识图、内置 MCP Server、豆包 CLI 本地执行，单进程自带管理控制台。
 
-> **目录**：[项目简介](#-项目简介) · [最近更新](#-最近更新) · [目录结构](#-目录结构) · [快速开始](#-快速开始) · [模型清单](#-模型清单) · [协议与端点](#-协议与端点) · [协议增强](#-协议与增强) · [本地执行](#-本地执行) · [浏览器链路](#-浏览器链路) · [配置说明](#-配置说明) · [控制台](#-控制台) · [保活与签到](#-cookie-保活与每日签到) · [注意事项](#-注意事项)
+> **目录**：[项目简介](#-项目简介) · [最近更新](#-最近更新) · [目录结构](#-目录结构) · [快速开始](#-快速开始) · [模型清单](#-模型清单) · [协议与端点](#-协议与端点) · [协议增强](#-协议与增强) · [本地执行](#-本地执行) · [浏览器链路](#-浏览器链路) · [配置说明](#-配置说明) · [控制台](#-控制台) · [保活与签到](#-cookie-保活与每日签到) · [常见问题](#-常见问题) · [注意事项](#-注意事项)
 
 ## 🧭 项目简介
 
 一个本地运行的 FastAPI 网关：把豆包的对话接口封装成标准 OpenAI / Anthropic 兼容 API，单进程同时提供 **号池对话**、**协议兼容层**、**豆包 CLI 本地执行**、**浏览器多模态反代** 和 **管理控制台**。
+
+> **定位与边界（重要）**：本网关是豆包网页端协议桥，不是官方 API，也不是本地模型。模型推理、会话存储都在豆包云端；`/v1/local/*` 只是把本机 `doubao` CLI 当执行器（**工具执行在本机**，模型仍在云端）。
+>
+> - `work_mode=false`（示例默认）：豆包**普通网页对话**（`conversation_mode=0 / agent_mode=0`，不下发 `mode_id`），不会显示成工作模式 / 云电脑；
+> - `work_mode=true`：豆包**工作模式（Agent）**，默认运行环境是豆包「云电脑」，客户端里会显示为工作 / 云电脑；
+> - 豆包网页后端没有隐藏的 `system` / `tools` 通道：工具协议、压平的历史消息、工具返回文本都会出现在豆包对话记录里，这是提示词工具桥的固有现象，无法在保持工具调用的同时隐藏。
 
 **核心能力：**
 
@@ -63,8 +69,15 @@ doubao2api-py/
 │       ├── unified_server.py / browser_client.py / chrome_launcher.py
 │       ├── client.py / qr_login.py / captcha_*.py / tool_calling.py ...
 │       └── static/          # 浏览器后端自带的 admin 静态页
+├── docs/images/local-cli-opencode.jpg   # README 实测截图
 └── requirements.txt
 ```
+
+## 📸 实测截图
+
+豆包「本地电脑（MacBook Pro）」在线执行 + OpenCode 通过网关调用本地 CLI 端点：
+
+![doubao2api 本地 CLI + OpenCode](docs/images/local-cli-opencode.jpg)
 
 ## 🚀 安装与启动
 
@@ -116,7 +129,7 @@ Base URL 可以填 `http://127.0.0.1:8800/v1` 或 `http://127.0.0.1:8800/v1/pool
 | 网页对话 | `false` | 豆包网页版普通对话 |
 | 工作模式 | `true` | 办公 / Agent 模式，带 `bot_id`、`mode_id`、上下文窗口等参数 |
 
-- `work_mode` 可放在请求顶层，或放在 `metadata.work_mode`；不传时取 `config.json` 的 `work_mode.enabled`。
+- `work_mode` 可放在请求顶层，或放在 `metadata.work_mode`；不传时取 `config.json` 的 `work_mode.enabled`（示例配置默认 `false` → 普通网页对话；若为 `true`，豆包会把会话当作工作模式，在客户端里显示为「工作 / 云电脑」）。
 - 请求里给的 `work_mode` 优先生效，不需要改配置或重启。
 - 会话按模式隔离（网页对话与工作模式不共用同一个上游会话 ID）。
 - 纯 API 模式下不下发本地桌面任务参数，并在首轮附带约束文本，避免模型去调用豆包内置沙箱而卡住。
@@ -179,7 +192,7 @@ Base URL 可以填 `http://127.0.0.1:8800/v1` 或 `http://127.0.0.1:8800/v1/pool
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/v1/local/status` | CLI 是否可用、版本、工作区、后台服务状态 |
-| GET | `/v1/local/models` | 通过 `doubao model list --json` 获取 CLI 可用模型 |
+| GET | `/v1/local/models` | 返回与控制台「模型」页一致的友好模型名（`name` 为显示名，`cli_model_id` 为映射到的 CLI 原生 ID，含 `efforts` / `context_length`） |
 | POST | `/v1/local/chat/completions` | OpenAI 兼容对话，支持 `stream`、`model`、`reasoning_effort`、`workspace`、`permission_mode` |
 
 ### 浏览器链路（多模态）
@@ -248,7 +261,16 @@ curl -s http://127.0.0.1:8800/v1/responses \
 - 把 `role:"tool"` / `tool_result` 的结果回传后，网关继续与模型多轮对话；
 - 支持 `tool_choice`：`auto` / `none` / `required` / `tool:<name>`，以及 Anthropic 的 `any` / `tool`。
 - JSON 容错：未转义换行、非法反斜杠转义（如 `\s` / `\d`）、**字符串里漏转义的双引号**、尾随逗号、被截断的 JSON（未闭合字符串 / 括号不配对）、标签内混入说明文字等都会自动修复补全再解析，避免工具调用被丢弃或标签泄漏到正文；解析异常 / 孤立代理字符会安全降级，不会抛异常掐断 SSE 流。
+- 标签清洗：模型复读的孤立 `</doubao_tool_call>`、空的 `<doubao_tool_call></doubao_tool_call>` 块会自动丢弃，历史消息里泄漏的工具标签也会在压平时清掉，避免出现在正文里；工具结果续轮会附带续接提示。
 - 格式兼容：`<doubao_tool_call>` / `<tool_call>` 及标签内空白变体；`arguments` 支持对象 / 字符串 / 代码块、`args`/`input`/`params` 别名；支持嵌套 `{"function": {...}}`、`{"tool_calls": [...]}`、Python 单引号字典，以及非流式下模型漏写标签的纯 JSON 调用。
+
+> **为什么豆包对话页面里能看到 `[API工具调用协议]`、历史压平文本和 `[工具返回]`？**
+>
+> 豆包的 `/chat/completion` 是网页版聊天/Agent 后端，**没有原生 `tools` / `system` 角色的隐藏通道**：任何系统指令、工具 schema、历史消息都只能拼进用户消息正文里发给上游，因此会原样出现在豆包网页/客户端的对话记录中（且首条消息标题可能变成 `API工具调用协议`）。这是提示词工具桥的固有代价，不是前端展示了多余数据。
+>
+> 想要「豆包页面里只看到我发的内容」：
+> - 纯聊天（不带 `tools`）且 `work_mode=false` 时，不会注入工具协议与工作模式约束；首轮之后的续轮只发本轮 user 消息（前提是会话已绑定，或客户端传 `user`/`metadata.conversation_id`）；
+> - 需要真正的本地工具执行又不想在豆包会话里看到协议文本，可用 `/v1/local/*`（官方豆包 CLI 自己执行工具），或使用豆包官方 MCP Connector（由豆包自己调度工具）。
 
 ### 图片上传与识图
 
@@ -314,17 +336,36 @@ r = client.chat.completions.create(
 
 | 网关字段 | CLI 参数 |
 |---|---|
-| `model`（沿用我们的模型名/别名，自动映射为 CLI 模型 ID） | `--model` |
+| `model`（沿用我们的模型名/别名，自动映射为 CLI 模型 ID；`GLM-5.3-Flash` 这类大小写差异也能匹配） | `--model` |
 | 模型后缀 / `reasoning_effort`（`none/low/medium/high/xhigh/max`） | `--effort` |
 | `workspace`（请求字段 → `local_cli.workspace` → `work_mode.workspace` → 网关当前目录） | `-C` |
 | `permission_mode`（默认 `always_allow`） | `--permission-mode` |
 | （固定） | `--output-format stream-json` |
+
+> **给其他 Agent / 客户端用**：Base URL 要指向 `http://127.0.0.1:8800/v1/local`（**不是** `/v1`；`/v1` 是号池 + 提示词工具桥）。客户端发来的 `tools` 不会透传给 CLI，由 CLI 自带工具（Bash/Read/Write/Edit 等）在工作区本地执行，返回最终文本与思考过程（非流式响应的 `local_cli.tool_calls` 里有工具调用摘要）。
+>
+> 工作区获取顺序：请求体 `workspace` → `X-Local-Workspace` 请求头 / `?workspace=` → `local_cli.workspace` → `work_mode.workspace` → 网关当前目录；像 opencode 这类不发送自定义字段的客户端，请把 `local_cli.workspace` 配成项目目录，或通过客户端支持的自定义 Header 传 `X-Local-Workspace`。
 
 **输出事件映射**：
 
 - `stream_event` 的 `content_block_delta.text_delta` → 流式 `delta.content`；`thinking_delta` → `delta.reasoning_content`；
 - `assistant` 消息里的 `tool_use`（Bash / Write…）已由 CLI 在本地执行完毕，流式只输出最终回答；非流式额外在 `local_cli.tool_calls` 返回工具名、入参和结果摘要；
 - `result` 事件 → `finish_reason=stop` + `[DONE]`；超时、非零退出、无结果都会转成标准 error 事件。
+
+> `/v1/local/models` 返回的 `id` / `name` 已对齐控制台「模型」页（如 `auto` / 自动、`doubao-2.1-pro` / 豆包 2.1 Pro、`doubao-2.2-turbo` / 豆包 2.2 Turbo），不再直接暴露 CLI 的 `4` / `5` / `9` / `seed-*` / `person-*` 原生 ID；对应关系看每项的 `cli_model_id`。CLI 当前还额外有 `Kimi 3.2 Flash`、`Doubao 2.1 Turbo` 两个未列入网关清单的模型，需要的话可在 `config.json` 的 `model_aliases` + `models` 里自行添加。
+
+**发给 CLI 的提示词 & 工作区（默认 minimal）**：
+
+- `local_cli.prompt_mode` 默认 `minimal`：只把**本轮最新一条 user 消息**作为 `-p` 提示词交给 CLI，不再把客户端的 system prompt / 完整历史压平塞进去——这样豆包对话页面里看到的就是用户实际发的那句话（首条消息不会被 78KB 的 OpenCode 系统提示占满），多轮上下文由 CLI 自己的 `--resume` 会话维持；需要旧行为可设为 `full`。
+- 工作区获取顺序：请求体 `workspace` → `local_cli.workspace` → 从系统提示 `<env> Working directory: ...` 自动识别（OpenCode 会写）→ `work_mode.workspace` → 网关当前目录。
+- 流式响应期间后台线程同时读取 CLI 的 stdout/stderr（避免长任务 stderr 管道写满卡死），并每 10 秒发送一次 SSE 注释心跳 `: keepalive`，长任务期间客户端不会因长时间无数据判定断流；客户端断开时会立即杀掉 CLI 进程。`local_cli.timeout_seconds` 默认 1800 秒；如果任务超时被网关杀掉，豆包云端任务可能仍会继续跑完，客户端重试会再开一个豆包对话——所以不要在长任务未返回前手动重发，必要时把超时调大。
+- 说明：豆包 CLI 的 `--output-format stream-json` 不输出隐藏思考正文（豆包工作模式服务端也仅下发 `cot_ui_style=summary` 的阶段标题，不提供完整 CoT），所以 `/v1/local` 拿不到完整思考内容；需要 `reasoning_content`（阶段标题）时请走 `/v1` 号池工作模式。
+
+**本地 CLI 服务保活（网关自动管理）**：
+
+- 网关内置 `cli-service-keepalive` 后台线程（`local_cli.service_keepalive=true`，默认开启）：每 `service_check_seconds`（默认 60 秒）检查本机豆包 CLI 本地服务进程（`doubao --service-start` / `--type=service`），不存在时自动拉起 `doubao --service-start`（首次初始化约 30～50 秒，进程日志写入 `cli_service.log`），保证豆包工作模式里的「本地电脑（MacBook Pro）」常驻在线。
+- 控制台「号池 → 本地 CLI 服务（保活）」卡片可查看运行状态、PID、上次检查时间/错误，并可手动「启动 / 停止」；手动停止会暂停自动保活，直到再次点击启动。
+- 对应管理接口（仅回环或管理令牌）：`GET /api/local-cli/service`、`POST /api/local-cli/service/start`、`POST /api/local-cli/service/stop`；`GET /v1/local/status` 也会附带 `service_keepalive` / `service_running` / `service_pids`。
 
 **会话续接（不重复新建豆包对话）**：
 
@@ -379,7 +420,7 @@ r = client.chat.completions.create(
 | `upstream.timeout_seconds` / `heartbeat_seconds` | 上游超时与 SSE 心跳间隔 |
 | `upstream.flatten_history` | 首轮是否把历史消息压平拼接 |
 | `upstream.a_bogus` / `sign_command` | 需要签名时使用（默认留空） |
-| `work_mode.enabled` | 默认模式：`true` 工作模式 / `false` 网页对话 |
+| `work_mode.enabled` | 默认模式：`false` 网页对话（普通聊天，示例配置默认） / `true` 工作模式（会显示为工作模式/云电脑） |
 | `work_mode.bot_id` / `mode_id` / `reasoning_effort` | 工作模式默认参数 |
 | `work_mode.memory_profile` / `total_window_size` / `workspace` | 默认上下文窗口与工作区（可被 `model_params` 覆盖） |
 | `models` / `model_aliases` / `model_params` | 模型清单、友好名 → 上游 `model_item_key`、展示信息 |
@@ -392,8 +433,10 @@ r = client.chat.completions.create(
 | `local_cli.enabled` / `local_cli.bin` | 是否开启本地 CLI 端点；CLI 可执行文件（默认 `doubao`，找不到自动搜索 nvm 目录） |
 | `local_cli.workspace` | 本地任务默认工作区（空则回退 `work_mode.workspace`，再回退进程当前目录） |
 | `local_cli.permission_mode` | CLI 权限模式：`ask_always` / `ask_risky` / `always_allow`（默认） |
-| `local_cli.timeout_seconds` / `local_cli.extra_args` | 单次本地任务超时（默认 600 秒）与附加 CLI 参数 |
+| `local_cli.timeout_seconds` / `local_cli.extra_args` | 单次本地任务超时（默认 1800 秒；Agent 长任务建议保持 ≥900）与附加 CLI 参数 |
 | `local_cli.continue_session` / `local_cli.session_ttl_hours` | 同一对话自动 `--resume` 续接 CLI 会话（默认开启，映射 TTL 默认 72 小时） |
+| `local_cli.prompt_mode` / `local_cli.heartbeat_seconds` | 提示词模式：`minimal`（默认，仅发本轮 user 消息）/ `full`；SSE 心跳间隔（默认 10 秒） |
+| `local_cli.service_keepalive` / `local_cli.service_check_seconds` | 网关自动保活本机 CLI 本地服务（默认开启，每 60 秒检查并在缺失时执行 `doubao --service-start`） |
 
 ## 🖥 控制台
 
@@ -428,6 +471,41 @@ r = client.chat.completions.create(
 - `POST /api/checkin` 或控制台手动触发；开启 `checkin.enabled` 后每天 `checkin.hour`（默认 9）点自动签到；
 - 网页版登录态（`aid=497858`）调用签到接口上游会返回 `710010702`，与上游实现保持一致：直接跳过并提示「网页版 Cookie 不支持接口自动签到」，不会真的领到积分——需在豆包客户端里手动签到；
 - 签到结果保存在控制台「号池 → 签到」卡片（内存记录，进程重启后清空）。
+
+## 🩺 常见问题
+
+### 客户端提示「未找到可用的模型列表端点，请检查 Base URL 或确认供应商是否开放该接口？」
+
+这个报错的意思是：客户端在 `<你的 Base URL>/models` 上拿不到模型列表（通常是 404）。最常见原因是 **Base URL 填错了**——不要填服务根地址、不要带 `/chat/completions`、也不要把不同模式的路径拼在一起。正确填法对照：
+
+| 你的客户端想用哪条链路 | Base URL 填这个 | 客户端实际请求的模型列表 |
+|---|---|---|
+| 号池对话 / OpenAI·Anthropic·Responses 协议兼容（推荐） | `http://127.0.0.1:8800/v1`（或 `http://127.0.0.1:8800/v1/pool`） | `/v1/models` 或 `/v1/pool/models` → 20 个号池模型 |
+| 本地 CLI（官方 `doubao` 执行本地工具） | `http://127.0.0.1:8800/v1/local` | `/v1/local/models` → CLI 的模型列表（依赖 CLI 已登录） |
+
+> 有些客户端会在 Base URL 不是以 `/v1` 结尾时自动拼成 `<Base URL>/v1/models`（例如填 `http://127.0.0.1:8800/v1/local` 会请求 `/v1/local/v1/models`）。网关已内置兼容别名：`/v1/local/v1/*` 与 `/local/v1/*` 等价于 `/v1/local/*`，因此 Base URL 填 `http://127.0.0.1:8800/v1/local` 或 `http://127.0.0.1:8800/v1/local/v1` 都可以；**不要改成 `/v2`**，客户端仍会自动补 `/v1`。
+
+常见错误示例（都会触发该报错）：
+
+- ❌ `http://127.0.0.1:8800` → 客户端会请求 `/models`（404）
+- ❌ `http://127.0.0.1:8800/v1/chat/completions` → 客户端会请求 `/v1/chat/completions/models`（404）
+- ❌ `http://127.0.0.1:8800/v1/local/chat/completions` → 客户端会请求 `/v1/local/chat/completions/models`（404）
+- ❌ `http://127.0.0.1:8800/v1/v1`、`.../v1/pool/v1` 之类的重复前缀
+- ❌ 没有带 API Key：模型列表接口需要 `Authorization: Bearer <密钥>`（或 `x-api-key`），未带/密钥错误会 401，客户端也可能显示成“找不到模型列表端点”
+- ❌ 用 `/v1/local` 但本机豆包 CLI 没安装或没登录：`/v1/local/models` 会返回空列表或 `error` 字段，先执行 `doubao auth status --verify`，或看 `GET /v1/local/status`
+- ❌ 浏览器地址栏直接打开 `/v1/local/models`：会返回 401 `invalid api key`（地址栏无法带 Header）。`/v1/local/*` 用的就是号池同一套 `sk-...` 密钥，必须由客户端发 `Authorization: Bearer <密钥>` 或 `x-api-key: <密钥>`；直接用 curl 或配置了 API Key 的客户端即可。
+
+自查命令（出现报错时先用 curl 确认）：
+
+```bash
+# 号池模型列表：应返回 object=list, data 20 个
+curl -s http://127.0.0.1:8800/v1/models -H 'Authorization: Bearer <你的密钥>' | head -c 200
+
+# 本地 CLI 模型列表：应返回 object=list，data 与控制台模型页一致（20 个）
+curl -s http://127.0.0.1:8800/v1/local/models -H 'Authorization: Bearer <你的密钥>' | head -c 200
+```
+
+> 另外注意：opencode 这类客户端如果在其配置里**手动列出了 `models`**，某些版本仍会探测 `/models`；把 Base URL 填成上表对应值即可。像 `/v1/local` 这条链路，客户端的 `tools` 不会透传给 CLI（由 CLI 自带工具在本地执行），工作区请用 `local_cli.workspace` 或 `X-Local-Workspace` 头指定，详见 [本地执行](#-本地执行)。
 
 ## ⚠️ 注意事项
 

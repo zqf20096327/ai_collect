@@ -288,8 +288,8 @@ warning is recorded in the report). Setup details, custom backends: **[docs/BACK
 ```
 
 Then type `/agentdream:dream`, or ask Claude to clean up its memory. Claude runs a dry-run dream, walks
-you through the report and applies only what you approve. The plugin needs no `pip install` if you have
-`uv` or `pipx`: its launcher runs the published package through them. It adds no hooks.
+you through the report and applies only what you approve. If the agentdream package
+is missing, Claude asks before installing it. The plugin adds no hooks.
 
 **`/dream` skill without the plugin** — if agentdream is already installed:
 
@@ -319,8 +319,8 @@ project's Claude memory (`~/.claude/projects/<project>/memory/`, else `CLAUDE.md
 by default: results land in `.agentdream/jobs/` for `agentdream list` / `show` / `accept`.
 
 To keep memory up to date without reviewing every dream, add `--safe`: duplicate merges and stale-value
-replacements are applied automatically (with a backup), while corrections and insights, which rest on a
-reading of a transcript, stay staged for you. `--apply` applies everything
+replacements are applied automatically (with a backup), unless the replaced note says more than the
+stale value. Corrections and insights, which rest on a reading of a transcript, also stay staged for you. `--apply` applies everything
 except insights. When changes are waiting, the next session opens with one line that says so
 (`agentdream pending` lists them; `--no-notice` turns the line off).
 

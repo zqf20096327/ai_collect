@@ -1,6 +1,48 @@
 # VisionClaw Agent
 
-## Latest source update — R139+sec (December 9, 2026)
+## Latest source update — R140+sec (December 21, 2026)
+
+- **Claude 5.6 & GPT-6.3 Astra Standing Jury + Sonnet 5.6 Reasoning (GPT-6 Luna Workhorse Preserved):**
+  wired `claude-opus-5-6` ($4/$20 per 1M, 1M ctx, 128K out) on seat 3 and
+  `gpt-6.3-astra` ($8/$40 per 1M) on seat 2 of the standing 3-lane frontier jury
+  (Openference DeepSeek V4 Pro, Direct OpenAI GPT-6.3 Astra, Direct Anthropic
+  Claude Opus 5.6) and `claude-sonnet-5-6` ($2/$10 per 1M) on the explicit-owner
+  `reasoning` tier and auto-router `reasoning`/`coding` categories, with automatic
+  `temperature`/`top_p`/`top_k` stripping and `CLAUDE_SONNET_56_REASONING_DISABLED=1`
+  kill switch. **GPT-6 Luna (`gpt-6-luna`)** remains the primary Direct OpenAI
+  workhorse for default chat, routine subagents, classification, completion
+  grading, and scheduled fallbacks.
+- **GPT-6.3 Owner-Controlled Models, Consequential-Action Checkpoints & Daily AI Insights:**
+  added explicit owner-only GPT-6.3 grants and independent `gpt-6.2-astra`
+  consequential-action checkpoints (`server/lib/gpt-6-3.ts`,
+  `server/lib/felix-gpt-6-3-grant.ts`, `server/lib/felix-gpt-6-3-checkpoint.ts`,
+  `docs/gpt-6-3-owner-models.md`, `docs/gpt-6-luna.md`), plus bounded Daily AI
+  Insights and Storefront Drive scoping with capped Luna fallback
+  (`server/daily-ai-insights/`, `server/lib/storefront-drive-scope.ts`,
+  `server/lib/scheduled-luna-fallback.ts`).
+- **Meta AI Glasses Android Companion App v3 (`android/VisionClawCompanionApp/`):**
+  v0.3.0 foreground session service keeping hands-free Gemini Live voice and
+  glasses camera active after screen lock, VisionClaw launcher icons,
+  release-channel signing config, malformed base-URL guards, failure logging,
+  and dedicated `/privacy` disclosure (`client/src/pages/privacy.tsx`).
+- **December 21 cross-app + 7-day code review (2 HIGH + 3 MEDIUM + 1 LOW closed):**
+  required explicit owner `tenantId` for metered `claude-sonnet-5-6` reasoning
+  (closing an `undefined`-tenant bypass); counted metered Direct Anthropic jury
+  spend against the shared Anthropic daily breaker (`llm.anthropic`); fixed
+  Settings **Test All Keys** to decrypt and explicitly validate stored Anthropic
+  DB keys against `claude-sonnet-5-6` (removing a dead 502 retry loop); hardened
+  consequential-action checkpoints to fail closed on budget-lookup errors and
+  frame untrusted tool arguments in `<untrusted_evidence>` delimiters; retained
+  conservative post-dispatch spend on failed Daily AI Insights Luna fallback calls
+  without burning the daily attempt on pre-dispatch skips; and scrubbed `?key=`
+  query parameters from Android companion WebSocket error messages.
+- **Current documentation:** business/technical landing views, dashboard updates,
+  sidebar badges, changelog, SEO metadata, and both READMEs share the `R140+sec`
+  summary. This repository exports eligible sanitized source only—not private
+  records, customer uploads, credentials, runtime state, or proprietary material.
+  A source push is not an application deployment or whole-platform certification.
+
+## Previous source update — R139+sec (December 9, 2026)
 
 - **Owner Playbook Builder & Inspection Tools:** `/admin/playbook-builder` adds
   private versioned drafts, reviewed synthetic suites, retained run evidence,
@@ -264,7 +306,7 @@ excluded by the existing export policy.
 
 **429 registered tools · 386 publicly documented tools · 18 personas · 68 platform
 skills · 152 active capabilities · 204 declared / 285 live development tables ·
-909 platform indexes · 105 curated models · 41 governance rules.**
+909 platform indexes · 107 curated models · 41 governance rules.**
 These are dated development measurements, not production telemetry.
 
 Recent source additions include an eight-document **AI Stack Decision Review**
@@ -335,7 +377,7 @@ Instead of a single chatbot, you get a full agent workforce. Give it a task. The
 
 **Earlier source update — R137+sec (October 19, 2026): Business pilots, company report packages and evidence-first operations.** Owner-only health/re-scan, release, governance and cost/routing pilots; read-only website readiness; sourced company reports with required audio; private alert logs; receipt-backed delivery checks, outcome-first briefings and video packaging. Private report packages are excluded from generic tenant file access. [Feature/access matrix](docs/platform-update-2026-10-19.md). Forks need their own credentials, entitlements and configuration. Focused live pilot verification is not universal certification; GitHub synchronization is not website publication.
 
-The retained November 19 application inventory covered 1,644 source modules in `client/src`, `server` and `shared`; that module inventory was not rerun for this census. Not every component is a standalone route. **429 total registered tools · 386 public documented tools · 68 total skills · 152 active capabilities · 18 personas · 204 declared / 285 live development tables · 41 governance rules · 909 platform indexes · 105 curated AI models · 6 AI providers · 6 deployment targets.** These platform counts are the December 4 **development evidence snapshot**, not live production telemetry. The public tool index deliberately excludes trusted-persona-only tools. Current release facts: [`docs/release-facts.json`](docs/release-facts.json). Browsable indexes: [`docs/tools.md`](docs/tools.md) · [`docs/personas.md`](docs/personas.md).
+The retained November 19 application inventory covered 1,644 source modules in `client/src`, `server` and `shared`; that module inventory was not rerun for this census. Not every component is a standalone route. **429 total registered tools · 386 public documented tools · 68 total skills · 152 active capabilities · 18 personas · 204 declared / 285 live development tables · 41 governance rules · 909 platform indexes · 107 curated AI models · 6 AI providers · 6 deployment targets.** These platform counts are the December 21 **development evidence snapshot**, not live production telemetry. The public tool index deliberately excludes trusted-persona-only tools. Current release facts: [`docs/release-facts.json`](docs/release-facts.json). Browsable indexes: [`docs/tools.md`](docs/tools.md) · [`docs/personas.md`](docs/personas.md).
 
 ### October 9–14 source updates
 
@@ -602,7 +644,7 @@ Real screenshots from the live instance at [agenticcorporation.net](https://agen
 | AI Agents (Personas) | 18 |
 | Tools (total registered) | 429 |
 | Tools (public documented) | 386 |
-| AI Models in Core Registry | 105 curated |
+| AI Models in Core Registry | 107 curated |
 | Daily Catalog Discovery | 1000+ models scanned on OpenRouter |
 | AI Providers | 6 (OpenAI, Anthropic, Google, xAI, OpenRouter, Perplexity) |
 | Governance Rules | 41 |
@@ -646,7 +688,7 @@ Real screenshots from the live instance at [agenticcorporation.net](https://agen
         ┌────────────┐   ┌────────────┐   ┌────────────┐
         │ PostgreSQL │   │ Google     │   │ 6 AI       │
         │ + pgvector │   │ Drive      │   │ providers  │
-        │ D204/L285  │   │ storage    │   │ 105 curated │
+        │ D204/L285  │   │ storage    │   │ 107 curated │
         └────────────┘   └────────────┘   └────────────┘
 ```
 
@@ -692,7 +734,7 @@ Every agent has a defined role, personality, skill set, and operating rules. The
 
 ### AI & Intelligence
 
-- **105 Curated AI Models in the Development Registry** with configured routing across supported providers. Bring your own provider credentials — availability and billing are governed by provider and account terms, not a promise of universally free inference.
+- **107 Curated AI Models in the Development Registry** with configured routing across supported providers. Bring your own provider credentials — availability and billing are governed by provider and account terms, not a promise of universally free inference.
 - **Adaptive Model Discovery (R73)** — a daily background task scans OpenRouter's full catalog of 1000+ models, tier-classifies each by completion price (reasoning / powerful / balanced / fast), probes the Replit gateway for new releases, and emails the owner a ranked digest of new models worth adding to the registry. Hard caps prevent inbox spam (10 alerts/run max), lifetime dedupe prevents re-alerts, and silent days mean nothing changed.
 - **Streaming Responses** via Server-Sent Events (SSE) — real-time token-by-token output
 - **Thinking Mode** — explainable reasoning with decision traces for complex problems
@@ -822,19 +864,26 @@ Every agent has a defined role, personality, skill set, and operating rules. The
 ## Repository Structure
 
 ```
+android/
+  VisionClawCompanionApp/     # Meta AI Glasses Android Companion App v3 (Kotlin, Gemini Live foreground service)
 client/                       # React frontend
   src/
-    pages/                    # 40+ route pages
-    components/               # Reusable UI components (shadcn/ui)
+    pages/                    # 40+ route pages (landing, dashboard, privacy, playbook-builder, model-trials, ...)
+    components/               # Reusable UI components (shadcn/ui, sidebar, release surfaces)
+    data/                     # Structured changelog data (updates.json)
     hooks/                    # Custom React hooks
     lib/                      # Utilities, query client, API helpers
 server/                       # Express backend
   chat-engine.ts              # Core AI conversation engine with streaming
+  providers.ts                # Multi-provider routing (GPT-6 Luna workhorse, Claude 5.6 jury/reasoning, Gemini, xAI)
+  moa.ts                      # Standing 3-lane frontier jury & polarity/steelman synthesis
   tools.ts                    # Legacy tool facade + dispatcher (strangler-fig split in progress)
   tools/                      # 429 total registered tools — per-domain modules (70+ domains) + shared middleware
     domains/                  # crm, finance, media, legal, knowledge, delivery, governance, ...
     middleware/               # Extracted dispatch middleware (policy, telemetry, tenant seam)
-  routes.ts                   # 300+ API endpoints
+  daily-ai-insights/          # Shared daily research exchange, review, recovery, and capped Luna fallback
+  lib/                        # Model policies, GPT-6 Luna/6.3 grants & checkpoints, Storefront Drive scope, timeouts, caps
+  routes.ts                   # 300+ API endpoints (plus server/routes/ domain route modules)
   site-config.ts              # Centralized env-driven configuration
   seed.ts                     # Database seeding (190 declared / 271 development tables, 41 rules, 18 personas)
   heartbeat.ts                # Background task scheduler with model-catalog sync (R73)
@@ -849,9 +898,11 @@ server/                       # Express backend
   whatsapp.ts                 # WhatsApp bot integration
   email.ts                    # Email server and tenant inboxes
   scaffolding.ts              # 75 corporate operation scaffolds
+docs/                         # Release facts, platform totals, model/governance contracts (gpt-6-luna.md, gpt-6-3-owner-models.md, ...)
 shared/
   schema.ts                   # Drizzle ORM schema (182 declared / 262 live — see docs/CURRENT_PLATFORM_TOTALS.md)
 scripts/
+  build-public-mirror.sh      # Sanitize and push incremental public release mirror
   clean-for-release.sh        # Sanitize codebase for public release
 FORK-SETUP.md                 # Detailed setup instructions
 ```
@@ -1095,6 +1146,4 @@ Brief one-liners. Full play-by-play in [REVISIONS.md](REVISIONS.md).
 | **R125+137.94** | 2026-07-27 | **The AI Fix Kit ships for the $1,997 done-for-you audit tier (tools 407 → 408), and a 72h full-platform sweep hard-locks done-for-you orders to human review — they can never auto-ship.** New `generate_audit_fix_kit` tool: SSRF-jailed site re-fetch, 3 LLM files grounded only on fetched content + audit findings with fail-closed domain-grounding validators (14/14), deterministic robots additions + README, collision-proof zip (orderId slug + random hex — feature-round HIGH fix), `<<<UNTRUSTED_PAGE_CONTENT>>>` prompt-injection boundary, attached to the HITL review item; kit failure holds the order for manual review, never blocks the audit PDF. **72h sweep (3 parallel architect passes over all 87 files touched in 72h + the sensitive core): 1 HIGH** — `canAuto` in the Stripe webhook handler could auto-ship a DFY order past the review queue; now hard-gated `!isDfyManualOnly` (done-for-you = manual-only, always). **1 MEDIUM** — explicit `TOOL_POLICIES.generate_audit_fix_kit` row (sensitive/structured-args/trustedPersonasOnly). 1 MEDIUM deferred + documented (webhook-level DFY e2e harness). Gates: tsc 0, suite 155/155, seamtests 69/69, wiring audit CLEAN (408 tools). |
 | **R125+137.89 → +137.93** | 2026-07-26 | **The AI-spend meter is hardened against multi-counting** — a 72h full-platform sweep (3 parallel architect passes + wiring audit CLEAN) closes a HIGH where the cost-tracking wrapper mutated the shared cached SDK client: stacked wrappers recorded one API call N times in the cost ledger and raced tenant billing attribution; rebuilt as a request-local Proxy facade (probe-verified exactly 1 record per call). A Google Vertex AI express provider lane goes live (x-goog-api-key auth, OpenAI-compat endpoint, $0 cost-safety policy untouched, verified end-to-end); the nightly isolation audit's 77 kept severe findings all verdict FALSE POSITIVE across 8 parallel read-only passes; and the nightly skill optimizer gains a fail-open behavior-shift pre-jury filter that culls inert candidates before any paid jury call (kill switch `SKILL_OPT_SHIFT=off`, 15 hermetic tests). |
 | **R125+137.85 → +137.88+sec** | 2026-07-25 | **claude-opus-5 becomes the default Anthropic flagship, a Grok 4.5 review triage ships three fail-safe governance upgrades, a tenant-isolation triage campaign verdicts all 256 kept severe findings behind a new fail-closed suppression allowlist, and a sixth 72h post-edit review closes 6 findings — release window R125+137.85 → +137.88+sec.** **.85 — claude-opus-5 default flagship:** verified live against the provider's live model list + OpenRouter ($5/$25 per M, 1M context, 128K max output) and wired across the provider registry, MoA proposer/aggregator rosters, context-window guard, cost-ledger + resource-predictor pricing, Claude Runner, escalation valve, and persona doctrine (all personas re-synced); the $0 lane pin is deliberately untouched. **.86 — Grok 4.5 review triage (3 items):** a fail-closed proof-of-premise demand-validation gate BEFORE any Revenue Mission experiment draft; outcome-driven learning promotion turning graded deliverables into generated eval seeds for the nightly skill optimizer (new `deliverable_grade_events` table — tables 224 → 225; fail-open, the hand-authored registry is never mutated); and mission-level hard budget caps failing closed (pre-launch headroom assert + post-spend auto-pause on evidence writes). **.87+sec — tenant-isolation triage campaign:** all 256 kept severe findings verdicted by 8 parallel read-only passes — 250 verified FALSE POSITIVE, 6 REAL fixed in code (admin-only project scoping, flow-step ownership check, tenant-scoped delivery idempotency, customer/project ownership checks on invoicing/expenses); a new fail-closed suppression allowlist (exact file + deterministic structural anchor + verbatim issue fragment; a null anchor can NEVER suppress; suppressed findings stay in the report audit trail) survived three architect over-suppression rounds incl. a generation-contract test proving every shipped anchor reproducible from snapshot findings. **.88+sec — sixth 72h post-edit review (3 architect slices + 2 fix-confirmation passes): 6 fixes** — a HIGH customer-ownership check on interaction logging, invoice creation wrapped in a DB transaction, allowlist suppression gated on full audit coverage, the Claude Runner default model bumped to claude-opus-5, and the commerce SKU unique index made composite `(tenant_id, sku)` with the matching `ON CONFLICT` target (regression caught by the architect's second pass, runtime-verified via a rolled-back probe); 1 FALSE POSITIVE logged (api-v1 scope enforcement is central via the auth middleware). Gates: tsc 0, seamtests 69/69, suite 152/152, wiring audit CLEAN. |
-| **R125+137.83 → +137.84+sec** | 2026-07-24 | **The platform starts watching the external threat landscape, pre-compaction handoffs become proactive, session memory injection gains tuning knobs, and a fifth 72h whole-app security review closes 1 HIGH kill-race in the Revenue Missions launch path with a final 0 CRITICAL pass.** **.83:** a $0 / no-LLM / no-DB weekly external threat-intel feed sha256-diffs two external AI-agent attack/research feeds against local state and keyword-maps NEW entries to the threat model's coverage classes — wired as advisory weekly-maintenance Pass 18 (YELLOW-never-RED, fail-open); plus a proactive pre-compaction handoff trigger and `MEMORY_PROACTIVE_MAX_INJECTED` / `MEMORY_PROACTIVE_MIN_CONFIDENCE` knobs on session-start context injection (fail-open env parsing). **.84+sec — fifth 72h whole-app review (3 parallel architect passes, loop-until-clean): 0 CRITICAL.** 1 HIGH fixed — the Revenue Missions kill-race: the launch path now persists `sequence_id` via a guarded `UPDATE … WHERE status='launching' AND sequence_id IS NULL RETURNING id` and throws on 0 rows, with the final 'live' UPDATE guarded `AND status='launching'` — a concurrent kill can no longer race a launch into a zombie live experiment. MEDIUMs fixed: Stripe webhook paid gates fail CLOSED on a missing `payment_status` (dispatcher AND checkout-completed handler); an admin route moved inside the admin-gated block; stale stats resynced; the threat-intel feed made truly advisory (always exit 0, loud stderr, 2MB body cap); 3 raw fetches moved onto `fetchWithTimeout` with try/continue polling. Gates: tsc 0, suite 150/150, seamtests 69/69, wiring audit CLEAN; second architect pass PASS. |
-| **R125+137.80 → +137.82+sec** | 2026-07-24 | **The Loop Engineering playbook lands as a live capability, the Gold Exemplar Library goes live (tables 223 → 224), and a fourth 72h whole-app security review closes 2 HIGHs in the Revenue Missions launch path with a final 0 CRITICAL / 0 HIGH pass.** **.80 — Loop Engineering:** a new operational runbook captures 7 goal-based iterative-fix loops — Type Error Killer, Test Gap Closer, Dead Code Sweeper, Dependency Updater, Pattern Migrator, Lint Fixer, Doc Gap Filler — each with Goal / Rules / Verify-after-each-step / Exit-when structure, adapted with the gate-suite, 2-failed-corrections, and never-weaken-a-guard rules; registered as a live capability and ingested into agent knowledge so all personas discover it (skills 43 → 44 platform runbooks, 144 reference surfaces; capabilities → 131). **.81 — Gold Exemplar Library:** a new tenant-scoped `deliverable_exemplars` table (tables 223 → 224; sha256-deduped, cap 5 auto-graded per tenant+format, owner-marked exemplars never evicted) — deliverables graded ≥90 are captured fire-and-forget (fail-open) and injected as top-2 few-shot guidance into every future deliverable of the same format; the grading tool gains an optional content excerpt; 5 pipeline input hints updated; runtime-probed for store / fetch / tenant isolation / below-bar. **.82+sec — fourth 72h whole-app review (3 parallel architect passes, loop-until-clean ×4): 0 CRITICAL.** 2 HIGHs fixed in the Revenue Missions launch path: a silent rollback-catch removed in favor of a composite error, stale-'launching' claim recovery made reachable via a stale-claim gate, and the duplicate-send window closed by persisting the sequence id immediately after creation — before enrollment. 2 MEDIUMs fixed (reply-scan token no longer persisted in raw evidence; stale stats resynced), 3 deferred-accepted with documented rationale. +5 regression tests (mission guards 138/138). Gates: tsc 0, suite 150/150, seamtests green, wiring audit CLEAN; final architect pass PASS. |
-| **R125+137.77+sec → +137.79+sec** | 2026-07-23 | **A second 72h security sweep closes 2 HIGHs + 3 MEDIUMs on the Stripe paid-state gate and fulfillment tenancy, Revenue Missions lands its validation gate + per-tenant capital pool, and a third 72h whole-app review comes back 0 CRITICAL / 0 HIGH.** **.77+sec — 2 HIGHs:** the Stripe paid-state gate now sits at the TOP of the delivery-event handler — no fulfillment handler (setup fee, subscription activation, paid flips, delivery) can fire on an unpaid delayed-payment completion, with `async_payment_succeeded` re-entry and idempotent handlers making paid-event replay safe; the heartbeat delegate route gained strict Zod validation. **3 MEDIUMs:** audit fulfillment tenant identity fail-closed; a write-time SSRF assert on connector base URLs (HTTPS-only, no internal hosts/IP literals); paid-flow tenant derived from the env-configurable owner-tenant single source of truth. **.78 — Revenue
+| **R125+137.83 → +137.84+sec** | 2026-07-24 | **The platform starts watching the external threat landscape, pre-compaction handoffs become proactive, session memory injection gains tuning knobs, and a fifth 72h whole-app security review closes 1 HIGH kill-race in the Revenue Missions launch path with a final 0 CRITICAL pass.** **.83:** a $0 / no-LLM / no-DB weekly external threat-intel feed sha256-diffs two external AI-agent attack/research feeds against local state and keyword-maps NEW entries to the threat model's coverage classes — wired as advisory weekly-maintenance Pass 18 (YELLOW-never-RED, fail-open); pl

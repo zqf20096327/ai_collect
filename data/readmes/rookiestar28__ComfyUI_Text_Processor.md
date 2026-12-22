@@ -1,12 +1,54 @@
 # ComfyUI Text Processor
 
-An advanced automation toolkit with 22 production nodes for text processing, reusable storage, dynamic prompts, seed orchestration, image and mask workflows, composition, and export.
+An advanced automation toolkit with 23 production nodes for text processing, reusable storage, dynamic prompts, seed orchestration, image and mask workflows, composition, and export.
 
 ![Workflow Demo](./examples/advanced_text_filter.png)
 
 ---
 
 <details><summary><h2>Latest Updates - Click to expand</h2></summary>
+
+<details>
+
+<summary><strong>Advanced Image Loader added</strong></summary>
+
+- Added `Advanced Image Loader`, which loads one image from an uploaded file or
+  from base64 text, with the same formats, limits, and mask rules as
+  `Base64 to Image`.
+- Files are read only inside the ComfyUI input, output, and temp folders, and a
+  file replaced under the same name reloads on the next run.
+- A missing or invalid image never stops the workflow: the node prints one terminal
+  warning and outputs no image, or a black placeholder if you choose it.
+- Host tooltips now cover all 175 visible inputs across 23 nodes.
+
+</details>
+
+<details>
+
+<summary><strong>More image and mask nodes accept an empty input</strong></summary>
+
+- `Advanced Image Saver`, `Image Cropper`, `Image Concat Advanced`,
+  `Add Text to Image`, and `Save Mask` now skip an empty upstream image or mask by
+  default, print one terminal warning, and let the workflow continue.
+- The new `on_empty_image` option (`on_empty_mask` in `Save Mask`) can restore the
+  previous behavior: `error`, or `placeholder` in `Add Text to Image`, which
+  previously output a black image.
+- Saved workflows and API prompts load without changes.
+
+</details>
+
+<details>
+
+<summary><strong>Advanced Image Saver always saves in the output folder</strong></summary>
+
+- **Changed behavior:** `Advanced Image Saver` no longer writes to absolute paths
+  outside the ComfyUI output folder. A workflow that used one now saves to the
+  output folder itself, and the terminal says so.
+- To save to another folder or drive, start ComfyUI with `--output-directory`.
+- The former `allow_absolute_output_path` option is retired and ignored; saved
+  workflows keep their other values.
+
+</details>
 
 <details>
 
@@ -249,11 +291,11 @@ If you prefer terminal commands or don't use the Manager:
 
 ## Compatibility and host support
 
-* **Release requirements:** ComfyUI Text Processor 1.9.1 requires Python 3.10+ and ComfyUI Core 0.22.3+.
+* **Release requirements:** ComfyUI Text Processor 1.10.0 requires Python 3.10+ and ComfyUI Core 0.22.3+.
 * **Validated Desktop floor:** Desktop 0.9.4 with Core 0.22.3 and Frontend 1.43.18 is the oldest host combination covered by the compatibility contract.
 * **Compatibility evidence:** Core 0.29.0 / Frontend 1.49.1 is a historical contract snapshot. Offline source-derived regressions now distinguish the Desktop floor, Core 0.47.0 with its declared Frontend 1.60.3, and independent Frontend 1.61.11 sources observed on 2026-12-03, including the separate graph that Frontend 1.61 keeps for each open workflow. The 2026-10-29 observations (Core 0.43.0, Frontends 1.57.6 and 1.60.0) remain as historical fixtures. The Core and independent Frontend checkouts include commits after their version tags. These tests exercise local facades and the node pack; they do not certify execution on those host builds or change the minimum supported version.
 * **Node API posture:** Production nodes remain on V1 for compatibility. V3 migration is intentionally deferred until ComfyUI publishes a stable node API newer than the experimental `v0_0_2` contract.
-* **In-app guidance:** All 166 visible node inputs provide host tooltips, and 10 complex nodes also provide fallback Markdown help in ComfyUI's node-help surface.
+* **In-app guidance:** All 175 visible node inputs provide host tooltips, and 10 complex nodes also provide fallback Markdown help in ComfyUI's node-help surface.
 
 ---
 
@@ -636,7 +678,8 @@ A professional-grade image export node with advanced quality control and aesthet
   * Images scoring below `aesthetic_threshold` are filtered from the outputs.
 * **Flexible Output Path:**
   * Dynamic path parsing with time formatting (e.g., `[time(%Y-%m-%d)]` → `2025-12-25`).
-  * Relative paths are kept under ComfyUI output; absolute paths require the explicit `allow_absolute_output_path` opt-in.
+  * Files are always saved inside the ComfyUI output folder. Write a subfolder as a relative path; with an absolute path, the files go to the output folder itself and the terminal says so.
+  * To save to another folder or drive, start ComfyUI with `--output-directory`. The former `allow_absolute_output_path` option is retired and ignored; it stays only so that saved workflows keep their values.
   * Auto-create directories if they don't exist.
 * **Smart Filename Generation:**
   * Customizable `filename_prefix`, `filename_delimiter`, and `filename_number_padding`; path separators in the delimiter become `_` and characters that are invalid in filenames are removed.
@@ -658,8 +701,9 @@ A professional-grade image export node with advanced quality control and aesthet
   * WebP: Stores metadata in EXIF tags (Make/ImageDescription).
 * **Output Control:**
   * **Three Outputs**: `filtered_images` (IMAGE), `files` (paths), `scores` (aesthetic scores).
-  * Optional preview toggle for headless workflows. When saving to an absolute path outside ComfyUI output, the file is still returned in `files`, but ComfyUI previews are omitted because `/view` only serves host-managed output paths.
+  * Optional preview toggle for headless workflows.
   * Returns only images that pass aesthetic threshold for downstream nodes.
+* **Empty input:** `on_empty_image` set to `skip` (default) saves nothing and outputs no image when the upstream image is empty, with a terminal warning instead of stopping the workflow; `error` stops with an error.
 
 ### Image Cropper
 
@@ -669,6 +713,7 @@ A handy utility to crop images directly within your workflow.
 * **Mask-guided Centering:** Can use an optional mask to bias the crop center toward the masked subject.
 * **Optional Rescaling:** Can rescale the cropped result by longest side, shortest side, width, or height.
 * **Batch Processing:** Supports cropping for image batches; empty batches pass through, and crop and resize sizes never drop below one pixel.
+* **Empty input:** `on_empty_image` set to `skip` (default) outputs no image when the upstream image is empty, with a terminal warning instead of stopping the workflow; `error` stops with an error.
 
 ### Resize Image Advanced
 
@@ -683,14 +728,14 @@ Resize image batches with direct size controls, aspect-ratio target calculation,
 * **Multiple Alignment:** `round_to_multiple` keeps the final size divisible by a selected integer, covering the original KJ `divisible_by` behavior.
 * **Mask Alignment:** Optional `MASK` input is resized, cropped, or padded with the image and returned as an aligned mask.
 * **Workflow Helpers:** Returns `IMAGE`, final `width`, final `height`, and aligned `MASK` outputs.
-* **Empty input:** `on_empty_image` set to `skip` passes an empty upstream image on as no image, no mask and 0 x 0 with a terminal warning instead of stopping the workflow; `error` stops with an error.
+* **Empty input:** `on_empty_image` set to `skip` (default) passes an empty upstream image on as no image, no mask and 0 x 0 with a terminal warning instead of stopping the workflow; `error` stops with an error.
 
 ### Image and Mask IO
 
 Image and mask IO utilities for workflows that need to load batch images or persist mask data.
 
 * **Load Image Batch:** Loads one static `IMAGE` from a directory by `path` + relative `pattern`, with single, incremental, or seeded-random selection. When ComfyUI validation hooks are available, invalid folders, empty matches, unsafe patterns, and out-of-range fixed indexes are reported before execution. Registered as `LoadImageBatch`.
-* **Save Mask:** Writes masks to the ComfyUI output directory as PNG files, reports them to the ComfyUI preview UI, and returns the original `MASK` unchanged for downstream chaining.
+* **Save Mask:** Writes masks to the ComfyUI output directory as PNG files, reports them to the ComfyUI preview UI, and returns the original `MASK` unchanged for downstream chaining. With `on_empty_mask` set to `skip` (default), an empty upstream mask saves nothing and prints a terminal warning instead of stopping the workflow; `error` stops with an error.
 * **Load Mask:** Loads supported image files from the ComfyUI input directory and converts them to `MASK`.
 * **ComfyUI Integration:** Uses ComfyUI input/output path helpers when available.
 
@@ -703,7 +748,19 @@ Decodes base64 image text, with or without a `data:image/...;base64,` prefix, in
 * **Formats:** PNG, JPEG (including multi-picture JPEG, primary image only), WebP, GIF (first frame), BMP, and TIFF. EXIF orientation is applied, 16-bit images are normalized, and 32-bit integer or float images are refused.
 * **Mask:** Built from the alpha channel or palette transparency, `1` where transparent; all zeros when the image has no alpha.
 * **Never stops the workflow:** Empty or invalid input prints one warning in the terminal and returns `loaded = False` with a `status` code (`empty`, `invalid_base64`, `too_large`, `invalid_image`, `pixel_limit`, or `error`). The warning never contains the input text.
-* **`on_failure`:** `skip` (default) outputs no image and no mask, with `width` and `height` 0. Optional image inputs, such as the MiniMax H3 reference images, then behave as if nothing were connected, so a failed decode does not influence generation. `Resize Image Advanced` passes the empty image on when its `on_empty_image` is `skip`; most other nodes that require an image stop with an error. `placeholder` outputs a black 64 x 64 image and an empty mask that every node accepts, but a model treats the placeholder as a real image.
+* **`on_failure`:** `skip` (default) outputs no image and no mask, with `width` and `height` 0. Optional image inputs, such as the MiniMax H3 reference images, then behave as if nothing were connected, so a failed decode does not influence generation. The image nodes of this pack skip an empty image by default (`on_empty_image`, or `on_empty_mask` in `Save Mask`); nodes from other packs that require an image may stop with an error. `placeholder` outputs a black 64 x 64 image and an empty mask that every node accepts, but a model treats the placeholder as a real image.
+
+### Advanced Image Loader
+
+Loads one image from an uploaded file or from base64 text into `image`, `mask`, `width`, `height`, `loaded`, and `status` outputs. Registered as `TP_AdvancedImageLoader`. It decodes images exactly like `Base64 to Image`, with the same formats, limits, and mask rules.
+
+* **`input_mode`:** `upload` (default) loads the file selected in `image`; `base64` decodes `base64_text`. Both inputs stay visible, and the one that the mode does not use is ignored.
+* **`image`:** Lists the image files at the top level of the ComfyUI input folder. Use the upload button, drag and drop, or paste. A file name may include a subfolder, and a space plus `[output]` or `[temp]` at the end, such as `picture.png [output]`, selects that ComfyUI folder. Files outside the input, output, and temp folders are never read.
+* **Changed files:** Replacing a file under the same name reloads it on the next run.
+* **Never stops the workflow:** When no image can be loaded, the node prints one warning in the terminal and returns `loaded = False` with a `status` code (`empty`, `file_not_found`, `invalid_base64`, `too_large`, `invalid_image`, `pixel_limit`, or `error`). The warning never contains the file name or the text.
+* **`on_failure`:** `skip` (default) outputs no image and no mask, with `width` and `height` 0. `placeholder` outputs a black 64 x 64 image and an empty mask, which a model treats as a real image.
+* **API prompts:** The `image` key is always required, also in `base64` mode; use an empty string there.
+* **Animations:** Only the first frame is loaded.
 
 ### Image Concat Advanced
 
@@ -714,6 +771,7 @@ Concatenate images from a batch (or list) into a directional grid.
 * **Resize:** Each cell uses the first image size; other images are resized to fit while keeping aspect ratio.
 * **Blank Fill:** Incomplete final rows or columns are filled with blank cells.
 * **Output Channels:** Force `rgb` (default), `rgba`, or `auto`.
+* **Empty input:** `on_empty_image` set to `skip` (default) leaves empty upstream images out of the grid, and outputs no image when all of them are empty, with a terminal warning; `error` stops with an error.
 
 ### Add Text to Image
 
@@ -723,7 +781,8 @@ Renders text onto images with advanced formatting options.
 * **Flexible Placement:** Supports center/corner anchors, margins, text-box or full-width-strip backgrounds, and per-line spacing.
 * **Batch Support:** Can process image batches; text labels loop automatically if fewer than images.
 * **Font Fallbacks:** Handles missing stored font names by resolving compatible fonts from the current environment when possible.
-* **Compatibility:** Always outputs standard RGB images for downstream image/video nodes.
+* **Compatibility:** Outputs standard RGB images for downstream image/video nodes.
+* **Empty input:** `on_empty_image` set to `skip` (default) outputs no image when the upstream image is empty, with a terminal warning. `placeholder` restores the earlier black 64 x 64 image, which a model treats as a real image.
 
 #### Add Text to Image vs Core TextOverlay
 

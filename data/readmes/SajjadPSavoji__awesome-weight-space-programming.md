@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-826-blue)
+![Entries](https://img.shields.io/badge/entries-827-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,7 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-21** · [From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift](https://arxiv.org/abs/2612.31817) (Repairing behavior)
 - **2026-12-19** · [Awesome-Weight-Space-Programming](https://github.com/Troymzm/Awesome-Weight-Space-Programming) (Other Curated Lists)
 - **2026-12-18** · [gogoymh/wsp-cu-dm: Weight-Space Programming for Computer-Use Decision Models](https://github.com/gogoymh/wsp-cu-dm) (Other Domains)
 - **2026-12-18** · [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333) (RL control policies)
@@ -27,7 +28,6 @@
 - **2026-12-17** · [Weight Space Lab](https://github.com/yusufcakmak/weight-space-lab) (Repairing behavior)
 - **2026-12-17** · [MosesSymeonidis/from-code-to-weights](https://github.com/MosesSymeonidis/from-code-to-weights) (Writing networks from scratch)
 - **2026-12-16** · [noahclarkt/model-space-programming](https://github.com/noahclarkt/model-space-programming) (Tools, Harnesses and Agent Skills)
-- **2026-12-16** · [Initializing Kolmogorov-Arnold Networks by Weight-Space Programming](https://arxiv.org/abs/2612.23884) (Writing networks from scratch)
 
 ## 🧭 Milestones
 
@@ -40,8 +40,8 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (80)
-  - [Repairing behavior](#repairing-behavior) (59)
+- [💬 Language Models](#-language-models) (81)
+  - [Repairing behavior](#repairing-behavior) (60)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (3)
   - [Writing networks from scratch](#writing-networks-from-scratch) (14)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (4)
@@ -120,7 +120,12 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (59)</b></summary>
+<summary><b>Repairing behavior (60)</b></summary>
+
+- **[From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift](https://arxiv.org/abs/2612.31817)**  
+  Soheyl Massoudi, Nathan Corecco, Grégory Duthé, Mark Fuge · *Preprint* · 2026-12-19 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.31817)]  
+  Evaluates autonomous gradient-free weight-editing agents on 4B-27B LLMs for programmatic CAD generation. Agents correct LoRA fine-tuning drift but do not bootstrap new CAD skills. Their shared operator is formalized as Contrastive Covariance Filtering (CCF). On safety, CCF restores HEx-PHI alignment from 46.7% to 95.3%.
 
 - **[A more stable read-only agent: weight edit, system prompt and harness](https://github.com/Nicolepcx/read_only_agent_weight_space_programming)**  
   Nicolepcx · *GitHub* · 2026-12-15 · `💻 code / results`  
@@ -882,9 +887,4 @@
 - **[Weights & Caches: LLMs Can Program Tabular Foundation Models](https://arxiv.org/abs/2611.20174)**  
   Shi Bin Hoo, Magnus Buehler, Omar Swelam, Frank Hutter, et al. · *Preprint* · 2026-11-15 · `📝 preprint`  
   [[Paper](https://arxiv.org/abs/2611.20174)]  
-  GPT-6 Astra programs nanoTabPFN from zero weights, reaching mean ROC AUC 0.849 on 20 TabArena datasets versus 0.876 for the pretrained baseline. It also repairs a signed-product failure in TabPFN-3.5 with a 0.08% average relative error increase on TabArena-Lite, and writes KV-cache-editing programs that steer predictions.
-
-- **[wsp-yolo-eel: weight-space programming on a YOLO26n eel detector](https://github.com/mrtpk/wsp-yolo-eel)**  
-  mrtpk · *GitHub* · 2026-11-12 · `💻 code / results`  
-  [[Code](https://github.com/mrtpk/wsp-yolo-eel)] ![GitHub stars](https://img.shields.io/github/stars/mrtpk/wsp-yolo-eel?style=social)  
-  Weight-space programming study on a 3.06M-parameter YOLO26n-seg eel detector for infrared video, with Claude Code as the agent. On held-out video, fitness goes from 1.3346 (base) to 1.4004 after a merged head and WiSE-FT interpolation. About 81% of the gain comes from peak suppres
+  GPT-6 Astra programs nanoTabPFN from zero weights, reaching mean ROC AUC 0.849 on 20 TabArena datasets versus 0.876 for the pretrained baseline. It also repairs a signed-product failure in TabPFN-3.5 with a 0.08% average relative error increase on TabArena-Lite, and writes KV-cache-ed

@@ -4,17 +4,13 @@
   <img src="https://raw.githubusercontent.com/abcpeak/apps-and-sites-collection/refs/heads/main/assets/apps-and-sites-collection-banner.png" alt="GitHub repository showcasing 'Best Awesome Apps & Sites Collection' for Developers, Designers, Builders, Creators, Productivity Enthusiasts, and Everyday Users. The image displays a curated collection of apps and websites, organized across different platforms to improve productivity, creativity, and workflow efficiency" style="max-width: 100%;">
 </p>
 
-> 最佳最棒的APP与网站合集，最全面的应用和网站收集汇总，超赞软件和网站收集，最佳实用 App & 网站大全，优秀网站、网址导航、全球必看网站推荐，精选高质量很好用的软件及网址，跨平台 Cross-Platform、免费 Freeware、开源软件 FOSS(Free and Open Source Software)。强烈推荐收藏👉Best Awesome [🧩Apps & Sites Collection](https://github.com/abcpeak/apps-and-sites-collection)⭐资源收集整理的天花板，APP界的百科全书，网站界的维基百科！
+> 最佳最棒的APP与网站合集，最全面的应用和网站收集汇总，超赞软件和网站收集，最佳实用 App & 网站大全，优秀网站、网址导航、全球必看网站推荐，精选高质量很好用的软件及网址， Cross-Platform 跨平台软件、Freeware 免费软件、FOSS(Free and Open Source Software) 开源软件。强烈推荐收藏👉Best Awesome [🧩Apps & Sites Collection](https://github.com/abcpeak/apps-and-sites-collection)⭐资源收集整理的天花板，APP界的百科全书，网站界的维基百科！
 
-[![Telegram Chat](https://img.shields.io/badge/Telegram-交流群-blue.svg?logo=telegram)](https://t.me/+R4hLo3wy6VM1NWM9)
-
-Welcome to the **Curated List of Best Awesome Apps & Sites Collection**!
+Welcome to the **Curated List of Best Awesome [🧩Apps & Sites Collection](https://github.com/abcpeak/apps-and-sites-collection)**!
 
 Multi-platform: Web, Windows, Apple (iOS/iPhone, macOS/Mac, iPadOS/iPad, tvOS/Apple TV, watchOS/Apple Watch, visionOS/Apple Vision), Android (Android TV, Android Watch), Linux, ChromeOS. Extensions (Add-ons). Mobile and Desktop.
 
 Don't forget to show your appreciation by giving this repository a ⭐Star!
-
-Enjoy 🤩
 
 ---
 
@@ -234,7 +230,7 @@ Enjoy 🤩
 - ![GitHub Repo stars](https://img.shields.io/github/stars/voideditor/void) [Void](https://github.com/voideditor/void)
 - [JetBrains Rider](https://www.jetbrains.com/rider) .NET and game dev IDE
 - Online code editor 在线代码编辑器
-  - [Visual Studio Code for the Web](https://vscode.dev)
+  - [Visual Studio Code for the Web](https://vscode.dev) VS Code Web
   - [StackBlitz](https://stackblitz.com)
   - [CodePen](https://codepen.io)
   - [CodeSandbox](https://codesandbox.io)
@@ -962,6 +958,7 @@ Enjoy 🤩
 - ![GitHub Repo stars](https://img.shields.io/github/stars/MrsEWE44/musicDownload) [musicDownload](https://github.com/MrsEWE44/musicDownload) 音乐下载器
 - ![GitHub Repo stars](https://img.shields.io/github/stars/sonorahq/sonora) [Sonora](https://github.com/sonorahq/sonora) A native music streaming client, built with Rust and GPUI
 - ![GitHub Repo stars](https://img.shields.io/github/stars/unchihugo/FluentFlyout) [FluentFlyout](https://github.com/unchihugo/FluentFlyout) (Windows)
+- ![GitHub Repo stars](https://img.shields.io/github/stars/AfalpHy/sylvakru) [sylvakru](https://github.com/AfalpHy/sylvakru) built with Flutter
 
 - 🗃️Archived
   - [Moosync](https://github.com/Moosync/Moosync) (最后更新2024.12)
@@ -1238,13 +1235,15 @@ Enjoy 🤩
 5.AI Infrastructure（AI 基础设施）
 
 Vector Database（向量数据库）
-- [Faiss（Meta）](https://github.com/facebookresearch/faiss) 本地部署、免费、性能强；**不支持实时更新**，只能离线建索引。数据量小用 Faiss，不需服务器，不需付费，在自己电脑上就能跑
-- [Milvus（Zilliz）](https://github.com/milvus-io/milvus) 支持**实时插入 / 删除**、分布式、生态好、社区活跃
+- ![GitHub Repo stars](https://img.shields.io/github/stars/facebookresearch/faiss) [Faiss（Meta）](https://github.com/facebookresearch/faiss) 本地部署、免费、性能强；不支持实时更新，只能离线建索引。数据量小用 Faiss，不需服务器，不需付费，在自己电脑上就能跑
+- ![GitHub Repo stars](https://img.shields.io/github/stars/milvus-io/milvus) [Milvus（Zilliz）](https://github.com/milvus-io/milvus) 支持实时插入 / 删除、分布式、生态好、社区活跃
 - [Qdrant](https://github.com/qdrant/qdrant)
 - [Pinecone](https://www.pinecone.io/)
 - [Weaviate](https://github.com/weaviate/weaviate)
 企业级 RAG（检索增强生成）
 - [ragflow](https://github.com/infiniflow/ragflow) 检索增强生成引擎Retrieval-Augmented Generation (RAG) engine
+
+- ![GitHub Repo stars](https://img.shields.io/github/stars/wrong-nebula/sculta) [sculta](https://github.com/wrong-nebula/sculta) 给 AI 和开发者准备的无头 3D 建模引擎，对标 Blender 但只保留命令行和 MCP 接口 Built with Rust
 
 
 6.**其他AI工具与扩展**
@@ -1273,7 +1272,4 @@ Vector Database（向量数据库）
 - 🗃️Archived
   - ![GitHub Repo stars](https://img.shields.io/github/stars/mckaywrigley/chatbot-ui) [Chatbot UI](https://github.com/mckaywrigley/chatbot-ui)
   - ![GitHub Repo stars](https://img.shields.io/github/stars/lencx/ChatGPT) [ChatGPT Desktop Application](https://github.com/lencx/ChatGPT)
-  - ![GitHub Repo stars](https://img.shields.io/github/stars/LAION-AI/Open-Assistant) [Open-Assistant](https://github.com/LAION-AI/Open-Assistant) 2023
-  - ![GitHub Repo stars](https://img.shields.io/github/stars/togethercomputer/OpenChatKit) [OpenChatKit](https://github.com/togethercomputer/OpenChatKit) 前 OpenAI 的团队打造
-  - ![GitHub Repo stars](https://img.shields.io/github/stars/fuergaosi233/wechat-chatgpt) [wechat-chatgpt](https://github.com/fuergaosi233/wechat-chatgpt) ChatGPT On WeChat via wechaty
-  - ![GitHub Repo stars](https://img.shields.io/github
+  - ![GitHub Repo stars](https://img.shields.io/github/stars/LAION-AI/Open-Assistant) [Open-Assistant](https://github.com/LAI

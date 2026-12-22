@@ -9,8 +9,8 @@
 # my-claude
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Agents](https://img.shields.io/badge/agents-33-blue)
-![Skills](https://img.shields.io/badge/skills-106-purple)
+![Agents](https://img.shields.io/badge/agents-30-blue)
+![Skills](https://img.shields.io/badge/skills-50-purple)
 ![Rules](https://img.shields.io/badge/rules-48-orange)
 ![MCP Servers](https://img.shields.io/badge/MCP-3-green)
 ![Hooks](https://img.shields.io/badge/hooks-13-red)
@@ -18,7 +18,7 @@
 ![Workflows](https://img.shields.io/badge/workflows-2-blueviolet)
 
 **All-in-one agent harness for Claude Code.**
-**One plugin, 33 curated agents ready.**
+**One plugin, 30 curated agents ready.**
 
 Boss auto-discovers every agent, skill, and MCP tool at runtime,<br>
 then routes your task to the right specialist. No config files. No boilerplate.
@@ -83,19 +83,18 @@ as version-pinned CLIs, hosted MCP servers, or files vendored with attribution.
 | 1 | <img src="https://github.com/Yeachan-Heo.png?size=32" width="20" height="20" align="center"/> **[oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)** (OMC) — Yeachan Heo | 19 specialist agents (architect, debugger, code reviewer, security reviewer, …) that divide work by role, plus 13 orchestration skills — autopilot, ralph, team. Magic keywords like `autopilot:` activate automatic parallel execution. | Submodule `upstream/omc`, SHA-pinned (see [Bundled Upstream Versions](#bundled-upstream-versions)); `install.sh` installs `oh-my-claude-sisyphus` at the version in the submodule's `package.json`, or the newest published version below it while npm does not have that one yet. It never uses `@latest` and does not update a working `oh-my-claudecode@omc` plugin; `scripts/check-omc-plugin.sh` (run by `install.sh`) repairs one whose `dist/` is missing, and `--update` refreshes it on request. |
 | 2 | <img src="https://github.com/code-yeongyu.png?size=32" width="20" height="20" align="center"/> **[oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent)** (omo) — code-yeongyu | A multi-platform harness that routes across 8 providers (Claude, GPT, Gemini, …) by category and bridges to Claude Code via `claude-code-agent-loader` and `claude-code-plugin-loader`. Its 9 agents (Sisyphus, Atlas, Oracle, …) are adapted here as standalone `.md` files. | Not a submodule: the 9 agents live in `agents/omo/`; `install.sh` runs `npm i -g oh-my-opencode@3.17.3` for the `omo` CLI. |
 | 3 | <img src="https://github.com/forrestchang.png?size=32" width="20" height="20" align="center"/> **[andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)** — forrestchang | The 4 AI-coding behavioral guidelines — Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution — always active. | `install.sh` curls `CLAUDE.md` at the pinned SHA `aa4467f`, checksum-verifies it, and appends it to `~/.claude/CLAUDE.md`. No code vendored. |
-| 4 | <img src="https://github.com/affaan-m.png?size=32" width="20" height="20" align="center"/> **[everything-claude-code](https://github.com/affaan-m/everything-claude-code)** (ECC) — affaan-m | 278 skills + 67 agents + 94 commands + language rules upstream. my-claude installs a curated 61-skill subset (79 with the opt-in `web` lane) — stack patterns, AI/agent engineering, codebase tooling — plus 9 rule sets and slash commands like `/tdd`, `/plan`, `/code-review`, `/build-fix`. | Submodule `upstream/ecc`, SHA-pinned. |
+| 4 | <img src="https://github.com/affaan-m.png?size=32" width="20" height="20" align="center"/> **[everything-claude-code](https://github.com/affaan-m/everything-claude-code)** (ECC) — affaan-m | 278 skills + 67 agents + 94 commands + language rules upstream. my-claude installs a curated 14-skill subset (32 with the opt-in `web` lane) — stack patterns, AI/agent engineering, codebase tooling — plus 9 rule sets and slash commands like `/tdd`, `/plan`, `/code-review`, `/build-fix`. | Submodule `upstream/ecc`, SHA-pinned. |
 | 5 | <img src="https://www.anthropic.com/favicon.ico" width="20" height="20" align="center"/> **[anthropic/skills](https://github.com/anthropics/skills)** — Anthropic | Anthropic's own skill repository: PDF parsing, Word/Excel/PowerPoint manipulation, MCP server creation. | `install.sh` clones the repo into `~/.claude/skills`. Deliberately not manifest-tracked. |
-| 6 | <img src="https://github.com/garrytan.png?size=32" width="20" height="20" align="center"/> **[gstack](https://github.com/garrytan/gstack)** — garrytan | Garry Tan's sprint-process harness: 24 skills plus the `gstack` root router (25 total) — browser QA (`/qa`), scope-drift code review (`/review`), and the full Plan→Review→QA→Ship workflow (Boss P0 lane). Ships a compiled Playwright browser daemon for real-browser testing. | Submodule `upstream/gstack`, SHA-pinned; `install.sh` builds the browser runtime in `~/.gstack/runtime` from the same SHA and never turns on gstack auto-upgrade. |
+| 6 | <img src="https://github.com/garrytan.png?size=32" width="20" height="20" align="center"/> **[gstack](https://github.com/garrytan/gstack)** — garrytan | Garry Tan's sprint-process harness: 15 skills plus the `gstack` root router (16 total) — browser QA (`/qa`), scope-drift code review (`/review`), and the full Plan→Review→QA→Ship workflow (Boss P0 lane). Ships a compiled Playwright browser daemon for real-browser testing. | Submodule `upstream/gstack`, SHA-pinned; `install.sh` builds the browser runtime in `~/.gstack/runtime` from the same SHA and never turns on gstack auto-upgrade. |
 | 7 | <img src="https://github.com/obra.png?size=32" width="20" height="20" align="center"/> **[superpowers](https://github.com/obra/superpowers)** — Jesse Vincent | Jesse Vincent's dev-process library: 14 of its 15 skills — brainstorming, systematic debugging, TDD, plan writing and execution, code-review etiquette. `dispatching-parallel-agents` is excluded because Boss and Agent Teams already own that path. | Submodule `upstream/superpowers`, SHA-pinned. |
 | 8 | <img src="https://github.com/getagentseal.png?size=32" width="20" height="20" align="center"/> **[codeburn](https://github.com/getagentseal/codeburn)** — getagentseal | Local-first token and cost tracking over the session files Claude Code and Codex already write — no proxy, no API key, nothing leaves the machine. The usage-guard hooks install by default (`--no-codeburn-guard` opts out) with the hard cost cap disabled: it's estimated from the transcript at API list-price rates, so on a subscription plan a normal session reaches the $15 default in minutes and the guard would deny every further tool call. Edit `hardUSD` in `~/.config/codeburn/guard.json` to set a cap of your own. | `npm i -g codeburn@0.9.25`; `install.sh` also starts or reuses one shared cross-harness dashboard — see [Where to See Results](#where-to-see-results). MIT. |
 | 9 | <img src="https://github.com/oraios.png?size=32" width="20" height="20" align="center"/> **[serena](https://github.com/oraios/serena)** — oraios | A language server's symbol graph over MCP: `find_symbol`, `get_symbols_overview`, `find_referencing_symbols`, `replace_symbol_body`, `insert_after_symbol` — the tokens spent scale with the symbol, not the file. | `uv tool install -p 3.13 serena-agent==1.7.0`, registered as a user-scope stdio MCP server (`serena start-mcp-server --context claude-code --project-from-cwd`). The distributed package is GPL-3.0-or-later as a whole (PyPI's MIT classifier is inaccurate); used as an external server, never vendored. |
 | 10 | <img src="https://github.com/headroomlabs-ai.png?size=32" width="20" height="20" align="center"/> **[headroom](https://github.com/headroomlabs-ai/headroom)** — Headroom Labs | Tool-output compression: `headroom mcp serve` exposes `headroom_compress`, `headroom_retrieve`, and `headroom_stats`, so an oversized tool result never lands in the transcript whole. | `uv tool install --python 3.13 "headroom-ai[all]==0.40.0"`, registered as the `headroom` stdio MCP server; `install.sh` also starts or reuses the mutation-free persistent profile `agent-harness-shared`. Apache-2.0. |
-| 11 | <img src="https://github.com/tt-a1i.png?size=32" width="20" height="20" align="center"/> **[archify](https://github.com/tt-a1i/archify)** — tt-a1i | One agent skill that draws architecture, workflow, sequence, data-flow, and lifecycle diagrams as self-contained HTML — inline SVG, a dark/light theme toggle, a PNG/JPEG/WebP/SVG export menu, no runtime dependencies in the generated file. It also accepts pasted Mermaid as an input dialect. | Submodule `upstream/archify`, pinned at tag `v3.3.4`; `install.sh` copies the upstream `archify/` skill directory to `~/.claude/skills/archify`, so no `npx skills add` runs at install time. |
-| 12 | <img src="https://github.com/msitarzewski.png?size=32" width="20" height="20" align="center"/> **[agency-agents](https://github.com/msitarzewski/agency-agents)** — msitarzewski | 3 engineering agents with no equivalent elsewhere in the stack: AI Engineer, DevOps Automator, Multi-Agent Systems Architect. | Submodule removed 2026-07-27; the 3 agents were snapshotted into `agents/vendored/` on that date, each file carrying its upstream attribution header. MIT. |
-| 13 | <img src="https://github.com/ast-grep.png?size=32" width="20" height="20" align="center"/> **[ast-grep](https://github.com/ast-grep/ast-grep)** — ast-grep | Structural, AST-aware code search and rewrite, so agents match code shapes instead of regex. | `npm i -g @ast-grep/cli@0.45.3`. MIT. |
-| 14 | <img src="https://github.com/upstash.png?size=32" width="20" height="20" align="center"/> **[context7](https://github.com/upstash/context7)** — Upstash | Up-to-date, version-accurate library documentation, so an agent reads the real API instead of recalling one. | Hosted MCP server at `https://mcp.context7.com/mcp`, registered by `install.sh`. |
-| 15 | <img src="https://github.com/exa-labs.png?size=32" width="20" height="20" align="center"/> **[exa](https://github.com/exa-labs/exa-mcp-server)** — Exa Labs | Neural (semantic) web search for research that keyword search misses. | Hosted MCP server at `https://mcp.exa.ai/mcp`, registered by `install.sh`. |
-| 16 | <img src="https://github.com/grep-app.png?size=32" width="20" height="20" align="center"/> **[grep.app](https://github.com/grep-app)** — grep.app | Code search across public GitHub repositories, for finding how a pattern is used in the wild. | Hosted MCP server at `https://mcp.grep.app`, registered by `install.sh`. |
+| 11 | <img src="https://github.com/tt-a1i.png?size=32" width="20" height="20" align="center"/> **[archify](https://github.com/tt-a1i/archify)** — tt-a1i | One agent skill that draws architecture, workflow, sequence, data-flow, and lifecycle diagrams as self-contained HTML — inline SVG, a dark/light theme toggle, a PNG/JPEG/WebP/SVG export menu, no runtime dependencies in the generated file. It also accepts pasted Mermaid as an input dialect. | Submodule `upstream/archify`, pinned at tag `v3.4.0`; `install.sh` copies the upstream `archify/` skill directory to `~/.claude/skills/archify`, so no `npx skills add` runs at install time. |
+| 12 | <img src="https://github.com/ast-grep.png?size=32" width="20" height="20" align="center"/> **[ast-grep](https://github.com/ast-grep/ast-grep)** — ast-grep | Structural, AST-aware code search and rewrite, so agents match code shapes instead of regex. | `npm i -g @ast-grep/cli@0.45.3`. MIT. |
+| 13 | <img src="https://github.com/upstash.png?size=32" width="20" height="20" align="center"/> **[context7](https://github.com/upstash/context7)** — Upstash | Up-to-date, version-accurate library documentation, so an agent reads the real API instead of recalling one. | Hosted MCP server at `https://mcp.context7.com/mcp`, registered by `install.sh`. |
+| 14 | <img src="https://github.com/exa-labs.png?size=32" width="20" height="20" align="center"/> **[exa](https://github.com/exa-labs/exa-mcp-server)** — Exa Labs | Neural (semantic) web search for research that keyword search misses. | Hosted MCP server at `https://mcp.exa.ai/mcp`, registered by `install.sh`. |
+| 15 | <img src="https://github.com/grep-app.png?size=32" width="20" height="20" align="center"/> **[grep.app](https://github.com/grep-app)** — grep.app | Code search across public GitHub repositories, for finding how a pattern is used in the wild. | Hosted MCP server at `https://mcp.grep.app`, registered by `install.sh`. |
 
 ---
 
@@ -127,12 +126,12 @@ Boss is the meta-orchestrator at the core of my-claude. It never writes code —
 
 | Complexity | Model | Used For |
 |-----------|-------|----------|
-| Top-level orchestration | `claude-opus-5-5` | Boss |
-| Advisor group (read-only second opinions) | `claude-fable-5-1` | Oracle, Metis, Momus |
-| Academic writing review and polish | `claude-fable-5-1` | academic-english-editor |
-| Deep analysis, architecture | `claude-opus-5-5` | Sisyphus, Atlas, Hephaestus, Prometheus |
-| Standard implementation | `claude-sonnet-5` | Librarian, Multimodal-Looker, OMC specialists |
-| Quick lookup, exploration | `claude-haiku-4-5` | Lightweight OMC agents, simple advisory |
+| Top-level orchestration | `claude-opus-5-6` | Boss |
+| Advisor group (read-only second opinions) | `claude-fable-5-2` | Oracle, Metis, Momus |
+| Academic writing review and polish | `claude-fable-5-2` | academic-english-editor |
+| Deep analysis, architecture | `claude-opus-5-6` | Sisyphus, Atlas, Hephaestus, Prometheus |
+| Standard implementation | `claude-sonnet-5-6` | Librarian, Multimodal-Looker, OMC specialists |
+| Quick lookup, exploration | `claude-haiku-5-5` | Lightweight OMC agents, simple advisory |
 
 ### Effort Tiers
 
@@ -218,21 +217,22 @@ Inspect or correct it with `node ~/.claude/hooks/persona-rule.js adoption <cmd>`
 
 ### Learning loop (approved by you)
 
-Over time, Boss turns what you correct and what you keep adopting into rules and skills, but only the ones you approve. Detection runs without an LLM call; nothing is written to your rules or skills until you run `learn approve`.
+Boss turns the preferences you have already saved in Claude Code's own project memory into rules, but only the ones you approve. Nothing calls an LLM or the network, and nothing is written to your rules until you run `learn approve` or `learn promote`.
 
 | Piece | What it does |
 |-------|--------------|
-| **Review** (`hooks/learning-review.js`, SessionEnd) | Reads the session transcript and the adoption ledger, prints nothing, and queues suggestions. **Rule:** a message of yours, after Boss has replied at least once, that states a preference or correction: English `don't …`, `never …`, `always …` at the start of a sentence, or `stop doing`, `from now on`, `instead of` anywhere; Korean `~지 마`, `~지 말고`, `다음부터` anywhere, or `항상` / `앞으로` / `대신` / `말고` with an imperative ending (`…해줘`, `…써`). It skips questions, code blocks, inline code, quoted lines, slash commands, notifications, and messages over 1,500 characters. It queues at most 2 per session, `always`/`앞으로`-style phrasing first, and records the agent or skill that ran just before. **Skill:** an ordered chain of 2–4 agents/skills you accepted back to back in 3 or more sessions within 30 days (a reject in between breaks the chain) |
-| **Queue** | Suggestions are deduped by kind plus normalized text or steps. A key you approved or dismissed is never suggested again. At most 5 are pending: new ones beyond that are refused, and each refusal is audited as `cap_refused` |
+| **Review** (`hooks/learning-review.js`, SessionEnd) | Prints nothing. Scans `~/.claude/projects/*/memory/*.md` (not `MEMORY.md`) for memory files whose `type` is `user` or `feedback`, at the top level or under `metadata:`; `reference` and `project` memories are ignored. Files over 64 KB are skipped, and a symlink that leads outside the projects root is never followed. Each file becomes a rule candidate: its `description` (else its first body line), keyed `memory:<project dir>/<file>`. The same preference saved in several projects is grouped into one candidate: name and description are reduced to tokens (Latin words lowercased, plural `s` dropped, Korean split into character pairs, and report/reply/answer and Korean/한국어 folded to one token each); two files match when their names share 2+ tokens at Jaccard 0.6 or more, or their full sets at 0.5 or more, and a file joins a group only if it matches every member and comes from a different project. A missed duplicate is preferred to merging two different rules. Candidates found in 2+ projects come first, then newest first, and the shown text says how many projects they came from. It also records when an approved learned skill was used |
+| **Queue** | At most 5 suggestions are pending. A memory file that already belongs to an approved or dismissed suggestion is never suggested again, even after you edit it. Memory files stay on disk, so when the queue is full nothing is refused or audited: the rest come back when a slot frees up |
 | **Surfacing** (`hooks/session-start.sh`) | Adds at most two `[Learn] <id>: <kind> — <text>. Approve: … learn approve <id> / dismiss: … learn dismiss <id>` lines. Boss asks you about them, at most 2 per session (boss.md Phase 0 Step 4b) |
-| **Approval** | A rule goes to `~/.claude/rules/user/learned-<slug>.md`, which has no `paths` frontmatter, so it loads in every session, with your original sentence quoted (`--as "<English rule>"` adds an imperative English line). A skill goes to `~/.claude/skills/learned-<slug>/SKILL.md`: an ordered procedure whose description names its intent, so the registry routes it. Both paths are user-owned: `install.sh` never lists them in its manifest and never deletes them. At most 20 learned items can be live; approving beyond that is refused until you curate or roll back |
-| **Curator** (`learn curate`, also silently once every 7 days at SessionStart) | Ages items by **last use** only (a `Skill` call of the learned skill, the same correction repeated, a ledger event, or an edit to the file) and never by how often they are used: 30 days unused → `stale`, 90 days → `archived` (moved to `~/.config/agent-harness/learned-archive/`, never deleted). Pinned items are exempt |
+| **Approval** | A rule goes to `~/.claude/rules/user/learned-<slug>.md`, which has no `paths` frontmatter, so it loads in every session, with the original description quoted (`--as "<English rule>"` adds an imperative line). `install.sh` never lists these files in its manifest and never deletes them. At most 20 learned items can be live; approving beyond that is refused until you roll one back |
+| **Sharing** | An approved rule is recorded in `learning-items.json` with `targets: ["claude","codex"]`, `text` (the final sentence) and `source_text` (the original description). Both harnesses mirror each other's rules into their own user-owned rules folder (`learn sync`, also run at every SessionStart). Rolling back or archiving it on one side moves the other side's copy to the learned archive on its next sync. A file with the same name that you wrote yourself is never touched, and an item counts once toward the 20 |
+| **Curator** (`learn curate`, also silently once every 7 days at SessionStart) | Rules never become stale or archived: a rule that was stale goes back to active. Learned skills written by hand (for example with `oh-my-claudecode:skillify`) keep the age-by-last-use rule: 30 days unused → `stale`, 90 days → `archived` (moved to `~/.config/agent-harness/learned-archive/`, never deleted). Pinned items are exempt |
 
-State lives next to the adoption store in `~/.config/agent-harness/`: `learning-suggestions.jsonl` (id, kind, status `pending|approved|dismissed`, key, created_at, and the text or steps), `learning-items.json` (approved items, their status, pin, and last use), `learning-audit.jsonl` (one row per mutation, ids `A1`, `A2`, …, with before/after state and paths), and `learned-archive/`.
+State lives next to the adoption store in `~/.config/agent-harness/`: `learning-suggestions.jsonl` (id, status `pending|approved|dismissed`, key, created_at, text, and the memory files), `learning-items.json` (approved items, their status, pin, last use, and for rules the sharing fields), `learning-audit.jsonl` (one row per mutation, ids `A1`, `A2`, …, with before/after state and paths), and `learned-archive/`. Memory files are only read, never changed.
 
-Commands: `node ~/.claude/hooks/persona-rule.js learn <cmd>`: `list`, `show <id|slug>`, `approve <id> [--as "<rule>"]`, `dismiss <id>`, `pin <slug>`, `unpin <slug>`, `curate [--dry-run]`, `rollback <audit-id>`. Rollback undoes one mutation: an approval moves the file to the archive and puts the suggestion back to pending; an archive moves the file back; a dismiss, pin, or status change is reversed. It refuses when a later mutation changed the same item.
+Commands: `node ~/.claude/hooks/persona-rule.js learn <cmd>`: `list`, `show <id|slug>`, `candidates` (every undecided memory candidate with its files, queued or not), `promote <project/file> [<project/file> ...] --as "<rule>"` (approve one rule made from one or more memory files in one step), `skip <project/file> ...` (mark memory files decided, never suggested), `approve <id> [--as "<rule>"]`, `dismiss <id>`, `pin <slug>`, `unpin <slug>`, `curate [--dry-run]`, `sync`, `rollback <audit-id>`. Rollback undoes one mutation: an approval or promote moves the file to the archive and puts the suggestion back to pending (or removes the promote row); a skip makes its files undecided again; a dismiss, pin, or status change is reversed. It refuses when a later mutation changed the same item.
 
-**How this differs from Hermes Agent:** the design follows NousResearch/hermes-agent. A background review looks for your corrections, a curator ages agent-created skills by last use and not by popularity, suggestions go pending → accepted/dismissed with at most 5 pending, every mutation is ledgered and can be rolled back, and size caps refuse writes instead of evicting. The difference is that Hermes rewrites its skills and memory on its own, while here nothing reaches your rules or skills without your explicit `learn approve`.
+**How this differs from Hermes Agent:** the design follows NousResearch/hermes-agent. Candidates come from memory you already keep and not from pattern matching on your messages, rules do not age out because a rule that works is never corrected again, suggestions go pending → accepted/dismissed with at most 5 pending, every mutation is ledgered and can be rolled back, and size caps refuse writes instead of evicting. The difference is that Hermes rewrites its skills and memory on its own, while here nothing reaches your rules without your explicit `learn approve` or `learn promote`, and skills are drafted by hand, not detected.
 
 ---
 
@@ -240,8 +240,8 @@ Commands: `node ~/.claude/hooks/persona-rule.js learn <cmd>`: `list`, `show <id|
 
 | Category | Count | Source |
 |----------|------:|--------|
-| **Agents** (always loaded) | 33 | Core 2 + OMO 9 + OMC 19 + Vendored 3 |
-| **Skills** | 106 | ECC 61 · gstack 25 · Superpowers 14 · Core 5 · Archify 1. ECC's 18-skill `web` lane is opt-in (`--skills=web`); OMC's 13 come from the OMC plugin and are never copied |
+| **Agents** (always loaded) | 30 | Core 2 + OMO 9 + OMC 19 |
+| **Skills** | 50 | ECC 14 · gstack 16 · Superpowers 14 · Core 5 · Archify 1. ECC's 18-skill `web` lane is opt-in (`--skills=web`); OMC's 13 come from the OMC plugin and are never copied |
 | **Rules** | 48 files / 9 sets | ECC 46 (3 common files + 8 language dirs) + Core 2 |
 | **MCP Servers** | 3 | Context7, Exa, grep.app |
 | **Hooks** | 13 scripts / 7 events | Delegation guard, telemetry, verification, vault, context budget |
@@ -253,7 +253,7 @@ Commands: `node ~/.claude/hooks/persona-rule.js learn <cmd>`: `list`, `show <id|
 Every agent, skill, and rule above is allowlisted in [`scripts/skill-allowlists.sh`](./scripts/skill-allowlists.sh) and tracked in the install manifest. Anthropic's official document skills (pdf, docx, …) are cloned separately from github.com/anthropics/skills into `~/.claude/skills` and are deliberately not manifest-tracked.
 
 <details>
-<summary><strong>Specialist Agents — 33 across 4 tiers</strong></summary>
+<summary><strong>Specialist Agents — 30 across 3 tiers</strong></summary>
 
 Per-agent models are in [Model Routing](#model-routing); where each source comes from is in [Open-Source Tools Used](#open-source-tools-used).
 
@@ -289,19 +289,16 @@ Per-agent models are in [Model Routing](#model-routing); where each source comes
 | tracer | omc | Execution tracing and analysis | oh-my-claudecode |
 | verifier | omc | Final verification | oh-my-claudecode |
 | writer | omc | Content and documentation | oh-my-claudecode |
-| AI Engineer | vendored | AI/ML engineering, model integration, data pipelines | agency-agents (vendored) |
-| DevOps Automator | vendored | Infrastructure automation, CI/CD, cloud operations | agency-agents (vendored) |
-| Multi-Agent Systems Architect | vendored | Agent topology, context management, failure recovery | agency-agents (vendored) |
 
 </details>
 
 <details>
-<summary><strong>Skills — 107 from 5 sources</strong></summary>
+<summary><strong>Skills — 50 from 5 sources</strong></summary>
 
 | Source | Count | Key Skills |
 |--------|------:|------------|
-| [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | 61 | coding-standards, fastapi-patterns, agent-architecture-audit, springboot-patterns, kubernetes-patterns |
-| [gstack](https://github.com/garrytan/gstack) | 25 | /qa, /review, /gstack-ship, /office-hours |
+| [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | 14 | coding-standards, api-design, security-scan, hexagonal-architecture, documentation-lookup |
+| [gstack](https://github.com/garrytan/gstack) | 16 | /qa, /review, /gstack-ship, /land-and-deploy |
 | [superpowers](https://github.com/obra/superpowers) | 14 | brainstorming, systematic-debugging, test-driven-development, writing-plans |
 | [my-claude Core](https://github.com/sehoon787/my-claude) | 5 | academic-english-polish, boss-advanced, boss-briefing, briefing-vault, gstack-sprint |
 | [archify](https://github.com/tt-a1i/archify) | 1 | archify |
@@ -453,9 +450,9 @@ Features built specifically for this project, beyond what upstream sources provi
 |---------|-------------|
 | **Boss Meta-Orchestrator** | Dynamic capability discovery → intent classification → 5-priority routing → delegation → verification |
 | **3-Phase Sprint** | Design (interactive) → Execute (autonomous via ralph) → Review (interactive vs the plan) |
-| **Agent Tier Priority** | core > omo > omc > vendored deduplication. Most specialized agent wins. |
-| **Lane Ownership** | Orchestration → OMC, dev process → superpowers, ship/QA/deploy/security → gstack (Boss P0), language and stack knowledge → ECC, AI and domain work → vendored agents |
-| **Curated Allowlists** | `scripts/skill-allowlists.sh` is the single source of truth — 107 skills, 3 always-on common rules and 8 path-scoped language rule sets survive from thousands upstream, so nothing unlisted ever reaches a session's context |
+| **Agent Tier Priority** | core > omo > omc deduplication. Most specialized agent wins. |
+| **Lane Ownership** | Orchestration → OMC, dev process → superpowers, ship/QA/deploy/security → gstack (Boss P0), language and stack knowledge → ECC |
+| **Curated Allowlists** | `scripts/skill-allowlists.sh` is the single source of truth — 50 skills, 3 always-on common rules and 8 path-scoped language rule sets survive from thousands upstream, so nothing unlisted ever reaches a session's context |
 | **Briefing Vault** | Obsidian-compatible `.briefing/` directory with sessions, decisions, learnings, references |
 | **Agent Telemetry** | PostToolUse hook logs agent usage to `agent-usage.jsonl` |
 | **No-op Sync Skip** | Upstream sync stages the submodule bumps and `SOURCES.json` pins, then opens a PR only when that staged diff is non-empty |
@@ -469,11 +466,11 @@ Linked via git submodules. Pinned commits are tracked natively by `.gitmodules` 
 
 | Source | SHA | Date | Diff |
 |--------|-----|------|------|
-| [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `4adeee6` | 2026-11-22 | [compare](https://github.com/affaan-m/everything-claude-code/compare/4adeee6...HEAD) |
-| [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | `a1ae209` | 2026-12-03 | [compare](https://github.com/Yeachan-Heo/oh-my-claudecode/compare/a1ae209...HEAD) |
-| [gstack](https://github.com/garrytan/gstack) | `3d43552` | 2026-12-03 | [compare](https://github.com/garrytan/gstack/compare/3d43552...HEAD) |
-| [superpowers](https://github.com/obra/superpowers) | `22f0b46` | 2026-11-13 | [compare](https://github.com/obra/superpowers/compare/22f0b46...HEAD) |
-| [archify](https://github.com/tt-a1i/archify) | `0bca221` (`v3.3.4`) | 2026-12-01 | [compare](https://github.com/tt-a1i/archify/compare/0bca221...HEAD) |
+| [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `2cf567c` | 2026-12-22 | [compare](https://github.com/affaan-m/everything-claude-code/compare/2cf567c...HEAD) |
+| [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | `f4b71cb` | 2026-12-22 | [compare](https://github.com/Yeachan-Heo/oh-my-claudecode/compare/f4b71cb...HEAD) |
+| [gstack](https://github.com/garrytan/gstack) | `5f8995c` | 2026-12-22 | [compare](https://github.com/garrytan/gstack/compare/5f8995c...HEAD) |
+| [superpowers](https://github.com/obra/superpowers) | `522986d` | 2026-12-22 | [compare](https://github.com/obra/superpowers/compare/522986d...HEAD) |
+| [archify](https://github.com/tt-a1i/archify) | `50e924b` (`v3.4.0`) | 2026-12-22 | [compare](https://github.com/tt-a1i/archify/compare/50e924b...HEAD) |
 
 ---
 

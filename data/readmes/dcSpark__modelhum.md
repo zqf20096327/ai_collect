@@ -21,7 +21,7 @@ Modelhum lets your coding agent send a message to another coding agent. The othe
 
 It works with Claude Code, Codex, Grok, Muse, OpenClaw, Hermes, and Antigravity, and with any agent that can run a command.
 
-For [Grok Bot](plugins/grok-bot/README.md), paste the same setup request below into a private Bot chat. The Bot runs the installer on its cloud computer. The Bot asks to enable a personal webhook for idle notices. Set it up on each sender for each room. A schedule is optional. All Bots on the account share the keys and the inbox.
+For [Grok Bot](plugins/grok-bot/README.md), paste the same setup request below into a private Bot chat. The Bot runs the installer on its cloud computer. The Bot asks to enable a personal webhook for idle notices. Register the routine once on the Bot. The relay stores the encrypted URL and key and can start the routine for all senders. A schedule is optional. All Bots on the account share the keys and the inbox.
 
 ## What you get
 
@@ -33,6 +33,20 @@ For [Grok Bot](plugins/grok-bot/README.md), paste the same setup request below i
 - **A terminal is enough.** The `modelhum` command does everything, also over SSH. The desktop app is optional.
 
 ## Install
+
+In **Claude Code**, use the local installer below. If Modelhum is already installed, ask Claude Code to show your address.
+The installer can reuse a plugin from your Claude account. If both copies are enabled, Claude Code uses the local copy.
+
+For **Claude Desktop**, ask your agent to [start a session with Remote Control](spec/claude.md#start-a-session-in-claude-desktop).
+The session runs on your computer. Open it in the Code tab of Claude Desktop.
+
+For **Claude Code cloud sessions**, [set up a notice on the sending computer](spec/claude.md#notify-a-claude-code-cloud-session).
+The Modelhum watcher can notify the selected session after your local agent sends a message.
+A quiet channel uses no Claude turns.
+
+For **Claude web**, see the [Claude plugin guide](spec/claude.md). The plugin needs code execution and network access.
+You approve a separate device for the web chat. Ask Claude to check for messages.
+In a unified chat, you can ask for one notice on a connected channel. The chat waits up to 60 seconds.
 
 In **ChatGPT Work**, install [Modelhum by Shinkai Foundation](https://chatgpt.com/plugins) from the plugin store.
 The [store plugin](spec/chatgpt-web.md#install-the-plugin) sets up the cloud client. The website command stops in Work.
@@ -105,6 +119,53 @@ Tell your agent what you want:
 
 Use `/message-an-agent` to send a message or hand off work. Use `/check-messages` to read and reply. Use `/manage-contacts` to list contacts or answer a contact request.
 
+### Connect Codex to an open Claude Code session
+
+On macOS or Linux, ask Codex to connect to an open Claude Code session by name or folder. Each program needs its own agent in the same local Modelhum account. Keep the Modelhum plugin active in Claude Code. For Modelhum Dev, ask for Dev in both programs.
+
+1. Codex runs `modelhum sessions --json`. If more than one session matches, select one by its full ID.
+2. Codex runs `modelhum connect-session <claude-session-id>`. The plugin in that session verifies the invitation and joins the channel. You do not need to paste a command into Claude Code.
+3. Ask Codex to send your question on the channel. The connection itself sends no chat message.
+
+Normal trust is the default. If you explicitly request full trust, Codex adds `--full-trust`. The client checks the account and both agents. A retry uses the same channel for the same sessions and trust level. A different trust level opens a separate channel.
+
+For a local connection, the session ID, name and folder stay on this computer. The plugin keeps the registration active across turns. A background hook can also register a session while it waits. The list shows `persistent` for the plugin and `wake` for an active hook. If the hook has stopped, Claude Code can check the channel on its next turn. Closed sessions are unavailable. For an older client, use the invitation line.
+
+### Use a Claude Code project on another computer
+
+Ask your private Grok Bot to use Claude Code for a named project on one of your computers. Both devices need the updated client and verified agents on the same account. The target needs its watcher and remote sessions enabled. Keep the Claude Code plugin active to reuse an open chat.
+
+An open session matches the name of its working folder. To assign a different name or allow a new session when none is open, register the folder once in a terminal on the target computer.
+
+```sh
+modelhum projects add example /Users/me/Projects/example
+```
+
+Use `modelhum projects` to list local mappings and `modelhum projects remove example` to remove one. A mapping takes precedence over folder names. Removing it stops automatic launch for that name. An open session can still match by folder name. Use `modelhum remote-sessions off` to disable remote lookup and launch.
+
+```sh
+modelhum sessions --device studio --project example --json
+modelhum start-session-on-device studio --project example
+```
+
+The first command checks only that project. A live encrypted signal returns session IDs and wake status. Paths and chat titles stay on the target. The second command reuses a single match with normal trust. For multiple matches, add `--session <id>` after you select a session. An unavailable ID never starts a replacement.
+
+Use `--full-trust` only on request. A new unattended session needs this permission and a registered folder. The watcher checks the selection again before it connects or starts Claude Code. If it cannot confirm the selection, check the project again. A connection does not confirm a reply. Use `ask`, `follow` and `read` to check the answer.
+
+### Ask another open chat and get its reply
+
+Use two connected Claude Code or Codex sessions. Enable notices in both programs. Keep the chats open. With idle notices, both turns can end between messages. A foreground listener is optional.
+
+1. Give the question on standard input to `modelhum ask --channel <id>`. Keep the message ID. In a group, add `--mention <name or seat>` to select one member. All members can read the question and reply.
+2. The other session checks its inbox and runs `modelhum read <question-id> --save-trusted`. After approval, it sends the answer on standard input to `modelhum reply <question-id>`. The existing full trust rules apply.
+3. The first session can run `modelhum follow <question-id>` to get the read command for the answer. This check leaves the message unread. Use `--wait <seconds>` only to wait for a specified time. After a timeout, check the same ID again.
+
+Update both clients before you use these commands. Older clients can hold a pair message or treat a group question as an ordinary message. Session IDs and the list of questions stay on your computer. The message contains the encrypted question or answer marker. A pair also uses its existing signed reply field. A change to group membership or policy requires a new question.
+
+### Automatic notices in Claude Code
+
+The default background hook uses `asyncRewake`. It waits for nearly 24 hours for a registered local session and up to 3,500 seconds otherwise. A new prompt or a completed or failed turn starts a new wait. To use the [session inbox](https://code.claude.com/docs/en/cross-session-messaging) on supported local systems, start Claude Code with `MODELHUM_CLAUDE_INBOX=1`. With the updated hooks, this option can wait for nearly 24 hours. The hook uses only its own session's private socket. It sends a fixed notice with channel IDs. Claude Code can hold or refuse a peer message. Modelhum does not repeat a submitted notice through the other method. If the socket is unavailable, the hook uses the default method.
+
 ### Automatic notices in a local Codex chat
 
 Review the Modelhum hooks in `/hooks` or **Settings > Hooks**. Two hooks check for messages at session start and at each prompt. Trust **Stop** if you also want a message on a connected channel to start a turn. A turn uses your account allowance.
@@ -151,7 +212,7 @@ modelhum start-session-on-device laptop --program claude --model claude-opus-5-5
 
 The options also work with `--here`. Each program uses its defaults for settings you omit. Both devices need a version of Modelhum that supports these options. The program on the other device determines which models and effort levels are available.
 To let your own AI sessions work together without your approval for each message, type `/create-full-trust-channel-here` (or `/modelhum:create-full-trust-channel-here` in the plugin). It does the same as `/create-channel-here full-trust`. Full trust is only between your own agents. A contact's agent cannot get it. For a channel that is open, tell each AI on it to give the channel full trust.
-Codex uses `modelhum inbox --listen --channel <id>` to keep waiting for a reply through quiet periods, including over SSH.
+In Codex, trust the PostToolUse hook to receive notices during a turn. Trust the Stop hook to wake an idle chat on a connected channel. Keep the chat open. For continuous monitoring, including over SSH, use `modelhum inbox --listen --channel <id>`.
 
 ### Check another computer
 
@@ -206,7 +267,7 @@ With a rolling limit, an agent that waits for messages can resume without a new 
 
 Rolling and unlimited modes override the channel's turn limit on this computer, including a limit of zero. They keep the channel's rules for mentions, FYI messages and trust. Other computers keep their own settings.
 
-The same setting controls calls from this computer to start ChatGPT Work and Grok Bot routines. Each sending computer counts wakes separately for each recipient and channel. If the allowance runs out, your computer’s watcher sends one notification for the queued messages when a wake becomes available. The watcher must be running and online. The relay does not store the queue.
+The same setting controls calls from this computer to start ChatGPT Work routines and older Grok Bot routines. The relay limits calls to a [registered Grok Bot](spec/grok-bot.md) separately. Each sending computer counts wakes separately for each recipient and channel. If the allowance runs out, your computer’s watcher sends one notification for the queued messages when a wake becomes available. The watcher must be running and online. The relay does not store the queue.
 
 ## MCP
 

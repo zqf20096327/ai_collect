@@ -245,6 +245,13 @@ project) and **Not this**, which is remembered. Bots keep each project's stage f
 (`hermit_project` with `stage`), and one closed in its source is suggested for archiving. A project's page has
 an area and stage menu.
 
+**Found in your chats:** choose which bots' chats may be read (the offer on Projects, or **Settings → Features → Find
+projects**), and once a day Sonnet, through Hermes, reads the last 45 days of them and their cards for efforts that
+run across chats, whether or not they have a record anywhere. It's off until you choose, and it only suggests: a new
+project with where it was said, or a merge of two you have that look the same. Every project in every area is compared
+first, with archived ones and ones you turned down, so what belongs to a project you have joins it instead. A project
+you add starts with its cards, what done looks like, and **In your chats**, the lines that led to it.
+
 Project and area pages open with **Waiting on you**: the real cards, full size, one at a time, swiped
 sideways with a count ("2 of 7"). A draft can be edited and sent, a choice answered, right there. A card from one
 of a bot's routine chats runs through the Mac for that chat, as a card helper, and the bot hears how it went;
@@ -288,10 +295,11 @@ the draft has a [gap] for you to fill. With prepared work on, the waiting ones a
 
 **Source of truth:** an area can name where its projects' truth is kept, such as **Notion CRM**, and the bot that
 reads it (**Read by**, in the area editor). Then a project's stage, dates and next step are copied from its row
-there and never guessed: the page leads with the row (tap to open it), with when it was read. The bot reads the
-rows out of sight every six hours by day, and when you open a page whose row is older. Stage can't be set in the
-app there; it changes in the row. When newer mail or cards show the row is out of date (a demo booked, a reply
-in), the page shows **Notion CRM is behind** with the old and new values, and with prepared work on, the bot that
+there and never guessed: the page leads with the row (**Open** goes to it), with when it was read. The bot reads the
+rows out of sight every six hours by day, and when you open a page whose row is older. **Update**, or pulling the
+page down, reads the row, the area's connectors and the mail again right then. Tap a field to change it: the bot
+changes the row and reads it back, and only then does the page show it. When newer mail or cards show the row is out of date (a demo booked, a reply
+in), the page shows **Notion CRM is behind** with the old and new values and **Update**, **Edit** or **Not this**, and with prepared work on, the bot that
 keeps the record prepares each change as a card to approve; after you approve, it reads the row again.
 
 An area opens as one drawer: a project inside it opens in place with **‹ Area** to go back, never another drawer
@@ -301,8 +309,8 @@ A project's page leads with what it's for: **Information** (facts), **Decisions*
 **Actions** (yours, theirs and the bots'), each with chips for the mail or card it rests on. The Mac writes it
 from the project's cards and its people's recent mail, with mail as the record of what happened, so a video
 a card asked for doesn't stay "owed" once you've sent it. An item that can't be tied to evidence isn't shown.
-Mail you're only copied on never waits, and a notice gives way to newer mail in its thread. Hold an item and
-choose **This is wrong** to remove it; the Mac keeps count. Separately, every few minutes the
+Mail you're only copied on never waits, and a notice gives way to newer mail in its thread. The dots
+beside an item mark it **Done** or **This is wrong**; the next brief knows, and the Mac keeps count. Separately, every few minutes the
 Mac checks waiting cards against Gmail: a "wrote back" card you've replied to, or a draft you've sent, stops
 waiting everywhere.
 
@@ -312,7 +320,11 @@ Turn on **Settings → Features → Projects** and Home gets a **Chats | Project
 every project: Focus first in your order, then Active, with Quiet and Archived folded away. Each row shows
 the bots involved, its cards and Kanban tasks, and a red count for what waits on you. Swipe right to focus,
 left to quiet or archive, and long-press to rename, merge into another, move within Focus or forget one
-(its cards stay in their chats). **New project** starts one yourself. Projects come from the subjects bots
+(its cards stay in their chats). **New project**, there or under **+**, starts one yourself: write
+two words or a whole brief. If you already have it, you're offered that one first. Otherwise its page opens and fills in:
+the chats you chose for finding projects are read, then a bot looks through the mail, calendar, files and connectors it
+can reach, attaching what it finds and changing nothing. **Only you know** then asks at most three things it couldn't
+find. Accepting a suggestion sets its page up the same way. A project without a record can have a due date of its own. Projects come from the subjects bots
 put on cards, and each project you shape is mirrored into the Hermes Projects of the bots working on it, so
 it shows in Hermes Desktop and a Kanban board can be bound to it. Hermit never moves a chat into a project.
 Kanban tasks whose tenant is the project's name show on its page.
@@ -1179,7 +1191,7 @@ copy inside the installed plugin, not this working tree, so a change here is liv
 | `POST /tidings/refresh` | Any key | Look now |
 | `POST /tidings/context` | Any key | A device's Calendar and Reminders lines, for sources that are on |
 | `POST /tidings/rate`, `/tidings/close` | Any key | A thumb with an optional note, and marking a card done or dismissed |
-| `GET /projects`, `POST /projects` | Any key | Every project with its counts; shape one by name: `state` (focus, active, quiet, archived), `order`, `rename`, `merge_into`, `forget`. Empty or refused while Projects is off |
+| `GET /projects`, `POST /projects` | Any key | Every project with its counts; shape one by name: `state` (focus, active, quiet, archived), `order`, `rename`, `merge_into`, `forget`. `finder` (`on`, `bots`, `look`) sets whose chats are read to find projects. `new_project` (`text`, `area`, `anyway`) makes one from a brief and answers `made`, or `match` for one that exists. Empty or refused while Projects is off |
 | `GET /subject?name=` | Any key | Everything about one subject: cards naming it in any bot's chats, whether each still waits, and Tidings cards. Empty while Subjects is off |
 | `POST /presence` | Any key | Say a chat is on screen, so its pushes are skipped |
 | `POST /integrations` | Any key | Save which Mac integrations bots may use |
@@ -1378,28 +1390,4 @@ Build for a device with `-allowProvisioningUpdates` so Xcode can manage capabili
 **Releasing:** `scripts/release.sh "What changed"` runs both halves, and either runs alone.
 `scripts/release-ios.sh` archives main and uploads it to TestFlight, where the internal group gets it as
 soon as Apple finishes processing. `scripts/release-mac.sh "What changed"` archives, has Apple notarize it
-through Xcode's signed-in account, makes the disk image, publishes it as a release on `hermit-bridge` and
-updates `mac.json` there. The build number is what makes an update newer.
-
-**Tidings prompt work:** `scripts/tidings-eval.py`, run with Hermes's Python, scores each prompt version
-and model from the thumbs kept on the Mac. `--replay` asks the current prompt again of saved runs and
-counts how many disliked and liked cards come back, and `--replay --holdout` does the same on the one run
-in five kept aside. Raise `TIDINGS_PROMPT` in the bridge whenever the ask or the soul changes.
-
-**Tidying up:** `scripts/clean.sh` removes stale build folders, leftover `hermit-*` simulators and idle
-`idb` helpers. Builds go in `build/dev`, `build/tests` and `build/release`.
-
-**Pairing another device:** `scripts/pairing-code.py <tailnet URL>` prints a code holding every bot's key.
-Copy it with `| pbcopy`, or send it to another Mac with `tailscale file cp`, and never paste it into a chat.
-
-Debug builds accept launch settings through `SIMCTL_CHILD_*`, so keys never enter the repo:
-
-| Variable | Effect |
-|---|---|
-| `HERMES_DEMO=1` | Fictional bots, chats and cards, with no server |
-| `HERMES_URL`, `HERMES_KEY`, `HERMES_PROFILE` | Seed a live connection |
-| `HERMES_OPEN="Bot Name"` | Open that chat |
-| `HERMES_SCREEN` | `settings`, `create`, `routines`, `profile`, `models`, `voices`, `hub`, `waiting`, `tidings` or `tidings-settings` |
-| `HERMES_AUTOSEND="text"` | Send a message on open |
-| `HERMES_BRIDGE=http://127.0.0.1:8660` | Use a bridge run by hand in place of the paired one |
-| `HERMES_CARD='{"card": {...}}'` | Show that card at the end
+through Xcode's signed-in acc

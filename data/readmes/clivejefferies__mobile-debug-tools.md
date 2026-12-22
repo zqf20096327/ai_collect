@@ -11,6 +11,9 @@ Native have not been tested. Platform and device limitations are described in th
 [tool reference](docs/tools/TOOLS.md).
 
 Use `responseMode: "compact"` for bounded interaction and journey summaries.
+Set `MCP_DEFAULT_RESPONSE_MODE=compact` or pass `--default-response-mode=compact`
+to make compact the server default for action tools (per-call `responseMode`
+always overrides it; default remains `debug`).
 Retrieve retained details without replaying input with
 [`get_interaction_diagnostics`](docs/tools/compact-interactions.md); debug output
 remains available.
@@ -298,6 +301,8 @@ launch that build over stdio:
 
 Replace the path with your checkout location. Rebuild after source changes.
 
+Existing configurations continue to register all 57 tools by default. To reduce upfront schema token usage, pass `--tools=core` (or another comma-separated subset such as `--tools=core,network`) in `args`, or set `MOBILE_DEBUG_MCP_TOOLS` in `env`; see [toolset profiles](docs/tools/TOOLS.md#toolset-profiles).
+
 ## Environment setup
 
 The server discovers platform tools from standard locations and `PATH`. Leave
@@ -311,6 +316,7 @@ locations, multiple toolchains, or a pinned development environment.
 | `XCRUN_PATH` | Path to `xcrun`. |
 | `MCP_IDB_PATH` or `IDB_PATH` | Path to `idb`. |
 | `GRADLE_JAVA_HOME` or `JAVA_HOME` | Java home for Gradle-backed operations. |
+| `MOBILE_DEBUG_MCP_TOOLS` | Optional comma-separated [toolset profiles](docs/tools/TOOLS.md#toolset-profiles) (defaults to `all`; overridden by `--tools`). |
 
 After connecting the client, call `get_system_status` to check discovery and
 prerequisites. See [environment diagnostics](docs/tools/system.md) if a toolchain

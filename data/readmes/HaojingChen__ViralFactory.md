@@ -14,6 +14,8 @@ Saw a video you like? Turn its form into a skill and share it.
   &nbsp;&bull;&nbsp;
   <a href="#make-your-own-skill"><b>Make a skill</b></a>
   &nbsp;&bull;&nbsp;
+  <a href="https://haojingchen.github.io/ViralFactory/#trending"><b>This week’s hits</b></a>
+  &nbsp;&bull;&nbsp;
   <a href="docs/readme/README_zh.md"><b>简体中文</b></a>
 </p>
 
@@ -53,7 +55,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 ## Updates
 
 - **2026-12-21**: New examples made under the new opening and pace rules: **Tech Decoded** 「撕掉三成，二维码照样能扫」 and **Quick Science** 「3000年前的蜂蜜，现在还能吃吗？」, each replacing the older film on the same topic.
-- **2026-12-21**: **What If** can now make a portrait cut with a voice for phones; new example: the vertical, voiced 《假如人类每天缩小1%》 (101 s).
+- **2026-12-21**: **What If** can now make a portrait cut with a voice for phones; new example: the vertical, voiced 《假如人类每天缩小1%》 (91 s).
 - **2026-12-21**: New example for **Deep Dive**: 《为什么芯片这么贵》 in black-gold. Voices now act each beat of the story (`tone`); saying lines a few at a time (`flow`) is off by default, as tests showed it only slowed the voice.
 - **2026-12-21**: Hits are won in the first three seconds. Every film's first frame is now a finished picture (the cover a feed shows), and the skills check the **opening and the pace** before the plan: a hook of at most 16 characters, the first surprise within 8 seconds, a new picture every 2–3 seconds. The plan shows the first three seconds as they play, and a **fresh viewer** (a second agent that has seen only the storyboard) scores it before you do. New **topic and angle** step: ask for ideas and get titles to pick from.
 - **2026-12-21**: `vf publish` makes the **post**: 3 cover candidates (3:4 and the video's ratio), 5 titles, a description and hashtags, an SRT subtitle file, and a version without music so you can add a trending track on the platform.
@@ -65,13 +67,21 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Skills
 
-A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with thirteen. All but Recast need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
+A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. All but Recast need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
 
 <table>
 <tr>
 <td valign="top"><a href="skills/viralfactory/skills/recast/DESCRIPTION.md"><img src="docs/assets/readme/skills/recast.webp" alt="Recast: the original clip, the two characters, and the recast result side by side" width="100%"></a>
 <h3><a href="skills/viralfactory/skills/recast/DESCRIPTION.md">🎭 Recast</a></h3>
-Keep a clip's shots, timing, camera and sound, and put your own characters in it. Give it a clip and a picture of each character; the agent plans every shot, generates it with a video model (on your own GPU or hosted), checks it against the original and redoes what a viewer would notice. It shows you the plan and the price before anything is spent. <a href="skills/viralfactory/types/recast/README.md">How a recast is made</a>.<br><sub>Any shape · needs a video model · use footage you own or may use</sub></td>
+Keep a clip's shots, timing, camera and sound, and put your own characters in it. Give it a clip and a picture of each character; the agent plans every shot, generates it with a video model (on your own GPU or hosted), checks it against the original and redoes what a viewer would notice. It shows you the plan and the price before anything is spent. <a href="skills/viralfactory/types/recast/README.md">How a recast is made</a>. Full clips with sound, original and recast side by side: <a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">the one above</a>, or click one below.<br><sub>Any shape · needs a video model · use footage you own or may use</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="docs/assets/readme/skills/recast-nol.webp" alt="Animated short: original above, recast below" width="100%"></a><br><b>Animated short</b><br><sub>22 s · 5 shots · 2 characters</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="docs/assets/readme/skills/recast-cxk.webp" alt="Stage and interview: original above, recast below" width="100%"></a><br><b>Stage and interview</b><br><sub>59 s · 9 shots · 1 character</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="docs/assets/readme/skills/recast-mj.webp" alt="Live concert: original above, recast below" width="100%"></a><br><b>Live concert</b><br><sub>50 s · 27 shots · 1 character</sub></td>
 </tr>
 </table>
 
@@ -98,11 +108,13 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="docs/assets/readme/skills/shoot-along.webp" alt="Shoot Along examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md">Shoot Along</a></b><br>Film a few clips from the shooting card; they are cut into a beat-synced vlog: the best moment of each, on the beat, with titles and music on top.<br><sub>Portrait</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Black-gold or tech-blue look.<br><sub>Landscape or portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Twelve looks, from black-gold and ink wash to chalkboard and pixel.<br><sub>Landscape or portrait</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="docs/assets/readme/skills/case-board.webp" alt="Case Board example" width="100%"></a><br><b><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md">Case Board</a></b><br>Photos, receipts, notes and small charts pinned to one board and joined with red string, while the camera follows the clues. For untangling an event, a bill or a mechanism.<br><sub>Landscape or portrait</sub></td>
+<td width="50%" valign="top"><h3>＋ Your own</h3>Any skill you make sits in the list beside these. See <a href="#make-your-own-skill">Make your own skill</a>.<h3>🧩 Shared components</h3>Every explainer skill can also use the <a href="skills/viralfactory/types/explainer/components/CATALOG.md">motion-graphics components</a>: races, gauges, relation maps, flight maps, chats, documents, countdowns and more, each designed for landscape and for portrait.</td>
 </tr>
 </table>
-
-**Your own.** Any skill you make sits in the list beside these. See [Make your own skill](#make-your-own-skill).
 
 ## Start from what you have
 
@@ -203,6 +215,12 @@ Each skill lists the shapes it is designed for: 9:16 for phones, 16:9 for everyt
 <summary><b>Can it make English videos?</b></summary>
 <br>
 Yes. Start a video with `--language English` (or set `"language": "English"` in `explainer.json`) and write the script in English: the voice, subtitles and timing switch to English. Chinese stays the default.
+</details>
+
+<details>
+<summary><b>Which voice does it use? Can I change it?</b></summary>
+<br>
+Chinese videos use <b>曼波</b>, the meme voice popular on Chinese social media. It is fetched the first time you make a video; <a href="cite.md">cite.md</a> says where from. For another voice, run these in <code>skills/viralfactory</code>: <code>python3 scripts/voice.py speakers</code> lists them, <code>voice.py default NAME</code> sets one for all new videos, <code>voice.py default none</code> gives each skill its own, and <code>voice.py add</code> keeps a recording of your own.
 </details>
 
 <details>

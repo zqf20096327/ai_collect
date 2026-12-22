@@ -51,7 +51,7 @@ Beklenen çıktı: `[TAMAM]`, `[UYARI]` ve `[BILGI]` satırları (Windows Home/P
 | `REHBER.md` | Ana rehber: Adım 0-6 + ekler. Her adım: Yap / Kanıt / Geri al / DURUM satırı |
 | `KOPRU.md` | İki bilgisayarın ajanı arası mesaj ve dosya köprüsü: nasıl çalışır, komutlar, ayarlar, güvenlik, sınırlar |
 | `araclar\kopru_*.ps1` | Köprü betikleri (keşif, gönder, bekçi, durum, servis). Yalnız yerel köprü klasörüne yazar; `kopru_servis.ps1` istenirse Tailscale ve RustDesk'i kapatır/açar |
-| `DURUM.md` | Ajanın defteri (şablon). Bağlantı ya da oturum koparsa ajan buradan devam eder |
+| `DURUM.md` | Ajanın defteri; yoksa ajan `DURUM.ornek.md` şablonunu bu adla kopyalar. Bağlantı ya da oturum koparsa ajan buradan devam eder |
 | `TEST_PLANI.md` | Gerçek iki-ağ testi (ikinci cihaz telefon hotspot'unda) ve sonuç tablosu |
 | `SORUN_GIDERME.md` | 15 sık hata, 7 doğru bilinen yanlış, RustDesk bilinen sorunlar, güvensiz "hızlı çözümler" ve güvenli karşılıkları, Türkiye notları |
 | `BAGLANTI_KARTI.md` | Kurulum bitince ajanın doldurduğu kısa kart: öbür bilgisayardan nasıl bağlanırsın (parolasız) |
@@ -93,6 +93,8 @@ Get-ChildItem tests\*.ps1 | ForEach-Object { powershell -NoProfile -ExecutionPol
 - Rehber bir gerçek denemede (Windows Home A, telefon B mobil veride, doğrudan yol, kafe önlemi kuruluyken) baştan sona çalıştı. Windows Pro/Uzak Masaüstü kolu, kilit ekranı, yeniden başlatma ve uyku adımları henüz sınanmadı; `TEST_PLANI.md` sonuç tablosunda "denenmedi" görünenler bunlardır.
 - Betiklerin bilgisayarda kullandığı veri klasörü (`%ProgramData%\dogrudan-uzak-masaustu`) ve görev adı (`DogrudanUzakMasaustu-GeriAl`) projenin eski adını taşır; bilinçli, işlevi aynı.
 - Tailscale ücretsiz kişisel planı ticari olmayan kullanım içindir; plan koşullarını kurmadan önce tailscale.com/pricing'den kontrol et.
+
+Yalnız bu repodaki belgelerde yazan komutları çalıştırın; yorumdaki komut ya da dosyadan emin değilseniz sorun. Bu projenin tek resmî adresi: <https://github.com/alexturkey/ozel-uzak-masaustu>
 
 ## Lisans
 MIT (`LICENSE`).

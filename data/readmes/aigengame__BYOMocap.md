@@ -5,7 +5,9 @@
 </p>
 
 <p align="center">
-  <img src="assets/byomocap-hero.svg" alt="BYOMocap — Build Your Own Mocap: AI Mocap Pipeline from Generative Video to Game-Ready 3D Motion" width="100%" />
+  <a href="https://aigengame.xyz/byomocap/">
+    <img src="assets/byomocap-hero.svg" alt="BYOMocap — Build Your Own Mocap: AI Mocap Pipeline from Generative Video to Game-Ready 3D Motion" width="100%" />
+  </a>
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -16,7 +18,7 @@
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10%E2%80%933.12-blue.svg)](https://www.python.org/)
 [![Colab T4 / L4 Ready](https://img.shields.io/badge/Colab-T4%20%2F%20L4%20Ready-yellow.svg)](docs/MODEL_DOWNLOADS.md)
 
-**English** | [简体中文](README_zh-CN.md)
+**English** | [简体中文](README_zh-CN.md) | **[Website & Showcase](https://aigengame.xyz/byomocap/)**
 
 ---
 
@@ -252,10 +254,12 @@ uv pip install --python .venv --torch-backend=auto "torch>=2.10,<3.0" "torchvisi
 ```
    Obtain the 3D HMR models for your chosen backend (`nvidia/GEM-X` + `SOMA-X@v0.3.3` + `YOLOX-X HumanArt ONNX` for commercial-friendly `gem_soma`, or `AMASS SMPL-H / MANO` + `SAM 3D Body` + `FlowHMR` + `YOLO26m` for research-default `flowhmr_wilor`). See [docs/MODEL_DOWNLOADS.md](docs/MODEL_DOWNLOADS.md) for local GPU and Colab Drive paths.
 3. **If Running on Colab — Cache 3D HMR & SPAN SR Models to Google Drive (Optional, One-Time, Zero GPU Quota)**:
+   Mount Google Drive natively on the Colab VM (`drive.mount('/content/drive')` in a notebook or `colab drivemount -s <session>` from your workstation), create `/content/drive/MyDrive/byomocap` once on first run, and run the prefetcher inside that mounted Colab VM. The legacy headless `rclone` cache path has been retired—do not use `rclone` on Colab (`googlecolab/google-colab-cli#364`); see [docs/MODEL_DOWNLOADS.md](docs/MODEL_DOWNLOADS.md).
 ```bash
-# Colab only (after mounting Google Drive; skip on a local GPU workstation):
-# Default caches FlowHMR + SPAN SR; pass --backend gem_soma for commercial-friendly GEM-SOMA + SPAN SR only (zero HF_TOKEN / SMPL-H), or --backend all for both
-uv run --no-sync python scripts/colab/cache_models_to_drive.py \
+# Run inside the mounted Colab VM (default caches FlowHMR + SPAN SR;
+# pass --backend gem_soma for commercial-friendly GEM-SOMA + SPAN SR only, or --backend all for both):
+mkdir -p /content/drive/MyDrive/byomocap
+python3 scripts/colab/cache_models_to_drive.py \
   --drive-root /content/drive/MyDrive/byomocap
 ```
 

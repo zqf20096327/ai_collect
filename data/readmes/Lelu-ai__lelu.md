@@ -9,8 +9,12 @@
 <h1 align="center">Lelu</h1>
 
 <p align="center">
-  <strong>Authorization engine for AI agents.</strong><br/>
-  Every action checked. Every decision logged. Humans in the loop when it matters.
+  <strong>Stop Claude Code before it runs <code>rm -rf ~</code></strong><br/>
+  Open-source authorization engine for Claude Code, Codex and the AI agents you build.
+</p>
+
+<p align="center">
+  <code>npx -y lelu-mcp setup</code>
 </p>
 
 <p align="center">
@@ -43,6 +47,26 @@ https://github.com/user-attachments/assets/17e98ca9-93c9-4a16-9a67-fd0d7e6b4ede
 
 
 
+## Try it in one command
+
+Guard Claude Code and Codex:
+
+```bash
+npx -y lelu-mcp setup
+```
+
+This installs a hook that checks every tool call before it runs: recursive deletes of protected paths, force-pushes, reads of `.env` and SSH keys. It shows what it will change and asks first, keeps your own hooks, and starts in shadow mode, which records and blocks nothing until you turn blocking on: run `/lelu:enforce` in Claude Code, or `echo enforce > ~/.lelu/claude-plugin/mode`. `npx -y lelu-mcp setup --uninstall` removes it. Linux and macOS.
+
+| Agent | How Lelu connects | Block | Ask you | Log |
+|---|---|---|---|---|
+| Claude Code | hook (`setup`) | ✅ | ✅ | ✅ |
+| Codex CLI | hook (`setup`) | ✅ | blocks instead: Codex hooks can't ask | ✅ |
+| OpenClaw | [`lelu-openclaw`](sdk/openclaw) plugin | ✅ | ✅ | see its README |
+| Any MCP client | [`lelu-mcp proxy`](sdk/mcp#enforce-on-another-mcp-server-lelu-mcp-proxy) or [`gateway`](sdk/mcp#several-servers-behind-one-endpoint-lelu-mcp-gateway), for the MCP servers behind it | ✅ | ✅ | ✅ |
+| Cursor, VS Code, Open Code | MCP tools only (below) | only if the model asks Lelu and obeys | same | what the model asks about |
+
+Running several agents at once? See [guardrails for parallel agents in Paradev](docs/recipes/paradev.md).
+
 ## What is Lelu?
 
 **Lelu is an open-source authorization engine that sits between your AI agent and the real world.** Before the agent acts (issuing a refund, sending an email, deleting a record) it asks Lelu, and gets one of four decisions:
@@ -56,24 +80,7 @@ It's one HTTP call from any language or framework, every decision is written to 
 
 Lelu sits next to your policy engine, not in place of it. OPA, Cedar and your identity provider decide who may do what; Lelu adds a human-approval step bound to the exact call that was reviewed, the audit record, and advisory signals (a prompt-injection screen, confidence gating, anomaly scoring) that can only make a decision stricter.
 
-## What Lelu does not do
-
-Read this before you depend on Lelu. Each limit has a tracking issue.
-
-- **It advises; it does not enforce on its own.** Something on the agent's side must obey the decision. [`lelu-mcp proxy`](sdk/mcp#enforce-on-another-mcp-server-lelu-mcp-proxy), the coding-agent hooks and a gateway integration put that step outside the model; an MCP tool the model may choose to call does not.
-- **Separate your credentials in production.** Configure `LELU_AGENT_KEYS`, `LELU_REVIEWER_KEYS` (16+ character secrets), `LELU_ADMIN_KEY`, and `LELU_STRICT_AUTH=true`. Name each agent key after the actor it acts as, and set `LELU_REQUIRE_VERIFIED_ACTOR=deny` (`true` also works; `review` sends unverified calls to a human instead) so one agent's key can't claim another agent's policy. Human-review approvals always require an authenticated reviewer credential (engines configured with only `API_KEY` refuse approvals with `403`, and admin keys do not implicitly inherit reviewer permissions).
-- **Actor names are self-asserted** unless the caller presents a workload token (`X-Lelu-Agent-Token`: an engine agent token, or a GitHub Actions, Kubernetes, SPIFFE or other OIDC token from an issuer you trust, see [docs/AGENT_IDENTITY.md](docs/AGENT_IDENTITY.md)) or an agent key named after the actor.
-- **YAML roles and deny lists match action names, not arguments.** Put argument checks in Rego, or in a rule's `when:` condition (CEL, see [config/argument-conditions.yaml](config/argument-conditions.yaml)). Note that setting `REGO_POLICY_PATH` **replaces** YAML policy evaluation rather than layering on top of it; the engine logs a startup warning naming the ignored YAML file when both are present. A Cedar policy (`POLICY_PATH` ending in `.cedar`) replaces YAML the same way; see [docs/CEDAR.md](docs/CEDAR.md).
-- **The injection screen is a speed bump**: phrase and heuristic checks behind a normalization pipeline (hidden Unicode, base64/hex/rot13/URL encodings, leetspeak, payloads split across fields), still easy to evade with paraphrase or languages it has no phrases for. Only clear-cut hits are denied; weaker ones go to human review. Don't treat it as a security boundary.
-- **Audit writes apply backpressure under load.** Decisions wait for their audit event to be queued rather than go unrecorded. `LELU_AUDIT_BLOCK_ON_FULL=false` trades that for throughput and drops events when the queue is full.
-- **Single process.** The engine keeps state in SQLite and memory; don't run more than one replica.
-- **Set `JWT_SIGNING_KEY` and `VAULT_KEY`** to random values. The defaults are public.
-
-More: [identity stack](docs/IDENTITY_STACK.md) · [security roadmap](docs/SECURITY_ROADMAP.md) · [threat model](docs/THREAT_MODEL.md) · [OWASP agentic Top 10](docs/OWASP_AGENTIC.md) · [EU AI Act](docs/EU_AI_ACT.md) · [SECURITY.md](SECURITY.md)
-
----
-
-## Try it in one command
+## Run the engine for your own agents
 
 No account, no Docker, no config. The real engine runs on your machine:
 
@@ -81,13 +88,9 @@ No account, no Docker, no config. The real engine runs on your machine:
 npx -y lelu-mcp start
 ```
 
-Give **Claude Code** guardrails with the coding-agent preset (edits, tests and local git allowed; installs, pushes, deploys and secrets go to review; destructive actions denied):
+### Add Lelu's MCP tools
 
-```bash
-claude mcp add lelu -- npx -y lelu-mcp start --transport stdio --preset coding-agent
-```
-
-**Cursor** and **VS Code**, same preset, one click:
+These let the agent ask Lelu before it acts. **Cursor** and **VS Code**, with the coding-agent preset, in one click:
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=lelu&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImxlbHUtbWNwIiwic3RhcnQiLCItLXRyYW5zcG9ydCIsInN0ZGlvIiwiLS1wcmVzZXQiLCJjb2RpbmctYWdlbnQiXX0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Lelu-0098FF?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522lelu%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522lelu-mcp%2522%252C%2522start%2522%252C%2522--transport%2522%252C%2522stdio%2522%252C%2522--preset%2522%252C%2522coding-agent%2522%255D%257D)
@@ -135,6 +138,23 @@ if (decision.decision === "allow") {
 ```
 
 Works with OpenAI, Anthropic, LangChain, LangGraph, CrewAI, Strands Agents, Vercel AI SDK and MCP.
+
+---
+
+## What Lelu does not do
+
+Read this before you depend on Lelu. Each limit has a tracking issue.
+
+- **It advises; it does not enforce on its own.** Something on the agent's side must obey the decision. [`lelu-mcp proxy`](sdk/mcp#enforce-on-another-mcp-server-lelu-mcp-proxy), the coding-agent hooks and a gateway integration put that step outside the model; an MCP tool the model may choose to call does not.
+- **Separate your credentials in production.** Configure `LELU_AGENT_KEYS`, `LELU_REVIEWER_KEYS` (16+ character secrets), `LELU_ADMIN_KEY`, and `LELU_STRICT_AUTH=true`. Name each agent key after the actor it acts as, and set `LELU_REQUIRE_VERIFIED_ACTOR=deny` (`true` also works; `review` sends unverified calls to a human instead) so one agent's key can't claim another agent's policy. Human-review approvals always require an authenticated reviewer credential (engines configured with only `API_KEY` refuse approvals with `403`, and admin keys do not implicitly inherit reviewer permissions).
+- **Actor names are self-asserted** unless the caller presents a workload token (`X-Lelu-Agent-Token`: an engine agent token, or a GitHub Actions, Kubernetes, SPIFFE or other OIDC token from an issuer you trust, see [docs/AGENT_IDENTITY.md](docs/AGENT_IDENTITY.md)) or an agent key named after the actor.
+- **YAML roles and deny lists match action names, not arguments.** Put argument checks in Rego, or in a rule's `when:` condition (CEL, see [config/argument-conditions.yaml](config/argument-conditions.yaml)). Note that setting `REGO_POLICY_PATH` **replaces** YAML policy evaluation rather than layering on top of it; the engine logs a startup warning naming the ignored YAML file when both are present. A Cedar policy (`POLICY_PATH` ending in `.cedar`) replaces YAML the same way; see [docs/CEDAR.md](docs/CEDAR.md).
+- **The injection screen is a speed bump**: phrase and heuristic checks behind a normalization pipeline (hidden Unicode, base64/hex/rot13/URL encodings, leetspeak, payloads split across fields), still easy to evade with paraphrase or languages it has no phrases for. Only clear-cut hits are denied; weaker ones go to human review. Don't treat it as a security boundary.
+- **Audit writes apply backpressure under load.** Decisions wait for their audit event to be queued rather than go unrecorded. `LELU_AUDIT_BLOCK_ON_FULL=false` trades that for throughput and drops events when the queue is full.
+- **Single process.** The engine keeps state in SQLite and memory; don't run more than one replica.
+- **Set `JWT_SIGNING_KEY` and `VAULT_KEY`** to random values. The defaults are public.
+
+More: [identity stack](docs/IDENTITY_STACK.md) · [security roadmap](docs/SECURITY_ROADMAP.md) · [threat model](docs/THREAT_MODEL.md) · [OWASP agentic Top 10](docs/OWASP_AGENTIC.md) · [EU AI Act](docs/EU_AI_ACT.md) · [SECURITY.md](SECURITY.md)
 
 ---
 

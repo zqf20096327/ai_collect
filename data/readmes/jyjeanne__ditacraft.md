@@ -5,7 +5,7 @@
 [![VS Code](https://img.shields.io/badge/VS%20Code-1.125+-blue.svg)](https://code.visualstudio.com/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/jyjeanne/ditacraft/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jyjeanne/ditacraft/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.12.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.12.1-orange.svg)](CHANGELOG.md)
 
 DITA Craft is a comprehensive Visual Studio Code extension for editing and publishing DITA (Darwin Information Typing Architecture) content. It provides syntax highlighting, real-time validation, smart navigation, AI-powered assistance, an MCP server for external AI agents, and seamless integration with DITA-OT for multi-format publishing. And now a **visual editor**: edit your topics on a formatted page — tables, images, links, reused content, problems and quick fixes included — and your maps and bookmaps as rows that show each topic's title, while DITA Craft keeps your DITA content clean, with a live **visual preview** and a **Properties view** for attributes.
 
@@ -315,7 +315,7 @@ To build and install DITA Craft from its source code (development, testing), see
 ## Prerequisites
 
 ### Required
-- **VS Code** 1.80 or higher
+- **VS Code** 1.125 or higher
 - **Node.js** 18.x or 20.x (for development)
 
 ### For Publishing
@@ -655,7 +655,7 @@ Track progress: see the [Roadmap](ROADMAP.md#milestone-7-publishing-enhancements
 
 DITA Craft exposes its DITA intelligence — validation, key space, context snapshots — over the **Model Context Protocol (MCP)**, letting external AI coding agents read and query your DITA workspace.
 
-> **Status:** MCP server is **available** since v0.8.0 (current release: v0.12.0). Download `mcp-server-<version>.zip` and `lsp-server-<version>.zip` from the [GitHub releases](https://github.com/jyjeanne/ditacraft/releases), or build them with `npm run build-standalone` (`dist/mcp-server.js` and `dist/lsp-server.js`).
+> **Status:** MCP server is **available** since v0.8.0 (current release: v0.12.1). Download `mcp-server-<version>.zip` and `lsp-server-<version>.zip` from the [GitHub releases](https://github.com/jyjeanne/ditacraft/releases), or build them with `npm run build-standalone` (`dist/mcp-server.js` and `dist/lsp-server.js`).
 
 ### What is MCP?
 
@@ -867,6 +867,22 @@ The current implementation provides comprehensive navigation support. Remaining 
 
 ## Troubleshooting
 
+### Publishing or AI Is Not Available in a New Folder
+
+**Problem:** VS Code shows "Restricted Mode", and the publishing, DITA-OT and AI commands are missing or say that the workspace must be trusted
+
+Since version 1.126, VS Code opens new folders in Restricted Mode without asking whether you trust them. There, DITA Craft edits, validates and previews topics, but:
+- it runs no program: publishing, watch mode, guide validation and the preview of maps, which need DITA-OT, are off
+- AI is off: no content is sent to a provider
+- the folder's own settings for paths, URLs and DITA-OT arguments are ignored, and no XML catalog, RELAX NG schemas, custom rules or custom CSS are used
+- files are read only in the workspace folders: a reference that leads outside is reported as missing
+
+**Solution:**
+1. Run "Workspaces: Manage Workspace Trust" from the Command Palette
+2. Click **Trust**, if you trust the content of the folder. Everything is available at once
+
+To be asked each time you open a new folder, set `security.workspace.trust.startupPrompt` to `once`.
+
 ### DITA-OT Not Found
 
 **Problem:** Extension shows "DITA-OT not found"
@@ -960,6 +976,16 @@ Developer documentation: [docs/VISUAL_EDITOR.md](docs/VISUAL_EDITOR.md), [docs/V
 - [VS Code Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
 
 ## Recent Updates
+
+### Version 0.12.1
+
+A maintenance release, with no feature or setting changes.
+
+**Dependencies:** `vscode-languageclient` 12, `@anthropic-ai/sdk` 1.23, `openai` 7.79, `@modelcontextprotocol/sdk` 1.32.3, and the visual editor's ProseMirror packages.
+
+**Security:** no known vulnerability is left in the production dependencies (`fast-xml-parser`, `hono`, `@hono/node-server`, `semver`, `minimatch`, `cross-spawn`, `ws`).
+
+See the [CHANGELOG](CHANGELOG.md) for details.
 
 ### Version 0.12.0 — DITA-OT from VS Code
 

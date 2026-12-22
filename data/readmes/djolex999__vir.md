@@ -23,7 +23,7 @@ developer-tools, mcp, local-first, cross-platform, llm-wiki
   <a href="https://www.npmjs.com/package/@djolex999/vir-cli"><img src="https://img.shields.io/npm/v/@djolex999/vir-cli?color=7c6af7&label=npm" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/@djolex999/vir-cli"><img src="https://img.shields.io/npm/dw/@djolex999/vir-cli?color=4fd1a0" alt="npm downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="license"></a>
-  <a href="#project-status"><img src="https://img.shields.io/badge/tests-1578%20passing-22c55e" alt="tests"></a>
+  <a href="#project-status"><img src="https://img.shields.io/badge/tests-1826%20passing-22c55e" alt="tests"></a>
   <a href="#project-status"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-lightgrey" alt="platforms"></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-c084fc" alt="mcp"></a>
   <a href="#"><img src="https://img.shields.io/badge/local--first-yes-f59e0b" alt="local-first"></a>
@@ -90,6 +90,10 @@ Things to know about Codex:
 - **New Codex projects start undecided.** Codex sessions run larger than
   Claude Code's, so nothing is distilled until you include a project. Run
   `vir run --dry-run` first to see the estimate, then `vir projects`.
+- **Compressed sessions need Node 22.15 or newer.** Codex compresses older
+  sessions to `.jsonl.zst`. vir reads them like plain ones, and a session that
+  gets compressed later is not distilled again. On an older Node vir skips them
+  and says how many.
 - **Archived Codex threads are not distilled.** vir reads
   `~/.codex/sessions/` only; archiving a thread moves it out of reach.
 - **No API key needed with a ChatGPT plan:** `provider: "codex-cli"`
@@ -223,6 +227,15 @@ worse results, not better."_ Fair. Vir addresses it in layers:
   summarized. The transcript stays out unless `--with-transcript`. The note is
   embedded with your local provider (free with Ollama) and found by
   `vir query` and `vir_query` (`type: "meeting"`).
+- **Captures from other apps** via `vir ingest --source capture <file>`. A
+  Markdown file with `id` and `title` in the frontmatter (optional: `date`,
+  `kind`, `project`, `url`) is copied into `captures/`, keyed by `id`, with no
+  LLM call. `--remove <id>` takes it out again. Found by `vir query` and
+  `vir_query` (`type: "capture"`).
+- **Each source is its own galaxy.** Captures and meeting notes link to their
+  own hub and their project, plus a few strong bridges to notes in other
+  sources (`vir bridges`, free). In search, your own notes come first and
+  each galaxy gets at most two places, or more when your notes leave room.
 - **Topic synthesis** via `vir compose "<topic>"`. Embedding-searches the
   vault for related notes and synthesizes them into a single topic page under
   `topics/`, with each source wikilinked so it backlinks in Obsidian's graph.
@@ -486,6 +499,8 @@ with your distro, init system, and Node version.
 | `vir queries`               | free  | Retrieval report: method split, degraded rate, dead-weight notes |
 | `vir compose "<topic>"`     | $$    | Synthesize a topic page from related notes |
 | `vir ingest --source muninn <file>` | free | Add a Muninn meeting note to `meetings/`, no LLM call (`--with-transcript`) |
+| `vir ingest --source capture <file>` | free | Add a saved link or note to `captures/`, no LLM call (`--remove <id>` undoes it) |
+| `vir bridges` | free | Link captures and meeting notes to unusually close notes in other sources (`--dry-run` to preview) |
 | `vir connect --dry-run`     | free  | Find lessons you keep re-learning; show candidates + cost |
 | `vir connect`               | $     | Propose those lessons as cited rules (≤10 LLM calls) |
 | `vir dream <project>`       | $     | Rebuild a project's reference page: quoted, labelled, size-capped (`--all`, `--dry-run`, `--force`) |
@@ -513,12 +528,13 @@ with your distro, init system, and Node version.
 | `vir lint --legacy-related --fix` | free | Move that content into `## Details`, re-render the notes |
 | `vir prune`                 | free  | Dry run: agent-derived notes to demote    |
 | `vir prune --apply`         | free  | Demote them to `.rejected/` (never deletes) |
-| `vir prune --restore`       | free  | Put every pruned note back, exactly       |
+| `vir prune --restore`       | free  | Put pruned notes back (not rejected ones) |
 | `vir sync-claude`           | free  | Inject top knowledge into CLAUDE.md (and existing AGENTS.md; `--no-agents`, `--agents-only`; `--backfill-lessons` is a cheap paid step for older gotchas) |
 | `vir embed`                 | free  | Generate embeddings for semantic search   |
 | `vir embed --setup`         | free  | Install the local embedding provider (no Ollama needed) |
 | `vir schedule install`      | free  | Register the background daemon            |
 | `vir status`                | free  | Knowledge base breakdown + daemon status  |
+| `vir ui`                    | free  | Local page: a map of what vir is connected to, projects waiting for a decision, recent activity |
 | `vir doctor`                | cheap | 15 install/config checks                  |
 | `vir notifications`         | free  | Allow vir's macOS notifications + send a test |
 | `vir reconcile`             | $$    | Retry sessions that failed, cache-bypassed |
@@ -718,7 +734,7 @@ Located at `~/.vir/config.json`.
 | `pdfsDir`           | (unset)                     | Folder of PDFs. Unset → PDF ingestion off                  |
 | `workflowTranscripts` | `exclude`                 | Workflow/sidechain transcripts: `exclude` \| `include`     |
 | `agentTranscripts`  | `exclude`                   | Headless SDK agent transcripts: `exclude` \| `include`     |
-| `projects`          | (unset)                     | Per-project `include`/`exclude` map; absent = undecided    |
+| `projects`          | (unset)                     | Per-project `include`/`exclude` map; absent = undecided. Temp and scratch folders share one project, `temp-folders`, excluded unless you include it |
 | `filterToolCalls`   | `moderate`                  | Tool-output filtering: `aggressive` \| `moderate` \| `off` |
 | `retrievalDiversity`| `0`                         | MMR diversity (0..1); 0 = pure relevance                   |
 | `logQueries`        | `true`                      | Log retrievals to `~/.vir/queries.jsonl`; `false` = off    |
@@ -744,6 +760,7 @@ vault/vir/
   articles/      # web articles distilled from your clips folder
   pdfs/          # distilled PDFs and papers
   meetings/      # notes handed over by vir ingest (Muninn)
+  captures/      # saved links and notes from other apps (vir ingest)
   topics/        # synthesized topic pages (vir compose)
   projects/      # cross-session project summaries
   summaries/     # weekly/monthly period summaries (derived, never indexed)
@@ -779,8 +796,8 @@ improvements. Delete it any time; disable it with `"logQueries": false` in
 
 |                |                                           |
 | -------------- | ----------------------------------------- |
-| Version        | 0.37.0                                    |
-| Tests          | 1578 passing                              |
+| Version        | 0.44.1                                    |
+| Tests          | 1826 passing                              |
 | Platforms      | macOS (launchd), Linux (systemd/cron)     |
 | Node           | 20+                                       |
 | First-run cost | $1 to $5 (Kie.ai optional, ~72% cheaper)  |

@@ -6,7 +6,9 @@ A curated list of AI developer tools: coding agents, SDKs, MCP, gateways, local 
 
 Links go to the project's own repository or site. A weekly check flags archived, moved, broken and stale repositories. Entries are listed alphabetically inside each category and are not ranked.
 
-**172 tools.** Links last checked on 2026-12-14.
+Built an AI agent or agent framework? Also add it to [awesome-ai-agents](https://github.com/NHTanvir/awesome-ai-agents); coding agents stay here. Built an AI gateway or LLM router? Also add it to [awesome-ai-gateways](https://github.com/NHTanvir/awesome-ai-gateways).
+
+**176 tools.** Links last checked on 2026-12-14.
 
 ## Contents
 
@@ -43,6 +45,7 @@ Assistants and agents that read, edit and run code in your terminal or editor.
 - [Kilo Code](https://github.com/Kilo-Org/kilocode) - Open source coding agent for VS Code with multiple modes and model providers. Pick it when you want a VS Code agent with an open source codebase. MIT, self-hostable, free.
 - [OpenHands](https://github.com/OpenHands/OpenHands) - Open platform for software engineering agents that work inside a sandbox. Pick it when you want an agent that takes on whole tasks and runs code safely. MIT, self-hostable, free.
 - [Orkas](https://github.com/Orkas-AI/Orkas) - Desktop app that coordinates coding agents such as Claude Code, Codex and OpenCode alongside its own agents. Pick it when you want several agents working on one project from a single desktop app. open source, freemium.
+- [Superagent](https://github.com/pungme/superagent-desktop) - Desktop app that runs Claude Code, Codex and Antigravity agents in parallel Git worktrees, with a built-in browser they can drive. Pick it when you want one chat to split a job across several coding agents on macOS, or on Windows in beta. open source, free, maintainer.
 - [SWE-agent](https://github.com/SWE-agent/SWE-agent) - Research agent that fixes issues in GitHub repositories and is used on SWE-bench. Pick it when you want to study or reproduce an issue-fixing agent. MIT, self-hostable, free.
 - [Vesper](https://github.com/Kernel-Hunter/vesper) - Terminal coding agent with a desktop app that plans before it acts, saves every session and can undo its own edits. Pick it when you want one agent that works with 17 model providers or local Ollama models and keeps a log of what it did. open source, self-hostable, free, maintainer.
 - [Zed](https://github.com/zed-industries/zed) - Fast code editor with built-in AI assistant and agent features. Pick it when you want a native, fast editor with AI built in. custom license, free.
@@ -60,6 +63,7 @@ Libraries for building agents, calling models and getting structured output.
 - [Guidance](https://github.com/guidance-ai/guidance) - Library for controlling model output with templates and constraints. Pick it when you want to interleave generation with code and constraints. MIT, self-hostable, free.
 - [Haystack](https://github.com/deepset-ai/haystack) - Framework for building search and question answering pipelines. Pick it when you build retrieval and search pipelines with clear components. Apache-2.0, self-hostable, free.
 - [Instructor](https://github.com/567-labs/instructor) - Library for getting validated structured output from language models. Pick it when you want typed, validated JSON from a model with retries. MIT, self-hostable, free.
+- [Jiva](https://github.com/KarmaloopAI/Jiva) - Open source autonomous agent for the terminal with a two-agent mode for general tasks and a code mode with LSP integration. Pick it when you want a terminal agent that works with any OpenAI-compatible model provider. open source, self-hostable, free.
 - [LangChain](https://github.com/langchain-ai/langchain) - Framework of components for building LLM applications and agents. Pick it when you want a large set of integrations and building blocks. MIT, self-hostable, free.
 - [LangGraph](https://github.com/langchain-ai/langgraph) - Library for building stateful, multi-step agents as graphs. Pick it when you need control over loops, branches and state in an agent. MIT, self-hostable, free.
 - [Letta](https://github.com/letta-ai/letta) - Platform for agents with long-term, self-editing memory. Pick it when you want agents that keep and manage memory across sessions. Apache-2.0, self-hostable, free.
@@ -96,6 +100,7 @@ Servers, SDKs and tools for the Model Context Protocol (MCP).
 - [MCP Servers](https://github.com/modelcontextprotocol/servers) - Reference collection of Model Context Protocol servers. Pick it when you want working examples of MCP servers to learn from or run. custom license, self-hostable, free.
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for building MCP servers and clients. Pick it when you build MCP servers or clients in TypeScript. custom license, self-hostable, free.
 - [Movoa](https://movoa.ai/) - Hosted Streamable HTTP MCP server for generating AI video clips with synchronized native sound, backed by MIT Python and Node MCP SDKs. Pick it when you want coding agents to trigger AI video generation with native audio over Streamable HTTP MCP instead of custom job-polling scripts. closed source, freemium, maintainer.
+- [NENE Video Claude Motion MCP](https://nene.video/claude-motion) - Hosted Streamable HTTP MCP server with an MIT stdio bridge for code-rendered motion graphics and WebM video exports. Pick it when you want coding agents to render launch reels and data charts as video without installing Chromium or FFmpeg. closed source, freemium, maintainer.
 - [Offhand MCP](https://offhandapp.com/mcp) - Free MCP server that lets AI agents work together like a team, handing tasks to each other from Muse, ChatGPT, Claude, Gemini or Codex. Pick it when you want the coding agents you already use to hand work to each other and report back through one hosted MCP server. closed source, free, maintainer.
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) - MCP server that lets a model control a browser through Playwright. Pick it when you want an agent to browse and test web pages. Apache-2.0, self-hostable, free.
 - [ReMynd MCP](https://github.com/move37-com/remynd-mcp) - MIT-licensed MCP server connecting Claude Code, Codex, and MCP agents to local screen history captured by ReMynd. Pick it when you want your coding agent to look up what you saw on screen earlier while working. open source, self-hostable, free, maintainer.
@@ -209,6 +214,7 @@ Validate inputs and outputs, find secrets and protect personal data.
 - [Gitleaks](https://github.com/gitleaks/gitleaks) - Scans repositories for hard-coded secrets. Pick it when you want to stop secrets from reaching your repository. MIT, self-hostable, free.
 - [Guardrails AI](https://github.com/guardrails-ai/guardrails) - Framework for validating and correcting model inputs and outputs. Pick it when you want validators on model output with automatic retries. Apache-2.0, self-hostable, free.
 - [Invariant](https://github.com/invariantlabs-ai/invariant) - Rule-based guardrails and analysis for agent traces and tool use. Pick it when you want to enforce rules on what an agent may do. Apache-2.0, self-hostable, free.
+- [Mario Radar](https://github.com/SimplibotAI/mario-plugin) - Plugin and MCP server that alert a coding agent to breaches and flaws in the services and packages a project uses. Pick it when you want your coding agent to hear about a vendor breach and act on it. open source, freemium, maintainer.
 - [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) - NVIDIA toolkit for adding programmable rules to conversational systems. Pick it when you want to constrain what a chat application may discuss. custom license, self-hostable, free.
 - [Presidio](https://github.com/data-privacy-stack/presidio) - Detects and anonymises personal data in text and images. Pick it when you must find and mask personal data before it leaves your system. MIT, self-hostable, free.
 - [PurpleLlama](https://github.com/meta-llama/PurpleLlama) - Meta's collection of trust and safety tools and benchmarks for LLMs. Pick it when you want safety classifiers and security benchmarks for open models. custom license, self-hostable, free.

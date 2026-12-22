@@ -123,7 +123,7 @@ After installation, open a `.md` file and run **ColaView MD: Show Preview** from
 
 - **`ppt <input>`** — one-shot: markdown → deck markdown → contract check → **16:9 slide PDF** → PDF-01…06 content check. Stops on the first failure with an actionable reason; `--md-only` stops after the deck
 - **`export-slides <deck.md>`** — print an existing deck on the platform's slide sheets (deck chrome, hero centering, page breaks) at 1440×810pt (a 1920×1080 design space, same scale as presenting since 2.8.0). Pages that would overflow are scaled back onto one sheet by the platform's whole-page zoom, so PDF page count always equals deck page count
-- Requires `@bytechain.cn/colamd@^2.8.3` whose lib entry exposes the slide export API; older platforms fail with the exact upgrade command
+- Requires `@bytechain.cn/colamd@^2.8.5` whose lib entry exposes the slide export API; older platforms fail with the exact upgrade command
 
 ### HTML / PDF Export
 
@@ -131,7 +131,7 @@ After installation, open a `.md` file and run **ColaView MD: Show Preview** from
 - **`export-pdf`** — render Markdown to PDF via Puppeteer (Chromium); theme colors are preserved with `print-color-adjust: exact`. **Every export is content-checked afterwards (v0.6.2)** — paper size, page count, blank pages and deck chrome (PDF-01…06) — and a standalone `check-pdf` command inspects any existing PDF; slide decks enforce 16:9 paper (1440×810pt) and deck-page-count parity
 - **`export`** — batch export multiple files or entire directories to HTML, PDF, or both at once (`--format html,pdf` renders both artifacts in a single renderer/browser lifecycle)
 - **Token-saving exports (v0.5.8+, default on)** — when the source markdown contains no math (`$$`, `$...$`, `\(..\)`, `\begin{..}`), the inlined base64 KaTeX math fonts (≈96% of the embedded CSS) are stripped from the export artifact, shrinking a typical export from ~1.5 MB (~400k tokens) to ~57 KB (~15k tokens) — ideal when an AI/LLM agent reads the output back. Math documents keep their fonts automatically; `--keep-fonts` forces full font embedding. Money mentions like `$1.5M` are correctly ignored by the math detector
-- Powered by `@bytechain.cn/colamd/renderer` (2.x library build, requires `@bytechain.cn/colamd@^2.8.3`) — the same CM6 editor as the app runs headless via Puppeteer. Theme CSS is consumed directly as `:root` declarations, `buildExportHTML({ title })` serializes only contract live variables, and mermaid diagrams (Pele SVG) / KaTeX math stay fully rendered offline. Built-in theme names resolve their local contract CSS first. Generated themes target the **2.8.3 contract** (variable set unchanged since 2.7.7), so they carry over unchanged.
+- Powered by `@bytechain.cn/colamd/renderer` (2.x library build, requires `@bytechain.cn/colamd@^2.8.5`) — the same CM6 editor as the app runs headless via Puppeteer. Theme CSS is consumed directly as `:root` declarations, `buildExportHTML({ title })` serializes only contract live variables, and mermaid diagrams (Pele SVG) / KaTeX math stay fully rendered offline. Built-in theme names resolve their local contract CSS first. Generated themes target the **2.8.5 contract** (variable set unchanged since 2.7.7), so they carry over unchanged.
 
 ### Theme Management
 
@@ -176,7 +176,7 @@ Handlebars-powered template produces ColaMD 2.7.13 contract CSS (≤300 lines):
 
 Full MCP server for AI-native integration — connect ColaMD-themes to Chatbox, Cursor, Claude Desktop, Continue, and all MCP-compatible clients.
 
-- **14 MCP tools** covering theme extraction, export, validation, and management
+- **18 MCP tools** covering theme extraction, export, validation, and management
 - **Stdio transport** — zero network config, direct process communication
 - **Chinese theme name support** — non-ASCII names handled via smart path resolution
 
@@ -193,6 +193,8 @@ Full MCP server for AI-native integration — connect ColaMD-themes to Chatbox, 
 | Color | `list_color_systems` | 15 built-in palettes |
 | Export | `export_html` | Markdown to HTML |
 | | `export_pdf` | Markdown to PDF |
+| | `export_docx` | Markdown to DOCX (Word) |
+| | `export_pptx` | Markdown / deck to PPTX (16:9 slides) |
 | | `export_batch` | Batch export |
 | Slides | `ppt` | One-shot: Markdown → deck → 16:9 PDF |
 | | `to_slides` | Markdown → deck markdown |
@@ -304,7 +306,7 @@ All routes are mounted `exact` under `/api/bytechain/colamd-themes` on the Harne
 
 #### Compatibility
 
-- **Runtime peer** — `@deepseek-ai/dsh-skill` is declared as an *optional* peer (`^0.2.0-rc || ^0.2.1-rc || … || ^0.2.9-rc`; semver's prerelease rule forces one comparator per rc patch line, so every 0.2.x rc release (0.2.0–0.2.9) is accepted without further edits; 0.1.x and 0.3+ host lines are out of scope). The market checks it against the DSH runtime version, while standalone `npm install` is unaffected
+- **Runtime compatibility** — `engines.dsh` explicitly declares `>=0.2.0-rc <0.4.0-0`, which the official DSH install gate evaluates first (prereleases included, so 0.3.0 alpha/rc/stable all pass) and leaves standalone `npm install` unaffected. `@deepseek-ai/dsh-skill` remains an *optional* peer covering the same 0.2.0-rc → 0.4.0 window (`^0.2.0-rc || … || ^0.3.0-alpha || >=0.2.0 <0.4.0-0`) as a fallback for older gates/markets that only read `peerDependencies`
 - **Backward compatibility** — the runtime consumes only the stable `BUNDLED_SKILL_RANK` constant, and the host entry's `apply()` tolerates skills-service protocol drift (warning instead of a broken profile load)
 - **Platform compat layer** — [`src/compat.ts`](src/compat.ts) probes the installed `@bytechain.cn/colamd` version and its `themes/contract.json` for contract drift, and the renderer verifies the export API surface at init; platform upgrades are diagnosed clearly at `cthemes validate`/export time instead of failing cryptically
 - **Bundle contents** — `dist/` (CLI + host entry + preview/slide renderers + OOXML writers), `client/` (client bundle), `themes/` (57 contract CSS theme files plus 12 ColaMD built-in themes under `themes/core/`, all passing `validate`), `skills/` (bundled skill), `cordis.patch.yml`
@@ -506,9 +508,13 @@ cthemes set-theme my-brand --remove
 | `list` | List all generated themes |
 | `validate <file>` | Validate a theme CSS (2.8 contract + paradigm + slide token rules) or a slides markdown file (directive contract); with a platform compat report |
 | `check-pdf <file>` | Content-check an exported PDF: paper size, page count, blank pages, deck chrome (PDF-01…06); `-d <deck.md>` enables slide parity checks |
+| `doctor [--json]` | Self-check Node, dist stamp, ColaMD contract, Chromium, theme fonts and config |
+| `preview <input>` | Local live preview server with theme switching and auto refresh (`-p/--port`, `-t/--theme`) |
 | `set-theme <name>` | Set, register, or remove export themes |
 | `export-html <input>` | Export Markdown → standalone HTML |
 | `export-pdf <input>` | Export Markdown → PDF |
+| `export-docx <input>` | Export Markdown → DOCX (Word) |
+| `export-pptx <input>` | Export Markdown / deck → PPTX (16:9 slides) |
 | `export <inputs...>` | Batch export multiple files or directories |
 
 ### Extract options

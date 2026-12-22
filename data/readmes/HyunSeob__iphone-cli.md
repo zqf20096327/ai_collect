@@ -184,7 +184,8 @@ Standalone `iph read` and MCP `iph_read` return the screen as usual. After about
 - `id=…` matches the accessibility identifier or the element `id` from `iph read`; `id~=` and `id/regex/` work too
 - `value="…"`, `value~=…`
 - `within="<selector>"` only inside that element, `index=N` the Nth match (from 0)
-- Several matches are an `ambiguous_selector` error with the candidates; nothing is picked for you
+- `tap`, `pinch --at`, and `scroll --until` count a button and its same-label text at the same position as one target. If you get `ambiguous_selector`, use the order in `candidates`. For example, `index=1` selects the second candidate.
+- Batch `assert`, `waitFor`, `readField`, and `readList` rows and groups count targets the same way. `iph find`, containers in `within`, and `readList` columns and `until` count individual elements. To tap a specific `find` result, use its `id`.
 
 Rows labelled `"name, value"` (as in Settings: `"Wi-Fi, HomeNet"`) also match `label="Wi-Fi"`.
 
@@ -483,7 +484,11 @@ iph diagnose -- read --full        # run the failing iph command once and captur
 iph diagnose --wifi -- read        # start with USB connected; unplug when prompted
 ```
 
-Attach the generated `iph-diagnostics-*.txt` to a [GitHub issue](https://github.com/HyunSeob/iphone-cli/issues/new/choose), along with the reproduction steps and expected/actual behavior. The file contains readable JSON: versions and network state, raw and parsed usbmuxd lists, phone facts and wireless settings, pairing/connection/tunnel errors with timings, Bonjour advertisements and endpoint TCP probes, recent connection events and daemon logs, and related macOS system logs. UDIDs, addresses, command arguments and captured output are retained for debugging. Pairing records and private keys are not collected.
+**Review the file before sharing.** By default, `iph diagnose` replaces device UDIDs, MAC addresses and IPv4/IPv6 addresses with labels such as `<DEVICE_1>`, `<MAC_1>` and `<IP_1>`. The same value gets the same label throughout one report, including in logs and errors. Device names, local paths, command arguments, screen content and unrecognized formats can still expose private information. Remove sensitive details before attaching `iph-diagnostics-*.txt` to a [GitHub issue](https://github.com/HyunSeob/iphone-cli/issues/new/choose) with your reproduction steps and expected and actual behavior.
+
+For private debugging, `iph diagnose --no-redact` keeps the original identifiers and addresses. **Do not post that file publicly.** The report and command result both indicate whether masking was enabled with the `redacted` field.
+
+The JSON report includes versions and network state, raw and parsed usbmuxd lists, phone facts and wireless settings, pairing/connection/tunnel errors with timings, Bonjour advertisements and endpoint TCP probes, recent connection events and daemon logs, and related macOS system logs. Pairing records and private keys are not collected.
 
 `--wifi` records USB facts first, then observes discovery for 30 seconds while you unplug the cable. `--duration 60` changes that observation window. The phone selected during the USB baseline remains selected after it disappears; use `--udid` when several phones are attached. Bonjour services may belong to other devices, so the report preserves the advertisements without assuming their identity. On Windows, the Bonjour checks use `dns-sd` if it is installed; missing tools and failed checks are recorded and do not prevent the attachment.
 

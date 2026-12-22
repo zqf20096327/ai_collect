@@ -21,6 +21,10 @@ Refreshed every 6 hours by GitHub Actions (`.github/workflows/deploy.yml`) and d
 | [Artificial Analysis API](https://artificialanalysis.ai/) (free tier, `AA_API_KEY` secret) | Intelligence Index, cost per task, capability indices, token prices and speed for each model and reasoning level; snapshot in `data/aa-api/` |
 | [Artificial Analysis Coding Agents](https://artificialanalysis.ai/agents/coding) | Coding Agent Index and cost per task |
 | [CursorBench](https://cursor.com/cursorbench) | CursorBench scores and cost per task |
+| [OpenCode model list](https://opencode.ai/inference/go/v1/models) | OpenCode Go and Go Plus: monthly limit per model ([scripts/opencode.mjs](scripts/opencode.mjs)) |
+| [Command Code plan pages](https://commandcode.ai/docs/plans/goat) | Command Code's five individual plans: monthly credits per model ([scripts/commandcode.mjs](scripts/commandcode.mjs)) |
+| Z.ai plan pages ([international](https://docs.z.ai/devpack/overview), [mainland](https://docs.bigmodel.cn/cn/coding-plan/overview)) | GLM Coding plans: weekly credits and credits per token ([scripts/glm.mjs](scripts/glm.mjs)) |
+| [Ollama](https://ollama.com/pricing), [OpenDesign](https://open-design.ai/pricing/), [MiMo](https://mimo.mi.com/docs/en-US/price/token-plan) | Their plans: monthly credits and prices or credits per model ([scripts/vendor-plans.mjs](scripts/vendor-plans.mjs)) |
 | [Arena](https://arena.ai/leaderboard) ([dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset), CC BY 4.0); saved copy in `data/arena/` | Arena agent cost per task, and Arena Agent, Agent: Code, Code Arena, Text and Text: Coding ratings (votes, shown beside Artificial Analysis, not mixed in) |
 | [Fei2411/real-api-pricing](https://github.com/Fei2411/real-api-pricing) | Subscription subsidies |
 | [adamholter/priors](https://github.com/adamholter/priors) | Subsidies where Fei2411 has none, per-test scores, T3 Code turn costs |
@@ -30,7 +34,7 @@ Refreshed every 6 hours by GitHub Actions (`.github/workflows/deploy.yml`) and d
 | [GitHub Copilot](https://github.com/features/copilot/plans), [Ollama](https://ollama.com/pricing), [Kilo Pass](https://kilo.ai/pricing) | Credit-based plans; Copilot Fusion levels and the plans that offer them |
 | [ARC Prize](https://arcprize.org/leaderboard) | ARC-AGI-2 scores |
 
-Intelligence Index version: the site's scores stay on Artificial Analysis' v5 (`AA_II_PIN` in [scripts/aa-snapshot.mjs](scripts/aa-snapshot.mjs)). AA moved to v5.1 on 2026-12-18, where scores run about 3 points lower and only some models are rescored so far. A live read on v5.1 is kept apart in `data/aa-api/models-free-next.json.gz` and shown only as its own benchmark, "Intelligence Index v5.1 (new scale)"; Fei2411 and Priors scores on v5.1 are kept out of the site's scores the same way. Move the pin to switch.
+Intelligence Index version: the page shows Artificial Analysis' v5.1 by default, with v5 as a setting. AA moved to v5.1 on 2026-12-18 and has rescored only part of its models, so the build runs on the frozen v5 snapshot (`data/aa-api/models-free.json.gz`) and then [scripts/ii-scale.mjs](scripts/ii-scale.mjs) moves every row to v5.1: AA's own numbers from `data/aa-api/models-free-next.json.gz` where it has them, otherwise an estimate from v5 by the median shift over the model levels scored on both (marked `~`). Models released since the switch have no v5 score and are not listed under v5.
 
 Copilot Fusion and Copilot models that Artificial Analysis has not scored on its Intelligence Index (MAI Code) appear only with the Coding Agent score and cost per task, from AA's runs in GitHub's Copilot agents, including runs AA lists as unavailable ([scripts/copilot-fusion.mjs](scripts/copilot-fusion.mjs)).
 

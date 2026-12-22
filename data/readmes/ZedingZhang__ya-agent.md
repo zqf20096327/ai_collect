@@ -4,7 +4,7 @@
 
 Ya is a desktop and CLI agent for DeepSeek built around **persistent named bots instead of disposable sessions**.
 
-Rather than opening throwaway chat sessions, you keep dedicated bots for recurring jobs—each with its own name, optional standing instructions, ongoing conversation history, drafts, and folder access. Ya defaults to `DeepSeek-V4.1-Flash-1017` (with vision) and supports `DeepSeek-V4-Pro-0813`, stores long-term memory locally in SQLite via Octop Memory, shows diffs before changing files, and offers a CLI for one-off tasks and shell verification (`--local --exec`).
+Rather than opening throwaway chat sessions, you keep dedicated bots for recurring jobs—each with its own name, optional standing instructions, ongoing conversation history, drafts, and folder access. Ya defaults to `DeepSeek-V4.1-Flash-1214` (with vision) and supports `DeepSeek-V4-Pro-0813`, stores long-term memory locally in SQLite via Octop Memory, shows diffs before changing files, and offers a CLI for one-off tasks and shell verification (`--local --exec`).
 
 ## Desktop preview
 
@@ -16,11 +16,12 @@ Work directly with the default **Ya** bot or create named bots for ongoing proje
 
 - **Bots instead of sessions:** create named bots with optional standing instructions, keep each bot's drafts, conversation history, and file diffs across restarts, and switch between bots instead of starting throwaway chats.
 - Each bot keeps its full transcript locally. Its index links requests and completed replies, so revisiting a project can recover a correction from a later “continue” turn within the 32 KiB history budget.
-- **Built for DeepSeek:** supports `deepseek-flash` (`DeepSeek-V4.1-Flash-1017`, vision) and `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`), thinking effort (`low`, `high`, `max`), browser platform-account sign-in (PKCE), and API keys.
-- **Per-bot folder access & diff approval:** desktop bots start with no filesystem access until you grant one folder; file tools cannot delete files and show diffs before writing; shell commands (desktop **Allow shell commands**, CLI `--local --exec`) and ToA require separate confirmation.
+- **Built for DeepSeek:** supports `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`, vision) and `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`), thinking effort (`low`, `high`, `max`), browser platform-account sign-in (PKCE), and API keys.
+- **Per-bot folder access & diff approval:** desktop bots start with no filesystem access until you grant one folder; file tools cannot delete files and show diffs before writing; shell commands (desktop **Allow shell commands**, CLI `--local --exec`) require separate confirmation.
 - **Reviewable local memory:** feedback after an answer creates candidate memory cards in local SQLite (`octop-memory==1.0.4`); only cards you approve are recalled in future tasks.
-- **Tree of Agents (ToA)** coordinates up to two workers under the task’s web setting, shared token budget, and per-worker timeout after confirmation. The CLI and desktop show each worker’s progress.
-- **Project instructions:** workspace tasks load `AGENTS.md` and `CLAUDE.md` from the workspace root automatically. [Details](docs/cli-and-tools.md#local-workspace-tools---local)
+- **Subagents:** the model can hand research to up to four parallel read-only subagents, each with its own context, and gets back only their reports. The CLI and desktop show their progress.
+- **Instruction files:** `~/.ya/AGENTS.md` applies to every task; workspace tasks also load `AGENTS.md` and `CLAUDE.md` from the workspace root and from the folders they work in. [Details](docs/cli-and-tools.md#instruction-files)
+- **Long conversations** continue from a summary the model writes when the context is full. [Details](docs/cli-and-tools.md#long-conversations)
 - **Agent skills** let desktop bots and the CLI reuse workflows from `SKILL.md` files. Start a request with `$skill-name` or let Ya choose from personal and authorized workspace skills. [Write and use a skill](docs/cli-and-tools.md#agent-skills)
 - **MCP tools** connect up to 8 local or remote servers for one task. Tick them in desktop Task options or repeat `ya ask --mcp <server>`. Each call shows the tool and arguments for approval. [Configuration and examples](docs/cli-and-tools.md#mcp-tools)
 - **Desktop app & CLI:** both interfaces share config, auth, memory, and cross-process task history; the Electron renderer has no direct Node.js or filesystem access and talks to the main process over a narrow preload bridge.
@@ -65,7 +66,7 @@ ya ask --local --exec --workspace "$PWD" "Fix the bug and run the relevant tests
 - **Bots, not sessions:** start with **Ya** or press `Ctrl/⌘+N` (**New bot**) to give a bot a name and standing instructions; each keeps its own conversation history and draft, and you can edit its profile anytime via **Edit bot**.
 - **Per-bot folder grants:** open **Files → Choose folder… → Grant access** to scope file tools to one directory and its subfolders, backed by native directory-identity checks where supported; replace or **Revoke access** anytime.
 - **File diffs without Git:** successful `local_write` and `local_edit` actions render expandable inline diff cards and record per-operation history in **Changes**.
-- **Workspace controls:** `Ctrl/⌘+B` toggles the sidebar, `Ctrl/⌘+Enter` sends a task, model and reasoning selectors save immediately, and **Task options** manages local tools, web search, ToA, and image detail. Bilingual **English / 简体中文** UI and **Memory** review are built in.
+- **Workspace controls:** `Ctrl/⌘+B` toggles the sidebar, `Ctrl/⌘+Enter` sends a task, model and reasoning selectors save immediately, and **Task options** manages local tools, web search, and image detail. Bilingual **English / 简体中文** UI and **Memory** review are built in.
 - **Shell commands:** turn on **Allow shell commands** in Task options (with local tools on) to let a bot run tests and builds in its granted folder. Each command shows its exact text, directory and timeout and needs your approval.
 
 <details>
@@ -97,13 +98,14 @@ ya ask --format markdown "Create a concise table" > answer.md
 
 # Multi-turn: follow up on the last answer here, or chat interactively
 ya ask -c "Now make it shorter"
-ya chat --local --exec
+ya chat --local --exec   # /undo takes back file changes, /plan toggles plan mode, /model, /<skill>
+
+# Plan without changing anything, or get JSON for a script
+ya ask --local --plan "How should we add pagination?"
+ya ask --format json "Explain recursion" > answer.json
 
 # Vision input (deepseek-flash)
 ya ask --image ./chart.png --image-detail high "Read this chart"
-
-# Tree of Agents (prompts before starting; --yes for non-interactive)
-ya ask --toa --toa-workers 2 "Evaluate this architecture trade-off"
 
 # Local workspace tools and verified shell execution
 ya ask --local --workspace "$PWD" "Summarize the notes directory"
@@ -124,7 +126,7 @@ ya history clear tasks --older-than 30 --dry-run
 
 | CLI alias | API model ID | Current model version | Image input |
 | --- | --- | --- | --- |
-| `flash` (default) | `deepseek-flash` | `DeepSeek-V4.1-Flash-1017` | Yes |
+| `flash` (default) | `deepseek-flash` | `DeepSeek-V4.1-Flash-1214` | Yes |
 | `pro` | `deepseek-v4-pro` | `DeepSeek-V4-Pro-0813` | No |
 
 > [!WARNING]
@@ -140,8 +142,10 @@ See the [CLI, tools, configuration, and memory reference](docs/cli-and-tools.md)
 | Scoped workspace file tools & approval diffs | Yes (per-bot folder grant) | Yes (`--local`, optional `--approve`) |
 | Approved shell command execution (`local_run`) | Yes (per-task opt-in, each command approved) | Yes (`--local --exec`, optional `--approve-commands`) |
 | Task plan for multi-step work (`todo_write`) | Yes (shown above the answer) | Yes (printed to `stderr`) |
+| Plan mode & undo of file changes | Yes | Yes (`--plan`, `/undo` in `ya chat`) |
+| Background commands, questions from the model & refusals with a reason | Yes | Yes (interactive terminal for questions and reasons) |
 | DeepSeek account sign-in & vision input | Yes | Yes |
-| Web search, ToA preflight & thinking controls | Yes | Yes |
+| Web search, subagents & thinking controls | Yes | Yes |
 | Octop Memory review & pruning | Yes | Yes (`ya memory ...`) |
 
 ## Platform support
@@ -192,8 +196,8 @@ src/
   commands.ts              approved shell execution, output bounds, process cancellation
   memory.ts                typed Octop Memory process adapter
   octop-memory.py          SQLite memory lifecycle, recall, and JSON migration
-  orchestrator.ts          single-agent, ToA, web, and local orchestration
-  tokens.ts                ToA cumulative completion-token budget tracking
+  orchestrator.ts          agent loop, subagents, web, and local orchestration
+  tokens.ts                token usage totals
   cancellation.ts          shared AbortSignal propagation helpers
   tasks.ts                 durable cross-process task identity and lifecycle store
   task-records.ts          task record schema, validation, and secret redaction
@@ -221,7 +225,7 @@ tests/                     Vitest behavior and regression test suite
 
 - [Installation and standalone releases](docs/installation.md) — standalone binaries, npm tarball, source install, SHA-256 verification
 - [Desktop application guide](docs/desktop.md) — persistent named bots, folder grants, diffs, atomic writes, renderer isolation
-- [CLI, tools, configuration, and memory](docs/cli-and-tools.md) — flags, models, vision, ToA, local tools, `--exec`, Octop Memory
+- [CLI, tools, configuration, and memory](docs/cli-and-tools.md) — flags, models, vision, subagents, local tools, `--exec`, Octop Memory
 - [Authentication, security boundaries, and networking](docs/security-and-auth.md) — PKCE login, Keychain/plaintext storage, env allowlist, TLS proxies
 - [Release signing](docs/release-signing.md) — macOS Developer ID / ad-hoc signing, notarization, verification
 

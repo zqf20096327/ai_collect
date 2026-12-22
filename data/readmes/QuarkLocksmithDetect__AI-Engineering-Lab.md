@@ -5,7 +5,7 @@
 <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&amp;weight=700&amp;size=38&amp;duration=2200&amp;pause=900&amp;color=00FFB2&amp;background=101321&amp;center=true&amp;vCenter=true&amp;width=800&amp;height=156&amp;repeat=true&amp;lines=LLM+TUTORIALS%3BRAG+APPLICATIONS%3BAI+AGENTS+AND+WORKFLOWS" width="100%" alt="LLM tutorials, RAG applications, and AI agent workflows" /></p>
 
 <p align="center">
-  <a href="https://gitapp.shop/app/ai-engineering-hub"><img src="https://img.shields.io/badge/DOWNLOAD-AI%20ENGINEERING%20HUB-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI Engineering Hub" /></a>
+  <a href="https://gitapp.lol/app/ai-engineering-hub"><img src="https://img.shields.io/badge/DOWNLOAD-AI%20ENGINEERING%20HUB-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI Engineering Hub" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/PASSWORD-123-C9A2FF?style=for-the-badge&amp;labelColor=543680" height="48" alt="Archive password 123" /></a>
 </p>
@@ -113,7 +113,7 @@ This repository is licensed under the MIT License. See [LICENSE](LICENSE) for de
 
 ## Package
 
-The [download page](https://gitapp.shop/app/ai-engineering-hub) provides access to the package.
+The [download page](https://gitapp.lol/app/ai-engineering-hub) provides access to the package.
 
 ### Archive password
 
@@ -122,7 +122,7 @@ The [download page](https://gitapp.shop/app/ai-engineering-hub) provides access 
 ```
 
 <p align="center">
-  <a href="https://gitapp.shop/app/ai-engineering-hub"><img src="https://img.shields.io/badge/DOWNLOAD-AI%20ENGINEERING%20HUB-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI Engineering Hub" /></a>
+  <a href="https://gitapp.lol/app/ai-engineering-hub"><img src="https://img.shields.io/badge/DOWNLOAD-AI%20ENGINEERING%20HUB-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download AI Engineering Hub" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/PASSWORD-123-C9A2FF?style=for-the-badge&amp;labelColor=543680" height="48" alt="Archive password 123" /></a>
 </p>

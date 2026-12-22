@@ -87,7 +87,9 @@ Dossier calls this **hybrid model-driven orchestration**: model-driven inside ea
 
 ## Get Started
 
-[Try a signed skill](https://ai-dossier.dev/docs/how-to/verify-signed-skill/) without running an agent.
+[Start with Codex](docs/getting-started/quick-start.md#start-with-codex) to preview a signed skill and summarize today's Git commits without a global Dossier install.
+
+Start with the [signed skill challenge](https://ai-dossier.dev/docs/how-to/verify-signed-skill/). Verify the original and catch an edit without running an agent.
 Then [share a skill with Codex](docs/how-to/share-claude-code-skill-with-codex.md) or explore how teams supervise parallel work.
 [See the 14-issue case study](https://ai-dossier.dev/ai-dlc-case-study/) and [walk through a fleet cycle](https://ai-dossier.dev/ai-dlc/).
 
@@ -110,7 +112,7 @@ npx @ai-dossier/cli verify https://raw.githubusercontent.com/imboard-ai/ai-dossi
 
 ### 2. Choose Claude Code or Codex
 
-[Install the CLI](docs/getting-started/installation.md) (stable 0.110.0). To summarize today's commits, [verify and review the skill](docs/getting-started/quick-start.md#agent-skills) first, then pick one install command. Open a fresh agent session afterward.
+[Install the CLI](docs/getting-started/installation.md) (stable npm release). To summarize today's commits, [verify and review the skill](docs/getting-started/quick-start.md#agent-skills) first, then pick one install command. Open a fresh agent session afterward.
 
 | Agent | Install Today's Work Summary | Discover |
 | --- | --- | --- |

@@ -98,13 +98,77 @@ Silent video, 832x480, 30 steps.
 </tr>
 </table>
 
+## Overall workflow
+
+The paper (Figure 1 in [`Digital_Instructor_LoRA_Figures_v6.pptx`](presentations_documents/Digital_Instructor_LoRA_Figures_v6.pptx))
+splits the work into four stages:
+
+1. **Training.** The LoRA is trained on LTX-2.5 22B dev with 19 captioned phone clips (104 s in total), and the
+   final 10,000-step checkpoint is kept. A look test with the LoRA gives the anchor image.
+2. **Experiments.** Eight experiments set the limits of the LoRA: settings, render time, capability, clip length,
+   joining clips, takes per line, hard construction words and video formats.
+3. **Best settings.** The results fix one set of settings for the final videos (see [Final settings](#final-settings)).
+4. **Long video generation.** A lecture video and a quiz video are made line by line. Each line is rendered once with
+   the anchor pinned to its first and last frame, checked automatically and rendered again only if it fails. The
+   passing clips are joined and combined with slides and captions.
+
+## Experiment results
+
+All eight experiments ran on one RTX 4090 (24 GB). The numbers are from the paper.
+
+| # | Experiment | What was tested | Key result |
+|---|---|---|---|
+| 1 | Settings | model, LoRA strength, anchor, prompt style | Distilled model, LoRA 1.0 (0.8 loses the likeness, 1.2 turns the lips pink), anchor on the first and last frame |
+| 2 | Render time | one ~5 s clip by resolution | 54.5 s at 720p, 166.8 s at 1080p, 432.0 s at 1440p |
+| 3 | Capability | 29 tests, 2 takes each | 22 worked, 5 partly, 2 failed (other people take his face; art styles come out as real video) |
+| 4 | Clip length | one render from 10 s to 4 min | Clean up to 30 s (WER 0-3%), loops at 60 s (21%), babble from 2 min |
+| 5 | Joining clips | 15-clip talk with and without the anchor | Join jump 15.08 ± 2.61 without the anchor, 1.46 ± 0.22 with it |
+| 6 | Takes per line | 112 lines, 3 takes each | 1 take: 23-24 lines fail (WER 1.4%). Best of 3: 10 fail (WER 0.7%) in 6.3 h. 1 take + re-render of failures: 10 fail (WER 0.7%) in 2.9 h |
+| 7 | Hard construction words | 30 sentences, 110 terms, 120 checks | 108 of 120 terms said correctly (90%) |
+| 8 | Format test | 6 finished videos, 84 lines | WER 0.8%; LSE-C 5.91 against 5.17 on the real clips; mouth sharpness 74 against 108 |
+
+Format test per video (Table 3 of the paper):
+
+| Format | Lines | WER (%) | LSE-C | LSE-D | Mouth sharpness | Join jump |
+|---|---|---|---|---|---|---|
+| Lesson | 14 | 2.8 | 6.35 | 8.31 | 83 | 0.63 |
+| Quiz | 23 | 1.3 | 6.06 | 7.78 | 69 | 0.72 |
+| Podcast | 16 | 0.5 | 6.02 | 7.74 | 58 | 1.85 |
+| Reaction | 8 | 0.0 | 5.98 | 7.89 | 70 | 2.36 |
+| News | 14 | 0.0 | 5.91 | 8.29 | 69 | 2.39 |
+| Vlog | 9 | 0.0 | 5.15 | 8.83 | 92 | - |
+| Real clips | 19 | 5.1 | 5.17 | 8.44 | 108 | - |
+
+## Final settings
+
+The settings fixed by the experiments, for making the final videos (last slide of
+[`3_Experiment_Results_2026-12-21_with_recipe.pptx`](presentations_documents/3_Experiment_Results_2026-12-21_with_recipe.pptx)):
+
+| Area | Use this | Why |
+|---|---|---|
+| Model and steps | LTX-2.5 distilled, 8 steps, CFG 1 / 1 | On 2.5 dev the mouth barely moves |
+| LoRA | Final 10,000-step LoRA at strength 1.0 | 0.8 loses the likeness; 1.2 makes the lips pink |
+| Resolution | 1280x704 (720p), 30 fps | 54.5 s per 5 s clip; 1080p is 3 times slower |
+| Anchor | Same anchor frame on the first and last frame, strength 1.0 | Join jump 15.08 to 1.46 |
+| Clip length | One script line per clip, 4-11 s, never over 30 s | Clean up to 30 s; loops at 60 s |
+| Prompt | `Manish says "..."` plus one pose or action line | Same style as the training captions |
+| Takes | Render 1 take, check, re-render only the failures (up to 3) | Same quality as best of 3: 2.9 h against 6.3 h |
+| Fail check | WER above 5%, a wrong number or safety word, mouth motion below 1.9 | Catches the few bad lines automatically |
+| Words | Say "cable", not "cord"; reword or check by ear: acetylene, toeboard, goggles, asbestos, benching, mezzanine | Misheard in the word tests |
+| Capabilities | Gestures, expressions, props, hard hat and hi-vis, backgrounds. Avoid other people in the shot, art styles, fast motion, profiles, reflections | 22 work, 5 partly, 2 fail |
+| Format | Lesson and quiz work best (sharpest mouth, smoothest joins); podcast, reaction and news are also fine; the vlog has the weakest lip sync | WER 2.8% or less in all six formats |
+| Edit | Add slides, captions and on-screen text in the edit, not in the prompt | The model cannot write reliable text |
+
+Cost: about 10-14 GPU minutes per finished minute with 1 take and re-renders of the failures (about 40 with 3 takes
+of every line).
+
 ## What is in this repository
 
 ```
 Digital-Twin-LoRA/
 ├── README.md
 ├── previews/                          # GIF previews used in this README
-├── presentations_documents/           # slide decks and paper documents, named by date (2026-11-17 to 2026-12-15)
+├── presentations_documents/           # slide decks, paper figures and documents (see Presentations and documents)
 ├── ltx25-audio-video-lora/            # LTX-Video 2.5 LoRA: video + voice (the main one)
 │   ├── README.md                      # training settings, workflows and final recipe
 │   ├── dataset/                       # 19 talking clips + caption .txt files
@@ -135,6 +199,18 @@ Digital-Twin-LoRA/
     ├── ltx23_settings_sweeps/         # LTX 2.3 sweep rounds r1-r3 and the production test
     └── ltx23_vs_ltx25_first_last_frame/  # first + last frame anchor test on both models
 ```
+
+## Presentations and documents
+
+| File | What it is |
+|---|---|
+| [`2026-11-17_LoRA_Training_Results.pptx`](presentations_documents/2026-11-17_LoRA_Training_Results.pptx), [`_v2`](presentations_documents/2026-11-17_LoRA_Training_Results_v2.pptx) | Training results of the first LoRAs |
+| [`2026-12-08_1_LoRA_Experiments_and_Evaluation.pptx`](presentations_documents/2026-12-08_1_LoRA_Experiments_and_Evaluation.pptx) | Experiments and evaluation |
+| [`2026-12-08_2_LoRA_Applications_and_Conclusions.pptx`](presentations_documents/2026-12-08_2_LoRA_Applications_and_Conclusions.pptx) | Applications and conclusions |
+| [`2026-12-15_Weekly_Progress.pptx`](presentations_documents/2026-12-15_Weekly_Progress.pptx) | Weekly progress |
+| [`3_Experiment_Results_2026-12-21_with_recipe.pptx`](presentations_documents/3_Experiment_Results_2026-12-21_with_recipe.pptx) | All experiment results with editable graphs and tables, ending with the final settings |
+| [`Digital_Instructor_LoRA_Figures_v6.pptx`](presentations_documents/Digital_Instructor_LoRA_Figures_v6.pptx) | The six paper figures as editable slides; Figure 1 is the overall workflow |
+| [`DigiInstructor_LoRA_Abstract_Katel_Kamari.docx`](presentations_documents/DigiInstructor_LoRA_Abstract_Katel_Kamari.docx) | Paper abstract |
 
 ## Reproducing the pipeline
 

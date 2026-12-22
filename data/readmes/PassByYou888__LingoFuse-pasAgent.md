@@ -1,5 +1,7 @@
 # pasAgent
 
+> **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
+
 **工业级 Pascal 智能体技术体系 —— 让 AI 学会用你的 Pascal 代码**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -541,21 +543,13 @@ git clone --recursive https://github.com/PassByYou888/LingoFuse.git
 
 ---
 
-## 👤 关于作者
-
-**老张（QQ: 600585）**
-
-看不惯跨语言调用得写一箩筐胶水代码，干脆撸了 LingoFuse；又看不惯 Pascal 老代码接不进 AI 时代，顺手撸了 pasAgent；还看不惯 AI 只能理解文字，于是 v3 走上了多模态之路。
-
-欢迎反馈、建议、PR。
-
----
-
 ## 📄 版权与授权协议
 
 本仓库的 Pascal 智能体源码、示例与文档由老张（PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布；再分发时保留版权声明与许可声明。
 
 本仓库不随仓打包第三方源码、二进制库或模型权重。运行所需的 LingoFuse 原生库（MIT）、zIPC（MIT）、LingoFuse-pasAgent-v3 等属于独立项目，分别适用各自许可；文档提到的第三方 LLM 服务与模型权重按对应发布方许可另行获取。
+
+---
 
 ## 🔗 快速链接
 
@@ -574,3 +568,56 @@ git clone --recursive https://github.com/PassByYou888/LingoFuse.git
 ---
 
 *项目始于 2026 年，持续迭代中。有问题提 Issue，急事加 Q。*
+
+---
+
+## 项目依赖关系
+
+- 构建与运行所需的工具链、第三方组件与模型等依赖见上文对应章节。
+- 相关仓库与项目：[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)、[LingoFuse](https://github.com/PassByYou888/LingoFuse)、[zIPC](https://github.com/PassByYou888/zIPC)。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 跨语言 RPC 与分布式体系（S07）
+- 服务器体系：网络底层与 IO 引擎（S03）、传统 ZNet 直连网络（S04）、C4 服务器（S05）、服务器 VM（S06）
+- 基础库体系（S01）
+- 对象数据与存储体系（S02）
+- 脚本引擎与 Pascal VM 体系（S08）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：565,823 行
+- 物理行：720,356 行
+- 代码文件：533 个
+- 语言构成：Pascal 539,509 行（95.3%）；Python 18,026 行（3.2%）；HTML/CSS 6,925 行（1.2%）；ASM 830 行（0.1%）；Shell/Bat/PS 533 行（0.1%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 7,723,628 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 154,472,560 tokens、输出约 61,789,024 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,059（$431）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥6,581（$927）
+- GPT（GPT-6.2 Sol）：约 ¥6,581（$927）
+
+---
+
+## 👤 关于作者
+
+**老张（QQ: 600585）**
+
+看不惯跨语言调用得写一箩筐胶水代码，干脆撸了 LingoFuse；又看不惯 Pascal 老代码接不进 AI 时代，顺手撸了 pasAgent；还看不惯 AI 只能理解文字，于是 v3 走上了多模态之路。
+
+欢迎反馈、建议、PR。

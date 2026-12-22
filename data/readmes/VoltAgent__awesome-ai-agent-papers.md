@@ -16,7 +16,7 @@
 </div>
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Papers Count](https://img.shields.io/badge/Research%20Papers-417-b31b1b)
+![Papers Count](https://img.shields.io/badge/Research%20Papers-418-b31b1b)
 ![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-ai-agent-papers?label=Last%20update)
 [![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
 
@@ -49,8 +49,10 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 
 - [Multi-Agent](#multi-agent) (66)
 - [Memory & RAG](#memory--rag) (63)
-- [Eval & Observability](#eval--observability) (94)
+- [Eval & Observability](#eval--observability) (95)
 - [Agent Tooling](#agent-tooling) (109)
+- [AI Agent Security](#ai-agent-security) (86)
+- [Agent Tooling](#agent-tooling) (110)
 - [AI Agent Security](#ai-agent-security) (85)
 
 <br>
@@ -58,33 +60,7 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 
 
 
-<br/>
 
-You ship products with AI, but every launch still dies quietly because nobody posts about it. [EveryFeed](https://everyfeed.ai/) plugs your AI assistant into a social workspace that drafts, schedules, and publishes across 35+ channels — no agency, no marketing hire.
-
-<a href="https://everyfeed.ai/">
-<img src="https://cdn.voltagent.dev/awesome-repo/everyfeed-social.png" alt="everyfeed"  /><br/>
-</a>
-
-<br/>
-
-
-
-<a href="https://launchkit.getdesign.md/">
-<img src="https://cdn.voltagent.dev/awesome-repo/website-starter-kit-banner-dark-0315e5f9c1.png" alt="launchkit"  /><br/>
-</a>
-
-<br/>
-
-
-<a href="https://mobile-starterkit.getdesign.md/">
-<img src="https://cdn.voltagent.dev/awesome-repo/mobile-starter-kit-banner-light-450ba0a9b0.png" alt="mobilekit"  /><br/>
-</a>
-
-<br/>
-
-<details open id="multi-agent">
-<summary><h3 style="display:inline">Multi-Agent (66)</h3></summary>
 
 <br>
 
@@ -164,12 +140,14 @@ You ship products with AI, but every launch still dies quietly because nobody po
 <br>
 
 <details open id="memory--rag">
-<summary><h3 style="display:inline">Memory & RAG (63)</h3></summary>
+<summary><h3 style="display:inline">Memory & RAG (64)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/pdf/2612.26268)** - Keeps text records and the original photos, videos and e-mails, and only picks evidence once a question arrives: a search loop cites the items it relies on, adds photos taken minutes apart in the same city, trims the set to 40 items and lets a vision model read the originals. On the ATM-Bench personal-memory benchmark it beats the best baseline by 3.6–3.8 points while costing at least 5.6x less to run. | <a href="https://arxiv.org/abs/2612.26268"><img src="https://img.shields.io/badge/arXiv-2612.26268-b31b1b.svg" alt="arXiv" /></a> |
+| **[Merge Without Measure: Entity Resolution and Deduplication in Six Agent-Memory Systems](https://arxiv.org/pdf/2612.15556)** - Reads the code of six agent-memory systems (Mem0, Graphiti, Letta, GraphRAG, Cognee, LangMem) as of August 2026 to see how each decides that a new memory matches a stored one: every threshold examined is a hardcoded constant, and none of the six publishes an error rate for that decision. On LongMemEval's 78 knowledge-update questions with a GPT-4o reader and grader, deleting the old fact gets 63 right and keeping both gets 61, but deletion wins on questions about the current value and loses on questions about the earlier one. | <a href="https://arxiv.org/abs/2612.15556"><img src="https://img.shields.io/badge/arXiv-2612.15556-b31b1b.svg" alt="arXiv" /></a> |
 | **[Programmatic Multimodal Memory: Learning to Read Long Videos with Code](https://arxiv.org/pdf/2611.41408)** - The system saves timestamped captions and transcripts at several levels of detail. To answer a question, a model writes Python to find relevant moments and asks a vision model to inspect the clips it selects. | <a href="https://arxiv.org/abs/2611.41408"><img src="https://img.shields.io/badge/arXiv-2611.41408-b31b1b.svg" alt="arXiv" /></a> |
 | **[Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction](https://arxiv.org/pdf/2611.10439)** - Turns trajectories from many users and different agents into lessons, and tags each lesson with who it applies to (one user-agent pair, a user, an agent, or everyone) so useful lessons get shared while private user facts stay put. Comes with CrossLearnBench, which pairs coding and terminal tasks with user preferences and privacy probes. | <a href="https://arxiv.org/abs/2611.10439"><img src="https://img.shields.io/badge/arXiv-2611.10439-b31b1b.svg" alt="arXiv" /></a> |
 | **[Compaction, Decay and Reinforcement in a Two-Tier Conversational Memory: A Paired Evaluation Against Retrieval-Augmented Generation](https://arxiv.org/pdf/2611.09807)** - Stores dated facts that fade when unused and strengthen when recalled. It scored 71.4% versus 64.6% for transcript retrieval on four LoCoMo categories using 34% fewer prompt tokens, but the lead was statistically inconclusive across all five. | <a href="https://arxiv.org/abs/2611.09807"><img src="https://img.shields.io/badge/arXiv-2611.09807-b31b1b.svg" alt="arXiv" /></a> |
@@ -239,12 +217,14 @@ You ship products with AI, but every launch still dies quietly because nobody po
 <br>
 
 <details id="eval--observability">
-<summary><h3 style="display:inline">Eval & Observability (94)</h3></summary>
+<summary><h3 style="display:inline">Eval & Observability (95)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[Evaluating AI Agents on Open-Ended Computer Architecture Design](https://arxiv.org/pdf/2612.21142)** - ArchEval v1 tests whether AI agents can improve on published computer architecture designs. It also compares them with stronger, unpublished designs by human experts. | <a href="https://arxiv.org/abs/2612.21142"><img src="https://img.shields.io/badge/arXiv-2612.21142-b31b1b.svg" alt="arXiv" /></a> |
+| **[WebHarbor: Docking Real Websites for Evolving GUI Agent Environments](https://arxiv.org/pdf/2611.03634)** - Tests and trains web agents on 3,518 tasks in 153 local website replicas, including tasks that require signing in. | <a href="https://arxiv.org/abs/2611.03634"><img src="https://img.shields.io/badge/arXiv-2611.03634-b31b1b.svg" alt="arXiv" /></a> |
 | **[AgentPProf: Semantic Profiler for Long Horizon AI Agents](https://arxiv.org/pdf/2609.20301)** - Tracks where long-running agents spend tokens and time, and which tasks or tool calls cause system side effects. It connects model requests with process activity so those costs can be traced back to the work that caused them. | <a href="https://arxiv.org/abs/2609.20301"><img src="https://img.shields.io/badge/arXiv-2609.20301-b31b1b.svg" alt="arXiv" /></a> |
 | **[Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?](https://arxiv.org/pdf/2612.04093v1)** - Tests whether LLM agents can fix recurring errors by editing the weights of 65 faulty models without hurting performance on other inputs. Success fell from 62% with a known fault and a runnable model to 4% with weights alone. | <a href="https://arxiv.org/abs/2612.04093v1"><img src="https://img.shields.io/badge/arXiv-2612.04093-b31b1b.svg" alt="arXiv" /></a> |
 | **[AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control](https://arxiv.org/pdf/2611.26613)** - Studies frontier agents such as GPT-6 Astra that control robots directly with low-level numerical actions across 12 manipulation benchmarks, where a critic labels each action's outcome and failure mode against the local intent the agent states with it. Agents recover 57.7% of failed actions by the end of the episode, and Grasp accounts for 54.4% of failed actions. | <a href="https://arxiv.org/abs/2611.26613"><img src="https://img.shields.io/badge/arXiv-2611.26613-b31b1b.svg" alt="arXiv" /></a> |
@@ -329,7 +309,4 @@ You ship products with AI, but every launch still dies quietly because nobody po
 | **[Arabic Prompts with English Tools: A Benchmark](https://arxiv.org/pdf/2601.05101v1)** - Introduces the first benchmark for evaluating tool-calling and agentic capabilities of LLMs in Arabic, measuring functional accuracy and robustness in Arabic agentic workflows. | <a href="https://arxiv.org/abs/2601.05101v1"><img src="https://img.shields.io/badge/arXiv-2601.05101-b31b1b.svg" alt="arXiv" /></a> |
 | **[Effects of Personality Steering on Cooperative Behavior in LLM Agents](https://arxiv.org/pdf/2601.05302v2)** - Examines how Big Five personality steering affects cooperative behavior in LLM agents using repeated Prisoner's Dilemma games across multiple model generations. | <a href="https://arxiv.org/abs/2601.05302v2"><img src="https://img.shields.io/badge/arXiv-2601.05302-b31b1b.svg" alt="arXiv" /></a> |
 | **[Analyzing Message-Code Inconsistency in AI Coding Agent-Authored Pull Requests](https://arxiv.org/pdf/2601.04886v2)** - Analyzes message-code inconsistency in pull requests authored by AI coding agents across five agent systems to study trustworthiness of agent-generated PR descriptions. | <a href="https://arxiv.org/abs/2601.04886v2"><img src="https://img.shields.io/badge/arXiv-2601.04886-b31b1b.svg" alt="arXiv" /></a> |
-| **[GUITester: Enabling GUI Agents for Exploratory Defect Discovery](https://arxiv.org/pdf/2601.04500v1)** - Proposes a multi-agent framework for autonomous exploratory GUI testing that decouples navigation from verification via planning-execution and hierarchical reflection modules. | <a href="https://arxiv.org/abs/2601.04500v1"><img src="https://img.shields.io/badge/arXiv-2601.04500-b31b1b.svg" alt="arXiv" /></a> |
-| **[Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems](https://arxiv.org/pdf/2601.04170v1)** - Introduces the concept of agent drift and a composite metric framework for quantifying semantic, coordination, and behavioral degradation in multi-agent LLM systems over extended interactions. | <a href="https://arxiv.org/abs/2601.04170v1"><img src="https://img.shields.io/badge/arXiv-2601.04170-b31b1b.svg" alt="arXiv" /></a> |
-| **[M3MAD-Bench: Are Multi-Agent Debates Really Effective Across Domains and Modalities?](https://arxiv.org/pdf/2601.02854v1)** - Introduces a unified benchmark for evaluating Multi-Agent Debate methods across multiple domains, modalities, and efficiency metrics including token consumption and inference time. | <a href="https://arxiv.org/abs/2601.02854v1"><img src="https://img.shields.io/badge/arXiv-2601.02854-b31b1b.svg" alt="arXiv" /></a> |
-| **[Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts](https://arxiv.org/pdf/2601.03315v1)** - Documents six recurring failure modes across four end-to-end attempts at autonomous ML research using a pipeline of LLM agents mapped to stag
+| **[GUITester: Enabling GUI Agents for Exploratory Defect Discovery](https://arxiv.org/pdf/2601.04500v1)** - Proposes a multi-agent framework for autonomous exploratory 

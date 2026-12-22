@@ -56,7 +56,7 @@
 npx @gitruck/cli@latest install
 ```
 
-安装器会配置 gtrk、安装配套 Skills，并引导填写 API Key。Key 在[同合云控制台](https://cloud.ai-mcn.tv/zh-CN/dashboard)获取；调用云端能力需要账户和可用额度。完成后重新打开 Agent 会话，让新 Skills 生效。
+安装器会配置 gtrk、安装配套 Skills，并引导填写 API Key。Key 的获取方式：打开[同合云官网](https://cloud.ai-mcn.tv/zh-CN)，点「注册 / 登录」（登录即开通），进入[「仪表盘」](https://cloud.ai-mcn.tv/zh-CN/dashboard)复制 API Key；调用云端能力需要账户和可用额度。完成后重新打开 Agent 会话，让新 Skills 生效。
 
 把素材文件夹交给 Agent，然后说：
 
@@ -66,7 +66,7 @@ npx @gitruck/cli@latest install
 
 > 把这条口播剪一版，去掉重复和长停顿，给我能在剪映里继续改的工程。
 
-**Windows 推荐同时安装桌面客户端**，用于预览和精修：[全套安装指南](https://hocassian.feishu.cn/wiki/HCFpwoF7SivIFbkKosgcFMcEnxk) · [客户端下载](https://cloud.ai-mcn.tv/zh-CN/download)。CLI 支持 Windows、macOS、Linux；桌面客户端目前提供 Windows 版。
+**Windows 与 macOS 推荐同时安装桌面客户端**（macOS 客户端名「即刻创剪」），用于预览和精修：[全套安装指南](https://hocassian.feishu.cn/wiki/HCFpwoF7SivIFbkKosgcFMcEnxk) · [客户端下载](https://cloud.ai-mcn.tv/zh-CN/download)。CLI 支持 Windows、macOS、Linux；桌面客户端现支持 Windows 与 macOS。
 
 <details>
 <summary>直接用命令、检查环境与升级</summary>
@@ -99,7 +99,11 @@ codex plugin marketplace add Gitruck/cli
 codex plugin add gtrk@gitruck
 ```
 
-以上几种方式都只装 Skills。gtrk CLI 和 API Key 仍需用 `npx @gitruck/cli@latest install` 安装和配置。
+以上几种方式都只装 Skills，gtrk CLI 和 API Key 还要另外安装和配置：
+- 从插件市场装的，用 `npx -y @gitruck/cli@latest install --no-skills`。插件已经带了 Skill，不加 `--no-skills` 会再装一份。
+- 用 skills CLI 装的，照常用 `npx @gitruck/cli@latest install`。
+
+插件里的 Skill 跟着插件市场更新，不跟 CLI 走。Claude Code 对第三方插件市场默认不在后台自动更新：在 `/plugin` 的 Marketplaces 里给 `gitruck` 打开自动更新，或手动跑 `/plugin marketplace update gitruck`。
 
 </details>
 
@@ -152,6 +156,8 @@ codex plugin add gtrk@gitruck
 | 影视、游戏、旅拍或探店素材 | “看完这些素材，提炼看点，写解说并配画面。” | [通用解说](https://hocassian.feishu.cn/wiki/CmtRwmqzYi5dRtkWKgDc7ApWnre) |
 | 录屏和同时录制的人像 | “把录屏合进来，做成讲师画中画。” | [录屏画中画](https://hocassian.feishu.cn/wiki/GO84wbFqOi9W92kzGzpcc3nQnNh) |
 | 一批现场素材，想保留同期声 | “把这批素材做成纪实 Vlog，保留现场声音，再补旁白。” | [Vlog Skill](skills/gtrk-vlog-docu/SKILL.md) |
+| 一个电商单品，要做一批投放素材 | “给这款产品做一批投放视频：先告诉我要导哪些数据，拆竞品、写脚本，再用我拍的素材出片。” | [电商投放](https://hocassian.feishu.cn/wiki/LJo6wiuLNij9yXk9cv8cXC8hned) |
+| 一条爆款参考片，想做一条自己的 | “照这条视频的钩子、结构和节奏讲我的产品，做一条我自己的，别搬它的画面和原话。” | [爆款复刻](https://hocassian.feishu.cn/wiki/KtA4wrF7gibyTWkFMHXcAJRBnSh) |
 
 长剪短保留原声高光；解说会提炼素材并重新讲述。具体流程、交付文件和可选环节见[工作流指南](docs/workflow.md)。
 
@@ -174,37 +180,49 @@ flowchart LR
     E --> G["导出成片 / 支持的剪辑工程"]
 ```
 
-**当前对话入口在你自己的 Agent 中，客户端没有内置 AI 对话框。** Agent 修改工程后，在客户端查看效果、继续精修；也可以用 `gtrk render` 渲染成片。需要云端渲染的动态图会单独计费，缓存可复用。
+**有两种对话方式：在客户端里点顶栏「导出」左边的「AI」按钮直接对话（内置 AI，按用量扣积分），或在你自己的 Agent 里对话。** 两条路改的是同一份工程，改完在客户端查看效果、继续精修；也可以用 `gtrk render` 渲染成片。需要云端渲染的动态图会单独计费，缓存可复用。
 
 粗剪阶段的三端工程，与完整包装后的导出支持范围不同；[工作流指南](docs/workflow.md)说明每种交付物在哪打开、哪些效果需要渲染。
 
 客户端精修 `.gtrk` 后，用 `gtrk project export --project <目录>` 导出剪映、Premiere XML、FCPXML 或 OTIO，保留精修时间线；不要重跑 `oralcut`，否则会重新生成粗剪。导出会把 MG 颗粒预渲进 NLE 工程，结构导出按次计费，未命中共享缓存的颗粒按分钟计费；`project init` 仍是 0 积分。只选 `gtrk` 时会保留原生 `beat_track` 并自动跳过颗粒预渲。
 
-## gtrk + AI Drama Desk：从分镜到可回轨片段
+别的软件的工程想换一家打开，用 `gtrk project convert <工程文件> --to <格式>`：读进 Premiere XML、FCPXML、OTIO、剪映 / CapCut 草稿或 `.gtrk`，转出任意几种（按次计费，素材不上传）。只迁轨道、片段、素材路径、音量、变速、位置缩放等通用项，转场、特效、调色等不迁，命令逐条列出没迁过去的内容；新版剪映加密草稿请先在剪映里导出 XML。
 
-如果你的素材不是实拍，而是希望把一份分镜稿变成 AI 情景片段，可以把 [Gitruck AI Drama Desk](https://github.com/Gitruck/ai-drama-desk) 接到同一条工程链里。两者分工很清楚：
+## AI 情景片段：内置流程或 AI 动画制片工作台
 
-| 组件 | 负责什么 | 产物 |
+派到 AI 情景动画的段落，制片逻辑固定为 **人设 → 分镜稿 → 分镜图 → 图生视频**。Agent（`/gtrk-ai-drama`）先写人设与分镜稿，再问你走哪条路出片：
+
+| | 整套内置 AI 视频流程 | AI 动画制片工作台 |
 | --- | --- | --- |
-| `gtrk CLI` | 在 Agent 中理解需求、组织工作流、管理 `.gtrk` 工程 | 可继续精修的视频工程 |
-| `AI Drama Desk` | 导入分镜稿、管理角色与画风、生成 keyframe / I2V 片段、导出回轨包 | `return-v1` 片段包 + `manifest` |
-| `gtrk ai-drama lay` | 把工作台导出的片段按 beat 区间铺回工程 | 独立 AI 视频轨 |
+| 在哪做 | 就在对话里，Agent 全程代办，每段出完先给你看 | 单独的桌面程序，逐镜挑图、抽卡 |
+| 出图出片 | 同合云生图 + 生视频，不用配任何第三方 Key；生图缺省 GPT（提示词与参考图经境外模型服务，可换境内引擎） | 默认云端出片（自己的 PixMind Key），也可开本地 ComfyUI |
+| 花费 | 同合云积分：人设图、分镜图按张，视频按秒；先报价再出 | 不扣同合云积分 |
+| 回到工程 | `gtrk ai-drama lay --package` | `gtrk ai-drama lay --desk-project <项目 id>` |
 
-典型路径是：
+内置流程分三段，每段一条命令，出完先停下让你挑：
 
-```text
-分镜稿 md → AI Drama Desk → 角色参考图 / keyframe / I2V → return-v1 导出包
-                                                          ↓
-                                      gtrk ai-drama lay → .gtrk 工程 → 客户端精修
+```bash
+gtrk ai-drama generate --project ./my-video --stage cast --estimate-only --all-stages --json   # 整条链报价
+gtrk ai-drama generate --project ./my-video --stage cast --json     # 人设图
+gtrk ai-drama generate --project ./my-video --stage frames --json   # 分镜图（挑定的人设图作参考）
+gtrk ai-drama generate --project ./my-video --stage video --json    # 图生视频，按 beat 出回轨包
+gtrk ai-drama lay --project ./my-video --package ai-drama/gen/<slug>/<beat>
 ```
 
-工作台支持 mock、云端出口和可选的本地 ComfyUI；你可以先零 GPU、零 Key 跑通流程，再按需要启用真实引擎。已有工作台项目时，CLI 只需要 **API 地址 + 项目 ID**，不需要扫描仓库目录：
+出片单 `ai-drama/gen/plan.json` 由 Agent 写；单镜也能直接用 `gtrk tool video_generate`。走工作台时，分镜稿先 `gtrk ai-drama validate` 再导入，导出后凭项目 ID 回填：
 
 ```bash
 gtrk ai-drama lay --project ./my-video --desk-project <project-id>
 ```
 
-→ [AI Drama Desk README](https://github.com/Gitruck/ai-drama-desk) · [AI 漫剧教程](https://hocassian.feishu.cn/wiki/FRAKwUvBWib2vrkqZ5XcLDRqnOe) · [命令参考](docs/reference.md#命令参考)
+手上没有口播工程、只想做一条 AI 短片时，用 `/gtrk-ai-short`：Agent 先问一次时长、画幅、画风、声音，写好故事与镜头表、报好价再出片。出片单带 `film` 块时 `generate` 不要工程与派单，三段出完一条命令组装成工程，再本地出 mp4：
+
+```bash
+gtrk ai-drama lay --project ./rain-store-ai-short --film --package ai-drama/gen/rain-store/b01
+gtrk render ./rain-store-ai-short/gtrk/project.gtrk --no-particles -o ./rain-store-ai-short/rain-store.mp4
+```
+
+→ [AI 动画制片工作台（下载与教程）](https://ai-mcn.tv/#ai-drama-desk) · [AI Drama Desk README](https://github.com/Gitruck/ai-drama-desk) · [命令参考](docs/reference.md#命令参考)
 
 ## 成片之外，也能只做一件事
 
@@ -213,7 +231,10 @@ gtrk ai-drama lay --project ./my-video --desk-project <project-id>
 | 抠像、降噪、人声分离、超分、补帧、图片运镜、视频译制 | [单点工具箱](https://hocassian.feishu.cn/wiki/Uh19wAphailtSqkt6jsclW0Rnie) · `gtrk tool list` |
 | 做一套多尺寸封面 | [封面工作流](https://hocassian.feishu.cn/wiki/AD5bwUAHris75vkWl4DcsvPJntb) |
 | 把一首歌做成频谱视频 | [音乐可视化 Skill](skills/gtrk-music-visualizer/SKILL.md) |
+| 一张照片加一段视频，直出安卓动态照片 / 苹果实况照片 | `gtrk live-photo-pack <照片> --video <视频>` · [单点工具 Skill](skills/gtrk-tools/SKILL.md) · [命令参考](docs/reference.md#gtrk-live-photo-pack-照片---video-视频--动态照片封装)（苹果那对 `.jpg` + `.mov` 须同一次导入，不能设为动态壁纸） |
+| 一批带货片投完了，用投放数据排下一批 | [电商投放工作流](https://hocassian.feishu.cn/wiki/LJo6wiuLNij9yXk9cv8cXC8hned) · `gtrk ads`（纯本地、零计费） |
 | 拆解一条参考视频的包装与节奏 | [参考片精读 Skill](skills/gtrk-ref-reading/SKILL.md) · `gtrk media` |
+| 让 Agent 看编辑器里此刻的工程（选中哪段、某一刻的画面） | `gtrk client state / segment / frame`（客户端开着读活状态，没开读文件）· [命令参考](docs/reference.md#gtrk-client-子命令--读编辑器里的工程) |
 | 给自己的栏目建立视觉风格 | [风格体系 Skill](skills/gtrk-style-maker/SKILL.md) |
 | 接入第三方动画、排版或创作 Skills | [Skill 地图](https://hocassian.feishu.cn/wiki/SxRtwJ0G7inTbQkwckFcZmClnrd) |
 
@@ -231,9 +252,9 @@ CLI 代码采用 MIT 许可证；同合云能力按对应规则计费，你使�
 
 口播粗剪和长剪短工程流程保留本地原片，默认上传提取的音频；开启视觉辅助或智能分屏时上传压缩代理视频。云端直接处理或渲染的工具可能需要上传视频，按具体工具说明执行。
 
-**一定要用 Windows 客户端吗？**
+**一定要装桌面客户端吗？**
 
-CLI 可以跨平台执行。Windows 客户端用于可视化预览与精修；已有工程也可通过 CLI 渲染。剪映、Premiere 的使用取决于对应软件和工程格式的支持情况。
+CLI 可以在 Windows、macOS、Linux 上跨平台独立执行。Windows 与 macOS 桌面客户端（macOS 版「即刻创剪」）用于可视化预览与精修；已有工程也可直接通过 CLI 渲染。剪映、Premiere 的使用取决于对应软件和工程格式的支持情况。
 
 **安装后找不到 Skills，或任务出错怎么办？**
 

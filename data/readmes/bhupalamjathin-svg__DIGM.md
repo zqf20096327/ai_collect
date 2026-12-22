@@ -25,8 +25,9 @@ digm demo
 
 > **What's in 0.4:** **DIGM-Q** (the question-aware variant) is available for **Hugging Face models via kvpress**
 > (`digm/kvpress_presses.py`, see [below](#digm-q-for-hugging-face-models-kvpress)). The **vLLM integration** still uses
-> the original question-free DIGM selection; DIGM-Q inside vLLM is in progress. DIGM-Q inside TensorRT-LLM is being
-> proposed upstream (draft PR NVIDIA/TensorRT-LLM#23869).
+> the original question-free DIGM selection; DIGM-Q inside vLLM is in progress. For TensorRT-LLM, our query-capture
+> implementation (draft PR NVIDIA/TensorRT-LLM#23869) is kept as a reference in [`trtllm/query_capture/`](trtllm/query_capture/);
+> DIGM-Q will be integrated on TensorRT-LLM's upcoming official KV-cache compression and query-capture APIs.
 
 <p align="center">
 <a href="#about">About</a> ·
@@ -58,7 +59,7 @@ DIGM runs inside a stock vLLM engine, with no kernel changes.
 
 | Part | What it does |
 |---|---|
-| **Per-head scoring** | Each attention head scores every cached token from its keys and keeps its own top tokens. No query is needed. |
+| **Per-head scoring** | Each attention head scores every cached token from its keys, using the cosine score from [KeyDiff](https://arxiv.org/abs/2504.15364), and keeps its own top tokens. No query is needed. |
 | **Packing** | Kept tokens are copied to the front of the request's own blocks. The freed tail blocks go back to vLLM's block pool, so the memory is really returned. |
 | **Position offset** | New tokens keep their original positions, so the model's position encoding stays correct after eviction. |
 | **Preemption and chunked prefill** | An evicted request can still be preempted safely, and a long prompt can be evicted while it is being prefilled. |
@@ -333,7 +334,8 @@ Run the quick check and the "any GPU" serving command, then open an issue using 
 
 - Move the remaining benchmarks and the governor into the library.
 - A vLLM plugin built on vLLM's block-eviction API (PR #53871).
-- DIGM-Q inside TensorRT-LLM's KV-cache compression framework (issue NVIDIA/TensorRT-LLM#23162; first PR #23869, draft).
+- DIGM-Q inside TensorRT-LLM's KV-cache compression framework (issue NVIDIA/TensorRT-LLM#23162), built on its upcoming
+  official query-capture APIs; our reference query-capture implementation (draft PR #23869) is in `trtllm/query_capture/`.
 - Larger models and multi-GPU.
 
 ## Contributing

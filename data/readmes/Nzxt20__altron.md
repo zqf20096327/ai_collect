@@ -37,7 +37,9 @@ It downloads Altron to `~/Altron`, sets up Python (via [uv](https://docs.astral.
 then opens http://127.0.0.1:7777. macOS asks once for microphone access. Nothing outside `~/Altron` is deleted.
 Add your key afterwards: put it in `~/Altron/config/anthropic.key` (one line).
 
-Or tell Claude Code: **“Install Altron from GitHub Nzxt20/altron”** — it follows [CLAUDE.md](CLAUDE.md).
+### Install with ChatGPT / Claude / Codex
+
+Tell your AI assistant: **“Install Altron from github.com/Nzxt20/altron”**. It reads [AGENTS.md](AGENTS.md): checks your Mac (macOS, chip, memory, disk), runs `install.sh`, and then **asks you** whether to also install Altron's local brain (14.77 B parameters: [Q4](https://huggingface.co/nzxt20/altron-14b) ≈11.6 GB for 16 GB+ RAM or [Q8](https://huggingface.co/nzxt20/altron-14b-q8) ≈15.7 GB for 32 GB+, works offline) — it downloads only after your “yes”. macOS permissions and API keys you enter yourself.
 
 Manually:
 
@@ -53,6 +55,27 @@ git clone https://github.com/Nzxt20/altron.git ~/Altron && cd ~/Altron && ./inst
 
 **Requirements:** Mac with Apple Silicon, macOS 14+, Python 3.11–3.13 (the installer adds it if missing), ~6 GB of disk,
 16 GB RAM recommended (8 GB works). One key — Anthropic; or a local brain with [Ollama](https://ollama.com).
+
+## Download Altron's brain
+
+Altron has its own open brain — **altron-14b** (14,768,307,200 parameters, a fine‑tune of Qwen3‑14B). It runs fully offline on your Mac.
+Model card, tests and data licenses: [huggingface.co/nzxt20/altron-14b](https://huggingface.co/nzxt20/altron-14b).
+
+| Your Mac | Download | Size |
+|---|---|---|
+| 16 GB RAM or more (Q4) | [nzxt20/altron-14b](https://huggingface.co/nzxt20/altron-14b): `altron-14b-Q4_K_M.gguf` + `Modelfile` (Ollama) | ≈ 11.6 GB |
+| 32 GB+ RAM (Q8) | [nzxt20/altron-14b-q8](https://huggingface.co/nzxt20/altron-14b-q8): `altron-14b-Q8_0.gguf` + `Modelfile` (Ollama) | ≈ 15.7 GB |
+
+```bash
+mkdir -p ~/altron-brain && cd ~/altron-brain
+# 16 GB RAM or more → Q4;  32 GB+ → Q8
+R=nzxt20/altron-14b; Q=Q4_K_M         # 32 GB+:  R=nzxt20/altron-14b-q8; Q=Q8_0
+curl -fL -C - -o altron-14b-$Q.gguf https://huggingface.co/$R/resolve/main/altron-14b-$Q.gguf
+curl -fL -o Modelfile https://huggingface.co/$R/resolve/main/Modelfile
+ollama create altron-14b -f Modelfile
+```
+
+Then in `config/config.yaml`: `brain: model: altron-14b` and `offline_brain: true`. The `mlx-4bit/` (≈ 8.3 GB) and `mlx-q8/` (≈ 15.7 GB) folders are only for local learning.
 
 ## Privacy
 
@@ -90,7 +113,9 @@ git clone https://github.com/Nzxt20/altron.git ~/Altron && cd ~/Altron && ./inst
 curl -fsSL https://raw.githubusercontent.com/Nzxt20/altron/main/install.sh | bash
 ```
 
-Или скажите Claude Code: «Установи Альтрона с GitHub Nzxt20/altron» (инструкция для Claude — в [CLAUDE.md](CLAUDE.md)).
+#### Установка через ChatGPT / Claude / Codex
+
+Напишите ИИ-помощнику: **«Установи Альтрона с github.com/Nzxt20/altron»**. Он прочитает [AGENTS.md](AGENTS.md): проверит Мак (macOS, чип, память, место на диске), запустит `install.sh` и **спросит вас**, ставить ли локальный мозг Альтрона (14,77 млрд параметров: [Q4](https://huggingface.co/nzxt20/altron-14b) ≈11,6 ГБ для Mac 16 ГБ+ или [Q8](https://huggingface.co/nzxt20/altron-14b-q8) ≈15,7 ГБ для 32 ГБ+, работает без интернета). Скачает только после вашего «да». Разрешения macOS и ключи API вы вводите сами.
 
 Без интернета Альтрон отвечает через свой локальный мозг ([Ollama](https://ollama.com), `qwen3:8b`), речь распознаётся на самом Маке.
 С ключом Anthropic (и по желанию OpenAI) — полный режим. Лицензия — [MIT](LICENSE).
@@ -122,6 +147,27 @@ mkdir -p config && cp <файл-с-ключом-Anthropic> config/anthropic.key 
 8 ГБ — работает, но слух держит ~2 ГБ моделей, а офлайн-мозг Ollama на 8 ГБ лучше не ставить.
 Нужен один ключ — Anthropic. По желанию: [Ollama](https://ollama.com) для офлайн-мозга, Xcode Command Line Tools
 (`xcode-select --install`) — для эхоподавления.
+
+#### Скачать мозг Альтрона
+
+У Альтрона свой открытый мозг — **altron-14b** (14 768 307 200 параметров, дообученная Qwen3‑14B). Работает целиком на Маке, без интернета.
+Карточка модели, тесты и лицензии данных: [huggingface.co/nzxt20/altron-14b](https://huggingface.co/nzxt20/altron-14b).
+
+| Ваш Mac | Что качать | Размер |
+|---|---|---|
+| 16 ГБ и больше (Q4) | [nzxt20/altron-14b](https://huggingface.co/nzxt20/altron-14b): `altron-14b-Q4_K_M.gguf` + `Modelfile` (Ollama) | ≈ 11,6 ГБ |
+| 32 ГБ и больше (Q8) | [nzxt20/altron-14b-q8](https://huggingface.co/nzxt20/altron-14b-q8): `altron-14b-Q8_0.gguf` + `Modelfile` (Ollama) | ≈ 15,7 ГБ |
+
+```bash
+mkdir -p ~/altron-brain && cd ~/altron-brain
+# 16 GB RAM or more → Q4;  32 GB+ → Q8
+R=nzxt20/altron-14b; Q=Q4_K_M         # 32 GB+:  R=nzxt20/altron-14b-q8; Q=Q8_0
+curl -fL -C - -o altron-14b-$Q.gguf https://huggingface.co/$R/resolve/main/altron-14b-$Q.gguf
+curl -fL -o Modelfile https://huggingface.co/$R/resolve/main/Modelfile
+ollama create altron-14b -f Modelfile
+```
+
+Потом в `config/config.yaml`: `brain: model: altron-14b` и `offline_brain: true`. Папки `mlx-4bit/` (≈ 8,3 ГБ) и `mlx-q8/` (≈ 15,7 ГБ) нужны только для обучения на ваших запросах.
 
 ### Настройки
 

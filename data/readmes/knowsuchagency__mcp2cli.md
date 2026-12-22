@@ -13,7 +13,7 @@ go install github.com/knowsuchagency/mcp2cli/v4@latest
 mcp2cli --version
 ```
 
-Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.2.0` to pin a release.
+Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.3.0` to pin a release.
 
 To build from a checkout instead:
 
@@ -69,11 +69,27 @@ mcp2cli --mcp https://mcp.example.com/sse --auth-header "x-api-key:sk-..." \
 # Force a specific transport (skip streamable HTTP fallback dance)
 mcp2cli --mcp https://mcp.example.com/sse --transport sse --list
 
+# A server that only speaks MCP 2026-07-28 works with the default --protocol auto.
+# Pin it to skip the initialize attempt:
+mcp2cli --mcp https://mcp.example.com/mcp --protocol 2026-07-28 --list
+# Over 2026-07-28, arguments a tool marks with x-mcp-header are also sent as
+# Mcp-Param-* headers.
+
 # Search tools by name or description (case-insensitive substring match)
 mcp2cli --mcp https://mcp.example.com/sse --search "task"
 ```
 
 `--search` implies `--list` and works across all modes (`--mcp`, `--spec`, `--graphql`, `--mcp-stdio`).
+
+#### Try it against a live server
+
+[Firecrawl's hosted MCP server](https://docs.firecrawl.dev/mcp-server) speaks Streamable HTTP and offers search, scrape and parse without an API key, within a daily per-IP limit. It is a third-party service, so your queries are sent to Firecrawl.
+
+```bash
+mcp2cli --mcp https://mcp.firecrawl.dev/v2/mcp --transport streamable --list
+mcp2cli --mcp https://mcp.firecrawl.dev/v2/mcp --transport streamable \
+  firecrawl-search --query "mcp2cli" --limit 3 --objective "Find mcp2cli docs"
+```
 
 ### OAuth authentication
 
@@ -474,6 +490,7 @@ Options:
   --auth-header K:V       HTTP header (repeatable, value supports env:/file: prefixes)
   --base-url URL          Override base URL from spec
   --transport TYPE        MCP HTTP transport: auto|sse|streamable (default: auto)
+  --protocol VERSION      MCP protocol: auto|legacy|2026-07-28 (default: auto)
   --env KEY=VALUE         Env var for MCP stdio server (repeatable)
   --root PATH|FILE_URI    Expose a filesystem root to an MCP server (repeatable)
   --complete SPEC         Complete an MCP prompt or resource-template argument

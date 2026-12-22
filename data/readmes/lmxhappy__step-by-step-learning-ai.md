@@ -24,6 +24,10 @@ Every note answers three questions about a production system: **what the method 
 - **Fully bilingual.** Every note is written in Chinese for the WeChat newsletter **稳扎稳打学AI** (10,000+ subscribers) and ships with a complete English version next to it, with the suffix `.full.en.md`.
 - **Notes, not code.** This is a reading repo, not a reproduction repo. The value is in the judgement calls, not in runnable demos.
 
+## 📅 2026 in review
+
+[**I read 66 industry recommender papers this year: 8 trends from 2026**](./year-review/2026.full.en.md) ([中文](./year-review/2026.md)) — generative recommendation became the largest topic, Semantic IDs became infrastructure, LLMs moved offline to act as teachers, the SFT + RL recipe moved into recommendation, and agents started running model iteration.
+
 ## 🚀 Start here
 
 New to the repo? These three reading paths are the fastest way in:
@@ -52,7 +56,7 @@ New to the repo? These three reading paths are the fastest way in:
 
 ## 🚪 Browse by topic (number of notes)
 
-[Behavior sequence modeling](./behavior-sequence-modeling/) 54 · [Generative recommendation](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [Deep retrieval](./deep-retrieval/) 36 · [Item-to-item](./item-to-item/) 70 · [Multi-task learning](./multi-task-learning/) 20 · [Semantic IDs](./sid/) 18 · [Feature interaction](./feature-cross/) 18 · [Long tail](./long-tail/) 17 · [Cross-domain](./cross-domain-recommendation/) 16 · [Loss functions](./loss-func/) 15 · [ML infra](./ml-infra/) 12 · [Representation quality](./representation-quality/) 8 · [Graph recommendation](./graph-recommendation/) 7 · [Feature selection](./feature-selection/) 3 · [Auto research](./auto-research/) 3
+[Behavior sequence modeling](./behavior-sequence-modeling/) 54 · [Generative recommendation](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [Deep retrieval](./deep-retrieval/) 36 · [Item-to-item](./item-to-item/) 70 · [Multi-task learning](./multi-task-learning/) 20 · [Semantic IDs](./sid/) 18 · [Feature interaction](./feature-cross/) 18 · [Long tail](./long-tail/) 17 · [Cross-domain](./cross-domain-recommendation/) 16 · [Loss functions](./loss-func/) 15 · [ML infra](./ml-infra/) 12 · [Representation quality](./representation-quality/) 8 · [Graph recommendation](./graph-recommendation/) 7 · [Feature selection](./feature-selection/) 3 · [Auto research](./auto-research/) 3 · [Reranking](./reranking/) 1
 
 Plus 15 [early paper lists](./paper-lists/) (Oct–Nov 2024: paper titles with one-line tags, no write-ups).
 
@@ -64,7 +68,7 @@ The 16 topics sit at different layers of a recsys stack. The layers are orthogon
 |---|---|---|
 | Recommendation paradigm | How do we recommend? | [Generative recommendation](./generative-recommendation/) · [LLM4Rec](./llm4rec/) |
 | Representation | How are items / users represented? | [Semantic IDs](./sid/) · [Representation quality](./representation-quality/) |
-| Model architecture | How is the network built? | [Behavior sequence modeling](./behavior-sequence-modeling/) · [Feature interaction](./feature-cross/) · [Deep retrieval](./deep-retrieval/) · [Graph recommendation](./graph-recommendation/) |
+| Model architecture | How is the network built? | [Behavior sequence modeling](./behavior-sequence-modeling/) · [Feature interaction](./feature-cross/) · [Deep retrieval](./deep-retrieval/) · [Reranking](./reranking/) · [Graph recommendation](./graph-recommendation/) |
 | Data & features | What goes in? | [Feature selection](./feature-selection/) |
 | Training objective | What do we optimize? | [Loss functions](./loss-func/) · [Multi-task learning](./multi-task-learning/) |
 | Scenarios | Where is it used? | [Cross-domain](./cross-domain-recommendation/) · [Item-to-item](./item-to-item/) |

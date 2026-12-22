@@ -211,7 +211,7 @@ tutorial and verifies each checkpoint before continuing, and never asks you to
 paste secrets into chat.
 
 For authentication, public URLs, Linux sandbox requirements, provider apps,
-image pinning, secrets, and optional Mem0 configuration, follow the
+image pinning, and secrets, follow the
 [AgentConnect OSS guide](https://www.agentconnect.md/docs/self-hosting).
 
 ## Community
@@ -238,7 +238,7 @@ If AgentConnect looks useful, here's how you can support the project:
 
 ## Contributing
 
-Contributions are welcome. Development needs Node >= 26.0.0 and pnpm 11;
+Contributions are welcome. Development needs Node >= 26.0.0 and pnpm 12;
 `pnpm install && pnpm dev` runs every package in watch mode. The
 [contributing guide](CONTRIBUTING.md) covers the full setup, the pull request
 conventions, the monorepo layout, and the deeper design documentation.

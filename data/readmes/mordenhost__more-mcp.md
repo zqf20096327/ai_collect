@@ -334,12 +334,13 @@ When a supported events plugin is active, AI agents can read events with hydrate
 - **Events Manager** (2 tools) — list events and read one event
 - **Modern Events Calendar** (6 tools) — list events, read one event with its upcoming occurrences, list scheduled occurrences, and list locations, organizers, and categories
 
-**Multilingual Integration (3 total, 7 tools, read-only):**
-When a supported multilingual plugin is active, AI agents can list languages and resolve a post's or term's language and its translation siblings:
+**Multilingual Integration (4 total, 20 tools):**
+When a supported multilingual plugin is active, AI agents can read the language setup, and with Polylang create and link translations and keep each language's navigation in step:
 
-- **TranslatePress** (1 tool) — read the configured language set and URL slugs
-- **Polylang** (3 tools) — list languages, resolve a post's or term's language, and list its translations
+- **Polylang** (14 tools) — list languages, resolve a post's or term's language and its translations, list what is not translated yet, create the translation of a post, page or term (block references and internal links pointed at the translations, added to that language's menu, a draft by default), remap references later, set a language, link or unlink translations, see and assign each location's menu per language, translate a whole menu, and add the language switcher to a classic menu or a block navigation. Writes need Polylang 3.7 or later.
 - **WPML** (3 tools) — list languages, resolve a post's or term's language, and list its translations
+- **TranslatePress** (2 tools) — read the configured language set and URL slugs, and the machine-translation status
+- **Weglot** (1 tool) — read the original and destination languages
 
 No secret is read; WPML element types are validated before any filter fires.
 
@@ -413,7 +414,7 @@ Mordenhost MCP works with any MCP-compliant client, IDE, or AI agent framework �
 - **API testing tools** - Postman, Bruno, Insomnia (use the API key in the `MMCP-Key` header).
 - **Custom field plugins** - Advanced Custom Fields (ACF) has dedicated `acf_*` tools that return values formatted per each field's Return Format setting (the same way the ACF UI shows them). MetaBox, JetEngine, Pods, CPT UI, and Custom Field Suite are supported through the `wp_get_post_meta` / `wp_update_post_meta` tools, so AI agents can populate custom fields just like a human editor.
 - **Page builders** - Elementor has dedicated clone-and-customize tools (plus Pro fonts/icons/code when Elementor Pro is active). Divi has structural read tools plus guarded whole-node replace/insert/delete for Divi 4 shortcodes and Divi 5 blocks. Beaver Builder, Bricks, Gutenberg, Spectra, and Stackable remain reachable through standard post or block content, but builder-specific storage is opaque unless covered by a dedicated integration.
-- **Multilingual** - TranslatePress, Polylang, and WPML have dedicated read-only language tools (list languages, resolve a post's or term's language, list translation siblings). Translated posts also appear as separate posts and can be read or written via the standard post tools.
+- **Multilingual** - Polylang has language, translation and navigation tools, including block-aware translation creation; WPML, TranslatePress and Weglot have read-only language tools. Polylang and WPML translations are separate posts and can also be read or written via the standard post and block tools.
 - **AI agent frameworks** - LangChain, AutoGen, CrewAI, LlamaIndex, Haystack - any MCP-compatible framework can call Mordenhost MCP's tools.
 - **AI app platforms** - Anthropic Console, OpenAI Playground, Google AI Studio, Vertex AI, Azure AI Studio, Amazon Bedrock Console.
 
@@ -586,7 +587,7 @@ Yes. The `wp_get_posts` and `wp_create_post` tools accept a `post_type` paramete
 ### Does Mordenhost MCP work with WPML, Polylang, or TranslatePress for multilingual content?
 
 <!-- compliance: technical-context -->
-Yes. Translated posts appear as separate WordPress posts (each with its own ID and language meta) and are readable or writable via the standard `wp_get_posts`, `wp_create_post`, and `wp_update_post` tools. AI agents can list posts in a specific language by filtering on the language meta key, or translate a post and write the corresponding translation by ID.
+Yes. With Polylang 3.7 or later, an assistant can create the translation of a post, page or term and link it to the original, the way Polylang's own "Add new translation" does. Block content is handled: synced patterns, navigation links, Query Loop and Latest Posts terms and links to other pages are pointed at their translations. The new page is added to that language's menu (pending until it is published). The assistant can also translate a whole menu, add the language switcher to a classic menu or a block navigation, list what is not translated yet, set an object's language, and link or unlink translations. New translations are drafts unless the assistant is told otherwise. With WPML, TranslatePress and Weglot it can read the language setup, and with WPML each post's language and translations. Each Polylang or WPML translation is its own post, so the standard post and block tools edit it.
 
 ### How do I monitor what AI is doing on my site?
 

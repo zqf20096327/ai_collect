@@ -115,7 +115,7 @@ Use **Settings → Agent Integration → Connection diagnostics**, `va doctor --
 | `desktop` | Theme, speaking style, scale, view, position, click-through, screen observation, and music-follow |
 | `character` | Display name, character prompt, and default dialogue |
 | `actions` | Actions and expressions by ID. Use `null` to clear a specific override |
-| `voice` | System voices, ZipVoice, GPT-SoVITS, CosyVoice2, and action narration |
+| `voice` | System voices, ZipVoice, GPT-SoVITS, CosyVoice2, and reference recordings |
 | `model-voice` | Inspect, set, or clear a model-specific voice |
 | `agent` | Integration mode, local agent command, bot routes, and Doubao caption settings |
 | `model` | Load a file or catalog ID. Set the path to `null` to restore the default |
@@ -494,7 +494,7 @@ VA uses **Sherpa-ONNX + ZipVoice-Distill INT8** for local cloning in Chinese and
 
 1. On macOS, run `make zipvoice-tts` from the repository. It installs the virtual environment and model under `~/Library/Application Support/VA Desktop/zipvoice-tts`. On Windows, enter the Python executable with sherpa-onnx installed and the downloaded model directory. [Windows setup (Chinese)](WIN.md)
 2. Under **Voice → ZipVoice**, choose roughly three seconds of clear speech. VA transcribes the reference on-device. Use 24 kHz mono 16-bit PCM WAV. With FFmpeg on PATH, VA can also convert other WAV, M4A, and MP3 files. VA reads the recording from its original path.
-3. Save the voice and preview it. Reply narration follows each integration's setting. Enable **Speak During Actions** (做动作时发出声音) for action dialogue. If synthesis fails during conversation, VA falls back to the system voice. The preview reports synthesis errors.
+3. Save the voice and preview it. Action commands run silently. To hear the avatar speak during a gesture, enable reply narration for the active integration and have the agent put the dialogue in its reply. If synthesis fails during conversation, VA falls back to the system voice. The preview reports synthesis errors.
 
 The reference recording and speech text are processed on-device.
 
@@ -504,7 +504,13 @@ va config set voice '{"provider":"zipvoice","zipvoice":{"referenceAudio":"/path/
 
 ### Connect GPT-SoVITS or CosyVoice2
 
-Install and start the service, then select its tab under **Settings → Voice**. Enter the service URL and select a reference recording. VA transcribes the reference on-device for CosyVoice2. The preview uses the VA desktop interface language.
+With the default URL and port 9880 free, VA starts a local GPT-SoVITS v2 worker when selected or previewed. It preloads weights, caches the current 3–10 second recording by content and streams punctuated API V2 fragments at 32 kHz over pipes. Slow inference triggers extra playback buffering. The process exits on a voice change, app exit or five idle minutes. A running service, custom URL or missing installation keeps the HTTP path.
+
+The optional runtime lives in `gpt-sovits-runtime` under VA Desktop's application data folder. It needs a compatible `.venv`, [upstream source](https://github.com/RVC-Boss/GPT-SoVITS/tree/6d51ffceafbf240145619af4c92408a6e54b7924) in `source` with default v2 weights, HuBERT, RoBERTa, fast_langdetect and G2PW models in their upstream locations, and local `nltk_data` for English. These assets are not bundled. Run `node scripts/benchmark-local-voices.mjs` in a development checkout for a silent local comparison.
+
+On Apple silicon Macs, the default CosyVoice2 URL enables local startup if port 50000 is free and a compatible MLX runtime is installed in `~/Library/Application Support/VA Desktop/cosyvoice2-runtime`. VA uses `.venv/bin/python` with the local model, HF cache and MLX audio overlay. The worker communicates over pipes, preloads model weights, caches two reference profiles in memory and streams longer lines. It exits on voice changes, app exit or five minutes of inactivity. Existing servers and custom URLs keep using HTTP.
+
+For a separate service, install and start it, then select its tab under **Settings → Voice**. Enter the service URL and select a reference recording. VA transcribes the reference on-device for CosyVoice2. The preview uses the VA desktop interface language.
 
 - **GPT-SoVITS** defaults to `http://127.0.0.1:9880/tts`. Use API V2 with a Mandarin reference recording at a path the service can read. [GPT-SoVITS API](https://github.com/RVC-Boss/GPT-SoVITS/blob/main/api_v2.py)
 - **CosyVoice2** defaults to `http://127.0.0.1:50000/inference_zero_shot`. Start the FastAPI server with CosyVoice2-0.5B. VA sends the reference recording and wraps the service's 24 kHz PCM output in a WAV for playback. [CosyVoice FastAPI](https://github.com/QwenAudio/CosyVoice/blob/main/runtime/python/fastapi/server.py)

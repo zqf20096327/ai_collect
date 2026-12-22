@@ -1,0 +1,184 @@
+<div align="center">
+
+# Local LLM Lab
+
+**Build a local AI setup for coding and chat with the hardware you have.**
+
+[![Latest release](https://img.shields.io/github/v/release/youpi0214/local-llm-lab)](https://github.com/youpi0214/local-llm-lab/releases)
+[![Tests on main](https://github.com/youpi0214/local-llm-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/youpi0214/local-llm-lab/actions/workflows/tests.yml)
+
+[Get started](#start-with-your-own-agent) · [Compatibility](#what-can-my-machine-run) · [Guides](#find-your-starting-point) · [Benchmarks](docs/benchmark-modes.md) · [Update](docs/updates.md) · [Contribute](CONTRIBUTING.md)
+
+</div>
+
+## Start with your own agent
+
+Use one computer or connect a workstation to an existing inference server.
+Your coding agent can guide you through the choices. You can also follow the
+[manual setup guide](docs/onboarding.md) with Python 3.12 or newer.
+
+```sh
+git clone https://github.com/youpi0214/local-llm-lab.git
+cd local-llm-lab
+```
+
+Open the folder in your coding agent. Check its data-sharing settings before
+giving it access to private files. Then paste this prompt.
+
+```text
+Read AGENTS.md. Ask what I want to build, where inference should run,
+what already works and what data may leave my machines.
+
+Use python3 -B -m lab.start for the questions. Start with the simulated
+example. Explain what you would inspect on my
+hardware before running discovery. Keep private reports out of Git.
+Compare my options and explain what still needs testing.
+
+Show me a reversible plan. Wait for approval before downloading models,
+changing settings, starting services or running benchmarks.
+```
+
+Already installed? Follow the [release update guide](docs/updates.md) to
+compare versions and preview changes while keeping your current setup.
+From v0.10.0, `python3 -B -m lab.update review` checks the latest release
+on GitHub. You can stage a separate toolkit folder or upgrade a compatible
+managed OpenCode client. Automatic patch installation is opt-in.
+
+### Try it without a GPU
+
+Run this from the repository root with Python 3.12+. It reads a fictional
+machine profile without probing your computer or downloading weights.
+
+```sh
+python3 -B -m lab recommend --simulate examples/hardware/low-vram.json
+```
+
+The JSON report marks the result as simulated. Look under `not_recommended`.
+The example GPU has 8,192 MiB of VRAM. The bundled profile requires 12,000 MiB.
+Try `examples/hardware/reference.json` to see a candidate instead.
+
+## What can my machine run?
+
+Use the [engine and model comparison](docs/selection.md) to explore
+what you already run and alternatives suited to your workload. You can
+supply your own profiles and skip the bundled examples entirely.
+Start with an offline example.
+
+```sh
+python3 -B -m lab.choose --simulate examples/hardware/low-vram.json --priority memory
+```
+
+The deployment catalog ships one profile, **Basalt with Qwen4-35B-A3B**.
+An empty shortlist means the catalog has no verified match for your request.
+Other models may still fit. [See how recommendations work](docs/recommendations.md).
+
+| Evidence | Hardware or platform | What was checked |
+|---|---|---|
+| Live deployment | Linux x86-64, NVIDIA Blackwell sm_120 | Inference, clients and benchmark replay on the reference system |
+| Simulated hardware | Low VRAM, AMD, Apple silicon, CPU-only and reference fixtures | Planner decisions only |
+| [Native client CI](docs/platforms.md) | Ubuntu, Windows and macOS | Discovery, install, terminal and ACP with synthetic replies, rollback |
+
+To see which profiles have runnable adapters, use `python3 -B -m lab adapters`.
+This checks the installed code without contacting a provider.
+[Try a model and engine in memory](docs/adapters.md#copyable-demo).
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Choose a workload] --> B{Where should inference run?}
+    B -->|Existing server| C[Verify endpoint and access]
+    B -->|New host| D[Discover hardware and compare profiles]
+    D -->|Candidate| E[Review and approve installation]
+    D -->|No match| F[Revisit workload or add a profile]
+    E --> C
+    C --> G[OpenCode or Open WebUI]
+    G --> H[Local inference]
+```
+
+Already have two shortlisted models running locally? [Compare them on your own tasks](docs/comparisons.md) with a bounded preview and a private report.
+
+## Choose a benchmark
+
+Preview the options on the Linux inference host. This command creates no campaign.
+
+```sh
+python3 -B orchestrator/campaign.py preview
+```
+
+**Quick** checks a patch choice and tool call on your running server.
+**Standard** compares four configurations. **Comprehensive** adds two
+long-context checks. **Skip** leaves the system alone. The larger modes need
+a reserved GPU. [Choose a mode and read your private reports](docs/benchmark-modes.md).
+
+### Read a sample report
+
+In this **simulated** comparison, the fastest setup returns the wrong patch.
+The report selects the fastest one that passes every check.
+[View the Markdown report](examples/reports/standard.md) or open
+[the HTML charts](examples/reports/standard.html) locally after cloning.
+Both examples use fictional data. [Reproduce the demo](docs/benchmark-modes.md#offline-report-demo).
+
+## Find your starting point
+
+| You are | Go to |
+|---|---|
+| New to local AI | [Guided setup](docs/onboarding.md) |
+| Reproducing the reference server | [Quick start](docs/reference-deployment.md#quick-start) |
+| Connecting a workstation | [Clients](docs/clients.md) · [Networking](docs/networking.md) |
+| Running a benchmark campaign | [Checkpointed campaign](docs/reference-deployment.md#checkpointed-campaign) · [Recovery](docs/recovery.md) |
+| Maintaining the server | [Operations](docs/operations.md) · [Private search](docs/search.md) |
+| Adopting a linked Basalt service | [Preview, verify and roll back](docs/deployments.md#adopt-a-linked-basalt-service) |
+| Reusing a running installation | [Deployment manager](docs/deployments.md) |
+| Keeping coding local with optional advice | [OpenCode routing](modules/opencode/README.md) |
+| Evaluating results and routing | [Offline controls and live exercises](docs/evaluations.md) |
+| Migrating an adopted runtime | [Audit, stage, activate and recover](docs/runtime-separation.md) |
+| Connecting another model or engine | [Adapter API v1](docs/adapters.md) |
+| Adding hardware or model profiles | [Contributing](CONTRIBUTING.md) |
+
+## Reference deployment
+
+A dedicated tower serves one model to OpenCode on a laptop and Open WebUI in
+a browser. The [architecture guide](docs/architecture.md) shows the network layout.
+
+| Historical synthetic coding tasks | Results across two runs |
+|---|---|
+| Uncached input per request | 232,000 tokens |
+| Time to first token with the model loaded | 12.9–13.0 seconds |
+| Generation speed | 316–386 tokens per second |
+
+The earlier screening run compared four settings on one shorter task.
+
+![Historical Basalt screen. NVFP4 and DFlash 2 reached 346.03 tokens per second and 6.78 seconds to first token.](docs/assets/basalt-screen.svg)
+
+These measurements describe one system. See the [full comparison](benchmarks/README.md)
+for test conditions and failures.
+
+<details>
+<summary>Reproduce the original setup</summary>
+
+- <a name="reference-hardware"></a>[Reference hardware](docs/reference-deployment.md#reference-hardware)
+- <a name="how-the-model-fits"></a>[How the model fits](docs/reference-deployment.md#how-the-model-fits)
+- <a name="results-at-a-glance"></a>[Results at a glance](docs/reference-deployment.md#results-at-a-glance)
+- <a name="quick-start"></a>[Quick start](docs/reference-deployment.md#quick-start)
+- <a name="choose-your-temperature"></a>[Choose your temperature](docs/reference-deployment.md#choose-your-temperature)
+- <a name="checkpointed-campaign"></a>[Checkpointed campaign](docs/reference-deployment.md#checkpointed-campaign)
+- <a name="reproduce-the-benchmark"></a>[Reproduce the benchmark](docs/reference-deployment.md#reproduce-the-benchmark)
+- <a name="scope-and-attribution"></a>[Scope and attribution](docs/reference-deployment.md#scope-and-attribution)
+
+</details>
+
+## Common questions
+
+**Can I keep my existing setup?** Yes. Start with the [deployment preview](docs/deployments.md)
+and review any differences before applying changes.
+
+**Does the planner send data to a provider?** Discovery and planning run locally.
+Your coding agent and optional external consultations have their own data-sharing
+settings. Review [OpenCode routing](modules/opencode/README.md) before enabling advice.
+
+**Can I contribute another model?** Yes. Follow the [profile checklist](CONTRIBUTING.md)
+and include test cases for unsupported and unknown hardware. Check the
+[upstream terms](docs/reference-deployment.md#scope-and-attribution) before redistributing assets.
+
+[Release history](CHANGELOG.md) · [Back to top](#local-llm-lab)

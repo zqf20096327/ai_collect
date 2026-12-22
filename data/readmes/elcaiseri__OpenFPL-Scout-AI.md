@@ -54,14 +54,17 @@ but do not affect player projections or selection.
 
 ## Run locally
 
-Requirements: Python 3.9 or newer and
+Requirements: Python 3.12 and
 [uv](https://docs.astral.sh/uv/). Model artifacts must exist at the paths in
 `config/config.yaml`; generated models are not stored in Git.
 
 ```bash
-uv sync
+uv sync --all-groups
 uv run uvicorn main:app --reload
 ```
+
+`--all-groups` adds scikit-learn, XGBoost, and CatBoost, which the saved models
+need to load. A plain `uv sync` is enough to run the tests.
 
 Run the test suite with:
 
@@ -96,6 +99,19 @@ below, whatever the permission status, set:
 ```dotenv
 FPL_DATA_ACKNOWLEDGE_PERMISSION_PENDING=false
 ```
+
+### Versioning
+
+The version is set in one place, `[project] version` in `pyproject.toml`, and
+the API reports it from there. Each merge to `main` that changes the app raises
+the patch version automatically. For a larger step, run this in the pull
+request; it updates `pyproject.toml` and `uv.lock` together:
+
+```bash
+uv version --bump minor   # or --bump major, or: uv version 6.7.0
+```
+
+`OPENFPL_VERSION=6.7.0-rc1` overrides it for one deployment without a commit.
 
 ## Docker
 
@@ -289,6 +305,7 @@ uv run python -m scripts.download_fpl_data \
 | `src/features.py` | Shared model-inference feature contract |
 | `src/fpl_data_inference.py` | Guarded optional stat enrichment |
 | `static/` | Responsive dashboard |
+| `static/festive.css` | Christmas look for the header, the squad and all that changes with the Gameweek, on from 1 December until FPL finishes the last Gameweek of the festive fixtures (`?festive=on` previews it) |
 | `scripts/` | Official archive collection and guarded data import |
 | `tests/` | API, data, feature, inference, and selection tests |
 

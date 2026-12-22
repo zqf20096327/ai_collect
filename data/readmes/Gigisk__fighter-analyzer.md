@@ -34,7 +34,7 @@ One command takes a single-camera UFC broadcast and produces:
 - **events**: strikes, kicks, knees, clinches, cage control, takedowns, ground positions, distance
 - **per-round statistics** graded against official UFCStats numbers
 
-A full five-round fight runs in under two hours on one RTX 4090.
+A typical fight takes about an hour on one RTX 4090; a full five-round fight takes two to three hours.
 
 <p align="center">
   <img src="assets/rig-3d.gif" width="683" alt="Two 3D fighter bodies performing a double-leg takedown inside a wireframe cage, seen from the broadcast camera and then from orbit, side and top views" />
@@ -67,7 +67,7 @@ flowchart LR
     L --> G{{Graded against<br/>official UFCStats}}
 ```
 
-The pipeline has 12 stages. Each stage reads only the outputs of the stages before it, writes its own metrics and
+The pipeline has 20 stages. Each stage reads only the outputs of the stages before it, writes its own metrics and
 review sheets, and can be re-run and checked alone. Runs record their inputs, model hashes and output hashes, so a
 result can be traced back to the exact build that made it.
 
@@ -189,9 +189,9 @@ hips and thigh move at the real fighter's own pace (a gate check fails any join 
   gradient-boosted and graph-network classifiers; honest evaluation with held-out and sealed exam fights.
 - **3D and physics:** a per-fighter body rig, contact handled with MuJoCo, a three.js viewer, animation retargeting and
   inverse kinematics for the strike library, an Unreal Engine 5 prototype.
-- **Performance engineering:** TensorRT FP16 engines, GPU scheduling and profiling, a full fight in under two hours.
+- **Performance engineering:** TensorRT FP16 engines, GPU scheduling and profiling, a typical fight in about an hour.
 - **Data and statistics:** UFCStats ingestion, per-round grading, walk-forward prediction, bootstrap intervals.
-- **Software engineering:** a 12-stage pipeline with contracts and provenance, ~3,600 tests, reproducible runs.
+- **Software engineering:** a 20-stage pipeline with contracts and provenance, ~3,800 tests, reproducible runs.
 - **Working with AI agents:** I plan the work and the acceptance criteria; coding agents implement; every result is
   checked against ground truth before it's kept.
 

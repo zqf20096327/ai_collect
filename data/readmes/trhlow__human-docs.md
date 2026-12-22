@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-2.5.1-blue" alt="Phiên bản 2.5.1">
+    <img src="https://img.shields.io/badge/version-2.11.7-blue" alt="Phiên bản 2.11.7">
     <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
     <a href="https://github.com/trhlow/human-docs/actions/workflows/test.yml"><img src="https://github.com/trhlow/human-docs/actions/workflows/test.yml/badge.svg" alt="Kiểm thử trên GitHub Actions"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="Giấy phép MIT"></a>
@@ -85,15 +85,15 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
 
 ### humanize-writing: viết như người
 
-- 37 quy tắc chia năm nhóm: A nội dung (9), B từ ngữ và ngữ pháp (10), C dấu câu và trình bày (9), D lời chatbot lọt vào văn bản (5), E trích dẫn và số liệu (4).
-- Nhóm R (6 bước) rà soát báo cáo trước khi giao: chức năng ghi là đã làm có trong mã không, số liệu và phép tính có khớp giữa các chương không, mục tiêu so với kết quả, lý do thiết kế, khi nào phải gọi là bản nháp, hiệu đính chính tả và câu chữ.
+- 38 quy tắc chia năm nhóm: A nội dung (9), B từ ngữ và ngữ pháp (10), C dấu câu và trình bày (9), D lời chatbot lọt vào văn bản (5), E trích dẫn và số liệu (5).
+- Nhóm R (7 bước) rà soát báo cáo trước khi giao: chức năng ghi là đã làm có trong mã không, số liệu, phép tính và chỉ số đánh giá có khớp định nghĩa và giữa các chương không, mục tiêu so với kết quả, lý do thiết kế, khi nào phải gọi là bản nháp, hiệu đính chính tả và câu chữ, giọng tác giả và lời nhắn biên tập còn sót.
 - Chỉ cho báo cáo tiếng Việt.
-- `scripts/check.py` quét từ vựng kiểu chatbot, cụm sáo rỗng, dấu gạch dài, khoảng trắng sai, nhịp câu dài đều nhau, đoạn trùng nguyên văn, chữ giữ chỗ của mẫu và hai dạng tính sai phần trăm; không có từ điển nên không bắt lỗi chính tả; đọc tệp hoặc đầu vào chuẩn, chỉ dùng thư viện chuẩn của Python.
+- `scripts/check.py` quét từ vựng kiểu chatbot, cụm sáo rỗng, dấu gạch dài, khoảng trắng sai, nhịp câu dài đều nhau, đoạn trùng nguyên văn, chữ giữ chỗ của mẫu, dẫn chiếu mục, hình, bảng chen trong ngoặc và hai dạng tính sai phần trăm; không có từ điển nên không bắt lỗi chính tả; đọc tệp hoặc đầu vào chuẩn, chỉ dùng thư viện chuẩn của Python.
 - Không bịa: số liệu, nguồn, tên không có thì agent báo thiếu, không tự điền.
 
 ### docx-layout: trình bày tệp Word
 
-- 12 quy tắc nhóm F cho chữ, đoạn, tiêu đề, bảng, ảnh, danh sách, kiểm tra trước khi giao, thuộc tính tệp và lề theo mẫu hoặc bộ định dạng.
+- 13 quy tắc nhóm F cho chữ, đoạn, tiêu đề, bảng, ảnh, danh sách, kiểm tra trước khi giao, thuộc tính tệp, lề theo mẫu hoặc bộ định dạng, trích dẫn và tham chiếu chéo bấm được.
 - Hai bộ định dạng dựng sẵn, dùng khi trường hay nơi thực tập không phát mẫu:
 
   | Bộ | Dùng cho | Điểm chính |
@@ -102,8 +102,8 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
   | `report` | Báo cáo thực tập, báo cáo công việc | 1. / 1.1. / 1.1.1., đoạn thụt đầu dòng 1,27 cm |
 
 - Thông số của `thesis` chọn từ khảo sát quy định trình bày của 22 trường (26/11/2026): một lựa chọn vào bộ định dạng khi chiếm từ 80 % số văn bản có nêu nó.
-- `scripts/word_style.py` dựng tệp: `setup`, `table`, `picture`, `bullets`, `steps`, `code`, `metadata`, `smart_quotes`.
-- `scripts/check_docx.py` tìm chữ màu, tiêu đề gõ số tay, ô bảng xuống dòng còn một chữ, chữ lỗi trường Word, tham chiếu tới bảng, hình, tài liệu không có, số chú thích trùng; dựng trên mẫu của trường thì thêm `--template mau.docx` để so style, khổ giấy và lề với mẫu thay cho mặc định; nếu `humanize-writing` nằm cạnh thì quét luôn văn phong của chữ trong tệp.
+- `scripts/word_style.py` dựng tệp: `setup`, `table`, `picture`, `paragraph`, `references`, `toc`, `bullets`, `steps`, `code`, `metadata`, `smart_quotes`. Số chú thích, trích dẫn “[1]” và tham chiếu “Bảng 1.2” là trường của Word: thêm, bớt bảng hay nguồn rồi cập nhật trường thì số tự đổi, bấm vào thì tới đúng chỗ.
+- `scripts/check_docx.py` tìm chữ màu (và chữ mất màu của mẫu), tiêu đề gõ số tay hay có đường kẻ, chú thích và trích dẫn gõ số tay, liên kết trỏ tới dấu trang không có, ảnh cắt bằng Word, ô bảng xuống dòng còn một chữ, chữ lỗi trường Word, tham chiếu tới bảng, hình, tài liệu không có, số chú thích trùng; dựng trên mẫu của trường thì thêm `--template mau.docx` để so style, khổ giấy và lề với mẫu thay cho mặc định; nếu `humanize-writing` nằm cạnh thì quét luôn văn phong của chữ trong tệp.
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -208,7 +208,6 @@ Tải `humanize-writing.zip` và `docx-layout.zip` ở trang [Releases](https://
 - Máy quét văn phong báo dấu hiệu, chưa phải lỗi chắc chắn. Văn trang trọng hay dùng từ nối không tự động là văn AI; nhiều dấu hiệu dồn trong một đoạn mới đáng sửa.
 - Tệp Word khác yêu cầu của trường hay khoa: đưa tệp mẫu cho agent.
 - Ô bảng vẫn còn một chữ ở dòng cuối sau khi tự chia cột: sửa câu chữ của ô cho ngắn hoặc dài ra.
-- Extension Codex trên VS Code báo "Failed to fetch dynamically imported module ... webview/assets/....js": đây là lỗi giao diện của extension, không do skill (skill không có tệp .js nào). Thử Developer: Reload Window hoặc khởi động lại VS Code.
 - Lỗi của skill hoặc script: mở [issue](https://github.com/trhlow/human-docs/issues), kèm tệp .docx (đã bỏ thông tin riêng) và lệnh đã chạy.
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
@@ -232,7 +231,7 @@ Tải `humanize-writing.zip` và `docx-layout.zip` ở trang [Releases](https://
 
 Vẫn không được thì cài đè bằng lệnh cài ban đầu: `npx skills add trhlow/human-docs -g -a codex`. Không dùng được `npx` thì tải `humanize-writing.zip` và `docx-layout.zip` ở trang [Releases](https://github.com/trhlow/human-docs/releases/latest), giải nén đè lên hai thư mục cùng tên trong `%USERPROFILE%\.agents\skills\`, giữ hai thư mục nằm cạnh nhau.
 
-Kiểm tra đã lên bản mới: mở `%USERPROFILE%\.agents\skills\humanize-writing\SKILL.md`, tìm dòng bắt đầu bằng "E4." (có từ bản 1.2.0).
+Kiểm tra đã lên bản mới: mở `%USERPROFILE%\.agents\skills\humanize-writing\SKILL.md`, tìm mục "R7. Giọng tác giả".
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -247,7 +246,7 @@ python skills/docx-layout/scripts/check_docx.py --selftest
 claude plugin validate --strict .
 ```
 
-| Bộ kiểm thử | Lệnh | Kết quả (21/12/2026, Python 3.13, python-docx 1.2.0) |
+| Bộ kiểm thử | Lệnh | Kết quả (22/12/2026, Python 3.13, python-docx 1.2.0) |
 |---|---|---|
 | Máy quét văn phong | `check.py --selftest` | `selftest ok` |
 | Máy quét tệp Word | `check_docx.py --selftest` | `selftest ok` |

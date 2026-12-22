@@ -10,14 +10,12 @@
 <p align="center">
   <a href="https://alaa-eldeen-essam.github.io/hibr/"><img src="https://img.shields.io/badge/website-hibr%20OCR-22d3ee" alt="Website"></a>
   <a href="https://pypi.org/project/hibr/"><img src="https://img.shields.io/pypi/v/hibr?label=PyPI" alt="PyPI version"></a>
-  <a href="https://github.com/Alaa-Eldeen-Essam/hibr/releases/latest"><img src="https://img.shields.io/github/v/release/Alaa-Eldeen-Essam/hibr?include_prereleases&label=desktop%20app" alt="Desktop app release"></a>
+  <a href="https://github.com/Alaa-Eldeen-Essam/hibr/releases/latest"><img src="https://img.shields.io/github/v/release/Alaa-Eldeen-Essam/hibr?label=desktop%20app" alt="Desktop app release"></a>
   <a href="https://github.com/Alaa-Eldeen-Essam/hibr/actions/workflows/tests.yml"><img src="https://github.com/Alaa-Eldeen-Essam/hibr/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
 </p>
 
-> Status: early preview. Expect breaking changes; see the [CHANGELOG](https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/CHANGELOG.md) for what each version added.
-
-<p align="center"><img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/hero.png" alt="Hibr OCR reading a Japanese invoice, a Hindi rent receipt and an English invoice, with a box around every line it found" width="900"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/hibr.gif" alt="A drop of ink sweeps over a handwritten page from Alexander Graham Bell's 1876 lab notebook and leaves it as typed text, read offline by Hibr OCR" width="900"></p>
 
 <p align="center"><a href="https://youtu.be/Gw3_e3u_kMw"><b>▶ Watch the 6-minute walkthrough</b></a>: install, pick engines, read, fix, save and compare.</p>
 
@@ -75,6 +73,7 @@ cloud engines (with your key) and your own model server. Add an engine's extra l
 |---|---|
 | `server` | The local API (`hibr serve`). **Needed for the desktop app.** |
 | `pdf` | Save results as a searchable PDF. |
+| `mcp` | The MCP server (`hibr mcp`) for AI assistants and agents. Needs Python 3.11 or newer. |
 | `surya`, `paddle`, `easyocr`, `rapidocr`, `doctr` | That engine's Python library. `paddle`, `easyocr`, `doctr` and `surya` bring PyTorch or PaddlePaddle, which are large downloads. |
 | `tesseract` | The Python link to Tesseract. Tesseract itself is a separate program: [Windows installer](https://github.com/UB-Mannheim/tesseract/wiki), `brew install tesseract`, or `sudo apt install tesseract-ocr`. |
 | `claude` | The Anthropic library for the `claude` cloud engine (the other cloud engines need no extra). |
@@ -103,12 +102,17 @@ see [Desktop app](#desktop-app) below. On Windows, the installer isn't signed ye
 
 ## Desktop app
 
+<p align="center"><img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/hero.png" alt="Hibr OCR reading a Japanese invoice, a Hindi rent receipt and an English invoice, with a box around every line it found" width="900"></p>
+
 Drop a scan, photo or PDF; Hibr draws what it found on the page and lists the text next to it. Tables become real
 tables, and right-to-left lines stay right to left.
 
 - **Read:** hover a line to see its box. The footer says which engine `auto` chose and why, and how many lines have
   low confidence; click that count to jump to each one.
-- **Updates:** when a new version is out, the sidebar says so and links to its release page.
+- **Long PDFs:** move through the pages with the arrows or type a page number. Hibr reads page by page, shows each one as it is
+  ready, and *Stop* keeps what is done. To read only some pages, type them at the top, such as `1-3,5`.
+- **Updates:** when a new version is out, the sidebar says so and links to its release page. What each version added is in the
+  [CHANGELOG](https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/CHANGELOG.md).
 - **Cloud models:** under each cloud key in Settings, pick the model that provider uses: suggestions come from the
   provider's own model list (only the models that read images, where the list says so), or type any name. The
   choice also applies in the CLI (`hibr cloud use <provider> <model>`) and the API.
@@ -121,7 +125,7 @@ tables, and right-to-left lines stay right to left.
   (`HIBR_HOME/packs/<pack>`) and runs in its own worker process, so installing one engine can never break another
   over shared libraries (PyTorch, NumPy, …). Packs live in the models folder, so app updates keep them. With a pip
   install of Hibr the app shows the `pip install` command instead of changing your Python.
-- **Hugging Face models:** Models → *Any OCR model from Hugging Face*: paste `org/repo` or a huggingface.co link
+- **Hugging Face models:** Models → *From Hugging Face*: paste `org/repo` or a huggingface.co link
   of a GGUF vision model, see its files and size, and pull it. It then shows in every engine menu.
 - **First launch:** a short setup asks which languages your documents are in, says what GPU it found, and lists
   the engines that read those languages, ranked, with download size, hardware and licence. Tick one or more and
@@ -131,19 +135,39 @@ tables, and right-to-left lines stay right to left.
 - **Fix the text:** double-click a line (or ✎) to edit it, or drag a box over the page (or ↻ on a line) to read that
   area again with another engine, correct the result, and replace the old lines. When the engine gives no line
   positions, a *Replaces* menu shows which line will be replaced (the closest one is picked for you).
-- **Save** as text, Markdown, JSON with boxes, or a **searchable PDF**; your edits are kept in every format.
-- **Compare** several engines on the same page, side by side.
-- **Batch:** add many files, pick an engine and a folder, and each result is saved as its own file.
-- **Models:** each card shows the languages a model reads, whether it returns boxes or plain text, what hardware it
+- **Fields:** name what you want (an invoice number, a date, a total) and get each value, with a click showing where it
+  is on the page. Copy or save them as JSON.
+- **Options:** *Clean up* straightens a crooked scan and darkens a faint one before reading, and shows you the cleaned page.
+  Number clean-up and page layout are under the same button.
+- **Save** as text, Markdown, JSON with boxes, hOCR, ALTO, PAGE XML, or a **searchable PDF**; your edits are kept in
+  every format.
+- **Compare** several engines on the same page, side by side. *Another file* swaps the page and keeps your engines; in a PDF, pick which
+  page they read.
+- **Batch:** add many files, pick an engine and a folder, and each result is saved as its own file, with a progress bar. Or **watch a folder**:
+  scans that arrive in it are read on their own while Hibr is open.
+- **Usage:** pages for each hour, day or month, how fast each engine is on your computer, what the cache saved you, and what
+  cloud reads cost (an estimate). Pick today, the last 7 or 30 days, a month, all time, or your own dates and times. A monthly
+  limit stops cloud reads. Counted on your computer only, without file names or text.
+- **Models**, in four sections: *Get models* (search by name or language), *From Hugging Face*, *Installed* and *Engine
+  packs*. Each card shows the languages a model reads, whether it returns boxes or plain text, what hardware it
   wants and its licence. Models with one pack per language (Paddle, EasyOCR, Tesseract) have a searchable language
   list. See the download plan, pull and delete models. **Read** warns when the chosen engine can't read a chosen
-  language. **Settings:** links to the user guide and the local API docs, models folder, engine path, cloud keys,
-  and your own model server (Ollama, LM Studio, vLLM): enter its address, test it, and its models appear in every
-  engine menu as `server:<model>`. Cloud engines ask before the first page leaves your computer.
+  language.
+- **Settings**, in four sections: *General* (light, dark or your computer's theme, models folder, result cache, engine
+  path), *Cloud engines* (keys and models), *Your model server*, and *About and updates* (with links to this guide and the
+  local API docs). Cloud engines ask before the first page leaves your computer.
+- **Your model server** (Ollama, LM Studio, vLLM): enter its address, test it, and its models appear in every engine menu
+  as `server:<model>`. With Ollama, Settings marks which models can read images and downloads a vision model for you
+  (with progress and a Stop button); the menus pick up new models when you come back to the window.
+- **Add-ons:** a page that an installed [add-on](#add-ons) brings appears in the sidebar.
 
-| Compare engines on the same page | Pull and manage models | Light theme |
-|---|---|---|
-| ![Compare](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/compare.png) | ![Models](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/models.png) | ![Light theme](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/read-light.png) |
+<p align="center"><img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/fields.png" alt="The Fields tab: invoice number, date, customer, tax and total picked out of an invoice, with the total highlighted on the page" width="820"></p>
+
+| Compare engines on the same page | Pull and manage models |
+|---|---|
+| ![Compare](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/compare.png) | ![Models](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/models.png) |
+| **See what you read, how fast, and what it cost** (sample numbers) | **Light or dark, like your computer** |
+| ![Usage](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/usage.png) | ![Read, light theme](https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/screenshots/read-light.png) |
 
 The app is a small native window (Tauri; the Windows installer is about 37 MB, including its own Python). It starts the Hibr engine
 (`hibr serve`) in the background and stops it when you close the window.
@@ -197,15 +221,25 @@ hibr pull tesseract:de+fr             # one pack per language for paddle, easyoc
 hibr list                             # installed models
 hibr run invoice.pdf -l de,en         # best installed engine for the languages (and says why it chose it)
 hibr run scan.png -m surya -f md      # pick the engine and the output format
+hibr run photo.jpg --clean basic      # straighten a crooked scan and lift a faint one before reading
+hibr run book.pdf -f alto -o book.xml # also -f hocr (OCRmyPDF) and -f page (PAGE XML, one file per page)
+hibr fields invoice.pdf "invoice number" date total   # named fields as JSON; --full adds page, box and a check
 hibr batch ./scans -r -f md           # every image and PDF in a folder; skips files already done
+hibr watch ./inbox -l fr,en            # read every image and PDF that arrives in a folder, until Ctrl+C
 hibr run scan.png -m gemini -f json --raw   # a cloud engine; --raw keeps the provider's own response
 hibr compare scan.png -m surya,glm-ocr,paddle -l ja   # also: -l ar,en, -l hi, -l ru ...
 hibr engines                          # every engine, installed or not, with its licence
 hibr key set gemini                   # a cloud key, typed without echo (also: hibr key list, hibr key rm)
 hibr server url http://localhost:1234/v1   # your own model server (LM Studio here; Ollama is the default)
-hibr server models                    # its models; read with one: hibr run scan.png -m server:<model>
+hibr server models                    # its models (Ollama: which read images); then -m server:<model>
+hibr server pull glm-ocr:q8_0         # download a vision model into your Ollama
 hibr serve                            # the REST API below
+hibr mcp                              # the MCP server for AI assistants and agents (see below)
 hibr rm glm-ocr
+hibr cache                            # pages read again come back at once; hibr cache clear empties it
+hibr usage                            # this month: pages and speed per engine, cache hits, cloud cost, what stands out
+hibr usage --from 2026-12-22T09:00 --to 2026-12-22T17:30   # or any range, by date or down to the minute
+hibr cloud limit 5                    # stop cloud reads at about $5 a month ('off' removes it)
 hibr cloud models openrouter          # a cloud provider's models (from its own list); * marks the one in use
 hibr cloud use openrouter x-ai/grok-4.7   # use it from now on (also in the app); 'default' goes back
 hibr prompt deepseek-ocr               # the prompt a model reads with; hibr prompt <engine> "…" saves your own,
@@ -221,6 +255,37 @@ cache) instead of downloading them again.
 recommended model, why, its download size and what else it needs, and asks before downloading; then it reads the
 file. Without a terminal to ask in, it prints the `hibr pull` commands instead.
 
+## MCP server (AI assistants and agents)
+
+`hibr mcp` lets an AI assistant or agent (Claude Desktop, Claude Code, Cursor, VS Code and any other MCP client) read
+documents on your computer through Hibr. Install it with `pip install "hibr[mcp]"`, then add it to your client's MCP
+settings:
+
+```json
+{ "mcpServers": { "hibr": { "command": "hibr", "args": ["mcp"] } } }
+```
+
+| Tool | What the agent gets |
+|---|---|
+| `read_document` | The text of an image or PDF, and every line with its pixel box on its page (and which engine `auto` chose, and why) |
+| `find_text` | Every line that contains a word, phrase or number, with its page and box: the agent can show you where it found it |
+| `extract_fields` | The fields it names (an invoice number, a date, a total), each with its page and box, and whether an OCR read found the same text |
+| `list_engines` | The engines ready on this computer and their languages |
+
+Pages stay on your computer: cloud engines are hidden from the agent unless you start it with `hibr mcp --allow-cloud`.
+`--root <folder>` (repeatable) limits which files it may read. Engines stay loaded between calls.
+
+## Cloud costs
+
+Every cloud read is counted with the tokens the provider reports and its published price (Gemini, OpenAI, Claude, Mistral,
+Groq, Google Cloud Vision; checked 22 December 2026). OpenRouter reports the exact cost. For a model Hibr has no price for,
+give yours: `hibr cloud price <provider>:<model> --input <usd> --output <usd>` (per million tokens) or `--page <usd>`.
+
+With a limit set (`hibr cloud limit 5`, or the app's Usage page), Hibr checks the month's total before each page and stops
+cloud reads once it is reached, so a page may go slightly over. A model without a known price is refused until you give
+one. These are estimates: free tiers and discounts can make your real bill lower, and reads made outside Hibr are not
+counted, so set a budget at the provider too if it matters.
+
 ## REST API
 
 ```bash
@@ -231,10 +296,16 @@ curl -F file=@scan.pdf -F langs=ja -F format=pdf http://127.0.0.1:8765/api/ocr -
 
 | Endpoint | What it does |
 |---|---|
-| `POST /api/ocr` | OCR an image or PDF → JSON (text, Markdown, lines with boxes), `text`, `md`, or a **searchable PDF**. `region=x1,y1,x2,y2` with `pages=N` re-reads one area; `raw=true` adds each cloud provider's own response |
-| `POST /api/pdf` | A searchable PDF from a result you already have (for example after editing), without reading again |
+| `POST /api/ocr` | OCR an image or PDF → JSON (text, Markdown, lines with boxes), `text`, `md`, or a **searchable PDF**. `pages=1,3-5` reads only those pages (counted from 1; `index` in the answer is the page's place in the document, from 0). `region=x1,y1,x2,y2` with `pages=N` re-reads one area; `raw=true` adds each cloud provider's own response; `clean=basic` straightens and lifts faint pages first; `cache=false` reads again; `format=hocr`, `alto` or `page` (one page) for the standard OCR formats |
+| `POST /api/fields` | Named fields as JSON: `fields=["date","total"]` → each value with its page, box and whether it was found on the page. `list=<name>` uses a field list from an [add-on](#add-ons) |
+| `POST /api/pdf` · `POST /api/export` | A searchable PDF, or hOCR, ALTO or PAGE XML, from a result you already have (for example after editing), without reading again |
 | `POST /api/compare` | Several engines on the same file |
+| `GET /api/usage` · `PUT /api/usage/limit` · `PUT /api/usage/price` | Pages, tokens and estimated cloud cost per engine for a month (`?month=2026-12`) or any range (`?start=2026-12-22T09:00&end=2026-12-22T17:30`); the monthly limit in USD; your own price for a model |
+| `POST /api/watch` · `GET` · `DELETE` | Watch a folder: `{"folder": "...", "engine": "auto", "langs": "en", "format": "md"}`; the last files read; stop. Only from the computer Hibr runs on |
+| `GET /api/addons` | Installed add-ons, with their pages, clean-ups and field lists |
+| `GET /api/cache` · `DELETE /api/cache` | The result cache: pages and size; empty it. `POST /api/ocr` takes `cache=false` to read again |
 | `GET /api/server` · `PUT /api/server` | Your own model server for the `server` engine: its address, whether it answers, its models |
+| `POST /api/server/pull` · `GET /api/server/suggestions` | Download a vision model into your Ollama (streams progress, one JSON object per line); OCR models to suggest |
 | `GET /api/models` · `GET /api/catalog` · `GET /api/engines` | What is installed and what can be pulled |
 | `GET`/`PUT /api/cloud-models?provider=…` | A cloud provider's models (its own list) and the one in use; `PUT {"model": "…"}` chooses one, `null` resets |
 | `GET`/`PUT /api/prompts?engine=…` | The prompt an engine reads with (default, saved); `PUT {"prompt": "…"}` saves your own, `null` resets. `/api/ocr` also takes `prompt` for one request |
@@ -255,6 +326,8 @@ second. The API listens on 127.0.0.1 by default and has no authentication.
 
 ## Python
 
+How the pieces fit together, from the file to the searchable PDF: [How Hibr reads a page](https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/docs/pipeline.md).
+
 ```python
 from hibr import OCR
 
@@ -262,6 +335,7 @@ result = OCR("auto", langs="fr,en").read("invoice.pdf")
 print(result.text)           # plain text
 print(result.to_markdown())  # Markdown (tables stay tables)
 print(result.to_json())      # every line with its box, confidence and label
+print(result.to_alto())      # also to_hocr() and to_page_xml(page_index): standard OCR formats with every box
 ```
 
 **Pick the engine, the pages and how to read.**
@@ -270,6 +344,11 @@ print(result.to_json())      # every line with its box, confidence and label
 ocr = OCR("tesseract", langs="de,en", layout=True, refine_numbers=True)  # layout needs `hibr pull paddle-layout`
 result = ocr.read("report.pdf", pages=[0, 1])   # first two pages (counted from 0)
 print(ocr.name, ocr.auto_reason)                 # auto_reason says why "auto" chose an engine (None if you named it)
+# A page read again with the same engine and settings comes from the result cache (page.cached is True);
+# OCR(..., cache=False), HIBR_NO_CACHE=1 or `hibr run --no-cache` read it again.
+# OCR(..., clean="basic") straightens and lifts the contrast of each page first; boxes are then in the cleaned page.
+# With "auto", a page the engine fails on is read by the next suitable installed engine (page.fallback says which);
+# OCR(..., fallback=True) does the same for a named engine, fallback=False turns it off (CLI: --fallback/--no-fallback).
 
 for page in result.pages:
     for line in page.lines:
@@ -277,17 +356,33 @@ for page in result.pages:
 print(f"{result.seconds:.1f} s")
 ```
 
+**Named fields as JSON.** A vision model fills in the fields you name: GLM-OCR on your computer (`hibr pull glm-ocr`,
+about 1.4 GB) unless you name another. Each value is then looked up in a separate OCR read of the page.
+
+```python
+import hibr
+
+r = hibr.extract_fields("facture.pdf", ["Facture N°", "Date", "Total TTC", "IBAN"], langs="fr")
+print(r.values)                    # {'Facture N°': '2026-0418', 'Date': '14 décembre 2026', 'Total TTC': '267,48 €', 'IBAN': None}
+total = r.fields["Total TTC"]
+print(total.page, total.box, total.found)   # where it is; found is False when OCR did not see that text
+# engine="hf:<org>/<repo>", "server:<model>" or a cloud chat model such as "gemini" uses that model instead
+```
+
+The words printed on the document work best as field names. A field that is not in the document is `None`. Models can
+still pick the wrong text (another date, say), so check the values that matter.
+
 **Images in memory, one area again, and a searchable PDF.**
 
 ```python
 from PIL import Image
-from hibr.inputs import load_pages
+from hibr.inputs import open_pages
 from hibr.pdf import searchable_pdf
 
 ocr = OCR("lighton-ocr", langs="ja")
 receipt = ocr.read(Image.open("receipt.jpg"))     # a PIL image (or a numpy array) works too
 
-pages = load_pages("scan.pdf")                     # the page images, ready to read
+pages = open_pages("scan.pdf")                     # the page images, each made when it is needed
 result = ocr.read_images(pages)
 again = OCR("tesseract", langs="ja").read_region(pages[0], (120, 400, 900, 640))  # re-read one area
 open("scan.ocr.pdf", "wb").write(searchable_pdf(result, pages))                   # image + invisible text layer
@@ -338,6 +433,25 @@ or other) and the hardware, following the
 [benchmark](https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/docs/benchmark.md). It never picks a cloud engine.
 When nothing installed reads your languages it raises `hibr.NoEngine`; `hibr.recommend.recommend(["ja"])` says
 what to download.
+
+## Add-ons
+
+Any Python package installed next to Hibr can extend it; Hibr finds it by its entry points:
+
+| Entry point group | What it adds |
+|---|---|
+| `hibr.fields` | A named list of fields, used with `hibr fields <file> --list <name>` or in the app's Fields tab. It can also check the values and give them in a machine form |
+| `hibr.clean` | One more way to clean up a page: a function from image to image, used with `--clean <name>` |
+| `hibr.addons` | A page in the app's sidebar, routes in the local API, and commands |
+
+```toml
+# pyproject.toml of your package; bill_fields is ["Bill number", "Due date", "Amount due"]
+[project.entry-points."hibr.fields"]
+bill = "my_package:bill_fields"
+```
+
+An add-on that fails to load is skipped with a message. The details are at the top of
+[addons.py](https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/src/hibr/addons.py).
 
 ## Engines
 
@@ -419,27 +533,66 @@ with every engine's times) are in [docs/benchmark.md](https://github.com/Alaa-El
 
 ² A synthetic stress test (mixed fonts, letter-spacing, distorted words), so every engine scores low.
 
+## Questions
+
+### Is there something like Ollama for OCR?
+
+Yes, that is what Hibr is: `hibr pull` a model, `hibr run` it on your own computer, `hibr serve` for a local API. It covers
+classic OCR engines (Tesseract, PaddleOCR, EasyOCR) and OCR vision models (GLM-OCR, DeepSeek-OCR, LightOnOCR) in one tool.
+
+### What is the best free OCR engine that works offline?
+
+It depends on the document. In [our benchmark](#benchmark), PaddleOCR led on English, Chinese and Japanese forms, Surya was
+the best local engine on English handwriting and Russian print, Nuqta led on Arabic, and Tesseract needs the least from the computer.
+`hibr compare page.png -m tesseract,surya,paddle` shows them on your own page, which tells you more than any ranking.
+
+### Which OCR engines and providers can I use?
+
+Local: Tesseract, PaddleOCR, PaddleOCR-VL, EasyOCR, RapidOCR, docTR, Surya, GLM-OCR, DeepSeek-OCR, dots.ocr, LightOnOCR,
+MiniCPM-OCR, Qianfan-OCR, Typhoon OCR, Nuqta, and any GGUF vision model from Hugging Face or your own Ollama, LM Studio or
+vLLM. Cloud, with your own key: Google Gemini, Anthropic Claude, OpenAI, Mistral OCR, OpenRouter, Groq, Google Cloud Vision
+and OCR.space. The [Engines](#engines) table has what each is good at and its licence; [this page](https://alaa-eldeen-essam.github.io/hibr/ocr-engines.html) compares them.
+
+### Can an AI agent or assistant read scanned documents with it?
+
+Yes. `hibr mcp` is an MCP server with tools to read a document, find a phrase and extract fields, each with its place on the
+page, so the agent can show where an answer came from. It works with Claude, Cursor, VS Code and other MCP clients, and pages stay on
+your computer. Agents can also call the REST API or the Python library.
+
+### How do I turn a scanned PDF into a searchable one?
+
+`hibr run scan.pdf -f pdf -o searchable.pdf`, or Save → Searchable PDF in the desktop app. The pages look the same, with a text
+layer you can search and copy. Long scans work too, and `--pages 1-3,5` reads only the pages you need.
+
+### How do I get invoice data as JSON?
+
+`hibr fields invoice.pdf "invoice number" date total` prints those fields as JSON. A small vision model reads them on your
+computer, and Hibr looks each value up on the page. Models can still pick the wrong text, so check the values that matter.
+
+### Can it read handwriting?
+
+Yes, with the right engine. GLM-OCR read a page of Alexander Graham Bell's 1876 lab notebook (the animation at the top of the README)
+with only small mistakes, while Tesseract returned nonsense for it. Handwriting is still the hardest case, so try a few engines on yours.
+
+### Is it free, and does it send my documents anywhere?
+
+It is free and open source (Apache-2.0). Local engines never send a page anywhere. A page is uploaded only when you choose a cloud
+engine and add your own key.
+
 ## Future work
 
-Planned next, roughly in this order. Ideas and pull requests are welcome in
+Planned next, ranked by impact: the top rows help the most people the most. Ideas and pull requests are welcome in
 [Issues](https://github.com/Alaa-Eldeen-Essam/hibr/issues); [CONTRIBUTING.md](https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/CONTRIBUTING.md)
 explains how to set up, run the tests and add an engine.
 
 | What | Why |
 |---|---|
-| **Result cache** | Reading the same file with the same engine and languages again comes back instantly, and cloud reads are not paid twice. |
-| **Cloud cost tracking and a spending limit** | Pages, tokens and an estimated cost per provider, and an optional monthly limit, so there are no surprise bills. |
-| **Usage panel in the app** | Pages read per engine, cloud spending and cache hits at a glance. |
-| **MCP server** | AI assistants and agents can read documents through Hibr, on your computer. |
-| **Automatic fallback** | If an engine fails on a page, the next suitable one reads it instead. |
-| **Watch folder** | Drop files into a folder and Hibr reads them as they arrive. |
-| **More engines (about 45 in all)** | More local models and cloud services, each checked against its official source. |
-| **Benchmarks for the newer models** | Scores for `lighton-ocr`, `glm-ocr`, `dots-ocr` and the others, so `auto` can use them with evidence. |
-| **Boxes from edited cloud prompts** | Keep lines with boxes when you change a cloud engine's prompt (today an edited prompt that changes the answer format gives text without boxes). |
-| **hOCR, ALTO and PAGE XML export** | The standard OCR formats that libraries, archives and tools such as OCRmyPDF and Transkribus read, with every line's box. |
-| **Clean up the image before reading** | Straighten, crop and flatten phone photos and fix faint or noisy scans, so every engine reads them better. |
+| **Fresh benchmark** | Re-run the benchmark on the current version and add `lighton-ocr`, `glm-ocr`, `dots-ocr` and the other newer models, so `auto` can use them with evidence, and so the clean-up step below has numbers to beat. |
+| **Clean up the image before reading** | A first step is in (`--clean basic`: straighten tilted scans up to 15 degrees, lift faint pages). Next: measure it on new tilted, faint and photographed test pages for every engine, and try more methods, keeping what scores best. |
+| **Comparison pages** | One page per language and document type on the website, with every engine's results with and without clean-up, the Hibr version, the date and one command to reproduce it. |
 | **Score engines on your own pages** | Give a few pages with their correct text and get each engine's character and word error rate, to pick the best one for your documents. |
-| **Fields as JSON** | Pull named fields (an ID number, a date, an invoice total) from a page into JSON, not just lines of text. |
+| **Boxes from edited cloud prompts** | Keep lines with boxes when you change a cloud engine's prompt (today an edited prompt that changes the answer format gives text without boxes). |
+| **More engines (about 45 in all)** | More local models and cloud services, each checked against its official source. |
 | **Corrections as training data** | Lines you fix in the app saved as image and text pairs, ready to fine-tune an engine on your own documents. |
 | **Verified engines** | Each engine marked as tested by Hibr, checked against its docs, or community, with its benchmark score. |
 

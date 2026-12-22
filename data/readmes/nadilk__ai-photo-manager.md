@@ -1,0 +1,59 @@
+# AI Photo Manager
+
+[Русский](README.ru.md) · [Download for Windows x64](https://github.com/nadilk/ai-photo-manager/releases/latest/download/AI-Photo-Manager-Setup.exe) · [User guide](docs/guide.md)
+
+Back from a trip with a thousand photos? AI Photo Manager groups similar shots, helps you pick the best ones and finds exact copies. Later, when you want to see that little house by the lake again, try searching for it in words.
+
+Choose the folders you want to browse. Photos and videos are analyzed on your computer. No cloud account is required.
+
+![Library with filters, favorites and ratings on the thumbnails](docs/screenshots/library-en.jpg)
+
+*The photos in this example are AI-generated.*
+
+## Things to try
+
+**Review.** Start with the shots the app suggests taking another look at. Open a photo to see why it was flagged. Press **K** to keep it, **D** to mark it for removal or **→** to skip it. Moving files to the Windows Recycle Bin takes a separate confirmation. Deleting a synced file can affect other devices.
+
+**Photo ratings.** Two shots can look almost identical until you notice the sharper face in one and the smile in the other. Open a photo to compare sharpness, lighting, composition and timing.
+
+![Photo detail with a description and four ratings](docs/screenshots/detail-en.jpg)
+
+*The photo in this example is AI-generated.*
+
+**Private.** When you show family your vacation photos, you probably want to scroll without surprises. The model considers clothing and surroundings together. A swimsuit by the pool usually stays in the library. A photo in underwear, an intimate scene or an ambiguous shot may be hidden in **Private**.
+
+Go to **Private → Show private items** to check. Use **Move to library** or **Make private** to correct a mistake. Originals stay in their folders. Check before sharing, especially with videos, where the model sees only sampled frames.
+
+Use **Select** in either view to change privacy or mark several files for removal at once.
+
+**My albums.** Select photos and click **Add to album**. One photo can be in both “Summer at the beach” and “Best of the year” without taking up extra disk space. Albums and topics use the highest-rated shots as covers. To pick your own, open the collection, click **Select**, choose one shot and click **Set as cover**.
+
+![Choosing a cover for the “Summer in the mountains” album](docs/screenshots/album-en.jpg)
+
+*The photos in this example are AI-generated.*
+
+## Get started
+
+1. [Download the installer](https://github.com/nadilk/ai-photo-manager/releases/latest/download/AI-Photo-Manager-Setup.exe). It’s unsigned, so Windows may show a warning. The [release page](https://github.com/nadilk/ai-photo-manager/releases/latest) includes the SHA-256 checksum.
+2. Leave **FFmpeg** selected for video support. Choose a model or click **Later**.
+3. Open the app from the tray and choose **Add folder**. Try one small folder first. The library opens in your browser. You can close the tab while analysis continues.
+
+## Which model should I choose?
+
+All three models work both as built-in downloads and through an existing [Ollama](https://ollama.com/download/windows) installation.
+
+| Model | Model size | When to choose it |
+| --- | ---: | --- |
+| [`qwen3.5:9b`](https://ollama.com/library/qwen3.5:9b) | 6.6 GB | Start here if you have enough memory. |
+| [`qwen3-vl:8b-instruct`](https://ollama.com/library/qwen3-vl:8b-instruct) | 6.2 GB | If you prefer Qwen3-VL. |
+| [`qwen3-vl:4b-instruct`](https://ollama.com/library/qwen3-vl:4b-instruct) | 3.3 GB | The smallest option for limited memory. |
+
+Open **AI settings → Analysis model** to switch models, remove a built-in copy or download it again. Your existing ratings and decisions stay in place.
+
+## Make review your own
+
+In **AI settings → My selection rules**, try “Keep concert photos even when they’re dark.” Leave **Check photos and video frames directly** enabled and click **Save rule**. This lets the model spot details missing from captions. Choose **Entire library** to recheck existing photos or **New files only**. You can stop and resume a recheck.
+
+**Learn from my decisions** uses your individual choices to refine recommendations once enough similar examples span at least five capture dates. Switch it off in the same settings.
+
+[Build from source](docs/development.md) · [Report a bug](https://github.com/nadilk/ai-photo-manager/issues/new/choose) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)

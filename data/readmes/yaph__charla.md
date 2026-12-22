@@ -3,14 +3,14 @@
 [![PyPI - Version](https://img.shields.io/pypi/v/charla.svg)](https://pypi.org/project/charla)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/charla.svg)](https://pypi.org/project/charla)
 
-**Charla** is a terminal based application for chatting with language models. Charla integrates with Ollama for exchanging messages with model services.
+**Charla** is a terminal based application for chatting with language models. Charla uses Pydantic AI for exchanging messages with model services.
 
 ![preview](https://geeksta.net/img/tools/charla-chat-demo.gif)
 
 ## Features
 
 * Terminal-based chat system that supports context aware conversations with language models.
-* Support for local and cloud models via Ollama.
+* Support for Ollama, OpenAI, Anthropic and Google Gemini.
 * Chat messages are automatically saved during and at the end of chat sessions.
 * Saved chat sessions can be continued.
 * Prompt history is saved and previously entered prompts are auto-suggested.
@@ -22,7 +22,7 @@
 
 ## Installation
 
-To use Charla with models on your computer, you need a running installation of the [Ollama server](https://ollama.com/download) and at least one supported language model must be installed.
+Charla requires Python 3.11 or newer. To use Charla with models on your computer, you need a running installation of the [Ollama server](https://ollama.com/download) and at least one supported language model must be installed.
 
 Install Charla using `pipx`:
 
@@ -46,7 +46,110 @@ ollama run gpt-oss:cloud
 charla -m gpt-oss:cloud
 ```
 
+For hosted models, set the corresponding API key in your environment and select a provider:
+
+```console
+export OPENAI_API_KEY=...
+charla --provider openai --model gpt-4o-mini
+export ANTHROPIC_API_KEY=...
+charla --provider anthropic --model claude-sonnet-4-5
+export GEMINI_API_KEY=...
+charla --provider google-gla --model gemini-2.5-flash
+```
+
+Ollama uses its OpenAI-compatible endpoint through Pydantic AI. Set
+`OLLAMA_BASE_URL` to override the endpoint (including the `/v1` suffix).
+The default endpoint is `http://127.0.0.1:11434/v1`.
+
 You can set a default model in your user settings file.
+
+## Full-screen interface
+
+Charla uses a full-screen interface. New responses are anchored
+at their beginning instead of scrolling automatically as they grow.
+Use Page Up / Page Down to scroll, Alt+Up / Alt+Down for single lines,
+and Alt+F to toggle automatic following. Ctrl+C cancels generation or
+exits when idle. Ctrl+D exits when idle. Ctrl+O attaches a file or URL and
+Alt+M toggles multiline input (Alt+Enter submits).
+
+Completed responses and system prompts are rendered as Markdown, with
+Pygments syntax highlighting for labeled code fences, aligned tables and
+word-aware prose wrapping. Wide tables and code lines scroll horizontally with Alt+[ and Alt+].
+Alt+/ searches visible conversation text; Alt+N/P finds next/previous matches.
+Alt+C copies the message at the top of the viewport, and Alt+B selects a
+numbered fenced code block from that message. Copy uses the application
+clipboard as a fallback and the system clipboard via pyperclip.
+Ctrl+Y explicitly pastes into the prompt. On Linux, install wl-clipboard
+(Wayland) or xclip/xsel (X11) if system clipboard access is unavailable.
+Alt+R preserves the approximate position within the current message.
+Set the highlighting theme with `--syntax-theme monokai` or the
+`syntax_theme` setting. Unknown themes fall back to default. Streaming
+text remains literal until generation finishes. Alt+R toggles raw Markdown.
+Mouse wheel scrolls the conversation; Alt+Left/Right jumps between messages,
+and Alt+Home/End jumps to the beginning/end. Use Shift with mouse selection
+if your terminal supports bypassing application mouse capture.
+
+## Model tools
+
+Tools are disabled by default. Enable basic arithmetic with:
+
+```console
+charla -m ministral-3 --tools calculate
+```
+
+To allow a compatible model to read UTF-8 files and list directories:
+
+```console
+charla -m ministral-3 --tools calculate read_file list_directory --tool-root ./shared
+```
+
+Only grant access to a directory whose contents you are willing to send to
+the configured model provider. File tools reject paths resolving outside
+the root, limit reads to 64 KiB and directory listings to 200 entries.
+This is a path restriction, not an operating-system sandbox. Tools are
+read-only. File and directory access requires approval for each call
+(Alt+Y to allow, Alt+D to deny). Alt+A remembers approval for the exact tool name and arguments for the
+current session only. Alt+V clears remembered approvals. Changed arguments
+require a new approval. Arithmetic runs automatically. Tool results are saved in native chat history.
+Use settings keys `tools` (list of names) and `tool_root`, or
+`--no-tools` to override configured tools. Tool calls and bounded result previews appear during generation and remain
+in the saved conversation. Alt+T toggles their visibility.
+Tool-enabled runs display live tool activity and stream text with `--stream`.
+Intermediate model text may appear during generation; the completed response
+replaces the live preview when the full agent run finishes. Runs are limited to 10
+model requests and 20 tool calls. Model support for tool calling is required.
+
+## Attachments
+
+Press Ctrl+O, enter a local file path or URL, then enter your prompt.
+Manual attachments do not require tool approval: selecting the source is
+an explicit user action. They do not use the model tool root. JPEG, PNG,
+WebP, GIF and PDF files are sent as native binary attachments to models
+that support the respective media type. Other local files and web pages
+continue to be appended as text. Remote images are not supported yet.
+
+One attachment per prompt is supported, with a 20 MiB limit for binary attachments.
+Provider-specific limits may be lower. Binary contents are embedded in
+saved chat history, so chat files can grow and may contain sensitive
+file contents. Attachments are sent to the configured model provider
+and may be resent as part of conversation context.
+
+## Streaming responses
+
+Use `charla --stream -m gpt-oss` to display text as it arrives.
+Set `"stream": true` in your settings to enable streaming by default,
+or use `--no-stream` to override it. Streaming displays plain text;
+completed responses are rendered as Markdown in both modes. Only completed
+responses are saved to chat history.
+
+## Chat storage
+
+New chat files use format version 2, retaining the readable text transcript
+in `messages` and the complete Pydantic AI history in `model_messages`.
+Existing unversioned chat files can still be continued and converted to
+Markdown. They are upgraded when saved. The context limit applies to native
+messages, retaining complete user turns even when the newest turn exceeds
+the limit. A limit of zero disables history in model requests.
 
 ## Settings
 
@@ -81,42 +184,7 @@ Example settings for using OpenAI's GPT OSS model by default.
 
 Output of `charla -h` with information on all available command line options.
 
-<!-- START: DO NOT EDIT -->
-```text
-usage: charla [-h] [--model MODEL] [--chats-path CHATS_PATH] [--continue-chat CONTINUE_CHAT]
-                             [--prompt-history PROMPT_HISTORY] [--provider PROVIDER] [--message-limit MESSAGE_LIMIT]
-                             [--multiline] [--system-prompt SYSTEM_PROMPT] [--think {true,false,low,medium,high}] [--version]
-                             {convert,settings} ...
-
-Chat with language models.
-
-positional arguments:
-  {convert,settings}    Sub Commands
-    convert             Convert chat file to markdown.
-    settings            Show current settings.
-
-options:
-  -h, --help            show this help message and exit
-  --model MODEL, -m MODEL
-                        Name of language model to chat with.
-  --chats-path CHATS_PATH
-                        Directory to store chats.
-  --continue-chat CONTINUE_CHAT, -c CONTINUE_CHAT
-                        File that contains chat to continue.
-  --prompt-history PROMPT_HISTORY
-                        File to store prompt history.
-  --provider PROVIDER   Name of the provider to use.
-  --message-limit MESSAGE_LIMIT
-                        Maximum number of messages to use for context.
-  --multiline           Use multiline mode.
-  --system-prompt SYSTEM_PROMPT, -sp SYSTEM_PROMPT
-                        File that contains system prompt to use.
-  --think {true,false,low,medium,high}
-                        Enable thinking for Ollama models that support it.
-  --version             show program's version number and exit
-
-```
-<!-- END: DO NOT EDIT -->
+Run `charla -h` for the current CLI options.
 
 ## Development
 
@@ -129,3 +197,57 @@ python -m charla.cli
 ## License
 
 Charla is distributed under the terms of the [MIT](https://spdx.org/licenses/MIT.html) license.
+
+
+## MCP servers
+
+Configure trusted MCP servers in your user settings JSON or .charla.json:
+
+```json
+{
+  "mcp_servers": {
+    "local": {
+      "command": "python",
+      "args": ["/path/to/server.py"]
+    },
+    "remote": {
+      "url": "https://example.org/mcp"
+    }
+  }
+}
+```
+
+Local servers use stdio; remote servers use Streamable HTTP. Optional
+`env` and `headers` objects are supported respectively. Server names prefix
+their tool names. Each MCP tool call requires Alt+Y approval or Alt+D denial.
+Tool activity is displayed and saved like built-in tool activity.
+
+Use `--no-mcp` to disable configured servers; `--no-tools` disables only
+built-in tools. Approval requests display the complete arguments in a scrollable
+read-only pane. Use arrow keys or Page Up/Down to inspect them; Alt+Y allows
+and Alt+D denies the call. Alt+A remembers the exact call for this session;
+Alt+V clears remembered approvals when no approval is pending.
+Non-printable characters are escaped.
+Only use trusted configuration
+files and servers: starting a local server executes its command before any
+tool approval, and connecting to a remote server sends protocol requests.
+Do not store secrets in shared project configuration.
+
+Press Alt+I while idle to inspect enabled built-in tools and discover MCP
+server tools and descriptions. Esc closes the inspector. Discovery contacts
+configured servers but does not execute their tools or request a model response.
+
+Use Alt+L to list models from Ollama or OpenAI, and Alt+S to enter a model
+name for the current provider. Switching models retains conversation history.
+
+Alt+J browses saved sessions. Enter search text to filter by filename or first
+prompt, or a session number to resume it. Ctrl+C cancels the selection.
+
+In the session browser, type `delete NUMBER` and then `DELETE` to confirm removal of a saved conversation.
+The active session cannot be deleted. Completed responses store input/output
+token counts and elapsed seconds; the latest counts appear in the status bar.
+
+The separate last-run usage line reports total input/output tokens across model
+requests, including tool exchanges. Elapsed time includes tool approval waits.
+File reads require relative paths; approvals display the resolved absolute path.
+Tool activity previews are truncated, not the actual file contents sent to the model.

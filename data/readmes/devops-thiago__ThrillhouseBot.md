@@ -457,7 +457,7 @@ findings, and then a summary call, which writes the PR summary (purpose,
 description gaps, file walkthrough, labels) from the verified findings and the
 list of changed files. `REVIEW_DIAGRAM_ENABLED=true` also asks it for a Mermaid
 control-flow diagram of the change; it is off by default, because only the
-diagram's syntax is checked unless `REVIEW_SUMMARY_VERIFICATION_ENABLED` is on. The summary call does not carry the diff, so it
+diagram's syntax and file paths are checked unless `REVIEW_SUMMARY_VERIFICATION_ENABLED` is on. The summary call does not carry the diff, so it
 is small. When the review call reports findings, a verification call re-sends
 the diff with the candidate findings, so a review with findings sends the diff
 roughly twice, before retries. Output tokens and the other context add to that
@@ -689,6 +689,12 @@ thrillhousebot.ai.models.some-separate-budget-model.separate-output-budget=true
   stays the spend setting; the per-model value keeps it inside the model's real
   window. To go beyond 128k on a large-context model, raise both. Startup logs a
   warning when the cap lowers your budget.
+- **The review prompt has to fit too.** What a call may use is
+  `max-input-tokens × token-safety-margin − output-buffer-tokens`, and the fixed
+  review prompt takes about 13,000 tokens of it before any diff. A 128k model
+  with 96,000 tokens reserved for output keeps 19,200, which is too little. See
+  [Startup checks](https://github.com/devops-thiago/ThrillhouseBot#startup-checks)
+  for the warning.
 - **`context-tokens` is the window.** On a shared window the provider charges
   the prompt and the completion to one context, so boot fails when
   `max-input-tokens + max-output-tokens` exceeds it, or when the effective
@@ -748,17 +754,28 @@ thrillhousebot.ai.models.some-separate-budget-model.separate-output-budget=true
   setting only when the billed completion reached it; a stop short of the cap is
   a provider-side limit, and lowering the reasoning effort is the other lever.
   When the provider reports no usage, the notice says so.
-- **Quote model names that contain `.` or `/`**
-  (`thrillhousebot.ai.models."gpt-5.5".…`), as in the pricing map. From the
-  environment, hyphen-only names use underscores
-  (`THRILLHOUSEBOT_AI_MODELS_DEEPSEEK_V4_PRO_MAX_INPUT_TOKENS=1000000`) and dotted
-  names use the quoted form
-  (`THRILLHOUSEBOT_AI_MODELS__GPT_5_5__MAX_INPUT_TOKENS=256000`).
+- **Quote model names that contain `.`, `/` or `:`**
+  (`thrillhousebot.ai.models."gpt-5.5".…`), as in the pricing map. In a
+  properties file a colon also needs a backslash (`"qwen3\:32b"`).
+- **The environment variable follows how the key is written**, not which
+  characters the name has. Every character of the name that is not a letter or
+  a digit becomes `_`.
+  - Quoted key: two underscores on each side of the name. `"gpt-5.5"` is set by
+    `THRILLHOUSEBOT_AI_MODELS__GPT_5_5__MAX_INPUT_TOKENS=256000`.
+  - Unquoted key: one underscore on each side. `deepseek-v4-pro` is set by
+    `THRILLHOUSEBOT_AI_MODELS_DEEPSEEK_V4_PRO_MAX_INPUT_TOKENS=1000000`.
+
   `application.properties` ships empty stubs for known models so the
   [Quarkus env mapping](https://quarkus.io/guides/config-reference#environment-variables)
-  can resolve hyphenated keys. For another model, add an empty
+  can resolve them. The `deepseek-*` and `gpt-4o*` keys are unquoted there and
+  the others are quoted. For a model it does not list, add an empty
   `thrillhousebot.ai.models."<model>".max-input-tokens=` line (external
-  `application.properties` or `-D`) next to the environment variable.
+  `application.properties` or `-D`) and use two underscores, even when the name
+  has only hyphens. Do not add a quoted line for a model the file already writes
+  unquoted: the two forms of one name together can stop the start
+  (`SRCFG00050`). Startup logs a warning for a variable that sets nothing, but it
+  can miss one, such as a variable for a plain name like `gpt5` that no key lists
+  and the bot does not call.
 - **`seed`** asks for repeatable sampling on providers that support it; others
   ignore it. For more repeatable reviews, lower `temperature` first.
 - **`top_k`** is not part of the OpenAI-compatible API, so it cannot be set.
@@ -1087,9 +1104,14 @@ leaves it out.
 
 `REVIEW_DIAGRAM_ENABLED=true` adds a small Mermaid diagram of the affected
 control flow to the summary of a non-trivial change, shown folded. It is off by
-default, because only the diagram's syntax is checked unless
-`REVIEW_SUMMARY_VERIFICATION_ENABLED` is on. It adds a few output tokens to the
-summary call.
+default, because only the diagram's syntax and file paths are checked unless
+`REVIEW_SUMMARY_VERIFICATION_ENABLED` is on. Whatever that setting, a diagram that
+fails the bot's syntax checks is left out. They cover the common flowchart errors, so
+a diagram of another type can still fail to render. A file path in the diagram is
+removed when it names no file of the pull request or the repository and the pull
+request's text, linked issues and patches do not mention it. No path is removed when
+the repository tree cannot be read in full, or when the summary was recovered from an
+answer that was cut off. The diagram adds a few output tokens to the summary call.
 
 A large pull request that the review found clean gets a note in the summary that
 points at `/review` and `/improve`. It applies when the review opened no inline
@@ -1571,29 +1593,4 @@ systemd unit files accept `;`, including unit drop-in `.conf` files under
 `.conf` extension does not establish this syntax. Properties files accept `!`.
 A complete standalone Python triple-quoted string (plain, raw or Unicode)
 may document the next declaration, with only whitespace or a trailing `#`
-comment after its closing delimiter. Assigned, concatenated or unclosed
-strings and Java operators do not supply aliases. A different call argument
-does not tie the key to the secret.
-
-**Grades.** Every scan finding is high confidence, so none carries the "verify
-before acting" note: a match settles whether the pattern is on the line. The
-risk is the rule's, from the tables above. A final stage running as root is
-medium, the grade the review gives the same defect when the model raises it: a
-container that starts as root breaks nothing by itself, but a compromise of it
-starts with root. Medium never requests changes under any strictness, so it
-informs the verdict without deciding it. Under `balanced` strictness a critical
-or high scan finding requests changes on its own.
-
-**Model secret findings on a stand-in.** Whether or not the scan is on, a model
-finding that reports a secret is dropped when the lines it stands on assign
-every credential-named key an interpolation (`${VAR}`, `$VAR`, `%VAR%`, `$(…)`,
-`{{ … }}`, `${{ secrets.VAR }}`) or a placeholder (the list under "What is
-skipped"), and no scan rule matches them. Angle brackets mark a placeholder
-there only when no letter or digit stands outside them (`<API_TOKEN>`).
-`ENV API_TOKEN=${API_TOKEN}` names
-where a credential comes from, and `API_TOKEN=changeme` in a sample stands in
-for one. A finding is read on its own file only: one on a file the pull request
-removes, or on a path no changed file has, is kept, and so is one raised on the
-lines the pull request removes, such as one quoting a written-out value the
-change replaced. Every finding on a workflow that `pull_request_target` or
-`workflow_run` can start is kept, since such a ru
+comment after its closing delimiter. Ass

@@ -6,7 +6,7 @@
 
 > Autonomous AI Sales Development Representative — finds buyers, qualifies leads, sends personalized outreach, and manages your entire B2B export pipeline 24/7 via WhatsApp, Email, and Telegram.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT + No Claude](https://img.shields.io/badge/license-MIT%20%2B%20No%20Claude-green.svg)](LICENSE)
 [![Hermes Agent](https://img.shields.io/badge/Hermes-Agent%20Skill-blue)](https://github.com/NousResearch/hermes-agent)
 
 ## What It Does
@@ -103,7 +103,7 @@ Want AI SDR as a managed service with built-in CRM, WhatsApp relay, and team das
 
 ## License
 
-MIT — use it however you want.
+MIT with an additional No-Claude restriction. See [LICENSE](LICENSE). Versions published before this change remain available under the MIT License.
 
 ## Contributing
 

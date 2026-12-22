@@ -41,6 +41,8 @@ curl -fsSL https://mnemosyne-systems.github.io/orangu/install.cmd -o install.cmd
 
 This installs the full stack (`orangu`, `orangu-coordinator`, `orangu-server`, `orangu-bench`, and `orangu-gguf`) into `~/.local/bin` (Linux/macOS) or `%USERPROFILE%\.local\bin` (Windows), and warns if the directory is not in your `PATH`.
 
+The archive is checked against the release's `SHA256SUMS` before anything is installed. Release files are also signed; see [Getting started](doc/manual/en/03-getting_started.md) for how to check the signature.
+
 **Custom install directory:** set `INSTALL_DIR` before running the script:
 ```sh
 # Linux / macOS
@@ -145,13 +147,14 @@ A high-performance inference engine built entirely in Rust:
 - **Code Completion and the OpenAI Surface**: `/infill` completes code at a cursor on models with fill-in-the-middle tokens. `/v1/responses` serves OpenAI's Responses API, with stored responses and `previous_response_id`, for clients such as Codex CLI, and `/v1/messages` serves Anthropic's Messages API. The chat and completion endpoints honour `stop`, `n`, `logprobs`, `logit_bias`, the penalties and `tool_choice`, stream tool arguments as they are written, and refuse a field they do not honour instead of ignoring it.
 - **Workers**: Servers sharing a `[workers]` channel route each request to the node that serves it fastest, and divide a model over several machines when that decodes faster or no machine holds it alone.
 - **Single-File Bundles**: Package the server and a model into a standalone binary with `orangu-server bundle <model>`.
-- **Built-in Web Console**: Optional browser chat interface with live tokens/sec, syntax highlighting, and model switching.
+- **Built-in Web Console**: Optional browser chat interface with live tokens/sec, syntax highlighting, copy buttons, HTML and SVG preview, and model switching.
 
 *See [doc/manual/en/46-server.md](doc/manual/en/46-server.md), [doc/manual/en/48-image.md](doc/manual/en/48-image.md), [doc/manual/en/49-video.md](doc/manual/en/49-video.md), [doc/manual/en/50-audio.md](doc/manual/en/50-audio.md), [doc/manual/en/51-speech.md](doc/manual/en/51-speech.md), and [doc/manual/en/52-workers.md](doc/manual/en/52-workers.md) for architecture internals, image, video and speech generation, speech recognition, workers, and backends.*
 
 ### Extensibility: MCP, Agents, Skills & Knowledge
 
 - **Model Context Protocol (MCP)**: Native client for Streamable HTTP and stdio MCP servers, dynamically exposing remote tools to the model with configurable user approval policies (`prompt`, `writes`, `auto`, `deny`).
+- **Shell Policy**: `[orangu].shell` decides how the model's shell commands run: at once (`auto`, the default), after you approve them (`prompt`), inside a bubblewrap sandbox on Linux (`sandbox`), or not at all (`deny`).
 - **Agent Skills (`SKILL.md`)**: Automatically discovers and registers modular domain skills from `~/.orangu/skills/`, `~/.agents/skills/`, and workspace folders.
 - **Cross-Session Memory (`AGENTS.md`)**: Persistent project rules and instructions automatically loaded from `AGENTS.md` in the workspace or home directory.
 - **Subagents**: Exploration, test and doc writing, document writing, web research and SSH transfers each run in a fresh subagent that returns only its answer; `/fork` starts a background one and `/tasks` follows them. Custom agents and hooks in Claude Code's format load as they are (`/agents`).

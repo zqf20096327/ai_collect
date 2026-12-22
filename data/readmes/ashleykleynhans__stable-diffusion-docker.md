@@ -36,7 +36,9 @@ Now with SDXL support.
 * [CivitAI extension](https://github.com/civitai/sd_civitai_extension)
 * [CivitAI Browser+ extension](https://github.com/BlafKing/sd-civitai-browser-plus)
 * [Stable Diffusion Dynamic Thresholding (CFG Scale Fix) extension](https://github.com/mcmonkeyprojects/sd-dynamic-thresholding)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.1.0
+* [LoRA Block Weight extension](
+  https://github.com/hako-mikan/sd-webui-lora-block-weight) d9a20b0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.0
 * [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.49.0
 * [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
 * [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.1
@@ -176,6 +178,7 @@ You can obviously substitute the image name and tag with your own.
 | DISABLE_AUTOLAUNCH   | Disable Web UIs from launching automatically     | (not set)              |
 | DISABLE_SYNC         | Disable syncing if using a RunPod network volume | (not set)              |
 | ENABLE_TENSORBOARD   | Enables Tensorboard on port 6006                 | enabled                |
+| A1111_EXTRA_ARGS     | Extra command line arguments for A1111           | (not set)              |
 
 ## Logs
 

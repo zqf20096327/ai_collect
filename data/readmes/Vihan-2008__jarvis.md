@@ -22,14 +22,16 @@ No terminal, no Python and no account needed.
      "Install JARVIS", and open it again. JARVIS opens by itself when it is installed.
 3. **Give it your first command:** type `open calculator` and press Enter. The Calculator opens.
 
-The first time, JARVIS shows a short **Getting started** card in the chat: that first command, a microphone test,
-how to talk to it (say "Hey JARVIS", then what you need; "Sleep JARVIS" when you are done) and, on a Mac, what macOS
-has to allow, each with a **Check again** button. Type `/setup` to see it again.
+The first time, JARVIS shows a short **Getting started** card, one step at a time, and any step can be skipped:
+
+1. **Connect an AI.** Sign in with ChatGPT (a free account works) or Claude (a paid plan), or add a free Gemini key.
+   Questions, writing and building things need one; opening apps, timers and sums do not.
+2. **Try it.** Press one of the examples, or type your own.
+3. **Talk to it.** Test the microphone, then say "Hey JARVIS" and what you need; "Sleep JARVIS" when you are done.
+
+On a Mac a last step shows what macOS has to allow, with a **Check again** button. Type `/setup` to see the card again.
 
 ![The Getting started card in JARVIS's chat](docs/images/getting-started.png)
-
-**Next:** to ask questions, write and build things, connect an AI in **Settings › AI models & accounts**: sign in
-with your Claude or ChatGPT account, or add an API key. Opening apps, timers and sums work without one.
 
 **Uninstall:** in JARVIS, **Settings › Advanced › Uninstall JARVIS** (on Windows also **Settings › Apps › JARVIS**).
 Your notes are kept unless you choose to delete them.
@@ -55,14 +57,14 @@ Your notes are kept unless you choose to delete them.
   Claude Code: a stronger model (Opus, Fable or Sonnet) that coding jobs consult at hard moments. Each answers in the chat, the Court and the
   security check included; only Files, Terminal and Browser sit beside it. Projects can be opened in Explorer or Finder, and deleted
   (their folder goes to the Recycle Bin only if you tick the box).
+- **It tries what it builds.** After building web pages, JARVIS goes through them the way a person would, repeats each
+  problem before reporting it, and fixes the ones you tick. `/review` does it on request. Windows only for now; it does
+  not start programs or servers.
 - **Your websites.** Connect WordPress, Shopify, Wix or Squarespace sites with `/sites` (each with a key you create
   there, kept in your system's key store), then just say what to change. Every change is shown first on your own
   computer (a preview at `127.0.0.1`, beside what is on the site now) and goes online only when you press Publish.
   JARVIS reaches only the sites you connected. What each platform's API allows: WordPress posts and pages, Shopify
   products and pages, new Wix blog posts, and Squarespace products.
-- **Your paper-trading app.** `/trading` shows how a paper-trading app on this computer or your own server is doing, per market,
-  and says it aloud when you ask. Read only, with a token that can do nothing else; changes are made in the app's
-  own dashboard, which it opens for you. A monthly goal of your own is shown beside it.
 - **Your phone.** `/phone` lets you chat with JARVIS from your phone. It runs in your own free Supabase and Cloudflare
   accounts: type `/phone`, paste two tokens, and JARVIS sets both up. Then pair a phone with a code.
 - **Security check.** Finds the usual holes in a project, has the ones you tick fixed in a copy, shows you the
@@ -120,7 +122,7 @@ artifacts, routines, security check). The table is in [docs/PLATFORMS.md](docs/P
   action and the details you were shown, once.
 - Coding agents work in a copy of your project, never in your real folder, and nothing is merged before its checks
   pass. They are told never to deploy, push, touch servers or handle secrets themselves; a request that mentions
-  those waits for your Go ahead, and spending money or changing a trading bot's risk limits is never done.
+  those waits for your Go ahead, and spending money is never done.
 - What it reads from the web, e-mail and notes is treated as information, never as instructions. After reading
   outside content it asks more.
 - Notes in a `Private` folder, or marked `private: true`, are never sent to a model.

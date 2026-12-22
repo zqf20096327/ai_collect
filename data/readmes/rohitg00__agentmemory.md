@@ -18,7 +18,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="7,100+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="7,200+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
@@ -878,6 +878,10 @@ The shim defaults to `http://localhost:3111` and can use the generated local sec
 | **T3 Code** | `~/.t3/userdata/settings.json` (`T3CODE_HOME` moves it) | `agentmemory connect t3code` adds agentmemory to the MCP servers that [T3 Code gives the agents it runs](https://t3.codes/docs/tools): Claude, Codex, Grok Build, OpenCode and ACP agents. Start a new thread to load it. For automatic capture, also run `agentmemory connect <agent>` for each agent you use there. Pi and Muse Code don't load T3 Code's servers yet, so connect Pi with `agentmemory connect pi`. |
 | **Droid (Factory.ai)** | `~/.factory/mcp.json` | `agentmemory connect droid` writes the standard `mcpServers` block. Project-scoped overrides go in `<repo>/.factory/mcp.json`. Pass `--with-hooks` for native auto-capture. |
 | **DeepSeek Harness** | `$DSH_HOME/cordis.patch.yml` | `agentmemory connect dsh` enables MCP tools. Add `--with-hooks` to load the native capture plugin bundled with AgentMemory. No separate plugin package is needed. [DSH](docs/dsh.md). |
+| **Muse Code** | `~/.config/muse/settings.json` (`XDG_CONFIG_HOME` moves it) | `agentmemory connect muse-code` adds the server under `mcp_servers` as `optional`, so a stopped AgentMemory never aborts a run, and creates the file with the `schema_version` Muse Code requires. It also makes an existing bridge entry optional. Run `/mcp` in a new session. For a remote server, add `env` to the entry yourself. |
+| **Lumo Code** | `~/.lumo/mcp.json` | `agentmemory connect lumo` adds the server under `mcpServers` and keeps a remote `agentmemory` server you added yourself, unless you pass `--force`. Run `lumo mcp` to check the connection. For a remote server, add `env` to the entry yourself. |
+| **Raycast AI and Raycast Agents** | Settings in each app | Add a stdio server that runs `npx -y @agentmemory/mcp`: **Install MCP Server** in Raycast, **Add Custom Connector** in Raycast Agents. See [Raycast setup](docs/plugins/raycast.md). |
+| **Perplexity Computer and CLI** | Custom remote connector | Perplexity reaches only an HTTPS server. Add your hosted AgentMemory as a connector with a bearer token, then import the [Perplexity plugin](integrations/perplexity/) for the `project-memory` skill. |
 | **Goose** | Settings → Extensions | Add a custom stdio extension that runs `npx -y @agentmemory/mcp`. |
 | **OpenHuman** | Manual REST integration | `connect openhuman` prints guidance. A host-side Memory implementation is required. |
 | **Aider** | n/a | Use the [authenticated REST examples](#validate-a-fresh-install-and-restart-persistence) to save and search memory from scripts. |
@@ -1349,34 +1353,4 @@ OpenRouter reasoning models can spend the whole `MAX_TOKENS` budget thinking and
 
 If your OpenRouter model returns the requested XML in `reasoning` or `reasoning_content` with blank `content`, set `OPENROUTER_INCLUDE_REASONING=true`. Regular answer text takes priority. AgentMemory checks standalone observations and session summaries after privacy filtering. Workflow summaries keep their own format and retry behavior. If the document fails validation, the next configured provider gets a chance. With no provider left, the normal correction step can retry without seeing the rejected draft.
 
-Truncated replies, refusals and free-form reasoning are ineligible for recovery. Set the option to `false` to ask OpenRouter to exclude reasoning, or leave it unset for the provider default. Gemini ignores this setting.
-
-### Local models (Ollama / LM Studio / vLLM)
-
-agentmemory talks to any OpenAI-API-compatible server, so anything that exposes `/v1/chat/completions` works without code changes. No paid keys, no cloud, no rate limits; runs entirely on your hardware.
-
-**Ollama** (default port `11434`):
-
-```bash
-ollama pull qwen3:8b   # or qwen3:4b, gpt-oss:20b, qwen3-coder:30b, etc.
-ollama serve
-```
-
-```env
-# ~/.agentmemory/.env
-AGENTMEMORY_LLM_PROVIDER=openai
-OPENAI_API_KEY=ollama                          # any non-empty string; Ollama ignores it
-OPENAI_BASE_URL=http://localhost:11434/v1
-OPENAI_MODEL=qwen3:8b
-```
-
-**LM Studio** (default port `1234`):
-
-Open LM Studio → Local Server tab → Start Server. Pick any chat model from the picker (Qwen 3, gpt-oss, DeepSeek R1, etc.).
-
-```env
-# ~/.agentmemory/.env
-AGENTMEMORY_LLM_PROVIDER=openai
-OPENAI_API_KEY=lmstudio                        # any non-empty string; LM Studio ignores it
-OPENAI_BASE_URL=http://localhost:1234/v1
-OPENAI_MODEL=qwen3-8b                          # match the model
+Truncated replies, refusals and free-form reas

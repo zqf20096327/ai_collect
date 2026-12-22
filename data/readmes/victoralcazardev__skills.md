@@ -110,7 +110,7 @@ flowchart LR
 
 | Skill | Invocation | Status | What it does |
 | --- | --- | --- | --- |
-| [`close-session`](skills/close-session/SKILL.md) | **User-invoked** | `Linux / experimental` | Runs verify/review gates, secret-scans staged changes, pushes tested SHA, fast-forwards main safely, and cleans up only this session's worktree. |
+| [`close-session`](skills/close-session/SKILL.md) | **User-invoked** | `Linux / experimental` | One command per repo (`finish.sh`): merges origin, runs the gate, pushes, updates the main checkout even when other agents are working in it, deploys, and removes only this session's worktree. Then it waits for GitHub Actions (`ci-status.sh`) and fixes what it broke. Commits are secret-scanned. |
 | [`checkpoint`](skills/checkpoint/SKILL.md) | Model-invoked | `Linux / experimental` | Checks optional `~/.config/skills/quota-check.sh` (or `unmeasured`), commits WIP safely, and emits a `<220`-char `/goal` + plain resume handoff. |
 
 ### Onboarding
@@ -189,7 +189,7 @@ Or manage `${SKILLS_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/skills}/` dire
 | `quota-check.sh` *(optional, `+x`)* | `checkpoint` | Read-only quota probe printing JSON (`five_hour`, `seven_day`) or `unmeasured`. When absent, `checkpoint` safely defaults to `unmeasured`. |
 
 > [!CAUTION]
-> **Never put API keys or OAuth tokens in `~/.config/skills/`.** Each CLI (`codex`, `claude`, `agy`, `gentle-shell`) manages its own login directory; `consult.sh` mounts only that member's login dir inside an isolated `bwrap` jail (`$HOME`, `/tmp`, `/var/tmp`, and host D-Bus masked) and exits `2` if `bwrap` is unavailable.
+> **Never put API keys or OAuth tokens in `~/.config/skills/`.** Each CLI (`codex`, `claude`, `agy`, `gentle-shell`) manages its own login directory; `consult.sh` mounts only that member's login dir inside an isolated `bwrap` jail (`$HOME`, `/tmp`, `/var/tmp`, and the host D-Bus masked; a member whose login lives in the system keyring gets a proxy to that keyring only) and exits `2` if `bwrap` is unavailable.
 
 ---
 

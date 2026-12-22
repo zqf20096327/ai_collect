@@ -122,6 +122,19 @@ and pay-as-you-go balances are not covered by this integration.
 
 For authorization methods, supported endpoints, and provider-specific limitations, see [Provider accounts](docs/provider-accounts.md).
 
+#### Default model
+
+Automated services can send `"model": "default"` instead of naming a model. Subpool
+replaces it with the model and reasoning effort chosen under **Settings → Default
+model** before routing; an API key can override that pair on the **API keys** page.
+Changes apply to the next request without redeploying clients. The response reports
+the model that actually ran, and the chosen effort replaces any effort in the request.
+
+`default` works on Chat Completions and HTTP Responses, not on the Responses
+WebSocket. Requests that name a model are unchanged. When a pool has promotional
+credits enabled, default-model requests use them first and then fall back to the
+pool's existing route; they need no entry in the pool's credit model mapping.
+
 After creating an employee API key, configure Codex on each user's machine to route requests through Subpool. Edit the user-level Codex configuration file:
 
 - Linux: `/home/<username>/.codex/config.toml` (or `~/.codex/config.toml`)
@@ -148,6 +161,20 @@ responses_websockets_v2 = true
 ```
 
 Save the file, then restart Codex so the new provider and WebSocket settings are loaded. Codex subscription accounts normally use a dedicated upstream WebSocket, while GitHub Copilot and OpenAI-compatible accounts use the HTTP/SSE bridge.
+
+#### Viewing pool quota in clients (Paseo & T3 Code)
+
+Employees can check their pool's aggregated quota and personal key token usage using the same employee API key via `GET /v1/subpool/quota`:
+
+- **T3 Code** (built-in HTTP usage-limit source, no plugin needed):
+  In **Settings → Usage Limit Sources**, add an **HTTP** source with:
+  - **URL**: `https://subpool.example.com/v1/subpool/quota?format=http-quota`
+  - **Token**: your employee API key (`sk-...`)
+- **Paseo** (using the bundled `subpool-usage-source` plugin in [integrations/paseo/subpool-usage-source](integrations/paseo/subpool-usage-source)):
+  ```bash
+  paseo plugin add git:gesta-run/subpool:integrations/paseo/subpool-usage-source
+  ```
+  The plugin reads `[model_providers.subpool]` (`base_url` and `experimental_bearer_token` or `env_key`) from `~/.codex/config.toml` (or `SUBPOOL_API_BASE` / `SUBPOOL_API_KEY` env vars). If you previously logged into a direct ChatGPT account in `~/.codex/auth.json` that you no longer use, remove or back it up so Paseo's built-in Codex usage source does not display stale direct-account limits alongside Subpool.
 
 #### Optional: Codex V2 compaction with GitHub Copilot
 
@@ -187,7 +214,9 @@ versions, replay requirements, and unsupported input types.
 
 ## API and networking
 
-Available API endpoints include `GET/POST /v1/responses`, `POST /v1/responses/compact`, `POST /v1/chat/completions`, `POST /v1/images/generations`, `POST /v1/images/edits`, `GET /v1/models`, `GET /healthz`, `GET /readyz`, and `GET /metrics`.
+Available API endpoints include `GET/POST /v1/responses`, `POST /v1/responses/compact`, `POST /v1/chat/completions`, `POST /v1/images/generations`, `POST /v1/images/edits`, `GET /v1/models`, `GET /v1/subpool/quota`, `GET /healthz`, `GET /readyz`, and `GET /metrics`.
+
+`GET /v1/subpool/quota` accepts a standard employee Bearer API key (excluding promotional-only keys) and returns a read-only, anonymized summary of the caller's pool quota (aggregated 5-hour/weekly/monthly windows, credits, and availability counts), the anonymized quota state of the key's currently assigned account, and the caller's own API key token totals (today UTC and all-time). Pass `?format=http-quota` to return the compact v1 HTTP quota schema (`{"version": 1, "accounts": [...]}`) compatible with clients that consume generic HTTP usage-limit sources (such as T3 Code). Upstream account IDs, emails, display names, and credentials are never exposed.
 
 `subpool_codex_routing_requests_total` observes Codex routing boundaries with fixed `transport` (`http`, `websocket`) and `binding` labels:
 

@@ -211,8 +211,9 @@ H3 render. To report misuse, email [abuse@infinitevariance.ai](mailto:abuse@infi
   [Freefield](https://github.com/neuregex/freefield)'s apps (MIT).
 - **Effects, Sounds and picture tools.** Workflows → Effects turns a photo into an effect clip, a transformation
   or a transition. Audio → Sounds makes sound effects, ambiences, one-shots and loops with Stable Audio 3.
-  Create → Image → Tools inpaints (paint over a part and describe it), relights, removes backgrounds, upscales
-  and makes depth or normal maps.
+  Create → Picture also changes a picture you have: paint over a part and say what it becomes (with Flux 3 Klein, Qwen
+  Image 2.1, Flux.2 Klein, Krea 2 or MiniMax H3 Image), relight it, cut out the background, upscale it, or make a depth
+  or normal map.
 - **LoRAs for every model.** The LoRAs page and every LoRA picker cover MiniMax H3, LTX-2.5, Wan 2.1, Flux 3
   Klein, Flux.2 Klein, Krea 2, Qwen Image 2.1, Z-Image Turbo, SDXL (with Pony and Illustrious) and Moss: find a
   model's LoRAs on Civitai, see yours sorted by model, and send one to that model's tray. A LoRA IV Studio
@@ -355,6 +356,9 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
 
 - **Updates on a Mac.** Mac copies now download and install new versions themselves, like Windows and Linux:
   **Restart to update**, or it installs when you quit. (IV Studio needs to be in your Applications folder.)
+- **Feedback.** Send feedback, at the bottom of the sidebar and in Settings → About, emails a bug, an idea or a kind word
+  to the person who makes IV Studio. Nothing goes until you press Send; a bug can carry the problem report, which you can
+  read first (no prompts, names, addresses or keys).
 - **Privacy.** Settings → Privacy: IV Studio sends nothing about how you use it unless you turn on **Help improve
   IV Studio**, which counts only opens and renders, never prompts, pictures or files. Incognito never counts.
 - **Training on Fizgig 9.** Character training uses Fizgig 9.3.2, on this PC, Modal and RunPod. RunPod training
@@ -859,7 +863,7 @@ the image models you have in ComfyUI:
 | Flux 3 Klein | ✓ | ✓ | FLUX Kommunity |
 | Krea 2 | ✓ | ✓ with the Krea 2 Identity Edit LoRA and the comfyui-krea2edit nodes | see Krea 2's model page |
 | Moss | ✓ | needs a newer ComfyUI | Apache-2.0 |
-| Qwen Image 2.1 | ✓ | ✓ up to three references | Apache-2.0 |
+| Qwen Image 2.1 | ✓ | ✓ up to three references | Qwen Research License (non-commercial) |
 | Z-Image Turbo | ✓ | ✗ | Apache-2.0 |
 | SDXL (and any SDXL fine-tune: Juggernaut, RealVis, Pony, Illustrious…) | ✓ | ✗ | CreativeML Open RAIL++-M (base); fine-tunes have their own |
 | MiniMax H3 (a still) | ✓ with your H3 character LoRAs | ✗ | MiniMax H3 Community License |
@@ -1227,7 +1231,7 @@ IV Studio is a front end for your own ComfyUI; every picture, video and song is 
   | --- | --- | --- |
   | [ComfyUI-MiniMaxH3Mod (RefMods)](https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod) | Shots | Comfy Registry 0.2.9 |
   | [Fantastic MiniMaxH3 PromptBuilder (media loader)](https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder) | Shots | commit `22e719f` |
-  | [MiniMax H3 latent upscaler](https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler) | Shots (ComfyUI before 0.44) | commit `40316cf` |
+  | [MiniMax H3 latent upscaler](https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler) | Shots (ComfyUI before 0.44) | commit `f34cadb` |
   | [VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) | Shots | commit `4d907be` |
   | [DLSS5 Enhancer v15 (Strix-3D)](https://github.com/Strix-3D/ComfyUI-DLSS5-Enhancer-v15) | Shots (Windows only) | Comfy Registry 1.3.1 |
   | [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) | Shots | commit `d7297b4` |
@@ -1298,7 +1302,7 @@ RunPod pods don't sleep by themselves, so the pod's gate (`resources/cloud/gate.
 Studio's token on every request) deletes the pod after your idle time with an empty queue. The volume keeps
 ComfyUI, the models and every render. The next render starts a new pod; if your GPU is taken in that data
 center, IV Studio starts the next H3-ready one that's free. The volume is billed by RunPod while it exists
-(about $7 a month for 100 GB); delete it on RunPod's Storage page when you're done with the cloud.
+(about $9 to $14 a month for 100 GB, depending on the data center); delete it on RunPod's Storage page when you're done with the cloud.
 
 ### On Modal
 
@@ -1328,9 +1332,4 @@ and RIFE frame interpolation (48, 72 or 120 fps), or SeedVR2, in place of DLSS 5
 Windows. The cloud runs ComfyUI v0.44.1 with an exactly pinned torch, and takes its node packs from the same
 pinned list Setup installs on a PC.
 
-**Models on first use.** Setup puts only H3's models in your cloud storage. Everything else brings its own
-models the first time you use it there: IV Studio lists them with their size and asks before downloading
-(on Modal on a CPU, a few cents; on RunPod in the GPU you're already using). Each file is checked against its
-published SHA-256 and kept for next time. Picture families use one pinned model each in the cloud (Flux.2
-Klein 9B, Flux 3 Klein, Krea 2 Turbo, Moss, Qwen Image 2.1, Z-Image Turbo and SDXL base); on a PC your own
-files 
+**Models on first use.** Setup puts only H3's models in your cloud s

@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `com.axisvela:praxo-core` |
 | Registry | [Maven Central](https://repo1.maven.org/maven2/com/axisvela/praxo-core/) |
 | Install | `Maven: com.axisvela:praxo-core` |
-| Current version | `0.23.0` |
+| Current version | `0.24.0` |
 | Registry publication | published |
-| Publication status | published 0.17.1; source tag java/v0.23.0; portable configuration |
-| Canonical source tag | [`java/v0.23.0`](https://github.com/axisvela/praxo-core/tree/java/v0.23.0) |
+| Publication status | published 0.17.1; source tag java/v0.24.0; portable configuration |
+| Canonical source tag | [`java/v0.24.0`](https://github.com/axisvela/praxo-core/tree/java/v0.24.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/java/ |
@@ -65,7 +65,7 @@ See the [full Java README](language/java/README.md) for complete installation, b
 | OpenAI-compatible model | native | `adapters.OpenAICompatibleModel` |
 | Anthropic model | native | `adapters.AnthropicModel`; SSE streaming reassembly |
 | Gemini model | native | `adapters.GeminiModel`; SSE streaming |
-| MCP client | native | `adapters.McpClient`; stdio, plus `McpStreamableHttpTransport` for Streamable HTTP 2025-03-26 (local runtime verification pending) |
+| MCP client | native | `adapters.McpClient`; stdio, plus `McpStreamableHttpTransport` for Streamable HTTP 2025-03-26; loopback self-test covers handshake/list/call/DELETE, SSE, redirect refusal, response budget, pagination limit, header/body timeouts and cleanup |
 | Harmovela sink | native | `adapters.HarmovelaSink` |
 | OpenTelemetry sink | native (transport seam) | `adapters.OtelSink` and `OtelMetrics`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native | `agent.delegation.SubagentManager` |

@@ -228,10 +228,10 @@ Methods that improve prompts, memory, verification, tools, or agent policies aro
 
 ### Harness & Scaffold Evolution
 
+- [AutoRef: Harness Optimization for Agentic Multi-Reference Image Generation](https://arxiv.org/abs/2609.35530) - AutoRef iteratively optimizes the agent harness around frozen image generators for multi-reference generation tasks, including prompting, diverse drafting, failure diagnosis, revision, and selection. (ICLR 2027)
 - [Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses](https://arxiv.org/abs/2604.25850) - Autonomously evolves tools, middleware, memory, and prompts through observable edits whose predictions are verified on later tasks. (arXiv 2026)
 - [AI4AI at Test-Time: Strong-to-Weak Capability Transfer via Harnesses](https://arxiv.org/abs/2608.12307) - Uses stronger builder models to iteratively construct inference-time harnesses that transfer capability to weaker target models without parameter updates. (arXiv 2026)
 - [AutoHarness: Improving LLM Agents by Automatically Synthesizing a Code Harness](https://arxiv.org/abs/2603.03329) - Synthesizes and iteratively refines executable harnesses from environment feedback, eliminating illegal actions across 145 TextArena games. (arXiv 2026)
-- [AutoRef: Harness Optimization for Agentic Multi-Reference Image Generation](https://arxiv.org/abs/2609.35530) - AutoRef iteratively optimizes the agent harness around frozen image generators for multi-reference generation tasks, including prompting, diverse drafting, failure diagnosis, revision, and selection. (arXiv 2026)
 - [Can Coding Agents Sustain Continual Evolution without Forgetting?](https://arxiv.org/abs/2611.03219) - Measures whether coding-agent harnesses retain source-task performance after further evolution on a different dataset and finds substantial forgetting in some task orders. (arXiv 2026)
 - [Continual Harness: Online Adaptation for Self-Improving Foundation Agents](https://arxiv.org/abs/2605.09998) - Refines prompts, sub-agents, skills, and memory online within a single continuous trajectory and extends the loop to model-weight co-learning. (arXiv 2026)
 - [Do LLM Agents Still Need to Be Told How to Self-Improve?](https://arxiv.org/abs/2611.23219) - Gives a frozen language model a budget to design practice games and revise the text used by its player, then tests whether the revisions transfer to unfamiliar games. (arXiv 2026)
@@ -376,8 +376,11 @@ Systems that improve the software infrastructure models run on, starting with in
 
 ### Inference & Serving Engine Self-Improvement
 
+- [InferRSI](https://github.com/InferMatrixLab/InferRSI) - Tests inference engine edits for quality and speed against a fixed baseline and compares paired runs with and without shared skills, though some results lack public checkpoint links. (2026)
 - [RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving](https://arxiv.org/abs/2612.18163) - Uses feedback from past runs to refine how agents [patch SGLang, vLLM and vLLM-Ascend](https://github.com/redai-studio/RedRSI-Serve), reporting up to 4.73× baseline throughput online and 4.46× in batch tests, with no public links to the evaluated checkpoints, full prompt set or cross-run traces. (arXiv 2026)
+- [RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers](https://arxiv.org/abs/2612.05815) - Lets agents modify a running inference engine and reports 19.0–31.8% higher output throughput than prefix-cached DeepInfer on held-out 256K AgentX traces, with no public links to the evaluated checkpoints. (arXiv 2026)
 - [SEIS: Self-Evolving Inference Systems](https://arxiv.org/abs/2610.04646) - Evolves a complete mini-sglang engine through iterative agent sessions that inherit code and reports; the paper reports 3.27× the original throughput for single-request Qwen3-0.6B on an H100 and that by session 20 chained sessions exceed a best-of-k independent-session reference, with no public link to the evolved code or session histories. (arXiv 2026)
+- [SpecPilot: Autonomous Algorithm Discovery and Systems Optimization for Speculative Decoding](https://arxiv.org/abs/2611.02501) - Reuses verified engine patches across rounds and reports 2.13× the stock decoding rate for single-request Qwen3.8-27B with DFlash2 on H100, though the [release](https://github.com/StargazerX0/SpecPilot) omits the held-out requests. (arXiv 2026)
 
 ## Embodied & Physical Self-Improvement
 
@@ -474,6 +477,7 @@ Benchmarks are separated into direct self-improvement evaluations, frontier-lab 
 - [Evaluating Recursive Self-Improvement for Agent Token Efficiency](https://arxiv.org/abs/2612.22689) - Measures total tokens per task at fixed model weights and finds that 3 of 15 method–benchmark pairs tested in both runs reduced mean token use while matching or improving mean baseline quality. (arXiv 2026)
 - [Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents](https://arxiv.org/abs/2611.08946) - Evaluates whether an agent improves held-out task performance by revising its executor and its own improvement procedure across rounds. (arXiv 2026)
 - [LongWoF-Bench: Evaluating EvoMap Genes for Verifiable Long-Workflow Tasks](https://arxiv.org/abs/2608.23200) - Provides 778 machine-verifiable long-workflow tasks and shows that Genes consolidated from verifier-confirmed trajectories outperform Skill packages across seven models, linking the gains to verified experience provenance. (arXiv 2026)
+- [OpenRSI Index](https://github.com/OpenRSI-Foundation/OpenRSI-Index) - Evaluates successive agent submissions in fresh environments and reports a 2.27× geometric mean speedup for the leading agent across eight SGLang-Omni tasks, while some training tasks require private code or separately supplied checkpoints. (community benchmark 2026)
 - [PostTrainBench: Can LLM Agents Automate LLM Post-Training?](https://arxiv.org/abs/2603.08640) - Gives autonomous agents one base model, one H100 GPU, and ten hours to research and execute the strongest post-training strategy they can find. (ICML 2026)
 - [RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research](https://arxiv.org/abs/2611.32508) - Evaluates four scientific agents on independent tasks before evolution and again with their evolved state frozen, reporting gains and regressions across task types and scientific domains. (arXiv 2026)
 - [RSI-Bench](https://github.com/sunghunkwag/rsi-bench) - Provides an open-source six-axis framework for measuring self-modification depth, improvement trajectories, operator discovery, adaptation, safety, and goal generation. (community framework 2026)
@@ -589,12 +593,4 @@ Benchmarks are separated into direct self-improvement evaluations, frontier-lab 
 
 - [Escape Velocity: The Inflection Point for Recursive Self Improvement](https://slideslive.com/39064188/escape-velocity-the-inflection-point-for-recursive-self-improvement) - Louis Kirsch discusses automated AI research and the conditions required for sustained recursive improvement at the ICLR 2026 RSI workshop. (2026)
 - [ICLR 2026 Workshop on AI with Recursive Self-Improvement](https://iclr.cc/virtual/2026/workshop/10000796) - Official video archive for invited talks, contributed work, and panels focused specifically on RSI. (2026)
-- [Self-Improving Foundation Models Without Human Supervision](https://iclr.cc/virtual/2025/workshop/23971) - Official ICLR 2025 workshop recordings on synthetic data, weak-to-strong learning, and autonomous adaptation. (2025)
-- [Gödel Machine](https://www.youtube.com/watch?v=voczu4I3_xQ) - Jürgen Schmidhuber gives a concise explanation of self-referential, proof-guided code rewriting and its computability limits. (2015)
-
-## Related Awesome Lists
-
-- [Awesome AI Agents](https://github.com/e2b-dev/awesome-ai-agents) - Broad directory of autonomous-agent projects and infrastructure that can serve as components or baselines for self-improving systems. (2023)
-- [Awesome AutoML Papers](https://github.com/hibayesian/awesome-automl-papers) - Curated literature on automated model selection, architecture search, hyperparameter optimization, and related techniques. (2018)
-- [Awesome Self-Improving Agents](https://github.com/selfimproving-agent/awesome-Self-Improving-Agents) - Focused bibliography of foundation-model agents that update their models, memory, tools, prompts, or workflows. (2024)
-- [Awesome Self-Improving Coding Agents](https://github.com/vicfei/awesome-self-improving-coding-agents) - Catalogs software-engineering agents that change their own improvement procedures or retain updates to skills and memory, alongside benchmarks 
+- [Self-Improving Foundation Models

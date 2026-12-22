@@ -149,7 +149,7 @@ With Cargo and Rust 1.89 or newer, each of these commands installs `blt` and
 
 ```sh
 cargo install --locked blt         # from crates.io
-cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.5
+cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.6
 cargo install --path . --locked    # from a checkout
 ```
 
@@ -754,6 +754,11 @@ the gate.
 [`loop/README.md`](loop/README.md#the-loop) describes the loop, and its
 [Worktrees](loop/README.md#worktrees) section how blt-loop works with linked git
 worktrees.
+
+The `BLT_LOOP_WAIT` environment variable changes the default wait limit for
+cruise runs. The `BLT_LOOP_CLOSE_WAIT` environment variable changes the default
+wait limit while closing an issue. Both default to 540 seconds, which stays
+below the 10 minute limit of an agent's foreground shell command.
 
 In a fork, `blt-loop contribute ID` sends one closed issue to the upstream
 repository as a pull request, and `blt-loop sync` takes new upstream work and

@@ -38,7 +38,7 @@ single port, with all server state in one embedded SQLite database.
 |---|---|
 | ![Brain](docs/screenshots/brain.jpg) **Brain**: every folder is a region, every note a node | ![Node card](docs/screenshots/brain-node.jpg) **Node card**: links, backlinks and a preview |
 | ![Graph](docs/screenshots/graph.jpg) **Graph**: force, radial or cluster layouts | ![Canvas](docs/screenshots/canvas.jpg) **Canvas**: one frame per folder |
-| ![Reader](docs/screenshots/reader.jpg) **Reader**: checklists, tables and links, with contents and reading settings | ![Activity](docs/screenshots/activity.jpg) **Activity**: every agent call, live |
+| ![Reader](docs/screenshots/reader.jpg) **Reader**: checklists, tables and links, with contents and reading settings | ![Activity](docs/screenshots/activity.jpg) **Activity**: what each AI did, and the text it changed |
 | ![Agents](docs/screenshots/agents.jpg) **Agents & API keys**: one key per agent, scoped | ![Mnemo](docs/screenshots/mnemo.jpg) **Mnemo**: the notes agent, with its steps and the notes it used |
 
 Screenshots use a demo vault.
@@ -90,6 +90,8 @@ Screenshots use a demo vault.
 - **Images beside notes.** Paste or drop PNG, JPEG, WebP or GIF into a note; the
   file lives in the note's folder and moves, goes to the Trash and comes back
   with it. Folder galleries show which note and section uses each image.
+- **Covers.** A drawn scene, any colour or your own picture on top of a note,
+  kept as one `cover:` line in its frontmatter.
 - **API keys or OAuth.** Give each agent its own key, or let MCP clients such as
   Claude or ChatGPT connect with OAuth after you approve them in the browser.
 - **Per-agent control.** Scopes (`mcp`, `read`, `write`, `admin`), per-key tool
@@ -98,7 +100,9 @@ Screenshots use a demo vault.
 - **Web UI.** Overview, notes, boards, tags, and brain, graph and canvas views
   (a note or board opens in the brain with **Show in brain**, and a selected note
   stays selected across the three, in the address too);
-  the vault editor with reading settings (sixteen page colours, nine fonts,
+  the vault editor (the Canvas editor edits a note the way it looks and saves
+  plain Markdown, or switch to the Markdown text) with reading settings
+  (sixteen page colours, nine fonts,
   size, spacing and width, for every note or one note), live agent activity,
   agents and keys, tools, access rules and settings. The same pages on every
   screen: a sidebar on desktops and tablets, a bottom bar with More on phones.

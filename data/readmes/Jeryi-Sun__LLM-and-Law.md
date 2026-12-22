@@ -75,6 +75,10 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- The Law in Force, Not Yet Online: A Staged Evaluation of German Legislative Consolidation [paper](https://arxiv.org/abs/2612.35459) — Evaluates a staged LLM pipeline for applying 1,862 amendments across four German statutes. It matched the later consolidated text exactly for 56.4% of units versus 37.2% for direct editing with the same model; unresolved and substantive errors preclude replacing authoritative sources.
+
+- ViMELD: Vietnamese Multi-view Enhanced Legal Decoupling Framework for Legal Document Retrieval [paper](https://arxiv.org/abs/2612.32971) — Combines lexical, dense and citation-graph retrieval with an independently weighted Qwen3-8B scorer for Vietnamese statutory retrieval. Reports 0.8996 macro F2 on ALQAC 2025; the result concerns retrieval, not legal answer accuracy.
+
 - Not All Texts Are Equally Hard: Propagating Text-Specific Classification Error with a Frontier-Model Silver Standard [paper](https://arxiv.org/abs/2612.31293) — Classifies 35,550 trade-agreement articles for obligation and the ambition of market-opening commitments. Models article-specific errors with a frontier-model silver standard and propagates them into downstream estimates; this is text annotation, not authoritative treaty interpretation.
 
 - Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy [paper](https://arxiv.org/abs/2612.29724) — Benchmarks graph-based language interfaces on Indian statutory succession and Supreme Court precedent retrieval, including cross-language queries and changes from the IPC to the BNS. Reported recall is scoped to the study's benchmark.
@@ -427,6 +431,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Agent
 
+- Hydra: Scaling Multi-Agent Reinforcement Learning for Research [paper](https://arxiv.org/abs/2612.35149) — A general research agent with a concrete legal-research evaluation: Vals AI tested Hydra on Legal Research Bench v2 under an external tool harness. The paper reports an open-weight cost–accuracy frontier in that setting, not readiness for legal practice.
+
 - Wikis That Disagree: Pluralism as a Representation Primitive for Deliberative Knowledge Systems [paper](https://arxiv.org/abs/2612.25242) — Tests a five-agent system for preserving attributed disagreements across four Sunni schools of jurisprudence. On 30 queries, 73.3% had cited, school-attributed answers versus 0% for same-source raw-LLM and RAG baselines; coverage of relevant wiki pages limited performance.
 
 - Atlas-Patent: Developing a High-Fidelity Search Agent for Patent Practice [paper](https://arxiv.org/abs/2612.15137) — Supports multi-turn prior-art and invalidity searches, tracks claim-element constraints, exposes evidence in original patent text, and leaves search decisions and claim-chart judgments open to practitioner review.
@@ -563,13 +569,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - When Does Defendant Statement Matter? A Study of Bias and Persuasion in LLM-Simulated Jurors [paper](https://papers.cool/arxiv/2609.09887)
 - MUCnoHARM@GermEval Shared Task 2026: Retrieval-based In-Context Learning for Defamatory Offences, and Where It Falls Short [paper](https://papers.cool/arxiv/2609.09791)
 - Reading a Legal Question Word by Word: Embedding Trajectories of 2,144 Vietnamese Legal Headlines [paper](https://papers.cool/arxiv/2609.08372)
-- FramingQA: Does the Question Shape the Answer? Measuring the Compositional Framing Effect [paper](https://papers.cool/arxiv/2609.07448)
-- Solving versus Verifying: Catching Contradictions in Tax Reasoning Systems [paper](https://papers.cool/arxiv/2609.05928)
-- LexFlip: A Dissociation Diagnostic for Legal Meaning Preservation Metrics [paper](https://papers.cool/arxiv/2609.05296)
-- Rent-a-RAG: Embedding-Space Watermarks for Auditing Third-Party RAG [paper](https://papers.cool/arxiv/2609.03749)
-- OBJECTION! Lawyer Agents Mitigate Guilty Bias in Legal Judgment Prediction [paper](https://papers.cool/arxiv/2609.02158)
-- Cross Lingual Transfer in Tulu Legal Comprehension: Script-Dependent Improvement and RAG-Induced Knowledge Conflict [paper](https://papers.cool/arxiv/2608.28645)
-- Sycophants in the Courtroom: Are LLMs Fragile to Juridical Authority and Evolving Legal Standards? [paper](https://papers.cool/arxiv/2608.21409)
-- ContractScrub: A benchmark for final review of legal contracts [paper](https://papers.cool/arxiv/2608.20204)
-- Redakto - The Incognito Tab for LLMs [paper](https://papers.cool/arxiv/2608.18260)
-- Can LLMs Reason in a Legally Meaningful Manner? A Small-scale Study on European Court of Human Rights Cases [paper](https://papers
+- FramingQA: Does the Question Shape the Answer? Measuring the Compositional Framing Effect [paper

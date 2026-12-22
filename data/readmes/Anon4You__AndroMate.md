@@ -129,7 +129,7 @@ pip install requests rich prompt_toolkit pyfiglet telebot SpeechRecognition colo
    python andromate.py
    /provider                   # Opens the provider manager
    ```
-   Any OpenAI-compatible API works. No API key needed for Ollama running locally.
+   Pick a provider, fetch/select a model (or type any model ID, e.g. `openrouter/free`), then enter your API key (optional for local endpoints). No provider/model is preconfigured.
 
 5. **Run**
    ```bash
@@ -266,7 +266,7 @@ python andromate.py web
 ### Features
 - **Chat tab** — Full conversation with markdown rendering, code blocks, image display
 - **Providers tab** — Card grid showing all providers with model, endpoint, key status
-- **Provider management** — Add/edit/remove/test/switch active providers
+- **Provider management** — Add/edit/remove/test/switch active providers, fetch live models, use custom model IDs
 - **Mobile responsive** — Bottom navigation bar, stacked cards on small screens
 - **Settings** — Auto-scroll, save history, enter-to-send toggles
 - **Theme** — Dark/light mode toggle
@@ -276,19 +276,21 @@ python andromate.py web
 
 ## Configuration
 
-Config is stored at `~/.andromate/config.json` (auto-generated on first run).
+Config is stored at `~/.andromate/config.json` (auto-created when you save settings).
 
 ### Config Keys
 
 | Key | Default | Description |
 | :--- | :--- | :--- |
-| `active_provider` | `"openrouter"` | Name of the active provider |
-| `providers` | *(list)* | Provider configurations (name, api_key, base_url, model) |
+| `active_provider` | `""` | Name of the active provider (set after you add/select one) |
+| `providers` | `[]` | Provider configs (`name`, `api_key`, `base_url`, `model`) |
 | `enable_voice` | `true` | Enable spoken feedback |
 | `email_sender` | `""` | Gmail address for sending emails |
 | `email_app_password` | `""` | Gmail app password |
 | `telegram_bot_token` | `""` | Telegram bot token |
-| `telegram_authorized_chat_id` | `null` | Telegram chat ID for auth |
+| `telegram_authorized_chat_id` | `null` | Telegram chat ID for auth (required for bot commands) |
+
+Web dashboard: localhost-only by default. To expose it, set `ANDROMATE_WEB_TOKEN` (or `web_token` in config) and send it as `X-AndroMate-Token`.
 
 ### Email Setup
 

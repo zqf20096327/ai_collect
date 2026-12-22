@@ -8,15 +8,47 @@
 
 ## 课程简介
 
-近年来，大语言模型为软件开发引入了革命性的新范式。传统的软件开发生命周期正在各个阶段被 AI 自动化所改变，这引发了一个问题：下一代软件工程师应该如何工作？
+CS146S: The Modern Software Developer（斯坦福大学，Fall 2026，3 units）。
 
-本课程将展示现代 AI 工具如何改变软件开发——它降低了应用开发的门槛，但复杂应用仍需要工程师的判断。本课程涵盖了传统软件工程挑战背后的理论，以及当今解决这些问题的前沿 AI 工具。
+大语言模型已经把软件开发从以手动编码为主的流程，变成开发者与日益强大的 coding agents 协作的过程。这一转变要求新的工作方式：**定义意图（intent）、组织工作（structuring work）、协调工具（coordinating tools）**，让 agents 能在复杂的软件项目中有效贡献。
 
-> **重要**：这**不是一门 "vibe coding" 课程**。你不能盲目相信 AI 的输出。**Human-agent engineering** 才是核心——人类工程师作为 AI 的管理者和决策者，需要阅读和审查大量代码，理解什么是优秀的软件。
+本课程考察 AI-native software development 背后的新兴实践与技术，包括 **MCP、agent skills、spec-driven development、loop engineering 和 software factory**。学生将学习：
+
+- 为 agents 提供正确的上下文与能力
+- 把产品需求转化为可执行的规格（executable specifications）
+- 设计迭代工作流，让人类与 agents 一起计划、构建、评估、改进软件
+
+通过动手作业、项目和来自下一代开发者工具建设者的讲座，学生将探索当前 coding agents 的能力与局限。课程结束时，应能设计有效的 agent-driven 工作流、把工具与 skills 组合成可靠的开发系统，并应用 software-factory 原则以更快速度、更大规模构建和演进软件。
+
+> **重要**：这**不是一门 "vibe coding" 课程**（"This class is about principles, not tools"）。你不能盲目相信 AI 的输出。**Human-agent engineering** 才是核心——人类工程师作为 AI 的管理者和决策者，需要阅读和审查大量代码，理解什么是优秀的软件。
 
 ---
 
-## 课程概览
+## Fall 2026 新增内容
+
+> 官网已更新为 Fall 2026 学期：主题转向 AI-native software development（MCP、agent skills、spec-driven development、loop engineering、software factory）。详见 [fall2026/](fall2026/README.md)。
+
+| 周 | 主题 | 笔记 | Slides |
+|----|------|------|--------|
+| Week 1 | The Internals of Coding Agents | [Chapter 1](fall2026/chapter1.md) | [L1](slides/fall2026/week1-lecture1-course-intro-claude-code-200-lines.pdf) / [L2](slides/fall2026/week1-lecture2-coding-agent-system-prompts.pdf) |
+| Week 2 | Advanced Context Engineering（RePPIT / MCP） | [Chapter 2](fall2026/chapter2.md) | [L1](slides/fall2026/week2-lecture1-advanced-prompting-reppit-spec-driven.pdf) / [L2](slides/fall2026/week2-lecture2-mcp-tool-calling.pdf) |
+| Week 3 | Agent Skills and CLI + Guest: Lee Robinson | [Chapter 3](fall2026/chapter3.md) | [L1](slides/fall2026/week3-lecture1-agent-skills.pdf) / [L2](slides/fall2026/week3-lecture2-guest-lee-robinson-always-on-agents.pdf) |
+| Week 4 | Customizing Your Agent and Repository + Guest: Boris Cherny | [Chapter 4](fall2026/chapter4.md) | [L1](slides/fall2026/week4-lecture1-customizing-agent-repo.pdf) |
+| Week 5 | Agent-Ready Codebases + Guest: Eno Reyes | [Chapter 5](fall2026/chapter5.md) | [L1](slides/fall2026/week5-lecture1-agent-ready-codebases.pdf) / [L2](slides/fall2026/week5-lecture2-guest-eno-reyes-agent-readiness.pdf) |
+| Week 6 | Agentic Code Review + Guest: Silas Alberti | [Chapter 6](fall2026/chapter6.md) | [L1](slides/fall2026/week6-lecture1-agentic-code-review.pdf) |
+| Week 7 | Security + Guest: Isaac Evans | [Chapter 7](fall2026/chapter7.md) | [Guest](slides/fall2026/week7-guest-isaac-evans-semgrep.pdf) |
+| Week 8 | Background Agents + Guest: Rajesh Bhatia | [Chapter 8](fall2026/chapter8.md) | [L1](slides/fall2026/week8-lecture1-background-agents.pdf) / [L2](slides/fall2026/week8-lecture2-guest-rajesh-bhatia-cloudflare.pdf) |
+| Week 9 | The Software Factory + Guest: Michele Catasta | [Chapter 9](fall2026/chapter9.md) | [L1](slides/fall2026/week9-lecture1-software-factory.pdf) |
+| Week 10 | The AI-Native Team + The Future | [Chapter 10](fall2026/chapter10.md) | [L1](slides/fall2026/week10-lecture1-ai-native-team.pdf) / [L2](slides/fall2026/week10-lecture2-software-taste-future.pdf) |
+
+- 讲座逐字稿：[transcripts/fall2026/](transcripts/fall2026/)
+- 课程材料：[materials/fall2026/](materials/fall2026/)（200 行 Claude Code 代码、RePPIT skills、Claude Code harness prompts、设计文档模板）
+- 完整索引（含推荐阅读、guest speakers）：[fall2026/README.md](fall2026/README.md)
+- Guest lecture 材料汇总（slides / 录像 / recap）：[fall2026/guests.md](fall2026/guests.md)
+
+---
+
+## 课程概览（Fall 2025）
 
 | 章节 | 主题 | 学习资料 | 幻灯片 |
 |------|------|----------|--------|

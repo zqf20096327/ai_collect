@@ -21,6 +21,8 @@
   <a href="https://github.com/karanb192/awesome-claude-code-mods"><img src="https://img.shields.io/badge/listed_on-Awesome%20Claude%20Code%20Mods-1b5a63?style=for-the-badge&amp;labelColor=1f2328" alt="listed on Awesome Claude Code Mods"></a>
   <a href="https://github.com/hamzafer/claude-code-mods"><img src="https://img.shields.io/badge/listed_on-Claude%20Code%20Mods-1b5a63?style=for-the-badge&amp;labelColor=1f2328" alt="listed on Claude Code Mods"></a>
   <a href="https://github.com/jamesmurdza/awesome-ai-devtools"><img src="https://img.shields.io/badge/listed_on-Awesome%20AI%20Devtools-1b5a63?style=for-the-badge&amp;labelColor=1f2328" alt="listed on Awesome AI Devtools"></a>
+  <a href="https://github.com/rohitg00/awesome-claude-code-toolkit"><img src="https://img.shields.io/badge/listed_on-Awesome%20Claude%20Code%20Toolkit-1b5a63?style=for-the-badge&amp;labelColor=1f2328" alt="listed on Awesome Claude Code Toolkit"></a>
+  <a href="https://toolindex.org/"><img src="https://img.shields.io/badge/listed_on-ToolIndex-3d3a38?style=for-the-badge&amp;labelColor=1f2328" alt="Listed in ToolIndex"></a>
 </p>
 
 <p align="center">
@@ -29,15 +31,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MikeGT4/agent-tree?style=for-the-badge&amp;labelColor=1f2328&amp;label=license&amp;color=59636e" alt="license"></a>
 </p>
 
-Stop and correct running sub-agents, switch model and effort for them and the main session, toggle the advisor, change the look, watch your limits.
+Stop and correct running sub-agents, switch model and effort for them and the main session, change the look, watch your limits.
+
+**Back from a break?** Claude Code keeps your conversation in a prompt cache, for one hour on a subscription and usually five minutes otherwise. Once that time is up, your next message reads the whole context again, which costs tokens and time. Agent Tree counts down the minutes left, so you can send that message or compact before the cache is gone.
+
+See which terminal waits for you, and up to 64 agents at a glance. Close to auto-compact, the pane shows how many tokens are left; one click compacts now. From ten agents on, the boxes turn into a list with task and context, plus the current step where there is room.
+
+Why is the advisor button gone? Claude Code itself turns the advisor off on January 5, 2027. According to its documentation it has been optimized to run without one and recommends a single strong model instead, which you still choose right in the pane.
 
 Tabs: full reports, files, log, cost, terminals.
 
 Optional: Claude Code hands simple tasks to your [local model](docs/LOCAL.md) (Ollama, LM Studio) and saves tokens.
 
-![Demo: live agent tree, stop, Terminals tab](https://github.com/MikeGT4/agent-tree/releases/download/v0.7.21/agent-tree-demo.gif)
+![Demo: live agent tree, stop, Terminals tab](https://github.com/MikeGT4/agent-tree/releases/download/v0.8.0/agent-tree-demo.gif)
 
-https://github.com/user-attachments/assets/ae84d4ac-bdbd-45cb-a55b-3330a5ebf2e0
+https://github.com/user-attachments/assets/7abbfafa-0316-44ba-918e-83868250015e
 
 ## Install
 
@@ -51,7 +59,7 @@ Then start Claude Code; the pane opens.
 
 Inside a session: `/plugin install agent-tree --marketplace MikeGT4/agent-tree`
 
-Needs Claude Code 2.1.292+, tested with 2.1.328.
+Needs Claude Code 2.1.326+ (prompt cache and waiting mark: 2.1.333+), tested with 2.1.355.
 
 ## Keys
 
@@ -63,7 +71,8 @@ Needs Claude Code 2.1.292+, tested with 2.1.328.
 | `e` | Model and effort of the main session |
 | `m` | Model and effort for new sub-agents |
 | `0` to `5` | Choose a model or effort level in the open menu |
-| `a` | Change the look |
+| `a` | Change the look: eight styles, four color schemes |
+| `c` | Compact the context now, shown close to auto-compact or when a large prompt cache is about to expire |
 | `f` | Fast mode on or off, where available |
 | `x` | Close the open menu |
 
@@ -73,6 +82,6 @@ The mouse works too: click a box, and its buttons let you stop the agent, write 
 
 Once a day it reads the latest version from raw.githubusercontent.com and, if newer, runs `plugin update agent-tree`. Beyond that it sends only the tasks for a local model you set ([PRIVACY.md](PRIVACY.md)).
 
-[Guide](docs/GUIDE.md) · [PDF](https://github.com/MikeGT4/agent-tree/releases/download/v0.7.20/agent-tree-guide.pdf)
+[Guide](docs/GUIDE.md) · [PDF](https://github.com/MikeGT4/agent-tree/releases/download/v0.8.0/agent-tree-guide.pdf)
 
 MIT, © 2026 Mike Pollow, [Digitalroots](https://www.digitalroots.de/en/leistungen/software/agent-tree/)

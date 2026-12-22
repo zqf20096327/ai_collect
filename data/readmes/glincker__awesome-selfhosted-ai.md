@@ -1,12 +1,30 @@
-# Awesome Self-Hosted AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<div align="center">
 
-> Open-source AI you can run on your own hardware or server.
+<a href="https://github.com/glincker/awesome-selfhosted-ai">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/lockup-dark.svg">
+    <img src="assets/lockup-light.svg" alt="Active Awesome list by GLINR Studios" height="40">
+  </picture>
+</a>
 
-331 projects across local LLMs, chat interfaces, agents, MCP servers, RAG, speech and image generation. A weekly job checks every project against the GitHub API, and anything archived, deleted or silent for over a year moves to [UNMAINTAINED.md](UNMAINTAINED.md).
+# Awesome Self-Hosted AI
 
-**331** projects | **319** active in the last 90 days | **11.2M** combined stars | **9** unmaintained | refreshed 2026-12-21
+Open-source AI you can run on your own hardware or server.
 
-See the [live health table](LIVE.md) for stars, last push and license per project.
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![Projects](https://img.shields.io/badge/projects-331-E8650A?style=flat-square)](#contents)
+[![Active](https://img.shields.io/badge/active_in_90d-96%25-brightgreen?style=flat-square)](LIVE.md)
+[![Stars](https://img.shields.io/badge/combined_stars-11.2M-E8650A?style=flat-square)](LIVE.md)
+[![Unmaintained](https://img.shields.io/badge/unmaintained-9-lightgrey?style=flat-square)](UNMAINTAINED.md)
+[![Last commit](https://img.shields.io/github/last-commit/glincker/awesome-selfhosted-ai?style=flat-square&color=E8650A)](https://github.com/glincker/awesome-selfhosted-ai/commits/main)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![Refreshed](https://img.shields.io/badge/refreshed-2026--12--21-blue?style=flat-square)](LIVE.md)
+
+[Contents](#contents) · [Live health table](LIVE.md) · [Unmaintained](UNMAINTAINED.md) · [Submit a project](CONTRIBUTING.md)
+
+331 projects across local LLMs, chat interfaces, agents, MCP servers, RAG, speech and image generation. A weekly job checks every project against the GitHub API. Anything archived, deleted or silent for over a year moves to [UNMAINTAINED.md](UNMAINTAINED.md), so the list does not rot.
+
+</div>
 
 ## Contents
 

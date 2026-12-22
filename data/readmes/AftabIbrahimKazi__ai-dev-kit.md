@@ -2,7 +2,7 @@
 
 # AI Dev Kit: Agent Skills, Coding Standards and Claude Code Mods
 
-**Agent skills, optional MCP tools, and layered coding standards for AI-assisted development — Claude Code, OpenCode, Codex, and any coding agent that reads markdown.**
+**Agent skills, optional MCP tools, and layered coding standards for AI-assisted development — Claude Code, OpenCode, Codex, Antigravity, and any coding agent that reads markdown.**
 
 **AI Dev Kit** is a free, MIT-licensed toolkit that makes AI coding agents behave the same way every session and spend fewer tokens. It has 65 portable skill files (the OpenCode router carries 10 more per-model files), layered coding standards for CSS, HTML, JavaScript, TypeScript, accessibility, SEO, performance, Git and QA, 25 opt-in slash commands, 20 Claude Code mods that enforce the rules in code, and opt-in local MCP servers, text-to-speech and reply personas. Install it by cloning it into your project and saying one sentence; the clone can be deleted afterwards. Measured always-on context for a Claude Code install with the standards: about 2,200 tokens for the 13 pinned skills, about 2,800 for the default install and about 4,400 with every skill kept active (one install of each profile on one Windows machine, chars/4 x 1.5, see [what an install costs](#what-an-install-costs)).
 
@@ -48,7 +48,7 @@ Listed under AI Hub → Skills on Three.js Resources — a curated directory for
 
 ## Install into a project
 
-**Fastest path, if you're already working inside an AI coding chat** (Claude Code, OpenCode, Codex, or any agent that reads markdown). Clone the kit **into your project**, then ask the agent to install it:
+**Fastest path, if you're already working inside an AI coding chat** (Claude Code, OpenCode, Codex, Antigravity, or any agent that reads markdown). Clone the kit **into your project**, then ask the agent to install it:
 
 ```bash
 cd your-project
@@ -135,7 +135,7 @@ Run as `node <path-to-ai-dev-kit>/skills/meta/install-kit.cli.js <command> [flag
 |---|---|
 | `--library <path>` | Required. Where the skills are copied *from*. |
 | `--root <path>` | Required. The target project to install *into*. |
-| `--tool claude\|opencode\|codex` | Required. Which tool's skill root and session file to route to (`.claude/skills/`+`CLAUDE.md`, `.opencode/skills/`+`AGENTS.md`, or `.agents/skills/`+`AGENTS.md`). |
+| `--tool claude\|opencode\|codex\|antigravity` | Required. Which tool's skill root and session file to route to (`.claude/skills/`+`CLAUDE.md`, `.opencode/skills/`+`AGENTS.md`, or `.agents/skills/`+`AGENTS.md` for Codex and Antigravity; Antigravity also gets `.agents/hooks.json`). |
 | `--skills a,b,c` | The skill names to install, comma-separated. Append `:companion1+companion2` to a name to install only specific companions of it (e.g. `mcp-manager:stitch`) instead of all of them. |
 | `--standards` | Also installs the coding standards into the `coding-standards` skill folder (`.claude/skills/coding-standards/`) and generates the project's `CLAUDE.md`/`AGENTS.md` (an existing one is handled by `--existing-protocol`). Rows of the generated file that were left as template placeholders are not written. |
 | `--comment-style-level none\|terse\|descriptive` | Sets how much the AI comments its own code. Only meaningful when `comment-style` is in `--skills`; carries forward automatically on a later `install`/`update` if you don't repeat it. |
@@ -156,11 +156,11 @@ Run as `node <path-to-ai-dev-kit>/skills/meta/install-kit.cli.js <command> [flag
 | `--e2e-driver obscura\|chrome\|both\|none` | Which browsers the Playwright suite may run on (needs the `e2e-scaffold` skill). Both are opt-in. Stored in `.claude/e2e-drivers.json`; `obscura` is fetched machine-wide only if missing. One chosen: straight through. Both: Obscura first; if it is fully green Chrome double-checks it, and if Obscura has even one failure nothing more is done (`/e2e run --double-check` forces the full comparison). The interactive install asks, default No. |
 | `--external <id>[,<id>]` | Opt in to an external tool the kit links but never bundles (listed in `skills/meta/install-kit.external.json`, today `obscura`, `freellmapi` (the free router) and `kitten-tts-2`, an optional voice engine whose weights come from the official Hugging Face repository). These tools are machine-wide, not per project: the installer first checks whether the tool is already there (fetched earlier, or on your PATH) and only when it is missing downloads it once, hash-checked, into `~/.ai-dev-kit/external/<id>/` and prints the credit line. Nothing is recorded in the project, `uninstall` leaves the tool alone, and `update` only re-pins a tool that is already present but behind the pinned version. Prerequisites are checked first and named with an install hint if absent (`git` for clones, a Python 3.10 to 3.12 for model tools, which get a private environment); `node skills/meta/install-kit.external.js check` reports what a fresh machine lacks. A failed fetch exits non-zero, and re-running resumes a partial download. The interactive install asks about each optional tool, default No. `node skills/meta/install-kit.external.js status` lists what is present. |
 | `--force` | Overwrites the installed standards wholesale instead of only merging the files that changed, and overwrites a slash command the kit wrote but you edited. |
-| `--no-commands` | Skip copying slash commands. By default `install` copies the command templates whose skill is installed (Claude Code and OpenCode; Codex has no command folder) and records each file with a hash. A file the kit did not write is never overwritten. Commands for the opt-in add-ons (`ctx`, `figma`, `diagram`, `kaggle`) are copied only when that add-on is installed. |
+| `--no-commands` | Skip copying slash commands. By default `install` copies the command templates whose skill is installed (a command folder for Claude Code and OpenCode; skills for Codex, run as `$name`, and Antigravity, run as `/name`) and records each file with a hash. A file the kit did not write is never overwritten. Commands for the opt-in add-ons (`ctx`, `figma`, `diagram`, `kaggle`) are copied only when that add-on is installed. |
 | `--keep-active` | Keep every installed skill loaded. By default `install` archives the freshly installed per-session skills, since the first task is not known yet; `/next tsk-start <task>`, `/role` or `/archive restore <name>` brings one back. |
 | `--json` | Prints the result (including the verify check) as JSON instead of plain text. It also turns every question off, so pass `--skills` too; with `--json --yes` and no `--skills` only the shield and the standards are installed. |
 
-**`update`** — re-syncs already-installed skills with whatever the library currently has, and offers any pending skill-rename migrations. It also refreshes **archived** skills in place (they stay archived), refreshes slash commands you have not edited and adds newly eligible ones, and adds any hook block a newer kit ships to `.claude/settings.json` when the project already holds a kit hook (a project that never opted in to kit hooks is left alone).
+**`update`** — re-syncs every installed skill (or only those named with `--skills`) with whatever the library currently has, overwriting edits made inside skill and standards files, and offers any pending skill-rename migrations. It also refreshes **archived** skills in place (they stay archived), refreshes slash commands you have not edited and adds newly eligible ones, and adds any hook block a newer kit ships to `.claude/settings.json` when the project already holds a kit hook (a project that never opted in to kit hooks is left alone).
 
 | Flag | What it does |
 |---|---|
@@ -277,7 +277,7 @@ Full catalog: [skills/README.md](skills/README.md)
 
 | Category | Covers | Representative skills |
 |---|---|---|
-| `models/claude/` | Protocols tuned to each Claude model's actual behavior | `fable-5-1`, `opus-5-5`, `sonnet-5-5`, `haiku-5-5` (current) plus `claude-all-models` (fleet routing), `hooks-enforcement` (opt-in Claude Code hooks) |
+| `models/claude/` | Protocols tuned to each Claude model's actual behavior | `fable-5-2`, `opus-5-6`, `sonnet-5-6`, `haiku-5-5` (current) plus `claude-all-models` (fleet routing), `hooks-enforcement` (opt-in Claude Code hooks) |
 | `models/opencode/` | Open-weight fleet driven through OpenCode | `opencode-all-models` (routing), GLM, DeepSeek, Kimi, Qwen3-Coder, MiniMax, Devstral, MiMo, gpt-oss, `local-small-models` (≤32B self-hosted) |
 | `workflow/` | Session/process discipline, model-independent | `intent-capture` → `plan-first` → `interpretation-checkpoint` → `pre-merge-gate` / `pre-commit` pipeline; plus `handover`, `debug-protocol`, `session-budget`, `perf-audit`, `role-session` (parallel sessions), `e2e-scaffold`, `resolve-conflicts`, `responsive-check`, `optimize-assets`, `version-bump` |
 | `standards/` | Loads and enforces the coding-standards chain; audits a whole project against the script-checkable rules; sets comment volume | `coding-standards`, `code-audit`, `security-audit`, `ui-design`, `ux-theory`, `comment-style` (none / terse / descriptive — token-saving, asked at install) |
@@ -316,9 +316,9 @@ Every skill in the kit, by category, with what it is for. Click a category to op
 
 | Skill | Purpose |
 |---|---|
-| [fable-5-1](skills/models/claude/fable-5-1.md) | Fable 5.1 protocol — when its price pays off, preserved-thinking rules, progress updates, autonomy/scope prompts |
-| [opus-5-5](skills/models/claude/opus-5-5.md) | Opus 5.5 — current flagship; always-on thinking, `medium` default effort, forced-tool-use ban |
-| [sonnet-5-5](skills/models/claude/sonnet-5-5.md) | Sonnet 5.5 — recalibrated effort, `between_tools` thinking-off, low-effort verification prompt |
+| [fable-5-2](skills/models/claude/fable-5-2.md) | Fable 5.2 protocol — when its price pays off, preserved-thinking rules, progress updates, autonomy/scope prompts |
+| [opus-5-6](skills/models/claude/opus-5-6.md) | Opus 5.6 — current flagship; always-on thinking, `medium` default effort, forced-tool-use ban |
+| [sonnet-5-6](skills/models/claude/sonnet-5-6.md) | Sonnet 5.6 — recalibrated effort, thinking always on, `medium` default effort, schema failure stop reason |
 | [haiku-5-5](skills/models/claude/haiku-5-5.md) | Haiku 5.5 — first Haiku with adaptive thinking and effort, 1M context, fan-out/routing, breaking changes vs 4.5 |
 | [claude-all-models](skills/models/claude/claude-all-models.md) | Fleet routing — right model per task, escalation rules, cost discipline |
 | [hooks-enforcement](skills/models/claude/hooks-enforcement.md) | Optional Claude Code hooks assisting AI-01–AI-03 mechanically — Claude Code only |
@@ -419,6 +419,7 @@ Pipeline for a new, non-trivial ask: `intent-capture` (pin *what*) → `plan-fir
 | [blender](skills/addons/blender.md) | One warm headless Blender behind a CLI (`bl.py`): build from a JSON spec, four-angle preview, budget audit for game, web or app, bake to one PBR material, GLB export, any Blender Python through `exec`; a few lines per reply, no MCP |
 | [diagram](skills/addons/diagram.md) | Script-drawn stack and structure diagrams: `diagram.cli.js` detects a project into a spec, lays it out, checks it and renders light/dark SVG plus HTML for READMEs and sites; Claude only confirms roles and guessed links; `/diagram` |
 | [modern-web](skills/addons/modern-web.md) | Optional add-on: `modern-web.cli.js` runs Chrome's modern-web-guidance `legacy-scan` (pinned version, fetched with npx) and prints a short table of legacy patterns (jQuery modals, XHR, old layout tricks) with the guide to fetch for each; kit standards win on modals and forms; offline it skips quietly |
+| [log-db](skills/addons/log-db.md) | Optional add-on: stores long command output in a local SQLite database and gives the model a short digest it can query. A session-start line says which commands to run through it, including ones that were long before; Codex, Antigravity and OpenCode also capture long output afterwards. Needs Node 22.13 or later. |
 | [invariants](skills/addons/invariants.md) | Optional add-on: proves a project rule's check can fail by breaking the code on purpose, probes a script for edits no check notices, and flags rules whose code changed since they were last verified. A script, no model. Never part of a default install. |
 | [kaggle](skills/cloud/kaggle/kaggle.md) | Optional add-on: sends a finished, executor-ready plan to a private Kaggle GPU notebook running qwen3-coder (Ollama), pulls the files back into a staging folder, gates them locally, retries failures twice, and hands Claude only what is left; budget ledger, 40-minute cap, no cancel needed |
 | [figma-code](skills/addons/figma-code.md) | Optional add-on: `figma-code.cli.js` turns an exported Figma SVG into pixel-matched HTML and CSS (real text, flex where the geometry is exact, inline SVG for gradients and paths), then proves it with a headless-browser pixel diff; rule-driven standards pass (risky rules reverted on their own) and Next, Astro and Laravel components; `/figma code` |
@@ -506,7 +507,7 @@ Slash commands are shortcuts **you** type; the agent never runs them on its own.
 | `/role` | Picks a job role and restores that role's archived skills; it names the standards files to read. With no argument it lists the roles: frontend, backend, fullstack, qa, seo, devops, security, performance, designer, accessibility, docs, refactor. | none, or a role name | `skill-scope` |
 | `/githooks` | Shows git hook status and offers to install them | none | `pre-commit` |
 | `/resolve-conflicts` | Resolves merge/rebase conflicts: mode `both` (default), `ours`, `theirs`; pace `all`, `auto` (default), `step`; role guardrails | `--role frontend|backend`, `--out leave|ours|theirs`, `--note "…"` | `resolve-conflicts` |
-| `/responsive-check` | Checks a page at range-based viewports (the six RULE 17 zones by default) and proposes range-based fixes | `--range a-b` (repeatable), `--min N`, `--max N`, `--width W`, `--ranges a-b,…`, `--detect`, `--max-probes N` | `responsive-check` |
+| `/responsive-check` | Checks a page at range-based viewports (the seven RULE 17 zones by default) and proposes range-based fixes | `--range a-b` (repeatable), `--min N`, `--max N`, `--width W`, `--ranges a-b,…`, `--detect`, `--max-probes N` | `responsive-check` |
 | `/optimize-assets` | Finds heavy assets, converts them (`webp`, `avif`, `jpg`, `mp4`, `woff2`, ...) or compresses them in place of the same format; originals are never touched | `scan [dir]`, `convert <paths> --to webp,avif`, `compress <paths>`, `precompress <paths>`, `tools`, `refs <assets>`, `--preset vision|web` | `optimize-assets` |
 | `/dupe` | Copies a block wrapped in `<!-- dupe:name -->` markers into other files, swapping per-file text and image values; re-running replaces the earlier copy | `--from <file> --block <name> --to a,b --slots <json>`, `--lines a-b`, `--before/--after <text>`, `--dry-run`, `--json` | `plan-first` |
 | `/version-bump` | Bumps a `package.json` version and inserts the matching `CHANGELOG.md` entry | `<major\|feature\|patch\|alpha\|beta\|rc\|release> [scope]`, `--added/--changed/--fixed/--removed "…"`, `--for major\|feature\|patch`, `--force`, `--dry-run` | `version-bump` |
@@ -534,7 +535,7 @@ Slash commands are shortcuts **you** type; the agent never runs them on its own.
 | Setup and authoring | `/install-kit`, `/mod-setup`, `/mod-writer`, `/command-writer`, `/cli-writer`, `/skill-scope`, `/skill-writer` | installing the kit or mods, writing a skill or mod |
 | Add-ons | `/project-context`, `/narrate`, `/personality`, `/diagram`, `/figma`, `/audit modern`, `/kaggle` | setting up that add-on |
 | Stack and tools | `/shopify-toolkit-install`, `/mcp-manager`, `/system1-prefilter`, `/strata-css`, `/triforge` | working in that stack or setting up that tool |
-| Claude models | `/claude-all-models`, `/fable-5-1`, `/opus-5-5`, `/sonnet-5-5`, `/haiku-5-5`, `/hooks-enforcement` | choosing or prompting a Claude model |
+| Claude models | `/claude-all-models`, `/fable-5-2`, `/opus-5-6`, `/sonnet-5-6`, `/haiku-5-5`, `/hooks-enforcement` | choosing or prompting a Claude model |
 | OpenCode models | `/opencode-all-models` (holds all the per-model protocols) | choosing or prompting an open-weight model |
 
 **Claude Code built-ins** (not part of the kit): `/help`, `/clear`, `/compact`, `/context`, `/model`, `/mcp`, `/plugin`, `/resume`, `/config`, and bundled skills such as `/code-review`, `/simplify`, `/security-review`, `/init`, `/loop` and `/schedule`. `/help` lists what your version has.
@@ -587,7 +588,7 @@ Mods are small, optional Claude Code plug-ins in [`mods/`](mods/). They run in c
 | `standards-chain` | Denies the first edit of a file until its coding-standards chain has been read, and again after a compaction | blocks | the standards installed in the `coding-standards` skill folder |
 | `style-guard` | Denies an edit that adds code comments while `comment-style` is `none` (tool directives and existing comments pass), and adds one short reminder at the first prompt, after a compaction and every 8th prompt: file mentions are markdown links with the short name as text, no comments, and Playwright for UI tests when the project has a Playwright config | blocks and reminds | the `comment-style` skill |
 | `ui-cards` | Draws charts, a what-if card and table views from short fenced blocks in a reply, and a pass/fail strip with a bar chart under long test and build output. Adds a short format hint to the system prompt; in the kit's measurement answers used about 20% fewer output tokens (142 against 177 per answer, all correct) | draws, hints | nothing |
-| `output-vault` | Keeps long Bash and PowerShell output in `~/.ai-dev-kit/vault` (files older than 3 days are removed at session start) and gives the model a digest of the head, tail and failures. When your next prompt names lines of that output, only those lines come back, once. Fails open | reduces context | nothing |
+| `output-vault` | Keeps long Bash and PowerShell output in `~/.ai-dev-kit/vault` (files older than 3 days are removed at session start) and gives the model a digest of the head, tail and failures. When your next prompt names lines of that output, only those lines come back, once. With `log-db` installed it records which commands were long. Fails open | reduces context | nothing |
 | `narrate-mod` | Reads each finished reply aloud at turn end by running the `narrate` add-on's `speak.js`, with a compact control tray above the prompt (play, pause, stop, speed, pitch, volume, voice). Sends nothing to the model; replaces the Stop hook, so use one or the other | observes | the `narrate` add-on |
 | `debug-nudge` | One reminder at the first failed test or build, and one at the second failed fix, to stop editing and apply `debug-protocol`; also reads failure text hidden by pipes | reminds | the `debug-protocol` skill |
 | `design-audit-offer` | After the second UI file edit in a project with a design doc or Figma context, one line asking the model to offer a UI/UX audit; never audits unasked | reminds | `ui-design` and `design-standards.md` |
@@ -724,7 +725,7 @@ The latest changes, newest first. Every older change is in [CHANGELOG.md](CHANGE
 
 **What is an agent skill (`SKILL.md`)?** A markdown file with a short description of when it applies and the steps to follow. The agent reads the description, and loads the file only when a task matches. Every skill here is one such file.
 
-**Which AI coding tools does it work with?** Claude Code natively, plus OpenCode, Codex and any agent that reads markdown instructions. The installer detects the tool and puts the skills and the session file where that tool actually reads them (`CLAUDE.md` or `AGENTS.md`).
+**Which AI coding tools does it work with?** Claude Code natively, plus OpenCode, Codex, Antigravity and any agent that reads markdown instructions. The installer detects the tool and puts the skills and the session file where that tool actually reads them (`CLAUDE.md` or `AGENTS.md`).
 
 **Does it install packages or touch my code?** The core installer copies markdown files only and never edits your code. The audit script, the Claude Code mods and the add-ons are optional and run only when you choose them. The `narrate` add-on is the one place that installs software (Piper through pip, two voice files of about 63 MB each), and only after it tells you the download size and you agree.
 
@@ -732,7 +733,7 @@ The latest changes, newest first. Every older change is in [CHANGELOG.md](CHANGE
 
 **How is this different from a prompt library?** Skills load on a trigger instead of sitting in every prompt, they record lessons per project, the standards are testable rules with wrong/right examples, and a script audits a codebase against them.
 
-**How do I update an install?** Clone the kit again (or pull your copy) and run `install-kit.cli.js update --library <path> --root <project>`. It compares each file and never overwrites a command or file you edited.
+**How do I update an install?** Clone the kit again (or pull your copy) and run `install-kit.cli.js update --library <path> --root <project>`. It refreshes every installed skill. Commands you edited are kept; edits inside skill and standards files are overwritten, so back them up first.
 
 **Can Claude read its answers aloud?** Yes, with the opt-in `narrate` add-on: a Stop hook sends each reply through Piper, an offline text-to-speech engine, on your machine. It uses no tokens and no cloud service. See [Voice, narration and personas](#voice-narration-and-personas).
 

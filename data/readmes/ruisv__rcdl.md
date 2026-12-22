@@ -1,5 +1,5 @@
-<h1 align="center">RCDL — RK3588 NPU 通用 AI 开发框架：视觉 + 语音 + 大模型</h1>
-<p align="center"><b>在 Rockchip RK3588 上，几分钟做出一个跑满硬件的视觉、语音或大模型应用。</b><br>
+<h1 align="center">RCDL — RK3588 / RK3576 NPU 通用 AI 开发框架：视觉 + 语音 + 大模型</h1>
+<p align="center"><b>在 Rockchip RK3588 / RK3576 上，几分钟做出一个跑满硬件的视觉、语音或大模型应用。</b><br>
 统一的 C++ / Python API：VPU 硬件编解码 → RGA 硬件预处理 → NPU 推理 → 后处理，整条链路零拷贝。<br>
 大模型也在 NPU 上：对话、看图、工具调用、整页文档解析，带 OpenAI 兼容服务。<br>
 <b>NPU 这一层是自研的：编译器、量化工具、运行时、内核驱动，全部开源；官方 <code>.rknn</code> 也能直接加载。</b></p>
@@ -38,7 +38,7 @@ Rockchip 官方给的是三套互不相干的 C 库：`librknnrt`（NPU，闭源
 - **自研 NPU 栈，自主可控。** 从 ONNX 到上板运行，编译器、量化工具、运行时和内核驱动都是 RCDL 自己的，全部开源，不需要 librknnrt、rknn-toolkit2 或瑞芯微的头文件（[总览](docs/OPEN_NPU.zh.md)）。注册表里的每个模型都有自研栈的 `.rnpu` 构建，整套板上测试在自研栈和官方运行时上结果相同；官方的 `.rknn` 照样能加载。
 - **十行代码出结果。** `Engine` 加一个任务类，检测、分割、姿态、OCR、人脸、深度、跟踪等 28 类视觉任务和 10 类语音任务开箱即用。
 - **整条语音链也在板上。** 唤醒词、端点检测、语音识别、指令匹配、语音合成，和视觉任务共用同一套 `Engine` + 任务类写法；网络在 NPU，特征提取、搜索、解码和文本前端在 CPU，不引入任何第三方库。
-- **大模型也在自研栈上。** `rcdl.llm` 有自己的推理引擎，不依赖 rkllm，所有线性层在 NPU 三核上（[说明](docs/LLM.zh.md)）：
+- **大模型也在自研栈上。** `rcdl.llm` 有自己的推理引擎，不依赖 rkllm，所有线性层都在 NPU 上、用满全部核（[说明](docs/LLM.zh.md)）：
   - **对话：**Qwen3.5-0.8B 与 2B，W8 的困惑度只比 float32 高约 0.3%。0.8B 用模型自带的 MTP 层做无损投机解码，生成约 38 token/s，是同板 rkllm 的 1.6 倍（默认调频下约 2.8 倍），精度也更高；还能用自带的视觉编码器（同样在 NPU 上）看图。2B 擅长工具调用，BFCL v3 答对 75%，适合做 agent。支持流式、多轮和思考模式。
   - **文档识别：**PaddleOCR-VL-1.8 的视觉编码器与解码器都在 NPU 上，读一个版面元素（文字、表格、公式）首 token 2.2 s，同板 llama.cpp 用 CPU 光编码图像就要 23–44 s；`ocr.DocParser` 用 PP-DocLayout_plus-L 找出页面上的元素，按阅读顺序读完，拼成 Markdown。
   - **还有：**LiquidAI 的 LFM3-1.7B、LFM3-VL-2B 和做结构化决策的 d1-2B（可选，LFM 许可）。提供 OpenAI 兼容服务和语音助手；一个模型还能跑在两块板上，长 prompt 快一倍。转换好的模型都在 Hugging Face 上，下载即用。
@@ -73,7 +73,7 @@ bash Miniforge3-Linux-aarch64.sh -b -p ~/miniforge3 && ~/miniforge3/bin/conda in
 ```
 
 **支持的芯片：**
-- **自研 NPU 栈（`.rnpu`）：** RK3588 / RK3588S，已在两块板子、两种 BSP 内核（6.1.118、6.1.141）上验证；RK3576，已在一块板子（内核 6.1.141）上用 80 个模型验证，[直接用同一份 `.rnpu` 文件](docs/OPEN_NPU.zh.md#rk3576)。大语言模型目前只支持 RK3588。
+- **自研 NPU 栈（`.rnpu`）：** RK3588 / RK3588S，已在两块板子、两种 BSP 内核（6.1.118、6.1.141）上验证；RK3576，已在一块板子（内核 6.1.141）上用 80 个模型验证，[直接用同一份 `.rnpu` 文件](docs/OPEN_NPU.zh.md#rk3576)；大语言模型也用同一份模型目录（[速度](docs/LLM.zh.md#在-rk3576-上)）。
 - **官方运行时（`.rknn`）：** RKNPU2 支持的平台都能加载，包括 RK3576、RK356x。主要在 RK3588 / RK3588S 上测试；RK3576 在一块板子上用少量模型（分类、检测、VAD、声码器）和 1080p 视频测过，**RK356x 未测试**；
   在其他芯片上要用为该芯片编译的 `.rknn`（`target_platform` 不同），Hugging Face 上的 `.rknn` 都是 RK3588 版本（`.rnpu` 两种芯片都能用）。
 
@@ -111,9 +111,9 @@ enc = None
 with open("annotated.h264", "wb") as out:
     for frame in rcdl.decode_video("clip.h264"):             # VPU 解码，帧是 dma-buf
         dets = det.process_frame(frame)                      # RGA 直接写进 NPU 输入张量
-        frame.draw_rects([(d.x1, d.y1, d.x2, d.y2) for d in dets])
+        frame.draw_rects([(d.x1, d.y1, d.x2, d.y2) for d in dets])  # RGA 先给这帧一份自己的 dma-buf
         enc = enc or rcdl.VideoEncoder(width=frame.width, height=frame.height)
-        while not enc.feed_frame(frame):                     # VPU 编码，读同一块 dma-buf
+        while not enc.feed_frame(frame):                     # VPU 编码，直接读这块 dma-buf
             out.write(enc.receive(5) or b"")
         while (pkt := enc.receive(0)) is not None:
             out.write(pkt)

@@ -230,7 +230,7 @@ Strict recall applies temporal, contradiction, contract, confidence, and groundi
 - **Governed assets** for Chat Memory, Skills, LLM-Wiki, and CodeGraph with lifecycle and ACL policy.
 - **Session porter** for Claude Code, Codex, OpenCode, Gemini CLI, Copilot Chat, Cline, and raw harness logs.
 - **Connectors** for repositories, local files, Markdown, web content, feeds, cloud documents, and provider APIs.
-- **Embeddings** through OpenAI-compatible APIs, Gemini, AWS Bedrock, Ollama, Siray, and local HTTP models.
+- **Embeddings** through OpenAI-compatible APIs, Gemini, AWS Bedrock, Ollama, Siray, AssetFeed, and local HTTP models.
 - **Operational surfaces** through HTTP, MCP, dashboard, VS Code, n8n, and framework-native MCP clients.
 - **Auditable benchmarks** for LongMemEval, LoCoMo, BEAM, retrieval quality, temporal behavior, and latency.
 
@@ -383,6 +383,11 @@ Finite commands emit stable JSON outside a TTY or when `--json` is supplied. The
 ## 9. Dashboard and VS Code
 
 The Next.js dashboard provides health, memory browsing, ingestion, search, project selection, activity, decay, settings, timelines, and memory-aware chat through a same-origin API proxy.
+
+The dashboard chat retrieves relevant memories and assembles responses locally using
+heuristics. It does not call a chat LLM; configuring an embedding provider may
+change which memories are retrieved, but does not turn the chat into a
+model-generated answer.
 
 ```bash
 pnpm --dir dashboard build
@@ -578,10 +583,10 @@ validator.
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/stevo1403">
-                    <img src="https://avatars.githubusercontent.com/u/34807365?v=4" width="100;" alt="stevo1403"/>
+                <a href="https://github.com/loka0001">
+                    <img src="https://avatars.githubusercontent.com/u/208188155?v=4" width="100;" alt="loka0001"/>
                     <br />
-                    <sub><b>Stephen Adebayo</b></sub>
+                    <sub><b>Malek Mesbah</b></sub>
                 </a>
             </td>
 		</tr>
@@ -591,6 +596,13 @@ validator.
                     <img src="https://avatars.githubusercontent.com/u/116348059?v=4" width="100;" alt="mameikagou"/>
                     <br />
                     <sub><b>mrlonely</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/stevo1403">
+                    <img src="https://avatars.githubusercontent.com/u/34807365?v=4" width="100;" alt="stevo1403"/>
+                    <br />
+                    <sub><b>Stephen Adebayo</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -608,12 +620,21 @@ validator.
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/sarankumar1325">
+                    <img src="https://avatars.githubusercontent.com/u/120080287?v=4" width="100;" alt="sarankumar1325"/>
+                    <br />
+                    <sub><b>sarankumar</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/zfaustk">
                     <img src="https://avatars.githubusercontent.com/u/4340287?v=4" width="100;" alt="zfaustk"/>
                     <br />
                     <sub><b>Clio</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/vincenzopalazzo">
                     <img src="https://avatars.githubusercontent.com/u/17150045?v=4" width="100;" alt="vincenzopalazzo"/>
@@ -628,8 +649,6 @@ validator.
                     <sub><b>Felipe Parra</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/msris108">
                     <img src="https://avatars.githubusercontent.com/u/43115330?v=4" width="100;" alt="msris108"/>
@@ -658,13 +677,8 @@ validator.
                     <sub><b>MistrHyde</b></sub>
                 </a>
             </td>
-            <td align="center">
-                <a href="https://github.com/loka0001">
-                    <img src="https://avatars.githubusercontent.com/u/208188155?v=4" width="100;" alt="loka0001"/>
-                    <br />
-                    <sub><b>Malek Mesbah</b></sub>
-                </a>
-            </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/octo-patch">
                     <img src="https://avatars.githubusercontent.com/u/266937838?v=4" width="100;" alt="octo-patch"/>
@@ -672,8 +686,6 @@ validator.
                     <sub><b>Octopus</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/therexone">
                     <img src="https://avatars.githubusercontent.com/u/27387245?v=4" width="100;" alt="therexone"/>
@@ -686,13 +698,6 @@ validator.
                     <img src="https://avatars.githubusercontent.com/u/36665975?v=4" width="100;" alt="kishan0725"/>
                     <br />
                     <sub><b>Kishan Lal</b></sub>
-                </a>
-            </td>
-            <td align="center">
-                <a href="https://github.com/sarankumar1325">
-                    <img src="https://avatars.githubusercontent.com/u/120080287?v=4" width="100;" alt="sarankumar1325"/>
-                    <br />
-                    <sub><b>sarankumar</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -726,6 +731,13 @@ validator.
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/nikolai-vysotskyi">
+                    <img src="https://avatars.githubusercontent.com/u/36617970?v=4" width="100;" alt="nikolai-vysotskyi"/>
+                    <br />
+                    <sub><b>Nikolai Vysotskyi</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/naabakkcrypto">
                     <img src="https://avatars.githubusercontent.com/u/258882739?v=4" width="100;" alt="naabakkcrypto"/>
                     <br />
@@ -753,6 +765,8 @@ validator.
                     <sub><b>Matija Urh</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/machj8968-lab">
                     <img src="https://avatars.githubusercontent.com/u/274563644?v=4" width="100;" alt="machj8968-lab"/>
@@ -760,8 +774,6 @@ validator.
                     <sub><b>machj8968-lab</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/buyua9">
                     <img src="https://avatars.githubusercontent.com/u/274236111?v=4" width="100;" alt="buyua9"/>
@@ -797,6 +809,8 @@ validator.
                     <sub><b>Oleksandr Antoshchenko</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/lwsinclair">
                     <img src="https://avatars.githubusercontent.com/u/2829939?v=4" width="100;" alt="lwsinclair"/>
@@ -804,8 +818,6 @@ validator.
                     <sub><b>Lawrence Sinclair</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/josephgoksu">
                     <img src="https://avatars.githubusercontent.com/u/6523823?v=4" width="100;" alt="josephgoksu"/>
@@ -841,6 +853,8 @@ validator.
                     <sub><b>DAESA24</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/chiragroy2007">
                     <img src="https://avatars.githubusercontent.com/u/150446481?v=4" width="100;" alt="chiragroy2007"/>
@@ -848,8 +862,6 @@ validator.
                     <sub><b>Chirag</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/ammesonb">
                     <img src="https://avatars.githubusercontent.com/u/2522710?v=4" width="100;" alt="ammesonb"/>

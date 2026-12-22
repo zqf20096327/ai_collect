@@ -34,6 +34,15 @@
 </details>
 
 <details name="tool-demo">
+<summary><picture><source media="(max-width: 400px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-edit-phone-dark.svg" width="92%"><source media="(max-width: 400px)" srcset="docs/assets/readme/tool-line-edit-phone-light.svg" width="92%"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-edit-phone-dark.svg" width="94%"><source media="(max-width: 640px)" srcset="docs/assets/readme/tool-line-edit-phone-light.svg" width="94%"><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-edit-wide-dark.svg" width="96%"><source media="(max-width: 767px)" srcset="docs/assets/readme/tool-line-edit-wide-light.svg" width="96%"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-edit-wide-dark.svg" width="95%"><source media="(max-width: 1011px)" srcset="docs/assets/readme/tool-line-edit-wide-light.svg" width="95%"><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-edit-wide-dark.svg" width="96.5%"><source media="(max-width: 1279px)" srcset="docs/assets/readme/tool-line-edit-wide-light.svg" width="96.5%"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-edit-wide-dark.svg" width="97.5%"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/tool-line-edit-wide-light.svg" width="97.5%"><img alt="Edit: Repeat Drop within 10 seconds to revise or add to your draft" src="docs/assets/readme/tool-line-edit-wide-dark.svg" width="92%" align="absmiddle"></picture></summary>
+
+<p></p>
+<p>&emsp;&emsp;<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/demo-edit-still.webp"><img src="docs/assets/readme/demo-edit.webp" width="88%" loading="lazy" alt="Edit changes Tuesday to Thursday and adds “I’ll bring the samples.” to the same draft."></picture>
+</p>
+
+</details>
+
+<details name="tool-demo">
 <summary><picture><source media="(max-width: 400px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-agent-phone-dark.svg" width="92%"><source media="(max-width: 400px)" srcset="docs/assets/readme/tool-line-agent-phone-light.svg" width="92%"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-agent-phone-dark.svg" width="94%"><source media="(max-width: 640px)" srcset="docs/assets/readme/tool-line-agent-phone-light.svg" width="94%"><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-agent-wide-dark.svg" width="96%"><source media="(max-width: 767px)" srcset="docs/assets/readme/tool-line-agent-wide-light.svg" width="96%"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-agent-wide-dark.svg" width="95%"><source media="(max-width: 1011px)" srcset="docs/assets/readme/tool-line-agent-wide-light.svg" width="95%"><source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-agent-wide-dark.svg" width="96.5%"><source media="(max-width: 1279px)" srcset="docs/assets/readme/tool-line-agent-wide-light.svg" width="96.5%"><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tool-line-agent-wide-dark.svg" width="97.5%"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/tool-line-agent-wide-light.svg" width="97.5%"><img alt="Agent: Get an answer in the notch" src="docs/assets/readme/tool-line-agent-wide-dark.svg" width="92%" align="absmiddle"></picture></summary>
 
 <p></p>
@@ -141,6 +150,11 @@ brew install absolutemode/tap/whytap
 ```
 
 ## Plugins
+
+To use a saved key in Codex Desktop, choose **Case → Connect → Codex** in Whytap
+and confirm the projects Codex may access. Whytap sets up the plugin using
+the command bundled with Codex Desktop. Restart Codex and open a new chat.
+Try “Which keys can you see in Whytap Case?” [Setup and permissions](docs/customization/app-control.md#connect-codex-to-saved-keys)
 
 <p align="center">Ask <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/plugin-harness-claude-code-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/plugin-harness-claude-code-light.svg"><img alt="Claude Code" src="docs/assets/readme/plugin-harness-claude-code-dark.svg" width="119" align="absmiddle"></picture> or <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/plugin-harness-codex-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/plugin-harness-codex-light.svg"><img alt="Codex" src="docs/assets/readme/plugin-harness-codex-dark.svg" width="71" align="absmiddle"></picture> to work with Whytap for you.</p>
 

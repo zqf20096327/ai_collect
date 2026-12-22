@@ -446,7 +446,7 @@ brief = CampaignBrief(
     tone="fresh and practical",
     channels=["instagram", "email"],
 )
-engine = build_engine(Settings())                      # CF_PROVIDER=fake for a key-free run
+engine = build_engine(Settings())  # CF_PROVIDER=fake for a key-free run
 result = engine.start(get_template("ad-pack"), {"brief": brief})
 result = engine.run_until_settled(result, max_resumes=3)  # waits out rate-limit pauses
 print(result.record.status, result.record.usage.total_tokens)
@@ -486,7 +486,7 @@ ruff check . && ruff format --check . && mypy src
 pytest --cov=campaign_forge          # offline: no keys, no network
 ```
 
-- **The suite is fully offline.** Providers are faked, HTTP is mocked, and the Streamlit pages are driven headlessly with `AppTest`. At 2.0.0 it has 794 tests with 97% branch coverage; CI's floor is 90%.
+- **The suite is fully offline.** Providers are faked, HTTP is mocked, and the Streamlit pages are driven headlessly with `AppTest`. At 2.1.1 it has 801 tests with 97% branch coverage; CI's floor is 90%.
 - **What it covers:**
   - the engine's state machine, budgets, review loops, approvals and resume;
   - every agent's contract;

@@ -12,11 +12,21 @@ Members receive the latest unlock codes from the community. Codes are **only** s
 
 </div>
 
+<div align="center">
+
+### 🚀 Our Own Model — Opening at 100,000 Installs
+
+ZYRAXON's own model provider is built and ready. We are holding it back on purpose: it opens to everyone the moment this project reaches **100,000 installs** — so that day one is fast, stable and reliable.
+
+**Every install is a vote. At 100,000, the gate opens.**
+
+</div>
+
 <hr/>
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=26&duration=4500&pause=1200&color=00D4FF&center=true&vCenter=true&width=820&lines=Not+just+talk.+Build%2C+code%2C+deploy%2C+think%2C+act.;A+coding+agent+that+drives+your+machine.;888+tools.+108+verified+MCP+integrations." alt="Typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=26&duration=4500&pause=1200&color=00D4FF&center=true&vCenter=true&width=820&lines=Not+just+talk.+Build%2C+code%2C+deploy%2C+think%2C+act.;A+coding+agent+that+drives+your+machine.;888%2B+tools.+8%2C200%2B+verified+MCP+integrations." alt="Typing" />
 
 <br/>
 
@@ -37,7 +47,7 @@ Members receive the latest unlock codes from the community. Codes are **only** s
 <br/>
 
 <a href="https://zyraxonai.lovable.app"><img alt="Website" src="https://img.shields.io/badge/Website-00D4FF?style=flat-square&logo=googlechrome&logoColor=001018" /></a>
-<a href="https://github.com/onelpawarai-X/ZYRAXON-AI/releases"><img alt="Release" src="https://img.shields.io/badge/Release-v19.0.6-00D4FF?style=flat-square&logo=github&logoColor=001018" /></a>
+<a href="https://github.com/onelpawarai-X/ZYRAXON-AI/releases"><img alt="Release" src="https://img.shields.io/badge/Release-v20.0.1-00D4FF?style=flat-square&logo=github&logoColor=001018" /></a>
 <a href="https://github.com/onelpawarai-X/ZYRAXON-AI/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/onelpawarai-X/ZYRAXON-AI/total?style=flat-square&logo=github&logoColor=001018&color=00D4FF" /></a>
 <a href="https://github.com/onelpawarai-X/ZYRAXON-AI/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/onelpawarai-X/ZYRAXON-AI?style=flat-square&logo=github&logoColor=001018&color=00D4FF" /></a>
 <a href="https://github.com/onelpawarai-X/ZYRAXON-AI/blob/main/CONTRIBUTING.md"><img alt="Contributing" src="https://img.shields.io/badge/PRs_welcome-yes-00D4FF?style=flat-square" /></a>
@@ -72,10 +82,10 @@ Every number below is counted from the source tree, not estimated.
 
 | | Count | |
 |---|---:|---|
-| **Tools** | 888 | each one registered with a required tier |
-| **MCP integrations** | 108 | every app probed by hand before being listed |
+| **Tools** | 888+ | each one registered with a required tier |
+| **MCP integrations** | 8,200+ | every app probed by hand before being listed |
 | **Agent modes** | 11 | from scoped exploration to full autonomy |
-| **Tool categories** | 63 | aircraft, marine, finance, medical, robotics, and more |
+| **Tool categories** | 67 | aircraft, marine, finance, medical, robotics, and more |
 | **Bundled local MCP servers** | 4 | ship with the app, nothing to install |
 
 ### Tools by tier
@@ -100,12 +110,17 @@ active, and new means the tools that specific tier adds on top of the one below.
 | `free` | 186 | 186 |
 | `free + pro` | 503 | 317 |
 | `free + pro + max` | 827 | 324 |
-| `free + pro + max + ultra` | 888 | 61 |
+| `free + pro + max + ultra` | 888+ | 61 |
 
-The 888 tools span 63 categories. The largest are vehicles (56), ultra-x (34),
-security (26), aviation (25), space (22), drone (21), engineering (21),
-helicopter (19), daily-life (19) and builtin (19), followed by ground,
-industrial, infrastructure, agriculture, marine and construction at 15 each.
+The tier map is the single source of truth and holds exactly 888 entries, which
+is why every count here reads 888+. The runtime injects a little more than that,
+because the built-in, session, preview, desktop, UI-button, ULTRA and OMNI tools
+are added on top of the map. Of the 888 mapped tools, 807 are X-registry tools
+with a category, and they span 67 categories. The largest are vehicles (56), touchpoint (47), ultra-x (34),
+security (26), aviation (25), space (22), drone (21), engineering (21), builtin
+(19), daily-life (19), helicopter (19) and nuphus-desktop (19), followed by
+ground (18), then agriculture, construction, industrial, infrastructure and
+marine at 15 each.
 
 ### One agent that does everything
 
@@ -118,7 +133,7 @@ by hand.
 - **Write** — read, edit, patch, grep, glob and run commands across a whole repo.
 - **Reach** — browse, scrape, fill forms and take screenshots through a real
   browser, with a snapshot the agent can act on.
-- **Connect** — 108 MCP integrations, so GitHub, Figma, Notion, Slack, Stripe,
+- **Connect** — 8,200+ MCP integrations, so GitHub, Figma, Notion, Slack, Stripe,
   Linear and Google Workspace are usable the moment you sign in.
 - **Control** — aircraft, cars, drones, boats, rockets, robots and industrial
   systems, with real control laws rather than names.
@@ -130,34 +145,86 @@ by hand.
 Everything above sits behind one model choice and one permission model, and it
 runs the same on Windows, macOS and Linux.
 
+### The control system
+
+Behind the control tools sits a control system, not a list of labels. Each
+vehicle and machine family ships its own module — flight control (FCS,
+autopilot, autoland, TCAS), engine and fuel management, ground vehicles (ECU,
+ABS, ESC, lane keeping), drones (motor mixer, flight controller, formation,
+return-to-home), marine (dynamic positioning, radar, AIS, COLREGS), rockets
+(GNC, orbit, propulsion, launch sequencer) and robots (inverse kinematics, SLAM,
+force control) — plus the shared math every one of them runs on: PID, Kalman
+filters, A*, FFT, graph search and matrix solvers.
+
+The loop is the same across families: read telemetry and sensors, run the
+control law, drive the actuators, then report state back. A fleet-wide watchdog
+and an emergency stop sit above all of them, so a single command can halt every
+connected machine. The full module list is in
+[`ZYRAXON.md`](ZYRAXON.md).
+
+### What ZYRAXON controls, and what stays with you
+
+If something can be controlled through code, an API or a command interface,
+ZYRAXON can drive it: it plans the task, sends the commands, reads the feedback
+and monitors the result, with sub-agents working in parallel under one
+supervising agent.
+
+That is the sense in which the control tools are real, and the line is worth
+drawing precisely. For any target that exposes a programmable interface — a
+flight controller over MAVLink, a vehicle bus over CAN, a PLC over Modbus, a
+browser over CDP, or the operating system over its own APIs — the agent can hold
+the loop itself: read telemetry and sensors, run the control law, drive the
+actuator, then check what came back. On those targets we rate the agent at
+better than 95% reliable end to end, and it can be corrected and re-run until
+the job is done.
+
+Some parts stay with the operator. Physical actions such as holding the steering
+wheel or pressing the pedals, and fast real-time control loops that belong to
+the vehicle's own controller, are not handled by the model. Those belong to the
+person on the machine, or to the hardware controller that already owns them.
+
+Closing the loop at that level needs a capable model. A strong frontier model
+does it unaided; if you would rather use a provider you already trust, attach
+your own model key (BYOK) and the agent runs on that model instead. A hosted
+subscription from our own provider is on the roadmap for when the project grows
+into it — until then BYOK covers the same ground.
+
+Test every vehicle and machine tool in a simulator first, and use real hardware
+only with proper safety measures.
+
 ### Every category, and how many tools each one holds
 
-All 63 categories, with the number of tools inside each. The counts are read
-straight from the registry (`packages/zyraxon/src/x/x-tool-registry.ts`).
+All 67 categories, with the number of tools inside each. The counts are read
+straight from the registry (`packages/zyraxon/src/x/x-tool-registry.ts`), which
+holds 807 of the 888+ registered tools; the remaining 81 are the built-in,
+session, preview, desktop, UI-button and OMNI tools that carry a tier but no
+registry category.
 
 | Category | Tools | Category | Tools | Category | Tools |
 |:--|--:|:--|--:|:--|--:|
-| vehicles | 56 | blockchain | 10 | safety | 7 |
-| ultra-x | 34 | database | 10 | sdr | 7 |
-| security | 26 | devops | 10 | auth | 6 |
-| aviation | 25 | game-mechanics | 10 | common-sense | 6 |
-| space | 22 | geology | 10 | decision | 6 |
-| drone | 21 | linguistics | 10 | ml | 6 |
-| engineering | 21 | materials | 10 | predictive | 6 |
-| builtin | 19 | meteorology | 10 | remote | 6 |
-| daily-life | 19 | music | 10 | creativity | 5 |
-| helicopter | 19 | networking | 10 | dashboard | 5 |
-| ground | 18 | oceanography | 10 | data-logger | 5 |
-| agriculture | 15 | quantum | 10 | digital-twin | 5 |
-| construction | 15 | robotics | 10 | documents | 5 |
-| industrial | 15 | biology | 9 | ethics | 5 |
-| infrastructure | 15 | medical | 9 | physics | 5 |
-| marine | 15 | mathematics | 8 | universal-command | 5 |
-| data-science | 14 | physical | 8 | alert | 4 |
-| survey | 14 | sensor | 8 | captcha | 4 |
-| chemistry | 13 | ultra | 8 | code-guardian | 4 |
-| finance | 13 | daily-task | 7 | skills | 3 |
-| astronomy | 10 | memory | 7 | subscription | 1 |
+| vehicles | 56 | astronomy | 10 | safety | 7 |
+| touchpoint | 47 | blockchain | 10 | sdr | 7 |
+| ultra-x | 34 | database | 10 | auth | 6 |
+| security | 26 | devops | 10 | common-sense | 6 |
+| aviation | 25 | game-mechanics | 10 | decision | 6 |
+| space | 22 | geology | 10 | ml | 6 |
+| drone | 21 | linguistics | 10 | predictive | 6 |
+| engineering | 21 | materials | 10 | remote | 6 |
+| builtin | 19 | meteorology | 10 | creativity | 5 |
+| daily-life | 19 | music | 10 | dashboard | 5 |
+| helicopter | 19 | networking | 10 | data-logger | 5 |
+| nuphus-desktop | 19 | oceanography | 10 | digital-twin | 5 |
+| ground | 18 | quantum | 10 | documents | 5 |
+| agriculture | 15 | robotics | 10 | ethics | 5 |
+| construction | 15 | ultra | 10 | physics | 5 |
+| industrial | 15 | biology | 9 | universal-command | 5 |
+| infrastructure | 15 | medical | 9 | alert | 4 |
+| marine | 15 | mathematics | 8 | captcha | 4 |
+| data-science | 14 | physical | 8 | code-guardian | 4 |
+| survey | 14 | pro | 8 | skills | 3 |
+| chemistry | 13 | sensor | 8 | subscription | 1 |
+| finance | 13 | daily-task | 7 |  |  |
+| max | 12 | memory | 7 |  |  |
 
 ### How the MCP catalog connects
 
@@ -233,8 +300,8 @@ change from rippling into the UI.
 | **Capability**                |                                     **ZYRAXON**                                     |   **Cursor**   |   **Copilot**  |    **Devin**    | **Claude Code** | **Windsurf** |
 | :---------------------------- | :---------------------------------------------------------------------------------: | :------------: | :------------: | :-------------: | :-------------: | :----------: |
 | **Full Desktop Control**      |                   **● FULL**<br>Click · Type · Scroll · Open Apps                   |        —       |        —       | ◐ Cloud Browser |        —        |       —      |
-| **108 MCP Applications**     | **● CONNECTED ECOSYSTEM**<br>108 Applications · MCP Connectors · External Services |      ◐ MCP     |      ◐ MCP     |      ◐ MCP      |      ◐ MCP      |     ◐ MCP    |
-| **888 Control Tools**        |          **● NATIVE TOOL LAYER**<br>Automation · System · Browser · Control         |        —       |      ◐ MCP     |      ◐ MCP      |    ◐ Limited    |     ◐ MCP    |
+| **8,200+ MCP Applications**     | **● CONNECTED ECOSYSTEM**<br>8,200+ Applications · MCP Connectors · External Services |      ◐ MCP     |      ◐ MCP     |      ◐ MCP      |      ◐ MCP      |     ◐ MCP    |
+| **888+ Control Tools**        |          **● NATIVE TOOL LAYER**<br>Automation · System · Browser · Control         |        —       |      ◐ MCP     |      ◐ MCP      |    ◐ Limited    |     ◐ MCP    |
 | **Vehicle & Machine Control** |        **● 56 TOOLS**<br>Aircraft · Cars · Drones · Boats · Rockets · Robots       |        —       |        —       |        —        |        —        |       —      |
 | **Autonomous Flight**         |                   **● FULL**<br>Autoland · GCAS · TCAS · Approach                   |        —       |        —       |        —        |        —        |       —      |
 | **Autonomous Driving**        |                  **● FULL**<br>Sensor Fusion · AEB · Lane · Parking                 |        —       |        —       |        —        |        —        |       —      |
@@ -257,8 +324,8 @@ change from rippling into the UI.
 
 ### ZYRAXON
 
-**108 MCP Applications**
-**888 Control Tools**
+**8,200+ MCP Applications**
+**888+ Control Tools**
 **25+ AI Providers**
 **50,000+ Persistent Memories**
 **11 Agent Modes**
@@ -416,7 +483,7 @@ Security reports go through [SECURITY.md](SECURITY.md), not the issue tracker.
 | Email | [sayidilxs@gmail.com](mailto:sayidilxs@gmail.com) |
 | Website | [zyraxonai.lovable.app](https://zyraxonai.lovable.app/) |
 | Cloud Agent | [zyraxon-pro-x.lovable.app](https://zyraxon-pro-x.lovable.app/) |
-| Portfolio | [onelpawarai.lovable.app](https://onelpawarai.lovable.app/) |
+| Portfolio | [ZYRAXON LAB](https://zyraxon-group-x.lovable.app/) |
 | YouTube | [@ZYRAXONAI](https://www.youtube.com/@ZYRAXONAI) |
 | Facebook | [onelpawarai](https://www.facebook.com/onelpawarai) |
 | Access codes | [ZYRAXON Group](https://zyraxon-group-x.lovable.app/) |
@@ -430,5 +497,5 @@ ZSL-X. See [LICENSE](LICENSE).
 ---
 
 <div align="center">
-  <sub>Built by <a href="https://onelpawarai.lovable.app/">Zyraxon Labs</a> — Bangladesh, operating globally.</sub>
+  <sub>Built by <a href="https://zyraxon-group-x.lovable.app/">ZYRAXON LAB</a> — Bangladesh, operating globally.</sub>
 </div>

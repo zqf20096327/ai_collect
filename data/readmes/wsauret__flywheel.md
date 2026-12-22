@@ -54,7 +54,7 @@ Your goals and constraints stay with the team through implementation and review.
 
 ## Use your included quota first
 
-Connect paid accounts for **Claude, ChatGPT, GitHub Copilot, SuperGrok, or OpenCode Go**. Flywheel tries your other eligible accounts before it spends money on extra usage. For example, if two Claude accounts can serve the same model, Flywheel can keep the turn going on the second when the first hits its cap. You never retry by hand.
+Connect paid accounts for **Claude, ChatGPT, GitHub Copilot, SuperGrok, OpenCode Go, or omp pass**. Flywheel tries your other eligible accounts before it spends money on extra usage. For example, if two Claude accounts can serve the same model, Flywheel can keep the turn going on the second when the first hits its cap. You never retry by hand.
 
 - **Use quota before it expires.** When the provider reports reset times, Flywheel prefers the account whose included quota expires soonest.
 - **Decide what to pay for.** Subscription overage starts off. Approve prepaid or automatic billing per account and mode in Provider Settings. Authorized paid routes and configured API keys can serve when included quota cannot. On OpenRouter and OpenCode Go, you can also prefer eligible free routes where available.
@@ -64,7 +64,7 @@ For interactive Claude sign-in, Anthropic's Claude engine handles the login and 
 
 ## Unattended work and recovery
 
-Run the work on your machine or a server. You can close the terminal without stopping the job. Choose **Interrupt** to pause a turn or **Close chat** to close the chat. If Flywheel stops unexpectedly, you can pick up where you left off.
+Run the work on your machine or a server. You can close the terminal without stopping the job. Choose **Interrupt** to pause a turn or **Close chat** to close the chat. If Flywheel crashes or restarts, running work resumes on its own.
 
 If every eligible account runs out of quota, your chat can wait for the reset and continue automatically. During a planned update, Flywheel hands running commands and turns to the new release.
 
@@ -109,10 +109,11 @@ Set up a cloud server or a desktop at home, then open its projects from your com
 1. Run `flywheel remote machines setup` on your computer.
 2. Paste the SSH command you use to connect, such as `ssh ubuntu@203.0.113.7`.
 3. Name a repository, or press Enter to keep an existing project or skip this step.
+4. Answer the other questions. Enter means yes and `n` means no. Any other question says what Enter does.
 
 Over SSH, setup pairs the machine and installs the release you are running if needed. If you run a source or local build, Flywheel must already be installed on the other machine. Setup reuses an existing clone when it can, offers GitHub sign-in when needed, and asks before it runs the repository's mise and direnv setup. Without SSH, use the link from `flywheel remote pair` on the other machine. Setup shows you the project command to run there.
 
-To copy ignored `.env` and `.env.*` files, run setup from your clone of the same repository. Setup lists the files and the files they reference by absolute or home-relative path. Approve the list or press Enter to skip the copy. Setup uses SSH for private copies and adjusts paths for the remote machine.
+To copy ignored `.env` and `.env.*` files, run setup from your clone of the same repository. Setup lists the files and the files they reference by absolute or home-relative path. Press Enter to copy them, or type `n` to skip the copy. Setup uses SSH for private copies and adjusts paths for the remote machine.
 
 With a project, setup can send a profile. Over SSH it can also copy your MCP settings, skills, and memory without replacing existing files. Provider logins may need a new sign-in.
 

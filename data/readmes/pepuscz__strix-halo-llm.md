@@ -2,7 +2,33 @@
 
 ![Illustration of the BOSGAME M5 with two OCuLink-connected RX 7900 XTX cards, external USB4 SSD, and a floor-mounted GPU power supply](docs/strix-halo-frankenstein.png)
 
-Installable recipes, measured results and pinned sources for four models on a **BOSGAME M5 / Ryzen AI Max+ 395**, two of them with added RX 7900 XTX cards. Speeds are tokens per second: **decode** writes the answer, **prefill** reads the input; **quality** is how many of 10 coding and 20 maths tasks were solved.
+Installable recipes, measured results and pinned sources for six models on a **BOSGAME M5 / Ryzen AI Max+ 395**, three of them with added RX 7900 XTX cards. Speeds are tokens per second: **decode** writes the answer, **prefill** reads the input; **quality** is how many of 10 coding and 20 maths tasks were solved.
+
+## DeepSeek-V4.1-Flash-1214
+
+Runs on the M5 with two [RX 7900 XTX cards](#hardware) and serves one conversation at a time. **Maya DS4 HIP EXL3 2.9 bpw** runs [Mia-AiLab's EXL3 2.9 bpw quant](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) with inputs up to **1M tokens**; the Engram tables come from [the base model's](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) last two shards.
+
+<!-- ds1214-table -->
+| EXL3 2.9 bpw, first / second run | 2 × RX 7900 XTX |
+|---|---:|
+| Decode, short prompt | 31 / 48 |
+| Decode, 128K input | 24 / 55 |
+| Decode, real code (130K tokens) | 39 / 61 |
+| Prefill, 8K input | 359 / 472 |
+| Prefill, 128K input | 1,528 / 1,623 |
+| Prefill, real code (130K tokens) | 1,066 / 1,073 |
+| Longest input | 1M |
+| Model size, excluding Engram | 213 GB |
+| Perplexity (lower is better) | 7.10 |
+| Quality checks passed | 30/30 |
+| Ansible recipe | [recipe](ansible/releases/maya-ds4-exl3-1214-29-dual-xtx-1m.yml) |
+<!-- /ds1214-table -->
+
+The second run is the same request again after 60 s idle, with the experts it used moved into faster memory.
+
+![DeepSeek-V4.1-Flash-1214 EXL3 2.9 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-1214.svg)
+
+[Measurements and method](docs/BENCHMARKS.md#deepseek-v41-flash-1214)
 
 ## DeepSeek-V4.1-Flash-1017
 
@@ -46,6 +72,33 @@ EXL3 2.68 bpw and GSQ-RCO have their own recipes ([EXL3 2.68 bpw](ansible/releas
 ![DeepSeek-V4.1-Flash-1017 reading and answer-writing speeds, five quants on two RX 7900 XTX cards](docs/benchmark-deepseek-v41-quants.svg)
 
 [Measurements and method](docs/BENCHMARKS.md#deepseek-v41-flash-1017)
+
+## Mistral 5 Flash
+
+Runs on the M5 with two [RX 7900 XTX cards](#hardware) and serves one conversation at a time; other hardware layouts are not qualified for this model. **Maya HIP EXL3 3.0 bpw** runs [Mia-AiLab's EXL3 3.0 bpw quant](https://huggingface.co/Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-EXL3-3.0bpw) of NemoChonk-Flash-422B-A24B-Preview with inputs up to **1M tokens** and MTP drafting. With the 1M context allocated, about 29 GB of the weights stay on the USB4 SSD and are read as needed.
+
+<!-- flash-table -->
+| EXL3 3.0 bpw, first / second run | **2 × RX 7900 XTX** |
+|---|---:|
+| Decode, short prompt | 50 / 57 |
+| Decode, 128K input | 37 / 49 |
+| Decode, real code (126K tokens) | 37 / 46 |
+| Prefill, 8K input | 669 / 574 |
+| Prefill, 128K input | 803 / 810 |
+| Prefill, real code (126K tokens) | 819 / 834 |
+| Longest input | 1M |
+| Model size | 164 GB |
+| Quality checks passed | 30/30 |
+| Ansible recipe | [recipe](ansible/releases/maya-nemochonk-flash-exl3-dual-xtx-1m.yml) |
+<!-- /flash-table -->
+
+The second run is the same request again after 60 s idle, with the experts it used moved into faster memory.
+
+![Mistral 5 Flash EXL3 3.0 bpw reading and answer-writing speeds on two RX 7900 XTX cards](docs/benchmark-mistral-5-flash.svg)
+
+A 1,040,000-token prompt, run once, reads at 451 tok/s and decodes at 29.6 tok/s, all five phrases found. The short-prompt, 8K and 1M figures are the current recipe, with the indexer keys in 4 bits; the 128K and real-code rows were measured with 16-bit keys.
+
+[Measurements and method](docs/BENCHMARKS.md#mistral-5-flash)
 
 ## GLM-5.3-Flash
 
@@ -105,7 +158,7 @@ Needs only the M5.
 | [AXAGON EEM2-40G USB4 40 Gbps enclosure](https://www.alza.cz/axagon-eem2-40g-m-2-nvme-ssd-enclosure-usb-c-40gbps-armored-aluminum-d13390080.htm) | 1 | Holds the Samsung SSD |
 | Swissten USB 4.0 USB-C 240W 0.5 m cable | 1 | Connects the enclosure to the M5 |
 
-**GPU tuning used for the DeepSeek EXL3 measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. The recipe leaves the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
+**GPU tuning used for the DeepSeek EXL3 and Mistral 5 Flash measurements:** both cards at −100 mV, a 350 W power cap and their stock clock ceilings (2,920 MHz Sapphire, 2,890 MHz Gigabyte), with automatic GPU DPM and CPU boost off. The recipes leave the cards stock unless you set `strix_gpu_od_enabled: true` ([Operations](docs/OPERATIONS.md#optional-gpu-tuning)).
 
 ## Install
 
@@ -126,21 +179,23 @@ bin/strixctl verify
 
 | Model | Setup | `STRIX_SYSTEM` | Free disk needed |
 |---|---|---|---:|
+| DeepSeek-V4.1-Flash-1214 | **EXL3 2.9 bpw, two cards** | `maya-ds4-exl3-1214-29-dual-xtx` | ~478 GB |
 | DeepSeek-V4.1-Flash-1017 | **EXL3 2.25 bpw, two cards** | `maya-ds4-exl3-dual-xtx` | ~423 GB |
 | | EXL3 2.25 bpw, one card | `maya-ds4-exl3-single-xtx` | ~423 GB |
 | | EXL3 2.25 bpw, M5 alone | `maya-ds4-exl3-apu` | ~423 GB |
 | | EXL3 2.68 bpw, two cards | `maya-ds4-exl3-268-dual-xtx` | ~457 GB (~254 GB beside 2.25 bpw, [reusing its Engram file](docs/OPERATIONS.md#reuse-the-engram-file)) |
 | | GSQ-RCO IQ2_XS, two cards | `maya-ds4-gsq-dual-xtx` | ~335 GB |
+| Mistral 5 Flash | **EXL3 3.0 bpw, two cards** | `maya-nemochonk-flash-exl3-dual-xtx` | ~280 GB |
 | GLM-5.3-Flash | **Maya-M IQ2_S, two cards** | `maya-glm-dual-xtx` | ~240 GB |
 | Qwen3.8-Flash-Next | **Strata HIP UD-Q4_K_XL** (default when unset) | `strata-qwen-q4xl` | ~220 GB |
 | DeepSeek-V4-Flash-0731 | **Strix Halo llama.cpp Vulkan IQ3_XXS** | `vulkan-iq3xxs` | ~120 GB |
 | | Lucebox ROCm ROCmFPX | `rocm-rocmfpx` | ~120 GB |
 
-The installer verifies the hardware and artifacts, builds the runtime, and enables `strix-halo-inference.service` on `127.0.0.1:18109`.
+The installer verifies the hardware and artifacts, builds the runtime, and enables `strix-halo-inference.service` on `127.0.0.1:18109` (Mistral 5 Flash: `127.0.0.1:18111`).
 
 ## Host requirements and operations
 
-The host runs Ubuntu 26.04 LTS with swap and Secure Boot disabled and the BIOS/large-GTT settings in [HOST-PLATFORM.md](docs/HOST-PLATFORM.md). Kernels: `7.0.0-38-generic` for DeepSeek-V4.1 and GLM, `7.0.0-31-generic` for Qwen, `7.0.0-29-generic` for DeepSeek-V4-Flash-0731.
+The host runs Ubuntu 26.04 LTS with swap and Secure Boot disabled and the BIOS/large-GTT settings in [HOST-PLATFORM.md](docs/HOST-PLATFORM.md). Kernels: `7.0.0-38-generic` for DeepSeek-V4.1, Mistral 5 Flash and GLM, `7.0.0-31-generic` for Qwen, `7.0.0-29-generic` for DeepSeek-V4-Flash-0731.
 
 [OPERATIONS.md](docs/OPERATIONS.md) covers service controls and updates. [ARCHITECTURE.md](docs/ARCHITECTURE.md) describes runtime settings and limits. [SOURCES.md](docs/SOURCES.md) records upstream provenance.
 

@@ -146,12 +146,14 @@ command line and all tool output, where the normal view prints one summary line 
 | `/transcript` | print the whole conversation in detail: thinking, commands, edits, output |
 | `/export` | save the conversation as a Markdown file here (`/export html [path]` for a web page) |
 | `/status` | model, folder, session id, tokens used and how full the context is |
+| `/doctor` | checks the model, keys, sandbox, MCP servers, hooks and plugins, and says how to fix what is wrong |
 | `/plan` | plan mode on or off: Vesper reads and proposes a plan, and works after you approve it |
 | `/undo` | put files back to how they were before Vesper's last changes |
 | `/git` | the git safety net: `/git auto on` commits each turn's changes; `/git worktree` gives this chat its own copy |
 | `/rewind` | go back to before one of your messages to change it; can also put files back |
 | `/checkpoints` | the files each of your messages changed; `/checkpoints N` puts them back as they were before it |
 | `/compact` | replace the older part of the conversation with a summary to free context |
+| `/plugin` | Claude Code plugins: `/plugin search`, `/plugin install NAME`, `/plugin list` |
 | `/mcp` | MCP servers, their status and tools; `/mcp approve`, `/mcp restart` |
 | `/permissions` | list the commands and web sites that run without asking; remove one |
 | `/think` | how hard reasoning models think: `off`, `low`, `medium`, `high` |
@@ -326,6 +328,24 @@ A skill is a folder with a `SKILL.md` whose front matter has a `name` and a `des
 in `.vesper/skills/`, `.claude/skills/` or `.agents/skills/` of a project, or in
 `~/.vesper/skills/` and `~/.agents/skills/`. The model sees only each skill's name and
 description, and reads the file when a task calls for it, so many skills cost few tokens.
+
+### Plugins
+
+Vesper installs plugins made for Claude Code and uses them with any model, a local one included.
+The official marketplace has more than 300:
+
+```bash
+vesper plugin search database
+vesper plugin install superpowers
+vesper plugin marketplace add owner/repo     # any other marketplace, or a folder
+vesper plugin list                           # also: update, disable, enable, remove
+```
+
+The same commands work as `/plugin ...` in a conversation, and the desktop app has them in
+Settings, Plugins. A plugin's commands and skills run as `/plugin:name`, its hooks and MCP servers
+join yours. Hooks and MCP servers are programs, so Vesper lists them and asks before it installs a
+plugin that has any. Agents, language servers and output styles in a plugin are not used yet;
+install tells you when a plugin has some.
 
 ### MCP servers
 
@@ -590,6 +610,21 @@ when it wakes, without catching up on every missed run. On macOS and Linux one l
 (launchd, or a systemd user timer) checks every minute; it is added with the first recipe
 and removed with the last. Elsewhere, run `vesper schedule tick` every minute from the
 system's task scheduler.
+
+## When something does not work
+
+```bash
+vesper doctor          # or /doctor in a conversation
+vesper doctor --json   # for scripts; exits with 1 when something is broken
+```
+
+It looks at the version, settings files, model and key, command sandbox, git, browser, language
+servers, MCP servers, hooks, plugins and key bindings. Each problem comes with the command or file
+that fixes it. It changes nothing and never prints a key.
+
+**Ubuntu 23.10 and newer** block bubblewrap by default, so Vesper asks before each command in
+auto-edit mode instead of running it in the sandbox. `vesper doctor` prints the two commands that
+allow it.
 
 ## Sessions and logs
 

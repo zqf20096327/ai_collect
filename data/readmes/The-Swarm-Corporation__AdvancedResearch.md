@@ -1,7 +1,7 @@
 
 # Advanced Multi-Agent Research
 
-![Anthropic Multi-Agent Architecture](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2F1198befc0b33726c45692ac40f764022f4de1bf2-4584x2579.png&w=3840&q=75)
+![Anthropic Multi-Agent Architecture](img.png)
 
 
 [![PyPI version](https://img.shields.io/pypi/v/advanced-research?style=for-the-badge&logo=pypi&logoColor=white&color=3670A0)](https://pypi.org/project/advanced-research/)
@@ -12,6 +12,8 @@
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/EamjgSaEQf)
 
 An implementation of the orchestrator-worker pattern from Anthropic's ["How we built our multi-agent research system"](https://www.anthropic.com/research/multi-agent-research-system), built on the [Swarms framework](https://github.com/kyegomez/swarms) and [Exa](https://exa.ai) search. A lead researcher plans the query, parallel search subagents research each part with Exa, the lead writes the report and decides whether gaps need another round, and a citation agent checks every claim against the sources.
+
+**[Read the paper (PDF)](https://github.com/The-Swarm-Corporation/AdvancedResearch/blob/main/paper/advanced_research.pdf)**
 
 
 ## Installation
@@ -149,17 +151,19 @@ print(f"Available output formats: {available_formats}")
 
 ## Documentation
 
-For comprehensive API documentation, examples, and advanced usage:
+For the full reference, examples, and advanced usage:
 
-**[View Full API Documentation →](DOCS.md)**
+**[View Hosted API Documentation →](https://docs.swarms.ai/docs/documentation/capabilities/advanced-research)**
 
-| Task | Code | Documentation |
-|------|------|---------------|
-| **Basic Research** | `AdvancedResearch().run("query")` | [Basic Usage →](DOCS.md#basic-research-setup) |
-| **Export Results** | `AdvancedResearch(export_on=True)` | [Export Config →](DOCS.md#configuration-examples) |
-| **Batch Processing** | `system.batched_run([queries])` | [Batch Processing →](DOCS.md#batch-processing-setup) |
-| **Custom Models** | `AdvancedResearch(director_model_name="claude-sonnet-5")` | [Advanced Config →](DOCS.md#advanced-multi-loop-research) |
-| **Output Formats** | `AdvancedResearch(output_type="json")` | [Output Types →](DOCS.md#types-and-enums) |
+| Topic | What it covers | Documentation |
+|-------|----------------|---------------|
+| **API Key** | Get and set up a Swarms API key | [API Key Setup →](https://docs.swarms.ai/docs/documentation/getting-started/api-key-setup) |
+| **Start a Job** | `POST /v1/advanced-research/completions` and its request fields | [Start a Job →](https://docs.swarms.ai/docs/documentation/capabilities/advanced-research#start-a-job) |
+| **Streaming** | Receive the plan, report and citations as server-sent events | [Streaming →](https://docs.swarms.ai/docs/documentation/capabilities/advanced-research#streaming-sse) |
+| **Get the Result** | `GET /v1/advanced-research/completions/{job_id}` | [Fetch or Wait →](https://docs.swarms.ai/docs/documentation/capabilities/advanced-research#fetch-or-wait-for-the-result) |
+| **Python Example** | Start a job, wait for it and print the report | [Python Example →](https://docs.swarms.ai/docs/documentation/capabilities/advanced-research#python-example) |
+| **Past Jobs** | Look up a finished job by its id | [Job Lookup →](https://docs.swarms.ai/docs/documentation/capabilities/job_lookup) |
+
 
 ## Examples
 
@@ -286,9 +290,39 @@ This project is licensed under the MIT License. See the [LICENSE](https://github
 
 ## Citation
 
-If you use this work in your research, please cite both the original paper and this implementation:
+If you use this work in your research, please cite our [technical report](https://github.com/The-Swarm-Corporation/AdvancedResearch/blob/main/paper/advanced_research.pdf):
 
 ```bibtex
+@techreport{gomez2026advancedresearch,
+  title        = {Advanced Research: A Multi-Agent System for Cited Web Research},
+  author       = {Gomez, Kye and Peguero, Khalil and Grandhi, Shryuk and Dusty, Steve and More, Harshal and Leilion-Golovin, Felix},
+  institution  = {Swarms},
+  year         = {2026},
+  month        = dec,
+  type         = {Technical Report},
+  url          = {https://github.com/The-Swarm-Corporation/AdvancedResearch/blob/main/paper/advanced_research.pdf}
+}
+```
+
+To cite the software, the Swarms framework it runs on, or the Anthropic post that describes the original design:
+
+```bibtex
+@software{advancedresearch2025,
+  title        = {AdvancedResearch: An Open-Source Multi-Agent Research System},
+  author       = {Gomez, Kye and More, Harshal and {The Swarms Corporation}},
+  year         = {2025},
+  url          = {https://github.com/The-Swarm-Corporation/AdvancedResearch},
+  note         = {Open-source implementation of Anthropic's multi-agent research system on the Swarms framework and Exa}
+}
+
+@misc{SWARMS_2022,
+  title        = {{Swarms: Production-Grade Multi-Agent Infrastructure Platform}},
+  author       = {Kye Gomez and Pliny and Zack Bradshaw and Ilumn and Harshal and {the Swarms Community}},
+  year         = {2022},
+  howpublished = {\url{https://github.com/kyegomez/swarms}},
+  note         = {Documentation available at \url{https://docs.swarms.world}}
+}
+
 @misc{hadfield2025multiagent,
   title        = {How we built our multi-agent research system},
   author       = {Hadfield, Jeremy and Zhang, Barry and Lien, Kenneth and Scholz, Florian and Fox, Jeremy and Ford, Daniel},
@@ -298,21 +332,6 @@ If you use this work in your research, please cite both the original paper and t
   howpublished = {Anthropic Engineering Blog},
   url          = {https://www.anthropic.com/research/multi-agent-research-system},
   note         = {Describes Anthropic's orchestrator--worker multi-agent Research system}
-}
-
-@software{advancedresearch2025,
-  title        = {AdvancedResearch: An Open-Source Multi-Agent Research System},
-  author       = {Gomez, Kye and More, Harshal, The Swarms Corporation},
-  year         = {2025},
-  url          = {https://github.com/The-Swarm-Corporation/AdvancedResearch},
-  note         = {Open-source implementation of Anthropic's multi-agent research system on the Swarms framework and Exa}
-}
-
-@software{swarms_framework,
-  title        = {Swarms: An Open-Source Multi-Agent Framework},
-  author       = {Gomez, Kye},
-  year         = {2023},
-  url          = {https://github.com/kyegomez/swarms}
 }
 ```
 

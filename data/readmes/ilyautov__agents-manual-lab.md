@@ -1,16 +1,16 @@
 # Инженерия агентов
 
-<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
+<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
 
-**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/02-Agents.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
+**[Скачать книгу (PDF, 228 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/02-Agents.zip) · [Предисловие](book/Foreword.md)
 
-**Первое занятие на 15–20 минут.** Откройте «Выдать купон ещё раз?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
+**Первое занятие на 15–20 минут.** После предисловия «Что можно поручить агенту?» и короткого путеводителя откройте задачу о купоне на с. 1А. Запишите решение по сведениям на 11:02. На с. 1Б появятся новые записи. После сверки на с. 2 переходите к письму Анне на с. 3.
 
-**Лаборатория к главам.** Распакуйте `02-Agents.zip` целиком и откройте `START.html` в этой папке. Там же лежат задания для самостоятельной защиты.
+**Лаборатория к главам.** Распакуйте `02-Agents.zip` целиком и откройте `START.html`. Для общей выпускной работы трёх томов понадобятся материалы [предыдущего комплекта трилогии](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8).
 
 Анне вернули 1 990 ₽ за наушники и прислали отказ. В журнале стоит `done`. Какую проверку пропустила программа? В лаборатории запустите `npm run refund:continue` и сопоставьте письмо с квитанцией. В выпускной работе читатель отвечает за смену редакции Atlas. Инженер сдаёт программу на TypeScript, руководитель защищает решение о выпуске и передаёт дела следующему сотруднику. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-299-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.21-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-310-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.22-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -20,7 +20,7 @@
 
 [Что такое ИИ-агент](chapters/00-intro.md). От письма Анне к публикации в справочнике Atlas. Кто выбирает следующий шаг и где проверить, выполнило ли его приложение?
 
-Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция «Кадры Горо» · 2026.12.21
+Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция «Кадры Горо» · 2026.12.22
 
 ---
 
@@ -73,7 +73,7 @@
 Для офлайн-лаборатории нужен Node.js 24 с нативным запуском TypeScript. Она работает без сети и внешних пакетов. В опытах со случайностью задано начальное значение генератора, поэтому результаты можно повторить.
 
 ```bash
-npm test               # 299 тестов для лаборатории и книги
+npm test               # 310 тестов для лаборатории и книги
 npm run eval:ranking    # первое место, расхождения и тест Макнемара
 npm run refund:continue # проверить письмо клиенту после повторной подачи заявки
 npm run polka:shifts   # сравнить расходы и ручную очередь двух смен

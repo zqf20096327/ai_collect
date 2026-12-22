@@ -44,6 +44,7 @@
 - **[Dondo](https://www.dondo.com/)** — 从现有图片生成棚拍和生活场景商品图草稿，同时提供商品 SEO 和 AI 搜索准备度检查。商家先审核草稿，再发布或导出；可用选项因平台而异。
 - **[Imagera](https://imagera.ai/image/product-photography)** — 上传一张商品图，生成棚拍、生活场景、海报和平台主图，并保持商品外观一致；同一商品还可做成带货短视频，付费订阅制。
 - **[白底工坊](https://aishushu.com/tu)** — 上传一张商品照片，生成一套 3 张图：1 张白底图 + 2 张同一商品的生活场景图，按积分预付、用微信扫码付款；生成图可能与实物不完全一致，上架前需自行核对。
+- **[Image2-6.app](https://image2-6.app/)** — 基于 OpenAI GPT Image 2.6 的 AI 生图与商品图编辑工作台，支持多张参考图编辑、替换背景并保持标签文字清晰，另提供免登录的本地图片小工具；生成结果上架前建议人工核对细节。
 
 ## 场景图与背景替换
 
@@ -88,6 +89,7 @@
 - **[Nolyn](https://www.nolyn.ai/ai-product-video-generator)** — 将商品照片与选定的 TikTok 参考视频结合，生成用于展示该商品的短视频广告。
 - **[Magic Hour](https://magichour.ai/products/image-to-video)** — 浏览器端 AI 图生视频与视觉内容创作平台，可将商品静图转为带货短视频，支持口型同步、换脸与图片编辑，并提供 REST API 与 SDK 用于批量流程；按点数计费，侧重媒体生成而非直接抓取电商商品链接。
 - **[SpokesX](https://www.spokesx.com/)** — 面向品牌与出海团队的 AI 口播及营销短视频工作台：按品牌空间管理商品资料、素材库与可复用 AI 口播演员，支持脚本驱动口播视频和提示词图生视频创作（集成 Seedance、Veo、Nano Banana 等模型），每次生成前显示所需积分并提供发布前人工审阅与本地无水印 MP4 导出；视频生成按订阅积分计费（无免费生成档，另附免登录网页端脚本计时、竖版安全区及披露合规自检工具），侧重基于既有品牌素材与脚本成片，不直接抓取电商平台商品链接，也不会自动核验营销声明。
+- **[Everygen](https://everygen.ai/ai-ugc-ads)** — 上传商品图或粘贴商品链接,选一位 AI 数字人,生成手持商品口播的 9:16 UGC 风格带货广告;也可通过 MCP 服务器在 Claude 和 ChatGPT 中使用。付费使用。
 
 ## 基础图片处理
 
@@ -108,6 +110,7 @@
 - **[Canva 可画](https://www.canva.cn/)** — 全球化设计平台,AI 能力持续集成,模板生态最大。
 - **[美间 AI](https://www.meijian.com/)** — 侧重家居软装场景的设计工具。
 - **[Nor Canvas](https://norcanvas.com/)** — 托管的 AI 无限画布工作台，可在同一画布上生成并组合图片、文本和短视频；面向通用创作，不是电商专用套图工具。
+- **[Ace Data Cloud Studio](https://studio.acedata.cloud/)** — 通用多模态 AI 创作与白牌分站工作台，支持编辑参考图、制作视觉素材和配置品牌试用入口，面向通用创作和客户试用，专用电商场景图需要另行编排；[商品图实操说明](https://docs.acedata.cloud/zh-Hans/use-cases/branded-ai-business-guide)。
 
 ## 云厂商 API 与开发者方案
 

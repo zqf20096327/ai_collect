@@ -2,7 +2,7 @@
 
 Tell your AI what you need printed. Watch the part take shape live. Print it.
 
-nurb turns the AI you already pay for into a CAD partner for 3D printing. You describe the part in plain words, the AI models it, and every version is measured against print physics and shown to you in a live viewer. You judge, drag sliders, click `3mf`, print.
+nurb turns the AI you already pay for into a CAD partner for 3D printing. You describe the part in plain words, the AI models it, and every version is measured against print physics and shown to you in a live viewer. You judge, change a size if you like, click `3mf`, print.
 
 <img width="1600" height="1000" alt="The nurb app: a floppy drive phone stand built as an assembly of two parts, with SAVE added to the disk label from the conversation" src="https://raw.githubusercontent.com/Shpigford/nurb/main/.github/app.png" />
 
@@ -16,7 +16,7 @@ Then say something like:
 
 > Make an adapter that connects my shop vac hose to the dust port on my table saw
 
-The part appears while you read the reply. When it looks right: drag the sliders if you want, click `3mf`, print.
+The part appears while you read the reply. When it looks right: change a size if you want, click `3mf`, print.
 
 ## On your iPhone and iPad
 
@@ -38,7 +38,7 @@ The chat inside the app runs the agent you already have: Claude Code, Codex, Ant
 
 **A live view of every change.** Every edit updates the viewer without moving your camera. Orbit it and watch it evolve as you talk, and a build that fails leaves the last good version on screen.
 
-**Sliders for every dimension.** Each parameter of the part gets a slider, words on the part get a text box, and choices like a font get a picker. Drag or type until it looks right, click `Save as default`, and the change is saved where the AI sees it too.
+**Every dimension is yours to change.** Set any count, option or size of the part by hand. Words on the part get a text box, and choices like a font get a picker. Change them until it looks right, click `Save as default`, and the change is saved where the AI sees it too.
 
 **Point at it, name it.** Click **Point at the part**, then a spot on the model, and that spot goes into your message, so "make this thicker" means exactly there. **Label a spot** gives a place a lasting name like "hinge pin" or "cable exit", and the label says so if a change moves the surface out from under it.
 
@@ -48,7 +48,7 @@ The chat inside the app runs the agent you already have: Claude Code, Codex, Ant
 
 **Fit tests before long prints.** Before your AI calls a part that takes over an hour to print ready, it makes a small test piece of just the spots that have to fit. The long part shows **Fit not tested** until you print the test and answer **Did it fit?**, and **Too loose** or **Too tight** tells your AI what to change. When the fit is a gap, the test can print it at a few sizes side by side, each labeled, so you answer **Which one fit?** and nurb keeps that number. The next project on the same printer and material is offered it as its starting point.
 
-**Fill the plate with copies.** Open the menu beside a part's Download button and pick **Print several copies**, or use **Fill with one part** on a project's print plate. nurb turns and nests as many as it can find room for on your printer's bed, or lays out the number you type. The count climbs as it searches, and you can stop at any point. Change the part and the plate fills again. The download keeps every copy where you see it, and your slicer gives the print time for the whole plate and for each copy.
+**Fill the plate with copies.** Pick **Print several copies** by a part's Download button, or use **Fill with one part** on a project's print plate. nurb turns and nests as many as it can find room for on your printer's bed, or lays out the number you type. The count climbs as it searches, and you can stop at any point. Change the part and the plate fills again. The download keeps every copy where you see it, and your slicer gives the print time for the whole plate and for each copy.
 
 **Projects and the print plate.** Parts that belong together, like bins and the rail they hang on, live in one project with one tab. Each part has its own chat, and the pieces of an assembly share a chat. Use the project chat on Overview for changes across the set. The overview shows every part and what printing one of each takes. The print plate lays the set out in rows on your printer's bed: set how many of each, leave one off, or ask your AI to set it up. A set too big for one bed splits across plates, one 3MF each, and Bambu Studio or OrcaSlicer can take the whole set and pack it onto their own plates.
 
@@ -110,7 +110,7 @@ AIs forget everything between sessions, so each part keeps its own history: ever
 
 ## How parts are described
 
-You never have to read this, but for the curious: a part is a small Python function the AI writes, and its keyword defaults are the parameters. That one line is where the viewer's sliders and the tests both come from.
+You never have to read this, but for the curious: a part is a small Python function the AI writes, and its keyword defaults are the parameters. That one line is where the viewer's controls and the tests both come from.
 
 ```python
 from nurb import *

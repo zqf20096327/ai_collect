@@ -11,7 +11,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Install | `go get github.com/axisvela/praxo-core-go/v2` |
 | Current version | `v2.22.0` |
 | Registry publication | published |
-| Publication status | published v2.20.0; source tag go/v2.22.0; portable configuration |
+| Publication status | published v2.22.0; source tag go/v2.22.0; portable configuration |
 | Canonical source tag | [`go/v2.22.0`](https://github.com/axisvela/praxo-core/tree/go/v2.22.0) |
 | Tier | Core (reference) |
 | Contract | `SPEC_VERSION` `0.3.0` |
@@ -54,7 +54,7 @@ Runnable examples live under [`examples`](examples).
 | Example | What it shows |
 | --- | --- |
 | [checkpoint](examples/checkpoint) | This example shows the product-owned checkpoint boundary: |
-| [consumer-go](examples/consumer-go) | This module installs published Core `2.20.0`, without local replacements or optional adapters. It is the current-package starter, separate from the historical `2.5.0` compatibility baseline in `tests/consumer`. |
+| [consumer-go](examples/consumer-go) | This module installs published Core `2.22.0`, without local replacements or optional adapters. It is the current-package starter, separate from the historical `2.5.0` compatibility baseline in `tests/consumer`. |
 | [echo](examples/echo) |  |
 | [ecosystem](examples/ecosystem) | These adapters show how AxisVela components plug into PRAXO-CORE's interfaces. Each adapter accepts a callback, so product code can supply its own client without adding product dependencies to the framework. These skeletons intentionally do not import ecosystem SDKs. For a real Core-backed adapter, see [`../ecosystem-sdk`](https://github.com/axisvela/praxo-core/blob/main/language/go/examples/ecosystem-sdk) (NOETIVELA). |
 | [ecosystem-sdk](examples/ecosystem-sdk) | This is a separate example module that uses real AxisVela SDKs instead of the callback skeletons in [`../ecosystem`](https://github.com/axisvela/praxo-core/blob/main/language/go/examples/ecosystem). |

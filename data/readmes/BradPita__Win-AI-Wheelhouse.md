@@ -10,7 +10,7 @@
     面向 Windows 平台的 AI 预编译 Python 轮子合集
     <br />
     <br />
-    <strong>⏱️ 最后自动更新（UTC）：<!-- START_LAST_UPDATED -->2026-12-21T06:38:32.752216+00:00<!-- END_LAST_UPDATED --></strong>
+    <strong>⏱️ 最后自动更新（UTC）：<!-- START_LAST_UPDATED -->2026-12-22T07:10:37.545821+00:00<!-- END_LAST_UPDATED --></strong>
   </p>
 </div>
 
@@ -310,6 +310,8 @@ PyTorch 官方音频处理库，提供音频 I/O、转换和特征提取等功�
 | `2.8.3` | `3.13` | `2.14` | `13.2` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.10.2/flash_attn-2.8.3%2Bcu132torch2.14-cp313-cp313-win_amd64.whl) |
 | `2.8.3` | `3.13` | `2.15` | `13.2` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.6.0/flash_attn-2.8.3%2Bcu132torch2.15-cp313-cp313-win_amd64.whl) |
 | `2.8.3` | `3.13` | `2.15` | `13.4` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.6.1/flash_attn-2.8.3%2Bcu134torch2.15-cp313-cp313-win_amd64.whl) |
+| `2.8.3` | `3.13` | `2.16` | `13.4` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn-2.8.3%2Bcu134torch2.16-cp313-cp313-win_amd64.whl) |
+| `2.8.3` | `3.13` | `2.16` | `13.5` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn-2.8.3%2Bcu135torch2.16-cp313-cp313-win_amd64.whl) |
 | `2.8.3` | `3.14` | `2.13` | `12.6` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.9.52/flash_attn-2.8.3%2Bcu126torch2.13-cp314-cp314-win_amd64.whl) |
 | `2.8.3` | `3.14` | `2.13` | `13.0` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.9.52/flash_attn-2.8.3%2Bcu130torch2.13-cp314-cp314-win_amd64.whl) |
 | `2.8.3` | `3.14` | `2.13` | `13.2` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.9.52/flash_attn-2.8.3%2Bcu132torch2.13-cp314-cp314-win_amd64.whl) |
@@ -318,6 +320,7 @@ PyTorch 官方音频处理库，提供音频 I/O、转换和特征提取等功�
 | `2.8.3` | `3.14` | `2.14` | `13.2` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.10.2/flash_attn-2.8.3%2Bcu132torch2.14-cp314-cp314-win_amd64.whl) |
 | `2.8.3` | `3.14` | `2.15` | `13.2` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.6.0/flash_attn-2.8.3%2Bcu132torch2.15-cp314-cp314-win_amd64.whl) |
 | `2.8.3` | `3.14` | `2.15` | `13.4` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.6.1/flash_attn-2.8.3%2Bcu134torch2.15-cp314-cp314-win_amd64.whl) |
+| `2.8.3` | `3.14` | `2.16` | `13.4` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn-2.8.3%2Bcu134torch2.16-cp314-cp314-win_amd64.whl) |
 | `2.8.3` | `3.15` | `2.15` | `13.2` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.6.0/flash_attn-2.8.3%2Bcu132torch2.15-cp315-cp315-win_amd64.whl) |
 | `2.8.3` | `3.15` | `2.15` | `13.4` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.6.1/flash_attn-2.8.3%2Bcu134torch2.15-cp315-cp315-win_amd64.whl) |
 | `2.8.3` | `3.15` | `2.16` | `13.4` | — | mjun0812 | [Link](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn-2.8.3%2Bcu134torch2.16-cp315-cp315-win_amd64.whl) |
@@ -762,8 +765,4 @@ MIT 开发的 Transformer 推理加速库，专注于提升解码速度和吞吐
 | `0.3.0` | `3.10` | `2.7` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.7-cp310-cp310-win_amd64.whl) |
 | `0.3.0` | `3.10` | `2.8` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.8-cp310-cp310-win_amd64.whl) |
 | `0.3.0` | `3.11` | `2.5` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.5-cp311-cp311-win_amd64.whl) |
-| `0.3.0` | `3.11` | `2.6` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.6-cp311-cp311-win_amd64.whl) |
-| `0.3.0` | `3.11` | `2.7` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.7-cp311-cp311-win_amd64.whl) |
-| `0.3.0` | `3.11` | `2.8` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.8-cp311-cp311-win_amd64.whl) |
-| `0.3.0` | `3.12` | `2.5` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download/v0.3.0/nunchaku-0.3.0%2Btorch2.5-cp312-cp312-win_amd64.whl) |
-| `0.3.0` | `3.12` | `2.6` | nunchaku-tech | [Link]
+| `0.3.0` | `3.11` | `2.6` | nunchaku-tech | [Link](https://github.com/nunchux-ai/nunchaku/releases/download

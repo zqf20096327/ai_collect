@@ -38,6 +38,9 @@ Pick **one** of these three ways to run the workshop. Each step below shows the 
 - macOS and Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
+> [!IMPORTANT]
+> Already have uv? Make sure it is recent: it must be version 0.13.9 or newer to find Python 3.15. Check with `uv --version`, and update with `uv self update` (or `brew upgrade uv` if you installed it with Homebrew).
+
 Then install the packages once:
 
 ```bash
@@ -50,7 +53,7 @@ uv sync
 cp .env.example .env
 ```
 
-Each step below gives you an environment variable. Put it in `.env`, or in a Codespace add it as a secret (when it asks, or in your Codespaces settings).
+Each step below gives you environment variables. Put them in `.env`, or in a Codespace add them as secrets (when it asks, or in your Codespaces settings).
 
 ### 1. OpenAI API key
 
@@ -62,7 +65,40 @@ The agent finds places and the weather through Google's own [Google Maps MCP ser
 
 ### 3. Redis Agent Memory
 
-Follow [Set up Redis Agent Memory](docs/redis-agent-memory-setup.md). It takes you through creating the service, and gives you `REDIS_URL`, `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID` and `IRIS_AGENT_MEMORY_API_KEY`.
+The agent keeps everything it remembers in a Redis Agent Memory service, which lives on a Redis database in Redis Cloud. Set them up in one of two ways.
+
+#### Option 1: Set up Redis Agent Memory automatically
+
+1. In the [Redis Cloud console](https://cloud.redis.io/), open **Access Management → API Keys**. Copy the **API account key**, and create an **API user key** (it is shown only once). Put them in your `.env`, or in a Codespace add them as secrets:
+
+   ```text
+   REDIS_API_ACCOUNT_KEY=your_api_account_key
+   REDIS_API_USER_KEY=your_api_user_key
+   ```
+2. Create a database by following [Set up a Redis database](docs/setup/redis-database-setup.md), and copy its `REDIS_URL` into your `.env`. Then run the script with the ID of your database (it is on the database page):
+
+   ```bash
+   uv run python scripts/create_agent_memory.py --database-id <database-id>
+   ```
+
+   **With Docker:**
+
+   ```bash
+   docker compose run --rm app python scripts/create_agent_memory.py --database-id <database-id>
+   ```
+
+   Have an Essentials subscription and want the script to create the database too? Skip the database guide and pass `--subscription-id <subscription-id>` instead. Add `--dry-run` to see what it would do without sending anything. All the scripts are described in [docs/scripts.md](docs/scripts.md).
+
+This creates the Agent Memory service with the settings in the manual guide, adds the `traveler_preference` memory type, and fills in `REDIS_URL` (when it created the database), `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID` and `IRIS_AGENT_MEMORY_API_KEY` in your `.env`.
+
+#### Option 2: Manual setup via Redis Cloud Console
+
+Follow the guides. Each one adds its own values to your `.env`:
+
+| What | What it is for | Values it adds to `.env` | Set up by hand |
+|---|---|---|---|
+| Redis database | Holds the semantic cache, and the service's data | `REDIS_URL` | [Guide](docs/setup/redis-database-setup.md) |
+| Agent Memory | Remembers the conversation and what each traveler likes | `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, `IRIS_AGENT_MEMORY_API_KEY` | [Guide](docs/setup/redis-agent-memory-setup.md) |
 
 ### 4. Check it
 
@@ -80,7 +116,7 @@ It tests your memory service, OpenAI and Google Maps, and says what is missing o
 
 ## Run the application
 
-### Start the app (with Docker)
+### Option #1: Start the app (with Docker)
 
 ```bash
 docker compose up --build
@@ -88,7 +124,9 @@ docker compose up --build
 
 Open http://localhost:3000 and type a name to log in. The name is the traveler's ID, so what the agent learns about you is kept under it.
 
-### Start the app (with uv, on your machine or in a Codespace)
+### Option #2: Start the app with uv
+
+Run this on your machine or in a Codespace:
 
 ```bash
 uv run uvicorn backend.main:app --port 3000 --reload      # restarts when you save a file
@@ -110,7 +148,11 @@ docker compose exec app ./solve run --port 5010
 
 Open http://localhost:5010 (in a Codespace, open port 5010).
 
-### Seed some travelers (optional)
+## Seed some sample data
+
+### The users
+
+Run the following to create sample data for a few users: 
 
 ```bash
 uv run python scripts/seed_agent_memory.py
@@ -121,8 +163,7 @@ With Docker:
 ```bash
 docker compose run --rm app python scripts/seed_agent_memory.py
 ```
-
-This gives three travelers (ashwin, bhavana and kyle) some memories already, so there is something to find in exercises 4 and 5. Log in with one of those names to use them. Add `--reset` to delete their memories and start them over.
+This will give three sample travelers (ashwin, bhavana and kyle) some memories already, so there is something to find in exercises 4 and 5. Pick one of them on the login page to use them. Add `--reset` to delete their memories and start them over.
 
 ### Seed the semantic cache (for exercise 6)
 
@@ -136,7 +177,9 @@ With Docker:
 docker compose run --rm app python scripts/seed_semantic_cache.py
 ```
 
-This fills the cache with answers to 15 questions about popular places (Goa, Bali, Paris, New York and more), each with its place cards, so there is something to find in exercise 6. It uses the database from your `REDIS_URL`. It is safe to run again: it empties the cache first, including any answer the cache kept by itself in exercise 7, then adds these answers.
+This fills the cache with answers to 15 questions about popular places (Goa, Bali, Paris, New York and more), each with its place cards, so there is something to find in exercise 6. It uses the database from your `REDIS_URL`.
+
+It is safe to run again: it empties the cache first, including any answer the cache kept by itself in exercise 7, then adds these answers.
 
 ## Workshop instructions
 
@@ -161,57 +204,63 @@ Right-click an exercise file and choose **Open With → Notebook**. When it asks
 
 #### Part 1: Agent memory
 
-| Exercise | What to do | Relevant files |
-|---|---|---|
-| 1. See what no memory looks like | Run the app and watch it forget | none |
-| 2. Working memory | Remember the conversation so far | [`session_memory.py`](backend/modules/ai/agent_memory/session_memory.py), [`index.py`](backend/modules/ai/agent_workflow/index.py) |
-| 3. Storing long-term memory | Let the model save a lasting fact | [`long_term_memory.py`](backend/modules/ai/agent_memory/long_term_memory.py), [`memory_tools.py`](backend/modules/ai/agent_workflow/tools/memory_tools.py) |
-| 4. Retrieving long-term memory (the model decides) | Let the model search what it saved | [`long_term_memory.py`](backend/modules/ai/agent_memory/long_term_memory.py), [`memory_tools.py`](backend/modules/ai/agent_workflow/tools/memory_tools.py) |
-| 5. Retrieving long-term memory (the code decides) | Look up memories before the agent runs | [`nodes.py`](backend/modules/ai/agent_workflow/nodes.py) |
+| Exercise | What to do |
+|---|---|
+| 1. See what no memory looks like | Run the app and watch it forget |
+| 2. Working memory | Remember the conversation so far |
+| 3. Storing long-term memory | Let the model save a lasting fact |
+| 4. Retrieving long-term memory (the model decides) | Let the model search what it saved |
+| 5. Retrieving long-term memory (the code decides) | Look up memories before the agent runs |
 
 #### Part 2: Semantic cache
 
-| Exercise | What to do | Relevant files |
-|---|---|---|
-| 6. Semantic caching: check the cache | Find a stored answer for a question with a similar meaning, and skip the agent on a match | [`public_cache.py`](backend/modules/ai/semantic_cache/public_cache.py), [`nodes.py`](backend/modules/ai/agent_workflow/nodes.py) |
-| 7. Semantic caching: store in the cache | Keep answers that are worth reusing, so similar questions find them | [`public_cache.py`](backend/modules/ai/semantic_cache/public_cache.py), [`nodes.py`](backend/modules/ai/agent_workflow/nodes.py) |
+| Exercise | What to do |
+|---|---|
+| 6. Semantic caching: check the cache | Find a stored answer for a question with a similar meaning, and skip the agent on a match |
+| 7. Semantic caching: store in the cache | Keep answers that are worth reusing, so similar questions find them |
 
 ### Exercises
 
 Where to write: look for `# TODO` in the files.
 
-Stuck? You have two ways to get the solution:
+> [!TIP]
+> Stuck? You have two ways to get the solution:
+>
+> - **Copy it from the file.** Under each step there is a collapsed **Show solution** block with the finished code. Open it and copy what you need. It shows when you open the file as a notebook in JupyterLab, or in VS Code's notebook view.
+> - **Run `./solve`.** Each step gives a `./solve` command. It saves your version of the files in `.solve-backup/`, then copies the finished code over them. A solution includes what the earlier steps in the same file did, so run them in order if you skip one. `./solve all` runs every step. On Windows, run it as `python solve 2a`. With Docker, run it as `docker compose run --rm app ./solve 2a`.
 
-- **Copy it from the file.** Under each step there is a collapsed **Show solution** block with the finished code. Open it and copy what you need. It shows when you open the file as a notebook in JupyterLab, or in VS Code's notebook view.
-- **Run `./solve`.** Each step gives a `./solve` command. It saves your version of the files in `.solve-backup/`, then copies the finished code over them. A solution includes what the earlier steps in the same file did, so run them in order if you skip one. `./solve all` runs every step. On Windows, run it as `python solve 2a`. With Docker, run it as `docker compose run --rm app ./solve 2a`.
-
-#### Exercise 1: see what no memory looks like
+#### Exercise 1: See what no memory looks like
 
 Nothing to write. Run the app and ask for a 3-day food trip in Tokyo, then say your budget is mid-range and ask for a plan. Then press **New session** and ask "can you adjust it for a family of four?". The assistant has no idea what you mean. Without memory, every conversation starts from nothing.
 
 ---
 
-#### Exercise 2: working memory
+#### Exercise 2: Working/Session Memory
 
 Make the agent remember the conversation so far.
 
-1. **Step A.** Add each message to the session in Redis Agent Memory, and read the session back.
+**Step A.** Write two functions. One saves a message to the session in Redis Agent Memory, whether it's from the traveler, or the response from the assistant. The other fetches the conversation for that session: the earlier messages from both the traveler and the assistant, in order, plus a summary of the older ones.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_memory/session_memory.py"><code>session_memory.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 2a</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 2a</code></td></tr>
+</table>
 
-   - `./solve 2a`
-   - With Docker: `docker compose run --rm app ./solve 2a`
-2. **Step B.** Before each model call, put the conversation so far into the prompt. Ask "which city did I just ask about?" to try it. Then change how much of it the model gets, and watch what it forgets.
+**Step B.** Load the conversation before the agent runs, and save the turn after it. Ask "which city did I just ask about?" to try it. Then change how many of the latest messages the model gets (`MAX_MESSAGES_IN_PROMPT`), and watch what it forgets.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_workflow/index.py"><code>index.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 2b</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 2b</code></td></tr>
+</table>
 
-   - `./solve 2b`
-   - With Docker: `docker compose run --rm app ./solve 2b`
+Apply all steps in this exercise:
 
-Full solution:
-
-- `./solve 2`
-- With Docker: `docker compose run --rm app ./solve 2`
+<table>
+  <tr><th align="left">On local</th><td><code>./solve 2</code></td></tr>
+  <tr><th align="left">With Docker</th><td><code>docker compose run --rm app ./solve 2</code></td></tr>
+</table>
 
 ---
 
@@ -219,23 +268,28 @@ Full solution:
 
 Make a lasting fact outlive the conversation.
 
-1. **Step A.** Create a long-term memory with its text, its owner (the traveler), a type (semantic for a preference, episodic for something that happened) and topics.
+**Step A.** Create a long-term memory with its text, its owner (the traveler), a type (semantic for a preference, episodic for something that happened) and topics.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_memory/long_term_memory.py"><code>long_term_memory.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 3a</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 3a</code></td></tr>
+</table>
 
-   - `./solve 3a`
-   - With Docker: `docker compose run --rm app ./solve 3a`
-2. **Step B.** Write the `save_memory` tool and give it to the agent, by adding it to the `memory_tools` list at the bottom of its file. Say "I'm vegetarian", then open the **Memory** tab.
+**Step B.** Write the `save_memory` tool and give it to the agent, by adding it to the `memory_tools` list at the bottom of its file. Say "I'm vegetarian", then open the **Memory** tab.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_workflow/tools/memory_tools.py"><code>memory_tools.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 3b</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 3b</code></td></tr>
+</table>
 
-   - `./solve 3b`
-   - With Docker: `docker compose run --rm app ./solve 3b`
+Apply all steps in this exercise:
 
-Full solution:
-
-- `./solve 3`
-- With Docker: `docker compose run --rm app ./solve 3`
+<table>
+  <tr><th align="left">On local</th><td><code>./solve 3</code></td></tr>
+  <tr><th align="left">With Docker</th><td><code>docker compose run --rm app ./solve 3</code></td></tr>
+</table>
 
 The service also reads each conversation and extracts memories on its own, about 5 minutes after the turn. `save_memory` writes straight away, and the model chooses what to keep.
 
@@ -245,23 +299,28 @@ The service also reads each conversation and extracts memories on its own, about
 
 Let the model look up what it saved.
 
-1. **Step A.** Search a traveler's long-term memories by meaning, only their own, with an optional memory type.
+**Step A.** Search a traveler's long-term memories by meaning, only their own, with an optional memory type.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_memory/long_term_memory.py"><code>long_term_memory.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 4a</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 4a</code></td></tr>
+</table>
 
-   - `./solve 4a`
-   - With Docker: `docker compose run --rm app ./solve 4a`
-2. **Step B.** Write the `search_memories` tool and add it to the `memory_tools` list. Start a new session and ask for something in different words, such as "any food restrictions I should remember?". The search is by meaning, not by keyword.
+**Step B.** Write the `search_memories` tool and add it to the `memory_tools` list. Start a new session and ask for something in different words, such as "any food restrictions I should remember?". The search is by meaning, not by keyword.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_workflow/tools/memory_tools.py"><code>memory_tools.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 4b</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 4b</code></td></tr>
+</table>
 
-   - `./solve 4b`
-   - With Docker: `docker compose run --rm app ./solve 4b`
+Apply all steps in this exercise:
 
-Full solution:
-
-- `./solve 4`
-- With Docker: `docker compose run --rm app ./solve 4`
+<table>
+  <tr><th align="left">On local</th><td><code>./solve 4</code></td></tr>
+  <tr><th align="left">With Docker</th><td><code>docker compose run --rm app ./solve 4</code></td></tr>
+</table>
 
 ---
 
@@ -272,10 +331,11 @@ Instead of waiting for the model to ask, look up memories before the agent runs,
 - Write `retrieve_memories` in `nodes.py`, which searches for what the traveler just said.
 - Log in as `ashwin`, say "hey", and see what the agent already knows. Then try logging in as your own user.
 
-Full solution:
-
-- `./solve 5`
-- With Docker: `docker compose run --rm app ./solve 5`
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_workflow/nodes.py"><code>nodes.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 5</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 5</code></td></tr>
+</table>
 
 ---
 
@@ -283,29 +343,36 @@ Full solution:
 
 A question that was already answered does not need the agent again. Check the cache first, and if a similar question is in it, return that answer straight away. The cache is stored in the Redis database from your `REDIS_URL`, and the app accesses it through RedisVL's [semantic cache](https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/llmcache/?utm_source=devrel&utm_medium=workshop). It compares the meaning of questions, not their words.
 
-1. **Seed the cache.** Fill the cache with answers to 15 questions about popular places (Goa, Bali, Paris, New York and more), the way the traveler memories were seeded. Each answer comes with its place cards:
+**Seed the cache.** Fill the cache with answers to 15 questions about popular places (Goa, Bali, Paris, New York and more), the way the traveler memories were seeded. Each answer comes with its place cards:
 
-   ```bash
-   uv run python scripts/seed_semantic_cache.py
-   ```
+```bash
+uv run python scripts/seed_semantic_cache.py
+```
 
-   With Docker: `docker compose run --rm app python scripts/seed_semantic_cache.py`
-2. **Step A.** Look a question up in the cache, so that a question with a similar meaning finds the stored answer and its cards.
+With Docker: `docker compose run --rm app python scripts/seed_semantic_cache.py`
 
-   Skip ahead with the solution:
+**Step A.** Look a question up in the cache, so that a question with a similar meaning finds the stored answer and its cards.
 
-   - `./solve 6a`
-   - With Docker: `docker compose run --rm app ./solve 6a`
-3. **Step B.** Write `check_cache` in `nodes.py`. On a hit the graph ends there, and on a miss it goes on to the agent. Start a new session and ask "What should I see in Paris?".
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/semantic_cache/public_cache.py"><code>public_cache.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 6a</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 6a</code></td></tr>
+</table>
 
-   - `./solve 6b`
-   - With Docker: `docker compose run --rm app ./solve 6b`
+**Step B.** Write `check_cache` in `nodes.py`. On a hit the graph ends there, and on a miss it goes on to the agent. Start a new session and ask "What should I see in Paris?".
 
-Full solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_workflow/nodes.py"><code>nodes.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 6b</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 6b</code></td></tr>
+</table>
 
-- `./solve 6`
-- With Docker: `docker compose run --rm app ./solve 6`
+Apply all steps in this exercise:
+
+<table>
+  <tr><th align="left">On local</th><td><code>./solve 6</code></td></tr>
+  <tr><th align="left">With Docker</th><td><code>docker compose run --rm app ./solve 6</code></td></tr>
+</table>
 
 ---
 
@@ -313,25 +380,30 @@ Full solution:
 
 Let the cache fill itself. After the agent answers, keep the question and its answer to be reused for others.
 
-1. **Step A.** Store a question together with its answer in the cache.
+**Step A.** Store a question together with its answer in the cache.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/semantic_cache/public_cache.py"><code>public_cache.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 7a</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 7a</code></td></tr>
+</table>
 
-   - `./solve 7a`
-   - With Docker: `docker compose run --rm app ./solve 7a`
-2. **Step B.** Write `store_in_cache` in `nodes.py`. Ask something you haven't asked before, then ask it again: the second answer comes from the cache.
+**Step B.** Write `store_in_cache` in `nodes.py`. Ask something you haven't asked before, then ask it again: the second answer comes from the cache.
 
-   An answer with the weather, one written with a traveler's memories, one without places, or follow-up questions such as "and the second one?" are left out.
+An answer with the weather, one written with a traveler's memories, one without places, or follow-up questions such as "and the second one?" are left out.
 
-   Skip ahead with the solution:
+<table>
+  <tr><th align="left">Relevant files</th><td><a href="backend/modules/ai/agent_workflow/nodes.py"><code>nodes.py</code></a></td></tr>
+  <tr><th align="left">Apply the solution</th><td><code>./solve 7b</code></td></tr>
+  <tr><th align="left">Apply the solution (Docker)</th><td><code>docker compose run --rm app ./solve 7b</code></td></tr>
+</table>
 
-   - `./solve 7b`
-   - With Docker: `docker compose run --rm app ./solve 7b`
+Apply all steps in this exercise:
 
-Full solution:
-
-- `./solve 7`
-- With Docker: `docker compose run --rm app ./solve 7`
+<table>
+  <tr><th align="left">On local</th><td><code>./solve 7</code></td></tr>
+  <tr><th align="left">With Docker</th><td><code>docker compose run --rm app ./solve 7</code></td></tr>
+</table>
 
 ## If something looks wrong
 

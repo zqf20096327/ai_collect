@@ -42,6 +42,10 @@ dsh plugin --profile <name> add dsh-defend
 
 <!-- star-cta -->
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**20,557**（2026-08-16 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-16:2026-12-21/dsh-defend)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## What is dsh-defend?
 
 DeepSeek Harness 的提示注入、越狱与密钥泄露防护。
@@ -111,9 +115,9 @@ system prompt / 工具描述 ── 上下文扫描（默认只审计）
                                  （规则 id/类别/严重度/决策——从不含匹配文本）
 ```
 
-## 维护状态：🟢 已解冻（0.5.4）
+## 维护状态：🟢 已解冻（0.5.5）
 
-> **2026-12-16 起恢复功能开发。** 0.5.0 面向 DeepSeek Harness `0.3.0-rc.3` / Cordis 4.2.1，补齐 Windows `pwsh`、实时 `workingDirectory` 与非本地 host、PTC 结构化值、截断尾部与 `tools.guard` 单调块，并新增 system prompt / 工具描述上下文审计、已提交 assistant 输出的只读审计、`ctx.defend` 扫描服务与按规则动作覆盖。0.5.4 收窄删除守卫的受保护前缀：正常家目录和临时目录下的工作区恢复可清理，系统目录、敏感配置与用户家目录的父级仍受保护。
+> **2026-12-16 起恢复功能开发。** 0.5.0 面向 DeepSeek Harness `0.3.0-rc.3` / Cordis 4.2.1，补齐 Windows `pwsh`、实时 `workingDirectory` 与非本地 host、PTC 结构化值、截断尾部与 `tools.guard` 单调块，并新增 system prompt / 工具描述上下文审计、已提交 assistant 输出的只读审计、`ctx.defend` 扫描服务与按规则动作覆盖。0.5.5 收窄删除守卫的受保护前缀：正常家目录和临时目录下的工作区恢复可清理，系统目录、敏感配置与用户家目录的父级仍受保护。
 
 **定位。** 本包负责确定性的内容风险检测与审计（prompt injection / jailbreak / secret）。执行与权限决策继续交给官方 sandbox、审批系统与 `dsh-permission-rules`；脱敏/恢复由 `dsh-mask` 负责；语义动作评审由 `dsh-auto-review` 负责；安装前供应链检查由 `dsh-security-pack` 负责。本包不再与它们争夺执行层。
 

@@ -31,7 +31,7 @@ from flashmd.ase.langevin import Langevin
 
 
 # Choose your time step (go for 10-30x what you would use in normal MD for your system)
-time_step = 64  # 64 fs; also available: 1, 2, 4, 8, 16, 32, 128 fs
+time_step = 64  # 64 fs; also available: 2, 4, 8, 16, 32, 128 fs
 
 # Create a structure and initialize velocities
 atoms = ase.build.bulk("Al", "fcc", cubic=True)
@@ -42,7 +42,7 @@ atoms.set_velocities(  # it is generally a good idea to remove any net velocity
 
 # Load models
 device = "cuda" if torch.cuda.is_available() else "cpu"
-energy_model, flashmd_model = get_pretrained("pet-omatpes-v2", time_step)
+energy_model, flashmd_model = get_pretrained("pet-mad-s-v1.5", time_step)
 
 # Set the energy model (optional, see below for more precise usage)
 calculator = EnergyCalculator(energy_model, device=device)
@@ -103,7 +103,24 @@ Models
 ------
 
 See [here](docs/models.md) for the complete list of the models we provide. If you are
-new to FlashMD, we recommend starting with the ``pet-omatpes-v2`` models.
+new to FlashMD, we recommend starting with the ``pet-mad-s-v1.5`` models (the default).
+
+Symplectic models
+-----------------
+
+We also provide symplectic FlashMD models for time steps of 2 and 16 fs. They solve for
+each step iteratively, starting from the prediction of a regular FlashMD model (the
+initial guess). You can use any of the PET-OMATPES FlashMD models with the same time step
+(``pet-omatpes`` or ``pet-omatpes-v2``) as the initial guess, but we recommend
+``pet-omatpes``, which is what you get when calling `get_pretrained`:
+
+```py
+from flashmd import get_pretrained
+
+_, flashmd_model, symplectic_model = get_pretrained("pet-omatpes", 16, symplectic=True)
+flashmd_model.save("flashmd.pt")
+symplectic_model.save("flashmd-symplectic.pt")
+```
 
 Training/fine-tuning your own FlashMD models
 --------------------------------------------
@@ -153,7 +170,8 @@ Reproducing the results in the article is supported with FlashMD v0.1.2:
 pip install flashmd==0.1.2 ase==3.24.0 pet-mad==1.4.3
 ```
 
-and using the "PET-MAD" models (PBEsol) from https://huggingface.co/lab-cosmo/flashmd.
+and using the "PET-MAD" models (PBEsol) in the `archive/old_pt_files` folder of
+https://huggingface.co/lab-cosmo/flashmd.
 Note that the results were obtained through the i-PI interface.
 
 Instructions and material to reproduce the results in the paper are available on

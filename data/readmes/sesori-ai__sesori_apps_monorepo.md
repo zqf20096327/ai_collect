@@ -7,7 +7,7 @@
 <h1 align="center">Run your AI coding agents from your phone.</h1>
 
 <p align="center">
-  Sesori is the mobile cockpit for your AI coding sessions — <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a>, <a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex CLI</a>, <a href="https://github.com/github/copilot-cli" target="_blank" rel="noopener">GitHub Copilot CLI</a>, <a href="https://antigravity.google" target="_blank" rel="noopener">Google Antigravity</a>, <a href="https://cursor.com" target="_blank" rel="noopener">Cursor</a>, <a href="https://claude.com" target="_blank" rel="noopener">Claude Code</a>, <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a>, <a href="https://github.com/badlogic/pi-mono" target="_blank" rel="noopener">Pi</a>, <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">Oh My Pi</a>, and <a href="https://dev.meta.ai/docs/muse-code" target="_blank" rel="noopener">Muse Code</a>.<br/>
+  Sesori is the mobile cockpit for your AI coding sessions — <a href="https://claude.com" target="_blank" rel="noopener">Claude Code</a>, <a href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex CLI</a>, <a href="https://cursor.com" target="_blank" rel="noopener">Cursor</a>, <a href="https://github.com/github/copilot-cli" target="_blank" rel="noopener">GitHub Copilot CLI</a>, <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a>, and <a href="#supported-ai-assistants">more</a>.<br/>
   Leave your laptop. Take the session.
 </p>
 
@@ -151,7 +151,7 @@ Your laptop and phone perform an ephemeral X25519 key exchange, then encrypt eve
 | [Oh My Pi](https://github.com/can1357/oh-my-pi) | ACP-based integration. |
 | [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) | ACP-based integration through Sesori's managed adapter. |
 | [Grok Build](https://x.ai/cli) | ACP-based integration with xAI's user-installed CLI. |
-| [Muse Code](https://dev.meta.ai/docs/muse-code) | Integration over Muse's own `muse serve` protocol with managed installation of Meta's pinned release. |
+| [Muse Code](https://dev.meta.ai/docs/muse-code) (coming in 2.0) | Integration over Muse's own `muse serve` protocol with managed installation of Meta's pinned release. |
 
 Every integration ships enabled by default — pick your assistant when you start a session, and run several at once on the same Bridge.
 

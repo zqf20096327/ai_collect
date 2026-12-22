@@ -110,6 +110,10 @@ docker run -d -p 6080:80 \
 | `RELATIVE_URL_ROOT` | | Serve under `/<prefix>/` as well; see [Serving under a sub-path](#serving-under-a-sub-path) |
 | `MODE` | `person` | `agent` for a desktop an AI agent drives while you watch: take over and hand back, a top bar, agent input recorded; see [A desktop for a person or for an agent](#a-desktop-for-a-person-or-for-an-agent) |
 | `AGENT_API` | `true` | `false` turns off the screenshot, input, MCP and browser endpoints for AI agents; see [Agent API and MCP](#agent-api-and-mcp) |
+| `OBSERVATION_CHECK` | `implicit` with `MODE=agent`, else `off` | Refuse input aimed at a screen that changed since the agent's screenshot: `implicit`, `strict` (also refuse input before any screenshot) or `off`; see [Input aimed at an old screen](#input-aimed-at-an-old-screen) |
+| `BROWSER_PROFILES` | Names of browser profiles agents can open tasks in, separated by commas, such as `work,shop`: lowercase letters, digits and `-`, at most 8. Each is its own Chromium that keeps its sign-ins in `~/.config/deskduet/profiles/<name>`. Default none |
+| `APPROVAL_REQUIRED` | Tools whose every agent call waits for the person's approval: any of `click`, `move`, `drag`, `scroll`, `key`, `type`, `exec`, `write_file`, `clipboard_set`, `browser_click_ref`, `browser_fill_ref`, separated by commas. Default none |
+| `VNCD_STATE_DIR` | `/var/lib/deskduet` | Where vncd keeps the action journal; see [Retries and cut-off actions](#retries-and-cut-off-actions) |
 | `TOP_BAR` | `control,recording,activity` with `MODE=agent` | Show the top bar instead of the dock on every page, e.g. `activity,logout`, `all` or `none`; see [Top bar](#top-bar) |
 | `RECORD` | `off`, or `agent` with `MODE=agent` | Record the screen around input: `agent` for agent input, `all` for the person's input too, `off` for nothing; see [Activity log](#activity-log) |
 | `RECORD_TEXT` | `false` | `true` stores typed text in the activity log; otherwise only how many characters were typed |
@@ -273,6 +277,79 @@ MCP also has tools for commands, files and the clipboard, so an agent does not h
 
 With `MODE=agent`, while the person has taken over, `exec`, `write_file` and `clipboard_set` get the same "Taken over by the user" error as the input tools; `read_file` and `clipboard_get` keep working. When they run, the bar and the dock show them as the agent's last action, "Ran a command", "Wrote notes.txt" or "Set the clipboard", never the command, the content or the text.
 
+### Input aimed at an old screen
+
+An agent clicks where it saw something in its last screenshot, a few seconds ago. If a dialog opened there or another window became active in between, the click would land on the wrong thing. With `OBSERVATION_CHECK=implicit`, the default with `MODE=agent`, vncd refuses such input instead:
+
+- Every screenshot an agent gets is kept as an observation with an id such as `obs_12`: in the MCP `screenshot` result, in the `X-Observation-Id` header of `/api/screenshot`, and next to the picture of `wait` with `screenshot: true`.
+- Input is checked against the latest screenshot, or the one its `observation_id` names. vncd compares the screen around each point the input aims at, and the active window with its position and size. A take over or hand back makes every screenshot stale.
+- Refused input does nothing. MCP tools return an error starting with "Stale observation" and `structuredContent.error` `stale_observation`; `/api/input` answers `409`. The agent takes a new screenshot and tries again.
+
+Keys and typing only check the active window. An agent that opens a menu and clicks an item without a screenshot in between gets the second click refused. `strict` also refuses input before the first screenshot; `off` checks nothing. Screenshots are shared by all clients: two agents on one desktop should pass `observation_id`.
+
+### Retries and cut-off actions
+
+Every action that changes the desktop, an MCP `click`, `move`, `drag`, `scroll`, `key`, `type`, `exec`, `write_file` or `clipboard_set` or a `POST /api/input`, is written into a journal before it runs. It gets an id such as `act_7`, in `_meta.action_id` of the MCP result or `actionId` of the HTTP answer.
+
+- Give an action an `idempotency_key` when doing it twice would hurt, such as submitting a form. If the answer gets lost and the agent sends the same call with the same key, the first result comes back and nothing runs again. The same key with other arguments is refused. A key whose action failed may be used again.
+- An action that was cut off, because vncd restarted, an `exec` timed out or you took over during an `exec`, is `uncertain`: it may or may not have happened. Its key is refused. The agent lists such actions with the MCP tool `actions` (`state: "uncertain"`), takes a screenshot, and settles each with `resolve_action` (`action_id`, `happened`).
+- `GET /api/journal?state=uncertain&limit=20` lists the journal over HTTP.
+
+The journal keeps the 500 newest actions in `journal.jsonl` under `VNCD_STATE_DIR`. It holds tools, ids, states and summaries; typed text and file contents are kept only in the results of actions with a key, at most 16 KiB each.
+
+### Approving risky steps
+
+Set `APPROVAL_REQUIRED` to the tools whose every call should wait for you, such as `APPROVAL_REQUIRED=exec,write_file`. The agent can also ask before any other step with the MCP tool `request_approval`, for a click that pays or submits.
+
+- The call does not run. The page shows a card: what the agent wants to do, the points it aims at circled on the desktop, and its note, marked as the agent's words.
+- Approve once lets exactly that call run, one time, within 10 minutes. Other arguments are refused, and so is input after the screen changed where it aims: the agent has to look again and ask again.
+- The agent waits with `wait_approval`, then repeats the call with `approval_id`. Over HTTP, `POST /api/input` answers `202` with `approvalId`; wait on `GET /api/approvals/<id>?wait_ms=60000` and send the actions again with `approval_id`.
+
+An approval stops an agent from approving itself only when the agent uses an agent token. With the web password, or without one, an agent can answer its own card the way the page does.
+
+### Agent tokens
+
+The web password opens everything: the page, every MCP tool, `exec`, files and Chromium with its cookies. Give agents tokens instead. Open the dock settings, choose Agent tokens, and make one per agent with only the scopes it needs:
+
+| Scope | Opens | MCP tools | Can act as you |
+|---|---|---|---|
+| `desktop:observe` | Screenshots, the window list, waiting for the screen, the action journal | `screenshot`, `list_windows`, `wait`, `actions` |  |
+| `desktop:act` | Mouse and keyboard on the desktop, typing into a terminal included | `click`, `move`, `drag`, `scroll`, `key`, `type`, `resolve_action` | yes |
+| `browser:observe` | Read web pages as accessibility snapshots | `browser_snapshot`, `browser_wait` |  |
+| `browser:act` | Act on web pages through snapshot refs | `browser_click_ref`, `browser_fill_ref`, `browser_run`, `browser_task_start`, `browser_task_stop` |  |
+| `browser:profiles` | Browser tasks in the profiles `BROWSER_PROFILES` names, with their sign-ins; needs `browser:act` too | — |  |
+| `browser:cdp` | The Browser API at `/api/browser`: all of Chromium, its cookies and saved passwords included | — | yes |
+| `exec` | Commands as the desktop user | `exec` | yes |
+| `file:read` | Read files in the home | `read_file` |  |
+| `file:write` | Write files in the home, startup scripts such as `.bashrc` included | `write_file` | yes |
+| `clipboard:read` | Read the clipboard | `clipboard_get` |  |
+| `clipboard:write` | Set the clipboard | `clipboard_set` |  |
+
+"Can act as you": on a root desktop or with the default `PASSWORD`, these scopes can reach the web password, so the agent can act as you. See below.
+
+```shell
+claude mcp add --transport http desktop http://localhost:6080/api/mcp \
+  --header "Authorization: Bearer ddt_1a2b3c4d_..."
+```
+
+- A token opens only the agent API. It cannot open the page, take over or hand back, or manage tokens.
+- MCP lists only the tools a token allows; other calls get an error naming the missing scope, and HTTP answers `403`.
+- Tokens can expire. Revoking one on the same page cuts its agent off at once, open CDP connections included.
+- The journal records which token acted.
+- The same over HTTP: `GET /api/tokens`, `POST /api/tokens` with `{"label": "...", "scopes": [...], "expires_in_hours": 24}`, `DELETE /api/tokens/<id>`, with the web password.
+
+Tokens need `WEB_PASSWORD`; without it the agent API is open to everybody anyway. They are kept in `tokens.json` under `VNCD_STATE_DIR`, hashed; the token itself is shown once.
+
+Tokens hold an agent back only when the desktop user cannot read the web password. A token with `desktop:act` can type into a terminal, so it can do what `exec` does. Run the desktop as another user with its own sudo password:
+
+```bash
+docker run -p 6080:80 -e WEB_PASSWORD=secret -e USER=doro -e PASSWORD=sudo-secret -e AGENT_API=true ghcr.io/fcwu/deskduet
+```
+
+- With `USER` left at `root`, a root terminal reads the web password. Only a token that cannot type, run commands, write files or use raw CDP stays limited.
+- With `PASSWORD` left at `ubuntu`, the agent can guess the sudo password and become root.
+- In both cases vncd logs a warning when a token is made, and the Agent tokens page shows it.
+
 ### A desktop for a person or for an agent
 
 DeskDuet has two uses, and `MODE` picks the defaults for each. Settings you give yourself always win, and `MODE` does not turn the agent API on or off; that stays `AGENT_API`.
@@ -296,7 +373,21 @@ With `MODE=agent`, either the agent or you control the desktop. It starts with t
 
 <img src="screenshots/agent-taken-over.jpg" width=700 alt="After a click on the desktop the bar shows You are in control and Hand back"/>
 
-`GET /api/control` answers `{"by": "agent"}` or `{"by": "person"}`, and `/api/state` reports it as `control`. The page takes over with `PUT /api/control` and `{"by": "person"}` and hands back with `{"by": "agent"}`, behind the web password like the rest of the API. There is no MCP tool for it, so an agent cannot take control back by itself. The Browser API is not stopped by a take over.
+`GET /api/control` answers `{"by": "agent"}` or `{"by": "person"}`, and `/api/state` reports it as `control`. The page takes over with `PUT /api/control` and `{"by": "person"}` and hands back with `{"by": "agent"}`, behind the web password like the rest of the API. There is no MCP tool for it, so an agent cannot take control back by itself.
+
+#### What a take over stops
+
+An agent can change the desktop in more than one way. A take over stops all of them:
+
+| Way | While you are in control |
+|---|---|
+| `/api/input`, `/api/type`, MCP `click`, `move`, `drag`, `scroll`, `key`, `type` | refused with `423` |
+| MCP `exec` | refused; a command still running when you take over is killed with its process group |
+| MCP `write_file`, `clipboard_set` | refused |
+| Browser API (`/api/browser`, `/json`, `/devtools`) | refused with `423`; open CDP connections are closed, so Playwright and other CDP clients have to reconnect after you hand back |
+| Screenshots, `wait`, the window list, `read_file`, `clipboard_get` | keep working |
+
+A program that a command started with `setsid` or `nohup` leaves the command's process group and is not killed, so long jobs that should outlive a take over can be started that way.
 
 ### Top bar
 
@@ -387,6 +478,58 @@ curl -X PUT -H 'Authorization: Bearer secret' -H 'Content-Type: application/json
 - Typed text, `exec` commands and clipboard text are not stored unless `RECORD_TEXT=true`, only their length, since `vncd` cannot tell a password from anything else. Frames show whatever was on the screen; they are behind the web password like everything else.
 - The last 500 records, at most 64 MiB of frames, are kept in memory. Set `ACTION_LOG_DIR` to keep them on disk as well.
 - `RECORD_AFTER_MS`, `RECORD_INTERVAL_MS` and `RECORD_THRESHOLD`, a percentage of changed pixels, tune the window; their defaults are `5000`, `500` and `0.1`.
+
+### Reading web pages: browser snapshot
+
+Over MCP, an agent can read the Chromium tab as text with `browser_snapshot` and act on what it read with `browser_click_ref` and `browser_fill_ref`, with no outside browser tool:
+
+```text
+snap_3 of tab 141E3D57… "Sign in" https://example.com/login
+- heading "Sign in" [e4]
+- textbox "Email" [e6]
+- textbox "Password" (password) [e7]
+- button "Continue" [e8]
+```
+
+- Elements in iframes, cross-site iframes, shadow roots and portals are in the tree. Password fields never show their value.
+- A ref works only from the latest snapshot of its tab, and only while the element keeps its role and name. Control changing hands retires every ref.
+- A click scrolls the element into view and is refused when something covers it; it sends real mouse events. A fill replaces the field's text as typed input.
+- Clicks and fills go through the action journal, stop on a take over, can need approval through `APPROVAL_REQUIRED`, and show in the activity log.
+- The agent decides which clicks to ask you about: the tool tells it to call `request_approval` before a click that submits, pays, deletes or publishes. To make every click wait, add `browser_click_ref` to `APPROVAL_REQUIRED`.
+
+On a page with nested and cross-site iframes, shadow roots, a portal and a virtualized list, a snapshot was about half the size of Playwright MCP's and took 9 ms against about 245 ms.
+
+### Browser runs and handing steps to you
+
+For routine flows the agent can send several steps at once with `browser_run`, finding elements by role and name instead of refs:
+
+```json
+{"run_id": "profile-1", "steps": [
+  {"goto": "https://example.com/profile"},
+  {"fill": {"role": "textbox", "name": "Display name", "text": "Ann"}},
+  {"click": {"role": "button", "name": "Save"}},
+  {"assert": {"text": "Saved"}}
+]}
+```
+
+- `click`, `fill` and `assert` wait up to 5 seconds for their element, longer with `timeout_ms`. For a result that takes longer, such as a report that is generated after a click, the agent adds `{"wait_for": {"text": "Report ready", "timeout_ms": 60000}}`.
+- The run stops at a checkpoint, with the page as a snapshot, when an element is still missing after the wait or more than one matches, when the page moves to a site the run did not name, or when an assertion fails.
+- A step the agent marks `"ask": true` waits for your approval. The tool tells the agent to mark every step that submits, pays, deletes or publishes; `APPROVAL_REQUIRED` makes clicks or fills wait whatever the agent marks.
+- A sign-in page, a captcha or a `handoff` step is handed to you: a card says what the agent needs. Take over, do it, and hand back, or press Done; "I will not" tells the agent to stop. The agent waits with `browser_wait`.
+- Running the same steps again with the same `run_id` skips steps that already acted, so a resumed run does not save or submit twice.
+
+### Browser tasks
+
+An agent can open its own tab with `browser_task_start` and pass the task id to the browser tools, so two tasks, or a task and you, do not act on each other's tabs. Tools called without a task leave every task's tabs alone.
+
+- `isolated_context`, the default, starts with no cookies or sign-ins and is thrown away when the task stops.
+- `shared_profile` uses the browser's own profile: the task can use every site you are signed in to there.
+
+Neither is a sandbox. Both run in the same Chromium as your own browsing, and a page in either can do whatever a web page can.
+
+For sites an agent should use signed in, set `BROWSER_PROFILES`, such as `BROWSER_PROFILES=work`. A task started with `"profile": "work"` opens in that profile's own Chromium window, whose sign-ins stay between tasks and restarts; mount `~/.config/deskduet/profiles` to keep them across containers. Sign in once yourself: when a run reaches a sign-in page it hands the step to you, and the next tasks find you signed in. Agent tokens need the `browser:profiles` scope for these tasks.
+
+Open tasks are listed in the dock. Take over pauses one task while the others go on, Hand back resumes it, and Stop closes its tabs.
 
 ### Browser API
 

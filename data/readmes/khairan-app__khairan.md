@@ -149,6 +149,11 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   accounts, or `.ics` files and URLs), invited participants to name the speakers, and
   AI-guided preparation (a few questions, then a written context). Starting to listen at the
   planned time picks up the prepared meeting.
+- **Notes before a meeting**: write what you want to say, ask or check on the page of a planned
+  meeting ("Prepare" on Today or in Meetings opens straight on them). When listening starts, they
+  are the first lines of its notepad, marked "before", and the summary says what came of each one.
+  A meeting you never listen to keeps them. "Attach to a planned meeting…", in the menu of a note,
+  cites that note at the top. Writing notes never starts listening.
 - **Projects**: group meetings by hand (a weekly committee, a client follow-up…) and find their
   meetings, summaries, pending actions and decisions in one place. Each project has a base
   context (text and reference documents) and a summary format used for each of its meetings;
@@ -323,8 +328,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   hiding it.
 - **Notes outside meetings**: the "Notes" section (second in the sidebar, after "Today") keeps what
   is not a meeting: a title, a Markdown text saved as you type (and when you quit or restart Khairan)
-  and shown formatted in place (live preview), with a formatting bar, ⌘B / ⌘I / ⌘K / ⌘E (Ctrl on
-  Linux and Windows), lists that continue on Enter and nest with Tab (a numbered item under the one
+  and shown formatted in place (live preview), with a formatting bar (in a narrow panel, its less used
+  buttons wait in a "…" menu), ⌘B / ⌘I / ⌘K / ⌘E (Ctrl on Linux and Windows), lists that continue on Enter and nest with Tab (a numbered item under the one
   above it too; Shift-Tab brings it back), ⌘↵ (Ctrl+Enter) to tick or untick the task of the
   current line, and a `/` menu (not in code; its divider leaves a blank line under a line of text,
   which would otherwise become a heading), your own tags (the same list as meetings), an optional project and a "Confidential" switch. A note in a confidential project is
@@ -408,10 +413,17 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   drive not mounted), syncing pauses too and resumes by itself once it is back. The tree marks
   synced rows with their state, and Settings → Synced folders lists every link with "Unlink" (notes
   and files both stay). Each file gets a `khairan_id` line in its front matter, its other properties
-  kept as written; hidden and non-Markdown files are never touched, and attachments stay in Khairan
-  (they are not copied to the folder). In a synced note, an Obsidian link (`[[Budget]]`,
+  kept as written; hidden files, and files of other kinds that Khairan did not write, are never changed. An image or a file of the folder
+  that a note embeds (`![[plan.png]]`, `![](Images/plan.png)`) shows in the note and becomes one of
+  its attachments, 20 MB at most, updated when the file changes. The other way round, a file you
+  attach in Khairan is copied to the folder (next to the vault's other images, else in
+  `attachments/`), and the note's file points to it, so Obsidian shows it too; the copy goes when
+  you delete the attachment or make the note confidential. In a synced note, an Obsidian link (`[[Budget]]`,
   `[[Plans/Budget|the budget]]`) opens the note of the same folder it names and counts under "Cited
   in"; it stays as typed in the file, and stays plain text when no note, or several, have that name.
+  The `[[` menu writes one when you pick a note of the same folder, so Obsidian follows it too.
+  Rename or move a note in Khairan, and the links of the folder's other notes take its new name a few
+  seconds later; when more than 10 notes would change, Khairan asks first.
   On public notes, the **✨ Assistant** menu asks your remote agent (on the whole note or on a
   selection) to fix, clarify, shorten, expand, structure or translate the text (reviewed as raw
   Markdown tracked changes, accepted or rejected hunk by hunk), suggest verified links to your
@@ -428,6 +440,11 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   remembered on this computer), and **duplicated** (keeping text, tags, project,
   confidentiality and attachments). Deleted notes move to a **30-day Trash** at the bottom of Notes
   (with an Undo toast — an empty note is simply deleted, with nothing to undo —, Restore, Delete permanently and Empty trash) before being permanently erased automatically.
+  Each note keeps a **history** of its text (`⋯` menu → **History**): Khairan keeps a version every
+  10 minutes while you write, at once when you delete a long passage, and always before the AI or a
+  restoration replaces the text. Pick a version to see what would change, then **Restore this
+  version** (the text only: the title, tags and project stay as they are; the text it replaces joins
+  the history). 50 versions a note, for 90 days at most; **Delete the history** erases them.
   Notes are filed in **folders**: under "Notes" in the sidebar, one tree holds your projects and
   "No project", each with nested folders you create, rename, move (drag and drop, or "Move…") and
   delete (its notes go to the Trash). A note is in one place: move it from the list (drag it onto
@@ -748,7 +765,7 @@ in the log (`RUST_LOG=debug`) and every other environment variable Khairan reads
 | Menu bar (status bar on Linux) | Start / stop listening, in-person meeting, pause, mute mic, latest answers, open Khairan |
 | Window | Today, Notes, Meetings (summary, transcript, requests, notes, context), Projects, Decisions & actions, Live, Settings (Search: ⌘K) · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
 | Voice | "*Hey Khairan, search / check / take a note / summarize / cancel…*", "*Hey Khairan, stop listening*" (French or English; wake word and verbs are configurable) |
-| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes · ⌃⌥D dictate a note (hold) · ⌃⌥J new note (Linux: Ctrl+Alt+…, or `khairan-app --toggle / --start / --stop / --aside / --note / --mark / --dictate / --new-note` bound in the desktop settings). Each one is set in Settings › Audio & transcription with a key recorder (Edit, then press the keys): one or two modifiers (⌃ ⌥ ⇧ ⌘) and one other key, or the same modifier pressed twice (`Alt+Alt`, `Shift+Shift`, `Fn+Fn` on macOS), nothing else; two shortcuts cannot share a value. A double press is watched by the audio helper, which only sees that a key is down (never which letters you type), and only while a double press is set: on macOS it needs the Accessibility permission, on Linux it works on X11 sessions only (not Wayland, even with XWayland), and on Windows it needs no permission but a lone Alt tap still opens the focused app's menu bar and a lone Windows tap opens Start. A shortcut that cannot be registered (taken by another app, no longer valid) is reported once by a notification and no longer shown in the menu. You can also dictate straight into an open note with the "Dictate here" button; closing the note before the text arrives still adds it at the end of the note, a transcription can be cancelled while it runs, and starting a meeting during a dictation ends the dictation first (its words become a note, never part of the meeting) |
+| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick request · ⌃⌥M mark this moment in the notes · ⌃⌥D dictate a note (hold) · ⌃⌥J new note (Linux: Ctrl+Alt+…, or `khairan-app --toggle / --start / --stop / --aside / --note / --mark / --dictate / --new-note` bound in the desktop settings). Each one is set in Settings › Audio & transcription with a key recorder (Edit, then press the keys): one or two modifiers (⌃ ⌥ ⇧ ⌘) and one other key, or the same modifier pressed twice (`Alt+Alt`, `Shift+Shift`, `Fn+Fn` on macOS), nothing else; two shortcuts cannot share a value. A double press is watched by the audio helper, which only sees that a key is down (never which letters you type), and only while a double press is set: on macOS it needs the Accessibility permission, on Linux it works on X11 sessions only (not Wayland, even with XWayland), and on Windows it needs no permission but a lone Alt tap still opens the focused app's menu bar and a lone Windows tap opens Start. A shortcut that cannot be registered (taken by another app, no longer valid) is reported once by a notification and no longer shown in the menu. You can also dictate straight into an open note with the "Dictate here" button; closing the note before the text arrives still adds it at the end of the note, a transcription can be cancelled while it runs, and starting a meeting during a dictation ends the dictation first (its words become a note, never part of the meeting) |
 | CLI | `khairan ask "what did we decide about the export?"` · `khairan export <id> [--format txt|srt|vtt]` · `khairan export <id> --format khairan [--transcript] [--password-file <file>] [--out <dir>]` · `khairan export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `khairan import <file>.khairan [--project <id>] [--confidential] [--update] [--password-file <file>]` · `khairan import <file>.khairan --merge-into <meeting id>` · `khairan export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `khairan import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `khairan import <recording or transcript> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `khairan import <folder or Granola export.csv> [--project <id or name>] [--confidential]` · `khairan meetings delete <id>… [--yes]` · `khairan doctor` · `khairan mcp` · `khairan mcp call <tool>` · `khairan listen status | start [--title <title>] [--project <id or name>] | stop` · `khairan skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
 `khairan ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
@@ -816,7 +833,8 @@ The interface language and the consent message are shared when the file has them
   transcripts, Khairan replaces them all within a minute (at the next start if Khairan was closed
   first) with a fresh copy that no longer holds them. While a deleted note waits in the 30-day
   Trash, it remains in the database and backups so it can be restored, and is hidden from lists,
-  search, exports and MCP.
+  search, exports and MCP. Likewise, a passage erased from a note stays in its history for 90 days at
+  most, unless you delete that history.
   A backup that fails (full disk…) never stops the retention or the deletion of old audio, but
   until one is written again the older backups keep what you deleted; you get a notification
   (once a day) and `khairan doctor` shows the cause.

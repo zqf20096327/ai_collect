@@ -1,65 +1,111 @@
 # Overview
 
-> We might agree that the operation of LLMs will embed in daily programming in the future. So, we use these notebooks to familiarize ourselves with the LLMs tools ecosystem and quantization techniques. I believe that Cloud quantum computing is needed for the future of LLMs. Maybe somthing Qubernetes.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.svg">
+    <img src="images/banner-light.svg" width="100%" alt="Notebooks: GenAI on consumer-grade and free GPUs">
+  </picture>
+</p>
 
-All these notebooks have been completed running on the [Kaggle](https://www.kaggle.com/aisuko/code) platform. With the free GPUs. Some of the notebooks use a single GPU P100, some of notebooks use double GPU T4x2, others use CPUs.
+<p align="center">
+  <a href="https://www.kaggle.com/aisuko/code"><img src="https://img.shields.io/badge/run_on-Kaggle-1F55B5?style=flat-square" alt="run on"></a>
+  <a href="https://wandb.ai/causal_language_trainer?shareProfileType=copy"><img src="https://img.shields.io/badge/metrics-wandb.ai-BE1870?style=flat-square" alt="metrics"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-46587A?style=flat-square" alt="license"></a>
+</p>
 
-> Note: Some of the large size notebooks like [Topic Modeling with BERTopic](nlp/sentence-similarity/clustering/topic-modeling-with-bertopic.ipynb) may not be able to show the complete version on the preview of Github. You can open it in the Kaggle platform by clicking the link in the notebook's title.
+<p align="center">
+  <a href="#topics">Topics</a> · <a href="#maps">Maps</a> · <a href="#fine-tuning-metrics">Metrics</a> · <a href="https://github.com/Aisuko/generative-ai">PyTorch fundamentals</a>
+</p>
 
+---
 
-# This project is interested in
+Notebooks for getting familiar with the LLM tool ecosystem and quantization, with the aim of doing GenAI research with deep neural networks on consumer-grade hardware. All of them have been run to completion on [Kaggle](https://www.kaggle.com/aisuko/code) free GPUs (single P100 or dual T4), or on CPU.
 
-I want to use of deep neural networks to do GenAI on consumer-grade hardware for researching.
+> [!NOTE]
+> GitHub may not preview large notebooks such as [Topic Modeling with BERTopic](nlp/sentence-similarity/clustering/topic-modeling-with-bertopic.ipynb) in full. Open them on Kaggle using the link in the notebook's title.
 
-<div style="text-align: center"><img src="images/The Field of AI in Layers.svg" width="100%" heigh="100%" alt="the field of AI in layers"></div>
+## Topics
 
+312 notebooks. Pick a folder:
 
-# The ML tasks are covered in this project
+| Topic | # | Topic | # | Topic | # |
+|---|--:|---|--:|---|--:|
+| [NLP](nlp) | 89 | [PyTorch](pytorch) | 53 | [Visualisation and statistics](visualization-statistic) | 37 |
+| [Computer vision](computer-vision) | 36 | [Transformer](transformer) | 25 | [Reinforcement learning](reinforcement-learning) | 14 |
+| [Evaluating](evaluating) | 11 | [Multimodal](multimodal) | 10 | [Quantization](quantization) | 10 |
+| [Audio](audio) | 6 | [Competition](competition) | 5 | [Data science](data_science) | 4 |
+| [Probability](probability) | 2 | [APIs](apis) | 1 | [Linear regression](linear-regression) | 1 |
+| [Machine unlearning](m-unlearn) | 1 | [Other](notebooks) | 1 | [Self-supervised learning](self-supervised-learning) | 1 |
+| [Supervised learning](supervised_learning) | 1 | [Tokenizer](tokenizer) | 1 | [Traditional ML](traditional-ml) | 1 |
 
-This project's notebooks are covering the following some of the following tasks:
+Single notebooks: [Implement neural net with tanh layer](implement-neural-net-with-tanh-layer.ipynb) · [Mimi iii time series data preprocessing](mimi-iii-time-series-data-preprocessing.ipynb)
 
-<div style="text-align: center"><img src="images/ML Tasks.svg" width="100%" heigh="100%" alt="ML Tasks"></div>
+## Maps
 
+<details>
+<summary><b>The field of AI in layers</b></summary>
+<br>
 
-# The LLMs are used in this project
+<img src="images/The%20Field%20of%20AI%20in%20Layers.svg" width="100%" alt="The field of AI in layers">
 
-The some of LLMs are used in this project are as follows:
+</details>
 
-<div style="text-align: center"><img src="images/LLMs ecosystems-Transformers Architecture.svg" width="100%" heigh="100%" alt="LLMs ecosystem LLMs"></div>
+<details>
+<summary><b>ML tasks covered</b></summary>
+<br>
 
+<img src="images/ML%20Tasks.svg" width="100%" alt="ML tasks">
 
-# Metrics of fine-tuning
+</details>
 
-> Note: All the fine-tuning here is under the limited computing resource, so the metrics are not the best. Most of reasons are `num_train_epochs` is not enough. However, the fine-tuning process is the same as the normal process.
+<details>
+<summary><b>LLMs used</b></summary>
+<br>
 
-And you can check the metrics of the fine-tuning in [wandb.ai](https://wandb.ai/causal_language_trainer?shareProfileType=copy). It includes many of useful metrics, like: training, evaling, system power usage, like below:
+<img src="images/LLMs%20ecosystems-Transformers%20Architecture.svg" width="100%" alt="LLM ecosystem: models">
 
-<div style="text-align: center"><img src="images/The metrics of fine-tuning.png" width="100%" heigh="100%" alt="The metrics of fine-tuning"></div>
+</details>
 
+<details>
+<summary><b>LLM tools used</b></summary>
+<br>
 
-# LLMs tools are used in this project
+<img src="images/LLMs%20ecosystems-LLMs%20ecosystems.svg" width="100%" alt="LLM ecosystem: tools">
 
-The tools we covered in this project are as follows:
+</details>
 
-<div style="text-align: center"><img src="images/LLMs ecosystems-LLMs ecosystems.svg" width="100%" heigh="100%" alt="LLMs ecosystems-LLMs ecosystem"></div>
+<details>
+<summary><b>Quantization techniques</b></summary>
+<br>
 
+<img src="images/Quantization.svg" width="100%" alt="Quantization techniques">
 
-# Quantization techniques are used in this project
+</details>
 
-The quantization techniques we used in this project are as follows:
+<details>
+<summary><b>Concepts from papers</b></summary>
+<br>
 
-<div style="text-align: center"><img src="images/Quantization.svg" width="100%" heigh="100%" alt="quantization techniques"></div>
+<img src="images/LLMs%20ecosystems-Concepts%20From%20Papers.svg" width="100%" alt="Concepts from papers">
 
+</details>
 
-# The Concepts From Papers We Should Know
+## Fine-tuning metrics
 
-<div style="text-align: center"><img src="images/LLMs ecosystems-Concepts From Papers.svg" width="100%" heigh="100%" alt="the concepts from papers"></div>
+Fine-tuning here runs on limited compute, mostly with too few `num_train_epochs`, so the scores are not the best. The process is the same as a normal fine-tuning run. Training, evaluation and system power metrics are on [wandb.ai](https://wandb.ai/causal_language_trainer?shareProfileType=copy).
 
-# License
+<details>
+<summary><b>Example dashboard</b></summary>
+<br>
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. See the [LICENSE](LICENSE) file for details. 
+<img src="images/The%20metrics%20of%20fine-tuning.png" width="100%" alt="Fine-tuning metrics">
 
+</details>
 
-# Credits
+## License
 
-Many of the notebooks are based on articles on Medium, TheNewStack, Huggingface and other open-source projects etc. Thanks for these great works.
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+## Credits
+
+Many notebooks are based on articles from Medium, TheNewStack, Hugging Face and other open-source projects. Thanks for the great work.

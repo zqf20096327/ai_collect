@@ -12,12 +12,15 @@
 
 **Entropic optimal transport in PyTorch + Triton, without storing the pairwise cost matrix.**
 
-This package provides the streaming kernels of [FlashSinkhorn](https://arxiv.org/abs/2602.03067)
-and the multiscale, block-sparse method of [FlashSinkhorn 2](https://arxiv.org/abs/2610.02395).
+[FlashSinkhorn](https://arxiv.org/abs/2602.03067) (ICML 2026 Oral) introduced the dense streaming kernels.
+[FlashSinkhorn 2 (FS2)](https://arxiv.org/abs/2610.02395), **accepted at ICLR 2027**,
+introduces the multiscale, block-sparse solver.
+
 Dense backends support balanced and relaxed-marginal OT, gradients, supported Hessian-vector products,
 and transport-plan application. A streaming c-transform supports semi-dual objectives.
 
-**v0.4.1:** OT/derivative corrections, TF32 coordinate rounding and 15 Jupyter notebooks.
+**v0.4.2** fixes high-dimensional Hessian-vector products, adds marginal stopping checks
+for balanced OT, and extends FS2 refinement for tighter tolerances.
 [Release notes](https://github.com/ot-triton-lab/flash-sinkhorn/blob/main/CHANGELOG.md).
 
 ## Install
@@ -90,12 +93,13 @@ flash_sinkhorn = get_kernel("yexf308/flash-sinkhorn", version=1)
 loss = flash_sinkhorn.SamplesLoss(blur=0.1, half_cost=True, debias=True)
 ```
 
-Hub API version `1` contains Python package version `0.4.1`.
+The Hub uses API version `1`. This release has Python package version `0.4.2`.
+Check `flash_sinkhorn.__version__` after loading.
 
 ## Citation
 
 Cite [FlashSinkhorn](https://arxiv.org/abs/2602.03067) for the dense streaming kernels and
-[FlashSinkhorn 2](https://arxiv.org/abs/2610.02395) for the multiscale method.
+[FlashSinkhorn 2](https://arxiv.org/abs/2610.02395) (ICLR 2027) for the multiscale method.
 
 <details>
 <summary>BibTeX</summary>
@@ -109,10 +113,11 @@ Cite [FlashSinkhorn](https://arxiv.org/abs/2602.03067) for the dense streaming k
   url={https://arxiv.org/abs/2602.03067}
 }
 
-@misc{ye2026flashsinkhorn2,
-  title={FlashSinkhorn 2: Block-Sparse Entropic Optimal Transport},
+@inproceedings{ye2027flashsinkhorn2,
+  title={FlashSinkhorn 2: Block-Sparse Entropic Optimal Transport on {GPU}},
   author={Ye, Felix X.-F. and Lim, Yu Chin Fabian and Wang, Naigang and Wertheimer, Davis},
-  year={2026},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
   eprint={2610.02395},
   archivePrefix={arXiv},
   primaryClass={cs.AI},

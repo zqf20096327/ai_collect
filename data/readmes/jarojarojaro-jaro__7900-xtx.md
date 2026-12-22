@@ -1,22 +1,27 @@
 # Radeon RX 7900 XTX: fast local LLM setups
 
-One stock **RX 7900 XTX · 24 GB · Linux**. Pick a model below. Each folder includes its own build, weight downloads, launcher and measurements. Run one at a time.
+Our best setup for each model on one stock **RX 7900 XTX · 24 GB · Linux**. No overclock, no power tuning. Each folder has the build, the weight download, the launcher and the raw measurements.
 
-## [Qwen4 35B-A3B · SC117](qwen4-35b-a3b-sc117/)
+| Model | Code, tok/s | Prose, tok/s | Reading a 30K prompt, tok/s | Context | Peak VRAM |
+|---|---:|---:|---:|---:|---:|
+| **[Qwen4 35B](qwen4-35b-a3b-sc117/citri/)** | **386** | **234** | 4,001 | 450K | 19.1 GiB |
+| **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/)** | **190** | **93** | 1,106 | 500K | 23.3 GiB |
+| **[Qwen3.8 27B](qwen3.8-27b/)** | **168** | **103** | 872 | 262K | 22.8 GiB |
+| **[Inkling 2 Mini](inkling-2-mini/)** | 161 ¹ | | 2,083 ¹ | 697K | 24.0 GiB |
 
-Vulkan / RADV · GSQ-RCO IQ3_XXS · adaptive MTP · 450,560-token window.
-The published S5 recipe measured **254.7 tok/s** across four short prompts (median, greedy) and **231.7 tok/s** at 440K depth.
+22 December 2026, one user, T=0, English. Code is the average of seven tasks (Python, Rust, Java, JSON and a file edit), prose of three. Glimmer thinks before it answers, and that is included; the others answer directly. Raw results: [Qwen4](qwen4-35b-a3b-sc117/citri/results/), [Glimmer](muse-glimmer-1.5-30b/citri/speed.jsonl), [Qwen3.8](qwen3.8-27b/speed.jsonl).
 
-[Build and run Qwen](qwen4-35b-a3b-sc117/README.md) · [Raw results](qwen4-35b-a3b-sc117/results/)
+¹ An older test: the median of four short mixed prompts, and reading a 128K prompt. Do not compare it with the other rows.
 
-## [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/)
+## Which one
 
-**Custom inference infrastructure by enigmalabz**, built on [Kazuho Oku’s Citri](https://github.com/kazuho/citri-museglimmer15-rx7900xtx). Our patches and serving configuration fit batch 512 and a 500,000-token window on one 24 GB card with Unsloth UD-Q4_K_XL and DFlash2.
+* **[Qwen4 35B](qwen4-35b-a3b-sc117/citri/)**, SC117 uncensored, GSQ-RCO IQ3_XXS. The fastest one, for code and agents. For Polish and other languages use its [MTP setup](qwen4-35b-a3b-sc117/README.md).
+* **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/)**, Unsloth UD-Q4_K_XL. A dense model that thinks first, with a 500K window.
+* **[Qwen3.8 27B](qwen3.8-27b/)**, OrcaRouter Uncensored Q4_K_M in the table, Unsloth UD-Q4_K_XL also supported. Full native window.
+* **[Inkling 2 Mini](inkling-2-mini/)**, AtomicChat Uncensored AD-Q4_K. The longest window, tested with 633,877 tokens.
 
-**HIP → our Citri setup: 88.71 → 118.50 visible tok/s (+33.6%)** including prefill and reasoning across three short English tasks. Same GGUFs, different KV and outputs. [What we changed](muse-glimmer-1.5-30b/README.md#our-custom-inference-infrastructure)
+Run one at a time, and set the context limit in your client too. [What made them faster](OPTIMIZATIONS.md).
 
-[Build and run Glimmer](muse-glimmer-1.5-30b/) · [English results](muse-glimmer-1.5-30b/README.md#english-chat-results) · [Raw comparison](muse-glimmer-1.5-30b/citri/launchers.jsonl)
+Custom inference setups by **enigmalabz**, built on [Citri](https://github.com/kazuho/citri) by Kazuho Oku (Qwen4, Glimmer), [llama.cpp](https://github.com/ggml-org/llama.cpp) (Qwen3.8) and [Project Maya](https://github.com/mw00/project-maya) (Inkling).
 
-These are different workloads and timing methods, not a head-to-head ranking. Check the context limit in your client too. Neither setup requires overclocking or power tuning.
-
-Scripts and patches: MIT. Models and engines keep their own licenses (see each section).
+Scripts and patches: MIT. Models and engines keep their own licenses (see each folder).

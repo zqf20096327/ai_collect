@@ -17,14 +17,18 @@ Companion tools:
 
 ### Video: dialogue and lip sync (voice-driven, start + end frame)
 
+LTX 2.3 is sunset. The four workflows marked **Sunset** (three in this table and `relight-ltx23` further down) are kept for reference only: they are no longer rendered, tuned or repaired. Use the LTX 2.5 workflows.
+
 | workflow | what it is for |
 |---|---|
 | [`dialogue-ltx25distilled`](workflows/dialogue-ltx25distilled.json) | LTX-2.5 distilled, audio-driven first/last frame. Best default (~2 min). Lanczos frame resize, 768 VAE tile, CRF 15 H.264. |
-| [`dialogue-ltx23`](workflows/dialogue-ltx23.json) | LTX-2.3 audio-driven first/last frame (direct resize without triple-resampling blur). Better on soft or low-res start frames. |
-| [`dialogue-ltx23-latentsync`](workflows/dialogue-ltx23-latentsync.json) | LTX-2.3 + LatentSync 1.6 (30 steps for sharper teeth/lips). Close-ups; stage A clip saved for layering. |
+| [`dialogue-h3`](workflows/dialogue-h3.json) | MiniMax H3 lipsync: the voice anchored on the latent at frame 0 (core `MiniMaxH3AddGuide`), Pika H3 Flex (6 steps) plus the [natural face & speech LoRA](https://huggingface.co/vpakarinen/natural-face-speech-h3-lora) v2 at 0.7. Teeth stay separate where LTX-2.5 tends to blend them. Frame size follows the start image; up to 5.5 s of speech. Built by `tools/build_dialogue_h3.py`. |
+| [`dialogue-ltx23`](workflows/dialogue-ltx23.json) | **Sunset.** LTX-2.3 audio-driven first/last frame (direct resize without triple-resampling blur). Better on soft or low-res start frames. |
+| [`dialogue-ltx23-latentsync`](workflows/dialogue-ltx23-latentsync.json) | **Sunset.** LTX-2.3 + LatentSync 1.6 (30 steps for sharper teeth/lips). Close-ups; stage A clip saved for layering. |
 | [`dialogue-ltx25dev-latentsync`](workflows/dialogue-ltx25dev-latentsync.json) | LTX-2.5 dev (30 steps) for identity + LatentSync 1.6 (30 steps). Calm lines only; slow (~10 min). |
+| [`dialogue-wan22-s2v`](workflows/dialogue-wan22-s2v.json) | Wan 2.2 S2V 14B (Apache-2.0): audio-driven dialogue lip-sync with silence handles (`in_lead_in_seconds`, `in_tail_seconds`, `in_voice_advance_seconds`) and ComfyUI 0.48.2's 3-node VAE first-frame overbake fix. |
 | [`wide-ltx25distilled`](workflows/wide-ltx25distilled.json) | LTX-2.5 distilled for wide shots (small face in frame). Seed-fragile: render 3 and keep one. |
-| [`wide-ltx23-latentsync`](workflows/wide-ltx23-latentsync.json) | LTX-2.3 + LatentSync on wide shots (experimental). |
+| [`wide-ltx23-latentsync`](workflows/wide-ltx23-latentsync.json) | **Sunset.** LTX-2.3 + LatentSync on wide shots (experimental). |
 
 ### Video: singing and dance (music-driven)
 
@@ -43,10 +47,16 @@ Companion tools:
 | [`ref2va-minimax-h3`](workflows/ref2va-minimax-h3.json) | MiniMax H3 Ref2VA + Pika Flex with **FP16 video VAE** and `ref_image_size="max"` for multi-reference character/scene lock + native audio. |
 | [`multiframe-minimax-h3`](workflows/multiframe-minimax-h3.json) | MiniMax H3 multi-keyframe timeline guidance (`MiniMaxH3AddGuide`), **FP16 video VAE**, 20-step `res_multistep` max-fidelity default with `in_use_turbo_lora` toggle. |
 | [`broll-wan22-flf`](workflows/broll-wan22-flf.json) | Wan 2.2 14B first/last frame, 20 steps, no audio. Walking shots and wides. |
+| [`movement-wan22-i2v`](workflows/movement-wan22-i2v.json) | Wan 2.2 14B MoE image-to-video (Apache-2.0) with `in_use_lightx2v_lora` toggle (20-step max fidelity default vs 4-step LightX2V turbo LoRA). |
+| [`movement-wan22-ti2v-5b`](workflows/movement-wan22-ti2v-5b.json) | Wan 2.2 5B TI2V (Apache-2.0) using the 48-channel `wan2.2_vae.safetensors` at native 24 fps (`1280x704`, 5 s). |
+| [`movement-magi2-nvfp4`](workflows/movement-magi2-nvfp4.json) | MAGI-2-preview NVFP4 540p unified **Image-to-Audio-Video (I2AV)** (10 s @ 12.5 fps) via `Colnb83/comfyui-magi2-native`. Requires a **96 GB GPU** (e.g. RTX PRO 6000 Blackwell / Colab `G4`); defaults to `text_encoder_device="gpu (low RAM)"` (~10 GB host RAM). |
+| [`movement-magi2-nvfp4-1080p`](workflows/movement-magi2-nvfp4-1080p.json) | MAGI-2-preview NVFP4 + Refiner 1080p unified **I2AV** (10 s @ 25 fps, fast `3 preview + 5 refiner` step schedule, ~17 min on 96 GB GPU). |
+| [`movement-opensorav2-i2v`](workflows/movement-opensorav2-i2v.json) | Open-Sora 2.0 11B I2V via first-party MIT `custom_nodes/video_opensorav2` (`Open_Sora_v2_Video_DC_AE` + `F32T4C128_AE` + `T5-v1.1-XXL` + `CLIP-ViT-L/14`: 100% Apache-2.0 / MIT, single-GPU 768p, zero `flux1-dev*`). |
+| [`movement-cogvideox15-i2v`](workflows/movement-cogvideox15-i2v.json) | CogVideoX 1.5 5B I2V (BF16, 16 fps, `1360x768`, 5–10 s) via first-party MIT `custom_nodes/video_cogvideox15` (`diffusers` with tiling/slicing and `model_cpu_offload` for 24 GB RTX 4090 or `gpu_full` on A100/G4). |
 | [`i2v-hunyuan15`](workflows/i2v-hunyuan15.json) | HunyuanVideo 1.5 image-to-video at 720p/24 fps, optional 1080p super-resolution pass. |
 | [`motion-wananimate2`](workflows/motion-wananimate2.json) | Wan-Animate-2 auto-loop motion transfer (16-aligned `480x848` default, Lanczos ref resize). |
 | [`motion-wananimate2-distilled`](workflows/motion-wananimate2-distilled.json) | Wan-Animate-2 distilled (fixed `wvn` UNet loader sync + 16-aligned `480x848`). |
-| [`relight-ltx23`](workflows/relight-ltx23.json) | LTX-2.3 relight IC-LoRA (`last_frame_fix=True`, standardized `in_*`/`out_*`). |
+| [`relight-ltx23`](workflows/relight-ltx23.json) | **Sunset.** LTX-2.3 relight IC-LoRA (`last_frame_fix=True`, standardized `in_*`/`out_*`). |
 | [`tts-elevenlabs-v4`](workflows/tts-elevenlabs-v4.json) | ElevenLabs Eleven v4 text-to-speech (lossless 44.1 kHz PCM wav + timestamps). |
 
 ### 3D game assets (reference views -> PBR GLB)
@@ -82,4 +92,4 @@ Every workflow ships a ComfyUI API-format graph under `workflows/api/` (with sub
 
 ## License
 
-The workflows, helper scripts, and custom nodes (`elevenlabs_v4`, `asset3d_ultrashape`) are MIT licensed (see [LICENSE](LICENSE)). Third-party models have their own terms (e.g. Ideogram 4.6 Dev permits commercial use under $1M USD annual gross revenue; UltraShape 1.0 uses the Tencent Hunyuan 3D 2.1 Community License). Check `models.json` before commercial use.
+The workflows, helper scripts, and custom nodes (`elevenlabs_v4`, `asset3d_ultrashape`, `video_cogvideox15`, `video_opensorav2`) are MIT licensed (see [LICENSE](LICENSE)). Third-party models have their own terms (e.g. Ideogram 4.6 Dev permits commercial use under $1M USD annual gross revenue; UltraShape 1.0 uses the Tencent Hunyuan 3D 2.1 Community License; CogVideoX1.5-5B-I2V uses The CogVideoX License requiring free registration at https://open.bigmodel.cn/mla/form for commercial use under 1M monthly visits; MAGI-2's `stable-audio-open-1.0` audio VAE uses the Stability AI Community License). Open-Sora 2.0 Video DC-AE (`movement-opensorav2-i2v`) and Wan 2.2 (`dialogue-wan22-s2v`, `movement-wan22-i2v`, `movement-wan22-ti2v-5b`) are 100% Apache-2.0 / MIT. Check `models.json` before commercial use.

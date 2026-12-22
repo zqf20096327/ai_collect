@@ -203,7 +203,8 @@ to start a fresh interactive session without other flags.
 | `--continue` | On only with no arguments | Resume the most recent session for this directory |
 | `--session <id>` | — | Resume by session id |
 | `--fork <id>` | — | Fork an existing session |
-| `--no-hooks` | false | Disable all hooks |
+| `--no-hooks` | false | Disable all hooks (and `[[watch]]` pollers) |
+| `--no-watch` | false | Do not start `[[watch]]` pollers |
 | `-a`, `--approve` | false | Trust project resources for this run |
 | `-N`, `--distrust` | false | Distrust project resources |
 | `--skill <path>` | — | Load a skill file/dir (repeatable) |
@@ -513,10 +514,21 @@ written to `accounts.toml` at once.
 | Tab | Shows | Keys |
 |---|---|---|
 | **Settings** | Account switch and balance | Space toggles the account; Enter confirms it is already saved and returns to the list; ↑↓ changes the account |
-| **Models** | Chat models only, with switch, limit, period and usage | ↑↓ model; Space toggles; Enter edits the quota (`20M`, `500k`, `0` = unlimited), Tab cycles the period, Enter saves, Esc cancels |
+| **Models** | Chat models only, with switch, limit, period and usage | ↑↓ model; Space toggles; Enter edits the quota (`20M`, `500k`, `0` = unlimited), Tab cycles the period, Enter saves, Esc cancels. An expanded model has a **Vision** row: Space/Enter/→ cycles automatic → on → off |
 | **Stats** | Per model: calls, success rate, avg/p50/p90 response time, time to first byte, retries, tokens this period and in total, task success and samples | ↑↓ scroll; narrow terminals drop columns |
 
 If a save fails, the edit stays open; fix it and press Enter again.
+
+**Vision** decides whether images (e.g. from the `read` tool) are sent to a
+model or replaced with a "model does not support vision" note. The row shows
+`Vision: yes|no` and its source: `models.json` (the bundled catalogue or your
+`~/.nanopi/models.json`), `name rule` (guessed from the model name) or `manual`.
+A manual choice is saved per account and model, and wins over both:
+
+```toml
+[accounts.office.models."glm-5.3-flash"]
+vision = true   # remove the key for automatic
+```
 
 ### Worker routing
 
@@ -550,7 +562,7 @@ use `/profile show` for the full roster and availability details.
 |---|---|
 | **Auto** | Balanced (default). Scores success, cost and speed; draws each candidate's success from its Beta posterior (Thompson sampling) and explores uniformly 5% of the time (`auto_explore`). |
 | **High Quality** | Capability first: tier and measured success dominate, cost and time barely count. |
-| **Economy** | Cost first: trades up to 0.4 expected success for the cheapest worker. Replaces Fast; `preference = "fast"` in an old profile is read as `economy`. |
+| **Economy** | Cost first: trades up to 0.4 expected success for the cheapest worker. Explores 15% of the time (`economy_explore`): a random qualified worker within 1.5 utility points of the best, weighted toward models with fewer than 5 samples. Replaces Fast; `preference = "fast"` in an old profile is read as `economy`. |
 
 Every preference scores only workers that pass every guard (pool, project
 restriction, capabilities, disabled rules, health, account circuit, budget,
@@ -586,6 +598,7 @@ example `Auto: org/coder — success 0.91 (n=14) · beats org/big 0.93 (n=9) (co
 ```toml
 [orchestrator]
 auto_explore = 0.05         # 0 disables exploration; 0..=1
+economy_explore = 0.15      # Economy exploration; 0 disables
 ```
 
 Economy ranks candidates that are estimated to succeed at least 0.6 of
@@ -737,7 +750,7 @@ doesn't know to `custom`:
 
 ```json
 {
-  "generated_by": "0.19.2",
+  "generated_by": "0.19.3",
   "custom": [
     { "id": "some-new-model", "vendor": "openai", "context_window": 2000000 }
   ],
@@ -823,14 +836,18 @@ own `stop_agent` when you ask it to, or by quitting nanopi. Bare `/agents`
 opens a picker over every agent of the run, finished ones included
 (<kbd>↑</kbd>/<kbd>↓</kbd> to choose). <kbd>Enter</kbd> opens a **read-only live
 panel** on the right: the screen splits, the conversation and your prompt stay
-on the left. It opens on that agent's **dispatch brief** — the task as it was
-written in the archived `brief.md` (never the front matter) and the plan steps,
-if the dispatch had a plan, grouped under their goals with `k/n` per goal,
-submitted steps ticked with their time and the first line of their summary, and
-the current step highlighted — and <kbd>Tab</kbd> moves on to that agent's
-per-request response page (its own request timings and retries, not any global
-average), then its replies, every tool call, the head of each tool result, and
-the post-run timeline. On the per-request page the HTTP status and the stream
+on the left. It opens on that agent's **workflow** — the submitted plan steps
+with their timestamps, the current phase (waiting on a model response, a
+running tool, or the run's end), and a chronological log that correlates each
+request, tool call and transcript reply with `request #n` numbers. <kbd>Tab</kbd>
+moves to **requests**: one row per logical request with start, end, elapsed,
+last-try headers, first model output, tries and status, plus the median of
+recent completed requests from this run only. <kbd>d</kbd> expands the selected
+row's attempts, input, reply and tools; <kbd>n</kbd>/<kbd>p</kbd> move the
+selection. <kbd>Tab</kbd> then moves to the dispatch **brief** (the task as it
+was written in the archived `brief.md`, never the front matter, with plan
+steps grouped under their goals), then the post-run **timeline**. On the
+requests page the HTTP status and the stream
 result are separate facts (`HTTP 200 · body 2.5s`, never `failed HTTP 200`),
 request rows are numbered and tool rows marked `tool …`. You cannot type to
 the agent; everything you type still
@@ -1287,6 +1304,37 @@ For all four, the `matcher` runs against the turn number string (so `^1$` fires 
 
 Two more fire around context compaction: `session_before_compact` and `session_compact`. Both are advisory, and their `matcher` runs against the reason string (`threshold` or `manual`).
 
+## Watch sidecar (`[[watch]]`, `/watch`)
+
+A `[[watch]]` entry polls a cheap shell command in the background and wakes the session only when there is new work. Polling costs no model tokens; a notice starts one ordinary turn at the next turn boundary (never mid-turn, and never while you are typing). Configure it in `config.toml`:
+
+```toml
+[[watch]]
+name     = "workbench"                                    # [a-z0-9_-]{1,32}, unique, not "all"
+command  = "WB_TOKEN=$WB_WATCH_TOKEN wb inbox --watch"
+interval = "30s"                                          # 5s..1h, default 30s
+# instructions = "Run `wb next` and handle the work item."   # optional guidance line
+# timeout = "10s"  cooldown = "60s"  max_notices_per_hour = 20  enabled = true
+```
+
+`name` and `command` are enough. nanopi hands the model structured facts and the model works out how to handle them; a notice is a fixed header, the validated keys and a guidance line:
+
+```
+[watch workbench] 2 new item(s), 3 pending, from `WB_TOKEN=*** wb inbox --watch`.
+New keys: w-101, w-102
+The poll only counts items; it never claims or acknowledges them. Use the tool or CLI that manages this source to inspect and take the items, then handle them. If it is unclear how, stop and report what you found.
+```
+
+The `New keys:` line lists at most 20 keys in first-seen order, then `(+N more)`, and is left out when the command prints only a `count`. The command is shown with secrets redacted, whitespace collapsed and capped at 200 characters. `instructions` (plain text, up to 500 characters, only `{count}`, `{new}`, `{name}` are substituted) replaces the default guidance line. `notify` is the deprecated older name of `instructions` with the same rules, so existing configs keep working; its sentence now becomes the guidance line under the structured header. Setting both is a config error.
+
+- **Contract.** The command runs through the same shell as hooks and jobs (`-c`) in the session cwd and inherits nanopi's environment. Exit 0 and one JSON object on stdout, `{"count":N,"keys":["id",...]}`, is a successful poll; `keys` (optional) dedups, so an item is noticed once. Any other exit, a timeout, more than 64 KiB of output or bad JSON is a failure: backoff doubles the interval up to 10 minutes, and 5 failures in a row pause the watch. Nothing from stdout or stderr reaches the model: a notice holds only the watch name, two integers, the redacted configured command, the `keys` that passed `[A-Za-z0-9_.:-]{1,64}` validation, and a guidance line you wrote (or the default).
+- **Workbench.** Use the per-run **watch token** (`watch_tokens.E` from `POST /runs`) in `WB_WATCH_TOKEN`, not the role token: it can only read the inbox summary, so the poller can never ack or submit. The session itself runs `wb next` with its role token.
+- **Trust.** A watch runs a shell command on a timer with your rights. Watches in your global `config.toml` always run; watches in a project's `.nanopi/config.toml` run only when the project is trusted (`-a` or a saved trust decision), otherwise nanopi prints `ignored N project [[watch]] (project not trusted; run with -a)`.
+- **Switches.** `--no-watch` starts no pollers; `--no-hooks` implies it. `-p` and worker/background modes never poll. Quitting kills every running poll.
+- **`/watch`** lists each watch (state running/paused/backoff, last poll and its duration, last count, notices this hour / limit, notified-but-pending keys, failures, the redacted command). `/watch pause <name|all>`, `/watch resume <name|all>` (clears failures and polls at once) and `/watch run <name>` (poll now; the cooldown still applies). The status strip shows `◉ watch 1 held` / `paused` / `failing` only when something needs attention. None of this output enters the model context.
+
+Design: [`docs/design/watch-sidecar.md`](docs/design/watch-sidecar.md).
+
 ## WASM extensions (v0.11.0)
 
 Shell hooks can observe and veto, but they can't add a tool the model is allowed to call. Extensions can. A nanopi extension is a WebAssembly component — written in Rust, Go, C, or anything else that compiles to WASM — whose exported tools show up in the model's tool list next to `bash` and `read`.
@@ -1435,22 +1483,4 @@ Plugins are loaded at startup and on `/new`, `/resume`, `/fork`, `/import` — a
 
 A tool call already in flight when a reload lands is **refused, not executed and not silently substituted**: the plugin's old instance recognises that it has been replaced and returns an `error:` string naming the reload as the reason, both before the call starts and after the guest returns. The second check is the one that matters — you are never told a call succeeded when its result came from code that has since been replaced. Side effects the call already had (a file written, an HTTP request sent) stand, and the refusal says so. Events are not delivered to a replaced instance at all.
 
-Host-side plugin state survives a reload, deliberately: the plugin's host-store files (they are on disk, and a reload is not a factory reset), and the `plugin_send` loop guard and spent per-session message budget (otherwise `/reload` would be a budget refund, and a plugin could reload itself out of its own limit). The one exception is a plugin's system-prompt contribution, which is dropped if the plugin is gone from the config or has lost `allow_context` — keeping it would put text in the prompt that nothing live can account for.
-
-## Versions
-
-| Version | Status | Size | Notes |
-|---|---|---|---|
-| **v0.19.0** | current | 3.7 MB | Measured worker routing: dispatch outcomes (`supersedes`, stop source, daily usage) in `stats.db` v3, `nanopi stats backfill-outcomes` and `/stats outcomes`; scored Auto (Thompson sampling, 5% exploration), High Quality and Economy (replaces Fast) with a reason per pick; account balances and usage limits in the profile editor, `/usage` and routing; Claude prompt-cache breakpoints and worker cache hit rates; slim worker reports, status-strip thinking ticker, panel dialog view, rotating tips; `/account` settings panel (Settings / Models / Stats), global account/model switches and per-model token quotas; `account add` probes the model list instead of asking for a model; non-chat models hidden from pickers |
-| v0.18.6 | released | 3.5 MB | /goal preflight alignment interview (confirmed agreement; `NANOPI_GOAL_CRITERIA` for headless runs); unattended `/goal` and `/loop` never open `ask_user`; bash tool 120 s default timeout with `timeout_secs` (1..=3600) and process-group kill; provider failure diagnostics and `(recorded failure: …)` health text; watchdog per-agent events, repeated-failure warnings and independent-model LLM check; status strip and slash-palette paste fixes; generic vision detection; latency stats in milliseconds; new `docs/environment.md` |
-| v0.18.5 | released | 3.5 MB | Background review pipeline (hidden read-only reviewer, `review_queue`, ratings.db v4) replaces `review_agent`; `[feedback] enabled` / `/feedback on\|off` switch; background parallel/chain dispatch in the TUI; transient provider errors retried and failed workers auto-continue; images kept for routed Claude models |
-| v0.18.4 | released | 3.2 MB | Ratings evaluated per model (`/feedback models` summary, `/feedback recent` shows the model); agents strip phase labels (`▶ <command> · Ns`, `thinking · after …`, `replying`), wrapped long commands and last 3 completed tool calls |
-| v0.18.3 | released | 3.2 MB | `review_agent` checklist reviews (ratings.db v2); SystemOne decision integration with circuit breaker and fallback ladder; local decision history (ratings.db v3); standalone `tools/systemone-sync`; agent strip with redacted real commands and honest busy bar |
-| v0.18.2 | released | 2.6 MB | Auto worker routing through an optional Jev/Laya-compatible SystemOne decision service, or random assignment without one; legacy routing settings removed; interactive backup import with per-section skip/merge/overwrite, sessions and rollback snapshots |
-| v0.18.1 | released | 2.7 MB | Orchestrator routing details, per-worker cache and phase timings; safe worker continuation, pause and resume; Fast-mode integration checks after all worker activity settles; encrypted backup import/export for profiles, accounts, skills, MCP and memory; per-endpoint main-model cache metrics; GLM-5.4 defaults |
-| v0.18.0 | released | — | Provider accounts (`accounts.toml`; key file, env or macOS Keychain) with automatic profile migration and `nanopi migrate`; per-account model discovery (`/account`, `/model refresh`); profile-owned cross-account worker routing (High Quality/Fast/Auto); budgets, per-account concurrency, failover and `/usage`; worktree merge queue with verify and `/agents merge\|resolve`; session retention and `/sessions` |
-| v0.17.3 | released | 2.2 MB | Bare `nanopi` resumes the last session; slimmer footer (no zero token counts, 12-column context bar, effective effort only) and compact bar; agent elapsed time beside name/id; `/agents list` grouped active/finished with short figure bios |
-| v0.17.2 | released | 2.3 MB | Named agents (random historical figures, never repeated); agents say why they stopped and `/agents continue` picks them up; higher sub-agent limits; Dream with a live panel and a structured summary; `/image <path>` and auto-detected inline images with the logo at startup; input history position and line-wise arrows; build tag in `--version` |
-| v0.17.1 | released | 2.2 MB | Live compaction progress with input queued until it finishes; collapsed agent reports (Ctrl+G shows all); per-agent progress bar; CJK-aware scrollback wrapping; Dream times in local time |
-| v0.17.0 | released | — | `/effort`; persistent experience library and nightly Dream; read-only agent panel and shared status checks |
-| v0.16.1 | released | 2.0 MB | `/goal` (work until a verified condition), `/loop` (fixed or self-paced), background
+Host-side plugin state s

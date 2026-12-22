@@ -24,6 +24,20 @@ claude
 /caligrafy-quill:idea A reading list: I add books I want to read, mark them as read, and rate them from 1 to 5.
 ```
 
+**Or add Caligrafy to Claude Code once, for every folder.** Install the plugin from GitHub, then start Claude Code in an
+empty folder and describe your idea the same way. Claude gets the framework into that folder before it builds:
+
+```bash
+claude plugin marketplace add caligrafy/caligrafy-quill
+claude plugin install caligrafy-quill@caligrafy
+```
+```
+/caligrafy-quill:idea A reading list: I add books I want to read, mark them as read, and rate them from 1 to 5.
+```
+
+Inside a Caligrafy project, the project's own copy of the plugin runs and this one stays off, so each project keeps the
+plugin of its own release. `claude plugin marketplace update caligrafy` brings the newest one for new folders.
+
 Claude then works in three steps, and you take part in each one:
 
 | | You | Claude and Caligrafy |
@@ -117,7 +131,7 @@ Claude call the same capability, under the same rules and the same permissions, 
 audit log.
 
 The framework also gives you what every application needs around its features. It includes routes, sign-in and
-passkeys, forms, a query builder, migrations, payments, notifications, scheduled and background jobs, translations,
+passkeys, forms, a query builder, lists that search, filter and page themselves, migrations, payments, notifications, scheduled and background jobs, translations,
 tests and a production Docker image. The `caligrafer` command creates and checks each part, and the
 [Caligrafy course](https://github.com/caligrafy/caligrafy-quill-course) teaches the framework step by step.
 

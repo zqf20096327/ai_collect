@@ -1,12 +1,39 @@
 # Orchez
 
-Orchestration made easy. Describe the job, meet your team.
+Describe the job, meet your team. Orchez is a local app that plans a small team of AI agents for it and runs them on one shared board, where a teammate reviews the work (and with Claude Code, runs it) before it counts as done.
 
-Website: https://orchez.tanbirramim.com
+[![npm](https://img.shields.io/npm/v/orchez)](https://www.npmjs.com/package/orchez) [![CI](https://github.com/TanbirRamim/orchez/actions/workflows/ci.yml/badge.svg)](https://github.com/TanbirRamim/orchez/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/TanbirRamim/orchez)](LICENSE)
 
-You write what you want done. Orchez proposes a small team of AI agents and writes a job card for each one: what it is for, what it does, its rules, who it hands work to, and what "done" means. You can change any of that before the team starts and while it works. Then the agents pick up tasks from a shared board, send each other messages, review each other's work and fix what the reviewer asks for. Each agent works in its own git worktree, and finished work is merged into one result folder.
+<a href="https://youtu.be/eHWBLKIXv0U"><img src="docs/media/review-loop.gif" width="100%" alt="A real Orchez run: the Tester opens the page, runs the computer-move code, and sends the task back because the game can't be played with the keyboard."></a>
 
-Orchez does not promise a good result. What it gives you is work you can see: who is doing what, what got reviewed, what was sent back and why. You can pause, step in with a message, edit someone's job card, add or remove an agent, and resume.
+A real run with Claude Code, sped up: the Tester runs the code and sends a task back because the game can't be played with the keyboard. [Watch the 2-minute video](https://youtu.be/eHWBLKIXv0U).
+
+```sh
+npx orchez serve
+```
+
+Needs Node 22.13 or newer and git. Then open http://localhost:4317. Orchez uses an AI you already have, such as a signed-in Claude Code, or an API key. No AI set up? Pick "Demo (no AI)" to watch how a run works.
+
+[Website](https://orchez.tanbirramim.com) · [Replay a real run in your browser](https://orchez.tanbirramim.com/demo/) · [Video](https://youtu.be/eHWBLKIXv0U) · [Troubleshooting](docs/troubleshooting.md)
+
+## How it works
+
+1. You describe the job in a sentence or two. The planner proposes the smallest team that fits and a list of tasks.
+2. Each agent gets a job card: what it's for, what it does, its rules, who it hands work to and what "done" means. You can edit any card before the start or while the team works.
+3. Agents pick up tasks from a shared board and message each other. Each one works in its own git worktree, and finished work is merged into one result folder.
+4. A reviewer on the team checks finished tasks and sends them back with notes until they pass. A task that still fails after two rounds of fixes (you can change the limit), or a question for you, waits under "Needs you".
+5. Checks run the work. With Claude Code, reviewers run commands in a sandbox, and Orchez opens web pages in a headless Chrome for them (Chrome or Chromium has to be installed). Each check says whether it ran the work, looked at the page or only read it.
+6. The run ends as "Tested", "Partly tested" or "Done, not tested", with a list of what was checked and how.
+
+A run can start from an empty folder to build something new, or from a git repository of yours: the team works on a copy and hands the change back as a branch, and your checkout isn't touched. See [Work in an existing project](#work-in-an-existing-project).
+
+A team is slower and costs more than one agent. On six small bug fixes taken from a real project (copied into an empty run folder), an Orchez run with Claude Code took about 5 times as long and cost about 4 times as much as a single Claude Code prompt, and the fixes passed the same tests. What the extra time bought: every run added a regression test, and a separate checker ran the work before calling it tested. For a quick fix you'll check yourself, one agent is the better tool.
+
+Orchez does not promise a good result. What it gives you is work you can see: who is doing what, what got reviewed, what was sent back and why. You can pause, step in with a message, edit a job card, add or remove an agent, and resume.
+
+## Works with
+
+Claude Code (your subscription) is tested end to end. Codex, Antigravity, Ollama and the API-key providers (Anthropic, OpenAI, Google Gemini, OpenRouter, Nebius Token Factory and any OpenAI-compatible server) are supported and marked experimental, because most of them have only run against test fakes so far. [Which AI it uses](#which-ai-it-uses) says how far each one has been tried.
 
 ## Status
 
@@ -14,13 +41,7 @@ Early and local only. 0.2 is the first version where a finished run tells you wh
 
 ## Quick start
 
-You need Node 22.13 or newer (it uses the built-in `node:sqlite`) and git.
-
-```sh
-npx orchez serve
-```
-
-It prints where Orchez is running and which AI providers are ready:
+Orchez needs the built-in `node:sqlite`, which is why it wants Node 22.13 or newer. `npx orchez serve` prints where it is running and which AI providers are ready:
 
 ```text
   Orchez 0.2.0
@@ -53,10 +74,12 @@ Stuck during setup? See [Troubleshooting](docs/troubleshooting.md).
 
 ## The CLI
 
-Everything in the UI also works from a terminal. The examples use a clone (`pnpm orchez`); with the npm package, type `npx orchez` or `orchez` instead:
+Almost everything in the UI also works from a terminal. Answering a team's question under "Needs you" still needs the web UI. The examples use a clone (`pnpm orchez`); with the npm package, type `npx orchez` or `orchez` instead:
 
 ```sh
 pnpm orchez run "Make a tic-tac-toe game in a single index.html file" --provider claude-cli
+pnpm orchez run "Fix the crash when the list is empty" --project ~/code/my-app
+pnpm orchez handback last                # a project run's work as a branch, now
 pnpm orchez runs
 pnpm orchez status last                  # <run> is an id, the start of one, or "last"
 pnpm orchez log last --follow
@@ -113,6 +136,7 @@ Checked
 
 The two builders worked at the same time, and the checker sent the page back for a real bug: it called functions the maths file didn't have. Checks still don't type into the page, and the checker said so. Opening it afterwards showed 10 km as 6.21 mi and a clear message for "abc". A run where nothing was run or opened ends with "! Done, not tested" instead, and a demo run says it used no AI.
 
+- **Cost** is the whole run: planning plus every agent turn, in the summary at the end of `run` and `log --follow`, and in the app's Result tab. With Claude Code or Codex on a subscription it's the API-equivalent price the CLI reports, which your plan covers; demo runs say they used no AI.
 - In `run`, Ctrl-C once pauses (agents finish their current step) and twice stops. `-q` prints only the summary, and `-v` adds tool steps.
 - Exit codes: 0 when every task is done, 1 when a run ends any other way or a command fails, 2 for a mistyped command or flag, and 130 after Ctrl-C.
 - `runs`, `status`, `providers` and `log` take `--json`. Piped, `runs` and `providers` print tab-separated rows without colour, so `grep`, `cut` and `jq` work.
@@ -131,6 +155,23 @@ Each run gets a folder in `~/.orchez/runs/<run>/`:
 - `worktrees/<agent>/` is where each agent works, on its own branch.
 
 The run's git history shows every agent's commits and every merge.
+
+## Work in an existing project
+
+Point Orchez at a git repository and the team works on your code instead of an empty folder. In the app, click **Work in an existing project** under the job box and type the folder; in a terminal, add `--project <folder>` to `run` or `plan`.
+
+- **What it needs.** A git repository inside your home folder with at least one commit and nothing uncommitted. A dirty repository is refused with the files that changed and what to do (`git stash` or commit them). A folder that isn't a repository is refused with the three commands that make it one. To allow other places, set `ORCHEZ_PROJECT_ROOTS` to a list of folders (separated like `PATH`). Projects over 100,000 files are refused.
+- **What the team sees.** Orchez copies your last commit into the run's own `main/` (a clone, not a worktree, so nothing is written into your `.git` while the team works). The planner gets the file tree, the README, build files such as `package.json`, `pyproject.toml` or `Cargo.toml`, `CONTRIBUTING.md`, and the test command Orchez found. Agents are told to keep the project's style and change only what the job needs.
+- **What comes back.** When the run is done, the changes are one commit on top of the commit the team started from, on a new branch `orchez/<job>` in your repository. Your checked-out branch, your files and your index aren't touched. The app's Result tab lists only the changed files, with a diff, and shows the commands to look at the branch, merge it, or delete it. A name that's taken gets `-2`, `-3`; a branch you deleted is made again. `orchez handback <run>` (or **Make the branch now**) hands back what the team merged so far, from a run that is paused, stopped or still going.
+- **Dependencies.** An ignored `node_modules`, or a `.venv`, `venv` or `env` with a `pyvenv.cfg`, is linked into the folder of every agent that runs code in Claude Code's sandbox, so tests run without installing anything. Agents can read these folders but not change them. Without that sandbox (`--no-verify`, `--allow-shell`, other providers) nothing is linked, so an install can't reach your project. Test runs' caches (`__pycache__`, `.pytest_cache`, `.next` and the like) are never committed.
+
+What it doesn't do yet:
+
+- Untracked files and the contents of submodules aren't copied. Orchez warns before the run.
+- Projects that use Git LFS are refused for now.
+- A dependency that has to write into `node_modules` or the venv at test time (some build caches, `pip install -e` in the sandbox) fails, because those folders are read-only to agents. An editable install in your venv points at your checkout, not the team's copy, so the team's tests import your unchanged code or can't read it at all: install the project normally, or run with `--no-verify`.
+- Workspaces (pnpm, npm or yarn) whose `node_modules` link to other packages of the repository (those links lead to your checkout, not the team's copy), Rust and Go projects that fetch crates or modules, and anything else that needs the network or caches in your home folder, won't build in the sandbox.
+- It never merges, pushes or opens a pull request. That stays with you.
 
 ## Which AI it uses
 
@@ -210,10 +251,10 @@ Shell access is off by default. With it off, Claude Code agents can only read an
 
 ### Checks that run the work
 
-Reviews and check tasks (a tester's tests, the final check) don't only read the work. With Claude Code they get a `Bash` tool inside Claude Code's own sandbox (Seatbelt on macOS, bubblewrap on Linux), set up by Orchez for that one turn:
+Agents don't only read the work. With Claude Code, the makers who write it and the reviews and check tasks (a tester's tests, the final check) get a `Bash` tool inside Claude Code's own sandbox (Seatbelt on macOS, bubblewrap on Linux), set up by Orchez for that one turn. Makers run their own code and tests before they hand work over, so a review isn't the first time anything runs; reviews and checks run it again:
 
 - Commands can write only in the agent's own folder and Claude Code's own temp folder (`/tmp/claude-<uid>`). The run's result folder, its `.git` and the folder's `.git` pointer stay read-only.
-- They can't read your home folder, `~/.ssh`, `~/.aws`, `~/.config`, keychain files, the Orchez database, other runs or Orchez's temp files. The project, and the Node or Python on your `PATH`, stay readable. A Node or Python from a version manager that works through shims (pyenv, rustup) may not run, because its files are in your home folder.
+- They can't read your home folder, `~/.ssh`, `~/.aws`, `~/.config`, keychain files, the Orchez database, other runs or Orchez's temp files. The project, and the Node or Python on your `PATH`, stay readable, and so do a project run's linked `node_modules` or venv. A Node or Python from a version manager that works through shims (pyenv, rustup) may not run, because its files are in your home folder.
 - There's no network, not even to Orchez on `127.0.0.1`. Environment variables that look like secrets (`*_TOKEN`, `*_KEY`, URLs with a password) are removed.
 - If the sandbox can't start, the command doesn't run. Nothing falls back to running unsandboxed.
 
@@ -279,8 +320,8 @@ node scripts/smoke/check-tictactoe.mjs ~/.orchez/runs/<run>/main/index.html
   - Antigravity's `auto` mode needs its terminal sandbox and a personal account. Where it isn't available, the CLI falls back to its default mode, and with `--allow-shell` file edits may then be refused.
 - Checks open a page and look at it, but they don't click through it yet. Agents can't use the internet, so research jobs rely on what the model already knows.
 - The sandboxed checks were tried on macOS (Claude Code 2.1). On Linux they rely on Claude Code's bubblewrap sandbox, which hasn't been tried with Orchez yet.
-- Nothing is packaged yet. There's no desktop app (Tauri is planned) and no one-click install.
-- Tested on Node 22 and 24, on macOS and Linux (CI runs all four). An older Node stops with a message saying which version is needed. Windows hasn't been tried.
+- There's no desktop app yet (Tauri is planned). For now it runs from npm or from a clone.
+- Tested on Node 22 and 24, on macOS, Linux and Windows (CI runs all six). An older Node stops with a message saying which version is needed. On Windows, checks read the work and open the page but don't run it, because Claude Code's sandbox is macOS and Linux only, and nobody has done a real run there yet.
 
 Smaller known problems are listed in [KNOWN-ISSUES.md](KNOWN-ISSUES.md).
 
@@ -306,3 +347,5 @@ Thanks to everyone who has contributed: [@adarshcode007](https://github.com/adar
 ## License
 
 [MIT](LICENSE)
+
+Also by Tanbir: [Open Source Radar](https://tanbirramim.github.io/open-source-radar/), beginner issues from active projects.

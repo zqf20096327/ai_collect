@@ -112,7 +112,7 @@ Most AI bots are a command line with a chat bubble. You @ them, they answer, the
 | **What it remembers** | This thread, maybe | One long memory across every channel, kept on disk |
 | **How it works** | Calls the tools someone wired in | Writes and runs its own code on its own computer |
 | **What happens later** | Nothing | It sets its own reminders and comes back |
-| **After a crash** | Starts over, or sends twice | Picks up where it stopped. Never sends the same message twice on Slack. A crash at the moment of a send can send it twice on Telegram, Teams, WeChat and WhatsApp, on Discord when the bot is back more than a few minutes later, on Feishu and Lark more than an hour later, and on email with a mail server that keeps no copy in Sent ([see why](docs/status.md)) |
+| **After a crash** | Starts over, or sends twice | Picks up where it stopped. A bot's message never goes out twice. When the app cannot say whether one went out, the bot decides whether to say it again ([see why](docs/status.md)) |
 
 ## What it does
 
@@ -180,7 +180,7 @@ More in [docs/memory.md](docs/memory.md): what a memory file holds, the tidy, an
 
 ### 🛟 Durable by design
 
-Built on [pi-durable](https://github.com/earendil-works/pi), every step is journaled. Kill the process in the middle of a task and it continues after restart. Every incoming event is written to disk before it is acknowledged. Every outgoing message carries a send ID, and after a crash the bot checks whether the message already went out before it sends again, where the platform lets it (Slack; Discord, Feishu and Lark for a while; email where the server keeps a copy in Sent; see [Status](docs/status.md)). Messages to one place go out in the order the bot sent them, each once the one before it is posted or has failed, so a reply in several messages reads in order; sends to other places do not wait. A message sent to a person, not to a place, has a line of its own: on Telegram, one to a person (`telegram:@123`) and one to their chat (`telegram:#123`) can arrive in either order.
+Built on [pi-durable](https://github.com/earendil-works/pi), every step is journaled. Kill the process in the middle of a task and it continues after restart. Every incoming event is written to disk before it is acknowledged. Every message the bot sends carries a send ID and goes out at most once: when a crash hides whether it went out, Pots looks for it where the platform lets it (Slack, email), and else the bot decides (see [Status](docs/status.md)). Messages to one place go out in the order the bot sent them, each once the one before it is posted or has failed, so a reply in several messages reads in order; sends to other places do not wait. A message sent to a person, not to a place, has a line of its own: on Telegram, one to a person (`telegram:@123`) and one to their chat (`telegram:#123`) can arrive in either order.
 
 ### When the model cannot answer
 
@@ -217,7 +217,7 @@ On Windows, in PowerShell:
 irm https://pots.sh/install.ps1 | iex
 ```
 
-The script installs Node.js 24 when you do not have it, only for Pots (your own Node.js stays as it is), and on Windows also Git for Windows. Then it starts `pots init`, which opens the setup page in your browser; on a server, it gives a link with a QR code for your phone. Read the scripts first if you like: [install.sh](scripts/install.sh), [install.ps1](scripts/install.ps1). To update Pots later, run the same line again.
+The script installs Node.js 24 when you do not have it, only for Pots (your own Node.js stays as it is), and on Windows also Git for Windows. Then it starts `pots init`, which opens the setup page in your browser; on a server, it gives a link with a QR code for your phone. Read the scripts first if you like: [install.sh](scripts/install.sh), [install.ps1](scripts/install.ps1). To update Pots later, run `pots update`.
 
 Questions or stuck? Ask in [our Discord](https://discord.gg/xuEDHaRts3). A Pots bot answers there too.
 
@@ -242,13 +242,14 @@ To add another bot, ask a bot you have to make one, or run `pots bot new <name> 
 | `pots chat` | Talk to a bot in this terminal; `--browser` opens the same chat in this computer's browser, `--link` prints a link to it with a QR code for another device |
 | `pots status` | The gateway, the service, each bot and any available update |
 | `pots service install \| uninstall \| restart \| logs` | The gateway as a background service: launchd on macOS, systemd on Linux (`--system` for a server), Task Scheduler on Windows. `install` and `restart` wait until the new gateway runs, then say its version and which bots run |
+| `pots update [<version>]` | Update Pots to the newest version on npm, or the one you name, and restart its service |
 | `pots start` | Run the gateway in this terminal instead |
 | `pots bot new \| list` | Create and list bots |
 | `pots trace` | What a bot did: its last wakes, or one wake from the events to its run, the runs of the children it started, and the messages it sent, with how much of each model request the provider's prompt cache served |
 | `pots admin <command>` | Windows: run a command as administrator without Windows' prompt; `--check` says whether it works, `--setup` asks Windows for it once |
 | `pots children [--stop <id> \| --stop-all]` | The children a bot started for longer work, with each one's thinking level, the model the bot chose for it, and what each one that works does now, or stop them |
 
-To upgrade, run the install line again. If you installed with npm, run `npm install -g pi-durable-bot@latest`, then `pots service restart`.
+To upgrade, run `pots update`. If `pots` does not run, or is too old to have that command, run the install line again.
 
 Pots checks npm once a day. It sends only the package name. `pots status` shows an update when Pots finds one. The first bot you DM can mention it in your conversation if it would help you. With your OK, it updates Pots and restarts all the bots here. If you say "not now" or don't reply, it leaves it there, even if more versions come out. Pots offers another update only after you upgrade and at least a week after the last offer.
 
@@ -267,6 +268,14 @@ More in [docs/models.md](docs/models.md): the fields of `bot.json` and the judge
 The bot uses [MCP](https://modelcontextprotocol.io) servers through pi's own MCP support. They are set in pi's files: `~/.pi/agent/mcp.json` for every bot on the computer and the [pi](https://github.com/earendil-works/pi) command line, and `.pi/mcp.json` in a bot's `workspace/` for that bot alone.
 
 More in [docs/computer.md](docs/computer.md#mcp-servers): the `pots mcp` commands and sign-ins.
+
+## Community projects
+
+Made by other people, not part of Pots. They can read your bots' chats and use your SSH keys, so run only what you trust.
+
+- [Herbotz](https://github.com/hertz-hwang/herbotz) by hertz-hwang: a native Mac app for the bots on your Mac and your SSH servers. Talk to them, read their chats in other apps, and edit their settings and memory.
+
+Made something for Pots? Show it in [our Discord](https://discord.gg/xuEDHaRts3).
 
 ## How it decides to act
 

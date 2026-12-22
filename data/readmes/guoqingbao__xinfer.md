@@ -123,7 +123,7 @@ Add `--kvcache-dtype` to compress KV cache and extend context length:
 | **Qwen3.5/3.6/3.8 27B** (**Multimodal**) | Q4_K_M/IQ4 | **27B (Dense)** | **61.9** tokens/s |
 | **Qwen3.5/3.6/3.8 27B** | FP8 | **27B (Dense)** | **52.2** tokens/s (**Hopper**) |
 | **Qwen3.6-35B-A3B** (**Multimodal**) | FP8 | **35B (MoE)** | **120** tokens/s (**Hopper**) |
-| **Qwen4-35B-A3B-FP8** | FP8 MoE + FP8 PLE (host RAM) | **35B (3B active)** | **71.59** tokens/s |
+| **Qwen4-35B-A3B-FP8** | FP8 MoE + FP8 PLE (host RAM) | **35B (3B active)** | **87.9** tokens/s |
 | **GLM4.7 Flash** | NVFP4 | **30B (MoE)** | **79** tokens/s (**Hopper, Software FP4**) |
 | **Gemma4-31B** | ISQ (BF16→Q4K) | **31B (Dense)** | **55** tokens/s (**Hopper**) |
 | **Gemma4-26B-A4B** | NVFP4 | **26B (MoE)** | **137.23** tokens/s (**RTX 5090**) |
@@ -218,7 +218,7 @@ xinfer --m unsloth/Qwen3.5-4B-GGUF --f Qwen3.5-4B-Q4_K_M.gguf
 ---
 
 ## 📘 Usage
-> For **Python installaion**, running model with `python3 -m xinfer.server` 
+> For **Python installation**, running model with `python3 -m xinfer.server` 
 
 > For Docker builds, refer to [**Run xInfer in Docker →**](docs/docker.md)
 
@@ -233,6 +233,8 @@ xinfer --m Qwen/Qwen3.6-27B-FP8 --ui-server
 # Qwen4-35B-A3B-FP8 (text inference; PLE defaults to host RAM, about 19.1 GiB)
 # Allow up to four active requests to be batched together
 xinfer --m /data/Qwen4-35B-A3B-FP8 --ui-server --max-num-seqs 4
+
+xinfer --m unsloth/Qwen4-35B-A3B-GGUF --f UD-Q4_K_M
 
 # Optional: avoid eagerly copying the PLE table into RAM; accessed pages use OS page cache
 XINFER_QWEN4_PLE_STORAGE=mmap xinfer --m /data/Qwen4-35B-A3B-FP8 --ui-server

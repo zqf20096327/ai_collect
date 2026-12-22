@@ -41,7 +41,7 @@
 Everything you would check at your desk, from wherever you are. Pulse shows the agent's real work as it happens, laid out for one thumb.
 
 - **See what it's doing, as it does it.** Every file it reads, change it makes and test it runs appears the moment it happens; step in mid-task or stop it.
-- **Get a tap when it needs you.** Pulse notifies you when a reply is ready or the agent is waiting on you, even when the app is closed.
+- **Get a tap when it needs you.** Pulse notifies you when a reply is ready or the agent is waiting on you, even when the app is closed. Open **Activity** in the chat menu to review notifications and extension updates.
 - **Answer in one tap.** When the agent needs a decision, pick a choice and it carries on, with no typing.
 - **Check the work before it lands.** See exactly what changed, open any file, run a command in a terminal, and watch helper agents and the to-do list.
 - **Every conversation, one swipe away.** Sessions are grouped by project, and you can search every conversation by title or by what was said.
@@ -51,7 +51,7 @@ And:
 
 - **Pick up right from your terminal.** Links automatically to live desktop omp sessions in any terminal (including [Tern](docs/user/configuration.md#tern)) through the bundled extension, and can hand phone chats into a Herdr or Tern tab without overwriting your terminal's work.
 - **Easy on your phone's battery.** Parks its file watcher and drops its wake lock whenever no turn is running, instead of keeping an active terminal session open in the background.
-- **Talk instead of typing.** Dictate a message; your speech is turned into text on your own computer, not in the cloud.
+- **Talk instead of typing.** Dictate a message; your speech is turned into text on your own computer, not in the cloud. Or call omp and have a conversation while it works.
 - **Switch models on the fly.** Change the model or how hard it thinks, mid-conversation.
 - **Never lose a message.** Drafts and unsent messages survive a dropped connection.
 - **Keep an eye on limits.** See how much of your model provider's usage limits you have left.
@@ -110,7 +110,7 @@ You need [omp](https://github.com/can1357/oh-my-pi) working first. The [Getting 
 
 ### On your phone
 
-Android only, no computer needed: a 64-bit phone with Android 7 or newer and about 500 MB free.
+Android only, no computer needed: a 64-bit phone with Android 7 or newer and about 600 MB free.
 
 1. Install the [Android app](https://github.com/JulianCodespoti/omp-pulse/releases/latest/download/omp-pulse.apk) (or [add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.omppulse.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FJulianCodespoti%2Fomp-pulse%22%2C%22author%22%3A%22JulianCodespoti%22%2C%22name%22%3A%22OMP%20Pulse%22%7D) for automatic updates).
 2. Tap **Run on this phone**.

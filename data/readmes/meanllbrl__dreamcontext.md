@@ -365,11 +365,15 @@ Here the agent also knows it isn't in a terminal, so it can hand you the thing i
 
 **Or hand the whole screen to one lead agent.** Running several chats means answering each one's questions as they land. Press the **Super Agent** tab pinned at the start of your chat tabs and every open chat of the project becomes a small read-only card floating around one Super Agent exactly in the centre (Sleepy in a cape), and from then on you talk only to it. Each card shows the chat's title, one line of what it is doing and whether it is working, asking or idle; a soft glow rises on whatever is working. It starts more chats when the work splits (up to eight at once, each code task in its own git worktree, merged into one integration branch for you to review, never pushed), opens insights, tasks, boards and pages as cards, puts one side by side with itself or presents several, and tucks quiet ones into an **Others** stack in the corner. You can drag any card where you like, drop it in the corner to put it away, or drop it on the Super Agent to ask about it. It answers what its chats ask when it can and brings you the rest one question at a time, in a small pill above it, only when you are not typing. A permission request goes straight to the front for your Allow or Deny; nothing else pings you while you are handed over. **Geri al** (Take it back) puts your screen back exactly as it was, with every chat it started still running as a tab. It also shows instead of telling: ask "show my tasks" and every open task appears as a card, a child that starts a dev server gets its site on a card (it asks once before loading anything on your computer), a child testing in a browser gets a live browser card, and when you ask by voice it answers in a short spoken sentence.
 
+**Reports you can read.** When an agent has a result, a finding or a plan to show you, it fills one report template (`dreamcontext report new`), whichever tool it runs on, and the app looks at the page at phone and panel width before it opens. A page that scrolls sideways, lost its diagram or hides its point in code and tables goes back to the agent with what to fix.
+
 **The two things that used to end the session, now inside it.** When the agent needs a key, it draws a **masked field** in the conversation: you paste, press save, and the app writes it into your `.env` (gitignored first, `0600`, symlinked or git-tracked files refused) — the agent is told only the variable name, the length and a fingerprint, never the value, so it is not in the transcript at all. And when something has to be run by a human — `firebase login`, `npm login`, anything asking for a password or a `y/n` — it puts a **▶ next to the command and a real terminal opens right there in the chat**. You type into it like any terminal; when the command exits, the exit code (and the output, unless you turn that off) goes back to the agent and it carries on. The same ▶ sits on Bash permission cards, for the command that would otherwise hang waiting for an answer nobody was there to give.
 
 **The agent's browser, live in the chat, and never in your way.** If the project has a Playwright MCP, a chat runs it **headless**: no Chrome window jumps in front of you and nothing takes the keyboard while you type somewhere else. What the browser is doing shows up live instead, as a small Mac window inside the agent's browser step in the conversation, moving with it to each new step: the page's title, the yellow light to roll it up, the green one for full-window; it goes when the browser closes. Your own Playwright setup (version, flags, profile) is kept; a definition from the repo's `.mcp.json` is run as the official package only, never as the command line someone committed.
 
 **Each AI Team member keeps its own logged-in browser.** Every member, and every project (for the Super Agent and its chats), has its own Chrome profile on this Mac, under `~/.dreamcontext/browsers`, never in a repo or the synced brain. Log a member in once and it stays logged in across sessions and restarts, while other members see none of it. When a member needs a site that wants a login it sends you a card: `dreamcontext browser login <member> <url>` opens a Chrome window on that member's profile (browser sign-in, password saving and autofill are off), you log in and close it, and the member carries on in the same chat, logged in, still headless and live in the conversation. `dreamcontext browser list` shows every profile, `browser on <member>` gives one its own kept browser without a login (every chat of that member then shares it, one at a time), and `browser off <member>` removes it with every login in it. A logged-in member can act on that site in your name, so log one in only where its job needs it.
+
+**Bring a login from your own Chrome.** When the agent's browser hits a login you already have in Chrome (Stripe, Payrails, an admin panel), press **Import logins** (🔑) in the Browser tab, pick your Chrome profile and tick the sites: macOS asks once for Chrome's key, only those sites' cookies are copied into that agent's kept browser, and the page reloads signed in. Nothing leaves your Mac; the copied logins sit in that browser's profile under `~/.dreamcontext/browsers` (unencrypted, like any Playwright profile, and in your backups), and **Remove** in the same sheet signs the site out again. The agent can then do anything there with your account (it asks before buying, sending or deleting) and can read those logins, so import only where the work needs it. Only you can start an import, from the Mac app; an agent can only tell you about the button.
 
 **Or just talk to it.** Voice lives in the **dreamcontext Assistant** (below): hold its hotkey from any app, say what you want, let go. Turn on the speaker beside the mic and the answer comes back as speech, sentence by sentence, starting before it has finished writing (read-aloud is off until you switch it on, and the choice is remembered on that machine) — and because reading a table aloud helps nobody, its briefing tells it to say one sentence and put the structure **on the screen** as a drawn block instead. Hush cuts it off mid-word, and whatever music was playing is paused for it and handed back. Project words a transcriber has never heard — your own brain's vocabulary and every project's name — get repaired, and anything it *changes* waits in the composer with the change marked until you press send: a machine-altered sentence is never spoken on your behalf. Desktop only, one OpenRouter key, kept on your machine.
 
@@ -395,13 +399,14 @@ dreamcontext handsfree mac start   # opens every project to the phone (or narrow
 dreamcontext handsfree mac stop    # Return: tunnel closed, sleep restored, session phones signed out
 ```
 
-- **Every Mac gets an address that never changes**, `https://<name>.dreamcontext.app`, with no account: the first "Telefonu bağla" in the app takes it for this Mac and shows the passphrase once. It survives Return, restarts and reboots; "Adresi bırak" under Gelişmiş gives it back. If that service cannot be reached, hands-free still opens on a quick address that changes each time, and the panel says why.
+- **Every Mac gets an address that never changes**, `https://<name>.dreamcontext.app`, with no account: the first "Telefonu bağla" in the app takes it for this Mac and shows the passphrase once. It survives Return, restarts and reboots; "Adresi bırak" under Gelişmiş gives it back. If that service cannot be reached while pairing, the phone pairs on a temporary address that changes each time, and the panel says why; a paired phone just retries.
 - **Pair once, install it as an app.** Scan the QR: on Android or a computer the tab is paired at once and can be installed; on an iPhone, add it to the Home Screen from the QR page and the app pairs itself on first open (the passphrase works too). A phone paired from your own tap in the app stays paired across Returns for 30 days of use; a phone paired from a CLI link is signed out at Return. `handsfree mac devices revoke <id>` (or "Çıkar" in the panel) signs one phone out.
-- **The phone opens hands-free itself.** With the app running on the Mac and hands-free off, the installed phone app shows "Mac'in şu an kapalı" with a composer: write a message and the Mac opens hands-free and delivers it, once, into the chat you last used on the phone; or tap Uyandır. Writing on the Mac closes a run the phone opened.
+- **The phone is connected whenever dreamcontext runs.** A paired phone reaches the Mac while the app is open, hands-free on or off; hands-free only keeps the Mac awake with the lid closed and sends notifications and Telegram, and Return keeps the phone connected. When the Mac sleeps, is offline or the app is closed, the installed phone app shows "Mac'ine şu an ulaşılamıyor" with a composer: your message waits and goes, once, into the chat you last used on the phone when the Mac is back; Uyandır asks it to reconnect now. The Mac panel's **Telefon** card says whether the phone is connected.
 - **Every project is on the phone.** There is no list to pick; `--project` on the CLI narrows a start.
-- **The phone gets the whole dashboard**, not just the chat: tasks, knowledge, Lab, whiteboards, roadmap, automations and the rest. What stays on the Mac: Settings, the launcher, Mac mode itself, windows, the Assistant, installers, secrets and voice.
-- **It buzzes when Claude needs you.** Inside the installed app, turn on notifications in the chat drawer: the phone is notified when Claude asks a question, needs a permission or finishes a turn; a tap opens that chat. A chat already open on the phone's screen does not buzz it.
-- **Your own domain still works.** `handsfree mac tunnel fixed <hostname>` puts the link on a domain in your Cloudflare account instead; the phone cannot open hands-free by itself there.
+- **Every app gets a link that never changes, and installs on a phone.** On a Mac with that fixed address, an app's **Canlı link** lives under the app's own host, `https://<slug>-<key>.dreamcontext.app/k/…` (marked **Kalıcı**), and stays the same across close and reopen, restarts, reboots and sleep; only **Linki yenile** makes a new one. Someone you share it with types the password once, adds the app to their Home Screen with its own name and logo, and never types the password again, not in the installed app and not when they tap the link again. While you have the link closed or the app stopped, their icon says "Bu app şu an açılamıyor" and opens again when you reopen it. On your own phone, **Telefonda aç** on an app card opens it the same way with no password, and it stays reachable while dreamcontext runs on the Mac, hands-free on or off. The sheet lists each device with **Çıkar**. Without a fixed address the link is a quick one that changes each time, and the sheet says why.
+- **The phone is a chat app.** Two tabs, Chats and Apps. Chats lists every chat of every project, newest activity first; slide the strip under the search to one project and its team. A chat opens under its own header (back, the chat's name with what it is doing, search inside the chat); tap the name for the model, the branch and everything shared in it. Your messages carry their time and a tick, days get a date chip, and a voice message is recorded with a hold and sent on release (tap it later to play it again). Pictures, videos and files the agent shows open full screen, one by one, side by side or as a strip. Apps opens each of your Apps on the phone, ⋯ shows how to add it to the Home Screen. An iPad held upright keeps the list beside the chat; turned sideways it is the computer view. What stays on the Mac: tasks, the agenda, Lab, roadmap, Settings, the launcher, Mac mode itself, windows, the Assistant, installers and secrets.
+- **It buzzes when Claude needs you.** Inside the installed app, tap the laptop in the top-left corner and turn on notifications: the phone is notified when Claude asks a question, needs a permission or finishes a turn; a tap opens that chat. A chat already open on the phone's screen does not buzz it.
+- **Your own domain still works.** `handsfree mac tunnel fixed <hostname>` puts the link on a domain in your Cloudflare account instead; a sleeping Mac cannot be asked to reconnect from the phone there.
 - In the desktop app: a hands-free button in the window bar opens the Mac panel ("Telefonu bağla", the address, the phones with "Çıkar", "Şimdi aç", Return, and Gelişmiş: Çanta modu, Yeni şifre, Kendi alan adın, Adresi bırak).
 
 ## Built for Teams
@@ -561,23 +566,13 @@ dreamcontext memory remember "Chose BM25 over mem0 after 3-reviewer review"   # 
 
 **Why not a vector DB or mem0.** dreamcontext content is already curated atomic facts. The LLM-extraction step a mem0-style stack provides solves a problem this system already solved; BM25 over the live corpus gives ~80% of the value at 1% of the complexity. (The full reasoning → [deep dive](https://github.com/meanllbrl/dreamcontext/wiki).)
 
-**Hybrid recall _(experimental, opt-in)_.** For the remaining ~20% — paraphrased and cross-lingual queries (a Turkish question whose answer lives in an English doc) — an optional **local embedding layer** fuses on top of BM25. Fully offline after a one-time model download (`multilingual-e5-small`, ~113 MB), incremental content-hash cache (gitignored), confidence-gated fusion so exact-term queries stay byte-identical to BM25. On the benchmark: Turkish recall@1 2×, English paraphrase recall@1 +17 pts, zero regressed categories. Off by default:
+**No embeddings in recall.** A local meaning search (e5) and two cloud tiers were tried and measured on real brains, in one language and across languages; neither found a needed file the keywords missed, so recall runs on keywords and a judge. **dreamcontext Memory (Settings)** offers three ways to run it: the Smart picker (default: a free local search, then Claude picks the files a message needs), a fast keyword search with no model call, or off.
+
+The local e5 model still powers one thing: a **near-duplicate gate during sleep**. Before a specialist creates a doc, `embed dedup` scores the candidate against the corpus and advises **MERGE / REVIEW / CREATE**, advisory only, and a keyword check where the model is not on disk.
 
 ```bash
-dreamcontext recall hybrid       # switch recall mode to BM25 + dense fusion
-dreamcontext embed refresh       # prewarm / refresh the embedding index
-dreamcontext embed status        # cache size, model, vector count
 dreamcontext embed dedup --title "..." --stdin   # semantic near-duplicate check for a candidate doc
-```
-
-Freshness is automatic (lazy per-query refresh + an eager re-check at `sleep done`); if the model isn't installed, hybrid silently falls back to plain BM25. The same index powers a **near-duplicate gate during sleep**: before a specialist creates a doc, `embed dedup` scores the candidate against the corpus and advises **MERGE / REVIEW / CREATE** — advisory only, and a no-op on vaults with no embedding cache.
-
-**dreamcontext Memory (Settings).** Every recall engine is listed with its measured accuracy on English and mixed-language prompts, its added time, its cost and what leaves your machine, plus a recommendation read from the language of your recent prompts; switching is one click. Two **cloud tiers** are opt-in and stay off until you enable them yourself at a terminal: `cloud-index` embeds your docs in the cloud once and matches prompts locally, `cloud` searches and re-ranks in the cloud. Agents can never turn them on.
-
-```bash
-dreamcontext recall cloud status          # tier, consent, key source, spend, index coverage (never the key)
-dreamcontext recall cloud enable cloud-index   # shows what leaves this machine, then asks for your consent
-dreamcontext recall cloud disable         # revoke consent; recall falls back to local
+dreamcontext embed status                        # cache size, model, vector count
 ```
 
 **Hook injection is ON by default**: top hits are auto-surfaced to the agent on every non-trivial prompt via the UserPromptSubmit hook (`DREAMCONTEXT_MEMORY_HOOK=0` to opt out). The snapshot's recent-CHANGELOG block is tiered — top 3 detailed, next 10 titles-only — and everything older stays reachable via `memory recall --types changelog`.
@@ -877,34 +872,10 @@ dreamcontext install-instructions --platforms claude     # Managed root instruct
 dreamcontext upgrade [--check] / update  # CLI upgrade / refresh installed project files
 dreamcontext notify <title> [body] [--session <id> | --session-stdin | --automation <slug>] [--file <path>] [--vault <name>] [--link <url>]
                                          # A macOS banner whose click opens the exact chat, thread or page
+dreamcontext notify --owner <title> [body] [--vault <name>]
+                                         # An agent reaching the owner everywhere: phone app, Telegram and Mac at once
 ```
 
 ## Design Principles
 
-- **One picture, two readers** -- every file is written for humans and loaded by agents
-- **Structure over volume** -- organized context beats more context
-- **Pre-loaded, not searched** -- memory injected before the first message
-- **Consolidation built in** -- sleep cycles keep context sharp, not bloated
-- **Owned by you** -- plain markdown and JSON in your repo
-
-## Works With
-
-- **Claude Code** — full support: the skill, seven hooks, and the core sub-agent families (initializer, curator, explore, deep-research, the RemSleep specialists), plus optional pack sub-agents.
-- **Web Dashboard & Desktop App** — ship with the package / desktop release ([Dashboard](#dashboard), [Desktop App](#desktop-app)).
-- **Obsidian** — `_dream_context/` opens as a vault with curated graph settings scaffolded at init.
-
-- **Codex**: chats in the desktop app with our skills, Claude's agents as Codex sub-agents, Plan mode, question and permission cards, stop and resume, all seen on a real account. Your tool servers reach its chats too. Work outside the chat (sleep, automations, AI Team agents) is experimental: built and tested, not yet proven on a real account. Automations run without network. Row by row: [`docs/tool-parity.md`](docs/tool-parity.md).
-- **Antigravity** _(beta, experimental)_: chats, a write gate and skills, proven on one account so far; sleep, automations and AI Team agents on it are tested only against a stand-in agent. It cannot stop a single sub-agent, take a message during a running turn (it goes in as the next turn) or sign in to a tool server from the chat.
-
-The brain is platform-neutral; only the thin hook/skill layer is per-platform.
-
-## Why It's Built This Way
-
-<p align="center">
-  <img src="public/image/banner-deepdive.png" alt="Why it's built this way: why files not a database, why agents sleep, why BM25 not a vector store — the reasoning lives in the deep-dive wiki" width="840" />
-</p>
-
-The README tells you what dreamcontext does. The deep dive tells you **why** — the philosophy, the neuroscience, and every design tradeoff, argued honestly:
-
-- **Why files, not a database** — what plain markdown buys you (auditability, git, ownership) that no store can.
-- **Why agents sleep** — the two-stage 
+- **O

@@ -312,7 +312,7 @@ ios/
     ├── ContentView.swift             # 5-tab layout (Home, Progress, Coach, Settings, Workouts)
     ├── Localizable.xcstrings         # String Catalog, 19 languages
     ├── Models/
-    │   ├── AIProvider.swift          # 13 LLM providers, model lists, settings
+    │   ├── AIProvider.swift          # LLM providers and settings; models are in Resources/SharedAI
     │   ├── SpeechProvider.swift      # 6 STT options + Keychain settings
     │   ├── ChatMessage.swift         # Coach chat message model
     │   ├── UserProfile.swift         # BMR/TDEE/macro calculations
@@ -325,7 +325,9 @@ ios/
     │   ├── RecentsView.swift         # Saved Meals (Recents / Frequent / Favorites)
     │   ├── VoiceInputView.swift      # Native + remote STT routing
     │   ├── HomeComponents.swift      # Week strip, macro cards
-    │   ├── ProgressComponents.swift  # Charts, weight history
+    │   ├── ProgressComponents.swift  # Shared progress cards, nutrition averages, stats
+    │   ├── WeightAndBodyFatCharts.swift # Weight and body fat trend charts
+    │   ├── WeightAndBodyFatLogs.swift # Weight and body fat log sheets, history
     │   └── BluetoothScaleSettingsView.swift # Bluetooth scale settings and the "Logged / Undo" card
     ├── Services/
     │   ├── GeminiService.swift       # Food/label analysis, routes 13 providers
@@ -379,7 +381,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.apoorvdarshan.calorietracker/.MainActivity
 ```
 
-First launch walks you through onboarding (gender, birthday, height/weight with metric/imperial toggle, body fat %, one of six activity levels with a protein-target preview, goal, goal speed, notifications, Apple Health / Health Connect, AI access setup, and review). A free Gemini key is available at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). You can change provider anytime in **Settings → AI Access**.
+First launch walks you through onboarding (sex, birthday, height/weight with metric/imperial toggle, body fat %, one of six activity levels with a protein-target preview, goal, goal speed, notifications, Apple Health / Health Connect, AI access setup, and review). A free Gemini key is available at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). You can change provider anytime in **Settings → AI Access**.
 
 ## Contributing
 

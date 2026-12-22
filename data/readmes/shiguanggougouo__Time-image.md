@@ -2,12 +2,45 @@
 
 > **授权声明 / License**：本项目采用[专有个人使用许可](LICENSE)——**允许自由安装和使用，用本节点创作的图像可用于商业用途；但未经作者书面许可，不得修改源码 / 前端资源 / 目录数据后重新分发，不得打包进其他节点或插件，也不得以其他名称发布衍生版本。** 唯一官方渠道为 ComfyUI Manager / Registry（`time-image`、`time-charstudio`）及作者 GitHub 仓库。
 
-Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版本 **2.9.1**）。整套节点默认使用统一的深绿色系，也可以在画布上单独调整某个节点的颜色。下面按顺序介绍：
+Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版本 **2.9.4**）。整套节点默认使用统一的深绿色系，也可以在画布上单独调整某个节点的颜色。下面按顺序介绍：
+
+<details open>
+<summary>📑 快速导航 · 点击直达（可收起）</summary>
+
+**目录 / 快速跳转**
+
+- [安装](#zh-install)
+- [1. 历史记录PRO](#zh-history-pro)
+  - [三大核心一览](#zh-cores)
+  - [核心一：历史记录PRO —— 每次生成都留得住](#zh-core-1)
+  - [核心二：分类图书馆 —— 整理、收藏与归档](#zh-core-2)
+  - [核心三：全能对比 —— 图像、视频与参数并排看](#zh-core-3)
+- [2. Time・提示词 + 图像 + 分辨率](#zh-node-2)
+- [3. Time・Res Fixer (Img/Mask)](#zh-node-3)
+- [4. Time・全景图查看器](#zh-node-4)
+- [5. Time・文字标签](#zh-node-5)
+- [6. Time・存在布尔](#zh-node-6)
+- [7. Time・缓存清理器](#zh-node-7)
+- [8. Time・偏移修复](#zh-node-8)
+- [9. Time・偏移修复 v2](#zh-node-9)
+- [10. Time・偏移修复 v3](#zh-node-10)
+- [11. Time・偏移修复 v4](#zh-node-11)
+- [12. Time・播放声音](#zh-node-12)
+- [13. Time・随机种](#zh-node-13)
+- [14. Time・显示任意](#zh-node-14)
+- [15. Time・图像对比](#zh-node-15)
+- [16. Time・多图排版](#zh-node-16)
+- [17. Time・多图对比](#zh-node-17)
+- [18. Time・图像缩放](#zh-node-18)
+- [19. Time・图像传输](#zh-node-19)
+- [License](#zh-license)
+
+</details>
 
 | 顺序 | 节点 | 适合做什么 |
 | --- | --- | --- |
-| 1 | **Time・提示词 + 图像 + 分辨率** | 写提示词、放参考图、设置生成尺寸。 |
-| 2 | **浮动图像库按钮 T**（全局功能，不是节点；设置里开启后画布出现可拖动的 T 按钮） | 按生成分组保存所有图与视频：历史记录、分类整理与保护归档、发送到画布 / 打开工作流、全能 A/B 对比。 |
+| 1 | **历史记录PRO**（全局功能，不是节点；默认开启，画布出现可拖动的 T 按钮） | 三大核心：历史记录PRO 自动留存提示词、种子与参数并支持素材复用与工作流恢复；分类图书馆整理、收藏与归档素材；全能对比支持 A/B、视频同步与完整参数对比。 |
+| 2 | **Time・提示词 + 图像 + 分辨率** | 写提示词、放参考图、设置生成尺寸。 |
 | 3 | **Time・Res Fixer (Img/Mask)** | 将已有图像和可选遮罩对齐到指定倍数的尺寸。 |
 | 4 | **Time・全景图查看器** | 交互查看全景图，并将当前视角或选中的多视角透视图输出。 |
 | 5 | **Time・文字标签** | 在画布直接显示说明文字；双击编辑，右键设置字号和颜色。 |
@@ -29,6 +62,8 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 
 这些节点不需要下载模型或模型权重。图像合成器使用 OpenCV；当前 ComfyUI 环境已提供，无需另行安装。如果移植到没有 OpenCV 的环境，需要在该 ComfyUI 的 Python 环境安装 `opencv-python`。
 
+<a name="zh-install"></a>
+
 ## 安装
 
 1. 在 ComfyUI Manager 中搜索 **Time image** 并安装；也可以用 **Install via Git URL** 填 `https://github.com/shiguanggougouo/Time-image`，或在命令行执行 `comfy node registry-install time-image`。
@@ -36,7 +71,84 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 
 手动安装：把 `Time-image` 文件夹放入 `ComfyUI/custom_nodes/`，然后启动 ComfyUI。
 
-## 1. Time・提示词 + 图像 + 分辨率
+<a name="zh-history-pro"></a>
+
+## 1. 历史记录PRO
+
+**历史记录PRO 是全局功能，不是画布节点**，由 Time ai × Peace286 联合研发。设置中的「启用历史记录PRO」**默认开启**，画布上会出现可拖动的 **T** 按钮（位置自动记忆）；单击打开浮动图像库，顶部中央的 `📜 历史`、`▦ 图书馆`、`⇄ 打开对比` 三键胶囊集中切换三大核心视图。
+
+![历史记录PRO 主界面：按生成分组的完整档案与三大核心视图](docs/history-pro-window.jpg)
+
+<a name="zh-cores"></a>
+
+### 三大核心一览
+
+| 核心 | 一句话说明 | 解决的问题 |
+| --- | --- | --- |
+| ① 历史记录PRO | 每次生成自动留一份完整档案，支持素材复用与工作流恢复 | 「上次那张图是怎么跑出来的」找不回、种子和提示词要手抄 |
+| ② 分类图书馆 | 把生成结果当成可长期经营的素材库，分类、收藏与归档 | 素材越积越多找不到、清空临时输出时把好图一起删掉 |
+| ③ 全能对比 | 图像、视频与完整节点参数并排比 | 两版效果差在哪、视频节奏是否一致、参数到底改了什么 |
+
+<a name="zh-core-1"></a>
+
+### 核心一：历史记录PRO —— 每次生成都留得住
+
+| 功能模块 | 具体功能 |
+| --- | --- |
+| 自动采集 | 提交时与运行后双阶段采集，按每次运行的 ID 自动回填完整档案；「不收录预览图像」默认开启，只收录「保存图像」结果，历史不被过程预览刷屏。 |
+| 信息留存 | 提示词（运行后输出 / 合并文本、正向、反向、其他、说明）、随机种子、模型与 LoRA 选择、节点参数、节点连线、采样器耗时、生成时长、分辨率、工作流名与 ID、运行 ID、文件大小、视频播放时长。 |
+| 浏览展示 | 每次生成一张卡片：日期、工作流、分辨率、生成时长、大小（视频附播放时长），右侧显示节点数、种子标签与快捷操作；详情弹窗分区展示输出图像/视频、基本信息、随机种子优先、提示词各分区、模型与 LoRA、节点参数，参数可按节点号、名称或参数名筛选。 |
+| 提示词保真 | 保留原始换行、跨分区去重，旧记录自动兜底显示完整原文。 |
+| 查询筛选 | 关键词搜索（提示词 / 工作流 / 图像名 / 备注）、工作流、状态、仅收藏、时间范围与「今天 / 近 3 天 / 近 7 天 / 近 30 天」快捷筛选、一键清除；历史固定每页 20 条，带上一页 / 下一页 / 页码跳转，翻页后自动回顶。 |
+| 复制导出 | 复制种子 / 全部种子 / 正向 / 反向 / 全部提示词 / 文件名 / 记录 JSON / 运行 ID / 图片。 |
+| 素材复用 | 「发送到画布」把图复制到 input 并新建加载节点，不改现有工作流。 |
+| 工作流恢复 | 读取图片内嵌工作流，完整恢复节点、连线与参数；无内嵌信息时新建工作流并放入加载节点。设置「生成恢复」还会自动回填真实种子并设为固定（fixed），保证复现结果。 |
+
+![完整历史记录：卡片内完整呈现提示词、节点数与快捷操作](docs/history-pro-card-prompt.png)
+
+![详情弹窗：输出图像、基本信息、随机种子与运行后输出文本分区](docs/history-pro-detail-dialog.jpg)
+
+<a name="zh-core-2"></a>
+
+### 核心二：分类图书馆 —— 整理、收藏与归档
+
+| 功能模块 | 具体功能 |
+| --- | --- |
+| 双视图与卡片网格 | `📜 历史` / `▦ 图书馆` 同处顶部中央胶囊，视图与窗口尺寸本地记忆；图书馆扁平展示全部图片，每格只保留图片 + 分辨率 + 名字，每页数量按卡片宽度与可视区自动计算，改尺寸或缩放窗口实时重算。 |
+| 卡片分页 | 上一页 / 下一页 / 跳页 / 每页数量，翻页回顶，收藏删除等操作保持当前页；设置中实时显示「每页显示：历史 20 条 · 图书馆 N 个」。 |
+| 文件夹体系 | 全部 / ♥ 收藏 / 未分类 / 自定义，支持子文件夹、折叠展开、新建文件夹与子文件夹、删除选中文件夹（带确认），侧栏底部四个等宽按钮（上传素材 / 新建文件夹 / 新建子文件夹 / 删选中文件夹）；卡片「移动到」归入目标文件夹。 |
+| 保护归档 | 移入收藏或自定义文件夹时自动复制原图到 `TimeImageGallery/kept/`，清空默认 output 也不会丢；清空只作用于当前文件夹（收藏视图仅取消收藏），均带确认。 |
+| 收藏与标注 | 缩略图左上角红心收藏（与右上角 `✕` 删除同尺寸），配合收藏视图 / 仅看收藏筛选；显示名与备注写磁盘保存，灯箱与详情面板均可编辑。 |
+| 上传与看图 | 图像 / 视频上传到当前文件夹，支持按钮与拖拽，无生成记录的素材单独标注；灯箱支持缩放、平移、`←` `→` 翻看、`Esc` 关闭。 |
+| 设置与个性化 | 存储根目录与一键迁移（展示原目录大小、复制原路径、安全删除提示）；省流 / 默认 / 清晰三档缩略图，历史缩略图宽高与图书馆卡片宽度可调；缩略图取图规则（最后视频 / 最后输出 / 第一个输出）；6 语言（中 / 英 / 繁 / 日 / 韩 / 西）与缩写语言胶囊、3 套主题（青瓷绿 / PromptHistory 暗色 / 亮色）、T 按钮拖动定位记忆；小铃铛查看更新日志与三大核心说明。 |
+
+![分类图书馆：多级文件夹树与折叠展开](docs/history-pro-folder-tree.png)
+
+![分类图书馆：侧栏底部四个等宽操作按钮](docs/history-pro-sidebar-buttons.png)
+
+![分类图书馆：存储路径、缩略图尺寸与生成恢复设置](docs/history-pro-settings.png)
+
+![素材的使用：灯箱底部信息行与操作按钮](docs/gallery-viewer-actions.png)
+
+<a name="zh-core-3"></a>
+
+### 核心三：全能对比 —— 图像、视频与参数并排看
+
+| 功能模块 | 具体功能 |
+| --- | --- |
+| 一键进入与 A/B 槽位 | `⇄ 打开对比` 并入顶部中央三键胶囊最右侧；蓝色 A、橙色 B，选中实心带 ✓，支持交换 A/B。 |
+| 图像对比 | 中缝（拖动分缝揭示细微差异）、横向并排、上下排列，后两种可拖中线调比例。 |
+| 视频对比 | 两路同步开播、时间轴一致，短片播完停在末帧等待；支持播放 / 暂停、重播，空格播放 / 暂停、`Esc` 退出。 |
+| 本地对比 | 「本地 A / 本地 B」选文件，或直接把文件拖入窗口（左半进 A、右半进 B），图像视频都支持，仅本会话预览。 |
+| 参数对比 | `📊 节点参数` 分四大组展示：基础（生成时长 / 工作流名与 ID）、提示词（运行后输出、正向、反向、其他、说明、模型与 LoRA）、随机种子、节点参数；「仅看差异」筛选，与详情同口径去重，A/B 独立成列。 |
+
+![A/B 对比：中缝模式，拖动分缝揭示 A/B 两张图](docs/image-gallery-ab-compare.jpg)
+
+![A/B 对比：横向模式左右并排播放两个视频](docs/gallery-ab-horizontal-video.jpg)
+
+<a name="zh-node-2"></a>
+
+## 2. Time・提示词 + 图像 + 分辨率
 
 ![提示词、图片和分辨率节点](docs/prompt-image-resolution.png)
 
@@ -80,46 +192,7 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 | `提示词`（`prompt`） | `STRING` | 引用图片的位置会输出为 `<Picture N>`。 |
 | `图像 1` … `图像 10`（`image_1` … `image_10`） | `IMAGE` | 按导入图片动态显示；编号与缩略图顺序一致。 |
 
-## 2. 浮动图像库按钮（T）
-
-图像库是**全局功能，不是节点**。在设置里打开 **显示图像库按钮**（默认关闭）后，画布上出现圆形 **T** 按钮：拖动可换位置，**单击**打开大窗口，按「每次生成」分组显示你出过的所有图像和视频。窗口顶部有 **打开对比**、**清空**（只清当前文件夹）、**关闭**。
-
-![图像库主界面：按生成分组](docs/image-gallery-window.jpg)
-
-### 功能一：完整历史记录
-
-每次生成是一张卡片，头部一排显示分辨率、总时长、采样器耗时、图像名和备注，点名字可直接改名。卡片下方是这次的缩略图：视频带 `▶ 视频` 角标；每张图**左上**是 `✎`（改名/备注）和红心（收藏），**右上**是 `✕`（删除单张）。点缩略图进入灯箱，可缩放平移、用 `←` `→` 翻看上一张/下一张，`Esc` 关闭。默认只收录「保存图像」的输出，不收临时预览。
-
-![完整历史记录：卡片头部一排信息，缩略图左上改名收藏、右上删除](docs/gallery-history-info.png)
-
-### 功能二：素材分类整理
-
-左侧是文件夹列表（全部 / ♥ 收藏 / 默认 / 自定义），点「+ 新建文件夹」可新建，在卡片头部「移动到」把记录归入某文件夹。点缩略图左上红心收藏。**移入自定义文件夹或收藏的图，会自动复制一份原图到 `TimeImageGallery/kept/`，清空默认 output 也不会丢**。左下角「存储路径」可换根目录，「清空」只清当前文件夹（在收藏视图点清空只取消收藏）。
-
-![素材分类整理：左侧文件夹列表与底部存储路径](docs/gallery-folders-storage.png)
-
-### 功能三：素材的使用
-
-放大一张图后，底部是信息行和几个按钮：
-
-![素材的使用：灯箱底部信息行与操作按钮](docs/gallery-viewer-actions.png)
-
-- **备注 / 改名**：点 `✎` 或灯箱底部按钮，改显示名和备注，写磁盘保留；原名不再显示。
-- **发送到画布（橙）**：把图复制到 input 并**新建一个 LoadImage 节点**指向它，不改现有工作流；成功不弹窗，按钮变绿显示「已发送 ✓」。
-- **打开工作流（青蓝）**：**直接打开生成这张图的原始工作流**（节点、连线、参数都在）；没有内嵌信息的视频等会由 ComfyUI 新建工作流并放入加载节点。
-
-### 功能四：全能对比
-
-在灯箱把两张图分别「设为 A」「设为 B」再点「A/B 对比」，或直接点窗口顶部「打开对比」。选中 A 蓝、B 橙，实心带 ✓。三种模式：**中缝**（拖动分缝揭示，适合看同一构图的细微差异）、**横向**（左右并排）、**上下**（上下排列）；后两种可拖中线调比例，都能「交换 A/B」。
-
-![A/B 对比：中缝模式，拖动分缝揭示 A/B 两张图](docs/image-gallery-ab-compare.jpg)
-
-![A/B 对比：横向模式左右并排播放两个视频](docs/gallery-ab-horizontal-video.jpg)
-
-- **视频同步**：两个视频同时开播、时间一致，短片播完停在末帧等待；「播放」是播放/暂停切换（暂停后再点继续），想从头重播点「重播」。空格播放/暂停、`Esc` 退出。
-- **本地文件**：点「本地 → A / B」选文件，或直接**把文件拖进窗口**（左半进 A、右半进 B），图像视频都支持，只在本会话预览。
-
-界面文字默认中文，要英文界面在浏览器控制台执行 `localStorage.setItem("TimeImage.ImageGallery.Lang","en")` 后刷新。
+<a name="zh-node-3"></a>
 
 ## 3. Time・Res Fixer (Img/Mask)
 
@@ -157,6 +230,8 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 | `mask` | `MASK` | 与图像同步对齐的遮罩；未连接遮罩时输出空白遮罩。 |
 | `width`、`height` | `INT` | 对齐后的画布宽高。 |
 
+<a name="zh-node-4"></a>
+
 ## 4. Time・全景图查看器
 
 ![全景图查看器：拖动旋转、滚轮缩放与四视角预览](docs/panorama-viewer.jpg)
@@ -173,11 +248,15 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 | --- | --- | --- |
 | `图像`（`image`） | `IMAGE` | 当前视角或所选多视角的透视图。 |
 
+<a name="zh-node-5"></a>
+
 ## 5. Time・文字标签
 
 ![文字标签：画布说明文字与编辑面板](docs/text-label.png)
 
 这是一个只在画布显示的说明标签，没有输入、输出或计算功能。双击文字可编辑内容（支持换行）；右键节点并选择 **文字属性…**，可以设置字号和文字颜色。文字和样式会随工作流保存。标签同时兼容 LiteGraph 画布和 Nodes 2.0 的 Vue 渲染。
+
+<a name="zh-node-6"></a>
 
 ## 6. Time・存在布尔
 
@@ -198,6 +277,8 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 | `图像`（`image`） | `IMAGE` | 原样透传输入图像；无图像时为 1×1 空白图。 |
 | `布尔`（`boolean`） | `BOOLEAN` | 有内容 `True`，没有 `False`。 |
 
+<a name="zh-node-7"></a>
+
 ## 7. Time・缓存清理器
 
 将节点放入工作流并运行，即会在本轮工作流全部结束后执行所选清理，避免在采样或模型仍被使用时中途卸载。
@@ -211,6 +292,8 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 | 输出 | 类型 | 内容 |
 | --- | --- | --- |
 | `状态`（`status`） | `STRING` | 本次缓存清理操作的状态。 |
+
+<a name="zh-node-8"></a>
 
 ## 8. Time・偏移修复
 
@@ -234,6 +317,8 @@ Time image 是一个包含 **十九个 ComfyUI 节点** 的小套装（当前版
 | --- | --- | --- |
 | `合成图像`（`composited_image`） | `IMAGE` | 编辑区域用编辑图、背景用原图的结果。 |
 | `改动遮罩`（`change_mask`） | `MASK` | 软遮罩；显示最终实际使用编辑图的区域。 |
+
+<a name="zh-node-9"></a>
 
 ## 9. Time・偏移修复 v2
 
@@ -260,6 +345,8 @@ v2 已按 [Klein Edit Composite](https://github.com/supermansundies/comfyui-klei
 
 > 如果只想严格保留背景、其余交给自动判断，用原版即可；如果要通用编辑合成、可控遮罩和颜色/光照衔接，用 v2。
 
+<a name="zh-node-10"></a>
+
 ## 10. Time・偏移修复 v3
 
 v3 把「偏移修复」本身做到最简：专注修复两类偏移，**只有一个参数、没有遮罩输入**，速度也是三个版本里最快的。
@@ -280,6 +367,8 @@ v3 把「偏移修复」本身做到最简：专注修复两类偏移，**只有
 
 > 选择建议：只需背景保留 + 自动判断用原版；要通用编辑合成、可控遮罩和光照衔接用 v2；只修像素/颜色偏移、追求快与简洁用 v3；要更稳的全局对齐与更柔和的编辑边缘用 v4。
 
+<a name="zh-node-11"></a>
+
 ## 11. Time・偏移修复 v4
 
 v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不做局部弯曲），再用结构差异检测真正改动的位置；颜色漂移区自动保留原图，编辑区向内侧羽化，尽量保住衣物与细节边缘。
@@ -296,9 +385,13 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 
 > v4 与 v3 的区别：v3 用 SIFT 单应性、速度最快、参数最少；v4 用有界的全局相似变换 + 向内羽化，对齐更稳、边缘更柔和。两者都是无遮罩输入、自动判定编辑区。
 
+<a name="zh-node-12"></a>
+
 ## 12. Time・播放声音
 
 把最终图像（例如 **保存图像** 节点的 `images` 输出）接到 **触发图像**。工作流运行到此节点时，ComfyUI 页面会播放一声短促清脆的提示音；可用 **音量** 滑块调节音量。
+
+<a name="zh-node-13"></a>
 
 ## 13. Time・随机种
 
@@ -308,6 +401,8 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 - **🎲 Manual Random Seed** 按钮：点击立即摇一个新的随机种子，无需先运行工作流。
 - **输出 `随机种`**：`INT` 类型，直接接到采样器的种子输入。
 
+<a name="zh-node-14"></a>
+
 ## 14. Time・显示任意
 
 把任意一根连线的值显示成节点上的文字，方便调试。
@@ -315,6 +410,8 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 - **输入**：通配类型，可接 `INT`、`FLOAT`、`STRING`、图像等任意输出。
 - 运行后节点正文会显示该值的文本：数字 / 字符串直接显示；图像显示尺寸和数据类型（小张量附带数值预览）；列表 / 字典显示摘要。
 - 没有计算输出，是一个末端显示节点。
+
+<a name="zh-node-15"></a>
 
 ## 15. Time・图像对比
 
@@ -328,6 +425,8 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 - 没有计算输出，是一个显示节点。上游尚未产生图像时显示提示文字。
 
 > 说明：如果上游是「KSampler → VAE 解码」这类需要运行才出图的链路，那么任何图像对比节点都要先运行一次才有图可对比；这是数据源决定的，与版本无关。
+
+<a name="zh-node-16"></a>
 
 ## 16. Time・多图排版
 
@@ -351,6 +450,8 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 
 > 默认会为对齐而等比缩放图片；如需完全不缩放，请选择「原始尺寸」。拼图需要工作流运行一次；输出是普通 `IMAGE`，节点不会无限长高。
 
+<a name="zh-node-17"></a>
+
 ## 17. Time・多图对比
 
 这是「只看结果」的末端节点。它不再提供十二路图像输入和一堆参数，只接一张来自 **Time・多图排版** 的 `IMAGE`，然后用 ComfyUI 原生图像预览显示。
@@ -359,6 +460,8 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 - 没有任何 widget、右键参数或自定义画布绘制。
 - 经典画布与 Nodes 2.0 都使用 ComfyUI 原生图像预览，行为一致。
 - 没有计算输出，只负责显示。
+
+<a name="zh-node-18"></a>
 
 ## 18. Time・图像缩放
 
@@ -370,6 +473,8 @@ v4 用**一次有界的全局相似变换**做对齐（ORB 特征 + RANSAC，不
 - **重采样方式**：多种方法可选，默认 `lanczos`。
 - 输出 `image`、`mask`、`width`、`height`；**空输入保持为空**，不报错。
 
+<a name="zh-node-19"></a>
+
 ## 19. Time・图像传输
 
 IMAGE / MASK 的透传节点，兼作空值保护：
@@ -377,6 +482,8 @@ IMAGE / MASK 的透传节点，兼作空值保护：
 - 有图像输入时，原样透传 `image` 与 `mask`，不做任何改动。
 - 图像输入为空时，输出一张**极小的空白 IMAGE / MASK**，让下游节点仍拿到合法张量，工作流不会因空值报错而中断。
 - 没有额外参数，是纯工具节点。
+
+<a name="zh-license"></a>
 
 ## License
 
@@ -386,12 +493,45 @@ IMAGE / MASK 的透传节点，兼作空值保护：
 
 # English
 
-Time image is a small pack of **nineteen ComfyUI nodes** (current version **2.9.1**). All nodes share a default green palette, which can still be changed per node on the canvas. The nodes are introduced below in order:
+Time image is a small pack of **nineteen ComfyUI nodes** (current version **2.9.4**). All nodes share a default green palette, which can still be changed per node on the canvas. The nodes are introduced below in order:
+
+<details open>
+<summary>📑 Quick navigation · jump to a section (click to collapse)</summary>
+
+**Contents / Quick jump**
+
+- [Installation](#en-install)
+- [1. History PRO](#en-history-pro)
+  - [Three cores at a glance](#en-cores)
+  - [Core 1: History PRO — every run is kept](#en-core-1)
+  - [Core 2: Classified Library — organise, favourite and archive](#en-core-2)
+  - [Core 3: All-round Comparison — images, videos and parameters](#en-core-3)
+- [2. Time・Prompt + Images + Resolution](#en-node-2)
+- [3. Time・Res Fixer (Img/Mask)](#en-node-3)
+- [4. Time・Panorama Viewer](#en-node-4)
+- [5. Time・Text Label](#en-node-5)
+- [6. Time・Image Exists](#en-node-6)
+- [7. Time・Cache Cleaner](#en-node-7)
+- [8. Time・Offset Repair](#en-node-8)
+- [9. Time・Offset Repair v2](#en-node-9)
+- [10. Time・Offset Repair v3](#en-node-10)
+- [11. Time・Offset Repair v4](#en-node-11)
+- [12. Time・Play Sound](#en-node-12)
+- [13. Time・Random Seed](#en-node-13)
+- [14. Time・Display Any](#en-node-14)
+- [15. Time・Image Compare](#en-node-15)
+- [16. Time・Multi Image Layout](#en-node-16)
+- [17. Time・Multi Image Compare](#en-node-17)
+- [18. Time・Image Scale](#en-node-18)
+- [19. Time・Image Gate](#en-node-19)
+- [License](#en-license)
+
+</details>
 
 | Order | Node | What it is for |
 | --- | --- | --- |
-| 1 | **Time・Prompt + Images + Resolution** | Write a prompt, add reference images, and set the output size. |
-| 2 | **Floating image gallery button T** (global feature, not a node; enable in Settings to show a draggable T button on the canvas) | Keep every image and video grouped by run: history, classification with protected archives, send to canvas / open workflow, and all-round A/B comparison. |
+| 1 | **History PRO** (global feature, not a node; enabled by default, draggable T button on the canvas) | Three cores: History PRO keeps prompts, seeds and parameters with asset reuse and workflow restoration; Classified Library organises, favourites and archives assets; All-round Comparison supports A/B, synchronised video and full parameter comparison. |
+| 2 | **Time・Prompt + Images + Resolution** | Write a prompt, add reference images, and set the output size. |
 | 3 | **Time・Res Fixer (Img/Mask)** | Align an existing image and an optional mask to dimensions divisible by a chosen multiple. |
 | 4 | **Time・Panorama Viewer** | Inspect a panorama and output the current camera view or a selected multi-view perspective. |
 | 5 | **Time・Text Label** | Show text on the canvas; double-click to edit and right-click to set its size and color. |
@@ -413,6 +553,8 @@ Time image is a small pack of **nineteen ComfyUI nodes** (current version **2.9.
 
 These nodes do not download models or model weights. The image compositing node uses OpenCV, which is already available in this ComfyUI environment. If you move it to an installation without OpenCV, install `opencv-python` in that ComfyUI Python environment.
 
+<a name="en-install"></a>
+
 ## Installation
 
 1. Search **Time image** in ComfyUI Manager and install it. You can also use **Install via Git URL** with `https://github.com/shiguanggougouo/Time-image`, or run `comfy node registry-install time-image` from the command line.
@@ -420,7 +562,84 @@ These nodes do not download models or model weights. The image compositing node 
 
 Manual install: put the `Time-image` folder in `ComfyUI/custom_nodes/`, then start ComfyUI.
 
-## 1. Time・Prompt + Images + Resolution
+<a name="en-history-pro"></a>
+
+## 1. History PRO
+
+**History PRO is a global feature, not a canvas node**, jointly developed by Time ai × Peace286. **Enable History PRO** is **on by default** in Settings, showing a draggable **T** button on the canvas (position remembered). Single-click to open the gallery, where the centred three-key pill (`📜 History`, `▦ Library`, `⇄ Open compare`) switches between the three core views.
+
+![History PRO main window: complete generation archives and the three core views](docs/history-pro-window.jpg)
+
+<a name="en-cores"></a>
+
+### Three cores at a glance
+
+| Core | What it does | Problem it solves |
+| --- | --- | --- |
+| ① History PRO | Automatically archives every run, with asset reuse and workflow restoration | Losing track of how a previous image was made, or hand-copying prompts and seeds |
+| ② Classified Library | Turns generated results into a long-term, organised asset library | Cluttered assets, or losing favourites when clearing temporary outputs |
+| ③ All-round Comparison | Compare images, videos and full node parameters side by side | Spotting visual and parameter differences between two runs |
+
+<a name="en-core-1"></a>
+
+### Core 1: History PRO — every run is kept
+
+| Area | Features |
+| --- | --- |
+| Automatic capture | Two-stage capture at submit and after run, matched by run ID; **Exclude preview-image** is on by default so only "Save Image" outputs are archived and the history stays clean. |
+| Full metadata | Prompts (post-run / combined text, positive, negative, other, notes), random seeds, model and LoRA selections, node parameters and wiring, sampler time, generation time, resolution, workflow name and ID, run ID, file size and video duration. |
+| Browsing | One card per run: date, workflow, resolution, generation time, size (plus video duration), node count, seed chips and quick actions. The detail dialog groups outputs, basic info, seeds first, prompt sections, models / LoRA and node parameters; parameters can be filtered by node number, name or key. |
+| Prompt fidelity | Keeps original line breaks, deduplicates across sections, and falls back to full source text for older records. |
+| Search and paging | Keyword search (prompt / workflow / filename / note), workflow, status, favourites only, date range and Today / 3 / 7 / 30-day shortcuts, clear filters; history is fixed at 20 items per page with previous / next / page jump and auto scroll-to-top. |
+| Copy and export | Copy seed / all seeds / positive / negative / all prompts / filename / record JSON / run ID / image. |
+| Asset reuse | "Send to canvas" copies the image into input and creates a new Load Image node without touching the current workflow. |
+| Workflow restoration | Opens the embedded workflow with nodes, links and settings intact, or creates a new workflow with a loader node when no metadata exists. "Generation restore" refills the actual seed and locks the control mode to fixed for faithful reproduction. |
+
+![Complete history: full prompt, node count and quick actions in the card](docs/history-pro-card-prompt.png)
+
+![Detail dialog: outputs, basic info, seeds and runtime output text sections](docs/history-pro-detail-dialog.jpg)
+
+<a name="en-core-2"></a>
+
+### Core 2: Classified Library — organise, favourite and archive
+
+| Area | Features |
+| --- | --- |
+| Dual view and grid | `📜 History` / `▦ Library` share the centred top pill and remember view and window size; the library shows a flat grid of images with resolution and name only, with page size recalculated from card width and visible area. |
+| Pagination | Previous / next / page jump / items per page, scroll-to-top on page change; favouriting or deleting keeps the current page. Settings display "History: 20 per page · Library: N per page". |
+| Folders | All / ♥ Favourites / Uncategorized / custom, with subfolders, collapse / expand, create folder / subfolder, delete selected folder (with confirmation) and four equal-width sidebar buttons; "Move to" files a card into any folder. |
+| Protected archive | Moving to Favourites or a custom folder copies the original to `TimeImageGallery/kept/`, so clearing the default output won't lose it. Clear affects only the current folder (in Favourites it only removes favourite flags) and always asks for confirmation. |
+| Favourites and notes | Heart at the thumbnail's top-left (same size as the `✕` delete at top-right), Favourites view / favourites-only filter; display name and note saved to disk, editable in the lightbox and detail panel. |
+| Upload and viewing | Upload images / videos by button or drag-and-drop into the current folder, with unrecorded assets clearly marked; lightbox supports zoom, pan, `←` `→` browsing and `Esc` to close. |
+| Settings and personalisation | Custom root folder with one-click migration (shows source size, copies path, safe-delete hint); thumbnail quality (Economy / Default / Sharp), history thumbnail size and library card width; cover pick rule (last video / last output / first output); 6 languages (Simplified Chinese / English / Traditional Chinese / Japanese / Korean / Spanish) with a compact language pill, 3 themes (Celadon Green / PromptHistory Dark / Light), remembered T button position, and a bell for changelog and core-feature notes. |
+
+![Classified Library: nested folder tree with collapse / expand](docs/history-pro-folder-tree.png)
+
+![Classified Library: four equal-width sidebar action buttons](docs/history-pro-sidebar-buttons.png)
+
+![Classified Library: storage path, thumbnail size and generation restore settings](docs/history-pro-settings.png)
+
+![Using assets: the lightbox info line and action buttons](docs/gallery-viewer-actions.png)
+
+<a name="en-core-3"></a>
+
+### Core 3: All-round Comparison — images, videos and parameters
+
+| Area | Features |
+| --- | --- |
+| Entry and slots | `⇄ Open compare` sits at the right end of the centred top pill; blue A and orange B are solid with a ✓ when selected, with swap A/B supported. |
+| Image modes | Split wipe (drag the divider to reveal subtle differences), Horizontal (side by side) and Vertical (stacked); the latter two allow dragging the divider to adjust proportion. |
+| Synchronised video | Both videos play from a shared clock and the shorter one holds its last frame; play / pause and replay, Space to toggle play / pause, `Esc` to exit. |
+| Local files | Pick "Local → A / B" or drag files into the window (left half → A, right half → B); images and videos both work and preview only for this session. |
+| Parameter comparison | `📊 Node parameters` shows four groups: Basics (generation time / workflow name and ID), Prompts (post-run output, positive, negative, other, notes, models and LoRA), Random seeds and Node parameters; "Differences only" filters to mismatches, deduplicated to match the detail view, with A and B in separate columns. |
+
+![A/B compare: split-wipe mode, drag the divider to reveal A and B](docs/image-gallery-ab-compare.jpg)
+
+![A/B compare: horizontal mode with two videos playing side by side](docs/gallery-ab-horizontal-video.jpg)
+
+<a name="en-node-2"></a>
+
+## 2. Time・Prompt + Images + Resolution
 
 ![The prompt, images and resolution node](docs/prompt-image-resolution.png)
 
@@ -464,46 +683,7 @@ When you save a workflow, the Images and Resolution switches, the maximum-edge l
 | `prompt` (`提示词`) | `STRING` | Image references are emitted as `<Picture N>`. |
 | `image_1` … `image_10` (`图像 1` … `图像 10`) | `IMAGE` | Shown dynamically to match imported images; numbering follows the thumbnail order. |
 
-## 2. Floating image gallery button (T)
-
-The gallery is a **global feature, not a node**. Enable **Show Image Gallery Button** in Settings (off by default) and a round **T** button appears on the canvas: drag it to move it, or **single-click** to open a large window that shows every image and video you have generated, grouped by run. The title bar has **Open compare**, **Clear** (current folder only) and **Close**.
-
-![Gallery main window: runs grouped together](docs/image-gallery-window.jpg)
-
-### Function 1: Complete generation history
-
-Each generation is one card, with resolution, total time, sampler time, image name and note on a single header row; click the name to rename it in place. Below are that run's thumbnails: videos carry a `▶ Video` badge; each thumbnail has `✎` (rename / note) and a heart (favourite) at its **top-left** and `✕` (delete just this image) at its **top-right**. Click a thumbnail to open the lightbox, where you can zoom / pan, use `←` `→` to page through images and press `Esc` to close. By default only "Save Image" outputs are collected, not temporary previews.
-
-![Complete history: card header info row, with rename / favourite top-left and delete top-right on thumbnails](docs/gallery-history-info.png)
-
-### Function 2: Folder classification
-
-The left sidebar lists folders (All / ♥ Favourites / Default / custom). Click "+ New folder" to create one and use the "Move to" dropdown on a card to file it. Click the heart on a thumbnail to favourite it. **Images moved to a custom folder or favourited are copied to `TimeImageGallery/kept/`, so clearing the default output won't lose them.** The "Storage path" box at the bottom-left changes the root folder, and "Clear" affects only the current folder (in the Favourites view it only removes favourite flags).
-
-![Folder classification: folder list and storage path](docs/gallery-folders-storage.png)
-
-### Function 3: Using your assets
-
-With an image enlarged, the footer shows one info line and a few buttons:
-
-![Using assets: the lightbox info line and action buttons](docs/gallery-viewer-actions.png)
-
-- **Note / Rename**: click `✎` or the lightbox button to set a display name and note; saved to disk, and the original filename is no longer shown.
-- **Send to canvas (orange)**: copies the image into input and **creates a new Load Image node** pointing at it, without changing the existing workflow; no popup — the button turns green with "Sent ✓".
-- **Open workflow (teal)**: **opens the original workflow that generated the image** (nodes, links and settings intact); media without embedded metadata fall back to a new workflow with a loader node.
-
-### Function 4: All-round comparison
-
-In the lightbox set two images as "Set as A" and "Set as B", then click "A/B Compare"; or click "Open compare" in the title bar. A is blue and B orange, both solid with a ✓ when selected. Three modes: **Split wipe** (drag the divider to reveal, best for subtle differences in the same composition), **Horizontal** (side by side) and **Vertical** (stacked); the latter two allow dragging the divider, and all support "Swap A/B".
-
-![A/B compare: split-wipe mode, drag the divider to reveal A and B](docs/image-gallery-ab-compare.jpg)
-
-![A/B compare: horizontal mode with two videos playing side by side](docs/gallery-ab-horizontal-video.jpg)
-
-- **Synchronised video**: both videos start together on a shared clock, and the shorter one holds its last frame; "Play" toggles play/pause (resumes from the current position), while "Replay" restarts from 0. Space toggles play/pause, `Esc` exits.
-- **Local files**: click "Local → A / B" to pick files, or **drag files into the window** (left half → A, right half → B). Images and videos both work and preview only in this session.
-
-The UI defaults to Chinese; for English run `localStorage.setItem("TimeImage.ImageGallery.Lang","en")` in the browser console and refresh.
+<a name="en-node-3"></a>
 
 ## 3. Time・Res Fixer (Img/Mask)
 
@@ -541,6 +721,8 @@ Common picks: `8` or `64` for SD / SDXL latents, `14` or `28` for patch-14 style
 | `mask` | `MASK` | The mask aligned with the image; empty when no mask is connected. |
 | `width`, `height` | `INT` | The aligned canvas width and height. |
 
+<a name="en-node-4"></a>
+
 ## 4. Time・Panorama Viewer
 
 ![Panorama viewer: drag to rotate, scroll to zoom, and four perspective previews](docs/panorama-viewer.jpg)
@@ -557,11 +739,15 @@ The viewer is designed for common **2:1 equirectangular panoramas**. Other ratio
 | --- | --- | --- |
 | `Image` (`image`) | `IMAGE` | The current or selected perspective view. |
 
+<a name="en-node-5"></a>
+
 ## 5. Time・Text Label
 
 ![Text label: canvas caption with its edit dialog](docs/text-label.png)
 
 This is a canvas-only label with no inputs, outputs, or execution logic. Double-click the text to edit it (line breaks are supported). Right-click the node and choose **Text properties…** to adjust the font size and text color. The text and style are saved with the workflow. The label works in both the LiteGraph canvas and the Nodes 2.0 Vue renderer.
+
+<a name="en-node-6"></a>
 
 ## 6. Time・Image Exists
 
@@ -582,6 +768,8 @@ Typical use: feed the boolean into a switch or condition node to tell whether a 
 | `Image` (`image`) | `IMAGE` | The input image unchanged; a 1x1 blank frame when no image is present. |
 | `Boolean` (`boolean`) | `BOOLEAN` | `True` when the image has content, `False` otherwise. |
 
+<a name="en-node-7"></a>
+
 ## 7. Time・Cache Cleaner
 
 Add this node to a workflow and queue it. Cleanup is scheduled for after the whole workflow finishes, so models are not unloaded while sampling or other nodes still need them.
@@ -595,6 +783,8 @@ Add this node to a workflow and queue it. Cleanup is scheduled for after the who
 | Output | Type | Notes |
 | --- | --- | --- |
 | `Status` (`status`) | `STRING` | The status of the scheduled cache cleanup. |
+
+<a name="en-node-8"></a>
 
 ## 8. Time・Offset Repair
 
@@ -619,6 +809,8 @@ Internally the node aligns and resizes the images, takes the original for the ba
 | `Composited image` (`composited_image`) | `IMAGE` | Edited areas from the edited image, background from the original. |
 | `Change mask` (`change_mask`) | `MASK` | A soft mask showing where the edited image is actually used. |
 
+<a name="en-node-9"></a>
+
 ## 9. Time・Offset Repair v2
 
 v2 follows the [Klein Edit Composite](https://github.com/supermansundies/comfyui-klein-edit-composite) pipeline and is now a **general-purpose edit compositor**, not a clothing-specific workaround. It combines an original image with an AI-edited image: similar areas keep the original, genuinely changed areas use the edit. Background swaps, object removal, object addition, outfit changes and local colour edits all fit.
@@ -642,6 +834,8 @@ Common settings:
 
 > Use the original node if you only want a strict background restore with the rest automatic. Use v2 for general compositing, controllable masks and colour/lighting transitions.
 
+<a name="en-node-10"></a>
+
 ## 10. Time・Offset Repair v3
 
 v3 reduces offset repair to its essence: it fixes two kinds of shift, has **only one parameter, no mask input**, and is the fastest of the three versions.
@@ -662,6 +856,8 @@ Parameters (hover for meaning and suggestions):
 
 > Which one to use: original for strict background restore with automatic detection; v2 for general compositing with controllable masks and lighting transitions; v3 for fast, simple pixel/colour-shift repair; v4 for steadier global alignment and softer edit edges.
 
+<a name="en-node-11"></a>
+
 ## 11. Time・Offset Repair v4
 
 v4 uses **one bounded global similarity transform** for alignment (ORB features + RANSAC, no local warping), then detects genuinely changed regions with a structure difference; colour-drift areas keep the original pixels, and edits are feathered inward to preserve garment and fine-detail edges.
@@ -678,9 +874,13 @@ Inputs and outputs:
 
 > v4 vs v3: v3 uses SIFT homography and is the fastest with the fewest parameters; v4 uses a bounded global similarity transform plus inward feathering for steadier alignment and softer edges. Both have no mask input and detect the edit area automatically.
 
+<a name="en-node-12"></a>
+
 ## 12. Time・Play Sound
 
 Connect the final image, such as the `images` output of **Save Image**, to **Trigger image**. When the workflow reaches this node, the ComfyUI browser plays a short, bright chime. Adjust its loudness with the **Volume** slider.
+
+<a name="en-node-13"></a>
 
 ## 13. Time・Random Seed
 
@@ -690,6 +890,8 @@ A standalone seed node so one value can drive every sampler in the graph.
 - **🎲 Manual Random Seed** button: roll a fresh seed immediately, without running the workflow.
 - **Output `Seed`**: an `INT` you can wire into any sampler's seed / noise_seed input.
 
+<a name="en-node-14"></a>
+
 ## 14. Time・Display Any
 
 Show the value on any wire as text on the node, useful for debugging.
@@ -697,6 +899,8 @@ Show the value on any wire as text on the node, useful for debugging.
 - **Input**: wildcard type — accepts `INT`, `FLOAT`, `STRING`, images, or anything else.
 - After a run, the node body shows the value as text: numbers and strings as-is; images as size and dtype (small tensors include a numeric preview); lists and dictionaries as a summary.
 - No computation output; it is a terminal display node.
+
+<a name="en-node-15"></a>
 
 ## 15. Time・Image Compare
 
@@ -710,6 +914,8 @@ Compare two images directly on the node, **without running the workflow** — as
 - No computation output; it is a display node. While the upstream has no image it shows a hint.
 
 > Note: if the upstream is a chain such as KSampler → VAE Decode that only produces an image when executed, any image compare node needs one run first. That is determined by the data source, not the ComfyUI version.
+
+<a name="en-node-16"></a>
 
 ## 16. Time・Multi Image Layout
 
@@ -733,6 +939,8 @@ This is the "middle" node: all image connections and typography settings live he
 
 > Images are resized only when an alignment mode requires it; select **Original size** for no scaling at all. Building the strip needs one workflow run. The result is an ordinary `IMAGE` and the node never grows endlessly.
 
+<a name="en-node-17"></a>
+
 ## 17. Time・Multi Image Compare
 
 This is the result-only terminal node. It no longer exposes twelve image inputs or a pile of widgets. Connect one `IMAGE` from **Time・Multi Image Layout** and ComfyUI's native image preview shows the result.
@@ -741,6 +949,8 @@ This is the result-only terminal node. It no longer exposes twelve image inputs 
 - No widgets, no right-click parameters, no custom canvas painting.
 - Uses ComfyUI's native image preview in both the classic canvas and Nodes 2.0, with identical behaviour.
 - No computation output; display only.
+
+<a name="en-node-18"></a>
 
 ## 18. Time・Image Scale
 
@@ -752,6 +962,8 @@ Scale an image by its own aspect ratio, with an optional mask scaled together (n
 - **Resampling method**: several options, default `lanczos`.
 - Outputs `image`, `mask`, `width`, `height`; **empty input stays empty** without errors.
 
+<a name="en-node-19"></a>
+
 ## 19. Time・Image Gate
 
 A pass-through node for IMAGE / MASK that also guards against empty values:
@@ -759,6 +971,8 @@ A pass-through node for IMAGE / MASK that also guards against empty values:
 - With an image connected, `image` and `mask` pass through unchanged.
 - When the image input is empty, it outputs a **tiny blank IMAGE / MASK**, so downstream nodes still receive valid tensors and the workflow does not break on null values.
 - No extra parameters — a pure utility node.
+
+<a name="en-license"></a>
 
 ## License
 

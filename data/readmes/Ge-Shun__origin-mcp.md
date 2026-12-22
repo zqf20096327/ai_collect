@@ -21,8 +21,7 @@ in testing; real-workflow feedback and contributions are welcome.
 - Create and refine 2D, 3D, contour, statistical, and specialized plots.
 - Run fitting, signal processing, statistics, Peak Analyzer, and batch workflows.
 - Manage projects, folders, Notes, templates, analysis operations, and graph layouts.
-- Build publication figures with reusable templates, palettes, and an optional
-  [Nature-style preset](docs/tools.md#palette-catalog).
+- New table plots use the [Nature preset](docs/tools.md#palette-catalog) by default. Choose a palette or supply a custom template.
 
 ## Quick Start
 
@@ -30,10 +29,20 @@ You need Windows, a licensed Origin/OriginPro installation, and Python 3.10+
 for the MCP server. Origin 2026/2026b is the current target family; the bridge
 uses the Python bundled with Origin.
 
+### Option 1: Install with an AI agent (recommended)
+
+Send this prompt to an AI agent that can read web pages and run commands on your computer. Follow its instructions for any manual steps in Origin.
+
+```text
+Fetch and follow https://raw.githubusercontent.com/Ge-Shun/origin-mcp/main/docs/agentic/origin-mcp-bootstrap.md end to end.
+```
+
+### Option 2: Manual installation
+
 1. Install the MCP server:
 
 ```bash
-pip install origin-mcp
+python -m pip install origin-mcp
 ```
 
 2. Add the MCP server to your client (use the absolute `python.exe` path if
@@ -55,7 +64,7 @@ pip install origin-mcp
    **Origin MCP Bridge Start** once per Origin session:
 
 ```powershell
-origin-mcp install-origin-app --force
+python -m origin_mcp install-origin-app
 ```
 
 4. Verify the bridge and live Origin connection:
@@ -68,10 +77,37 @@ origin-mcp doctor --ping-origin
 Both diagnostic commands support `--json`. For manual bridge startup or
 troubleshooting, see the [bridge guide](docs/origin-bridge.md).
 
-To let an AI agent install and configure origin-mcp, send it this instruction:
-`Fetch and follow https://raw.githubusercontent.com/Ge-Shun/origin-mcp/main/docs/agentic/origin-mcp-bootstrap.md end to end.`
+### Upgrade
+
+Click **Origin MCP Bridge Stop** and close MCP clients using this environment.
+Use the same Python interpreter as the client. Back up any local edits to the
+two App folders before replacing them.
+
+For 0.1.4 or earlier, run both commands.
+
+```powershell
+python -m pip install --upgrade origin-mcp
+python -m origin_mcp install-origin-app --force
+```
+
+From 0.1.5 onward, one command updates both the package and the Apps.
+
+```powershell
+python -m origin_mcp upgrade
+```
+
+Restart Origin and the MCP client, click **Origin MCP Bridge Start**, and run
+`origin-mcp status` to compare versions. Existing registered buttons can be reused.
 
 ## Documentation
+
+Nature styling uses `lcpmgh_auto` to select colors by series count. The legacy
+palette name `nature` also selects automatic colors. Set
+`ORIGIN_MCP_NATURE_PALETTE=lcpmgh_002_001` for a fixed two-color palette, or
+`ORIGIN_MCP_DEFAULT_STYLE=origin_default` to use Origin styling. Restart the
+server after changes. Per-call `style_mode` and `palette_name` take precedence.
+
+Use the [journal export workflow](docs/tools.md#journal-png-export) to prepare 89 mm or 183 mm PNGs with scaled text, lines and markers.
 
 - [MCP client configuration](docs/mcp-config.md)
 - [Origin Start/Stop Apps](docs/origin-ui-buttons.md)

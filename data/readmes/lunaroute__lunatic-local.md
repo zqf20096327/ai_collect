@@ -38,16 +38,18 @@
 | [AMD Strix Point · Radeon 890M](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rdna35.md) | **39** | Sampled code | `UD-IQ4_XS` |
 | [Intel Panther Lake · Arc B390](recipes/qwen4-35b-a3b/qwen4-35b-a3b-arc-b390.md#seeded-responses-benchmark) | **38** | Sampled code | `UD-IQ4_XS` |
 | [Apple M4 Max · 128 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-max.md) | **98** | Code generation | `UD-IQ4_XS` |
+| [NVIDIA DGX Spark · GB10 128 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-dgx-spark.md) | **75 / 205–248** | Code & JSON, plain / DFlash-2 (`267` `UD-IQ2_M`) | `UD-IQ4_XS` |
 | [GeForce RTX 5060 Ti · 16 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5060ti.md) | **124 / 202** | 128 tokens, plain / MTP | `UD-IQ2_M` |
 | [GeForce RTX 3090 · 24 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx3090.md) | **176 / 256** | 128 tokens, plain / MTP | `UD-IQ4_XS` |
 
-RTX results show plain decoding first, then multi-token prediction (MTP). Prompts, quantization, and sampling vary across machines, so these figures aren't a head-to-head comparison.
+NVIDIA results show plain decoding first, then speculative decoding (DFlash-2 or MTP). Prompts, quantization, and sampling vary across machines, so these figures aren't a head-to-head comparison.
 
 <details>
 <summary><strong>More workloads:</strong> code edits, decisions, translation, transcription, and speech</summary>
 
 | Task | Hardware | Measured result |
 | :--- | :--- | :--- |
+| [Edit Rust with Qwen4-35B (`BurstEdit`)](recipes/qwen4-35b-a3b/qwen4-35b-a3b-dgx-spark.md) | NVIDIA DGX Spark · GB10 128 GB | 259–288 tokens/s end to end (`300–341` decode); `762` tokens/s across 16 HF `NVFP4` slots |
 | [Edit Python with Qwen4-35B](recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-16gb.md) | Apple M4 · 16 GB | 131–134 tokens/s |
 | [Score two questions with Qwen4-35B](recipes/qwen4-35b-a3b/qwen4-35b-a3b-arc-b390.md) | Intel Arc B390 | 568 ms end to end |
 | [Translate with Hy-MT3-1.8B](recipes/hy-mt3-1.8b/hy-mt3-1.8b-rdna35.md) | AMD Radeon 890M | 286 tokens/s total across 16 requests in 8 languages |
@@ -56,7 +58,7 @@ RTX results show plain decoding first, then multi-token prediction (MTP). Prompt
 
 </details>
 
-[Full benchmarks and methodology](docs/BENCHMARKS.md) · [Qwen4 comparison chart](assets/benchmarks-qwen4.svg) · [RTX 5090](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5090.md) · [RTX PRO 6000](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtxpro6000.md)
+[Full benchmarks and methodology](docs/BENCHMARKS.md) · [Qwen4 comparison chart](assets/benchmarks-qwen4.svg) · [DGX Spark (GB10)](recipes/qwen4-35b-a3b/qwen4-35b-a3b-dgx-spark.md) · [RTX 5090](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5090.md) · [RTX PRO 6000](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtxpro6000.md)
 
 > **Run locally when you can. Scale with [LunaRoute](https://www.lunaroute.com/) when you need more.**
 >
@@ -68,8 +70,8 @@ RTX results show plain decoding first, then multi-token prediction (MTP). Prompt
 
 | Task | Model families |
 | :--- | :--- |
-| **Native tool calling** | [Qwen4 and Swift-Qwen4](recipes/qwen4-35b-a3b/), [Inkling-2-Mini](recipes/inkling-2-mini/), [Mistral 5 Nano](recipes/nemochonk-95b-a7b/) |
-| **Code generation, reasoning, and summaries** | The models above, plus [Qwen 3.5 / 3.6](recipes/qwen35-qwen36/), [Qwen 3.8](recipes/qwen38-flash-next/), [Nemotron 3 / 3.5](recipes/nemotron-3.5/), [Flint v1.1](recipes/flint-v1.1/), [Muse Glimmer 1.5](recipes/muse-glimmer-1.5/) |
+| **Native tool calling** | [Qwen 3.5 / 3.6](recipes/qwen35-qwen36/), [Qwen 3.8](recipes/qwen38-flash-next/), [Qwen4 and Swift-Qwen4](recipes/qwen4-35b-a3b/), [Inkling-2-Mini](recipes/inkling-2-mini/), [Mistral 5 Nano](recipes/nemochonk-95b-a7b/) |
+| **Code generation, reasoning, and summaries** | The models above, plus [Nemotron 3 / 3.5](recipes/nemotron-3.5/), [Flint v1.1](recipes/flint-v1.1/), [Muse Glimmer 1.5](recipes/muse-glimmer-1.5/) |
 | **Vision** | [Vision-capable Qwen and Inkling-2-Mini checkpoints](recipes/vision-mmproj-rtx3090.md) with a matching `mmproj` projector |
 | **Calibrated decisions** | Every general-purpose language model above, or the dedicated **Nemotron-3.5-Decision-8B** encoder |
 | **Text translation** | [Tencent Hy-MT3-1.8B](recipes/hy-mt3-1.8b/) |
@@ -144,7 +146,7 @@ Depending on the model and backend, MTP, DFlash, or DSpark propose several token
 | NVIDIA | CUDA | Ampere and Blackwell (RTX 30 series, RTX 50 series, DGX Spark); multi-GPU on selected models |
 | AMD Radeon | Vulkan | RDNA 3, 3.5, and 4, including Strix Point and Strix Halo |
 | Intel Arc | Vulkan | Xe2 and Xe3, including Panther Lake |
-| CPU | Native speech kernels | Cohere Transcribe 2.0 on x86-64; Qwen3-TTS has a CPU reference mode |
+| CPU | Native speech kernels | Cohere Transcribe 2.0 and Whisper Large v3 / Turbo on x86-64; Qwen3-TTS has a CPU reference mode |
 
 Support varies by model. For example, Qwen3-TTS GPU acceleration requires Apple Silicon, and Nemotron 3.5 Transcribe 30B requires CUDA.
 
@@ -167,6 +169,8 @@ model=./Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
 ```
 
 For a smaller memory budget, see the [16 GB Mac](https://github.com/lunaroute/lunatic-local/blob/main/recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-16gb.md) or [16 GB RTX 5060 Ti](https://github.com/lunaroute/lunatic-local/blob/main/recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5060ti.md) recipe. Match the agent’s context limit to the server’s `--ctx`.
+
+**Larger MoE models with less RAM:** for `qwen4exp` and `qwen35moe` GGUFs, `serve` enables automatic NVMe expert streaming when the full model exceeds the working set but the pinned trunk + KV/state + at least 1/16 of routed experts fit. `--moe-stream auto` is the default; no flag is required. `--moe-stream off` disables it and `on` forces it. `--moe-cache-mb <MiB>` sets the wired expert-slot budget (and forces streaming under `auto`), `--moe-cache-bias <FLOAT>` opts into tail-rank residency tie-breaking (default `0` = lossless), and `--moe-profile` / `--no-moe-profile` control `<model>.moe.prof` routing telemetry. `probe` reports `streaming_moe`; `info` prints the streaming fit. The first load builds `<model>.moe.qsc`; keep it. See the [16 GiB Apple M4 streaming benchmarks](docs/BENCHMARKS.md#moe-nvme-expert-streaming-on-16-gib-apple-silicon).
 
 **3. Run a read-only task with Claude Code.** With the `claude` CLI installed, open a second terminal in a trusted project that has a `README.md`. Check that the server lists your model, then start the agent:
 
@@ -229,7 +233,7 @@ cargo build --release --locked --features metal --bin lunatic-local
 # Linux AMD or Intel
 cargo build --release --locked --features vulkan --bin lunatic-local
 
-# Linux NVIDIA
+# Linux NVIDIA (x86-64 Ampere/Blackwell or ARM64 NVIDIA DGX Spark GB10)
 cargo build --release --locked --no-default-features --features cuda --bin lunatic-local
 ```
 
@@ -240,7 +244,7 @@ Use `./target/release/lunatic-local` instead of `./lunatic-local` in the example
 ## Guides and reference
 
 - [Model and hardware recipes](recipes/) · [Vision](recipes/vision-mmproj-rtx3090.md) · [Translation](recipes/hy-mt3-1.8b/)
-- [Speech: CLI, HTTP, and embedded libraries](docs/SPEECH.md) · [CPU-only transcription](recipes/cohere-transcribe-2.0/cohere-transcribe-2.0-cpu.md)
+- [Speech: CLI, HTTP, and embedded libraries](docs/SPEECH.md) · [CPU-only transcription](recipes/cohere-transcribe-2.0/cohere-transcribe-2.0-cpu.md) · [Whisper on CPU](recipes/whisper-v3/whisper-v3-cpu.md)
 - [CLI and HTTP API reference](AGENTS.md) · [Benchmarks and tuning](docs/BENCHMARKS.md)
 
 [Contributors](CONTRIBUTORS.md) · [Apache-2.0 license](LICENSE) · Copyright 2026 LunaRoute, Inc.

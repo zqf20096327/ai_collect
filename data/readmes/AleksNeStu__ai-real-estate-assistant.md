@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="apps/web/public/logo.svg" width="96" alt="AI Real Estate Assistant" />
+  <img src="apps/web/public/logo.svg" width="96" alt="PropVector AI Demo" />
 </div>
 
-# AI Real Estate Assistant
+# PropVector AI Demo
 
 **Ask in natural language. Get matched listings.**
 
@@ -12,8 +12,8 @@ answers from a semantic index over your own catalogue — with 19 LLM providers,
 a toolbelt behind the chat (mortgage, comparison, ROI, valuation) and nine
 languages.
 
-MIT licensed, an open landing page and a free account for the app itself, and
-it runs on your own server as happily as it runs on a managed platform.
+MIT licensed. Search, the map, the prices and the assistant are open without an
+account, and it runs on your own server.
 
 [![Python](https://img.shields.io/badge/Python-3.12+-blue?style=flat&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -22,6 +22,55 @@ it runs on your own server as happily as it runs on a managed platform.
 [![CI](https://github.com/AleksNeStu/ai-real-estate-assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AleksNeStu/ai-real-estate-assistant/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Demo-Live-success?style=flat)](https://demo.propvectorai.com/)
+
+## Live demo
+
+<div align="center">
+
+### [**Try the live demo →**](https://demo.propvectorai.com/)
+
+**No signup and no keys. An account is only for what you save.**
+
+[![Fifteen seconds of the live demo: a question, the matches on a map, a listing, the assistant with its sources](assets/clips/demo.gif)](https://demo.propvectorai.com/)
+
+</div>
+
+One take of the running site: a sentence becomes filters, the matches stand in
+the list and on the map, a listing opens with its numbers, and the assistant
+answers with its sources. As a video file:
+[`assets/clips/demo.mp4`](assets/clips/demo.mp4).
+
+- **Natural-language search** — ask *"2-bedroom apartment in Kraków under 500k"* and get matched listings
+- **One map everywhere** — every match with its price on it; point at a row and its price lights up
+- **What homes really sold for** — the median and the spread per m² from Poland's official register of notarial prices, with the number of sales and the period
+- **A real toolbelt behind the chat** — mortgage calculator, rent-vs-buy, ROI, TCO, valuation with a multi-year price forecast
+- **Tools for an agent in your browser** — five read-only WebMCP tools: search, a listing, the official price, a city's market, a mortgage estimate
+- **Honest about its limits** — the listings are a demo catalogue and past sales, not live offers; the demo answers with a model we pay for, and a real deployment uses the provider key you bring
+
+| | |
+|---|---|
+| ![The search with its filters, its list and its map](assets/screenshots/search-dark.png) | ![A listing with its price, its map and its details](assets/screenshots/property-detail-dark.png) |
+| **Search** — the filters read out of the sentence, the matches as a ledger of prices, the map beside them | **Listing** — the price, the monthly payment with its assumptions, the place and the facts |
+| ![The official prices of Kraków](assets/screenshots/official-price-dark.png) | ![The market of every city on one map](assets/screenshots/city-overview-dark.png) |
+| **Official price** — what a square metre costs in a city, on how many registered sales | **Cities** — listings, medians and rents, city by city |
+| ![The assistant answering with its sources](assets/screenshots/chat-dark.png) | ![The calculators the assistant calls](assets/screenshots/tools-dark.png) |
+| **Assistant** — the answer, the tool it called and the sources behind it | **Tools** — the same calculators the assistant calls, by hand |
+
+**On a phone:**
+
+| | | |
+|---|---|---|
+| ![The landing on a phone](assets/screenshots/home-mobile-dark.png) | ![The map on a phone](assets/screenshots/search-mobile-dark.png) | ![The assistant on a phone](assets/screenshots/chat-mobile-dark.png) |
+
+**Go straight to a part of it:**
+
+| Route | What it does |
+|---|---|
+| [`/en/search`](https://demo.propvectorai.com/en/search) | Semantic search over the demo catalogue, with filters and a map |
+| [`/en/chat`](https://demo.propvectorai.com/en/chat) | The chat and its tools — mortgage, ROI, comparison |
+| [`/en/city-overview`](https://demo.propvectorai.com/en/city-overview) | Per-city market analytics |
+| [`/en/knowledge`](https://demo.propvectorai.com/en/knowledge) | Upload a document and ask questions about it; nobody else can |
+| [`/en/agents`](https://demo.propvectorai.com/en/agents) | The agent directory and their listings |
 
 ## By the numbers
 
@@ -34,92 +83,9 @@ measured, are published on the site:
 | Measure | What it is |
 |---|---|
 | `19` LLM providers | 17 answer over the internet with a key, 2 run on your own machine (Ollama and any OpenAI-compatible runtime) |
-| `9` deployment targets | Render, a self-hosted VPS, local Docker Compose, Railway, Fly.io, Google Cloud Run, a self-hosted PaaS panel, Vercel and Kubernetes — 3 of them deployed by the CI on its own |
+| `8` deployment targets | A self-hosted VPS, local Docker Compose, Railway, Fly.io, Google Cloud Run, a self-hosted PaaS panel, Vercel and Kubernetes — 2 of them deployed by the CI on its own |
 | `9` languages | English, Polish, Russian, German, Spanish, Italian, Portuguese, Turkish, Ukrainian |
-| `7` deployment recipes · `5` compose files · `7` workflows | the documents, the stacks and the pipeline that ship it |
-
-## Live demo
-
-<div align="center">
-
-### [**Try the live demo →**](https://demo.propvectorai.com/)
-
-**The landing page is open — the app asks for a free account**
-
-</div>
-
-![The landing page at demo.propvectorai.com](assets/screenshots/home-dark.png)
-
-**Six seconds of the demo** — the landing, the search with its results, the
-assistant answering with its sources:
-
-![Six seconds of the demo](assets/clips/demo-6s.gif)
-
-The master is [`assets/clips/demo-6s.mp4`](assets/clips/demo-6s.mp4) — the same
-six seconds as a video file.
-
-Everything is live — no keys, no setup, and the account is free:
-
-- **Natural-language search** — ask *"2-bedroom apartment in Kraków under 500k"* and get matched listings
-- **A real toolbelt behind the chat** — mortgage calculator, rent-vs-buy, ROI, TCO, valuation with a multi-year price forecast
-- **Interactive maps** — clustered markers with area analytics
-- **`9` languages** — English, Polish, Russian, German, Spanish, Italian, Portuguese, Turkish, Ukrainian
-- **Honest about its limits** — the demo answers with a model we pay for, so it costs nothing to explore, and falls back to a local one if the hosted one is unreachable; a real deployment uses the provider key you bring
-
-The assistant answers with the catalogue in front of it, and shows where every
-number came from:
-
-![The assistant answering at demo.propvectorai.com](assets/screenshots/chat-dark.png)
-
-**And the application behind it** — the same design system, the same tokens,
-the same ledger:
-
-| | |
-|---|---|
-| ![The search with its filters and map](assets/screenshots/search-dark.png) | ![The market trends with its indicators](assets/screenshots/market-trends-dark.png) |
-| **Search** — the query, the filters and the map in one screen, the results as a ledger of prices | **Market trends** — the indicators, the price curve and the districts that moved |
-| ![The tools of the assistant](assets/screenshots/tools-dark.png) | ![The market of a city](assets/screenshots/city-overview-dark.png) |
-| **Tools** — the mortgage, the comparison, the valuation and the neighbourhood, in the chat | **City overview** — the market of a city, district by district |
-| ![The agent directory](assets/screenshots/agents-dark.png) | ![The knowledge base](assets/screenshots/knowledge-dark.png) |
-| **Agents** — the directory of the agents and their listings | **Knowledge** — the documents the assistant reads, and what it found in them |
-
-**Go straight to a part of it:**
-
-| Route | What it does |
-|---|---|
-| [`/en/search`](https://demo.propvectorai.com/en/search) | Semantic search over the demo catalogue, with filters and a map |
-| [`/en/chat`](https://demo.propvectorai.com/en/chat) | The chat and its tools — mortgage, ROI, comparison |
-| [`/en/city-overview`](https://demo.propvectorai.com/en/city-overview) | Per-city market analytics |
-| [`/en/documents`](https://demo.propvectorai.com/en/documents) | Upload and query your own files |
-| [`/en/agents`](https://demo.propvectorai.com/en/agents) | The agent directory and their listings |
-
-## The design
-
-**The interface this project is being ported to — the design, not the product.**
-The screens below are a static prototype of the next version of the interface,
-with no live data, no account and no model behind it. **They are not
-screenshots of the running application** — the screens in
-[Live demo](#live-demo) are, and those are the ones that show the product as it
-runs today.
-
-What the two share is the palette: the same tokens, out of
-[`apps/web/src/app/globals.css`](apps/web/src/app/globals.css), in the light
-theme and in the dark one. The comparison between them is therefore between two
-renderings of one design, and not between two designs.
-
-| | |
-|---|---|
-| ![The landing of the design](assets/design/Landing-dark.png) | ![The search of the design](assets/design/Search-dark.png) |
-| **Landing** — five steps of the real interface, from a sentence to the official price | **Search** — the query, the filters and the map in one screen |
-| ![The assistant of the design](assets/design/Chat-dark.png) | ![The mobile screens of the design](assets/design/Mobile-dark.png) |
-| **Assistant** — the conversation, its tool calls and the ledger of the matches | **Mobile** — the key screens at 390 |
-
-The full reference set — the analytics, the market trends, the valuation, the
-CMA wizard, the knowledge base, the sign-in — is in
-[`assets/design/`](assets/design), and both sets of images come out of one
-capture pipeline —
-`node scripts/utils/take_screenshots.js <page> dark <folder> -dark` — so the
-live screens and the reference are captured the same way.
+| `7` deployment recipes · `5` compose files · `5` workflows | the documents, the stacks and the pipeline that ship it |
 
 ## What it does
 
@@ -129,8 +95,8 @@ live screens and the reference are captured the same way.
 | **Financial tools** | Mortgage calculator, rent-vs-buy, ROI, TCO, comparative market analysis, AI valuation with a multi-year forecast |
 | **Neighbourhood one-liner** | An AI summary of a district's character, lifestyle and accessibility, on every property page |
 | **Maps** | Clustered markers, area comparisons, city-overview analytics |
-| **Localisation** | `9` languages with EU AI Act compliance labels on AI output |
-| **Security** | OWASP-hardened: rate limiting, audit logging, SSRF protection, dual-mode auth (API key + JWT), progressive security pipeline in CI |
+| **Localisation** | `9` languages; every AI answer is labelled as AI |
+| **Security** | Rate limits, a verifiable audit log, SSRF protection, accounts or an API key, and security scans on every change |
 
 ## Why developers pick this
 
@@ -155,7 +121,7 @@ live screens and the reference are captured the same way.
 | LLM providers | OpenAI, Anthropic, Google, Grok, DeepSeek, MiniMax, OpenRouter, Together AI, Fireworks AI, HuggingFace, Groq, Mistral, Qwen, ZAI, Moonshot, OpenCode, NVIDIA NIM, Ollama, and any OpenAI-compatible runtime on your own machine |
 | Container | Docker / Docker Compose / Kubernetes |
 | CI/CD | GitHub Actions (CI, GHCR images, deploy) |
-| Monitoring | Uptime Kuma + structured logs |
+| Monitoring | Health and readiness endpoints, structured logs |
 
 ## Architecture
 
@@ -205,8 +171,8 @@ cp deploy/compose/.env.example deploy/compose/.env
 # The backend runs as uid 999 and writes its state into these directories.
 # On Linux Docker creates them as root, so they need write access for that
 # user; on macOS and Windows Docker's own permissions already allow it.
-mkdir -p deploy/compose/{chroma_db,data/audit,.preferences,.notifications,.sessions,uploads}
-chmod -R a+rwX deploy/compose/{chroma_db,data/audit,.preferences,.notifications,.sessions,uploads}
+mkdir -p deploy/compose/{state,chroma_db,data/audit,.preferences,.notifications,.sessions,uploads}
+chmod -R a+rwX deploy/compose/{state,chroma_db,data/audit,.preferences,.notifications,.sessions,uploads}
 docker compose -f deploy/compose/docker-compose.yml up --build
 # Frontend: http://localhost:3082 · API: http://localhost:8082/docs
 ```
@@ -253,11 +219,11 @@ The ones that matter: `city` is the field that has to be there, `title` and
 amenities are `yes` or `no`. The full column list is in the
 [API reference](docs/api/API_REFERENCE.md).
 
-Two rules the loader does not make obvious. A cell left empty arrives as a
-missing number, and a missing number in a money field drops the listing —
-write `0` where there is no deposit. And a column the schema does not know is
-kept as an extra field and ignored, so a sheet with a column of your own still
-loads.
+Two rules the loader does not make obvious. A cell left empty stays unknown:
+the listing is kept, and its page says that the fact is not provided. So never
+write `0` for a number you do not know. And a column the schema does not know
+is kept as an extra field and ignored, so a sheet with a column of your own
+still loads.
 
 The file is regenerated by one command:
 
@@ -270,29 +236,17 @@ python scripts/utils/generate_sample_spreadsheet.py
 There is a live deployment of this project — the demo above runs the release
 images, with a seeded catalogue and a model the studio pays for, on a server
 its maintainer controls. You do not have to stop there: the same images are
-published on every release, and they are supported on Render and on your own
+published on every release, and they are supported on your own
 VPS, with manual recipes for Railway, Fly.io, Cloud Run and a self-hosted PaaS
 panel — see [docs/deployment/README.md](docs/deployment/README.md).
 
-| | A hosted platform | Your own VPS | The published images |
-|---|---|---|---|
-| **What you need** | an account on the platform | a machine with Docker and a spare gigabyte of RAM | a machine with Docker |
-| **What you do** | one click, the platform builds and serves it | copy one compose file, `docker compose up -d` | pull two images, point them at your own secrets |
-| **Who builds it** | the platform | you — or CI, on every release tag | you, or CI |
-| **Your data** | on the platform | on your disk, in your country | on your disk, in your country |
-| **Best for** | a demo, a trial, a first look | production, on your own terms | an existing setup that already runs containers |
-
-### On a hosted platform, one click
-
-[![Deploy to Render](https://img.shields.io/badge/Deploy%20to%20Render-46b3a0?style=for-the-badge&logo=render&logoColor=white)](https://render.com/deploy?repo=https://github.com/AleksNeStu/ai-real-estate-assistant)
-
-The blueprint in [`render.yaml`](render.yaml) declares the web service and the
-API, the build steps and the health check. The one-click button deploys the
-repository as it stands — for your own account, the platform builds it. The
-platform's own auto-deploy is off (`autoDeployTrigger: 'off'`), so a change
-that reaches the maintained deployment arrives through the pipeline: the CI
-builds the images and [`deploy.yml`](.github/workflows/deploy.yml) rolls them
-onto the services on every green run.
+| | Your own VPS | The published images |
+|---|---|---|
+| **What you need** | a machine with Docker and a spare gigabyte of RAM | a machine with Docker |
+| **What you do** | copy one compose file, `docker compose up -d` | pull two images, point them at your own secrets |
+| **Who builds it** | you — or CI, on every release tag | you, or CI |
+| **Your data** | on your disk, in your country | on your disk, in your country |
+| **Best for** | production, on your own terms | an existing setup that already runs containers |
 
 ### On your own VPS server
 
@@ -362,9 +316,9 @@ today, not a promise; the right column is what the hosted tier adds on top.
 | Enrichment pipeline and data adapters | Free | Included |
 | Live listing feeds (a real feed, not the register) | — | Pro |
 | More countries | — | Pro |
-| Alerts against the live feeds, at scale | — | Pro |
+| Many agencies on one installation | — | Pro |
 | AI CRM with bi-directional sync, CRM connectors | — | Pro / Enterprise |
-| SSO, MFA, white-label, self-host support contract, SLAs | — | Enterprise (custom) |
+| SSO, white-label, self-host support contract, SLAs | — | Enterprise (custom) |
 
 The register is the free tier's substance: it is published weekly by the state
 mapping office and, since 13 February 2026, it is free of charge for everyone —
@@ -375,9 +329,9 @@ countries, with the CRM around them.
 **Free `$0`** · **Pro `$29/mo`** · **Enterprise (custom)** — the tiers reflect the
 public roadmap and may move before launch.
 
-[PropVector AI](https://propvectorai.com) is launching soon; the landing
-page ships alongside billing. The fastest way to reach the maintainer today
-is to [open a Discussion](https://github.com/AleksNeStu/ai-real-estate-assistant/discussions)
+[PropVector AI](https://propvectorai.com) is in development. The demo's landing
+page takes an address for one e-mail at its launch. The fastest way to reach the
+maintainer today is to [open a Discussion](https://github.com/AleksNeStu/ai-real-estate-assistant/discussions)
 with the `[Commercial]` prefix.
 
 ### More from the studio
@@ -386,7 +340,7 @@ The same team builds these.
 
 | | |
 |---|---|
-| **[PropVector AI](https://propvectorai.com)** | The hosted version of this project — live data, accounts, AI CRM, enterprise tiers. |
+| **[PropVector AI](https://propvectorai.com)** | The hosted version of this project, in development — live listing feeds, AI CRM, enterprise tiers. |
 | **[EU AIGap](https://euaigap.co)** | EU AI Act self-assessment for teams that ship AI: classify a system, find the gaps, export the documents. |
 | **[NestLab Tech](https://nestlab.tech)** | The studio itself — workflow automation, custom AI software and EU AI Act readiness for clients. |
 | **[CheckCV](https://checkcv.co)** · **[TuneCV](https://tunecv.co)** | AI resume analysis and ATS optimisation. |
@@ -394,8 +348,7 @@ The same team builds these.
 
 ### Ideas, forks, and other ways to work with us
 
-The backlog of this repository is written in the open, and suggestions are read
-and used — a feature request, a provider we do not support yet, a language we
+Suggestions are welcome — a feature request, a provider we do not support yet, a language we
 have not translated, a bug you hit while running it on your own server. All of
 it is welcome, and none of it needs to be filed as a formal proposal first.
 
@@ -410,7 +363,7 @@ it is welcome, and none of it needs to be filed as a formal proposal first.
   clients: [workflow automation, custom AI software, EU AI Act readiness](https://nestlab.tech/services?utm_source=github&utm_medium=referral&utm_campaign=product_showcase&utm_content=readme).
 <!-- HOSTED-FUNNEL-END -->
 
-## Questions people actually ask
+## Questions and answers
 
 **Can I run it on my own server?**
 Yes — that is what the project is for. One compose file, or let this
@@ -425,9 +378,9 @@ unreachable. For real answers you bring your own key — any of `19` providers, 
 a local Ollama — and the app falls back to the next one when a provider fails.
 
 **What is the difference to the hosted version?**
-The engine is the same. The hosted tier adds live listing feeds, in more
-countries, and the CRM around them — bi-directional sync, connectors, SSO/MFA,
-white-label and SLAs — see [PropVector AI](https://propvectorai.com).
+The engine is the same. The hosted version is in development. It adds live
+listing feeds, in more countries, many agencies on one installation, and the CRM
+around them — bi-directional sync, connectors, SSO, white-label and SLAs — see [PropVector AI](https://propvectorai.com).
 
 **Which languages?**
 Nine in the interface: English, Polish, Russian, German, Spanish, Italian,
@@ -564,6 +517,6 @@ with the `[Commercial]` prefix and it reaches the same team.
 
 Made with Python, FastAPI and Next.js.
 
-Copyright © 2025-2026 [Alex Nesterovich](https://github.com/AleksNeStu)
+Copyright © 2025-2026 [NestLab Tech](https://nestlab.tech)
 
 </div>

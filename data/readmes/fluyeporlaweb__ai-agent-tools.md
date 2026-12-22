@@ -6,6 +6,8 @@
 
 English · [Español](README.es.md)
 
+> Part of fluyeporlaweb, a curated directory of AI tools, open-source repositories, and agents: explore [fluyeporlaweb.com](https://fluyeporlaweb.com/?src=github) or [submit your project](https://fluyeporlaweb.com/enviar/?src=github).
+
 [![GitHub stars](https://img.shields.io/github/stars/fluyeporlaweb/ai-agent-tools?style=flat)](https://github.com/fluyeporlaweb/ai-agent-tools/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/fluyeporlaweb/ai-agent-tools?style=flat)](https://github.com/fluyeporlaweb/ai-agent-tools/commits/main)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -518,6 +520,8 @@ This directory was curated from primary sources and from these lists, among othe
 - [kyrolabs/awesome-langchain](https://github.com/kyrolabs/awesome-langchain) - A curated catalog around the LangChain ecosystem.
 - [tensorchord/Awesome-LLMOps](https://github.com/tensorchord/Awesome-LLMOps) - Tools for serving, observing and operating LLM systems.
 - [modelcontextprotocol](https://github.com/modelcontextprotocol) - The official MCP organization: spec, SDKs, registry and inspector.
+
+Related resources on fluyeporlaweb.com: the [AI tools directory](https://fluyeporlaweb.com/herramientas/?src=github), [AI agents](https://fluyeporlaweb.com/agentes/?src=github) and [MCP servers](https://fluyeporlaweb.com/mcp/?src=github), each with a reviewed page.
 
 ## Contributing
 

@@ -1,87 +1,79 @@
 # SolidWriting
 
-<p align="center">
-    <img src="images/banner/solidwriting_banner_4.png" alt="SolidWriting Banner" />
-</p>
-
-<p align="center">
-    <a href="https://github.com/berkaygediz/solidwriting/releases/latest">
-        <img src="https://img.shields.io/github/v/release/berkaygediz/solidwriting" alt="GitHub release" />
-    </a>
-    <a href="https://github.com/berkaygediz/solidwriting">
-        <img src="https://img.shields.io/github/repo-size/berkaygediz/solidwriting" alt="GitHub repo size" />
-    </a>
-    <a href="https://github.com/berkaygediz/solidwriting">
-        <img src="https://img.shields.io/github/license/berkaygediz/solidwriting" alt="GitHub license" />
-    </a>
-</p>
-
-SolidWriting offers an intuitive interface and powerful features for creating and editing documents. Easily open, edit, and save SWDOC/SWDOC64 and DOCX files. With advanced text formatting, offline AI assistance, and multilingual support, streamline your writing process.
+SolidWriting is a native desktop word processor built with Python and PySide6. It
+opens, edits, and exports `.docx` documents and renders pages on a Qt canvas.
 
 ## Features
 
-- [x] **Cross-Platform**: Compatible with Windows, macOS (experimental), and Linux (experimental).
-- [x] **Document Management**: Create, open, save, and print documents effortlessly.
-- [x] **Find & Replace**: Search and replace text within your document.
-- [x] **Printing & Exporting**: Print documents or export them as PDFs.
-- [x] **File Format Support**: Supports .txt, .html, .docx (partial), and .swdoc/.swdoc64 (SolidWriting).
-- [x] **Text Formatting**: Customize text with bold, italic, underline, font selection, size adjustment, color, background color, and alignment options.
-- [x] **Undo & Redo**: Easily reverse or reapply changes.
-- [x] **Cut, Copy, Paste**: Standard clipboard functions for efficient editing.
-- [x] **Lists & Tables**: Create numbered/bulleted lists and insert customizable tables.
-- [x] **Hyperlinks**: Add and open hyperlinks to reference external resources.
-- [x] **Image Support**: Embed images in documents with Base64 encoding.
-- [x] **Performance & Power Saving**: Fast and lightweight, with threading support and hardware acceleration. Optimized for power efficiency with hybrid ultra and standard power saving modes.
-- [x] **Document Statistics**: Provides key statistical information about the document.
-- [x] **User Experience**: Drag and drop functionality, dark mode support, and alerts for unsaved changes.
-- [x] **Customizable Toolbar**: Personalize the user interface toolbar to suit your workflow.
-- [x] **Multilingual Support**: English, Deutsch, Español, Türkçe, Azərbaycanca, 中文 (Chinese), 한국어 (Korean), 日本語 (Japanese), العربية (Arabic), Русский (Russian), Français, Ελληνικά (Greek), Kinyarwanda (Rwandan), Hebrew (עברית).
-- [x] **Offline AI Chat**: Built-in AI assistant (offline mode) for content generation & Q&A, with automatic language detection and a context menu for seamless interaction.
+- Native `.docx` import and export with styles, tables, images, equations, and
+  tracked content.
+- Import and export for ODT, RTF, HTML, Markdown, and PDF.
+- 30 built-in starter templates for letters, reports, plans, invoices, memos,
+  checklists, editorial layouts, and more, each with a live preview in the
+  Start screen.
+- Seven workspace themes, thirteen interface locales, and a command palette.
+- Recoverable autosave, print preview, PDF export, and MCP tool integration.
+- The same editing model on desktop and Android through native packaging.
 
-## Prerequisites
+## Requirements
 
-- Python 3.12+
-- PySide6
-- mammoth
-- chardet
-- psutil
-- langdetect
-- pyinstaller
-- llama-cpp-python
-- torch
+- Python 3.14 or newer
+- PySide6-Essentials 6.12.1 or newer
+- `unified-libs` 2.0.0 or newer
+- PDF export uses reportlab, fontTools, and uharfbuzz
 
-## Installation
+## Install from source
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/berkaygediz/SolidWriting.git
-   ```
-
-2. Install requirements:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Creating a executable file (Unsigned):
-
-   ```bash
-   pyinstaller --name="SolidWriting" --noconsole --onedir --windowed --optimize "2" --clean --noconfirm --icon=".\solidwriting_icon.ico" --add-data "./.venv/Lib/site-packages/llama_cpp/*:llama_cpp" --add-binary "./.venv/Lib/site-packages/llama_cpp/*:llama_cpp" ".\SolidWriting.py"
-   ```
-
-## Usage
-
-Launch SolidWriting from the command line:
+Keep the `SolidWriting` and `unified-libs` repositories in sibling directories:
 
 ```bash
-python SolidWriting.py
+git clone https://github.com/berkaygediz/SolidWriting
+git clone https://github.com/berkaygediz/unified-libs
+cd SolidWriting
+uv sync --all-extras
+uv run solidwriting
 ```
+
+The shared libraries live in the separate
+[unified-libs](https://github.com/berkaygediz/unified-libs) repository. Projects
+can install the complete package or individual extras such as
+`unified-libs[unicode-text]`, `unified-libs[xml]`, or
+`unified-libs[table-formula]`.
+
+The editor can also be started with `uv run python run_solidwriting.py` or
+`python -m solidwriting`, optionally passing a document path and flags such as
+`--readonly` or `--theme dark`.
+
+## Tests and quality gates
+
+```bash
+uv run python -m pytest
+uv run python -m ruff check .
+uv run python -m mypy solidwriting
+uv run python tools/check_docs.py --check
+uv run python tools/check_version.py --check
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Formats](docs/FORMAT_PARITY_INDEX.md)
+- [Localization](docs/LOCALIZATION.md)
+- [Performance](docs/PERFORMANCE.md)
+- [Testing](docs/TESTING.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [UI and UX](docs/UI_UX_SPEC.md)
+- [Ecosystem integrations](docs/ECOSYSTEM_INTEGRATIONS.md)
+- [Qt distribution audit](docs/QT_DISTRIBUTION_AUDIT.md)
 
 ## Contributing
 
-Contributions to the SolidWriting project are welcomed. Please refer to [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute and our code of conduct.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security
+reports follow [SECURITY.md](SECURITY.md), and participation is governed by
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Support channels are listed in
+[SUPPORT.md](SUPPORT.md).
 
 ## License
 
-This project is licensed under GNU GPLv3, GNU LGPLv3, and Mozilla Public License Version 2.0.
+Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE), and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

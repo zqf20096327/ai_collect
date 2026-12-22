@@ -220,7 +220,7 @@ with what MyAgent lacks:
 [voice satellite](satellite/README.md)
 
 **Understanding and extending it:** [design rationale](docs/DESIGN.md) ·
-[tools](docs/TOOLS.md) · [skills](docs/SKILLS.md) · [add-ons](docs/ADDONS.md) ·
+[tools](docs/TOOLS.md) · [readers](docs/READERS.md) · [skills](docs/SKILLS.md) · [add-ons](docs/ADDONS.md) ·
 [plugins](docs/PLUGINS.md) · [architecture](docs/ARCHITECTURE.md)
 
 ## Contributing
@@ -238,7 +238,10 @@ Created by **Alessandro Vernassa**
 Thanks to **Simone Rizzo** ([Rizzo AI Academy](https://www.rizzoaiacademy.com/))
 for [rizzo-pii](https://github.com/Rizzo-AI-Academy/rizzo-pii), the open model
 for Italian personal data that the privacy masking can run on the CPU
-([details](docs/PRIVACY.md)).
+([details](docs/PRIVACY.md)). MyAgent downloads it with a tag for passwords
+and keys added by us,
+[rizzo-pii-0.3B-secret](https://huggingface.co/speleoalex/rizzo-pii-0.3B-secret),
+until the official model has one.
 
 ## License
 

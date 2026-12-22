@@ -34,7 +34,7 @@ need no network once the model is downloaded. Web support is experimental.
 | Embeddings and reranking | Vectors for search and retrieval (RAG) | [Embeddings](https://llamadart.leehack.com/docs/guides/embeddings) |
 | Speech | Whole-file transcription with Qwen3-ASR, Voxtral and Granite Speech, plus live transcription and text to speech | [Speech to text](https://llamadart.leehack.com/docs/guides/speech-to-text), [Text to speech](https://llamadart.leehack.com/docs/guides/text-to-speech) |
 | Image generation (Preview) | Text to image with stable-diffusion-native v0.5.0 on native platforms and a separate WebGPU runtime | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
-| Decision models | Typed yes/no and choice answers without generating text | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
+| Decision models | Laya and LFM3 d1 yes/no, choice and score answers | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
 | LoRA adapters | Load and switch adapters at runtime on llama.cpp | [LoRA adapters](https://llamadart.leehack.com/docs/guides/lora-adapters) |
 | Control vectors | Steer a llama.cpp context with GGUF control vectors, native only | [Control vectors](https://llamadart.leehack.com/docs/guides/lora-adapters#control-vectors) |
 
@@ -46,7 +46,7 @@ What a loaded model supports depends on its runtime and platform. Check
 
 | Platform | GGUF (llama.cpp) | `.litertlm` (LiteRT-LM) | Image generation |
 | --- | --- | --- | --- |
-| Android | CPU, Vulkan (experimental), OpenCL and NPU opt-in | CPU, GPU, [NPU on arm64 with per-generation placement and resolved-settings diagnostics](https://llamadart.leehack.com/docs/next/guides/android-npu#probe-before-downloading-the-model) | CPU (arm64) |
+| Android | CPU, Vulkan (experimental), [OpenCL opt-in (Adreno 750 excluded)](https://llamadart.leehack.com/docs/next/platforms/known-platform-issues#android), NPU opt-in | CPU, GPU, [NPU on arm64 with per-generation placement and resolved-settings diagnostics](https://llamadart.leehack.com/docs/next/guides/android-npu#probe-before-downloading-the-model) | CPU (arm64) |
 | iOS | CPU, Metal | CPU, GPU | Metal |
 | macOS | CPU, Metal | Apple silicon: CPU, GPU | Metal |
 | Linux | CPU, Vulkan, CUDA opt-in | CPU; GPU on x64 | CPU, Vulkan |

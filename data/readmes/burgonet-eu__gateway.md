@@ -1,0 +1,155 @@
+# Burgonet - AI Enterprise Gateway
+
+<p align="center">
+  <img src="docs/images/logo_draw_name.png"?raw=true" style="width: 200px; height: auto;" />
+</p>
+
+**AI enterprise gateway** implemented in Rust 🦀 that provides secure access to LLM and compliance controls for AI systems.
+It will help organizations to manage their **AI governance** in a secure and compliant way.
+
+The goal is to provide for employees, unit and project access to
+cloud based LLM providers or self-hosted models via that single entrypoint, it can be seen as a reverse firewall.
+
+<p align="center">
+  <img src="docs/images/overview.svg" />
+</p>
+
+
+## Features
+
+- 🔑 **Token Management**: Generate and delete API tokens, stored hashed, with an optional expiry
+- 🎯 **Quota Management**: Set token and request quotas per model, for each user or shared by a group
+- 🧭 **Model Control**: Restrict the models that requests can name
+- 🔀 **Unified API**: All the providers behind one OpenAI-compatible API, with streaming
+- 🧰 **MCP Gateway**: Give access to remote MCP servers at one address, with the login of your company, a catalogue for the users, rights per tool and group, the approval of new or changed tools, personal accounts (OAuth), and the protection of personal data
+- 🛟 **Fallback**: Other models answer when a provider is down or overloaded
+- 💶 **Budgets**: Set the prices of the models, and limit what users and groups spend
+- 📊 **Usage Monitoring**: Real-time usage tracking and analytics
+- 🤖 **Provider Management**: Configure multiple LLM providers (OpenAI, Claude, DeepSeek, Ollama, etc.)
+- ⏱️ **Rate Limiting**: Built-in rate limiting with configurable thresholds
+- 🖥️ **Embedded Web UI**: Built-in admin interface for configuration and monitoring
+- 🔒 **PII Protection**: Detect personal data with [piiserver](https://github.com/burgonet-eu/piiserver), then block the request, or replace the data by placeholders and restore it in the response
+- 👤 **Single Sign-On**: Admin, auditor and user roles from your identity provider (OpenID Connect)
+- 📈 **Prometheus Metrics**: Built-in Prometheus endpoint for monitoring and alerting
+- 🔐 **Trusted Header Authentication**: Support for authentication via trusted HTTP headers
+- 🚫 **Content Filtering**: Block requests containing blacklisted words (e.g. "confidential")
+- 🚷 **Group Access Control**: Restrict access by user groups with disabled_groups configuration, managed in the web UI
+- 💬 **Chat Interface Web Application**: Integrated web interface for managing LLM interactions
+- 📝 **Audit**: Search, export and verify the records of all the requests, kept for a configurable number of days, with or without their content
+
+Need another feature? Don't hesitate to [send an email](mailto:sebastien.campion@foss4.eu) or [create a GitHub ticket](https://github.com/burgonet-eu/gateway/issues)!
+
+
+## Documentation 
+
+The complete documentation is available at [https://burgonet.eu/](https://burgonet.eu/)
+
+## Quickstart 
+
+Download the binary in the [packages](https://github.com/burgonet-eu/gateway/releases/) and the configuration file [conf.yml](conf.yml) file, run it : 
+
+    ./burgonet-gw -c conf.yml 
+
+To access the administration web application, open the following URL in your browser : [http://127.0.0.1:6189/](http://127.0.0.1:6189/)
+
+![Screenshot](docs/images/screenshot.png)
+
+When you have created you token, you can test it via the convenience chat web app embedded, open the following URL in your browser: [http://127.0.0.1:6190/](http://127.0.0.1:6190/)
+configure the the server url (default port is 6191) and your token: 
+
+![Chat Web UI](docs/images/chat-interface.png)
+
+
+## Configuration 
+
+The configuration file `conf.yml` is used to define the models, the quotas, the providers, the tokens, the rate limits, 
+the groups, the PII protection, the blacklisted words and the Prometheus metrics.
+
+Here is an example of part of a configuration file:
+```yaml
+models:
+  - location: "/echo/chat/completions"
+    model_name: "echo"
+    proxy_pass: "http://localhost:9999"
+    api_key: "$DEEPSEEK_API_KEY"
+    parser: "openai"
+    disabled_groups: "mammals, birds"
+    blacklist_words: "confidential, mycorp"
+    pii_protection_url: "http://127.0.0.1:8001/check-pii-base64"
+    quotas:
+      - max_tokens:
+          minute: 500
+          hour: 6000
+          day: 10000
+          week: 40000
+      - max_requests:
+          second: 1
+          minute: 15
+      - group: "it"           # shared by the members of the group
+        max_tokens:
+          month: 10000000
+```
+
+Requests can only name the model `model_name`, unless others are listed in `allowed_models`.
+See the [configuration](docs/configuration.md) and the [admin API](docs/api-reference.md).
+
+Here is an example of a curl request to the gateway:
+
+```bash
+curl -X POST http://localhost:6191/echo/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "echo",
+    "messages": [{"role": "user", "content": "Bonjour le monde"}]
+  }'
+```
+
+
+
+PII detection is provided by [piiserver](https://github.com/burgonet-eu/piiserver):
+
+```bash
+docker run -p 8001:8000 ghcr.io/burgonet-eu/piiserver
+```
+
+### Unified API
+
+All the models are also available with the API of OpenAI, whatever their provider. Use the official SDKs, with a token of the gateway:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:6191/v1", api_key="YOUR_API_KEY")
+stream = client.chat.completions.create(
+    model="claude-haiku-5-5",       # model_name in conf.yml
+    messages=[{"role": "user", "content": "Bonjour le monde"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+Streaming is supported on this API and on the locations of the models.
+
+## Development
+
+```bash
+cargo test                                      # unit and end-to-end tests
+BURGONET_MODE=dev cargo run -- -c conf.yml      # with a test token: your_token_here
+```
+
+## License
+
+This project is provided under the Commons Clause License Condition v1.0 (see [LICENSE](LICENSE) file for details) and follows the [Fair-code](https://faircode.io) principles.
+The license allows free non-production use. For commercial use or production deployments, please contact the author to discuss licensing options.
+
+## Author  
+
+Sébastien Campion - sebastien.campion@foss4.eu
+
+
+## Name origin 
+
+The [burgonet (wikipedia)](https://en.wikipedia.org/wiki/Burgonet) is an ancient helmet, it's a protection for the brain.
+Protect your knowledge 

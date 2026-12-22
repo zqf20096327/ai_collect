@@ -96,11 +96,12 @@ Stack: Python 3.12 with one asyncio loop, FastAPI and uvicorn, static HTML with 
 The rules live in code and do not depend on the prompt. [docs/features.md](docs/features.md) lists the rest of the behavior and what happens when something fails.
 
 - The assistant asks four safety questions first: gas smell, carbon monoxide alarm, water near an outlet or the breaker box, fire, smoke or sparking. `report_issue` refuses a report that lacks one of the four answers as a real true or false.
-- Any yes makes the work order an emergency and puts the call through to `ON_CALL_NUMBER`, whatever category or urgency the model chose. When an argument of the report is refused, the transfer still happens.
+- Any yes makes the work order an emergency and puts the call through to the on-call number, whatever category or urgency the model chose. When an argument of the report is refused, the transfer still happens.
+- `ON_CALL_SCHEDULE` sets one on-call number per weekday, such as `Mon-Thu:+12125550100; Fri-Sun:+12125550101`, with the same day syntax as `BUSINESS_HOURS`. Each weekday may appear once and each number needs the full international form. The app refuses to start on a malformed entry and names it. A day without an entry uses `ON_CALL_NUMBER`. Calls from 00:00 to 05:59 in `BUSINESS_TIMEZONE` count for the previous weekday's shift, because that shift started the evening before, and calls from 06:00 onward count for the current weekday. The same number is used for a transfer, the emergency transfer in the tools and an urgent ticket alert.
 - `MAINTENANCE_RULES` holds entries of the form `Category label:urgency:action`, separated by semicolons. The urgency is `emergency`, `urgent` or `routine`. The action is `transfer`, `alert` or `next_day`, and an emergency always transfers. The app refuses to start on a malformed entry and names it.
 - `transfer` puts the call through after one short safety line. `alert` texts the on-call number through the `work_order_alert` template. `next_day` leaves the ticket for the office.
-- Without an on-call number an emergency goes to the front desk while the office is open, and is otherwise logged and flagged. If the transfer does not connect, or the caller hangs up while it rings, the ticket stays and is flagged `needs_office`.
-- The Sent agent must list the on-call number as a transfer target. `agent create` and `agent update` set it, and `doctor` warns when it is missing.
+- Without an on-call number for the day an emergency goes to the front desk while the office is open, and is otherwise logged and flagged. If the transfer does not connect, or the caller hangs up while it rings, the ticket stays and is flagged `needs_office`.
+- The Sent agent must list the front desk and every on-call number as transfer targets. `agent create` and `agent update` set them, and `doctor` warns when one is missing.
 - A second report from the same number for the same unit and category inside `DUPLICATE_WINDOW_MINUTES` (120 by default) joins the open ticket, with no new ticket and no new text.
 - A tenant reads only the tickets of the number they call from. `check_my_request` takes no argument, and no tool accepts a ticket number. The only phone number that a tool accepts is the optional callback note of `report_issue`, and it is never used to look up a ticket.
 - The ticket text and every status text go to the caller ID, never to a number that the model supplies. A caller with a hidden number gets no text, and the assistant reads the ticket number aloud. `report_issue` takes an optional `callback_phone` that is checked as E.164 and kept as a note for the office. It is shown on the admin page, receives no text and is not in the on-call alert, which shows the ticket, unit, category, description and the caller ID. The unit allows only letters, digits, spaces, `#` and `-`, so it cannot carry a link. The ticket text uses `work_order_confirmation`, once per ticket revision. A failed text stays on the work order, and the admin page offers a resend.
@@ -221,7 +222,8 @@ Every setting is an environment variable, and [.env.example](.env.example) lists
 | `CLOSED_DATES` | Comma separated dates when the office is closed, such as `2026-12-25`. |
 | `DEFAULT_COUNTRY_CODE` | The country code for numbers that a caller says without one. `+1` by default. |
 | `FRONT_DESK_NUMBER` | The E.164 number of the office, for requests that are not about maintenance and as the fallback when there is no on-call number. |
-| `ON_CALL_NUMBER` | The E.164 number that emergencies are put through to and that urgent tickets are texted to. |
+| `ON_CALL_NUMBER` | The E.164 number that emergencies are put through to and that urgent tickets are texted to, and the fallback for days without an `ON_CALL_SCHEDULE` entry. |
+| `ON_CALL_SCHEDULE` | Optional weekday on-call numbers, such as `Mon-Thu:+12125550100; Fri-Sun:+12125550101`. Each weekday may appear once and each number must be a full international number. Calls from 00:00 to 05:59 in `BUSINESS_TIMEZONE` count for the previous weekday's shift, because that shift started the evening before, and calls from 06:00 onward count for the current weekday. |
 | `BROWSER_CALL_TEXT_NUMBER` | Optional E.164 number that receives the ticket texts of a call from the admin page, which has no caller phone. Empty by default, so the text goes to the caller ID and fails. Leave it empty in production. Only a call whose caller ID is the voice number that was called uses it, and a real caller is always texted at their own caller ID. |
 | `MAINTENANCE_RULES` | The triage rules, as `Category label:urgency:action` entries separated by semicolons. The sample defaults are in [Tenant rules](#tenant-rules). |
 | `DUPLICATE_WINDOW_MINUTES` | How long a second report for the same unit and category joins the open ticket. 120 by default. |
@@ -236,6 +238,7 @@ Every setting is an environment variable, and [.env.example](.env.example) lists
 | `FILLER_SECONDS` | How long the model can take before the assistant says "One moment." 4 by default. |
 | `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` | `anthropic` or `openai`, the key, the model and an optional compatible base URL. |
 | `LLM_TIMEOUT_SECONDS`, `LLM_MAX_RETRIES` | The total time budget for one model answer and the retries for transient errors. 12 and 2 by default. |
+| `LLM_BREAKER_THRESHOLD`, `LLM_BREAKER_COOLDOWN_SECONDS` | Consecutive outages (1 to 20) that open the model circuit breaker, and seconds (0 to 600) before a probe runs. 3 and 30 by default. |
 | `TEMPLATE_WORK_ORDER`, `TEMPLATE_WORK_ORDER_UPDATE`, `TEMPLATE_WORK_ORDER_ALERT` | The names of the ticket text, the status update text and the on-call alert text. |
 | `ADMIN_PASSWORD` | Locks the admin page and its API. At least 10 characters. The app refuses to start with a shorter or an empty one, except for a local run where `HOST` is `127.0.0.1`, `::1` or `localhost`, outside Vercel and outside `serve` mode. There an empty password leaves the page open and the app warns. |
 | `TRUST_PROXY` | The number of proxies in front of the app, such as `1`, so the login lockout and the secure cookie use the forwarded address. Empty means none, except on Vercel, where it is `1` unless set. A value that is set wins, so `0` switches it off. Set it only when a proxy overwrites `X-Forwarded-For` and `X-Forwarded-Proto`, because the app believes them. |
@@ -414,7 +417,7 @@ In serverless mode the app holds no connection to Sent, so there is nothing to s
 
 **What if no one is on call?**
 
-Leave `ON_CALL_NUMBER` empty. `doctor` and the startup output warn about it. An emergency then goes to the front desk while the office is open. When the office is closed the ticket is logged and flagged `needs_office`, and the assistant tells the caller to dial 911 if anyone is in danger.
+Leave `ON_CALL_NUMBER` and `ON_CALL_SCHEDULE` empty. `doctor` and the startup output warn about it. An emergency then goes to the front desk while the office is open. When the office is closed the ticket is logged and flagged `needs_office`, and the assistant tells the caller to dial 911 if anyone is in danger. With `ON_CALL_SCHEDULE` set, leave `ON_CALL_NUMBER` set too so days without an entry still reach a person.
 
 **Do I need a tunnel?**
 

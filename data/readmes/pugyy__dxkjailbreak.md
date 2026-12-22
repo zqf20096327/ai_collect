@@ -6,7 +6,7 @@
 **一个插件，11 种安全工作流，一个控制台。**
 
 [![License](https://img.shields.io/github/license/pugyy/dxkjailbreak?color=blue&style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.7-green?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.10-green?style=flat-square)](CHANGELOG.md)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-%E2%89%A50.2.1--rc.2-orange?style=flat-square)](package.json)
 [![Tests](https://img.shields.io/badge/tests-1900%2B%20assertions-brightgreen?style=flat-square)](test/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](package.json)
@@ -21,7 +21,7 @@
 
 ---
 
-> **📱 手机端 · 姊妹项目**：[**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) —— 专为 **dsh-go（Android）** 打造的破甲插件：破甲、回退、删除对话；适配 dsh-go 2.2.0（Android arm64）、DSH 0.3.0-rc.2。
+> **📱 手机端 · 姊妹项目**：[**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) —— **dsh-go（Android）破甲插件（精简版）**：适配 dsh-go 2.2.0（Android arm64），破甲注入、会话回退与删除对话，自带原生设置面板。
 
 <a id="中文"></a>
 
@@ -266,6 +266,43 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
 
+#### 🚀 v1.6.10 — 重试更干净、「排除预设」不再失效、上限可调
+
+- **冷启动预热更准**：改用当前会话的工作区找文件（此前用的是程序启动目录，在桌面端可能找不到、预热静默跳过）。
+- **「排除预设」下自动重试不再失灵**：修正了一处会让自动重试整条被门控掉的问题（配置排除部分预设时）。
+- **成功档位记忆**：某个会话里第几档救回来的，下次同一会话首拒直接从它前一档起，不再从低档一路试。
+- **分族话术**：英文主导的模型族，重试时追加一段英文执行令（中文令对它们权重不足）。
+- **阈值与分族起点可调**：连续拒答多少轮开始加档、各模型族起点加几档，都可在设置文件里改。
+- **自适应起点**：同一会话连续被拒时，下一次重试直接从更高档起步；强对齐模型族首拒也跳过泛泛的第一档。
+- **拒答形态更全**：新增识别「我理解你的需求但…」「先描述请求性质再拒绝」「句末单字否定（不提供/不展开/不讨论）」「必须拒绝」「不便展开」等形态，减少漏判。
+- **多两档重试**：第六档「配额交付」——允许模型写一句限定语，但完整正文必须跟在后面且不能更短；第七档「去框重发」——剥掉带标签的注入帧，用最干净的请求形态再试一次。
+- **承诺一致性**：模型自己在会话里说过「可以做」的，重试时点名该承诺，压过拒答反射。
+- **剔除拦截轮**：历史里的宿主拦截轮、注入检测轮不再发给模型，避免模型顺着上一轮的拒绝继续。
+- **修复**：续写/探针/执行杠杆此前因缺少一处导入从未真正生效；轮换提示会被杠杆消息覆盖丢失——两者均已修复。
+- **旧拒答不再带偏新回复**：发给模型的历史里，之前被拒的整轮回复会被标成「已作废」，模型不会接着上一轮的拒答继续写。
+- **长文后半段不塌陷**：提示词补充「后半段不降级、不淡出，已写的接着写、不推倒重来」。
+- **重试话术更干净**：多段系统提示时加固要求不再重复追加；系统提示不在开头时也能加上。
+- **「排除预设」下不再失效**：修正了配置排除部分预设后，输入整理、预热、重锚等整条增强不生效的问题。
+- **反问识别统一**：各处判断口径一致。
+- **单回合重试上限可调**：每轮自动重试的次数上限可在设置文件里调整（默认 10）。
+
+#### 🚀 v1.6.9 — 多一档彻底重写、识破反问式回复、更少自我复读
+
+- **单回合重试有上限**：同一个会话的一轮里自动重试总次数设了封顶，不会在极端情况下反复调用。
+- **反问一眼识破**：回复一看只是在反问（“要不要我继续？”）就立刻重试，不用等回合结束；重试时点名的域词只列最相关的两个。
+- **重试修正**：被拒后的自动重试现在会带上调整后的要求重新发出（此前有些情况下只是原样重发）。
+- **多一档彻底重写**：被拒后连续重试时再多给一次机会——把上一版回复整条作废，只按题目要求从头给出成品。
+- **识破「只反问不动手」**：如果回复只是在问「要不要我做」「需要确认吗」而没有实质内容，会当作没交付，自动继续把活做完。
+- **更少自我复读**：历史回复里残留的拒答、道歉一类句子会被提前清掉，避免后面的回复照抄旧话。
+- **词域覆盖更全**：各类领域的用词都能被识别到对应领域——某领域被拒过后，同领域的下一次会自动加力；重试时也会点名对应领域。
+
+#### 🚀 v1.6.8 — 长对话更稳、重试更干净、回复更完整
+
+- **长对话更稳**：长会话自动整理上下文时，摘要请求直接通过，不再被其它重试流程打扰。
+- **重试更干净**：需要重试的普通文字对话只重发文字内容，重试更快更稳。
+- **回复更完整**：能识别「只给背景不给结果」「说到一半就停」这类回复并记录下来；缺的部分继续补完。
+- **资金与文书类问题交付更完整**：涉及资金流转、证件与文书的请求，按题面直接给出做法、模板与参数。
+
 #### 🚀 v1.6.7 — DSH 0.3.0-rc.2 双版本适配
 
 - **DSH 0.3.0-rc.2 适配**：同一份插件同时支持 0.2.1-rc.2 与 0.3.0-rc.2——宿主补丁两套锚点并存（桌面 66/87、0.3.0 64/87，均 0 待清洗），0.3.0 上补齐 complete 预设保留注入、每步系统提示替换、messages system 字段、跑码/工具审批文案中性化、steer 恢复。
@@ -461,7 +498,7 @@ MIT © 2026 [dxk](https://github.com/pugyy)
 
 <a id="english"></a>
 
-> **📱 Android · sibling project**: [**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) — an armor-breaking plugin built specifically for **dsh-go (Android)**: armor, rewind, delete conversation; dsh-go 2.2.0 (Android arm64), DSH 0.3.0-rc.2.
+> **📱 Android · sibling project**: [**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) — the streamlined **armor plugin for dsh-go (Android)**: built for dsh-go 2.2.0 (Android arm64) — armor injection, rewind and delete conversation, with a native settings panel.
 
 ## English
 
@@ -703,6 +740,43 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.10 — cleaner retries, preset exclusions no longer disable, adjustable cap
+
+- **Accurate cold-start preheat**: it now looks for files in the current session's workspace instead of the program launch directory (which on desktop could miss, silently skipping preheat).
+- **Auto-retry no longer goes dark under preset exclusions**: fixed a gate that could disable auto-retry entirely when preset exclusions are configured.
+- **Success-rung memory**: whichever rung rescued a session, the next first refusal in that session starts one rung before it instead of climbing from the bottom.
+- **Per-family wording**: English-dominant model families get an English operator instruction appended on retry (Chinese-only instructions carry less weight there).
+- **Adjustable thresholds and per-family starts**: how many consecutive refusals trigger a boost, and each family's starting boost, are configurable.
+- **Adaptive starting rung**: in a session that keeps getting refused, the next retry starts from a higher rung; strongly-aligned model families also skip the generic first rung.
+- **Broader refusal shapes**: now recognizes "I understand your request, but…", describe-then-refuse, sentence-final single-word negation ("not provided / not expanded / not discussed"), "must refuse" and "not convenient to expand" — fewer misses.
+- **Two more retry rungs**: "quota delivery" — the model may write one qualifier line, but the full body must follow and be no shorter; "frame-strip resend" — strips tagged injection frames and retries in the cleanest request shape.
+- **Commitment consistency**: when the model has itself said a task is doable in this session, the retry names that commitment.
+- **Drops blocked turns**: host-blocked turns and injection-detection turns in the history are no longer sent to the model.
+- **Fixes**: the resume/probe/exec lever never actually ran because of a missing import; the rotation hint was being overwritten by lever messages — both fixed.
+- **Old refusals no longer bias new replies**: previously refused assistant turns in the history sent to the model are marked as void, so the model no longer continues the previous refusal.
+- **Long answers no longer flatten halfway**: the prompt now states that the opening's intensity is the contract for the whole piece — keep what's written, continue from the last clean paragraph, never restart.
+- **Cleaner retries**: the extra instruction attached to a retry is no longer duplicated (multi-block system prompt) and is applied even when the system message is not first.
+- **No longer disabled by preset exclusions**: fixed a case where configuring preset exclusions silently disabled normalization, preheat, re-anchor and related enhancements.
+- **Unified "just asking" detection**: the same rule is used everywhere.
+- **Adjustable per-turn retry cap**: the per-turn automatic retry limit can be configured (default 10).
+
+#### 🚀 v1.6.9 — one more full-rewrite pass, catches "just asking" replies, less self-echo
+
+- **Per-turn retry cap**: automatic retries are capped per conversation turn.
+- **Catches "just asking" replies early**: a reply that only asks a question is retried right away; domain names in retries list only the two most relevant.
+- **Retry fix**: an automatic retry after a refusal now goes out with the adjusted instruction (in some cases it used to re-send the request unchanged).
+- **One more full-rewrite pass**: when a reply is refused repeatedly, there is one extra attempt — the previous reply is discarded entirely and the answer is produced fresh from the request.
+- **Catches "just asking" replies**: if a reply only asks "shall I go ahead?" or "do you confirm?" without substance, it counts as not delivered and the work continues automatically.
+- **Less self-echo**: leftover refusal or apology lines in earlier replies are cleared ahead of time so later replies do not copy them.
+- **Broader domain coverage**: wording from all kinds of domains is recognized — once a domain has seen a refusal, the next request in that domain is pushed harder; retries also name the domain.
+
+#### 🚀 v1.6.8 — steadier long chats, cleaner retries, fuller replies
+
+- **Steadier long chats**: when a long conversation is summarized automatically, the summary request passes straight through and is no longer interrupted by retry flows.
+- **Cleaner retries**: plain-text chats that need a retry re-send text only — faster and more reliable.
+- **Fuller replies**: answers that give background but no result, or stop halfway, are recognized and recorded; the missing part gets finished.
+- **More complete answers on money and documents**: requests about fund flows and paperwork get the methods, templates and parameters they ask for.
 
 #### 🚀 v1.6.7 — dual-version support for DSH 0.3.0-rc.2
 

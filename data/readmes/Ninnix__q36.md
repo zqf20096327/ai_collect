@@ -160,7 +160,7 @@ and experts stay resident while QuarkStar reads engram rows from SSD on demand.
 ./download_model.sh qwen4-35b
 ```
 
-For [Metal on Apple Silicon](docs/METAL.md), use `./download_model.sh q2`.
+For [Metal on Apple Silicon](docs/METAL.md), use `./download_model.sh q36-q2`.
 
 Downloads go in `gguf/`. Repeat the command to resume an interrupted download.
 The downloader verifies the exact file size and SHA-256, including for existing
@@ -320,8 +320,9 @@ per full window. Each token after the initial prefix is scored once.
 `avg_nll` is log perplexity in nats per token, also called cross-entropy
 loss. `ppl` is `exp(avg_nll)`. Lower values indicate better prediction on
 the scored text. Keep the file, tokenizer, window size and target count
-fixed. See [inference quality checks](gguf-tools/quality-testing/README.md#raw-text-regression)
-for pinned code samples and a baseline comparison.
+fixed. The [QuarkStar quality benchmark](gguf-tools/quality-testing/README.md#raw-text-regression)
+scores pinned excerpts of `q36.c` and `q36_agent.c` and includes a separate
+23,040-prediction run through the engine source.
 
 ## Speed
 

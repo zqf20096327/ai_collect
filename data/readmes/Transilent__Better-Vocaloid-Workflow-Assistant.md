@@ -1,0 +1,134 @@
+<p align="center">
+  <img src="assets/app.png" width="84" alt="VWA Icon">
+</p>
+
+<h1 align="center">VWA · Vocaloid Workflow Assistant</h1>
+
+<p align="center">
+  <strong>Open-source desktop companion workbench for singing-voice synthesis on Windows</strong><br>
+  Separation &amp; Transcription · Tuning &amp; Lyrics · Vocal Repair · Multitrack Mixdown · PV Delivery · Format Conversion
+</p>
+
+<p align="center">
+  <a href="https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Transilent/Better-Vocaloid-Workflow-Assistant?label=Release&color=3b6ce8" alt="Latest Release">
+  </a>
+  <a href="https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Transilent/Better-Vocaloid-Workflow-Assistant/ci.yml?branch=main&label=CI" alt="CI Status">
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6" alt="Windows x64">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/Transilent/Better-Vocaloid-Workflow-Assistant?color=43c58e" alt="MIT License">
+  </a>
+</p>
+
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/releases/latest"><strong>Download Latest</strong></a> ·
+  <a href="docs/QuickStart.zh-CN.md">Quick Start (ZH)</a> ·
+  <a href="docs/UserGuide.en.md">User Guide</a> ·
+  <a href="llms.txt">For AI Agents (MCP)</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/issues/new/choose">Issues</a>
+</p>
+
+---
+
+## Overview
+
+VWA (Vocaloid Workflow Assistant) is a song-centric Windows desktop tool that groups common pre- and post-production steps for singing-voice covers and vocal projects into one workspace. Exports and edits write new files by default without overwriting your source audio or projects.
+
+<p align="center">
+  <img src="docs/images/manual/preparation.png" width="880" alt="VWA Preparation workspace">
+</p>
+
+> VWA does not bundle commercial voicebanks or synthesis engines. Final vocal rendering still runs in your chosen editor (Synthesizer V, VOCALOID, OpenUtau, TuneLab, ACE Studio, etc.).
+
+---
+
+## Features
+
+- **Preparation (Separation, Transcription & Lyrics)**
+  - Import local audio/video files or paste Bilibili BV IDs/URLs, with a batch queue for multiple songs.
+  - Lead / backing vocal / instrumental separation (single- or dual-vocal modes) with immutable stage checkpoints, **4 selectable harmony-repair policies** (raw / light / strong / keep-unison — zero model rerun when switching), a **15-second loudness-matched A/B excerpt audition**, plus optional analysis-only dereverb that leaves exported stems untouched.
+  - Automatic tempo estimation, note transcription, reference pitch extraction, independent MIDI shared-note suppression, format-aware vocal expression parameter toggles (loudness, breathiness, tension, voicing, falsetto), and **Mandarin / Cantonese / Japanese / English** lyric recognition or reference alignment.
+  - Open the output folder directly or send exported projects straight to **TuneLab** or **ACE Studio**.
+- **Vocal Synth Tuning & Batch Lyrics**
+  - Non-destructive 3-layer editing (notes, style/reference regions, drawn pitch curves) with optional vocal pitch and openness references.
+  - **`commonnote` open clipboard JSON** copy/paste across singing editors with single-step Undo/Redo.
+  - Batch lyric fill (up to 4,096 notes) supporting whole-track, forward-from-selection, multi-selection, loop fill, and flexible split modes (auto, space-separated, Chinese Pinyin, etc.).
+  - **Toneless Chinese Pinyin** mode (`ü→v` and common polyphone disambiguation) for importing into VOCALOID editors.
+- **Vocal Repair (Chorus Workbench)**
+  - Continuous-pitch piano roll for adjusting pitch, timing, and gain of recorded vocal stems, plus region cleanup, take comping, and A/B auditioning.
+  - Optional **Show Vocal Repair workspace** toggle under Settings so virtual-singer-only users can hide the Chorus entry anytime.
+- **Multitrack Mixdown**
+  - Built-in 16-track realtime mixer (native audio core, no external VST setup required) with volume, pan, 4-band EQ, de-esser, compressor, reverb, loudness-matched A/B comparison, and live spectrum.
+  - Automatic vocal/instrumental alignment (±30 s) with waveform drag and fine offset control.
+  - **REAPER `.rpp` multitrack export** preserving original WAV relative paths, volume, pan, and time offsets for seamless DAW handoff.
+- **PV & Video Delivery**
+  - **Kinetic-text PV (offline JIZURA)**: managed via Models & Components (~3 MB offline bundle); extracts timed lyrics from supported project formats and `.lrc`/`.srt`/`.vtt`/`.csv` and preloads audio and cover art.
+  - **Still-image PV**: 16:9 or 9:16 layouts with blurred background, audio waveform, and `.ass` subtitles, using hardware video encoding when available with software fallback.
+  - **Standard audio/video muxing**: replace video audio tracks with offset adjustment and export MP4/MKV/MOV.
+- **Project Format Conversion**
+  - Read and convert across **16+ formats**: `SVP` (SV1/SV2), `USTX`, `VPR`, `VPRX`, `VSQX`, `ACEP` (including pitch bridge), `UFData`, `TLPX` / `TLP` (TuneLab), `UST`, `SVIP`, `CCS`, `DS`, `DSPX`, `MusicXML`, `MIDI`, plus `LRC` / `SRT` lyrics.
+  - Includes compatibility cleanup for VOCALOID4 `.vsqx` and `.vpr`/`.vprx` exports.
+- **UI, Hardware & Component Management**
+  - Qt 6 desktop interface with light/dark themes, Chinese/English/Japanese localization, `Ctrl+K` command palette, `F1` / `Ctrl+/` shortcut sheet, and a sidebar user guide button.
+  - Automatic hardware detection (NVIDIA CUDA / DirectML, AMD/Intel DirectML / WebGPU, or CPU), with one-click CPU retry that preserves completed separation stems.
+  - Built-in component and model manager grouped by capability and language (including offline JIZURA), with mirror selection, resumable downloads, integrity checks, and post-update health verification with automatic rollback.
+
+---
+
+## Download & Upgrade
+
+Visit the [**VWA Release Page**](https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/releases/latest):
+
+- **Recommended: `VWA-Setup-<version>-x64.exe`**
+  - Choose **Core** (~512 MB, add large models on demand) or **Full** (~4.67 GB, common models bundled).
+  - Supports automatic mirror selection, resumable downloads, and SHA-256 verification.
+- **Portable Archives**
+  - **Core**: download `VWA-Windows-x64-Core.zip`, extract, and launch `VWA.exe`.
+  - **Full**: place the base `VWA-Windows-x64.zip.001`–`.003`, `portable-metadata-full.json`, and `Merge-PortableParts.ps1` in one folder and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\Merge-PortableParts.ps1`.
+- **Upgrading from an earlier `v4.x` release**: open **Settings → Updates & About → Check for updates** for a ~3.5 MB in-app hotfix. Small features and bug fixes ship directly to `stable`; larger features or runtime changes use the `beta` channel first.
+- **Upgrading from `v3.0.0` or older**: close VWA, launch **`VWA-Setup-<version>-x64.exe`**, and point it to the **actual old VWA root folder** (containing `VWA.exe` / `BVWA.exe` or `version.json` at top level). Projects, settings, presets, accounts, and downloaded models are preserved while older program files are kept aside in `VWA.old-<pid>` until you remove them.
+
+> Windows 10 / 11 x64 only. Do not manually unpack `VWA-Program-Update.zip` or GitHub's auto-generated Source code archives as full installs.
+
+---
+
+## For AI Agents & MCP Integration
+
+VWA ships with a local **stdio MCP server** (`src/vwa/mcp/server.py`, 10 tools including song-level `song_ops`, `convert_score_project`, `run_preparation`, `chorus_ops`, and `export_mixdown`) with checkpoints, optimistic revision guards, and undo — so Claude Code, Codex, Cursor, Antigravity, or other MCP-compatible agents can inspect, convert, tune, mix, and verify vocal projects safely on Windows.
+
+- **Machine-readable index**: [llms.txt](llms.txt)
+- **Installable Agent Skill**: [skills/vwa-tuning/SKILL.md](skills/vwa-tuning/SKILL.md)
+- **Local MCP guide & schema**: [docs/AgentMCP.zh-CN.md](docs/AgentMCP.zh-CN.md) · [packaging/agent-mcp.example.json](packaging/agent-mcp.example.json)
+
+Quickly verify and generate client config from your VWA install folder (PowerShell):
+
+```powershell
+# Verify bundled Python & MCP handshake (read-only)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Setup-AgentMCP.ps1 -AutoDetect -Check
+
+# Print config or CLI registration command (generic | claude-code | codex | claude-desktop | cursor | antigravity)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\Setup-AgentMCP.ps1 -AutoDetect -Client codex -ExchangeRoot .\exchange
+```
+
+---
+
+## Docs & Contributing
+
+- **Documentation**: [Documentation Hub](docs/README.md) · [User Guide](docs/UserGuide.en.md) · [Roadmap](docs/ROADMAP.md) · [Portable Guide](docs/Portable.en.md) · [Architecture](docs/Architecture.en.md) · [Changelog](CHANGELOG.md)
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md) and [Developer Guide (ZH)](docs/DeveloperGuide.zh-CN.md) for local setup, CI guardrails, and high-impact next tracks (**M6 White-Box Vocal Mimicry**, **M7 Song-Level MCP 2.0 & GUI Bridge**, **M8 SynthV 2 Pro live bridge**, format fidelity, and AMD/Intel WebGPU benchmarks).
+
+## License & Credits
+
+Special thanks to community contributors including [@reqiqiu111](https://github.com/reqiqiu111) (ACE Studio pitch bridge & ACEP2 anchors [#42](https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/pull/42)), [@AU-ki](https://github.com/AU-ki) (BS-RoFormer ONNX export & cross-vendor WebGPU verification), [@YaoGuangTX](https://github.com/YaoGuangTX) (**@耀光听雪**, updater state consistency fix, Windows taskbar attention policy [#44](https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/pull/44), and async navigation & UI stabilization [#43](https://github.com/Transilent/Better-Vocaloid-Workflow-Assistant/pull/43)), and **@茉茶旷世奇才** (GAME decoding threshold & RMVPE refinement insights, N-stem vocal role classification, and banded-DP lyric comparison / in-place replacement design).
+
+VWA's own source code is released under the [MIT License](LICENSE). Third-party components, runtimes, and model weights remain under their respective licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/ThirdPartyRuntime.md](docs/ThirdPartyRuntime.md).

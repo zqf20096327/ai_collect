@@ -1,0 +1,352 @@
+![aidevgen](docs/assets/aidevgen-banner.png)
+
+# aidevgen engine
+
+**Run Qwen4-35B-A3B locally.** Fast, verified local LLM inference on consumer CPUs and GPUs, with
+prebuilt Windows and Linux binaries and ready-made GGUF models.
+
+Built by [aidevgen](https://aidevgen.org), a [local AI development company](https://aidevgen.org/local-ai/) that delivers [private AI](https://aidevgen.org/private-ai/) and [on-premise AI](https://aidevgen.org/on-premise-ai/) deployments: [self-hosted LLMs](https://aidevgen.org/self-hosted-llm/) running on your own hardware, with nothing leaving your network.
+
+**aidevgen engine** is built on [llama.cpp](https://github.com/ggml-org/llama.cpp), tuned to run
+**Qwen4-35B-A3B** — a 35B-parameter, ~3B-active-parameter mixture-of-experts model — fast on
+consumer CPUs and GPUs, and to work well with other GGUF models generally. Every optimization in
+aidevgen engine is gated behind its own `AIDEV_*` flag, defaults to off (or to the exact behavior
+of upstream llama.cpp), and — where it touches the math rather than just scheduling or memory — is
+checked against the unflagged path for identical output before it ships. This repo is not
+affiliated with `ggml-org` or `ggml.ai`.
+
+**On an older build?** Run `--version` to check. The [usage guide](docs/usage.md) is written for
+the current release; features and defaults called out there as "v1.2.2" don't exist on v1.2.1 or
+earlier — see the [latest release](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest)
+to upgrade.
+
+## Highlights
+
+These numbers are measured, not estimated, and are specific to the hardware listed; each was
+checked against the raw benchmark data behind it. **No numbers are published for any other
+hardware** — if your CPU or GPU isn't listed, treat these as directional,
+not a guarantee.
+
+### v1.2.1: `--dld-profile` + `--mtp-override`, all 4 models, Ryzen 9 5900X / RTX 3060 12 GB
+
+Decode speed gain from `--dld-profile balanced --mtp-override` vs. plain, 8-prompt chat/code/math/
+prose mix, quiet machine. Durian: 2 alternating cycles. Mango/Cherry/Kiwi: one clean pass each, not
+yet alternating-cycle-confirmed the way Durian's number is (see each model's own card):
+
+| Model | CPU | GPU |
+|---|---|---|
+| Mango | **+32.7%** | **+30.9%** |
+| Kiwi | **+23.3%** | **+27.3%** |
+| Cherry | **+22.5%** | **+20.5%** |
+| Durian | **+9.4%** (`--mtp-override` alone — see its own card for the profile breakdown) | **+9.1%** alone, **+19.3%** with `--dld-profile balanced` |
+
+See each model's own card for the full per-profile table (quality cost, which tiers are
+lossless/checked/research-only) and the exact commands.
+
+### Previous rounds
+
+| Area | Result | Hardware |
+|---|---|---|
+| CPU decode speed, production config | **+13.86%** (19.26 → 21.92 tok/s) | Ryzen 9 5900X |
+| CPU decode, 16 GB RAM cap | **3.874 → 8.363 tok/s** (2.16x) via the `ramfixes` RAM-tier work | Ryzen 9 5900X, RAM capped to 16 GB via a Windows Job Object |
+| GPU correctness + speed fix (`moemultiaddfix`) | **+21.19%** on the isolated diagnostic config (43.28 → 52.45 tok/s) | RTX 3060 12 GB |
+| GPU production profile (`max-speed`) | ~64.8–68.1 tok/s | RTX 3060 12 GB — reported as **not a confirmed gain**: the range overlaps the ~66.3 tok/s measured before these changes, so the diagnostic-config gain above is not shown at full-profile level |
+
+Every number above comes from alternating A/B measurement cycles, and every change that touches
+the math was checked for identical output before it was counted.
+
+## What's different from llama.cpp
+
+Every change here is an opt-in `AIDEV_*` environment variable. Unset or `0` means byte-for-byte
+upstream behavior for every flag below unless the table says otherwise. "Changes output?" means
+whether the flag can change the generated tokens, not just speed or memory.
+
+### Production CPU flag stack
+
+This is the specific combination measured in the "CPU decode speed, production config" result
+above, on the dense Qwen4-35B-A3B GGUF:
+
+| Flag | What it does | Default | Changes output? |
+|---|---|---|---|
+| `AIDEV_RANGEKERN` | AVX2 per-range quantized matmul kernel for Q4_K/Q5_K/Q6_K that mirrors the existing scalar `vec_dot` instruction-for-instruction | off | No |
+| `AIDEV_HC_FAST` | Hoists the per-element index math in the hyper-connection combine ops to run once per contiguous run instead of once per element, with an AVX2 fast path and a fused sigmoid*scale variant | off | No |
+| `AIDEV_FUSED_GATE` | Fuses the sigmoid-then-multiply output gate (Gated DeltaNet and QSA attention output) into a single graph node instead of two | off | No |
+| `AIDEV_GDN_STATE_DIRECT` | Writes the Gated DeltaNet recurrent state straight into its cache cell instead of into a scratch tensor plus a separate copy node, only when that's provably safe for the node in question | off | No |
+| `AIDEV_SKIP_EMPTY` | Skips dispatching the zero-element FILL/GET_ROWS/CPY ops that MTP replay's 0-row cache bookkeeping emits every step | off | No |
+| `AIDEV_SMALLFOLDS` | Fuses a Gated DeltaNet RMS_NORM node and its trailing SCALE node into one fused op | off | No |
+| `AIDEV_QSAHOIST` | Builds the QSA indexer's weight-scale/keep-mask constant tensor once per ubatch and reuses it across layers, instead of rebuilding it every layer | off | No |
+| `AIDEV_MASK_SKIP` | Skips the dot-product work for attention spans a cheap prescan shows are fully masked out | off | No |
+| `AIDEV_AUTO_TOPOLOGY` | Pins worker threads across the machine's real memory-link / last-level-cache / NUMA domains instead of a hardcoded mask. Placement only — never changes the thread *count* | off | No |
+| `AIDEV_SPEC_GATE` (+ `AIDEV_SPEC_GATE_C`, `AIDEV_ADAPTIVE_PMIN`) | Confidence-gates which MTP/n-gram speculative drafts get offered to the target model at all | off | No on CPU (verified identical in the production test). **Not recommended on GPU:** there, a variant of this gate changed the output on 7 of 10 test prompts, and it was rejected for GPU use |
+
+### Other `AIDEV_*` flags
+
+| Flag | What it does | Default | Changes output? |
+|---|---|---|---|
+| `AIDEV_FUSED_MOE` | Fuses the MoE up and gate matmuls into one op with a single activation-quantize pass | off | No — gated off whenever an expert's row count could hit the tiled-GEMM threshold, the one case it would diverge |
+| `AIDEV_MERGE_UP_GATE` | Merges each layer's separate up/gate expert tensors into one tensor at load time | off | No |
+| `AIDEV_REPACK_IQ` / `AIDEV_REPACK_IQ_UNSAFE` | Experimental interleaved CPU repack kernels for IQ4_XS/IQ3_S expert weights | off | **Yes** — known to produce garbage output on the tested model; off by default, requires the explicit `_UNSAFE` override to force |
+| `AIDEV_ROWSPLIT` | Alternate row-split scheduling for a gather-style kernel when there are fewer rows than threads | off | No |
+| `AIDEV_EXPERT_CHUNK` | Alternate thread-to-chunk scheduling for expert matmuls, same chunk-plan formula as the existing fallback | off | No |
+| `AIDEV_DELTANET_F16` | Stores the Gated DeltaNet recurrent state in F16 instead of F32, roughly halving its memory traffic | off | **Yes** — a lossy approximation; the state loses precision every token instead of only at rest |
+| `AIDEV_IDXCACHE_MERGED` | Merges the hybrid index cache's key/value tensor layout for this model | off | No |
+| `AIDEV_RAM_TIER` / `AIDEV_EXPERT_PREFETCH` | RAM-tiered MoE expert residency and prefetch for machines without enough RAM to hold every expert | off | No — only changes when/how pages are faulted in, never a computed value |
+| `AIDEV_DROP_PAGES` | Drops page-cache residency for a tensor's pages right after they're read during model load | off | No |
+| `AIDEV_HEAD_NOREPACK` | Forces the output head into a plain, host-readable CPU buffer even when weight repack is otherwise enabled | off | No |
+| `AIDEV_ISA_CHECK` | Fail-closed check that the running CPU supports this build's compiled instruction sets; prints a clear message and exits instead of crashing with SIGILL | **on** | No (exits before generating anything if it fails) |
+| `AIDEV_GPU_CC_CHECK` | Same fail-closed check, for GPU compute capability | **on** | No |
+| `AIDEV_RESUME_DIR` / `AIDEV_RESUME_MAX_GB` | Directory and size cap for `llama-server`'s prompt-resume checkpoints | off | No |
+| `AIDEV_SLOT_WATCHDOG_SEC` / `AIDEV_SLOT_WATCHDOG_INTERVAL_SEC` | Aborts a server slot that's been stuck past a configured number of seconds | off | No |
+| `AIDEV_QUEUE_MAX_DEPTH` / `AIDEV_RATE_LIMIT_RPS` / `AIDEV_RATE_LIMIT_BURST` | Request-queue admission control for `llama-server` | off | No |
+| `AIDEV_TOOL_CHECKPOINTS` | Tool-turn checkpointing for chat message spans | off | No |
+| `AIDEV_THREAD_PROBE` | Alternate default thread-count heuristic used only when no explicit `-t` is given | off | Possibly — a different thread count can reorder floating-point summation |
+| `AIDEV_LEDGER` | Node-dispatch census / coordinator diagnostic logging level | off | No |
+| `AIDEV_OP_TIME` / `AIDEV_OP_TIME_EVERY_N` | Per-op timing table, dumped at exit and optionally on a periodic interval | off | No |
+| `AIDEV_GDN_REPLAY_DEBUG` | Dumps Gated DeltaNet replay keep/discard counters at exit | off | No |
+
+## Quick start
+
+1. Download the file for your operating system from the
+   [latest release](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest) page (see
+   the table below if you're unsure which one, or if you're not on Windows or Linux).
+2. Extract it anywhere — there's nothing else to install.
+3. **Windows:** double-click `aidevgen.exe` in the extracted folder. **Linux:** open a terminal in
+   the extracted folder and run `./aidevgen`.
+
+That's it: aidevgen detects your hardware, downloads the right Qwen4-35B-A3B model for it once
+(later launches reuse the saved copy), and opens the chat in your browser automatically, at
+`http://127.0.0.1:8080` (or the next free port up to 8089). Keep the window open while you
+chat — closing it stops the AI.
+
+### Pick your system
+
+| Your system | Download | How to start | What it uses |
+|---|---|---|---|
+| Windows 10/11, 64-bit, NVIDIA GPU with 8 GB+ video memory (GTX 10-series to RTX 50-series) | `aidevgen-windows-x64.zip` | Double-click `aidevgen.exe` | Cherry on the GPU (CUDA) |
+| Windows 10/11, 64-bit, AMD or Intel graphics card with 8 GB+ video memory | `aidevgen-windows-x64.zip` | Double-click `aidevgen.exe` | Cherry on the GPU (Vulkan) |
+| Windows 10/11, 64-bit, no GPU or one with less than 8 GB video memory (CPU only) | `aidevgen-windows-x64.zip` | Double-click `aidevgen.exe` | Mango or Kiwi on the CPU |
+| Linux, 64-bit (glibc 2.35+: Ubuntu 22.04+ or an equivalent distribution), NVIDIA GPU with 8 GB+ video memory | `aidevgen-linux-x64.tar.gz` | Terminal: `./aidevgen` | Cherry on the GPU (CUDA) |
+| Linux, 64-bit, AMD or Intel graphics card with 8 GB+ video memory | `aidevgen-linux-x64.tar.gz` | Terminal: `./aidevgen` | Cherry on the GPU (Vulkan) |
+| Linux, 64-bit, no GPU or one with less than 8 GB video memory (CPU only) | `aidevgen-linux-x64.tar.gz` | Terminal: `./aidevgen` | Mango or Kiwi on the CPU |
+| Windows on ARM, Linux on ARM | No download | Build from source (untested by this project) | — |
+| macOS (Apple Silicon or Intel) | No download | Build from source (untested by this project) | — |
+| Older Linux (glibc older than 2.35, e.g. Ubuntu 20.04) | The download won't start | Build from source | — |
+| Windows Subsystem for Linux (WSL2) | Untested | Use the Windows download above instead | — |
+| Servers / no desktop (headless) | Same download as above | Advanced `llama-server` commands — see [docs/usage.md](docs/usage.md) | Whichever model you configure |
+
+### Windows
+
+1. Right-click the downloaded zip and choose "Extract All".
+2. Open the extracted folder and double-click `aidevgen.exe`.
+3. The first time, Windows will likely show a blue "Windows protected your PC" screen — that's
+   normal for a new, unsigned program, not a sign anything is wrong. Click "More info", then
+   "Run anyway". On some Windows 11 PCs, a stricter setting called Smart App Control may block it
+   completely instead, with no "Run anyway" option — see `README-FIRST.txt`, included in the
+   download, for what that means.
+4. NVIDIA GPU: make sure the normal NVIDIA graphics driver is installed. AMD or Intel GPU: make
+   sure the normal graphics driver is installed — on Windows it already provides the Vulkan
+   runtime aidevgen needs.
+
+### Linux
+
+1. Extract the archive: `tar -xzf aidevgen-linux-x64.tar.gz` creates an `aidevgen` folder (a file
+   manager's Extract works too — it also creates that folder).
+2. `cd aidevgen`, then run `./aidevgen` — or, from a file manager, open that folder, right-click
+   an empty area, choose "Open in Terminal", then run `./aidevgen`. Double-clicking may also work
+   on some desktops (it opens its own terminal), but not every desktop supports this, so the
+   terminal steps above are the reliable way to start it.
+3. NVIDIA GPU: install the normal NVIDIA graphics driver — on Linux, that means NVIDIA's
+   proprietary driver. AMD or Intel GPU: install the Vulkan loader and the Mesa Vulkan driver — on
+   Ubuntu/Debian, the packages are `libvulkan1` and `mesa-vulkan-drivers`.
+
+### Other systems
+
+Windows on ARM, Linux on ARM, macOS (Apple Silicon or Intel), and Linux older than glibc 2.35
+(e.g. Ubuntu 20.04, where the prebuilt download won't start) have no prebuilt download — build
+from source instead. [docs/build-portable.md](docs/build-portable.md) has the exact options behind
+the release builds; for just your own machine, a plain `cmake -B build -DGGML_NATIVE=ON` is
+fastest. None of this is tested by this project on those systems. Windows Subsystem for Linux
+(WSL2) is also untested — Windows users should use the Windows download above instead.
+
+### What you need
+
+aidevgen picks the model for you, checked in this order — the first row that fits your hardware
+wins:
+
+| If you have | aidevgen uses | Needs |
+|---|---|---|
+| An NVIDIA GPU with 8 GB+ video memory and 24 GB+ system RAM | Cherry on the GPU (CUDA) | ~8 GB VRAM + ~20 GB RAM |
+| Another Vulkan-capable GPU (AMD/Intel) with 8 GB+ video memory and 24 GB+ system RAM | Cherry on the GPU (Vulkan) | ~8 GB VRAM + ~20 GB RAM |
+| 40 GB+ system RAM (no suitable GPU) | Mango on the CPU | ~36 GB RAM |
+| 26-40 GB system RAM (no suitable GPU) | Kiwi on the CPU (1-bit, lower quality) | ~24 GB RAM |
+| 16-26 GB system RAM (no suitable GPU) | Kiwi on the CPU in low-memory mode (slow; much slower from a hard disk) | ~21 GB RAM |
+| Less than 16 GB system RAM | — | aidevgen tells you what's missing and stops |
+
+Graphics built into the processor (integrated graphics) are never used for the model: on a PC
+with only those, aidevgen runs on the CPU.
+
+The model downloads once — about 34 GB for Mango, about 31 GB for Cherry, or about 21 GB for
+Kiwi — then every later launch reuses the saved copy.
+
+Make sure you have at least 40 GB of free disk space before the first run, whichever model
+aidevgen picks. If your graphics card can't run the model, aidevgen switches to the processor once
+automatically, and that CPU model is a separate download, so make sure you have room for a second
+one too.
+
+**[docs/usage.md](docs/usage.md)** has the full guide: the easiest path step by step, the advanced
+`llama-server` commands for running it yourself, the API, and what each error message means.
+
+## Get the highest tok/s
+
+aidevgen's launcher already applies the fastest settings this project has verified: on CPU it
+runs the full `AIDEV_*` speed stack from the table above plus MTP speculative decoding, and on a
+GPU it runs the "max-speed" profile (the model's layers on the GPU, the routed experts in system
+RAM with the most-used ones cached on the GPU, flash attention, MTP + n-gram speculative
+decoding). For most people, just using the launcher
+**is** the fastest setup. A few things are still up to you:
+
+- **Use an NVIDIA GPU with 8 GB+ video memory if you have one.** The reference machine measured
+  below was roughly 3x faster on its GPU than on its CPU.
+- **Before starting, close programs that use the graphics card** — games, video players/editors,
+  screen recorders, overlays, browser tabs playing video. The GPU's expert cache is sized from
+  free video memory at the moment aidevgen starts, and those programs also compete for its time.
+  Close other big memory users too.
+- **Laptops:** plug in the charger and set the best-performance power mode (Windows: Settings →
+  System → Power → Power mode → Best performance).
+- **CPU-only:** speed is mostly limited by memory bandwidth. RAM installed as a matched pair or
+  set (dual channel or more) helps; avoid running other heavy programs at the same time.
+- **Keep the model cache on an SSD** — faster loading, though it doesn't change tok/s once the
+  model is already loaded.
+- **Run one copy at a time.**
+- **If it seems slow, check `aidevgen-log.txt`**, saved next to the launcher — it names the
+  backend it picked (CUDA / Vulkan / CPU) and the CPU code path, so you can confirm it found your
+  GPU. `--force cuda-cherry` and `--force vulkan-cherry` exist for testing a specific backend.
+
+Measured numbers, from one machine only (Ryzen 9 5900X, 64 GB RAM, RTX 3060 12 GB, Windows build):
+
+- Cherry on the RTX 3060 (CUDA, max-speed profile): 59-68 tok/s
+- Cherry on the same RTX 3060 through Vulkan: about 40 tok/s
+- Mango on the Ryzen 9 5900X (CPU, production setup): about 22 tok/s
+
+No other hardware has been measured, and the Linux build has no speed measurements yet — treat
+other hardware as untested.
+
+**Running `llama-server` yourself:** [docs/usage.md](docs/usage.md#2-the-fastest-way-to-run-llama-server-yourself)
+has the exact, canonical commands behind the launcher — one per device, for every model. The short
+version:
+
+- Set `-t` to your processor's physical core count, not its thread count — on the 12-core
+  reference CPU, `-t 8` was fastest.
+- Always include the `--spec-type draft-mtp ...` speculative-decoding flags — most of the speed
+  comes from them.
+- On CPU, set all ten `AIDEV_*` environment variables — the verified speed stack.
+- Pick the backend with `-dev none` (CPU), `-dev CUDA0` (NVIDIA), or `-dev Vulkan0` (AMD/Intel).
+- On GPU, add `-cmoe --moe-cache-mib N --moe-cache-cpu-share 0`, with `N` about 60% of your free
+  video memory.
+- Keep `-ot per_layer_token_embd.weight=CPU -lm none --lazy-mode off -nr -np 1 -c 8192 --jinja`
+  (plus `-ngl 99 -fa on -ub 1024` on GPU) exactly as shown — they're part of the measured setup.
+
+## Build
+
+Standard CMake, same as upstream llama.cpp:
+
+```bash
+cmake -B build -DGGML_NATIVE=ON
+cmake --build build --config Release -j
+```
+
+`-DGGML_NATIVE=ON` is fastest when you're building for the machine you'll run on — it compiles for
+that CPU's exact instruction set. For a binary you'll copy to other machines, build portable
+instead:
+
+```bash
+cmake -B build -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON
+cmake --build build --config Release -j
+```
+
+This builds every supported CPU instruction-set variant and picks the right one at runtime. Exact
+options for the CPU, NVIDIA (CUDA) and Vulkan builds are in
+[docs/build-portable.md](docs/build-portable.md).
+
+## Download
+
+One self-contained download per operating system, on the
+[latest release](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest) page — each
+one bundles the CPU, NVIDIA (CUDA) and Vulkan backends together, so the included launcher can pick
+the right one for your hardware automatically:
+
+| Download | For |
+|---|---|
+| `aidevgen-windows-x64.zip` | Windows 10/11, 64-bit |
+| `aidevgen-linux-x64.tar.gz` | Linux, 64-bit, glibc 2.35+ (Ubuntu 22.04 or newer) |
+
+Each download includes a README with run commands, license texts and SHA-256 checksums. Speed and
+accuracy were measured on the **Windows** build, on one machine (a Ryzen 9 5900X and an RTX 3060
+12 GB); other Windows hardware is expected to work but was not measured. **The Linux build has no
+speed measurements yet** — it has only been functionally tested in a clean Ubuntu 22.04 container.
+
+## Models
+
+GGUF weights on [huggingface.co/aidevgen](https://huggingface.co/aidevgen), all Qwen4-35B-A3B:
+
+| Model | Use it for | Size |
+|---|---|---|
+| [**Mango**](https://huggingface.co/aidevgen/Mango-Qwen4-35B-A3B-GGUF) | CPU inference (recommended) | ~34 GB |
+| [**Cherry**](https://huggingface.co/aidevgen/Cherry-Qwen4-35B-A3B-GPU-GGUF) | GPU max speed (recommended) | ~31 GB |
+| [**Durian**](https://huggingface.co/aidevgen/Durian-Qwen4-35B-A3B-Uncensored-GGUF) | Uncensored CPU inference | ~27 GB |
+| [**Kiwi**](https://huggingface.co/aidevgen/Kiwi-Qwen4-35B-A3B-1bit-GGUF) | Low-RAM machines (experimental, lower quality) | ~21 GB |
+
+Five more research variants (Lemon, Lime, Yuzu, Pomelo, Citron) are kept for transparency; each
+card says what it tested and why it wasn't chosen.
+
+## Is this safe to run?
+
+- **The engine is free.** Every optimization in aidevgen engine lives in this repository, under
+  its own `AIDEV_*` flag; anyone can read it, build it, and compare the result against the
+  prebuilt binaries.
+- **The download makes no network calls you didn't ask for.** It talks to Hugging Face to fetch
+  the model the first time, and to your own browser to show the chat page. Nothing else.
+- **Every file has a published SHA256 checksum.** `SHA256SUMS.txt` ships inside each download and
+  is attached to the [release](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest);
+  the launcher also prints the checksum of every file it loads to `aidevgen-log.txt` — compare
+  both against what you actually downloaded.
+- **The model files are plain weights, not executable code.** A GGUF file holds numbers and
+  metadata; `llama-server` reads it and does math with it. It cannot run arbitrary code the way
+  loading a file in some other formats can.
+- **Every model is a documented, mechanical edit of a public base model** — quantization, and, for
+  the uncensored `Durian` variant, a published "abliteration" edit that removes built-in refusals.
+  Neither process adds any new capability or hidden behavior; each model's own page lists the
+  exact starting file(s) under "Built from".
+- Found something that doesn't match this? Report it privately to hello@aidevgen.org (see
+  [`SECURITY.md`](SECURITY.md)) rather than posting it publicly first, so we can check it and fix
+  it if it's real.
+
+## Local LLM deployment
+
+Want models like these running privately on your own machines? aidevgen builds [private AI](https://aidevgen.org/private-ai/)
+and [on-premise AI](https://aidevgen.org/on-premise-ai/) deployments: [self-hosted LLMs](https://aidevgen.org/self-hosted-llm/) on
+CPU-only servers, consumer GPUs or mixed setups, with nothing leaving your network. The same
+measurement-first approach behind this engine goes into every deployment.
+
+**Get in touch: [aidevgen.org/getintouch](https://aidevgen.org/getintouch/)** · hello@aidevgen.org
+
+*Powered by AIDevGen.*
+
+## Acknowledgements
+
+aidevgen is built on [llama.cpp](https://github.com/ggml-org/llama.cpp). A few pieces adapt
+open-source work: prompt resume, tool-turn checkpoints and row-split lookup are adapted from
+openset-llm; some CPU kernel ideas come from ik_llama.cpp and colibri. The license texts of these
+upstream components are in [`licenses/`](licenses/).
+
+## License
+
+**AIDevGen License.** The aidevgen engine is released under the AIDevGen Community License,
+Version 1.0 — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Free for any use including
+commercial, with no revenue cap and never any payment, on two conditions: display
+"Powered by AIDevGen" in products or distributions that use it, and, if your organization's annual
+revenue is above USD 100,000 and you use it commercially, register for free at
+[aidevgen.org/getintouch](https://aidevgen.org/getintouch/) or hello@aidevgen.org.
+
+Upstream llama.cpp and the other open-source components this project incorporates or adapts keep
+their own original licenses; their texts are in [`licenses/`](licenses/).

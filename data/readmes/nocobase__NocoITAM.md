@@ -47,39 +47,61 @@ Just want a look? [Try it online](https://solutions.nocobase.com/itam/): you're 
 
 ### 1. Install
 
-**With a coding agent.** The easiest way. Open Claude Code, Codex or Cursor where NocoITAM should go, and give it this:
+**With Docker.** One command, on Linux, macOS or Windows (in WSL) with Docker installed. It runs NocoITAM with PostgreSQL and keeps everything in `~/.nocoitam`:
 
-```text
-Install NocoITAM from https://github.com/nocobase/NocoITAM and start it, following its AGENTS.md and README.
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoITAM/main/scripts/get-nocoitam/install.sh | sh
 ```
 
-**By hand.** You need Node.js 24 or later and pnpm 10 (`corepack enable`). The data goes into a SQLite file by default; PostgreSQL and MySQL work too.
+To try it out with the sample data:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoITAM/main/scripts/get-nocoitam/install.sh | sh -s -- --sample-data
+```
+
+Other options also go after `sh -s --`, such as `--lang zh-CN`, which makes Simplified Chinese the default language. Running the command again moves to the latest release, backing up the data first; `--help` lists the other options.
+
+**With a coding agent.** The easiest way to get the source code. Open Claude Code, Codex or Cursor where NocoITAM should go, and give it one of these.
+
+To try it out with the sample data:
+
+```text
+Install NocoITAM from https://github.com/nocobase/NocoITAM and start it with the sample data, following its AGENTS.md and README.
+```
+
+To use it for real, on a new database with none of the sample data:
+
+```text
+Install NocoITAM from https://github.com/nocobase/NocoITAM and start it without the sample data, following its AGENTS.md and README.
+```
+
+For a Simplified Chinese installation, add "with Simplified Chinese as the default language" to either one.
+
+**By hand.** You need Node.js 24 or later and pnpm 11 (`corepack enable`). The data goes into a SQLite file by default; PostgreSQL and MySQL work too.
 
 ```bash
 git clone https://github.com/nocobase/NocoITAM.git
 cd NocoITAM
 pnpm install
 pnpm nocobase config init --dialect sqlite
-pnpm dev
+APP_SAMPLE_DATA=true pnpm dev
 ```
 
-For a register set up in Chinese, run `pnpm nocobase config set i18n.defaultLocale=zh-CN` before the first `pnpm dev`.
+`APP_SAMPLE_DATA=true` adds the sample data on the first start: a company of about forty people with its devices, stock and licences, orders, repairs, stocktakes and disposals, and demo Intune and Jamf platforms. It is in the register's default language: Simplified Chinese when that language is Chinese, English otherwise. It is added once, and later starts leave it as it is; start without it, on a new database, when you start for real.
+
+The default language is English. To make it Simplified Chinese, set `i18n.defaultLocale: zh-CN` in `config.yml` before the first start, so the starting categories, locations, departments and business guidance are written in Chinese, with yuan and Shanghai time; putting `APP_DEFAULT_LOCALE=zh-CN` before the command does the same for that start only. Each person can also switch their own language in the account menu.
 
 ### 2. Sign in
 
-Open the `Local:` address `pnpm dev` prints, normally `http://127.0.0.1:13000/main/`, and sign in as `nocobase` with the password `admin123`.
+With Docker, open the address the installer prints when it finishes and sign in with the account and password it shows. Otherwise, open the `Local:` address `pnpm dev` prints, normally `http://127.0.0.1:13000/main/`, and sign in as `nocobase` with the password `admin123`.
 
-### 3. Import the demo data
+### 3. Set up an AI model
 
-The banner at the top offers it, or open **Settings → Demo data**. It brings a company of about forty people with its devices, stock and licences, orders, repairs, stocktakes and disposals, and demo Intune and Jamf platforms; remove it there when you start for real.
+Add a model service with its key on **System settings → AI → Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen. Asset Steward and the agents need it; everything else works without it.
 
-### 4. Set up an AI model
+The [NocoITAM documentation](https://docs.nocobase.com/apps/itam/) covers the first steps, the demo accounts, roles, the agents, configuration (AI, MDM, databases), deployment and development.
 
-Add a model service with its key on **Agent team → Models**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen. Asset Steward and the agents need it; everything else works without it.
-
-The [guide](docs/guide.md) covers the first steps, the demo accounts, roles, the agents, configuration (AI, MDM, databases), deployment and development.
-
-For production, see [Deployment](docs/guide.md#deployment); to run on PostgreSQL or MySQL, see [Configuration](docs/guide.md#configuration).
+For production, see [Deploy to a server](https://docs.nocobase.com/apps/itam/get-started#install); to change the code or move to a newer version, see [Development](https://docs.nocobase.com/apps/itam/development) and [Upgrading](https://docs.nocobase.com/apps/itam/upgrading).
 
 ## License
 

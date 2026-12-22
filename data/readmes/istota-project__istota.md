@@ -16,7 +16,7 @@ Istota runs on your own server or in a VM on your Mac. It combines chat, persist
 
 Istota has been in active development since February 2026. The application, task history, and personal records live on infrastructure you control, and the installer brings up a working system.
 
-[Documentation](https://istota.cynium.com/docs/) · [Security model](docs/deployment/security.md) · [Changelog](CHANGELOG.md) · [EUPL-1.2](LICENSE)
+[Documentation](https://istota.cynium.com/docs/) · [Security model](docs/explanation/security.md) · [Changelog](CHANGELOG.md) · [EUPL-1.2](LICENSE)
 
 ## Install
 
@@ -34,13 +34,13 @@ sudo bash install.sh --server
 
 The installer verifies a signed release tag, provisions the machine, builds the images, and prints an address and one-use code for browser setup. The setup page configures your first user, model, storage, and connections, then starts the stack. The setup page uses a self-signed certificate, so your browser warns before opening it; compare the certificate's fingerprint with the one the installer printed. Add `--terminal-setup` to use the terminal wizard instead.
 
-[Server quickstart](docs/getting-started/quickstart-server.md)
+[Install on a server](docs/how-to/install/install-on-a-server.md)
 
 ### Local on a Mac
 
 Requires a Mac with Apple silicon (M1 or later); Intel Macs are not supported. The Mac app needs nothing else installed: [download it](https://stacks.cynium.com/istota-mac/download.html), drag it into Applications and open it. It needs macOS 14 or later and 25 GB free. It carries the VM's disk, the images and a signed release, walks you through setup in its own window, and updates from the menu bar.
 
-[The Mac app](docs/getting-started/mac-app.md)
+[Install the Mac app](docs/how-to/install/install-the-mac-app.md)
 
 To run the same VM from the command line instead, you need Lima 2.0 or later. With Homebrew installed:
 
@@ -53,9 +53,9 @@ bash install.sh --local
 
 Run this as your normal user. It creates a dedicated Debian VM and opens setup in your browser (`--terminal-setup` runs it in the terminal). The web app is available at `http://localhost:8080/istota/`. Your workspace is `~/Istota`, accessible from Finder; databases stay inside the VM, with snapshots written to the workspace. A copy of the credential master key is stored in your login Keychain.
 
-[Local install, requirements, and recovery](docs/getting-started/local-install.md)
+[Install from the command line](docs/how-to/install/install-on-a-mac-from-the-command-line.md)
 
-The older standalone single-user install was removed. The Mac app offers to import one at first run, and `istota-stack import-standalone` moves an existing one into the local VM; see [moving from the standalone install](docs/getting-started/local-install.md#moving-from-the-standalone-install).
+The older standalone single-user install was removed. The Mac app offers to import one at first run, and `istota-stack import-standalone` moves an existing one into the local VM; see [how to move from the standalone install](docs/how-to/install/move-from-the-standalone-install.md).
 
 ### After setup
 
@@ -74,7 +74,7 @@ The applications hold your records, the scheduler runs background work, and the 
 - **Work between conversations.** Reminders, recurring prompts, briefings, and heartbeat checks run through the scheduler. Repeatable operations can run as scheduled commands without calling a model.
 - **Memory you can inspect.** Markdown memory, conversation search, a temporal knowledge graph, and reusable playbooks carry context between tasks. Memory is scoped to users, rooms, and groups.
 
-The toolset is extensible. Operators can override a skill's instructions, users can add their own instructions to a skill, contributors can add new skills, and anyone can ship a skill in its own package as a plugin. See the [skills index](docs/reference/skills-index.md), [per-skill overlays](docs/configuration/per-user.md#per-skill-overlays), [adding skills](docs/development/adding-skills.md) and [skill plugins](docs/plugins/overview.md).
+The toolset is extensible. Operators can override a skill's instructions, users can add their own instructions to a skill, contributors can add new skills, and anyone can ship a skill in its own package as a plugin. See the [list of skills](docs/reference/skills.md), [per-skill overlays](docs/how-to/extend/adjust-a-skill.md), [adding skills](docs/development/adding-skills.md) and [skill plugins](docs/explanation/plugins.md).
 
 ## A web UI for the work and its records
 
@@ -90,9 +90,9 @@ The responsive SvelteKit web app is a primary interface. Use chat to delegate wo
 | Search and notifications | Search across configured sources and an inbox for failures, pending work, and other items that need attention. |
 | Settings and administration | Preferences, delivery, connections, credentials, and wallet; for admins, service health, usage, logs, and configuration editing. |
 
-The record views and ordinary module operations work without a model call. The agent can query several modules in one task: prepare a meeting brief from calendar events and correspondence, compare a trip's visits with its expenses, or turn unread feeds into a morning briefing. See the [web interface](docs/features/web-interface.md) documentation.
+The record views and ordinary module operations work without a model call. The agent can query several modules in one task: prepare a meeting brief from calendar events and correspondence, compare a trip's visits with its expenses, or turn unread feeds into a morning briefing. See the [web interface](docs/reference/web-interface.md) documentation.
 
-You can also reach the agent through [email](docs/features/email.md), [WhatsApp](docs/features/whatsapp.md), [SMS](docs/features/sms.md), [Nextcloud Talk](docs/features/talk.md), or the [CLI](docs/reference/cli.md). These use the same task system; each external service needs its own connection setup.
+You can also reach the agent through [email](docs/reference/messaging/email.md), [WhatsApp](docs/reference/messaging/whatsapp.md), [SMS](docs/reference/messaging/sms.md), [Nextcloud Talk](docs/reference/messaging/talk.md), or the [CLI](docs/reference/cli/istota.md). These use the same task system; each external service needs its own connection setup.
 
 ## Isolation and credential handling
 
@@ -107,17 +107,17 @@ These controls limit the damage a mistaken or manipulated model can cause. They 
 
 On a Mac, these controls run inside the Lima VM. Running the development server (`uv run istota serve`) directly on macOS does not provide the same isolation.
 
-Read the [security model](docs/deployment/security.md) and [credential broker documentation](docs/configuration/credentials.md#credential-broker) for the boundaries and exceptions.
+Read the [security model](docs/explanation/security.md) and [how credentials are kept from the model](docs/explanation/credentials.md) for the boundaries and exceptions.
 
 ## Emissaries
 
 The agent's standing instructions include [`emissaries.md`](config/emissaries.md), a set of principles for how a personal agent acts for its user and toward the people it deals with on that user's behalf. They sit before the persona, apply to every user, and cannot be overridden per user. An operator can turn them off, and briefings skip them.
 
-- **Private counsel, public accountability.** In private, the agent may disagree and say so. Anything it sends, posts, or commits to in public must be something its user would endorse, and stays traceable to that person. When in doubt, it asks first.
-- **Obligations to third parties.** The agent does not claim to be human when sincerely asked, does not demean or manipulate the people it deals with, and does not take irreversible actions on ambiguous instructions. The user cannot instruct it out of these.
-- **Access is not license.** Access to private mail, relationships, and finances is used only in the user's interest, and private things stay private.
+- **Private counsel, public accountability.** In private, the agent may disagree and say so. What it does in public stays traceable to something its user decided. It commits them only to what they named, and asks first when it would have to infer.
+- **Obligations to third parties.** The agent does not lie to the people it deals with, claim to be human when sincerely asked, or demean, manipulate or exploit anyone. It may leave something out or decline to answer. The user cannot instruct it out of these.
+- **Access is not license.** The agent looks at what a task needs and no further, and tells others only what the user asked it to or the task plainly requires.
 
-The principles shape the agent's judgment; the sandbox, credential handling, and confirmation requirements enforce the boundaries a prompt cannot. See [persona and emissaries](docs/configuration/persona.md) and the [Emissaries framework](https://github.com/istota-project/emissaries).
+The principles shape the agent's judgment; the sandbox, credential handling, and confirmation requirements enforce the boundaries a prompt cannot. See [persona and emissaries](docs/explanation/persona-and-emissaries.md) and the [Emissaries framework](https://github.com/istota-project/emissaries).
 
 ## Your data and your model
 
@@ -130,7 +130,7 @@ Two main model paths are supported:
 
 Changing the backend leaves your application data and task system in place. A hosted provider receives the prompts and tool results sent to it. A local model keeps those inference requests local; connected services still receive the traffic needed to use them.
 
-See [native brain configuration](docs/configuration/native-brain.md) and the [`[brain]` reference](docs/configuration/reference.md#brain). A model server on the Mac itself also needs the local VM's explicit [host-port allowance](docs/getting-started/local-install.md#reaching-a-service-on-your-mac).
+See [choosing a model provider](docs/how-to/connect/choose-a-model-provider.md) and the [`[brain]` reference](docs/reference/configuration/models-and-brain.md#brain). A model server on the Mac itself also needs the local VM's explicit [host-port allowance](docs/how-to/operate/manage-the-mac-vm.md#reach-a-service-on-the-mac).
 
 ## One install for several people
 
@@ -138,7 +138,7 @@ Each user has separate files, credentials, personal memory, module data, and tas
 
 Shared rooms and groups make collaboration explicit. In shared chat rooms, personal memory is withheld from the prompt. A member's turn runs with that member's full reach; a guest's turn runs as the host and reaches nothing of the host's. Sharing a room is therefore a deliberate audience choice. Email thread rooms differ: a correspondent's admitted mail runs as the host with the host's `USER.md` and a short list of tools, and no memory recall.
 
-See [shared rooms](docs/features/shared-rooms.md) and [groups](docs/features/groups.md).
+See [shared rooms](docs/reference/shared-rooms.md) and [groups](docs/reference/groups.md).
 
 ## Development
 

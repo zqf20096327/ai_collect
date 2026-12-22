@@ -256,9 +256,22 @@ by side with the results published here. It has its own README, its own
 * Memory is bounded: large expectations evaluate in chunks with activations
   recomputed in the backward pass (`SEL_CHUNK` sets the chunk size;
   `SEL_F32=1` switches to single precision).
+* The language is frozen. Its keywords, operators, builtins, prelude, solvers
+  and `via` options are listed in [LANGUAGE.json](LANGUAGE.json), read out of
+  the implementation, and a test fails when the two differ. sel is implemented
+  three times (here, [sel2rtl](https://github.com/tjamescouch/sel2rtl) and
+  [sel2metal](https://github.com/tjamescouch/sel2metal)), so an addition is
+  three additions; `tools/language_surface.py` says how one is made.
+* The three implementations are held to one file. [conformance/](conformance/README.md)
+  is 105 small programs with what must be true of each (a value within a
+  tolerance, a verdict, a refusal, a syntax error), most of them stated from a
+  closed form. sel runs them on every pull request, and sel2metal and sel2rtl
+  run the same `suite.json`.
 
 ## Going deeper
 
+* 34 programs written to break a solver, each with what must be true of it, and sel and
+  sel2metal side by side on them: [adversarial/](adversarial/README.md).
 * [GUIDE.md](GUIDE.md) — the language reference: every construct, the
   strategy options, the cookbook, and the rules that catch people.
 * [NOTES.md](NOTES.md) — design notes and release history: what runs and how
