@@ -7,7 +7,8 @@
 ### 100% On-Device Live Bilingual Subtitles, Cinema Mode & Offline Local LLM Assistant for iPhone and iPad
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-057D66.svg?style=flat-square" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-057D66.svg?style=flat-square" alt="GPL-3.0 License" /></a>
+  <img src="https://img.shields.io/badge/Version-2.1-057D66.svg?style=flat-square" alt="Version 2.1" />
   <img src="https://img.shields.io/badge/Platform-iOS%2018%2B%20%7C%20iPadOS%2018%2B-1C1C1E.svg?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20On--Device%20%C2%B7%20Zero%20Accounts-057D66.svg?style=flat-square" alt="Privacy" />
   <img src="https://img.shields.io/badge/Price-100%25%20Free-8F4F24.svg?style=flat-square" alt="Free" />
@@ -32,6 +33,15 @@ Built to make Apple Silicon iPhones and iPads feel like dedicated real-time tran
 
 ---
 
+## What's New in 2.1
+
+- Apple Intelligence support: AI translation, Q&A and summaries with no model download (on supported devices)
+- New Cohere Transcribe 2.0 and Nano speech models, with an optional clean transcript
+- New Hybrid Mode: Apple Speech writes live text, Cohere re-recognizes each sentence — far lower system load
+- Smarter live sentence breaks (long sentences stay whole) and more reliable audio file transcription
+- Auto language detection picks the downloaded model with the lightest system load
+- Temperature monitor and performance records; memory checks before downloading and loading models
+
 ## What's New in 2.0
 
 - **All-new "Aurora" interface** for iPhone and iPad, with switchable green, blue and gold themes (the app icon follows the theme).
@@ -51,15 +61,12 @@ Built to make Apple Silicon iPhones and iPads feel like dedicated real-time tran
 - **iPad 3/4 + 1/4 Split View:** Keep a video player or video call on 3/4 of your iPad screen while Glose streams synchronized bilingual subtitles in the remaining 1/4 strip.
 - **Adaptive 3-Pane iPad Workspace:** Full-size iPad displays use a compact sidebar alongside a bounded, draggable side-by-side Live Transcript + AI Assistant view that automatically adapts when resized in Stage Manager or Split View.
 
-### 3. Dynamic Island & Lock Screen Live Captions
-- **Continuous Background Translation:** When switching to another app or watching full-screen video while transcribing, Live Activity automatically takes over in the **Dynamic Island** and on the Lock Screen inside a fixed-height, non-jumping scrolling pill.
-
-### 4. Offline Meeting AI & Standalone Local LLM Assistant
+### 3. Offline Meeting AI & Standalone Local LLM Assistant
 - **Context-Aware Offline Meeting AI:** Ask follow-up questions, summarize key decisions, extract action items, clarify concepts, or draft replies using your live meeting transcript completely offline with **Alibaba Qwen** or **Hy-MT**.
 - **Standalone Local LLM & Multimodal Vision:** Outside live sessions, the AI tab becomes a clean standalone chat workspace supporting local offline **Qwen** models with camera/photo attachment support (when a vision-capable model is selected).
 - **Optional BYOK Cloud & LAN Models:** Prefer your own endpoint? Bring your own API key (stored strictly in Apple Keychain) for **OpenAI**, **Anthropic**, **Gemini**, **DeepSeek**, **Groq**, **OpenRouter**, local **Ollama**, or any OpenAI-compatible server—complete with model verification, custom reasoning presets, and temperature/JSON options.
 
-### 5. Smart Recording Library & Re-Processing
+### 4. Smart Recording Library & Re-Processing
 - **Synced Transcript Playback:** Transcripts and translations scroll with the audio like lyrics; tap any segment to jump there, long-press to copy or multi-select.
 - **Import & Share Sheet Support:** Open or share audio/video files (`MP3`, `M4A`, `WAV`, `MP4`, Voice Memos) from anywhere in iOS directly into Glose for private on-device transcription.
 - **Organize & Re-Run Anytime:** Grouped by date with search, starring, inline title renaming, batch delete, clean audio/transcript/subtitle export, and one-tap **model switching** to re-transcribe or re-translate archived sessions.
@@ -79,7 +86,7 @@ Running streaming ASR and multi-billion-parameter LLMs simultaneously on iOS wit
 ### On-Device LLM & iOS Memory Engineering
 - **In-Process Metal GPU Inference (`llama.cpp`):** Runs **Tencent Hy-MT3 1.8B** (102-language specialized translation) and **Alibaba Qwen3.5-2B / 0.8B** (translation, Q&A, and multimodal vision) in-process on Apple Metal GPU via `LlamaBridge`.
 - **Two Latency Modes for AI Translation:** Choose between real-time updates or **Translate Committed Sentences Only** (waiting until clause boundaries stabilize to eliminate GPU thrashing and cut battery/thermal load).
-- **Active iOS Memory Guard:** Monitors app memory footprint pressure in real time, unloads local LLM weights automatically when entering background (handing live background/Dynamic Island translation cleanly to Apple Translate so iOS won't terminate long-running sessions), and locks the AI Assistant to the active local translation model during live recording so two multi-GB LLMs never compete for RAM.
+- **Active iOS Memory Guard:** Monitors app memory footprint pressure in real time, unloads local LLM weights automatically when entering background (handing live background translation cleanly to Apple Translate so iOS won't terminate long-running sessions), and locks the AI Assistant to the active local translation model during live recording so two multi-GB LLMs never compete for RAM.
 - **Resumable Hugging Face / HF-Mirror Downloads:** Supports HTTP `Range` resume, pause/clean removal of partial files, and full **SHA-256** verification for GGUF weights and multimodal projectors (`mmproj`), with optional automatic region-aware mirror selection.
 
 ---
@@ -133,8 +140,8 @@ Glose and [**Meeting Me**](https://github.com/Zonghang-FU/Meeting-Me) share the 
 | Target Devices | iPhone (8 GB+ RAM recommended for local LLMs) & iPad | Apple Silicon Mac |
 | Speech Recognition | Apple Speech · **NVIDIA Nemotron** | Apple Speech · **NVIDIA Nemotron** · Qwen ASR |
 | Local & Cloud Translation | Apple Translate · **Tencent Hy-MT** · **Alibaba Qwen** · BYOK APIs | Apple Translate · **Hy-MT** · Ollama / llama-server · Cloud APIs |
-| Signature Experience | **Cinema Mode**, **iPad Split View**, **Dynamic Island**, **Qwen Vision** | **Stealth Window**, **Local RAG Knowledge Base**, Floating Caption Bar |
-| License | MIT License | Open Source on GitHub |
+| Signature Experience | **Cinema Mode**, **iPad Split View**, **Qwen Vision** | **Stealth Window**, **Local RAG Knowledge Base**, Floating Caption Bar |
+| License | GPL-3.0 License | Open Source on GitHub |
 
 ---
 
@@ -146,14 +153,13 @@ Translate_Me/
 │                                  # resumable downloader, Apple Speech/Translation & LlamaBridge
 ├── TranslateMeApp/                # SwiftUI iOS / iPadOS app (Live, Cinema, AI Assistant, Library, Settings)
 ├── TranslateMeBroadcast/          # ReplayKit Upload Extension ("Glose Audio") for system audio capture
-├── TranslateMeLiveActivity/       # ActivityKit & WidgetKit extension for Dynamic Island & Lock Screen
 ├── Scripts/                       # Poster & creative generators, screenshot capture, l10n tooling,
 │                                  # asc/ App Store Connect metadata & asset sync (API key via env vars)
 └── docs/                          # Multi-language READMEs & native iOS/iPadOS screenshots
 ```
 
 - **Local Inference Engines:** Apple Neural Engine via [FluidAudio](https://github.com/FluidInference/FluidAudio) (`NVIDIA Nemotron`) + Metal GPU in-process GGUF & multimodal vision via [llama.cpp](https://github.com/ggml-org/llama.cpp) (`Tencent Hy-MT` & `Alibaba Qwen`).
-- **System Frameworks:** Apple `Speech`, `Translation`, `NaturalLanguage`, `AVFoundation`, `ReplayKit`, `ActivityKit`, and `WidgetKit`.
+- **System Frameworks:** Apple `Speech`, `Translation`, `NaturalLanguage`, `AVFoundation`, and `ReplayKit`.
 - **Supported Interface Languages (83):** every major European, Middle Eastern, South Asian and East/Southeast Asian language, including full RTL for Arabic, Hebrew, Persian, Urdu and Uyghur. All of them are declared to iOS, so each one can also be picked per app under **Settings → Glose → Language**.
 
 ---
@@ -166,7 +172,7 @@ Translate_Me/
    cd Glose
    ```
 2. Open `TranslateMe.xcodeproj` in **Xcode 16+** (iOS 18+ / iPadOS 18+ SDK).
-3. Select your Apple Development Team under **Signing & Capabilities** for `TranslateMe`, `TranslateMeBroadcast`, and `TranslateMeLiveActivity`.
+3. Select your Apple Development Team under **Signing & Capabilities** for `TranslateMe` and `TranslateMeBroadcast`.
 4. Run unit tests:
    ```bash
    swift test --package-path Packages/TranslateCore
@@ -192,4 +198,4 @@ Translate_Me/
 
 - **Privacy Policy:** [PRIVACY.md](PRIVACY.md) — Zero developer servers, zero analytics, API keys stored strictly in Apple Keychain.
 - **Support & Feedback:** [SUPPORT.md](SUPPORT.md) · [GitHub Issues](https://github.com/Zonghang-FU/Glose/issues) · Email: `infra-13paper@icloud.com`
-- **License:** Released under the [**MIT License**](LICENSE). Third-party open-source components and downloadable model weights retain their respective licenses (Apache 2.0, MIT, NVIDIA Open Model License).
+- **License:** Released under the [**GPL-3.0 License**](LICENSE). Third-party open-source components and downloadable model weights retain their respective licenses (Apache 2.0, MIT, NVIDIA Open Model License).

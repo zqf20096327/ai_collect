@@ -50,7 +50,7 @@ dsh plugin --profile web add dsh-composer-plus
 
 Then restart dsh. (The CLI can't install into the desktop profile; the app manages it.)
 
-> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.45.0`.
+> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.51.0`.
 
 ## Features
 
@@ -71,6 +71,7 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-windowsize"></a>[Remember window size](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-windowsize)
 - <a id="feature-codextheme"></a>[Codex dark theme](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-codextheme)
 - <a id="feature-lightspinners"></a>[Light running spinners](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-lightspinners)
+- <a id="feature-uimotion"></a>[UI animations](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-uimotion)
 - <a id="feature-subagentrunning"></a>[Running subagents in the chat header](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-subagentrunning)
 - <a id="feature-continuebutton"></a>[One-click Continue](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-continuebutton)
 - <a id="feature-resumeafterrestart"></a>[Resume after restart](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-resumeafterrestart)
@@ -87,6 +88,7 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-defaultworkspace"></a>[Default workspace for New session](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-defaultworkspace)
 - <a id="feature-findinchat"></a>[Find in chat](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-findinchat)
 - <a id="feature-worktreechats"></a>[Branch per chat](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-worktreechats)
+- <a id="feature-mergedworktreecleanup"></a>[Clean up merged worktrees](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-mergedworktreecleanup)
 - <a id="feature-branchtree"></a>[Branches in the workspace tree](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-branchtree)
 - <a id="feature-nextprediction"></a>[Next message prediction](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-nextprediction)
 - <a id="feature-typingcompletion"></a>[Complete while typing](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-typingcompletion)
@@ -103,6 +105,9 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-blockedcommands"></a>[Blocked commands](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-blockedcommands)
 - <a id="feature-taskboard"></a>[Task board](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-taskboard)
 - <a id="feature-pdos"></a>[Today and tasks](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-pdos)
+- <a id="feature-watchers"></a>[Watchers](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-watchers)
+- <a id="feature-durablejobs"></a>[Durable jobs](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-durablejobs)
+- <a id="feature-loginrunner"></a>[Start dsh at login](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-loginrunner)
 - <a id="feature-virtualmemory"></a>[Damon virtual memory](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-virtualmemory)
 - <a id="feature-assistant"></a>[Assistant](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistant)
 - <a id="feature-assistantapart"></a>[Assistant apart from chats](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistantapart)
@@ -111,6 +116,7 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-assistantfree"></a>[Assistant always free](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistantfree)
 - <a id="feature-assistantnotify"></a>[Assistant news from chats](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistantnotify)
 - <a id="feature-assistanttodos"></a>[Assistant status panel](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistanttodos)
+- <a id="feature-assistantautoqueue"></a>[Automatic queue review](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistantautoqueue)
 - <a id="feature-assistantreplycards"></a>[Assistant reply cards](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-assistantreplycards)
 - <a id="feature-projectmemory"></a>[Project memory](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-projectmemory)
 - <a id="feature-memoryhistory"></a>[Memory version history](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-memoryhistory)
@@ -119,7 +125,7 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-memorycopy"></a>[Copy memory to another project](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-memorycopy)
 - <a id="feature-memorystale"></a>[Find stale memory notes](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-memorystale)
 - <a id="feature-memoryperchat"></a>[Do not use memory in this chat](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-memoryperchat)
-- <a id="feature-memorysuggest"></a>[Suggest memory notes from a chat](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-memorysuggest)
+- <a id="feature-memorysuggest"></a>[Automatic memory suggestions](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-memorysuggest)
 - <a id="feature-allowforchat"></a>[Allow for this chat](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-allowforchat)
 - <a id="feature-rejectnote"></a>[Reject with note](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-rejectnote)
 - <a id="feature-secretinput"></a>[Secret input](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-secretinput)
@@ -150,6 +156,10 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-autobackup"></a>[Automatic backup](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-autobackup)
 - <a id="feature-sessiondoctor"></a>[Session log check](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-sessiondoctor)
 - <a id="feature-rescueconsole"></a>[Rescue console](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-rescueconsole)
+- <a id="feature-agentprofiles"></a>[Agent profiles](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-agentprofiles)
+- <a id="feature-auditlog"></a>[Action audit log](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-auditlog)
+- <a id="feature-diagnostics"></a>[Diagnostics](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-diagnostics)
+- <a id="feature-turnduration"></a>[Turn duration](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-turnduration)
 
 <!-- END GENERATED FEATURES -->
 
@@ -241,7 +251,7 @@ Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2` and `0.2.3-alpha.3` (web). The deskt
 - **Protected files:** the list and the switch are in `$DSH_HOME/storages/dsh-composer-plus/protected-files.json` (owner-only file). The check reads only the path of each file tool call (and its real path), never the file.
 - **Blocked commands:** the rules and the switch are in `$DSH_HOME/storages/dsh-composer-plus/blocked-commands.json` (owner-only file). The check reads only the command text of each `bash` and `pwsh` call; it runs nothing and sends nothing.
 - **Secret input:** the value goes from the card (or from Tether, through the gateway, which does not log request bodies) to the Host only in the answer request. The Host writes it to `$DSH_HOME/storages/dsh-composer-plus/secrets/<random name>` (folder 0700, file 0600); nothing goes into the project, the chat log or the tool result. The Host keeps the value in memory to replace it with `[secret]` in later tool results of that chat. The file and that copy go when the chat's turn ends and at dsh start. The switch is in `secrets.json` next to it. A command that the agent runs with the file can send the value where that command sends it: that is the purpose.
-- **Project memory:** on for a new user (the first start of Composer Plus in a dsh home), because Assistant keeps its notes there; after an update, your setting stays (off until you switch it on). Switch it off in **Settings → Composer Plus**. While it is on, after each finished turn of a top-level chat, the Host half sends the chat's own new messages since the last review (your messages and the agent's text replies; no tool output, no reasoning, no hidden context, no rolled-back messages; a fork's copy of its parent is left out; at most about 16,000 characters) and the saved notes to the chat's own model, as one request with no tools. The notes are Markdown files under `$DSH_HOME/storages/dsh-composer-plus/memory/` (owner-only files): `projects/<id>/` for each project folder (`<id>` is a hash of the folder's real path; `project.json` names the folder), `global/`, `journal.jsonl` (every change with the line before and after) and `reviewed.json` (how far each chat was read). Nothing is written to the project folder. With a **Memory folder** (`memory-folder.json` next to it), the notes are only in that folder (`Genel/` and `Projeler/<project>/` with `project.json`, or the names of the UI language in a new folder that Assistant setup makes), and anything that syncs or backs up that folder (iCloud, Git, Obsidian Sync) gets them too; `journal.jsonl`, `reviewed.json` and the history stay under the dsh home. Notes that look like a key, a token, a password or an ID number (also an 11-digit Turkish ID number with right check digits) are refused. The notes of a project go into the system prompt of each new chat in that folder, so they reach the model with every request of that chat. The switch is in `memory.json` next to it. **Open memory** sends nothing until you click **Preview changes**; then it sends the notes it shows and your text to dsh's default model, as one request with no tools. Its changes are written only on **Apply**, with `editor` in the journal. Tether reads and changes the notes through the same route. **Memory version history** (on by default) keeps a copy of the memory files before each save in `memory/history/` next to them (owner-only files, the newest 50 per memory); it sends nothing to a model. **Export memory to AGENTS.md** sends nothing to a model and writes only when you click **Write AGENTS.md**: it reads and writes `AGENTS.md` in the memory's own project folder (only a regular file inside it, never through a symlink that leaves it), and changes only its marked section. **Find stale memory notes** sends nothing to a model and writes nothing: it checks paths inside the project folder with realpath (no file is read), reads `package.json` only as a regular file inside the folder, and runs one `git for-each-ref` there. **Do not use memory in this chat** keeps each chat that you switch off in `memory-chats.json` next to it (owner-only, the newest 500); such a chat sends no memory to its model. **Suggest memory notes from a chat** sends nothing until you click **Suggest for memory**; then, after the same small Python check as the review (memory-candidates.py; without Python 3 every line is sent as before), it sends the saved notes of the chat's project and the global notes, and the chat's own candidate/suspect messages and text replies (no tool output, no rolled-back messages; a fork's copy of its parent is left out; at most about 24,000 characters), to the chat's own model, as one request with no tools. A suggestion is saved only on **Accept**.
+- **Project memory:** on for a new user (the first start of Composer Plus in a dsh home), because Assistant keeps its notes there; after an update, your setting stays (off until you switch it on). Switch it off in **Settings → Composer Plus**. Finishing a turn never saves notes automatically. The notes are Markdown files under `$DSH_HOME/storages/dsh-composer-plus/memory/` (owner-only files): `projects/<id>/` for each project folder (`<id>` is a hash of the folder's real path; `project.json` names the folder), `global/`, `journal.jsonl` (every change with the line before and after) and `reviewed.json` (how far each chat was read). Nothing is written to the project folder. With a **Memory folder** (`memory-folder.json` next to it), the notes are only in that folder (`Genel/` and `Projeler/<project>/` with `project.json`, or the names of the UI language in a new folder that Assistant setup makes), and anything that syncs or backs up that folder (iCloud, Git, Obsidian Sync) gets them too; `journal.jsonl`, `reviewed.json` and the history stay under the dsh home. Notes that look like a key, a token, a password or an ID number (also an 11-digit Turkish ID number with right check digits) are refused. The notes of a project go into the system prompt of each new chat in that folder, so they reach the model with every request of that chat. The switch is in `memory.json` next to it. **Open memory** sends nothing until you click **Preview changes**; then it sends the notes it shows and your text to dsh's default model, as one request with no tools. Its changes are written only on **Apply**, with `editor` in the journal. Tether reads and changes the notes through the same route. **Memory version history** (on by default) keeps a copy of the memory files before each save in `memory/history/` next to them (owner-only files, the newest 50 per memory); it sends nothing to a model. **Export memory to AGENTS.md** sends nothing to a model and writes only when you click **Write AGENTS.md**: it reads and writes `AGENTS.md` in the memory's own project folder (only a regular file inside it, never through a symlink that leaves it), and changes only its marked section. **Find stale memory notes** sends nothing to a model and writes nothing: it checks paths inside the project folder with realpath (no file is read), reads `package.json` only as a regular file inside the folder, and runs one `git for-each-ref` there. **Do not use memory in this chat** keeps each chat that you switch off in `memory-chats.json` next to it (owner-only, the newest 500); such a chat sends no memory to its model. **Automatic memory suggestions** Off by default. Enable this in Settings → Composer Plus with project memory on. After a completed turn, review suggestions in the active chat. Only accepted notes are saved with a source link. Only new user messages from the main chat qualify. Without Python 3 or a clear candidate, there is no automatic call. Otherwise the chat model receives candidate lines and project and global notes once, without tools. Fork history, withdrawn messages and agent replies are excluded. A suggestion is saved only on **Accept**.
 - **Backup:** nothing leaves your machine. Archives go to `~/.dsh/backups`, the `backups` folder of the dsh home (owner-only files; an archive leaves this folder out). Secrets are not in an archive: credential files (`.credentials.yaml`, `.env`), key files (`.pem`, `.key`, `.p12`, `.pfx`) and the values of token, secret, password and API key settings in the yml files are masked; their real copies stay in `composer-plus-vault/<archive>/` in the same folder (owner-only), on this computer only. **For another computer** copies no vault: enter those secrets again there. Your chat logs, settings and the rest of the dsh home are in the archive as they are: keep the folder private, as `$DSH_HOME` itself. The backup reads files with `O_NOFOLLOW | O_NONBLOCK`; a symbolic link is stored as a link (never followed) and a FIFO or device is skipped. The automatic backup switch and settings are in `$DSH_HOME/storages/dsh-composer-plus/auto-backup.json`, the rescue console switch in `rescue-console.json`, and while dsh runs, `running/host-<pid>.json` names each dsh process (the rescue console reads them to refuse a restore).
 - **Rescue console:** a terminal menu; it opens no network port. A restore writes only into a new folder next to the dsh home (files with `O_EXCL | O_NOFOLLOW`, symbolic links last and never followed) and refuses an archive with an unsafe name (`..`, an absolute path), a device or FIFO, more than one top folder or an entry below a link.
 
@@ -264,7 +274,7 @@ Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2` and `0.2.3-alpha.3` (web). The deskt
 - **No branch pill on a chat row:** the sidebar is not in “In one list” (in “WorkSpace” and “Workspace Tree”, no chat row shows a pill), the chat had no turn since you installed this version, its folder is not a git repository, or **Git branch on chat rows** is off. After an update, restart dsh (the Host half records the branch).
 - **Goal check says the test exited with code 127 or "not found":** dsh started from the Finder or the Dock can have a shorter PATH than your terminal, so it does not find `npm`, `pnpm` or `cargo`. Start dsh from a terminal, or set your own test command with the full path under **Goal check** → **Edit**. **Run now** shows the result at once.
 - **The goal does not close and the agent keeps working:** **Goal check** found a failing test or missing work; the row under the goal shows why (hover the result for the details). Fix the cause or the test command, or complete the goal yourself with `/goal` or the goal bar (that is not checked).
-- **Install fails right after a release:** add the version (`dsh-composer-plus@1.45.0`), see the install note above.
+- **Install fails right after a release:** add the version (`dsh-composer-plus@1.51.0`), see the install note above.
 - **Back up now says "another backup action is running":** an action runs in another dsh window or in the rescue console (they share a lock file, `.composer-plus.lock`, in the backup folder). Wait for it. If no action runs, the lock of a closed process is taken over at the next click.
 - **The rescue console says "dsh is running":** quit dsh first. If dsh is really closed, the file named in the message is left from a crash: remove it and try again.
 - **After a restore, dsh does not start or a plugin is missing:** the plugin packages of a profile must be installed again. The rescue console offers it after a restore; or run `pnpm install` in each folder under `$DSH_HOME/profiles/` that it lists. Secrets that were not in the vault (another computer) must be entered again: the console lists them.
@@ -276,6 +286,34 @@ Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2` and `0.2.3-alpha.3` (web). The deskt
 The known limits of each feature are on a separate page: [Limits](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/limits/en.md).
 
 ## FAQ
+
+### Why is a merged worktree still there?
+
+**Clean up merged worktrees** — Off by default. Automatically retire a clean worktree and its local branch only if Composer Plus created them after you enabled this setting, the branch gained commits and the checked-out main later included its tip. A local recovery copy remains. A squash can leave the branch tip outside main’s history. Active use, local files or uncertain ownership can also block cleanup. No remote branch changes, model calls or shell permission changes.
+
+### Why is a job blocked after a restart?
+
+If dsh cannot verify whether an action took effect, it blocks replay. Check the run history and the target chat or task before acting. Creating a task requires PDOS and a single matching project root. Enabling durable jobs grants no new prompt permission.
+
+### Why didn’t dsh open when I enabled login startup?
+
+The change applies at the next login. It does not launch another copy immediately.
+
+### Why did a watcher skip an action?
+
+Check quiet hours, the work window and the rule’s budget. The same workspace, source, deduplication key and event count once, even if dispatch fails. Tasks require PDOS enabled and exactly one project with the same root. Planning asks for a read-only proposal in a new chat only after `/plan` succeeds.
+
+**Why is an older item missing from Damon’s panel?** Choose All projects to see older items without a project and handle global approvals. The board and Damon share the selected project. If the selected project disappears, the board stays empty and New task is disabled until you choose another project or explicitly select All projects. Today follows the board. Choose All projects to see tasks with unclear ownership.
+
+### Why did PDOS block a retry?
+
+If delivery is uncertain, check the linked chat first. The prompt may have arrived. A retry requires a failed check for the latest execution and no running agent. Automatic scheduling starts at autonomy level 3. PDOS checks ready tasks immediately and skips blocked ones. Up to two tasks can run in independent project folders. Tasks in the same or nested folders run one at a time.
+
+### Why did a task stay queued?
+
+On desktop, enable Automatic queue review, filter by the project and leave the composer empty. On an eligible card assigned to you, choose “Give to the assistant” and send the unchanged draft while the two-minute grant is valid. This opens a project chat directly, without another Damon turn or approval for starting the chat. Typed commands and model tool permissions stay unchanged. The chat keeps read-only restrictions and asks for approval (ask). If the grant expires or a request fails, check the task before retrying. Tether sends the draft through normal chat.
+
+Saved lists and bare titles request review only. For a project, send `Queue: [workspaceId] title` with the workspace ID and exact title. Use `Queue: title` for an unassigned item. If two projects have the same title, specify the workspace. Ambiguous matches are skipped. Each eligible item gets at most one start attempt. Native approvals still apply. An attempt does not mean completion. Stopping review clears pending work but cannot undo work already started.
 
 **How do I add a Changes / git diff panel to DeepSeek Harness?** Install `dsh-composer-plus`, then right sidebar → `+` → **Changes**.
 
@@ -301,13 +339,13 @@ The known limits of each feature are on a separate page: [Limits](https://github
 
 **Can the agent stop marking its own work as done, like the verifier loops in loop engineering?** Yes, with **Goal check** (on by default): start a goal with `/goal`. When the agent says the goal is complete, the project's tests run and an independent model call checks the goal against the chat; if either fails, the goal stays open and the agent reads why. Set your own test command, a time limit or a token limit with **Edit** in the **Goal check** row under the goal.
 
-**Can the agent remember my preferences across chats, like DS Bot's memory?** Yes, with **Project memory** (off by default): switch it on in **Settings → Composer Plus**. After each turn, your lasting preferences and decisions are kept as short notes for the chat's project, and each new chat in that project reads them. Ask the agent to remember something and it saves it at once. To see or change the notes, click **Open memory** in the same row and write what to change.
+**Can the agent remember my preferences across chats, like DS Bot's memory?** On for a new user (Assistant keeps its notes there); after an update it keeps your setting. Switch it off in **Settings → Composer Plus**. Finishing a turn never saves notes automatically. New chats read saved project notes. Ask the agent to remember something and it saves it at once. To see or change the notes, click **Open memory** in the same row and write what to change.
 
 **I or the AI made a wrong change to the memory. Can I get the old notes back?** Yes, with **Memory version history** (on by default): in **Open memory**, select the project, then **History**. Select the version before the change to see what comes back, then **Restore**.
 
 **Can I share the project memory with my team or another agent tool?** Yes, with **Export memory to AGENTS.md** (on by default): in **Open memory**, select the project, then **Export to AGENTS.md**. Check the diff, then **Write AGENTS.md**, and commit the file.
 
-**Can the AI suggest what to keep from a long chat?** Yes, with **Suggest memory notes from a chat** (on by default, while **Project memory** is on): click **Suggest for memory** in the chat header, then **Accept** the notes worth keeping.
+**Can the AI suggest what to keep from a long chat?** **Automatic memory suggestions** Off by default. Enable this in Settings → Composer Plus with project memory on. After a completed turn, review suggestions in the active chat. Only accepted notes are saved with a source link. Each suggestion shows why; **Accept** saves it with a link to the chat and the message it came from, **Reject** drops it.
 
 **Can I see all my chats as a kanban board and start new ones from it?** Yes, with **Task board** (on by default): open it in the left sidebar. Each chat is a card in **Doing**, **Review** (it waits for you) or **Done**. **New task** opens dsh's new chat in the project, and the board comes back when your first message goes; click **Answer** on an orange card to answer it without opening the chat. **Clear all** in **Done** asks first and takes the finished cards that you read off the board; **Undo** and **Removed (N)** bring them back, and the chats stay in dsh.
 
@@ -345,7 +383,9 @@ The known limits of each feature are on a separate page: [Limits](https://github
 
 **How do I give the agent a password or a token without writing it in the chat?** With **Secret input** (on by default): ask the agent to use `request_secret`, or wait until it asks. Type the value in the card on the tool's row and click **Save**. The agent gets only the path of a file that holds the value, and the file is deleted when the turn ends. A subagent, or a chat that works on a task that Damon started or gave it, gets no card: the agent reports the needed secret to its parent agent, which asks you, or to Damon, who asks you.
 
-**How do I answer one part of a long answer?** Select that part, right-click it and choose **Quote** (**Quote in reply**, on by default). The part goes into the composer as a `> …` quote, and you write your reply below it.
+**How do I quote a whole message or just a passage?** **Quote in reply** Use the quote button below your message or a finished AI answer to insert its full text at the caret. For a passage, select it and click Quote or right-click for Copy or Quote.
+
+**Why does the wheel scroll instead of zooming?** Scroll over a long list to see more cards. Scroll over the background or use + and − to zoom.
 
 **How do I show the agent the exact lines of a file?** Open the file in the right sidebar (**Workspace files**), select the lines and click **Quote** above the selection (**Quote from file preview**, on by default). The composer gets the path and the line numbers (for example `src/login.js:2-3`) and the lines as a code block; write your question below them.
 
@@ -365,7 +405,7 @@ The known limits of each feature are on a separate page: [Limits](https://github
 
 **How do I copy a project's folder path in dsh?** Right-click the project in the sidebar → **Copy path**.
 
-**How do I keep a project at the top of the dsh sidebar?** Right-click the project in the sidebar → **Pin project**. Every pinned project shows above every unpinned project and group (in **Workspace Tree** a pinned project inside a group also stays first inside its group, and its copy at the top carries the group name). **Unpin project** puts it back in its place.
+**How do I keep a project at the top of the dsh sidebar?** Right-click the project in the sidebar → **Pin project**. Every pinned project shows above every unpinned project and group (in **Workspace Tree** a pinned project inside a group also stays first inside its group, and its copy at the top carries the group name). **Unpin project** puts it back in its place. On dsh 0.2.0 and 0.2.1, right-click or press Shift+F10 for the Composer Plus menu. From 0.2.2, use dsh’s own project menu (also available via …). With **Assistant status panel** enabled, the top copy also has a button for the project’s conversations.
 
 **How do I collapse all projects in the dsh sidebar at once?** Click the collapse button next to the view options (sliders icon). It shows while at least one project is open.
 

@@ -277,6 +277,23 @@ This project enhances the original codebase with several powerful new features:
     - Set the endpoint URL in `.env` as `llm_api_url` (e.g. `http://localhost:8000/v1`)
     - Examples: any model name served by your endpoint; if the endpoint doesn't require an API key, `llm_api_key` can be set to any placeholder value
 
+    **[Cheaper Inference](https://cheaperinference.com/docs)**
+
+    In `config/app_config.py`, select the OpenAI-compatible provider and a model available to your account.
+
+    ```python
+    LLM_MODEL_TYPE = "openai_compatible"
+    EASY_APPLY_MODEL = "claude-opus-4.6"
+    APPLY_AGENT_MODEL = "claude-opus-4.6"
+    ```
+
+    In `.env`, set the endpoint and replace the placeholder with your Cheaper Inference key.
+
+    ```dotenv
+    llm_api_url=https://api.cheaperinference.com/v1
+    llm_api_key=your_cheaper_inference_key
+    ```
+
     Notes:
     - Recommended models: gemini + gemini-3.1-flash-lite or openai + gpt-5-mini - both are fast, clever and cheap (gemini models can be even free!)
     - Provide your API key in `.env` as `llm_api_key`. Optionally set `llm_proxy`.

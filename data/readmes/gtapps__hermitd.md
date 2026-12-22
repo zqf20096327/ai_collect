@@ -2,7 +2,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-orange.svg" alt="Claude Code Plugin" /></a>
-  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.64-green.svg" alt="Version 1.4.64" /></a>
+  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.66-green.svg" alt="Version 1.4.66" /></a>
   <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gtapps/hermitd/_gh_traffic_stats/.github/badges/clones.json" alt="Downloads" />
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" />
   <a href="https://discord.gg/54sJqAxhUh"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Join" /></a>
@@ -39,7 +39,7 @@ Make it yours: change its [prompt](plugins/hermitd/docs/how-to-use.md#replacing-
 <details open>
 <summary>Already run Claude Code? Install the plugin</summary>
 
-With Claude Code 2.1.337+ and Bun 1.5.0+ installed:
+With Claude Code 2.1.354+ and Bun 1.5.0+ installed:
 
 > Check `claude --version` against [the plugin manifest](plugins/hermitd/.claude-plugin/plugin.json) before installing. Use the minimum in `engines.claude-code` if it differs from the version above.
 
@@ -142,7 +142,7 @@ Moving from OpenClaw, Hermes, or any other agent? Run this in Claude Code from y
 
 ## Build your own agent
 
-Add [skills, plugins, hooks, MCP servers](plugins/hermitd/docs/build-your-agent.md), [routines](plugins/hermitd/docs/routine-authoring.md), and [chat commands and mods](plugins/hermitd/docs/how-to-use.md#your-own-chat-commands). The [extension contract](plugins/hermitd/docs/extension-contract.md) lists every extension point.
+Add [skills, plugins, hooks, MCP servers](plugins/hermitd/docs/build-your-agent.md), [routines](plugins/hermitd/docs/routine-authoring.md), [chat commands](plugins/hermitd/docs/how-to-use.md#your-own-chat-commands) and [mods](plugins/hermitd/docs/mods.md). The [extension contract](plugins/hermitd/docs/extension-contract.md) lists every extension point.
 
 - **[Evals](plugins/hermitd/docs/agent-evals.md):** Assess your agent's behavior across scenarios with its own prompt, skills, hooks and simulated chat.
 - **Config:** `config.json` keeps only the settings you changed; defaults ship with the plugin.
@@ -324,7 +324,7 @@ See [budgets](plugins/hermitd/docs/config-reference.md#budget) and [routine sche
 - **Start independent sessions from the Claude app.** Type [`/hermitd:rc-gate start`](plugins/hermitd/docs/remote-endpoint.md#operator-only-spawn-gate) yourself after an interactive Claude.ai login on the machine. Each new session gets its own Git worktree. This optional gate is separate from reaching your running agent.
 - **Delegate across projects.** [`/spawn-session`](plugins/hermitd/skills/spawn-session/SKILL.md) starts a Claude Code helper in a Git project. Choose a folder, model, and effort. Local helpers use worktree isolation by default. Pass `--worktree` to create one at launch. You can also send a helper to a [remote-controlled machine](https://code.claude.com/docs/en/remote-control) or run one locally under another configured Claude account.
 - **Get results and follow up.** Helpers report back in the task conversation, or give you a summary with the full report on request in the terminal and reply-only channels. Continue related work with the same helper. Use `!model` or `!effort` in its thread to switch it. Ask the agent to watch another local Claude Code session and tell you when it goes idle. [Session watching](plugins/hermitd/skills/watch/SKILL.md)
-- **Steer from chat.** Operators can use `!pause`, `!resume`, `!snooze`, `!model`, `!effort`, `!advisor`, `!compact`, `!clear`, `!doctor` (or `!checkup`), `!permission-mode`, `!mcp reconnect|enable|disable <server>`, `!reload-plugins`, and `!context`. Use [`/when-done-switch-to`](plugins/hermitd/skills/when-done-switch-to/SKILL.md) to switch model or effort after the current turn. [Who can use controls](plugins/hermitd/docs/access-model.md#control-commands)
+- **Steer from chat.** Operators can use `!pause`, `!resume`, `!snooze`, `!cancel`, `!model`, `!effort`, `!advisor`, `!compact`, `!clear`, `!doctor` (or `!checkup`), `!permission-mode`, `!mcp reconnect|enable|disable <server>`, `!reload-plugins`, and `!context`. Use [`/when-done-switch-to`](plugins/hermitd/skills/when-done-switch-to/SKILL.md) to switch model or effort after the current turn. [Who can use controls](plugins/hermitd/docs/access-model.md#control-commands)
 
 ## Extensions
 

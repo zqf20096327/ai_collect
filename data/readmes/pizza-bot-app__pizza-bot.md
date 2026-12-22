@@ -117,6 +117,7 @@ configuration persists only environment-variable references.
 | Atlara | `atlara` | — |
 | Cheaper Inference | `cheaperinference` | — |
 | Google Gemini | `google` | Auto-detects AI Studio vs Vertex AI Express from the key. Optional Vertex AI project ID and location (or `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION`); leave the project blank for an AI Studio key. |
+| Hopscotch | `hopscotch` | Model ids are pinned `provider/model`, such as `hopscotch:z-ai/glm-5.3`. |
 | Infer | `infer` | Model ids end in a route: `:low-cost`, `:balanced`, `:stable` or `:official`. |
 | LiteLLM | `litellm` | Proxy URL (default `http://localhost:4000/v1`); a key only if the proxy has a master key. |
 | LLMTR | `llmtr` | — |
@@ -126,6 +127,7 @@ configuration persists only environment-variable references.
 | OpenRouter | `openrouter` | — |
 | Opper | `opper` | — |
 | Requesty | `requesty` | Optional base URL, such as `https://router.eu.requesty.ai/v1` for the EU. |
+| Scrokroad | `scrokroad` | — |
 | TrustedRouter | `trustedrouter` | Privacy presets such as `trustedrouter/zdr`, or `{"min_privacy": 2}` in **Advanced request JSON**. |
 | UberLLM | `uberllm` | — |
 

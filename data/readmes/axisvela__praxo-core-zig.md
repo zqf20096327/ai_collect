@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-zig` |
 | Registry | Source |
 | Build | Source build (see README) |
-| Current version | `0.17.0` |
+| Current version | `0.19.0` |
 | Registry publication | not published |
-| Publication status | source-only; source tag zig/v0.17.0 |
-| Canonical source tag | [`zig/v0.17.0`](https://github.com/axisvela/praxo-core/tree/zig/v0.17.0) |
+| Publication status | source-only; source tag zig/v0.19.0 |
+| Canonical source tag | [`zig/v0.19.0`](https://github.com/axisvela/praxo-core/tree/zig/v0.19.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/zig/ |
@@ -42,7 +42,7 @@ No published package is available. Follow the source build instructions in [`lan
 | Gemini model | native | `gemini.Adapter`; injectable transport; `generateStream` reassembles Gemini SSE |
 | MCP client | native | `mcp.Client`; stdio and curl-backed `HttpTransport` for Streamable HTTP 2025-03-26 |
 | Harmovela sink | native | `harmovela` |
-| OpenTelemetry sink | native (transport seam) | `otel.Sink`; caller supplies OTLP/HTTP transport |
+| OpenTelemetry sink | native (transport seam) | `otel.Sink` and `otel.Metrics`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native (synchronous seam) | `delegation.subagentRun`; no asynchronous manager |
 | Retriever | native | `retriever.Document`, `retriever.Retriever`, `retriever.retrieveDocuments` |
 

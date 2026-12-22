@@ -13,9 +13,39 @@ magpie plugin add ./opencode-kunrouter-auth
 
 或直接 `magpie plugin add https://github.com/MY-Final/opencode-kunrouter-auth`。
 
+## 在 OpenCode 里用
+
+OpenCode 只提供供应商登录、动态拉取模型和请求转发；钱包、订阅额度、签到、额度卡按钮和选项面板是 Magpie 的功能，OpenCode 里不显示。
+
+安装插件（全局）：
+
+```sh
+opencode plugin opencode-kunrouter-auth -g
+```
+
+也可以手动在 `~/.config/opencode/opencode.json` 的 `plugin` 列表里加 `"opencode-kunrouter-auth@latest"`，然后重启 OpenCode。
+
+登录：
+
+```sh
+opencode auth login
+```
+
+选择 KunRouter，再选浏览器登录或「手动填写 / 更换访问令牌 + API 密钥」。浏览器登录会在本机打开授权页，完成后自动保存凭据；回调打不开（远程服务器、Docker）时改用手动方式，访问令牌在后台「个人设置 → 安全设置」生成，`sk-` API 密钥在后台「令牌」页新建。OpenCode 的凭据存在自己的 `auth.json`，与 Magpie 分开，需要单独登录一次。
+
+查看模型并选择：
+
+```sh
+opencode models kunrouter
+```
+
+在 OpenCode 里用 `/models` 选 `KunRouter / ...`，或直接指定 `-m kunrouter/gpt-6.3-astra`。也可以在 `opencode.json` 里写 `"model": "kunrouter/gpt-6.3-astra"`。
+
+OpenCode 里没有 `input.magpie`，选项按默认值读取：请求默认走直连域名；需要换站点或 API 地址时设置环境变量 `KUNROUTER_SITE` / `KUNROUTER_API`。
+
 ## 登录
 
-- **浏览器授权（推荐）**：打开 KunRouter 授权页，登录、选分组、确认授权，浏览器自动跳回本机一次性回调。插件拿不到账号密码，用 PKCE + 随机 `state` + loopback 回调，令牌不进跳转 URL。
+- **浏览器授权（推荐）**：打开 KunRouter 授权页，登录、选分组、确认授权，浏览器自动跳回本机一次性回调。插件拿不到账号密码，用 PKCE + 随机 `state` + loopback 回调，令牌不进跳转 URL。Magpie 跑在 Docker 或远程宿主上时，浏览器跳回的 `127.0.0.1` 地址打不开属于正常现象，把浏览器地址栏里完整的回调地址复制粘贴回 Magpie 的登录框即可完成登录。
 - **没有账号**：登录页的「注册并领取鸡蛋」入口会打开注册页并自动填入活动邀请码。邀请码不可用（禁用 / 过期 / 名额满）时入口自动隐藏；换活动用环境变量 `KUNROUTER_INVITE_CODE` 覆盖，不用改代码发版。
 - **手动填写 / 更换访问令牌 + API 密钥**：授权服务不可用时的兜底，也是换 Key 的入口。访问令牌读余额和签到，`sk-` 密钥请求模型；只填访问令牌也能登录，但**不能调用模型**（会直接提示补一把 `sk-`）。
 
@@ -46,7 +76,7 @@ magpie plugin login kunrouter
 
 ## 选项
 
-`package.json` 的 `engines.magpie` 写明本插件要 Magpie `>=0.1.4085`（多协议端点从这一版起被宿主认）；更老的 Magpie 的更新会留在旧版本，不会装上跑不动的版本。
+`package.json` 的 `engines.magpie` 写明本插件要 Magpie `>=0.1.4085`（多协议端点从这一版起被宿主认）；更老的 Magpie 的更新会留在旧版本，不会装上跑不动的版本。钱包自有文案、用量类型、卡片按钮多语言和账号锁按新宿主字段发送，旧宿主忽略未知字段或走原流程。
 
 | 选项 | 默认 | 干什么 |
 | --- | --- | --- |
@@ -60,13 +90,15 @@ magpie plugin login kunrouter
 - **打开控制台**：在浏览器里打开 `https://wcnmb.si/console`，用来登录、充值或新建 Key。插件只打开 `https:` 页面；
 - **重新签发密钥**（只有浏览器授权的账号有）：先问一句确认，然后把本机这把 Key 换掉、写回 Magpie；正在用旧 Key 的其他程序要重新填。手工填的账号没有这个按钮。
 
-四个选项都带英文、繁體中文、日文、德文；标签跟着窗口语言走。
+按钮名、确认语和操作结果跟随窗口语言，带中文、英文、繁體中文、日文、德文、韩文；老版本 Magpie 只读中文的 plain 字段。
 
-改完选项要重载插件，`config` 里的供应商地址才会跟着变。
+四个选项的标签、描述和确认语都带中文、英文、繁體中文、日文、德文、韩文；标签跟着窗口语言走。
+
+`registration_entry`、`period_window`、`detect_protocols` 等选项在下一次读取时生效，不用重启宿主；`config` 里的供应商地址由宿主启动时生成，改 `direct_api` 后如需更新该字段可重载插件。
 
 ## 显示什么
 
-- **钱包**：`/api/user/self` 的 `quota`，按 `/api/status` 的 `quota_per_unit` 换算，单位跟随站点币种（本站 🥚）。用户级 `used_quota` 不再标成钱包专属消费。
+- **钱包**：`/api/user/self` 的 `quota`，按 `/api/status` 的 `quota_per_unit` 换算，单位跟随站点币种（本站 🥚）。用户级 `used_quota` 不再标成钱包专属消费。钱包窗口带 `balanceText`，卡片按插件自己的金额文字显示；用量类型在有有效订阅时为 `subscription`，只有钱包或只填了 `sk-` 时为 `balance`。
 - **订阅额度**：`/api/subscription/self` 里的套餐总额、已用、剩余和到期时间；Lite 等套餐的日/周/月滚动窗口也会分别显示为进度条。
 - **计费优先级**：非默认优先级会跟在顶部套餐名后，不再单独占一行。
 - **分组**：优先按已知 Key ID 读取，否则分页按遮罩匹配；读不到退回标注的授权快照或账号默认组。
@@ -78,7 +110,7 @@ magpie plugin login kunrouter
 
 路由按站点的 `billing_preference` 选择钱包或可用订阅：同一订阅的窗口同时约束，多个订阅择可用者。“仅订阅”不被零钱包阻断，“仅钱包”不受订阅窗口限制；订阅优先时，只要存在禁止钱包兜底的有效套餐，就遵循该限制。其余额度作为明细展示，不参与宿主的 AND 判断。
 
-模型发现返回完整能力信息，Codex 可据此显示推理强度选择。优先使用接口的 `supported_reasoning_levels` / `reasoning_levels`；接口没给档位时，GPT-5.6 起的 Sol / Astra / Terra / Luna 和 GPT-6 系列按 Codex 自己的目录给 `low`、`medium`、`high`、`xhigh`、`max`（GPT-5.5 及更早停在 `xhigh`），其余 GPT 模型用前四档；接口明确声明不支持推理时不提供档位。Codex 的 **Ultra** 不是 API 的档位（上游收到 `ultra` 直接报错，本站实测 502），由 Magpie 自己给这些家族在 `max` 之上加上、发出时仍按 `max`，所以这里不列。实际支持范围仍由上游决定。
+模型发现返回完整能力信息，Codex 可据此显示推理强度选择。优先使用接口的 `supported_reasoning_levels` / `reasoning_levels`；接口没给档位时，GPT-5.6 起的 Sol / Astra / Terra / Luna 和 GPT-6 系列按 Codex 自己的目录给 `low`、`medium`、`high`、`xhigh`、`max`，GPT-6.3 Astra 及之后的 Astra 模型再带 Codex 的 `persistent`（持续模式）档位（GPT-5.5 及更早停在 `xhigh`），其余 GPT 模型用前四档；接口明确声明不支持推理时不提供档位。Codex 的 **Ultra** 不是 API 的档位（上游收到 `ultra` 直接报错，本站实测 502），由 Magpie 自己给这些家族在 `max` 之上加上、发出时仍按 `max`，所以这里不列。持续模式由最新 Magpie 在 Codex 目录里补上 Persistent 档位、24 小时预算和 `clock` 工具，Codex 发出的 `reasoning.effort: "disabled"` 与持续模式指令、工具由插件原样转发到 KunRouter；需要上游 Responses 线路能接收持续模式请求（Codex/ChatGPT 后端渠道可接收），并更新 Magpie 与 Codex CLI/桌面端。实际支持范围仍由上游决定。
 
 每次宿主调用模型发现都会重新请求列表，并遵循「走直连域名」选项。Magpie 可能先显示持久缓存，何时再次调用发现由宿主控制；插件自身无法保证每次打开供应商面板都立即刷新。需要立即更新时使用「重新获取模型」。
 
@@ -90,27 +122,44 @@ magpie plugin login kunrouter
 
 ## 域名
 
-- `https://wcnmb.si`、`https://wcnmb.fun`、`https://kuncode.120403.xyz` —— 三个可用的控制台与授权入口。
+- `https://wcnmb.si`、`https://wcnmb.fun`、`https://kuncode.120403.xyz` —— 三个可用的控制台与授权入口；`wcnmb.fun` 预计 2027-01-15 到期，`kuncode.120403.xyz` 预计 9 年后到期（约 2035 年），默认推荐 `wcnmb.si`。
 - `https://wcnmb.si/api` —— 插件默认的控制台和管理接口。
 - `https://direct.wcnmb.fun/v1`、`https://direct.wcnmb.si/v1` —— 模型 API 直连端点，不提供登录页。
 
 登录时会直接显示三个浏览器入口，用户不用猜当前控制台对应哪个域名：
 
-- `浏览器登录（推荐） · wcnmb.fun`
-- `浏览器登录 · wcnmb.si`
-- `浏览器登录 · kuncode.120403.xyz`
+- `浏览器登录（推荐） · wcnmb.si`
+- `浏览器登录 · wcnmb.fun`
+- `浏览器登录 · kuncode.120403.xyz`（预计 9 年后到期，约 2035 年）
 
-不设置环境变量时，`wcnmb.fun` 排在第一位，即使服务端 `ServerAddress` 当前配置为 `https://kuncode.120403.xyz`。本地回调始终是 `http://127.0.0.1:随机端口/callback`，不会使用任何公网域名。
+不设置环境变量时，`wcnmb.si` 排在第一位并标为推荐，即使服务端 `ServerAddress` 当前配置为 `https://kuncode.120403.xyz`。本地回调始终是 `http://127.0.0.1:随机端口/callback`，不会使用任何公网域名。
 
 `KUNROUTER_AUTH_ORIGIN` 可以调整哪个入口排在第一位；另外两个入口仍会保留：
 
 ```sh
-KUNROUTER_AUTH_ORIGIN=https://wcnmb.si magpie plugin login kunrouter
+KUNROUTER_AUTH_ORIGIN=https://wcnmb.fun magpie plugin login kunrouter
 ```
 
 插件会保留服务端签发的 `flow`，只把 `/desktop/authorize` 的域名换为用户选中的入口。该配置只接受上述三个纯 HTTPS 源地址之一；`direct.*` 不会作为授权入口。一次授权只使用一个固定域名，不在域名间轮询或中途切换，避免 Cookie、Passkey 和登录态不一致。
 
 直连域名网络层挂了会自动回退一次主站 `/v1`。三个公网控制台需要保持同一套登录会话和授权前端；Passkey 站点范围由服务端的 `passkey_rp_ids` 管理。
+
+## Docker 直连回调
+
+容器里的 `127.0.0.1` 是容器自己，浏览器授权完成后跳回的 `http://127.0.0.1:<端口>/callback` 默认到不了容器。两种直接回调方式：
+
+1. Linux 可用 `--network host` / `network_mode: host`，容器与宿主机共用回环，不用设置下面的变量。
+2. 固定回调端口并映射到宿主机回环：
+
+```yaml
+environment:
+  KUNROUTER_AUTH_BIND: 0.0.0.0
+  KUNROUTER_AUTH_PORT: "53682"
+ports:
+  - "127.0.0.1:53682:53682"
+```
+
+`KUNROUTER_AUTH_PORT` 必须是 1024–65535 的整数，且容器和宿主机都没有被占用；端口只映射到宿主机 `127.0.0.1`，不要暴露到公网。不配置时仍使用随机端口；浏览器打不开最终地址时，把地址栏完整地址粘贴回 Magpie 也能完成登录。
 
 ## 本地联调
 

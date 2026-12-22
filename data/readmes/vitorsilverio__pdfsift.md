@@ -4,7 +4,7 @@
 
 **PDF → structured Markdown, built for LLM agents.** Headings, paragraphs, lists and tables in reading order, with running headers, footers and line-end hyphens removed. Plain heuristics over what the PDF already contains: no AI model, no OCR, no network.
 
-> **Status: stable (1.3.0).** The output format is frozen ([docs/usage.md](docs/usage.md)); it changes only in a major version. Text, headings, lists, tables, images, emphasis, links, footnotes and block quotes work well on the test corpus; `info`, `toc`, `--json` and an MCP server make it easy for agents to read only what they need (see [Limitations](#limitations) and the [changelog](CHANGELOG.md)).
+> **Status: stable (1.4.0).** The output format is frozen ([docs/usage.md](docs/usage.md)); it changes only in a major version. Text, headings, lists, tables, images, emphasis, links, footnotes and block quotes work well on the test corpus; `info`, `toc`, `--json` and an MCP server make it easy for agents to read only what they need (see [Limitations](#limitations) and the [changelog](CHANGELOG.md)).
 
 ```console
 $ pdfsift chrome.pdf          # two-column test document (in Portuguese)
@@ -140,9 +140,10 @@ Methodology and per-document results (in Portuguese): [text](docs/achados/011-pr
 
 ## Safety
 
-- No network access, ever. pdfsift reads the input PDF and writes only to stdout or the `-o` path.
+- No network access, ever. pdfsift reads the input PDF and writes only to stdout or the `-o` path, plus the extracted images (none with `--no-images`).
 - Parsing is done by PDFium, the engine Chrome uses on untrusted web content; pdfsift's own code is written to skip or reject malformed data rather than crash and is fuzzed with mutated and hand-made hostile PDFs (cyclic outlines, self-drawing forms, absurd page boxes). A PDF that stalls the PDF engine is stopped after 60 s without progress on a page, with an error (`PDFSIFT_STALL_SECS` changes the limit, 0 turns it off).
 - Release binaries come with SHA-256 checksums and GitHub build attestations (`gh attestation verify <file> --repo vitorsilverio/pdfsift`).
+- How to check these claims yourself (source greps, the one library pdfsift loads, what the MCP server can read and write, release verification) and how to report a vulnerability: [SECURITY.md](SECURITY.md). It also explains why a scanner flagged 1.3.0 in the MCP Registry: an evaluation script that lived only in the git repository, never in the program or packages, and is gone since 1.4.0.
 
 ## Development
 

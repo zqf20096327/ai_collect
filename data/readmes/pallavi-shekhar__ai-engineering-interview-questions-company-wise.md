@@ -916,7 +916,7 @@
 #### RAG and Retrieval
 
 - For a long-context assistant, when is a 1M-token context window the right tool, and when should you use retrieval instead?
-  - Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms)
+  - Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms) and [RAG vs CAG](https://outcomeschool.com/blog/rag-vs-cag)
 
 #### Fine-Tuning, Post-Training and Alignment
 
@@ -1240,5 +1240,4 @@
 - Here's a CUDA kernel that's 10x slower than expected. Without running it, what are the usual suspects, and how do you confirm each?
   - Answer: [How does a GPU work for Deep Learning?](https://outcomeschool.com/blog/how-does-a-gpu-work-for-deep-learning) and [How do CUDA Kernels work?](https://outcomeschool.com/blog/how-do-cuda-kernels-work)
 - Implement the block manager for a paged KV cache: allocate, append, free, and copy-on-write prefix sharing.
-  - Answer: [Paged Attention in LLMs](https://outcomeschool.com/blog/paged-attention-in-llms)
-- A model runs fine in FP32 but p
+  - Answer: [Paged Attention in LLMs](https://outcomeschool.com/blo

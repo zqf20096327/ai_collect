@@ -81,6 +81,8 @@
 </p>
 
 ## 📰 News
+- **2026-12-21** 📊 **Web UI improvements across research and trading.** Improved backtest reports, interactive charts, strategy comparisons, paper trading, portfolio management and settings. Charts preserve zoom when switching indicators, long backtests show the full equity curve period, and financial data displays with greater precision. Also fixed chat session handling, CLI error reporting and backend startup overhead.
+
 - **2026-12-20** 🎨 **Web redesign — a new home page, sidebar and chat interface.** Start a research question in the centered message box, try a sample prompt, or find a past conversation in the collapsible sidebar. You can switch models mid-chat without changing your default. Direct links respect your saved language, charts update when you switch languages, and your time zone preference stays in sync across tabs. Token usage tables in backtest reports are easier to read on phones.
 
 - **2026-12-19** 🚀 **[v0.1.21](https://github.com/HKUDS/Vibe-Trading/releases/tag/v0.1.21) — A rebuilt research and trading engine.** `pip install -U vibe-trading-ai==0.1.21`
@@ -723,8 +725,4 @@ Thank you for the reports, reproductions and fixes behind this release.
 - @lorenzozanee — dragon-tiger seat reports and lockup expiry data restored (#1512/#1513), malformed Robinhood buying power rejected (#1526), broker-only MT5 symbols resolved in `search_symbol` (#1597), hash-only traces and citations on run cards (#1612), expired Copilot CLI tokens refreshed (#1619), and Telegram polling ownership documented (#1583)
 - @chiww — the Stooq warning naming the override variable the config layer reads (#1402), A-shares routed by market for sources without a dedicated branch (#1431), the declared interval checked against the served bars before annualising (#1432), and `_NO_NETWORK_FALLBACK_SOURCES` honoured for per-symbol gaps (#1441)
 - @as950118 — three Korean broker connectors: KIS with separate paper and live hosts (#1407), Upbit capped at paper plus read-only (#1408), and read-only Toss Securities (#1409)
-- @0xouzm — SDM decay metrics that treat NaN and infinite bench results as missing (#1447)
-- @alanwilhelm — synchronized cold loader-registry initialization, so concurrent first lookups no longer see an empty registry (#1405)
-- @modelpath-dev — the description-driven strategy-store adaptation substrate (#1391)
-- @sambazhu — the Gildata A-share OHLCV loader over its raw-api MCP endpoint (#1474)
-- @tingkk — broker-neutral SDK diagnostics acro
+- @0xouzm — SDM de

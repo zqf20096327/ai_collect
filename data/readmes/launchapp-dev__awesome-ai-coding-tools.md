@@ -116,6 +116,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [Agent Coordinator](https://github.com/alanhoff/agent-coordinator) 🟢 — Per-user Codex skill for bounded work graphs, revisioned local state, and reconciliation before retry, using optional specialist agents or the same node lifecycle inline.
 - [AgentBridge](https://github.com/raysonmeng/agent-bridge) 🟢 🆓 — Local CLI that keeps Claude Code and Codex as live peers in one session for mid-turn review and quota-boundary handoff.
 - [Agentlas OS](https://github.com/agentlas-ai/Agentlas-OS) 🟢 🏠 — Apache-2.0 local-first environment for building portable coding-agent teams and routing them across supported hosts with MCP/A2A and verification gates.
+- [Alook](https://github.com/alookai/alook) 🟢 🆓 🏠 — Open-source (Apache-2.0) collaborative workspace that connects local coding agents such as Claude Code, Codex, and OpenCode across machines into shared team channels with persistent memory and task marks.
 - [Althar](https://github.com/AltharIDE/althar) 🟢 — Desktop ADE that turns requests into tasks, assigns coding agents, and has another model review the changes.
 - [Aura](https://github.com/Naridon-Inc/aura) 🟢 — Open-source VCS layer for reviewing AI-agent code changes with semantic diffs and provenance.
 - [AUTOMATER.ai](https://automater.ai) 🆓 💰 — Tray app for Windows, macOS and Linux that keeps track of every AI coding agent you run, with a searchable library of past sessions, a flag when an agent is waiting on you, and usage across 9 providers in one panel.
@@ -167,6 +168,7 @@ Tools that review pull requests, suggest improvements, or gate merges.
 - [Ellipsis](https://www.ellipsis.dev/) 💰 🆓 — Managed agent platform that runs Claude Code, Codex and Gemini agents in the cloud from config files in your repo, with a free tier.
 - [Diamond by Graphite](https://graphite.com/features/ai-reviews) 💰 — PR review built into Graphite's stack.
 - [Kodus](https://kodus.io/) 🟢 🆓 💰 🏠 — Open-source AI code review platform that reviews pull requests with repository context, custom rules, BYOK, and self-hosting support.
+- [SuperDiffs](https://www.superdiffs.com/) 💰 🆓 — GitHub App that reviews pull requests and comments only when it can name how the code fails, after a second AI pass checks each finding against the code.
 
 ## Testing & QA
 
@@ -202,6 +204,7 @@ Prompt-to-app tools — for prototyping or full apps.
 - [Greta.sh](https://greta.sh/) 🆓 💰 — Prompt-to-app builder that generates a full-stack web app with user accounts, a database and file uploads, with one-click deploy to a custom domain.
 - [Lovable](https://lovable.dev/) 💰 🆓 — End-to-end app generator with deploy.
 - [Replit Agent](https://replit.com/) 💰 — In-browser app generation + hosting.
+- [Seele AI](https://www.seeles.ai/) 💰 🆓 — Browser game builder that generates code and assets from prompts and lets developers playtest changes in place.
 - [Tempo](https://www.tempo.new/) 💰 — Visual + AI React app builder.
 - [ThreeNative Studio](https://threenative.com/studio/) 💰 — Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.
 - [WeInc](https://we.inc/) 💰 🆓 — Prompt-to-site builder for websites, stores and web apps; edit by chat or point-and-click, publish to your own domain, white-label for agencies.
@@ -212,6 +215,7 @@ Prompt-to-app tools — for prototyping or full apps.
 For when you want to own the stack.
 
 - [A7s Builder](https://github.com/A7s-AI/a7s-builder) 🟢 🏠 — MIT-licensed agent-driven full-stack app starter for Codex, Claude Code, and compatible coding agents that generates and deploys TanStack Start apps onto your own Cloudflare account (Workers, D1, R2, and `cf` CLI) with built-in billing, i18n, and an admin console.
+- [ai-panel](https://github.com/ai-dashboad/ai-panel) 🟢 🏠 — MIT-licensed self-hosted AI API gateway and token relay in Go and React, with OpenAI and Anthropic compatibility for coding tools, key-pool failover, rate limits, and prepaid usage billing.
 - [AndCode](https://github.com/yuga-hashimoto/and-code) 🟢 🏠 — Native Android client for OpenCode, Claude Code, OpenAI Codex, and Google Antigravity that runs coding agents on-device in an embedded Linux sandbox or connects to remote servers with full workspace, diff, git, and terminal support.
 - [Codex Quota Overlay](https://github.com/cpys/codex-quota-overlay) 🟢 — Independent Codex Desktop overlay that keeps current quota and reset timing visible, with a local Quota Center for pace and history; not affiliated with OpenAI.
 - [Continue](https://github.com/continuedev/continue) 🟢 🏠 — Self-hostable IDE assistant.
@@ -232,6 +236,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [Aident Loadout](https://aident.ai) 🆓 — Remote MCP that connects Codex, Claude Code, Cursor and ChatGPT to 1,000+ apps and 400+ Skills through one setup.
 - [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) — Curated MCP server directory.
 - [CallMeMCP](https://github.com/radres/call-me) 🟢 💰 — Hosted MCP server that lets a coding agent ring the developer's iPhone, ask a question aloud and get the spoken answer back as text; the iPhone app needs a paid subscription.
+- [Cape](https://cape.so/) 🆓 💰 — Mac design canvas with an MCP server that lets coding agents inspect and edit HTML and CSS frames alongside the designer.
 - [ClickHouse Loom](https://github.com/ClickHouse/loom) 🟢 🏠 — Self-hosted MCP server for coding-agent memory linked to code: a lesson follows a renamed symbol and is flagged when that code changes, next to a code index and document search.
 - [FastMCP](https://github.com/PrefectHQ/fastmcp) 🟢 — Pythonic MCP server framework.
 - [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server) 🟢 🆓 💰 — MCP server that lets coding agents search the web and scrape docs pages to Markdown, with a hosted endpoint that works without an API key.
@@ -243,6 +248,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) 🆓 — Hosted MCP server and agent plugin (Claude Code, Codex, Gemini CLI) that lets coding agents check npm packages for malware, known vulnerabilities, maintainer changes and install scripts before installing them, with no API key.
 - [Official MCP servers](https://github.com/modelcontextprotocol/servers) 🟢 — Reference implementations (filesystem, git, GitHub, Slack, etc).
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) 🟢 🆓 — Native macOS app whose built-in MCP server lets coding agents see and drive the Android Emulator and phones: screenshots and UI tree in dp, taps, logcat, dark mode, font scale, RTL.
+- [Seedream MCP](https://github.com/AceDataCloud/SeedreamMCP) 🟢 💰 — Splits a reference image into positioned PNG layers that coding agents can use as separate interface assets.
 - [Soloknuckle](https://github.com/z99wE/soloknuckle) 🟢 🆓 🏠 — Local MCP server and CLI hygiene gate for AI coding agents that checks secrets, forbidden patterns, risky shell commands, and lint/typecheck/test status.
 - [UCU](https://github.com/betoxf/universal-computer-use) 🟢 🆓 — Local macOS MCP server that lets Claude Code, OpenCode and other agents use desktop apps in the background without moving the pointer or taking focus.
 - [Zaru](https://myzaru.com/) 🆓 — Hosted MCP gateway that gives Claude Code, Cursor and other coding clients one endpoint for their tools.

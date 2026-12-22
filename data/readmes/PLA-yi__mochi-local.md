@@ -1,26 +1,125 @@
 <p align="center">
-  <img src="assets/creator-cover.png" width="100%" alt="Mochi Local · 一站式自媒体创作平台">
+  <img src="assets/hero-mark.svg" width="292" alt="Mochi Local">
 </p>
 
-<h1 align="center">Mochi Local · 一站式 AI 自媒体创作平台</h1>
-
-<p align="center">在 Mac 上聚合资讯、策划选题，把素材做成小红书图文、竖屏视频、微信公众号文章和 X 长文。</p>
+<p align="center">在 Mac 上查原文、写文章、做图文和短片。</p>
 
 <p align="center">
-  <a href="https://github.com/PLA-yi/mochi-local/releases/download/v0.1.0/Mochi-Local-0.1.0-mac-arm64.dmg"><img src="assets/download.png" width="224" alt="下载 Mochi Local v0.1.0 安装包"></a><br>
-  <b>v0.1.0</b>　·　Apple 芯片　·　macOS 13+　·　139 MB<br>
-  <a href="docs/installation.md">安装与校验</a>　·　<a href="docs/features.md">功能地图</a>　·　<a href="docs/bookshop.md">作品案例</a>　·　<a href="docs/validation.md">实测报告</a>　·　<a href="README.en.md">English</a>
+  <a href="docs/crawler.md"><picture><source media="(max-width: 600px)" width="408" srcset="assets/hero-crawler-small.svg"><img src="assets/hero-crawler.svg" width="49%" alt="爬虫 Harness · 找到原文，核对引文和出处"></picture></a>
+  <a href="docs/harness.md"><picture><source media="(max-width: 600px)" width="408" srcset="assets/hero-creative-small.svg"><img src="assets/hero-creative.svg" width="49%" alt="创作 Harness · 带着资料写稿，选中一页单独改"></picture></a>
 </p>
 
-> 这个版本使用本地签名，尚未经过 Apple 公证。请先阅读[安装说明](docs/installation.md)。应用源码未公开，安装请选择 DMG。
+<p align="center">
+  <a href="https://github.com/PLA-yi/mochi-local/releases/download/v0.2.0/Mochi-Local-0.2.0-mac-arm64.dmg"><img src="assets/desktop-zh.svg" width="140" alt="下载桌面版 · DMG · macOS 13+"></a>
+  <a href="https://github.com/PLA-yi/mochi-local/releases/download/v0.2.0/Mochi-Local-Web-0.2.0-mac-arm64.zip"><img src="assets/browser-zh.svg" width="140" alt="下载本地网页版 · ZIP · macOS 13.5+"></a>
+</p>
 
-## Mochi 怎么工作
+<p align="center">
+  Apple 芯片 · <a href="https://github.com/PLA-yi/mochi-local/releases/tag/v0.2.0">v0.2.0</a> · <a href="docs/installation.md">安装说明</a> · <a href="README.en.md">English</a>
+</p>
 
-[01　Agent Harness](#harness)　 /　 [02　记忆系统](#memory)　 /　 [03　爬虫架构](#crawler)　 /　 [04　系统总览](#system)
+---
+
+<a id="crawler"></a>
+
+## 爬虫 Harness
+
+从月球轨道拍下第一张地球照片的，真是阿波罗 8 号吗？
+
+- **1966 年 8 月 23 日**　[月球轨道器 1 号](https://science.nasa.gov/resource/first-lunar-earthrise-old-and-new/)首次从月球轨道拍下地球。
+- **1968 年 12 月 24 日**　[阿波罗 8 号](https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/)首次载人绕月。比尔·安德斯在飞船上拍下了彩色的《地出》。
+
+遇到这类具体问题，Mochi 会自己决定翻本地全文库还是顺着引用回读原文，也能换语种找反例。它会根据证据是否充分、搜索结果是否重复，决定继续补查还是停下来，把出处、原句和待查问题记进资料卡。
+
+开启模型分工后，轻量模型负责常规搜集。遇到会改变结论的分歧，Mochi 可以请主模型复核。
+
+> 我们故意给 1966 年的摘录配上了 1968 年的链接。Mochi 提示「对应原文的已读部分没有这句原话」。它只核对已读片段，漏读或概括走样仍要作者把关。
+
+[爬虫设计](docs/crawler.md) · [错引记录](examples/earthrise/checks.json) · [补读实测](docs/validation.md#一次来源抽样)
 
 <a id="harness"></a>
 
-### 01　Agent Harness · 从一句要求到可审阅的修改
+## 创作 Harness
+
+查回来的资料卡留在项目里，随时能核对原句和日期。「每页只讲一件事」这类长期偏好按需读取，「这次做三页」只管眼下这篇。
+
+> 第二页的开头改短一点，署名留着。
+
+选中第二页，把这句话发给 Mochi，就能单独预览改过的这一页。不满意，还可以撤销本轮记录的文件修改。
+
+<p align="center">
+  <a href="examples/earthrise/01.jpg"><img width="32%" src="examples/earthrise/01.jpg" alt="封面。地出，从月球轨道看地球，谁按下了第一次快门？"></a>
+  <a href="examples/earthrise/02.jpg"><img width="32%" src="examples/earthrise/02.jpg" alt="1966 年，月球轨道器 1 号拍下地球。"></a>
+  <a href="examples/earthrise/03.jpg"><img width="32%" src="examples/earthrise/03.jpg" alt="1968 年，阿波罗 8 号首次载人绕月。"></a>
+</p>
+
+这组《地出》的网址、摘录、文案和版式都由人提供，未调用外部模型，只跑了抓取、错引核对和导出。另一次改稿测试里，我们把 1966 年那句设为保留句，只写安德斯的短稿被标出 1 处遗漏。补回原句，检查通过。
+
+[创作工具](docs/harness.md) · [测试与影像署名](examples/earthrise/README.md) · [试做这组图](examples/earthrise/README.md#自己试一次)
+
+---
+
+## 地图和海鸟
+
+周六下午走进街角书店，本来只想买一本地图，出门时手里却多了一本讲海鸟的书。
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/PLA-yi/mochi-local/main/examples/bookshop/bookshop.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio-still.webp">
+      <img src="assets/studio-demo.webp" width="100%" alt="Mochi 剪辑台与书店短片预览。点击打开 12 秒有声原片。">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/PLA-yi/mochi-local/main/examples/bookshop/bookshop.mp4"><strong>有声原片 12 秒</strong></a> · <a href="docs/bookshop.md">制作手记</a> · <a href="docs/features.md">功能地图</a>
+</p>
+
+这件事是虚构的，我们拿它看同一条线索在不同载体里怎么换节奏。放进长文里，它是一段慢悠悠的开场。拆成四张小红书图文，得落成三个具体的逛店动作。剪进 12 秒竖屏短片，就只剩四个三秒镜头，多余的铺垫一句都放不下。
+
+<p align="center">
+  <a href="examples/bookshop/wechat.png"><img width="32%" src="assets/article-zh.webp" alt="阅读公众号长图"></a>
+  <a href="docs/bookshop.md#一组图文每页给一个动作"><img width="32%" src="assets/carousel-zh.webp" alt="查看四张小红书图文"></a>
+  <a href="https://raw.githubusercontent.com/PLA-yi/mochi-local/main/examples/bookshop/bookshop.mp4"><img width="32%" src="assets/film-zh.webp" alt="播放竖屏短片"></a>
+</p>
+
+<p align="center"><a href="examples/bookshop/article.md">读文字原稿</a> · <a href="examples/bookshop/">图文原图</a> · <a href="assets/timeline.png">看分镜</a></p>
+
+书店示例全部使用预先准备好的文案、动画和配乐，在 Mochi Local v0.1.0 里完成排版、渲染和导出。
+
+---
+
+## 从哪里开始
+
+- 手头只有问题或链接，先在[首页助手](assets/home.png)和[选题广场](assets/research.png)查出处。
+- 手里已经有稿子，直接进[长文编辑器](assets/writing.png)看公众号和 X 版式，或者去[画布](assets/cards.png)上[微调图文](assets/cards-tune.png)。
+- 带着截图或参考片来做视频，先整理[素材库](assets/materials.png)，再去[剪辑台](assets/book-preview.png)对字幕和配音。
+
+其余功能位置和实测情况整理在[功能地图](docs/features.md)与[版本实测](docs/validation.md)。
+
+## 下载与首次启动
+
+> **安装前请读**　两个版本均在 Mac 本地运行，作品与设置分开保存。安装包未经 Apple 公证，请先[核对来源与文件校验值](docs/installation.md)。升级前请备份作品并退出旧版。
+
+**[v0.2.0 新功能](https://github.com/PLA-yi/mochi-local/releases/tag/v0.2.0)**　用截图和旁白[制作产品宣传片](docs/features.md#做一支产品宣传片)。改一句台词，后面的镜头、声音和字幕会跟着调整。
+
+| 版本 | 适用系统 | 启动方式 | 校验 |
+| --- | --- | --- | --- |
+| [Mac 桌面版 · 148 MB](https://github.com/PLA-yi/mochi-local/releases/download/v0.2.0/Mochi-Local-0.2.0-mac-arm64.dmg) | Apple 芯片，macOS 13+ | 打开 DMG，拖入「应用程序」 | [SHA-256](https://github.com/PLA-yi/mochi-local/releases/download/v0.2.0/Mochi-Local-0.2.0-mac-arm64.dmg.sha256) |
+| [本地网页版 · 66 MB](https://github.com/PLA-yi/mochi-local/releases/download/v0.2.0/Mochi-Local-Web-0.2.0-mac-arm64.zip) | Apple 芯片，macOS 13.5+ | 完整解压 ZIP，双击「启动 Mochi.command」 | [SHA-256](https://github.com/PLA-yi/mochi-local/releases/download/v0.2.0/Mochi-Local-Web-0.2.0-mac-arm64.zip.sha256) |
+
+手动编辑可以直接开始。使用 AI 时，在「设置 → AI 模型」连接自己的服务，相关调用可能产生费用。部分导出需要 Chrome，视频工具首次使用时单独安装。
+
+[安装与常见问题](docs/installation.md)　·　[安装包实测](docs/validation.md)　·　[所有版本](https://github.com/PLA-yi/mochi-local/releases)
+
+<details>
+<summary><strong>架构说明、服务与数据边界</strong></summary>
+
+展开查看架构图和实例，也可以直接读 [爬虫 Harness](docs/crawler.md) · [创作 Harness](docs/harness.md) · [记忆系统](docs/memory.md) · [系统架构](docs/architecture.md)。
+
+<details>
+<summary><strong>创作助手如何理解要求、修改作品和撤销操作</strong></summary>
 
 **“把这篇书店随笔改成四张小红书卡片，保留手写推荐卡的原话。”** 这句话里有目标、素材和一条不能改的约束。Mochi 负责把它们交给模型，并让模型拿到每次工具执行的结果。
 
@@ -32,9 +131,11 @@
 
 [深入了解任务状态、工具调用、审读与撤销](docs/harness.md)
 
-<a id="memory"></a>
+</details>
 
-### 02　记忆系统 · 区分长期偏好和单次要求
+<a id="memory"></a>
+<details>
+<summary><strong>记忆如何区分长期偏好与本篇要求</strong></summary>
 
 **“我的卡片每页只讲一件事”** 可以跨作品复用。**“这次只做四页”** 留在当前项目。两条要求进入下一次创作的方式不同。
 
@@ -46,9 +147,10 @@
 
 [查看六类记忆、检索示例和管理界面](docs/memory.md)
 
-<a id="crawler"></a>
+</details>
 
-### 03　爬虫架构 · 标题先入库，正文在后台补读
+<details>
+<summary><strong>爬虫如何从标题找到正文，生成选题推荐</strong></summary>
 
 **同一条资讯有三种进度。** 来源返回了标题，正文可能还在队列里，选题推荐则还要经过聚合和筛选。把三者分开，才能判断问题出在哪一步。
 
@@ -62,9 +164,11 @@
 
 [查看调度、补读策略和排障步骤](docs/crawler.md) · [查看测试口径和复现方法](docs/validation.md)
 
-<a id="system"></a>
+</details>
 
-### 04　系统架构 · 哪些留在 Mac 上，哪些需要联网
+<a id="system"></a>
+<details>
+<summary><strong>哪些数据留在 Mac，哪些会发给服务商</strong></summary>
 
 ![系统架构图。Electron 界面与命令行共用本地工作台。作品、素材、设置与索引保存在本机，按需连接公开信息源、模型和下载服务。](assets/system-map.png)
 
@@ -72,23 +176,12 @@
 
 [系统组件、存储位置和联网边界](docs/architecture.md)
 
-## 一个选题，三种成品
+</details>
 
-书店里的一次偶遇，放在长文里是开场，放在小红书里是三个可以照做的动作，剪成短视频则用四个镜头讲完。点击下图查看由 Mochi 导出的 **12 秒竖屏样片**。
+</details>
 
-[![同一个书店选题的公众号排版、小红书封面和竖屏短片截图。点击打开 MP4。](assets/case-story.png)](https://raw.githubusercontent.com/PLA-yi/mochi-local/main/examples/bookshop/bookshop.mp4)
+---
 
-[阅读完整案例](docs/bookshop.md) · [公众号预览](examples/bookshop/wechat.png) · [小红书四张原图](examples/bookshop/) · [下载 MP4](https://raw.githubusercontent.com/PLA-yi/mochi-local/main/examples/bookshop/bookshop.mp4)
+本仓库提供安装包、使用指南和示例，应用源码未公开。GitHub 自动生成的 Source code 压缩包只包含本仓库的公开文件。
 
-## 从哪里开始
-
-| 我想做什么 | 打开这里 | 可以得到什么 |
-| --- | --- | --- |
-| 找选题、核对原文 | [选题广场](assets/research.png) | 事件、来源链接、可检索的原文片段 |
-| 持续跟进产品和模型 | [产品跟踪与模型跟踪](docs/features.md) | 版本、公告与价格变化的时间线 |
-| 拆解参考片、准备素材 | [素材库](assets/materials.png)与视频工具 | 可复用的图片、录屏和镜头参考 |
-| 写文章、适配平台 | [长文编辑器](assets/writing.png) | 微信公众号与 X 两种排版 |
-| 设计小红书图文 | [精修](assets/cards-tune.png)与[画布](assets/cards.png) | 逐页调整和整组导出 |
-| 剪视频、调整音画 | [视频剪辑台](assets/book-preview.png) | 时间线、配音、图层、关键帧与 MP4 |
-
-[完整功能地图和界面实拍](docs/features.md)　·　[安装与常见问题](docs/installation.md)　·　[版本发布](https://github.com/PLA-yi/mochi-local/releases/latest)　·　[反馈问题](https://github.com/PLA-yi/mochi-local/issues/new/choose)
+[报告问题](https://github.com/PLA-yi/mochi-local/issues/new?template=bug.yml)　·　[提出建议](https://github.com/PLA-yi/mochi-local/issues/new?template=feature.yml)　·　[English](README.en.md)

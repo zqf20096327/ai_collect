@@ -94,6 +94,8 @@ serviceConfig:
   segmentLoadConcurrency: 4         # Number of segments to load concurrently on startup
   cgoSearchPoolSize: 0              # Search cgo worker pool size. 0 means runtime.GOMAXPROCS(0)
   cgoDynamicPoolSize: 0             # Add/statistics cgo worker pool size. 0 means runtime.GOMAXPROCS(0)
+  defaultRerank: 0                  # Default search rerank mode when opt.rerank is omitted: 0 (off), 1 (single), 2 (full)
+  enableMmap: false                 # Map int8 quantized reorder vectors (int8_dataset.npy) from disk via mmap instead of RAM
 
 loggingConfig:
   consoleLoggingEnabled: true       # Print logs to stderr
@@ -110,6 +112,8 @@ loggingConfig:
 
 - **`segmentLoadConcurrency`**: Controls how many segments are loaded in parallel when a collection is loaded. Higher values speed up startup with many segments but consume more memory. Default: `4`.
 - **`cgoSearchPoolSize` / `cgoDynamicPoolSize`**: Bound cgo calls so native search/add/statistics work cannot create unbounded OS threads. Default `0` means `runtime.GOMAXPROCS(0)`.
+- **`defaultRerank`** (alias `default_rerank`): Default search re-ranking mode when a query omits `opt.rerank` (`0`: off, `1`: single-segment, `2`: full cross-segment). Default: `0`.
+- **`enableMmap`** (alias `enable_mmap`): When `true`, maps ScaNN `int8_dataset.npy` reorder vectors read-only from disk via `mmap` (`PROT_READ | MAP_PRIVATE` + `MADV_RANDOM`) instead of loading into anonymous RAM (saves ~75% index RAM while keeping `hashed_dataset_packed.bin` and `vids.vql` in RAM). Default: `false`.
 - **`grpcPort`**: Defaults to `port + 1` when omitted or set to `0`. Set a positive value to bind gRPC to an explicit port.
 - **`loggingConfig`**: Missing logging fields use the built-in defaults.
 - All config values can be overridden via environment variables with the prefix `VQLITE_`, using underscores for nesting (e.g., `VQLITE_SERVICECONFIG_SEGMENTLOADCONCURRENCY=8`).

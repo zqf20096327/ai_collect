@@ -6,7 +6,7 @@ A curated list of AI developer tools: coding agents, SDKs, MCP, gateways, local 
 
 Links go to the project's own repository or site. A weekly check flags archived, moved, broken and stale repositories. Entries are listed alphabetically inside each category and are not ranked.
 
-**165 tools.** Links last checked on 2026-12-14.
+**172 tools.** Links last checked on 2026-12-14.
 
 ## Contents
 
@@ -95,17 +95,23 @@ Servers, SDKs and tools for the Model Context Protocol (MCP).
 - [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk) - Official Rust SDK for the Model Context Protocol. Pick it when you build MCP servers or clients in Rust. custom license, self-hostable, free.
 - [MCP Servers](https://github.com/modelcontextprotocol/servers) - Reference collection of Model Context Protocol servers. Pick it when you want working examples of MCP servers to learn from or run. custom license, self-hostable, free.
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for building MCP servers and clients. Pick it when you build MCP servers or clients in TypeScript. custom license, self-hostable, free.
+- [Movoa](https://movoa.ai/) - Hosted Streamable HTTP MCP server for generating AI video clips with synchronized native sound, backed by MIT Python and Node MCP SDKs. Pick it when you want coding agents to trigger AI video generation with native audio over Streamable HTTP MCP instead of custom job-polling scripts. closed source, freemium, maintainer.
+- [Offhand MCP](https://offhandapp.com/mcp) - Free MCP server that lets AI agents work together like a team, handing tasks to each other from Muse, ChatGPT, Claude, Gemini or Codex. Pick it when you want the coding agents you already use to hand work to each other and report back through one hosted MCP server. closed source, free, maintainer.
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) - MCP server that lets a model control a browser through Playwright. Pick it when you want an agent to browse and test web pages. Apache-2.0, self-hostable, free.
 - [ReMynd MCP](https://github.com/move37-com/remynd-mcp) - MIT-licensed MCP server connecting Claude Code, Codex, and MCP agents to local screen history captured by ReMynd. Pick it when you want your coding agent to look up what you saw on screen earlier while working. open source, self-hostable, free, maintainer.
+- [traxy MCP](https://github.com/traxy-ai/traxy-plugin) - Hosted OAuth MCP server and agent plugin for traxy, an AI GTM engine for B2B prospecting, lead discovery and outbound. Pick it when you want your AI agent to find qualified B2B leads, manage ICP scoring, and run LinkedIn and email outbound via MCP. closed source, freemium, maintainer.
 - [ZeroLog Payment Monitor MCP](https://payment-monitor.zerolog.ch/) - Hosted read-only MCP server tracking live Swiss and European payment rail status (TWINT, SIC, SEPA, T2, TIPS). Pick it when you want an agent to check live Swiss or European payment outages from official status feeds without an API key. closed source, free, maintainer.
 
 ## LLM Gateways and Clients
 
 One interface for many model providers, with routing, keys and budgets.
 
+- [Ace Data Cloud](https://platform.acedata.cloud/) - Hosted API for calling chat models from multiple providers through an OpenAI-compatible endpoint. Pick it when you want model-specific pricing and paid usage records with a shared chat API. closed source, paid, maintainer.
 - [ai-panel](https://github.com/ai-dashboad/ai-panel) - Self-hosted AI API gateway written in Go that exposes OpenAI- and Anthropic-compatible endpoints, with upstream key pooling and failover. Pick it when you want to run your own gateway with key pools, rate limits, and prepaid usage billing. open source, self-hostable, free, maintainer.
 - [Bifrost](https://github.com/maximhq/bifrost) - Fast gateway written in Go that unifies access to many model providers. Pick it when you want a low-overhead gateway you run yourself. Apache-2.0, self-hostable, free.
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) - Hosted gateway that adds caching, rate limits and analytics to model calls. Pick it when you already use Cloudflare and want caching and analytics. closed source, freemium.
+- [Heli](https://getheli.ru/) - Hosted OpenAI-compatible API for more than 450 models, usable from Russia without a VPN, plus free models at getheli.ru/free. Pick it when you want one OpenAI-compatible key billed in rubles, usable from Russia without a VPN, with free models for tests and prototypes. closed source, paid, maintainer.
+- [Kunavo](https://kunavo.com/) - Prepaid gateway for GPT and Claude with OpenAI Chat Completions and Anthropic Messages endpoints. Pick it when you use both the OpenAI and Anthropic SDKs and want to share one prepaid balance. closed source, paid, maintainer.
 - [LiteLLM](https://github.com/BerriAI/litellm) - Proxy and Python SDK that calls many model providers through one OpenAI-style API. Pick it when you want one interface, keys and budgets across providers. custom license, self-hostable, free.
 - [LLM](https://github.com/simonw/llm) - Command line tool and Python library for talking to many language models. Pick it when you want to script models from the shell with plugins. Apache-2.0, self-hostable, free.
 - [OpenRouter](https://openrouter.ai) - Hosted API that gives access to many models with one key. Pick it when you want to try many models quickly without separate accounts. closed source, freemium.
@@ -190,6 +196,7 @@ Tracing, logging and monitoring for LLM applications.
 - [LangSmith](https://smith.langchain.com) - LangChain's hosted platform for tracing, evals and prompt management. Pick it when you use LangChain or LangGraph and accept a hosted service. closed source, freemium.
 - [Logfire](https://github.com/pydantic/logfire) - Pydantic's observability platform with OpenTelemetry and LLM tracing. Pick it when you want one tool for app and LLM traces in Python. MIT, freemium.
 - [MLflow](https://github.com/mlflow/mlflow) - Platform for experiment tracking, model registry and LLM tracing. Pick it when you already use MLflow and want LLM tracing in it. Apache-2.0, self-hostable, free.
+- [NeoMundi Evidence Verify](https://github.com/neomundi-io/neomundi-evidence-gateway) - Apache-2.0 CLI for locally verifying signatures and integrity of AI evidence archives. Pick it when you need to check an exported NeoMundi evidence archive independently of the originating service. open source, self-hostable, free, maintainer.
 - [OpenLIT](https://github.com/openlit/openlit) - OpenTelemetry-native monitoring for LLMs, vector databases and GPUs. Pick it when you want monitoring that includes GPU and vector database metrics. Apache-2.0, self-hostable, free.
 - [OpenLLMetry](https://github.com/traceloop/openllmetry) - OpenTelemetry-based instrumentation for LLM applications. Pick it when you want LLM traces in your existing OpenTelemetry stack. Apache-2.0, self-hostable, free.
 - [Opik](https://github.com/comet-ml/opik) - Open source platform for tracing and evaluating LLM applications. Pick it when you want tracing and evals from the Comet team. Apache-2.0, self-hostable, free.

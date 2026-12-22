@@ -40,8 +40,9 @@ v1 on `main`.
 
 **RockBot v1**, the event-driven agent framework on a RabbitMQ message bus, lives on the
 [`rockbot-v1`](https://github.com/MarimerLLC/rockbot/tree/rockbot-v1) branch (tag `v1-final`).
-Its NuGet packages (`RockBot.*`) are released from that branch, and the
-[rockbot.dev](https://rockbot.dev) site is built from its `docs/` folder.
+Its NuGet packages (`RockBot.*`) are released from that branch, and its documentation is in
+that branch's [`docs/`](https://github.com/MarimerLLC/rockbot/tree/rockbot-v1/docs) folder. The
+[rockbot.dev](https://rockbot.dev) site documents v2 and is built from `docs/` on `main`.
 
 ## Community
 
@@ -120,26 +121,23 @@ dotnet run --project src/RockBot.Cli -- --thread demo                    # REPL
 dotnet run --project src/RockBot.Cli -- --thread demo -p "Hello"         # one message
 dotnet run --project src/RockBot.Cli -- --thread demo -p "Summarize" --attach report.pdf
 dotnet run --project src/RockBot.Cli -- listen                           # notifications
+dotnet run --project src/RockBot.Cli -- stop demo                        # stop demo's run
 ```
 
-Or open the Host in a browser (`http://127.0.0.1:5295/` with Compose) and give it the same
-token. The web client chats (with the tool calls shown), lists threads (schedule sessions
-read-only), follows the notification feed, and handles approvals, operations and questions,
-MCP sign-ins and usage. Its Files tab browses the workspace and downloads files, such as Word
-documents and PDFs the agent made: the sandbox has pandoc and Python libraries for Word, Excel,
-PowerPoint and PDF baked in, since it has no internet to install them. The client is three
-files embedded in the Host (`src/RockBot.Host/ui/`), plain JavaScript with no build step;
-the token stays in the browser's local storage.
+Or open the web UI (`http://127.0.0.1:5290/`, the `ui` service with Compose). It is a Blazor
+Server app (`ui/RockBot.Ui`, with v1's look) that holds the Host's token itself, so the browser
+never sees it, and asks for no sign-in unless you turn on `Auth__*`. It chats (with the tool
+calls shown), lists conversations (schedule and agent sessions read-only), follows the
+notification feed, and handles approvals, operations and questions, MCP servers and their
+sign-ins, schedules and usage. Its Files panel browses the workspace and downloads files, such
+as Word documents and PDFs the agent made: the sandbox has pandoc and Python libraries for Word,
+Excel, PowerPoint and PDF baked in, since it has no internet to install them. The Host itself
+serves no page.
 
-Both clients can also hand files to the agent: the web client's 📎 button and the CLI's
+Both clients can also hand files to the agent: the web UI's attach button and the CLI's
 `--attach` upload files with `POST /workspace/uploads` (multipart, 50 MiB per file) and list
 their workspace paths in the message's `attachments` forwardedProp, where the agent reads
 them with its normal tools.
-
-The new web UI (`ui/RockBot.Ui`, Blazor Server, with v1's look) runs as the `ui` service at
-`http://127.0.0.1:5290/`. It holds the Host's token itself, so the browser never sees it, and
-asks for no sign-in unless you turn on `Auth__*`. It is being ported in stages
-([web UI plan](docs/web-ui-plan.md)); so far it shows the threads and their history.
 
 `--output jsonl` prints the raw AG-UI events, one per line. The workspace and the agent's data
 are Docker volumes (`rockbot_workspace`, `rockbot_host-data`); set
@@ -193,7 +191,7 @@ bearer token, which is what OpenRouter expects. A fallback's own `Fallbacks` are
 followed. The kernel skips a fallback when the daily spend cap stops it (caps apply to the
 model that actually runs), when its context window can't hold the prompt, or when it can't
 be shown a file the first model was shown. Each call's usage is recorded under the alias that
-answered, along with the alias it stood in for. `rockbot usage` and the web client's Usage
+answered, along with the alias it stood in for. `rockbot usage` and the web UI's usage
 tab show those calls and what they cost. A run's outcome, and the `rockbot.model_fallback`
 AG-UI event, say when a fallback answered.
 
@@ -344,7 +342,7 @@ rockbot approve apr-1a2b3c4d --args changes.json     # {"to": "...", "cc": null}
 
 Only the keys you give change; the rest, hidden ones included, keep the agent's values. The bridge
 checks the result against the tool's input schema (types, required, enums, no unknown keys when
-the schema closes them) and refuses a misfit, leaving the call waiting. In the web client, "Edit
+the schema closes them) and refuses a misfit, leaving the call waiting. In the web UI, "Edit
 arguments" on the card does the same. A rule proposal counts an edited call with the arguments it
 ran with, yours.
 Autonomy rules are yours: the agent can't add or change one. Each names a server, a tool (or
@@ -607,7 +605,7 @@ Version 1.0.0 is in preview.
 
 A release is a branch `release/v<version>` pushed from `main`, where `<version>` matches
 `<Version>` in `Directory.Build.props` (bump that in a PR first). The `Release` workflow builds
-and tests, pushes `ghcr.io/marimerllc/rockbot-{host,bridge,sandbox,web}:<version>` and creates
+and tests, pushes `ghcr.io/marimerllc/rockbot-{host,bridge,sandbox,web,ui}:<version>` and creates
 the GitHub release `v<version>` (marked a pre-release when the version has a suffix such as
 `-preview.1`). Point the `images:` of your kustomize overlay or `ROCKBOT_IMAGE_TAG` at it.
 

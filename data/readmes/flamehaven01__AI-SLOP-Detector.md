@@ -15,8 +15,8 @@ with hollow-code review (Python; JS/TS as an experimental opt-in since 3.21) and
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/ai-slop-detector/"><img src="https://img.shields.io/pypi/v/ai-slop-detector.svg?v=3.23.1" alt="PyPI version"/></a>
-  <a href="https://www.npmjs.com/package/ai-slop-detector"><img src="https://img.shields.io/npm/v/ai-slop-detector.svg?v=3.23.1" alt="npm version"/></a>
+  <a href="https://pypi.org/project/ai-slop-detector/"><img src="https://img.shields.io/pypi/v/ai-slop-detector.svg?v=3.23.2" alt="PyPI version"/></a>
+  <a href="https://www.npmjs.com/package/ai-slop-detector"><img src="https://img.shields.io/npm/v/ai-slop-detector.svg?v=3.23.2" alt="npm version"/></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=Flamehaven.vscode-slop-detector"><img src="https://vsmarketplacebadges.dev/version-short/Flamehaven.vscode-slop-detector.svg" alt="VS Code Marketplace version"/></a>
   <a href="https://pypi.org/project/ai-slop-detector/"><img src="https://img.shields.io/pypi/pyversions/ai-slop-detector.svg" alt="Python versions"/></a>
   <a href="https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/PATTERNS.md"><img src="https://img.shields.io/badge/languages-Python%20%7C%20JS%2FTS%20%7C%20Go%20%7C%20Rust-informational" alt="Languages: Python, JS/TS, Go, Rust"/></a>
@@ -79,7 +79,7 @@ warning; only one of them fixes the code, and `prove` tells them apart:
 | A `# slop-disable-next-line empty_except` comment hides it | `HOLD`: `suppressed` | 1 |
 | The function `send` is deleted | `HOLD`: `symbol_removed` | 1 |
 
-Run it yourself (no API key; the receipts above were measured with v3.23.1):
+Run it yourself (no API key; the receipts above were measured with v3.23.2):
 
 ```bash
 pip install ai-slop-detector
@@ -211,16 +211,17 @@ Details: [docs/REPORTS.md](https://github.com/flamehaven01/AI-SLOP-Detector/blob
 |---|---|---|---|---|
 | Python | `.py` | Python AST | - | 39 |
 | JavaScript / TypeScript | `.js` `.jsx` `.ts` `.tsx` | regex reader (god functions, dead code and complexity are not measured) | `[js]`: tree-sitter, measures all 8 | 8 |
-| Go | `.go` | regex reader, measures every Go rule | `[go]` installs tree-sitter-go; the analyzer does not use it yet | 6 |
+| Go | `.go` | regex reader, measures every Go rule by text match | `[go]`: tree-sitter, reads all 6 from the syntax tree; a file it cannot parse goes to the regex reader | 6 |
 | Rust | `.rs` | token scanner, measures every Rust rule | `[rust]`: tree-sitter, same findings | 4 |
 
 ```bash
-pip install "ai-slop-detector[js]"     # or [rust]; on Python 3.8/3.9 the base install reads these files
+pip install "ai-slop-detector[js]"     # or [go], [rust]; on Python 3.8/3.9 the base install reads these files
 ```
 
 Rule counts come from the pattern registry in [docs/PATTERNS.md](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/docs/PATTERNS.md)
 (57 rules), which a test keeps in line with the analyzers. A scan says which reader ran for each language
-(`scan_coverage.analysis_modes`).
+(`scan_coverage.analysis_modes`), and every report (terminal, HTML, AI work order) names the files read without
+the syntax tree and why.
 
 ## What It Detects
 
@@ -251,7 +252,7 @@ flowchart TD
     A["Project or file"] --> B{"Language by file extension"}
     B -->|.py| P["Python<br/>AST, 39 rules<br/>LDR, ICR, DDC, Purity"]
     B -->|.js .jsx .ts .tsx| J["JavaScript / TypeScript<br/>tree-sitter or regex, 8 rules"]
-    B -->|.go| G["Go<br/>regex reader, 6 rules"]
+    B -->|.go| G["Go<br/>syntax tree with [go], else regex, 6 rules"]
     B -->|.rs| R["Rust<br/>tree-sitter or token scanner, 4 rules"]
     P --> F["File score 0-100<br/>higher = more warning signs"]
     J --> F
@@ -473,7 +474,7 @@ False alarms and misses both help.
 |---|---|
 | **Deterministic** | The same input gives byte-identical JSON across cache, hash seed, Rust helper and working directory; `--read-only` writes nothing to the project or the home directory. |
 | **Says when it measured nothing** | Every project result carries `measurement_state` (`COMPLETE`, `PARTIAL`, `NO_MEASUREMENT`) and `score_valid`. When nothing was measured, human reports read `NOT EVALUATED` instead of a clean verdict, and a scan whose files all failed to analyze fails `--fail-threshold`. |
-| **Its own tests are tested** | v3.23.1 has 3,275 tests: with the JS/TS parsers on Python 3.14, 3,254 pass and 19 skip. CI runs them on Python 3.8 to 3.12 without the optional parsers, so the tests that need them skip there. Behavior changes are checked against deliberately broken copies of the code (mutation testing): in v3.23.1, 38 of 38 breakages of the JS/TS `prove` checks were caught; in v3.14.0, 133 of 133 breakages of the item identity, binding, work-order and docstring-promise rules were caught; in v3.15.0, 24 of 24 breakages of the work-order families, file table, read-back check and budget (v3.12.0: 21 of 21). |
+| **Its own tests are tested** | v3.23.2 has 3,358 tests: with the JS/TS and Go parsers on Python 3.14, 3,339 pass, 18 skip and 1 is an expected failure. CI runs them on Python 3.8 to 3.12; the 3.12 run installs the JS/TS and Go parsers and fails if a test that needs them skips, and the other versions run without them. Behavior changes are checked against deliberately broken copies of the code (mutation testing): in v3.23.2, 33 of 33 breakages of the Go syntax-tree reader were caught, on the newest and the oldest supported tree-sitter-go; in v3.23.1, 38 of 38 breakages of the JS/TS `prove` checks were caught; in v3.14.0, 133 of 133 breakages of the item identity, binding, work-order and docstring-promise rules were caught; in v3.15.0, 24 of 24 breakages of the work-order families, file table, read-back check and budget (v3.12.0: 21 of 21). |
 | **Rules state their reasons** | Each rule ships with tests that name the code shape it reports and the shapes it leaves alone; the [CHANGELOG](https://github.com/flamehaven01/AI-SLOP-Detector/blob/main/CHANGELOG.md) records every behavior change. |
 
 ---
@@ -482,6 +483,7 @@ False alarms and misses both help.
 
 | Version | What changed for you |
 |---|---|
+| **v3.23.2** | **Go read from the syntax tree**: with the `[go]` extra (Python 3.10+) the six Go rules read each file's tree-sitter-go syntax tree, so `struct{}` in a signature is no longer an empty function, writes to stderr or another writer are no longer reported as prints, non-call values sent to `_` are no longer ignored results, and `v, _ := f()` is now found. Rule ids, severities and scoring are unchanged. Without the extra, or for a file the parser cannot read, the regex reader runs and `fallback_reason` says why; its messages say they come from a text match. Every report (terminal, HTML, AI work order) says how many files were read without the syntax tree and why, also when they have no findings. The VS Code extension 3.23.2 runs this backend. Take a new snapshot after upgrading. |
 | **v3.23.1** | **`prove` for JS/TS fixes**: a gone JS/TS finding can now be a fix candidate when its function is found again in the same file (matched by qualified name, not full symbol resolution) and, for a review candidate, when its rule judged that function again; otherwise it is held with the reason (`symbol_removed`, `symbol_ambiguous`, `symbol_unverifiable`, `rule_not_decided`). Go and Rust fixes stay held. The opt-in JS/TS check for a catch that answers `true` now also counts success objects (`{ status: "ok" }`), as in Python. A fix compared with a snapshot of another version stays held, and the receipt keeps what the comparison gives as advice (`comparison`, never a verdict). Take a new snapshot after upgrading. |
 | **v3.23.0** | **Reviewed configuration proposals**: `config propose` turns `phantom_import` findings a person reviewed as false positives into a proposed `phantom_import_allowlist` entry, and shows with two scans of the same bytes everything it would remove; it writes nothing. `--init` no longer edits `.gitignore`. A catch-all handler that answers a bare `True` can now be a review candidate, so `prove` no longer calls that rewrite a fix. Take a new snapshot after upgrading (`prove` holds across versions). |
 | **v3.22.1** | The AI report, the work order and `snapshot` no longer refuse a project that has dead code after `raise` / `return` in an `except` handler (it was reported twice) or two identical lines with a finding in one class, module, decorator or statement (they shared one id). |

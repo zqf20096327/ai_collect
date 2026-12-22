@@ -37,7 +37,8 @@ Before the model writes a report, VulnMapAI looks up the service against public 
 The records are stored once per host in `run.json`, under `advisories`, with the ports where each matched. Each service file cites them by id, so the same advisory seen on two ports is stored once rather than copied into both files. A service whose lookup produced nothing records `advisory_reason` instead, so a skipped lookup is distinguishable from one that ran and found nothing.
 
 - **A CVE id already in the scan** (nmap script output) is fetched from OSV, NVD, and GitHub's public advisory API. NVD's CVSS score, vector, and CWE are kept when NVD sent them.
-- **A product and version, with no CVE id,** is sent as one NVD keyword search. Generic service names such as `http` or `ssh` are not searched.
+- **A CPE nmap reported, with no CVE id,** is converted to CPE 2.3 and sent to NVD. A CPE with a version uses `cpeName`. A CPE with no version uses `virtualMatchString`, and the finding says that match may be broader than the scanned service.
+- **A product and version, with no CVE id and no usable CPE,** is sent as one NVD keyword search. Generic service names such as `http` or `ssh` are not searched unless a CPE is present. If the CPE query returns nothing, the keyword search still runs when the banner is searchable.
 - **Vendor advisories** are the reference links those records already carry. The vendor page itself is not downloaded.
 
 NVD allows 5 requests per 30 seconds without a key. Lookups run until that window is full, then wait for it to roll forward. `NVD_API_KEY` raises the quota to 50 per 30 seconds; `GITHUB_TOKEN` raises GitHub's hourly budget. A timeout, a missing token, or a rate limit skips that source and the report is still written. This product uses data from the NVD API but is not endorsed or certified by the NVD.
@@ -89,6 +90,15 @@ Only version-confirmed, allowlisted modules are executed.
 Once the scanning process completes, the web application powered by Flask becomes accessible.
 You can view the generated report by opening your web browser and navigating to http://localhost:1337/.
 The page lists every scan kept under `report/` and opens the latest. Each scan is its own directory: `run.json` records the targets, the start and finish times, and a status of `running`, `completed`, or `failed`. It also records one coverage row per host the scan checked, including a host with no open ports, and a summary written from those rows and the stored advisories. Each row says which ports were requested, which were open, whether the advisory lookup ran or was skipped and why, and whether ranking used Baseten or the local heuristic. Each TCP service is a `<host>_<port>.json` file, and each UDP service is a `<host>_<port>_udp.json` file, written only after its contents are complete. The same directory keeps the nmap XML from both scan passes. Older scans stay on disk. Pass `--no-serve` to write the run and exit instead of leaving the viewer up. The process exits 0 when the scan finished and non-zero when it failed.
+
+To reopen a saved scan without scanning again:
+
+```
+python main.py --serve
+python main.py --serve 20261220T095419439000Z
+```
+
+`--serve` does not take `--scope`. The page lists earlier runs with start, targets, and status. Compare two runs to see ports that opened or closed, versions that changed, advisories that appeared or disappeared, and modules that became version-confirmed or stopped matching.
 
 A scan finds open ports first, with a host timeout and a retry cap, then runs version detection and scripts only on those ports, with a script timeout. `--udp` and `--ipv6` are off by default and use the same bounds. An IPv6 `--scope` is refused unless `--ipv6` is set. After the banner, a follow-up check runs only when its name is on the fixed allowlist and nmap already named a matching service on that host and port. The model does not supply the nmap command.
 

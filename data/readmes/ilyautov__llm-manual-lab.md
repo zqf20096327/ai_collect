@@ -1,18 +1,20 @@
 # Теория LLM и практика AI-лаборатории
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.22-r9/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
 
-**Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
+**[Лаборатория тома I, выпуск 9](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.22-r9).** Проверьте [отчёт о заказах](labs/order-facts/README.md) и [расходы при сверке с квитанцией](labs/defence/README.md). В [задании 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка) сравните инструкции на восьми учебных случаях и зафиксируйте критерий допуска до открытия четырёх контрольных.
+
+**Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r8/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
 **Лаборатория к главам.** Распакуйте `01-LLM.zip` целиком и откройте `START.html` в этой папке. Там же лежат задания для самостоятельной защиты.
 
-**Серия «LLM на практике» · Книга 1 · Кадры Горо · 2026.12.14 · 225 страниц с обложкой**
+**Серия «LLM на практике» · Книга 1 · Кадры Горо · 2026.12.21 · 226 страниц с обложкой**
 
 Сеть дала 12 верных ответов из 12. Почему потери на проверке за следующие четыре шага уменьшились почти в десять раз? На с. 107 вы увидите, что изменилось в прогнозах. На с. 145 придумаете правило, которое получит тот же балл и провалится на других вопросах.
 
-[![Тесты](https://img.shields.io/badge/тесты-107-2ea44f?style=flat-square)](https://github.com/ilyautov/llm-manual-lab/actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.14-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-107-2ea44f?style=flat-square)](https://github.com/ilyautov/llm-manual-lab/actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.21-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 ## Как пользоваться книгой
 
@@ -48,7 +50,7 @@
 
 [Интерактивный атлас](interactive/index.html) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](https://github.com/ilyautov/llm-manual-lab/issues/new/choose)
 
-Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Кадры Горо · 2026.12.14
+Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Кадры Горо · 2026.12.21
 
 ---
 
@@ -87,7 +89,8 @@ npm run demo      # «я люблю чай» → ID → logits → softmax → l
 npm run attention # Q·K → causal mask → softmax → сумма V → остаточная связь
 npm run selector  # обучить маленький трансформер и сравнить варианты
 npm run controls  # сто стартов, округление и дистилляция
-npm run review    # ручная проверка цены, повтор дела и сравнение бюджетов
+npm run review -- inputs  # исходные данные трёх упражнений для самостоятельного разбора
+npm run review    # сверка после разметки и расчёта бюджетов
 npm run parcel -- dev  # четыре учебных дела выпускной работы
 npm run models -- list # выберите две сборки для сравнения
 npm run models -- dev q35_2  # только четыре учебных дела
@@ -108,7 +111,7 @@ npm run injection # вредоносная инструкция в докуме�
 ollama pull qwen2.5:3b
 # задайте серверу OLLAMA_NO_CLOUD=1 и перезапустите его
 npm run live
-npm run live:evaluate
+npm run live:evaluate -- ab tune
 ```
 
 Подробности в [docs/live-lab.md](docs/live-lab.md). Задания лежат в [docs/exercises.md](docs/exercises.md), ответы в [docs/answers.md](docs/answers.md). Опыт с настоящим токенизатором `cl100k_base` описан в [docs/tokenization-lab.md](docs/tokenization-lab.md), для него нужны Python 3 и `tiktoken`.

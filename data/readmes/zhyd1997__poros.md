@@ -11,7 +11,7 @@ Local searches need no database, web server, or LLM key. Cloudflare Workers powe
 [![M8ven Score](https://m8ven.ai/badge/mcp/zhyd1997-poros-hzcg9u?variant=verified)](https://m8ven.ai/mcp/zhyd1997-poros-hzcg9u?s=readme)
 [![CI](https://github.com/zhyd1997/poros/workflows/CI/badge.svg)](https://github.com/zhyd1997/poros/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.2-informational.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-0.5.4-informational.svg)](package.json)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-black.svg)](docs/agents/README.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5%2B-3178C6.svg)](https://www.typescriptlang.org/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020.svg)](docs/gateway/architecture.md)
@@ -119,7 +119,7 @@ flowchart TB
 
   subgraph Entry["Entry points"]
     CLI["CLI<br/>apps/cli"]
-    Stdio["Local stdio MCP<br/>apps/mcp"]
+    Stdio["Local stdio MCP<br/>apps/mcp-local"]
     Worker["Remote Streamable HTTP MCP<br/>apps/mcp-worker"]
   end
 
@@ -231,8 +231,10 @@ Poros supports two transports:
 
 | Transport | Package | Typical use |
 | --- | --- | --- |
-| Local stdio | `apps/mcp` (`pnpm poros-mcp`) | IDE agents and local sandboxes |
+| Local stdio | `apps/mcp-local` (`pnpm poros-mcp`) | IDE agents and local sandboxes |
 | Remote Streamable HTTP | `apps/mcp-worker` | Hosted agents over HTTPS. Bearer by default. OAuth or hybrid when the operator enables them |
+
+Shared tool registration lives in `@workspace/mcp-server`. Existing MCP client configs that still point at `apps/mcp/bin/poros-mcp` should use `apps/mcp-local/bin/poros-mcp`. The `poros-mcp` executable name is unchanged.
 
 ### Tools
 
@@ -278,7 +280,7 @@ Exact client config keys vary by host. That JSON block is the Bearer path. ChatG
 
 For a persistent connection, check that consent includes **Maintain connection** (`offline_access`). Read and search work without it until access expires. Older connections may need a one-time reconnect. `poros_get_capabilities` reports the caller’s scheme and whether the host supports OAuth, including on hybrid hosts. See [verification and rollback](docs/oauth.md#verify-an-existing-oauth-deployment) and [refresh diagnostics](docs/troubleshooting.md#oauth-connection-diagnostics).
 
-Guides: [`docs/agents/README.md`](docs/agents/README.md), [`docs/agents/remote-mcp.md`](docs/agents/remote-mcp.md), [`docs/agents/chatgpt.md`](docs/agents/chatgpt.md), [`docs/oauth.md`](docs/oauth.md), [`docs/troubleshooting.md`](docs/troubleshooting.md).
+Guides: [`docs/agents/README.md`](docs/agents/README.md), [`docs/agents/remote-mcp.md`](docs/agents/remote-mcp.md), [`docs/agents/chatgpt.md`](docs/agents/chatgpt.md), [`docs/agents/muse.md`](docs/agents/muse.md), [`docs/oauth.md`](docs/oauth.md), [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 ---
 
@@ -297,6 +299,7 @@ Legend: **Verified** (offline / production init as noted) · **Protocol-compatib
 | Grok Bot / Grok Build | Conditional (CLI) | Production Bearer `initialize` on v0.3.1. Full workflow and OAuth unverified | `.grok/skills/poros/` | **Conditional** |
 | Claude | Protocol-compatible | Bearer path unverified. OAuth unverified | `.claude/skills/poros/` | **Protocol-compatible** |
 | Gemini | No recorded session | OAuth refresh | — | **Operator-reported production refresh and subsequent authenticated requests (2026-12-19)** |
+| Muse | Muse chooses after reading the repo | Muse chooses after reading the repo | Custom connector | **Operator-reported.** Send Muse the repository URL; Muse sets up the connection. Live search not recorded |
 | Codex | Protocol-compatible | Bearer path unverified. OAuth unverified | Skill directory | **Protocol-compatible** |
 | Google Antigravity | Protocol-compatible | Conditional if Bearer is supported. OAuth unverified | Skills directory | **Protocol-compatible** |
 
@@ -392,7 +395,7 @@ The checkout also includes a Next.js web workspace and Prisma/Supabase scaffoldi
 
 ## Roadmap
 
-**Current status (`v0.5.2`)** — OAuth discovery for persistent connections, host-aware authentication metadata and refresh diagnostics. [Release notes](CHANGELOG.md#052) · [Production verification](docs/oauth.md#verify-an-existing-oauth-deployment)
+**Current status (`v0.5.4`)** — Shared MCP server package, local stdio transport split, provider timeout clamping, homepage updates, and CI validation improvements. [Release notes](CHANGELOG.md#054) · [Quality report](docs/quality/v0.5.3-quality-report.md)
 
 **Completed milestones** (see [`docs/roadmap.md`](docs/roadmap.md)):
 
@@ -421,6 +424,7 @@ pnpm install --frozen-lockfile
 pnpm --filter poros-cli... build
 pnpm test
 pnpm test:coverage
+pnpm test:ci-scripts
 pnpm analyze:quality
 pnpm security:scan
 pnpm test:load
@@ -428,6 +432,6 @@ pnpm lint
 pnpm typecheck
 ```
 
-Contributor conventions: [`AGENTS.md`](AGENTS.md). Quality engineering docs: [`docs/quality/overview.md`](docs/quality/overview.md). Architecture and provider docs: [`docs/`](docs/).
+Contributor conventions: [`AGENTS.md`](AGENTS.md). CI architecture: [`docs/ci.md`](docs/ci.md). Quality engineering docs: [`docs/quality/overview.md`](docs/quality/overview.md). Architecture and provider docs: [`docs/`](docs/).
 
 **License:** [MIT](LICENSE) © Yadong (Adam) Zhang

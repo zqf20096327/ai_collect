@@ -11,7 +11,7 @@
 
 **免费开源的 Mac 邮箱。多个账号一起搜，登录验证码点一下就能复制。还可以让 Claude Code 或 Codex 只看指定来信，帮你起草回复。**
 
-[下载 Mac 版](https://wicket.webkubor.online/#install) · [看交互演示](https://wicket.webkubor.online/#film) · [快速开始](#快速开始) · [English](README.en.md)
+[下载 Mac 版](https://wicket.webkubor.online/#install) · [看交互演示](https://wicket.webkubor.online/#film) · [快速开始](#快速开始) · [Android 预览版](android/README.md) · [English](README.en.md)
 
 </div>
 
@@ -71,7 +71,7 @@
 
 **下载 App（推荐）**
 
-1. 到 [官网下载页](https://wicket.webkubor.online/#install) 下载 `Wicket_0.14.1_aarch64.app.tar.gz`（Apple Silicon，macOS 11+）。
+1. 到 [官网下载页](https://wicket.webkubor.online/#install) 下载 `Wicket_0.16.0_aarch64.app.tar.gz`（Apple Silicon，macOS 11+）。
 2. 双击解压，把 Wicket.app 拖进「应用程序」。
 3. 第一次打开：Finder 里右键 Wicket.app →「打开」→ 再点「打开」。
 

@@ -190,7 +190,7 @@ You keep your plan, and you don't start from nothing.
   spreadsheet to open.
 - **"Every Monday at 8, sum up last week's sales"**: an agent of your own does it on schedule and tells you.
 - **"Remember that I'm vegetarian"**: every agent knows it from then on, in every project.
-- **[Podcast Studio](docs/guide/10-apps.md)** reads supported text and document files in a project’s `podcast/` folder and drafts a two-speaker script from their extracted text. It reports included and skipped files; if the instructions and sources exceed 28,000 characters, it stops before drafting. Review the script before sending it for speech synthesis.
+- **[Podcast Studio](docs/guide/10-apps.md)** turns the documents in your project’s `podcast/` folder into a two-speaker script. It shows the folder’s text size before you run it, makes notes from long sources and lists any files it skipped. You can review the script before making audio.
 - **"Turn my paper into a talk, a poster and a thread"**: one of 46 ready-made apps.
 - **"Make me an app that sums up a job offer and what to ask before signing"**: an agent builds it, with a form and a
   view for its answer, and you run it whenever you like.
@@ -425,6 +425,8 @@ On a Mac, the app puts the command on your PATH by itself.
   document or highlight of yours (found on your computer, off until you turn it on), bookmarks and history brought in from your other browsers, Chrome extensions, the default browser of your
   computer if you want it (links from your mail open in a new tab), and a page you can hand to an agent, to ask about or
   to work on in your sign-in, with a stop before it sends or deletes anything ([the browser](docs/guide/07-web.md)).
+- Choose **Mark up** on a screenshot or an enlarged picture in a session. Draw, point with arrows and leave numbered notes.
+  Review the marked copy in your message before sending it to the agent.
 - Answer UIs open full screen and save as pictures, tables and charts can read a kept spreadsheet or a data file
   and stay current, and a conversation exports as Markdown or a document. File links in replies can open right
   at the line the agent cited. When you sort an answer table, its rows slide into place so you can follow an entry.
@@ -482,7 +484,8 @@ On a Mac, the app puts the command on your PATH by itself.
   issues triaged, and large changes made by a team of agents ([researchers](docs/guide/25-researchers.md),
   [engineering](docs/guide/26-engineering.md)).
 - Research you can trust when agents do it: an evaluation that scores every run and every agent the same way, a check
-  that tries to break a result before it counts, a check for earlier work, and findings kept with their evidence
+  that tries to break a result before it counts, checks for earlier work that show each idea with its verdict,
+  and findings kept with their evidence
   ([experiments](docs/guide/24-experiments.md), [memory](docs/guide/06-memory.md)).
 
 **Everywhere**

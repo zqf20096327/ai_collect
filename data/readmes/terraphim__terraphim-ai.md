@@ -10,44 +10,7 @@
 
 Terraphim is a privacy-first AI assistant that works for you under your complete control and is fully deterministic.
 
-## Current downloads
-<!-- terraphim-downloads:start -->
-Verified release links as of 19 October 2026. Core services and CLI clients have
-separate releases.
-
-| Component | Release | Use |
-| --- | --- | --- |
-| Core project | [v1.21.3](https://github.com/terraphim/terraphim-ai/releases/tag/v1.21.3) | Stable core/source release |
-| CLI clients | [v1.21.22](https://github.com/terraphim/terraphim-clients/releases/tag/v1.21.22) | Stable `terraphim-grep`, agent and client tools |
-| Terraphim Editor | [v0.1.0-rc.4](https://github.com/terraphim/terraphim-editor/releases/tag/v0.1.0-rc.4) | Browser editor prerelease |
-| VS Code extension | [0.1.7](https://github.com/terraphim/terraphim-ai/releases/tag/terraphim_vscode-v0.1.7) | Prerelease VSIX for compatible editors |
-| Cursor plugin | [v0.2.7](https://github.com/terraphim/terraphim-cursor-plugin/releases/tag/v0.2.7) | Native Cursor plugin; separate from the VSIX catalogue |
-| Stock Zed extension | [v0.2.1](https://github.com/terraphim/zed-terraphim/releases/tag/v0.2.1) | GitHub download; official Zed catalogue submission remains pending |
-| Continue integration | [0.1.1](https://github.com/terraphim/terraphim-ai/releases/tag/terraphim_continue-v0.1.1) | Continue integration package |
-<!-- terraphim-downloads:end -->
-For future stable releases, use [latest core
-downloads](https://github.com/terraphim/terraphim-ai/releases/latest) or [latest
-CLI client
-downloads](https://github.com/terraphim/terraphim-clients/releases/latest). Use
-the explicit version links above for prereleases.
-
-### From wording alternatives to search
-
-[Try the browser editor](https://terraphim.ai/editor/): add **Concern** as an
-alternative to **Risk**, save the annotated Markdown, then export its knowledge
-graph. Knowledge notes can also declare aliases with `synonyms:: Risk, Concern`.
-Supply the exported graph explicitly to the released `terraphim-grep` client to
-retrieve related passages. Synthesis is optional.
-
-Follow the [saved-output
-walkthrough](https://terraphim.ai/how-tos/synonym-search/) for the exact search
-commands and example files.
-
-See the [agent onboarding
-quickstart](docs/src/howto/ai-agent-onboarding-quickstart.md) for CLI setup and
-examples.
-
-## Installation options
+## 🆕 v1.0.0 Minimal Release - NOW AVAILABLE!
 
 **Quick Install** (works on Linux, macOS, Windows):
 
@@ -85,15 +48,15 @@ cargo install terraphim-cli     # Automation CLI (8 commands)
 - ⚡ Lightweight (15 MB RAM, 13 MB disk)
 - 🚀 Fast (<200ms operations)
 
-**Learn more**: [Quickstart](QUICKSTART.md) | [AI Agent Onboarding](docs/src/howto/ai-agent-onboarding-quickstart.md) | [Changelog](https://docs.terraphim.ai/src/changelog.html) | [Cross-Platform Guide](docs/archive/root/CROSS_PLATFORM_STATUS.md)
+**Learn more**: [Quickstart](QUICKSTART.md) | [AI Agent Onboarding](docs/src/howto/ai-agent-onboarding-quickstart.md) | [Changelog](https://docs.terraphim.ai/src/changelog.html) | [Cross-Platform Guide](docs-internal/archive/root/CROSS_PLATFORM_STATUS.md)
 
 You can use it as a local search engine, configured to search for different types of content on StackOverflow, GitHub, and the local filesystem using a predefined folder, which includes your Markdown files.
 
 Terraphim operates on local infrastructure and works exclusively for the owner's benefit.
 
-## Packages and integrations
+## 🎉 v1.0.0 Major Release
 
-Terraphim provides Rust, Node.js and Python integrations:
+We're excited to announce Terraphim AI v1.0.0 with comprehensive multi-language support:
 
 ### ✨ New Packages Available
 - **🦀 Rust**: `terraphim_agent` - Complete CLI and TUI interface via crates.io
@@ -188,9 +151,12 @@ pip install terraphim-automata
 
 3. **Start the backend server**:
    ```bash
-   cargo run
+   bash scripts/run-dev-server.sh
    ```
-   This starts an API endpoint for indexing and querying documents.
+   This starts an API endpoint for indexing and querying documents on
+   `127.0.0.1:8000` in loopback mode (no config key; config requests only from
+   loopback hosts). Any non-loopback bind needs `TERRAPHIM_SERVER_API_KEY`; see
+   `terraphim_server/README.md`.
 
 4. **Run the frontend** (choose one):
 
@@ -328,7 +294,7 @@ terraphim-agent --config terraphim_server/default/quickwit_production_config.jso
 
 **Complete Example:** See [examples/quickwit-log-search.md](examples/quickwit-log-search.md) for incident investigation walkthrough.
 
-## Features introduced in v1.0.0
+## 🆕 v1.0.0 Features
 
 ### 🔍 Enhanced Search Capabilities
 - **Grep.app Integration**: Search across 500,000+ GitHub repositories
@@ -644,8 +610,9 @@ sudo dpkg -i terraphim-ai-desktop_*.deb
 ```
 
 #### Docker
-
-The public server image is `ghcr.io/terraphim/terraphim-ai:latest`. It needs an explicit role configuration and the dependencies for your haystacks. See [Released server qualification](docs/vscode-released-server-qualification.md) for the exact tested image, configuration, runtime dependencies and released VS Code extension results.
+```bash
+docker run ghcr.io/terraphim/terraphim-server:latest
+```
 
 #### Direct Download
 Download pre-built binaries from [GitHub Releases](https://github.com/terraphim/terraphim-ai/releases).

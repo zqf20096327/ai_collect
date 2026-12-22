@@ -29,7 +29,7 @@
 ## Why BARE
 
 - **Built for one chip.** Every kernel is written for GB10's Blackwell `sm_121a`: block-scaled NVFP4 and MXFP8 Tensor-Core math, with no cuBLAS and no generic fallbacks.
-- **Fast without cutting corners.** On Qwen4-35B-A3B (measured on `v0.9.1`), BARE prefills cold prompts at 3,115 tok/s (2K tokens) and 2,540 tok/s at 128K, and decodes at 138 tok/s on code and 224 tok/s on copy-and-edit. On Muse Glimmer 1.5 30B NVFP4 (`v0.9.3`), opt-in `FAST` mode reaches 2,536 tok/s (2K) and 2,011 tok/s (32K) cold prefill and 51.5–69.2 tok/s `B=16` DFlash-2 decode at ~51 W, while `EXACT` matches the baseline bit-for-bit. Speculative decoding is checked token by token, so the output is the same as without it.
+- **Fast without cutting corners.** On Qwen4-35B-A3B (`v0.9.5`, `--fp8-dense` + DFlash2, `temperature: 0`), BARE decodes at 164.8 tok/s on reasoning, 111.6 tok/s on code and 107.6 tok/s on guided JSON, and prefills cold prompts at 3,115 tok/s (2K) and 2,540 tok/s (128K). On Muse Glimmer 1.5 30B NVFP4 (`v0.9.5`), opt-in `FAST` mode decodes at 60.5-75.1 tok/s `B=16` DFlash-2 and prefills at 2,839 tok/s (2K) and 2,165 tok/s (32K), while `EXACT` matches the baseline bit-for-bit. Speculative decoding is checked token by token, so the output is the same as without it. Per-prompt tables: [Qwen4](benchmarks/v0.9.5-qwen4/README.md) and [Muse Glimmer](benchmarks/v0.9.5-muse-glimmer/README.md).
 - **Small and simple.** One ~23 MB binary (7.4 MB tarball), installed with one command. Keep it running in the background with `bare service`.
 - **Fits your tools.** OpenAI and Anthropic APIs, so Claude Code runs on it fully local, plus hot-swappable LoRA adapters, 262K context and an NVMe prefix cache.
 
@@ -109,7 +109,7 @@ claude --model RadixArk/Qwen4-35B-A3B-NVFP4
 | **`inkling2_loop`** | `thinkingmachines/Inkling-2-Mini` *(+ compatible fine-tunes, text + ViT vision)* | NVFP4 (L0–19) + MXFP8 (L20–23) MoE, BF16 or `--fp8-dense` trunk | `DFlash2` (`--drafter dflash2`, 128K NVFP4 shortlist), `DSpark` (`--drafter dspark`), Tree + Suffix Lookup | [recipes/inkling-2-mini.md](recipes/inkling-2-mini.md) |
 | **`qwen3_moe`** | `nvidia/Qwen3-30B-A3B-NVFP4` *(+ compatible ModelOpt NVFP4 Qwen3-MoE checkpoints)* | ModelOpt NVFP4 linears & MoE, BF16 or `--fp8-dense` LM head | Plain greedy / sampled (no drafter required) | [recipes/qwen3-30b-a3b.md](recipes/qwen3-30b-a3b.md) |
 | **`qwen3_5`** | `unsloth/Qwen3.8-27B-NVFP4` (dense hybrid text decoder) | Compressed-tensors NVFP4 + FP8, FP8 KV, FP32 recurrent state | Target-only greedy / sampled; single sequence | [recipes/qwen3.8-27b-nvfp4.md](recipes/qwen3.8-27b-nvfp4.md) |
-| **`muse_glimmer`** | `meta-models/Muse-Glimmer-1.5-30B-NVFP4` (dense, text + lazy ViT-G/14 vision) | ModelOpt W4A16_NVFP4 attention, NVFP4 MLP, BF16 or opt-in `--nvfp4-kv`, MXFP8+NVFP4 vision | DFlash-2 `B=16` tree / linear (`--drafter dflash2`), 128K shortlist, lookup, lossless sampled spec; L1/`.bssd` cache, ATEM tools & guided JSON | [Muse Glimmer 1.5 recipe](recipes/muse-glimmer-1.5-30b-nvfp4.md) |
+| **`muse_glimmer`** | `meta-models/Muse-Glimmer-1.5-30B-NVFP4` (dense, text + lazy ViT-G/14 vision) | ModelOpt W4A16_NVFP4 attention, NVFP4 MLP, BF16 or opt-in `--nvfp4-kv`, MXFP8+NVFP4 vision, optional startup `--adapter` projection edit | DFlash-2 `B=16` tree / linear (`--drafter dflash2`), 128K shortlist, lookup, lossless sampled spec; L1/`.bssd` cache, ATEM tools & guided JSON | [Muse Glimmer 1.5 recipe](recipes/muse-glimmer-1.5-30b-nvfp4.md) |
 
 > GGUF (`llama.cpp`) and MLX (Apple Silicon) weight files are unsupported. BARE rejects unregistered Hugging Face `model_type` families such as `llama`, `gemma3`, `mistral`, and `deepseek` at startup. See [CONTRIBUTING.md](CONTRIBUTING.md) for wiring an architecture into `BareModelEngine`.
 
@@ -163,13 +163,13 @@ See turnkey model playbooks in [recipes/qwen4-35b-a3b.md](recipes/qwen4-35b-a3b.
   <img src="benchmarks/bare-qwen4-prefill-benchmark.png" alt="BARE v0.9 Qwen4-35B-A3B prefill benchmark: 3,115 tok/s at 2K, 2,987 at 8K, 2,837 at 32K, 2,540 at 128K" width="49%">
 </p>
 
-<sub>Qwen4-35B-A3B charts above were measured on v0.9.1 on one DGX Spark, median of 3 runs. The prompts, raw reports and the script are in [benchmarks/v0.9-qwen4](benchmarks/v0.9-qwen4/README.md). Earlier Inkling-2-Mini charts (v0.7) and the version history are in [benchmarks/README.md](benchmarks/README.md).</sub>
+<sub>Qwen4-35B-A3B charts above were measured on v0.9.1 on one DGX Spark, median of 3 runs. The prompts, raw reports and the script are in [benchmarks/v0.9-qwen4](benchmarks/v0.9-qwen4/README.md). Earlier Inkling-2-Mini charts (v0.7) and the version history are in [benchmarks/README.md](benchmarks/README.md). The same decode suite re-measured on `v0.9.5` (code 111.6, guided JSON 107.6, reasoning 164.8, prose 73.0 tok/s) is in [benchmarks/v0.9.5-qwen4](benchmarks/v0.9.5-qwen4/README.md).</sub>
 
 <p align="center">
   <img src="benchmarks/bare-muse-glimmer-1.5-benchmark.png" alt="BARE v0.9.3 Muse Glimmer 1.5 30B NVFP4 benchmark: 69.2 tok/s copy/edit, 56.7 Rust, 51.5 prose, 2,536 tok/s 2K cold prefill, 2,011 tok/s 32K cold prefill" width="78%">
 </p>
 
-<sub>Measured on v0.9.3 on one DGX Spark, interleaved A B C C B A (median of 2 pairs; 1 pair at 32K prefill). Summary, chart script, reference JSON, and recipe: [benchmarks/v0.9.3-muse-glimmer](benchmarks/v0.9.3-muse-glimmer/README.md), [muse-glimmer-1.5-30b-nvfp4.json](benchmarks/reference/muse-glimmer-1.5-30b-nvfp4.json), and [recipes/muse-glimmer-1.5-30b-nvfp4.md](recipes/muse-glimmer-1.5-30b-nvfp4.md).</sub>
+<sub>Measured on v0.9.3 on one DGX Spark, interleaved A B C C B A (median of 2 pairs; 1 pair at 32K prefill); `v0.9.4` FAST cold prefill reaches 2,839 tok/s at 2K and 2,165 tok/s at 32K. Summary, chart script, reference JSON, and recipe: [benchmarks/v0.9.3-muse-glimmer](benchmarks/v0.9.3-muse-glimmer/README.md), [muse-glimmer-1.5-30b-nvfp4.json](benchmarks/reference/muse-glimmer-1.5-30b-nvfp4.json), and [recipes/muse-glimmer-1.5-30b-nvfp4.md](recipes/muse-glimmer-1.5-30b-nvfp4.md). `v0.9.5` per-prompt decode (both `EXACT` and `FAST`, with acceptance and output hashes) is in [benchmarks/v0.9.5-muse-glimmer](benchmarks/v0.9.5-muse-glimmer/README.md).</sub>
 
 ---
 
@@ -279,6 +279,11 @@ client-side wall-clock time:
 | `--port <port>` | `8080` | `serve` | TCP port for HTTP server |
 | `--api-key <key>` | `BARE_API_KEY` | `serve` | Require `Authorization: Bearer <key>` or `x-api-key: <key>` on `/v1/*`, `/metrics`, and `/telemetry/v1` (`/health` stays open) |
 | `--cors-origin <origin>` | `BARE_CORS_ORIGIN`, else off | `serve` | Send CORS headers for this origin (`'*'` or e.g. `http://localhost:3000`); off: no CORS headers and `OPTIONS` returns `405` |
+| `--default-temperature <0..=2>` | `BARE_DEFAULT_TEMPERATURE`, else unset | `serve` | Server-side `temperature` for requests that omit it (built-in: `0.0` OpenAI, `1.0` Anthropic). `/v1/messages` caps a default above `1.0` at `1.0`; explicit client values always win |
+| `--default-top-p <0..=1>` | `BARE_DEFAULT_TOP_P`, else unset | `serve` | Server-side `top_p` for requests that omit it (built-in `1.0`) |
+| `--default-top-k <N\|-1>` | `BARE_DEFAULT_TOP_K`, else unset | `serve` | Server-side `top_k` for requests that omit it (`0` or `-1` disables; built-in off). A client `top_k: 0` or `-1` still disables it |
+| `--default-presence-penalty <-2..=2>` | `BARE_DEFAULT_PRESENCE_PENALTY`, else unset | `serve` | Server-side `presence_penalty` for requests that omit it (built-in `0.0`) |
+| `--default-repetition-penalty <(0,4]>` | `BARE_DEFAULT_REPETITION_PENALTY`, else unset | `serve` | Server-side `repetition_penalty` for requests that omit it (built-in `1.0`). Configured defaults appear as `default_sampling` on `GET /v1/models`; invalid values fail at startup before loading weights |
 | `--max-queue <N>` | `32` | `serve` | Max queued HTTP requests before returning `429 Too Many Requests` |
 | `--max-connections <N>` | `256` | `serve` | Max live HTTP connections. At capacity, the server returns `503 Service Unavailable` where possible. |
 | `--max-connections-per-ip <N>` | `32` | `serve` | Max live HTTP connections per non-loopback peer IP. At capacity, the server returns `503 Service Unavailable` where possible. |
@@ -290,6 +295,7 @@ client-side wall-clock time:
 | `--default-lora <name>` | off (`serve`), 1st (`run`/`bench`/`chat`) | Qwen4, Inkling | Route requests naming the base model ID to `<name>` (`"base"` or `<base_id>:base` still routes to unadapted base unless `--lora-merge`) |
 | `--lora-scale <f32>` | `1.0` | Qwen4, Inkling | Global multiplier applied on top of each adapter's `lora_alpha / r` (or `lora_alpha / sqrt(r)` for `use_rslora`) |
 | `--lora-merge` | off | Qwen4, Inkling | Fold a single dense-trunk `--lora` directly into weights at load (`0 µs` runtime overhead; disables unadapted `base` route) |
+| `--adapter <path>` | off | Muse Glimmer | Load one startup projection-edit `.safetensors` file (fused into post-norm, isolated by `.bssd` cache identity; incompatible with `--lora*`) |
 | `--drafter <dflash2\|dspark\|path>` | off | Inkling, Qwen4, Muse Glimmer | Enable speculative decoding with `DFlash2` (HF, local dir, or auto-discovered assistant) or bundled `DSpark` |
 | `--spec` | off | Qwen4, Inkling | Enable bundled `Dflash2/` (Qwen4) or bundled `DSpark` (Inkling) |
 | `--draft-steps <auto\|1..=7>` | `auto` | Qwen4, Inkling, Muse Glimmer | Adaptive draft length controller (`auto`) or fixed draft length `K` (Muse Glimmer: `1..=15`) |
@@ -319,6 +325,11 @@ client-side wall-clock time:
 | `BARE_SERVICE` | `bare-qwen4.service` | systemd user unit managed by `bare service` |
 | `BARE_API_KEY` | unset | Default bearer / `x-api-key` secret for `bare serve`, and the key used by `bare monitor` and `bare chat` |
 | `BARE_CORS_ORIGIN` | unset | Default `--cors-origin`; unset sends no CORS headers |
+| `BARE_DEFAULT_TEMPERATURE` | unset | Default `--default-temperature`; empty is unset |
+| `BARE_DEFAULT_TOP_P` | unset | Default `--default-top-p`; empty is unset |
+| `BARE_DEFAULT_TOP_K` | unset | Default `--default-top-k` (`-1` disables); empty is unset |
+| `BARE_DEFAULT_PRESENCE_PENALTY` | unset | Default `--default-presence-penalty`; empty is unset |
+| `BARE_DEFAULT_REPETITION_PENALTY` | unset | Default `--default-repetition-penalty`; empty is unset |
 | `BARE_SSD_CACHE_DIR` | unset | Default NVMe SSD prefix-cache directory |
 | `BARE_SSD_CACHE_GB` | `32.0` | Default NVMe SSD cache capacity in GiB |
 | `BARE_NO_LOOKUP` | `0` | Set `1` to disable CPU prompt/history suffix lookup |
@@ -386,7 +397,7 @@ cargo build --release --locked
 
 Kernels are compiled only for `sm_121a` (CUDA 12.9+, 13.0 recommended; 12.8 has no `sm_121`); the build fails loudly on toolkits without it. On a machine without the NVIDIA driver (CI), set `BARE_CUDA_STUBS=1` to link against the toolkit's `libcuda.so` stub. See [CONTRIBUTING.md](CONTRIBUTING.md) for adding recipes ([template](recipes/TEMPLATE.md)) or new architectures.
 
-Benchmark harness and historical progression (`v0.1` → `v0.9.3`): [benchmarks/README.md](benchmarks/README.md) and [benchmarks/v0.1-dgx-spark.md](benchmarks/v0.1-dgx-spark.md).
+Benchmark harness and historical progression (`v0.1` → `v0.9.5`): [benchmarks/README.md](benchmarks/README.md) and [benchmarks/v0.1-dgx-spark.md](benchmarks/v0.1-dgx-spark.md).
 
 ## License
 BARE is licensed under Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [SECURITY.md](SECURITY.md). Model weights have their own licenses.

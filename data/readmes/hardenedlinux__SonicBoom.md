@@ -16,6 +16,12 @@ with speculation on or off; llama.cpp's differs from its own plain output on
 It also runs Qwen3.6-35B-A3B — 35B parameters, 3B active, 20.5 GB of weights —
 on the same 8 GB card, streaming its experts from pinned host memory.
 
+The same single `.so` on the same 8 GB RTX 3050 also drives multimodal
+generation — **Wan2.2-T2V-A14B** 720p video, **MOSS-Image** text-to-image /
+image-to-image / inpainting, and **CosyVoice3** TTS — plus native
+deterministic **LoRA and ChatML training**. Zero Python. Zero PyTorch.
+Zero OOM.
+
 SonicBoom is written from the ground up in C++ and CUDA, exposed through a
 stable C ABI, with GNU Guile as its first-class language. No Python
 interpreter, pip or wheel tree is involved in inference.
@@ -59,10 +65,11 @@ floor; llama.cpp is at 11.93% on Gemma 4 E4B and 10.36% on Qwen2.5-7B.
 
 | Workload | SonicBoom | llama.cpp | Ratio |
 |---|---:|---:|---:|
-| Decode, context 512 | 40.6 tok/s | 43.2 tok/s | 0.94× |
-| Decode, context 4K | 38.3 tok/s | 41.4 tok/s | 0.92× |
-| Prefill, 512-token prompt | 1600 tok/s | 1594 tok/s | 1.00× |
-| Prefill, 8K-token prompt | 1008 tok/s | 1425 tok/s | 0.71× |
+| Decode, context 512 | 40.7 tok/s | 43.4 tok/s | 0.94× |
+| Decode, context 4K | 38.3 tok/s | 41.5 tok/s | 0.92× |
+| Prefill, 512-token prompt | 1575 tok/s | 1626 tok/s | 0.97× |
+| Prefill, 8K-token prompt | 1438 tok/s | 1443 tok/s | 1.00× |
+| Prefill, 32K-token prompt | 1022 tok/s | 1046 tok/s | 0.98× |
 
 Both runtimes run the same GGUF on the same machine: RTX 3050 8 GB (sm_86),
 Ryzen 5 5500, llama.cpp `43fe9c642` with `-ngl 99 -fa on`. Each figure in the
@@ -89,6 +96,82 @@ use. Qwen3.6-35B-A3B, a 35B-parameter routed-expert model, runs on the same
 8 GB card with its experts streamed from host memory: 18.9 tok/s on the
 512-token chat set against llama.cpp's 22.0.
 
+## Multimodal
+
+Zero Python. Zero PyTorch. Zero OOM. Every sample below was generated locally on
+a single **RTX 3050 8 GB** through the same `libsonicboom.so` and `boom` CLI.
+
+<table>
+  <tr>
+    <th align="center">MOSS-Image-SFT · 1024×1024 · 12 steps</th>
+    <th align="center">Wan2.2-A14B · 704×1280 · 81f · 2-step refine</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/moss-image-1024-12step.webp" alt="MOSS-Image-SFT 1024x1024 12-step portrait generated on RTX 3050 8 GB" width="380">
+    </td>
+    <td align="center">
+      <a href="assets/wan22-a14b-720p-81f-refine.mp4">
+        <img src="assets/wan22-a14b-720p-81f-refine.webp" alt="Wan2.2-A14B 704x1280 81-frame 2-step refined video generated on RTX 3050 8 GB" width="214">
+      </a>
+      <br><sub>Click for full 704×1280 MP4 (16 fps, 5.06 s, 480p → 720p 2-step refine)</sub>
+    </td>
+  </tr>
+</table>
+
+| Model | Workload (RTX 3050 8 GB) | Latency | Peak VRAM / Host |
+|---|---|---:|---|
+| **Wan2.2-T2V-A14B** (27B / 14B active, Q4_K_M, LightX2V 4-step LoRA, `cfg=1`) | `480×832`, 81f (5.06 s), 4 steps | **501 s** (8m 21s, **7.99×** vs 20-step 4,006 s) | 5,674 MiB / 10.7 GB RSS |
+| **Wan2.2-T2V-A14B** (27B / 14B active, Q4_K_M, LightX2V 4-step LoRA, `cfg=1`) | `704×1280`, 61f (3.81 s), 4 steps | **1,120 s** (18m 40s) | 7,818 MiB / 11.1 GB RSS |
+| **Wan2.2-A14B** (480p → 720p 2-step latent refine, `--refine-video`) | `704×1280`, 61f / 81f (5.06 s), 2 steps | **658 s** (**1.70×** vs direct) / **994 s** (16m 34s) | 6,509 / 7,589 MiB |
+| **Wan2.2-I2V-A14B** (first-frame-locked I2V, 4-step LoRA, `cfg=1`) | `480×832`, 81f (5.06 s), 4 steps | **542 s** (9m 02s) | 5,857 MiB / 11.1 GB RSS |
+| **MOSS-Image-SFT** (T2I, `boom_fattn_full` + AVX2 BF16 text encode) | `1024×1024`, 8 steps (warm / cold) | **41.1 s** / 61.4 s (text encode **5.1×**: 30.0 → 5.84 s, warm hit **0.0 ms**) | 6,875 MiB |
+| **MOSS-Image-SFT** (I2I `--image --strength 0.6`, `--step-cache fast`) | `1024×1024`, 12 steps | **55.4 s** (45.3 dB PSNR vs off) | Zero OOM |
+| **MOSS-Image-SFT** (Inpainting `--image --mask`) | `1024×1024`, keep-region fidelity | **42.49 dB** PSNR | Zero OOM |
+| **CosyVoice3-0.5B** (TTS) | Native `--instruct` & `--prompt-dir` voice control | Local GPU | Zero OOM |
+
+- **Generic VRAM-adaptive residency.** Zero GPU-name hardcoding: `Wan2.2-T2V-A14B` computes resident layers from free VRAM automatically (`8 GB → 0/40 stream`, `12 GB → 18/40 hybrid`, `16 GB → 37/40 hybrid`, `24/32 GB → 40/40 full`), paired with background pinned prefetch and capability-keyed `boom_fattn_full` per-device autotuning.
+- **Warm resident image batching.** `boom image --prompts-file` keeps text encoder, DiT, and VAE resident across consecutive T2I/I2I calls with bounded embedding caching.
+- **Bit-identical verification.** A14B 33f smoke runs match bit for bit; AVX2 BF16 text encoding matches scalar with `max_abs=0`.
+
+```sh
+# Text-to-image (also supports --prompts-file, --image, --mask, --step-cache)
+build/bin/boom image --model models/MOSS-Image-SFT \
+  --prompt "Luxury editorial portrait at golden hour" \
+  --size 1024x1024 --steps 12 --seed 42 --out out.png
+
+# Text-to-video (Wan2.2-T2V-A14B + 4-step LightX2V LoRA, native 16 fps)
+build/bin/boom video --model models/wan22-a14b \
+  --lora-high models/wan22-a14b/loras/wan2.2_t2v_A14b_high_noise_lora_rank64_lightx2v_4step_1217.safetensors \
+  --lora-low  models/wan22-a14b/loras/wan2.2_t2v_A14b_low_noise_lora_rank64_lightx2v_4step_1217.safetensors \
+  --prompt "Cinema close-up portrait in warm amber light" \
+  --size 704x1280 --frames 61 --steps 4 --cfg 1.0 --quant q4_k --out out.mp4
+
+# Text-to-speech with native voice instruction
+build/bin/boom tts --model models/Fun-CosyVoice3-0.5B \
+  --text "Welcome to SonicBoom." --instruct "Please speak slowly." --out out.wav
+```
+
+Community multimodal benchmarks live in a **separate script** so you can run
+image, video, and TTS independently of the LLM text benchmark
+(`tools/community-bench.sh`):
+
+```sh
+tools/community-multimodal-bench.sh \
+  --image-model models/MOSS-Image-SFT \
+  --video-model models/wan22-a14b --video-lora models/wan22-a14b/loras \
+  --tts-model models/Fun-CosyVoice3-0.5B
+```
+
+## Training
+
+End-to-end native training runs in C++ and CUDA through the same `boom` CLI.
+Zero Python. Zero PyTorch.
+
+- **Full pipeline:** `boom prep` (ChatML JSONL → shards) → `boom train` (LoRA or full fine-tuning) → merge (`float32` / `bfloat16`) → `boom prune` (corpus vocabulary pruning) → `boom quant` (GGUF quantization).
+- **Deterministic release gates:** `train determinism (chatml)` and `train determinism (lora)` are verified on every release gate run.
+- **Details:** [docs/training.md](docs/training.md) and [docs/cli.md](docs/cli.md).
+
 ## Reproducible
 
 - **Same input, same output.** This holds with the same version, the same GPU
@@ -107,16 +190,16 @@ Details: [docs/reproducibility.md](docs/reproducibility.md).
 
 Linux x86-64 packages are published with every release; no build step and no
 environment variables are needed. Pick the build for your GPU from
-[v0.1.3](https://github.com/hardenedlinux/SonicBoom/releases/tag/v0.1.3) —
+[v0.1.4](https://github.com/hardenedlinux/SonicBoom/releases/tag/v0.1.4) —
 `sm86` (RTX 30-series), `sm89`, `sm120`, or `all`.
 
 ```sh
 # tarball: bin/, lib/, include/, share/guile/, INSTALL.md
-tar xzf sonicboom-0.1.3-linux-x86_64-cuda13-sm86.tar.gz
-sonicboom-0.1.3-linux-x86_64-cuda13-sm86/bin/boom version
+tar xzf sonicboom-0.1.4-linux-x86_64-cuda13-sm86.tar.gz
+sonicboom-0.1.4-linux-x86_64-cuda13-sm86/bin/boom version
 
 # Debian package: /usr/bin/boom, /usr/lib/x86_64-linux-gnu/libsonicboom.so
-sudo apt install ./sonicboom-sm86_0.1.3-1_amd64.deb
+sudo apt install ./sonicboom-sm86_0.1.4-1_amd64.deb
 ```
 
 The CUDA 13.0 runtime is not bundled. NVIDIA's apt packages under
@@ -334,14 +417,17 @@ also surfaced the CUDA 12.9/13.x build and benchmark-harness fixes.
   state across prefill segments.
 - **Kernels.** SonicBoom's own attention kernels (`boom_fattn` for prefill,
   `boom_fdec` for decode and verification) and ggml-derived quantized
-  matmuls. 8.8% of the engine's code is line-identical to llama.cpp (commit
+  matmuls. 6.6% of the engine's code is line-identical to llama.cpp (commit
   `43fe9c642`), almost all of it these matmuls (measured by
   [tools/provenance](tools/provenance/README.md)). The ggml code is
   MIT-attributed in [NOTICE](NOTICE) and is not linked as a dependency.
 - **Compiler.** An MLIR dialect, Boom IR, that lowers fused glue kernels
   straight to PTX. Every pass has an on/off switch.
-- **Beyond LLMs.** MOSS-Image text-to-image through the same C ABI, and a
-  research route that traces Scheme models into graphs, with autograd and
+- **Beyond LLMs.** Wan2.2-T2V-A14B video (VRAM-adaptive streaming, runtime
+  LoRA, 16-channel tiled 3D VAE), MOSS-Image T2I/I2I/inpainting (resident
+  sessions, AVX2 BF16 text encode, step cache), CosyVoice3 TTS, and native
+  deterministic LoRA/ChatML training — all through the same C ABI — alongside
+  a research route that traces Scheme models into graphs with autograd and
   AdamW.
 
 Architecture, scope and roadmap: [docs/architecture.md](docs/architecture.md),

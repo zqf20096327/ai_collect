@@ -91,6 +91,7 @@
 * [Код Дурова](https://t.me/d_code) — Код Дурова: Новости из мира IT.
 * [illumination web](https://t.me/illumination_web) — Новости и полезные ссылки из мира IT, программирование, дизайна, математики и т.д.
 * [Интересное в IT](https://t.me/interestingit) — Разные интересные и полезные ссылки из IT сферы для неспешного чтения.
+* [Gram News](https://t.me/gramnews) — Новости Telegram и TON: беты клиентов, изменения API, кошельки и подарки. Сайт [gramnews.org](https://gramnews.org/).
 
 [(Назад к меню)](#Меню)
 
@@ -151,6 +152,7 @@
 * [Записки программиста](https://t.me/eaxme) — Анонсы постов из блога "Записки программиста" (EAX.ME)
 * [Dodo Pizza Mobile](https://t.me/dodoMobile) — Канал про iOS-разработку в Додо Пицце: swift, UI, книги.
 * [IT Meeting](https://t.me/ITMeeting) — Канал информирования о предстоящих митапах и конференций в области программирования.
+* [Coffee&Code](https://t.me/coffeecode) — Анонсы встреч IT-специалистов за кофе в разных городах и онлайн.
 * [Google Apps Script Russian](https://t.me/gasru) — Все, что связано с Google Apps Script.
 * [Connection with Coding](https://t.me/cccoding) — Канал про программирование и робототехнику.
 * [Game Dev Porn](https://t.me/gamedevporn) — Организованное интересное про геймдев. Киберклан. Делитесь с фаертимой.
@@ -707,6 +709,7 @@
 * [PHPize.online](https://t.me/phpize_online) — Чат поддержки проекта https://PHPize.online Вопросы по функционалу сайта, а также любые вопросы по PHP & SQL
 * [Illuminati Inc.](https://t.me/illuminatinc) - IT-сообщество, в котором обмениваются опытом и делятся полезной информацией
 * [HTML • CSS • JS](https://t.me/russian_frontend) - Сообщество фронтенд разработчиков
+* [DevHarbor](https://t.me/devharborhq) — Международное англоязычное сообщество разработчиков: вопросы и ответы, свои проекты, open source, Linux, безопасность, дроны.
 
 [(Назад к меню)](#Меню)
 
@@ -768,4 +771,393 @@
 * [nginx_ru](https://t.me/nginx_ru) — Сообщество пользователей nginx
 * [pro.enterprise](https://t.me/pro_enterprise) — Сервера, системы хранения данных, hardware, InfoSec, сетевое оборудование, облачные инфраструктуры.
 * [Storage Discussions](https://t.me/storagediscussions) — Чат о системах хранения данных
-* [Ru HomeLab](https
+* [Ru HomeLab](https://t.me/ruhomelab) - Чат о домашних серверах, оборудовании для хоумлаб и селфхосте.
+* [eBPF — русскоязычное сообщество](https://t.me/ru_bpf) — Использование BPF и eBPF в разработке и администрировании
+
+[(Назад к меню)](#Меню)
+
+##### DevOps и Управление конфигурациями
+* [Ansible](https://t.me/pro_ansible) — Чат про Ansible
+* [ChatOps RU](https://t.me/chatops_ru) — Те, кто управляют серверами через чат ботов
+* [RU Devops](https://t.me/ru_devops) — Чат про DevOps
+* [RU.Docker - Официальное Русское Сообщество](https://t.me/ru_docker) — Официальное Русское Сообщество Docker
+* [Puppet](https://t.me/puppet_ru) — Чат про Puppet и управление конфигурациями
+* [Pulumi_ru](https://t.me/pulumi_ru) — Чат про Pulumi
+* [Kubernetes](https://t.me/kubernetes_ru) — Kubernetes русскоговорящее сообщество
+* [Метрики](https://t.me/metrics_ru) — Чат про метрики, мониторинг и анализ данных
+* [Сбор и аналитика системных сообщений](https://t.me/ru_logs) — Русскоговорящая группа по аналитике syslog/structured log. ElasticSearch, Mtail, Graylog и т.п.
+* [ru_gitlab](https://t.me/ru_gitlab) — Чат про GitLab
+* [E.L.K. - elasticsearch](https://t.me/elk_ru) — Обсуждаем вопросы, посвященные Elastic / Logstash / Kibana и всей экосистеме. Обмениваем идеями, новостями и решаем проблемы.
+* [DevOps](https://t.me/devops_ru) — Чат про DevOps
+* [DevSecOps](https://t.me/devsecops_ru) — Чат про DevOps и Security
+* [ru_jenkins](https://t.me/ru_jenkins) — Чат про Jenkins
+* [Envoy Proxy](https://t.me/envoyproxy_ru) — Чат про Envoy Proxy
+* [werf_ru](https://t.me/werf_ru) — Чат про Werf
+* [Saltstack](https://t.me/saltstack) — Чат про Salt
+* [Scalability Camp](https://t.me/scalability_camp) — Чат про распредёленные системы
+* [Gravitee](https://t.me/gravitee_ru) — Чат про Gravitee
+* [Keycloak](https://t.me/keycloak_ru) — Чат про Keycloak
+* [Podman](https://t.me/ru_podman) — Чат о Podman
+* [monhouse.tech](https://t.me/monhouse_tech) — Чат про мониторинг и оперативное управление
+* [Azure RU Community](https://t.me/AzureRUCommunity) — Чат обАжур - про публичное облако MS Azure
+* [GCP RU Community](https://t.me/google_cloud_ru)  — Русскоязычное сообщество специалистов работающих с Google Cloud
+* [Deckhouse (на русском)](https://t.me/deckhouse_ru) — Чат о Kubernetes-платформе Deckhouse
+* [OpenShift](https://t.me/ru_openshift) — Русскоязычное сообщество OpenShift
+* [CloudNativePG — Русскоговорящее сообщество](https://t.me/cnpg_ru) — Чат про CNPG, конфигурации и возможностям. Новости, вопросы, идеи и т.д.
+
+[(Назад к меню)](#Меню)
+
+##### QA
+* [RU](https://t.me/qa_ru) — Чат русскоговорящего сообщества QA
+* [Junior](https://t.me/qajuniors) — Чат для джунов
+* [Chatka](https://t.me/qa_chatka) — Чат про тестирование с нуля
+* [Automation](https://t.me/qa_automation) — Чат по автоматизации
+* [CV](https://t.me/qa_resumes) — Чат для размещения резюме
+* [Отзывы на компании](https://t.me/qa_bad_company) — Чат про позитивные и негативные отзывы на компании
+* [Finance](https://t.me/qa_fin) — Чат про зарплату, офферы, прибавки
+* [Курсы](https://t.me/qa_courses) — Чат обсуждения курсов по тестированию
+* [QA tracktor](https://t.me/QA_relocate) — Группа для QA интересующихся релокацией
+* [QA_Interviews](https://t.me/qa_interviews) — Чат для прохождения собеседований на youtube
+* [Mentors](https://t.me/qa_mentors) — Чат для поиска менторов и менти в области QA
+* [Mentorpiece](https://t.me/to_be_qa_chat) — Чат ответов и советов по QA от QA-менторов Mentorpiece с опытом 10+ лет
+* [QA — Load & Performance](https://t.me/qa_load) - Чат про производительность
+
+[(Назад к меню)](#Меню)
+
+##### Базы Данных
+* [DBA](https://t.me/dba_ru) — Группа обсуждения популярных СУБД и их администрирования
+* [pgsql](https://t.me/pgsql) — Чат про PostgreSQL
+* [PostgresChat](https://t.me/postgreschat) — Чат про PostgreSQL (English)
+* [PostGIS](https://t.me/postgis) — Чат о PostGIS (работа с географическиими данными в PostgreSQL)
+* [PostgreSQL + 1C](https://t.me/PostgreSQL_1C_Linux) — Чат про нюансы работы 1С с PostgreSQL
+* [MySQL](https://t.me/mysql_db) — Чат про MySQL
+* [Oracle](https://t.me/oracle_ru) — Чат про Oracle
+* [SqlCom - Стиль жизни SQL](https://t.me/sqlcom) — Чат про Microsoft SQL Server
+* [ElasticSearch](https://t.me/elasticsearch_ru) — Чат про ElasticSearch
+* [MongoDBRussian](https://t.me/MongoDBRussian) — Чат про MongoDB
+* [ScyllaDB](https://t.me/scylladb_ru) — Чат про ScyllaDB
+* [ClickHouse](https://t.me/clickhouse_ru) — Чат про ClickHouse
+* [YugabyteDB](https://t.me/yugabytedb) — Чат про YugabyteDB
+* [YDB](https://t.me/yandexdatabase_ru) — Чат про YDB
+* [Teradata](https://t.me/teradata_ru) — Чат о Терадате
+* [Tarantool](https://t.me/tarantoolru) — Чат про Tarantool
+* [SQLite](https://t.me/sqliter_chat) — Чат про SQLite
+* [Firebase](https://t.me/firebase_ru) — Чат про Firebase
+* [SQL_Ninja](https://t.me/sql_ninja) — Флудильня группы MS SQL Server
+* [ksqlDB](https://t.me/ksqldb) — Чат про ksqlDB
+* [dbmsdev](https://t.me/dbmsdev) — Чат о разработке СУБД
+* [Разработка СУБД](https://t.me/dev_dbms_ru) — Чат разработчиков СУБД
+* [pgCodeKeeper](https://t.me/pgcodekeeper) — Чат [opensource](https://github.com/pgcodekeeper/pgcodekeeper)-проекта [pgCodeKeeper](https://pgcodekeeper.org)
+* [SQLize.online](https://t.me/sqlize) — Чат проекта [SQLize](https://sqlize.online/) - обсуждаются вопросы по функционалу сайта, а также любые вопросы по SQL
+* [Greenplum](https://t.me/greenplum_russia) - Чат о Greenplum
+
+[(Назад к меню)](#Меню)
+
+##### Big Data, Машинное обучение, deep learning и data science
+* [Big Data & Machine Learning](https://t.me/bigdata_ru) — Чат по большим данным, обработке и машинному обучению
+* [Data Science / AI / ML / Big Data](https://t.me/bigdata_en) — All about Data Science: AI, Big Data, Machine Learning, and how to cook it right. English.
+* [Data Engineers](https://t.me/hadoopusers) — Чат про Spark, Hadoop, Yarn, Mesos, и т.п.
+* [Нейронные сети](https://t.me/joinchat/ABI4pz6rz2iVzWUzaVqpmA) — Чат про нейронные сети
+* [NLP_RU Natural Language Processing](https://t.me/nlp_ru) — Чат про Natural Language Processing и Text Mining
+* [NLP Chat](https://telegram.me/joinchat/ABI4p0BMRAByXDgJqo5uhQ) — Чат про Natural Language Processing
+* [Группа Kaggle Global](https://t.me/kaggle) — Чат про Kaggle, решение проблем, идеи и сотрудничество
+* [Python для анализа данных](https://t.me/pydata_chat) — Чат про применение Python для анализа данных, в особенности для различного рода автоматизации и аналитики.
+* [Catboost_ru](https://t.me/catboost_ru) — Русскоязычный чат библиотеки CatBoost (англ. чат [Catboost_en](https://t.me/catboost_en))
+* [Natural Language Processing](https://t.me/natural_language_processing) — Чат про Natural Language Processing
+* [Распознавание речи](https://t.me/speech_recognition_ru) — Распознавание, синтез речи и речевые технологии
+* [DL in NLP discussion group](https://t.me/dlinnlp_discuss) — Чат про DL in NLP (МФТИ)
+* [Чат Tableau](https://t.me/tableau_chat) — Сообщество Tableau-пользователей в России
+* [better data community](https://t.me/betterdatacommunity) — Сообщество фанатов градиентов. Большой тематический чат-форум по DS
+* [ITMO.OpenSource](https://t.me/itmo_opensource) - Сообщество энтузиастов научного открытого кода в сфере ИИ.
+
+[(Назад к меню)](#Меню)
+
+##### Информационная безопасность, криптография, защита информации
+* [RU.CRYPTOGRAPHY](https://t.me/ru_cryptography) — Группа про криптографию, алгоритмы, шифры и ключи.
+* [secinfosec](https://t.me/secinfosec) — Группа про информационную безопасность.
+* [Безопасность АСУ ТП / ICS / SCADA](https://t.me/RuScadaSec) — Чат по кибербезопасности АСУ ТП для интерактивного обмена информацией по теме.
+* [#ctfchat](https://t.me/ctfchat) — Чат CTF
+* [IT Security Talk](https://t.me/itsectalk) — IT Security Talk (english)
+* [Hacker May Cry](https://t.me/mrl_hack) — Чат для взаимопомощи в сфере информационной безопасности, хакинга и программирования.
+* [Chat Security / ИБач чат](https://t.me/Chat_Security) — Обсуждение всего, что касается информационной безопасности.
+* [WebPwnChat](https://t.me/WebPwnChat) — Чат про уязвимости и атаки на веб-приложения.
+* [DCG#7812 DEFCON-RUSSIA](https://t.me/DCG7812) — Чат DefCon Санкт-Петербург (+7 812)
+* [Hack & Crack](https://t.me/hack_cpp) — Hack & Crack CPP
+* [IBM QRadar](https://t.me/QRadarChat) — IBM QRadar SIEM group (EN)
+* [PfSense](https://t.me/ru_pfsense) — Чат про PfSence
+* [MaxPatrol SIEM](https://t.me/MPSIEMChat) — Чат про MaxPatrol SIEM
+* [152-ФЗ и Персональные данные](https://t.me/fz152pdn) — Чат про защиту персональных данных согласно ФЗ 152
+* [ATT&CK® COMMUNITY RUSSIA](https://t.me/attack_community) — Сообщество русскоязычных специалистов по компьютерной безопасности, использующих MITRE ATT&CK®.
+* [Apple CyberSecurity RU](https://t.me/apple_cybersec) — Группа по кибербезопасности операционных систем (macOS, iOS etc) и экосистемы Apple.
+* [TheHive and Cortex Russian Community](https://t.me/TheHiveRussia) — Группа для русскоязычного комьюнити по системам TheHive и Cortex
+* [ИБ в Финсекторе](https://t.me/FinSecurity) — Обсуждаем вопросы обеспечения информационной безопасности финансовых организаций
+
+[(Назад к меню)](#Меню)
+
+##### Операционные системы
+* [A2 Operating System](https://t.me/A2OperatingSystem) — Чат сообщества A2 ОС
+* [ArchLinux RU](https://t.me/archlinux_ru) — ArchLinux
+* [Arch Linux RU](https://t.me/ArchLinuxChatRU) — Анархия!
+* [Astra Linux](https://t.me/joinchat/Bzt6QkHm1ZPzItPE2C9Fug) — Чат про Astra Linux
+* [CentOS](https://t.me/centos_ru) — Чат про CentOS
+* [Debian](https://t.me/DebianRu) — Чат про Debian
+* [elementaryOS](https://t.me/elementaryosuser) — Community of elementary OS users (EN)
+* [Fedora](https://t.me/fedora) — Чат про Fedora (англ.)
+* [Russian Fedora](https://t.me/russianfedora) — Чат про Fedora (рус.)
+* [freebsd_ru](https://t.me/freebsd_ru) — Чат про FreeBSD
+* [Gentoo](https://t.me/russian_gentoo) — Чат про Gentoo
+* [Russian Guix System](https://t.me/gnu_guix_ru) — Чат про Guix и Guix System
+* [Gnome RU](https://t.me/gnome_ru) — Чат про Gnome
+* [Gnome Rus](https://t.me/gnome_rus) — Ещё один чат про GNOME
+* [Gnome Global](https://t.me/gnome_global) — Чат про Gnome (English)
+* [Haiku](https://t.me/haiku_os) — Чат про Haiku (англ.)
+* [OS Haiku - общение](https://t.me/HaikuOS_RU_chat) — Чат про Haiku (рус.)
+* [KDE Россия](https://t.me/kde_ru) — Чат русскоязычного сообщества KDE (пользователи и разработчики)
+* [KDE neon users](https://t.me/kdeneon) — English speaking community of KDE neon
+* [Kolibri OS](https://t.me/kolibri_os) — Group about fastest graphical operating system written in assembly.
+* [🍃RU.MINT](https://t.me/ru_mint) — Официальное Русское Сообщество Linux Mint
+* [Linux Mint Україна](https://t.me/linuxmint_com) — Linux Mint Україна. cтрогие правила
+* [NixOS RU](https://t.me/ru_nixos) — Чат про Nix и NixOS
+* [Linux Help](https://t.me/grouplinux) — Чат взаимопомощи по линуксу.
+* [iHack - Hackintosh & Jailbreak](https://t.me/macosx86) — Чат про Хакинтош и MacOS
+* [Manjaro ru](https://t.me/manjarolinux) — Чат про Manjaro Linux
+* [openSuse](https://t.me/ru_openSUSE) — Чат про openSuse
+* [ParrotSecRU](https://t.me/ParrotSecRU) — Чат про ParrotSec OS. Для линуксоидов, специалистов по ИБ.
+* [Свидетели ReactOS](https://t.me/reactos_ru) — Чат про ReactOS
+* [slackware](https://t.me/slackware_ru) — Чат про Slackware
+* [SourceBasedOS](https://t.me/SourceBasedOS) — Чат про source based ОС
+* [Ubuntu](https://t.me/ru_ubuntu) — Чат про Ubuntu (Kubuntu, Lubuntu, Xubuntu)
+* [Lubuntu](https://t.me/Lubuntu_Ru) — Чат про Lubuntu
+* [Ламповый Linux 💡](https://t.me/lampovy_linux) - Чат о линксе для самых отчужденных
+* [Pro.Windows](https://t.me/pro_windows) — Чат про Microsoft Windows и всё, что с этим связано
+* [Tiling WM Mastery](https://t.me/tiling_wm_mastery) — Чат про тайлинговые менеджеры
+* [IBM i (OS/400)](https://t.me/ibm_i) — Обсуждение системы IBM i и программирования в этой системе на CL, RPG, C/C++, Java, Cobol.
+* [webOS чат](https://t.me/weboschat) — Чат об открытой операционной системе для умных телевизоров
+* [Radix cross Linux](https://t.me/rcl_chat/) — GNU/Linux дистрибутив для встроенных и персональных машин (статьи, поддержка, чат)
+
+[(Назад к меню)](#Меню)
+
+##### Математика и естественные науки
+* [Мехмат МГУ](https://t.me/mechmath) — Внутренний чат Мехмата МГУ
+* [higher.math](https://t.me/higher_math) — Чат про математику
+* [comput.math](https://t.me/comput_math) — Вычислительная математика и численные методы. MATLAB, Octave, Scilab, Python, Julia, F#, C++
+* [Physic Pub](https://t.me/physpub) — Чат про физику
+* [Starter Math](https://t.me/starter_math) — Чат про математику для начинающих
+* [Математический чат](https://t.me/typmath_chat) — Уютное логово математиков
+* [μεταγεωμετρία](https://t.me/metageometria) — Метагеометрия: 4D, гиперболические геометрии, порталы и т.д.
+* [Геометрический чатик](https://t.me/joinchat/DxYaB0QLindiVZpW32-rfQ) — Разговоры о геометрии и задачах ([канал](https://t.me/geometrykanal))
+* [pro.latex](https://t.me/pro_latex) — Система компьютерной вёрстки LaTeX
+* [Infernal Math](https://t.me/matheden) —  Ещё один математический чат
+* [pro.math](https://t.me/promath_ru) — Ещё один
+* [Physics.Math.Code](https://t.me/math_code) — Математика и смежное
+* [Типы в языках программирования, моделирования](https://t.me/typeslife) — STLC, MLTT, теория типов, теория доменов, теория категорий, онтология
+* [Онтологии](https://t.me/rusontology) — Онтологии, тезаурусы, их автоматизацию, внедрение и использование
+* [pro.algorithms](https://t.me/proalgorithms) — Группа по обсуждению алгоритмов, архитектурных решений, паттернов проектирования и прикладной математики.
+* [MATEMATIKA](https://t.me/matematika_org) — Чат про математику (есть хорошие книги в закрепе!). От https://matematika.org
+* [Математический чат](https://t.me/typ_math_chat) — Уютное логово математиков
+* [Формальные методы верификации ПО на практике](https://t.me/practical_fm) — Обсуждение тем, связанных с практическим использованием формальных методов верификации и спецификации ПО.
+* [Теория категорий](https://t.me/ru_catheory) — Чат о теории категорий
+* [Автоматерия](https://t.me/automatter) — Чат про клеточные автоматы
+
+[(Назад к меню)](#Меню)
+
+##### Мобильная разработка
+* [Android Developers](https://t.me/android_ru) — Чат про разработку под Android
+* [Android. Разработка](https://t.me/androidev) — Чат про разработку под Android
+* [iOS Developers](https://t.me/ios_ru) — Чат про разработку под iOS
+* [Xamarin Developers Russia](https://t.me/xamarin_russia) — Чат про разработку на платформе Xamarin под Android, IOS, Windows, MacOs
+* [Xamarin Developers Ukraine](https://t.me/xamarin_ukraine) — Чат и meetup-сообщество о разработке на платформе Xamarin под Android, IOS, Windows, MacOs в Украине
+* [iOS Good Talks](https://t.me/iosgt) — Чат подписчиков канала iOS Good Reads: обсуждение публикуемых материалов и холивары
+* [Android Dev Podcast](https://t.me/androiddevpodcast) — Чат для обсуждения Android Dev подкаста.
+* [Moxy](https://t.me/moxy_ru) — Чат популярного MVP фреймворка Moxy.
+* [Universal Windows Platform](https://t.me/uwp_ru) — Чат разработчиков под Windows и Windows Phone.
+* [Android NDK (C++)](https://t.me/ndk_ru) — Чат про Android NDK (C++)
+* [Flutter Developers](https://t.me/flutter_rus) — Чат про Flutter
+* [Android_Declarative](https://t.me/android_declarative) — Чат русскоязычного android-сообщества, посвященный декларативным UI-фреймворкам: Jetpack Compose, Anko, Anvil, Litho
+* [SwiftBook](https://t.me/swiftbook_chat) — Чат про Swift от проекта [swiftbook.ru](https://swiftbook.ru)
+* [Android Guards Chat](https://t.me/android_guards) — Чат для вопросов по безопасности Android
+
+[(Назад к меню)](#Меню)
+
+##### Вакансии и работа
+* [Mobile Dev Jobs](https://t.me/mobile_jobs) — Чат по вакансиям разработчиков мобильных приложений
+* [Mobile Dev Jobs UA](https://t.me/mobile_job_ua) — Чат по вакансиям разработчиков мобильных приложений в Украине
+* [JavaScript Jobs](https://t.me/javascript_jobs) — Чат про вакансии и работу в сфере JavaScript
+* [JS Jobs](https://t.me/javascriptjobs) — Канал с [ботом-агрегатором](https://github.com/risentveber/js_jobs_bot) вакансий с HH и Мойкруг в сфере Javascript.
+* [DevOps Jobs](https://t.me/devops_jobs) — Чат про вакансии и работу в сфере DevOps
+* [Битрикс работа](https://t.me/bitrix_work) — Чат про вакансии и работу в сфере Битрикса и IT
+* [QA](https://t.me/qa_jobs) — Чат про вакансии и работу в сфере тестирования
+* [Products Jobs](https://t.me/products_jobs) — Вакансии и запросы на поиск работы - управление продуктами, Growth Hacking, Cust Dev, Design Thinking, UX.
+* [Agile Jobs](https://t.me/agile_jobs) — Вакансии, связанные с Agile.
+* [Microsoft Stack Jobs](https://t.me/microsoftstackjobs) — Чат для поиска работы в сфере Microsoft и других Enterprise технологии.
+* [ethereum_jobs](https://t.me/eth_jobs) — Вакансии по Ethereum - Эфириум
+* [Django Jobs](https://t.me/django_jobs) — Поиск и предложения работы в области Python/Django
+* [Telegram Job](https://t.me/myjobit) — Вакансии и резюме
+* [Ukraine Android Jobs](https://t.me/joinchat/HMeR-xJoq6LkltufhEPK_g) — Чат по вакансиям и проектам Android разработчиков Украины
+* [Golang Jobs and Freelance](https://t.me/golangjob) — Jobs and freelance for golang developers
+* [php_jobs](https://t.me/php_jobs) — Вакансии и запросы на поиск работы по направлению PHP, Laravel, Symfony, Yii и т.д.
+* [YiiJobs](https://t.me/yiijobs) — Вакансии, проекты, фриланс - Yii
+* [Laravel Jobs](https://t.me/laraveljob) — Laravel - вакансии, работа, фриланс
+* [For Products and Projects Managers](https://t.me/Forproducts) — Вакансии для продактов и проджектов.
+* [Вакансии для аналитиков](https://t.me/analysts_hunter) — Чат для поиска работы и специалистов в области интернет-аналитики
+* [Scala Jobs Chat](https://t.me/scala_jobs) — Чат со Scala вакансиями, можно в меру флудить.
+* [iOS Jobs Ukraine](https://t.me/ios_jobs_ua) — Чат по вакансиям для iOS разработчиков
+* [Работа монтаж/проектирование СВН, СКУД, ОПС, ЛВС](https://t.me/cctv_work) — Обсуждаем инженерную инфраструктуру, электрику и IT, делимся опытом, дискутируем.
+* [ClubcomJob](https://t.me/clubcomjob) — Вакансии и резюме сотрудников в телекоме.
+* [Клуб-КОМ Каналы и ПМ](https://t.me/clubcomx) — Заказ и предложение последних миль и каналов связи
+* [Jobs_IT](https://t.me/jobs_it) — IT вакансии на русском и английском языках.
+* [Angular Jobs — чат для поиска работы и людей](https://t.me/angular_jobs) — Angular Jobs — чат для поиска работы и людей
+* [HTML • CSS • JS Jobs](https://t.me/russian_frontend_jobs) - Вакансии и резюме для фронтенд разработчиков
+
+[(Назад к меню)](#Меню)
+
+##### Управление проектами, продакт-менеджмент, Agile, Kanban, SCRUM
+* 😵[Products_ru](https://t.me/products_ru) — Чат про управление продуктами, Growth Hacking, Cust Dev, Design Thinking, UX, метрикам и т.д.
+* [Agile_ru](https://t.me/agile_ru) — Общаемся на темы, посвященные Agile, Scrum, Lean, XP, Kanban, инструментам повышения эффективности.
+* [Projects KZ](https://t.me/projects_kz) — Казахстанское сообщество по управлению проектами
+* [Products.KZ](https://t.me/productskz) — Казахстанское сообщество менеджеров по управлению продуктами
+* [Teamlead Bootcamp](https://t.me/tlbootcamp) — Обсуждаем Роадмап Тимлида: https://tlroadmap.io
+* [PM lunch](https://t.me/PM_lunch) — Уютный чатик IT PM-ов и посиделки в едальнях по выходным
+
+[(Назад к меню)](#Меню)
+
+##### Разработка в Telegram, VK и других мессенджерах
+
+* [Bot Talk](https://t.me/BotTalk) — Официальный чат бот-платформы в Telegram
+* [TDLib chat](https://t.me/tdlibchat) — Чат библиотеки TDLib от разработчиков Telegram
+* [Telegram Bot Developers](https://t.me/botoid) — Чат про разработку ботов в телеграме
+* [DevsHelper](https://t.me/devshelper) — Ещё один
+* [pyTelegramBotAPI](https://t.me/pyTelegramBotAPI_talks_ru) — Чат о Python библиотеке pyTelegramBotAPI
+* [aiogram_ru](https://t.me/aiogram_ru) — Чат о Python библиотеке aiogram
+* [Боты на Telegraf](https://t.me/telegraf_ru) — Чат о JS библиотеке Telegraf
+* [MadelineProto RU](https://t.me/pwrtelegramgroupru) — Чат PHP библиотеки  MadelineProto
+* [Golang Telegram Bot API](https://t.me/go_telegram_bot_api) — Чат о Go библиотеке go-telegram-bot-api
+* [Kotlin TelegramBotAPI Library](https://t.me/InMoTelegramBotAPI) — Чат о Kotlin-библиотеке TelegramBotAPI
+* [AltTG](https://t.me/AltTG) — Чат о альтеративных клиентах телеграма
+* [VK Developers](https://t.me/vkapichat) — Чат разработчиков для VK
+* [VkNet.](https://t.me/VkDotNet) — Чат библиотеки Vk Api for .NET
+* [python273/vk_api](https://t.me/python273_vk_api) — Чат Python модуля vk_api
+* [Яндекс.Диалоги](https://t.me/yadialogschat) — Сообщество разработчиков навыков Алисы
+* [Developers Chat](https://t.me/joinchat/ABI4pz3M7FCxoDZcdcfVUA) — Чат сообщества Chatbots
+* [Facebook Developers Chat](https://t.me/joinchat/Bcr-wREj7gZxkNlTENoQew) — Чат разработчиков под платформу Facebook Messenger
+* [Aimylogic (сообщество пользователей)](https://t.me/aimylogic) — Чат о визуальном конструкторе чат-ботов, понимающих естественный язык
+* [OpenTgResearcher](https://t.me/OpenTgResearcher) - Группа разработки исследователя и поисковика Телеграм
+
+[(Назад к меню)](#Меню)
+
+##### Геоинформационные системы
+
+* [QGIS взаимопомощь✊](https://t.me/QGIS_mutual_aid) — Сообщество пользователей QGIS
+* [Geoserver - русскоговорящее сообщество](https://t.me/geoserver_ru) — Чат посвященный Geoserver
+* [NextGIS по-русски](https://t.me/nextgis_chat) — Чат о продуктах и технологиях NextGIS
+* [gislab](https://t.me/gislab) — Дискуссии вокруг и около GIS-Lab.info
+* [OpenStreetMap RU](https://t.me/ruosm) — Сообщество OpenStreetMap
+* [OpenStreetMap Dev](https://t.me/OpenStreetMapDev) — Сообщество разработчков проектов связанных OpenStreetMap
+* [Mapbox чат](https://t.me/mapbox_ru) — Чат пользователей сервисов Mapbox
+* [Mapnik Everywhere](https://t.me/tilerendering) — Обсуждение вопросов генерации тайлов, стилей карт и конвертации данных разных форматов
+* [SAS.Planet (Сас Планета)](https://t.me/SAS_Planet) — Обсуждение и помощь по работе с программой SAS.Planet
+* [AutoCAD Civil 3D](https://t.me/intC3D) — Civil 3D. Int. community
+
+[(Назад к меню)](#Меню)
+
+##### Разные IT-сообщества
+* [IT PPL](https://t.me/spbitpeople) — IT People: общение айтишников и про айти, и не про айти ;-)
+* [SPbLUG chat](https://t.me/spblug_chat) — Saint Petersburg Linux talks (неофициальный чат SPbLUG)
+* [Chaos Construction](https://t.me/chaosconstructions) — Chaos Construction Санкт-Петербург
+* [PiterPy Conf](https://t.me/piterpy) — Петербургская конференция для разработчиков мира Python
+* [Погромисты-трактористы](https://t.me/pogromista) — Чат флудилка мигрировавших IT специалистов
+* [QA](https://t.me/qa_ru) — Чат русскоязычного сообщества тестировщиков
+* [Remote workers & Freelancers](https://t.me/ru_freelancers) — Чат про удаленную работу и самозанятость
+* [ru_ASUTP](https://t.me/ru_ASUTP) — АСУ ТП: САУ, SCADA, ПЛК и немного умных домов.
+* [ru_CAD](https://t.me/ru_CAD) — САПР.
+* [Секта кнопкопоклонников](https://t.me/ru_mechcult) — Чат странных людей, которые любят ~~механические~~ клавиатуры
+* [cloud_ru](https://t.me/cloud_ru) — Обсуждения облачных технологий
+* [cloud_flood](https://t.me/cloud_flood) — Флудильня облачных технологий
+* [ru_raspberry](https://t.me/ru_raspberry) — PI: Raspberry, Orange, Banana. Asus Tinkerboard, Lattepanda, etc...
+* [free_raspberry](https://t.me/free_raspberry) — Чат про Raspberry Pi.
+* [meshnet](https://t.me/meshnet) — Mesh-сети, криптосвобода, cjdns/hyperboria
+* [Decentralized social and file systems](https://t.me/decentralized_social) — распределённые социальные сети, обмен сообщениями, файловый обмен и т.п. (EN)
+* [Atlassian User Froup](https://t.me/augspb) — Чат сообщества Atlassian, все про Atlassian продукты и интеграции с ними
+* [Visual Studio Code](https://t.me/vscode_ru) — Чат настройки и создания плагинов VS Code
+* [Kittens Meowing](https://t.me/PrivacyGroup) — Первое правила клуба: «Никому и никогда не рассказывать о клубе».
+* [Random — дикий запад](https://t.me/random_ru) — Абсолютно ненормальное общение, выяснение отношений, холивары, грязный юмор и всё то, что можно назвать Random. Из /dev/null
+* [ru_ipv6](https://t.me/ru_ipv6) — IPv6 in ru
+* [DEVs chat](https://t.me/devschat) — Мы обсуждаем всё что связано с веб-разработкой - фронтенд, бекенд, а также сервера и DevOps.
+* [speccy hardware](https://t.me/speccy_hard) — Чат про ZX Spectrum. Rus & Eng.
+* [Фронтенд Юность](https://t.me/frontend_u) — Чат сообщества подкаста «Фронтенд Юность»
+* [FFmpeg chat](https://t.me/ffmpeg_ru) — Группа для общения на тему работы с ffmpeg и сопутствующего.
+* [Nextcloud](https://t.me/nextcloudru) — Чат про Nextcloud
+* [Gambala.chat](https://t.me/gambala_chat) — Чат о разработке, бизнесе и личной эффективности.
+* [Русскоязычное сообщество технических писателей](https://t.me/technicalwriters) — чат сообщества.
+* [DocOps-чат](https://t.me/docsascode) — Чат канала [DocOps](https://t.me/docops): обсуждаем посты, делимся опытом.
+* [Google Таблицы - это чат](https://t.me/google_spreadsheets_chat) — Чат канала [Google Таблицы](https://t.me/google_sheets). Обсуждаем посты, делимся опытом, решаем задачи и проблемы.
+* [Таблицы Гугл - чат](https://t.me/google_sheets_pro) — Чат канала [Таблицы Гугл](https://t.me/GoogleSheets_ru). Решаем любые вопросы по Таблицам Гугл и смежным технологиям на добровольных началах и за донат!
+* [#Вайти](https://t.me/hashtag_whity) — Чат-школа самообучения программистов
+* [LibreOfficeRU](https://t.me/libreofficeru) — Группа для российских пользователей LibreOffice
+* [Операторы мобильной связи](https://t.me/opsosru) — Обсуждение операторов сотовой связи
+* [Просто о BIM](https://t.me/prostobim) — Обсуждение информационного моделирования зданий
+* [Ender-3 Russian users](https://t.me/ender_3) — Чат о 3D принтере Ender 3
+* [HARD TALK. CG Железо, компы, разгон](https://t.me/HARD_TALK) — CG Железо, компы, разгон
+* [Мы обречены (канал)](https://t.me/myobrechenychannel) — Канал подкаста про выгорание и айти
+* [Yandex Serverless Ecosystem](https://t.me/YandexCloudFunctions) — Чат о Serverless экосистеме Яндекса
+* [Клавиатуры: эргономика и раскладки](https://t.me/klavaorgwork) — Чат о разработке клавиатур и раскладок
+* [Архивируем интернет](https://t.me/WeArchivingInternet) - Чат для поиска утилит или способов архивации ресурсов, решения вопросов раздачи контента в экстремальных условиях.
+* [kirjs_ru Chat](https://t.me/kirjs_ru_chat) — Чат-группа для обсуждения стримов и программирования в целом.
+* [API WILDBERRIES for Dev](https://t.me/wildberriesApiForDev) — Неофициальная группа по обсуждению API Wildberries
+* [Ozon for Dev - чат разработчиков](https://t.me/OZON_int) — Официальная группа обсуждения интеграции и помощи в подключении к интерфейсам OZON.
+* [Беспилотники. Особое мнение](https://t.me/UAVPro) — Площадка для взаимодействия профессионального сообщества разработчиков, производителей и эксплуатантов БАС.
+* [Общий чат Coffee&Code](https://t.me/ChatCoffeeCode) — Разработчики, дизайнеры и другие IT-специалисты знакомятся и обсуждают работу.
+
+[(Назад к меню)](#Меню)
+
+##### Российские региональные IT-сообщества
+###### Москва
+* [KotlinMoscow](https://t.me/KotlinMoscow) — Сообщество Kotlin Moscow
+* [Москоу progers](https://t.me/moscowProgers) — Чат программистов и прочих IT специалистов Москвы
+* [PyLadies Moscow](https://t.me/pyladies_moscow_chat) — PyLadies Moscow, московское сообщество разработчиц
+* [DevOps Moscow](https://t.me/devopsmoscow) — Сообщество разработчиков, тестировщиков и сисадминов в Москве.
+* [C++ Moscow](https://t.me/cppmoscow_chat) — Московское сообщество плюсовых программистов.
+###### Санкт-Петербург
+* [SPb Python](https://t.me/spbpython) — Saint-Petersburg Python Interest Group
+* [fprog_spb](https://t.me/fprog_spb) — Митап функциональных программистов в СПб
+* [PiterPy Meetup](https://t.me/piterpy_meetup) — Петербургские митапы про Python и мир разработки вокруг
+* [PiterPy Idle](https://t.me/piterpy_idle) — Оффтопик-чат сообщества PiterPy Meetup. Обсуждаем музыку, квартиры, железо, афтепати, налоги
+* [St. Petersburg Jenkins Meetup](https://t.me/jenkins_spb) — Митап по Jenkins в Санкт-Петербурге
+* [SPb Reliability Meetup](https://t.me/spb_reliability) — SRE (Site Reliability Engineering) митапы в Санкт-Петербурге
+* [Kubernetes](https://t.me/k8spb) — Чат про Kubernetes
+###### ЦФО
+* [Глубокий Рефакторинг](https://t.me/deeprefactoring) — IT притон г. Воронежа
+* 😵[GDG Voronezh](https://t.me/gdgvrn) — Чат айтишников Воронежа
+* 😵[Golang Voronezh](https://t.me/golang_vrn) — Чат по интересам для golang разработчиков Воронежа
+* 😵[SAP Community Voronezh](https://t.me/sapcmntvrn) — Чат по интересам для SAP специалистов Воронежа
+###### СЗФО
+* [GDG Kaliningrad](https://t.me/gdgkaliningrad) — Чат айтишников Калининграда
+###### ЮФО
+* [IT-шники Белгорода](https://t.me/belgorod_it) — Чат айтишников Белгорода.
+* [Krasnodar Dev Days](https://t.me/krddevdays_chat) — Независимое сообщество разработчиков Краснодара и края.
+* [Krasnodar Frontend](https://t.me/krdfrontend) — Чат по интересам для frontend разработчиков.
+* [Krasnodar Backend](https://t.me/krdbackend) — Чат по интересам для backend разработчиков.
+* [Krasnodar Python](https://t.me/pythonkrd) — Чат по интересам для python разработчиков.
+* 😵[Krasnodar QA](https://t.me/krdQA) — Чат по интересам для QA специалистов.
+* [Krasnodar Golang](https://t.me/golangkrasnodar) — Чат по интересам для golang разработчиков.
+* [Krasnodar Ruby](https://t.me/rubykrd) — Чат по интересам для ruby разработчиков.
+* [Krasnodar Android](https://t.me/androidkrd) — Чат по интересам для android разработчиков.
+* [IT_Сочи](https://t.me/it_sochi) — Общий чат разработчиков Сочи
+###### СКФО
+* [Dev Seagulls](https://t.me/dev_seagulls) — Чат сообщества программистов Махачкалы
+###### ПФО
+* [JUGNN](https://t.me/jugnn) — Нижегородская группа Java User Group
+###### УрФО
+* [IT EKB](https://t.me/IT_EKB) — Чат айтишников Екатеринбурга и окрестностей
+* [Python Community Chelyabinsk](https://t.me/pychel) — Чат челябинского сообщества Python-разработчиков
+* [Sysadminka](https://t.me/sysadminka) — Чат челябинский сисадминов и ДевОпсов.
+###### СФО
+* [QA Siberia](https://t.me/qa_siberia) — Сообщество тестировщиков Сибири.
+* 😵[JUGNsk](https://t.me/jugnsk) — Новосибирская группа Java User Group
+* 😵[Docker Novosibirsk](https://t.me/dockernsk) — Чат Docker Новосибирск
+
+[(Назад к меню)](#Меню)
+
+##### Русскоязычные IT-сообщества Ближнего Зарубежья
+* 😵[Kharkiv iOS Peerlab](https://t.me/kharkiv_ios) — Чат для связи людей, которые собираются на [iOS-пирлабы по субботам в Харькове](https://www.meetup.com/Kharkiv-iOS-Peerlab/)
+* 😵[1с Чат РБ](https://t.me/One

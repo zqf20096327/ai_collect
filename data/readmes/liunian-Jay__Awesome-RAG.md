@@ -99,12 +99,15 @@
 - [PageVM](https://github.com/yichen11818/pagevm) - MIT-licensed pure-Rust zero-chunk, zero-vector LLM virtual memory engine and 17-tool MCP server (~7.5 MiB single binary) using a compressed FM-Index self-index (~39–42% of raw size, lossless SHA-256 export), demand-paged `mmap` structural page tables (0% severed code fences), verbatim quote verification, and MemR³ context GC.
 - [AI Web Markdown Lead Extractor](https://apify.com/epistemedeus/ai-web-markdown-lead-extractor) - Apify Actor that turns one public URL into Markdown. A run that saves no page is not charged.
 - [ClickHouse Loom](https://github.com/ClickHouse/loom) - Apache-2.0 self-hosted context plane and MCP server for coding agents (Claude Code, Codex, Cursor, Gemini CLI) combining shared memory, decision records, code indexing, and hybrid document search on ClickHouse/chDB, with automatic stale-memory detection when referenced code changes.
+- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) - CC BY 4.0 multilingual medical knowledge graph and retrieval hub (8 live site languages + 7 gateway locales) with 12-tool zero-auth Streamable HTTP MCP (`https://healthvietnam.com/mcp`), 60 clinical calculators, 52 health quiz methodologies, 134,700+ Vietnam medical facilities, `/api/search.json`, `/api/graph.json`, `/ask` NLWeb endpoint, and 5 `SKILL.md` skills.
 
 ## 🔥Latest Papers
 ### 🔥2026 December
 <a name="2026-December"></a>
 
+- Dec 18 [AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?](https://arxiv.org/abs/2612.30293) [\[Code\]](https://huggingface.co/datasets/sungguk/aicc-bench/tree/main/scripts) [\[Data\]](https://huggingface.co/datasets/sungguk/aicc-bench)
 - Dec 17 [Ontology-RAG: Zero-LLM-Index Subject-Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning](https://arxiv.org/abs/2612.05414) [\[Code\]](https://github.com/WillCaptain/Ontology-RAG)
+- Dec 16 [EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/abs/2612.26268) [\[Code\]](https://github.com/Danielxu0208/EviLoom)
 
 ### 🔥2026 October
 <a name="2026-October"></a>
@@ -913,13 +916,4 @@ $findings$
 ### 🥇ICLR 2024
 - [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://arxiv.org/pdf/2310.11511)
 - [BTR: Binary Token Representations for Efficient Retrieval Augmented Language Models](https://arxiv.org/pdf/2310.01329)
-- [Making Retrieval-Augmented Language Models Robust to Irrelevant Context](https://arxiv.org/pdf/2310.01558)
-- [RA-DIT: Retrieval-Augmented Dual Instruction Tuning](https://arxiv.org/pdf/2310.01352?trk=public_post_comment-text)
-- [RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](https://arxiv.org/pdf/2401.18059.pdf?utm_referrer=https%3A%2F%2Fdzen.ru%2Fmedia%2Fid%2F5e048b1b2b616900b081f1d9%2F66110fe915ffb223365956df)
-- [RECOMP: Improving Retrieval-Augmented LMs with Context Compression and Selective Augmentation](https://openreview.net/pdf?id=mlJLVigNHp)
-- [Retrieval meets Long Context Large Language Models](https://arxiv.org/pdf/2310.03025)
-- [SuRe: Summarizing Retrievals using Answer Candidates for Open-domain QA of LLMs](https://arxiv.org/pdf/2404.13081)
-
-## Star History
-
-[![Star History Chart](https://star-history.dera.page/svg?repos=liunian-Jay/Awesome-RAG&t
+- [Making Retrieva

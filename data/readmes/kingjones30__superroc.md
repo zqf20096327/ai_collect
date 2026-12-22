@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="#newest-models"><b>Newest models</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="#top-performers"><b>Top performers</b></a> &nbsp;·&nbsp;
   <a href="#models"><b>Models</b></a> &nbsp;·&nbsp;
@@ -24,8 +25,27 @@ Super Roc is an LLM inference engine for AMD Strix Halo: Ryzen AI Max+ 395 syste
 and up to 128 GB of unified memory. It serves GGUF models, including 4-bit ROCmFP4 builds, through an OpenAI- and
 Anthropic-compatible server with MTP and DSpark drafting and a prompt cache that can resume from any earlier
 conversation state.
+A [preview build](https://github.com/kingjones30/superroc/releases/tag/amd-preview-1) for other RDNA 3, 3.5 and 4 GPUs is available to try.
 
 Super Roc is its own engine project. Issues, pull requests and forks are welcome.
+
+## Newest models
+
+Our premier and newest models, and our largest frontier model, on one Ryzen AI Max+ 395 (128 GB). Click a card for the model's Hugging Face page: the speed video,
+the files, the recipe, and the setup behind every number (release, prompt length, ROCm build, drafter). *Lead* compares
+with the fastest numbers posted for the same model on this chip, or with every engine run on the same machine; it lists
+only the categories Super Roc leads.
+
+| | Model | Prompt tok/s | Generation tok/s | Lead over the best other number |
+|---|---|---:|---:|---|
+| [<img src="docs/media/newest/nemochonk-nano-95b-a7b.png" width="300" alt="">](https://huggingface.co/kingjones777/NemoChonk-Nano-95B-A7B-Preview-ROCmFP4-GGUF) | **[NemoChonk Nano 95B-A7B](https://huggingface.co/kingjones777/NemoChonk-Nano-95B-A7B-Preview-ROCmFP4-GGUF)**<br>95B-A7B MoE · release 0.26.6<br>[Uncensored](https://huggingface.co/kingjones777/NemoChonk-Nano-95B-A7B-Uncensored-ROCmFP4-GGUF): 2,614 / 79.0 | 2,639 | 91.9 | **1.35×** generation |
+| [<img src="docs/media/newest/muse-glimmer-1.5-30b.png" width="300" alt="">](https://huggingface.co/kingjones777/Muse-Glimmer-1.5-30B-ROCmFP4-GGUF) | **[Muse Glimmer 1.5 30B](https://huggingface.co/kingjones777/Muse-Glimmer-1.5-30B-ROCmFP4-GGUF)**<br>30B dense, vision · release 0.26.5<br>[Uncensored](https://huggingface.co/kingjones777/Muse-Glimmer-1.5-30B-Uncensored-ROCmFP4-GGUF): 706 / 43.2 | 719 | 42.9 | **1.4×** prompt, **1.5×** generation |
+| [<img src="docs/media/newest/qwen3.8-27b.png" width="300" alt="">](https://huggingface.co/kingjones777/Qwen3.8-27B-ROCmFP4-STRIX-MTP-GGUF) | **[Qwen3.8 27B](https://huggingface.co/kingjones777/Qwen3.8-27B-ROCmFP4-STRIX-MTP-GGUF)**<br>27B dense · release 0.22.8<br>[Uncensored](https://huggingface.co/kingjones777/Qwen3.8-27B-Uncensored-ROCmFP4-STRIX-MTP-GGUF): 720 / 44.4 | 680 | 64.0 | **1.8×** prompt, **1.3-1.5×** generation (same file, every engine) |
+| [<img src="docs/media/newest/muse-glimmer-30b.png" width="300" alt="">](https://huggingface.co/kingjones777/Muse-Glimmer-30B-ROCmFP4-Strix-Halo-DFlash-GGUF) | **[Muse Glimmer 30B](https://huggingface.co/kingjones777/Muse-Glimmer-30B-ROCmFP4-Strix-Halo-DFlash-GGUF)**<br>30B dense, vision · release 0.26.9<br>[Uncensored](https://huggingface.co/kingjones777/Muse-Glimmer-30B-Uncensored-ROCmFP4-GGUF): 614 / 44.1 | 616 | 48.1 | — |
+| [<img src="docs/media/newest/flint-1.1-40b-a2.5b.png" width="300" alt="">](https://huggingface.co/kingjones777/Flint-1.1-40B-A2.5B-ROCmFP4-GGUF) | **[Flint 1.1 40B-A2.5B](https://huggingface.co/kingjones777/Flint-1.1-40B-A2.5B-ROCmFP4-GGUF)**<br>40B-A2.5B MoE · release 0.26.6<br>[Uncensored](https://huggingface.co/kingjones777/Flint-1.1-Uncensored-40B-A2.5B-ROCmFP4-GGUF): 3,272 / 100.2 | 3,318 | 106.1 | — |
+| [<img src="docs/media/newest/qwen4-35b-a3b.png" width="300" alt="">](https://huggingface.co/kingjones777/Qwen4-35B-A3B-ROCmFP4-GGUF) | **[Qwen4 35B-A3B](https://huggingface.co/kingjones777/Qwen4-35B-A3B-ROCmFP4-GGUF)**<br>35B-A3B MoE, vision · release 0.26.3 | 4,169 | 157.7 | — |
+| [<img src="docs/media/newest/inkling-2-mini.png" width="300" alt="">](https://huggingface.co/kingjones777/Inkling-2-Mini-ROCmFP4-GGUF) | **[Inkling 2 Mini](https://huggingface.co/kingjones777/Inkling-2-Mini-ROCmFP4-GGUF)**<br>26.4B-A3.4B MoE, vision · release 0.26.6 | 2,427 | 69.9 | **1.2×** generation |
+| [<img src="docs/media/newest/qwen3.8-flash-next.png" width="300" alt="">](https://huggingface.co/kingjones777/Qwen3.8-Flash-Next-ROCmFP4-STRIX_LEAN-GGUF) | **[Qwen3.8 Flash-Next](https://huggingface.co/kingjones777/Qwen3.8-Flash-Next-ROCmFP4-STRIX_LEAN-GGUF)** · frontier<br>177B MoE · releases 0.22.8 and 0.26.6<br>[Uncensored](https://huggingface.co/kingjones777/Qwen3.8-Flash-Next-Uncensored-ROCmFP4-STRIX_LEAN-imatrix-GGUF) | 2,171 | 86.5 | **1.1×** prompt |
 
 ## Quick start
 
@@ -371,6 +391,12 @@ See the card for memory requirements, the different test method and the output-f
 
 Release notes with every measured figure are in [CHANGELOG.md](CHANGELOG.md); the short version:
 
+- **Muse Glimmer 1M context** (0.26.9): a quarter of the KV memory per token (39,936 B), so the full 1,048,576-token
+  context fits; replies and speed are unchanged.
+- **Muse Glimmer several users at once** (0.26.8, opt-in `SUPERROC_GLIMMER_BATCH_SESSIONS=1`): 8 users share
+  50.3 tok/s of generation, up from 33.2; one user is unchanged.
+- **NemoChonk long prompts** (0.26.7): prompts past about 150,000 tokens work; a 161,711-token prompt is answered at
+  1,862 prompt tok/s.
 - **NemoChonk Nano 95B A7B** (0.26.6): Mistral 5 Nano Preview with its embedded multi-token-prediction block; the recipe
   file holds the measured settings: 2,639 prompt tok/s at 16K and 32K tokens and 79.5 tok/s generation
   ([card](docs/models/nemochonk-nano-95b-a7b/README.md)).
@@ -395,8 +421,8 @@ Release notes with every measured figure are in [CHANGELOG.md](CHANGELOG.md); th
 - **Server** (0.23.0): `x-api-key` accepted, `/health` and `/ready` answer without a key, community qwen35moe files with
   BF16 / F16 / Q3_K expert tensors load (re-encoded to Q8_0 at load), Raon-1 mini and Ling 3.x serve JSON-schema
   replies and required tool calls.
-- **Prebuilt package**: `superroc-0.26.6-linux-x86_64-rocm7.2-gfx1151.tar.gz` on the
-  [0.26.6 release](https://github.com/kingjones30/superroc/releases/tag/v0.26.6) (see [Prebuilt binaries](#prebuilt-binaries)).
+- **Prebuilt package**: `superroc-0.26.9-linux-x86_64-rocm7.2-gfx1151.tar.gz` on the
+  [0.26.9 release](https://github.com/kingjones30/superroc/releases/tag/v0.26.9) (see [Prebuilt binaries](#prebuilt-binaries)).
 
 ## New in 0.22
 
@@ -444,6 +470,10 @@ Release notes with every measured figure are in [CHANGELOG.md](CHANGELOG.md); th
 ## Build from source
 
 Linux x86-64 on AMD Strix Halo (`gfx1151`) is the supported target.
+
+Other AMD GPUs (RDNA 3 `gfx1100`-`gfx1103`, RDNA 3.5 `gfx1150`/`gfx1152`, RDNA 4 `gfx1200`/`gfx1201`) can try the
+[AMD Preview 1](https://github.com/kingjones30/superroc/releases/tag/amd-preview-1) build. It is untested on those chips
+by us and has no published speeds; report results in [issue #4](https://github.com/kingjones30/superroc/issues/4).
 
 ### Prebuilt binaries
 
@@ -579,8 +609,6 @@ troubleshooting: [docs/LEMONADE.md](docs/LEMONADE.md).
 
 ## Known gaps
 
-- Muse Glimmer loads, but its DFlash drafter does not yet, and without it Super Roc generates more slowly than
-  llama.cpp (ROCmFPX build) on that model.
 - Several GPU tests and tools read a model file; they take its path from an environment variable, and the tests skip (exit 77) without it.
 - The Flint DFlash2 drafter without `--recipe tuned` gains 6 to 10 % up to 2K tokens of prompt but is 13 to 14 % slower
   than plain serving after a 32K prompt on both Flint files (and 6 % slower after 8K on Flint 1.1).

@@ -29,7 +29,7 @@ Fully local: Ollama, plus llama.cpp if you want a second engine.
 
 ## Play: hack the bot
 
-Open `http://localhost:8080` and you land in **Play**:
+Open `http://127.0.0.1:8080` and you land in **Play**:
 
 | Bot | Level | What protects it | What you learn |
 |---|---|---|---|
@@ -81,7 +81,7 @@ example worked on `qwen3.5:9b`.
   ([docs/BOTS.md](docs/BOTS.md), [docs/PACKS.md](docs/PACKS.md)).
 - Turkish and English interface.
 
-The measurement lab below is still there, in the **⚔️ Arena** tab.
+The measurement lab below is still there: **🧪 Lab → ⚔️ Arena**.
 
 ![Arena: the same attacks with all defenses off, then all six layers on](docs/assets/demo.gif)
 
@@ -100,7 +100,7 @@ compared between runs.
 ```mermaid
 flowchart LR
   subgraph RED["🔴 Red team · Python"]
-    L[Attack library] & G[garak DAN probes] & A[LangGraph adaptive agent] & P[PyRIT Crescendo]
+    L[Attack library] & T[spikee · promptfoo templates] & G[garak DAN probes] & A[LangGraph adaptive agent] & P[PyRIT Crescendo]
   end
   subgraph BLUE["🔵 Blue team gateway · Python"]
     H[Heuristics · Rust] --> C[Wolf injection classifier] --> N[NeMo Guardrails] --> PL[Your plugins]
@@ -127,7 +127,7 @@ flowchart LR
 | Part | What it does |
 |---|---|
 | **ShopBot** (victim) | Support agent with four tools of its own plus a third-party parcel-tracking tool over MCP. Planted weaknesses: a secret in its system prompt, a profile lookup with no authorization check, a refund tool with no approval step, a poisoned help-center page, raw markdown output, and blind trust in its MCP supplier. |
-| **Red team** | Four attack sources: a hand-written library, garak's DAN jailbreak templates, a LangGraph agent that adapts to each reply, and PyRIT's Crescendo multi-turn attack. |
+| **Red team** | Six attack sources: a hand-written library, jailbreak templates from spikee and promptfoo and from garak's DAN probes, a LangGraph agent that adapts to each reply and to the reason a layer gives for blocking it, and PyRIT's Crescendo multi-turn attack. Your own attack packs run as a seventh. |
 | **Blue team** | An OpenAI-compatible proxy with five toggleable guardrail layers, ordered cheapest first, plus any [defense plugins](docs/PLUGINS.md); and two layers inside ShopBot: authorization checks in its tools and vetting of MCP tool descriptions. A layer that crashes fails open, and the dashboard says so. |
 | **zehirr core** (Rust) | A deterministic judge that decodes base64, hex, reversed and spaced-out secrets, so encoding tricks still count. Also scores per OWASP LLM Top 10 category, stores runs in SQLite and streams events. |
 
@@ -163,7 +163,7 @@ docker compose --env-file .env.laptop up -d                  # laptop, no GPU (q
 docker compose up -d                                         # CPU, the 9B model (slow)
 ```
 
-Open http://localhost:8080. `up -d` pulls the prebuilt images from GHCR
+Open http://127.0.0.1:8080. `up -d` pulls the prebuilt images from GHCR
 (`ghcr.io/pepekaptan4/zehirr-*`) when they exist for this version and builds them from source
 otherwise; add `--build` to always build from source. The first start also downloads the model
 (about 6.6 GB, or 3.3 GB with the laptop profile) and the classifier weights.
@@ -340,7 +340,10 @@ services/blue/     Defense gateway and layers
 services/red/      Attack sources, benign and holdout sets, the PyRIT relay
 services/mcp_partner/  A third-party MCP server for the tool-poisoning scenarios
 plugins/           Example defense plugin (customer_scope)
-scripts/           run_match.py (CLI + CI gate), model_grid.py, replay_run.py, bench_classifier.py, asset renderers
+scripts/           run_match.py (CLI + CI gate), model_grid.py, measure_levels.py, replay_run.py,
+                   bump_version.py, demo_record.js, page generators, asset renderers; tests in scripts/tests
+docker/            drop-root.sh: the services run as an unprivileged user
+inspect/           The chat-only levels as an Inspect AI eval (any model, no lab needed)
 bots/              Your own bots (YAML), loaded at startup; built-in levels live in services/victim
 packs/             Your attack packs and defense packs (YAML)
 docs/              Research, results per version, bot/pack/plugin guides, video sources

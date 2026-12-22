@@ -394,7 +394,13 @@ script into the debugger's script editor when you do need runtime values.
 #### Replay a recorded session
 
 1. Set breakpoints at the start and end of the calculation. Use **Run** and start the copied script at the first stop.
-2. Record the steps in Smart Debugger. At the final stop, before leaving the debugger, choose **Save ACE** and save the JSON file. A step represents the state before that line executes. Stop one line after the assignment whose result you want to inspect.
+2. Record the steps in Smart Debugger. At the final stop, before leaving the debugger, choose **Save ACE JSON** for History or **Save TXT** for a readable trace. A step represents the state before that line executes. Stop one line after the assignment whose result you want to inspect.
+
+For clipboard use, choose **Copy JSON** or **Copy TXT** at a recorded stop and paste into your editor or chat. The ordinary script copies the same content as the corresponding file export. MCP copies its own recorded segments, with step numbering restarting in each segment. MCP clipboard JSON is separate from the run files accepted by History. Retaining segments uses additional memory during the MCP session.
+
+Clipboard export uses the same CLPB_EXPORT function as Run. TXT wraps lines over 8000 characters. If a JSON token cannot fit on one clipboard line, Copy JSON returns a JSON object with a parts array. Join the strings with no separator and parse the result, or use Save ACE JSON for a directly importable file.
+
+Both ordinary exports serialize recorded structures and all recorded table rows on demand, rebuilding table snapshots from deltas. JSON keeps each change's VALUE as a string containing JSON for captured data. TXT groups changes under the corresponding source line. Large tables can increase export time, memory use and file size. Review sensitive values before sharing.
 3. In ACE, choose **History → Open session**. Use the slider or arrows to move between stops. Selecting a stack frame returns to its most recent recorded stop.
 4. Search by variable name or component, or enable **Changes only**. Click a variable to see its observations within that call. Click an observation to jump to its step.
 

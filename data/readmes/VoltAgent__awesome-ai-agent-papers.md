@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://github.com/VoltAgent/voltagent">
-<img width="1500" height="500" alt="cover-image" src="https://github.com/user-attachments/assets/23718e60-9ad3-4105-999c-8372713c3fbb" />
+<img width="1500" height="500" alt="AI Agent Research Papers — 2027 Edition by VoltAgent" src="assets/cover.png" />
 </a>
 
 <br/>
@@ -332,4 +332,4 @@ You ship products with AI, but every launch still dies quietly because nobody po
 | **[GUITester: Enabling GUI Agents for Exploratory Defect Discovery](https://arxiv.org/pdf/2601.04500v1)** - Proposes a multi-agent framework for autonomous exploratory GUI testing that decouples navigation from verification via planning-execution and hierarchical reflection modules. | <a href="https://arxiv.org/abs/2601.04500v1"><img src="https://img.shields.io/badge/arXiv-2601.04500-b31b1b.svg" alt="arXiv" /></a> |
 | **[Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems](https://arxiv.org/pdf/2601.04170v1)** - Introduces the concept of agent drift and a composite metric framework for quantifying semantic, coordination, and behavioral degradation in multi-agent LLM systems over extended interactions. | <a href="https://arxiv.org/abs/2601.04170v1"><img src="https://img.shields.io/badge/arXiv-2601.04170-b31b1b.svg" alt="arXiv" /></a> |
 | **[M3MAD-Bench: Are Multi-Agent Debates Really Effective Across Domains and Modalities?](https://arxiv.org/pdf/2601.02854v1)** - Introduces a unified benchmark for evaluating Multi-Agent Debate methods across multiple domains, modalities, and efficiency metrics including token consumption and inference time. | <a href="https://arxiv.org/abs/2601.02854v1"><img src="https://img.shields.io/badge/arXiv-2601.02854-b31b1b.svg" alt="arXiv" /></a> |
-| **[Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts](https://arxiv.org/pdf/2601.03315v1)** - Documents six recurring failure modes across four end-to-end attempts at autonomous ML research using a pipeline of LLM
+| **[Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts](https://arxiv.org/pdf/2601.03315v1)** - Documents six recurring failure modes across four end-to-end attempts at autonomous ML research using a pipeline of LLM agents mapped to stag

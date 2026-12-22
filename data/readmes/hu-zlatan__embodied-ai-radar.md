@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.hu-zlatan/embodied-ai-radar -->
 # Embodied AI Radar · 具身智能雷达
 
 **A bilingual (English / [中文](README.zh-CN.md)), always-fresh map of embodied AI and robot learning.**
@@ -6,6 +7,7 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 ### 🌐 [Open the website → embodied-ai-radar.com](https://embodied-ai-radar.com/)
 
 [![Website](https://img.shields.io/badge/website-live-0f6fde)](https://embodied-ai-radar.com/)
+[![Glama MCP Server](https://img.shields.io/badge/MCP-Glama-10b981)](https://glama.ai/mcp/servers/hu-zlatan/embodied-ai-radar)
 [![Daily arXiv intake](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/intake.yml/badge.svg)](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/intake.yml)
 [![Verified links](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/verify.yml/badge.svg)](https://github.com/hu-zlatan/embodied-ai-radar/actions/workflows/verify.yml)
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-lightgrey)](LICENSE-DATA.md)
@@ -32,6 +34,33 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 | Daily arXiv feed ([site](https://embodied-ai-radar.com/feed.html) · [Atom](https://embodied-ai-radar.com/feed.xml); one Atom feed per topic, e.g. [VLA](https://embodied-ai-radar.com/topics/vla.xml)) | every day, automatically |
 | Curated index (below and on the site) · agent picks from the daily feed ([Atom](https://embodied-ai-radar.com/picks.xml), a few a day, bilingual) | several times a week |
 | [Weekly digest](digest/) | weekly |
+
+## AI Agents & MCP Server
+
+Embodied AI Radar ships a **zero-dependency stdio MCP server** (`scripts/radar_mcp.py`, Python 3.10+ stdlib only) alongside [`llms.txt`](https://embodied-ai-radar.com/llms.txt), [`latest.md`](https://embodied-ai-radar.com/latest.md), [sharded JSON API](https://embodied-ai-radar.com/api/v1/manifest.json), and [`skill/SKILL.md`](skill/SKILL.md). Listed on [Glama MCP Directory](https://glama.ai/mcp/servers/hu-zlatan/embodied-ai-radar).
+
+- **Tools**: `radar_search` (bilingual EN/ZH search across 2,000+ curated & daily arXiv papers), `radar_trending` (latest picks, HF Daily Papers & rising repos), `radar_paper_detail` (fast lookup via monthly `/api/v1/by-arxiv/<YYMM>.json` shards), and `radar_daily_feed` (daily arXiv `cs.RO` intake).
+
+**Claude Desktop / Cursor / Claude Code (`mcp.json`) — local script (zero install):**
+```json
+{
+  "mcpServers": {
+    "embodied-ai-radar": {
+      "command": "python3",
+      "args": ["/path/to/embodied-ai-radar/scripts/radar_mcp.py"]
+    }
+  }
+}
+```
+
+**Or via `uvx` (once published to PyPI) / Gemini CLI extension:**
+```bash
+# Run via uvx
+uvx embodied-ai-radar-mcp
+
+# Install as a Gemini CLI extension
+gemini extensions install https://github.com/hu-zlatan/embodied-ai-radar
+```
 
 ## Topics
 
@@ -61,9 +90,9 @@ _Vision-language-action models and generalist robot policies._ [Browse with the 
 - ⭐ **[A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation](https://arxiv.org/abs/2611.29338)** (2026) — nanoAstra: semantic action modeling over reusable primitives plus capability-preserving SFT, trained on 5,000+ hours of robot data and VQA. 17.8% zero-shot RoboTwin 2.0 randomized; streaming cuts idle time 35.0% to 6.9%. · [code](https://github.com/Hugo-AGI/nanoAstra) · [project](https://nanoastra.github.io)
 - ⭐ **[Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization](https://arxiv.org/abs/2601.12993)** (2026) — CoRL 2026 Oral. Cross-embodiment VLA that treats human interaction traces as a shared language, pre-trained on UniHand-2.0: over 35,000 hours of multimodal data across 30 robot embodiments. · [code](https://github.com/BeingBeyond/Being-H) · [project](https://research.beingbeyond.com/being-h05)
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight. Studies why VLA models struggle in contact-rich manipulation and separates two failure modes: precision failures, where policies struggle to produce small corrective actions, and force failures.
-- ⭐ **[EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference](https://arxiv.org/abs/2607.12659)** (2026) — EagleVLA: asynchronous VLA inference for low-power onboard chips such as Jetson Orin, tackling perception-execution misalignment and slow reaction; a CoRL 2026 Spotlight, formerly titled Jetson-PI. · [code](https://github.com/PKU-SEC-Lab/EagleVLA)
+- ⭐ **[DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037)** (2026) — Predicts full action chunks directly from zero embeddings without iterative denoising, speeding up VLA/WAM action experts 7.7-9.5x with parity on LIBERO, RoboTwin, and real Franka tasks. · [code](https://github.com/iPPLab/DirectAct)
 
-**[All 402 entries →](lists/vla.md)**
+**[All 404 entries →](lists/vla.md)**
 
 <a id="manipulation"></a>
 ### Manipulation & Dexterous Hands
@@ -92,7 +121,8 @@ _Tactile sensors, touch representations and contact-rich control._ [Browse with 
 
 - ⭐⭐⭐ **[DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](https://arxiv.org/abs/2005.14679)** (2020) — An inexpensive, compact GelSight-style fingertip sensor that made vision-based touch widely accessible. · [code](https://github.com/facebookresearch/digit-interface)
 - ⭐ **[Learning Heterogeneous Tactile Representation for General Dexterous Manipulation](https://arxiv.org/abs/2611.12806)** (2026) — LingBot-Touch learns one representation across piezoresistive, magnetic and visuotactile sensors. Its tactile tokens plug into diffusion policies and VLAs (π0.5, LingBot-VLA); gains in sim and on real robots. · [code](https://github.com/Robbyant/lingbot-touch) · [project](https://technology.robbyant.com/lingbot-touch)
-- ⭐ **[Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532)** (2026) — Visuo-tactile WAM with feedback at three timescales: it predicts video, touch and actions and corrects actions with live touch; 73.75 average task score, +23 over the strongest baseline. · [project](https://bl9cksheep.github.io/touch-in-the-loop/)
+- ⭐ **[RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures](https://arxiv.org/abs/2612.24575)** (2026) — Benchmark built on UniVTAC evaluating visuo-tactile manipulation robustness under realistic tactile sensor failures, accompanied by a 30-page report, interactive demos, and open-source code. · [code](https://github.com/yanglei18/RoboTouch) · [project](https://yanglei18.github.io/RoboTouch-Project/)
+- ⭐ **[Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://arxiv.org/abs/2612.13532)** (2026) — Visuo-tactile WAM with feedback at three timescales: it predicts video, touch and actions and corrects actions with live touch; 73.75 average task score, +23 over the strongest baseline. · [code](https://github.com/bl9cksheep/touch-in-the-loop-code) · [project](https://bl9cksheep.github.io/touch-in-the-loop/)
 - ⭐ **[Visible Touch: Rendering Contact for Visuomotor Policies](https://arxiv.org/abs/2609.14156)** (2026) — CoRL 2026 Spotlight. Brings contact into image-conditioned policies by rendering it, targeting the gap left by approaches that need tactile hardware, separate tactile encoders or non-image backbones. · [code](https://github.com/qaz1678249/visibletouch) · [project](https://visibletouch.github.io/)
 - **[DexFIT: Force Informed Transfer for Dexterous Manipulation using Kinematically Isomorphic Tactile Glove](https://arxiv.org/abs/2612.10136)** (2026) — 16-DoF kinematically isomorphic tactile glove transfers human fingertip forces to a robot hand with zero retargeting; a vision-free Diffusion Policy with adaptive force control hits 100% on bulb screwing. · [project](https://jaylee00.github.io/Dex-FIT/)
 - **[SHEAR: Shaping Contact-Rich Assembly Policies with 1-DOF Compressive Force Feedback at Demonstration Time](https://arxiv.org/abs/2612.16675)** (2026) — SpaceMouse demos miss force; SHEAR adds an open-source $50 1-DOF compressive knob that renders contact force along the commanded motion. 30 demos in 10 minutes give 25% higher insertion success at lower contact force. · [project](https://jdi-5701.github.io/SHEAR)
@@ -101,9 +131,8 @@ _Tactile sensors, touch representations and contact-rich control._ [Browse with 
 - **[TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining](https://arxiv.org/abs/2612.07347)** (2026) — Touch retargeting without paired contacts: TouchHub aligns glove and robot taxel layouts on a MANO surface and sharpens contacts with a self-supervised transformer, transferring human touch to unseen robot skins. · [project](https://touchhub2027.github.io/)
 - **[Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision](https://arxiv.org/abs/2611.38632)** (2026) — Code-as-policy agent grounded by one human RGB-D demo and tactile supervisors: local programs read contact patterns and switch stages without further model calls. Beats baselines on 6 real and 20 simulated tasks. · [project](https://iairplane.github.io/tactile_agent_page/)
 - **[Contact-WAM: Unifying Geometry and Touch in World Action Models](https://arxiv.org/abs/2612.01086)** (2026) — 10.5B world action model predicts appearance, 3D geometry, semantics and touch with actions, plus a tactile expert in a mixture of transformers. 90.3% UniVTAC; real USB/Ethernet insertion 90%/80% vs 23%/13% (pi0.5). · [project](https://roboforce-ai.github.io/contact-wam/)
-- **[HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction](https://arxiv.org/abs/2611.41593)** (2026) — One hand interaction with RGB-D and fingertip force yields a force-grounded articulated twin: its joint resistance law covers friction, latches and springs. Contact-force RMSE ~66% lower on four real objects. · [project](https://tt-232.github.io/HapTwin/)
 
-**[All 95 entries →](lists/tactile.md)**
+**[All 96 entries →](lists/tactile.md)**
 
 <a id="locomotion"></a>
 ### Locomotion & Humanoids
@@ -143,7 +172,7 @@ _Learned dynamics, video world models, world action models (WAM) and model-based
 - ⭐ **[Chunk-wise Model-based Policy Optimization](https://arxiv.org/abs/2610.14564)** (2026) — CoRL 2026 Spotlight. Model-based RL that uses a chunk world model as a differentiable training-time evaluator, targeting compounding error, inference latency and BPTT instability. · [code](https://github.com/song-wx/CMPO) · [project](https://song-wx.github.io/cmpo.github.io/)
 - ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — Reuses a pretrained video diffusion model to extract compact latent actions (1,200 to 4 tokens per frame) that act as a shared interface across humans, robots and environments, including zero-shot action transfer. · [code](https://github.com/cvlab-kaist/DreamX) · [project](https://cvlab-kaist.github.io/DreamX/)
 
-**[All 230 entries →](lists/world-models.md)**
+**[All 232 entries →](lists/world-models.md)**
 
 <a id="navigation"></a>
 ### Navigation & Embodied Agents
@@ -255,15 +284,15 @@ _Large robot datasets, egocentric data and evaluation suites._ [Browse with the 
 - ⭐⭐ **[LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning](https://arxiv.org/abs/2306.03310)** (2023) — 130 language-conditioned tasks in four suites; now the most common simulation benchmark for VLA papers. · [code](https://github.com/Lifelong-Robot-Learning/LIBERO)
 - ⭐ **[AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos](https://arxiv.org/abs/2611.34347)** (2026) — Causal streaming benchmark: 8,000 expert questions over 357 egocentric clips, time-anchored as Attention-Intention-Reaction-Interaction, with decision-aware metrics. 45 models: fragmented, miscalibrated. · [code](https://github.com/AIRIS-bench/AIRIS) · [project](https://airis-bench.github.io/)
 - ⭐ **[BEAKER: An Expert-Curated Benchmark for Embodied Brains in Self-Driving Chemical Laboratories](https://arxiv.org/abs/2611.06911)** (2026) — 1,000 expert-curated questions over 11 image and video task types test multimodal LLMs as the brain of a self-driving chemistry lab: affordances, trajectories, apparatus setup, safety and step reasoning.
+- ⭐ **[Benchmarking Embodied Fluid Intelligence](https://arxiv.org/abs/2612.29393)** (2026) — Apple & Stanford benchmark of 283 unfamiliar 3D physical puzzles testing embodied fluid intelligence from first-person vision; frontier agents rose from 25.6% to 98.1% in six months vs 92.9% for humans. · [code](https://github.com/apple-aiml-research/ml-flint) · [project](https://apple-aiml-research.github.io/ml-flint/)
 - ⭐ **[Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners](https://arxiv.org/abs/2612.17541)** (2026) — CollaParte benchmarks policies under uncontrolled partner pauses/speed shifts, tracing pi0.5's 46%->10% drop to action-chunking departure leakage; Fermata fixes lift real 8s-pause success from 22% to 50%. · [code](https://github.com/worv-ai/collaparte) · [project](https://worv-ai.github.io/collaparte/)
 - ⭐ **[Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation](https://arxiv.org/abs/2611.26444)** (2026) — 30 tasks x 3 difficulties x 2 settings (180 configs) split into Mind, Act and Mind2Act views plus failure diagnosis. Strongest agent: 52.7% Mind, 39.0% Act, 12.0% Mind2Act - composition is the open problem. · [code](https://github.com/Mind2Act/Mind2Act_World) · [project](https://mind2act-world.com/)
 - ⭐ **[PULSE: A Synchronized Five-Modality Dataset for Sensorimotor Coordination in Long-Horizon Daily Activities](https://arxiv.org/abs/2611.39720)** (2026) — Five-modality 100 Hz dataset from 40 volunteers over 8 daily-activity scenarios: mocap with finger articulation, EMG, eye tracking, IMU and finger pressure; 7,300+ annotated segments with cross-modal benchmarks. · [project](https://scut-hai.github.io/PULSE/)
 - ⭐ **[PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://arxiv.org/abs/2612.00725)** (2026) — A 94-level 3D escape-room benchmark for MLLMs: models escape 81.8% when clues are localized but fall to 9.1% when puzzles need extensive exploration, while humans clear every level; failed actions often go unseen. · [code](https://github.com/r1234chen/PuzzleMixEscape) · [project](https://r1234chen.github.io/PuzzleMixEscape/)
 - ⭐ **[What Are We Actually Benchmarking in Robot Manipulation?](https://arxiv.org/abs/2606.04233)** (2026) — CoRL 2026 Oral. Audits LIBERO, CALVIN, SimplerEnv, RoboCasa and RoboTwin 2.0 against four failure modes, from shortcut solvability to creeping overfitting. LIBERO and CALVIN fail several diagnostics. · [code](https://github.com/ripl/ManipulationBenchmarkAudit) · [project](https://ripl.github.io/manipulation_benchmark_audit/)
 - ⭐ **[Who Moved the Robot? Humanoid Datasets Remember Their Operators](https://arxiv.org/abs/2612.08583)** (2026) — Retargeting may not anonymize: retargeted G1 trajectories give 96.0% gender classification and 97.2% Top-1 operator re-identification on 522 operators; unseen operators still leak age, height and weight. · [project](https://unveil-humanoid-operators.github.io/)
-- ⭐ **[WireCraft: A Simulation Benchmark for Industrial DLO Manipulation](https://arxiv.org/abs/2606.18097)** (2026) — CoRL 2026 Spotlight. Simulation benchmark for wires and cables in industrial assembly, aimed at the gap left by benchmarks tied to specific hardware or lacking modular, customizable task assets.
 
-**[All 183 entries →](lists/datasets.md)**
+**[All 184 entries →](lists/datasets.md)**
 
 <a id="hardware"></a>
 ### Hardware & Open-Source Robots

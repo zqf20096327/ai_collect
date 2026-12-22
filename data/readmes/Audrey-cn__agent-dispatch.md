@@ -4,18 +4,21 @@
 
 在常用客户端里选择模型，用同一个本机入口接入不同供应商。Dispatch 转换请求、修复不兼容的参数与工具回执，并在「请求与用量」中记录实际发生的转发、辅助调用及备援。
 
-## [Dispatch v1.0.12](https://github.com/Audrey-cn/agent-dispatch/releases/tag/v1.0.12) · 更新与下载
+## [Dispatch v1.0.14](https://github.com/Audrey-cn/agent-dispatch/releases/tag/v1.0.14) · 更新与下载
 
-- **桌面任务连续性守护**　按调用 ID 和名称匹配工具回执，降低乱序回执误判；收到新回执后重置重复操作阻断门槛，减少任务恢复时反复短截断。
+- **SSE 稳定性与资源保护**　限制单条原始 SSE 行大小，超限终止响应并释放读取器，保留流式工具和禁止自动重放规则。
+- **社区回归**　补充 Gemini、Anthropic 重复分页游标的离线测试。
+
+**macOS 系统要求**　v1.0.14 需要 macOS 12 或更新版本。macOS 11 用户需先升级系统。
 
 | 平台 | 安装包 | 其他格式 |
 | --- | --- | --- |
-| macOS · Apple 芯片 | [DMG](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch-1.0.12-arm64.dmg) | [ZIP](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch-1.0.12-arm64-mac.zip) |
-| macOS · Intel | [DMG](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch-1.0.12.dmg) | [ZIP](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch-1.0.12-mac.zip) |
-| Windows x64 | [安装版](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch.Setup.1.0.12.exe) | [便携版](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch.1.0.12.exe) |
-| Linux x64 | [DEB](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch-1.0.12-linux-amd64.deb) | [AppImage](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/Dispatch-1.0.12-linux-x86_64.AppImage) |
+| macOS · Apple 芯片 | [DMG](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch-1.0.14-arm64.dmg) | [ZIP](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch-1.0.14-arm64-mac.zip) |
+| macOS · Intel | [DMG](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch-1.0.14.dmg) | [ZIP](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch-1.0.14-mac.zip) |
+| Windows x64 | [安装版](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch.Setup.1.0.14.exe) | [便携版](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch.1.0.14.exe) |
+| Linux x64 | [DEB](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch-1.0.14-linux-amd64.deb) | [AppImage](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/Dispatch-1.0.14-linux-x86_64.AppImage) |
 
-[SHA-256 校验清单](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.12/SHA256SUMS.txt) · [完整更新记录](CHANGELOG.md) · macOS 安装包未经 Apple 公证。
+[SHA-256 校验清单](https://github.com/Audrey-cn/agent-dispatch/releases/download/v1.0.14/SHA256SUMS.txt) · [完整更新记录](CHANGELOG.md) · macOS 安装包未经 Apple 公证。
 
 ## 从旧版升级
 
@@ -25,7 +28,7 @@
 
 **仍在使用 Mirage 0.6.x**　先备份配置，等请求结束并退出 Mirage，再手动安装上表中的 Dispatch。旧版更新器无法跨品牌安装。首次启动会迁移默认目录中的供应商、模型槽位和接管恢复快照，归档能核实归属的旧接入。编辑过的说明和归属不明的配置保留待核对。自定义目录、旧应用和登录项请按[升级与恢复指南](docs/upgrade.md)处理。
 
-**升级后核对**　回到「软件更新」确认版本为 v1.0.12，检查供应商、模型槽位和「客户端接入」开关。升级会保留已保存的供应商地址。曾使用火山方舟旧预设的用户，请核对地址和密钥是否属于预期的计费套餐。
+**升级后核对**　回到「软件更新」确认版本为 v1.0.14，检查供应商、模型槽位和「客户端接入」开关。升级会保留已保存的供应商地址。曾使用火山方舟旧预设的用户，请核对地址和密钥是否属于预期的计费套餐。
 
 此前已接管 Antigravity（反重力）的用户可按需运行「网关体检」，确认显示「Antigravity 接管状态正常」，并核对网关地址与快照数量。运行体检可能计费。若客户端原来使用原生连接，保持开关关闭即可。
 
@@ -94,6 +97,8 @@
 
 ## 在本机运行
 
+**第一次贡献** · [用模拟目录测试翻页](CONTRIBUTING.md#first-pr) · [入门任务](https://github.com/Audrey-cn/agent-dispatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [供应商与模型共测](https://github.com/Audrey-cn/agent-dispatch/issues/12) · [Windows 和 Linux 托盘反馈](https://github.com/Audrey-cn/agent-dispatch/issues/15)
+
 使用 Node.js 22.13+（22.x）或 24+ 和 npm，在项目根目录执行。当前源码构建的桌面端需要 macOS 12 或更新版本（Electron 43）。
 
 ```sh
@@ -102,3 +107,9 @@ npm run dev:sandbox
 ```
 
 沙盒使用隔离目录和模拟服务。可用 `npm run start:desktop` 启动开发版，或在目标平台运行 `npm run dist:mac`、`npm run dist:win`、`npm run dist:linux` 构建安装包。正式客户端接管以安装版验证为准。
+
+## 维护者立场 · 开放研究
+
+我反对 [Anthropic 对语言模型预训练研究采取的内外差别政策](https://www.anthropic.com/news/expanding-safeguards-ai-research)。我请求 Anthropic 及代表其行事的组织和个人自愿停止将本项目用于模型训练、评测或改进 Claude 和 Claude Code。
+
+这是我作为维护者的个人请求，不改变现有授权，不授予额外权利，也不限制独立开发者选择工具。

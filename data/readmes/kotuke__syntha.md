@@ -86,50 +86,39 @@ setting also keeps it still.
 
 ## OpenCode Desktop
 
-Start and stop local models from the OpenCode sidebar. Syntha’s built-in
-plugin lists installed models by engine and shows the quantization of each
-variant. When a model is ready, select it under **Syntha** in the chat’s
-model picker.
+The standalone **Splash** plugin runs local Splash models on macOS.
+It works without Syntha.app and uses its own defaults. It doesn't read
+Syntha preferences or Keychain entries, or manage llama.cpp.
 
-![Syntha’s plugin switch, OpenCode’s sidebar menu grouped by engine, and the collapsed row with a Stop button for Muse Glimmer](docs/images/opencode.png)
+Install Splash and download a model first. From the repository root,
+with Go installed, run:
 
-### Set up the plugin
+```sh
+go run ./cmd/splash-control install
+```
 
-In Syntha’s **Settings → General**, enable **OpenCode Desktop plugin**.
-Restart OpenCode Desktop if necessary and approve Syntha’s `process`
-permission. The plugin uses macOS `nc` to talk to Syntha over a private
-Unix socket and `open` to reopen Syntha. It needs no API key or TCP control
-port. Tested with OpenCode Desktop 2.6.6 on macOS.
+Approve the plugin's `process` permission in OpenCode Desktop. Choose an
+installed variant in the sidebar and press **Play**. The sidebar uses local
+LobeHub SVGs in brand colors on light backgrounds and white on dark ones.
+Muse Glimmer and Llama show Meta; Qwen, Gemma, DeepSeek, Mistral and Phi
+show their respective model or maker logos. Other models keep the Splash icon.
+The row shows measured
+warm-up progress when available. Once ready, choose the model under **Splash**
+in the chat's model picker. Press **Stop** before switching models.
 
-Click the model name at the bottom of the sidebar, choose an installed
-variant under Splash or llama.cpp, then press Play. Syntha uses its saved
-context, drafter, LoRA and other settings for that exact model. Stop the
-running model before switching. The plugin cannot stop external servers.
+Each window launches a copy of the bundled `splash-control` helper. Windows
+share one local server. Closing the last window stops the plugin's server.
+The plugin leaves externally started servers alone. The OpenCode provider
+checks the helper's private socket every two seconds and reads `/v1/models`
+on loopback. It leaves an existing `splash-local` provider alone and never
+changes the default model. In chats saved with `syntha-local`, select the
+model under **Splash** again.
 
-### How the model list stays in sync
-
-Models started from Syntha’s menu bar appear in OpenCode too.
-Switching replaces the entry; stopping the
-server, quitting Syntha or disabling the plugin removes it.
-
-If the server unloads the model to free memory while idle, the model
-stays in the picker and the sidebar still shows **Stop**. Your next
-message reloads the weights automatically, so the first reply may take
-longer.
-
-The bundled OpenCode server plugin checks Syntha’s status every two seconds,
-then reads the serving engine’s model ID, context and capabilities over
-loopback on each new run. It updates `syntha-local` in memory without
-editing configuration files or choosing a default model. It ignores
-external servers and leaves an existing `syntha-local` provider alone.
-For network mode, OpenCode needs the server key in its own `SYNTHA_API_KEY`
-environment variable; the plugin skips protected servers without it.
-Syntha never sends its Keychain key to the plugin.
-
-Syntha installs and updates its bundled plugin in
-`~/.config/opencode/plugins/syntha` (or under `$XDG_CONFIG_HOME`).
-Turning the switch off closes the socket and removes the unmodified
-plugin. If you edited those files, move them aside before reinstalling.
+Run the install command again to update, or `go run ./cmd/splash-control uninstall`
+to remove the plugin. The installer uses `~/.config/opencode/plugins/splash`
+(or under `$XDG_CONFIG_HOME`), upgrades an unmodified `plugins/syntha` package
+and refuses to overwrite local edits. Disable the OpenCode plugin switch in
+older Syntha releases to prevent a second installation.
 
 ## Thermal alerts
 
@@ -348,7 +337,7 @@ Syntha is written in Go with [MyGo](https://github.com/egoist/mygo).
 ```bash
 go tool mygo dev        # run a development build that restarts on change
 CGO_ENABLED=0 go test ./...
-node --test internal/opencode/server.test.mjs  # Node.js 22+ for the OpenCode server plugin test
+node --test internal/opencode/*.test.mjs  # Node.js 22+ for the OpenCode plugin tests
 go tool mygo vet .
 python3 scripts/build-app.py  # build/darwin-arm64/Syntha.app
 ```

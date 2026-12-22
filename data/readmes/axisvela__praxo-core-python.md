@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core` |
 | Registry | [PyPI](https://pypi.org/project/praxo-core/) |
 | Install | `pip install praxo-core` |
-| Current version | `0.21.0` |
+| Current version | `0.23.0` |
 | Registry publication | published |
-| Publication status | published 0.17.0; source tag python/v0.21.0 |
-| Canonical source tag | [`python/v0.21.0`](https://github.com/axisvela/praxo-core/tree/python/v0.21.0) |
+| Publication status | published 0.17.0; source tag python/v0.23.0 |
+| Canonical source tag | [`python/v0.23.0`](https://github.com/axisvela/praxo-core/tree/python/v0.23.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/python/ |
@@ -85,7 +85,7 @@ See the [full Python README](language/python/README.md) for complete installatio
 | Gemini model | native | `praxo.adapters.gemini.GeminiModel`; SSE streaming |
 | MCP client | native | `praxo.adapters.mcp.MCPClient`; stdio, plus `mcp_http.StreamableHTTPTransport` for Streamable HTTP 2025-03-26 |
 | Harmovela sink | native | `praxo.adapters.harmovela.HarmovelaSink` |
-| OpenTelemetry sink | native (transport seam) | `praxo.adapters.otel.OtelSink`; caller supplies OTLP/HTTP transport |
+| OpenTelemetry sink | native (transport seam) | `praxo.adapters.otel.OtelSink` and `OtelMetrics`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native | `praxo.delegation.SubagentManager` |
 | Retriever | native | `praxo.retriever.Document` and `Retriever` |
 

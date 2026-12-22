@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-ps` |
 | Registry | [PowerShell Gallery](https://www.powershellgallery.com/packages/praxo-core-ps) |
 | Install | `Install-Module praxo-core-ps` |
-| Current version | `0.16.0` |
+| Current version | `0.18.0` |
 | Registry publication | published |
-| Publication status | published 0.13.0; source tag powershell/v0.16.0 |
-| Canonical source tag | [`powershell/v0.16.0`](https://github.com/axisvela/praxo-core/tree/powershell/v0.16.0) |
+| Publication status | published 0.13.0; source tag powershell/v0.18.0 |
+| Canonical source tag | [`powershell/v0.18.0`](https://github.com/axisvela/praxo-core/tree/powershell/v0.18.0) |
 | Tier | Core (.NET) |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/powershell/ |
@@ -56,7 +56,7 @@ See the [full PowerShell README](language/powershell/README.md) for complete ins
 | Gemini model | inherited | Uses the C# Core |
 | MCP client | native (C# shared runtime) | `Connect-PraxoMcp`, `Get-PraxoMcpTools`, `Invoke-PraxoMcpTool`; wraps the C# MCP client and stdio/Streamable HTTP transports |
 | Harmovela sink | inherited | Uses the C# Core |
-| OpenTelemetry sink | inherited | Uses the C# Core |
+| OpenTelemetry sink | inherited | Uses the C# Core plus `New-PraxoOtelMetricsOptions`, `New-PraxoOtelMetrics`, and `Send-PraxoOtelFailureMetric` |
 | Subagent delegation | native (synchronous wrapper) | Reuses C# request/result/task types; no asynchronous manager |
 | Retriever | inherited (wrapper) | Wraps C# `Retriever` |
 

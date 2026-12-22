@@ -27,25 +27,17 @@ The codes below are **donation QR codes**; the WeChat QR code in "Contact & Upda
 
 ## UI Preview
 
-**H3 Director Studio**: multi-segment continuation, final-film monitor, timeline and parameters in one place.
+**H3 Director Studio + Desk + Media Rack**: multi-segment continuation, final-film monitor, script editing and reference asset management in one workflow.
 
-<a href="assets/director-studio.jpg"><img src="assets/director-studio.jpg" width="560" alt="H3 Director Studio"></a>
+<a href="assets/three-panels.png"><img src="assets/three-panels.png" width="560" alt="H3 Director Studio, Desk and Media Rack"></a>
 
-**H3 Desk + Media Rack**: segmented script editing and reference asset management.
+**Tela three-pass engine**: a compact control room for model and LoRA assets, sampling, Sigmas, VRAM budget and live render status.
 
-<a href="assets/desk-media-rack.png"><img src="assets/desk-media-rack.png" width="560" alt="H3 Desk & Media Rack"></a>
+<a href="assets/tela-engine.png"><img src="assets/tela-engine.png" width="560" alt="Tela three-pass engine"></a>
 
-**Music-video production**: 4-segment continuation with audio waveform alignment, beat-based shot planning and per-segment preview.
+**Omni Model Loader**: UNet, CLIP, video VAE and audio VAE loading in one node, with automatic compatibility routing.
 
-<a href="assets/mv-studio.png"><img src="assets/mv-studio.png" width="560" alt="MV production"></a>
-
-**Image-driven generation**: multi-image references flow through Director Studio to drive H3 video output.
-
-<a href="assets/image-driven.jpg"><img src="assets/image-driven.jpg" width="560" alt="Image-driven generation"></a>
-
-**Seamless multi-segment continuation**: timeline-aligned chaining with per-segment parameters and one-click full-film render.
-
-<a href="assets/seamless-continuation.jpg"><img src="assets/seamless-continuation.jpg" width="560" alt="Seamless multi-segment continuation"></a>
+<a href="assets/omni-model-loader.png"><img src="assets/omni-model-loader.png" width="560" alt="Omni Model Loader"></a>
 
 ## External Components & Licenses
 
@@ -76,6 +68,23 @@ Note: model weights carry their own license — the MiniMax H3 Community License
 Three ready-to-use workflows live in [`workflows/`](workflows/) — download a JSON and drag it into ComfyUI: a standard three-pass flow, a Tela three-pass engine flow, and an ACE Music one-click flow.
 
 ## Changelog
+
+### v2.2.5 — 2026-12-21
+
+- New: **per-stage live film collection** — each finished segment is archived to the timeline and monitor immediately, with the stage indicator updating live.
+- Fixed: **Upscale Pro stage orchestration** — disabling pass 1 while enabling pass 2/3 no longer fails archive-stage resolution; `BanZhang_MMH3_UpscalePro` is now recognized by decode and ticket logic.
+- Updated: **README UI previews** — added Tela engine, Omni Model Loader and a combined Director Studio / Desk / Media Rack screenshot; removed five outdated preview images.
+
+### v2.2.4 — 2026-12-21
+
+- New: **RTX multi-stage refinement** — 1–3 GPU stages with VRAM-aware loading, parallel streaming and H.264 preview output.
+- New: **H3 Ultimate Upscale Pro** — combines custom Sigmas, upscale parameters and rendering in one node; fixes temporal-core and denoise handling issues.
+- New: **Omni Model Loader** — UNet, CLIP, video/audio VAE and checkpoint loaders in one node.
+- New: **WebGL2 video color grader** — real-time preview, 3D LUTs, film grain and backend color rendering.
+- Updated: **Director Studio, Desk, Media Rack and Tail Ref** with white/dark themes, layout fixes and performance improvements.
+- Improved: **Tela v0.5.25** — native two-stage latent upscale, continuation bridges, auto memory release, cache/seed fixes and engine preflight checks.
+- Fixed: **project isolation**, cross-project preview leftovers, queue bypass handling and global `dmad_renoise` sampler registration.
+- Updated: standard three-pass and Tela workflows to the 1221 versions.
 
 ### v2.2.3 — 2026-12-18
 
@@ -235,25 +244,17 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 
 ## 界面预览
 
-**H3 导演台**：多段续写、成片监视、时间轴与参数集中在一处。
+**H3 导演台 ＋ 文案台 ＋ 媒体架**：多段续写、成片监视、分段文案编辑与参考素材管理在同一条工作流里。
 
-<a href="assets/director-studio.jpg"><img src="assets/director-studio.jpg" width="560" alt="H3 导演台"></a>
+<a href="assets/three-panels.png"><img src="assets/three-panels.png" width="560" alt="H3 导演台、文案台与媒体架"></a>
 
-**H3 文案台 ＋ H3 媒体架**：分段文案编辑与参考素材管理。
+**Tela 三采引擎**：模型与 LoRA 资产、采样、Sigma 曲线、显存预算与实时渲染状态集中在一个紧凑面板。
 
-<a href="assets/desk-media-rack.png"><img src="assets/desk-media-rack.png" width="560" alt="H3 文案台与媒体架"></a>
+<a href="assets/tela-engine.png"><img src="assets/tela-engine.png" width="560" alt="Tela 三采引擎"></a>
 
-**MV 视频制作**：4 段续写配合音频波形，按节拍排片与逐段预览。
+**万能模型中枢**：UNet、CLIP、视频 VAE 与音频 VAE 四路加载集中在一个节点，并自动识别与路由。
 
-<a href="assets/mv-studio.png"><img src="assets/mv-studio.png" width="560" alt="MV 视频制作"></a>
-
-**图片驱动生成**：多张参考图经导演台驱动 H3 视频产出。
-
-<a href="assets/image-driven.jpg"><img src="assets/image-driven.jpg" width="560" alt="图片驱动生成"></a>
-
-**多段无缝续接**：时间轴对齐续写，逐段参数独立，一键渲染全片。
-
-<a href="assets/seamless-continuation.jpg"><img src="assets/seamless-continuation.jpg" width="560" alt="多段无缝续接"></a>
+<a href="assets/omni-model-loader.png"><img src="assets/omni-model-loader.png" width="560" alt="万能模型中枢"></a>
 
 ## 外部组件与许可说明
 
@@ -284,6 +285,23 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 [`workflows/`](workflows/) 目录提供三个成品工作流，下载 JSON 直接拖进 ComfyUI 即可使用：标准三采、Tela 三采引擎、ACE Music 一键流。
 
 ## 更新日志
+
+### v2.2.5 — 2026-12-21
+
+- 新增：**逐阶实时收片** —— 每段成片落盘后立即进时间轴与监视器，阶段状态灯同步刷新。
+- 修复：**终极放大 Pro 阶段编排** —— 关一采开二采／三采不再报存档档位判定失败；`BanZhang_MMH3_UpscalePro` 已纳入解码与票据识别。
+- 更新：**README 界面预览** —— 新增 Tela 引擎、万能模型中枢与导演台／文案台／媒体架三栏总览图，移除五张旧预览图。
+
+### v2.2.4 — 2026-12-21
+
+- 新增：**RTX 多级精修** —— 1–3 步 GPU 流水线，按显存自动装载、并行流式处理与 H.264 预览输出。
+- 新增：**H3 终极放大 Pro** —— 自定义 Sigmas、放大参数与渲染三合一，修复时间核心与去噪判定等问题。
+- 新增：**万能模型中枢** —— UNet、CLIP、视频/音频 VAE 与 Checkpoint 五合一加载。
+- 新增：**WebGL2 视频实时调色台** —— 实时预览、3D LUT、胶片颗粒与后端调色渲染。
+- 更新：**导演台、文案台、媒体架、参照图替换** —— 白瓷/暗室双主题、布局修复与性能优化。
+- 改进：**Tela v0.5.25** —— 原生两阶段潜空间放大、续拍桥接、运行后自动释放、缓存与种子修复、启动前体检。
+- 修复：**工程隔离**、跨工程画面残留、队列旁路穿透与 `dmad_renoise` 全局采样器注册。
+- 更新：标准三采与 Tela 工作流至 1221 版。
 
 ### v2.2.3 — 2026-12-18
 

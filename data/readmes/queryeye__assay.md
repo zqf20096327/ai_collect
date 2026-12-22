@@ -659,7 +659,9 @@ arrangement could not be chosen from the data: its `transform_choice` has the fi
 the arrangement used for the comparison, and it is counted only in `n_undetermined`; `rule` has the details. When a
 choice differs from `expected`, or the choices are mixed, one line says so in `verdict_notes` and on the screen; the
 verdict and the exit code do not change. A file whose attn_q / attn_k are stored in the other arrangement matches the full-precision weights
-here but can compute differently; that is for `assay quant cross` to show, not for this check. EXL3 is described separately in "EXL3 in `assay quant static`" below.
+here but can compute differently; that is for `assay quant cross` to show, not for this check. When the quantized side is a GGUF file and a tensor's stored shape has extra dimensions of length 1 compared with the full-precision shape (some files write every tensor with four dimensions, so a `[4096, 4096]` weight is stored as `[1, 1, 4096, 4096]`), the tensor is compared in the full-precision shape: dimensions of length 1 do not change the order of the elements, and GGUF blocks follow that order. The stored shape is kept in the row as `length1_dims_ignored.quant_shape`, the tensors are counted in `summary.length1_dims_ignored`, and one line in `notes` says so. Any other difference in shape is still a shape mismatch (`kind: "shape_mismatch"`, not compared): extra dimensions of length 1 on the full-precision side instead, the same elements in another arrangement such as (2, 3) and (3, 2), and for a block-quantized type a different innermost dimension. When both sides store a tensor with the same extra dimensions of length 1, the shapes are equal and the tensor is compared as before, in the stored shape; its spectral ratio is then computed on a single row and is much less sensitive. Give a full-precision side in the ordinary shape. EXL3 is described separately in "EXL3 in `assay quant static`" below.
+
+**Architectures with their own conversion rules.** For some architectures the GGUF converter of llama.cpp does more than rename tensors. Assay carries those rules for them (in this version only `muse-glimmer`), so a safetensors folder can be compared with such a GGUF even when the installed `gguf` package does not know the architecture name. For `muse-glimmer` (the text model): `language_model.` is removed from the full-precision names before they are looked up, as the converter does. The vision tensors (`model.vision_tower.`, `model.vision_adapter.`, `model.vision_projection.`), which the converter writes to a separate mmproj file, are not matched, not counted as unmatched and not compared (`mapping.arch_rules.mmproj_excluded`). attn_q / attn_k are expected in the reordered arrangement (`transform_choice.expected` is `permuted`), with the head counts of the GGUF, which must agree with `config.json` when it has them. The four norms per layer whose names end in `layernorm.weight` are compared after adding 1.0 as the converter does (in float32, or in float16 for an F16 tensor); the final norm is not shifted. This shift is applied by the rule, not chosen from the data, so a file whose norms lack it is reported as different; such rows carry `transform` with `op` `norm_shift`, and `summary.norm_shift` counts them. The converter also writes, for each layer, `attn_q_norm` (every element `qk_scale_factor` of `config.json`, taken from `text_config` when present) and `attn_k_norm` (every element 1.0), which have no full-precision counterpart. They are compared with those values under the names `synthesized:<GGUF name>` (the row's `mapping` says where the value came from, and `summary.synthesized` counts them); a difference counts like any other difference of an unquantized tensor, and one missing from the file counts as an unmatched full-precision name. When the value cannot be read from `config.json`, only that every element of `attn_q_norm` is equal is checked and the row is unsupported, which is not a pass: it fails the default rule `allow_unsupported = false`, and with `allow_unsupported = true` it stays uncovered (not judged) with one line in `verdict_notes`. The length of both tensors is `head_dim` of `config.json`; when that cannot be read, it is taken from `<arch>.attention.key_length` of the GGUF itself, so the length of `attn_k_norm` is then not checked against the full-precision side, only its values. With several full-precision sources (`--full-alt`), give each one its `config.json`: on a source without a readable value `attn_q_norm` is not compared, so those tensors are not compared between the sources and fail the default rule `allow_inconsistent_sources = false`. Names that do not fit the rule (head counts that disagree with `config.json`, rows that do not fit the reordering, a length that disagrees with the GGUF) are not matched and are listed with the reason in `mapping.arch_rules.not_mapped`. When the installed `gguf` knows the architecture, its tensor name map is used as well and only the names on which both tables agree are matched (`mapping.map_source`, `mapping.arch_rules.name_table_check`), so the result is the same either way. Comparisons of GGUF with GGUF, and other architectures, are unchanged.
 
 ### What is measured
 
@@ -939,56 +941,4 @@ connection drops, or SIGKILL) write no partial report, but the progress file sta
 - Per-type objects use the type names of the report (`summary.by_quant_dtype`, for example `Q8_0`, `F8_E4M3`,
   `NVFP4`). Values that constrain nothing are counted as vacuous rules: a `step_ratio_range` wider than 0.25 to 4, a
   relative error limit of 1 or more, a `spectral_ratio_max` above 4, a `max_frac_over_half` of 0.5 or more, a
-  `max_clipped_per_block` of the number of elements of a block or more, and counts of half the compared elements or
-  more.
-- With a per-type object, a tensor of a type that is not listed fails that rule (the reason in the report is "no limit
-  declared for this quantization type"). List every type in `summary.by_quant_dtype`: a GGUF of a K-quant mix (such as
-  Q4_K_M) can also hold tensors of other types (for example `Q5_0`, `Q6_K` or `Q8_0`).
-- A file with no quantized tensors (for example a BF16 or F32 GGUF of a BF16 model) gives the content rules nothing to
-  check; a content rule declared with a value then fails as not evaluable ("not evaluable: nothing was checked").
-- With this example, a Q8_0 version written by llama.cpp's converter from the same full-precision weights gave `pass`
-  (exit code 0) in our runs; with no declaration the verdict is `not_judged` (exit code 3).
-
-### Main report fields
-
-- `results.verdict`, `results.verdict_notes`, `results.declaration_check` (`rules`: each rule with its declared and
-  observed values and whether it holds; `coverage`; `vacuous_rules`; `defaults_applied`).
-- `results.counts` (matched, unmatched, unsupported, scale tensors), `results.mapping` (how names were matched, and the
-  rules for modules not matched by name), `results.dtype_breakdown`.
-- `results.summary`: `aggregate` (all compared elements), `by_quant_dtype` (per type), `blocks`, `requant`, `spectral`,
-  `unquantized`, `tensors_with_over_half`, `tensors_with_unexplained`.
-- `results.rows`: one row per tensor with `stats` (the counts above, histograms in steps, `blocks`), `requant`,
-  `spectral` and `scheme`.
-- `results.fp8`, `results.nvfp4`, `results.exl3` (per format), `results.full_sources` (with `--full-alt`),
-  `results.skipped_too_large` (with `--max-tensor-elements`), `results.skipped_memory` (when the memory guard skipped
-  tensors).
-- `params` holds the rule texts and the definitions used, and `notes` the general limits of the check.
-
-## EXL3 in `assay quant static`
-
-`assay quant static FULL QUANT -o r.json [--decl decl.json]` compares a quantized version with its full-precision
-version. This section describes how it handles EXL3 (exllamav3) files in safetensors form; the other formats are described
-in "`assay quant static`" above. `assay files` and `assay shape` do not look at EXL3 weight values.
-
-**What is compared**
-
-- Linear layers stored as `<m>.trellis` with `<m>.suh`, `<m>.svh` and a codebook marker (`<m>.mul1`, `<m>.mcg`, or
-  neither for the 3INST codebook). The bits per weight K is an integer from 1 to 8 for all three codebooks, and 1.5,
-  2.5 or 3.5 for mul1 only.
-- Each layer is reconstructed on the CPU with numpy (neither exllamav3 nor a GPU is needed) and compared with the
-  full-precision `<m>.weight`. The padding of dimensions to multiples of 128 is left out of the comparison and recorded
-  per side; nonzero values in the padded output columns are reported as `exl3_output_padding_nonzero`.
-- Quantized embedding tables stored as a two-dimensional `<m>.trellis` with `<m>.signs` (and none of the vectors of a
-  linear layer). Each row is split into groups of 256 columns; a group is one ring of the mul1 codebook with one scale,
-  rotated by the signs and a Walsh-Hadamard transform. Their K is an integer from 1 to 8. They are reconstructed on the
-  CPU in the same way and compared with the full-precision `<m>.weight` of the same rows and columns; the columns added
-  to fill the last group are left out of the comparison and recorded. Their type is `EXL3_<K>bpw_mul1_embedding`,
-  separate from the linear layers. When an output layer is tied to the embedding and both are on the quantized side,
-  the output layer (by the rule below) and the table are two rows compared with the same full-precision table. For
-  these tables the rotation acts within each row (an orthogonal transform per group), so the error has the same
-  singular values in the rotated basis as in the original basis. The two reported spectral ratios can still differ, in
-  two ways: through the padded columns (they change the shape and rms used for the noise level), and through the error
-  of the iterative estimate used for large matrices. When the shorter side is above 1,024 the largest singular value is
-  estimated by subspace iteration (block 16, 40 iterations), and the estimate depends on the basis; above 400,000,000
-  elements the ratio is the largest over row chunks, and the two ratios may come from different chunks. On the real
-  table c
+  `max_clipped_per_block` of the number of elements of a block or more, and counts of 

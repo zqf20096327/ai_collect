@@ -109,7 +109,7 @@ Local by default, and each part can switch to a cloud provider on its own. Model
 | Cleanup | llama.cpp (bundled)\* · Ollama | Cerebras · Groq · OpenAI · Anthropic · Gemini · OpenRouter |
 | Assistant | llama.cpp (bundled)\* · Ollama | OpenAI · Groq · Anthropic · Cerebras · Gemini · OpenRouter |
 | Live conversation | — | Gemini Live, hands-free back-and-forth |
-| Text-to-speech | Supertonic (31 languages, default) · Kokoro (English) · Piper (38 languages) | OpenAI · Groq · Gemini · OpenRouter · Cartesia · Deepgram · ElevenLabs |
+| Text-to-speech | Supertonic (31 languages, default) · Kokoro (English) · Piper (38 languages) | OpenAI · Groq · Gemini · OpenRouter · Cartesia · Deepgram · ElevenLabs · Fish Audio |
 
 <sub>\* Cleanup and the assistant share one llama.cpp instance, so the local model is loaded once, not twice.</sub>
 
@@ -143,7 +143,7 @@ Pick **Settings…** in the tray and every option opens as a searchable page in 
 
 - **Distro packages.** `.deb`, `.pkg.tar.zst` and `.txz` files are built by CI and attached to each [release](https://github.com/bogdanr/fono/releases/latest). They aren't tested regularly; please open an issue if one misbehaves.
 - **macOS (Apple silicon, experimental).** Each release has a Metal-accelerated `fono-vX.Y.Z-aarch64-apple-darwin` binary. Download it, `chmod +x` it and run `fono install`, which sets up start at login and walks you through the one-time permission grants. It has been tested on a headless remote Mac but not yet on a physical display, so a report from a real Mac, good or bad, helps. Details in [docs/build-macos.md](docs/build-macos.md).
-- **Windows (experimental).** Each release has a `fono-vX.Y.Z-x86_64.exe`. Download it and run `fono install`, which copies Fono into your user folder and starts it at login, with no administrator prompt. It uses your GPU when a driver is present and the processor otherwise. It's an early port, built and tested remotely rather than used daily, so expect rough edges and please report what you find. Details in [docs/build-windows.md](docs/build-windows.md).
+- **Windows (experimental).** Each release has a `fono-vX.Y.Z-x86_64.exe`. Download it and open it: Fono copies itself into your user folder, adds itself to the Start menu and to Settings > Apps, and starts at sign-in, with no administrator prompt and no Visual C++ Redistributable needed. It uses your GPU when a driver is present and the processor otherwise. It's an early port, built and tested remotely rather than used daily, so expect rough edges and please report what you find. Details in [docs/build-windows.md](docs/build-windows.md).
 
 ## Documentation
 

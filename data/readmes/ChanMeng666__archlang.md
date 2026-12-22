@@ -46,7 +46,8 @@ Or add the MCP server: `claude mcp add --transport http archlang https://mcp.arc
 - **Playground, in the browser:** https://playground.archlang.uk
 <!-- doors:end -->
 
-<a href="https://youtu.be/29oJ8GRLVBQ"><img src="./.github/readme/tutorial.webp" width="420" alt="The beginner tutorial on YouTube: text goes into the compiler and a drawing comes out" /></a>
+<!-- Image is decorative under the one text link (RM9.236 (7)): one destination, one announcement. -->
+<img src="./.github/readme/tutorial.webp" width="420" alt="" />
 
 [Follow the beginner tutorial on YouTube](https://youtu.be/29oJ8GRLVBQ). Pick the chapter for the AI tool you use, then try drawing your first room.
 
@@ -111,9 +112,12 @@ What the community projects make, one picture each:
 <td width="50%" align="center" valign="top"><a href="https://archlang.uk/community/two-storey-section.svg"><img src="./docs-site/public/community/two-storey-section.svg" width="100%" alt="The ground floor of ArchLang's two-storey example beside a section through its stair from archlang-section, an independent community tool by gerontec (not reviewed by ArchLang's maintainers). The section is not a compliance check." /></a><br><sub>archlang-section by gerontec · MIT licence · independent tool, not reviewed by ArchLang's maintainers</sub></td>
 <td width="50%" align="center" valign="top"><a href="https://archlang.uk/community/two-storey-roof.svg"><img src="./docs-site/public/community/two-storey-roof.svg" width="100%" alt="The first floor of ArchLang's two-storey example beside a timber roof frame and cut list from archlang-roof, an independent community package by gerontec (not reviewed by ArchLang's maintainers). The frame is not a structural design or a compliance check." /></a><br><sub>archlang-roof by gerontec · MIT licence · independent package, not reviewed by ArchLang's maintainers</sub></td>
 </tr>
+<tr>
+<td width="50%" align="center" valign="top">No picture yet.<br><sub>hausverwaltung by gerontec · MIT licence · independent tool, not reviewed by ArchLang's maintainers</sub></td>
+</tr>
 </table>
 
-**Official**, maintained in this repository:
+**Official packages and examples by the ArchLang maintainers**
 
 | Package | What it does | Start | Licence |
 |---|---|---|---|
@@ -123,6 +127,11 @@ What the community projects make, one picture each:
 | [@chanmeng666/arch-plan](https://archlang.uk/embed) | The `<arch-plan>` web component: compiles a plan in the browser and shows the drawing or its diagnostics. | `npm install @chanmeng666/arch-plan` | MIT |
 | [@chanmeng666/archlang-font-cjk](https://www.npmjs.com/package/@chanmeng666/archlang-font-cjk) | The optional font for Chinese, Japanese and Korean labels in PDF and PNG exports. | `npm install @chanmeng666/archlang-font-cjk` | OFL-1.1 |
 | [ArchLang for VS Code](https://marketplace.visualstudio.com/items?itemName=ChanMeng.archlang) | Highlighting, live diagnostics, hover, completion, rename and formatting for `.arch` files. | From the [Marketplace](https://marketplace.visualstudio.com/items?itemName=ChanMeng.archlang) or [Open VSX](https://open-vsx.org/extension/ChanMeng/archlang) | MIT |
+| [ArchLang Kitchen](https://github.com/ChanMeng666/archlang-kitchen) | Compare dishwasher positions, check the space in front of a sink and save the chosen `.arch` plan. An external example by Chan Meng in its own repository. | [Download the ZIP](https://github.com/ChanMeng666/archlang-kitchen/archive/57fac24c27ee1f734886ddc593cc75b9bd1348bf.zip), unzip it and open `index.html` | MIT |
+
+[![ArchLang Kitchen by Chan Meng. The dishwasher has moved 800 mm to the right of its dashed outline, leaving the full 1000 mm working area in front of the sink.](./docs-site/public/community/archlang-kitchen.webp)](https://github.com/ChanMeng666/archlang-kitchen)
+
+[ArchLang Kitchen](https://github.com/ChanMeng666/archlang-kitchen) by Chan Meng · MIT licence · separate GitHub repository
 
 **Community**, built by others:
 
@@ -132,9 +141,161 @@ What the community projects make, one picture each:
 | [@webwriter/floor-plan](https://www.npmjs.com/package/@webwriter/floor-plan) | webwriter-app | A WebWriter widget to draw and furnish a measured floor plan, powered by ArchLang. | `npm install @webwriter/floor-plan` | npm, [source](https://github.com/webwriter-app/floor-plan) | independent tool, not reviewed | MIT |
 | [archlang-section](https://github.com/gerontec/archlang-section) | gerontec | Rudimentary building sections (Schnitte) for ArchLang floor plans as SVG, PNG and DXF, read from ArchLang's exports; also a stair check. | `git clone https://github.com/gerontec/archlang-section` | GitHub, [source](https://github.com/gerontec/archlang-section) | independent tool, not reviewed | MIT |
 | [archlang-roof](https://www.npmjs.com/package/archlang-roof) | gerontec | A timber roof frame (ridge beam, rafters, headers round chimneys and roof windows) for an ArchLang plan and a PV module layout for its gable roof, with a framing plan, a cut list and an optional preliminary design for the structural engineer (EN 1995-1-1 with the German National Annex). Not a structural proof, and not an electrical or fire-safety design. | `npx archlang-roof plan.arch --config roof.json` | npm, [source](https://github.com/gerontec/archlang-section/tree/main/roof) | independent package, not reviewed | MIT |
+| [hausverwaltung](https://github.com/gerontec/hausverwaltung) | gerontec | Property and facility management for residential buildings (PHP and MariaDB, German user interface). It attaches ArchLang's exported PDF, SVG, PNG and DXF files to flats and properties as links, so a new export shows at once. It does not read what is in them. | `git clone https://github.com/gerontec/hausverwaltung` | GitHub, [source](https://github.com/gerontec/hausverwaltung) | independent tool, not reviewed | MIT |
 
 Independent projects by other people. ArchLang's maintainers have not reviewed them, listing is not an endorsement, and none of them is a compliance check. [Listing criteria](https://archlang.uk/reference#community-packages).
+
+[Write your first extension](https://archlang.uk/extend#without-a-fork) online or open the two programs below offline.
 <!-- community:end -->
+
+<details>
+<summary>First extension offline · Check a window or draw a desk</summary>
+
+Checked against the build that ships this README. Find its version in
+`node_modules/@chanmeng666/archlang/package.json`. The website can be newer.
+
+- **I want to read facts or check a plan.** Use the JavaScript library directly. No registration needed.
+- **I need a statement of my own that draws.** Register an element and pass it to each compile that needs it.
+
+Both programs use Node.js 18 or later and the package root. Each includes its own plan.
+Save either block in your project beside `node_modules`. `ERR_MODULE_NOT_FOUND` means the package is
+not installed there: a global install or `npx` does not count. Releases after 1.74.1 also carry both
+blocks in the README inside the package, for work offline.
+
+#### Check a window
+
+Save as `window.mjs` and run `node window.mjs`. Expect `light 1200 mm`, then
+`1000 pass` and `1400 reject`. The minimum is your rule. Both verdicts are expected.
+A source error prints its diagnostic and exits 1. If the window cannot be attributed
+to the workshop, the check stops with `unknown`.
+
+```js
+import { compile, describe, formatDiagnostic } from "@chanmeng666/archlang";
+
+const workshop = (statement = "") => `plan "Workshop" {
+  units mm
+  grid 50
+  room id=shop at (0,0) size 4000x3000 label "Workshop"
+  walls from rooms exterior 200 partition 100
+  window id=light on shop.top width 1200
+  ${statement}
+}`;
+
+const source = workshop();
+for (const d of compile(source).diagnostics) {
+  if (d.severity === "error") {
+    console.error(formatDiagnostic(source, d));
+    process.exit(1);
+  }
+}
+const light = describe(source).windows.find((w) => w.id === "light" && w.room === "shop");
+if (!light) {
+  console.error("unknown");
+  process.exit(1);
+}
+console.log(light.id, light.width, "mm");
+for (const minimum of [1000, 1400]) {
+  console.log(minimum, light.width >= minimum ? "pass" : "reject");
+}
+```
+
+#### Draw a desk
+
+Save as `desk.mjs` and run `node desk.mjs` in a fresh directory with the package installed.
+It writes and prints `desk.svg` and `wider.svg`. Open them to see the blue outline widen
+from 1400 to 1600 mm. Its right edge moves from 2000 to 2200 mm and its bottom stays at 1500.
+The script then omits the definition (expect `E_PARSE`) and removes the statement
+(expect `plain.svg`, the original workshop). Unexpected results exit 1.
+To see the element's own error, `DESKPAD_SIZE`, change `wide 1400` to `wide 0` in the line that starts with `const statement`.
+Only run definitions you trust. They execute as JavaScript in your process.
+
+```js
+import { writeFileSync } from "node:fs";
+import { compile, registerElement } from "@chanmeng666/archlang";
+
+const workshop = (statement = "") => `plan "Workshop" {
+  units mm
+  grid 50
+  room id=shop at (0,0) size 4000x3000 label "Workshop"
+  walls from rooms exterior 200 partition 100
+  window id=light on shop.top width 1200
+  ${statement}
+}`;
+
+// There is no `reads` here on purpose: ArchLang then says it cannot tell what this element depends on.
+const deskpad = {
+  kind: "deskpad",
+  keyword: "deskpad",
+  idPrefix: () => "deskpad",
+  parse(ctx) {
+    ctx.eatKeyword("deskpad");
+    const id = ctx.parseIdOpt();
+    ctx.eatKeyword("at");
+    const at = ctx.parsePoint();
+    ctx.eatKeyword("wide");
+    const wide = ctx.parseExpr();
+    ctx.eatKeyword("deep");
+    return { kind: "deskpad", id, at, wide, deep: ctx.parseExpr() };
+  },
+  resolve(node, ctx) {
+    const { x, y } = ctx.snapPt(ctx.evalPt(node.at));
+    const w = ctx.snap(ctx.evaluate(node.wide));
+    const h = ctx.snap(ctx.evaluate(node.deep));
+    if (!(w > 0 && h > 0)) {
+      ctx.diag({
+        severity: "error",
+        code: "DESKPAD_SIZE",
+        message: `deskpad "${ctx.id}" needs positive dimensions`,
+        span: node.span,
+      });
+    }
+    const points = [
+      { x, y },
+      { x: x + w, y },
+      { x: x + w, y: y + h },
+      { x, y: y + h },
+    ];
+    return { kind: "deskpad", id: ctx.id, span: node.span, points, w, h };
+  },
+  transform: (e, t) => ({ ...e, id: t.id, points: e.points.map((p) => t.point(p)) }),
+  bounds: (e) => e.points,
+  measures: (e) => [e.w, e.h],
+  drawCost: () => 1,
+  render: (e) => [
+    {
+      layer: "furniture",
+      prim: { t: "polygon", pts: e.points },
+      paint: { fill: "none", stroke: "#1565c0", width: 20 },
+    },
+  ],
+};
+
+const statement = "deskpad id=mine at (600,800) wide 1400 deep 700";
+const before = workshop(statement);
+
+function draw(file, source, plugins = []) {
+  const { svg, diagnostics } = compile(source, { plugins });
+  const error = diagnostics.find((d) => d.severity === "error");
+  if (error) throw new Error(error.code + " " + error.message);
+  writeFileSync(file, svg);
+  console.log(file);
+}
+
+const plugins = [registerElement(deskpad)];
+draw("desk.svg", before, plugins);
+const wider = before.replace("wide 1400", "wide 1600");
+draw("wider.svg", wider, plugins);
+const missing = compile(wider).diagnostics.find((d) => d.severity === "error");
+if (missing?.code !== "E_PARSE") throw new Error("Expected E_PARSE without deskpad");
+console.log(missing.code);
+draw("plain.svg", workshop());
+```
+
+The package omits the longer examples, sample files and installed-host check in
+[`tools/extend-without-fork`](https://github.com/ChanMeng666/archlang/tree/main/tools/extend-without-fork).
+That link needs a connection and follows the development branch.
+
+</details>
 
 ## For your agent
 

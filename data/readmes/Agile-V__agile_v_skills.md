@@ -35,9 +35,9 @@ Install the minimal requirements profile into a project-level Agent Skills direc
 ```bash
 git clone https://github.com/Agile-V/agile_v_skills.git
 mkdir -p .agents/skills
-cp -R agile_v_skills/agile-v-core \
-  agile_v_skills/requirement-architect \
-  agile_v_skills/logic-gatekeeper \
+cp -R agile_v_skills/skills/agile-v-core \
+  agile_v_skills/skills/requirement-architect \
+  agile_v_skills/skills/logic-gatekeeper \
   .agents/skills/
 ```
 
@@ -48,7 +48,7 @@ Load agile-v-core. Classify the risk of this change, identify missing context,
 and create reviewable requirements before implementation: [describe change]
 ```
 
-Correct behavior includes halting on material ambiguity, persisting requirements, and waiting for approval before treating a revision as the build baseline. For implementation, select a complete [installation profile](docs/INSTALL_PROFILES.md), then follow the [Golden Journey](docs/GOLDEN_JOURNEY.md).
+Correct behavior includes halting on material ambiguity, persisting requirements, and waiting for approval before treating a revision as the build baseline. For implementation, select a complete [installation profile](docs/INSTALL_PROFILES.md) (the ten-entry `production-delivery` package already carries its absorbed role `references/`) and follow the [three-command quickstart](docs/agile-v-runtime/QUICKSTART.md) and [Golden Journey](docs/GOLDEN_JOURNEY.md).
 
 ## Who It Is For
 
@@ -75,12 +75,14 @@ Choose the smallest profile appropriate to the risk.
 |---|---|
 | **49 skills** | Machine-readable [`catalog/skills.json`](catalog/skills.json) and the [Skill Routing Guide](SKILL_ROUTING_GUIDE.md) |
 | **Executable contract suite** | Run `python -m pytest tests -q` for the current pass/skip counts; deterministic schema, aggregate admission, and repository tests under [`tests/`](tests/) |
-| **47 evidence schemas** | Requirements, risk, builds, tests, verification, validation, approvals, traceability, controls, delegation, workflow route/status, execution plans, Definition of Done, operational acceptance, cycle review, and AI provenance in [`schemas/`](schemas/) |
-| **Production delivery route** | `production-software` workflow profile and `agile-v-production-delivery` package; read-only status, execution-plan, Definition-of-Done and stage-aware trace checkers in [`tools/`](tools/) |
-| **Five build domains** | [Python](domains/build-agent-python/SKILL.md), [JavaScript/TypeScript](domains/build-agent-js/SKILL.md), [NestJS](domains/build-agent-nestjs/SKILL.md), [Dart/Flutter](domains/build-agent-dart/SKILL.md), and [embedded C/C++](domains/build-agent-embedded/SKILL.md) |
+| **48 evidence schemas** | Requirements, risk, builds, tests, verification, validation, approvals, traceability, controls, delegation, workflow route/status, execution plans, Definition of Done, operational acceptance, cycle review, formal proof evidence, and AI provenance in [`schemas/`](schemas/) |
+| **Production delivery route** | `production-software` workflow profile and the ten-entry `agile-v-production-delivery` package (absorbed role instructions ship as digest-pinned `references/`); `agile-v-production-delivery-legacy` keeps the previous install set for one migration release while legacy role IDs stay installable. Read-only status, execution-plan, Definition-of-Done and stage-aware trace checkers in [`tools/`](tools/) |
+| **Compact core and static measurement** | `agile-v-core` is a 7,987-byte / 864-word decision entry with on-demand packaged references (`references/values-and-principles.md`, `references/normative-index.md`); `tools/measure_skill_footprint.py` reports generated-package inventory and declared stage load sets (static input bytes, not LLM tokens), and the frozen behavioral protocol in `tests/fixtures/skill_behavior/` has live evaluation `NOT_EXECUTED`; see [`PERFORMANCE.md`](PERFORMANCE.md) |
+| **Optional formal assurance** | [Formal assurance extension](docs/agile-v-runtime/23_FORMAL_ASSURANCE.md): one optional `formal_proof` payload, reviewed proof source/property profiles, and reference admission semantics; no new required skill and no live checker execution |
+| **Five build domains** | [Python](skills/build-agent-python/SKILL.md), [JavaScript/TypeScript](skills/build-agent-js/SKILL.md), [NestJS](skills/build-agent-nestjs/SKILL.md), [Dart/Flutter](skills/build-agent-dart/SKILL.md), and [embedded C/C++](skills/build-agent-embedded/SKILL.md) |
 | **Public runtime contracts** | [Lifecycle](docs/agile-v-runtime/03_CANONICAL_LIFECYCLE_CONTRACT.md), [risk classification](docs/agile-v-runtime/04_RISK_CLASSIFICATION.md), [tool/delegation controls](docs/agile-v-runtime/05_AGENT_TOOL_AND_DELEGATION_CONTRACT.md), [evidence adapter registry](docs/agile-v-runtime/15_EVIDENCE_ADAPTER_REGISTRY.md), [context trust](docs/agile-v-runtime/16_CONTEXT_TRUST_CONTRACT.md), [workflow route and status](docs/agile-v-runtime/19_WORKFLOW_ROUTE_AND_STATUS.md), [execution plans, DoD and trace](docs/agile-v-runtime/20_EXECUTION_PLAN_DOD_AND_TRACE.md), [operational acceptance and cycle review](docs/agile-v-runtime/22_OPERATIONAL_ACCEPTANCE_AND_CYCLE_REVIEW.md), and [OpenTelemetry mapping](docs/agile-v-runtime/17_OPENTELEMETRY_CONTRACT.md) |
-| **Evidence adapter registry** | 15 digest-pinned source profiles (pytest, GitHub Actions, SonarQube, Semgrep, Sigstore, k8s-aibom, KiCad ERC/DRC, Zephyr Twister, Renode, AI provenance sources) in [`profiles/`](profiles/); all `candidate` or `experimental` |
-| **AgileV-Bench** | 108 v0.1 assurance cases plus a 106-case v0.2 workflow-conformance extension in [`benchmarks/agilev-bench/`](benchmarks/agilev-bench/); reference-semantics only, no live-runtime results published |
+| **Evidence adapter registry** | 17 digest-pinned source profiles (pytest, GitHub Actions, SonarQube, Semgrep, Sigstore, k8s-aibom, KiCad ERC/DRC, Zephyr Twister, Renode, AI provenance sources, Lean checked model proof, and research-only Rattle preview) in [`profiles/`](profiles/); all `candidate` or `experimental` |
+| **AgileV-Bench** | 108 v0.1 assurance cases plus a 106-case v0.2 workflow-conformance extension and a 16-case v0.3 formal-assurance extension in [`benchmarks/agilev-bench/`](benchmarks/agilev-bench/); reference-semantics only, no live-runtime results published |
 | **Reproducible claims policy** | Measurement inputs and methods are defined in [`PERFORMANCE.md`](PERFORMANCE.md) |
 
 [`package.json`](package.json) is the current repository-version source; the
@@ -145,7 +147,7 @@ When separate agents are unavailable, design tests before implementation and use
 | `regulated` | L3/L4, safety-relevant, sensitive, regulated, or externally assured work |
 | `business-preview` | Locally evaluating draft business and executive-governance contracts |
 
-Preferred: install a published [Agent Plugins 1.0](https://agent-plugins.org/specification) package (`agile-v-core`, `agile-v-verified-build`, `agile-v-production-delivery`, `agile-v-regulated`, `agile-v-embedded`) from the [GitHub release assets](https://github.com/Agile-V/agile_v_skills/releases) if your client supports Agent Plugins (`agile-v-production-delivery` from v3.11.0); see [`packaging/agent-plugins/`](packaging/agent-plugins/). Otherwise the [Installation Profiles](docs/INSTALL_PROFILES.md) document lists exact skill directories and copy commands. Add one implementation domain when building. Agent Skills may be installed at project or user level, depending on the platform.
+Preferred: install a published [Agent Plugins 1.0](https://agent-plugins.org/specification) package (`agile-v-core`, `agile-v-verified-build`, `agile-v-production-delivery` with its ten entries and absorbed `references/`, its compatibility pack `agile-v-production-delivery-legacy`, `agile-v-regulated`, `agile-v-embedded`) from the [GitHub release assets](https://github.com/Agile-V/agile_v_skills/releases) if your client supports Agent Plugins; see [`packaging/agent-plugins/`](packaging/agent-plugins/). Otherwise the [Installation Profiles](docs/INSTALL_PROFILES.md) document lists exact skill directories and copy commands. Add one implementation domain when building. Agent Skills may be installed at project or user level, depending on the platform.
 
 ## Platforms
 
@@ -165,12 +167,12 @@ Load `agile-v-core` first, then only the roles needed for the stage and risk.
 
 | Category | Scope | Start here |
 |---|---|---|
-| Foundation and orchestration | Core directives, pipelines, lifecycle, quality gates, behavioral rules | [`agile-v-core`](agile-v-core/SKILL.md) |
-| Discovery and requirements | Research, threats, UX constraints, formal requirements, independent findings | [`requirement-architect`](requirement-architect/SKILL.md) |
-| Build and test | Language-agnostic build, five domains, hardware, independent test design | [`build-agent`](build-agent/SKILL.md) |
-| Assurance | Independent verification, intended-use validation, safety, compliance | [`red-team-verifier`](red-team-verifier/SKILL.md) |
-| Delivery and operations | Product ownership, release, observability | [`release-manager`](release-manager/SKILL.md) |
-| Existing repositories | System understanding, impact, regression, graph, and diff evidence | [`skills/`](skills/) |
+| Foundation and orchestration | Core directives, pipelines, lifecycle, quality gates, behavioral rules | [`agile-v-core`](skills/agile-v-core/SKILL.md) |
+| Discovery and requirements | Research, threats, UX constraints, formal requirements, independent findings | [`requirement-architect`](skills/requirement-architect/SKILL.md) |
+| Build and test | Language-agnostic build, five domains, hardware, independent test design | [`build-agent`](skills/build-agent/SKILL.md) |
+| Assurance | Independent verification, intended-use validation, safety, compliance | [`red-team-verifier`](skills/red-team-verifier/SKILL.md) |
+| Delivery and operations | Product ownership, release, observability | [`release-manager`](skills/release-manager/SKILL.md) |
+| Existing repositories | System understanding, impact, regression, graph, and diff evidence | [`impact-analysis-agent`](skills/impact-analysis-agent/SKILL.md) · [`system-understanding-agent`](skills/system-understanding-agent/SKILL.md) |
 | Business and C-Suite | Functional business execution and executive orchestration | [Preview catalog](SKILL_ROUTING_GUIDE.md#business-preview) |
 
 Use the [complete routing guide](SKILL_ROUTING_GUIDE.md) for all 49 skills, prerequisites, status, and intent-to-skill mappings. The machine-readable source is [`catalog/skills.json`](catalog/skills.json).
@@ -220,15 +222,16 @@ Sector terms such as ASIL, SIL, DAL, GxP, and regulatory risk categories are not
 ## Repository Structure
 
 ```text
-agile-v-core/                 foundation skill; load first
-agile-v-*/                    lifecycle, governance, and quality skills
-requirement-architect/        formal requirements and baselines
-build-agent/                  language-agnostic implementation contract
-domains/                      five language/platform build skills
-test-designer/                independent baseline-derived test design
-red-team-verifier/            independent verification
-validation-agent/             separate intended-use validation
-skills/                       existing-repository evidence agents
+skills/                       all 49 skills, flat: skills/<name>/SKILL.md
+  agile-v-core/               foundation skill; load first
+  agile-v-*/                  lifecycle, governance, and quality skills
+  requirement-architect/      formal requirements and baselines
+  build-agent/                language-agnostic implementation contract
+  build-agent-*/              five domain build skills (python, js, nestjs, dart, embedded)
+  test-designer/              independent baseline-derived test design
+  red-team-verifier/          independent verification
+  validation-agent/           separate intended-use validation
+  *-agent/                    existing-repository and other role agents
 catalog/                      machine-readable skill catalog
 schemas/                      JSON evidence schemas
 profiles/                     evidence-source, evidence-property and context-source profiles
@@ -239,6 +242,9 @@ release/                      assurance release manifest schema and committed di
 templates/                    reusable project evidence records
 tests/                        deterministic contract tests and fixtures
 docs/                         tutorials, runtime, standards, and compliance
+contracts/                    versions registry and reference semantics
+conformance/                  behavioral conformance catalog and runtime status
+extensions/                   declarative extension manifests and examples
 ```
 
 Each skill lives in one directory with one `SKILL.md` using the [AgentSkills.io specification](https://agentskills.io/specification). Projects normally persist lifecycle evidence under `.agile-v/`; copy and tailor records from [`templates/agile-v/`](templates/agile-v/) rather than editing library templates in place.

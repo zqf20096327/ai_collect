@@ -284,6 +284,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Rao Edits](https://raoedits.top/) — an online platform for generating images and editing reference images for social posts, marketing visuals, and product concepts.
 * [JellyMate](https://www.jellymate.ai/create-your-own-jellycat) — generate a digital plush-style image from a prompt or an uploaded reference photo. Sign in to use generation credits. The [Starter plan](https://www.jellymate.ai/pricing) includes 180 credits for $9/month. Independent of Jellycat.
 * [Klarviz](https://klarviz.app/) — upload a photo of a room, kitchen, or garden to preview renovations. Adjust materials and styles with text prompts. The [beta](https://klarviz.app/register) offers 3 free visualizations per month after sign-up.
+* [Veida AI](https://veida.ai/) — generate images and edit photos online. Try the first image without an account. Sign in with Google for unlimited free use of Veida AI Image v1. [GPT Image 2](https://veida.ai/image/gpt-image-2) costs 50 credits per image on the credit plan. Also available via MCP.
 
 ### AI Video Generation
 
@@ -332,6 +333,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Stable Zero123](https://stability.ai/stable-3d) — Stability AI’s open-source model generates high-quality 3D objects from a single image and integrates into ComfyUI workflows.
 * [DreamGaussian](https://dreamgaussian.github.io/) — an open-source project that uses generative Gaussian splatting for efficient 3D content creation.
 * [Tripo AI](https://www.tripo3d.ai/) — generate downloadable, high-quality 3D models from text or images. Includes a free allowance.
+* [Seele AI](https://www.seeles.ai/3d-generator) — generate 3D game models from text or a reference image, set the polygon count and adjust materials. Sign in for 360 free Koins. Downloading models requires a [paid plan](https://www.seeles.ai/pricing).
 * [Runway Agent](https://app.runwayml.com/) — turn a product photo, sketch, or text prompt into a downloadable 3D model for games or 3D printing. Requires a paid plan.
 * [Genie](https://lumalabs.ai/genie) — Luma AI’s text-to-3D tool, available through Discord.
 * [Luma AI](https://lumalabs.ai/dashboard/captures) — reconstruct a 3D scene from video. Follow the capture instructions and film all the way around an object with a handheld device. Available on the web and iOS.
@@ -401,6 +403,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [ClipReap](https://freeaiclipper.com/) — turn YouTube or Twitch videos into captioned vertical clips. Full-frame layouts keep slides and game interfaces visible. Guests can process up to 15 minutes from one video per day and save the top clip at 720p with a watermark. Guest usage counts toward the one-time 15 minutes for a new account. [Paid packs](https://freeaiclipper.com/pricing) start at $4.99 for 30 minutes and include 1080p downloads without a watermark. The companion [FFmpeg scripts](https://github.com/xxrenzhe/ai-video-clipper-benchmark) are MIT-licensed.
 * [Vidmoat](https://www.vidmoat.com/) — upload footage, describe edits in chat, then refine the cuts and captions on a multi-track timeline in your browser. The [free plan](https://www.vidmoat.com/pricing) supports MCP and includes 8 exports per month at up to 720p with a watermark and a 2-second end card. Paid plans support watermark-free 4K exports.
 * [Marly Studio](https://marly.studio/) — AI picks highlights from uploaded videos or Twitch, Kick, and TikTok links and turns them into captioned 9:16 clips. Guests on the same network share 4 free hours per week without signing up. Paid plans remove the watermark.
+* [WipeText](https://wipetext.com/) — upload a video to remove burned-in subtitles, timestamps and other text while keeping the original audio. You can also blur faces and license plates. Sign in with Google to preview up to 10 seconds for free. Full videos require [credits](https://wipetext.com/pricing), starting at $4.99 for 100 credits (up to 10 minutes at the standard rate).
 
 ### Other Creative Tools
 
@@ -444,6 +447,7 @@ This list is updated regularly.
 	* [Genspark](https://www.genspark.ai/) — an AI workspace built around a general-purpose agent for research, slides, spreadsheets, and tasks that use external tools. Its 2025 Super Agent demos attracted attention for completing a task from a single instruction and making calls on the user’s behalf. [Product examples](https://www.genspark.ai/blog/genspark-less-control-more-tools). [Genspark Claw](https://www.genspark.ai/genspark-claw) combines an always-on cloud computer, memory, and chat channels into a personal assistant.
 * Desktop apps
 	* [Skydive](https://openai.com/index/meet-skydive/) — ask by voice or text in the ChatGPT desktop app. Skydive can point out a control on your screen or use it for you with your permission. Available on Windows and macOS 26 or later, subject to [plan and regional restrictions](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows).
+	* [Kalino](https://github.com/anycua/kalino) — an open-source voice assistant that clicks, types and opens files on your computer. You can refine instructions mid-task. Requires macOS 15 or later on Apple silicon, or Linux with X11. Use a ChatGPT subscription, an API key or your own model server.
 	* [ReMynd](https://remyndai.com/) — records screen activity and transcribes calls, storing the results locally by default. Search your history for free or let Claude and Codex query it via MCP. Supports Windows 11 and Apple Silicon Macs running macOS 15 or later.
 
 ### Platforms and Directories
@@ -470,6 +474,8 @@ This list is updated regularly.
 
 * [World Models Atlas](https://worldmodelsatlas.site/) — a public catalogue of world-model papers, projects, and datasets with links to their original sources. Free to browse without an account; check each source’s version, benchmark split, and licence before reuse.
 * [SkillHubs](https://skillhubs.cc/) — browse agent skills by role or task in English or Chinese. Browsing is free. Pay per download or subscribe to Pro for unlimited downloads.
+* [Awesome AI Startups](https://github.com/nowork-studio/awesome-ai-startups) — browse AI products from independent founders who fund their own startups or have raised pre-seed or angel funding. Submit a product via a GitHub pull request.
+* [WarpNav](https://warpnav.com/) — a Chinese-language directory of AI tools, open-source projects and utilities. Guides cover running models locally, estimating GPU memory needs and troubleshooting.
 
 ### Image Editing, Graphic Design, and UI Design
 
@@ -490,6 +496,8 @@ This list is updated regularly.
 * [Reletter](https://aiedittextinimage.com/) — replace text in screenshots, menus, and product photos (PNG, JPEG, or WebP). Standard mode recognizes English and Simplified Chinese locally in your browser. Editing and watermarked previews are free without an account. For textured backgrounds, Pro uploads the selected area and surrounding background for AI redrawing. Sign in with Google to export a watermark-free PNG in Standard mode (5 credits) or use Pro (10 credits per redraw, including download). [Credit packs](https://aiedittextinimage.com/#pricing) start at $4.99 for 100 credits.
 * [FrameSprite](https://www.framesprite.com/) — animate a single 2D game character image with motions such as walking, running, and jumping. Export transparent PNG frames, an animated GIF, or a sprite sheet for a game engine. New accounts receive 30 credits without a card. Generation costs vary by resolution.
 * [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) — a free desktop editor for local `.fig` files on macOS, Windows, and Linux. Connect your own coding agent via its CLI or the local MCP server. Source available under PolyForm Shield.
+* [Unblur Image](https://unblurimage.io/) — upload a blurry photo for AI sharpening. Without signing up, you can export one watermark-free 1K image per day for free. [Credit packs](https://unblurimage.io/pricing) start at $4.99 and unlock 2K and 4K exports and batches of up to 10 photos. A separate [non-AI sharpener](https://unblurimage.io/unblur-image-without-ai) runs in your browser without uploading photos.
+* [Offline GIF Editor](https://offlinegifeditor.com/) — crop and compress animated GIFs for free in your browser without signing up or uploading files. The optional AI portrait cutout tool downloads the U²-Net model on first use and runs it locally. Export to MP4, WebP or APNG.
 * AI background removal: [Four free AI background removers, with a surprising fourth pick (in Chinese)](https://www.cssmagic.net/blog/wx/56).
 
 ### Writing and Presentations
@@ -508,6 +516,7 @@ This list is updated regularly.
 * [GuruTrans](https://gurutrans.app/) — a translation and text tool covering language pairs such as Chinese–English and Japanese–English, as well as Greek. Rewrite English in historical styles such as Shakespeare’s, or convert Morse code. Registered users get five free translations per day. Additional uses require a one-time credit pack.
 * [Unive AI](https://unive.ai/) — a US college application coach. Its [essay grader](https://unive.ai/college-essay-grader) reviews a draft against the application prompt and suggests revisions to specific sentences. One essay review is free without an account. The application workspace also matches students with colleges and scholarships based on their grades, activities, and goals, and tracks deadlines.
 * [Inplain](https://inplain.app/) — turn AI output into editable slides, reports, spreadsheets, or dashboards and share them via a live link. Includes a [CLI and MCP server](https://github.com/io-oi-ai/inplain). Sign-up includes 200 free credits.
+* [AwkwardReply AI](https://awkwardreply.io) — paste a message or upload a screenshot to draft a reply to a colleague, client or friend. Choose from five tones and draft follow-ups. Get five free generations a day without signing up. The limit resets at midnight UTC.
 
 ### Content Analysis, Recognition, and Summarization
 
@@ -549,23 +558,7 @@ This list is updated regularly.
 * [Revenue Scout](https://revenuescout.ai/) — find public requests for your products or services across seven social platforms. Scout ranks leads and drafts replies for you to review and post. Verified customers get 2,000 credits once. Paid plans start at $49/month.
 * [BulkPublish](https://www.bulkpublish.com/) — draft, schedule, and publish social posts across 15 platforms from a dashboard, REST API, or AI assistant connected through the hosted [MCP server](https://www.bulkpublish.com/integrations/mcp-server/). The [free plan](https://www.bulkpublish.com/pricing/) connects three channels, one per platform. You can share one post per day across those channels. Publishing to X uses separate pay-as-you-go credits.
 * [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) — query advertising, web analytics, and CRM data in your Improvado workspace from an AI assistant. Connect via OAuth to compare campaign spend and conversions. The [MCP Only plan](https://improvado.io/pricing) costs $100/month and includes 300 MCP actions per week.
+* [B2B Influencers](https://b2binfluencer.marketing/for-agents/) — ask an AI assistant to find newsletters and podcasts by topic and check who sponsored past issues or episodes. The hosted MCP server is free, read-only and requires no API key.
 * [Sitewalk](https://sitewalkseo.com/) — audit your site’s technical SEO in ChatGPT. Sitewalk ranks issues by impact and suggests fixes. After email verification, the [free plan](https://sitewalkseo.com/#pricing) includes 5 audits per month of up to 500 pages each. It also checks one site’s homepage monthly and emails you when it finds a new serious issue.
 * [Adspy](https://www.adspy.sh) — an MCP server for ad research: Claude, ChatGPT, Claude Code or Codex search brands' public Meta and Google ads and their organic TikTok, YouTube and Instagram posts, with counts and dates. It does not show spend or ROAS. Plans start at $19/month, with a 3-day trial that requires a card.
-* [IntentHound](https://getintenthound.com/) — scores posts in Facebook groups, on Reddit, and on X for buying intent and alerts you to potential leads. AI assistants can query results via [MCP](https://getintenthound.com/mcp-guide). Growth and Scale also draft replies for review. Plans start at $49/month. The 7-day trial requires a card.
-* [Google AI Overview API](https://apify.com/johnvc/Google-AI-Overview-API) — an unofficial tool for checking which pages Google cites in AI Overviews. Retrieve summaries and sources as JSON via REST or Apify’s MCP server. Requires an Apify account. Each run and each completed query count toward usage, even on the free plan.
-* [Hearl](https://hearl.org/) — tracks product mentions on X, Reddit, and Hacker News. AI flags conversations that need a reply and ranks them by urgency. Teams can assign follow-ups via the [open-source CLI and MCP server](https://github.com/io-oi-ai/hearl). New workspaces get a [14-day Team trial](https://hearl.org/pricing) with 3 seats and no card required.
-
-### Model Inference Platforms
-
-* [SiliconFlow](https://www.siliconflow.cn/) — serves models such as DeepSeek and Qwen through its own inference engine and offers dedicated compute for deployments. [Practical guide (in Chinese)](https://mp.weixin.qq.com/s/UydlR9HVu2UYoBgtufMARg)
-* [Hemmingway Cloud](https://cloud.hemmingway.io/) — an OpenAI-compatible inference API for Qwen4 35B and specialized Hemmingway writing models. Qwen4 35B supports a 1M-token context and costs $0.30 per million input tokens, $0.06 for cached input, and $1 for output. The writing models support a 256K context and have [separate rates](https://cloud.hemmingway.io/models/pricing.json). Sign in for three free chat prompts.
-
-### Other Tools and Open-Source Projects
-
-* [Perplexity](https://www.perplexity.ai/) — an AI search engine.
-* [Metaso AI Search](https://metaso.cn/) — organizes search results into a structured answer. Search the web or academic sources, and choose a concise, in-depth, or research-level response.
-* [Skywork (Tiangong AI)](https://www.tiangong.cn/) — AI search and a conversational assistant.
-* [Devv.AI](https://devv.ai/) — an AI search engine for developers that provides quick, accurate answers to programming questions.
-* [PromptPerfect](https://promptperfect.jina.ai/) — refine a prompt by turning a broad request into a sequence of tasks for more accurate results, or generate an outline and draft a long article from a topic.
-* [AppAgent](https://appagent-official.github.io/) — Tencent researchers’ open-source multimodal agent uses an LLM to automate complex tasks on Android phones and emulators. Think of it as a macro recorder for phone interactions.
-* [SayAll](https://github.com/HD838A/remote-mic-app) — a macOS dictation companion that turns a Xiaomi Bluetooth Remote 2 or 2 Pro into a wireless microphone. Pair it with an external tool such as Doubao or WeChat Keyboard for speech-to-text. A read-only MCP interface for voice history still awaits full validation. The macOS code is GPL-3.0-only.
+* [IntentHound](https://getintenthound.com/) — scores posts in Facebook groups, on Reddit, and on X for buying intent and alerts you to potential leads. AI assistants ca

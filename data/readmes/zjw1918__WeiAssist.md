@@ -21,11 +21,12 @@ your apps, runs Linux commands, works with photos and files, and keeps several t
 phone? Talk to it from Telegram. It is a research and study project.
 
 **You choose the engine.** The agent loop runs on [Pi](https://github.com/earendil-works/pi), built in, or on
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), which the app installs for you. There are no
-servers of ours in between: the app talks to your provider directly, and your keys stay on the phone.
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) or Google's
+[Antigravity CLI](https://antigravity.google), which the app installs for you. There are no servers of ours in
+between: the app talks to your provider directly, and your keys stay on the phone.
 
-**Optional: your phone as an AI gateway.** Install the optional Gateway app and the phone runs
-[magpie](https://github.com/yetone/magpie): sign in once with your subscriptions and keys, and every engine, every app
+**Optional: your phone as an AI gateway.** Turn it on in Settings and the phone runs
+[magpie](https://github.com/yetone/magpie) in Termux: sign in once with your subscriptions and keys, and Pi, DeepSeek Harness, every app
 on the phone and every device on your network can use them through one API. [More below](#ai-gateway-magpie).
 
 [Download](https://github.com/zjw1918/WeiAssist/releases/latest) · [Termux setup](docs/TERMUX.md) ·
@@ -44,42 +45,44 @@ It writes the email on the phone and asks before tapping Send, in Telegram and o
 Needs Android 8.0 or newer. Download the APK from [Releases](https://github.com/zjw1918/WeiAssist/releases/latest)
 and open it. Allow installs from your browser or file manager when Android asks.
 
-Optional: **Gateway** (`Gateway-<version>.apk`, same release) makes the phone an AI gateway
-for its own apps and the devices on its network ([AI gateway](#ai-gateway-magpie)). Skip it if you only want the
-assistant.
-
 ## Quick start
 
-1. Open WeiAssist and connect an AI provider: sign in with ChatGPT, SuperGrok or X Premium, or paste an API key.
-   Or, with the Gateway app on and signed in, tap **Use Gateway**.
+1. Open WeiAssist and connect an AI provider: sign in with an account (ChatGPT directly or through Codex, SuperGrok or X Premium, GitHub Copilot, OpenRouter and others) or paste an API key.
+   Or, with the AI gateway on and signed in, tap **Use Gateway**.
 2. Start a conversation and ask something.
 3. Optional, under **Settings**:
    - **Linux commands:** a guided [Termux](https://termux.dev) setup, so it can look things up, work with data and
      write and run code. On Xiaomi/HyperOS, open Termux once if WeiAssist can't reach it.
-   - **AI engine:** keep Pi, or set up DeepSeek Harness (needs Termux, about 1.5 GB and 10–30 minutes).
+   - **AI engine:** keep Pi, or set up DeepSeek Harness (needs Termux, about 1.5 GB and 10–30 minutes) or Antigravity (needs
+     Termux and an arm64 phone, about 300 MB, a minute or two, and a Google account). Then choose Antigravity as the
+     source in **AI providers**, and sign in with Google there.
    - **Phone tasks:** turn on its accessibility service to let it use apps.
    - **Telegram:** pair a bot to talk to it from anywhere ([guide](docs/TELEGRAM.md)).
 
 ## AI engines
 
-| | **Pi** | **DeepSeek Harness** |
-| --- | --- | --- |
-| Setup | Built in | One tap in Settings → AI engine; installs Ubuntu, Node.js and dsh in Termux |
-| What it brings | Minimal, fast agent loop | Its own files, bash, subagents, web fetch, skills and workflows |
-| Version | Bundled | The tested version by default; install a newer or any version, and go back |
+| | **Pi** | **DeepSeek Harness** | **Antigravity** |
+| --- | --- | --- | --- |
+| Setup | Built in | One tap in Settings → AI engine; installs Ubuntu, Node.js and dsh in Termux | Install in Settings → AI engine (runs natively in Termux); choose it, sign in with Google and pick its model in AI providers |
+| What it brings | Minimal, fast agent loop | Its own files, bash, subagents, web fetch, skills and workflows | Its own files, commands, subagents and web search |
+| Models | Your providers | Your providers | The ones your Google account offers in Antigravity |
+| Version | Bundled | The tested version by default; install a newer or any version, and go back | Google's current release |
 
-Both use the same providers, keys and sign-ins, and both get the app's phone tools and safety checks. Each
-conversation keeps the engine it started with.
+Pi and DeepSeek Harness use the same providers, keys and sign-ins. Antigravity has its own account and models, so in
+**AI providers** it is a source of its own beside WeiAssist and the Gateway: choosing it also makes it the engine of new
+sessions. Its tool permission (what it does without asking) is in its setup screen. All of them get the app's phone tools and safety checks. Each conversation keeps the
+engine it started with.
 
 ## AI gateway (magpie)
 
-Gateway is a second, optional app that turns your phone into an AI gateway. It runs
-[magpie](https://github.com/yetone/magpie) (built for Android, the whole gateway in one app): your providers,
-subscriptions, routing and format translation in one place, on the phone.
+The AI gateway is optional: it turns your phone into an AI gateway. WeiAssist installs
+[magpie](https://github.com/yetone/magpie)'s own Android build in Termux and runs it there: your providers,
+subscriptions, routing and format translation in one place, on the phone. magpie updates itself.
 
-- **One switch for every engine.** In WeiAssist, **AI providers → AI providers from** picks **WeiAssist** (the
+- **One switch for both engines.** In WeiAssist, **AI providers → AI providers from** picks **WeiAssist** (the
   providers you set up in the app) or **Gateway**. With Gateway, Pi and DeepSeek Harness both send every request to
-  it. Switch back any time; each side keeps its own provider and model.
+  it. Switch back any time; each side keeps its own provider and model. Antigravity doesn't use the gateway: it
+  brings its own Google account, and conversations started with it stay with it.
 - **Your subscriptions, everywhere.** Sign in once in the gateway's console (ChatGPT and more, or API keys): the
   assistant, the other apps on your phone and the devices on your network all use the same accounts.
 - **Each model in its own format.** A model the gateway serves natively in Anthropic's Messages or OpenAI's
@@ -89,16 +92,22 @@ subscriptions, routing and format translation in one place, on the phone.
 
 To set it up:
 
-1. Install `Gateway-<version>.apk` from the [same release](https://github.com/zjw1918/WeiAssist/releases/latest)
-   and open it.
-2. Turn it on. Allow its notification (it keeps it serving), and allow auto-launch in **App settings** so it starts
-   again after a restart.
+1. Set up [Termux](docs/TERMUX.md) (Settings → Linux commands).
+2. In **Settings → AI gateway**, tap **Install**, then turn **Gateway on**. It keeps running when WeiAssist is
+   closed. After a restart it starts again with [Termux:Boot](https://github.com/termux/termux-boot) if you have it,
+   otherwise when you open WeiAssist (allow Termux to auto-launch on phones that ask).
 3. Tap **Open console** and sign in to your subscriptions or add keys. Devices on your network need a gateway key,
    made there too.
 4. In WeiAssist, choose **AI providers → Gateway**.
 
+**Update** in the same screen installs magpie's newest release; magpie also updates itself while it runs. Its keys
+and sign-ins are kept in Termux (`~/.config/magpie`), where other programs in Termux can read them.
+
 WeiAssist works without it. If the gateway stops while it is chosen, the assistant says so and doesn't switch to
 other providers by itself.
+
+**Used the WeiAssist Gateway app?** It is replaced by magpie in Termux. Uninstall it, set the gateway up as above and
+sign in again in the console; WeiAssist finds it at the same address.
 
 ## Voice input
 
@@ -158,9 +167,11 @@ It understands voice messages too, if you run the voice server on your own Apple
 
 ![Four WeiAssist screens: a DeepSeek Harness session with three subagents researching in parallel; its answer once they are done, one comparison table; Settings with the AI engine choice, Pi or DeepSeek Harness; and a Go web service it wrote, tested and left running in tmux](docs/images/showcase.png)
 
-- **Many providers:** OpenAI, Anthropic, Google, DeepSeek, OpenRouter, xAI, Moonshot, Mistral, OpenCode, and any
-  OpenAI-compatible server (Ollama, vLLM, LM Studio…).
-- **An AI gateway on the phone:** with the Gateway app, your subscriptions and keys serve every engine, your other
+- **Three AI engines:** Pi built in, or DeepSeek Harness or Google's Antigravity in Termux, all with the same phone
+  tools and safety checks ([more](#ai-engines)).
+- **Many providers:** every provider Pi has with chat models (OpenAI, Anthropic, Google, DeepSeek, OpenRouter, Amazon Bedrock, Azure and over 30 more), and any
+  OpenAI-compatible server (Ollama, vLLM, LM Studio…). With Antigravity, the models of your Google account.
+- **An AI gateway on the phone:** with magpie in Termux, your subscriptions and keys serve every engine, your other
   apps and your network through one API ([more](#ai-gateway-magpie)).
 - **Steer long tasks while they run:** a message reaches the model at its next step. If that step is a long command
   that looks stuck, **Read now** moves it to the background so the model can read you, check on it and adjust.
@@ -179,10 +190,11 @@ It understands voice messages too, if you run the voice server on your own Apple
 - WeiAssist has no servers. Your messages, attachments, command output and, for phone tasks, the relevant screen
   go only to the AI provider you chose. Password fields are never sent.
 - Sign-ins are stored only on the phone, encrypted with the Android Keystore. DeepSeek Harness reaches your
-  provider through the app and never holds a key.
+  provider through the app and never holds a key. Antigravity keeps its own Google sign-in, in Termux.
 - Before anything like Send, Pay or Delete, it asks you, whichever engine is running. Stop works at any time.
-- The Gateway app keeps its own sign-ins, in its own app data; WeiAssist never copies its keys there. Any app on
-  the phone can use the gateway without a key; other devices need a gateway key.
+- The AI gateway (magpie) keeps its own sign-ins, in Termux, where other programs in Termux can read them; WeiAssist
+  never copies its keys there. Any app on the phone can use the gateway without a key; other devices need a gateway
+  key.
 
 More in [SECURITY.md](SECURITY.md).
 
@@ -202,8 +214,7 @@ More in [SECURITY.md](SECURITY.md).
 Requirements: Android SDK (platform 37), Node per [`.nvmrc`](.nvmrc) with npm, and a JDK.
 
 ```bash
-git submodule update --init      # magpie/upstream: the gateway app's source (needs Go to build)
-./gradlew assembleDebug          # bundles Pi (pi-host/) and the DeepSeek Harness bridge (dsh-host/); builds both apps
+./gradlew assembleDebug          # bundles Pi (pi-host/) and the DeepSeek Harness bridge (dsh-host/)
 ./gradlew testDebugUnitTest lint
 cd pi-host && npm test           # the bundled agent, end to end
 cd dsh-host && npm test          # the dsh bridge; set DSH_RUN and DSH_HOME to run it against a real dsh
@@ -218,7 +229,8 @@ Releases are built and signed by the Release workflow when a version tag is push
 [Apache License 2.0](LICENSE). Bundled third-party software is listed in [NOTICE](NOTICE).
 
 Thanks to [Pi](https://github.com/earendil-works/pi) (MIT, Mario Zechner), [magpie](https://github.com/yetone/magpie)
-(MIT, yetone; in the Gateway app),
+(MIT, yetone; installed in Termux on request, not bundled),
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (MIT, DeepSeek; installed in Termux on request,
-not bundled) and [Termux](https://termux.dev). Product names and logos are trademarks of their owners; WeiAssist is
+not bundled), Google's [Antigravity CLI](https://antigravity.google) (installed in Termux on request, not bundled)
+and [Termux](https://termux.dev). Product names and logos are trademarks of their owners; WeiAssist is
 not affiliated with any AI provider.

@@ -36,6 +36,8 @@ The folders follow the six parts of the book. Each one links to the chapter it b
 
 [**seedling-124m-mamba**](part2-how-llms-learn/seedling/mamba) (December 2026) uses 23 Mamba-2 blocks and 125.2 million parameters. It has no attention layers. Trained on the same 20 billion tokens of FineWeb and FineWeb-Edu, in the same order and with the same seed as the other Seedling models, on a rented H100 for US$168.38. Validation loss was 3.090 (perplexity 21.966) and WikiText-2 scored .944 bits per byte.
 
+We have smoke tested scaled designs on GPUs (350M, 760M and 1.3B parameters for all five architectures, plus two more seeds at 124M) in [seedling-suite-dev](https://github.com/mistr3ated/seedling-suite-dev).
+
 ## Part 3: Psychometric AI methods & tools
 
 | Code | What it does | Chapter |
@@ -85,4 +87,4 @@ Guenole, N. (2025). Psychometrics.ai: Transforming Behavioral Science with Machi
 
 Software Code: All code examples, scripts, and software tools are licensed under the MIT License, allowing you to use, modify, and distribute them freely in both commercial and non-commercial projects.
 
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

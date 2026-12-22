@@ -1,0 +1,219 @@
+# QML Engine
+
+**Qml-engine is an enterprise-grade, stateful multimodal AI serving engine for long-running, multi-user and
+multi-tenant workloads** — LLM, VLM, VLA and generation models behind an OpenAI-compatible HTTP API, in C++17 and CUDA.
+
+- KV-cache persistence: conversations stay on the server (token log and KV cache) and continue after a restart.
+- Long-term conversation memory beyond the context window: TAWT archives the oldest turns, RIG brings them back.
+- MoE expert offloading across GPU memory, host RAM and NVMe SSD; multi-GPU execution.
+- Tenant and user isolation, encrypted sessions, governance and auditable access.
+- https://qml.kpst.co.kr
+
+## Measured highlights: conversations that outgrow the context window
+
+A stock serving engine keeps a conversation only while it fits in the context window; the client resends the whole
+history every turn, and the oldest turns are cut or the request is refused. QML Engine keeps each conversation on the
+server: **TAWT** (turn-aligned window trim) moves the oldest whole turns to a per-session archive when the window is
+full, and **RIG** (recall of archived turns) puts back, in front of the question, only the archived turns that question
+needs, as they were spoken. Both are on by default and need no client change.
+
+| Claim | Measurement |
+|---|---|
+| Remembers far beyond the window | One conversation of **20,000 turns**, 500 questions about facts from anywhere in it: **500 / 500** on Qwen3-30B-A3B (B200 and H200, median 84 ms), Qwen3-32B, Gemma 4 31B, Qwen3-Coder 30B, DeepSeek-V4.1-Flash, Amazon Ergo 1.1T, and Qwen4-35B-A3B on an 8 GB laptop GPU |
+| Where stock engines answer nothing | 500-turn conversation past a 32K window, 78 questions on facts already outside the window: llama.cpp, vLLM and SGLang **0 / 78** each; with archive and recall in front of the same engines **78 / 80**, **78 / 78** and **72 / 78** (Llama-3.2-3B, RTX 4090) |
+| Same model, same questions | 20,000-turn conversation, 27 questions (Llama-3.3-70B FP8 on vLLM): stock **0 / 27** (130K tokens resent a turn, median 1,870 ms), window only **2 / 27**, with archive recall **27 / 27** (257 tokens recalled, median 182 ms) |
+| Facts that change | 60 facts whose value changes over the conversation: the current value **60 / 60** |
+| Less to send | The client sends only the new message: **259 tokens a request** against about **1,450** for vLLM and SGLang (Qwen3-VL-30B-A3B, H200, 128 users) |
+| Continue, not recompute | Stored KV is restored on the next turn instead of computing the history again: Amazon Ergo 1.1T on 2 x B200, 12 users x 6 turns, later-turn median **73.7 s → 34.2 s** |
+| Never another user's memory | 12 users sharing 4 slots, 6 turns each, each user's own code asked back: **24 / 24** own codes, **0** codes of another user, on every tested device |
+
+Conditions:
+
+| Row | Condition |
+|---|---|
+| 20,000 turns | The conversation is imported into one session (the last 100 turns stay in the window), questions and answers stay in the conversation, temperature 0. Engine options are the defaults (`--window` = context length, `--rig-k 3`, `--rig-budget 1024`, embedding model bge-m3) |
+| 0 / 78 vs 72-78 | Same window rule for both: past 28,000 tokens the newest 16,000 are kept; stock loses the rest, the archive keeps it and recalls it. Facts planted at 25 points, asked only once they left the window, exact match. The archive and recall ran as a layer in front of each engine with the same TAWT and RIG logic (2026-09) |
+| 0 / 27 vs 27 / 27 | Unmodified vLLM. Stock: the newest 4,369 messages (about 130K tokens) resent every turn; window only: the newest turns that fit, no recall; archive recall ran in front of vLLM with the same logic (2026-08) |
+| 259 vs 1,450 tokens | Same model and the same conversations; the stock engines need the history in every request |
+| Restore | `--slots 4 --ctx 16384`; the restore count and the times are from the engine's request trace |
+
+What it does not solve yet: in a long robot operation log where every turn looks like the others (16 shifts of executor
+reports), recall on every turn brings back look-alike reports and task completion drops to 77%. Recall that fires only
+when a question needs it is the next step.
+
+## Status
+
+- Manuals: [`docs/manual/`](docs/manual/README.md)
+- Devices: tested on NVIDIA B200, H200, RTX A6000, RTX 4090, RTX 4070 Laptop, Jetson AGX Orin, Jetson AGX Thor, RTX 3080; in progress: A100, V100, TITAN Xp (section 3)
+- Security: verified on every device and store (2026-12-16) — [`docs/manual/security.md`](docs/manual/security.md)
+- Web UI: the engine's own (sign-up with administrator approval, personal API keys); QMLV-STUDIO video tool: ready
+- License: AGPL-3.0-only or a commercial license ([LICENSE](LICENSE), [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md))
+
+## 1. Features
+
+| Property | What the engine does |
+|---|---|
+| Identity | Every use of a session is checked against the authenticated tenant and user |
+| Persistence | A conversation is stored as its token log and KV, one file per session, and continues after a restart |
+| Continuity | TAWT moves the oldest turns to an archive when the context is full; RIG puts the archived turns a question needs back in front of it. On by default, no client change |
+| Memory tiers | MoE experts in host RAM with a GPU cache (`--expert-host`) or in an SSD store (`--expert-store`); embedding tables read from SSD (`--ple-host file`); session KV on disk |
+| Isolation | One session's KV is never used by another; the server decides which stored KV a request may reuse |
+| Security | Encrypted sessions (AES-256-GCM), keys in a file or a PKCS#11 HSM, chained audit record |
+| Governance | Per-tenant tool and model policies, tool-call approval, expiring API keys |
+
+**Model formats.** Models run in the format their publishers released (BF16, FP8, the MXFP4 experts of gpt-oss,
+DeepSeek-V4.1-Flash and Amazon Ergo); the engine never re-quantizes weights on its own. For small devices quantized
+files run too: GGUF Q8_0, Q6_K, Q5_K, Q4_K, Q4_0, Q3_K, IQ4_XS, IQ3_XXS, and the NVFP4 experts of NVIDIA ModelOpt checkpoints.
+
+## 2. Design
+
+```
+                    requests (HTTP API)
+                           |
++--------------------------v---------------------------+
+| Identity gate: tenant, user and session verified     |
++------------------------------------------------------+
+| Sessions          Conversation memory   Tool gateway |
+| KV per owner      TAWT archive,         policy and   |
+|                   RIG recall            approval     |
++------------------------------------------------------+
+| Scheduler, executor and GPU kernels (one library     |
+| per GPU generation)                                  |
++------------------------------------------------------+
+| Session store: token log + verified KV per owner,    |
+| encryption (option), keys, chained audit record      |
++------------------------------------------------------+
+```
+
+The engine is a set of shared libraries in layers; the details are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## 3. Devices, models and speed
+
+One build per GPU generation (`QML_SM`). Hardware details and options per device:
+[`docs/manual/devices.md`](docs/manual/devices.md); larger-than-GPU models: [`docs/manual/multi-gpu.md`](docs/manual/multi-gpu.md).
+
+| Device | `QML_SM` | GPU memory | Models tested |
+|---|---|---|---|
+| 2 x B200 | 100 | 180 GB each | Amazon Ergo 1.1T, Mistral 5 Flash Preview 422B, Qwen4-35B-A3B, DeepSeek-V4.1-Flash, Qwen3-30B-A3B, Llama 3.1 70B |
+| H200 (1 or 2) | 90 | 141 GB each | Qwen4-35B-A3B, DeepSeek-V4.1-Flash, Gemma 4 31B, Qwen3-VL-30B-A3B, gpt-oss-20b, Qwen3-32B, Llama-3.1-8B, Muse Glimmer 1.5 30B; 2 GPUs: Amazon Ergo 1.1T, Mistral 5 Flash Preview 422B; generation models (section 4.3) |
+| RTX A6000 | 86 | 48 GB | Qwen4-35B-A3B; MiniMax-H3, Wan2.2 T2V-A14B |
+| RTX 4090 | 89 | 24 GB | Qwen4-35B-A3B, Muse Glimmer 1.5 30B (Meta INT4 GGUF), Qwen3.5-35B-A3B, Gemma 4 E2B, GLM-4.7-Flash, gpt-oss-20b, Llama, Mistral and smaller Qwen models |
+| RTX 4070 Laptop | 89 | 8 GB | Qwen4-35B-A3B, Qwen3-30B-A3B |
+| Jetson AGX Orin 32 GB | 87 | 32 GB shared | Qwen4-35B-A3B |
+| Jetson AGX Thor | 110 | 128 GB shared | Qwen4-35B-A3B |
+| RTX 3080 | 86 | 10 GB | Qwen4-35B-A3B Q8_0 and UD-Q4_K_XL, Qwen3-30B-A3B Q4_K_M (16 GB host: the experts that fit neither the GPU nor the host are read from the model file) |
+
+In progress: A100, V100, TITAN Xp. Inputs: text, images and video into the same session.
+
+Speed (one user = time per generated token; concurrent = tokens per second of all requests; conditions in
+[`docs/manual/devices.md`](docs/manual/devices.md) section 5):
+
+| Device | Model | 1 user | Concurrent | vLLM, same device |
+|---|---|---|---|---|
+| 2 x B200 | Amazon Ergo 1.1T (experts mostly in host memory) | 23.7-23.9 ms (42 tok/s) | 4, different prompts: 42-45 tok/s | |
+| 2 x B200 | Amazon Ergo 1.1T, dense matrices as Q8_0 at load (`--image-dtype q8_0`; answers differ from BF16, off by default) | 19.6-20.0 ms (50 tok/s) | 4, different prompts: 47-50 tok/s | |
+| B200 | Qwen4-35B-A3B BF16 | 3.54 ms (282 tok/s) | 64: 5,727-5,737 tok/s | 5,984 tok/s |
+| 2 x B200 | Mistral 5 Flash Preview 422B, dense matrices as Q8_0 at load (`--image-dtype q8_0`) | 9.7-9.9 ms (101 tok/s) | 8, `--batch-invariant off`: 26.9 ms a step (298 tok/s) | |
+| 2 x B200 | DeepSeek-V4.1-Flash | 5.63 ms; 3.29-3.53 ms with speculative decoding | | 5.50 ms |
+| B200 | Llama 3.1 70B Q4_K_M | 19.43 ms (51.5 tok/s) | | |
+| 2 x H200 | Mistral 5 Flash Preview 422B, `--image-dtype q8_0` | 10.1 ms (99 tok/s) | 8, `--batch-invariant off`: 25.0 ms a step (320 tok/s) | |
+| 2 x H200 | Amazon Ergo 1.1T | 53.4 ms (18.7 tok/s) | 4, one prompt: 25.9 tok/s | |
+| H200 | Qwen4-35B-A3B BF16, multi-token prediction | 2.64 ms (379 tok/s) | 32: 3,630 tok/s | 3,784 tok/s |
+| H200 | DeepSeek-V4.1-Flash (GPU, host memory, SSD) | 12.74 ms; 11.1 ms with CPU expert threads | | |
+| H200 | Gemma 4 31B BF16 | 16.91 ms (59.1 tok/s) | | |
+| RTX A6000 | Qwen4-35B-A3B Q8_0 | 8.41 ms (119 tok/s) | 8: 313-316 tok/s | |
+| RTX 4090 | Qwen4-35B-A3B Q8_0 (38 GB on 24 GB) | 9.00 ms (111 tok/s) | 8: 140.6 tok/s | |
+| RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF (the same text as llama.cpp, 18.24 ms) | 17.84 ms (56 tok/s) | | |
+| RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF, DFlash-2 drafter (`--draft-model`, `--mtp-tokens 15`) | 6.52 ms (153 tok/s), mean of 4 prompts | | |
+| RTX 4070 Laptop | Qwen4-35B-A3B UD-Q4_K_XL | 31 tok/s English, 38 tok/s Korean | | |
+| Jetson AGX Orin 32 GB | Qwen4-35B-A3B UD-Q4_K_XL | 27.0 ms (37 tok/s) | | |
+| Jetson AGX Thor | Qwen4-35B-A3B Q8_0 | 17.7-18.1 ms (55-57 tok/s) | 8: 124.5 tok/s | |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen4-35B-A3B UD-Q4_K_XL (experts read from the model file) | 65.5 ms English, 40.3 ms Korean (15-25 tok/s) | | |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen3-30B-A3B Q4_K_M (experts read from the model file) | 48.4 ms English, 25.7 ms Korean (21-39 tok/s) | | |
+
+## 4. Web UI, QMLV-STUDIO and generation
+
+### 4.1 Web UI
+
+The engine's own web UI for many users on one server: sign-up with administrator approval, chats kept per account,
+personal API keys for OpenAI clients, files and scheduled tasks, and administrator screens for users, MCP connections
+and a live monitor of the engine machine. Manual: [`docs/manual/web-ui.md`](docs/manual/web-ui.md).
+
+| Chat | Monitor (administrator) |
+|---|---|
+| ![Web UI chat](media/qml-web-ui-chat.png) | ![Web UI monitor](media/qml-web-ui-monitor.png) |
+
+### 4.2 QMLV-STUDIO
+
+A video production tool on the engine (a separate project): script, scenes, elements, videos, review and export, with a
+language model served by the engine as the director and an engine generation server for the videos, pictures and music.
+Manual: [`docs/manual/qmlv-studio.md`](docs/manual/qmlv-studio.md).
+
+| Flow (inputs, director, generation, review, output) | Editing (preview and render queue) |
+|---|---|
+| ![QMLV-STUDIO flow](media/qmlv-studio-flow.jpg) | ![QMLV-STUDIO editing](media/qmlv-studio-edit.jpg) |
+
+### 4.3 Video, image and music generation
+
+One server runs these models on the engine's kernels, through OpenAI-style Videos and Images APIs and music jobs. Manual
+with the measurements against the official implementations and samples: [`docs/manual/generation.md`](docs/manual/generation.md).
+
+| Model | Output | Time |
+|---|---|---|
+| MiniMax-H3 | Video with sound from text, frames or reference images | H200: 960 x 544, 5 s in 112 s |
+| Wan2.2 T2V-A14B | Video from text | 2 x RTX A6000: 832 x 480, 81 frames in 45 s (4-step LoRA) |
+| Qwen-Image-2512 | Pictures from text | H200: 1024 x 1024 in 20 s |
+| ACE-Step 1.5 | Instrumental music from text | H200: 30 s of music in 5.1 s |
+
+## 5. Security
+
+A user reads and continues only their own sessions (others get 403). Encrypted sessions have a data key each
+(AES-256-GCM) wrapped by a key in a file or a PKCS#11 HSM; every chunk has a keyed MAC, a rolled-back store is
+detected, deleting a session deletes its key, and access, keys and tool calls go to a chained audit record. Details:
+[`docs/manual/security.md`](docs/manual/security.md).
+
+## 6. Roadmap
+
+- The OpenAI Responses API, with the engine's features behind its standard fields
+- FP4 computation on NVIDIA Blackwell
+- Amazon Ergo 1.1T on two B200 at 20 ms/token
+- Release of executables and a container image
+
+## 7. Build and run
+
+```
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQML_SM=90   # 86, 87, 89, 90, 100 or 110 (section 3)
+cmake --build build
+hf download CompendiumLabs/bge-m3-gguf bge-m3-f16.gguf --local-dir models   # embedding model for RIG
+mkdir -p store
+```
+
+**Plain run** (conversation memory off):
+
+```
+build/qml_serve --model models/Qwen3-8B-Q8_0.gguf --store ./store --window 0 --embed-model none
+```
+
+**With TAWT and RIG** (the values shown are the defaults for `--ctx 4096`):
+
+```
+build/qml_serve --model models/Qwen3-8B-Q8_0.gguf --store ./store --ctx 4096 \
+                --window 4096 --tawt-keep 2048 \
+                --embed-model models/bge-m3-f16.gguf --rig-k 3 --rig-budget 1024 --rig-scope chat
+```
+
+| Option | Meaning |
+|---|---|
+| `--window` / `--tawt-keep` | TAWT: past this many tokens the oldest turns go to the archive; this many newest tokens stay. `--window 0` = off |
+| `--embed-model` | RIG: embedding model that indexes every turn; `none` = off |
+| `--rig-k` / `--rig-budget` | RIG: at most this many archived turns, and tokens, put back in front of a question |
+| `--rig-scope` | RIG: search the same chat (`chat`) or all chats of the user (`user`) |
+
+Clients use `base_url=http://127.0.0.1:8080/v1`; a response's `qml` object shows `archived_tokens` (TAWT) and
+`injected_tokens` (RIG). Step by step with requests, every option, servers with API keys, large models and the web UI:
+[`docs/manual/install.md`](docs/manual/install.md).
+
+## Contact
+
+KPST (Korea Platform Service Technology Co., Inc.)
+https://qml.kpst.co.kr

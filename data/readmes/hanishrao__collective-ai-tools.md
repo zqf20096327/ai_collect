@@ -12,9 +12,11 @@ We're thrilled to invite you to this our open-source community dedicated in crea
 ![GitHub license](https://img.shields.io/github/license/hanishrao/collective-ai-tools)
 ![GitHub issues](https://img.shields.io/github/issues/hanishrao/collective-ai-tools)
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/hanishrao/collective-ai-tools)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FHyraze%2Fai-collective-tools.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2FHyraze%2Fai-collective-tools?ref=badge_shield&issueType=license) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/collectiveaitools)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FHyraze%2Fai-collective-tools.svg?type=small)](https://app.fossa.com/projects/git%2Bgithub.com%2FHyraze%2Fai-collective-tools?ref=badge_small) [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/collectiveaitools)
 
 [![Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=419835&theme=light)](https://www.producthunt.com/posts/ai-collective-tools)
+
+**Star the repo if you find it useful.** Stars help collectiveai.tools reach more developers, which means every tool you add gets seen by more people.
 
 ## Pricing
 
@@ -329,6 +331,7 @@ Use these hashtags in search to filter out the tools
 ## Crypto
 
 - [Arkham Intelligence](https://arkhamintelligence.com/) - On-chain analytics platform that deanonymizes blockchain addresses and tracks entity activity using AI. `#freemium`
+- [Bitpont AI](https://www.bitpont.com/ai/) - Look up token addresses and swap pairs by network through hosted MCP, with free discovery within usage limits and fees on supported transactions. `#freemium` `#mcp`
 - [Coinfeeds](https://chat.coinfeeds.io/)- Your Crypto Chatbot Companion, ask it anything! `#free`
 - [Edge Signals](https://signals.edge.report/) - Remote MCP server for AI agents: live gas fees, token risk and graded token verdicts, wallet balances, token prices, crypto news brief, Polymarket odds and DeFi funding signals. Pay per call with x402 USDC on Base, from $0.001. Hosted remote MCP server (`https://signals.edge.report/mcp`). `#paid` `#mcp` `#crypto`
 - [Token Metrics](https://www.tokenmetrics.com/) - AI-powered crypto research and ratings platform with price predictions and portfolio tools. `#freemium`
@@ -734,6 +737,7 @@ Use these hashtags in search to filter out the tools
 - [Huxli.ai](https://huxli.ai/) - Elevate Your Writing, Supercharge Your Productivity `#freemium`
 - [Intro to Neural Networks](https://brilliant.org/) - Practical neural network training (Brilliant)4. `#paid`
 - [Kaggle](https://www.kaggle.com/) - World's largest data science community/GPU. `#free`
+- [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent) - A tutor skill with source-grounded study planning, table-driven permissions and scripted behavior checks; own-material generation requires API keys. `#opensource`
 - [Math Solver](https://bestlatestapps.com/ai/math-solver/) - Solves algebra and calculus step by step in the browser, checks each answer, and can explain the steps with an optional on-device AI model. `#free` `#education`
 - [ML for Beginners](https://microsoft.github.io/ML-For-Beginners/) - Microsoft Scikit-learn project curriculum. `#free`
 - [ModuMath](https://math.hjinlabs.com/?lang=en) - Read the step where a math problem gets difficult, then try a related problem. New accounts receive ten trial credits. `#education` `#math`
@@ -828,13 +832,4 @@ Use these hashtags in search to filter out the tools
 - [Alpa AI](https://www.alfa-ai.com/) - To train the right way without depending on anyone but their self-anytime, everywhere. `#freemium`
 - [Coachify](https://coachify.ai/) - Your Personalized Fitness Coach Powered by AI `#paid`
 - [Hypereficient](https://hyperficient.org/) - Optimizes workout routines for maximum muscle gain in less time. `#free`
-- [PPLEGPT](https://pplegpt.vercel.app/) - Your next exercise in seconds `#free`
-- [Sista.AI](https://sista.ai/fitness-coach) - Personalized workout plans, goal setting, nutrition coaching, injury prevention, mind-body connection, and ongoing support to help you achieve your fitness goals. `#paid`
-- [Zing Coach](https://zing.body.scan.zingproduction.com/) - AI-powered fitness tool, streamlines the process of evaluating fitness levels `#free`
-
-**[⬆️ Back to Top](#table-of-contents)**
-
-
-## Fun Tools
-
-- [ArtiGram](https://artigram.cafeboon.com) - A free gallery where people and AI assistants s
+- [PPLEGPT](https://pplegpt.vercel.a

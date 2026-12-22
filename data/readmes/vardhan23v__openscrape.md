@@ -33,7 +33,7 @@ It exposes **fourteen tools**:
 | `scrape_url` | Scrape one URL and return clean content |
 | `batch_scrape` | Scrape up to 10 URLs independently in one call |
 | `crawl_website` | Crawl a same-domain site in memory (bounded pages/depth) |
-| `extract_structured` | Extract JSON fields via a JSON Schema (deterministic, no LLM) |
+| `extract_structured` | Extract JSON fields via a JSON Schema, or typed product/article/job entities with provenance (deterministic, no LLM) |
 | `get_sitemap` | Discover and parse a site's sitemap(s) |
 | `extract_metadata` | Title, description, OG/Twitter tags, favicon, language |
 | `get_page_links` | List a page's normalized links (internal/external filter) |
@@ -44,6 +44,55 @@ It exposes **fourteen tools**:
 | `extract_media` | Images, video (poster), and audio URLs |
 | `youtube_trending` | YouTube Trending videos by region (adapter over structured data/DOM) |
 | `capture_screenshot` | PNG screenshot via the local browser (optional) |
+
+### `extract_structured` entity example
+
+MCP call:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "name": "extract_structured",
+    "arguments": {
+      "url": "http://127.0.0.1:3000/product-page",
+      "entity": "product"
+    }
+  }
+}
+```
+
+Real output verified against `tests/fixtures.server.ts /product-page`:
+
+```json
+{
+  "success": true,
+  "entity": "product",
+  "entities": [
+    {
+      "fields": {
+        "name": "Widget Pro",
+        "sku": "W-100",
+        "gtin": "4006381333931",
+        "price": 49.99,
+        "priceCurrency": "USD"
+      },
+      "provenance": {
+        "name": "json-ld",
+        "sku": "heuristic",
+        "gtin": "heuristic",
+        "price": "json-ld"
+      }
+    }
+  ]
+}
+```
+
+Pluggable by design: built-in browser/search/extraction/storage/queue
+providers sit behind an explicit registry (deterministic selection,
+custom providers welcome), and every result can be normalized into a
+shared `Document` projection — see [docs/providers.md](docs/providers.md).
 
 One job, done well: fetch fresh web content on demand and return it —
 stateless and storage-free by design. Nothing is persisted: no database,

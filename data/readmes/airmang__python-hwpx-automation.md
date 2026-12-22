@@ -58,6 +58,19 @@ Claude Code·Codex는 명령 두 줄, claude.ai·ChatGPT는 플러그인 추가 
 에이전트는 원본 대신 사본에서 작업하고, raw XML을 직접 만지는 대신 검증된 MCP 도구만 호출하며, 저장할 때마다 python-hwpx의 안전 게이트를 통과합니다.
 설치 방법과 바로 시켜 볼 요청 예시는 [아래](#설치)에 있습니다.
 
+### 8.3.2에서 새로 생긴 기능
+
+- **양식 템플릿** — 한/글 양식에 `{{이름}}`, `{{학생.점수}}`처럼 적어 두면 dict·JSON·pandas 데이터로 채웁니다. 표 줄 반복, 값 서식, 조건, 문단 구간 반복까지 됩니다. 명령은 `hwpx render-template` ([안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/template.md)).
+- **다 만든 문서 점검** — 파일은 바꾸지 않고 읽기만 합니다.
+  - 쪽 맞춤: 정한 쪽 수를 넘는지, 마지막 쪽에 몇 줄만 넘어갔는지, 표·그림이 쪽 경계에서 잘리는지, 쪽 끝에 제목만 남는지 알립니다. 한/글이 닿으면 실제 렌더로 쪽 수를 잽니다(`hwpx check-page-fit`, [안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/page-fit.md)). 넘친 문서는 허용한 줄 간격 한도 안에서 줄인 후보를 비교해 새 사본으로 씁니다(`hwpx fit-new-document`, [안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/page-fit-candidates.md)).
+  - 숫자 검산: 표의 합계·소계·`계`와 "20명 중 15명(75%)" 같은 비율을 다시 계산합니다(`hwpx check-numbers`, [안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/number-check.md)).
+  - 문구 점검: 확정 문구가 그대로인지, 같은 말을 섞어 썼는지 위치와 함께 알립니다(`hwpx check-wording`, [안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/wording-check.md)).
+  - 인쇄 점검: 흐리거나 작은 글, 흑백에서 구별 안 되는 채우기, 해상도가 낮거나 비율이 틀어진 그림을 찾습니다(`hwpx check-print`, [안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/print-check.md)).
+  - 사진 위치 정보: 개인정보 검사(`scan_personal_info`)가 문서에 넣은 사진에 GPS 위치 태그가 남았는지도 알립니다.
+- **디자인 보고서 블록 추가** — `design` 스펙에 사진 한 장(`image`)과 사진 묶음(`image_grid`, 캡션 포함), 2×2 행렬(`matrix`)·SWOT(`swot`)이 더해졌고, 표 열 너비를 내용에 맞추는 `"widths_mm": "auto"`가 생겼습니다([블록 입력 가이드](https://github.com/airmang/python-hwpx-automation/blob/main/docs/design-presets.md)).
+- **로컬 모델로 초안 쓰기** — 내 컴퓨터의 Ollama·OpenAI 호환 서버에 있는 작은 모델로 메모에서 값을 뽑아 양식을 채우고, 검토한 뒤 새 사본으로만 저장합니다(`LocalTask`, [안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/local-task.md)).
+- **새 버전 안내** — MCP 서버가 시작할 때 설치된 버전이 뒤처졌으면 알려 줍니다. 설정 예시는 `@latest`를 씁니다([새 버전 안내](#새-버전-안내)).
+
 ### 표준 엔진 위에 서 있습니다
 
 [python-hwpx](https://github.com/airmang/python-hwpx)가 HWPX 공개 표준(OWPML, KS X 6101)에 맞춰 문서를 읽고 쓰는 엔진이라면,
@@ -289,6 +302,59 @@ Cursor·Windsurf는 각 에디터의 MCP 설정 파일입니다.
 [호환 표면](https://github.com/airmang/python-hwpx-automation/blob/main/docs/compatibility-6x.md)에 있습니다.
 
 ### 작은 로컬 모델용 프로필
+
+새 문서와 기존 문서 모두 `LocalTask` 공통 API에서 입력하고 검토한 뒤 새 사본으로 저장할 수 있습니다.
+소스에 포함된 `docs/local-task.md`에서 입력과 승인 예제를 확인하세요.
+`LocalChat.preset("e2b")`, `LocalChat.preset("e4b")`는 Ollama의 Gemma를 고릅니다. 다른 모델은 `LocalChat("서버의 모델 이름", api="openai")`처럼 직접 지정합니다.
+설치된 후보는 `LocalChat.discover()`로 확인합니다. `LocalChat.auto()`는 모델 하나를 선택하고 합성 문서로 메모와 열 연결 설정을 따로 시험합니다. [선택 순서와 캐시 안내](https://github.com/airmang/python-hwpx-automation/blob/main/docs/local-task.md#설치한-모델-찾기와-자동-설정)를 확인하세요.
+
+이름이 일치하는 칸과 CSV는 모델을 부르지 않습니다. 이름이 다르면 열 이름만 모델에 보내 연결할 수 있습니다.
+자유 메모는 메모 전체가 모델에 전달됩니다. 저장 전에 값, 빠진 칸과 명단 순서를 확인하세요.
+
+개발 중 Gemma 4 E4B로 같은 복합 문서 34건을 만들었습니다. 메모만 주면 5건, 표를 따로 주고 메모를 줄이면 30건이 저장 후 정답과 일치했습니다. 표를 분리해도 4건은 오답 초안이 나왔습니다.
+[모델 4종의 작업별 결과와 측정 조건](https://github.com/airmang/python-hwpx-automation/blob/main/docs/local-task-results.md)을 확인하세요.
+
+```python
+from hwpx_automation.office.compact import LocalTask
+
+job = LocalTask(("행사명", "장소"), title="행사 준비표", required=("장소",))
+draft = job.propose({"행사명": "도서 교환", "장소": "자료실"})
+print(draft.preview())
+```
+
+애플리케이션에서 문서 칸을 고정하고 모델이 바뀔 값만 고르게 할 때는
+`hwpx_automation.office.compact`의 파이썬 API를 쓸 수 있습니다. 모델이나 서버를 설치하는 기능은 없으며
+이 API를 사용해도 MCP 도구 목록은 그대로입니다.
+
+- `LocalEdit`는 호스트가 선택한 문단·표 칸만 수정합니다. `lite`는 짧은 번호를, `standard`는 문서 ID를 씁니다.
+- `LocalFields`는 허용한 이름과 메모에 실제로 있는 문자열만 받습니다. 쓸 값이 들어갈 칸까지 맞는지는 사람이 검토합니다.
+- `LocalSlotEdit`는 신뢰하는 같은 양식의 표시본을 받아 여러 칸이 한 문단에 있는 경우와 반복 칸을 다룹니다.
+  구분이 어려우면 멈춥니다. 호스트가 전에 확인한 값을 `previous`로 제공하면 문단 전체를 대조해 경계를 확인합니다.
+
+```python
+from hwpx_automation.office.compact import LocalFields
+
+fields = LocalFields(("담당자", "장소"))
+memo = "장소만 북관으로 옮겨 주세요."
+prompt = fields.prompt(memo)  # 로컬 모델에는 이 문자열만 전달합니다.
+proposal = fields.parse('{"장소":"북관"}', memo)
+assert proposal["ok"] and proposal["values"] == {"장소": "북관"}
+```
+
+수정을 취소하거나 질문만 한 경우에도 모델이 메모에서 값을 뽑을 수 있습니다.
+먼저 `edit_intent(메모)`가 반환하는 프롬프트와 JSON 스키마로 수정 의도만 물을 수 있습니다.
+응답이 도중에 끊겼거나 `edit_requested(응답)`이 거짓이면 수정안 작성을 멈추세요.
+참이어도 아래 미리보기를 직접 확인하고 승인하는 단계가 필요합니다.
+
+기존 서식을 수정할 때는 표시본의 칸 이름과 서로 겹치지 않는 고유 표식을
+`LocalSlotEdit(원본경로, 표시본경로, 표식사전)`에 전달합니다.
+`preview(응답, 메모)`는 이전 값과 새 값, 검토 식별자 `reviewId`를 반환합니다.
+이전 값은 로컬 검토 화면에서만 보여 주세요. 검토를 마친 후 같은 객체의
+`apply(응답, 메모, output=새경로, review_id=검토식별자)`를 호출하면
+검토한 제안과 파일이 그대로인지 확인하고 새 이름에만 저장합니다.
+검토 식별자는 같은 제안인지 확인하는 용도입니다. 승인 절차는 호스트가 맡습니다.
+서식과 줄 넘침은 한/글에서 별도로 확인해 주세요.
+
 
 Ollama·Open WebUI의 27B급 모델처럼 도구가 많으면 길을 잃는 환경에서는
 `hwpx-automation-mcp --profile minimal`(또는 `HWPX_AUTOMATION_PROFILE=minimal`)로

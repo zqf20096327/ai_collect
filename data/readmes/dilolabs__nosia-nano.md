@@ -1,14 +1,18 @@
-# Nosia Nano 9.0.0 — experimental candidate
+# Nosia Nano 10.1.0 — experimental candidate
 
 Run [NemoChonk Nano 95B-A7B Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
 on one **NVIDIA DGX Spark GB10**. The Rust/CUDA engine serves an
-OpenAI-compatible API and a CLI. It supports streamed function calls,
+OpenAI-compatible API and a CLI. It supports [native vision](#image-attachments)
+in Chat, Responses and OpenCode, streamed function calls,
 [structured output](#structured-output), [CUDA sampling](#temperature-and-seeds) and two
 established context profiles: 270,336 tokens with up to eight sessions for the standard
 native build, or [524,288 tokens with up to four sessions](#512k-context)
 by default in Docker. The [experimental 1M profile](#experimental-1m-context)
 requires a separate build and an isolated GB10 for qualification.
 Neither runtime requires Python, PyTorch or vLLM.
+
+Version 10.1 adds [prefix reuse](#prefix-reuse) across image and tool turns.
+Appending tokens can now reuse the full previous prompt, even below 2,048 tokens.
 
 Start with [native installation](#quick-start) or [Docker Compose](#docker-compose).
 Already installed? See [updates](#updates-and-diagnostics).
@@ -17,8 +21,8 @@ Already installed? See [updates](#updates-and-diagnostics).
 
 Use a Git checkout or extract one of these archives:
 
-- `nosia-nano-9.0.0-linux-aarch64.tar.gz` — prebuilt 270K engine for GB10.
-- `nosia-nano-9.0.0-source.tar.gz` — all three build profiles and Docker Compose.
+- `nosia-nano-10.1.0-linux-aarch64.tar.gz` — prebuilt 270K engine for GB10.
+- `nosia-nano-10.1.0-source.tar.gz` — all three build profiles and Docker Compose.
 
 From the project directory on an idle Spark, install and start:
 
@@ -325,8 +329,11 @@ attachments are accepted per request, each at most 16 million pixels and
 the longest side to at most 1,540 pixels and rounds each side up to a multiple
 of 28. Each image consumes at most 3,080 prompt tokens including separators.
 `/tokenize` returns positional markers. They carry no pixels: send the original
-attachments on subsequent turns. Image prompts always report zero cached
-tokens. Text-only prompts continue to use the prefix cache.
+attachments on subsequent turns. To reuse a cached prefix, resend the same
+image bytes in the same order and positions. Changing an image invalidates
+checkpoints that include any part of it. Earlier checkpoints remain usable.
+For multi-frame archives such as `omp` snapcompact, each frame counts toward
+the four-image limit, including on cache hits.
 
 The first image loads the checkpoint's 3.11 GiB BF16 vision encoder on the GPU
 thread. Its weights stay resident until shutdown. In addition to the text
@@ -406,16 +413,27 @@ and ends with `response.completed`, `response.incomplete` or `response.failed`.
 
 ### Prefix reuse
 
-The scheduler compares prompt token IDs and `cache_salt` before reusing
-any state. It keeps up to four intermediate recurrent checkpoints in addition
-to the final window and exact prompt. Long prefills distribute these over
-the prompt at prefill boundaries. Reusing an active session copies the
+The scheduler checks the client, `cache_salt`, prompt token IDs and each
+image's position and SHA-256 digest before reusing a prefix. It keeps up to
+four intermediate recurrent checkpoints in addition to the final window and
+exact prompt. Long prefills distribute these checkpoints across the prompt
+at prefill boundaries. Reusing an active session copies the
 verified prefix to another slot so the continuations can diverge.
 The additional snapshot storage is about 125 MiB per allocated slot.
 Inspect `usage.prompt_tokens_details.cached_tokens` to see
 the matched length. A new salt forces a cold request. Prompt scoring also
 requires a fresh prefill. The cache holds model state; generation controls,
 parser state and random draws are specific to each request.
+
+An exact replay or a continuation can reuse the entire saved prompt, even
+when it ends inside a 2,048-token window. For example, appending three tokens
+to a cached 883-token prompt reports `cached_tokens: 883` and prefills only
+the three new tokens. If an edit changes an earlier token, reuse falls back
+to the longest matching saved window boundary or zero if none matches.
+
+Images are still decoded on receipt. The vision encoder skips fully cached
+images and reprocesses a partly cached image to supply the remaining patches.
+The prefix cache retains neither source files nor decoded pixels.
 
 ### Temperature and seeds
 
@@ -519,6 +537,8 @@ change at a time on the same machine before using it for inference.
 | `NANO_GRAMMAR_CACHE_MIB` | `0` | Set a budget from 1 to 256 MiB for up to 32 compiled schemas per tokenizer. Zero disables reuse. |
 | `NANO_CONSTRAINED_MTP` | `0` | Set `1` for two-row verification of constrained requests in the server. |
 | `NANO_SPLIT_MTP` | `0` | Experimental: verify up to eight eligible sessions in two groups. Separate one-token tails and other ineligible rows. |
+| `NANO_GROUP_PREFILL` | `0` | Experimental, 270K only: share projections across queued cold text prompts totalling at most 2048 tokens. |
+| `NANO_WIDE_MTP` | `0` | Experimental, 270K only: try a single 16-row verifier for eight eligible sessions. Incompatible with `NANO_SPLIT_MTP=1`. |
 | `NANO_SPARSE_DRAFT` | `0` | Experimental: score up to 256 permitted IDs for the draft, including rare tokens. Requires `NANO_CONSTRAINED_MTP=1`. |
 | `NANO_PARTIAL_TOP_K` | `0` | Set `1` for exact hierarchical selection in advanced sampling with `top_k` from 1 to 64. Draws without logprobs visit only the ranked prefix after validating all scores. |
 | `NANO_FAST_TOP_K` | `0` | Set `1` for hierarchical selection on ordinary filtered sampling, including MTP. If any filtered row has `top_k` outside 1–64, the entire batch uses the full sort. |
@@ -529,7 +549,7 @@ change at a time on the same machine before using it for inference.
 | `NANO_GB10_PIPELINE` | `0` | Test register-cached DSA selection, shared queries in short sparse attention, fused MXFP8/Q8 inputs and parallel suffix search. Exported as `nosia_gb10_pipeline_enabled`. |
 | `NANO_GB10_FUSION` | `0` | Test fused mixer gate and latent normalization, parallel expert grouping and paired shortcut reads. Exported as `nosia_gb10_fusion_enabled`. |
 | `NANO_GB10_PROJECTIONS` | `0` | Group compressed mixer projections and rescore head candidates. Exported as `nosia_gb10_projections_enabled`. |
-| `NANO_GB10_FIRST_PAIR` | `0` | Join the first two full prefill windows on eligible cold server requests. Exported as `nosia_gb10_first_pair_enabled`. |
+| `NANO_GB10_FIRST_PAIR` | `0` | Join the first two full prefill windows. With GB10 fusion on 270K, eligible cold text requests can group four windows at a time. Exported as `nosia_gb10_first_pair_enabled`. |
 | `NANO_GB10_DECODE_ATTENTION` | `0` | Limit the query grid and tune value loads for target and draft decode attention. Exported as `nosia_gb10_decode_attention_enabled`. |
 | `NANO_PARALLEL_MASKS` | `0` | Set `1` to prepare masks concurrently for two or more decoding grammars. Thread overhead can outweigh the saving. |
 | `NANO_PREFIX_POLICY` | `adaptive` | `last` retains only the aligned and exact endpoints (two banks). Experimental `tail` uses six banks and favors late edits. |
@@ -558,6 +578,37 @@ Check `nosia_split_mtp_enabled` and the draft and acceptance counters in
 authenticated metrics. An extra model pass can cost more than the accepted
 tokens save. Compare throughput, first-token latency and visible text on
 the same prompts before enabling this in a deployment.
+
+`NANO_GROUP_PREFILL=1` accepts only ordinary greedy requests, in scheduler
+order, with no delay to fill the batch. Images, scoring, constraints,
+sampling and cache hits use individual prefill. The group shares FP4 packing
+and routed expert projections. Dense FP4 and BF16 projections keep each
+prompt's matrix dimensions to preserve reduction order. Each prompt has
+separate recurrent state, attention, draft history, prefix checkpoints and
+output selection.
+
+`NANO_WIDE_MTP=1` requires eight ordinary greedy text sessions with two
+target positions left inside each dense window and at least two tokens
+remaining. The scheduler times eight ordinary steps and eight speculative
+steps on the same batch, excluding the first call of each shape for graph
+capture. It compares elapsed time per committed token, including corrections.
+On a tie or loss it returns to ordinary decoding for eight steps. If the
+previous speculative window beats this fresh baseline, speculation resumes.
+After a confirmed loss, two consecutive eight-step ordinary windows must
+both exceed the last speculative cost per token before another trial.
+If the losing window accepted no proposals, speculation stays off for the
+batch. While winning it checks every eight speculative steps. A departing
+session resets the trial. Smaller groups keep the existing decoding policy.
+The 270K binary reserves the extra verification
+scratch even with the flag off. The number of sessions stays at eight.
+
+Authenticated metrics expose `nosia_group_prefill_enabled` and
+`nosia_wide_mtp_enabled`. Check `nosia_group_prefill_batches_total` and
+`nosia_wide_mtp_steps_total` for actual use. In the [270K qualification](BENCHMARK.md#eight-client-qualification-af1e4e0),
+the two options together reached 206.032 aggregate tokens/s at eight
+clients, with a median time to first token of 0.513 s. In a separate test
+with all eight jobs already queued, grouping increased the wait for the
+first two clients. Both options remain off by default.
 
 The sparse draft scores just the current grammar's candidates with the Q8
 draft classifier, using the target's position, seed and vocabulary IDs for
@@ -615,7 +666,7 @@ and either scope allows `/version`. Wrong keys return 401; missing scope
 returns 403. Use unique IDs of 1–64 ASCII letters, digits, dots, underscores
 or hyphens. **An ID owns its prefix cache and budget.** Keep it when
 rotating a key, and never recycle it for a different client. Cache reuse
-also requires matching `cache_salt` and token IDs. Leave the optional
+also requires matching `cache_salt`, token IDs and images. Leave the optional
 process-wide grammar cache disabled if schemas contain sensitive literals.
 
 Use Linux `openat2`, no symlinks, and mode 0400 or 0600. The file must
@@ -748,7 +799,7 @@ For the standard native server, merge the following into `opencode.json`:
       "models": {
         "nano": {
           "modelID": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "name": "Nosia Nano 9.0.0",
+          "name": "Nosia Nano 10.1.0",
           "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
           "compatibility": { "reasoningField": "reasoning_content" },
           "limit": { "context": 270336, "output": 8192 }
@@ -825,6 +876,10 @@ Python 3 is used by the developer checks. Set `MODEL_DIR` for `check.sh`
 if your checkpoint is outside the standard cache. To run the full-model
 tests, stop the server, export `NANO_TEST_DIR` pointing to the checkpoint
 and run `NANO_ISOLATED_GPU=1 cargo test --release --locked gpu_tests:: -- --ignored --test-threads=1`.
+
+`gpu_tests::gpu_prompt_end_resume` compares cold prefill with in-place and
+cloned continuations at 883, 2,047 and 2,051 tokens. It checks the logits,
+32 generated token IDs and the number of draft tokens proposed and accepted.
 
 The `scheduler::gpu_tests::constrained_ids_match_single_step` test loads
 the checkpoint and compares raw IDs at fixed seeds across single-step,
@@ -971,7 +1026,7 @@ and HTTP throughput separately.
 
 `first-pair` sets only `NANO_GB10_FIRST_PAIR=1`. `throughput-joined` and
 `throughput-joined-sparse` add it to the corresponding projected builds.
-When a cold prompt contains an even number of complete 2048-token windows,
+With `first-pair` alone and an even number of complete 2048-token windows,
 the server runs the first 4096 tokens together. This saves one pass over
 the routed expert weights. Attention stays dense for the first 2048 tokens
 and uses causal DSA selection for the next 2048. The original prefix plan
@@ -985,6 +1040,62 @@ server](BENCHMARK.md#74-gb10-results), grouping saved about 13% of HTTP
 time for a single cold 4K prompt. A 46-token code prompt arriving during
 that block took about 347 ms longer. Leave grouping off when concurrent
 latency takes priority.
+
+On the 270K profile, enabling both `NANO_GB10_FIRST_PAIR` and
+`NANO_GB10_FUSION` lets an uncontested cold text request process four
+complete windows (8192 tokens) per pass. With multiple slots the first
+pass is capped at 4096 tokens so a second client can start sooner. With
+an odd number of full windows the first 2048 tokens still run separately.
+Each subsequent pass checks for competing work again. The checkpoint
+plan stays unchanged, including cuts inside a pass. Scores, images, prefix
+hits and other profiles retain the previous block sizes. An arrival during
+a later pass can still wait for up to 8192 tokens of prefill.
+The 270K build reserves the larger prompt buffer at startup regardless
+of these switches. Use `nosia-nano "$MODEL_DIR" budget` to check memory.
+
+The [standard 270K run on `36631e0`](BENCHMARK.md#third-candidate-36631e0)
+measured **5,842.544 tokens/s** at cold 32K, up 12.31% over V9. All three
+trials exceeded 5,800 tokens/s. The [optimized 4096-token passes](BENCHMARK.md#cold-text-pairs-on-gb10)
+also recovered the 8K slowdown seen on `384980d`. In a private test, a
+second client arriving during the first block took a median 0.639 s,
+compared with 0.652 s on the vision baseline. These measurements apply
+to the 270K profile. The default 512K Docker profile keeps its original
+prefill path.
+
+Decode reached 96.471 tokens/s. Eight simultaneous clients reached
+186.391 aggregate tokens/s, with all streams still reasoning at the
+256-token limit. A separate test with 96 visible tokens per client
+measured 153.955 tokens/s. Quality remained at 10/12.
+
+With grouped prefill and adaptive eight-session MTP, the [later `30c3c4c`
+run](BENCHMARK.md#eight-client-qualification-30c3c4c) reached 196.484 aggregate
+tokens/s during reasoning and 173.712 tokens/s in the private visible-text
+test. Single-stream decode fell to 95.709 tokens/s. Cold 32K measured
+5,840.681 tokens/s and Quality remained at 10/12.
+
+With conditional retries, [`af1e4e0`](BENCHMARK.md#eight-client-qualification-af1e4e0)
+crossed 200 tokens/s in all three eight-client rounds. The median was
+206.032 tokens/s during reasoning. The separate HTTP test measured
+179.662 tokens/s for visible text after warm-up. Single-stream decode
+reached 95.981 tokens/s, cold 32K reached 5,850.007 and Quality stayed at 10/12.
+
+The [cold prefill changes in `2cc50bf`](BENCHMARK.md#cold-prefill-qualification-2cc50bf)
+raised standard 32K throughput to 5,901.726 tokens/s (+0.88%) and
+improved 128K and 256K by 5.30% and 5.49%. Decode reached 96.332 tokens/s,
+eight clients reached 205.987 tokens/s during reasoning, and Quality
+remained at 10/12.
+
+With [MXFP4 panels and GDP prefetch in `2dda38e`](BENCHMARK.md#cold-prefill-qualification-2dda38e),
+standard cold 32K reached **6,160.306 tokens/s** (+4.38%). All 15 cold
+trials improved. The median 32K time to first token fell to 5.319 s,
+950 ms above the threshold for 7,500 tokens/s. Decode fell to 95.791
+tokens/s. Eight clients reached 205.703 tokens/s during reasoning and
+178.489 tokens/s in a separate private visible-text test after warm-up.
+Quality stayed at 10/12. These measurements use the 270K × 8 profile.
+
+The [10.0.0 engine baseline](BENCHMARK.md#1000-engine-baseline) reached
+7,365.383 tokens/s on cold 32K prompts in a private HTTP comparison.
+Use the seven standard SparkModelBench lanes for leaderboard comparisons.
 
 `decode-attention` enables `NANO_GB10_DECODE_ATTENTION=1` alone.
 `throughput-attention` and `throughput-attention-sparse` add it to the

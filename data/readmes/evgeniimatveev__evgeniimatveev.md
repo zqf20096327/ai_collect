@@ -2,25 +2,25 @@
 
 <!-- BANNER:START -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/assets/304.gif?t=1797788197" alt="Banner" height="420">
+  <img src="https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/assets/305.gif?t=1797888093" alt="Banner" height="420">
 </p>
-<p align="center"><sub>🎞️ Banner 304/367</sub></p>
+<p align="center"><sub>🪄 Banner 305/367</sub></p>
 <!-- BANNER:END -->
 
 ---
 
 <!-- STATUS:START -->
 <p align="center">
-<img src="https://img.shields.io/static/v1?label=Updated&message=2026-12-20%2017%3A36%20UTC&color=0e8a16&labelColor=30363d&logo=clock&cacheSeconds=60&t=5966" />
+<img src="https://img.shields.io/static/v1?label=Updated&message=2026-12-21%2021%3A21%20UTC&color=0e8a16&labelColor=30363d&logo=clock&cacheSeconds=60&t=5967" />
 <img src="https://img.shields.io/badge/Schedule-24h_5m-2ea44f?cacheSeconds=300" />
-<img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/next_update.json&cacheSeconds=120&t=5966" />
-<img src="https://img.shields.io/static/v1?label=Next%20Update&message=in%2018h%2038m&color=757575&labelColor=30363d&cacheSeconds=600" />
-<img src="https://img.shields.io/badge/Rotation-%235966-1f6feb?cacheSeconds=60" />
-<img src="https://img.shields.io/badge/Commit-6b2c419-9cf?cacheSeconds=300" />
-<img src="https://img.shields.io/static/v1?label=Updates&message=577&color=0ea5e9&cacheSeconds=300" />
+<img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/next_update.json&cacheSeconds=120&t=5967" />
+<img src="https://img.shields.io/static/v1?label=Next%20Update&message=in%2014h%2053m&color=757575&labelColor=30363d&cacheSeconds=600" />
+<img src="https://img.shields.io/badge/Rotation-%235967-1f6feb?cacheSeconds=60" />
+<img src="https://img.shields.io/badge/Commit-a065a63-9cf?cacheSeconds=300" />
+<img src="https://img.shields.io/static/v1?label=Updates&message=578&color=0ea5e9&cacheSeconds=300" />
 <img src="https://img.shields.io/badge/Event-schedule-8a2be2?cacheSeconds=300" />
 <img src="https://img.shields.io/badge/Mode-auto-grey?cacheSeconds=60" />
-<a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml"><img src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml/badge.svg?branch=main&t=5966" alt="Daily Smoke (pytest - m smoke)" /></a>
+<a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml"><img src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml/badge.svg?branch=main&t=5967" alt="Daily Smoke (pytest - m smoke)" /></a>
 </p>
 <!-- STATUS:END -->
 
@@ -66,7 +66,7 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 - 🧩 **Dynamic insights**: Context-aware NLG (time/season/DOW algorithms)
 - ⏱️ **Next Update badge**: Shields.io endpoint · HLS gradient · sub-minute precision
 - 📡 **Observability**: JSONL telemetry · heartbeat pings · state persistence
-- ⚙️ **Zero-touch ops**: <!-- CIHEAD:START -->23,500+ cumulative workflow runs · 570+ README mutations<!-- CIHEAD:END --> · idempotent commits
+- ⚙️ **Zero-touch ops**: <!-- CIHEAD:START -->24,000+ cumulative workflow runs · 570+ README mutations<!-- CIHEAD:END --> · idempotent commits
 
 ### 🐍 Core Scripts:
 
@@ -84,16 +84,16 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 <!-- CISTATS:START -->
 | Workflow | Schedule | Runs¹ | Status |
 |----------|----------|------|--------|
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/update_readme.yml">Auto Update README</a> | Daily 12:53 UTC | **5,966** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/update_readme.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/next_update_badge.yml">Next Update Badge</a> | Hourly (:37) | **9,128** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/next_update_badge.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/update_readme.yml">Auto Update README</a> | Daily 12:53 UTC | **5,967** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/update_readme.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/next_update_badge.yml">Next Update Badge</a> | Hourly (:37) | **9,133** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/next_update_badge.yml/badge.svg"> |
 | <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/blank.yml">CI/CD Pipeline</a> | On push/PR | **6,541** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/blank.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml">Smoke Tests</a> | Daily 08:07 UTC | **481** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/cache_trophies.yml">Cache GitHub Trophies</a> | Every 6h | **706** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/cache_trophies.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/snake.yml">Generate Snake</a> | Daily 00:30 UTC | **454** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/snake.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/badges_extra.yml">Extra Badges</a> | Daily 10:30 UTC | **210** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/badges_extra.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/activity_graph.yml">Activity Graph</a> | Daily 05:15 & 17:15 UTC | **199** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/activity_graph.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/repo_board.yml">Repo Board</a> | Daily 06:45 UTC | **34** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/repo_board.yml/badge.svg"> |
-| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/ci_stats.yml">CI Stats</a> | Daily 03:20 UTC | **58** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/ci_stats.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml">Smoke Tests</a> | Daily 08:07 UTC | **483** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/smoke.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/cache_trophies.yml">Cache GitHub Trophies</a> | Every 6h | **708** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/cache_trophies.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/snake.yml">Generate Snake</a> | Daily 00:30 UTC | **455** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/snake.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/badges_extra.yml">Extra Badges</a> | Daily 10:30 UTC | **211** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/badges_extra.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/activity_graph.yml">Activity Graph</a> | Daily 05:15 & 17:15 UTC | **201** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/activity_graph.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/repo_board.yml">Repo Board</a> | Daily 06:45 UTC | **35** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/repo_board.yml/badge.svg"> |
+| <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/ci_stats.yml">CI Stats</a> | Daily 03:20 UTC | **60** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/ci_stats.yml/badge.svg"> |
 | <a href="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/codeql.yml">CodeQL</a> | On push/PR · Mon 16:30 UTC | **134** | <img alt="status" src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/codeql.yml/badge.svg"> |
 <!-- CISTATS:END -->
 
@@ -168,10 +168,10 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 
 <!-- BADGES:START -->
 <div align="left">
-<p><img src="https://img.shields.io/github/last-commit/evgeniimatveev/evgeniimatveev?color=red&style=for-the-badge&t=5966" alt="Last Commit"></p>
-<p><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/github_followers.json&style=for-the-badge&cacheSeconds=600&t=5966" alt="GitHub Followers"></p>
-<p><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/github_stars.json&style=for-the-badge&cacheSeconds=600&t=5966" alt="GitHub Stars"></p>
-<p><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/total_updates.json&style=for-the-badge&cacheSeconds=120&t=5966" alt="Total Updates"></p>
+<p><img src="https://img.shields.io/github/last-commit/evgeniimatveev/evgeniimatveev?color=red&style=for-the-badge&t=5967" alt="Last Commit"></p>
+<p><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/github_followers.json&style=for-the-badge&cacheSeconds=600&t=5967" alt="GitHub Followers"></p>
+<p><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/github_stars.json&style=for-the-badge&cacheSeconds=600&t=5967" alt="GitHub Stars"></p>
+<p><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/evgeniimatveev/evgeniimatveev/main/badges/total_updates.json&style=for-the-badge&cacheSeconds=120&t=5967" alt="Total Updates"></p>
 </div>
 <!-- BADGES:END -->
 
@@ -396,14 +396,14 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 <details>
   <summary>🪄 Run Meta (click to expand)</summary>
 
-- 📆 Updated (UTC): **2026-12-20 17:36 UTC**
-- 🤖 Run: **#5966** — [open run](https://github.com/evgeniimatveev/evgeniimatveev/actions/runs/50657065315)
-- 🧬 Commit: **6b2c419** — [open commit](https://github.com/evgeniimatveev/evgeniimatveev/commit/6b2c419a713bff5044b8064ad80bff8ed8d21872)
-- ♻️ Updates (total): **577**
+- 📆 Updated (UTC): **2026-12-21 21:21 UTC**
+- 🤖 Run: **#5967** — [open run](https://github.com/evgeniimatveev/evgeniimatveev/actions/runs/50901469972)
+- 🧬 Commit: **a065a63** — [open commit](https://github.com/evgeniimatveev/evgeniimatveev/commit/a065a63d4a5b83b493e1e0317f0cd0caa6c5640b)
+- ♻️ Updates (total): **578**
 - 🌀 Workflow: **Auto Update README** · Job: **update-readme**
 - ✨ Event: **schedule** · 🧑‍💻 Actor: **evgeniimatveev**
 - 🕒 Schedule: **24h_5m**
-- 🌈 Banner: **304/367**
+- 🌈 Banner: **305/367**
 </details>
 
 <!-- RUNMETA:END -->
@@ -413,11 +413,11 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 
 | Time (UTC) | Run | SHA | Banner | Event/Actor | Insight|
 |---|---|---|---|---|---|
+| 2026-12-21 21:21:33 | 5967 | `a065a63` | 305/367 (305.gif) | schedule/evgeniimatveev | 📡 TRACK • TUNE • TRUST • RUN #5967 — Hibernate and optimize 🧊 &#124; Start your week strong! 🚀 Small wins today, big gains tomorrow 📈 ❄️ |
 | 2026-12-20 17:36:37 | 5966 | `6b2c419` | 304/367 (304.gif) | schedule/evgeniimatveev | 📡 SHIP SMALL, SHIP OFTEN • RUN #5966 — Deep focus and model tuning ❄️ &#124; Prep for an MLOps-filled week! ⏳ Ship a thin slice: API → mo… |
 | 2026-12-19 17:22:44 | 5965 | `0d8994f` | 303/367 (303.gif) | schedule/evgeniimatveev | 📡 METRICS OVER MYTHS • RUN #5965 — Plan the roadmap; align data and product 🧭 &#124; Weekend automation vibes! 🎉 Refactor the DAGs, simpl… |
 | 2026-12-18 17:57:36 | 5964 | `1ff5c4a` | 302/367 (302.gif) | schedule/evgeniimatveev | 📡 MLOPS DAILY • RUN #5964 — Deep Focus And Model Tuning ❄️ &#124; Wrap It Up Like A Pro! ⚡ Great Window For Backfills And Vacuum/analyze … |
 | 2026-12-17 18:12:47 | 5963 | `0da639c` | 301/367 (301.gif) | schedule/evgeniimatveev | 📡 EXPERIMENT → INSIGHT → DEPLOY • RUN #5963 — Harden CI, Cache Models, Reduce Cold Starts 🧊 &#124; Test, Iterate, Deploy! 🚀 Document Resu… |
-| 2026-12-16 21:29:49 | 5962 | `e5b58f5` | 300/367 (300.gif) | schedule/evgeniimatveev | 📡 DATA • PLATFORMS • VALUE • RUN #5962 — Deep work: schema design & contracts ❄️ &#124; Halfway there — keep automating! 🛠️ Archive artif… |
 
 </details>
 <!-- LOG:END -->
@@ -457,13 +457,13 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 
 <p align="left">
   <img src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/update_readme.yml/badge.svg" alt="README updates status"/>
-  <img src="https://img.shields.io/static/v1?label=Runs&amp;message=5%2C966&amp;color=brightgreen&amp;style=flat&amp;cacheSeconds=3600&amp;logo=githubactions" alt="Runs: 5,966"/>
+  <img src="https://img.shields.io/static/v1?label=Runs&amp;message=5%2C967&amp;color=brightgreen&amp;style=flat&amp;cacheSeconds=3600&amp;logo=githubactions" alt="Runs: 5,967"/>
   <img src="https://img.shields.io/static/v1?label=Schedule&amp;message=Daily+12%3A53+UTC&amp;color=1f6feb&amp;style=flat&amp;cacheSeconds=3600&amp;logo=githubactions" alt="Schedule: Daily 12:53 UTC"/>
 </p>
 
 <p align="left">
   <img src="https://github.com/evgeniimatveev/evgeniimatveev/actions/workflows/next_update_badge.yml/badge.svg" alt="Badge refresh status"/>
-  <img src="https://img.shields.io/static/v1?label=Runs&amp;message=9%2C128&amp;color=brightgreen&amp;style=flat&amp;cacheSeconds=3600&amp;logo=githubactions" alt="Runs: 9,128"/>
+  <img src="https://img.shields.io/static/v1?label=Runs&amp;message=9%2C133&amp;color=brightgreen&amp;style=flat&amp;cacheSeconds=3600&amp;logo=githubactions" alt="Runs: 9,133"/>
   <img src="https://img.shields.io/static/v1?label=Schedule&amp;message=Hourly+%28%3A37%29&amp;color=1f6feb&amp;style=flat&amp;cacheSeconds=3600&amp;logo=githubactions" alt="Schedule: Hourly (:37)"/>
 </p>
 <!-- CIBADGES:END -->
@@ -471,7 +471,7 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 ---
 
 <!-- INSIGHT:START -->
-🤖 MLOPS Insight: 📡 SHIP SMALL, SHIP OFTEN • RUN #5966 — Deep focus and model tuning ❄️ | Prep for an MLOps-filled week! ⏳ Ship a thin slice: API → model → dashboard 🍰 🧱
+🤖 MLOPS Insight: 📡 TRACK • TUNE • TRUST • RUN #5967 — Hibernate and optimize 🧊 | Start your week strong! 🚀 Small wins today, big gains tomorrow 📈 ❄️
 <!-- INSIGHT:END -->
 
 ---
@@ -509,7 +509,7 @@ This profile is a **self-updating MLOps demo** — a living portfolio showcasing
 ## 🗂️ Repository Index
 
 <!-- REPOS:START -->
-<p align="center"><img src="badges/repo_status.svg?v=87766c2d" width="824" alt="Repo health: repos, CI status and language mix"/></p>
+<p align="center"><img src="badges/repo_status.svg?v=e8b4f78b" width="824" alt="Repo health: repos, CI status and language mix"/></p>
 
 <p align="center"><sub><b>37 own repos</b> = <b>23</b> featured projects in <b>Project Portfolio</b> above + <b>14</b> listed here (+ 2 forks) &middot; every repo appears once</sub></p>
 

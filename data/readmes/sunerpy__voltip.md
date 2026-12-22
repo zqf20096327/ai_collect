@@ -24,7 +24,7 @@ you hold the hotkey, recognises the speech in the cloud or on your own machine, 
 the text up with an LLM, and pastes it into whatever app has the focus. The Android app works on
 its own, or as the computer's microphone and keyboard; an iOS app is planned for a later release.
 
-![Voltip's home page: the dictation card with the shortcut, recognition and polish with the microphone, time saved and the recent results; the relay, the paired phones and today's use of the built-in service in the sidebar](./docs/site/public/screens/home-en-light.webp)
+![Voltip's home page shows the dictation shortcut, recognition and polish settings, a choice of microphone, system audio or both, time saved and recent results. The sidebar shows the relay, paired phones and today's use of the built-in service.](./docs/site/public/screens/home-en-light.webp)
 
 ## Video
 
@@ -155,6 +155,10 @@ gh attestation verify Voltip_0.0.4_amd64.deb --repo sunerpy/voltip \
 <p align="center">
   <img src="./docs/readme/media/voltip-dictation-en.webp" width="720" alt="A note editor with the cursor in it: holding Ctrl+Alt+Space brings up Voltip's overlay, which listens, transcribes and polishes, and the spoken sentence appears at the cursor" />
 </p>
+
+For AI polish you can rely on, sign up for Groq with your GitHub account and enter a free API key
+under Groq on the AI models page. It takes about 3 minutes; see
+[Free AI polish with Groq](https://voltip.firlab.app/recognition/groq) for the steps with screenshots.
 
 For on-device recognition, open Speech models in the sidebar, choose This device and download a
 model: Qwen3-ASR 0.6B (690 MB) is the recommended one, SenseVoice-small (240 MB) the lightest.

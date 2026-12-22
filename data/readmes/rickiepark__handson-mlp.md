@@ -2,6 +2,9 @@
 
 이 책은 파이썬으로 머신 러닝의 기초를 배우는 것이 목표입니다. 이 깃허브 저장소에는 <핸즈온 머신러닝 with 사이킷런, 파이토치>(한빛미디어, 2026)의 예제 코드와 연습 문제에 대한 솔루션이 포함되어 있습니다: ([교보문고](https://product.kyobobook.co.kr/detail/S000221505880), [Yes24](https://www.yes24.com/product/goods/197068692), [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=403219344&start=pcsearch_auto), [한빛미디어](https://www.hanbit.co.kr/books/핸즈온-머신러닝-with-사이킷런-파이토치?code=B6522995423))
 
+* 무료 동영상 강의는 [유튜브](https://www.youtube.com/playlist?list=PLYNSwmPM_jk4)에 있습니다.
+* 인프런에서 [코드 해설 강의](https://inf.run/xzyaJ)를 제공합니다.
+
 <a href="https://tensorflow.blog/handson-mlp/"><img src="https://i0.wp.com/tensorflow.blog/wp-content/uploads/2026/10/%EC%9E%85%EC%B2%B4%ED%91%9C%EC%A7%80.png?resize=1743%2C2048&ssl=1" title="book" width="500" border="0" /></a>
 
 **노트**: 이 책의 텐서플로/케라스 버전을 찾고 있다면 [rickiepark/handson-ml3](https://github.com/rickiepark/handson-ml3)를 확인하세요.

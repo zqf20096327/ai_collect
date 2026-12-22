@@ -7,6 +7,7 @@
 **English** · [Русский](README.ru.md)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/ascaronus/rag)](https://m8ven.ai/mcp/ascaronus/rag?s=readme)
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></a>
@@ -109,7 +110,7 @@ The search combines meaning-based matching with keyword matching, including file
 | Extensible sources | Enable or disable sources through configuration; disabling a source removes its data from the index. Custom connectors share the indexing machinery. |
 | Separate knowledge bases | Group content by project or team and narrow searches using filters. This is not a substitute for access control. |
 | Multi-tenancy and quotas | Per-tenant index isolation behind `RAG_TENANT_ISOLATION` ([ADR-0001](docs/adr/0001-per-tenant-index-isolation.md)), per-principal rate limits and token quotas, and per-tenant backup tooling (`python -m rag.backup`). Off by default. |
-| REST, MCP and SDKs | Connect AI agents and custom applications with Python and TypeScript clients and ready-to-use configuration snippets from the management API. |
+| REST, MCP and SDKs | Connect AI agents and custom applications: the MCP server exposes 11 tools, 2 resources and 2 prompts ([MCP guide](docs/MCP.md)); Python and TypeScript clients and ready-to-use configuration snippets come from the management API. |
 | Qdrant or SQLite | Use Qdrant as the default vector store or choose SQLite for smaller installations, subject to its limitations. |
 | Swappable search components | Embedding backends (the local model or an external OpenAI-compatible API), the reranker and document processors sit behind provider interfaces and a registry, so a component can be replaced without touching the search core. Document formats (ODF, RTF, EPUB, images through an external OCR endpoint) plug in the same way. Details: [docs/PROVIDERS.md](docs/PROVIDERS.md). |
 | Unified document pipeline | PDF, Office (DOCX/XLSX/PPTX), ODF, RTF and EPUB feed one text pipeline: document metadata (title, author, dates) becomes searchable, PDF pages carry markers, and Excel formulas are extracted together with cached values; scanned pages and embedded Word images are recognized through an optional external OCR endpoint. Details: [docs/INDEXING.md](docs/INDEXING.md). |
@@ -205,7 +206,7 @@ RAG supports [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) fo
 | Management API | `http://127.0.0.1:8082` |
 | Python and TypeScript SDKs | [`sdk/`](sdk/) |
 
-The MCP server provides `search_code` and `list_repos`. The management API can return ready-to-use client configuration snippets via `GET /connection`.
+The MCP server provides 11 tools, 2 resources and 2 prompts — search over code, issues, test cases, documents and logs, index and source status, knowledge-base overview; the full list is in the [MCP guide](docs/MCP.md) and the tool set is configurable. The management API can return ready-to-use client configuration snippets via `GET /connection`.
 
 Using Ollama, LM Studio or another model provider? Connect RAG through an agent or application that supports MCP or REST. RAG does not replace your model runner.
 
@@ -251,6 +252,7 @@ Guides for installing, configuring, operating and extending RAG.
 | [Monitoring](docs/MONITORING.md) | Metrics, logs, Grafana, Prometheus, Loki and notifications |
 | [Service control](docs/CONTROL.md) | Service operations and indexing control |
 | [Web panel backend](docs/WEB-PANEL.md) | Management API, authentication and permissions |
+| [Security model](docs/SECURITY.md) | Keys, roles, access control, auditing and credential storage |
 | [System resources](docs/RESOURCES.md) | Hardware requirements, CPU, RAM and resource limits |
 | [Backup and restore](docs/BACKUP-RESTORE.md) | Create backups and recover data |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Diagnose and resolve common problems |
@@ -258,7 +260,7 @@ Guides for installing, configuring, operating and extending RAG.
 | [Testing](docs/TESTING.md) | Automated tests, benchmarks and search evaluation |
 | [Agent guide](docs/AGENTS.md) | Instructions for AI agents |
 | [FAQ](docs/FAQ.md) | Frequently asked questions |
-| [Integrations](docs/integrations.md) | Ollama, LM Studio and other external tools |
+| [Integrations](docs/integrations.md) | 21 integrations: MCP clients, model runtimes, frameworks, status matrix and automated checks |
 
 **Project information:** [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Privacy Policy](PRIVACY.md) · [Change plan](CHANGE-PLAN.md) · [License](LICENSE) · [Releases](https://github.com/Ascaronus/RAG/releases)
 

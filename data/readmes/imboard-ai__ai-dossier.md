@@ -59,10 +59,10 @@ flowchart LR
 **What**: Skills (`.ds.md` files) any AI agent can run — signed, versioned, portable across tools
 **Why**: A plain skill lives in one tool and anyone can tamper with it; a dossier is that same skill made verifiable, version-pinned
 **Integrity**: Built-in checksums, cryptographic signatures, and CLI verification tools
-**Works with**: Claude, ChatGPT, Cursor, any LLM — no vendor lock-in
+**Works with**: Codex, Claude Code, ChatGPT, Cursor, any LLM — no vendor lock-in
 **Works with Agent Skills / `SKILL.md`**: Dossier is a layer on top of Agent Skills, not a rival format. It adds signing and versioning, and you move skills in and out with `ai-dossier install-skill` and `ai-dossier skill-export`.
 
-**Status**: Protocol v1.0 (stable spec) | CLI v0.14.0 | 15+ example skills | Active development
+**Status**: Protocol v1.0 (stable spec) | [CLI releases](https://www.npmjs.com/package/@ai-dossier/cli?activeTab=versions) | 15+ example skills | Active development
 
 > **File conventions**: Dossiers use `.ds.md` (immutable instructions) and `.dsw.md` (mutable working files). Signed dossiers use standard `---` YAML frontmatter in the [Agent Skills](https://agentskills.io/specification) layout, so each one is also a valid skill; hand-written ones can use the readable `---dossier` JSON layout, which `ai-dossier sign` converts. [Learn more](docs/explanation/faq.md#which-frontmatter-layout-does-a-dossier-use)
 
@@ -87,6 +87,10 @@ Dossier calls this **hybrid model-driven orchestration**: model-driven inside ea
 
 ## Get Started
 
+[Try a signed skill](https://ai-dossier.dev/docs/how-to/verify-signed-skill/) without running an agent.
+Then [share a skill with Codex](docs/how-to/share-claude-code-skill-with-codex.md) or explore how teams supervise parallel work.
+[See the 14-issue case study](https://ai-dossier.dev/ai-dlc-case-study/) and [walk through a fleet cycle](https://ai-dossier.dev/ai-dlc/).
+
 ### 1. Run a dossier — zero install
 
 Pick any LLM you already have and paste this:
@@ -104,7 +108,18 @@ Want to verify it first?
 npx @ai-dossier/cli verify https://raw.githubusercontent.com/imboard-ai/ai-dossier/main/examples/guides/context-engineering-best-practices.ds.md
 ```
 
-### 2. Add the MCP server to Claude Code
+### 2. Choose Claude Code or Codex
+
+[Install the CLI](docs/getting-started/installation.md) (stable 0.110.0). To summarize today's commits, [verify and review the skill](docs/getting-started/quick-start.md#agent-skills) first, then pick one install command. Open a fresh agent session afterward.
+
+| Agent | Install Today's Work Summary | Discover |
+| --- | --- | --- |
+| Claude Code | `ai-dossier install-skill imboard-ai/git/today-summary-skill@1.0.3 --for claude` | `/today-summary-skill` |
+| Codex | `ai-dossier install-skill imboard-ai/git/today-summary-skill@1.0.3 --for codex` | `$today-summary-skill` |
+
+See [setup, executor choice and removal](docs/getting-started/quick-start.md#agent-skills), [Codex skill management](docs/how-to/codex-skills.md) and [running with Codex](docs/how-to/codex-run.md).
+
+#### Optional MCP server for Claude Code
 
 One command gives Claude Code native dossier support — discover, verify, and execute dossiers without copy-pasting URLs:
 

@@ -15,6 +15,8 @@ Inspired by the human hippocampus, hippo saves what you teach one coding agent i
   <img src="https://raw.githubusercontent.com/kitfunso/hippo-memory/master/assets/hippo-init.svg" alt="hippo init adding memory to one project" width="720">
 </p>
 
+With hippo, Claude Code repeated a corrected mistake 10.9 times in 100 the first time the lesson applied, against 83.0 with built-in memory alone: an 87% cut. Hippo matched hand-written perfect rules (12.6 in 100). ([Round 5 result](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/2026-12-20-z0-round5-result.md))
+
 At medium effort, Sonnet 5.5 repeated a corrected mistake 81 times in 100 with built-in memory and 42 with hippo. With hippo's lesson capture switched off, it repeated 82 times in 100.
 
 [Paper](https://kitfunso.github.io/AI-PsychosisBench/paper.pdf) · [Result](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/2026-12-09-z0-round4-result.md)
@@ -94,6 +96,20 @@ Installing the package alone captures nothing, and what runs after init depends 
 
 Real sessions on 29 repositories, with the plan registered before the run.
 
+### Round 5, Sonnet 5.5
+
+| The first time a taught lesson applies | Repeats per 100 chances |
+|---|--:|
+| Built-in memory | 83.0 |
+| Hand-written perfect rules | 12.6 |
+| Hippo | **10.9** |
+
+Rules that start with 'No:' were repeated 46.6 times in 100 against 12.6 for the same rule written plainly; on Opus 42.0 against 5.2. Hippo saves every lesson as a plain rule.
+
+29 repositories, 3 seeds per Sonnet arm, pre-registered. The [result](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/2026-12-20-z0-round5-result.md) has every figure.
+
+### Round 4, Sonnet 5.5
+
 | Sonnet 5.5, medium effort | Repeats per 100 chances |
 |---|--:|
 | Built-in memory | 81 |
@@ -170,6 +186,38 @@ health, and a Lessons tab: what your agents learned this week, where
 each lesson came from, how often it was recalled, and buttons to
 pin or forget it.
 
+To read the card board and post a message on a card from your phone,
+use Tailscale mode. It is off by default. In the Tailscale admin console,
+turn on MagicDNS and HTTPS certificates first. `--global` serves the
+global store that `hippo card ... --global` writes, from any folder.
+Start the dashboard first, because it runs until you press Ctrl+C. It makes a
+secret path once, keeps it in `dashboard.serve-secret` next to `dashboard.url`
+(owner-only), and prints the exact command to share the board on your tailnet:
+
+```bash
+hippo dashboard --global --tailscale-host <machine>.<tailnet>.ts.net --tailscale-login <you@github>
+tailscale serve --bg http://127.0.0.1:3333/<secret>   # as printed
+tailscale serve status
+```
+
+Open `https://<machine>.<tailnet>.ts.net/` on your phone. `tailscale serve`
+adds the secret path to every request it forwards and names you in the
+`Tailscale-User-Login` header, which it sets itself and strips from every
+client. A request for that name signs in only when it came through that path
+and the header is your login; every other request still needs the one-time
+ticket. A call to port 3333 without the secret path gets a 403, even with
+your login. Use Tailscale mode only on a computer where you are the only
+user: another account on it can read the secret with `tailscale serve
+status`, or open the `ts.net` address from this computer and be treated as
+you.
+
+Use `tailscale serve` in its HTTP form, never `tailscale funnel`: funnel
+puts the board on the public internet. Never forward port 3333 to other
+machines (an ssh or VS Code port forward, `tailscale serve --tcp` or Docker):
+the secret path is the only proof of serve, so keep the printed command to
+yourself. A message or a pin, wrong or forget from the phone writes an audit
+row that names `dashboard:<your login>`.
+
 To browse the markdown copy, open the `.hippo/` folder as a vault in
 Obsidian. Each memory's fields show as properties. Hippo rewrites
 these files, so an edit in Obsidian does not reach the store.
@@ -244,6 +292,16 @@ Round 4, on Sonnet 5.5 at medium effort, tests which parts of hippo drive the ga
 | Hippo | **42** |
 
 At medium effort, Sonnet 5.5 repeated a corrected mistake 81 times in 100 with built-in memory and 42 with hippo. With hippo's lesson capture switched off, it repeated 82 times in 100. ([paper](https://kitfunso.github.io/AI-PsychosisBench/paper.pdf), [result](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/2026-12-09-z0-round4-result.md)).
+
+Round 5, on Sonnet 5.5 at medium effort, counts the first time a taught lesson applies.
+
+| Sonnet 5.5 with | Repeats in 100 |
+|---|--:|
+| Built-in memory | 83.0 |
+| Hand-written perfect rules | 12.6 |
+| Hippo | **10.9** |
+
+With hippo, Claude Code repeated a corrected mistake 10.9 times in 100 the first time the lesson applied, against 83.0 with built-in memory alone: an 87% cut. Hippo matched hand-written perfect rules (12.6 in 100). Rules that start with 'No:' were repeated 46.6 times in 100 against 12.6 for the same rule written plainly; on Opus 42.0 against 5.2. Hippo saves every lesson as a plain rule. ([result](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/2026-12-20-z0-round5-result.md)).
 
 ### What didn't work
 
@@ -999,12 +1057,15 @@ The command runs with no shell, so each argument reaches the program as written.
 | `hippo card complete <id> --outcome <success\|failure\|partial> [--run <n>]` | Complete a card in review: `success` marks it done and promotes children whose parents are all done; `failure` or `partial` shelves it |
 | `hippo card reclaim` | Sweep every card whose lease has passed and return it to ready |
 | `hippo card comment <id> --body "..."` | Add a comment to a card |
+| `hippo card <sub> --global` | Any card subcommand on the global store, so agents in every folder share one board |
 | `hippo wm push --scope <s> --content "..."` | Push to working memory |
 | `hippo wm read --scope <s>` | Read working memory entries |
 | `hippo wm clear --scope <s>` | Clear working memory |
 | `hippo wm flush --scope <s>` | Flush working memory (session end) |
 | `hippo dashboard` | Open web dashboard at localhost:3333 (memory health by project, the card board and lessons); open the URL in the `dashboard.url` file the start line names (on Windows it sits in the global hippo folder under your profile); its one-time ticket opens the dashboard once, within 10 minutes of the start |
 | `hippo dashboard --port <n>` | Use custom port |
+| `hippo dashboard --global` | Serve the global store, the one `hippo card --global` writes, from any folder |
+| `hippo dashboard --tailscale-host <name.ts.net> --tailscale-login <login>` | Tailscale mode: that login opens the board through `tailscale serve`, with no ticket (see "One memory, three readers") |
 | `hippo mcp` | Start MCP server (stdio transport) |
 | `hippo serve` | Start the HTTP API server for this store on `127.0.0.1:6789` (`--port <n>` or `HIPPO_PORT`; `--host <host>`, which off loopback needs TLS or `--allow-cleartext`). Every request needs an API key, from this machine too (`hippo auth create`, then `Authorization: Bearer <key>`). Each start writes a fresh member key to `.hippo/server.key`, readable by you alone, and the hippo CLI and hooks send it when `HIPPO_API_KEY` is unset (sleep and the quarantine routes need an admin key, and a viewer signed in through an auth resolver can read but not write; a missing role, or one outside admin, member and viewer, reads as viewer and logs one warning without the value, and a team-admin IdP group maps to editor, never admin, until team admin ships, since admin covers the whole tenant; a key minted while editor keeps its role until it is revoked or expires, and a viewer can revoke the keys it minted). Each caller gets 20 requests a second, burst 40 (`HIPPO_CALLER_RPS`; `0` turns it off). See [Security defaults](docs/UPGRADING-2.0.md#security-defaults) |
 | `hippo serve --tls-cert <file> --tls-key <file>` | Serve HTTPS with that PEM certificate and key (or set `HIPPO_TLS_CERT` and `HIPPO_TLS_KEY`). Without them a network bind refuses to start, since API keys and memory text would travel in cleartext; behind a TLS-terminating proxy, pass `--allow-cleartext` (or set `HIPPO_ALLOW_CLEARTEXT=1`) |
@@ -1213,35 +1274,4 @@ Nothing. Hippo is MIT-licensed and needs no account or API key. Optional feature
 
 ### Is it production-ready?
 
-Judge it by what is tested. 3,500+ tests run against a real database, with no module mocks and no mocked store. It has zero runtime dependencies. The next question covers what it does to an agent's work.
-
-### Has hippo been shown to make agents better at their work?
-
-On repeat mistakes, yes, in [one test of our own](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/2026-11-08-z0-round3-result.md). We corrected Claude Code once on 29 repositories and counted repeats 2 or more tasks later, finding 12 in 100 with hippo added, against 26 with built-in memory alone, at the same cost. Every run is in [docs/evals](https://github.com/kitfunso/hippo-memory/blob/master/docs/evals/README.md).
-
----
-
-## Contributing
-
-Issues and PRs welcome. Before contributing, run `hippo status` in the repo root to see the project's own memory.
-
-The interesting problems:
-- **Recall as one store grows.** The lifecycle stress eval (ROADMAP Part III) is the next measurement.
-- Better consolidation heuristics (LLM-powered merge vs current text overlap)
-- Web UI / dashboard for visualizing decay curves and memory health
-- Optimal decay parameter tuning from real usage data
-- Cross-agent transfer learning evaluation
-- **MemPalace-style spatial organization.** Could spatial structure (wings/halls/rooms) improve hippo's semantic layer?
-- **AAAK-style compression for semantic memories.** Lossless token compression for context injection.
-
-## Open source and commercial
-
-Hippo is open core. This repository is the MIT core for individual developers and self-hosted teams: the CLI, the MCP server, the supported hooks and adapters, and the dashboard. It includes an HTTP server with tenants, API keys, admin, editor (member) and viewer roles, per-key scope grants and an audit log on every change. Keys are stored scrypt-hashed, one API call deletes a memory, and `/mcp` can act as an OAuth 2.1 protected resource for your own authorization server. Slack and GitHub connectors bring in what your team has already written down, with Jira and Notion connectors next. Automatic capture and delivery depend on the configured integration. Code published here stays MIT and stays here.
-
-The fair test for a team is a holdout, where a random share of sessions runs without memory and you compare cost and repeat errors between the two groups.
-
-The team edition runs on your own servers and is open for a free 7-day pilot. Sign up at [hippo-memory.com/teams](https://hippo-memory.com/teams/). It is intended for larger companies as a separate package under a commercial licence from KITFUNSO LTD. It includes SSO (OIDC sign-in), an org admin view, the pilot report and telemetry join, offline licence keys, and agent hooks served to laptops that keep no store of their own. SCIM and SIEM export of the audit log come with the enterprise licence. Organisation/team/project policy, hosted SaaS and support with an SLA are planned. Pull requests implementing those commercial features belong there; see [CONTRIBUTING.md](CONTRIBUTING.md). Release availability and independently verified benefit are separate milestones in the [roadmap](https://github.com/kitfunso/hippo-memory/blob/master/ROADMAP.md#current-execution-index).
-
-## License
-
-MIT
+Judge it by what is tested. 3,500+ tests run against a real database, with no module mocks a

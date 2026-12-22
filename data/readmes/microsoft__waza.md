@@ -863,7 +863,7 @@ waza init my-project --no-skill
 
 ### `waza new skill <skill-name>`
 
-Create a new skill with scaffolded structure and evaluation suite. Detects workspace context and adapts output. In interactive mode, the wizard collects spec-aligned metadata: name, description, trigger phrases, and anti-trigger phrases.
+Create a new skill with scaffolded structure and evaluation suite. Detects workspace context and adapts output. In interactive mode, the wizard collects spec-aligned metadata: name, description, trigger phrases, and anti-trigger phrases. New skill names must be at most 64 characters of lowercase letters, digits, and single hyphens, with no leading or trailing hyphen; existing skills with a `SKILL.md` keep their names.
 
 | Flag | Short | Description |
 |------|-------|-------------|
@@ -1023,7 +1023,7 @@ Run an evaluation benchmark from a spec file.
 | `--output <file>` | `-o` | Save results to JSON |
 | `--output-dir <dir>` | | Directory for structured output; each run creates a UTC-timestamped subdirectory of `<dir>`. Mutually exclusive with `--output`. |
 | `--verbose` | `-v` | Detailed progress output |
-| `--transcript-dir <dir>` | | Save per-task transcript JSON files |
+| `--transcript-dir <dir>` | | Save per-task transcript JSON files; with several trials, each trial's events, output, validations and session are under `trials` |
 | `--task <glob>` | | Filter tasks by name/ID pattern (repeatable) |
 | `--parallel` | | Run tasks concurrently |
 | `--workers <n>` | | Concurrent workers (default: auto, requires `--parallel`) |
@@ -1189,6 +1189,8 @@ release policy, `gate` also lists tasks that regressed from passed in every
 output format (`--on-task-regression allow|warn|fail`, default `allow`) and
 reports when the baseline and current results differ in eval name, skill,
 model or trials per task (`--on-incomparable allow|warn|fail`, default `warn`).
+Use `--require-complete` to reject operational errors, incomplete execution,
+or unavailable trial coverage in the candidate even when its pass rate holds.
 Policy metadata in
 an ordinary results file is **not** enforcement; older executables reject the
 new flags. Use `waza compare-plan` to bind an explicit design to inspected
@@ -1357,7 +1359,7 @@ waza migrate results.json
 
 Generate a skill-to-eval coverage grid showing which skills are fully covered, partially covered, or missing evals.
 
-**Note**: Full coverage requires at least one active task discovered through `tasks:` or selected through `tasks_from:`, plus 2+ grader types. Unmatched task patterns and empty CSV selections count as zero tasks. The coverage percentage reflects only fully covered skills.
+**Note**: Full coverage requires at least one active task discovered through `tasks:` or selected through `tasks_from:`, plus 2+ grader types across the eval and its selected tasks. Unmatched task patterns and empty CSV selections count as zero tasks. The coverage percentage reflects only fully covered skills.
 
 | Flag | Short | Description |
 |------|-------|-------------|
@@ -1438,7 +1440,7 @@ waza models --json
 
 ### `waza cache clear`
 
-Clear all cached evaluation results to force re-execution on the next run.
+Clear cached evaluation results to force re-execution. `waza cache clear` validates and removes regular cache `.json` files up to 16 MiB each, then removes the directory only if empty. A refused entry is left in place, but earlier validated entries may already have been removed. Do not clear the cache while another process is updating it.
 
 | Flag | Description |
 |------|-------------|
@@ -1836,6 +1838,8 @@ Dashboard evaluation-level token and request totals, along with legacy cost API 
 
 A run total is unavailable if any contributing session lacks final credits, and each model total is unavailable if its contributing credits or model attribution are incomplete. Reporting uses the pinned Go SDK's typed API; legacy artifacts and runtimes without metrics show `—` instead of an estimate. The KPI averages only complete reporting runs; trends visibly count unavailable runs. Display preserves up to nine fractional digits, and CSV preserves the numeric API value (empty when unavailable). Estimated USD is not shown on primary dashboard billing surfaces; legacy cost fields remain in the API for compatibility.
 
+Dashboard CSV exports also keep unrounded durations in seconds and numeric pass rates and scores instead of rounded percentages. Run-detail filenames include the full run ID.
+
 Storage-backed dashboard listings preserve outcome usage rather than relying on metadata-only summaries. Azure Blob listings use known blob paths and bounded concurrent downloads, avoiding a repeated container scan for each run; storage errors surface explicitly instead of yielding partial billing summaries.
 
 For detailed documentation on the dashboard and result visualization, see [docs/GUIDE.md](docs/GUIDE.md).
@@ -1866,23 +1870,4 @@ waza results list --format json
 
 #### `waza results compare <id1> <id2>`
 
-Compare two evaluation runs side by side. Displays per-task score deltas, pass rate differences, and key metrics.
-
-| Flag | Description |
-|------|-------------|
-| `--format <fmt>` | Output format: `table` or `json` (default: `table`) |
-
-```bash
-# Compare two runs
-waza results compare run-20250226-001 run-20250226-002
-
-# Output as JSON for further processing
-waza results compare run-20250226-001 run-20250226-002 --format json
-```
-
-#### `waza results import harbor <job-dir>`
-
-Convert a [Harbor](https://github.com/harbor-framework/harbor) job directory into waza results JSON so Harbor runs work with the dashboard, `waza compare`, and baselines. Each Harbor trial becomes a run of its task.
-
-- Verifier rewards from each trial's `verifier_result.rewards` become grader results.
-- ATIF trajectories (`agent/trajectory.json`, ATIF v1.0–v1.8) become the run transcript, tool calls, and skill invocations. Transcript graders (`action_
+Compare two evaluati

@@ -27,7 +27,7 @@
 </p>
 
 > [!CAUTION]
-> Alpha 内测版。理论部分 13 章已完成，已发布 SO-101 实验 1–7 和 [R1-7A 实验 1–3](docs/simulation/unitree-r17a/index.md)。其余实验和真机实战仍在编写中。内容难免有疏漏，欢迎提交 Issue。
+> Alpha 内测版。理论部分 13 章已完成，已发布 SO-101 实验 1–7 和 [R1-7A 实验 1–5](docs/simulation/unitree-r17a/index.md)。其余实验和真机实战仍在编写中。内容难免有疏漏，欢迎提交 Issue。
 
 ## 项目介绍
 
@@ -55,13 +55,13 @@
 
 [SO-101 实验路线](docs/simulation/index.md#so-101-实验路线) · [实验准备](docs/simulation/setup.md)
 
-### R1-7A · 怎样判断机械臂有没有把马克笔放好？
+### R1-7A · 机器人怎样按指令把蓝笔收进笔盒？
 
 <p align="center">
-  <a href="docs/simulation/unitree-r17a/experiment-01.md"><img src="docs/public/demos/r17a-marker.gif" alt="A 组的蓝笔卡在隔条上，B 组的蓝笔落到盒底" width="560" /></a>
+  <a href="docs/simulation/unitree-r17a/index.md"><img src="docs/public/demos/r17a-overview.gif" alt="机械臂用腕部相机拍摄笔盒和桌面，夹起蓝笔翻转并竖着放进空位" width="560" /></a>
 </p>
 
-两次放笔时，机械臂都松开了夹爪。仔细看，左图（A）中的蓝色笔帽比右图（B）高出一截。为什么评分器只判定 B 组把笔放好了？在实验 1 中，我们会对照两次放笔的执行记录，找出原因。
+“把桌上的蓝笔收进笔盒。”收到这条指令后，机械臂先用腕部相机依次拍下笔盒和桌面，由视觉程序找出空位和桌上的两支笔。大模型根据指令选中蓝笔和一个空位，机械臂随即将蓝笔夹起、翻转，竖着放进笔盒。
 
 [R1-7A 系列首页](docs/simulation/unitree-r17a/index.md) · [实验准备](docs/simulation/unitree-r17a/setup.md)
 
@@ -115,7 +115,7 @@ https://datawhalechina.github.io/agentic-robotics/
 | **收尾 闭环与证据** | | |
 | [第 13 章 闭环：递归自我改进与证据](docs/theory/chapter-13.md) | 选择改进对象、改进记录、人机分工、递归自我改进（RSI）的含义与边界 | ✅ |
 | **动手部分** | | |
-| [仿真实验](docs/simulation/index.md) | [SO-101 叠积木与动态抓取](docs/simulation/index.md)（实验 1–7） · [R1-7A 整理马克笔](docs/simulation/unitree-r17a/index.md)（实验 1–3） | 🚧 |
+| [仿真实验](docs/simulation/index.md) | [SO-101 叠积木与动态抓取](docs/simulation/index.md)（实验 1–7） · [R1-7A 整理马克笔](docs/simulation/unitree-r17a/index.md)（实验 1–5） | 🚧 |
 | [组队学习](team-learning/README.md) | 用 Jupyter Notebook 完成 [SO-101 仿真的六个任务](team-learning/01-harness-so101/README.md) | 🚧 |
 | 真机实战 | 在真机上完成任务并持续改进 | 🚧 |
 

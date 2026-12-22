@@ -24,6 +24,7 @@ Quick, quiet motion you install as source files with the shadcn CLI.</p>
   <a href="https://easeui.dev"><strong>Website</strong></a> &nbsp;·&nbsp;
   <a href="https://easeui.dev/components/motion"><strong>Components</strong></a> &nbsp;·&nbsp;
   <a href="https://easeui.dev/components/agents"><strong>Agents</strong></a> &nbsp;·&nbsp;
+  <a href="https://easeui.dev/components/blocks"><strong>Blocks</strong></a> &nbsp;·&nbsp;
   <a href="https://easeui.dev/playground"><strong>Playground</strong></a> &nbsp;·&nbsp;
   <a href="https://pro.easeui.dev"><strong>easeUI Pro</strong></a>
 </p>
@@ -56,12 +57,16 @@ Most animation libraries make interfaces feel busy. easeUI goes the other way. E
 
 ## What's inside
 
-Two categories, both free and MIT licensed.
+Six categories, all free and MIT licensed.
 
 | Category | What you get |
 | --- | --- |
-| **[Components](https://easeui.dev/components/motion)** | Buttons, inputs and overlays, plus feedback like toasts and alerts. Includes a command palette, OTP input, number ticker, tabs, drawer, stepper, rating, tag input and avatar group. |
-| **[Agents](https://easeui.dev/components/agents)** | Pieces for AI interfaces. A message bubble, streaming text and responses, a reasoning disclosure, loading states, a prompt input, tool approval and a task list. |
+| **[Components](https://easeui.dev/components/motion)** | Buttons, inputs and overlays, plus feedback like toasts and alerts. Includes a command palette, OTP input, number ticker, tabs, drawer, stepper, rating, tag input, avatar group and an action menu. |
+| **[Agents](https://easeui.dev/components/agents)** | Pieces for AI interfaces. A message bubble, streaming text and messages, a reasoning disclosure, loading states and thinking orbs, prompt inputs and composers, a model picker, tool calls and approvals, diff review, voice input, citations and usage meters. |
+| **[Charts & Data](https://easeui.dev/components/charts)** | Bar, donut, gauge and funnel charts, KPI cards, sparklines, an activity heatmap, count up and slot numbers, and a data table. |
+| **[Effects](https://easeui.dev/components/effects)** | Border beams, gooey menus and tabs, brushed metal buttons and badges, text reveals, an elastic tooltip, image compare, hold and like buttons, and logo marquees. |
+| **[Cards](https://easeui.dev/components/cards)** | Balance, profile, invite and folder cards, pricing and testimonial cards, and cards that flip or expand. |
+| **[Blocks](https://easeui.dev/components/blocks)** | Whole sections and screens: heroes, navbars, feature grids, pricing and proof walls, stats, FAQ, CTA, footers, auth, settings, invoices, dashboards, empty and error states, and agent consoles, threads and workspaces. |
 
 Every component page has a live preview, the full source, install steps and an API reference. The site always has the current list, so this file doesn't keep one.
 
@@ -132,17 +137,9 @@ The full guide, including [`llms.txt`](https://easeui.dev/llms.txt), is at [ease
 
 ## easeUI Pro
 
-<a href="https://pro.easeui.dev">
-  <img alt="easeUI Pro AI components morphing from a prompt bar through a streaming reply, tool call, approval, diff, model picker, voice input and usage meter" src=".github/assets/easeui-pro.gif" width="100%" />
-</a>
+Everything that used to be in easeUI Pro is now part of easeUI, free and MIT licensed: the AI components (model picker, streaming message, tool calls, diff review, voice input, usage meters), the charts and KPI cards, the effects and cards, and every page block, from heroes and pricing walls to dashboards, settings, auth and agent consoles. They install with the same shadcn command as everything else.
 
-easeUI is free and stays free. [**easeUI Pro**](https://pro.easeui.dev) is the paid set, built for AI products, with the same motion rules.
-
-- **AI components.** A model picker with real provider logos, streaming messages, tool calls, approval prompts, diff review, voice input and usage meters.
-- **Page blocks.** Heroes, pricing walls, dashboards, settings, auth and agent consoles, wired together and ready to drop in.
-- **Templates.** Whole apps you download and deploy, like an AI chat app and a personal site.
-
-Everything in Pro installs the same way as easeUI, as source files you own. [See the catalog](https://pro.easeui.dev/components).
+[easeUI Pro](https://pro.easeui.dev) is becoming something else: Agent Inbox, coming soon.
 
 ## Develop locally
 

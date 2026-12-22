@@ -110,6 +110,8 @@ flowchart LR
 - **Instant commands.** Scrolling, tabs, zoom, keys, clicks at the pointer, opening apps: no model, no key, no wait.
 - **Your model, or none.** OpenRouter, Gemini, your ChatGPT plan, or every model on your Mac.
 - **Asks before risky steps.** Send, delete, pay and post wait for your yes.
+- **Rules you say once.** "Whenever I open Slack, mute notifications" or "when I say focus, close Twitter": it repeats the rule and keeps it after your yes.
+- **Clap to start.** "When I clap twice, open Notes." It listens for claps only after you ask, on your Mac, and records nothing.
 - **You can always stop it.** ⌃Space or Esc stops it. Move the mouse and you take over.
 
 <p align="center">
@@ -178,7 +180,7 @@ Spacedive lives in the menu bar. The first launch is a short descent from 39,000
   </picture>
 </p>
 
-**Talk: hold ⌃Space** from any app, and let go when you are done. Or press ⇧⌘Space and type. Press ⌃Space again while it works to stop it.
+**Talk: tap ⌃Space** from any app and speak; it notices when you are done and acts, then listens a few seconds for a follow-up. Tap again to stop listening. Or hold ⌃Space and give one request after another: each runs as soon as you finish the sentence, and the next waits its turn. Or press ⇧⌘Space and type. Press ⌃Space while it works to stop it.
 
 **Permissions.** Onboarding opens each page for you and checks every switch the moment it turns on. It never asks twice.
 

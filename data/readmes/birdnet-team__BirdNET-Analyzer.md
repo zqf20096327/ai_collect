@@ -35,7 +35,7 @@ It is made for people who work with large collections of recordings, with or wit
 
 ## What you can do with it
 
-- **Analyze** single recordings or whole folders of wav, flac, mp3, ogg and aiff files. A long analysis can be paused and continued, and the results are written as Raven selection tables, Audacity labels, Kaleidoscope tables, CSV or Parquet files.
+- **Analyze** single recordings or whole folders of wav, flac, mp3, ogg, opus and aiff files and less common formats such as caf, au and w64. A long analysis can be paused and continued, and the results are written as Raven selection tables, Audacity labels, Kaleidoscope tables, CSV or Parquet files.
 - **Limit the species** to the ones you expect, from your own list or from a location and week of the year.
 - **Check the detections**: cut out the detected segments, listen to them, mark them right or wrong and choose a confidence threshold for each species.
 - **Train a custom classifier** for species or sounds BirdNET does not know, from your own labeled recordings.
@@ -53,13 +53,13 @@ The analysis runs on your computer, and recordings and results stay there.
 | Perch v2 | 14,795 | A bioacoustics model by Google, with 5-second segments and scientific names only. |
 
 On the WABAD benchmark, expert-annotated soundscape recordings from 66 sites, BirdNET 3.0 reaches about twice the average precision of BirdNET 2.4 (0.552 and 0.272).
-[What's new in 3.0](https://birdnet-team.github.io/BirdNET-Analyzer/stable/whats-new.html) has the comparison, and the [models page](https://birdnet-team.github.io/BirdNET-Analyzer/stable/models.html) describes each model.
+[What's new](https://birdnet-team.github.io/BirdNET-Analyzer/stable/whats-new.html) has the comparison, and the [models page](https://birdnet-team.github.io/BirdNET-Analyzer/stable/models.html) describes each model.
 
 The model files are on Zenodo: [BirdNET 3.0](https://zenodo.org/records/24362980) and [BirdNET 2.4](https://zenodo.org/records/15050749).
 
 ## Download
 
-Installers and packages are attached to each release on the [releases page](https://github.com/birdnet-team/BirdNET-Analyzer/releases/latest):
+The [download page](https://birdnet-team.github.io/BirdNET-Analyzer/stable/download.html) has the installer or package for each system:
 
 | System | File | Needs |
 | --- | --- | --- |
@@ -114,8 +114,6 @@ Keep only the species expected at a location in one week, with a confidence of 0
 ```bash
 birdnet-analyze /path/to/recordings -o /path/to/results --lat 42.5 --lon -76.45 --week 4 --min_conf 0.5
 ```
-
-With version 3.0.0, a location needs the `birdnet` library below 1.7: `pip install "birdnet<1.7"`.
 
 The same analysis from Python. It starts worker processes, which is why the call belongs under the `__main__` guard:
 

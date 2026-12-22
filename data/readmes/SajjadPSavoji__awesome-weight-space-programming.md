@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-825-blue)
+![Entries](https://img.shields.io/badge/entries-826-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -63,10 +63,10 @@
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (26)
 - [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (28)
 - [🔍 Analyses and Critiques](#-analyses-and-critiques) (69)
-- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (194)
+- [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (195)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (19)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
-  - [Weight surgery and pruning](#weight-surgery-and-pruning) (14)
+  - [Weight surgery and pruning](#weight-surgery-and-pruning) (15)
   - [Fast weights and self-modifying networks](#fast-weights-and-self-modifying-networks) (11)
   - [Neuroevolution and gradient-free weight search](#neuroevolution-and-gradient-free-weight-search) (12)
   - [Hypernetworks and weight generation](#hypernetworks-and-weight-generation) (12)

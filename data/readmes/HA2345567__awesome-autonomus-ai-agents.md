@@ -364,6 +364,7 @@ graph TD
 - **[Zep / Graphiti](https://github.com/getzep/graphiti)** `Apache 2.0` `Temporal Graph` — Temporal knowledge graph engine that dynamically extracts and updates episodic memory for autonomous agents.
 - **[HippoRAG](https://github.com/OSU-NLP-Group/HippoRAG)** `Apache 2.0` `Hippocampal Memory` — Neurobiologically inspired long-term memory indexing framework enabling continuous knowledge integration and multi-hop reasoning.
 - **[Khoj](https://github.com/khoj-ai/khoj)** `AGPL-3.0` `20k Stars` — Open-source personal AI second brain with offline episodic memory, search indexation across documents, and custom agent creation.
+- **[ReMynd](https://remyndai.com)** `Freemium` `macOS` — Local photographic memory for AI agents that captures focused windows and transcribes audio locally, with MCP support for Claude Code and Codex.
 - **[Supermemory](https://github.com/supermemoryai/supermemory)** `MIT` — Open-source build-your-own memory engine for AI agents with document vectorization and temporal search.
 - **[Cognee](https://github.com/topobyte/cognee)** `Apache 2.0` — Memory management and graph-RAG pipeline for LLMs and agents, organizing unstructured context into searchable knowledge graphs.
 - **[VectorShift Memory Engine](https://www.vectorshift.ai/)** `Commercial` — Enterprise memory and knowledge retrieval infrastructure for autonomous multi-step pipelines.
@@ -615,5 +616,4 @@ graph TD
 - **[ha-mcp](https://github.com/homeassistant-ai/ha-mcp)** `MIT` `★8.4k` — Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.
 - **[codex-with-chatgpt](https://github.com/XiaoDuoYa/codex-with-chatgpt)** `MIT` `★7.8k` — ChatGPT thinks. Codex works. Use ChatGPT as the planning brain while keeping the Codex harness.
 - **[chat-ollama](https://github.com/sugarforever/chat-ollama)** `Open Source` `★3.5k` — ChatOllama is an open source agentic app for running AI agents across local and hosted models.
-- **[muse4ai](https://github.com/andrew-babo/muse4ai)** `MIT` `★2.6k` — Muse4AI — open-source desktop app that gives your Muse accounts lasting AI employees identity, memory, skills and lets Claude, ChatGPT, Cursor and other agents brief them over MCP, REST or CLI. Local-first...
-- **[poki](ht
+- **[muse4ai](https://github.com/andrew-babo/muse4ai)** `MIT` `★2.6k` — Muse4AI — open-sour

@@ -95,7 +95,7 @@ https://github.com/sqwishai/ippon.
 - When a model gets your cases wrong, you can fine-tune a Kettei decision model on your own labelled examples at
   [console.sqwish.ai](https://console.sqwish.ai) ([fine-tuning](#fine-tune-kettei-on-your-own-data)).
 - Plugs in to the [Sqwish Labs SDK](https://docs.sqwish.ai/guides/sdks), the decision APIs of TypeSafe, Perplexity and
-  SGLang, Claude Code, Codex, Cursor, Hermes, OpenCode, Pi and MCP.
+  SGLang, OpenAI's structured outputs, Claude Code, Codex, Cursor, Hermes, OpenCode, Pi and MCP.
 - Private and light, because nothing you send leaves your Mac and ippon uses less memory than Ollama and oMLX
   ([memory](#memory)).
 
@@ -160,13 +160,15 @@ Or let your coding agent install it, with the prompt under [Try it with your age
 
 ## Quick start
 
-Run one decision directly from the terminal with no file setup:
+Ask about a text directly from the terminal, with no request file. Each `--ask` is a yes or no question, unless
+`--choice` options or `--level` steps follow it. The text can also be a file, or `-` to read it from stdin.
 
 ```sh
-ippon decide kettei-core:q8 '{"state":"Charged twice, please refund.","questions":{"refund":{"type":"noul","instructions":"Is the customer asking for a refund?"}}}'
+ippon decide kettei-core:q8 "Charged twice, please refund." --ask "Is the customer asking for a refund?"
+ippon decide kettei-core:q8 ticket.txt --ask "Which team should help?" --choice billing --choice technical
 ```
 
-To ask several questions in one read, save a `request.json` file and run `ippon decide kettei-core:q8 request.json`:
+To use the same questions again, save them in a `request.json` file and run `ippon decide kettei-core:q8 request.json`.
 
 ```json
 {
@@ -187,8 +189,11 @@ To ask several questions in one read, save a `request.json` file and run `ippon 
 </p>
 
 A `noul` question asks yes or no, and its answer is the probability of yes. A `choice` answer gives each option's
-probability, and a `score` answer places the message on your scale. Add `--json` to get the whole response. Add
-`:q8` after a model's name to run it at 8-bit in about half the memory.
+probability, and a `score` answer places the message on your scale. Liquid's d1-2B and d1-Omni-2B also answer
+[typed questions](src/ippon/skills/ippon/references/requests.md#typed-questions), which read a name, an amount or a
+date from the state and give where it is, estimate a number with an 80% interval, pick each option that applies, and
+find things in an image. Add `--json` to get the whole response.
+Add `:q8` after a model's name to run it at 8-bit in about half the memory.
 
 To ask from Python, in your own process, load the model with `ippon.Decider`:
 
@@ -285,10 +290,11 @@ and other MCP hosts.
 Add an image, an audio clip or a video to a request and ask about it as you would about text. ippon
 prepares each input just as the model's own code does. [examples/multimodal.py](examples/multimodal.py) asks
 Liquid's d1-2B about a photo, a document image and a short video by file path. Most models read media ahead of the text,
-as their creators' code does, and elephant-1, joey-1 and Torchcast read each where its `<image:N>` tag sits. From the command
-line, `ippon decide MODEL request.json --image photo.jpg` (or `--video`, `--audio`) adds files to a request; MCP tools
-accept local file paths directly too. A request to `ippon serve` carries them in its own `images`, `audio` and
-`videos` fields, each a list of base64 strings or data: URIs, beside the `state` and not inside it.
+as their creators' code does. elephant-1 and joey-1 read each image where its `<image:N>` tag sits, and Torchcast reads
+each where an `<image>` mark sits. From the command line, `ippon decide MODEL request.json --image photo.jpg` (or
+`--video`, `--audio`) adds files to a request, and MCP tools accept local file paths directly too. A request to
+`ippon serve` carries them in its own `images`, `audio` and `videos` fields, each a list of base64 strings or data:
+URIs, beside the `state` and not inside it.
 
 ```python
 from ippon import Choice, Decider
@@ -330,6 +336,9 @@ request. ippon also serves these other decision APIs.
   give it the server's address with no `/v1` (`base_url="http://127.0.0.1:8000"`).
 - [Perplexity's Decisions API](https://docs.perplexity.ai/docs/decisions/quickstart) and
   [SGLang](https://docs.sglang.io/docs/supported-models/decision_models) at `POST /v1/decisions`.
+- OpenAI's structured outputs at `POST /v1/chat/completions` and `POST /v1/responses`. Give the OpenAI SDK the
+  server's address with `/v1` (`base_url="http://127.0.0.1:8000/v1"`), and its `parse` fills a Pydantic model whose
+  fields are booleans, enums, or integers with a minimum and a maximum. Each field's description is its question.
 - llama.cpp's model list at `GET /models`, so Pi's built-in llama.cpp provider finds ippon's models, and its `/llama`
   command loads and unloads them. Pi, OpenCode and Hermes plugins can ask them [from their own scripts and plugins](docs/agents.md#agents-that-call-decision-models-themselves).
 
@@ -354,6 +363,9 @@ per gigabyte of memory (highest value per GB first; models without a public boar
 downloads the build that `ippon pull --list` marks with a star. Add `:q8` after any name to run it at 8-bit
 (`kettei-core:q8`). If the creator publishes a verified 8-bit build, `:q8` takes that build (`d1-2b:q8` is Liquid's
 own Q8_0 file). If you already have a model, give its folder, its GGUF file or `ollama://TAG` in place of the name.
+Every model answers yes or no, choice and score questions. d1-2B and d1-Omni-2B also answer
+[typed questions](src/ippon/skills/ippon/references/requests.md#typed-questions), such as a date read from the state
+or a box around a thing in an image.
 
 **Text**
 
@@ -381,7 +393,6 @@ own Q8_0 file). If you already have a model, give its folder, its GGUF file or `
 | [H2O-Lightning-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | H2O.ai | 4B | `h2o` | 9.3 GB | Apache-2.0 |
 | [pplx-decider flash v1.3](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) | Perplexity | 4B | `pplx-flash` | 9.1 GB | Apache-2.0 |
 | [Torchcast Decision 4B](https://huggingface.co/torchcast-ai/torchcast-decision-4b) | Torchcast AI | 4B | `torchcast` | 10.4 GB | Apache-2.0 |
-| [Clef-Flash 9B](https://huggingface.co/Cloudflare/clef-flash) | Cloudflare | 9B | `clef-flash` | 10.7 GB, MLX 8-bit | Apache-2.0 |
 | [elephant-1](https://huggingface.co/baselabs/elephant-1) | Base Labs | 9B | `elephant` | 18.8 GB | MIT |
 
 **Text, images and video**
@@ -392,6 +403,7 @@ own Q8_0 file). If you already have a model, give its folder, its GGUF file or `
 | [d3.1-nano](https://huggingface.co/vllm-sr/d3.1-nano) | vllm-sr | 2B | `d3.1-nano` | 4.4 GB | Apache-2.0 |
 | [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | vllm-sr | 4B | `d3-mini` | 9.1 GB | Apache-2.0 |
 | [d3-flash](https://huggingface.co/vllm-sr/d3-flash) | vllm-sr | 9B | `d3-flash` | 16.8 GB | Apache-2.0 |
+| [Clef-Flash 9B](https://huggingface.co/Cloudflare/clef-flash) | Cloudflare | 9B | `clef-flash` | 10.7 GB, MLX 8-bit | Apache-2.0 |
 
 **Text, images, video and audio**
 
@@ -732,7 +744,7 @@ Ollama's bar averages its highest memory on each build it shares with ippon, ove
 ## Documentation
 
 - [Examples](examples/) - a quick start, an agent loop that re-sends its conversation, a client of `ippon serve`
-  over HTTP, and images, audio and video in one script.
+  over HTTP, and images and a video in one script.
 - [Choosing and evaluating](docs/evaluating.md) - pick a model and measure it on your own examples.
 - [Models](docs/models.md) - every build, what it reads and what was checked of it.
 - [Agents](docs/agents.md) - MCP, the shared server and the errors an agent can get.

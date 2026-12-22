@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxocore` |
 | Registry | [r-universe](https://axisvela.r-universe.dev/praxocore) |
 | Install | `install.packages("praxocore", repos = "https://axisvela.r-universe.dev")` |
-| Current version | `0.21.0` |
+| Current version | `0.23.0` |
 | Registry publication | published |
-| Publication status | published 0.18.0 on r-universe; source tag r/v0.21.0; portable configuration; CRAN not published |
-| Canonical source tag | [`r/v0.21.0`](https://github.com/axisvela/praxo-core/tree/r/v0.21.0) |
+| Publication status | published 0.18.0 on r-universe; source tag r/v0.23.0; portable configuration; CRAN not published |
+| Canonical source tag | [`r/v0.23.0`](https://github.com/axisvela/praxo-core/tree/r/v0.23.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/r/ |
@@ -54,7 +54,7 @@ See the [full R README](language/r/README.md) for complete installation, build, 
 | Gemini model | native (transport seam) | `gemini`; caller may supply `transport`; SSE streaming |
 | MCP client | native (transport seam) | `mcp_client`; base R needs caller-supplied transport for stdio |
 | Harmovela sink | native | `harmovela_sink` |
-| OpenTelemetry sink | native (transport seam) | `otel_sink`; caller supplies OTLP/HTTP transport |
+| OpenTelemetry sink | native (transport seam) | `otel_sink` and `otel_metrics_record_failure`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native (synchronous seam) | `subagent_run`; no asynchronous manager |
 | Retriever | native | `document`, `func_retriever`, `retriever_retrieve` |
 

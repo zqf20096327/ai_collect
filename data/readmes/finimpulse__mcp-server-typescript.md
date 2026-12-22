@@ -117,6 +117,22 @@ In the ChatGPT web app go to **Plugins → Add → Add custom MCP server** and e
 - Connection: Server URL, `https://mcp.finimpulse.com/mcp`
 - Authentication: OAuth
 
+#### Gemini CLI
+
+Install the extension from this repository. The first call opens a browser window for OAuth:
+
+```bash
+gemini extensions install https://github.com/finimpulse/mcp-server-typescript
+```
+
+If the browser does not open, run `/mcp auth finimpulse` inside Gemini CLI.
+
+#### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/finimpulse/mcp-server-typescript
+```
+
 #### Devin Desktop (Windsurf) / Cline / other Streamable-HTTP clients
 
 Any MCP client that supports the Streamable HTTP transport can use the URL directly:

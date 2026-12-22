@@ -20,11 +20,11 @@ or sign in with your existing ChatGPT or Claude subscription.
 ## Highlights
 
 - **Sub-agents you can talk to** — while sub-agents run, the operator, coordinator, and agents share a transient chat room: from the terminal, message the coordinator or broadcast to all agents with `@coordinator` / `@all`, or reach a specific agent by its handle. An agent that is already working answers right away through the chat and then resumes its current work. See [agents.md](Docs/agents.md).
-- **Capability-based routing** — each profile's model bindings carry a capability (1–10) and every task a complexity (1–10); the coordinator steers each task to the lowest-capability binding that still meets it. A sub-agent can only run on its profile's authorized bindings, and a session `/models` override never widens that. `binding-presets.json` applies a provider's bindings to every profile in one step. See [bindings.md](Docs/bindings.md).
+- **Capability-based routing** — each profile's model bindings carry a capability (1–10) and every task a complexity (1–10); the coordinator steers each task to the lowest-capability binding that still meets it. A sub-agent can only run on its profile's authorized bindings, and a session `/models` override never widens that. Setup can assign every profile's bindings, capability, and thinking from the public Arena agent leaderboard in one step. See [bindings.md](Docs/bindings.md) and [Bindings From The Arena Ranking](Docs/bindings.md#bindings-from-the-arena-ranking).
 - **Tools built on request** — the Builder generates a real Swift package (a Dynamic Swift Feature) as a durable tool; it runs out of process and uses the same contracts as bundled tools. Skills are selectable per session and installable from GitHub or a local folder. See [builder.md](Docs/builder.md).
 - **Full control over what the model can do** — granular `/tools` selection (filesystem, shell, Git, search, memory, sub-agents, Xcode, Figma, features), with change tracking and `/undo` as a safety net.
 - **Agentic workflows** — dependency-aware task graph with `/plan`, `/goal`, and `/review`; `/plan save` and `/plan load` hand plans between sessions of the same project. Incomplete task graphs are detected per project at startup and shown in a scrollable picker, so you can resume the selected graph or remove obsolete work.
-- **Durable project memory** — workspace-scoped facts are recalled automatically without bloating conversation history; default retrieval stays local with BM25, and optional embeddings (a remote endpoint, or llama.cpp on your machine) add semantic ranking. `/memory` browses the entries of the current agent.
+- **Durable project memory** — workspace-scoped facts are recalled automatically without bloating conversation history; default retrieval stays local with BM25, and optional embeddings add semantic ranking. `/memory` browses the entries of the current agent.
 - **ACP native** — connects over stdio to compatible clients, including **Xcode 27**, as a native coding agent.
 - **Provider-agnostic** — any OpenAI-compatible endpoint (OpenRouter, local servers, any `/v1` API), or a browser sign-in with your ChatGPT or Claude subscription.
 - **One native binary** — a single compiled binary with no interpreter or Node event loop, suitable for constrained ARM boards. It runs on macOS, Linux, and Windows (via WSL); inference always stays on the configured provider, whether cloud, subscription, or local.
@@ -69,7 +69,7 @@ ZenCODE supports several ways to run the model, all selected with `zen --setup`:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install.sh" \
-  | bash -s -- --ref v10.1.1
+  | bash -s -- --ref v10.2.0
 ```
 
 `--ref` pins the source checkout to the release tag. Replace it with the latest
@@ -93,7 +93,7 @@ requirements; confirm the selected compiler with `swift --version`.
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install-linux.sh" \
-  | bash -s -- --ref v10.1.1
+  | bash -s -- --ref v10.2.0
 ```
 
 For a development build from the moving `main` branch:
@@ -141,6 +141,10 @@ provider (see [Providers](#providers)) in the interactive setup:
 zen --setup
 ```
 
+When no model is configured, `zen --setup` offers Quick setup first, which
+configures one provider and its models; add more later from **Providers and
+models** (see [First Setup](Docs/zen.md#first-setup)).
+
 Then start the agent with `zen`. To reconfigure ZenCODE later, leave the chat
 and run `zen --setup` again.
 
@@ -178,13 +182,13 @@ swift build -c release --product zen
 /tools       Select tool groups (`/tools logs` browses this session's recent tool calls, kept in memory)
 /skills      Select, install, or uninstall prompt skills (`/skills uninstall`)
 /sessions    Manage sessions and checkpoint trees
-/memory      Browse the project memory of the current agent (`/memory context` shows the memory block of the last prompt)
+/memory      Browse the project memory of the current agent (`/memory verify [id]` checks its entries read-only against the checkout; `/memory context` shows the memory block of the last prompt)
 /attach      Attach image or video files to the next prompt
 /open        Open a referenced file, URL, or attachment
 /artifacts   Browse the files changed in the session and their diffs
 /changes     Review the latest tracked file changes
 /stats       Show response times and token usage by date, provider, and model
-/undo        Revert the latest tracked agent changes
+/undo        Revert the latest tracked agent changes, or those of a file, a turn, or a delegated task
 /tasks       Inspect, retry, cancel, or clear the session task graph
 /plan        Create, save, load, approve, inspect, or clear a delegated session plan
 /goal        Work until complete or genuinely blocked; delegate when useful

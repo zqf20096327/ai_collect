@@ -119,11 +119,11 @@ python translate.py -i book.epub -sl English -tl Chinese
 
 # With OpenRouter
 python translate.py -i book.txt --provider openrouter \
-    --openrouter_api_key YOUR_KEY -m anthropic/claude-sonnet-4 -tl French
+    --openrouter_api_key YOUR_KEY -m anthropic/claude-sonnet-5.5 -tl French
 
 # With OpenAI
 python translate.py -i book.txt --provider openai \
-    --openai_api_key YOUR_KEY -m gpt-4o -tl French
+    --openai_api_key YOUR_KEY -m gpt-6-luna -tl French
 
 # With Gemini
 python translate.py -i book.txt --provider gemini \
@@ -139,7 +139,7 @@ python translate.py -i book.txt --provider deepseek \
 
 # With Poe
 python translate.py -i book.txt --provider poe \
-    --poe_api_key YOUR_KEY -m Claude-Sonnet-4 -tl French
+    --poe_api_key YOUR_KEY -m claude-sonnet-5.5 -tl French
 
 # With NVIDIA NIM
 python translate.py -i book.txt --provider nim \
@@ -220,6 +220,9 @@ See [docs/DOCKER.md](docs/DOCKER.md) for more options.
 ### Using the web UI from several devices
 
 One server is one shared workspace - there are no user accounts, so every browser pointed at it sees the same state. A running job's progress panel, paused/interrupted jobs, the completed translation history, and the files in `translated_files/` are all shared: another device picks them up live (within a second or two) or on page load. A small set of preferences - source/target language, TTS, text cleanup, bilingual mode, plain-text mode, and the selected custom instruction - is synced too: the server wins at page load, the last change wins after that, and a tab that is already open picks up changes made elsewhere on its next reload.
+
+> [!WARNING]
+> **Anyone who can open the web UI has full control of it.** There is no password. With the default `HOST=127.0.0.1` only your own computer can connect. With `HOST=0.0.0.0` or Docker, every device that can reach the port can start jobs, spend the credit of your API keys, change the settings, and read or delete the translated files. Use that mode on a network you trust, and never forward the port to the Internet without a reverse proxy that asks for a login.
 
 A running translation belongs to the server, not to the tab: closing or reloading the page (or a phone unloading the browser in the background) does not stop it, and the next page load picks it up again. Use the Interrupt button to stop a job on purpose.
 

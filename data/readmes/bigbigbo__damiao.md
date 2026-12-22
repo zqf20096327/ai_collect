@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="packages/web/public/damiao-scenes/idle.gif" alt="Damiao desk companion" width="220" />
+<img src="apps/web/public/damiao-scenes/idle.gif" alt="Damiao desk companion" width="220" />
 
 # Damiao
 
@@ -37,6 +37,8 @@ Damiao centers around **one continuous main timeline** that holds your active co
 A helpful teammate doesn't sit completely silent until you remember to ping them.
 
 Damiao tracks your open loops, runs scheduled check-ins, and watches what matters in the background. When something actually changes, gets unblocked, or genuinely needs a decision, it taps you on the shoulder — instead of waiting for you to ask the same status question five times a day.
+
+New signals and periodic reviews use the same model, tools, connectors, and skills as the main conversation, in a separate session. Set preferences in `~/.damiao/memory/PROACTIVE_PREFERENCES.md`. Under `## Pause and volume`, `- Pause: all` (optionally `until YYYY-MM-DD`), `- Max: 2 per day`, and `- Max: 5 per week` apply to unsolicited updates, not reminders you scheduled. An explicit Markdown daily limit (0–100) overrides the app limit and counts from local midnight. Without it, the app limit counts from 04:00 local time. Weekly limits use the last seven days.
 
 ### 3. Connectors + awareness: moving from *human-in-the-loop* to *human-on-the-loop*
 
@@ -99,7 +101,7 @@ All personal state, memory, and settings live locally in **`~/.damiao/`** (never
 ## Acknowledgements
 
 - **Special thanks to Muse** — for the constant inspiration, sharp thinking, and guidance that shaped so many of the ideas behind Damiao.
-- Built on the shoulders of great open-source projects, especially [Pi](https://github.com/earendil-works/pi) and [Herdr](https://github.com/herdrdev/herdr) (whose upstream license is preserved in [`packages/daemon/assets/herdr/LICENSE`](packages/daemon/assets/herdr/LICENSE)).
+- Built on the shoulders of great open-source projects, especially [Pi](https://github.com/earendil-works/pi) and [Herdr](https://github.com/herdrdev/herdr) (whose upstream license is preserved in [`apps/daemon/assets/herdr/LICENSE`](apps/daemon/assets/herdr/LICENSE)).
 
 ## License
 

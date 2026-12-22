@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo_core` |
 | Registry | [pub.dev](https://pub.dev/packages/praxo_core) |
 | Install | `dart pub add praxo_core` |
-| Current version | `0.16.0` |
+| Current version | `0.18.0` |
 | Registry publication | published |
-| Publication status | published 0.12.2; source tag dart/v0.16.0 |
-| Canonical source tag | [`dart/v0.16.0`](https://github.com/axisvela/praxo-core/tree/dart/v0.16.0) |
+| Publication status | published 0.12.2; source tag dart/v0.18.0 |
+| Canonical source tag | [`dart/v0.18.0`](https://github.com/axisvela/praxo-core/tree/dart/v0.18.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/dart/ |
@@ -51,7 +51,7 @@ See the [full Dart README](language/dart/README.md) for complete installation, b
 | Gemini model | native | `GeminiModel`; `generateStream` reassembles Gemini SSE |
 | MCP client | native | `McpClient`; stdio, plus `McpStreamableHttpTransport` for Streamable HTTP 2025-03-26 |
 | Harmovela sink | native | `HarmovelaSink` |
-| OpenTelemetry sink | native (transport seam) | `OtelSink`; caller supplies `OtelTransport` |
+| OpenTelemetry sink | native (transport seam) | `OtelSink` and `OtelMetrics`; caller supplies `OtelTransport` |
 | Subagent delegation | native (synchronous seam) | `SubagentManager.run`; no asynchronous manager |
 | Retriever | native | `Document`, `FuncRetriever`, `retrieveDocuments` |
 

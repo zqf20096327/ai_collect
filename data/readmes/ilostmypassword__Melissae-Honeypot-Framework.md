@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.9-brightgreen?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-2.10-brightgreen?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
@@ -37,6 +37,7 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 
 - **Manager / sensor fleet** : Deploy lightweight sensors anywhere, manage them from a single hive.
 - **Zero-trust by default** : Every sensor talks to the manager over mTLS (ECDSA P-384), enrolled with one-time tokens.
+- **Unique decoys** : Each sensor draws its own accounts, hostname, web page and FTP ports, so no two sensors share a fingerprint.
 - **Rule-based scoring** : 18 YAML detection rules rate each IP from 0 to 100 (benign · suspicious · malicious).
 - **Campaign clustering** : Links IPs that share a payload host, a shell script, a toolkit fingerprint or a credential dictionary into campaigns, explains why they are linked, and raises the score of an IP whose campaign already counts a malicious member.
 - **Inspektor AI** : Optional threat analyst on Amazon Bedrock + LangChain; chat with your hive, export PDF briefings, browse the skills it follows. Enabled at install or later with the `inspektor` manager command, using a Bedrock API key.
@@ -132,7 +133,7 @@ Most honeypots give you a wall of logs. **Melissae gives you a fleet of decoys, 
 |---|---|---|---|
 | `http` | 80 | Nginx reverse proxy in front of two Apache sites | Scanners, path probing |
 | `ssh` | 22 | OpenSSH, isolated shell | Brute force, logins, commands, post-compromise |
-| `ftp` | 21 | vsftpd | Brute force, anonymous access, uploads |
+| `ftp` | 21 + passive range | vsftpd | Brute force, anonymous access, uploads |
 | `telnet` | 23 | Telnet login, isolated shell | Brute force, logins, commands, post-compromise |
 | `modbus` | 502 | Modbus/TCP PLC | Register and coil writes |
 | `mqtt` | 1883 | MQTT broker | Subscriptions, publishes |
@@ -175,9 +176,6 @@ sensor:? [0 active] > install https://<manager-ip>:8443 <token> <pin>
 sensor:my-sensor [0 active] > enable <module>
 sensor:my-sensor [0 active] > start
 ```
-
-> [!NOTE]
-> Copy the `install` line printed by `enroll` on the manager: `<pin>` (`sha256//…`) is the fingerprint of the manager's public key, checked before the sensor trusts anything it receives. The SSH, Telnet and CVE honeypots run on an isolated network and cannot open outbound connections (`firewall status`).
 
 ### 3. Open the dashboard
 

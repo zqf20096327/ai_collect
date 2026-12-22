@@ -335,8 +335,10 @@ All first-party numbers come from one Beelink GTR9 Pro with 128GB; community row
 
 **Maintenance update: November 8, 2026.** Model choices by RAM and task, corrected setup evidence, selected release and issue states, 192GB order phases and service details: [MAINTENANCE_REVIEW_2026-11-08.md](MAINTENANCE_REVIEW_2026-11-08.md). The [November 9 broad evidence review](ACTIVE_EVIDENCE_REVIEW_2026-11-09.md) follows this scoped update; historical measurements keep their original dates.
 
-**Current evidence state, November 29, 2026.** The
-[active-evidence review](ACTIVE_EVIDENCE_REVIEW_2026-11-29.md) describes current
+**December 21, 2026.** [Fail-Safe’s Qwen4 comparisons](QWEN4_CROSS_CHECKS.md) cover time to first text, long prompts and generation speed. The [evidence review](ACTIVE_EVIDENCE_REVIEW_2026-12-21.md) lists the sources checked and the limits of each result.
+
+**November 29, 2026.** The
+[previous review](ACTIVE_EVIDENCE_REVIEW_2026-11-29.md) describes the earlier
 setup scope, model artifacts, benchmarks, buyer guidance and remaining source
 gaps. Qwen3.8 27B is measured through the official Ollama route, labelled as
 Ollama-default MTP drafting. The September 26 Ollama 0.32.15 control retains its measured
@@ -808,7 +810,4 @@ a global HSA architecture override.
 | Ollama Vulkan RADV (b8298) | ~457 (via API) | 47.4 | Ollama adds overhead |
 | llama-bench RADV (b8298) | 868 | 52.06 | Eliminating Ollama helps |
 | llama-bench RADV **(b8460)** | **1080** | **64.85** | **Updating llama.cpp = +25%** |
-| ROCm HIP (b8301, HSA fix) | 1059 | 47.87 | Old build, unfair comparison |
-| ROCm HIP **(b8460, HSA fix)** | **1047** | **54.67** | **ROCm got +14% tg from same update** |
-
-> The early Qwen3.5 pair showed a substantial build-to-build gain. That observation supports checkin
+| ROCm HIP (b8301, HSA fix) | 1059 | 47.87 |

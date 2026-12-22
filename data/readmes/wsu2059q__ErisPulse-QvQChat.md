@@ -1,45 +1,32 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ErisPulse/ErisPulse/main/.github/assets/ErisPulseLogo.png" width="180" alt="ErisPulse-QvQChat" />
+[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
+
+<img src="https://raw.githubusercontent.com/ErisPulse/ErisPulse/main/.github/assets/ErisPulseLogo.png" width="120" alt="ErisPulse" />
 
 # ErisPulse-QvQChat
 
-**给 bot 装个 AI 智能体 —— 自然语言聊天 / 工具循环 / 代码执行 / 长期记忆 / 定时任务。**
+ErisPulse 的智能体模块：对话、扩展工具、记忆、后台任务与运行观测。
 
-<p>
-  <a href="https://pypi.org/project/ErisPulse-QvQChat/"><img src="https://img.shields.io/pypi/v/ErisPulse-QvQChat?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI"></a>
-  <a href="https://pypi.org/project/ErisPulse-QvQChat/"><img src="https://img.shields.io/badge/Python-3.10+-FFD43B?style=for-the-badge&logo=python&logoColor=blue" alt="Python"></a>
-  <a href="https://github.com/wsu2059q/ErisPulse-QvQChat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/wsu2059q/ErisPulse-QvQChat/ci.yml?style=for-the-badge&label=CI" alt="CI"></a>
-  <a href="https://github.com/wsu2059q/ErisPulse-QvQChat/pkgs/container/erispulse-qvqchat"><img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"></a>
-  <a href="https://github.com/ErisPulse/ErisPulse"><img src="https://img.shields.io/badge/Powered_by-ErisPulse-FF6B9D?style=for-the-badge&logo=bookstack&logoColor=white" alt="ErisPulse"></a>
-</p>
+[![PyPI](https://img.shields.io/pypi/v/ErisPulse-QvQChat)](https://pypi.org/project/ErisPulse-QvQChat/) [![Python](https://img.shields.io/badge/Python-3.11%2B-FFD43B)](pyproject.toml) [![CI](https://img.shields.io/github/actions/workflow/status/wsu2059q/ErisPulse-QvQChat/ci.yml)](https://github.com/wsu2059q/ErisPulse-QvQChat/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 </div>
 
----
+## 工作原理
 
-## 界面
+消息经触发与权限检查后，模型结合会话上下文选择工具；工具由 ErisPulse 模块和扩展提供。通知与请求按配置入箱或触发处理，回复和记忆由同一套运行服务管理。
 
-在线演示（内置模拟数据）：[qvqdemo.erisdev.com](https://qvqdemo.erisdev.com)
+长任务可派发给独立会话的子智能体，结果回报原会话。控制台提供运行关系、执行时间线、用量、审计和数据备份；上下文共享与低 token 行为可以单独配置。
 
-<img src=".github/assets/chat.png" width="860" alt="对话" />
-
-<img src=".github/assets/overview.png" width="49%" alt="概览" /> <img src=".github/assets/models.png" width="49%" alt="模型池" />
-
-<img src=".github/assets/tools.png" width="49%" alt="工具" /> <img src=".github/assets/audit.png" width="49%" alt="审计" />
-
-## 简介
-
-ErisPulse 的智能体模块：装上之后 bot 就是个带工具的 AI。桌面与移动端同一套面板（对话 / 模型池 / 人格 / 知识库 / 技能 / 定时任务 / 触发器 / 用量 / 审计 / 存储等 20 页），并提供 OpenAI 兼容端点 `GET /v1/models` 与 `POST /v1/chat/completions`（含流式）。
-
-生态模块声明 ErisPulse 的 service 即自动注册为智能体工具。例如 [MyServer](https://github.com/wsu2059q/ErisPulse-MyServer) 开放服务器管理功能后，聊天里即可查状态、跑命令、收告警：
-
-<img src=".github/assets/fleet-demo.png" width="620" alt="AI 查状态" />
+```text
+消息 / 请求 -> 触发与权限 -> 上下文 -> 模型与工具 -> 回复与记忆
+                                      |
+                                      +-> 子任务 -> 回报原会话
+```
 
 ## 安装
 
-要求 Python 3.10+、ErisPulse >= 2.8.0，以及至少一个平台适配器。
+需要 Python 3.11+、ErisPulse 2.8.0+，以及一个平台适配器和 OpenAI 兼容模型。
 
 ```bash
 epsdk install ErisPulse-QvQChat
@@ -47,109 +34,35 @@ epsdk install ErisPulse-QvQChat
 pip install ErisPulse-QvQChat
 ```
 
-Docker：
+## 使用
 
-```bash
-docker run -d --name qvqchat -p 8000:8000 --restart unless-stopped ghcr.io/wsu2059q/erispulse-qvqchat:latest
-```
-
-## 快速开始
-
-1. 安装模块与一个适配器，例如 `epsdk install ErisPulse-OneBotAdapter`。
-2. 打开网页控制台，在模型池页添加一个 OpenAI 兼容模型（名称、Base URL、API Key、模型名）。
-3. 配置管理员（聊天侧的管理员权限来源）：
+1. 从 Dashboard 进入 QvQChat，或访问 `/QvQChat/view`；独立运行时访问令牌由启动日志提供。
+2. 在模型池添加提供商、API Key 和模型，配置人格与工具权限。
+3. 配置聊天侧管理员：
 
 ```toml
 [QvQChat]
-admins = ["123456"]   # 你在聊天平台上的用户 id
+admins = ["123456"]
 ```
 
-4. 访问 `http://<host>:8000/QvQChat/view`，或从 Dashboard 侧边栏进入。装有 Dashboard 时复用其登录令牌；独立运行时访问令牌会打印在启动日志中，也可自行配置。
-5. 私聊机器人，或在群里 @ 它。
+4. 私聊机器人或在群里 @ 它；`/qvq` 查看命令，控制台管理任务和会话。
 
-## 命令
+私聊资料默认不进入群聊回复。共享来源、账户边界和长期记忆写入可在会话设置中调整；低 token 页面显示实际启用的行为，而不只提供总开关。
 
-主命令为 `/qvq`，按分组组织；发送 `/qvq` 打开命令中心。旧扁平子命令已移除。
+## 界面
 
-| 命令 | 权限 | 作用 |
-|---|---|---|
-| `/qvq` · `/qvq help [分组\|命令]` | 所有人 | 命令中心 / 查看帮助 |
-| `/qvq session status` · `/qvq session rewind [n]` | 所有人 | 会话概况 / 回溯消息 |
-| `/qvq persona` | 所有人 | 查看当前人格与可用人格 |
-| `/qvq persona set <id>` · `/qvq persona start` | 管理员 | 切换人格 / 重发开场白 |
-| `/qvq memory` | 所有人 | 查看记忆与画像 |
-| `/qvq memory clear profile\|facts confirm` | 主人 | 清空画像 / 事实 |
-| `/qvq memory clear chat confirm` | 管理员 | 清空本会话记忆 |
-| `/qvq todo` · `/qvq todo done <id>` | 所有人 | 查看待办 / 完成待办 |
-| `/qvq todo clear confirm` | 主人 | 清空待办 |
-| `/qvq usage` | 所有人 | 今日用量卡片 |
-| `/qvq task [all]` | 所有人 | 查看定时任务 |
-| `/qvq task run <id>` | 管理员 | 立即执行任务 |
-| `/qvq trigger` · `/qvq trigger set <模式>` | 所有人 / 管理员 | 查看 / 设置触发规则 |
-| `/qvq listen on\|off` | 管理员 | 本会话是否参与旁听 |
-| `/qvq policy [priority\|lowtoken\|budget]` | 所有人 / 管理员 | 查看 / 设置资源策略 |
-| `/qvq handover start\|status\|off` | 管理员 | 会话让渡 |
-| `/qvq session reset\|compact\|takeover\|release\|mute\|unmute` | 管理员 | 会话重置 / 压缩 / 接管 / 释放 / 屏蔽 |
-| `/qvq status` · `/qvq whoami` · `/qvq quota` | 所有人 | 运行状态 / 身份 / 配额 |
-| `/qvq health` · `/qvq jobs` · `/qvq jobs cancel <key>` | 管理员 | 健康检查 / 后台任务 |
+[在线演示（模拟数据）](https://qvqdemo.erisdev.com)
 
-## 能力
+<img src=".github/assets/chat.png" width="860" alt="对话" />
 
-- **工具循环**：消息收发、平台 API、文件、命令与 Python 执行、长期记忆、知识库、定时任务、人格。多步任务派发给独立会话的子智能体；长任务后台执行并自动回报，回报插回原会话消化。
-- **限额**：全局日上限、用户日配额、会话日限额（含全局默认值）、单回合输入 token 上限、输出 token 上限；超限拒绝并提示，管理员豁免。
-- **模型池**：任意 OpenAI 兼容接口，按提供商组织，支持故障转移、能力匹配、视觉代述、成本估算与用量记录。可临时停用某家提供商或某个模型。
-- **上下文**：长会话自动压缩为摘要并抽取事实；可手动压缩、回溯。
-- **群聊**：触发规则、唤醒前缀、分段回复、合并转发、引用回复；人格可按群、按成员绑定。
-- **记忆**：会话级长期记忆与跨会话用户画像；知识库支持关键词触发与语义检索（配置 embedding 后）。
-- **定时任务**：自然语言创建，支持 cron / at / in / every 四种格式，执行记录可查。
-- **扩展**：任何 ErisPulse 模块声明的服务都会成为智能体的工具，装上即生效。
-- **多账户**：平台的多个 bot 账户可独立隔离会话。
-- **低token模式**：全局开关或会话级叠加，也可超限自动进入；系统提示与历史轻量化、辅助调用走便宜链路。
+<img src=".github/assets/overview.png" width="860" alt="概览" />
 
-## 扩展
+## 扩展与资料
 
-模块在 `get_meta()` 里声明 `services`，每个服务自动成为工具：
+ErisPulse 模块可声明服务、人格、知识或技能贡献，按权限接入智能体；MCP 服务器也可提供工具。
 
-```python
-from ErisPulse.Core.Bases import BaseModule, ModuleMeta
+- [安装说明](INSTALL.md)
+- [架构](ARCHITECTURE.md) · [扩展开发](docs/extensions.md) · [变更记录](CHANGELOG.md)
+- 配套模块：[QvQStalker](https://github.com/wsu2059q/ErisPulse-QvQStalker) · [QvQMemes](https://github.com/wsu2059q/ErisPulse-QvQMemes)
 
-class Main(BaseModule):
-    @staticmethod
-    def get_meta() -> ModuleMeta:
-        return ModuleMeta(name="Draw", services=[
-            {"name": "draw", "description": "根据描述生成图片，返回图片 URL"},
-        ])
-
-    async def draw(self, prompt: str, size: str = "1024x1024"):
-        return {"image_url": "https://..."}
-```
-
-可选约定服务：`qvq_personas()` 提供人格预设，`qvq_schemas()` 提供参数 Schema，`qvq_settings()` 声明配置项（渲染到设置页），`qvq_access()` 声明服务访问级别。模块也可订阅 `qvq.message`、`qvq.replied`、`qvq.observe` 等生命周期事件。
-
-## 配套插件
-
-- [ErisPulse-QvQStalker](https://github.com/wsu2059q/ErisPulse-QvQStalker)：群聊旁听与参与决策，自行判断何时插话。
-- [ErisPulse-QvQMemes](https://github.com/wsu2059q/ErisPulse-QvQMemes)：表情包库，自动收录打标，按语义挑选发送。
-
-## 配置
-
-全部配置位于 `QvQChat` 节，可在 Dashboard 设置页按分组修改，每项均有说明。
-
-## 开发
-
-```bash
-git clone https://github.com/wsu2059q/ErisPulse-QvQChat
-cd ErisPulse-QvQChat
-pip install -e .[test]
-pytest
-```
-
-变更记录见 [CHANGELOG.md](CHANGELOG.md)，内部结构见 [ARCHITECTURE.md](ARCHITECTURE.md)。
-
-## 交流
-
-问题与建议请提 [Issue](https://github.com/wsu2059q/ErisPulse-QvQChat/issues)。
-
-## 许可证
-
-MIT
+[MIT](LICENSE)

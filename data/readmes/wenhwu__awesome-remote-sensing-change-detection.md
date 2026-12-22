@@ -1,10 +1,15 @@
 # <p align=center>`Awesome Remote Sensing Change Detection`</p>
-[![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome) [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/Naereen/StrapDown.js/graphs/commit-activity) [![PR's Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com) [![made-with-Markdown](https://img.shields.io/badge/Made%20with-Markdown-1f425f.svg)](http://commonmark.org)![Forks](https://img.shields.io/github/forks/wenhwu/awesome-remote-sensing-change-detection?style=social)![GitHub stars](https://img.shields.io/github/stars/wenhwu/awesome-remote-sensing-change-detection?style=social)![Last Commit](https://img.shields.io/github/last-commit/wenhwu/awesome-remote-sensing-change-detection.svg?style=flat&logo=github&label=Last%20Commit)[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome) [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/Naereen/StrapDown.js/graphs/commit-activity) [![PR's Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](http://makeapullrequest.com) [![made-with-Markdown](https://img.shields.io/badge/Made%20with-Markdown-1f425f.svg)](http://commonmark.org)![Forks](https://img.shields.io/github/forks/wenhwu/awesome-remote-sensing-change-detection?style=social)![GitHub stars](https://img.shields.io/github/stars/wenhwu/awesome-remote-sensing-change-detection?style=social)![Last Commit](https://img.shields.io/github/last-commit/wenhwu/awesome-remote-sensing-change-detection.svg?style=flat&logo=github&label=Last%20Commit)[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE) [![MITNC Pulse](https://mitncpulse.dev/badges/155948788.svg)](https://mitncpulse.dev/#repo/wenhwu/awesome-remote-sensing-change-detection)
 
 A comprehensive and up-to-date compilation of datasets, tools, methods (including foundation models, diffusion models, transformers, and CNNs), review papers, and competitions for remote sensing change detection.
 
+> [!NOTE]
+> Reasonable use of AI assistance is permitted. However, pull requests with obvious signs of AI-generated content or insufficient human refinement will be rejected outright without explanation.
+
 # Contents
 
+- [`Awesome Remote Sensing Change Detection`](#awesome-remote-sensing-change-detection)
+- [Contents](#contents)
 - [Datasets](#datasets)
   - [Optical Datasets](#optical-datasets)
   - [Multi-Modal and SAR Datasets](#multi-modal-and-sar-datasets)
@@ -16,13 +21,12 @@ A comprehensive and up-to-date compilation of datasets, tools, methods (includin
     - [Transformers](#transformers)
     - [CNNs](#cnns)
   - [Traditional Methods](#traditional-methods)
-    - [Common Methods](#common-methods)
-    - [New Methods](#new-methods)
 - [Review Papers](#review-papers)
 - [Competitions](#competitions)
 - [Satellite Data Resources for Disaster Response](#satellite-data-resources-for-disaster-response)
 - [More Resources](#more-resources)
 - [Citation](#citation)
+- [License](#license)
 
 
 # Datasets
@@ -33,9 +37,9 @@ A comprehensive and up-to-date compilation of datasets, tools, methods (includin
 
 |Year|Task|Target| Dataset |Publication|Source|Image Pairs |Image Size|Resolution|Location|Class|
 |:---|:--- |:--- | :------| :------|:----------| :-------| :-------| :----------- | :----- | :---- |
-|2025|SCD+BCD|Building|[RSCC](https://github.com/Bili-Sakura/RSCC)|[NeurIPS2025](https://openreview.net/forum?id=yn2fJYBKEB)|Open Maxar Data Programme |62,351|512 × 512|0.3-0.8m|31 Locations Globally|5|
 |2026|SCD|Land cover|[LsSCD-Ex](https://github.com/tangkai-RS/DreamCD)|[JAG2026](https://doi.org/10.1016/j.jag.2026.105125)|Google Earth|100|2048 × 2048|0.6m|Nanjing, China|8|
 |2026|SCD+BCD|Building|[FOTBCD-Binary;FOTBCD-Instances](https://github.com/abdelpy/FOTBCD-datasets)|[arXiv2026](https://arxiv.org/abs/2601.22596)|IGN|27,871;4000|512 × 512|0.2m|France|2;3|
+|2025|SCD+BCD|Building|[RSCC](https://github.com/Bili-Sakura/RSCC)|[NeurIPS2025](https://openreview.net/forum?id=yn2fJYBKEB)|Open Maxar Data Programme |62,351|512 × 512|0.3-0.8m|31 Locations Globally|5|
 |2025|RSICC|Land cover|[MOSAIC-SEN2-CC](https://github.com/ChangeCapsInRS/MOSAIC-SEN2-CC)|[JSTARS2025](https://ieeexplore.ieee.org/document/11181102/)|Sentinel-2|5,232|480 × 480|10m|Global|8|
 |2025|SCD|Cropland|[Xiamen](https://github.com/long123524/CPGNet), [Fuzhou](https://github.com/long123524/HGINet-torch)|[JAG2025](https://www.sciencedirect.com/science/article/pii/S1569843225005631?dgcid=rss_sd_all), [ISPRS P&RS 2024](https://www.sciencedirect.com/science/article/pii/S0924271624001709)|Google Earth|6480 (Xiamen); 8719 (Fuzhou)|256 × 256|0.5m|Xiang’an and Tong’an districts, Xiamen, China; Changle and Minhou districts, Fuzhou, China|7|
 |2025|SCD+BCD|Land cover|[WHU-GCD](https://gpcv.whu.edu.cn/data/WHU_Generative_Change_Detection_Dataset.html)|[ISPRS P&RS 2025](https://www.sciencedirect.com/science/article/pii/S0924271625001595?dgcid=rss_sd_all)|LoveDA, Evlab-SS, LandCover.ai, and Google Earth; DSIFN-CD,LEVIR-CD, SECOND, CLCD, CNAM-CD|28,067|512 × 512|-|Global|26|
@@ -128,6 +132,7 @@ A comprehensive and up-to-date compilation of datasets, tools, methods (includin
 | Year | Abbreviation | Title | Publication |Foundation Models| Keywords | Experiment Datasets |Other|
 | :--- | :--- | :------| :--- | :--- | :--- |:------- |:------- |
 | 2026 | [MaSoN](https://github.com/blaz-r/mason_cd) | Make Some Noise: Unsupervised Remote Sensing Change Detection Using Latent Space Perturbations | [TGRS2026](https://doi.org/10.1109/TGRS.2026.3730181) | DINOv3 | Unsupervised Change Detection | SYSU-CD, LEVIR-CD, GVLM, CLCD, OSCD |![Last Commit](https://img.shields.io/github/last-commit/blaz-r/mason_cd.svg?style=flat&logo=github&label=Last%20Commit)![GitHub stars](https://img.shields.io/github/stars/blaz-r/mason_cd?style=social)|
+| 2026 | [RSFM fusion](https://github.com/DavidePiccinini98/Complementarity_of_Remote_Sensing_Foundation_Models) | Exploring complementarity towards enhanced remote sensing foundation models | [GIScience & Remote Sensing 2026](https://doi.org/10.1080/15481603.2026.2775164) | DOFA, TerraMind, Prithvi, RemoteCLIP | Spatially gated feature fusion, binary change detection | SpaceNet7 | - |
 |2025|DaCDF|A change detection framework with relative depth information assistance|[JAG2025](https://www.sciencedirect.com/science/article/pii/S1569843225005898?dgcid=rss_sd_all)|Depth Anything|Depth-Anything; Multi-task learning|WHU-CD, LEVIR-CD, SECOND|-|
 |2025|[GeoVLM-R1](https://github.com/mustansarfiaz/GeoVLM-R1-Toolkit)|GeoVLM-R1: Reinforcement Fine-Tuning for Improved Remote Sensing Reasoning|[arXiv2025](https://arxiv.org/abs/2509.25026)|Qwen2.5VL-3B-Instruct|Task aware rewards, reasoning based RL models|GeoChat-Instruct, NWPU VHR-10; Dubai-CC, LEVIR-MCI, MUDS, SYSU-CD; NWPU-Captions, RSCID-Captions, RSITMD-Captions|![Last Commit](https://img.shields.io/github/last-commit/mustansarfiaz/GeoVLM-R1-Toolkit.svg?style=flat&logo=github&label=Last%20Commit)![GitHub stars](https://img.shields.io/github/stars/mustansarfiaz/GeoVLM-R1-Toolkit?style=social)|
 |2025|ChangeVG|Towards Comprehensive Interactive Change Understanding in Remote Sensing: A Large-scale Dataset and Dual-granularity Enhanced VLM|[arXiv2025](https://arxiv.org/abs/2509.23105)|Qwen2.5-VL-7B|Remote sensing change understanding, Interactive multi-task instruction dataset, Vision-language models|ChangeIMTI (constructed from LEVIR-CC, LEVIR-MCI)|-|
@@ -346,6 +351,4 @@ A comprehensive and up-to-date compilation of datasets, tools, methods (includin
 | Name | Description |
 | --- | --- | 
 |[Hansen Global Forest Change](https://glad.earthengine.app/view/global-forest-change) ([GEE dataset](https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2023_v1_11))|Annual global tree cover loss and gain maps at 30m resolution (2000–present), widely used as ground-truth labels and evaluation data for forest change detection research. Produced by the GLAD lab at the University of Maryland. Full-resolution GeoTIFFs are also available via [earthenginepartners.appspot.com](https://earthenginepartners.appspot.com/science-2013-global-forest/download_v1.11.html).|
-|[daifeng2016/Awesome-Optical-Remote-Sensing-Datasets-and-Methods](https://github.com/daifeng2016/Awesome-Optical-Remote-Sensing-Datasets-and-Methods?tab=readme-ov-file)|This repository is for summarizing the latest optical remote sensing datasets and methods, which are listed in review article: *Deep learning change detection techniques for optical remote sensing imagery: Status, perspectives and challenges*, published in [JAG2025](https://www.sciencedirect.com/science/article/pii/S1569843224006381).|
-|[MinZHANG-WHU/Change-Detection-Review](https://github.com/MinZHANG-WHU/Change-Detection-Review)|A review of change detection methods, including codes and open datasets for deep learning. From paper: *Change Detection Based on Artificial Intelligence: State-of-the-Art and Challenges*, published in [RS2020](https://www.mdpi.com/2072-4292/12/10/1688). |
-|[DoongLi/Awesome-Scene-Change-Detection](https://github.com/DoongLi/Awesome-Scene-Change-Detection)|This repository curates a comprehensive list of resources for scene change detection, including papers, videos, code, and relevant websites. While many change detection studies focus on remote sensing, this collection is specifically 
+|[daifeng2016/Awesome-Optical-Remote-Sensing-Datasets-and-Methods](https://github.com/daifeng2016/Awesome-Optical-Remote-Sensing-Datasets-and-Methods?tab=readme-ov-file)|This repository is for summarizing the latest optical remote sensing datasets and methods, which are listed in review article: *Deep learning change detection techniques for optical remote sensing imagery: Status, perspectives and challenges*, publ

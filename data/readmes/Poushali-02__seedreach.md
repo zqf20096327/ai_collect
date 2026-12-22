@@ -76,16 +76,17 @@ Edit `profile.json`. It is git-ignored, so your details stay on your machine.
 |---|---|---|
 | `name` | yes | Your full name. The first word is used in the intro. |
 | `intro` | yes | Completes "I'm Alex, ..." e.g. `a Computer Science student (graduating 2028) based in Lisbon`. |
-| `role_pitch` | yes | Completes "I'd love to join Company as ..." e.g. `a remote Backend intern.` (long emails) |
+| `role_pitch` | yes | Completes "I'd love to join Company as ..." e.g. `a remote Backend intern.` or `a backend engineer.` Also the short email's ask when `ask` is unset. |
+| `looking_for` | no | The kinds of role you want, one or more of `internship`, `full-time`, `part-time` and `junior` (an entry-level full-time role): `["internship", "part-time"]`, or one as a plain string. Intern openings on a company's job board are named in a draft only when it includes `internship`; new-grad and junior openings always are. Without `internship`, the old *Internship inquiry* subject is replaced. Left out, it is guessed from `role_pitch`: only the role you name counts (the words before a comma or "after", "with", "once" and the like; bracketed asides are ignored), so `a backend engineer, after my internship at Acme` is full-time. |
 | `experience` | yes | One or two sentences about your most relevant experience. (long emails) |
 | `stack` | yes | Your core technologies, as a phrase. |
 | `projects` | no | Paragraphs per company domain: `DevTools`, `Fintech`, `AI Agents`, `B2B SaaS`, and an `Other` fallback. Short emails use the **first sentence of the first paragraph**, so make that sentence your strongest proof (e.g. `I built ExampleCRM, ...`). Without a matching topic or `Other`, a short email quotes the first sentence of `experience` and a long one leaves the projects paragraph out. |
 | `keywords` | no | Your own topics, e.g. `{"Sports": ["sport", "cricket"]}` with a `"Sports"` entry under `projects`. When one of the words is in what the company does (whole words, plurals too), that entry is used instead of the domain's, and the company is never skipped as "not software". Use it where your experience beats a project, e.g. an internship in that field. |
 | `portfolio`, `github`, `linkedin`, `resume`, `phone` | no | Shown at the bottom. Blank ones are left out. |
-| `subject` | no | Fallback subject line, used only when the model gives no usable subject for a company (each company normally gets its own, about their product); `{company}` is replaced with the company name. |
+| `subject` | no | Fallback subject line, used only when the model gives no usable subject for a company (each company normally gets its own, about their product); `{company}` is replaced with the company name. Default: *Joining {company}*. The old default, *Internship inquiry - {company}*, is replaced by it when you're not looking for an internship (`looking_for`). |
 | `closing` | no | The closing line before your links. (long emails) |
 | `email_style` | no | `short` (default, about 100–130 words: opener, who you are, one project, one ask, two links and your resume) or `long` (every section above). |
-| `ask` | no | The short email's last line; `{company}` is replaced. Default: *Would you be open to a remote intern at {company}? I'd be glad to start with a short trial task.* |
+| `ask` | no | The short email's last line; `{company}` is replaced. Default: built from `role_pitch`, *I'd love to join {company} as <role_pitch>. Would you be open to a quick chat?*, or *Would you be open to a quick chat about joining {company}?* when `role_pitch` is empty or has Markdown characters. |
 
 Plain text only: emails must not contain `*`, `#` or backticks, and the generator refuses to build a draft
 that does.
@@ -110,6 +111,7 @@ cp .env.example .env                     # Windows: copy .env.example .env
 | `APOLLO_API_KEY` | empty | Optional. Apollo's person lookup is a paid-plan API, so most people leave it blank. |
 | `HUNTER_API_KEY` | empty | Optional. Hunter finds a founder address the site doesn't show. Free plan: 50 a month; a miss costs nothing. |
 | `PROSPEO_API_KEY`, `TOMBA_API_KEY` + `TOMBA_SECRET_KEY`, `SNOV_API_USER_ID` + `SNOV_API_USER_SECRET`, `FINDYMAIL_API_KEY` | empty | Optional. More finder services, tried after Hunter in this order. Free plans: about 25 to 100 lookups a month each; a miss costs nothing. |
+| `TOMBA_VERIFY_PER_RUN` | `2` | With Tomba keys: how many guessed `{first}@domain` addresses a run checks with Tomba's Email Verifier (free plan: 50 a month, 10 a day). Only a mailbox Tomba calls valid is drafted to. `0` turns it off. |
 | `FIRECRAWL_API_KEY` | empty | Optional ([firecrawl.dev](https://www.firecrawl.dev), free tier about 1,000 credits a month). Reads a site the plain scraper couldn't (blocked, or built by JavaScript); a readable site never uses it. |
 | `FIRECRAWL_PAGES_PER_RUN` | `20` | Most Firecrawl page reads in one run (1 credit each) |
 | `TAVILY_API_KEY` | empty | Optional ([tavily.com](https://tavily.com), free tier about 1,000 credits a month). When a homepage links no team or about page, searches the company's own site for one. Only pages on that site are read. |
@@ -275,7 +277,10 @@ notes across monorepo packages. Would love to connect.
 - **On your phone:** with scheduled runs, the digest comment on GitHub has a *LinkedIn notes* section:
   each founder's LinkedIn link, the note to copy, and the after-accept message folded underneath. No laptop
   needed.
-- On your computer, `python main.py linkedin` lists the latest notes with a LinkedIn search link to each founder;
+- **The link to each founder:** for a YC company, the founder's own LinkedIn profile from the company's public YC
+  page (when the site names a founder, only if exactly one YC founder has that name). Otherwise, and when YC lists
+  no profile, a LinkedIn people search by name and company.
+- On your computer, `python main.py linkedin` lists the latest notes with that link to each founder;
   `python main.py linkedin <domain>` adds the after-accept message.
 
 ## How it works
@@ -293,7 +298,7 @@ notes across monorepo packages. Would love to connect.
 - **Ranking by region** (`PREFER_REGIONS`, off by default): list regions most wanted first, for example
   `PREFER_REGIONS=India,Remote`. Companies listing the first come first, then the second, then the rest;
   nothing is dropped (use `YC_REGIONS` to drop). Only YC lists regions, using the names above; Hacker News
-  roles are remote-only, so they count as `Remote`; funding news from Inc42 and Entrackr counts as `India`;
+  roles are remote-only, so they count as `Remote`; funding news from Inc42, Entrackr and Startup Chronicle counts as `India`;
   Launch HN, Product Hunt and TechCrunch leads count as the rest.
   A YC company listing both `India` and `Remote` ranks as `India`.
 - **Hacker News** (`hn`): finds the latest two "Ask HN: Who is hiring?" threads, then searches their comments for
@@ -303,15 +308,18 @@ notes across monorepo packages. Would love to connect.
 - **Product Hunt**: reads the public feed and follows each post's outbound link. Best effort: Product Hunt
   sometimes blocks scrapers, in which case this source yields nothing.
 - **Funding news** (`funding`, first written by `amit-dev01`): startups that just raised, from the RSS feeds of
-  TechCrunch (startups), Inc42 and Entrackr. Only items whose headline announces a raise are read (funding,
+  TechCrunch (startups), Inc42, Entrackr and Startup Chronicle. Only items whose headline announces a raise are read (funding,
   seed or Series A, or "raises", "bags", "secures" or "nabs" with an amount), and only where the site's
-  `robots.txt` allows it, checked again at every redirect; a site whose `robots.txt` can't be read is left
+  `robots.txt` allows it, checked again at every redirect, and only articles published in the last
+  `FUNDING_MAX_AGE_DAYS` (30; 0 for any age; an undated item is kept), checked before the article is fetched; a site whose `robots.txt` can't be read is left
   alone. The company's site is a link **inside the article text** whose name or domain the headline mentions,
   and only the one who raised when it says who ("Acme raises $5M from Shiplog Capital": Acme, never
   Shiplog Capital), so the site's menus,
   newsletters and events, the investors and quoted sources are not taken for it; news sites, social networks,
   app stores and well-known investors never count. An article with no such link is dropped, not guessed.
-  With `PREFER_REGIONS=India`, the Inc42 and Entrackr feeds are read first.
+  With `PREFER_REGIONS=India`, the Inc42, Entrackr and Startup Chronicle feeds are read first. YourStory's
+  funding feed was tried and left out: its articles don't link the companies' sites. Google News feeds can't
+  be used either: their `robots.txt` disallows the article links.
 - **Extraction**: the LLM must return JSON matching a Pydantic schema (company, summary, domain, founder
   name, one-sentence technical hook). A company worth writing to then gets its own subject line from a
   separate small prompt. Invalid output is retried once, and busy errors are retried with
@@ -325,18 +333,23 @@ notes across monorepo packages. Would love to connect.
   the free plan seedreach notices the refusal once and stops asking), the founder's own address on the site,
   then email-finder services in order: Hunter, Prospeo, Tomba, Snov, Findymail (each only with its key; only
   an address the service verified counts, except Findymail, whose results are labelled `found`; a service that
-  says its key is wrong or its credits are used up is skipped for the rest of the run), the founder's name in the format the site's addresses use (`first.last@`), anyone's address on the site,
-  then a generic inbox (`hello@`). A bare `{first}@domain` guess is **not drafted**: the company is listed
+  says its key is wrong or its credits are used up is skipped for the rest of the run; when Hunter says the founder
+  asked it not to process their data, nothing further is tried and the company is skipped), the founder's name in the format the site's addresses use (`first.last@`), anyone's address on the site,
+  then a generic inbox (`hello@`). With Tomba keys, a bare `{first}@domain` guess is first checked with Tomba's
+  Email Verifier, at most `TOMBA_VERIFY_PER_RUN` (2) a run since its free plan has 50 checks a month; when the
+  mailbox exists it counts as verified. Otherwise the guess is **not drafted**: the company is listed
   under *Needs a contact* in `status` so you can find an address and retry with `target <url> --force`
   (`ALLOW_GUESSED_EMAILS=1` restores the old behaviour). A founder the model names is only used if the
   site itself names them. For YC companies whose site names no founder, the founders listed on the
-  company's YC page are used instead (the CEO first).
+  company's YC page are used instead (the CEO first). That page also gives the founder's LinkedIn profile,
+  which `status`, `linkedin` and the digest link to. It never shows their email: YC only says whether it
+  holds one, and shows the address to signed-in users of Work at a Startup, which seedreach doesn't use.
 - **Support inboxes are never drafted to**: addresses like `refunds@`, `loansupport@`, `billing@`,
   `customercare@` or `support@` reach a help desk, not a founder, so they're ignored even when they're the
   only address on the site.
 - **Generic inboxes**: when the site names a founder but the only address is a generic one (`hello@`,
   `info@`, `contact@`, `team@`), the company goes under *Needs a contact* instead of being drafted, because
-  those inboxes rarely reach the founder. `status` lists the founder with a LinkedIn search link, so you can
+  those inboxes rarely reach the founder. `status` lists the founder with a LinkedIn link (their profile for YC companies, else a search), so you can
   reach them directly. Without a named founder, the generic inbox is still drafted ("Hi Acme team,").
   `founders@` always counts as the founders' own. `GENERIC_INBOX=always` restores the old behaviour, and
   `GENERIC_INBOX=never` never drafts to one.
@@ -385,6 +398,18 @@ notes across monorepo packages. Would love to connect.
   - Apply links are saved without their tracking part, which carries your portal user id.
   - Alert emails often land in Spam, which is searched too. A Gmail filter with "Never send it to Spam"
     for the sender keeps them where you can see them.
+- **Internship lists on GitHub** (`INTERNSHIP_LISTS`, off by default): community lists such as
+  `SimplifyJobs/Summer2027-Internships` keep their openings in `.github/scripts/listings.json`. Set
+  `INTERNSHIP_LISTS=SimplifyJobs/Summer2027-Internships` (comma-separated `owner/name`, `@branch` to pick a
+  branch; `dev`, then `main`, is tried) and each `run` lists new openings in the digest under *From internship
+  lists*, like job alerts: each once, at most `INTERNSHIP_LIST_MAX` (20) a run.
+  - Kept: open internships (intern, co-op, new grad in the title) posted in the last `INTERNSHIP_LIST_DAYS` (7).
+  - `INTERNSHIP_LIST_REGIONS=India,Remote` keeps only openings whose location names one of them as a whole word
+    ("Bengaluru, India" and "Remote in India" match India; "Indianapolis" doesn't).
+  - These lists are mostly large US and Canadian companies, and few openings are in India (3 of about 5,000
+    open ones in December 2026). Most apply links go to Workday or Greenhouse rather than the company's site, so
+    these openings don't become drafts. The lists are renamed each year (`Summer2027-…`), so update the setting
+    when a new one starts.
 - **Dedupe**: one row per registrable domain, plus a unique index on drafted emails. Drafted and skipped
   companies are never processed again (use `target <url> --force` to retry a skipped one). LLM or Gmail
   outages, and any unexpected error in one company, are not recorded as skips, so those companies are
@@ -439,10 +464,12 @@ Known gaps, each the subject of a follow-up:
   companies instead, so it was left as is.
 - **Domains**: reading more pages made the domain slightly less accurate and less stable; consumer and
   health companies are sometimes filed as B2B SaaS or AI Agents.
-- **Funding news from India**: Inc42 and Entrackr articles rarely link the company's own site, so these
-  feeds give few leads (in December 2026, one of 31 funding articles did), while TechCrunch's nearly always
-  do. That one was an interview with an investment banker whose headline mentioned "funding": the filter let
-  it through and it yielded the bank's site, which the software check then skipped.
+- **Funding news from India**: Inc42, Entrackr and Startup Chronicle articles rarely link the company's own
+  site, so these feeds give few leads, while TechCrunch's nearly always do. In December 2026, one of 31 Inc42
+  and Entrackr funding articles did: an interview with an investment banker whose headline mentioned
+  "funding", so the filter let it through and it yielded the bank's site, which the software check then
+  skipped. Startup Chronicle posts rarely (its feed's funding articles were 6 to 7 months old that month), so
+  with the 30-day limit it gives leads only after it publishes new funding news.
 
 To run the evals on your own set of startups, see [evals/README.md](evals/README.md). The dataset itself
 isn't in the repo, because it holds real founder names.
@@ -479,7 +506,8 @@ It must be private: Actions logs and the database contain founder email addresse
    ```
    Optional: `ANTHROPIC_API_KEY`, `APOLLO_API_KEY`, the finder-service keys (`HUNTER_API_KEY` and the rest), `FIRECRAWL_API_KEY`, `TAVILY_API_KEY`, and repo variables `LLM_PROVIDER` / `GEMINI_MODEL` /
    `YC_REGIONS` / `PREFER_REGIONS` (for example `gh variable set PREFER_REGIONS -R you/seedreach-runner
-   --body "India,Remote"`).
+   --body "India,Remote"`), `INTERNSHIP_LISTS` / `INTERNSHIP_LIST_DAYS` / `INTERNSHIP_LIST_REGIONS` /
+   `INTERNSHIP_LIST_MAX` and `FUNDING_MAX_AGE_DAYS`.
 5. **Test it:** Actions tab > seedreach > Run workflow, with "dry run" ticked.
 
 The template pins `SEEDREACH_REF` to a release's commit ID (with the version as a comment) rather than

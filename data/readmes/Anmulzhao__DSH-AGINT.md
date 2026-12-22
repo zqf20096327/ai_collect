@@ -6,7 +6,7 @@
 
 > 基于 DeepSeek Harness (dsh) 的**自进化智能体框架**。
 
-**v0.34.3** · 37 个已挂载插件 · 1 套 preset · 25 个工具行 · 13 个 skills · 30 个 cron job（判据：`VERSION` 首行、`node bin/verify-manifests.mjs`、`presets/agint/`；本机实况见 `AGENTS.local.md`）。
+**v0.34.4** · 37 个已挂载插件 · 1 套 preset · 25 个工具行 · 13 个 skills · 33 个 cron job（判据：`VERSION` 首行、`node bin/verify-manifests.mjs`、`presets/agint/`；本机实况见 `AGENTS.local.md`）。
 
 **哲学**：美 = 简洁 + 真实 + 靠谱 + 主动 + 安全，冲突取前者。**定位**：dsh 上游 runtime 之上的规范与插件集（非 fork、非 AGI 实现），补齐记忆/反思/约束/度量/评估骨架，新功能必过 D-QAF。**宪法**：D-QAF 四阶段 + HARM 四维指标 + 进化记忆层（[`docs/evolution-framework.md`](./docs/evolution-framework.md)）——默认自动化、人工兜底，新机制自带 kill-switch、降级与审计出口。
 
@@ -47,4 +47,4 @@ git clone https://github.com/Anmulzhao/DSH-AGINT.git ~/projects/AGINT && cd ~/pr
 | 安全 / 能力边界 / 已知盲区 | [`docs/security-boundary.md`](./docs/security-boundary.md) · [`docs/capability-boundary.md`](./docs/capability-boundary.md) · [`docs/known-limitations/`](./docs/known-limitations/) |
 | 运维 / 踩坑 / 评估 / 路线图 | [`docs/operations/`](./docs/operations/) · [`docs/lessons/`](./docs/lessons/) · [`eval/scenarios/`](./eval/scenarios/) · [GitHub Wiki](https://github.com/Anmulzhao/DSH-AGINT/wiki) |
 
-环境变量：`DSH_HOME`（数据根，默认 `$HOME/.dsh`）· `AGINT_PROFILE`（`install.sh` 目标 profile，默认 `web`）· `AGINT_HOME`（**双语义**：安装器当源码根、插件当数据根，设错会写数据进仓库，见 `docker/entrypoint.sh`）。许可：MIT
+环境变量：`DSH_HOME`（数据根，默认 `$HOME/.dsh`）· `AGINT_PROFILE`（`install.sh` 目标 profile，默认 `web`）· `AGINT_HOME`（**双语义**：安装器当源码根、插件当数据根，设错会写数据进仓库，见 `docker/entrypoint.sh`）。许可：[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（source-available，非 OSI 开源；排除 Anthropic 及其关联方、Claude 系列对本项目的使用）

@@ -338,6 +338,10 @@ Suggestions welcome: open a discussion, issue or pull request.
   * [Fortran version](https://github.com/VictorCarreira/Geophysics) -> ports of Blakely geophysics algorithms
 * [Gridmerger](https://github.com/RichardScottOZ/Gridmerger) -> Merge many overlapping grids with polynomial fitting and blending
 
+### Software Downloads
+* [GridMerge](https://www.gridmerge.com.au/) -> Grid merging for geopohysics operating on ers grids
+* [GammaSpec](https://www.gammaspec.com.au/) -> Airborne Radiometrics processing
+
 ### Structural
 * [Structural Geophysics Tools](https://github.com/swaxi/SGTool) -> QGIS aimed
 ### Foundation Models
@@ -1194,8 +1198,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 ## South America
 ### Argentina
 * [SIGAM](https://sigam.segemar.gov.ar/wordpress) -> Argentina Geological Survey
- * [SIGAM](https://sigam.segemar.gov.ar/wordpress/geoservicios/)
-### Bolivia
-* [SERGEOMIN IDE](http://ide.sergeomin.gob.bo/) -> Bolivia Geological Mining Service geospatial data
-### Brazil
-* [CPRM](https://www.cprm.gov.br/
+ * [SIGAM](https:

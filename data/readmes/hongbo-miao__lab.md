@@ -45,16 +45,16 @@
 
 <img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
-A personal research and development (R&D) lab that facilitates the sharing of knowledge.
+A personal research and development (R&D) lab for exploring ideas and sharing knowledge.
 
 <br><br><br>
 
 # 🚀 Architecture
 
-The diagram illustrates the repository's architecture, which is considered overly complex. It is essential to thoroughly understand the tradeoffs associated with it before onboarding any technology into your project.
+This repository is a playground for exploring different technologies and architectural approaches. Some setups may be more experimental or complex than what's needed in a production environment. Feel free to explore, experiment, and consider the tradeoffs when choosing technologies for your own projects!
 
 > [!NOTE]
-> The diagram here may take a moment to load. Please wait patiently.
+> The diagram may take a moment to load. Thanks for your patience!
 
 ![Architecture](https://github.com/user-attachments/assets/9d557c5a-cf45-4392-b2d5-ac76f98baecf)
 
@@ -667,10 +667,12 @@ The diagram illustrates the repository's architecture, which is considered overl
   - **Model Context Protocol (MCP)**
   - **Agent Communication Protocol (ACP)**
   - **Agent2Agent Protocol (A2A)**
-- AI Agent Sandbox
+- Agent Sandbox
   - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
   - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
   - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
+- Agent Virtualization
+  - **Firecracker** - Virtual machine monitor (VMM) for microVMs that isolate serverless functions and AI agent sandboxes
 - Robot-Use Agent (RUA)
   - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
   - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
@@ -1001,10 +1003,13 @@ The diagram illustrates the repository's architecture, which is considered overl
     - **Signal Processing Toolbox** - Signal processing and analysis
     - **Simulink** - Simulation and model-based designing
       - **Simscape** - Multidomain physical systems simulation
-- **CoppeliaSim** - Robotics simulator with a distributed control architecture for fast prototyping, algorithm development, and factory automation
-- **Genesis** - Generative world and universal physics platform for general-purpose robotics and embodied AI learning
-- **NVIDIA Omniverse** - Collection of libraries and microservices for developing physical AI applications such as industrial digital twins
-  - **NVIDIA Isaac Sim** - Application to simulate, test, and validate physical AI-based robots and multi-robotic fleets
+- **CoppeliaSim** - Multi-engine robotics simulator for prototyping
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
+- **Newton** - Warp-based GPU physics engine for robotics
+- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
+  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
+    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
 
 ## Autonomy
 

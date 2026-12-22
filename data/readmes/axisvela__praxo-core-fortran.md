@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-fortran` |
 | Registry | Source / CMake |
 | Build | Source build (see README) |
-| Current version | `0.20.0` |
+| Current version | `0.22.0` |
 | Registry publication | not published |
-| Publication status | source-only; source tag fortran/v0.20.0 |
-| Canonical source tag | [`fortran/v0.20.0`](https://github.com/axisvela/praxo-core/tree/fortran/v0.20.0) |
+| Publication status | source-only; source tag fortran/v0.22.0 |
+| Canonical source tag | [`fortran/v0.22.0`](https://github.com/axisvela/praxo-core/tree/fortran/v0.22.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/fortran/ |
@@ -42,7 +42,7 @@ No published package is available. Follow the source build instructions in [`lan
 | Gemini model | native (transport seam) | `gemini_compatible`; caller supplies HTTP transport; `generate_stream` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `mcp_client`; caller supplies transport |
 | Harmovela sink | native (transport seam) | `harmovela`; caller supplies HTTP transport |
-| OpenTelemetry sink | native (transport seam) | `otel_sink`; caller supplies transport |
+| OpenTelemetry sink | native (transport seam) | `otel_sink` and `otel_metrics`; caller supplies transport |
 | Subagent delegation | native (synchronous seam) | `subagent_run`; no asynchronous manager |
 | Retriever | native | `document`, `retriever`, `retrieve_documents` |
 

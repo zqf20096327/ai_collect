@@ -1,24 +1,43 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/knowsuchagency/mcp2cli/main/assets/hero.png" alt="mcp2cli — one CLI for every API" width="700">
-</p>
+# mcp2cli
 
-<h1 align="center">mcp2cli</h1>
-
-<p align="center">
-  Turn any MCP server, OpenAPI spec, or GraphQL endpoint into a CLI — at runtime, with zero codegen.<br>
-  <strong>Save 96–99% of the tokens wasted on tool schemas every turn.</strong><br><br>
-  <a href="https://www.orangecountyai.com/blog/mcp2cli-one-cli-for-every-api-zero-wasted-tokens"><strong>Read the full writeup →</strong></a>
-</p>
+Turn any MCP server, OpenAPI spec, or GraphQL endpoint into a CLI at runtime, without code generation.
 
 ## Install
 
+### Go
+
+With Go 1.26 or later, install directly from the GitHub module. No Python or PyPI required.
+
 ```bash
+go install github.com/knowsuchagency/mcp2cli/v4@latest
+mcp2cli --version
+```
+
+Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.2.0` to pin a release.
+
+To build from a checkout instead:
+
+```bash
+git clone https://github.com/knowsuchagency/mcp2cli.git
+cd mcp2cli
+go install .
+```
+
+### pip or uv
+
+```bash
+pip install mcp2cli
+
 # Run directly without installing
 uvx mcp2cli --help
 
 # Or install globally
 uv tool install mcp2cli
 ```
+
+The wheels contain the native Go executable. You don't need a Go compiler or any Python dependencies. `python -m mcp2cli` launches the same executable.
+
+Prebuilt targets: Linux (glibc 2.17+ or musl 1.2+), macOS 12+, and Windows, each on x86-64 and ARM64.
 
 ## AI Agent Skill
 
@@ -80,10 +99,42 @@ mcp2cli --graphql https://api.example.com/graphql --oauth --oauth-scope "read wr
 mcp2cli --spec ./openapi.json --base-url https://api.example.com --oauth --list
 ```
 
-Tokens are cached in `~/.cache/mcp2cli/oauth/` and refresh automatically when they expire.
-Each server URL, client ID and grant type has a separate cache. Dynamic registration has
-its own entry. Older caches keyed only by URL cannot reliably identify the client that
-received a token, so you may need to sign in once after upgrading.
+Tokens are cached in `~/.cache/mcp2cli/oauth/` and refresh automatically. Each server, client ID and grant type has its own cache. Concurrent calls share a refresh, so they don't spend the same rotating refresh token twice. For a client ID you supply, the OAuth cache remembers the callback URI but not your client secret. Dynamically registered clients still need their server-issued credentials on disk.
+
+Set `MCP2CLI_AUTH_DIR` to keep OAuth credentials and refresh locks in a dedicated directory. For example, a sandbox can mount this directory separately from the disposable cache.
+
+```bash
+export MCP2CLI_AUTH_DIR="$HOME/.local/state/mcp2cli/auth"
+```
+
+Use the same setting for login and later commands. On Unix, use a private directory (mode `0700`). An unset or empty value keeps the existing `oauth/` directory under `MCP2CLI_CACHE_DIR`. Switching directories leaves existing logins in place and does not copy them.
+
+#### Scripts, agents and CI
+
+Run the login once from a terminal, using the same account and OAuth directory as the script:
+
+```bash
+mcp2cli --mcp https://mcp.example.com/mcp --oauth --auth-login
+mcp2cli --mcp https://mcp.example.com/mcp --oauth --list
+```
+
+When stdin or stderr isn't a terminal, a command that needs browser consent exits with **code 3** and prints a login command on stderr. Cached tokens, refreshes and client credentials still work unattended. `--auth-login` explicitly allows a browser login and checks that the server accepts the credentials. For a saved connection, use `mcp2cli @name --auth-login`. With `--transport auto`, a failed login no longer starts a second login over SSE.
+
+Thanks to [@andreeyka](https://github.com/andreeyka) for identifying these OAuth problems and contributing the Python fixes and locking proposal ([#166](https://github.com/knowsuchagency/mcp2cli/pull/166), [#167](https://github.com/knowsuchagency/mcp2cli/issues/167), [#168](https://github.com/knowsuchagency/mcp2cli/pull/168), [#169](https://github.com/knowsuchagency/mcp2cli/pull/169)) that informed the Go implementation.
+
+#### Check or remove a local login
+
+```bash
+mcp2cli @name --auth-status
+mcp2cli @name --auth-logout
+```
+
+Use one auth action at a time with a saved connection or the original source and OAuth flags. Both commands run offline and skip client secret and header resolution.
+
+- `--auth-status` prints `valid` or `refreshable` and exits 0, or prints `absent` and exits 3. It reads the local cache without changing it. It cannot detect server-side revocation.
+- `--auth-logout` removes only the local login for the selected server, client ID and grant type. Repeating it is safe. It does not revoke tokens on the server or stop running sessions.
+
+For a machine client, use `--oauth-flow client_credentials --oauth-client-id ID` to select the login without supplying a secret. Its status is `refreshable` even after logout because the client can request a new token when given its secret.
 
 #### Headless hosts — no browser on the machine running mcp2cli
 
@@ -100,6 +151,8 @@ Open the printed URL in a browser on any machine, authorize, then paste the URL 
 on. That page will fail to load — nothing is listening on the loopback port — which is
 expected; only its address matters, because it carries the `code` and `state` parameters.
 PKCE and state verification are unchanged, so paste the URL unmodified.
+
+If another application occupies the cached callback port, mcp2cli reserves a free port during the same login. A dynamic client registers the new URI before opening the browser. Canceling the login keeps the previous registration. An explicit `--oauth-redirect-uri` always uses the requested port.
 
 ### Secrets from environment or files
 
@@ -147,7 +200,7 @@ mcp2cli --mcp-stdio "node server.js" --env API_KEY=sk-... --env DEBUG=1 \
 
 ### Raw tool definitions (`--schema`)
 
-`--list` shows a token-cheap, flattened view of each tool's parameters. When you
+`--list` shows a flattened view of each tool's parameters. When you
 need the exact wire contract — nested objects, `anyOf` branches, `default`,
 `outputSchema` — ask for the raw definition instead:
 
@@ -222,7 +275,7 @@ How a client reaches the daemon depends on the platform:
 | Platform | Transport | Notes |
 |---|---|---|
 | macOS, Linux | Unix domain socket (`<name>.sock`) | `sessions/` is `0700`, metadata `0600` |
-| Windows | Loopback TCP on `127.0.0.1` | Windows CPython has no `socket.AF_UNIX` |
+| Windows | Loopback TCP on `127.0.0.1` | Also used on macOS and Linux when the socket path is too long |
 
 Every request carries a per-session token that the daemon generates on start,
 so another local process cannot drive your session by connecting to its port.
@@ -319,13 +372,13 @@ Configs are stored in `~/.config/mcp2cli/baked.json`. Override with `MCP2CLI_CON
 
 ### Usage-aware tool ranking
 
-mcp2cli tracks tool invocations locally and uses that data to rank `--list` output, reducing token costs for LLM agents working with large servers.
+mcp2cli tracks tool invocations locally and uses that data to rank `--list` output.
 
 ```bash
-# Default --list: ~1,400 tokens for 96 tools
+# List all tools
 mcp2cli @myapi --list
 
-# Top 10 most-used tools, names only: ~20 tokens
+# Top 10 most-used tools, names only
 mcp2cli @myapi --list --top 10 --compact
 
 # Sort by most recently used
@@ -382,8 +435,7 @@ mcp2cli --spec ./spec.json --head 5 list-records
 # Pipe-friendly (compact JSON when not a TTY)
 mcp2cli --spec ./spec.json list-pets | jq '.[] | .name'
 
-# TOON output — token-efficient encoding for LLM consumption
-# Best for large uniform arrays (40-60% fewer tokens than JSON)
+# TOON output (requires @toon-format/cli)
 mcp2cli --mcp https://mcp.example.com/sse --toon list-tags
 ```
 
@@ -426,14 +478,19 @@ Options:
   --root PATH|FILE_URI    Expose a filesystem root to an MCP server (repeatable)
   --complete SPEC         Complete an MCP prompt or resource-template argument
   --oauth                 Enable OAuth (authorization code + PKCE flow)
+  --auth-login            Authenticate and verify credentials without calling a tool
+  --auth-status           Check the local login offline (valid, refreshable, absent)
+  --auth-logout           Delete the local login for this server, client ID and flow
+  --oauth-flow TYPE       auto (default), authorization_code or client_credentials
   --oauth-client-id ID    OAuth client ID (supports env:/file: prefixes)
   --oauth-client-secret S OAuth client secret (supports env:/file: prefixes)
   --oauth-scope SCOPE     OAuth scope(s) to request
+  --oauth-redirect-uri URI  Use a fixed loopback callback URI for login
   --oauth-manual-callback Print the auth URL and read the redirect from stdin
                           (for hosts with no reachable browser)
   --cache-key KEY         Custom cache key
   --cache-ttl SECONDS     Cache TTL (default: 3600)
-  --refresh               Bypass cache
+  --refresh               Bypass cached discovery data (OAuth tokens refresh automatically)
   --list                  List available subcommands
   --search PATTERN        Search tools by name or description (implies --list)
   --schema TOOL           Print one MCP tool's raw definition (inputSchema,
@@ -448,7 +505,7 @@ Options:
   --json                  Force valid JSON output for every command (--list and tool
                           calls). MCP calls emit the full result envelope including
                           structuredContent. Takes precedence over --raw and --toon.
-  --toon                  Encode output as TOON (token-efficient for LLMs)
+  --toon                  Encode output as TOON
   --head N                Limit output to first N records (arrays)
   --version               Show version
 
@@ -464,34 +521,26 @@ Bake mode:
 
 Subcommands and their flags are generated dynamically from the spec or MCP server tool definitions. Run `<subcommand> --help` for details.
 
-> For token savings analysis, architecture details, and comparison to Anthropic's Tool Search, see the **[full writeup on the OCAI blog](https://www.orangecountyai.com/blog/mcp2cli-one-cli-for-every-api-zero-wasted-tokens)**.
-
 ## Development
 
 ```bash
-# Install with test + MCP deps
-uv sync --extra test
+# Build and test with Go 1.26
+mkdir -p build
+go test ./...
+CGO_ENABLED=0 go build -o build/mcp2cli .
 
-# Run tests
-uv run pytest tests/ -v
+# Build a wheel for this machine and install it with the test dependencies
+uv build --wheel
+uv sync --group test --no-editable
 
-# Run just the token savings tests
-uv run pytest tests/test_token_savings.py -v -s
+# The output tests use the official TOON encoder
+npm install -g @toon-format/cli
+
+# Test the installed executable, or set MCP2CLI_BINARY to another build
+uv run --no-sync python -m pytest tests/
 ```
 
-### MCP SDK compatibility
-
-mcp2cli works with **both major versions** of the MCP Python SDK (`mcp>=1.26,<3`),
-so it never forces a resolver conflict with other tools in the same environment.
-CI runs the suite against the declared floor, the latest 1.x, and the latest 2.x.
-
-The two majors differ in ways that matter to a client — v2 renamed model fields
-to snake_case, replaced `streamablehttp_client`, moved to `httpx2`, and dropped
-the session-id element from the transport tuple. Those differences are confined
-to a handful of helpers (`_mcp_attr`, `_mcp_dump`, `_streamable_streams`,
-`_list_tools_page`, `_resource_uri`, `_authorization_code_result`); the rest of
-the codebase is version-agnostic. The test fixtures speak the JSON-RPC wire
-protocol directly and import no SDK, so they hold across majors.
+To cross-compile, pass a platform tag, for example `uv build --wheel -Cplatform=win_arm64`. The target list is in `wheel_backend/go_wheel.py`. CI builds the wheels with `CGO_ENABLED=0`, installs them using pip, and checks both entry points. Publishing requires a matching `vX.Y.Z` tag. The `pypi` job uses the repository's `PYPI_TOKEN` secret, or PyPI Trusted Publishing if that secret is absent.
 
 ---
 

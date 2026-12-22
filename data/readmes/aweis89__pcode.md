@@ -9,10 +9,10 @@ Use your existing Claude, Antigravity (Gemini), and ChatGPT (Codex) subscription
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aweis89/pcode/master/docs/assets/screenshots/app/hero-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aweis89/pcode/master/docs/assets/screenshots/app/hero-light.png" />
-  <img width="1440" alt="Pcode.app workspace on acme-api showing sidebar, native transcript, composer, live Files diff, and title-bar usage meters" src="https://raw.githubusercontent.com/aweis89/pcode/master/docs/assets/screenshots/app/hero-dark.png" />
+  <img width="1440" alt="Pcode.app workspace on acme-api showing sidebar, native transcript, composer, and live Files diff" src="https://raw.githubusercontent.com/aweis89/pcode/master/docs/assets/screenshots/app/hero-dark.png" />
 </picture>
 
-*Pcode.app on macOS: projects and unread sessions on the left, natively rendered transcript and composer in the middle, live diffs on the right, and Claude, Codex, and Antigravity usage meters in the title bar.*
+*Pcode.app on macOS: projects and unread sessions on the left, natively rendered transcript and composer in the middle, and live diffs on the right.*
 
 ---
 
@@ -40,6 +40,7 @@ uv tool install --python 3.15 'pcode[claude]'   # PyPI via uv (omit [claude] if 
 ```sh
 pcode -m claude:claude-sonnet-5                 # Claude subscription (/login claude)
 pcode -m antigravity:gemini-4-neon              # Antigravity subscription (/login antigravity)
+pcode -m grok:grok-4.7                          # Grok Build account (/login grok)
 pcode -m openai-codex:gpt-5.6-luna              # ChatGPT subscription (/login openai-codex)
 pcode -m anthropic:claude-sonnet-5              # or any API provider, with its key set
 pcode                                           # reuses your saved model (⌘L / Ctrl+L)
@@ -58,7 +59,7 @@ Pcode.app is built natively with Swift, AppKit, and Ghostty (no Electron or web 
 
 - **One app, every subscription, working together.** Sign in with your personal **Claude**, **Antigravity (Gemini)**, and **ChatGPT (Codex)** plans through each provider's official SDK or CLI, switch models mid-turn (`⌘L`), route a single prompt inline (`$provider:model+effort`), pair models with [Sub-agents](https://aweis89.github.io/pcode/subagents/) or [`/advisor`](https://aweis89.github.io/pcode/model-teams/#advisor), and track all three plans side by side in the title bar (`⇧⌘U`).
 - **Delegate across providers and steer workers live.** Ask a Claude session to delegate a review to Gemini or tests to Codex (in isolated git worktrees, nested up to three levels deep, with automatic review gates on linked plan steps). Configure delegation usage (`off`/`auto`/`prefer`) and worker models (`same`/`auto`/specific) independently in **Settings → Agents**, the composer, or `/agents`, watch every worker's stream, plan, and tool calls in **Activity** (`⌥⌘2`), and answer or steer workers directly without interrupting the parent.
-- **See a whole fleet at a glance with Sidebar & Peek.** Group sessions by status so anything waiting on you stays at the top (`⌃⌘U` jumps to the next unread session) and answer Question notifications in one click. Hover or `⌥`-hover any row to float a **Peek** card over your workspace and send a quick reply from its own composer without switching away.
+- **See a whole fleet at a glance with Sidebar & Peek.** Group sessions by status so anything waiting on you stays at the top (`⌃⌘U` jumps to the next unread session) and answer Question notifications in one click. Hover or `⌥`-hover any row to open a **Peek** card beside or over your active session and send a quick reply from its own composer without switching away.
 - **Any session can drive other sessions, plus Conductor.** Sub-agents are for delegation (the report comes back). For a clean handoff, any ordinary session can spin up a separate session in this repo or another project, steer a running session, or question another session's full context without interrupting it (`ask_host`, including saved sessions). Open **Conductor** (`⌥⌘K`, global or per-project) to triage finished runs with **Summarize Inbox**.
 - **Side threads that debate and hand off.** Press `Ctrl+Q` or type `/side` to run a side thread beside an active turn without pausing or cluttering main. Fan one question out to up to four models at once, debate main's live plan, or hand off side work to a brand-new session while main keeps coding, then click **Summarize** or **Merge** when you want the result back.
 - **Pre-disk live diffs and a native source editor.** **Files** (`⌥⌘1`) renders diffs from streaming tool arguments before edits hit disk, switches to a native source editor with [language servers](https://aweis89.github.io/pcode/language-servers/), and drops `@path:Lstart-Lend` references into your prompt with `⌘L`.
@@ -80,6 +81,7 @@ Pcode.app is built natively with Swift, AppKit, and Ghostty (no Electron or web 
 
 - **Claude (`claude:`):** Runs through Anthropic's official [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) and the unmodified Claude Code login (`claude auth login --claudeai`). `pcode` never sees or stores tokens and scrubs API/cloud env vars so requests strictly bill your subscription.
 - **Antigravity (`antigravity:`):** Runs Google's official `agy acp` CLI unmodified over the **Agent Client Protocol (ACP)**, with `pcode`'s tools (workers, `/browser`, conductor, session recall, `/advisor`) bridged over MCP and API keys scrubbed.
+- **Grok Build (`grok:`):** Runs xAI's official `grok` CLI unmodified over ACP with your existing sign-in, with the same bridged tools.
 - **ChatGPT (`openai-codex:`):** PKCE OAuth via `/login openai-codex` (or read-only fallback to Codex CLI).
 - **25+ API, cloud, and local providers:** Anthropic, OpenAI, Google/Gemini, Vertex, Bedrock, Groq, xAI, DeepSeek, OpenRouter, Ollama, vLLM, and any other model [Pydantic AI](https://ai.pydantic.dev/) supports.
 

@@ -197,6 +197,7 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 - <img src="https://github.com/mixelpixx.png?size=40" width="22" valign="middle">&nbsp; [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) - Model Context Protocol server enabling LLMs to drive KiCad schematic capture, layout, routing, and audits.
 
 ### Mechanical CAD (MCAD) MCP Servers
+- <img src="https://github.com/ACs-del.png?size=40" width="16" valign="middle">&nbsp; [aicad-mcp](https://github.com/ACs-del/aicad-mcp) - MIT-licensed TypeScript MCP server, CLI, and library (npm `aicad-mcp`) generating watertight manifold STL, exact B-rep STEP, and DXF for 3D printing.
 - <img src="https://github.com/contextform.png?size=40" width="22" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
 - <img src="https://github.com/tjwnsdhfz.png?size=40" width="16" valign="middle">&nbsp; [DatumGuard](https://github.com/tjwnsdhfz/datumguard) - Local Python MCP server that reopens plate DXFs to check hole positions and diameters against design requirements.
 - <img src="https://github.com/neka-nat.png?size=40" width="22" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.

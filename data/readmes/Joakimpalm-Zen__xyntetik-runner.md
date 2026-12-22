@@ -74,7 +74,7 @@ It takes about a minute to try: [quick start](#quick-start).
   <a href="docs/community-results.md">Community results</a>
 </p>
 
-> **Published release: 1.26.0.** This release adds NemoChonk Nano 95B A7B Preview for single-stream text generation on CPU and supported CUDA GPUs. Runner can convert the source weights, estimate memory use and run the Q8_0/MXFP4 file with sparse attention and hybrid expert placement between the GPU and host memory. The conversion omits vision. It also adds the two-part Qwen4-35B-A3B recovered models to the model roster. See the [CHANGELOG](CHANGELOG.md) for all changes and known limits.
+> **Published release: 1.27.0.** Runner brings more model families and LoRA training to Metal on Apple silicon. Use `--info fit` to see which layers or operations can run on Metal and how much unified memory the model needs. Some operations still run on the CPU. See the [CHANGELOG](CHANGELOG.md) for per-model limits and a known Gemma 4 adapter precision issue.
 
 On macOS 15 or later, a source build selects Metal for supported Inkling 2
 Mini and Qwen4 text inference under the default `--gpu auto`. Use `--gpu off`
@@ -84,7 +84,7 @@ See the [model roster](docs/model-support.md#overview) for results by file
 and the [support matrix](MANUAL.md#support-matrix) for
 placement and context limits.
 
-> **Version `1.26.0`.** The command line, the HTTP API, the record formats and
+> **Version `1.27.0`.** The command line, the HTTP API, the record formats and
 > the model files that load stay compatible across 1.x
 > ([versioning policy](docs/versioning.md)). This page is the short version;
 > every flag, endpoint, limit and measurement is in the [manual](MANUAL.md).
@@ -369,8 +369,11 @@ TensorRT-LLM and SGLang.
 ## <img src="site/assets/readme-section.svg" width="8" height="24" alt=""> Train the model file you actually serve
 
 Runner trains a LoRA adapter through the quantized file you serve, in the
-same binary, with no Python stack. With
-`--train-gpu` a step on a 7B model takes about ten seconds on a consumer
+same binary, with no Python stack. On Apple silicon, `--train-gpu` uses Metal
+for supported forward and backward weight products. The optimizer runs on
+CPU. The [training record](docs/lora.md#training-on-the-gpu---train-gpu)
+shows how many weights ran on each device.
+With `--train-gpu` a step on a 7B model takes about ten seconds on a consumer
 NVIDIA GPU (90 s on the CPU beside it), and training covers dense models,
 the Qwen3.5 and Clef hybrids, and attention-only adapters on sparse-MoE
 models. On Qwen3-4B at 4 bits, exact tool calls on a held-out set went from
@@ -451,7 +454,8 @@ class, date and Runner version; earlier class runs stay in the evidence.
   [Reasoning budget](MANUAL.md#reasoning-budget) ·
   [Loop guard](MANUAL.md#loop-guard)
 - **Draft decoding.** `--draft small.gguf`, `--draft mtp`, `--draft mtp:head.gguf`
-  (a NextN/MTP head shipped as a companion file) or `--draft lookup`. On CUDA
+  (a NextN/MTP head shipped as a companion file) or `--draft lookup`. Metal
+  can run a single NextN head alongside a fully offloaded Qwen3.5 trunk. On CUDA
   with every layer on the device, a server request with `draft_hints` uses
   lookup by default. NemoChonk can draft three tokens per round with
   `--draft mtp`. Compare it with plain decoding on your workload, as low
@@ -524,7 +528,7 @@ passing evaluation made for those exact bytes.
 git clone https://github.com/Joakimpalm-Zen/xyntetik-runner
 cd xyntetik-runner
 make
-./runner --version   # -> runner 1.26.0
+./runner --version   # -> runner 1.27.0
 ```
 
 Linux, macOS and Windows. NVIDIA GPUs need a driver with CUDA 13.0 support

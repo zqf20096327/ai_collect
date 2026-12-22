@@ -36,6 +36,154 @@ A terminal-based AI coding assistant written in Rust. Streams responses, execute
 
 Background jobs retain the same Bash permissions, sandbox, and timeout (two minutes by default, at most ten minutes). Up to four jobs run concurrently; the latest 32 results are retained in memory, with up to 50 KB captured per output stream. Jobs share your working directory, so avoid conflicting writes. They survive turn cancellation but stop on session close, model switch, or normal application exit. They are not persistent services and cannot be resumed after restart. One-shot runs and sub-agents remain foreground-only. `/undo-turn` waits until jobs have stopped.
 
+## Migrate from another harness
+
+Run `claux migrate` in a project for a JSON preview and a proposed
+`.claux.toml` diff. To preview from another assistant, register a local
+stdio MCP server with executable `claux` and arguments
+`["migrate", "--mcp", "--project", "/absolute/project/path"]`.
+Ask the assistant to call `preview_migration` and explain skipped rules.
+The server has no write tool and accepts no client-supplied paths.
+
+Review the preview, then run `claux migrate --apply` locally in that project
+to create the file. It refuses to overwrite existing settings. The importer
+maps bare supported Claude Code deny and ask rules, Claude plan mode and
+Codex read-only mode. Review differences before relying on those restrictions.
+It checks project instruction files and MCP compatibility without copying
+credentials, commands, hooks or automatic approvals. Configure providers
+separately with `claux config init`.
+
+## Secret filtering and authenticated requests
+
+Claux automatically filters literal values of environment variables outside
+the [child allowlist](#child-process-environment), even without a policy file.
+It skips non-UTF-8 values, values shorter than eight bytes after trimming,
+`localhost` and `127.0.0.1` to reduce false matches. Child inheritance is
+still restricted for these variables. Other matches can hide ordinary text.
+
+For explicit protection or authenticated requests, create `secrets.toml`
+beside the **global** Claux configuration file
+(`~/.config/claux/secrets.toml` on Linux). Keep this file under your control.
+Claux ignores project configuration and `--config` when locating it.
+Use environment variable names here and keep their values out of the file.
+
+```toml
+scrub_env = ["DATABASE_URL"]
+
+[requests.github_profile]
+env = "GITHUB_TOKEN"
+url = "https://api.github.com/user"
+```
+
+Start Claux with those variables set. In a trusted interactive workspace,
+ask “Use SecretFetch to read github_profile and tell me my login.”
+Check the destination and variable name in the permission prompt. Approving
+sends a GET with the bearer token and shares the filtered response with the
+model. Each request needs approval, even in bypass mode. Plan mode, one-shot
+runs, and external permission gates cannot authorize it. Claux accepts only
+the configured public HTTPS endpoint, rejects redirects, and limits requests
+to 30 seconds and responses to 128 KiB of UTF-8. Use a narrowly scoped token.
+
+Both lists override the allowlist, including in untrusted workspaces. You can
+name up to 64 distinct variables here. Missing or empty values disable the
+corresponding request. Set values must be 8–8192 bytes. Restart Claux after
+rotation. Claux strips these names from the standard sandbox child environment,
+replaces matching text with `[redacted]` in engine messages and tool output,
+and rejects model tool calls containing a protected value. Live command
+previews are suppressed while filtering is active.
+
+Filtering matches literal values. It cannot detect arbitrary credentials in
+`.env`, transformed values, fragments split across separate tool results,
+or secrets in images. It leaves original files and earlier exports intact.
+Keep credentials out of the workspace and shell history. A process with
+access to credential files or other ways to retrieve credentials can still
+use them. This feature runs inside Claux and provides no OS isolation.
+
+## Automatic chat continuation
+
+In the REPL and TUI, ask for a change normally. For multi-step work Claux asks
+the model to record its plan with TodoWrite. When an answer ends with open
+steps, an uninspected background review, or proposed changes without action,
+Claux can continue in the same turn. The continuation appears as a labeled
+coordinator message in history. It shares the existing round limit, permissions
+and undo checkpoint. Up to three automatic continuations can occur per request.
+
+Claux pauses on a reported blocker, denied permission, or a continuation with
+no new successful tool action. Ctrl+C interrupts. A steering message supersedes
+the old plan. The controller uses structured tool activity and cannot detect
+every unmet requirement in a text-only reply. A reported completion is a model
+claim. Use `/verify` for independent check results.
+
+Use `/goal` to inspect the latest tracked request and `/goal resume` to ask
+Claux to reconcile unfinished work in the original workspace. Restoring a
+session does not replay actions or restore model control of old workers.
+The private goal file in the session's verification directory contains the
+request (up to 8 KiB), steps, status and outstanding worker IDs.
+
+## Verified coding tasks
+
+In trusted projects, ordinary TUI and REPL chat discover checks before each
+request. A successful Write, Edit, Bash or Agent call must change the Git
+worktree before automatic checks run. Questions and unchanged worktrees
+leave the previous evidence alone. Use `/verify auto` to opt in elsewhere,
+`/verify off` to disable checks for this chat, and `/verify` to review results.
+Switching sessions or models restores the project default.
+
+Claux looks in the working directory for Makefile targets `check` then `test`.
+Otherwise it detects Cargo, Go modules, pytest projects and package.json test
+scripts (npm, pnpm or Yarn). The model can propose task-specific outcomes for
+review through ProposeCriteria. These cannot set commands or certify success.
+The original Bash rules still apply. A nonzero exit can trigger up to two
+repairs. Chat stops early if a repair leaves the workspace unchanged.
+Review the proposed outcomes even when all commands pass.
+
+Use `claux task start 'Fix the parser' --auto-verify` for discovery in a
+managed task. It requires a supported project and runs checks at review handoff.
+
+To override discovery, choose a TOML file with checks you trust. Claux pins its contents when you start the task.
+
+```toml
+# acceptance.toml
+criteria = ["The parser rejects empty names", "A regression test covers empty names"]
+checks = ["cargo test parser", "cargo fmt -- --check"]
+repairs = 1
+```
+
+```sh
+claux task start 'Fix empty name parsing' --worktree --permission-mode accept-edits --acceptance acceptance.toml
+claux task wait TASK_ID
+claux task status TASK_ID
+```
+
+For ordinary TUI or REPL chat, enter `/verify acceptance.toml` and send your
+request. The plan applies once. Checks run after the model answers, with
+interactive Bash approvals. Repairs stay in the same conversation and share
+the original undo checkpoint. Use `/verify off` before sending to disarm, or
+`/verify` to inspect the last checked request, including after session resume.
+An armed plan is in memory only. Changing sessions or models clears it.
+
+For a background task in the TUI use `/task start-verified acceptance.toml Fix empty name parsing`, then
+`/task refresh`. The worktree starts at HEAD. Configure Bash permissions for
+the exact commands you want the worker to run. Checks requiring a prompt
+are blocked. Each command has two minutes within the existing turn deadline.
+
+When the worker reports `ready_for_review`, Claux runs up to eight checks in order,
+stopping at the first failure. Set `repairs` to 0 (default), 1 or 2 to control how
+many times a nonzero exit can send diagnostics back to the model for a fix and
+a fresh run. Checks and repairs share the original input and timeout.
+
+Inspect `verification.status` separately from the advisory report and process exit.
+Only `passed` means all configured commands succeeded. Review the criteria and
+latest input diff yourself. Each attempt records exit codes and private output
+artifact names under the task directory. Commands and output may contain
+sensitive text. Keep secrets out of the plan.
+
+Status and wait recheck the Git worktree fingerprint. Later edits mark evidence
+`stale`. The fingerprint covers tracked files and non-ignored untracked files,
+including modes and symlink targets. Ignored files, external dependencies and
+Git metadata are outside its scope. Unsupported or oversized checkpoints yield
+`unavailable`. Each new input requires its own evidence.
+
 ## Screenshots
 
 The TUI in action. These are generated by [tuishot](https://github.com/ducks/tuishot)
@@ -204,6 +352,14 @@ subsequent requests, including after session resume. It does not enable thinking
 or set reasoning effort. Leave it off for endpoints that do not accept this
 field; OpenRouter retains its existing reasoning replay format by default.
 Legacy configurations can use `openai_replay_reasoning_content = true`.
+
+## Large context windows
+
+Named model profiles can override `context_window`. Provider-specific
+`timeouts.headers_seconds` and `timeouts.stream_idle_seconds` allow longer
+prefill without removing cancellation or finite network bounds. See the
+[large-context guide](docs/large-context.md) for configuration, offline scale
+checks, and current storage/rendering costs.
 
 ## Auth
 
@@ -724,18 +880,34 @@ tighten the global policy.
 
 ### Child process environment
 
-Bash commands, hooks, and MCP servers start with a copy of claux's environment
-that has provider credentials removed: every `api_key_env` named in the loaded
-configuration, plus any variable ending in `_API_KEY` or starting with
-`ANTHROPIC_`, `OPENAI_`, `OPENROUTER_`, `AI_GATEWAY_`, or `OPENCODE_`. Keys
-resolved with `api_key_cmd` never enter the environment at all.
+Bash, hooks, voice commands and MCP servers inherit only selected variables.
+This example shows the default global `config.toml` list on Unix. Windows
+also includes SystemRoot, COMSPEC, PATHEXT, TEMP, TMP and USERPROFILE.
 
-By default `SSH_AUTH_SOCK` and `DOCKER_HOST` are removed as well, so a command
-run by the model cannot use your SSH agent or reach a remote Docker daemon.
-This also means `git push` over an agent-held key and rootless or remote
-Docker do not work inside the Bash tool. Set `strip_agent_sockets = false` in
-the global config to keep those handles; a project `.claux.toml` may only
-turn stripping on unless the project is trusted.
+```toml
+[environment]
+allow = ["PATH", "HOME", "USER", "LANG", "TERM", "TMPDIR", "SHELL", "PWD"]
+```
+
+Setting `allow` replaces the defaults. Only list values you are comfortable
+sharing with both tools and the model. Protocol fields and explicitly configured
+MCP server variables are supplied separately. Provider credential names,
+variables ending in `_API_KEY`, the protected provider prefixes and names
+from `secrets.toml` remain blocked from inheritance. To share `SSH_AUTH_SOCK`
+or `DOCKER_HOST`, also set the top-level `strip_agent_sockets = false` globally.
+
+In `.claux.toml`, `environment.allow` can only narrow the global list. A
+trusted project can ask for additional variables at interactive startup.
+
+```toml
+[environment]
+request = ["BUILD_TARGET"]
+```
+
+Each approval applies to child processes until Claux exits. Automatic text
+filtering still applies to the requested value. Noninteractive runs and
+detached workers ignore requests. Processes can read other data permitted by
+their filesystem policy, including user configuration under HOME.
 
 ### Voice mode
 

@@ -83,6 +83,12 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — From one sentence to a playable game.** We've rebuilt the game creation harness around specialist Skills and native MCP tools. Describe the game you imagine and let your coding agent take it from there.
+
+  **🎨 Code to Anything.** Why build everything from scratch? Your agent can discover, preview and remix editable code from [GameHub](https://agx.cool/#/gamehub/assets), from procedural 3D worlds and animated characters to lighting, visual effects and gameplay mechanics.
+
+  **🎮 Play, learn, improve.** Your agent can play its own game, inspect what happens on screen, invite an independent AI playtester and replay the same actions after a fix. Verified fixes and component reuse experience carry over to future projects.
+
 - **2026-12-20** ⚡ **Will the fuse blow or will the wire catch fire?** The [update under review](https://github.com/HKUDS/Game-Anything/pull/85) previews the current before you connect a shop in Light the Town. It also distinguishes a blown fuse from a wire fire ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Both Light the Town and Ten Winters keep keyboard focus on the next action and give phone controls more room.
 
   The same update adds Thai to 16 games ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)) and Brazilian Portuguese to Light the Town ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)).
@@ -91,12 +97,12 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 - **2026-12-19** 🕹️ **Ask your assistant to build a game and try it in a browser.** Direct requests now start in Native. Choose Guided to review the design in stages. From source, [`ga kit`](harness/reuse/COMPONENTS.md) adds offline 3D scenes, drag controls or inventory. With [`play-host`](harness/README.md#local-playtesting) configured, your assistant can hold several keys, drag an object and show you screenshots along the way in desktop or phone emulation.
 
+<details>
+<summary>Earlier news</summary>
+
 - **2026-12-18** 🎬 **[Five new scene packs on GameHub](https://agx.cool/#/gamehub/assets).** Preview [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), then download the rain sounds, three 3D models or the source code to change the camera angles.
 
   **Try your game as soon as the first round works.** In Native and Guided modes, your agent now shares a local play link while it builds the rest of the game. Full verification still runs before formal delivery. The README is also available in [Korean](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
-
-<details>
-<summary>Earlier news</summary>
 
 - **2026-12-17** 🌍 **Read Game-Anything in four languages.** [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) and [Português (Brasil)](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) join English and Simplified Chinese. The [GameHub][gamehub] catalog now separates a game’s first listing from its latest update and includes play time and player modes when available ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
 
@@ -116,13 +122,13 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
   **[v0.1.3 is on npm](https://www.npmjs.com/package/game-anything) — One command, two ways to build a game.** Run `npx --yes game-anything@latest init` in a new folder, then open it in your coding assistant. The installer sets up Chromium, an isolated Python environment, audio checks and FFmpeg while preserving your workspace instructions. [Quick start](#quick-start) · [v0.1.3 release notes](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/SKILL.md), you choose the mechanics, review the art direction and play the first scene before the full build.
+  **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/creation.md), you choose the mechanics, review the art direction and play the first scene before the full build.
 
   **Compare the two builds.** Start separate projects with `--mode native` and `--mode guided`. Both use the same tools to record a losing run, check keyboard and touch controls, and review what newcomers see and hear. Each project remembers its mode when you come back. [Try the ferry example](#choose-a-creation-mode)
 
   **3D tools and community fixes.** The Three.js starter gains procedural props, lighting and physics helpers. Import models from Blender or export Godot and Unity projects to the web. This release brings together 30 merged PRs and work from 18 contributors, including fixes for Windows installation, GameHub keyboard focus and in-game language switching. [Changelog](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **84 offline assets for your first playable scene** — Browse 13 categories with [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio), from animated characters and 3D props to sound cues. Use `ga art plan` to list what the first move needs, then run `ga art assemble` to connect the assets to your game and review a screenshot of the scene.
+- **2026-12-13** 🎨 **84 offline assets for your first playable scene** — Browse 13 categories with [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio), from animated characters and 3D props to sound cues. Use `ga art plan` to list what the first move needs, then run `ga art assemble` to connect the assets to your game and review a screenshot of the scene.
   You can also export animation sheets with fixed frame positions, turn video clips into sprite sheets with FFmpeg, or use optional providers for images (Nano Banana 3), video (HappyWan and Seedance) and visual feedback (MiniMax M4).
 
 - **2026-12-12** 🛠️ **Eleven community fixes from eight contributors** — Street Band's Play again starts with no leftover result, and Twelve Months at the Bank and Auntie Chen's Pills now switch every line to the new language, patient names included ([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#38](https://github.com/HKUDS/Game-Anything/pull/38), [#39](https://github.com/HKUDS/Game-Anything/pull/39), [#40](https://github.com/HKUDS/Game-Anything/pull/40), [#41](https://github.com/HKUDS/Game-Anything/pull/41), which also makes `ga init` refuse game ids that are not lowercase slugs). Truss Me! keeps drawing when an agent crosses into the next site within one move batch ([@StAr1e](https://github.com/StAr1e), [#32](https://github.com/HKUDS/Game-Anything/pull/32); [@Komorebi-GZM](https://github.com/Komorebi-GZM), [#37](https://github.com/HKUDS/Game-Anything/pull/37)), and the runner's shadow in the 3D starter lies flat on the ramp ([@HEOJUNFO](https://github.com/HEOJUNFO), [#49](https://github.com/HKUDS/Game-Anything/pull/49)).
@@ -248,9 +254,14 @@ Click a scene to watch the film, listen to its soundtrack or download the source
 
 ### Mods for Games You Already Own
 
-Mods add one real rule to a game you already play, in your own save or world. Each GameHub download is marked untested until someone plays it through in the game. [Build and install one](modes/guided/skills/ga-mod/SKILL.md)
+Mods add one real rule to a game you already play, in your own save or world. Each GameHub download is marked untested until someone plays it through in the game. [Build and install one](integrations/skills/ga-mod/SKILL.md)
 
 ## Make Your Own Game
+
+Describe your game in a trusted workspace. Your host edits the game. Use [design references](integrations/skills/ga-game-design/SKILL.md) and [MCP tools](integrations/HOSTS.md) to explore components, play and retest as needed. The following modes are optional for existing projects and explicit workflows.
+
+<details>
+<summary>Optional Native and Guided workflows for existing projects</summary>
 
 ### Choose a creation mode
 
@@ -259,7 +270,7 @@ Suppose you want a game about tides. Should the player steer a ship through a na
 | Mode | What happens after you describe the game |
 | --- | --- |
 | [Native](modes/native/workflow.md) | The agent starts with your brief and an empty project. It chooses the rules, engine, controls, visuals and sound. |
-| [Guided](modes/guided/SKILL.md) | Review the design, style and first playable scene with the agent. It can draw on [templates](modes/guided/templates/) and [style packs](modes/guided/style-packs/). |
+| [Guided](modes/guided/creation.md) | Review the design, style and first playable scene with the agent. It can draw on [templates](modes/guided/templates/) and [style packs](modes/guided/style-packs/). |
 
 After [installation](#quick-start), run these commands in your workspace. To try Guided instead, replace `native` with `guided`.
 
@@ -270,7 +281,7 @@ npx --no-install ga next harbor
 
 `start` records the brief. Give the next step to your coding agent to build the game. To compare both modes on the same brief, repeat the first command with a new directory and `--mode guided --again`.
 
-Both modes share [capture, review and verification](harness/README.md). Projects remember their mode across revisions. Older workflows default to Guided. With `--mode auto`, [routing](modes/routing.json) checks `--model`, then `GA_MODEL`, then `CODEX_MODEL`. The two Astra aliases select Native. Other models default to Guided.
+New flows in both modes can deliver after `ga verify <dir> --profile portfolio --level basic` passes package safety, licensing and real playability. Personal owner play is optional; independent review and additional capabilities remain separately reported. Both modes share [capture, review and verification](harness/README.md). Projects remember their mode across revisions. Older workflows default to Guided. With `--mode auto`, [routing](modes/routing.json) checks `--model`, then `GA_MODEL`, then `CODEX_MODEL`. The two Astra aliases select Native. Other models default to Guided.
 
 ### A Guided walkthrough
 
@@ -322,6 +333,8 @@ Run `ga verify my-game --details` for individual results. Use `--profile portfol
 
 </details>
 
+</details>
+
 ## Quick Start
 
 ### Set up a workspace in one command
@@ -332,13 +345,9 @@ With Node.js 20.10+ and npm, open a terminal in a new folder and run
 npx --yes game-anything@latest init
 ```
 
-Open that folder in your coding assistant and ask it to make a game in Native or Guided mode. Run `npx --no-install ga doctor --require-browser` there to inspect the installation. Use `ga init <dir>` to create a game from a starter.
+Open the trusted workspace in your coding assistant and describe a game. See [host configuration](integrations/HOSTS.md). Run `npx --no-install ga doctor --require-browser` there to inspect the installation. Use `ga init <dir>` to create a game from a starter.
 
-For a playable first draft, ask your assistant to use Native. Choose Guided to review the design in stages. [Add offline 3D, drag controls or inventory](harness/reuse/COMPONENTS.md) with `ga kit`.
-
-To let your assistant [play a local game on desktop or in phone emulation](harness/README.md#local-playtesting), configure the optional `game-anything play-host` tool.
-
-Setup downloads the CLI dependencies, headless Chromium, Python 3.12 if needed, audio tools, Gymnasium and FFmpeg. It uses an existing `uv` or downloads a checksum-verified copy on supported systems. Keep `.ga-tmp/` and `node_modules/` local. Existing workspace instructions are preserved. If interrupted, rerun the same command. To create a separate workspace, use `npx --yes game-anything@latest setup my-game-studio`.
+A fresh installation prepares browser dependencies, Chromium, specialist skills and host configuration. For Python audio analysis, Gymnasium and FFmpeg, run `npx --no-install game-anything setup .` in the workspace. Full setup uses an existing `uv` or downloads a checksum-verified copy on supported systems and prepares Python 3.12 as needed. Reinstalling updates an existing full environment. Keep `.ga-tmp/` and `node_modules/` local.
 
 ### Install from Source
 
@@ -380,11 +389,16 @@ cd "$workspace"
 
 On Windows, run it from Git Bash or WSL. Every tool can build games; with automated review, `ga session --run` starts the independent reviewer there, and a model host can serve as the first-look and visual judge.
 
-Open the workspace in your tool and say “Use `ga-start` to make a game about …”. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
+Open the workspace in your tool and say “Make a game about …”. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
 
 The installer also downloads Chromium so the agent can screenshot and check what it builds. If that download fails, run `npx --no-install playwright install chromium` in the workspace.
 
 ### Play Your First Build
+
+Describe a game in your coding assistant and open its local preview. Try “Make a game about market day.” Watch what changes after your first action and tell the assistant what you noticed.
+
+<details>
+<summary>Optional template demonstration using the CLI</summary>
 
 1. In the installed workspace, make a bakery shift from the room-management template.
 
@@ -402,13 +416,15 @@ The installer also downloads Chromium so the agent can screenshot and check what
 
 3. Open the address it prints. Follow the tickets through the workstations and finish the shift. Add `?lang=en` or `?lang=zh-CN` to switch languages.
 
+</details>
+
 ## What's Inside
 
 [Native](modes/native/) and [Guided](modes/guided/) share the [runtime](harness/core/), [production tools](harness/tools/), [media feedback](harness/feedback/) and [evaluation](harness/evaluation/).
 
 | Layer | What it does |
 | --- | --- |
-| [Skills](modes/guided/skills/) | The studio handbook. Start with `game-anything` or [ga-start](modes/guided/skills/ga-start/). The skills cover design, narrative, art, animation, audio, interface, accessibility, localisation, build, domain rules, agent environments, playtesting and release. |
+| [Specialist skills](integrations/skills/) | Choose design, art, motion, sound, economics, level design or debugging knowledge directly. [Gameplay review](integrations/skills/ga-game-design/SKILL.md) includes a playable comparison. |
 | [`ga` CLI](harness/cli/) | Create, check and package games, run agent environments and register releases. |
 | [Kits](modes/guided/) | Choose a look and a template, then declare the game’s contract.<br>[Styles](modes/guided/style-packs/) · [Genre templates](modes/guided/templates/) · [Engine templates](modes/guided/starters/) · [Schemas](harness/core/schemas/) |
 | [Agent API](harness/agent-api/) | Use the [JavaScript client](harness/agent-api/js/) or [`Python` client](harness/agent-api/python/). The [baselines](harness/agent-api/baselines/) include random, greedy, Q-learning and PPO policies. |
@@ -416,7 +432,7 @@ The installer also downloads Chromium so the agent can screenshot and check what
 
 | Task | Start here |
 | --- | --- |
-| Make a game from your own rules or source | Install the `ga-start` skill and describe the game. [Quick start](#quick-start) |
+| Make a game from your own rules or source | Install the workspace and describe the game. [Quick start](#quick-start) |
 | Try a template or choose a look | `ga init` or `ga styles --serve` |
 | Preview and check a build | `ga serve` and `ga verify` |
 | Run the game as an agent environment | `ga env` and `ga arena`. [Agent training](#agent-training) |
@@ -437,7 +453,7 @@ The installer also downloads Chromium so the agent can screenshot and check what
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |
-| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>Agent, review and maintenance commands</summary>

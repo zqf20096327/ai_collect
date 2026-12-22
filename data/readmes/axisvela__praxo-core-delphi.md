@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `PRAXO-CORE` |
 | Registry | [GitHub release (OPM listing unverified)](https://github.com/axisvela/praxo-core/releases) |
 | Install | `Download Delphi assets from https://github.com/axisvela/praxo-core/releases` |
-| Current version | `0.17.0` |
+| Current version | `0.19.0` |
 | Registry publication | published |
-| Publication status | published 0.12.2 GitHub OPM assets in src layout; source tag delphi/v0.17.0; portable configuration; 0.13.0 publication pending; OPM listing unverified; FPC 3.2.2 Windows i386 evidence only, Lazarus IDE/widgetsets unverified |
-| Canonical source tag | [`delphi/v0.17.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.17.0) |
+| Publication status | published 0.12.2 GitHub OPM assets in src layout; source tag delphi/v0.19.0; portable configuration; 0.13.0 publication pending; OPM listing unverified; FPC 3.2.2 Windows i386 evidence only, Lazarus IDE/widgetsets unverified |
+| Canonical source tag | [`delphi/v0.19.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.19.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/delphi/ |
@@ -48,7 +48,7 @@ See the [full Delphi / Free Pascal README](language/delphi/README.md) for comple
 | Gemini model | native | `TPraxoGeminiAdapter`; FPC HTTP transport; `GenerateStream` reassembles Gemini SSE |
 | MCP client | native | `TPraxoMcpClient`; stdio and `TPraxoHttpMcpTransport` for Streamable HTTP 2025-03-26 |
 | Harmovela sink | native | `TPraxoHarmovelaSink` |
-| OpenTelemetry sink | native (transport seam) | `TPraxoOtelSink`; caller supplies `TPraxoOtelTransport` |
+| OpenTelemetry sink | native (transport seam) | `TPraxoOtelSink` and `TPraxoOtelMetrics`; caller supplies `TPraxoOtelTransport` |
 | Subagent delegation | native (synchronous seam) | `TPraxoSubagentManager.Run`; no asynchronous manager |
 | Retriever | native | `TPraxoDocument`, `TPraxoRetriever`, `PraxoRetrieveDocuments` |
 

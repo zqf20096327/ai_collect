@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-cobol` |
 | Registry | Source |
 | Build | Source build (see README) |
-| Current version | `0.16.0` |
+| Current version | `0.18.0` |
 | Registry publication | not published |
-| Publication status | source-only; source tag cobol/v0.16.0 |
-| Canonical source tag | [`cobol/v0.16.0`](https://github.com/axisvela/praxo-core/tree/cobol/v0.16.0) |
+| Publication status | source-only; source tag cobol/v0.18.0 |
+| Canonical source tag | [`cobol/v0.18.0`](https://github.com/axisvela/praxo-core/tree/cobol/v0.18.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/cobol/ |
@@ -42,7 +42,7 @@ No published package is available. Follow the source build instructions in [`lan
 | Gemini model | native (transport seam) | `praxo-gemini`; caller supplies a transport program; maps system instructions, tools, tool choice, text, function calls, usage, and Gemini SSE streaming |
 | MCP client | native (transport seam) | `praxo-mcp`; caller supplies a transport program |
 | Harmovela sink | native (transport seam) | `praxo-harmovela`; caller supplies a transport program |
-| OpenTelemetry sink | native (transport seam) | `praxo-otel`; caller supplies an OTLP/HTTP transport program |
+| OpenTelemetry sink | native (transport seam) | `praxo-otel` and `praxo-otel-metrics`; caller supplies an OTLP/HTTP transport program |
 | Subagent delegation | native (synchronous seam) | `praxo-delegation`; synchronous runner callback; no asynchronous manager |
 | Retriever | native | `praxo-retriever`; callback seam over query and limit |
 

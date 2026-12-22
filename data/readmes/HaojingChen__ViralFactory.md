@@ -52,12 +52,20 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Updates
 
+- **2026-12-21**: New examples made under the new opening and pace rules: **Tech Decoded** 「撕掉三成，二维码照样能扫」 and **Quick Science** 「3000年前的蜂蜜，现在还能吃吗？」, each replacing the older film on the same topic.
+- **2026-12-21**: **What If** can now make a portrait cut with a voice for phones; new example: the vertical, voiced 《假如人类每天缩小1%》 (101 s).
+- **2026-12-21**: New example for **Deep Dive**: 《为什么芯片这么贵》 in black-gold. Voices now act each beat of the story (`tone`); saying lines a few at a time (`flow`) is off by default, as tests showed it only slowed the voice.
+- **2026-12-21**: Hits are won in the first three seconds. Every film's first frame is now a finished picture (the cover a feed shows), and the skills check the **opening and the pace** before the plan: a hook of at most 16 characters, the first surprise within 8 seconds, a new picture every 2–3 seconds. The plan shows the first three seconds as they play, and a **fresh viewer** (a second agent that has seen only the storyboard) scores it before you do. New **topic and angle** step: ask for ideas and get titles to pick from.
+- **2026-12-21**: `vf publish` makes the **post**: 3 cover candidates (3:4 and the video's ratio), 5 titles, a description and hashtags, an SRT subtitle file, and a version without music so you can add a trending track on the platform.
+- **2026-12-21**: Two premium looks, **黑金** (black gold) and **科技蓝** (tech blue), with new layouts (a 3D chart, a comparison table, a ribbon heading, a data map, a quote card with a portrait), and a new skill, **深度解读**, for finance and tech deep dives. Subtitles now use the right simplified-Chinese glyphs and real bold on every film.
+- **2026-12-21**: Before any video is made, the agent now shows a **creation plan**: a still of every shot with its line and what happens. You can change lines, delete or merge shots, or ask for another picture right on the card, and nothing is made until you say yes (or tick "you decide, just make it"). After the yes the editor fills in shot by shot as it renders. Each skill now carries its own checks, and every film gets an automatic check for text that overflows or leaves the frame.
+- **2026-12-21**: Every skill that writes its own script now outlines a **story** first (a question, an opponent or a clock, an escalation, a low point, a planted twist, an ending) and checks it before writing a line; making a skill learns *why* the reference is a hit. New What If example: *If people shrank 1% every day* (假如人类每天缩小1%).
 - **2026-12-13**: New skills: **Lyric MV** (word-by-word lyrics on the beat), **Shoot Along** (a shooting card for your phone, cut to the beat), **What If** (day-by-day flat cartoon stories). Landscape films, your own photos and clips as input, and a skill page for every skill.
 - **2026-12-12**: First release as ViralFactory: the explainer engine, skills, the gallery and the editor.
 
 ## Skills
 
-A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with twelve. All but Recast need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
+A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with thirteen. All but Recast need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
 
 <table>
 <tr>
@@ -85,12 +93,12 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change, followed day by day in flat cartoon scenes. No voice: captions over music.<br><sub>Landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change turned into an adventure: a rival, a countdown, a climb from your room to outer space, and a twist. Flat cartoon scenes; landscape with captions over music, or a portrait cut with a voice.<br><sub>Landscape or portrait</sub></td>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="docs/assets/readme/skills/lyric-mv.webp" alt="Lyric MV examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">Lyric MV</a></b><br>Your song and its lyrics, set as moving type that comes in word by word as it is sung. The song is the whole sound.<br><sub>Landscape or portrait</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="docs/assets/readme/skills/shoot-along.webp" alt="Shoot Along examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md">Shoot Along</a></b><br>Film a few clips from the shooting card; they are cut into a beat-synced vlog: the best moment of each, on the beat, with titles and music on top.<br><sub>Portrait</sub></td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Black-gold or tech-blue look.<br><sub>Landscape or portrait</sub></td>
 </tr>
 </table>
 
@@ -127,9 +135,9 @@ python3 scripts/vf.py skill pack my-style -o my-style.zip    # give it away
 python3 scripts/vf.py skill install my-style.zip              # on the other side
 ```
 
-**An editor in your browser.** Every video opens with the script on the left, the video in the middle, the agent on the right and the shots along the bottom. Edit a line and its shot follows; swap a picture, trim, reorder; or ask the agent, "use another picture in shot 3". Only what changed is made again. To open it: on the web page (`vf.py studio`, http://localhost:8780) go to 我的作品 and click 在编辑器打开; it opens at http://localhost:8770. Videos your agent makes land in 我的作品 too.
+**An editor in your browser.** Every video opens with the script on the left, the video in the middle, the agent on the right and the shots along the bottom. Before anything is made, the agent puts a **creation plan** in the chat (below): a still of every shot with its line and what happens. Change a line, delete or merge shots, or ask for another picture right there, then click 开始制作; the shots fill in as they render. Edit a line and its shot follows; swap a picture, trim, reorder; or ask the agent, "use another picture in shot 3". Only what changed is made again. To open it: on the web page (`vf.py studio`, http://localhost:8780) go to 我的作品 and click 在编辑器打开; it opens at http://localhost:8770. Videos your agent makes land in 我的作品 too.
 
-<img src="docs/assets/editor.jpg" alt="The editor: script, video, agent chat and shots" width="100%">
+<img src="docs/assets/editor.jpg" alt="The editor with a creation plan in the agent chat: a still, line and note for every shot, with 要改 and 开始制作" width="100%">
 
 ## Quick start
 
@@ -200,12 +208,12 @@ Yes. Start a video with `--language English` (or set `"language": "English"` in 
 <details>
 <summary><b>Where do the pictures come from?</b></summary>
 <br>
-Your own first. Then Wikimedia Commons, which also holds NASA's public-domain archive (no key needed), or Pexels with a free key. Every picture keeps its source and licence, and the ones that ask for credit are credited in the film and in the text to post with it.
+Your own first. Then Wikimedia Commons, which also holds NASA's public-domain archive (no key needed), or Pexels with a free key. Every picture keeps its source and licence, and every film gets a `cite.md` beside it that lists them shot by shot; the picture itself stays clean, and the text to post with it carries the credits that are needed.
 </details>
 
 ## Credits and licence
 
-The example films use pictures and clips from Wikimedia Commons and NASA under their stated licences, music by Kevin MacLeod (incompetech.com, CC BY) and CC0 sound effects; the Lyric MV films use the songs [每顆星球都在加速離去](https://archive.org/details/every_planet_Is_leaving) by zonble (CC BY 3.0) and [Afterglow](https://www.joshwoodward.com/song/Afterglow) by Josh Woodward (CC BY 4.0), with their own lyrics; the Shoot Along films stand in for a user's own footage with phone clips from Wikimedia Commons (Wiki Loves Africa, mostly CC BY-SA 4.0, so those two films are CC BY-SA 4.0 too); the What If scenes use icons from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft, MIT); every source is listed on the [project page](https://haojingchen.github.io/ViralFactory/) and in each film. Headings on the project page use a subset of [Smiley Sans](https://github.com/atelier-anchor/smiley-sans) (SIL OFL 1.1); the fonts in the films are listed with their licences in [types/explainer/fonts](skills/viralfactory/types/explainer/fonts).
+The example films use pictures and clips from Wikimedia Commons and NASA under their stated licences, music by Kevin MacLeod (incompetech.com, CC BY) and CC0 sound effects; the Lyric MV films use the songs [每顆星球都在加速離去](https://archive.org/details/every_planet_Is_leaving) by zonble (CC BY 3.0) and [Afterglow](https://www.joshwoodward.com/song/Afterglow) by Josh Woodward (CC BY 4.0), with their own lyrics; the Shoot Along films stand in for a user's own footage with phone clips from Wikimedia Commons (Wiki Loves Africa, mostly CC BY-SA 4.0, so those two films are CC BY-SA 4.0 too); the What If scenes use icons from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft, MIT); every source is listed on the [project page](https://haojingchen.github.io/ViralFactory/) and, film by film, in [cite.md](cite.md). Headings on the project page use a subset of [Smiley Sans](https://github.com/atelier-anchor/smiley-sans) (SIL OFL 1.1); the fonts in the films are listed with their licences in [types/explainer/fonts](skills/viralfactory/types/explainer/fonts).
 
 Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in a clip stays in the result.
 

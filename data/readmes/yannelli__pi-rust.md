@@ -106,6 +106,8 @@ pi-rust ports the upstream `pi` CLI and its libraries. This section lists the di
 
 ### Runtime
 
+- Sessions, settings, and RPC can carry the thinking levels `ultra`, `ultracode`, and `persistent` (see Additions). Upstream pi does not read them.
+- In print mode (`pi -p`), Ctrl+C stops the run as SIGTERM does: pi aborts the agent, disposes the runtime, and exits with code 130. Before any exit, pi waits up to 15 seconds for a background persistent response to be cancelled on the server. Upstream pi exits on Ctrl+C at once.
 - New Kimi Code OAuth logins use the global `.ai` endpoints.
   - For a mainland China login, set `KIMI_CODE_OAUTH_HOST=https://auth.kimi.com`.
   - A new login stores its OAuth and API endpoints for later refreshes. Older logins without this metadata keep their mainland endpoints.
@@ -133,7 +135,7 @@ pi-rust ports the upstream `pi` CLI and its libraries. This section lists the di
   - As in upstream pi, `getEntries()` and `getBranch()` of the extension's own session return the same entry objects on each call, and a message entry holds the message object that the `message_end` handlers received. The `context` of `turn_end` and `agent_before_settle` holds these objects too.
   - `getBranch()` follows the `parentId` that each entry had when it was read from the session. If an extension changes `parentId` on a returned entry, later paths in upstream pi follow the new value, but paths in pi-rust do not.
   - The other reads, such as `getEntry()` and `getLeafEntry()`, return new copies on each call. Changes to returned entries do not change the session.
-- The `tui` object of extension component factories has `mode`, but not `layoutRoot`, the fullscreen layout tree that upstream keeps private. Extensions that change that tree to place components beside the chat, such as the gentle-pi sidebar, cannot do it in pi-rust. See [Deferred work](docs/parity/GAPS.md#deferred-work).
+- The `tui` object of extension component factories has `mode`, but not `layoutRoot`, the fullscreen layout tree that upstream keeps private. pi-rust has layout slots for extension components instead (see Additions).
 - The extension SDK still has gaps in child sessions, resource loading, and model runtimes.
   - A `DefaultResourceLoader` with extensions serves one child session for each `reload()`. Its factories run in the caller's extension host.
   - `SettingsManager` supports custom storage and queued writes, with limits on JSON values and live object references.
@@ -197,6 +199,7 @@ pi-rust ports the upstream `pi` CLI and its libraries. This section lists the di
 | Ctrl+Enter (`app.message.interrupt`) stops the agent, also during a long tool call, and sends the queued messages and the editor text as one prompt | Needs Esc, which moves the queue to the editor, and then Enter | [Interactive commands](crates/pi-coding-agent/docs/commands.md) |
 | Esc clears the input draft when the agent is idle. Undo restores the draft. | | |
 | Submitted slash commands join prompts and shell commands in the Up and Down history | | |
+| Thinking modes after `max`: `ultra` (Codex Ultra), `ultracode` (Claude Code ultracode), and `persistent` (GPT-6.3 Astra persistent reasoning, with background streams that resume after a dropped connection and cancel on abort) | Thinking levels stop at `max` | [Thinking modes](crates/pi-coding-agent/docs/providers.md#thinking-modes-pi-rust-extension) |
 | `pi completion` and `pi doctor` | Has neither command | [CLI](crates/pi-coding-agent/docs/cli.md) |
 | `pi sessions` and `pi stats` | Lists and deletes sessions only in its session picker (`pi -r` and `/resume`). Shows usage only for the current session (`/session`). | [Sessions](crates/pi-coding-agent/docs/cli.md#sessions) |
 | `pi extensions` lists, installs, removes, enables, and disables extensions through the package and resource settings | | [Extensions](crates/pi-coding-agent/docs/cli.md#extensions) |
@@ -236,6 +239,7 @@ pi-rust ports the upstream `pi` CLI and its libraries. This section lists the di
 | MCP elicitation: servers can ask the user for form data or to open a URL. The extension events `mcp_elicitation` and `mcp_elicitation_result` can answer a request or change the answer of the user. | Has no MCP elicitation | [MCP elicitation events](docs/extensions/native-protocol.md#mcp-elicitation-events) |
 | The extension event `message_display` replaces the text of an assistant message on the screen in the TUI. The session and the model context keep the original text. | Has no display-only event. `registerMarkdownTransformer` changes the Markdown at each render. | [Events](docs/extensions/native-protocol.md#events) |
 | Deferred context: the `contextExposure` setting and the skill frontmatter `exposure: deferred` keep skills and extension context entries, such as agent configs, out of the system prompt. `tool_search` finds them. | Lists every skill in the system prompt. Only tools can be deferred. | [Deferred context](crates/pi-coding-agent/docs/deferred-context.md) |
+| Fullscreen layout slots ([#320](https://github.com/yannelli/pi-rust/issues/320)): `ctx.ui.setSidePanel(factory, { width })` places an extension component to the right of the transcript and `ctx.ui.setBottomBar(factory)` one below the dock, in fullscreen mode. The panel is drawn at `width` columns, or 30% of the terminal without it, so a panel that fills its width leaves the transcript the rest of the row. `null` or `undefined` clears a slot. | Keeps `tui.layoutRoot` private, so an extension cannot place components beside the chat | [#320](https://github.com/yannelli/pi-rust/issues/320) |
 | A choice of extension engine: the `extensionRuntime` setting, `--extension-runtime`, and `PI_EXTENSION_RUNTIME` (`quickjs`, `node`, or `auto`) | Always runs extensions on Node | [Extension runtime](crates/pi-coding-agent/docs/cli.md#extension-runtime) |
 
 ### Bug fixes that are open upstream

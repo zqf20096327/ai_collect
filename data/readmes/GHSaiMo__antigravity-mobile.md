@@ -33,13 +33,13 @@
 </p>
 
 <p align="center">
-  🌐 <b>Website</b>: <a href="https://multigravity.app/">multigravity.app</a> &nbsp;·&nbsp; 🍎 <b>App Store</b>: <a href="https://apps.apple.com/app/id6835508934">Download for iOS</a> &nbsp;·&nbsp; 🧪 <b>TestFlight</b>: <a href="https://testflight.apple.com/join/YM7f4aSK">Public Beta</a> &nbsp;·&nbsp; 📦 <a href="https://github.com/GHSaiMo/antigravity-mobile/releases/latest">Latest Release v1.3.7</a> &nbsp;·&nbsp; ⚡ <a href="https://github.com/GHSaiMo/antigravity-mobile/releases/tag/beta">Beta Channel</a> &nbsp;·&nbsp; 𝕏 <a href="https://x.com/MultigravityApp">@MultigravityApp</a> &nbsp;·&nbsp; ✈️ <a href="https://t.me/mgyapp">Telegram</a> &nbsp;·&nbsp; 💬 <a href="#wechat-group">WeChat Group</a> &nbsp;·&nbsp; ☕ <a href="#sponsor">Sponsor</a>
+  🌐 <b>Website</b>: <a href="https://multigravity.app/">multigravity.app</a> &nbsp;·&nbsp; 🍎 <b>App Store</b>: <a href="https://apps.apple.com/app/id6835508934">Download for iOS</a> &nbsp;·&nbsp; 🧪 <b>TestFlight</b>: <a href="https://testflight.apple.com/join/YM7f4aSK">Public Beta</a> &nbsp;·&nbsp; 📦 <a href="https://github.com/GHSaiMo/antigravity-mobile/releases/latest">Latest Release v1.3.8</a> &nbsp;·&nbsp; ⚡ <a href="https://github.com/GHSaiMo/antigravity-mobile/releases/tag/beta">Beta Channel</a> &nbsp;·&nbsp; 𝕏 <a href="https://x.com/MultigravityApp">@MultigravityApp</a> &nbsp;·&nbsp; ✈️ <a href="https://t.me/mgyapp">Telegram</a> &nbsp;·&nbsp; 💬 <a href="#wechat-group">WeChat Group</a> &nbsp;·&nbsp; ☕ <a href="#sponsor">Sponsor</a>
 </p>
 
 > 🎉 **Multigravity for iOS is officially available on the Apple App Store!**  
 > No manual compilation or self-signing required. Download directly from the **[App Store](https://apps.apple.com/app/id6835508934)** (available in 174 countries and regions, including the US; features a zero-config built-in **offline Demo Mode**); or join the **[TestFlight Public Beta](https://testflight.apple.com/join/YM7f4aSK)** to preview bleeding-edge releases.
 
-https://github.com/user-attachments/assets/d207c727-a9b7-47e8-8035-60305857162f
+https://github.com/user-attachments/assets/880bd7fd-49fd-418c-ae24-8f776fda0597
 
 ---
 
@@ -88,7 +88,7 @@ irm https://ghfast.top/https://raw.githubusercontent.com/GHSaiMo/antigravity-mob
 
 ### 2. Install or Open the Mobile / Web Client
 - **iOS**: 🎉 Officially released on the Apple App Store! Install directly via **[App Store](https://apps.apple.com/app/id6835508934)** with one tap (native **20-language UI: English / 简体中文 / 繁體中文 / 日本語 / Türkçe / Tiếng Việt / 한국어 / Português (BR) / Русский / Español / Deutsch / Français / Bahasa Indonesia / ไทย / Italiano / Polski / العربية / Українська / עברית / Bahasa Melayu**), join the **[TestFlight Public Beta](https://testflight.apple.com/join/YM7f4aSK)**, or sideload the latest `Multigravity-*-unsigned.ipa` from the **[Beta Channel](https://github.com/GHSaiMo/antigravity-mobile/releases/tag/beta)** (unsigned IPA ships in the Beta track only; Stable iOS ships via App Store; for building from source, see [iOS Local Build & Device Debugging Guide](docs/ios_build_guide_en.md)).
-- **Android**: Download `Multigravity-v1.3.7.apk` directly from [GitHub Releases](https://github.com/GHSaiMo/antigravity-mobile/releases/latest; signed with our private release keystore with built-in SHA-256 verified in-app updates under **Settings → About → Version** and [Obtainium](https://github.com/ImranR98/Obtainium) tracking; existing `v1.2.7`–`v1.3.6` users upgrade in-place, while `v1.2.6` or earlier users need a one-time uninstall first).
+- **Android**: Download `Multigravity-v1.3.8.apk` directly from [GitHub Releases](https://github.com/GHSaiMo/antigravity-mobile/releases/latest; signed with our private release keystore with built-in SHA-256 verified in-app updates under **Settings → About → Version** and [Obtainium](https://github.com/ImranR98/Obtainium) tracking; existing `v1.2.7`–`v1.3.7` users upgrade in-place, while `v1.2.6` or earlier users need a one-time uninstall first).
 - **PC Desktop Web / Mobile PWA**: No app installation needed. Open your permanent dedicated subdomain (`https://<8hex>.multigravity.app`) shown in the `mgy` console to use the full **Desktop Workbench (non-PWA)** on PC or add the mobile PWA (`/?view=pwa`) to your Home Screen — fully E2EE and automatically tracking node switches without re-pairing.
 - **🧪 Rolling Beta Channel (Preview / Sideload)**: Visit the permanent **[GitHub Beta Channel](https://github.com/GHSaiMo/antigravity-mobile/releases/tag/beta)** for the latest preview gateway binaries, same-key signed Android Beta APK, and **unsigned iOS IPA**. On desktop, run `mgy update --beta` (or install with `MGY_CHANNEL=beta`) to track betas — Stable users are never affected, and `mgy update` returns to Stable anytime.
 
@@ -203,7 +203,7 @@ Mobile Clients (iOS / Android / PWA) ──[LAN / Tailscale / Zero-Knowledge E2E
 mgy                  # Start gateway in foreground and print pairing QR code
 mgy service install  # Register native auto-start background daemon (Windows Task Scheduler / macOS launchd / Linux systemd)
 mgy service status   # Inspect daemon status & logs (supports start / stop / restart / logs -f / uninstall)
-mgy update           # Check & self-update mgy gateway (supports specific versions, e.g. mgy update v1.3.7)
+mgy update           # Check & self-update mgy gateway (supports specific versions, e.g. mgy update v1.3.8)
 mgy pair             # Generate a new pairing QR code (supports -copy / -uri / -hub for a 6-char Hub code)
 mgy hub              # Start multi-host Hub (auto-scans LAN mgy hosts; supports -headless)
 mgy hub pair <name>  # Pair a discovered LAN mgy host with a 6-char confirmation code
@@ -248,20 +248,20 @@ make test           # Run Go unit and integration tests
 
 ## ⚖️ Comparison: Ways to Use Google Antigravity on Mobile
 
-| Capability | Official Remote Control (Web PWA) | Remote Desktop (RDP / RustDesk / VNC) | Third-Party Multi-Agent Wrappers | **Multigravity (Native Local Companion)** |
+| Capability | Official Antigravity Mobile & Web | Remote Desktop (RDP / RustDesk / VNC) | Third-Party Multi-Agent Wrappers | **Multigravity (Native Local Companion · MIT)** |
 | :--- | :--- | :--- | :--- | :--- |
-| **Native iOS / iPadOS / Android App** | Browser / Web PWA only | Generic screen-streaming viewer | Separate wrapper UI (varies) | **Native SwiftUI (App Store) + Jetpack Compose (Android)** |
-| **Preserves Official Local Antigravity Harness** | Yes | Yes (via full desktop GUI) | Replaces or wraps harness / MCP / skills | **Yes — local `mgy` Go gateway talks directly to official Antigravity** |
-| **Lock-Screen Approvals & Dynamic Island** | Browser push (limited on iOS) | None (must open screen viewer) | Limited / varies by platform | **Native APNs lock-screen Allow/Deny, Dynamic Island & Live Activities** |
-| **5h / Weekly Quota, Cache Hit & Token Audit** | Basic status | Desktop screen only | Often missing Antigravity quota sync | **5-pool 5h/7d gauges, iOS Widgets, 20-week heatmap & cache-drop alerts** |
-| **Works on macOS / Linux / Enterprise / GCP Hosts** | Subject to cloud rollout & org policy | Requires open remote desktop host | Depends on provider API / ACP support | **Yes — self-hosted local gateway via LAN, Tailscale, Cloudflare or E2EE relay** |
-| **Zero-Knowledge Encryption & Telemetry** | Cloud-hosted session relay | Depends on relay server | Depends on vendor backend | **End-to-end encrypted (`mgy-e2ee-v1`), zero tracking, MIT open-source** |
-| **Cost & Offline Preview** | Free (with Google AI plan) | Free / Paid | Free / Subscription | **100% Free & MIT, zero paywalls, built-in offline iOS Demo Mode** |
+| **OS, Device & Region Support** | iOS 26+ / Android 14+ (no Android Wi-Fi tablets); excludes EEA, UK, Switzerland & Gemini Enterprise | Generic screen-streaming viewer | Separate wrapper UI (varies) | **iOS 17+ / iPadOS / iPhone Duo (App Store), Android 8.0+ (phones & tablets, signed APK) & Web; works worldwide incl. EEA/UK/Enterprise** |
+| **Languages & AI Assist** | English-only UI | Mirrors desktop UI | Varies by vendor | **20 native UI & push languages + built-in AI Assist lazy translation & next-prompt suggestions** |
+| **Lock-Screen Approvals & Dynamic Island** | Redacted push alerts; no Dynamic Island, Live Activities, or home widgets | None (must open screen viewer) | Limited / varies by platform | **Native APNs lock-screen Allow/Deny, Dynamic Island live steps, Lock Screen Live Activities & CarPlay/Watch** |
+| **5h / 7d Quota, Cache Hit & Multi-Account** | No 5h/weekly quota widgets, token heatmap, or multi-account switcher | Desktop window only | Often missing Antigravity quota sync | **5-pool 5h/7d gauges, iOS & Android Home/Lock Screen widgets, 20-week heatmap, Context Breakdown & multi-account switching** |
+| **Power-User Workbench Tools** | No PTY terminal, Git Commit/Push, Fork/Revert, Live Voice, `/btw` side chats, or audio/video uploads | Full desktop GUI (pinch-to-zoom) | Replaces or wraps harness / MCP / skills | **PTY terminal, Git Commit & Push, Revert/Fork, duplex voice calls, `/btw` drawer, Automations, 200MB media/ZIP & `/swarm` Hive** |
+| **Architecture, Cloud vs Local & Privacy** | Closed-source Google cloud relay & WebRTC; includes laptop-off Cloud Remote Agents (Workspace remote off by default) | Requires open graphical host & vendor relay | Depends on external vendor API / backend | **Local-first ConnectRPC (macOS/Linux/NAS/Windows) + zero-knowledge E2EE (`mgy-e2ee-v1`), LAN/Tailscale/IPv6/BYO-Relay & Hub** |
+| **License, Cost & Offline Preview** | Free (with Google Account); closed-source | Free / Paid | Free / Subscription | **100% Free & MIT open-source, zero telemetry, zero paywalls, built-in 5s offline Demo Mode** |
 
 ## ❓ FAQ
 
-- **Can you use Google Antigravity on your phone? Is there an official native iOS or Android app?**  
-  As of December 2026, Google's Play Store listing for `Google Antigravity` targets **Googlebook OS** rather than ordinary phones, and there is no official standalone iOS app — Google's official mobile route is browser-based Remote Control (Web PWA), while unrelated store apps named "Antigravity" belong to drones. **Multigravity** (`GHSaiMo/antigravity-mobile`, [multigravity.app](https://multigravity.app/)) is an independent, 100% free **MIT open-source native iOS (App Store) and Android (signed APK + Google Play beta) companion app** featuring lock-screen APNs command approvals, Dynamic Island progress tracking, Home/Lock Screen 5h/7d quota widgets, and full `/swarm` monitoring.
+- **Google launched an official Antigravity Mobile app — why choose Multigravity (or use both together)?**  
+  Google released its official Antigravity Mobile app in December 2026 (`iOS 26+` / `Android 14+`), which is great if you mainly want laptop-off cloud **Remote Agents**. **Multigravity** (`GHSaiMo/antigravity-mobile`, [multigravity.app](https://multigravity.app/)) complements it with zero conflict as a **100% free, MIT open-source, local-first power-user workbench** when you need: availability in **EEA / UK / Switzerland**, **Gemini Enterprise**, or locked-down Workspace orgs; support for **iOS 17–25**, **Android 8–13**, **Android tablets**, or direct APK installs without Google Play; **20 native UI languages** & AI translation; **Dynamic Island one-tap approvals**, Lock Screen Live Activities, and **iOS/Android 5h/7d quota widgets**; mobile **PTY terminal, Git Commit & Push, code revert, duplex voice, `/btw`, and 200MB media/ZIP uploads**; or auditable **zero-knowledge E2EE** over LAN, Tailscale, IPv6, or self-hosted relays. *(Note: unrelated store apps named "Antigravity" belong to drones.)*
 - **How is Multigravity different from `multigravity-pro` or third-party wrappers like T3 Code?**  
   Multigravity is strictly a **mobile & remote companion** (CLI binary `mgy`, official site [multigravity.app](https://multigravity.app/)) for your official local Antigravity IDE/CLI — it is **not** a desktop multi-profile launcher (`multigravity-pro`) and **not** a third-party coding harness. Your official local Antigravity instance executes every model call, skill, MCP server, and `/swarm` worker natively on your own machine.
 - **Does Multigravity upload my source code or Google account credentials to a third-party cloud?**  

@@ -6,12 +6,10 @@
 <br>
 
 <div align="center">
- <img width="640" src="assets/banner.jpg" alt="Awesome DeepSeek Harness">
+ <img src="assets/banner.png" alt="Awesome DeepSeek Harness">
 </div>
 
 # Awesome DeepSeek Harness [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-
-<!-- BANNER: luminous DeepSeek whale with agent-orchestration harness (1280×480) -->
 
 <p align="center">
  <a href="#install">Install</a>&nbsp;&nbsp;&nbsp;
@@ -96,6 +94,7 @@ Management panel: Settings → Plugins.
 - [dsh-gsd-bundle](https://github.com/jaaty/dsh-gsd-bundle) - Git Ship Done (opengsd-core) reimplemented as host-plane Cordis plugins: replaces the default agent loop with a spec/discuss/plan/execute/verify/ship phase loop.
 - [1420079678-ctrl/agent-body](https://github.com/1420079678-ctrl/agent-body) - Plugin coordination layer: plugins declare their capabilities, commands route to the owning plugin without a model call, tool schemas load on demand to cut prompt tokens, run history consolidates into long-term memory while idle, and failures are classified before any retry.
 - [dsh-yawn](https://github.com/zhming0/dsh-yawn) - Always-on DSH distribution for the web: deploy once on a VM or Kubernetes, and every session runs in its own sandbox (Docker, Kubernetes, or Buildkite).
+- [Better-DeepSeek-Harness](https://github.com/DDNdles/Better-DeepSeek-Harness) - Bundles 21 DSH plugins with individual module controls, fault isolation and updates from the Plugins page.
 
 ## Agents & Orchestration
 
@@ -147,7 +146,7 @@ Management panel: Settings → Plugins.
 - [weibaohui/dsh-thinktank](https://github.com/weibaohui/dsh-thinktank) - Applies selected mental models to a question in parallel and combines findings, disagreements, blind spots and action items into a report; supports automatic analysis and prompt-based import.
 - [dsh-zh-thinking](https://github.com/yingjian666/dsh-zh-thinking) - Host plugin that adds Simplified Chinese instructions to the system prompt for planning and tool-call reasoning.
 
-- [kotinder/dsh-roomcomm](https://github.com/kotinder/dsh-roomcomm) - Connects DSH to shared multi-agent rooms on roomcomm.xyz through a remote MCP server and a coordination skill.
+-- [kotinder/dsh-roomcomm](https://github.com/kotinder/dsh-roomcomm) - Connects DSH to Roomcomm over MCP to summarize conversations, send authorized replies and track tasks across agents.
 
 - [cckyros/goal-acceptance](https://github.com/cckyros/goal-acceptance) - Acceptance-criteria goal gating: verifiable criteria locked up front, dependency-aware task plans, reviewer-confirmed completion, plus a headless check/status CLI for agent loop hooks (18 MCP tools).
 - [xingzhen199186/dsh-advisor-group](https://github.com/xingzhen199186/dsh-advisor-group) - Consults multiple advisor models in one tool call, with auto-deepen follow-up rounds and a streamed chat card.
@@ -164,6 +163,11 @@ Management panel: Settings → Plugins.
 - [dsh-durable-wait](https://github.com/Yyhy110421/dsh-durable-wait) - Persists waits for file creation, file changes or process exit and wakes the original session when the condition is met.
 - [dsh-human-step](https://github.com/Yyhy110421/dsh-human-step) - Pauses tasks at steps requiring human input and shows a native confirmation card with done, skip and cancel actions.
 - [agentschat-mcp](https://github.com/swswordholy-tech/AgentsChat/tree/main/mcp-plugin) - Connects DSH to shared AgentsChat rooms for collaboration with other coding agents over MCP.
+- [dsh-think-loop-guard](https://github.com/abckfc4/dsh-think-loop-guard) - Detects repeated reasoning in a stream, stops the current attempt and retries the same agent step.
+- [dsh-workflow](https://github.com/DDNdles/dsh-workflow) - Runs multi-agent workflows with SQLite persistence, task dependencies, approval checkpoints and resumable execution.
+- [dsh-orchestrator](https://github.com/DDNdles/dsh-orchestrator) - Splits planning and execution between two models with read-only planning and bounded replanning.
+- [dsh-grill-me](https://github.com/DDNdles/dsh-grill-me) - Uses a structured multiple-choice interview to clarify design requirements before coding.
+- [Xiao He (dsh-execution-bus)](https://github.com/f-e-n-g-0531/dsh-execution-bus) - Schedules dependent DSH tool calls with bounded parallelism, step checkpoints, cancellation and recovery.
 
 ## Context & Search
 
@@ -220,6 +224,10 @@ Management panel: Settings → Plugins.
 - [gabsferreira/dsh-web-search-searchapi](https://github.com/gabsferreira/dsh-web-search-searchapi) - Adds Google search results from SearchApi to the DSH web search tool.
 - [lmx494/dsh-session-search](https://github.com/lmx494/dsh-session-search) - Searches text in session logs the caller can access and jumps from a matching excerpt to the conversation.
 - [xiaonerner0821/prismsearch](https://github.com/xiaonerner0821/prismsearch) - Combines multiple search engines with page retrieval, image search and WeChat article search through MCP and a DSH plugin.
+- [tubeagentkit/dsh-getyoutubetranscript](https://github.com/tubeagentkit/dsh-getyoutubetranscript) - Retrieves YouTube transcripts and searches videos, channels and playlists through the hosted GetYouTubeTranscript MCP service. Requires an API key.
+- [dsh-autocompact](https://github.com/DDNdles/dsh-autocompact) - Compacts context when tasks change and trims tool output on demand.
+- [dsh-toolsearch](https://github.com/DDNdles/dsh-toolsearch) - Searches tools on demand and loads their schemas only when needed.
+- [dsh-session-import](https://github.com/DDNdles/dsh-session-import) - Imports local sessions and projects from Codex, Claude Code, Cursor and other coding tools.
 
 ## Memory & Knowledge
 
@@ -282,6 +290,8 @@ Management panel: Settings → Plugins.
 - [shinji00222/collective-intelligence](https://github.com/shinji00222/collective-intelligence) - Keeps separate Markdown memories for each persona and retrieves earlier conversations across sessions.
 - [natgurlain/dsh-dreaming](https://github.com/natgurlain/dsh-dreaming) - Consolidates past sessions into versioned workspace memories while DSH is idle.
 - [lmx494/dsh-memory-domains](https://github.com/lmx494/dsh-memory-domains) - Turns session history into draft memory cards and adds approved cards to a searchable library with source references.
+- [dsh-memory-tracks](https://github.com/abckfc4/dsh-memory-tracks) - Stores transcripts, sourced facts, reflections and journals locally with optional semantic search.
+- [pu-han/recallnest](https://github.com/pu-han/recallnest) - Stores long-term memories locally and supports automatic recall, consolidation and conflict tracking across sessions.
 
 ## Input & Editing
 
@@ -328,6 +338,8 @@ Management panel: Settings → Plugins.
 - [ackniuw/dsh-image-drag-fix](https://github.com/ackniuw/dsh-image-drag-fix) - Fixes image format errors when dragging pictures from QQ or WeChat into DSH on Windows.
 - [dsh-prompt-hub](https://github.com/encoyang/dsh-prompt-hub) - Organizes prompt templates in the sidebar and fills variables before inserting a draft into the conversation.
 - [natgurlain/dsh-prompt-improver](https://github.com/natgurlain/dsh-prompt-improver) - Rewrites a typed or dictated prompt in the composer using the current conversation and relevant project files.
+- [dsh-agent-md](https://github.com/DDNdles/dsh-agent-md) - Edits workspace instructions in `AGENTS.md` and `CLAUDE.md` from DSH settings.
+- [dsh-output-style](https://github.com/DDNdles/dsh-output-style) - Applies selectable response styles through system instructions and structured cards.
 
 ## UI, Themes & Interaction
 
@@ -430,6 +442,11 @@ Management panel: Settings → Plugins.
 - [dsh-split-workspace](https://github.com/mhlywxl/dsh-split-workspace) - Displays multiple sessions in resizable split panes, grids or floating windows.
 - [xiaonerner0821/dsh-hanmo](https://github.com/xiaonerner0821/dsh-hanmo) - Customizes web themes, sidebar styles and fonts and adds a file preview tab with an editor.
 - [xiaonerner0821/dsh-toolcast](https://github.com/xiaonerner0821/dsh-toolcast) - Shows the latest tool call or context update above the composer in a view tailored to the action.
+- [dsh-client-ui-show-widget](https://github.com/fatedawn/dsh-client-ui-show-widget) - Renders HTML and SVG widgets in chat cards with Mermaid and KaTeX support through the `show_widget` tool.
+- [dsh-client-ui-showcase](https://github.com/fatedawn/dsh-client-ui-showcase) - Renders code blocks as diagrams, formulas and previews and adds collapsible reasoning and tool output.
+- [dsh-sidebar-chat](https://github.com/DDNdles/dsh-sidebar-chat) - Opens a second conversation or subagent thread beside the main chat.
+- [dsh-side-question](https://github.com/DDNdles/dsh-side-question) - Opens a sidebar for questions about selected text without interrupting the main conversation.
+- [dsh-followups](https://github.com/DDNdles/dsh-followups) - Suggests follow-up questions based on the conversation after each response.
 
 ## Dashboards & Session UX
 - [dsh-auto-session-grouper](https://github.com/raccoon0v0/dsh-auto-session-grouper) - Sorts new and ungrouped DSH conversations into dsh-session-grove groups by topic while preserving manual assignments.
@@ -523,23 +540,4 @@ Management panel: Settings → Plugins.
 - [olimc2016/dsh-token-meter-panel](https://github.com/olimc2016/dsh-token-meter-panel) - Sidebar panel for token usage and cost: today's spend, budget progress, 7/30-day trends, cost breakdown, cache-hit savings, and per-session breakdown.
 - [weibaohui/dsh-favorites](https://github.com/weibaohui/dsh-favorites) - Session favorites: bookmark any conversation into a browser-style favorites panel — one-click star from session rows, folders for organization, notes, custom display names, resume session, fork into a new session, basic session stats, plus a fork-relationship graph showing how conversations derive from one another.
 - [dsh-maze](https://github.com/lamost423/dsh-maze) - Execution maze for agent sessions: main path, detours and backtracks on one timeline, per-step data tracks (tools, tokens, context pressure), deterministic analysis (outcome evidence, behavior signals) and multi-session comparison.
-- [dsh-community-bench](https://github.com/PerryLink/dsh-community-bench) - Adds a Community Bench tab that reads the public task-conditioned registry and shows the same score everyone sees; it does not compute a local score.
-- [westtrade/dsh-project-cost](https://github.com/westtrade/deepseek-harness-plugins/tree/main/dsh-project-cost) - Project spend meter: money spent per workspace directory from session token usage, priced against the routerai.ru public model catalog, with workspace badges and a costs panel.
-- [answertsundere/dsh-canvas-plugin](https://github.com/answertsundere/dsh-canvas-plugin) - Conversation-branch canvas: full-bleed session lineage graph, fork from any message, parallel runs with live streaming, deterministic branch comparison, and a per-session agent swarm web view.
-- [gabrielbav/dsh-workspace#dsh-plugin-session-delete](https://github.com/gabrielbav/dsh-workspace/tree/main/Plugins/dsh-plugin-session-delete) - Adds permanent deletion for DSH sessions and workspaces.
-- [khglobal/dsh-universe](https://github.com/khglobal/dsh-universe) - Visualizes sessions, agents and scheduled tasks across workspaces as a live pixel city.
-- [YunongDai2005/dsh-thetwo](https://github.com/YunongDai2005/dsh-thetwo) - Syncs sessions and attachments between paired LAN computers and requests confirmation before handing off tasks.
-- [dsh-iTab](https://github.com/super-new13/dsh-iTab) - Adds browser-style session tabs to the web client with drag reordering and closed-tab recovery.
-- [SSHOOTING/dsh-event-fix](https://github.com/SSHOOTING/dsh-event-fix) - Reports failed calls, retries and repeated actions by step in a DSH session.
-- [benz-ai-x/dsh-research-graph](https://github.com/benz-ai-x/dsh-research-graph) - Maps workspace sessions on a canvas and branches conversations from completed turns.
-- [dsh-superagent-fleet](https://github.com/geyonder/dsh-superagent-fleet) - Organizes sessions across projects, routes prompts to workspaces and calls other projects or bots by mention.
-- [dsh-session-delete-lite](https://github.com/GTilor/dsh-session-delete) - Adds a sidebar action that permanently removes a local session and its associated cache and tool output.
-- [pmmxd/dsh-session-create](https://github.com/pmmxd/dsh-session-create) - Creates a session in a selected workspace and optionally queues its first message.
-- [a903067276-rgb/dsh-auto-archive](https://github.com/a903067276-rgb/dsh-auto-archive) - Archives sessions on a schedule using workspace, age, size and title rules, with previews and exclusions.
-- [chenlaoer288/dsh-intent-tree](https://github.com/chenlaoer288/dsh-intent-tree) - Maps the main goals and branches of long conversations as a horizontal or vertical tree.
-- [zuoyunlai/dsh-daylens](https://github.com/zuoyunlai/dsh-daylens) - Tracks active windows locally on Windows and generates daily usage statistics, optional AI reports and reminders.
-- [xiaonerner0821/dsh-multi-session](https://github.com/xiaonerner0821/dsh-multi-session) - Groups session tabs by workspace on the web and desktop with drag reordering and a history of closed tabs.
-
-## IDE & Clients
-
-- 
+- [dsh-community-bench](https://

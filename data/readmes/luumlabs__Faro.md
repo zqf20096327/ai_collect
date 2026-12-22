@@ -16,13 +16,13 @@
 
 <p align="center"><img src=".github/media/preview/faro-voice-panel.gif" width="238" height="48" alt="Faro speaking in the compact Mac panel. The speaker button silences replies."></p>
 
-**Talk and listen.** Install **Parakeet** in *Settings → How I work → Voice* for live dictation in chat and the panel. Press **⌘D** in the panel and leave the mic on. Faro reads its answer aloud, then listens again. Press **Esc twice** to stop. [Setup and permissions](docs/features.md#faro-on-screen)
+**Talk and listen.** Install **Parakeet** in *Settings → How I work → Voice* for live dictation in chat and the panel. On the development branch, opening the panel starts voice if a mic is available. **⌘D** toggles the mic. Faro reads its answer aloud, then listens again. Press **Esc twice** to stop. [Setup and permissions](docs/features.md#faro-on-screen)
 
 ## While you’re away
 
 > Keep an eye on my flight. If I need to leave early, let me know.
 
-Faro checks your connected inbox and calendar, follows up on tasks and respects quiet hours. See what changed overnight in the **Logbook**.
+Faro checks your connected inbox and calendar and respects quiet hours. Catch up in the **Logbook**. On the development branch, **Tasks** keeps scheduled work out of your chat.
 
 ![Roadworks on the way to the airport. Faro suggests leaving at 7:30, shows an insurance comparison in progress and scrolls to tomorrow’s agenda.](.github/media/preview/logbook-en.gif)
 

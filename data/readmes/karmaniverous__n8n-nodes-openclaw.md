@@ -162,3 +162,9 @@ npm run knip          # Unused exports/dependencies check
 - [OpenClaw](https://github.com/openclaw/openclaw) — the AI agent framework
 - [OpenClaw Docs](https://docs.openclaw.ai) — full documentation
 - [n8n Community Nodes](https://docs.n8n.io/integrations/community-nodes/) — how community nodes work
+
+---
+
+Built for you with ❤️ on Bali! Find more great tools & templates on [my GitHub Profile](https://github.com/karmaniverous).
+
+Need a team that builds like this? [John Galt Services](https://johngalt.id) gets it done fast, right, and for less than you'd expect.

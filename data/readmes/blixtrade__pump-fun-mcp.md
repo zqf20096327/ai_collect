@@ -107,6 +107,14 @@ Real output from a run on 18 November 2026:
 ```text
 pump-fun-mcp: Solana memecoin and pump.fun tools for AI assistants (MCP, stdio)
 
+Usage:
+  pump-fun-mcp [--help] [--version] [-v]
+
+Options:
+  --help       Show this help message
+  --version    Show the server version
+  -v           Show the server version
+
 Add it to your MCP client, for example Claude Code:
 
 claude mcp add pump-fun -- node /path/to/pump-fun-mcp/bin/pump-fun-mcp.js
@@ -161,6 +169,15 @@ Want all of this in one place, live, with AI on every coin? **[Open BLIX](https:
 ## Disclaimer
 
 This is research software, not financial advice. Memecoins are extremely volatile and most go to zero. Never trade more than you can afford to lose. The data comes from free third-party APIs that can be wrong, late or unavailable.
+
+## Programmatic usage
+
+```js
+import { handle, TOOL_MAP } from "@blixtrade/pump-fun-mcp";
+
+const res = await handle({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+console.log(res.result.tools.map((t) => t.name));
+```
 
 ## License
 

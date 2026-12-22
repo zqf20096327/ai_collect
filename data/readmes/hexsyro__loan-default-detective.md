@@ -39,6 +39,25 @@ All numbers below are on the same held-out test set (203,154 loans, 19.5% defaul
 
 ---
 
+## 🤗 Pretrained Model
+ 
+Random Forest and Logistic Regression default classifiers. Available on Hugging Face: [hexsyro/loan-default-model](https://huggingface.co/hexsyro/loan-default-model)
+ 
+```bash
+pip install huggingface_hub
+```
+ 
+```python
+from huggingface_hub import snapshot_download
+ 
+model_dir = snapshot_download("hexsyro/loan-default-model")
+print(model_dir)
+```
+ 
+> Random Forest ROC-AUC 0.709. Not for real lending decisions.
+ 
+See the model card for inputs and usage. Only load `.joblib` files you trust.
+
 ## 📁 Repository Structure
 
 ```

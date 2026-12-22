@@ -1,8 +1,10 @@
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=60uvhLwkADg">
+    <img src="assets/resources/video-cover-en.jpg" alt="Watch X-AnyLabeling in action" width="100%" />
+  </a>
+</p>
+
 <div align="center">
-  <p>
-    <a href="https://github.com/CVHub520/X-AnyLabeling/" target="_blank">
-      <img alt="X-AnyLabeling" height="200px" src="anylabeling/resources/images/logo.png"></a>
-  </p>
 
 [English](README.md) | [简体中文](README_zh-CN.md)
 
@@ -28,6 +30,7 @@
 
 ## 🥳 What's New
 
+- `2026-12-20`: Add support for [FLUX.1 Fill](./examples/generation/flux_fill/README.md) with multi-region inpainting and iterative editing.
 - `2026-12-18`: Add MiniCPM-OCR 1.0 for [document parsing](./examples/document_parsing/minicpm_ocr_1_0/README.md) and [six OCR tasks](./examples/optical_character_recognition/minicpm_ocr_1_0/README.md), including key information extraction.
 - `2026-11-04`: Add support for [SAM 3.1 Video](./examples/interactive_video_object_segmentation/sam3/README.md) with text-prompted multi-object tracking and interactive point segmentation.
 - `2026-11-03`: Add an adjustable image grid with optional cell labels for inspecting annotations.
@@ -81,6 +84,7 @@
 | 🔗 Relation Recognition | RelateAnything |
 | 🧩 Segment Anything | SAM 1/2/3/3.1, SAM-HQ, SAM-Med2D, EdgeSAM, EfficientViT-SAM, MobileSAM |
 | ✂️ Image Matting | RMBG 1.4/2.0 |
+| 🎨 Image Generation | FLUX.1 Fill |
 | 💡 Proposal | UPN |
 | 🏷️ Tagging | RAM, RAM++ |
 | 📄 OCR | PP-OCRv4, PP-OCRv5, PP-OCRv6, MiniCPM-OCR 1.0 |
@@ -144,6 +148,8 @@
   - [SAM3 / SAM3.1-Video](./examples/interactive_video_object_segmentation/sam3/README.md)
 - [Matting](./examples/matting/)
   - [Image Matting](./examples/matting/image_matting/README.md)
+- [Generation](./examples/generation/)
+  - [FLUX.1 Fill](./examples/generation/flux_fill/README.md)
 - [Relation](./examples/relation/)
   - [RelateAnything](./examples/relation/relateanything/README.md)
 - [VFM](./examples/vision_foundation/)

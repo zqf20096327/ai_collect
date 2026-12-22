@@ -36,6 +36,7 @@ Each of the 127 units lists what to know, how deep to go (explain, implement, di
 3. [Knowledge tree](docs/en/knowledge-tree.md): 17 modules, 127 units, 708 topics.
 4. [Self-check questions](docs/en/self-check.md): 381 interview-style questions, three per unit, for finding gaps before interviews.
 5. [Labs](docs/en/labs.md) → [capstones](docs/en/capstones.md) → [assessment](docs/en/assessment.md).
+   Use the [acceptance checklist](docs/en/project-acceptance.md), [P3/P4 worked proposals](docs/en/capstone-examples.md) and [JD-to-project mapping](docs/en/jd-project-map.md) to build verifiable portfolio evidence.
 6. [Stack decisions](docs/en/stack-decisions.md), [repositories](docs/en/open-source.md), [resource policy](docs/en/resource-policy.md).
 
 [CS329Z / CS336 course mapping](docs/en/course-audit.md): where each course’s material fits in the units, and how deep to go.

@@ -3,9 +3,9 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/scavio-ai/scavio-mcp?style=social)
 ![License](https://img.shields.io/github/license/scavio-ai/scavio-mcp)
 
-[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2304 tools across 325 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
+[Scavio](https://scavio.dev?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) is a unified [Web Search API](https://scavio.dev/docs/search-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme) and MCP server that gives AI agents web search, page extraction, and structured data from e-commerce, social, travel, jobs, real-estate, app-store, ad-library and company-filing sources. 2425 tools across 337 platforms plus Extract, Company Enrich, map, crawl and batch, one API key.
 
-**You do not load 2304 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2304 would put ~5302KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
+**You do not load 2425 tools.** The remote server lists 5 tools, about 1,200 tokens, and the agent finds the rest when it needs them: see [How tools load](#how-tools-load). Registering all 2425 would put ~5396KB of tool definitions, over a million tokens, into every session. Running locally, the default is 146 tools on the most used platforms.
 
 ## Remote MCP Server
 
@@ -209,7 +209,7 @@ Add to settings (`Cmd+,`):
 
 ### Remote server: every platform through 5 tools
 
-`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2304 with
+`https://mcp.scavio.dev/mcp` lists 5 tools, about 5KB, and reaches all 2425 with
 them:
 
 | Tool | What it does |
@@ -226,8 +226,8 @@ listed. To limit what can be found and run, add `?mode=search&platforms=costco,k
 
 ### Choosing which tools load
 
-To list tools in full instead, name the platforms you need. Scavio exposes 2304
-tools, and loading all of them costs ~5302KB of `tools/list`: over a million tokens
+To list tools in full instead, name the platforms you need. Scavio exposes 2425
+tools, and loading all of them costs ~5396KB of `tools/list`: over a million tokens
 of context in every session, and more tools than some clients accept. The sizes
 below are measured, not estimated: `npm run toolslist` reproduces them.
 
@@ -236,7 +236,7 @@ below are measured, not estimated: `npm run toolslist` reproduces them.
 | Value | Registers |
 |-------|-----------|
 | `default`, or *(unset)* when running locally | Every platform 0.12.x had, plus `extract` and `company` — **146 tools, 119KB** |
-| `all` | every platform — **2304 tools, ~5302KB** |
+| `all` | every platform — **2425 tools, ~5396KB** |
 | `extract,sec,g2` | just those platforms — 18 tools, 21KB |
 | `default,zillow,metaads` | the default set plus two more — 149 tools, 122KB |
 | `default,chatgpt,gemini` | the default set plus ChatGPT and Gemini — 145 tools, 117KB |
@@ -487,6 +487,12 @@ single page.
 | `search_amazon` | Search product listings across 22 marketplaces (no sort option; optional price range) |
 | `get_amazon_product` | Get full product details by ASIN |
 | `get_amazon_offers` | List every seller offering an ASIN, with buy-box winner; filter to Amazon itself, one seller or a price range |
+| `get_amazon_bestsellers` | Best Sellers or New Releases top 100 for a category, with subcategories to drill into |
+| `get_amazon_categories` | One level of the category tree, with node ids |
+| `get_amazon_category` | Products in a category (browse node), paged |
+| `get_amazon_seller` | A marketplace seller's ratings by period, star breakdown and latest feedback (amazon.com) |
+| `get_amazon_seller_products` | A seller's storefront, paged |
+| `get_amazon_search_suggestions` | Autocomplete terms for a partial query |
 | `get_amazon_options` | List the supported marketplaces and their country codes (free) |
 
 ### [Walmart API](https://scavio.dev/docs/walmart-api?utm_source=npm-mcp&utm_medium=package&utm_campaign=readme)
@@ -499,7 +505,9 @@ single page.
 | `get_walmart_category` | Products within a category, same product shape as search; `sold_by_walmart` drops marketplace sellers |
 | `get_walmart_offers` | The buy-box offer for a product: price, seller, condition, buy-box flag |
 | `get_walmart_seller` | Marketplace seller storefront: name, rating, Pro Seller badge, business details |
-| `get_walmart_seller_products` | A seller's catalogue; `total_count` is the real size |
+| `get_walmart_seller_products` | A seller's catalogue, 40 a page with `page` and `has_next_page` |
+| `get_walmart_search_suggestions` | walmart.com search-box completions for a partial term, plus shortcut links |
+| `get_walmart_categories` | Every walmart.com department and subcategory, with `category_id` for `get_walmart_category` |
 | `get_walmart_stores` | Stores near a US ZIP or Canadian postal code, nearest first, with `store_id`, address, distance and hours |
 
 Walmart is priced by the request body, not at a flat rate: `com` (US, default)
@@ -515,9 +523,9 @@ echoes the store it used in `data.location`. `get_walmart_product` accepts
 
 Two shapes to plan for. `get_walmart_offers` returns the buy-box winner only —
 Walmart server-renders just that one offer, so expect a single row even when
-`total_offer_count` is higher. And `get_walmart_seller_products` is capped at
-roughly the first 40 items with no page or cursor parameter; read `total_count`
-to know you are looking at a slice. Both seller tools need the NUMERIC
+`total_offer_count` is higher. And `get_walmart_seller_products` returns 40
+items a page: pass `page` and keep going while `has_next_page` is true. Both
+seller tools need the NUMERIC
 `seller_catalog_id` from a product, search or offers response — the GUID-form
 `seller_id` in those same responses 404s.
 
@@ -728,6 +736,7 @@ Kuaishou is priced per endpoint, not at a flat rate: `get_kuaishou_profile` and 
 | `search_ebay` | Search live or SOLD listings: price, condition, bids, shipping, seller feedback |
 | `get_ebay_product` | One listing in full: price, condition, images, item specifics, shipping, returns, auction state |
 | `get_ebay_seller` | Seller profile card: store name, feedback score, items sold, followers, location |
+| `get_ebay_seller_feedback` | A member's feedback, paged: score, 1/6/12-month counts, detailed seller ratings, each feedback with rating, comment, item and price |
 
 1 credit per call. `get_ebay_seller` is a profile card and cannot enumerate a catalogue - list a seller's inventory with `search_ebay` and `seller` set and no keyword. `sold: true` searches completed listings that actually sold; on that view eBay publishes no headline count, so `total_results` is null. `per_page` accepts only 60, 120 or 240.
 
@@ -1327,16 +1336,4 @@ what was charged.
 `country` is `us` (www.discounttire.com, USD) on every tool: Discount Tire and
 America's Tire are one catalog sold in the United States only. Prices, stock and
 promotions are per store: the price tools (search, vehicle tires, product,
-model, wheels, browse) take `store` (a store code from `get_discounttire_stores`)
-or `zip` (the nearest store is used), and every answer names the store used in
-`store`. Price can differ between stores and is not different at every store:
-measured 2026-11-25, Michelin Defender 2 225/65R17 (item 108547) was $206 a tire
-at 9 stores in 8 states and $205 at an America's Tire store in New Jersey; across
-45 tires, the stores measured in Texas, Florida and Washington showed no
-differences, a California store 1, a Michigan store 3 and the New Jersey store
-13 of 32. `price` is
-per tire or wheel: Discount Tire publishes no set-of-four price, so 4 x price is
-arithmetic, not a Discount Tire price. Promotions are Discount Tire's own title
-and text with its end date (`ends`, ISO 8601 UTC, and `ends_text` as given); no
-start date. The vehicle chain for a 2022 Ford F-150 XLT Crew Cab 2WD is year
-2022, make Ford, `ve
+model, wheels, browse) t

@@ -12,7 +12,7 @@
 ![Cited](https://img.shields.io/badge/every%20claim-cited%20to%20a%20real%20message-2ea44f)
 ![Bilingual](https://img.shields.io/badge/Hebrew%20%2B%20English-cross--lingual%20retrieval-0A66C2)
 ![No hallucination](https://img.shields.io/badge/the%20API-retrieves%2C%20never%20invents-2ea44f)
-![Version](https://img.shields.io/badge/version-0.8.7-8A5CF6)
+![Version](https://img.shields.io/badge/version-0.8.8-8A5CF6)
 
 </div>
 

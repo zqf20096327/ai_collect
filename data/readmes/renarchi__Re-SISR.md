@@ -21,7 +21,7 @@ Each release includes model weights, available variants and model-specific notes
 
 ## Licensing
 
-- **Adore and later releases:** CC BY-NC-SA 4.0.
+- **Adore and later models published in this repository:** CC BY-NC-SA 4.0, unless a model states otherwise.
 - **Earlier releases, including Fallin and Alchemy:** CC BY 4.0.
 
 See [LICENSE.md](LICENSE.md) for the full terms and [COMMERCIAL_AUTHORIZATIONS.md](COMMERCIAL_AUTHORIZATIONS.md) for commercial exceptions.

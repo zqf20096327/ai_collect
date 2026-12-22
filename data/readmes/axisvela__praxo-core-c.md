@@ -1,6 +1,6 @@
 # PRAXO-CORE for C
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. C11 implementation of the PRAXO-CORE Core contract with source version `0.25.0`. The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the reference implementation.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. C11 implementation of the PRAXO-CORE Core contract with source version `0.27.0`. The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the reference implementation.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-c` |
 | Registry | [xmake](https://packages.xmake.io/packages/praxo-core) |
 | Install | `xrepo install praxo-core` |
-| Current version | `0.25.0` |
+| Current version | `0.27.0` |
 | Registry publication | published |
-| Publication status | published on xmake 0.16.0; source tag c/v0.25.0; vcpkg and Conan submissions open |
-| Canonical source tag | [`c/v0.25.0`](https://github.com/axisvela/praxo-core/tree/c/v0.25.0) |
+| Publication status | published on xmake 0.16.0; source tag c/v0.27.0; vcpkg and Conan submissions open |
+| Canonical source tag | [`c/v0.27.0`](https://github.com/axisvela/praxo-core/tree/c/v0.27.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/c/ |
@@ -48,7 +48,7 @@ See the [full C README](language/c/README.md) for complete installation, build, 
 | Gemini model | native (transport seam) | `PxGemini`; caller supplies HTTP transport; `px_gemini_generate_stream` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `PxMcpClient`; caller supplies `PxMcpTransport` |
 | Harmovela sink | native (transport seam) | `praxo_harmovela`; caller supplies HTTP transport |
-| OpenTelemetry sink | native (transport seam) | `PxOtelSink`; caller supplies `PxOtelTransport` |
+| OpenTelemetry sink | native (transport seam) | `PxOtelSink` and `PxOtelMetrics`; caller supplies `PxOtelTransport` |
 | Subagent delegation | native (synchronous seam) | `px_subagent_run`; no asynchronous manager |
 | Retriever | native | `PxDocument`, `PxRetriever`, `px_retrieve` |
 

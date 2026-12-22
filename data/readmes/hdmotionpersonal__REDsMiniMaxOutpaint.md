@@ -2,11 +2,11 @@
 
 # Red'sMiniMaxOutpaint
 
-**Video outpainting for ComfyUI · MiniMax H3 · v1.1**
+**Video outpainting for ComfyUI · MiniMax H3 · v1.1.1**
 
 Extend a shot beyond its original frame. Drag the canvas edges, guide the new scene with text or images, and watch it take shape inside one node.
 
-[**Install**](#installation) · [**Agent API**](#ai-agents) · [**Canvas editor**](#editor) · [**Live preview**](#h3-live) · [**Examples folder**](examples/) · [**Download examples with media**](https://github.com/hdmotionpersonal/RedsMiniMaxOutpaint/archive/refs/heads/codex/example-media.zip)
+[**Install**](#installation) · [**Agent API**](#ai-agents) · [**Canvas editor**](#editor) · [**Live preview**](#h3-live) · [**Examples folder**](examples/) · [**Download examples with media**](https://github.com/hdmotionpersonal/REDsMiniMaxOutpaint/archive/refs/heads/codex/example-media.zip)
 
 </div>
 
@@ -36,11 +36,13 @@ Extend a shot beyond its original frame. Drag the canvas edges, guide the new sc
 </tr>
 </table>
 
-Version **1.1** is the default for new installations. [Legacy v1.0 guide](https://github.com/hdmotionpersonal/RedsMiniMaxOutpaint/blob/v1.0.0/README.md)
+Version **1.1.1** is the default for new installations. [Legacy v1.0 guide](https://github.com/hdmotionpersonal/REDsMiniMaxOutpaint/blob/v1.0.0/README.md)
 
 ## AI agents
 
 **MiniMaxH3VideoOutpaint** extends video borders from two inputs, `source_file` and `canvas`. Ask for a ratio, an exact size or four margins. Check the framing before spending GPU time. Run over HTTP without opening the editor or generating previews.
+
+The Registry package includes the server node. Download the standalone client and skill from the GitHub repository. For dedicated servers, replace the old environment switch with an empty `.agent-only` file before restarting. Sparse installs without the editor select this mode automatically.
 
 [Portable SKILL.md](skills/minimax-video-outpaint/SKILL.md) · [Headless installation and API](skills/minimax-video-outpaint/references/api.md) · [Minimal JSON request](skills/minimax-video-outpaint/references/request.json)
 
@@ -54,10 +56,14 @@ Add `--check` to validate the plan on the server. Only `--submit` queues a rende
 
 ## Installation
 
-Run this from the ComfyUI directory to install v1.1.
+Search for [redsminimaxoutpaint](https://registry.comfy.org/nodes/redsminimaxoutpaint) in ComfyUI Manager and select **1.1.1**. For a Git installation, use the command below. Install only one copy.
+
+The [example workflows](examples/) identify the Registry package as `redsminimaxoutpaint` version `1.1.1`. If the editor is missing, open **Install Missing Custom Nodes** in Manager, select the package and restart ComfyUI after installation. If the catalog is stale, refresh it first. Git checkouts may appear as nightly builds.
+
+Run this from the ComfyUI directory for a Git installation.
 
 ```sh
-git clone --single-branch https://github.com/hdmotionpersonal/RedsMiniMaxOutpaint.git custom_nodes/RedsMiniMaxOutpaint
+git clone --single-branch https://github.com/hdmotionpersonal/REDsMiniMaxOutpaint.git custom_nodes/RedsMiniMaxOutpaint
 ```
 
 <details>
@@ -215,7 +221,7 @@ Each step saves a looping WebP under `output/reds_outpaint/previews/<run_id>/ste
 
 Changing fps rebuilds the selected step from its saved x0 and applies the rate to subsequent steps. Earlier steps rebuild on demand. Manual rate changes and CPU decoding use one pass and respect the frame cap when refinement is off.
 
-TAEH3 decodes one frame at a time on CUDA and releases the decoder before WebP encoding. The native PyTorch allocator uses a private preview pool. If CUDA is unavailable or fails, a separate CPU process handles decoding. Browsers with ImageDecoder close each frame after drawing it.
+TAEH3 decodes one frame at a time on CUDA and releases the decoder before WebP encoding. The native PyTorch allocator uses a private preview pool. If CUDA is unavailable or fails, the preview thread decodes on the CPU without changing global device settings. Browsers with ImageDecoder close each frame after drawing it.
 
 The disk cache in `temp/reds_h3_latents` keeps up to 512 MiB of processed snapshots and always retains the latest step. Pending work can temporarily use extra space. Eviction or a server restart prevents rebuilding affected steps.
 

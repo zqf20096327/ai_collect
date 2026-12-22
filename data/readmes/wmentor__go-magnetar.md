@@ -4,7 +4,7 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/Go-1.27.5-00ADD8?style=flat" alt="Go Version"> <img src="https://img.shields.io/github/v/release/wmentor/go-magnetar?label=Release&color=00ADD8&style=flat" alt="Latest Release"> <img src="https://img.shields.io/badge/License-MIT-00ADD8?style=flat" alt="MIT License"> <img src="https://img.shields.io/badge/TUI-ON-00ADD8?style=flat" alt="TUI ON"> <img src="https://img.shields.io/badge/RAG-ON-00ADD8?style=flat" alt="RAG ON"> <img src="https://img.shields.io/badge/MCP-ON-00ADD8?style=flat" alt="MCP ON"> <img src="https://img.shields.io/github/stars/wmentor/go-magnetar?label=Stars&color=00ADD8&style=flat" alt="GitHub Stars"> <img src="https://img.shields.io/github/forks/wmentor/go-magnetar?label=Forks&color=00ADD8&style=flat" alt="GitHub Forks"> <img src="https://img.shields.io/badge/Code%20coverage-60%25-00ADD8?style=flat" alt="Code coverage"> <img src="https://img.shields.io/badge/PRs-welcome-00ADD8?style=flat" alt="PRs Welcome">
+<img src="https://img.shields.io/badge/Go-1.27.5-00ADD8?style=flat" alt="Go Version"> <img src="https://img.shields.io/github/v/release/wmentor/go-magnetar?label=Release&color=00ADD8&style=flat" alt="Latest Release"> <img src="https://img.shields.io/badge/License-MIT-00ADD8?style=flat" alt="MIT License"> <img src="https://img.shields.io/badge/TUI-ON-00ADD8?style=flat" alt="TUI ON"> <img src="https://img.shields.io/badge/RAG-ON-00ADD8?style=flat" alt="RAG ON"> <img src="https://img.shields.io/badge/MCP-ON-00ADD8?style=flat" alt="MCP ON"> <img src="https://img.shields.io/github/stars/wmentor/go-magnetar?label=Stars&color=00ADD8&style=flat" alt="GitHub Stars"> <img src="https://img.shields.io/github/forks/wmentor/go-magnetar?label=Forks&color=00ADD8&style=flat" alt="GitHub Forks"> <img src="https://img.shields.io/badge/Code%20coverage-65%25-00ADD8?style=flat" alt="Code coverage"> <img src="https://img.shields.io/badge/PRs-welcome-00ADD8?style=flat" alt="PRs Welcome">
 
 ---
 
@@ -270,6 +270,7 @@ go-magnetar includes a declarative flow engine for multi-step agent workflows. D
 - **Progress tracking** — TUI spinner shows real-time progress: `agent_name (3/7)`
 - **Stuck detection** — Automatic loop prevention with configurable transition limits
 - **Context passing** — Task context flows between steps automatically
+- **Human-in-the-loop** — Require user approval for critical transitions with `human_check: true`; gracefully handle rejections with `reject_state` to continue flows with user feedback
 
 ### Example Flow
 
@@ -311,6 +312,58 @@ During execution, the TUI displays progress:
 ```
 ⠋ gocoder (2/5) · 12s   esc interrupt
 ```
+
+### Flow Composition
+
+Flows can invoke other flows, enabling hierarchical workflows. The `go-dev-epic` flow demonstrates this pattern by decomposing large epics into individual features, each executed via the `go-dev-feature` flow:
+
+```yaml
+name: go-dev-epic
+description: "Epic development workflow: explore → decompose into features → execute each feature"
+
+task_types:
+  - go-dev-epic      # Priority 0: epic-level tasks
+  - epic-feature     # Priority 1: feature sub-tasks
+
+transitions:
+  # Epic exploration and decomposition (priority 0)
+  - task_type: "go-dev-epic"
+    state: "new"
+    agent: explorer
+    human_check: true
+    reject_state: "new"
+    prompt: |
+      Explore the epic: {{task.description}}
+      Set task state to "explored" using task_state tool.
+
+  - task_type: "go-dev-epic"
+    state: "explored"
+    agent: explorer
+    human_check: true
+    reject_state: "decomposition_rejected"
+    prompt: |
+      Decompose the epic into feature tasks.
+      For each feature, use task_create with:
+        - task_type: "epic-feature"
+        - description: detailed feature description
+        - state: "new"
+      Then set this task state to "decomposed".
+
+  # Feature execution (priority 1)
+  - task_type: "epic-feature"
+    state: "new"
+    agent: gocoder
+    prompt: |
+      Execute the feature development flow.
+      Use the flow_go_dev_feature tool with the task description.
+      After completion, set task state to "completed".
+```
+
+**Key patterns:**
+- **Task type priority**: `task_types` ensures epic tasks (priority 0) complete before feature tasks (priority 1)
+- **Flow tool invocation**: Sub-tasks invoke other flows via `flow_<name>` tools (e.g., `flow_go_dev_feature`)
+- **Graceful rejection**: `reject_state` handles human feedback and allows retry
+- **Flow visibility**: Flows used in composition should have `hide.tool: false` (default) to be invocable as tools
 
 See [docs/flow.md](./docs/flow.md) for complete flow engine documentation.
 

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/melih-unsal/nightskill/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/melih-unsal/nightskill/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://pypi.org/project/nightskill/"><img alt="PyPI" src="https://img.shields.io/pypi/v/nightskill?color=8b5cf6&cacheSeconds=3600"></a>
+  <a href="https://pepy.tech/projects/nightskill"><img alt="PyPI Downloads" src="https://static.pepy.tech/personalized-badge/nightskill?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads"></a>
   <a href="https://melih-unsal.github.io/nightskill/"><img alt="Documentation" src="https://img.shields.io/badge/docs-melih--unsal.github.io%2Fnightskill-22d3ee"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-8b5cf6"></a>
 </p>
@@ -12,9 +13,35 @@
 <h3 align="center">Learn an app once. Your coding agent then uses it with one tested tool call per task.</h3>
 
 <p align="center">
-  <img src="docs/videos/gimp-short.gif" alt="A real run, sped up: Claude Code uses GIMP with no plugin. One request opens photos/sunset.png, reads its size, mirrors, rotates, scales it to half, brightens it and exports it. Before that, nightskill explored GIMP by itself for 39.5 minutes, $0.89, and shipped 32 tools that each passed its test" width="480">
-  <br><sub>A real run, sped up. <a href="docs/videos/gimp.mp4">The full 87 second video</a></sub>
+  <img src="docs/videos/gimp-short.gif" alt="A real run, sped up: Claude Code gets one request and makes five remixes of the Mona Lisa in GIMP, with no plugin and no screenshots: cubism, pop art, pixel art, an X-ray and stained glass. 20 tool calls, 4 min 13 s, $0.36, and GIMP never restarted. Before that, nightskill learned GIMP by itself: 1005 screens, 2010 actions, 108 tools that each passed its test, in 2 h 16 min for $2.94" width="480">
+  <br><sub>A real run, sped up. <a href="docs/videos/gimp-short.mp4">The 41 second video</a></sub>
 </p>
+
+<p align="center"><b>GIMP learned by itself in 2 h 16 min, for $2.94: 108 tools, each passed its test.</b></p>
+
+| Mirror, rotate, scale, brighten and export a photo in GIMP | Time | Cost | Actions |
+| --- | ---: | ---: | ---: |
+| Computer use: screenshots and clicks | 82 s | $0.138 | 69 screenshots, clicks and keys |
+| **nightskill: tested tools** | **52 s** | **$0.073** | **6 tool calls** |
+
+<sub>Median of 5 runs each with Claude Sonnet 5.5, the same prompt, and every export checked pixel by pixel: all 10
+passed. nightskill's time includes starting GIMP; its server has 128 tools, the 108 above and 20 from an earlier
+run. [The script](scripts/bench/gimp.py).</sub>
+
+<p align="center">
+  <img src="docs/videos/starry-night-race.gif" alt="A real run, sped up: two Claude Code sessions paint The Starry Night from scratch on a blank GIMP canvas, on the left with computer use (screenshots, xdotool clicks and drags), on the right with nightskill's tested GIMP tools" width="100%">
+  <br><sub>Same Claude, same blank canvas, paint The Starry Night from scratch. One run, sped up. <a href="docs/videos/starry-night-race.mp4">The 52 second video</a></sub>
+</p>
+
+| Paint The Starry Night from scratch in GIMP, no image, filters or scripts | Judge score | Cost | Tool calls | Time |
+| --- | ---: | ---: | ---: | ---: |
+| Computer use: screenshots, xdotool clicks and drags | 3/10 | $0.027 | 218 | **141 s** |
+| **nightskill: tested tools** | **5/10** | **$0.011** | **38** | 305 s |
+
+<sub>Median of 3 runs each, both in Claude Code with Claude Haiku 5.5 and the same prompt. A blind judge (Claude Opus 5.5)
+saw the original and both paintings unnamed, in a random order, and found nightskill's closer in 2 of 3; all 6 were
+recognized as The Starry Night. nightskill is slower here: its tools still click through GIMP's menus.
+[The script](scripts/bench/gimp.py) (`--task paint`).</sub>
 
 nightskill explores a web or desktop app in a sandbox and writes an MCP server and Agent Skills for it. A tool
 ships only when its test passed twice on a fresh copy of the app. Claude Code, Codex, Gemini CLI or any MCP client
@@ -22,31 +49,18 @@ then calls it instead of looping over screenshots.
 
 ## What it can do
 
-- **Learns any app, API or not.** Web apps, internal back offices and desktop programs on Linux, Windows and macOS.
-  Give it a link, a name ("gimp") or a description ("a paint program").
 - **Tested, not guessed.** A tool ships only when its test passed twice in a row on a fresh copy of the app. The
   rest are listed in the run's report with the reason.
 - **One tool call instead of a screenshot loop.** Tools return data like an API would: table rows keyed by their
-  column headers, form fields, the message the app showed. Choices the app offers are enums in the schema.
+  column headers, form fields, the message the app showed.
 - **Cents per app.** Agents read the accessibility tree, not screenshots, and every run stops at its budget.
-- **Learns what you ask for.** Name the tasks with `-t`; a research agent reads about the app on the web first, so
-  the explorers go straight to them.
-- **Signed in as you.** `--account` learns Slack, WhatsApp and other apps with your account, in a separate window,
-  and the driver itself refuses Send, Post and Delete while it learns.
-- **Tools that act for real.** Sending a message or posting is learned up to the last control and ships untested
-  when the model is confident enough, and every call waits for your approval.
-- **Teach by showing.** `nightskill record` turns a task you do once into a tested tool.
+- **Any app, API or not.** Web apps, internal back offices and desktop programs on Linux, Windows and macOS.
+  Give it a link, a name ("gimp") or a description ("a paint program").
 - **Safe by default.** Tools that delete, overwrite, send or post wait for `nightskill approve`, and every call is
   logged (`nightskill audit`).
-- **Self-healing.** `nightskill heal` tests every tool and repairs the broken ones, nightly with `schedule`, and
-  `diff` shows what changed.
-- **A shared hub.** Apps already learned install in one command, checked against their SHA-256; share yours with
-  `hub publish`.
-- **Works with your agent.** Claude Code, Codex, Gemini CLI, Copilot CLI or any MCP client; export to OpenAPI,
-  OpenAI or Anthropic tool schemas, a CLI or a REST server.
-- **Yours to keep.** An MCP server, Agent Skills and their tests, as plain files you can read before you run them.
-- **More.** Find bugs instead with `nightskill qa`, run and approve from Slack or WhatsApp, watch runs live in the
-  control room, and add a "learned by nightskill" badge to your app's README.
+
+Signing in as you, teach by showing, self-healing, the shared hub and the rest:
+[everything it can do](https://melih-unsal.github.io/nightskill/#everything-it-can-do).
 
 ## Try it, no key needed
 

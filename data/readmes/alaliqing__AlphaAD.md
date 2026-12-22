@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--20-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1387-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--21-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1389-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1387 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1389 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 223 | 2026-12-17 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 113 | 2026-12-17 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 87 | 2026-12-15 | [View papers](#category-planning-decision-making) |
+| Perception & Sensor Fusion | 224 | 2026-12-18 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 112 | 2026-12-17 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 85 | 2026-12-15 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-17 | [View papers](#category-control-vehicle-dynamics) |
-| Mapping & Localization | 39 | 2026-12-15 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 176 | 2026-12-17 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 193 | 2026-12-17 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 149 | 2026-12-16 | [View papers](#category-systems-deployment-connectivity) |
-| Human Factors & Policy | 31 | 2026-12-17 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 317 | 2026-12-17 | [View papers](#category-cross-cutting-other) |
+| Mapping & Localization | 39 | 2026-12-17 | [View papers](#category-mapping-localization) |
+| End-to-End & VLA | 178 | 2026-12-18 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 195 | 2026-12-18 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 148 | 2026-12-18 | [View papers](#category-systems-deployment-connectivity) |
+| Human Factors & Policy | 32 | 2026-12-17 | [View papers](#category-human-factors-policy) |
+| Cross-cutting / Other | 317 | 2026-12-18 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,25 +45,47 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Dataset | 103 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
 | Benchmark | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 207 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Simulation | 208 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 24 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 109 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
-| Imitation Learning | 30 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 94 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Cooperative / V2X | 110 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 135 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Imitation Learning | 31 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
+| Hardware / Real-Time | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 82 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Explainability | 81 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 223 papers
+## Perception & Sensor Fusion · 224 papers
+
+<a id="paper-2612-30678"></a>
+
+### PICS: a billion-scale 3D point cloud dataset of synthetic indoor environments ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Maxime Mérizette, Nicolas Audebert, Pierre Kervella, Jérôme Verdun<br>
+**Published:** 2026-12-18<br>
+**Research tags:** Dataset<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.30678) | [PDF](https://arxiv.org/pdf/2612.30678.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Semantic and instance segmentation of 3D point clouds is fundamental to applications such as autonomous driving, robotics, and Building Information Modeling (BIM). Indoor point clouds in particular...
+
+<a id="paper-2612-30103"></a>
+
+### DriveDiffuse: Iterative Multi-Camera Diffusion Feedback for Structured Driving Scene Reconstruction ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Jia Zhou, Yifei Wang, Hong Cai, Wei Tian, Anchun Zhang, et al.<br>
+**Published:** 2026-12-18<br>
+**Research tags:** Dataset<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.30103) | [PDF](https://arxiv.org/pdf/2612.30103.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** High-quality novel-view reconstruction is essential for autonomous driving scene simulation. Yet existing methods often degrade under free-form or off-trajectory rendering, producing blurred...
 
 <a id="paper-2612-28607"></a>
 
@@ -549,7 +571,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-28545"></a>
 
-### Reconstruction-Guided Dual-Branch Learning for LiDAR Anomalous Object Detection ![Recent](https://img.shields.io/badge/Recent-orange)
+### Reconstruction-Guided Dual-Branch Learning for LiDAR Anomalous Object Detection ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Guanyu Jiang, Junjie Cao, Jinshan Pan, Zhixun Su<br>
 **Published:** 2026-11-20<br>
@@ -559,7 +581,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-28191"></a>
 
-### BReD: BEV Residual Diffusion for Feed-Forward Road Gaussian Reconstruction ![Recent](https://img.shields.io/badge/Recent-orange)
+### BReD: BEV Residual Diffusion for Feed-Forward Road Gaussian Reconstruction ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Baizhi Wang, Peng Tu<br>
 **Published:** 2026-11-20<br>
@@ -1339,7 +1361,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-25515"></a>
 
-### Real-World Perception for Autonomous Driving in Adverse Weather: Enhancing Standard Detectors via Foundation-Guided Auto-Annotation ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Real-World Perception for Autonomous Driving in Adverse Weather: Enhancing Standard Detectors via Foundation-Guided Auto-Annotation
 
 **Authors:** Sepideh Gohari, Goodarz Mehr, Azim Eskandarian<br>
 **Published:** 2026-09-21<br>
@@ -1626,26 +1648,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Udo Schlegel, Shubhangi, Gabriel Dax, Sai Rahul Kaminwar, Florian Karl, et al.<br>
 **Published:** 2026-09-01<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.00898) | [PDF](https://arxiv.org/pdf/2609.00898.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Obtaining labeled data for semantic segmentation in applied settings (e.g., autonomous driving, industrial waste sorting) is expensive and often infeasible at scale. We present a cross-modal...
-
-<a id="paper-2609-05516"></a>
-
-### An Exploratory Study of Frequency-Aware Task Weighting for YOLOv8-Based Unified Driving Perception
-
-**Authors:** Zhiyuan Nie, Zixi Zhou, Xianbin Gu<br>
-**Published:** 2026-08-31<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.05516) | [PDF](https://arxiv.org/pdf/2609.05516.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Unified perception enables autonomous driving systems to perform object detection, drivable-area segmentation, and lane segmentation within a single network, improving efficiency and reducing...
-
-<a id="paper-2609-00111"></a>
-
-### Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving
-
-**Authors:** Xin Zhou, Zongchuang Zhao, Zhibo Yang, Mingsheng Li, Humen Zhong, et al.<br>
-**Published:** 2026-08-31<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.00111) | [PDF](https://arxiv.org/pdf/2609.00111.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** We present Qwen-Drive-1.0, an initia
+**Links:** [arXiv abstract](https://arxiv.org/abs/2609.00898) | [PDF](https://arxiv.org/

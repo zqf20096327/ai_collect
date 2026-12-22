@@ -10,6 +10,8 @@ Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design
 
 ## Install MCP configuration
 
+The MCP server requires Node.js 22 or later. If your client launches it with `npx`, make sure the client uses a compatible version.
+
 ```bash
 npx @magicuidesign/cli@latest install <client>
 ```
@@ -55,6 +57,23 @@ The server provides the following tools callable via MCP:
 |-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `listRegistryItems` | Lists the name and description of Magic UI registry items. Returns all components by default, with optional `kind`, `limit`, and `offset`. |
 | `getRegistryItem` | Returns details for a single registry item, including install instructions and optional source, related items, and examples. |
+
+### Browse the registry in pages
+
+Without a `limit`, `listRegistryItems` returns all remaining matching items.
+To browse components ten at a time, call it with:
+
+```json
+{"kind": "component", "limit": 10}
+```
+
+If `hasMore` is `true`, pass the response's `nextOffset` as `offset` in the
+next call, keeping the same `kind` and `limit`. Use `availableKinds` from the
+response to see other kinds you can request.
+
+Pass a result's `name` to `getRegistryItem`. Set `includeSource` to `true` to
+fetch source code, or `includeExamples` to `true` to fetch examples for a
+component. Leave both off if you only need the details and install command.
 
 ## MCP Limitations
 

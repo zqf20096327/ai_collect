@@ -2,6 +2,7 @@
 
 <!-- mcp-name: com.engineeringcorpus/engineering-corpus -->
 
+[![Engineering Corpus - Featured on Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1367866&theme=light)](https://www.producthunt.com/products/engineering-corpus)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ymcbzrgn/engineering-corpus/blob/main/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/engineering-corpus.svg)](https://pypi.org/project/engineering-corpus/)
 [![Engineering Corpus MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/ymcbzrgn/engineering-corpus/badges/score.svg)](https://glama.ai/mcp/servers/ymcbzrgn/engineering-corpus)

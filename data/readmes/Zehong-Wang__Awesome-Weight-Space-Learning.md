@@ -70,6 +70,7 @@ Weight Space Learning is a research perspective that shifts focus from studying 
 #### Invariance
 
 
+- **[2026 preprint]** Consistency Is Not Understanding: Orbit Audits for Neural Field Weight Readers [[PDF](https://arxiv.org/abs/2611.05798)]
 - **[ICML 24]** Improved generalization of weight space networks via augmentations [[PDF](https://arxiv.org/abs/2402.04081)] [[Code](https://github.com/AvivSham/deep-weight-space-augmentations)]
 - **[NeurIPS-NeurReps 23]** Data Augmentations in Deep Weight Spaces [[PDF](https://arxiv.org/abs/2311.08851)]
 - **[2021]** Lossless Compression of Structured Convolutional Models via Lifting [[PDF](https://arxiv.org/abs/2007.06567)] [[Code](https://github.com/GustikS/NeuraLifting)]
@@ -188,6 +189,13 @@ Weight Space Learning is a research perspective that shifts focus from studying 
 
 #### Model Editing
 
+- **[Blog]** Takehi, Teoh, Zhang, Khattab (MIT CSAIL), *Sparks of Weight-Space Programming* [[Blog](https://rikiyat.github.io/blog/weight-space-programming/)] [[Logs](https://github.com/RikiyaT/lm_understand-logs)] - a frontier agent reads and edits the weights of Qwen3.5-0.8B with no gradients; the thinking-loop fix lifts MATH-500 7.9 -> 48.1 by changing 0.016% of the weights.
+- **[Blog]** Nathan Barry, *Can a Linear Program Do Weight-Space Programming?* [[Blog](https://nathan.rs/posts/weight-space-lp/)] [[Code](https://github.com/nathanrs/weight-space-lp)] - the Exp 8 loop-fix edit is a sparse linear program (8 columns per layer, minutes instead of an 8 h search, 8x fewer changed weights); a constant steering push gives nearly the same result.
+- **[Blog]** Matthew Gribben, *Building AI Models Without Gradient Descent* [[Blog](https://matthewgribben.com/blog/building-ai-models-without-gradient-descent)] [[Code](https://github.com/Hypabolic/HypaNet)] - a frontier LLM writes every weight of a 2.1M-parameter transformer from a spec: 0.957 sealed / 0.908 OOD macro-F1 vs 0.923/0.488 for the same network trained on 223,930 labels.
+- **[arXiv]** Bennington et al. (Concept Country), *Gradient-Free Weight Editing Reduces Overthinking in Qwen3.8-27B* [[Paper](https://concept.country/research/weight-space-programming)] [[Code](https://github.com/conceptcountry/weight-space-programming)] [[Weights](https://huggingface.co/ConceptCountry/qwen-concept-27b)] - rank-1 additive writes into 9 down_proj matrices (layers 32-48): GPQA Diamond +4.3, LiveCodeBench v6 +13.0, 27-54% fewer thinking tokens; a norm-matched random edit does nothing.
+- **[arXiv]** Hu et al., *Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations* [[PDF](https://arxiv.org/abs/2611.09382)] [[Code](https://github.com/WSP-Scope/WSP-Scope-Project)] - 16 agent editing searches on Qwen3.5-0.8B/9B: one down_proj column fixes the 0.8B math loop (8.4 -> 37.8 MATH-500); 9B gains largely vanish held-out.
+- **[Code]** FiveTechSoft/weights - WSPLang 0.7 [[Code](https://github.com/FiveTechSoft/weights)] [[Docs](https://fivetechsoft.github.io/weights/)] - a runtime for weight-space surgery programs on real LLMs (write guards, budgets, feasibility gate; delta_to_lora with an energy verdict validated on both donor sides; blind-forensic model_report validated against the published ConceptCountry recipe at 27B; the first donor-free sealed capability gain by weight writing: a direction read from the model's own traces, compiled closed-form rank-1 into down_proj — GSM8K 46->89/100 and MATH 7->26/50 sealed, with the same-norm compiled placebo below base).
+
 
 - **[NeurIPS 24]** Interpreting the Weight Space of Customized Diffusion Models [[PDF](https://arxiv.org/abs/2406.09413)] [[Code](https://snap-research.github.io/weights2weights/)]
 - **[ICML 24]** Towards Scalable and Versatile Weight Space Learning [[PDF](https://arxiv.org/abs/2406.09997)] [[Code](https://github.com/HSG-AIML/SANE)]
@@ -266,6 +274,7 @@ Weight Space Learning is a research perspective that shifts focus from studying 
 - **[TMLR 23]** Meta-Learning via Classifier(-free) Diffusion Guidance [[PDF](https://arxiv.org/abs/2210.08942?utm_source=chatgpt.com)]
 - **[MM 25]** Text2Weight: Bridging Natural Language and Neural Network Weight Spaces [[PDF](https://arxiv.org/abs/2508.13633)]
 - **[2025]** Continual Adaptation: Environment-Conditional Parameter Generation for Object Detection in Dynamic Scenarios [[PDF](https://arxiv.org/abs/2506.24063)]
+- **[NeurIPS 26]** Program-as-Weights: A Programming Paradigm for Fuzzy Functions [[PDF](https://arxiv.org/abs/2607.02512)] [[Code](https://github.com/programasweights/programasweights-python)]
 
 #### Real-Time Weight Optimization
 
@@ -370,6 +379,7 @@ Weight Space Learning is a research perspective that shifts focus from studying 
 - Predicting Neural Network Accuracy from Weights [[PDF](https://arxiv.org/abs/2002.11448)] [[Code](https://github.com/google-research/google-research/tree/master/dnn_predict_accuracy)]
 - **[NeurIPS 21]** Self-supervised representation learning on neural network weights for model characteristic prediction [[PDF](https://arxiv.org/abs/2110.15288)] [[Code](https://github.com/HSG-AIML/NeurIPS_2021-Weight_Space_Learning)]
 - **[ICML 24]** Learning Useful Representations of Recurrent Neural Network Weight Matrices [[PDF](https://arxiv.org/abs/2403.11998)]
+- Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information? [[PDF](https://arxiv.org/abs/2612.04093)] [[Code](https://github.com/HeartyHaven/Bench-DoReMi)]
 
 
 ## Others

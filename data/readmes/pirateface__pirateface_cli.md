@@ -2,6 +2,26 @@
 
 Downloads HF models over BitTorrent from [Pirate Face](https://pirateface.co) seeders.
 
+## Community Contributors
+
+<p align="center">
+  <a href="https://github.com/ZeroPointSynergy"><img src="https://github.com/ZeroPointSynergy.png" width="48" height="48" alt="ZeroPointSynergy"></a>
+  <a href="https://github.com/dmitryrn"><img src="https://github.com/dmitryrn.png" width="48" height="48" alt="dmitryrn"></a>
+  <a href="https://github.com/AndriiZvorygin"><img src="https://github.com/AndriiZvorygin.png" width="48" height="48" alt="AndriiZvorygin"></a>
+  <a href="https://github.com/chloecaffeinexo"><img src="https://github.com/chloecaffeinexo.png" width="48" height="48" alt="chloecaffeinexo"></a>
+  <a href="https://github.com/Ashwin-Iyer1"><img src="https://github.com/Ashwin-Iyer1.png" width="48" height="48" alt="Ashwin-Iyer1"></a>
+  <a href="https://github.com/gl00mt1t4n"><img src="https://github.com/gl00mt1t4n.png" width="48" height="48" alt="gl00mt1t4n"></a>
+  <a href="https://github.com/KarlaS99"><img src="https://github.com/KarlaS99.png" width="48" height="48" alt="KarlaS99"></a>
+  <a href="https://github.com/nealrauhauser"><img src="https://github.com/nealrauhauser.png" width="48" height="48" alt="nealrauhauser"></a>
+  <a href="https://github.com/nfriedly"><img src="https://github.com/nfriedly.png" width="48" height="48" alt="nfriedly"></a>
+  <a href="https://github.com/omi-key"><img src="https://github.com/omi-key.png" width="48" height="48" alt="omi-key"></a>
+  <a href="https://github.com/petalas"><img src="https://github.com/petalas.png" width="48" height="48" alt="petalas"></a>
+  <a href="https://github.com/RIPPERONInCHEEZ"><img src="https://github.com/RIPPERONInCHEEZ.png" width="48" height="48" alt="RIPPERONInCHEEZ"></a>
+  <a href="https://github.com/vincentkoc"><img src="https://github.com/vincentkoc.png" width="48" height="48" alt="vincentkoc"></a>
+  <a href="https://github.com/visorcraft"><img src="https://github.com/visorcraft.png" width="48" height="48" alt="visorcraft"></a>
+  <a href="https://github.com/yuvadm"><img src="https://github.com/yuvadm.png" width="48" height="48" alt="yuvadm"></a>
+</p>
+
 ## Install
 
 ```sh
@@ -53,11 +73,31 @@ After the first successful `pf download` or magnet seed on a machine, one line a
 
 `pf work` streams queued models from Hugging Face into memory and builds their torrents without saving model bytes to disk. By default it processes one file at a time, saving completed pieces and the unfinished file's SHA-256 state every few seconds. Without the native hasher it saves progress at file boundaries.
 
+Run `pf work --drain --name box-1` in another terminal to stop a local worker after its current job. Omit `--name` for the unnamed worker. Both commands must share the checkpoint directory. A claim already in flight can finish, and the worker retries a saved lease before exiting. An idle worker exits without asking for another job. A restart ignores earlier drain requests. Use Ctrl-C to interrupt immediately.
+
 Use `pf work --hashing-threads N` (1–256, default 1) to download and hash up to N files of a model concurrently. All streams share one lease and one `--max-download-rate` budget. This helps with sharded models. A single large file still uses one stream. Parallel jobs checkpoint completed files in torrent order. After an interruption, files beyond that saved prefix are read again. If the checkpoint already contains a partial file, the worker finishes that job sequentially to preserve the saved pieces.
 
 An interrupted run resumes its private checkpoint while the lease is active. A new lease for the same revision and files can reuse it. The worker discards an invalid checkpoint and rebuilds from scratch. `pf work --clear-progress` discards the saved hashes while keeping the lease. `--name` keeps concurrent workers' checkpoints apart.
 
+When `pf smart-seed` restarts, libtorrent first checks the completed torrents it re-adds. During this check, disk activity can be high even if nothing is uploading. On a large seed directory, allow the check to finish before treating the lack of uploads as a stall.
+
 Run `pf <command> --help` for every flag.
+
+## Live Smart Seeding statistics
+
+Pass `--stats-dir` to `pf seed --budget` or `pf smart-seed` to get a local JSON snapshot every two seconds. Choose a private directory outside the seed directory.
+
+```sh
+pf seed --budget 200G --stats-dir ~/.cache/pirateface/stats
+# In another terminal, use the filename printed at startup:
+jq 'del(.torrents)' ~/.cache/pirateface/stats/smart-seed-12345.json
+```
+
+The CLI replaces `smart-seed-PID.json` atomically with owner-only permissions and removes it on normal exit. Check `pid` and `updated_at` before using a snapshot left by a crash. Timestamps are Unix seconds.
+
+Schema 1 reports `upload_Bps` and `download_Bps` in payload bytes per second, `peers` as connected peers summed across torrents, and `uploaded_bytes` and `downloaded_bytes` for this run. `ratio` is uploaded divided by downloaded, or `null` before the first download. `torrents` lists the same rates, peers and byte counters for each open infohash. Totals retain the last sample of removed torrents. Traffic between the last sample and removal can be missed.
+
+`phase` shows what the planner is doing. Uploads can continue while it waits. `next_plan_at` is the scheduled wake time or `null` during processing. `budget_skips`, `failures` and `stalls` count skipped files, failed fetches and timed-out fetches for the current or most recent plan. Snapshots contain infohashes, so keep them private.
 
 ## When a torrent is behind the listing
 
@@ -133,12 +173,3 @@ uv run --group dev ruff check
 - Fix problems where they start rather than adding special cases around them.
 - If Pirate Face can't be reached, say so and carry on. Never crash, and never write outside the model folder.
 - Add your Pirate Face username to the PR so we can credit you.
-
-## Community Contributors
-
-<p align="center">
-  <a href="https://github.com/ZeroPointSynergy"><img src="https://github.com/ZeroPointSynergy.png" width="48" height="48" alt="ZeroPointSynergy"></a>
-  <a href="https://github.com/dmitryrn"><img src="https://github.com/dmitryrn.png" width="48" height="48" alt="dmitryrn"></a>
-  <a href="https://github.com/AndriiZvorygin"><img src="https://github.com/AndriiZvorygin.png" width="48" height="48" alt="AndriiZvorygin"></a>
-  <a href="https://github.com/chloecaffeinexo"><img src="https://github.com/chloecaffeinexo.png" width="48" height="48" alt="chloecaffeinexo"></a>
-</p>

@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.silifton.smolflock"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="64"></a>
+</p>
+
+<p align="center">
   <a href="https://smolflock.zamansheikh.com">Website</a> ·
   <a href="#download">Download</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -20,7 +24,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="docs/readme/README.id.md">Bahasa Indonesia</a>
+  <strong>English</strong> · <a href="docs/readme/README.id.md">Bahasa Indonesia</a> · <a href="docs/readme/README.bn.md">বাংলা</a>
 </p>
 
 **SmolFlock is AI that belongs to you.** Chat with it, and give it big piles of
@@ -82,7 +86,7 @@ else. If it still fails, you are told.
 |---|---|
 | **Mac** | [Disk image](https://github.com/zamansheikh/smolflock/releases/latest) for macOS 14 or newer, Apple and Intel |
 | **Windows** | [Installer](https://github.com/zamansheikh/smolflock/releases/latest) for Windows 10 or newer, 64-bit |
-| **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.silifton.smolflock) (early access, the link works once Google has approved it), or the [APK](https://github.com/zamansheikh/smolflock/releases/latest), for Android 7 or newer, 64-bit |
+| **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.silifton.smolflock) (early access), or the [APK](https://github.com/zamansheikh/smolflock/releases/latest), for Android 7 or newer, 64-bit |
 | **Linux** | [AppImage](https://github.com/zamansheikh/smolflock/releases/latest) for Ubuntu 24.04, Debian 13, Fedora 40 or newer, on Intel, AMD and ARM |
 
 Open the app, choose **Start**, pick a model and chat. To connect your other devices,
@@ -262,6 +266,7 @@ SmolFlock is young and moving quickly.
 | Summarize, translate, classify, extract | ✅ Ready |
 | Simplify hard texts | 🧪 New. Good in English with Qwen3.5 2B, other languages need testers |
 | Proofread | 🧪 New. Good in English, in Bengali only Gemma 4 E2B finds mistakes |
+| Quiz questions from a text, change the tone of a text | 🧪 New, needs testers |
 | [Teams of experts](docs/experts.md) | ✅ [Measured](docs/benchmarks.md#a-real-team-of-experts), tried with a Pixel 6 and a Mac, needs testers with several phones |
 | Mac app | ✅ Tested |
 | Windows app | 🧪 Installs and starts in automated tests, needs testers |
@@ -273,7 +278,7 @@ SmolFlock is young and moving quickly.
 | Ollama, LM Studio and similar servers | 🧪 Built for their API, needs testers |
 | First [measurements on real devices](docs/benchmarks.md) | ✅ Published |
 | Measurements with several phones | ⏳ Next |
-| Android app on [Google Play](https://play.google.com/store/apps/details?id=com.silifton.smolflock) | ⏳ Early access, in review at Google |
+| Android app on [Google Play](https://play.google.com/store/apps/details?id=com.silifton.smolflock) | ✅ Early access, open to everyone |
 | iPhone app | 🧪 Works on the simulator, needs testers with a real iPhone. For now you [build it yourself](app/README.md#iphone) |
 
 ## Where this is going

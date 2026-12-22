@@ -2,7 +2,7 @@
 
 A personal library of technical and non-fiction books. English only.
 
-**139 books across 15 categories** — last organized November 2026.
+**132 books across 16 categories** — last organized December 2026.
 
 ---
 
@@ -10,21 +10,22 @@ A personal library of technical and non-fiction books. English only.
 
 | Folder | Count | Topics |
 |--------|------:|-------|
-| ai-ml | 10 | ML systems, deep learning, AI, statistics |
-| algorithms-cs-fundamentals | 18 | Algorithms, CS theory, interview prep, probability |
+| ai-ml | 9 | ML systems, deep learning, AI, statistics |
+| algorithms-cs-fundamentals | 17 | Algorithms, CS theory, interview prep, probability |
 | business-entrepreneurship | 3 | Startups, entrepreneurship |
-| devops-agile | 2 | Engineering org performance |
+| devops-agile | 1 | Engineering org performance |
 | economics-politics | 10 | Hayek, Graeber, political economy |
 | finance-quant | 4 | Quantitative finance, investing |
 | languages | 1 | English grammar |
+| medicine-forensics | 1 | Forensic medicine, toxicology |
 | philosophy | 1 | Genetics & human nature |
 | physics-math | 11 | Linear algebra, analysis, topology, geometry |
 | programming-languages | 13 | Java, JavaScript, Python, Scala, C++ |
 | research-papers | 4 | Foundational distributed systems papers |
 | security | 2 | Network security, social engineering |
 | self-help-productivity | 15 | Mindset, habits, learning, performance |
-| software-engineering | 23 | Clean code, design patterns, TDD, refactoring |
-| system-design-architecture | 22 | Distributed systems, microservices, databases, OS, networking |
+| software-engineering | 22 | Clean code, design patterns, TDD, refactoring |
+| system-design-architecture | 18 | Distributed systems, microservices, databases, OS, networking |
 
 ## Ai Ml
 
@@ -37,7 +38,6 @@ A personal library of technical and non-fiction books. English only.
 - [Understanding Deep Learning](https://github.com/anshul-dying/books/blob/main/ai-ml/Understanding%20Deep%20Learning.pdf)
 - [deeplearningbook](https://github.com/anshul-dying/books/blob/main/ai-ml/deeplearningbook.pdf)
 - [mathematics-for-machine-learning-mml-official-solutions-instructors-solution-manual-9781108455145-9781108470049-9781108569323-1108470041-1108569323-110845514x_compress](https://github.com/anshul-dying/books/blob/main/ai-ml/mathematics-for-machine-learning-mml-official-solutions-instructors-solution-manual-9781108455145-9781108470049-9781108569323-1108470041-1108569323-110845514x_compress.pdf)
-- [mml-book](https://github.com/anshul-dying/books/blob/main/ai-ml/mml-book.pdf)
 
 ## Algorithms Cs Fundamentals
 
@@ -46,7 +46,6 @@ A personal library of technical and non-fiction books. English only.
 - [BUT HOW DO IT KNOW_](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/BUT%20HOW%20DO%20IT%20KNOW_.pdf)
 - [Competitive Programmers Handbook](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/Competitive%20Programmers%20Handbook.pdf)
 - [Concept of mind](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/Concept%20of%20mind.pdf)
-- [Cracking the Coding Interview, 6th Edition 189 Programming Questions and Solutions](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/Cracking%20the%20Coding%20Interview%2C%206th%20Edition%20189%20Programming%20Questions%20and%20Solutions.pdf)
 - [Cracking the Coding Interview- 6th Edition](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/Cracking%20the%20Coding%20Interview-%206th%20Edition.pdf)
 - [Data and reality](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/Data%20and%20reality.pdf)
 - [Grokking Algorithms - An illustrated guide for programmers and other curious people](https://github.com/anshul-dying/books/blob/main/algorithms-cs-fundamentals/Grokking%20Algorithms%20-%20An%20illustrated%20guide%20for%20programmers%20and%20other%20curious%20people.pdf)
@@ -68,7 +67,6 @@ A personal library of technical and non-fiction books. English only.
 
 ## Devops Agile
 
-- [Accelerate - Building and Scaling High Performing Technology Organisations - Nicole Fergrson](https://github.com/anshul-dying/books/blob/main/devops-agile/Accelerate%20-%20Building%20and%20Scaling%20High%20Performing%20Technology%20Organisations%20-%20Nicole%20Fergrson.pdf)
 - [Accelerate The Science of Lean Software and DevOps Building and Scaling High Performing Technology Organizations by Nicole Forsgren Jez Humble Gene Kim](https://github.com/anshul-dying/books/blob/main/devops-agile/Accelerate%20The%20Science%20of%20Lean%20Software%20and%20DevOps%20Building%20and%20Scaling%20High%20Performing%20Technology%20Organizations%20by%20Nicole%20Forsgren%20Jez%20Humble%20Gene%20Kim.pdf)
 
 ## Economics Politics
@@ -94,6 +92,10 @@ A personal library of technical and non-fiction books. English only.
 ## Languages
 
 - [English Grammar in Use - Murphy  R](https://github.com/anshul-dying/books/blob/main/languages/English%20Grammar%20in%20Use%20-%20Murphy%20%20R.pdf)
+
+## Medicine Forensics
+
+- [Textbook of Forensic Medicine and Toxicology (5th Ed) - Krishan Vij](https://github.com/anshul-dying/books/blob/main/medicine-forensics/Textbook%20of%20Forensic%20Medicine%20and%20Toxicology%20%285th%20Ed%29%20-%20Krishan%20Vij.pdf)
 
 ## Philosophy
 
@@ -167,7 +169,6 @@ A personal library of technical and non-fiction books. English only.
 - [Design Patterns](https://github.com/anshul-dying/books/blob/main/software-engineering/Design%20Patterns.pdf)
 - [Extreme programming explained embrace change](https://github.com/anshul-dying/books/blob/main/software-engineering/Extreme%20programming%20explained%20embrace%20change.pdf)
 - [Growing Object-Oriented Software, Guided by Tests](https://github.com/anshul-dying/books/blob/main/software-engineering/Growing%20Object-Oriented%20Software%2C%20Guided%20by%20Tests.pdf)
-- [Head First Design Patterns - [O`Reilly. Head First]](https://github.com/anshul-dying/books/blob/main/software-engineering/Head%20First%20Design%20Patterns%20-%20%5BO%60Reilly.%20Head%20First%5D.pdf)
 - [Head First Design Patterns Building Extensible and Maintainable Object-Oriented Software 2nd Edition](https://github.com/anshul-dying/books/blob/main/software-engineering/Head%20First%20Design%20Patterns%20Building%20Extensible%20and%20Maintainable%20Object-Oriented%20Software%202nd%20Edition.pdf)
 - [Object Oriented Software Construction-Meyer](https://github.com/anshul-dying/books/blob/main/software-engineering/Object%20Oriented%20Software%20Construction-Meyer.pdf)
 - [Object-Oriented Analysis and Design with Applications 3rd Edition](https://github.com/anshul-dying/books/blob/main/software-engineering/Object-Oriented%20Analysis%20and%20Design%20with%20Applications%203rd%20Edition.pdf)
@@ -190,9 +191,7 @@ A personal library of technical and non-fiction books. English only.
 - [Abraham-Silberschatz-Operating-System-Concepts](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Abraham-Silberschatz-Operating-System-Concepts.pdf)
 - [Building Microservices - O_Reilly Media - Sam Newman](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Building%20Microservices%20-%20O_Reilly%20Media%20-%20Sam%20Newman.pdf)
 - [Database Internals](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Database%20Internals.pdf)
-- [Designing Data Intensive Applicatinons](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Designing%20Data%20Intensive%20Applicatinons.pdf)
 - [Designing Data Intensive Applications](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Designing%20Data%20Intensive%20Applications.pdf)
-- [Designing Data-Intensive Applications The Big Ideas Behind Reliable, Scalable, and Maintainable Systems by Martin Kleppmann (z-lib.org)](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Designing%20Data-Intensive%20Applications%20The%20Big%20Ideas%20Behind%20Reliable%2C%20Scalable%2C%20and%20Maintainable%20Systems%20by%20Martin%20Kleppmann%20%28z-lib.org%29.pdf)
 - [Designing Distributed Systems](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Designing%20Distributed%20Systems.pdf)
 - [Domain Driven Design Tackling Complexity in the Heart of Software - Eric Evans](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Domain%20Driven%20Design%20Tackling%20Complexity%20in%20the%20Heart%20of%20Software%20-%20Eric%20Evans.pdf)
 - [Fundamentals of Software Architecture](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Fundamentals%20of%20Software%20Architecture.pdf)
@@ -202,9 +201,7 @@ A personal library of technical and non-fiction books. English only.
 - [Software Architecture_ The Hard Parts - Neal Ford - OReilly](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Software%20Architecture_%20The%20Hard%20Parts%20-%20Neal%20Ford%20-%20OReilly.pdf)
 - [System Design Interview](https://github.com/anshul-dying/books/blob/main/system-design-architecture/System%20Design%20Interview.pdf)
 - [Understanding distributed systems -  Roberto Vitillo](https://github.com/anshul-dying/books/blob/main/system-design-architecture/Understanding%20distributed%20systems%20-%20%20Roberto%20Vitillo.pdf)
-- [What Every Programmer Should Know About Memory - Ulrich Drepper, 2007](https://github.com/anshul-dying/books/blob/main/system-design-architecture/What%20Every%20Programmer%20Should%20Know%20About%20Memory%20-%20Ulrich%20Drepper%2C%202007.pdf)
 - [What Every Programmer Should Know About Memory](https://github.com/anshul-dying/books/blob/main/system-design-architecture/What%20Every%20Programmer%20Should%20Know%20About%20Memory.pdf)
-- [building Microservices](https://github.com/anshul-dying/books/blob/main/system-design-architecture/building%20Microservices.pdf)
 - [computer-networking-a-top-down-approach-8th-edition](https://github.com/anshul-dying/books/blob/main/system-design-architecture/computer-networking-a-top-down-approach-8th-edition.pdf)
 - [database-system-concepts-seventhnbsped-9780078022159-0078022150-9781260515046-1260515044_compress](https://github.com/anshul-dying/books/blob/main/system-design-architecture/database-system-concepts-seventhnbsped-9780078022159-0078022150-9781260515046-1260515044_compress.pdf)
 - [operating_systems_three_easy_pieces](https://github.com/anshul-dying/books/blob/main/system-design-architecture/operating_systems_three_easy_pieces.pdf)

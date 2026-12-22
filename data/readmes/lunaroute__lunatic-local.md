@@ -1,204 +1,246 @@
 <p align="center">
-  <img src="assets/lunatic-local.jpg" alt="lunatic-local" width="100%" />
+  <img src="assets/lunatic-local.jpg" width="360" alt="lunatic-local" />
 </p>
 
-<h1 align="center">lunatic-local</h1>
+<h1 align="center">Run AI agents locally</h1>
 
 <p align="center">
-  <strong>Zero-bloat, bandwidth-saturated local AI inference in Rust.</strong><br />
-  By <a href="https://www.lunaroute.com">LunaRoute</a> · Part of the <strong>Lunatic</strong> optimized inference engines initiative.
+  <strong>lunatic-local</strong> · Developed by <a href="https://www.lunaroute.com/"><strong>LunaRoute</strong></a><br />
+  Apple Silicon · NVIDIA · AMD · Intel
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#for-ai-agents">For AI Agents</a> ·
-  <a href="#supported-models--hardware">Models &amp; Hardware</a> ·
-  <a href="docs/BENCHMARKS.md">Benchmarks</a> ·
-  <a href="AGENTS.md">AGENTS.md</a>
+  <a href="https://github.com/lunaroute/lunatic-local/releases/latest">Download</a> ·
+  <a href="#quick-start">Connect your agent</a> ·
+  <a href="#everyday-performance">Performance</a> ·
+  <a href="#supported-models">Models</a> ·
+  <a href="#one-model-two-inference-modes">Decisions</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="recipes/">Recipes</a>
 </p>
 
----
+`lunatic-local` runs the model behind your agent on your own hardware. Connect **Claude Code**, **Codex**, **Pi**, or an agent you build. Your agent reads files, edits code, and runs tests with the permissions you grant.
 
-## Why lunatic-local?
+- **Use your agent's tools.** Stream tool calls and send results back through the OpenAI Responses or Anthropic Messages API.
+- **Reuse context between steps.** Prefix caching lets supported models skip work on instructions, code, and tool results they’ve already processed.
+- **Make decisions with the same model.** Route a failed test or score a proposed fix without loading a second model.
+- **Find a model that fits.** `lunatic-local probe` estimates memory use for your hardware. Native Metal, CUDA, and Vulkan kernels handle inference.
 
-- **Single binary, zero bloat:** Pure Rust — no Python, `cuBLAS`, `NCCL`, or external deps on macOS.
-- **Native GPU kernels:** Hand-written **Metal 4**, **CUDA** (`sm_86`/`120a`/`121a`), and **Vulkan 1.3** (AMD WMMA / Intel XMX) across all 23 GGUF quants.
-- **One model, Chat + Decisions:** Run LLM endpoints (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`) **and** calibrated decisions (`/v1/decisions`, `/v1/systemone`) on the **same loaded model** with a shared GPU prefix cache — no second model needed.
-- **Built-in lossless acceleration:** MTP, DFlash / DSpark, Prompt Lookup, and `BurstEdit` (`prediction`) for **2–3.5×** faster decode with exact greedy parity.
-- **LLMs, Vision & Speech in one place:** Drop-in OpenAI/Anthropic HTTP APIs (including `/v1/audio/transcriptions` & `translations`) plus the embeddable [`lunatic-asr`](#embeddable-rust-asr-crate-lunatic-asr) Rust crate.
+## Everyday performance
 
-### Performance
+**How quickly does an agent pick up where it left off?** In an [eight-agent test on a 128 GB M4 Max](recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-max.md), Swift-Qwen4-35B-A3B with `--slots 8` reused cached context on all 16 return turns. Median time to the first token on those turns was **140 ms**.
 
-<p align="center">
-  <img src="assets/benchmarks-qwen4.svg" alt="Qwen4-35B-A3B Decode Throughput: lunatic-local vs llama.cpp across NVIDIA CUDA and Apple Silicon Metal 4" width="100%" />
-</p>
+**How fast does it generate code?** The table shows generation rates for **Qwen4-35B-A3B**, not the time to complete an entire task. Select a machine for the settings and commands.
+
+| Hardware | Tokens/s | Workload | Quantization |
+| :--- | ---: | :--- | :--- |
+| [Apple M4 · 16 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-16gb.md) | **50–55** | Code generation, DFlash-2 | `UD-IQ1_M` |
+| [AMD Strix Point · Radeon 890M](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rdna35.md) | **39** | Sampled code | `UD-IQ4_XS` |
+| [Intel Panther Lake · Arc B390](recipes/qwen4-35b-a3b/qwen4-35b-a3b-arc-b390.md#seeded-responses-benchmark) | **38** | Sampled code | `UD-IQ4_XS` |
+| [Apple M4 Max · 128 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-max.md) | **98** | Code generation | `UD-IQ4_XS` |
+| [GeForce RTX 5060 Ti · 16 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5060ti.md) | **124 / 202** | 128 tokens, plain / MTP | `UD-IQ2_M` |
+| [GeForce RTX 3090 · 24 GB](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx3090.md) | **176 / 256** | 128 tokens, plain / MTP | `UD-IQ4_XS` |
+
+RTX results show plain decoding first, then multi-token prediction (MTP). Prompts, quantization, and sampling vary across machines, so these figures aren't a head-to-head comparison.
 
 <details>
-<summary><strong>More headline numbers across Apple Silicon, NVIDIA, AMD &amp; Intel</strong></summary>
+<summary><strong>More workloads:</strong> code edits, decisions, translation, transcription, and speech</summary>
 
-| Platform | Workload | `lunatic-local` | What It Beats |
-|---|---|---|---|
-| **Apple M4 Max (Metal 4)** | Nemotron-3.5-Lightning-30B (`Q4_K_M`) | **212 tok/s** MTP+Burst · **1,530 tok/s** prefill | **2.24× `llama.cpp`** decode (`95 tok/s`) · **1.08×** prefill |
-| **Apple M4 Max (Metal 4)** | Nemotron-3-Nano-4B (`Q8_0` Burst) | **292 tok/s** decode · **1,536 tok/s** prefill | **3.51× `llama.cpp`** (`83 tok/s`) · **1.17–1.24× `mlx-lm`** prefill |
-| **Apple M4 Max (Metal 4)** | `/v1/systemone` multi-question decisions | **194 ms** (`Q=5`) · **93.3%** Decision-8B | **3.5–5.0× faster** than sequential (bit-identical, `BAT = 100.0`) |
-| **Apple M4 (16 GB, Metal 4)** | Qwen3.5-4B (`IQ4_XS`) · Hy-MT3-1.8B (`Q4_K_M`) | **96.2 GB/s** · **278 tok/s** batched translate | **99.8%** of M4's physical DRAM ceiling (`96.4 GB/s`) |
-| **NVIDIA RTX PRO 6000 (CUDA)** | [Muse Glimmer 1.5 30B (`NVFP4` + `DFlash-2`)](recipes/muse-glimmer-1.5/muse-glimmer-1.5-rtxpro6000.md) | **408–454 / 714–772 / 175–184 tok/s** (`code`/`copy`/`prose`) · **12,968 tok/s** prefill (`14.83 s` `128K` TTFT) · **37–43 ms** warm `32K` TTFT (`475–524 tok/s`) · **1,624 tok/s** `BurstEdit` · **1M ctx** (`274 tok/s`) | Beats Meta **`muse-inference` (`cuda-nvfp4-text` + Helion)** by **+23.5%** `code`, **+37–43%** `copy`, **+6.4%** `prose`, **+8–27%** cold TTFT (`512..128K`, `-1.50 s` @ `128K`), **+32.4%** `128K` decode & **4.28×** warm TTFT |
-| **NVIDIA RTX 5090 (CUDA)** | Qwen4-35B-A3B ([HF NVFP4](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5090.md#choosing-expert-precision-for-hf-checkpoints) + `DFlash2`) | **1,130 tok/s** `c=1` · **6,511 tok/s** `c=64` | Zero `cuBLAS` / `NCCL` · 64-stream batched speculative decode |
-| **NVIDIA RTX 5090 (CUDA)** | [Muse Glimmer 1.5 30B (`NVFP4` + `DFlash-2` tree)](recipes/muse-glimmer-1.5/muse-glimmer-1.5-rtx5090.md) | **`522 tok/s`** code decode (`n=512`) · **499 / 260 / 727 tok/s** (`code`/`prose`/`copy` e2e) · **13.2k tok/s** prefill (`6.7k` @ `128K`) · **1M ctx** (`27.94 GiB`) | Default 16-node tree (600 W); long replies can differ from plain greedy. [32-node experiment](recipes/muse-glimmer-1.5/muse-glimmer-1.5-rtx5090.md#5-32-node-experiment): **713 tok/s** fast (prompt-tuned, different output), **583 tok/s** ordered (matched tested replies). |
-| **NVIDIA RTX 3090 (CUDA)** | Muse Glimmer 1.5 30B (`Q4_K` + DFlash-2, `TP=1\|2\|4`) | **394.4 / 502.4 / 530.1 tok/s** DFlash-2 decode (code prompt, `n-gen=512`, median of 3) · **1,604 / 2,572 / 2,826 tok/s** pp512 (median of 5) | PCIe x16, 350 W cards. Separate 420 W RTX 3090: **402.4 tok/s** TP=1. No NVLink, `cuBLAS` or `NCCL`. [RTX 3090 recipe](recipes/muse-glimmer-1.5/muse-glimmer-1.5-rtx3090.md) · [Benchmarks](docs/BENCHMARKS.md#glimmer-cuda) |
-| **Intel Arc B390 (Vulkan)** | [Muse Glimmer 1.5 30B INT4](recipes/glimmer-1.5-arc-b390.md) · source-only Xe harness | **14.17 tok/s** DFlash-2 · **6.55 tok/s** plain | Merge sort, 16 input / 64 output; [60-run comparison and limits](docs/BENCHMARKS.md#muse-glimmer-15-30b-int4-on-arc-b390) |
-| **Intel Arc B390 (Vulkan)** | Decode bandwidth · Qwen3.6 / Flint burst | **103.5 GB/s** · **73–108 tok/s** | **1.26× `llama.cpp`** (`82 GB/s`) · **2.2–2.4×** over plain decode |
-| **AMD RDNA 3.5 (Vulkan)** | Inkling-2-Mini (`UD-IQ4_XS`, 890M) | **657 tok/s** prefill · **24.6–127 tok/s** decode | **3.0× `llama.cpp` ROCm/Vulkan** prefill (`218–232 tok/s`) · **1.56–1.77×** cold decode |
-| **AMD RDNA 3.5 (Vulkan)** | Muse Glimmer 1.5 30B (`Q4_K` + DFlash-2, 890M) | **137.9 tok/s** prefill · **18.57 tok/s** DFlash-2 (`5.34` M=1) | **93.17% of raw DRAM ceiling** (`73.70 / 79.10 GB/s`, `94.15%` verify) · **3.50×** over M=1 |
+| Task | Hardware | Measured result |
+| :--- | :--- | :--- |
+| [Edit Python with Qwen4-35B](recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-16gb.md) | Apple M4 · 16 GB | 131–134 tokens/s |
+| [Score two questions with Qwen4-35B](recipes/qwen4-35b-a3b/qwen4-35b-a3b-arc-b390.md) | Intel Arc B390 | 568 ms end to end |
+| [Translate with Hy-MT3-1.8B](recipes/hy-mt3-1.8b/hy-mt3-1.8b-rdna35.md) | AMD Radeon 890M | 286 tokens/s total across 16 requests in 8 languages |
+| [Transcribe with Cohere Nano](recipes/asr-arc-b390.md) | Intel Arc B390 | 11 seconds of audio in 52 ms, warm model |
+| [Speak with Qwen3-TTS 0.6B CustomVoice](docs/BENCHMARKS.md#qwen3-tts-12hz-text-to-speech-06b--17b-on-apple-silicon) | Apple M4 Max | 67 ms to first audio, 5× real time |
 
 </details>
 
-*Full benchmark tables &amp; methodology: **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)** · Per-model guides: **[recipes/](recipes/)**.*
+[Full benchmarks and methodology](docs/BENCHMARKS.md) · [Qwen4 comparison chart](assets/benchmarks-qwen4.svg) · [RTX 5090](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5090.md) · [RTX PRO 6000](recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtxpro6000.md)
 
----
+> **Run locally when you can. Scale with [LunaRoute](https://www.lunaroute.com/) when you need more.**
+>
+> For models too large for your machine, LunaRoute offers private, hosted inference at a fixed monthly price. **Pay for concurrency, not tokens.** Choose how many requests can run at once with priority. LunaRoute doesn't retain standard inference prompts or responses.
+>
+> [Explore hosted models](https://docs.lunaroute.com/models/) · [How pricing works](https://docs.lunaroute.com/concepts/usage-and-billing/) · [Privacy](https://www.lunaroute.com/#sec-privacy)
 
-## Quick Start
+## Supported models
 
-### 1. Install a Prebuilt Release (Recommended)
+| Task | Model families |
+| :--- | :--- |
+| **Native tool calling** | [Qwen4 and Swift-Qwen4](recipes/qwen4-35b-a3b/), [Inkling-2-Mini](recipes/inkling-2-mini/), [Mistral 5 Nano](recipes/nemochonk-95b-a7b/) |
+| **Code generation, reasoning, and summaries** | The models above, plus [Qwen 3.5 / 3.6](recipes/qwen35-qwen36/), [Qwen 3.8](recipes/qwen38-flash-next/), [Nemotron 3 / 3.5](recipes/nemotron-3.5/), [Flint v1.1](recipes/flint-v1.1/), [Muse Glimmer 1.5](recipes/muse-glimmer-1.5/) |
+| **Vision** | [Vision-capable Qwen and Inkling-2-Mini checkpoints](recipes/vision-mmproj-rtx3090.md) with a matching `mmproj` projector |
+| **Calibrated decisions** | Every general-purpose language model above, or the dedicated **Nemotron-3.5-Decision-8B** encoder |
+| **Text translation** | [Tencent Hy-MT3-1.8B](recipes/hy-mt3-1.8b/) |
+| **Speech to text** | [Cohere Transcribe 2.0 Nano and Full](recipes/cohere-transcribe-2.0/), [Whisper Large v3 and Turbo](recipes/whisper-v3/), [Nemotron 3.5 ASR Streaming](recipes/nemotron-3.5-asr/), [Nemotron 3.5 Transcribe 30B](recipes/nemotron-3.5-transcribe/) |
+| **Text to speech** | [Qwen3-TTS-12Hz](docs/SPEECH.md#text-to-speech) 0.6B and 1.7B, with preset voices (CustomVoice) or a reference recording (Base) |
 
-Download the latest archive from **[GitHub Releases](https://github.com/lunaroute/lunatic-local/releases)** (`aarch64-apple-darwin` for macOS 15+ Apple Silicon, or `x86_64-unknown-linux-gnu` for Linux CUDA + Vulkan):
+Use `./lunatic-local catalog` to browse model and quantization presets by hardware. `./lunatic-local probe` estimates which ones fit **your** machine. Neither command downloads weights.
 
-```bash
-tar -xzf lunatic-local-*.tar.gz
-cd lunatic-local-*
+## One model, two inference modes
 
-# macOS only (if downloaded via browser):
-xattr -dr com.apple.quarantine .
+An agent can give a test log to **Qwen3.5-4B** or **Nemotron-3-Nano-4B** and ask for a diagnosis. The same small model can also estimate whether a retry will help and choose which component to inspect. The agent gets those decisions as structured data.
+
+| Mode | What you get | Local endpoints |
+| :--- | :--- | :--- |
+| Generation | Code, explanations, or tool calls on supported models | `/v1/responses` · `/v1/messages` · `/v1/chat/completions` |
+| Decisions | Yes/no probabilities, choices, or scores without parsing prose | `/v1/decisions` · `/v1/systemone` |
+
+Both modes **share the same model weights** on one server. On supported model and backend combinations, they also **share a GPU prefix cache**. Only matching opening tokens can be reused, so different prompt templates can limit reuse even for the same document.
+
+For models that support batched decisions, asking multiple questions together lets the engine process their common input once. Other backends evaluate questions sequentially. For example, Glimmer on Vulkan starts each evaluation with an empty cache.
+
+The dedicated Decision-8B encoder is optional and supports decisions only. Check `GET /v1/models` for the active model's `surfaces` and `vision` flag.
+
+## Architecture
+
+Your agent sends the task and tool definitions to `lunatic-local`. When the model requests a tool, the agent checks permissions, runs the tool, and sends the result back for the next step. The server handles inference, not command execution. Voice agents can call separate speech models for transcription and synthesis.
+
+```mermaid
+flowchart TB
+    agent("Local agent<br/>Files · Commands · Tests") <--> gen("Generation<br/>Code · Tool calls")
+    agent <--> dec("Decisions<br/>Route · Score")
+    gen --> llm("One language model<br/>Shared weights")
+    dec --> llm
+    agent <--> audio("Speech<br/>Transcribe · Speak")
+    audio --> speech("Speech engines<br/>ASR or TTS checkpoint")
+    llm --> gpu("Native GPU kernels<br/>Metal · CUDA · Vulkan")
+    speech --> gpu
+    speech --> cpu("CPU kernels<br/>Selected speech models")
+    classDef entry fill:#ede9fe,stroke:#8b5cf6,color:#2e1065
+    classDef engine fill:#4c1d95,stroke:#a78bfa,color:#fff
+    classDef device fill:#191432,stroke:#a78bfa,color:#f5f3ff
+    class gen,dec,audio entry
+    class agent,llm,speech engine
+    class gpu,cpu device
 ```
 
 <details>
-<summary>Or build from source (Rust 2024 / 1.85+)</summary>
+<summary><strong>Inside the engine:</strong> model architectures, weight formats, and decoding</summary>
 
-```bash
-# macOS (native Metal 4) or Linux (Vulkan)
-cargo build --release --bin lunatic-local
+| Architecture | Examples |
+| :--- | :--- |
+| Dense and mixture-of-experts models with gated delta networks and attention | Qwen 3.5–4 |
+| Hybrid Mamba-2 and attention, with dense or routed experts | Nemotron Nano, Lightning, and Super |
+| Looped transformer | Inkling-2-Mini |
+| Sliding-window and global attention | Flint and Muse Glimmer |
+| Sparse attention and mixture of experts | Mistral 5 Nano (NemoChonk) |
+| Vision transformer and projector | Qwen and Inkling vision encoders |
+| Bidirectional encoder | Nemotron-3.5-Decision-8B |
+| Speech encoder-decoder and neural audio generation | Whisper and Qwen3-TTS |
 
-# Linux NVIDIA CUDA (zero cuBLAS/NCCL, no Vulkan required)
-cargo build --release --no-default-features --features cuda --bins
-```
+The engine reads GGUF files and selected native checkpoint directories. For most GGUF models, the first load builds a reusable `.qsc` weight cache beside the file. This disk cache is separate from the in-memory prompt cache.
+
+Depending on the model and backend, MTP, DFlash, or DSpark propose several tokens for the model to verify together. For edits, `BurstEdit` can reuse text supplied through the OpenAI `prediction` field. See the [engine layout](docs/BENCHMARKS.md#workspace-structure) and [decision batching design](AGENTS.md#core-architecture).
 
 </details>
 
-### 2. Probe Your Machine to See What Fits
+### Hardware support
 
-Run `probe` to auto-detect your GPUs, VRAM / unified memory, and list every LLM and ASR model + quantization that will run cleanly on your hardware:
+| Platform | Backend | Examples and limits |
+| :--- | :--- | :--- |
+| Apple Silicon | Metal 3 / 4 | M-series Macs, unified memory, GPU speech synthesis |
+| NVIDIA | CUDA | Ampere and Blackwell (RTX 30 series, RTX 50 series, DGX Spark); multi-GPU on selected models |
+| AMD Radeon | Vulkan | RDNA 3, 3.5, and 4, including Strix Point and Strix Halo |
+| Intel Arc | Vulkan | Xe2 and Xe3, including Panther Lake |
+| CPU | Native speech kernels | Cohere Transcribe 2.0 on x86-64; Qwen3-TTS has a CPU reference mode |
+
+Support varies by model. For example, Qwen3-TTS GPU acceleration requires Apple Silicon, and Nemotron 3.5 Transcribe 30B requires CUDA.
+
+## Quick start
+
+**1. Download and extract the [latest release](https://github.com/lunaroute/lunatic-local/releases/latest)** for Apple Silicon (macOS 15+) or x86-64 Linux (CUDA and Vulkan). Open a terminal in the extracted directory and check what fits:
 
 ```bash
-./lunatic-local probe
-./lunatic-local probe --ctx 16384 --json   # check a larger context or get JSON
-
-# Browse the full supported hardware × model × quantization matrix:
-./lunatic-local catalog
+./lunatic-local probe --ctx 32768
 ```
 
-### 3. Serve Any Model (LLM, Vision, Decision, or Speech-to-Text)
+If macOS blocks a browser download, verify the archive against its published checksum before following the [first-launch instructions](AGENTS.md#the-qsc-sidecar-cache-invariant).
+
+**2. Start a model that supports tool calls.** This example uses [Qwen4-35B-A3B (UD-IQ4_XS)](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS). Save **both GGUF shards** (about 32 GB total) next to the binary. Leave space for the `.qsc` weight cache. Check that the model fits before starting the server:
 
 ```bash
-# Serve a GGUF LLM (auto-discovers sibling mmproj*.gguf for vision & builds .qsc cache once)
-./lunatic-local serve /path/to/Qwen4-35B-A3B-IQ4_XS.gguf --port 8080 --ctx 16384
-
-# Serve Speech-to-Text (Cohere Transcribe 2.0, Nemotron 3.5 ASR, or Whisper Large v3)
-./lunatic-local serve /path/to/cohere-transcribe-2.0 --port 18080
+model=./Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+./lunatic-local info "$model" --ctx 32768
+./lunatic-local serve "$model" --ctx 32768 --host 127.0.0.1 --port 8080
 ```
 
-### 4. Query With Any OpenAI or Anthropic Client
+For a smaller memory budget, see the [16 GB Mac](https://github.com/lunaroute/lunatic-local/blob/main/recipes/qwen4-35b-a3b/qwen4-35b-a3b-m4-16gb.md) or [16 GB RTX 5060 Ti](https://github.com/lunaroute/lunatic-local/blob/main/recipes/qwen4-35b-a3b/qwen4-35b-a3b-rtx5060ti.md) recipe. Match the agent’s context limit to the server’s `--ctx`.
 
-Point any SDK, IDE, or CLI tool at `OPENAI_BASE_URL=http://127.0.0.1:8080/v1` or `ANTHROPIC_BASE_URL=http://127.0.0.1:8080`:
+**3. Run a read-only task with Claude Code.** With the `claude` CLI installed, open a second terminal in a trusted project that has a `README.md`. Check that the server lists your model, then start the agent:
 
 ```bash
-# OpenAI Chat Completions (pass "reasoning_effort": "none" for fast direct replies)
-curl -fsS http://127.0.0.1:8080/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "default",
-    "reasoning_effort": "none",
-    "messages": [{"role": "user", "content": "Explain unified memory in two sentences."}]
-  }'
+curl -fsS http://127.0.0.1:8080/v1/models
 
-# Calibrated multi-question decisions on the SAME loaded model (shares the GPU prefix cache with chat!)
+ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_API_KEY=local \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS=32768 \
+  claude --bare --model Qwen4-35B-A3B --tools Read \
+  -p 'Read README.md. List the setup commands and flag any missing prerequisites.'
+```
+
+`local` is a placeholder, not a real API key. Only the `Read` tool is enabled for this task. The model requests a file, Claude Code reads it, and the model uses the contents to report its findings.
+
+**Using a different agent?** Configure its model provider with the model ID from `/v1/models` and the appropriate base URL:
+
+| API | Base URL |
+| :--- | :--- |
+| OpenAI Responses | `http://127.0.0.1:8080/v1` |
+| Anthropic Messages | `http://127.0.0.1:8080` |
+
+<details>
+<summary><strong>Route a failing test with the same model</strong></summary>
+
+An agent can send test output to the decision API and use the response to choose its next step:
+
+```bash
 curl -fsS http://127.0.0.1:8080/v1/systemone \
-  -H "Content-Type: application/json" \
+  -H 'Content-Type: application/json' \
   -d '{
     "model": "default",
-    "state": {"ci_green": true, "approvals": 2, "conflicts": false},
+    "state": {"test": "GET /v1/models", "expected": 200, "actual": 404},
     "questions": {
-      "ready": {"type": "noul", "instructions": "Is this PR ready to merge?"}
+      "retry": {
+        "type": "noul",
+        "instructions": "Is this likely to pass if retried without changes?"
+      },
+      "inspect": {
+        "type": "choice",
+        "instructions": "What should the agent inspect first?",
+        "criteria": {"routes": "HTTP routing", "weights": "Model loading"}
+      }
     }
   }'
-
-# Speech-to-Text (WAV, MP3, M4A/AMR-NB, OGG/Opus, FLAC, WebM)
-curl -fsS http://127.0.0.1:18080/v1/audio/transcriptions \
-  -F file=@audio.wav -F response_format=verbose_json
 ```
 
----
+`retry` returns a probability between 0 and 1. `inspect` returns a choice and the probability of each option. See the [decision API examples](AGENTS.md#complete-v1systemone-example).
 
-## For AI Agents
+</details>
 
-Setting up `lunatic-local` with **Claude Code, Codex, Cursor, Pi**, or an automated script?
-Have your agent read **[AGENTS.md](AGENTS.md)** (also bundled inside every release archive):
+<details>
+<summary><strong>Build from source</strong></summary>
 
-> *"Read `AGENTS.md`, run `./lunatic-local probe --json` to see which models fit on this machine, verify the memory budget with `./lunatic-local info`, and start `./lunatic-local serve` for me."*
+From the repository root, choose the command for your backend. Linux Vulkan builds need `glslc`; CUDA builds need the CUDA toolkit.
 
-`AGENTS.md` is a self-contained operational guide covering hardware probing, `.qsc` sidecar invariants, readiness polling, and exact request/response schemas for `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/systemone`, and `/v1/decisions`.
+```bash
+# Apple Silicon
+cargo build --release --locked --features metal --bin lunatic-local
 
----
+# Linux AMD or Intel
+cargo build --release --locked --features vulkan --bin lunatic-local
 
-## Supported Models & Hardware
-
-| Category | Model Families |
-|---|---|
-| **LLMs & Vision (VLMs)** | Mistral 5 Nano (`nemochonk`, NemoChonk-Nano-95B-A7B on RTX PRO 6000 and Apple Silicon Metal), Qwen 4 (`qwen4exp`), Qwen 3.5 / 3.6 / 3.8 Dense & MoE, NVIDIA Nemotron 3 / 3.5 Hybrid (Nano-4B, Lightning-30B-A3B, Super-120B-A12B), RecursiveSI Flint v1.1, Inkling-2-Mini, Muse Glimmer 1.5 30B *(CUDA `sm_120a`/`sm_86`, Metal & Vulkan RDNA 3.5 / Intel Xe + DFlash-2)* — with native `mmproj` Vision across Metal, CUDA &amp; Vulkan |
-| **Text Translation** | Tencent **Hy-MT3-1.8B** (`hunyuan-dense`, native Apple Silicon Metal + opt-in `LUNATIC_HY_BATCH=16` concurrent batching) |
-| **Calibrated Decisions** | Dedicated NVIDIA Nemotron-3.5-Decision-8B (`mistral3` bidirectional encoder) **or** reuse any loaded LLM above via `/v1/systemone` &amp; `/v1/decisions` with shared prefix caching (no second model needed) |
-| **Speech-to-Text (ASR)** | Cohere Transcribe 2.0 (w/ cross-attention DTW word timestamps + CJK; **Nano also on x86_64 CPU** with AVX2/FMA/AVX-512 dispatch), NVIDIA Nemotron 3.5 ASR Streaming 0.6B, **NVIDIA Nemotron-3.5-Transcribe-30B-A4B** *(CUDA SpeechLM, transcribe &amp; translate)*, OpenAI Whisper Large v3 / v3-Turbo (transcribe &amp; translate) |
-
-| Platform | Backend |
-|---|---|
-| **Apple Silicon (M1–M5+)** | Native **Metal 4** (macOS 26+) / **Metal 3** (macOS 15), UMA zero-copy, M5 NAX `matmul2d` |
-| **NVIDIA Blackwell & Ampere** | Native **CUDA** `sm_120a` (RTX PRO 6000 / 5090 / 5060 Ti), `sm_121a` (DGX Spark GB10 UMA), `sm_86` (RTX 3090 / A6000), `TP=1\|2\|4\|8` |
-| **AMD RDNA 3 / 3.5 / 4** | **Vulkan 1.3** `RADV` Wave32 WMMA + ACE (Radeon 890M, Strix Halo, discrete GPUs) |
-| **Intel Arc Xe2 / Xe3** | **Vulkan 1.3** `ANV` XMX CoopMat + `Q6KP` (Arc B390 / Panther Lake) |
-| **x86_64 CPU (Zen/Haswell+)** | Pure-Rust CPU ASR for Cohere Transcribe 2.0 Nano: AVX2/FMA + AVX-512 dispatch, scalar fallback (`--no-default-features --features cpu` or `--device cpu`) |
-
----
-
-## Embeddable Rust ASR Crate (`lunatic-asr`)
-
-Embedding GPU Speech-to-Text directly inside a Rust desktop or server app (without `tokio` or the HTTP server)? Add `lunatic-asr` pinned by release tag:
-
-```toml
-# macOS Apple Silicon (Metal; no Vulkan linked, MSL compiled at runtime)
-lunatic-asr = { git = "https://github.com/lunaroute/lunatic-local", tag = "v0.5.9", default-features = false, features = ["metal"] }
-
-# Linux x86_64 CPU only (Cohere Transcribe 2.0 Nano, no GPU features):
-# lunatic-asr = { git = "https://github.com/lunaroute/lunatic-local", default-features = false }
+# Linux NVIDIA
+cargo build --release --locked --no-default-features --features cuda --bin lunatic-local
 ```
 
-```rust
-use lunatic_asr::{AsrEngine, StreamConfig, devices, inspect_model};
+Use `./target/release/lunatic-local` instead of `./lunatic-local` in the examples.
 
-let gpus = devices(); // Apple Metal, Linux Vulkan, or NVIDIA CUDA
-let info = inspect_model(model_dir)?.unwrap(); // family, languages, timestamps, translate
-let mut engine = AsrEngine::load(model_dir, None, None)?;
+</details>
 
-let mut stream = engine.stream(StreamConfig::default());
-let update = stream.push_pcm(&pcm_chunk_16k_mono)?; // committed + partial + word timestamps
-let final_update = stream.finalize()?;
-engine.release();
-```
+## Guides and reference
 
----
+- [Model and hardware recipes](recipes/) · [Vision](recipes/vision-mmproj-rtx3090.md) · [Translation](recipes/hy-mt3-1.8b/)
+- [Speech: CLI, HTTP, and embedded libraries](docs/SPEECH.md) · [CPU-only transcription](recipes/cohere-transcribe-2.0/cohere-transcribe-2.0-cpu.md)
+- [CLI and HTTP API reference](AGENTS.md) · [Benchmarks and tuning](docs/BENCHMARKS.md)
 
-## Documentation & License
-
-- **[AGENTS.md](AGENTS.md)** — Agent setup & complete HTTP/CLI schema reference
-- **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)** — Full hardware benchmarks, accuracy validation, workspace layout & tuning knobs
-- **[recipes/](recipes/)** — Per-model, per-GPU serving guides
-- **[CONTRIBUTORS.md](CONTRIBUTORS.md)** — Project contributors & acknowledgments
-- **License:** [Apache-2.0](LICENSE) (`Copyright 2026 LunaRoute, Inc.`)
+[Contributors](CONTRIBUTORS.md) · [Apache-2.0 license](LICENSE) · Copyright 2026 LunaRoute, Inc.

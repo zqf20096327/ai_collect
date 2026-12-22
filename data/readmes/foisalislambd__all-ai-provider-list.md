@@ -1,8 +1,8 @@
 # All AI providers
 
-**751 providers** · 9,262 model IDs · API URLs, env vars, and model names in one place.
+**754 providers** · 9,307 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-20.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-21.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 229 |
+| [Gateways and routers](#gateways-and-routers) | 230 |
 | [Aggregators](#aggregators) | 33 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -418,10 +418,10 @@ print(client.chat.completions.create(
 | [Image and video](#image-and-video) | 41 |
 | [Cloud agents](#cloud-agents) | 3 |
 | [Embeddings](#embeddings) | 6 |
-| [Specialized](#specialized) | 31 |
+| [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **751** |
+| **Total** | **754** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -831,7 +831,7 @@ One key, many upstream providers.
 | [Apache APISIX](https://apisix.apache.org) | Self-hosted / enterprise | — | — |
 | [Envoy Agent Router](https://theagentrouter.ai) | Self-hosted / enterprise | — | — |
 | [XHuoAPI](https://xhuoapi.ai) | `https://api.xhuoapi.ai/v1` | deepseek-v4-pro, qwen3.8-max, glm-5.3 | `XHUOAPI_API_KEY` |
-| [LinkAGI](https://api.linktoagi.com) | `https://api.linktoagi.com/v1` | gpt-6.1-sol, claude-sonnet-4-6, gemini-3.1-pro | `LINKAGI_API_KEY` |
+| [LinkAGI](https://api.linktoagi.com) | `https://api.linktoagi.com/v1` | gpt-6.3-astra, claude-sonnet-4-6, gemini-3.8-flash | `LINKAGI_API_KEY` |
 | [BetterToken](https://bettertoken.ai) | `https://bettertoken.ai/v1` | claude-sonnet-4, gpt-5, deepseek-chat | `BETTERTOKEN_API_KEY` |
 | [CloudGPU](https://cloudgpu.app/api?utm_source=all-llm-provider-list&utm_medium=directory&utm_campaign=202611_api_dir) | `https://cloudgpu.app/v1` | deepseek-v4.1-flash, deepseek-v4-flash, deepseek-v4-pro | `CGW_API_KEY` |
 | [AAPI](https://aapi.ai) | `https://aapi.ai/v1` | claude-opus-4-8, claude-haiku-5-5, deepseek-v4-pro | `AAPI_API_KEY` |
@@ -932,6 +932,7 @@ One key, many upstream providers.
 | [DarkAPI](https://darkapi.ai) | `https://api.darkapi.ai/v1` | deepseek/deepseek-v4.1-flash, anthropic/claude-sonnet-5.5, google/gemini-4-neon | `DARKAPI_KEY` |
 | [NodeHelix](https://nodehelix.io) | `https://nodehelix.io/api/v1` | deepseek-v4.1-flash, deepseek-v4-pro, seedance-2.5 | — |
 | [Outrun AI](https://outrun.to) | `https://api.outrun.to/v1` | gpt-6-astra, claude-sonnet-5, gemini-3.8-flash | `OUTRUN_API_KEY` |
+| [伍六七API](https://vooqi.xyz/) | `https://vooqi.xyz/v1` | gpt-image-2 | — |
 
 ## Aggregators
 
@@ -1114,5 +1115,4 @@ Image and video generation APIs.
 | [ImageRouter](https://imagerouter.io) | `https://api.imagerouter.io/v1/openai` | black-forest-labs/FLUX-1.1-pro, black-forest-labs/FLUX-1-schnell, black-forest-labs/FLUX-1-schnell:free | `IMAGEROUTER_API_KEY` |
 | [Kling AI](https://klingai.com) | `https://api-singapore.klingai.com/v1` | kling-v3, kling-v2-6, kling-v2-5-turbo | `KLING_ACCESS_KEY` |
 | [Krea](https://www.krea.ai) | `https://api.krea.ai` | krea/krea-3 | `KREA_API_KEY` |
-| [LTX API](https://ltx.io) | `https://api.ltx.io/v2` | ltx-2-5-pro, ltx-2-5-fast, ltx-2-3-pro | `LTX_API_KEY` |
-| [Meshy](https://www.meshy.ai) | `https://api.meshy
+| [LTX API](https://ltx.io) | `https://api.ltx.io/v2` | ltx-2-5-pro, ltx-2-5-fast, lt

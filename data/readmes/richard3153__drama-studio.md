@@ -10,22 +10,22 @@
 
 ---
 
-## 界面一览（当前版本实拍，2026-12-19）
+## 界面一览（当前版本实拍，2026-12-21）
 
 十个阶段一屏一岗，左侧竖排导航即流水线顺序，点哪步改哪步，任何一步都可重跑。
 
 | 阶段 | 界面 | 这一页干什么 |
 |---|---|---|
-| 🎬 项目 | ![项目中心](docs/screenshots/p17_projects.png) | 建项目、选风格，项目卡带题材与一句话描述 |
-| 📝 剧本 | ![剧本工作台](docs/screenshots/p17_script.png) | 全局风格锁 / 题材词库 / 画幅 / 光影与颜值层；大纲→分集→剧本→结构化拆解，每步可改可重跑 |
-| 🎭 资产 | ![资产库](docs/screenshots/p17_assets.png) | 角色走「三视图+胸像」21:9 长条设计图；场景/道具走设计板。改提示词、换档位、重新渲染都在这 |
-| 🎞️ 分镜 | ![分镜](docs/screenshots/p17_storyboard.png) | 镜头卡＝视频的"运动说明书"：首帧/尾帧/视频/质检/超分/转场/重链逐镜可动 |
-| 🖼️ 画布 | ![无限画布](docs/screenshots/p17_canvas.png) | 节点式工作台：拖素材、连线即关系、改参考图不必回分镜页 |
-| 🎙️ 配音 | ![配音](docs/screenshots/p17_voice.png) | 按角色锁音色、逐句配 TTS，时间轴按镜显示有没有视频 |
-| 📤 成片 | ![成片](docs/screenshots/p17_export.png) | 拼接 + 混音 + 字幕烧录 + BGM 闪避；一键出 mp4 与 SRT |
-| ✂️ 剪辑 | ![剪辑](docs/screenshots/p17_edit.png) | 时间线粗剪（入出点/变速/叠化）→ 特效层 → 分轨导出 → 按工程渲染 |
-| 🧠 技能 | ![技能总览](docs/screenshots/p17_skills.png) | 47 项内置能力的状态账本：实装 / 边界 / 需依赖 / 默认关，一眼看清哪些在跑 |
-| 📡 雷达 | ![研究雷达](docs/screenshots/p17_radar.png) | 每天自动抓 GitHub / arXiv / hf-mirror，先跟本程序比，再判可行性，按适配度排序 |
+| 🎬 项目 | ![项目中心](docs/screenshots/p21/p21_01_projects.png) | 建项目、选风格，项目卡带题材与一句话描述 |
+| 📝 剧本 | ![剧本工作台](docs/screenshots/p21/p21_02_script.png) | 全局风格锁 / 题材词库 / 画幅 / 光影与颜值层；大纲→分集→剧本→结构化拆解，每步可改可重跑 |
+| 🎭 资产 | ![资产库](docs/screenshots/p21/p21_03_assets.png) | 角色走「三视图+胸像」21:9 长条设计图；场景/道具走设计板。改提示词、换档位、重新渲染都在这 |
+| 🎞️ 分镜 | ![分镜](docs/screenshots/p21/p21_04_storyboard.png) | 镜头卡＝视频的"运动说明书"：首帧/尾帧/视频/质检/超分/转场/重链逐镜可动 |
+| 🖼️ 画布 | ![无限画布](docs/screenshots/p21/p21_05_canvas.png) | 节点式工作台：拖素材、连线即关系、改参考图不必回分镜页 |
+| 🎙️ 配音 | ![配音](docs/screenshots/p21/p21_06_voice.png) | 按角色锁音色、逐句配 TTS，时间轴按镜显示有没有视频 |
+| 📤 成片 | ![成片](docs/screenshots/p21/p21_08_export.png) | 拼接 + 混音 + 字幕烧录 + BGM 闪避；一键出 mp4 与 SRT |
+| ✂️ 剪辑 | ![剪辑](docs/screenshots/p21/p21_07_edit.png) | 时间线粗剪（入出点/变速/叠化）→ 特效层 → 分轨导出 → 按工程渲染 |
+| 🧠 技能 | ![技能总览](docs/screenshots/p21/p21_09_skills.png) | 47 项内置能力的状态账本：实装 / 边界 / 需依赖 / 默认关，一眼看清哪些在跑 |
+| 📡 雷达 | ![研究雷达](docs/screenshots/p21/p21_10_radar.png) | 每天自动抓 GitHub / arXiv / hf-mirror，先跟本程序比，再判可行性，按适配度排序 |
 
 ---
 
@@ -34,26 +34,26 @@
 前四项写 `backend/data/settings.yaml`，音色源写 `backend/data/voice_sources.yaml`，比例锚写 `backend/data/scale_anchors.json`。
 
 ### 1. 模型档位
-![配置-模型档位](docs/screenshots/settings_1_models.png)
+![配置-模型档位](docs/screenshots/p21/p21_settings_1_models.png)
 
 生图 `img_qwen_image`（qwen_image 13.5G/high）· 生视频 `MiniMax H3 Turbo`（20G，热态 2–4 分钟/条）·
 采样模式「标准 flow」+ 位移 8 · 参考生图写实 `img_realvisxl` / 动漫 `img_animaginexl` ·
 口型 `vid_talk_infinitetalk` · 放大「自动 ESRGAN 4x」· H3 长边 960 · LTX 长边 768 · 短镜头优先档 3s。
 
 ### 2. LoRA 与加速
-![配置-LoRA](docs/screenshots/settings_2_lora.png)
+![配置-LoRA](docs/screenshots/p21/p21_settings_2_lora.png)
 
 LoRA 根目录扫到 **189** 个；步数蒸馏挂 `lightx2v_I2V_14B_480p … rank64`（4 步）；
 关闭蒸馏时的采样步数 20；注意力后端 PyTorch SD attention（sage 未装，选了会报错）。
 
 ### 3. 任务队列
-![配置-任务队列](docs/screenshots/settings_3_queue.png)
+![配置-任务队列](docs/screenshots/p21/p21_settings_3_queue.png)
 
 显卡任务**串行**（同一时刻只跑一条）；纯 CPU 任务（CPU 抠图 / 音轨识别）走**另一条通道**，
 并发上限可调，当前 **1**（本机实测：3 条并发并不比 1 条快，还抢核让进度乱跳）。
 
 ### 4. 实物比例锚
-![配置-实物比例锚](docs/screenshots/settings_4_scale.png)
+![配置-实物比例锚](docs/screenshots/p21/p21_settings_4_scale.png)
 
 **1043** 条常用物品/建筑/人体的真实尺寸区间（ISO 216、GB 458-2013、GB 50096、邮政纸箱规格，
 外加从 dimensions.com 逐页抓取的 243 件实物尺寸），
@@ -66,7 +66,7 @@ LoRA 根目录扫到 **189** 个；步数蒸馏挂 `lightx2v_I2V_14B_480p … ra
 历史条目有一批按宽/深/座高填过（60cm书架填 60、冰箱填宽 55~75、停车位填宽 250），
 拿它们跟人比大小会把**正确的画法判成画大了**；#322 已按 src 里写明的规格统一换成最大外形：
 
-![配置-实物比例锚（冰箱按整体高度）](docs/screenshots/settings_4_scale_overall_max.png)
+![配置-实物比例锚（冰箱按整体高度）](docs/screenshots/p21/p21_settings_4_scale.png)
 
 - 书架 60/80/90/120×30×200 → 198~202（高 200）；冰箱 → 170~190（高）；衣柜 → 180~240
 - 鞋柜 60/80×35×100 → 98~102；讲台 → 108~112；文件柜 → 175~185；办公椅 → 107~113
@@ -103,7 +103,7 @@ LoRA 根目录扫到 **189** 个；步数蒸馏挂 `lightx2v_I2V_14B_480p … ra
 
 **第 3 批 12 条：dimensions.com 实测尺寸自建**（`docs/scale_anchors_dimcom.csv`，id 前缀 `dimc_`）
 
-![配置-实物比例锚（dimensions.com 新条目）](docs/screenshots/settings_4_scale_dimcom.png)
+![配置-实物比例锚（dimensions.com 新条目）](docs/screenshots/p21/p21_settings_4_scale.png)
 
 抓 `https://www.dimensions.com/sitemap.xml`（11,495 个 URL，`/element/` 10,304），按关键词白名单
 筛出 700 页，解析每页 `meta description` 里成对出现的英寸/cm 整体尺寸，得 515 页可用、**243 件逐件明细**
@@ -118,18 +118,18 @@ LoRA 根目录扫到 **189** 个；步数蒸馏挂 `lightx2v_I2V_14B_480p … ra
 Δ>30% 的行是口径差，不是数据错。
 
 ### 5. 服务与路径
-![配置-服务与路径](docs/screenshots/settings_5_paths.png)
+![配置-服务与路径](docs/screenshots/p21/p21_settings_5_server.png)
 
 ComfyUI `127.0.0.1:8188` · Ollama `127.0.0.1:11434`（模型 `qwen3.5:4b`，走 CPU）· ComfyUI 安装目录与 `extra_model_paths.yaml`。
 
 ### 6. 工作流体检
-![配置-工作流体检](docs/screenshots/settings_6_checkup.png)
+![配置-工作流体检](docs/screenshots/p21/p21_settings_6_workflow.png)
 
 把 ComfyUI「导出(API)」的 JSON 粘进来或选文件，列出引用的模型 / 采样参数 / 与本机文件逐个核对——
 模型改名或换目录导致的"任务莫名失败"基本都能在这里提前发现。
 
 ### 7. 音色源（本地）
-![配置-音色源](docs/screenshots/settings_7_voice.png)
+![配置-音色源](docs/screenshots/p21/p21_settings_7_voice.png)
 
 edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男女、方言、港台、外语…）；
 也可切到自建 GPT-SoVITS / OpenAI 兼容 TTS，地址与协议在本页填。
@@ -170,6 +170,14 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 
 **首帧。** 主链路 Qwen（文生图 / 首帧编辑档 2511）。多人镜先出单人再合成；
 有场景资产图时走 img2img（denoise 0.92）承接构图；一致性靠「脸锁 + 立绘 + 场景 + 道具」多参考分工，而不是一句"要像"。
+
+**镜头账本（结构校验）。** 拆镜时模型同时声明三件事：**依赖哪几镜先成立**、
+这一镜要让观众**看见什么证据**、这一镜的**景别硬限制**。三者落在旁挂表 `shot_ledger`
+（主键 `(episode_id, idx)`，重拆后自动对上，不动 `Shot` 表结构），由一个**零 LLM** 的
+`shot_guard` 做九项结构判定：依赖自环 / 依赖不存在 / 依赖成环 / 顺序违规 / 景别限制被违反 /
+目的镜没写证据 / 承接断链 / 道具凭空出现 / 生成前置闸。它只报告不改写——程序替模型补一个
+依赖，只会把"这一刀本来就没理由"掩盖成"看起来合规"。视频队列按账本做**稳定拓扑**排序
+（无依赖声明时行为完全不变，剪辑顺序永远是镜号序）。
 
 **质检（QC）。** 视觉模型（`qwen3-vl:2b`）按镜头卡逐项打分：人数 / 景别 / 道具 / 伪字与载体 / 多余物 / 动作 /
 道具比例 / 身份 / 画风 / 姿势解剖 / 分格 / 手部关键点。失败项翻成**定点修复动作**（`prop_boost` / `neg_boost` /
@@ -369,6 +377,378 @@ identical twins, repeated person, extra person with the same look`。
 另记一个判据盲区：`hand_qc.py` 的 MediaPipe 21 点只测指骨比与指序，测不出"指缝粘连/多指融合"（s2 被拟合成正常骨架），手掌正对镜头时还会直接检不出（s4）。
 
 完整过程：`docs/smoke_p18_ep5_rerun.md`。
+
+---
+
+## 本轮（#345，2026-12-21）镜头账本：把"拆得对不对"变成可判定的结构
+
+起因是评估 GitHub 上的 `cinema-dna-21x9x3`（1.8k star 的"电影分镜 DNA"）。
+**结论：约 80% 与现有实现重叠，且该仓库未附加许可证（保留所有权利）**，
+所以只吸收它的**方法论**——"镜头账本 + 声明式不变量 + 只校验声明过的结构"，
+代码与文案全部按本项目结构重新实现（clean-room）。
+
+不采用的两块：**九栏中文视频提示词模板**（我们走 Wan H3 turbo 英文 i2v）、
+**HTML 分镜预演台**（已有 `blender_previz.py` 真 3D 机位 + 联系表）。
+调研全文 `docs/cinema_dna_eval.md`，设计记录 `docs/shot_ledger.md`。
+
+**五个真实缺口（本地 grep 验证，不是照抄清单）**：`depends_on/依赖镜` 零命中、
+无远距离因果回查、无零 LLM 结构校验、QC 无失败归因分类、景别硬限制没有"写卡→校验→复核"闭环。
+本轮补掉其中四个。
+
+### 一、为什么不给 `Shot` 加三列
+
+`persist_shots` 是删光重建，`shot.id` 每次重拆都变，而 `idx` 是集内稳定序号
+（EDL、剪辑、前端全靠它）。所以账本按 `(episode_id, idx)` 旁挂，
+重拆后天然对上，零迁移、零改动既有查询。建表沿用 `entity_state` 的"先查 `sqlite_master` 再建"
+——无条件 `CREATE TABLE` 会隐式提交当前事务，拆镜中途建表可能把没写完的镜头字段一起提交掉。
+
+### 二、三字段进拆镜提示词
+
+`PLAN_SCHEMA` 加 `depends_on / visible_evidence / size_limit`，`_PLAN_PREDICT` 900 → 1024。
+层 2 是**逐场**拆的，模型给的 `depends_on` 是场内号，落库时 `_deps_global()` 映射成集内全局号
+（`base + n`）；超出本场范围的原样保留，交给校验器报"本集没有 sN"——**不猜**。
+
+### 三、九项校验与降噪
+
+依赖自环 / 依赖不存在 / 依赖成环 / 顺序违规 / 景别限制被违反 / 目的镜没写证据 /
+承接断链 / 道具凭空出现 / 生成前置闸。
+
+真库一跑就暴露出降噪问题：P21 的 24 镜里 14 个 `reveal/insert` 都没 `visible_evidence`
+（这字段本轮才有，不是模型漏填），"道具凭空出现"也会把"定场镜之后正常登场"全报出来。
+于是加 `strict`：`strict=None` 时**按"本集账本有没有数据"自动判定**——
+重拆过的集才开这两项，老项目零噪音。报告头会显示"（未启用：本集还没按账本重拆）"。
+
+实测（P21 / ep9 / 24 镜）：空账本 0 error / 0 warn；注入「s2 禁全景」「s1 依赖 2,99」→
+正确报出 `s2 限制「禁全景」，实际给了 全景` 与 `s1 依赖 s99，但本集没有 s99`，
+拓扑把 s2 提到 s1 前，`gate()` 报「依赖 s99 不在本集」；清空后完全复原。
+
+### 四、拓扑只改"先拍谁"
+
+`order_shots()` 是**稳定**拓扑：没有任何依赖声明时**原样返回**（老项目行为 100% 不变），
+有依赖时只保证被依赖者先出，其余保持 idx 升序；成环则剩余按 idx 追加（校验器已报过环）。
+
+接入只在 `batch_videos`。**`batch_frames` 刻意不排**——它是链式接力
+（`prev.idx == sh.idx - 1` 才用上一镜尾帧接本镜首帧），重排会打断接力。
+剪辑顺序永远是 idx 序，EDL 与成片结构不受影响。
+
+### 五、顺带修掉队列三条（#346）
+
+- **死任务不再当门神**：`_dedup_conflict` 原来只看 `status in (running, pending)`，
+  而上个进程被杀后 DB 里留下的 `running` 永远不会自己消失——同一镜头的新任务被
+  `cancelled` 成「已合并」，P21 s20 第七轮就是这么被吞的。现在判活改用**本进程运行时痕迹**
+  （持卡 / 在排队 / 等锁 / `_ticks` 心跳），都没有且 `created_at` 早于本进程启动时刻
+  就是上个进程的骨头，就地纠偏成 `interrupted` 再放行；
+- **残留运行态落定**：启动收尸补写 `finished_at`，卡片不会永远钉在"进行中 0.94"；
+- **`paused` 占位的提示语**：「已合并」→「任务 #X 处于暂停状态，请先继续或取消它」。
+
+重启仍会打断长任务（物理事实，不改行为），但「继续」**等于续跑**：
+`batch_videos` 按 `_ok(video_path)` 跳过已完成的镜，不会从 s1 重来。
+
+### 六、遗留
+
+- ~~新代码（含 #346）要重启 8766 才生效~~ → **已于 22:02 / 22:31 / 22:35 三次重启生效**，
+  `GET /api/episodes/9/shot-guard` 从 404 变 200。
+
+### 七、判据层与提示词层的两处系统性放水（#347）
+
+用户逐镜验收 P21 时报了两类错，追下去发现它们共用同一套口径：**判据"查不到就放过"、
+模板自己制造缺陷**。
+
+**判据层（A）——"没查"不许再当"通过"：**
+
+| 现场 | 旧记录 | 新记录 |
+|---|---|---|
+| s15 多手指 / 凭空出现手 | `action ok=True 未取证`、`prop_scale 本镜无道具` → **pass 100** | `prop_scale fail 拳头外形畸形` + 3 项 unknown → **fail 64** |
+| s14 人与场景比例不协调 | `size 相差1档容差内通过`、`anatomy 比例未取证不判` → **pass 100** | `size fail 全景判成中景` + `anatomy unknown` → **fail 84** |
+
+四条改法：**①** 该查没查到（VL 空答 / 返回 -1）打 `st=unknown`、每项扣 6 分、写进
+`unknown_cats`，结论里明说"这几项等于没查"——但不能直接判死（`ok=None` 会被
+`not it["ok"]` 当成 fail，2b 偶尔空答就白烧 8 分钟）；**②** `action` 删掉"描述不足 12 字
+就放行"的后门——越短的描述越可能是"只看到一样东西"，s15 的"一只拳头朝镜头砸来"正是
+10 字被放过；**③** 镜头卡没道具、q5 却报了"遮住整个上身"的东西，照样判比例失真；
+特写里"占满画面"不判尺幅，但特写里手型异常照判；**④** 全景要 `body_h ≥ 0.50`、远景
+`≥ 0.18`，人小不再是"所以不用判比例"的理由，且先用 head/body 比筛掉模型编的数。
+
+**提示词层（B）——模板不再自己制造缺陷：**
+
+- 手部大特写：`hand only` + `fill most of the frame` + 数指头三件套删掉，改成"手连同
+  它按着的表面一起入画、占画幅约三分之一"——没有承载物的手只能画成悬空巨拳；
+- 负向补 `duplicate hand / second hand / extra arm / six knuckles`（原来只防"手本身畸形"，
+  不防"多出一只手闯进画面"）；
+- 全景/远景写量化占位（`about three quarters of the frame height` / `less than one-fifth`）；
+- 非人角色按整项摘掉 `male`、`light warm skin tone`、`narrow almond eyes` 这类人类美颜词
+  ——#342 只加了爪的有机约束没摘词，等于提示词前半是帅哥、后半是骨爪。
+
+回归：`_t347_qc_unit.py` 19 条 + `_t347_prompt_unit.py` 23 条全绿，`_t345` / `_t346`
+未受影响。顺带修掉两个现场真 bug：`prop_scale` 判 fail 后又追加一条 ok（同一项一假一真）、
+`negative_for(no_hands=True)` 输出里仍带 `bad hands`（破了 #305 的规则）。
+
+**第三轮（#348）——改完之后新图明显变好，判据却报出四类与画面不符的结论。**
+三张重出的首帧都对了（s15 五指正常的手按在裂开的玻璃上、s17 灰人咆哮对峙、s14 全身入画），
+但 QC 分别报"画面被切成 2 格""人数不对""与资产不像""画面内容与镜头卡无关"。逐条查下来：
+
+| 误伤 | 真因 | 现在的判法 |
+|---|---|---|
+| s17 单幅全景被判 2 格拼版 | 接缝判据把"天花板与后墙的交界"当硬切；真拼版跨缝逐像素差分中位数 20+，材质交界只有 5 上下 | 加锐度门槛 `median(diff) ≥ 12` |
+| 全景里多出 1 人被判人数错 | 卡上只登记主体，同场景另一个角色在场是合理的 | 单人镜 + 全景/远景 + 只多 1 人 → unknown（不判死，也不记满分） |
+| identity 说"发色要灰、画面是棕" | 画面有两个人，`q6` 报的是多出来那个的外观 | 画面人数 > 卡上人数时 identity 不下结论 |
+| "撞碎玻璃门"首帧是两人对峙被判内容无关 | 撞击/砸/爆不是一帧能装的事，首帧只能拍冲击前一瞬 | 冲击类动作记 unknown，交给 i2v 补（"划出裂痕"这种结果名词不算） |
+
+另外把 #347 里"全景↔中景一律判死"改回**用占高仲裁**：人占画高 25%~78% 就是正常全景
+（全景是"人在环境里而且看得清"，不是"人必须很小"），小于 25% 才判死，拿不到占高证据记 unknown。
+"人比景别该有的小"仍由 anatomy 的 `body_h < 0.50` 拦。
+
+**还有一条画风传染链**——s14/s17 都被判"要 2D、画面是写实"，而 s15 干净。三层叠加：
+① `anime_thick` 的风格锁原文含 `semi-realistic anime rendering`，SDXL 直接读成照片级；
+② 场景主图（首帧的底图）没有反写实约束，出成写实便利店；
+③ 首帧拿这张写实图当 init、denoise 0.85，留着六成结构也留着六成质感。
+改法：风格锁改成"可见笔触 + 平面底 + 赛璐璐阴影 + not photorealistic"、场景主图补反写实句、
+**非写实族把场景锚降级为弱锚（denoise 0.85 → 0.92）**，写实族维持 0.85。改完三镜全部 pass
+（s14 88 / s15 88 / s17 76，零 fail 项）。
+
+**第四轮（#349）——QC 给了 pass 88，人却比整条收银台还长。**
+s14 里林默滑坐在地、腿被拉成一条，长度超过整条收银台。这次判据没报错（`size` 判人占画高 52% 合格），
+错在生成侧提示词，两条都出在自己手里：
+
+| 病根 | 原文 | 现在的写法 |
+|---|---|---|
+| 全景锚写成站姿专属 | `the body spans about three quarters of the frame height, head near the top edge and feet near the bottom edge` | 整个人在画内、上下留白、真实体长、**不为够边而拉伸**（蜷着只占四成高也合法） |
+| 接地判据漏了"滑坐在地" | `_GROUNDED_RE` 只有"坐地"，匹配不到"坐**在**地" → 判成站姿 → 追加 `both feet planted with real weight` | 补 `蜷/弓着/坐在地上/倒在…/瘫坐/滑坐/靠墙坐/席地`；两处同源词表一起补 |
+| 追加型守卫改不动存量串 | `ensure_shot_guards` 幂等追加，库里已有旧句 → `_ratio_claimed` 为真 → rebuild 三次一字不变 | 收口新增 `_grounded_anchor_fix`，就地升降档/还原误伤，任意方向幂等 |
+
+守卫现在**分两档**：坐/靠/蜷一族才拿"人不比所坐的家具长"，躺/跪/蹲只拿"地面承重 + 真实体长"
+（s4 躺泥水坑、s11 撞垃圾桶、s19 撞墙这些镜里家具句只是噪声）；站姿版另加"与柜台/货架的真实身高关系"。
+实测 s14 重出 `00005`：**pass 94**、零 fail，人蜷腿坐地、长度不到收银台一半。
+
+**第五轮（#350）——腿不长了，人却还高过货架。**
+s14 第 5 版头顶仍高过身后海报与整排货架顶边。这轮病根更单纯：接地句全是**相对**约束
+（体长对、大小腿比例对、腿不拉长、不比家具长），没有一个字说"这东西真实多高"；
+全景锚又要求"整个人在画内、上下留白"，模型于是按画幅把人填满。补的是**绝对参照**：
+坐地只到站立成人的腰、头明显低于周围货架/柜台/海报顶边、货架高耸于人。
+旧串由 `migrate_grounded_tail()` 升级（追加型守卫不会自己更新，且旧串是新串前缀，
+用 `in` 判断会越替越长）。实测 `00007` **pass 88**，坐长 405px < 货架高 510px。
+
+**第六轮（#351）——换参照物挑同一件事：坐着头顶还压过收银台。**
+实测人占画高 62%、收银台台面 27%，2.3 倍差距用景深解释不通。根子是**没有任何一条限制
+"人在画幅里能占多大"**——写的全是相对描述（腰高、低于货架顶）。补两句：头低于身边
+柜台/收银台**台面**、整人**最多占画幅约三分之一**。顺带发现林默的设定卡从来没写鞋
+（第 9 版画成赤脚），新增 `_footwear_fix`：全景/远景无鞋词时补"穿配套鞋、不赤脚"。
+实测 `00010` **pass 88**：人占 45%、近处货架高是人坐高 1.6 倍、脚上黑鞋。
+
+**第六轮续（#351 第四轮）——要求"缩到 1/3 以下"，并从位置上找回真因。**
+第 10 版把"最多占三分之一"写在提示词**末尾**，模型直接忽略。挪进景别锚、紧跟"全景"之后
+（`_SIZE_ANCHOR` 与 `SHOT_SIZE_EN` 同口径）后 45% → 39%；再对**坐/躺/靠一族**的全景镜
+换更狠的指令值（`_grounded_scale()`：约四分之一 + 前景空地板，给模型"把人推远"的理由）。
+三次重出实测 50% / 36% / 44%——**这条杠杆在 36% 饱和**，要稳定跌破 1/3 得靠"pose 量测
+占比 + 超阈值重投"，已列待办。同时把"先定尺度"写进 `director_thinking`：先定人占画幅多少，
+再对最近参照物；**占比句必须跟着景别词写在最前面**。s14 采 `00015`（pass 88，人占 36%）。
+
+**第七轮（#352）——量测 + 重投：把"人占画高"变成像素判据。**
+提示词在 36% 见底、同一套词能掷出 36%~50%，所以这轮补量测：新增 `body_qc.py`
+（`yolov8n-pose.onnx`，COCO 17 点，纯 onnxruntime 手写解码，CPU 40~120 ms，不占显存），
+`frame_qc` 加第 12 条 `size_occ`——**只对坐/躺/靠的全景/远景设 42% 门槛**，超限即
+`repair=["reseed"]` 自动换种子重掷；站姿全景只记录（双人对峙占六成本来正常）。
+`SIZE_OCC_GATE=0` 一行可关。实测 s14 量到 39.7% 通过；压测把阈值压到 30% 时
+首帧 60% 被判死并自动重掷一次，闭环成立（那一轮两版都 60%，说明重投是必要条件、不是充分条件）。
+
+---
+
+按研究雷达的口径把两个点名项目过了一遍——**可行性 / 适配度 / 许可证**三档分开判，而不是"能跑就接"。
+
+| 项目 | 可行性 | 适配度 | 许可证 | 结论 |
+|---|---|---|---|---|
+| `yakhyo/mediapipe-hand-landmark-onnx` | 高（纯 ONNX，CPU 40–150 ms/帧） | 高（MediaPipe 官方权重导出，点序有定义） | Apache-2.0 | **已采用**（#315 起 `hand_qc.py` 就是它，本轮核对 + 补报告字段） |
+| `ngc23333/handkeypointsyolov11` | 高（YOLO11n-Pose 静态 ONNX，纯 numpy 解码） | **低**（训练集是 300 张手部 **X 光片**） | 仓库 MIT，**权重内嵌 AGPL-3.0** | **装上但默认关**，权重不入库 |
+
+### 一、真正补掉盲区的是"四象限裁片"，不是换模型
+
+`PalmDetection.detect` 把整帧 letterbox 进 192×192，宽画幅里手只占一小块时等效像素掉到 10 以下，
+直接掉出检测分辨率。修法：全图检出 0 只手时，切 4 块 60% 重叠裁片各再跑一次 BlazePalm，
+坐标贴回原图，后续 landmark 与几何判据**完全不变**。
+
+P20+P21 共 **191 帧**首帧实测：
+
+| 档位 | 检出帧数 | 单帧耗时 | 由过转败 |
+|---|---|---|---|
+| 全图 BlazePalm（原行为） | 66 | 75 ms | — |
+| **+ 四象限裁片** | **93（+27 / +41%）** | 144 ms | **0** |
+| + 裁片 + YOLO | 93（YOLO 再补 **0**） | 265 ms | 0 |
+
+补回来的都是真手：握剑大特写（手掌正对镜头，`p20_s3`）、两人对峙各出一只手、动漫脸旁托腮手、雨夜远景小人物的手，
+presence 0.97–0.99，指骨比全在正常区间、无一条畸形判据触发。
+对照图：`docs/screenshots/p21/p21_hand_tile_qc.jpg`（左＝全图 0 只手，右＝裁片补检骨架）。
+
+### 二、YOLO 那个：解码是对的，但它只认 X 光
+
+- 训练域内（仓库自带 X 光示例图）：**score 0.936**，框正好框住手、21 点落在指骨关节上 → 解码没问题；
+- 域外：MediaPipe 官方 3 张真实手照 IoU 最高 **0.12**；P20+P21 共 **31 只真手 0 命中**；112 帧 0 补检；
+- 放开到 conf 0.05 后，框喂给 `hand_landmark` 的 presence 只有 **0.001–0.44**，全被 landmark 否掉（低分框是噪声，多个贴在画面四角）。
+
+所以这一档 `use_yolo=False` 默认关（`HAND_QC_YOLO=1` 才跑），开了只多 120 ms、召回不增。
+它的价值在方法论：labelme 标 21 点 → 静态 ONNX → 纯 numpy 后处理，将来训自己的手部小模型可以照抄。
+
+### 三、落点与开关
+
+`hand_qc._detect` 三档召回（每档只在上一档一只都没检出时才跑）：全图 palm → 四象限裁片（默认开）→ YOLO（默认关）。
+结果新增 `per_hand[i].src`（palm / tile / yolo）、`tile_hands`、`yolo_hands`，`why` 末尾追加「［裁片补检 N 只］」，
+`engines()` 暴露 `palm / tiled / yolo / yolo_on / yolo_note / yolo_license`，QC 报告里直接可读。
+
+雷达已回写：`yakhyo` → **accepted**，`ngc23333` → **deferred**（附实测数字与 AGPL 风险）。
+完整立项记录（含下载通道实测：`raw.githubusercontent.com` SSL 重置，`gcore.jsdelivr.net` 可用）：`docs/hand_integration.md`。
+换机器补权重：`python tools\fetch_hand_weights.py`（权重 15 MB / 12 MB 落在仓库外 `D:\WFMJ\tools\hand_landmark\`，脚本入库、权重不入库）。
+坑：yakhyo 的两个权重只挂 GitHub Releases（仓库 `weights/` 只有 `.gitkeep`），jsDelivr 镜像不了 → 国内用 `--from-dir <已有副本>` 拷。
+
+> 注意：本轮的 `hand_qc` 改动要**重启后端**才在服务里生效；重启时正在跑的 P21 视频队列会被打断（`interrupted`，可续跑）。
+
+---
+
+## 本轮（#342，2026-12-21）P21 换画风族冒烟：日系厚涂动漫 × 现代都市，19 处缺陷
+
+P20 是「玄幻 × 电影写实」，本轮把画风族整个换掉——**日系 2.5D 厚涂动漫 + 现代都市雨夜**（project 21 / ep9「雨夜倒计时与第一个灰人」，24 镜 / 88.0 秒），验证既有的守卫、QC 判据、模板在新族上还成不成立。结论：**流程能跑通，但写实族攒下的判据在动漫族上大量误杀，时代/道具/非人三块集中翻车**。
+
+首帧：**21 / 24 pass**（s17 / s18 / s20 三镜为「怪物」镜，仍 fail，见末尾遗留）。视频 / 配音 / 成片在本轮继续跑。
+
+### 一、题材与时代（换族第一堵墙）
+
+| # | 缺陷 | 修法 |
+|---|---|---|
+| 1 | 年代守卫是**单向**的：只挡"现代词进古装戏"，现代都市戏里照样能塞进"古风石板路瓦檐老巷" | `style_vocab.era_family()` + `script_service._era_world_ctx()` **双向**硬约束，新增 `_ERA_MODERN_BAN`；`storyboard_skill.constitution()` 补年代族条款 |
+| 2 | 场景 12「暴雨夜巷口」加"雨"后被整体拽向古风石板路 | 现代城市后街词必须与雨词同时钉；场景板 `design_board.scene_part_prompt` main 分支加 `_no_text`（招牌伪汉字） |
+| 3 | 环境物质（泥水 / 积水 / 血泊）被晋升成**道具**，于是镜里被当成"要摆在手上的东西" | `_AMBIENT_SUBSTANCE_WORDS` / `_is_ambient_substance()` 拦截 |
+
+### 二、天气与道具状态
+
+| # | 缺陷 | 修法 |
+|---|---|---|
+| 4 | 室外雨夜**缺降雨词**（场景名带"雨"但提示词里没有 rain） | `_RAIN_CUE` / `_RAIN_TOKEN_RE` / `_weather_guard()`，拆解与 rebuild 两路径各挂一次；只对 `int_ext='外'` 生效，室内反向清 |
+| 5 | 伞**没撑开**（参考图是收拢状态，动作是"撑伞"，两者互相抵消） | `_umbrella_guard` 从"追加"改为**就地改写**（`folding umbrella` → `an open black umbrella`，`holding an umbrella` → `holding an open umbrella up over the head`）；同时 `_prop_main_ref` 在动作含"撑"且道具名含伞时**剔除该参考图** |
+| 6 | QC 把**雨伞**判成"像大尺寸海报" | `prop_size_class` 加 `_UMBRELLA_WORDS` + umbrella 档（0.62），`prop_scale_clause` 撑开/收拢两版 |
+| 7 | QC 把**电动车**判成"单手举不起来" | vehicle 档（0.95）+ vehicle 版比例句 + `frame_qc` 对 vehicle 跳过 `hand_ok`/`covered`，`_limit` 提到 1.30 → s2 重判 pass |
+
+### 三、构图与景别
+
+| # | 缺陷 | 修法 |
+|---|---|---|
+| 8 | 躺/跪/坐镜被追加"双脚落地" | `prompt_optimizer._GROUNDED_RE` / `_grounded()` / `fix_grounded_stance()`；各 guard 全支持 `grounded`，rebuild 里先就地改写脏文本（幂等段认领会跳过守卫） |
+| 9 | 多人镜**第二人动作丢失**（陈老撑伞整条消失） | `_action_short(keep_multi=)` 按分号切段 + `_split_by_names()` + `_shot_action()`（双人各 ≤12 词、总预算 28 词） |
+| 10 | 空镜特写永远出**全景**（三级叠加） | ①`_empty_shot_framing` 三分支（有道具→macro；物质在动→extreme close-up on the patch of ground；其余→the detail that carries this beat）；②`_closeup_scene()` 把场景概念降级为 `a dark blurred interior behind the detail`；③`shot_service._soft_closeup_skip` 空镜特写跳过场景弱锚；④`shot_service._scene_skip` 空镜特写**不注入完整场景词**（这是 s24 连出四轮全景的真根因——前三级都被这一层覆盖回去了） |
+| 11 | 空镜特写主体是**电子屏**时仍写"the detail that carries this beat" | `_empty_shot_framing` 加 screen 分支：点名"一块屏本身、只有一块屏在画面里、禁止可读货架" |
+| 12 | 双时刻动作被画成**并排两个数字** | `_TWOMOMENT_RE` + `_freeze_moment()` 统一压成 `reads 00:44`（变化归 i2v，单帧只取一刻） |
+
+### 四、角色与画风
+
+| # | 缺陷 | 修法 |
+|---|---|---|
+| 13 | 非人角色吃**人类美颜词**（"俊美青年 + 机械手臂掐脖子"） | `_beauty_short_for` 加非人判据（monster/creature/faceless/claw/bony/无脸/骨爪…）→ 返回空串 |
+| 14 | 骨爪被画成**机械臂**（"bony claws"在动漫语料里大量对应赛博义肢） | `_NONHUMAN_RE` + `_nonhuman_clause()`，并在 rebuild 的**最终提示词收口处**再兜一次（`char_looks` 可能是库里旧串，`_look_of` 改不到它） |
+| 15 | QC 把**有机骨爪**判成"机械手 / 机械手是人工的"，连判两轮 | `frame_qc` 对非人镜整体放过"手/臂/爪/指/机械/金属"类多余物；pose 判据只在"四肢数量异常"时才判死 |
+| 16 | 同色系被当成**换衣**（期望"米"，VL 读作"卡其"→"认不出是同一个人"） | `frame_qc` 加同色系豁免（米/卡其/浅棕/驼/沙 一族，灰/银/白一族，棕/褐/咖啡一族） |
+| 17 | 动漫族空镜滑向写实 | `style_vocab.anime_thick` 负向扩到含 `live-action film still / DSLR photo / real human skin texture / visible pores / documentary footage / 3d render / octane render` |
+
+### 五、工程侧
+
+| # | 缺陷 | 修法 |
+|---|---|---|
+| 18 | 同一段提示词在库里**重复两遍** | `persist_shots` 四字段与 rebuild 写回前都过 `_dedupe_saved()` |
+| 19 | **重启后端会打断队列**：在跑的任务变 `interrupted`，且"同镜去重"会把新任务合并到一条已 `interrupted` 的旧任务上（s20 的第七轮就这样被吞掉），另外重启后偶发任务卡在 `running 0.94` 不落状态 | 本轮先记入 `docs/p21_issue_list.md` 第 19 条；去重判据需从"30 分钟内 pending 也算活着"收紧为"只认真正 running/pending"，与状态落库一并下一轮改 |
+
+### 六、界面
+
+十个阶段 + 配置七页签全部重拍（`docs/screenshots/p21/`），首帧联系表 `p21_firstframes_sheet.png`。
+
+完整缺陷清单与逐镜验收：`docs/p21_issue_list.md`。
+
+**遗留（需拍板）**：s17 / s18 / s20 三镜的角色段在 `image_prompt` 里仍是"人类帅哥"串，与库里的 `char_looks_json`（正确的无脸灰皮怪物串）**脱节**——`characters` / `char_short` 槽的渲染路径还有一处绕过了 `char_looks`，首帧照帅哥画、QC 靠参考图勉强判过。定位到 `reassemble_episode_prompts` 的槽位装配区，尚未收口。
+
+---
+
+## 本轮（#341，2026-12-21）P20 第四轮：韩铎角色板重出 + 血字正面特写补镜（25 → 26 镜）
+
+#340 交付时留的三条边界（板上旧靴、s19 血字偏笔画化、s10 单帧画不出下坠）里，前两条本轮落地，第三条按既定口径只记录。
+
+| # | 事项 | 做法 | 结果 |
+|---|---|---|---|
+| 1 | 韩铎三视图板仍是现代工装靴（#340 只改了 DB `clothing` + 逐镜 look_guard，板是旧图） | task **2109** `asset_compose` 重出角色板（`img_qwen_image`，compose A，21:9 三视图 + 胸像） | 新板 `p20_portrait46_sheet_1978683041.png`：**深色布靴 + 布绑腿 + 布底**，背面/侧面同样成立；`p20_03_assets.png` 已重拍 |
+| 2 | s19 断剑血字近看偏笔画化，读不出字形 | 按「纸面文字须单独出正面特写镜」口径，**在 s19 之后插入一镜**（idx 20，`平视`/`固定`/2s/`insert_cut`），只拍剑身平面 | 26 镜；新镜 `p20_s20_first_00003_.png` 为正面平视、血字满铺剑面、笔画完整，QC pass |
+| 3 | 插镜会打乱配音（`shots` 表**没有音频列**，vo 按 idx 拼名 `p20_e8_sN_voM.mp3`） | 倒序重命名 3 个文件（21→22、22→23、23→24），再 `update idx = idx+1 where idx>=20` | EDL 逐条核对：s22「怎么办……」→ `s22_vo0.mp3`、s23「血祭开锋」→ `s23_vo0.mp3`、s24（沈砚）→ `s24_vo0.mp3`，全部对齐 |
+| 4 | 极近特写第二版反而退步 | 试了「彻底去掉环境、只留剑面」的强约束版 | 出成剑横在地上、环境占比更大，还带出 `green glowing cracks`（s12 已明令禁止）→ **回退第一版** |
+
+**实测数据**：角色板 3–5 分钟（task 2109）；s20 首帧每版 ≈4 分钟，共 2 版；EDL reset 26 clips → 渲染
+**99.49s / 2369 帧 / 960×544@24fps / 14.0MB**（原 97.45s，+2.04s 即新镜时长）；26 格首帧表 `p20_firstframes_sheet.png`（全 pass，无红标）、
+成片 12 格 `p20/p20_final_sheet.png`（抽帧点 4.15 / 12.44 / … / 95.34s）均已按新成片重拼；4 张界面图（assets / storyboard / edit / export）重拍替换。
+
+> 边界（照实记）：① SDXL 的极近特写有构图惯性——即使写 `the blade fills the frame edge to edge`，仍倾向把道具"放在地上"并带出环境，
+> 做不到真正的满幅微距；② 血字是**拟古字形**而非可读汉字句，笔画完整度达标、语义不可读，属生成模型能力上限；③ 新镜让成片时长从 97.45s 变 99.49s，
+> 任何以旧时长写死的脚本（抽帧表 `DUR`、对比图）都要同步改。
+
+---
+
+## 本轮（#340，2026-12-21）P20 第三轮返修：9 镜逐镜重出 + 8 步档实测 + 时代感守卫
+
+#339 交付时留了三条边界（9 镜 QC fail、s11 换脸偏色、韩铎现代靴 / s4 剑尖耀斑）。本轮把这 12 条逐条打掉，
+**9 镜 × 3 轮 + s4 = 10 张首帧全部 QC pass 100**，s11 的 8 步档实测结论是"更差"，已回退。
+
+| # | 现象 | 根因 | 做法 | 实测 |
+|---|---|---|---|---|
+| 1 | s5「拔剑对峙」承接串被写成 `still blood on lips, eyes burning with determination` | `_carry_state` 的 `_KEEP_V` 收了 `blood`，把上一镜的**表情**整段搬进物理镜 | 新增 `_FACEY`（lips/mouth/eyes/gaze/brows/teeth/expression/stare…）与 `_PROPISH`（holding/grip/wet/bandage…），段内带面部词又无手持物 → 丢弃 | s5 pass 100 |
+| 2 | s7/s10 明明是「沈砚血气裹身」「沈砚垂直下坠」，却被硬塞 `he reacts with a visible startle` | `_bind_subject` 只认代词，`Shen Yan is …` 被当成"无主语的环境事件" | 加「句中已有角色名」判据；`_reaction_phrase` 兜底改返回空串（认不出就不写） | s7/s10 pass 100 |
+| 3 | s8 承接被截成 `still both hands grip the sword hilt while dark red` | `_trim_state` 按字符硬截，留下悬空连词 | 连词切断表（while/whereas/because/and/with/but/which/that/as，位置 ≥3 词才切） | s8 pass 100 |
+| 4 | s5 拔剑镜写 `running`、s8 半蹲写 `both standing`、s12 跃起抛剑写 `standing` | 体位是拆解模型随手给的，与动作反向 | 新增 `_posture_ok(phrase, action_en, action_cn)`：standing ↔ 蹲/跪/坠/浮/悬/跃/纵身/拔剑，running ↔ 拔剑/对峙/坠落，冲突即丢 | s5/s8/s12 体位串全清 |
+| 5 | s19 空镜要「断剑表面血字特写」，出成全景 + **一个人抱着巨大木板/石碑** | 拆解给纯道具镜挂了沈砚；空镜模板只按"有人/没人"分叉 | `characters_json` 等三列清空 + `_empty_shot_framing` 在有道具时给 `macro close-up on the object surface, object fills the frame edge to edge` | s19 第 5 版 pass 100（断剑斜插、血字清晰） |
+| 6 | s7 全景里人被画到最左、只占 1/10 高度，古剑独占前景 | 景别写"全景"但叙事主体是人 | 改中景 + `composition_anchor` 写「Shen Yan fills the middle of the frame from the knees up」 | 第 5 版 pass 100，人为主体、双手扣柄、血气裹肩 |
+| 7 | s12「悬浮抛接断剑」两版都画成两人站着举剑 + 右壁绿发光裂纹 | 模板的"谁持械/谁空手"句把它写成持械对峙；`hovers` 在 SDXL 单帧里落不了地 | 持械句改 `a broken blade tumbles end over end in mid-air between them`，动作改"跃起掷出"，追加 `no green glowing cracks on the walls` | 第 7 版 pass 100：剑在空中翻滚、左人一臂前伸、右人双手接 |
+| 8 | s9「双脚踩石台边缘」被判"约 2 格拼版" | 台沿是一条贯穿全幅的横向硬边（y=423/514，cons=0.96），`detect_panels` 当成缝 | `_seam` 加两条：缝下 12 行均值 <45 且缝在中线以下 → 前景遮挡；上下 12 行行亮度轮廓相关 ≥0.55 → 同一场景 | `detect_panels` 返回 `panels=1`，QC 重跑 pass 100 |
+| 9 | 韩铎靴子一直是**现代工装靴** | 角色 `prompt_json.clothing` 写的是 `black leather boots` | 改 `black cloth boots with wrapped puttees, layered cloth soles` + `look_guard()` 逐镜兜底 | s4 新版为深色布靴绑腿 |
+| 10 | s4 剑尖有纯白过曝耀斑、剑柄悬在掌外 | 提示词里没有任何高光/握持约束 | `flare_guard()`（soft highlight rolloff, no clipped white specular hotspot）+ 握柄句（all five fingers wrap the hilt, pommel inside the palm） | s4 新版耀斑消失、五指控柄、pass 100 |
+| 11 | s11 换成 8 步档想修"换脸 + 冷绿转暖橙" | —— | 新建 `video_h3_turbo8.json`（steps 8，其余 17 节点同构），`VIDEO_WF_BY_MODEL` 登记 `vid_h3_turbo8` | **实测更差**：偏色提前到第 2 帧、暖橙更重、末帧脸完全换成另一人。已回退 4 步版 |
+| 12 | 首次提交 8 步任务直接 failed：`模板中不存在节点 class_type=MiniMaxH3ImageToVideo` | `VIDEO_WF_BY_MODEL` 没有 `vid_h3_turbo8` 键，静默回落 Wan 模板 | 补映射 + `REF_VIDEO_MODELS` 三元组 | 任务正常跑完 |
+| 13 | s4 换了新首帧后重出视频，**半躺的沈砚被 4 秒拉起来站好，剑也没了** | 接续尾帧判据只看人数/景别：s4 近景 2 人、s5 全景 2 人，差一档 → 放行，于是 i2v 被要求"走到下一构图" | `_continuation_end_frame` 加 `_GROUNDED_RE`：本镜主体在地面支撑（撑地/躺/跪/蹲/crouch/lying）一律不接尾帧，硬切 | 重出后构图守住 |
+
+**另一个自己踩的坑（值得记）**：`fix_era_wear` 的第一版把负向清单里的 `no sneakers / no rubber soles / no zippers`
+一并改写成 `no cloth boots`，于是同一句里既有正向 `cloth boots` 又有 `no cloth boots`（s7/s12 各出现 3 次），
+等于让模型"既穿布靴又别穿布靴"。补 `_is_negated()`：命中位置前 18 字符内有 `no/not/without/avoid` 就原样保留，只换演员描述。
+
+**实测数据（本机 8G 卡）**：单镜首帧 3–5 分钟（双人 merge 8–10），8 步 i2v ≈ 4 步的 3.5 倍（本次 28 分钟 vs 8 分钟）；
+9 镜共 3 轮、11 次出图、2 次重排 QC，s4 首帧与视频各 1 次；EDL reset 后重渲成片 97.45s / 2321 帧 / 960×544@24fps / 13.8MB；
+`docs/screenshots/p20_firstframes_sheet.png` 25 格已重拼（全 pass，无红标），`docs/screenshots/p20/p20_final_sheet.png` 按新成片重拼，
+17 张界面图重拍，新增三张对比：`p20_issue_s4_video_3ver.png`（旧耀斑 / 接尾帧崩坏 / 新）、`p20_issue_s11_4s_vs_8s.png`、`p20_issue_s12_first_2ver.png`。
+
+> 边界（照实记）：① **8 步不是解药**——H3 turbo 在 steps 8 下身份漂移更快、偏色更早，往后不再提供该档作推荐；② s10「垂直下坠」在单帧里仍表现为"站在石台上举剑"，语义只能靠 i2v 补；③ 韩铎角色三视图板仍是旧靴，只有逐镜首帧受 look_guard 保护；④ 局部特写进 i2v 的崩坏只能靠静图推镜绕开；⑤ 血字类道具的字形近看仍偏笔画化，须单独出正面特写镜。
+
+---
+
+## 本轮（#339，2026-12-21）P20 玄幻仙侠 × 电影写实：从建项目到成片的 16 处硬缺陷
+
+新建 P20（`genre=xuanhuan_xianxia` + `style_preset=cinematic_film`，16:9，`lifelike=1`，`auto_polish=1`，`beauty_level=raw`），
+一句话 → 大纲（task 2035）→ 剧本（2036）→ 拆解（2037，**25 镜 / 90s**，场景 10「废弃剑冢」10 镜 + 场景 11「剑冢禁地」15 镜）
+→ 资产（角色 45 沈砚 / 46 韩铎 / 47 剑无咎，场景 10/11，道具 15/16/17）→ 25 镜首帧 → TTS（11 句）→ 6 镜视频 → EDL → 成片 **97.45s**。
+全程逐字段读库 + 逐帧看画面，修掉下面 16 条——前 9 条是"生成链路写错"，后 7 条是"判据写错导致自己把画面带歪"：
+
+| # | 现象 | 根因 | 做法 | 实测 |
+|---|---|---|---|---|
+| 1 | ep8 剧本 2347 字，尾部整段复读 | 生成收尾无限重复同一句 | `script_service._trim_degenerate_tail` | 2347 → **1476 字**，场景完整 |
+| 2 | 剧本解析出 **0 场景** | 剧本题头没写方括号，`[场景 N]` 正则不命中 | 新增 `_SCENE_RE_LOOSE` / `_SCENE_HDR_RE` 宽容匹配 | 解析回 2 场景 25 镜 |
+| 3 | s22 动作点名了角色，`characters` 却是空 | 拆解漏填主体 | `shot_consistency.fix_orphan_action` 兜底补主体 | s22 → `["沈砚"]` |
+| 4 | 重铸槽位后道具年代写成"现代都市"，画面出现现代器物 | `rebuild_slots` 不带题材上下文 | 传入 `world_ctx`，年代口径随题材走 | 道具 15 年代纠正为 `ancient chinese fantasy` |
+| 5 | 所有道具 `category` 一律 `core` | 槽位说明没给枚举 | 改成三选一枚举（core / hero / background） | 新板不再一律 core |
+| 6 | 双人镜"谁持武器"反转（韩铎剑指沈砚 → 画面变成沈砚持剑） | 合成提示词按出场顺序塞武器 | `_weapon_owner_clause` + `_slots_for` + `_multi_layout_hint(action=…)` 按动作归属 | s4 恢复「韩铎剑指沈砚下颌」 |
+| 7 | 中景镜被写成"手部特写"（构图退化） | 动作原文里的手部微观词（指尖/指缝）被当成景别 | `_action_short` 加 `_MICRO_HAND_RE` 剥离 | 中景镜不再退化成手特写 |
+| 8 | 剑冢里出现**现代玻璃煤油灯** | 玄幻负向词不含现代灯具 | `style_vocab.xuanhuan_xianxia.negative` 追加 modern lamp / glass shard | 重出场景不再带玻璃灯 |
+| 9 | **接续尾帧把下一镜的人拉进本镜**：s1 单人近景接 s2 双人中景首帧做 end_image，i2v 1.5s 后整幅重画成双人对峙 | 旧判据「人数差 ≤1」放行了单人→双人 | `_continuation_end_frame` 改**人数必须完全相等** + **特写不接非特写** | 全 25 镜只剩 s21→s22（mid→close 推进）会接尾帧 |
+| 10 | s1 手捏残片被 i2v 演成挥剑打戏 | `_STRIKE_WORDS` 里有裸 `sword`/`blade`/`knife`/`explode`，道具名词被当打斗 | 移除裸道具名与 explode，只认挥击/命中短语；补中文拔剑/出鞘/劈下/挑开 | 单测 `_t339_test_act.py` 7 例全过 |
+| 11 | s1 视频仍有侧脸转动 | `BEAT_TOKENS["hook"]` 写死 `body caught mid-motion`，逼模型给全身动作 | 改为 `eyes locked on the trigger object, shoulders tight, breath held`（不预设运动方向） | 不再自编转身 |
+| 12 | 人物在 i2v 里换脸 / 走位 / 凭空进人 | 视频提示词只有动作，没有"人别动"的硬约束 | `physics_guard._CAST_LOCK`：`the same people stay exactly where they are and keep the same pose, face and costume throughout … no new character enters the frame, no cut` | s11 构图与人物保住（脸型仍有漂移，见边界） |
+| 13 | 局部特写（s13 拳头握剑柄 / s9 双脚）一进 i2v 就崩成"白衣人张开双臂站在发光洞穴" | 特写镜没有空间信息，i2v 只能自由发挥 | `shot_service` 新增 `_LOCAL_CLOSEUP_RE` + `_local_closeup_spec`，命中即走 ffmpeg **静图推镜**（`__fx.mp4`）；也可在 `motion_json` 打 `{"local_closeup":true,"zoom":0.03}` 人工标记 | s1/s13 走推镜后四帧验证零漂移 |
+| 14 | 剪辑页预览是竖条，成片却是横幕 | `edit_edl.build` 里 canvas 写死 `{w:544,h:960}` | 按 `Project.aspect_ratio` + `h3_long_side` 反算 | P20 → `960×540`，EDL 25 条（6 video + 19 still） |
+| 15 | 视频跑到 85% 被判"服务重启导致中断"，s1 连废 3 条 | `watchdog.ps1` 探活超时 3s、连判 6 轮就强杀；i2v 忙时后端首字节要 4–8s | 超时 10s、判死 8 轮、强杀前查队列有无 running（有则 hold） | 长任务期间不再自杀 |
+| 16 | 渲染完成后**成片页仍是空态**：没有预览、没有下载 | `export-status` 只认 `final_epN.mp4`，而 EDL 渲染写的是 `final_epN_edit.mp4`；下载端点却指向 `_edit`，状态与产物两套口径 | 新增 `_episode_export_paths()` 统一回退解析（`_edit` 优先），状态/成片/混音/SRT 四个端点共用 | `final_ready/mix_ready/srt_ready` 全 true，成片页出现播放器与 SRT 下载 |
+
+**实测数据（全部本机 8G 卡）**：单镜首帧 3–5 分钟（双人 merge 8–10），i2v 单条 5–8 分钟，拆解 20 分钟，静图推镜秒级；
+EDL 渲染 25 段 → `final_ep8_edit.mp4` 97.45s / 2321 帧 / 960×544@24fps / 13.8MB，烧入 11 条字幕，另有 `_mix.mp4` 与 `.srt`。
+首帧联系表 `docs/screenshots/p20_firstframes_sheet.png`（25 格），成片抽帧 `docs/screenshots/p20/p20_final_sheet.png`（12 格）。
+
+> 本轮能力边界（照实记）：① **4 步 turbo + 4 秒 i2v 吃不住"人物静止 + 环境在动"的双层语义**，s11 带主体锁定重出后构图保住但脸型仍漂、光色由冷绿转暖橙——局部特写这类镜只能走静图推镜；② s4 剑尖处过曝耀斑、韩铎靴子仍是现代工装靴；③ 9 镜 QC fail（s3/s5/s7/s8/s9/s10/s12/s18/s19）是内容级构图问题（头被裁、主体反转、头身比），未在本轮返修；④ 场景 10 边缘仍有椅背残留。
+> 明细与逐镜证据：`docs/p20_issue_list.md`。
 
 ---
 

@@ -103,7 +103,7 @@ Add this package to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/huggingface/AnyLanguageModel", from: "1.5.1")
+    .package(url: "https://github.com/huggingface/AnyLanguageModel", from: "1.5.2")
 ]
 ```
 
@@ -134,7 +134,7 @@ To enable specific traits, specify them in your package's dependencies:
 dependencies: [
     .package(
         url: "https://github.com/huggingface/AnyLanguageModel.git",
-        from: "1.5.1",
+        from: "1.5.2",
         traits: ["CoreML", "MLX"] // Enable CoreML and MLX support
     )
 ]
@@ -151,7 +151,7 @@ dependencies: [
 > dependencies: [
 >     .package(
 >         url: "https://github.com/huggingface/AnyLanguageModel.git",
->         from: "1.5.1",
+>         from: "1.5.2",
 >         traits: ["CoreML", "MLX", "Llama"]
 >     ),
 >     .package(url: "https://github.com/huggingface/swift-transformers", from: "1.0.0"),           // CoreML
@@ -1441,7 +1441,7 @@ Enable the trait in Package.swift:
 ```swift
 .package(
     url: "https://github.com/huggingface/AnyLanguageModel.git",
-    from: "1.5.1",
+    from: "1.5.2",
     traits: ["CoreML"]
 )
 ```
@@ -1480,12 +1480,14 @@ mlxOptions.additionalContext = [
     "turn_count": .int(3),
     "verbose": .bool(true),
 ]
-// Override the sampler. Unset fields inherit from GenerationOptions.sampling.
+// Override the sampler. Unset topP and topK inherit from GenerationOptions.sampling.
 mlxOptions.topP = 0.9
 mlxOptions.topK = 40
 mlxOptions.minP = 0.05
 mlxOptions.repetitionPenalty = 1.1
 mlxOptions.repetitionContextSize = 64
+mlxOptions.presencePenalty = 1.5
+mlxOptions.presenceContextSize = 64
 options[custom: MLXLanguageModel.self] = mlxOptions
 
 let response = try await session.respond(
@@ -1503,10 +1505,28 @@ By default, images are passed through without an explicit resize override
 You can also set `additionalContext` to provide extra JSON template variables
 for model-specific chat templates.
 
-The sampling fields (`topP`, `topK`, `minP`, `repetitionPenalty`, `repetitionContextSize`)
+The `topP` and `topK` fields
 override the matching values from `GenerationOptions.sampling`.
 Leave them `nil` to inherit those values,
 or to use MLX's defaults when neither is set.
+
+`GenerationOptions.sampling` has no value for the other sampler fields,
+so leaving one of them `nil` uses its default:
+
+| Field                   | Regular generation | Structured generation |
+| ----------------------- | ------------------ | --------------------- |
+| `minP`                  | `0`                | `0`                   |
+| `repetitionPenalty`     | none               | `1.1`                 |
+| `repetitionContextSize` | `20`               | `64`                  |
+| `presencePenalty`       | none               | none                  |
+| `presenceContextSize`   | `20`               | `20`                  |
+
+A positive `presencePenalty` lowers the scores of tokens
+that appear in the last `presenceContextSize` tokens.
+A `nil` or `0` penalty, or a window of `0` or less, turns the presence penalty off.
+While the penalty is on,
+a window larger than `Int32.max` makes the request throw
+`MLXLanguageModelError.invalidPresenceContextSize` before the model loads.
 
 GPU cache behavior can be configured when creating the model:
 
@@ -1563,7 +1583,7 @@ Enable the trait in Package.swift:
 ```swift
 .package(
     url: "https://github.com/huggingface/AnyLanguageModel.git",
-    from: "1.5.1",
+    from: "1.5.2",
     traits: ["MLX"]
 )
 ```
@@ -1614,7 +1634,7 @@ Enable the trait in Package.swift:
 ```swift
 .package(
     url: "https://github.com/huggingface/AnyLanguageModel.git",
-    from: "1.5.1",
+    from: "1.5.2",
     traits: ["Llama"]
 )
 ```

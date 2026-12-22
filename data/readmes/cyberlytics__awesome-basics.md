@@ -61,7 +61,7 @@ Es gibt von mir die weiteren Schwesterseiten im Kontext Informatik/KI: [Schulisc
 - [Öffentlichkeitsarbeit](#offentlichkeitsarbeit)
 - [Job-Interview Training](#job-interview-training)
 - [Appendix: Course Recommendations & Repos](#appendix-course-recommendations--repos)
-- [Schwesterseiten](#schwesterseiten)
+- [Appendix: Schwesterseiten](#appendix-schwesterseiten)
 - [Footer](#footer)
   - [Future Work](#future-work)
   - [Contribute](#contribute)
@@ -665,4 +665,4 @@ Werkzeuge:
 	- C# Builds (.NET/NuGet):
 		- Grundlegend #1 (konzeptionell): Webartikel [Developing **With Project Dependencies - When to Package, When Not To**](https://www.softwaremeadows.com/posts/developing_with_project_dependencies_-_when_to_package__when_not_to/) (2021) von Charles Flatt
 		- Grundlegend #2 (historisches): Zeitgrafik [Microsoft **.NET History**](https://time.graphics/line/593132) | Webartikel **[Managing Dependencies in .NET](https://fossa.com/blog/managing-dependencies-net-csproj-packagesconfig/)** (2021) von Cristian Taran u.a. zu .csproj, .packages.config und project.json
-		- Grundlegend #3 (technisch): Webartikel **[Managing output in the .NET SDK projects](https://cezarypiatek.GitHub.io/post/managing-output-in-sdk-projects/)** (2019)
+		- Grundlegend #3 (technisch): Webartikel **[Managing output in the .NET SDK projects](https://cezarypiatek.GitHub.io/post/managing-output-in-sdk-

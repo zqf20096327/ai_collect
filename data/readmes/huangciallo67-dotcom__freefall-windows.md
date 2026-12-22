@@ -28,7 +28,15 @@
 
 ---
 
-> 📖 **[使用说明 / User Guide](docs/使用说明.md)** · ⬇️ **[下载 v3.4.1 安装包 / Download](https://github.com/huangciallo67-dotcom/freefall-windows/releases/tag/v3.4.1)**
+> 📖 **[使用说明 / User Guide](docs/使用说明.md)** · ⬇️ **[下载 v3.6.2 安装包 / Download](https://github.com/huangciallo67-dotcom/freefall-windows/releases/tag/v3.6.2)**
+
+> **Windows SmartScreen 提示**：本项目为个人免费开源软件，安装包暂未购买商业代码签名证书，首次运行 `FreefallWindows-Setup-*.exe` 可能触发 Windows SmartScreen 蓝框拦截。建议先在 PowerShell 中校验哈希，并与随 Release 附带的 `.sha256` 文件核对一致：
+>
+> ```powershell
+> Get-FileHash .\FreefallWindows-Setup-3.6.2.exe -Algorithm SHA256
+> ```
+>
+> 核对一致后，点击「更多信息 → 仍要运行」继续安装。
 
 ## 项目简介
 
@@ -39,6 +47,7 @@
 - **常驻热麦 + 流式斜体预览**：`WarmMicStream` 常驻 WASAPI 麦克风消除冷启动，配合 `sherpa-onnx` **SenseVoiceSmall (`int8`)** 本地离线中英识别（不抢游戏焦点、管理员窗口可用），胶囊内实时显示斜体预览与毫秒分解徽章。
 - **极速本地三级路由**：**盘符系统直达 → 本地快捷方式索引 + 别名/拼音模糊纠偏 → WinRT OCR Tier 1 + RapidOCR 兜底（含帧哈希缓存与智能双击）**，绝大多数高频动作无需等待云端视觉模型。
 - **系统级窗口控制与安全护栏**：内置窗口最小化/最大化/关闭标签页/关闭窗口快指令与桌面/任务栏/自身进程防误关保护；全程支持 `Esc×2` 切片打断急停、`mouse_down` 必释、UIPI 管理员权限提示与 `CREATE_NO_WINDOW` 无黑框运行。
+- **蓝牙音频热恢复与手机遥控（v3.5 / v3.6）**：v3.5 支持蓝牙重连与音频设备热插拔后无感恢复，手机遥控默认关闭，按需开启后可通过局域网或 Tailscale 扫码配对、随时急停。配对成功后，桌面弹窗自动收起，不遮挡视野，也不影响 OCR 识别。v3.6 支持用手机键盘听写或打字发送指令，断线自动重连，多步口令由本地队列依次执行。
 - **三端 AI 悬浮中枢 + 双向 MCP**：同一悬浮胶囊还可将复杂开放任务调度至本地 **Codex CLI**（视觉看屏/写代码）、**Antigravity** 与 **DeepSeek API**，并提供 `freefall mcp` 服务。
 
 ---
@@ -181,6 +190,52 @@ python -m venv .venv
 
 ---
 
+## 本地快轨零额度 & 多模型 API 接入
+
+**本地快轨，0 Token 消耗**。SenseVoiceSmall 语音识别、WinRT/RapidOCR 找字点击、应用启动与窗口控制全部在本机离线执行。「打开明日方舟，等 5 秒，点击开始游戏」也能由本地队列按顺序执行。只有需要模型理解画面或规划步骤的复杂多步任务，才按需调用云端慢轨。
+
+[内置预设](src/freefall/providers/presets.py) 包含 **18 个 API 与本机服务预设**，另提供可选的 `chatgpt` 入口：
+
+| 接入方式 | 服务与 CLI 标识 |
+| :--- | :--- |
+| 国内直连（默认免代理） | DeepSeek（`deepseek`）、阿里云百炼 DashScope（`dashscope`）、智谱 GLM（`zhipu`）、Moonshot Kimi（`moonshot`）、火山方舟豆包（`volcengine`）、MiniMax（`minimax`）、硅基流动 SiliconFlow（`siliconflow`） |
+| 海外 | OpenAI（`openai`）、Anthropic（`anthropic`）、Google Gemini（`gemini`）、OpenRouter（`openrouter`）、Groq（`groq`）、xAI（`xai`）、Mistral（`mistral`） |
+| 本机（默认免 Key） | Ollama（`ollama`）、LM Studio（`lmstudio`）、vLLM（`vllm`） |
+| 通用 OpenAI 兼容接口 | `custom` |
+| 可选 CLI | ChatGPT（`chatgpt`，先安装 Codex CLI 并执行 `codex login`） |
+
+用 `--provider 厂商:模型名` 覆盖默认模型。只要服务商接口兼容，模型换代时直接替换模型名，无需等待 Freefall 更新。API Key 通过对应的环境变量注入，屏幕任务可另用 `--vision-provider` 指定视觉模型。
+
+```powershell
+# 在当前 PowerShell 会话中设置所选服务的 API Key
+$env:DEEPSEEK_API_KEY = "<你的 DeepSeek API Key>"
+freefall dispatch llm "把安装流程整理成检查清单" --provider deepseek:deepseek-chat
+
+# 使用硅基流动视觉模型兜底，只指路、不点击
+$env:SILICONFLOW_API_KEY = "<你的 SiliconFlow API Key>"
+freefall dispatch screen "网页上哪个图标可以导出报表？" --vision-provider siliconflow:Qwen/Qwen3-VL-8B-Instruct --guide
+
+# 本机已启动 Ollama 并下载 qwen3:4b 时，无需 API Key
+freefall dispatch llm "列出整理下载目录的步骤" --provider ollama:qwen3:4b
+```
+
+---
+
+## 手机遥控（Windows v3.6，默认关闭）
+
+默认不监听遥控端口。在桌面点击「手机遥控」，选择 LAN 并填写电脑的私网 IPv4，或选择 Tailscale 自动检测地址，再点击「开启」。手机扫描只含 Origin（协议、地址和端口）的二维码，输入桌面显示的 6 位一次性配对码（120 秒内有效）。二维码不含口令或 Token。刷新会废弃旧码，停止服务会断开连接并撤销授权。
+
+手机可查看状态、急停、暂停和恢复监听。暂停不会中断正在执行的任务。急停后只能在桌面点击「解除急停锁存」，需要时再手动开启连续听令。配对后可用手机键盘听写或打字，确认文字后发送指令。连接中断时，手机端会自动尝试重连。
+
+```powershell
+freefall win --remote lan --remote-bind 192.168.1.20 --remote-cert cert.pem --remote-key key.pem
+freefall win --remote tailscale --remote-cert cert.pem --remote-key key.pem
+```
+
+- 将示例地址换成本机地址，使用手机信任且匹配地址的 TLS 证书。LAN 省略地址时仅绑定 `127.0.0.1`，手机无法访问。用户配置只保存模式偏好 `remote_mode`（`off`、`lan`、`tailscale`），仍需显式开启。
+- **1B 免证例外：未加密 HTTP/WS，严禁用于公共 Wi-Fi。** 配对码和令牌可能被窃听。仅允许可信 RFC1918 私网或核验过的 Tailscale 地址，需在桌面二次确认或本次启动显式传入 `--remote-allow-insecure-lan`，授权不保存。禁止绑定通配地址或公网地址。
+- 异地使用时请在两端[安装 Tailscale](https://tailscale.com/download)，登录同一网络。连接可能经 DERP 中继，桌面提示仅供参考。隧道加密不等于应用层 TLS。扫码打不开时检查网络、Windows 防火墙及证书，可用 `freefall doctor` 只读查看模式和 Tailscale 运行状态。
+
 ## 常用语音口令速查表
 
 | 类别 | 示例口令 | 实际行为 |
@@ -276,14 +331,16 @@ $core = @(
 
 1. **流式 ASR（Streaming Zipformer / Paraformer）**：SenseVoiceSmall 为离线非流式模型，自由长句仍需 `~0.42s`（悬空动词 `0.75s`）尾静音判停；后续可探索 `sherpa-onnx` 流式模型实现真正边说边断句。
 2. **原生 WinRT 零拷贝 OCR**：当前经由常驻 PowerShell `_WORKER` + BMP 临时文件已压至 `~292 ms`；迁移至原生 `winrt-Windows.Media.Ocr` 零拷贝 `SoftwareBitmap` 有望进一步降低首次整屏找字耗时。
-3. **神经 VAD 与声学回声消除（AEC）**：现行频带能量比 VAD 胜在零依赖低开销，但在高频机械键盘连击或扬声器外放场景下仍可引入 `sherpa-onnx` 内置 **Silero VAD ONNX** 与 AEC。
-4. **图标定位与打包分发（v3.0 P0.5 规划）**：活动窗口 ROI 优先、单字确认白名单（`是/否/好`）、裸盲点路由与闪烁文字 Early-Exit 补帧已在 `v3.0.0-p0` 落地；下一步计划补齐裸盲点同音词纠偏（如 `单击/单机`）、游戏弹窗图形图标（`✓`/`×`）轻量模板匹配，以及免 Python 独立安装包。
+3. **声学回声消除（AEC）**：已内置 `Silero VAD ONNX`，缺失模型时自动回退至频带能量比 VAD。后续可针对机械键盘高频连击优化误触发过滤，并引入 AEC 抑制扬声器外放回声。
+4. **图形图标定位**：活动窗口 ROI 优先、单字确认白名单（`是/否/好`）、裸盲点路由、闪烁文字 Early-Exit 补帧以及免 Python 独立安装包均已落地。后续可补齐裸盲点同音词纠偏（如 `单击/单机`），并用轻量模板匹配定位游戏弹窗中的 `✓` / `×` 图标。
+5. **移动端遥控与外挂慢轨（v3.6+）**：v3.5.0 已支持局域网/Tailscale 扫码急停与蓝牙音频热恢复，v3.6 补齐手机键盘听写与文字遥控、配对后自动隐藏弹窗、断线自动重连和本地多步连发。后续按需探索扩展可选云端 ASR 插槽，以及向外部浏览器 Agent 转发任务的轻量接口，保持本体轻量。
 
 ---
 
 ## 安全与隐私说明
 
-- **离线本地优先**：语音识别（SenseVoice）、文字定位（WinRT OCR / RapidOCR）与快捷方式索引均 **100% 本地运行**。
+- **默认纯本地运行**：默认使用本地离线语音识别与本地 VAD（`sherpa-onnx` + `Silero VAD`），文字定位（WinRT OCR / RapidOCR）与快捷方式索引也在本机完成，音频全程在本机处理，不上传任何服务器。
+- **云端 STT 默认关闭（按需可选）**：仅在用户主动开启云端识别并填入个人 API Key 后，录音片段才会发送至用户选定的第三方服务商接口；关闭后立即恢复纯本地模式。
 - **凭据隔离**：API Key 仅从环境变量或用户本地配置读取，不写入仓库；运行日志（`runs/`）、`.env` 与缓存均已加入 `.gitignore`。
 - **网络建议**：若同时游玩国内游戏并使用海外 AI 服务，建议在代理软件中使用 **「系统代理 + 规则模式（关闭 TUN）」**，兼顾游戏直连、DeepSeek 直连与 Codex 访问。
 
@@ -294,3 +351,12 @@ $core = @(
 - 基于 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 开发，衷心感谢原作者的开源贡献。
 - 离线语音与 OCR 能力得益于 [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)（SenseVoiceSmall）与 [RapidOCR](https://github.com/RapidAI/RapidOCR)（PaddleOCR PP-OCRv4）。
 - 遵循 [MIT License](LICENSE) 开源协议。
+
+| 项目 | 用途 | 协议 | 官方仓库 |
+| :--- | :--- | :--- | :--- |
+| `sherpa-onnx` | 本地离线语音识别推理框架 | Apache-2.0 | https://github.com/k2-fsa/sherpa-onnx |
+| `Silero VAD` | 内置本地语音活动检测模型 | MIT | https://github.com/snakers4/silero-vad |
+| `SenseVoice` | 本地多语种语音识别模型 | 源码 MIT；模型权重遵循 [FunASR Model Open Source License](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE) | https://github.com/FunAudioLLM/SenseVoice |
+| `Paraformer` | 本地中文语音识别模型 | 工具链源码 MIT；模型权重遵循 [FunASR Model Open Source License](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE) | https://github.com/modelscope/FunASR |
+
+第三方模型权重的具体使用与分发条款均以各项目官方模型卡及协议文件为准。

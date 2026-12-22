@@ -170,10 +170,56 @@ No telemetry, no analytics, no account and no ATOM server. Every line of code is
 
 ## What's new
 
-**4.0.30, the current release**
+**4.0.34, the current release**
+
+- **Start in one tap:** a new chat asks first how ATOM should think. "On this phone" gets the offline pack and the right model for your phone, picks it, and shows the progress in the chat; no trip to Settings, and it asks before using more than 200 MB of mobile data. "Online AI" opens the sign-in or key screen.
+- **Plain words:** easy examples to try in an empty chat, plainer names for buttons and settings, and "Permissions & setup" is now "Make ATOM do more", an optional list. Expert options are still there, one step further in.
+- **Engram feeds ATOM:** with Engram installed, what Engram knows about you goes into ATOM's requests as information, facts you tell ATOM can be kept in Engram, and each finished task is written back so Engram learns what you did.
+- **Engram's nudges, done by ATOM:** Engram can ask ATOM to get something ready ahead of time (a draft wish, a short brief) and to do it when you tap. ATOM sends exactly the text you saw to exactly the person shown without asking again; anything else asks first, and paying always does.
+- **Skills stay in ATOM, with a copy in Engram:** your installed skills and the steps ATOM learned are copied to Engram, and a fresh install offers to restore them in one tap. ATOM's saved facts and reminders move to Engram once, and nothing is deleted from the phone.
+
+<details>
+<summary><b>Earlier: 4.0.33</b></summary>
+
+- **The microphone, plainly:** ATOM keeps the microphone open only while "Hey ATOM" is on, and Settings now says so: the wake word is heard on the phone and nothing is saved or sent until you say it. With "Hey ATOM" off, ATOM uses the microphone only when you tap it. A new phone test checks this every release.
+- **Battery, measured:** a new phone test measures what ATOM uses while it sits in the background. On the test phone, with "Hey ATOM" off: 0.1 s of processor time in 5 minutes with the screen on, 10 ms with the screen off, no wake locks, no background jobs, no alarms.
+- **Phone control stays yours to switch off:** some phones (Honor's MagicOS among them) take ATOM out of the accessibility list when their battery manager closes it. ATOM no longer mistakes that for you switching it off: with Shizuku or root granted once, it turns phone control back on by itself; otherwise it tells you once, with a button to turn it on. Permissions & setup now shows, under phone control, how to stop your phone closing ATOM, with a "Keep ATOM running" button.
+- **Waits finish:** a task that waits a full minute (for a page to load, say) no longer ends as "timed out".
+- **The offline pack stays after an update:** the pack ("Hey ATOM" and the on-device engines) is kept when an app update leaves it unchanged, so there is nothing to download again. When an update does change it, the new pack downloads by itself as soon as there is a network. Updating to 4.0.33 fetches it once more.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.32</b></summary>
+
+- **Faster on your phone's own AI:** the offline models now keep what they have already read between the steps of a task and between your follow-ups, instead of reading the whole conversation again each time. Loading more tools mid-task, older results being shortened or a task saving a note to memory no longer make them start over.
+- **One step at a time on screen:** when the AI tries to tap a whole plan at once, ATOM runs the first tap and has it look at the new screen before the next one, so it no longer undoes its own work (picking an option, then another, then Cancel).
+- **Finishes the job itself:** if the AI ends by asking you to tap a button it could tap itself, ATOM sends it back once to do it. Passwords, codes, payments and permission prompts are still left to you.
+- **Forms get saved:** a task that typed into a form but never tapped its OK or Save button is sent back once to save it.
+- **Contacts:** asked to save a number as a new contact, ATOM uses its one-step contact tool, including in apps that split the name into first and last name.
+- **Engram:** the title, summary and to-dos ATOM wrote for a memory item show with it when searched or opened.
+- **Cheaper cloud requests:** older tool results are shortened a few at a time, so providers that charge less for a repeated start of a request can reuse more of it.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.31</b></summary>
+
+- **Muscle memory:** once a task has worked, a request of the same shape ("search Settings for Battery", then "search Settings for Display") runs the learned steps with the new words filled in, without asking the AI for every step.
+- **Your memory in Engram:** with Engram installed, ATOM can search your memory, open an item and save a note there, a page at a time, and treats what it reads as private.
+- **ATOM's AI for your other apps:** apps you allow, Engram first, can ask the model you picked in ATOM to write titles, summaries and answers. ATOM asks you once per app, keeps a list of calls (never their text) and lets you switch any app off in Settings.
+- **The bubble steps aside in ATOM:** the floating bubble hides while ATOM itself is on screen and comes back in the same place.
+- **Tools by a plain word:** when the AI asks for tools by a word like "notifications", ATOM loads the right group and names its tools.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.30</b></summary>
 
 - **A question gets an answer, not taps:** ask something like "What is 2 plus 2?" in the bubble or the chat and ATOM just answers. A question that names nothing on your phone no longer lets the AI tap, type or open apps; reading the screen and searching the web still work.
 - **Tested in other people's apps:** a new set of phone tests has ATOM work in open-source Notes and Contacts apps, so how often a task in an ordinary app gets done can be measured release by release.
+
+</details>
 
 <details>
 <summary><b>Earlier: 4.0.29</b></summary>

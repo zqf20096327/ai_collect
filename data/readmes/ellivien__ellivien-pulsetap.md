@@ -128,3 +128,5 @@ branding for unrelated products or imply endorsement by Ellivien.
 Created by [Ellivien](https://github.com/ellivien). The canonical repository is
 [ellivien/ellivien-pulsetap](https://github.com/ellivien/ellivien-pulsetap).
 
+
+☕ [Buy me a coffee](https://buymeacoffee.com/ellivien)

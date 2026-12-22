@@ -20,16 +20,6 @@ The preprocessing pipeline supports common wrist-accelerometer formats,
 including CWA, GT3X, BIN and timestamped CSV files, with optional gzip
 compression.
 
-## Repository structure
-
-| Path | Purpose |
-| --- | --- |
-| `src/` | Model architecture, data loaders, pretraining and embedding extraction |
-| `config/` | Hydra model and pretraining configuration |
-| `scripts/get_npy.py` | Raw-recording-to-NPY preprocessing |
-| `tutorials/` | Executable human activity recognition (HAR) and NHANES notebooks |
-| `docs/` | Project website and step-by-step tutorials |
-
 ## Installation
 
 Sensori requires Python 3.13. Clone the repository, create an isolated
@@ -44,91 +34,147 @@ conda activate sensori
 pip install -e .
 ```
 
+Model weights are on [Hugging Face](https://huggingface.co/light156/Sensori):
+`sensori_pretrained.pt`, the pretrained model,
+and `sensori_finetuned.pt`, the model fine-tuned on UK Biobank prevalent diagnoses.
+
 - For a hardware-specific CPU or CUDA build, install PyTorch using the
 [official selector](https://pytorch.org/get-started/locally/) before installing
 Sensori.
-- Reading and processing raw CWA, GT3X and BIN device files also requires
-Java 8 or newer.
 
-## Model weights and embedding extraction
+## Usage
 
-By default, Sensori downloads the pretrained [model and
-configuration](https://huggingface.co/light156/Sensori) to `checkpoint/` and
-saves embeddings in `sensori_embeddings/`. Existing downloads are reused.
-
-```bash
-python -m sensori.inference --data-path /path/to/processed_participants
-```
-
-To use a local model instead, provide both its checkpoint and configuration:
+To extract day-level embeddings from one raw recording, such as a CWA file,
+download the pretrained or fine-tuned model (`sensori_pretrained.pt` or
+`sensori_finetuned.pt`) from [Hugging Face](https://huggingface.co/light156/Sensori)
+and run, from the repository root:
 
 ```bash
-python -m sensori.inference \
-  --data-path /path/to/processed_participants \
-  --checkpoint-path /path/to/model.pt \
-  --config-path /path/to/config_model.yaml \
-  --output-path /path/to/embeddings.npy
+python extract_embeddings.py --file /path/to/participant_001.cwa \
+  --output /path/to/processed_participants \
+  --checkpoint /path/to/model.pt
 ```
 
-## Prepare input data
-
-The released model expects finite `float32` XYZ acceleration in units of g,
-sampled at 10 Hz. Each complete 24-hour array has shape `(2880, 300, 3)`:
-2,880 consecutive 30-second windows, 300 samples per window and three axes.
-
-Use the standalone preprocessing script to create the required participant/day
-layout from one raw recording:
-
-```bash
-python scripts/get_npy.py \
-  --file /path/to/participant_001.cwa \
-  --output /path/to/processed_participants
-```
-
-The output has the following structure:
+This script preprocesses the recording and computes an embedding for each complete
+calendar day with at least 22 hours of wear (change with `--min-wear-hours`).
+It excludes five-minute periods classified as non-wear and normalises each day
+embedding to unit length. Each recording gets its own folder.
 
 ```text
 processed_participants/
 ├── participant_001/
-│   ├── day_0.npy
 │   ├── day_1.npy
+│   ├── wear_1.npy
+│   ├── day_2.npy
+│   ├── wear_2.npy
 │   ├── info.json
-│   └── wear_duration.csv
+│   ├── wear_duration.csv
+│   └── day_embeddings.csv
 └── participant_002/
     └── ...
 ```
 
-The script applies the preprocessing and quality-control contract used for the
-released model: gravity calibration, 5 Hz low-pass filtering, resampling to
-10 Hz, non-wear detection, complete finite calendar days, at least 22 hours of
-wear, fewer than 10 interruptions and mean ENMO no greater than 200 mg. Exit
-code `3` means that processing completed successfully but no day passed quality
-control.
+- `day_<i>.npy`: one calendar day of acceleration, float32 of shape
+  (1440, 600, 3): minutes × samples at 10 Hz × axes, in g.
+- `wear_<i>.npy`: the number of worn samples in each minute of that day.
+- `wear_duration.csv` and `info.json`: wear time per date, and quality-control
+  and preprocessing details.
+- `day_embeddings.csv`: one row per embedded day, with `day_file`, `date`,
+  `wear_hours` and the 768 embedding values `emb_000` … `emb_767`.
 
-## Pretraining
+> [!IMPORTANT]
+> Do not use this script for NHANES. Depending on their firmware, the NHANES
+> devices record idle sleep periods in one of two ways, which splits the
+> embeddings into two clusters unless the recordings are cleaned (Supplementary
+> Note 2.3 of our manuscript). Instead, download the pretrained Sensori day
+> embeddings of 13,438 NHANES participants from
+> [Zenodo](https://doi.org/10.5281/zenodo.25455385),
+> or start from the NHANES preprocessing under
+> [Advanced usage](#advanced-usage), which cleans these periods.
 
-Edit `config/config_train.yaml`, or override its values with Hydra from the
-command line:
+## Advanced usage
+
+For your own preprocessing, pretraining or inference on many participants,
+follow these steps.
+
+### 1. Prepare input data
+
+Preprocess each recording into one participant folder, with the layout above
+but without `day_embeddings.csv`:
 
 ```bash
-python -m sensori.train \
-  train_data.data_path=/path/to/processed_participants \
-  device_num=1
+python -m preprocessing.prepare_accelerometry \
+  --file /path/to/participant_001.cwa \
+  --output /path/to/processed_participants
 ```
 
-Command-line overrides take precedence over the YAML configuration. By default,
-pretraining requires at least six eligible days per participant. See
-`config/config_train.yaml` for all training options.
+To process NHANES, download the participant archives from the CDC (about
+2.5 TB in total; rerun to resume), then preprocess each archive:
+
+```bash
+python -m preprocessing.prepare_accelerometry_nhanes --download /path/to/archives
+python -m preprocessing.prepare_accelerometry_nhanes \
+  --file /path/to/archives/62164.tar.bz2 --output /path/to/nhanes
+```
+
+We have released pretrained Sensori day embeddings for 13,438 NHANES 2011–2014
+participants and preprocessed data for 5,205 participants aged 43–79 years
+on [Zenodo](https://doi.org/10.5281/zenodo.25455385).
+
+### 2. Pretraining
+
+```bash
+python src/main.py mode=pretraining \
+  train_data.data_path=/path/to/processed_participants \
+  '~test_data.datasets' '+test_data.datasets={}'
+```
+
+Each training example is a pair of days worn for at least 22 hours from one
+participant, so participants need at least two such days. The defaults are in
+[`config/config.yaml`](config/config.yaml); for example, set
+`train_data.batch_size` (participants per GPU and step), `max_epochs` and
+`device_num` (GPUs) on the command line. To embed cohorts at each checkpoint,
+list them in `test_data.datasets` as for inference.
+
+### 3. Inference
+
+```bash
+python src/main.py mode=inference \
+  '~test_data.datasets' "+test_data.datasets={cohort: '/path/to/processed_participants'}"
+```
+
+This embeds every day worn for at least 22 hours with `sensori_pretrained.pt`,
+which is downloaded automatically. To use other weights, add
+`checkpoint_path=/path/to/sensori_finetuned.pt` or a checkpoint saved by
+pretraining.
+
+Cohort inference uses all five-minute periods, including those classified
+as non-wear, and saves day embeddings without normalising them to unit length.
+
+Inference supports four outputs, chosen with `test_data.output`:
+
+| `test_data.output` | Saved for each day | File |
+| --- | --- | --- |
+| `embedding` (default) | The day embedding (768) | `cohort_embs.npy` |
+| `1min` | The CNN features of each minute (1440 × 512) | `cohort_1min.npy` |
+| `pre_token` | The Transformer input: 288 five-minute tokens (288 × 768) | `cohort_pre_token.npy` |
+| `post_token` | The Transformer output (288 × 768) | `cohort_post_token.npy` |
 
 ## Tutorials
 
-Three runnable notebooks, each with a walkthrough on the [project website](https://oxwearables.github.io/Sensori):
-
 | Notebook | What it does | Walkthrough |
 | --- | --- | --- |
-| [`nhanes_preprocessing.ipynb`](tutorials/nhanes_preprocessing.ipynb) | Downloads public NHANES wrist accelerometry data and writes model-ready daily arrays | [Convert raw accelerometry to NPY](https://oxwearables.github.io/Sensori/tutorials/raw-to-npy/) |
-| [`har_evaluation.ipynb`](tutorials/har_evaluation.ipynb) | Evaluates minute-level representations on public HAR datasets | [Recognise activities minute by minute](https://oxwearables.github.io/Sensori/tutorials/minute-level-har/) |
-| [`nhanes_evaluation.ipynb`](tutorials/nhanes_evaluation.ipynb) | Evaluates day-level representations on public NHANES health outcomes | [Probe health with day-level embeddings](https://oxwearables.github.io/Sensori/tutorials/day-level-health/) |
+| [`nhanes_extract_embeddings.ipynb`](tutorials/nhanes_extract_embeddings.ipynb) | Preprocesses the raw recordings of two NHANES participants, embeds their days and compares the embeddings with the released ones | [Extract Sensori embeddings from raw NHANES recordings](https://oxwearables.github.io/Sensori/tutorials/nhanes_extract_embeddings/) |
+| [`nhanes_pretraining.ipynb`](tutorials/nhanes_pretraining.ipynb) | Pretrains Sensori on about 500 NHANES participants on one GPU and plots the training loss | [Pretrain Sensori on NHANES](https://oxwearables.github.io/Sensori/tutorials/nhanes_pretraining/) |
+| [`nhanes_evaluation.ipynb`](tutorials/nhanes_evaluation.ipynb) | Evaluates day-level embeddings on public NHANES health and physical function outcomes | [NHANES evaluation](https://oxwearables.github.io/Sensori/tutorials/nhanes_evaluation/) |
+| [`har_evaluation.ipynb`](tutorials/har_evaluation.ipynb) | Evaluates minute-level embeddings on public HAR datasets | [Human activity recognition (HAR) evaluation](https://oxwearables.github.io/Sensori/tutorials/har_evaluation/) |
+
+## Getting help
+
+If something is hard to run or understand, please
+[open an issue](https://github.com/OxWearables/Sensori/issues); we are happy to
+help. AI agents can also be useful for exploring the code or adapting it to
+your own data.
 
 ## Acknowledgements
 

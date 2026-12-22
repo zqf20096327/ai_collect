@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="v2.1.3" src="https://img.shields.io/badge/release-v2.1.3-d4143f">
+  <a href="https://github.com/G0ldd1/ruby-gfx906/releases/tag/v2.2.0"><img alt="v2.2.0" src="https://img.shields.io/badge/release-v2.2.0-d4143f"></a>
   <img alt="gfx906" src="https://img.shields.io/badge/GPU-MI50%20%2F%20MI60%20%2F%20Radeon%20VII-d4143f">
   <img alt="ROCm 7.14" src="https://img.shields.io/badge/ROCm-7.14-informational">
   <img alt="tested on MI50 32 GB" src="https://img.shields.io/badge/tested%20on-1%20or%202%20MI50%2032%20GB-success">
@@ -25,18 +25,18 @@
 
 ---
 
-On one AMD Instinct MI50 32 GB (gfx906, Vega 20), Ruby runs Qwen4-35B-A3B UD-Q4_K_XL at 159 tok/s in chat, 219 in
-code and 304 in edits with MTP speculative decoding, and reads a 512-token prompt at 1813 tok/s, on the same card and
-GGUF file as the llama.cpp figures in the table below. Without MTP it decodes at 129 tok/s, 2.1x llama.cpp. It loads
-the same GGUF files as llama.cpp and ships as one Docker image with an OpenAI-compatible server. How we measured, and which engines we have not compared against yet:
-[FAQ](docs/faq.md#how-does-it-compare-with-other-engines).
+**Ruby 2.2.0** runs Qwen and Inkling GGUF files and adds experimental Flint and Clef support on AMD gfx906 cards. It ships as a Docker image with an
+OpenAI-compatible server, an Anthropic endpoint and [Ruby-Harness](harness/README.md) for terminal use.
+
+On one MI50 32 GB at 150 W, Qwen4-35B-A3B reads a 512-token prompt at **1,727 tok/s** and writes at
+**159 tok/s** with MTP 1. Qwen3.5 9B writes at **105 tok/s** and 4B at **163 tok/s** without MTP.
+[Measurements against 2.1.3](bench/2.2.0.md) · [Changes and credits](CHANGELOG.md)
 
 Ruby runs GGUF models on gfx906 with its own GPU kernels: native-quant matvecs, int8 prefill GEMMs, fused Gated
 DeltaNet layers, split-K attention and MTP speculative decoding. It repacks the weights losslessly at load and serves
 an OpenAI-compatible API.
 
-Every kernel is checked against llama.cpp on the same file with a KLD gate, at short context and at 128K
-([results](models/README.md#quality)).
+See [model quality](models/README.md#quality) for the checks against llama.cpp and the context lengths tested.
 
 <a href="models/qwen4-35b-a3b/README.md">
   <picture>
@@ -71,10 +71,9 @@ tokens with the KV cache in host RAM. Details: [Qwen4-35B-A3B](models/qwen4-35b-
   <img alt="Ruby vs llama.cpp, decode and prefill speed, same card and file" src="bench/charts/headline-light.svg" width="100%">
 </picture>
 
-One Instinct MI50 32 GB, both engines on the same card and GGUF file, cool GPU, 190 W cap. Qwen4 rows: Ruby 2.1.3 through the server with MTP; the per-quant tables below are from earlier releases, measured with g9-gen.
+One Instinct MI50 32 GB, both engines on the same card and GGUF file, cool GPU, 190 W cap. Qwen4 rows: Ruby 2.1.3 through the server with MTP; the original three quant tables use earlier g9-gen runs.
 
-Click a model for its quants. Speed is Ruby's, with the speed-up over llama.cpp on the same file in brackets.
-Quality is the mean KL divergence against llama.cpp's own output (0 is identical).
+Click a model for its quants. The first three tables show the speed-up over llama.cpp in brackets. The Qwen3.5 tables use the 150 W release checks. Flint and Clef were tested separately. Size excludes the projector. Lower KLD means closer agreement with llama.cpp.
 
 <details>
 <summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="Qwen" width="20" height="20" align="absmiddle">&nbsp;<b>Qwen4-35B-A3B</b> · 7 quants · up to 2.7× llama.cpp · 1M context</summary>
@@ -127,15 +126,124 @@ Details: [models/inkling-2-mini](models/inkling-2-mini/README.md).
 
 </details>
 
-Each model folder has the logs and the scripts to reproduce these numbers; every run over time, with its commit
-and notes, is in [bench/](bench/README.md).
+<details>
+<summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="Qwen" width="20" height="20" align="absmiddle">&nbsp;<b>Qwen3.5-9B</b> · IQ4_XS · 104.5 tok/s · 8 slots</summary>
 
-What each release changed: [Releases](https://github.com/G0ldd1/ruby-gfx906/releases) and the [changelog](CHANGELOG.md).
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Decode <img width="1000" height="0"> | Decode with MTP <img width="1000" height="0"> | Prefill (512) <img width="1000" height="0"> | Quality (KLD) <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|--:|
+| **IQ4_XS** | 5.17 GB | 104.5 | No head | 930.6 | 0.000662 |
+
+All 48 replies matched the single-worker run with eight slots at 8,192 tokens each under a 16 GiB software limit. Image and video tests used a separate 922 MB BF16 projector. [Setup](models/qwen3.5/README.md) · [Measurements](bench/2.2.0.md)
+
+</details>
+
+<details>
+<summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="Qwen" width="20" height="20" align="absmiddle">&nbsp;<b>Qwen3.5-4B</b> · IQ4_XS · 162.5 tok/s · 8 slots</summary>
+
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Decode <img width="1000" height="0"> | Decode with MTP <img width="1000" height="0"> | Prefill (512) <img width="1000" height="0"> | Quality (KLD) <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|--:|
+| **IQ4_XS** | 2.48 GB | 162.5 | No head | 1704.3 | 0.001308 |
+
+All 48 replies matched the single-worker run with eight slots at 8,192 tokens each under a 16 GiB software limit. Image and video tests used a separate 676 MB BF16 projector. [Setup](models/qwen3.5/README.md) · [Measurements](bench/2.2.0.md)
+
+</details>
+
+<details>
+<summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a7166893cf1b834b1a7dfff/B8aWcllku8aYdub8_vi2A.png" alt="RecursiveSI" width="20" height="20" align="absmiddle">&nbsp;<b>Flint 40B</b> · UD-Q4_K_XL · one slot · experimental</summary>
+
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Decode <img width="1000" height="0"> | Decode with MTP <img width="1000" height="0"> | Prefill (512) <img width="1000" height="0"> | Quality (KLD) <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|--:|
+| **UD-Q4_K_XL** | 25.05 GB | 123.8¹ | No head | Unmeasured | 0.252635 |
+
+¹ Median tok/s across 523 logged generations in the single-slot agent and tool run with `G9_FLINT_SPEC=7`, including failed tasks. The prompts and generation lengths varied. This is a different workload from Qwen plain decode. Flint missed the quality target and can repeat tool calls. [Setup and limits](models/flint/README.md)
+
+</details>
+
+<details>
+<summary><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/650bb539ba3bc336065efadd/kMhNB7BzPxsPBeg0Kc982.png" alt="Cloudflare" width="20" height="20" align="absmiddle">&nbsp;<b>Clef-2</b> · Q4_K_M · decision scoring · experimental</summary>
+
+| Quant <img width="1000" height="0"> | Size <img width="1000" height="0"> | Weights on GPU <img width="1000" height="0"> | Projector <img width="1000" height="0"> | Context tested <img width="1000" height="0"> | Labels matched <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|--:|
+| **Q4_K_M** | 33.01 GB | 20.89 GB | BF16 · 903 MB | 32,768 | 39/39 |
+
+Clef scores supplied choices with one inference at a time. The reference check includes a repeated record. The context, image and video checks ran separately. [SystemOne API](models/clef-2/README.md)
+
+</details>
+
+[Historical benchmark logs](bench/README.md) · [2.2.0 results](bench/2.2.0.md) · [Releases](https://github.com/G0ldd1/ruby-gfx906/releases) · [Changelog](CHANGELOG.md)
+
+## New in 2.2.0
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v220-key-dark.svg">
+  <img alt="Key takeaways on MI50. Tool failures fell from 22 to 17 on Qwen4 35B and 7 to 3 on Qwen3.8 27B. Qwen3.5 9B and 4B each matched all 48 replies at eight slots." src="assets/v220-key-light.svg" width="100%">
+</picture>
+
+- **Inkling 2 Mini.** [@AIndoria](https://github.com/AIndoria) shared work across active chat slots in the router, expert projections and top-k selection ([#40](https://github.com/G0ldd1/ruby-gfx906/pull/40)). Greedy replies matched solo runs at 2, 3, 4 and 8 slots over 64 tokens per slot.
+- **Tool calls.** Ruby reads the rendered history in one pass, so a tool name split differently on replay
+  needn't send the server back to an earlier checkpoint. The parser also accepts spaces before a closing tool tag.
+- **Thinking budgets.** Set `G9_THINK_ROOM=1` to leave room for an answer. On Qwen3.5 4B this is automatic for
+  structured JSON with thinking enabled. [How it works](docs/clients.md#thinking-budgets)
+- **Eight slots on one card.** [Qwen3.5 9B and 4B](models/qwen3.5/README.md) each completed 48 requests from
+  eight workers with the same replies as one worker. Tested on a 32 GB MI50 limited to 16 GiB, at 8,192 tokens per slot.
+- **Two cards.** On a Qwen4 row split, other slots can now make progress between chunks of a long prompt.
+
+- **[Flint 40B](models/flint/README.md)** runs one chat on one card. Thanks to @aberthondeleo for the forward pass and server in [#45](https://github.com/G0ldd1/ruby-gfx906/pull/45). The experimental port missed the accuracy targets and can repeat tool calls.
+- **[Clef-2](models/clef-2/README.md)** scores a list of choices through `/v1/systemone` on one card. Thanks to @tolylee for the [prototype and reference adapter](https://github.com/G0ldd1/ruby-gfx906/discussions/46). This is a decision service, separate from chat.
+
+### Tool calls before and after
+
+Failures in 286 requests per model. A lower count is better. Wrong argument values are counted separately.
+
+| Model | 2.1.3 | 2.2.0 candidate | Fewer failures |
+|---|---:|---:|---:|
+| Qwen4 35B | 22 | 17 | 5 |
+| Qwen3.8 27B | 7 | 3 | 4 |
+| Qwen3.5 9B | 4 | 4 | 0 |
+| Qwen3.5 4B | 13 | 12 | 1 |
+
+### What changed in practice
+
+| Case | 2.1.3 | 2.2.0 |
+|---|---|---|
+| Replaying a Bash or Grep call | Splitting the prompt into parts could change the tokens on replay | Ruby tokenizes the rendered history together to preserve the shared prefix |
+| Missing or duplicate tool arguments | The grammar allowed both | For up to eight arguments, the Qwen grammar requires every mandatory name and rejects repeats |
+| A space before `</tool_call>` | The grammar allowed it but the parser could reject it | The parser accepts it |
+| Long prompts on Qwen4 row split | Other slots waited through prompt reading | Other slots can decode between prompt chunks |
+| Qwen3.8 27B with automatic MTP | Depth 1 | Depth 3 with the built-in head |
+
+The Qwen4 memory change targets a single slot with the cache on the GPU and no drafter. In a separate test with a 16 GiB software limit and 47,104 context, Ruby kept the full 1,024-token prompt chunk, passed retrieval and matched the top token at all 31 positions. This used a substitute model shard. No physical 16 GB speedup was measured.
+
+### 2.2.0 measurements
+
+One MI50 32 GB, 150 W cap, tok/s. Prompt reading uses 512 tokens. Plain decode uses 256 tokens with MTP off.
+
+These comparisons use the Qwen candidate tested before the experimental Flint and Clef ports were combined. Each arrow shows 2.1.3 → 2.2.0 in tok/s.
+
+| Model | File | Prompt reading | Plain decode | MTP 1 | MTP 3 |
+|---|---|---:|---:|---:|---:|
+| Qwen4-35B-A3B | UD-Q4_K_XL | 1704.3 → 1727.4 | 126.5 → 127.5 | 159.6 → 158.7 | — |
+| Qwen3.8-27B | UD-IQ3_XXS | 307.5 → 307.6 | 36.7 → 36.7 | 50.7 → 51.2 | 53.4 → 53.7 |
+| Qwen3.5-9B | IQ4_XS | 933.0 → 930.6 | 103.9 → 104.5 | — | — |
+| Qwen3.5-4B | IQ4_XS | 1705.0 → 1704.3 | 160.8 → 162.5 | — | — |
+
+Ruby packs inputs for dense verification, writes small top-k results directly and combines the last row operations on Qwen4. Overall decode speeds stayed close to 2.1.3.
+
+**Two 32 GB MI50s.** The mean covers chat, code and editing with MTP off and at depth 4.
+
+| Model and split | Chat, MTP 4 | Code, MTP 4 | Edit, MTP 4 | Mean, MTP 0 and 4 |
+|---|---:|---:|---:|---:|
+| Qwen4-35B-A3B, row | 182.3 → 181.6 | 219.7 → 220.0 | 326.0 → 328.3 | 192.8 → 192.7 |
+| Qwen3.8-27B, tensor | 68.8 → 69.1 | 82.6 → 82.8 | 94.4 → 94.5 | 68.6 → 68.8 |
+
+[Two-card results, tool calls and test settings](bench/2.2.0.md)
 
 ## What Ruby does
 
-- **Models:** Qwen4-35B-A3B (text, images, video, MTP; 7 UD quants), Qwen3.8-27B (text, images, video, MTP) and
+- **Models:** Qwen4-35B-A3B (text, images, video, MTP; 7 UD quants), Qwen3.8-27B (text, images, video, MTP),
+  [Qwen3.5 9B and 4B](models/qwen3.5/README.md) (text, images and video) and
   Inkling 2 Mini (text and still images), plus [7 tested fine-tunes](docs/fine-tunes.md)
+- **Experimental:** [Flint 40B](models/flint/README.md) for single-slot text and [Clef-2](models/clef-2/README.md) for decisions
 - **GPUs:** one or two gfx906 cards ([docs/multi-gpu.md](docs/multi-gpu.md))
 - **Speculative decoding:** MTP, lossless (the output is what the model would pick anyway)
 - **Server:** OpenAI, Ollama and Anthropic APIs, streaming, tool calls, thinking, structured output, embeddings,
@@ -166,7 +274,10 @@ A single chat does not get faster with the layer split: each token still passes 
 split is refused on Qwen4 in 2.0 (with several slots its replies differed from solo ones, and with one it was slower
 than one card); see [known issues](https://github.com/G0ldd1/ruby-gfx906/issues/24). Numbers and settings: [docs/multi-gpu.md](docs/multi-gpu.md).
 
-Since 2.1.1, for two 32 GB cards and off by default; replies are the same as on one card:
+For 2.2.0 on two 32 GB MI50s, Qwen4 row split reached 181.6 tok/s on chat and 220.0 on code at MTP 4.
+Qwen3.8-27B tensor split reached 69.1 and 82.8 respectively. [Test details](bench/2.2.0.md)
+
+**Earlier 2.1.3 measurements at 190 W** with the two opt-in configurations below:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/v213-gpus-dark.svg">
@@ -180,7 +291,7 @@ Since 2.1.1, for two 32 GB cards and off by default; replies are the same as on 
 
 ## Images and video
 
-Qwen4-35B-A3B and Qwen3.8-27B read pictures (`image_url`) and video (`video_url`) when started with their vision
+Qwen4-35B-A3B, Qwen3.8-27B and Qwen3.5 9B and 4B read pictures (`image_url`) and video (`video_url`) when started with their vision
 projector (`MMPROJ` / `--mmproj`). Video is sampled by frame rate and a frame budget, with each frame's time kept;
 the vision encoder runs on the CPU by default, on the GPU with `G9_VISION_GPU=1` (2-9x faster per image). See [docs/qwen4-vision.md](docs/qwen4-vision.md) and
 [docs/video.md](docs/video.md). For still images on Inkling 2 Mini, load the matching `inkling2v` projector (for example, `--mmproj mmproj-BF16.gguf`) and pass an `image_url` in the chat request.
@@ -232,7 +343,7 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm
   -DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang -DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++ \
   -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++
 ninja -C build g9-server
-build/bin/g9-server Qwen3.8-27B-UD-IQ3_XXS.gguf --mtp 1
+build/bin/g9-server Qwen3.8-27B-UD-IQ3_XXS.gguf --mtp auto
 ```
 
 **Hardware:** developed and tested on one and two Instinct MI50 32 GB; a user runs it on two Radeon Pro VII 16 GB ([#22](https://github.com/G0ldd1/ruby-gfx906/issues/22)). A 16 GB card runs Qwen3.8-27B at IQ3_XXS with
@@ -266,6 +377,10 @@ results from your own card and model requests go in [Discussions](https://github
 If Ruby saves you time or money, you can [support it on Ko-fi](https://ko-fi.com/g0ldd1).
 
 ## Credits
+
+Thanks to [@aberthondeleo](https://github.com/aberthondeleo) for [the tool parser fix](https://github.com/G0ldd1/ruby-gfx906/pull/43)
+and [the thinking limit](https://github.com/G0ldd1/ruby-gfx906/pull/44), and to [@urani-dev](https://github.com/urani-dev)
+for [the tool replay report](https://github.com/G0ldd1/ruby-gfx906/issues/48).
 
 Ruby vendors [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) for CPU-side code: the GGUF reader,
 tokenizer, chat templates, sampler and image encoder ([details](third_party/README.md)). The GPU kernels are Ruby's

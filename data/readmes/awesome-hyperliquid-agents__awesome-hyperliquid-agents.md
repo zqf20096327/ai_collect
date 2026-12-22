@@ -7,7 +7,7 @@ A curated list of what an AI agent can use to research, simulate and trade on Hy
 
 **For agents:** the same list is available as JSON, with every tag explained in the file: [entries.json](https://raw.githubusercontent.com/awesome-hyperliquid-agents/awesome-hyperliquid-agents/main/entries.json).
 
-Last reviewed: 2026-12-08. 109 entries. The list is reviewed weekly.
+Last reviewed: 2026-12-08. 110 entries. The list is reviewed weekly.
 
 ## Contents
 
@@ -105,7 +105,7 @@ Ready-made agents that research or trade Hyperliquid, hosted or self-hosted. Con
 
 Apps, connectors, plugins and skills you add to an AI assistant such as ChatGPT, Claude, Grok, Hermes Agent or OpenClaw. Each says which assistants it works in. "Approved in" links each listing that passed that directory's own review; a connector you add by its address works but is not marked approved.
 
-**Start here** (free to try, no key, no account, never touches funds): [AlphaYou](#entry-alphayou), [Evidence Deflator](#entry-evidence-deflator), [Hermes Agent Hyperliquid skill](#entry-hermes-agent-hyperliquid-skill), [Hyperliquid Desk](#entry-hyperliquid-desk), [Hyperliquid PnL Auditor](#entry-hyperliquid-pnl-auditor), [LuxAlgo](#entry-luxalgo), [Market Search](#entry-market-search), [OpenAlgo Charts](#entry-openalgo-charts), [Sperax Trading Desk](#entry-sperax-trading-desk), [Syndicate](#entry-syndicate).
+**Start here** (free to try, no key, no account, never touches funds): [AlphaYou](#entry-alphayou), [Evidence Deflator](#entry-evidence-deflator), [Hermes Agent Hyperliquid skill](#entry-hermes-agent-hyperliquid-skill), [Hyperliquid Desk](#entry-hyperliquid-desk), [Hyperliquid PnL Auditor](#entry-hyperliquid-pnl-auditor), [Hyperodds plugins](#entry-hyperodds-plugins), [LuxAlgo](#entry-luxalgo), [Market Search](#entry-market-search), [OpenAlgo Charts](#entry-openalgo-charts), [Sperax Trading Desk](#entry-sperax-trading-desk), [Syndicate](#entry-syndicate).
 
 - <a id="entry-alphayou"></a>[AlphaYou](https://alphayou.net) - Research app that tracks Hyperliquid wallets: top traders by score or Sharpe, their positions, cohort position changes, funding and open interest, next to US Congress, insider and fund filings; read-only and needs no key.<br>
   `closed` · `needs: nothing` · `funds: none` · `live: no` · `pay: free-tier`<br>
@@ -131,6 +131,9 @@ Apps, connectors, plugins and skills you add to an AI assistant such as ChatGPT,
 - <a id="entry-hyperliquid-pnl-auditor"></a>[Hyperliquid PnL Auditor](https://chatgpt.com/plugins/plugin_asdk_app_6ac748e75c30819193c5567268f46b8b) - ChatGPT app that audits a public Hyperliquid address: account value, positions, spot balances, vaults, portfolio history, fills and funding; it asks for no key and places no trades.<br>
   `closed` · `needs: nothing` · `funds: none` · `live: no` · `pay: free`<br>
   works in ChatGPT · approved in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac748e75c30819193c5567268f46b8b)
+- <a id="entry-hyperodds-plugins"></a>[Hyperodds plugins](https://github.com/usehyperodds/hyperodds-plugins) - Plugins that connect Claude Code, Codex and Gemini CLI to the hosted Hyperodds MCP server and add a skill for reading Hyperliquid's HIP-4 outcome markets, plus an OpenClaw skill whose script reads markets, new listings, fair lines and questions listed by more than one deployer. Needs no key. The plugins load every server tool; none can place an order or sign for a wallet, and the only writes are signed forecasts entered in public records.<br>
+  `MIT` · `needs: nothing` · `funds: none` · `live: no` · `pay: free`<br>
+  works in Claude Code, Codex, Gemini, OpenClaw
 - <a id="entry-liqwall"></a>[Liqwall](https://liqwall.com) - Hyperliquid liquidation map for more than 60 markets, including HYPE, gold, oil and stocks, plus liquidations, funding and open interest, from an MCP server that needs no key; the Liqwall site, not the MCP server, offers to link a connected Hyperliquid account to its referral code.<br>
   `closed` · `needs: nothing` · `funds: none` · `live: no` · `pay: free, referral`<br>
   works in ChatGPT · approved in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6adee89565ac8191b8e227822e38d51d)

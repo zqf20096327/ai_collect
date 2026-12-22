@@ -43,6 +43,8 @@ Choose the cube in the toolbar and enter the **3D Stage**. Add a primitive, sele
 
 The stage uses our [Jian](https://github.com/ZSeven-W/jian) rendering framework. See the [3D guide](./docs/3d-stage.md) for a prompt, the editing workflow and export notes.
 
+Attach a reference to a vision-capable agent and ask for an editable 3D model. The [built-in image-to-3d skill and CLI examples](./docs/NATIVE_3D.md#from-references-to-a-native-model) cover modeling, material controls and GLB export.
+
 ## Why OP Studio
 
 <table>
@@ -151,9 +153,13 @@ Design together over authenticated peer-to-peer sessions with a public relay and
 **macOS (Homebrew):**
 
 ```bash
-brew tap zseven-w/op-studio
-brew trust --tap zseven-w/op-studio
-brew install --cask zseven-w/op-studio/op-studio
+brew install --cask op-studio
+```
+
+The [official cask](https://formulae.brew.sh/cask/op-studio) includes the CLI inside the app. If 1Password already uses `op`, use a one-command PATH override. Your normal shell keeps using 1Password after the command finishes.
+
+```bash
+PATH="/Applications/OP Studio.app/Contents/MacOS:$PATH" op --version
 ```
 
 **Windows (Scoop):**
@@ -554,6 +560,8 @@ op-studio/
 ```
 
 ## Keyboard Shortcuts
+
+Use **Cmd+F** on macOS or **Ctrl+F** on Windows and Linux to search text, pages, boards and layers in this file. Type to filter, use ↑ or ↓ to choose a result and press Enter to jump. Esc keeps the new location. **Return to origin** restores the previous page, selection and viewport.
 
 | Key         | Action            |     | Key           | Action                    |
 | ----------- | ----------------- | --- | ------------- | ------------------------- |

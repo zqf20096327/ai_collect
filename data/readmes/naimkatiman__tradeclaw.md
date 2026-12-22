@@ -30,6 +30,25 @@ TradeClaw is a self-hostable research terminal for BUY/SELL signals, an inspecta
 
 The live engine still emits signals. The public claim is the cost-adjusted result, not a promise that those signals are an edge.
 
+## Check a signal channel before you pay for it
+
+TradeClaw holds its own calls to a public, cost-adjusted ledger. The signal audit holds anyone else's to the same standard. Export a Telegram channel (or write a CSV of calls) and run:
+
+```bash
+node packages/signal-audit/bin/audit.mjs result.json
+```
+
+It replays every call on real prices and shows the gap channels hide: what the calls look like **as posted**, and what a **follower** filling 60 seconds later actually gets, after costs. It flags missing stops, late entries, calls edited after posting, deleted posts, and "TP hit" updates that don't match the prices. No keys, no dependencies, nothing uploaded. Try it on a synthetic channel first with `--demo`.
+
+```text
+$ node packages/signal-audit/bin/audit.mjs --demo     # synthetic channel, generated prices
+                               As posted   As a follower
+  Avg result, after costs         +0.38R           0.00R
+  1%-risk account                   +59%              0%
+```
+
+Formats it reads, what it measures and its limits: [packages/signal-audit](packages/signal-audit/README.md).
+
 ## Published finding
 
 Fetched `2026-08-22` from [`/api/signals/equity?summaryOnly=1&scope=pro`](https://tradeclaw.win/api/signals/equity?summaryOnly=1&scope=pro). This is a hypothetical 1%-risk sequential simulation on OHLCV-resolved sized signals after modeled fee and slippage. It is not a broker-fill or customer-portfolio ledger.
@@ -59,6 +78,7 @@ That finding on the live homepage — one dot per OHLCV-resolved sized signal, a
 
 - A Next.js + PostgreSQL monorepo you can inspect or self-host
 - A public signal ledger with CSV/JSON export
+- A [signal audit](packages/signal-audit/README.md) that scores any Telegram channel or CSV of calls the same way
 - A research archive of pre-registered tests, including killed strategies
 - Optional paper/testnet execution that stays fail-closed unless you turn it on
 
@@ -323,6 +343,17 @@ Before a PR: `npm install`, then `npm run lint`, `npm test`, and for web changes
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
 This project follows the [all-contributors](https://allcontributors.org/) specification.
+
+## More free trading tools
+
+From the same author: each one starts with one command, with no API key or account.
+
+- [Mini Bloomberg](https://github.com/naimkatiman/mini-bloomberg): a 3D market terminal you run in one command, no keys
+- [TradingRail](https://github.com/naimkatiman/tradingrail): check a signal feed after spread, slippage and delay; CLI, CI gate and MCP server
+- [Holy Grail](https://github.com/naimkatiman/holygrail): replay published signals in your browser at the price you could act on
+- [Mini Hedge Fund](https://github.com/naimkatiman/mini-hedge-fund): paper-trade simple strategies against buy-and-hold on live prices
+
+All five on one page: [naimkatiman.github.io/trading](https://naimkatiman.github.io/trading/)
 
 ---
 

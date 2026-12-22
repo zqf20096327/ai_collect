@@ -22,7 +22,7 @@
 
 <sup>A real local run of Qwen3.6 35B A3B (Unsloth UD-IQ2_M) via llama.cpp, sped up 3×. The model fixes its own indentation, adds a test for the delays, and the tests pass on the first run.</sup>
 
-Reika is a coding agent CLI for local and hosted models. It was designed around small local models first (8B–35B, often at Q2–Q4, on a 16–32k context window), so it is careful with context, fails gracefully, and tells you when it's stuck. It doesn't make a small model smarter, but it makes working with one less frustrating.
+Reika is a coding agent CLI for local and hosted models. It was designed around small local models first (8B–35B, often at Q2–Q4, on a 16–64k context window), so it is careful with context, fails gracefully, and tells you when it's stuck. It doesn't make a small model smarter, but it makes working with one less frustrating.
 
 It gets used and tested on both small local models and large hosted ones. In testing, 14–35B models handled multi-file tasks most reliably, 8–9B models managed simple, well-scoped ones, and 4B-class models rarely got past short tasks. Reika is pre-1.0, so commands, settings and behavior can still change between releases.
 
@@ -48,7 +48,7 @@ Reika's design choices were measured rather than assumed, and the results are pu
 
 - Node.js 22 or newer (macOS 11+ or glibc 2.28+ Linux — see [Platforms](docs/platforms.md)).
 - An OpenAI-compatible model server: llama.cpp, MLX, vLLM, or a cloud API.
-- macOS is the primary platform. Linux works, but without the shell sandbox or image-paste OCR (set `REIKA_VISION_MODEL` to read pasted images with a vision model instead). Windows may work under WSL2.
+- macOS is the primary platform. Linux works without the shell sandbox or ctrl-v clipboard image paste; local image OCR uses `tesseract` if installed (or set `REIKA_VISION_MODEL` to describe images with a vision model). Windows may work under WSL2.
 - A modern terminal such as iTerm2, Ghostty or Kitty, so the TUI renders properly.
 
 ## Quick start

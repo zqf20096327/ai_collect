@@ -17,12 +17,6 @@ Runs 30B-70B models starting from 8 GB GPUs and 16 GB Macs (up to 494 tok/s deco
 
 ![tona coding engine, desktop app, and mobile app](docs/images/tona-hero-triptych.png)
 
-| Coding engine | Desktop app | iOS and Android |
-|---|---|---|
-| Drop-in OpenAI and Anthropic local API | Local chat, Canvas widgets, and Markdown notes | Native iOS/iPadOS and Android apps with persistent QR device pairing |
-| Direct launch for Claude Code, OpenCode, Junie, and Pi | Document management, local OCR, todos, and knowledge graph | Offline-first sync for notes and todos, voice dictation, and camera scan |
-| Shared prompt caches, zero-wait compaction, desktop protection | Offline speech-to-text (57x real-time on CPU), encrypted backup, and background jobs | Same chats, Canvas, documents, and reminders over LAN or HTTPS |
-
 ## Install
 
 Linux (AMD Radeon or NVIDIA GeForce) and macOS (Apple Silicon):
@@ -36,6 +30,15 @@ Windows (NVIDIA RTX 30 / 40 / 50 series or AMD Radeon RX 7700/7800 XT / 9060 XT 
 ```powershell
 irm https://github.com/tobias-nawa/tona/releases/latest/download/install.ps1 | iex
 ```
+
+To pass options to the setup (such as `--yes`, [installer.md](docs/use/installer.md)), use the script block form. A version goes in `TONA_VERSION`:
+
+```powershell
+$env:TONA_VERSION = 'v1.0.0'   # optional; the default is the latest release
+& ([scriptblock]::Create((irm https://github.com/tobias-nawa/tona/releases/latest/download/install.ps1))) --yes
+```
+
+If the setup ends with an error, the one-line form stops with `tona: setup exited with code N` (the codes are in the [exit codes](docs/use/installer.md#exit-codes) of the setup). Saved as a file (`.\install.ps1 --yes`), the script returns that code as its own exit code.
 
 WSL2 (experimental):
 
@@ -83,7 +86,7 @@ Other hardware: tell your coding agent "optimize Tona for my hardware" ([docs/co
 | `tona models` / `models get` / `use` | list, download, or switch models |
 | `tona config` / `licence` / `accept` | settings and model licenses |
 | `tona transcribe <file>` | transcribe audio to text locally (`--format`, `--language`, `--diarize`, `--out`) |
-| `tona ocr <file>` | run local OCR on an image or PDF (`--format markdown\|text\|json\|doclang`, `--out`, `--model`) |
+| `tona ocr <file>` | read an image or PDF with the document reader (`--format markdown\|text\|json`, `--language`, `--out`) |
 | `tona cache clear` / `status` | inspect or clear Lookback's local session summary cache |
 | `tona claude` / `opencode` / `junie` / `pi` | launch a coding agent against the local server in the current folder |
 | `tona update` | check for a release, install it, restart, or roll back |
@@ -106,9 +109,9 @@ Other hardware: tell your coding agent "optimize Tona for my hardware" ([docs/co
 | Moondream Parakeet Ultra (`Q8_0`) | 0.7 GB | Fast speech-to-text across 25 European languages (3.99% DE / 4.50% EN WER, 57x real-time on CPU, CC-BY-4.0) |
 | Cohere Transcribe 2.0 (`Q8_0`) | 2.4 GB | Multilingual speech-to-text across 14 languages (2.56% DE / 3.54% EN WER, 18x real-time on CPU, Apache-2.0) |
 | Nemotron 3 Diarization (`Q8_0`) | 109 MB | Speaker diarization for audio transcripts (`tona transcribe --diarize`, 174.2x real-time on CPU, 0.22 GB peak RSS, OpenMDW-1.1) |
-| Granite Docling V2 (500M / 2B) | - | Local document OCR and layout extraction (`tona ocr` and desktop app scanned-page OCR, DocLang XML and OTSL tables, Apache-2.0) |
+| MinerU 2.5 Pro 1.2B (`Q8_0`) | 1.9 GB | Reads scans, photos of pages, invoices, and tables (`tona ocr` and scanned pages in the desktop app); 1.0% of characters wrong on 40 German and English test pages, the best of five models tested; Apache-2.0 plus the MinerU project terms |
 
-*Models download from Hugging Face under their own licenses. `-`: not pinned as a downloadable GGUF yet (upstream V2 weights are safetensors-only; load a local unified `granite_docling` GGUF).*
+*Models download from Hugging Face under their own licenses.*
 
 ## Benchmarks
 

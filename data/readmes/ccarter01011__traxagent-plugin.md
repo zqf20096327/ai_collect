@@ -9,7 +9,7 @@
 | | [![AI spend](https://img.shields.io/badge/1-AI%20SPEND-2563eb?style=for-the-badge)](#ai-spend) | [![Agent Security Scan](https://img.shields.io/badge/2-AGENT%20SECURITY%20SCAN-c2410c?style=for-the-badge)](#agent-security-scan) |
 |---|---|---|
 | **Answers** | Who spent our AI budget, and what should we fix? | Which of our agents can leak a key or reach too much? |
-| **Covers** | Claude, OpenAI and Gemini APIs, Claude Code, Codex, Cursor, seats | Claude Code, Claude Desktop, Cursor, Windsurf, Gemini CLI, MCP |
+| **Covers** | Claude, OpenAI and Gemini APIs, Claude Code, Codex, Cursor, seats | Claude Code, Claude Desktop, Cursor, Windsurf, Gemini CLI, MCP, n8n, AWS Bedrock Agents and AgentCore |
 | **Runs** | In Claude, ChatGPT, Cursor or VS Code, read-only | On your computer, offline; JSON and SARIF for CI |
 | **Start** | `/plugin marketplace add ccarter01011/traxagent-plugin` | [Install it, or a one-line quick look](#two-ways-to-run-it) |
 
@@ -130,7 +130,9 @@ Every option below signs in with your TraxAgent account (OAuth). Access is read-
 | **ChatGPT** | Plugins → **Add** → **Add custom MCP server**. URL: `https://www.traxagent.io/mcp`, Authentication: OAuth. Create it, sign in, then mention **@TraxAgent** in a chat. |
 | **Cursor** | [**Add to Cursor**](https://cursor.com/en/install-mcp?name=traxagent&config=eyJ1cmwiOiJodHRwczovL3d3dy50cmF4YWdlbnQuaW8vbWNwIn0=), then sign in when Cursor asks. Also on [Cursor Directory](https://cursor.directory/plugins/traxagent). |
 | **VS Code / GitHub Copilot** | [**Add to VS Code**](https://vscode.dev/redirect/mcp/install?name=traxagent&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.traxagent.io%2Fmcp%22%7D), sign in, then use it from Copilot chat in agent mode. |
-| **Any MCP client** (Codex, Gemini CLI, Windsurf…) | Add `https://www.traxagent.io/mcp` as a remote (streamable HTTP) MCP server. Clients that support OAuth sign in. Others can send a read-only API token from [API and MCP](https://www.traxagent.io/app/api). |
+| **Gemini CLI** | `gemini extensions install https://github.com/ccarter01011/traxagent-plugin`, then sign in when asked. |
+| **Codex** | `codex plugin marketplace add ccarter01011/traxagent-plugin`, then install TraxAgent from Plugins in the ChatGPT desktop app. |
+| **Any MCP client** (Windsurf and others) | Add `https://www.traxagent.io/mcp` as a remote (streamable HTTP) MCP server. Clients that support OAuth sign in. Others can send a read-only API token from [API and MCP](https://www.traxagent.io/app/api). |
 
 It's also listed in the official MCP Registry as `io.traxagent/traxagent`.
 
@@ -195,7 +197,21 @@ TraxAgent is the product behind this plugin. Results can include its own message
 
 ## Agent Security Scan
 
-*A free security audit of your AI agents: 30 checks, ranked fixes, live blocking with `traxagent guard`. Runs on your computer.*
+*A free security audit of your AI agents: 38 checks, ranked fixes, live blocking with `traxagent guard`. Runs on your computer.*
+
+> ### ▶ Try it now: one line, no account, nothing installed
+> ```bash
+> curl -fsSL https://www.traxagent.io/agent-scan.py | python3 -
+> ```
+> You get a **score out of 100 and a grade (A to F)**, then each risky setting by name. It runs on your computer and never prints a key.
+> ```text
+> Score 65 of 100 · Grade C
+>   - TA-PERM-002: reddit can run shell commands (~/Library/Application Support/Claude/claude_desktop_config.json)
+>   - TA-INJ-001: reddit reads outside content and can also write or run commands itself (MCP settings)
+> ```
+> Scored C or better? The scan prints a **badge** to paste into your own README: [![TraxAgent Scan](https://img.shields.io/badge/TraxAgent%20Scan-85%2F100%20%C2%B7%20B-green)](https://www.traxagent.io/agent-security-scan)
+>
+> Prefer to read the code first? Use [the install route](#two-ways-to-run-it).
 
 **Find the risky access in your AI agents before someone else does.** Developers' Claude Code, Cursor, Windsurf, Gemini CLI and MCP settings pile up fast: a key pasted into a config, a filesystem server pointed at `/`, a shell server added for one task, approvals switched off and never switched back. Each one is a way in: a leaked credential, a prompt-injected agent running commands, a poisoned package. TraxAgent Scan checks those settings on the developer's computer for these vulnerabilities, scores the exposure, and lists the fixes, most urgent first.
 
@@ -229,7 +245,7 @@ Findings
 
 | | **Install it** (recommended) | **Quick look** |
 |---|---|---|
-| Checks | All 28, including your agents' code, plus `traxagent rules update` for new ones | A smaller core set (configs only) |
+| Checks | All 38, including your agents' code, plus `traxagent rules update` for new ones | A smaller core set (configs only), with the same score and grade |
 | Needs | Python 3.9+ and git, no admin rights | Python 3 only |
 | Trust | Open source you can read before running; it only changes when you update | Runs whatever traxagent.io serves at that moment |
 | Extras | `guard` (blocks risky agent actions live), `explain`, `--tools` (tool poisoning), `--ai` (attack paths from Claude, opt-in), JSON and SARIF output, CI exit codes, weekly rule updates, `connect` | `--send` to your TraxAgent registry; it finds your token in Claude Code's settings |
@@ -253,6 +269,30 @@ curl -fsSL https://www.traxagent.io/agent-scan.py | python3 -
 ```
 
 Add `--send` to put the findings on your TraxAgent AI registry, where you can print or email the report: `curl -fsSL https://www.traxagent.io/agent-scan.py -o agent-scan.py && python3 agent-scan.py --send`
+
+### Scan your n8n, LangGraph and AWS agents, step by step
+
+Install it once (above), then pick the one that matches where your agents live. Each scan is read-only and sends nothing.
+
+**n8n, live instance** (what is actually running)
+1. In n8n open Settings, then n8n API, and create a key with read scope.
+2. `export N8N_API_KEY=paste-the-key-here`
+3. `traxagent scan --n8n-url https://your-n8n-address --n8n-only`
+4. It prints "Read N workflow(s)": check N against the count in n8n. Findings come with a fix for each.
+
+**n8n, exported files** (no key needed): export each workflow as JSON into one folder, then `traxagent scan ./that-folder --no-global`.
+
+**LangGraph, LangChain, CrewAI, AutoGen, OpenAI and Claude Agents SDK projects**: `traxagent scan path/to/your/agent-project`. It reads the Python and JavaScript files plus the project's `.env` and MCP configs: shell commands, eval, file tools with no folder limit and keys written in code.
+
+**AWS Bedrock Agents and AgentCore**: `traxagent scan path/to/your/infra`. It reads CloudFormation, SAM, CDK output, Terraform `.tf` files and `.bedrock_agentcore.yaml`. No AWS login is used.
+
+**Everything at once**: run `traxagent scan` from your project root. It covers the folder plus your home-folder agent configs. Add `--n8n-url ... ` to include a live n8n in the same report.
+
+**Send the results to your dashboard** (optional): in TraxAgent open Connections, Claude Code, and copy your token. Then `export TRAXAGENT_CC_TOKEN=paste-the-token` and run `traxagent connect` with the same options as the scan, for example `traxagent connect --n8n-url https://your-n8n --n8n-only`. Add `--dry-run` first to see exactly what would be sent: only rule ids, names and counts, never keys. Without `--dry-run` it shows the same and asks y/N before sending. The findings then appear under AI Registry & Security, Security.
+
+**Scan on a schedule:** an admin adds targets (a live n8n, or a folder such as your LangGraph project) once in TraxAgent under AI Registry & Security, Security, with how often and an on/off switch. On each computer that should run them, run `traxagent schedule install` once. A daily check at 10:00 pulls the list, scans what is due and sends the results. Targets hold no keys: put a live n8n's read-only key in `~/.traxagent/n8n.key` (chmod 600) or `N8N_API_KEY`. `traxagent targets list` shows the list, `traxagent targets run --force` runs it now.
+
+**No pipx?** Either `brew install pipx && pipx ensurepath` (then open a new Terminal window), or use the three-line install above (`git clone`, `python3 -m venv ~/.traxagent`, `pip install`) and run `~/.traxagent/bin/traxagent` instead of `traxagent`.
 
 ### Block attacks as they happen: `traxagent guard`
 
@@ -323,8 +363,16 @@ It looks for the vulnerabilities attackers use against AI agents: credential exp
 | TA-CODE-003 | high | Framework's dangerous mode on (`allow_dangerous_code`, Python REPL or shell tools, code execution outside Docker) |
 | TA-CODE-004 | high | LangChain file tool without `root_dir` |
 | TA-CODE-005 | critical | Key written into agent code |
+| TA-N8N-001 | high | n8n Execute Command node (runs any shell command) |
+| TA-N8N-002 | high | n8n webhook with no authentication, in a workflow that can run shell commands or drive an AI agent |
+| TA-N8N-003 | high | Auth header typed into an n8n node, so it is saved in every export |
+| TA-AWS-001 | high | Bedrock agent or AgentCore role that allows a wildcard action on all resources |
+| TA-AWS-002 | medium | Bedrock agent with no guardrail |
+| TA-AWS-003 | medium | Bedrock agent with the built-in code interpreter on |
+| TA-AWS-004 | high | AgentCore JWT authorizer with no allowed audience or client |
+| TA-SEC-007 | high | Secret written into an AWS agent template's environment |
 
-It reads `~/.claude.json`, `~/.claude/settings*.json`, Claude Desktop's config, `~/.cursor/mcp.json`, Windsurf's `~/.codeium/windsurf/mcp_config.json`, Gemini CLI's `~/.gemini/settings.json`, Continue's `~/.continue/config.json`, and in the scanned folder `.mcp.json`, `.claude/settings*.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.windsurf/mcp_config.json`, `.gemini/settings.json`, `.env*` and any JSON file with an `mcpServers` key.
+It reads `~/.claude.json`, `~/.claude/settings*.json`, Claude Desktop's config, `~/.cursor/mcp.json`, Windsurf's `~/.codeium/windsurf/mcp_config.json`, Gemini CLI's `~/.gemini/settings.json`, Continue's `~/.continue/config.json`, and in the scanned folder `.mcp.json`, `.claude/settings*.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.windsurf/mcp_config.json`, `.gemini/settings.json`, `.env*`, any JSON file with an `mcpServers` key, exported n8n workflow JSON, and AWS Bedrock Agents and AgentCore templates (CloudFormation, SAM, CDK output as JSON or YAML, Terraform `.tf` files, and `.bedrock_agentcore.yaml`). The AWS checks read templates only: there is no AWS connection. To scan a live n8n instead of exported files, run `export N8N_API_KEY=...` then `traxagent scan --n8n-url https://your-n8n --n8n-only`: it makes read-only GET requests to that instance's `/api/v1/workflows` and sends nothing anywhere else.
 
 ### In CI
 
@@ -364,7 +412,7 @@ More detail: [Security](https://www.traxagent.io/security?ref=github-plugin) · 
 |---|---|
 | `/spend-audit` command | Local Claude Code cost report from your session logs. No account, nothing sent |
 | `/connect-local` command | Connect TraxAgent without handing over an admin key: [`collector/traxagent_sync.py`](collector/) (in this repository, outside the plugin folder) reads your Anthropic and OpenAI usage on your computer and sends only counts and dollars, with an upload token. Plain Python, standard library only; add `--dry-run` to read the file before anything is sent |
-| [`scan/`](scan/) | TraxAgent Scan CLI (`traxagent scan`): 28 YAML rules for keys, permissions, injection paths, agent code and unpinned servers, with text, JSON and SARIF output and CI exit codes. Python, PyYAML only |
+| [`scan/`](scan/) | TraxAgent Scan CLI (`traxagent scan`): 38 YAML rules for keys, permissions, injection paths, agent code, unpinned servers, n8n workflows and AWS Bedrock Agents and AgentCore templates, with text, JSON and SARIF output and CI exit codes. Python, PyYAML only |
 | [`collector/agent-scan.py`](collector/) | Local risky-access scan of Claude Code, Cursor and MCP settings. Runs offline; `--send` adds redacted findings (rule ids and names, never values) to your AI registry |
 | `ai-spend-demo` MCP server | The same tools on a sample company, no sign-in |
 | `ai-spend` MCP server | Read-only tools: `get_spend_summary`, `get_spend`, `get_people_spend`, `list_fixes`, `get_fix_prompt`, `get_task_quality`, `get_ai_registry`, `list_api_keys`, `check_ship_policy` |

@@ -30,6 +30,87 @@
   <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
 </p>
 
+## Quickstart
+
+Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [our latest featured film](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
+
+**1. Set up once.** This runs on a Mac or a PC. You'll need Git, Python 3.11+, Node.js 18+ with npm, FFmpeg with `ffprobe`, and LaTeX with `dvisvgm` (MacTeX on a Mac, MiKTeX on a PC). A Mac also needs Cairo, Pango, and `pkg-config`.
+
+Use Terminal on a Mac or Git Bash on a PC, which comes with Git for Windows. Sign in with a Claude subscription that includes Claude Fable 5.2. No API key is needed.
+
+```bash
+git clone --depth 1 https://github.com/HarleyCoops/Math-To-Manim.git
+cd Math-To-Manim
+```
+
+On a Mac:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+On a PC:
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+Then on either:
+
+```bash
+python -m pip install -e ".[studio]"
+npm install -g @anthropic-ai/claude-code
+claude auth login
+math-to-manim-mythos doctor --ping
+```
+
+Continue when `doctor` ends with `all checks passed`, shows `claude-fable-5-2: responding`, and lists the act coders as `agent sessions with tools`.
+
+**2. Brief it on the discovery.** This one is [The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026), released December 19, 2026. The planning stages can't browse, so the brief carries the paper's own abstract and introduction, including its sketch of the proof.
+
+```bash
+PAPER=The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026
+COMMIT=25d68c071b4859f800ddbe07a3d51f37830104d2
+
+curl -fL "https://raw.githubusercontent.com/openai/math/$COMMIT/preprints/$PAPER/build/main.tex" -o paper.tex
+
+cat > brief.txt <<'BRIEF'
+Make a visually stunning 3D film about the main theorem of the paper below.
+Build every object the viewer needs before the theorem appears. Then follow the
+paper's own sketch of the proof and show why the argument works.
+
+Take every statement, name and number from the source text. Say "the paper
+states" for its new results, and keep them apart from the earlier theorems it
+cites. Close by saying that this is an OpenAI preprint and that the film
+explains the argument but does not prove it.
+
+===== SOURCE: abstract and introduction, LaTeX, from github.com/openai/math =====
+BRIEF
+sed -n '/\\begin{abstract}/,$p' paper.tex | head -n 1300 >> brief.txt
+```
+
+**3. Run the full pipeline.**
+
+```bash
+math-to-manim-mythos run --brief-file brief.txt --render -q h --fps 30
+```
+
+This makes a 1080p film with a budget of 240 seconds and eight acts. Plan for more than an hour: our recent seven- and eight-act films took 70 to 90 minutes. Add `--companions paper,lean` to also write a LaTeX paper and a Lean 4 file.
+
+**4. Watch the film.** When the log says `run complete`, open the run folder it prints (`runs/mythos/<run-id>/`). It holds the MP4, the six planning files (`01_intent.json` to `06_scene_spec.json`), the code for each act (`acts/`), the joined Manim source (`mythos_scene.py`), and the run record (`manifest.json`).
+
+If the run stops at a usage limit or your laptop sleeps, finished stages and acts are kept. Find the run ID with `math-to-manim-mythos runs`, then continue:
+
+```bash
+math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
+```
+
+**Film a different discovery.** Pick a paper from the [`openai/math` history](https://github.com/openai/math/blob/main/history.md), set `PAPER` to its folder name under `preprints/` and `COMMIT` to `main`, then repeat steps 2 and 3. Check that `brief.txt` contains the introduction, since older papers may use a different source layout. [How the pipeline works](docs/MYTHOS_PIPELINE.md).
+
+---
+
 **Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.0`).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
@@ -41,53 +122,21 @@
 
 ---
 
-## Render an OpenAI math discovery with GPT-6.3 Astra
-
-Astra starts with the result a viewer should understand and works backward to the concepts they need. It orders those concepts for teaching, chooses a visual language for the argument, and gives separate assignments to the mathematics, storyboard, and Manim scene specialists. The render auditor checks sampled frames against that same brief.
-
-**Try the Gaussian moat conjecture.** How far can you travel through Gaussian primes if every step has bounded length? Family 028 supplies the manuscript context, its Lean formalization status, and the required scene class from a pinned revision of `openai/math`.
-
-[Download the GPT-6.3 deployment ZIP](deployment/astra63/math-to-manim-astra63-2.1.0.zip) · [Install the package or render on Codex Cloud](deployment/astra63/README.md)
-
-From a checkout of this branch, with Python 3.11+, Node.js, FFmpeg and LaTeX available:
-
-```bash
-python -m pip install -e ".[render]" -e environments/m2m_openai_math
-math-to-manim setup
-math-to-manim login
-math-to-manim doctor --review-mode off
-math-to-manim factory openai_math.synthesis.f028 -q l --review-mode off --fallback-to-6-2
-```
-
-This requests a 6–16 second local film using your Codex ChatGPT login. Astra still audits the stages with Jev switched off. Open the run's `manifest.json` under `runs/astra/` for the MP4 and contact sheet paths. The same directory holds the exact Model Factory submission and its deterministic grade. With Prime sandbox access, `math-to-manim factory-replay RUN_DIR` grades that submission with the hosted training task's evaluator.
-
-**Verification status.** A fixture-driven Family 017 run completed an eight-second Manim render and deterministic grading. A live Family 028 attempt stopped during Codex startup on Windows, before GPT-6.3 produced a brief. Live authorship and hosted replay still need verification.
-
-[Astra pipeline and run artifacts](docs/ASTRA_PIPELINE.md) · [Prime Model Factory experiment](docs/PRIME_MODEL_FACTORY.md)
-
 ## Featured Films
 
-### Latest: The Rank Is Hidden in the Point Counts (`math-to-manim-mythos` · Claude Fable 5.2, 8 acts, 3 min 57 s)
+### Latest: A Universe Held Up by Almost Nothing (`math-to-manim-mythos` · Claude Fable 5.2, 8 acts, 3 min 55 s)
 
-[![Scenes from The Rank Is Hidden in the Point Counts: the chord law on the curve 37a1, the lattices of rational points of rank 1, 2 and 3, the curve modulo 7 on a grid and a torus, the triangle weight over the prime powers, four sums with bends 0, 1/2, 1 and 3/2, and the status plate](docs/showcase/assets/rank-hidden-in-point-counts.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/rank-hidden-in-point-counts-film-2026-12-19/rank-hidden-in-point-counts-720p.mp4)
+[![Scenes from A Universe Held Up by Almost Nothing: a field of hidden shapes, a torus that twists as it travels, three giant energies, the zoom into the leftover, the well, and a ball resting in a canyon](docs/showcase/assets/universe-held-up-by-almost-nothing.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/universe-held-up-by-almost-nothing-film-2026-12-21/universe-held-up-by-almost-nothing-720p.mp4)
 
-> **[Watch 720p](https://github.com/HarleyCoops/Math-To-Manim/releases/download/rank-hidden-in-point-counts-film-2026-12-19/rank-hidden-in-point-counts-720p.mp4)** · **[1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/rank-hidden-in-point-counts-film-2026-12-19/rank-hidden-in-point-counts-1080p30.mp4)** · **[Contact sheet](docs/showcase/assets/rank-hidden-in-point-counts-contact-sheet.jpg)** · **[Manim source](examples/mythos/rank_hidden_in_point_counts.py)** · **[Run record, status & credits](docs/showcase/rank-hidden-in-point-counts/README.md)** · **[Production prompt](docs/showcase/rank-hidden-in-point-counts/prompt.txt)** · **[The preprint on alphaXiv](https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture)**
+> **[Watch 720p](https://github.com/HarleyCoops/Math-To-Manim/releases/download/universe-held-up-by-almost-nothing-film-2026-12-21/universe-held-up-by-almost-nothing-720p.mp4)** · **[1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/universe-held-up-by-almost-nothing-film-2026-12-21/universe-held-up-by-almost-nothing-1080p30.mp4)** · **[Contact sheet](docs/showcase/assets/universe-held-up-by-almost-nothing-contact-sheet.jpg)** · **[Manim source](examples/mythos/universe_held_up_by_almost_nothing.py)** · **[Run record, status & credits](docs/showcase/universe-held-up-by-almost-nothing/README.md)** · **[Production prompt](docs/showcase/universe-held-up-by-almost-nothing/prompt.txt)** · **[The paper on arXiv](https://arxiv.org/abs/2612.30255)** · **[The authors' code](https://github.com/gbdl/ds-frontier)**
 >
-> Follows one idea of the preprint *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q* (author line "OpenAI", about 895 pages, read on alphaXiv on 19 December 2026). The preprint states the rank equality for every elliptic curve $E/\mathbb{Q}$,
+> Follows *A Frontier de Sitter model in M theory* by G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba, developed with an OpenAI model. Seven hidden dimensions store enormous energies that cancel almost perfectly, twice. In units of the Casimir energy, curvature (+1236), OM5 tension (−2473.4) and flux (+1237.4) leave 0.00036. Inside that remainder a second balance leaves 0.0010, at the bottom of a real well:
 >
 > ```math
-> \mathrm{rank}\, E(\mathbb{Q}) \;=\; \mathrm{ord}_{s=1} L(E, s),
+> \frac{V}{M_4^2} = \frac{\mathcal A}{\rho^{18}} - \frac{\mathcal B}{\rho^{21}} + \frac{\mathcal C}{\rho^{24}}, \qquad \Lambda/M_4^2 \simeq 7\times 10^{-35}.
 > ```
 >
-> and traps one sum between the two ranks. With $`A(p^j) = 1 + p^j - \#E(\mathbb{F}_{p^j})`$, the triangle-weighted count over finite fields
->
-> ```math
-> T_L = -\frac{2}{L^2} \sum_{p \nmid N,\ p^j < e^L} (L - j \log p)\, \frac{A(p^j) \log p}{p^j}
-> ```
->
-> tends to the rank. The film shows the rank as the dimension of a lattice of rational points, the same curve modulo $p$, the triangle, and $T_L$ on four table curves of rank 0, 1, 2, 3: at $L = 13$ it reads 0.199, 1.069, 1.901, 2.712.
->
-> **Status:** a preprint; we know of no peer review. We read the abstract, the introduction and section 16.1, and did not check the proof. The preprint does not claim the refined conjecture. The numbers on screen were computed for this film from the four equations ([script](papers/bsd-rank/anc/bsd_numbers.py)); the ranks of those curves were known before, so the numbers cannot test the theorem. The run record lists 5 known defects, including dark gaps between acts. Made from one prompt by the Mythos chain; not made or approved by OpenAI.
+> **Status:** an arXiv preprint; we know of no peer review. The result depends on the paper's stated assumptions, and the paper does not claim that this is our universe. We did not check the stability analysis. The energy curves were computed for this film from the paper's formulas ([script](papers/frontier-de-sitter/anc/ds_numbers.py)). Made by the Mythos chain, then corrected in seven acts after a review of the first cut; the run record lists the corrections and known defects. Not made or approved by the authors or OpenAI.
 
 ### More Recent Feature Films
 
@@ -95,6 +144,7 @@ Full essays, math walkthroughs, Lean excerpts, and production logs live in **[do
 
 | Preview (GIF) | Frame Collage | Film, Status & Links |
 |---|---|---|
+| <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/rank-hidden-in-point-counts-film-2026-12-19/rank-hidden-in-point-counts-720p.mp4"><img src="docs/showcase/assets/rank-hidden-in-point-counts.gif" width="210" alt="The Rank Is Hidden in the Point Counts GIF" /></a> | <a href="docs/showcase/assets/rank-hidden-in-point-counts-contact-sheet.jpg"><img src="docs/showcase/assets/rank-hidden-in-point-counts-contact-sheet.jpg" width="210" alt="The Rank Is Hidden in the Point Counts contact sheet" /></a> | **The Rank Is Hidden in the Point Counts** *(Birch and Swinnerton-Dyer rank conjecture — preprint, not refereed)*<br/>`mythos` (Fable 5.2) · 3 min 57 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/rank-hidden-in-point-counts-film-2026-12-19/rank-hidden-in-point-counts-720p.mp4) · [Run Record](docs/showcase/rank-hidden-in-point-counts/README.md) · [Manim Source](examples/mythos/rank_hidden_in_point_counts.py) |
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/number-is-a-path-film-2026-12-13/number-is-a-path-720p.mp4"><img src="docs/showcase/assets/number-is-a-path.gif" width="210" alt="The Number Is a Path GIF" /></a> | <a href="docs/showcase/assets/number-is-a-path-contact-sheet.jpg"><img src="docs/showcase/assets/number-is-a-path-contact-sheet.jpg" width="210" alt="The Number Is a Path contact sheet" /></a> | **The Number Is a Path** *(openai/math family 382, Schanuel's conjecture — preprints, not refereed)*<br/>`mythos` (Fable 5.2) · 3 min 49 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/number-is-a-path-film-2026-12-13/number-is-a-path-720p.mp4) · [Run Record](docs/showcase/number-is-a-path/README.md) · [Manim Source](examples/mythos/number_is_a_path.py) |
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/a-share-that-is-never-zero-film-2026-12-12/a-share-that-is-never-zero-720p.mp4"><img src="docs/showcase/assets/a-share-that-is-never-zero.gif" width="210" alt="A Share That Is Never Zero GIF" /></a> | <a href="docs/showcase/assets/a-share-that-is-never-zero-contact-sheet.jpg"><img src="docs/showcase/assets/a-share-that-is-never-zero-contact-sheet.jpg" width="210" alt="A Share That Is Never Zero contact sheet" /></a> | **A Share That Is Never Zero** *(Collatz explicit density, K = 163 to 8 — K = 8 Lean build rebuilt)*<br/>`fable` (Fable 5.2) · 2 min 58 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/a-share-that-is-never-zero-film-2026-12-12/a-share-that-is-never-zero-720p.mp4) · [Run Record](docs/showcase/a-share-that-is-never-zero/README.md) · [Manim Source](docs/showcase/a-share-that-is-never-zero/fable_scene.py) |
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4"><img src="docs/showcase/assets/one-voice-on-the-cube.gif" width="210" alt="One Voice on the Cube GIF" /></a> | <a href="docs/showcase/assets/one-voice-on-the-cube-contact-sheet.jpg"><img src="docs/showcase/assets/one-voice-on-the-cube-contact-sheet.jpg" width="210" alt="One Voice on the Cube contact sheet" /></a> | **One Voice on the Cube** *(symmetric q-stability — Lean 4, as the authors report)*<br/>`mythos` (Fable 5.2) · 3 min 54 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4) · [Run Record](docs/showcase/one-voice-on-the-cube/README.md) · [Manim Source](examples/mythos/one_voice_on_the_cube.py) |

@@ -57,14 +57,14 @@ Grab a prebuilt binary from the [Releases page](https://github.com/froggeric/gem
 
 | Asset | Platform | Run |
 |-------|----------|-----|
-| `wmr-macos-arm64.zip` | macOS 14+ (Apple Silicon) | `unzip wmr-macos-arm64.zip && cd wmr-macos-arm64 && ./wmr` |
-| `wmr-macos-x86_64.zip` | macOS 14+ (Intel) | `unzip wmr-macos-x86_64.zip && cd wmr-macos-x86_64 && ./wmr` |
+| `wmr-macos-arm64.dmg` | macOS 14+ (Apple Silicon) | Open DMG, drag `wmr.app` to Applications, double-click `wmr.app` |
+| `wmr-macos-x86_64.dmg` | macOS 14+ (Intel) | Open DMG, drag `wmr.app` to Applications, double-click `wmr.app` |
 | `wmr-linux-x86_64.tar.gz` | Linux | `tar xzf wmr-linux-x86_64.tar.gz && cd wmr-linux-x86_64 && ./wmr` |
 | `wmr-windows-x86_64.zip` | Windows | extract, then run `wmr.exe` |
 
+- macOS ships as a Developer ID signed, Apple-notarised, and stapled `wmr.app` bundle inside a signed `.dmg` (passes Gatekeeper in Finder with no extra steps, online or offline). To also use `wmr` in Terminal, click **Install CLI command** in the web UI footer or run `/Applications/wmr.app/Contents/MacOS/wmr install-cli` (remove anytime with `wmr uninstall-cli`).
 - macOS ships native CoreML MI-GAN for NotebookLM (Neural Engine, about 28 ms/frame) and, on Apple Silicon, a native CoreML SDXL pipeline for SynthID regen (much faster than CPU).
 - Linux and Windows ship ONNX Runtime MI-GAN (about 225 ms/frame, CPU) and run SynthID regen on the CPU (correct, but slow).
-- macOS builds are Developer ID signed and notarized, so Gatekeeper allows them on first launch (a one-time online check). If Gatekeeper still blocks a build (for example on an offline machine), run `xattr -dr com.apple.quarantine <extracted-dir>`.
 - Third-party licenses: [`LICENSE-THIRD-PARTY.md`](LICENSE-THIRD-PARTY.md).
 
 ### 2. Remove your watermark
@@ -103,6 +103,7 @@ Supported inputs: PNG, JPEG, WebP images; MP4 and other FFmpeg-supported video.
 | `video` | Remove watermarks from video (Gemini, Veo, NotebookLM). |
 | `detect` | Detect the visible watermark without modifying. |
 | `cache` | Manage wmr's local caches (`--clear-coreml` on macOS, `--clear-cpu-models`). |
+| `install-cli` / `uninstall-cli` | Install, update, or remove the `/usr/local/bin/wmr` CLI symlink (macOS). |
 
 Run `wmr <subcommand> --help` for the full flag list.
 
@@ -264,11 +265,18 @@ installation, no separate app; the interface ships inside the binary.
 
 ![Choosing which watermark to remove](docs/screenshots/gui-advanced.png)
 
-- Drag and drop images (PNG, JPEG, WebP); they are processed in order and each
-  result can be compared side by side and downloaded, with the mark's size and
-  how its spot was chosen reported per file. When no watermark is found,
-  "Retry with a hint" shows the original with the chosen diamond previewed at
-  its standard position, then tries again.
+- Drag and drop, browse, or paste (`Cmd+V`/`Ctrl+V`) images (PNG, JPEG, WebP);
+  they are processed in order with live progress, per-file details (mark size,
+  placement method, and multi-pass / halo-cleanup telemetry when triggered),
+  individual downloads, and one-click **Download all (N)** ZIP download for
+  multi-file batches.
+- **Compare** opens a before/after modal with a draggable split divider,
+  zoom-to-mark with pinned controls and viewport-scaled slider precision, and
+  **Hold to peek Original**.
+- **Retry with a hint** (for no-watermark rows) and **Retry…** (for any row or
+  from Compare) open a zoomable preview (`Fit` up to `800%` + **Zoom to spot**)
+  with preset overlays, a per-retry residual cleanup picker, and a **Custom
+  spot** mode with click/drag placement and 1 px `X`/`Y` / arrow-key nudging.
 
 - The page talks only to the local server; it makes zero external requests.
 - Like the CLI, wmr itself checks GitHub once per 24 hours for a newer
@@ -377,7 +385,7 @@ cmake -B build -S . -GNinja
 cmake --build build
 ```
 
-To match the release binaries (AI denoise, MI-GAN, SynthID regen, CoreML SD), set `WMR_AI_MIGAN=1 WMR_AI_DENOISE=1 scripts/build.sh` on macOS (also install `vulkan-volk`, `vulkan-loader`, `vulkan-headers`, `molten-vk`). Tests: `ctest --test-dir build --output-on-failure`.
+To match the release binaries (AI denoise, MI-GAN, SynthID regen, CoreML SD), set `WMR_AI_MIGAN=1 WMR_AI_DENOISE=1 scripts/build.sh` on macOS (also install `vulkan-volk`, `vulkan-loader`, `vulkan-headers`, `molten-vk`). SynthID regen defaults to a portable CPU baseline (`WMR_REGEN_PORTABLE=ON`: AVX2/FMA on x86_64 without AVX-512, ARMv8.2+dotprod+fp16 on arm64); pass `-DWMR_REGEN_PORTABLE=OFF` for a host-native local build. Tests: `ctest --test-dir build --output-on-failure`.
 
 See [`CLAUDE.md`](CLAUDE.md) for the full build matrix, platform quirks, and the design notes behind each watermark path, and [`CHANGELOG.md`](CHANGELOG.md) for version history.
 

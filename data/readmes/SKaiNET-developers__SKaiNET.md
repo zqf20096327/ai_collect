@@ -8,7 +8,7 @@
 <img src="docs/modules/ROOT/images/SKaiNET-logo.png" alt="SKaiNET logo" width="150">
 
 <a href="https://skainet-developers.github.io/SKaiNET/skainet/reference/architecture.html" title="Open the full architecture reference">
-  <img src="docs/modules/ROOT/images/SKaiNET-compiler.png" alt="SKaiNET compiler architecture — click for the full architecture reference" width="640">
+  <img src="docs/modules/ROOT/images/SKaiNET-architecture.svg" alt="SKaiNET Core architecture: Kotlin tensor operations run eagerly or are recorded as a graph for execution and StableHLO export — click for the full architecture reference" width="640">
 </a>
 
 _Click the diagram for the full [architecture reference](https://skainet-developers.github.io/SKaiNET/skainet/reference/architecture.html), or read the short [ARCHITECTURE.md](ARCHITECTURE.md)._
@@ -25,7 +25,6 @@ matches what you want to try first.
 | Run tensor operations | [Quickstart](#quickstart) (below) | 2–5 min |
 | Build and train a neural net | [Hello Neural Net](#hello-neural-net) (below) | 5 min |
 | Run a local GGUF model | [SKaiNET Transformers starter](https://github.com/SKaiNET-developers/SKaiNET-transformers#start-in-5-minutes) | 5 min after model setup |
-| Export a secure MCU bundle | [Minerva getting started](docs/modules/ROOT/pages/tutorials/minerva-getting-started.adoc) | 10 min without firmware flashing |
 | Read low-bit weights (4-bit, ternary) | [Weights at 1.7 bits](docs/modules/ROOT/pages/tutorials/low-bit-weights-getting-started.adoc) | 10 min |
 
 Working in Java? SKaiNET ships first-class Java support — see the
@@ -62,21 +61,22 @@ dependencies {
 ### Hello Neural Net
 
 ```kotlin
-val model = nn {
+val model = sequential<FP32, Float> {
     input(28 * 28)
-    dense(out = 128)
-    relu()
-    dense(out = 10)
+    dense(128)
+    activation { it.relu() }
+    dense(10)
 }
 ```
 
 ### Core Tensor Ops
 
 ```kotlin
-val a = tensor(shape(2, 2)) { float(1f, 2f, 3f, 4f) }
-val b = tensor(shape(2, 2)) { float(5f, 6f, 7f, 8f) }
+val ctx = DirectCpuExecutionContext()
+val a = ctx.fromFloatArray<FP32, Float>(Shape(2, 2), FP32::class, floatArrayOf(1f, 2f, 3f, 4f))
+val b = ctx.fromFloatArray<FP32, Float>(Shape(2, 2), FP32::class, floatArrayOf(5f, 6f, 7f, 8f))
 
-val c = a matMul b
+val c = a.matmul(b)
 val d = c.relu()
 ```
 
@@ -177,59 +177,36 @@ Quick local replay:
 SKaiNET is built around one path: **a model is defined once in the Kotlin DSL,
 then either compiled or executed eagerly — without rewriting it.**
 
-1. **Define** the model with the DSL (`nn { }` / `dag { }`).
+1. **Define** the model with the DSL (`sequential { }` / `dag { }`).
 2. **Capture** it as a *tape* (traced execution) or a *DAG* (explicit graph) — a `ComputeGraph`.
 3. **Run** it one of two ways:
-   - **Compile** — lower the captured `ComputeGraph` through one of several
-     **sibling code-generation backends**, each emitting code for a different target
-     from the *same* graph:
+   - **Compile** — lower the captured `ComputeGraph` through a **code-generation
+     backend**. Backends are siblings: each emits code for a different target from the
+     *same* graph.
      - **StableHLO / MLIR** (`HloGenerator`) → IREE-compilable, for native / edge /
-       accelerator targets and the wider MLIR ecosystem.
-     - **Arduino / C99** → standalone, statically-allocated C for microcontrollers.
-     - **Minerva** → a secure-MCU bundle (weights + firmware skeleton + fingerprinted
-       manifest).
+       accelerator targets and the wider MLIR ecosystem. This is the backend in core.
    - **Eager** — execute directly on an available backend. On the **JVM this is
      the primary, go-to path.**
 
-StableHLO/MLIR is therefore **one code-generation backend among siblings** — the
-IREE/native path next to the C99/Arduino and Minerva MCU paths — not a separate
-pipeline.
+StableHLO/MLIR is therefore **one code-generation backend among siblings**, not a
+separate pipeline. The microcontroller backends are incubating outside core, in
+[SKaiNET-labs](https://github.com/SKaiNET-developers/SKaiNET-labs).
 
 ```mermaid
 flowchart LR
     DSL["Model — Kotlin DSL"] --> Graph["Tape / DAG (ComputeGraph)"]
     Graph --> Eager["Eager backend (JVM, …)"]
     Graph -->|code generation| HLO["StableHLO / MLIR"]
-    Graph -->|code generation| C99["Arduino / C99"]
-    Graph -->|code generation| Minerva["Minerva"]
+    Graph -.->|"code generation (SKaiNET-labs)"| MCU["Microcontroller: Arduino C/C++, Minerva"]
     HLO --> Native["IREE → native / edge / accelerator"]
-    C99 --> MCU["Microcontroller"]
-    Minerva --> SecMCU["Secure-MCU bundle"]
 ```
 
 The same DSL model feeds every path: eager execution for development and JVM
-deployment, and the code-generation backends — StableHLO/MLIR (→ IREE), Arduino/C99,
-and Minerva — as **sibling alternatives** for native, edge, and secure-MCU targets.
-
----
-
-## Important Addition: Minerva Secure MCU Export
-
-SKaiNET now includes a Minerva export backend for secure MCU deployment. It is a sibling to StableHLO and Arduino/C99 export: it starts from a supported `ComputeGraph`, lowers static MLPs to a Minerva compiler input, invokes libminerva when configured, and packages generated weights, host fixtures, firmware skeletons, and a fingerprinted `manifest.json`.
-
-Start here:
-
-- [Minerva getting started](docs/modules/ROOT/pages/tutorials/minerva-getting-started.adoc) — run the maintained tiny MLP dry sample, then the real libminerva runtime profile.
-- [Minerva export how-to](docs/modules/ROOT/pages/how-to/minerva-export.adoc) — configure compiler paths, keys, calibration, CMake/CTest host verification, and troubleshooting.
-- [How Minerva secure MCU export fits](docs/modules/ROOT/pages/explanation/minerva-secure-mcu-export.adoc) — understand why Minerva is not an Arduino replacement and when to choose StableHLO instead.
-
-Runnable examples:
-
-```bash
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples \
-  -Pminerva.example=sensor-classifier
-```
+deployment, and StableHLO/MLIR (→ IREE) for native and edge targets. Two
+microcontroller backends are incubating outside core in SKaiNET-labs:
+[Minerva secure-MCU export](https://github.com/SKaiNET-developers/SKaiNET-labs/tree/main/minerva)
+and [Arduino C/C++ generation](https://github.com/SKaiNET-developers/SKaiNET-labs/tree/main/arduino). Its last
+release in core is `sk.ainet.core:skainet-compile-c:0.68.0`.
 
 ---
 
@@ -249,7 +226,7 @@ Runnable examples:
 
 ### Neural Network DSL
 
-- **Sequential**: `nn { input(); dense(); relu(); dense() }`
+- **Sequential**: `sequential<FP32, Float> { input(784); dense(128); activation { it.relu() }; dense(10) }`
 - **DAG / Graph**: arbitrary wiring with `dag { }` for ResNet-style skip connections and multi-scale detector heads
 - Layers: Dense, Conv1d/2d/3d, MaxPool, AvgPool, BatchNorm, Dropout, LeakyReLU, ELU
 - KAN (Kolmogorov–Arnold Networks) layer (experimental)
@@ -292,17 +269,6 @@ val withoutLabel = dataPipeline<RawDataset>()
 
 - Start with the [data sources getting started guide](docs/modules/ROOT/pages/tutorials/data-sources-getting-started.adoc)
 
-### Edge AI: Arduino / C99 Export
-
-- Export trained models to standalone, optimized C99 with static memory allocation
-- Ready-to-use Arduino library output
-
-### Edge AI: Minerva Secure MCU Export
-
-- Export supported static MLP graphs to Minerva project bundles for secure MCU inference
-- Emits compiler NPZ input, libminerva weights, a fingerprinted manifest, host harness, firmware example, and host verification results
-- Start with the [Minerva getting started guide](docs/modules/ROOT/pages/tutorials/minerva-getting-started.adoc)
-
 ### Compiler: MLIR / StableHLO
 
 - Lower Kotlin DSL to MLIR StableHLO dialect
@@ -312,7 +278,7 @@ val withoutLabel = dataPipeline<RawDataset>()
 ### Choosing an Export Path
 
 - Use **StableHLO** when you want portable MLIR/IREE-compatible graphs for native, accelerator, or ecosystem compiler flows.
-- Use **Arduino / C99 export / Minerva export** when you want standalone generated C with static memory allocation or external secure runtime.
+- Generated C for microcontrollers is not part of core: Arduino C/C++ generation [moved to SKaiNET-labs](https://github.com/SKaiNET-developers/SKaiNET-labs/tree/main/arduino).
 
 ---
 

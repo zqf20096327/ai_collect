@@ -27,7 +27,7 @@
   <a href="https://glama.ai/mcp/servers/taxueseek/argo"><img alt="taxueseek/argo MCP server" src="https://glama.ai/mcp/servers/taxueseek/argo/badges/score.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-Apache_2.0-blue">
   <img alt="python" src="https://img.shields.io/badge/python-3.9+-green">
-  <img alt="version" src="https://img.shields.io/badge/version-2.29.0-informational">
+  <img alt="version" src="https://img.shields.io/badge/version-2.30.0-informational">
   <img alt="engines" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftaxueseek%2Fargo%2Fmain%2Fassets%2Freadme%2Fcounts.json">
   <img alt="mcp" src="https://img.shields.io/badge/MCP-15%20tools-purple">
 </p>
@@ -126,6 +126,19 @@ Argo classifies each query by **domain and language** before dispatching, hittin
 - **Code &amp; Tech** → `stackoverflow`, `github`, `octen`, `context7`
 - **AI Search** → `tavily_free`, `parallel_free`, `anysearch`, `deepseek_search`, `yuanbao`, `metaso`, `bocha`, `exa`, `tavily`, `you`
 - **Deep Research** → `python3 scripts/research.py "topic" --depth deep --json` outputs a structured **dossier** (sources, coverage gaps, quality gates)
+
+---
+
+## Public Benchmarks (Smoke Baseline)
+
+Argo includes a zero-LLM-judge, leak-guarded evaluator ([`tools/eval/public_search_bench.py`](tools/eval/public_search_bench.py)) covering **SimpleQA Verified** (EN) and **Chinese-SimpleQA** (ZH), with a live baseline recorded in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md):
+
+| Benchmark | N | Leaks Dropped | Outcome | p50 / p95 | `gold_hit@1` | `gold_hit@10` | `ans_snip*@1` | `ans_snip*@10` |
+|---|---:|---:|---|---|---:|---:|---:|---:|
+| `simpleqa-verified` (EN) | 15 | 0 | `13 ok / 2 partial / 0 error` | 2.07s / 7.00s | 0.267 | 0.600 | 0.333 | 0.533 |
+| `chinese-simpleqa` (ZH) | 15 | 1 | `12 ok / 3 partial / 0 error` | 1.76s / 3.31s | 0.000 | 0.133 | 0.667 | 0.867 |
+
+> **Scope note (2026-12-21, `--mode auto -n 10`)**: `N=15` is a small smoke baseline, not a statistically significant ranking against full `N=463` leaderboards. `ans_snip*` is a strict lexical substring proxy (title + snippet), not an LLM judge. English top-1 precision (`gold_hit@1=0.267`) is a known optimization target. Multi-turn benchmarks such as `LoHoSearch` are used only as long-query robustness probes (routing & funnel invariants), not single-shot accuracy scores.
 
 ---
 
@@ -241,6 +254,7 @@ When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively wit
 
 | Version | Highlights |
 | :--- | :--- |
+| **v2.30.0** | **What's New**: |
 | **v2.29.0** | Noise-gate relevance weighting and baseline-language coverage, PDF p |
 | **v2.28.0** | Bundled `argo-rank` v2 ranking engine, 60-case MECE evaluation gate, |
 | **v2.27.0** | Major DSH plugin & workbench upgrade (domain packs, hotspot & watch  |
@@ -261,9 +275,11 @@ When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively wit
 | **v2.13.0** | Documentation consolidation, 22-state-machine SSOT, dispatch tail grace |
 
 <details>
-<summary>v2.29.0 Release Summary &amp; Capability Snapshot</summary>
+<summary>v2.30.0 Release Summary &amp; Capability Snapshot</summary>
 
-### Capabilities (v2.29.0)
+### Capabilities (v2.30.0)
+
+v2.30.0 updates the Kaze logged-in adapter to the 4-tool Playwright MCP (1 round-trip per query, zero-side-effect socket probe) and fixes Xiaohongshu/Bilibili browser extraction; enforces `ARGO_PAID_SEARCH=off` on news intent across CLI and MCP; upgrades academic retrieval (strong IDs, field-level verification, venue tiers, citation velocity) and routing accuracy (blind test 46% → 75%); adds `argo site audit|revisit|list|show`, `argo stats domains`, `argo mcp test`, and `argo mcp inject --dry-run` (thanks to @OMSociety, #87/#88/#91/#92).
 
 v2.29.0 tightens result quality and tool contracts: the noise gate weights discriminating query terms over year-only matches and now covers English and Chinese queries; `argo_fetch` accepts PDF `pages`/`password`; MCP tools carry annotations with strict schemas that reject unknown parameters; fetch preserves complete tables and re-fetches stale archives; book ranking gained an authority floor (18-case golden set perfect); and the repository fast gate moved to 8 parallel shards (about 36.5s to 19.8s measured).
 
@@ -288,6 +304,10 @@ v2.20.0 shifts the focus from capability expansion to underlying reliability —
 v2.19.0 delivers Agent-native compact YAML output (`argo search --yaml`, reducing payload size by 39.8%–46.7% with lossless evidence) and offline `--schema` self-description; upgrades local code search with identifier-aware full-text indexing (`ARGO_LOCAL_FTS=1`, 0.55 ms Top-1 symbol hits), core-definition ranking, `--block` one-hop enclosing boundaries (-47.5% latency), and syntax-aware structural matching (`ast-grep` optional); adds `argo table` read-only SQL analytics with PDF table extraction and local image indexing (`ARGO_LOCAL_IMAGE=1`); fixes hot-topic aggregation issues, polishes the DSH plugin (`plugin-fast-adapt` continuous adaptation), and strengthens cross-platform launching and release preflight.
 
 v2.18.0 unifies Agent-first entrypoints, specialized URL fetching, and community social-retrieval upgrades: adds `--agent` and `--intent` routing (`intent_router.py`), unified URL dispatch (`fetch_dispatch.py` for WeChat, X tweets, arXiv papers, and PDFs), modular `local-seek` (`--outline` spans and `--symbol-body` one-hop reads) wired directly into Argo Workbench (`/argo/api/local-inspect` and `/argo/api/note-study`), L2 change-aware test selection (`affected_tests.py`), and four community PRs from `@OMSociety` (#52/#53/#54/#55: exact Zhihu answer fetch with `--answer-offset`, verified X keyword routing &amp; single-tweet FxTwitter fallback bringing total sources to 314, agent-tier image metadata retention, and DSH lock directory initialization).
+
+### v2.30.0: **What's New**:
+
+See [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ### v2.29.0: Noise-gate relevance weighting and baseline-language coverage, PDF page/password
 

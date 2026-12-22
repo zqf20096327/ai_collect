@@ -93,7 +93,9 @@ pixelmon "a knight" --palette PICO-8 --size 32 --transparent
   walls, floors, ceilings that tile; doors, paintings, posters, banners, stained glass),
   **GAME TEXTURES HD** (512 px tiling materials with height / normal / rough / AO maps) and
   **GAME ANIMATION** (🎞 Animate presets: platformer heroes and enemies, 4-way RPG walkers, an 8-way
-  turnaround, fire / explosion / smoke / sparkle effects, portraits that blink, talk and smoke); import/export as `.zip`.
+  turnaround, fire / explosion / smoke / sparkle effects, portraits that blink, talk and smoke), and **KLEIN** (31 presets
+  for the FLUX.2 klein engine: scenes, old machines, sprites, icons, portraits, layers, maps, characters that move);
+  import/export as `.zip`.
 - **Gallery** with search, filter chips, ★ ratings, **Load** / **Again**, and backups;
   **Queue** with live progress, logs and real cancelling on the GPU.
 - **🎚 Sets**: N takes per sprite beside the one the game has now — pick, flag, re-roll, then
@@ -1151,7 +1153,7 @@ local copy at `/docs/3d-guide.html`).
   to the top / bottom / another folder; hover its picture for the zoomed preview. 65 factory presets ship: scenes, sprites, hardware looks
   (CGA, Tandy, C64, ZX, Game Boy, Apple II) and a **demo for every `--style`**; the GAME TEXTURES,
   GAME TEXTURES HD and GAME ANIMATION folders hold game assets (▶ on an animation preset runs it on
-  the 🎞 Animate tab). A preset or a whole folder exports/imports as a `.zip`.
+  the 🎞 Animate tab), and KLEIN has a preset for each thing FLUX.2 klein does well. A preset or a whole folder exports/imports as a `.zip`.
 - **⚗ Lab:** convert any picture into pixel art with ControlNet (shape or layout+colors),
   adjust the source first (brightness, contrast, sharpen, posterize, crop…) — the whole picture, only your 🎨 strokes, or just
   a selected part — then **✓ apply now** to stack adjustments (with undo / redo), and **edit** part of an
@@ -1447,7 +1449,4 @@ is done, so none of it changes what gets drawn:
 4. **despeckle** — stray single-color islands of ≤ N px take their surroundings' color.
 5. **1-px outlines** (`--thin-lines`) — strokes of the darkest color are skeletonized to
    single-pixel lines; wider dark areas are kept.
-6. **pixel-art angles** (`--pixel-angles`, `--angle-grid`) — region edges are redrawn
-   along clean integer-ratio angles (1:1, 2:1, 3:1 …, as in DRAW).
-7. **transparent** (optional) — border flood-fill removes the background (hard 1-bit alpha).
-8
+6. **pixel-art angles** (`--pixel-angles

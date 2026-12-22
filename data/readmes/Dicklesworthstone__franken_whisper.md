@@ -491,6 +491,10 @@ Output (one JSON object per line, schema `1.1.0`):
 ### 3. Speaker Diarization
 
 ```bash
+# meeting.md: a conversation to read, one paragraph per speaker turn
+franken_whisper transcribe --input meeting.mp3 --output-md
+
+# everything, for programs
 franken_whisper transcribe --input meeting.mp3 --json
 ```
 
@@ -1473,6 +1477,7 @@ franken_whisper transcribe [OPTIONS]
 | Flag | Description |
 |------|-------------|
 | `--json` | Full JSON run report on stdout |
+| `--output-md` | A conversation to read (Markdown): one paragraph per speaker turn, with speaker and time |
 | `--output-txt` | Plain text (whisper.cpp side-output) |
 | `--output-vtt` | WebVTT subtitles |
 | `--output-srt` | SRT subtitles |
@@ -1503,5 +1508,4 @@ franken_whisper transcribe [OPTIONS]
 | `--entropy-threshold <F>` | — | Entropy threshold for fallback |
 | `--logprob-threshold <F>` | — | Log-probability threshold |
 | `--no-speech-threshold <F>` | — | No-speech probability threshold |
-| `--max-context <N>` | — | Show each 30 s window up to N tokens of the text before it (`-1`: as many as fit). Off by default on the native engine, where it makes repeated phrases more likely, and a recording that opens with noise can lose everything after it to one repeated tag; `0` also drops `--prompt` |
-| `--max-seg
+| `--max-context <N>` | — | Show each 30 s window up to 

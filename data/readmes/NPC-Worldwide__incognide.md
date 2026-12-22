@@ -186,6 +186,13 @@ Get your own key from [Requesty](https://app.requesty.ai/api-keys) and save it a
 </details>
 
 <details>
+<summary><b>Atlara</b> &nbsp;·&nbsp; <code>ATLARA_API_KEY</code></summary>
+
+Get your own key from [Atlara](https://cloud.atlara.ai) and save it as `ATLARA_API_KEY` in Global Settings or `~/.incogniderc`. Restart Incognide after changing environment variables. Model Manager detects Atlara and uses `https://api.atlara.ai/v1`, a local-first, OpenAI-compatible API: the Atlara desktop app runs open models on your own computer, and the same API serves open models (DeepSeek, GLM, Qwen) and Claude, GPT and Gemini in the cloud with one key. Add the detected provider, then expand its card to load the models available to your key; `DeepSeek-V4.1-Flash` is the default model (model IDs are case-sensitive). API usage is billed separately by Atlara ([docs](https://cloud.atlara.ai/docs)).
+
+</details>
+
+<details>
 <summary><b>Straitly</b> &nbsp;·&nbsp; <code>STRAITLY_API_KEY</code></summary>
 
 Get your own key from [Straitly](https://straitly.ai/app/keys) and save it as `STRAITLY_API_KEY` in Global Settings or `~/.incogniderc`. Restart Incognide after changing environment variables. Model Manager detects Straitly and uses `https://api.straitly.ai/v1` for its OpenAI-compatible API to 100+ models from several vendors (Anthropic, OpenAI, Google, xAI, DeepSeek and others). Add the detected provider, then expand its card to load the models available to your key; `openai/gpt-4o-mini` is the default model. API usage is billed separately by Straitly ([models](https://straitly.ai/models) · [docs](https://straitly.ai/docs)).
@@ -196,6 +203,13 @@ Get your own key from [Straitly](https://straitly.ai/app/keys) and save it as `S
 <summary><b>WorldRouter</b> &nbsp;·&nbsp; <code>WORLDROUTER_API_KEY</code></summary>
 
 Get your own key from [WorldRouter](https://worldrouter.ai/dashboard/api-keys) and save it as `WORLDROUTER_API_KEY` in Global Settings or `~/.incogniderc`. Restart Incognide after changing environment variables. Model Manager detects WorldRouter and uses `https://inference-api.worldrouter.ai/v1` for its OpenAI-compatible API to models from multiple vendors (Anthropic, OpenAI, Google, DeepSeek, Zhipu, Moonshot, MiniMax and others). Add the detected provider, then expand its card to load the models available to your key; `claude-sonnet-5-5` is the default model. API usage is billed separately on a pay-as-you-go basis by WorldRouter ([models](https://worldrouter.ai/models) · [docs](https://worldrouter.ai/docs/quickstart)).
+
+</details>
+
+<details>
+<summary><b>bf16.ai</b> &nbsp;·&nbsp; <code>BF16_API_KEY</code></summary>
+
+Get your own key from [bf16.ai](https://bf16.ai) and save it as `BF16_API_KEY` in Global Settings or `~/.incogniderc`. Restart Incognide after changing environment variables. Model Manager detects bf16.ai and uses `https://api.bf16.ai/v1` for its OpenAI-compatible API serving open-weight models (DeepSeek, Qwen, GLM, Kimi) and smart-router aliases (`bf16/auto`). Add the detected provider, then expand its card to load the available models; `deepseek/deepseek-v4.1-flash-uncensored` is the default model. API usage is billed separately by bf16.ai ([models](https://bf16.ai/models) · [docs](https://bf16.ai/docs)).
 
 </details>
 

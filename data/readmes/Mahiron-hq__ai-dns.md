@@ -45,7 +45,10 @@ ChatGPT, Claude и Gemini видят регион прокси, а не ваш. 
 
 <div align="center">
 
-<a href="docs/demo-ru.gif"><img src="docs/demo-ru.gif" width="360" alt="Окно AI-DNS: включение, результат и настройки"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-app-ru-dark.gif">
+  <img src="docs/demo-app-ru-light.gif" width="370" alt="Окно AI-DNS: включение, настройки и выключение">
+</picture>
 
 </div>
 
@@ -84,12 +87,16 @@ ChatGPT, Claude и Gemini видят регион прокси, а не ваш. 
 
 **Windows.** Скачайте `ai-dns-<версия>-windows-x64-setup.exe` (или `-arm64-setup.exe` для
 компьютеров на ARM) из [раздела релизов](https://github.com/Mahiron-hq/ai-dns/releases) и
-запустите. Без установки: архив `ai-dns-<версия>-windows-x64.zip`, распакуйте и запустите
-`AI-DNS.exe`.
+запустите. Установщик предлагает ярлыки, добавление команды `ai-dns` в `PATH` (включено) и
+запуск вместе с Windows (выключено). Тихая установка:
+`ai-dns-<версия>-windows-x64-setup.exe /SILENT /TASKS="startmenuicon,addtopath,autostart"`.
+Без установки: архив `ai-dns-<версия>-windows-x64.zip`, распакуйте и запустите `AI-DNS.exe`.
 
 **Linux.** Пакеты `.deb` (Ubuntu, Debian, Mint) и `.rpm` (Fedora) ставятся обычным способом,
 например `sudo apt install ./ai-dns-<версия>-linux-x64.deb`. Для остальных систем есть архив
 `.tar.gz`. Окно запускается командой `ai-dns-gui` или из меню, командная строка – `ai-dns`.
+Окно работает от обычного пользователя и для каждого изменения спрашивает пароль администратора
+через polkit. Таймер автоматической проверки ставится только для программы из пакета.
 
 Проверить файл можно по `SHA256SUMS.txt` из того же релиза и по подписи сборки GitHub:
 `gh attestation verify <файл> -R Mahiron-hq/ai-dns`.
@@ -107,7 +114,7 @@ AI-сервисами, открытую страницу достаточно о
 
 Окну нужны права администратора, их запрос появляется один раз при запуске.
 
-**Значок возле часов (Windows).** Он появляется при открытии программы и остаётся, когда окно
+**Значок в трее (Windows).** Он появляется при открытии программы и остаётся, когда окно
 закрыто. Цвет точки показывает состояние: зелёная – включён, серая – выключен, красная – что-то
 не так, жёлтая – идёт работа. Щелчок открывает окно, а в меню по правой кнопке можно включить или
 выключить, проверить сайты, остановить начатое, отключить автопроверку и выйти.
@@ -129,7 +136,7 @@ AI-сервисами, открытую страницу достаточно о
 исключённые адреса, закреплённый провайдер, папка логов и перенос настроек из 1.x.
 
 **Автопроверка** выключена, пока вы её не включите, и идёт, только пока AI-DNS включён. В Windows
-проверки делает значок возле часов: после запуска, каждые несколько часов и один раз после
+проверки делает значок в трее: после запуска, каждые несколько часов и один раз после
 выключения VPN. Окна не всплывают, о поломке сообщает уведомление. В Linux работает таймер systemd.
 
 **Фоновая проверка** идёт, пока AI-DNS включён: каждые 15 минут статус сервисов тихо обновляется
@@ -143,13 +150,22 @@ AI-сервисами, открытую страницу достаточно о
 стоят «по возможности»; Microsoft Copilot и Grok не проверяются, пока вы их не включите.
 
 **Командная строка** (`ai-dns` в установленной версии для Windows и в Linux; в переносном архиве
-для Windows – `ai-dns-cli.exe`). Установщик кладёт команду `ai-dns.exe` в подпапку `bin` и
-добавляет её в системный `PATH`, поэтому после установки `ai-dns` работает в любой консоли; при
-удалении запись убирается:
+для Windows – `ai-dns-cli.exe`). Установщик кладёт команду `ai-dns.exe` в подпапку `bin` и, если
+отмечен этот пункт, добавляет её в системный `PATH`, чтобы `ai-dns` работал в любой консоли; при
+удалении запись убирается. Без команды `ai-dns` показывает краткую справку, `ai-dns --help` – все
+команды и параметры:
 
 <div align="center">
 
-<a href="docs/demo-cli-ru.gif"><img src="docs/demo-cli-ru.gif" width="640" alt="Запуск ai-dns enable в консоли"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-windows-ru-dark.gif">
+  <img src="docs/demo-windows-ru-light.gif" width="640" alt="ai-dns enable, check и disable в Windows Terminal">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-linux-ru-dark.gif">
+  <img src="docs/demo-linux-ru-light.gif" width="640" alt="ai-dns enable, check и disable в Linux">
+</picture>
 
 </div>
 
@@ -176,6 +192,10 @@ AI-сервисами, открытую страницу достаточно о
 | «Безопасный DNS» браузеров | политики Chrome, Chromium, Edge, Brave, Firefox | `ai-dns.json` в каталогах политик Chrome, Chromium, Edge, Brave |
 | Записи `hosts` для сервисов | комментируются меткой `# AIDNS-disabled:` | так же |
 | Данные программы | `%ProgramData%\AI-DNS` | `/var/lib/ai-dns`, настройки в `/etc/ai-dns` |
+
+Политики браузеров выключают их «безопасный DNS» для всех сайтов, а не только для AI-сервисов.
+IPv6 в полном режиме выключается на адаптере целиком. Оба пункта показываются в окне
+подтверждения перед изменением.
 
 Всё, кроме данных программы, можно отключить в настройках. Каждое изменение записывается до того,
 как сделано, и подтверждается после. Если запуск прервался, следующий сначала откатывает
@@ -221,6 +241,11 @@ AI-DNS не трогает DNS адаптеров и направляет чер
 выключения AI-DNS надпись пропадает. Политику можно не ставить: «Дополнительно» → «Что программе
 разрешено менять».
 
+**Не заблокируют ли мой аккаунт?** Условия ChatGPT, Claude, Gemini и других сервисов ограничивают
+страны, из которых ими можно пользоваться, и аккаунт может быть ограничен. Проверьте условия
+сервиса перед использованием. AI-DNS не предназначена для доступа к ресурсам, заблокированным по
+закону, и такие ресурсы в список не добавляются.
+
 **Gemini открывается, но пишет «пока недоступен в вашем регионе» (1060).** Сайт Gemini после
 входа в аккаунт проверяет регион сам: снаружи это не проверить и сменой DNS не исправить. Поэтому
 Gemini помечается как «скорее всего работает», а не «работает».
@@ -232,7 +257,7 @@ Gemini помечается как «скорее всего работает»,
 их можно по `SHA256SUMS.txt` и командой `gh attestation verify`.
 
 **Как полностью удалить?** Нажмите «Выключить», затем удалите программу через «Приложения»
-Windows или пакетный менеджер. Удаление само выполняет выключение (если оно не удалось, удаление останавливается), убирает значок, автозапуск, таймер проверки и запись в `PATH` и спрашивает, удалять ли настройки и журналы. Ярлык «Удалить AI-DNS» лежит и в папке установки.
+Windows или пакетный менеджер. Удаление само выполняет выключение (в Windows, если оно не удалось, удаление останавливается; в Linux пакет удаляется, а запись изменений и копия `ai-dns` остаются в `/var/lib/ai-dns`, чтобы закончить откат командой `sudo /var/lib/ai-dns/ai-dns disable`), убирает значок, автозапуск, таймер проверки и запись в `PATH` и спрашивает, сохранить ли настройки и журналы (по умолчанию они сохраняются). Ярлык «Uninstall AI-DNS» лежит и в папке установки.
 
 ### Благодарности
 
@@ -253,7 +278,8 @@ Windows или пакетный менеджер. Удаление само вы
 Нужен Rust stable. `cargo build --release -p ai-dns` собирает `AI-DNS` и `ai-dns-cli`,
 `cargo test --workspace` запускает тесты, `cargo run -p xtask -- dist` собирает файлы релиза
 (в Windows нужен [Inno Setup 6](https://jrsoftware.org/isinfo.php)). В Linux для окна нужны
-`libxkbcommon-dev` и `libwayland-dev`.
+`libxkbcommon-dev` и `libwayland-dev`. Сборка для ARM64 на Windows требует clang из LLVM
+(для `ring`).
 
 ---
 
@@ -270,6 +296,15 @@ programs changed.
 > DNS changes the region a service sees, not your account: a blocked account stays blocked. If
 > your provider resets connections by site name (DPI filtering), DNS cannot help, and AI-DNS says
 > so.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-app-en-dark.gif">
+  <img src="docs/demo-app-en-light.gif" width="370" alt="The AI-DNS window: turning on, settings and turning off">
+</picture>
+
+</div>
 
 ### Contents
 
@@ -298,18 +333,23 @@ programs changed.
   its own and warns about conflicts.
 - DNS interception by the provider is detected, and servers are then checked and used over
   DNS-over-HTTPS.
-- An icon next to the clock (Windows) with quick control and quiet automatic checks.
+- A system tray icon (Windows) with quick control and quiet automatic checks.
 - A window and a command line, in English and Russian.
 
 ### Install
 
 **Windows.** Download `ai-dns-<version>-windows-x64-setup.exe` (or `-arm64-setup.exe` for ARM
 computers) from the [releases page](https://github.com/Mahiron-hq/ai-dns/releases) and run it.
+Setup offers shortcuts, adding the `ai-dns` command to `PATH` (on) and starting with Windows
+(off). Silent install:
+`ai-dns-<version>-windows-x64-setup.exe /SILENT /TASKS="startmenuicon,addtopath,autostart"`.
 Portable: unpack `ai-dns-<version>-windows-x64.zip` and run `AI-DNS.exe`.
 
 **Linux.** Install the `.deb` (Ubuntu, Debian, Mint) or `.rpm` (Fedora) package as usual, for
 example `sudo apt install ./ai-dns-<version>-linux-x64.deb`. Other systems can use the `.tar.gz`
 archive. Start the window with `ai-dns-gui` or from the menu; the command line is `ai-dns`.
+The window runs as your user and asks for the administrator password through polkit for each
+change. The automatic check timer is set up only for the program installed from a package.
 
 Check a file against `SHA256SUMS.txt` from the same release and the GitHub build attestation:
 `gh attestation verify <file> -R Mahiron-hq/ai-dns`.
@@ -326,14 +366,14 @@ itself, and reloading an open page is enough. If it cannot close them, it asks f
 
 The window needs administrator rights and asks for them once, at start.
 
-**The icon next to the clock (Windows).** It appears when the program is opened and stays after
+**The system tray icon (Windows).** It appears when the program is opened and stays after
 the window is closed. The colour of its dot shows the state: green is on, grey is off, red means
 something is wrong, yellow means work in progress. A click opens the window; the right-click menu
 turns AI-DNS on or off, checks the sites, stops a running action, switches automatic checks off
 and quits.
 
 **Quit** in that menu closes the icon and the window and **turns AI-DNS off**: when the program is
-neither next to the clock nor on the taskbar, it does nothing. The "Turn AI-DNS off when quitting"
+neither in the system tray nor on the taskbar, it does nothing. The "Turn AI-DNS off when quitting"
 setting changes that, and then the DNS settings stay. If AI-DNS is on, autostart is off and the
 computer is restarted, AI-DNS is turned off at the next sign-in (installed version only; a copy
 unpacked from the archive cannot do this and says so in the settings).
@@ -364,9 +404,24 @@ Claude are required; GitHub Copilot and Cursor are preferred; Microsoft Copilot 
 checked until you turn them on.
 
 **Command line** (`ai-dns` in the installed Windows version and on Linux; `ai-dns-cli.exe` in the
-portable Windows archive). The installer puts `ai-dns.exe` in its `bin` folder and adds that
-folder to the system `PATH`, so after installation `ai-dns` works in any console, and it removes
-that entry on uninstall:
+portable Windows archive). The installer puts `ai-dns.exe` in its `bin` folder and, when that
+option is ticked, adds the folder to the system `PATH` so `ai-dns` works in any console; uninstall
+removes the entry. Without a command `ai-dns` prints a short help, `ai-dns --help` lists all
+commands and options:
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-windows-en-dark.gif">
+  <img src="docs/demo-windows-en-light.gif" width="640" alt="ai-dns enable, check and disable in Windows Terminal">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-linux-en-dark.gif">
+  <img src="docs/demo-linux-en-light.gif" width="640" alt="ai-dns enable, check and disable on Linux">
+</picture>
+
+</div>
 
 | Command | What it does |
 |---|---|
@@ -391,6 +446,10 @@ Global options: `--language en|ru`, `--non-interactive`. Exit codes: 0 success, 
 | Browser "secure DNS" | Chrome, Chromium, Edge, Brave, Firefox policies | `ai-dns.json` in the Chrome, Chromium, Edge and Brave policy folders |
 | `hosts` entries for the services | commented out with `# AIDNS-disabled:` | the same |
 | Program data | `%ProgramData%\AI-DNS` | `/var/lib/ai-dns`, settings in `/etc/ai-dns` |
+
+The browser policies switch off the browsers' "secure DNS" for every site, not only for the AI
+services. In full mode IPv6 is switched off for the whole adapter. Both are listed in the
+confirmation before anything changes.
 
 Everything except the program data can be switched off in the settings. Each change is recorded
 before it is made and confirmed after. If a run was interrupted, the next one first reverts the
@@ -436,6 +495,11 @@ deleted.
 browser's built-in "secure DNS" off; without it the browser would bypass the system DNS. The note
 disappears after AI-DNS is turned off. The policy is optional: "Advanced" → "What AI-DNS may change".
 
+**Can my account be blocked?** The terms of ChatGPT, Claude, Gemini and other services limit the
+countries they may be used from, and an account can be restricted. Check the terms of a service
+before using it. AI-DNS is not meant for reaching resources blocked by law, and such resources are
+not added to its list.
+
 **Gemini opens but says it is not available in your region yet (1060).** The Gemini site checks
 the region itself after sign-in: this cannot be checked from outside, and a DNS change cannot fix
 it. Gemini is therefore marked as "probably works" rather than "works".
@@ -447,9 +511,9 @@ the browser completely, including its background processes, and then press "Find
 `SHA256SUMS.txt` and `gh attestation verify`.
 
 **How do I remove it completely?** Press "Turn off", then uninstall the program in Windows "Apps"
-or with your package manager. Uninstalling turns AI-DNS off by itself (and stops if that fails), removes the icon,
-autostart, the check timer and the `PATH` entry, and asks whether to delete settings and logs. An "Uninstall AI-DNS"
-shortcut is also in the install folder.
+or with your package manager. Uninstalling turns AI-DNS off by itself (on Windows it stops if that fails; on Linux the package is removed, and the change record and a copy of `ai-dns` stay in `/var/lib/ai-dns` to finish with `sudo /var/lib/ai-dns/ai-dns disable`), removes the icon,
+autostart, the check timer and the `PATH` entry, and asks whether to keep settings and logs (by
+default they stay). An "Uninstall AI-DNS" shortcut is also in the install folder.
 
 ### Thanks
 
@@ -471,13 +535,15 @@ described in [SECURITY.md](SECURITY.md); how to help is in [CONTRIBUTING.md](CON
 Requires stable Rust. `cargo build --release -p ai-dns` builds `AI-DNS` and `ai-dns-cli`,
 `cargo test --workspace` runs the tests, and `cargo run -p xtask -- dist` builds the release files
 (on Windows it needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)). On Linux the window needs
-`libxkbcommon-dev` and `libwayland-dev`.
+`libxkbcommon-dev` and `libwayland-dev`. The Windows ARM64 build needs clang from LLVM (for
+`ring`).
 
 ---
 
 ## License / Лицензия
 
 - Код / Code: [Apache License 2.0](LICENSE)
+- Сторонние компоненты / Third-party components: их лицензии в файле `THIRD-PARTY-NOTICES.txt` рядом с программой и в настройках ("Лицензии сторонних компонентов") / their licenses are in `THIRD-PARTY-NOTICES.txt` next to the program and in the settings ("Third-party licenses")
 
 ---
 

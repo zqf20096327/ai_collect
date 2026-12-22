@@ -28,11 +28,17 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 
 <div align="center">
 
-<img src="./images/feather-wand-agent-demo.gif" alt="Feather Wand Agent Mode building a JMeter load test from one prompt" width="800">
+<img src="./images/feather-wand-agent-demo.gif" alt="Feather Wand opens in JMeter, shows Settings, then switches to Agent view to build and review a five-user shopping flow." width="800">
 
-<sub>Agent Mode builds a 20-user load test with an assertion and a Summary Report from a single prompt (sped up 3x).</sub>
+<sub>In this one-minute demo, Feather Wand turns one prompt into a JMeter plan for five users to browse products, view an item and add it to the cart.</sub>
 
-<img src="./images/Feather-Wand-AI-Agent-JMeter.png" alt="Feather Wand Chat UI" width="700">
+**Docked panel**
+
+<img src="./images/Feather-Wand-AI-Agent-JMeter.png" alt="Feather Wand Agent Mode in JMeter showing a passed smoke test for jmeter.ai with an HTTP 200 assertion and zero errors" width="800">
+
+**Agent view with Peek plan**
+
+<img src="./images/feather-wand-agent-view.png" alt="Feather Wand in Agent view with chat history on the left, a passed smoke test in the center and the live JMeter test plan on the right" width="800">
 
 </div>
 
@@ -77,7 +83,7 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 | 🖥️ **AI CLI Terminal** | Run **Claude Code**, **OpenAI Codex**, **OpenCode**, **Antigravity**, or **Grok CLI** directly in JMeter. This interactive terminal is separate from CLI-backed chat providers. |
 | 🎯 **Extract this** | Highlight a value in a View Results Tree response, right-click and pick **Extract this (Feather Wand)**. Feather Wand builds JSON, CSS selector, regex and boundary extractors, runs each one through JMeter's own extractor code against the real response, and offers only the ones that return exactly that value. Pick one, name the variable and it lands under the sampler that produced the response, optionally replacing later hard-coded copies with `${var}`. Works without an API key. |
 | 📋 **Parameterize this** | Turn hard-coded values in a selected sampler, controller or Thread Group into CSV variables. Preview candidates, edit variable names and apply locally with no API key. |
-| 🧹 **Smart Refactoring** | Right-click in the JSR223 editor to refactor, format, or inject functions with AI. |
+| 🧹 **Smart Refactoring** | Right-click in the [JSR223 editor](./images/Feather-Wand-JSR223-Menu.png) to refactor, format, or inject functions with AI. |
 | 🔍 **Context-Aware Commands** | `@this`, `@testplan`, `@optimize`, `@lint`, `@wrap`, `@load`, `@fix`, `@code`, `@usage`, each tailored to your test plan. |
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
@@ -568,11 +574,7 @@ Agent Mode lets the AI **autonomously edit your live JMeter test plan** through 
 
 > ⚠️ **Supported Agent Mode backends:** API-backed **Anthropic Claude**, **OpenAI**, **Google Gemini**, **DeepSeek**, **Grok**, **OpenRouter**, and **Meta Muse**, plus the **ChatGPT / Codex CLI**, **Claude Code CLI**, and **OpenCode CLI** providers. Ollama and Bedrock currently fall back to plain chat.
 
-<div align="center">
-
-<img src="./images/Feather-Wand-JSR223-Menu.png" alt="Feather Wand Agent Mode" width="500">
-
-</div>
+In [Agent view](./images/feather-wand-agent-view.png), open **Peek plan** to see the HTTP request and its assertion alongside the smoke test result.
 
 ### Enabling Agent Mode
 
@@ -996,11 +998,4 @@ Then ask the client something like *"Open checkout.jmx in JMeter, add a Response
 - **Loopback only.** The server binds `127.0.0.1`, so other machines on your network cannot reach it.
 - **Token required.** Every request needs `Authorization: Bearer <token>`. The token is a random 256-bit value stored in `~/.jmeter-ai/mcp-token` (readable only by you on macOS and Linux). Click **New token** to replace it; clients set up with the old one stop working.
 - **No browser access.** Requests carrying a non-local `Origin` header are refused, so a web page cannot talk to the server even through DNS rebinding.
-- **Destructive tool confirmations.** `delete_element`, `move_element`, `open_plan`, `import_plan_content`, `apply_correlation` and file-writing `parameterize_values` calls wait for you to click **Allow** in JMeter, unless the default agent mode is Full auto. MCP does not use interactive plan review cards or the composer override. Tool annotations tell the client which tools are read-only and which are destructive.
-- **Nothing is saved behind your back.** Edits stay in the open plan until the client calls `save_plan` or you save in JMeter.
-
-### Limits
-
-- The server needs the JMeter GUI to be open; it does not run in non-GUI (`-n`) mode.
-- It uses the MCP Streamable HTTP transport with JSON replies (protocol versions `2025-06-18`, `2025-03-26` and `2024-11-05`). It offers tools only, with no resources, prompts or SSE stream.
-- `get_test_results
+- **Destructive tool confirmations.** `delete_element`, `move_element`, `open_plan`, `import_plan_content`, `apply_correlation` and file-writing `parameterize_values` calls wait for you to click **Allow** in JMeter, unless the default agent mode is Full auto. MCP does not use interactive plan review cards or the composer override. Tool annotations 

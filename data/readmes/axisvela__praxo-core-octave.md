@@ -1,6 +1,6 @@
 # PRAXO-CORE for GNU Octave
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Native Octave Core for the PRAXO-CORE agent framework. This is the independent Octave package root at current source version `0.17.0` (`octave/v0.17.0`). Registry publication follows the Octave Packages release workflow and may lag source. See [CHANGELOG.md](https://github.com/axisvela/praxo-core/blob/main/language/octave/CHANGELOG.md) for path-policy upgrade notes. It shares the implementation in `language/matlab-octave-core/+praxo` with the MATLAB package. It passes all eleven shared vector groups under GNU Octave 11.3.0 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, an OpenTelemetry transport-seam sink, a retriever seam, and synchronous subagent delegation. It does not delegate behavior to Go or another language Core.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Native Octave Core for the PRAXO-CORE agent framework. This is the independent Octave package root at current source version `0.19.0` (`octave/v0.19.0`). Registry publication follows the Octave Packages release workflow and may lag source. See [CHANGELOG.md](https://github.com/axisvela/praxo-core/blob/main/language/octave/CHANGELOG.md) for path-policy upgrade notes. It shares the implementation in `language/matlab-octave-core/+praxo` with the MATLAB package. It passes all eleven shared vector groups under GNU Octave 11.3.0 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, an OpenTelemetry transport-seam sink, a retriever seam, and synchronous subagent delegation. It does not delegate behavior to Go or another language Core.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core` |
 | Registry | [Octave Packages](https://gnu-octave.github.io/packages/praxo-core/) |
 | Install | `pkg install -forge praxo-core` |
-| Current version | `0.17.0` |
+| Current version | `0.19.0` |
 | Registry publication | published |
-| Publication status | published 0.12.0 on Octave Packages; source tag octave/v0.17.0; 0.14.0 package PR #907 open; Octave 11.3.0 verification |
-| Canonical source tag | [`octave/v0.17.0`](https://github.com/axisvela/praxo-core/tree/octave/v0.17.0) |
+| Publication status | published 0.12.0 on Octave Packages; source tag octave/v0.19.0; 0.14.0 package PR #907 open; Octave 11.3.0 verification |
+| Canonical source tag | [`octave/v0.19.0`](https://github.com/axisvela/praxo-core/tree/octave/v0.19.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/octave/ |
@@ -53,7 +53,7 @@ See the [full GNU Octave README](language/octave/README.md) for complete install
 | Gemini model | native | Shared `praxo.gemini_compatible`; `onDelta` reassembles Gemini SSE |
 | MCP client | native (transport seam) | Shared `praxo.mcp_client` implementation |
 | Harmovela sink | native | Shared `praxo.harmovela_sink` |
-| OpenTelemetry sink | native (transport seam) | Shared `praxo.otel_sink`; caller supplies OTLP/HTTP transport |
+| OpenTelemetry sink | native (transport seam) | Shared `praxo.otel_sink` and `praxo.otel_metrics_record_failure`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native (synchronous seam) | Shared `praxo.subagent_run`; no asynchronous manager |
 | Retriever | native | Shared `praxo.document` and `praxo.retrieve_documents` |
 

@@ -1,5 +1,7 @@
 # VAE-CycleGAN Unsupervised Defect Detection
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 This project implements an unsupervised defect detection algorithm based on VAE-CycleGAN for image reconstruction. The algorithm combines the power of Variational Autoencoder (VAE) and CycleGAN to detect defects/anomalies in images without the need for labeled data.
 
 # VAE-CycleGAN 无监督缺陷检测
@@ -294,6 +296,16 @@ Total time cost: 3.981684923171997 seconds.
 ```
 
 ![Effect Demonstration](./resource/effect.png)
+
+## License / 许可证
+
+This project is licensed under the [MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE) (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`, from [the-shop/mitnc](https://github.com/the-shop/mitnc)).
+
+本项目采用 [MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE) 许可证（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`，来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)）。
+
+> Note: The vendored `segment_anything/` directory is third-party code by Meta Platforms, Inc. and affiliates and remains under its upstream Apache-2.0 license.
+>
+> 注：仓库内附带的 `segment_anything/` 目录属于 Meta Platforms, Inc. 及其关联方的第三方代码，仍适用其上游 Apache-2.0 许可证。
 
 ## Star History
 

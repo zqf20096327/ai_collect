@@ -44,6 +44,7 @@ Welcome to the Spice.ai OSS Cookbook—a comprehensive collection of recipes for
 - [xAI Models](./models/xai/README.md) - Use xAI models such as Grok.
 - [DeepSeek Model](./deepseek/README.md) - Use DeepSeek model through Spice.
 - [Filesystem Hosted Model](./models/filesystem/README.md) - Use models hosted directly on filesystems.
+- [Share One Model Between Spice Runtimes](./models/spiceai/README.md) - Serve a model from one Spice runtime and use it from another.
 - [Decisions API](./decisions/README.md) - Ask typed questions about unstructured data with `/v1/decisions`, using TypeSafe Jev and OpenAI GPT-6 Luna.
 - [Language Model Evaluations](./evals/README.md) - Use Spice to evaluate language models. Spice `v1.x` only: the evaluation subsystem was removed in `v2.0`.
 - [LLM as a Judge](./llm-judge/README.md) - Define LLM judge models to evaluate other models. Spice `v1.x` only: the evaluation subsystem was removed in `v2.0`.
@@ -75,6 +76,7 @@ Welcome to the Spice.ai OSS Cookbook—a comprehensive collection of recipes for
 - [MySQL Data Connector](./mysql/connector/README.md)
   - [AWS RDS Aurora (MySQL Compatible)](./mysql/rds-aurora/README.md)
   - [PlanetScale](./mysql/planetscale/README.md)
+- [Azure Blob Storage (ABFS) Data Connector](./abfs/README.md) - Query Parquet files in Azure Blob Storage.
 - [Clickhouse Data Connector](./clickhouse/README.md) - Connect to ClickHouse as a data source.
 - [Databricks Connector](./databricks/README.md) - Delta Lake and Spark Connect.
 - [Delta Lake Connector](./delta-lake/README.md) - Query data from Delta Lake tables.

@@ -6,13 +6,14 @@ The name is a joke, not a promise. Printer runs strategies. It isn't a strategy 
 
 ![22 seconds of the demo dashboard. Three sessions sleep between cycles. In one of the stock trader's cycles, the agent checks economic data, then its portfolio. It asks to buy 5 HD. The risk manager refuses because the order exceeds the session's position limit. The agent buys 4. It reports and chooses when to wake next. While it sleeps, the session page shows its watcher and its long-term memory.](docs/images/printer-demo.gif)
 
-The recording is the demo. After [installing](#quickstart), `uv run printer demo` starts the same dashboard and prints its address, with no broker keys or model sign-in. It runs on made-up sessions, and nothing in it can trade.
+The demo recorded above runs on made-up sessions, and nothing in it can trade. You can [click through a snapshot](https://naton1.github.io/printer/) in your browser or run the same dashboard with `uv run printer demo` after [installing](#quickstart) (no broker keys or model sign-in).
 
-I built Printer to find out how well LLM agents can trade on their own. I've run sessions on my own money for months without approving individual trades. It's the system I run myself, shared as is. It isn't a product, and nothing paid is attached to it.
+I built Printer as a research project to find out how well LLM agents can trade on their own. I've run sessions on my own money for months without approving individual trades. It's the system I run myself. It isn't a product, and nothing paid is attached to it.
 
-**Disclaimer:** Printer can trade real money when configured for live trading. It is provided as is, without warranty of any kind, and nothing it does is financial advice. Use it at your own risk. Read [SECURITY.md](SECURITY.md) before trading live.
+> [!WARNING]
+> Printer trades on paper unless you switch it to live trading. A live agent can lose everything you allocate to it (or more, depending on the positions it opens). It is provided as is, without warranty of any kind, and nothing it does is financial advice. Read [SECURITY.md](SECURITY.md) before trading live.
 
-**Status:** There are no versioned releases yet, and configuration and internals change often. AI coding agents wrote most of Printer's code under my direction (see [How this was built](#how-this-was-built)).
+**Status:** Printer is experimental, and configuration and internals change often. AI coding agents wrote most of Printer's code under my direction (see [How this was built](#how-this-was-built)).
 
 [Quickstart](#quickstart) · [Common questions](#common-questions) · [Documentation](#documentation)
 
@@ -171,6 +172,7 @@ The most commonly used commands:
 | `uv run printer ctl start <strategy>` | Start a strategy |
 | `uv run printer ctl stop <target>` | Stop a session |
 | `uv run printer ctl stop-all` | Stop every session (`--force` kills cycles in flight) |
+| `uv run printer ctl drain` | Wait for the cycles in flight to finish before a restart |
 | `uv run printer ctl resume <target>` | Resume a stopped session, with its history and positions |
 | `uv run printer ctl liquidate <target>` | Cancel a stopped session's open orders and send an order to close each position |
 | `uv run printer ctl wake <target>` | Wake a sleeping session |

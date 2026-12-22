@@ -128,6 +128,7 @@ Traditional vibe coding tools generate **code** you must deploy and maintain. Wo
 - [Understanding Workspace DNA](https://help.taskade.com/en/articles/12578949) — Technical documentation
 - [The Ultimate Guide to Taskade Genesis 2026](https://www.taskade.com/blog/ultimate-guide-taskade-genesis-2026) — A long guide to the product
 - [Taskade Genesis Press Reviews](https://www.taskade.com/blog/genesis-press-reviews) — What reviewers are saying
+- [Taskade Docs](https://docs.taskade.com) — Product guides and API reference, open source at [taskade/docs](https://github.com/taskade/docs).
 
 **Real-World Taskade Genesis Examples:**
 - [Business in a Box with Taskade Genesis](https://www.taskade.com/blog/business-in-a-box-genesis) — Complete business systems from one prompt
@@ -1061,5 +1062,4 @@ High-signal Hacker News threads where practitioners share real-world vibe coding
 |---------|--------|------------------|
 | [What is Vibe Coding?](https://www.taskade.com/blog/what-is-vibe-coding) | Taskade | Workflow, best practices, and examples. |
 | [Vibe Coding Tools 2026](https://www.taskade.com/blog/best-vibe-coding-tools) | Taskade | Seven platforms compared, with live cloneable Taskade Genesis apps. |
-| [Free AI App Builders](https://www.taskade.com/blog/free-ai-app-builders) | Taskade | Compares what the free plan of each AI app builder lets you publish. |
-| [
+| [Free AI App Buil

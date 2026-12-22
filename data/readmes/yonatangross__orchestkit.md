@@ -67,7 +67,7 @@ Measured 2026-09-08 on pi 0.85, Codex CLI and cursor-agent. Details, commands an
 | Host | Skills | Agents | Hooks | Install | Needs |
 |---|---|---|---|---|---|
 | Claude Code | 35 | 30 | 9 | plugin (CLI) | Claude Code 2.1.350 or newer |
-| Cursor | 35 | 30 | not yet (#4004) | plugin (Settings) |  |
+| Cursor | 35 | 30 | not yet (#4004) | plugin (Customize) |  |
 | Codex | 9 | 4 roles | not yet (#4004) | ork-codex pack |  |
 | Devin | 35 | 30 | 6 of 8 | plugin (git) |  |
 | OpenCode | 8 | none | none | skills.sh |  |
@@ -102,7 +102,7 @@ Channels: `ork` is the stable channel, pinned to the latest release. `ork-alpha`
 
 ### Cursor
 
-Settings → Plugins / marketplaces → add `yonatangross/orchestkit` → enable **ork** → **open a new chat**. Same plugin Claude Code installs, not a five-skill fork. See [Install → Cursor](#cursor).
+Open **Customize → Plugins → Browse Marketplace → Add Marketplace → Import from GitHub**. Paste `https://github.com/yonatangross/orchestkit`, choose **User** scope and import. Install **ork** and open a new chat. See [Install → Cursor](#cursor).
 
 ### skills.sh (Cursor, Codex, OpenCode, …)
 
@@ -284,9 +284,9 @@ All skills: `npx skills add yonatangross/orchestkit`. Live install totals stay o
 
 Cursor loads [Agent Plugins](https://agent-plugins.org) and Cursor plugins.
 This repo already ships the Agent Plugins manifest at `plugins/ork/plugin.json`.
-Add the GitHub repo as a Cursor marketplace (Settings → `yonatangross/orchestkit`),
-enable **`ork`**, then **open a new chat**. That is the same plugin Claude Code
-installs, not a five-skill fork.
+Open **Customize → Plugins → Browse Marketplace → Add Marketplace → Import from GitHub**.
+Paste `https://github.com/yonatangross/orchestkit`, choose **User** scope and import.
+Install **ork** and open a new chat.
 
 It also ships rules under the plugin's `rules` key, generated from
 `src/rules/` and `src/shared/rules/`. They are agent-fetched, so a rule costs
@@ -565,9 +565,9 @@ Run `/ork:doctor` to diagnose.
 <details>
 <summary><strong>Claude Code version?</strong></summary>
 
-Requires **≥2.1.350** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
+Requires **≥2.1.350** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, Opus 5.6 from 2.1.354, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
 
-Raising this floor is a breaking change and ships as a major release. See [STABILITY.md](STABILITY.md) for the full contract, and `shared/cc-support.json` for the authoritative window.
+Claude Code ships often, so this floor rises often. A higher floor ships in a minor release, and the release notes name the new minimum. See [STABILITY.md](STABILITY.md) for the full contract, and `shared/cc-support.json` for the authoritative window.
 </details>
 
 <details>
@@ -598,6 +598,23 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!--ork:whats-new-->
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
+
+**[v12.2.1](https://github.com/yonatangross/orchestkit/compare/v12.2.0...v12.2.1)** · 2026-12-21
+
+- **docs-site:** state what each MCP tool does, without orders (#5929) [deploy]
+- **plugin:** use the short listing text (#5930)
+- **skills:** check the dev server without downloading a package (#5927)
+- **scripts:** read the CC contract from SDK types and the pricing page (#5931)
+- a higher Claude Code support floor ships in a minor release (#5926)
+
+**[v12.2.0](https://github.com/yonatangross/orchestkit/compare/v12.1.0...v12.2.0)** · 2026-12-21
+
+- **hooks:** settle PreSkillShellCommand and PostCompact hook contract (#5894)
+- **codex:** build a skills-only directory package (#5907)
+- **conduct:** make lane completion an event and reconcile every run (#5874)
+- **conduct:** read every lane on the host before reporting it (#5897)
+- **conduct:** replace only ended lanes and run every review leg (#5899)
+- …and 20 more (see [CHANGELOG.md](CHANGELOG.md))
 
 **[v12.1.0](https://github.com/yonatangross/orchestkit/compare/v12.0.0...v12.1.0)** · 2026-12-20
 
@@ -644,17 +661,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 **[v10.25.5](https://github.com/yonatangross/orchestkit/compare/v10.25.4...v10.25.5)** · 2026-12-08
 
 - **hooks:** keep hook state out of a nested cwd (#5647)
-
-**[v10.25.4](https://github.com/yonatangross/orchestkit/compare/v10.25.3...v10.25.4)** · 2026-12-08
-
-- **ci:** link playgrounds at a commit sha until /lab/ is live (#5648)
-- **docs:** rewrite relative links in generated skill pages (#5652)
-- **deps:** weekly upstream pin sync (#5645)
-
-**[v10.25.3](https://github.com/yonatangross/orchestkit/compare/v10.25.2...v10.25.3)** · 2026-12-07
-
-- **ci:** File Guard passes new governed files (#5643)
-- **hooks:** stop writing the antipatterns rules file into projects (#5646), closes [#5571](https://github.com/yonatangross/orchestkit/issues/5571)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

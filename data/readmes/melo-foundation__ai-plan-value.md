@@ -30,6 +30,8 @@ Refreshed every 6 hours by GitHub Actions (`.github/workflows/deploy.yml`) and d
 | [GitHub Copilot](https://github.com/features/copilot/plans), [Ollama](https://ollama.com/pricing), [Kilo Pass](https://kilo.ai/pricing) | Credit-based plans; Copilot Fusion levels and the plans that offer them |
 | [ARC Prize](https://arcprize.org/leaderboard) | ARC-AGI-2 scores |
 
+Intelligence Index version: the site's scores stay on Artificial Analysis' v5 (`AA_II_PIN` in [scripts/aa-snapshot.mjs](scripts/aa-snapshot.mjs)). AA moved to v5.1 on 2026-12-18, where scores run about 3 points lower and only some models are rescored so far. A live read on v5.1 is kept apart in `data/aa-api/models-free-next.json.gz` and shown only as its own benchmark, "Intelligence Index v5.1 (new scale)"; Fei2411 and Priors scores on v5.1 are kept out of the site's scores the same way. Move the pin to switch.
+
 Copilot Fusion and Copilot models that Artificial Analysis has not scored on its Intelligence Index (MAI Code) appear only with the Coding Agent score and cost per task, from AA's runs in GitHub's Copilot agents, including runs AA lists as unavailable ([scripts/copilot-fusion.mjs](scripts/copilot-fusion.mjs)).
 
 Grading of every number: [docs/RELIABILITY.md](docs/RELIABILITY.md). Estimated reasoning levels: [docs/EFFORT-ESTIMATES.md](docs/EFFORT-ESTIMATES.md). Claude quota weights: [docs/QUOTA-WEIGHTS.md](docs/QUOTA-WEIGHTS.md).

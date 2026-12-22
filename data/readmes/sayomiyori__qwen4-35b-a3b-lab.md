@@ -12,6 +12,7 @@
   <a href="docs/stages.md"><img src="https://img.shields.io/badge/Log-31%20Stages-3A262B?style=flat-square&labelColor=140F11" alt="31-stage log" /></a>
   <a href="docs/setup.md"><img src="https://img.shields.io/badge/Docs-Setup-3A262B?style=flat-square&labelColor=140F11" alt="Setup" /></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/Index-llms.txt-3A262B?style=flat-square&labelColor=140F11" alt="llms.txt" /></a>
+  <a href="https://github.com/sayomiyori/rtx3090-llm-benchmarks"><img src="https://img.shields.io/badge/Hub-rtx3090--llm--benchmarks-DC2626?style=flat-square&logo=github&logoColor=F4EEEC&labelColor=140F11" alt="rtx3090-llm-benchmarks" /></a>
   <a href="https://github.com/sayomiyori/3x3090-ai-lab"><img src="https://img.shields.io/badge/Host%20Rig-3x3090--ai--lab-3A262B?style=flat-square&logo=github&logoColor=F4EEEC&labelColor=140F11" alt="3x3090-ai-lab" /></a>
 </p>
 
@@ -429,6 +430,39 @@ Three non-obvious traps that cost real debugging time:
 | [`benchmarks/raw/`](benchmarks/raw/README.md) | Raw run artifacts (panel JSONs, `c1json`, `QEngine`/`seppia`/`vLLM` logs) + `runs.csv` |
 | [`logs/`](logs/README.md) | Engine startup logs and bare-metal rig snapshots (`CNS` and BAR1 P2P `OK`) |
 | [`scripts/`](scripts) | Launchers and deterministic SVG dashboard generator (`scripts/make-charts.py`) |
+
+---
+
+## Dec 20–21 Engine Refresh (`seppia v0.8.2`, `QEngine 2.5.0`, `llamAmpere v0.9.1.2`)
+
+Stock clocks (`0 MHz`), raw sanitized logs: [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/).
+
+| Engine / Profile | GPUs | `short_code` | `btree` | `batch 1 / 4 / 8 / 32` (agg) | `realdepth` (~104K) prefill / decode | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| `seppia v0.8.2` (`int8`) | 1× | 475.1 (`474.5` solo) | 386.5 (`True`, 10 cls) | 478.2 / 481.0 / 481.1 / - | **10,407** / 288.1 | Fastest cold 104K prefill |
+| `seppia v0.8.2` (`seal2`) | 1× | 464.2 (`514.3` `low`) | 360.2 (`False`, 10 cls) | 439.2 / 576.1 / **791.9** / - | 9,622 / 263.1 | `@8` `seal2` fix; `low` HE `151/164` (`474.7` wall), agent `9/9, 5.4s` |
+| **`QEngine 2.5.0` (`B`)** | 1× | **680.7** (`697.1` warm) | 613.0 (`False`, 10 cls) | **612.1 / 835.4 / 1,198.2 / 1,655.5** | 8,337 / 259.6 | `0` errors across all batches |
+| `QEngine 2.5.0` (`A-KF`) | 1× | 576.9 (`586.6` warm) | - | 501.7 / - / 1,036.7 / - | - | `0` errors |
+| `QEngine 2.5.0` (`B`, TP2) | 2× | 676.9 (`709.2` warm) | 562.4 (`True`, 10 cls) | 620.1 / - / 1,399.8 / 2,065.5 (`1,849.4` @16) | - | Host-staged fallback: P2P check failed on `[1,2]`, root cause not isolated vs `2.4.0` `[0,1,2]` |
+| `llamAmpere v0.9.1.2` | 1× | 375.5 (`384.4` warm) | 360.8 (`True`, 10 cls) | - | 3,319 / 208.2 | `cuda12` build |
+
+Note: `qe250_tp2_b_realdepth.txt` was empty (0 bytes) and was omitted from the synced logs.
+
+### New Dec 21 Engine: [`qwen4_fast v0.4.1`](https://github.com/chenwainuo/qwen4_fast) (`UD-IQ4_XS` `.q4iq`, `hybrid`, 262K `int8`)
+
+1× RTX 3090 stock (`0 MHz`), single-client run (`GPU1=23513MiB`). Sanitized raw logs: [`results/new-engines-dec21/`](results/new-engines-dec21/).
+
+| Probe | Effort | Result |
+|---|---|---|
+| `short_code` | `off` / `low` | 633.5 (632.9–634.2) / 455.6 (455.3–455.7) tok/s |
+| `btree` | `off` | 466.8 tok/s (`compiles=True`, 10 cls, `ttft=0.09s`, `out=10405`) |
+| `club` T=0.6 / T=0 (`wall_tps`) | `off` | **308.3 / 505.2** \| **299.5 / 510.7** (new 1× Qwen4 records) |
+| `batch 1 / 4 / 8` (1-slot serialized) | `off` | **564.9** / 563.8 / 564.2 tok/s (`0` errors) |
+| `realdepth @104,056` | `off` | 5,096 prefill / 280.8 decode (`20.4s` prefill) |
+| **HumanEval (`max=16384`, `conc=1`)** | `off` | **155/164 (94.5 %) in `50.3s` — `666.5` agg wall / `981.8` mean decode** (`avg_ttft=70.3ms`) |
+| `agent_loop serial` (9 tasks) | `low` | 9/9, 6.0 s/task (`301.8 tok/s`, 68 tool calls, 0.22 repairs, `wall=53.7s`) |
+
+Packed existing `UD-IQ4_XS` shard 1 locally via `tools/pack_gguf_iq.py` into `.q4iq` (v0.4.1 prebuilt rejects raw GGUF).
 
 ---
 

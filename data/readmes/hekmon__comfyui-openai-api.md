@@ -4,7 +4,7 @@
 
 ComfyUI nodes to use language models and vision language models in your workflows, through any OpenAI compatible chat completions API.
 
-- **Any OpenAI compatible server**: local ones (llama.cpp, vLLM, SGLang, Ollama, LM Studio, tabbyAPI, Unsloth Studio...) or cloud providers (OpenAI, OpenRouter...).
+- **Any OpenAI compatible server**: local ones (llama.cpp, vLLM, SGLang, Ollama, LM Studio, tabbyAPI, Unsloth Studio, Basalt, Strata...) or cloud providers (OpenAI, OpenRouter...).
 - **Text and images**: send a batch of images along with the prompt to a vision model.
 - **Conversations**: chain the history from node to node, or carry it across queued runs with the memory nodes to build [looping workflows](#looping-workflows).
 - **Reasoning (thinking) models**: their reasoning is kept in the history and, optionally, sent back to the server on the next turns, for models that reuse their past thinking. It can also be printed in the console.
@@ -54,7 +54,7 @@ Every node name starts with `OpenAI API - `, and they are all in the `OpenAI API
 | [Unload Model](#unload-model) | Asks a local server to unload its model, e.g. to free VRAM |
 
 - **Advanced inputs**: rarely changed settings, marked *advanced* below. With the *Nodes 2.0* display, click *Show advanced inputs* at the bottom of the node to see them; the classic display shows them with the other widgets.
-- **Console messages**: the log messages of this pack (usage stats, reasoning, warnings, HTTP requests...) start with `[openai-api]`, followed by the node name, or by the library name in brackets for the messages of the libraries it uses (e.g. `[openai-api] [httpx] HTTP Request: ...`).
+- **Console messages**: the log messages of this pack (usage stats, reasoning, warnings, HTTP requests...) start with `[openai-api]`, followed by the node name, or by the library name in brackets for the messages of the libraries it uses (e.g. `[openai-api] [httpx2] HTTP Request: ...`).
 
 ### Client
 
@@ -94,7 +94,7 @@ Every node name starts with `OpenAI API - `, and they are all in the `OpenAI API
 - **Force Regen**: ComfyUI caches the node output and only calls the API again when one of its inputs changes. Enable it to get a different answer with the same inputs. If this input is linked to another node, the request is always sent again. Changing any widget (`Show Reasoning` included) also sends a new request.
 - **Usage stats**: the token usage of each request is shown under the node and in the console (see [Prompt cache and usage stats](#prompt-cache-and-usage-stats)).
 - **Empty answers**: if the server returns no text (e.g. a reasoning model that used its whole token budget), the response is an empty string and a warning with the `finish_reason` is logged; when a reasoning came back, the warning suggests raising the max tokens. A refusal, or a response without any choice or message, raises an error.
-- **Cancel**: the ComfyUI `Cancel` button (or `POST /interrupt`) stops a running request at once, instead of waiting for the answer or the client timeout. It also stops the encoding of the input images.
+- **Cancel**: the ComfyUI `Cancel` button (or `POST /interrupt`) stops a running request at once, instead of waiting for the answer or the client timeout. The connection is closed: the server, and any proxy in front of it, must react to that for the generation itself to stop. Cancel also stops the encoding of the input images.
 - **Parallel requests**: Chat Completion nodes that do not depend on each other send their requests at the same time, so the run takes as long as the slowest one instead of the sum. The server must handle concurrent requests for this to help (most local servers queue or batch them, depending on their settings).
 - **No blocking**: the images are encoded outside ComfyUI's event loop, so other nodes keep running meanwhile.
 
@@ -142,6 +142,7 @@ Keeps a history within a number of turns and, optionally, of images: for servers
 - **Each limit works on its own**: above `Max Turns` turns, the oldest turns are dropped. Above `Max Images` images (counted in the kept turns), the oldest images are removed. A history within `Max Turns` never loses a turn because of its images.
 - **Budget**: only the history the node receives is counted, not what the next nodes add in this run. What the node keeps plus what one run adds must fit what the server accepts: e.g. a server limited to 8 images per conversation, with 1 new image per run: `Max Images` 7.
 - **What is kept**: the leading system/developer message, and whole turns: the first kept message after it is always a user message (answers before the first user message are dropped). Only images are removed from the kept turns, never text: a message left without any content gets the text `[image removed]`, so that the conversation stays valid for the server. An empty input (`None`) is passed through as is.
+- **Console report**: each time it runs, the node logs the number of turns and images of the history on one line, before and after when something was cut.
 
 **Keep margins (advanced)**
 
@@ -177,8 +178,8 @@ Asks a local inference server to unload its model, e.g. to free VRAM before an i
 | `Value` | | Any value to unload after, usually the Chat Completion `Response`: the node runs once it is ready |
 | `API Client` | | The same [Client](#client) as your Chat Completion, no change needed |
 | `Server Type` | `ollama` | Your server software (table below). There is no "try every server" mode |
-| `Model` | empty | The model name, as in the Chat Completion. Required for llama.cpp, LM Studio, Ollama and Unsloth Studio; tabbyAPI ignores it and unloads its loaded model |
-| `Timeout` (advanced) | 10 | Duration of the unload request, in seconds. It is never retried and redirects are not followed |
+| `Model` | empty | The model name, as in the Chat Completion. Required for llama.cpp, LM Studio, Ollama, Unsloth Studio and Basalt; tabbyAPI and Strata ignore it and unload their loaded model |
+| `Timeout` (advanced) | 10 | Duration of the unload request, in seconds. Redirects are not followed, and it is not retried, except for up to 2 seconds when Basalt or Strata answers that it is busy |
 | `Fail On Error` (advanced) | off | Stops the workflow when the unload fails. Off, a warning is logged and the value is passed through anyway |
 
 - **Same client**: keep the usual `.../v1` Base URL. Its API key and its connection are reused, and the server root used by the unload routes below is the Base URL without its trailing `/v1`.
@@ -191,10 +192,14 @@ Asks a local inference server to unload its model, e.g. to free VRAM before an i
 | llama.cpp | `POST /models/unload` | yes, unless started with `--no-models-autoload` | router mode only (1) |
 | Unsloth Studio | `POST /models/unload` | only with *Model auto-switch* enabled (2) | version 0.1.907 or later, and a Studio API key (2) |
 | tabbyAPI | `POST /v1/model/unload` | only with inline model loading (3) | an admin key in `OPENAI_API_KEY` |
+| Basalt (sleep) | `POST /sleep` with the model name | yes, wakes in seconds | version 0.8.0 or later, on Linux, with enough free RAM (4) |
+| Basalt (unload) | `POST /v1/unload` | yes, loads from the disk again | its API key in `OPENAI_API_KEY`, if it has one (4) |
+| [Strata](https://github.com/Niko1221/Strata) | `POST /v1/unload` | yes, automatic | its API key in `OPENAI_API_KEY`, if it has one |
 
 1. `llama-server` started without `-m` (with `--models-dir`, `--models-preset` or the cache).
 2. Both under *Settings > API* in Unsloth Studio (*Model auto-switch* is off by default). The key (`sk-unsloth-...`) goes in `OPENAI_API_KEY`; with keyless access, leave `OPENAI_API_KEY` unset.
 3. `inline_model_loading: true` in its `config.yml`, and the Chat Completion model name must match a folder of its `model_dir`. Unload and inline loading both require an admin key.
+4. [Basalt](https://github.com/jesdga95/basalt) can free the VRAM in two ways. *Sleep* keeps the model and its conversations in RAM: the fastest to resume, but this RAM is not available for the image models. *Unload* frees both, for a slower next request. Both use its API key, if it has one. If a sleep or an unload takes longer than 10 seconds, raise `Timeout`.
 
 vLLM (sleep mode) and SGLang (memory release) are not supported: after their unload call, the next request waits or fails until an explicit wake up call, which would break the next generation.
 

@@ -75,6 +75,10 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- Not All Texts Are Equally Hard: Propagating Text-Specific Classification Error with a Frontier-Model Silver Standard [paper](https://arxiv.org/abs/2612.31293) — Classifies 35,550 trade-agreement articles for obligation and the ambition of market-opening commitments. Models article-specific errors with a frontier-model silver standard and propagates them into downstream estimates; this is text annotation, not authoritative treaty interpretation.
+
+- Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy [paper](https://arxiv.org/abs/2612.29724) — Benchmarks graph-based language interfaces on Indian statutory succession and Supreme Court precedent retrieval, including cross-language queries and changes from the IPC to the BNS. Reported recall is scoped to the study's benchmark.
+
 - CWAGraph: Retrieving What Was Never Explicitly Identified in Graph-Based RAG [paper](https://arxiv.org/abs/2612.27273) — Adds scope and exception reasoning to GraphRAG for regulatory QA. The food-safety regulations subset of SetQA contains 231 questions built from 373 regulatory articles; the method scored 64.3 versus 32.3 for the strongest baseline on this subset.
 
 - Hierarchical Encoders Outperform Large Language Models on Speaker and Role Attribution in Court Judgments [paper](https://arxiv.org/abs/2612.26491) — Uses a hierarchical encoder to distinguish speaker and rhetorical role in Indian court judgments for legal RAG. On 200 held-out judgments, corpus-weighted Core-4 F1 was 88.15% versus 83.38% for Claude Sonnet 5.5; this is attribution performance, not end-to-end legal QA.
@@ -568,12 +572,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Sycophants in the Courtroom: Are LLMs Fragile to Juridical Authority and Evolving Legal Standards? [paper](https://papers.cool/arxiv/2608.21409)
 - ContractScrub: A benchmark for final review of legal contracts [paper](https://papers.cool/arxiv/2608.20204)
 - Redakto - The Incognito Tab for LLMs [paper](https://papers.cool/arxiv/2608.18260)
-- Can LLMs Reason in a Legally Meaningful Manner? A Small-scale Study on European Court of Human Rights Cases [paper](https://papers.cool/arxiv/2608.17168)
-- Calibrated Trust, Not Sharper Prediction: An Empirical Test of Uncertainty Fusion [paper](https://papers.cool/arxiv/2608.14617)
-- Gated Against One Model, Open to the Next: Option-Only Solvability in Legal Multiple-Choice Benchmarks [paper](https://papers.cool/arxiv/2608.15428)
-- How Much Do Legal RAG Systems Still Hallucinate? [paper](https://papers.cool/arxiv/2608.14210)
-- Why Do AI Agents Break Rules? How Framing, Context, and Social Signals Shape Compliance [paper](https://papers.cool/arxiv/2608.12323)
-- Is this Citation on Point? [paper](https://papers.cool/arxiv/2608.12571)
-- SoK: From Generation to Consumption of Privacy Documents in Software Systems [paper](https://papers.cool/arxiv/2608.12511)
-- Evaluating Rational Contracting in Natural Language [paper](https://papers.cool/arxiv/2608.10475)
-- Temporal Misgrounding in Legal RAG: A Versioned-Corpus Be
+- Can LLMs Reason in a Legally Meaningful Manner? A Small-scale Study on European Court of Human Rights Cases [paper](https://papers

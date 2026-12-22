@@ -6,7 +6,7 @@
 
 # dsh-data-quality
 
-当前版本 `0.3.40`。
+当前版本 `0.3.41`。
 
 **让模型不再心算数据——一份工作区数据进去，拿回可回查的画像、清洗、核查、schema 契约与报告。**
 
@@ -94,6 +94,15 @@ dsh plugin --profile <name> add dsh-data-quality
    > 先梳理 `holdings.csv`，再按规则清洗：去空白、按 `fund_code` 去重、把 `holding_value` 列的 万/亿 单位归一；最后核查 `fund_code` 唯一且非空。
 
 **卸载**：`dsh plugin --profile web remove dsh-data-quality`（或从 profile patch 删掉该行）。
+
+### 运行时开销与权限速览
+
+| 维度 | 说明 |
+|---|---|
+| 上下文与运行时面 | 注册 4 个确定性工具（`data_profile`/`data_clean`/`data_verify`/`data_report`）+ 可选 `/data-quality` 命令、`data-quality-workflow` 按需技能与 Web 工具卡片；离线 HTML 写盘返回 `reportKey`，不塞入上下文 |
+| 声明权限 | `filesystem:read`、`filesystem:write`、`session:read`、`session:write`、`native-code:none` |
+| 安全与计算边界 | 全链路进程内纯 TypeScript 确定性计算，清洗绝不覆盖源文件；写入优先走 `ctx.fs` 并遵守会话沙箱策略 |
+| 外联与供应链 | 零网络、零凭据、零模型调用、零遥测；零原生 C++ 编译依赖 |
 
 ## 核心能力
 

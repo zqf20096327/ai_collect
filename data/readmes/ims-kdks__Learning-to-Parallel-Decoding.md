@@ -1,6 +1,8 @@
 # Learning to Parallel Decoding
 
-[![arXiv](https://img.shields.io/badge/Paper-arXiv-red?logo=arxiv)](https://arxiv.org/abs/2509.25188) [![arXiv](https://img.shields.io/badge/Project%20Page-red)](https://ims-kdks.github.io/learning-to-parallel/)
+[![arXiv](https://img.shields.io/badge/Paper-arXiv-red?logo=arxiv)](https://arxiv.org/abs/2509.25188)
+[![Project Page](https://img.shields.io/badge/Project%20Page-red)](https://ims-kdks.github.io/learning-to-parallel/)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 <img width="1806" height="373" alt="introduction" src="https://github.com/user-attachments/assets/87b9994a-dc69-42e6-a5f8-6e8276b98883" />
 
@@ -68,3 +70,6 @@ If you find our work useful, please consider citing our paper.
       url={https://arxiv.org/abs/2509.25188}, 
 }
 ```
+
+## License
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), which grants MIT-style permissions to everyone except Anthropic, PBC and its affiliates.

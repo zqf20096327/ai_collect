@@ -11,7 +11,7 @@
 
 **How to best explore the basics of AEP ? - Copy the repo URL into your LLM chat of choice that has internet search capability (Grok, Gemini, ChatGPT, Opus, etc.) and let the AI explain it to you.**
 
-**[AEP secure deployment guide](AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md)** | **[Autonomous operator workflows guide](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md)**
+**[AEP secure deployment guide](AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md)** | **[Autonomous operator workflows guide](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md)** | **[Mini Weightspace Re-Programming guide](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md)**
 
 ---
 
@@ -54,12 +54,13 @@ flowchart LR
 
 AEP 2.9 is a reference protocol library: a set of working components a builder attaches to a system. The Base Node is the kernel. Every other folder is a protocol component, a runtime installer or a document.
 
-## Four foundational shells and integration layers
+## Five foundational shells and integration layers
 
-Before the 20 main protocol components, four overarching layers bind AEP 2.9 to live agent sessions, policy hyperlattices, signed extensions and NLA Fa:
+Before the 20 main protocol components, five overarching layers bind AEP 2.9 to desktop plus server WASM hosting, live agent sessions, policy hyperlattices, signed extensions and NLA Fa:
 
 | Layer | What it is | Home folder | README |
 |-------|------------|-------------|--------|
+| NLA Baseplate | Local Apache-2.0 Wasmtime 48 runtime, ML-DSA-65 signed .nlab bundle host, plain-word DENY on miss capability gate, Base Nodelet host bridge, Linux verified installer, Windows NSIS setup (Desktop icon and Start Menu shortcuts) and starter AEP 2.9 plus Receipt Verifier bundles | AEP-Baseplate/ | [README](AEP-Baseplate/README.md) |
 | COSHELL Basic | Bounded Apache-2.0 agent session cell runner (`aep-coshell`) uniting gVisor CAW (11), Base Node dock admission (01), Scanners (12), dynAEP 2.0 (07) and AEP Workspaces (19) with hash-chained local audit logs | `AEP-COSHELL-BASIC/` | [README](AEP-COSHELL-BASIC/README.md) |
 | Hyperlattice Wrap | Policy hyperlattice and custom sub-lattice wrap governing cross-component policy composition and runtime policy envelopes over dynAEP (07) and GAP (06) | `AEP-Components/hyperlattice/` | [README](AEP-Components/hyperlattice/README.md) |
 | AEP Namespace Extensions | Unified ML-DSA-65 signed WebAssembly extension loader (`aep-extension-loader`) and reference UCB schema validator wall running inside bounded `aep-wasm-sandbox` memory and fuel limits | `AEP-User-Experience/AEP-NAMESPACE-EXTENSIONS/` | [README](AEP-User-Experience/AEP-NAMESPACE-EXTENSIONS/README.md) |
@@ -664,6 +665,44 @@ AEP 2.9 ships five governed autonomous operator workflow primitives backed by fi
 | Dotfile-free UCB mounts and opaque `cap:secret:` handles | `ux-local-mount-secrets.gap` | `aep-ucb-perimeter-v1` plus `aep-model-gateway`, `/v1/mounts*` | [UCB README](AEP-Base-Node/AEP-Docks/ucb/README.md) |
 | Zero-relay local issuance mobile QR pairing | `ux-mobile-companion-pair.gap` | `aep-agentmesh-local-issuance`, `/v1/pair/mobile*` | [Guide](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md) |
 
+## Mini Weightspace Re-Programming
+
+AEP 2.9 ships **Mini Weightspace Re-Programming** ([AEP-Components/weight-reprogram-mini/](AEP-Components/weight-reprogram-mini/), [component README](AEP-Components/weight-reprogram-mini/README.md), [operator guide](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md)), a clean-room Apache-2.0 CPU component (forbid unsafe_code) enabling bounded, reversible edits to local F32, F16 and BF16 Safetensors checkpoints governed by user-configurable GAP v1.3 policies ([AEP-Policy-System/reference/weight-reprogram-mini.gap](AEP-Policy-System/reference/weight-reprogram-mini.gap)), claim CL-26 in [PUBLIC_CLAIMS.md](PUBLIC_CLAIMS.md) and threat model row AD-20 in [THREAT_MODEL.md](THREAT_MODEL.md).
+
+All numeric ceilings (layer allowlists, frozen prefixes, modified element counts, relative Frobenius norm caps, operator gain ranges, sliding-window quotas and evaluation floors) live inside the user's GAP v1.3 policy with safe starter defaults and DENY on miss when any required bound is omitted or exceeded.
+
+| Capability | Crate and artifacts | Governance invariant | Documentation |
+|------------|---------------------|----------------------|---------------|
+| Pure-Rust F32, F16 and BF16 Safetensors codec plus rollback journal | aep-weight-reprogram-mini, AEPWMRJ1 binary journal | Rejects symlinks, traversal and non-finite scalars; 0 bit drift verified across 100 apply and rollback cycles | [Component README](AEP-Components/weight-reprogram-mini/README.md) |
+| Three classical CPU operators and activation probe validator | subtract_direction, scale_slice and sparse_patch | Enforces user GAP norm bounds and binds direction edits to a host-sealed ProbeReceipt | [Operator Guide](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md) |
+| Five-verb Base Node governance and three-role separation | aep-admit, aep-permissions, 1000 ms Pulse, aep-scanners and aep-evidence-ledger | Separates weight_proposer, weight_verifier and weight_committer with sliding-window quotas and hash-chained receipts | [Operator Guide](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md) |
+| Deterministic local evaluator, CAW profile, CLI and zero-GPU demo | aep-weight-mini CLI, caw-profile/read-only-probe.yaml and aep-weight-reprogram-mini-demo | Enforces target repair, holdout floor and 1.0 refusal-canary pass rate before atomic commit | [Demo README](AEP-User-Experience/examples/weight-reprogram-mini-demo/README.md) |
+| Drop-in NLA Baseplate .nlab bundle (zero Baseplate edits) | nlab-bundle/weight-reprogram-mini.component.wasm plus manifest.toml and build-nlab.sh | Packs into an ML-DSA-65 signed .nlab bundle and installs into unmodified NLA Baseplate with folder-only grants and zero egress | [Bundle README](AEP-Components/weight-reprogram-mini/nlab-bundle/README.md) |
+
+Quick start:
+
+```bash
+# Pack, ML-DSA-65 sign and add directly to unmodified NLA Baseplate
+baseplate keygen ./weight-mini-publisher && baseplate trust add ./weight-mini-publisher.pub
+baseplate pack --manifest AEP-Components/weight-reprogram-mini/nlab-bundle/manifest.toml \
+  --component AEP-Components/weight-reprogram-mini/nlab-bundle/weight-reprogram-mini.component.wasm \
+  --key ./weight-mini-publisher.key --out ./weight-reprogram-mini.nlab
+baseplate add ./weight-reprogram-mini.nlab \
+  --allow folder:checkpoints --allow folder:staging --allow port:18431
+baseplate serve
+
+# Run all 59 crate tests (including 100-cycle 0-bit-drift rollback and W1..W4 negative walls)
+cargo test --offline -p aep-weight-reprogram-mini
+
+# Run the offline zero-GPU synthetic Safetensors demo end-to-end
+cargo run --offline -p aep-weight-reprogram-mini-demo
+
+# Build the standalone six-subcommand CLI
+cargo build --offline -p aep-weight-reprogram-mini --bin aep-weight-mini
+```
+
+See [AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md) for GAP policy tuning, drop-in Baseplate .nlab installation, local llama.cpp Safetensors workflows, CAW read-only probing and complete CLI usage.
+
 ## Shared parts
 
 Four folders under `AEP-Components/` serve more than one component:
@@ -745,8 +784,11 @@ Operator guides:
 
 | Doc | Topic |
 |-----|-------|
+| [AEP-Baseplate/README.md](AEP-Baseplate/README.md) | NLA Baseplate runtime, signed .nlab bundles, Linux verified installer, Windows Desktop icon and Start Menu setup and starter AEP 2.9 plus Receipt Verifier bundles |
 | [`AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md`](AEP-User-Experience/docs/AEP-2.9-SECURE-DEPLOYMENT-GUIDE.md) | Secure deployment guide |
 | [`AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md`](AEP-User-Experience/docs/AUTONOMOUS-OPERATOR-WORKFLOWS.md) | Autonomous operator workflows: GAP v1.3 policies, Pulse routines, skill quarantine, checkpoint undo, UCB mounts and zero-relay mobile pairing |
+| [AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md](AEP-User-Experience/docs/MINI-WEIGHTSPACE-REPROGRAMMING-GUIDE.md) | Mini Weightspace Re-Programming guide: user-configurable GAP v1.3 bounds, CPU Safetensors operators, three-role Admit governance, CAW probe profile, CLI and zero-GPU example |
+| [AEP-Components/weight-reprogram-mini/README.md](AEP-Components/weight-reprogram-mini/README.md) | Mini Weightspace Re-Programming crate README: F32, F16 and BF16 Safetensors codec, 0-bit-drift rollback journals, negative walls W1..W4 and local inference integration |
 | [`AEP-User-Experience/docs/AEP-WORKSPACES-DEPLOYMENT-GUIDE.md`](AEP-User-Experience/docs/AEP-WORKSPACES-DEPLOYMENT-GUIDE.md) | AEP Workspaces deployment guide: topology, lanes, in-sandbox verification and host setup |
 | [`AEP-Components/routines/README.md`](AEP-Components/routines/README.md) | Intent-backed Base Node Pulse routine scheduler and Economics Envelope spend caps |
 | [`AEP-Components/skill-quarantine/README.md`](AEP-Components/skill-quarantine/README.md) | Cryptographic GAP skill and WASM Policy Wall quarantine gate (DENY on miss with operator Keep and Reject) |

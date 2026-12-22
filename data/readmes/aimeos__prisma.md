@@ -93,8 +93,11 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 <ul class="method-list">
     <li><a href="#cancel-2">cancel</a><span>: Cancel a pending video job</span></li>
     <li><a href="#describe-2">describe</a><span>: Describe the content of a video</span></li>
+    <li><a href="#erase-1">erase</a><span>: Erase parts of the video</span></li>
     <li><a href="#extend">extend</a><span>: Continue a video according to the prompt</span></li>
     <li><a href="#imagine-1">imagine</a><span>: Generate a video from text and optional media</span></li>
+    <li><a href="#isolate-1">isolate</a><span>: Remove the video background</span></li>
+    <li><a href="#relocate-1">relocate</a><span>: Place the foreground object on a new background</span></li>
     <li><a href="#repaint-1">repaint</a><span>: Repaint a video according to the prompt</span></li>
     <li><a href="#resume-2">resume</a><span>: Continue polling a video job in another process</span></li>
     <li><a href="#uncrop-1">uncrop</a><span>: Extend/outpaint the video frame</span></li>
@@ -113,6 +116,7 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [Azure](https://learn.microsoft.com/en-us/azure/ai-services/)
 - [Bedrock (AWS)](https://docs.aws.amazon.com/bedrock/)
 - [Black Forest Labs](https://docs.bfl.ai/quick_start/introduction)
+- [Bria](https://docs.bria.ai/)
 - [BytePlus ModelArk](https://docs.byteplus.com/en/docs/ModelArk)
 - [Clipdrop](https://clipdrop.co/apis)
 - [Cohere](https://docs.cohere.com/docs/the-cohere-platform)
@@ -141,6 +145,7 @@ Light-weight PHP package for integrating multi-media and text related Large Lang
 - [OpenRouter](https://openrouter.ai/docs/quickstart)
 - [Perplexity](https://docs.perplexity.ai/)
 - [Photoroom](https://docs.photoroom.com/)
+- [PixelDojo](https://pixeldojo.ai/api)
 - [Pixel Router](https://pixelrouter.ai/docs)
 - [Recraft](https://www.recraft.ai/docs/api-reference/getting-started)
 - [Requesty](https://docs.requesty.ai/api-reference/overview)
@@ -207,9 +212,10 @@ Chat Completions (use `ollama`):
 | **Adobe Firefly**     | beta       | beta   | -        | -      | -     | beta    | beta    | -       | -         | beta     | beta    | beta   | beta   | beta    | -         |
 | **Alibaba**           | -          |        | -        | -      | -     | yes     | -       | -       | -         | -        | -       |        | -      | -       | yes       |
 | **API4AI**            | -          |        | -        | -      | -     | -       | -       | beta    | -         | beta     | -       |        | -      | -       | -         |
-| **Azure**             | -          |        | -        | -      | -     | -       | -       | -       | beta      | -        | -       |        | -      | -       | -         |
+| **Azure**             | -          |        | -        | -      | -     | beta    | -       | -       | beta      | -        | beta    |        | -      | -       | -         |
 | **Bedrock**           | -          |        | -        | -      | -     | yes     | yes     | yes     | -         | -        | -       |        | -      | -       | yes       |
 | **Black Forest Labs** | -          | -      | -        | -      | -     | beta    | beta    | -       | -         | -        | beta    | beta   | beta   | -       | -         |
+| **Bria**              | beta       | -      | -        | -      | beta  | beta    | beta    | beta    | -         | beta     | beta    | beta   | beta   | beta    | -         |
 | **Clipdrop**          | yes        |        | -        | yes    | yes   | yes     | -       | yes     | -         | -        | -       |        | yes    | yes     | -         |
 | **Cohere**            | -          |        | -        | -      | -     | -       | -       | -       | -         | -        | -       |        | -      | -       | yes       |
 | **fal**               | beta       | beta   | beta     | beta   | beta  | beta    | beta    | beta    | beta      | beta     | beta    | beta   | beta   | beta    | -         |
@@ -224,6 +230,7 @@ Chat Completions (use `ollama`):
 | **OpenAI**            | -          |        | yes      | -      | -     | yes     | yes     | -       | -         | -        | -       |        | -      | -       | -         |
 | **OpenRouter**        | -          |        | yes      | -      | -     | yes     | -       | -       | yes       | -        | yes     |        | -      | -       | yes       |
 | **Photoroom**         | yes        |        | -        | yes    | -     | yes     | -       | yes     | -         | yes      | yes     |        | -      | beta    | -         |
+| **PixelDojo**         | -          | -      | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **Pixel Router**      | -          | -      | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
 | **Recraft**           | yes        |        | -        | -      | yes   | yes     | yes     | yes     | -         | -        | yes     |        | yes    | yes     | -         |
 | **Replicate**         | -          | beta   | -        | -      | -     | beta    | -       | -       | -         | -        | -       | beta   | -      | -       | -         |
@@ -238,8 +245,8 @@ Chat Completions (use `ollama`):
 | **Alibaba**           | yes   |        | yes        |           | yes       | yes   | -         | yes          | yes            | yes           | yes             |
 | **Anthropic**         | yes   |        | yes        |           | -         | yes   | yes       | yes          | yes            | yes           | yes             |
 | **Azure**             | beta  |        | beta       | beta      | beta      | beta  | -         | beta         |                | beta          | beta            |
-| **Bedrock**           | -     |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | yes             |
-| **Cohere**            | -     |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | -               |
+| **Bedrock**           | yes   |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | yes             |
+| **Cohere**            | yes   |        | yes        |           | yes       | yes   | -         | yes          |                | yes           | -               |
 | **DeepL**             |       |        |            | yes       |           |       |           |              |                |               |                 |
 | **Deepseek**          | yes   |        | yes        |           | -         | yes   | -         | yes          |                | yes           | yes             |
 | **fal**               | beta  |        | beta       | beta      | beta      | beta  | -         | beta         |                | beta          | beta            |
@@ -264,24 +271,26 @@ must accept the mapped token budget or effort level; see [withThinkingBudget](#w
 
 ### Video
 
-|                       | cancel | describe | extend | imagine | repaint | resume | uncrop | upscale |
-| :---                  | :---:  | :---:    | :---:  | :---:   | :---:   | :---:  | :---:  | :---:   |
-| **Alibaba**           | beta   | yes      | beta   | beta    | beta    | beta   | beta   | -       |
-| **Bedrock**           | -      | beta     | -      | beta    | -       | beta   | -      | -       |
-| **BytePlus**          | beta   | beta     | beta   | beta    | beta    | beta   | -      | -       |
-| **fal**               | beta   | beta     | beta   | beta    | beta    | beta   | beta   | beta    |
-| **Google Gemini**     |        | yes      | -      | -       | -       |        | -      | -       |
-| **Google Omni**       |        | -        | -      | beta    | beta    |        | -      | -       |
-| **Hydracept**         | yes    | -        | -      | yes     | -       | yes    | -      | -       |
-| **ImagineArt**        | -      | -        | -      | beta    | -       | beta   | -      | -       |
-| **Kling**             | -      | -        | -      | beta    | beta    | beta   | -      | -       |
-| **Luma**              | -      | -        | -      | beta    | beta    | beta   | beta   | -       |
-| **Meta**              |        | beta     | -      | -       | -       |        | -      | -       |
-| **MiniMax**           | -      | -        | -      | beta    | -       | beta   | -      | -       |
-| **OpenRouter**        | -      | yes      | -      | beta    | -       | beta   | -      | -       |
-| **Pixel Router**      | -      | -        | -      | beta    | -       | beta   | -      | -       |
-| **Runway**            | beta   | -        | -      | beta    | beta    | beta   | -      | beta    |
-| **xAI**               | -      | -        | beta   | beta    | beta    | beta   | -      | -       |
+|                       | cancel | describe | erase | extend | imagine | isolate | relocate | repaint | resume | uncrop | upscale |
+| :---                  | :---:  | :---:    | :---: | :---:  | :---:   | :---:   | :---:    | :---:   | :---:  | :---:  | :---:   |
+| **Alibaba**           | beta   | yes      | -     | beta   | beta    | -       | -        | beta    | beta   | beta   | -       |
+| **Bedrock**           | -      | beta     | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
+| **Bria**              | -      | -        | beta  | -      | -       | beta    | beta     | -       | beta   | -      | beta    |
+| **BytePlus**          | beta   | beta     | -     | beta   | beta    | -       | -        | beta    | beta   | -      | -       |
+| **fal**               | beta   | beta     | -     | beta   | beta    | -       | -        | beta    | beta   | beta   | beta    |
+| **Google Gemini**     |        | yes      | -     | -      | -       | -       | -        | -       |        | -      | -       |
+| **Google Omni**       |        | -        | -     | -      | beta    | -       | -        | beta    |        | -      | -       |
+| **Hydracept**         | yes    | -        | -     | -      | yes     | -       | -        | -       | yes    | -      | -       |
+| **ImagineArt**        | -      | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
+| **Kling**             | -      | -        | -     | -      | beta    | -       | -        | beta    | beta   | -      | -       |
+| **Luma**              | -      | -        | -     | -      | beta    | -       | -        | beta    | beta   | beta   | -       |
+| **Meta**              |        | beta     | -     | -      | -       | -       | -        | -       |        | -      | -       |
+| **MiniMax**           | -      | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
+| **OpenRouter**        | -      | yes      | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
+| **PixelDojo**         | -      | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
+| **Pixel Router**      | -      | -        | -     | -      | beta    | -       | -        | -       | beta   | -      | -       |
+| **Runway**            | beta   | -        | -     | -      | beta    | -       | -        | beta    | beta   | -      | beta    |
+| **xAI**               | -      | -        | -     | beta   | beta    | -       | -        | beta    | beta   | -      | -       |
 
 ## Installation
 
@@ -357,13 +366,20 @@ sends the files alone.
 
 **Azure** uses the regional endpoint `https://{region}.api.cognitive.microsoft.com` of the
 `region` in the configuration (default: `eastus`) for speech and vision. Pass the endpoint of
-your resource as `url` instead if required (for `translate()`, see [translate](#translate)):
+your resource as `url` instead if required (for `translate()`, see [translate](#translate)). The MAI
+image models for `imagine()` and `repaint()` require the `https://<resource>.services.ai.azure.com`
+endpoint of your Foundry resource as `url` and the deployment name by `model()`:
 
 ```php
 Prisma::audio()->using( 'azure', [
     'api_key' => 'xxx',
     'url' => 'https://myres.cognitiveservices.azure.com',
 ] );
+
+Prisma::image()->using( 'azure', [
+    'api_key' => 'xxx',
+    'url' => 'https://myres.services.ai.azure.com',
+] )->model( 'my-mai-deployment' );
 ```
 
 **fal** hosts hundreds of models, so each method uses a default endpoint and `model()` selects
@@ -764,6 +780,7 @@ $base64 = $file->base64(); // file content as base64 data
 $stream = $file->stream(); // file content as readable PHP stream
 $url = $file->url(); // file URL or NULL
 $uri = $file->uri(); // file URL or the content as data URI
+$source = $file->source(); // file URL or the content as base64 data
 $dataUri = $file->dataUri(); // content as "data:<mime>;base64,..." URI
 $mime = $file->mimeType(); // mime type of the file or NULL
 $name = $file->filename(); // file name or NULL, set by as( 'name.png' )
@@ -948,8 +965,8 @@ Most video jobs and some audio and image jobs run asynchronously. Their response
 
 Rate limited polls don't abort waiting unless the `Retry-After` time exceeds the deadline.
 Alibaba, fal, Google Gemini (file processing), Hydracept, Ideogram, ImagineArt and OpenRouter
-stop waiting after 900 seconds by default; Pixel Router after 1800 seconds for images and 5520
-seconds for videos. Set `poll_timeout` in the provider configuration to
+stop waiting after 900 seconds by default; PixelDojo and Pixel Router after 1800 seconds for
+images and 5520 seconds for videos. Set `poll_timeout` in the provider configuration to
 another number of seconds or `0` for no deadline:
 
 ```php
@@ -1276,7 +1293,9 @@ $provider->withToolChoice( Provider::REQUIRED );
 ```
 
 The choice applies to the first tool-loop step. Supported choices vary: Deepseek,
-fal, Meta, OpenRouter, Requesty and Z.AI only send `AUTO`; Groq and xAI omit `NONE`.
+fal, Meta, OpenRouter, Requesty and Z.AI only send `AUTO`; Groq and xAI omit `NONE`. Cohere's
+reasoning models (e.g. the default `command-a-plus-05-2026`) reject `REQUIRED` and `NONE`, so use
+a non-reasoning model like `command-a-03-2025` for them.
 
 **Limiting tool calls:**
 
@@ -1626,6 +1645,7 @@ public function resume( string $jobId ) : FileResponse|TextResponse
 **Supported providers:**
 
 * AudioPod: Only for `demix()`, `denoise()`, `revoice()`, `speak()` and `transcribe()`; the job ID is the status path
+* Bria: The job ID is the Bria request ID
 * fal: Not for `describe()` and `transcribe()`, which return text; the job ID is the response URL of the `queue.fal.run` HTTPS host or the configured API host
 * Hydracept: Only for `compose()`, `speak()` and `synthesize()`; the job ID is the Hydracept job ID
 
@@ -1767,6 +1787,7 @@ public function transcribe( Audio $audio, ?string $lang = null, array $options =
 
 **Provider notes:**
 
+* AudioPod (also demix and denoise), ElevenLabs, Groq, Mistral: `fromUrl()` audio is fetched by the provider, so it sees the URL including signed tokens and can't reach internal hosts
 * Azure: see [Provider settings](#provider-settings) for endpoints
 * Meta: mono 16-bit PCM WAV at 16 or 24 kHz, up to 10 minutes; `$lang` is mapped to the `languageBias` name
 * OpenAI: `gpt-transcribe` returns no timestamped segments; use Groq or OpenRouter (segments), Deepgram (sentences) or ElevenLabs (words) for timestamps
@@ -1822,6 +1843,7 @@ public function background( Image $image, string $prompt, array $options = [] ) 
 **Supported options:**
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/generateObjectCompositeV3Async)
+* [Bria](https://docs.bria.ai/image-editing/editing/background-replace)
 * Clipdrop
 * [fal](https://fal.ai/models/fal-ai/bria/background/replace/api) (any fal endpoint via `model()`)
 * [Ideogram](https://developer.ideogram.ai/v2/api-reference/images/replace-background/ideogram-3)
@@ -1970,6 +1992,7 @@ to remove.
 
 **Supported options:**
 
+* [Bria](https://docs.bria.ai/image-editing/editing/erase)
 * [Clipdrop](https://clipdrop.co/apis/docs/cleanup)
 * [fal](https://fal.ai/models/fal-ai/bria/eraser/api) (any fal endpoint via `model()`)
 * [Ideogram](https://developer.ideogram.ai/v2/api-reference/remove-object/ideogram-1)
@@ -2028,8 +2051,10 @@ Prisma::image()
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/firefly_image_v5_generate_async_v4) ([Image3/4](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/generateImagesV3Async))
 * [Alibaba Qwen/Wan/Z-Image](https://www.alibabacloud.com/help/en/model-studio/qwen-image-api)
+* [Azure MAI Image](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image#request-parameters)
 * [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-diffusion-3-5-large.html)
 * [Black Forest Labs](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1)
+* [Bria Fibo](https://docs.bria.ai/image-generation/generation/image-generate)
 * Clipdrop
 * [fal FLUX.2](https://fal.ai/models/fal-ai/flux-2/api) ([Editing](https://fal.ai/models/fal-ai/flux-2/edit/api), any fal endpoint via `model()`)
 * [Google Gemini](https://ai.google.dev/gemini-api/docs/image-generation#optional_configurations)
@@ -2044,15 +2069,22 @@ Prisma::image()
 * OpenAI GPT image 2.6 (default)
 * OpenRouter
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/create-any-image)
+* [PixelDojo](https://pixeldojo.ai/api)
 * [Pixel Router](https://pixelrouter.ai/docs)
 * [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#generate-image)
 * [Replicate FLUX.2 klein](https://replicate.com/black-forest-labs/flux-2-klein-4b/api) (any Replicate model via `model()`)
 * [xAI Grok Image](https://docs.x.ai/docs/guides/image-generations) ([Multi-image editing](https://docs.x.ai/developers/model-capabilities/images/multi-image-editing))
 * [Z.AI](https://docs.z.ai/api-reference/image/generate-image)
 
+*Note: For the Azure MAI endpoint and deployment, see [Provider settings](#provider-settings) (default model: `MAI-Image-2.7`). Prisma maps `size` to `width` and `height` of at least 768 pixels each and accepts up to five JPEG or PNG reference images.*
+
+*Note: Bria only generates images with `resolution: '4MP'` asynchronously. Prisma maps `size` to the closest supported aspect ratio and accepts one reference image.*
+
 *Note: Bedrock uses Stable Diffusion 3.5 Large in `us-west-2` by default, the only region offering Stability text to image models. A `url` in the configuration replaces it, also for the other Bedrock image methods, which use `us-east-1` otherwise.*
 
 *Note: ImagineArt uses `imagineart-2.0` (`imagineart-2.0-edit` with reference images); other models can be set by `model()`, e.g. `imagineart-1.5-pro` for the `style` option. Prisma maps `size` to `1:1`, `16:9` or `9:16` and passes `aspect_ratio`, `style` and `resolution` unchanged. Reference images must be public HTTPS URLs.*
+
+*Note: PixelDojo uses `p-image` (`p-image-edit` with reference images) unless another model is set by `model()`. Prisma maps `size` to the nearest supported aspect ratio and passes `aspect_ratio`, `seed`, `width` and `height` unchanged. Reference images must be public HTTPS URLs.*
 
 *Note: Pixel Router uses the `auto` model unless another one is set by `model()` and caps each job by the `max_cost` option in USD (default: `0.10`). Prisma maps `size` to `1:1`, `16:9` or `9:16` and passes `aspect_ratio` and `resolution` unchanged. Reference images must be public HTTPS URLs.*
 
@@ -2125,6 +2157,7 @@ to edit.
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/fillImagesV3Async)
 * [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/stable-image-services.html#stable-image-services-8)
 * [Black Forest Labs](https://docs.bfl.ai/api-reference/models/generate-an-image-with-flux1-fill-[pro]-using-an-input-image-and-mask)
+* [Bria](https://docs.bria.ai/image-editing/editing/gen-fill)
 * [fal](https://fal.ai/models/fal-ai/flux-pro/v1/fill/api) (any fal endpoint via `model()`)
 * [Ideogram](https://developer.ideogram.ai/v2/api-reference/inpaint/ideogram-3)
 * [OpenAI Dall-e-2](https://platform.openai.com/docs/guides/image-generation?image-generation-model=dall-e-2#customize-image-output)
@@ -2165,6 +2198,7 @@ public function isolate( Image $image, array $options = [] ) : FileResponse
 
 * [API4AI](https://api4.ai/moving-from-remove-bg-api)
 * [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/stable-image-services.html)
+* [Bria](https://docs.bria.ai/image-editing/editing/background-remove)
 * [Clipdrop](https://clipdrop.co/apis/docs/remove-background)
 * [fal](https://fal.ai/models/fal-ai/birefnet/v2/api) (any fal endpoint via `model()`)
 * [Ideogram](https://developer.ideogram.ai/v2/api-reference/remove-background/ideogram-1)
@@ -2239,6 +2273,7 @@ public function relocate( Image $image, Image $bgimage, array $options = [] ) : 
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/preciseComposite) ([adaptive](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/adaptiveComposite))
 * [API4AI](https://api4.ai/moving-from-remove-bg-api)
+* [Bria](https://docs.bria.ai/image-editing/editing/background-replace) (background guided by the image, not composited)
 * [fal](https://fal.ai/models/fal-ai/bria/background/replace/api) (any fal endpoint via `model()`)
 * [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/static-background)
 
@@ -2274,7 +2309,9 @@ public function repaint( Image $image, string $prompt, array $options = [] ) : F
 **Supported options:**
 
 * [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/firefly_image_v5_generate_async_v4)
+* [Azure MAI Image](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image#run-an-image-to-image-edit)
 * [Black Forest Labs](https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1)
+* [Bria Fibo](https://docs.bria.ai/image-editing/editing/edit-image)
 * [fal](https://fal.ai/models/fal-ai/flux-pro/kontext/api) (any fal endpoint via `model()`)
 * [Google Gemini](https://ai.google.dev/gemini-api/docs/image-generation#optional_configurations)
 * [Ideogram 4.6](https://developer.ideogram.ai/v2/api-reference/images/remix/ideogram-4-6) ([V3 fallback for reference and style options](https://developer.ideogram.ai/v2/api-reference/images/remix/ideogram-3))
@@ -2315,112 +2352,3 @@ public function resume( string $jobId ) : FileResponse
 * Adobe Firefly: The job ID is the status URL and must point to a `firefly-*.adobe.io` HTTPS host or the configured API host
 * Black Forest Labs: The job ID is the polling URL and must be an HTTPS URL of `api.bfl.ai` or a regional host like `api.eu1.bfl.ai`
 * fal: The job ID is the response URL of the `queue.fal.run` HTTPS host or the configured API host
-* Hydracept: The job ID is the Hydracept job ID
-* Ideogram: For `imagine()` with the `async` option, `background()` and `erase()`
-* ImagineArt: The job ID is the ImagineArt generation ID
-* ModelsLab: Only for queued generations; the job ID is the fetch URL of the `modelslab.com` HTTPS host or the configured API host
-* Pixel Router: The job ID is the Pixel Router generation ID
-* Replicate: Only for predictions not finished while the request was open; the job ID is the prediction URL of the `api.replicate.com` HTTPS host or the configured API host
-
-**Example:**
-
-```php
-use Aimeos\Prisma\Prisma;
-
-$image = Prisma::image()
-    ->using( 'ideogram', config( 'services.ideogram' ) )
-    ->ensure( 'resume' )
-    ->imagine( 'A watercolor lighthouse at dusk', [], ['async' => true] );
-
-$jobId = $image->jobId(); // store it or pass it to a queue job
-
-// later, e.g. in the queue job
-$image = Prisma::image()
-    ->using( 'ideogram', config( 'services.ideogram' ) )
-    ->resume( $jobId );
-
-if( $image->ready() ) {
-    $stream = $image->stream();
-}
-```
-
-ModelsLab and Replicate return images directly if they finish fast enough; then `jobId()`
-is NULL. See [Asynchronous jobs](#asynchronous-jobs) for a complete queue job example.
-
-### uncrop
-
-Extend/outpaint the image.
-
-```php
-public function uncrop( Image $image,  int $top, int $right, int $bottom, int $left, array $options = [] ) : FileResponse
-```
-
-* @param **Image** `$image` Input image object
-* @param **int** `$top` Number of pixels to extend to the top
-* @param **int** `$right` Number of pixels to extend to the right
-* @param **int** `$bottom` Number of pixels to extend to the bottom
-* @param **int** `$left` Number of pixels to extend to the left
-* @param **array&#60;string, mixed&#62;** `$options` Provider specific options
-* @return **FileResponse** Response file
-
-**Supported options:**
-
-* [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/expandImagesV3Async)
-* [Black Forest Labs](https://docs.bfl.ai/api-reference/models/expand-an-image-by-adding-pixels-on-any-side)
-* Clipdrop
-* [fal](https://fal.ai/models/fal-ai/bria/expand/api) (any fal endpoint via `model()`)
-* [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#image-outpainting)
-
-**Example:**
-
-```php
-use Aimeos\Prisma\Prisma;
-use Aimeos\Prisma\Files\Image;
-
-$image = Image::fromUrl( 'https://example.com/image.png' );
-
-$fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'] )
-    ->uncrop( $image, 100, 200, 0, 50 );
-
-$image = $fileResponse->binary();
-```
-
-### upscale
-
-Scale up the image.
-
-```php
-public function upscale( Image $image, int $factor, array $options = [] ) : FileResponse
-```
-
-* @param **Image** `$image` Input image object
-* @param **int** `$factor` Upscaling factor between 2 and the maximum value supported by the provider
-* @param **array&#60;string, mixed&#62;** `$options` Provider specific options
-* @return **FileResponse** Response file
-
-**Supported options:**
-
-* [Adobe Firefly](https://developer.adobe.com/firefly-services/docs/firefly-api/api/#operation/preciseUpsamplerV3Async)
-* Clipdrop
-* [fal](https://fal.ai/models/fal-ai/seedvr/upscale/image/api) (any fal endpoint via `model()`)
-* [Ideogram](https://developer.ideogram.ai/v2/api-reference/upscale/auto) (factor 2, 4 or 8)
-* [Photoroom](https://docs.photoroom.com/image-editing-api-plus-plan/preview-ai-upscale)
-* [Recraft](https://www.recraft.ai/docs/api-reference/endpoints#crisp-upscale) ([creative upscale](https://www.recraft.ai/docs/api-reference/endpoints#creative-upscale))
-
-**Example:**
-
-```php
-use Aimeos\Prisma\Prisma;
-use Aimeos\Prisma\Files\Image;
-
-$image = Image::fromUrl( 'https://example.com/image.png' );
-
-$fileResponse = Prisma::image()
-    ->using( '<provider>', ['api_key' => 'xxx'] )
-    ->upscale( $image, 4 );
-
-$image = $fileResponse->binary();
-```
-
-##

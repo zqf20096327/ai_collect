@@ -49,6 +49,25 @@ _Benchmark run with the plain (uncalibrated) models. The shipped model wraps Lin
 
 ---
 
+## 🤗 Pretrained Model
+ 
+Calibrated LinearSVC and its TF-IDF vectorizer. Available on Hugging Face: [hexsyro/complaint-triage-model](https://huggingface.co/hexsyro/complaint-triage-model)
+ 
+```bash
+pip install huggingface_hub
+```
+ 
+```python
+from huggingface_hub import snapshot_download
+ 
+model_dir = snapshot_download("hexsyro/complaint-triage-model")
+print(model_dir)
+```
+ 
+> Scores are optimistic because the same issue strings appear in train and test.
+ 
+See the model card for inputs and usage. Only load `.joblib` files you trust.
+
 ## 📁 Repository Structure
 
 ```

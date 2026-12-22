@@ -6,37 +6,37 @@
 >
 > [按偏好选线路](https://getcheapai.dev/#tool) · [按用量估算 API 费用](https://getcheapai.dev/prices/) · [模型能力详解](https://getcheapai.dev/models/) · [官方订阅价](https://getcheapai.dev/official-prices/)
 
-**按型号查看实测线路** · [Claude Opus 5.5](https://getcheapai.dev/#claude-opus-5-5) · [GPT-6.2 Sol](https://getcheapai.dev/#gpt-6-2-sol) · [GPT-6.3 Astra](https://getcheapai.dev/#gpt-6-3-astra)
+**按型号查看实测线路** · [Claude Opus 5.5](https://getcheapai.dev/#claude-opus-5-5) · [GPT-6.3 Astra](https://getcheapai.dev/#gpt-6-3-astra) · [GPT-6.2 Sol](https://getcheapai.dev/#gpt-6-2-sol)
 
 实测数据来自 **[Folkbench](https://folkbench.com/)** · [降智监控](https://folkbench.com/arena) · [数据安全榜](https://folkbench.com/rankings/data-security)
 
 ## 每日实测推荐
 
-**归档日期 2026-12-20** · 19 个型号 · 28 家中转站
+**归档日期 2026-12-21** · 19 个型号 · 29 家中转站
 
 每个型号列出综合推荐的前 3 家。有实测记录的站点不足 3 家时，只列出已有结果。
 
 | 型号 | 综合推荐 · 可用率 / 稳定性 / 探针一致率 |
 |---|---|
-| [Claude Opus 5.5](https://getcheapai.dev/#claude-opus-5-5) | Modelflare · claude-first-topup (97.90% / 95.11% / 99.0% (208/210) · 2026-12-20 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (97.92% / 82.37% / 33.3% (10/30) · 2026-12-20 UTC)<br>OAIRoute · Claude Official Relay (100.00% / 92.56% / 36.7% (11/30) · 2026-12-20 UTC) |
-| [GPT-6.2 Sol](https://getcheapai.dev/#gpt-6-2-sol) | Modelflare · openai-first-topup (98.08% / 94.34% / 100.0% (90/90) · 2026-12-20 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 84.81% / 53.3% (16/30) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-PLUS｜优选线路 (97.92% / 82.37% / 56.7% (17/30) · 2026-12-20 UTC) |
-| [GPT-6.3 Astra](https://getcheapai.dev/#gpt-6-3-astra) | Modelflare · openai-first-topup (98.61% / 95.78% / 99.4% (179/180) · 2026-12-20 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 89.79% / 63.3% (19/30) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-PLUS｜优选线路 (100.00% / 83.75% / 70.0% (21/30) · 2026-12-20 UTC) |
-| [DeepSeek V4.1 Flash](https://getcheapai.dev/#deepseek-v4-1-flash) | Modelflare · deepseek-stable (99.40% / 96.82% / 100.0% (90/90) · 2026-12-20 UTC)<br>智流 FluxLane · DeepSeek-Direct｜官转专线 (95.83% / 80.22% / 暂无结果)<br>AiCode · 009 DeepSeek 专线 (75.00% / 49.04% / 暂无结果) |
-| [GPT-6.1 Sol](https://getcheapai.dev/#gpt-6-1-sol) | Modelflare · openai-first-topup (98.19% / 95.20% / 99.7% (299/300) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-MAX｜满血专线 (91.67% / 68.79% / 70.0% (21/30) · 2026-12-20 UTC)<br>序点算力 · 满血企业线路 (100.00% / 89.93% / 83.3% (25/30) · 2026-12-20 UTC) |
-| [GPT-6.2 Astra](https://getcheapai.dev/#gpt-6-2-astra) | Modelflare · openai-first-topup (98.33% / 95.59% / 98.7% (148/150) · 2026-12-20 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 84.81% / 46.7% (14/30) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-PLUS｜优选线路 (97.92% / 76.69% / 70.0% (28/40) · 2026-12-20 UTC) |
-| [Claude Fable 5.2](https://getcheapai.dev/#claude-fable-5-2) | Modelflare · claude-award (97.38% / 95.21% / 99.0% (208/210) · 2026-12-20 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (97.92% / 88.51% / 暂无结果)<br>墨云 API · claude-enterprise (100.00% / 78.90% / 暂无结果) |
-| [Claude Sonnet 5.5](https://getcheapai.dev/#claude-sonnet-5-5) | Modelflare · claude-first-topup (97.02% / 93.93% / 99.5% (209/210) · 2026-12-20 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (97.92% / 85.03% / 56.7% (17/30) · 2026-12-20 UTC)<br>小丁AI · CC-MAX (100.00% / 88.95% / 60.0% (18/30) · 2026-12-20 UTC) |
-| [Claude Fable 5.1](https://getcheapai.dev/#claude-fable-5-1) | Modelflare · claude-first-topup (97.04% / 94.02% / 98.3% (118/120) · 2026-12-20 UTC)<br>破晓 · Claude max 满血 (100.00% / 90.82% / 50.0% (10/20) · 2026-12-20 UTC)<br>Cloudbridge · Claude-core (100.00% / 91.89% / 50.0% (10/20) · 2026-12-20 UTC) |
-| [Claude Haiku 5.5](https://getcheapai.dev/#claude-haiku-5-5) | Modelflare · claude-award (97.27% / 94.07% / 99.3% (149/150) · 2026-12-20 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (97.92% / 88.46% / 43.3% (13/30) · 2026-12-20 UTC)<br>星桥 API · CC kiro 福利特惠 (100.00% / 85.76% / 53.3% (16/30) · 2026-12-20 UTC) |
-| [GPT-6.1 Terra](https://getcheapai.dev/#gpt-6-1-terra) | Modelflare · openai-enterprise (100.00% / 96.73% / 100.0% (90/90) · 2026-12-20 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 87.98% / 56.7% (17/30) · 2026-12-20 UTC)<br>CDA · CDA GPT Lite V1 (100.00% / 90.56% / 46.7% (14/30) · 2026-12-20 UTC) |
-| [GPT-5.6 Terra](https://getcheapai.dev/#gpt-5-6-terra) | Modelflare · openai-first-topup (98.66% / 95.64% / 98.0% (147/150) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-MAX｜满血专线 (93.75% / 74.75% / 50.0% (15/30) · 2026-12-20 UTC) |
-| [Claude Opus 5](https://getcheapai.dev/#claude-opus-5) | Modelflare · claude-first-topup (97.46% / 93.84% / 98.0% (147/150) · 2026-12-20 UTC) |
-| [Gemini 4 Argon](https://getcheapai.dev/#gemini-4-argon) | Modelflare · gemini-stable (99.50% / 97.00% / 暂无结果) |
-| [Gemini 4 Carbon](https://getcheapai.dev/#gemini-4-carbon) | Modelflare · gemini-stable (99.39% / 96.48% / 暂无结果) |
-| [Gemini 4 Hydrogen](https://getcheapai.dev/#gemini-4-hydrogen) | Modelflare · gemini-stable (100.00% / 96.65% / 暂无结果) |
-| [GLM 5.3](https://getcheapai.dev/#glm-5-3) | Modelflare · glm-stable (99.48% / 96.98% / 100.0% (90/90) · 2026-12-20 UTC) |
-| [Kimi K3.1 Pro](https://getcheapai.dev/#kimi-k3-1-pro) | Modelflare · kimi-stable (99.15% / 96.00% / 100.0% (90/90) · 2026-12-20 UTC) |
-| [Qwen 3.8 Max](https://getcheapai.dev/#qwen3-8-max) | Modelflare · qwen-stable (99.00% / 96.38% / 100.0% (90/90) · 2026-12-20 UTC) |
+| [Claude Opus 5.5](https://getcheapai.dev/#claude-opus-5-5) | Modelflare · claude-first-topup (97.46% / 95.28% / 98.7% (148/150) · 2026-12-21 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (100.00% / 86.35% / 20.0% (6/30) · 2026-12-21 UTC)<br>Apiporter · Claude\_core (100.00% / 91.59% / 26.7% (8/30) · 2026-12-20 UTC) |
+| [GPT-6.3 Astra](https://getcheapai.dev/#gpt-6-3-astra) | Modelflare · openai-first-topup (98.09% / 95.42% / 99.9% (689/690) · 2026-12-21 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 84.81% / 63.3% (19/30) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-PLUS｜优选线路 (100.00% / 80.09% / 70.0% (21/30) · 2026-12-20 UTC) |
+| [GPT-6.2 Sol](https://getcheapai.dev/#gpt-6-2-sol) | Modelflare · openai-first-topup (98.41% / 95.92% / 98.7% (148/150) · 2026-12-21 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 84.81% / 53.3% (16/30) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-PLUS｜优选线路 (95.74% / 74.90% / 56.7% (17/30) · 2026-12-20 UTC) |
+| [DeepSeek V4.1 Flash](https://getcheapai.dev/#deepseek-v4-1-flash) | Modelflare · deepseek-stable (99.07% / 95.62% / 100.0% (90/90) · 2026-12-21 UTC)<br>智流 FluxLane · DeepSeek-Direct｜官转专线 (97.87% / 82.22% / 暂无结果)<br>AiCode · 009 DeepSeek 专线 (95.83% / 73.48% / 暂无结果) |
+| [GPT-6.1 Sol](https://getcheapai.dev/#gpt-6-1-sol) | Modelflare · openai-first-topup (98.92% / 95.96% / 98.8% (237/240) · 2026-12-21 UTC)<br>智流 FluxLane · GPT-MAX｜满血专线 (93.62% / 77.99% / 80.0% (24/30) · 2026-12-21 UTC)<br>序点算力 · 满血企业线路 (100.00% / 87.90% / 83.3% (25/30) · 2026-12-20 UTC) |
+| [Claude Fable 5.2](https://getcheapai.dev/#claude-fable-5-2) | Modelflare · claude-award (97.65% / 95.25% / 98.3% (118/120) · 2026-12-21 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (100.00% / 90.33% / 暂无结果)<br>墨云 API · claude-enterprise (100.00% / 87.29% / 暂无结果) |
+| [Claude Sonnet 5.5](https://getcheapai.dev/#claude-sonnet-5-5) | Modelflare · claude-first-topup (97.11% / 94.22% / 100.0% (90/90) · 2026-12-21 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (100.00% / 85.81% / 53.3% (16/30) · 2026-12-21 UTC)<br>小丁AI · CC-MAX (97.92% / 88.72% / 60.0% (18/30) · 2026-12-20 UTC) |
+| [GPT-6.2 Astra](https://getcheapai.dev/#gpt-6-2-astra) | Modelflare · openai-first-topup (98.80% / 96.06% / 98.3% (118/120) · 2026-12-21 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 85.78% / 46.7% (14/30) · 2026-12-20 UTC)<br>智流 FluxLane · GPT-PLUS｜优选线路 (100.00% / 84.71% / 70.0% (28/40) · 2026-12-20 UTC) |
+| [Claude Fable 5.1](https://getcheapai.dev/#claude-fable-5-1) | Modelflare · claude-first-topup (98.17% / 95.43% / 100.0% (90/90) · 2026-12-21 UTC)<br>破晓 · Claude max 满血 (100.00% / 91.73% / 50.0% (10/20) · 2026-12-20 UTC)<br>Cloudbridge · Claude-core (100.00% / 89.10% / 50.0% (10/20) · 2026-12-20 UTC) |
+| [Claude Haiku 5.5](https://getcheapai.dev/#claude-haiku-5-5) | Modelflare · claude-award (97.69% / 95.41% / 98.0% (147/150) · 2026-12-21 UTC)<br>智流 FluxLane · Claude-Max｜满血旗舰 (100.00% / 90.98% / 50.0% (20/40) · 2026-12-21 UTC)<br>星桥 API · CC kiro 福利特惠 (100.00% / 87.93% / 53.3% (16/30) · 2026-12-20 UTC) |
+| [GPT-6.1 Terra](https://getcheapai.dev/#gpt-6-1-terra) | Modelflare · openai-enterprise (100.00% / 97.65% / 100.0% (90/90) · 2026-12-21 UTC)<br>AiCode · 018 OpenAI 不降智 (100.00% / 89.92% / 56.7% (17/30) · 2026-12-20 UTC)<br>CDA · CDA GPT Lite V1 (100.00% / 88.60% / 46.7% (14/30) · 2026-12-20 UTC) |
+| [GPT-5.6 Terra](https://getcheapai.dev/#gpt-5-6-terra) | Modelflare · openai-first-topup (97.01% / 93.72% / 98.0% (147/150) · 2026-12-21 UTC)<br>智流 FluxLane · GPT-MAX｜满血专线 (100.00% / 84.54% / 63.3% (19/30) · 2026-12-21 UTC) |
+| [Claude Opus 5](https://getcheapai.dev/#claude-opus-5) | Modelflare · claude-first-topup (98.80% / 95.89% / 98.5% (266/270) · 2026-12-21 UTC) |
+| [Gemini 4 Argon](https://getcheapai.dev/#gemini-4-argon) | Modelflare · gemini-stable (99.45% / 96.81% / 暂无结果) |
+| [Gemini 4 Carbon](https://getcheapai.dev/#gemini-4-carbon) | Modelflare · gemini-stable (99.00% / 95.03% / 暂无结果) |
+| [Gemini 4 Hydrogen](https://getcheapai.dev/#gemini-4-hydrogen) | Modelflare · gemini-stable (99.11% / 95.78% / 暂无结果) |
+| [GLM 5.3](https://getcheapai.dev/#glm-5-3) | Modelflare · glm-stable (100.00% / 96.84% / 100.0% (90/90) · 2026-12-21 UTC) |
+| [Kimi K3.1 Pro](https://getcheapai.dev/#kimi-k3-1-pro) | Modelflare · kimi-stable (99.26% / 96.37% / 100.0% (90/90) · 2026-12-21 UTC) |
+| [Qwen 3.8 Max](https://getcheapai.dev/#qwen3-8-max) | Modelflare · qwen-stable (99.45% / 96.65% / 100.0% (90/90) · 2026-12-21 UTC) |
 
 ## 如何读懂实测数据
 
@@ -62,8 +62,8 @@
 
 数据来自 Folkbench。原榜可能含合作档位和运营加分，部分外链含返佣。
 
-[Folkbench](https://folkbench.com/) · [下载当日公开快照（JSON）](https://folkbench.com/data/v1/daily/2026-12-20.json) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+[Folkbench](https://folkbench.com/) · [下载当日公开快照（JSON）](https://folkbench.com/data/v1/daily/2026-12-21.json) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-`public-ca1e4037697c94b28fd21c14f24dfb22543bb3d687d33b24e8d7879dac99acd2`
+`public-eede3a37868bac4e481bc6f4d221ace3d528703bccb1086b18c49891e38e3932`
 
 [开源使用与每日更新](DEVELOPMENT.md) · [公开数据](snapshot.json) · [代码许可](LICENSE)

@@ -69,6 +69,7 @@ Pre-1.0, no reference implementation yet. First target: coding-agent harnesses.
   <a href="https://speqq.com/"><img src="media/supported-by/speqq.svg" alt="Speqq" height="52"></a>
   <a href="https://egoistmachines.com/"><img src="media/supported-by/egoist-machines.svg" alt="Egoist Machines" height="52"></a>
   <a href="https://www.memoryplugin.com/"><img src="media/supported-by/memoryplugin.svg" alt="MemoryPlugin" height="52"></a>
+  <a href="https://joinquantum.ai/"><img src="media/supported-by/quantum-ai-institute.svg" alt="Quantum AI Institute" height="52"></a>
 </p>
 
 <p align="center"><b>Block</b> · <b>goose</b> · <b>LlamaIndex</b> · <b>Letta</b> · <b>Basic Memory</b></p>
@@ -121,7 +122,6 @@ Latest revision of each. Summaries, superseded revisions and how to add one: [`w
 | Cloudflare example, OMP gateway and memory stores on Workers with Cloudflare Artifacts storage | v0.5 minimal profile | [irvinebroque/omp-cloudflare](https://github.com/irvinebroque/omp-cloudflare) |
 | omp-live, three memory systems and a coding agent kept in sync | OMP interchange records | [ompi.fly.dev](https://ompi.fly.dev) · [source](https://github.com/SrulyRosenblat/ompi-foo-camp/tree/main/omp-live) |
 | Python loader / validator | Letta v0.2 draft | [prototypes/python-loader-validator/](prototypes/python-loader-validator/) |
-| ACP memory server, session index over twelve harnesses | pre-OMP | [prototypes/acp_memory_server/](prototypes/acp_memory_server/) |
 
 ## Repository layout
 

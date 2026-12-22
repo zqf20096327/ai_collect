@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/mascot.png">
-    <img src="art/source/mascot_anim.webp" width="210" alt="The half-elf seer, looking through the lens on her staff">
+    <img src="art/source/mascot_anim.webp" width="210" alt="The mint inspector, peeking through her magnifying glass">
   </picture>
 </p>
 
 <h1 align="center">Codex Routing Detector</h1>
 
 <p align="center">
-  <b>You called <code>gpt-6.2-astra</code>… but who actually answered? 🔮</b><br>
-  <sub>A tiny Windows app whose seer peeks through her lens and tells you the truth.</sub>
+  <b>You called <code>gpt-6.3-astra</code>… but who actually answered? 🔍</b><br>
+  <sub>A tiny Windows app whose inspector peeks through her magnifying glass and tells you the truth.</sub>
 </p>
 
 <p align="center">
@@ -95,8 +95,8 @@ so just don't run checks in a tight loop.
 <details>
 <summary><b>What does a check cost?</b></summary>
 
-Two small requests (Codex's warm-up plus one turn), each about 12–16k input tokens of system
-prompt and a few output tokens. It counts like any other Codex turn. The live monitor adds
+One or two small requests (one turn, plus a warm-up on Codex versions before 0.179), each about
+12–16k input tokens of system prompt and a few output tokens. It counts like any other Codex turn. The live monitor adds
 nothing.
 </details>
 
@@ -133,8 +133,8 @@ checks the plain name and says so under **Details**.
 - **effort**: only the levels the model supports (`ultra` is left out: far too costly for a probe).
 - **repeat**: 1 to 10 runs, to see whether the routing is stable or flickering.
 - **Wire mode**: the same verdict, recorded from outside Codex with mitmproxy (`pip install mitmproxy`).
-- **warm-up / turn**: Codex sends two requests per session; either one answered by another model
-  counts as rerouted.
+- **warm-up / turn**: Codex before 0.179 sends a warm-up request ahead of the turn; either one
+  answered by another model counts as rerouted. Codex 0.179 and later sends the turn alone.
 - **Copy report / Save JSON / Log folder**: the evidence as text, JSON and raw server messages.
 </details>
 
@@ -155,7 +155,7 @@ model couldn't be checked or a usage error.
 
 | Option | Meaning |
 |---|---|
-| `-m/--model MODEL` | model to check (repeatable). Default: `model` in `~/.codex/config.toml`, else `gpt-6.2-astra` |
+| `-m/--model MODEL` | model to check (repeatable). Default: `model` in `~/.codex/config.toml`, else `gpt-6.3-astra` |
 | `--control MODEL` / `--no-control` | control model checked alongside (default `gpt-5.6-sol`). If the control is fine and yours is not, the substitution is specific to your model |
 | `-e/--effort LEVEL` | `model_reasoning_effort` for the probes. Default `low` |
 | `-t/--tier TIER` | `service_tier` override |
@@ -223,11 +223,11 @@ Each prints the served model for the warm-up and for the turn.
 
 ## 💜 Credits
 
-- The half-elf seer was drawn with Codex CLI image generation and brought to life by
+- The mint inspector was drawn with NovelAI Diffusion V5 and brought to life by
   [`tools/make_idle_loop.py`](tools/make_idle_loop.py); see [`art/`](art/README.md).
 - Fonts: NanumSquareRound, JetBrains Mono and Fredoka, under the SIL Open Font License 1.1
   ([notices](docs/FONT-LICENSES.txt)).
 - Building, tests and design notes: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 - [MIT License](LICENSE).
 
-<p align="center"><sub>May your models always be who they say they are. 🔮✨</sub></p>
+<p align="center"><sub>May your models always be who they say they are. 🔍✨</sub></p>

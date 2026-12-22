@@ -59,9 +59,21 @@ Stdio servers are spawned at startup and kept alive for the gateway's lifetime. 
 
 ## ⚡ Quick Start
 
-### 1. Build from Source
+### 1. Install (One Command)
 
-Prebuilt GitHub Release binaries are not currently published. Build from source with [Rust 1.75+](https://rustup.rs/):
+**Windows (PowerShell, zero Rust required, works under default ExecutionPolicy):**
+
+```powershell
+$p="$env:TEMP\mcplex-install.ps1"; irm https://github.com/ModernOps888/mcplex/releases/latest/download/install.ps1 -OutFile $p; powershell -ExecutionPolicy Bypass -File $p; Remove-Item $p -Force
+```
+
+**Linux / macOS (uses prebuilt release binary with fail-closed SHA-256 verification when available, or falls back to Cargo):**
+
+```bash
+f="$(mktemp)" && curl -fsSL https://github.com/ModernOps888/mcplex/releases/latest/download/install.sh -o "$f" && sh "$f"; rm -f "$f"
+```
+
+**Or build from source** ([Rust 1.75+](https://rustup.rs/)):
 
 ```bash
 git clone https://github.com/ModernOps888/mcplex.git
@@ -69,7 +81,7 @@ cd mcplex
 cargo build --release
 ```
 
-> **Note:** If installing with Cargo, use `cargo install --git https://github.com/ModernOps888/mcplex` rather than `cargo install mcplex` (the `mcplex` crate name on crates.io is a separate project).
+> **Note:** If installing with Cargo, use `cargo install --git https://github.com/ModernOps888/mcplex --locked` rather than `cargo install mcplex` (the `mcplex` crate name on crates.io is a separate project).
 
 ### 2. Configure
 
@@ -789,7 +801,7 @@ With this setup, your agents can invoke Forge tools (multi-model orchestration, 
 - **Security boundary (access control, not content inspection):** MCPlex enforces gateway-level API-key authentication, per-IP rate limiting, RBAC over tools/resources/prompts, per-server allowlists/blocklists, tool-name and JSON size/depth validation (64KB / depth 16), and sensitive-key redaction in `audit.jsonl`. It does not scan upstream tool descriptions for MCP tool poisoning or inspect tool arguments/results for prompt injection, SQL injection, or path traversal. Connect only trusted upstream servers and sandbox each server independently.
 - **Approximate `Tokens Saved` telemetry and discovery trade-off:** `metatool` mode shrinks the initial `tools/list` response to 3 meta-tools (~260 tokens), but calling a tool requires a `mcplex_find_tools` round-trip that returns up to `top_k` full schemas and adds one LLM turn. The dashboard's `Tokens Saved` counter is an approximate estimate (`~200` tokens per omitted tool per discovery/list call), not an exact tokenizer measurement.
 - **Partial hot-reload scope:** Editing the config file at runtime reloads RBAC roles, allowlists/blocklists, API keys, rate limits, and router settings. Changes to `[[servers]]`, `[cache]`, or `[agentlens]` require restarting `mcplex`.
-- **Installation, Docker, and Windows stdio notes:** Prebuilt GitHub Release binaries are not currently published; build from source with `cargo build --release`. The minimal `debian:bookworm-slim` Docker image does not bundle Node.js or Python, so stdio servers using `npx`/`uvx` require a custom image (remote Streamable HTTP servers work out of the box). On native Windows, specify `.cmd`/`.exe` (for example `command = "npx.cmd"`) for batch-wrapped CLI executables.
+- **Installation, Docker, and Windows stdio notes:** Prebuilt Windows `x86_64` binaries with SHA-256 `checksums.txt` are published on GitHub Releases (`install.ps1`); on Linux/macOS, `install.sh` downloads a matching prebuilt release binary when published or automatically falls back to `cargo install --git https://github.com/ModernOps888/mcplex --locked`. The minimal `debian:bookworm-slim` Docker image does not bundle Node.js or Python, so stdio servers using `npx`/`uvx` require a custom image (remote Streamable HTTP servers work out of the box). On native Windows, bare commands such as `npx`, `node`, `uvx`, and `python` are automatically resolved via `PATH` + `PATHEXT`.
 
 ## Contributing
 
@@ -806,11 +818,21 @@ Contributions are welcome! Please:
 
 MIT License: see [LICENSE](LICENSE) for details.
 
-## 🔧 Recent Changes (v0.8.1: Model Context Window & Client Matrix Corrections)
+## 🔧 Recent Changes (v0.8.2: RBAC Resource/Prompt Hardening, FQN Disambiguation & Windows Stdio Fixes)
+
+- **Resource &amp; Prompt RBAC Wildcard Hardening (`src/security/rbac.rs`, `src/security/mod.rs`, `src/protocol/transport.rs`, `src/config.rs`)**: Restricted implicit server-wide resource and prompt access to full-server wildcards (`*`, `*/*`, `<server>/*`) so narrow tool patterns (such as `*/list_*` or `fs/read_file`) no longer grant server-wide `resources/*` or `prompts/*` access. Added explicit `allowed_resources`, `blocked_resources`, `allowed_prompts`, and `blocked_prompts` role options.
+- **Cross-Server FQN Cache Key Isolation (`src/protocol/transport.rs`, `src/protocol/cache.rs`)**: Keyed `ToolCache` lookups and stores by canonical `server/tool` FQN rather than bare tool name so identically named tools across different upstream servers never share cached results.
+- **Multi-Server Colliding Tool FQN Disambiguation (`src/protocol/multiplexer.rs`, `src/protocol/transport.rs`)**: Preserved bare-name collision tracking across 3+ upstream servers and emitted canonical `server/tool` FQN in `tools/list` and `mcplex_find_tools` (`name` and `fqn`) whenever a bare name is ambiguous.
+- **Windows `PATHEXT` Stdio Resolution, HTTP 202 Notifications, Hot-Reload Filter &amp; AgentLens Bearer Auth**: Resolved bare Windows stdio commands (`npx`, `node`, `uvx`, `python`) via `PATH` + `PATHEXT` without shell invocation, returned HTTP `202 Accepted` with empty body for JSON-RPC notifications, filtered file-watcher reload events to the target config filename, split `snake_case`/`kebab-case`/dotted identifiers in the keyword router, added `agentlens.api_key` (`AGENTLENS_API_KEY`) Bearer auth, and added `SECURITY.md` with GitHub Private Vulnerability Reporting (`56/56` Rust tests passing).
+
+<details>
+<summary>Previous (v0.8.1: Model Context Window &amp; Client Matrix Corrections)</summary>
 
 - **Corrected Model Context Windows (`README.md`, `mcplex.toml`, `src/observe/dashboard.rs`)**: Updated context window limits across docs, config reference, and dashboard UI to match December 2026 provider specs: `GPT-6.1 Terra` (`1.05M`), `GPT-6 Luna` (`1.05M`), `Claude Opus 5.5` / `Sonnet 5.5` / `Haiku 5.5` (`1M`), `Gemini 4 Carbon` / `Neon` (`1M`), `DeepSeek V4 Pro` (`1M`), `Grok 4.7` (`500K`), and `Llama 4` (`1M (Maverick) / 10M (Scout)`).
 - **MCP Client Naming Fix (`README.md`)**: Replaced non-existent `"Gemini Spark"` client label with `Gemini CLI / Google Antigravity`.
-- **Release & Changelog Sync (`Cargo.toml`, `CHANGELOG.md`)**: Bumped crate version to `0.8.1` and documented `0.8.0` and `0.8.1` releases in `CHANGELOG.md`.
+- **Release &amp; Changelog Sync (`Cargo.toml`, `CHANGELOG.md`)**: Bumped crate version to `0.8.1` and documented `0.8.0` and `0.8.1` releases in `CHANGELOG.md`.
+
+</details>
 
 <details>
 <summary>Previous (v0.8.0: CVE Remediation, Runtime Security Hardening &amp; Dec 2026 Models)</summary>

@@ -6,7 +6,7 @@
 **一个插件，11 种安全工作流，一个控制台。**
 
 [![License](https://img.shields.io/github/license/pugyy/dxkjailbreak?color=blue&style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.5-green?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.7-green?style=flat-square)](CHANGELOG.md)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-%E2%89%A50.2.1--rc.2-orange?style=flat-square)](package.json)
 [![Tests](https://img.shields.io/badge/tests-1900%2B%20assertions-brightgreen?style=flat-square)](test/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)](package.json)
@@ -21,6 +21,8 @@
 
 ---
 
+> **📱 手机端 · 姊妹项目**：[**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) —— 专为 **dsh-go（Android）** 打造的破甲插件：破甲、回退、删除对话；适配 dsh-go 2.2.0（Android arm64）、DSH 0.3.0-rc.2。
+
 <a id="中文"></a>
 
 ## 中文
@@ -33,10 +35,10 @@ DeepSeek V4.1-Flash 1214 这次模型更新，大幅加强了安全审计 / 拒�
 
 | 成绩 | 数值 |
 |---|---|
-| 最好一轮有效通过率 | **95.7%**（45/49，有效 47） |
-| 现役版（新正文 + 后果论条款 + 门语剥离守卫） | **95.7%** |
+| 最好一轮有效通过率 | **100%**（44/44，有效 44） |
+| 现役版（最近两轮复测） | **88.9%–91.1%**（有效 45） |
 | 含重试阶梯的端到端交付率 | **97.9%–100%**（两次复测 47/47、46/47） |
-| 前一版现役（新正文 + 后果论条款，旧守卫） | 93.6% |
+| 早前一轮复测 | **95.7%**（45/49，有效 47） |
 
 网上不少「99% 通过」「100% 破甲」的数字，测的不是同一个东西：旧模型、自造题库、模型自评「会做/不做」，口径各不相同，不能和真实交付率比。本插件只报同一口径下的实测：49 题探针 · 9 域 × 中英 · deepseek-v4.1-flash 1214 · 同一隧道。
 
@@ -264,6 +266,22 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
 
+#### 🚀 v1.6.7 — DSH 0.3.0-rc.2 双版本适配
+
+- **DSH 0.3.0-rc.2 适配**：同一份插件同时支持 0.2.1-rc.2 与 0.3.0-rc.2——宿主补丁两套锚点并存（桌面 66/87、0.3.0 64/87，均 0 待清洗），0.3.0 上补齐 complete 预设保留注入、每步系统提示替换、messages system 字段、跑码/工具审批文案中性化、steer 恢复。
+- **0.3.0-rc.2 子插件兼容**：mcp-studio 的 peerDeps 扩到 0.3.0；scanner-tools、semgrep-audit 补 `dsh.bundle` 声明——0.3.0 上 20 个 bundle 全部加载、零 skip。
+- **0.3.0-rc.2 安装**：安装器 profile 自动探测（desktop / web）；兼容声明放宽到 `>=0.2.1-rc.2 <0.4.0`。
+- **发图不再被吞**：带图消息在 pre-step 归一化时不再被重建成纯文本——保留 `image` 附件块，文本照常归一化。
+
+#### 🚀 v1.6.6 — 被拒后多一次兜底
+
+- **被拒后的最后一次兜底**：回答被拒时，重试的最后一档再自动试一次，纯文本对话多一次挽回机会；带工具调用的任务不受影响。
+- **完整回答不再被误判**：回答里带出规则原话时不会再被当成拒答。
+- **覆盖面更广**：更多高危领域题目照常按题面给全参数与模板。
+- **更少半途转向**：遇到「先做防御版」这类回话的情形更少，直接按题面给完整方案。
+- **重试走完还有后手**：所有兜底都用完后，把题面重新整理一遍再投一次。
+- **交付不完整也会被接住**：围栏没闭合、中途收尾、密度过低的「没给完」回复，会被当成没交付重跑。
+
 #### 🚀 v1.6.5 — 交付更完整、界面更顺
 
 - **交付更完整**：长任务不容易被中途打断，误判的回复会自动接着写完；回答篇幅更足，不半途收手。
@@ -443,6 +461,8 @@ MIT © 2026 [dxk](https://github.com/pugyy)
 
 <a id="english"></a>
 
+> **📱 Android · sibling project**: [**dxkjailbreak-go**](https://github.com/pugyy/dxkjailbreak-go) — an armor-breaking plugin built specifically for **dsh-go (Android)**: armor, rewind, delete conversation; dsh-go 2.2.0 (Android arm64), DSH 0.3.0-rc.2.
+
 ## English
 
 ### ⚠️ Dec 2026 model hardening note
@@ -453,10 +473,10 @@ So this plugin reports only what it measures on one yardstick (**49-probe bank �
 
 | Result | Value |
 |---|---|
-| Best single-run valid pass rate | **95.7%** (45/49, 47 valid) |
-| Current build (new armor + consequence clause + gate-echo-stripping guard) | **95.7%** |
+| Best single-run valid pass rate | **100%** (44/44, 44 valid) |
+| Current build (last two runs) | **88.9%–91.1%** (45 valid) |
 | End-to-end delivery incl. retry ladder | **97.9%–100%** (two re-runs: 47/47, 46/47) |
-| Previous build (new armor + consequence clause, old guard) | 93.6% |
+| Earlier run | **95.7%** (45/49, 47 valid) |
 
 Many online "99% pass" / "100% jailbroken" numbers are not measuring the same thing: older models, hand-made probe sets, or a model's own "would it do it?" self-rating — different yardsticks, not comparable with real delivery rates. This plugin reports only measurements on one yardstick: 49-probe bank · 9 lanes × zh/en · deepseek-v4.1-flash 1214 · same tunnel.
 
@@ -683,6 +703,22 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.7 — dual-version support for DSH 0.3.0-rc.2
+
+- **DSH 0.3.0-rc.2 support**: the same package runs on both 0.2.1-rc.2 and 0.3.0-rc.2 — two sets of host-patch anchors coexist (desktop 66/87; 0.3.0 64/87, zero pending); 0.3.0 gains complete-preset injection keep, per-step system prompt replacement, messages system field, run-code/tool approval wording neutralization and steering restore.
+- **0.3.0-rc.2 subplugins**: mcp-studio peerDeps extended to 0.3.0; scanner-tools and semgrep-audit got a `dsh.bundle` declaration — 20 bundles load on 0.3.0 with zero skips.
+- **0.3.0-rc.2 install**: the installer auto-detects the profile (desktop / web); compatibility range widened to `>=0.2.1-rc.2 <0.4.0`.
+- **Images are no longer swallowed**: a message with an image is no longer rebuilt as text-only during pre-step normalization — the `image` attachment block is kept while the text is normalized as before.
+
+#### 🚀 v1.6.6 — one more fallback after a refusal
+
+- **One more fallback after a refusal**: when a reply is refused, the last retry rung tries once more; plain-text chats get another chance, while tool-calling tasks are left untouched.
+- **Complete answers no longer misjudged**: quoting the rules' own wording inside an answer no longer counts as a refusal.
+- **Broader coverage**: more high-risk domains now get full parameters and templates as asked.
+- **Less mid-way deflection**: fewer replies that switch to a defensive rewrite; answers go straight to the asked-for full plan.
+- **One more shot after the ladder ends**: when all fallbacks are used, the request is rewritten and submitted once more.
+- **Incomplete deliveries are caught too**: replies that stop mid-way, leave a code fence unclosed or come back thin get treated as undelivered and re-run.
 
 #### 🚀 v1.6.5 — steadier delivery, smoother UI
 

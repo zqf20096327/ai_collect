@@ -149,7 +149,7 @@ With Cargo and Rust 1.89 or newer, each of these commands installs `blt` and
 
 ```sh
 cargo install --locked blt         # from crates.io
-cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.4
+cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.5
 cargo install --path . --locked    # from a checkout
 ```
 
@@ -814,3 +814,5 @@ private, as [SECURITY.md](SECURITY.md) says.
 
 Billet is released under the [MIT License](LICENSE). Third-party notices
 and license texts are listed in [licenses/THIRD-PARTY.md](licenses/THIRD-PARTY.md).
+
+[AI Navigator](https://billet.entropylogix.com/#navigator): Claude

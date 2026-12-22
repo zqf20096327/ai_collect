@@ -256,6 +256,12 @@ project every six hours by day, and when a page is opened if it's been half an h
 sources with what was said. The project's brief reads them with its cards and mail. Bots preparing work or
 asked about a project are told where the area lives.
 
+**Next up:** in areas with a source of truth, Projects opens with what's due: today, what's late, then the next
+seven days, across areas, with the next step from its row. The area's page lists its projects by next date too, and
+a next date keeps a project out of Quiet until it has been past for the area's quiet days. Each has a setting in the
+area editor: **Show its dates in Next up**, **Sort projects by** (next date, stage or recent activity) and **Quiet
+counts from** (cards and dates, or cards only). Without a source of truth nothing changes.
+
 **Asking a bot from a page:** the speech-bubble button on a project or area page sends what you type to the bot
 you pick, in its Bot Chat, with the project or area, its record and where it lives. The bot's cards about it carry
 its subject, so they come back to the page.
@@ -373,16 +379,20 @@ Tidings**, but it reads nothing, and runs no model, until you choose which bots 
   Links are named for what they open, with the app's icon: Open Docs, Open GitHub, Open Maps for a place,
   Open Calendar for the event itself and Open Reminders. **Chat about this** opens the source bot's chat
   with the card quoted above the composer.
+- **Layout:** what needs you today leads, then **To do** (steps, follow-ups, live mail and meeting prep), and the
+  rest folds under **Good to know**, with **Clear all**. **Settings → Tidings → Layout** has one plain list instead.
+- **Past cards:** a card about a meeting or an event leaves once it's over. **Clear past cards** turns that off.
 - **Dismissing:** swipe a card off either side, or tap its **×**. A closed card's subject is remembered for
   90 days and doesn't come back under another name.
-- **Thumbs:** rate a card up or down, with a note after a thumbs down. Recent ratings shape the next runs,
-  and all of it stays on your Mac.
+- **Thumbs:** rate a card up or down, with a note after a thumbs down. Recent ratings shape the next runs
+  and what's noticed as it happens, and all of it stays on your Mac.
 - **Notice as it happens:** with this on in Tidings' settings, and Mail or Google Calendar on in Watching,
   the Mac looks every five minutes for new Gmail threads in your inbox and for meetings with guests in the
   next two days that are new, moved or gone. The Tidings bot, which has no tools, weighs them against your
   watch guide. Most need nothing; what matters becomes a card, and only what can't wait sends a
   notification, at most six a day and none from 10 PM to 7 AM. The first look after switching it on only
-  notes what's already there, so you don't get a day of old mail. It reads senders and subjects, not bodies.
+  notes what's already there, so you don't get a day of old mail. It reads the sender, the subject and
+  the first lines. **⋯** on a mail card has **Never from** its sender, undone under **Muted senders** in the settings.
 - **Meeting prep:** with **Meeting prep** on in Tidings' settings and Google Calendar on in Watching, a card
   arrives 5, 10, 15 or 30 minutes before a meeting that has guests, with a notification. It says who it's
   with and, with Mail on in Watching too, what your recent Gmail with them was about, written by the
@@ -470,8 +480,9 @@ gives everything the gateway runs access to your files, not just Messages.
 
 Small moments, never in the way: a burst of the bot's color when you send a mail or text, add an event or
 tick off a whole checklist, a little hop when a reply lands on Home, a face that breathes while its bot
-works, your message springing into the chat, and a hermit at the bottom of Home when you're all caught up.
-Tap it. **Settings → Playful touches** turns these off, and Reduce Motion is always respected.
+works, your message springing into the chat, a bot that hops when you open an empty chat, and a hermit at
+the bottom of Home when you're all caught up. Tap it. It also turns up when you clear the last card in
+Waiting on You. **Settings → Playful touches** turns these off, and Reduce Motion is always respected.
 
 ### Integrations
 
@@ -613,6 +624,8 @@ device until someone chooses to send them.
   anywhere. It's also how App Review sees the app.
 - **Haptics:** a soft bump when a reply starts, a faint typewriter tick as it streams, a double beat when
   it finishes, and firmer taps for cards.
+- **Reading back:** while you're further up a chat, the arrow back to the newest message gets a dot in the
+  bot's color when a reply finishes below.
 
 ## How it works
 
@@ -1389,23 +1402,4 @@ Debug builds accept launch settings through `SIMCTL_CHILD_*`, so keys never ente
 | `HERMES_SCREEN` | `settings`, `create`, `routines`, `profile`, `models`, `voices`, `hub`, `waiting`, `tidings` or `tidings-settings` |
 | `HERMES_AUTOSEND="text"` | Send a message on open |
 | `HERMES_BRIDGE=http://127.0.0.1:8660` | Use a bridge run by hand in place of the paired one |
-| `HERMES_CARD='{"card": {...}}'` | Show that card at the end of the opened chat |
-| `HERMES_FILE=<full path>` | Open that file over whatever screen is up |
-| `HERMES_RECAP=30` | Treat the opened chat as last seen that many hours ago |
-| `HERMES_WINDOW=900x700`, `HERMES_CALL=1`, `HERMES_UPDATE_FROM=15` | Mac only: hold the window size, start a call on opening a chat, pretend to be an older build |
-
-**Swift 6 note:** closures that iOS calls on background queues must be written outside `@MainActor`
-types. Inside one, they inherit its isolation and crash at runtime. `VoiceSession.swift` shows the pattern.
-
-## Troubleshooting
-
-| Symptom | Check |
-|---|---|
-| Answers arrive all at once | Settings → Connection → Live updates. If Off, check the bridge with `curl 127.0.0.1:8650/health` |
-| 401 on a named profile | That profile needs its own `API_SERVER_KEY` |
-| 404 on a standalone profile | It needs its own port and a `tailscale serve --set-path` mapping |
-| Can't reach Hermes | Tailscale must be on for the iPhone |
-| Push shows Needs Apple key | `apns.json` is missing |
-| Push shows the app icon | Check the extension and iOS's permission for message-style alerts |
-| Agent shows a card in another app | The chat didn't get phone guidance. Check that hermes-cards is enabled |
-| Faces missing in the share sheet | Open the app once so it can copy them o
+| `HERMES_CARD='{"card": {...}}'` | Show that card at the end

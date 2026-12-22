@@ -1,60 +1,62 @@
 # OpenKombai
 
-> **Free, Local, Open Source AI Frontend Generator.** (Alternative to Kombai)
+![OpenKombai banner with a folded K between a web page and a code editor](docs/assets/openkombai.png)
 
-OpenKombai is an open-source tool that turns **Screenshots** and **Design Files** into production-ready **React + Tailwind CSS** code using *local* AI models. No API keys required. No cloud costs. 100% Private.
+OpenKombai is a free, source-available desktop app that helps you write code and build web pages with AI. Open a project folder to ask questions about your code, or turn a sketch, screenshot, or Figma frame into an HTML page.
 
-## 🚀 Features
+**[Want to contribute? Start with the contributor guide.](docs/contributors/README.md)**
 
-- **Zero Cost**: Built on top of local LLMs (Llama 3.2 Vision, Qwen 2.5 Coder) via Ollama.
-- **Private & Secure**: Your designs never leave your machine.
-- **Framework Support**: Generates React + Tailwind CSS + Lucide Icons.
-- **Studio UI**: A simple React-based interface to drag-and-drop screenshots and preview code.
+Find a first task, learn where the code lives, and see how to test your changes.
 
-## 🛠️ Tech Stack
+## Run OpenKombai
 
-- **Backend**: Python (FastAPI) + Pillow + Ollama
-- **Frontend**: React + Vite + Shadcn UI
-- **AI Engine**: [Ollama](https://ollama.com/) (Must be installed separately)
+Install [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 22.12 or newer with npm. We recommend Node.js 24.
 
-## 📦 Getting Started
+Open a terminal and run these commands.
 
-### Prerequisites
+```sh
+git clone https://github.com/gojodennis/OpenKombai.git
+cd OpenKombai
+npm install
+npm start
+```
 
-1.  **Install Ollama**: [Download here](https://ollama.com/)
-2.  **Pull Models**:
-    ```bash
-    ollama run llama3.2-vision
-    ollama run qwen2.5-coder
-    ```
-3.  **Python 3.10+** and **Node.js 18+**
+The first launch builds the app and opens a desktop window.
 
-### Installation
+## Choose an AI model
 
-1.  **Clone the repo**
-    ```bash
-    git clone https://github.com/yourusername/open-kombai.git
-    cd open-kombai
-    ```
+You only need one of these options.
 
-2.  **Start Backend**
-    ```bash
-    cd backend
-    pip install -r requirements.txt
-    fastapi dev main.py
-    ```
+- **On your computer** — Install [Ollama](https://ollama.com/), start it, and run `ollama pull qwen2.5-coder:7b` in a terminal. In **Settings → Models**, click **Refresh catalog**. Once the model is downloaded, you can chat offline without an API key.
+- **With an API key** — In **Settings → Models**, add Anthropic or an OpenAI-compatible service. The service may charge for use.
+- **With a command-line tool** — If you already use Claude Code or Codex, select it from the model list in Chat.
 
-3.  **Start Frontend**
-    ```bash
-    cd frontend
-    npm install
-    npm run dev
-    ```
+## Try your first project
 
-## 🤝 Contributing
+1. Click **Open** in the sidebar and choose a folder you trust.
+2. Go to **Chat** and pick a model at the top of the window.
+3. Ask “Where does this app start? Explain the main files without changing them.”
 
-We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests.
+OpenKombai’s built-in tools can edit files and run commands by default. To block those actions, turn off **Auto-approve mutating tools** in **Settings → General** and save your preferences.
 
-## 📄 License
+## Build a page
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Open **Design** and try this prompt.
+
+> Build a page for a neighborhood library. Show today’s opening hours, a book search box, and three upcoming events.
+
+Click **Generate screen** to see the result. Use **Audit** to check for common problems, then **Export HTML** to save the page. For a screenshot, choose a model that can read images. Figma import needs a Figma access token.
+
+## More things to try
+
+- **Browser** — Open a page, inspect its HTML, or send a screenshot to Chat.
+- **Schedule** — Run a task at regular intervals while the app is open. Each run starts a new chat.
+- **Settings → Project** — Add notes and instructions for the AI to use in this project.
+
+[Set up the browser extension, connect other AI tools, or find your saved files](docs/setup.md).
+
+## Where your work goes
+
+OpenKombai saves chats, designs, and settings in `~/.openkombai` on your computer. Project notes live in the project’s own `.openkombai` folder. A remote model can receive your prompt, attachments, and code the AI reads. Keep API keys and private files out of shared chats and bug reports.
+
+OpenKombai is an independent project under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). It is not affiliated with Kombai.

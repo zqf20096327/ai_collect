@@ -2,12 +2,27 @@
 
 ### Train your own AI model on your laptop
 
-Show a small open model some example chats and it learns to answer your way. You
+Show a small open model examples of your work and it learns to do it your way. You
 need no cloud GPU and no API key. Your data stays on your machine.
 
 ```
 brew install ambujone/tap/frugl
+frugl app
 ```
+
+No Homebrew? See [other ways to install](docs/guide.md#install).
+
+**Start from a spreadsheet.** `frugl app` opens a page on your computer. Give it a CSV
+file with a question and the right answer in each row, train with a few clicks and see
+the answers before and after. In our run a small model sorted 0 of 31 new requests
+right before and 26 after. The download and the training took 8 minutes on 8 processor
+cores. [Watch that run](https://ambujone.github.io/frugl/app.html).
+
+You pay nothing for a call. On 187 real receipts a tiny AI on a laptop got 154 fully
+right and Claude Opus got 169. For a million receipts Claude Opus costs about $9,000 at
+list price without discounts. [See the receipts](https://ambujone.github.io/frugl/receipts.html).
+
+It can also learn a style:
 
 **"Where should I go on holiday?"**
 
@@ -22,11 +37,105 @@ brew install ambujone/tap/frugl
 
 *A recording on an M4 MacBook Air with the training at 20x speed. This run trained in 45 seconds.*
 
-**[Make this model in 5 minutes](#try-it-in-5-minutes)** on your computer or
+**[Pick a quickstart](#quickstarts)** or
 **[build your own AI in your browser](https://ambujone.github.io/frugl/teach.html)**
 with no login and no install.
-[Watch a recording of the page of `frugl app`](https://ambujone.github.io/frugl/app.html),
-where you train a model with a few clicks.
+
+## Quickstarts
+
+**An AI for your work that you own and that costs nothing for each call.** Pick what
+you want to make first. Install frugl once on a Mac with Apple silicon or on Linux
+x86_64. For Windows see [other ways to install](docs/guide.md#install).
+
+```
+brew install ambujone/tap/frugl
+```
+
+### Train an AI on your spreadsheet
+
+**0 of 31 new requests right before and 26 after 8 minutes** in our run.
+Your CSV file needs a question and the right answer in each row. The page that opens
+does the rest:
+
+```
+frugl app
+```
+
+You see the answers before and after the training and then you talk to your AI.
+
+### Make an AI from nothing in 40 seconds
+
+It learns your questions and answers on your computer and there is no model to
+download. That is the time on a MacBook Air:
+
+```
+cp -R "$(brew --prefix)/share/frugl/examples/questions" my-ai && cd my-ai
+frugl train questions.frugl --save my.ck
+echo "Capital of Peru?" | frugl chat questions.frugl --load my.ck
+```
+
+```
+lima
+```
+
+Write your own lines in `questions.txt` and train again. It knows only what is in that
+file. [The guide](docs/from-questions-to-chat.md) shows how.
+
+### Teach a small open model your work
+
+**Receipts: 2 of 187 right before and 131 after 25 minutes on a free GPU.**
+Show it example chats and it learns to answer like them. [Do it in 5
+minutes](#try-it-in-5-minutes) on your computer or run a [free notebook](#free-notebooks)
+for receipts, support chats, SQL or a home assistant.
+
+Do you have a test and no examples? frugl can [train toward a higher
+score](docs/guide.md#training-with-a-reward-grpo) with your own test or a
+[ready-made one](examples/checkers) for code, JSON or SQL.
+
+### Stop paying for each call
+
+**$0 for a million receipts with your own AI and about $9,000 with Claude Opus.** Your
+data stays with you. [See the test](https://ambujone.github.io/frugl/receipts.html).
+This runs a small model on your computer behind OpenAI's API. The first run downloads
+269 MB:
+
+```
+frugl serve HuggingFaceTB/SmolLM2-135M-Instruct
+```
+
+```python
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="any")
+```
+
+To serve a model that you trained [give its files](docs/guide.md#serving). You can also
+[run it in Ollama](docs/guide.md#use-your-model-in-ollama).
+
+### See if a model fits before you train it
+
+This needs no download of the model:
+
+```
+frugl fit Qwen/Qwen3-0.6B --task lora
+```
+
+It says how much memory the training needs and what to change if you have less.
+
+### Change the model itself
+
+The model and its training are in one file that you can read and edit. A [tiny
+GPT](docs/language.md#a-gpt-in-84-lines) takes 84 lines. One small model learned to
+write [short stories](docs/guide.md#tinystories) in 85 minutes on a MacBook.
+
+### Cut the bill of the AI that you use now
+
+**The bill fell by 55% on receipts and by 79% on medical papers** in our tests.
+[promptjit](https://github.com/ambujone/promptjit) is an add-on for frugl. It finds
+the calls that repeat and gives the easy ones to a tiny AI that frugl trains:
+
+```
+brew install ambujone/tap/promptjit
+promptjit check calls.jsonl
+```
 
 ### Free notebooks
 
@@ -68,21 +177,6 @@ the code.
 
 [![test](https://github.com/ambujone/frugl/actions/workflows/test.yml/badge.svg)](https://github.com/ambujone/frugl/actions/workflows/test.yml)
 
-## What you can use it for
-
-- **Teach a model your style or task** from example chats as above.
-- **Train with your own test instead of examples.** Your test gives each reply a
-  score and the model trains toward higher scores. The test can ask if the code
-  runs or if the JSON is right. There are
-  [ready-made tests](examples/checkers) for code, JSON and SQL and the guide shows
-  [how to train with one](docs/guide.md#training-with-a-reward-grpo).
-- **Use your model in other apps.** `frugl serve` runs it behind an
-  [OpenAI-compatible API](docs/guide.md#serving) on your computer.
-- **Train a small model from nothing.** One learned to write
-  [short stories](docs/guide.md#tinystories) in 85 minutes on a MacBook.
-- **Change the model itself.** The model and its training are in one file that you
-  can read and edit. A [tiny GPT](docs/language.md#a-gpt-in-84-lines) takes 84 lines.
-
 ## Try it in 5 minutes
 
 These steps teach a model that can already chat. You can also start from nothing
@@ -101,7 +195,8 @@ mkdir frugl-try && cd frugl-try
 cp -R "$(brew --prefix)/share/frugl/examples" .
 ```
 
-No Homebrew? See [other ways to install](docs/guide.md#install).
+No Homebrew? See [other ways to install](docs/guide.md#install). The unpacked folder has
+the examples in it, so skip the last two lines and stay in that folder.
 
 **2. Check that training fits.** This checks Qwen3-0.6B without downloading the
 model. LoRA means that frugl trains a small add-on and leaves the model itself as

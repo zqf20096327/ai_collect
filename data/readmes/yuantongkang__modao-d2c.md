@@ -2,7 +2,9 @@
 
 # modao-d2c
 
-**让前端开发者和 AI 编程助手直接读取墨刀图层，精确还原设计稿。**
+**让前端开发者和 AI 编程助手读取墨刀设计稿、墨刀原型和 Pixso 图层。**
+
+使用 [Pixso 图层链接和墨刀原型编辑链接](GUIDE.md#网页编辑链接) 时，`boards`、`inspect` 和 `slice` 会按站点选择读取方式。墨刀原型默认零浏览器纯 Go 解析整份项目页面、图层与静态 PNG，可按需加 `--browser` 回退独立 Chrome；Pixso 支持独立登录核对节点，或通过官方远程 MCP 获取结构数据及 PNG 预览。
 
 给 `modao-d2c` 一个墨刀画板链接，就能拿到整板 PNG、图层坐标、文字样式和前端参考代码。需要复用图标或装饰时，按图层 ID 导出 PNG 或 SVG，无需设计师提前设置切图。
 
@@ -19,11 +21,18 @@
 
 ## 快速开始
 
-支持 macOS、Windows 和 Linux。可以下载独立程序放到 `PATH`，也可以通过 npm 安装（Node.js 22+）：
+支持 macOS、Windows 和 Linux。采用按平台拆分的分发方式（与 Bun 一致）：npm 主包仅包含轻量启动器，通过 `optionalDependencies`（`os`/`cpu` 过滤）只下载当前平台二进制；也可通过一键脚本零 Node 直接安装：
 
 ```sh
+# npm / pnpm / bun（推荐，Node.js 22+，按当前平台按需下载二进制）
 npm install -g @yuantongkang/modao-d2c
 modao-d2c version
+
+# macOS / Linux 一键安装（零 Node 依赖，自动校验 SHA-256）
+curl -fsSL https://raw.githubusercontent.com/yuantongkang/modao-d2c/main/scripts/install.sh | bash
+
+# Windows PowerShell 一键安装（零 Node 依赖，自动校验 SHA-256）
+irm https://raw.githubusercontent.com/yuantongkang/modao-d2c/main/scripts/install.ps1 | iex
 ```
 
 在墨刀中选中目标画板，复制有权访问的分享链接。以下示例使用 fish；Bash 或 Zsh 请把第一行改成 `url='…'`。
@@ -49,7 +58,7 @@ modao-d2c capture --url "$url" --pack-dir ./out/home
 
 ## 读取全部评论（含无桌面环境）
 
-先执行 `modao-d2c comments --help`。已发布的 0.14.2 没有该命令，登录时可用 `auth import-chrome --url`。使用源码版时，在仓库根目录运行 `go build -o ./modao-d2c ./cmd/modao-d2c`（Go 1.26），将下面的 `modao-d2c` 替换为 `./modao-d2c`。无桌面环境的会话挂载和 `MT_NOT_FOUND` 排查步骤见[公开技能说明](skill/modao-d2c/SKILL.md)。
+先执行 `modao-d2c comments --help`。该命令从 0.15.0 起可用。无桌面环境的会话挂载和 `MT_NOT_FOUND` 排查步骤见[公开技能说明](skill/modao-d2c/SKILL.md)。
 
 ```fish
 modao-d2c auth verify --fast --url "$url"
@@ -63,10 +72,10 @@ modao-d2c comments --url "$url" --out ~/.modao-d2c-cli/out/comments.md
 以搜索框为例，先确认当前画板是默认态还是聚焦态。只需要设计参数时，用 `inspect` 跳过整板渲染和代码生成：
 
 ```fish
-modao-d2c inspect --url "$url" --board-id 1:2 --summary --out ./out/spec
+modao-d2c inspect --url "$url" --board-id 1:2 --layer-id 1:3 --layer-id 1:4 --out ./out/spec
 ```
 
-1. **算间距。** 在 `design-spec.json` 中找到图标和文字。若两者在同一坐标系下，图标左边距为 12 px、宽 24 px，文字从 44 px 开始，则间距为 `44 − 12 − 24 = 8 px`。
+1. **算间距。** 将图标和文字的图层 ID 从左到右传给 `--layer-id`，读取第二个图层的 `relativeToPrevious.horizontalGap`。例如图标左边距为 12 px、宽 24 px，文字从 44 px 开始，则间距为 `44 − 12 − 24 = 8 px`。
 2. **取素材。** 用图标实例的 ID 导出整个图层，保留透明边缘。3× 图片在页面上仍按设计逻辑尺寸显示。带阴影的素材还要核对 [renderBounds 的偏移和外扩](GUIDE.md#导出图标插图和-svg)。
 3. **验实现。** 在浏览器里复现同一状态，比较组件尺寸、文字位置和截图。默认态、聚焦态分别核对，最后再看整页。`modao-d2c` 提供设计侧数据；网页截图和像素差异需要另行测量。
 
@@ -74,6 +83,15 @@ modao-d2c inspect --url "$url" --board-id 1:2 --summary --out ./out/spec
 modao-d2c slice --url "$url" --board-id 1:2 --layer-id 1:3 \
   --format png --scale 3 --out ./out/search@3x.png
 ```
+
+检查图标透明边缘，或从画板 PNG 裁出局部（坐标和宽高均为实际像素，左上角从 0 开始）：
+
+```fish
+modao-d2c image inspect --src ./out/search@3x.png
+modao-d2c image crop --in ./out/board.png --roi 20,30,48,48 --out ./out/detail.png
+```
+
+`inkBounds` 是透明度通道值大于 0 的最小包围框，全透明时为 `null`。同尺寸图可用 `alpha8SHA256` 比较逐行排列的 8 位透明度，颜色另查；`sha256` 对应完整文件。裁剪拒绝越界、覆盖源图和 16 位输入，输出重新编码，不保留颜色配置等附加信息。
 
 ## 接入 AI 助手
 

@@ -64,6 +64,28 @@ The requester works in East, but the ticket is assigned to West.
 For a service, [register your own graph](QUICKSTART.md#choose-the-server-graphs).
 For a calculation, [run a reviewed SQL report](#reuse-a-reviewed-sql-report).
 
+## Add the vocabulary your question needs
+
+Which sensor measured the temperature on a machine, and in what unit?
+Start with the manufacturing profile, then add observations and units.
+
+```bash
+uv run seocho ontology modules manufacturing
+uv run seocho ontology compose manufacturing --include sosa --include qudt --output plant.yaml
+uv run seocho ontology check --schema plant.yaml
+```
+
+The [offline example](examples/domain_ontologies.py) checks the same reading
+with each selection. [Choose modules or extend your own schema](docs/ONTOLOGY_MODULES.md)
+for a library, a care facility, an organization or another domain.
+
+For an agent, [validate a batch and look up a term](docs/ONTOLOGY_MODULES.md#check-a-batch-from-an-agent)
+with Python `OntologyTools` or `seocho ontology agent`. Both return the same
+JSON fields, including a recovery hint when a check fails.
+
+With NVIDIA Auto Ontology, [inspect a term and its joins](examples/auto_ontology/README.md#inspect-a-single-auto-ontology-catalog)
+from one native export. Try the included catalog offline.
+
 ## Choose your next step
 
 | I want to… | Start here | What I need |
@@ -79,11 +101,14 @@ For a calculation, [run a reviewed SQL report](#reuse-a-reviewed-sql-report).
 application. Check which relationship paths survived an Ossie conversion
 or [offer a reviewed report by ID](examples/auto_ontology/README.md#offer-a-reviewed-report-by-id)
 on your own MCP server. Your application controls access and chooses each
-relationship. Both integrations are opt-in.
+relationship. You can also [offer a semantic report](examples/auto_ontology/README.md#offer-a-semantic-report)
+to an agent that should see only approved labels and totals.
+[Map a business term to a reviewed role](examples/auto_ontology/README.md#suggest-a-role-from-a-business-term)
+when the same tables support several meanings of “region”.
 
 ## Reuse a reviewed SQL report
 
-Grouping by buyer region and grouping by seller region can yield the same
+Grouping by origin region and grouping by destination region can yield the same
 total. A new agent needs to know which definition the reviewer approved.
 
 ```bash
@@ -92,9 +117,9 @@ uv run --locked --python 3.12 seocho demo
 
 ```text
 Offline demo | SQLite sample data | three scripted agent roles
-Analyst and reviewer agreed on buyer region for small accounts.
-2024  east  200 USD  sql
-2025  east  30 USD  memory_sql_revised
+Analyst and reviewer agreed on origin region for small sites.
+2024  east  200 items  sql
+2025  east  30 items  memory_sql_revised
 Follow-up by assistant | 2 receipt checks, 0 model calls
 Approval withdrawn | answer withheld
 ```

@@ -32,7 +32,32 @@ npx @ericrisco/rsc@latest onboard
 
 </div>
 
+> The npm package is `@ericrisco/rsc`, the command it installs is `rsc`, and this repository is
+> `rsc-harness`. The unscoped `rsc` package on npm belongs to someone else; install the scoped one.
+
 ---
+
+## The rsc family
+
+| Tool | What it is | Where |
+| --- | --- | --- |
+| **rsc** (this repo) | The harness: skills and working methods for your assistants, plus each project's knowledge in `02-DOCS/`, versioned with the code. | `npx @ericrisco/rsc onboard` |
+| **rsc-brain** | A self-hosted knowledge server your agents reach over MCP: shared knowledge for one person or a team, across repositories. | [github.com/ericrisco/rsc-brain](https://github.com/ericrisco/rsc-brain) |
+| **rsc-factory** | Not public yet: private beta. | — |
+
+### rsc and Brain together
+
+They answer different questions, so each piece of knowledge has one home:
+
+- **In the repo, with rsc (`02-DOCS/`)**: this project's decisions, specs, feature documents and
+  how-tos. They travel with the code, go through review in your pull requests, and git is their
+  source of truth.
+- **In Brain**: what several projects or several people need — team conventions, client facts,
+  lessons that apply beyond one repository. The Brain server is their source of truth.
+
+They do not sync with each other today: rsc has no Brain integration, and nothing in `02-DOCS/`
+reaches Brain (or the other way round) unless you or your agent put it there. If a decision from one
+project should apply to others, save it in Brain and link to it from the project's `02-DOCS/`.
 
 ## Your project has a way of working. Give it to your agent.
 
@@ -69,7 +94,7 @@ The decisions your agent needs should have a place to live outside the chat.
 
 | Part of the harness | What you get |
 | --- | --- |
-| **Knowledge** | A local `02-DOCS/` wiki for project context, decisions and evidence. |
+| **Knowledge** | A `02-DOCS/` wiki for project context, decisions and evidence: in the repository, or in your own RSC Brain server. |
 | **Tools** | A `01-TOOLS/` convention for documenting real connections and their checks. |
 | **Skills** | A selection from 273 available skills, loaded progressively when relevant. |
 | **Controls** | Working rules and provider-specific hooks, with explicit support limits. |
@@ -175,6 +200,31 @@ every skill reads before acting, so the next session starts where the last one s
 and the agent's worklog stay underneath, never deleted. You can open `02-DOCS/` as an Obsidian vault,
 and every `02-DOCS/wiki/` is a valid [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf)
 bundle: markdown with YAML frontmatter, standard links, and the reserved `index.md` and `log.md`.
+
+#### Where it lives: in the project, or in your RSC Brain
+
+The install asks once. By default the wiki is files in the repository, as always. If you run an
+[RSC Brain](https://github.com/ericrisco/rsc-brain) server (0.8.0 or later), the wiki can live there instead:
+
+```bash
+rsc brain connect https://brain.example.com --brain my-project   # new or already installed project
+rsc brain status                                                 # what is in sync, pending or in conflict
+rsc brain search "how do we deploy"                              # words and links, and meaning if the server has it on
+rsc brain disconnect                                             # back to files in git, same bytes
+```
+
+- **Nothing changes for the agent.** Skills still read and write `02-DOCS/wiki/*.md`. Those files become a
+  working copy: changes come down before each message and go up when a turn ends.
+- **`connect` checks before it lets go.** Every document goes up, is read back and compared byte for byte.
+  Only then does git stop tracking it (`--keep-git` keeps both). A document the server cannot hold stays in git.
+- **Nobody's change is lost.** Edits from two people are merged. When they clash, your file stays as it is,
+  theirs is put beside it, and you are told. Offline, work goes on and is sent later.
+- **Deleting a file here does not delete it there.** It comes back. To retire it: `rsc brain rm <file>`.
+- **A server that suddenly lacks many documents takes nothing out of here.** The sync stops and says so. If they were removed on purpose: `rsc brain sync --accept-removals`; if the server lost them: `rsc brain connect --move` sends them again.
+- **Keys stay in your own configuration folder**, never in the project. Cloning a project connects nobody:
+  each person runs `rsc brain connect` once. The project names a server, and a key only goes to the server it was made for.
+- Only the markdown in `02-DOCS/wiki/` moves. `01-TOOLS/`, `raw/` and `attachments/` stay where they were.
+- Everyone on the project needs rsc 5 or later: an older one does not know about the server.
 
 `01-TOOLS/` holds one folder per tool: `.env.example`, `CREDENTIALS.md`, a README and a
 `test_connection` that proves it works. When you name a tool ("connect my Holded", "can the agent
@@ -454,11 +504,13 @@ rsc reassess                         # check deferred components against new evi
 rsc add fastapi postgresdb           # install skills by name
 rsc consult "I want to launch a SaaS"  # recommend only
 rsc sync                             # refresh managed skills and hooks
+rsc commit-harness                   # commit exactly the files rsc installed, nothing of yours
 
 # Team
 rsc main status | unlock | lock      # whether the agent may work on main
 rsc isolation status | off           # worktrees for parallel sessions
 rsc knowledge-sync status | off      # the shared knowledge exchange
+rsc brain connect | status | disconnect  # the wiki in your RSC Brain server
 rsc git-permissions status | on | off
 
 # Agents and review
@@ -491,6 +543,18 @@ Pending: 02-DOCS/wiki/sdd/constitution.md (draft)
 **Harness health** says whether what is installed works, and it is the only thing the exit code
 follows. **Onboarding readiness** says whether onboarding is finished (`ready`, `pending`,
 `incomplete`, or `not onboarded` for a manual install); it never changes the exit code.
+
+When the harness is unhealthy, each cause gets its own line with the command that fixes it:
+
+```text
+Harness health: unhealthy
+  - skill ftd is missing → run `npx @ericrisco/rsc@4.2.8 sync`
+```
+
+The command is pinned to the release your `.rsc.json` declares (`catalogVersion`), so a fix never
+moves the project to a release nobody here adopted.
+
+The full report, for scripts and bug reports, is `rsc doctor --json`.
 
 ### Something's off? `rsc repair`
 

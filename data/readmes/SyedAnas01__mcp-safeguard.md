@@ -19,6 +19,7 @@
 </div>
 
 ```bash
+uvx mcp-safeguard check -- npx -y some-mcp-server@1.2.3   # before you install: known malicious packages and advisories
 pipx install mcp-safeguard
 mcp-safeguard live -- python server.py      # boot the server, prove bugs (or: uvx mcp-safeguard live -- python server.py)
 mcp-safeguard scan-source ./your-server     # static pass over the source, noisier than live
@@ -27,7 +28,7 @@ mcp-safeguard scan-source ./your-server     # static pass over the source, noisi
 `live` calls every tool with probe payloads and reports a bug only when a deterministic oracle confirms it: SSRF through a local canary listener, command injection, path traversal, SQL injection, file write, template injection, XXE, deserialization and archive traversal. Each finding has a replayable call. No LLM is involved. A clean run means nothing was proven, not that the server is safe.
 
 - **Write-up:** [Six MCP servers that fetched whatever address they were handed](https://www.cognivators.com/research/mcp-server-ssrf), six fixed SSRF CVEs in MCP servers (Google, JPMorgan Chase, data.gouv.fr and others). Source in [docs/launch/class-writeup.md](docs/launch/class-writeup.md).
-- **Labs:** [labs/](labs/) has seven vulnerable MCP servers rebuilt from fixed CVEs. `live` proves 2 of the 7 today. The other 5 are the scoreboard it is being built against.
+- **Labs:** [vulnerable-mcp-labs](https://github.com/SyedAnas01/vulnerable-mcp-labs) has seven vulnerable MCP servers rebuilt from fixed CVEs (also in [labs/](labs/)). `live` proves 2 of the 7 today. The other 5 are the scoreboard it is being built against.
 - **New in 0.12.0:** the `live` command, the seven labs, rules SRC-047 to SRC-050 for the Zotero MCP dropper shape, `diff-pkg` to see what a new package version added, and RT-001 to RT-006 for repo files that run code when an agent or editor opens the repo. See [docs/launch/zotero-replay.md](docs/launch/zotero-replay.md).
 - **Record:** the maintainer is the credited finder of [CVE-2026-14540](https://www.cve.org/CVERecord?id=CVE-2026-14540) (Google MCP Toolbox, 8.0 High) and [CVE-2026-97228](https://www.cve.org/CVERecord?id=CVE-2026-97228) (Rapid7 Bulk Export MCP, 2.7 Low). More at [cognivators.com/advisories](https://www.cognivators.com/advisories).
 - **Black Hat Europe 2026 Arsenal:** mcp-safeguard was accepted as a tool demo.
@@ -70,6 +71,8 @@ Reads the MCP configs of Claude Code, Claude Desktop, Cursor, VS Code, Windsurf,
 
 Check a server before you add it: `mcp-safeguard check -- npx -y some-mcp-server@1.2.3`
 
+No Python set up? `npx mcp-safeguard-cli check -- npx -y some-mcp-server@1.2.3` runs the same check through `uvx`.
+
 **When a bad package hits the news,** check every config on the machine in one line, before OSV has an entry:
 
 ```bash
@@ -86,6 +89,16 @@ mcp-safeguard check --ioc npm:some-package@1.2.3,pypi:other-package
 **Cursor:** copy [`examples/cursor-hooks.json`](examples/cursor-hooks.json) to `~/.cursor/hooks.json`. Each MCP server is checked before its first tool call of the day; a known-malicious version is blocked.
 
 Lookups go to api.osv.dev, registry.npmjs.org and pypi.org with package names and versions only. `--offline` skips them.
+
+**Docker MCP Gateway:** block tool output that tries to give your assistant new instructions:
+
+```bash
+docker mcp gateway run --interceptor 'after:exec:uvx mcp-safeguard intercept'
+```
+
+Details in [`examples/docker-mcp-gateway`](examples/docker-mcp-gateway/).
+
+**Results for the 100 most downloaded MCP servers** are at [cognivators.com/mcp/safe](https://www.cognivators.com/mcp/safe), each with a README badge for maintainers.
 
 ---
 

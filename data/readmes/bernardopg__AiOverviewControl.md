@@ -16,7 +16,7 @@ with no external service.
 [![Security](https://github.com/bernardopg/AiOverviewControl/actions/workflows/security.yml/badge.svg)](https://github.com/bernardopg/AiOverviewControl/actions/workflows/security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/bernardopg/AiOverviewControl/badge)](https://scorecard.dev/viewer/?uri=github.com/bernardopg/AiOverviewControl)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15913/badge)](https://www.bestpractices.dev/projects/15913)
-[![coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbernardopg%2FAiOverviewControl%2Fmain%2Fdocs%2Fbadges.json&query=%24.coverage&label=coverage&suffix=%25&color=22C55E)](./docs/development-gates.md#statement-coverage)
+[![Shell statement coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbernardopg%2FAiOverviewControl%2Fmain%2Fdocs%2Fbadges.json&query=%24.coverage&label=shell%20coverage&suffix=%25&color=22C55E)](./docs/development-gates.md#statement-coverage)
 [![providers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbernardopg%2FAiOverviewControl%2Fmain%2Fdocs%2Fbadges.json&query=%24.providers&label=providers&color=8B5CF6)](./docs/providers.md)
 [![languages](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbernardopg%2FAiOverviewControl%2Fmain%2Fdocs%2Fbadges.json&query=%24.languages&label=languages&color=00BFA5)](./docs/i18n-crowdin.md)
 [![Downloads](https://img.shields.io/github/downloads/bernardopg/AiOverviewControl/total?color=0EA5E9&label=downloads)](https://github.com/bernardopg/AiOverviewControl/releases)
@@ -71,7 +71,9 @@ most-constrained one, as used or as remaining quota. A weekly limit that runs
 out takes over the bar. Balances and spend with nothing to compare against read
 as plain amounts (`¥9.34`, `$9.78`), with no fake bar or warning colour, and
 OpenRouter can show its key limit, key balance or account credits. Settings
-preview every change live; hover the bar for each window and its reset.
+include [search, section navigation and a live preview](./docs/usage.md#settings-window).
+Show a countdown beside each percentage or a
+thin line underneath for elapsed time in the [bar pill](./docs/usage.md#the-dankbar-pill).
 
 </td>
 </tr>
@@ -193,18 +195,16 @@ The full list, data sources, and credentials are in [Providers](./docs/providers
 
 ## 📚 Documentation
 
-New in 2.5: OpenRouter can headline its **key limit**, **key balance** or
-**account credits**, the new **Ori** provider tracks OpenRouter's coding agent,
-and balances, spend and agent telemetry read as plain amounts instead of a
-green `0%` — see the [2.5.0 notes](./docs/releases/2.5.0.md). 🔍 **Detect
-providers**, pace on every quota bar and the Claude Code status line bridge
-came in [2.4.0](./docs/releases/2.4.0.md). The Grok Bot provider, API keys from
-the desktop keyring and the settings page with a live preview came in
-[2.3.0](./docs/releases/2.3.0.md). Spend providers and Gemini CLI quota
-arrived in [2.2.0](./docs/releases/2.2.0.md), and since
-[2.2.1](./docs/releases/2.2.1.md) the bar can show several quota windows of
-one provider at once (`Claude 5h 45% / 7d 80%`). Credits,
-limit resets and the Dashboard card came in [2.1.0](./docs/releases/2.1.0.md).
+[Version 2.11.0](./docs/releases/2.11.0.md) adds a reset countdown or progress
+line to the bar. Search settings to find **Reset time**. Under **Dashboard**,
+choose how many providers to show and the tone of the
+[AI quotas card](./docs/usage.md#the-dashboard-card). The Dux Shell overview
+editor shares these options and controls the card size.
+
+See the [changelog](./CHANGELOG.md) for previous releases. Coverage on the
+badge measures [shell statements](./docs/development-gates.md#statement-coverage).
+The native suite separately exercises the widget, settings and overview card.
+
 Coming from DMS 1.6? Read the [2.0.0 upgrade guide](./docs/releases/2.0.0.md).
 See [cost currency and privacy](./docs/currency.md), [runtime module boundaries](./docs/refactoring.md),
 and [protected PR/release rules](./docs/repository-rules.md).

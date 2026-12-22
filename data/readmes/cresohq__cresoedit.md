@@ -86,7 +86,7 @@ Everything goes through the GitHub CLI (`gh`), and nothing runs while the views 
 - **Agents come back on their own.** When Claude schedules a wake-up or starts background work, its chat keeps running and shows when it wakes up or what is still running. Creso Pilot waits for the answer instead of giving up.
 - **Routines run prompts on a schedule.** "Every weekday at 08:00" or every two weeks on Monday and Thursday: each run starts a new full-auto chat in the project or its own worktree, with its own agent, model, and thinking, and falls back to the Creso Pilot providers when a usage limit is hit. Create, pause, or run them by hand under **Routines** in the AI workspace.
 - **Out of usage? Schedule the next message.** Use the clock in the composer to pick a time. Planned messages send on their own while CresoEdit is running, even when the project's window is closed.
-- **Dictate a prompt offline.** Download a Whisper model in **Settings → Speech**.
+- **Dictate a prompt offline.** Download a Whisper model in **Settings → Speech**, up to **Large Turbo** for the best accuracy when you mix languages. Add names and terms under **Vocabulary** so Whisper spells them right. See [speech input](docs/user/speech-input.md).
 
 ### Supported agents
 
@@ -169,7 +169,7 @@ Available models, permissions, and account features depend on the provider.
 
 </details>
 
-**Create your own theme.** Start with the [Obsidian theme JSON](crates/creso-ui/themes/creso-obsidian.json), rename the theme, and customize the editor, interface, and terminal colors. Go to **Settings → Appearance → Open themes folder** and save your `.json` file there. CresoEdit watches that folder and picks up edits automatically. Use the theme picker to select your theme.
+**Create your own theme.** Go to **Settings → Appearance → Open themes folder** and save a `.json` file there, for example a copy of the [Obsidian theme JSON](crates/creso-ui/themes/creso-obsidian.json) with your own name and colors. A theme sets the interface, editor, syntax, and terminal colors, down to the status bar and editor tabs. CresoEdit watches that folder and picks up edits automatically. Use the theme picker to select your theme. The [theme guide](docs/user/themes.md) describes every field of the theme JSON and what CresoEdit uses for values you leave out.
 
 ## Extensions
 
@@ -232,7 +232,7 @@ CresoEdit only connects to the network for:
 | What | Where | When |
 | --- | --- | --- |
 | App updates | GitHub: the signed Sparkle feed on macOS, the latest release on Linux | macOS: hourly while open. Linux: once a day. Turn off under **Settings → Application** |
-| Extensions and language packs | GitHub (signed catalog) | When you browse or install extensions |
+| Extensions and language packs | GitHub (signed catalog) | Once on each start, to check your installed extensions for updates (turn off under **Settings → Extensions**), and when you browse or install extensions |
 | Speech models | Hugging Face | Only when you download a model |
 | Agent CLI versions | Provider release feeds, the npm registry, or the CLI's own update check | The first time you use an agent feature, then every four hours |
 | Automatic Git fetches | Configured Git remotes | CresoEdit fetches the upstream every five minutes with the Git panel hidden, every minute when visible, or every 20 seconds when focused. While visible, the panel also fetches all remotes every five minutes |
@@ -255,7 +255,7 @@ brew install --cask cresohq/tap/cresoedit
 
 **Manual download**
 
-1. Download [`CresoEdit-v3.7.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/CresoEdit-v3.7.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
+1. Download [`CresoEdit-v3.8.0-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/CresoEdit-v3.8.0-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
 2. Unzip it and move `CresoEdit.app` to **Applications**.
 3. Open the app in Finder. Release builds are signed with an Apple Developer ID certificate and notarized by Apple.
 
@@ -267,19 +267,19 @@ CresoEdit checks for updates automatically; check manually with **CresoEdit → 
 
 ### Linux
 
-> **Linux support is new, and Linux users are wanted.** CresoEdit is built and used every day on a Mac; the Linux version is tested on KDE Plasma, but not used daily. If you use it on Linux, your bug reports and feedback make the biggest difference: [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your distribution, desktop (GNOME, KDE, …), Wayland or X11, and keyboard. The state of Linux support is tracked in the [Linux port notes](docs/linux-port.md).
+> **CresoEdit is used every day on Linux and tested on [Omarchy](https://omarchy.org)** (Arch Linux with Hyprland). If something doesn't work on your setup, [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your distribution, desktop (Hyprland, GNOME, KDE, …), Wayland or X11, and keyboard. Platform differences are listed in the [Linux port notes](docs/linux-port.md).
 
 <p align="center"><img src="docs/media/linux/editor.png" width="800" alt="CresoEdit on Linux in the Paper theme with a Rust file, the agent dock, and the file tree"></p>
 
-CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. Releases that include Linux packages offer three downloads per architecture, each with a `.sha256` checksum file:
+CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. Every release offers three downloads per architecture, each with a `.sha256` checksum file:
 
 | Package | Install |
 | --- | --- |
-| [`CresoEdit-3.7.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/CresoEdit-3.7.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
-| [`cresoedit_3.7.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/cresoedit_3.7.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
-| [`cresoedit-3.7.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/cresoedit-3.7.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
+| [`CresoEdit-3.8.0-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/CresoEdit-3.8.0-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
+| [`cresoedit_3.8.0_amd64.deb`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/cresoedit_3.8.0_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
+| [`cresoedit-3.8.0-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/cresoedit-3.8.0-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
 
-On aarch64, download [`CresoEdit-3.7.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/CresoEdit-3.7.0-aarch64.AppImage), [`cresoedit_3.7.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/cresoedit_3.7.0_arm64.deb), or [`cresoedit-3.7.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v3.7.0/cresoedit-3.7.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
+On aarch64, download [`CresoEdit-3.8.0-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/CresoEdit-3.8.0-aarch64.AppImage), [`cresoedit_3.8.0_arm64.deb`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/cresoedit_3.8.0_arm64.deb), or [`cresoedit-3.8.0-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/download/v3.8.0/cresoedit-3.8.0-linux-aarch64.tar.gz). The checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
 
 The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES. Install `ffmpeg` from your distribution to play videos.
 

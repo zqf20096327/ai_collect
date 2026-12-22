@@ -1,6 +1,6 @@
 # SoDam RenderBoss (Claude Code판)
 
-[English](README.en.md) · [HTML 문서](README.html) · [English HTML](README.en.html)
+[English](README.en.md)
 
 **건물·건축·인테리어 이미지 작업에서 Claude Code가 지시서를 만들고, 그림은 사용자가 고른 도구(Codex, Antigravity, 이 PC의 ComfyUI)가 만들며, 돌려받은 결과를 검증하는 Claude Code 플러그인입니다. 마스크를 쓰면 마스크 밖은 원본 픽셀 그대로 지키고, 마스크 없는 편집이나 그림 전체를 다시 그리는 도구의 결과는 눈 검수를 거칩니다.** 이 플러그인은 이미지 생성 API 키를 다루지 않습니다.
 
@@ -52,7 +52,7 @@ Claude Code를 쓰면 Claude Code판, Codex만 쓰면 Codex판, Antigravity만 �
 | 화가 | 사용자가 고른 도구(Codex, Antigravity, ComfyUI) | 지시서를 보고 그림을 그립니다. |
 | 검사원 | `render_guard.py` 와 `renderboss-reviewer` | 크기·비율을 재고, 마스크 밖은 원본 사진의 픽셀로 도로 덮어씁니다(합성). 검수 담당 AI(`renderboss-reviewer`)가 원본과 결과를 나란히 보며 비교합니다. |
 
-**하지 않는 일:** 영상·CAD·BIM·3D, ComfyUI를 대신 켜는 일, 이미 열려 있는 다른 대화창에 작업을 보내는 일, 이미지 해상도 보장. 영상을 만들지 않고, 숫자(와 사진)로 **점검만** 합니다. 지금 있는 것은 나레이션 속도 숫자(`av_check.py pace`)와, 영상·소리 파일의 길이와 영상·소리 줄기가 있는지만 내는 `av_check.py duration`(v0.8.0 부터, 파일 쓰기 0, 영상을 봤다는 뜻이 아님)이고, 영상에서 사진을 뽑아 보는 기능은 아직 없습니다.
+**하지 않는 일:** 영상·CAD·BIM·3D, ComfyUI를 대신 켜는 일, 이미 열려 있는 다른 대화창에 작업을 보내는 일, 이미지 해상도 보장. 영상을 만들지 않고, 숫자(와 사진)로 **점검만** 합니다. 지금 있는 것은 나레이션 속도 숫자(`av_check.py pace`)와, 영상·소리 파일의 길이와 영상·소리 줄기가 있는지만 내는 `av_check.py duration`(v0.8.0 부터, 파일 쓰기 0, 영상을 봤다는 뜻이 아님)이고, 영상에서 견본 사진을 뽑아 숫자로 알려 주는 `av_check.py sheet` 는 아직 Release 전이며(영상을 봤다는 뜻이 아님), 사람이 영상을 대신 봐 주는 기능은 없습니다.
 
 ### 용어 풀이
 
@@ -101,7 +101,9 @@ Claude Code를 쓰면 Claude Code판, Codex만 쓰면 Codex판, Antigravity만 �
 | 분리 검수 | 만든 쪽과 별개인 읽기 전용 검수자(`renderboss-reviewer`)가 원본과 결과를 눈으로 비교합니다. |
 | 보정 확인 | 보정 전후 그림을 견주어 건물 모양(선)이 바뀐 것 같으면 "의심"으로 표시합니다([8.5](#85-retouch_checkpy-보정-확인)). 판정이 아니라 표시이며 놓치는 경우가 있습니다. |
 | 렌더 확인 | 만든 그림의 크기·늘어난 정도·모양 변화·반복무늬·빈 면을 표시하고, 다른 눈이 볼 검토 기록을 정리합니다([8.6](#86-render_gatepy-렌더-확인)). 참고용 표시이며 막지도 판정하지도 않습니다. |
+| 영상 견본 시트(아직 Release 전) | 영상에서 작은 사진 몇 장을 뽑고 장면 바뀜 후보와 밝기 숫자를 알려 줍니다([8.7](#87-av_checkpy-소리-속도-확인)). 파일을 쓰지 않고 판정도 없으며, 영상은 미확인이라 사람이 봐야 합니다. |
 | 소리 속도 확인 | 나레이션 소리(WAV)와 대본으로 초당 음절 수와 쉼을 숫자로 알려 줍니다([8.7](#87-av_checkpy-소리-속도-확인)). 음성 인식이 없고 판정도 없으며 사람이 들어야 합니다. |
+| 도면·모델 표 비교 | 도면에서 읽은 표와 모델에서 읽은 표에서 벽·문·창이 짝이 되는 수를 세고, 짝에서 위치 차·벽 길이 차·문·창 폭 차를 계산해 범주별 개수·중앙값·최댓값(정수 mm)으로만 알려 주며 못 본 것을 적습니다([8.8](#88-plan_comparepy-도면모델-표-비교)). 판정이 없고 사람이 확인해야 하며, 아직 Release 로 내지 않았습니다. |
 | 자동 안내 | "건물 외관 렌더링을 석양으로 바꿔줘"처럼 건축 이미지 작업을 말하면 한 줄 안내가 붙습니다. 작업을 막지 않습니다. |
 
 ### 그림은 누가 만드나요
@@ -127,7 +129,7 @@ Claude Code를 쓰면 Claude Code판, Codex만 쓰면 Codex판, Antigravity만 �
 | 선택 (그림 도구 중 하나 이상) | Codex CLI | 그림을 그리는 도구입니다. 설치([4.1](#41-공식-다운로드-주소)의 공식 주소)한 뒤 터미널에서 `codex login` 으로 로그인해 둡니다. `codex --version` 이 버전 번호를 보여 주면 설치된 것이고, `codex login status` 가 `Logged in` 으로 시작하는 글을 보여 주면 로그인된 것입니다(개발 PC에서 `codex-cli 0.177.3` 으로 확인, 2026-12-13). | 이 도구는 못 씁니다. | 사용자 계정·구독 사용량을 씁니다. |
 | 선택 (그림 도구 중 하나 이상) | Antigravity CLI (`agy`) | 그림을 그리는 도구입니다. 명령줄 도구 `agy` 를 설치하고 로그인해 둬야 합니다. `agy` 를 받는 곳과 로그인 확인법은 이 저장소 문서에 없으니 Antigravity 공식 안내를 확인하세요. 터미널에서 `agy --version` 이 버전 번호를 보여 주면 설치된 것입니다(개발 PC에서 `1.5.30` 확인, 2026-12-13). | 이 도구는 못 씁니다. | 사용자 계정·구독 사용량을 씁니다. |
 | 선택 (그림 도구 중 하나 이상) | ComfyUI + **ComfyUI-GGUF** 확장 + 모델 파일 4개 + 그래픽카드 | 내 PC에서 그림을 그립니다. 이 플러그인은 ComfyUI를 **켜지 않으므로** 직접 켜 둬야 합니다. | 이 도구는 못 씁니다. | 프로그램·모델 내려받기는 무료로 공개돼 있습니다(라이선스는 [17장](#17-법률과-라이선스)). 디스크·그래픽카드가 필요합니다. |
-| 선택 [개발자·관리자] | ruff, git, Pandoc | 코드 검사, 저장소 받기, HTML 문서 다시 만들기 | 개발·문서 작업만 못 합니다. | 무료 |
+| 선택 [개발자·관리자] | ruff, git | 코드 검사, 저장소 받기 | 개발·문서 작업만 못 합니다. | 무료 |
 
 **ComfyUI를 고른 경우에만** 필요한 파일입니다. ComfyUI가 모델로 보여 주는 파일 중에서 이름에 아래 글자가 들어 있는 것을 찾고, 같은 종류가 여러 개면 용량을 줄인 변환본 중 Q6_K를 먼저 씁니다. 파일을 둘 폴더는 ComfyUI와 ComfyUI-GGUF 안내를 따르세요. 아래 표의 마지막 두 줄(글자 해석·그림 변환)은 ComfyUI가 쓰는 부품 파일입니다.
 
@@ -507,6 +509,32 @@ $env:RENDERBOSS_COMFY_URL = "http://127.0.0.1:8190"
 
 한도: 요청 파일과 출력은 각각 256 KiB, 한 번에 읽는 파일은 요청 파일을 포함해 400개, 그림 한 장 32 MiB, 한 명령 합계 512 MiB, 1200만 화소, 한 변 8~8192 픽셀, PNG·JPEG·WEBP 한 장짜리 8비트 그림을 읽습니다. 16비트 PNG 중 알파 없는 회색(PNG 유형 0)만 거부하고, RGB·회색+알파·RGBA(유형 2·4·6)는 8비트로 낮춰 받는다. 거부 이유는 알파 없는 16비트 회색 PNG 와 정수·실수 모드 그림은 `depth`(자릿수), CMYK·YCbCr·LAB·HSV 그림은 `color`(색 방식) 이유로 거부합니다. 결과 쪽 그림이면 `result_depth`·`result_color`, 원본이면 `original_depth`·`original_color` 입니다. 경로는 240자 이하입니다.
 
+**견본 시트 `sheet` (아직 Release 전입니다)**
+
+영상에서 **작은 사진 몇 장(견본)을 뽑고**, 장면이 바뀐 듯한 곳과 사진마다의 밝기 숫자를 알려 줍니다. 기본은 **숫자 보고서**이고, `--picture` 를 붙이면 견본을 한 장으로 모은 PNG 그림이 JSON 안에 글자(base64)로 들어옵니다. **그림이나 숫자는 판정이 아닙니다.** 이 도구는 영상을 재생하거나 보지 못하므로, 사진을 뽑았어도 **영상은 미확인**이고 사람이 봐야 합니다. 어떤 파일도 쓰지 않습니다(쓰기 0). 결과는 화면(stdout)에 JSON 한 덩어리로만 나옵니다.
+
+```powershell
+python scripts/av_check.py sheet --input "C:\work\clip.mp4" --ffmpeg "C:\tools\ffmpeg\bin\ffmpeg.exe" --every 10 --max-tiles 24 --scene-threshold 28 --picture > C:\work\sheet.json
+```
+
+- **저장은 부르는 쪽의 일입니다.** 위의 `> C:\work\sheet.json` 은 도구가 아니라 부르는 쪽(터미널·에이전트)이 파일에 쓰는 것입니다. 큰 JSON 을 대화창에 그대로 찍지 말고 파일로 받으세요. **JSON 이 끝까지 읽히면 완성**이고, 중간에 끊겼거나 읽히지 않으면 쓰지 마세요. PNG 는 `numbers.sheet.picture.base64` 를 base64 로 풀어 `.png` 로 저장하면 됩니다(Python: `base64.b64decode(...)`).
+- **고르는 값.** `--every`(고르게 뽑는 간격, 1~3600초, 기본 10), `--max-tiles`(견본 최대 장수, 1~48, 기본 24), `--scene-threshold`(장면 바뀜 기준 1~255, 기본 28), `--picture`(그림도 받기). ffmpeg 경로와 `--input` 규칙은 `duration` 과 같습니다.
+- **견본을 고르는 법.** 처음부터 `--every` 초마다 고르게 뽑고, 장면이 바뀐 듯한 곳(후보)도 뽑습니다. 후보 가까이(0.5초 안)의 고른 견본은 뺍니다. 합쳐서 `--max-tiles` 를 넘으면 차이가 큰 후보부터 남기되 자리의 절반은 고른 견본에 남깁니다(`tiles_capped`). 견본에 적힌 시간은 **요청한 시간**이고, 실제 사진은 그 시간 바로 뒤의 가장 가까운 한 장입니다.
+- **장면 바뀜 후보.** 영상을 초당 4장, 64×36 흑백 작은 그림으로 줄여, **기준 그림**(처음엔 첫 장, 후보가 생기면 그 후보)과 비교한 평균 밝기 차(0~255)가 `--scene-threshold` 이상이고 앞 후보에서 1초 넘게 떨어져 있으면 후보로 칩니다. **바로 앞 장이 아니라 기준 그림과 비교**하므로 서서히 바뀌는 장면도 같은 규칙으로 잡히고, 반대로 한 장면 안의 큰 움직임이 후보가 되기도 합니다. 28 은 시작값(추정)이며 합격선이 아닙니다. 장면 분석과 견본 뽑기는 **첫 진짜 영상 줄기**만 쓰고 파일에 붙은 표지 그림(첨부 그림)은 영상으로 보지 않으며(길이 조회는 입력 전체의 요약을 읽습니다), 시간은 파일 시계(`start_time=0`)에 맞추고 영상 길이를 넘는 후보는 뺍니다. 분석은 **앞 30분**까지만 하며, 더 긴 영상은 `scene_analysis_first_30_minutes` 한계가 붙습니다.
+- **견본마다 나오는 숫자.** 요청 시간, 종류(`interval` 고른 것·`scene` 장면 후보), 장면 차이(`scene_diff`), 평균 밝기(`mean_luma`)와 밝기 퍼짐(`luma_stddev`)(둘 다 0~255), 그림이 있는지(`has_picture`). `tiles_total` 은 시도한 견본 항목 수이고, 뽑기에 실패해 그림이 없는 항목(`has_picture` 가 `false`)도 들어 있으니 그림 수는 `has_picture` 가 `true` 인 개수로 세세요. 요약으로 아주 어두운 견본 수(`dark_tile_count`, 밝기 16 미만)와 거의 한 색인 견본 수(`uniform_tile_count`, 퍼짐 4 미만)가 나옵니다. 기준값은 모두 시작값(추정)이며 `numbers.thresholds` 에 다시 적힙니다.
+- **그림의 한계.** 견본 한 장은 192×108 점이고 한 줄에 6장씩 놓으며 장마다 **아래쪽 띠**에 요청 시간(분:초)을 막대로 그려 넣습니다(장면 후보는 파란 띠). 기본 24장·최대 48장, PNG 는 3 MiB 이하, `--picture` 를 붙인 전체 JSON 은 4.25 MiB 이하, 숫자만 받을 때는 256 KiB 이하입니다. 넘으면 **그림만** 빼고(`picture_too_big`) 숫자는 그대로 두며 종료 0 입니다. 색은 ffmpeg 빌드에 따라 달라질 수 있습니다.
+- **시간 한도.** 240초는 **입력 파일을 읽는 ffmpeg 호출들**(길이 조회·장면 분석·견본 뽑기)과 `-version` 확인이 나눠 쓰는 기한이고, ffmpeg 한 번은 60초까지입니다. 이름이 맞는지 보는 `-version` 확인(입력을 읽지 않음, 10초·64 KiB 한도)은 입력 전후 검사 대상이 아니지만, 기한은 그보다 먼저 시작하므로 그 경과 시간은 240초에 들어갑니다. 시간이 모자라면 **일부만 잰 결과**(`partial: true`, `ffmpeg_timeout`)가 나옵니다. 길이 조회에서 시간이 끝나도 같고, 그림이 있는 견본이 한 장도 없으면 종료 3 입니다.
+- **파일이 바뀌지 않았는지 봅니다.** 입력을 읽는 ffmpeg 호출 한 번의 전과 후마다 입력 파일의 경로·크기·수정 시각을 다시 확인하고, 다르면 **전체를 거부**합니다(`changed_while_reading`, 종료 2, 일부만 낸 시트 없음). **막지 못하는 것:** 두 확인 사이에 흔적 없이 바뀌는 경우, 우리가 확인한 뒤 ffmpeg 가 파일을 여는 사이의 틈. 읽는 동안 파일을 바꾸지 마세요.
+- **종료 코드.** 0: 그림이 있는 견본(`has_picture` 가 `true`)이 한 장 이상입니다(**전부 잰 것은 아닙니다**: `measured`·`unmeasured` 를 보세요). 2: 입력을 거부했습니다. 3: 입력은 받았지만 그림이 있는 견본이 하나도 없습니다(`ffmpeg_not_given`·`ffmpeg_not_runnable`·`ffmpeg_timeout`·`ffmpeg_output_too_large`·`duration_unknown`·`video_no_stream`·`no_frame_decoded`).
+- **못 본 것.** 영상이면 `unseen_report` 에 `measured_only`(숫자로만 잼)·`video_not_played`(재생하지 않음)·`frames_not_sampled`(모든 프레임을 보지 않음)가 나옵니다. **견본 그림이 JSON 에 들어 있다고 누가 그 그림을 본 것은 아닙니다**(`picture_not_looked_at`).
+
+**견본 시트의 한계(꼭 알아 두세요)**
+
+- 견본은 **일부 프레임**입니다. 견본 사이에서 일어난 일, 작은 영역의 변화, 어두운 장면의 바뀜은 놓칠 수 있습니다. 급한 카메라 움직임은 잘못 후보가 될 수 있고, 위아래 검은 띠(레터박스)는 차이를 키웁니다.
+- 흑백 작은 그림에서 잰 차이이므로, 서서히 번지는 장면(디졸브)은 둘로 쪼개지거나 하나로 합쳐질 수 있고, 압축 잡음 때문에 바닥값이 0 이 아닙니다.
+- 그림과 숫자는 **판정이 아니며**, 영상을 본 것이 아닙니다. 소리는 다루지 않습니다.
+- **미확인:** 실제 건축 영상에서의 정확도는 잰 적이 없습니다. 이 PC 에서 단색 세 구간짜리 합성 영상(ffmpeg 7.1)으로 돌려 숫자와 그림이 나오는 것만 확인했습니다. ffmpeg 도 이 빌드 한 종류로만 시험했고 다른 빌드에서의 동작은 미확인입니다. 파일을 읽는 도중에 바뀌는 것을 모두 막지는 못합니다(위).
+
 **꼭 알아 둘 한계**
 
 - 점수는 **참고용**입니다. 점수나 표시(소견)만으로는 작업을 막지 않고 종료 코드도 안 바뀌며, 표시가 없다고 안전하다는 뜻도 아닙니다. 통과해도 눈으로 확인하세요.
@@ -520,7 +548,7 @@ $env:RENDERBOSS_COMFY_URL = "http://127.0.0.1:8190"
 
 ### 8.7 av_check.py (소리 속도 확인)
 
-나레이션 소리(WAV 파일)와 읽을 대본(UTF-8 글 파일)으로 **말이 얼마나 빠른지 숫자로 알려 주는 참고 도구**입니다. 영상을 만들지 않고 숫자로 점검만 합니다. "좋다·나쁘다·합격·불합격"은 말하지 않으며, 출력에는 언제나 `human_review_required: true`(사람이 봐야 함)가 들어 있습니다. 이 도구는 소리를 **들을 수 없어서**, 소리는 "숫자로만 재고 듣지는 못함"으로 적힙니다. 사람이 직접 들어 보세요. 이 도구와 `pace` 명령은 v0.7.0 부터 들어 있습니다. 영상·소리 파일의 길이를 묻는 `duration` 명령이 하나 더 있습니다(v0.8.0 부터, 아래). 영상에서 사진을 뽑아 보는 기능은 아직 없습니다.
+나레이션 소리(WAV 파일)와 읽을 대본(UTF-8 글 파일)으로 **말이 얼마나 빠른지 숫자로 알려 주는 참고 도구**입니다. 영상을 만들지 않고 숫자로 점검만 합니다. "좋다·나쁘다·합격·불합격"은 말하지 않으며, 출력에는 언제나 `human_review_required: true`(사람이 봐야 함)가 들어 있습니다. 이 도구는 소리를 **들을 수 없어서**, 소리는 "숫자로만 재고 듣지는 못함"으로 적힙니다. 사람이 직접 들어 보세요. 이 도구와 `pace` 명령은 v0.7.0 부터 들어 있습니다. 영상·소리 파일의 길이를 묻는 `duration` 명령이 하나 더 있습니다(v0.8.0 부터, 아래). 영상에서 견본 사진을 뽑아 숫자로 알려 주는 `sheet` 명령이 하나 더 있습니다(아직 Release 전, 아래). 영상을 봤다는 뜻은 아닙니다.
 
 ```powershell
 python scripts/av_check.py pace --audio "C:\work\narration.wav" --script "C:\work\script.txt"
@@ -561,6 +589,29 @@ python scripts/av_check.py duration --input "C:\work\clip.mp4" --ffmpeg "C:\tool
 **합성 소리로 실제 실행한 값.** 16 kHz 합성 톤 8.5초(소리 2.0초·쉼 0.6초·소리 2.5초·쉼 0.4초·소리 3.0초)와 대본 57음절(괄호 안 5음절, 숫자 5개·영문 3개는 세지 않음)로 돌렸더니 종료 0, 쉼 2개(0.6초·0.4초, 합계 1.0초), 초당 음절 수는 쉼 포함 6.706·쉼 제외 7.6·파일 전체 6.706, 괄호를 뺀 파일 전체는 6.118 이었습니다. 읽을 수 없는 입력(WAV 머리글만 흉내 낸 깨진 파일과 한글 없는 대본)은 종료 3, 상대 경로는 종료 2(`path_not_absolute`)였습니다. 합성 톤이라 실제 사람 목소리에서도 같다는 보장은 아닙니다(미확인). 전체 출력과 필드 설명은 `docs/av_check-contract.md` 에 있습니다.
 
 필드 하나하나의 설명과 실제 출력 예시는 [av_check 호출 계약](docs/av_check-contract.md)에 있습니다.
+
+### 8.8 plan_compare.py (도면·모델 표 비교)
+
+도면에서 읽은 평면 표와 3D 모델에서 다시 읽은 표를 견주어 **벽·문·창이 서로 짝이 되는지 세고, 짝에서 위치 차·벽 길이 차·문·창 폭 차를 계산해 범주별 개수·중앙값·최댓값(정수 mm)으로만 알려 주며, 못 본 것을 적는 참고 도구**입니다. 좋다·나쁘다를 가리지 않고 아무것도 막지 않습니다. 아직 Release 로 내지 않은 기능입니다. 표의 모양은 소담 쪽 계약 `plan_evidence` v1 만 따르며, 소담 프로그램의 코드는 이 저장소에 없습니다.
+
+```powershell
+cmd /c "python scripts\plan_compare.py < C:\work\pair.json"
+```
+
+- **입력.** 표준 입력으로 JSON 한 덩어리 `{"drawing": <표>, "model": <표>, "plan_align": <맞춤 입력>}`. 명령줄 인자는 받지 않고(`-h` 만 도움말), 파일을 열거나 쓰지 않으며 네트워크도 쓰지 않습니다. `plan_align` 은 두 표에서 같은 자리를 가리키는 점 3개 이상(64개까지)과 두 표의 지문(`digests`)입니다. 점마다 `refs`(그 점이 놓인 벽·문·창의 범주와 두 표의 id)를 적으면 맞춤에 쓴 요소를 알 수 있어 차이 수치를 냅니다. `refs` 를 생략하거나 일부만 적으면 맞춤은 받지만 수치는 내지 않고 사유(`align_refs_missing`)를 적습니다.
+- **차이 수치.** 짝에서 위치 차(`offset`), 벽 길이 차(`length`), 문·창 폭 차(`width`)를 계산하고, 보고서에는 범주·측정 종류별 `{n, median, max}`(표본 수·중앙값·최댓값, 정수 mm)만 냅니다. 짝별 값은 보고서에 없습니다. 맞춤에 쓴 짝(맞춤 점과 같은 자리를 가진 요소의 짝)은 표본에서 빼고 `pairs_on_alignment_points`·`align_used` 로 알립니다. 허용치나 합격선은 없습니다.
+- **짝은 가장 가까운 이웃입니다.** 반경 1000 mm 는 짝 후보만 제한합니다. 엉뚱한 이웃과 짝이 될 수 있고 진짜 대응 요소가 멀리 있으면 짝 없이 남을 수 있어서(`compare.pairing_note`), 최댓값이 작아도 어긋남이 작다는 뜻이 아닙니다.
+- **상태 5가지.** `compared`·`compared_empty`(종료 0), `stopped_unknown`·`shape_invalid`·`align_rejected`(종료 1: 아무것도 비교하지 않았고 모두 미확인). 입력을 읽지 못했거나 계산을 끝내지 못하면(`compute_timeout` 포함) 종료 2 와 JSON 한 줄(`input_rejected`)만 냅니다. 지문과 `thresholds` 는 끝난 보고(종료 0·1)에만 있고 도움말과 종료 2 출력에는 없습니다. **종료 0 은 보고서를 끝까지 썼다는 뜻일 뿐, 통과나 합격이 아닙니다.**
+- **한도.** 표 한 장 256 KiB, 맞춤 입력 24 KiB, 전체 입력 549,888 바이트, 읽기·계산 각 10초, 목록 하나에 1024개까지. 전체 입력이 바이트 한도를 넘으면 읽는 도중 곧바로 거부하고(`stdin_too_big`), 표별 한도(`table_too_big`)는 다 읽은 뒤에 판단합니다. 읽기가 10초를 넘으면(10.000초 딱 맞으면 통과) `stdin_timeout` 입니다.
+- **한계.**
+  - 20 mm 는 맞춤 검사의 기준입니다(같은 두 점 사이 거리가 두 표에서 다른 정도, 그리고 평균 이동 뒤 점마다 남는 거리). 그래서 20 mm 이하의 어긋남은 그 검사로 잡히지 않습니다.
+  - 방(`rooms`)과 벽 두께는 견주지 않고, 문·창 높이는 계약에 없습니다.
+  - 독립 출처 여부는 언제나 "독립 출처 미확인"입니다.
+  - 두 표가 같은 방향으로 같이 틀린 맞춤 오류는 잡지 못합니다.
+  - 짝이 하나도 없으면(`compared_empty`) 두 표 모두 확인하지 못한 것으로 적습니다. 숫자는 힌트이며 판정이 아닙니다. 실제 도면과 모델로는 시험하지 못했습니다(미확인).
+  - 짝 수치를 그림으로 그려 주는 기능은 이 버전에 없고 별도 검토를 기다립니다.
+
+입력 모양·`refs` 규칙·맞춤 거부 이유 8가지·못 본 것 11가지·상태와 종료 코드·실제 실행한 값은 [plan_compare 호출 계약](docs/plan_compare-contract.md)에 있습니다.
 
 ## 9. 작동 방법과 워크플로우
 
@@ -615,13 +666,13 @@ SoDam-RenderBoss/
   agents/            renderboss-reviewer.md            읽기 전용 검수자
   hooks/             hooks.json, renderboss-hint.mjs   안내 한 줄 훅 (Node.js)
   skills/renderboss/ SKILL.md, generators.md           절차서, 도구별 명령·지시문 틀
-  scripts/           render_guard.py, builtin_guard.py, comfy_connector.py, retouch_check.py, render_gate.py, av_check.py
+  scripts/           render_guard.py, builtin_guard.py, comfy_connector.py, retouch_check.py, render_gate.py, av_check.py, plan_compare.py
   workflows/         qwen-image-edit-2511.api.json, qwen-image-2512.api.json   ComfyUI 작업 설계도 틀
   tests/             단위 시험 (unittest)
-  docs/              HANDOVER-archviz-router.md, readme-html/ (HTML 문서를 만드는 틀)
+  docs/              HANDOVER-archviz-router.md, plan_compare-contract.md
   LICENSE, NOTICE, LICENSES/MIT-upstream.txt, THIRD_PARTY_NOTICES.md, THIRD_PARTY_NOTICES.en.md
   requirements.txt   Pillow 10 이상 13 미만
-  README.md, README.en.md, README.html, README.en.html
+  README.md, README.en.md
   codex/             Codex판 (안내: codex/README.md)
   agy/               Antigravity판 (설치 프로그램 install.py, 플러그인 plugins/sodam-renderboss/)
   .agents/plugins/   marketplace.json   Codex판 마켓플레이스 (codex/ 안의 플러그인을 가리킴)
@@ -633,7 +684,7 @@ Claude Code는 저장소 루트의 플러그인 부품(`skills/`, `agents/`, `ho
 
 | 문서 | 위치 | 내용 |
 |---|---|---|
-| 이 문서 | `README.md` / `README.en.md` / `README.html` / `README.en.html` | 한·영, Markdown·HTML (내용 동일) |
+| 이 문서 | `README.md` / `README.en.md` | 한·영 (내용 동일) |
 | 도구별 명령 | [`skills/renderboss/generators.md`](skills/renderboss/generators.md) | Codex·Antigravity·ComfyUI 실행법과 지시문 틀 |
 | 절차서 | [`skills/renderboss/SKILL.md`](skills/renderboss/SKILL.md) | Claude가 따르는 순서와 약속 |
 | 라이선스 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`LICENSES/MIT-upstream.txt`](LICENSES/MIT-upstream.txt) | [17장](#17-법률과-라이선스) |
@@ -683,7 +734,8 @@ Claude Code는 저장소 루트의 플러그인 부품(`skills/`, `agents/`, `ho
 - **시험 환경** 정식 시험은 Windows 11의 격리 환경에서 진행했습니다. Linux 호환성은 WSL2의 Ubuntu에서 단위 시험으로 추가 확인했습니다. macOS, 독립 설치한 Linux, 22GB보다 작은 그래픽카드는 시험하지 않았습니다.
 - **보정 확인 도구(`retouch_check.py`)는 의심 표시일 뿐입니다.** 시험 그림에서 9×9 픽셀 작은 물체와 41×31 픽셀 중간 물체는 기본 한도로 못 찾았고, 선이 하나도 없는 그림(전체 흰색 ↔ 전체 검정)은 면적이 전부 바뀌어도 "못 찾음"으로 나왔습니다. 아주 센 빛 기울기나 강한 JPEG 재저장(시험 그림의 품질 30)은 "의심"으로 나올 수 있습니다. 합성 시험 그림 한 장씩으로 본 값이므로, "못 찾음"이어도 눈으로 확인하세요.
 - **렌더 확인 도구(`render_gate.py`)는 참고용 표시일 뿐입니다.** 점수와 표시(소견)만으로는 작업을 막지 않고 종료 코드도 바꾸지 않으며(못 읽은 그림이 있을 때만 종료 1), 표시가 없다고 안전한 것도 아닙니다. 하얀 빈 그림도 빈 면 점수가 약 886 으로 높게 나와 700 은 "눈으로 보세요" 수준의 힌트이고, 반복무늬는 8~64 픽셀 간격만 봅니다. 사람이 찍혔는지는 판단하지 않고(`unknown`), 검토 기록은 입력한 값일 뿐 누가 봤는지 도구는 알 수 없습니다. 공유 폴더(UNC)·원격 폴더 읽기(운영체제가 처리함)와 Windows 밖에서 폴더를 지키는 방식은 이 PC에서 실행해 확인하지 못했습니다(미확인). 외부 생성 서비스로 보내지 않는 것은 코드로 확인했습니다. `review` 의 `unseen` 목록이 비어 있어도 모든 것을 봤다는 증거가 아닙니다. 통과해도 눈으로 확인하세요.
-- **소리 속도 확인 도구(`av_check.py`)는 숫자만 줍니다.** 음성 인식이 없어 속도는 대본 글자 수 ÷ 소리 길이이고, 쉼은 0.26초 이상만 찾으며, 기준값은 모두 시작값(추정)입니다. 숫자·영문은 세지 않고, 판정은 없으며, 사람이 들어야 합니다. `duration`(v0.8.0 부터)은 길이와 영상·소리 줄기 유무만 내며 영상을 봤다는 뜻이 아니고, 쓰려면 ffmpeg 를 따로 설치해야 합니다. 이 문서의 실행값은 합성 톤 소리로 낸 것이고 실제 사람 목소리에서는 미확인입니다.
+- **소리 속도 확인 도구(`av_check.py`)는 숫자만 줍니다.** 음성 인식이 없어 속도는 대본 글자 수 ÷ 소리 길이이고, 쉼은 0.26초 이상만 찾으며, 기준값은 모두 시작값(추정)입니다. 숫자·영문은 세지 않고, 판정은 없으며, 사람이 들어야 합니다. `duration`(v0.8.0 부터)은 길이와 영상·소리 줄기 유무만 내며 영상을 봤다는 뜻이 아니고, 쓰려면 ffmpeg 를 따로 설치해야 합니다. `sheet`(아직 Release 전)는 일부 프레임만 뽑으며 그림과 숫자는 판정이 아니고, 읽는 도중 파일이 바뀌는 것을 모두 막지는 못합니다. 이 문서의 실행값은 합성 톤 소리와 단색 합성 영상으로 낸 것이고 실제 사람 목소리·실제 건축 영상에서는 미확인입니다.
+- **도면·모델 표 비교 도구(`plan_compare.py`)의 수치는 힌트입니다.** 짝은 가장 가까운 이웃이어서 엉뚱한 요소와 짝이 될 수 있고, 최댓값이 작아도 어긋남이 작다는 뜻이 아닙니다. 20 mm 는 맞춤 검사의 기준이라 20 mm 이하의 어긋남은 그 검사로 잡지 못하고, 두 표가 같이 틀린 맞춤 오류도 잡지 못합니다. 방과 벽 두께는 견주지 않고 독립 출처는 언제나 미확인이며, 종료 0 을 통과로 읽으면 안 됩니다([8.8](#88-plan_comparepy-도면모델-표-비교)).
 - **도구 속도·품질:** [2장](#2-주요-기능) 표의 수치는 1회 측정(1회 관측)입니다. 도구 버전과 계정 상태에 따라 달라집니다.
 
 ### 실측 결과 (개발 PC 1대, 2026-11-20, ComfyUI)
@@ -753,15 +805,6 @@ claude plugin validate .
 **배포 방법**
 
 작업 브랜치의 변경을 Pull Request로 `main`에 병합하면 사용자는 `main`에서 설치할 수 있습니다. `.claude-plugin/plugin.json`과 `.claude-plugin/marketplace.json`의 Claude Code판 버전은 같은 번호로 맞춥니다. 두 번호가 일치하는지 자동 시험으로 확인합니다. 병합 후 같은 번호로 Git 태그와 [GitHub 릴리스](https://github.com/sodam-ai/SoDam-RenderBoss/releases)를 만듭니다. 설치한 플러그인은 `claude plugin update sodam-renderboss`로 갱신하세요.
-
-**HTML 문서 다시 만들기:** `README.html`, `README.en.html` 은 Markdown에서 Pandoc으로 만든 파일입니다. `.md` 를 고친 뒤 저장소 폴더에서 다시 만드세요.
-
-```
-pandoc README.md -f gfm -t html5 -s --no-highlight --wrap=none --lua-filter docs/readme-html/links.lua --template docs/readme-html/template.html --metadata-file docs/readme-html/ko.yaml -o README.html
-pandoc README.en.md -f gfm -t html5 -s --no-highlight --wrap=none --lua-filter docs/readme-html/links.lua --template docs/readme-html/template.html --metadata-file docs/readme-html/en.yaml -o README.en.html
-```
-
-쓰는 파일은 `docs/readme-html/` 의 `template.html`(모양), `links.lua`(README.md 링크를 README.html 로 바꿈), `ko.yaml`·`en.yaml`(제목과 짧은 안내 문구)입니다.
 
 ## 15. 업데이트 내용 요약
 
@@ -1086,7 +1129,7 @@ Windows 11의 격리 환경에서 정식 시험을 진행했고, WSL2의 Ubuntu�
 <details>
 <summary>영상·CAD·3D도 되나요?</summary>
 
-아니요. 이 플러그인의 범위는 건물·건축·인테리어 **이미지**입니다. 영상을 만들지 않습니다. `av_check.py`([8.7](#87-av_checkpy-소리-속도-확인))만 있습니다. 나레이션 소리의 속도를 숫자로 재는 `pace` 와, 영상·소리 파일의 길이만 알려 주는 `duration`(v0.8.0 부터, 영상을 봤다는 뜻이 아님)이며 판정은 하지 않습니다.
+아니요. 이 플러그인의 범위는 건물·건축·인테리어 **이미지**입니다. 영상을 만들지 않습니다. `av_check.py`([8.7](#87-av_checkpy-소리-속도-확인))만 있습니다. 나레이션 소리의 속도를 숫자로 재는 `pace` 와, 영상·소리 파일의 길이만 알려 주는 `duration`(v0.8.0 부터, 영상을 봤다는 뜻이 아님), 영상에서 견본 사진을 뽑아 숫자로 알려 주는 `sheet`(아직 Release 전, 영상을 봤다는 뜻이 아님)이며 판정은 하지 않습니다.
 
 </details>
 

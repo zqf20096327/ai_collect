@@ -2,6 +2,15 @@
 💛 Awesome-Mental-Health-LLMs 💛
 </h1>
 
+<p align="center">
+  🌐 <strong>Paper Library</strong> &nbsp;·&nbsp;
+  <a href="https://emo-gml.github.io/Awesome-Mental-Health-LLMs/?lang=en"><strong>English</strong></a>
+  &nbsp;|&nbsp;
+  <a href="https://emo-gml.github.io/Awesome-Mental-Health-LLMs/?lang=zh"><strong>中文版</strong></a>
+  <br>
+  Search papers by topic, year, or author. Updated daily.
+</p>
+
 <div align="center" style="
   background: linear-gradient(135deg, #E8F5F0 0%, #F8F3E8 100%);
   padding: 22px 18px;
@@ -27,7 +36,7 @@ to support the Awesome-Mental-Health-LLMs project ✨
 <br>
 <em></em>
 
-</div
+</div>
 
 ---
 ## 💙 From Pattern Recognizers to Personalized Companions: A Survey of Large Language Models in Mental Health
@@ -52,8 +61,259 @@ If you find missing work or have suggestions, feel free to open an issue or cont
 We would like to acknowledge the researchers, clinicians, and practitioners devoted to advancing mental health and mental-health-oriented AI. In a time when mental health challenges continue to rise worldwide, their steady efforts have driven meaningful progress and made new possibilities achievable.
 ## 🔄 Updates (2026, Ongoing)
 
-<details open>
-<summary><strong>🆕 Update v1.10 · 4 papers</strong> — Therapy Strategies, Psychiatric Evaluation & Client Simulation</summary>
+<details>
+<summary><strong>🆕 Update v1.11 · 61 papers</strong> — Multi-Session Counseling &amp; Mental Health LLMs</summary>
+
+- **Lyncia-o1: Learning Multi-Session Counseling through Interactive Reinforcement Learning**<br>
+  *arXiv 2026* · `Multi-Session Counseling` · `Interactive Reinforcement Learning`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.27068) · [💻 Code](https://github.com/Lingxi-mental-health/Lyncia-o1) <!-- mindlit:papers -->
+
+- **A Large Language Model-Powered Exposure Therapy Homework Assistant for Youth With Anxiety: Formative Evaluation Based on Clinician Feedback**<br>
+  *JMIR Form Res 2026* · `Exposure Therapy` · `Youth Anxiety`<br>
+  [📄 Paper](https://doi.org/10.2196/103155)
+
+- **Rethinking AI's Role in Mental Health Help-Seeking**<br>
+  *JMIR Ment Health 2026* · `Mental Health Help-Seeking`<br>
+  [📄 Paper](https://doi.org/10.2196/109707)
+
+- **Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling**<br>
+  *arXiv 2026* · `Counseling Evaluation` · `Multimodal LLMs`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.28948)
+
+- **Electronic Health Record-Based Prediction of Suicide-Related Events Using Loneliness Indicators in Older Adults: Retrospective Cohort Study**<br>
+  *JMIR Med Inform 2026* · `Suicide Risk Prediction` · `Electronic Health Records`<br>
+  [📄 Paper](https://doi.org/10.2196/103503)
+
+- **Trust in Large Language Model-Based Conversational Agents for Mental Health Support: Systematic Review**<br>
+  *J Med Internet Res 2026* · `Trust` · `Systematic Review`<br>
+  [📄 Paper](https://doi.org/10.2196/104685)
+
+- **Healthcare access and relational barriers associated with generative AI use for mental health among college students**<br>
+  *J Am Coll Health 2026* · `Mental Health Access` · `College Students`<br>
+  [📄 Paper](https://doi.org/10.1080/07448481.2026.2773048)
+
+- **The burden of autonomy: Ethical concerns among active therapeutic users of generative artificial intelligence for emotional and mental health support**<br>
+  *Psychol Serv 2026* · `AI Ethics` · `Emotional Support`<br>
+  [📄 Paper](https://doi.org/10.1037/ser0001106)
+
+- **SuiChat-CN: A Chinese Dataset for Suicide Risk Assessment in Public Telegram Group Chats**<br>
+  *arXiv 2026* · `Suicide Risk Assessment` · `Chinese Dataset`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.20388)
+
+- **Boamente Prisma: An LLM-based digital phenotyping tool for detection and explanation of suicidal ideation in user-generated text**<br>
+  *Artif Intell Med 2026* · `Suicidal Ideation` · `Digital Phenotyping`<br>
+  [📄 Paper](https://doi.org/10.1016/j.artmed.2026.103591)
+
+- **TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students**<br>
+  *arXiv 2026* · `Emotional Support` · `Professional Boundaries`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.19753)
+
+- **Growing Old in Latent Space: Auditing Condition-Specific Reliance on Age in Emergency Triage with VAE-LLM Counterfactuals**<br>
+  *arXiv 2026* · `Bias Evaluation` · `Emergency Triage`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.16769)
+
+- **&#91;Artificial Intelligence in Psychotherapy: Challenges and Opportunities of Large Language Models (LLMs) for Psychological Practice&#93;**<br>
+  *Fortschr Neurol Psychiatr 2026* · `Psychotherapy` · `Clinical Practice`<br>
+  [📄 Paper](https://doi.org/10.1055/a-2970-6914)
+
+- **Effectiveness comparison of generative AI and traditional group intervention in alleviating emotional distress among young adults: A randomized controlled trial**<br>
+  *Psychiatry Res 2026* · `Emotional Distress` · `Randomized Trial`<br>
+  [📄 Paper](https://doi.org/10.1016/j.psychres.2026.117669)
+
+- **Thematic Framing, Geographic Location, and Temporal Patterns in Depression-Related Discourse on a Chinese Lifestyle Platform Using Latent Dirichlet Allocation and Sentiment Analysis: Computational Content Analysis**<br>
+  *JMIR Form Res 2026* · `Depression` · `Social Media`<br>
+  [📄 Paper](https://doi.org/10.2196/94706)
+
+- **Structured Intervention Modeling and Reinforcement Alignment for Cognitive Behavioral Therapy Counseling**<br>
+  *arXiv 2026* · `CBT` · `Reinforcement Learning`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.10964)
+
+- **MemMESC: An Emotional Schema Memory Framework for Multimodal Emotional Support Conversation**<br>
+  *arXiv 2026* · `Multimodal Emotional Support` · `Memory`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.10920)
+
+- **Surface Similarity Alone Is Insufficient for Simulation Fidelity: Stable Factor Alignment for Mental Health User Simulation**<br>
+  *arXiv 2026* · `Patient Simulation` · `Simulation Fidelity`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.07594)
+
+- **Generative AI-driven uncertainty and employee AI use anxiety: a three-wave study**<br>
+  *Front Psychiatry 2026* · `Workplace Anxiety` · `AI Adoption`<br>
+  [📄 Paper](https://doi.org/10.3389/fpsyt.2026.1984684)
+
+- **Exploring ChatGPT Responses to Panic Attack: Scenario-Based Experiment**<br>
+  *J Med Internet Res 2026* · `Panic Attacks` · `ChatGPT`<br>
+  [📄 Paper](https://doi.org/10.2196/92934)
+
+- **Guided narrative reconstruction vs. empathic dialogue: personalized pathways for generative AI-delivered depression interventions**<br>
+  *Front Public Health 2026* · `Depression Intervention` · `Empathic Dialogue`<br>
+  [📄 Paper](https://doi.org/10.3389/fpubh.2026.1962558)
+
+- **PsyCogSim: Creating and Evaluating Psychiatry Interview Transcript Generation using Cognitive Model based Synthetic Patient Simulation**<br>
+  *arXiv 2026* · `Patient Simulation` · `Psychiatric Interviews`<br>
+  [📄 Paper](https://arxiv.org/abs/2612.04775)
+
+- **Elicitation, disclosure, and scoring errors in the assessment of suicidal thoughts and behaviors: transcript analysis of undergraduate psychology students interviewing an LLM-based virtual patient**<br>
+  *Front Psychol 2026* · `Suicide Risk Assessment` · `Virtual Patients`<br>
+  [📄 Paper](https://doi.org/10.3389/fpsyg.2026.1973816)
+
+- **Does AI doctor consultation exacerbate health anxiety? A multiple-path analysis of health information overload, illness uncertainty, and perceived health threat**<br>
+  *Front Public Health 2026* · `Health Anxiety` · `AI Consultation`<br>
+  [📄 Paper](https://doi.org/10.3389/fpubh.2026.2001705)
+
+- **Artificial Intelligence in Digital Depression Care: Current Applications, Challenges, and Future Directions**<br>
+  *Brain Behav 2026* · `Depression Care` · `Digital Health`<br>
+  [📄 Paper](https://doi.org/10.1002/brb3.71965)
+
+- **The Many Faces and Facets of Technology in Psychiatry**<br>
+  *Am J Psychiatry 2026* · `Digital Psychiatry`<br>
+  [📄 Paper](https://doi.org/10.1176/appi.ajp.20260947)
+
+- **AI-powered insights for mental health providers: a retrospective observational mixed methods study**<br>
+  *Front Digit Health 2026* · `Mental Health Providers` · `Clinical Practice`<br>
+  [📄 Paper](https://doi.org/10.3389/fdgth.2026.2003341)
+
+- **BioLLMAgent: A Hybrid Framework with Enhanced Structural Interpretability for Simulating Human Decision-Making in Computational Psychiatry**<br>
+  *IEEE J Biomed Health Inform 2026* · `Computational Psychiatry` · `Agent Simulation`<br>
+  [📄 Paper](https://doi.org/10.1109/jbhi.2026.3758614)
+
+- **DIPSY: Evaluating Diagnostic Information Acquisition in LLM-Based Psychiatric Interviews**<br>
+  *arXiv 2026* · `Psychiatric Interviews` · `Clinical Evaluation`<br>
+  [📄 Paper](https://arxiv.org/abs/2611.38986)
+
+- **Large Language Models (LLMs) in Mental Health: Scoping Review of Clinical Promise, Human Factors, and Implementation Challenges**<br>
+  *JMIR Ment Health 2026* · `Mental Health LLMs` · `Scoping Review`<br>
+  [📄 Paper](https://doi.org/10.2196/101785)
+
+- **'Talking to the Moon': Adolescents' Experiences of Generative AI for Mental Health in a Non-Western Context**<br>
+  *Eur Psychiatry 2026* · `Adolescents` · `Generative AI`<br>
+  [📄 Paper](https://doi.org/10.1192/j.eurpsy.2026.12290)
+
+- **Effectiveness of Generative AI-Based Interventions in Behavioral Medicine: Systematic Review and Meta-Analysis of Randomized Controlled Trials**<br>
+  *J Med Internet Res 2026* · `Behavioral Medicine` · `Meta-Analysis`<br>
+  [📄 Paper](https://doi.org/10.2196/108789)
+
+- **Generative AI Chatbot Responses to Suicide and Self-Harm: Systematic Review**<br>
+  *J Med Internet Res 2026* · `Suicide Prevention` · `Chatbot Safety`<br>
+  [📄 Paper](https://doi.org/10.2196/103517)
+
+- **Generative AI Adoption Among Swedish Psychologists and Psychology Master's Students: Cross-Sectional Survey**<br>
+  *JMIR Ment Health 2026* · `AI Adoption` · `Psychology Training`<br>
+  [📄 Paper](https://doi.org/10.2196/107511)
+
+- **SBERT-InterpEVAL: A Semantic Evaluation Framework for Large Language Models in Fine-Grained Mental Health Topic Classification**<br>
+  *arXiv 2026* · `Topic Classification` · `Evaluation`<br>
+  [📄 Paper](https://arxiv.org/abs/2611.36170)
+
+- **LLMPatients: an interpretable LLM-based virtual patient platform for multi-session psychotherapy training**<br>
+  *Front Digit Health 2026* · `Virtual Patients` · `Psychotherapy Training`<br>
+  [📄 Paper](https://doi.org/10.3389/fdgth.2026.1920920)
+
+- **"Please Reach Out": Evaluating LLM Referrals to Professional Support After Mental Health Disclosures**<br>
+  *arXiv 2026* · `Professional Referrals` · `Safety Evaluation`<br>
+  [📄 Paper](https://arxiv.org/abs/2611.35227)
+
+- **When patients speak more to machines: Active ingredients, mechanisms, and limitations of mental health support from large language models**<br>
+  *Eur Psychiatry 2026* · `Mental Health Support` · `Therapeutic Mechanisms`<br>
+  [📄 Paper](https://doi.org/10.1192/j.eurpsy.2026.12280)
+
+- **Alzheimer Disease and Related Dementias Caregiver Burden on Reddit: Large Language Model-Assisted Measurement Study**<br>
+  *JMIR Aging 2026* · `Caregiver Burden` · `Social Media`<br>
+  [📄 Paper](https://doi.org/10.2196/103305)
+
+- **What, Who, and When: Structured Harm Assessment for Mental Health Safety via Short Reasoning**<br>
+  *arXiv 2026* · `Mental Health Safety` · `Harm Assessment`<br>
+  [📄 Paper](https://arxiv.org/abs/2611.33263)
+
+- **Generative AI Use for Mental Health Support Among Students at a UK University: Cross-Sectional Study**<br>
+  *JMIR Ment Health 2026* · `Student Mental Health` · `Generative AI`<br>
+  [📄 Paper](https://doi.org/10.2196/96196)
+
+- **Preliminary Evaluation of an In-Person Generative AI Literacy Program in Psychiatric Services and Community Settings**<br>
+  *Schizophr Bull Open 2026* · `AI Literacy` · `Psychiatric Services`<br>
+  [📄 Paper](https://doi.org/10.1093/schizbullopen/sgag045)
+
+- **The Experience of an Adult With a Mental Disorder Using Artificial Intelligence to Support Mental Health Recovery: A Constructivist Qualitative Single-Case Study**<br>
+  *J Psychiatr Ment Health Nurs 2026* · `Mental Health Recovery` · `Qualitative Study`<br>
+  [📄 Paper](https://doi.org/10.1111/jpm.70219)
+
+- **Right Destination, Wrong Journey: Synthetic Counseling Dialogues Miss Human Interactional Dynamics**<br>
+  *arXiv 2026* · `Counseling Dialogue` · `Simulation Fidelity`<br>
+  [📄 Paper](https://arxiv.org/abs/2611.31686)
+
+- **Explainable Emotion and Mental Health Reasoning in Large Language Models Using Theories of Emotion**<br>
+  *arXiv 2026* · `Emotion Reasoning` · `Explainability`<br>
+  [📄 Paper](https://arxiv.org/abs/2611.29628)
+
+- **Feasibility of a Chatbot-Based Intervention to Support Case Management for Patients at Risk of Suicide in the Emergency Department: A Pilot Study**<br>
+  *Healthcare (Basel) 2026* · `Suicide Prevention` · `Chatbot Intervention`<br>
+  [📄 Paper](https://doi.org/10.3390/healthcare14223981)
+
+- **Deep learning for multimodal depression detection: A review**<br>
+  *Neural Netw 2026* · `Multimodal Depression Detection` · `Review`<br>
+  [📄 Paper](https://doi.org/10.1016/j.neunet.2026.109934)
+
+- **Large language models for mental health**<br>
+  *Front Digit Health 2026* · `Mental Health LLMs`<br>
+  [📄 Paper](https://doi.org/10.3389/fdgth.2026.1901454)
+
+- **Resource Loss, Loneliness, and Depressive Symptoms Among Middle-Aged and Older Adults During COVID-19: A Moderated Mediation Analysis and LLM-Based Computational Replication**<br>
+  *Behav Sci (Basel) 2026* · `Depressive Symptoms` · `Computational Replication`<br>
+  [📄 Paper](https://doi.org/10.3390/bs16112146)
+
+- **The Use of Large Language Models in Literature Reviews of Biological Psychiatry Research: Promises and Pitfalls**<br>
+  *Biol Psychiatry 2026* · `Biological Psychiatry` · `Literature Reviews`<br>
+  [📄 Paper](https://doi.org/10.1016/j.biopsych.2026.11.002)
+
+- **AI and mixed reality in child and adolescent psychiatry: where we were, where we are, and where we are headed**<br>
+  *Front Child Adolesc Psychiatry 2026* · `Child Psychiatry` · `Mixed Reality`<br>
+  [📄 Paper](https://doi.org/10.3389/frcha.2026.1960707)
+
+- **Comparative Assessment of AI Chatbot Responses to Parental Questions on Pediatric Dental Anxiety and Behavior Guidance: Accuracy, Reliability, Readability, and Day-to-Day Consistency**<br>
+  *Children (Basel) 2026* · `Dental Anxiety` · `Chatbot Evaluation`<br>
+  [📄 Paper](https://doi.org/10.3390/children13111544)
+
+- **Generative AI Chatbot Use for Mental Health Support, Symptoms, and Help-Seeking in Young Adults**<br>
+  *JAMA Netw Open 2026* · `AI Chatbots` · `Help-Seeking`<br>
+  [📄 Paper](https://doi.org/10.1001/jamanetworkopen.2026.47599)
+
+- **Cognitive Regulation in Generative AI Use: A Network Study of Anxiety and Dependence Among Foreign Language Majors**<br>
+  *J Intell 2026* · `Anxiety` · `AI Dependence`<br>
+  [📄 Paper](https://doi.org/10.3390/jintelligence14110280)
+
+- **Automated Assessment of Interventions in Personalized Cognitive Behavioural Therapy Using Large Language Models: Development and Validation of the LLM-ITIS**<br>
+  *Clin Psychol Psychother 2026* · `CBT` · `Intervention Assessment`<br>
+  [📄 Paper](https://doi.org/10.1002/cpp.70375)
+
+- **Large Language Models in Multi-Turn Mental Health Dialogues: Simulation-Based Boundary Safety Evaluation Study**<br>
+  *JMIR Form Res 2026* · `Multi-Turn Dialogue` · `Safety Evaluation`<br>
+  [📄 Paper](https://doi.org/10.2196/96433)
+
+- **AI chatbot-associated psychiatric symptoms: a narrative review of publicly available reports and media accounts**<br>
+  *Discov Ment Health 2026* · `Chatbot Safety` · `Psychiatric Symptoms`<br>
+  [📄 Paper](https://doi.org/10.1007/s44192-026-00619-w)
+
+- **INTEGRATION OF ARTIFICIAL INTELLIGENCE IN THE PROFESSIONAL ACTIVITY OF MENTAL HEALTH SPECIALISTS**<br>
+  *Georgian Med News 2026* · `AI Adoption` · `Mental Health Professionals`<br>
+  [📄 Paper](https://pubmed.ncbi.nlm.nih.gov/43148524)
+
+- **Interpretable speech biomarkers of psychological resilience in major depressive disorder via expert-guided large language models**<br>
+  *BMC Psychiatry 2026* · `Depression` · `Speech Biomarkers`<br>
+  [📄 Paper](https://doi.org/10.1186/s12888-026-08584-y)
+
+- **Emotion-informed associative learning in large language models for mental health detection from speech**<br>
+  *Npj Ment Health Res 2026* · `Speech Analysis` · `Mental Health Detection`<br>
+  [📄 Paper](https://doi.org/10.1038/s44184-026-00236-z)
+
+- **Usability and acceptability of an LLM-Enabled collaborative care app for home-based depression support: A multi-stakeholder mixed-methods study**<br>
+  *Digit Health 2026* · `Depression Support` · `Collaborative Care`<br>
+  [📄 Paper](https://doi.org/10.1177/20552076261495459)
+
+<!-- /mindlit:papers -->
+
+</details>
+
+<details>
+<summary><strong>Update v1.10 · 4 papers</strong> — Therapy Strategies, Psychiatric Evaluation & Client Simulation</summary>
 
 - **Move by Move: Measuring and Steering How LLMs Conduct Psychotherapy**  
   *arXiv 2026* · `Therapy Strategies`  
@@ -386,6 +646,8 @@ https://github.com/nobel-postech/mirror)]
 - (*EMNLP'25*) MIND: Towards Immersive Psychological Healing with Multi-Agent Inner Dialogue [[📝 Paper](https://aclanthology.org/2025.findings-emnlp.499/)] 
 - (*Arxiv'25*) Supporting Construction Worker Well-Being with a Multi-Agent Conversational AI System [[📝 Paper](https://arxiv.org/abs/2506.07997)] 
 ### 2.4 Ensuring Safety, Reliability, and Responsible Development
+- (*CHBR'26*) Digital technologies and artificial intelligence in eating disorders: A scoping review of prevention, screening, and treatment approaches [[📝 Paper](https://doi.org/10.1016/j.chbr.2026.100963)]
+- (*Appl. Sci.'24*) AI Chatbots for Mental Health: A Scoping Review of Effectiveness, Feasibility, and Applications [[📝 Paper](https://doi.org/10.3390/app14135889)]
 - (*EMNLP'25*) EmoAgent: Assessing and Safeguarding Human-AI Interaction for Mental Health Safety [[📝 Paper](https://aclanthology.org/2025.emnlp-main.594/)] 
 - (*Arxiv'25*) PsyLite Technical Report [[📝 Paper](https://arxiv.org/abs/2506.21536)] [[💻 Code](https://github.com/Jundifang/PsyLite)]
 - (*Arxiv'25*) RHealthTwin: Towards Responsible and Multimodal Digital Twins for Personalized Well-being [[📝 Paper](https://arxiv.org/abs/2506.08486)] [[💻 Code](https://github.com/turna1/ResponsibleHealthTwin-RHT-)]

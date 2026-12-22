@@ -708,3 +708,5 @@ Watch for the stateful AMH Agent Coordinator, Cache Guardian, Change Guardian, P
 
              A M H  //  W T
 ```
+
+<!-- clauderules-verify:qEg9NAY7jG0ItgZyGubkx9gm -->

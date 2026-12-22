@@ -117,7 +117,7 @@ In **Settings > Connection**, set **Provider** to **OpenAI-compatible API**. The
 | vLLM, LM Studio and other servers | the server's address ending in `/v1`                      |
 
 - **Your llama.cpp and Ollama addresses are kept.** Switch **Provider** back to return to them.
-- **API keys are saved per address**, encrypted for your Windows account. A key is only ever sent to the address you entered it for.
+- **API keys are saved per address**, encrypted for your Windows account. A key is only ever sent to the address you entered it for. If the address starts with `http://` (or has no `http`/`https` at all) and isn't on this PC or your local network, Settings warns you before saving, because the key would travel unencrypted. Use `https://`.
 - **Pick the model** in the list at the top of the window. LlamaC never switches a paid API to another model by itself.
 - **Long chats are compressed at about 400k tokens.** Cloud APIs don't report their context size, so LlamaC assumes a large one. If a model's limit is smaller, the first message that doesn't fit is compressed and sent again by itself, and LlamaC remembers that model's size. To compress earlier, or to save costs, set **Context limit** (Settings > Context & compression).
 - **If the server silently leaves out older messages** (some do, instead of reporting an error), LlamaC notices, says so in the status line, remembers a smaller size for that model and compresses the chat from then on.
@@ -238,6 +238,8 @@ The **MCP** button in the input box starts and stops single servers, and shows t
 1. First, old tool results are replaced by a one-line note. This is instant, and in agent work it is often enough.
 2. If that isn't enough, the model summarizes the older part of the chat. The original messages stay available as a branch.
 
+LlamaC keeps room free for the model's reply. It learns how much from the model's recent replies, thinking included, and remembers it for each model. If a reply still runs out of context, the status line says so (not "Max tokens"), and LlamaC keeps more room from then on.
+
 **LlamaC Loop** (Settings > LlamaC Loop, off by default) is for agent tasks much bigger than the context window, such as reworking hundreds of files with a model that has 32k of context. When the context gets full, the model writes handoff notes, and the work continues in a fresh chat. Your messages, the model's checklist, the list of files it touched and its recent commands are carried over word for word. The sessions of one task appear as one group in the chat list. **Max sessions** limits how many it may use, and **Stop** ends it at any time.
 
 **Keep KV cache per chat** (Settings, llama-server only): when you switch back to a long chat, the server restores it from disk instead of reading the whole chat again. It needs `llama-server --slot-save-path <folder>`, and the files are large (0.5-1 GB per chat with a 27B model). Set **KV slot folder** so LlamaC can delete old ones.
@@ -272,7 +274,7 @@ Settings is one scrolling page. The list on the left jumps to a section, and the
 
 - **Sampling fields left empty use the server's own values.** The grey hint in each box shows that value.
 - **Prompts:** Settings is where you write and edit saved prompts: pick one by name (or type a new name), change its text, its tool set or its reminder, and press **Save** (OK saves too). Which prompt a chat uses is picked with the **P** button in the input box. Each chat remembers its own; new chats start with the one you picked last. Switching the prompt in a chat that already has messages makes a local server read the whole chat again once.
-- **Nothing changes until you press OK.**
+- **Nothing changes until you press OK.** Number fields must hold a whole number; a value outside the allowed range is set to the nearest allowed one, and Settings tells you which.
 
 ## Updates
 
@@ -311,8 +313,12 @@ LlamaC checks GitHub for a new release when it starts (you can turn this off in 
 
 - **"Server not reachable":** LlamaC keeps trying again by itself (after 3, 6, 12, 24 s, then every 30 s) and connects as soon as the server answers. A message you send meanwhile stays in the input box. If the server was restarted with another model or context size, LlamaC notices before your next message and uses the new values.
 - **The model never uses tools:** start llama-server with `--jinja`, and use a model that supports tool calling.
+- **"The reply ran out of context":** the model thought or wrote for longer than the free context allowed. LlamaC compresses the chat if it can and keeps more room for this model's replies. Press **Regenerate**. If you set **Compress at %**, a lower value (or 0, auto) leaves more room. A lower thinking effort also helps.
+- **The reply stops after the thinking, with no answer:** the model ended its turn while still thinking. Sometimes it writes the tool call it meant to make into its thinking, where it does nothing. The status line says so. Regenerate the reply, or send "continue". If it happens often, try a lower thinking effort or another model.
 - **A cloud API says the prompt is too long:** LlamaC compresses the chat and sends it once more by itself. If the error comes back, set a lower **Context limit** in Settings > Context & compression.
 - **A cloud API rejects a parameter:** clear that sampling field in Settings.
+- **LlamaC says your chats are kept in the temporary folder:** it could not write next to `llamac.exe` or in `%APPDATA%`. Windows may clean the temporary folder, so move `llamac.exe` to a folder you can write to.
+- **An update stopped half way and there is no `llamac.exe`:** LlamaC tells you when this happens. Rename `llamac.exe.old` (the previous version) or `llamac.exe.new` (the new one) to `llamac.exe`.
 - **File tools fail with "Win32 error 5"** and the message shows `integrity=0x1000`: the folder has a "Low" security label, which some sandboxing tools leave behind. From an administrator prompt, run `icacls "<folder>" /setintegritylevel "(OI)(CI)M" /T /C`.
 
 ## Limitations

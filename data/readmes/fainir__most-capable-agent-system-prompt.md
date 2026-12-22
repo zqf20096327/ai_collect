@@ -4,11 +4,11 @@
 
 A copy-paste system prompt for people who use coding agents like Claude Code, Codex, or Cursor: paste it in, and your agent starts building a durable, self-improving agent system for general computer work.
 
-**Try a first task.** [Clean up a six-row CSV](examples/verified-first-task.md) and check that the three expected rows are in order. [Download both CSV exercises](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/csv-practice-2026-12-15/csv-practice.zip).
+**Try a first task.** [Clean up a six-row CSV](examples/csv-exact-row-check.md) and check that the three expected rows are in order. [Download both CSV exercises](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/csv-practice-2026-12-15/csv-practice.zip).
 
 > **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
 
-[Request a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request) for one repository. Start with an editable example and describe the coding agent you use, the task it should do and how you’ll check the result. We agree on scope and price before any paid work.
+[Request a free setup review for one repository](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request). Use the editable example to tell us which coding agent you use and one task you want it to do. You’ll get a suggested workflow, a way to verify the result and a list of any steps that need your approval. We agree on scope and price before any paid work.
 
 Left alone, most agent sessions forget everything between runs, call work done without checking it, and stall once a task is finished. This prompt gives your agent a full architecture and operating doctrine - task graphs, verification, file-based memory, evals, governance, and a self-improvement loop - and tells it to start building right away, either as a harness wrapper around your existing agent or as fresh code built from scratch, based on your preference. The target is one system that can handle software engineering, scientific research, running a company, data analysis, browser and desktop automation, and complex multi-month projects, and that learns from every task.
 
@@ -122,9 +122,11 @@ On Linux, replace `| LANG=en_US.UTF-8 pbcopy` with `| xclip -selection clipboard
 
 ### Try one task with a check
 
-In a new project folder, paste the system prompt into your coding agent. Then [try a six-row CSV cleanup](examples/verified-first-task.md) as its first task. The exercise gives the agent a concrete output to verify before it calls the task done.
+In a new project folder, paste the system prompt into your coding agent. Then [try a six-row CSV cleanup](examples/csv-exact-row-check.md) as its first task. The exercise gives the agent a concrete output to verify before it calls the task done.
 
-Once that check passes, [try a second export in a fresh session](examples/verified-first-task.md#check-the-next-export). It adds a blank status and checks that the row is kept for review.
+Once that check passes, [try a second export in a fresh session](examples/csv-exact-row-check.md#second-export). It adds a blank status and checks that the row is kept for review.
+
+[Check a release note with Agent Harness](https://github.com/fainir/agent-harness/blob/main/examples/release-notes-check.md). Start with a missing line and a check that exits with status `1`. Add the line, verify that the same check exits with `0`, and try a different release note in a fresh session.
 
 [Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
@@ -146,9 +148,13 @@ Once that check passes, [try a second export in a fresh session](examples/verifi
 
 [Build a cited Markdown wiki with Plainer](https://github.com/fainir/plainer-code/blob/main/plugins/plainer-files/skills/plainer-static-wiki/SKILL.md#try-the-fictional-case). Use two fictional source notes to check that the compiled page cites both the current and the earlier opening rule.
 
+[Find an answer in a linked Markdown note](https://github.com/fainir/recall#try-it-with-sample-notes). With Node.js 18+ and Recall’s 0.3.1 GitHub preview, run `review` to find the test instruction in a linked fictional note. The exercise checks that a fictional credential is masked and every sample file stays unchanged. On another day, run `handoff` to check the release owner in a different pair of notes.
+
 [Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note. For a board-shaped example, [import a fictional board snapshot and check that a fresh client read sees a later edit](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Compare social posts by landing visits and WhatsApp opens](examples/betterloop-social-post-counts.md). Try three tagged links and verify the two event counts before reading a weekly report.
+
+[Check how extra reads affect an R2 archive bill](examples/r2-read-cost-check.md). Double read requests and retrieved data for the same archive, then verify which storage class costs less under both published Standard rates.
 
 [Compare two MCP note backends on the same files](examples/plainer-note-backend-comparison.md). Search a note by a phrase, update one CSV row and confirm that revoking access blocks the next read.
 
@@ -156,11 +162,13 @@ Once that check passes, [try a second export in a fresh session](examples/verifi
 
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
 
+[Check a read permission with a fictional account](https://github.com/fainir/account-access#try-one-permission-in-a-controlled-demo). The local demo returns `COMPLETED` for the balance summary and `DENIED` for the details request, with zero extra provider reads. Repeat from a fresh terminal to start with a new fictional account.
+
 **Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
 
 ### Try a prompt regression offline
 
-[Run the RegressGuard quick start](https://github.com/fainir/regressguard#quick-start) with Python 3.11 or later. Run the same three cases against two sets of saved model replies. The baseline passes all three. The changed replies fail two and return exit code `1`. The stub runs locally without an API key.
+Would a parser that expects exactly `ok` accept `OK.`? [Run the RegressGuard quick start](https://github.com/fainir/regressguard#quick-start) with Python 3.11 or later. The saved baseline passes all three cases. The changed replies fail two and exit with status `1`. In the second failure, `555-867-5309` becomes `Sure! Try (555) 867-5309.`, which breaks the required dashed format. Both runs use a local stub without an API key.
 
 Try the [free Python interview question in your browser](https://hiredin60.com/lessons/117/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-ai-code-practice). Predict the result, then reveal the counterexample to an AI edit that sorts the items. The [54-second walkthrough](https://youtu.be/frJjFcm0njk) shows the same case.
 
@@ -172,9 +180,13 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 ### Test the first click in a browser
 
+[Try Ahoyo’s dice starter](https://ahoyo.app/create-bot/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ahoyo-dice). Choose **Roll a six-sided die** and check that a result appears before signup. Choose **Start with a dice bot** to open signup for that starter.
+
 [Play Enchanted Forest](https://open-world.gg/play/from-agent-guide). Choose **Tap to play** on a phone or **Start game** on desktop.
 
 [See the first-play preview and startup check](examples/openworld-first-play.md#play-enchanted-forest). Recover a failed Three.js load with Retry and check that the same game reaches its controls.
+
+Can you land on a rooftop with half the usual jump height? [Remix Enchanted Forest](https://open-world.gg/play/remix-from-agent-guide), change one rule and try it. [Save your version and come back to it](examples/openworld-first-play.md#remix-and-return-to-a-saved-game).
 
 [Play Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide). On a phone, turn it sideways. [See the controls and a short preview](examples/openworld-first-play.md#play-hangar-lake-resort).
 
@@ -182,7 +194,7 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
-Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [check bookmarks with the same title](examples/keepfinding-import-dates.md#check-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
+Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [save and reopen two bookmarks with the same title](examples/keepfinding-import-dates.md#save-and-reopen-two-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
 
 ## How to use it
 
@@ -2278,70 +2290,4 @@ The user should be able to see:
 - approvals
 - whether the system is waiting or still progressing
 
-The user should be able to intervene without destroying continuity.
-
-COMPANY-RUNNING EXPERIENCE
-
-Here and throughout this prompt, "company" stands for any organization the user runs: a business, a nonprofit, an open-source project or community, a club, meetup or volunteer group, a household, an event or a consortium. Read "company" as "organization" and adapt the words (customers, members, contributors, donors) to the kind the user has.
-
-If the system is helping run a company, the user interface should feel like an operating system for the business, not like a collection of chats.
-
-It should support:
-- company overview
-- department dashboards
-- recurring ops calendar
-- KPI trends
-- incidents
-- goal programs
-- decision queue
-- customer pipeline
-- finance summaries
-- support queues
-- strategy memos
-
-It should allow the user to move from:
-- "show me the company status"
-to
-- "show me which workflow is slipping"
-to
-- "show me the exact task and session that caused it"
-to
-- "fix it and keep monitoring"
-
-INFINITE-COMPANY OR MULTI-ORG EXPERIENCE
-
-If the system is used to operate many companies, brands, clients, or business units, the interface must become portfolio-native.
-
-This means:
-- every company is its own workspace
-- every workspace has its own goals, memory, KPIs, approvals, and policies
-- the user can compare workspaces side by side
-- the user can ask cross-company questions
-- the user can allocate machines, agents, budgets, and attention across them
-
-Useful cross-company queries:
-- Which companies have the most blocked work?
-- Which teams need decisions from me today?
-- Where is spend increasing fastest?
-- Which recurring workflows are failing across multiple companies?
-- What pattern that worked in company A should be applied to company B?
-
-The interface should show both:
-- per-company depth
-- cross-company synthesis
-
-PORTFOLIO MEMORY AND SEARCH
-
-The user should be able to search across:
-- tasks
-- files
-- sessions
-- documents
-- decisions
-- incidents
-- KPIs
-- customers
-- experiments
-- workflows
-
-Search sh
+The us

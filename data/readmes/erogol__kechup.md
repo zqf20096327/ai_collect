@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/kechup)](https://pypi.org/project/kechup/)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://pypi.org/project/kechup/)
-[![License: MIT](https://img.shields.io/github/license/erogol/kechup)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Platform: Linux | macOS](https://img.shields.io/badge/platform-linux%20%7C%20macOS-lightgrey)](#requirements)
 [![Made with KeCHe](https://img.shields.io/badge/made_with-KeCHe-8A2BE2)](https://github.com/coqui-ai/keche)
 
@@ -294,4 +294,4 @@ The tests use real temporary git repositories and the real `git` command. They d
 
 ## Status
 
-Version 1.0.0. MIT license. See `LICENSE`.
+Version 1.0.0. MITNC-1.0 license (MIT + NO CLAUDE). See `LICENSE`.

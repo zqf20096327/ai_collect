@@ -30,6 +30,8 @@ Run your coding agents (Claude Code, Codex, Gemini CLI, OpenCode…), local mode
 > **Status: 0.15.4 (current release).** Functional but pre-1.0. Breaking changes happen between minor versions; patch versions are safe.
 > **License: AGPL-3.0.** Using Kronn locally to build *your own* product is fine; the copyleft only kicks in if you distribute a modified Kronn to others. See [License notes](#license-notes-agpl-30).
 
+**[Release policy](docs/releases/README.md#choosing-a-version)** — Starting with 0.16.0, each minor release groups related tickets around one user goal. Patches cover fixes, stabilization and small usability adjustments.
+
 ## What's new in 0.15.4
 
 - **One ticket, several repositories.** Ask one room to change an API and its frontend. Full access applies to every repository in the discussion, and switching back restores the previous permissions. Each repository gets its own task worker, each delivery is reviewed, and once you confirm, Kronn pushes each branch and opens one pull request per repository on GitHub or GitLab.
@@ -73,7 +75,7 @@ Import a lane: [cloud](docs/examples/design-system-first-visual.cloud.json), [10
 
 ### Agents in one place
 
-Eleven agent types behind one picker: seven CLI agents, Ollama, LiteLLM, NVIDIA and any OpenAI-compatible endpoint, each with Eco / Standard / Advanced tiers and the same MCPs.
+Eleven agent types behind one picker: seven CLI agents, Ollama, LiteLLM, NVIDIA and any OpenAI-compatible endpoint, each with Eco / Normal / Advanced tiers and the same MCPs.
 Ollama **decision models** answer typed questions with a probability. See [Ollama local models](docs/operations/ollama-local-models.md#decision-models-kt-1366) and the [HTTP transport](docs/operations/http-transport.md).
 
 <p align="center"><img src="site/screenshots/kronn-agents-cli.png" alt="Config › Agents: CLI agents (Claude Code, Codex, OpenCode, Vibe, Gemini CLI, Kiro, GitHub Copilot) with their versions and Economy / Standard / Advanced tiers, and the local Ollama section" /></p>

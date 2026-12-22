@@ -399,10 +399,12 @@ A curated list of developer tools to help you code, design, and build faster.
 | [crontab.guru](https://crontab.guru/) | A quick editor for cron schedule expressions. |
 | [JSON Crack](https://jsoncrack.com/) | Visualize JSON and other data formats as interactive graphs. |
 | [BestJSON](https://bestjson.com/) | Format, validate, repair and compare JSON locally in the browser (proprietary hosted service). |
+| [Kunavo API Error Diagnoser](https://kunavo.com/tools/api-error-diagnoser) | Inspect saved AI API error responses for authentication, quota, rate-limit and stream failures locally in the browser (free proprietary hosted tool). |
 | [Transform](https://transform.tools/) | Convert between JSON, TypeScript, GraphQL, and more. |
 | [IT Tools](https://it-tools.tech/) | A collection of handy online tools for developers. |
 | [Squoosh](https://squoosh.app/) | Compress and compare images right in the browser. |
 | [SVGOMG](https://jakearchibald.github.io/svgomg/) | A GUI for SVGO to optimize SVG files. |
+| [SpokesX Caption & SRT/VTT Pacing Checker](https://www.spokesx.com/tools/short-form-video-caption-pacing-checker) | Validate HTML5 WebVTT (.vtt) and SubRip (.srt) subtitle files for CPS/CPL readability and 9:16 safe-zone overlap locally in the browser (free proprietary hosted tool). |
 | [Carbon](https://carbon.now.sh/) | Create beautiful images of your source code. |
 | [ngrok](https://ngrok.com/) | Expose a local server to the internet with a secure tunnel. |
 
@@ -499,7 +501,9 @@ A curated list of developer tools to help you code, design, and build faster.
 | [Smithery](https://smithery.ai/) | A registry for discovering and installing MCP servers. |
 | [LangSmith](https://www.langchain.com/langsmith) | Tracing, evaluation, and monitoring for LLM applications and agents. |
 | [Langfuse](https://langfuse.com/) | An open-source observability platform for LLM applications. |
+| [Agnost AI](https://agnost.ai/) | A hosted evals platform that checks production agent conversations and traces against plain-English rules and runs the evals as a CI check, with a free tier. |
 | [Promptfoo](https://www.promptfoo.dev/) | An open-source tool for testing, evaluating, and red-teaming LLM prompts. |
+| [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) | Zero-auth Streamable HTTP Remote MCP server (`https://healthvietnam.com/mcp`), OpenAPI 3.1 REST API, 5 `SKILL.md` skills, and 15-language CC-BY-4.0 medical reference directory. |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ Back To Top</a></b>
@@ -679,6 +683,7 @@ A curated list of developer tools to help you code, design, and build faster.
 | [Synthesia](https://www.synthesia.io/) | Create training and explainer videos with AI avatars. |
 | [VEED](https://www.veed.io/) | An online video editor with AI subtitles, cleanup, and avatars. |
 | [Kapwing](https://www.kapwing.com/) | A collaborative online video editor with AI tools. |
+| [Vidmoat](https://vidmoat.com/) | A browser video editor with an AI agent that edits your footage on a real timeline: captions, colour, music, voiceover and AI shots, with a free plan. |
 
 <div align="right">
     <b><a href="#table-of-contents">↥ Back To Top</a></b>

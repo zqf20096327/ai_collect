@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://open-aristotle.com"><b>Explore the knowledge base</b></a> ·
+  <a href="https://open-aristotle.com/?video"><b>▶ Watch the 3-minute video</b></a> ·
   <a href="https://open-aristotle.com/results.html">Results</a> ·
   <a href="https://open-aristotle.com/api.html">API &amp; MCP</a> ·
   <a href="https://open-aristotle.com/contribute.html">Contribute</a> ·

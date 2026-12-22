@@ -10,10 +10,10 @@ Superhuman-scale poker AI written from scratch in Rust, seeking functional parit
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/reel/hero-dark.gif"/>
-    <img src="assets/reel/hero-light.gif" alt="The analysis dashboard walked through one hand" width="900"/>
+    <img src="assets/reel/hero-light.gif" alt="The analysis dashboard walked through one hand, ending on a check-raise that narrows a range to one rank" width="900"/>
   </picture>
   <br/>
-  <sub><b>Figure 1.</b> The analysis dashboard (closed-source, built on this repo's public APIs) plays a 3-bet pot on a monotone flop, both hands face up, through a river shove into a fold.<br/><b>Forward:</b> each seat's posterior density, narrowing to a handful of holdings.<br/><b>Reverse:</b> the blueprint's policy for every holding, rewound to preflop.</sub>
+  <sub><b>Figure 1.</b> The analysis dashboard (closed-source, built on this repo's public APIs) plays a limped pot on 3♣T♠3♥, both hands face up: BB check-raises a pot-sized bet, and its posterior collapses onto every hand holding a 3.<br/><b>Forward:</b> each seat's posterior density; the check-raise draws the 3 row and column.<br/><b>Reverse:</b> the blueprint's policy for every holding, rewound to preflop.</sub>
 </p>
 
 ## Contributions
@@ -219,7 +219,6 @@ graph TD
 | [`kuhn`](crates/kuhn)         | ⚪  | Kuhn poker — MCCFR framework validation                                         |
 | [`leduc`](crates/leduc)       | ⚪  | Leduc Hold'em — MCCFR framework validation                                      |
 | [`roshambo`](crates/roshambo) | ⚪  | Rock-Paper-Scissors — MCCFR framework validation                                |
-| [`lints`](crates/lints)       | ⚪  | House Lint: diff-scoped house-style linter (outside the workspace)              |
 
 ### Feature flags
 
@@ -260,7 +259,8 @@ cargo run --release --bin scoreboard                    # every fingerprint by b
 cargo run --release --bin litmus-cli -- --regime pluribus --version v1
 cargo run --release --bin phh-cli -- conform            # corpus at $PHH_DATA
 cargo run --release --bin mechinterp -- --streets all   # bucket names
-cargo run --manifest-path crates/lints/Cargo.toml -- --base origin/main
+nix run github:krukah/lint#lints -- --base origin/main  # House Lint
+nix flake check                                          # format, flake.lock, lint tables
 ```
 
 ## References

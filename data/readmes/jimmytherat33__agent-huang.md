@@ -8,6 +8,15 @@ It can click, scroll, fill forms, read tabs, run JS, edit the DOM, take screensh
 
 Works with any OpenAI-compatible API (NVIDIA NIM, OpenAI, Claude, Gemini, OpenRouter, local servers, etc.). Grab a free key at build.nvidia.com and let it loose.
 
+## Quick start
+
+1. Download the latest [agent-huang.zip](https://github.com/jimmytherat33/agent-huang/releases/download/v0.6.6/agent-huang.zip) or, on Windows, run the [install-agent-huang.cmd](https://github.com/jimmytherat33/agent-huang/blob/main/install-agent-huang.cmd) helper.
+2. Unzip it (or use the helper's `%LOCALAPPDATA%\AgentHuang` folder), open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
+3. Open **Settings**, pick a provider (NVIDIA is the default), add your API key, and save.
+4. Open the sidebar and give the agent a task.
+
+For userscripts, also enable **Allow User Scripts** on the extension details page.
+
 ## What's new in v0.6
 
 | Feature | What changed |
@@ -22,15 +31,6 @@ Works with any OpenAI-compatible API (NVIDIA NIM, OpenAI, Claude, Gemini, OpenRo
 | **Scripts** | Scripts chip next to Skills and Records, **ON PAGE** badges, and a much larger Tampermonkey-compatible GM shim. |
 | **Local bridge** | A localhost bridge lets a desktop agent drive Agent Huang for debugging, userscript automation, and frame-level inspection. |
 | **Panel chrome** | Grouped header menus, distinct panel borders, and an **x** close button on every panel. |
-
-## Quick start
-
-1. Download the latest [agent-huang.zip](https://github.com/jimmytherat33/agent-huang/releases/download/v0.6.6/agent-huang.zip).
-2. Unzip it, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
-3. Open **Settings**, pick a provider (NVIDIA is the default), add your API key, and save.
-4. Open the sidebar and give the agent a task.
-
-For userscripts, also enable **Allow User Scripts** on the extension details page.
 
 ## The console
 

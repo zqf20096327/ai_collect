@@ -255,7 +255,7 @@ With the Web Components, one script tag adds every module to a page, and no buil
   suggestions='["A calm book for tonight", "Something funny"]'></aiconnect-search>
 ```
 
-The script is `dist/aiconnect-elements.js` of the npm package `@tensorpass/aiconnect-elements`. Load it from jsDelivr as in [Add it to your site](#add-it-to-your-site), or host the file with your site's files. Version 0.1.25 weighs 1,036 KB on jsDelivr, about 298 KB with gzip, measured on 20 December 2026. A page with a tight script budget can load `aiconnect-loader.js` first. This file, under 10 KB and about 4 KB with gzip, draws the chat's button and loads the full script when the visitor points at the button or presses it. The [Web Components guide](https://tensorpass.app/docs/modules/web-components) lists every attribute.
+The script is `dist/aiconnect-elements.js` of the npm package `@tensorpass/aiconnect-elements`. Load it from jsDelivr as in [Add it to your site](#add-it-to-your-site), or host the file with your site's files. Version 0.1.26 weighs 1,036 KB on jsDelivr, about 297 KB with gzip, measured on 20 December 2026. A page with a tight script budget can load `aiconnect-loader.js` first. This file, under 10 KB and about 4 KB with gzip, draws the chat's button and loads the full script when the visitor points at the button or presses it. The [Web Components guide](https://tensorpass.app/docs/modules/web-components) lists every attribute.
 
 A static site without an MCP server gives the chat its tools through the element's `tools` property, which takes any object with `listTools` and `callTool`. `listTools()` returns the definitions of your tools. `callTool(name, args)` runs one call and returns its result as a string for the model to read. The page may set the property before the script loads, because the element takes the value over when the script defines it.
 
@@ -810,6 +810,8 @@ Yes. All four packages are available under the `@tensorpass` scope. The install 
 ## Contributing
 
 A pull request from outside the maintainers is considered once two peers approved its latest commit, one with a technical review and one with a direction review, as [CONTRIBUTING.md](CONTRIBUTING.md#how-a-pull-request-gets-considered) says.
+
+The [roadmap board](https://github.com/orgs/tensorpass/projects/1) lists the work open to contributors. Comment `/claim` on an issue before you build it, and build on an open pull request when one already answers the issue, as [Pick an issue](CONTRIBUTING.md#pick-an-issue) says.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the set up, the layout, the rules the linter enforces and how a pull request is checked. The connectors live in the wallet, so a new AI provider is proposed through the [connector form](https://tensorpass.app/connectors/propose). The [code of conduct](CODE_OF_CONDUCT.md) applies to every space of the project.
 

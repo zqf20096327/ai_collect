@@ -88,6 +88,12 @@ cargo clippy --workspace -- -D warnings
 
 # Client & shared TypeScript build + oxlint
 bun run build && bun run lint
+
+# Playwright E2E smoke tests (S1–S4 — requires Node 22.x LTS and verified local assets; see CLAUDE.md)
+# Covers solo actions/undo (S1: solo-actions-undo.spec.ts), Rethink blocking choice (S2: solo-startup-rethink.spec.ts),
+# local socket disconnect/resume (S3: solo-socket-resume.spec.ts), and two-player lobby/startup
+# (S4: multiplayer-lobby-startup.spec.ts via `twoPlayerSession` with URL/frame token redaction).
+bun run typecheck:e2e && bun run test:e2e
 ```
 
 ---
@@ -154,8 +160,7 @@ MageKnight/
 │   ├── python-sdk/             # PPO/REINFORCE training, evaluation suites, TensorBoard tools
 │   └── mage-dev/               # Trace generation and developer debugging CLI
 ├── docs/                       # Consolidated rules reference, effect specs, and design notes
-├── monitoring/                 # Prometheus + Grafana observability stack
-└── terraform/                  # Optional self-hosted Cloudflare + Hetzner deployment modules
+└── monitoring/                 # Prometheus + Grafana observability stack
 ```
 
 ### Crate & Client Dataflow

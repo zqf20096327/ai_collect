@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <sub><strong>Latest:</strong> <a href="https://github.com/Sh1fuIs/urPal/releases/latest">Fast urPal 0.1.7 for Windows</a> &nbsp;·&nbsp; <a href="https://github.com/Sh1fuIs/urPal/blob/main/CLASSIC-URPAL.md">Classic urPal</a></sub>
+  <sub><strong>Latest:</strong> <a href="https://github.com/Sh1fuIs/urPal/releases/latest">Fast urPal 0.1.8 for Windows</a> &nbsp;·&nbsp; <a href="https://github.com/Sh1fuIs/urPal/blob/main/CLASSIC-URPAL.md">Classic urPal</a></sub>
 </p>
 
 https://github.com/user-attachments/assets/e4834b9b-f71c-4d54-a213-03af6b39a838
@@ -41,6 +41,18 @@ https://github.com/user-attachments/assets/e4834b9b-f71c-4d54-a213-03af6b39a838
 | **$0** | Your own free Gemini key. No subscription, no account with us. |
 | **Hands off** | Buttons are pressed for you, so your mouse stays yours. |
 | **You decide** | Sending, posting, buying and deleting always wait for your click. |
+
+## Two agents, one PC
+
+Ask Fast urPal to compare the same headphones on Amazon India and Flipkart. Each agent gets a browser window and a cursor. **What if you change your mind halfway through?**
+
+[![Say “Actually, check Croma instead of Flipkart.” Orange keeps checking Amazon India while Pink switches to Croma.](docs/two-agents/switch.png)](docs/two-agents/README.md)
+
+In voice mode, say **“Check Croma instead of Flipkart.”** Pink switches. Orange keeps looking on Amazon. You get one answer and both pages stay open so you can check the result.
+
+[**Try it with headphones, Kyoto tickets or GitHub releases →**](docs/two-agents/README.md) · [Download for Windows](https://github.com/Sh1fuIs/urPal/releases/latest)
+
+<sub>Available for web tasks that can run side by side. Each agent uses one Gemini Live session and counts toward your quota.</sub>
 
 ## What it does
 
@@ -136,6 +148,30 @@ Fast urPal keeps a live view of only the one window it's working in, so it can a
 
 Fast urPal isn't code-signed yet. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 
+## What's new in 0.1.8
+
+**Agent mode**
+- **Talk to the agents while they work.** Say "skip Flipkart, check Bing instead" and the change goes to the agent it's for. Say "stop" and both stop.
+- **One or two agents, your call.** Say it, type it, or click the pill, even while they're running.
+- **Agents finish the job.** Before reporting, an agent opens every option that could still win, not just the first result.
+- **Only the agents show live updates.** urPal itself gives you one clean final answer.
+
+**A cleaner look**
+- **The final answer sits in a plain white bubble** that opens smoothly. On a bright screen the answer turns black on white, so it's always readable.
+- **The first-start card stands on its own,** and Cancel leaves you the orb.
+
+**Hears you, not your PC**
+- **Your PC's own sound is kept out of the microphone,** so a YouTube video isn't taken as you talking.
+- **It knows your open apps by name,** so "Claude" isn't heard as "cloud".
+
+**Faster and more reliable**
+- **Known websites are typed straight into the address bar.** A drag in a drawing app is checked in 4 ms instead of 21, and shortcuts in Save windows are 1.5 s faster.
+- **Files land where you said, in the format their name says.** A .png is really a PNG, in the folder you named, never made twice.
+- **New means new.** If Paint or Notepad opens on an old file, urPal starts a fresh one first.
+- **It checks its work before it says "done",** reading the real files on disk.
+- **Old requests stay in the past.** urPal won't pick up an earlier task in the middle of a new one.
+- **Nothing is sent without asking,** and apps are closed only when you ask.
+
 ## What's new in 0.1.7
 
 **Agent mode**
@@ -154,14 +190,6 @@ Fast urPal isn't code-signed yet. If Windows shows "Windows protected your PC", 
 - **A shorter wait after Enter:** about 0.4 s instead of 1.7 s when no page loads.
 - **Keyboard shortcuts come first** when a button has one, and saving into a new folder is one step.
 - **Forms aren't sent twice,** and Enter no longer asks for approval in apps that can't send anything.
-
-## What's new in 0.1.6
-
-- 🎯 **Buttons that ignored it now work.** WhatsApp's Calls and Chats opened first time in our test. Before, nothing happened.
-- 📁 **Going back to a pinned folder works.** Clicking Documents from a folder inside it used to do nothing.
-- ✅ **It notices single clicks that did nothing,** in every app, and looks before trying again.
-- ⚡ **Clicks in Chrome take about half the time,** because it stops waiting once the window is still.
-- 🎙 **Voice starts sooner.** Say "open YouTube and search for lofi", and it can open YouTube while you're still talking. It clicks nothing until it has heard the rest.
 
 <details>
 <summary><strong>Every fix so far</strong></summary>

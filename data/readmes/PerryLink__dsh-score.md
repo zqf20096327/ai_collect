@@ -6,7 +6,9 @@
 
 # dsh-score
 
-当前版本 `0.2.40`。
+> **工具链收敛提示**：本工具能力已并入统一开发 CLI **`dsh-dev`**（`PerryLink/dsh-dev`）。新项目推荐直接使用 `npx dsh-dev score`；本仓库保留为历史兼容入口（不执行 `npm unpublish`）。
+
+当前版本 `0.2.41`。
 
 **给任意仓库或 npm 包打一张带证据链接的五维质量评分卡——安装、维护、文档、安全、合规，每一分都能追溯。**
 
@@ -379,7 +381,7 @@ profile patch 覆盖示例：
 
 | 组件 | 版本 |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.4`**（GitHub tag）。`engines.dsh` 门控为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；dev/test 固定版本与 `typecheck:ci` 尺子都测 `0.3.0-rc.4`。`ctx.jobs` seam 使用 `SessionId` 契约。 |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.4`**（GitHub tag）。`engines.dsh` 门控为 `>=0.3.0-rc.4 <0.4.0-0`；dev/test 固定版本与 `typecheck:ci` 尺子都测 `0.3.0-rc.4`。`ctx.jobs` seam 使用 `SessionId` 契约。 |
 | Node.js | `^22.19.0 \|\| >=24.9.0` |
 | 包管理器 | `pnpm@11.7.0` |
 | 平台 | Windows / macOS / Linux（纯 host 插件） |

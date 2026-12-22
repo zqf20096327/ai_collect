@@ -7,7 +7,7 @@
 
 # dsh-session-sync
 
-当前版本 `0.3.21`。
+当前版本 `0.3.22`。
 
 **把会话存储镜像成你自己控制的 git 仓库——跨设备同步，冲突两边都留，绝不丢一轮。**
 
@@ -97,6 +97,15 @@ dsh plugin --profile <name> add dsh-session-sync
    ```
 
 **卸载**：`dsh plugin --profile web remove dsh-session-sync`（或从 profile patch 删掉该行）。
+
+### 运行时开销与权限速览
+
+| 维度 | 声明与边界 |
+|---|---|
+| **挂载组件** | `/sync` 命令（`status`/`diff`/`log`/`pull`/`push`/`help`）与 3 个工具（`sync_status`、`sync_pull`、`sync_push`），纯主机侧运行 |
+| **权限与隔离** | `filesystem:read/write`、`session-log:read`、`network:git-remote`、`subprocess:git`、`credentials:none`；所有写操作经确认门（无应答者 fail-closed），冲突采用 append-only 两边保留策略，绝不 force-push |
+| **外联与网络** | 仅与用户显式配置的私有 git 远端通信（默认明文镜像，可选 `backend: encrypted` 开启 age 加密），无第三方云服务 |
+| **模型与上下文开销** | 0 模型调用；会话文件按不透明字节搬运，不解析 JSONL/zstd 内容，自动推拉默认可配置且可逆 |
 
 ## 核心能力
 

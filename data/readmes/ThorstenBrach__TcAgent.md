@@ -72,6 +72,8 @@ Details: [docs/ADVISOR.md](docs/ADVISOR.md).
 | **Program documentation** | Explains the project: call hierarchy, call graph, inheritance hierarchy, class diagram, step chains (SFC and CASE), a short description for every FB, method and function (from comments or derived from the code), findings – one HTML page with zoomable diagrams, explanations kept as project memory; task overview with cycle times and a static risk analysis | `tc_doc` |
 | **User manual** | Manual of FBs, functions and their structs/enums – in the style of your own example documents (Markdown, AsciiDoc or HTML), missing comments explained from the code | `tc_userdoc` |
 | **Formatting** | Ctrl+Alt+F formats the open object the same way every time - indentation, keyword case, aligned declarations, long calls, brackets that show the order of AND/OR, long conditions one operand per line with aligned brackets; every rule configurable per company, team or project, a safety net keeps the meaning, Ctrl+Z takes it back; optionally also on every save | `TcAgent.exe format` – [docs/FORMATTER.md](docs/FORMATTER.md) |
+| **Inline completion** | AI suggestions while you type in the ST editor, from a small code model that runs **on your own PC** - offline, no account, your code never leaves the machine. It knows the structures, function blocks and enums of your project; Tab takes the suggestion, Ctrl+Right one word, Alt+. asks for another one. Or use your own model server; off until you switch it on | `TcAgent.exe complete` – [User guide](docs/USER_GUIDE.md#inline-completion-ai-suggestions-in-the-st-editor) |
+| **Voice input** | Talk to the agent instead of typing: press the microphone or Ctrl+Shift+Alt+M and the text appears in the chat while you speak - offline with the built-in Whisper, in your language; Windows voice typing or your own speech service work too. Off until you switch it on | `TcAgent.exe stt` – [User guide](docs/USER_GUIDE.md#voice-input-dictation) |
 | **Inline-Logic-View** | Ctrl+Alt+B shows the condition at the cursor (IF, ELSIF, WHILE, assignment of a BOOL) as a logic diagram - online green where fulfilled, with the operands that are still missing, fulfilled branches folded; variables followed through inheritance, references, pointers and libraries; ⤢ opens the condition window: De Morgan, turned comparisons and simplifications with a proof that the meaning stays, applied into the editor with one click (Ctrl+Z takes it back), truth table | `tc_condition`, `TcAgent.exe condition` |
 | **Inline-Scope** | Alt+click any variable in the code (or Ctrl+Alt+T) and see its value over time in a small popup - 20 ms samples, time axis from 5 s to 10 min, zoom with the wheel, pause and scroll back, CSV export; reads only | `TcAgent.exe watch` |
 | **Refactoring** | Meaningful names and comments for what you marked or clicked – every change confirmed by you (Apply / Apply all / Reject) | `tc_refactor` |
@@ -166,7 +168,11 @@ Gemini CLI, Codex CLI); the editor context is sent along automatically. Your pro
 the left, ↑/↓ brings back earlier prompts, and documents (manuals, data sheets, screenshots, long texts) can be pasted or
 dropped into the input box for the agent to use. When a card waits for you while the IDE is in the background, an
 optional chime with a spoken notice (four voice characters or Random, English and German) and a flashing taskbar button
-tell you. **Any MCP client** – Claude Desktop, Copilot agent mode in Visual Studio,
+tell you. **Voice input** – dictate into the chat with the microphone next to Send: offline with the built-in Whisper
+(on the graphics card, the text appears while you speak), Windows voice typing (Win+H) or an OpenAI-compatible service;
+off until you switch it on. **Inline completion** – while you type in an ST editor, a small local code model
+suggests how the line or block goes on, Tab takes it (offline on your PC or your own server; off until you switch it
+on). **Any MCP client** – Claude Desktop, Copilot agent mode in Visual Studio,
 or a CLI in your terminal use the very same tools.
 
 | Client | How it is connected |

@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  <a href="https://x.com/vinicortezart"><img src="https://img.shields.io/badge/X-%40vinicortezart-black?logo=x" alt="X: @vinicortezart"></a>
+  <a href="https://www.linkedin.com/in/vini-cortez-342981143/"><img src="https://img.shields.io/badge/LinkedIn-Vini%20Cortez-0A66C2?logo=linkedin" alt="LinkedIn: Vini Cortez"></a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Rust-1.85%2B-orange.svg" alt="Rust 1.85+">
   <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python 3.11+">
@@ -58,6 +63,7 @@ for agents in [`skills/`](skills/README.md):
 | **Portable generator** | Poly Haven's generator rebuilt to match its hand-made textures: chipped yellow tank, oily engine, dull steel frame; measured region by region against the original | 2048², regions and labels read from the original |
 | **Metal toolbox** | Poly Haven's olive-green toolbox rebuilt to match its textures: edges chipped to rust, fine scratches, brass latches | 2048², regions and badge read from the original |
 | **Props from one photo** | Five Poly Haven props (fire alarm, welding cart, gas bottle, ammo can, TV) textured from a single reference photo with `tools/vtd_prop.py`, scored against the originals | parts from numbered UV islands, text as 3D decals, wear from `library/conditions.json` |
+| **Gaming console** | Poly Haven's black console rebuilt from a brief and measured against its own textures (all 108 checks pass): glossy shell with a fine dust film in its color, dust at the lips of the openings, dirt that is never a part and never has a hard outline the original lacks, a polished chrome logo read per texel from the original | 2048², regions, inlays and feet read from the original |
 | **Worn metal rack, two ways** | Poly Haven's steel shelving textured twice: from its photo only (`worn_metal_rack_photo.json`, score 41.0) and from its original textures (`worn_metal_rack.json`, score 13.9, all 91 checks pass). The photo version read the colors right but missed what only the maps show: matte even paint (roughness 0.74), bare steel along the frame edges, shelves of oxidised steel that is not metallic, a tone per face, pits and polished scuffs | parts from UV islands, new `corrosion_pits`, `polished_scuffs`, `worn_metal_grain` imperfections |
 
 The jerrycan and the barrier use CC0 models from [Poly Haven](https://polyhaven.com) for
@@ -169,6 +175,12 @@ Scanned materials and the jerrycan and barrier models come from
 [Poly Haven](https://polyhaven.com) (CC0) through its public API; they are not stored in
 this repository. `tools/fetch_material.py` can also fetch CC0 materials from
 [ambientCG](https://ambientcg.com).
+
+## Author
+
+Made by Vini Cortez at Cortez Productions. Follow the work on
+[X (@vinicortezart)](https://x.com/vinicortezart) and
+[LinkedIn](https://www.linkedin.com/in/vini-cortez-342981143/).
 
 ## License
 

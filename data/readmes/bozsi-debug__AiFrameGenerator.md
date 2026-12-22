@@ -4,7 +4,7 @@ AI frame generation for any window on Windows. Play a film in your browser, pick
 
 [**Download the latest release**](https://github.com/bozsi-debug/AiFrameGenerator/releases/latest) · [Quick start](#quick-start) · [Benchmark](docs/benchmarks.md) · [Build from source](#build-from-source) · [Results](docs/advanced-frame-generation.md) · [Support](#support) · [License](LICENSE)
 
-> **New in 1.4.1:** real **HDR video** keeps its blacks, highlights and wide colours with frame generation on. Shadows used to turn black. [How it was measured](docs/hdr-video.md).
+> **New in 1.4.3:** less CPU work for the repeated pictures a browser delivers. Since 1.4.2 the window shows its own frames on a card too slow for frame generation, such as integrated graphics. Since 1.4.1 real **HDR video** keeps its blacks, highlights and wide colours: [how it was measured](docs/hdr-video.md).
 >
 > **Since 1.4:** an optional **FPS readout** in a corner of the video shows the source's rate and the rate that reaches the screen, such as 24 → 200 FPS. And on 1080p displays and laptops the window no longer opens with its title bar above the screen.
 >
@@ -48,8 +48,8 @@ The first time a model and picture size are used with TensorRT, the network is c
 
 | | |
 |---|---|
-| Windows | Windows 11 24H2 or newer, 64-bit. Windows 10 is in beta: it is not tested here, but a [shared benchmark](https://github.com/bozsi-debug/AiFrameGenerator/issues/5) from Windows 10 21H2 showed all 72 of 72 FPS. Windows 10 may keep the yellow capture border around the video window. |
-| Graphics | A DirectX 12 graphics card. TensorRT needs an NVIDIA RTX card of the 20, 30, 40 or 50 series. |
+| Windows | Windows 11 24H2 or newer, 64-bit. Windows 10 is in beta: it is not tested here, but a [shared benchmark](https://github.com/bozsi-debug/AiFrameGenerator/issues/9) from Windows 10 21H2 showed 71.6 and 72 of 72 FPS, with no frame dropped. Windows 10 may keep the yellow capture border around the video window. |
+| Graphics | A DirectX 12 graphics card. TensorRT needs an NVIDIA RTX card of the 20, 30, 40 or 50 series. Integrated graphics such as Intel UHD are too slow: see [the benchmark results](docs/benchmarks.md). |
 | Disk | 400 MB, plus about 600 MB for TensorRT |
 
 ## Measured results
@@ -64,12 +64,13 @@ On an RTX 2080 SUPER with a 3440 × 1440, 200 Hz display, RIFE 4.6 and TensorRT:
 
 A film in a browser ran at 200 FPS for three minutes with an average of 199. See [the measurements](docs/advanced-frame-generation.md), [TensorRT against DirectML](docs/tensorrt-benchmark.md) and [the model comparison](docs/store-readiness.md#models).
 
-Results from other graphics cards are collected with the Benchmark button. With TensorRT an in-between frame takes 1.3 ms on an RTX 5090, 1.4 ms on an RTX 5080, 3.0 ms on an RTX 2080 SUPER, 4.0 ms on an RTX 3060 and 5.2 ms on an RTX 3050 laptop: see [the benchmark results](docs/benchmarks.md) and the [shared results](https://github.com/bozsi-debug/AiFrameGenerator/issues?q=label%3Abenchmark).
+Results from other graphics cards are collected with the Benchmark button. With TensorRT an in-between frame takes 1.4 ms on an RTX 5090 and an RTX 5080, 3.0 ms on an RTX 2080 SUPER, 4.0 ms on an RTX 3060 and 5.2 ms on an RTX 3050 laptop: see [the benchmark results](docs/benchmarks.md) and the [shared results](https://github.com/bozsi-debug/AiFrameGenerator/issues?q=label%3Abenchmark).
 
 ## Known limits
 
 - At a fixed output rate RIFE 4.6 or 4.7 runs in place of most other versions, because they place motion more evenly. The window says when this happens.
 - DRM-protected video and exclusive fullscreen games may not be capturable.
+- On a card too slow for frame generation, such as integrated graphics, the overlay steps aside and the window shows its own frames. The status block says so.
 - **Filter duplicate frames** is meant for game streams that send each picture twice. Leave it off for films.
 - With displays of different refresh rates, Windows draws all of them at the rate of the fastest. On a slower one the output follows that rate too, and the display shows as many of the frames as it can.
 - HDR video is recognised by its highlights or wide-gamut colours. Until the first of them appears it is shown as SDR, with shadows in 8 bits. Recordings of HDR video are SDR, and RTX Video upscaling pauses during it. [Details](docs/hdr-video.md#limits).

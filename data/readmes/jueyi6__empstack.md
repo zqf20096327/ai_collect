@@ -24,6 +24,7 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#use-gpt-and-gemini">GPT and Gemini</a> ·
   <a href="docs/features.md">Features</a> ·
   <a href="docs/playbooks-and-skills.md">Playbooks</a> ·
   <a href="CHANGELOG.md">Changelog</a>
@@ -51,6 +52,7 @@
 - **Prompts stay small.** The skill listing shows 5 of 55 skills, and the other 50 cost nothing until a step opens one. `/empstack:setup` also offers a short system prompt in place of the default one.
 - **Each repository learns from its own sessions.** Tools it leaves unused are no longer loaded, and one comes back in the same session when the model searches for it. A failure that keeps repeating is told at session start.
 - **Each subagent runs on the model its job needs.** The agent that starts it picks the model and effort for that job, unless you pinned them.
+- **GPT and Gemini too.** Connect ChatGPT or a Gemini key once in the sidebar, and their models run the conversation or any subagent inside Claude Code, with its tools and permissions. When one cannot answer, Claude takes over and says why.
 - **You see all of it.** A sidebar shows the stage, the steps, every subagent with its tokens, and how full the context is. The switches are there too, nearly all of them one click from changing.
 
 [Features](docs/features.md) explains each part, its switch and what was measured.
@@ -69,7 +71,7 @@ You need Claude Code 2.1.334 or newer and Node.js 22.18 or newer. Python 3.10 or
 
 3. Run `/empstack:setup` once. Skip it and every default applies, with Claude Code's own system prompt.
 
-It works in Claude Code only, not in Cursor or with other vendors' models.
+It works in Claude Code only, not in Cursor.
 
 <details>
 <summary>What setup does</summary>
@@ -105,6 +107,29 @@ Ask for engineering work as usual. A session-start note tells the model which fi
 Each playbook ends by naming the one that comes next. Autonomous run and Worktree cleanup work at any stage.
 
 `/empstack:<name>` runs any skill by hand, and `/empstack:help` answers questions about empstack. `/empstack:language <language>` turns on the [reply-language check](docs/features.md#reply-language-check). [Playbooks and skills](docs/playbooks-and-skills.md) lists them all.
+
+## Use GPT and Gemini
+
+Connect each once, under `Switches` → `GPT and Gemini` at the bottom of the sidebar (`/empstack-sidebar` opens it). Later sessions stay connected. A Codex you already signed in to, or a key in `GEMINI_API_KEY`, is connected with no press. This needs Claude Code 2.1.346 or newer.
+
+| | What you need | How to connect |
+| --- | --- | --- |
+| **GPT** | A ChatGPT account. Use counts toward its Codex limit. | Press `Connect` beside `gpt` and sign in on the page that opens. Without the Codex CLI, the button is `Install Codex and connect` and installs it first (about 500 MB). |
+| **Gemini** | A Gemini API key. A Google AI Pro or Ultra subscription does not replace it. | Press `Connect` beside `gemini`, then make a key on the Google AI Studio page that opens and copy it; empstack picks it up from the clipboard. A working key already on this computer is used instead. |
+
+Then name the model where you want it:
+
+- **This conversation:** `/model gpt-6-luna` or `/model gemini-helium`. The terminal's `/model` list shows every model you have; in the desktop app, type the name. `/model sonnet` goes back to Claude.
+- **One subagent:** ask in words, such as "have a GPT subagent review this change".
+- **Every subagent of one kind:** set its switch in `~/.claude/empstack/switches.md`, such as `bug reviewer: gpt high`.
+
+Before you start:
+
+- You still need a Claude sign-in. When GPT or Gemini cannot answer, Claude does and says why; `claude fallback: off` shows the error instead.
+- The whole conversation goes to OpenAI or Google, including the files read. Google may use what you send with a free key to improve its products, so use a key with billing for private work.
+- A free Gemini key can reach its daily limit within one small task.
+
+[GPT and Gemini models](docs/features.md#gpt-and-gemini-models) has the rest: default models, compaction, limits and how keys are kept.
 
 ## A smaller first request
 

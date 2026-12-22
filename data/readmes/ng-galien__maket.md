@@ -183,6 +183,10 @@ first launch it offers to wire the AI clients it finds on your machine (Claude
 Code, Codex, Gemini) to its embedded server, and it can install the bundled
 connector for Claude Desktop. The embedded server listens on `127.0.0.1:24843`.
 
+On macOS, closing the window (red button or ⌘W) keeps Maket and its MCP server
+running in the background. Click Maket in the Dock to reopen the same window.
+Use **Maket → Quit** or **⌘Q** to stop the application and its server.
+
 If a Maket server is already running from a previous npm install, the
 application says so and offers to stop it and take over — nothing is killed
 without your confirmation.
@@ -419,6 +423,8 @@ Before delivery, run `npm run verify:release` from the repository root. It stops
 Match the CI prerequisites: Node 26, dependencies installed with `npm install --no-audit --loglevel=error`, Code Moniker 0.8.0 on `PATH` (or `CODE_MONIKER_BIN`), the Chromium revision installed by `npx playwright install chromium`, and Poppler (`pdfinfo` and `pdftoppm`; `brew install poppler` on macOS, `poppler-utils` on Ubuntu). Linux also needs Playwright system dependencies (`npx playwright install --with-deps chromium`). The authoritative job setup is [ci.yml](.github/workflows/ci.yml).
 
 These are the same test suites and settings, not identical operating systems: CI runs on Ubuntu. Desktop packaging uses Node 22 from `.desktop-node-version` and native macOS, Windows and Linux runners. The [release workflow](.github/workflows/publish.yml) also runs `npm run test:package` and builds the distributable installers; `verify:release` does not claim to validate other operating systems or a real installed-app upgrade. Coverage badges and uploaded reports are CI publication steps, not additional tests.
+
+Interface and end-to-end journeys also run on the continuous test bench, which replays recorded journeys against a running Maket started from `bench/contract.json` (port `4465`, data in `.ctb-maket`). Display rules and their exceptions are in `bench/display.json`; units and journey concurrency in `bench/product.json`. Each journey creates and deletes its own data.
 
 Client property-based tests use [fast-check](https://fast-check.dev/docs/core-blocks/runners/) inside Vitest, so `quality` and CI run them too. They generate HTML/CSS delimiter and DOM attribute variations, then check structure, resource URLs and namespace preservation. Failures print a reduced counterexample, seed and shrink path. Replay one failing property with `FAST_CHECK_SEED=<seed> FAST_CHECK_PATH='<path>' npm run test -- <test-file> -t '<test-name>'`. Keep a browser regression for the reported interaction alongside these generated cases.
 

@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/banner_dark.svg">
-  <img alt="ConcreteBench: open dataset of concrete mix designs and compressive strengths" src="docs/figures/banner_light.svg" width="600">
+  <img alt="ConcreteBench: the largest open concrete dataset, compressive strengths and mix designs" src="docs/figures/banner_light.svg" width="600">
 </picture>
 
-**The largest open dataset of concrete mix designs and compressive strengths, de-duplicated and traced to its public sources.**
+**The largest open concrete dataset: compressive strengths and mix designs, de-duplicated and traced to their public sources.**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24637120.svg)](https://doi.org/10.5281/zenodo.24637120)
 [![Licence: CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey)](LICENSE.md)
@@ -15,22 +15,21 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 [![Independent tests: 69,255](https://img.shields.io/badge/independent%20tests-69%2C255-informational)](#dataset-at-a-glance)
 
-[Quickstart](#quickstart-load-the-data-in-python) · [At a glance](#dataset-at-a-glance) · [Docs](#documentation) · [FAQ](docs/FAQ.md) · [Citation](#how-to-cite) · [中文](docs/README_zh.md)
+[Website](https://elwyn921.github.io/ConcreteBench/) · [Search the tests](https://elwyn921.github.io/ConcreteBench/search/) · [Quickstart](#quickstart-load-the-data-in-python) · [At a glance](#dataset-at-a-glance) · [Docs](#documentation) · [FAQ](docs/FAQ.md) · [Citation](#how-to-cite) · [中文](docs/README_zh.md)
 
 </div>
 
-ConcreteBench is the largest and most complete open dataset of concrete mix proportions and compressive strength, built
-for machine learning and benchmarking: 87,918 records from 81 public deposits, de-duplicated into 69,255 independent
-tests. It covers normal, high-performance and ultra-high-performance concrete (UHPC), self-compacting, recycled-aggregate,
-fibre-reinforced, geopolymer and alkali-activated concrete, and mortar. Every record is traced to its public source
-deposit and original file (sheet and row where recorded); copies of a test across deposits are linked, so each test is
-counted once.
+ConcreteBench is the largest and most complete open concrete compressive strength dataset, built for machine learning
+and benchmarking: 87,918 records from 81 public deposits, de-duplicated into 69,255 independent tests. It covers normal,
+high-performance and ultra-high-performance concrete (UHPC), self-compacting, recycled-aggregate, fibre-reinforced,
+geopolymer and alkali-activated concrete, and mortar. Every record is traced to its public source deposit and original
+file (sheet and row where recorded); copies of a test across deposits are linked, so each test is counted once.
 
 **Use the data.** One table in common units (mix in kg/m³, age in days, strength in MPa), selectable by material
 family. → [Column reference](docs/SCHEMA.md)
 
 **Evaluate models.** `load_tests()` gives the independent tests directly, one row each with flagged rows dropped, plus
-grouping keys (`cb.GROUP_KEYS`) that keep tests from one source on the same side of a train/test split. Release 1.0.1
+grouping keys (`cb.GROUP_KEYS`) that keep tests from one source on the same side of a train/test split. Release 1.0.2
 provides these keys; official splits and baseline models are planned for a later version.
 → [Splitting without leakage](docs/USAGE.md#splitting-without-leakage)
 
@@ -53,12 +52,12 @@ print(f"{len(tests):,} tests, {groups.nunique():,} source groups, {len(cb.cite(t
 61,790 tests, 1,129 source groups, 73 deposits to credit
 ```
 
-The first call downloads the two record tables (about 3 MB) from the `v1.0.1` tag, checks their SHA-256 and caches them;
+The first call downloads the two record tables (about 3 MB) from the `v1.0.2` tag, checks their SHA-256 and caches them;
 in a clone the loader reads `data/` directly. Options, defaults and cache locations: [docs/USAGE.md](docs/USAGE.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/overview_dark.png">
-  <img alt="Overview of the ConcreteBench concrete compressive-strength dataset: 87,918 records, 69,255 independent tests, 81 public deposits, at least 1,141 paper-level sources. A treemap shows the 81 deposits as boxes sized by their rows and coloured by repository: Mendeley Data (34 deposits), Zenodo (22), Figshare (6), GitHub (2), UCI (2), Kassel DaKS (2) and article tables (13); the largest is Zenodo 18080351 with 8,979 rows. 87,918 rows become 69,255 independent tests, with 18,663 copies linked rather than deleted; 20,745 tests (30.0%) are traced to a paper. Bars show the 67,967 tests with values by material, the rows by source licence (74,092 CC BY or MIT, 12,535 CC BY-NC, 1,291 lineage only), and how often the tests report compressive strength (100%), age (81.1%), mix proportions in kg/m³ (75.7%), specimen shape (28.9%), country (15.2%, 61 countries) and curing regime (13.7%)." src="docs/figures/overview_light.png">
+  <img alt="Overview of the ConcreteBench concrete compressive-strength dataset: 87,918 records, 69,255 independent tests, 81 public deposits, at least 1,141 paper-level sources. A treemap shows the 81 deposits as boxes sized by their rows and coloured by repository: Mendeley Data (34 deposits), Zenodo (22), Figshare (6), GitHub (2), UCI (2), Kassel DaKS (2) and article tables (13); the largest is Zenodo 18080351 with 8,979 rows. 87,918 rows become 69,255 independent tests, with 18,663 copies linked rather than deleted; 20,745 tests (30.0%) are traced to a paper. Bars show the 67,967 tests with values by material, the rows by source licence (74,092 CC BY or MIT, 12,535 CC BY-NC, 1,291 lineage only), and how often the tests report compressive strength (100%), age (81.1%), mix proportions in kg/m³ (75.7%), specimen shape (28.9%), country (15.2%, 44 countries and regions) and curing regime (13.7%)." src="docs/figures/overview_light.png">
 </picture>
 
 ## What the dataset provides
@@ -71,7 +70,7 @@ in a clone the loader reads `data/` directly. Options, defaults and cache locati
 
 ## Dataset at a glance
 
-| | Release 1.0.1 |
+| | Release 1.0.2 |
 |---|---|
 | Records | 87,918 rows, each one reported compressive strength |
 | Independent tests | 69,255; the other 18,663 rows are linked copies |
@@ -80,8 +79,13 @@ in a clone the loader reads `data/` directly. Options, defaults and cache locati
 | Material families | normal, UHPC, geopolymer, recycled aggregate, mortar, fibre-reinforced, HPC, foamed, other |
 | Licence tiers | CC BY 4.0 or MIT: 74 deposits, 74,092 rows · CC BY-NC: 3, 12,535 · lineage only, no values: 4, 1,291 |
 
-Independent tests with values by material family (67,967 in all): normal 39,361 · UHPC 8,045 · geopolymer 6,473 ·
-recycled aggregate 6,015 · mortar 3,479 · fibre-reinforced 1,943 · HPC 1,020 · foamed 34 · other 1,597.
+Independent tests with values by material family (67,967 in all): [normal](https://elwyn921.github.io/ConcreteBench/normal-concrete-dataset/) 39,361 ·
+[UHPC](https://elwyn921.github.io/ConcreteBench/uhpc-dataset/) 8,045 ·
+[geopolymer](https://elwyn921.github.io/ConcreteBench/geopolymer-concrete-dataset/) 6,473 ·
+[recycled aggregate](https://elwyn921.github.io/ConcreteBench/recycled-aggregate-concrete-dataset/) 6,015 ·
+[mortar](https://elwyn921.github.io/ConcreteBench/mortar-3d-printed-concrete-dataset/) 3,479 ·
+[fibre-reinforced](https://elwyn921.github.io/ConcreteBench/fiber-reinforced-concrete-dataset/) 1,943 ·
+[HPC](https://elwyn921.github.io/ConcreteBench/self-compacting-concrete-dataset/) 1,020 · foamed 34 · other 1,597.
 
 ## Documentation
 
@@ -103,7 +107,7 @@ recycled aggregate 6,015 · mortar 3,479 · fibre-reinforced 1,943 · HPC 1,020 
   author       = {Zhang, Yuyue},
   title        = {{ConcreteBench}: Public Concrete Compressive-Strength Records, De-duplicated and Traced to Their Sources},
   year         = {2026},
-  version      = {1.0.1},
+  version      = {1.0.2},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24637120},
   howpublished = {\url{https://github.com/Elwyn921/ConcreteBench}},
@@ -112,7 +116,7 @@ recycled aggregate 6,015 · mortar 3,479 · fibre-reinforced 1,943 · HPC 1,020 
 ```
 
 Please also credit the deposits behind the rows you use: `cb.cite(tests)` returns their attribution texts and licences.
-Metadata: [CITATION.cff](CITATION.cff). The DOI above and the badge resolve to the latest release; release 1.0.1 is [10.5281/zenodo.25025613](https://doi.org/10.5281/zenodo.25025613), release 1.0.0 is [10.5281/zenodo.24637121](https://doi.org/10.5281/zenodo.24637121).
+Metadata: [CITATION.cff](CITATION.cff). The DOI above and the badge resolve to the latest release; release 1.0.2 is [10.5281/zenodo.25506449](https://doi.org/10.5281/zenodo.25506449), 1.0.1 is [10.5281/zenodo.25025613](https://doi.org/10.5281/zenodo.25025613) and 1.0.0 is [10.5281/zenodo.24637121](https://doi.org/10.5281/zenodo.24637121).
 
 ## Licence
 

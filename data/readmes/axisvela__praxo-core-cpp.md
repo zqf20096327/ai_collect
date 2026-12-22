@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-cpp` |
 | Registry | [xmake](https://packages.xmake.io/packages/praxo-core-cpp) |
 | Install | `xrepo install praxo-core-cpp` |
-| Current version | `0.20.0` |
+| Current version | `0.22.0` |
 | Registry publication | published |
-| Publication status | published on xmake 0.12.0; source tag cpp/v0.20.0; next xmake update pending; vcpkg and Conan submissions open |
-| Canonical source tag | [`cpp/v0.20.0`](https://github.com/axisvela/praxo-core/tree/cpp/v0.20.0) |
+| Publication status | published on xmake 0.12.0; source tag cpp/v0.22.0; next xmake update pending; vcpkg and Conan submissions open |
+| Canonical source tag | [`cpp/v0.22.0`](https://github.com/axisvela/praxo-core/tree/cpp/v0.22.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/cpp/ |
@@ -20,7 +20,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Highlights
 
-- Framework version: `0.20.0`
+- Framework version: `0.22.0`
 
 ## Quick start
 
@@ -53,7 +53,7 @@ See the [full C++ README](language/cpp/README.md) for complete installation, bui
 | Gemini model | native (transport seam) | `Gemini`; caller supplies HTTP and streaming transports; Gemini SSE reassembly |
 | MCP client | native (transport seam) | `McpClient`; caller supplies `McpTransport` |
 | Harmovela sink | native (transport seam) | `HarmovelaSink`; caller supplies HTTP transport |
-| OpenTelemetry sink | native (transport seam) | `OtelSink`; caller supplies `OtelTransport` |
+| OpenTelemetry sink | native (transport seam) | `OtelSink` and `OtelMetrics`; caller supplies `OtelTransport` |
 | Subagent delegation | native (synchronous seam) | `subagent_run`; no asynchronous manager |
 | Retriever | native | `Document`, `Retriever`, `retrieve` |
 

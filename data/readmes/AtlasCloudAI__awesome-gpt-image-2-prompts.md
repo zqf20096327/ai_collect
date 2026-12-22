@@ -150,7 +150,7 @@ When used in Raycast, you can dynamically replace the arguments for quick iterat
 |--------|-------|
 | 📝 Total Prompts | **1145** |
 | ⭐ Featured | **6** |
-| 🔄 Last Updated | **Sunday, December 20, 2026 at 3:25:08 AM UTC** |
+| 🔄 Last Updated | **Monday, December 21, 2026 at 3:19:09 AM UTC** |
 
 </div>
 

@@ -5,6 +5,10 @@
 **<p align="center"> ⚡ Open-source, accurate and easy-to-use video clipping tool </p>**
 **<p align="center"> 🧠 Explore LLM based video clipping with FunClip </p>**
 
+[**Try a 9-second Mandarin video**](https://huggingface.co/spaces/FunAudioLLM/FunClip) · No installation or personal upload needed.
+
+Select **Load the 9-second sample** → **Transcribe Speech**. Open **2. Clip**, check the first and last lines, then select **Generate Clip**. The result should jump from card **01** to **03**. [Download the sample](https://huggingface.co/spaces/FunAudioLLM/FunClip/resolve/main/chapters.mp4) to try the same recording locally.
+
 <p align="center"> <img src="docs/images/interface.jpg" width=444/></p>
 
 <p align="center" class="trendshift">
@@ -200,6 +204,8 @@ python funclip/videoclipper.py --stage 2 --lang en --file talk.wav --output_dir 
 
 This step reads the saved timing; it does not run recognition again. Success writes both `quote.wav` and `quote.srt`. Without `--output_file`, the names are `result.wav` and `result.srt` in the state directory. Neither name may already exist. A missing match or offsets that leave no audio cause a nonzero exit, not an export of the original recording. Check your selection or choose a fresh output name before retrying.
 
+For Chinese text from [SenseVoice](https://github.com/QwenAudio/SenseVoice), copy the phrase directly, for example `--dest_text "今天我们"`. You can use continuous Chinese even if the saved transcript has spaces between characters. If several characters share one timestamp, select the whole timed word. FunClip skips matches with ambiguous boundaries.
+
 For audio, `--start_ost 250` trims 250 ms from the start of each match. If the cut falls inside a word, its subtitle starts at the beginning of that retained region, not in the preceding clip.
 
 **Clip by speaker (current source).** Request speaker labels in stage 1, then look in `talk-state/total.srt` for an ID such as `spk0`. The ID appears in the caption text and applies only to this recording. Use the same input and state directory in both commands.
@@ -208,6 +214,8 @@ For audio, `--start_ost 250` trims 250 ms from the start of each match. If the c
 python funclip/videoclipper.py --stage 1 --file talk.wav --output_dir ./talk-state --sd_switch yes
 python funclip/videoclipper.py --stage 2 --file talk.wav --output_dir ./talk-state --dest_spk spk0 --output_file ./talk-state/speaker.wav
 ```
+
+If a short interview has two speakers but both turns show `spk0`, add `--preset_spk_num 2` to the stage 1 command with `--sd_switch yes`. Omit the count for automatic detection. Check the IDs in `total.srt` before clipping. A count helps clustering, but one sentence spanning both voices can still have a single label.
 
 If stage 1 ran without speaker labels, rerun it with `--sd_switch yes`. Running stage 1 again with the default `no` clears the previous speaker selection data. Use a separate directory for each recording.
 

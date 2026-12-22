@@ -40,6 +40,26 @@ Every render writes, in a light theme, a dark one or both:
   own explAIn-it app, ready to change (set `EXPLAIN_IT_APP_URL` to point
   readers at another app). Put the file on
   any static host and embed it in a page with an `<iframe>`.
+- **The player on any page**: one script plays an `explain` block written
+  right in your post, docs or site, in the reader's browser, with no
+  render and no server. Several can sit on one page, each with its own
+  look, and the page's styles never reach them:
+
+  ```html
+  <script defer src="https://cdn.jsdelivr.net/npm/@bybash/explain-it-player@0/explain-player.js"></script>
+  <explain-it-player>
+    <script type="text/explain">
+      title: Checkout
+      ...
+    </script>
+  </explain-it-player>
+  ```
+
+  `defer` lets the page show while the script (about 0.8 MB) downloads.
+  Code can call `ExplainIt.mount(element, block)` instead, once the page
+  has loaded (`DOMContentLoaded`). The package is
+  published from the next release; until then, `npm run build:engine`
+  writes the script to `dist/player/explain-player.js`.
 - **The page in your chat** (new in 0.4.0): where the chat draws MCP Apps (tried in
   Cursor; VS Code and Claude Desktop draw them too), the agent can show the
   interactive page right in the chat with `show_explainer`, to step
@@ -315,6 +335,12 @@ Keep the logo's file beside the block. `npx explain-it export
 projects/paying --out paying.explain` writes every line and copies the logo
 there, so someone else who imports it gets the same video. The SPEC has
 every line (The look and sound).
+
+Every project keeps its own block as `projects/<name>/project.explain`, and
+it is the project's source: what you change in the app shows there, and
+what you change there shows in the app the next time you open the project.
+A box you want somewhere else says where on its line, as in
+`Stock: database [at 6 2]`; a block with no scenes is a graph alone.
 
 A drawing made in [Excalidraw](https://excalidraw.com) imports too: its
 boxes become the graph's nodes, its arrows the edges and its frames the

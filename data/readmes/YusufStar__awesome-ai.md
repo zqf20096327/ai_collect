@@ -3,10 +3,10 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-588 entries in 15 categories, 571 with a copy-paste setup command.
+604 entries in 15 categories, 600 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-588-6366f1?style=flat-square)](#-contents)
-[![Setup commands](https://img.shields.io/badge/setup%20commands-571-0ea5e9?style=flat-square)](SECURITY.md)
+[![Entries](https://img.shields.io/badge/entries-604-6366f1?style=flat-square)](#-contents)
+[![Setup commands](https://img.shields.io/badge/setup%20commands-600-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/YusufStar/awesome-ai?style=flat-square&color=f59e0b)](https://github.com/YusufStar/awesome-ai)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-17 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-21 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -111,15 +111,15 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | 🔎 | [Search & Research](#search--research) | 7 |
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
 | 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 25 |
-| 🔌 | [MCP Servers](#mcp-servers) | 163 |
-| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 90 |
+| 🔌 | [MCP Servers](#mcp-servers) | 171 |
+| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 97 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
 | 🧠 | [Open Models & Local AI](#open-models--local-ai) | 19 |
 | 🛠️ | [LLM Developer Tools](#llm-developer-tools) | 20 |
 | 🎨 | [Image Generation & Editing](#image-generation--editing) | 35 |
 | 🎬 | [Video Generation & Editing](#video-generation--editing) | 18 |
 | 🎧 | [Audio, Music & Voice](#audio-music--voice) | 30 |
-| 🧊 | [3D & Animation](#3d--animation) | 35 |
+| 🧊 | [3D & Animation](#3d--animation) | 36 |
 | 🎮 | [Game Development](#game-development) | 81 |
 | 📚 | [Learning & Community](#learning--community) | 25 |
 <!-- CONTENTS:END -->
@@ -436,6 +436,23 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Clerk MCP Server](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server) - Clerk's hosted server for creating and configuring Clerk applications, managing users and Organizations, setting up production domains and getting SDK snippets. `Freemium`
   - Claude Code: `claude mcp add clerk --transport http https://mcp.clerk.com/mcp`
   - Codex: `codex mcp add clerk --url https://mcp.clerk.com/mcp`
+- [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) - Sentry's server and CLI, formerly XcodeBuildMCP, for building, testing, running and debugging iOS and macOS projects on simulators and devices. `OSS`
+  - Claude Code: `claude mcp add MobileBuildMCP -- npx -y mobilebuildmcp@latest mcp`
+  - Codex: `codex mcp add MobileBuildMCP -- npx -y mobilebuildmcp@latest mcp`
+  - npm: `npm install -g mobilebuildmcp@latest`
+- [SonarQube MCP Server](https://github.com/SonarSource/sonarqube-mcp-server) - Sonar's official server for reading SonarQube issues, quality gates, coverage and security hotspots and for analyzing code snippets from an agent. `Freemium`
+  - Claude Code: `claude plugin install sonarqube@claude-plugins-official`
+  - Gemini CLI: `gemini extensions install https://github.com/SonarSource/sonarqube-agent-plugins`
+- [Microsoft Learn MCP Server](https://github.com/MicrosoftDocs/mcp) - Microsoft's hosted server for searching and reading official Microsoft and Azure documentation and code samples, with no sign-in or API key. `Free`
+  - Claude Code: `/plugin install microsoft-docs@claude-plugins-official`
+  - Codex: `codex mcp add "microsoft-learn" --url "https://learn.microsoft.com/api/mcp"`
+- [Resend MCP Server](https://github.com/resend/resend-mcp) - Resend's official hosted and local server for sending and receiving email and managing contacts, broadcasts and domains from an agent. `Freemium`
+  - Claude Code: `claude mcp add --transport http resend https://mcp.resend.com/mcp`
+  - Codex: `codex mcp add resend --url https://mcp.resend.com/mcp`
+- [Laravel Boost](https://github.com/laravel/boost) - Laravel's official package that gives coding agents an MCP server for the running app, version-aware documentation search, guidelines and skills. `OSS`
+  - Claude Code: `claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp`
+  - Codex: `codex mcp add laravel-boost -- php "artisan" "boost:mcp"`
+- [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) - The official WordPress package that exposes a site's registered abilities to AI agents as MCP tools, resources and prompts. `OSS`
 
 ### Databases & Data
 
@@ -487,6 +504,10 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Amplitude MCP Server](https://amplitude.com/docs/amplitude-ai/amplitude-mcp) - Amplitude's hosted server for querying product analytics, running funnels and retention, reading experiments and managing charts, dashboards and the tracking plan. `Freemium`
   - Claude Code: `claude mcp add --transport http --scope user Amplitude https://mcp.amplitude.com/mcp`
   - Codex: `codex mcp add amplitude --url https://mcp.amplitude.com/mcp`
+- [Neo4j MCP](https://github.com/neo4j/mcp) - Neo4j's official server for inspecting a graph database's schema and running read or write Cypher queries from an agent. `OSS`
+  - pip: `pip install neo4j-mcp-server`
+  - uvx: `uvx neo4j-mcp-server`
+  - Homebrew: `brew install neo4j-mcp`
 
 ### Cloud & Infrastructure
 
@@ -552,6 +573,7 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [VictoriaMetrics MCP Server](https://github.com/VictoriaMetrics/mcp-victoriametrics) - VictoriaMetrics' server for querying metrics, exploring labels and cardinality, testing alerting rules and searching embedded docs on a VictoriaMetrics instance. `OSS`
 - [Panther MCP Server](https://github.com/panther-labs/mcp-panther) - Panther's server for its cloud SIEM, letting an agent write and tune detections, query security logs in the data lake and triage alerts. `Paid`
 - [Kong Konnect MCP Server](https://developer.konghq.com/konnect-platform/konnect-mcp/) - Kong's hosted regional server for querying Konnect gateway entities, tracing API performance, querying traffic analytics, searching Kong docs and editing Dev Portal pages. `Paid`
+- [Argo CD MCP Server](https://github.com/argoproj-labs/mcp-for-argocd) - Argo project server for listing, inspecting, creating and syncing Argo CD applications and reading their logs, events and resource trees. `OSS`
 
 ### Productivity & Knowledge
 
@@ -819,6 +841,28 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
 - [Elastic Agent Skills](https://github.com/elastic/agent-skills) - Elastic's Agent Skills for Elasticsearch, Kibana, Elastic Observability, Elastic Security and Elastic Cloud, covering ES|QL, index design, ingest, relevance tuning and alerting. `OSS`
   - Claude Code: `claude plugin marketplace add https://github.com/elastic/agent-skills`
   - Claude Code: `claude plugin install elastic-elasticsearch@elastic-agent-skills`
+- [NVIDIA Skills](https://github.com/NVIDIA/skills) - NVIDIA's verified Agent Skills and plugins for its own software, covering CUDA-X libraries, robotics, simulation, RAG blueprints and platform tools. `OSS`
+  - Claude Code: `npx skills add nvidia/skills --agent claude-code`
+  - Codex: `npx skills add nvidia/skills --agent codex`
+  - Gemini CLI: `npx skills add nvidia/skills --agent gemini-cli`
+- [WordPress Agent Skills](https://github.com/WordPress/agent-skills) - The WordPress project's Agent Skills for blocks, themes, plugins, the REST and Interactivity APIs, WP-CLI, performance and Playground. `OSS`
+  - npx: `npx skills add WordPress/agent-skills --skill wp-plugin-development`
+- [Adobe Skills](https://github.com/adobe/skills) - Adobe's Agent Skills and plugins for Experience Manager, Edge Delivery Services, Commerce, App Builder, Analytics, Workfront and Firefly workflows. `OSS`
+  - Claude Code: `/plugin marketplace add adobe/skills`
+  - npx: `npx skills add adobe/skills --all`
+- [Shopify AI Toolkit](https://github.com/Shopify/shopify-ai-toolkit) - Shopify's official plugin and skills for building apps and themes, with docs and API schema search, code validation and store management through the CLI. `OSS`
+  - Claude Code: `claude plugin install shopify-ai-toolkit@claude-plugins-official`
+  - Codex: `codex plugin add shopify@openai-curated`
+- [Qt AI Skills](https://github.com/TheQtCompanyRnD/agent-skills) - The Qt Company's Agent Skills for Qt C++ and QML, covering code review, tests, profiling, CMake, documentation, UI design and Figma import. `OSS`
+  - npx: `npx skills add TheQtCompanyRnD/agent-skills`
+  - Claude Code: `/plugin marketplace add TheQtCompanyRnD/agent-skills`
+  - Gemini CLI: `gemini extensions install https://github.com/TheQtCompanyRnD/agent-skills`
+- [ElevenLabs Skills](https://github.com/elevenlabs/skills) - ElevenLabs' Agent Skills for text to speech, transcription, voice agents, dubbing, music, sound effects and voice changing through its API. `OSS`
+  - npx: `npx skills add elevenlabs/skills`
+- [Astronomer Agents](https://github.com/astronomer/agents) - Astronomer's skills and MCP servers for Apache Airflow, covering DAG authoring, testing and debugging, lineage, dbt with Cosmos and Airflow 3 migration. `OSS`
+  - npx: `npx skills add astronomer/agents --skill '*'`
+  - Claude Code: `claude plugin marketplace add astronomer/agents`
+  - uvx: `uvx astro-airflow-mcp --transport stdio`
 
 ### Skill Managers & Directories
 
@@ -1014,77 +1058,4 @@ Open-weight models and the tools to run them on your own hardware.
 
 ### Local Inference & Serving
 
-- [Ollama](https://ollama.com) - Command-line tool and local server for downloading and running open models with one command. `OSS`
-  - macOS/Linux: `curl -fsSL https://ollama.com/install.sh | sh`
-  - Windows: `irm https://ollama.com/install.ps1 | iex`
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) - C/C++ inference engine for GGUF models on CPUs and GPUs that underpins most local runners. `OSS`
-  - macOS/Linux: `curl -LsSf https://llama.app/install.sh | sh`
-  - Windows: `irm https://llama.app/install.ps1 | iex`
-- [LM Studio](https://lmstudio.ai) - Desktop app for discovering, running and serving local models with an OpenAI-compatible API. `Free`
-  - macOS/Linux: `curl -fsSL https://lmstudio.ai/install.sh | bash`
-  - Windows: `irm https://lmstudio.ai/install.ps1 | iex`
-- [Jan](https://jan.ai) - Open-source offline ChatGPT-style desktop app that runs local models or connects to remote APIs. `OSS`
-  - Linux: `flatpak install flathub ai.jan.Jan`
-- [vLLM](https://docs.vllm.ai) - High-throughput LLM serving engine with PagedAttention and an OpenAI-compatible server. `OSS`
-  - uv: `uv pip install vllm --torch-backend=auto`
-- [SGLang](https://docs.sglang.ai) - Fast serving framework for LLMs and vision-language models with RadixAttention prefix caching. `OSS`
-  - uv: `uv pip install --prerelease=allow sglang`
-  - Docker: `docker pull lmsysorg/sglang:latest`
-- [MLX LM](https://github.com/ml-explore/mlx-lm) - Apple's package for running and fine-tuning LLMs on Apple silicon via the MLX framework. `OSS`
-  - pip: `pip install mlx-lm`
-- [LocalAI](https://github.com/mudler/LocalAI) - Self-hosted drop-in replacement for the OpenAI API that runs text, image and audio models locally. `OSS`
-  - macOS/Linux: `curl -sSL https://localai.io/install.sh | sh`
-
-### Model Hubs & Gateways
-
-- [Hugging Face](https://huggingface.co) - Central hub for open models, datasets and Spaces, plus the Transformers library. `Freemium`
-  - macOS/Linux: `curl -LsSf https://hf.co/cli/install.sh | bash`
-  - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://hf.co/cli/install.ps1 | iex"`
-- [OpenRouter](https://openrouter.ai) - Unified API and marketplace that routes requests to hundreds of open and proprietary models. `Paid`
-  - npm: `npm install @openrouter/sdk`
-  - pip: `pip install openrouter`
-- [LiteLLM](https://docs.litellm.ai) - Python SDK and proxy that calls 100+ LLM APIs in the OpenAI format with budgets and fallbacks. `OSS`
-  - macOS/Linux: `curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/quickstart.sh | sh`
-  - uv: `uv add litellm`
-
-**[⬆ back to top](#-contents)**
-
-## 🛠️ <a name="llm-developer-tools"></a>LLM Developer Tools
-
-APIs, RAG, vector databases, evaluation, observability and fine-tuning.
-
-### RAG & Vector Databases
-
-- [LlamaIndex](https://www.llamaindex.ai) - Framework for connecting LLMs to private data with ingestion, indexing and retrieval pipelines. `OSS`
-  - pip: `pip install llama-index`
-- [LangChain](https://github.com/langchain-ai/langchain) - Framework for building LLM applications and agents from composable components and integrations. `OSS`
-  - pip: `pip install -U langchain`
-  - uv: `uv add langchain`
-- [Qdrant](https://qdrant.tech) - Rust vector database and similarity search engine with filtering and hybrid search. `OSS`
-  - Docker: `docker run -p 6333:6333 qdrant/qdrant`
-- [Chroma](https://www.trychroma.com) - Open-source embedding database aimed at simple AI application development. `OSS`
-  - pip: `pip install chromadb`
-  - npm: `npm install chromadb @chroma-core/default-embed`
-- [pgvector](https://github.com/pgvector/pgvector) - PostgreSQL extension for vector similarity search alongside relational data. `OSS`
-  - Homebrew: `brew install pgvector`
-  - Docker: `docker pull pgvector/pgvector:pg19-trixie`
-- [Milvus](https://milvus.io) - Cloud-native vector database built for billion-scale similarity search. `OSS`
-  - pip: `pip install -U pymilvus`
-- [LanceDB](https://lancedb.com) - Embedded, serverless multimodal vector database built on the Lance columnar format. `OSS`
-  - pip: `pip install lancedb`
-  - npm: `npm install @lancedb/lancedb`
-
-### Evaluation & Observability
-
-- [Langfuse](https://langfuse.com) - Open-source LLM engineering platform for tracing, prompt management, evals and metrics. `OSS`
-  - pip: `pip install langfuse`
-- [promptfoo](https://www.promptfoo.dev) - CLI and library for testing prompts, comparing models and red-teaming LLM apps. `OSS`
-  - npm: `npm install -g promptfoo`
-  - Homebrew: `brew install promptfoo`
-- [DeepEval](https://github.com/confident-ai/deepeval) - Pytest-style framework for unit-testing LLM outputs with research-backed metrics. `OSS`
-  - pip: `pip install -U deepeval`
-- [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Source-available (Elastic License 2.0) AI observability tool for tracing, evaluating and troubleshooting LLM apps. `Free`
-  - pip: `pip install arize-phoenix`
-  - uv: `uvx arize-phoenix serve`
-- [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) - EleutherAI's standard framework for few-shot benchmark evaluation of language models. `OSS`
-  - pip: `pip install "lm_eval[hf]
+- [Ollama](https://ollama.com) - Command-line tool and local server for downloading and running op

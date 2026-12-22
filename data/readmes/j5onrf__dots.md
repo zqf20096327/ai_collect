@@ -1,7 +1,17 @@
 # Hyprdots
 
 <details open>
-<summary>(2026-Dec15) <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/78fb4036-08d1-4de4-8382-0de8eafc34b1"><source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40"><img src="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40" width="18" height="18" align="absmiddle" alt="" /></picture>&nbsp;Railbot <sup>Rust UI</sup></summary>
+<summary>(2026-Dec20)&nbsp;Luciole <sup>noctalia</sup></summary>
+
+Luciole: Replacement for Gnome Files "Nautilus". A smooth, native Wayland file manager from Noctalia Dev.
+
+[Luciole](https://github.com/noctalia-dev/luciole)
+<img alt="2026-12-20_17-20-56-rounded" src="https://github.com/user-attachments/assets/c36f60c8-b8b7-4b2d-90d6-6dd38fe1ed80" />
+
+</details>
+
+<details open>
+<summary>(2026-Dec15) <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/78fb4036-08d1-4de4-8382-0de8eafc34b1"><source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40"><img src="https://github.com/user-attachments/assets/da9106c9-308b-4f6e-bc08-4951fc613c40" width="18" height="18" align="absmiddle" alt="" /></picture>&nbsp;Railbot <sup>rust ui</sup></summary>
 <p>
 
 [RailBot](https://github.com/j5onrf/railbot) is built on the [rs-agent](https://github.com/j5onrf/rs-agent) CLI as a standalone ~7.8 MiB Rust binary. No need for Tauri or React. Security and local-first come first.
@@ -25,9 +35,6 @@ Try the [live demo](https://j5onrf.github.io/railbot/).
 
 [Gemini.json](https://github.com/j5onrf/railbot)
 <img alt="screenshot-2026-12-18_11-26-43-1-profile-1-rounded" src="https://github.com/user-attachments/assets/593f3010-20eb-4673-a452-5fccd19386e2" />
-
-
-</details>
 
 </details>
 

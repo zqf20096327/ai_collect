@@ -23,7 +23,7 @@ Code](https://claude.com/product/claude-code) — and with reduced support also 
 tool [GitHub Copilot CLI](https://github.com/features/copilot/cli) or
 [OpenAI Codex CLI](https://github.com/openai/codex).
 
-**ASE** ships with 67 agent skills, agent hooks, agent sub-agents, an
+**ASE** ships with 68 agent skills, agent hooks, agent sub-agents, an
 underlying Model-Context-Protocol (MCP) service and a Command-Line Interface
 (CLI) with a task store, task boards, and autonomous agents, incorporating
 reasonable methodology and automation aspects, to support the recurring
@@ -51,7 +51,7 @@ Roles
 
 | Role | Main Skills | Entry Points |
 | ---- | ----------- | ------------ |
-| *Requirements Engineer* | `ase-spec-edit`, `ase-spec-lint`, `ase-spec-activate`, `ase-sync-import`, `ase-sync-reconcile`, `ase-sync-export`, `ase-task-edit`, `ase-task-grill`, `ase-task-dissect`, `ase-task-estimate`, `ase-docs-distill`, `ase-docs-proofread`, `ase-docs-refine`, `ase-meta-brainstorm` | browser-based task board with its task chat, terminal |
+| *Requirements Engineer* | `ase-spec-edit`, `ase-spec-grill`, `ase-spec-lint`, `ase-spec-activate`, `ase-sync-import`, `ase-sync-reconcile`, `ase-sync-export`, `ase-task-edit`, `ase-task-grill`, `ase-task-lint`, `ase-task-dissect`, `ase-task-estimate`, `ase-docs-distill`, `ase-docs-proofread`, `ase-docs-refine`, `ase-meta-brainstorm` | browser-based task board with its task chat, terminal |
 | *Software Architect* | `ase-arch-analyze`, `ase-arch-discover`, `ase-meta-evaluate`, `ase-meta-diaboli`, `ase-meta-steelman`, `ase-meta-quorum`, `ase-task-research`, `ase-code-insight`, `ase-code-explain`, `ase-code-triage`, `ase-repo-review` | terminal, browser-based task board |
 | *Software Developer* | `ase-code-edit`, `ase-code-analyze`, `ase-code-lint`, `ase-task-implement`, `ase-task-prove`, `ase-task-integrate`, `ase-repo-stage`, `ase-repo-commit`, `ase-repo-merge`, `ase-repo-resolve`, `ase-repo-dissect` | terminal, autonomous agents |
 
@@ -117,6 +117,13 @@ see whether **ASE** is right for you:
   essential aspect of it until you and the agent reach a shared
   understanding and no open decisions remain?
   &rarr; [`/ase-task-grill`](plugin/skills/ase-task-grill/help.md)
+  `hello`
+
+- **Plan Linting**:
+  You have a task plan, but want it checked for its internal consistency
+  and coherence, like contradictions, drifting terminology, and
+  requirements neither realized nor confirmed, and want it corrected?
+  &rarr; [`/ase-task-lint`](plugin/skills/ase-task-lint/help.md)
   `hello`
 
 - **Implementation Drafts**:
@@ -239,10 +246,17 @@ see whether **ASE** is right for you:
 
 - **Specification Linting**:
   You want your SpecBook-based specification checked for syntax and
-  formatting problems, weak statements, logical gaps in its model, and
-  open ends which would force an implementer to guess?
+  formatting problems, weak statements, contradictions, and logical gaps
+  in its model?
   &rarr; [`/ase-spec-lint`](plugin/skills/ase-spec-lint/help.md)
-  `-i S09,S10`
+  `-i S08,S09`
+
+- **Specification Grilling**:
+  You want to be interviewed about the open points of your SpecBook-based
+  specification, which a later reconciliation of the code would otherwise
+  have to interpret on its own, and have them clarified in it?
+  &rarr; [`/ase-spec-grill`](plugin/skills/ase-spec-grill/help.md)
+  `--ground`
 
 - **Artifact Reconciliation**:
   You want one set of artifacts (e.g. CODE, DOCS) automatically aligned
@@ -288,7 +302,7 @@ see whether **ASE** is right for you:
 - **Task Plan Life-Cycle**:
   You want your named, persisted task plans switched, listed, viewed,
   status-changed, assigned (with their AI usage accounted), renamed, condensed, rebooted,
-  deleted, or carrying attached files right from within the session?
+  cleared for re-implementation, deleted, or carrying attached files right from within the session?
   &rarr; [`/ase-task-id`](plugin/skills/ase-task-id/help.md),
   [`/ase-task-list`](plugin/skills/ase-task-list/help.md),
   [`/ase-task-view`](plugin/skills/ase-task-view/help.md),
@@ -298,6 +312,7 @@ see whether **ASE** is right for you:
   [`/ase-task-rename`](plugin/skills/ase-task-rename/help.md),
   [`/ase-task-condense`](plugin/skills/ase-task-condense/help.md),
   [`/ase-task-reboot`](plugin/skills/ase-task-reboot/help.md),
+  [`/ase-task-clear`](plugin/skills/ase-task-clear/help.md),
   [`/ase-task-delete`](plugin/skills/ase-task-delete/help.md)
 
 - **Direct Skill Usage Help**:

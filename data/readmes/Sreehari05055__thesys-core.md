@@ -1,3 +1,5 @@
+
+
 <div align="center">
 
 # Thesys
@@ -8,23 +10,41 @@
 
 </div>
 
-Research workspace: search open-access papers (OpenAlex and arXiv), upload PDFs, ask questions with on-page highlights, compare two papers on a claim, and export citations.
 
-Citations jump to the PDF. Chat needs an OpenAI API key; pairwise compare uses [TypeSafe](https://typesafe.ai) Jev.
 
-Copy `backend/.env.example` to `backend/.env`, set `OPENAI_API_KEY`, `EMAIL`, and `TYPESAFE_API_KEY` (compare), then:
+Research workspace: search open-access papers (OpenAlex and arXiv), upload PDFs, ask questions with on-page highlights, compare papers on a claim, and export citations.
 
-```bash
-docker compose up --build
-```
+Citations jump to the PDF. To run it yourself, see [Setup](#setup).
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000). First build is large; first ingest downloads Hugging Face weights inside the container. `docker compose down` keeps the `thesys-data` volume (papers and chat). `docker compose down -v` deletes it.
+**Don't want AI answers?** Thesys never has to write one. In non-reasoning mode you get verbatim passages from your own papers, opened in the PDF, and you draw the conclusions.
 
-![Full on-PDF highlights from a cited passage](screenshots/full_highlights.png)
+- **No AI-written text.** Nothing is generated, so there is no summary or claim that can be made up. Every result is a passage that exists in your documents.
+- **Lower token use.** No long answer is generated, which keeps usage and cost down.
+- **You stay in control.** Use it when you don't trust AI answers, or need conclusions you can trace to the source.
+
+If that's what you want, see [Non-reasoning mode](#non-reasoning-mode).
 
 ## Features
 
+### Non-reasoning mode
+
+Ask a question and Thesys retrieves passages from your papers, checks each one against your question, and keeps only the relevant ones. Each kept passage is tagged **Highly relevant** or **Relevant**, with the highly relevant ones first. Click a passage to jump to it in the PDF.
+
+![Search with relevance tags and the passage highlighted in the PDF](screenshots/non_reasoning_search_2.png)
+
+Every query stays in a dropdown, with the newest one open. Passages are ranked and tagged per query, and the tags are saved with the chat.
+
+![Relevance-tagged passages for a query](screenshots/non_reasoning_search.png)
+
+Turn **Compare** on to see where your papers agree or disagree on a claim. Each retrieved pair of passages is classified as corroboratory, contradictory, or neutral, and the side panel lists the pairs with confidence next to the supporting document passages.
+
+![Compare in non-reasoning mode](screenshots/comparison_non_reasoning.png)
+
+### Reasoning mode: written answers with citations
+
 **Chat over your research papers.** Answers cite sources in the document. Click a citation to jump the preview. **Full** highlights the whole retrieved passage; **Focused** (default) paints a tighter highlight on the same passage. Toggle in the PDF header.
+
+![Full on-PDF highlights from a cited passage](screenshots/full_highlights.png)
 
 ![Focused line highlights vs Full passage](screenshots/precise_highlights.png)
 
@@ -40,9 +60,9 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). First build is large; first
 
 ![Figure citation highlight](screenshots/image_support.png)
 
-**Compare two papers.** Select two library PDFs, turn Compare on, and ask about one claim. [TypeSafe](https://typesafe.ai) Jev classifies each retrieved pair as corroboratory, contradictory, or neutral; the side panel lists those pairs with confidence. Without `TYPESAFE_API_KEY`, compare is unavailable.
+**Compare papers.** Select two or more library PDFs (or none, to use your whole library), turn Compare on, and ask about one claim. Each retrieved pair of passages is classified as corroboratory, contradictory, or neutral; the side panel lists those pairs with confidence. Without `TYPESAFE_API_KEY`, compare is unavailable.
 
-![Compare two papers on a claim](screenshots/compare.png)
+![Compare papers on a claim](screenshots/compare.png)
 
 **Discover papers.** Search open-access literature from OpenAlex and arXiv in one pool, then preview a record, open the link, or add it to the library.
 
@@ -61,29 +81,47 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). First build is large; first
 - **RAG:** [docling-rs](https://github.com/docling-project/docling.rs) ingest → Chroma + BGE embeddings → BGE reranker
 - **OCR:** off by default (`DO_OCR=false`); set `DO_OCR=true` for scanned PDFs
 - **Chat:** OpenAI via LangChain
-- **Compare:** TypeSafe Jev (`TYPESAFE_API_KEY`)
+- **Compare and non-reasoning relevance:** TypeSafe Jev (`TYPESAFE_API_KEY`)
 - **Paper search:** OpenAlex + arXiv (open-access; optional OpenAlex API key)
 - **Citations:** CiteAs (uses `EMAIL`)
 
 App data is under `backend/data/`. First ingest downloads embedding/rerank weights (Hugging Face). GPU helps; CPU works and is slower.
 
-## Without Docker
+## Setup
 
-Needs Python 3.11+, Node.js 20+, and an OpenAI API key (or use Docker above).
+### 1. Configure
+
+Copy `backend/.env.example` to `backend/.env` and set:
+
+| Variable | Needed for |
+|---|---|
+| `OPENAI_API_KEY` | Chat (required) |
+| `EMAIL` | Citations via CiteAs (required) |
+| `TYPESAFE_API_KEY` | [TypeSafe](https://typesafe.ai) Jev: Compare and non-reasoning search |
+| `OPENALEX_API_KEY` | Paper search (optional) |
+| `DO_OCR` | Set to `true` to OCR scanned or image-only PDFs on ingest (slower). Default `false`. |
+
+### 2a. Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The first build is large, and the first ingest downloads Hugging Face weights inside the container. `docker compose down` keeps the `thesys-data` volume (papers and chat). `docker compose down -v` deletes it.
+
+### 2b. Run without Docker
+
+Needs Python 3.11+ and Node.js 20+.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-```bash
-cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-Set at least `OPENAI_API_KEY` and `EMAIL` in `backend/.env`. `TYPESAFE_API_KEY` is required for Compare (TypeSafe Jev). `OPENALEX_API_KEY` is optional. `DO_OCR` defaults to `false`; set it to `true` to OCR scanned / image-only PDFs on ingest (slower).
+Start the backend, then the frontend, in separate terminals:
 
 ```bash
 cd backend

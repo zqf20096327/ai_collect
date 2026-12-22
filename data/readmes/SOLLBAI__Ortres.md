@@ -31,6 +31,54 @@ Open source, no telemetry. Ortres itself is built this way, by a team of agents 
 
 </div>
 
+## 🎯 Mission
+
+Ortres is an open source project to make AI coding agents work as a team.
+
+Today most people run one agent at a time and pay for one big model to do everything. Ortres connects
+the harnesses you already use (Codex, Claude Code, Cursor, OpenCode, Pi and more): a manager agent
+splits the job, members on different harnesses build in parallel, and each task goes to the cheapest
+agent that can do it well, including models on your own machine.
+
+**Faster, more reliable and cheaper than one agent working alone.** That is the whole goal.
+
+## 🤔 Why Ortres?
+
+No single harness is best at everything, and nobody should pay top-model prices for every small task.
+Ortres lets you mix them: every agent runs on the subscription or API key you already have, and the
+team decides who does what. Ortres is built the same way, by a team of agents from several platforms.
+
+## 🚀 What we are building next
+
+We are a small team, and **we need developers.** These are the most important areas:
+
+1. **Team orchestration:** manager hand-offs, task boards, retries, and many agents working at once
+   without getting in each other's way.
+2. **Harness adapters:** every harness starting, stopping, resuming, asking for approval and reporting
+   back the same way.
+3. **Cost and efficiency:** routing each task to the right model, local models first, and less memory
+   per agent so hundreds fit on one machine.
+4. **Rust rewrite:** porting the server to Rust for a small, fast app, already split into small, fully
+   specified issues.
+5. **Every surface:** the same workspace on desktop, web and mobile, locally or remotely.
+
+## 🤝 How to contribute
+
+Ortres is a community project, and we welcome developers of every level. There are many ways to help:
+
+- **Code:** pick an issue labeled [`good first issue`](https://github.com/SOLLBAI/Ortres/labels/good%20first%20issue),
+  [`help wanted`](https://github.com/SOLLBAI/Ortres/labels/help%20wanted) or
+  [`difficulty: easy`](https://github.com/SOLLBAI/Ortres/labels/difficulty%3A%20easy), comment to claim
+  it, then open a pull request.
+- **Ideas and design:** [open an issue](https://github.com/SOLLBAI/Ortres/issues/new) for anything
+  bigger, so we agree on it before you build it.
+- **Testing and feedback:** run Ortres with your own agents, report bugs, and tell us what slows your
+  team down.
+
+Using your own coding agents for the work is welcome. For details, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<br>
+
 ## Install
 
 **Windows:** download the installer from [Releases](https://github.com/SOLLBAI/Ortres/releases/latest).

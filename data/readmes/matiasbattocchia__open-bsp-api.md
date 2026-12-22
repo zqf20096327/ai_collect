@@ -317,8 +317,7 @@ Two authentication methods:
   Access is scoped to your user via RLS.
 - **API key (servers and bots)** — send an `api-key: <API_KEY>` header
   (`Authorization: Bearer <API_KEY>` also works). Get it from OpenBSP > Settings
-  > API Keys. Optionally, `Allowed-Contacts` and `Allowed-Accounts` headers
-  > restrict which phone numbers the key can access.
+  > API Keys. A key reaches its whole organization, within its role.
 
 Claude Code (then authenticate from the `/mcp` panel):
 
@@ -368,22 +367,18 @@ membership. An API key keeps no place: pass `since`, which each result gives.
 Each tool says whether it only reads (MCP annotations), so a client can let
 reads through and ask before each reply or change. Times are in UTC.
 
-API keys also get the WhatsApp tools keyed by phone number, which AI agents
-configured in the app use:
+API keys also get the WhatsApp tools keyed by phone number. They are deprecated
+and will be removed: use the tools above, which take every service.
 
-| Tool                 | Description                                                   |
-| -------------------- | ------------------------------------------------------------- |
-| `list_accounts`      | List connected WhatsApp accounts                              |
-| `list_conversations` | Get recent active conversations                               |
-| `fetch_conversation` | Fetch messages and service window status for a contact        |
-| `search_contacts`    | Find contacts by name or phone number                         |
-| `send_message`       | Send a text or template message (enforces 24h service window) |
-| `list_templates`     | List available WhatsApp templates                             |
-| `fetch_template`     | Fetch details of a specific template                          |
-
-A key narrowed by `Allowed-Contacts` or `Allowed-Accounts` sees only those in
-`inbox` and `reply`, and gets no `publish`, `metrics`, `query`, `change` or
-`api_reference`: no rule could keep them to those.
+| Deprecated           | Use instead                                                 |
+| -------------------- | ----------------------------------------------------------- |
+| `list_accounts`      | `status`                                                    |
+| `list_conversations` | `inbox`                                                     |
+| `fetch_conversation` | `inbox` with the `conversation_id`                          |
+| `search_contacts`    | `query` on `contacts`                                       |
+| `send_message`       | `reply`; a template, `change` with `POST /rest/v1/messages` |
+| `list_templates`     | `query` on `whatsapp_templates`                             |
+| `fetch_template`     | `query` on `whatsapp_templates`                             |
 
 ## Hosted version
 
@@ -421,8 +416,12 @@ arriving.
 
 Extra storage is charged on the period's average: the storage kept at the end of
 each day, above the plan's included storage, averaged over the period's days.
-Extra messages and storage are billed for the period they were used; the plan
-itself, in advance.
+Extra messages and storage are billed for the period they were used, at the
+prices of the plan the period ended on; the plan itself, in advance. A period's
+invoice is drafted when it ends, and an upgrade that costs gets one of its own.
+Invoices are issued by hand and numbered in sequence for whoever pays them. An
+organization's owners see them, with their payments, in Settings → Billing,
+where they also say who they are made out to: name, email, tax ID and country.
 
 Plans are billed by periods a month long, in UTC days. On Free a period is a
 calendar month. Moving from Free to a paid plan starts a period that day, at the

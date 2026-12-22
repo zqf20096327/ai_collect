@@ -93,7 +93,7 @@ maximizes, **Ctrl+W** closes the focused app, **Ctrl+Q** leaves the desktop.
 | --- | --- |
 | `bee` | Open this folder's desktop |
 | `bee NAME` | Open an app by its command name, such as `bee claude` |
-| `bee client` | Display a running node's desktops |
+| `bee client [--node NAME] [--desktop ID]` | Display a running node's desktops (with `--desktop`, attach strictly to that desktop id; with `--node`, target that trusted Hive node) |
 | `bee node` | Run this folder's node without a display |
 | `bee hive init` | Join every Bee node on this machine into one hive |
 | `bee hive invite` | Print a token that joins another machine to this hive; it is single use and valid ten minutes to join, and a joined machine stays in the hive. Keep it running until the other machine joins |
@@ -101,6 +101,14 @@ maximizes, **Ctrl+W** closes the focused app, **Ctrl+Q** leaves the desktop.
 | `bee hive rename NAME` | Name this machine in its hive; it starts as the host name, a taken name gets a `-2` suffix, and the Bees window renames it with `M` |
 | `bee help` | Show the commands |
 | `bee gov revert OWNER` | Restore an installed application's previous version from the command line |
+
+For a headless central node (`bee node`), the operator may set
+`BEE_PROJECT_ROOT` at startup to one existing canonical absolute directory
+(no symlinks, traversal, or filesystem root) as one additional authorized
+parent for managed project workspaces outside the node's working directory.
+Leaving it unset defaults to the node's working directory, and clients or
+requests cannot select or change it. Changing `BEE_PROJECT_ROOT` across a
+restart invalidates prior grants instead of retargeting them.
 
 ### Agents working together
 

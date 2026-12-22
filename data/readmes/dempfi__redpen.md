@@ -19,7 +19,11 @@ The model behind it is [Redpen Slop 11M](https://huggingface.co/dempfi/redpen-sl
 2. Paste `https://github.com/dempfi/redpen` and install.
 3. Open **Extensions → Redpen** to change the settings.
 
-The model (15 MB) downloads once, on the first reply after install, and is cached by the browser.
+### What it downloads
+
+One thing: the model. On the first reply after install, your browser downloads the model's files (15 MB) from `huggingface.co/dempfi/redpen-slop-11m`, pinned to the `v1.2.1` tag, and caches them.
+
+All the code Redpen runs is in this repository. [Transformers.js](https://github.com/huggingface/transformers.js) and the ONNX Runtime that runs the model ship in `vendor`, so no script is loaded from another server. Your chats are never sent anywhere.
 
 ### Run the model on the server
 
@@ -114,6 +118,24 @@ npm test
 ```
 
 The tests cover the cutting rules, the server plugin's routes and the proxy, and check the scoring against the PyTorch checkpoint.
+
+### Vendored code
+
+`vendor` holds the three files the browser runs the model with, copied unchanged from the packages `package-lock.json` pins:
+
+| File | Package | Version | License |
+| --- | --- | --- | --- |
+| `transformers.js`, the readable build | `@huggingface/transformers` | 4.3.2 | Apache-2.0 |
+| `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm` | `onnxruntime-web` | 1.31.0-dev.20260914-8d85527a0 | MIT |
+
+To rebuild them, for example after changing a version in `package.json`:
+
+```sh
+npm install
+npm run vendor
+```
+
+`npm test` fails when `vendor` differs from the installed packages.
 
 ## License
 

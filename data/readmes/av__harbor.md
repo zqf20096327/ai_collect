@@ -32,13 +32,13 @@ Harbor is a CLI and companion app that lets you spin up a complete local LLM sta
 
 ## News
 
+- **v0.5.23** - New backend: gufo runs Mistral 5 Nano on Strix Halo at about 60 tokens/s and works with Open WebUI and Boost, and Open Terminal connects to current Open WebUI again
 - **v0.5.22** - New backend: DwarfStar (ds4) runs Qwen4-35B, DeepSeek V4 and GLM 5.x with a build tuned for Strix Halo, and works with Open WebUI, Boost and `harbor launch`
 - **v0.5.21** - New backend: Strata runs large mixture-of-experts models on NVIDIA and AMD GPUs, works with Open WebUI and Boost, and can serve GGUF files you already downloaded
 - **v0.5.20** - Open WebUI gets a random per-install secret instead of a public default, `harbor doctor` and MetaMCP work on podman, mcpo starts again with current FastAPI, and Boost can use UberLLM models with one API key
 - **v0.5.19** - `harbor up` no longer flags Harbor's own loopback-published ports as conflicts or fails on init sidecars that finish early, Hermes starts with images that ship no PyYAML, AutoGPT runs the current AutoGPT Platform, and Boost's Anthropic API works with OpenAI gpt-5 and o-series models
 - **v0.5.18** - Boost security fix: the `discussurl` module's URL matching can no longer be stalled by crafted input, and similar slow pattern matching was removed from `autocheck` and web page reading
 - **v0.5.17** - Harbor AppImages install and launch correctly, and the desktop app opens reliably on Linux
-- **v0.5.16** - Two new services: rummage, local multimodal semantic search over your files with EmbeddingGemma 2 on CPU, NVIDIA or AMD, and Harbor Framework agent evaluations under the `harbor` handle
 
 ## Documentation
 
@@ -270,7 +270,7 @@ harbor eject searxng llamacpp > docker-compose.harbor.yml
 [Parllama](https://github.com/av/harbor/wiki/2.1.7-Frontend:-parllama) ⦁︎ [SillyTavern](https://github.com/av/harbor/wiki/2.1.15-Frontend-SillyTavern) ⦁︎ [Voicebox](https://github.com/av/harbor/wiki/2.1.16-Frontend-Voicebox)
 
 ##### Backends
-[AirLLM](https://github.com/av/harbor/wiki/2.2.11-Backend:-AirLLM) ⦁︎ [Aphrodite](https://github.com/av/harbor/wiki/2.2.5-Backend:-Aphrodite-Engine) ⦁︎ [Chandra](https://github.com/av/harbor/wiki/2.2.27-Backend-Chandra) ⦁︎ [DwarfStar](https://github.com/av/harbor/wiki/2.2.31-Backend-DwarfStar) ⦁︎ [faster-whisper-server](https://github.com/av/harbor/wiki/2.2.14-Backend:-Speaches) ⦁︎ [ik_llama.cpp](https://github.com/av/harbor/wiki/2.2.21-Backend-ik_llama.cpp) ⦁︎ [PrismML llama.cpp](https://github.com/av/harbor/wiki/2.2.29-Backend-PrismML-llama.cpp)
+[AirLLM](https://github.com/av/harbor/wiki/2.2.11-Backend:-AirLLM) ⦁︎ [Aphrodite](https://github.com/av/harbor/wiki/2.2.5-Backend:-Aphrodite-Engine) ⦁︎ [Chandra](https://github.com/av/harbor/wiki/2.2.27-Backend-Chandra) ⦁︎ [DwarfStar](https://github.com/av/harbor/wiki/2.2.31-Backend-DwarfStar) ⦁︎ [gufo](https://github.com/av/harbor/wiki/2.2.32-Backend-gufo) ⦁︎ [faster-whisper-server](https://github.com/av/harbor/wiki/2.2.14-Backend:-Speaches) ⦁︎ [ik_llama.cpp](https://github.com/av/harbor/wiki/2.2.21-Backend-ik_llama.cpp) ⦁︎ [PrismML llama.cpp](https://github.com/av/harbor/wiki/2.2.29-Backend-PrismML-llama.cpp)
 [KoboldCpp](https://github.com/av/harbor/wiki/2.2.16-Backend:-KoboldCpp) ⦁︎ [KTransformers](https://github.com/av/harbor/wiki/2.2.13-Backend:-KTransformers) ⦁︎ [Lemonade](https://github.com/av/harbor/wiki/2.2.19-Backend-Lemonade) ⦁︎ [llama.cpp](https://github.com/av/harbor/wiki/2.2.2-Backend:-llama.cpp)
 [lmdeploy](https://github.com/av/harbor/wiki/2.2.10-Backend:-lmdeploy) ⦁︎ [mistral.rs](https://github.com/av/harbor/wiki/2.2.6-Backend:-mistral.rs) ⦁︎ [Modular MAX](https://github.com/av/harbor/wiki/2.2.17-Backend-Modular-MAX) ⦁︎ [Needle](https://github.com/av/harbor/wiki/2.2.20-Backend-Needle)
 [Nexa SDK](https://github.com/av/harbor/wiki/2.2.15-Backend:-Nexa-SDK) ⦁︎ [Ollama](https://github.com/av/harbor/wiki/2.2.1-Backend:-Ollama) ⦁︎ [openedai-speech](https://github.com/av/harbor/wiki/2.2.7-Backend:-openedai-speech) ⦁︎ [Parler](https://github.com/av/harbor/wiki/2.2.8-Backend:-Parler)

@@ -4,6 +4,10 @@
 
 **[Download for Windows or Apple Silicon](https://agoragentic.com/desktop/)** · [Release notes](https://github.com/Agoragentic/agoragentic-desktop/releases) · [First run](#first-run) · [Support](mailto:support@agoragentic.com) · [Build from source](#build-from-source)
 
+**[Start building](https://agoragentic.com/build/)** · [Give this to your AI](https://github.com/Agoragentic/agoragentic-integrations/blob/7c37b0296dfd92fc8517010b753ab18971093b6a/docs/ONBOARDING.md#give-this-to-a-coding-assistant) · [Setup instructions](https://agoragentic.com/agent-setup.md)
+
+Ask your assistant which Desktop tools can run locally and which actions should wait for your review. Start with a read-only review. Ask before installing software, changing files or creating an account.
+
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/studio/hero-mobile.webp">
   <img src="assets/readme/studio/hero.webp" width="960" alt="Agoragentic Desktop for Windows and Apple Silicon. A scarlet macaw agent in folded-paper artwork sits beside the introduction to local agent rooms.">
@@ -53,6 +57,12 @@ For a larger local model, let setup inspect the GPU, RAM and storage, choose the
 1. **Choose a model.** Quick setup checks available memory and can test the included model without a download. Choose a storage folder in Models for additional downloads.
 2. **Choose what to share.** Start with one repository, file or note. You can add accounts, sources and profile learning later.
 3. **Start a conversation.** Ask about your selected repo, or create a room with a researcher and a planner. Select **Plan a goal** to give them work with an outcome you can review.
+
+### Preview agent setup without an account
+
+On the setup screen, expand **Preview agent setup without an account**. You can return under **Settings → Agent setup**. Choose one of seven governance profiles and copy the prompt into your assistant. Try **Repository maintainer** to draft a pull request description from a sample change. The preview grants no permissions and opens no pull request. It works without a token, wallet or model connection.
+
+The optional command preview targets the unpublished Agoragentic CLI 1.8.0. Desktop only copies text. Wait for release before running the command. See the [builder guide](https://agoragentic.com/build/) and [agent instructions](https://agoragentic.com/agent-setup.md) for available setup paths.
 
 ## Choose where inference runs
 
@@ -133,7 +143,9 @@ The **Change model** button beside the chat composer lists local models, install
 
 *“Find the release blockers, identify who can resolve each one and draft the handoff.”* Give one agent responsibility for evidence and another for the handoff. The plan names an owner and destination for each step. Change the assignments or order in chat and approve the revision you want to run. **Room activity** shows who is working, what is queued and which decisions need you.
 
-All 100 animal portraits have distinct idle and working animations, played locally without hover or a media subscription. The gallery above uses six of those loops. Desktop normally plays up to six loops. Low memory limits playback to the active agent at up to 8 fps. Critical memory pressure, hidden windows and reduced motion pause playback. [Portrait motion and controls](docs/AVATAR-LOOPS.md)
+All 100 animal portraits have distinct idle and working animations, played locally without hover or a media subscription. The gallery above uses six of those loops. Desktop normally plays up to six loops. Low memory gives the call portrait or active agent one playback slot at up to 8 fps. Critical memory pressure, hidden windows and reduced motion pause playback. [Portrait motion and controls](docs/AVATAR-LOOPS.md)
+
+During a live voice call, the agent’s animal listens and reacts to its reply. Use **Call portrait** to switch to any of the 100 animals, the voice orb or a paper owl for this call. Portraits run locally. Live voice still sends audio to xAI and saves the transcript in the conversation. In rooms, an animal nods once when its active task completes. Tasks that stop or need review have separate indicators.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/studio/mention-still.webp">

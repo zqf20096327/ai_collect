@@ -8,7 +8,7 @@ Second Brain comes with a set of bundled plugins that are an example of what can
 
 ## What it looks like
 
-<img width="2560" height="1326" alt="Captura de pantalla 2026-12-18 161632" src="https://github.com/user-attachments/assets/40dc28f2-8c4e-4012-bf8e-be70e89e9749" />
+https://github.com/user-attachments/assets/047bde1d-4093-4f99-98d1-04a338709133
 
 ## What it does
 

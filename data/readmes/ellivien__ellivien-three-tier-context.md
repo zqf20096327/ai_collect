@@ -99,3 +99,5 @@ Apache License 2.0. See `LICENSE` and `NOTICE`.
 Created by [Ellivien](https://github.com/ellivien). This is the canonical
 repository: [ellivien/ellivien-three-tier-context](https://github.com/ellivien/ellivien-three-tier-context).
 
+
+☕ [Buy me a coffee](https://buymeacoffee.com/ellivien)

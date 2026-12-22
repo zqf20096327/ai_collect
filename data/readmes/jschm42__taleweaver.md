@@ -202,7 +202,13 @@ Deploy frontend and backend in a unified container with persistent data storage:
 ```bash
 git clone https://github.com/jschm42/taleweaver.git
 cd taleweaver
-bash scripts/docker-setup.sh      # Windows: scripts\docker-setup.bat
+bash scripts/docker-setup.sh      # Windows PowerShell: .\scripts\docker-setup.ps1 (or scripts\docker-setup.bat)
+```
+
+To pull updates and rebuild the container later:
+
+```bash
+bash scripts/docker-update.sh     # Windows PowerShell: .\scripts\docker-update.ps1
 ```
 
 Persistent data (`taleweaver.db`, logs, custom assets, and downloaded adventures) is stored in `DOCKER_DATA_DIR` (default `./data-docker`).
@@ -263,5 +269,6 @@ Adventures are portable and shareable:
 
 - **Repository License:** All original source code, documentation, and human-authored assets in this repository are licensed under the MIT License, except for adventure content. See the [`LICENSE`](LICENSE) file for the full legal text.
 - **Adventure Content:** Adventures and their content are licensed under [CC-BY-NC 4.0](LICENSE-CC-BY-NC-4.0).
+- **AI Transparency:** Players are told before their first game that the Game Master is an AI ([details](docs/ai-transparency.md)).
 - **AI-Generated Assets:** Some image assets included in this repository were generated using third-party AI models, including Black Forest Labs' FLUX 2/3, OpenAI's GPT Image 2.5 Sunburst (`openai/gpt-image-2.5-sunburst`), and Google's Nano Banana 3 (accessed via API / OpenRouter). Under the respective providers' API terms, these outputs are generally permitted for open-source and commercial use, though purely AI-generated imagery may not be eligible for copyright protection in many jurisdictions. These assets remain subject to each provider's acceptable use policies and terms of service. Embedded provenance metadata or watermarks (such as SynthID or C2PA credentials) should not be intentionally stripped or altered to obscure their origin.
 - **Community Adventures:** Submit or browse adventures at [taleweaver-adventures](https://github.com/jschm42/taleweaver-adventures).

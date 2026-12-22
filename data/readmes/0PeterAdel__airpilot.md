@@ -1,0 +1,164 @@
+<p align="center">
+  <a href="https://0peteradel.github.io/airpilot/">
+    <img src="docs/media/airpilot-hero.webp" width="100%" alt="AirPilot — Speak to your phone. Keep your keys. Luminous cobalt-cyan AirPilot Orb on pure OLED black.">
+  </a>
+</p>
+
+<h1 align="center">AirPilot</h1>
+
+<p align="center">
+  <strong>Open-source, free-tier-friendly Android voice &amp; vision agent.</strong><br>
+  Control apps using your own AI keys — <strong>no proxy server, no subscription, 850&nbsp;KB universal APK.</strong>
+</p>
+
+<p align="center">
+  <a href="https://0peteradel.github.io/airpilot/"><strong>Website</strong></a> ·
+  <a href="https://github.com/0PeterAdel/airpilot/releases/latest/download/AirPilot.apk"><strong>Download APK (850&nbsp;KB)</strong></a> ·
+  <a href="#quick-start">English</a> ·
+  <a href="#البدء-السريع-بالعربية">العربية</a> ·
+  <a href="docs/providers-guide.md">Providers Guide</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/0PeterAdel/airpilot/actions/workflows/ci.yml"><img src="https://github.com/0PeterAdel/airpilot/actions/workflows/ci.yml/badge.svg" alt="Android CI"></a>
+  <a href="https://github.com/0PeterAdel/airpilot/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-22d3ee?style=flat" alt="Latest release v1.2.0"></a>
+  <img src="https://img.shields.io/badge/APK-0.83%20MB%20(R8)-3b82f6?style=flat" alt="APK size 0.83 MB">
+  <a href="https://www.virustotal.com/gui/file/b5b0f3bfe791f7793457975ad82d890cee16b9f27903770f86a50757ca3284b7"><img src="https://img.shields.io/badge/VirusTotal-0%2F65%20(v1.2.0)-22c55e?style=flat" alt="VirusTotal 0/65 clean on v1.2.0"></a>
+  <img src="https://img.shields.io/badge/Android-11%E2%80%9316-a1a8b3?style=flat" alt="Android 11 to 16">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
+</p>
+
+---
+
+## Live Demo (Real Android 15 Recording)
+
+<p align="center">
+  <a href="https://0peteradel.github.io/airpilot/#demo">
+    <img src="docs/media/airpilot-demo.gif" width="280" alt="AirPilot v1.2.0 real Android 15 demo — YouTube search, Google Maps coffee near me, X control, and instant 2-minute timer">
+  </a>
+</p>
+<p align="center">
+  <a href="https://0peteradel.github.io/airpilot/#demo"><strong>Watch full 2-minute HD demo on the website ↗</strong></a> ·
+  <a href="https://0peteradel.github.io/airpilot/assets/airpilot-demo.mp4">Direct MP4</a>
+</p>
+
+---
+
+## Why AirPilot?
+
+| Capability | **AirPilot** | Paid proxy agents | Heavy multi-APK agents |
+|---|---|---|---|
+| **Universal APK size** | **0.83&nbsp;MB (`850 KB`, R8)** | Cloud app + subscription | ~63&nbsp;MB across 3 APKs |
+| **Live voice + screen** | **Free Gemini Live key** | Paid monthly plan | Paid OpenAI key required |
+| **Android compatibility** | **Android 11–16 (`API 30+`)** | Varies by service | Android 12+ (shots 14+) |
+| **On-device memory** | **Local SQLite + App Playbooks** | Stored on vendor cloud | Stateless per request |
+| **Arabic RTL &amp; shortcuts** | **Native RTL + bilingual `open_app`** | Limited | English &amp; Chinese only |
+| **License &amp; transparency** | **Apache 2.0 · CI-signed · 0/65 VT** | Closed source | MIT open source |
+
+---
+
+## Highlights
+
+- **Turbo Speed Engine &amp; Slow-Network Resilience (`v1.2.0`)**
+  - Adaptive `720p/Q58` → `512p/Q42` frame capture (in-place, zero Android 14+ `MediaProjection` restarts), zero-GC bitmap reuse, 64-point luma change skipping, 40&nbsp;ms voice chunks, event-driven `awaitUiSettle`, and a **48&nbsp;KB WebSocket backpressure guard** so live voice never stalls on slow connections.
+  - Shared warm HTTP pool (`18s`/`28s` timeouts), **60s model circuit breaker** with EWMA auto-promotion, Smart Vision **UI-Tree Text-First fast path** (`~1.5 KB` payload), **`Speed & network mode`** picker (`Auto` / `Turbo` / `Data Saver`), and **`Pick fastest model`** latency probe.
+- **Compound Macros, Deep-Links &amp; Modular App Skills**
+  - Direct **`open_app(query)`** (`<200 ms`, Arabic/Egyptian/English) plus 1-step **`search_in_app`** (instant deep-links for YouTube, Google Maps, Play Store &amp; Web; auto Search + type for others), **`tap_and_type`**, **`scroll_to_text`**, **`run_steps`**, and **`device_shortcut`** (timers, alarms, safe `ACTION_DIAL` prefill, media/volume).
+  - Lazy per-app **`AppSkillsRegistry`** micro-skills + OEM hints (`HyperOS`, `OneUI`, `Pixel`, `ColorOS`), priority-ranked `UiTreeExtractor`, expanded bilingual `InstantCommands` v2, `LoopDetector` Anti-Loop recovery, and optional draggable OLED Answer Card + Digital Assistant gesture.
+- **Live Voice First (Free Gemini Live) &amp; Multi-Provider**
+  - Real-time bidirectional voice + screen WebSocket (`BidiGenerateContent`) with barge-in audio flushing, `contextWindowCompression`, fast `450ms` VAD, safe minimal-setup fallback, and exponential-backoff reconnect.
+  - Google AI Studio powers Live Voice by default; OpenRouter (`:free` models + 1-tap OAuth PKCE), Groq, local Ollama, and custom OpenAI-compatible endpoints are supported.
+- **On-Device Memory &amp; Safety Shield**
+  - Private local SQLite database (`airpilot_memory.db`) storing user preferences, distilled **App Playbooks**, and rolling 14-day history — wrapped inside prompt-injection fence delimiters.
+  - API keys encrypted with AES-256-GCM in `AndroidKeyStore` (`allowBackup="false"`, `fullBackupContent="false"`). Password fields, OTPs, permission dialogs, and banking apps are automatically excluded.
+- **Clean OLED Interface &amp; Full Arabic (RTL)**
+  - Pure `#000000` canvas, luminous AirPilot Orb, full-width searchable Dark OLED bottom sheets, Dynamic-Island floating HUD pill with 1-tap red Stop, 1×1 Home Screen widget, Quick Settings tile, and edge-to-edge Android 11–16 support.
+
+---
+
+## Supported Providers
+
+| Provider | Sign-In / Connect | Free Tier? | Notes |
+|---|---|---|---|
+| **Google Gemini** | Paste free AI Studio key | Yes (+ **Gemini Live** voice) | Real-time voice + screen WebSocket |
+| **OpenRouter** | 1-tap **Sign in with OpenRouter** (OAuth PKCE) or paste key | Yes (`:free` vision models) | Auto-picks top free multimodal models |
+| **Groq** | Paste free GroqCloud key | Yes | Ultra-fast OpenAI-compatible inference |
+| **Ollama (Local)** | LAN / Tailscale URL | 100% Free &amp; Private | No API key needed |
+| **Custom OpenAI-Compatible** | Base URL + optional key | Depends on host | LM Studio, vLLM, LiteLLM, DeepSeek, etc. |
+
+---
+
+## Quick Start
+
+1. **Install the universal APK (`Android 11–16`, `850 KB`)** from [Releases](https://github.com/0PeterAdel/airpilot/releases/tag/v1.2.0) or [Install via Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/0PeterAdel/airpilot) — or install in one line via ADB (no Play Protect prompt):
+   ```bash
+   curl -fL "https://github.com/0PeterAdel/airpilot/releases/download/v1.2.0/AirPilot.apk" -o ~/Downloads/AirPilot.apk && \
+     echo "18fd389bbcdba66373dac249ca016c9cdde390633118c5a09c89079306b82485  $HOME/Downloads/AirPilot.apk" | sha256sum -c - && \
+     adb install -r ~/Downloads/AirPilot.apk
+   ```
+   > Future releases are delivered automatically via AirPilot's mandatory in-app updater with on-device SHA-256 verification.
+   - *Sideloaded APK / Play Protect notice*: Google Play Protect Enhanced Fraud Protection inspects browser-downloaded APKs that declare `BIND_ACCESSIBILITY_SERVICE`. Verify `SHA256SUMS`, use the ADB command above, or pause **Play Store → Profile → Play Protect → Settings** briefly during installation and re-enable it immediately after.
+2. Open **AirPilot** → tap **Get started**.
+3. Sign in with **OpenRouter** (1 tap) or paste a free **Gemini** / **Groq** key — models load and auto-select automatically.
+4. Enable **AirPilot Controls** in **Accessibility Settings**:
+   - *Android 13–16 / Samsung Galaxy (sideloaded APK)*: open **App info → ⋮ → Allow restricted settings**, then enable **Accessibility → Installed apps → AirPilot Controls**.
+   - *Xiaomi / HyperOS tip*: set Battery to **No restrictions**, enable **Autostart**, and lock AirPilot in Recents.
+5. Tap the glowing **Start** orb!
+
+---
+
+## البدء السريع بالعربية
+
+1. **حمّل وثبّت أحدث نسخة APK موحّدة (`أندرويد 11–16`، بحجم `850 KB`)** من صفحة [Releases](https://github.com/0PeterAdel/airpilot/releases/tag/v1.2.0) أو [التثبيت بضغطة عبر Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/0PeterAdel/airpilot)، أو عبر ADB مباشرة بدون رسالة Play Protect:
+   ```bash
+   curl -fL "https://github.com/0PeterAdel/airpilot/releases/download/v1.2.0/AirPilot.apk" -o ~/Downloads/AirPilot.apk && adb install -r ~/Downloads/AirPilot.apk
+   ```
+   - *ملاحظة Google Play Protect*: عند التحميل من المتصفح، قد يحظر Play Protect التثبيت مؤقتًا لأن التطبيق يستخدم `AccessibilityService`. تحقّق من بصمة `SHA256SUMS` وثبّته عبر ADB، أو أوقف فحص Play Protect مؤقتًا أثناء التثبيت ثم أعد تشغيله فورًا.
+2. افتح تطبيق **AirPilot** واضغط **ابدأ الآن**.
+3. سجّل الدخول عبر **OpenRouter** بضغطة واحدة، أو الصق مفتاح **Gemini** / **Groq** المجاني (أو رابط **Ollama** المحلي) — سيتم جلب أفضل وأسرع الموديلات واختيارها تلقائياً.
+4. فعّل **تحكم AirPilot** من **إعدادات إمكانية الوصول**:
+   - *لأجهزة Samsung Galaxy وأندرويد 13–16*: افتح **معلومات التطبيق ← ⋮ ← السماح بالإعدادات المقيّدة**، ثم **إمكانية الوصول ← التطبيقات المثبّتة ← تحكم AirPilot**.
+   - *لأجهزة Xiaomi / HyperOS*: اضبط البطارية على **بلا قيود** وفعّل **التشغيل التلقائي** واقفل التطبيق في القائمة.
+5. اضغط زر **ابدأ** الدائري المضيء للبدء!
+
+---
+
+## Building &amp; Signing Release APKs
+
+CI builds, tests, and lints every push and pull request automatically using GitHub Actions (JDK 21 + Android SDK 36).
+
+To enable signed Release APKs in `.github/workflows/release.yml`, generate a private keystore locally (never commit it!) and upload it to **Settings → Secrets and variables → Actions**:
+
+```bash
+keytool -genkeypair -v -storetype PKCS12 -keystore airpilot-release.p12 -alias airpilot \
+  -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 airpilot-release.p12
+```
+
+Add these 4 repository secrets:
+- `AIRPILOT_KEYSTORE_BASE64`
+- `AIRPILOT_KEYSTORE_PASSWORD`
+- `AIRPILOT_KEY_ALIAS`
+- `AIRPILOT_KEY_PASSWORD`
+
+Tag a version (`git tag -a v1.2.0 -m "AirPilot v1.2.0" && git push origin v1.2.0`) to produce a signed draft GitHub Release with `AirPilot.apk` and `SHA256SUMS`.
+
+---
+
+## Trademarks &amp; Attribution
+
+AirPilot is licensed under the **[Apache License, Version 2.0](LICENSE)** (`SPDX-License-Identifier: Apache-2.0`).
+
+- **Mandatory Attribution (Apache 2.0, Section 4(d)):** Any fork, redistribution, binary build, or derivative work using AirPilot code must retain the [`NOTICE`](NOTICE) file and per-file `SPDX` copyright headers, and display clear credit naming **AirPilot** with a link to `https://github.com/0PeterAdel/airpilot` in its documentation and/or About / Third-Party Notices screen.
+- **Trademark Non-Grant (Apache 2.0, Section 6):** The license grants rights to the source code only — **not** to the **AirPilot** name, wordmark, AirPilot Orb, or rounded glider cursor logos. Do not publish modified forks or competing apps under the **AirPilot** brand without prior written permission.
+- **Citing AirPilot:** Use GitHub's *Cite this repository* button backed by [`CITATION.cff`](CITATION.cff).
+
+---
+
+## Website, Security &amp; Community
+
+- **Launch Website**: [0peteradel.github.io/airpilot](https://0peteradel.github.io/airpilot/) (deployed automatically from `website/` via GitHub Pages)
+- **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Good First Issues](https://github.com/0PeterAdel/airpilot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- **Security &amp; Legal**: [SECURITY.md](SECURITY.md) · [DESIGN.md](DESIGN.md) · [NOTICE](NOTICE) · [CITATION.cff](CITATION.cff) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [Apache License 2.0](LICENSE)
+
+AirPilot is an independent open-source project and is not affiliated with Google, OpenAI, OpenRouter, or Groq.

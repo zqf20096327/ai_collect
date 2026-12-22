@@ -1,276 +1,123 @@
-<p align="center">
-  <a href="https://github.com/rcyj-FED/vue3-composition-admin-docs" target="_blank">
-    <img width="180" src="https://github.com/rcyj-FED/vue3-composition-admin-docs/blob/main/docs/.vuepress/public/icons/android-chrome-192x192.png" alt="logo">
-  </a>
-</p>
+# 星宇AI 开发平台
 
+![星宇AI 开发平台](assets/brand/lockup-cn-light.svg)
 
-<p align="center">
-  <a href="https://github.com/vuejs/vue">
-    <img src="https://img.shields.io/badge/vue-3.0-brightgreen.svg" alt="vue">
-  </a>
-  <a href="https://github.com/element-plus/element-plus">
-    <img src="https://img.shields.io/badge/element--plus-1.x-blue" alt="element-plus">
-  </a>
-  <a href="https://github.com/vuejs/vuex">
-    <img src="https://img.shields.io/badge/vuex-4.0-brightgreen" alt="vuex">
-  </a>
-   <a href="https://github.com/intlify/vue-i18n-next">
-    <img src="https://img.shields.io/badge/vue--i18n--next-9.0-brightgreen" alt="vue-i18n-next">
-   </a>
-   <a href="https://github.com/npm/npm">
-    <img src="https://img.shields.io/badge/npm-6.1.8-blue" alt="npm">
-   </a>
-   <a href="https://gitter.im/vue3Admin/community">
-    <img src="https://badges.gitter.im/Join%20Chat.svg" alt="gitter">
-  </a>
-</p>
+**面向中小企业的开源 AI 开发底座 + 超级门户智能体：按标准快速开发业务应用，一键部署，发布后由智能体用自然语言精准定位功能。**
 
+*Open-source AI development base for SMBs — build by conversation, deploy in one click, find any feature by asking.*
 
-> vue3-composition-admin 是一个管理端模板解决方案，它是基于vue3,ts和element-plus，项目都是以composition api风格编写。
+> **状态：开发中（W2 · 基座身份 / 对话开发 / 规约 / 应用清单）**。W1 已落库并完成 W1-10 契约评审定稿（2026-12-21，C1–C8 / W1-04 / ADR-10 冻结）：文档基线（`docs/`）、契约与 ADR（`docs/architecture/`）、品牌资源（`assets/brand/`）、OS1–OS8 开源文档与 monorepo 脚手架。W2 第一批已合入 main（PR #164，CI 绿）：C4 手写迁移与 RLS、认证 / 会话 / CSRF、文件上传、种子与 `demo:reset`、队列 outbox、`@xingyu/app-sdk`、`generator-core`、`templates/app-base`（含 critical / business 测试）、两端前端登录落地与门户五态、桌面端增量；W2 第二批已随 PR #165 合并 main（`a51f7c2`，CI 绿）：W1-16 runner 骨架（`apps/api/src/runner.ts` + `runner/`）、worker 入口 `apps/api/src/worker.ts`（`node dist/worker.js`：outbox 定时扫描默认 5s + `dev.plan.generate` 消费占位 + 非法 payload 审计 `dev.step.failed`，`WORKER_OUTBOX_INTERVAL_MS` / `WORKER_OUTBOX_DISABLED` 可调）、`queue/invalid-payload-audit.ts`、7 服务 `docker/compose.yml`（`sandbox-runner` / `deploy-runner` + `xingyu-data` 卷 + internal `xingyu-apps` 网络；worker 仅 `xingyu-net`、非 root、无 `SESSION_SECRET`；未实跑）、前端真实 DTO 与 API 对接（web-dev 会话 / 详情接真实 dev-sessions，门户仍 mock）+ W2 视觉走查对齐、桌面端主框架 5xx 落本地错误页、`docs/qa/` 验收报告与脚本；架构基线同步 v1.0.1（契约变更 C7-2026-12-21-01：门户 execute body `{ confirmationId, comment? }`，评论按 ModuleSpec `commentField` 写入 tool params、不入 `params_hash`）。W3 第二批（PR #167 合并 `3a2bddd` / head `458ade5`；后羿 `5c873e4` + `acc4126` + 鲁班 `602deff`；CI 实测待回填）：门户五态与动作确认真实 API（route / menu / prepare / execute / cancel；execute 支持 `comment`、`Idempotency-Key` 24h 重放；prepare 拒 `params[commentField]` 422）、门户限流（route 默认 20/min、execute 默认 30/min，每用户 60s 滑窗，env 可调）、管理只读端点（`GET /api/v1/admin/audit/events`、`/admin/dev/sessions`、`/app-deployments/:id`、`/admin/todos|files`、`/apps` 系等，契约 §7.11 路径）、迁移 `20261221000200_action_confirmation_params`、根 `pnpm gen:types` 与 CI 无 diff 检查、`GET /api/openapi.json`（生产需管理员会话）、runner R-1..R-3 加固（network 必填 / 默认 `--user 1001:1001` / 镜像白名单 / `--pull never` / env 黑名单扩展）、compose api 挂 `xingyu-data:/data/files` + 透传 `LLM_*`（Q-2）+ api/migrate `user: 1000:1000`；前端管理只读页全部接真实 API、门户 execute 校验 comment（门户默认仍 `VITE_PORTAL_MOCK`，可切真实接口）；测试计数 api 12 files/169（w3.integration 19、portal-unit 19 等）、web-dev 4 files/21、web-portal 3 files/24、ui 53、desktop 40（本地口径，CI 实测待回填）。F17 对话开发、网关 / 部署 / 沙箱实际运行链路在 W3–W6 合入，**尚未发布首个可运行版本**。本 README 的快速开始为最终形态口径（对齐 `docs/development.md` §2 与 `docs/architecture.md` §12.5），落地后即可照此 10 分钟跑起平台。
 
-## 简介
+## 这是什么
 
-项目的基础版本出自于源于花裤衩大佬的 vue-element-admin。
+一句话：**开源、可自托管、MIT、数据不出域**的 AI 开发底座——身份 / 权限 / RLS / 审计 / 能力注册表 / 部署开箱即用，需求方用自然语言对话 → 方案确认 → 基于基座生成代码 → 人工 review → 自动化测试 → 报告确认 → 一键部署 → 发布后能力自动注册 → 超级门户用自然语言精准定位并确认执行。
 
-版本：
+**定位澄清**：业务应用不是平台的重点——**平台本体**（基座、生成器、网关、能力注册表、门户、部署、沙箱、权限与审计）才是产品主体。仓库里的**出差申请单**只是 P1 用来验收整体平台的**示例 / 测试用例**，不是交付重点；平台不为它开特例，**第二模块零改平台即可接入**是通用性验收方向。
 
-vue2+js版本：[vue-element-admin](https://github.com/PanJiaChen/vue-element-admin)
+## 五段闭环
 
-vue2+ts版本：[vue-typescript-admin-template](https://github.com/Armour/vue-typescript-admin-template) 
+| 段 | 名称 | 做什么 |
+|---|---|---|
+| ① | 标准 AI 开发底座 | 身份、RBAC、PostgreSQL RLS、审计、能力注册表、应用管理与部署 |
+| ② | AI 对话开发（F17–F24） | 对话 → 规约（G1）→ 方案（G2）→ 生成代码 → 人工 review（G3）→ 沙箱测试 → 报告（G4）；生成受基座模板与规约约束，不自由写代码 |
+| ③ | 一键部署（F16） | 构建 → 只许加法迁移 → 启动 → 健康检查 → 单事务切流；失败旧版继续服务，可回滚 |
+| ④ | 发布后能力自动注册（F3） | 切流同事务发布能力（page / tool），门户无需二次发布 |
+| ⑤ | 超级门户智能体（F4 / F5） | 自然语言定位功能（别名快路径 + LLM 选候选 + 菜单兜底）；写操作必须确认（5 分钟一次性确认单）；无权限不泄露 |
 
-vue3 发布之后，性能增强，速度vue2的倍数，打包体积都在减小（treeshaking），composition api 增加了项目可读性。
+三条服务端硬护栏：未确认方案（G2）不得生成代码；未通过 review（G3）不得进测试 / 部署；未确认测试报告（G4）不得部署。
 
-项目目的：
+## 截图
 
-- 学习vue3+ts
-- 保持 composition api 风格
+> 截图位：开发端工作台 / 运行端门户 / 部署日志，随首个可运行版本（W3–W6）补齐。当前尚无界面可截。
 
-在线demo演示地址：https://admin-tmpl-test.rencaiyoujia.cn/
+## 快速开始（≤10 分钟，3 步）
 
-## 相关项目
+前提：Linux + Docker Compose v2（`docker compose version` ≥ 2.20），主机最低 **4C / 8GB / 40GB SSD**；本地开发另需 Node.js 22 + pnpm 9（`corepack enable`）。
 
-- 基于该项目[RuoYi-Vue3](https://github.com/rcyj-FED/RuoYi-Vue3) (后端路由案例)
-- 微应用乾坤版本[RuoYi-Vue3-qinkun](https://github.com/RainManGO/RuoYi-Vue3-qiankun)
-- 国内gitee版本 [vue3-composition-admin](https://gitee.com/codeZyZ_admin/vue3-composition-admin) 
+```bash
+git clone https://github.com/RainManGO/xingyu-ai-platform.git && cd xingyu-ai-platform
+cp .env.example .env          # 可填 LLM_BASE_URL / LLM_MODEL / LLM_API_KEY；本地 DeepSeek 可留空走降级
+docker compose up -d          # migrate 一次性 + 种子数据
+```
 
+浏览器打开 **http://localhost:8080** → 302 `/login` → 用 demo 账号登录（管理员 / 申请人 / 审批人，测试数据；账号见 `.env.example` 的 `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` 与 `prisma/seed.ts`）。
 
-### 功能
+**演示路径**：开发端对话开发 → 规约确认（G1）→ 方案确认（G2）→ 生成代码 → 文件级 review（G3）→ 沙箱关键用例 → 测试报告确认（G4）→ 一键部署 → 运行端门户输入「我想看我的出差申请」→ 确认后执行审批（`confirm_action`）。
+
+**重置 demo 数据**：
+
+```bash
+docker compose run --rm api node dist/scripts/demo-reset.js   # 或 pnpm demo:reset
+scripts/quickstart.sh                                         # 检查 Docker / 内存 / 磁盘 / 端口
+```
+
+> 更完整的部署、配置、备份恢复与故障排查见 [`docs/deploy.md`](docs/deploy.md)。模型 API 由使用者自配（BYO key）；密钥不入库，`.env` 不提交仓库。
+
+## 技术栈
+
+- 全栈 TypeScript：`apps/api` NestJS + Fastify + Prisma；PostgreSQL 17（+ `pg_trgm`，P1 不做向量召回）
+- 前端：`apps/web-dev` 开发端（`/dev/*`）+ `apps/web-portal` 运行端（`/portal/*`，含 `/login*`）+ `packages/ui`；单 Caddy 同域托管
+- 桌面端：`apps/desktop` Electron 壳（内部测试包，macOS + Windows，未签名）
+- 生成器：`packages/generator-core` + `templates/app-base`（F20 零 LLM，模板 + 规约驱动）
+- 单机 Docker Compose：`caddy` / `api` / `worker` / `migrate` / `deploy-runner` / `sandbox-runner` / `postgres`，不引入 Redis 等额外中间件
+
+## 仓库结构（目标形态）
 
 ```text
-- 用户管理
-	- 登录（视频背景）
-	- 注销
-	
-- 权限验证
-  - 页面权限
-  - 指令权限
-  - 权限配置
-  - 二步登录
-
-- 多环境发布 (对应serve,build)
-  - dev
-  - test
-  - prod
-  
-- 全局功能
-  - iconfont
-  - 国际化多语言
-  - 多种动态换肤
-  - 动态侧边栏（支持多级路由嵌套）
-  - 动态面包屑
-  - 快捷导航(标签页)
-  - 本地/后端 mock 数据
-  - Screenfull全屏
-  - 自适应收缩侧边栏
-
-- 编辑器
-  - 富文本
-
-- Excel
-  - 导出excel
-  - 导入excel
-  - 前端可视化excel
-  - 导出zip
-
-- 表格
-  - 动态表格
-  - 拖拽表格
-  - 内联编辑
-
-- 错误页面
-  - 401
-  - 404
-
-- 組件
-  - 头像上传
-  - 返回顶部
-  - 拖拽Dialog
-  - 拖拽Select
-  - 拖拽看板
-  - 列表拖拽
-  - Dropzone
-  - Sticky
-  - CountTo (to do)
-
-- 综合实例
-- 错误日志
-- Dashboard
-- 引导页
-- ECharts 图表
-- Clipboard(剪贴复制)
+xingyu-ai-platform/
+├── LICENSE · README.md · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · CHANGELOG.md
+├── .env.example
+├── .github/workflows/ci.yml
+├── docs/            # prd.md、architecture.md、development.md、deploy.md、dev-standard.md、capability-guide.md、faq.md
+├── assets/brand/    # Logo A1（SVG / PNG / ICO，见 assets/brand/README.md）
+├── docker/          # Dockerfile.*、compose.yml、init-db.sql
+├── apps/            # api、web-dev、web-portal、desktop
+├── packages/        # app-sdk、generator-core、ui、api-types
+├── templates/app-base/
+├── eval/portal_golden.jsonl
+├── scripts/         # template-version.mjs、build-template-images.sh、offline-images.sh、verify-offline-build.sh、fixtures/（quickstart.sh 待落库）
+└── tests/e2e/
 ```
 
+## 文档地图
 
+| 文档 | 内容 |
+|---|---|
+| [`docs/prd.md`](docs/prd.md) | 唯一需求基线（PRD v1.3）：做什么、为什么、验收口径 |
+| [`docs/architecture.md`](docs/architecture.md) | 架构决策与 ADR、模块边界、数据模型、接口契约、安全架构 |
+| [`docs/development.md`](docs/development.md) | 怎么开发：目录、环境、各端实现详解、测试与验收、issue 映射 |
+| [`docs/deploy.md`](docs/deploy.md) | 部署运维：配置、启动、HTTPS、备份恢复、升级回滚、桌面端 |
+| [`docs/dev-standard.md`](docs/dev-standard.md) | 开发标准：目录边界、零业务硬编码、RFC 7807、迁移白名单、测试分层 |
+| [`docs/capability-guide.md`](docs/capability-guide.md) | 能力接入：`xingyu.app.json`、`capability-manifest.json`、app-sdk 与内部 tool 协议 |
+| [`docs/faq.md`](docs/faq.md) | 常见问题 |
+| [`docs/acceptance-trip-request.md`](docs/acceptance-trip-request.md) | 出差申请单端到端验收用例清单（W2 草案；W3/W4 门禁依据，映射 E1–E21 与 PRD §5.4） |
+| [`docs/copy-guide.md`](docs/copy-guide.md) | 用户可见文案规范（W2 草案）：22 错误码、门户五态、空态 / 登录 / 状态徽标 |
+| [`docs/demo-data.md`](docs/demo-data.md) | 演示数据与重置说明（OS3 / 与 W1-22 对齐）：3 账号 / 2 部门 / 24 权限码 / 7 能力 / 示例书签 |
+| [`docs/w3-gate-record-template.md`](docs/w3-gate-record-template.md) | W3 门禁演练验收记录表模板（W3 6 条门禁 → 用例 / 判定证据 / 缺陷登记 / 签字） |
+| [`docs/user-guide.md`](docs/user-guide.md) | 用户指南（W2 草案）：登录与落地、运行端门户五态与确认框、出差申请、开发端 G1 → 部署分阶段、待办 / 通知 / 文件、权限白话、桌面端 |
+| [`docs/architecture-overview.md`](docs/architecture-overview.md) | 架构总览导读（W2 草案）：五段闭环 → 7 服务拓扑、核心概念速查（术语表并入）、门户请求生命周期、数据与隔离、版本链与护栏、阅读顺序、ADR-01..12 索引 |
+| [`docs/contributor-guide.md`](docs/contributor-guide.md) | 贡献者上手指引（W2 草案）：能贡献什么、10 分钟本地跑起来（最终态 + 当前进度）、仓库地图、开发工作流与 CI、契约驱动、测试 L0–L8、常见坑、第一个 PR |
+| [`docs/w1-10-review-record.md`](docs/w1-10-review-record.md) | W1-10 契约评审记录（模板 + 大乔签字意见）：C1–C8 / W1-04 / ADR-10..12 逐项结论（R-01..R-09）、遗留项、跨对象一致性问题 |
+| [`docs/w2-doc-coverage.md`](docs/w2-doc-coverage.md) | W2 功能 → 文档对照与缺口清单（草稿）：15 项功能对应文档 / 用例 / 文案 / demo 数据与 8 个缺口 |
+| [`docs/qa/`](docs/qa/) | W2 验收与测试记录：W2 验收报告 / W1-26 验收报告 / W2 测试计划 / e2e 草稿 / 负向 CI 门禁清单 / 队列 outbox 缺口清单 |
 
-### 目录结构
+协作：参与开发见 [`CONTRIBUTING.md`](CONTRIBUTING.md)，行为准则见 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)，漏洞报告见 [`SECURITY.md`](SECURITY.md)，变更见 [`CHANGELOG.md`](CHANGELOG.md)。
 
-```
-admin-tmpl
-├─ .env.dev.build     # 开发环境
-├─ .env.dev.serve     # 开发本地本地
-├─ .env.prod.build    # 生产环境
-├─ .env.prod.serve    # 生产环境本地
-├─ .env.test.build    # 测试环境
-├─ .env.test.serve    # 测试环境本地
-├─ .eslintrc.js       # eslint
-├─ README.md          
-├─ dist               # 打包dist
-├─ mock               # mock服务
-├─ public             # 静态资源
-├─ src                # 源码
-│  ├─ @types          # ts 声明
-│  ├─ apis            # 接口请求
-│  ├─ assets          # webpack打包的资源
-│  ├─ components      # 公共组件
-│  ├─ config          # 全部配置
-│  ├─ constant        # 常量
-│  ├─ directives      # 全局指令
-│  ├─ layout          # 全局Layout
-│  ├─ locales         # 国际化
-│  ├─ model           # 全部model存放
-│  ├─ plugins         # 插件
-│  ├─ router          # 路由
-│  ├─ store           # 全局store管理
-│  ├─ styles          # 全局样式
-│  ├─ utils           # 全局公共方法
-│  └─ views           # 所有业务页面
-├─ tsconfig.json      # ts 编译配置
-└─ vue.config.js      # vue-cli 配置
+## 路线图
 
-```
+| 阶段 | 范围 |
+|---|---|
+| **P1 · 闭环跑通**（6 周） | 五段闭环全链路；出差申请单示例端到端可演示；OS1–OS8（MIT、README、demo 重置、CI、文档）就绪；发布后能力自动注册 + 超级门户（别名 / 词法 + LLM 选候选 + 菜单兜底） |
+| **P1.5**（W7–W8） | 降级项补回：门户反馈、导出、改派 UI、版本链 UI、完整文件管理页等 |
+| **P2 · 可靠与智能增强**（4–6 周） | RAG 知识记忆、向量召回、语义元数据 / 动态页面、AI 开发增强、部署前预览环境、**第二个业务模块零改平台接入验证** |
+| **P3** | K8s / 多节点、监控告警、OIDC / SSO、多语言 / 移动端、模板市场等 |
 
-## HighLight
+**P1 不做**：RAG / 向量召回、预览环境、多节点 / K8s、SSO、监控告警、对象存储实现（只留接口）、移动端、桌面端签名 / 自动更新 / Linux 包。
 
-项目均已最新技术实现，Vue3配套升级全家桶和涉及的插件组件等
+## 贡献
 
-项目采用技术:
+欢迎 Issue 与 PR：提交前请读 [`CONTRIBUTING.md`](CONTRIBUTING.md)；每个 commit 需带 DCO `Signed-off-by`（`git commit -s`），并遵守 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)。安全问题请走私密渠道（[`SECURITY.md`](SECURITY.md)），不要公开提 Issue。
 
-- vue3 + composition api
-- typescript3.9
-- sass (dart sass)
-- [echats5](https://github.com/apache/echarts)
+## 许可证
 
-vue next 系列:
-
-- [element-plus](https://github.com/element-plus/element-plus)
-- [vue-router-next](https://github.com/vuejs/vue-router-next)
-- [vuex-4.0](https://github.com/vuejs/vuex)
-- [vue-i18n-next](https://github.com/intlify/vue-i18n-next)
-
-
-## Document
-
-- [博客文档地址](https://blog.csdn.net/zy_flyway/category_6335128.html)
-- [文档地址](https://rcyj-fed.github.io/vue3-composition-admin-docs/)
-- [文档项目git地址](https://github.com/rcyj-FED/vue3-composition-admin-docs)
-
-
-## Setup
-
-项目主要是前端和mock server（node）
-
-### 前后端都启动
-
-```shell
-  yarn
-  yarn start
-```
-
-
-### 单独启动 Mock
-
-后台模拟服务器和其他版本不同，采用koa2+Faker进行模拟。
-
-- [Koa2](https://github.com/koajs/koa)
-- [Faker](https://github.com/Marak/faker.js)
-
-启动mock server:
-
-```shell
-    yarn mock
-```
-
-mock 需要部署到服务器，单独项目地址：https://github.com/rcyj-FED/admin-tmpl-mock
-mock在线测试地址：https://admin-tmpl-mock-test.rencaiyoujia.cn/
-
-### 单独启动 vue admin
-
-
-```shell
-    yarn  serve:dev
-```
-
-多环境命令查看package.json  script:
-
-``` shell
-    "serve:dev": "cross-env NODE_ENV=development dotenv -e .env.dev.serve vue-cli-service serve",
-    "build:dev": "cross-env NODE_ENV=production  dotenv -e .env.dev.build vue-cli-service build",
-    "serve:test": "cross-env NODE_ENV=development dotenv -e .env.test.serve vue-cli-service serve",
-    "build:test": "cross-env NODE_ENV=production  dotenv -e .env.test.build vue-cli-service build",
-    "serve:prod": "cross-env NODE_ENV=development dotenv -e .env.prod.serve vue-cli-service serve",
-    "build:prod": "cross-env NODE_ENV=production  dotenv -e .env.prod.build vue-cli-service build",
-```
-
-
-### eslint
-
-```shell
-    yarn  lint
-```
-
-提交自动检测：
-
-```json
- "gitHooks": {
-    "pre-commit": "lint-staged"
-  },
-  "lint-staged": {
-    "*.{js,jsx,vue,ts,tsx}": [
-      "vue-cli-service lint",
-      "git add"
-    ]
-  }
-```
-
-## Browsers support
-
-Modern browsers and Internet Explorer 10+.
-
-| [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png" alt="IE / Edge" width="24px" height="24px" />](https://godban.github.io/browsers-support-badges/)</br>IE / Edge | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png" alt="Firefox" width="24px" height="24px" />](https://godban.github.io/browsers-support-badges/)</br>Firefox | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png" alt="Chrome" width="24px" height="24px" />](https://godban.github.io/browsers-support-badges/)</br>Chrome | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png" alt="Safari" width="24px" height="24px" />](https://godban.github.io/browsers-support-badges/)</br>Safari |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| IE10, IE11, Edge                                             | last 2 versions                                              | last 2 versions                                              | last 2 versions                                              |
-
-## 讨论交流（QQ群：584617908）
-
-  <p align="left">
-  <a  target="_blank">
-    <img width="180" src="https://github.com/RainManGO/vue3-composition-admin/blob/main/IMAGE/QQ.JPG" alt="qq">
-  </a>
-</p>
-
-## License
-
-[MIT](https://github.com/rcyj-FED/vue3-composition-admin/blob/main/LICENSE)
-
-Copyright (c) 2021-present 
+[MIT](LICENSE) © 2026 RainManGO

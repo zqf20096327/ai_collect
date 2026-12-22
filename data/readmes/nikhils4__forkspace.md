@@ -34,13 +34,13 @@ Then, in **Settings**:
 - **Repeating tasks**: an agent does something every day at a time, or every few hours, with no window open. Ask for it in the chat, or right click an agent → Repeat on a schedule. You choose if it notifies you. Forkspace has to be running and the Mac awake; a missed time runs once when it's back.
 - **Mac app** (macOS): a native Forkspace app in your Applications folder. It chimes and shows a banner when an agent finishes or needs you, even with its window closed. Compiled on your Mac from `mac/Forkspace.swift` when Xcode's command line tools are there, else taken from the copy built from that file in `mac/`. Signed on your Mac, so macOS doesn't block it.
 
-Forkspace is a third party app, so it signs in with an API key. Anthropic asks third party apps not to use Claude.ai logins.
+Forkspace is a third party app, so it signs in with an API key. Anthropic asks third party apps not to use Claude.ai logins. Add yours in Settings → General → **Claude sign-in** (checked with Anthropic, then kept in `~/.forkspace/apikey.json`, readable only by you), or set `ANTHROPIC_API_KEY` before you start Forkspace. A key set at start wins.
 
 ## The layout
 
 | Part | What it does |
 |---|---|
-| **Sidebar** | **Active**: every agent you're working on, from all your projects, with its project's icon in front. An agent stays there until you close it, or put it away from its menu. Finishing, a merge or a commit never moves it. Active is grouped by the work each agent is on, across projects: a small Haiku call names the groups when your open agents change, and agents with nothing related sit under Other. **New agent** at the top starts one in the project you're in. In the new thread box, **Also in** lets the agent work in other projects too: each gets its own copy on the agent's branch, so their folders stay as they are. The phones pick several projects the same way. Projects aren't listed: press **⌘P** (Ctrl+P elsewhere), or click **Open a project**, to search them and start an agent in one. The same box has **Add a project**, the agents you put away, and each project's settings when you type its name. Each agent shows if it needs you, failed, is ready or is working. Sub-agents show under their agent while they work. History, Journal, Notes, Repeats and Settings sit at the bottom. |
+| **Sidebar** | **Today** at the top: what needs you, what's ready to keep, and a box to start the next agent. Forkspace opens on it. Below it, every agent you're working on, from all your projects, one line each, grouped as **Needs you**, **Working**, **Ready** and **Earlier**. An agent stays there until you close it, or put it away from its menu. Finishing, a merge or a commit never moves it. **New agent** at the top starts one in the project you're in. In the new thread box, **Also in** lets the agent work in other projects too: each gets its own copy on the agent's branch, so their folders stay as they are. The phones pick several projects the same way. Projects aren't listed: press **⌘P** (Ctrl+P elsewhere), or click **Open a project**, to search them and start an agent in one. The same box has **Add a project**, the agents you put away, and each project's settings when you type its name. A dot shows if it needs you, failed, is ready or is working, and the end of the line says why or how long ago. Sub-agents show under their agent while they work. History, Notes, Journal, Repeats and Settings are the icons at the bottom. |
 | **Tabs** | One per agent. Drag to reorder, pin the ones you keep coming back to, `←` `→` to move between them. The selected tab and its sidebar row always match. |
 | **Panes** | Each agent reads like a terminal: what you asked on a shaded line, then what it said and did, with each result under it and edits as red and green lines. **Split** puts another agent beside it, up to three. ⌘ click an agent in the sidebar to open it beside the one you're on. |
 | **Status line** | Where you are, how many agents are idle or working, theme, **Terminal** and `⌘K`. |
@@ -59,7 +59,7 @@ Projects are for code. **Home**, at the top of the left bar, is for the rest. It
 
 ## Summary of a chat
 
-Click **Summary** in the chat's header for what happened, every decision and why, how the code is built now, the ideas used and what's still open. One plain line per point. Haiku keeps it current after each step.
+Click **Summary** in the chat's header (the button with the colour ring) for the chat written up like a PRD: in short, the problem, what changes for people using it, every decision and why, how it ended, learnings, open questions, then the technical details for engineers. Anyone can read it, technical or not. Fable writes it when you open it and new steps have finished since (Opus if Fable can't). It's also written once when you mark the chat done, and kept current after each step once you keep it in Concepts; otherwise nothing runs in the background. Set `FORKSPACE_SUMMARY_MODEL` to use another model.
 
 ## Know what needs you
 
@@ -101,7 +101,7 @@ When an agent hands work to a sub-agent, it shows inside the pane as its own sma
 
 Every agent has a **review** tool. It reads everything on the branch against the branch a pull request would merge into, committed or not, the way the pull request's bots and reviewers will. It also reads the repo's own review rules (BUGBOT.md, .cursor/rules, AGENTS.md, CLAUDE.md, nested ones next to the changed files) and what reviewers flagged on the repo's recent pull requests. It hunts for paths over the same data that disagree, statuses and error kinds left out, values the caller controls trusted for access, screens that keep stale state, and what breaks outside the test run. Then a checker opens each finding, tries to prove it, merges repeats and drops the wrong ones. What's left comes back with where, how it breaks and the smallest fix. A big branch gets one reviewer per kind of problem. It never edits files.
 
-**After every step that changes code, in every mode, Forkspace runs this review itself.** One pass misses things, so nobody has to remember to ask. A line under the step shows it reading, then what it found. What it must fix goes back to the same agent as its next step, under the project's own mode, and the review reads the change again when that step ends. After 3 rounds that still find problems, it stops and shows what's left with **Fix these** and **Review again**; the thread says Needs you. A step that changed no code, a step you followed with a message of your own, and Team mode (it has its own adversary) aren't reviewed. **Skip** stops a review that's running. Each review costs a few dollars of usage; turn it off per project in its settings under **Review every change**.
+**After every step that changes code, in every mode, Forkspace runs this review itself.** One pass misses things, so nobody has to remember to ask. A line under the step shows it reading, then what it found. What it must fix goes back to the same agent as its next step, under the project's own mode, and the review reads the change again when that step ends. After 3 rounds that still find problems, it stops and shows what's left with **Fix these** and **Review again**; the thread says Needs you. If the agent reads what was found and changes nothing (it's already fixed, say), the review settles: its reply says why, and nothing asks you again. Once later steps come after a review, its line goes quiet. A step that changed no code, a step you followed with a message of your own, and Team mode (it has its own adversary) aren't reviewed. **Skip** stops a review that's running. Each review uses a few dollars of usage; turn it off per project in its settings under **Review every change**.
 
 Agents also run it before any push. In Go mode Forkspace holds a push or a new pull request until the review has read everything being pushed and nothing it must fix is left. A finding the agent thinks is wrong goes back with its evidence, and the checker judges it. After 3 rounds that still find problems, the push is your call. Set `FORKSPACE_PR_REVIEW=off` to turn the hold off.
 
@@ -135,18 +135,18 @@ A thread keeps an eye on its pull requests until each is merged or you close the
 
 **Work on a pull request never goes into the chat you're in.** It runs in a branch of the agent called **PR #12**, with its own copy of the code at the pull request's newest commit. Your chat, your folder and your git branch stay as they are, and it starts even while the main chat is busy. (In Team mode, a task fixes its own pull request in its own run.)
 
-Each pull request shows under its agent in the sidebar: failing checks, new comments, checks running, ready or merged. New failing checks and conflicts start a fix on their own:
+Forkspace watches each pull request, and its row on the right shows where it stands: failing checks, new comments, checks running, ready or merged. New failing checks and conflicts start a fix on their own:
 
 - **Go mode:** the agent fixes, commits and pushes, then keeps watching.
 - **Other modes:** the agent fixes and ends with the commit and push commands. Run them, and it keeps watching.
 
 **Comments are always your call, in every mode.** When a reviewer or a bug finder comments, the agent reads the comment and the code, says whether it's right and what it suggests, and changes nothing. The pull request shows **Needs you** and you get a notification. Needs you lists each comment with three parts: **Comment** (what the reviewer said, in plain words), **Fix** (what solves it, or the reply to post when nothing should change) and **Plan** (what the agent will do once you say yes). The phones show the same. Answer in the chat ("1 yes, 2 leave it") and it does only that. **Do what it suggests** says yes to all of it.
 
-**The main chat is on the left, its pull requests on the right**, a card each: the number, the title, where it stands, its own chat and its own reply box. The card says what it needs from you, shows the open comments and failing checks, and has the button that moves it on. Click a pull request in the sidebar and its card lights up; click a card's name to fold it. All of them take messages at any time, whatever the others are doing, and a message to a pull request without a chat starts one. The cards come up by themselves when there is something in them. Hide them with the x, and the button in the main chat's header brings them back. ⌘-click a pull request in the sidebar for GitHub.
+**The main chat is on the left, its pull requests on the right**, a row each: the number, the title, where it stands, its own chat and its own reply box. The card says what it needs from you, shows the open comments and failing checks, and has the button that moves it on. Click a row's name to fold it. All of them take messages at any time, whatever the others are doing, and a message to a pull request without a chat starts one. The pull requests button in the main chat's header opens them, and the x hides them. They share the right side with the to-do list, one at a time, and opening a second chat beside the first puts them away.
 
 It never posts on GitHub for you; it drafts the reply for you to post. Outside Go mode a finished fix shows **Push it** until GitHub has your push, and the commands cover every fix you haven't pushed yet. After 3 fixes in a row on a pull request, or with **Fix pull requests on their own** off in project settings, the pull request shows **Needs you** with the reason.
 
-In the sidebar, an agent with an open pull request is under **Active**, with a row for each pull request branching off it: its number, its title and its state. An agent stays in the sidebar and the tabs until you close it, in either place. A merged pull request or a commit never puts it away.
+In the sidebar, an agent with pull requests has a small branch mark after its name with how many, in the colour of the one that needs you most. Click it to list them under the agent, each with its number, title and state; click one to open its chat on the right. An agent stays in the sidebar and the tabs until you close it, in either place. A merged pull request or a commit never puts it away.
 
 ## Questions first, then live notes
 
@@ -213,6 +213,10 @@ Agents read GitHub, pull request comments included, with the `gh` command line.
 
 Run your agents from the Forkspace iPhone app: reply with photos or files, start new ones, stop them, allow or deny what they ask, branch, comment on their changes and ask for an explanation. Pair it in Settings → Phone. The apps are in a private beta for now; to use one, build it yourself from [ios/](ios/README.md) or [android/](android/README.md). Open a project's app on the phone too: set its app address in project settings (like `http://localhost:3000`) and turn on Settings → Phone → **Open your apps on your phone**. The phone asks your Mac for each page and the Mac fetches it from that address, sealed the same way; nothing on your Mac is opened to the network. Your Mac does the work and keeps every file. The phone and Mac meet at a small relay and seal every message end to end, so the relay can't read them. How it works, and how to run your own relay: [ios/README.md](ios/README.md).
 
+## Cloud
+
+Run Forkspace on your own small Linux server, so agents keep going when your Mac is closed. Create an Ubuntu 24.04 server with 8 GB of memory at any provider, such as Hetzner or Hostinger, with your Mac's SSH key. Then type its address in Settings → Cloud and press **Set up**. It installs Forkspace in a locked-down container, closes every port but SSH and turns on security updates. Your Mac opens it through an SSH tunnel and your phone pairs with it like a Mac. Step by step, and what it changes on the server: [cloud/README.md](cloud/README.md).
+
 ## Terminal
 
 **Terminal** in the status line (or `` Ctrl+` ``) opens a real shell in the project folder. **Run** on any command an agent suggests runs it in a terminal for that task. If that shell is busy (a dev server, a watcher), Run opens another beside it, numbered 1, 2, and never blocks.
@@ -263,7 +267,7 @@ Commits and pull requests stay yours: agents add no "Co-Authored-By: Claude" lin
 
 ## Make it yours
 
-**Settings → Look and sound** sets theme, accent, font, size, spacing and the two sounds.
+**Settings → Appearance** sets theme, accent, font, size, spacing and the two sounds.
 
 For anything else, edit `~/.forkspace/custom.css`. It loads after Forkspace's own styles and applies the moment you save. Or ask any agent: "make Forkspace warmer, with a wider sidebar". It knows where the file is.
 

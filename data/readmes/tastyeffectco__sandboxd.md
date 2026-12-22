@@ -137,6 +137,9 @@ flowchart LR
 - **🧠 Pick your AI.** Free by default. In **Settings → AI**, connect your
   ChatGPT or Claude subscription, OpenRouter, CometAPI, or a model on your own
   computer (Ollama, LM Studio). [Model connections →](docs/model-providers.md)
+- **🔐 One vault for your keys.** Keep passwords and API keys in one place and
+  say which apps and agents may use each one; apps get them as settings, agents
+  ask and are refused until you allow it. [The Vault →](docs/vault.md)
 - **🚀 Keep what you build.** The code is yours: push it to your own Git
   repository or run it on your own server.
 
@@ -293,7 +296,7 @@ Full docs live at **[sandboxd.io](https://sandboxd.io)**:
 | [What is sandboxd?](https://sandboxd.io/what-is-sandboxd) | [The web console](https://sandboxd.io/guides/console) · [Get an app running](https://sandboxd.io/guides/apps-in-the-console) | [API (OpenAPI)](https://sandboxd.io/reference/api) |
 | [Quickstart](https://sandboxd.io/quickstart) | [Coding agents](https://sandboxd.io/guides/agents) | [Configuration](https://sandboxd.io/reference/configuration) |
 | [Core concepts](https://sandboxd.io/concepts) | [Base image, stacks &amp; presets](https://sandboxd.io/guides/images-stacks-presets) | [Architecture](https://sandboxd.io/reference/architecture) |
-| [Roadmap](https://sandboxd.io/roadmap) | [Presets &amp; `sandbox.yaml`](https://sandboxd.io/guides/images-stacks-presets) · [Auto-detection &amp; App Store](https://sandboxd.io/guides/runtime-and-store) · [Undo a task](https://sandboxd.io/guides/tasks) · [Production / TLS](https://sandboxd.io/guides/production-tls) · [Hardening](https://sandboxd.io/guides/hardening) · [Uninstall](https://sandboxd.io/guides/uninstall) | [`AGENTS.md`](AGENTS.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| [Roadmap](https://sandboxd.io/roadmap) | [Presets &amp; `sandbox.yaml`](https://sandboxd.io/guides/images-stacks-presets) · [Runtime detection &amp; previews](https://sandboxd.io/guides/runtime-and-store) · [Free apps](https://sandboxd.io/guides/free-apps) · [Undo a task](https://sandboxd.io/guides/tasks) · [Production / TLS](https://sandboxd.io/guides/production-tls) · [Hardening](https://sandboxd.io/guides/hardening) · [Uninstall](https://sandboxd.io/guides/uninstall) | [`AGENTS.md`](AGENTS.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 
 In this repository: [desktop](docs/desktop.md) · [free apps](docs/free-apps.md) ·
 [agents](docs/operator-agents.md) · [the sandboxd agent](docs/sandboxd-agent.md) ·

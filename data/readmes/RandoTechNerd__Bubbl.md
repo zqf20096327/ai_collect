@@ -88,6 +88,8 @@ card required; the speech model, about 140 MB, downloads the first time).
 | **draw a diagram of** how this works | An explainer diagram on screen: boxes and arrows (needs a model) |
 | **clear the highlight** / **close the diagram** | Puts the screen back |
 | **are you connected** / **test the connection** | Checks the AI model is really reachable and says which one |
+| **AI mode** / **basic mode** / **are you in AI mode?** | Switches mode, or says which one it's in. Also the first line of the right-click menu |
+| **push to talk mode** / **switch to wake phrase** | How it listens, changed at once |
 | **cast my screen** / **press Windows K** | Opens Cast to connect a wireless display |
 | **move this to the other screen** / **extend my display** | Sends the window to your other monitor, or opens the projection choices |
 | **drag** the file **to** the folder | Press on one thing, release on another |
@@ -134,6 +136,30 @@ It listens the way a person does:
 
 Settings also has a **Speed or accuracy** slider, five optional **voices** (natural voices fetched once; a tuned Windows voice
 stands in until then) and **Bubble clicks** (what double, triple and middle clicks on the bubble do).
+
+## New in 0.4.3
+
+| Say or do | What happens |
+|---|---|
+| Hold **Ctrl** and talk, or say "Hey Bubbl" | **No name needed while you hold Ctrl.** This is now the normal way it listens; wake phrase only and push to talk only are still in Settings |
+| "what's three plus three" (without the name) | **"Did you mean me? Say yes."** for everyday questions said without the name, instead of silence. Nothing is done without the yes |
+| "add up the numbers in this line", "average these", "...and divide by the number of items" | **Math on the numbers on screen**, with the working shown. Dates, times and phone numbers are left out. "type it" puts the answer at the cursor |
+| "what's 3 plus 3", "and then times 2", "open the calculator and do 45 times 12" | **Calculator.** The sum is shown with the answer, negatives work, and Windows Calculator can do it for you |
+| "point at this", "magnify the second paragraph", "magnify this button", "square lens", "close the lens" | **Arrows and magnifying** on what the pointer is on, or a paragraph by number |
+
+## New in 0.4.2
+
+| Say or do | What happens |
+|---|---|
+| Tap **Ctrl twice** / **three times** | **Pause or mute from the keyboard.** Only quick taps of Ctrl on its own count; Ctrl+C, a held Ctrl or Ctrl+click never do, and the key still reaches your app. Settings > Pause and mute keys picks another key or turns it off |
+| Hold **Ctrl** (push to talk) | **Push to talk on either Ctrl**, for keyboards with no Right Ctrl. Held 0.3 s by itself it talks; tapped it still pauses and mutes. Ctrl+C or a click during the hold cancels it. "push to talk mode", "switch to wake phrase" change it at once |
+| Right-click the bubble, "AI mode", "basic mode", "are you in AI mode?" | **Switch AI or basic mode** from the first line of the menu or by voice, and ask which one it's in. With no key it opens Settings instead. After "that one needs AI", "AI mode" offers to try again |
+| "...send message", "end of message", "prompt now", "Bubbl enter" | **Send a chat message by saying so**, at the end of what you dictate into Claude, ChatGPT and the like. Never in mail |
+| "Bubbl auto improve, that took too long" | **Feedback on what it just did**, with what it heard, did and how long each part took, for the coding agent (or saved) |
+
+Also fixed: your words no longer pop up again in the bubble after the answer goes to a card; "paste the following text"
+and "paste all the text" paste; "hey hey Bubbl" wakes it; Settings no longer writes an old listening or AI mode back over
+a newer one; practice runs never start the coding agent.
 
 ## New in 0.4.1
 
@@ -270,11 +296,57 @@ out, "fix that" has the model correct mishearings, "done" leaves it unsent.
 warns you first, and "wait" holds it. In mail, or anywhere to do with buying, it never sends by itself and always
 asks for a spoken yes, even when you say "send it".
 
+**Numbers, without AI.** "What's 3 plus 3", "12 times 7", "15 percent of 80", "negative 5 times 3": the answer, with the
+sum shown ("3 + 3 = 6"); then "and then times 2" goes on from it. "Open the calculator and do 45 times 12" keys it into
+Windows Calculator and reads the answer back. On screen: "add all the numbers up", "add up the numbers in this line",
+"add the numbers in this column", "add the selected numbers", "average these", "how many numbers are there", "...and
+divide by 20", "...and divide by the number of items". It uses the selection if there is one, otherwise the line, paragraph
+or column at the cursor, or all the text; reads money, thousands separators, decimals, minus signs and percents; leaves
+out dates, times and phone numbers and says so; and shows the working ("Added 6 numbers: 12 + 4.5 + ... = 87.5; ÷ 20 =
+4.375"). Say "type it" to put the answer at the cursor; it never types it otherwise.
+
+**Pointing and magnifying.** "Put an arrow pointing at Save As", "point at this" (what the pointer is on), "magnify the
+second paragraph", "zoom into paragraph 2", "magnify this button". "Square lens", "make the lens a rectangle", and "close
+the lens" when you're done.
+
+**Send by saying so.** In a chat or prompt box (Claude, ChatGPT and the like), end what you're saying with "send message",
+"end of message", "prompt now", "Bubbl enter", "Bubbl send" or "Bubbl click send", or say one on its own right after. No
+wake phrase. The phrase isn't typed: the bubble shows the whole message for a moment, then it's sent (Enter, or the app's
+Send button if Enter only makes a new line there). In the middle of a sentence ("send message templates to Bob") it's just
+words. In mail or anything to do with buying it never sends this way, and the yes rule stays. These work whether "Send
+dictation when I stop talking" is on or off: with it on, a pause sends anyway, and the phrase just sends sooner.
+
 **Mute.** Double-click the bubble, or say "mute". It shows a crossed-out microphone and hears nothing except
 "Hey Bubbl, unmute". Double-click again to bring it back. The menu is on the right-click.
 
 **Pause.** Triple-click the bubble for a full stop: whatever it was doing is cancelled, the microphone is closed, and
 nothing wakes it until you triple-click (or double-click) it again.
+
+**From the keyboard.** Tap Ctrl twice to pause or unpause, three times to mute or unmute. Either Ctrl works. Only quick
+taps of the key on its own count: Ctrl+C, Ctrl+click and holding Ctrl never do, and Bubbl only watches the key, so it
+still reaches your app as normal. Settings > Pause and mute keys picks another: Right or Left Ctrl only, Right Shift,
+Right Alt, Scroll Lock, Pause/Break, any other key you press (not Escape, Space, Enter, Tab, letters or numbers, which
+would get in the way), or Off.
+
+A few apps also react to Ctrl twice: PowerToys Find My Mouse, the JetBrains IDEs (Run Anything) and Listary. If one is
+on your PC, Settings says so and suggests another key. It never changes your choice for you.
+
+**AI or basic mode.** Right-click the bubble: the first line switches, and shows which mode it's in now. Or say "AI mode",
+"turn on AI", "basic mode" or "turn off AI". With no AI key saved, it opens Settings at AI services instead of switching to
+a mode that can't work. Ask "are you in AI mode?" any time. After "that one needs AI", saying "AI mode" offers to try it again.
+
+**How it listens.** Three ways, chosen in Settings, from the right-click menu (the Listening line), or by voice. It changes
+at once, no restart.
+
+- **Hey Bubbl, or hold Ctrl and talk** (the default): say the wake phrase as always, or hold Ctrl while you speak and skip
+  it. Say "both mode".
+- **Wake phrase only:** "switch to wake phrase".
+- **Push to talk only:** it listens only while the key is held. "push to talk mode".
+ Push to talk is either Ctrl by default (some keyboards have no Right Ctrl), chosen in Settings next to the pause
+and mute key. One key does both jobs: hold Ctrl to talk, tap it twice to pause, three times to mute. The hold counts after
+0.3 s with Ctrl on its own; Ctrl+C, Ctrl+click or Ctrl+scroll during a hold stops it, and what was heard is dropped.
+In push to talk, saying "Hey Bubbl" without the key gets a short reminder to hold it (at most every few minutes). Bubbl
+listens for that phrase only, on this PC: nothing else said without the key is shown, kept or acted on.
 
 **It shows it is hearing you.** Your words appear in the bubble while you are still speaking. After a request the
 conversation stays open for a minute, so follow-ups need no wake phrase; say "that's all" to close it. Both
@@ -400,6 +472,14 @@ Say what you want changed, the way you would say it to a person:
 Bubbl writes that out as a prompt for a coding agent: your words, the app that was in front, and what it
 did with the last few things you said, so "that was wrong, fix it" arrives with what "that" was.
 
+**About the thing it just did, say "Bubbl auto improve"** and then your feedback: "Bubbl auto improve, that took too
+long", "Bubbl auto improve, you should have clicked Save, not Save As". It works without "Hey" while Bubbl is awake.
+Everything after "auto improve" is the feedback, and the request just before goes with it: what was heard, what it ran
+and which rule it took, what it did and said, how long each stage took (so "too slow" points at the slow part), the
+window in front, and, in the source version, the before and after pictures (left out if they were greyed for
+privacy). Never room audio, and never keys or passwords. The bubble says "Working on it", or "Saved your feedback"
+when there's no coding agent. "Bubbl fix ..." on its own is still an ordinary request.
+
 - **Running from source with a coding agent connected** (Claude Code by default): the prompt goes straight to
   the agent, and the change is made, checked and offered to you, as described below.
 - **Running the installed app, or with no coding agent:** nothing can be edited yet, so the prompt is saved in
@@ -515,6 +595,22 @@ for cannot easily patch it themselves.
 - Open a pull request for a change. Run `python freefall/tests/run_tests.py --unit` first.
 - A change Bubbl made to itself ("improve yourself so...") is a normal change: review it, then send it.
 - Keep the things that keep people in charge: the pause before risky clicks, the mouse takeover, password privacy.
+
+## Credits
+
+Bubbl stands on these open projects. Thank you to everyone who made them.
+
+| Part | Project | License |
+|---|---|---|
+| Speech recognition | [Parakeet TDT 0.6B v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) by NVIDIA, run through [onnx-asr](https://github.com/istupakov/onnx-asr) | CC-BY-4.0 (model), MIT |
+| Live words and fallback recognition | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (OpenAI Whisper on CTranslate2) | MIT |
+| Natural voices (optional) | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) by hexgrad, run through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | Apache-2.0, MIT |
+| Seeing (opt-in) | [MediaPipe](https://github.com/google/mediapipe) by Google | Apache-2.0 |
+| Windows UI | [PyQt6](https://www.riverbankcomputing.com/software/pyqt/) | GPL-3.0 |
+| The lens | [OK Zoomer](https://github.com/RandoTechNerd/OK-Zoomer-Pointer) | GPL-3.0 |
+| Voice of the [bubbl.my](https://bubbl.my/#desktop) web demo | [PiVo-1.4M](https://huggingface.co/empero-ai/PiVo-1.4M) by Empero Research (Leon Lehmann), with its FARGAN-derived vocoder (Xiph/Opus) and the CMU Pronouncing Dictionary, in the browser on [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | Apache-2.0, BSD-3-Clause, CMU dictionary license, MIT |
+
+The web demo's voice credits and license texts are also at [bubbl.my/pivo/README.txt](https://bubbl.my/pivo/README.txt).
 
 ## License
 

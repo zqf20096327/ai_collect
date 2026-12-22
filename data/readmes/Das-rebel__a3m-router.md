@@ -15,7 +15,12 @@
 - **OpenAI-compatible proxy** — point any OpenAI SDK at `http://localhost:8787/v1`, send
   `model="auto"`, keep your existing code.
 - **Cost-aware routing** — heuristic query analysis picks a provider tier per request
-  (`model="auto"`, ~0.4 ms overhead); an ML decision head is available as `model="jev-auto"`.
+  (`model="auto"`, median 0.0529 ms / p95 0.0795 ms routing-decision latency per request,
+  measured in a 224-iteration run over the committed benchmark dataset — artifact
+  [`benchmark-results-latency.json`](benchmark-results-latency.json), regenerated with
+  `npm run eval:latency`; timings are machine-specific measurements, not guarantees —
+  repeat runs on the same machine moved the median by roughly 2x in either direction);
+  `model="jev-auto"` is retained as a compatibility alias of `auto`.
 - **Health-aware failover** — a provider that fails is retried only for transient errors, then the
   fallback chain moves to the next eligible provider. The provider that actually served the request
   is reported back in the response.
@@ -107,14 +112,15 @@ async with A3MRouter(base_url="http://localhost:8787") as router:
 
 ```
 Request ─▸ Authentication (A3M_API_KEY) ─▸ Body-size + schema validation
-        ─▸ Router ("auto" heuristic | "jev-auto" ML head | "llm-bridge")
+        ─▸ Router ("auto" heuristic | "jev-auto" alias | "llm-bridge")
         ─▸ Provider call ─ bounded retry on transient errors ─ health-aware fallback
         ─▸ Response + provider metadata + cost accounting
 ```
 
 **Routing modes** (set via `model`):
 - `model="auto"` — heuristic router
-- `model="jev-auto"` — ML decision head, calibrated probabilities, ~2 ms warm
+- `model="jev-auto"` — deprecated alias of `auto` (the JEV decision head was removed);
+  it routes with the same heuristic path and remains accepted for request compatibility.
 - any configured provider/model id — routed straight to that provider
 
 `llm-bridge` ([`src/routing/llmBridge.ts`](src/routing/llmBridge.ts)) is a library facade that

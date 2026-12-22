@@ -4,15 +4,33 @@
 
 [English](README.md) | [中文](README_zh.md)
 
-**Enterprise AI experts, built to act.**
+**AgenticX 1.1: enterprise AI experts, built to act.**
 
-AgenticX 1.0 is a Python Agent Runtime for building and running domain experts.
+AgenticX 1.1 is a Python Agent Runtime for building and running domain experts.
 It connects models, tools, Skills, permissions, and persistent sessions through
 one runtime, with a terminal interface and APIs for embedded applications.
 
 Use it directly as a local assistant, embed it in a Python application, or
-package a domain expert as a versioned App Bundle. DashScope SDK Expert and
-Bailian Expert are bundled Expert templates illustrating this application layer.
+package a domain expert as a versioned App Bundle. Version 1.1 adds isolated
+run contexts and procedural path assets to Core, plus a Platform local preview
+for enterprise governance and guided workflows.
+
+## Enterprise Capabilities in 1.1
+
+| Capability | What it provides |
+|---|---|
+| **Identity & tenant isolation** | Instance-owned runtime state, injected workspace paths, deployment/tenant/workspace scopes, and authenticated Platform principals |
+| **Authorization & safe dispatch** | Permission policy, scoped grants, approvals, revocation, Run leases, fencing tokens, and unique business-operation dispatch |
+| **Orchestration & recovery** | Task/Run lifecycles, bounded child execution, checkpoints, lease takeover, guarded retry, and business reconciliation |
+| **Process assets & governance** | Opt-in procedural traces, host-approved immutable path cards, metering, audit events, and evidence-backed acceptance |
+
+[Explore Enterprise 1.1](https://dashscope.github.io/dashscope-agenticx/enterprise/)
+for the capability model, typical scenarios, and Guided local preview.
+
+> **Release scope:** Core `dashscope-agenticx` **1.1.0** is the Runtime release.
+> Platform `dashscope-agenticx-platform` **1.1.0** is **for local preview only,
+> not an enterprise production release**. Platform contracts remain DRAFT, and
+> real-infrastructure acceptance is not part of this release.
 
 ## What AgenticX Provides
 
@@ -244,7 +262,7 @@ for the versioned App installation contract.
   or overwritten. Imports and environment variables need an explicit update.
 
 Read the [security policy](SECURITY.md) and
-[1.0 migration guide](migration-to-1.0.md) before upgrading or installing
+[migration guide](migration-to-1.0.md) before upgrading or installing
 third-party applications.
 
 ## Development
@@ -260,7 +278,7 @@ pre-commit run --all-files
 The release contract checks package identity, version, imports, CLI, and
 bundled Apps. Coverage gates, cross-platform CI, App validation, and
 supply-chain checks are separate release requirements; passing local unit
-tests alone does not publish or certify a final 1.0 release.
+tests alone does not publish or certify a final 1.1 release.
 
 ## Documentation
 
@@ -273,11 +291,12 @@ CLI reference, and API reference. Source pages live under [`docs/`](docs/).
 | [Documentation site](https://dashscope.github.io/dashscope-agenticx/) / [中文文档](https://dashscope.github.io/dashscope-agenticx/zh/) | Bilingual guides, configuration, CLI, and API reference |
 | [User guide](user-guide.md) / [中文手册](user-guide_zh.md) | Full commands, configuration, tools, modules, and development reference |
 | [Migration](migration-to-1.0.md) | Legacy naming, directories, credentials, and compatibility |
-| [Changelog](CHANGELOG.md) | 1.0 release notes, upcoming changes, and archived release history |
+| [Changelog](CHANGELOG.md) | 1.1 and 1.0 release notes, upcoming changes, and archived release history |
 | [Contributing](CONTRIBUTING.md) | Development conventions and contribution requirements |
 | [Security](SECURITY.md) | Security boundaries and private reporting |
 | [Release process](RELEASE.md) | Packaging, checksums, SBOM, and publication gates |
 
 ## License
 
-MIT, as declared in [pyproject.toml](pyproject.toml).
+Apache-2.0, as declared in [pyproject.toml](pyproject.toml). See
+[LICENSE](LICENSE) and [NOTICE](NOTICE).

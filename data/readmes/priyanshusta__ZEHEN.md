@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/media/banner.svg" alt="ZEHEN — free, open-source AI agent that uses your Windows PC by voice" width="100%">
+<img src="docs/media/banner.svg" alt="ZEHEN: the open-source J.A.R.V.I.S. that runs your whole Windows PC, and an open-source alternative to OpenAI Skydive" width="100%">
 
-<h1>ZEHEN — Free Jarvis AI Agent That Controls Your Windows PC by Voice</h1>
+<h1>ZEHEN — a Real J.A.R.V.I.S. That Runs Your Whole Windows PC</h1>
 
-**Say "Hey Zehen" and your Windows PC does it: opens apps, clicks, types, reads your screen, draws, and answers out loud, in English, Hindi or Hinglish. A free, open-source alternative to ChatGPT Skydive for Windows 10 and 11, no API key needed: it runs on the Claude, Antigravity, ChatGPT or Gemini you already use, a free key, or fully offline, in one Python file, with a webcam hand-gesture mouse as a bonus.**
+**The free, open-source J.A.R.V.I.S. for Windows 10 and 11. ZEHEN is not just a voice assistant: it is a J.A.R.V.I.S.-style AI agent that runs your whole PC. It opens apps and files, clicks, types, fills forms, reads your screen, knows the shortcuts of 46 apps, writes code and draws, step by step until the job is done. Ask by voice ("Hey Zehen", in English, Hindi or Hinglish), let Claude, Codex, Cursor or Antigravity drive it over MCP, or point with your hands. It runs on the Claude, Antigravity, ChatGPT or Gemini you already use, a free key, or fully offline: no API key needed.**
 
-**New: works with your Claude or Google Antigravity subscription, no extra cost.** Say it, and ZEHEN hands the big jobs to the app you already pay for: it can even plan tasks on your PC and drawings, while ZEHEN does them.
+**New in 0.5.13: faster where you feel it.** She wakes to the name you choose the first time, hears English about 0.1 s after you stop, stops the moment you take the keyboard or mouse, and answers your AI apps through a 0.4 MB native bridge (about 4.5 MB of memory instead of 38 MB). She still knows 46 apps and 1,577 of their real shortcuts, so "make it bold", "new slide" or "go to inbox" just happen.
 
 <a href="https://github.com/priyanshusta/ZEHEN/releases/latest/download/ZEHEN-Setup.exe"><img src="https://img.shields.io/badge/%E2%AC%87%20Download%20for%20Windows-free%20%C2%B7%20one%20click-00e5ff?style=for-the-badge&labelColor=08121a" alt="Download ZEHEN for Windows 10 and 11: free, installs in one click" height="40"></a>
 
@@ -20,7 +20,7 @@
 ![Camera stays local](https://img.shields.io/badge/camera-never%20leaves%20PC-3dff9a?style=flat-square&labelColor=08121a)
 [![Featured on Medium](https://img.shields.io/badge/featured%20on-Medium-3dff9a?style=flat-square&labelColor=08121a)](https://medium.com/ai-decode/10-crazy-github-projects-that-turn-your-devices-into-computer-controllers-778b1c478d78)
 
-[Website](https://zehen.cloud/) &nbsp;|&nbsp; [Voice Commands](https://zehen.cloud/commands/) &nbsp;|&nbsp; [Quick Start](#quick-start) &nbsp;|&nbsp; [Why ZEHEN](#why-zehen) &nbsp;|&nbsp; [Voice Agent](#voice--ai-desktop-agent) &nbsp;|&nbsp; [Claude &amp; Antigravity](#use-your-claude-or-antigravity-subscription) &nbsp;|&nbsp; [Gestures](#hand-gestures-webcam-virtual-mouse) &nbsp;|&nbsp; [Architecture](#architecture) &nbsp;|&nbsp; [Privacy](#privacy--security) &nbsp;|&nbsp; [FAQ](#faq) &nbsp;|&nbsp; [Roadmap](ROADMAP.md)
+[Website](https://zehen.cloud/) &nbsp;|&nbsp; [Commands](https://zehen.cloud/commands/) &nbsp;|&nbsp; [Quick Start](#quick-start) &nbsp;|&nbsp; [Why ZEHEN](#why-zehen) &nbsp;|&nbsp; [AI Agent](#voice--ai-desktop-agent) &nbsp;|&nbsp; [Claude &amp; Antigravity](#use-your-claude-or-antigravity-subscription) &nbsp;|&nbsp; [Gestures](#hand-gestures-webcam-virtual-mouse) &nbsp;|&nbsp; [Architecture](#architecture) &nbsp;|&nbsp; [Privacy](#privacy--security) &nbsp;|&nbsp; [FAQ](#faq) &nbsp;|&nbsp; [Roadmap](ROADMAP.md)
 
 <br>
 
@@ -57,9 +57,9 @@
 
 ## Overview
 
-**ZEHEN** is a free, open-source **J.A.R.V.I.S. / Iron Man–inspired voice assistant for Windows 10 and Windows 11**. It turns an ordinary microphone into an **AI desktop agent** that sees your screen and works your apps for you, and, as a bonus, an ordinary laptop webcam into a precision **hand-gesture virtual mouse**. No extra hardware.
+**ZEHEN** is a free, open-source **J.A.R.V.I.S. / Iron Man–inspired AI agent that runs your whole Windows 10 or Windows 11 PC**. It turns an ordinary microphone into an **AI desktop agent** that sees your screen and works your apps for you, and, as a bonus, an ordinary laptop webcam into a precision **hand-gesture virtual mouse**. No extra hardware.
 
-Say **"Zehen"** and the voice agent takes over: **seeing the window in front of you**, transcribing locally with `faster-whisper` (~0.4 s), planning multi-step actions via **Windows UI Automation** and **PowerShell**, and speaking back through an offline **Kokoro 82M** neural voice. Big jobs can go to the **Claude** or **Google Antigravity** app you already pay for, and it works the other way round too: as an **MCP server**, ZEHEN lets Claude, Antigravity, Codex, Cursor or any MCP app do jobs on your PC while you watch ([how it works](#let-claude-antigravity-codex-or-cursor-use-zehen-mcp)). Prefer your hands? MediaPipe tracks **21 landmarks per hand** for cursor movement, pinch clicks, scrolling, two-hand zoom, app switching, a launcher, and mid-air handwriting.
+Say **"Hey Zehen"** (or a wake name you choose, like "Hey Jarvis") and the voice agent takes over: **seeing the window in front of you**, hearing you on your PC with Moonshine (the text is ready about 0.1 s after you stop), planning multi-step actions via **Windows UI Automation** and **PowerShell**, and speaking back through an offline **Kokoro 82M** neural voice. Big jobs can go to the **Claude** or **Google Antigravity** app you already pay for, and it works the other way round too: as an **MCP server**, ZEHEN lets Claude, Antigravity, Codex, Cursor or any MCP app do jobs on your PC while you watch ([how it works](#let-claude-antigravity-codex-or-cursor-use-zehen-mcp)). Prefer your hands? MediaPipe tracks **21 landmarks per hand** for cursor movement, pinch clicks, scrolling, two-hand zoom, app switching, a launcher, and mid-air handwriting.
 
 > Featured at **#9 on Medium** in [*"10 Crazy GitHub Projects That Turn Your Devices Into Computer Controllers"*](https://medium.com/ai-decode/10-crazy-github-projects-that-turn-your-devices-into-computer-controllers-778b1c478d78).
 
@@ -96,14 +96,14 @@ Most open-source "Jarvis" repositories are keyword `if/elif` scripts using robot
 | Capability | ZEHEN | Typical Python "Jarvis" Scripts | Basic OpenCV Virtual Mouse |
 |---|---|---|---|
 | **Hand tracking &amp; cursor feel** | 21-point MediaPipe × 2 hands, One Euro filter, pinch click-lock, gesture debounce, yields to real mouse | None | Raw landmarks, cursor jitter, frequent false clicks |
-| **Screen awareness (Skydive-style)** | Reads the front window, your selection and all visible text on-device (Windows OCR, ~0.25 s); sends a screenshot to vision-capable keys; clicks any words it can see | None | None |
+| **Screen awareness** | Reads the front window, your selection and all visible text on-device (Windows OCR, ~0.25 s); sends a screenshot to vision-capable keys; clicks any words it can see | None | None |
 | **Desktop automation (Computer Use)** | Multi-step AI agent via Windows UI Automation (`ui_list`, `click` by control name) + PowerShell | Hardcoded `if/elif` commands or basic `webbrowser` calls | Cursor movement only |
-| **Wake word &amp; hearing** | On-device MFCC + DTW voice enrollment (3 samples) + local `faster-whisper` (~0.4 s) + Vosk backup | Cloud-only STT or noisy keyword triggers | None |
+| **Wake word &amp; hearing** | Your own wake name in anyone's voice, no training (on-device keyword spotter, backed by 3 samples of your voice and Vosk) + local Moonshine English ear (~0.1 s) + Whisper for Hindi and Hinglish | Cloud-only STT or noisy keyword triggers | None |
 | **Spoken replies** | Offline Kokoro 82M (`int8`) neural TTS | Robotic `pyttsx3` system voice | None |
 | **Your existing AI plan** | Hands big jobs to the **Claude** or **Google Antigravity** desktop app you already pay for, no API key | None | None |
-| **Hands for your AI app (MCP)** | Claude, Antigravity, Codex, Cursor, Kiro and VS Code use 42 ZEHEN tools on your PC (open, click, type, fill forms, read the screen, draw, run PowerShell), connected in one click, with a live view of the plan | None | None |
+| **Hands for your AI app (MCP)** | Claude, Antigravity, Codex, Cursor, Kiro and VS Code use 43 ZEHEN tools on your PC (open, click, type, fill forms, read the screen, draw, run PowerShell) through a 0.4 MB native bridge, connected in one click, with a live view of the plan | None | None |
 | **AI brain flexibility** | Free cloud (Groq, Gemini, OpenRouter, NVIDIA), Ollama on your PC, OpenAI, custom **or** offline Qwen3 1.7B via `llama.cpp` | Single paid OpenAI key hardcoded | None |
-| **Setup &amp; footprint** | Single file `zehen.py`, automatic first-run checklist (`~0.7 GB` RAM), AGPL-3.0 license | Fragile manual dependencies | Toy script |
+| **Setup &amp; footprint** | Single file `zehen.py`, automatic first-run checklist, about 0.1 GB RAM when idle, AGPL-3.0 license | Fragile manual dependencies | Toy script |
 
 ## Quick Start
 
@@ -140,12 +140,15 @@ Models are stored locally in `%USERPROFILE%\.zehen`:
 |---|---|---|---|
 | MediaPipe Hand Landmarker | 8 MB | 21-point two-hand tracking on CPU | Apache-2.0 |
 | Vosk small English (`en-us`) | 40 MB | Offline wake word &amp; backup speech recognition | Apache-2.0 |
-| Whisper `base.en` (`faster-whisper`) | 145 MB | Local English speech-to-text (~0.4 s on CPU, accent-tolerant) | MIT |
+| Moonshine v2 base (quantized, via `sherpa-onnx`) | 141 MB | Her English ear: the text is ready about 0.1 s after you stop | MIT |
+| Wake-name keyword spotter (`sherpa-onnx` zipformer, 3.3M parameters) | 5.5 MB | Hears the wake name you type, like "Hey Jarvis", in anyone's voice, with no training | Apache-2.0 |
+| Whisper `base.en` (`faster-whisper`) | 145 MB | English when Hindi hearing is on and Moonshine isn't sure, or if Moonshine can't load (`"ear": "whisper"` makes it her only ear) | MIT |
 | Whisper `small` (`faster-whisper`, downloaded only when you turn on Settings › Hindi hearing) | 480 MB | Hindi &amp; Hinglish: used only when the English ear can't make sense of what you said (~2 s on CPU) | MIT |
 | Silero VAD v6.3 (`16k` ONNX) | 1.3 MB | Knows when you start and stop talking (near-zero end-of-speech delay) | MIT |
+| Smart Turn v3.2 (CPU ONNX) | 8.7 MB | Hears from how you speak, not only the silence, that you have finished | BSD-2-Clause |
 | openWakeWord feature models + your `hey_zehen.onnx` (optional) | 2.4 MB + 0.2 MB | Trained "Hey Zehen" detector: [train it in Colab](tools/train_hey_zehen.md) | Apache-2.0 |
 | Kokoro 82M (`int8` ONNX) | 120 MB | Offline neural text-to-speech voice | Apache-2.0 |
-| Qwen3 1.7B (`Q4_K_M`, optional) | 1.1 GB | Fully offline AI planning via `llama.cpp` when no cloud key is set | Apache-2.0 |
+| Qwen3 1.7B (`Q4_K_M`, optional) | 1.1 GB | Fully offline AI planning via `llama.cpp` when no cloud key is set (runs in a process of its own) | Apache-2.0 |
 
 ## Voice &amp; AI Desktop Agent
 
@@ -163,14 +166,14 @@ After ZEHEN greets you, say **"Zehen"** at the start of a phrase followed by a p
 
 ### How a Request Executes
 
-1. **Wake.** During onboarding, ZEHEN learns three samples of *your* voice saying `"Zehen"` using on-device MFCC + dynamic time warping, paired with Vosk. The wake word only triggers at the start of an utterance, so ordinary conversation (`"that is insane"`) does not wake it.
-2. **Hear.** Your request is transcribed locally by `faster-whisper` (`~0.4 s`, seeded with open window/app names so terms like `"Jupyter"` stay accurate). If you use a Groq key, Groq's Whisper endpoint is used automatically, and the PC's own Whisper stays on disk as a spare (about 1.1 GB less memory) until the cloud one fails. Vosk serves as a backup transcript to recover common mishearings (`"like"` → `"click"`).
+1. **Wake.** Say `"Hey Zehen"`, or a wake name you choose in **Settings › Wake word** (`"Hey Jarvis"`, or a single word like `"Hello"`): a name you choose is heard by an on-device keyword spotter in anyone's voice the first time, with no training, and you can go straight on to the request (`"Hello, open WhatsApp"`). Three samples of *your* voice (MFCC + dynamic time warping) and Vosk back it up. The pill shows the name to say, big (`SAY "HEY JARVIS"`). A name only counts at the start of what you say, so ordinary conversation (`"say hello to everyone"`, `"that is insane"`) does not wake it: in testing, 1 false wake in 180 sentences with `"Hello"` as the name.
+2. **Hear.** Your request is transcribed on your PC by Moonshine, about 0.1 s after you stop; Whisper (seeded with open window and app names so terms like `"Jupyter"` stay accurate) hears Hindi and Hinglish. A mumble gets "Sorry, say that again?" instead of a guessed action. If you use a Groq key, Groq's Whisper endpoint is used automatically, and the PC's own Whisper stays on disk as a spare (about 1.1 GB less memory) until the cloud one fails. Vosk serves as a backup transcript to recover common mishearings (`"like"` → `"click"`).
 3. **Plan.** The language model first writes down what you actually mean (what "this" or "the first one" refers to, what a mishearing probably was), shown on the HUD while it works, then responds with strict JSON actions; anything outside the supported action schema is discarded.
 4. **Act.** Opens apps, focuses windows or browser tabs by name, opens URLs, runs web searches, types text, triggers keyboard shortcuts, adjusts volume/media, clicks UI elements by accessible name, and executes PowerShell.
 5. **Look.** PowerShell stdout and accessible UI control lists are fed back to the model so it can verify progress and continue, round after round, until every part of the request is done (up to 8 rounds).
 6. **Answer.** It speaks the outcome aloud via Kokoro 82M, retains recent conversation context, and listens briefly for a follow-up reply without repeating the wake word. Say **"Zehen"** while it is talking to cut it off mid-sentence and give a new request (after voice enrollment, so its own voice never interrupts itself).
 
-### Screen Awareness (a free, open-source Skydive-style assistant for Windows)
+### Screen Awareness
 
 Ask about what you are looking at, and ZEHEN looks first:
 
@@ -191,19 +194,6 @@ Ask about what you are looking at, and ZEHEN looks first:
 - **"Click on the first Priyanshu":** order words (first, second, last) pick which match, and a stray number from speech is ignored. "Move the mouse to <words>" moves without clicking.
 - **Rewriting in place:** for "rewrite", "fix" or "translate" with text selected, the new text is typed over the selection.
 - **Only when you ask:** screen text is gathered only for requests about the screen (`this`, `screen`, `summarise`, `explain`, `reply`, `read`...). Everything else gets the window title alone. Set `"screen": false` to turn it off, or `"vision": false` to never send a picture.
-
-> **ChatGPT Skydive** is OpenAI's new interface that turns words into actions on your computer: it sees your screen and clicks and types for you. It [launched on December 14, 2026](https://openai.com/index/meet-skydive/) in the ChatGPT desktop app for macOS, for Pro and Business Premium plans; Windows is announced as coming soon. ZEHEN is an independent, unaffiliated project that brings the same idea to Windows today: free, open source, no subscription, able to run fully offline, with a hand-gesture mouse on top.
-
-#### ZEHEN vs ChatGPT Skydive
-
-| | **ZEHEN** | **ChatGPT Skydive** |
-|---|---|---|
-| Windows | Available today (Windows 10 and 11) | Announced, coming soon |
-| macOS | No | Yes, in the ChatGPT desktop app |
-| Price | Free and open source (AGPL-3.0) | ChatGPT Pro (from $100 a month, outside the EEA, UK and Switzerland) or Business Premium; not on Plus |
-| AI it runs on | Your Claude or Antigravity plan, a free key, or fully offline | ChatGPT |
-| Wake word and languages | "Hey Zehen" (or your own phrase); English, Hindi, Hinglish | In the ChatGPT app |
-| Extras | Webcam hand-gesture mouse, offline neural voice | — |
 
 ### The Buddy
 
@@ -246,6 +236,11 @@ ZEHEN's mascot is a small furry drop with a point. It is ZEHEN's own cursor: it 
 - **Voice dictation:** Say `"click on the search bar"` (or `"message box"`, `"address bar"`). ZEHEN focuses the field, says `"Ready to type."`, and dictates with punctuation and capitalization until you say `"send"` or `"stop typing"`.
 - **Instant zero-AI commands:** `"scroll down"`, `"scroll up a lot"`, `"click"`, `"double click"`, `"right click"`, `"go back"`, `"new tab"`, `"copy"`, `"paste"`, `"zoom in"`, `"volume down"`, `"pause"`, `"close window"`, `"type hello"`, `"search for flights"`, `"open YouTube"`, and chains joined by `"and"` or `"then"` execute locally in milliseconds without calling an LLM.
 - **Everyday tasks, in your own words:** `"search on YouTube about how Jarvis works"`, `"open YouTube and search for lo-fi"`, `"search Amazon for running shoes"`, `"find lo-fi music on Spotify"`, `"open the spreadsheet"` (Excel), `"open a blank spreadsheet"`, `"create a new Word document"`, `"make a presentation"` (a new, empty one, ready to type in; Google Sheets, Docs or Slides when Office isn't installed), `"open bluetooth settings"`, `"what's the weather tomorrow"`, and `"keep scrolling"` (hands-free, at a reading pace, until you say `"stop"`).
+- **Your standing rules:** `"from now on, never open TikTok"`, `"always open links in Edge"`, `"what are my rules"`, `"forget rule 2"`. Every brain gets them (her own planner, Claude, Antigravity, ChatGPT and Gemini hand-offs, and AI apps over MCP), and a "never open" rule holds on every open, whoever asks.
+- **Research:** `"research the best budget earbuds"`, `"find out who won the match"`, `"fact check that the moon is shrinking"`. She searches, reads the best pages, answers out loud from them, names her sources and keeps what she found, so she knows it next time. `"show my research"` opens it all, sources linked.
+- **Shopping, up to the cart:** `"add milk, bread and eggs to my cart on Amazon"` (your country's Amazon), `"find the cheapest USB C cable on Flipkart"`, then `"add it to my cart"`. Her browser searches, skips the ads, picks the match (the cheapest or best rated when you ask) and presses its own *Add to cart*, then checks the cart took it. Amazon, Flipkart, eBay, Walmart, Target and Best Buy. She never pays: *Place order*, *Buy now*, *Checkout* and *Pay* are refused for every brain and every AI app.
+- **Show me where, teach me:** `"where's the bold button"` puts a ring round it, nothing clicked. `"teach me how to make a chart in Excel"` plans the steps from the window's own controls and the app guide, then points at each one and says it, going on when you've done it. Esc ends it.
+- **Type instead of talking:** tap the pill for a box; Enter runs what you typed exactly as if you'd said it.
 - **Voice first, camera when you want it:** ZEHEN starts voice only and never touches the camera. Turn hand gestures on with `CAM` in the panel or say `"turn on the camera"`; the first time, it asks your permission. `"turn off the camera"` shuts the webcam off completely. Say `"learn my voice"` anytime to re-enroll the wake word.
 - **UI Automation first, OCR when needed:** Clicking inside apps reads Windows UI Automation control trees (buttons, tabs, text fields, list items) as text. When a control has no accessible name, ZEHEN finds the words on screen with on-device OCR and clicks them. No local vision model is loaded, so memory stays low.
 
@@ -277,12 +272,12 @@ ZEHEN is also an [MCP](https://modelcontextprotocol.io) server: your AI app is t
 ```mermaid
 flowchart LR
     You["You ask your AI app"] --> App["Claude · Antigravity · Codex · Cursor<br/>plans the job (show_plan)"]
-    App -- "one MCP tool call per step" --> Bridge["ZEHEN bridge<br/>python -m zehen --mcp"]
+    App -- "one MCP tool call per step" --> Bridge["ZEHEN bridge<br/>zehen-mcp.exe"]
     Bridge -- "private Windows pipe" --> Z["ZEHEN app<br/>safety check, then acts on your PC"]
     Z -- "the result, or a screenshot" --> App
 ```
 
-1. The AI app starts ZEHEN's bridge (a tiny, standard-library-only process, about 18 MB) the way it starts any MCP server, and reads ZEHEN's tools and her skill: plan first, look before acting, check each step, respect the user's own work.
+1. The AI app starts ZEHEN's bridge (`zehen-mcp.exe`, a 0.4 MB native program that answers in about 16 ms and uses about 4.5 MB of memory; `python -m zehen --mcp` stands in if it is missing) the way it starts any MCP server, and reads ZEHEN's tools and her skill: plan first, look before acting, check each step, respect the user's own work.
 2. For a job of two or more steps it shows its plan through ZEHEN (`show_plan`), then makes one tool call per action: open an app, click, type, fill a form, write a file, run a command, look at the screen.
 3. The bridge hands each call to the running ZEHEN app over a private Windows named pipe (a fresh secret each time she starts, so only your own apps get in), and starts ZEHEN first if she isn't open.
 4. ZEHEN checks the call against her safety rules, does it on your screen, and sends back what happened: text, or a screenshot the AI app can look at before its next step.
@@ -292,15 +287,15 @@ flowchart LR
 
 **Connect:** open the panel › **AI APPS** › **05 · Let AI apps use ZEHEN** › **CONNECT** (or run `python zehen.py --connect` in the ZEHEN folder; an installed copy lives in `%LOCALAPPDATA%\ZEHEN`), then quit the AI app and open it again (Claude keeps running in the tray: right-click its icon › Quit). It adds ZEHEN to whichever of Claude Desktop, Claude Code, Antigravity, Codex, Cursor, Windsurf, Kiro and VS Code you have, keeps their other servers and settings, and installs ZEHEN's skill (how to plan, act and check) in `~/.zehen/skills` and for Claude Code. The **MCP ↗** button beside it opens the [setup guide](https://zehen.cloud/#mcp). To paste it in by hand instead, `python zehen.py --mcp-config` prints the block (Codex takes the same command under `[mcp_servers.zehen]` in `~/.codex/config.toml`).
 
-**Light on your AI plan:** everything the AI app reads costs it tokens, so ZEHEN keeps that small. Her 42 tools and playbook come to about 2,800 tokens per chat, she reads the screen on-device as text (`read_screen`, `ui_map`) before anyone needs a picture, and a `screenshot` is a 1280-pixel JPEG (about 1,200 image tokens instead of about 1,900).
+**Light on your AI plan:** everything the AI app reads costs it tokens, so ZEHEN keeps that small. Her 45 tools and playbook come to about 2,900 tokens per chat, she reads the screen on-device as text (`read_screen`, `ui_map`) before anyone needs a picture, and a `screenshot` is a 1280-pixel JPEG (about 1,200 image tokens instead of about 1,900).
 
-**What the AI app gets** (42 tools):
-- Plan and talk: `show_plan`, `speak`
-- Make things: `write_file`, `read_file`, `list_folder`, `open_file` (its files go in `%USERPROFILE%\ZEHEN-Projects`), `run_powershell` (python, node, git, `blender --background`…), `draw` (Paint, in colour)
+**What the AI app gets** (45 tools):
+- Plan and talk: `show_plan`, `speak`, `ask_user` (asks you out loud and returns your spoken or typed answer; never passwords, codes or payment details), `app_guide` (the shortcuts and how-tos of the app in front)
+- Make things: `write_file`, `read_file`, `list_folder`, `open_file` (its files go in `%USERPROFILE%\ZEHEN-Projects`), `run_powershell` (python, node, git, `blender --background`…), `draw` (Paint, in colour), `build_3d` (a Blender model from her 3D kit, opened live; an edit changes the open scene)
 - See: `read_screen`, `screenshot`, `ui_map`, `ui_list`, `extract`, `system_info`, `network`, `clipboard`
 - Act: `open_app`, `open_url`, `search_web`, `click_element`, `click_name`, `click_text`, `fill_field`, `fill_form`, `type_text`, `press_keys`, `focus_input`, `send`, `focus_window`, `switch_to`, `window`, `scroll`, `zoom`, `move_to`, `wait`, `play_video`, `media`, `volume`, `open_folder`, `open_download`, `timer`, `workflow`
 
-ZEHEN's safety rules stay in charge: disk formats and similar commands are blocked; deleting, killing processes, shutting down, replacing a file that already exists and clicking Don't save, Discard or Delete need your OK first, and what the AI app makes stays open for you to keep or not; the file tools never touch Windows, program folders, app data or settings folders, and `open_file` never runs a program. Press **Esc** to stop her: the AI app is told to stop and ask you. It runs from the Python version of ZEHEN (ZEHEN-Setup.exe or from source).
+ZEHEN's safety rules stay in charge: disk formats and similar commands are blocked; deleting, killing processes, shutting down, replacing a file that already exists and clicking Don't save, Discard or Delete need your OK first, and what the AI app makes stays open for you to keep or not; the file tools never touch Windows, program folders, app data or settings folders, and `open_file` never runs a program. Press **Esc**, or just take the keyboard or mouse, to stop her: the AI app is told to stop and ask you. Only your own Windows user can reach her over MCP. It runs from the Python version of ZEHEN (ZEHEN-Setup.exe or from source); an installed copy fetches `zehen-mcp.exe` from the release by itself and relinks your AI apps to it.
 
 ### Choose Your AI Brain (Cloud, Local Server, or Built-In Offline)
 
@@ -312,7 +307,7 @@ ZEHEN's safety rules stay in charge: disk formats and similar commands are block
 | **Cost** | Free tiers on Groq, Gemini, OpenRouter and NVIDIA; Ollama is free forever | Free forever, zero rate limits |
 | **Data Leaving PC** | Spoken text after wake word, window/app names, and tool outputs | Nothing leaves your PC |
 
-API key prefixes (`gsk_` Groq, `AIza` Gemini, `sk-or-` OpenRouter, `nvapi-` NVIDIA, `sk-` OpenAI) are auto-detected and verified on entry. If a cloud key expires or hits a rate limit, ZEHEN falls back cleanly to the offline brain.
+API key prefixes (`gsk_` Groq, `AIza` Gemini, `sk-or-` OpenRouter, `nvapi-` NVIDIA, `sk-` OpenAI) are auto-detected and verified on entry. If a cloud key expires or hits a rate limit, ZEHEN falls back cleanly to the offline brain; a long job (a 3D model, a long piece of writing) first waits out the free minute.
 
 #### Free AI brains you can plug in (checked December 2026)
 
@@ -361,8 +356,8 @@ flowchart LR
       F --> G["Windows Ink Recognition"] --> E
     end
     subgraph Voice ["Voice &amp; Agent Pipeline"]
-      M["Microphone"] --> W["Vosk + MFCC/DTW Wake Word"]
-      W --> S["faster-whisper / Groq Whisper"]
+      M["Microphone"] --> W["Wake-Name Spotter + Vosk + MFCC/DTW"]
+      W --> S["Moonshine / Whisper / Groq Whisper"]
       S --> L["LLM Planner (Strict JSON)"]
       L --> X["Apps, Keys, UIA &amp; PowerShell"]
       X -->|stdout &amp; UI tree| L
@@ -398,7 +393,8 @@ Settings live in `%USERPROFILE%\.zehen.json`:
 | `wake_threshold` | `0.5` | How sure the trained "Hey Zehen" detector must be (raise to `0.6`–`0.7` for fewer false wakes) |
 | `wake_phrase` | `"Hey Zehen"` | Your own wake phrase: set it in **Settings › Wake word › CHANGE**, then say it three times |
 | `wake` | `["zane"]` | Fallback wake spellings used before voice enrollment completes |
-| `stt_model` | `"base.en"` | The quick local English ear (`tiny.en` for speed, `small.en` at 480 MB for higher accuracy) |
+| `ear` | Moonshine | Her English ear; `"whisper"` hears everything with Whisper instead |
+| `stt_model` | `"base.en"` | The Whisper English model (`tiny.en` for speed, `small.en` at 480 MB for higher accuracy) |
 | `voice_name` | `"af_heart"` | Kokoro voice (`af_bella`, `af_nicole`, `af_sarah`, `af_sky`, `bf_emma`) |
 | `screen` | `true` | Set to `false` so ZEHEN never reads your screen |
 | `auto_update` | `true` | Installed copies update themselves from GitHub Releases; `false` turns it off |
@@ -421,7 +417,7 @@ Report vulnerabilities or review full security guidelines in [SECURITY.md](SECUR
 | Resource | Requirement / Typical Usage |
 |---|---|
 | **OS** | Windows 10 or Windows 11 (x64) |
-| **Memory** | ~0.7 GB RAM with Whisper, Vosk and Kokoro loaded; with a Groq or OpenAI key the PC's own Whisper stays unloaded (about 1.1 GB less reserved), and hand tracking loads only with the camera |
+| **Memory** | About 0.1 GB RAM when idle and up to ~0.6 GB while hearing and speaking (her voice and ear unload after five idle minutes); the offline brain runs in a process of its own and is freed after three idle minutes; with a Groq or OpenAI key the PC's own ears stay unloaded until the cloud one fails, and hand tracking loads only with the camera |
 | **Disk** | ~0.3 GB base models (+1.1 GB optional offline Qwen3 1.7B model) |
 | **CPU** | Any modern laptop CPU — runs at native camera frame rate (~33 ms loop) without a GPU |
 | **Network** | First-run dependency/model download and optional cloud LLM inference |
@@ -429,9 +425,21 @@ Report vulnerabilities or review full security guidelines in [SECURITY.md](SECUR
 ## FAQ
 
 <details>
+<summary><b>Is ZEHEN a copy of OpenAI Skydive?</b></summary>
+<br>
+No. ZEHEN came first: it has been free and open source on GitHub since October 19, 2026, two months before OpenAI launched Skydive on December 14, 2026. It is its own project, made independently and not affiliated with OpenAI. If you are looking for an open-source alternative to OpenAI Skydive on Windows, ZEHEN does that kind of work today: it sees your screen, clicks, types, opens apps and runs multi-step jobs, free, on the Claude, Antigravity, ChatGPT or Gemini you already use, or fully offline.
+</details>
+
+<details>
+<summary><b>Is ZEHEN just a voice assistant?</b></summary>
+<br>
+No. Voice is one way to ask. ZEHEN is a computer-use AI agent, built like J.A.R.V.I.S., that runs your whole PC: it opens apps, files and Settings, clicks buttons and any words on screen, types, fills forms, runs PowerShell, reads the screen, uses the keyboard shortcuts of 46 apps, writes code and draws, and keeps going step by step until the job is done. Claude, Codex, Cursor and Antigravity can also drive it through its MCP server with 43 tools, and a webcam hand-gesture mouse is built in.
+</details>
+
+<details>
 <summary><b>Is ZEHEN a free, open-source Tony Stark / J.A.R.V.I.S. for Windows?</b></summary>
 <br>
-Yes. ZEHEN is open source under AGPL-3.0, completely free with no paid tier or account, and inspired by Tony Stark's J.A.R.V.I.S. and holographic HUD. You can control the cursor with hand gestures through your webcam and command Windows by voice with local or free cloud AI planning.
+Yes. ZEHEN is open source under AGPL-3.0, completely free with no paid tier or account, and inspired by Tony Stark's J.A.R.V.I.S. and holographic HUD. It runs your whole PC: ask by voice, let your AI app drive it over MCP, or move the cursor with hand gestures through your webcam, with local or cloud AI planning.
 </details>
 
 <details>
@@ -443,19 +451,13 @@ Yes. ZEHEN uses MediaPipe to track 21 landmarks per hand from any standard lapto
 <details>
 <summary><b>Does ZEHEN work offline with a local LLM or Ollama?</b></summary>
 <br>
-Yes. Hand tracking, handwriting recognition, wake-word detection, local speech-to-text (<code>faster-whisper</code>), neural TTS (Kokoro 82M), and planning (via the built-in 1.1 GB Qwen3 1.7B model) all run 100% offline. You can also point the <code>llm</code> config at any local OpenAI-compatible server such as Ollama or LM Studio.
+Yes. Hand tracking, handwriting recognition, wake-word detection, local speech-to-text (Moonshine and <code>faster-whisper</code>), neural TTS (Kokoro 82M), and planning (via the built-in 1.1 GB Qwen3 1.7B model) all run 100% offline. You can also point the <code>llm</code> config at any local OpenAI-compatible server such as Ollama or LM Studio.
 </details>
 
 <details>
 <summary><b>Can ZEHEN see my screen?</b></summary>
 <br>
 Yes, when you ask about it. For requests like "what's on my screen", "summarise this page" or "explain this error", ZEHEN reads the front window's title, your selected text and the visible text (Windows' built-in OCR, offline, about a quarter of a second) and gives them to the assistant. With a Gemini, OpenAI or Groq key it also sends a screenshot so the model can see layout and images. "Click on Download now" finds the words on screen even in pictures or apps with no accessible names. Turn it off with "screen": false, or keep pictures local with "vision": false.
-</details>
-
-<details>
-<summary><b>Is there a free, open-source alternative to ChatGPT Skydive for Windows?</b></summary>
-<br>
-ZEHEN is a free, open-source assistant for Windows built on the same idea: you speak, it sees your screen and clicks and types in your apps. ChatGPT Skydive, launched by OpenAI on December 14, 2026, runs in the ChatGPT desktop app for macOS for Pro and Business Premium plans, with Windows announced as coming soon. ZEHEN is an independent project, not affiliated with OpenAI: it runs on Windows today, needs no subscription, reads the screen on demand with on-device OCR rather than streaming video, can run fully offline, and adds a webcam hand-gesture mouse.
 </details>
 
 <details>
@@ -489,7 +491,7 @@ If ZEHEN inspired an experiment or saved you clicks, star the repository to help
 
 ## Acknowledgements
 
-[MediaPipe](https://github.com/google-ai-edge/mediapipe) (hand landmarks), [Vosk](https://alphacephei.com/vosk/) (offline wake word), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (local speech-to-text), [Kokoro](https://github.com/hexgrad/kokoro) &amp; [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (offline neural voice), [Qwen3](https://github.com/QwenLM/Qwen3) &amp; [llama.cpp](https://github.com/ggml-org/llama.cpp) (local CPU inference), [Python-UIAutomation-for-Windows](https://github.com/yinkaisheng/Python-UIAutomation-for-Windows) (accessible UI control), and the One Euro filter by Casiez, Roussel, and Vogel. The launch film uses "Inspiring Advertising – Upbeat Summer Corporate" by Rafael Krux ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=84678522)), a voice-over made with ElevenLabs, the spoken request voiced by Kokoro, and sound effects made with [earshot](https://github.com/Leonxlnx/earshot).
+[MediaPipe](https://github.com/google-ai-edge/mediapipe) (hand landmarks), [Vosk](https://alphacephei.com/vosk/) (offline wake word), [Moonshine](https://github.com/moonshine-ai/moonshine) &amp; [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (local speech-to-text), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (wake-name spotting and Moonshine), [Smart Turn](https://github.com/pipecat-ai/smart-turn) (end-of-turn detection), [Kokoro](https://github.com/hexgrad/kokoro) &amp; [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (offline neural voice), [Qwen3](https://github.com/QwenLM/Qwen3) &amp; [llama.cpp](https://github.com/ggml-org/llama.cpp) (local CPU inference), [Python-UIAutomation-for-Windows](https://github.com/yinkaisheng/Python-UIAutomation-for-Windows) (accessible UI control), and the One Euro filter by Casiez, Roussel, and Vogel. The launch film uses "Inspiring Advertising – Upbeat Summer Corporate" by Rafael Krux ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=84678522)), a voice-over made with ElevenLabs, the spoken request voiced by Kokoro, and sound effects made with [earshot](https://github.com/Leonxlnx/earshot).
 
 <div align="center">
 <sub>Created by <a href="https://github.com/priyanshusta">@priyanshusta</a> · <a href="LICENSE">AGPL-3.0 License</a></sub>

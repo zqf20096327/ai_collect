@@ -91,6 +91,24 @@ zpi -p "Explain this project"
 zpi
 ```
 
+#### Custom Endpoints / API Relays (Skip First-Run Wizard)
+
+If you use a custom OpenAI/Anthropic/Gemini-compatible relay or already have a `pi` config, you can skip `zpi init` completely by copying `~/.pi/agent/models.json` into `~/.zpi/agent/models.json` (or setting `PI_CODING_AGENT_DIR=~/.pi/agent`) and creating a minimal `~/.zpi/agent/settings.json`:
+
+```sh
+mkdir -p ~/.zpi/agent
+cp ~/.pi/agent/models.json ~/.zpi/agent/models.json   # reuse existing pi relay/provider definitions
+cat <<'EOF' > ~/.zpi/agent/settings.json
+{
+  "defaultProvider": "your-relay-provider",
+  "defaultModel": "your-model-id"
+}
+EOF
+zpi   # launches straight into the TUI without the first-run wizard
+```
+
+See [docs/settings.md](docs/settings.md) for full `settings.json` and `models.json` options.
+
 ### Build from Source
 
 Requires **Zig 0.17.0** on macOS, Linux, or Windows x64 (`rg` and `fd`/`fdfind` are optional for `grep`/`find`).
@@ -153,7 +171,7 @@ Same-host loopback RPC and 80×24 PTY measurements from [docs/spec/performance-b
 - **Untrusted Project Context Protection**: `AGENTS.md` and `CLAUDE.md` are never silently trusted — opt in live via `/context trust [--save]` or `--enable-project-context` (bounded to 64 KiB/file, 128 KiB total, framed as data).
 - **Parallel Git-Worktree Subagents**: Enabled by default (`--subagent-isolation auto` isolates parallel batches in git worktrees automatically; disable with `--tools -subagent`). Runs up to 8 concurrent child agents with strict tool subsetting (`readOnly`, `tools`), auto-compaction, unified diff capture, and aggregated `/cost` reporting.
 - **MCP, JSONL RPC v1.1, Zed ACP v1 & Opt-In Pi Extension Host**:
-  - Persistent **stdio**, **Streamable HTTP**, and **Legacy SSE** MCP servers (`zpi mcp list|add|login|remove`) with pagination, resources, slash prompts, and progress notifications.
+  - Persistent **stdio**, **Streamable HTTP**, and **Legacy SSE** MCP client (`zpi mcp list|add|login|remove`) plus a built-in sandboxed **Streamable HTTP + OAuth 2.1 MCP server** (`zpi mcp serve --http`, listed on [Glama MCP Directory](https://glama.ai/mcp/servers/syuchua/zpi) & testable with [MCP Inspector](https://glama.ai/mcp/inspector): [![syuchua/zpi MCP server](https://glama.ai/mcp/servers/syuchua/zpi/badges/score.svg)](https://glama.ai/mcp/servers/syuchua/zpi)).
   - Schema-backed `--mode rpc` with zero-dependency TypeScript ([`packages/zpi-rpc-sdk`](packages/zpi-rpc-sdk/)) and Python ([`packages/zpi-rpc-sdk-py`](packages/zpi-rpc-sdk-py/)) SDKs.
   - Native `--mode acp` (Agent Client Protocol v1) for editors like **Zed** with model selection, streaming updates, permission prompts, and slash commands.
   - Experimental opt-in **pi TypeScript/Node extension host** (`--pi-sdk` + `-e`) powered by your installed `@earendil-works/pi-coding-agent` SDK + `pi-ai` validator, plus offline **pi v3 session import** (`--import-pi-session`).

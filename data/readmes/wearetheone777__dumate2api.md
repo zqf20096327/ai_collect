@@ -37,7 +37,7 @@ Claude Code ──── Anthropic ────────┼──→ DuMate2A
 **方式一：下载发行包（推荐）**——[Releases](https://github.com/wearetheone777/dumate2api/releases) 里的 `dumate2api-v<版本>.zip` 解压即跑，只需本机有 **Node 18+**（前端已构建、唯一运行期依赖 `playwright-core` 已打进包，不需要 git / pnpm）：
 
 ```bash
-unzip dumate2api-v2.3.0.zip && cd dumate2api-v2.3.0
+unzip dumate2api-v2.4.0.zip && cd dumate2api-v2.4.0
 ./start.sh              # macOS / Linux（Windows 双击 start.bat）
 ```
 
@@ -277,7 +277,7 @@ env_key = "DUMATE_API_KEY"      # Codex 从该环境变量取 key（填管理端
 
 ```bash
 pnpm test                                 # 单测：test/*.test.js + test/unit/*.test.js
-pnpm verify                               # 全量回归聚合器：单测 + 全部离线 verify 脚本，全绿才算过
+pnpm verify                               # 全量回归聚合器：unit + 顶层 test/*.test.js + 全部离线 verify 脚本，全绿才算过
 node test/run-all.js --only qoder         # 只跑名字含 qoder 的 verify 脚本
 node test/run-all.js --live               # 追加需要运行中服务的用例
 pnpm test:smoke                           # 旧 smoke 断言（需网关在线，默认打 9080）
@@ -295,7 +295,7 @@ node test/verify-stream-error-termination.js  # 直连通道失败不能让网�
 node test/probe-oai.js / probe-anth.js    # 原始 SSE 探针（需网关在线），区分「网关翻译错」和「上游返回错」
 ```
 
-> `npm test` / `npm run test:smoke` 同样可用。全量跑偶有因并发负载/环境串扰失败的，**单跑复核——单跑绿就不是回归**。
+> `npm test` / `npm run test:smoke` 同样可用。PR 与 `main`/`develop` 推送由 `.github/workflows/ci.yml` 自动跑同一套离线回归（UTC + Asia/Shanghai 双时区）。全量跑偶有因并发负载/环境串扰失败的，**单跑复核——单跑绿就不是回归**。
 
 ## 发行
 

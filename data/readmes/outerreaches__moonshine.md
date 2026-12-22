@@ -34,7 +34,7 @@ compatibility, but is not a public K3.1 API value.
 
 ## Which model are you running?
 
-This tree contains **five model lanes at different maturities**, and they do not
+This tree contains **six model lanes at different maturities**, and they do not
 share an entry point. Read this before following any command below, because `make`
 alone builds only the K3.1 binaries and the K3.1 instructions will not run the
 others.
@@ -43,12 +43,14 @@ others.
 |---|---|---|---|
 | **Kimi K3.1 Pro** | `moonshine-chat`, `moonshine-server` | `make` (default) | The current research-preview engine documented throughout this README; natural-context evidence ends at 63,971 tokens |
 | **Amazon Ergo (1.1T / 55B active)** | `tools/ergo_server`, `tools/ergo_tp_follower`, `tools/ergo_supervise.py` | `make ergo` — **not** in the default build | Single-node & two-node **Hybrid `TP=2 + EP=2`**, qualified to 24,780 tokens with paired disk KV checkpoints and `SIGKILL` recovery. See [Running Amazon Ergo](#running-amazon-ergo) and [docs/ergo.md](docs/ergo.md) |
-| **Mistral 5 Flash (422B / 24B active)** | `tools/nc5f_server`, `tools/nc5f_bench`, `tools/transcode_nc5f_mzg2_layer` | `make nc5f` — **not** in the default build | Single-node 128/192 GiB streaming (36-layer 256-sym MZG2-Flash, Shortcut-MoE prefetch, WMMA `B<=128` prefill, resident `blk.52` greedy & lossless `T>0` rejection MTP, multi-turn GDP+DSA prefix reuse, native Pixtral `--mmproj` vision, direct-GGUF `tekken-num3`, optional static-only GGUF compaction); E2E qualified to 12,507 tokens. See [docs/mistral5-flash.md](docs/mistral5-flash.md) |
+| **Mistral 5 Flash (422B / 24B active)** | `tools/nc5f_server`, `tools/nc5f_bench`, `tools/transcode_nc5f_mzg2_layer` | `make nc5f` — **not** in the default build | Single-node 128/192 GiB streaming (36-layer 256-sym MZG2-Flash, Shortcut-MoE prefetch, WMMA `B<=128` prefill, resident `blk.52` greedy & lossless `T>0` rejection MTP, multi-turn GDP+DSA prefix reuse, native Pixtral `--mmproj` / `--mmproj-stream` vision, direct-GGUF `tekken-num3`, optional static-only GGUF compaction); E2E qualified to 12,507 tokens. See [docs/mistral5-flash.md](docs/mistral5-flash.md) |
+| **Mistral 5 Nano (95B / 7B active)** | `tools/nc5n_server`, `tools/nc5n_bench`, `tools/transcode_nc5n_mzg2_layer` | `make nc5n` — **not** in the default build | Compile-time Nano variant (`-DNC5F_VARIANT_NANO=1`) targeting both `gfx1151` APUs and **32 GB / 24 GiB GTT `gfx1103` handhelds** (Lenovo Legion Go S & compatible 780M devices): 28-layer MZG2 store (`14,336` experts), `--disk-embed`, `128K` context (`131,072` tok), batched DSA indexer + 16-head MQA + 2D MZG2, `pair[256]` MXFP4 & `--mtp-draft-q4` (`blk.40` greedy & lossless `T>0` rejection MTP), multi-turn prefix reuse, and bit-exact layer-streamed BF16 Pixtral vision (`--mmproj-stream`, `0 B` idle VRAM); `68.3 t/s` 16K pf, `55.8 t/s` pf / `17.9 t/s` dec at `128K`, live SSE `16.9–21.1 t/s` (text + vision) in `~21.8–22.5 GiB` GTT (`40/40` exact vs `llama.cpp`, `VmSwap = 0 KiB`). See [docs/handheld-gfx1103.md](docs/handheld-gfx1103.md) and [docs/mistral5-flash.md](docs/mistral5-flash.md) |
 | **MiMo V2.6 Flash** | `tools/mimo26_server`, `tools/mimo26_supervise.py` | `make tools/mimo26_server` — **not** in the default build | Served, immutable releases, qualified. See [Running MiMo V2.6 Flash](#running-mimo-v26-flash) |
 | **GLM 5.3 Flash** | none in this tree | component objects only | **Not servable from here.** See [GLM 5.3 Flash status](#glm-53-flash-status) |
 
 If a command says `moonshine-server` it is the K3.1 engine. If it says
-`ergo_server` / `ergo_tp_follower` it is Amazon Ergo. If it says
+`ergo_server` / `ergo_tp_follower` it is Amazon Ergo. If it says `nc5f_server`
+or `nc5n_server` it is Mistral 5 Flash or Mistral 5 Nano. If it says
 `mimo26_server` it is MiMo. There is no GLM server. Historical Kimi K3 commands
 and results are retained only in the explicitly marked historical sections.
 
@@ -98,7 +100,9 @@ weighted-ReLU F32 reduction. At 8K the measured indexer path is 1.094 → 0.075 
 ## Runtime scope
 
 - x86-64 Linux and ROCm only;
-- tested on `gfx1151` with ROCm 7.2;
+- tested primarily on 128 GB / 192 GB `gfx1151` boxes with ROCm 7.2 (with a
+  secondary 32 GB / 24 GiB GTT native `gfx1103` handheld lane for `make nc5n`;
+  see [docs/handheld-gfx1103.md](docs/handheld-gfx1103.md));
 - the pinned official 96-shard Kimi K3.1 Pro checkpoint on the default lane, or
   the pinned `XiaomiMiMo/MiMo-V2.6-Flash-RL` checkpoint on the MiMo lane;
 - Q8 static residency with dynamically allocated context; current K3.1
@@ -536,14 +540,20 @@ MOONSHINE_RLENS_PREFETCH=r0_d1 MOONSHINE_RLENS_CALIB=./k3_rlens_r0.bin \
 
 On 192 GiB `gfx1151` (`1×` Gen4 NVMe, `VmSwap=0`), controlled live validations
 delivered:
-- **Kimi K3.1 Pro (`slots=54/L`):** **`+10.57%`** (`1.014×` reads, default
-  `τ=0.02`) and **`+13.28%`** (`1.046×` reads, opt `τ=0.00`) across 4 unseen
-  sessions under pure LRU (`21/21` 9-way exact; alongside `+9.98% / +12.95%`
-  over `512t` and `+9.82% / +11.69%` at `4.9K` context). Stacking opt-in
-  Per-Layer Decayed-LFU (`MOONSHINE_K3_CACHE_DLFU_HL=6`) adds `+4.36%` alone
-  (`0.948×` reads) and reaches **`+14.88%`** (`0.963×` **net** SSD reads vs LRU
-  `OFF`) at `τ=0.02` and **`+18.48%`** (`1.006×` net reads, up to `0.668 t/s`)
-  at `τ=0.00` across unseen Code & Prose (`0/48` tok diffs, `state5/w/l=OK`).
+- **Kimi K3.1 Pro (`slots=54/L` / `30/L` / Two-Node `EP=2`):** On `192 GiB`
+  (`54/L`, pure LRU), **`+10.57%`** (`1.014×`, default `τ=0.02`) and
+  **`+13.28%`** (`1.046×`, opt `τ=0.00`) across 4 unseen sessions (`21/21`
+  9-way exact; alongside `+9.98% / +12.95%` over `512t` and `+9.82% / +11.69%`
+  at `4.9K`). Stacking opt-in Per-Layer Decayed-LFU
+  (`MOONSHINE_K3_CACHE_DLFU_HL=6`) reaches **`+14.88%`** (`0.963×` **net** SSD
+  reads vs LRU `OFF`) / **`+18.48%`** (`1.006×`, up to `0.668 t/s`) on
+  `192 GiB` (`54/L`), and **`+16.88%`** (`0.529 t/s`, `0.941×` net reads) /
+  **`+19.69%`** (`0.541 t/s`, up to `0.560 t/s`, `0.965×` net reads) on
+  `128 GiB` (`30/L`). On **Two-Node `EP=2`** (`72/L` L1 + `6,611` L2 =
+  `216.3 GiB`, `2×` NVMe), Residual R-Lens filters the combined L1+L2 pool and
+  delivers **`+5.06%`** (`qd=1`, `1.011×`), **`+6.57%`** (`1.209 t/s`, `1.023×`,
+  `τ=0.02`), and **`+9.18%`** (`1.239 t/s`, peak `1.272 t/s`, `τ=0.00`; `+7.0% /
+  +9.4%` on prefill-warmed `moonshine-chat`, SHA-256 identical).
 - **Amazon Ergo 1.1T (`slots=58/L`, opt-in `MOONSHINE_ERGO_RLENS_MODE=r32` in
   `tools/ergo_server`):** **`+12.43%`** (`1.446 t/s`, `1.021×` reads, `τ=0.035`)
   and **`+16.45%`** (`1.498 t/s`, `1.069×` reads, `τ=0.00`, up to `1.535 t/s`)
@@ -721,6 +731,87 @@ passed, but no matched end-to-end speedup is claimed.
 The experimental KDA BLAS backend passed the same 8K retrieval and reduced total
 prefill 1,068.850 → 809.570 seconds. It remains opt-in pending numerical/state
 qualification; use `MOONSHINE_RETRIEVAL_BACKEND=kda-blas` to reproduce it.
+
+### Bit-exact K3.1 prefill scaling and two-node `EP=2` (decode + prefill)
+
+Layer-major prefill streams the unique expert union once per layer, so throughput
+scales strongly with prompt length as the bounded `<= 896`-expert/layer I/O cost
+amortizes across more tokens. With persistent-register 3-barrier KDA sequence
+scanning, strict-order Wave32 multi-wave MLA/DSA reductions, zero-allocation
+batched DSA attention across all regimes (`<768` causal sparse, `768..2,048`
+hybrid causal batch, `>2,048` strided-batched indexer + Wave32 0-barrier reduce
++ `DeviceSegmentedRadixSort` + constant-K gathered attention), async 8-slot
+`io_uring` + mapped CSR route indexing, and `K3_TP_VERSION=2` wave-batched `EP=2`
+prefill (`<= 8,192` tokens, `16,384`-row waves, `byte_row` wave balancing,
+concurrent USB4 receive overlap, `> 32`-row WMMA slice parity, and fail-closed
+cache-abort invalidation + link-desync recovery), live `gfx1151` sweeps
+(`Q8`, `VmSwap = 0 kB`, 100% `EXACT_5/5` across all 5 causal state digests and
+exact winning greedy BF16 logit bits) measure:
+
+| Prompt tokens | Unique/L | Sparky `1× 9100 PRO` (`30/L`, ctx 8K) | Gorgon `1× 990 PRO` (`72/L`, perf, ctx 8K) | Two-Node `EP=2` (`68/L` or `64/L` + `6,482–6,582` L2) |
+|---:|---:|---:|---:|---:|
+| `128` | `425.0` | `85.73s` (`1.49 t/s`) | `85.81s` (`1.49 t/s`) | `45.61s` (`2.81 t/s`, `1.88×` vs 1-node) |
+| `512` | `694.6` | `146.06s` (`3.51 t/s`) | `146.69s` (`3.49 t/s`) | `81.98s` (`6.25 t/s` natural prose) / `68.28s` (`7.50 t/s` synthetic) |
+| `2,048` | `828.6` | `195.20s` (`10.49 t/s`, `+12.5%`) | `198.01s` (`10.34 t/s`, `+13.3%`) | `123.91s` (`16.53 t/s` natural prose, `1.60×` vs 1-node) / `114.08s` (`17.95 t/s` synthetic) |
+| `4,096` | `866.2` | `234.60s` (`17.46 t/s`, `+18.9%`) | `240.27s` (`17.05 t/s`, `+19.7%`) | **`165.06s` (`24.82 t/s` natural 2×2 mean, `+2.40%` vs `169.02s` CTRL)** / `157.49s` (`26.01 t/s` synthetic) |
+| `8,192` | `884.7` (nat) | — | — | **`239.41s` (`34.22 t/s` natural 2×2 mean, `+7.81%`, `-18.70s` vs `258.11s` CTRL: `mla 63.46→51.66s` `-18.6%`, `stream 128.93→122.04s` `-5.3%`, `waves 413→324`, `interaction -0.09s`, `64/L`, ctx 10K)** / `238.29s` (`34.38 t/s` synthetic) |
+
+*Notes:* Natural-prose and synthetic token fixtures are kept separate above.
+Pre-wave-batching `EP=2` fell back to single-node `1× NVMe` above `512` tokens
+(so the `+80.1%` at 2K and `+71.1%` at 4K vs prior `EP=2` reflect restoring
+distributed `EP=2` execution above 512 tokens; vs optimized single-node Gorgon
+the two-node speedup is `1.60×` at 2K and `1.46×` at 4K). Prefill parity
+compares all 5 causal state digests and the winning greedy token/logit bits;
+decode parity in `k3_rlens_bench` additionally hashes the full `163,840`-element
+BF16 logit vector at every step (`l_cnt == n_tokens`). Build and run the 6-case
+live `EP=2` fault & recovery regression suite (including `pthread_create`
+`EAGAIN` synchronous fallback desync and success paths) via
+`make tests/test_k3_ep2_recovery`.
+
+#### Two-node `EP=2` real-prefill decode & parallel Rank-0 + Rank-1 Residual R-Lens
+
+With `K3_TP_CAP_R1_PREFETCH` and `K3_TP_CAP_STATS` enabled (`24`-byte zero-reply
+`K3_TP_CMD_MOE_PREFETCH` into a disjoint 2-bank `pf_ring` on Rank 1, exact
+per-arm follower delta snapshots via `K3_TP_CMD_STATS` with `0`-byte physical
+read reconciliation against `io_uring` CQE completions, `MOONSHINE_RLENS_R1_QD=1|2`,
+and Global DLFU half-life `MOONSHINE_EP_DLFU_HL=16`), live real-prefill `EP=2`
+decode on Gorgon (`68/L` = `6,256` L1) + Sparky (`6,582` L2, `128` decode
+tokens/request, `VmSwap = 0 kB`, 100% `EXACT PASS` across greedy tokens, all 5
+causal state digests, ordered route IDs, weights, and full `163,840` BF16 logit
+digests at all `128/128` steps) measures:
+
+- **10-request fresh balanced cold confirmation (`5` cyclic + `5` reverse orders across code, tools/JSON, prose, math, multilingual, and 1.6K-tok RFC; `1,280` dec tok/arm, `50/50` arms `EXACT PASS`):**
+  - `OFF`: `1.1392 t/s` (`mean 877.8 ms`, `p95 1050.8 ms`, `ttft 63.75s`, `req 176.11s`, `hit 71.83%`, `skew 1.25×`)
+  - `1+0 τ=0.02`: `1.1950 t/s` (`+4.90%`, `+5.244s` saved, `95% CI [+5.107, +5.380]`, `amp_self = 1.0132×`, `amp_vs_off = 1.0165×`, `max 1.0188×`, `10/10 <= 1.02×`, `skew 1.56×`)
+  - **`1+1 τ=0.03` (default strict `<= 1.02×` `EP=2` policy):** **`1.2070 t/s`** (**`+5.95%`**, `+6.308s` saved vs `OFF` `[+5.990, +6.627]`; **`+1.065s` over `1+0 τ=0.02`, `95% CI [+0.844, +1.285]`, 10/10 positive**; `amp_self = 1.0115×`, **`amp_vs_off = 1.0127×`**, **`max 1.0139×`**, **`10/10 <= 1.02×`**, `skew 1.37×`; ready at first check `r0: 43,031/43,032` [`1` wait], `r1: 18,612/18,618` [`6` waits, `0.01s` total])
+  - `2+0 τ=0.02`: `1.2126 t/s` (`+6.44%`, `+6.796s` saved, `amp_self = 1.0224×`, `amp_vs_off = 1.0281×`, `max 1.0331×`, `skew 1.75×`, `r0` waits `19,737`, extra admissions `+2,986`)
+  - **`1+1 τ=0.02` (equal-`QD=2` placement winner):** **`1.2254 t/s`** (**`+7.57%`**, `+7.903s` saved vs `OFF` `[+7.615, +8.191]`; **`+1.108s` over `2+0 τ=0.02`, `95% CI [+0.992, +1.223]`, 10/10 positive**; `amp_self = 1.0223×`, `amp_vs_off = 1.0236×`, `max 1.0263×`, `skew 1.38×`; ready at first check `r0: 52,125/52,126` [`1` wait], `r1: 25,820/25,828` [`8` waits, `0.01s` total]; extra admissions `+665`, `-78%` vs `2+0`)
+- **5-request retained-cache 5×5 Latin-square confirmation (`primer 0`, `25/25` arms `EXACT PASS`):** replicates cold results (`OFF`: `1.1359 t/s`; **`1+1 τ=0.03`**: **`1.2040 t/s`**, `+6.00%`, `amp_vs_off = 1.0129×`, `max 1.0141×`, `5/5 <= 1.02×`, **`+1.252s` `[+1.071, +1.433]` over `1+0 τ=0.02`**; **`1+1 τ=0.02`**: **`1.2225 t/s`**, `+7.63%`, `amp_vs_off = 1.0242×`, **`+1.224s` `[+0.974, +1.474]` over `2+0 τ=0.02`**).
+- **Long-context sparse-decode qualification (`2,048`-boundary crossing, linked Turn-2 stress continuations, unrelated `512`-tok natural primer, `4,096` linked, and `8,192` cold; `slots=64/L`, `ctx=10240`, `512` timed thinking-channel steps/turn, rotated arm orders, `18/18` arm-turns `EXACT PASS` across all 8 64-bit state/route/weight/logit digests, `0`-byte follower telemetry drift, `VmSwap = 0 kB`):**
+  - Pooled across all 6 turns (`3,072` timed tokens/arm across 4 sessions; averaging per session first gives `26.11s/turn` saved vs `OFF` and `5.38s/turn` vs `1+0 τ=0.02`, `-4.50%` prefill+decode wall time, `-3.09%` at `8K`): `OFF` `1.1008 t/s` (`2,790.69s`, `skew 1.23×`) vs **`1+1 τ=0.03` `1.1672 t/s` (`+6.03%`**, `+158.76s` decode saved, `dp95 = -88.7 ms` [`-98.8` to `-74.3 ms`], **`amp_vs_off = 1.0152×`**, **`max 1.0164×`**, **`6/6 <= 1.02×`**, `skew 1.34×`, `r0` `90.5%` / `100.0%` rdy1, `r1` `88.2%` / `99.92%` rdy1, `0.070s` total `r1` wait).
+  - By contrast, the former Rank-0-only strict reference (`1+0 τ=0.02`) reached `+4.73%` (`1.1528 t/s`) and **breached `1.02×` on `6/6` long-context turns (passed `0/6`)** (`1.0201×–1.0248×`, pooled `1.0217×`).
+- **Paired real chat-session qualification (`tools/k3_chat_qual` via `k3_chat_session`, 3 independent 2-turn scenarios = 6 turns, alternating arm order, `slots=64/L`, `ctx=10240`, `VmSwap = 0 kB`, `0`-byte follower drift):** covers thinking-disabled visible answers (`end_of_message`), thinking-enabled natural completion through `</think><response>` (`end_of_message`), and deliberate length-limited thinking (`finish=length`, `13`-token forced XTML closing trailer, empty visible response recorded explicitly) with canonical Turn-2 `reuse_prefix` verification (`canon=1`, exact `100%` retained-token reuse on all 3 Turn-2 follow-ups).
+  - Instrumented parity (`--mode parity`, `12/12` arm-turns): **6/6 `EXACT PASS`** (identical retained tokens, text, finish reason, trailers, 5 state digests, ordered route/weight/logit hashes), **`6/6 <= 1.02×`** (`1.0127×–1.0143×`).
+  - Separate uninstrumented serving timing (`--mode timing`, no per-step logit copy/hash or state digest; `759` generated + forced trailer tokens/arm): **`1.1756 t/s` vs `1.1023 t/s` (`+6.65%` decode, `+42.91s` saved; `-4.71%` total wall time, `+42.00s` saved)**, cutting time to first visible answer by **`-2.18s` to `-5.83s`** across all 3 thinking turns.
+  - **Live 4-phase capability-loss reconnect (`--mode cap_loss`, follower `--r1-prefetch-pattern 1010`, `MOONSHINE_RLENS_PREFETCH` unset after startup):** verified `capable (1+1 τ=0.03) → incapable (OFF) → restored capable (1+1 τ=0.03, identical 7,192/7,855 R0 & 3,327/3,725 R1 counts) → incapable (OFF)`, preserving saved requested mode `"r0_d1"` across all 4 phases with exact parity (`state5=1`, `0 B` drift, `1.0132×`, `swap=0kB`).
+- **Completed long-context (`4K` & `8K`) 3-arm chat comparison (`--mode long_chat`, 6 completely disjoint natural technical documents — 3 at `4,096` tok, 3 at `8,192` tok — rotating through all 6 permutations of `{OFF, 1+1_r0first, 1+1_r1first}`, `36/36` arm-turns `EXACT PASS` across all 8 64-bit digests, `36/36 <= 1.02×`, `100%` Turn-2 `reuse_prefix` on `18/18` follow-ups, `0 B` drift, `VmSwap = 0 kB`; `11/12` natural `end_of_message`, `1/12` `s3` T1 `length` `trail=3` with `1,569 B` visible):**
+  - Pooled across all 6 disjoint sessions (`3,345` generated + forced trailer tokens/arm):
+    - `OFF`: `1.0739 t/s` (`4,474.00s` total elapsed, `skew 1.22×`).
+    - **`1+1 τ=0.03` (R0-first, default):** **`1.1420 t/s` (`+6.34%` decode, `+185.61s`; `-4.10%` total elapsed, `+183.39s` saved; `amp=1.0151×`, `max 1.0165×`, `12/12 <= 1.02×`, `r0=1.0558×`, `r1=0.9654×`, `skew 1.33×`)** — faster on pure decode on **6/6** sessions (`+0.928s/session`, `95% CI [+0.174, +1.682]`).
+    - **`1+1 τ=0.03` (`MOONSHINE_RLENS_R1_FIRST=1`, read-balance option):** **`1.1398 t/s` (`+6.13%` decode, `+180.04s`; `-4.06%` total elapsed, `+181.76s` saved; `amp=1.0110×`, `max 1.0138×`, `12/12 <= 1.02×`, `r0=0.9672×`, `r1=1.0643×`, `skew 1.11×`, `-2,870` fewer cache admissions than `OFF`)** — **faster on Turn-2 retained-cache prefill on 6/6 sessions (`-0.657s/session`, `95% CI [-0.717, -0.598]`)** and slightly faster start-to-first-visible (`+53.25s` vs `+50.91s`), leaving total elapsed time statistically tied (`+0.271s/session`, `95% CI [-0.524, +1.066]`, `3/6` each). A 50/50 session mix averages `1.0130×` combined (`1.0115×` R0, `1.0149×` R1).
+- **Clean `τ=0.03` placement isolation (`1,920@45k`, `512` tok, fixed `slots=64/L`, `dlfu=16`, 128-step cumulative deltas, `6/6 EXACT PASS`):** holding `τ=0.03` and `QD=2` constant (`amp_self = 1.0125×` across all three), `2+0` breaches `1.02×` (`1.0225×`, `+2,444` admissions, `6,401` R0 waits, `+5.12%`), **`1+1` (R0-first, default)** delivers `+6.16%` (`1.0150×`, `+610` admissions, `1.32×` skew), and **`1+1` (`r1first=1`)** cuts Rank-0 reads below `OFF` (`0.9693×`), drops skew to `1.10×`, and reduces admissions below `OFF` (`-323` admits, `1.0111×`, `+6.00%`). Across all **40** short, long-context, real-chat, placement-isolation, and 4K/8K completed-chat cases, **`1+1 τ=0.03` (R0-first) passes `40/40 <= 1.02×`** (worst `1.0165×`; `R1-first` passes `13/13`, worst `1.0138×`).
+- **Opt-in higher-traffic 3-prompt screen (`prompts 1,2,3`, `hl=16.0`):** `2+2 τ=0.02` reaches `1.2554 t/s` (`+9.14%`, `amp_vs_off = 1.0329×`), and opt-in peak `2+2 τ=0.00` reaches `1.3447 t/s` pooled (`+16.90%`, peak `1.4053 t/s` on Go WAL, `amp_vs_off = 1.3049×`).
+
+Runtime tuning knobs (all default-safe and bit-exact): `MOONSHINE_DSA_BATCH=1|0`
+(default `1`), `MOONSHINE_EP_SPLIT_MODE=byte_row|legacy` (default `byte_row`),
+`MOONSHINE_EP_DLFU_HL=<float>` (default `16.0`), and `MOONSHINE_RLENS_PREFETCH=r0_d1`
+(auto-selects `qd=1, r1_qd=1, tau=0.03, fire=1` when `EP=2` negotiates
+`K3_TP_CAP_R1_PREFETCH`; for automatic fail-safe `OFF` on unsupported peers or
+capability-loss reconnect, leave `MOONSHINE_RLENS_QD` and `MOONSHINE_RLENS_R1_QD`
+unset and supply `MOONSHINE_RLENS_CALIB=<path>`, checking `[k3-rlens] effective:`
+startup/reconnect logs; override with `MOONSHINE_RLENS_QD`,
+`MOONSHINE_RLENS_R1_QD`, `MOONSHINE_RLENS_TAU`, `MOONSHINE_RLENS_TAU_KDA`,
+`MOONSHINE_RLENS_TAU_DSA`, and `MOONSHINE_RLENS_R1_FIRST=1`).
 
 ## Remaining qualification gates
 

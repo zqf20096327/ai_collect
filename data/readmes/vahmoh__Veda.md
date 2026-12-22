@@ -128,17 +128,21 @@ cargo automation models      # once, some minutes (optional): the engine that ru
 cargo automation run         # build Veda and boot it in QEMU
 ```
 
-Add a [Deepgram](https://deepgram.com) API key in **Settings → Agent**, then
-say **"Hey Veda"**, click the ring on the taskbar or press **Super+Space**.
-Try *"Play Neon Horizon"*, *"Show me the lighthouse photo, full screen"* or
-*"Delete the City Lights photo"* (it asks you first). Press **Super+A** for
-Agentic Mode, and just start typing or talking.
+The agent thinks, listens and speaks on the computer itself. Fetch a
+language model in **Settings → Language models** (Veda suggests the one
+that suits the computer), then press **Super+A** for Agentic Mode and
+write to it. For a conversation by voice, fetch the voice and the
+listener on the same page, then say **"Hey Veda"**, click the ring on the taskbar or press
+**Super+Space**. Try *"Play Neon Horizon"*, *"Show me the lighthouse
+photo, full screen"* or *"Delete the City Lights photo"* (it asks you
+first).
 
-**Without Deepgram:** the agent can think with a language model that runs
-on the computer itself. Fetch one in **Settings → Language models** (Veda
-suggests the one that suits the computer), choose **Use**, and write to
-the agent in Agentic Mode. It answers in writing and neither listens nor
-speaks; see [Language models](documentation/MODELS.md).
+**With a service's model:** the agent can think with a model of
+Anthropic's or OpenAI's instead, with your own key for it, in
+**Settings → Agent**. Only the conversation's words go to the service:
+what you say is still heard, and what the agent says still spoken, on
+the computer. See [The agent](documentation/AGENT.md) and
+[Language models](documentation/MODELS.md).
 
 **On a PC:** `cargo automation iso` writes a live system for a USB stick.
 Start it in UEFI mode, with VT-x and VT-d on and Secure Boot off, and choose
@@ -231,8 +235,9 @@ cargo automation test --ui   # plus the GUI and agent scripts
 
 The scripts click through the desktop and the applications, and break
 things on purpose (Linux's drivers crash, a cable is pulled, services are
-killed) to check that Veda recovers by itself. The agent's scripts talk to
-a stand-in for Deepgram, so they are offline, deterministic and free.
+killed) to check that Veda recovers by itself. In the agent's scripts the
+script plays the language model, so they are offline, deterministic and
+free.
 
 ## Documentation
 
@@ -245,7 +250,7 @@ a stand-in for Deepgram, so they are offline, deterministic and free.
 | [Installing Veda](documentation/INSTALLING.md) | Installing on a disk, alone or beside Windows and Linux: starting the computer afterwards, GRUB, what is on the disk, how a disk is written safely, and the limits |
 | [The driver VM](documentation/DRIVERVM.md) | The hypervisor, the IOMMU and Linux's drivers |
 | [NVIDIA's cards and CUDA](documentation/NVIDIA.md) | NVIDIA's driver in a virtual machine of its own, fetching it, and running programs on a card; what works and what is still to come |
-| [Language models](documentation/MODELS.md) | Models that run on this computer: which suit it, fetching and keeping them, the engine on the processors and on NVIDIA's cards, and the agent in writing |
+| [Language models](documentation/MODELS.md) | Models that run on this computer: which suit it, fetching and keeping them, the engine on the processors and on NVIDIA's cards, the agent in writing, and the computer's own voice and listener |
 | [Networking](documentation/NETWORKING.md) | The network and Wi-Fi services, the firewall and TLS |
 | [Bluetooth](documentation/BLUETOOTH.md) | The Bluetooth service, pairing, headphones' audio, and Linux's drivers below them |
 | [The web browser](documentation/BROWSER.md) | The browser, WebKit's port to Veda, and how pages are drawn |

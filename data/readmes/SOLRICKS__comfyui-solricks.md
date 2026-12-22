@@ -23,28 +23,13 @@ Search for **SOLRICKS** in ComfyUI Manager, or clone this repository into `Comfy
 
 `Load Diffusion Model → LoRA → GPU Optimizer → Sampler`
 
-Model-aware GPU inference optimization with adaptive computation, kernel fusion, and intelligent memory management.
+Model-aware GPU inference optimization with adaptive computation, Triton kernels, and VRAM-aware memory management.
 
-- **Kernel Fusion & Dispatch** — Architecture-specific Triton kernels and adaptive execution.
-- **Adaptive Computation** — Residual reuse, attention optimization, and experimental GEMM autotuning.
-- **Memory Management** — VRAM-aware prefetching and native ComfyUI offloading.
-- **Runtime Optimization** — Persistent autotuning, profiling, automatic model detection, and native fallback.
-
-**Supported architectures:** MiniMax H3, WAN 2.1/2.2, LTX-Video, HunyuanVideo, NVIDIA Cosmos Predict2, FLUX, Krea 2, Z-Image, Qwen-Image, Ideogram 4.0, SD3/3.5, SDXL, and SD 1.5.
+**Modes:** Fast (default), Optimize, Monitor.
 
 **Performance:** Up to 32.6% lower sampling wall time in MiniMax H3 warm-run testing.
 
 Supports NVIDIA CUDA, with limited AMD ROCm functionality. Performance varies by hardware and workload.
-
-### Modes
-
-| Mode | Description |
-| --- | --- |
-| **Fast (default)** | Adaptive computational reuse. May change generation results. |
-| **Optimize** | Optimization without approximate residual reuse. |
-| **Monitor** | Runtime diagnostics and GPU telemetry. |
-
-**Attention:** Preserve (default) retains the existing backend. Adaptive dense validates numerical accuracy and performance. Explicit modes bypass numerical probes.
 
 **Nightly:** v0.6.0 · **Stable:** v0.5.0
 
@@ -167,14 +152,12 @@ Adaptive surface tracking, print reconstruction, and occlusion protection.
 
 `VAE Decode → Shot Repair → Video Combine`
 
-Detect and repair facial identity drift in AI-generated videos. Compatible with T2V and I2V workflows across video models.
+Automatic detection and repair of facial identity drift in AI-generated videos.
 
-- **Auto Repair** (default) repairs confirmed 1–4 frame defects using optical flow.
-- **Scan** reports facial identity inconsistencies and passes through the original frames.
+- **Auto Repair** — Optical flow repair of confirmed 1–4 frame defects.
+- **Scan** — Identity analysis without modifying frames.
 
-Existing workflows that use the original five-mode node can still load it as **Shot Repair (Legacy V3)**.
-
-YuNet and SFace models are automatically downloaded and verified on first use. Subsequent runs work offline.
+YuNet and SFace models are downloaded automatically on first use.
 
 ---
 

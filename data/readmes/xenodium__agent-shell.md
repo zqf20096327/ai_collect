@@ -1536,7 +1536,9 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-reset-logs                                  | Reset all log buffers.                                                         |
 |                                                       | agent-shell-restart                                     | Clear conversation by restarting the agent shell in the same project.          |
 |                                                       | agent-shell-restore-all-sessions                        | Restore the sessions of shells open when Emacs last exited.                    |
+|                                                       | agent-shell-restore-sessions                            | Restore the sessions saved in FILE by `agent-shell-save-sessions'.             |
 |                                                       | agent-shell-resume-session                              | Resume an existing agent session by SESSION-ID.                                |
+|                                                       | agent-shell-save-sessions                               | Save the restorable sessions of all shells to FILE.                            |
 |                                                       | agent-shell-save-traffic                                | Save agent shell traffic to a .traffic file and reveal it in `dired'.          |
 |                                                       | agent-shell-send-clipboard-image                        | Paste clipboard image and insert it into `agent-shell'.                        |
 |                                                       | agent-shell-send-clipboard-image-to                     | Like `agent-shell-send-clipboard-image' but prompt for which shell to use.     |
@@ -1549,6 +1551,4 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-send-region-to                              | Like `agent-shell-send-region' but prompt for which shell to use.              |
 |                                                       | agent-shell-send-screenshot                             | Capture a screenshot and insert it into `agent-shell'.                         |
 |                                                       | agent-shell-send-screenshot-to                          | Like `agent-shell-send-screenshot' but prompt for which shell to use.          |
-| C-c C-s                                               | agent-shell-set-session-config-option                   | Set a session config option.                                                   |
-| C-c RET                                               | agent-shell-set-session-mode                            | Set session mode (if any available).                                           |
-| C-c C-v                                               | agent-shell-set-session-model                           | Set session model.                                                   
+| C-c C-s                                               | agent-shell-set-session-config-option                   | Set a session config option.                                         

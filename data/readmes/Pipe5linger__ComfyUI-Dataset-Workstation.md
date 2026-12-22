@@ -9,6 +9,19 @@ A cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier
 
 ---
 
+> ### 🔞 Looking for the Optional Adult Pack? (18+)
+> The public repo is **SFW-by-default**, so the mature/boudoir vaults are **not on GitHub**. They ship as a separate drop-in pack hosted on **[civitai.red → Adult Content Pack](https://civitai.red/models/3075130)**.
+>
+> **Install in 3 steps**
+> 1. **Download & extract** `ComfyUI-Dataset-Workstation-Adult-Pack-v*.zip` from the listing above into this repo's root folder, so `data/packs/adult/manifest.json` exists.
+> 2. **Enable it:** copy `.env.example` to `.env` (if you haven't) and set `ZIT_ENABLE_ADULT_PACK=1`.
+> 3. **Restart** ComfyUI and the `:8886` Curation Studio.
+>
+> **What it unlocks:** 540 boudoir/implied-nude cosplay scenes (9 universes), the 10th *Velvet Bondage, Fishnets & Ill Repose* cosplay universe (90 scenes), 350 Tier-2 anatomy/boudoir poses, 150 legacy Tier-5 poses, and the boudoir wardrobe vaults (11 JSON files total).
+> **Not working?** Make sure `data/packs/adult/manifest.json` exists and the flag is `1`, then restart. Packagers can validate with `python scripts/export_adult_pack.py --verify`. Details: [SFW-by-Default Core & Optional Adult Pack](#sfw-by-default-core--optional-adult-pack).
+
+---
+
 ## Visual Showcase
 
 ![Phase 2 Gold Master Showcase Grid](docs/assets/hero_phase2_showcase_grid.png)
@@ -94,7 +107,7 @@ All **10 public GUI workflows** are graph-validated, free of hardcoded local pat
 Public installations ship **SFW-by-default** (`ZIT_ENABLE_ADULT_PACK=0`) via `zit_content_packs.py` so every ComfyUI node dropdown (`COMBO` schema) and saved workflow loads cleanly out of the box without explicit prompts or boudoir pools:
 
 - **Default (`ZIT_ENABLE_ADULT_PACK=0`)**: `ZITMatrixSequencerNode`, `zit_data.py`, and `zit_nodes.py` restrict Tier 2, Tier 5, wardrobe pools, and Cosplay spice filters to SFW editorial/athletic entries. Selecting legacy NSFW options falls back safely without `KeyError` or broken node schemas.
-- **Enable Optional Adult Pack (`ZIT_ENABLE_ADULT_PACK=1`)**: Extract the companion pack files into `data/packs/adult/` and set `ZIT_ENABLE_ADULT_PACK=1` in your `.env` file, then restart ComfyUI / the Curation Studio.
+- **Enable Optional Adult Pack (`ZIT_ENABLE_ADULT_PACK=1`)**: Download the companion pack from the mature-content listing on [civitai.red](https://civitai.red/models/3075130) (it is intentionally not hosted on GitHub), extract the pack files into `data/packs/adult/` and set `ZIT_ENABLE_ADULT_PACK=1` in your `.env` file, then restart ComfyUI / the Curation Studio.
 - **Maintainer Packaging**: Validate and bundle the companion pack cleanly with:
   ```bash
   python scripts/export_adult_pack.py --verify

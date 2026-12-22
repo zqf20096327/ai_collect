@@ -12,7 +12,8 @@ engine on first start. The workspace files are the source of truth: JobPilot rea
 `/apply` run from a terminal inside `workspace/` work on the same data.
 
 **Contents:** [Overview](#overview) · [Quick tour](#quick-tour) · [How it fits together](#how-it-fits-together) ·
-[Run](#run) · [Data](#data) · [What it does](#what-it-does) · [Safety notes](#safety-notes)
+[Run](#run) · [Data](#data) · [What it does](#what-it-does) · [Safety notes](#safety-notes) ·
+[License](#license) · [Acknowledgements](#acknowledgements)
 
 ## Overview
 
@@ -39,13 +40,41 @@ The landing page: how many postings are new or ranked, the tracker funnel (draft
 the best-ranked open postings, what closes in the next 7 days, and open postings per portal. Every card links to the page
 where you act on it.
 
+### Assistant
+
+A chat that sees your open jobs, tracker and search profiles and does what you ask: *"discard the Beta posting"*,
+*"move Acme to interview"*, *"prepare the interview for the ML role"*, *"run my search profiles"*, *"open the application
+for the best-ranked job"*. Every action it runs is listed under its reply, with a link or live progress. It can open an
+application form for review but never submits one. It can also record what you tell it about yourself (new skills, a
+certification, an achievement at a company) in your profile as small, validated edits; the previous version is kept and the
+CV is only regenerated when you ask. Pick its AI in **AI settings** (task "Chat assistant").
+
+### Tutor
+
+A growth plan built from your profile and from what the postings you ranked asked for (the strengths and gaps the ranking
+found, counted so repeated gaps stand out). It lists what to learn (technologies, patterns and practices, each with a
+learning path, ways to get real experience and resources) and portfolio projects that would close those gaps, with
+milestones and the CV bullet each would earn. Mark every item *To do*, *In progress* or *Done*; the progress survives a
+rebuild of the plan. A chat below answers follow-ups with the plan in view. It never edits your profile: when you have
+really gained a skill, add it through the Assistant. Pick its AI in **AI settings** (task "Tutor").
+
+### Ask AI on any text
+
+Select a sentence anywhere in the app (an audit finding, a ranking gap, a posting requirement) and press **Ask AI**. A
+panel opens with the quote and a chat: ask what it means, how to fix it, or tell it to write what it asks for (*"generate a
+README that meets this"*). The AI sees the selection, the part of the page around it and your profile, never invents facts
+about you, and leaves placeholders where something is missing. Answers are Markdown with a **Copy** button; the
+conversation lives in the browser and changes nothing in the app. It uses the AI of the task "Chat assistant".
+
 ### Jobs
 
 <img src="docs/screenshots/jobs.png" alt="Jobs: filterable list of postings with score and portal" width="900">
 
 All postings found so far (`seen_jobs.json`). Filter by status, search profile, portal or minimum score; select several to
-**rank with AI** or **discard** in bulk. **Add by link** adds a posting you found yourself from its URL (see
-[Adding a posting by link](#adding-a-posting-by-link)). From a posting you can open `/apply`, the fit analysis, or assisted applying.
+**rank with AI** or **discard** in bulk. Each row has an **Apply** button that opens the application form straight away,
+and **Manage** opens the posting to set its pipeline status, add a note, prepare the interview or draft the CV and cover
+letter (a tracker row is created for it when it has none). **+ Add** adds a posting you found yourself, **by link** (its URL) or **by text** (the
+posting pasted, for pages that cannot be read); see [Adding a posting](#adding-a-posting). From a posting you can open `/apply`, the fit analysis, or assisted applying.
 
 ### Search profiles
 
@@ -73,6 +102,15 @@ Two ways to apply:
   shows a screenshot plus a table with the source of every value. You review and press **Enviar ahora**.
 - **Autopilot**: applies to your best-ranked postings on a schedule, within daily limits, using the cheapest
   engine that works (see [Browser agent and autopilot](#browser-agent-and-autopilot)).
+
+### Interview
+
+Interview preparation as a conversation. **Prepare interview** (from a job or a Pipeline card) opens a chat whose first
+answer is the `/interview` prep pack (what to decide, your 30-second pitch, gaps, questions to ask); you then reply in
+the same session to run a mock interview, ask for the likely technical questions or write up your STAR stories. Only the
+agent's answers are shown, with a one-line "what it is doing now" instead of its tool log (the full log stays in Agents).
+Follow-ups continue the same Claude Code session; agents that cannot resume get the transcript instead. The prep notes
+are still saved under `documents/applications/`.
 
 ### Portals
 
@@ -110,7 +148,7 @@ bar), the LinkedIn, GitHub and portfolio optimizers, the vacancy analyzer and th
 flowchart LR
     subgraph Find
         P["Search profiles<br/>(queries, schedule)"] --> S["Scrape<br/>portal CLIs + sources<br/>(no tokens)"]
-        L["Add by link"] --> N
+        L["Add by link or text"] --> N
         S --> D["Dedup against<br/>seen_jobs + tracker"] --> N["Jobs<br/>status: new"]
     end
     subgraph Filter
@@ -255,21 +293,42 @@ There are two kinds of AI work:
   - Claude Code runs the slash command natively.
   - The other agents are told to follow the command file, as `AGENTS.md` describes.
 
-### Adding a posting by link
+### Adding a posting
 
-Jobs → "Add by link" (or `/jobs?url=<link>`, handy as a bookmarklet):
+Jobs → **+ Add** → "Add by link" (or `/jobs?url=<link>`, handy as a bookmarklet) or "Add by text":
 
-1. Title, company, location, publication date and deadline come from the page's schema.org `JobPosting`, which most
-   job sites and every major ATS publish; else from the page title; else the cheap `rank_triage` model reads the posting.
+1. The posting is read in order: the ATS's public API for that posting (Greenhouse, Lever, Ashby, Workable,
+   SmartRecruiters and Workday, so JavaScript-only Workday pages read too); else the page's schema.org `JobPosting`
+   (most job sites publish one) and its main text without menus and footers; else the portal CLI's `detail`; else a
+   headless render on your `BROWSER_CHANNEL` browser for pages drawn by JavaScript or behind a bot check
+   (`INTAKE_RENDER=false` turns it off); else `tools/fetch_page.py`. robots.txt is honored. The cheap `rank_triage`
+   model then fills whatever is still missing from the text. Besides title, company, location, publication date and
+   deadline, it keeps the salary, work mode (remote, hybrid, on-site) and contract type when the posting states them,
+   and saves the text it read as the posting's `posting_file`. Tracking parameters (`utm_*`, `gclid`, `trk`…) are
+   dropped from the link, so the same posting shared twice is recognized.
    Anything typed in the form wins. Pages behind a sign-in or a bot check can be added with their text pasted: it is
    saved to `documents/postings/<Company> - <Title>.txt` (the engine's drop folder) and linked from the posting as
    `posting_file`, so ranking, the fit analysis, assisted applying and `/apply` (which receives the text instead of
    the URL) read it instead of failing on the page again. Pasting text for a posting already added attaches it.
+   **Add by text** needs only the pasted posting: the AI reads the role, company, location and dates from it (typed
+   values win), and the link is optional. A posting with no link gets a placeholder URL
+   (`https://jobpilot.local/posting/<slug>-<hash>`), because `scrape_state.py` identifies entries by URL; it shows as
+   "from text", with no Open or Apply button, since there is no form to open. When a link fails, the form offers to
+   switch to "by text" and keeps the link.
 2. `tools/scrape_state.py` dedups and stores it like a scraped posting (`fit: high`, the matching portal when there is
    one, so `/rank` can use its CLI). A posting already in the tracker as applied is refused; one already seen is opened.
-3. It is ranked right away (optional), with the pasted text when the page cannot be fetched.
+3. It is ranked right away (optional), with the text read or pasted, so the page is not fetched again.
 4. Then the flow you chose: open the posting, analyze the fit and tailor the CV (My profile → Vacancies, started
    automatically), prepare the application with `/apply`, or start assisted applying.
+
+### Suggested search profiles
+
+Search profiles → **Suggest with AI** plans the search from your profile and from how your searches performed: the
+saved profiles with what they found and how it ranked, the titles that ranked high or low, the applications that
+reached an interview, and the installed portals and sources. It proposes new profiles (queries in each language of the
+market, title keywords for a strong match, titles to skip, location, portals) and tweaks to the existing ones, each with
+the evidence behind it. Nothing changes until you click **Add profile** (or **Review first**) or **Apply**; the plan is
+kept in `backend/data/search_profile_suggestions.json`. It uses the `profile_audit` AI route.
 
 ### How a saved search runs (no tokens)
 
@@ -277,9 +336,32 @@ Jobs → "Add by link" (or `/jobs?url=<link>`, handy as a bookmarklet):
    It passes only the flags the portal's `SKILL.md` documents.
 2. It drops postings older than the window, even when a portal has no recency flag.
 3. It deduplicates with `tools/scrape_state.py candidates`, against `seen_jobs.json` and the tracker.
-4. It applies the profile's exclusions and a title-level fit (high/medium/low), then stores the
-   postings with `tools/scrape_state.py store`.
-5. With autorank on, it triages the new postings with the `rank_triage` AI.
+4. It applies the profile's exclusions, its location and "remote only", and the fit, then stores the postings with
+   `tools/scrape_state.py store`. Postings filtered out are stored as `skipped` with their `skip_reason`, so the next
+   run does not offer them again.
+5. With autorank on, it triages the new postings with the `rank_triage` AI, and discards those scoring below the
+   profile's minimum score (0 keeps them all).
+
+**Fit filter.** A job board answers a ".NET" query with anything that mentions it. The profile's queries and title
+keywords say which stacks (".NET", with C#, ASP.NET… as the same stack) and roles (backend, software developer…) it
+targets, and each posting's title is read the same way:
+- **good fit**: the title names the profile's stack, or one of its specific title keywords;
+- **moderate fit**: the title names a targeted role but no stack ("Software Engineer II"); when the portal returns the
+  description or skills, they settle it (they name the profile's stack: good; only other stacks: discarded);
+- **discarded**: the title names only another stack ("Backend Developer (Ruby on Rails)"), a different kind of job
+  ("Data Engineer", "QA Engineer (.NET)", "Engineering Manager"), or nothing the profile asks for.
+Seniority words ("Senior", "Pleno") never count towards a good fit. Moderate fits show a badge in Jobs.
+**Re-check results** applies the fit, the location and the minimum score to the open postings a profile found
+earlier (never to those already in the tracker).
+
+**Location filter.** The profile's location is a list of countries, regions (LATAM, Europe, North America,
+Worldwide…) or cities, read as a hierarchy (city → state → country → region). A posting is kept when its place is
+inside one of them ("São Paulo, Brazil" for "LATAM"), or when it is remote or hires across a region that contains the
+profile's area ("LATAM remote" or "Worldwide" for "Argentina"). "London (remote)" is discarded for "LATAM": the place
+is named and it is elsewhere. Portals' structured data (getonbrd's eligible countries, freehire's regions) settles what
+the text does not. A location that names no known place ("Remote", an unknown town) is kept: only a confident mismatch
+drops a posting. "Remote only" also discards postings marked hybrid or on-site. The profile form shows what the filter
+understands of the location.
 
 ### How AI triage works (`/rank` Step 2, without an agent)
 
@@ -472,7 +554,9 @@ Gupy and similar sites once, in that window.
   take JobPilot's lock, so avoid running the same workflow in both places at once.
 - Headless Claude Code runs use `CLAUDE_PERMISSION_MODE` (default `acceptEdits`) and the workspace's
   `.claude/settings.json` allowlist, passed as `--allowedTools` (Claude Code ignores a project's allowlist until the
-  folder is trusted interactively, which a headless run never is).
+  folder is trusted interactively, which a headless run never is). It also allows `WebSearch` and `WebFetch`, since
+  nobody can approve them in a headless run and /interview and /apply need them to verify company facts; set
+  `CLAUDE_ALLOW_WEB=false` to keep web access off.
 - JobPilot never pushes anything. `workspace/` and exported `.zip` packages hold personal data
   (CV, contact details, applications): they are git-ignored, so share them only on purpose.
 
@@ -495,3 +579,16 @@ Ideas under consideration, not commitments:
 - **MCP integrations**: expose JobPilot as an MCP server and connect external services (email, calendar, job boards, document storage) through MCPs.
 - **Performance**: faster scraping, ranking and page loads, with more caching and less repeated work.
 - **Token usage**: smaller prompts, caching of intermediate results, cheaper models for triage and routing, and usage reporting per workflow.
+
+## License
+
+JobPilot is released under the [MIT License](LICENSE). The `engine/` folder keeps its own MIT license
+([engine/LICENSE](engine/LICENSE), © Mads Lorentzen).
+
+## Acknowledgements
+
+JobPilot is based on [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) by Mads Lorentzen and its
+contributors: the portal CLIs, the agent workflows (`/scrape`, `/rank`, `/apply`, `/interview`…), the dedup and ranking
+tools and the CV and cover-letter templates in `engine/` come from that project, and JobPilot's web cockpit is built on
+top of them. Thank you for open-sourcing it. See [engine/ENGINE.md](engine/ENGINE.md) for the exact upstream commit and
+what changed.

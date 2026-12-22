@@ -9,6 +9,15 @@
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-22c55e">
 </p>
 
+## Mistral 5 and Muse Glimmer 1.5 on an RX 6900 XT
+
+Three new Vulkan backends in one launcher: **61.19 tok/s** for Mistral 5
+Nano, **4.66 tok/s** for Mistral 5 Flash and **142.23 tok/s** for Muse
+Glimmer 1.5. These are mixed-workload decode rates, not prefill rates.
+All nine generated sequences matched the retained builds token for token.
+[See the benchmark](#mistral-5-and-muse--rx-6900-xt-16gb) or
+[run a model](#mistral-5-and-muse-glimmer).
+
 ## Qwen4: 58.04 tok/s on an RX 6900 XT
 
 **Qwen4-35B-A3B now has an isolated native Vulkan backend**, with Q4, Q8,
@@ -38,7 +47,7 @@ in the deeper paired study. See [Measured performance](#measured-performance)
 for the formats, memory settings, methodology, and research-only profiles.
 
 XTLLM (eXpert-Tier LLM) is an experimental, text-only Vulkan inference engine for
-running very large mixture-of-experts models on consumer AMD GPUs. It keeps a
+running large mixture-of-experts and dense models on consumer AMD GPUs. For MoE it keeps a
 model-specific working set in VRAM, a budgeted expert tier in system RAM, and
 the cold remainder on NVMe—while long-context K/V state lives in explicitly
 accounted host memory.
@@ -47,8 +56,8 @@ It preserves the proven short-context backends and adds bounded long-context
 execution for Qwen3.5, DeepSeek V4, Qwen3.6, and Nemotron 3 Nano. The unified
 launcher also ships the retained model-specific Vulkan paths for Qwen3.8 Flash
 Next, Qwen4-35B-A3B, Qwen3-Coder-Next, and LongCat Flash Lite Sparse, including their
-validated `reference`, `full`, and research-only `fast` profiles. Model
-weights are **not** included.
+validated profiles. Mistral 5 Nano, Mistral 5 Flash and Muse Glimmer 1.5 have
+separate text backends. Model weights are **not** included.
 
 > **Status:** Windows/RDNA2 research preview. Greedy text generation is working.
 > The source is intentionally shape-specialized and is not a general model loader.
@@ -71,8 +80,8 @@ treats the hierarchy as the design:
 
 ## GPU compatibility
 
-The RX 6700 XT and RX 6900 XT configurations are hardware-validated (Qwen4
-on the 6900 XT; other model results remain from the 6700 XT). The other
+The RX 6700 XT and RX 6900 XT configurations are hardware-validated (Qwen4,
+Mistral 5 and Muse Glimmer on the 6900 XT; other results on the 6700 XT). The other
 families below are **expected-compatible pending real validation** because they
 provide the required AMD Vulkan feature set; this is not a claim that every
 model or cache profile fits every card's VRAM.
@@ -96,6 +105,9 @@ AMD, Radeon, and RDNA are trademarks of Advanced Micro Devices, Inc.
 
 | Model | Text parameters | Active/token | Routed experts | Runtime precision | Converted size |
 |---|---:|---:|---:|---|---:|
+| Mistral 5 Nano (NemoChonk Preview) | ~95B | ~7B | 10 / 512 + shared | Native MXFP4 experts, Q8/BF16 projections, native MTP | ~51.9 GiB |
+| Mistral 5 Flash (NemoChonk Preview) | ~422B | ~24B | 10 / 512 + shared | Native MXFP4 experts, mixed Q4/Q8/BF16 projections | ~212.5 GiB |
+| Muse Glimmer 1.5 | ~30B | Dense | — | Official packed INT4 text weights + DFlash-2 assistant with Q8 projections | ~14.9 GiB |
 | Qwen4-35B-A3B-FP8 | 35.04B backbone + 20.48B PLE lookup | ~3B | 8 / 256 + shared | Q4G64T or Q8G64T experts; Q4/Q8/BF16 shared; Q8 globals, official FP8 PLE | 36.87 / 52.65 / 54.30 GiB |
 | Qwen3.5-122B-A10B | 122.11B | 9.77B | 8 / 256 | Q4G64T; Q8 embed/head/router | 61.1 GiB |
 | DeepSeek-V4-Flash-0731 | 284B | ~13B | 6 / 256 | Q4G64T experts/shared; Q8 global/router | ~141.2 GiB |
@@ -110,6 +122,37 @@ decoding. The previous Q3/MTP configuration remains available as `legacy-mtp`;
 `fast` retains its explicitly warned, quality-rejected relaxed MTP experiment.
 
 ## Measured performance
+
+### Mistral 5 and Muse — RX 6900 XT 16GB
+
+Windows, one RX 6900 XT, 96 GB DDR4 and local NVMe. Each row is a
+single integrated retest against that model's retained fork result.
+
+| Model | Fork tok/s | Main tok/s | Timed tokens | Peak process RAM | Vulkan allocation | Accepted tokens/pass |
+|---|---:|---:|---:|---:|---:|---:|
+| Mistral 5 Nano 95B | 61.89 | **61.19** | 345 | 47.88 GiB | 14.00 GiB | 1.91 (MTP) |
+| Mistral 5 Flash 422B | 4.69 | **4.66** | 189 | 69.06 GiB | 13.77 GiB | 1.00 (greedy) |
+| Muse Glimmer 1.5 30B | 142.24 | **142.23** | 387 | 0.94 GiB | 14.14 GiB | 7.44 (DFlash-2) |
+
+`xtllm bench` uses the same chat, reasoning and Python prompts in one process
+per model, resetting conversation state between prompts. The aggregate is
+accepted decode tokens divided by elapsed decode time, including drafting and
+verification but excluding model loading, prefill and its first output token.
+Output caps match the earlier runs: 384 per prompt for Nano and Muse, 64 for
+Flash. The short Flash run measures generation, not completed answers.
+Matching IDs validate this integration on those inputs, not general accuracy.
+
+- **Nano:** all experts in host RAM, per-layer VRAM allocation and joint
+  verification. 74.44% proposal acceptance.
+- **Flash:** a layer-weighted RAM cache, asynchronous read-ahead and staged
+  uploads. The retest read 396 MiB of experts from SSD per output token.
+- **Muse:** resident target projections and assistant, with packed KV and
+  tree verification. 38.74% proposal acceptance. In a separate compact
+  run, mapping five layers from RAM reduced VRAM to 12.98 GiB and decode
+  to 77.68 tok/s. Compact Nano and Flash measured 58.71 and 4.51 tok/s.
+
+RAM is the native process's peak working set, not whole-system use. VRAM
+is allocated by the runtime, excluding the desktop and driver.
 
 ### Qwen4 — RX 6900 XT 16GB
 
@@ -229,9 +272,9 @@ The release ZIP includes the native engine, compiled Vulkan shaders, model
 converters, and launcher. You do **not** need CMake, a C++ compiler, or the
 Vulkan SDK unless you want to modify XTLLM.
 
-The new Qwen3.8 Q4 optimization is on `main`; older release ZIPs still contain
-the previous backend. Until the next tagged release, use a current Windows
-build artifact or [build from source](#build-from-source) for this path.
+Older ZIPs predate the current Qwen3.8 optimizations and the Mistral 5 and
+Muse backends. Use a current Windows build artifact or
+[build from source](#build-from-source) for these paths.
 
 Prerequisites: Windows 10 22H2/11, an AMD Vulkan 1.3 driver, Python 3.11+, and
 an NVMe drive large enough for both the official checkpoint and converted
@@ -249,9 +292,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
 .\xtllm.cmd models
 ```
 
-The installer creates a private `.venv` and installs only the Python packages
-needed for downloading and one-time conversion. Inference remains the native
-XTLLM Vulkan executable.
+The installer creates a private `.venv`. If upgrading an older checkout,
+rerun it to install the new text tokenizers. Mistral uses `mistral-common`;
+Muse uses `tokenizers` and the checkpoint's Jinja template. All neural
+network execution, including draft verification, stays in native XTLLM Vulkan.
 
 ### 2. Download and convert one model
 
@@ -264,11 +308,15 @@ Choose a model alias and a drive with enough free space:
 `setup` pins the official checkpoint revision, checks disk space, performs a
 resumable Hugging Face download, runs the correct model-specific converter,
 and verifies the resulting files. Conversion is one-time CPU/file work and can
-take hours for the largest models. A setup interrupted during download or
-expert conversion can be run again safely.
+take hours for the largest models. Downloads can resume. The Mistral and
+Muse packers refuse to overwrite existing files; if interrupted mid-pack,
+move the incomplete runtime directory aside before retrying.
 
 | Alias | Official checkpoint | Approx. checkpoint + runtime + peak scratch |
 |---|---|---:|
+| `mistral-nano` | `mistralai/NemoChonk-Nano-95B-A7B-Preview` | 116 GiB |
+| `mistral-flash` | `mistralai/NemoChonk-Flash-422B-A24B-Preview` | 459 GiB |
+| `muse-glimmer` | `meta-models/Muse-Glimmer-1.5-30B-INT4` + `-assistant` | 37 GiB |
 | `qwen36` | `Qwen/Qwen3.6-35B-A3B` | 88 GiB |
 | `nemotron` | `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4` | 40 GiB |
 | `qwen122` | `Qwen/Qwen3.5-122B-A10B` | 300 GiB |
@@ -285,6 +333,42 @@ Set `XTLLM_MODELS` once if you do not want to repeat `--model-root`:
 ```
 
 Open a new PowerShell window after setting it.
+
+### Mistral 5 and Muse Glimmer
+
+Use a current Windows build and run the installer first. Choose **one**
+alias: `mistral-nano`, `mistral-flash`, or `muse-glimmer`. These backends
+target x86-64-v3 CPUs and a discrete 16 GB Vulkan GPU. For Mistral, allow
+at least 55 GiB of **free** physical RAM; the Flash reference profile
+used about 77 GiB free at launch, plus a fast NVMe drive.
+
+```powershell
+$model = "mistral-nano"
+.\xtllm.cmd setup $model
+.\xtllm.cmd plan $model
+.\xtllm.cmd run $model "Why does the sky look blue?" --tokens 384
+.\xtllm.cmd chat $model
+# After stopping chat, reproduce the three-prompt run:
+.\xtllm.cmd bench $model
+```
+
+The launcher selects a separate executable per model. These three expose
+only the tuned `full` profile, with the official low-reasoning chat templates.
+The short-context limit **includes prompt, template and generated tokens**:
+2,048 for Nano and Flash; 640 for Muse, including about 150 template/prompt
+tokens on a short question. Reduce the output allowance as chat history grows.
+The benchmark counts generated reasoning tokens as well as the visible answer.
+It does not count rejected drafts. Use `--show-token-ids` on `bench` to compare
+the generated sequences, or `--tokens N` to change the budget per prompt.
+
+These paths size memory internally; the generic cache and context flags
+do not apply. A device allocation failure triggers **one fresh-process retry**
+with smaller Mistral expert caches or five Muse layers mapped from RAM.
+Use `--compact-vram` with `run` or `bench` to request this directly. The
+fallback keeps model precision and routing but can reduce throughput.
+Nano's proposal shortlist uses [Basalt's MTP vocabulary](config/mistral5-mtp.txt)
+([MIT notice](docs/licenses/Basalt.txt)); all proposals are checked against
+the full target vocabulary. No external inference engine is used.
 
 ### 3. Chat or generate
 
@@ -377,9 +461,9 @@ The launcher rejects a requested RAM + context allocation that leaves less than
 Capacity is not the same as utilized context: a short chat remains fast even
 when a large maximum window is reserved.
 
-The localhost UI passes conversation turns through a length-delimited binary
-transcript. Native model tokenizers—not the browser or a generic text wrapper—
-insert the checkpoint's real user/assistant control tokens for every turn.
+The localhost UI passes structured turns to the checkpoint's chat formatter.
+Mistral and Muse use token IDs on stdin; the other native paths receive a
+length-delimited binary transcript. Each uses model-specific role delimiters.
 This preserves role boundaries and arbitrary UTF-8 content without exposing
 model assets through an HTTP service or relying on literal `User:` labels.
 

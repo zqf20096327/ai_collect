@@ -7,7 +7,7 @@ tamis does a first-pass triage of private vulnerability reports on GitHub. When 
 For each report, tamis:
 
 - lists exact duplicates, and names an embargoed one only once a separate check confirms it,
-- finds public issues and pull requests that already fix or harden the same code,
+- finds public issues and pull requests that already report the same bug or fix or harden the same code,
 - checks that the files and functions the report cites exist,
 - reads the security policy and flags what may exclude the report,
 - suggests a CWE and a CVSS 4.0 base vector.
@@ -37,7 +37,7 @@ The agent runs in an isolated container driven by [harness](https://github.com/a
 ```mermaid
 flowchart LR
     subgraph gh["GitHub"]
-        adv[("Advisory in triage")]
+        adv[("Advisory in triage<br/>or draft")]
         others[("Other advisories,<br/>embargoed and closed")]
         pub["Public issues<br/>and pull requests"]
         board["Private project board"]

@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://www.usenix.org/conference/fast27"><img alt="USENIX FAST '27" src="https://img.shields.io/badge/USENIX-FAST%20'27-0B5ED7.svg"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0-4E94CE.svg"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-4E94CE.svg"></a>
   <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-17-00599C.svg">
   <img alt="I/O Engine" src="https://img.shields.io/badge/I%2FO%20Engine-io__uring%20%7C%20AIO-8A2BE2.svg">
   <img alt="Build" src="https://img.shields.io/badge/Build-CMake-3BA55D.svg">
@@ -356,7 +356,7 @@ AsymANN/
 ├── AsymANN_logo.png
 ├── CMakeLists.txt / setup.py
 ├── build.sh / build_flags.sh        # Release build helper scripts
-├── LICENSE / NOTICE.txt             # Apache-2.0 license and third-party attributions
+├── LICENSE / NOTICE.txt             # MIT license and third-party attributions
 ├── include/                         # Public headers and core data structures
 │   ├── warm_graph.h                 #   WarmGraph: compact in-memory reverse-edge buffer
 │   ├── warm_recovery_logger.h       #   Sequential write-ahead recovery logger
@@ -401,4 +401,4 @@ AsymANN builds upon [OdinANN](https://github.com/MachineLearningSystem/26FAST-Pi
 
 ## 📄 License
 
-Released under the [Apache License 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for third-party copyright and license attributions.
+AsymANN is released under the [MIT License](LICENSE). Third-party components retain their own licenses. See [NOTICE.txt](NOTICE.txt) for details.

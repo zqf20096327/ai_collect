@@ -73,19 +73,19 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   you against the others. Asides, echoes and silences do not count; when two people talk at once,
   that moment is split between them. It follows a renamed speaker, a deleted sentence and the
   re-transcription; no AI call, nothing sent anywhere, shown for confidential meetings too, and not
-  in the summary, the exports or `steno mcp`.
+  in the summary, the exports or `khairan mcp`.
 - **Correct a sentence by hand** once the meeting is over (transcript panel, pencil): search, exports,
-  `.steno` files and a new summary read the correction; the transcribed text can be restored, the
+  `.khairan` files and a new summary read the correction; the transcribed text can be restored, the
   end-of-meeting re-transcription never undoes it, and the word you fixed can be added to the
   vocabulary in one click.
 - **Edit the summary by hand** (Summary section, « Modify »): your text is saved as a new version, and the
   agent's versions stay in the history; « Restore this version » makes an earlier one current again, as
-  a copy. Exports, the copy for chat and mail, `.steno` files and `steno mcp` read the edited text.
+  a copy. Exports, the copy for chat and mail, `.khairan` files and `khairan mcp` read the edited text.
   « Regenerate » asks before it replaces your edits. The decisions and actions tables do not change with
   an edit yet.
 - **Import a recording**: an audio or video file (WAV, MP3, M4A/AAC, MP4/MOV, OGG/Opus, FLAC…)
   becomes a meeting: "Import a recording…" in the Meetings window, or drop the file on it, or
-  `steno import <file>`. Title, date, project, confidentiality and context are asked first;
+  `khairan import <file>`. Title, date, project, confidentiality and context are asked first;
   transcription runs on your computer in the project's language (otherwise the settings'), with
   speakers told apart, and can be cancelled. Not while a meeting is being listened to: import
   once listening has stopped. Starting to listen cancels an import in progress (a live meeting
@@ -95,7 +95,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **Import a transcript** made by another tool: WebVTT (`.vtt`), SubRip (`.srt`), text (`.txt`,
   one `Name: sentence` per line, times optional) or Markdown (`.md`, kept as the meeting's notes; a
   « Transcript » section in it is read as the transcript). "Import a transcript…" in the Meetings
-  window, or drop the file on it, or `steno import <file>`. Speakers keep their names, `Me` is you;
+  window, or drop the file on it, or `khairan import <file>`. Speakers keep their names, `Me` is you;
   the meeting has no audio. A Markdown file whose front matter gives an `id` is imported only once.
   No summary is written until you ask.
 - **Import many transcripts at once, or your Granola history** (experimental): a folder of
@@ -103,16 +103,16 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   or the CSV file Granola sends from Settings → Profile → "Generate CSV" (title, date, attendees,
   your notes and Granola's summary as the meeting's notes, the transcript when the export has it).
   The folder icon in the Meetings window lists what was found and lets you pick, or drop the
-  `.csv` on the window, or `steno import <folder or export.csv>`. Notes already imported are
+  `.csv` on the window, or `khairan import <folder or export.csv>`. Notes already imported are
   recognised by their Granola id and skipped. Khairan does not read Granola's own files (encrypted) and
   does not connect to its service: only what you exported, on your computer.
 - **Play a meeting back** (optional, off by default): turn on "Keep the meeting audio" before or
   while listening (or for every new meeting in Settings → Privacy), then click a sentence of the
   transcript to hear it: play/pause, ±5 s, speed. One compact track (your mic and the call mixed,
   about 11 MB per hour), asides cut out, kept on this computer only: never in an export, a
-  `.steno` file, the MCP server or a summary, and never for a confidential meeting. "Delete the
+  `.khairan` file, the MCP server or a summary, and never for a confidential meeting. "Delete the
   audio" on the meeting's page; it also goes with the meeting and with the transcript retention.
-  Sentences received in a merged `.steno` file have no audio. Tell the participants the meeting
+  Sentences received in a merged `.khairan` file have no audio. Tell the participants the meeting
   is recorded.
 - **Voice commands**: "*Hey Khairan, search Datadog errors on ms-booking since yesterday*",
   recognized even mid-sentence, in French or English, or as an aside (hold ⌃⌥Space; on Linux,
@@ -126,11 +126,12 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   "Mark this moment" (⌘⇧M on the Live screen, ⌃⌥M anywhere) adds a line without typing. The
   summary follows your headings and lists, gives your notes more weight and quotes the passage
   each one relates to under "My notes". Notes typed during an aside stay out of it. They are
-  in the Markdown and PDF exports, `.steno` files (with the transcript) and search.
+  in the Markdown and PDF exports, `.khairan` files (with the transcript) and search.
 - **Local AI for summaries and note rewrites** (optional, supported in 1.0; the measurements are in
   [`docs/local-model.md`](docs/local-model.md)): a model that runs on your computer writes the
   summaries and rewrites notes on request ("Rewrite" button, confidential notes included), offline
-  and without a subscription. Settings → AI agent → Local AI lists
+  and without a subscription. A note too long for it is refused with a message, never rewritten in
+  part. Settings → AI agent → Local AI lists
   a catalogue of models (fast, balanced, best quality) with their download size, the memory
   they need, their languages and license, and which ones this computer can run with an
   estimated time per meeting; download the one you want (nothing is downloaded at install
@@ -204,7 +205,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   is used up" (off by default) hands such jobs to the agent you pick. Never for a confidential
   meeting or project, and always under the same read-only policy.
 - **Exports**: formatted copy for Teams/Slack/email, Markdown, PDF, `.txt` transcript,
-  `.srt` / `.vtt` subtitles, and a `.steno` file for another Khairan user (below).
+  `.srt` / `.vtt` subtitles, and a `.khairan` file for another Khairan user (below).
 - **Extracts**: keep just the important moment of a meeting. In the transcript, "Choose a
   passage" puts a checkbox on each sentence (Space ticks one, Shift+Space every sentence since the
   last one ticked, Escape leaves); type an optional title or comment and "Save as an extract". A
@@ -213,11 +214,11 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   listed in the meeting's "Extracts" section and in the project's "Extracts" tab, and Search finds
   them by title.
   Each one can be copied or saved as text with its context line ("Weekly committee, 12 March 2026,
-  10:42–10:44"), as Markdown, or as a `.steno` file (a short meeting holding only its sentences,
+  10:42–10:44"), as Markdown, or as a `.khairan` file (a short meeting holding only its sentences,
   optionally protected by a password; the recipient opens it like any meeting file), renamed or
   deleted. When the meeting's audio is kept on this computer, "Export the audio…" also saves the
   passage as a short audio file (`.m4a` on macOS, `.ogg` on Linux), only when you ask and where
-  you choose: asides are never in it, and it is never put in the `.steno` file. An extract points
+  you choose: asides are never in it, and it is never put in the `.khairan` file. An extract points
   at its sentences rather than copying them: a retranscribed sentence
   or a renamed speaker shows in it. Deleting a meeting or making it confidential deletes its
   extracts, and a confidential meeting has none. Nothing is sent anywhere: you pass the text or
@@ -225,7 +226,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **Chapters and suggested extracts**: the summary also splits the meeting into topics, with no
   extra AI call (same agent, same policy). The transcript then shows a short table of contents and
   a heading at each chapter; a click jumps to it, and plays from there when the audio is kept.
-  Chapters are in the Markdown and PDF exports of the transcript and in `.steno` files, follow the
+  Chapters are in the Markdown and PDF exports of the transcript and in `.khairan` files, follow the
   summary (written again: new chapters; edited by hand: the same ones), and a chapter whose sentence
   is deleted is gone. The summary also suggests extracts for the moments behind its decisions and
   actions: "Keep" saves one as an extract, "Dismiss" drops it, and nothing becomes an extract
@@ -237,7 +238,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   pages link to them too. A decision gets them only when its line is the summary's own wording;
   editing the summary by hand keeps them, writing it again replaces them.
 - **Share a meeting with another Khairan user**: in a meeting's export menu, "Share as a Khairan
-  file…" asks whether the transcript goes in, then saves a `.steno` file (summary with its https
+  file…" asks whether the transcript goes in, then saves a `.khairan` file (summary with its https
   links to code and tools, decisions, actions with their checks, participants' names and, when
   asked, the transcript without asides). Optionally, "Protect with a password" encrypts the file
   (8 characters at least; it cannot be recovered: give it to the recipient another way than the
@@ -252,13 +253,13 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   title, project and confidentiality, then writes a new summary as "Regenerate" does (only with the
   local AI for a confidential meeting). Nothing is written before "Import" or "Merge". A file already
   imported or merged opens its meeting; a newer export of it offers the update (for a merged file:
-  only its new content is added). Same from the command line: `steno
-  export <id> --format steno [--transcript] [--password-file <file>]`, `steno import <file>.steno
+  only its new content is added). Same from the command line: `khairan
+  export <id> --format khairan [--transcript] [--password-file <file>]`, `khairan import <file>.khairan
   [--update] [--merge-into <meeting id>] [--password-file <file>]` (the password on the file's first
-  line, never on the command line). Never a confidential meeting; nothing is sent anywhere, you pass
+  line, never on the command line); a `.steno` file from Sténo 1.x opens and imports the same way, a double-click included. Never a confidential meeting; nothing is sent anywhere, you pass
   the file on yourself.
 - **Share a whole project**: on a project's page, "Share the project (Khairan file)…" saves one
-  `.steno` file with the project's template (base context, format, language, settings; no
+  `.khairan` file with the project's template (base context, format, language, settings; no
   repositories, connectors or documents) and its meetings as above, transcripts included when
   asked, optionally protected by a password. Confidential meetings are left out and named before
   the file is written; a confidential project cannot be shared. The recipient opens it like a
@@ -268,33 +269,33 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   newer export of it is offered as an update; a second file of the same project goes to the
   project it went to the first time. A project file goes into a new or an existing project; its
   meetings are not merged one by one into existing meetings (only a meeting file is). Command line:
-  `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]`, and `steno
+  `khairan export-project <id> [--transcript] [--password-file <file>] [--out <dir>]`, and `khairan
   import` for both kinds of file.
 - **Select several meetings or projects to share or delete them at once**: a checkbox on each row
   of the Meetings and Projects lists, "Select all" for the rows shown (after search and filters),
-  Escape to clear. "Share…" saves one `.steno` file per meeting (or per project, with its
+  Escape to clear. "Share…" saves one `.khairan` file per meeting (or per project, with its
   meetings), all in one `.zip`: you choose once whether the transcripts go in, and may set one
   password for all the files; confidential, planned or live meetings and confidential projects are
   left out and named before the archive is written. The recipient opens the `.zip` with Meetings →
   "Open a Khairan file…": one window lists every meeting or project it holds (those already there
   marked) and imports the new ones in one click, the meetings into one project of their choice or
   none, each project into a new one or the one it went to before. Merging stays a one-file action.
-  Double-clicking a `.zip` opens your system's archive tool; each `.steno` file it holds also opens
+  Double-clicking a `.zip` opens your system's archive tool; each `.khairan` file it holds also opens
   on its own. "Delete…": one confirmation says how many will be deleted and names, with the
   reason, those left out: a meeting being listened to or still to come; for projects, the same
   choice as for one (keep their meetings, without a project, or delete them too: you then type how
   many meetings will be deleted, as you type a project's name to delete it with its meetings), and
   a project with a meeting being listened to is left out when its meetings would be deleted. Same
-  from the command line: `steno export-selection --meetings <id>… | --projects <id>… --out <dir>
-  [--transcript] [--password-file <file>]`, `steno import <file>.zip`, `steno meetings delete <id>…
+  from the command line: `khairan export-selection --meetings <id>… | --projects <id>… --out <dir>
+  [--transcript] [--password-file <file>]`, `khairan import <file>.zip`, `khairan meetings delete <id>…
   [--yes]`.
 - **Tags**: give a meeting your own tags ("hiring", "to review"…) under its title, or add and
   remove one on every selected meeting with the tag button of the Meetings list's selection bar; tags already used are
   suggested while you type, and case does not make two tags. The Meetings list (Filters) and the
   Search page show only the meetings with a tag. Tags go in the note vault's `tags` header, in a
-  meeting's `.steno` file (importing it adds the sender's tags, which you can remove), and in `steno
+  meeting's `.khairan` file (importing it adds the sender's tags, which you can remove), and in `khairan
   mcp`'s `search_meetings` (a `tag` filter). Only you type them: the AI never proposes any. A
-  confidential meeting keeps its tags on this computer and stays out of `steno mcp` and the exports
+  confidential meeting keeps its tags on this computer and stays out of `khairan mcp` and the exports
   as before.
 - **People**: a participant's name, under a meeting's title or on the Search page, opens their
   page: their meetings across projects (most recent first), the actions they still owe (late ones
@@ -302,12 +303,13 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   guests, the named speakers and the action owners, with no AI call, no photo and no lookup
   elsewhere. The same name written another way ("L. Martin") is merged by hand with "Same person as
   another name…", and separated again in one click.
-  Confidential meetings are listed there (the page stays on the computer); `steno mcp` does not
+  Confidential meetings are listed there (the page stays on the computer); `khairan mcp` does not
   give this page.
 - **History**: full-text search, decisions and actions, natural-language questions, and a
-  read-only MCP server (`steno mcp`) for your agents, which also exposes projects (status, open
+  read-only MCP server (`khairan mcp`) for your agents, which also exposes projects (status, open
   actions with their checks, standing decisions), your extracts and your notes outside meetings
-  (`list_notes`, `get_note`), and filters every tool by project.
+  (`list_notes`, `get_note`, with their folder), and filters every tool by project and notes by
+  folder.
 - **Today**: Khairan opens on "Today" (first in the sidebar, then Notes, Meetings, Projects,
   Decisions & actions, Live and Settings, ⌘1 to ⌘7). It lists the day's meetings, notes and calendar
   events in time order, with a "now" line, a field to write a note straight away, the open actions
@@ -328,7 +330,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   which would otherwise become a heading), your own tags (the same list as meetings), an optional project and a "Confidential" switch. A note in a confidential project is
   confidential, and stays so if the project is deleted, moved or made public. Search, the tag filter
   and project pages find them, and "Export as Markdown" saves one as a file. Retention never deletes
-  notes; "Delete everything" does. Your agent reads the non-confidential ones through `steno mcp`
+  notes; "Delete everything" does. Your agent reads the non-confidential ones through `khairan mcp`
   (`list_notes`, `get_note`). Saving a note only redoes what changed, and the `[[` menu never reads
   note texts; the `@` menu reads the people of your meetings once, then again only after something
   changed. The Notes list loads 50 notes at a time and a project's page 100, with "Show older
@@ -343,7 +345,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   minute; leaving it then asks first. A note's text is limited to 1 MB: past 90% the note shows its
   size, and a note too long is not saved until it is shortened. A note deleted elsewhere while it is
   open says so at once, saves nothing more, and can be created again with the text it showed. A
-  change made elsewhere (another window, another `steno serve` tab) is never written over without
+  change made elsewhere (another window, another `khairan serve` tab) is never written over without
   asking: each note carries a revision, and a save made on an older one is refused. A change from
   elsewhere shows at once in a field you are not editing, and in the field you are in when you
   leave it or come back to the window; if you had already typed there, the note says "Changed
@@ -354,6 +356,12 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   while references still show as chips.
   A Markdown table shows as a table (header, cells, alignment), and as Markdown while the cursor is
   in it; a click in a cell edits that cell.
+  A code block that names its language (` ```rust `, ` ```ts `, ` ```python `, ` ```json `,
+  ` ```bash `, ` ```sql `… about 40 languages) is coloured, in colours that suit the light and dark
+  appearances, and a "Copy" button on its first line copies its code. A language's colouring is
+  loaded from the app the first time a note uses it: nothing is downloaded, nothing in the block is
+  run, and the note's text and its exports stay as written. A block without a language, in an
+  unknown one or longer than 50,000 characters stays in one colour.
   A note can cite other content: type `[[` to cite a note, or `@` to cite a meeting, an extract, a
   person, a project, an action or a decision, and pick it from the menu (filter by kind with Alt-← /
   Alt-→). The menu finds old content as well as recent: it looks at every meeting, extract,
@@ -368,24 +376,70 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   the line that cites it: at the bottom of a note, under a meeting's summary (notes citing the
   meeting, its actions, decisions or extracts), on a person's page (under every spelling merged into
   them) and in a project's Notes tab; each extract of a meeting shows how many notes cite it. A
-  confidential note is listed by its title only. The list stays on this computer: neither `steno
+  confidential note is listed by its title only. The list stays on this computer: neither `khairan
   mcp` nor the agent sees it.
   Existing notes can be imported from `.md`, `.markdown` or `.txt` files, folders (Obsidian vaults,
   Apple Notes Markdown exports, Bear, Notion or Joplin exports) or `.zip` archives via the Notes
-  page `⋯` menu ("Import notes…"): titles, dates, tags, links between imported notes and
+  page `⋯` menu ("Import notes…"): titles, dates, tags, folders, links between imported notes and
   referenced attachments are preserved, previewed before writing anything, and re-importing the
-  same files creates no duplicates (a modified file is imported as a new note). Everything runs
-  locally with no AI calls.
+  same files creates no duplicates (a modified file is imported as a new note, and a file whose
+  note is in the Trash is imported again). The notes go wherever you choose in the same tree of
+  projects and folders as the sidebar: "No project", a project's root or any folder, its
+  sub-folders recreated below it (preselected to the folder or project the list shows, or use
+  "Import notes here…" in the folder tree's menu). A folder import reads at most 512 MB, as a
+  `.zip`. Everything runs locally with no AI calls.
+  A project or a note folder can instead be kept in sync with a folder on disk, such as an Obsidian
+  vault: "Sync with a folder…" in the folder tree's menu, or "Keep in sync with this folder" when
+  importing a folder (a note folder named after it is then created at the destination). Each note
+  becomes a Markdown file of that folder (`/home/demo/Vault/Plans/Budget.md` for the note "Budget"
+  of the folder "Plans") and each Markdown file of the folder becomes a note; a note saved in
+  Khairan rewrites its file a few seconds later, and changes made in the folder (in another editor,
+  after a `git pull`) are picked up within seconds while Khairan runs, and at its next start for
+  those made while it was closed. Khairan never runs git: when the folder is in a git repository,
+  the dialog warns that notes written there may be published by your own tools. Confidential notes
+  are never written to the folder (a note made confidential has its file removed, though a git
+  history or a backup may keep earlier versions), and a confidential project cannot be synced (one
+  made confidential pauses its link). A note changed on both sides keeps both versions (the folder's
+  becomes a note "… (conflict <date>)"), a file deleted from the folder sends its note to the 30-day
+  Trash, and a note trashed in Khairan removes its file (into the vault's `.trash/` when there is
+  one). When many files disappear at once (more than 20 and more than a fifth of them: a drive
+  unplugged, a `git checkout`), syncing pauses and trashes nothing until you choose "Resume" (files
+  written again from the notes) or "Move to Trash" (their notes). When the folder is missing (a
+  drive not mounted), syncing pauses too and resumes by itself once it is back. The tree marks
+  synced rows with their state, and Settings → Synced folders lists every link with "Unlink" (notes
+  and files both stay). Each file gets a `khairan_id` line in its front matter, its other properties
+  kept as written; hidden and non-Markdown files are never touched, and attachments stay in Khairan
+  (they are not copied to the folder). In a synced note, an Obsidian link (`[[Budget]]`,
+  `[[Plans/Budget|the budget]]`) opens the note of the same folder it names and counts under "Cited
+  in"; it stays as typed in the file, and stays plain text when no note, or several, have that name.
   On public notes, the **✨ Assistant** menu asks your remote agent (on the whole note or on a
   selection) to fix, clarify, shorten, expand, structure or translate the text (reviewed as raw
   Markdown tracked changes, accepted or rejected hunk by hunk), suggest verified links to your
   public meetings, notes, projects and people, or extract to-do items as a checklist — nothing is
   written until you validate it, one Undo reverts it, and it stays disabled on confidential notes.
-  Inside a note, **⌘F / Ctrl+F** opens Find & Replace (searching labels without ever rewriting
-  `steno:` reference addresses, one Undo for "Replace all", and opening a note from global Search
-  jumps straight to the first match); an **Outline** side list jumps between headings (hidden when
+  Inside a note, **⌘F / Ctrl+F** opens Find & Replace (**⌥⌘F / Ctrl+H** with the replace field;
+  searching labels without ever rewriting `steno:` reference addresses, skipping a replacement that
+  would break a link, one Undo for "Replace all", and opening a note from global Search jumps
+  straight to the first match); an **Outline** side list jumps between headings (hidden when
   there are none), and the footer shows the word and character count (for the selection when text
   is selected).
+  Notes can be **pinned** at the top of the Notes list and of their project's Notes tab (local
+  presentation only, never sent to MCP), **sorted** by last edited, creation date or title (choice
+  remembered on this computer), and **duplicated** (keeping text, tags, project,
+  confidentiality and attachments). Deleted notes move to a **30-day Trash** at the bottom of Notes
+  (with an Undo toast — an empty note is simply deleted, with nothing to undo —, Restore, Delete permanently and Empty trash) before being permanently erased automatically.
+  Notes are filed in **folders**: under "Notes" in the sidebar, one tree holds your projects and
+  "No project", each with nested folders you create, rename, move (drag and drop, or "Move…") and
+  delete (its notes go to the Trash). A note is in one place: move it from the list (drag it onto
+  a folder, or right-click → "Move to…") or from its editor. Choosing a folder shows its notes and
+  those of its sub-folders, and "New note" there files the new note in that folder (or at that
+  project's root). A folder has no confidentiality of its own: a note moved into a
+  confidential project becomes confidential and stays so, and the tree is keyboard friendly
+  (arrows, Enter, F2 to rename, Delete).
+  **Several notes at once**: ⌘-click (Ctrl-click on Linux and Windows) adds or removes a note,
+  ⇧-click selects a range, ⌘A / Ctrl+A every note shown in the list, Esc clears; the "Select
+  notes" button in the list shows a checkbox on each row. A bar then moves them all to the Trash
+  (after a confirmation that says how many) or into a folder or project ("Move…"), in one go.
 - **Khairan in your agent**: a skill and the MCP server installed in one click in Claude Code,
   Codex… ("*rewrite yesterday's summary as a client email*", "*what are my open actions?*",
   "*where does project Cygne stand?*", "*stick to project Cygne*").
@@ -412,7 +466,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - Optional local AI for the summaries: 2 to 8 GB more for the model you download, and 8 to
   18 GB of memory depending on the model. An Apple Silicon Mac writes a summary in a few
   minutes; on Linux it runs on the processor (one with AVX2, 2013 or later) and takes longer
-  (`steno doctor` gives an estimate).
+  (`khairan doctor` gives an estimate).
 
 **macOS**: macOS 14.2 or later. The prebuilt release is for Apple Silicon; an Intel Mac builds
 from source (untested).
@@ -454,15 +508,13 @@ Codex or Gemini CLI), install Khairan and go through its first launch, one step 
 
 ### Prebuilt release (Apple Silicon Mac, Debian / Ubuntu amd64)
 
-No Rust, Node or Xcode needed: the install script downloads the latest release and checks its
-signature: the package's SHA-256 must be listed in the release's `SHA256SUMS`, signed with the
-release key (`ssh-keygen`). The maintainer signs each release on their own computer, after
-checking that every package was built by this repository's Release workflow from the matching
-tag (GitHub artifact attestation). It then installs it:
-- on macOS, it signs the app on your Mac with the local "Steno Local Signing 2" identity, so
-  permissions are kept across updates (macOS asks to let `codesign` use the key: choose
-  "Allow", not "Always Allow");
-- on Linux, it installs the `.deb` with `apt`.
+No Rust, Node or Xcode needed:
+
+- **macOS or Linux (Debian / Ubuntu amd64) — install script, recommended** (also installs the
+  `khairan` CLI and pre-downloads the speech models): the script verifies the package's SHA-256
+  against the release's signed `SHA256SUMS` (`ssh-keygen`), preserves Apple's Developer ID
+  signature on macOS (so permissions are kept across updates), and installs the `.deb` with `apt`
+  on Linux.
 
 ```bash
 curl -fsSL https://khairan.app/install -o install.sh && sh install.sh
@@ -472,14 +524,36 @@ curl -fsSL https://khairan.app/install -o install.sh && sh install.sh
 (<https://github.com/khairan-app/khairan/releases/latest/download/install.sh>, which you can use directly).
 It is [`scripts/install.sh`](scripts/install.sh) as in the release's signed tag, listed in its
 signed `SHA256SUMS`: read it before running it if you like. A given version:
-`sh install.sh 0.4.1`.
+`sh install.sh 2.0.0`.
 
 What it installs: on macOS, `/Applications/Khairan.app` (`APP_DIR=…` to change it) and the CLI
-`~/.local/bin/steno` (`BIN_DIR=…`), then the speech models; on Linux, the `steno` package
+`~/.local/bin/khairan` (`BIN_DIR=…`), then the speech models; on Linux, the Khairan `.deb` package
 (app, CLI, desktop entry), then the speech models (about 700 MB, once). Then launch Khairan and
-run `steno doctor`. With the `.deb` alone (`apt install`), the models are downloaded at the first
-meeting, which says so and transcribes once they are ready; `steno-audio --prefetch-models`
+run `khairan doctor`. With the `.deb` alone (`apt install`), the models are downloaded at the first
+meeting, which says so and transcribes once they are ready; `khairan-audio --prefetch-models`
 downloads them beforehand.
+
+On macOS, once Khairan.app is installed, the script removes Sténo 1.x's `Steno.app` from the same
+folder, only when its bundle identifier is Sténo's (`app.getsteno.steno`) and Sténo is not
+running: a running Sténo is never quit (it may be recording a meeting), the script says so;
+quit Sténo, then delete `Steno.app` or run the script again. Your data is kept: Khairan reads it. `~/.local/bin/steno`
+becomes a link to `khairan`, so agents that still run `steno mcp` keep working until you install
+the skill again (Settings → AI agent). `make install` does the same.
+
+Whenever `Steno.app` is still there (in `/Applications`, `~/Applications` or next to
+Khairan.app), Khairan's **Today** screen offers to move it to the Trash: **Move Sténo to the
+Trash** (on your click only, recoverable from the Trash, its login item removed too), **Later**
+(asks again at the next launch) or **Don't ask again**. While Sténo is open it is never moved
+nor quit: quit it first, then click **Check again**.
+
+**macOS, manual install — `.dmg`**: download **`Khairan-X.Y.Z-macos-arm64.dmg`** from the
+[latest release](https://github.com/khairan-app/khairan/releases/latest) (signed with Apple
+Developer ID and notarized by Apple), open it and drag **Khairan.app** into **Applications**.
+The `khairan` CLI is inside the app (`Khairan.app/Contents/MacOS/khairan`), which uses it for the
+agent skill; to type `khairan` in the Terminal, click **Make available** in Settings → AI agent
+(it creates the link `~/.local/bin/khairan`, and tells you the line to add to your shell profile
+if `~/.local/bin` is not in your `PATH`). The speech models download at the first meeting, and
+the `.dmg` leaves a former `Steno.app` in place: Khairan offers to move it to the Trash (see above).
 
 To build from source instead (contributors, Intel Macs, other Linux systems), follow the
 sections below.
@@ -501,19 +575,19 @@ how to install it.
    curl -fsSL https://khairan.app/install -o install.sh && sh install.sh
    ```
    Success ends with `✅ Khairan X.Y.Z is installed`. A failed signature check installs nothing.
-   On macOS, an ending with `⚠️  Khairan X.Y.Z is installed, but its audio component (steno-audio) could not start` means recording will not work: run `~/.local/bin/steno doctor`.
+   On macOS, an ending with `⚠️  Khairan X.Y.Z is installed, but its audio component (khairan-audio) could not start` means recording will not work: run `~/.local/bin/khairan doctor`.
 3. **Check**:
    ```bash
-   ~/.local/bin/steno --version   # macOS (Linux: steno --version)
-   ~/.local/bin/steno doctor      # what is still missing (agent, permissions, models…)
+   ~/.local/bin/khairan --version   # macOS (Linux: khairan --version)
+   ~/.local/bin/khairan doctor      # what is still missing (agent, permissions, models…)
    ```
-   If `steno` is not found on macOS, add `~/.local/bin` to `PATH`.
+   If `khairan` is not found on macOS, add `~/.local/bin` to `PATH`.
 4. **First launch**: open Khairan (macOS: `open /Applications/Khairan.app`). The setup assistant
    asks for the macOS permissions (microphone, system audio): only the user can grant them,
    in the dialogs macOS shows.
 
 If the machine has no prebuilt package (Intel Mac, arm64 Linux, another distribution), build
-from source instead: `git clone https://github.com/khairan-app/khairan.git steno && cd steno`,
+from source instead: `git clone https://github.com/khairan-app/khairan.git khairan && cd khairan`,
 then `make deps` (Linux only) and `make install`. `make install` checks its prerequisites first
 and says how to install any that are missing.
 
@@ -531,16 +605,16 @@ and says how to install any that are missing.
 ### macOS
 
 ```bash
-git clone https://github.com/khairan-app/khairan.git steno && cd steno
+git clone https://github.com/khairan-app/khairan.git khairan && cd khairan
 make install     # builds the audio sidecar, the UI and the app, signs locally,
-                 # installs /Applications/Khairan.app and the CLI ~/.local/bin/steno,
+                 # installs /Applications/Khairan.app and the CLI ~/.local/bin/khairan,
                  # downloads the audio models
 open /Applications/Khairan.app
 ```
 
 The app is built on your Mac, without an Apple developer account: macOS does not block it
 since it was not downloaded. It is signed with a local certificate created once in your
-keychain ("Steno Local Signing 2"), so that macOS permissions (microphone, system audio…) are
+keychain ("Khairan Local Signing"), so that macOS permissions (microphone, system audio…) are
 kept from one update to the next. At each install, macOS asks to let `codesign` use that key:
 choose "Allow", not "Always Allow" (see `SECURITY.md`). To install it elsewhere:
 `make install APP_DIR=~/Applications`.
@@ -548,29 +622,29 @@ choose "Allow", not "Always Allow" (see `SECURITY.md`). To install it elsewhere:
 On first launch, the assistant walks you through: macOS permissions (microphone, system audio,
 optional accessibility) or, on Linux, a sound and shortcut check; choosing and testing the
 agent; readable repositories; connectors; wake word and voice test. Command-line equivalent:
-`steno init`. Diagnostics at any time: `steno doctor`.
+`khairan init`. Diagnostics at any time: `khairan doctor`.
 
 ### Linux (Debian, Ubuntu)
 
 ```bash
-git clone https://github.com/khairan-app/khairan.git steno && cd steno
+git clone https://github.com/khairan-app/khairan.git khairan && cd khairan
 make deps        # build packages (once, asks for sudo)
 make install     # builds the audio sidecar, the UI and the app, installs into ~/.local
-                 # (app, "Khairan" desktop entry, CLI ~/.local/bin/steno),
+                 # (app, "Khairan" desktop entry, CLI ~/.local/bin/khairan),
                  # downloads the audio models (≈ 700 MB)
 ```
 
 Launch "Khairan" from your applications. Nothing is installed outside your home folder
-(`~/.local/lib/steno`, `~/.local/share/applications`, `~/.local/bin`); data goes to
-`~/.local/share/Steno` and models to `~/.local/share/Steno/models`. There is no system
+(`~/.local/lib/khairan`, `~/.local/share/applications`, `~/.local/bin`); data goes to
+`~/.local/share/Khairan` and models to `~/.local/share/Khairan/models`. There is no system
 permission to grant: the microphone and the audio of video-conferencing apps go through your
 session's sound server.
 
-Debian package instead: `make deb` produces `target/release/bundle/deb/Steno_<version>_*.deb`
+Debian package instead: `make deb` produces `target/release/bundle/deb/Khairan_<version>_*.deb`
 (`sudo apt install ./target/release/bundle/deb/*.deb`); the models are then downloaded on
-first launch. Use one or the other: `make install` stops when the `steno` package is installed
-(two "Khairan" entries in the menu, and `~/.local/bin/steno` would hide the packaged CLI). Remove
-the package first (`sudo apt remove steno`; your data in `~/.local/share/Steno` is kept), or run
+first launch. Use one or the other: `make install` stops when the `khairan` package (or Sténo 1.x's `steno` package) is installed
+(two "Khairan" entries in the menu, and `~/.local/bin/khairan` would hide the packaged CLI). Remove
+the package first (`sudo apt remove khairan`; your data in `~/.local/share/Khairan` is kept), or run
 `make install FORCE=1`. Installing the package with `scripts/install.sh` removes a previous
 build from source.
 
@@ -580,7 +654,7 @@ Linux specifics:
   "Browser" entry. Khairan captures the audio of the call app only, not other apps.
 - **Global shortcuts**: they work under X11, including double presses such as `Alt+Alt`. Under Wayland (Ubuntu's default session), create
   them in Settings › Keyboard › Custom Shortcuts with the commands Khairan shows
-  (`steno-app --toggle`, `--aside`, `--note`, `--mark`, `--dictate`, `--new-note`, `--start [--title=…] [--project=<id>]`, `--stop`). The tray icon menu and the desktop entry also
+  (`khairan-app --toggle`, `--aside`, `--note`, `--mark`, `--dictate`, `--new-note`, `--start [--title=…] [--project=<id>]`, `--stop`). The tray icon menu and the desktop entry also
   offer these actions.
 - **Status bar**: under GNOME, Khairan's icon needs the "AppIndicator" extension (installed by
   default on Ubuntu). The icon, white on a dark outline, reads on dark and light panels (KDE
@@ -588,7 +662,7 @@ Linux specifics:
 - **Call title**: read from X11 windows (Electron apps often go through XWayland); otherwise
   the meeting takes the calendar title or a dated title.
 - **Calendar**: GNOME Calendar / Evolution (online accounts included) is read automatically.
-  Other calendars: one `.ics` URL or file per line in `~/.local/share/Steno/calendars.txt`
+  Other calendars: one `.ics` URL or file per line in `~/.local/share/Khairan/calendars.txt`
   (for example a Google calendar's "secret address in iCal format", or a published Outlook
   calendar). Addresses must start with `https://` (or `webcal://`): a plain `http://` address
   would send the secret link unencrypted, so it is ignored, with a warning in the log; an
@@ -616,50 +690,51 @@ Linux specifics:
   identity; on Linux, `pkexec` asks for your password.
 
 Installation can be automatic (outside meetings). By hand: `git pull && make install`,
-`sh install.sh`, or `steno update --install`.
+`sh install.sh`, or `khairan update --install`.
 
 **Switching from a build from source to the prebuilt release**: when your sources cannot be
 updated (local changes, another branch, a missing build tool), Settings → Updates offers to
-install the prebuilt version instead, after you confirm (`steno update --install --prebuilt`
+install the prebuilt version instead, after you confirm (`khairan update --install --prebuilt`
 from the command line). You can also run the install command above at any time. Later updates
 then use the prebuilt release. Your meetings and settings are kept; on a Mac the app keeps the
 same signing identity, so its permissions too. On Linux, the install script removes the old
-build from `~/.local` (`lib/steno`, `bin/steno`, `bin/steno-app`, the desktop entry), so the
+build from `~/.local` (`lib/khairan`, `bin/khairan`, `bin/steno`, `bin/khairan-app`, the desktop entry), so the
 menu does not show Khairan twice.
 
 **Starting at login**: the first-launch assistant asks whether Khairan opens at login (ticked by
 default); change it at any time in Settings → Profile → At login. Khairan then starts in the menu
 bar (status bar on Linux), without a window, and does not listen until you start listening. The
-system entry is `~/Library/LaunchAgents/Steno.plist` on macOS and
-`~/.config/autostart/Steno.desktop` on Linux.
+system entry is `~/Library/LaunchAgents/Khairan.plist` on macOS and
+`~/.config/autostart/Khairan.desktop` on Linux; the `Steno` entry of a 1.x version is replaced by
+it at the first start.
 
 **Uninstalling**: first untick Settings → Profile → At login, which removes that entry (removing
-the app leaves it behind). If you added Khairan to your agent (`steno skill install`, or Settings),
-run `steno skill uninstall`: it removes the skill from `~/.claude/skills/steno` and
-`~/.agents/skills/steno`, and the `steno` MCP server from Claude Code, Codex and Gemini CLI,
+the app leaves it behind). If you added Khairan to your agent (`khairan skill install`, or Settings),
+run `khairan skill uninstall`: it removes the skill from `~/.claude/skills/khairan` and
+`~/.agents/skills/khairan`, and the `khairan` MCP server from Claude Code, Codex and Gemini CLI,
 which would otherwise keep starting a server that is gone (OpenCode: remove it from its
-configuration by hand). Then quit Khairan and remove it: on macOS, `/Applications/Khairan.app` and
-`~/.local/bin/steno`; on Linux, `sudo apt remove steno` for the prebuilt package, or for a build
-from source `~/.local/lib/steno`, `~/.local/bin/steno`, `~/.local/bin/steno-app`,
-`~/.local/share/applications/steno.desktop`, `~/.local/share/mime/packages/steno.xml` and the
-`steno.png` icons in `~/.local/share/icons/hicolor/*/apps/`. From a clone of the sources,
+configuration by hand); the `steno` skill and server of a Sténo 1.x install go too. Then quit Khairan and remove it: on macOS, `/Applications/Khairan.app` and
+`~/.local/bin/khairan` and `~/.local/bin/steno`; on Linux, `sudo apt remove khairan` for the
+prebuilt package, or for a build from source `~/.local/lib/khairan`, `~/.local/bin/khairan`,
+`~/.local/bin/steno`, `~/.local/bin/khairan-app`, `~/.local/share/applications/khairan.desktop`,
+`~/.local/share/mime/packages/khairan.xml` and the `khairan.png` icons in `~/.local/share/icons/hicolor/*/apps/`. From a clone of the sources,
 `make uninstall` does both steps (the skill, then those files). If the app is already gone,
-delete the login entry by hand: `rm ~/Library/LaunchAgents/Steno.plist` (macOS) or
-`rm ~/.config/autostart/Steno.desktop` (Linux). Your meetings, settings and speech models stay in
-`~/Library/Application Support/Steno/` and `~/.local/share/Steno/` (macOS) or
-`~/.local/share/Steno/` (Linux): delete them too to erase everything, with the cache
-(`~/Library/Caches/Steno` on macOS, `~/.cache/Steno` on Linux). On macOS, the "Steno Local
-Signing 2" identity stays in the login keychain (Keychain Access: delete it), and the permissions
-you granted stay listed until `tccutil reset All app.getsteno.steno`.
+delete the login entry by hand: `rm ~/Library/LaunchAgents/Khairan.plist` (macOS) or
+`rm ~/.config/autostart/Khairan.desktop` (Linux), `Steno.*` for a 1.x version. Your meetings, settings and speech models stay in
+`~/Library/Application Support/Khairan/` and `~/.local/share/Khairan/` (macOS) or
+`~/.local/share/Khairan/` (Linux), or the `Steno/` folders a 1.x install created: delete them too to erase everything, with the cache
+(`~/Library/Caches/Khairan` on macOS, `~/.cache/Khairan` on Linux). On macOS, the "Khairan Local
+Signing" identity stays in the login keychain (Keychain Access: delete it), and the permissions
+you granted stay listed until `tccutil reset All app.khairan.app`.
 
 **If Khairan cannot start** (its database cannot be opened: disk full, or a database written by a
 newer version after going back to an older one), it says why in a message, then quits. In the
-latter case your data is intact: install the newer version again rather than deleting `steno.db`. The
-details are in `steno.log`, in `~/Library/Application Support/Steno/logs/` on macOS and
-`~/.local/share/Steno/logs/` on Linux.
+latter case your data is intact: install the newer version again rather than deleting `khairan.db`. The
+details are in `khairan.log`, in `~/Library/Application Support/Khairan/logs/` on macOS and
+`~/.local/share/Khairan/logs/` on Linux.
 
-**Logs**: `steno.log` (the app) and `update.log` (updates) are in that `logs/` folder. They stay
-bounded: when a file is over 10 MB, it is renamed to `steno.log.1` (or `update.log.1`), replacing
+**Logs**: `khairan.log` (the app) and `update.log` (updates) are in that `logs/` folder. They stay
+bounded: when a file is over 10 MB, it is renamed to `khairan.log.1` (or `update.log.1`), replacing
 the previous one, at the next start of Khairan (at the next update for `update.log`). A refused
 action is logged without what its message quotes (a title, a label: `«…»`): a refusal that names
 confidential content does not write it there. More detail
@@ -673,20 +748,20 @@ in the log (`RUST_LOG=debug`) and every other environment variable Khairan reads
 | Menu bar (status bar on Linux) | Start / stop listening, in-person meeting, pause, mute mic, latest answers, open Khairan |
 | Window | Today, Notes, Meetings (summary, transcript, requests, notes, context), Projects, Decisions & actions, Live, Settings (Search: ⌘K) · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
 | Voice | "*Hey Khairan, search / check / take a note / summarize / cancel…*", "*Hey Khairan, stop listening*" (French or English; wake word and verbs are configurable) |
-| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes · ⌃⌥D dictate a note (hold) · ⌃⌥J new note (Linux: Ctrl+Alt+…, or `steno-app --toggle / --start / --stop / --aside / --note / --mark / --dictate / --new-note` bound in the desktop settings). Each one is set in Settings › Audio & transcription with a key recorder (Edit, then press the keys): one or two modifiers (⌃ ⌥ ⇧ ⌘) and one other key, or the same modifier pressed twice (`Alt+Alt`, `Shift+Shift`, `Fn+Fn` on macOS), nothing else; two shortcuts cannot share a value. A double press is watched by the audio helper, which only sees that a key is down (never which letters you type), and only while a double press is set: on macOS it needs the Accessibility permission, on Linux it works on X11 sessions only (not Wayland, even with XWayland), and on Windows it needs no permission but a lone Alt tap still opens the focused app's menu bar and a lone Windows tap opens Start. A shortcut that cannot be registered (taken by another app, no longer valid) is reported once by a notification and no longer shown in the menu. You can also dictate straight into an open note with the "Dictate here" button |
-| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <recording or transcript> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `steno import <folder or Granola export.csv> [--project <id or name>] [--confidential]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno mcp call <tool>` · `steno listen status | start [--title <title>] [--project <id or name>] | stop` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
+| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes · ⌃⌥D dictate a note (hold) · ⌃⌥J new note (Linux: Ctrl+Alt+…, or `khairan-app --toggle / --start / --stop / --aside / --note / --mark / --dictate / --new-note` bound in the desktop settings). Each one is set in Settings › Audio & transcription with a key recorder (Edit, then press the keys): one or two modifiers (⌃ ⌥ ⇧ ⌘) and one other key, or the same modifier pressed twice (`Alt+Alt`, `Shift+Shift`, `Fn+Fn` on macOS), nothing else; two shortcuts cannot share a value. A double press is watched by the audio helper, which only sees that a key is down (never which letters you type), and only while a double press is set: on macOS it needs the Accessibility permission, on Linux it works on X11 sessions only (not Wayland, even with XWayland), and on Windows it needs no permission but a lone Alt tap still opens the focused app's menu bar and a lone Windows tap opens Start. A shortcut that cannot be registered (taken by another app, no longer valid) is reported once by a notification and no longer shown in the menu. You can also dictate straight into an open note with the "Dictate here" button; closing the note before the text arrives still adds it at the end of the note, a transcription can be cancelled while it runs, and starting a meeting during a dictation ends the dictation first (its words become a note, never part of the meeting) |
+| CLI | `khairan ask "what did we decide about the export?"` · `khairan export <id> [--format txt|srt|vtt]` · `khairan export <id> --format khairan [--transcript] [--password-file <file>] [--out <dir>]` · `khairan export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `khairan import <file>.khairan [--project <id>] [--confidential] [--update] [--password-file <file>]` · `khairan import <file>.khairan --merge-into <meeting id>` · `khairan export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `khairan import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `khairan import <recording or transcript> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `khairan import <folder or Granola export.csv> [--project <id or name>] [--confidential]` · `khairan meetings delete <id>… [--yes]` · `khairan doctor` · `khairan mcp` · `khairan mcp call <tool>` · `khairan listen status | start [--title <title>] [--project <id or name>] | stop` · `khairan skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
-`steno ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
+`khairan ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
 request cancelled, timed out), 3 when the request is refused by design (confidential meeting or
-project, local AI only, publishing outside), so `steno ask "…" > answer.md && …` stops there.
+project, local AI only, publishing outside), so `khairan ask "…" > answer.md && …` stops there.
 
-Give your agent read-only access to your notes and meetings: `steno skill install` (or Settings →
+Give your agent read-only access to your notes and meetings: `khairan skill install` (or Settings →
 Agent → "Khairan in your agent"). The skill is copied to `~/.claude/skills` and
-`~/.agents/skills`, and the `steno` MCP server is registered in Claude Code, Codex and Gemini CLI;
+`~/.agents/skills`, and the `khairan` MCP server is registered in Claude Code, Codex and Gemini CLI;
 running it again repairs a registration that still points to a former `steno` (after moving from
 `make install` to the `.deb`, for instance). For OpenCode, add a local MCP server that runs
-`steno mcp` to its configuration by hand ([docs/adapters.md](docs/adapters.md)).
-`steno skill uninstall` removes the skill and the server again.
+`khairan mcp` to its configuration by hand ([docs/adapters.md](docs/adapters.md)).
+`khairan skill uninstall` removes the skill and the server again.
 
 ### Team settings
 
@@ -694,8 +769,8 @@ A team can share a starter configuration: transcription vocabulary, voice verbs,
 keep a meeting out of correlation, excluded meeting titles, shorter retention. Start from
 [`docs/team-settings.example.toml`](docs/team-settings.example.toml) (made-up values), or
 export your own: Settings → Import / export → "Generate TOML", or
-`steno settings export team-settings.toml`. Each member imports it from the same screen (choose
-the file or paste it) or with `steno settings import team-settings.toml`; `steno settings show`
+`khairan settings export team-settings.toml`. Each member imports it from the same screen (choose
+the file or paste it) or with `khairan settings import team-settings.toml`; `khairan settings show`
 prints the result.
 
 The file holds no path and no personal data. An import never changes your name, role, appearance, theme, app icon,
@@ -715,19 +790,19 @@ The interface language and the consent message are shared when the file has them
   per meeting): one compact file per meeting in the `audio/` folder next to the database (mode
   600), without the asides, never for a confidential meeting (marking a meeting confidential
   deletes it), deleted with the meeting, by the transcript retention or with "Delete the audio".
-  It is in no export, `.steno` file, MCP tool or prompt ([`docs/decisions.md`](docs/decisions.md), D-004).
+  It is in no export, `.khairan` file, MCP tool or prompt ([`docs/decisions.md`](docs/decisions.md), D-004).
 - **Notes outside meetings** (the "Notes" section) are stored on your computer like meetings.
-  A confidential note never leaves it: no AI call, and `steno mcp` answers "note not found"
+  A confidential note never leaves it: no AI call, and `khairan mcp` answers "note not found"
   as for an unknown one. Only the non-confidential ones are readable by your agent, through
-  `steno mcp`, read-only. A note that cites confidential content (a meeting, an extract, a
+  `khairan mcp`, read-only. A note that cites confidential content (a meeting, an extract, a
   project, another note…) becomes confidential, and says which reference is the reason; only you
-  make it public again, once no confidential reference is left. Exports and `steno mcp` show a
-  cited person as typed in the note, never looked up. With `steno` ticked as a connector of
+  make it public again, once no confidential reference is left. Exports and `khairan mcp` show a
+  cited person as typed in the note, never looked up. With `khairan` ticked as a connector of
   Sténo's searches, your agent may read any public note while it answers: once a public note with
   text turns confidential or is deleted, a search still running is stopped, and the answers that may quote a
-  note are no longer sent to an agent again nor returned by `steno mcp` (you still see them).
-- **Everything is stored locally**: database `~/Library/Application Support/Steno/steno.db` on
-  macOS, `~/.local/share/Steno/steno.db` on Linux (mode 600). No Khairan server, no telemetry,
+  note are no longer sent to an agent again nor returned by `khairan mcp` (you still see them).
+- **Everything is stored locally**: database `~/Library/Application Support/Khairan/khairan.db` on
+  macOS, `~/.local/share/Khairan/khairan.db` on Linux (mode 600). No Khairan server, no telemetry,
   no account. Every file and folder Khairan keeps, and the ones you can add to customise it:
   [`docs/files.md`](docs/files.md).
 - **Delete everything** (Settings → Privacy) erases meetings, notes outside meetings, projects, saved repositories and
@@ -736,12 +811,15 @@ The interface language and the consent message are shared when the file has them
   CLIs (exact scope in [`SECURITY.md`](SECURITY.md)).
 - **Backups** (full copies of the database, mode 600) sit in the `backups/` folder next to it:
   one per day of use, kept 7 days at most (less with a shorter transcript retention), and the
-  last two taken before a database update. When you delete a meeting or a note, or the retention
-  deletes transcripts, Khairan replaces them all within a minute (at the next start if Khairan was
-  closed first) with a fresh copy that no longer holds them.
+  last two taken before a database update. When you delete a meeting, permanently delete a note
+  (or empty the trash, or after a trashed note's 30-day delay), or when the retention deletes
+  transcripts, Khairan replaces them all within a minute (at the next start if Khairan was closed
+  first) with a fresh copy that no longer holds them. While a deleted note waits in the 30-day
+  Trash, it remains in the database and backups so it can be restored, and is hidden from lists,
+  search, exports and MCP.
   A backup that fails (full disk…) never stops the retention or the deletion of old audio, but
   until one is written again the older backups keep what you deleted; you get a notification
-  (once a day) and `steno doctor` shows the cause.
+  (once a day) and `khairan doctor` shows the cause.
 - **Deleting a meeting** also removes the sessions Claude Code and Codex kept of it in their own
   history (`~/.claude/projects/`, `~/.codex/sessions/`); the other agents' history is not cleaned
   (see `SECURITY.md`).
@@ -751,7 +829,7 @@ The interface language and the consent message are shared when the file has them
   is sent at all. Its model is downloaded from Hugging Face only when you ask for it (checksum
   verified); it has no tool, no network access and runs in a separate process.
 - **Confidential meeting** (or project): no AI call that leaves the computer, and it is left out
-  of questions about past meetings and of `steno mcp`. With a local model downloaded, its summary
+  of questions about past meetings and of `khairan mcp`. With a local model downloaded, its summary
   is written on your computer by the local AI only (Settings → Privacy, « Local summary for
   confidential meetings », on by default; turn it off to keep no summary at all); never
   correlation, questions or automatic export. Meetings whose title contains "1:1", "RH", "entretien" or
@@ -778,7 +856,7 @@ The interface language and the consent message are shared when the file has them
   rewrites the file under its new name; a confidential or deleted meeting loses its file, found by
   the short id in its name (never a file whose header names another meeting). Switching the
   format rewrites the files already written. Headings follow the interface language.
-- **Asides** (held shortcut) are excluded from the summary, the export, search, `steno mcp` and
+- **Asides** (held shortcut) are excluded from the summary, the export, search, `khairan mcp` and
   notifications.
 - **The agent only reads** and does not receive the environment's API keys that would switch it
   from your subscription to API billing, unless explicitly enabled. Limiting its reads to the
@@ -834,27 +912,27 @@ J’utilise Khairan, un assistant de réunion, pour transcrire cette réunion et
 ## Architecture
 
 ```
-audio/StenoAudio/   Swift sidecar: Core Audio capture (process tap of the call app,
+audio/KhairanAudio/   Swift sidecar: Core Audio capture (process tap of the call app,
                      HAL microphone), Silero VAD, Parakeet v3 and Canary ASR (FluidAudio),
                      diarization → JSON lines
-crates/steno-audio-linux/
+crates/khairan-audio-linux/
                      Rust sidecar for Linux, same protocol: PulseAudio / PipeWire capture
                      (call app streams, microphone), WebRTC echo cancellation, Silero VAD,
                      Parakeet v3 and Canary ASR (sherpa-onnx), diarization, EDS calendar
-crates/steno-audio-windows/
+crates/khairan-audio-windows/
                      Rust sidecar for Windows (preview, not run on a real machine yet):
                      WASAPI capture (call app process trees, microphone), same pipeline
-crates/steno-audio-common/
+crates/khairan-audio-common/
                      Rust: the system-independent part of these sidecars (protocol, models,
                      pipeline, filters, echo cancellation, WAV, recording import)
-crates/steno-core/  Rust: SQLite (WAL + FTS5), job queue, wake word, echo filter,
+crates/khairan-core/  Rust: SQLite (WAL + FTS5), job queue, wake word, echo filter,
                      agent adapters, read-only policy, summary, context
-crates/steno-protocol/
+crates/khairan-protocol/
                      Rust: wire types of the sidecar protocol, shared by the core and the
                      Linux sidecar
-crates/steno-llm/   local AI helper (`steno-llm`, llama.cpp): writes summaries offline,
+crates/khairan-llm/   local AI helper (`khairan-llm`, llama.cpp): writes summaries offline,
                      the JSON block constrained to its schema
-crates/steno-cli/   `steno` CLI: ask, doctor, init, export, mcp, serve, replay, simulate
+crates/khairan-cli/   `khairan` CLI: ask, doctor, init, export, mcp, serve, replay, simulate
 app/src-tauri/       Tauri 2 app (menu bar, notifications, global shortcuts)
 app/ui/              Svelte 5 + Vite UI
 agent/               the agent's instructions, playbooks and skill, read-only policy
@@ -876,8 +954,8 @@ Component interfaces are described in [`docs/contracts.md`](docs/contracts.md), 
 [`docs/adapters.md`](docs/adapters.md), the original plan in [`PLAN.md`](PLAN.md), the project
 status in [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
-What Khairan 1.x keeps stable for your scripts and tools (`.steno` files, the MCP server's tools,
-the `steno` CLI, team settings, exports) and what stays internal (the HTTP backend, the sidecar
+What Khairan 1.x keeps stable for your scripts and tools (`.khairan` files, the MCP server's tools,
+the `khairan` CLI, team settings, exports) and what stays internal (the HTTP backend, the sidecar
 protocol, the database schema): [`docs/contracts.md`, Compatibility](docs/contracts.md#compatibility).
 
 ## FAQ
@@ -886,7 +964,7 @@ protocol, the database schema): [`docs/contracts.md`, Compatibility](docs/contra
 app is not notarized and macOS would block a downloaded copy. The installer first checks the
 package (its SHA-256 must be in the release's `SHA256SUMS`, signed with the release key once the
 maintainer checked the package's GitHub artifact attestation), then signs it on your Mac with a
-certificate created once in your keychain ("Steno Local Signing 2"), so macOS keeps the
+certificate created once in your keychain ("Khairan Local Signing"), so macOS keeps the
 microphone and system audio permissions across updates (if that certificate cannot be used, it
 signs ad hoc and macOS asks for the permissions again after each update). See [Installation](#installation) and
 [`SECURITY.md`](SECURITY.md).
@@ -904,7 +982,7 @@ agent CLI you already have, or the local AI, which costs nothing. Khairan does n
 environment's API keys to the agent, so it never switches it to API billing unless you allow it.
 
 **Windows?** Not supported yet: the port is in progress. A Windows audio sidecar exists
-(`crates/steno-audio-windows`: WASAPI capture of the call app and the microphone, the same speech
+(`crates/khairan-audio-windows`: WASAPI capture of the call app and the microphone, the same speech
 models, call detection and call titles, echo cancellation) but has not been run on a real
 machine yet. What the port takes, with measurements of the speech models on Windows, is in
 [`docs/spikes.md`, S6](docs/spikes.md#s6--windows-issue-946).

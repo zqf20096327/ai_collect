@@ -246,8 +246,8 @@ stream at `1M`.
 | DeepSeek-V4.1-Flash | SafeTensors | 200K | 4 | Vesperforge | 2,294.9 | 78.1 (78.2) | 356.2 | 349.7 / 349.7 | 202.4 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 1 | Vesperforge | 772.4 | 41.5 (41.5) | 1,296.6 | 1,293.5 | 134.8 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 4 | Vesperforge | 771.6 | 48.3 (48.8) | 5,187.1 | 5,176.6 / 5,176.6 | 161.1 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 1,191.0 | 24.8 (24.8) | 844.9 | 839.8 | 54.5 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 3,195.4 | 63.5 (63.9) | 259.5 | 251.5 / 251.5 | 49.8 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 1,188.2 | 28.5 (28.5) | 847.5 | 843.0 | 54.4 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 3,194.5 | 63.7 (64.1) | 259.6 | 251.7 / 251.7 | 49.8 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 864.6 | 45.9 (45.9) | 234.0 | 231.3 | 33.6 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | oMLX | 862.0 | 26.6 | 237.3 | 232.5 | 34.0 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `vllm-metal 0.34.0` | 646.5 | 27.4 | 314.6 | 310.0 | 71.7 |
@@ -364,6 +364,7 @@ oMLX Lightning).
 | M6 (16 GiB) | Anima Turbo, 10 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 157.4 | 7.7 |
 | M6 (16 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 68.7 | 4.5 |
 | M6 (16 GiB) | Anima Base, 30 steps | SafeTensors | 1024×1024 | 1 | `stable-diffusion.cpp` | 263.0 | 7.8 |
+| M6 (16 GiB) | MOSS-Image, 50 steps | SafeTensors | 1024×1024 | 1 | Vesperforge | 439.1 | 8.6 |
 <!-- /benchmarks:images -->
 
 All rows run the release binaries with default flags (`--precision auto`) and
@@ -449,9 +450,10 @@ libraries from the `mlx-metal` wheel into `<dir>/mlx`. Without `MLX_ROOT`,
 [oMLX](https://github.com/jundot/omlx) app; all sparse-attention, sampling,
 diffusion and super-resolution Metal kernels compile inline and run on any
 standard MLX `0.32.5` installation without external `.metallib` files.
-Pushing a `v*` tag runs `.github/workflows/release.yml`. It builds and tests
-the inference binaries and the harness with its embedded Web client, then
-publishes them in one archive.
+Pushing a `v*` tag runs `.github/workflows/release.yml`. It builds the inference
+binary and the harness with its embedded Web client, verifies both from the
+relocated archive, and publishes that archive. Engine CI runs the engine,
+CLI and server tests. Harness CI runs the harness, Web and desktop checks.
 
 ## Usage
 
@@ -509,7 +511,7 @@ Results are JSONL in completion order. Failed request lines preserve `"status": 
 | --- | --- | --- |
 | `--precision` | `auto` (default), `exact`, `fast` | `exact` runs canonical exact kernels (`TF32`/`FP32` for `MOSS-Image`). `auto` enables ragged cohort prefill sharing, `AUTO_CERTIFIED` plans in `src/precision.rs`, the approved sparse QSA prefill attention kernel with bit-exact block selection, `Ling-3.2` fused Metal kernels, `ERNIE-5.5` prefill kernels, and native `BF16` block projections with an `FP32` residual trunk for `MOSS-Image`. `fast` adds plans in `FAST_CERTIFIED`, which is currently empty so text runs match `auto`. Set `VESPERFORGE_CANDIDATE_PLAN` to select a candidate plan for gating. A request's `"precision"` overrides the flag, and while an exact request is active, new `auto` requests also run exact. |
 | `--sentinel` | `off`, `shadow` (default), `active` | Batch mode only. Watches each lane for non-finite logits, repeated-token loops and a broken output `"contract"` (`"json"` or `{"json_schema": ...}`). `shadow` counts only. `active` replays a lossy lane once with the exact plan when a prompt frontier is available and nothing was streamed yet (subject to a 2% wall-clock token bucket with a 60 s burst, recording `fallback_suppressed` when exhausted), otherwise marks it `fallback_recommended`. Exact lanes are only counted. |
-| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN (at `--streams` 1, 2 or 4) load by default. DSpark loads by default when wired memory headroom allows in single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash` and `ERNIE-5.5-Flash-Preview`, and in both single-prompt (`W=1`) and `--requests` (`--streams` 1, 2 or 4) runs on `Inkling-2-Mini`. Set `VESPERFORGE_DSV41_DSPARK_BATCH_K=1..5` to enable DeepSeek neural DSpark for two to 32 streams when memory permits. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
+| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN (at `--streams` 1, 2 or 4) load by default. DSpark loads by default when wired memory headroom allows in single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash` and `ERNIE-5.5-Flash-Preview`, and in both single-prompt (`W=1`) and `--requests` (`--streams` 1, 2 or 4) runs on `Inkling-2-Mini`. Set `VESPERFORGE_DSV41_DSPARK_BATCH_K=1..5` to enable DeepSeek neural DSpark for two to 32 streams when memory permits. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next, Qwen4 MoE or Ling-3.2-air stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
 | `--mtp-file` | GGUF file | Enable the matching single-layer Flash-Next or Qwen4 MoE MTP head for a GGUF `--model` without embedded MTP. Requires greedy unconstrained decoding and an MTP-compatible precision plan. Conflicts with `--no-mtp` and `--draft-model`. |
 | `--draft-model` | directory | Opt-in external Apache-2.0/MIT DFlash2 speculative draft model directory (`Qwen3.8-27B` `W=1..4`, `Qwen4-35B-A3B` / `Qwen3.8-Flash-Next` `W=1`). Supports greedy and unconstrained sampled decoding with `presence_penalty == 0`. On a NAX GPU, `auto` and `fast` use NAX projections for eligible eight-row Qwen3.8-27B verification at `W=1`. Requests with an output grammar or nonzero `presence_penalty` use ordinary decoding. Unsupported with `--image`, `--mtp` or `--mtp-probe`. |
 | `--draft-quant` | `q4` (default), `q8`, `bf16` | Weight layout for `--draft-model`. Requires `--draft-model`. Eight-row NAX projection verification requires a Q4 draft with a block size of at least eight and supported affine target projections. |

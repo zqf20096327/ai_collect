@@ -19,7 +19,7 @@ On hardware the person owns. A capability microkernel in Rust, post-quantum sign
 
 > [!IMPORTANT]
 > **0.9.4 is not yet released.** It ships when all 323 [release gates](docs/release/0.9.4-gates.md) pass
-> on one booted image; 2 have passed. No Agora contract is deployed, and nothing here has had an
+> on one booted image; 3 have passed. No Agora contract is deployed, and nothing here has had an
 > external audit.
 
 ## At a glance
@@ -27,14 +27,14 @@ On hardware the person owns. A capability microkernel in Rust, post-quantum sign
 | | Figure | Source |
 |---|---:|---|
 | Capability bits, each checked on every NØNOS system call | **52** | [`abi/caps.toml`](abi/caps.toml) |
-| Native system calls, 36 more than 0.9.3.5 | **232** | [`abi/syscalls.toml`](abi/syscalls.toml) |
-| Capsules in the tree: drivers, services, apps and test suites, each in its own box | **190** | `Capsule.mk` files on main |
+| Native system calls, 37 more than 0.9.3.5 | **233** | [`abi/syscalls.toml`](abi/syscalls.toml) |
+| Capsules in the tree: drivers, services, apps and test suites, each in its own box | **191** | `Capsule.mk` files on main |
 | Linux calls served, of 373; the rest refused by name, none unserved | **256** | [Linux personality](docs/release/0.9.4-what-is-new/linux-personality.md) |
 | Languages ported to the NØNOS C library or Rust std | **20** | [Runtimes](docs/release/0.9.4-what-is-new/runtimes-and-compilers.md) |
 | Enrolment of 170 capsules into slot-bound trees, 4 cores | **0.11 s**, was 101 s | [Formal and proofs](docs/release/0.9.4-what-is-new/formal-and-proofs.md) |
 | Lean 4 theorems in `verification/lean`, in the proof corpus root, no `sorry` | **1,586** | [Formal, F-2](docs/release/0.9.4/formal.md) |
-| Kani harnesses in `userland`, each a bounded model check | **120** | [Formal](docs/release/0.9.4/formal.md) |
-| Runnable proof crates under `userland`, each its own cargo test suite | **260** | [`tools/nix/checks.nix`](tools/nix/checks.nix) |
+| Kani harnesses in `userland`, each a bounded model check | **122** | [Formal](docs/release/0.9.4/formal.md) |
+| Runnable proof crates under `userland`, each its own cargo test suite | **272** | [`tools/nix/checks.nix`](tools/nix/checks.nix) |
 | Tide decode against llama.cpp, four x86 classes, KVM guest | **1.12x to 1.55x** | [Measured](docs/userland/tide/measured.md) |
 
 ## The system

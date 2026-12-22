@@ -9,7 +9,7 @@
 
 A curated collection of [Claude Code](https://claude.ai/claude-code) skills organized by job role. Each skill is a packaged workflow grounded in a proven book or methodology - Claude invokes it automatically, or you trigger it with a `/skill-name` command.
 
-**186 skills across 19 roles.** PM, QA, Engineer, Designer, DevOps, Leadership, Program Delivery, Customer Success, Recruiter, Consultant, Sales, Marketing, Founder, Data Engineer, Data Scientist, Security, Researcher, Accountant, and Business Analyst, plus shared skills installed with every role.
+**187 skills across 19 roles.** PM, QA, Engineer, Designer, DevOps, Leadership, Program Delivery, Customer Success, Recruiter, Consultant, Sales, Marketing, Founder, Data Engineer, Data Scientist, Security, Researcher, Accountant, and Business Analyst, plus shared skills installed with every role.
 
 ## Install as a plugin
 
@@ -361,9 +361,10 @@ bash scripts/install.sh --role pm --project
 | `diagram-generator` | Generate any Mermaid diagram (flowchart, sequence, state, ER, journey, mindmap, timeline, gantt, sankey, quadrant, class, gitgraph) from a description, ticket, spec, or file, with optional one-file HTML preview |
 | `confluence-to-md` | Pull Confluence pages into clean GitHub-Flavored Markdown with image download, @mention resolution, and 10 storage format edge case handlers |
 | `md-to-confluence` | Push markdown to Confluence with image upload, TOC, wide tables, auto-numbering, date macros, and 9 post-push quality checks |
-| `draft-email` | Draft professional HTML emails (MoM, status, decisions) and save as provider drafts (Zoho reference impl) |
+| `draft-email` | Draft any work email by audience (7) and goal (8) with named frameworks, a mechanical checker and evidence pack, saved as a Gmail draft via Composio (never sends) |
 | `youtube-transcript` | Fetch transcripts and captions from YouTube videos |
 | `better-way` | Challenge a stated approach and propose a clearly better one, with one pick, before building |
+| `quality-lenses` | Turn a plain-words build request into the named qualities a top team would apply, prove each one, and grow a glossary as you go |
 | `teach-me` | Teach a topic, video, article, PR or spec in three stages with restatement, quizzes and a running checklist doc until understanding is proven |
 
 ## Update Skills

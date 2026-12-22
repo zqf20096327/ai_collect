@@ -26,11 +26,12 @@
 - **Garage and compare:** save vehicles and compare up to 3 side by side.
 - **Car quiz:** daily quizzes, logo challenges, badges and leaderboards.
 
-## Install
+## How to Install
 
 1. Download the APK from the [latest release](https://github.com/WireonwebLabs/Vehox-AI-is-the-ultimate-AI-car-scanner-vehicle-community-for-real-enthusiasts./releases/latest).
-2. Open it on your Android phone and allow installation from your browser if asked.
-3. Take a photo of any vehicle.
+2. Open it on your Android phone.
+3. If asked, allow installation from unknown sources. This is normal for an app installed outside a store.
+4. Take a photo of any vehicle.
 
 ## FAQ
 

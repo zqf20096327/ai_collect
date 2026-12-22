@@ -24,11 +24,12 @@
   <a href="#quick-start">90 秒上手</a> &nbsp;·&nbsp;
   <a href="#faq">常见问题</a> &nbsp;·&nbsp;
   <a href="doc/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97.md">更新日志</a> &nbsp;·&nbsp;
-  <a href="#dev-guide">参与共建</a>
+  <a href="#dev-guide">参与共建</a> &nbsp;·&nbsp;
+  <a href="#sponsor">支持择栖</a>
 </p>
 
-<img src="doc/screenshots/01-overview.png" alt="择栖总览工作台" width="100%" /><br/>
-<sub>总览工作台 · 多平台在招岗位、优先推荐、投后进度与市场风向一屏掌控 · <a href="https://www.bilibili.com/video/BV1L3CVzsEFK/">前往 B 站观看项目介绍视频</a></sub>
+<img src="doc/screenshots/00-hero-showcase.webp" alt="择栖实机界面演示：市场行情与技能热榜、写字楼商圈热力地图、10 维打星与多 Offer 对比" width="100%" /><br/>
+<sub>实机演示（宋瓷天青主题 · 示例数据）· 市场行情与技能热榜 TOP20、写字楼商圈热力地图、10 维打星权重与多 Offer 有效时薪对比 · <a href="https://www.bilibili.com/video/BV1L3CVzsEFK/">前往 B 站观看完整视频</a></sub>
 
 </div>
 
@@ -446,12 +447,53 @@ zeqi/
   - **[@Hummin12356](https://github.com/Hummin12356)**：贡献 macOS `.app` / `.dmg` 桌面端打包与真机验签链路（[#17](https://github.com/banbanzhige/zeqi/pull/17)）。
   - **[@Sisyphus-seeker](https://github.com/Sisyphus-seeker)**：修复受限 Windows 环境下系统托盘初始化失败导致的桌面壳闪退问题（[#1](https://github.com/banbanzhige/zeqi/pull/1)）。
 - **产品建议与社区反馈**：
+  - **B 站志愿者测试员 `@相遇`**：在 `v1.2.5` 与 `v1.2.6` 多轮内测期间持续承担大量真机实测、对照验证与问题排查反馈，直接推动攻克 Boss 图片简历秒级送达与半开断连防护、PC 网页端单会话窗口收口、关键词批量拆词与常拒精准调优以及多项交互细节修复。
   - **[@SIGEER2222](https://github.com/SIGEER2222)**：连续提出沟通回复参谋、岗位池防积压水位闸、卡片消息分流、拒岗原因回流与每日跟进简报等 5 项高价值方案建议（[#2](https://github.com/banbanzhige/zeqi/issues/2)–[#6](https://github.com/banbanzhige/zeqi/issues/6)），均已落地正式版本。
   - 同时感谢 **[@bfrontend](https://github.com/bfrontend)**（[#16](https://github.com/banbanzhige/zeqi/issues/16)）以及所有在 GitHub Issues 与 B 站评论区反馈使用体验、提供平台改版线索、分享求职场景与点亮 Star 的朋友们——每一条认真写下的反馈，都在让择栖变得更稳、更顺手。
 
 <a href="https://github.com/banbanzhige/zeqi/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=banbanzhige/zeqi" alt="择栖代码贡献者" />
 </a>
+
+<p align="center">
+  <img src="doc/assets/divider-celadon.png" alt="" width="640" />
+</p>
+
+<a id="sponsor"></a>
+
+## <img src="doc/assets/icons/bird.svg" width="22" height="22" alt="" />&nbsp;&nbsp;支持择栖 · 随缘请喝杯茶
+
+择栖面向个人求职者**永久免费开源**。如果你正在求职、手头正紧，完全不必破费——安心用它少走弯路、早日拿到心仪 Offer，就是对项目最好的回馈。
+
+如果择栖帮你省下了不少刷岗精力，或等你顺利上岸、手头宽裕时，欢迎随缘请作者喝杯茶，分担一点日常高频迭代研发的 **AI 算力（Token）消耗**与**域名及基础公益服务开销**：
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center">微信赞赏码（推荐 · 3 秒直扫）</th>
+      <th width="50%" align="center">爱发电（微信 / 支付宝 · 留言墙）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle">
+        <img src="doc/assets/sponsor-wechat.png" alt="择栖微信赞赏码（收款昵称：QB）" width="184" /><br/>
+        <sub>微信扫码随缘赞赏 · 请核对收款昵称：<b>QB</b></sub>
+      </td>
+      <td align="center" valign="middle">
+        <p>适合习惯使用<b>支付宝</b>或希望留下祝福与建议的朋友<br/>主页已开启<b>自选金额发电</b>，可随缘单次支持</p>
+        <p>
+          <a href="https://ifdian.net/a/banbanzhige">
+            <img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E5%89%8D%E5%BE%80%E6%8B%A9%E6%A0%96%E4%B8%BB%E9%A1%B5-1F6460?style=for-the-badge&labelColor=EAF4F1" alt="前往择栖爱发电主页" />
+          </a>
+        </p>
+        <sub><code>https://ifdian.net/a/banbanzhige</code></sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+> **透明边界说明**：赞赏完全自愿，软件所有功能永久免费、不设 VIP 或付费解锁，亦不构成任何商业授权（企业或商用请按 [`NOTICE`](NOTICE) 联系邮箱）。请认准本仓库官方页面与微信核对昵称 `QB`，警惕任何第三方二次打包或收费倒卖。
 
 ## Star History
 

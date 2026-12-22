@@ -8,14 +8,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Zer0Qing/Muse/releases/latest"><img src="https://img.shields.io/github/v/release/Zer0Qing/Muse?style=flat-square&label=release" alt="Latest release"></a>
+  <a href="https://github.com/Zer0Qing/Mulin/releases/latest"><img src="https://img.shields.io/github/v/release/Zer0Qing/Mulin?style=flat-square&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue.svg?style=flat-square" alt="License: GPL v3"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-brightgreen?style=flat-square" alt="Android 8.0+">
 </p>
 <p align="center">
   <a href="https://qm.qq.com/q/905451314"><img src="https://img.shields.io/badge/QQ群-905451314-0366CC?style=for-the-badge&logo=qq&logoColor=white" alt="QQ群"></a>
-  <a href="https://museai.ltd"><img src="https://img.shields.io/badge/官网-museai.ltd-blueviolet?style=for-the-badge" alt="官网"></a>
-  <a href="https://museai.ltd/download/"><img src="https://img.shields.io/badge/Download-APK-brightgreen?style=for-the-badge&logo=android" alt="Download"></a>
+  <a href="https://getmulin.com"><img src="https://img.shields.io/badge/官网-getmulin.com-blueviolet?style=for-the-badge" alt="官网"></a>
+  <a href="https://getmulin.com/download/"><img src="https://img.shields.io/badge/Download-APK-brightgreen?style=for-the-badge&logo=android" alt="Download"></a>
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@
 
 ## 下载安装
 
-最新公开版为 **v2.7.22**，支持 **Android 8.0（API 26）及以上**。
+最新公开版为 **v2.9.1**，支持 **Android 8.0（API 26）及以上**。
 
 | 你的设备 | 选择的 APK |
 | --- | --- |
@@ -51,8 +51,8 @@
 | 较旧的 32 位 ARM 设备 | `armeabi-v7a` |
 | 不确定架构，或使用 x86/x86_64 模拟器 | `universal`（体积较大） |
 
-- [GitHub Releases](https://github.com/Zer0Qing/Muse/releases/latest)
-- [官网下载安装包](https://museai.ltd/download/)
+- [GitHub Releases](https://github.com/Zer0Qing/Mulin/releases/latest)
+- [官网下载安装包](https://getmulin.com/download/)
 
 从上方任一官方入口下载。已有正式版时，安装同签名的新版 APK 即可覆盖升级，建议先备份本地数据。
 
@@ -82,6 +82,7 @@
 - **两种首页布局**：既保留了「Agent / 对话 / 群聊」三页切换，也提供打开即聊的「极简抽屉」模式。
 - **稳定的流式输出**：支持随时打断与断网重连续写；遇到空流、断流会自动切回非流式兜底。支持思考强度分级（OFF 到 XHIGH），推理过程默认折叠。
 - **顺手的排版与阅读**：自动在中文、英文单词、数字和行内代码之间留出合适间距（不会破坏链接和数学公式）；支持代码高亮（20+ 语言）、KaTeX 公式、Mermaid 图表与全屏长文阅读器。
+- **小应用** 打开助手对话的 **＋ → 小应用**，就能直接使用今日概览或专注计时。也可以点对话卡片上的图钉，把常用工具留在小应用里，下次从右上角 **更多 → 小应用** 再打开。
 - **会互动的卡片**：助手可以输出 HTML/SVG 卡片，卡片内部支持直接向助手静默提问并保存进度（适合做五子棋、单词卡片、小工具），不会每点一下就往聊天区发一堆废话。
 - **多模型与辅助路由**：主对话、标题生成、对话压缩、记忆整理可以分开配模型；不支持看图的模型发图片时，会自动借用视觉模型转述图片内容。
 - **搜索、语音与多模态**：支持联网搜索（内置多种引擎及自定义 JSON 检索）、内置浏览器实时预览、流式语音输入、本地/云端 TTS 与音色克隆，以及 PDF / DOCX / EPUB / 离线 OCR 解析。

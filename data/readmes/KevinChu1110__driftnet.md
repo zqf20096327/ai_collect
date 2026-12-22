@@ -9,7 +9,7 @@
 
 **[▶ Try the demo](https://kevinchu1110.github.io/driftnet/demo/)** · **[Quick start](#-quick-start)** · **[Website](https://kevinchu1110.github.io/driftnet/)** · **[Chrome extension](https://chromewebstore.google.com/detail/driftnet/inmlinbodfopmanbllkkjcgheelacddm)** · **[Docs](#-docs)**
 
-🆕 **2.0 is out:** the MCP tool set is rebuilt as 15 tools, each with one clear job and a structured result; agents can read notes back and rewrite them, and Grok (xAI) joins the model providers. **Upgrading from 1.x?** Some tool names changed, so check the upgrade table. [What's new and how to upgrade](https://github.com/KevinChu1110/driftnet/releases/tag/v2.0.0) · [Security model](docs/security.md) · [What stays stable](docs/stability.md)
+🆕 **2.0 is out:** the MCP tool set has clear jobs and structured results; agents can read notes back and rewrite them, and Grok (xAI) joins the model providers. **Upgrading from 1.x?** Some tool names changed, so check the upgrade table. [What's new and how to upgrade](https://github.com/KevinChu1110/driftnet/releases/tag/v2.0.0) · [Security model](docs/security.md) · [What stays stable](docs/stability.md)
 
 [![npm](https://img.shields.io/npm/v/driftnet?logo=npm&color=CB3837)](https://www.npmjs.com/package/driftnet)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/driftnet/inmlinbodfopmanbllkkjcgheelacddm)
@@ -90,7 +90,7 @@ A card shows up within 5–30 seconds: what it is, why it might matter to you, a
 
 | You are | Start with | Model |
 |---|---|---|
-| Just me, on my computer | The [Chrome extension](docs/chrome-extension.md) and [the web page](docs/web-page.md) | Ollama, Grok (xAI), or none — see [Models](docs/models.md) |
+| Just me, on my computer | The [Chrome extension](docs/chrome-extension.md) and [the web page](docs/web-page.md) | Ollama, [Apple's on-device model via apfel](docs/models.md#apple-on-device-model-with-apfel), Grok (xAI), or none — see [Models](docs/models.md) |
 | A group chat | A Discord, Telegram, Slack or LINE bot, see [Ways in](docs/ways-in.md) | Any, including Grok (xAI) |
 | My agents | [MCP, the Claude Code plugin or the agent queue](docs/agents.md) | None needed: the agent does the reading |
 
@@ -131,7 +131,7 @@ Without `start`, the container is the MCP server over stdio (`docker run -i --rm
 - **Port 8787 is in use**: another driftnet is probably running; open http://localhost:8787, or start this one with `PORT=8788`.
 - **`driftnet needs Node 22.13 or newer`**: install it with `nvm install 22` or from [nodejs.org](https://nodejs.org).
 - **Cards stay ⏳ with no summary**: no model is set up yet. Choose one in ⚙ Settings → AI, or let your agent work the queue ([Agents](docs/agents.md)).
-- **Opened from another computer and got `421`**: without a password driftnet only answers on this machine. Set a password (`DRIFTNET_TOKEN`), or list the address in `DRIFTNET_ALLOWED_HOSTS`.
+- **Opened from another computer and got `421`**: list the address in `DRIFTNET_ALLOWED_HOSTS`. Without `DRIFTNET_TOKEN`, remote visitors can only read in public mode; set a password to allow remote changes, or set `DRIFTNET_ACCESS=private` to protect reads too.
 
 </details>
 
@@ -205,11 +205,11 @@ bot ▸ 📌 This week in AI (3/11)｜News ＋ Paperclip, RealWonder
 > [!IMPORTANT]
 > The catalogue stays on your machine. To judge and summarise a link, driftnet sends a **digest**
 > (title, outline, the chat text it was shared with) to **TypeSafe** if Jev is on and to **your
-> model provider** if one is set. Chat messages without a link are never processed or stored. With
-> Ollama and `DRIFTNET_JUDGE=off`, nothing leaves your machine. Take it all with you any time: export
-> to Markdown or an Obsidian / Notion vault from the sidebar, or `GET /api/export`. If you turn it on
-> (`DRIFTNET_UPDATE_CHECK=1`), the only other call driftnet makes on its own is the once-a-day check for
-> a new version (a plain request to the npm registry); it is off unless turned on.
+> model provider** if one is set. Chat messages without a link are never processed or stored.
+> Ollama with `DRIFTNET_JUDGE=off` keeps model processing local, but driftnet may still request saved
+> URLs and contact services such as GitHub or configured chat platforms to perform its features.
+> Optional update checks (`DRIFTNET_UPDATE_CHECK=1`) contact the npm registry. Export your catalogue
+> to Markdown or an Obsidian / Notion vault from the sidebar, or use `GET /api/export`.
 
 ### Backup and restore
 

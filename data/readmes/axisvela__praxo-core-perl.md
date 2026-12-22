@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `Praxo::Core` |
 | Registry | [CPAN (MetaCPAN index)](https://metacpan.org/dist/Praxo-Core) |
 | Install | `cpanm Praxo::Core` |
-| Current version | `0.16.0` |
+| Current version | `0.18.0` |
 | Registry publication | published |
-| Publication status | published baseline 0.10.0 on CPAN; source tag perl/v0.16.0; portable configuration; 0.12.3 publication pending |
-| Canonical source tag | [`perl/v0.16.0`](https://github.com/axisvela/praxo-core/tree/perl/v0.16.0) |
+| Publication status | published baseline 0.10.0 on CPAN; source tag perl/v0.18.0; portable configuration; 0.12.3 publication pending |
+| Canonical source tag | [`perl/v0.18.0`](https://github.com/axisvela/praxo-core/tree/perl/v0.18.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/perl/ |
@@ -63,7 +63,7 @@ See the [full Perl README](language/perl/README.md) for complete installation, b
 | Gemini model | native | `Praxo::Adapters::Gemini`; `generate_stream` reassembles Gemini SSE |
 | MCP client | native | `Praxo::Adapters::MCP`; stdio, plus `Praxo::Adapters::MCPHTTP` for Streamable HTTP 2025-03-26 |
 | Harmovela sink | native | `Praxo::Adapters::Harmovela` |
-| OpenTelemetry sink | native (transport seam) | `Praxo::Adapters::Otel`; caller supplies transport |
+| OpenTelemetry sink | native (transport seam) | `Praxo::Adapters::Otel` and `Praxo::Adapters::OtelMetrics`; caller supplies transport |
 | Subagent delegation | native (synchronous seam) | `subagent_run`; no asynchronous manager |
 | Retriever | native | `document`, `func_retriever`, `retrieve_documents` |
 

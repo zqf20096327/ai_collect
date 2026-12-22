@@ -335,7 +335,10 @@ Enter to skip; you can add it later from the web UI).
   children simply move up a level.
 - **Quota gauges + pace guard** — 5h and 7d subscription usage, with an
   optional block when you're burning faster than the window elapses (any
-  message can force through).
+  message can force through). An admin can switch the guard off for the whole
+  instance (version menu → *New agents* → *Pace guard*, `POST /pace-guard`):
+  messages are then never held back and auto-retries never wait, while the
+  gauges keep showing usage.
   On an instance whose agents run on a long-lived `setup-token` (multi-tenant),
   that token cannot read usage (it is scoped `user:inference` only), so the gauges
   stay blank unless you add the **usage gauge login**: version menu → *Set up
@@ -1468,7 +1471,4 @@ know before opening it up:
   hand the network a shell.
 - **That password is the `admin` account.** With it set, the login page gains a
   user field — leave it blank to sign in as the admin. An admin can then invite
-  other people from the **Users** panel: each invitation is a single-use link,
-  valid 48 hours, on which the invitee chooses their own password, so the admin
-  never learns it — and redeeming the link signs them in straight away. The ⋯
-  menu names who you 
+  other people from the **Use

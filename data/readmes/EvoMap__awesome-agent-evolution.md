@@ -61,6 +61,7 @@ Projects focused on enabling AI agents to evolve, learn, and improve autonomousl
 - [**agent-qa**](https://github.com/vostride/agent-qa#readme) - Self-improving QA agent for natural-language web and mobile tests, using persistent run memory to adapt to UI changes and catch regressions. Source-available under FSL-1.1-ALv2: use is permitted except to provide a competing commercial product or service, and each release converts to Apache-2.0 after two years. by [@vostride](https://github.com/vostride) (839 stars)
 - [**SEAgent**](https://github.com/SunzeY/SEAgent#readme) - Self-Evolving Computer Use Agent with Autonomous Learning from Experience. by [@SunzeY](https://github.com/SunzeY) (265 stars)
 - [**AgentDescent**](https://github.com/Birfy/agentdescent#readme) - Parallel, asynchronous optimizer for self-evolving agents: workers propose diffs to a shared library of skills, prompts and harnesses, and an aggregator resolves conflicts and accepts merges on a Beta posterior over held-out reward. by [@Birfy](https://github.com/Birfy) (18 stars)
+- [**Habitat**](https://github.com/EigenformAI/habitat#readme) - Local environment where open-weight agents steer their own activations and choose which of their experiences to train into LoRA adapters for later sessions. by [@EigenformAI](https://github.com/EigenformAI) (11 stars)
 - [**EVA**](https://github.com/arturkorb3/eva-evolutional-agent#readme) - Experimental Docker-sandboxed self-evolving agent with candidate-release tests, supervisor and kernel gates, and an auditable promotion and rollback ledger. by [@arturkorb3](https://github.com/arturkorb3) (3 stars)
 <!-- /AUTOGEN:evolution -->
 
@@ -94,6 +95,7 @@ Vector, graph, episodic, and hybrid memory architectures for persistent agent co
 - [**TeleMem**](https://github.com/TeleAI-UAGI/telemem#readme) - High-performance drop-in Mem0 replacement. 19% higher accuracy, 43% fewer tokens, and 2.1x speedup via narrative dynamic extraction. by [@TeleAI-UAGI](https://github.com/TeleAI-UAGI) (498 stars)
 - [**ClickHouse Loom**](https://github.com/ClickHouse/loom#readme) - Self-hosted memory server shared by a team's coding agents, with lessons linked to the functions and files they name and flagged when that code moves or changes. by [@ClickHouse](https://github.com/ClickHouse) (333 stars)
 - [**Statewave**](https://github.com/smaramwbc/statewave#readme) - Memory runtime that compiles agent events into reproducible, provenance-tagged context bundles. Self-hosted on Postgres + pgvector. by [@smaramwbc](https://github.com/smaramwbc) (253 stars)
+- [**Lobu**](https://github.com/lobu-ai/lobu#readme) - Open-source context layer and ontology for AI agents that defines entities, relationships, segments, and metrics once so every agent reads them the same way, with shared permission-aware memory, live tools, and durable Automations. by [@lobu-ai](https://github.com/lobu-ai) (244 stars)
 - [**Mnemoverse**](https://github.com/mnemoverse/mcp-memory-server#readme) - Persistent memory for AI agents over MCP. Hosted remote server with OAuth or local npx with a key; recall is re-ranked by feedback on whether a memory helped. by [@mnemoverse](https://github.com/mnemoverse) (30 stars)
 - [**Awareness Local**](https://github.com/everest-an/Awareness-Market#readme) - Local-first MCP memory server for AI coding agents with Markdown-backed cross-session memory, SQLite FTS5, and local embedding retrieval. by [@everest-an](https://github.com/everest-an) (13 stars)
 <!-- /AUTOGEN:memory -->
@@ -216,6 +218,7 @@ Projects focused on controlling agent actions, enforcing policies, and preventin
 - [**AgentDoG**](https://github.com/AI45Lab/AgentDoG#readme) - Diagnostic guardrail framework for AI agent safety and security. Detects and intercepts unsafe agent behavior at runtime. by [@AI45Lab](https://github.com/AI45Lab) (1,055 stars)
 - [**SEMAPRAX**](https://github.com/wavect/semaprax#readme) - Beta systems language and toolchain for coding-agent workflows, with semantic graph and context inspection and review- and replay-checked semantic patch transactions. by [@wavect](https://github.com/wavect) (25 stars)
 - [**Memory Poisoning Lab**](https://github.com/RishabhPande/memory-poison-lab#readme) - Local teaching range for agent-memory poisoning with six synthetic scenarios, scripted deterministic agents, origin-aware defenses, and conflict-scoped repair. by [@RishabhPande](https://github.com/RishabhPande) (1 star)
+- [**EvoPrivacy**](https://github.com/yagobski/EvoPrivacy#readme) - Code and stored logs for measuring and confining cross-context disclosure drift in self-evolving LLM agents by binding each learned procedure or memory note to the role, purpose and consent state of its source episode. by [@yagobski](https://github.com/yagobski) (1 star)
 <!-- /AUTOGEN:safety -->
 
 ## Embodied AI
@@ -259,6 +262,7 @@ Projects connecting AI agents to physical devices, robotics, and real-world envi
 - [SAGE: Multi-Agent Self-Evolution for LLM Reasoning](https://arxiv.org/abs/2603.15255) (arXiv'26) - Four co-evolving agents from shared LLM backbone.
 - [Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction](https://arxiv.org/abs/2611.10439v1) (arXiv'26) - MixUA distills independent user-agent trajectories into user-agent, user, agent, or global memory scopes to support experience transfer under privacy constraints.
 - [Survival is the Only Reward: Sustainable Self-Training Through Environment-Mediated Selection](https://arxiv.org/abs/2601.12310v3) (arXiv'26) - Negative-space learning in containerised Linux sandboxes where only coding trajectories that persistently free storage space without breaking the environment feed iterative LoRA SFT, without a reward model, human labels, or LLM judge.
+- [Aspire: Can Models Self-Evolve from Vague Goals?](https://arxiv.org/abs/2608.31111) (arXiv'26) - Tests how agents update model weights or their harness from a broad goal while downstream evaluation tasks stay hidden.
 
 ### Memory Optimization
 
@@ -270,6 +274,7 @@ Projects connecting AI agents to physical devices, robotics, and real-world envi
 - [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) (ICML'25) - Memory tied to agent workflow patterns.
 - [MemoryBank: Enhancing Large Language Models with Long-Term Memory](https://arxiv.org/abs/2305.10250) (AAAI'24) - Structured long-term memory for LLMs.
 - [Compress to Impress](https://aclanthology.org/2025.coling-main.51/) (COLING'25) - Compression-based memory for extended dialogues.
+- [EviLoom: Query-Time Evidence Weaving from Multimodal Memory](https://arxiv.org/abs/2612.26268) (arXiv'26) - Decides which memory records to combine and which visual details to read only after the question is known. Up to 3.8 points higher overall score on ATM-Bench, with at least 5.6x lower online cost than the strongest baselines.
 
 ### Prompt and Behaviour Evolution
 
@@ -300,6 +305,7 @@ Projects connecting AI agents to physical devices, robotics, and real-world envi
 - [AGENTSAFE: Unified Framework for Ethical Assurance and Governance](https://arxiv.org/abs/2512.03180) (arXiv'25) - Design, runtime, and audit controls covering the agentic loop.
 - [OpenGuardrails: Context-Aware AI Guardrails Platform](https://arxiv.org/abs/2510.19169) (arXiv'25) - Per-request configurable detection for content-safety violations, model-manipulation attacks, and sensitive-data leakage.
 - [Jailbreaking LLMs' Safeguard with Universal Magic Words for Text Embedding Models](https://arxiv.org/abs/2501.18280) (arXiv'25) - Universal suffix that manipulates text-embedding similarity to bypass safety guardrails across ChatGPT, DeepSeek, and Qwen.
+- [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) (arXiv'26) - Shows that lessons a self-evolving agent learns in one authorization context raise policy-denied disclosures in others, 1.7-3.2x after six generations on six open models. Binding each learned artifact to its source policy key confines the effect at a 2-8 point cost in raw task completion.
 
 ### Embodied AI and Robotics
 

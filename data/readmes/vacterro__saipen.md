@@ -36,7 +36,9 @@ Ever reopened an AI coding session and discovered that your agent forgot the goa
 
 ## Quick start
 
-You need [Rust 1.89 or newer](https://rustup.rs/) and Git. Install the CLI from source:
+**Windows:** download and start [**SAIPEN-Setup.exe**](https://github.com/vacterro/saipen/releases/latest/download/SAIPEN-Setup.exe). It needs no administrator rights. Then open a terminal in your project folder and type `saipen init --claude` (or `--codex`). To remove it, use Windows Settings → Apps → SAIPEN; your project memory stays. The file has no paid signature: if Windows asks, press **More info**, then **Run anyway**.
+
+**From source, on any system:** you need [Rust 1.89 or newer](https://rustup.rs/) and Git. Then:
 
 ```sh
 git clone https://github.com/vacterro/saipen.git
@@ -47,6 +49,8 @@ cargo install --path . --locked
 > [!NOTE]
 > **Windows:** Rust's default toolchain links with the Visual Studio C++ Build Tools. Without them `cargo install` stops with `linker link.exe not found`. Install the Build Tools (the "Desktop development with C++" workload), or use Rust's self-contained GNU toolchain instead:
 > `rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal` and then `cargo +stable-x86_64-pc-windows-gnu install --path . --locked`
+
+If you have a prepared Windows x64 release archive, unzip it, verify its `SHA256SUMS`, and use the bundled `saipen.exe` (or copy it to a stable path such as `~/.saipen/bin/saipen.exe`). The [technical reference](README.reference.md#install-and-verify) covers release archives, upgrade and uninstall.
 
 In your own project directory (replace the example goal with your own):
 
@@ -67,11 +71,17 @@ saipen
 
 `goal done` normally requires current-tree evidence. A failed, stale, or invalid check is not a pass. The [technical reference](README.reference.md#use) explains the ad-hoc checks, explicit evidence and override exceptions.
 
+To **upgrade**, run `cargo install --path . --locked --force` from the new source, or replace the stable binary the hooks call (such as `~/.saipen/bin/saipen.exe`) with the new release binary. Your `.saipen/` store, `~/.saipen/style.md` and journal stay in place. To **uninstall**, remove the binary (`cargo uninstall saipen` or delete the stable copy) and remove the five `saipen ... hook claude` entries (SessionStart, Stop, UserPromptSubmit, SubagentStart, PreToolUse) from each project's `.claude/settings.local.json`, and the four `saipen ... hook codex` entries (SessionStart, UserPromptSubmit, Stop, SubagentStart) from `.codex/config.toml` where you installed them; your project memory stays. The [technical reference](README.reference.md#upgrade-and-uninstall) covers both.
+
 ## Connect your agent
 
-**Claude Code:** from a stable installed binary, run `saipen init --claude` in the project. In chat, type `cc <your task>` to capture a goal, or just `cc` to resume after restarting or clearing the session. SAIPEN's hooks provide the brief and encourage continued progress within the active host session.
+**Claude Code:** from a stable installed binary, run `saipen init --claude` in the project. In chat, type `cc <your task>` to capture a goal, or just `cc` to resume after restarting or clearing the session. A bare `cc` (or `cc all`, `/goal cc`) makes `saipen brief` the mandatory first action: it is compact, current, and shows the next unfinished task first; `saipen json` is reserved for machine integrations and explicit detailed inspection. The agent then picks the next unfinished task and carries it to the end; communication style applies only to the user-facing reply, and with nothing left to do it answers `IDLE`. SAIPEN's hooks provide the brief and encourage continued progress within the active host session.
 
-**Codex, OpenCode, Gemini and other hosts:** run `saipen` at session start and provide its output to the model. For programmatic integration, use `saipen json` ([schema and interface](docs/INTERFACE.md)).
+**Codex (CLI 0.179.0):** from the same stable installed binary, run `saipen init --codex` in the project. It writes `[[hooks.SessionStart]]`, `[[hooks.UserPromptSubmit]]`, `[[hooks.Stop]]` and `[[hooks.SubagentStart]]` command handlers into `.codex/config.toml` (`command` for POSIX shells, `command_windows` for PowerShell) calling `<path> hook codex`. Codex reads project config for trusted repositories and asks you to review new hooks once at startup; `codex exec --dangerously-bypass-hook-trust` runs them without the persisted approval for one invocation. Codex 0.179.0 speaks the same hook JSON dialect as Claude Code, so the same adapter answers both hosts.
+
+**OpenCode, Gemini, FreeBuff and other hosts:** run `saipen brief` at session start (plain `saipen` defaults to it) and provide its output to the model; on `cc`, `cc all`, `/goal cc` and every recovery, `saipen brief` is the first action, never `saipen json`. For programmatic integration, use `saipen json` ([schema and interface](docs/INTERFACE.md)).
+
+**SAIPEN FIRST (all hosts):** [saipen/POLICY.md](saipen/POLICY.md) is the single canonical policy block. `saipen policy` prints it; `saipen policy install --global` installs or updates it in every host instruction file in your home (replacing older `SAIPEN0` blocks, repairing damaged, nested or duplicate markers, preserving all other text, and merging concurrent external edits — revalidating before every swap, restoring and retrying a differing edit, and keeping an unrecoverable original as a recovery sidecar); `saipen policy check --global` reports drift with exit 1. The policy makes SAIPEN the primary, vendor-independent source of project memory and state, requires every important result to be persisted immediately and verified by read-back, keeps vendor memory secondary, hands the brief and handback rules to subagents, and stages results durably if SAIPEN is unreachable.
 
 **Working with other agents:** send and claim Markdown handoffs through `audit/ingest/`. See the [handoff guide](docs/HANDOFF.md).
 
@@ -81,7 +91,7 @@ The goal, checkpoint and memory are readable files under `.saipen/`. SAIPEN stor
 
 ## Why a new 0.0.1?
 
-This is a new, intentionally small Rust generation, not a downgrade of 8.x. No external Rust dependencies, no mandatory phases or crews. The previous generation is [archived](https://github.com/vacterro/saipen/tree/archive/saipen-8.1.3-public). Its `.saipen/` stays untouched until you run `saipen migrate`, which parks it inside the new store. Read the [migration guide](docs/MIGRATION.md) before switching an existing installation.
+This is a new, intentionally small Rust generation, not a downgrade of 8.x. No external Rust dependencies, no mandatory phases or crews. The previous generation is [archived](https://github.com/vacterro/saipen/tree/archive/saipen-8.1.3-public). Its 8.x `.saipen/` (unmarked) stays untouched until you run `saipen migrate`, which parks it inside the canonical `.saipen/` as `.saipen/legacy-8x/`. Read the [migration guide](docs/MIGRATION.md) before switching an existing installation.
 
 To disable 0.x without losing knowledge, rename `.saipen/` to `.saipen-off/`. **Do not delete your memory.**
 

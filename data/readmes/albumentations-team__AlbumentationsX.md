@@ -371,9 +371,12 @@ Use their public names through `albumentations`, such as `A.GibbsRinging` and `A
 | --------------------------------------------------------------------------------------- | :----: | :-----: | :----: | :-----: | :-------: |
 | [Affine3D](https://albumentations.ai/explore/transform/Affine3D/)                       | ✓      | ✓       | ✓      | ✓       | ✓         |
 | [CenterCrop3D](https://albumentations.ai/explore/transform/CenterCrop3D/)               | ✓      | ✓       | ✓      | ✓       | ✓         |
+| [ClipPercentiles](https://albumentations.ai/explore/transform/ClipPercentiles/)         | ✓      | ✓       |        |         |           |
 | [CoarseDropout3D](https://albumentations.ai/explore/transform/CoarseDropout3D/)         | ✓      | ✓       | ✓      | ✓       | ✓         |
+| [CoarseShuffle3D](https://albumentations.ai/explore/transform/CoarseShuffle3D/)         | ✓      | ✓       |        |         |           |
 | [CubicSymmetry](https://albumentations.ai/explore/transform/CubicSymmetry/)             | ✓      | ✓       | ✓      | ✓       | ✓         |
 | [ElasticTransform3D](https://albumentations.ai/explore/transform/ElasticTransform3D/)   | ✓      | ✓       | ✓      | ✓       | ✓         |
+| [FixedMeanContrast](https://albumentations.ai/explore/transform/FixedMeanContrast/)     | ✓      | ✓       |        |         |           |
 | [Flip3D](https://albumentations.ai/explore/transform/Flip3D/)                           | ✓      | ✓       | ✓      | ✓       | ✓         |
 | [GridShuffle3D](https://albumentations.ai/explore/transform/GridShuffle3D/)             | ✓      | ✓       | ✓      | ✓       | ✓         |
 | [Pad3D](https://albumentations.ai/explore/transform/Pad3D/)                             | ✓      | ✓       | ✓      | ✓       | ✓         |
@@ -383,6 +386,7 @@ Use their public names through `albumentations`, such as `A.GibbsRinging` and `A
 | [RandomResizedCrop3D](https://albumentations.ai/explore/transform/RandomResizedCrop3D/) | ✓      | ✓       | ✓      | ✓       | ✓         |
 | [RandomRotate90_3D](https://albumentations.ai/explore/transform/RandomRotate90_3D/)     | ✓      | ✓       | ✓      | ✓       | ✓         |
 | [Resize3D](https://albumentations.ai/explore/transform/Resize3D/)                       | ✓      | ✓       | ✓      | ✓       | ✓         |
+| [StdShiftIntensity](https://albumentations.ai/explore/transform/StdShiftIntensity/)     | ✓      | ✓       |        |         |           |
 | [TransposeAxes3D](https://albumentations.ai/explore/transform/TransposeAxes3D/)         | ✓      | ✓       | ✓      | ✓       | ✓         |
 
 ### Semantic segmentation on the Inria dataset

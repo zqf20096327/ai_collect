@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core` |
 | Registry | [crates.io](https://crates.io/crates/praxo-core) |
 | Install | `cargo add praxo-core` |
-| Current version | `0.21.0` |
+| Current version | `0.23.0` |
 | Registry publication | published |
-| Publication status | published 0.17.0; source tag rust/v0.21.0; portable configuration |
-| Canonical source tag | [`rust/v0.21.0`](https://github.com/axisvela/praxo-core/tree/rust/v0.21.0) |
+| Publication status | published 0.17.0; source tag rust/v0.23.0; portable configuration |
+| Canonical source tag | [`rust/v0.23.0`](https://github.com/axisvela/praxo-core/tree/rust/v0.23.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/rust/ |
@@ -69,7 +69,7 @@ See the [full Rust README](language/rust/README.md) for complete installation, b
 | Gemini model | native (transport seam) | `adapters::gemini`; caller supplies transport; `StreamingModel` via `send_stream` |
 | MCP client | native | `mcp::McpClient`; stdio, plus `McpClient::connect_http` over a caller-supplied `McpHttpTransport` seam for Streamable HTTP 2025-03-26 |
 | Harmovela sink | native | `harmovela::Sink` |
-| OpenTelemetry sink | native (transport seam) | `adapters::otel::Sink`; caller supplies OTLP/HTTP transport |
+| OpenTelemetry sink | native (transport seam) | `adapters::otel::Sink` and `Metrics`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native | `delegation::SubagentManager` |
 | Retriever | native | `retriever::Document` and `Retriever` |
 

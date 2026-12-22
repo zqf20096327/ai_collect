@@ -1,5 +1,7 @@
 <h1 align="center">Brightspace D2L MCP Server</h1>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anonymousonyx22-brightspace-d2l-mcp-12be2ad5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anonymousonyx22-brightspace-d2l-mcp-12be2ad5)
+
 <p align="center">
   <img src="assets/banner.svg" alt="Brightspace D2L MCP server: ask your AI what's due, what you've handed in, your grades and course files" width="100%">
 </p>
@@ -20,7 +22,7 @@
 
 <p align="center">One command. Sign in the way you always do. No passwords stored.</p>
 
-<p align="center"><a href="https://brightspace-mcp.netlify.app"><b>brightspace-mcp.netlify.app</b></a></p>
+<p align="center"><a href="https://brightspacemcp.com"><b>brightspacemcp.com</b></a></p>
 
 <br>
 
@@ -52,8 +54,23 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 
 You need [Node.js 20 or newer](https://nodejs.org/) and Google Chrome or Microsoft Edge.
 
+**Option 1 — Let your AI install it** (paste into Claude Code, Cursor, or Codex):
+
+```text
+Install the Brightspace D2L MCP server for me. Follow the steps at
+https://raw.githubusercontent.com/AnonymousOnyx22/brightspace-d2l-mcp/main/LLMs.md
+```
+
+**Option 2 — Run one command yourself:**
+
 ```bash
-npx brightspace-d2l-mcp setup
+npx -y brightspace-d2l-mcp@latest setup
+```
+
+Or skip typing your school URL with a built-in flag (`--purdue`, `--suny`, `--cuny`, `--waterloo`, `--mcgill`, `--western`, `--ottawa`, `--tmu`, `--carleton`, `--mun`, `--tudelft`, `--leiden`, `--utrecht`, `--nyu`, `--vanderbilt`, `--arizona`):
+
+```bash
+npx -y brightspace-d2l-mcp@latest setup --purdue
 ```
 
 That's it. Setup asks for your school, opens a browser so you can sign in, and connects every AI app it finds.
@@ -70,11 +87,11 @@ Then ask your AI:
 </p>
 
 New to this? The **[step-by-step setup guide](docs/setup.md)** walks through everything with pictures of each step.
-Using a specific app? See the guides for **[Claude](https://brightspace-mcp.netlify.app/claude/)** and **[ChatGPT](https://brightspace-mcp.netlify.app/chatgpt/)**, or **[how this compares](https://brightspace-mcp.netlify.app/compare/)** to other Brightspace MCP servers.
+Using a specific app? See the guides for **[Claude](https://brightspacemcp.com/claude/)** and **[ChatGPT](https://brightspacemcp.com/chatgpt/)**, or **[how this compares](https://brightspacemcp.com/compare/)** to other Brightspace MCP servers.
 
 ## How it compares
 
-People usually weigh a few Brightspace MCP servers before picking one. Here are the three differences that come up most, with the [full comparison](https://brightspace-mcp.netlify.app/compare/) for the rest:
+People usually weigh a few Brightspace MCP servers before picking one. Here are the three differences that come up most, with the [full comparison](https://brightspacemcp.com/compare/) for the rest:
 
 | Server | Submission status | Sign-in (SSO) | Target grade |
 |---|---|---|---|
@@ -164,7 +181,7 @@ This one checks your actual submission for every assignment:
 
 ## Tools
 
-17 MCP tools for D2L Brightspace. Everything reads from Brightspace and nothing is ever changed there:
+19 MCP tools for D2L Brightspace. Everything reads from Brightspace and nothing is ever changed there:
 
 | Tool | What it does |
 |---|---|
@@ -185,6 +202,8 @@ This one checks your actual submission for every assignment:
 | `export_due_dates_calendar` | Builds a calendar file (.ics) of your unfinished deadlines for Google Calendar, Apple Calendar and Outlook |
 | `get_calendar_events` | Exams, tests, labs, classes and other events from your course calendars |
 | `get_whats_new` | Catch-up across every course: new announcements, newly marked work, unread discussions and untried quizzes |
+| `search_course` | Searches across a course's content modules, files, announcements, and assignments for a keyword or phrase |
+| `get_my_groups` | Lists the project, lab, or study groups you belong to in a course |
 
 ## Prompts and example questions
 

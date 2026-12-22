@@ -1,6 +1,3 @@
----
-_akf: '{"v":"1.0","claims":[{"c":"Trust metadata for README.md","t":0.7,"id":"ccd9fc8a","src":"unspecified","tier":5,"ver":false,"ai":true,"evidence":[{"type":"other","detail":"supported-agent list matches akf.receipts.SUPPORTED_AGENTS; e2e passed","at":"2026-12-20T15:50:57.501064+00:00"}]}],"id":"akf-96ef7932cc96","agent":"claude-code","at":"2026-12-20T15:50:57.501403+00:00","label":"public","inherit":true,"ext":false,"hash":"sha256:6466abcf4794c642","meta":{"content_hash":"sha256:2adcaaf4cfa15b5c"},"sv":"1.1"}'
----
 <p align="center">
   <img src="https://img.shields.io/badge/format-.akf-blue?style=for-the-badge" alt="AKF Format" />
 </p>
@@ -19,13 +16,13 @@ _akf: '{"v":"1.0","claims":[{"c":"Trust metadata for README.md","t":0.7,"id":"cc
 <h1 align="center">AKF — The AI Native File Format</h1>
 
 <p align="center">
-  <strong>One <code>akf check</code> line (~20 tokens, ~0.1&nbsp;s) tells the next agent whether to re-verify.</strong><br/>
-  Think EXIF for AI — trust metadata that travels with every AI-generated file,<br/>
-  so the next agent (or human) knows what it can build on.
+  <strong>EXIF for AI: what was done, what was verified, and by whom, carried inside the file.</strong><br/>
+  <code>akf receipts</code> shows which of your coding agent's "tests pass" were real.<br/>
+  Works with 25 coding agents, any model. Local, nothing uploaded.
 </p>
 
 <p align="center">
-  <img src="https://vhs.charm.sh/vhs-3OOIFnSZOds1SrvHNxwNY.gif" alt="AKF Demo — stamp, inspect, audit in 10 seconds" width="700" />
+  <img src="docs/images/demo.gif" alt="akf receipts: audit your coding agents' test runs, then share the numbers" width="760" />
 </p>
 
 <p align="center">
@@ -72,6 +69,8 @@ Claude Code logs for this repo: 3 sessions, 2026-11-19 → 2026-12-10
 `npm test | grep Tests` exits with `grep`'s status, not the tests'. Above, 15 runs printed failures but reported success. (Real output from one project; run it on yours.)
 
 **Works with the coding agents you already use.** It reads the history each one keeps on your machine: Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Qwen Code, Kimi CLI, Kimi Code, iFlow CLI, Qoder, CodeBuddy, TRAE CLI, Kiro, GitHub Copilot (VS Code agent mode and the Copilot CLI), Cline, Roo Code, Kilo Code, OpenCode, Crush, Zed, Factory Droid, Auggie, Continue, Amp (local threads) and Goose. The model doesn't matter: sessions running DeepSeek, GLM, Kimi, Qwen or MiniMax inside any of these are audited the same way. Not supported: Aider (its history keeps no exit codes or command output), and the Trae and Windsurf IDEs (their agent history isn't stored in a readable form).
+
+Checked on real sessions: Claude Code, Cursor and OpenCode. The others are read from each agent's log format as found in its source code. If yours shows 0 runs, [open an issue](https://github.com/HMAKT99/AKF/issues).
 
 Across every project you've used a coding agent in, as a card you can post (counts only: no project names or commands, nothing uploaded):
 

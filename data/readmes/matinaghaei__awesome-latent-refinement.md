@@ -130,6 +130,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine**. [![arXiv](https://img.shields.io/badge/arXiv-2612.15928-b31b1b.svg)](https://arxiv.org/abs/2612.15928)
 
+- **Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.04683-b31b1b.svg)](https://arxiv.org/abs/2612.04683)
+
 - **Recurloop**: "Recurloop Transformer: Superposition Across Depth and Tokens". [![arXiv](https://img.shields.io/badge/arXiv-2612.03907-b31b1b.svg)](https://arxiv.org/abs/2612.03907) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/zgcagi/Recurloop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/zgcagi/recurloop)
 
 - **Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.03067-b31b1b.svg)](https://arxiv.org/abs/2612.03067) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://doczbs.github.io/ShallowTraining/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/DocZbs/ShallowTraining)

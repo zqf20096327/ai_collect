@@ -26,6 +26,14 @@ tools of your PC.
 - Read, search, create and edit files like a coding agent, with a backup of
   each file before it changes it. In Activity you see what changed and undo
   it yourself with one click.
+- Look at a picture you have on disk, or at one page of a PDF: a photo, a
+  scan, a design, a chart. It goes with the same permission as reading files,
+  and you see the picture Muse receives in your chat too.
+- Read what a Word, Excel, PowerPoint or PDF file says, without Office
+  installed: the text, the sheets with their cells, the slides with their
+  notes. It goes with the same permission as reading files. For PDFs the text
+  comes from Windows' own recognition looking at each page: it can get a
+  digit or the order of columns wrong.
 - See the screen, as a picture or as text, and use the mouse and keyboard.
 - Read visible text with local Windows OCR. Muse receives the recognized text.
 - Know what moves in a game or a drawn page: which way and how fast, in words
@@ -66,6 +74,10 @@ click opens a **quick chat**, which is also in the tray icon's menu:
   button, by pasting or by dragging. Details such as where a picture was taken
   are removed from it; for other files Muse gets the path, and reads them on
   your PC if it has permission.
+- **Show it a file without typing:** drop it onto the mascot, or turn on in
+  Settings the "Show to Muse" entry of File Explorer's right-click menu (on
+  Windows 11 it appears under "Show more options"). The file is attached in
+  the quick chat; nothing is sent until you send it.
 - Links are not visited by themselves: the preview shows when you ask for it.
 - When Muse writes to you, the mascot says it in a comic-style bubble that goes
   away by itself. Click it to reply.
@@ -171,7 +183,7 @@ send them with one click, or by themselves at a set time every day. The app
 types the request in the chat as if you wrote it, so permissions are the usual
 ones. A routine with a time only goes out if the app is open (the tray counts)
 and Muse is connected at that time; otherwise that day is skipped. Muse cannot
-create or change routines. A routine goes out by itself at most once a day: it
+save, change or remove routines. A routine goes out by itself at most once a day: it
 is noted before it is sent, and if it cannot be noted it is not sent. If the
 app never learns whether Muse received it, the list says so and it is not
 repeated by itself.
@@ -186,6 +198,56 @@ do). And if a save fails halfway, the routine you had stays as it was: the
 list is written aside and swapped in at once, with the previous version kept
 as a copy.
 
+**Step routines.** A routine can also carry steps: a short list (up to 12) of
+commands the PC does back to back, without Muse thinking in between. For
+example: open three programs, wait for a window, press a button by its name
+and read what is there. Muse runs it by name and gets, at the end, how each
+step went and what each one returned: a routine that opens and reads four
+windows gives it the four readings, not only the last one (if together they
+exceed about 80,000 characters they are cut, and it says which). A step can
+also scroll a list until a text shows up, for what is further up or down than
+what is on screen.
+
+- **You do not write the steps.** Ask Muse to do the task once and to save it
+  as a routine. Muse can only *propose* it: the app shows you every step in
+  plain words, in full, and it is saved only if you press "Save". You then see
+  it under **Routines**, with its steps, and can remove it or remove its
+  steps.
+- **It grants no permission.** Each step goes through the same checks as if
+  Muse sent it on its own: your switches, the questions, the pause, the button
+  brake, excluded apps and closed folders. If a step needs your yes, the
+  routine asks you there; if you say no, it stops.
+- **What it can hold:** a command, mouse and keyboard in a named window and
+  pointing by the name of what is pressed (never by pixels), reading a window,
+  the window list, arranging a window, leaving a text on the clipboard, volume
+  and brightness. Left out: administrator commands, shutting down or locking
+  the PC, changing files, terminals, MCP servers and another routine.
+- **What it saves and what it does not.** It saves Muse's round trips between
+  steps: a task of five fixed steps goes from five rounds of thinking to one.
+  It does not save what needs judgement (what is new, what matters, what to
+  answer), nor the permission questions. And it is brittle to change: if a
+  window is renamed or a button's text changes, the routine stops at that step
+  and Muse goes on by hand; what was already done is not undone. Moving the mouse while
+  it runs also stops it, like any screen action.
+- The steps are inside the seal: if someone changes one outside the app, the
+  routine shows as strange and Muse can no longer run it until you review it.
+  It is turned off as a whole under **Permissions → Run your step routines**
+  (on by default). A routine lasts 4 minutes at most, and only one runs at a
+  time.
+- **A routine that runs by itself (off by default).** Muse can leave a notice
+  ("when this download ends", "at 9") and ask that, when it fires, the PC run
+  one of your step routines with nobody asking at that moment; Muse then gets
+  a message saying how it went. It only works for routines you mark as
+  **"May run by itself"** when you edit one under **Routines**: Muse cannot
+  mark it, and if it is not marked the notice still goes out but nothing
+  runs. Be clear about it before marking one: the PC will move the mouse and
+  keyboard with nobody in front of the conversation, maybe while you work.
+  Each step still goes through your permissions and questions; moving the
+  mouse, pausing Muse or turning off "Run your step routines" stops it; and at
+  most 6 run by themselves in an hour. Under **Monitoring** you see which of
+  Muse's watches would run a routine and can remove it. If Muse proposes new
+  steps for a marked routine, the mark is removed.
+
 <p>
   <img src="media/screenshots/13-mascot-bubble.png" width="49%" alt="The mascot says Muse's message in a bubble with a time bar">
   <img src="media/screenshots/14-quick-chat-working.png" width="49%" alt="Quick chat: the mascot shows that Muse is working">
@@ -194,6 +256,26 @@ as a copy.
 </p>
 
 ## You stay in control
+
+At the top of **Permissions** one line says how things stand now (whether
+Muse can act on its own, reads or changes things without asking, asks first,
+or can do nothing) and what to change to allow it less.
+
+**No questions for a while** (15 minutes, 30, 1 hour or 2): for one task, what
+you have set to "ask" stops being asked for that long and goes back by
+itself. What is off stays off; acting as administrator, shutting down the PC
+and MCP servers do not change. It is not saved to any file: pausing Muse or
+closing the app ends it. Only you open it, from the app: Muse has no command
+to open or extend it. While it lasts it is the same as "allow": what Muse
+reads on a web page or in a file can steer it without anyone seeing it first.
+It shows on the Permissions page, not on the mascot or next to the clock.
+
+**More than one Muse** (Settings → This PC's Muse): you add another Muse and
+switch between them. Each keeps its own pairing and its own chat sign-in,
+only one is used at a time, and switching restarts the app. Permissions,
+projects, routines and Activity belong to the PC and apply to all of them:
+what you open for one is open for the other, and Activity does not tell
+which of them acted. Only you switch; Muse cannot.
 
 Under **Permissions → Excluded apps**, you pick apps Muse can't read, capture
 or control: from the ones open now, the installed ones, or by choosing their
@@ -337,7 +419,13 @@ chat. Pausing Muse revokes the grant.
   set to without asking: just looking at it makes Windows sign in there with
   your account. The computers where your projects are already count as allowed.
 - When Muse has to ask, a window shows what it wants to do and why, in plain
-  words. You can also answer from the chat when you are away from the PC.
+  words. You can also answer from the chat, from your phone, when you are away
+  from the PC: turn on **Permissions → "Answer permission requests from the
+  chat"** (off by default). It also works in a side chat: there Muse adds a
+  short reference (like ZL-47K9M) to its question, so the PC knows the answer
+  in that chat is for that request. If a question times out on the PC with
+  that switch
+  off, the app tells Muse it exists, so Muse can point you to it.
 - Activity keeps what was done, when and with what result, with search and
   filters.
 - Out of the box, running commands, reading or changing files, seeing the
@@ -441,8 +529,15 @@ So you know what you are installing:
 - **Lightly tested in real use:** isolated mode and its strict level (with
   test folders and test apps, not real ones), "Hide my keys from commands",
   timed routines, dictation, the screen snip, the PC controls (volume,
-  brightness, sleep, shut down), the voice call, the live mascot and "Act
-  only" mode.
+  brightness, sleep, shut down), the voice call, the live mascot, "Act
+  only" mode, and Muse looking at pictures and PDFs on disk (seen once with a
+  real Muse; the rest, with test files).
+- **New and not tested with a real Muse:** "No questions for a while",
+  reading Word, Excel, PowerPoint and PDF documents, "Show to Muse", and
+  having more than one Muse on the PC. They were tested with stand-ins and
+  test documents. **Pairing a second Muse has never been tested**: the app
+  sets the first one's data aside and starts from scratch, but the Bluetooth
+  step with a second account remains to be seen.
 - **It ships two third-party binaries downloaded separately**, unmodified and
   checked by their hash when the installer is built: the Opus audio library
   (to see Muse talk during a call) and Microsoft's container runner (for the
@@ -594,6 +689,14 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
   and the page sees your IP address. If you do not ask, it is not visited.
 - Once a day the app asks GitHub whether there is a newer version. You can
   turn that off in Settings.
+- A picture or a PDF page that Muse looks at leaves your PC for Muse (Meta),
+  like a screenshot, and stays in your chat. The app sends it made smaller and
+  redrawn, without the data the photo carried inside (where and with which
+  camera it was taken); what can be seen in the picture does reach Muse. The
+  app does not keep it or write to its logs which file it was.
+- The text of a document Muse reads (Word, Excel, PowerPoint, PDF) reaches
+  Muse (Meta), like any file it reads. The app does not keep it or write it
+  to its logs.
 - What Muse reads from your clipboard reaches Muse, like a file it reads. The
   app does not store that text or write it to its logs.
 - Dictation is the Windows one: the audio is recognized by Windows with
@@ -607,7 +710,8 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
 - "Act only" mode, also off by default, is that same call without hearing
   Muse: the microphone is sent to Muse while it is open (up to 10 minutes
   with nobody speaking, 30 in total).
-- Routines are stored on your PC and go out as your own messages to Muse.
+- Routines are stored on your PC and go out as your own messages to Muse. The
+  steps of a step routine are shown to Muse when it asks for them.
 - "Report a problem" opens GitHub in your browser. The report goes to your
   clipboard and you paste it: it carries no names, paths or conversations, and
   the app shows the exact text before copying it.
@@ -621,6 +725,17 @@ in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
   notice.
 - Pictures can be sent to the chat from the PC, but not other files: that is a
   limit of the SDK.
+- Of a picture on disk, Muse sees a copy of at most 2000 pixels on its long
+  side; for small print it has to ask for a part. It opens what Windows can
+  open (JPEG, PNG, GIF, BMP, TIFF, WebP; HEIC if your PC has that codec) and
+  PDFs without a password. Word, Excel and the like are not pictures: their
+  text is read with another tool.
+- Of a document, Muse gets the text, not the look: no pictures, charts or
+  formatting. Old .doc, .xls and .ppt files, password-protected ones and
+  OpenDocument files are not opened. A PDF's text comes from optical
+  recognition, five pages at a time.
+- With more than one Muse, timed routines and notices go to whichever Muse
+  is connected at that moment.
 - Meta may suspend your Muse's server, and the PC then shows as not connected
   until you open Muse.
 - Muse acts with the permissions of your Windows user.

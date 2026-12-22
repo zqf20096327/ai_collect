@@ -438,10 +438,12 @@ tellcut/
 
 ## Licence
 
-The code is released under the [MIT licence](LICENSE). The MIT licence covers the code only:
+The [MIT licence](LICENSE) covers all of Tellcut’s original content, including code, documentation, agent skills (`SKILL.md`), prompts, workflows, presets, artwork, video and music.
 
-- The media in `docs/readme/` and the preset samples in `guides/presets/*/` (`poster.jpg`, `preview.webm`) are under the terms given in the `CREDITS.md` next to them: adaptations of CC BY 3.0 videos, and pictures made for Tellcut itself. Credits for the pictures and the film on this page are in [docs/readme/CREDITS.md](docs/readme/CREDITS.md).
-- Third-party code keeps its own licence: the vertex shader in `packages/plugin-common/src/shader-vertex.ts` comes from Paper Shaders (Apache-2.0, see [LICENSE.paper-shaders](packages/plugin-common/LICENSE.paper-shaders) and [NOTICE.paper-shaders](packages/plugin-common/NOTICE.paper-shaders)).
+Third-party material keeps its own licence, even when it appears in a Tellcut example.
+
+- Some images and videos on this page and in the preset samples use footage licensed under CC BY 3.0. See [docs/readme/CREDITS.md](docs/readme/CREDITS.md) and the `CREDITS.md` in each [preset folder](guides/presets/) for sources and terms.
+- The vertex shader in `packages/plugin-common/src/shader-vertex.ts` comes from Paper Shaders (Apache-2.0, see [LICENSE.paper-shaders](packages/plugin-common/LICENSE.paper-shaders) and [NOTICE.paper-shaders](packages/plugin-common/NOTICE.paper-shaders)).
 - The outside tools and models downloaded during setup (ffmpeg, uv, Python, the Whisper speech model, the MediaPipe face model, fonts) each have their own licences.
 
 Only import footage you have the right to use. Tellcut will download a link you give it (with yt-dlp), but it doesn't check who owns the video.

@@ -347,17 +347,17 @@ The repository covers the lifecycle from experimentation to production: model de
 
 #### 2024
 
-* [Demystifying Large Language Models (LLM101)](https://engineering.autotrader.co.uk/2024/07/04/llm-101.html)
+* [Demystifying Large Language Models (LLM101)](https://medium.com/autotrader-engineering/demystifying-large-language-models-llm101-cf497b621143)
 * [To App or Not to App (Rapid Data App Prototyping in the ML Experimentation Cycle)](https://engineering.autotrader.co.uk/2024/06/17/to-app-or-not-to-app-rapid-data-app-prototyping-in-the-ml-experimentation-cycle.html)
-* [So many labels, so little time; accelerating our image labelling process](https://engineering.autotrader.co.uk/2024/05/31/image-labels.html)
+* [So many labels, so little time; accelerating our image labelling process](https://medium.com/autotrader-engineering/so-many-labels-so-little-time-accelerating-our-image-labelling-process-ef17fc1e647f)
 
 #### 2023
 
-* [Demonstrating the Value of our Packages](https://engineering.autotrader.co.uk/2023/03/24/demonstrating-the-value-of-our-advertising-packages.html)
+* [Demonstrating the Value of our Packages](https://medium.com/autotrader-engineering/demonstrating-the-value-of-our-packages-db162711cb81)
 
 #### 2022
 
-* [Real-Time Personalisation of Search Results with Auto Trader's Customer Data Platform](https://engineering.autotrader.co.uk/2022/11/23/real-time-personalisation-of-search-results-with-auto-traders-customer-data-platform.html)
+* [Real-Time Personalisation of Search Results with Auto Trader's Customer Data Platform](https://medium.com/autotrader-engineering/real-time-personalisation-of-search-results-with-auto-traders-customer-data-platform-b0f803da3f78)
 
 </details>
 
@@ -940,19 +940,6 @@ The repository covers the lifecycle from experimentation to production: model de
 #### 2026
 
 * [The Software Factory: From Bug Report to Production Code — AI Engineer World's Fair 2026](https://www.youtube.com/watch?v=exiwa9QbQXI)
-
-</details>
-
-<details>
-  <summary>Fastly</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [How to protect your MCP Server with Fastly](https://www.fastly.com/blog/how-to-protect-your-mcp-server-with-fastly)
-* [AI Agents on Fastly Compute: How It Works and What Makes It Secure](https://www.fastly.com/blog/ai-agents-fastly-compute-how-it-works-what-makes-it-secure)
-* [Give AI Agents the Markdown They Actually Want](https://quic.fastly.com/blog/give-ai-agents-markdown-they-actually-want)
 
 </details>
 
@@ -1954,4 +1941,7 @@ The repository covers the lifecycle from experimentation to production: model de
 * [Run long horizon tasks with Codex](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex)
 * [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)
 * [Shell + Skills + Compaction: Tips for long-running agents that do real work](https://developers.openai.com/blog/skills-shell-tips)
-* [Unlocking the Codex
+* [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness/)
+* [15 lessons learned building ChatGPT Apps](https://developers.openai.com/blog/15-lessons-building-chatgpt-apps)
+* [Inside OpenAI’s in-house data agent](https://openai.com/index/inside-our-in-house-data-agent/)
+* [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-l

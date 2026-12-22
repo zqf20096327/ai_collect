@@ -127,6 +127,8 @@ Native Horus ports of community Nextflow pipelines outside nf-core, with the sam
 | W-72 | [OrbMol Peptide MD](workflows/chemistry/w02-orbmol-peptide-md/README.md) | Solvate a peptide (CLN025 chignolin by default) and run explicit-water NVT MD with Orbital's open OrbMol-v2 potential; tracks Cα RMSD to the input fold, radius of gyration and native contacts |
 | W-74 | [CREST Conformer Ensembles](workflows/chemistry/w03-crest-conformer-ensembles/README.md) | Boltzmann-weighted conformer ensembles for a folder of molecules: CREST 3 iMTD-GC at GFN-FF, GFN2-xTB re-optimisation in ALPB solvent, CREGEN and a summary table per molecule |
 | W-91 | [PySCF Batch DFT](workflows/chemistry/w04-pyscf-batch-dft/README.md) | DFT energies, HOMO-LUMO gaps and dipoles for a folder of molecules with PySCF 2.15, on a CPU node or an NVIDIA L4 GPU with GPU4PySCF |
+| W-93 | [cpptraj Batch Trajectory Analysis](workflows/chemistry/w05-cpptraj-batch-analysis/README.md) | RMSD, RMSF, radius of gyration, hydrogen bonds and clusters for every system in a folder of MD trajectories, with cpptraj from AmberTools 26 |
+| W-94 | [NAMD Run Report](workflows/chemistry/w06-namd-run-report/README.md) | One report over many NAMD runs from their logs and trajectories: energy, temperature, pressure and volume traces, equilibration numbers, ns/day, warnings, RMSD, RMSF and radius of gyration |
 
 ### Materials
 
@@ -149,6 +151,7 @@ Native Horus ports of community Nextflow pipelines outside nf-core, with the sam
 | W-83 | [XPS Batch](workflows/materials/w15-xps-batch/README.md) | Binding-energy calibration, Shirley areas, atomic % and a figure for every region of every VAMAS file in a folder, with vamas |
 | W-84 | [Vibrational Spectra Batch](workflows/materials/w16-vibrational-spectra-batch/README.md) | CSV, arPLS baseline, peak table and figure for every Raman and IR file in a folder (WDF, SPA, SPC, OPUS, JCAMP-DX), with SpectroChemPy and pybaselines |
 | W-85 | [Thermal Analysis Batch](workflows/materials/w17-thermal-analysis-batch/README.md) | DSC onsets, peaks, enthalpies and Tg and TGA mass-loss steps for every NETZSCH, TA Instruments or text-export run in a folder, with pyngb |
+| W-86 | [QE Bands and DOS](workflows/materials/w18-qe-bands-dos/README.md) | Band structure along the SeeK-path path, total and projected DOS and the band gap with its k-points for every structure in a folder, with Quantum ESPRESSO 7.6, SSSP and SeeK-path |
 | W-87 | [CP2K Cutoff Convergence](workflows/materials/w19-cp2k-cutoff-convergence/README.md) | The cheapest CUTOFF and REL_CUTOFF for every structure in a folder with CP2K 2026.2: one Quickstep single point with forces per value as maps, energy and force errors against the densest setting, and the multigrid counts |
 
 ### Engineering
@@ -168,6 +171,7 @@ Native Horus ports of community Nextflow pipelines outside nf-core, with the sam
 | W-73 | [Fine-tune an LLM on Your Own Data with QLoRA](workflows/ai/w04-llm-qlora-finetune/README.md) | QLoRA fine-tune of an open LLM (Qwen2.5-0.5B-Instruct) on your own JSONL on an L4 GPU, base vs fine-tuned on held-out examples, and a downloadable LoRA adapter |
 | W-75 | [DDP Scaling Test with Checkpoint and Resume](workflows/ai/w05-ddp-scaling/README.md) | Train a small Transformer with PyTorch DDP through torchrun at 1, 2 and 4 processes (gloo) and on one L4 GPU (NCCL), checkpoint and resume each run with torch.distributed.checkpoint, and get the tokens/s scaling table |
 | W-82 | [vLLM Batch Generation](workflows/ai/w06-vllm-batch-generation/README.md) | Run a JSONL of prompts through an open LLM with vLLM 0.35 on an L4 GPU, sharded over a map, with replies held to a JSON schema, outputs in input order and tokens per second per shard |
+| W-92 | [vLLM Quantization Compare](workflows/ai/w07-vllm-quant-compare/README.md) | BF16, FP8 and 4-bit variants of one model through vLLM 0.35 on an L4 GPU with the same prompts: load time, weights, KV cache, tokens per second, cost and agreement with the BF16 replies |
 
 ### Omics
 

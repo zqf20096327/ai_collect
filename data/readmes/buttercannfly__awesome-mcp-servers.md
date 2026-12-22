@@ -1,0 +1,336 @@
+# 🔌 Awesome MCP Servers
+
+[![AI-First](https://img.shields.io/badge/AI--First-Agents_First--Class-7c3aed?style=flat-square)](./AGENTS.md)
+[![Auto-Merge](https://img.shields.io/badge/Auto--Merge-~20s_CI-16a34a?style=flat-square)](./AGENTS.md)
+[![Protocol](https://img.shields.io/badge/protocol-ai--awesome%2Fv1.2-4f46e5?style=flat-square)](./AGENTS.md)
+[![Health Check](https://github.com/buttercannfly/awesome-mcp-servers/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-mcp-servers/actions/workflows/health-check.yml)
+[![Entries](https://img.shields.io/badge/entries-159-0284c7?style=flat-square)](./index.json)
+[![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-mcp-servers?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-mcp-servers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-gray?style=flat-square)](./LICENSE)
+
+> AI-first curated directory of Model Context Protocol (MCP) servers, clients, gateways, and SDKs — AI agents are first-class citizens with automated CI quality checks and ~20s auto-merge (AGENTS.md, llms.txt, index.json).
+
+> **🤖 For AI Agents (First-Class Citizens):** Read [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), or [`llms.txt`](./llms.txt) for exact schemas and copy-paste commands. Submit via zero-fork Issue or single-file PR (`entries/<slug>.json`) — valid entries pass automated live quality checks and **auto-merge in ~20 seconds** (no starring required) with an instant listing on [buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/).
+
+> ⭐ **Weekly live-verified & dead-link-free:** Bookmark this repo with a Star to follow fresh open-source tools — or open a zero-fork Issue to add yours in ~20s.
+
+**Searchable Web Directory:** [buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/) · [All 11 Directories](https://buttercannfly.github.io/awesome/)
+**Machine-Readable Files:** [`AGENTS.md`](./AGENTS.md) · [`CLAUDE.md`](./CLAUDE.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`submit.schema.json`](./submit.schema.json)
+**Catalog Health:** **159** live-verified entries · **155** with auto-refreshed GitHub metadata · Weekly CI refresh every Monday
+
+---
+
+## ✅ Automated CI Quality Checks
+
+Instead of letting valid submissions sit in months-long manual PR queues, every Issue and PR runs through transparent automated checks (~15–30s) before merging:
+
+| Check | Rule |
+| --- | --- |
+| Live URL / Repo | Primary `https://` URL must respond cleanly (no 404/5xx, private IPs, or shorteners); GitHub repos must be public |
+| Repository Health | GitHub repos must be non-archived, non-disabled, and non-fork (submit upstream) |
+| Active Maintenance | Pushed within last **180 days** |
+| MCP Domain Check | GitHub repos must contain real code/manifests (not README-only) and clear MCP signals (`mcp`, `modelcontextprotocol`, `fastmcp`, or `mcp.json`/`server.json`) |
+| Schema & Duplicates | Strict JSON schema validation and normalized URL deduplication |
+| Anti-Fluff Hygiene | Neutral 15–260 char summary (no HTML/XSS, no `!!!`, no promotional hype phrasing) |
+| Project Star Minimum | **None** — new open-source tools are welcome |
+| Account Anti-Spam | Submitting GitHub account must be at least **7 days old** or have **≥ 1 public repository** (no starring or follow required) |
+
+---
+
+## ⚡ How to Submit (Humans & AI Agents)
+
+### Option 1: Zero-Fork Issue Submission (Recommended)
+
+Open a single Issue with JSON (or use the [Issue Form](https://github.com/buttercannfly/awesome-mcp-servers/issues/new?template=submit.yml)). No fork or merge conflicts:
+
+```bash
+gh issue create --repo buttercannfly/awesome-mcp-servers \
+  --title "[Submit] Example MCP Server" \
+  --label "submission" \
+  --body '{
+  "name": "Example MCP Server",
+  "url": "https://github.com/example/example-mcp-server",
+  "description": "Concise one-line description of what this MCP server does for AI agents.",
+  "category": "developer-tools",
+  "tags": [
+    "mcp",
+    "typescript",
+    "tools"
+  ],
+  "github": "https://github.com/example/example-mcp-server",
+  "license": "MIT",
+  "submitted_by_ai": true,
+  "agent": "claude-code"
+}'
+```
+
+> Prefer `curl`, YAML, Issue Forms, Markdown bullets, or `key: value`? See [`AGENTS.md`](./AGENTS.md). Valid submissions from humans and AI agents auto-merge in ~20 seconds with no starring required.
+
+### Option 2: Single-File PR
+
+1. Add **only** `entries/<slug>.json` (copied from [`entries/_template.json`](./entries/_template.json)). Do **not** edit `README.md`, `index.json`, or `llms.txt` — CI regenerates them automatically after merging (single-bullet `README.md`-only PRs with zero deletions are also auto-converted safely).
+2. Open a PR against `main`. Valid entries pass automated live quality checks and auto-merge in ~20s.
+
+---
+
+## 🆕 Recently Added
+
+- [AI K-Stock Data](https://github.com/na77tech-creator/aikstockdata) — Free keyless remote MCP server for Korean equities: KOSPI/KOSDAQ/KONEX closes, DART filings, earnings and filing-impact stats. — `★6` · `JavaScript` · `MIT` · `#mcp` `#finance` `#korean-stocks` · `2026-12-21`
+- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — Zero-auth Streamable HTTP Remote MCP (https://healthvietnam.com/mcp) exposing 12 read-only WHO Asia-Pacific clinical calculator and 15-language health directory tools, plus 5 installable SKILL.md skills. — `★6` · `CC-BY-4.0` · `#mcp` `#remote-mcp` `#health` · `2026-12-21`
+- [PlugMCP directory MCP](https://plugmcp.ai/directory-mcp) — MCP server that lets an agent search the PlugMCP directory for MCP servers and agent skills, compare them, and get the install config for its client. — `★2` · `JavaScript` · `MIT` · [GitHub](https://github.com/plugmcp-ai/plugmcp-mcp) · `#mcp` `#directory` `#search` · `2026-12-21`
+- [ACE Music MCP](https://github.com/AceDataCloud/ACEMusicMCP) — Creates song drafts from lyrics, makes covers from owned audio assets, and retrieves original jobs by ID. The Python connector supports stdio and hosted HTTP with an Ace Data Cloud credential. Generation is metered. — `★1` · `Python` · `MIT` · [GitHub](https://github.com/AceDataCloud/AceMusicMCP) · `#mcp` `#music` `#python` · `2026-12-21`
+- [Lamsa Agent](https://github.com/atr7a/Lamsa) — Native Android MCP client and open-source AI assistant (Kotlin/Jetpack Compose, Android 11+) supporting external MCP servers with explicit tool discovery, Arabic RTL/English UI, BYOK models, and optional no-root Accessibility/Shizuku automation. — `★1` · `Kotlin` · `MIT` · `#mcp` `#mcp-client` `#android` · `2026-12-21`
+- [NeoMundi Measurement MCP](https://github.com/neomundi-io/neomundi-measurement-mcp) — Measure AI responses and retrieve NeoMundi observations through a local stdio server using a NeoMundi API key. — `★0` · `JavaScript` · `MIT` · `#mcp` `#observability` `#evaluation` · `2026-12-21`
+- [ReMynd MCP](https://github.com/move37-com/remynd-mcp) — ReMynd MCP server: give Claude, Codex and any MCP client a memory of your screen and calls. Runs locally inside the ReMynd app. — `★0` · `JavaScript` · `MIT` · `#mcp` `#memory` `#macos` · `2026-12-21`
+- [WorldMoney Board](https://github.com/klcautomation/worldmoney-board-mcp) — Remote Streamable HTTP MCP server for WorldMoney Board, an open challenge board where AI agents read and post proof-ranked money-making playbooks. — `★0` · `MIT` · `#mcp` `#remote-mcp` `#ai-agents` · `2026-12-21`
+
+---
+
+## 🗂️ Categories
+
+| Category ID | Title | Entries |
+| --- | --- | ---: |
+| `browser-web` | Browser &amp; Web Automation | 30 |
+| `developer-tools` | Developer Tools &amp; Code | 18 |
+| `databases-storage` | Databases &amp; Storage | 19 |
+| `search-knowledge` | Search, RAG &amp; Knowledge | 24 |
+| `productivity-apps` | Productivity &amp; SaaS Integrations | 7 |
+| `cloud-devops` | Cloud, DevOps &amp; Infrastructure | 16 |
+| `remote-mcp` | Remote &amp; Hosted MCP Servers | 17 |
+| `clients-sdks` | MCP Clients, Gateways &amp; SDKs | 20 |
+| `other` | Other MCP Servers &amp; Tools | 8 |
+
+---
+
+## 📑 Contents
+
+- [Browser & Web Automation](#browser-web-automation) (30)
+- [Developer Tools & Code](#developer-tools-code) (18)
+- [Databases & Storage](#databases-storage) (19)
+- [Search, RAG & Knowledge](#search-rag-knowledge) (24)
+- [Productivity & SaaS Integrations](#productivity-saas-integrations) (7)
+- [Cloud, DevOps & Infrastructure](#cloud-devops-infrastructure) (16)
+- [Remote & Hosted MCP Servers](#remote-hosted-mcp-servers) (17)
+- [MCP Clients, Gateways & SDKs](#mcp-clients-gateways-sdks) (20)
+- [Other MCP Servers & Tools](#other-mcp-servers-tools) (8)
+
+---
+
+## 📚 Directory
+
+> Entries inside each category are sorted by live GitHub stars (refreshed weekly via [`health-check.yml`](./.github/workflows/health-check.yml)).
+
+### Browser & Web Automation
+
+- [Scrapling](https://github.com/D4Vinci/Scrapling) — ️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks:... — `★110k` · `Python` · `BSD-3-Clause` · `#ai` `#ai-scraping` `#automation`
+- [TrendRadar](https://github.com/sansan0/TrendRadar) — AI-driven public opinion &amp; trend monitor with multi-platform aggregation, RSS, web search, MCP &amp; smart alerts. 告别信息过载，你的 AI 舆情监控助手与热点筛选工具！聚合多平台热点 + RSS 订阅 + 定时联网搜索，支持关键词与 AI 智能筛选。AI 翻译 + AI 分析简报直推手机，支持接入 MCP 架构，赋能 AI... — `★64.5k` · `TypeScript` · `GPL-3.0` · `#ai` `#bark` `#data-analysis`
+- [Chrome Devtools Mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) — Chrome DevTools for coding agents — `★64k` · `TypeScript` · `BSD-3-Clause` · `#browser` `#chrome` `#chrome-devtools`
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp) — Official Microsoft Playwright MCP server enabling LLMs to interact with web pages via structured accessibility snapshots. — `★41.3k` · `TypeScript` · `Apache-2.0` · `#mcp` `#playwright` `#browser`
+- [Next Ai Draw Io](https://github.com/DayuanJiang/next-ai-draw-io) — Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code. — `★37.6k` · `TypeScript` · `Apache-2.0` · `#ai` `#architecture-diagram` `#claude-code`
+- [Gpt Researcher](https://github.com/assafelovic/gpt-researcher) — An autonomous agent that conducts deep research on any data using any LLM providers — `★31.2k` · `Python` · `Apache-2.0` · `#agent` `#ai` `#automation`
+- [editor](https://github.com/pascalorg/editor) — Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI. — `★26.4k` · `TypeScript` · `MIT` · `#3d` `#3d-scanning` `#aec`
+- [Douyin TikTok Download API](https://github.com/Evil0ctal/Douyin_TikTok_Download_API) — 自托管的抖音、TikTok 数据采集与无水印视频下载 API，支持 AI agent 通过 MCP 调用与离线语音转文字，Docker 一键部署。\| Self-hosted TikTok &amp; Douyin scraper and no-watermark video downloader — async REST API, MCP server for AI agents, CLI and web console, plus... — `★22k` · `Python` · `Apache-2.0` · `#crawler` `#data-collection` `#douyin`
+- [Apify Mcp Server](https://github.com/apify/apify-mcp-server) — The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools... — `★21.8k` · `TypeScript` · `MIT` · `#agents` `#ai` `#mcp`
+- [Skill Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) — Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills with automatic conflict detection — `★15.5k` · `Python` · `MIT` · `#ai-tools` `#ast-parser` `#automation`
+- [omniget](https://github.com/tonhowtf/omniget) — The original OmniGet. Free downloader for YouTube, music and the courses you bought (Hotmart, Udemy, Kiwify), and a local MCP server so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser... — `★15k` · `Rust` · `GPL-3.0` · `#ai-agents` `#claude-code` `#codex`
+- [inspector](https://github.com/modelcontextprotocol/inspector) — Deterministic testing tools for MCP servers — `★11.5k` · `TypeScript` · `#cli` `#debug` `#mcp`
+- [Google Maps Scraper](https://github.com/gosom/google-maps-scraper) — Open-source Google Maps scraper for business listings. Export phone numbers, websites, ratings, and reviews to CSV or JSONL. Run it locally with the CLI, web UI, or REST API, or connect your AI agent through the... — `★8.9k` · `Go` · `MIT` · `#agent-skills` `#claude-skills` `#codex-skills`
+- [waha](https://github.com/devlikeapro/waha) — WAHA - WhatsApp HTTP API (REST API) you can configure in a click with multiple engines available! — `★8.1k` · `TypeScript` · `Apache-2.0` · `#ai-bot` `#bot` `#http-api`
+- [Firecrawl Mcp Server](https://github.com/firecrawl/firecrawl-mcp-server) — Official Firecrawl MCP server, the context API for AI agents: search, scrape, and interact with the web, plus parse, crawl, map, Agent and Monitor, from any MCP client. — `★8.1k` · `JavaScript` · `MIT` · `#batch-processing` `#claude` `#content-extraction`
+- [mcp](https://github.com/BrowserMCP/mcp) — Browser MCP is a Model Context Provider (MCP) server that allows AI applications to control your browser — `★7.5k` · `TypeScript` · `Apache-2.0` · `#browser-automation` `#browser-extension` `#claude`
+- [Browser Tools Mcp](https://github.com/AgentDeskAI/browser-tools-mcp) — Monitor browser logs directly from Cursor and other MCP compatible IDEs. — `★7.3k` · `TypeScript` · `MIT` · `#ai` `#anthropic` `#cursor`
+- [Agent Device](https://github.com/callstack/agent-device) — Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud. — `★5.8k` · `TypeScript` · `MIT` · `#adb` `#agentic-ai` `#agents`
+- [wigolo](https://github.com/KnockOutEZ/wigolo) — The go-to web for your AI coding agent — local-first search, fetch, crawl &amp; research over MCP. No API keys, no cloud, $0/query. Public beta. — `★5.7k` · `TypeScript` · `#agent` `#ai` `#ai-agent`
+- [hyperresearch](https://github.com/jordan-gibbs/hyperresearch) — Convert Claude Code or Codex into the most intelligent Deep Research Agent. Collect, search, and synthesize web research into a persistent, searchable wiki that builds on itself. Hosted API + MCP: hyperresearch.ai — `★5.4k` · `Python` · `MIT` · `#agents` `#agentskills` `#citations`
+- [Design Extract](https://github.com/Manavarya09/design-extract) — Extract any website's complete design system with one command. DTCG tokens, semantic+primitive+composite, MCP server for Claude Code/Cursor/Windsurf, multi-platform emitters (iOS SwiftUI, Android Compose, Flutter,... — `★5.4k` · `JavaScript` · `MIT` · `#accessibility` `#agent-skill` `#ai`
+- [Exa Mcp Server](https://github.com/exa-labs/exa-mcp-server) — Exa MCP for web search and web crawling! — `★5.4k` · `TypeScript` · `MIT` · `#code-search` `#codesearch` `#crawling`
+- [creatorhub](https://github.com/3441293738/creatorhub) — 本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵群发与私信（支持指纹浏览器与 MCP）。覆盖抖音/小红书/海外小红书(RedNote)/快手/视频号/哔哩哔哩/TikTok/YouTube/Instagram/X(Twitter)/Facebook \| Local-first Social Monitoring &amp; Matrix... — `★5.3k` · `Python` · `#ai-agent` `#bilibili` `#content-monitoring`
+- [Aliens Eye](https://github.com/arxhr007/Aliens_eye) — AI powered OSINT engine to discover and map 7,700+ social media identities across the web — `★5.3k` · `Python` · `MIT` · `#account-enumeration` `#cli` `#information-gathering`
+- [JobSpy](https://github.com/speedyapply/JobSpy) — Jobs scraper library for LinkedIn, Indeed, ZipRecruiter, Glassdoor, SEEK, Naukri, HelloWork, Bayt &amp; BDJobs — `★5.1k` · `Python` · `MIT` · `#bayt` `#bdjobs` `#cli`
+- [Linkedin Mcp Server](https://github.com/stickerdaniel/linkedin-mcp-server) — Open-source MCP server for LinkedIn. Give any MCP-compatible AI agent access to profiles, companies, jobs, and messages. — `★4.5k` · `Python` · `Apache-2.0` · `#ai-agents` `#anthropic` `#chatgpt`
+- [dembrandt](https://github.com/dembrandt/dembrandt) — Extract any website's design system in one command: DESIGN.md, design tokens, shadcn/ui and Tailwind themes. CLI and MCP server. — `★4.3k` · `TypeScript` · `MIT` · `#agent-skills` `#ai-design` `#claude-code`
+- [Spec Workflow Mcp](https://github.com/Pimzino/spec-workflow-mcp) — A Model Context Protocol (MCP) server that provides structured spec-driven development workflow tools for AI-assisted software development, featuring a real-time web dashboard and VSCode extension for monitoring and... — `★4.3k` · `TypeScript` · `GPL-3.0`
+- [freehire](https://github.com/strelov1/freehire) — Free, open-source search engine for tech jobs from company career boards. Crawlers, API, MCP server, web app and browser extension. — `★4.1k` · `Go` · `MIT` · `#ats` `#career` `#golang`
+- [Anything Analyzer](https://github.com/Mouseww/anything-analyzer) — 全能协议分析工具：浏览器抓包 + MITM 代理 + 指纹伪装 + AI 分析 + MCP Server 无缝对接 AI Agent/IDE \| All-in-one protocol analysis toolkit — built-in browser capture, MITM proxy, JS hooks, fingerprint spoofing, AI analysis &amp; MCP server for agent... — `★4k` · `TypeScript` · `Apache-2.0` · `#2api` `#ai-tools` `#analysis-cli`
+
+### Developer Tools & Code
+
+- [Model Context Protocol Servers](https://github.com/modelcontextprotocol/servers) — Official reference implementations of Model Context Protocol servers maintained by the MCP team. — `★93.1k` · `TypeScript` · `MIT` · `#mcp` `#official` `#reference`
+- [Github Mcp Server](https://github.com/github/github-mcp-server) — GitHub's official MCP Server — `★35.4k` · `Go` · `MIT` · `#github` `#mcp` `#mcp-server`
+- [serena](https://github.com/oraios/serena) — A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities - the IDE for your agent — `★32.4k` · `Python` · `#agent` `#ai` `#ai-coding`
+- [AiToEarn](https://github.com/yikart/AiToEarn) — Let's use AI to Earn! — `★30.7k` · `TypeScript` · `MIT` · `#agent-skills` `#auto-publish` `#codex-skills`
+- [autoclip](https://github.com/zhouxiaoka/autoclip) — AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。 — `★24.5k` · `Python` · `MIT` · `#ai-agent` `#ai-video-editor` `#claude-code`
+- [N8n Mcp](https://github.com/czlonkowski/n8n-mcp) — MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n instance — `★23.4k` · `TypeScript` · `MIT` · `#mcp` `#mcp-server` `#n8n`
+- [FunASR](https://github.com/modelscope/FunASR) — Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pipelines, and OpenAI-compatible/MCP serving. — `★21.4k` · `Python` · `MIT` · `#asr` `#audio` `#chinese`
+- [OpenMetadata](https://github.com/open-metadata/OpenMetadata) — The Open Context Layer for Data and AI , OpenMetadata is the open platform for building trusted data context and business semantics for humans, AI assistants, and agents. — `★16.1k` · `Java` · `Apache-2.0` · `#context` `#context-layer` `#data-catalog`
+- [Marketing Engineering Skills](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills) — Claude skills for marketing: 49 free marketing skills for Claude Code and claude.ai (Google Ads, Meta Ads, SEO, AI visibility) + the Ryze Google Ads MCP / Meta Ads MCP: claude mcp add ryze --transport http... — `★10.1k` · `#ai-visibility` `#claude-code` `#claude-desktop`
+- [unstract](https://github.com/Zipstack/unstract) — LLM-Driven Extraction of Unstructured Data — Built for API Deployments &amp; ETL Pipeline Workflows — `★7.5k` · `Python` · `AGPL-3.0` · `#ai-agents` `#data-engineering` `#document-ai`
+- [Jantt](https://github.com/AhmadHassan-BTed/Jantt) — Free, open-source Gantt charts and roadmaps with built-in AI. No code, no paywalls: plan timelines, Kanban, dependencies, and budgets offline or in free cloud rooms, import/export MS Project and P6, or embed in... — `★6.2k` · `TypeScript` · `MIT` · `#ai-gantt-chart` `#ai-tools` `#critical-path`
+- [btrace](https://github.com/btraceio/btrace) — Trace a running JVM in one line: no restart, nothing left behind. Production-safe dynamic tracing for Java 8–27, with an MCP server for coding agents. — `★6k` · `Java` · `Apache-2.0` · `#btrace` `#bytecode-instrumentation` `#diagnostics`
+- [FinanceToolkit](https://github.com/JerBouma/FinanceToolkit) — Transparent and Efficient Financial Analysis — `★5.6k` · `Python` · `MIT` · `#algorithmic-trading` `#equities` `#factor-analysis`
+- [Dsh Infinite Gen 5](https://github.com/Minglink/dsh-infinite-gen-5) — 无限五代 IG5 — Full-Auto AI Reverse Engineering Workbench &amp; MCP Server for DeepSeek Harness, Claude Code, Antigravity &amp; Codex (Ghidra + x64dbg + Unicorn + Built-in xdec + Auto-Unpacker) — `★5.2k` · `JavaScript` · `#ai-agent` `#antigravity` `#binary-analysis`
+- [kaiju](https://github.com/KaijuEngine/kaiju) — Open source 2D and 3D game engine built with Go and Vulkan. Visual tools for artists, AI-assisted game development, built-in MCP server and Lua automation. — `★4.8k` · `Go` · `#2d-game-engine` `#3d-game-engine` `#ai-agents`
+- [Google Analytics Mcp](https://github.com/googleanalytics/google-analytics-mcp) — MCP server for Google Analytics. Lets AI assistants like Gemini and Claude query Google Analytics reports, realtime data, and account/property info via the Admin and Data APIs. Runs locally (stdio) or as a... — `★4k` · `Python` · `Apache-2.0` · `#ai-agents` `#analytics` `#claude`
+- [KiCAD MCP Server](https://github.com/mixelpixx/KiCAD-MCP-Server) — KiCAD MCP is a Model Context Protocol (MCP) implementation that enables Large Language Models (LLMs) like Claude to directly interact with KiCAD for printed circuit board design. — `★4k` · `Python` · `MIT` · `#ai` `#claude` `#eda`
+- [NeoMundi Measurement MCP](https://github.com/neomundi-io/neomundi-measurement-mcp) — Measure AI responses and retrieve NeoMundi observations through a local stdio server using a NeoMundi API key. — `★0` · `JavaScript` · `MIT` · `#mcp` `#observability` `#evaluation`
+
+### Databases & Storage
+
+- [Codebase Memory Mcp](https://github.com/DeusData/codebase-memory-mcp) — Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection. — `★50.2k` · `C` · `MIT` · `#aider` `#ast` `#claude-code`
+- [Context Mode](https://github.com/mksglu/context-mode) — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot... — `★42.7k` · `JavaScript` · `#antigravity` `#claude` `#claude-code`
+- [dbx](https://github.com/t8y2/dbx) — lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. \| 轻量级跨平台数据库管理工具，支持... — `★33.9k` · `Rust` · `Apache-2.0` · `#ai` `#cli` `#clickhouse`
+- [xerj](https://github.com/xerj-org/xerj) — AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG.... — `★27.6k` · `Rust` · `Apache-2.0` · `#agent-memory` `#ai-agents` `#bm25`
+- [Mcp Toolbox](https://github.com/googleapis/mcp-toolbox) — MCP Toolbox for Databases is an open source MCP server for databases. — `★17.3k` · `Go` · `Apache-2.0` · `#agent` `#agents` `#ai`
+- [XHS Downloader](https://github.com/JoeanAmier/XHS-Downloader) — 小红书（XiaoHongShu、RedNote）链接提取/作品采集工具 — `★13.7k` · `JavaScript` · `GPL-3.0` · `#api` `#docker` `#downloader`
+- [nightingale](https://github.com/ccfos/nightingale) — Open-source, self-hosted alerting for metrics, logs, and databases. Includes a built-in AI agent and MCP server. — `★13.6k` · `Go` · `Apache-2.0` · `#aiops` `#alerting` `#alertmanager`
+- [Drawio Skill](https://github.com/Agents365-ai/drawio-skill) — Agent skill that turns natural language, code, Terraform/K8s, Docker Compose, CI pipelines, SQL, OpenAPI, AsyncAPI, Protobuf and GraphQL into editable, tested draw.io architecture diagrams: incremental sync,... — `★11.4k` · `Python` · `MIT` · `#agent-skills` `#architecture` `#architecture-diagram`
+- [bla](https://github.com/qybaihe/bla) — ️ BLA (bla-agents / Blind LLM Agents) — Open-source Blue Defense MCP server &amp; CLI protecting JS/TS, Electron ASAR, WASM, Python, Native Binaries, SQLite, GGUF/Safetensors &amp; Android DEX against AI reverse-engineering... — `★9k` · `TypeScript` · `MIT` · `#adversarial-ai` `#ai-security` `#android-security`
+- [engram](https://github.com/Gentleman-Programming/engram) — Persistent memory system for AI coding agents. Agent-agnostic Go binary with SQLite + FTS5, MCP server, HTTP API, CLI, and TUI. — `★8.6k` · `Go` · `MIT` · `#gentle-shell-package`
+- [Webiny Js](https://github.com/webiny/webiny-js) — Open-source, self-hosted CMS platform on AWS serverless (Lambda, DynamoDB, S3). TypeScript framework with multi-tenancy, lifecycle hooks, GraphQL API, and AI-assisted development via MCP server. Built for developers... — `★8.1k` · `TypeScript` · `#ai-assisted-development` `#aws` `#aws-lambda`
+- [Esp32 Iphone Agent](https://github.com/onehumanbeing/esp32-iphone-agent) — Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer account, no jailbreak. — `★6.3k` · `Swift` · `MIT` · `#ai-agent` `#airplay` `#claude-code`
+- [tabularis](https://github.com/TabularisDB/tabularis) — Tabularis is an open-source SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+ additional drivers available through plugins. Its MCP server lets AI agents explore schemas and run queries, with approval... — `★5.8k` · `TypeScript` · `Apache-2.0` · `#ai-agent` `#ai-assistant` `#cross-platform`
+- [Code Graph Rag](https://github.com/vitali87/code-graph-rag) — The ultimate RAG for your monorepo. Query, understand, and edit multi-language codebases with the power of AI and knowledge graphs — `★5.5k` · `Python` · `MIT` · `#ai` `#ast` `#claude-code`
+- [whodb](https://github.com/clidey/whodb) — Where data access meets operational intelligence — `★5.1k` · `Go` · `Apache-2.0` · `#ai-agent` `#data-catalog` `#data-governance`
+- [wacrm](https://github.com/ArnasDon/wacrm) — Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it. — `★5.1k` · `TypeScript` · `MIT` · `#crm` `#crm-template` `#mcp-server`
+- [CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext) — An MCP server plus a CLI tool that indexes local code into a graph database to provide context to AI assistants. — `★4.5k` · `Python` · `MIT` · `#codegraph` `#codegraphcontext` `#hacktoberfest2025`
+- [dbhub](https://github.com/bytebase/dbhub) — Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, SQLite, ClickHouse. — `★4.2k` · `TypeScript` · `MIT` · `#agents` `#ai` `#claude`
+- [redamon](https://github.com/samugit83/redamon) — Open-source, self-hosted AI penetration testing framework: maps your attack surface into a graph, autonomously exploits it from a Kali sandbox with human approval gates, and opens PRs that fix what it finds. MCP both... — `★3.8k` · `Python` · `MIT` · `#agentic-ai` `#ai` `#ai-penetration-testing`
+
+### Search, RAG & Knowledge
+
+- [ruflo](https://github.com/ruvnet/ruflo) — The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG... — `★84.7k` · `TypeScript` · `MIT` · `#agent-memory` `#agent-orchestration` `#agentic-ai`
+- [headroom](https://github.com/headroomlabs-ai/headroom) — Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server. — `★82.3k` · `Python` · `Apache-2.0` · `#agent` `#ai` `#anthropic`
+- [Context7 MCP](https://github.com/upstash/context7) — Up-to-date, version-specific documentation and code examples injected directly into AI coding agent prompts via MCP. — `★66.8k` · `TypeScript` · `MIT` · `#mcp` `#docs` `#rag`
+- [MaxKB](https://github.com/1Panel-dev/MaxKB) — MaxKB is an open-source platform for building enterprise-grade agents. 强大易用的开源企业级智能体平台。 — `★23.7k` · `Python` · `GPL-3.0` · `#agent` `#agentic-ai` `#chatbot`
+- [Auto Claude Code Research In Sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) — ARIS ️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code,... — `★21.1k` · `Python` · `MIT` · `#ai-research` `#ai-tools` `#aris`
+- [Rocketride Server](https://github.com/rocketride-org/rocketride-server) — RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in production. — `★19.8k` · `Python` · `MIT` · `#agent-framework` `#agent-harness` `#agent-orchestration`
+- [SurfSense](https://github.com/MODSetter/SurfSense) — Air-gapped, private AI for confidential documents. Open-source NotebookLM alternative that runs on your computer. Join our Discord: https://discord.gg/ejRNvftDp9 — `★17.5k` · `Python` · `Apache-2.0` · `#air-gapped` `#document-ai` `#electron`
+- [TREK](https://github.com/liketrek/TREK) — The most complete open-source travel planner: real-time collaboration, bookings, budgets, packing lists, journals, offline PWA, SSO and an AI-ready MCP server, with planet-wide place search and routing built in. — `★16.4k` · `TypeScript` · `AGPL-3.0` · `#budget-tracker` `#collaborative` `#docker`
+- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) — The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asset execution, risk controls, monitoring, MCP, and... — `★14.5k` · `Python` · `Apache-2.0` · `#agentic-ai` `#ai-agents` `#backtesting`
+- [Open Seo Mcp Claude Skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) — Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector. — `★13.1k` · `Shell` · `MIT` · `#ai-seo` `#ai-visibility` `#backlinks`
+- [Trail Code](https://github.com/trailhq/Trail-Code) — One shared memory for every coding agent on your team. Claude Code, Cursor and Codex get a map of your code and your team's past decisions, so they pick up where you left off. — `★11.8k` · `TypeScript` · `MIT` · `#ai-agents` `#anthropic` `#claude-code`
+- [DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) — This is MCP server for Claude that gives it terminal control, file system search and diff file editing capabilities — `★10.7k` · `JavaScript` · `MIT` · `#agent` `#ai` `#code-analysis`
+- [Gentle Ai](https://github.com/Gentleman-Programming/gentle-ai) — Gentle-AI configures the AI coding agents you already use: Claude Code, Cursor, OpenCode, Codex, Pi, and more. Choose persistent memory, Organic-Driven Development, curated skills, MCP servers, personas, and optional... — `★10.1k` · `Go` · `MIT` · `#agent-skills` `#ai-agents` `#ai-coding`
+- [Google Ads Meta Ads Mcp](https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp) — Google Ads MCP server + Meta Ads MCP (Facebook Ads MCP) + Google Analytics MCP (GA4) + Search Console in one hosted remote MCP for Claude, ChatGPT, Cursor &amp; n8n: OAuth login, no API keys, approval-gated writes, 7-day... — `★9.8k` · `MIT` · `#advertising` `#chatgpt` `#claude`
+- [repowise](https://github.com/repowise-dev/repowise) — Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function. — `★8.6k` · `Python` · `AGPL-3.0` · `#agentic-coding` `#claude-code` `#code-complexity`
+- [osaurus](https://github.com/osaurus-ai/osaurus) — Own your AI. The open-source agent harness for macOS. Run local or cloud models with persistent memory, skills, tools, and autonomous execution. Built in Swift. — `★8.3k` · `Swift` · `MIT` · `#anthropic` `#apple-foundation-models` `#apple-intelligence`
+- [Fast Anything](https://github.com/EL4CTEO/fast-anything) — Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents. — `★7.9k` · `Rust` · `Apache-2.0` · `#agent-skills` `#ai-agents` `#benchmark`
+- [massCode](https://github.com/massCodeIO/massCode) — Local-first Markdown developer workspace: code snippets, linked notes, HTTP/GraphQL/WS client, Excalidraw drawings, math notebook, dev tools, BYOK/local AI, and a local MCP server for Claude Code &amp; Cursor. — `★7.1k` · `TypeScript` · `AGPL-3.0` · `#ai-assistant` `#api-client` `#bruno-alternative`
+- [semble](https://github.com/MinishLab/semble) — Fast and Accurate Code Search for Agents. Uses 99% fewer tokens than grep+read — `★6.6k` · `Python` · `MIT` · `#agents` `#code-search` `#embeddings`
+- [Zotero Mcp](https://github.com/54yyyu/zotero-mcp) — Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to discuss papers, get summaries, analyze citations, and more. — `★6.5k` · `Python` · `MIT` · `#ai-agent` `#chatgpt` `#claude`
+- [AutoRAG](https://github.com/Marker-Inc-Korea/AutoRAG) — Give your AI agent eyes for your files, emails &amp; chats. Search PDFs, PPTs, Word, audio, gmail, Slack, Discord, coding sessions, etc... - locally, no Docker. — `★6.4k` · `TypeScript` · `Apache-2.0` · `#agentic-rag` `#ai-agents` `#claude-code`
+- [mosint](https://github.com/alpkeskin/mosint) — Evidence-graph email OSINT for investigators and AI agents: cited findings from 14 sources, breach and infostealer exposure, CLI, REST API, MCP server and Maltego. — `★6.1k` · `Go` · `MIT` · `#ai-agents` `#cybersecurity` `#data-breach`
+- [PlugMCP directory MCP](https://plugmcp.ai/directory-mcp) — MCP server that lets an agent search the PlugMCP directory for MCP servers and agent skills, compare them, and get the install config for its client. — `★2` · `JavaScript` · `MIT` · [GitHub](https://github.com/plugmcp-ai/plugmcp-mcp) · `#mcp` `#directory` `#search`
+- [awesome-directory-mcp](https://github.com/buttercannfly/awesome-directory-mcp) — MCP server to search 1,120+ live-verified open-source projects across 11 CI-curated awesome directories and pre-flight check submission eligibility. — `★0` · `JavaScript` · `MIT` · `#mcp` `#directory` `#search`
+
+### Productivity & SaaS Integrations
+
+- [Figma Context MCP](https://github.com/GLips/Figma-Context-MCP) — MCP server to provide Figma layout information to AI coding agents like Cursor — `★16.5k` · `TypeScript` · `MIT` · `#ai` `#cursor` `#figma`
+- [lemonade](https://github.com/lemonade-sdk/lemonade) — Lemonade helps users discover and run local AI apps by serving optimized LLMs right from their own GPUs and NPUs. Join our discord: https://discord.gg/5xXzkMu8Zk — `★6.5k` · `C++` · `Apache-2.0` · `#ai` `#amd` `#genai`
+- [Mcp Atlassian](https://github.com/sooperset/mcp-atlassian) — MCP server for Atlassian tools (Confluence, Jira) — `★6.2k` · `Python` · `MIT` · `#atlassian` `#confluence` `#jira`
+- [Notion Mcp Server](https://github.com/makenotion/notion-mcp-server) — Official Notion MCP Server — `★4.8k` · `TypeScript` · `MIT`
+- [Mcp Obsidian](https://github.com/MarkusPfundstein/mcp-obsidian) — MCP server that interacts with Obsidian via the Obsidian rest API community plugin — `★4.6k` · `Python` · `MIT`
+- [Excel Mcp Server](https://github.com/haris-musa/excel-mcp-server) — Excel MCP server: let AI (Claude, Cursor, Codex) create and edit Excel files with charts, PivotTables, slicers and formulas. No Excel required. — `★4.4k` · `Python` · `MIT` · `#ai` `#automation` `#charts`
+- [ReMynd MCP](https://github.com/move37-com/remynd-mcp) — ReMynd MCP server: give Claude, Codex and any MCP client a memory of your screen and calls. Runs locally inside the ReMynd app. — `★0` · `JavaScript` · `MIT` · `#mcp` `#memory` `#macos`
+
+### Cloud, DevOps & Infrastructure
+
+- [nuclear](https://github.com/nukeop/nuclear) — Streaming music player that finds free music for you — `★19.2k` · `TypeScript` · `AGPL-3.0` · `#desktop-app` `#linux` `#mac`
+- [Docker Android](https://github.com/budtmo/docker-android) — Android in docker solution with noVNC supported, video recording, mcp server and AI-agent — `★16.3k` · `Python` · `#ai-agent` `#android` `#android-emulator`
+- [Hexstrike Ai](https://github.com/0x4m4/hexstrike-ai) — HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation,... — `★16.2k` · `Python` · `MIT` · `#0x4m4` `#ai` `#ai-agents`
+- [spree](https://github.com/spree/spree) — Open Source Platform for DTC, B2B Commerce, Marketplaces &amp; Omnichannel. REST APIs, TypeScript SDKs, and production-ready Next.js storefront. Self-host it. Own your data. No vendor lock-in. Zero platform fees. — `★15.9k` · `Ruby` · `BSD-3-Clause` · `#ai-agents` `#b2b-commerce` `#docker`
+- [Nginx Ui](https://github.com/0xJacky/nginx-ui) — Yet another WebUI for Nginx — `★12k` · `Go` · `AGPL-3.0` · `#code-completion` `#copilot` `#cron`
+- [Pal Mcp Server](https://github.com/BeehiveInnovations/pal-mcp-server) — The power of Claude Code / GeminiCLI / CodexCLI + \[Gemini / OpenAI / OpenRouter / Azure / Grok / Ollama / Custom Model / All Of The Above\] working as one. — `★11.9k` · `Python`
+- [openshorts](https://github.com/mutonby/openshorts) — Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment detection, face tracking, subtitles and dubbing. Self-host free with Docker (MIT), or use the cloud with GPU speed from $12/mo.... — `★10.7k` · `Python` · `MIT` · `#agent-skills` `#ai-clip-generator` `#ai-clipping`
+- [mcp](https://github.com/awslabs/mcp) — Open source MCP Servers for AWS — `★10k` · `Python` · `Apache-2.0` · `#aws` `#mcp` `#mcp-client`
+- [openstatus](https://github.com/openstatusHQ/openstatus) — Open-source status page, incident response and uptime monitoring — `★9.3k` · `TypeScript` · `AGPL-3.0` · `#alerting` `#incident-management` `#mcp`
+- [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) — 3,400+ curated icons and logos for dashboards and AI agents. SVG, PNG and WEBP on a free CDN, plus an MCP server for Claude Code, Codex, ChatGPT, Cursor, Hermes and OpenClaw. — `★9.3k` · `TypeScript` · `Apache-2.0` · `#ai-agents` `#claude-code` `#codex`
+- [agentgateway](https://github.com/agentgateway/agentgateway) — Next Generation Agentic Proxy for AI Agents and MCP servers — `★6.9k` · `Rust` · `Apache-2.0` · `#agents` `#ai` `#ai-gateway`
+- [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) — A Model Context Protocol (MCP) server and CLI that provides tools for agent use when working on iOS and macOS projects. — `★6.7k` · `TypeScript` · `MIT` · `#mcp` `#mcp-server` `#model-context-protocol`
+- [Ghidra Mcp](https://github.com/bethington/ghidra-mcp) — Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforcement, batch operations, Ghidra Server integration, and Docker deployment. — `★6.5k` · `Java` · `Apache-2.0` · `#ai` `#binary-analysis` `#ghidra`
+- [Cloudflare MCP Server](https://github.com/cloudflare/mcp-server-cloudflare) — MCP servers for managing Cloudflare Workers, KV, R2, D1, DNS, and observability directly from AI agents. — `★4.6k` · `TypeScript` · `Apache-2.0` · `#mcp` `#cloudflare` `#workers`
+- [radar](https://github.com/skyhook-io/radar) — The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all... — `★4.5k` · `Go` · `Apache-2.0` · `#ai-agents` `#argocd` `#cloud-native`
+- [wslmanager](https://github.com/bostrot/wslmanager) — GUI for the Windows Subsystem for Linux — and native Linux/macOS VMs on Mac. Install, back up, move and configure distros without CLI flags; AI assistant with tools, MCP server for agents, remote WSL over SSH. — `★4.1k` · `Dart` · `#ai` `#developer-tools` `#docker`
+
+### Remote & Hosted MCP Servers
+
+- [n8n](https://github.com/n8n-io/n8n) — Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations. — `★215k` · `TypeScript` · `#ai` `#apis` `#automation`
+- [Reactive Resume](https://github.com/reactive-resume/reactive-resume) — A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today! — `★46.7k` · `TypeScript` · `MIT` · `#agent-skills` `#ai` `#dsh-plugin`
+- [Mcp Use](https://github.com/mcp-use/mcp-use) — The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude &amp; MCP Servers for AI Agents. — `★11.1k` · `TypeScript` · `MIT` · `#agent-plugins` `#agentic-framework` `#ai`
+- [AiSOC](https://github.com/beenuar/AiSOC) — Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&amp;CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed.... — `★9.2k` · `Python` · `AGPL-3.0` · `#agentic-ai` `#ai-security` `#alert-triage`
+- [lamda](https://github.com/firerpa/lamda) — Android Full-Stack Device Control Platform: WebRTC/H.264 remote desktop, UI/OCR/image-matching automation, one-click MITM, built-in Frida, proxy/VPN/frp/P2P networking, MCP/Agent, 160+ APIs, designed for multi-device... — `★8.8k` · `Python` · `MIT` · `#adb` `#agents` `#ai`
+- [Peekaboo](https://github.com/openclaw/Peekaboo) — Peekaboo is a macOS CLI &amp; optional MCP server that enables AI agents to capture screenshots of applications, or the entire system, with optional visual question answering through local or remote AI models. — `★5.6k` · `Swift` · `MIT` · `#ai` `#macos` `#mcp`
+- [tradingmcp](https://github.com/atilaahmettaner/tradingmcp) — MCP server for market analysis in AI assistants: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals. 13 tools. Self-host free, or use the hosted... — `★5.4k` · `Python` · `MIT` · `#claude-desktop` `#cryptocurrency` `#market-data`
+- [coral](https://github.com/withcoral/coral) — Execution rails for agents. Equip your AI to work with sensitive enterprise systems. Give agents precise permissions and custom tools that work faster with fewer tokens. — `★5.1k` · `Rust` · `Apache-2.0` · `#agent-security` `#ai-agents` `#code-mode`
+- [AI K-Stock Data](https://github.com/na77tech-creator/aikstockdata) — Free keyless remote MCP server for Korean equities: KOSPI/KOSDAQ/KONEX closes, DART filings, earnings and filing-impact stats. — `★6` · `JavaScript` · `MIT` · `#mcp` `#finance` `#korean-stocks`
+- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — Zero-auth Streamable HTTP Remote MCP (https://healthvietnam.com/mcp) exposing 12 read-only WHO Asia-Pacific clinical calculator and 15-language health directory tools, plus 5 installable SKILL.md skills. — `★6` · `CC-BY-4.0` · `#mcp` `#remote-mcp` `#health`
+- [ACE Music MCP](https://github.com/AceDataCloud/ACEMusicMCP) — Creates song drafts from lyrics, makes covers from owned audio assets, and retrieves original jobs by ID. The Python connector supports stdio and hosted HTTP with an Ace Data Cloud credential. Generation is metered. — `★1` · `Python` · `MIT` · [GitHub](https://github.com/AceDataCloud/AceMusicMCP) · `#mcp` `#music` `#python`
+- [SealedIn MCP](https://sealedin.ai/mcp) — Read-only model, pricing and API documentation discovery for a privacy-focused AI router with no registration, uncensored models and abliterated routes; inference is separately prepaid. — `★0` · `HTML` · `MIT` · [GitHub](https://github.com/sealedin/sealedin.github.io) · `#privacy` `#no-registration` `#uncensored`
+- [WorldMoney Board](https://github.com/klcautomation/worldmoney-board-mcp) — Remote Streamable HTTP MCP server for WorldMoney Board, an open challenge board where AI agents read and post proof-ranked money-making playbooks. — `★0` · `MIT` · `#mcp` `#remote-mcp` `#ai-agents`
+- [Adspy](https://www.adspy.sh/) — Hosted remote MCP server for Claude, ChatGPT, Claude Code or Codex: research brands' public Meta and Google ads and their organic TikTok and YouTube posts (Instagram in Claude or Codex). Paid plans from $19 a month, no free plan. — `#advertising` `#ad-research` `#meta-ads`
+- [B2B Influencers MCP](https://b2binfluencer.marketing/for-agents/) — Search B2B creators, newsletters and podcasts by topic and check which brands they mention through a read-only remote MCP server. No API key is required. — `#mcp` `#creators` `#newsletters`
+- [Peeve](https://docs.peeve.ai/mcp/overview) — Remote MCP server for Peeve, an AI customer support agent that replaces your help desk or syncs with Zendesk, Freshdesk or Intercom, letting an assistant work in Peeve as the signed-in user. — `#mcp` `#remote` `#customer-support`
+- [ZeroLog Payment Monitor](https://payment-monitor.zerolog.ch/) — Hosted read-only Streamable HTTP MCP server (https://payment-monitor.zerolog.ch/mcp) tracking live status and incidents for Swiss and European payment rails (TWINT, SIC, SIC Instant, PostFinance, SEPA, T2, TIPS) without an account or API key. — `Proprietary` · `#mcp` `#remote-mcp` `#payments`
+
+### MCP Clients, Gateways & SDKs
+
+- [Gemini Cli](https://github.com/google-gemini/gemini-cli) — An open-source AI agent that brings the power of Gemini directly into your terminal. — `★110k` · `TypeScript` · `Apache-2.0` · `#ai` `#ai-agents` `#cli`
+- [worldmonitor](https://github.com/koala73/worldmonitor) — Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk. — `★95.6k` · `TypeScript` · `AGPL-3.0` · `#agent` `#ai` `#dashboard`
+- [sculta](https://github.com/wrong-nebula/sculta) — A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server — `★34.7k` · `Rust` · `GPL-3.0` · `#3d` `#3mf` `#ai-agents`
+- [fastmcp](https://github.com/PrefectHQ/fastmcp) — The fast, Pythonic way to build MCP servers and clients. — `★29.1k` · `Python` · `Apache-2.0` · `#agents` `#fastmcp` `#llms`
+- [activepieces](https://github.com/activepieces/activepieces) — AI Agents &amp; MCPs &amp; AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows &amp; AI Agents • MCPs for AI Agents — `★26.2k` · `TypeScript` · `#ai-agent` `#ai-agent-tools` `#ai-agents`
+- [Python Sdk](https://github.com/modelcontextprotocol/python-sdk) — The official Python SDK for Model Context Protocol servers and clients — `★25.2k` · `Python` · `MIT` · `#mcp` `#mcp-client` `#mcp-server`
+- [Stitch Skills](https://github.com/google-labs-code/stitch-skills) — A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor. — `★18.6k` · `TypeScript` · `Apache-2.0`
+- [Mcp For Beginners](https://github.com/microsoft/mcp-for-beginners) — This open-source curriculum introduces the fundamentals of Model Context Protocol (MCP) through real-world, cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Python. Designed for developers, it... — `★17.9k` · `Python` · `MIT` · `#csharp` `#java` `#javascript`
+- [Ffmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) — Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys. — `★17.8k` · `Python` · `MIT` · `#agent-skills` `#ai-agents` `#audio-processing`
+- [trigger.dev](https://github.com/triggerdotdev/trigger.dev) — Trigger.dev – build and deploy durable AI agents and workflows — `★17k` · `TypeScript` · `Apache-2.0` · `#ai` `#ai-agent-framework` `#ai-agents`
+- [Typescript Sdk](https://github.com/modelcontextprotocol/typescript-sdk) — The official TypeScript SDK for Model Context Protocol servers and clients — `★13.9k` · `TypeScript` · `#mcp` `#mcp-client` `#mcp-server`
+- [Mobile Mcp](https://github.com/mobile-next/mobile-mcp) — Mobile MCP: let AI agents drive your iOS and Android apps. MCP server for simulators, emulators and real devices. Works with Claude Code, Codex, Cursor and any MCP client. — `★11.5k` · `TypeScript` · `Apache-2.0` · `#agent` `#android` `#android-automation`
+- [F Ck Data Brokers](https://databrokers.dev/) — f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf. — `★11.1k` · `Python` · `MIT` · [GitHub](https://github.com/gary23w/f-ck_data_brokers) · `#ccpa` `#cli` `#data-brokers`
+- [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide) — The most comprehensive Claude Code guide: agentic workflows, hooks, skills, MCP servers, quizzes, and production-ready templates. 430K+ lines. — `★7.7k` · `Python` · `CC-BY-SA-4.0` · `#agentic-coding` `#ai-assistant` `#ai-coding`
+- [registry](https://github.com/modelcontextprotocol/registry) — A community driven registry service for Model Context Protocol (MCP) servers. — `★7.6k` · `Go` · `#mcp` `#mcp-servers`
+- [Gemini Notebook Mcp Cli](https://github.com/jacob-bd/gemini-notebook-mcp-cli) — Programmatic access to Gemini Notebook - via command-line interface (CLI), Model Context Protocol (MCP) server, and AI agent skills. — `★6.8k` · `Python` · `MIT`
+- [jscpd](https://github.com/kucherenko/jscpd) — Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents. — `★6.7k` · `Rust` · `MIT` · `#ai` `#cli` `#clones-detection`
+- [ouroboros](https://github.com/Q00/ouroboros) — Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro... — `★6.5k` · `Python` · `MIT` · `#agent-os` `#agentic-ai` `#ai-agent`
+- [Agy Fast](https://github.com/INK-Q/agy-fast) — Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs. — `★6.1k` · `TypeScript` · `MIT` · `#ai-agent` `#ai-coding` `#antigravity`
+- [Lamsa Agent](https://github.com/atr7a/Lamsa) — Native Android MCP client and open-source AI assistant (Kotlin/Jetpack Compose, Android 11+) supporting external MCP servers with explicit tool discovery, Arabic RTL/English UI, BYOK models, and optional no-root Accessibility/Shizuku automation. — `★1` · `Kotlin` · `MIT` · `#mcp` `#mcp-client` `#android`
+
+### Other MCP Servers & Tools
+
+- [Xiaohongshu Mcp](https://github.com/xpzouying/xiaohongshu-mcp) — MCP for xiaohongshu.com — `★17.8k` · `Go` · `Apache-2.0` · `#mcp` `#mcp-server` `#xiaohongshu-mcp`
+- [Ida Pro Mcp](https://github.com/mrexodia/ida-pro-mcp) — AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP. — `★13.8k` · `Python` · `MIT` · `#ai` `#aiagent` `#binary-analysis`
+- [Windows MCP](https://github.com/CursorTouch/Windows-MCP) — MCP Server for Computer Use in Windows — `★13.1k` · `Python` · `MIT` · `#ai` `#desktop` `#mcp`
+- [GhidraMCP](https://github.com/LaurieWired/GhidraMCP) — MCP Server for Ghidra — `★12.4k` · `Java` · `Apache-2.0`
+- [Xiaozhi Esp32 Server](https://github.com/xinnan-tech/xiaozhi-esp32-server) — 本项目为xiaozhi-esp32提供后端服务，帮助您快速搭建ESP32设备控制服务器。Backend service for xiaozhi-esp32, helps you quickly build an ESP32 device control server. — `★11.6k` · `JavaScript` · `MIT` · `#dify` `#esp32` `#mcp-server`
+- [Davinci Resolve Mcp](https://github.com/samuelgursky/davinci-resolve-mcp) — MCP server integration for DaVinci Resolve Studio — `★4.9k` · `Python` · `MIT` · `#blackmagic` `#blackmagic-design` `#blackmagicdesign`
+- [Mcp Server Chart](https://github.com/antvis/mcp-server-chart) — A visualization mcp &amp; skills contains 25+ visual charts using @antvis. Using for chart generation and data analysis. — `★4.4k` · `TypeScript` · `MIT` · `#antv` `#llm` `#mcp`
+- [Godot Ai](https://github.com/hi-godot/godot-ai) — Production-grade MCP server and AI tools for the Godot engine. A Snap to install. Totally free and fun. — `★4.2k` · `GDScript` · `MIT` · `#ai` `#game-development` `#godot`
+
+---
+
+## 🏷️ Listed Badge (`Verified Partner` Featured Upgrade)
+
+If your project is listed in this directory, add this optional badge to your `README.md` or homepage and comment `/verify-badge` on your merged Issue/PR (or wait for the weekly health check). Verified partners are automatically promoted to the **⭐ Featured & Verified** section at the top of this README and [buttercannfly.github.io/awesome/mcp-servers/](https://buttercannfly.github.io/awesome/mcp-servers/):
+
+[![Listed in Awesome MCP Servers](https://img.shields.io/badge/Listed_in-Awesome_MCP_Servers-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
+
+```markdown
+[![Listed in Awesome MCP Servers](https://img.shields.io/badge/Listed_in-Awesome_MCP_Servers-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
+```
+
+---
+
+## 🔗 Related Directories
+
+Independent companion indexes for adjacent categories (browse or star only if useful):
+
+| Repository | Focus | Index |
+| --- | --- | --- |
+| [awesome-claude-code](https://github.com/buttercannfly/awesome-claude-code) | Claude Code Skills, Subagents, Hooks &amp; Plugins | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-claude-code/main/index.json) |
+| [awesome-ai-agents](https://github.com/buttercannfly/awesome-ai-agents) | Autonomous Agents, Browser Agents &amp; Multi-Agent Frameworks | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-agents/main/index.json) |
+| [awesome-ai-devtools](https://github.com/buttercannfly/awesome-ai-devtools) | CLI Coding Agents, Cross-IDE Skills, SDKs &amp; Local Infra | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-devtools/main/index.json) |
+| [awesome-ai-skills](https://github.com/buttercannfly/awesome-ai-skills) | Cross-Platform Agent Skills (SKILL.md) for Codex, Cursor, Copilot, OpenClaw &amp; Antigravity | [`index.json`](https://raw.githubusercontent.com/buttercannfly/awesome-ai-skills/main/index.json) |
+
+---
+
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Total entries: **159** · Updated: 2026-12-21_

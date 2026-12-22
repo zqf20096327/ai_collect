@@ -51,7 +51,10 @@ between projects and worktrees without restarting. Earlier activity keeps its
 original project and sharing scope, while new activity uses the destination's.
 By default, Codemem names a Git project using the repository name from `origin`,
 so linked worktrees and renamed checkout folders use the same project label.
-Set `CODEMEM_PROJECT` to choose the project name yourself. With a sync coordinator
+If OpenCode needs a folder name as a fallback, Codemem uses the primary checkout’s
+folder for linked worktrees that share its `.git` directory.
+Set `CODEMEM_PROJECT` to choose the project name yourself. In OpenCode, it applies
+to sessions in the folder OpenCode started in and the folders below it. With a sync coordinator
 configured, automatically captured memories then go to the Space the coordinator
 records for that project.
 Unavailable ownership checks skip capture and recall.
@@ -77,7 +80,8 @@ require the `ci:full` label on pull requests. The Viewer checks the
 `ts-test-shards` job in `.github/workflows/ci.yml`. If the old sentence
 also describes a command, the plugin keeps the entire sentence and adds
 the verified current schedule only if it fits without removing other context.
-The Viewer checks its launch checkout on `main`. Git can store other refs
+The Viewer checks the session's registered checkout or, for clients without
+registration, its launch checkout. This correction requires `main`. Git can store other refs
 in `packed-refs`, but `main` must still have its own loose ref. If Git packs
 `main` and removes that ref, the claim is ambiguous, or the check fails,
 OpenCode keeps ordinary recall. Original memories stay intact.
@@ -332,6 +336,11 @@ Setup, config, uninstall, and troubleshooting: [Pi extension](docs/plugin-refere
 > separate from the notification queue.
 > The experimental Desktop plugin adds **Review context** to your messages
 > in local sessions. Interactive training is optional and starts off.
+> On macOS and Linux, OpenCode V2 automatically registers each verified
+> session with a compatible local Viewer running under the same OS account.
+> It sends checkout paths over a [private Unix socket](docs/opencode-v2-contract.md#local-checkout-registration)
+> so you can review sessions in different Git checkouts. Older Viewers use
+> the launch checkout. Ordinary recall still works if registration fails.
 > In the OpenCode 2 TUI, open `/codemem-review` to review a turn using
 > [keyboard shortcuts](docs/opencode-v2-contract.md#terminal-review).
 > Active and Intensive modes suggest items inside the review panel. They

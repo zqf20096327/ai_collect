@@ -78,9 +78,9 @@ Use organization mode to review photos one at a time. Defer an image or mark it 
 - File photos under `destination/album name/year` or build folders from dates, source folders,
   albums, categories and custom text. Rename files with numbers or letters in sequence.
   Preview the results and save templates for reuse.
-- For JPEG and still PNG files up to 64 MiB each, save copies with corrected capture times or
-  edited details such as the author. Before sharing, you can also make copies without private
-  metadata such as location, capture time and camera details.
+- Correct capture times, edit details such as the author, or remove private metadata such as
+  location and camera details. For JPEG and still PNG files up to 64 MiB each, Ame saves a copy
+  by default. You can choose to edit the original instead.
 
 ### View and compare images
 
@@ -139,6 +139,12 @@ Copyright 2026 Cedarflake Ame contributors.
 Except where otherwise noted, Cedarflake Ame is licensed under the
 [Apache License, Version 2.0](LICENSE) (`Apache-2.0`).
 Third-party code, dependencies, model weights, and resources retain their own licenses and notices.
+
+The logo, app icons and wordmark belong to their respective rights holders.
+You may use them, the [listed screenshots](docs/images/README.md)
+and your own captures in reviews, tutorials and project showcases, including
+critical coverage. See the [display terms](EULA.md#third-party-display).
+Advertising another product requires separate permission.
 
 End-user terms are described in [EULA.md](EULA.md).
 Information handling is described in the [Privacy Statement](PRIVACY.md).

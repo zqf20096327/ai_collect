@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `PRAXO-CORE` |
 | Registry | [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185166-praxo-core) |
 | Install | `File Exchange entry 185166` |
-| Current version | `0.17.0` |
+| Current version | `0.19.0` |
 | Registry publication | published |
-| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.17.0; MATLAB runtime unverified |
-| Canonical source tag | [`matlab/v0.17.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.17.0) |
+| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.19.0; MATLAB runtime unverified |
+| Canonical source tag | [`matlab/v0.19.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.19.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/matlab/ |
@@ -53,7 +53,7 @@ See the [full MATLAB README](language/matlab/README.md) for complete installatio
 | Gemini model | native | `praxo.gemini_compatible`; injectable transport; `onDelta` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `praxo.mcp_client`; caller supplies a function handle |
 | Harmovela sink | native | `praxo.harmovela_sink` |
-| OpenTelemetry sink | native (transport seam) | `praxo.otel_sink`; caller supplies OTLP/HTTP transport |
+| OpenTelemetry sink | native (transport seam) | `praxo.otel_sink` and `praxo.otel_metrics_record_failure`; caller supplies OTLP/HTTP transport |
 | Subagent delegation | native (synchronous seam) | `praxo.subagent_run`; no asynchronous manager |
 | Retriever | native | `praxo.document` and `praxo.retrieve_documents` |
 

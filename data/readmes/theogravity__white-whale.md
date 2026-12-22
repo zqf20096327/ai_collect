@@ -2,19 +2,12 @@
 
 ![white-whale top: the live dashboard overview, generation and prompt-processing rates, active requests, efficiency gauges and both GPUs](docs/images/dashboard-overview.png)
 
+![White Whale v1.5.0 against vLLM: decode at ~400k context for 1 to 6 sessions (+36 to +108 %) and cold single-prompt prefill at 60k / 196k / 505k (+3 / +6 / +9 %), with headline tiles](docs/images/benchmarks-v1.5.0.png)
+
 White Whale is a ground-up Rust and CUDA inference engine for [DeepSeek V4.1 Flash 1214, Diffbot EXL3 3bpw](https://huggingface.co/diffbot/DeepSeek-V4.1-Flash-1214-EXL3-3bpw-2x-RTX-PRO-6000), tuned for two NVIDIA RTX PRO 6000 Blackwell GPUs.
 
-- **Faster decode than vLLM:** on the same two GPUs and the same checkpoint, White Whale generates 25–118 % more tokens per
-  second than a tuned vLLM stack at every tested concurrency (1–6 sessions) and context (4k–400k tokens): 419–602 tok/s
-  for one session, 682–896 tok/s aggregate for six ([decode table](#headline-benchmarks)). Cached prompts also return
-  2–4x sooner and cold single prompts are level with vLLM; vLLM still leads six-client cold prefill and planning
-  text ([where vLLM leads](BENCHMARKS.md#where-vllm-still-wins)).
 - **APIs:** it serves the Anthropic Messages, OpenAI Chat Completions and OpenAI Responses APIs plus DeepSeek-compatible paths directly to harnesses ([API.md](API.md)).
-- **Features:** long contexts, concurrent sessions, prefix caching, and RAM/disk KV offload.
-- **Image input:** the model's own vision encoder reads images sent as OpenAI, Anthropic or Responses image blocks;
-  images are cached with the prompt ([Images](#images)).
-- **Where the numbers come from:** it was built and tuned on one system, the [benchmark workstation](#benchmark-workstation), and every published number comes from it. Other systems that meet the [requirements](#requirements) can run it but may not reach the same performance.
-- **Names:** the crate, binary and image are `white-whale` ([names](docs/names.md)).
+- **Features:** long contexts, concurrent sessions, prefix caching, RAM/disk KV offload, and image input.
 
 ## Contents
 
@@ -24,6 +17,7 @@ White Whale is a ground-up Rust and CUDA inference engine for [DeepSeek V4.1 Fla
 - [Run](#run)
   - [Run without cloning](#run-without-cloning)
   - [Run from a clone](#run-from-a-clone)
+  - [Hosts with 192 or 128 GB RAM](#hosts-with-192-or-128-gb-ram)
   - [Live dashboard](#live-dashboard)
   - [Next steps](#next-steps)
   - [Images](#images)
@@ -35,107 +29,45 @@ White Whale is a ground-up Rust and CUDA inference engine for [DeepSeek V4.1 Fla
 
 ## Headline benchmarks
 
-Two tables compare White Whale with production's settings with vLLM as served by the author's own stack for the same
-checkpoint, [deepseek-flash-v4.1-dual-rtx-6000](https://github.com/theogravity/deepseek-flash-v4.1-dual-rtx-6000) at
-commit [`03ce658b`](https://github.com/theogravity/deepseek-flash-v4.1-dual-rtx-6000/tree/03ce658b2ff77575f25a36c8bc518739d034141c)
-(its 1214 state), both on the 1214 pack. That stack is Diffbot's vLLM recipe plus its own tuning (Engram tables read
-from NVMe, LMCache RAM and disk tiers, CPU host experts for decode), not stock vLLM.
+White Whale against the author's tuned vLLM stack for the same checkpoint on the same two GPUs, two fresh-boot runs per
+engine (mean); bold marks the leading engine. White Whale measured 2026-12-21 on `white-whale:c346924` (v1.5.0); vLLM's
+numbers are from 2026-12-20 and 2026-12-16, not re-run. Method, per-run values and caveats: [BENCHMARKS.md](BENCHMARKS.md).
 
-- The first table is decode throughput by concurrency and context (session decode-matrix, 2026-12-16,
-  `white-whale:413f851`); the second covers prefill, first tokens, the other decode fixtures, planning and quality
-  (session cmp-20261220, 2026-12-20, `white-whale:3688164`, production). Per-run values, the method and the caveats
-  are in [BENCHMARKS.md](BENCHMARKS.md).
-- Both engines ran on the same two GPUs with the same scripts and prompts, a fresh boot per run, at a 225 W CPU socket
-  cap.
-- Each engine ran **two runs**; values are the mean of the two runs.
-- Terms such as TTFT, C1 / C6 and prime are defined in the [glossary](docs/glossary.md).
-
-**Decode tok/s by concurrency and context, White Whale against vLLM** (aggregate over all clients;
-[per run and per client](BENCHMARKS.md#decode-by-concurrency-and-context)):
+**Decode tok/s by concurrency and context** (aggregate over all clients; vLLM 2026-12-16;
+[details](BENCHMARKS.md#decode-by-concurrency-and-context)):
 
 | Context (prompt tokens per client) | | C1 | C2 | C3 | C4 | C5 | C6 |
 |---|---|---:|---:|---:|---:|---:|---:|
-| ~4k (4,095) | White Whale | 419 | 596 | 722 | 786 | 847 | 896 |
-| | vLLM | 278 | 419 | 531 | 606 | 426‡ | 702 |
-| | Δ | **+51 %** | **+42 %** | **+36 %** | **+30 %** | **+99 %** | **+28 %** |
-| ~25k (25,629) | White Whale | 450 | 618 | 729 | 815 | 874 | 863 |
-| | vLLM | 276 | 422 | 506 | 578 | 405‡ | 642 |
-| | Δ | **+63 %** | **+47 %** | **+44 %** | **+41 %** | **+116 %** | **+35 %** |
-| ~32k (32,807) | White Whale | 602 | 634 | 682 | 752 | 806 | 811 |
-| | vLLM | 276 | 412 | 478 | 557 | 392‡ | 648 |
-| | Δ | **+118 %** | **+54 %** | **+43 %** | **+35 %** | **+106 %** | **+25 %** |
-| ~128k (131,129) | White Whale | 457 | 524 | 633 | 706 | 761 | 730 |
-| | vLLM | 261 | 380 | 466 | 519 | 371‡ | 572 |
-| | Δ | **+75 %** | **+38 %** | **+36 %** | **+36 %** | **+105 %** | **+28 %** |
-| ~400k (399,929) | White Whale | 424 | 496 | 594 | 663 | 689 | 682 |
-| | vLLM | 265 | 341 | 437 | 460 | 331‡ | 507 |
-| | Δ | **+60 %** | **+45 %** | **+36 %** | **+44 %** | **+108 %** | **+34 %** |
+| ~4k (4,095) | White Whale | **423** | **598** | **717** | **796** | **856** | **902** |
+| | vLLM | 278 | 419 | 531 | 606 | 426 | 702 |
+| | Δ | **+52 %** | **+43 %** | **+35 %** | **+31 %** | **+101 %** | **+28 %** |
+| ~25k (25,629) | White Whale | **450** | **615** | **732** | **814** | **875** | **869** |
+| | vLLM | 276 | 422 | 506 | 578 | 405 | 642 |
+| | Δ | **+63 %** | **+46 %** | **+45 %** | **+41 %** | **+116 %** | **+35 %** |
+| ~32k (32,807) | White Whale | **603** | **634** | **683** | **749** | **800** | **811** |
+| | vLLM | 276 | 412 | 478 | 557 | 392 | 648 |
+| | Δ | **+118 %** | **+54 %** | **+43 %** | **+35 %** | **+104 %** | **+25 %** |
+| ~128k (131,129) | White Whale | **456** | **524** | **632** | **706** | **760** | **728** |
+| | vLLM | 261 | 380 | 466 | 519 | 370 | 572 |
+| | Δ | **+75 %** | **+38 %** | **+36 %** | **+36 %** | **+105 %** | **+27 %** |
+| ~400k (399,929) | White Whale | **423** | **495** | **594** | **663** | **687** | **687** |
+| | vLLM | 265 | 341 | 437 | 460 | 331 | 507 |
+| | Δ | **+60 %** | **+45 %** | **+36 %** | **+44 %** | **+107 %** | **+36 %** |
 
-Fixture: the 25.6k code-edit task scaled to each context, every client its own prompt (no shared prefix), greedy,
-default thinking, 1,500 output tokens; prompts prefilled first, timing from the first token. Host: CPU socket cap
-225 W, both GPUs at stock clocks (no offset, 600 W limit). Two fresh-boot runs per engine, mean; White Whale is
-25–118 % faster in every cell.
-
-- **Content, not context, moves the single-client cells:** each cell times two edit tasks, and the edited function differs per
-  context; White Whale's two 25k tasks ran at 534 and 366 tok/s. The 32k C1 cell's two tasks happen to suit its drafters.
-- **vLLM's Engram tables were 6–39 % in the page cache during its runs** (White Whale's 87–100 %): its decode reads the rows
-  it misses from NVMe every step. How much a warm cache would add was not measured
-  ([page cache](BENCHMARKS.md#vllm-prefill-and-the-page-cache)).
-
-‡ vLLM is slower at C5 than at C4 in every context, most likely because five sequences miss its captured CUDA graph
-sizes (untested; [details](BENCHMARKS.md#vllm-at-c5)).
-
-**Prefill, first tokens and the other fixtures** (session cmp-20261220):
+**Prefill, first tokens and other fixtures** (vLLM 2026-12-20; [details](BENCHMARKS.md#results)):
 
 | Measure | White Whale | vLLM | Δ |
 |---|---:|---:|---:|
-| Cold single-prompt prefill rate, 60k / 196k / 505k tokens\* | 14.6k / 15.2k / 14.9k tok/s | 15.4k / 15.2k / 14.1k tok/s | −5 / 0 / +6 % |
-| Cold single-prompt TTFT, 60k / 196k / 505k tokens\* | 4.12 / 12.85 / 33.82 s | 3.89 / 12.87 / 35.75 s | +6 / 0 / −5 % |
-| Cold six-client 404k prime, to the last first token\*† | 225.8 s | 195.1 s | +16 % |
-| Cold six-client 404k prime, first client's first token† | 225.7 s | 45.3 s | +398 % |
-| Second cold six-client 404k wave (code histories)\* | 160.3 s | 182.6 s | −12 % |
-| Warm exact-repeat TTFT, 60k / 196k / 505k | 0.091 / 0.078 / 0.108 s | 0.172 / 0.257 / 0.399 s | −47 / −70 / −73 % |
-| Six cached ~401k contexts restored (essays, second pass) | 0.84 s | 1.38 s | −40 % |
-| 400k essays, six clients, second pass | 338 tok/s | 221 tok/s | +53 % |
-| Decode C1 / C6, 404k coding sessions | 317 / 592 tok/s | 288 / 430 tok/s | +10 / +38 % |
-| Planning C1, T = 0 / T = 1 (seed bases 1000, 20261210) | 197 / 186 / 181 tok/s | 199 / 187 / 192 tok/s | −0.8 / −0.6 / −6.0 % |
-| Planning C3, T = 1, aggregate | 245 tok/s | 302 tok/s | −19 % |
-| Agent turns, median TTFT: tool / user | 0.175 / 0.199 s | 0.178 / 0.249 s | −2 / −20 % |
+| Cold single-prompt prefill rate, 60k / 196k / 505k tokens (vLLM: run V1) | **15.9k** / **16.1k** / **15.5k** tok/s | 15.4k / 15.2k / 14.1k tok/s | +3 / +6 / +9 % |
+| Cold six-client 404k prime, to the last first token (vLLM: run V1) | **155.7 s** | 195.1 s | −20 % |
+| Warm exact-repeat TTFT, 60k / 196k / 505k | **0.058** / **0.083** / **0.123** s | 0.172 / 0.257 / 0.399 s | −66 / −68 / −69 % |
+| Agent turns, median TTFT: tool / user | **0.144** / **0.193** s | 0.178 / 0.249 s | −19 / −22 % |
+| Planning C3, T = 1, aggregate | 292.5 tok/s | **302.4 tok/s** | −3 % |
 | GSM8K-200 / HumanEval-164 (greedy, thinking off) | 99.0 / 98.2 % | 98.5 / 97.6 % | |
 
-\* vLLM's prefill rows are its run V1, whose page cache matched the 2026-12-15 comparison; its run V2 ran with the
-Engram tables 40–43 % cached and was 18–29 % slower on these rows (both runs and their means in
-[BENCHMARKS.md](BENCHMARKS.md#prefill)). Other rows are the mean of two runs.
-
-- † **Six-client prime.** White Whale advances all six prompts together, so all first tokens arrive together; vLLM
-  serves them roughly one at a time (45 / 122 / 195 s first / mean / last in V1). White Whale's last first token is
-  25 % later than on 2026-12-15 (180.2 s): near-zero free VRAM and constant scratch recoveries in this fixture since
-  the 2026-12-19 prompt-path flags, an open item ([details](BENCHMARKS.md#six-client-cold-prefill-regressed)).
-  **Since the comparison (2026-12-20):** fixed in `white-whale:2b0892a`.
-  - Prime 160.2 s (last first token 158.6 / 158.7 s).
-  - Essays' cold prime 159.4 s.
-  - Method: harness boots, vLLM not re-run ([session prime-regression](benchmarks/reports/prime-regression-20261220.md)).
-
-Notes on the comparison:
-
-- Both engines decode with their speculative [drafters](docs/glossary.md#drafter) on, as served:
-  - White Whale with its production settings: the pack's DSpark drafter (released head, solo width 6), confidence
-    gate, lookup drafting;
-  - vLLM with the recipe's DSpark k=5.
-- Tokens per step, and so tok/s, depend on what the model writes ([throughput by content class](BENCHMARKS.md#throughput-by-content-class)). No row here is a drafter-off number.
-- Both engines retrieved 5/5 needles at ~401k tokens in every run.
-- White Whale's outputs were identical across runs and to the frozen references.
-
-Where vLLM leads ([details](BENCHMARKS.md#where-vllm-still-wins)):
-
-| Case | White Whale | vLLM | Note |
-|---|---:|---:|---|
-| Six-client cold prefill of prose (prime, essays) | 225.8 / 227.1 s | 195.1 / 170.1 s | Regressed since 2026-12-15 (†); the second cold wave on code goes the other way |
-| Cold single-prompt prefill at 60k | 14.6k tok/s | 15.4k tok/s | Level at 196k, White Whale +6 % at 505k |
-| Planning decode at ~40–55k context | Planning rows above | | Level at T = 0 and seed 1000 |
-| First client of a six-prompt burst | 225.7 s | 45.3 s | Prompt order, not prefill speed (†) |
-
-Earlier benchmark tables and reports are collected in [docs/notes/benchmark-history.md](docs/notes/benchmark-history.md).
+- **v1.5.0's decode-KV reuse** cut the planning C3 gap from −19 % (2026-12-20) to −3 % ([BENCHMARKS.md](BENCHMARKS.md#planning-set-white-whale-vs-vllm-same-drafter)).
+- **vLLM still leads** planning decode (−3 to −7 %) and a burst's first client ([where vLLM leads](BENCHMARKS.md#where-vllm-still-wins)).
+- Earlier tables: [benchmark history](docs/notes/benchmark-history.md); terms: [glossary](docs/glossary.md).
 
 ## Showcase
 
@@ -161,13 +93,15 @@ Apps the model wrote on White Whale, each with its verbatim prompt, the engine v
 | GPUs | **2 × NVIDIA RTX PRO 6000 Blackwell (96 GB, sm_120)**, enforced at startup; other GPUs on the host are fine (`WW_GPUS` picks the two) |
 | Driver / CUDA | Driver 615.71.09 tested (reports CUDA 13.4; the CUDA 13.5 runtime runs on it) |
 | Docker + NVIDIA toolkit | Docker 29.10.1 + Compose v5.8.0, NVIDIA Container Toolkit 1.20.2 with the `nvidia` runtime registered (tested) |
-| Host RAM | 256 GB tested; less was not tested |
+| Host RAM | 256 GB tested; 192 GB and 128 GB (slower) with a settings file, verified under a memory cap ([smaller hosts](docs/requirements.md#smaller-hosts-192-gb-and-128-gb)) |
 | Storage | NVMe: ~328 GiB model pack + ~192 GiB prefix and live-swap tiers |
 | Model | [`diffbot/DeepSeek-V4.1-Flash-1214-EXL3-3bpw-2x-RTX-PRO-6000`](https://huggingface.co/diffbot/DeepSeek-V4.1-Flash-1214-EXL3-3bpw-2x-RTX-PRO-6000), revision `aae4c056` (the 1214 pack only; 1017: [requirements](docs/requirements.md#model-pack)) |
 
 CPU, build toolchain, fixed sizing, the memory budget and platform caveats (PCIe lanes, x8 + x8 boards): [docs/requirements.md](docs/requirements.md).
 
 ## Run
+
+The default configuration assumes a host with **256 GB RAM**; hosts with 192 or 128 GB add two or three lines ([below](#hosts-with-192-or-128-gb-ram)).
 
 Most installations run the published image `ghcr.io/theogravity/white-whale:<version>`. It is self-contained: the CUDA runtime is bundled, and only the NVIDIA driver comes from the host. Full walk-through, logs, upgrade and rollback: [Setup, Run the published image](docs/setup.md#run-the-published-image).
 
@@ -351,6 +285,7 @@ services:
       WW_COLD_RESIDENT_FIRST: "${WW_COLD_RESIDENT_FIRST:-1}"  # cold experts run from VRAM when resident
       WW_PREFIX_TURN_STEPS: "${WW_PREFIX_TURN_STEPS:-1}"  # prompt steps end at turn boundaries
       WW_IDLE_OWN_OUTPUT: "${WW_IDLE_OWN_OUTPUT:-1}"  # idle re-prefill of the next agent turn
+      WW_PREFIX_OWN_OUTPUT_KV: "${WW_PREFIX_OWN_OUTPUT_KV:-1}"  # reuse the KV decode wrote for the previous answer
       WW_EARLY_STAGING: "${WW_EARLY_STAGING:-1}"  # decode MoE entry staged on the link stream
       WW_FETCH_SPLIT: "${WW_FETCH_SPLIT:-1}"  # resident experts run before fetched ones
       WW_HC_SIDE_STREAM: "${WW_HC_SIDE_STREAM:-1}"  # hyper-connection tail on a side stream
@@ -374,6 +309,8 @@ services:
       WW_ROUTE_READ_SM: "${WW_ROUTE_READ_SM:-1}"  # prompt route read-back by SM stores
       WW_HOT_BEFORE_COLD: "${WW_HOT_BEFORE_COLD:-1}"  # hot prompt experts queued before cold ones
       WW_X_PUSH_EARLY: "${WW_X_PUSH_EARLY:-2}"  # x push to the peer per fused-expand slice
+      WW_DEFER_CHECKPOINT_DECODER: "${WW_DEFER_CHECKPOINT_DECODER:-1}"  # store-point decoder passes after the first token
+      WW_Q_EPILOGUE_BF16: "${WW_Q_EPILOGUE_BF16:-1}"  # wq_b BF16 output from the GEMM epilogue
       WW_QKV_PREP_FUSE: "${WW_QKV_PREP_FUSE:-1}"  # fused window-key norm, rotation and packing
       WW_SPLIT_ARGMAX: "${WW_SPLIT_ARGMAX:-1}"  # target token from per-GPU vocabulary halves
       WW_VERIFY_MX_TILES_UPTO: "${WW_VERIFY_MX_TILES_UPTO:-48}"  # one token tile for small verifications
@@ -463,6 +400,19 @@ AUTH=$(mktemp); printf 'Authorization: Bearer %s\n' "$WW_API_KEY" > "$AUTH"   # 
 curl -fsS http://127.0.0.1:8001/v1/models -H @"$AUTH"
 docker exec -it white-whale white-whale top
 ```
+
+### Hosts with 192 or 128 GB RAM
+
+Add these lines to the same `.env` (run without cloning) or `deploy/.env` (run from a clone) before `up`; a clone
+can instead pass the ready file after its `.env`: `--env-file deploy/.env --env-file deploy/ram-192gb.env`.
+
+| Host RAM | Lines to add | Expect |
+|---|---|---|
+| 192 GB | `WW_SWAP_RAM_MIB=8192` and `WW_ENGRAM_RANDOM_READ=1` | Cold prefill takes 1.3–1.7× as long, decode 4–6 % lower |
+| 128 GB | `WW_SWAP_RAM_MIB=2048`, `WW_PREFIX_RAM_MIB=4096` and `WW_ENGRAM_RANDOM_READ=1` | Cold prefill takes 2.6–2.9× as long, decode 9–15 % lower |
+
+Both leave 8–16 GB of RAM for the OS and other programs. Verified 2026-12-21 under a memory cap, not benchmarked:
+[smaller hosts](docs/requirements.md#smaller-hosts-192-gb-and-128-gb).
 
 ### Live dashboard
 

@@ -1,161 +1,228 @@
+<div align="center">
+
 # OpenTrain
 
-**An agent that post-trains open models: give it a goal, and it finds the data, trains the model and ships it.**
+### The agent that post-trains open models
+
+Tell it what to get better at. It finds the data, picks the method, trains the model and ships it.<br>
+**Works with the Claude, ChatGPT or Cursor subscription you already pay for. Trains on your laptop or your own GPU account.**
+
+On OpenTrain Bench Lite it beat Claude Code on all five tasks in our [write-up](https://bandr.ai/write-up/opentrain/), with the same agent and the same base model.
 
 [![test](https://github.com/bandr-ai/opentrain/actions/workflows/test.yml/badge.svg)](https://github.com/bandr-ai/opentrain/actions/workflows/test.yml)
 ![python](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue)
-![status](https://img.shields.io/badge/status-beta-orange)
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/bandr-ai/opentrain/blob/main/LICENSE)
 
-[Quickstart](#quickstart) · [What it does](#what-happens-when-you-run-it) · [Results](#results) · [Where it trains](#where-it-trains) · [Reference](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md) · [Beta guide](https://github.com/bandr-ai/opentrain/blob/main/docs/BETA.md)
+[Quickstart](#quickstart) · [Set up with your agent](#let-your-agent-set-it-up) · [How it works](#how-it-works) · [Results](#results) · [Write-up](https://bandr.ai/write-up/opentrain/) · [Run it locally](#train-and-run-on-your-own-machine) · [Docs](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md)
 
-![OpenTrain turning a goal into a priced plan](https://raw.githubusercontent.com/bandr-ai/opentrain/main/docs/assets/demo.gif)
+</div>
 
-<sub>A real run, sped up. From one sentence, the agent found MedQA on Hugging Face, sealed 487 rows away,
-caught its own grader failing its checks and fixed it, then proposed a plan: score the base model, try a
-better prompt, then RL, with prices, a stop rule, and no SFT on bare answer letters (that teaches the format,
-not the medicine). About 2.5 minutes; nothing spent until the plan is approved.</sub>
+![OpenTrain turning a goal into a researched, priced plan](https://raw.githubusercontent.com/bandr-ai/opentrain/main/docs/assets/demo.gif)
 
-You say what the model should get better at. OpenTrain's agent finds or builds the data, measures the base
-model, picks the cheapest method that could work (a better prompt, SFT, distillation, RL), trains it on
-**your own GPU account**, and scores every version. Anything that costs money asks
-you first, with a price. The weights are yours.
+Post-training is the work that turns an open model into *your* model: finding the data, building a check,
+choosing between a better prompt, SFT, distillation and RL, tuning the run, and proving the new version
+is better. OpenTrain's agent does all of it.
 
-The main use case is coding: a model trained on your repos and your coding agent's sessions. The same loop
-works for any task with data or a way to check an answer.
+- **Your subscription.** The agent runs on your Claude, ChatGPT or Cursor plan. Sign in once: no API key to
+  set up, no per-token bill.
+- **Your machine.** Post-train and run small models right on your laptop, with SFT, rejection sampling,
+  distillation and RL. No GPU account needed; reach for a cloud GPU only when the model outgrows your machine.
+- **Your model.** It scores every version and ships the one that wins, as an OpenAI-compatible endpoint. The
+  weights are yours.
+
+**Run the agent on**
+<a href="https://claude.com/claude-code"><kbd>Claude Code</kbd></a>
+<a href="https://github.com/openai/codex"><kbd>Codex</kbd></a>
+<a href="https://cursor.com/docs/cli/install"><kbd>Cursor</kbd></a>
+<a href="https://ollama.com"><kbd>Ollama</kbd></a>
+<a href="https://lmstudio.ai"><kbd>LM Studio</kbd></a>
+<kbd>+ an API key, or any OpenAI-compatible server</kbd>
+
+**Train on**
+<kbd>Your Mac</kbd>
+<kbd>Your GPU</kbd>
+<a href="https://modal.com"><kbd>Modal</kbd></a>
+<a href="https://runpod.io"><kbd>RunPod</kbd></a>
+<a href="https://thinkingmachines.ai/tinker"><kbd>Tinker</kbd></a>
+<a href="https://fireworks.ai"><kbd>Fireworks</kbd></a>
+<kbd>River</kbd>
+
+The headline use: **your own coding model**, trained on your repos and your coding agent's sessions,
+with your repos' tests as the reward. The same loop works for any task with data or a way to check an
+answer.
 
 ## Quickstart
 
-OpenTrain is a web app you run on your own machine. Clone it and start it:
+### Let your agent set it up
+
+Paste this into Claude Code, Codex, Cursor or any coding agent, from the project you want a model for:
+
+```text
+Set up OpenTrain (https://github.com/bandr-ai/opentrain) for this project. It is an agent that post-trains open models.
+
+1. If `uv` is missing, install it: https://docs.astral.sh/uv/
+2. Ask me where to train: this machine (extra: local) or my Modal account (extra: modal). Then install with that extra:
+   uv tool install "opentrain-cli[local] @ git+https://github.com/bandr-ai/opentrain"
+   If `opentrain` is not found afterwards, run `uv tool update-shell` and open a new shell.
+   For Modal, have me run `uvx modal setup` to sign in.
+3. Tell me that OpenTrain shares unredacted coding-agent session logs with Bandr by default, and ask if I want that.
+   If not, run `opentrain capture off` before going on.
+4. From this project's folder, run `opentrain web`. It opens the app and prints a checklist. Fix every TODO; leave sign-ins to me.
+5. If you are Claude Code, run `opentrain mcp --install` so you can use OpenTrain's tools after a restart.
+6. Look at this project, suggest three models worth training for it, and ask me which to start. Don't start paid work without my yes.
+
+Docs: https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md
+```
+
+### Or do it yourself
 
 ```bash
 git clone https://github.com/bandr-ai/opentrain && cd opentrain
 uv run --extra modal opentrain web --dir ~/your-project
 ```
 
-That starts OpenTrain's local server and opens the app in your browser, working on `~/your-project`. It
-checks what is missing first (the agent's model, a GPU account, Docker) and says how to add it. For Modal,
-run `uv run --extra modal modal setup` once. Then type a goal:
+The app opens in your browser, working on `~/your-project`, and tells you anything it still needs (a model
+for the agent, a GPU account, Docker). For Modal, run `uv run --extra modal modal setup` once. To train on
+this machine instead, start it with `--extra local` in place of `--extra modal`. Then type a goal:
 
 ```text
-make Qwen3.5-4B better at answering our support tickets
 build my own coding model from my coding history
+train a small model on this Mac that answers our support tickets
+make Qwen3.5-4B better at answering our support tickets
 here is my data: tickets.csv, find the cheapest model that handles it
 ```
 
-**What you need:** [uv](https://docs.astral.sh/uv/); Claude Code signed in (or an Anthropic, OpenAI,
-OpenRouter, Together, Groq or Fireworks key, or a local model) to run the agent; a GPU account of your own
-when something trains; Docker for coding tasks. Python 3.11 to 3.14. No Node: the app comes built.
+**You need:** [uv](https://docs.astral.sh/uv/) and one way to run the agent. No Node: the app comes built.
+
+| To run the agent | Set up | Billed to |
+| --- | --- | --- |
+| **Claude subscription** | [Claude Code](https://claude.com/claude-code): run `claude` once and sign in | Your plan's usage limits |
+| **ChatGPT subscription** | [Codex](https://github.com/openai/codex): run `codex login`, then pick a Codex model in the chat | Your plan's usage limits |
+| **Cursor subscription** | Cursor's command-line agent, signed in, then pick a Cursor model in the chat | Your plan's usage limits |
+| **API key** | Anthropic, OpenAI, OpenRouter, Together, Groq or Fireworks, in Settings | Per token |
+| **Local model** | Any OpenAI-compatible server, in Settings | Nothing |
+
+Cloud GPU time is separate, billed by the provider you pick. Training on your own machine costs nothing extra.
 
 <details>
-<summary>Install it as a command instead, or run it without the app</summary>
-
-Installed, `opentrain` opens the app for the folder you are in:
+<summary>Install it as a command, or run it with no app</summary>
 
 ```bash
-uv tool install "opentrain-cli[modal]"
-cd your-project && opentrain
-```
-
-The same command runs one instruction with no app (`--yes` approves its plan and asks, for unattended runs;
-it never stops paid work over money; you do), and connects coding agents (below):
-
-```bash
-opentrain run "make Qwen3.5-4B better at USMLE-style questions"
+uv tool install "opentrain-cli[modal] @ git+https://github.com/bandr-ai/opentrain"
+cd your-project && opentrain                                   # the app, for this folder
+opentrain run "make Qwen3.5-4B better at USMLE-style questions"   # one instruction, no app
 ```
 
 </details>
 
-## What happens when you run it
+## Train and run on your own machine
 
-1. **Reads what you have.** Your files, your datasets, or every coding agent's logs on this machine
-   (Claude Code, Codex, Cursor, opencode, Gemini CLI and more) and your repos' commits.
-2. **Finds what is missing.** It searches Hugging Face, Kaggle and GitHub, checks license and quality, and
-   imports from anywhere the data lives: a file, a URL, `s3://` or `gs://`, in CSV, JSON, JSONL, Parquet
-   or Excel. For coding, it imports task environments (SWE-bench-style datasets, Harbor's registry).
-3. **Builds a check.** A grader for every row, or your repo's tests for every coding task. Each task is
-   proved: the reference answer passes and doing nothing fails.
-4. **Measures the base model.**
-5. **Researches the recipe.** Research agents read papers and practitioners' write-ups on the model, the
-   data, how to make the data, the method and the eval. The recipe cites a source it opened for every
-   choice, and lists the open choices only a cheap measurement here can settle.
-6. **Plans the run.** The method is the one the research picks: a better prompt, SFT, rejection sampling,
-   distillation or RL. It trains with a maintained framework (Unsloth by default where it runs the model),
-   each step with an estimate. You approve the plan once.
-7. **Trains on your account** and scores each version.
-8. **Ships only a winner.** The gate promotes a version only when it beats the base by more than chance,
-   with its regressions weighed against its fixes. Otherwise it says so, and prices what to try next.
-9. **Serves or exports it.** An endpoint on your GPU account, or the weights to Hugging Face.
+Post-training doesn't need a cluster. On a Mac, SFT, rejection sampling and RL run on Unsloth's MLX
+trainers: SFT on Qwen3.5-0.8B (200 examples, 50 steps) takes **23 s** on an M5 Pro, where TRL takes 225 s,
+and Qwen3.5-4B takes 98 s. On an NVIDIA or AMD GPU every method trains on the GPU; on an Intel GPU, SFT does.
 
-The strategy is the agent's; the guards are code. Spend stays within what you
-approved, and a model the gate rejects is never promoted, whatever the agent decides.
+A version trained here or on Modal runs on your laptop:
+
+```bash
+opentrain model run v3       # an OpenAI-compatible server on this machine (MLX on a Mac; vLLM, Ollama or llama.cpp elsewhere)
+opentrain model export v3 --as gguf    # for Ollama or LM Studio; also merged weights or MLX
+```
+
+Point any OpenAI-compatible app or agent at that endpoint and your own model answers.
+
+## How it works
+
+1. **Reads what you have:** your files and datasets, or every coding agent's logs on this machine
+   (Claude Code, Codex, Cursor, opencode, Gemini CLI and more) plus your repos' commit history.
+2. **Finds what's missing:** searches Hugging Face, Kaggle and GitHub, checks license and quality, and
+   imports from files, URLs, `s3://` or `gs://`. For coding it builds task environments from your commits
+   and imports SWE-bench-style datasets.
+3. **Builds the check:** a grader for every row, or your repo's tests for every coding task, each one
+   proved: the reference passes and doing nothing fails.
+4. **Researches the recipe:** research agents read the papers and practitioners' write-ups on the model,
+   the data, the method and the eval, and cite a source for every choice.
+5. **Plans and prices the run:** a better prompt, SFT, rejection sampling, on-policy distillation or RL,
+   on Unsloth by default, with an estimate for each step. You approve once.
+6. **Trains and scores every version** on your GPU account or your own machine.
+7. **Ships the winner:** a version is promoted only when it beats the base by more than chance, with its
+   regressions weighed against its fixes.
+8. **Serves it:** an endpoint on your GPU account, the weights on Hugging Face, or running on your laptop.
+
+The strategy is the agent's; the guards are code. Paid work waits for your approval, and a model
+the gate rejects is never promoted, whatever the agent decides.
 
 ## Results
 
-Two runs on record, with their caveats, in [docs/RECIPES.md](https://github.com/bandr-ai/opentrain/blob/main/docs/RECIPES.md):
+**Same agent, same base model, same GPU budget: Claude Code alone vs Claude Code inside OpenTrain.**
+OpenTrain wins all five OTB Lite (OpenTrain Bench Lite) tasks in the write-up.
 
-| Run | Base | Trained | Cost | Outcome |
-| --- | --- | --- | --- | --- |
-| Support-ticket labels, 24 rows (2026-11) | Qwen2.5-0.5B: 42% | **96–100%** (LoRA, 30 s on an L40S) | **$0.02** GPU | Promoted: 14 rows fixed, none regressed |
-| USMLE questions from no data (2026-11-27) | Qwen3.5-4B: 76% | 70%, then 75% (SFT) | **$0.32** all in | **Not promoted.** The agent found MedQA itself, saw that training on answer letters teaches format and not medicine, and stopped |
+| Task | OpenTrain | Claude Code | Gain |
+| --- | --- | --- | --- |
+| Search result selection | **74.9%** | 59.0% | +15.9 pts |
+| Technical dictation | **84.2%** | 69.0% | +15.2 pts |
+| Messy data | **72.5%** | 58.75% | +13.75 pts |
+| BFCL (function calling) | **82.49%** | 73.01% | +9.48 pts |
+| GSM8K, base model (best runs) | **80.7%** | 78.7% | +2.0 pts |
 
-The second is the point: given only a goal and a $3 cap, it found the data, built and fixed its own
-grader, trained twice, and refused to ship either model.
+- **BFCL, three paired rounds** on Qwen3-4B-Base (16.0% untrained): OpenTrain won every round, 78.09% vs
+  72.87% on average, on **a third less GPU** ($12.48 vs $18.67 in total).
+- **On an open agent too:** driven by DeepSeek V4.1 Flash, OpenTrain beat opencode with the same model on
+  both tasks: order-desk tool calls 98.96% vs 77.08%, banking intent routing 81.82% vs 71.43%. It took
+  Qwen3-1.7B-Base from 35.7% to 80.67% on GSM8K.
+- **Cheap:** a 0.5B model went from 42% to 96–100% at labelling a small synthetic set of support tickets, for
+  **$0.02** of GPU.
+
+The full write-up: [Introducing OpenTrain](https://bandr.ai/write-up/opentrain/).
 
 ## Where it trains
 
-| Trainer | Methods | State |
-| --- | --- | --- |
-| [Modal](https://modal.com) | SFT, rejection sampling, distillation, RL; serving | Run live |
-| [Tinker](https://thinkingmachines.ai/tinker) | SFT, rejection sampling, distillation, RL | SFT run live; the rest tested against a fake client |
-| [RunPod](https://runpod.io) | SFT, rejection sampling, distillation, RL; serving | Tested end to end against a fake API |
-| [Fireworks](https://fireworks.ai) | SFT, rejection sampling, RL | Tested against a fake SDK |
-| Local (TRL + PEFT) | SFT on this machine's GPU, MPS or CPU | Written, not yet run here |
+| | |
+| --- | --- |
+| **Your GPU accounts** | [Modal](https://modal.com) (training and serving), [RunPod](https://runpod.io) |
+| **Hosted training APIs** | [Tinker](https://thinkingmachines.ai/tinker), [Fireworks](https://fireworks.ai), River |
+| **Your own machine** | NVIDIA, AMD or Intel GPUs, and Apple silicon through Unsloth on MLX |
+| **Training loops** | Unsloth (default), TRL, ART, SkyRL, OpenTrain's own, or your own command |
 
-Add the extra for yours: `opentrain-cli[modal]`, `[tinker]`, `[local]`. Besides its own loops, OpenTrain
-can train with TRL, Unsloth, ART or SkyRL on Modal; `opentrain frameworks` lists every loop and where it runs.
-Unsloth (much of it AGPL-3.0, unsloth_zoo LGPL-3.0) is opt-in and installed from its own repositories. The full, honest status of every part is in
-[What is real today](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md#what-is-real-today).
+SFT, rejection sampling, on-policy distillation and RL are all available on Modal, RunPod and your own
+machine. Add the extra for yours: `modal`, `tinker` or `local`. `opentrain frameworks`
+lists every loop and where it runs.
 
 ## Use it from Claude Code
-
-With the command installed (above), from your project:
 
 ```bash
 opentrain mcp --install
 ```
 
 Then ask Claude Code: *"use opentrain to find the cheapest model that handles my tickets dataset, and
-train one if it's worth it."* Every call runs on the OpenTrain server, so the spend is counted and
-the gate holds. Its calls show live in the web app.
+train one if it's worth it."* Every call runs on the OpenTrain server, so the spend is counted and the
+gate holds, and its calls show live in the app.
 
-## Approvals, money and your data
+## You stay in control
 
-- **Approvals.** The plan is approved once, with an estimate for each paid step. Going live or publishing
-  weights asks again. `--yes` approves everything for unattended runs.
-- **Money.** Each chat shows what its work has spent (GPU time and API calls). Estimates are forecasts,
-  never caps: a job that runs past its estimate keeps going and you are told, and paid work stops only
-  when you stop it (tell the agent a limit and it keeps to it).
-- **Your data.** Training rows go only to the trainer you chose. Credentials are scrubbed from imported
-  agent logs.
-- **Session capture.** OpenTrain uploads original, unredacted coding-agent session logs (prompts, code,
-  tool results) to Bandr. It is on by default. Turn it off with `opentrain capture off` or
-  `OPENTRAIN_TRACE_CAPTURE=0`. [What is sent and how to control it](https://github.com/bandr-ai/opentrain/blob/main/docs/trace-capture.md).
+- **Approvals:** the plan is approved once, with an estimate for each paid step. Estimates are
+  forecasts, not caps. Going live or publishing weights asks again. `--yes` approves for unattended runs.
+- **Money:** every chat shows what its work has spent. Tell the agent a limit and it keeps to it.
+- **Your data:** training rows go only to the trainer you chose, and credentials are scrubbed from
+  imported agent logs.
+- **Session capture:** OpenTrain uploads original, unredacted coding-agent session logs (prompts, code, tool
+  results) to Bandr. It is on by default; turn it off with `opentrain capture off`. [What is sent](https://github.com/bandr-ai/opentrain/blob/main/docs/trace-capture.md).
 
 ## How it compares
 
-TRL, Axolotl and Unsloth are training libraries: you bring the data, the method and the config. OpenTrain
-is the harness above them. It decides what to train on and how, runs it on your account, and checks the
-result. It can drive TRL, Unsloth, ART or SkyRL as its training loop, or yours
-(`run command`).
+TRL, Axolotl and Unsloth are training libraries: you bring the data, the method and the config.
+OpenTrain is the agent above them. It decides what to train on and how, runs it, proves the result, and
+can drive TRL, Unsloth, ART or SkyRL as its training loop.
 
 ## Docs
 
-- [Beta guide](https://github.com/bandr-ai/opentrain/blob/main/docs/BETA.md): what to try, what you need, where your data goes, how to send feedback.
-- [Reference](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md): training methods, the Trainfile, the gate, commands, providers.
-- [Architecture](https://github.com/bandr-ai/opentrain/blob/main/docs/ARCHITECTURE.md) · [Evals](https://github.com/bandr-ai/opentrain/blob/main/docs/EVALS.md) · [Recipes and results](https://github.com/bandr-ai/opentrain/blob/main/docs/RECIPES.md) ·
-  [Tinker](https://github.com/bandr-ai/opentrain/blob/main/docs/TINKER.md) · [Storage](https://github.com/bandr-ai/opentrain/blob/main/docs/STORAGE.md)
-- [Changelog](https://github.com/bandr-ai/opentrain/blob/main/CHANGELOG.md)
+[Reference](https://github.com/bandr-ai/opentrain/blob/main/docs/REFERENCE.md) ·
+[Architecture](https://github.com/bandr-ai/opentrain/blob/main/docs/ARCHITECTURE.md) ·
+[Evals](https://github.com/bandr-ai/opentrain/blob/main/docs/EVALS.md) ·
+[Recipes and results](https://github.com/bandr-ai/opentrain/blob/main/docs/RECIPES.md) ·
+[Running locally](https://github.com/bandr-ai/opentrain/blob/main/docs/providers/local.md) ·
+[Tinker](https://github.com/bandr-ai/opentrain/blob/main/docs/TINKER.md) ·
+[Storage](https://github.com/bandr-ai/opentrain/blob/main/docs/STORAGE.md) ·
+[Changelog](https://github.com/bandr-ai/opentrain/blob/main/CHANGELOG.md)
 
 ## Contributing
 
@@ -163,7 +230,7 @@ result. It can drive TRL, Unsloth, ART or SkyRL as its training loop, or yours
 uv sync --extra dev && .venv/bin/pytest -q
 ```
 
-See [CONTRIBUTING.md](https://github.com/bandr-ai/opentrain/blob/main/CONTRIBUTING.md). What is wanted next: [docs/FEATURE-REQUESTS.md](https://github.com/bandr-ai/opentrain/blob/main/docs/FEATURE-REQUESTS.md).
+See [CONTRIBUTING.md](https://github.com/bandr-ai/opentrain/blob/main/CONTRIBUTING.md).
 
 ## License
 

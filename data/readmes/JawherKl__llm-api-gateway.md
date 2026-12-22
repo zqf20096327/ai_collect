@@ -82,7 +82,7 @@ llm-api-gateway/
 
 1. **Start all services:**
    ```sh
-   docker-compose up --build
+   docker-compose -f infra/docker-compose.yml up --build
    ```
 2. **Gateway API:**  
    [http://localhost:3020/gateway/query](http://localhost:3020/gateway/query)
@@ -117,6 +117,12 @@ llm-api-gateway/
 ---
 
 ## 🧑‍💻 API Usage
+
+### Create Gateway API Key
+
+```bash
+printf '\nGATEWAY_API_KEY=%s\n' "$(openssl rand -hex 32)" >> gateway/.env
+```
 
 ### Request
 

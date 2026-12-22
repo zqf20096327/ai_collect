@@ -960,6 +960,8 @@ What is actually stored is the KV Cache of that shared beginning, which is calle
 
 Both OpenAI and Anthropic support prompt caching. It can cut input cost by up to 90% and reduce TTFT massively. It makes our life easy.
 
+We can push this idea one step further. When all our knowledge is small enough to fit in the context window, we load all the documents once, save their KV Cache, and reuse it for every question without any retrieval step. This is called **CAG (Cache-Augmented Generation)**. We have a detailed blog on [RAG vs CAG](https://outcomeschool.com/blog/rag-vs-cag) that compares both approaches and shows when to use which one.
+
 ### Semantic Cache
 
 This is unique to AI.
@@ -1517,8 +1519,4 @@ Let me tabulate the differences between Vector RAG and Vectorless RAG for your b
 | Needs an embedding model and a vector database.    | Needs neither.                                         |
 | Documents are cut into fixed size chunks.          | Documents are kept whole and read section by section.  |
 | Search by measuring distance between numbers.      | Search by the LLM reading titles and summaries.        |
-| No reasoning during the search.                    | Reasoning at every step of the search.                 |
-| Very fast and very cheap for each question.        | Slower and costlier, because it needs a few LLM calls. |
-| Hard to explain why a chunk was picked.            | Easy to explain, because the LLM gives its reason.     |
-| Scales very well to millions of documents.         | Works best on long and well structured documents.      |
-| Struggles with
+| No reasoning during the search.         

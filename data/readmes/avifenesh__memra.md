@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/avifenesh/memra/actions/workflows/ci.yml/badge.svg)](https://github.com/avifenesh/memra/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/avifenesh/memra)](https://github.com/avifenesh/memra/releases/latest)
-[![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-blue.svg)](LICENSE)
+[![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg)](#license)
 
 **Memra is an LLM inference engine in Rust and CUDA for NVIDIA Blackwell: RTX PRO 6000, RTX
 50-series and DGX Spark.** One binary, `memra-server`, serves the OpenAI and Anthropic APIs from
@@ -38,6 +38,11 @@ Memra is in active development: model-specific correctness, per-device defaults,
 support and serving speed. Each claim lands with its gates and raw receipts. A tag ships only after
 the release battery passes; the installer takes the latest release, and `main` can run ahead of it.
 
+- **Work in progress: Qwen4-35B-A3B on one RTX 4090:** full 262,144-token context with 8-bit KV and
+  the DFlash2 drafter on a 24 GB card, with image and video input. One request at a time, model card sampling (T 1.0, top_p 0.95,
+  top_k 20), decode by domain with the fine-tuned drafter: math up to **400 tok/s**, code 291, chat 247,
+  prose 235 (142 without it); prefill up to 4,285 tok/s, 231K-token prompt in 113 s. One-command setup, conditions and limits in the
+  [recipe](docs/models/qwen4-35b-a3b-4090.md).
 - **Work in progress — Inkling-2-Small (EXL3 2.35 bpw) on 1× RTX PRO 6000 Blackwell:** Native
   EXL3 MoE engine for
   [`Mia-AiLab/Inkling-2-Small-EXL3-2.35bpw`](https://huggingface.co/Mia-AiLab/Inkling-2-Small-EXL3-2.35bpw)
@@ -234,7 +239,7 @@ the GPU cells a change reaches, and [CONTRIBUTING.md](CONTRIBUTING.md) says what
 
 ## License
 
-[FSL-1.1-ALv2](LICENSE): each version becomes available under Apache-2.0 two years after it is
-first made available; earlier revisions and package releases keep the license they shipped with.
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.
+Revisions and package releases before this change keep the license they shipped with (FSL-1.1-ALv2).
 Some CUDA kernels port llama.cpp's ggml-cuda kernels (MIT; [THIRD-PARTY.md](crates/memra-engine/THIRD-PARTY.md)),
 and JSON-schema output runs on [llguidance](https://github.com/guidance-ai/llguidance).

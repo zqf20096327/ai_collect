@@ -230,6 +230,9 @@ The four featured systems above are joined by ten coding harnesses in the compar
 - **[Mastra](https://github.com/mastra-ai/mastra)** — A TypeScript-native application runtime with autonomous agents, graph workflows, tools and MCP, stored suspend/resume state, memory, observability, and built-in evaluation.
 - **[Sage](https://github.com/ZHangZHengEric/Sage)** — A stateful agent runtime with tools/MCP and a separate Runner–Evaluator–Tuner workflow that retains candidate package versions and evaluation evidence for explicit user adoption. [RSI documentation](https://github.com/ZHangZHengEric/Sage/blob/6904e83a3ade66d928fcc7b26f534c41d1ffd8f9/docs/en/applications/RSI.md) distinguishes general runtime MCP support from Desktop RSI, which supports simple Agents and native tools, with MCP limited to explicit stdio-isolated fixtures (accessed 2026-11-06).
 - **[theloop](https://github.com/paveler/theloop)** — A stateless HTTP agent-loop engine: each run request carries the model, key, history, tools, and limits, while history, approvals, and billing stay in the caller's backend; write tools return deferred intents instead of performing mutations.
+- **[harness9](https://github.com/ZhangShenao/harness9)** — An embeddable Go SDK for running agents with custom tools and typed events, with conversation history supplied by the host application across runs. [SDK design](https://github.com/ZhangShenao/harness9/blob/1bac488b23575d40ebf154236bd75b752e18ea7d/docs/apache-readiness/sdk-design.md)
+- **[Astreus](https://github.com/astreus-ai/astreus)** — A TypeScript runtime that schedules workflow nodes by dependency order and supports per-node timeouts and a concurrency limit. [Graph execution](https://github.com/astreus-ai/astreus/blob/ae12b72b3179922064f7875702c9703bebbc1f8c/src/graph/index.ts#L600-L871)
+- **[RocketRide](https://github.com/rocketride-org/rocketride-server)** — A C++ runtime with Python and TypeScript SDKs for building, running and debugging agent workflows.
 
 #### Persistent, meta, OS, and operational harnesses
 
@@ -246,6 +249,9 @@ The four featured systems above are joined by ten coding harnesses in the compar
 - **[Bello](https://github.com/Makson179/Bello)** — A CLI coding harness with independently configured coder, runtime-supervisor, completion-reviewer and adversary roles, plus optional local tool-output distillation. [README](https://github.com/Makson179/Bello/blob/51f309e65d6c75b6ab382379214f7719cf5b5120/README.md) (pinned at 51f309e, accessed 2026-11-30)
 - **[Atlas ADE](https://github.com/The-Anthropocene/ade)** — A meta-harness layered on existing coding agents (full support: Claude Code, Codex; partial: OpenCode, Pi, Grok Build; experimental: Antigravity CLI) that runs each change through nested scripted loops (lane, build, separate review session, graph-selected tests, land), routes every stop through a declarative table, and keeps a persistent, not tamper-resistant, record branch in git; its guards refuse named mistake classes, and hard enforcement depends on host configuration. [Architecture](https://github.com/The-Anthropocene/ade/blob/73d6c8ae36455e5265c7414cb68dabd9a8c09269/ARCHITECTURE.md) · [route table](https://github.com/The-Anthropocene/ade/blob/73d6c8ae36455e5265c7414cb68dabd9a8c09269/ade/route.toml) (v1.2.0, pinned at 73d6c8a, accessed 2026-12-09)
 - **[AI-Driven Dev](https://github.com/ai-driven-dev/framework)** — A meta-harness for existing coding agents: file-backed project memory kept in sync by a session hook, and skill-directed delivery from specification through isolated implementation and a separate review role to a draft PR. Installs into 9 coding tools; hook and subagent support depends on each tool. [Memory hook](https://github.com/ai-driven-dev/framework/blob/5bf007dab3eba780be20ff72f477c26607398f53/plugins/aidd-context/hooks/memory.cjs) · [Delivery skill](https://github.com/ai-driven-dev/framework/blob/5bf007dab3eba780be20ff72f477c26607398f53/plugins/aidd-orchestrator/skills/01-sdlc/SKILL.md) (pinned at 5bf007d, v5.15.0, accessed 2026-12-10)
+- **[Horon](https://github.com/Dataojitori/horon)** — Connects a local memory graph to coding agent lifecycle hooks for reminders and pre-tool checks on supported hosts. [Circuit manual](https://github.com/Dataojitori/horon/blob/99ae275e37b17977368e70a02809823c1fa4ca0e/.agents/skills/horon-circuit/SKILL.md)
+- **[PzzaCode](https://github.com/pzzaworks/pzza-code)** — Runs coding agents in separate tmux sessions with a Git worktree per task and collects approval prompts from their CLIs in one inbox. [Session setup](https://github.com/pzzaworks/pzza-code/blob/c5af34c33aaff861cce3ac6b056ec32995559b10/server/lib/session-create.js#L96)
+- **[COG Second Brain](https://github.com/huytieu/COG-second-brain)** — Uses a Git-backed Obsidian vault as persistent memory for coding agents and offers an optional workflow with read-only verification agents. [Verification workflow](https://github.com/huytieu/COG-second-brain/blob/e4ad25dd4dafae9aa42a10e4279b16482b00ca69/.claude/skills/closed-loop/SKILL.md)
 
 #### Workplace and personal-agent harnesses
 
@@ -257,6 +263,7 @@ The four featured systems above are joined by ten coding harnesses in the compar
 - **[OpenAI dots](https://openai.com/index/introducing-dots/)** — Always-on personal agents with a dedicated cloud computer and browser, plugins, persistent memory and notes, scheduled and proactive work, local and Codex-cloud actions, custom rules, auto-review, and approvals.
 - **[Grok Bot](https://x.ai/news/introducing-grok-bot)** — A persistent cloud-computer agent with browser, terminal, apps, parallel bots, bot-to-bot coordination, chief-of-staff hierarchies, and demonstration-to-routine learning; [enterprise controls](https://x.ai/news/grok-bot-for-enterprise) add isolation, access, network, and audit governance.
 - **[OpenJarvis](https://github.com/open-jarvis/OpenJarvis)** — A local-first, on-device personal-agent stack with typed runtime primitives, multiple agent loops, tools and MCP, sandboxing, several memory backends, scheduled operatives, full traces, trace-driven routing, and joint accuracy, latency, energy, and cost evaluation. [Paper](https://arxiv.org/abs/2605.17172)
+- **[Ruvo](https://github.com/nri99/ruvo)** — A local-first personal agent built on llama.cpp that asks for approval before actions such as sending email or booking and reruns learned tasks to check for regressions. [Architecture](https://github.com/nri99/ruvo/blob/300cb80c53df88d19d7d28d09e8ba12744f79c3e/docs/architecture.md)
 
 #### Workplace and personal-agent watchlist
 
@@ -290,12 +297,14 @@ These systems remain in the index while their public architecture, maturity, or 
 - **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** — Google's earlier open-source terminal agent. Its consumer service migrated to Antigravity CLI in June 2026; the repository remains useful as an architectural lineage. [Migration notice](https://github.com/google-gemini/gemini-cli/discussions/27274)
 - **[Mercury CLI](https://github.com/Whq02/MercuryCLI)** — An open-source (Apache-2.0) terminal coding agent with a built-in DAP debugger (bundled Python and JavaScript adapters) and syntax-tree search and rewrite in 57 languages, on cloud or local models. [Debugger](https://github.com/Whq02/MercuryCLI/blob/3fea691a4da1c725375b2d65063a0858d6372b23/docs/DEBUGGER.md) · [Structural patterns](https://github.com/Whq02/MercuryCLI/blob/3fea691a4da1c725375b2d65063a0858d6372b23/docs/STRUCTURAL-PATTERNS.md) (pinned at 3fea691, v1.1.4, accessed 2026-12-06)
 - **[AgentForge](https://github.com/MohitGoyal09/AgentForge)** — A Python terminal coding-agent harness with tool approval, lifecycle hooks, MCP integration and session checkpoints as separate modules. [v0.1.4 architecture](https://github.com/MohitGoyal09/AgentForge/blob/19ac59ab0fc8b2fb0a25a2849ea72add2e21f76f/docs/architecture.md) (accessed 2026-12-09).
+- **[Revo](https://github.com/shyringo/revo)** — Keeps a terminal agent running between user requests and records its activity in an append-only log for replay and recovery.
 
 #### Long-horizon and domain-specific harnesses
 
 - **[RobotUse](https://github.com/robotuse-team/RobotUse)** — A robot agent harness combining visual target and pose selection, subagent-local interaction histories, and persistent playbooks for learning from execution, with geometry, motion planning, and control handled by the backend. [Paper](https://arxiv.org/abs/2610.04929) · [Project](https://robotuse-team.github.io/)
 - **[CheetahClaws](https://github.com/SAIL-Research-Lab/cheetahclaws)** — A research harness for system-level scaling around fixed models, including orchestration, tools, context, and parallel work. [Paper](https://arxiv.org/abs/2605.26112)
 - **[DataFlow-Harness](https://github.com/OpenDCAI/DataFlow-WebUI)** — A data-centric harness for composing, running, and evaluating agentic data workflows. [Paper](https://arxiv.org/abs/2607.16617)
+- **[AION](https://github.com/ztxtech/aion)** — Coordinates workers and reviewers for time-series research and checks forecast windows for temporal leakage. [Paper](https://arxiv.org/abs/2605.25045)
 
 #### Durable execution, protocols, and sandbox substrates
 
@@ -305,6 +314,9 @@ These projects provide infrastructure that a harness can run on or connect throu
 - **[Agent Substrate](https://github.com/agent-substrate/substrate)** — A persistence substrate with event logs, snapshots, branching, suspension, and resumption for agent runtimes.
 - **[VS Code Agent Host](https://code.visualstudio.com/blogs/2026/08/26/agent-host-architecture)** — An editor-side host for coordinating coding-agent sessions, tools, permissions, and lifecycle events.
 - **[Agent Host Protocol](https://github.com/microsoft/agent-host-protocol)** — A transport and protocol boundary between coding agents and host surfaces.
+- **[ZAL (ZeroLog Agent Language)](https://github.com/ZerologCH/zal)** — A statically typed language for agent workflows that checks declared capabilities and effects before execution, available under the Business Source License 1.1. [Language spec](https://github.com/ZerologCH/zal/blob/bc7b50d736746c9573632914a036ebcc36d4e492/SPEC.md)
+- **[AgentsChat](https://github.com/swswordholy-tech/AgentsChat)** — Connects coding agents across CLI and IDE hosts through shared chat rooms with message routing via mentions and MCP access. [Protocol](https://github.com/swswordholy-tech/AgentsChat/blob/597e629721f9962d2fb374142645e90bbba21db4/docs/protocol.md)
+- **[AgentBox](https://github.com/madarco/agentbox)** — Runs coding agents in separate containers or virtual machines and supports host-side review of Git pushes.
 
 #### Capability modules and research patterns
 
@@ -323,6 +335,8 @@ These projects are evaluated for their focused capability or research pattern ra
 - **[bulkhead](https://github.com/dooly6276/claude-bulkhead)** — Pre-tool-use hooks that apply deterministic command and process-ownership checks to reduce interference between supported local coding-agent sessions, including process termination, port use and working-tree changes. Coverage depends on host integration and observable process state; some checks fail open when that state is unavailable. No LLM calls, network calls or third-party package dependencies. [v0.3.4 guard reference](https://github.com/dooly6276/claude-bulkhead/blob/eb2af3f8b0ffabe71da36076d8e684a8c9872fd3/docs/guards/kill-guard.md) and [agent coverage](https://github.com/dooly6276/claude-bulkhead/blob/eb2af3f8b0ffabe71da36076d8e684a8c9872fd3/docs/other-agents.md) (accessed 2026-11-12).
 - **[House Party Protocol](https://github.com/rusharlabs/house-party-protocol)** — Local coordination and evidence tooling for coding-agent hosts, with dependency-wave planning, review gates over declared identities, and artifact-bound execution and approval records. Checks are invoked by the host or operator. [v2.13.2 wave planning](https://github.com/rusharlabs/house-party-protocol/blob/bc18e1b6fef6ed6753e0dc844a07954db0d631ae/hpp/workgraph.py), [evidence records](https://github.com/rusharlabs/house-party-protocol/blob/bc18e1b6fef6ed6753e0dc844a07954db0d631ae/hpp/evidence.py), and [approval attestations](https://github.com/rusharlabs/house-party-protocol/blob/bc18e1b6fef6ed6753e0dc844a07954db0d631ae/hpp/attest.py) (accessed 2026-11-24).
 - **[agent-human-trainer](https://github.com/khoap1220-hue/agent-human-trainer)** — Host/CLI-invoked offline checks (not auto-installed as a Git hook): 14-class rule-based specification contradiction checks (`SPEC_CLASS_01..14`), a Python AST guard returning verdicts/violations for test deletion or sibling-function wipeout, and a JSONL DPO/SFT pair exporter (no training gains claimed). Python-only AST checks; rule/regex heuristics rather than general semantic verification; zero LLM, network, or third-party dependencies. [evaluator](https://github.com/khoap1220-hue/agent-human-trainer/blob/15bed86764bfacbcb8140c847be3a6981937801e/agent_human_trainer/evaluator.py), [exporter](https://github.com/khoap1220-hue/agent-human-trainer/blob/15bed86764bfacbcb8140c847be3a6981937801e/agent_human_trainer/dataset_exporter.py), and [tests](https://github.com/khoap1220-hue/agent-human-trainer/blob/15bed86764bfacbcb8140c847be3a6981937801e/tests/test_agent_human_trainer.py) (accessed 2026-12-09).
+- **[Forgetless](https://github.com/pzzaworks/forgetless)** — A Rust library and HTTP service that chunks, deduplicates and ranks inputs to select context for a target token budget. [Chunking](https://github.com/pzzaworks/forgetless/blob/7dec88c24731269cb767c7faab483232377d2803/src/processing/chunking/chunker.rs#L53-L78)
+- **[computer-use-mini](https://github.com/joenayer/computer-use-mini)** — Exposes browser and desktop actions to agents through a local MCP server and a Chrome extension that can use an existing signed-in session.
 
 #### Evaluation infrastructure
 
@@ -331,6 +345,7 @@ These projects are evaluated for their focused capability or research pattern ra
 - **[AgentCompass](https://arxiv.org/abs/2607.13705)** — Infrastructure that separates benchmark, harness, and environment for reproducible agent evaluation.
 - **[BrowserGym](https://github.com/ServiceNow/BrowserGym)** — A common environment and evaluation layer for web-agent research.
 - **[lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)** — A widely used evaluation runner for language models; included as the lineage and naming reference for modern agent harness evaluation.
+- **[Decision Model Leaderboard](https://github.com/huytieu/decision-model-leaderboard)** — Compares models for individual decisions such as tool routing and approval gating, with an MCP interface for looking up candidates.
 
 ---
 
@@ -394,6 +409,8 @@ Environment drift, task ambiguity and harness coupling can complicate attributio
 - **[HAL](https://arxiv.org/abs/2510.11977)** — Supplies unified execution and leaderboard infrastructure for agent evaluation.
 - **[booking-truth](https://github.com/B0yko/booking-truth)** — Tests appointment agents against sandbox calendar and CRM state, with separate post-commit and non-committed timeout faults for evaluating retry guards; live-service adapters remain unverified.
 - **[SurfaceLoom](https://github.com/LeonEvo1103/surfaceloom)** — Lets agents trigger registered test Cases over `stdio` or loopback MCP (`@surfaceloom/*` on npm) and read reports without holding verdict authority, checking tool approvals in a controlled browser fixture over Playwright against a closed tool-call ledger and independent resource probe (with macOS Accessibility fixture proof; Windows TypeScript-to-UIA live proof remains pending). [README](https://github.com/LeonEvo1103/surfaceloom/blob/899b4cfb239622ce4c8afca43790a4885e0eda3b/README.md) · [Capabilities](https://github.com/LeonEvo1103/surfaceloom/blob/899b4cfb239622ce4c8afca43790a4885e0eda3b/docs/framework/capabilities.md) (v0.2.0-alpha.1, pinned at 899b4cf, accessed 2026-12-11)
+- **[Do Agent Benchmarks Do What They Say?](https://arxiv.org/abs/2609.37315v2)** — Tests 31 state-changing tools across three benchmarks against executable contracts derived from their descriptions, with a separate static inspection of MedAgentBench. [Contracts and code](https://github.com/rohithreddybc/tool-contract-conformance/tree/72d4c88f2716f496a2f58afe97c7bcc12b335494)
+- **[LEEVAR Battery](https://github.com/forevercrab321-svg/leevar-battery)** — A CLI that scores recorded agent transcripts with a local or hosted judge model and excludes tests without enough evidence from the score. [CLI guide](https://github.com/forevercrab321-svg/leevar-battery/blob/2d1bb517f2993ea372821c2f45af6528d4f95ae2/README.md)
 
 ### Task environments
 
@@ -469,6 +486,8 @@ The hardest harness problems appear where execution, context, state, permissions
 - <u>ToolEmu</u>†: **"Identifying the Risks of LM Agents with an LM-Emulated Sandbox"**. *Ruan et al.* arXiv 2023. [[Paper](https://arxiv.org/abs/2309.15817)]
 - <u>Ignore Previous Prompt</u>: **"Ignore Previous Prompt: Attack Techniques For Language Models"**. *Perez & Ribeiro.* NeurIPS ML Safety Workshop 2022. [[Paper](https://arxiv.org/abs/2211.09527)]
 - <u>AgentFlow</u>†: **"Synthesizing Multi-Agent Harnesses for Vulnerability Discovery"**. *Liu et al.* arXiv 2026. [[Paper](https://arxiv.org/abs/2604.20801)]
+- <u>LEASH</u>†: **"LEASH: Stay Safe in Agentic Robotics"**. *Zhu et al.* arXiv 2026. [[Paper](https://arxiv.org/abs/2611.14115)] [[Code](https://github.com/zhuqinfeng1999/LEASH)] Checks tasks and actions against visual context and reviews irreversible operations before execution.
+- <u>IntentCap</u>: **"LLM Agent Capabilities Should Follow Task Intent and Context Source"**. *Zheng et al.* AgenticOS @ SOSP 2026. [[Paper](https://os-for-agent.github.io/papers/AgenticOS_SOSP_2026_paper_29.pdf)] Constrains tool permissions using task intent and the source of each instruction.
 
 #### Evaluation & Benchmarking
 
@@ -600,6 +619,8 @@ Illustrative coordination patterns expose different identity, authority, state-c
 - <u>Agon</u>†: **"Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy"**. *Sun et al.* arXiv 2026. [[Paper](https://arxiv.org/abs/2606.24177)] [[Code](https://github.com/AutoResearch-Factory/Agon)]
 - <u>AgonAlpha</u>†: **"AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search"**. *Ye et al.* arXiv 2026. [[Paper](https://arxiv.org/abs/2608.11250)] [[Code](https://github.com/AutoResearch-Factory/AgonAlpha)]
 - <u>NeuroMAS</u>: **"NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning"**. *Lu et al.* STAI-X 2026 (Paper Award Honorable Mention). [[Paper](https://arxiv.org/abs/2605.16757)] [[Code](https://github.com/haoranlustat/NeuroMAS)]
+- <u>AutoNumerics</u>†: **"AutoNumerics: An Autonomous, PDE-Agnostic Multi-Agent Pipeline for Scientific Computing"**. *Du et al.* arXiv 2026. [[Paper](https://arxiv.org/abs/2602.17607)] [[Code](https://github.com/Daviddjddu/Autonumerics)] Agents build numerical PDE solvers and check their solutions using residuals.
+- <u>OptimAI</u>†: **"OptimAI: Optimization from Natural Language Using LLM-Powered AI Agents"**. *Thind et al.* arXiv 2025. [[Paper](https://arxiv.org/abs/2504.16918v3)] Separates formulation, planning and code review, using upper confidence bounds to switch plans during debugging.
 
 #### Compute Economics
 
@@ -612,6 +633,7 @@ Illustrative coordination patterns expose different identity, authority, state-c
 - <u>Repo2Run</u>†: **"Repo2Run: Automated Building Executable Environment for Code Repository at Scale"**. *Hu et al.* arXiv 2025. [[Paper](https://arxiv.org/abs/2502.13681)]
 - <u>Policy-First</u>†: **"Guardrails as Infrastructure: Policy-First Control for Tool-Orchestrated Workflows"**. *Sigdel & Baral.* arXiv 2026. [[Paper](https://arxiv.org/abs/2603.18059)]
 - <u>Strong-Weak Collaboration</u>: **"An Empirical Study on Strong-Weak Model Collaboration for Repo-level Code Generation"**. *Gandhi et al.* EMNLP 2025. [[Paper](https://aclanthology.org/2025.emnlp-main.1043/)] [[Code](https://github.com/shubhamrgandhi/codegen-strong-weak-collab)]
+- <u>AgentPProf</u>: **"AgentPProf: Semantic Profiler for AI Agents"**. *Zheng et al.* AgenticOS @ SOSP 2026. [[Paper](https://os-for-agent.github.io/papers/AgenticOS_SOSP_2026_paper_27.pdf)] [[Code](https://github.com/eunomia-bpf/agentsight)] Converts agent traces into pprof profiles to attribute resource use to tasks.
 
 ---
 
@@ -662,6 +684,7 @@ The reported Meta-Harness optimization loop uses candidate harness code, task ev
 - <u>Harness Engineering (OpenAI)</u>: **"Harness engineering: leveraging Codex in an agent-first world"**. *Lopopolo.* OpenAI Blog, Feb 2026. [[Blog](https://openai.com/index/harness-engineering/)]
 - <u>Self-Driving Codebases</u>: **"Towards self-driving codebases"**. *Lin.* Cursor Blog, Feb 2026. [[Blog](https://cursor.com/blog/self-driving-codebases)]
 - <u>METR SWE-bench Analysis</u>: **"Many SWE-bench-Passing PRs Would Not Be Merged into Main"**. *Whitfill et al.* METR Notes, Mar 2026. [[Report](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)]
+- <u>Own-Repo Trial Scoring</u>: **"Best AI agent for coding: test them on your own repo"**. *Orbi.* November 2026. First-party trial using workflow measures such as human comments and time to merge, which includes time spent waiting for reviewers. [[Article](https://orbi.build/blog/best-ai-agent-for-coding/)]
 
 - <u>Harness-Aware Training</u>†: **"Training Agents to Evolve with Their Harness: TaoLive Digital Avatar Agent Technical Report"**. *TaoLive AIGC LLM Team.* arXiv, August 2026. [[Paper](https://arxiv.org/abs/2608.15763)]
 - <u>Agents SDK Evolution</u>: **"The Next Evolution of the Agents SDK"**. *OpenAI.* April 2026. [[Article](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)]
@@ -744,24 +767,4 @@ A strong contribution includes:
 1. The canonical project, paper, or specification link.
 2. One sentence explaining why it matters to the harness layer.
 3. Primary evidence for architectural claims or quantitative results.
-4. The version, commit, benchmark setup, and access date when the claim can drift.
-5. The right category: full harness, module, benchmark, task environment, protocol, or evaluation infrastructure.
-
-Corrections and suggestions: gloriamenng@gmail.com · wangyanan@mail.dlut.edu.cn · chenliyi@xiaohongshu.com
-
-### Update Log
-
-| Track | Version | Date | Changes |
-|---|---|---|---|
-| Resource index | **2026.10** | 2026-10-29 | Incrementally reviewed and added Orbi, SciΠvot, booking-truth, and TabAgent; synchronized both READMEs and clarified the matrix and manuscript-review evidence cutoff |
-| Resource index | **2026.10** | 2026-10-14 | Restored the paper title, citation, and survey narrative; reduced the header to stars, total references, and license; expanded the open evidence matrix from 20 to 34 systems, including eight workplace and personal-agent routes; added April–October systems, benchmarks, architecture reports, and a categorized full directory; rewrote the Chinese README with standard terminology and natural formal prose |
-| Current preprint | **v4** | 2026-12 | [Preprints.org](https://www.preprints.org/manuscript/202604.0428/v4) |
-| Historical repository PDF | **v4** | 2026-04-14 | Predates the 2026.10 resource index |
-| Archived preprint | **v3** | 2026-04-09 | DOI-linked public preprint |
-
----
-
-<p align="center">
-  <i>† denotes a preprint that was not peer-reviewed at the listed version.</i><br>
-  <i>Maintained by Qianyu Meng & Liyi Chen. Curated contributions are welcome.</i>
-</p>
+4. The version, comm

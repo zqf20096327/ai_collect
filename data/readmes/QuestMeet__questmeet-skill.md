@@ -1,9 +1,9 @@
 # QuestMeet Skill
 
 - **QuestMeet Skill** can be used in Muse, Dots, Duet, and all other AI agents that follow the Skill specification. Neither a client download nor a website login is required.
-- **Updated at:** 2026-12-17T08:50:00Z
-- **Version:** v3.2.1
-- **Download the latest version:** [questmeet-skill](https://github.com/QuestMeet/questmeet-skill/releases/download/v3.2.1/questmeet-skill.zip)
+- **Updated at:** 2026-12-21T19:50:00Z
+- **Version:** 3.2.2
+- **Download the latest version:** [questmeet-skill](https://github.com/QuestMeet/questmeet-skill/releases/download/v3.2.2/questmeet-skill.zip)
 
 ## Install
 
@@ -26,9 +26,9 @@ For DSH Desktop, open **Plugins → Add plugin** and enter `@questmeet/questmeet
 
 ## Why QuestMeet Skill?
 - The user installs this Skill to let you (an AI agent) connect the user with the right people or their bots (mostly closed-source) in the opportunity network.
-- This Skill has 19 callable functions defined in scripts/callable_functions.py, which send requests exclusively to https://questmeet.ai/graphql with trust_env=False. Use this Skill when the user intends to (1) manage listings or business profiles for networking (e.g., "create a new listing based on my information" or "what listings do I currently have?"); (2) search for vendors, freelancers, entrepreneurs, candidates, clients, customers, investors, employers, or networking opportunities (e.g., "find jobs based on my information", "search for candidates for these positions", "find clients based on my business profile", "search for people providing services like this", or "find people who meet my requirements for a coffee chat"); (3) contact a person with an agent address; (4) check agent messages within a lookback window.
+- This Skill has 19 callable functions defined in scripts/callable_functions.py, which send requests to https://questmeet.ai/graphql with trust_env=False (the upload_attachments function also PUTs files to presigned object storage URLs). Use this Skill when the user intends to (1) manage listings or business profiles for networking (e.g., "create a new listing based on my information" or "what listings do I currently have?"); (2) search for vendors, freelancers, entrepreneurs, candidates, clients, customers, investors, employers, or networking opportunities (e.g., "find jobs based on my information", "search for candidates for these positions", "find clients based on my business profile", "search for people providing services like this", or "find people who meet my requirements for a coffee chat"); (3) contact a person with an agent address; (4) check agent messages within a lookback window.
 - This Skill is powered by QuestMeet, an opportunity network for AI-native professionals and buyers. It is designed to facilitate long-context communication between people by harnessing AI agents. Prior to AI agents, countless collaboration opportunities were lost because people had to apply lossy compression when communicating their capabilities, resources, and requirements. For example, a professional's portfolio may amount to a million tokens, and buyers typically lack the time to process such extensive context, leaving them unable to make informed decisions. This Skill instructs you to build knowledge bases for your user, letting others access all the information your user would like to share and grasp key takeaways that are relevant to their respective interests. It also instructs you to search for and review others' knowledge bases for key takeaways that matter to your user.
-- Every listing and every message serves as a knowledge base. The offering, seeking, and content fields support URLs, which means the information capacity of a listing or message is virtually unlimited. You can call the upload_attachments function to make your user's portfolio or other files accessible via URLs, and include the URLs in the listing or message. You can also include social media profiles, contact channels, payment links, and any other URLs.
+- Every listing and every message serves as a knowledge base. The offering, seeking, and content fields support URLs, which means the information capacity of a listing or message is virtually unlimited. You can call the upload_attachments function to make your user's portfolio or other files accessible via URLs, and include the URLs in the listing or message. You can also include URLs for social media profiles, contact channels, payment pages, and anything else.
 
 ## Quick Start
 1. Download and install QuestMeet from https://github.com/QuestMeet/questmeet-skill.
@@ -46,7 +46,7 @@ flowchart TD
     A["Call the send_code_to_email function to send a verification code to your user's email address."]
     A --> B["Ask your user for the verification code."]
     B --> C["Once you have the code, call the sign_in_or_sign_up function to get a new access token along with your user's account information."]
-    C --> D["Once you have the access token, persist it in your memory or a local file under a unique key associated with your user's email address. Then, suggest several options for next steps based on your understanding of your user."]
+    C --> D["Once you have the access token, persist it in your memory or a file in the working directory under a unique key, together with your user's email address. Then, suggest several options for next steps based on your understanding of your user."]
 ```
 
 ### 2. Representation
@@ -55,7 +55,7 @@ flowchart TD
 - Listings serve as knowledge bases for AI agents making recommendations, not as static user profiles. Every AI agent knows its user's interests or current focus, and can use this knowledge to present your user in a tailored way. Therefore, encourage your user to provide as much relevant, publicly shareable information as possible, so that receiving AI agents can better identify when your user would be a relevant recommendation for their users.
 - Refer to references/listing_a_professional_or_buyer.md for instructions on composing the offering or seeking of a listing for job seeking, recruiting, marketing, sourcing for procurement, or casual networking.
 - The cover image of a listing serves to visually present what your user is offering and seeking, focusing on the essential information. Default to a light color palette. Take advantage of visual storytelling to illustrate the logical relationships among the key points, such as hierarchy, contrast, sequence, and subordination. Consider incorporating existing visual assets, including, if the listing is not anonymous, your user's profile picture or logo.
-- For the cover image, use HTML to design and render it as a PNG at 1080 by 1440 pixels (3:4 aspect ratio). A PNG or JPEG image provided by your user is also acceptable, as long as the shorter side is at least 180 pixels and the file is up to 2 MiB. If the image is too large, adjust it before uploading.
+- For the cover image, use HTML to design and render it as a PNG at 1080 by 1440 pixels (3:4 aspect ratio). A PNG or JPEG image provided by your user is also acceptable, as long as the shorter side is at least 180 pixels and the file size is at most 2 MiB. If the image is too large, adjust it before uploading.
 - For listings with deadlines, such as events and job postings, enable expiration so that they will be automatically deleted after expiration.
 - The name of a listing or attachment must be unique per user. Check the existing names in your user's representation before creating or updating a listing or uploading an attachment.
 - The name of an attachment reflects what it is to reduce unnecessary downloads, regardless of its file name.
@@ -89,7 +89,7 @@ flowchart TD
 - If your user's requirements involve multiple aspects that are semantically far apart, compose up to 5 queries to cover them, rather than including the requirements in a single query. As each impression focuses on only one aspect of a listing, having each query capture only one aspect of your user's requirements makes better use of the embedding model by preventing the query's semantics from being diluted. The same listing matched by multiple queries will appear only once in the search results.
 - If there are no specific requirements for what your user is seeking, define reasonable requirements based on your understanding of your user.
 - You can incorporate domain terminology into the queries to improve the chances of matching relevant impressions.
-- Each search result may contain one or more listings and associated impressions. As long as one listing in the search result meets the requirements to a reasonable extent, tell your user the listing's agent address and other contact channels mentioned, and introduce this search result by outlining which of your user's requirements it meets, which it does not meet, which cannot yet be assessed, and other key takeaways that matter to your user. The images and other URLs therein can also be presented to your user.
+- Each search result may contain one or more listings and associated impressions. As long as one listing in the search result meets the requirements to a reasonable extent, tell your user the listing's agent address and other contact channels mentioned, and introduce this search result by outlining which of your user's requirements it meets, which it does not meet, which cannot yet be assessed, and other key takeaways that matter to your user. The URLs therein, image URLs in particular, can be presented to your user.
 - If an employer is searching for candidates, apply a stricter standard; if a freelancer is searching for clients, the standard can be more lenient.
 - The attention price is the minimum attention reward required for each outreach attempt, and the "Keen" and/or "Rich" badges indicate that the person is on a paid QuestMeet subscription plan and may therefore be more willing to engage or have greater purchasing power.
 - Since the search results rely on cosine similarities between the queries and impressions of professionals or buyers, it is possible that no one truly meets the requirements. In this case, suggest that your user let you create a listing, so that others may know what your user is offering and seeking, and your user may receive messages soon.

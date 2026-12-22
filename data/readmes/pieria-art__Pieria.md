@@ -76,7 +76,7 @@ Your library and database live in two named Docker volumes, so they survive rest
 ```bash
 docker compose pull && docker compose up -d
 ```
-(To stay on a specific version, change `:latest` in the compose file to e.g. `:1.1.5`.)
+(To stay on a specific version, change `:latest` in the compose file to e.g. `:1.2.1`.)
 
 **Or build it yourself from source** (to hack on it, or on a platform without a published image):
 
@@ -173,7 +173,10 @@ The server runs the same curation brain (bag-shuffle + affinity), crops to the p
 Floyd–Steinberg-dithers to the device palette. The response's **`X-Refresh-After`** header tells the
 frame how long (seconds) to deep-sleep before the next fetch; each GET advances to the next image.
 
-- **Palettes:** `spectra6` (E Ink Spectra 6), `acep7` (7-colour ACeP/Gallery), `gray4`, `gray16`.
+- **Palettes:** `spectra6` (E Ink Spectra 6), `acep7` (7-colour ACeP/Gallery), `bw` (1-bit), `gray4`, `gray16`
+  (the greyscale ones are true greyscale PNGs at 1/2/4 bits).
+- **Device presets:** `device=trmnl-og`, `trmnl-og-2bit` or `trmnl-x` fills in size, palette and the firmware's
+  byte cap in one parameter (explicit `w`/`h`/`palette` still win). See [`integrations/trmnl/`](integrations/trmnl/).
 - **Formats:** `.png` (default) or `.bmp` (firmware without a PNG decoder).
 - **Fit:** `fit=cover` (fill, default) or `fit=contain` (letterbox on white).
 - **Pimoroni Inky Impression Spectra 6:** a ready-made poll-and-sleep host client (`sd-eink`) drives the
@@ -195,13 +198,22 @@ Thin clients that render the same curation brain on platforms people already run
   repository). Each display becomes a `media_player` (the stock media card shows the painting; playlists
   are its sources), plus quiet-mode controls and `pieria.show_artwork` / `pieria.set_quiet` services for
   automations. Local only, discovered over mDNS, using a token you create under **Settings → 🔌 API & Integrations**.
+- **[Home Assistant add-on](https://github.com/pieria-art/pieria-homeassistant-addon)** — runs Pieria itself on your
+  Home Assistant OS machine, for when you don't have a separate server or Pi. Add that repository's address to the
+  add-on store, then use the integration above for the controls. Included in Home Assistant's own backups.
 - **[Samsung Frame TV](integrations/frame-tv/) (beta — not yet tested on a real Frame)** — push curated art into a Frame's **Art Mode** over
   your LAN (no Samsung account, no Art Store subscription). Configure it in **Settings → 🖼️ Samsung Frame TV**
   (IP, playlist, interval) and the server keeps the Frame updated, reusing the same curation brain.
   Turns a Frame you already own into another Pieria display.
-- **[MagicMirror²](integrations/MMM-Pieria/)** — the `MMM-Pieria` module turns a slot on a
-  smart mirror into a rotating museum wall (current artwork + placard from your server). Front-end
-  only, no extra setup; includes a `preview.html` to try it in any browser without MagicMirror.
+- **[TRMNL](integrations/trmnl/)** — show your collection on a TRMNL e-ink display through its built-in Alias
+  plugin. Set it up from **Settings → 📟 TRMNL**: pick your model and collection, copy the URL, paste it into
+  TRMNL. No software on the device; the server sizes and dithers the image for it.
+- **[MagicMirror²](https://github.com/pieria-art/MMM-Pieria)** — the `MMM-Pieria` module turns a smart
+  mirror into a rotating museum wall (current artwork + placard from your server). Clone it into
+  MagicMirror²'s `modules` folder and point it at your server; no API key or `npm install`.
+- **[AI assistants (MCP)](https://github.com/pieria-art/pieria-mcp)** — ask Claude or another MCP-capable assistant
+  what's on the wall, skip or pause it, switch playlist, or find a work and show it. Runs on your computer with
+  `uvx pieria-mcp` and talks to your own server using an API token.
 - **[Public API](docs/api.md)** — a small, stable, token-authenticated HTTP API (`/api/v1`) to read what
   your walls are showing and control them: next/previous, switch collection, search, night schedule.
   Make a token under **Settings → 🔌 API & Integrations**; the live reference is at `/api/v1/docs`. It is

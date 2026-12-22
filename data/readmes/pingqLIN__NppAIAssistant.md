@@ -8,7 +8,7 @@
 
 [繁體中文](README_zh-TW.md) · [Usage Guide](docs/USAGE.md) · [Downloads](DOWNLOADS.md) · [Report an issue](https://github.com/pingqLIN/NppAIAssistant/issues) · [GPL-3.0](LICENSE)
 
-> **Version & release status:** This README documents the **v0.3.0.0** architecture, four-tab Settings workspace, and native English interface. Source builds and release-candidate packaging target Windows x64 (`NppAIAssistant.dll`); if you need the currently published GitHub Releases / Plugins Admin binary before v0.3.0.0 is tagged, see [DOWNLOADS.md](DOWNLOADS.md) (latest published package: v0.2.0.6).
+> **Version & release status:** This README documents the **v0.3.0.0** architecture, four-tab Settings workspace, and native English interface. Source builds and release-candidate packaging target Windows x64 (`NppAIAssistant.dll`); v0.3.0.0 is published on GitHub Releases; Plugins Admin will show it after the next signed Plugin List release (it still lists v0.2.0.6 until then). For manual installation, see [DOWNLOADS.md](DOWNLOADS.md).
 
 ## Quick start
 

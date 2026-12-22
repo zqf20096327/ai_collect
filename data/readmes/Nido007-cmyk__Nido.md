@@ -10,7 +10,7 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.152-alpha"><img alt="Version: 0.1.152-alpha" src="https://img.shields.io/badge/version-0.1.152--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.154-alpha"><img alt="Version: 0.1.154-alpha" src="https://img.shields.io/badge/version-0.1.154--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
@@ -32,6 +32,24 @@ device, encrypted. There are no accounts, no cloud and no analytics.
 > **Alpha software.** NIDO is an early alpha for testing and feedback. It has
 > not had an independent security audit. Do not rely on it for high-stakes
 > secrets yet. See [known limitations](docs/ALPHA_RELEASE_NOTES.md#known-limitations).
+
+## Support NIDO
+
+NIDO is free, and it stays free. One person builds it and pays for all of
+it: the test devices, the compute that builds each offline map, the
+accounts. If NIDO is useful to you, there are three ways to help it keep
+going.
+
+1. **Check a language.** NIDO speaks several languages and gets some of
+   them wrong. If you are a native speaker, the language issues on this
+   repo are open for reviewers.
+2. **Test it and report what breaks.** Every report gets read, and most
+   fixes in recent releases started as one.
+3. **Chip in, if you can.** A few dollars a month covers map builds, test
+   hardware and CI. Details and options are on the
+   [support page](https://salvorapacks.com/apoyar-a-nido.html). Nothing is
+   unlocked by donating, and donations are not tax-deductible. The app is
+   the same either way.
 
 ## What it does today
 
@@ -155,6 +173,16 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   false alarms on everyday sayings. Checked against a list of more than
   13,000 phrases on every change. Plus safer downloads of large models
   and safer restores.
+- **Four crash fixes and a security hardening pass** (0.1.154):
+  deleting a model frees the space its download had reserved, a
+  model check can no longer bring back a deleted model, a key
+  change cut short returns to the old key at once, and the
+  startup cleanup leaves a dictation in progress alone.
+- **The rest of the 19 December audit, fixed** (0.1.153): downloads
+  that keep what they have, a steadier map, safer backups and key
+  changes, reminders that keep their time, a reply in two languages
+  read in each one, and crisis help that knows more forms of the
+  words.
 - **A full audit of what each feature does** (0.1.149): "I have an
   emergency" gets the fixed safe text with your region's number;
   overdue scheduled tasks run and Stop cuts them; a daily reminder
@@ -440,7 +468,7 @@ reading column instead of stretching across the whole width.
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.152-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.152-alpha).
+   [v0.1.154-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.154-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4
@@ -456,9 +484,8 @@ reading column instead of stretching across the whole width.
 
 NIDO also lives on Windows, with the same promise: fully offline,
 private, no accounts, and room for the larger models a computer can
-carry. Get the current Windows release,
-[v0.1.9-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.9-alpha),
-from the PC repository.
+carry. Get the newest Windows version from the
+[releases page of the PC repository](https://github.com/Nido007-cmyk/Nido008/releases).
 
 ## Privacy and security
 

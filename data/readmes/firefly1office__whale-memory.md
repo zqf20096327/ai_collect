@@ -8,6 +8,8 @@
   <a href="https://www.npmjs.com/package/whale-memory-core">npm</a>
 </p>
 
+> **English summary.** whale-memory is an autobiographical memory library for AI characters and long-running agents. It keeps the original experience (`then`), appends later changes of mind instead of overwriting them (`later`), reads memory as of any past date (`asOf`), and supports reversible sealing and search of past conversations, in Chinese and English. Data stays on your machine; connect through MCP, CLI, JavaScript or a local HTTP API. **[Read the full English README →](README.en.md)**
+
 # AI 可以改主意，过去不必重写。
 
 **whale-memory** 是为 AI 角色和长期运行的 Agent 设计的**自传体记忆库**。支持中英文检索，数据保存在本机，可通过 MCP、CLI 或 JavaScript 接入。
@@ -133,6 +135,8 @@ console.log(entry.later[0].thought)
 
 实验工具 `memory_search` 按会话找原文，按时间排列，超出字数预算时提示省略的数量。库接口是 `searchMemory(dir, query, { allows, limit, maxChars, asOf, lang })`。推荐把返回的 `text` 原样交给模型；要自己取材料时注意，`items` 跟 `text` 一样按时间排列，相关性名次在每项的 `rank`（1 最相关）。实验接口可能变化，接入时请固定版本。
 
+中文查询在原有结果装满以后，如果字数预算还有剩，会给交出的每一组最多再挂两条「比这组晚、跟这组相连」的记录：`items[].after`，`text` 里放在该组后面，带一行说明。`after` 不在相关性名次里，只表示跟这组有相同的具体字词、或者引用了这组的记录，不是答案，也不一定是同一件事；原有的内容一个字都不会为它让位。英文查询没有这一段。
+
 <details>
 <summary>查询范围、字数预算和错误处理</summary>
 
@@ -146,7 +150,7 @@ console.log(entry.later[0].thought)
 
 ## 实测与边界
 
-**历史内部实测** · 在 LongMemEval-S 英文留出集上，我们给 DeepSeek Flash 提供同一批历史对话，比较两种取材方式。该轮使用旧版英文提示。中文同条件端到端对照未做。
+**历史实测** · 在 LongMemEval-S 英文留出集上，我们给 DeepSeek Flash 提供同一批历史对话，比较两种取材方式。该轮使用旧版英文提示（材料结尾的说明句不同）。中文同条件端到端对照未做。
 
 | 方案 | 平均每题作答输入（实测） | 答对率（实测） |
 | --- | ---: | ---: |
@@ -155,12 +159,14 @@ console.log(entry.later[0].thought)
 
 在这次对照中，主动查询的平均作答输入减少 **72.69%**，答对率低 **0.71 个百分点**（按实测结果推算）。拒答题仍有差距。
 
+按当时的作答、判卷脚本整理的工具和提示原文已在仓库中（`tools/eval-e2e.mjs`）。可以从数据重新生成材料、核对材料哈希，自备密钥重跑；当时的答卷没有公开。[复现说明](docs/reports/e2e-qa-zh.md)
+
 <details>
 <summary>评测条件与公开报告</summary>
 
 两组使用相同的 248 道英文题，各跑 4 遍（实测）。DeepSeek Flash 同时承担作答和判卷，均关闭思考。输入量按作答请求的 `prompt_tokens` 统计，不含判卷、建库和输出。这些数字无法推断中文答对率或总成本。
 
-下面是仓库里的**检索**评测，衡量能否找到证据。上表的端到端问答是另一次实验。
+下面是仓库里的**检索**评测，衡量能否找到证据。上表的端到端问答见[复现说明](docs/reports/e2e-qa-zh.md)。
 
 [中文事实召回](docs/reports/pa-mem-bench-zh.md) · [LongMemEval](docs/reports/longmemeval-zh.md) · [LoCoMo](docs/reports/locomo-zh.md) · [全部报告](docs/reports/README.md) · [效果和局限](docs/eval.md)
 
@@ -169,6 +175,12 @@ console.log(entry.later[0].thought)
 - **数据归属**　核心库默认本机明文存储，建议单写者。使用云端模型时，客户端可能把检索结果发给模型服务商。
 - **封存与删除**　封存可逆。全量读取需要显式传入 `{ includeSealed: true, reason: '用途' }`。数据以 JSONL 为准，存在 SQLite 库且封存历史分叉时会拒绝读取。永久擦除是单独的操作。
 - **相似旧事**　字面检索可能混淆人物、计划和已经发生的事。可加[本机模型核对](docs/local-recall-zh.md)。[常见问题](docs/pitfalls.md) · [规模上限](docs/limits.md)
+
+## 开发进程与开放问题
+
+我们正在证明什么、证到了哪一步、哪些问题还没人做，都公开在 [ROADMAP](ROADMAP.md)。负结果也写在里面。想接哪一条，到对应的 issue 里留言就可以开始。第一次参与，可以从 [good first issue](https://github.com/firefly1office/whale-memory/labels/good%20first%20issue) 开始。
+
+现在开放的：中文口语问句召回 · 中文端到端对照 · 时间真实的中文评测集 · 该拒答的题 · 十万条以上的可重建索引 · 书桌跨日续作 · 从模型内部看「记忆推动选择」
 
 ## 深入了解
 

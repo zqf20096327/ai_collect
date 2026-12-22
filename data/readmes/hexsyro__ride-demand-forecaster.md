@@ -27,6 +27,31 @@ This project uses a bike-share demand dataset (timestamp, weather conditions, te
 
 ---
 
+## 🤖 Models
+
+The same model, `RandomForestRegressor(n_estimators=250, random_state=42)`, is trained on each data stage with an 80/20 random split. `src/train_test.py` saves all four to `models/`.
+
+| Stage | Saved file | Input data | Test RMSE |
+|---|---|---|---:|
+| Raw | `Raw_model.joblib` | Raw table without `timestamp` and `cnt` | 952.45 |
+| Encoded | `Encoded_model.joblib` | Hour added, categories one-hot encoded | 250.20 |
+| Scaled | `Scaled_model.joblib` | Encoded data, numeric columns scaled | 249.96 |
+| Fully engineered (best) | `Fully_engineered_model.joblib` | Datetime, interaction and polynomial features | 221.47 |
+
+### 🤗 Pretrained Model
+
+The best model is on Hugging Face: [hexsyro/ride-demand-model](https://huggingface.co/hexsyro/ride-demand-model)
+
+```python
+import joblib
+from huggingface_hub import hf_hub_download
+
+path = hf_hub_download("hexsyro/ride-demand-model", "Fully_engineered_model.joblib")
+model = joblib.load(path)
+```
+
+Inputs must have the same engineered columns, in the same order, as the training data. Only load `.joblib` files you trust, because they can run code.
+
 ## 📁 Repository Structure
 
 ```

@@ -5,7 +5,7 @@
 **Your AI Research Co-Pilot for Smarter Investment Decisions**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg?logo=python)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-yellow.svg)](LICENSE)
 [![AI Agent](https://img.shields.io/badge/AI_Agent-Claude%20Code%20Compatible-blueviolet?logo=cursor)](https://github.com/features/preview/copilot-workspace)
 [![GitHub issues](https://img.shields.io/github/issues/investagent/investagent)](https://github.com/investagent/investagent/issues)
 [![GitHub stars](https://img.shields.io/github/stars/investagent/investagent?style=social)](https://github.com/investagent/investagent/stargazers)
@@ -17,7 +17,7 @@
 
 ## 🌟 Overview
 
-**InvestAgent** is an open-source, AI-powered investment research agent that consolidates five proven research methodologies into a single, automated workflow. It is built for individual investors, quant enthusiasts, and finance professionals who want *systematic, data-driven research* without the overhead of running a full research team.
+**InvestAgent** is an source-available, AI-powered investment research agent that consolidates five proven research methodologies into a single, automated workflow. It is built for individual investors, quant enthusiasts, and finance professionals who want *systematic, data-driven research* without the overhead of running a full research team.
 
 ### What It Does
 
@@ -149,7 +149,7 @@ investagent/
 │                                         #   (loaded by Claude Code / Cursor)
 ├── README.md                             # ← This document (EN)
 ├── README_CN.md                          # ← Chinese version
-├── LICENSE                               # ← MIT
+├── LICENSE                               # ← MITNC-1.0
 ├── .gitmodules                           # ← 5 framework submodules
 ├── .gitignore                            # ← Standard Python + project ignores
 │
@@ -276,7 +276,7 @@ If you find this project useful, a ⭐ on GitHub is the easiest way to say thank
 
 ## 📄 License
 
-**MIT License** — You are free to use, modify, and distribute this project for any purpose (including commercial), provided you include the license and disclaimer. See [LICENSE](LICENSE) for the full text.
+**MITNC-1.0** — See [LICENSE](LICENSE) for the applicable scope, exclusions, and full terms. Third-party submodules retain their own licenses.
 
 ---
 
@@ -284,7 +284,7 @@ If you find this project useful, a ⭐ on GitHub is the easiest way to say thank
 
 **Made with 🧠 + ☕ in Shanghai**
 
-*An open-source investment research agent — because systematic thinking beats random opinions.*
+*An source-available investment research agent — because systematic thinking beats random opinions.*
 
 [![Top Language](https://img.shields.io/github/languages/top/investagent/investagent)](https://github.com/investagent/investagent)
 [![Repo size](https://img.shields.io/github/repo-size/investagent/investagent)](https://github.com/investagent/investagent)

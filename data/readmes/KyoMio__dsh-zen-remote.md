@@ -24,9 +24,17 @@
 <img src="https://img.shields.io/badge/PWA-Web%20Push-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA + Web Push">
 </p>
 
-<p align="center"><a href="https://zen-remote.com/en">Website</a> · <a href="https://zen-remote.com/en/docs/quickstart">Quickstart Docs</a> · <a href="https://zen-remote.com/en/docs/self-hosted-quickstart">Self-Hosted Guide</a> · <a href="README.zh-CN.md">中文文档</a></p>
+<p align="center"><a href="https://zen-remote.com/en">Website</a> · <a href="https://zen-remote.com/en/docs/quickstart">Quickstart Docs</a> · <a href="https://zen-remote.com/en/docs/self-hosted-quickstart">Self-Hosted Guide</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="README.zh-CN.md">中文文档</a></p>
 
 **What is dsh-zen-remote?** `dsh-zen-remote` is an open-source DeepSeek Harness (DSH) plugin for mobile remote control and multi-machine end-to-end encrypted interconnection. Phone remote control opens a scan-to-open PWA on iOS Safari or Android Chrome with no app install and no public IP, and delivers end-to-end encrypted lock-screen Web Push notifications. Multi-machine interconnection links computers into an end-to-end encrypted virtual mesh. One desktop sidebar mounts remote workspaces alongside local ones, and Plugin Bridge syncs plugin panels such as `dsh-better-sidebar` across machines. You can self-host the open-source relay gateway (`gateway-server/`) or use the official hosted gateway ([zen-remote.com](https://zen-remote.com/en)) for one-click OAuth sign-in, automatic multi-edge selection, and the hosted scan-to-open PWA. Standalone host and client pairing works without a gateway. Install via DSH Plugins (`dsh-zen-remote`) or `npx dsh-zen-remote setup`. MIT licensed.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/showcase/01-mobile-pwa-en-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/showcase/01-mobile-pwa-en-light.webp">
+    <img src="docs/images/showcase/01-mobile-pwa-en-light.webp" alt="dsh-zen-remote standalone mobile PWA connected to desktop DeepSeek Harness workspaces" width="920">
+  </picture>
+</p>
 
 <p align="center">
   <picture>
@@ -63,11 +71,16 @@
 
 </details>
 
+<details>
+<summary>Raw Mobile UI Screenshots (390×844 viewport)</summary>
+
 | Mobile session list | Mobile session view | Session info card | Pairing page |
 | --- | --- | --- | --- |
 | ![Session list home](assets/home.png) | ![Session page](assets/session.png) | ![Session info card](assets/info.png) | ![Pairing page](assets/pairing.png) |
 
 > Mobile screenshots show a 390×844 viewport in the light theme; both light and dark themes are supported across the gateway console, mobile UI, and pairing page.
+
+</details>
 
 ---
 
@@ -83,6 +96,7 @@
 5. [Mobile PWA &amp; Lock-Screen Push](#5-mobile-pwa--lock-screen-push)
 6. [Advanced Settings &amp; Field Reference](#6-advanced-settings--field-reference)
 7. [Security Model, Version Tolerance &amp; Known Notes](#7-security-model-version-tolerance--known-notes)
+8. [Development &amp; Contributing](#development--contributing)
 
 ---
 
@@ -158,7 +172,7 @@ Add the dependency to the profile's `package.json` (`~/.dsh/profiles/desktop` fo
 // ~/.dsh/profiles/desktop/package.json
 {
   "dependencies": {
-    "dsh-zen-remote": "^3.1.5"        // for local development: "link:/path/to/dsh-zen-remote"
+    "dsh-zen-remote": "^3.1.6"        // for local development: "link:/path/to/dsh-zen-remote"
   },
   "dsh": {
     "profile": {
@@ -169,8 +183,9 @@ Add the dependency to the profile's `package.json` (`~/.dsh/profiles/desktop` fo
 ```
 
 ```sh
+cd /path/to/dsh-zen-remote && pnpm install && pnpm build
 cd ~/.dsh/profiles/desktop && pnpm install
-# For a link: checkout, also run `npm install --omit=dev` inside the repository so the gateway subprocess resolves `web-push`.
+# For a link: checkout, `pnpm install && pnpm build` builds `lib/` and installs `web-push` for the gateway subprocess.
 ```
 
 #### Upgrading &amp; Uninstall
@@ -193,6 +208,14 @@ Open **Plugins → `dsh-zen-remote`** in DSH. The **Remote Access &amp; Device P
 ### Mode A: Peer Node Virtual Mesh (`peer`, Recommended)
 
 Link multiple computers across LANs, home routers, and NATs into one bidirectional mesh — **zero public IPs on member computers** and **no per-machine pairing codes**, with Phone / Browser PWA and lock-screen push served cleanly through the connected gateway without configuring per-machine Host tunnels or port forwarding.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/showcase/05-scan-and-go-en-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/showcase/05-scan-and-go-en-light.webp">
+    <img src="docs/images/showcase/05-scan-and-go-en-light.webp" alt="Scan-to-open mobile PWA with direct-first and encrypted relay fallback without public IP setup" width="920">
+  </picture>
+</p>
 
 > [!TIP]
 > Don't want to maintain a server? Try the official gateway service -> [zen-remote.com](https://zen-remote.com/en) for one-click sign-in, automatic multi-edge selection, and scan-to-open phone PWA without a public IP. See the [5-step Quickstart](https://zen-remote.com/en/docs/quickstart).
@@ -299,6 +322,14 @@ Choose **Desktop Client (`client`)** on a secondary DSH computer (or run `dsh-ze
 
 ## 3. Cross-Device Usage, Official API Coverage &amp; Sidebar Compatibility
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/showcase/03-native-remote-workspaces-en-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/showcase/03-native-remote-workspaces-en-light.webp">
+    <img src="docs/images/showcase/03-native-remote-workspaces-en-light.webp" alt="Multiple remote workspaces mounted directly into the official DeepSeek Harness native sidebar" width="920">
+  </picture>
+</p>
+
 | | **Web App Device (Phone / Tablet / Browser)** | **Peer Node / Desktop Client (Another DSH Computer)** |
 | --- | --- | --- |
 | Visible sessions | **All** sessions on the host | **Only** sessions with remote access enabled on the serving machine (enforced server-side) |
@@ -353,6 +384,14 @@ Third-party DSH plugins whose session panels query their own backend routes on D
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/showcase/04-remote-workspace-plugins-en-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/showcase/04-remote-workspace-plugins-en-light.webp">
+    <img src="docs/images/showcase/04-remote-workspace-plugins-en-light.webp" alt="Local terminal, code editor, and Git panels working seamlessly on remote workspaces" width="920">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/arch-bridge-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/images/arch-bridge-light.png">
     <img src="docs/images/arch-bridge-light.png" alt="Plugin Bridge Protocol Request Flow" width="920">
@@ -377,6 +416,14 @@ See the full specification in [Plugin Bridge Guide](docs/plugin-bridge.md).
 ## 5. Mobile PWA &amp; Lock-Screen Push
 
 Both `peer` (gateway-backed) and `host` (standalone local `:3088`) provide the full mobile web experience and Web Push engine cleanly for their own topology:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/showcase/02-lockscreen-push-en-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/showcase/02-lockscreen-push-en-light.webp">
+    <img src="docs/images/showcase/02-lockscreen-push-en-light.webp" alt="System lock-screen Web Push notification opening tool approval inside mobile PWA" width="920">
+  </picture>
+</p>
 
 - **Mobile App Shell &amp; Instant Cached Reopen**: two-level page stack (session list home + session page with edge swipe-back and Android back-gesture support, a unified launch screen with an 800ms race non-blocking SWR launch and 12s slow-load retry state, cross-restart content-hash plugin/chunk caching, and an in-session *"New version available / Refresh"* banner). Includes auto-discovered plugin home chips, direct top-bar Settings button with a standalone Install Guide button on eligible mobile browsers, remote-first workspace pills &amp; pulsing dots, compact mobile composer with the model search sheet pinned above the soft keyboard, camera/file attachment uploads, and a session info card (6-tile stats with `tok/s` output speed, log export, rename, fork, archive, one-tap full-conversation PNG share image, and remote access switch). Opening the gateway home page in a mobile browser shows a 7-scenario *"Add to Home Screen"* guide (with in-app WebView escape preserving one-time links in WeChat, QQ, Feishu, DingTalk, Xiaohongshu, Douyin, and Weibo, copy-link, and *"Continue in browser"*).
 - **Scan-to-Open PWA via Gateway (`peer`, Official or Self-Hosted Wildcard Gateway)**: generate a one-time QR code or pre-authorized `?grant=` link from DSH or the gateway console's **Device Detail → Mobile access** card to open the PWA on your phone with zero per-machine public IPs, port forwarding, or per-desktop reverse proxies. Uses peer-to-peer direct connections first with encrypted relay fallback when direct access is unavailable or DSH itself listens over HTTPS, transfers your login automatically for long-term persistence when you open the iOS home-screen PWA within 7 days of adding it, and lets you toggle auto-approve vs desktop manual confirmation. If you want zero dependency on any external gateway for one computer, switch to standalone `host` mode.
@@ -477,11 +524,25 @@ In depth: [Public Access &amp; Relay Protocol](docs/remote-access.en.md) · [Int
   </a>
 </p>
 
+## Development &amp; Contributing
+
+Want to build from source, run the test suite, or contribute a fix? Pull requests target **`main`** by default — see [`CONTRIBUTING.md`](CONTRIBUTING.md) for full branch, issue, and PR guidelines.
+
+```sh
+pnpm install   # install dependencies (Node >= 24 for full test suite)
+pnpm build     # build lib/ (gitignored; built automatically on npm pack/publish)
+pnpm verify    # typecheck + build-artifact & comment guardrails
+pnpm test      # full test suite + doc-version check
+```
+
+If you also touch `gateway-server/`, run `pnpm --dir gateway-server install && pnpm --dir gateway-server verify && pnpm --dir gateway-server build && pnpm --dir gateway-server test`. For engineering invariants and module layout, see [`AGENTS.md`](AGENTS.md) and [`docs/codebase-map.md`](docs/codebase-map.md).
+
 ## Documentation Index
 
 | Document | Scope |
 | --- | --- |
 | [Official Website &amp; Online Docs](https://zen-remote.com/en) | Visual walkthroughs, [5-step Quickstart](https://zen-remote.com/en/docs/quickstart), [Direct Pairing &amp; Self-Hosted Guide](https://zen-remote.com/en/docs/self-hosted-quickstart), and articles |
+| [Contributing Guide](CONTRIBUTING.md) | Local development setup, PR workflow (`main`), issue/PR rules, and verification checklist |
 | [Public Access &amp; Relay Protocol](docs/remote-access.en.md) | Reverse proxy snippets, device roles &amp; pairing, relay methods, peer virtual networking, security boundaries |
 | [Interface Design](docs/interface.md) | Responsive breakpoints, settings &amp; wizard components, mobile safe-area system, compatible plugins |
 | [Plugin Bridge Guide](docs/plugin-bridge.md) | Bridge declaration API, WebSocket byte/JSON-frame tunneling, fail-closed `503` contract |

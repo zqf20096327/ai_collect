@@ -9,14 +9,14 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-3B82F6?style=flat-square)](LICENSE)
 
 
-**v2.9.0 is the current release — the harness release: model-aware task sizing by coder strength tier, a live dependency graph that makes deterministic decisions (blast radius, test selection, ranked repomap), atomic multi-file steps, and a fixed-fixture eval with prompt-byte accounting. On `main`, unreleased, the 3.0.0 surface work is landing for the 1 Jan 2027 launch: desktop Chat mode (beta) beside Agent mode, an optional Vibe Local endpoint that is offered, never silently added (Assembly works fully without it, free APIs first), and a local-first sync bundle (beta) for moving conversations between devices — on top of a harness now dogfood-proven on real tasks. The agent binary (`vibe-assembly-agent`, MCP-first) ships alongside the human desktop GUI and CLI under one shared version. Pure Rust, zero new dependencies. Computer Use remains dry-run only: no mouse or keyboard input injection exists yet. Draft notes: [`.ai/release-notes-v3.0.0.md`](.ai/release-notes-v3.0.0.md).**
+**v2.9.0 is the current release — the harness release: model-aware task sizing by coder strength tier, a live dependency graph that makes deterministic decisions (blast radius, test selection, ranked repomap), atomic multi-file steps, and a fixed-fixture eval with prompt-byte accounting. On `main`, unreleased, the 3.0.0 surface work is landing for the 1 Jan 2027 launch: desktop Chat mode (beta) beside Agent mode, an optional Vibe Local endpoint that is offered, never silently added (Assembly works fully without it, free APIs first), and a local-first sync bundle (beta) for moving conversations between devices — on top of a harness now dogfood-proven on real tasks. The agent binary (`vibe-assembly-agent`, MCP-first) ships alongside the human desktop GUI and CLI under one shared version. Pure Rust, zero new dependencies. Computer Use is dry-run by default; live OS input (ADR-200) runs only behind an explicit per-session enable plus an app allowlist, with the focused window proven before anything is injected (Windows driver compile-checked, live Windows trial pending; Linux X11 trial-verified on Xvfb; macOS/Wayland fail closed). Draft notes: [`.ai/release-notes-v3.0.0.md`](.ai/release-notes-v3.0.0.md).**
 
 Vibe Assembly lets small, focused agents build and maintain large software
 projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 1198 tests in the workspace (1196 passing locally; the 2
+**Current status:** 1400 tests in the workspace (1398 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -35,6 +35,24 @@ Use focused roles that communicate through regulated markdown state in `.ai/`,
 and execute every edit through a verifiable harness. Because each task starts
 fresh and tickets are small, the limit moves from "chat length" to "ticket
 size" - and tickets are small by design.
+
+**Subscription-token saving, honestly.** The expensive seat is the Boss
+(plan/review); bulk coding goes to cheap/free Router coders, so savings
+come from fewer, smaller Boss turns — not zero. Every run summary and
+slice receipt reports the measured Boss vs coder prompt/completion
+bytes separately. `vibe-assembly-agent runs savings --period 30`
+aggregates local run records (7/30/all days, no telemetry) into a
+savings meter whose saved figure is an *estimate* under a named
+baseline method (context-transfer proxy: direct-Boss baseline estimated
+as measured Boss bytes + measured coder bytes; tokens at bytes/4),
+never presented as measured usage; runs without recorded usage are
+excluded and counted. If a coder seat runs the exact Boss model,
+doctor and the summary warn that saving is minimal for that seat.
+Deterministic offline A/B (same task/workspace, Boss plan head + lean
+inventory vs direct-Boss task + full source contents, 8-file fixture):
+Boss prompt 2,550 B vs direct baseline 18,498 B measured bytes. That
+is a prompt-shape measurement on one fixture shape, not a claim about
+any real subscription bill.
 
 ### Execution modes
 
@@ -62,6 +80,7 @@ both desktop surfaces also expose a live context meter.
 | Judge | Deterministic anti-slop gate, independent of the coding model |
 | Chat | Answers questions without writing files |
 | Agent | Documentation and release notes, written from disk evidence |
+| Finder | Search-only location ranking when the graph cannot answer; verified `file:line` only (agent surface) |
 
 The live loop is:
 
@@ -112,11 +131,17 @@ build from source as above):
 | Platform | Desktop GUI | CLI | Agent (MCP) |
 |---|---|---|---|
 | Windows x64 | `vibe-assembly-windows-x64.exe` | `vibe-assembly-cli-windows-x64.exe` | `vibe-assembly-agent-windows-x64.exe` |
+| Windows ARM64 | coming soon | `vibe-assembly-cli-windows-arm64.exe` | `vibe-assembly-agent-windows-arm64.exe` |
 | Linux x86_64 | coming soon | `vibe-assembly-cli-linux-x64` | `vibe-assembly-agent-linux-x64` |
+| Linux aarch64 | coming soon | `vibe-assembly-cli-linux-arm64` | `vibe-assembly-agent-linux-arm64` |
 | macOS | coming soon | coming soon | coming soon |
 
 Honest labels: the GPUI desktop (including Chat mode, beta) and the Win32
-computer-use overlay are Windows-only today; Linux ships the headless CLI
+computer-use overlay are Windows x64-only today (the ARM64 desktop is
+coming soon, not shipped); the CLI and agent binary ship for Windows
+x64 + ARM64 and Linux x86_64 + aarch64, the ARM64 builds compiled and
+smoke-tested on native ARM CI runners (no owner ARM hardware test yet);
+Linux ships the headless CLI
 and agent binary (chat included via `chat list|show|handoff`); macOS has
 no signed/notarized assets yet, so source build only. Every release also
 carries a `vibe-assembly-v<version>-SHA256SUMS.txt` checksum file
@@ -291,10 +316,10 @@ are capped at 60 fps and idle state burns zero frames. Windows reduced-motion pr
 
 This phase is **visual-only**. It contains no `SendInput`, mouse synthesis, or
 keyboard synthesis. The Phase 3–4 protocol and safety foundation ships in
-the next section (dry-run only); live input injection and the Phase 5
-screenshot transcript stream are not implemented yet.
+the next section; live input injection (ADR-200) is described there. The
+Phase 5 screenshot transcript stream is not implemented yet.
 
-### Computer Use action protocol & safety core (Phases 3–4, dry-run only)
+### Computer Use action protocol, safety core & live input (Phases 3–4 + ADR-200)
 
 `va-harness::computer_use` implements the Computer Use action protocol and
 fail-closed safety policy from `DEEP_RESEARCH_COMPUTER_USE.md` as pure,
@@ -326,6 +351,41 @@ vibe-assembly computer-use policy --json
 # Validate + simulate a plan through the policy and the DryRunDriver
 vibe-assembly computer-use dry-run plan.json --json
 ```
+
+**Live input (ADR-200)** is real mouse/keyboard injection plus real
+screenshot capture, and it is off unless explicitly enabled for the
+session. The driver proves the actually-focused app/window first:
+unknown focus, a focused app that does not match the plan target, or
+an app outside the allowlist denies with zero execution; a
+password/payment target returns takeover with zero execution and zero
+screenshots. Focus is re-proven before every capture and every
+injected action (ADR-209): a mid-batch focus change to another app,
+an unknown window, or a sensitive surface stops further input, and a
+failed before-screenshot stops the mutating action instead of
+executing it without its receipt. While live,
+`.ai/computer_use_live.json` states `live` (then `stopped`) and the
+batch refuses to start if that indicator cannot be written;
+creating `.ai/computer_use_stop` halts between
+actions; every mutating action is receipted with before/after
+screenshot hashes in `.ai/computer_use_audit.jsonl` (typed text
+redacted). Coordinates are physical pixels validated against the real
+screen; scroll deltas are wheel notches.
+
+```bash
+# Real OS input, this session only, one allowlisted app
+vibe-assembly computer-use live plan.json --enable-live --allow-app Notepad --json
+```
+
+Platform honesty: the Windows driver (`SendInput` + GDI capture,
+primary monitor) is compile-checked for `x86_64-pc-windows-msvc`; its
+live trial on a Windows host is still pending and is not claimed
+verified. The Linux driver speaks X11/XTEST directly (zero new
+dependencies) and is trial-verified against a harmless Xvfb target
+(screenshot/click/type/keypress/scroll/move received by the target
+window). macOS and Wayland have no live driver and fail closed;
+dry-run remains available everywhere. The MCP surface mirrors this as
+`vibe_assembly_computer_use_live` (`enable_live: true` plus
+`allowed_apps` required).
 
 A plan is either a bare array of actions, or an object with `target`,
 `actions`, `approved`, `scale`, `bounds`, and optional `policy` overrides
@@ -394,10 +454,12 @@ Chat / Architect remains a hard read-only boundary.
 | `reset` | Reset volatile `.ai/` state to pristine template defaults |
 | `up` | Ensure Vibe Router + Vibe Local readiness, report authentication status, and discover LAN workers |
 | `repomap` | Print the token-budgeted, hash-anchored repository symbol map |
+| `graph` | Dependency graph: import/call edges, cycles, dead-code candidates, symbol path, `export-diagram` architecture spec from the workspace manifests (ADR-201, drift-guarded) |
+| `sync export\|import\|inspect` | Local-first sync bundle (beta): conversations, run metadata, workspace manifest in one checksummed file |
 | `diagnose` | Run compiler checks and pinpoint errors to block hashes |
 | `run` | Run the harness execution loop |
 | `prompt <text>` | Run one task in a chosen mode and print the result |
-| `chat` | Start an interactive read-only architect chat |
+| `chat` | Interactive read-only architect chat (beta); `chat list\|show\|handoff` inspect persisted conversations |
 | `tui` / `top` | Launch the terminal dashboard with mode, language, and model selectors |
 | `profile` | Display detected hardware capabilities and storage strategy |
 | `session` | Inspect or mutate the transactional session DAG |
@@ -549,8 +611,11 @@ Common environment variables:
 | `VIBE_ROUTER_MODELS_TIMEOUT_MS` | Timeout for the `GET /v1/models` catalogue fetch, whole milliseconds `100..=30000` (default `900`); raise it for a slow or non-local Router. `--models-timeout-ms` on `agent doctor` / `agent models` (and MCP `models_timeout_ms`) wins over it |
 | `VIBE_ROUTER_TOKEN` / `VIBE_ROUTER_BEARER` / `NINEROUTER_API_KEY` | Router bearer credentials (environment-first) |
 | `VIBE_ROUTER_API_KEY` / `VIBE_ROUTER_KEY` | Router API-key credentials (environment-first) |
-| `VIBE_MODE` / `VIBE_LANG` / `VIBE_MODEL` | Initial desktop selectors (CLI and TUI use flags) |
-| `VIBE_ASSEMBLY_PROFILE` | Force `auto`, `vps`, `portable`, or `workstation` |
+| `VIBE_MODE` / `VIBE_LANG` / `VIBE_MODEL` | Initial desktop selectors (CLI and TUI use flags); malformed or non-UTF8 values refuse at launch naming the variable |
+| `VIBE_WORKSPACE` | Desktop checkout root; when set it is the only checkout considered, never a silent fallthrough to the launch directory |
+| `VIBE_ASSEMBLY_PROFILE` | Force `auto`, `vps`, `portable`, or `workstation`; a malformed value is named in `profile` output (`profile_env_error`, exit 2), never silently auto |
+| `VIBE_ASSEMBLY_EDIT_FORMAT` | Edit-format opt-in `block`, `whole_file`, or `hashline`; a malformed value refuses the run/eval before any spend |
+| `VIBE_RUST_ANALYZER_TIMEOUT_MS` | rust-analyzer graph timeout `0..=600000` ms (`0` disables); a malformed value disables the attempt with the reason stated |
 
 Router endpoint variables resolve as one endpoint (ADR-057):
 `VIBE_ROUTER_URL` is the base, the component variables override
@@ -617,7 +682,10 @@ by doctor — not a live-ready claim.
   no node at all is informational, never an error). Only after accept do
   local/LAN models join the pool, `models`, `run --auto-combo`, and the
   desktop catalogue. `up` still probes both nodes and spawns
-  `vibe-local serve` from sibling release paths when offline.
+  `vibe-local serve` (likewise `vibe-router`) only from the install
+  directory beside the Assembly executable when offline — never from
+  the workspace, so a stranger checkout cannot plant a companion
+  binary for a probe command to execute.
 - The role map can target the accepted node: `"model": "local:<model-id>"`
   (fallbacks may mix Router and local candidates), validated against the
   node's live catalogue, priced $0, with the tier stated honestly from
@@ -634,8 +702,8 @@ by doctor — not a live-ready claim.
 
 | Variable | Purpose |
 |---|---|
-| `VIBE_LOCAL_HOST` / `VIBE_LOCAL_PORT` | Local node address (default `127.0.0.1:20129`) |
-| `VIBE_LOCAL_DISCOVERY_PORT` | LAN UDP discovery port (default `20131`) |
+| `VIBE_LOCAL_HOST` / `VIBE_LOCAL_PORT` | Local node address (default `127.0.0.1:20129`); a malformed value refuses naming the variable, never silently defaults (ADR-205) |
+| `VIBE_LOCAL_DISCOVERY_PORT` | LAN UDP discovery port (default `20131`); malformed refuses as above |
 | `VIBE_LOCAL_TOKEN` | Sent as `X-Vibe-Local-Token` and `Authorization: Bearer` |
 
 ## Assembly as an agent's tool
@@ -739,14 +807,19 @@ about them. The default is unchanged: boss stays a model unless you set
 it external.
 
 **Fallback chains.** Each role may list ordered `fallbacks` (up to 5).
-When the primary fails with a rate-limit / unreachable / 429-class error,
-the run tries the next model in the chain and emits a `fallback_used`
-event (role, failed model, reason, next model); only when the chain is
-exhausted does it fail closed. A fallback that succeeds is sticky for the
-rest of the run, and cost is tracked per model actually used. Fallbacks are
-validated against the Router pool exactly like primaries — an unknown model
-in the chain is rejected at set/validate time, never silently skipped at
-run time. Fallback never applies to `scope_denied`, `cost_exceeded`, or
+When the primary fails with a rate-limit / unreachable / 429-class error —
+or a per-model 4xx shape a live Router returns (model-not-found 404, a
+413 size/tokens-per-minute cap, a 403 relayed from one upstream provider) —
+the run tries the next model in the chain immediately and emits a
+`fallback_used` event (role, failed model, reason, next model); only when
+the chain is exhausted does it fail closed. Router auth failures, scope
+denials, and cost caps never fall back. A fallback that succeeds is sticky
+for the rest of the run, and cost is tracked per model actually used. At
+pre-flight a candidate this Router does not advertise is dropped from the
+effective chain (stated as a `fallback_used` event, never silently) when a
+later candidate is advertised, so one role map can prioritise a model that
+exists on one Router and not another; a role with no advertised candidate
+is still refused before spend, naming every unknown model. Fallback never applies to `scope_denied`, `cost_exceeded`, or
 validation errors. Transport retries and fallbacks together wait at most
 `limits.transport_retry_budget_ms` per step (default 180000, settable via
 `roles-set --transport-retry-budget-ms <10000..=600000>` or the MCP roles
@@ -804,6 +877,7 @@ vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancell
 vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
 vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
 vibe-assembly-agent runs diff run-9f2c41ab77     # bounded unified diff of what the run changed
+vibe-assembly-agent runs savings --period 30     # Boss/coder split + labelled savings estimate (7/30/all)
 vibe-assembly-agent doctor --probe               # prove each mapped (or, unmapped, assignment-resolved) model answers
 ```
 
@@ -832,8 +906,15 @@ fallback chain — while per-role `max_tokens`, a per-call timeout knob, and a
 budget downgrade at 80% of the cost cap bound the run. Past runs teach the
 next plan through a run-experience section in the Boss prompt.
 
-The same surface exists as MCP tools over stdio (`vibe-assembly-agent` with
-no args, or `vibe-assembly mcp`):
+The same surface exists as 27 MCP tools over stdio (`vibe-assembly-agent` with
+no args, or `vibe-assembly mcp`); `tools/list` is a slim catalog (schema shape with machine-readable
+`minimum`/`maximum`/`default` kept, prose descriptions stripped) and
+`vibe_assembly_tool_detail` loads any tool's full description on demand
+(ADR-166) instead of guessing argument semantics. A top-level argument
+given as `null` counts as omitted; a nested `null` (inside an object, map,
+or array argument) refuses with its exact path unless the schema states
+`nullable` (only the computer-use target's `domain`/`field_hint`), and an
+unknown argument refuses even when its value is `null`:
 `vibe_assembly_agent_roles` (get / validate / set), `vibe_assembly_router_models`,
 `vibe_assembly_recommend_models`, `vibe_assembly_run_task` (with
 `stream_events: true` it emits `notifications/message` lines as the run
@@ -850,7 +931,17 @@ the model/latency/prompt-bytes call record),
 `vibe_assembly_sync_import` (the sync bundle; import requires an
 explicit `confirm: true` and never overwrites),
 `vibe_assembly_graph_health` (dependency cycles and dead-code
-candidates — candidates only, never claimed dead), plus the fixed
+candidates — candidates only, never claimed dead),
+`vibe_assembly_list_blocks` / `vibe_assembly_patch_block` /
+`vibe_assembly_diagnose_blocks` (hash-anchored block inspection and
+patching), `vibe_assembly_judge_diff` (deterministic diff gate),
+`vibe_assembly_session_dag` (status / fork / rollback / compact),
+`vibe_assembly_tournament_step` (judged candidate patches),
+`vibe_assembly_propose_probe_compose` (propose-probe-compose step),
+`vibe_assembly_query_experience` (past-run experience lookup), and
+`vibe_assembly_computer_use_dry_run` (dry-run only, no OS input
+injection), `vibe_assembly_computer_use_live` (real OS input, only
+with `enable_live: true` plus an app allowlist), plus the fixed
 `vibe_assembly_auto_combo` (now allocates from the real pool — live Router
 models, else `.ai/model_combo.txt`, plus Vibe Local when the Router is
 offline — and reports `source` + `models_available`) and
@@ -901,16 +992,32 @@ compact digest (what happened, what failed, what is left open, models,
 cost, files — ~20 lines, derived from the record + event log, never
 invented). `runs summary <id>` returns it for the next run to read.
 
-**Doctor.** `vibe-assembly-agent doctor --json` pre-flights the workspace:
-workspace initialised, role map parses, caps set, depth sane, gate
-scope (`gate_scope`: which workspace members the canonical gate
-covers), gate toolchain (`gate_toolchain`: the gate tools resolve on
-the gate child's PATH and answer their version probe), Router
-reachable, Router assignment + observed readiness
-(`router_assignment`: assigned roles/classes, warning when a
-`ready` role has never been observed completing), models
-resolvable, Vibe Local reachable — each check
-`{name, status pass|warn|fail, detail, fix}`. Exit 0 unless any check fails.
+**Doctor.** `vibe-assembly-agent doctor --json` pre-flights the workspace
+with these checks, by exact `name`: `workspace_initialised`,
+`role_map_valid`, `caps_set`, `depth_sane`, `gate_scope` (which
+workspace members the canonical gate covers), `gate_toolchain` (the
+gate tools resolve on the gate child's PATH and answer their version
+probe), `router_reachable`, `router_assignment` (assigned
+roles/classes, warning when a `ready` role has never been observed
+completing), `models_resolvable`, `vibe_local_reachable`, and
+`local_models_resolvable` (when a local node is in play) — each check
+`{name, status pass|warn|fail, detail, fix}`. Exit 0 unless any check fails or a `--probe` completion proof fails.
+
+**`next_action` vocabulary.** Every agent surface names its next move
+the same way: a `next_action` value to switch on plus a
+`next_action_detail` naming the exact command, so no caller parses
+prose or guesses. The values per surface, derived from the code that
+produces them:
+
+| Surface | `next_action` values |
+| --- | --- |
+| run result, `runs` rows, `status`, run summary | `resume`, `resume_with_different_model`, `fix_task_then_resume`, `raise_budget_then_resume`, `inspect`, `none_complete` |
+| `doctor` | `init_workspace`, `fix_doctor_check`, `fix_doctor_probe`, `doctor_probe`, `run_task` |
+| `up` | `none_live`, `fix_router_endpoint`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
+| `runs` list | `run_task`, `list_runs`, `inspect_run` |
+| plan create/run/step/status/cancel | `run_plan`, `wait`, `submit_step`, `inspect`, `none` |
+| `init --json` | `doctor`, `inspect` |
+
 Every failure on the agent surface reports a structured error
 `{"error": {"code", "message", "fix", "suggestions", "alternatives"}}`,
 with did-you-mean suggestions for close model/role/run names.
@@ -927,7 +1034,13 @@ with did-you-mean suggestions for close model/role/run names.
   (`max_cost_micros`, default **1,000,000 µ$ = $1.00** — the owner's to tune;
   an explicit 0 still means no cap), and per-role cost caps in the role map.
   A cap trip stops the run with a `cost_exceeded` event naming the scope.
-  There is no token cap yet.
+  Per-call output is capped too: `max_tokens` 1..=131072 (default 16384;
+  a per-call value wins over the per-role value, which wins over the
+  default) and `call_timeout_ms`
+  10000..=600000 (default 180000) bound every model call; `max_steps`
+  1..=1000 (default 50) and `run_timeout_ms` 1000..=3600000 (default
+  900000) bound the run itself. Out-of-range values refuse fail-closed,
+  never clamp.
 - The depth guard (`VIBE_ASSEMBLY_DEPTH`, default max 1) refuses an
   Assembly run nested inside another Assembly run. It is a recursion
   tripwire, not a sandbox: run Assembly in its own container or VM if you
@@ -946,7 +1059,8 @@ with did-you-mean suggestions for close model/role/run names.
   only — `--router-token` / `--router-api-key` on the CLI,
   `router_token` / `router_api_key` over MCP — used for the run's model
   calls, never written to disk, logs, or the registry, never echoed back,
-  dropped at run end. Prefer env vars on shared machines: a CLI flag is
+  dropped at run end. A credential carrying whitespace or control
+  characters is refused whole, never sent mangled (ADR-204). Prefer env vars on shared machines: a CLI flag is
   visible in the process list. A keyless local Router needs no token.
 - A run streams events live (`--stream-jsonl` on the CLI,
   `stream_events: true` over MCP) and can be cancelled by id at the next
@@ -1001,7 +1115,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
 `va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **1198 tests (1196 passing locally; 2 pre-existing sandbox
+Current workspace: **1400 tests (1398 passing locally; 2 pre-existing sandbox
 UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
 Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock

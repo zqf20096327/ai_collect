@@ -4,7 +4,9 @@
   RouterOS management, diagnostics and evidence for your AI assistant.</p>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7C3AED.svg" /></a>
   <img alt="Bun runtime" src="https://img.shields.io/badge/runtime-Bun-06B6D4.svg" />
+  <a href="#test-coverage"><img alt="Unit test line coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmikrotik-mcp%2Fmikrotik-mcp%2Fcoverage-badge%2Funit-lines.json" /></a>
   <a href="https://mikrotik-mcp.usestrict.dev/docs"><img alt="Documentation" src="https://img.shields.io/badge/docs-field%20guide-1F2937.svg" /></a>
+  <a href="https://glama.ai/mcp/servers/mikrotik-mcp/mikrotik-mcp"><img alt="MikroTik MCP on Glama" src="https://img.shields.io/badge/Glama-MCP%20listing-7C3AED.svg" /></a>
 </div>
 
 **MikroTik MCP** connects Claude, Codex and other MCP clients to one or more MikroTik routers. Inspect the network, investigate a connection, preview changes and verify the result. The server runs on **Bun** and uses SSH by default; no agent is required on the router.
@@ -12,6 +14,42 @@
 **[Documentation website →](https://mikrotik-mcp.usestrict.dev/docs)** · [Getting started](https://mikrotik-mcp.usestrict.dev/docs/guides/getting-started) · [AI installation prompt](https://mikrotik-mcp.usestrict.dev/docs/guides/installation-assistant) · [Tool reference](https://mikrotik-mcp.usestrict.dev/docs/reference) · [Central Proxy Portal](https://mikrotik-mcp.usestrict.dev/docs/guides/proxy-portal)
 
 ## Get connected
+
+### Install the plugin
+
+Install [Bun](https://bun.sh) and make sure your client can find `bun` on its `PATH`. The plugin runs `@usex/mikrotik-mcp@latest` with `bun x` and starts the local dashboard automatically.
+
+**Codex**
+
+```sh
+codex plugin marketplace add mikrotik-mcp/mikrotik-mcp
+codex plugin add mikrotik-mcp@mikrotik-mcp
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add mikrotik-mcp/mikrotik-mcp
+claude plugin install mikrotik-mcp@mikrotik-mcp
+```
+
+**Gemini CLI**
+
+```sh
+gemini extensions install https://github.com/mikrotik-mcp/mikrotik-mcp
+```
+
+**Antigravity CLI**
+
+```sh
+agy plugin install https://github.com/mikrotik-mcp/mikrotik-mcp
+```
+
+**Cursor** — From a checkout, link [the plugin folder](plugins/mikrotik-mcp) to `~/.cursor/plugins/local/mikrotik-mcp` and restart Cursor. For the server alone, [add to Cursor](https://cursor.com/en/install-mcp?name=mikrotik&config=eyJjb21tYW5kIjoiYnVuIiwic3RhcnR1cF90aW1lb3V0X3NlYyI6MzAwLCJhcmdzIjpbIngiLCItLWJ1biIsIi0tcGFja2FnZSIsIkB1c2V4L21pa3JvdGlrLW1jcEBsYXRlc3QiLCJtaWtyb3Rpay1tY3AiLCJzZXJ2ZSIsIi0tdHJhbnNwb3J0Iiwic3RkaW8iLCItLXBsdWdpbiIsIi0tZGFzaGJvYXJkIiwiLS1kYXNoYm9hcmQtaG9zdCIsIjEyNy4wLjAuMSJdLCJlbnZfdmFycyI6WyJNSUtST1RJS19DT05GSUdfRklMRSIsIk1JS1JPVElLX0RBU0hCT0FSRF9fUE9SVCJdLCJlbnYiOnsiQlVOX09QVElPTlMiOiItLW5vLWVudi1maWxlIn19).
+
+Open a new chat and ask **“Show my MikroTik dashboard link.”** Open the returned address (normally [127.0.0.1:9090](http://127.0.0.1:9090)), then choose **Devices → Add device**. Enter credentials only in the dashboard. The plugin saves your settings in `~/.mikrotik-mcp/plugin.json`. See [client setup](docs/content/docs/guides/connecting-clients.md#install-the-plugin) to reuse an existing configuration.
+
+### Configure an MCP client manually
 
 Install [Bun](https://bun.sh) (the project pins its tested version in `package.json`), then:
 
@@ -81,6 +119,12 @@ Read the [official documentation](https://mikrotik-mcp.usestrict.dev/docs) for i
 | [Portal Atlas](https://mikrotik-mcp.usestrict.dev/docs/guides/proxy-portal)     | [Architecture](https://mikrotik-mcp.usestrict.dev/docs/guides/architecture)                       |
 
 Only manage routers you are authorized to control. Use scoped credentials, review write operations and keep recoverable backups. Safe Mode and multi-device rollback have practical limits; they do not replace verification.
+
+## Test coverage
+
+The badge shows the percentage of executable lines in `src/` covered by Vitest on `master`. The [CI run summary](https://github.com/mikrotik-mcp/mikrotik-mcp/actions/workflows/ci.yml?query=branch%3Amaster) also shows how many additional lines the Bun integration tests cover. Download the **test-coverage** artifact for the per-file HTML report and LCOV data.
+
+Run `bun run test:coverage:report` locally and open `coverage/index.html` for unit coverage or `coverage/summary.md` for both suites. See [coverage scope and thresholds](.github/maintainers/development.md#coverage-reports).
 
 ## License
 

@@ -1,10 +1,34 @@
 # Unswitch
 
-An open-source, minimalistic, local-first experimental personal assistant designed to run on your own computer, be easy to install and use out of the box. Unswitch believes that privacy and security should be built into the tool, easy to manage and open source so it is verifiable.
+Unswitch is an experimental, open-source, local-first personal assistant. It runs on your computer with your choice of an offline model or a cloud provider. It can turn the notes, emails and calendar events you choose into a meeting brief. You decide what it can read and which actions need your approval.
 
-Unswitch connects to your choice of local offline models or cloud AI providers, integrates with everyday apps (Gmail, Outlook, Calendar, Drive, OneDrive, Slack, Notion, iCloud, Proton Mail, Yahoo Mail, and custom MCP servers), remembers context across chats and supports local voice transcription. You control which actions need approval. You can also pair your phone and other devices using Tailscale.
+[See a meeting demo](https://www.unswitch.com/?demo=meeting&utm_source=github&utm_medium=referral&utm_campaign=readme) · [Install](https://www.unswitch.com/?utm_source=github&utm_medium=referral&utm_campaign=readme#download) · [Get started](#quickstart) · [Watch demos](https://www.unswitch.com/) · [Security model](SECURITY.md)
 
-Learn more and see demos at www.unswitch.com
+> **Fictional example · 2 PM roadmap review**
+>
+> QA proposes moving the beta from March 2 to March 9. The audit is done. Launch is still planned for April 2.
+>
+> **Decision for today** · Can we agree on March 9? Who owns the launch checklist?
+
+**Fictional concert example** · The screenshots illustrate a sales forecast and a simulated approval request.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="packaging/readme/phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="packaging/readme/phone-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="packaging/readme/desktop-dark.webp">
+  <img src="packaging/readme/desktop-light.webp" alt="Unswitch chat compares eight weeks of concert ticket sales in a line chart and estimates how many tickets per day would fill the venue.">
+</picture>
+
+In this example, **Today** flags a noon deadline and links to the concert checklist in **Notes**. Pair your phone through Tailscale to review the seating request before Unswitch sends it.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="packaging/readme/review-dark.webp">
+  <source media="(max-width: 600px)" srcset="packaging/readme/review-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="packaging/readme/mobile-dark.webp">
+  <img src="packaging/readme/mobile-light.webp" alt="Unswitch asks for approval to email Maya about reserving 300 chairs. You can send the draft, decline, or ask for changes.">
+</picture>
+
+Unswitch connects to Gmail, Outlook, Calendar, Drive, OneDrive, Slack, Notion, iCloud, Proton Mail, Yahoo Mail, and custom MCP servers. It remembers context across chats and supports local voice transcription.
 
 ## Key Capabilities & Privacy Principles
 
@@ -13,7 +37,7 @@ Learn more and see demos at www.unswitch.com
 - **Integrated notes:** Connect your Obsidian, Notion or let Unswitch manage your notes directly, all without leaving the app. Allow your agent to update your to-do lists, notes and anything else that is relevant to you.
 - **Computer Use and Fast-Forward.** Demonstrate a task, review the captured context and edit the prompt before asking Unswitch to operate an app.
 - **[Live Desktop](docs/memory-and-voice.md#live-desktop) (experimental, macOS and Windows).** This separate feature is off by default. When you start a session on your computer, Google Gemini receives microphone audio, images and text from the apps or windows you select. You can separately allow sending, deleting, paying or posting for that session. Unidentified controls stay manual. Review delegated requests in the tab that started Live. A native indicator stays visible even outside the browser. Press **Esc** to stop.
-- **Cloud retention.** Unswitch requests Zero Data Retention routing and denies data collection for OpenRouter models. Connected services, including Composio and custom MCP servers, have their own policies. Check provider settings, logs and plan terms before sharing sensitive data.
+- **Cloud retention.** Unswitch requests Zero Data Retention routing and denies data collection for paid OpenRouter models. Optional live `:free` OpenRouter models are for testing only and do not guarantee Zero Data Retention. Connected services, including Composio and custom MCP servers, have their own policies. Check provider settings, logs and plan terms before sharing sensitive data.
 - **Human-in-the-loop approvals:** Sending emails or messages, sharing files, deleting items, modifying host folders, and sending sensitive context default to **Ask first** with inspectable review cards. Built-in web search uses DuckDuckGo (with Wikipedia fallback).
 - **Self explanatory:** Don't know how to do a thing? Ask Unswitch and let it guide you.
 - **Personalized memory:** Unswitch learns with you and keeps important things in mind, with your authorization and control. Remember personal preferences, or memories per project. It associates entities and maps them. For example, where do you keep your shopping lists, todo items, which email account you use for what, which projects are you working on, etc.
@@ -27,7 +51,7 @@ Learn more and see demos at www.unswitch.com
 
 ### Install, Update, and Uninstall (Recommended)
 
-Prebuilt installs and updates use public downloads. You don't need Git, the GitHub CLI, or a GitHub account. Copy the command for your platform from [Get started](https://www.unswitch.com/#start) or run one of the blocks below from a trusted copy of the released version of this README.
+Prebuilt installs and updates use public downloads. You don't need Git, the GitHub CLI, or a GitHub account. Copy the command for your platform from [Install](https://www.unswitch.com/#download) or run one of the blocks below from a trusted copy of the released version of this README.
 
 The commands check the installer against its pinned SHA-256 digest before running it. The installer checks the release signature with its embedded public key, then verifies each archive. If a check fails, stop and retry from a trusted copy of these instructions.
 
@@ -38,7 +62,7 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```sh
 (
   set -eu
-  tag=v0.1.14
+  tag=v0.1.17
   expected_sh=2324a7b817153dae01b7ab82fd2bddc795a93e5e435e9ed95c66f96efdc11d53
   dir=$(mktemp -d)
   trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
@@ -63,8 +87,8 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $tag = 'v0.1.14'
-  $expectedPs1 = '468b8a0d9cfec8346058d6ee490d92f9410691daed4504ca27b75bea947c759f'
+  $tag = 'v0.1.17'
+  $expectedPs1 = '00cee6fe7d0a7b681296a4ff01615250aa8db184d150fdad30ec16610075b4c7'
   $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
   try {
     Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.ps1" -OutFile $file
@@ -97,6 +121,16 @@ To install directly from a local clone on your machine:
 - **Launch:** Click the **Unswitch** app icon (`/Applications/Unswitch.app` or `~/Applications/Unswitch.app` on macOS, App Launcher on Linux, Start Menu / Desktop on Windows) or run `unswitch`.
 - **Update:** Run `unswitch update` (or re-run the install command).
 - **Uninstall:** Run `unswitch uninstall` to remove the app, CLI, runtime, and macOS Privacy & Security permissions while keeping your chats and settings — or `unswitch uninstall --purge-data` to confirm deletion of the encrypted profile and its internal backups. System key slots, separate backups and external files remain.
+
+### Prepare for your first meeting
+
+1. Open Unswitch on your computer. Save and confirm your recovery code. Follow the private pairing link if prompted.
+2. Choose a model. A local model needs a download. A cloud provider receives the prompt and context you share and may charge for usage.
+3. Paste your own agenda or notes into chat. No connected account is required. If you prefer to use a calendar, select the account and meeting and review the requested access.
+
+Try asking, “Using only the material I provided, what decisions do we need to make? Separate suggestions from facts. Flag conflicts and leave unconfirmed names, owners and dates open.”
+
+If you don't have material yet, explore the [fictional website demo](https://www.unswitch.com/?demo=meeting&utm_source=github&utm_medium=referral&utm_campaign=readme). It stays in the browser.
 
 ### Encryption and recovery
 
@@ -160,6 +194,7 @@ tests/          Automated unit and UI test suite (`npm test`)
 - [Security Policy & Model](SECURITY.md) — Privacy principles, process isolation, vault encryption, and reporting
 - [Architecture Overview](docs/architecture.md) — Processes, trust boundaries, tool gate, and storage
 - [Proposed Harness Roadmap](docs/harness-roadmap/README.md) — Six phases, feature priorities, requirements, and release criteria
+- [Unswitch Anywhere proposal](docs/unswitch-anywhere.md) — Universal shortcut, native menus, searchable clippings, browser tabs without extensions and screen capture
 - [Connecting Apps & Custom MCP](docs/connecting-apps.md) — OAuth, direct connections, shared folders, and schedules
 - [Memory, Voice Mode and Live Desktop](docs/memory-and-voice.md) — Local speech, memory and what the experimental screen-sharing mode sends to Google
 - [Extending & Customizing](docs/extending.md) — Rebranding, languages, skills, plugins, and providers

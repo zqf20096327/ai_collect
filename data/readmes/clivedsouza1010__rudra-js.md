@@ -22,7 +22,7 @@ On our benchmark the default mode makes fewer model calls than generating per sh
 
 There are some things rudra-js won't do. It won't learn from the behaviour of other shoppers or run A/B tests. It also won't report clicks or sales per block or give you a chat UI. You'll need to bring the products it can choose from. If you already use a recommender to pick those, you can keep its order in grids and carousels: see [bringing your own ranking](packages/core/README.md#bringing-your-own-ranking). In the core README you can also see how to [join clicks to a block](packages/core/README.md#joining-clicks-to-the-block) and [compare two setups](packages/core/README.md#comparing-two-setups) in your own stack.
 
-> **Status: `1.2.0`.** The public API follows semver. [VERSIONING.md](VERSIONING.md) says what that covers and what can still change in a minor.
+> **Status: `1.3.0`.** The public API follows semver. [VERSIONING.md](VERSIONING.md) says what that covers and what can still change in a minor.
 
 ## Getting started
 
@@ -70,7 +70,7 @@ In Next.js, just add `export default recommendations` at the bottom of the sampl
 New Next.js apps from `create-next-app` have Cache Components turned on. This will stop the build with "Next.js encountered the unstable value `Date.now()` while prerendering", since the sample and `generate` read the clock while the page renders. To fix it, you can create the app with `npx create-next-app@latest my-app --yes --no-cache-components`. You can also delete `cacheComponents: true` and `partialPrefetching: true` from `next.config.ts`. There's more in the
 [quick start](https://rudrajs.com/learn/quick-start#cache-components).
 
-To add a model, add [`@rudra-js/anthropic`](packages/anthropic) and pass it as the
+To add a model, add [`@rudra-js/anthropic`](packages/anthropic) or [`@rudra-js/openai`](packages/openai) and pass it as the
 `provider`. It will then do the wording and layout, but core still picks the products from your candidates on each request.
 
 You can also set `waitForModel: false` to have the page serve a fallback right away and have the model's result cached for later.
@@ -78,7 +78,7 @@ There's more on this in [Keeping the model off the page](packages/core#keeping-t
 
 Read [Running it in a regulated shop](packages/core#running-it-in-a-regulated-shop) first if you're going to be sending real shopper traffic.
 
-You don't have to use the Anthropic adapter at all. Any model can be put behind the small interface
+You don't have to use either adapter. Any model can be put behind the small interface
 described in [Any provider](packages/core#any-provider).
 
 Add [`@rudra-js/a2ui`](packages/a2ui) as well if your pages are built by an [A2UI](https://a2ui.org) agent.
@@ -90,6 +90,7 @@ Add [`@rudra-js/a2ui`](packages/a2ui) as well if your pages are built by an [A2U
 | [`@rudra-js/core`](packages/core)           | The schemas and logic that turn a tracking input into a spec you can render in your code. The spec is checked with `@rudra-js/attested`.                                        |
 | [`@rudra-js/react`](packages/react)         | Renders the spec with React, on the server or in the browser.                                                                                                                   |
 | [`@rudra-js/anthropic`](packages/anthropic) | Connector to the Anthropic API.                                                                                                                                                 |
+| [`@rudra-js/openai`](packages/openai)       | Connector to the OpenAI API and to other servers that speak its Chat Completions format.                                                                                        |
 | [`@rudra-js/attested`](packages/attested)   | checks the model output against the app facts.                                                                                                                                  |
 | [`@rudra-js/a2ui`](packages/a2ui)           | Puts the block in an [A2UI](https://a2ui.org) interface: an agent places it in React, or your server sends it to any other A2UI renderer. Your server still picks the products. |
 
