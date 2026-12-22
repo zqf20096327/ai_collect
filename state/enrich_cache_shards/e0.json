@@ -1,10 +1,10 @@
 {
  "Panniantong/Agent-Reach": {
   "commit_7d": 3,
-  "commit_90d": 166,
+  "commit_90d": 168,
   "rel_ver": "v1.6.2",
   "rel_pub": "2026-12-12",
-  "rel_days": 2,
+  "rel_days": 10,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "Shell": 3,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5204,6 +5204,25 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "kajisho5/video-production-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

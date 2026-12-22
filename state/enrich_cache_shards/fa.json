@@ -327,10 +327,10 @@
  },
  "google-deepmind/bsuite": {
   "commit_7d": 1,
-  "commit_90d": 4,
+  "commit_90d": 3,
   "rel_ver": "0.3.6",
   "rel_pub": "2026-05-08",
-  "rel_days": 188,
+  "rel_days": 228,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -346,10 +346,10 @@
    "BibTeX Style": 7,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5352,6 +5352,51 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "AlibabaResearch/SparkDiffusion": {
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 97,
+   "Shell": 3
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "commit": "20261222",
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "domrockt/dsv41-sm80-hostkv": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "Shell": 5,
+   "C++": 5,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

@@ -564,10 +564,10 @@
    "Python": 83,
    "Shell": 17
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6142,6 +6142,96 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "belos-street/stock-analytics-agent": {
+  "rel_ver": "v3.1.1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 86,
+   "HTML": 9,
+   "JavaScript": 4,
+   "Shell": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "foundation29org/Dx29_server_gpt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 100,
+   "Handlebars": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "dhsakilkhan503-a11y/coregold-usdt-vcc-can-frozen-or-closed-virtual-card-receive-refund": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "bartosl/aultrai": {
+  "rel_ver": "nightly",
+  "rel_pub": "2026-12-08",
+  "rel_days": 14,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 75,
+   "JavaScript": 7,
+   "PowerShell": 6,
+   "HTML": 5,
+   "Python": 3
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

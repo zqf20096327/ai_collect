@@ -141,7 +141,7 @@
  },
  "zjunlp/EasyEdit": {
   "commit_7d": 2,
-  "commit_90d": 16,
+  "commit_90d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -156,21 +156,21 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "GoogleCloudPlatform/asl-ml-immersion": {
-  "commit_7d": 18,
-  "commit_90d": 68,
+  "commit_7d": 3,
+  "commit_90d": 77,
   "rel_ver": "keras3",
   "rel_pub": "2026-01-14",
-  "rel_days": 335,
+  "rel_days": 342,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "HTML": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4912,8 +4912,8 @@
   }
  },
  "lmdk321321/GPT-Rankings": {
-  "commit_90d": 73,
-  "commit_7d": 22,
+  "commit_90d": 81,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4922,10 +4922,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
@@ -5331,6 +5331,32 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "CTroncoso11/opencode-plugin-cc": {
+  "rel_ver": "source-v3.3.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "TypeScript": 97,
+   "JavaScript": 3,
+   "Shell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

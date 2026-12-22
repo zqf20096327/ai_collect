@@ -106,11 +106,11 @@
   }
  },
  "Lightning-AI/pytorch-lightning": {
-  "commit_7d": 0,
-  "commit_90d": 81,
+  "commit_7d": 1,
+  "commit_90d": 80,
   "rel_ver": "2.6.6",
   "rel_pub": "2026-09-10",
-  "rel_days": 96,
+  "rel_days": 103,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -126,10 +126,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5603,6 +5603,72 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "microsoft/TwinX": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 53,
+   "JavaScript": 41,
+   "HTML": 3,
+   "CSS": 3
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "chenshi723/codnexture": {
+  "rel_ver": "v0.3.7",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "zenozgd4-ai/Universal-Model-Usage-Governor": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

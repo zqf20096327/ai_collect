@@ -1,10 +1,10 @@
 {
  "google/dopamine": {
-  "commit_7d": 9,
-  "commit_90d": 9,
+  "commit_7d": 1,
+  "commit_90d": 11,
   "rel_ver": "v2",
   "rel_pub": "2019-09-26",
-  "rel_days": 2603,
+  "rel_days": 2644,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -704,11 +704,11 @@
   }
  },
  "Mag1cFall/AIStudio2API": {
-  "commit_7d": 13,
-  "commit_90d": 205,
-  "rel_ver": "v0.4.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 4,
+  "commit_7d": 6,
+  "commit_90d": 196,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -724,10 +724,10 @@
    "JavaScript": 3,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261219",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1222,16 +1222,16 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261103",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261222",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261103"
+   "commit": "20261222"
   },
-  "commit_90d": 0,
-  "commit_7d": 0
+  "commit_90d": 10,
+  "commit_7d": 4
  },
  "damiansire/genai-fullstack-blueprint": {
   "rel_ver": null,

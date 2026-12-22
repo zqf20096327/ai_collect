@@ -86,12 +86,12 @@
   }
  },
  "LazyAGI/LazyLLM": {
-  "commit_90d": 54,
+  "commit_90d": 47,
   "commit_7d": 1,
-  "rel_ver": "v1.5.2a4",
-  "rel_pub": "2026-11-17",
-  "rel_days": 27,
-  "rel_n90": 11,
+  "rel_ver": "v1.6a0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -106,10 +106,10 @@
    "CMake": 0,
    "TeX": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -283,11 +283,11 @@
   }
  },
  "Edwardxlai/easyread": {
-  "commit_90d": 541,
-  "commit_7d": 12,
-  "rel_ver": "v1.5.2",
-  "rel_pub": "2026-12-04",
-  "rel_days": 8,
+  "commit_90d": 575,
+  "commit_7d": 9,
+  "rel_ver": "v1.5.3",
+  "rel_pub": "2026-12-12",
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -303,10 +303,10 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

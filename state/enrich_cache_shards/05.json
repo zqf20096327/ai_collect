@@ -245,7 +245,7 @@
   "commit_90d": 12,
   "rel_ver": "v14",
   "rel_pub": "2024-11-11",
-  "rel_days": 763,
+  "rel_days": 771,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -264,10 +264,10 @@
    "JavaScript": 2,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

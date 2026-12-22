@@ -149,11 +149,11 @@
   }
  },
  "ant-design/x": {
-  "commit_90d": 94,
-  "commit_7d": 17,
+  "commit_90d": 79,
+  "commit_7d": 11,
   "rel_ver": "2.10.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 47,
+  "rel_days": 54,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -169,10 +169,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -575,9 +575,9 @@
  "NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation": {
   "commit_90d": 4,
   "commit_7d": 2,
-  "rel_ver": "v5.1-0",
-  "rel_pub": "2026-11-18",
-  "rel_days": 1,
+  "rel_ver": "v5.2-0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 0,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -593,10 +593,10 @@
    "C": 2,
    "Shell": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5419,11 +5419,11 @@
    "PowerShell": 3,
    "Shell": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261222",
   "dim_ts": {
    "commit": "20261207",
    "release": "20261207",
-   "security": "20261122",
+   "security": "20261222",
    "contrib": "20261122",
    "lang": "20261122"
   }
@@ -6236,6 +6236,29 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "santoshyadavdev/askright": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "Astro": 5,
+   "CSS": 3,
+   "JavaScript": 1,
+   "MDX": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

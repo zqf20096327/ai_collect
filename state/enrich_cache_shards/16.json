@@ -162,11 +162,11 @@
   }
  },
  "rgthree/rgthree-comfy": {
-  "commit_7d": 5,
-  "commit_90d": 36,
+  "commit_7d": 8,
+  "commit_90d": 37,
   "rel_ver": "v.1.0.0",
   "rel_pub": "2023-09-12",
-  "rel_days": 1190,
+  "rel_days": 1197,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -182,10 +182,10 @@
    "CSS": 2,
    "SCSS": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -270,12 +270,12 @@
   }
  },
  "chengzuopeng/stock-sdk": {
-  "commit_7d": 4,
-  "commit_90d": 49,
-  "rel_ver": "v2.5.0",
-  "rel_pub": "2026-11-28",
-  "rel_days": 15,
-  "rel_n90": 4,
+  "commit_7d": 6,
+  "commit_90d": 55,
+  "rel_ver": "v2.5.1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -290,10 +290,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5379,6 +5379,50 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "CyberJoy1995/Wechat-Claude-bot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "chhayankjain/agentprobe-toolkit": {
+  "rel_ver": "v1.9.3",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Python": 89,
+   "TeX": 10,
+   "BibTeX Style": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

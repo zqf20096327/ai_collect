@@ -208,11 +208,11 @@
   }
  },
  "YanWenKun/ComfyUI-Docker": {
-  "commit_90d": 19,
-  "commit_7d": 1,
+  "commit_90d": 63,
+  "commit_7d": 45,
   "rel_ver": "v6.0",
   "rel_pub": "2025-10-15",
-  "rel_days": 423,
+  "rel_days": 433,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -225,10 +225,10 @@
    "Dockerfile": 52,
    "Shell": 48
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4699,8 +4699,8 @@
   }
  },
  "hehee9/CSAT-benchmark": {
-  "commit_90d": 209,
-  "commit_7d": 29,
+  "commit_90d": 65,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4714,10 +4714,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
@@ -5442,6 +5442,52 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "brunocampos01/allstate-claims-severity": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "jeremy-hang/MindDesk": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 0,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 88,
+   "CSS": 11,
+   "HTML": 1,
+   "JavaScript": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

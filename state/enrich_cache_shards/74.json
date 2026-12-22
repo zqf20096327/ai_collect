@@ -344,11 +344,11 @@
   }
  },
  "frgfm/torch-cam": {
-  "commit_90d": 78,
-  "commit_7d": 3,
+  "commit_90d": 74,
+  "commit_7d": 0,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-10-03",
-  "rel_days": 70,
+  "rel_days": 80,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -361,10 +361,10 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1588,11 +1588,11 @@
   }
  },
  "Zen4-bit/Proxima": {
-  "commit_90d": 7,
+  "commit_90d": 8,
   "commit_7d": 1,
   "rel_ver": "v5.5.0",
   "rel_pub": "2026-10-16",
-  "rel_days": 55,
+  "rel_days": 67,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1608,10 +1608,10 @@
    "CSS": 3,
    "NSIS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5623,6 +5623,81 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "ReallyFloppyPenguin/UltraDive": {
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "HTML": 6,
+   "CSS": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "JoseGalRe/opencode-plugin-antigravity-acp": {
+  "rel_ver": "v0.16.3",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "companion-lab/companion-desktop": {
+  "rel_ver": "v0.8.4",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 54,
+   "Rust": 36,
+   "CSS": 8,
+   "JavaScript": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

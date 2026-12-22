@@ -1,10 +1,10 @@
 {
  "ultralytics/yolov5": {
-  "commit_7d": 4,
-  "commit_90d": 39,
+  "commit_7d": 7,
+  "commit_90d": 45,
   "rel_ver": "v7.0",
   "rel_pub": "2022-11-22",
-  "rel_days": 1484,
+  "rel_days": 1491,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

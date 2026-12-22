@@ -1115,7 +1115,7 @@
  },
  "steveyeow/Feynman": {
   "commit_7d": 1,
-  "commit_90d": 1,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1130,10 +1130,10 @@
    "JavaScript": 12,
    "HTML": 6
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2040,9 +2040,9 @@
   }
  },
  "yuzhiqiang1993/antigravity-studio": {
-  "rel_ver": "v1.11.0",
-  "rel_pub": "2026-10-14",
-  "rel_days": 7,
+  "rel_ver": "v1.25.1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2052,13 +2052,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261021",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261222",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261222"
+  },
+  "commit_90d": 2151,
+  "commit_7d": 190
  },
  "eliranwong/agentmake": {
   "rel_ver": null,
@@ -5328,6 +5331,31 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Psycho051378/Pai_basalt_tray": {
+  "rel_ver": "v1.0.5",
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "C#": 98,
+   "Inno Setup": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

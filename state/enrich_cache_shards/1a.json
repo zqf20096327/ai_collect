@@ -167,11 +167,11 @@
   }
  },
  "cloudflare/vibesdk": {
-  "commit_90d": 163,
-  "commit_7d": 5,
+  "commit_90d": 5,
+  "commit_7d": 0,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-02-06",
-  "rel_days": 259,
+  "rel_days": 319,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -187,10 +187,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261023",
-   "release": "20261023",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -419,11 +419,11 @@
   }
  },
  "ongridio/ongrid": {
-  "commit_90d": 129,
-  "commit_7d": 2,
-  "rel_ver": "v0.22.5",
-  "rel_pub": "2026-11-30",
-  "rel_days": 15,
+  "commit_90d": 133,
+  "commit_7d": 7,
+  "rel_ver": "v0.23.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -439,10 +439,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5598,6 +5598,56 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "ProteusFR/Basalt-Studio": {
+  "rel_ver": "v1.0.8",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 83,
+   "CSS": 12,
+   "TypeScript": 3,
+   "NSIS": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "Alessmorelab/CareerFlow": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 78,
+   "TypeScript": 20,
+   "JavaScript": 2,
+   "Shell": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

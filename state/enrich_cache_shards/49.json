@@ -203,11 +203,11 @@
   }
  },
  "arxhr007/Aliens_eye": {
-  "commit_90d": 41,
-  "commit_7d": 1,
-  "rel_ver": "v2.12.0",
-  "rel_pub": "2026-11-19",
-  "rel_days": 26,
+  "commit_90d": 40,
+  "commit_7d": 4,
+  "rel_ver": "v2.13.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -220,10 +220,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -532,11 +532,11 @@
   }
  },
  "process-intelligence-solutions/pm4py": {
-  "commit_90d": 64,
-  "commit_7d": 1,
+  "commit_90d": 78,
+  "commit_7d": 8,
   "rel_ver": "2.7.22",
   "rel_pub": "2026-03-20",
-  "rel_days": 267,
+  "rel_days": 277,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -550,10 +550,10 @@
    "Jupyter Notebook": 32,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5730,11 +5730,11 @@
   }
  },
  "lattice-writer/lattice": {
-  "commit_90d": 1386,
-  "commit_7d": 240,
-  "rel_ver": "v0.19.1",
-  "rel_pub": "2026-11-20",
-  "rel_days": 2,
+  "commit_90d": 1799,
+  "commit_7d": 106,
+  "rel_ver": "v0.36.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5750,21 +5750,21 @@
    "CSS": 3,
    "Python": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
   }
  },
  "ealcobaca/pymfe": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 6,
+  "commit_7d": 0,
   "rel_ver": "0.4.4",
   "rel_pub": "2025-08-17",
-  "rel_days": 462,
+  "rel_days": 492,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5777,10 +5777,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
@@ -6762,6 +6762,23 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "snowjan1999/refusal-removal": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

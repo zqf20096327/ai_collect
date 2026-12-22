@@ -689,10 +689,12 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 1,
+  "sec_worst": "low",
+  "sec_last": "2026-11-01",
+  "sec_ids": [
+   "GHSA-w837-qgc3-r2w2(-,low)"
+  ],
   "contrib_n": 295,
   "lang": {
    "TypeScript": 90,
@@ -701,11 +703,11 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261222",
   "dim_ts": {
    "commit": "20261217",
    "release": "20261217",
-   "security": "20261018",
+   "security": "20261222",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -4254,18 +4256,18 @@
    "HTML": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261210",
+   "release": "20261222",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261210"
+   "commit": "20261222"
   },
-  "commit_90d": 34,
-  "commit_7d": 2,
+  "commit_90d": 35,
+  "commit_7d": 1,
   "rel_pub": "2026-11-01",
-  "rel_days": 39,
+  "rel_days": 51,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -5045,11 +5047,11 @@
   }
  },
  "mvanhorn/last30days-skill": {
-  "commit_90d": 544,
-  "commit_7d": 70,
-  "rel_ver": "v4.10.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 5,
+  "commit_90d": 637,
+  "commit_7d": 109,
+  "rel_ver": "v5.1.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5064,10 +5066,10 @@
    "Go": 2,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"

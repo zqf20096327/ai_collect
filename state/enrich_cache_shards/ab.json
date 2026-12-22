@@ -772,8 +772,8 @@
   }
  },
  "jax-ml/jax-llm-examples": {
-  "commit_90d": 3,
-  "commit_7d": 2,
+  "commit_90d": 7,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -785,10 +785,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

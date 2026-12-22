@@ -80,11 +80,11 @@
   }
  },
  "containers/ramalama": {
-  "commit_90d": 115,
+  "commit_90d": 89,
   "commit_7d": 0,
   "rel_ver": "v0.26.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 41,
+  "rel_days": 48,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -100,10 +100,10 @@
    "Dockerfile": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -871,12 +871,12 @@
   "rel_pre": false
  },
  "paulrobello/par_scrape": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v0.11.0",
-  "rel_pub": "2026-07-12",
-  "rel_days": 98,
-  "rel_n90": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v0.11.1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -888,10 +888,10 @@
    "Python": 98,
    "Makefile": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1081,11 +1081,11 @@
   }
  },
  "codefuturist/email-mcp": {
-  "commit_90d": 182,
+  "commit_90d": 176,
   "commit_7d": 0,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-10-10",
-  "rel_days": 38,
+  "rel_days": 73,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1099,10 +1099,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5527,6 +5527,33 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "robotgamedevelopers/nexus": {
+  "rel_ver": "v2.0.0-core.1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 59,
+   "Python": 12,
+   "TLA": 10,
+   "Go": 6,
+   "TypeScript": 6
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

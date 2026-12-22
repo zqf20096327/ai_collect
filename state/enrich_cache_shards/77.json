@@ -1,7 +1,7 @@
 {
  "anthropics/prompt-eng-interactive-tutorial": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -13,10 +13,10 @@
    "Jupyter Notebook": 98,
    "Python": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -53,12 +53,12 @@
   }
  },
  "apache/tvm": {
-  "commit_7d": 6,
-  "commit_90d": 335,
+  "commit_7d": 1,
+  "commit_90d": 286,
   "rel_ver": "v0.27.0.post1",
   "rel_pub": "2026-09-29",
-  "rel_days": 73,
-  "rel_n90": 4,
+  "rel_days": 84,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -73,10 +73,10 @@
    "Cuda": 1,
    "CMake": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1145,11 +1145,11 @@
   }
  },
  "taahamahdi/i18n-ai-translate": {
-  "commit_90d": 2,
-  "commit_7d": 2,
-  "rel_ver": "v5.3.0",
-  "rel_pub": "2026-08-26",
-  "rel_days": 88,
+  "commit_90d": 5,
+  "commit_7d": 0,
+  "rel_ver": "v5.4.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 29,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1162,10 +1162,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2923,7 +2923,7 @@
   }
  },
  "Clivern/Sloth": {
-  "commit_90d": 642,
+  "commit_90d": 696,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -2939,10 +2939,10 @@
    "JavaScript": 2,
    "Python": 2
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023"
@@ -5814,6 +5814,51 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "GenesysBrainLLD/brain_core": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "Python": 5,
+   "PLpgSQL": 2,
+   "Shell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "Akivian/AutoGKD": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 15,
+  "lang": {
+   "Kotlin": 91,
+   "TypeScript": 7,
+   "Java": 2,
+   "AIDL": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

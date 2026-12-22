@@ -1588,11 +1588,11 @@
  },
  "bgts-ai-org/bgts-context-engine": {
   "commit_7d": 0,
-  "commit_90d": 92,
+  "commit_90d": 46,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-02",
-  "rel_days": 17,
-  "rel_n90": 11,
+  "rel_days": 50,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1607,10 +1607,10 @@
    "PLpgSQL": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261021",
-   "release": "20261119",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020"

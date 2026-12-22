@@ -837,10 +837,10 @@
  "NVIDIA-ISAAC-ROS/isaac_ros_dnn_inference": {
   "commit_7d": 2,
   "commit_90d": 6,
-  "rel_ver": "v5.1-0",
-  "rel_pub": "2026-11-18",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_ver": "v5.2-0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 0,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -852,10 +852,10 @@
    "C++": 90,
    "CMake": 10
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1069,8 +1069,8 @@
   "commit_7d": 0
  },
  "pacocartones/free-llm-api-hub": {
-  "commit_7d": 243,
-  "commit_90d": 478,
+  "commit_7d": 0,
+  "commit_90d": 2552,
   "rel_ver": "v2.16.0",
   "rel_pub": "2026-12-11",
   "rel_days": 7,
@@ -1088,9 +1088,9 @@
    "JavaScript": 99,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261119",
+   "commit": "20261222",
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
@@ -2088,15 +2088,15 @@
    "HTML": 2,
    "Makefile": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261222",
   "dim_ts": {
    "release": "20261221",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261122"
+   "commit": "20261222"
   },
-  "commit_90d": 147,
+  "commit_90d": 177,
   "commit_7d": 7
  },
  "v-checha/mcpkit": {
@@ -5454,13 +5454,16 @@
    "C#": 0,
    "HTML": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261222",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261222"
+  },
+  "commit_90d": 2129,
+  "commit_7d": 163
  },
  "WindustH/wish-app": {
   "rel_ver": "v0.3.1",

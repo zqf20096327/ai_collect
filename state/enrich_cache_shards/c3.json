@@ -417,10 +417,10 @@
   }
  },
  "w8123/EnterpriseAgentFramework": {
-  "commit_90d": 51,
-  "commit_7d": 2,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 67,
+  "commit_7d": 17,
+  "rel_ver": "v0.1.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -433,14 +433,18 @@
    "JavaScript": 6,
    "SCSS": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
-  }
+  },
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "Stanford-Trinity/ARTEMIS": {
   "commit_90d": 0,
@@ -1396,7 +1400,7 @@
  "histeenn/VLESS-PO-GRIBI": {
   "rel_ver": "VPN",
   "rel_pub": "2026-06-10",
-  "rel_days": 165,
+  "rel_days": 195,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1408,16 +1412,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261222",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261122"
+   "commit": "20261222"
   },
-  "commit_90d": 364,
-  "commit_7d": 20
+  "commit_90d": 284,
+  "commit_7d": 23
  },
  "sangyuxiaowu/LLamaWorker": {
   "rel_ver": "v1.3.2",

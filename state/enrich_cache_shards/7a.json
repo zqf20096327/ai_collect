@@ -6090,5 +6090,35 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "Guyungy/damaihelper": {
+  "commit_90d": 4,
+  "commit_7d": 4,
+  "rel_ver": "ai-ticket-v1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "HTML": 54,
+   "Python": 29,
+   "JavaScript": 7,
+   "TypeScript": 7,
+   "CSS": 3
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "commit": "20261222",
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
  }
 }

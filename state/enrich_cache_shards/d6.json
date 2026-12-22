@@ -144,11 +144,11 @@
   }
  },
  "traceloop/openllmetry": {
-  "commit_7d": 26,
-  "commit_90d": 66,
+  "commit_7d": 19,
+  "commit_90d": 83,
   "rel_ver": "0.64.1",
   "rel_pub": "2026-12-14",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +161,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3491,9 +3491,9 @@
    "Python": 95,
    "Shell": 5
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261222",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",

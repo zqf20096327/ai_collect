@@ -5182,11 +5182,11 @@
   }
  },
  "AhmadHassan-BTed/Jantt": {
-  "commit_90d": 205,
-  "commit_7d": 23,
+  "commit_90d": 207,
+  "commit_7d": 4,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-02",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5202,10 +5202,10 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"
@@ -5872,6 +5872,33 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "imMamdouhaboammar/whatsapp-agent": {
+  "rel_ver": "v1.12.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "TypeScript": 95,
+   "CSS": 2,
+   "JavaScript": 2,
+   "Python": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

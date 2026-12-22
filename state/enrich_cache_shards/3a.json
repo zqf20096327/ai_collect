@@ -5310,5 +5310,53 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "benjaminharringtonrose/react-native-learnkit": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 57,
+   "Python": 25,
+   "TypeScript": 10,
+   "JavaScript": 7,
+   "Shell": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "ail-spec/ail": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 58,
+   "JavaScript": 30,
+   "HTML": 13
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
  }
 }

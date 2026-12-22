@@ -3212,9 +3212,9 @@
   }
  },
  "YOLOW92/pagesift": {
-  "rel_ver": "v1.6.2",
-  "rel_pub": "2026-11-21",
-  "rel_days": 1,
+  "rel_ver": "v1.8.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3230,9 +3230,9 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261222",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
@@ -3303,9 +3303,9 @@
    "HTML": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261222",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
@@ -5406,6 +5406,75 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Falke1-1/Falke-Code": {
+  "rel_ver": "v4.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "hunterkritik-byte/SENTINEL": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 76,
+   "TypeScript": 16,
+   "PLpgSQL": 3,
+   "HTML": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "youmeishiStore/blackwell-rtx50-p2p-unlock": {
+  "rel_ver": "nvidia-rs-k7.3.0-15-gb20x",
+  "rel_pub": "2026-12-17",
+  "rel_days": 5,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

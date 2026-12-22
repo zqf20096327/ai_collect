@@ -114,11 +114,11 @@
   }
  },
  "skrub-data/skrub": {
-  "commit_7d": 6,
-  "commit_90d": 128,
+  "commit_7d": 3,
+  "commit_90d": 117,
   "rel_ver": "0.12.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 18,
+  "rel_days": 28,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -134,10 +134,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -174,12 +174,12 @@
   }
  },
  "tensorflow/transform": {
-  "commit_7d": 0,
-  "commit_90d": 1,
-  "rel_ver": "v1.21.0",
-  "rel_pub": "2026-06-11",
-  "rel_days": 128,
-  "rel_n90": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
+  "rel_ver": "v1.22.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -190,10 +190,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -334,12 +334,12 @@
   }
  },
  "ParisNeo/lollms_hub": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v9.0.0",
-  "rel_pub": "2025-10-31",
-  "rel_days": 351,
-  "rel_n90": 0,
+  "commit_7d": 8,
+  "commit_90d": 8,
+  "rel_ver": "v9.0.3",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -354,10 +354,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1318,8 +1318,8 @@
   }
  },
  "LoganBooker/SesquiLSR": {
-  "commit_7d": 3,
-  "commit_90d": 4,
+  "commit_7d": 0,
+  "commit_90d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1330,10 +1330,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -369,12 +369,12 @@
   }
  },
  "test-zeus-ai/testzeus-hercules": {
-  "commit_7d": 11,
-  "commit_90d": 38,
-  "rel_ver": "2.2.0",
-  "rel_pub": "2026-12-12",
-  "rel_days": 3,
-  "rel_n90": 6,
+  "commit_7d": 10,
+  "commit_90d": 48,
+  "rel_ver": "2.3.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -389,10 +389,10 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

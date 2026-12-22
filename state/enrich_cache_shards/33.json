@@ -5689,11 +5689,11 @@
   }
  },
  "turboderp-org/exllamav3": {
-  "commit_90d": 898,
-  "commit_7d": 120,
-  "rel_ver": "v1.7.4",
-  "rel_pub": "2026-12-13",
-  "rel_days": 2,
+  "commit_90d": 940,
+  "commit_7d": 62,
+  "rel_ver": "v1.7.5",
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5708,10 +5708,10 @@
    "C++": 8,
    "C": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
@@ -5977,6 +5977,23 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "scjosevieira-glitch/uncensored-assistant": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

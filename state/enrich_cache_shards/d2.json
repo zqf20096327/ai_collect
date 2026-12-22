@@ -5293,8 +5293,8 @@
   }
  },
  "XinchengLabs/302api-developer-kit": {
-  "commit_90d": 11,
-  "commit_7d": 4,
+  "commit_90d": 13,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5306,10 +5306,10 @@
    "Python": 92,
    "JavaScript": 8
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
@@ -6210,6 +6210,31 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "adidotai/liarliar": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-11-19",
+  "rel_days": 33,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 85,
+   "Shell": 12,
+   "HTML": 3
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

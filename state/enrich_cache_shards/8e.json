@@ -165,7 +165,7 @@
   "commit_7d": 0,
   "rel_ver": "0.2.4",
   "rel_pub": "2024-12-03",
-  "rel_days": 735,
+  "rel_days": 749,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -180,10 +180,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

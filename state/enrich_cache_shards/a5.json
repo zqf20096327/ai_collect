@@ -141,11 +141,11 @@
   }
  },
  "atomicstrata/llm-wiki-compiler": {
-  "commit_90d": 129,
-  "commit_7d": 16,
+  "commit_90d": 117,
+  "commit_7d": 17,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +161,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5687,6 +5687,81 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "irtazahashmi/ironpet": {
+  "rel_ver": "v0.1.11",
+  "rel_pub": "2026-12-13",
+  "rel_days": 9,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Swift": 87,
+   "Rust": 10,
+   "Python": 1,
+   "TypeScript": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "QubridAI-Inc/qubrid-cookbook": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 60,
+   "JavaScript": 28,
+   "Shell": 12
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "sinhong2011/minikyu": {
+  "rel_ver": "v1.13.2",
+  "rel_pub": "2026-09-12",
+  "rel_days": 101,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 76,
+   "Rust": 21,
+   "JavaScript": 2,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

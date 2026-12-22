@@ -1452,8 +1452,8 @@
   }
  },
  "daccred/soroban-by-example": {
-  "commit_7d": 0,
-  "commit_90d": 7,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1467,10 +1467,10 @@
    "TypeScript": 11,
    "JavaScript": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1515,10 +1515,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -3601,9 +3601,9 @@
    "PLpgSQL": 1,
    "SCSS": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261222",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
@@ -6392,6 +6392,89 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "swcstudiospace/PumpDesk": {
+  "commit_90d": 1450,
+  "commit_7d": 33,
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 99,
+   "Shell": 1,
+   "Dockerfile": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "commit": "20261222",
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "KPST-LAB/Qml-engine": {
+  "rel_ver": "0.1.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 56,
+   "Cuda": 28,
+   "C": 10,
+   "Python": 3,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "fjlmcm/glimmer-apex": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 53,
+   "Cuda": 27,
+   "Metal": 12,
+   "Python": 5,
+   "Shell": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

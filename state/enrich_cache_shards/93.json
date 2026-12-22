@@ -3490,10 +3490,10 @@
   }
  },
  "poweruserz/OpenTokenUsage": {
-  "rel_ver": "v0.7.7",
-  "rel_pub": "2026-10-21",
-  "rel_days": 3,
-  "rel_n90": 8,
+  "rel_ver": "v0.9.3",
+  "rel_pub": "2026-11-26",
+  "rel_days": 26,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -3508,13 +3508,16 @@
    "CSS": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261024",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261024",
+   "release": "20261222",
    "security": "20261024",
    "contrib": "20261024",
-   "lang": "20261024"
-  }
+   "lang": "20261024",
+   "commit": "20261222"
+  },
+  "commit_90d": 404,
+  "commit_7d": 0
  },
  "termlnk/termlnk": {
   "rel_ver": "v0.4.1",
@@ -5544,12 +5547,12 @@
   }
  },
  "StanislavV01/pdfctx": {
-  "commit_90d": 109,
-  "commit_7d": 59,
-  "rel_ver": "v0.4.0",
-  "rel_pub": "2026-12-13",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "commit_90d": 111,
+  "commit_7d": 0,
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 8,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5564,10 +5567,10 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
@@ -5720,6 +5723,30 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "sys-dissect/meta-muse-sandbox-architecture": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 68,
+   "Python": 32
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

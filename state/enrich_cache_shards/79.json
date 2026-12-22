@@ -1383,16 +1383,16 @@
    "HTML": 2,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261222",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261122"
+   "commit": "20261222"
   },
-  "commit_90d": 1724,
-  "commit_7d": 157
+  "commit_90d": 2223,
+  "commit_7d": 210
  },
  "gml16/rl-medical": {
   "rel_ver": null,

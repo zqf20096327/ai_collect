@@ -4598,5 +4598,28 @@
    "contrib": "20261220",
    "lang": "20261220"
   }
+ },
+ "Moissanite-Labs/quant": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 86,
+   "Lean": 6,
+   "C": 4,
+   "Cuda": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
  }
 }

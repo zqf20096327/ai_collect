@@ -31,7 +31,7 @@
  },
  "openai/math": {
   "commit_7d": 4,
-  "commit_90d": 19,
+  "commit_90d": 21,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "C++": 0,
    "Mermaid": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4658,10 +4658,10 @@
   }
  },
  "CHSZLab/AgenticAlgorithmEngineering": {
-  "rel_ver": "v1.12",
-  "rel_pub": "2026-11-21",
-  "rel_days": 1,
-  "rel_n90": 6,
+  "rel_ver": "v1.17",
+  "rel_pub": "2026-12-13",
+  "rel_days": 9,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4673,9 +4673,9 @@
    "Python": 91,
    "TeX": 9
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122",
@@ -5610,6 +5610,29 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "GulshanArora7/kindly-app": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

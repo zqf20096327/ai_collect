@@ -455,11 +455,11 @@
   }
  },
  "zexadev/gemini-web2api-go": {
-  "commit_7d": 42,
-  "commit_90d": 243,
-  "rel_ver": "v4.35.0",
-  "rel_pub": "2026-12-15",
-  "rel_days": 0,
+  "commit_7d": 74,
+  "commit_90d": 278,
+  "rel_ver": "v4.37.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -473,10 +473,10 @@
    "HTML": 23,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261124",
    "contrib": "20261017",
    "lang": "20261017"
@@ -484,7 +484,7 @@
  },
  "anthropics/k12-teacher-skills": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -497,10 +497,10 @@
    "CSS": 6,
    "Shell": 2
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4695,12 +4695,12 @@
   }
  },
  "zenoyang-ai/nihaixia-knowledge-graph": {
-  "commit_90d": 5,
-  "commit_7d": 5,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-11-21",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "commit_90d": 17,
+  "commit_7d": 0,
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-11-24",
+  "rel_days": 28,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4712,10 +4712,10 @@
    "JavaScript": 71,
    "Python": 29
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
@@ -5608,6 +5608,87 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "Entrolution/echidna": {
+  "rel_ver": "v0.15.0",
+  "rel_pub": "2026-07-11",
+  "rel_days": 164,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Rust": 93,
+   "WGSL": 3,
+   "TLA": 3,
+   "Cuda": 2,
+   "Shell": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "Coffeiz/gugu-workspace": {
+  "rel_ver": "v2.0.0-beta.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 86,
+   "Vue": 12,
+   "CSS": 1,
+   "Python": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "hejuntt1014/hermes-desktop-lite": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 8,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 67,
+   "Dart": 25,
+   "C#": 5,
+   "PowerShell": 1,
+   "Python": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

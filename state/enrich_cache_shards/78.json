@@ -920,11 +920,11 @@
    "Python": 9,
    "Kotlin": 7
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
    "commit": "20261216",
    "release": "20261216",
-   "security": "20261017",
+   "security": "20261222",
    "contrib": "20261017",
    "lang": "20261017"
   }

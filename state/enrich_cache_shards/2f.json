@@ -1138,10 +1138,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1329,11 +1329,11 @@
    "C": 6,
    "PowerShell": 4
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261222",
   "dim_ts": {
    "commit": "20261019",
    "release": "20261019",
-   "security": "20261122",
+   "security": "20261222",
    "contrib": "20261019",
    "lang": "20261019"
   }
@@ -1459,16 +1459,16 @@
    "CSS": 4,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261222",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261122"
+   "commit": "20261222"
   },
-  "commit_90d": 594,
-  "commit_7d": 46
+  "commit_90d": 756,
+  "commit_7d": 103
  },
  "QuentinWach/image-ranker": {
   "rel_ver": "v1.0.1",
@@ -3271,18 +3271,18 @@
    "Swift": 3,
    "CSS": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "release": "20261215",
+   "release": "20261222",
    "security": "20261208",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261215"
+   "commit": "20261222"
   },
-  "commit_90d": 884,
-  "commit_7d": 52,
+  "commit_90d": 909,
+  "commit_7d": 25,
   "rel_pub": "2026-12-13",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false
  },
@@ -5166,11 +5166,11 @@
   }
  },
  "cookieY/Yearning": {
-  "commit_90d": 17,
-  "commit_7d": 2,
+  "commit_90d": 21,
+  "commit_7d": 4,
   "rel_ver": "v4.0.0-rc.7",
   "rel_pub": "2026-11-22",
-  "rel_days": 22,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -5186,10 +5186,10 @@
    "CSS": 1,
    "MDX": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
@@ -6027,6 +6027,63 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "pr1nceouanty/uncensored-llama": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "stefanwuthrich/red": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "FangZhangTNS/Qwen4-35B-A3B-Pruned-Abliterated-ZH-Writing-RP": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 9,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

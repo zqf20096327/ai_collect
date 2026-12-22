@@ -244,7 +244,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2025-02-05",
-  "rel_days": 678,
+  "rel_days": 685,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -256,10 +256,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6321,6 +6321,33 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "openasic-org/OpenNPU": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 53,
+   "SystemVerilog": 31,
+   "C": 13,
+   "Tcl": 1,
+   "C++": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

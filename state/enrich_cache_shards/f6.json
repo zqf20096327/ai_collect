@@ -426,11 +426,11 @@
   }
  },
  "blakeblackshear/frigate-hass-integration": {
-  "commit_7d": 8,
-  "commit_90d": 50,
+  "commit_7d": 1,
+  "commit_90d": 51,
   "rel_ver": "v5.16.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -444,10 +444,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

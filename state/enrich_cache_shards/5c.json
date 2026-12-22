@@ -362,7 +362,7 @@
  },
  "taishi-i/awesome-ChatGPT-repositories": {
   "commit_7d": 1,
-  "commit_90d": 89,
+  "commit_90d": 85,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -373,10 +373,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

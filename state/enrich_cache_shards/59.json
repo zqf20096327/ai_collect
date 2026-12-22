@@ -226,11 +226,11 @@
   }
  },
  "isair/jarvis": {
-  "commit_90d": 411,
-  "commit_7d": 0,
-  "rel_ver": "v2.9.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 33,
+  "commit_90d": 427,
+  "commit_7d": 17,
+  "rel_ver": "v2.10.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -246,10 +246,10 @@
    "HTML": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5717,6 +5717,29 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "foundation29org/Dx29_client_gpt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 58,
+   "HTML": 21,
+   "SCSS": 18,
+   "JavaScript": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

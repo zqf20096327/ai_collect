@@ -4857,8 +4857,8 @@
   }
  },
  "pollinations/pollinations": {
-  "commit_90d": 3016,
-  "commit_7d": 586,
+  "commit_90d": 3377,
+  "commit_7d": 511,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 21,
@@ -4882,10 +4882,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261222",
+   "release": "20261222",
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
