@@ -199,14 +199,22 @@ da skills --mcp
 To connect a coding agent directly to a local language model server:
 
 ```sh
-da serve qwen4-35b-a3b --configure-pi        # writes desert-ant provider to ~/.pi/agent/models.json
+# Pi coding agent (extension and skill package)
+pi install npm:@desert-ant-labs/pi-desertant
 pi --provider desert-ant --model qwen4-35b-a3b
 
-# Claude Code (Anthropic Messages API)
-ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_API_KEY=local claude
+# Or write the desert-ant provider directly to ~/.pi/agent/models.json
+da serve qwen4-35b-a3b --configure-pi
 
-# Codex, K2, or OpenAI SDK
-OPENAI_BASE_URL=http://127.0.0.1:8080/v1 OPENAI_API_KEY=local
+# Goose coding agent (writes desert-ant.json to Goose custom_providers)
+da serve qwen4-35b-a3b --configure-goose
+GOOSE_PROVIDER=desert-ant GOOSE_MODEL=qwen4-35b-a3b goose session
+
+# Claude Code (Anthropic Messages API)
+ANTHROPIC_BASE_URL=http://127.0.0.1:11437 ANTHROPIC_API_KEY=local claude
+
+# OpenAI-compatible SDKs (Chat Completions)
+OPENAI_BASE_URL=http://127.0.0.1:11437/v1 OPENAI_API_KEY=local
 ```
 
 `desertant skills claude` sets up Claude Code alone, and `--global` sets up the agent for all your projects. To have an agent install desertant and set itself up, paste this into it:
@@ -235,7 +243,7 @@ da run qwen3.5-4b "Return name and date as JSON" --json-schema schema.json
 
 `da chat` renders word-wrapped streaming Markdown in the terminal with aligned tables, border-free code blocks that copy cleanly, clickable links, a framed composer with live `/` command autocomplete and status bar, persistent input history, and `Ctrl-C` cancellation that stops only the current reply. Pass `--continue` to resume the last saved session, or run `/sessions` to pick one.
 
-Pass `--tools` (or run `/tools` inside chat) to let the local language model call Desert Ant specialist models on device during a conversation, such as transcribing a recording with Voz and redacting personal data with Redact in one turn. If you choose a working folder during `da init` (default `~/DesertAnt` on macOS and Linux, `%USERPROFILE%\DesertAnt` on Windows) or pass `--dir <folder>`, chat also gets strictly scoped tools inside that one folder (`workspace_list_files`, `workspace_read_file` with optional outline and line ranges, `workspace_search_files`, `workspace_edit_file`, and `workspace_write_file` with symlinks jailed and secret files such as `.env` and private keys blocked). Every edit and write saves an automatic backup snapshot on disk before changing a file, shows a line-numbered diff preview, and asks for approval (`y` once, `a` for that file for the session, `d` for the full diff, anything else declines). Lock headlines, paragraphs, or line ranges with `/lock` (or click a paragraph in Web Chat) so the model cannot edit them without stopping to ask you explicitly. Pass `--read-only` to disallow writes, or `--no-dir` to disable the saved folder for one session.
+Pass `--tools` (or run `/tools` inside chat) to let the local language model call Desert Ant specialist models on device during a conversation, such as transcribing a recording with Voz and redacting personal data with Redact in one turn. If you choose a working folder during `da init` (default `~/DesertAnt` on macOS and Linux, `%USERPROFILE%\DesertAnt` on Windows) or pass `--dir <folder>`, chat also gets strictly scoped tools inside that one folder (`workspace_list_files`, `workspace_read_file` with optional outline and line ranges, `workspace_search_files`, `workspace_edit_file`, `workspace_write_file`, `workspace_git`, and sandboxed `workspace_run` with symlinks jailed and secret files such as `.env` and private keys blocked). Every edit and write saves an automatic backup snapshot on disk before changing a file, shows a line-numbered diff preview, and asks for approval (`y` once, `a` for that file for the session, `p` to save a project rule, `d` for the full diff, anything else declines). Switch between **Ask**, **Plan** (read-only), and **Auto-edit** with `Shift+Tab` or `/mode`, mention files or Markdown sections with `@file` or `@file#Heading`, protect sensitive files or folders with `/protect`, and lock headlines, paragraphs, or line ranges with `/lock` (or click a paragraph in Web Chat) so the model cannot edit them without stopping to ask you explicitly. Pass `--read-only` to disallow writes, or `--no-dir` to disable the saved folder for one session.
 
 Pass `--web` (or run `/web` inside chat) to let the model search the web (`web_search`) and read public web pages (`web_fetch`). Free search works right away with no account via Tavily. Chat asks before every request: `y` allows it once, `a` allows web search or that site for the rest of the session, and anything else declines. With no terminal to ask on, such as when input is piped, every request is declined. Nothing sends cookies or runs JavaScript, and `web_fetch` refuses this machine and the local network, including redirects that point there.
 
@@ -256,7 +264,7 @@ da web logout         # disconnect and return to free search without an account
 
 Inside `da chat` you can also run `/web login`, `/web key`, `/web status`, and `/web logout`. In Web Chat, open **Settings** and click **Sign in with Tavily** (or expand **Use an API key instead**). See [docs/serve.md](docs/serve.md) for full details and safety rules.
 
-Inside chat, slash commands control the session without restarting: `/model`, `/edition [silver|standard]`, `/context [auto|32k|128k|1m|max|<n>]`, `/tools`, `/web`, `/dir [path|off]`, `/agents [init|edit]`, `/diff`, `/history [file]`, `/revert [id]`, `/restore <id>`, `/lock <file> <lines|heading>`, `/unlock <file> [lines|all]`, `/locks [file]`, `/file <path>`, `/code [lang]`, `/sessions`, `/copy [code]`, `/retry`, `/undo`, `/system`, `/temp`, `/max-tokens`, `/think`, `/bench`, `/save`, `/new`, and `/clear`.
+Inside chat, slash commands control the session without restarting: `/model`, `/edition [silver|standard]`, `/context [auto|32k|128k|1m|max|<n>]`, `/compact [focus]`, `/mode [ask|plan|auto-edit]`, `/plan`, `/skills [list|new|rm]`, `/proofread`, `/tighten`, `/outline`, `/summarize`, `/review`, `/explain`, `/tools`, `/web [on|off|always|ask|status|login|key|logout]`, `/auto-edit [on|off|save]`, `/allow [list|<pattern>|rm|clear]`, `/protect [list|<pattern>|rm|clear]`, `/dir [path|off]`, `/git [status|diff|log|branch]`, `/agents [init|edit]`, `/diff`, `/history [file]`, `/revert [id]`, `/restore <id>`, `/lock <file> <lines|heading>`, `/unlock <file> [lines|all]`, `/locks [file]`, `/cron`, `/file <path>`, `/code [lang]`, `/sessions`, `/rename <title>`, `/copy [code]`, `/retry`, `/undo`, `/system`, `/temp`, `/max-tokens`, `/think`, `/stats`, `/bench`, `/save`, `/new`, and `/clear`.
 
 ### Writing, targeted editing, locks, and `AGENTS.md`
 
@@ -264,7 +272,7 @@ When you connect a single working folder (`--dir <folder>` or saved during `da i
 
 - **Outline-first targeted edits:** `workspace_read_file` supports `outline: true` (Markdown headings with word counts and line ranges, or code declarations) and `offset`/`limit` line slices. `workspace_search_files` supports single-file `path` and surrounding `context` lines. `workspace_edit_file` applies exact or whitespace-normalized unique edits, line-range edits with optional content anchors, and atomic multi-hunk updates while verifying the file did not change on disk while you reviewed the diff.
 - **Automatic on-disk backups and restore:** Before any approved edit or direct save writes a byte, desertant stores immutable `.before` and `.after` snapshots outside your folder (so `git status` and Obsidian vaults stay clean). Snapshots survive restarts and browser reloads. Inspect them with `/history` or the Web Chat **History** tab, undo the latest change with `/revert`, or restore any older snapshot with `/restore <id>` (which backs up your current copy first).
-- **Protected line and paragraph locks:** Lock a headline, paragraph, Markdown section, or code block so an assistant cannot modify it without stopping to ask you explicitly. In Web Chat, hover any heading or paragraph in Markdown Preview and click the lock icon (or click / Shift+click line numbers in Source view). In `da chat`, run `/lock draft.md 1-5` or `/lock draft.md "Opening"`, or add inline markers (`<!-- da:lock --> ... <!-- da:unlock -->`, `// da:lock`, or `# da:lock`). Locks shift automatically when lines are added or removed above them, and edits touching locked lines always force explicit confirmation even if the file has a session grant.
+- **Protected passage locks:** Lock a headline, paragraph, Markdown section, or code block so an assistant cannot modify it without stopping to ask you explicitly. In Web Chat, hover any heading or paragraph in Markdown Preview and click the lock icon (or click / Shift+click line numbers in Source view). In `da chat`, run `/lock draft.md 1-5` or `/lock draft.md "Opening"`, or add inline markers (`<!-- da:lock --> ... <!-- da:unlock -->`, `// da:lock`, or `# da:lock`). Locks anchor to the verbatim text rather than fixed line numbers, so the model can freely write above or below a locked passage while edits touching the locked text always force explicit confirmation even with a session grant or Auto-edit on.
 - **Workspace `AGENTS.md` instructions:** Put an `AGENTS.md` file at the root of your working folder with your voice rules, audience, forbidden cliches, or project commands. `da chat`, `da run`, and `da serve` load it automatically into the system prompt on every turn. Create one from a starter template (Writing and voice, Notes and research, or Code project) with `/agents init` in chat or click `+ AGENTS.md` in Web Chat, and edit it inline at any time.
 
 For `diffusion-gemma-26b`, `da chat` and `da run` show a live multi-line denoising canvas on a terminal by default (pass `--no-live-canvas` to disable). Inside chat, tune diffusion settings live with `/preset fast|balanced|quality`, `/canvas 64|128|256`, `/entropy 0.10`, and `/steps 48`.
@@ -283,7 +291,7 @@ da serve qwen3.5-4b --no-ui
 da serve diffusion-gemma-26b
 ```
 
-The web chat makes zero external network requests by default. It supports streaming Markdown, tables, code copy buttons, drag-and-drop uploads for code, text, audio, video, and images (with native vision input on vision-capable models), live tok/s and TTFT readouts, live context window switching (`Auto`, `32K`, `128K`, `1M`, `Max`), first-load model warming progress in GB, DiffusionGemma live canvas streaming, per-tool toggles, an opt-in Web button for approval-gated web search (Tavily) and public page reading, `/` slash commands with live autocomplete (`/model`, `/edition`, `/new`, `/files`, `/agents`, `/folder`, `/web`, `/tools`, `/bench`, `/max-tokens`, `/temp`, `/settings`, `/theme`, `/help`), and automatic browser tab titles.
+The web chat makes zero external network requests by default. It supports streaming Markdown, tables, code copy buttons, drag-and-drop uploads for code, text, audio, video, and images (with native vision input on vision-capable models), live tok/s and TTFT readouts, live context window switching (`Auto`, `32K`, `128K`, `1M`, `Max`), first-load model warming progress in GB, DiffusionGemma live canvas streaming, per-tool toggles, composer **Mode** switching (`Ask` / `Plan` / `Auto-edit`, `Shift+Tab`), `@file` / `@file#Heading` mention autocomplete, unified **History** (`/sessions`) shared with `da chat --resume`, an opt-in Web button for approval-gated web search (Tavily) and public page reading, reusable writing and coding slash skills (with a custom skill creator in **Settings**), `/` slash commands with live autocomplete (`/model`, `/edition`, `/context`, `/compact`, `/mode`, `/skills`, `/sessions`, `/new`, `/files`, `/git`, `/cron`, `/agents`, `/folder`, `/web`, `/tools`, `/bench`, `/max-tokens`, `/temp`, `/settings`, `/theme`, `/help`), and automatic browser tab titles.
 
 When connected to a working folder, the resizable split-pane Document and Diff Canvas adds Markdown Preview (with YAML frontmatter, a Sections menu, and syntax-highlighted code blocks), direct inline editing, one-click paragraph locking, word-level diff review, durable snapshot History, and one-click `AGENTS.md` setup. The built-in Benchmark view compares local models across `pp512 / tg128`, Coding, Prose, and 4-Prompt presets, and Share / Record exports PNG cards or 1.0x real-time speed videos directly in the browser.
 
@@ -522,7 +530,7 @@ Under `--json` the result is an array with one entry per file. A file that fails
 
 ## Docs
 
-`da docs` prints the docs offline. The same docs are in the repo, indexed by `llms.txt`: [open-weight LLMs](docs/llm.md), [writing, targeted editing, locks, and AGENTS.md](docs/editing.md), [local server, Web Chat, and web browsing](docs/serve.md), [DiffusionGemma](docs/diffusion.md), [using desertant from an agent](docs/agents.md), the [JSON contracts](docs/json.md), [files and the cache](docs/files.md), [transcripts and captions](docs/voz.md), [speakers](docs/who.md), [photos and video](docs/eye.md), [clips](docs/clips.md), [flows](docs/flows.md), [pipelines](docs/pipelines.md), and [performance](docs/performance.md).
+`da docs` prints the docs offline. The same docs are in the repo, indexed by `llms.txt`: [open-weight LLMs](docs/llm.md), [writing, targeted editing, locks, and AGENTS.md](docs/editing.md), [local server, Web Chat, and web browsing](docs/serve.md), [chat transcripts and harness integration](docs/transcript.md), [scheduled local tasks](docs/cron.md), [file-integration spec and JSON schemas](docs/integration/README.md), [DiffusionGemma](docs/diffusion.md), [using desertant from an agent](docs/agents.md), the [JSON contracts](docs/json.md), [files and the cache](docs/files.md), [transcripts and captions](docs/voz.md), [speakers](docs/who.md), [photos and video](docs/eye.md), [clips](docs/clips.md), [flows](docs/flows.md), [pipelines](docs/pipelines.md), and [performance](docs/performance.md).
 
 ## License
 

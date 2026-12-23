@@ -12,7 +12,7 @@
 One Go binary. Any model. Four modes. Safety rules written in code, not in a prompt.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-C5F23A?labelColor=0E1014" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/version-0.1.1-C5F23A?labelColor=0E1014" alt="Version 0.1.1">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0E1014" alt="Windows, macOS and Linux">
   <a href="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml"><img src="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%2B-0E1014?logo=go&logoColor=white" alt="Go 1.26+"></a>
@@ -25,17 +25,26 @@ One Go binary. Any model. Four modes. Safety rules written in code, not in a pro
 <p align="center"><b>5 MB on Windows · 10 MB on macOS · 4 MB on Linux.</b> One Go binary, no Python or Electron runtime.<br>
 <a href="https://github.com/HosniBelfeki/actilo/releases/latest"><b>Download Actilo</b></a></p>
 
+<h3 align="center">See Actilo in 28 seconds</h3>
+
+https://github.com/user-attachments/assets/2da315ab-8879-476e-88b8-20f3a1ba329b
+
+<p align="center"><sub>Three receipts, one expense report, one approval before it sends. An illustrated example with sample data.</sub></p>
+
+<h3 align="center">A real session on Windows</h3>
+
 <p align="center">
   <img src="docs/media/actilo-demo.gif" width="860" alt="Actilo in 23 seconds: a real session on Windows where you ask for 18 percent of 2,450 and a 15 percent tip on 89 dollars, and Actilo opens Calculator and answers 441 and 13.35; then the four modes (Drive, Background, Guide, Dry run) and the main features: any model, a local voice, approval before risky steps, Windows, macOS and Linux, an MCP server and SDKs, private by default.">
   <br>
-  <sub>A real session on Windows (shortened), the four modes and what you get.</sub>
+  <sub>The session (shortened), the four modes and what you get.</sub>
 </p>
 
-<h3 align="center">Watch the 52-second demo</h3>
+<details>
+<summary><b>Watch the full session with sound (52 seconds)</b></summary>
 
 https://github.com/user-attachments/assets/a0566fb4-286e-46f7-91e4-3c19027297ef
 
-<p align="center"><sub>A real session on Windows 11: you ask out loud, Actilo works in the app and answers. Turn the sound on.</sub></p>
+</details>
 
 <h3 align="center">The pill and the Lens</h3>
 
@@ -164,7 +173,11 @@ Set it with `--mode`, `ACTILO_MODE`, the HUD switch, or `setPreferences({ mode }
 
 ## Voice
 
-Actilo can read its answers aloud with [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small text-to-speech model that runs on your CPU. Nothing leaves your machine.
+Actilo can read its answers aloud with [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small English text-to-speech model that runs on your CPU. Nothing you hear leaves your machine.
+
+**In the app:** open the pill's **More** menu and choose **Install local voice**. It is optional: a 73 MB download, made only when you ask, with every file checked against a fixed SHA-256. It needs no Docker, Python or account, and **Remove local voice** deletes it. Available on Windows x64, macOS and Linux.
+
+**With a speech server** (Docker, Windows on ARM, other voices or languages):
 
 ```bash
 docker compose --profile voice up -d tts      # speech server on 127.0.0.1:8880
@@ -177,7 +190,7 @@ Then set `ACTILO_TTS_URL=http://127.0.0.1:8880/v1` (already in `.env.example`) a
 | `hf://gradium/phonon-31m-en` (default) | Apache 2.0 | No account needed |
 | `hf://gradium/phonon-40m-en` | CC BY-NC 4.0, no commercial use | Gated: accept the terms on Hugging Face, set `HF_TOKEN` |
 
-Set `PHONON_MODEL` to switch. Any OpenAI-compatible speech server works the same way.
+Set `PHONON_MODEL` to switch. Any OpenAI-compatible speech server works the same way. While the local voice is installed, Actilo uses it instead of the server.
 
 **Microphone.** Without speech-to-text, the microphone sends audio to the planner model, which must accept audio (Gemini Live, for example). To talk to any model, point `ACTILO_STT_URL` at an OpenAI-compatible `/audio/transcriptions` server.
 

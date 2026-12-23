@@ -26,7 +26,7 @@
 <p align="center">
   <img alt="Status: early beta" src="https://img.shields.io/badge/status-early%20beta-d7a769?style=flat-square&labelColor=101d1b">
   <img alt="Platform: Windows, Linux and Docker" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20Linux%20%C2%B7%20Docker-9db59a?style=flat-square&labelColor=101d1b">
-  <img alt="Version: 0.2.2.1 beta" src="https://img.shields.io/badge/version-0.2.2.1%20beta-7e9fd9?style=flat-square&labelColor=101d1b">
+  <img alt="Version: 0.2.4 beta" src="https://img.shields.io/badge/version-0.2.4%20beta-7e9fd9?style=flat-square&labelColor=101d1b">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/github/license/benkilcoyne10-dev/tactwell?style=flat-square&labelColor=101d1b&color=9db59a"></a>
 </p>
 
@@ -37,15 +37,15 @@
 - **Runs your home.** Lights and plugs through Home Assistant, Philips Hue or TP-Link, or a built-in demo house to try first.
 - **Knows your numbers.** Import Apple Health, WHOOP or Garmin data and ask how you slept.
 
-## How it asks
+## What it does on its own, and what it asks first
 
 | | What | What happens |
 |---|---|---|
-| **Small things** | Reminders, tasks, lists, timers, notes, lights and plugs you've connected | It does it, then tells you. You can take it back. |
-| **Anything that goes out or opens up** | Sending mail, unlocking a door, opening the garage, new skills it writes, paid background work | It gets it ready, then waits for your yes. No schedule or automation can unlock or open. |
-| **Words from outside** | Emails, invites and web pages | It reads them as information, never as orders. |
+| **Small everyday things** | Reminders, tasks, lists, timers, notes, lights and plugs you've connected | It does these right away, then tells you. You can undo them. |
+| **Anything that sends something or opens a door** | Sending an email, unlocking a door, opening the garage, adding a skill it wrote for itself, work that costs money | It gets these ready, then waits for you to say yes. A timer or routine can never unlock a door or open the garage. |
+| **Emails, invites and web pages** | Anything it reads that someone else wrote | It reads them, but never takes orders from them. |
 
-[Every way in, and what guards it](SECURITY.md).
+[How it's protected, in detail](SECURITY.md).
 
 ## Three steps to start
 
@@ -55,12 +55,12 @@
 
 Windows 10 or 11, no administrator account. The [install guide](#install) covers warnings, updates, Linux and Docker.
 
-There's no Mac version yet. There's no phone app in a store: you open Tactwell in your phone's browser over your own private Tailscale link, and that hasn't been tried on a real phone yet.
+A Mac has a first version: one line in Terminal, on the [0.2.3 release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.3-beta.1). It's new, not signed, and hasn't been tried on a person's own Mac yet. There's no phone app in a store: you open Tactwell in your phone's browser over your own private Tailscale link, and that hasn't been tried on a real phone yet.
 
-**If you'd like to see this grow, [star the repo](https://github.com/benkilcoyne10-dev/tactwell).** It's one developer's project, and a star is how other people find it.
+**If you'd like to see this grow, [star the repo](https://github.com/benkilcoyne10-dev/tactwell#readme).** It's one developer's project, and a star is how other people find it.
 
 > [!IMPORTANT]
-> **The Tactwell 0.2.2.1 early beta is out**: it fixes reminders set for a date and a start that could hang. New in 0.2.2: the clock comes alive when your assistant talks, replies and meeting notes are written ahead of time for you to check, and each project shows one next step. It still asks before it acts. 0.1.3 and later install it by themselves. [Download it for Windows](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.2.1-beta.1), then follow [Install](#install).
+> **The Tactwell 0.2.4 early beta is out**, for Windows: training plans that move up as you get stronger, and a shorter install. It still asks before it acts. 0.1.3 and later install it by themselves. If you press "Restart now" in 0.2.2.1 or 0.2.3, open Tactwell again from the Start menu. The Mac version is still 0.2.3. [Download it for Windows](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.4-beta.1), then follow [Install](#install).
 > It isn't code-signed, so Windows may warn you, and expect rough edges. To hear about new builds, click **Watch → Custom → Releases**.
 
 > [!NOTE]
@@ -141,7 +141,7 @@ Voice was tried with computer voices and recordings of one speaker. **No real sm
 ## Install
 
 > [!NOTE]
-> Get both zips from the [v0.2.2.1-beta.1 release](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.2.1-beta.1). The install was run in a clean Windows Sandbox by script, not by hand, so tell us where the steps trip you up.
+> Get both zips from the [v0.2.4-beta.1 release](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.4-beta.1). The install was run in a clean Windows Sandbox by script, not by hand, so tell us where the steps trip you up.
 
 **You'll need**
 
@@ -151,20 +151,20 @@ Voice was tried with computer voices and recordings of one speaker. **No real sm
 
 **The one-click way**
 
-1. Download **tactwell-beta-oneclick-728b4b11.zip** (about 143 MB) from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.2.1-beta.1).
+1. Download **tactwell-beta-oneclick-ebe2bf1f.zip** (about 143 MB) from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.4-beta.1).
 2. Right-click the zip, choose **Extract All**, and pick a folder inside your user folder.
-3. Open the extracted folder and double-click **Install Tactwell.cmd**.
+3. Open the folder named **Tactwell** inside it and double-click **Install Tactwell.cmd**.
 4. If Windows shows "Windows protected your PC", click **More info**, check the file name, then **Run anyway**. Do this only for the zip from this repo's Releases page.
-5. Answer the questions. It checks the files and asks you to agree to short terms for the Microsoft files inside. Then it lists the optional parts (a natural voice, the hands-free mic, free local chat, Tailscale for your phone, starting at sign-in, pairing your phone), each with its size: press Enter to set them all up, or type the numbers of the ones to leave out. Tactwell then opens in your browser at **http://127.0.0.1:8765**, gets a Start menu shortcut and shows a QR code your phone can scan.
+5. Type **agree** to the short terms for the Microsoft files inside, then press Enter once. That sets up free local chat (about 2.5 GB) and starting at sign-in. To choose yourself, type the numbers of the parts you want (a natural voice, the hands-free mic, Tailscale for your phone, pairing your phone), **all** or **none**. Tactwell gets a Start menu shortcut and opens in your browser at **http://127.0.0.1:8765**.
 
 No Python or Node.js needed for this zip. With no API key, the app shows **Claude** selected: choose **Local** for free chat.
 
-**Already on an earlier beta?** Close Tactwell, extract the new zip over the same folder (replace files), then run **Install Tactwell.cmd** again. Your name, look, tasks, reminders and health data stay. Extracting into a new folder gives an empty install. The upgrade from 0.1.2 was tested by script in a clean Windows Sandbox. From 0.1.3 on, the one-click install checks for a newer version once a day and installs it the next time Tactwell starts, only if its signature checks out; see [Updates](docs/INSTALL.md#updates). That was tested by script in a clean Windows Sandbox with stand-in versions, not with a real release yet.
+**Already on an earlier beta?** Close Tactwell, extract the new zip, copy everything inside its **Tactwell** folder into your old Tactwell folder (replace files), then run **Install Tactwell.cmd** again. Your name, look, tasks, reminders and health data stay. Running it from a new folder gives an empty install. The upgrade from 0.1.2 was tested by script in a clean Windows Sandbox. From 0.1.3 on, the one-click install checks for a newer version once a day and installs it the next time Tactwell starts, only if its signature checks out; see [Updates](docs/INSTALL.md#updates). That was tested by script in a clean Windows Sandbox with stand-in versions, not with a real release yet.
 
 <details>
 <summary><b>The PowerShell way</b></summary>
 
-Download **tactwell-beta-test-728b4b11.zip** from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.2.1-beta.1). It needs **Python 3.11 or newer** (tick **Add python.exe to PATH** in its installer) and **Node.js 22 LTS**.
+Download **tactwell-beta-test-ebe2bf1f.zip** from the [release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.4-beta.1). It needs **Python 3.11 or newer** (tick **Add python.exe to PATH** in its installer) and **Node.js 22 LTS**.
 
 1. Right-click the zip, choose **Properties**, tick **Unblock** if it's there, then unzip it into a new folder of your own.
 2. Open PowerShell in that folder and run:
@@ -199,11 +199,11 @@ Needs Python 3.11 or newer and Node.js 22 LTS. Clone this repo and run `.\start.
 - **A Claude.ai plan (Free, Pro or Max) doesn't work as an API key.** Claude chat needs a separate key, billed per use.
 - **Free local chat is weak.** It is much weaker than Claude and can be wrong, especially at math. The installer's model (`tactwell-fast`) is offered only a short list of tools (reminders, tasks, timers, notes, lights); small llama models from earlier betas only chat.
 - **Real devices are mostly untested:** speakers, cameras, Hue, TP-Link and Garmin. The microphone was tried with computer voices and recordings of one speaker, not many real people. Home Assistant was only read, not controlled. Expect small fixes the first time you connect one.
-- **The one-click zip can't add Kasa or Tapo.** They need `python-kasa`, which Tactwell doesn't ship. The better free voice only needs `python -m basil voice-download` there, since the one-click zip already has `onnxruntime`. For Kasa and Tapo use the PowerShell zip (`.venv\Scripts\python -m pip install python-kasa`), or put `EXTRA_PIP=python-kasa onnxruntime` in `.env` with Docker; see [LINUX.md](LINUX.md). Hue works on every install. On the one-click zip there is no `python` to type: open PowerShell in the Tactwell folder and run `.\runtime\python\python.exe -m basil hue-pair <bridge address>` (the same goes for the other `python -m basil` commands).
+- **The one-click zip can't add Kasa or Tapo.** They need `python-kasa`, which Tactwell doesn't ship. The better free voice only needs `python -m basil voice-download` there, since the one-click zip already has `onnxruntime`. For Kasa and Tapo use the PowerShell zip (`.venv\Scripts\python -m pip install python-kasa`), or put `EXTRA_PIP=python-kasa onnxruntime` in `.env` with Docker; see [LINUX.md](docs/LINUX.md). Hue works on every install. On the one-click zip there is no `python` to type: open PowerShell in the Tactwell folder and run `.\runtime\python\python.exe -m basil hue-pair <bridge address>` (the same goes for the other `python -m basil` commands).
 - **The wake word hasn't been tried with real voices.** The hands-free mic is an optional part of the install; the mic button works without it.
 - **Health import:** WHOOP has been tested on made-up data only, and Apple Health on one public sample export.
 - **Garmin is unofficial.** Sync uses garminconnect, a community library, not a Garmin API. Garmin can change or block it at any time. No real Garmin sign-in, sync or export file has been tested on this build.
-- **The phone view is new.** It runs in your phone's browser and needs your access token. The **Connect a phone** button (Connections, This phone) sets up the token and Tailscale's private HTTPS address, then shows a QR code with a key for that phone only. Tailscale has to be installed and signed in on the PC and the phone, with MagicDNS and HTTPS certificates on; see [PHONE.md](PHONE.md). Neither has been tried on a real phone.
+- **The phone view is new.** It runs in your phone's browser and needs your access token. The **Connect a phone** button (Connections, This phone) sets up the token and Tailscale's private HTTPS address, then shows a QR code with a key for that phone only. Tailscale has to be installed and signed in on the PC and the phone, with MagicDNS and HTTPS certificates on; see [PHONE.md](docs/PHONE.md). Neither has been tried on a real phone.
 - **Nothing runs while the PC is asleep or off**, reminders included.
 - **Keep your own backup** of anything you care about.
 
@@ -299,7 +299,7 @@ To remove Ollama's models too, run `ollama rm tactwell-fast qwen3:4b-instruct-25
 - **Garmin** is contacted only after you connect it, to sign in and download your health data. Those requests may not appear in the app's outbound log.
 - **Google** mail and calendar are contacted only after you sign in to Google.
 - Your notes, tasks, health data and settings are stored in files on your PC.
-- Every service Tactwell can talk to, and what it sends, is listed in [PRIVACY.md](PRIVACY.md).
+- Every service Tactwell can talk to, and what it sends, is listed in [PRIVACY.md](docs/PRIVACY.md).
 
 
 ## Security
@@ -330,7 +330,7 @@ Tactwell is an early beta from one developer, and nobody outside the project has
    ```powershell
    Get-FileHash -Algorithm SHA256 "$HOME\Downloads\YOUR-ZIP-NAME.zip"
    ```
-2. **What leaves your PC.** The Privacy page inside the app lists the outside requests Tactwell made. Every service it can talk to is in [PRIVACY.md](PRIVACY.md).
+2. **What leaves your PC.** The Privacy page inside the app lists the outside requests Tactwell made. Every service it can talk to is in [PRIVACY.md](docs/PRIVACY.md).
 3. **How each way in is guarded.** [SECURITY.md](SECURITY.md) lists every way into the app, who can reach it and what stops them.
 
 ### Found a security problem?
@@ -392,7 +392,7 @@ Yes. Give it a name and it answers when a sentence starts with that name. A name
 <details>
 <summary><b>Does it run on Mac or Linux?</b></summary>
 
-The downloads are for Windows. Linux and Docker (`docker compose up --build`) work from source; see [LINUX.md](LINUX.md). They were checked in a container, not on a desktop Linux install. A Mac is not checked.
+The downloads are for Windows, and a Mac has a first one-line install: see [installer/mac/README.md](installer/mac/README.md). It was checked on GitHub's Mac machines, not yet on a person's own Mac. Linux and Docker (`docker compose up --build`) work from source; see [LINUX.md](docs/LINUX.md). Linux was checked in a container, not on a desktop Linux install.
 </details>
 
 <details>
@@ -404,7 +404,7 @@ Tactwell itself is free. Anthropic bills you for chat on your own account, and y
 <details>
 <summary><b>Where's the download?</b></summary>
 
-On the [v0.2.2.1-beta.1 release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.2.1-beta.1). Most people want the one-click zip; see [Install](#install).
+On the [v0.2.4-beta.1 release page](https://github.com/benkilcoyne10-dev/tactwell/releases/tag/v0.2.4-beta.1). Most people want the one-click zip; see [Install](#install).
 </details>
 
 ## Contributing
@@ -417,8 +417,8 @@ Please leave API keys and personal health data out of issues and screenshots.
 
 ## License
 
-Tactwell is [Apache-2.0](LICENSE).
+Tactwell is [Apache-2.0](LICENSE). <sub>© 2026 Kilcoyne Coaching</sub>
 
 **Third-party notices.** The one-zip download also carries a private copy of Python and open-source packages, each under its own license. Their notices are in [LICENSES/THIRD-PARTY-NOTICES.md](LICENSES/THIRD-PARTY-NOTICES.md) and [NOTICE.md](NOTICE.md), and they ship inside the zip.
 
-More docs: [INSTALL.md](docs/INSTALL.md) (full guide) · [PRIVACY.md](PRIVACY.md) · [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [CHANGELOG.md](CHANGELOG.md)
+More docs: [INSTALL.md](docs/INSTALL.md) (full guide) · [PRIVACY.md](docs/PRIVACY.md) · [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [CHANGELOG.md](CHANGELOG.md)

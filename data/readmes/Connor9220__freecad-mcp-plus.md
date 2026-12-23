@@ -1,4 +1,5 @@
-<img src="Resources/Icons/Logo.svg" alt="MCP+ robot" width="96" align="right">
+<!-- markdownlint-disable-next-line MD041 -->
+![MCP+](https://raw.githubusercontent.com/Connor9220/freecad-mcp-plus/main/Resources/Icons/Logo.svg)
 
 # MCP+
 
@@ -8,19 +9,19 @@ MCP+ lets AI assistants (Claude Code and other [MCP](https://modelcontextprotoco
 your live [FreeCAD](https://www.freecad.org/) session: build and inspect models, run Python, drive the
 GUI the way a user would, and review CAM jobs. It works with FreeCAD 1.1 and newer development builds.
 
-MCP+ is built on [spkane's MCP+ server](https://github.com/spkane/freecad-addon-robust-mcp-server)
-and adds:
+MCP+ is based on a collection of other MCP servers and add-ons, and adds:
 
 - **CAM tools**: path statistics, geometry finders, test
-  fixtures, posting and G-code diffs, gouge and coverage checks, headless test runs, demo recording.
-- **GuiDriver**: run toolbar commands, fill in task panels, answer modal dialogs by rule
-  (see [GuiDriver](#guidriver---drive-the-gui-like-a-user-6-tools)).
+  fixtures, posting and G-code diffs, gouge and coverage checks, headless test runs.
+- **GuiDriver**: run toolbar commands, fill in task panels, answer modal dialogs by rule, and play
+  whole GUI sessions through Qt or the real mouse, at your pace if you want to follow along, and
+  record them (see [GuiDriver](#guidriver---drive-the-gui-like-a-user-10-tools)).
 - **Runs that outlast their timeout keep going**: the answer carries a `job_token`, and
   `get_output_page` reads the rest of the output and the result page by page
   (after [CREATeNG/freecad-mcp-bridge](https://github.com/CREATeNG/freecad-mcp-bridge)).
-- **`bridge_status`**: what FreeCAD is busy with, or which modal dialog is blocking it, answered even
+- **Bridge status** (`bridge_status`): what FreeCAD is busy with, or which modal dialog is blocking it, answered even
   while every other call would wait (after [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp)).
-- **`execute_python_file`**: run a script with `__file__` set and `__name__ == "__main__"`.
+- **Run a file** (`execute_python_file`): run a script with `__file__` set and `__name__ == "__main__"`.
 - **Safer bridge**: every request must carry a per-user token, and requests from foreign web pages
   are refused (see [Security and your data](#security-and-your-data)).
 - **Fixes**: Addon Manager crash on install, Qt imports through FreeCAD's `PySide` wrapper,
@@ -31,10 +32,61 @@ server comes with the add-on; your AI client runs it from the add-on folder with
 [uv](https://docs.astral.sh/uv/).
 
 **Platforms.** MCP+ runs on Linux, Windows and macOS. The exceptions are the tools that move a real
-mouse and keyboard: `cam_record_demo` and GuiDriver's `xmouse` / `xkeys_external` helpers use X11
-(XTest) and work only on Linux with X11. The other GuiDriver tools work everywhere.
+mouse and keyboard: `gui_steps` in mode `mouse` uses X11 (XTest), or in a Wayland session a uinput
+device (FreeCAD native or on XWayland; needs write access to `/dev/uinput`), so Linux only;
+`MCP_PLUS_INPUT=xtest|uinput` picks one. Recording (`gui_record_start`, `gui_steps` with `record`)
+needs X11 and ffmpeg. Everything else works everywhere.
 
 The rest of this README is adapted from the original server's documentation.
+
+## What's new
+
+### 0.8.2 (2026-12-17)
+
+#### Changed
+
+- Housekeeping.
+- MCP+ passes the security scan FreeCAD's add-on reports run (bandit) with no findings. Tests use
+  fake paths instead of `/tmp`, and the intentional spots (running sent Python, the token-checked
+  XML-RPC, fixed `subprocess` calls) are marked with their reasons.
+
+#### Removed
+
+- The Docker image files and the old PyPI and Docker release recipes, which MCP+ doesn't use.
+- The Safety CLI check, which needed an account.
+
+### 0.8.1 (2026-12-15)
+
+#### Fixed
+
+- A long `gui_steps` run could stop partway with "already deleted" or "'QWidget' object has no
+  attribute ..." when it opened a Python task panel again (seen with CAM's Tool Controller editor
+  and Profile). The way the GUI tools (`gui_steps`, `gui_panel`, `gui_health`, ...) searched for
+  widgets made PySide keep a closed panel's wrappers, and the next panel could get the old ones.
+  They now walk the widget tree in a way that leaves the wrappers alone.
+- `gui_steps`: a sketch point outside the view no longer fails with a Coin argument error when
+  the view zooms out to reach it.
+- Windows: the MCP server no longer fails at startup with `No module named 'resource'`. The
+  headless runner (`fc_eval`, `cam_tests`) runs there at below-normal priority, with no memory
+  cap, and a timeout kills its process tree.
+- The server builds from an install with no git history, such as the Addon Manager's copy. Before,
+  `uv run --project <add-on>` failed with "setuptools-scm was unable to detect version". The
+  version now comes from the add-on's own.
+- A first start could fail on Windows when uv picked Python 3.15, for which `pywin32` (needed by
+  the MCP SDK there) has no build yet. The add-on now tells uv to use Python 3.13
+  (`.python-version`).
+- macOS: a headless run (`fc_eval`, `cam_tests`) carries on without its memory cap when the system
+  refuses one, instead of failing before FreeCAD starts.
+
+#### Changed
+
+- The live checks also see the camera, the view on top, the tab shown and non-modal windows
+  (such as the toolbit selector), and a change must still be there 100 ms later, so a hover hint
+  that comes and goes doesn't count.
+- A field named by its label is the widget next to that label in the layout. The label's buddy
+  is no longer looked at.
+
+Older versions: [CHANGELOG.md](https://github.com/Connor9220/freecad-mcp-plus/blob/main/CHANGELOG.md).
 
 ## Security and your data
 
@@ -44,13 +96,20 @@ read and write your files, start programs and reach the network. MCP+ shows you 
 runs it only when you say so (below); your MCP client's own approval prompts are a second guard.
 
 **Approving the AI's code.** Before code the AI wrote runs (`execute_python`, `execute_python_file`,
-`safe_execute`, `run_macro`, `fc_eval`, or the `python` steps of
-`cam_record_demo`), FreeCAD shows it in a dialog. Run it only this time, for the rest of the FreeCAD
+`safe_execute`, `run_macro`, `fc_eval`, or the `python` steps of `gui_steps`), FreeCAD shows it
+in a dialog. `gui_steps` asks the same way, with its steps, before it moves your mouse and presses
+keys, and recording asks before it records your screen, since both reach every window and not
+just FreeCAD. Run it only this time, for the rest of the FreeCAD
 session, or always; Cancel (the default button) doesn't run it. **Edit → Preferences → MCP+ →
 Security → GUI AI Permission** shows and changes that choice: Ask every time, Allow for this FreeCAD session, or
 Always allow. Documents and files the AI reads can carry instructions planted by someone else, so
 read the code before you run it. The other tools (`create_box`, the CAM tools and so on) run the
 add-on's own code and don't ask.
+
+The MCP+ server is what asks: the bridge in FreeCAD runs any correctly signed request without
+asking. So a program other than the MCP+ server that has your token can run code without the
+dialog. Only programs running as your user can read the token file, and those can already do
+anything you can.
 
 - Headless FreeCAD (FreeCADCmd) has no window to ask in, so it refuses the AI's code (the other tools
   still work) unless you set **Headless AI Permission** to allow it in the same preferences (headless
@@ -76,7 +135,7 @@ default), so other computers can't reach it. Every request and every answer is s
 - To use FreeCAD from another computer, the simplest way is to run the MCP server there over ssh
   as a stdio server (`ssh <host> freecad-mcp`), which keeps the bridge on localhost. Otherwise set
   **Listen on** to localhost and one of this computer's addresses, such as
-  `localhost, 192.168.0.10` (leave localhost out to use the address only; `0.0.0.0` isn't allowed; the first time
+  `localhost, 192.168.0.10` (leave localhost out to use the address only; `0.0.0.0` isn't allowed; FreeCAD warns and asks you to accept each new address before it listens there (without the GUI, list it in the `AcceptedListenAddresses` parameter under BaseApp/Preferences/Mod/MCPPlus); the first time
   another computer connects, FreeCAD asks whether to let it in, for this session or always) and give the MCP server there the token in `FREECAD_AUTH_TOKEN`. Those connections are encrypted with the token as the key
   (TLS-PSK), which needs Python 3.13 or newer on both sides: FreeCAD's own Python and the MCP
   server's. On an older FreeCAD the bridge stays on localhost; an ssh tunnel to its port works
@@ -92,13 +151,20 @@ terms. Don't use MCP+ on designs you aren't allowed to share with your AI provid
 runs can also reach the network, as any macro can.
 
 **Reporting a security problem.** Please use GitHub's private vulnerability reporting (the
-repository's **Security** tab) rather than a public issue.
+repository's **Security** tab) rather than a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Table of Contents
 
 <!--TOC-->
 
 - [MCP+](#mcp)
+  - [What's new](#whats-new)
+    - [0.8.2 (2026-12-17)](#082-2026-12-17)
+      - [Changed](#changed)
+      - [Removed](#removed)
+    - [0.8.1 (2026-12-15)](#081-2026-12-15)
+      - [Fixed](#fixed)
+      - [Changed](#changed-1)
   - [Security and your data](#security-and-your-data)
   - [Table of Contents](#table-of-contents)
   - [Features](#features)
@@ -132,7 +198,7 @@ repository's **Security** tab) rather than a public issue.
       - [Parts Library (2 tools)](#parts-library-2-tools)
       - [CAM review and testing (11 tools)](#cam-review-and-testing-11-tools)
       - [GUI health (2 tools)](#gui-health-2-tools)
-      - [GuiDriver - drive the GUI like a user (6 tools)](#guidriver---drive-the-gui-like-a-user-6-tools)
+      - [GuiDriver - drive the GUI like a user (10 tools)](#guidriver---drive-the-gui-like-a-user-10-tools)
   - [For Developers](#for-developers)
   - [MCP+ Server Development](#mcp-server-development)
     - [Prerequisites](#prerequisites)
@@ -232,14 +298,38 @@ add-on folder. For Claude Code, this is `~/.claude.json` (or `claude mcp add`) o
 
 Set these in the `env` block above.
 
-| Variable              | Description                                          | Default     |
-| --------------------- | ---------------------------------------------------- | ----------- |
-| `FREECAD_MODE`        | Connection mode: `xmlrpc`, `socket`, or `embedded`   | `xmlrpc`    |
-| `FREECAD_PATH`        | Path to FreeCAD's lib directory (embedded mode only) | Auto-detect |
-| `FREECAD_SOCKET_HOST` | Socket/XML-RPC server hostname                       | `localhost` |
-| `FREECAD_SOCKET_PORT` | JSON-RPC socket server port                          | `9876`      |
-| `FREECAD_XMLRPC_PORT` | XML-RPC server port                                  | `9875`      |
-| `FREECAD_TIMEOUT_MS`  | Execution timeout in ms                              | `30000`     |
+| Variable                 | Description                                                          | Default                     |
+| ------------------------ | -------------------------------------------------------------------- | --------------------------- |
+| `FREECAD_MODE`           | Connection mode: `xmlrpc`, `socket`, or `embedded`                   | `xmlrpc`                    |
+| `FREECAD_PATH`           | Path to FreeCAD's lib directory (embedded mode only)                 | Auto-detect                 |
+| `FREECAD_SOCKET_HOST`    | Socket/XML-RPC server hostname                                       | `localhost`                 |
+| `FREECAD_SOCKET_PORT`    | JSON-RPC socket server port                                          | `9876`                      |
+| `FREECAD_XMLRPC_PORT`    | XML-RPC server port                                                  | `9875`                      |
+| `FREECAD_TIMEOUT_MS`     | Execution timeout in ms                                              | `30000`                     |
+| `FREECAD_AUTH_TOKEN`     | The bridge's token, for a FreeCAD on another computer                | Read from the token file    |
+| `FREECAD_MCP_TLS`        | `1`: encrypt (TLS-PSK) even to `localhost`, e.g. over a port forward | Off                         |
+| `FREECAD_TRANSPORT`      | How the AI client talks to the server: `stdio` or `http`             | `stdio`                     |
+| `FREECAD_HTTP_PORT`      | Port for `http` transport                                            | `8000`                      |
+| `FREECAD_LOG_LEVEL`      | `DEBUG`, `INFO`, `WARNING` or `ERROR`                                | `INFO`                      |
+| `FREECAD_CAM_POST_DENY`  | Comma-separated post names `cam_post` refuses to run                 | None                        |
+| `FREECAD_CAM_REPO`       | FreeCAD source tree (with a build) the CAM test tools use            | The server's working folder |
+| `FREECAD_MCP_TOKEN_FILE` | Where the token is kept (set the same in FreeCAD's environment)      | User config folder          |
+| `FREECAD_MCP_WORK_DIR`   | Private folder for files written for the AI (same in FreeCAD's)      | User cache folder           |
+
+These are read by FreeCAD itself, from the environment it starts in:
+
+| Variable                 | Description                                                    | Default                                         |
+| ------------------------ | -------------------------------------------------------------- | ----------------------------------------------- |
+| `FREECAD_MCP_BIND_HOST`  | Addresses the bridge listens on, like **Listen on**            | **Listen on**, else `localhost`                 |
+| `FREECAD_MCP_AUTH_TOKEN` | The bridge's token, instead of the token file                  | The `AuthToken` preference, else the token file |
+| `MCP_PLUS_INPUT`         | How `gui_steps` drives the mouse and keys: `xtest` or `uinput` | `uinput` in a Wayland session, else `xtest`     |
+
+For development and tests:
+
+| Variable              | Description                                                                            | Default |
+| --------------------- | -------------------------------------------------------------------------------------- | ------- |
+| `MCP_PLUS_DEV`        | MCP server: `1` reloads edited GuiDriver files in FreeCAD on the next call, no restart | Off     |
+| `FREECAD_MCP_TESTING` | Both: print instance IDs for the test harness; FreeCAD skips auto-starting the bridge  | Off     |
 
 #### Connection Modes
 
@@ -443,7 +533,6 @@ server (headless FreeCADCmd, file comparisons) and don't need the bridge.
 | `cam_coverage`      | Grid check of the material an operation leaves uncut                     | All   |
 | `cam_tests`         | Run CAM unit tests, optionally against a baseline tree                   | Local |
 | `fc_eval`           | Run a script in headless FreeCADCmd and return its real exit code        | Local |
-| `cam_record_demo`   | Record a captioned GUI demo on an off-screen display                     | GUI   |
 
 #### GUI health (2 tools)
 
@@ -452,15 +541,21 @@ server (headless FreeCADCmd, file comparisons) and don't need the bridge.
 | `gui_health` | Open panels, stray dialogs, active document, new Report-view errors           | GUI  |
 | `gui_reset`  | Close stray panels and dialogs; gets in even while a run is stuck on a dialog | GUI  |
 
-#### GuiDriver - drive the GUI like a user (6 tools)
+#### GuiDriver - drive the GUI like a user (10 tools)
 
 The add-on ships `guidriver` (in `freecad/MCPPlus/guidriver/`, importable inside
 FreeCAD as `freecad.MCPPlus.guidriver`; CAM parts in `guidriver.cam`). It runs real GUI commands,
 reads and sets task panel widgets through their own Qt API (GUI gating included), presses
 the task view's OK/Cancel and answers modal dialogs by rule; a dialog no rule matches is
 rejected after 3 s and reported. See its [README](freecad/MCPPlus/guidriver/README.md).
-These six tools work on every platform; only the real mouse/keyboard helpers (`xmouse`,
-`xkeys_external`) need Linux with X11.
+`gui_steps` does a whole task in one call as a list of steps (toolbar buttons, menus, tree items,
+faces and edges, task panel fields and buttons, all found by name when each step runs), in one of
+two modes: `qt` (default: through Qt and FreeCAD directly, nothing moves on screen) or `mouse` (the
+real pointer and keyboard, for a user who watches; pace `fast`, `teach` with Space to pause, or
+`demo`; captions show what each step does). Every action must change something FreeCAD shows, else
+the run stops and hands back the GUI state; `gui_state` shows that state, with notes on driving
+the running FreeCAD version. Any of it, or work done with any other tool, can be recorded to an
+.mp4.
 
 | Tool               | Description                                                      | Mode |
 | ------------------ | ---------------------------------------------------------------- | ---- |
@@ -470,6 +565,10 @@ These six tools work on every platform; only the real mouse/keyboard helpers (`x
 | `cam_gui_add_base` | Base Geometry "Add" on the open CAM operation panel              | GUI  |
 | `cam_gui_check`    | Pre-post warnings (and summary) for a CAM job                    | GUI  |
 | `cam_gui_post`     | Post a job, answering the post's dialogs by rule (never uploads) | GUI  |
+| `gui_state`        | What the GUI shows and expects now, plus notes for this version  | GUI  |
+| `gui_steps`        | Do a task as a list of steps, through Qt or with the real mouse  | GUI  |
+| `gui_record_start` | Start recording FreeCAD's display to an .mp4 (X11)               | GUI  |
+| `gui_record_stop`  | Stop the recording and write the video                           | GUI  |
 
 ---
 

@@ -49,28 +49,6 @@ The repository covers the lifecycle from experimentation to production: model de
 </details>
 
 <details>
-  <summary>Agentic AI Foundation</summary>
-
-### Videos
-
-#### 2026
-
-* [Build Systems, Not Code — AI Engineer World's Fair 2026](https://www.youtube.com/watch?v=ZD9-4fW2HhM)
-
-</details>
-
-<details>
-  <summary>AI Hero</summary>
-
-### Videos
-
-#### 2026
-
-* [Building Great Agent Skills: The Missing Manual — AI Engineer World's Fair 2026](https://www.youtube.com/watch?v=UNzCG3lw6O0)
-
-</details>
-
-<details>
   <summary>Airbnb</summary>
 
 ### Blog Posts
@@ -384,17 +362,6 @@ The repository covers the lifecycle from experimentation to production: model de
 </details>
 
 <details>
-  <summary>Basecamp</summary>
-
-### Blog Posts
-
-#### 2026
-
-* [Hot Cell v1.0: Securing Active Storage in the age of AI](https://dev.37signals.com/hot-cell-1-0/)
-
-</details>
-
-<details>
   <summary>BlaBlaCar</summary>
 
 ### Blog Posts
@@ -416,16 +383,6 @@ The repository covers the lifecycle from experimentation to production: model de
 
 </details>
 
-<details>
-  <summary>Bloomberg</summary>
-
-### Blog Posts
-
-#### 2023
-
-* [Introducing BloombergGPT, Bloomberg’s 50-billion parameter large language model, purpose-built from scratch for finance](https://bloomberg.com/company/press/bloomberggpt-50-billion-parameter-llm-tuned-finance)
-
-</details>
 
 <details>
   <summary>Booking.com</summary>
@@ -445,6 +402,12 @@ The repository covers the lifecycle from experimentation to production: model de
 
 <details>
   <summary>Box</summary>
+
+### Blog Posts
+
+#### 2026
+
+* [Building a closed-loop knowledge system for AI-powered IT support at Box](https://blog.box.com/building-closed-loop-knowledge-system-ai-powered-it-support-box)
 
 ### Videos
 
@@ -1944,4 +1907,18 @@ The repository covers the lifecycle from experimentation to production: model de
 * [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness/)
 * [15 lessons learned building ChatGPT Apps](https://developers.openai.com/blog/15-lessons-building-chatgpt-apps)
 * [Inside OpenAI’s in-house data agent](https://openai.com/index/inside-our-in-house-data-agent/)
-* [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-l
+* [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/)
+* [Scaling PostgreSQL to power 800 million ChatGPT users](https://openai.com/index/scaling-postgresql/)
+* [How OpenAI uses Codex](https://openai.com/business/learn/how-openai-uses-codex/)
+
+#### 2025
+
+* [Continuously hardening ChatGPT Atlas against prompt injection](https://openai.com/index/hardening-atlas-against-prompt-injection/)
+* [How we built OWL, the new architecture behind our ChatGPT-based browser, Atlas](https://openai.com/index/building-chatgpt-atlas/)
+* [Building OpenAI with OpenAI](https://openai.com/index/building-openai-with-openai/)
+
+### Videos
+
+#### 2026
+
+* [Harness Engineering: How to Build Software When Humans Steer, Agents Execute — AI Engineer Europe 

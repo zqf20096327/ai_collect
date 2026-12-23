@@ -361,6 +361,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [CAMEL](https://arxiv.org/abs/2303.17760) (2023) — Communicative agents for role-playing.
 - [MetaGPT](https://arxiv.org/abs/2308.00352) (2023) — Multi-agent collaboration mimicking software companies.
 - [ChatDev](https://arxiv.org/abs/2307.07924) (2023) — Agents collaborating in a virtual software company.
+- [NeuroMAS](https://arxiv.org/abs/2605.16757) (2026) — Trainable network of role-free LLM agents whose LoRA adapters are trained jointly with REINFORCE from one shared terminal reward.
 - [PaperOrchestra](https://arxiv.org/abs/2604.05018) (2026) — Google's multi-agent framework for automated AI research paper writing, converting unstructured pre-writing materials into submission-ready papers.
 
 ### Safety & Evaluation
@@ -383,6 +384,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Microsoft: AI Engineering Coach](https://github.com/microsoft/AI-Engineering-Coach) — Microsoft's open-source curriculum and tooling for "better agentic engineering" — patterns, practices, and exercises for building production-quality AI agents.
 - [Microsoft: Build AI Agents with Azure AI Foundry](https://learn.microsoft.com/training/) — Official Microsoft Learn path.
 - [Microsoft: MCP for Beginners](https://github.com/microsoft/mcp-for-beginners) — Curriculum for Model Context Protocol with cross-language examples.
+- [NeoMundi: Checking booking replies with n8n](https://github.com/neomundi-io/neomundi-use-cases/blob/main/evidence/n8n-neomundi-reservations/README.md) — Compare a booking agent’s replies with the reservation ledger and inspect false alerts using ten synthetic cases.
 - [Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) — Comprehensive guides for prompt engineering, RAG, and AI agents.
 
 ## Use Cases & Case Studies

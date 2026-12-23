@@ -1,0 +1,386 @@
+<div align="center">
+
+<img src="apps/desktop/src-tauri/icons/128x128.png" width="96" alt="GLM Desktop" />
+
+# GLM Desktop
+
+**L'assistant IA local, privé par défaut — pour Linux, Omarchy et BigLinux (KDE Plasma).**
+
+[![CI](https://github.com/actionazero/glm-desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/actionazero/glm-desktop/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/actionazero/glm-desktop?color=7c6bff)](https://github.com/actionazero/glm-desktop/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-34d3c8.svg)](LICENSE)
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db.svg)](https://tauri.app/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev/)
+
+[**⬇️ Télécharger**](https://github.com/actionazero/glm-desktop/releases/latest) ·
+[**📘 Mode d'emploi complet (PDF)**](docs/GLM-Desktop-Mode-d-emploi-complet.pdf) ·
+[**🌐 Page de l'application**](https://actionazero.github.io/glm-desktop/) ·
+[**📚 Documentation**](#-documentation)
+
+</div>
+
+![Accueil de GLM Desktop](docs/screenshots/hero.png)
+
+> **Local-first, privé par défaut.** Rien ne quitte la machine sans un provider
+> activé ou une action approuvée. Les clés API et les jetons restent dans le
+> trousseau système (Secret Service), jamais dans la base. **36 compétences**,
+> **9 serveurs MCP**, **18 bots prédéfinis**, **52 outils d'agent** et **17
+> adaptateurs de flotte**.
+
+> **Nouveautés 2.22** : missions internes persistantes (scheduler DAG, worktrees,
+> reprise après redémarrage, vérification déterministe), planificateur séparé du
+> worker avec validation sur 5 objectifs, routage sûr des outils (socle +
+> `search_tools`), mode d'interface Essentiel/Avancé et benchmark multi-cibles.
+> **2.22.10** : modèles locaux `gemma4:e2b` (planificateur/worker par défaut) et
+> `lfm3:1.7b`, flotte de 17 adaptateurs et mode d'emploi mis à jour.
+> **2.22.11** : vérificateur JSON des missions durci (parsing tolérant +
+> réparation guidée, fail-closed conservé) ; `gemma4:e2b` passe `bug-fix`
+> **1/1 en 212,9 s** avec verdict LLM PASS.
+> **2.22.12** : dossiers intermédiaires des plans d'endpoint verrouillés en
+> `0700` (correctif CI `glm-cli`).
+> **2.22.13** : parsing planificateur tolérant (`depends_on`/`files_scope` en
+> chaîne vide) ; `lfm3:1.7b` validé **5/5 en 122,2 s** avec `think:false`.
+> **2.22.14** : `glm doctor` vérifie réellement le daemon `ydotool`
+> (socket/service) et l'accès à `/dev/uinput` pour Computer Use KDE.
+
+**Sommaire :** [L'essentiel](#-lessentiel) · [Périmètre et modèle local](#-périmètre-et-niveaux-de-support) · [Captures](#-captures) · [Mode d'emploi](#-mode-demploi-complet) · [Installation](#-installation) · [Démarrage rapide](#-démarrage-rapide) · [Documentation](#-documentation) · [Qualité](#-qualité-et-sécurité) · [Développement](#️-développement)
+
+## ✨ L'essentiel
+
+| | |
+|---|---|
+| **🧭 Missions internes** | Le cœur de GLM Desktop : `run_mission` planifie un DAG, crée un worktree par tâche, intègre les dépendances sur une branche de mission, reprend après redémarrage et vérifie le résultat avec une commande déterministe. Replan adaptatif unique, vérificateur LLM fail-closed, vue Missions (statut, durée, coût, jetons, diff, rapport), guide de première mission avec exemples préremplis. |
+| **🧠 Planificateur & benchmark** | Planificateur distinct du worker (provider, modèle, option sans *thinking*, plafond 4 096 tokens) et validation de capacité sur les 5 objectifs (seuil 3/5). Benchmark agentique : 5 tâches réelles, cibles multiples (`--target`), runs répétés (`--repeat`), dépôts Git réels (`--repo`), planificateur seul (`--planner-only`). |
+| **💬 Chat multi-providers** | Ollama local, OpenAI-compatible, Anthropic, Google Gemini : streaming, raisonnement, Markdown/GFM, code Shiki, Mermaid, pièces jointes, budget d'historique adaptatif, modes d'effort (5/15/50 itérations), contexte Ollama réglable avec auto-expansion, export Markdown/HTML/PDF. |
+| **🤖 Flotte & sous-agents** | 17 adaptateurs headless, tous routables et validés par la sonde réelle, coût réel des agents CLI via proxy local (`glm-meter`) et benchmark reproductible (`glm benchmark agents`), routage provider/modèle, worktrees Git isolés, Mission Control, templates et profils de sous-agents, budgets stricts, bots compagnons délégables (`delegate_to_bot`), recommandation par fiabilité sur 30 jours. |
+| **🔌 MCP & 52 outils** | 9 serveurs MCP prédéfinis (Context7, Sequential Thinking, Memory, Fetch, Git, Time, Filesystem, Playwright, GLM intégré), MCP stdio/HTTP/SSE, routage sûr des outils (socle permanent + chargement à la demande via `search_tools`), Computer Use Wayland (ydotool + `press_key` sous KDE, wtype/wlrctl sous wlroots), approbations révocables. |
+| **📚 36 compétences intégrées** | SQL, regex, performance web, API REST, Docker, SEO, accessibilité, veille, formation, maths, automatisation CLI… jusqu'à deux méthodes pertinentes injectées automatiquement selon la demande, plus vos compétences personnalisées et les plugins déclaratifs. |
+| **📄 Documents & RAG local** | PDF, DOCX, PPTX, XLSX/ODS, EPUB, HTML, Markdown, CSV et code : recherche hybride BM25 + embeddings (RRF), auto-RAG avec sources citées, OCR Tesseract, glisser-déposer, purge contrôlée. |
+| **🎙️ Voix & images** | Synthèse Piper locale, dictée Whisper / Superwhisper, conversation continue (VAD, barge-in), génération ComfyUI/A1111 ou cloud opt-in (OpenAI, Gemini, OpenRouter) avec découverte des modèles, provider de vision de repli. |
+| **🖼️ Galerie réseaux sociaux** | 24 formats officiels avec zones sûres, recadrage exact, déclinaisons multi-réseaux en file d'arrière-plan, enrichissement du prompt, guides et exports PNG/JPEG/ZIP. |
+| **🧠 Mémoire, coûts & fiabilité** | Mémoire utilisateur, mémoire d'agent (projet, préférences, leçons) et mémoire des Dots ; rappel sémantique hybride (RRF) ; tableau de bord 30 jours ; registre d'orchestration ; budgets quotidiens et mensuels par provider. |
+| **🧩 Mode Essentiel/Avancé, Studio Git & plugins** | Interface allégée par défaut (5 vues étendues masquées, badge « Étendu » en mode Avancé) ; Studio fichiers/Git (CodeMirror 6, diffs, branches, blame, stash, checkpoints) ; plugins déclaratifs ; palette Ctrl+K à 9 sources. |
+| **🛡️ Sécurité & confiance** | Approbations une fois/session/persistantes révocables, liste noire prioritaire, sandbox `bwrap`, défense anti prompt-injection (`log`/`strict`), cloud désactivable, zéro télémétrie, releases signées GPG et Minisign. |
+| **🌐 Serveur local & CLI `glm`** | API compatible OpenAI sur `127.0.0.1` (`/health`, `/v1/models`, `/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, outils relayés jamais exécutés) et CLI `glm doctor`, `models`, `chat`, `serve`, `conversations`, `automations`, `prompts`, `plugins`. |
+
+## 🎯 Périmètre et niveaux de support
+
+- **Cœur validé** : chat multi-provider, missions internes, flotte, Studio Git,
+  MCP, compétences, documents/RAG, mémoire, coûts, approbations, sauvegardes,
+  Computer Use, CLI et plugins.
+- **Étendu** : bots compagnons, connecteurs (11), automatisations, voix, galerie,
+  import/export de conversations et serveur local compatible OpenAI. Le mode
+  d'interface Essentiel/Avancé (Réglages → Apparence → Interface) masque les cinq
+  vues étendues (Botothèque, Conversation, Connexions, Automatisations, Galerie).
+- **Flotte** : 17 adaptateurs intégrés, tous routables et validés par la
+  sonde réelle (`glm doctor agents --deep`). Les agents exigeant un compte
+  éditeur (Amp, Cursor CLI, Kiro CLI, Plandex) ont été retirés en 2.22.4 et
+  Aider en 2.22.5 et Hermes Agent en 2.22.9 ; les connecteurs dont une dépendance manque et les plugins
+  d'exemple restent à revérifier.
+- **Retiré en 2.18.1** : YouTube, Studio vidéo et la suite ArtCraft. Le Studio
+  Git/fichiers, les presets d'images de la galerie et le client MCP générique
+  restent disponibles.
+
+**Modèles locaux — tests sur 16 Go RAM / 6 Go VRAM (GTX 1660 Ti)** : `gemma4:e2b` (4,6B, vision/audio/outils),
+planificateur par défaut, valide le planificateur **5/5 en 33,4 s** (mode
+sans thinking) et corrige `bug-fix` en **193,6 s** (212,9 s au benchmark,
+3 sous-agents) avec tests déterministes OK et verdict LLM **PASS** depuis le
+correctif du vérificateur JSON en 2.22.11. `lfm3:1.7b` (1,7B, chat/outils)
+passe désormais le planificateur **5/5 en 122,2 s** avec `think:false`
+(parsing JSON tolérant en 2.22.13), mais dépasse toujours 600 s en mission
+complète avec son propre planificateur ; `nomic-embed-text` pour les
+embeddings. Le doctor et le repli
+de chat choisissent le plus grand modèle installé qui tient dans ~60 % de la
+VRAM (6 Go → 4B, 12 Go → 9B, 24 Go → 14B, 32 Go → 32B) ; les modèles < 2B sont
+signalés « chat seul » et refusés pour les missions, sauf validation de capacité
+planificateur sur les cinq objectifs du benchmark (seuil 3/5). Ces paliers sont
+un garde-fou volontaire : ils évitent que le système s'acharne à faire tourner
+un modèle local trop lourd pour la VRAM dans les délégations, les sous-agents ou
+le pilotage automatique de la Flotte, et laissent les tâches lourdes basculer
+vers un planificateur cloud configuré. Le planificateur peut d'ailleurs être
+séparé du worker (Réglages → Flotte → Planificateur) : un modèle cloud rapide
+peut piloter un worker local (mesures détaillées dans
+[docs/BENCHMARK.md](docs/BENCHMARK.md)). Les tests locaux ont été réalisés sur
+cette configuration ; les limites observées reflètent le matériel (6 Go de VRAM),
+pas GLM Desktop ni le local en général.
+
+Détail et critères : [docs/MODULES.md](docs/MODULES.md) ·
+[docs/BENCHMARK.md](docs/BENCHMARK.md).
+
+## 📸 Captures
+
+| | |
+|---|---|
+| ![Accueil](docs/screenshots/hero.png) | ![Missions internes](docs/screenshots/missions.png) |
+| **Accueil — Graphite Aurora** | **Travail → Missions internes** |
+| ![Conversation](docs/screenshots/chat.png) | ![Palette Ctrl+K](docs/screenshots/palette.png) |
+| **Conversation & streaming** | **Palette globale Ctrl+K** |
+| ![Botothèque](docs/screenshots/bots.png) | ![Connexions](docs/screenshots/connections.png) |
+| **Botothèque & Dots** | **Connexions aux services** |
+| ![Réglages — Apparence](docs/screenshots/settings.png) | ![Réglages — Flotte](docs/screenshots/settings-fleet.png) |
+| **Réglages — Apparence & mode Essentiel/Avancé** | **Réglages — Flotte & planificateur** |
+
+## 📘 Mode d'emploi complet
+
+<img src="docs/assets/manuel-cover.png" width="170" align="right" alt="Couverture du mode d'emploi GLM Desktop" />
+
+Le guide utilisateur illustré de **35 pages** couvre toutes les capacités de
+l'application, du premier lancement aux missions d'agents et à la sauvegarde :
+
+- Découvrir GLM Desktop, l'interface et le mode Essentiel/Avancé
+- Converser efficacement, palette Ctrl+K et raccourcis clavier
+- Bots compagnons (Dots), 36 compétences intégrées, serveurs MCP et 52 outils
+- Connexions aux services, Studio Git, fichiers et checkpoints
+- **Missions internes** : scheduler DAG, worktrees, vérification, reprise et rapport
+- Flotte d'agents, sous-agents, planificateur séparé et benchmark
+- Automatisations, bibliothèque de prompts, documents et RAG
+- Images et Galerie, voix et conversation continue, mémoire, coûts
+- Réglages (18 sections), Computer Use Wayland/KDE, sécurité et sauvegardes `.glmbackup`
+- Import/export, CLI `glm`, serveur local, dépannage et diagnostic
+- Annexes : 36 compétences, 18 bots, 17 adaptateurs, checklist et glossaire
+
+[**📥 Télécharger le mode d'emploi complet (PDF — 3,0 Mo)**](docs/GLM-Desktop-Mode-d-emploi-complet.pdf)
+
+<sub>Édition décembre 2026 · version du guide 2.22.14 · 35 pages illustrées.</sub>
+
+<br clear="right" />
+
+## 🚀 Installation
+
+### ⚡ Installation en une commande
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/actionazero/glm-desktop/main/scripts/install.sh | bash
+```
+
+Le script installe automatiquement :
+
+- les dépendances système et les outils de l'application (`git`, `python`,
+  capteurs d'écran, OCR, voix, Computer Use…) ;
+- **Ollama** et les modèles locaux actuels : `gemma4:e2b` (planner et worker
+  par défaut), `lfm3:1.7b` et `nomic-embed-text` ;
+- **GLM Desktop** (paquet Arch sur Arch/BigLinux/Omarchy, AppImage ailleurs) ;
+- l'agent **OpenCode** utilisé par la Flotte ;
+- les modèles **Whisper** et **Piper** (dictée et synthèse vocale) ;
+- la configuration de l'application : planner `gemma4:e2b` (5/5 au benchmark
+  planificateur), embeddings `nomic-embed-text`, voix Whisper/Piper.
+
+Options utiles : `--dry-run`, `--skip-models`, `--skip-voice`, `--skip-agent`,
+`--skip-system`, `--skip-app`, `--skip-config`, `--configure-only`,
+`--force-config`, `--appimage`, `--version x.y.z`. Les opérations système passent
+par `pkexec` (ou `sudo` si `GLM_USE_SUDO=1`). L'AppImage et le paquet actuel
+demandent **glibc ≥ 2.39** (Arch, Ubuntu 24.04+, Debian 13+, Fedora 40+) ;
+le paquet Arch est le canal recommandé sur BigLinux/Omarchy.
+
+### Installation manuelle
+
+Deux canaux officiels : **paquet Arch local** (Arch, Omarchy, BigLinux/KDE
+Plasma) et **AppImage x86_64** (glibc ≥ 2.39). Les releases sont signées GPG
+et Minisign.
+
+```bash
+# Arch / Omarchy / BigLinux — paquet local
+git clone https://github.com/actionazero/glm-desktop.git
+cd glm-desktop
+makepkg -f --nodeps
+pkexec pacman -U glm-desktop-2.22.14-1-x86_64.pkg.tar.zst
+glm --version        # glm 2.22.14
+glm doctor           # diagnostic matériel, Ollama, agents, outils
+
+# AppImage (depuis la dernière release)
+chmod +x GLM-Desktop_2.22.14_amd64.AppImage
+./GLM-Desktop_2.22.14_amd64.AppImage
+```
+
+### Prérequis
+
+- **Arch / BigLinux** : `base-devel rust nodejs pnpm gtk3 webkit2gtk-4.1 libsoup3`,
+  `bubblewrap`, `wl-clipboard`, `tesseract`, `poppler`, `ollama`, `whisper-cpp`,
+  `gnome-keyring`.
+- **Captures d'écran** : `spectacle` + `xdg-desktop-portal-kde` sur
+  **BigLinux/KDE Plasma** ; `grim` + `slurp` + `xdg-desktop-portal-hyprland`
+  sur **Omarchy/Hyprland**.
+- **Computer Use** : `wtype` + `wlrctl` (AUR) sous Wayland wlroots/Hyprland,
+  ou `ydotool` + `ydotoold` (service utilisateur actif, accès `/dev/uinput`)
+  sous KDE Plasma/BigLinux.
+- **TTS Piper** : `uv tool install piper-tts` (installe `~/.local/bin/piper`,
+  version ≥ 1.3 requise pour les voix Piper 1.5 ; l'ancien `piper-tts-bin`
+  1.2.0 de BigLinux est incompatible : « Phonemes must be one codepoint »).
+- Guides dédiés : [docs/BIGLINUX.md](docs/BIGLINUX.md) et
+  [docs/OMARCHY.md](docs/OMARCHY.md).
+
+### Vérifier les téléchargements
+
+Clé de signature : `1FD5F719C223D0FCA930786D876CA28A37D4704A`
+(`Action Azero <actionazero@gmail.com>`, clé publique dans
+[packaging/glm-desktop-signing.asc](packaging/glm-desktop-signing.asc)).
+
+```bash
+gpg --import packaging/glm-desktop-signing.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
+gpg --verify glm-desktop-2.22.14-1-x86_64.pkg.tar.zst.asc \
+  glm-desktop-2.22.14-1-x86_64.pkg.tar.zst
+```
+
+L’updater intégré vérifie en plus une signature **Minisign** avec la clé
+publique embarquée avant d’accepter un paquet.
+
+## ⚡ Démarrage rapide
+
+1. Lancez GLM Desktop et vérifiez le modèle dans la pastille en haut
+   (`ollama pull gemma4:e2b` pour le planificateur local recommandé, ou
+   `lfm3:1.7b` pour le chat ; le doctor suggère le modèle adapté à votre VRAM).
+2. **Réglages → Modèles & Providers** : ajoutez un provider cloud (clé dans le
+   trousseau), ajustez le contexte Ollama (`num_ctx`) ou les modèles par défaut
+   Chat / Code / Vision.
+3. **Réglages → Apparence → Interface** : restez en **Essentiel** pour le cœur
+   du produit, passez en **Avancé** pour afficher les vues étendues.
+4. **Travail → Missions** : choisissez un dossier de travail, un modèle avec
+   outils, décrivez un objectif vérifiable avec sa commande de test et suivez la
+   mission (statut, coût, jetons, diff, vérification, rapport).
+5. **Ctrl+K** : palette globale pour retrouver sessions, messages, documents,
+   bots, compétences, connecteurs, automatisations, prompts et réglages.
+
+### BigLinux / KDE Plasma
+
+- Wayland natif et identifiant `glm-desktop` aligné sur le `.desktop` (icône et
+  nom corrects dans KWin).
+- Captures d'écran via **Spectacle** ; `grim`/`wtype`/`wlrctl` (wlroots) ne
+  sont pas pris en charge par KWin et renvoient un message explicite.
+- Computer Use clavier/pointeur via **ydotool** + `ydotoold` (`press_key` gère
+  `ctrl+l`, `ctrl+shift+t`, `f5`…) ; `glm doctor` vérifie le service et
+  `/dev/uinput`.
+- Règles de fenêtre KWin, raccourci `Meta+G`, fallback NVIDIA
+  `WEBKIT_DISABLE_DMABUF_RENDERER=1` et service Ollama utilisateur : voir
+  [docs/BIGLINUX.md](docs/BIGLINUX.md).
+
+## 🗂️ Documentation
+
+- [MODE D'EMPLOI](docs/manuel.html) — source HTML du guide utilisateur PDF (généré par `scripts/build-manual.sh`)
+- [BIGLINUX](docs/BIGLINUX.md) — intégration KDE Plasma (BigLinux), KWin, Spectacle, ydotool, Secret Service
+- [OMARCHY](docs/OMARCHY.md) — intégration Hyprland, raccourcis, notifications
+- [ARCHITECTURE](docs/ARCHITECTURE.md) — crates, flux, serveur local, données, palette
+- [MODULES](docs/MODULES.md) — périmètre, niveaux de support, modèle local et modules retirés
+- [BENCHMARK](docs/BENCHMARK.md) — tâches, métriques, runner multi-modèles, benchmark de la Flotte (`glm benchmark agents`) et dépôts réels
+- [PROVIDERS](docs/PROVIDERS.md) — providers, tool-calling, 11 connecteurs
+- [ADAPTERS](docs/ADAPTERS.md) — 17 adaptateurs de la flotte et validation registre
+- [COMPUTER_USE](docs/COMPUTER_USE.md) — captures et contrôle Wayland (KDE et wlroots)
+- [PLUGIN_GUIDE](docs/PLUGIN_GUIDE.md) — plugins déclaratifs, permissions et exemple
+- [PERFORMANCE](docs/PERFORMANCE.md) — mesures réelles et optimisations
+- [DESIGN](docs/DESIGN.md) — design system Graphite Aurora
+- [PACKAGING](packaging/README.md) — paquet Arch local et AppImage
+- [RELEASE](docs/RELEASE.md) — clés, signatures, publication et vérification
+- [DECISIONS](docs/DECISIONS.md) — choix techniques
+- [CHANGELOG](docs/CHANGELOG.md) — historique des versions et preuves
+- [SÉCURITÉ](SECURITY.md) · [CONTRIBUER](CONTRIBUTING.md)
+
+## 🧪 Qualité et sécurité
+
+- **Frontend** : ESLint strict + Prettier, typecheck TypeScript, **345 tests
+  Vitest / 76 fichiers**, **40 tests E2E Playwright / 11 fichiers**, axe-core
+  WCAG 2/2.1 A/AA (**0 violation** sur les vues auditées).
+- **Rust** : `cargo fmt --check`, clippy workspace `-D warnings`, **671 tests**
+  unitaires et d'intégration (plateforme, missions, Computer Use, updater
+  Minisign, réglages, images, backup, benchmark…).
+- **Audits** : `cargo audit` sans vulnérabilité (2 avertissements `unmaintained`
+  autorisés), `cargo deny check` OK, `pnpm audit --prod --audit-level=high` OK.
+- **Sécurité** : politique complète dans [SECURITY.md](SECURITY.md)
+  (signalement privé GitHub Security Advisories, délais 72 h / 7 jours) ;
+  sandbox `bwrap`, approbations révocables, secrets au Secret Service, zéro
+  télémétrie.
+- **Releases** : paquets signés GPG et Minisign, SHA256SUMS vérifiable.
+
+## 🛠️ Développement
+
+```bash
+# Prérequis Arch / Omarchy (remplacer grim/slurp par spectacle sous BigLinux/KDE Plasma)
+pkexec pacman -S --needed base-devel rust nodejs pnpm gtk3 webkit2gtk-4.1 \
+  libsoup3 bubblewrap wl-clipboard grim slurp tesseract poppler ollama \
+  whisper-cpp gnome-keyring wtype
+pkexec pacman -S --needed spectacle xdg-desktop-portal-kde   # BigLinux / KDE Plasma
+# Computer Use clavier/pointeur (Wayland wlroots/Hyprland uniquement ; X11 et KWin non pris en charge)
+yay -S --needed wlrctl                     # pointeur Wayland (AUR)
+pkexec pacman -S --needed tesseract-data-fra   # OCR français (optionnel)
+# TTS Piper : uv tool install piper-tts     # installe ~/.local/bin/piper
+
+pnpm install
+pnpm dev           # UI seule dans le navigateur
+pnpm tauri dev     # application complète (Tauri + Wayland)
+pnpm check         # typecheck + Vitest + fmt + clippy + tests Rust + E2E
+pnpm e2e           # Playwright (Chrome système ou Chromium)
+```
+
+Build : `scripts/build-appimage.sh` pour l’AppImage (Tauri + linuxdeploy,
+permissions et cache normalisés) ; `makepkg -f --nodeps` pour le paquet Arch
+local.
+
+## 🏗️ Architecture
+
+```
+apps/desktop/     Tauri 2 + React 19 (UI + backend Rust)
+crates/           glm-core, glm-llm, glm-server, glm-connect, glm-agents,
+                  glm-mcp, glm-memory, glm-voice, glm-tools, glm-cli,
+                  glm-plugins, glm-meter
+packages/ui       tokens Graphite Aurora
+packages/shared   types IPC
+packaging/        .desktop, clé GPG de signature
+docs/             guides, architecture, captures, mode d'emploi PDF, page HTML
+```
+
+SQLite **schéma v35** (migrations idempotentes, FTS5, RAG, missions,
+orchestration, sauvegarde pré-migration) ; secrets dans le Secret Service ;
+outils sandboxés `bwrap`. Détails : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## 🌐 Page HTML de l'application
+
+La page vitrine statique se trouve dans [`docs/index.html`](docs/index.html)
+(assets dans `docs/assets/` et `docs/screenshots/`) et est publiée via GitHub
+Pages à l'adresse **https://actionazero.github.io/glm-desktop/** lorsque
+Pages est activé sur le dépôt (branche `main`, dossier `/docs`).
+
+## 📌 Limites connues
+
+- **Canaux pris en charge** : paquet Arch local et AppImage uniquement.
+- **Missions** : les tâches d'une même mission s'exécutent séquentiellement ; le
+  parallélisme intra-mission n'est pas activé ; une preuve déterministe
+  (`verify_command` ou `fleet.testCommand`) est obligatoire dès qu'une mission
+  modifie des fichiers.
+- **Routage d'outils** : la découverte via `search_tools` est lexicale (nom,
+  description, synonymes) ; une sélection sémantique par embeddings n'est pas
+  encore branchée. Le réglage `agent.toolRouting` et `GLM_DISABLE_TOOL_ROUTER`
+  permettent de revenir au catalogue complet.
+- **Modèles locaux** : les planificateurs `gemma4:e2b` (5/5, 33,4 s) et
+  `lfm3:1.7b` (5/5, 122,2 s avec `think:false`) sont les deux modèles locaux
+  retenus.
+  Sur 6 Go de VRAM, `gemma4:e2b` corrige `bug-fix` en 193,6 s avec tests et
+  verdict LLM PASS (212,9 s au benchmark) ; le vérificateur JSON a été durci en
+  2.22.11 (parsing tolérant et tentative unique de réparation guidée,
+  fail-closed conservé). `lfm3:1.7b` dépasse 600 s en mission complète avec son
+  propre planificateur. Un planificateur cloud accélère les missions tout en
+  gardant un worker local.
+- **Retiré** : YouTube, Studio vidéo et suite ArtCraft (2.18.1) ; les
+  adaptateurs non validés et les connecteurs à dépendance manquante restent à
+  revérifier.
+- **Secrets des bundles** : inclus uniquement sur demande explicite, stockés en
+  clair dans le ZIP (avertissement et confirmation), non chiffrés ; restauration
+  sur second opt-in.
+- **API locale** : le serveur relaie `tools`/`tool_choice` mais n’exécute
+  jamais d’outil ; `parallel_tool_calls` n’est pas interprété ; l’embedding
+  local est lexical, pas un modèle neuronal ; Anthropic refuse
+  `temperature` + `top_p` simultanément.
+- **E2E** : la suite navigateur utilise des mocks locaux déterministes et ne
+  remplace pas les tests Rust/Tauri ni les providers réels.
+- **Import** : seuls les trois formats documentés sont reconnus ; pièces
+  jointes, images et tool calls des exports ne sont pas réimportés.
+
+## 🤝 Contribuer
+
+Issues et suggestions via les modèles GitHub ; lire
+[CONTRIBUTING.md](CONTRIBUTING.md), créer une branche, lancer `pnpm check`
+puis ouvrir une pull request. Vulnérabilités : signalement privé via
+[SECURITY.md](SECURITY.md). Aucun secret ne doit être commité.
+
+## 📄 Licence
+
+[MIT](LICENSE) — Action Azero.

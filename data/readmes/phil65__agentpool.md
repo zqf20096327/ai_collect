@@ -182,6 +182,7 @@ AgentPool can expose your agents through multiple server protocols:
 | **OpenCode** | `agentpool serve-opencode` | OpenCode TUI/Desktop - supports remote filesystems via fsspec |
 | **MCP** | `agentpool serve-mcp` | Expose tools to other agents |
 | AG-UI | `agentpool serve-agui` | AG-UI compatible frontends |
+| A2A | `agentpool serve-a2a` | Agents of other frameworks |
 | OpenAI API | `agentpool serve-api` | Drop-in OpenAI API replacement |
 
 The **ACP server** is ideal for IDE integration - it provides real-time tool confirmations and session management. The **OpenCode server** enables the OpenCode TUI to control AgentPool agents, including agents operating on remote environments (Docker, SSH, cloud sandboxes).
@@ -191,7 +192,7 @@ The **ACP server** is ideal for IDE integration - it provides real-time tool con
 - **Structured Output**: Define response schemas inline or import Python types
 - **Storage & Analytics**: Track all interactions with configurable providers
 - **File Abstraction**: UPath-backed operations work on local and remote sources
-- **Triggers**: React to file changes, webhooks, or custom events
+- **Triggers**: React to file changes, schedules, your own functions, or events of any MCP server
 - **Streaming TTS**: Voice output support for all agents
 
 ## Usage Patterns

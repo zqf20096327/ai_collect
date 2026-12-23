@@ -11,7 +11,7 @@
   <a href="https://github.com/Travsr-com/travsr/releases/latest"><img src="https://img.shields.io/github/v/release/Travsr-com/travsr?style=flat-square&logo=github&label=release&color=blue" alt="Latest release"/></a>
   <a href="https://www.npmjs.com/package/@travsr.com/travsr"><img src="https://img.shields.io/npm/v/%40travsr.com%2Ftravsr?style=flat-square&logo=npm&logoColor=white&label=npm" alt="npm"/></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=travsr.travsr-vscode"><img src="https://img.shields.io/badge/vs%20code-extension-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white" alt="VS Code extension"/></a>
-  <a href="#build-from-source"><img src="https://img.shields.io/badge/rust-1.89%2B-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.89+"/></a>
+  <a href="#build-from-source"><img src="https://img.shields.io/badge/rust-1.90%2B-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.90+"/></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-stdio%20%2B%20SSE-1f6feb?style=flat-square" alt="MCP"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="Apache 2.0"/></a>
 </p>
@@ -142,6 +142,59 @@ travsr repos
 The single `--global` MCP server serves all of them. When you ask about a
 symbol, it searches all registered repos and prefixes results with
 `[repo-name]` so you always know which codebase the answer came from.
+
+### A folder of repos (workspace)
+
+Run `travsr init` in a folder that is not a git repo but holds repos below it,
+and travsr lists the repos it found and asks before changing them (`--yes`
+skips the prompt, `--dry-run` only lists them). Each repo is then initialized
+exactly as `travsr init` inside it would be: its own `.travsr/graph.db`, git
+hooks and registry entry. The folder gets `.travsr/workspace.toml` listing the
+members, and one MCP server for all of them, `travsr mcp --stdio --workspace
+<folder>`. It works like `--global` limited to those repos: pass `repo` to ask
+one of them, or leave it out to search all of them. Run `travsr init` there
+again after cloning another repo and the running server picks it up.
+
+Each member retains its own index. Workspace and global queries qualify graph
+identities by checkout and connect a repository to another registered checkout
+it declares as a dependency: by path in Cargo, npm, Python (including
+`[tool.uv.sources]`), C# `ProjectReference`, PHP `composer.json` and Dart
+`pubspec.yaml`; by exact `groupId:artifactId` and version in Maven; and for Go
+modules when the module path, Git origin, release tag and indexed commit agree.
+Ruby, Gradle, sbt, Swift and C/C++ dependencies are not connected yet.
+
+Calls across repositories are compiler-resolved for Rust. For Go, TypeScript,
+JavaScript and Python they are source-syntax candidates (an import of the
+dependency plus a call through it), labeled `[source candidate]`. Other
+languages get the repository edge only. The system graph distinguishes
+manifest dependencies from calls. Repositories can live anywhere:
+
+```bash
+travsr workspace create ~/systems/my-system
+travsr workspace add ~/projects/frontend --workspace ~/systems/my-system
+travsr workspace add ~/services/backend --workspace ~/systems/my-system
+travsr graph --workspace ~/systems/my-system --format json
+travsr ui --workspace ~/systems/my-system --open
+```
+
+Use `travsr workspace clone <git-url> <destination> --workspace <dir>` to clone
+and index a Git repository, optionally with `--revision <commit-or-ref>`.
+`travsr graph --global` and the browser's System graph page show all registered
+repositories; `travsr mcp --stdio --global` exposes the same scope.
+
+`travsr status` in the folder reports each member; commands that act on one
+index (`fsck`, `embed`, `daemon`) ask you to run them inside a member. Linked
+worktrees are listed but not initialized, and source files outside every
+member are not indexed.
+
+### A folder without git (plain mode)
+
+`travsr init` in a folder with no git repo and no repos below it indexes the
+folder itself. Without git hooks, the file watcher keeps it fresh while the
+daemon runs, and the whole folder is re-scanned each time the daemon starts, so
+edits made while it was stopped are caught up. `.gitignore` files in the folder
+are honored; one in a folder above it is not. `travsr status` shows
+`freshness: watcher`. Your home directory and `/` are refused.
 
 ---
 
@@ -330,8 +383,12 @@ travsr pattern <regex>               Graph-scoped text search for what the graph
 travsr index                         Index without installing hooks or registering the repo
 travsr graph <query>                 Show dependency graph for a symbol or file
 travsr graph --all                   Show graph for the entire indexed repository
+travsr graph --global                Show the registered repository dependency graph
+travsr graph --workspace <dir>       Show the dependency graph of a workspace
+travsr workspace --help              Create, add, clone, remove, or list repository collections
 travsr mcp --stdio                   Start the MCP stdio server (single-repo, cwd-based)
 travsr mcp --stdio --global          Start the MCP stdio server (all registered repos)
+travsr mcp --stdio --workspace <dir> Start the MCP stdio server (the repos of one workspace)
 travsr mcp --stdio --db <path>       Start the MCP stdio server (explicit db path)
 travsr serve                         Serve MCP over HTTP/SSE with bearer-token auth (loopback by default)
 travsr ui                            Browse the graph in a web browser at http://localhost:7330 (--open, --port)
@@ -802,7 +859,7 @@ git clone https://github.com/Travsr-com/travsr
 cd travsr
 
 # Build (SQLite backend)
-cargo build --release   # requires Rust 1.89+
+cargo build --release   # requires Rust 1.90+
 
 # Override the npm-installed binary with a local build
 cp target/release/travsr $(which travsr)
@@ -813,14 +870,14 @@ export TRAVSR_BINARY=/path/to/travsr/target/release/travsr
 **Platform support:** macOS (x86\_64 + arm64), Linux (x86\_64 + aarch64), Windows (x86\_64).
 Pre-built binaries are available on the [Releases](https://github.com/Travsr-com/travsr/releases) page.
 
-**MSRV:** Rust 1.89 (verified in CI on every commit).
+**MSRV:** Rust 1.90 (verified in CI on every commit).
 
 ---
 
 ## Troubleshooting
 
-- **`not inside a git repository`**
-  Run `git init` before `travsr init`.
+- **`not inside a git repository or a folder travsr init has indexed`**
+  Run `travsr init` in the folder first. Git is optional: without it the folder is indexed in plain mode.
 
 - **`not initialized: run travsr init`**
   Run `travsr init` in the repo root before using `graph`, `ask`, `status`, or `mcp`.

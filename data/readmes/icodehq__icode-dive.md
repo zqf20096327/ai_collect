@@ -29,13 +29,13 @@
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-08C?style=flat"></a>
   <img alt="Platforms: Windows, macOS, Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-08C?style=flat">
   <img alt="Telemetry: none" src="https://img.shields.io/badge/telemetry-none-08C?style=flat">
-  <img alt="Version: v0.5.8" src="https://img.shields.io/badge/version-v0.5.8-08C?style=flat">
+  <img alt="Version: v0.5.12" src="https://img.shields.io/badge/version-v0.5.12-08C?style=flat">
 </p>
 
 ## Quick start
 
 1. **Download and install** the latest build for [Windows, macOS or Linux](https://github.com/icodehq/icode-dive/releases/latest). Unsigned builds show a first-launch warning; allow Screen Recording and Accessibility permissions when asked.
-2. **Connect a realtime model.** On first launch, Onboarding asks for a provider: **Qwen-Omni-Realtime** (with a Qwen Workspace ID) or **Gemini Live**. Keys are stored in OS secure storage and passed only to the local sidecar.
+2. **Connect a realtime model.** On first launch, Onboarding asks for a provider: **Qwen-Omni-Realtime** (with a Qwen Workspace ID) or **Gemini Live**. Keys are stored in OS secure storage and passed only to the local sidecar. See [Model policy](#model-policy) for what we support and why.
 3. **Say what you want.** Press `Ctrl+Shift+Space` (`⌘+Shift+Space` on macOS), speak, and approve or deny the target-anchored Confirm Pill. Open the Console to inspect readable steps, raw events, JSONL and renderer-only replay.
 
 Using Claude Code, Codex or another agent? Point it at [`skills/icode-dive/SKILL.md`](skills/icode-dive/SKILL.md) for setup instructions.
@@ -53,6 +53,29 @@ Then try the Orb for coding agents: keep the error window active, say “fix thi
   <sub>Real Qwen-Omni-Realtime → Handoff Card → Claude Code run on an illustrative Studio project (live text input; narration added in post).<br/>
   <a href="docs/assets/demo/icode-dive-orb-real-demo.mp4">Watch the 37-second narrated video (MP4)</a> &nbsp;·&nbsp; <a href="https://icodehq.github.io/icode-dive/preview/dive-orb.html">Try the browser preview</a>.</sub>
 </p>
+
+<a id="model-policy"></a>
+## Model policy: only top-tier computer-use models are viable planners
+
+**Computer use is still model-limited.** The strongest computer-use models today are **turn-based, not realtime voice models** — and even they need a harness to be reliable:
+
+- **OSWorld 2.1** (Dec 2026; turn-based, partial credit, mostly vendor-reported): Claude Opus 5.5 81.8%, Claude Fable 5.1 80.7%, Claude Sonnet 5.5 80.1%, MiniMax M4 80.0%, Kimi K3.1 Pro 79.6%. These are not realtime scores and not strict pass rates.
+- **DuplexCUA-Bench** (Dec 2026; full-duplex voice computer use): API realtime systems complete only **47–52% of English Web tasks** and **11–23% of macOS tasks** on their own; Skydive's native streaming interface reaches **78.4%**.
+- **Our own 16-task evaluation** shows the same pattern: realtime models are strong eyes, ears and voices for explicit short commands, but they are not independent planners.
+
+That gap between API models and Skydive's native interface is why Dive treats the harness as part of the product, not a wrapper around a model.
+
+### What Dive supports today
+
+| Role | Support | Why |
+|---|---|---|
+| Voice + live execution | **Qwen3.8-Omni-Flash-Realtime**, **Gemini 4 Live** | Low-latency audio, interruption, screen frames and tool calls in one realtime session |
+| Planning / grounding | **Candidates under evaluation:** Claude Opus 5.5, Claude Sonnet 5.5, MiniMax M4, Kimi K3.1 Pro | Top turn-based computer-use models; they need a separate planner path and are not shipped yet |
+| Harness | Go sidecar | Active-window capture, accessibility targeting, verification, approvals, local journal |
+
+**We do not claim "any model works."** Weak or small models fail on real desktop tasks. We will list a planner model as supported only after it passes our own task suite. Rankings are dated, platform-dependent, mostly vendor-reported and not product benchmarks — see [Evaluation](https://icodehq.github.io/icode-dive/evaluating-realtime-models/) for methodology and caveats.
+
+**Current release status:** the realtime path is available now; turn-based planner integration is the next step, and the candidate models above are not shipped yet.
 
 ## Highlights
 
@@ -75,7 +98,7 @@ Then try the Orb for coding agents: keep the error window active, say “fix thi
 
 **Say it. Dive does it.** iCode Dive is an open-source, voice-first computer-use harness: a floating Orb, a transient state caption, an on-demand Console workspace, a transparent target Overlay, a target-anchored Confirm Pill, and a single Go sidecar. Say a goal: Dive observes the active window, asks a realtime vision model what to do, checks the action against your policy, shows an AI cursor halo, click ripples, drag path and keyboard/scroll HUD on the target while gliding the real cursor, and records every step. Side-effect actions can require explicit approval, run automatically, or stop at a dry-run plan. Your interaction surfaces are excluded from model screenshots by default.
 
-**Status: v0.5.8.** One realtime model (Qwen-Omni-Realtime or Gemini Live) handles microphone audio, spoken replies, optional active-window frames and policy-gated tool calls. The Go sidecar remains the harness around it — desktop bridges, policy, approvals, Confirm Pill, Overlay, local journal/history, coding-agent orchestration and JSON-RPC — while Electron is a thin shell. Download a release or build from source.
+**Status: v0.5.12.** One realtime model (Qwen-Omni-Realtime or Gemini Live) handles microphone audio, spoken replies, optional active-window frames and policy-gated tool calls. The Go sidecar remains the harness around it — desktop bridges, policy, approvals, Confirm Pill, Overlay, local journal/history, coding-agent orchestration and JSON-RPC — while Electron is a thin shell. Download a release or build from source.
 
 **More than a Skydive alternative: the Orb for coding agents.** Dive sees your screen, hears you, and resolves “this” and “that” against the UI. When the work belongs in code, it turns rough speech into a grounded prompt, captures the relevant visuals — the active window, referenced UI elements, the error or screen state — shows you both, waits for your voice confirmation, and hands the prompt plus visuals to your coding agent — Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi — in a structured headless session. One Orb. One active session. One local journal. <a href="https://icodehq.github.io/icode-dive/preview/dive-orb.html">Try the Orb preview</a>.
 
@@ -85,7 +108,7 @@ Then try the Orb for coding agents: keep the error window active, say “fix thi
 
 **STT is blind.** Claude Code `/voice` can hear "fix this." It cannot see the error, the button, or the window you are pointing at.
 
-**Realtime computer-use is not ready to run the whole job.** Skydive makes the realtime model do the work. Dive makes the realtime model the eyes and voice.
+**Realtime computer-use is not ready to run the whole job.** Skydive makes the realtime model do the work. Dive makes the realtime model the eyes and voice, with planning kept as a separate role gated to top-tier computer-use models (integration in progress). See [Model policy](#model-policy).
 
 **Coding agents are strong — and stuck in a terminal.** Dive gives them a clean, confirmed handoff — with the captured visuals — without taking over their loop.
 
@@ -328,7 +351,7 @@ Electron is a pure UI shell. All runtime logic lives in one Go sidecar process.
   <img src="assets/screenshots/orb-agent-architecture.png" alt="Dive architecture: Electron UI shell over JSON-RPC 2.0 / NDJSON stdio to a Go sidecar; the sidecar owns realtime session, handoff and policy, agent session host, computer-use tools, local journal and desktop bridge; your coding agent keeps its own loop in a structured headless session." width="100%" />
 </p>
 <p align="center">
-  <sub>Architecture: the v0.5.8 runtime with the Orb for coding agents. See the runtime map below for the sidecar components.</sub>
+  <sub>Architecture: the v0.5.12 runtime with the Orb for coding agents. See the runtime map below for the sidecar components.</sub>
 </p>
 
 ```text
@@ -523,6 +546,12 @@ Internal test and packaging switches (not user configuration; model protocol, en
 
 ## Evaluation snapshot
 
+### External benchmark context (Dec 2026)
+
+- **OSWorld 2.1 full set** (turn-based, partial credit, mostly lab-reported): Claude Opus 5.5 81.8%, Claude Fable 5.1 80.7%, Claude Sonnet 5.5 80.1%, MiniMax M4 80.0%, Kimi K3.1 Pro 79.6%, GPT-6 Astra 75.8%. Most scores are vendor-run; strict pass rates are much lower, and this is not a realtime benchmark.
+- **DuplexCUA-Bench** (arXiv 2612.32416): English Web top API systems Gemini 4 Live 51.8% and Qwen3.8-Omni-Flash-Realtime 47.3%; macOS top API GPT-Live 1.1 Astra 47.8%, Qwen 23.0%, Gemini 11.3%. Skydive's native interface scored **78.4%** overall (74.1% Web / 85.0% macOS) in a separate evaluation. API systems observed accessibility trees only, so this is not a like-for-like model comparison.
+- Sources: [BenchLM OSWorld 2.1](https://benchlm.ai/benchmarks/osworld-2-1), [DuplexCUA-Bench](https://arxiv.org/html/2612.32416v1), [MiniMax M4 technical report](https://arxiv.org/html/2612.11484).
+
 <p align="center">
   <strong>Why the realtime model alone is not enough.</strong> Today's realtime models are excellent eyes, ears and voices — not independent long-horizon planners. We benchmarked them. The data says the same thing.
 </p>
@@ -533,31 +562,30 @@ Internal test and packaging switches (not user configuration; model protocol, en
       <th align="left">Capability dimension</th>
       <th align="left">Qwen-Omni-Realtime</th>
       <th align="left">Gemini 4 Live</th>
-      <th align="left">Doubao-Seed-Realtime-1.0</th>
       <th align="left">OpenAI gpt-realtime-2.1</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td>Visual grounding</td><td><strong>6/9 (67%)</strong></td><td><strong>6/9 (67%)</strong></td><td><strong>6/9 (67%)</strong></td><td>pending</td></tr>
-    <tr><td>Multi-step tasks</td><td><strong>6/6 (100%)</strong></td><td><strong>5/6 (83%)</strong></td><td><strong>2/6 (33%)</strong></td><td>pending</td></tr>
-    <tr><td>Screen reading (voice)</td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td>pending</td></tr>
-    <tr><td>Voice grounding (EN / noise / ZH)</td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td><strong>5/9 (56%)</strong></td><td>pending</td></tr>
-    <tr><td>Tool calling (voice)</td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td>pending</td></tr>
-    <tr><td>Voice output</td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td>pending</td></tr>
-    <tr><td>Ambiguous instructions (voice)</td><td><strong>8/9 (89%)</strong></td><td><strong>7/9 (78%)</strong>*</td><td><strong>0/9 (0%)</strong></td><td>pending</td></tr>
-    <tr><td>Interruption / recovery (probe)</td><td><strong>PASS 2/2</strong></td><td><strong>PASS 3/3</strong> (VAD barge-in)</td><td><strong>PASS 2/2</strong></td><td>pending</td></tr>
-    <tr><td><strong>Voice-first 16-task suite</strong></td><td><strong>44/48 (92%)</strong></td><td><strong>42/48 (88%)</strong></td><td><strong>28/48 (58%)</strong></td><td>pending</td></tr>
-    <tr><td>Text input (not scored)</td><td>native text turn: supported</td><td>native text turn: supported</td><td><strong>NOT SUPPORTED</strong></td><td>pending</td></tr>
+<tr><td>Visual grounding</td><td><strong>6/9 (67%)</strong></td><td><strong>6/9 (67%)</strong></td><td>pending</td></tr>
+<tr><td>Multi-step tasks</td><td><strong>6/6 (100%)</strong></td><td><strong>5/6 (83%)</strong></td><td>pending</td></tr>
+<tr><td>Screen reading (voice)</td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td>pending</td></tr>
+<tr><td>Voice grounding (EN / noise / ZH)</td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td>pending</td></tr>
+<tr><td>Tool calling (voice)</td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td>pending</td></tr>
+<tr><td>Voice output</td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td>pending</td></tr>
+<tr><td>Ambiguous instructions (voice)</td><td><strong>8/9 (89%)</strong></td><td><strong>7/9 (78%)</strong>*</td><td>pending</td></tr>
+<tr><td>Interruption / recovery (probe)</td><td><strong>PASS 2/2</strong></td><td><strong>PASS 3/3</strong> (VAD barge-in)</td><td>pending</td></tr>
+<tr><td><strong>Voice-first 16-task suite</strong></td><td><strong>44/48 (92%)</strong></td><td><strong>42/48 (88%)</strong></td><td>pending</td></tr>
+<tr><td>Text input (not scored)</td><td>native text turn: supported</td><td>native text turn: supported</td><td>pending</td></tr>
   </tbody>
 </table>
 
 <p align="center">
-  <sub>Qwen and Gemini columns use the 18 Dec 2026 harness update (clarification prompt + pre-action gate); their baseline scores were Qwen 36/48 (75%) and Gemini 35/48 (73%, including two spoken-form <code>4821</code> answers). Doubao was not rerun and remains on baseline. *Ambiguity strict keyword scores: Qwen 8/9, Gemini 7/9; semantic review counts two additional valid Gemini clarifications (9/9) with zero side effects. Clear tasks: 0/39 false blocks for both. Qwen sessions auto-enable a Qwen 3.8 Omni grounder when a workspace and API key are configured (default prefer: 2–3/3 scroll-to-Launch; query-only require: 2/3); Gemini remained at 1/3. <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/2026-12-18-harness-clarify-grounder.md">Harness update report</a>.</sub><br/>
+  <sub>Qwen and Gemini columns use the 18 Dec 2026 harness update (clarification prompt + pre-action gate); their baseline scores were Qwen 36/48 (75%) and Gemini 35/48 (73%, including two spoken-form <code>4821</code> answers). *Ambiguity strict keyword scores: Qwen 8/9, Gemini 7/9; semantic review counts two additional valid Gemini clarifications (9/9) with zero side effects. Clear tasks: 0/39 false blocks for both. Qwen sessions auto-enable a Qwen 3.8 Omni grounder when a workspace and API key are configured (default prefer: 2–3/3 scroll-to-Launch; query-only require: 2/3); Gemini remained at 1/3. <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/2026-12-18-harness-clarify-grounder.md">Harness update report</a>.</sub><br/>
   <sub>Qualification gate: hosted realtime API with native audio, screen frames and Function Calling in the same session. OpenAI gpt-realtime-2.1 is a qualified candidate; results pending adapter and API key.</sub>
 </p>
 
 <p align="center">
-  <strong>Verdict:</strong> today's flagship Realtime models are reliable executors for explicit, short multi-step voice commands — not independent planners for ambiguous or long-horizon work. Baseline ambiguity was 0/9 for all three qualified models; the harness clarification gate raised Qwen to 8/9 and Gemini to 7/9 strict (9/9 by semantic review) with no clear-task regression (0/39 false blocks), while scroll-to-Launch remains 0/3 in the full suite (2–3/3 on Qwen with the auto-enabled grounder; Gemini 1/3). Doubao also lost multi-step reliability to malformed tool arguments. Clarification, task decomposition and success verification belong to the harness, not the model. OpenAI is pending.
+  <strong>Verdict:</strong> today's flagship Realtime models are reliable executors for explicit, short multi-step voice commands — not independent planners for ambiguous or long-horizon work. Baseline ambiguity was 0/9 for both qualified models; the harness clarification gate raised Qwen to 8/9 and Gemini to 7/9 strict (9/9 by semantic review) with no clear-task regression (0/39 false blocks), while scroll-to-Launch remains 0/3 in the full suite (2–3/3 on Qwen with the auto-enabled grounder; Gemini 1/3). Clarification, task decomposition and success verification belong to the harness, not the model. OpenAI is pending.
 </p>
 
 <p align="center">
@@ -584,7 +612,7 @@ A harness, not an assistant. An open-source alternative to OpenAI Skydive.
 | Status | Cross-platform (Windows, Linux, macOS); releases and source builds | Available on macOS | 30-minute macOS-only app; build from source | v0.6.2/v0.6.3 downloads |
 | Platforms | Cross-platform: Windows, Linux and macOS as equal targets; platform-neutral core CI-tested on all three; native desktop bridges and packaging per OS | macOS at launch | macOS 14+; Rust Win/Linux clients foundation | macOS, Windows, Linux |
 | Stack | Electron UI shell + Go sidecar (JSON-RPC/NDJSON) | OpenAI desktop app | Python brain + SwiftUI app | Electron + JavaScript |
-| Models | Realtime Qwen-Omni-Realtime and Gemini Live; no whisper or text-planning pipeline | GPT-6.1 Terra cloud only | Any model incl. local; ChatGPT plan via Codex CLI | Gemini Live default, ChatGPT/Codex sign-in, local Ollama |
+| Models | Realtime Qwen3.8-Omni-Flash-Realtime and Gemini 4 Live for voice/execution; turn-based planner candidates under evaluation; no “any model” claim | GPT-6.1 Terra cloud only | Any model incl. local; ChatGPT plan via Codex CLI | Gemini Live default, ChatGPT/Codex sign-in, local Ollama |
 | Capture | Active window only; own UI excluded | Desktop video + audio stream | Full screen; Private mode binds one app | Screen capture |
 | Safety | dry-run/review/auto, limits, loop guards, Confirm Pill, Esc×2, local audit + replay | Stop control and Esc×2 | Safety gate, modes, confirm irreversible, Esc×2 | Permissions and input guards |
 | Orb for coding agents | Realtime model sees the screen and voice-confirms a grounded prompt with captured visuals; your coding agent keeps its own loop in a structured headless session. No Console, no TUI, no harness picker | Computer-use voice for the screen | MCP server for Claude Code, Codex, Cursor; no integrated voice loop found | Not found in app code (15 Dec 2026) |
@@ -595,6 +623,8 @@ Guides and dated comparisons: [Why iCode Dive is a harness](https://icodehq.gith
 ## FAQ
 
 **Do I need an API key?** Yes for live sessions: iCode Dive currently connects to **Qwen-Omni-Realtime** or **Gemini Live**. Keys are stored in OS secure storage and passed only to the local sidecar; there is no hosted account. A deterministic mock provider is available for offline development and tests.
+
+**Why don't you support any model?** Computer use is still model-limited. The strongest planners are turn-based, while realtime voice models are better for fast conversation and execution; weak models fail on real desktop tasks. Dive gates planner models by benchmark results and our own task suite. See [Model policy](#model-policy).
 
 **Does it work offline?** Live sessions need network access to the configured realtime provider. Screen capture is active-window only; runs are stored locally as JSONL and frames, with no account and no telemetry.
 

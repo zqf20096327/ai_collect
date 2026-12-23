@@ -22,15 +22,20 @@
 
 <p align="center">
   <a href="https://miniork.dev/media/mini-ork-demo.mp4">
-    <img src="assets/mini-ork-demo.gif" alt="A code-fix run in the mini-ork IDE: classify, plan, implement, verify, three review lenses, publish, then Keep or Reject for each changed file" width="900">
+    <img src="assets/mini-ork-demo.gif" alt="A sample run in the mini-ork IDE: classify, plan, implement, verify, three review lenses, publish, then Keep or Reject for each changed file" width="900">
   </a>
 </p>
-<p align="center"><sub>A <code>code-fix</code> run in the mini-ork IDE: classify → plan → implement → verify → three review lenses on three model families → publish, then each changed file waits for Keep or Reject. Sample run from the <a href="https://miniork.dev/">walkthrough</a> · <a href="https://miniork.dev/media/mini-ork-demo.mp4">full-quality video</a>.</sub></p>
+<p align="center"><sub>A sample run in the mini-ork IDE: classify → plan → implement → verify → three review lenses on three model families → publish, then each changed file waits for Keep or Reject. The shipped <code>code-fix</code> recipe uses one reviewer. From the <a href="https://miniork.dev/">walkthrough</a> · <a href="https://miniork.dev/media/mini-ork-demo.mp4">full-quality video</a>.</sub></p>
 
 mini-ork turns a goal into a planned, executed, and **verified** run across a fleet of
-models: **classify → plan → execute → verify → reflect → improve**. Every verdict comes
-from what the code actually did when it ran — tests, type checks, schemas, execution in
-an isolated sandbox — not a model's opinion of its own output.
+models: **classify → plan → execute → verify → reflect**. In `code-fix`, the main recipe for
+code changes, a pass has to rest on evidence rather than on a model's opinion of its own
+output: static checks, the verification command you name, and a replay of its tests against
+the old code. If that command runs no tests, the run ends without a verdict and publishes
+nothing. A separate reviewer model can veto a result but can never create a pass. What a
+run teaches can feed later runs; improving mini-ork itself is a separate loop, described
+under
+[Self-improvement, gated](#self-improvement-gated).
 
 This page is the install guide. For the argument behind the project, see
 [Why mini-ork exists](docs/WHY.md).
@@ -56,7 +61,8 @@ The installer:
 - puts `mini-ork` on your PATH in `~/.local/bin`,
 - offers the first-run wizard when it is running on a terminal.
 
-From an existing checkout, the same install:
+To install from your own checkout instead, clone it and run `make install` (skip the clone
+if you already have one):
 
 ~~~bash
 git clone --recurse-submodules https://github.com/SourceShift/mini-ork.git
@@ -71,17 +77,17 @@ runtime does not need it; see [docs/UI.md](docs/UI.md) to build the IDE.
 
 ### Install as a Python package
 
-The same runtime is published to [PyPI](https://pypi.org/project/mini-ork/) for
-applications that want to *embed* mini-ork rather than run it:
+Every [release](https://github.com/SourceShift/mini-ork/releases) carries a wheel for
+applications that want to *embed* mini-ork rather than run it. It is not on PyPI yet:
 
 ~~~bash
-pip install mini-ork          # or: uv add mini-ork
+pip install https://github.com/SourceShift/mini-ork/releases/download/v0.12.0/mini_ork-0.12.0-py3-none-any.whl
 ~~~
 
 That gives you the in-process primitives — `Crucible` (execution-anchored
 verification), `dispatch_model` (heterogeneous model dispatch), `memory` and
 `router` — plus the typed spec objects, the extension registries, and a
-`mini-ork-python` entry point that prints the package version as a smoke check.
+`mini-ork-python` entry point as a smoke check.
 
 It does **not** give you a runner. `recipes/`, `schemas/`, `config/`, `bin/mini-ork`
 and the installer live in the checkout, and the `MiniOrk` orchestrator shells out
@@ -89,13 +95,14 @@ to `bin/mini-ork` — so it needs `root=` (or `MINI_ORK_ROOT`) pointing at a
 checkout. For the full system, use the installer above.
 
 See [docs/PYTHON-SDK.md](docs/PYTHON-SDK.md) for both layers, and
-[docs/operator/pypi-publish.md](docs/operator/pypi-publish.md) for how a release
-reaches PyPI.
+[docs/operator/pypi-publish.md](docs/operator/pypi-publish.md) for how releases will
+reach PyPI.
 
 ## First run: `mini-ork onboard`
 
 One command takes a fresh machine to a workspace you can run a recipe in. It never
-calls a model and never spends money — every step is a local check or a local build.
+calls a model and never spends money. The core steps are local; the optional components
+may download from GitHub.
 
 ~~~bash
 cd ~/my-project
@@ -109,17 +116,21 @@ mini-ork onboard
 | provider lanes | Reports whether credentials are stored, or names the command that adds them |
 | contextnest | *Optional:* clones, builds, and seeds a config for the local memory service |
 | zed | *Optional:* wires mini-ork's agent + MCP servers into Zed's `settings.json` |
+| claude, codex, gemini | *Optional:* installs the read-only mini-ork plugin into Claude Code, Codex or Gemini CLI |
 
-Optional components are offered only when their toolchain is present (`cargo`, `zed`),
-and each can be chosen explicitly:
+An optional component is on by default when its executable is on `PATH`: `cargo` for
+ContextNest, `zed` for Zed, and `claude`, `codex` or `gemini` for the plugin in that
+harness. Choose with `--with <list>`, or skip one with `--no-<name>`:
 
 ~~~bash
-mini-ork onboard --with contextnest,zed      # force both
-mini-ork onboard --no-contextnest --no-zed   # core only
-mini-ork onboard --dry-run                   # print the plan, change nothing
-mini-ork onboard -y                          # accept defaults (scripts, CI)
-mini-ork onboard --json                      # machine-readable step results
-mini-ork onboard --help                      # every flag
+mini-ork onboard --with contextnest,zed   # force both
+mini-ork onboard --dry-run                # print the plan, change nothing
+mini-ork onboard -y                       # accept defaults (scripts, CI)
+mini-ork onboard --json                   # machine-readable step results
+mini-ork onboard --help                   # every flag
+
+# core only
+mini-ork onboard --no-contextnest --no-zed --no-claude --no-codex --no-gemini
 ~~~
 
 Exit codes: `0` done (skipped components are fine), `1` a selected component failed
@@ -129,8 +140,11 @@ every default.
 ### ContextNest — local memory substrate
 
 A Rust HTTP service that remembers what past sessions decided, failed at, verified, and
-shipped. The wizard seeds `config/contextnest.yaml` in the **simple** tier; with
-`--secure` it writes nothing and requires `CN_TOKEN` before the service will start.
+shipped. The wizard seeds `.mini-ork/config/contextnest.yaml` in the **simple** tier
+(under `$MINI_ORK_HOME` instead, if you set it). For the secure tier, run it with
+`--secure`, or set `tier: secure` in that file, and put `CN_TOKEN` in the secret store. A
+missing token is then an error, never a fallback to the simple tier, and `--secure` reports
+a failure when an existing config or `CN_TIER` would leave you outside the secure tier.
 
 ~~~bash
 mini-ork onboard --with contextnest     # clone + cargo build --release + seed config
@@ -160,7 +174,8 @@ See [docs/ZED.md](docs/ZED.md) and [docs/UI.md](docs/UI.md).
 
 The repository root is also a plugin for the agent harnesses, so the harness you
 already use can read mini-ork's runs, learnings and cost, carry the mini-ork
-skill, and (when you opt in) start and certify runs. One line per host:
+skill, and (when you opt in) start and certify runs. Claude Code, Codex and Gemini CLI
+install with one line each, or all together with `mini-ork hosts setup`:
 
 ~~~bash
 claude plugin marketplace add SourceShift/mini-ork && claude plugin install mini-ork@sourceshift
@@ -168,11 +183,15 @@ codex plugin marketplace add SourceShift/mini-ork && codex plugin add mini-ork@s
 gemini extensions install https://github.com/SourceShift/mini-ork
 ~~~
 
-The plugin's MCP server is **read-only** by default. Run control (`start_run`,
-`stop_run`, `certify`) is a separate server you enable on purpose:
+Cursor is manual for now: copy or clone the repository into
+`~/.cursor/plugins/local/mini-ork/`.
+
+The plugin's MCP server is **read-only** by default. Run control is a separate server you
+enable on purpose. It adds 12 tools: start, watch and stop runs, run `certify`, list and
+draft recipes, and propose kickoffs and schedules that you then confirm:
 
 ~~~bash
-mini-ork hosts setup --control        # wires it into every host found on PATH
+mini-ork hosts setup --control   # Claude Code, Codex and Gemini CLI, when on PATH
 ~~~
 
 `mini-ork` itself must be on `PATH` (the installer above puts it there); the
@@ -184,23 +203,41 @@ plugin ships no engine. Details, the hook list and uninstall:
 ~~~bash
 cd ~/my-project
 mini-ork onboard                      # initialize the project
-mini-ork providers configure <lane>   # hidden prompt; keys never touch argv
+mini-ork providers configure <lane>   # once per provider; hidden prompt, keys never touch argv
 mini-ork doctor                       # preflight with a verdict; ends with one Next: command
 
-cp ~/.local/share/mini-ork/examples/01-hello-world/kickoff.md ./kickoff.md
-
-# Check the wiring first: no model calls, no spend.
-MINI_ORK_DRY_RUN=1 mini-ork run code-fix ./kickoff.md
-mini-ork validate
+# Write kickoff.md for one small bug (see below), then check the wiring.
+MINI_ORK_DRY_RUN=1 mini-ork run code-fix ./kickoff.md   # no model calls, no spend
+mini-ork validate   # static checks, and a one-token test request to each provider it can probe
 
 # Then run it for real.
 mini-ork run code-fix ./kickoff.md
 ~~~
 
-A kickoff states the target repository, allowed files, intended artifact, and the
-command or rule that proves success. Run artifacts land in `.mini-ork/runs/`, recorded
-state in `.mini-ork/state.db`. Review `.mini-ork/config/agents.yaml` to change which
-lane serves which role.
+Before the real run, every role `code-fix` uses needs a working lane. By default those are
+Claude, Codex and MiniMax. With a single provider, point every role in
+`.mini-ork/config/agents.yaml` at it, including `codex_lens` and `judge`; `code-fix` then
+runs without model-written blind tests (see [Model access](#requirements)). Lanes that call
+an Anthropic-style endpoint are probed first: when the provider rejects the key or is out
+of quota, the run stops after planning, before any step of the recipe starts. Lanes that
+use a command-line tool's own login, such as Codex, cannot be probed: the run warns and
+goes on, or stops if you set `MO_LANE_REQUIRE_VERIFICATION=1`. OpenAI-compatible
+lanes are not probed either. A key that is not set at all does not stop the run at the
+start: it only shows when a step needs that lane. `mini-ork doctor` finds it beforehand.
+
+Pick a small bug in a repository that has a test suite. The kickoff says what is wrong,
+which files may change, and, under `## Verification commands`, the test command that
+proves the fix. Give it a command that runs tests: `code-fix` then publishes only when a
+test fails on the old code and passes on the new code. With a command that only builds or
+lints there is nothing to replay: the run ends without a verdict and publishes nothing. An
+edit that only touches documentation is not a good first run either; the
+`docs` recipe is for those.
+
+When the checks and the reviewer pass, `code-fix` commits the fix to the branch you have
+checked out. To review it first, add `--workspace worktree`: the change then stays on its
+own branch in a separate worktree. (The Keep or Reject step in the video above belongs to
+the IDE.) Run artifacts land in `.mini-ork/runs/`, recorded state in `.mini-ork/state.db`.
+Review `.mini-ork/config/agents.yaml` to change which lane serves which role.
 
 ### Prove a fix in one command
 
@@ -217,7 +254,8 @@ exit code: 1
 ~~~
 
 Exit codes `0` PROVEN, `1` REFUTED, `2` UNVERIFIED — it abstains rather than guesses,
-so CI can gate on it. Needs Docker and one model lane.
+so CI can gate on it. A usage error, such as an unknown git ref, exits `64`. Needs Docker
+and one model lane.
 Try `bash examples/certify-demo/demo.sh`.
 
 ## Verification, learning, and self-improvement
@@ -229,45 +267,90 @@ Try `bash examples/certify-demo/demo.sh`.
 </p>
 <p align="center"><sub>Four loops around one engine, from the <a href="https://miniork.dev/">walkthrough</a> (sample data) · <a href="https://miniork.dev/media/mini-ork-loops.mp4">full-quality video</a>.</sub></p>
 
-The GIF at the top of this page is the run loop. Three more layers sit around it.
+The GIF at the top of this page is the run loop. Learning, repair and self-improvement
+are the three loops around it. A repaired run has to pass its recipe's checks again, and
+a code change to mini-ork itself has to pass the gates of the command that made it. The
+repair loop diagnoses a failed run, then tries another lane, an infrastructure retry, a
+re-verify or a revision ([docs/ECOSYSTEM.md](docs/ECOSYSTEM.md)).
 
-### Verification the agents cannot talk their way past
+### What a pass rests on
 
-Every verdict is execution evidence. A recipe's verifiers run a tamper guard, the test
-suite, a base replay (the test must fail on the old code) and a mutation-adequacy check.
-A second model lane writes blind spec tests from the kickoff before the implementer
-starts, and the implementer cannot edit them. The publisher's gate chain refuses anything
-that did not pass, and a reviewer model may veto a result but can never create a pass.
+In `code-fix`, a pass rests on running the code. Your verification command has to succeed,
+and at least one of its tests has to fail on the old code and pass on the new code. A
+command that runs no tests leaves nothing to replay: that run ends without a verdict and
+publishes nothing. Static checks and a tamper guard run as well.
+
+Both `code-fix` and `framework-edit` have a separate step write blind tests from the
+kickoff before the implementer starts. In `framework-edit` the change has to pass the ones
+that were written. In `code-fix` their result is recorded and does not decide the pass.
+
+Other instruments, such as mutation checks, apply only to some changes or only record what
+they saw. [docs/architecture/verification-stack.md](docs/architecture/verification-stack.md)
+lists where each one runs and whether it decides or only records.
+
+Every other recipe brings its own checks, and they differ in strength. Some run the changed
+code. Audit, research and writing recipes mostly check that the artifact is complete, which
+does not show that it is right. Read a recipe's `verifiers/` folder to see what its pass
+means.
+
+By default the publisher's gate chain refuses anything that did not pass, and a reviewer
+model may veto a result but can never create a pass. An operator can relax the gates on
+purpose, with a recorded waiver or an environment switch; see the
+[waiver register](docs/architecture/verification-stack.md) and the
+[feature flags](docs/operator/feature-flags.md).
+
 `certify` applies the same stance to one change and answers PROVEN, REFUTED, or
-UNVERIFIED when it cannot prove either way. On an adversarial SWE-bench corpus, 21 of 21
-PROVEN verdicts were correct with 0 false completions; the method and its limits are in
-[docs/RESULTS.md](docs/RESULTS.md), the mechanisms in
-[docs/architecture/verification-stack.md](docs/architecture/verification-stack.md).
+UNVERIFIED when it cannot prove either way. The oracle it was ported from was measured on
+an adversarial SWE-bench corpus: in its second version, 21 of 21 PROVEN verdicts were
+correct with 0 false completions, over the first 86 instances of the re-run. On three
+external repositories `certify` itself got 5 of 6 verdicts right and abstained on the
+sixth, after a first pass of 4 of 6. Both samples are small; the method, the misses and
+the limits are in [docs/RESULTS.md](docs/RESULTS.md).
 
-### Learning that keeps only what verified
+### Learning from past runs
 
-After every run the traces become a process reward per node, and a positive reward has to
-be paired with verifier evidence. From there the loop fans out: per-lane advantages the
-router learns from (GRPO), textual gradients the reflection step mines into lessons, and
-a conflict check before any lesson is written. Only verified lessons reach a prompt, every
-prompt carries the learned block, and an injection ledger records exactly what each node
-received, so credit flows back to the lesson that earned it. Today the gradients and
-verified themes do flow into prompts, while learned routing still decides a small minority
-of routes. Lifecycle and status:
+After a run, mini-ork scores its nodes from their traces and drops a positive score that
+the run's verifier results contradict. The scores feed the model router, and a reflection
+step turns traces into lessons. By default a lesson reaches a later prompt only when
+several separate runs support it. That shows where the lesson comes from, not that it
+helps: there is not enough held-out data yet to report an effect. A ledger records which
+lessons each node received. Lifecycle and status:
 [docs/LEARNING-LOOP-LIFECYCLE.md](docs/LEARNING-LOOP-LIFECYCLE.md).
 
 ### Self-improvement, gated
 
-mini-ork edits mini-ork through the same recipe graph: `framework-edit` (verified
-self-edits with blind spec tests), `self-improve` (scan, lenses, synthesis, implement,
-gates), `rsi-technique-review` (reads the literature and proposes techniques to build) and
-`goal-loop`. A learned change must pass a hackability audit and a verifier audit, then a
-non-regression gate on frozen probes against a blind-rerun control arm, and every promoted
-version keeps a rollback pointer. The apply loop that rewrites prompts unattended ships
-**off by default** (see the warning below). `framework-edit` is the most-run recipe, and
-`self-improve` found and merged its own fix on 2026-10-23. Details:
-[docs/RECURSIVE-SELF-IMPROVE.md](docs/RECURSIVE-SELF-IMPROVE.md),
-[docs/SAFETY.md](docs/SAFETY.md), [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md).
+mini-ork can work on its own code and prompts. Each path has its own gates:
+
+| Path | What it does | Gates and limits |
+|---|---|---|
+| `framework-edit` recipe | Makes one change to mini-ork and leaves a diff for review | [recipe](recipes/framework-edit/README.md) |
+| `mini-ork rsi-cycle` | Finds one gap, has a `framework-edit` run fix it, then merges or quarantines the result | [docs/operator/rsi-cycle.md](docs/operator/rsi-cycle.md) |
+| `mini-ork self-improve` | Repeats scan, review, synthesis and implementation until a time or cost cap | [docs/RECURSIVE-SELF-IMPROVE.md](docs/RECURSIVE-SELF-IMPROVE.md) |
+| `mini-ork apply` | Rewrites prompts and workflows; off by default | [docs/WHY.md](docs/WHY.md#warning-this-system-modifies-itself-unattended) |
+
+Most `self-improve` iterations so far failed or were rejected; its page has the counts. The
+overall safety posture is in [docs/SAFETY.md](docs/SAFETY.md).
+
+> [!WARNING]
+> mini-ork can change itself without human review. None of these paths runs unless you
+> start it or switch it on:
+>
+> - A recipe that commits its own edits, such as `code-fix`, run in a mini-ork checkout by
+>   you or by a loop, queue or schedule you switched on. When its checks and the reviewer
+>   model pass, the fix is committed to the branch checked out there. Run it with
+>   `--workspace worktree` to review the change before it is merged. A run started from the
+>   checkout that mini-ork itself runs from is refused unless you set
+>   `MO_ALLOW_FRAMEWORK_CWD=1`. `framework-edit` on its own does not commit: it leaves a
+>   diff in the run folder for you to review and apply.
+> - The apply loop rewrites its own prompts and workflows and promotes the change. Unattended
+>   it needs both `MO_APPLY_ENABLED=1` and `MO_AUTO_APPLY=1`. Its blast radius, caps and
+>   rollbacks are in [docs/WHY.md](docs/WHY.md#warning-this-system-modifies-itself-unattended).
+> - `mini-ork rsi-cycle` runs only when you start it. Without a config file it never merges,
+>   but the example config sets `decide.auto_merge: true`: with that, a change that passes
+>   every gate and both critics is pushed to `main`. High-risk paths still need a recorded
+>   approval. Set it to `false` to review each change first.
+> - `mini-ork self-improve --auto-merge` merges each successful iteration into the branch you
+>   have checked out.
 
 ## Everyday commands
 
@@ -275,9 +358,9 @@ version keeps a rollback pointer. The apply loop that rewrites prompts unattende
 |---|---|
 | `mini-ork run <recipe> <kickoff.md>` | Run one recipe end to end |
 | `mini-ork doctor` | Check dependencies, environment, provider preflight |
-| `mini-ork validate` | Static pre-run checks with `Fix:` hints |
+| `mini-ork validate` | Pre-run checks with `Fix:` hints: static checks, and a one-token test request to each provider it can probe (`MO_LANE_PROBE=0` skips the request) |
 | `mini-ork providers status <lane>` | Show credential presence and source (never values) |
-| `mini-ork serve` | Local web UI and API on `127.0.0.1:7090` |
+| `mini-ork serve` | Local HTTP API on `127.0.0.1:7090`; the graphical UI is the separate [IDE](docs/UI.md) |
 | `mini-ork garden` | Drift detection: collisions, orphans, stale runs |
 | `mini-ork recover` / `resume` | Resurrect a failed or interrupted run |
 | `mini-ork mcp` / `vault` | MCP server registry; secret-vault backend chain |
@@ -292,32 +375,52 @@ and the [extension guide](docs/EXTENSION.md); a recipe can run another as a node
 
 ## Upgrade
 
-Re-run the installer, or from a checkout run `make install` — it is safe to re-run: it
-reuses `.venv`, updates the editable package, repairs the managed command, and verifies
-the OS tools. Then `mini-ork update` applies pending database migrations and reports
-config drift.
+If you used the installer, run it again: it fetches the latest `main` into the managed
+checkout and reinstalls.
+
+From your own checkout, fetch the new code first, because `make install` does not:
+
+~~~bash
+git pull --ff-only
+make install            # safe to re-run: reuses .venv and repairs the managed command
+~~~
+
+Then run `mini-ork update` in each project. It applies pending database migrations and
+reports config drift.
 
 ## Uninstall
 
+Undo the integrations first, while the `mini-ork` command still exists:
+
 ~~~bash
 mini-ork zed uninstall                     # remove the Zed entries
+mini-ork hosts uninstall                   # the Claude Code, Codex and Gemini CLI plugins
+                                           # (add --control if you enabled run control)
 mini-ork automations scheduler uninstall   # only if you installed the OS tick
+rm -rf ~/.cursor/plugins/local/mini-ork    # only if you copied the plugin into Cursor
 rm -rf ~/.local/share/mini-ork ~/.local/bin/mini-ork
 ~~~
 
+If `~/.local/bin` was not on your PATH, the installer added it in your shell profile, for
+example `~/.zshrc`. Delete the lines from `# >>> mini-ork PATH >>>` to
+`# <<< mini-ork PATH <<<`, unless other tools rely on them.
+
+If the wizard installed ContextNest, its checkout is in `~/.local/share/contextnest` by
+default; remove it separately.
+
 Project state lives in each project's `.mini-ork/`; delete it where you want it gone.
-Your source checkouts and git history are never touched.
+The steps above leave your source checkouts and git history alone.
 
 ## Requirements
 
 | | |
 |---|---|
 | OS | macOS, Linux, WSL. Native Windows: install Python 3.11, Git, jq, yq, and SQLite with `winget`, then run `py -3 .\scripts\full_install.py` |
-| Python | 3.11 or 3.12 |
+| Python | 3.11 or newer (CI tests 3.11 and 3.12) |
 | Git | required |
-| Docker | only for sandboxed verification (`certify`, Crucible) |
-| Rust 1.80+ | only for ContextNest and the IDE crate |
-| Model access | one configured provider lane for real runs; dry runs need none |
+| Docker | Not needed for a plain `mini-ork run`. `certify` and Crucible need it, and so do the container options, such as the [Docker-based sandboxes](docs/operator/aio-sandbox.md) and the [Compose deployment](docs/operator/deploy.md) |
+| Rust | 1.80 or newer for ContextNest, which is optional. The IDE is built in its own repository, which pins its own toolchain; see [docs/UI.md](docs/UI.md) |
+| Model access | At least one provider lane for real runs; dry runs need none. `code-fix` uses several providers by default. With a single one, point every role in `.mini-ork/config/agents.yaml` at it, including `judge` and `codex_lens`. `codex_lens` writes the blind tests, and `code-fix` drops them when it is on the same model family as the implementer, so a single-provider run has none unless your kickoff brings its own check in an `## Independent check` section; the checks that decide the pass still run. That a different family makes fewer of the same mistakes is a design assumption that mini-ork has not measured |
 
 ## Learn more
 
@@ -329,19 +432,14 @@ Your source checkouts and git history are never touched.
 | [docs/operator](docs/operator) | Running mini-ork: env vars, troubleshooting |
 | [docs/PYTHON-SDK.md](docs/PYTHON-SDK.md) | Embed mini-ork in your own app |
 | [docs/RESULTS.md](docs/RESULTS.md) | Methods and sample sizes behind the numbers |
-| [ROADMAP.md](ROADMAP.md) | Where the project is going |
+| [CHANGELOG.md](CHANGELOG.md) | What has shipped, release by release |
+| [ROADMAP.md](ROADMAP.md) | Early direction; the dated plan ends at v0.4, followed by an undated v1.0 list |
 
 ## Podcast
 
 [Verifying AI-generated code: beyond plausibility](https://storage.googleapis.com/libwit-static-asset/podcasts/verifying-ai-generated-code-beyond-plausibility.m4a)
 (45 min, 32 MB, m4a) — on why a patch that looks right is not evidence, and what a
 gate has to prove instead.
-
-> [!WARNING]
-> mini-ork contains an apply loop that can rewrite its own prompts and workflows and
-> promote the change without human review. It is **off by default** (both
-> `MO_APPLY_ENABLED` and `MO_AUTO_APPLY` must be `1`), and its blast radius, caps, and
-> rollbacks are documented in [docs/WHY.md](docs/WHY.md#warning-this-system-modifies-itself-unattended).
 
 ## Contributing and license
 

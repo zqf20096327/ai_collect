@@ -27,18 +27,22 @@ In this synthetic example the score rose from **16 to 19 out of 24**. Five answe
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshot-studio-dark.png">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshot-paper2exec-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshot-eval-light.png">
-    <img alt="DataForge v1.2.0 Desktop — Model Studio, Local Serving and Eval Lab" src="docs/assets/screenshot-studio-dark.png" width="100%">
+    <img alt="DataForge Desktop — Terminal-Hybrid UI (Paper2Exec, Model Studio, Local AI &amp; Forge Impact)" src="docs/assets/screenshot-paper2exec-dark.png" width="100%">
   </picture>
 </p>
 
 <details open>
-<summary>Desktop Showcase (`v1.2.0` · Model Studio, Local GGUF Serving &amp; Forge Impact)</summary>
+<summary>Desktop Showcase (`Terminal-Hybrid UI` · Paper2Exec, Model Studio, Local AI &amp; Forge Impact)</summary>
 
-| Model Studio · DPO &amp; Local Runtime (Dark) | Model Hub · Verified GGUF &amp; Fit (Dark) | Eval Lab · Forge Impact Gate (Light) |
-| :---: | :---: | :---: |
-| ![DataForge Model Studio Dark](docs/assets/screenshot-studio-dark.png) | ![DataForge Local Serving Dark](docs/assets/screenshot-local-serve-dark.png) | ![DataForge Eval Lab Light](docs/assets/screenshot-eval-light.png) |
+| Paper2Exec · Multi-Source Import &amp; MCP/CLI (Dark) | Model Studio · LoRA/QLoRA &amp; Cloud GPU (Dark) |
+| :---: | :---: |
+| ![DataForge Paper2Exec Dark](docs/assets/screenshot-paper2exec-dark.png) | ![DataForge Model Studio Dark](docs/assets/screenshot-studio-dark.png) |
+
+| Local AI · Chat &amp; Model Rail (Dark) | Forge Impact · X-Ray &amp; Regression Gate (Light) |
+| :---: | :---: |
+| ![DataForge Local AI Dark](docs/assets/screenshot-local-serve-dark.png) | ![DataForge Forge Impact Light](docs/assets/screenshot-eval-light.png) |
 
 </details>
 
@@ -177,9 +181,11 @@ To install your checkout instead, use `python -m pip install .` from the reposit
 
 Optional CLI extras (install only what you need):
 
+For document extras, run the commands from the repository root. The pinned Pillow source includes the fix for CVE-2026-137940 and requires a C compiler, JPEG and zlib development headers. Plain PyPI installs and existing environments do not automatically receive this patch.
+
 ```bash
-python -m pip install "dataforge-workbench[docling]"        # PDF/DOCX/PPTX parsing
-python -m pip install "dataforge-workbench[unstructured]"   # Fallback document parsing
+python -m pip install -r requirements-pillow.txt "dataforge-workbench[docling]"        # PDF/DOCX/PPTX parsing
+python -m pip install -r requirements-pillow.txt "dataforge-workbench[unstructured]"   # Fallback document parsing
 python -m pip install "dataforge-workbench[asr]"            # Local Whisper transcription
 python -m pip install "dataforge-workbench[nllb]"           # Local NLLB translation
 ```

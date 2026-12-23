@@ -8,12 +8,9 @@
   <strong>Clean voice for every app. Free, offline, light on your CPU.</strong><br>
   Getsu removes keyboard clicks, fan hum, room noise and background voices from your microphone, for Discord, Steam, Zoom, games and OBS at once.
 </p>
-<p align="center">
-  This app is built inside <a href="https://github.com/skttr87/code-sbx">code-sbx</a>.
-</p>
 
 <p align="center">
-  <a href="https://github.com/skttr87/getsu/releases/latest"><img src="https://img.shields.io/badge/Release-v1.4.0-blue?style=for-the-badge&logo=windows" alt="Latest Release" /></a>
+  <a href="https://github.com/skttr87/getsu/releases/latest"><img src="https://img.shields.io/badge/Release-v1.4.2-blue?style=for-the-badge&logo=windows" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows_10%2F11-0078D6?style=for-the-badge&logo=windows" alt="Platform" />
   <a href="https://www.virustotal.com/gui/file/14ee58d1ecdafba85efec4897fd00c0f6e63a3945f26ed63df7a29505f0d1957"><img src="https://img.shields.io/badge/VirusTotal-scan%20report-blue?style=for-the-badge" alt="VirusTotal scan report of the v1.4.0 installer" /></a>
@@ -44,6 +41,19 @@ It works for every app at once: Discord, Steam, Zoom, Google Meet, OBS and games
 
 To hear how you sound, click **Hear myself** while noise cancellation is off. Speak for 11 seconds and Getsu plays back your cleaned voice.
 
+## New in v1.4.2
+
+- VB-CABLE's unused "CABLE In 16ch" output is kept hidden, so only CABLE Input and CABLE Output appear in Windows' sound lists.
+
+## New in v1.4.1
+
+- **Echo cancellation:** when Windows plays through speakers (laptop, desk or monitor speakers), Getsu removes that sound from your microphone, for every microphone. It stays off with headphones, headsets and Bluetooth. To turn it off, set `"echo_cancel": "off"` in the config file.
+- **Start with Windows** now turns noise cancellation back on and stays in the tray (issue #4).
+- A microphone in a desktop jack is shown as a jack microphone, and device names show the device itself.
+- Bluetooth microphones use the larger audio buffer they need.
+- The distant voices rule is off by default, so soft voices on a laptop microphone are no longer muted.
+- The latest VB-CABLE (driver pack 46, with its Windows 10 and 11 driver signed by Microsoft) for new installs.
+
 ## New in v1.4.0
 
 - A new interface.
@@ -61,13 +71,13 @@ Measured on a Ryzen 7 5800H laptop:
 
 | Measure | Result |
 |---|---|
-| Processing time | about 0.2 ms for every 10 ms of audio |
+| Processing time | about 0.15 ms for every 10 ms of audio, about 0.25 ms with echo cancellation on |
 | CPU while cleaning your voice | about 2 % of one CPU core |
 | CPU with the window open and idle | about 2 % |
 | CPU while hidden in the tray | under 1 % |
 | GPU | not used |
 | Delay from your microphone to your apps | about 110 ms, including the virtual cable |
-| Installer size | about 29 MB (v1.4.0) |
+| Installer size | about 29 MB (v1.4.2) |
 
 Results on other PCs will differ.
 
@@ -104,7 +114,7 @@ That is on purpose. While Getsu is closed, it hides the virtual cable it install
 
 * Getsu makes no network connections. A test in the source code checks this.
 * **Check for updates** only opens the GitHub releases page in your browser.
-* Audio never leaves your PC and is never saved to disk.
+* Audio never leaves your PC and is never saved to disk. The speaker sound that echo cancellation reads stays in memory only.
 * No account or login is needed. The full source code is in this repository.
 
 ## What Getsu changes on your PC

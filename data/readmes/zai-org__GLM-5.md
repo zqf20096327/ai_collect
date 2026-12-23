@@ -1,4 +1,4 @@
-# GLM-5.3 & GLM-5.2 & GLM-5.1 & GLM-5
+# GLM-5 Open-Source Model Family
 
 <div align="center">
 <img src=resources/logo.svg width="15%"/>
@@ -6,14 +6,24 @@
 <p align="center">
     👋 Join our <a href="resources/WECHAT.md" target="_blank">Wechat</a> or <a href="https://discord.gg/Hc5z9bx5Xw" target="_blank">Discord</a> community.
     <br>
-    📖 Check out the GLM-5.3-Flash <a href="https://z.ai/blog/glm-5.3-flash" target="_blank">blog</a>, GLM-5.3 <a href="https://z.ai/blog/glm-5.3" target="_blank">blog</a> and GLM-5 <a href="https://arxiv.org/abs/2602.15763" target="_blank">Technical report</a>.
+    📖 Check out the GLM-5.4 <a href="https://z.ai/blog/glm-5.4" target="_blank">blog</a> and GLM-5 <a href="https://arxiv.org/abs/2602.15763" target="_blank">Technical report</a>.
     <br>
-    📍 Use GLM-5.3 & GLM-5.3-Flash API services on <a href="https://docs.z.ai/guides/llm/glm-5.3">Z.ai API Platform. </a>
+    📍 Use GLM-5.4 API services on <a href="https://docs.z.ai/guides/llm/glm-5.3">Z.ai API Platform. </a>
     <br>
-    🔜 Try GLM-5.3 & GLM-5.3-Flash at <a href="https://z.ai">z.ai</a>.
+    🔜 Try GLM-5.4 at <a href="https://z.ai">z.ai</a>.
 </p>
 
 ## Introduction
+
+### GLM-5.4
+
+GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models. 
+
+GLM-5.4 marks the start of **Generalized Coding**, where code becomes the foundation for solving a much wider range of tasks and unlocking new capabilities.
+
+>The Loop Architecture
+> 
+> ![model_54](resources/model_54.png)
 
 ### GLM-5.3 & GLM-5.3-Flash
 
@@ -74,6 +84,8 @@ On [Vending Bench 2](https://andonlabs.com/evals/vending-bench-2), a benchmark t
 
 | Model              | Download Links                                                                                                                                    | Model Size | Precision |
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|------------|-----------|
+| GLM-5.4            | [🤗 Hugging Face](https://huggingface.co/zai-org/GLM-5.4)<br> [🤖 ModelScope](https://modelscope.cn/models/ZhipuAI/GLM-5.4)                   | 744B-A40B  | FP8  |
+| GLM-5.4-BF16       | [🤗 Hugging Face](https://huggingface.co/zai-org/GLM-5.4-BF16)<br> [🤖 ModelScope](https://modelscope.cn/models/ZhipuAI/GLM-5.4-BF16)         | 744B-A40B  | BF16 |
 | GLM-5.3            | [🤗 Hugging Face](https://huggingface.co/zai-org/GLM-5.3)<br> [🤖 ModelScope](https://modelscope.cn/models/ZhipuAI/GLM-5.3)                       | 744B-A40B  | FP8       |
 | GLM-5.3-BF16       | [🤗 Hugging Face](https://huggingface.co/zai-org/GLM-5.3-BF16)<br> [🤖 ModelScope](https://modelscope.cn/models/ZhipuAI/GLM-5.3-BF16)             | 744B-A40B  | BF16      |
 | GLM-5.3-Flash      | [🤗 Hugging Face](https://huggingface.co/zai-org/GLM-5.3-Flash)<br> [🤖 ModelScope](https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash)           | 320B-A18B  | FP8       |
@@ -86,6 +98,13 @@ On [Vending Bench 2](https://andonlabs.com/evals/vending-bench-2), a benchmark t
 | GLM-5-FP8          | [🤗 Hugging Face](https://huggingface.co/zai-org/GLM-5-FP8)<br> [🤖 ModelScope](https://modelscope.cn/models/ZhipuAI/GLM-5-FP8)                   | 744B-A40B  | FP8       |
 
 ## Serve GLM-5 Series Models Locally
+
+### GLM-5.4 
+
+- [SGLang](https://github.com/sgl-project/sglang) — see [cookbook](https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4)
+- [vLLM](https://github.com/vllm-project/vllm) — see [recipes](https://recipes.vllm.ai/zai-org/GLM-5.4)
+- [TokenSpeed](https://github.com/lightseekorg/tokenspeed) — see [here](https://lightseek.org/tokenspeed/recipes/models#glm-5-4)
+- [Transformers](https://github.com/huggingface/transformers) — see [transformers docs](https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/glm_loop.md)
 
 ### GLM-5.3-Flash
 

@@ -238,6 +238,29 @@ let session = LanguageModelSession(tools: tools) {
 
 Kits: `.focused` (default), `.compact`, `.combined`, `.focusedWithForget`. Full walkthrough: [Foundation Models](Resources/website/docs/ios/foundation-models.md).
 
+### Any model on iOS 27 / macOS 27
+
+iOS 27 lets `LanguageModelSession` run on any `LanguageModel`: the on-device model, Private Cloud Compute, MLX and Core AI models, or a server model. Add `.waxMemory(memory)` to the profile and the agent gets lasting memory on whichever one you pick:
+
+```swift
+import Foundation
+import FoundationModels
+import Wax
+
+@available(iOS 27.0, macOS 27.0, *)
+func rememberingSession(memory: Memory, model: some LanguageModel) -> LanguageModelSession {
+    LanguageModelSession(
+        profile: LanguageModelSession.Profile {
+            Instructions("You are a helpful assistant.")
+        }
+        .model(model)
+        .waxMemory(memory)
+    )
+}
+```
+
+Wax recalls before each prompt and saves after each response. With a server model, recalled memory leaves the device as part of the request. Needs Xcode 27.
+
 ---
 
 ## Swift app
@@ -247,7 +270,7 @@ Same engine inside an iOS or macOS app. No MCP process required.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/christopherkarani/Wax.git", from: "0.1.47")
+    .package(url: "https://github.com/christopherkarani/Wax.git", from: "0.1.55")
 ]
 ```
 
@@ -269,7 +292,9 @@ if let best = results.items.first {
 try await memory.close()
 ```
 
-`Memory(at:)` auto-configures an on-device embedder on iOS 18 / macOS 15+: e5-small-v2 for a new store, and for an existing store the built-in that wrote it (default `E5Embeddings` and `MiniLMEmbeddings` traits). Hybrid search is text until the embedder attaches; `vectorOnly` throws. Check `results.diagnostics` and `memory.stats()`.
+`Memory(at:)` auto-configures an on-device embedder on iOS 18 / macOS 15+: e5-small-v2 for a new store, and for an existing store the built-in that wrote it. MiniLM is no longer in the default download: a MiniLM store moves to e5 in the background when it opens, or keeps MiniLM if you add the `MiniLMEmbeddings` trait. Hybrid search is text until the embedder attaches; `vectorOnly` throws. Check `results.diagnostics` and `memory.stats()`.
+
+To let people read, fix and delete what the app remembers about them, add the `WaxUI` product and show `MemoryScreen(memory)`. Coding agents: start with the [Swift skill](Resources/skills/public/wax/SKILL.md).
 
 <details>
 <summary><strong>SwiftUI</strong></summary>
@@ -303,7 +328,7 @@ struct ContentView: View {
 
 </details>
 
-Experimental Darwin facades: `PhotoMemory` / `VideoMemory` (OCR, keyframes, host-supplied transcripts; video does not store media bytes). Structured entities and facts are MCP/broker tools today (`entity_upsert`, `fact_assert`, `facts_query`). The Swift CRUD API for that graph is package-internal.
+Experimental Darwin facades: `PhotoMemory` / `VideoMemory` (OCR, keyframes, host-supplied transcripts; video does not store media bytes). The entity and fact graph behind the MCP tools `entity_upsert`, `fact_assert` and `facts_query` has no Swift API; Swift apps keep facts with `memory.learn`.
 
 Public surface: [public-api.md](Resources/skills/public/wax/references/public-api.md). iOS docs: [christopherkarani.github.io/Wax](https://christopherkarani.github.io/Wax/).
 
@@ -417,7 +442,7 @@ WAL plus dual headers. The next open recovers.
 The engine can run via Rosetta. Metal vector acceleration and the `waxmcp` npm package target Apple Silicon. Build `wax-cli` from source on Intel.
 
 **I get "embedder unavailable" on hybrid search.**  
-Hybrid and vector need a local embedding model. Swift `Memory(at:)` loads a built-in embedder (e5 for new stores, MiniLM for MiniLM stores) on iOS 18 / macOS 15+, or set `Memory.Config.embedding = .custom(...)`. Older OS: text-only or bring your own embedder. CLI/MCP fail loud; Swift reports the effective mode on `diagnostics`.
+Hybrid and vector need a local embedding model. Swift `Memory(at:)` loads a built-in embedder (e5 by default) on iOS 18 / macOS 15+, or set `Memory.Config.embedding = .custom(...)`. Older OS: text-only or bring your own embedder. CLI/MCP fail loud; Swift reports the effective mode on `diagnostics`.
 
 **Two agents time out on the same store.**  
 One writer. Start `~/.local/share/waxmcp/bin/start-wax-mcp-http.sh` and point every host at `http://127.0.0.1:3000/mcp`.

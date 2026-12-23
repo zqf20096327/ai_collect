@@ -1,8 +1,10 @@
 # LLM From Scratch
 
-A 0.5B parameter decoder only dense transformer model trained on 10B tokens from FineWeb-Edu. Architecture inspired by Qwen3-0.6B one of the best small open models available.
+A 0.5B parameter decoder only dense transformer model trained on 6B tokens from FineWeb-Edu. Architecture inspired by Qwen3-0.6B one of the best small open models available.
 
-[Get started](#get-started) · [Pretrained weights](https://huggingface.co/merterbak/Seed-0.5B)
+[Get started](#get-started) · [Base Model](https://huggingface.co/merterbak/Seed-0.5B) · [Instruct model](https://huggingface.co/merterbak/Seed-0.5B-Instruct) · [Instruct demo](https://huggingface.co/spaces/merterbak/Seed-0.5B-Instruct)
+
+
 
 ![Dashboard](assets/training_dashboard.png)
 
@@ -87,4 +89,17 @@ Edit the prompt and sampling parameters at the top of `inference.py`, then run:
 ```bash
 python inference.py
 ```
+## Benchmarks
 
+[Seed-0.5B-Instruct](https://huggingface.co/merterbak/Seed-0.5B-Instruct) finetuned with SFT and DPO.
+
+| Benchmark | Seed-0.5B-Instruct | Qwen2.5-0.5B-Instruct |
+|---|---|---|
+| PIQA | 63.6 | 67.3 |
+| ARC Easy | 39.9 | 42.1 |
+| HellaSwag | 36.1 | 48.5 |
+| ARC Challenge | 29.7 | 32.1 |
+
+0-shot scores, measured with lm-evaluation-harness and chat templates.
+
+Production grade LLMs of this size are usually pretrained on 600B to 36T tokens, far more than this model. Its knowledge is therefore limited and it can generate inaccurate information.

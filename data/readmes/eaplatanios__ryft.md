@@ -106,8 +106,8 @@ element type on the same device can [reuse the compiled code][xla-example].
 
 Start with the <img src="https://raw.githubusercontent.com/eaplatanios/ryft/main/assets/logos/ryft-mark.svg"
   alt="" width="20" height="20" align="absmiddle">&nbsp;[`ryft`](#feature-flags) crate for array operations,
-transformations, and macros. It enables XLA, checkpointing, and optimizers by default. You can also depend directly on
-the published crates below.
+transformations and macros. It enables XLA by default. Other features add datasets, checkpointing, optimizers and kernel
+compilers. You can also depend directly on the crates below.
 
 ### Transform a Function
 
@@ -122,12 +122,15 @@ computation into a reusable program.
 
 ### Train and Run Models
 
-Import pretrained weights from a [safetensors file][hugging-face]. To train a model, use an optimizer such as
-[AdamW][optimizer-example] to turn gradients into parameter updates. Save the model and optimizer state together so you
-can [resume training from a checkpoint][checkpoint-recovery].
+Import pretrained weights from a [safetensors file][hugging-face]. To train a model,
+[load shuffled batches of examples][datasets-training] and use an optimizer such as [AdamW][optimizer-example] to turn
+gradients into parameter updates. Save the model, optimizer state and position of the data loader together so you can
+[resume training from a checkpoint][checkpoint-recovery].
 
 <img src="https://raw.githubusercontent.com/eaplatanios/ryft/main/assets/logos/ryft-optimizers.svg"
   alt="" width="20" height="20" align="absmiddle">&nbsp;[`ryft-optimizers`][ryft-optimizers] ·
+<img src="https://raw.githubusercontent.com/eaplatanios/ryft/main/assets/logos/ryft-datasets.svg"
+  alt="" width="20" height="20" align="absmiddle">&nbsp;[`ryft-datasets`][ryft-datasets] ·
 <img src="https://raw.githubusercontent.com/eaplatanios/ryft/main/assets/logos/ryft-checkpoints.svg"
   alt="" width="20" height="20" align="absmiddle">&nbsp;[`ryft-checkpoints`][ryft-checkpoints]
 
@@ -171,17 +174,25 @@ checks the examples in the guide and the crate READMEs.
 ## Feature Flags
 
 The [`ryft` crate][lib] always exposes `ryft::core`, `ryft::macros`, and `ryft::kernels`. It also re-exports the core
-APIs and macros at the crate root. By default, Ryft enables `xla`, `checkpoints`, and `optimizers`. Set
-`default-features = false` if you only need the built-in arrays and transformations. The [core example][core-example]
-runs `energy` this way.
+APIs and macros at the crate root. By default, Ryft enables only `xla`. Set `default-features = false` if you only need
+the built-in arrays and transformations. The [core example][core-example] runs `energy` this way. To train a model and
+save its state, run `cargo add ryft --features checkpoints,optimizers`.
 
 - **`xla`** adds [`ryft::xla`][ryft-xla] for placement and compilation, [`ryft::mlir`][ryft-mlir] for building and
   transforming compiler programs, and [`ryft::pjrt`][ryft-pjrt] for device access and execution.
 - **`checkpoints`** exposes [`ryft::checkpoints`][ryft-checkpoints] with safetensors support. With `xla`, you can save
   device arrays and restore them with a different sharding.
+- **`datasets`** exposes [`ryft::datasets`][ryft-datasets] for shuffling, packing and loading training examples from
+  JSON Lines, Parquet and Arrow files. With `xla`, it also places batches on devices. Enable `checkpoints` as well to
+  save and restore the position of a loader.
 - **`optimizers`** exposes gradient transformations and optimizers through [`ryft::optimizers`][ryft-optimizers].
-- **`object-store` and `zarr`** enable `checkpoints` and add object storage and Zarr support, respectively.
-  **`zstd`** enables `zarr` and adds optional Zstandard compression for individual chunks.
+- **`zarr`** enables `checkpoints` and adds Zarr support. **`zstd`** enables `zarr` and adds optional Zstandard
+  compression for individual chunks.
+- **`object-store`** exposes `ryft::ObjectStoreFileSystem` for S3, GCS, Azure Blob Storage and other object stores.
+  Enable `checkpoints` as well to save checkpoints there.
+- **`hugging-face`** exposes `ryft::HuggingFaceFileSystem` for models and datasets on the Hugging Face Hub. Enable
+  `checkpoints` as well to load and export the weights of a model, or `datasets` to open a dataset by its name and to
+  upload one.
 - **`cuda` and `rocm`** expose the GPU launchers through [`ryft::cuda`][ryft-cuda] and [`ryft::rocm`][ryft-rocm].
   Disable default features to use either launcher on its own. With `xla`, each launcher also provides an XLA adapter.
 - **`cuda-12` and `cuda-13`** enable `cuda` and `xla` and select the corresponding CUDA PJRT plugin.
@@ -231,6 +242,10 @@ rules][xla-accelerators].
   snapshots in the background or `--async-save` to let a worker write the entire checkpoint.
 - The [checkpoint timing example][checkpoint-timing] compares safetensors and Zarr. It shows how long each asynchronous
   save or load blocks the caller and how long it takes to finish.
+- The [dataset example][datasets-training] fits a line to shuffled batches and saves the position of the loader with the
+  weights. A second run continues from there with the same batches.
+- The [Hugging Face dataset example][datasets-hugging-face] packs math problems from the Hub into rows of a fixed length
+  and reports how much padding that saves.
 - The [cuTile example][cutile-example] compares a kernel's host and GPU results.
 - The [kernel rules example][kernel-rules] uses a projected composite to differentiate a native kernel in an XLA trace.
 - The [kernel selection example][kernel-selection] shows how Ryft selects an implementation on a CPU without a native
@@ -239,6 +254,7 @@ rules][xla-accelerators].
   results. Run it with `--fused` to see how one kernel can do both steps without storing intermediate arrays.
 - The [StableHLO matrix multiplication example][stablehlo-matmul] builds a matrix product operation directly in MLIR,
   compiles it through PJRT and checks the result on the CPU.
+- The [tile size example][tile-sizes] compares several cuTile kernels with an XLA matrix product on one NVIDIA GPU.
 
 ## Why "Ryft"?
 
@@ -253,6 +269,8 @@ differentiation and just-in-time compilation. That suggested **`rift`**. Since t
 [core-composites]: https://docs.rs/crate/ryft-core/latest/source/src/operations/composites/
 [core-example]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-core/README.md#example
 [cutile-example]: https://docs.rs/crate/ryft/latest/source/examples/kernels/cutile.rs
+[datasets-hugging-face]: https://docs.rs/crate/ryft/latest/source/examples/datasets/hugging_face.rs
+[datasets-training]: https://docs.rs/crate/ryft/latest/source/examples/datasets/training.rs
 [guide]: https://platanios.ai/ryft/
 [hugging-face]: https://docs.rs/crate/ryft/latest/source/examples/checkpoints/hugging_face.rs
 [jax]: https://docs.jax.dev/en/latest/
@@ -275,6 +293,7 @@ differentiation and just-in-time compilation. That suggested **`rift`**. Since t
 [ryft-checkpoints]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-checkpoints/README.md
 [ryft-core]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-core/README.md
 [ryft-cuda]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-cuda/README.md
+[ryft-datasets]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-datasets/README.md
 [ryft-docs]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-docs/README.md
 [ryft-kernels]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-kernels/README.md
 [ryft-macros]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-macros/README.md
@@ -287,6 +306,7 @@ differentiation and just-in-time compilation. That suggested **`rift`**. Since t
 [ryft-xla]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-xla/README.md
 [ryft-xla-sys]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-xla-sys/README.md
 [stablehlo-matmul]: https://docs.rs/crate/ryft/latest/source/examples/mlir/stable_hlo_matmul.rs
+[tile-sizes]: https://docs.rs/crate/ryft/latest/source/examples/kernels/tile_sizes.rs
 [transformer-benchmark]: https://docs.rs/crate/ryft/latest/source/examples/models/transformer_benchmark.rs
 [xla-accelerators]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-xla/README.md#running-on-an-accelerator
 [xla-example]: https://github.com/eaplatanios/ryft/blob/main/crates/ryft-xla/README.md#example

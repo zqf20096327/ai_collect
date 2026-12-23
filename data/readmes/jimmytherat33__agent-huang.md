@@ -1,6 +1,6 @@
 # Agent Huang
 
-![Agent Huang banner](thumbnail.png)
+![Agent Huang banner](images/thumbnail.png)
 
 Meet Agent Huang — a free, browser-native AI agent for Chrome (Manifest V3) that lives in your sidebar and actually uses the browser for you.
 
@@ -182,9 +182,9 @@ API keys, sessions, skills, scripts, records, schedules, and files stay in local
 - **2048:** solving the game in the browser.
 - **Email & socials:** triaging an inbox and drafting replies.
 
-![Agent Huang playing chess](chess.png)
-![Agent Huang playing poker](poker.png)
-![Agent Huang handling email](email.png)
+![Agent Huang playing chess](images/chess.png)
+![Agent Huang playing poker](images/poker.png)
+![Agent Huang handling email](images/email.png)
 
 ## Videos
 
@@ -196,11 +196,11 @@ API keys, sessions, skills, scripts, records, schedules, and files stay in local
 
 ## Screenshots
 
-![Sidebar console](screen1.png)
-![Agent in action](screen2.png)
-![More agent views](screen3.png)
-![Settings](settings.png)
-![Skill library](skills.png)
+![Sidebar console](images/screen1.png)
+![Agent in action](images/screen2.png)
+![More agent views](images/screen3.png)
+![Settings](images/settings.png)
+![Skill library](images/skills.png)
 
 ---
 

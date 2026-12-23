@@ -4,7 +4,7 @@ Free, open-source AI tools you can run yourself, with what most lists leave out:
 
 Only projects that are still active make the list. Search all of them, with filters, at **[freeairepo.com](https://www.freeairepo.com)**.
 
-_Last updated 2026-12-21._
+_Last updated 2026-12-22._
 
 ## Contents
 
@@ -27,16 +27,16 @@ _Last updated 2026-12-21._
 
 | Repo | What it does | Stars this week |
 |---|---|---:|
-| [freefall](https://www.freeairepo.com/repo/walidboulanouar/freefall) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent f… | +32,607 |
-| [mitnc](https://www.freeairepo.com/repo/the-shop/mitnc) | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthr… | +18,030 |
-| [orca](https://www.freeairepo.com/repo/stablyai/orca) | Orchestrate multiple AI agents in one interface. | +16,047 |
-| [dsh-Go](https://www.freeairepo.com/repo/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 | +12,161 |
-| [sculta](https://www.freeairepo.com/repo/wrong-nebula/sculta) | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling en… | +7,023 |
-| [popost](https://www.freeairepo.com/repo/PopostAI/popost) | Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, includ… | +6,971 |
-| [cinetic](https://www.freeairepo.com/repo/Leonxlnx/cinetic) | Cinematic launch films and motion design from code, directed by your coding agent. | +6,775 |
-| [opensky](https://www.freeairepo.com/repo/saadkamal/opensky) | An experimental open-source alternative to OpenAI Skydive for macOS, Windows and Linux. C… | +6,250 |
-| [rea](https://www.freeairepo.com/repo/morluto/rea) | Reverse engineer binaries, applications, and runtime behavior with AI agents. | +6,228 |
-| [Decepticon](https://www.freeairepo.com/repo/BitterSecurity/Decepticon) | Automates red team hacking tasks using AI. | +5,996 |
+| [freefall](https://www.freeairepo.com/repo/walidboulanouar/freefall) | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent f… | +22,380 |
+| [mitnc](https://www.freeairepo.com/repo/the-shop/mitnc) | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthr… | +20,614 |
+| [orca](https://www.freeairepo.com/repo/stablyai/orca) | Orchestrate multiple AI agents in one interface. | +16,089 |
+| [dsh-Go](https://www.freeairepo.com/repo/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 | +11,095 |
+| [cinetic](https://www.freeairepo.com/repo/Leonxlnx/cinetic) | Cinematic launch films and motion design from code, directed by your coding agent. | +8,162 |
+| [sculta](https://www.freeairepo.com/repo/wrong-nebula/sculta) | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling en… | +6,181 |
+| [popost](https://www.freeairepo.com/repo/PopostAI/popost) | Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, includ… | +6,099 |
+| [rea](https://www.freeairepo.com/repo/morluto/rea) | Reverse engineer binaries, applications, and runtime behavior with AI agents. | +6,096 |
+| [ARTEX](https://www.freeairepo.com/repo/BaaRai/ARTEX) | ARTEX - AI autonomous penetration testing system (English translation; upstream: Autumn-2… | +5,778 |
+| [vodka](https://www.freeairepo.com/repo/skuza-oss/vodka) | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launch… | +5,479 |
 
 ## Free alternatives to paid AI tools
 
@@ -102,7 +102,7 @@ Pick the ones you pay for and see what you'd save: [Swap your AI bill](https://w
 | [OpenHands](https://www.freeairepo.com/repo/OpenHands/OpenHands) | 🙌 OpenHands: AI-Driven Development | 96k | Easy | Yes | – |
 | [NextChat](https://www.freeairepo.com/repo/ChatGPTNextWeb/NextChat) | Instant AI chat assistant with GPT-5, Claude 4, Gemini 2.5, DeepSeek, and more. | 89k | Medium | Yes | Mac, No GPU |
 | [unsloth](https://www.freeairepo.com/repo/unslothai/unsloth) | Run and train various AI models and agents locally. | 85k | Easy | Yes | Mac, No GPU |
-| [daily_stock_analysis](https://www.freeairepo.com/repo/ZhuLinsen/daily_stock_analysis) | AI驱动的多市场股票智能分析系统，自动推送决策报告。 | 78k | Easy | Yes | – |
+| [daily_stock_analysis](https://www.freeairepo.com/repo/ZhuLinsen/daily_stock_analysis) | AI驱动的多市场股票智能分析系统，自动推送决策报告。 | 79k | Easy | Yes | – |
 | [nanochat](https://www.freeairepo.com/repo/karpathy/nanochat) | The best ChatGPT that $100 can buy. | 61k | Hard | Yes | Mac, No GPU |
 | [AstrBot](https://www.freeairepo.com/repo/AstrBotDevs/AstrBot) | Build production-ready AI applications with integrated chatbots and agents. | 49k | Easy | Yes, with conditions | Mac, No GPU |
 | [GPT_API_free](https://www.freeairepo.com/repo/chatanywhere/GPT_API_free) | 提供免费和付费的GPT、DeepSeek等大模型API服务。 | 48k | – | Yes | – |
@@ -127,31 +127,31 @@ More in [LLMs & chat](https://www.freeairepo.com/category/llm-chat).
 
 | Repo | What it does | Stars | Setup | Sell what you build? | Runs on |
 |---|---|---:|---|---|---|
-| [rea](https://www.freeairepo.com/repo/morluto/rea) | Reverse engineer binaries, applications, and runtime behavior with AI agents. | 507k | Easy | Yes | – |
+| [rea](https://www.freeairepo.com/repo/morluto/rea) | Reverse engineer binaries, applications, and runtime behavior with AI agents. | 508k | Easy | Yes | – |
 | [superpowers](https://www.freeairepo.com/repo/obra/superpowers) | An agentic skills framework & software development methodology that works. | 342k | Hard | Yes | – |
-| [ECC](https://www.freeairepo.com/repo/affaan-m/ECC) | Optimizes agent performance for AI development and coding. | 326k | Easy | Yes | – |
-| [deepseek-harness](https://www.freeairepo.com/repo/deepseek-ai/deepseek-harness) | Build and manage AI agents with a plugin architecture. | 298k | Easy | Yes | – |
+| [ECC](https://www.freeairepo.com/repo/affaan-m/ECC) | Optimizes agent performance for AI development and coding. | 327k | Easy | Yes | – |
+| [deepseek-harness](https://www.freeairepo.com/repo/deepseek-ai/deepseek-harness) | Build and manage AI agents with a plugin architecture. | 299k | Easy | Yes | – |
 | [hermes-agent](https://www.freeairepo.com/repo/NousResearch/hermes-agent) | Self-improving AI agent that learns from experience and adapts to user needs. | 275k | Easy | Yes | Mac, No GPU |
 | [firecrawl](https://www.freeairepo.com/repo/firecrawl/firecrawl) | Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your a… | 223k | Easy | Yes, with conditions | – |
 | [ponytail](https://www.freeairepo.com/repo/DietrichGebert/ponytail) | Turns AI agents into lazy senior developers, writing minimal, test-covered code. | 218k | – | Yes | – |
 | [n8n](https://www.freeairepo.com/repo/n8n-io/n8n) | Build and deploy AI agents and workflows with a visual canvas and custom code. | 215k | Easy | Check first | – |
 | [skills](https://www.freeairepo.com/repo/anthropics/skills) | Public repository for Agent Skills | 211k | – | Check first | – |
 | [AutoGPT](https://www.freeairepo.com/repo/Significant-Gravitas/AutoGPT) | AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use… | 189k | Easy | Check first | – |
-| [dify](https://www.freeairepo.com/repo/langgenius/dify) | Build and deploy AI workflows and agents on a collaborative platform. | 163k | Medium | Check first | No GPU |
+| [dify](https://www.freeairepo.com/repo/langgenius/dify) | Build and deploy AI workflows and agents on a collaborative platform. | 164k | Medium | Check first | No GPU |
 | [JavaGuide](https://www.freeairepo.com/repo/Snailclimb/JavaGuide) | Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发 | 160k | – | Yes | – |
 | [langflow](https://www.freeairepo.com/repo/langflow-ai/langflow) | Langflow is a powerful tool for building and deploying AI-powered agents and workflows. | 157k | Medium | Yes | Mac |
 | [codex](https://www.freeairepo.com/repo/openai/codex) | Lightweight coding agent that runs in your terminal | 140k | Easy | Yes | Mac |
 | [taste-skill](https://www.freeairepo.com/repo/Leonxlnx/taste-skill) | Designs websites and app screens for coding agents using art direction and real images. | 132k | Easy | Yes | No GPU |
-| [impeccable](https://www.freeairepo.com/repo/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with cr… | 129k | Easy | Yes | – |
+| [impeccable](https://www.freeairepo.com/repo/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with cr… | 130k | Easy | Yes | – |
 | [TradingAgents](https://www.freeairepo.com/repo/TauricResearch/TradingAgents) | Build and manage multi-agent financial trading systems using LLMs. | 127k | Easy | Yes | – |
 | [browser-use](https://www.freeairepo.com/repo/browser-use/browser-use) | Run AI browser agents locally or on Browser Use Cloud. | 124k | Medium | Yes | – |
 | [paperclip](https://www.freeairepo.com/repo/paperclipai/paperclip) | Orchestrates AI agents for business tasks and goals. | 124k | Easy | Yes | No GPU |
 | [Agent-Reach](https://www.freeairepo.com/repo/Panniantong/Agent-Reach) | 给AI代理互联网访问能力，无需付费API，支持多个平台。 | 123k | – | Yes | – |
 | [gemini-cli](https://www.freeairepo.com/repo/google-gemini/gemini-cli) | Brings Gemini AI directly into your terminal for coding and automation. | 110k | Easy | Yes | No GPU |
 | [worldmonitor](https://www.freeairepo.com/repo/koala73/worldmonitor) | AI-powered global intelligence dashboard for real-time news and geopolitical monitoring. | 96k | Easy | Yes, with conditions | Mac, No GPU |
-| [security-audit-skill](https://www.freeairepo.com/repo/cloudflare/security-audit-skill) | A coding-agent skill for multi-phase security audits with independently verified, machine… | 89k | Hard | Yes | – |
+| [security-audit-skill](https://www.freeairepo.com/repo/cloudflare/security-audit-skill) | A coding-agent skill for multi-phase security audits with independently verified, machine… | 90k | Hard | Yes | – |
 | [lobehub](https://www.freeairepo.com/repo/lobehub/lobehub) | Manage and schedule AI agents for 24/7 operations. | 87k | Easy | Check first | – |
-| [deer-flow](https://www.freeairepo.com/repo/bytedance/deer-flow) | Runs and orchestrates multiple AI agents for complex tasks. | 87k | Hard | Yes | No GPU |
+| [last30days-skill](https://www.freeairepo.com/repo/mvanhorn/last30days-skill) | The #1 agentic social search engine. AI agent skill that researches any topic across Redd… | 87k | Easy | Yes | – |
 
 More in [Agents & automation](https://www.freeairepo.com/category/agents).
 
@@ -160,29 +160,29 @@ More in [Agents & automation](https://www.freeairepo.com/category/agents).
 | Repo | What it does | Stars | Setup | Sell what you build? | Runs on |
 |---|---|---:|---|---|---|
 | [opencode](https://www.freeairepo.com/repo/anomalyco/opencode) | AI coding assistant for developers. | 235k | Easy | Yes | No GPU |
-| [orca](https://www.freeairepo.com/repo/stablyai/orca) | Orchestrate multiple AI agents in one interface. | 202k | Easy | Yes | – |
-| [ui-ux-pro-max-skill](https://www.freeairepo.com/repo/nextlevelbuilder/ui-ux-pro-max-skill) | Generates professional UI/UX design systems using AI. | 166k | Hard | Yes | – |
+| [orca](https://www.freeairepo.com/repo/stablyai/orca) | Orchestrate multiple AI agents in one interface. | 205k | Easy | Yes | – |
+| [ui-ux-pro-max-skill](https://www.freeairepo.com/repo/nextlevelbuilder/ui-ux-pro-max-skill) | Generates professional UI/UX design systems using AI. | 167k | Hard | Yes | – |
 | [graphify](https://www.freeairepo.com/repo/Graphify-Labs/graphify) | Turn codebases into queryable knowledge graphs for AI-assisted code analysis. | 164k | Easy | Yes | Mac, No GPU |
 | [cc-switch](https://www.freeairepo.com/repo/farion1231/cc-switch) | Manage multiple AI providers and agents in one desktop app. | 163k | Easy | Yes | – |
 | [claude-code](https://www.freeairepo.com/repo/anthropics/claude-code) | Claude Code is an agentic coding tool that lives in your terminal, understands your codeb… | 160k | Easy | Check first | Mac |
-| [spec-kit](https://www.freeairepo.com/repo/github/spec-kit) | AI coding assistant with structured processes and templates. | 156k | – | Yes | – |
+| [spec-kit](https://www.freeairepo.com/repo/github/spec-kit) | AI coding assistant with structured processes and templates. | 157k | – | Yes | – |
 | [gstack](https://www.freeairepo.com/repo/garrytan/gstack) | Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs th… | 145k | Hard | Yes | – |
 | [caveman](https://www.freeairepo.com/repo/JuliusBrussee/caveman) | Reduces token usage in AI agent responses without altering code. | 128k | Easy | Yes | No GPU |
 | [agent-skills](https://www.freeairepo.com/repo/addyosmani/agent-skills) | Production-grade engineering skills for AI coding agents. | 126k | Easy | Yes | – |
 | [claude-mem](https://www.freeairepo.com/repo/thedotmack/claude-mem) | Maintains context for AI agents across sessions. | 124k | Easy | Yes | – |
-| [open-design](https://www.freeairepo.com/repo/nexu-io/open-design) | The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create moti… | 113k | Easy | Yes | – |
 | [archify](https://www.freeairepo.com/repo/tt-a1i/archify) | Turn ideas and plans into interactive diagrams with AI agents. | 113k | Easy | Yes | – |
+| [open-design](https://www.freeairepo.com/repo/nexu-io/open-design) | The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create moti… | 113k | Easy | Yes | – |
 | [hyperframes](https://www.freeairepo.com/repo/heygen-com/hyperframes) | Create HTML-based videos for AI agents and standalone use. | 112k | Easy | Yes | No GPU |
 | [Scrapling](https://www.freeairepo.com/repo/D4Vinci/Scrapling) | A Python web scraping framework for efficient data extraction. | 110k | Medium | Yes | No GPU |
-| [RuView](https://www.freeairepo.com/repo/ruvnet/RuView) | π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign mon… | 108k | Easy | Yes | – |
+| [RuView](https://www.freeairepo.com/repo/ruvnet/RuView) | π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign mon… | 110k | Easy | Yes | – |
 | [zed](https://www.freeairepo.com/repo/zed-industries/zed) | Code at the speed of thought – Zed is a high-performance, multiplayer code editor from th… | 97k | Easy | Check first | Mac |
 | [Understand-Anything](https://www.freeairepo.com/repo/Egonex-AI/Understand-Anything) | Graphs that teach > graphs that impress. Turn any code into an interactive knowledge grap… | 97k | Easy | Yes | – |
-| [OmniRoute](https://www.freeairepo.com/repo/cheaper-inference/OmniRoute) | Free AI gateway with 375 providers and 1,400+ models for cost-effective AI inference. | 95k | Easy | Yes | – |
+| [OmniRoute](https://www.freeairepo.com/repo/cheaper-inference/OmniRoute) | Free AI gateway with 375 providers and 1,400+ models for cost-effective AI inference. | 96k | Easy | Yes | – |
 | [rtk](https://www.freeairepo.com/repo/rtk-ai/rtk) | CLI tool for optimizing LLM token usage in development commands. | 91k | Easy | Yes | Mac, No GPU |
 | [career-ops](https://www.freeairepo.com/repo/career-ops-hq/career-ops) | AI job search agent that scores jobs against your CV and tailors applications. | 90k | Easy | Yes | No GPU |
 | [crawl4ai](https://www.freeairepo.com/repo/unclecode/crawl4ai) | Converts websites into LLM-ready Markdown for AI agents and data pipelines. | 89k | Medium | Yes | No GPU |
-| [diagram-design](https://www.freeairepo.com/repo/cathrynlavery/diagram-design) | Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Q… | 83k | Easy | Yes | – |
-| [humanizer](https://www.freeairepo.com/repo/blader/humanizer) | Humanizes AI-generated text to make it sound more natural. | 83k | Easy | Yes | – |
+| [diagram-design](https://www.freeairepo.com/repo/cathrynlavery/diagram-design) | Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Q… | 84k | Easy | Yes | – |
+| [humanizer](https://www.freeairepo.com/repo/blader/humanizer) | Humanizes AI-generated text to make it sound more natural. | 84k | Easy | Yes | – |
 | [cline](https://www.freeairepo.com/repo/cline/cline) | Autonomous coding agent as an SDK, IDE extension, or CLI assistant. | 72k | Easy | Yes | Mac |
 
 More in [Coding assistants](https://www.freeairepo.com/category/coding).
@@ -223,15 +223,15 @@ More in [RAG & search](https://www.freeairepo.com/category/rag-search).
 
 | Repo | What it does | Stars | Setup | Sell what you build? | Runs on |
 |---|---|---:|---|---|---|
-| [ComfyUI](https://www.freeairepo.com/repo/Comfy-Org/ComfyUI) | The most powerful and modular diffusion model GUI, api and backend with a graph/nodes int… | 152k | Hard | Yes, with conditions | Mac, GPU 4 GB |
+| [ComfyUI](https://www.freeairepo.com/repo/Comfy-Org/ComfyUI) | The most powerful and modular diffusion model GUI, api and backend with a graph/nodes int… | 153k | Hard | Yes, with conditions | Mac, GPU 4 GB |
 | [upscayl](https://www.freeairepo.com/repo/upscayl/upscayl) | 🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows. | 55k | Easy | Yes, with conditions | – |
 | [Open-Generative-AI](https://www.freeairepo.com/repo/Anil-matcha/Open-Generative-AI) | Generate AI images and videos using 600+ models without content filters. | 40k | Easy | Yes | – |
 | [diffusers](https://www.freeairepo.com/repo/huggingface/diffusers) | Generate images, audio, and 3D structures using diffusion models. | 35k | Medium | Yes | – |
 | [InvokeAI](https://www.freeairepo.com/repo/invoke-ai/InvokeAI) | Generate and refine images using Stable Diffusion models. | 29k | – | Yes | Mac, GPU 8 GB |
 | [rembg](https://www.freeairepo.com/repo/danielgatis/rembg) | Remove image backgrounds using machine learning models. | 26k | Easy | Yes | No GPU |
 | [HivisionIDPhotos](https://www.freeairepo.com/repo/Zeyi-Lin/HivisionIDPhotos) | 生成高质量证件照，支持多种尺寸和美颜功能。 | 22k | Medium | Yes | No GPU |
-| [Wan2.2](https://www.freeairepo.com/repo/Wan-Video/Wan2.2) | Generates high-definition videos with advanced MoE architecture and aesthetic control. | 20k | Hard | Yes | GPU 16 GB |
-| [vodka](https://www.freeairepo.com/repo/skuza-oss/vodka) | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launch… | 17k | Easy | Yes, with conditions | – |
+| [Wan2.2](https://www.freeairepo.com/repo/Wan-Video/Wan2.2) | Generates high-definition videos with advanced MoE architecture and aesthetic control. | 21k | Hard | Yes | GPU 16 GB |
+| [vodka](https://www.freeairepo.com/repo/skuza-oss/vodka) | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launch… | 18k | Easy | Yes, with conditions | – |
 | [ian-xiaohei-illustrations](https://www.freeairepo.com/repo/helloianneo/ian-xiaohei-illustrations) | 生成中文文章的16:9手绘怪诞配图。 | 14k | Hard | Yes | – |
 | [DiffSynth-Studio](https://www.freeairepo.com/repo/modelscope/DiffSynth-Studio) | Generates images, videos, and audio using Diffusion models. | 14k | Hard | Yes | GPU 4 GB |
 | [krita-ai-diffusion](https://www.freeairepo.com/repo/Acly/krita-ai-diffusion) | AI image generation and inpainting for Krita. | 11k | – | Yes, with conditions | Mac, GPU 6 GB |
@@ -244,7 +244,7 @@ More in [RAG & search](https://www.freeairepo.com/category/rag-search).
 | [MochiDiffusion](https://www.freeairepo.com/repo/MochiDiffusion/MochiDiffusion) | Generate images locally on Mac using Core ML Stable Diffusion and FLUX.2 Klein models. | 8.0k | Easy | Yes, with conditions | Mac, No GPU |
 | [fast-stable-diffusion](https://www.freeairepo.com/repo/TheLastBen/fast-stable-diffusion) | AI image generation and fine-tuning using Colab and DreamBooth. | 7.9k | – | Yes | – |
 | [sygil-webui](https://www.freeairepo.com/repo/Sygil-Dev/sygil-webui) | Stable Diffusion web UI | 7.8k | – | Yes, with conditions | – |
-| [eSearch](https://www.freeairepo.com/repo/xushengfeng/eSearch) | 截屏 离线OCR 搜索翻译 以图搜图 贴图 录屏 万向滚动截屏 屏幕翻译 Screenshot Offline OCR Search Translate Search for p… | 7.6k | Easy | Yes, with conditions | – |
+| [eSearch](https://www.freeairepo.com/repo/xushengfeng/eSearch) | 截屏 离线OCR 搜索翻译 以图搜图 贴图 录屏 万向滚动截屏 屏幕翻译 Screenshot Offline OCR Search Translate Search for p… | 7.7k | Easy | Yes, with conditions | – |
 | [Final2x](https://www.freeairepo.com/repo/EutropicAI/Final2x) | Super-resolves images for Windows, macOS, and Linux. | 7.4k | Easy | Yes | Mac, No GPU |
 | [sdnext](https://www.freeairepo.com/repo/vladmandic/sdnext) | Generate and edit images and videos using AI models. | 7.4k | Hard | Yes | Mac, GPU 4 GB |
 | [civitai](https://www.freeairepo.com/repo/civitai/civitai) | A platform for sharing and customizing AI-generated images. | 7.3k | Hard | Yes | – |
@@ -275,10 +275,10 @@ More in [Image generation & editing](https://www.freeairepo.com/category/image).
 | [LTX-Video](https://www.freeairepo.com/repo/Lightricks/LTX-Video) | Generate high-fidelity, synchronized audio+video from text or images. | 12k | Hard | Yes | GPU 16 GB |
 | [LTX-2](https://www.freeairepo.com/repo/Lightricks/LTX-2) | Generate audio-video content using the LTX-2 model. | 11k | Hard | Yes | GPU 66 GB |
 | [backgroundremover](https://www.freeairepo.com/repo/nadermx/backgroundremover) | Background Remover lets you Remove Background from images and video using AI with a simpl… | 8.2k | Medium | Yes | No GPU |
-| [ArcReel](https://www.freeairepo.com/repo/ArcReel/ArcReel) | 将文本转化为角色一致、可控的短视频。 | 7.7k | Medium | Yes, with conditions | No GPU |
+| [ArcReel](https://www.freeairepo.com/repo/ArcReel/ArcReel) | 将文本转化为角色一致、可控的短视频。 | 7.8k | Medium | Yes, with conditions | No GPU |
 | [MuseTalk](https://www.freeairepo.com/repo/TMElyralab/MuseTalk) | MuseTalk: Real-Time High Quality Lip Synchorization with Latent Space Inpainting | 7.3k | Hard | Yes | – |
 | [AI-Youtube-Shorts-Generator](https://www.freeairepo.com/repo/Anil-matcha/AI-Youtube-Shorts-Generator) | Generate viral YouTube Shorts from long-form videos using AI. | 6.9k | Hard | Yes | No GPU |
-| [auto-editor](https://www.freeairepo.com/repo/WyattBlue/auto-editor) | Effort free video editing! | 6.5k | Easy | Yes | – |
+| [auto-editor](https://www.freeairepo.com/repo/WyattBlue/auto-editor) | Effort free video editing! | 6.6k | Easy | Yes | – |
 | [FreeVideo](https://www.freeairepo.com/repo/FlashML-org/FreeVideo) | Generate videos using local hardware with MiniMax H3. | 6.5k | Easy | Yes | Mac, GPU 8 GB |
 
 More in [Video](https://www.freeairepo.com/category/video).
@@ -287,7 +287,7 @@ More in [Video](https://www.freeairepo.com/category/video).
 
 | Repo | What it does | Stars | Setup | Sell what you build? | Runs on |
 |---|---|---:|---|---|---|
-| [VoiceStudio](https://www.freeairepo.com/repo/debpalash/VoiceStudio) | Create and use cloned voices for various tasks locally. | 133k | Easy | Check first (model) | Mac, No GPU |
+| [VoiceStudio](https://www.freeairepo.com/repo/debpalash/VoiceStudio) | Create and use cloned voices for various tasks locally. | 134k | Easy | Check first (model) | Mac, No GPU |
 | [whisper](https://www.freeairepo.com/repo/openai/whisper) | Speech recognition model for multilingual transcription and translation. | 115k | – | Yes | Mac, GPU 8 GB |
 | [ppt-master](https://www.freeairepo.com/repo/hugohe3/ppt-master) | AI generates native PowerPoint presentations from documents. | 86k | Easy | Yes | – |
 | [voicebox](https://www.freeairepo.com/repo/jamiepine/voicebox) | Local AI voice studio for voice cloning and speech generation. | 63k | Easy | Check first (model) | Mac, No GPU |
@@ -319,7 +319,7 @@ More in [Voice & audio](https://www.freeairepo.com/category/voice-audio).
 
 | Repo | What it does | Stars | Setup | Sell what you build? | Runs on |
 |---|---|---:|---|---|---|
-| [Stirling-PDF](https://www.freeairepo.com/repo/Stirling-Tools/Stirling-PDF) | #1 PDF Application on GitHub that lets you edit PDFs on any device anywhere | 99k | Easy | Check first | – |
+| [Stirling-PDF](https://www.freeairepo.com/repo/Stirling-Tools/Stirling-PDF) | #1 PDF Application on GitHub that lets you edit PDFs on any device anywhere | 100k | Easy | Check first | – |
 | [PaddleOCR](https://www.freeairepo.com/repo/PaddlePaddle/PaddleOCR) | Converts images and PDFs into structured data for LLMs. | 95k | – | Yes | No GPU |
 | [ultralytics](https://www.freeairepo.com/repo/ultralytics/ultralytics) | Perform object detection, instance segmentation, and image classification using YOLO mode… | 64k | Medium | Yes, with conditions | No GPU |
 | [yolov5](https://www.freeairepo.com/repo/ultralytics/yolov5) | Object detection, image segmentation, and image classification using PyTorch. | 58k | Medium | Yes, with conditions | No GPU |
@@ -415,13 +415,13 @@ More in [Inference & serving](https://www.freeairepo.com/category/infra).
 
 | Repo | What it does | Stars | Setup | Sell what you build? | Runs on |
 |---|---|---:|---|---|---|
-| [markitdown](https://www.freeairepo.com/repo/microsoft/markitdown) | Python tool for converting files and office documents to Markdown. | 203k | Medium | Yes | – |
+| [markitdown](https://www.freeairepo.com/repo/microsoft/markitdown) | Python tool for converting files and office documents to Markdown. | 204k | Medium | Yes | – |
 | [langchain](https://www.freeairepo.com/repo/langchain-ai/langchain) | The agent engineering platform. | 151k | – | Yes | – |
 | [ui](https://www.freeairepo.com/repo/shadcn-ui/ui) | Composable, accessible components with thoughtful defaults. Build your own component libr… | 131k | – | Yes | – |
 | [pi](https://www.freeairepo.com/repo/earendil-works/pi) | AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI | 128k | Easy | Yes | Mac |
 | [servers](https://www.freeairepo.com/repo/modelcontextprotocol/servers) | Provides reference implementations for the Model Context Protocol (MCP) to secure LLM acc… | 93k | Easy | Check first | – |
-| [dsh-Go](https://www.freeairepo.com/repo/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 | 69k | Hard | Yes, with conditions | – |
-| [litellm](https://www.freeairepo.com/repo/BerriAI/litellm) | Unified interface for calling multiple LLM providers with a single API. | 65k | Medium | Check first | No GPU |
+| [dsh-Go](https://www.freeairepo.com/repo/ccch1mneyyy/dsh-Go) | dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。 | 70k | Hard | Yes, with conditions | – |
+| [litellm](https://www.freeairepo.com/repo/BerriAI/litellm) | Unified interface for calling multiple LLM providers with a single API. | 66k | Medium | Check first | No GPU |
 | [colibri](https://www.freeairepo.com/repo/JustVugg/colibri) | Runs large language models on local hardware using a tiny engine. | 57k | Hard | Yes | Mac, No GPU |
 | [new-api](https://www.freeairepo.com/repo/QuantumNous/new-api) | Centralized gateway for managing and routing AI models and services. | 54k | Medium | Yes, with conditions | – |
 | [Fabric](https://www.freeairepo.com/repo/danielmiessler/Fabric) | Fabric is an open-source framework for augmenting humans using AI. It provides a modular… | 45k | Easy | Yes | Mac |
@@ -464,7 +464,7 @@ More in [Dev tools & SDKs](https://www.freeairepo.com/category/dev-tools).
 | [edgeever](https://www.freeairepo.com/repo/tianma-if/edgeever) | AI-native knowledge base and Evernote/Obsidian alternative with instant sync and native A… | 4.6k | Easy | Yes, with conditions | – |
 | [GEOFlow](https://www.freeairepo.com/repo/yaojingang/GEOFlow) | 开源智能运营系统，用于企业官网内容生产与多站点分发。 | 4.3k | Medium | Yes, with conditions | – |
 | [Coopanion](https://www.freeairepo.com/repo/Pal-AI-Lab/Coopanion) | Your tiny AI desktopet companion, built with Cortico 0 0) | 4.3k | Easy | Check first | Mac |
-| [MRNote](https://www.freeairepo.com/repo/mrnote-ai/MRNote) | There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspa… | 4.0k | Easy | Yes, with conditions | – |
+| [MRNote](https://www.freeairepo.com/repo/mrnote-ai/MRNote) | There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspa… | 4.1k | Easy | Yes, with conditions | – |
 | [surf](https://www.freeairepo.com/repo/deta/surf) | AI-powered note-taking and research tool for organizing files and webpages. | 3.7k | Easy | Yes | Mac, No GPU |
 | [eidos](https://www.freeairepo.com/repo/mayneyao/eidos) | A single-file relational spreadsheet for you and your agent. | 3.2k | Easy | Yes, with conditions | Mac |
 | [dittofeed](https://www.freeairepo.com/repo/dittofeed/dittofeed) | Open-source customer engagement. Automate transactional and marketing messages across ema… | 3.1k | – | Yes | – |

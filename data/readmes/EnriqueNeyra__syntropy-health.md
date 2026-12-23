@@ -91,8 +91,8 @@ Syntropy Health is in beta. It organizes your records; it doesn't diagnose anyth
 | **Garmin** | A Personal API key from Garmin Connect, pasted once. A new key when it runs out (30 days to a year) | Yes, a few times a day |
 | **Fitbit** and **Pixel Watch** (Google Health) | Your own Google Cloud app, in **Settings → Wearables**. For technical users | Yes, with a new sign-in about weekly while the Google project is in testing |
 
-The directory lists about 39,500 health systems and practices. The ones you can connect to today are about 2,700 Epic
-and Oracle Health organizations, athenahealth practices, and 18,000 eClinicalWorks practices as one-time imports.
+The directory lists about 38,600 health systems and practices. The ones you can connect to today are about 2,700 Epic
+and Oracle Health organizations, athenahealth practices, and 17,000 eClinicalWorks practices as one-time imports.
 Portal access is read-only, and you can revoke it at the portal at any time.
 
 **Coming next:** TruBridge, MEDHOST, Greenway, ModMed, NextGen and Practice Fusion are listed while their registrations
@@ -139,8 +139,9 @@ steps. A server with no screen of its own is set up from another computer: `synt
 setup code, which pairs the Mac or Windows app there (*Join your household's Syntropy Health*) or a browser at
 the server's `https://…:8443` address.
 
-No accounts handy? Turn on developer mode in **Settings → Developer** to connect the built-in **EHR simulator** and
-simulated Oura or WHOOP data, and explore everything with made-up records.
+No accounts handy? Choose **Look around with sample data** while setting up (or later, from **Settings → General → Show the
+setup steps**): a made-up person, kept apart from your own record and removed with one button. To test connecting itself,
+developer mode in **Settings → Developer** has the built-in **EHR simulator** and simulated Oura or WHOOP data.
 
 > [!NOTE]
 > The Mac app is signed and notarized by Apple. The Windows installer isn't code-signed yet, so a download may show
@@ -148,9 +149,9 @@ simulated Oura or WHOOP data, and explore everything with made-up records.
 > app, checked against the release's checksums, without that warning.
 
 Syntropy Health tells you when a new version is out, and the Mac and Windows apps can install it themselves. Syntropy
-Labs' registrations with health systems, Oura and WHOOP, and its sign-in relay, come with the releases above, which
-carry a key the relay checks. A copy built from the source code, or a fork, uses its own: a client ID in **Settings →
-Developer**, or an Oura or WHOOP app in **Settings → Wearables**.
+Labs' registrations with health systems, Oura and WHOOP come with the releases above. A copy built from the source code,
+or a fork, doesn't offer them and uses its own: a client ID in **Settings → Developer**, or an Oura or WHOOP app in
+**Settings → Wearables**.
 
 Install options, configuration and remote access are covered step by step at
 [health.syntropylabs.io/setup](https://health.syntropylabs.io/setup/).
@@ -251,7 +252,8 @@ can also let browsers on other devices pair (they show a certificate warning fir
 Away from home, the simplest private option is [Tailscale](https://tailscale.com/) on your server and your phone: the
 door works over it as it is. Avoid opening your server to the internet directly. Behind a reverse proxy of your own
 (Caddy, nginx, a Cloudflare Tunnel) in front of port 8000, pass on `X-Forwarded-Proto` and `X-Forwarded-Host`, and set
-`FORWARDED_ALLOW_IPS` to the proxy's address.
+`FORWARDED_ALLOW_IPS` to the proxy's address as the server sees it, or to its network: in Docker, the proxy container's,
+such as `172.18.0.0/16`. A container's name doesn't work there.
 
 </details>
 

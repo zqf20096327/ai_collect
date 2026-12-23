@@ -147,7 +147,7 @@ Or browse the [GitHub Releases](https://github.com/microsoft/waza/releases) page
 
 ### Install from Source
 
-Prerequisites depend on the revision: current source/HEAD requires Go 1.27.4+, while the `v0.42.5` tag checked out below declares Go 1.26.4 and requires Go 1.26.4+. Both revisions require Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 24+ (recommended), and npm 9.6.5+. This shared development baseline also supports the docs site; the dashboard alone supports Node.js 20.19+ on 20.x or 22.13+ on 22.x, or 24+. Engine compatibility does not replace running the relevant checks. The source build generates the dashboard assets before embedding them in the binary.
+Prerequisites depend on the revision: current source/HEAD requires Go 1.27.5+, while the `v0.42.5` tag checked out below declares Go 1.26.4 and requires Go 1.26.4+. Both revisions require Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 24+ (recommended), and npm 9.6.5+. This shared development baseline also supports the docs site; the dashboard alone supports Node.js 20.19+ on 20.x or 22.13+ on 22.x, or 24+. Engine compatibility does not replace running the relevant checks. The source build generates the dashboard assets before embedding them in the binary.
 
 Note: due to the use of LFS artifacts you cannot install waza using `go install`. To install waza outside of a normal release, clone the repository:
 
@@ -452,6 +452,9 @@ to create or update evals and guide eval-driven implementation. It provides the
 canonical workflow, target-specific validation steps, and a reusable delegation prompt.
 
 ## Commands
+
+Use `waza <command> --help` for supported flags and arguments. An unknown
+subcommand or help topic exits nonzero, as do stray arguments to flag-only commands.
 
 ### `waza aggregate` (v0.41.0+)
 
@@ -988,7 +991,7 @@ waza new eval code-explainer --output evals/custom-code-explainer/eval.yaml
 
 ### `waza new task from-prompt <prompt> <task-path>`
 
-Run a prompt through Copilot and generate a task YAML with inferred validators based on observed behavior (response text, tool usage, and invoked skills). Generated `tool_constraint` validators normalize recorded paths inside the temporary recording workspace to relative `path_pattern` regexes that match whole path components with portable `[/\\]` separators, and omit `path_pattern` when a tool targets the workspace root.
+Run a prompt through Copilot and generate a task YAML with inferred validators based on observed behavior (a non-blank response, tool usage, and invoked skills). Generated `tool_constraint` validators normalize recorded paths inside the temporary recording workspace to relative `path_pattern` regexes that match whole path components with portable `[/\\]` separators, and omit `path_pattern` when a tool targets the workspace root. The generated `check-response` `text` validator does not copy the recorded answer; its `regex_match` requires a non-blank response, so a reworded but equivalent rerun passes. Add `contains` phrases or a `prompt` grader to assert the answer's content.
 
 | Flag | Description |
 |------|-------------|
@@ -1856,6 +1859,4 @@ Copilot-backed runs query `session.usage.getMetrics` after completion for the au
 
 The dashboard surfaces these as **AI Credits** (run rows, the Avg AI Credits KPI, run detail, compare, trends, and CSV export) plus a **Usage by model** table on run details. An evaluation-scoped execution ledger includes every task attempt, prompt grader, responder/classifier, trigger, and evaluation-analysis session, even when a failed attempt is replaced in the final task results. Cumulative snapshots count once per session; per-turn engines retain additive semantics. Multi-turn token-limit grading uses the latest cumulative snapshot before shutdown. These totals are not account-wide Copilot usage.
 
-Cache hits retain historical task diagnostics but do not contribute historical credits to the new evaluation. The additive `evaluation_usage.sessions` result field identifies current executions, including an empty ledger for a fully cached task-only run; such a run has no reported current-session billing total. Resuming a session from a previous evaluation subtracts its known starting counters. Missing starting metrics or counter resets leave affected billing unavailable. Final usage is captured before responder/grader session deletion; an RPC timeout cannot consume the independently bounded shutdown fallback's timeout.
-
-Dashboard evaluation-level token and request tota
+Cache hits retain historical task diagnostics but do not contribute historical credits to the new evaluation. The additive `evaluation_usage.sessions` result field identifies current executions, including an empty ledger for a fully cached task-only run; such 

@@ -1249,6 +1249,7 @@ always go to Evil modes if you need to with ~C-z~).
 | agent-shell-command-code-environment             | Environment variables for the Command Code ACP server.                          |
 | agent-shell-command-code-update-command          | Command and parameters to update the Command Code client.                       |
 | agent-shell-command-completion-enabled           | Non-nil pops agent command completion as / is typed.                            |
+| agent-shell-command-completion-position          | Complete =/= at the start of input (default), or anywhere after whitespace with =anywhere=. |
 | agent-shell-command-prefix                       | Prefix to apply when executing agent commands and shell commands.               |
 | agent-shell-completion-mode-hook                 | Hook run after entering or leaving ‘agent-shell-completion-mode’.               |
 | agent-shell-confirm-interrupt                    | Whether to prompt for confirmation before interrupting.                         |
@@ -1551,5 +1552,4 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-send-region                                 | Send region to last accessed shell buffer in project.                          |
 |                                                       | agent-shell-send-region-to                              | Like `agent-shell-send-region' but prompt for which shell to use.              |
 |                                                       | agent-shell-send-screenshot                             | Capture a screenshot and insert it into `agent-shell'.                         |
-|                                                       | agent-shell-send-screenshot-to                          | Like `agent-shell-send-screenshot' but prompt for which shell to use.          |
-| C-c C-s                                         
+|                                                       | agent-shell-send-screenshot-to            

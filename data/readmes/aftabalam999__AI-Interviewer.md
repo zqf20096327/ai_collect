@@ -3,7 +3,7 @@
 <div align="center">
 
 ![AI Interviewer](https://img.shields.io/badge/AI-Interviewer-6C63FF?style=for-the-badge&logo=robot&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-43853D?style=for-the-badge&logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-010101?style=for-the-badge&logo=socket.io&logoColor=white)
@@ -20,15 +20,17 @@ An AI-powered mock interview platform that turns a resume and job description in
 
 AI Interviewer is a full-stack application for candidates who want to prepare for interviews with realistic, AI-guided practice. Candidates can upload resumes, create role-specific interviews, answer generated questions, receive per-answer evaluation, and review their performance over time.
 
-The project also includes a separate administrator console for managing users, interview data, resumes, prompts, templates, subscription plans, payments, analytics, platform settings, and audit logs.
+The project also includes a separate administrator console for managing users, interview data, resumes, sessions, AI prompts, analytics, and audit logs.
 
 ## What it can do
 
 ### Candidate experience
 
-- Register and sign in with email/password or Google OAuth
+- Sign in with Google
 - Upload and manage resumes
 - Parse resume content with AI
+- Build a resume from four templates, or import an uploaded one, edit it with a live preview and download it as PDF
+- Turn a resume into a website with 12 animated templates: pick one from pictures, edit it with a live preview, publish it under a public link, or view and download its code
 - Create interviews from a job title, job description, experience level, question types, question count, and optional resume
 - Generate technical, behavioral, situational, HR, and culture-fit questions
 - Run an interview session with real-time Socket.IO follow-up responses
@@ -36,21 +38,14 @@ The project also includes a separate administrator console for managing users, i
 - Review strengths, weaknesses, recommendations, scores, interview history, and session results
 - Update profile information and view account details
 
-> Password changes are not shown in the user dashboard. The backend password-change endpoint remains available for existing API clients.
-
 ### Administrator console
 
-- Admin authentication with separate admin tokens and role/permission checks
+- Google sign-in for admins, with separate admin sessions and role/permission checks
 - Dashboard statistics
 - User management and bulk user actions
 - Interview, session, and resume administration
-- Interview template management
 - System prompt editing and version restoration
-- Subscription plan management
-- Transaction, refund, and webhook-log views
-- Platform settings
 - Analytics and audit logs
-- Admin ATS screen and operational views
 
 ## How the AI pipeline works
 
@@ -74,20 +69,19 @@ Groq answer evaluation and follow-up responses
 Scores, strengths, weaknesses, and recommendations
 ```
 
-The retrieval layer uses LangChain text splitters and OpenAI embeddings. The current vector store is in-memory rather than a durable vector database.
+The retrieval layer uses a custom section-aware chunker and OpenAI embeddings. The current vector store is in-memory rather than a durable vector database.
 
 ## Technology
 
 ### Backend
 
-- Node.js 18+ and Express
+- Node.js 22 and Express
 - MongoDB with Mongoose
 - Groq SDK for parsing, question generation, evaluation, and follow-ups
-- LangChain and OpenAI embeddings for RAG
+- OpenAI embeddings (through LangChain) for RAG
 - Socket.IO for real-time interview interactions
 - Cloudinary and Multer for file uploads
-- JWT, bcryptjs, Google OAuth, Helmet, CORS, and rate limiting
-- Redis/ioredis support
+- JWT, Google OAuth, Helmet, CORS, and rate limiting
 - Winston and Morgan logging
 
 ### Frontend
@@ -102,7 +96,6 @@ The retrieval layer uses LangChain text splitters and OpenAI embeddings. The cur
 - Recharts
 - Lucide React and React Icons
 - Socket.IO client
-- React Markdown
 
 ## Repository structure
 
@@ -140,12 +133,11 @@ AI-Interviewer/
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 22
 - MongoDB, local or hosted
 - Groq API key
 - OpenAI API key for embeddings and RAG
 - Cloudinary account for resume storage
-- Redis when Redis-backed features are enabled
 - Google OAuth credentials for Google sign-in
 
 ## Quick start
@@ -215,15 +207,14 @@ The complete template is in [`backend/.env.example`](backend/.env.example).
 | `CLOUDINARY_API_KEY` | Yes | Cloudinary upload configuration |
 | `CLOUDINARY_API_SECRET` | Yes | Cloudinary upload configuration |
 | `CLIENT_URL` | No | Allowed frontend origin |
-| `GOOGLE_CLIENT_ID` | OAuth only | Google sign-in |
-| `GOOGLE_CLIENT_SECRET` | OAuth only | Google sign-in |
+| `GOOGLE_CLIENT_ID` | Yes | Google sign-in |
+| `GOOGLE_CLIENT_SECRET` | Yes | Google sign-in |
 | `GOOGLE_REDIRECT_URI` | OAuth only | Google callback URL |
 | `RATE_LIMIT_WINDOW_MS` | No | Rate-limit window |
-| `RATE_LIMIT_MAX` | No | Requests allowed per window |
-| `REDIS_ENABLED` | No | Enable Redis support |
-| `REDIS_URL` | No | Redis connection URL |
-| `REDIS_HOST` / `REDIS_PORT` | No | Redis host configuration |
+| `RATE_LIMIT_MAX` | No | Requests allowed per user (or address) and window, default `300` |
 | `GROQ_MODEL` | No | Groq model override |
+| `TRUST_PROXY` | No | Number of proxies in front of the API; default `1` in production, `0` otherwise |
+| `ADMIN_EMAIL` | For admin access | Signing in with Google as this address gives super admin access |
 
 Compression settings are also supported through `COMPRESSION_THRESHOLD_BYTES` and `COMPRESSION_LEVEL`.
 
@@ -245,40 +236,33 @@ All API routes are prefixed with `/api`.
 | Method | Endpoint | Purpose |
 |---|---|---|
 | `GET` | `/health` | Health check |
-| `POST` | `/auth/register` | Register a candidate |
-| `POST` | `/auth/login` | Candidate login |
 | `GET` | `/auth/google` | Start Google OAuth |
 | `GET` | `/auth/google/callback` | Google OAuth callback |
 | `POST` | `/auth/refresh` | Refresh a candidate token |
 | `GET` | `/auth/me` | Current candidate |
-| `POST` | `/auth/logout` | Candidate logout |
 
 ### Candidate APIs
 
 | Area | Endpoints |
 |---|---|
-| Users | `GET /users/profile`, `PUT /users/profile`, `PUT /users/change-password`, `GET /users/dashboard` |
+| Users | `PUT /users/profile`, `GET /users/dashboard` |
 | Resumes | `POST /resumes/upload`, `GET /resumes`, `DELETE /resumes/:id`, `PATCH /resumes/:id/default`, `POST /resumes/:id/parse` |
+| Resume builder | `GET /resume-builder`, `POST /resume-builder`, `GET /resume-builder/:id`, `PUT /resume-builder/:id`, `DELETE /resume-builder/:id` |
+| Portfolios | `GET /portfolios`, `POST /portfolios`, `GET /portfolios/:id`, `PUT /portfolios/:id`, `DELETE /portfolios/:id`; public without login: `GET /portfolios/public/:slug` |
 | Interviews | `GET /interviews`, `POST /interviews`, `GET /interviews/:id`, `POST /interviews/:id/generate`, `DELETE /interviews/:id` |
 | Sessions | `GET /sessions`, `POST /sessions/start`, `GET /sessions/:id`, `POST /sessions/:id/answer`, `POST /sessions/:id/complete` |
-
-`POST /resumes/chunk-preview` is a development/debug endpoint for inspecting chunking output.
 
 ### Admin APIs
 
 Admin routes are prefixed with `/api/admin` and use separate admin authentication:
 
-- `/admin/auth/*` — admin login, logout, refresh, and current-admin lookup
+- `/admin/auth/*` — admin token refresh, and current-admin lookup
 - `/admin/stats`
 - `/admin/users`
 - `/admin/interviews`
 - `/admin/sessions`
 - `/admin/resumes`
-- `/admin/templates`
 - `/admin/prompts`
-- `/admin/plans`
-- `/admin/payments`
-- `/admin/settings`
 - `/admin/analytics/stats`
 - `/admin/logs`
 
@@ -288,11 +272,11 @@ Individual write and destructive operations are protected by admin permissions; 
 
 ### Candidate routes
 
-`/`, `/login`, `/register`, `/auth/callback`, `/dashboard`, `/interviews`, `/interviews/new`, `/interviews/:id/session`, `/sessions`, `/sessions/:id/results`, `/resumes`, `/profile`
+`/`, `/login`, `/register`, `/auth/callback`, `/dashboard`, `/interviews`, `/interviews/new`, `/interviews/:id/session`, `/sessions`, `/sessions/:id/results`, `/resumes`, `/resume-builder`, `/resume-builder/:id`, `/portfolio`, `/portfolio/:id`, `/profile`; public portfolios: `/p/:slug`
 
 ### Admin routes
 
-`/admin/login`, `/admin`, `/admin/users`, `/admin/interviews`, `/admin/resumes`, `/admin/sessions`, `/admin/ats`, `/admin/subscription`, `/admin/payments`, `/admin/analytics`, `/admin/settings`, `/admin/prompts`, `/admin/logs`
+`/admin/login`, `/admin`, `/admin/users`, `/admin/interviews`, `/admin/resumes`, `/admin/sessions`, `/admin/analytics`, `/admin/prompts`, `/admin/logs`
 
 ## Available scripts
 
@@ -314,6 +298,7 @@ Individual write and destructive operations are protected by admin permissions; 
 | `npm start` | Start production server |
 | `npm run build` | Backend no-op build check |
 | `npm test` | Run Jest |
+| `npm run clean:mock` | List fake audit logs left by older versions (`-- --delete` removes them) |
 
 ### Frontend
 
@@ -323,19 +308,25 @@ Individual write and destructive operations are protected by admin permissions; 
 | `npm run build` | Create a production bundle |
 | `npm run preview` | Preview the production bundle |
 | `npm run lint` | Run ESLint |
+| `npm test` | Run the unit tests |
+
+## CI and production monitoring
+
+- **CI** (`.github/workflows/ci.yml`) runs the backend tests and the frontend lint, tests and build on every pull request and on pushes to `main` and `development`.
+- **Production check** (`.github/workflows/production-check.yml`) tests the live site every 30 minutes, after backend changes reach `main`, and on demand from the Actions tab. It covers the frontend, API, database, CORS, Google sign-in and the live interview socket. When something fails it opens a GitHub issue labelled `production-down`, and closes it once everything works again.
+
+Set the repository variables `PROD_API_URL` and `PROD_WEB_URL` if the production addresses change. Run the same check locally with `node .github/scripts/check-production.mjs`.
 
 ## Current limitations and production notes
 
-- Resume uploads allow PDF, DOC, and DOCX containers, but the implemented text extraction path is PDF-focused.
+- Text is extracted from PDF, DOC, and DOCX resumes; scanned documents without text are not supported.
+- Importing a resume into the builder copies its text, not its layout. Only the first 8,000 characters of an uploaded file are read.
 - Uploads are limited to 5 MB.
 - Job descriptions must contain at least 50 characters.
 - Interviews support between 3 and 20 questions.
 - RAG embeddings are held in memory and are not persisted to a vector database.
 - If embedding generation is unavailable, the RAG service can fall back to raw resume/job-description context.
-- The chunk-preview route is intended for development diagnostics and should be restricted or removed before production.
-- The admin payment area currently exposes administrative payment views and mock/fallback data rather than a complete payment processor integration.
-- Socket.IO event authorization should be reviewed before exposing live interview sessions to untrusted clients.
-- Review [`backend/src/scripts/seedAdmin.js`](backend/src/scripts/seedAdmin.js) before use and replace any default administrative credentials.
+- Admins and other staff can only sign in with Google. Changing `ADMIN_EMAIL` does not demote the previous super admin; do that on the Users page.
 
 ## Security
 

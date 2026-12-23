@@ -1,6 +1,6 @@
 # Awesome Frontier Models (LLMs / VLMs) as Robot Policies [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-![entries](https://img.shields.io/badge/entries-342-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--18-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
+![entries](https://img.shields.io/badge/entries-357-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--21-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
 
 > **Can a general-purpose frontier model (GPT, Claude, Gemini, Qwen…) *be* the robot policy, and if so, what is left for the learned System 1?**
 >
@@ -28,13 +28,13 @@
 <a id="latest-updates"></a>
 ## 📰 Latest updates
 
+- **2026-12-23** · ➕ [Anatomy of Embodied Agent Harnesses](#embodied-harness-anatomy), [TSAF](#think-slow-act-fast), [HoloAgent-1](#holoagent-1), [AALS-1T](#aals-1t), [LiveRUA](#liverua), [Datum](#datum-rua), [PRIME](#prime-rl), [DexWLA](#dexwla), [EvoDex](#evodex), [Free-RUA](#free-rua), [Embodied Studio / RoboCha-40](#embodied-studio), [InfiniRUA](#infinirua), [CoSiT](#cosit), [AsyncRUA](#asyncrua), [Hidden Solver Dependencies](#hidden-solver-deps) · PRIME RL-trains an open 27B VLM to write robot-control code and reports 92% on a real xArm7 over 25 matched trials vs 28% for its base model. · <sub>26 candidates screened</sub>
 - **2026-12-22** · ➕ [AstraBrain-Agent](#astrabrain-agent), [AuroRUA](#auro-rua), [Continual RUA](#continual-rua), [DexSkydive](#dexskydive), [AeroDive](#aerodive), [Refusal When Embodied](#refusal-embodied), [Etak](#etak), [EdgeRunner](#edgerunner), [ManiCycle](#manicycle) · AuroRUA, an open VLM trained into a robot-use agent, reports 80.9% on all four LIBERO-PRO suites; OpenAI's Skydive agent also appears as a drone pilot (AeroDive) and a dexterous-hand controller (DexSkydive). · <sub>31 candidates screened</sub>
 - **2026-12-21** · ➕ [Astra + RoboMME VLA harness](#astra-robomme), [ATHENA](#athena-nav), [COOK-E](#cook-e), [Lessons, Not Gradients](#lessons-not-gradients) · ✏️ [HERON-WorldRUA](#heron-worldrua) · GPT-6 Astra supervising the RoboMME GroundSG VLA reached 97.1% over 800 simulated episodes, above published direct-Astra (92.1%) and three-tier Astra (79.1%) results. · <sub>36 candidates screened</sub>
 - **2026-12-19** · ➕ [Scale Labs Agentic Robotics](#scale-agentic-robotics), [RAC-Nav](#rac-nav), [GrimoDex](#grimodex), [COHERE](#cohere-unattended), [Atlas: Actions and Agents](#bd-atlas-long-horizon), [InSpatio-R2S2R](#inspatio-r2s2r), [WISP](#wisp), [Native-RUA](#native-rua), [PEAR-Go](#pear-go), [SkillGEM](#skillgem), [P-CaP](#p-cap), [Gemini Helium (RoboDojo-RC)](#gemini-helium) · ✏️ [SEEK](#seek) · Scale Labs ran six frontier models zero-shot through pose tool calls on a real bimanual rig (600 human-graded episodes): pooled success rose from 26% to 44% between model generations, led by Gemini 4 Neon (51%) and GPT-6.2 Astra (50%). · <sub>37 candidates screened</sub>
 - **2026-12-18** · ➕ [RUABench](#ruabench), [RoboDeploy-0](#robodeploy-0), [XR-Harness](#xr-harness), [RehearseBot](#rehearsebot), [StreamRUA](#streamrua), [RoboRookie](#roborookie), [AgentChord](#agentchord), [ReCaP](#recap-resumable-cap), [Explicit Intelligence](#explicit-intelligence), [Kinematic Re-Anchoring (Re-Frame)](#re-frame-kinematic-reanchoring), [SCALPEL](#scalpel), [DemoEvo](#demoevo) · ✏️ [CurrentDojo](#currentdojo) · RUABench keeps physics running during inference across 73 dynamic tasks: GPT-6.2 Astra falls from 9.77% to 1.46% success from Offline to Online-Real-Time, where the strongest learned policy on each shared embodiment beats every frontier agent. · <sub>31 candidates screened</sub>
 - **2026-12-17** · ➕ [AMiND (agentic KV memory control)](#agentic-kv-memory), [Emerge-ICL (RUA-ICL)](#emerge-icl), [PCAT (Frontier Teacher Agent)](#pcat), [Bayesian-RUA](#bayesian-rua), [RTGR](#rtgr), [AGenCode](#agencode), [Nav-RUA](#nav-rua), [RoboRSIBench](#roborsibench), [ARISE](#arise-rehearsal), [HERON-WorldRUA](#heron-worldrua), [HyperBrain-RSI](#hyperbrain-rsi) · ✏️ [SOLVE](#solve), [DexRUA-Zero (AgentDexSpan)](#agentdexspan), [Uni-MapX (Uni-StereoX)](#uni-stereox) · RoboDojo now ranks rule-compliant agent entries on their own, and SCALABOT's HERON-WorldRUA (GPT-6.2 Astra) leads at 85.87 / 82.81%, against 27.63 / 20.36% for the RoboDojo Team's plain GPT-6 Astra baseline. · <sub>28 candidates screened</sub>
 - **2026-12-16** · ➕ [Uni-MapX (Uni-StereoX)](#uni-stereox), [CurrentDojo](#currentdojo), [PRIORA](#priora), [AtomHarness](#atomharness), [Emerge-Harness (Skill4Harness)](#emerge-harness), [Self-Shot](#self-shot), [Auto-Insert](#auto-insert), [SPAR](#spar), [One More Look (ERA / iKUN)](#one-more-look), [Active perception in MLLM policies](#mllm-active-perception), [TurboRUA](#turborua), [APXInf-RACE](#apxinf-race) · CurrentDojo scores eight frontier LLMs on 18 real tasks across arms, a G1 humanoid and dexterous hands, and the ranking flips off the tabletop: Gemini 4 Neon leads fixed-base arms (64.4 vs 56.5 mean progress) while GPT-6.2 Astra leads the humanoid 87.3 vs 36.3. · <sub>33 candidates screened</sub>
-- **2026-12-15** · ➕ [starRoboEval](#starroboeval), [Lento 1.0](#lento), [PLAMI](#plami), [Thinker-RSI](#thinker-rsi), [VTA (Visual Thought Action)](#vta), [SimpleUAV](#simpleuav), [Sim-to-Real WSP](#wsp-sim2real), [ETA0-27B (OpenETA)](#eta0) · ✏️ [Harness VLA](#harness-vla), [RoboVerify](#roboverify) · starRoboEval runs GPT-6-Astra with one prompt across 14 simulation benchmarks with simulator internals walled off, and it falls below the published reference on 11 of 12, including 20.0% vs 68.9% on RoboDojo. · <sub>27 candidates screened</sub>
 - <sub>Older: [data/changelog.json](data/changelog.json)</sub>
 
 ## Contents
@@ -43,15 +43,15 @@
 - [🏁 Milestones](#milestones)
 - [📊 Leaderboards: who measured what](#leaderboards)
 - [🗂️ At a glance: what sits below the frontier model?](#at-a-glance)
-- [🎯 Frontier Model as Direct Policy](#direct) (19)
-- [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (63)
-- [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (52)
-- [📈 Getting Better Without Weight Updates](#self-improving) (57)
-- [⚡ Making It Fast & Cheap](#fast) (29)
-- [🧠 The Incumbent: Dual-System VLAs](#dual-system) (21)
-- [📊 Benchmarks & Evaluation Reports](#benchmarks) (64)
-- [🔍 Analyses, Critiques & Reproducibility](#critiques) (16)
-- [🗺️ Surveys, Essays & Perspectives](#perspectives) (16)
+- [🎯 Frontier Model as Direct Policy](#direct) (20)
+- [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (66)
+- [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (53)
+- [📈 Getting Better Without Weight Updates](#self-improving) (60)
+- [⚡ Making It Fast & Cheap](#fast) (32)
+- [🧠 The Incumbent: Dual-System VLAs](#dual-system) (22)
+- [📊 Benchmarks & Evaluation Reports](#benchmarks) (65)
+- [🔍 Analyses, Critiques & Reproducibility](#critiques) (17)
+- [🗺️ Surveys, Essays & Perspectives](#perspectives) (17)
 - [🏛️ Foundations (pre-2025)](#foundations) (5)
 - [Legend](#legend) · [Maintenance](#how-this-list-is-maintained) · [Related lists](#related-lists) · [Contributing](#contributing) · [Citation](#citation)
 
@@ -115,6 +115,7 @@
 | Fast-RUA (SFT + LIBERO RL) | Qwen3.8-27B (post-trained on GPT-6 Astra traces) | open model: post-trained agentic | **50.8%** | held-out zero-shot, 120 tasks × 2 seeds, default layouts; SFT only 42.1%; base model + harness 20.0% (5.4% without harness, per PEAR) | RobotEra (Fast-RUA) | [Fast-RUA](#fast-rua) |
 | π0.5 | VLA | learned System 1 | **49.2%** | leaderboard number cited by AMP1 | RoboLab leaderboard (via AMP1) | [AMP1](#amp1) |
 | Zero-shot LLM (paused clock) | GPT-6 Astra (medium reasoning) | frontier: direct | **48.9%** | same 3-run board with the simulation clock paused during inference | Positronic Robotics (PhAIL) | [PhAIL](#phail) |
+| PRIME | open-weight 27B VLM (RL-trained, multi-turn code) | open model: agentic | **46.4%** | zero-shot after RL on 512 procedural environments with binary rewards; base model not stated here (abstract reports 1.8-5.6x base zero-shot across four benchmarks) | Qiu et al. (PRIME) | [PRIME](#prime-rl) |
 | Praxis-1 | world action model | learned System 1 | **46.2%** | 555 / 1200, 10 eps/task; new entry | RoboLab leaderboard | [RoboLab](#robolab) |
 | FLUX 3 Action | WAM | learned System 1 | **42.9%** | leaderboard number cited by AMP1 | RoboLab leaderboard (via AMP1) | [AMP1](#amp1) |
 | Direct policy | GPT-6.1 Sol (low effort) | frontier: direct | **42.0%** | 15-task subset, 10 eps/task from fixed default scenes (63/150), Astranomy direct-policy interface; not the full 120-task eval | Yang et al. (SyncWorld) | [SyncWorld](#syncworld) |
@@ -485,11 +486,9 @@
 
 | Work | Date | Frontier model | Role | Below it | Eval | Judged by |
 |---|---|---|---|---|---|---|
-| [Gemini Helium (RoboDojo-RC)](#gemini-helium) | 2026-12-18 | Gemini Helium | agentic / code | analytic (IK / waypoints / scripted) | real | Robocurve (runs marked autograded) |
-| [AuroRUA](#auro-rua) | 2026-12-18 | Open-source VLM (base model not stated in abstract) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | LIBERO-PRO simulator checker; real-world judge not stated in abstract |
-| [Continual RUA](#continual-rua) | 2026-12-18 | Not named in abstract | agentic / code | analytic (IK / waypoints / scripted) | sim | not stated in abstract |
-| [DexSkydive](#dexskydive) | 2026-12-18 | Skydive (real-time computer-use agent) | orchestrator | frozen learned policy | sim | not stated in abstract |
-| [AeroDive](#aerodive) | 2026-12-18 | Skydive (zero-shot robot-use agent) | direct | none | sim | TravelUAV benchmark metrics |
-| [Etak](#etak) | 2026-12-18 | Off-the-shelf VLM (not named in abstract) | orchestrator | frozen learned policy | sim | benchmark metrics |
-| [ManiCycle](#manicycle) | 2026-12-18 | Coding agent (not named in abstract) | self-improving | trained by the agent | sim+real | closed-loop trials |
-| [GrimoDex](#grimodex) | 2026-12-17 | Claude Opus 5.5 | agentic / code | analytic (IK / waypoints / scripted) | sim | Bench2Dex official evaluator (success rate, latched stage completion, efficiency, aggregate score); ab
+| [HoloAgent-1](#holoagent-1) | 2026-12-21 | Base LLM not named in abstract | orchestrator | frozen learned policy | sim+real | benchmark checkers; real-world task completion |
+| [AALS-1T](#aals-1t) | 2026-12-21 | Frontier model (not named in abstract) | self-improving | analytic (IK / waypoints / scripted) | sim+real | see paper |
+| [LiveRUA](#liverua) | 2026-12-21 | Frozen VLM planners 9B-27B; JoyAI-VL-8B LoRA monitor | agentic / code | analytic (IK / waypoints / scripted) | sim+real | simulation checker; real-robot trials |
+| [Datum](#datum-rua) | 2026-12-21 | Qwen3.5-4B (SFT + RL), PEAR 27B (baseline) | direct | none | sim+real | LIBERO simulator checker; zero-shot real robot |
+| [PRIME](#prime-rl) | 2026-12-21 | Open-weight 27B VLM (RL-trained) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | procedural environment verifiers; real xArm7 |
+| [CoSiT](#cosit) | 2026-12-21 | Vision-language agent (not named in abstract) | self-improving | ana

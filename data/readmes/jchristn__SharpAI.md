@@ -80,15 +80,16 @@ API compatibility covers the implemented Ollama and OpenAI operations; see the
 | Area | Capabilities |
 | --- | --- |
 | Inference | Chat, text completion, embeddings, streaming responses, cancellation, and configurable generation parameters |
+| Multimodal and agents | Image and audio input with mmproj projector models, tool calling with multi-turn tool history, separated reasoning (`thinking` / `reasoning_content`), log probabilities, and audio transcription |
 | Model management | GGUF downloads, capability detection, model inspection, resident-model visibility, unload, and deletion |
 | Hardware | CPU inference on x64 and ARM64, NVIDIA CUDA 12 on Windows/Linux x64, and Metal on native Apple Silicon macOS ([compatibility matrix](docs/COMPATIBILITY.md)) |
-| Web dashboard | Overview, models, playground, API explorer, histories, observability, access administration, and settings |
+| Web dashboard | Overview with telemetry links, models, playground, files, API explorer, histories, access administration, and settings; every table has selectable columns |
 | Terminal dashboard | Remote HTTP connections, keyboard navigation, Markdown chat, history charts, themes, and localization |
 | Reusable configuration | Scoped system-prompt and model-configuration libraries for shared defaults and personal experimentation |
 | Access control | Authentication, tenants, users, bearer credentials, roles, permissions, and audit history |
 | Operations | Request/inference history, token and timing details, JSON logs, and OpenTelemetry integration |
 | Storage | SQLite by default; PostgreSQL, MySQL, and SQL Server support |
-| Integration | Ollama-compatible and OpenAI-compatible APIs, built-in OpenAPI/Swagger documentation, and three client SDKs |
+| Integration | Ollama-compatible and OpenAI-compatible APIs (chat completions, completions, embeddings, models, Responses, Files, and audio transcriptions), built-in OpenAPI/Swagger documentation, and three client SDKs |
 
 Docker runs Linux containers. For Metal acceleration on Apple Silicon, run SharpAI natively on
 macOS; Docker on macOS does not expose Metal to the container. NVIDIA container deployments require
@@ -130,8 +131,8 @@ or kept private to a user. Private items remain private even from administrators
 item to customize your own copy.
 
 For a fresh installation, use the initial sign-in below and change its password before sharing access.
-Compose also creates a limited model/inference token in `docker/auth/default-bearer-token`;
-create separate credentials for your applications rather than sharing an administrator session.
+Compose also creates an administrator bearer token in `docker/auth/default-bearer-token`; keep it private,
+and create separate, narrower credentials for your applications.
 
 See the [REST authentication contract](REST_API.md#authentication-and-multitenancy),
 [access administration guide](docs/DASHBOARD_ADMINISTRATION.md), and
@@ -147,7 +148,7 @@ git clone https://github.com/jchristn/SharpAI.git
 cd SharpAI
 ```
 
-The checked-in deployment uses server and dashboard images tagged `v4.0.1`.
+The checked-in deployment uses server and dashboard images tagged `v5.0.0`.
 On macOS or Linux, start the bundled stack from the repository root:
 
 ```sh
@@ -195,7 +196,7 @@ To run your first inference:
 
 For application access, create a bearer credential under **Credentials** with the permissions the
 application needs, then follow your [SDK's connection instructions](#features).
-Compose also provisions a limited model/inference credential at `docker/auth/default-bearer-token`.
+Compose also provisions an administrator bearer credential at `docker/auth/default-bearer-token`.
 
 The supplied Compose files persist models in a named Docker volume and configuration, database,
 authentication assets, and logs through mounts. See the [deployment guide](docs/DEPLOYMENT_GUIDE.md)
@@ -205,29 +206,36 @@ an NVIDIA deployment, see `docker/compose-cpu.yaml` and `docker/compose-cuda.yam
 ## Model server quick start
 
 `SharpAI.Serve` is the single-model server project. It runs on macOS, Windows, and Linux and serves
-an existing GGUF through both Ollama-compatible and OpenAI-compatible APIs on the same port.
-It requires no registry, database, authentication, or dashboard.
+one GGUF model through both Ollama-compatible and OpenAI-compatible APIs on the same port. Like
+`vllm serve`, it accepts a Hugging Face repository and downloads the model on first use.
+It requires no database, authentication, or dashboard.
 
-Install the .NET 8 or .NET 10 SDK, then install the tool and start a model:
+Install the .NET 10 SDK, then install the tool and start a model:
 
 ```sh
 # Once available on your configured NuGet feed:
 dotnet tool install --global SharpAI.Serve
-sharpai serve /models/assistant.gguf --served-model-name assistant --port 8000
+sharpai serve unsloth/Qwen3-8B-GGUF --quant Q4_K_M --port 8000   # download, then serve
+sharpai serve /models/assistant.gguf --served-model-name assistant # or serve a local file
+sharpai serve --settings ./serve.json                              # or read options from JSON
 ```
 
 Keep `$HOME/.dotnet/tools` (macOS/Linux) or `%USERPROFILE%\.dotnet\tools` (Windows) on PATH.
-The command runs from any directory; replace the model path with your own GGUF file.
+The command runs from any directory. Downloads are verified, include split shards and the
+multimodal projector, and are cached in `~/.sharpai/models` (`--models-dir` or `SHARPAI_HOME`
+change it); gated repositories use `--hf-token` or `HF_TOKEN`. See
+[Download from Hugging Face](docs/SERVE.md#download-from-hugging-face) and
+[Settings file](docs/SERVE.md#settings-file).
 It binds to `127.0.0.1` by default and accepts requests without a bearer token. The model loads
 before the listener starts. Use `sharpai /?` for options and Ctrl+C to stop.
 
 To run directly from an unreleased checkout, use this command from the repository root:
 
 ```sh
-dotnet run --project src/SharpAI.Serve -f net8.0 -- serve /models/assistant.gguf --served-model-name assistant --port 8000
+dotnet run --project src/SharpAI.Serve -- serve /models/assistant.gguf --served-model-name assistant --port 8000
 ```
 
-Use `-f net10.0` with the .NET 10 SDK. For a NuGet tool installation from this checkout,
+For a NuGet tool installation from this checkout,
 see the [local-feed instructions](docs/SERVE.md#install-update-and-remove).
 
 Application text logs consistently use `timestamp Severity [Subsystem] message`.

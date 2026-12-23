@@ -305,14 +305,33 @@ keeps the record prepares each change as a card to approve; after you approve, i
 An area opens as one drawer: a project inside it opens in place with **‹ Area** to go back, never another drawer
 on top. Chips say where they lead (↗ to Gmail, › to a chat).
 
-A project's page leads with what it's for: **Information** (facts), **Decisions** (cards waiting on you) and
-**Actions** (yours, theirs and the bots'), each with chips for the mail or card it rests on. The Mac writes it
+A project's page opens with one sentence on where it stands, then a **dashboard** that fits the project: a countdown
+with a **checklist** of its parts, a **trend** toward a goal with this week's sessions, an **itinerary** with its gaps
+and budget, or a few **figures**. A project with a record shows the record there, with how far along its stages it is.
+Hermit picks the kind, and **•••** → **Dashboard** changes or hides it. Tap a part's ring to say it's done, or **Log
+today** to add to a trend. Tap a part or a leg to see the mail, chat or card it came from: a number or date that isn't
+there is left out, and with too little to go on there's no dashboard. Then come the cards waiting on you, what's **Still
+open** (yours with a solid ring, what you're waiting on dashed), and one row, **Everything behind this**, that unfolds to the
+facts, sources, chats and cards. The bar at the bottom asks a bot about the project. The Mac writes the page
 from the project's cards and its people's recent mail, with mail as the record of what happened, so a video
 a card asked for doesn't stay "owed" once you've sent it. An item that can't be tied to evidence isn't shown.
-Mail you're only copied on never waits, and a notice gives way to newer mail in its thread. The dots
-beside an item mark it **Done** or **This is wrong**; the next brief knows, and the Mac keeps count. Separately, every few minutes the
+Mail you're only copied on never waits, and a notice gives way to newer mail in its thread. Tapping a ring marks
+an item **Done**, and holding one offers **This is wrong**; the next brief knows, and the Mac keeps count. Separately, every few minutes the
 Mac checks waiting cards against Gmail: a "wrote back" card you've replied to, or a draft you've sent, stops
 waiting everywhere.
+
+**Decide** puts to you what only you can settle, one question at a time. Where your mail, cards or notes point to an
+answer it's marked **Suggested**, with why; **Something else** takes your own words. **Ready for your OK** has emails
+written in your voice and time found on your own calendar for what's still open. Read one, change its words, then
+**Send** or **Add**: nothing goes out until you tap, each goes once, and one with a [gap] can't be sent. An answer
+writes the drafts again. Areas with **Prepare drafts and updates** on get their bots' cards instead, and
+**Settings → Features → Prepared work** turns both off.
+
+Pages of projects in Focus and Active are read again each morning, and by day within a few hours of a new card or
+answer, so they're ready before you open them. With nothing new, no model is asked. **Settings → Features → Refresh
+project pages** turns it off. A project about your own health, money or family starts **private**, with a lock by its
+name: notifications and widgets say only that something private came in. **•••** → **Keep off the Lock Screen**
+changes that for any project.
 
 Without areas, Projects works as before:
 
@@ -323,7 +342,7 @@ left to quiet or archive, and long-press to rename, merge into another, move wit
 (its cards stay in their chats). **New project**, there or under **+**, starts one yourself: write
 two words or a whole brief. If you already have it, you're offered that one first. Otherwise its page opens and fills in:
 the chats you chose for finding projects are read, then a bot looks through the mail, calendar, files and connectors it
-can reach, attaching what it finds and changing nothing. **Only you know** then asks at most three things it couldn't
+can reach, attaching what it finds and changing nothing. **Decide** then asks at most three things it couldn't
 find. Accepting a suggestion sets its page up the same way. A project without a record can have a due date of its own. Projects come from the subjects bots
 put on cards, and each project you shape is mirrored into the Hermes Projects of the bots working on it, so
 it shows in Hermes Desktop and a Kanban board can be bound to it. Hermit never moves a chat into a project.
@@ -1362,32 +1381,3 @@ scripts/preflight.sh --quick          # same, without the iOS build
 | `bridge/test_decisions.py` | Preflight, pre-push, CI | Durable identity, revisions, claims, lifecycle and profile/session isolation |
 | `bridge/test_bridge.py` | Preflight, pre-push, CI | Mail, invitations, chat and inbox summaries and speech, inbox and waiting cards, Live Activities, pushes, connectors, search, calls, growth, helpers, updates, pairing, status bars, mini apps, bot files and Tidings |
 | `HermitTests/` through `scripts/run-ios-tests.sh` | Preflight, CI | App build, card rules, invitation cards, hidden message text, message rendering, Markdown documents, link names, streaming pace, when a summary is due, push environment |
-
-CI runs pull requests on GitHub-hosted Linux and macOS runners. Manual runs use hosted runners too,
-unless the repository owner explicitly selects **private_runner**. Both the original actor and the person
-rerunning a private job must be the owner. The Mac's installed job-started hook checks this before checkout
-and rejects PRs, pushes, schedules and missing identity. Keep approval required for all outside contributors.
-
-`scripts/install-ci-runner.sh` sets up the private runner under the isolated `ci` user. After changing the
-hook, run `scripts/install-ci-runner.sh --update-job-check` locally and enter the administrator password;
-merging the source does not update the installed policy. This refresh needs no registration or restart.
-The hook is a second check outside contributor-controlled YAML, not a sandbox for untrusted code. Only
-explicitly dispatch code you trust onto the private Mac. No test talks to Gmail, Hermes or a real phone.
-
-The iOS test script streams results as they arrive and keeps `build/tests/xcodebuild.log`. CI uploads that
-log, the summary and the Xcode result bundle for seven days, even when tests fail.
-
-Build for the simulator with ad-hoc signing, or Keychain writes will fail:
-
-```bash
-xcodebuild -project Hermit.xcodeproj -scheme Hermit \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath build/tests \
-  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build
-```
-
-Build for a device with `-allowProvisioningUpdates` so Xcode can manage capabilities.
-
-**Releasing:** `scripts/release.sh "What changed"` runs both halves, and either runs alone.
-`scripts/release-ios.sh` archives main and uploads it to TestFlight, where the internal group gets it as
-soon as Apple finishes processing. `scripts/release-mac.sh "What changed"` archives, has Apple notarize it
-through Xcode's signed-in acc

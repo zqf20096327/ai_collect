@@ -42,8 +42,7 @@ has a local web dashboard for searching, exploring and configuring everything.
 
 Nothing leaves your machine unless you set it up to: embeddings run locally
 and there is no telemetry. rhebok itself goes online only to check daily for a
-newer release, to download its vector-search extension the first time it
-builds an index, to fetch the OCR model from ModelScope the first time it reads
+newer release, to fetch the OCR model from ModelScope the first time it reads
 a scanned PDF (oar-ocr only; Apple Vision on macOS downloads nothing),
 and to fetch pages you add with `rhebok add <url>`. If you turn them on, it
 also sends text to an embedding endpoint you choose and backs up to your own
@@ -216,6 +215,8 @@ Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
   index to S3 or Google Drive
 - [Security model](docs/security-model.md): what can reach your prompts, and
   how to limit it
+- [Privacy policy](docs/privacy.md): what rhebok stores, what leaves your
+  machine, and how to delete it
 - [How rhebok compares](docs/comparison.md) with claude-mem, mem0,
   basic-memory and mcp-memory-service
 - [Troubleshooting](docs/troubleshooting.md)

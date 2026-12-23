@@ -4,7 +4,7 @@
 [![Build](https://github.com/wilhelm-lab/dlomix/actions/workflows/build.yaml/badge.svg)](https://github.com/wilhelm-lab/dlomix/actions/workflows/build.yaml)
 [![PyPI](https://github.com/wilhelm-lab/dlomix/actions/workflows/pypi.yaml/badge.svg)](https://github.com/wilhelm-lab/dlomix/actions/workflows/pypi.yaml)
 
-**DLOmix** is a Python framework for Deep Learning in Proteomics. DLOmix provides multi-backend support for both **TensorFlow/Keras** and **PyTorch**, allowing researchers to choose their preferred deep learning framework while maintaining identical APIs and functionality. The dataset module is built upon HuggingFace `datasets` and can provide both TensorFlow and PyTorch tensors.
+**DLOmix** is a Python framework for Deep Learning in Proteomics. DLOmix provides multi-backend support for both **TensorFlow/Keras** and **PyTorch**, allowing researchers to choose their preferred deep learning framework. The models, datasets, losses, metrics, the cyclic learning rate schedule, the inference pipeline and fine-tuning a pretrained model (`FineTunePipeline` and the vocabulary expansion) are available on both backends under the same names; fine-tuning on PyTorch is new in 0.4.3 and experimental, and its `setup()` entry point (a Parquet file plus a `model.keras` path) is TensorFlow-only. The dataset module is built upon HuggingFace `datasets` and can provide both TensorFlow and PyTorch tensors.
 
 **Note:** Multi-backend support was introduced in `dlomix==0.2`. Earlier versions supported TensorFlow/Keras only.
 
@@ -108,10 +108,13 @@ pip install dlomix[pytorch]     # PyTorch backend
 
 **General Package Overview**
 
-DLOmix provides a unified API across both TensorFlow and PyTorch backends:
+DLOmix uses the same names on both backends; where a feature exists on only one, it says so below:
 
+-  `callbacks`: the cyclic learning rate schedule `CyclicLR`
+   - TensorFlow: a Keras callback
+   - PyTorch: builds a `torch.optim.lr_scheduler.CyclicLR` for your training loop
 -  `data`: structures for modeling input data, processing functions, and feature extractions based on Hugging Face datasets `Dataset` and `DatasetDict` (backend-agnostic)
--  `eval`: classes for evaluating models and reporting results (backend-specific implementations)
+-  `eval`: metrics for evaluating models (one implementation, shared by both backends)
 -  `layers`: custom layers for building models
    - TensorFlow: based on `tf.keras.layers.Layer`
    - PyTorch: based on `torch.nn.Module`
@@ -121,7 +124,9 @@ DLOmix provides a unified API across both TensorFlow and PyTorch backends:
 - `models`: common model architectures for relevant use-cases
    - TensorFlow: based on `tf.keras.Model`
    - PyTorch: based on `torch.nn.Module`
--  `pipelines`: high-level pipeline implementations (backend-agnostic)
+-  `pipelines`: high-level pipelines
+   - `InferencePipeline`: both backends
+   - `FineTunePipeline`: both backends (PyTorch since 0.4.3, experimental; `setup()` is TensorFlow-only, see its module documentation)
 -  `reports`: classes for generating reports (backend-agnostic)
 -  `constants.py`: constants and configuration values
 

@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--22-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1392-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--23-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1406-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1392 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1406 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 223 | 2026-12-18 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 109 | 2026-12-17 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 84 | 2026-12-15 | [View papers](#category-planning-decision-making) |
+| Perception & Sensor Fusion | 227 | 2026-12-22 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 107 | 2026-12-21 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 85 | 2026-12-21 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 60 | 2026-12-18 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 40 | 2026-12-19 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 180 | 2026-12-19 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 195 | 2026-12-18 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 151 | 2026-12-20 | [View papers](#category-systems-deployment-connectivity) |
-| Human Factors & Policy | 32 | 2026-12-17 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 318 | 2026-12-20 | [View papers](#category-cross-cutting-other) |
+| End-to-End & VLA | 183 | 2026-12-22 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 200 | 2026-12-21 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 151 | 2026-12-21 | [View papers](#category-systems-deployment-connectivity) |
+| Human Factors & Policy | 31 | 2026-12-17 | [View papers](#category-human-factors-policy) |
+| Cross-cutting / Other | 322 | 2026-12-21 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,17 +45,17 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 104 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 205 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
-| Synthetic Data | 24 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 112 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Dataset | 105 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Benchmark | 103 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 208 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Synthetic Data | 23 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
+| Cooperative / V2X | 114 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 99 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 136 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 31 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
-| Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
+| Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Survey | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
 | Explainability | 79 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
@@ -63,7 +63,47 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 223 papers
+## Perception & Sensor Fusion · 227 papers
+
+<a id="paper-2612-36730"></a>
+
+### Compact Visual Guidance: Efficient Multimodal Skills for Laboratory Perception ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Feifei Chen, Tong Tong, Haochen Han, Weijia Wu, Alex Jinpeng Wang<br>
+**Published:** 2026-12-22<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.36730) | [PDF](https://arxiv.org/pdf/2612.36730.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Self-driving laboratories (SDLs) depend on visual perception to recognize operator actions and cellular states, yet these judgments hinge on fine-grained, protocol-specific cues that general-purpose...
+
+<a id="paper-2612-36254"></a>
+
+### Geo-Omni: Global Context-Awareness for Geometrically Consistent Omnidirectional Stereo Matching ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Yuzhou Wang, Junda Cheng, Teng Chen, Yuechuan Pu, Hanrui Cheng, et al.<br>
+**Published:** 2026-12-21<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.36254) | [PDF](https://arxiv.org/pdf/2612.36254.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Omnidirectional stereo matching provides full-surround 360-degree depth perception, which is essential for autonomous driving, robotics, and drone navigation. Existing methods mainly rely on...
+
+<a id="paper-2612-35290"></a>
+
+### RoaDSaVe: A Robust Lane Detection Method Based on Validity Borrowing From Reliable Lines ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Hossein Maghsoumi, Nasser Masoumi, Babak Nadjar Araabi<br>
+**Published:** 2026-12-21<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.35290) | [PDF](https://arxiv.org/pdf/2612.35290.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Lane detection is a critical but challenging task in autonomous driving, especially in complex scenes. In most of the complicated scenes, only a part of the scene is challenged, and the whole road...
+
+<a id="paper-2612-34945"></a>
+
+### LOGIC: LiDAR-Only Geometric-Intensity Channel-based Drivable Area Estimation in Urban Environments ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Juan Luis Hortelano, Victor Jimenez-Bermejo, Jorge Villagra<br>
+**Published:** 2026-12-21<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.34945) | [PDF](https://arxiv.org/pdf/2612.34945.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Autonomous vehicles today are highly dependent on high-definition maps of the area they navigate in. This creates economic barriers in the way of the massive deployment of this technology, which can...
 
 <a id="paper-2612-30678"></a>
 
@@ -121,7 +161,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-25570"></a>
 
-### A Benchmark of Knowing Unknown Things in Multi-Modal Sensor Streams ![New](https://img.shields.io/badge/New-red)
+### A Benchmark of Knowing Unknown Things in Multi-Modal Sensor Streams ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Natalie Grabowsky, Anja Delić, Robin Chan, Tobias Riedlinger, Kira Maag, et al.<br>
 **Published:** 2026-12-15<br>
@@ -132,7 +172,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-24727"></a>
 
-### LOGIC+: LiDAR-Only Geometric-Intensity Confidence Grids for Drivable Area Estimation ![New](https://img.shields.io/badge/New-red)
+### LOGIC+: LiDAR-Only Geometric-Intensity Confidence Grids for Drivable Area Estimation ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Juan Luis Hortelano, Victor Jiménez-Bermejo, Jorge Villagra<br>
 **Published:** 2026-12-15<br>
@@ -142,7 +182,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-24207"></a>
 
-### DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception ![New](https://img.shields.io/badge/New-red)
+### DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Junhyung Kim, Mingu Kang, YunSeok Choi<br>
 **Published:** 2026-12-15<br>
@@ -174,14 +214,14 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-22124"></a>
 
-### A versatile meta-optical vision sensor for efficient perception ![Recent](https://img.shields.io/badge/Recent-orange)
+### A Versatile Metasurface Vision Processor for Efficient Perception ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Danlin Xu, Yuchen Ma, Haoyu Yue, Wenyang Hu, Guangzhou Geng, et al.<br>
 **Published:** 2026-12-14<br>
 **Research tags:** Hardware / Real-Time<br>
 **Links:** [arXiv abstract](https://arxiv.org/abs/2612.22124) | [PDF](https://arxiv.org/pdf/2612.22124.pdf) | [↑ BackToTop](#browse-by-topic)
 
-**Abstract:** Vision sensors for edge intelligence require fast, energy-efficient processing, yet electronic feature extraction consumes substantial computational resources. Optical front-end processing can...
+**Abstract:** Visual perception for edge intelligence requires fast, energy-efficient processing, yet electronic feature extraction consumes substantial computational resources. Optical front-end processing can...
 
 <a id="paper-2612-21626"></a>
 
@@ -561,7 +601,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-30023"></a>
 
-### QSRadar: Query-Conditioned Sparse Radar-Camera Fusion for Efficient 3D Object Detection ![Recent](https://img.shields.io/badge/Recent-orange)
+### QSRadar: Query-Conditioned Sparse Radar-Camera Fusion for Efficient 3D Object Detection ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Chenhao Yan, Hongyu Liu, Xiang Cai, Yifei Sun, Zhe Zhang<br>
 **Published:** 2026-11-22<br>
@@ -571,7 +611,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-29753"></a>
 
-### DREAM: Dual-Memory Reasoning for Anticipatory 3D Perception in Autonomous Driving ![Recent](https://img.shields.io/badge/Recent-orange)
+### DREAM: Dual-Memory Reasoning for Anticipatory 3D Perception in Autonomous Driving ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Sriram Mandalika, Athira Nambiar<br>
 **Published:** 2026-11-22<br>
@@ -1319,7 +1359,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-28239"></a>
 
-### ODPure: Backdoor Purification for Object Detection via Ensemble Corruption Consensus ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### ODPure: Backdoor Purification for Object Detection via Ensemble Corruption Consensus
 
 **Authors:** Li Zeng, Mingcheng Duan, Longfei Fan, Hangtao Zhang, Xianlong Wang, et al.<br>
 **Published:** 2026-09-23<br>
@@ -1609,45 +1649,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 **Published:** 2026-09-04<br>
 **Links:** [arXiv abstract](https://arxiv.org/abs/2609.05397) | [PDF](https://arxiv.org/pdf/2609.05397.pdf) | [↑ BackToTop](#browse-by-topic)
 
-**Abstract:** Reliable 3D understanding of the surrounding environment is a core requirement for autonomous driving. Multi-view surround camera rigs provide broad scene coverage, but the spatially adjacent images...
-
-<a id="paper-2609-04860"></a>
-
-### Domain3D-CIL: Evaluating and Improving Heterogeneous 3D Class-Incremental Learning
-
-**Authors:** Jinge Ma, Gautham Vinod, Bruce Coburn, Jui-Feng Chi, Siddeshwar Raghavan, et al.<br>
-**Published:** 2026-09-04<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.04860) | [PDF](https://arxiv.org/pdf/2609.04860.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** 3D perception plays a crucial role in real-world applications such as autonomous driving, robotics, and AR/VR. In practical scenarios, 3D perception models need to continually adapt to newly emerging...
-
-<a id="paper-2609-02830"></a>
-
-### Toward Robust LiDAR Semantic Segmentation for Real-World Deployment: Evaluation under Coarse Labels, Adverse Conditions, and Domain Shifts
-
-**Authors:** Samir Abou Haidar, Alexandre Chariot, Mehdi Darouich, Cyril Joly, Jean-Emmanuel Deschaud<br>
-**Published:** 2026-09-02<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.02830) | [PDF](https://arxiv.org/pdf/2609.02830.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** LiDAR-based semantic segmentation is a core perception module for autonomous vehicles and mobile robots. Despite the strong performance of recent state-of-the-art methods on standard benchmarks,...
-
-<a id="paper-2609-01172"></a>
-
-### Monocular Depth Estimation from a Single Image: Progress and Opportunities
-
-**Authors:** Muxin Liu, Xiaoyang Lyu, Yang-Tian Sun, Yi-Hua Huang, Ziyi Yang, et al.<br>
-**Published:** 2026-09-01<br>
-**Research tags:** Dataset · Synthetic Data · Survey<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.01172) | [PDF](https://arxiv.org/pdf/2609.01172.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Monocular depth estimation has long stood as a fundamental challenge in computer vision, enabling a wide range of applications including 3D reconstruction, robotics, autonomous driving, and augmented...
-
-<a id="paper-2609-00898"></a>
-
-### Vision-Language-Guided Pseudo-Labels for Unsupervised Domain Adaptation in Semantic Segmentation for Waste Sorting
-
-**Authors:** Udo Schlegel, Shubhangi, Gabriel Dax, Sai Rahul Kaminwar, Florian Karl, et al.<br>
-**Published:** 2026-09-01<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2609.00898) | [PDF](https://arxiv.org/pdf/2609.00898.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Obtaining labeled data for semantic segmentatio
+**Abstract:** Reliable 3D understanding of the surrounding environment is a core requir

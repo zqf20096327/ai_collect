@@ -13,7 +13,7 @@
 
 </div>
 
-**Agent-first Rust ASR stack with a real in-process pure-Rust Whisper engine (no FFI, no Python, no subprocess), adaptive Bayesian backend routing, real-time NDJSON streaming (true-live mic/pipe streaming via `fw robot listen`; batch robot mode streams sequenced stage events), DTW word timestamps, and SQLite-backed run history. In current live-incumbent, same-invocation matched-greedy CPU comparisons, the native large-v3-turbo engine is 2.99× faster than whisper.cpp on a 124.5-second whole job; tiny.en is 1.52× faster on a 124.5-second transcribe-only workload and 1.51× faster on a 300-second transcribe-only workload. These ratios were measured with the int8 encoder, which is now opt-in (`FW_ENC_ATTN_OUT_I8I32=1`); the default f32 encoder is slower (turbo whole job 1.38× in a same-binary A/B).**
+**Agent-first Rust ASR stack with a real in-process pure-Rust Whisper engine (no FFI, no Python, no subprocess), adaptive Bayesian backend routing, real-time NDJSON streaming (true-live mic/pipe streaming via `fw robot listen`; batch robot mode streams sequenced stage events), DTW word timestamps, and SQLite-backed run history. In same-invocation, matched-greedy CPU comparisons with whisper.cpp 1.8.3, the native large-v3-turbo engine is 2.99× faster on a 124.5-second whole job; tiny.en is 1.52× faster on a 124.5-second transcribe-only workload and 1.51× faster on a 300-second transcribe-only workload. These ratios were measured with the int8 encoder, which is now opt-in (`FW_ENC_ATTN_OUT_I8I32=1`); the default f32 encoder is slower (turbo whole job 1.38× in a same-binary A/B). whisper.cpp has become faster since: 1.8.6 took 27% to 37% less time than 1.8.3 in an informal run on another machine.**
 
 <div align="center">
 <h3>Install in one line</h3>
@@ -64,7 +64,7 @@ Release archives also carry [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md),
 which records the licensed libc++ selection logic translated into safe Rust for
 the pinned PyTorch CPU top-k parity contract.
 
-> **The native engine is real, fast, and benchmarked at matched decode settings.** The in-process pure-Rust Whisper engine (built on [FrankenTorch](https://github.com/Dicklesworthstone/frankentorch) kernels) is compared below against the actual `whisper-cli` incumbent, side-by-side in one harness invocation with both engines using greedy decode. The whole-job turbo row's transcript is within **WER 0.025090** of whisper.cpp's (7 edits over 279 words); the tiny.en reference conformance remains **WER 0.0000**. The full measurement record is in [the performance ledger](docs/PERF_LEDGER.md). These rows ran the int8 encoder, the default when they were measured. The default encoder is now f32 because int8 measured more word errors on a 389-utterance corpus ([DISC-010](docs/planning/DISCREPANCIES.md)); `FW_ENC_ATTN_OUT_I8I32=1` selects the encoder those rows measured. The default's incumbent ratios have not been re-certified.
+> **The native engine is real, fast, and benchmarked at matched decode settings.** The in-process pure-Rust Whisper engine (built on [FrankenTorch](https://github.com/Dicklesworthstone/frankentorch) kernels) is compared below against the actual `whisper-cli` incumbent (version 1.8.3), side-by-side in one harness invocation with both engines using greedy decode. The whole-job turbo row's transcript is within **WER 0.025090** of whisper.cpp's (7 edits over 279 words); the tiny.en reference conformance remains **WER 0.0000**. The full measurement record is in [the performance ledger](docs/PERF_LEDGER.md). These rows ran the int8 encoder, the default when they were measured. The default encoder is now f32 because int8 measured more word errors on a 389-utterance corpus ([DISC-010](docs/planning/DISCREPANCIES.md)); `FW_ENC_ATTN_OUT_I8I32=1` selects the encoder those rows measured. The default's incumbent ratios have not been re-certified, and neither have ratios against whisper.cpp 1.8.6, which is faster than 1.8.3.
 >
 > | Model / workload | Mode | Matched-greedy result |
 > |---|---|---|
@@ -220,6 +220,8 @@ The primary interface is `robot`. Every command in robot mode emits sequenced, t
 ### Deterministic by Default
 
 Given identical inputs and parameters, `franken_whisper` produces identical outputs. The TTY retransmit loop, replay envelopes, replay packs, and conformance harness all enforce determinism. Random elements (UUIDs, wall-clock timestamps) are quarantined to metadata fields; they never enter computational output.
+
+`--threads` is such a parameter, and its default comes from the machine: the default engine decodes a longer recording as several stretches side by side, one for every five compute threads, so two machines can write down some words differently. Set `--threads`, or `--batch-size 1` to decode straight through, when the text must not depend on the machine.
 
 ### Fail Loud, Recover Gracefully
 
@@ -1508,8 +1510,4 @@ franken_whisper transcribe [OPTIONS]
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of the effective width, reused across a batch's inputs; the process adds at most 12 fixed non-compute threads (6 in a plain single-input run). All width sources, including environment and direct library calls, are clamped to the CPUs the process may use (affinity mask, cgroup CPU quota). An explicit oversized N emits a `warning:` on stderr (robot mode: an `orchestration.threads_clamped` stage event and a `run_complete` warning). Completed runs retain at most one idle pool per width and four idle pools in total; active runs keep their isolated workers |
-| `--processors <N>` | 1 | Parallel processors (external whisper.cpp only; use `--threads` with the native engine) |
-| `--no-gpu` | `false` | Force CPU-only native inference, including native source separation and speaker diarization; preserve the existing bridge flag behavior |
-| `--beam-size <N>` | native 1 (greedy), external 5 | Beam search width; the native engine accepts 1 through 8 |
-| `--best-of <N>` | 5 | Candidates per 
+| `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of the effective width, reused across a batch's inputs. While the recording is transcribed, the speaker model loads on two more threads, or, if the GPU runs the encoder and N is at least 4, it already labels speakers on half of the N. The process adds at most 12 fixed non-compute threads (6 in a plain single-input run). All width sources, including environment and direct library calls, are clamped to the CPUs the process may use (aff

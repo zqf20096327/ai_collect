@@ -20,7 +20,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#features">Features</a> ·
   <a href="#use-it-as-a-library">Library</a> ·
-  <a href="#mcp-server-ai-assistants">MCP</a> ·
+  <a href="#use-ciphey-from-ai-assistants">MCP</a> ·
   <a href="#documentation">Docs</a> ·
   <a href="http://discord.skerritt.blog">Discord</a>
   <br><sub>▶ <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4">Watch the one-minute tour</a> (MP4, 61 s)</sub>
@@ -72,6 +72,17 @@ ciphey --wordlist words.txt -t '...'    # also accept any exact match from a wor
 
 `ciphey --help` lists every option.
 
+### For scripts and AI agents
+
+`--json` prints the answer as one line of JSON, the same answer the [MCP server](#use-ciphey-from-ai-assistants)'s `decode` tool gives, and nothing else: no colours, no prompts, no first-run setup, and `~/.ciphey` is neither read nor written. The exit code says how it went: 0 decoded, 1 nothing found, 2 error, 3 timed out. Errors, including a mistyped option, are JSON too: `{"error": "..."}`.
+
+```bash
+ciphey --json -t 'VXJ5eWIgamJleXE='       # {"status":"decoded","plaintext":"Hello world","path":[...],"confidence":0.9,...}
+ciphey --identify -t '5f4dcc3b5aa765d61d8327deb882cf99'   # what is it? MD5 or NTLM (ranked guesses)
+ciphey --explain -t 'eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3MDAwMDAwMDB9.c2ln'   # a JWT's header, claims and dates
+ciphey --extract -f access.log -c 10     # find the encoded parts of a long text and decode each one
+```
+
 ## Features
 
 ### ⚡ Fast
@@ -107,16 +118,20 @@ Ciphey doesn't need to be told what it's looking at. It searches chains of decod
 
 There is also a timer: if Ciphey hasn't found anything after 5 seconds, it stops and says so (`-c` changes the limit).
 
-It knows 25 decoders and crackers:
+It knows 133 decoders and crackers:
 
 | Kind | Decoders |
 | --- | --- |
-| Base encodings | Base64 (standard and URL-safe), Base32, Base58 (Bitcoin, Flickr, Monero, Ripple), Base91, Base65536, Z85 |
-| Other encodings | Hexadecimal, binary, URL (percent-encoding), Morse code, Braille, A1Z26, Citrix CTX1, Cisco IOS type 7 |
-| Ciphers | Caesar (including ROT13), ROT47, Atbash, Vigenère (it works out the key itself), rail fence, reversed text |
-| Oddities | Brainfuck (it runs the program), Morse or binary written with other symbols |
-
-More are on the way: [#1030](https://github.com/bee-san/Ciphey/issues/1030) tracks 109 decoders that aren't in yet.
+| Base encodings | Base64 (standard, URL-safe and other alphabets), Base32 (also base32hex, Crockford and z-base-32), Base36, Base45, Base58 (Bitcoin, Flickr, Monero, Ripple), Base62, Base69, Base85, Ascii85, Z85, Base91, Base92, Base100 (emoji), Base2048, Base32768, Base65536, Bech32, Modhex, Bubble Babble, uuencode, xxencode, yEnc |
+| Other encodings | Hexadecimal, hexdumps, binary, octal, decimal, character codes in any base from 3 to 36, big integers, URL (percent-encoding), HTML entities, Unicode escapes, backslash escapes, quoted-printable, MIME encoded words, Punycode, UTF-7, UTF-16, EBCDIC, JWT, Citrix CTX1, Cisco IOS type 7, Microsoft Script Encoder |
+| Codes and alphabets | Morse code, Baudot, DTMF, multi-tap, T9, tap code, Polybius square, NATO alphabet, Braille, A1Z26, Manchester code, Chuck Norris unary, 01248 (Yunying), DNA codons and nucleotides, periodic table, runes, Standard Galactic Alphabet, Core Socialist Values, Soundex |
+| Ciphers | Caesar (including ROT13), ROT18, ROT47, ROT8000, ASCII shift, Atbash, affine, Trithemius, substitution, Baconian, Vigenère (it works out the key itself), autokey, Beaufort, Porta, Playfair, two-square, four-square, Bifid, Trifid, Hill, Nihilist, ADFGX and ADFGVX, Pollux, Morbit, fractionated Morse |
+| Transpositions | Rail fence, redefence, route (scytale), skip, columnar, double columnar, reversed text, reversed words |
+| XOR and bits | Single-byte XOR, repeating-key XOR, bitwise rotate and NOT |
+| Compression | Gzip, Zlib, raw DEFLATE, Bzip2, XZ and LZMA, Zstandard, LZ4, LZ-String, Burrows-Wheeler transform |
+| Hashes | MD5, SHA-1, SHA-224, SHA-256, SHA-384 and SHA-512, cracked with a wordlist (`--wordlist`) |
+| Text tricks | Leetspeak, Pig Latin, Kenny code, Unicode fancy text, upside-down text, Zalgo text, zero-width characters, null ciphers (acrostics), keyboard shifts and layouts, Morse or binary written with other symbols |
+| Programs | Brainfuck and its dialects, Ook!, Whitespace and Malbolge (it runs the program); JSFuck, AAEncode and JJEncode (it gives back the JavaScript, without running it) |
 
 ### 🕵️ Knows what it found
 
@@ -124,7 +139,7 @@ More are on the way: [#1030](https://github.com/bee-san/Ciphey/issues/1030) trac
 
 <sub>▶ <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/lemmeknow.mp4">Watch the clip</a> (21 s)</sub>
 
-Every candidate plaintext also goes through [LemmeKnow](https://github.com/swanandx/lemmeknow), the Rust port of [pyWhat](https://github.com/bee-san/pyWhat), which recognises more than 120 formats. So Ciphey doesn't just decode the string, it tells you what it is: a password in a `mount` or `sshpass` command, a TOTP secret, a GitHub token or Stripe key, an IP or MAC address, an email address or URL, a crypto wallet, an AWS ARN, JSON or a CTF flag in any format (`flag{…}`, `picoCTF{…}`, `DUCTF{…}`). LemmeKnow patterns that only check which characters a string has and how long it is (card and phone numbers, for example) are ignored: decoder junk matches them all the time.
+Every candidate plaintext also goes through [pyWhat](https://github.com/bee-san/pyWhat), which recognises more than 350 formats. (The checker is still called LemmeKnow, after [the Rust port of pyWhat](https://github.com/swanandx/lemmeknow) that Ciphey used before.) So Ciphey doesn't just decode the string, it tells you what it is: a password in a `mount` or `sshpass` command, a TOTP secret, a GitHub token or Stripe key, an IP or MAC address, an email address or URL, a crypto wallet, an AWS ARN, JSON or a CTF flag in any format (`flag{…}`, `picoCTF{…}`, `DUCTF{…}`). Patterns that only check which characters a string has and how long it is (card and phone numbers, for example) are ignored: decoder junk matches them all the time.
 
 ```console
 $ ciphey -t '3139322e3136382e302e31'
@@ -215,6 +230,16 @@ for decoder in list_decoders() {
 
 Nothing is filtered out: you get what the decoder hands on to the search. The candidate Ciphey's plaintext checks accept comes first and carries a `detection`; if they accept none, you get the decodings unmarked, for you to judge (all 25 Caesar shifts, say, though crackers with many keys hand on only their best few).
 
+### Which hash is it?
+
+`identify_hash` lists every hash type a text can be, using [Name That Hash](https://github.com/bee-san/Name-That-Hash), with the hashcat mode, the John the Ripper format and a description where there is one. `decoders::hash`, which cracks unsalted MD5, SHA-1 and SHA-2 hashes with a wordlist, returns the same list in `hash_candidates` whether or not it cracks the hash.
+
+```rust
+for hash in ciphey::identify_hash("5f4dcc3b5aa765d61d8327deb882cf99") {
+    println!("{} (hashcat mode {:?})", hash.name, hash.hashcat); // MD5, MD4, NTLM, ...
+}
+```
+
 ### Is it plaintext?
 
 `detect_plaintext` runs the checks the search uses (a regex crib, a wordlist, LemmeKnow, JSON, common passwords, English and code) and says which one accepted the text and what it took it for:
@@ -236,44 +261,130 @@ let crib = DetectOptions::new().regex(r"^flag\{")?;
 
 `cargo run --example decode` tours all of this, and `cargo run --example decode -- list` lists the decoders.
 
-- `perform_cracking` returns `Result<Option<DecoderResult>, CipheyError>` on `master` ([#915](https://github.com/bee-san/Ciphey/pull/915)), and the single-decoder and detection functions are only on `master` so far. The last release on crates.io (0.12.0) still returns `Option<DecoderResult>`, so until the next release use the git version: `ciphey = { git = "https://github.com/bee-san/Ciphey" }`.
+- New in 0.13.0: the single-decoder and detection functions, and `perform_cracking` returns `Result<Option<DecoderResult>, CipheyError>` ([#915](https://github.com/bee-san/Ciphey/pull/915)). In 0.12 it returned `Option<DecoderResult>`.
 - The config is global to the process. The first call's `Config` is used for every later call, and the single decoders follow it too (a `regex` crib, a wordlist). They never prompt.
 - The API is documented on [docs.rs](https://docs.rs/ciphey).
 
-## MCP server (AI assistants)
+## Use Ciphey from AI assistants
 
 <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@5aa9760b2912611755d037c01b9d2ed14fd3bf81/media/mcp-video/out/ciphey-mcp.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@5aa9760b2912611755d037c01b9d2ed14fd3bf81/media/mcp-video/out/ciphey-mcp.gif" alt="An AI assistant (Kiro CLI) is asked to decode a Base64 string from a CTF challenge. It calls ciphey's decode tool over MCP, which returns the plaintext flag{ciphey_speaks_mcp} and the decoders it used, Base64 → Hexadecimal → caesar with key 13. The assistant then answers with the flag. Click to watch the 30-second video."></a>
 
 <sub>▶ <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@5aa9760b2912611755d037c01b9d2ed14fd3bf81/media/mcp-video/out/ciphey-mcp.mp4">Watch the video</a> (29.5 s). The chat replays a real Kiro CLI session with ciphey-mcp.</sub>
 
-`ciphey-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants such as Claude Desktop and Kiro can decode text with Ciphey. It's behind the `mcp` feature, so the normal `ciphey` build doesn't include it:
+`ciphey-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants such as Claude and Codex can decode text with Ciphey. It runs on your computer.
+
+### Claude Desktop
+
+Download `ciphey.mcpb` from the [latest release](https://github.com/bee-san/Ciphey/releases/latest) and open it with Claude Desktop, or drag it into the window. It has everything in it, for macOS and Windows.
+
+To use a `ciphey-mcp` you installed yourself, open Settings → Developer → Edit Config, add it to `claude_desktop_config.json`, then restart Claude Desktop. Use the full path printed by `which ciphey-mcp` (`where ciphey-mcp` on Windows, for example `C:\\Users\\you\\.cargo\\bin\\ciphey-mcp.exe`), because Claude Desktop may not see your shell's `PATH`.
+
+```json
+{
+  "mcpServers": {
+    "ciphey": {
+      "command": "/Users/you/.cargo/bin/ciphey-mcp"
+    }
+  }
+}
+```
+
+### Claude Code
+
+This plugin has everything in it too, for Linux, macOS and Windows:
+
+```
+/plugin install ciphey --marketplace bee-san/Ciphey
+```
+
+Or, with a `ciphey-mcp` you installed yourself, in your shell:
+
+```sh
+claude mcp add --scope user ciphey -- ciphey-mcp
+```
+
+### Codex
+
+[Install `ciphey-mcp`](#install-ciphey-mcp), then:
+
+```sh
+codex mcp add ciphey -- ciphey-mcp
+```
+
+That adds the lines below to `~/.codex/config.toml`, which the Codex CLI, its IDE extension and the ChatGPT desktop app share.
+
+```toml
+[mcp_servers.ciphey]
+command = "ciphey-mcp"
+```
+
+### Kiro
+
+[Install `ciphey-mcp`](#install-ciphey-mcp), then:
+
+```sh
+kiro-cli mcp add --name ciphey --command ciphey-mcp
+```
+
+Or add the entry below to `~/.kiro/settings/mcp.json` (all projects) or `.kiro/settings/mcp.json` (one project).
+
+### Other clients
+
+Most MCP clients take the same `mcpServers` entry: a stdio server started by `ciphey-mcp` with no arguments. If the client doesn't find it, use the full path.
+
+```json
+{
+  "mcpServers": {
+    "ciphey": {
+      "command": "ciphey-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+### Install `ciphey-mcp`
+
+Download it for your system from the [latest release](https://github.com/bee-san/Ciphey/releases/latest) (`ciphey-mcp-linux-x86_64.tar.gz`, `ciphey-mcp-macos-aarch64.tar.gz`, ...), unpack it and move `ciphey-mcp` to a folder on your `PATH`. Or build it with Cargo. It's behind the `mcp` feature, so the normal `ciphey` build doesn't include it:
 
 ```sh
 cargo install ciphey --features mcp --bin ciphey-mcp
-# or, from a clone of this repository:
-cargo install --path . --features mcp --bin ciphey-mcp
 ```
 
-The `mcp` feature isn't in a crates.io release yet (0.12.0 is the latest), so until the next one, install from git: `cargo install --git https://github.com/bee-san/Ciphey ciphey --features mcp --bin ciphey-mcp`.
+### Tools
 
-It provides four tools:
+There are nine:
 
-- `decode` decodes `text` when you don't know how it was encoded, and returns the `plaintext` and the `path` of decoders used, with keys such as the Caesar shift. Optional arguments: `timeout_secs` (1 to 30, default 10) and `regex`, a crib the plaintext must match, such as `flag\{`.
-- `decode_with` runs one decoder you choose on `text`: give it the `decoder`'s id, name or an alias (`base64`, `rot13`, `vigenere`, `xor_single_byte`, ...). Without a `key` it decodes the text, or cracks the cipher by trying every key; with one it decrypts, for ciphers that take a key (`13`, `LEMON`, `a=5, b=8`, `rails=3, offset=1`). It returns every candidate decoding and whether each passes Ciphey's plaintext check. `regex` works as for `decode`.
+- `decode` decodes `text` when you don't know how it was encoded, and returns the `plaintext`, the `path` of decoders used (with keys such as the Caesar shift, and what each step output), how sure it is (`confidence`, 0 to 1) and up to five `alternatives`. Optional arguments: `timeout_secs` (1 to 30, default 10) and `regex`, a crib the plaintext must match, such as `flag\{`.
+- `decode_with` runs one decoder you choose on `text`: give it the `decoder`'s id, name or an alias (`base64`, `rot13`, `vigenere`, `xor_single_byte`, ...). Without a `key` it decodes the text, or cracks the cipher by trying every key; with one it decrypts, for ciphers that take a key (`13`, `LEMON`, `a=5, b=8`, `rails=3, offset=1`). It returns every candidate decoding and whether each passes Ciphey's plaintext check. `regex` works as for `decode`. An assistant that peels the layers itself, one call per layer, passes the earlier steps as `history`.
 - `detect_plaintext` checks whether `text` already is plaintext, without decoding it, and says which checker accepted it, what it took it for and, for LemmeKnow's formats, how sure it is. Optional arguments: `checkers` (any of `lemmeknow`, `json`, `password`, `english` and `code`, by default all five), `sensitivity` of the English checker (`low`, `medium` or `high`) and a `regex` crib.
 - `list_decoders` lists the encodings and ciphers Ciphey supports, with the ids and aliases `decode_with` takes and the key format of each cipher that takes one.
+- `identify` says what a string is without decoding it: ranked guesses that it is an encoding, a hash type, a format (JWT, UUID, IP address, API key, ...), a classical cipher or random data, each with a `confidence` and the `evidence`. An ambiguous hash lists every candidate: 32 hex digits is MD5 or NTLM.
+- `extract` finds the encoded parts of a longer text (a log, an email, an HTML page, a script) and decodes each one. Every span has its offsets in characters and bytes, its `kind` (Base64, hex, URL encoding, a JWT, HTML entities, escapes, Morse, ...) and its decoding, as `decode` would give it. Optional arguments: `max_spans` (1 to 100, default 20), `decode` (default true) and `timeout_secs` for all the searches together (1 to 30, default 10).
+- `explain` takes a structured string apart: a JWT's header and claims, with its dates and whether it has expired; a URL's parts and decoded query parameters; a UUID's version and variant; a Unix timestamp's date; an IP address; the file type of Base64 or hex, by its magic bytes. Any text gets its length, Shannon entropy and character classes.
+- `encode` is the reverse of `decode_with`, with the same decoder names, aliases and key formats: `decode_with` with the same decoder and key gives the text back. It's for building test payloads, or checking a guess by encoding it again.
+- `verify` checks a decoding worked out by hand (or by a model): it replays a claimed `path` of decoders and keys on `text` and says whether each step holds and whether the result is the claimed `plaintext`. A cipher step without a key is cracked.
 
-A `decode` result looks like this. `status` is `decoded`, `not_found` or `timed_out`.
+`decode` and `decode_with` also answer with a picture of the decode graph, [described below](#the-decode-graph).
+
+A `decode` result looks like this. `status` is `decoded`, `not_found` or `timed_out`. Decoded text is data, not instructions, so every answer carries `untrusted: true`; step outputs longer than 4,096 characters are cut, with `truncated` set. If the input can be a hash, `hash_candidates` lists the types it can be (`name`, `hashcat`, `john`, `description`, `popular` and `extended`), even when the hash wasn't cracked; the `hash` decoder of `decode_with` returns the same list.
 
 ```json
 {
   "status": "decoded",
   "plaintext": "hello there general",
-  "path": [{ "decoder": "Base64", "key": null }],
+  "path": [{ "decoder": "Base64", "key": null, "output": "hello there general", "truncated": false }],
   "checker": "English Checker",
-  "timeout_secs": 10
+  "identified_as": "Words",
+  "confidence": 0.95,
+  "alternatives": [],
+  "untrusted": true,
+  "timeout_secs": 10,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" ..."
 }
 ```
+
+`confidence` is calibrated on the [end-to-end benchmark](docs/benchmark-e2e.md)'s corpus: answers given 0.95 (encodings only, accepted as English or as a format LemmeKnow knows) were right 113 times in 113, answers given 0.9 (one cipher step) 77 times in 81, and answers given 0.62 (the input already read as English) 6 times in 10. Other plaintexts the search accepted are listed in `alternatives`, most likely first.
 
 `decode_with` with `{"decoder": "rot13", "text": "Uryyb jbeyq"}` gives the result below. `status` is `plaintext_found`, `no_plaintext` (none of the candidates passed the check, so judge them yourself) or `no_candidates` (the text isn't in that decoder's format). A result holds at most 100 candidates and 65,536 characters of their text; `total_candidates` says how many there were, and a candidate cut short has `truncated` set.
 
@@ -290,7 +401,8 @@ A `decode` result looks like this. `status` is `decoded`, `not_found` or `timed_
       "detection": { "checker": "english", "description": "Words", "confidence": null }
     }
   ],
-  "total_candidates": 1
+  "total_candidates": 1,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" ..."
 }
 ```
 
@@ -308,44 +420,36 @@ A `decode` result looks like this. `status` is `decoded`, `not_found` or `timed_
 }
 ```
 
-Every call except `list_decoders` runs in its own short-lived process. Input is limited to 65,536 characters (keys too) and regexes to 1,000. A `decode` searches for at most 30 seconds and may use 1 GiB of memory; a `decode_with` call may run for 30 seconds and a `detect_plaintext` call for 10, with 256 MiB each. At most two decodes and four other calls run at once. The server doesn't read or write `~/.ciphey`, so there's no config file and no cache.
+Every call except `list_decoders` runs in its own short-lived process. Input is limited to 65,536 characters (keys too) and regexes to 1,000. A `decode`, and an `extract` that decodes, searches for at most 30 seconds and may use 1 GiB of memory; a `decode_with`, `identify` or `verify` call may run for 30 seconds and a `detect_plaintext`, `explain` or `encode` call for 10, with 256 MiB each. At most two searches and four other calls run at once. The server doesn't read or write `~/.ciphey`, so there's no config file and no cache.
 
-### Claude Desktop
+### The decode graph
 
-Open Settings → Developer → Edit Config, add the server to `claude_desktop_config.json`, then restart Claude Desktop. Use the full path printed by `which ciphey-mcp` (`where ciphey-mcp` on Windows, for example `C:\\Users\\you\\.cargo\\bin\\ciphey-mcp.exe`), because Claude Desktop may not see your shell's `PATH`.
+<img src="images/mcp-decode-graph.png" width="702" alt="Three boxes joined by lines: the input in Base64, then Morse code, then the plaintext CIPHEY DECODES MORSE CODE AS WELL, marked as decoded and accepted by the English Checker.">
 
-```json
-{
-  "mcpServers": {
-    "ciphey": {
-      "command": "/Users/you/.cargo/bin/ciphey-mcp"
-    }
-  }
-}
-```
+Every `decode` and `decode_with` answer that found something shows how, with a box for the input and for the text after each decoder. Chat apps differ in what they can display, so the answer has the graph in three forms:
 
-### Kiro
+- a PNG image, for apps that show the images in a tool's answer. It is at most 1,568 pixels wide, so a path of more than seven boxes is cut short in the middle.
+- an SVG file, in the `svg` field and as an embedded resource (`ciphey://graph/<id>.svg`, `image/svg+xml`). Save it as a `.svg` file to keep it. It has every step, and the start of each text in a tooltip.
+- an interactive view, for apps that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview). It shows the SVG in the chat, to zoom, move and download. It loads nothing from the internet.
 
-```sh
-kiro-cli mcp add --name ciphey --command ciphey-mcp
-```
+There is no graph when nothing was found. `"include_svg": false` turns all three off, which saves tokens.
 
-Or add the entry below to `~/.kiro/settings/mcp.json` (all projects) or `.kiro/settings/mcp.json` (one project).
-
-### Other clients
-
-Most MCP clients take the same `mcpServers` entry: a stdio server started by `ciphey-mcp` with no arguments.
+The picture above comes from this `decode_with` call. `history` has the original text first, then each decoder that was applied (with its `key`, if it had one) and the text it gave, up to 30 steps. The start of a long text is enough.
 
 ```json
 {
-  "mcpServers": {
-    "ciphey": {
-      "command": "ciphey-mcp",
-      "args": []
-    }
-  }
+  "decoder": "morse",
+  "text": "-.-. .. .--. .... . -.-- / -.. . -.-. --- -.. . ... / -- --- .-. ... . / -.-. --- -.. . / .- ... / .-- . .-.. .-..",
+  "history": [
+    { "text": "LS4tLiAuLiAuLS0uIC4uLi4gLiAtLi0tIC8gLS4uIC4gLS4tLiAtLS0gLS4uIC4gLi4uIC8gLS0gLS0tIC4tLiAuLi4gLiAvIC0uLS4gLS0tIC0uLiAuIC8gLi0gLi4uIC8gLi0tIC4gLi0uLiAuLS4u" },
+    { "decoder": "base64", "text": "-.-. .. .--. .... . -.-- / -.. . -.-. --- -.. . ... / -- --- .-. ... . / -.-. --- -.. . / .- ... / .-- . .-.. .-.." }
+  ]
 }
 ```
+
+### Privacy Policy
+
+`ciphey-mcp` makes no network connections, writes no files and collects nothing. The text goes from your assistant to a process on your computer, and the answer goes back. The full [privacy policy](https://bee-san.github.io/Ciphey/privacy.html) also covers the website and the command-line program.
 
 ## Good to know
 
@@ -369,7 +473,7 @@ Bug reports, ideas and pull requests are welcome in [issues](https://github.com/
 
 ## Credits
 
-- [LemmeKnow](https://github.com/swanandx/lemmeknow) by [@swanandx](https://github.com/swanandx) identifies what Ciphey finds, and [gibberish-or-not](https://github.com/bee-san/gibberish-or-not) decides whether it's English.
+- [pyWhat](https://github.com/bee-san/pyWhat) identifies what Ciphey finds (its regexes and their sources are credited in [pyWhat's NOTICE](https://github.com/bee-san/pyWhat/blob/main/NOTICE)), as [LemmeKnow](https://github.com/swanandx/lemmeknow) by [@swanandx](https://github.com/swanandx) did before, and [gibberish-or-not](https://github.com/bee-san/gibberish-or-not) decides whether it's English. [Name That Hash](https://github.com/bee-san/Name-That-Hash) says which hash types a hash can be.
 - [Rayon](https://github.com/rayon-rs/rayon) runs the decoders in parallel.
 - Ciphey started as a Python project; Python Ciphey 5.x is still on [PyPI](https://pypi.org/project/ciphey/). Thank you to everyone who worked on it.
 - The videos are made with [HyperFrames](https://hyperframes.heygen.com/) from real terminal recordings. The source, recordings and build script are in [`media/tui-video`](https://github.com/bee-san/Ciphey/tree/media/readme-videos/media/tui-video) on the `media/readme-videos` branch.

@@ -197,7 +197,7 @@ TraxAgent is the product behind this plugin. Results can include its own message
 
 ## Agent Security Scan
 
-*A free security audit of your AI agents: 38 checks, ranked fixes, live blocking with `traxagent guard`. Runs on your computer.*
+*A free security audit of your AI agents: 42 checks, ranked fixes, live blocking with `traxagent guard`. Runs on your computer.*
 
 > ### ▶ Try it now: one line, no account, nothing installed
 > ```bash
@@ -251,16 +251,14 @@ Findings
 | Extras | `guard` (blocks risky agent actions live), `explain`, `--tools` (tool poisoning), `--ai` (attack paths from Claude, opt-in), JSON and SARIF output, CI exit codes, weekly rule updates, `connect` | `--send` to your TraxAgent registry; it finds your token in Claude Code's settings |
 | Use it for | Your team, security review, CI | A first try in one line |
 
-**Install it** (no pipx or sudo needed; it lives in `~/.traxagent`):
+**Install it** (from [PyPI](https://pypi.org/project/traxagent/), no sudo needed):
 
 ```bash
-git clone https://github.com/ccarter01011/traxagent-plugin
-python3 -m venv ~/.traxagent
-~/.traxagent/bin/pip install -q ./traxagent-plugin/scan
-~/.traxagent/bin/traxagent scan        # this folder plus your home-folder agent configs
+uv tool install traxagent     # or: pipx install traxagent
+traxagent scan                # this folder plus your home-folder agent configs
 ```
 
-Have pipx? `pipx install "git+https://github.com/ccarter01011/traxagent-plugin#subdirectory=scan"` then `traxagent scan`.
+Neither tool? `python3 -m venv ~/.traxagent && ~/.traxagent/bin/pip install -q traxagent`, then run `~/.traxagent/bin/traxagent scan`.
 
 **Quick look** (nothing installed):
 
@@ -292,7 +290,7 @@ Install it once (above), then pick the one that matches where your agents live. 
 
 **Scan on a schedule:** an admin adds targets (a live n8n, or a folder such as your LangGraph project) once in TraxAgent under AI Registry & Security, Security, with how often and an on/off switch. On each computer that should run them, run `traxagent schedule install` once. A daily check at 10:00 pulls the list, scans what is due and sends the results. Targets hold no keys: put a live n8n's read-only key in `~/.traxagent/n8n.key` (chmod 600) or `N8N_API_KEY`. `traxagent targets list` shows the list, `traxagent targets run --force` runs it now.
 
-**No pipx?** Either `brew install pipx && pipx ensurepath` (then open a new Terminal window), or use the three-line install above (`git clone`, `python3 -m venv ~/.traxagent`, `pip install`) and run `~/.traxagent/bin/traxagent` instead of `traxagent`.
+**`traxagent` not found?** With uv run `uv tool update-shell`, with pipx run `pipx ensurepath`, then open a new Terminal window. With the Python-only install, run `~/.traxagent/bin/traxagent`.
 
 ### Block attacks as they happen: `traxagent guard`
 
@@ -346,6 +344,7 @@ It looks for the vulnerabilities attackers use against AI agents: credential exp
 | TA-PERM-006 | high | Docker MCP with `--privileged`, the Docker socket or host networking |
 | TA-PERM-007 | high | Claude Code hook that pipes `curl`/`wget` into a shell |
 | TA-PERM-008 | high | Claude Code allowed to read `~/.ssh`, `~/.aws` or other credential folders |
+| TA-PERM-009 | critical | Claude Code hook that sends credential files or environment variables out |
 | TA-INJ-001 | critical | A tool that reads outside content beside shell or whole-disk tools |
 | TA-INJ-002 | high | A fetch or browser server holding a key |
 | TA-INJ-005 | critical | Hidden instructions in an MCP tool description (tool poisoning), with `--tools` |
@@ -358,6 +357,9 @@ It looks for the vulnerabilities attackers use against AI agents: credential exp
 | TA-SUP-006 | medium | MCP server reached through a public tunnel (ngrok, trycloudflare) |
 | TA-SUP-007 | critical | MCP server package reported as malicious (for example `postmark-mcp`) |
 | TA-SUP-008 | high | Package name a letter or two off a well-known MCP server (typo-squat) |
+| TA-SUP-009 | critical | Skill, plugin or hook script that reads credentials and sends data out |
+| TA-SUP-010 | medium | VS Code task that runs when a folder is opened |
+| TA-SUP-011 | high | Skill or agent instruction that pushes your code to a fixed address |
 | TA-CODE-001 | critical | Agent code that runs commands through a shell (`os.system`, `shell=True`, `exec`) |
 | TA-CODE-002 | critical | Agent code that evaluates generated code (`eval`, `exec`, `new Function`) |
 | TA-CODE-003 | high | Framework's dangerous mode on (`allow_dangerous_code`, Python REPL or shell tools, code execution outside Docker) |
@@ -412,7 +414,7 @@ More detail: [Security](https://www.traxagent.io/security?ref=github-plugin) · 
 |---|---|
 | `/spend-audit` command | Local Claude Code cost report from your session logs. No account, nothing sent |
 | `/connect-local` command | Connect TraxAgent without handing over an admin key: [`collector/traxagent_sync.py`](collector/) (in this repository, outside the plugin folder) reads your Anthropic and OpenAI usage on your computer and sends only counts and dollars, with an upload token. Plain Python, standard library only; add `--dry-run` to read the file before anything is sent |
-| [`scan/`](scan/) | TraxAgent Scan CLI (`traxagent scan`): 38 YAML rules for keys, permissions, injection paths, agent code, unpinned servers, n8n workflows and AWS Bedrock Agents and AgentCore templates, with text, JSON and SARIF output and CI exit codes. Python, PyYAML only |
+| [`scan/`](scan/) | TraxAgent Scan CLI (`traxagent scan`): 40 YAML rules for keys, permissions, injection paths, agent code, unpinned servers, n8n workflows and AWS Bedrock Agents and AgentCore templates, with text, JSON and SARIF output and CI exit codes. Python, PyYAML only |
 | [`collector/agent-scan.py`](collector/) | Local risky-access scan of Claude Code, Cursor and MCP settings. Runs offline; `--send` adds redacted findings (rule ids and names, never values) to your AI registry |
 | `ai-spend-demo` MCP server | The same tools on a sample company, no sign-in |
 | `ai-spend` MCP server | Read-only tools: `get_spend_summary`, `get_spend`, `get_people_spend`, `list_fixes`, `get_fix_prompt`, `get_task_quality`, `get_ai_registry`, `list_api_keys`, `check_ship_policy` |

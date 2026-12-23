@@ -57,7 +57,7 @@ AI 会自动调用金蝶 API 完成操作，无需手动登录 ERP 界面。
 
 ## 功能特性
 
-- **101 个工具**：覆盖生产、成本、资产、审计、采购、销售、库存、单据附件、财务、委外加工、财务报表等 17 大业务域
+- **102 个工具**：覆盖生产、成本、资产、审计、采购、销售、库存、单据附件、财务、委外加工、财务报表等 17 大业务域
 - **元数据动态查询**：`get_bill_template` / `validate_bill` / `refresh_metadata`，元数据本地缓存
 - **4 个 SQL Server 探查工具**：搜索表、搜索字段、查看表结构、金蝶元数据候选发现
 - **自然语言操作**：用中文直接描述需求，AI 自动转换为 API 调用
@@ -193,12 +193,14 @@ docker build --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ -
 |------|------|------|
 | `KINGDEE_SERVER_URL` | 金蝶服务器地址（需包含 /k3cloud/） | `http://your-server/k3cloud/` |
 | `KINGDEE_ACCT_ID` | 账套ID | `your-acct-id` |
-| `KINGDEE_USERNAME` | 金蝶账号 | `your-username` |
-| `KINGDEE_PASSWORD` | 金蝶账号密码（ValidateUser 登录，必填） | `your-password` |
+| `KINGDEE_USERNAME` | 金蝶账号；域账号模式下填「域用户」字段的原值（如 `CONTOSO\zhangsan` 或 `zhangsan`） | `your-username` |
+| `KINGDEE_PASSWORD` | 金蝶账号密码；域账号模式下填**域密码**（ValidateUser 登录，必填） | `your-password` |
+| `KINGDEE_AUTH_MODE` | 认证方式：`password`（默认，金蝶命名用户）/ `domain`（金蝶「域用户身份」） | `password` |
+| `KINGDEE_DOMAIN` | 域名；仅 `domain` 模式且用户名未带 `\` / `@` / `/` 时自动拼成 `域名\用户名` | `CONTOSO` |
 | `KINGDEE_ATTACHMENT_TIMEOUT` | 附件传输读写等待时间（秒，可选，默认 120；连接超时仍为 30） | `120` |
 | `MCP_SQLSERVER_HOST` | SQL Server 主机（可选，用于数据库探查） | `localhost` |
 | `MCP_SQLSERVER_PORT` | SQL Server 端口（默认 1433） | `1433` |
-| `MCP_SQLSERVER_DATABASE` | 数据库名 | `AIS20260309171043` |
+| `MCP_SQLSERVER_DATABASE` | 数据库名 | `your-database-name` |
 | `MCP_SQLSERVER_USER` | SQL Server 用户（建议只读账号） | `sa` |
 | `MCP_SQLSERVER_PASSWORD` | SQL Server 密码 | `xxxx` |
 
@@ -214,9 +216,37 @@ docker build --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ -
 
 > 之所以改用账号密码，是因为账号密码(ValidateUser) 是以真实用户身份执行 WebAPI、会携带该用户自身的业务权限（含 WebApi 数据权限控制）；而第三方应用授权(LoginByAppSecret) 以应用身份登录、不携带真实用户权限，报表等依赖数据权限的查询会受应用授权范围限制，无法按用户权限正常执行。
 
+### AD 域账号（域用户身份）配置
+
+金蝶云星空**私有云**支持「域用户身份」认证，公有云不支持。需在金蝶端先完成配置：
+
+1. Administrator → 查询用户 → **业务操作-启用认证方式** → 勾选「域用户身份」；
+2. 勾选用户 → **业务操作-设置认证方式** → 勾选「域用户身份」；
+3. 用户修改 → 个人信息 →「域用户」按官方规则填写并「检查名称」：
+   - 金蝶应用服务器**在域**：只填域用户名，如 `zhangsan`；
+   - 金蝶应用服务器**不在域**：填 `域名\域用户名`，如 `CONTOSO\zhangsan`；
+4. 登录用户名必须与金蝶里「域用户」字段**完全一致**，密码填**域密码**。
+
+MCP 侧配置示例（应用服务器不在域）：
+
+```json
+"env": {
+  "KINGDEE_SERVER_URL": "http://your-server/k3cloud/",
+  "KINGDEE_ACCT_ID": "your-acct-id",
+  "KINGDEE_AUTH_MODE": "domain",
+  "KINGDEE_DOMAIN": "CONTOSO",
+  "KINGDEE_USERNAME": "zhangsan",
+  "KINGDEE_PASSWORD": "域密码"
+}
+```
+
+也可把 `KINGDEE_USERNAME` 直接配成 `CONTOSO\zhangsan`（此时无需 `KINGDEE_DOMAIN`）或 `zhangsan@CONTOSO`——已含 `\` / `@` 的值会原样传给金蝶，不再拼接。
+
+> **注意**：官方资料只说明了客户端「域用户身份」配置，未明确 WebAPI `ValidateUser` 是否走同一条认证链。若上面配置登录失败，先用探测脚本确认 `zhangsan` / `CONTOSO\zhangsan` / `zhangsan@CONTOSO` 哪种写法能返回 `LoginResultType=1`，再决定取值；不要用 LDAP 校验后换成集成账号执行，那会丢失真实用户的数据权限。
+
 ## 可用工具列表
 
-共 **101 个工具**，按业务域分组（每组列出代表性工具，完整清单见 `src/kingdee_mcp/server.py`）：
+共 **102 个工具**，按业务域分组（每组列出代表性工具，完整清单见 `src/kingdee_mcp/server.py`）：
 
 | 业务域 | 数量 | 代表性工具 |
 |--------|------|-----------|
@@ -234,7 +264,7 @@ docker build --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ -
 | 元数据/探查 | 8 | `kingdee_get_fields` · `kingdee_list_forms` · `kingdee_get_bill_template` · `kingdee_discover_tables` |
 | 系统/其他 | 8 | `kingdee_query_system_config` · `kingdee_query_quality_inspections` · `kingdee_query_expense_reimburse` · `kingdee_query_number_rule` · `kingdee_query_loan_balance` · `kingdee_query_data_backup` |
 | 统计 | 2 | `kingdee_usage_stats` · `kingdee_usage_report` |
-| 财务报表 | 1 | `kingdee_query_report`（GetSysReportData 专用端点，查科目余额表/账龄分析表等总账报表） |
+| 财务报表 | 2 | `kingdee_query_report`（GetSysReportData 专用端点，查科目余额表/账龄分析表等总账报表）· `kingdee_create_voucher`（业务语义创建总账凭证） |
 | 单据附件 | 2 | `kingdee_upload_attachment` · `kingdee_download_attachment`（表头/分录附件、分块传输） |
 | 财务收款 | 1 | `kingdee_query_receipts`（收款单 AR_Receivable：实收金额/结算方式/核销金额） |
 

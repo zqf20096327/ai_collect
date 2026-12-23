@@ -33,7 +33,7 @@ What that buys you:
 - **No hooks anywhere in the core.** `grep register_forward_hook src/` returns nothing.
 - **Compiles cleanly.** Rewritten programs run under `torch.compile(fullgraph=True)`; a new
   steering vector or patch value is new *data*, not a recompile.
-- **Gradients and Jacobians.** Attribution patching, EAP, gradient × input, J-lens and J++
+- **Gradients and Jacobians.** Attribution patching, EAP, gradient × input, integrated gradients, J-lens and J++
   all run through the same rewritten graph.
 - **Causal checks built in.** Findings can be ablated and re-measured before you trust them.
 - **Export to serving.** Steering directions export to [vLLM-Hook](https://github.com/IBM/vLLM-Hook)'s
@@ -99,7 +99,7 @@ attention output, shape `(1, heads, T, head_dim)`); patch a single head with
 |---|---|---|---|---|
 | Activation cache + disk store | Activation patching | Attribution patching (AtP, per site and per head), AtP* (QK fix, GradDrop) | Logit lens | Exact patching vs AtP agreement |
 | Direct logit attribution (per layer, per head) | Zero / mean / resample ablation | Edge attribution patching (EAP) | Tuned lens | Direction check vs random baseline |
-| Linear probes | Steering (diff of means) | Gradient × input, saliency | J-lens (Jacobian) | vLLM-Hook steering export |
+| Linear probes | Steering (diff of means) | Gradient × input, saliency, integrated gradients | J-lens (Jacobian) | vLLM-Hook steering export |
 | Causal tracing (ROME) | Directional ablation, in-graph | Jacobians, LRP rules | J++ (routed experts) | |
 | Attention patterns, per-head outputs | Per-head patching (`head_mask`) | | | |
 
@@ -133,7 +133,7 @@ See [`examples/probe_to_vllm_hook.py`](examples/probe_to_vllm_hook.py).
 | Qwen3 (dense) | Qwen3-0.6B | ✅ supported, CI |
 | Llama 2 / 3.x and `llama`-type models | Llama-3.2-1B-Instruct, SmolLM2-1.7B | ✅ supported, CI |
 | Mistral | tiny random-weight model (structure and parity) | ✅ supported, CI |
-| GPT-2 | gpt2 (124M) | ✅ supported, CI (LRP / J++ need RMSNorm: not available) |
+| GPT-2 | gpt2 (124M) | ✅ supported, CI (LRP included; J++ weight search needs an RMSNorm head) |
 | Gemma 3 (text) | gemma-3-270m | ✅ supported (LRP / J++ not available) |
 | Gemma 2 | gemma-2-2b | ✅ supported, load with `attn_implementation="eager"` (LRP / J++ not available) |
 

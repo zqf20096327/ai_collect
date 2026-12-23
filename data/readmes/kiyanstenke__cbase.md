@@ -103,11 +103,15 @@ Without it, projects run inside the user container.
 
 ## Running it for real
 
-Put the gateway behind a TLS reverse proxy (Caddy, nginx, Traefik) and start it with `GW_SECURE=1` (required behind TLS, otherwise
-the session cookie lacks `Secure`; the gateway warns at start when `GW_HOST` is not loopback and it is unset). Keep
-`GW_HOST=127.0.0.1` when the proxy runs on the same host; use `0.0.0.0` only for a proxy elsewhere and list that proxy in
-`GW_TRUSTED_PROXYS`. The proxy must overwrite `CF-Connecting-IP` with the client address (Caddy `header_up CF-Connecting-IP
-{remote_host}`, nginx `proxy_set_header CF-Connecting-IP $remote_addr;`) — the login brake counts failures per that address.
+Put the gateway behind a TLS reverse proxy (Caddy, nginx, Traefik) and start it with `GW_SECURE=1` (required behind TLS: `Secure`
+session cookie, http redirected to https, HSTS; the gateway warns at start while it is unset). Keep `GW_HOST=127.0.0.1` when the
+proxy runs on the same host; use `0.0.0.0` only for a proxy elsewhere and list that proxy in `GW_TRUSTED_PROXYS`. The proxy passes
+`Host` and `X-Forwarded-Proto` on (nginx: `proxy_set_header Host $host;` and `proxy_set_header X-Forwarded-Proto $scheme;`; Caddy,
+Traefik and Cloudflare do it by themselves; a proxy that itself stands behind another TLS proxy must pass the outer one's
+`X-Forwarded-Proto` on instead of its own `http`, or every page redirects to itself forever — see
+[server/README.md](server/README.md)) and must overwrite `CF-Connecting-IP` with the client address (Caddy `header_up
+CF-Connecting-IP {remote_host}`, nginx `proxy_set_header CF-Connecting-IP $remote_addr;`) — the login brake counts failures per
+that address.
 `./deploy` builds, checks and rolls out web, backend and desktop app to a server over SSH — [DEPLOY.md](DEPLOY.md). Every gateway
 setting (`GW_*`) and the server layout: [server/README.md](server/README.md).
 
@@ -138,7 +142,7 @@ VS Code tunnel asks each user to accept them once). Such images are for your own
 | [DESIGN.md](DESIGN.md) | the interface: colour roles, building blocks, the iOS kit |
 | [AGENTS.md](AGENTS.md) | for coding agents (and their people): how the system is built, the rules and the traps |
 | [tools/check/README.md](tools/check/README.md) | the gate and every guard in it |
-| [docs/](docs/) | the project's GitHub Pages site: [privacy policy](https://kiyanstenke.github.io/cbase/privacy/) and [support](https://kiyanstenke.github.io/cbase/support/) of the iOS app |
+| [docs/](docs/) | the project's GitHub Pages site: [privacy policy](https://kiyanstenke.github.io/cbase/privacy/) and [support](https://kiyanstenke.github.io/cbase/support/) of the iOS app, [getting work back from a deleted copy](docs/deleted-copies.md) |
 
 ## Contributing
 

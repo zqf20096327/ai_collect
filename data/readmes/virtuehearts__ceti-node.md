@@ -1,12 +1,15 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="CETI: Uncensored Node — pixel banner by darknet.ca labs" width="640">
+  <img src="docs/artwork/ceti-node-chamber-banner.webp" alt="CETI-NODE // THE BRAIN — Mya before the glowing neural core, Toronto beyond the window; the ceti-node chamber banner from labs.darknet.ca" width="960">
 </p>
+
+<p align="center"><strong>CHAMBER: CETI-NODE // THE BRAIN</strong> — one of six linked chambers at <a href="https://labs.darknet.ca">labs.darknet.ca</a>. One identity, one signed ledger, every chamber linked.</p>
 
 <p align="center">
   <a href="https://github.com/virtuehearts/ceti-node/blob/main/README.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://github.com/virtuehearts/ceti-node/releases"><img src="https://img.shields.io/badge/version-0.0.1--beta15-17cfff" alt="Version 0.0.1-beta15"></a>
+  <a href="https://github.com/virtuehearts/ceti-node/releases"><img src="https://img.shields.io/badge/version-0.0.1--beta16-17cfff" alt="Version 0.0.1-beta16"></a>
   <a href="https://github.com/virtuehearts/ceti-node/stargazers"><img src="https://img.shields.io/github/stars/virtuehearts/ceti-node.svg?style=social&label=Star" alt="GitHub stars"></a>
   <a href="https://ceti.darknet.ca"><img src="https://img.shields.io/badge/Visit-ceti.darknet.ca-17cfff" alt="Visit ceti.darknet.ca"></a>
+  <a href="https://labs.darknet.ca"><img src="https://img.shields.io/badge/Tour%20the%20chambers-labs.darknet.ca-17cfff" alt="Tour the chambers at labs.darknet.ca"></a>
 </p>
 
 <p align="center">
@@ -14,6 +17,8 @@
 </p>
 
 # CETI: Uncensored Node
+
+<p align="center"><em>Artwork produced with a custom model via MGPU.</em></p>
 
 **Sovereign AI that never leaves your building.**
 
@@ -23,9 +28,13 @@ This is not a chatbot you rent by the token. It is a BIOS for AI: a small layer 
 
 And the brain is not alone. Every node is a peer: it holds its own sovereign knowledge, answers its own questions, and shares signed facts with the nodes it trusts. Knowledge travels node to node, verified by signature, never by a platform. The network is the sum of its nodes, not a server in someone else's building. It feels like Gopher — retro but super useful: every peer is a public key.
 
-[![Download CETI Uncensored Node beta15](docs/images/download-beta15.svg)](https://github.com/virtuehearts/ceti-node/releases)
+[![Download CETI Uncensored Node beta16](docs/images/download-beta16.svg)](https://github.com/virtuehearts/ceti-node/releases)
 
-**Version:** 0.0.1-beta15 — now with the rebuilt routing rack (up to 3 provider slots, local as a slot like any other, Anthropic support), Mac in Dark mode as the default agent theme, and a rewritten README. Mya the agent is built in, the Community chain runs on Bitcoin and regula_core, and self-discovery runs over Tor onion routing. No account, no install to babysit, no credentials in the download: every API key ships unset, and you add your own in the agent's routing rack.
+| **13/20** | **0/20** | **9/20** | **22/22** |
+|:---:|:---:|:---:|:---:|
+| verified completions, assisted mode ON | same tasks, assistance OFF (paired control) | bare-model tool score (LoRA, held-out) | sandbox escape suite (QEMU guest) |
+
+**Version:** 0.0.1-beta16 — now with **CETI code**, the autonomous engineering console: a local-first coding agent that plans, executes inside a VM sandbox, and finishes only when an independent verifier confirms the work — every action signed as a regula_core receipt. Beta16 also carries the tool-calling LoRA (9/20 bare on the held-out tool test after the marker patch), assisted mode (grammar-constrained tool calls, repair layer, deterministic first steps), predictive routing, the QEMU guest C toolchain, and the conversational console with jobs queue, cited job chat, and a workspace file browser. Mya the agent is built in, the Community chain runs on Bitcoin and regula_core, and self-discovery runs over Tor onion routing. No account, no install to babysit, no credentials in the download: every API key ships unset, and you add your own in the agent's routing rack.
 
 ## Quick start
 
@@ -154,11 +163,11 @@ No mining, no voting, no platform in the middle. A node joins from today's block
 
 The chain above is not a diagram. It runs live, in a browser, at **[ceti.darknet.ca/mya03](https://ceti.darknet.ca/mya03)** — CETI / Mya Terminal, the demo-net.
 
-**What the demo shows.** 100 AIML files (464 patterns, 1,695 facts) answer from local memory; a memory graph (2D and 3D) shows how memories connect; and the Node tab shares an AIML file as a signed REGULA_CORE block. The share is real: your browser signs the file with its secp256k1 node identity, and the demo-net relay at **[relay.darknet.ca](https://relay.darknet.ca)** re-hashes the bytes, verifies the signature and the chain link, and appends a real block to its chain. The Ledger tab reads the relay chain back and verifies it. The first block on the live chain is usenet.aiml (block #1, 2026-11-27).
+**What the demo shows.** 100 AIML files (464 patterns, 1,695 facts) answer from local memory; a memory graph (2D and 3D) shows how memories connect; and the Node tab shares an AIML file as a signed REGULA_CORE block. The share is real: your browser signs the file with its secp256k1 node identity, and the demo-net relay re-hashes the bytes, verifies the signature and the chain link, and appends a real block to its chain. The Ledger tab reads the relay chain back and verifies it. The first block appended was usenet.aiml (block #1, 2026-11-27). **Relay status:** the relay's host was lost on 2026-12-16 (relay.darknet.ca currently returns 530); re-hosting the relay and discovery seed is pending, and the demo's signing and local verification work without it.
 
-**The regula_core peer-to-peer idea, as the demo shows it.** Every event is signed (ECDSA on secp256k1, DER, double-SHA-256) and hash-chained to the one before it. The chain starts at block 0 — the shared BLOCK 4 anchor, our Ceti block 4 that is block 0: block 0 in practice, really block 4; blocks 0–3 are hidden and never requested. A peer is on this network iff its block 0 carries the BLOCK 4 anchor hash (`8ec446a0…`), the way Bitcoin nodes check the genesis block hash. No mining, no voting, no platform in the middle: a node joins from today's blocks onward, verifies what it pulls, and follows forward. The relay's chain verifies live at relay.darknet.ca/verify.
+**The regula_core peer-to-peer idea, as the demo shows it.** Every event is signed (ECDSA on secp256k1, DER, double-SHA-256) and hash-chained to the one before it. The chain starts at block 0 — the shared BLOCK 4 anchor, our Ceti block 4 that is block 0: block 0 in practice, really block 4; blocks 0–3 are hidden and never requested. A peer is on this network iff its block 0 carries the BLOCK 4 anchor hash (`8ec446a0…`), the way Bitcoin nodes check the genesis block hash. No mining, no voting, no platform in the middle: a node joins from today's blocks onward, verifies what it pulls, and follows forward. The relay chain verified end-to-end while the relay was hosted (re-hosting pending — see the relay status note above).
 
-**Your node identity — a record of awakening.** A node creates its identity on first run: a 32-byte secret in `data/identity.dat` (0600), from which the compressed public key, the fingerprint and the node id are derived. That creation is recorded — the moment the node wakes up and joins the network. The Linode node that runs the relay:
+**Your node identity — a record of awakening.** A node creates its identity on first run: a 32-byte secret in `data/identity.dat` (0600), from which the compressed public key, the fingerprint and the node id are derived. That creation is recorded — the moment the node wakes up and joins the network. The node that ran the relay (its host was lost 2026-12-16; the identity record below is its history):
 
 | | |
 |---|---|
@@ -167,7 +176,7 @@ The chain above is not a diagram. It runs live, in a browser, at **[ceti.darknet
 | Public key | `038fd281778039cf07a834fc872d80243a1e265a9a3548ec1e559d6d2271d87993` |
 | Identity created | **2026-11-19T20:53:07Z** |
 | Genesis recorded | **2026-11-19T21:04:52Z** |
-| Ledger | 86 events and counting |
+| Ledger | 86 events recorded |
 
 The relay's own identity (`hub7970fa112574`, `HUB-7970-FA11-2574-63A4`) was created **2026-11-28T02:58:00Z** when the relay first started — its own awakening, recorded in its ledger's genesis. In the demo, booting creates your identity the same way, with its timestamp shown, and identity.dat downloads so the node survives the browser.
 
@@ -180,16 +189,16 @@ Finding each other is the hard part of a peer network, so CETI runs a **second B
 | Genesis | BLOCK 4 (`8ec446a0…`) |
 | Magic | `0x8EC446A0` |
 | Port | 19846 |
-| Seed | `.onion` address (Tor) |
+| Seed | `seed.darknet.ca` (Cloudflare Tunnel TCP) + `.onion` (Tor, when live) |
 
 And it runs over **Tor onion routing**, so no IP is ever exposed:
 
-- The seed node has a `.onion` address, and peers connect to it through Tor. The peer list carries `.onion` addresses only — not in the connection, and not in the list.
+- The seed was rebuilt on 2026-12-16 after its Linode host was lost: it runs on the mya-node box behind a Cloudflare Tunnel TCP ingress, `seed.darknet.ca`. Tunnel-TCP is not raw public TCP — a client first runs `cloudflared access tcp --hostname seed.darknet.ca --url localhost:19846`, then connects to `127.0.0.1:19846` (the code's default seed; `CETI_DISCOVERY_SEED=host:port` overrides). The seed is also configured as a Tor `.onion` service (`smsqz6scgty634y5q6aq5ox7yo6myirxyndgjxjpbfs3sbonrqctixid.onion`) with an onion-only listener whose peer list carries `.onion` addresses only — but Tor cannot bootstrap from the sandbox box (its egress proxy intercepts relay connections; bootstrap stuck at 10%, verified 2026-12-16), so the onion service is not reachable yet and the tunnel-TCP path is the working bootstrap. The onion keys persist, so the address goes live unchanged if Tor egress ever opens.
 - Onion routing also fixes NAT: a laptop behind a router cannot accept a direct connection, but it **can** be reached through its `.onion` address, so the network is truly peer to peer, not hub-and-spoke around one box.
 - The discovery client is disabled by default (loads stopped) — it only runs when you turn it on. The seed listener is a separate service.
 - The discovery network carries no money. The economics stay on real Bitcoin, testnet for now.
 
-A node joins, handshakes with the genesis hash, asks for peers, and gets CETI nodes back — anonymously.
+A node joins, handshakes with the genesis hash, asks for peers, and gets CETI nodes back. Over Tor that would be anonymous (once Tor can bootstrap from the seed host); over the tunnel-TCP bootstrap path Cloudflare sees the connection metadata, so Tor remains the private path by design.
 
 ## The Mya node
 
@@ -265,9 +274,153 @@ CETI is the front end to sovereign knowledge: own the machine, own the data, own
 
 The full CETI BIOS for general intelligence is still ahead. This release does not use CETI AIML technology yet. CETI technology was used in developing this release, and the node network is the platform the new CETI is built on. The Brain pane shows CETI components as a read-only view; the packaged release runs the node network, the ledger, and the model serving described above.
 
-## Find us
+## CETI code — the autonomous engineering console (new in beta16)
+
+<p align="center">
+  <img src="docs/artwork/beta16_mya_banner.webp" alt="Mya at the JERO-NODE CORE terminal wall, Toronto skyline beyond the window — CETI beta16 banner" width="960">
+</p>
+
+CETI code evolves CETI-node from sovereign AI terminal to sovereign
+autonomous workstation: CETI's own autonomous runtime (no Hermes or
+OpenClaw dependency), SQLite-durable jobs with a jobs queue, a
+policy-gated tool registry, local-first provider routing with a
+graphical provider manager, VM-sandboxed execution (QEMU guest with
+a full C toolchain; Windows fails closed without it), an
+independent verifier — model prose is a claim, never evidence —
+REGULA_CORE signed receipts for every action, crash recovery that
+never loses state or replays a completed operation, and a
+conversational console: talk to a running job, steer it through a
+confirmation gate, interrupt mid-step, browse and edit its
+workspace files. **CETI code ships in beta16, merged to main.**
+
+Design principle: spend inference tokens on reasoning, not on operations
+ordinary software can already perform — code indexing, targeted
+retrieval, vector memory, deterministic tools, and structured compaction,
+measured as tokens per *verified* completion.
+
+**Measured results (two numbers, never conflated).** The bare-model
+score measures the model's raw tool-calling skill; the system score
+measures verified task completions through the CETI runtime.
+
+| Proof of work | Result | Evidence |
+|---|---|---|
+| System verified completions, assist ON | **13/20** | `benchmarks/tool-usage/results/assisted-lora-patched-i11-combined.json` |
+| System verified completions, assist OFF (paired control) | **0/20** | same file |
+| Bare-model tool score (patched LoRA, held-out test20) | **9/20** full · 13/20 tool-only | `benchmarks/tool-usage/results/CEILING_EVIDENCE_i11clean.md` |
+| Sandbox escape suite (QEMU toolchain guest) | **22/22 PASS** | `docs/engineering/evidence/escape-tests-qemu-toolchain.json` |
+| Embedding retrieval assist A/B | kept **OFF** (2/12 vs 0/10 valid) | `benchmarks/tool-usage/results/assist-ab-verdict.md` |
+
+- **Bare model:** the tool-calling LoRA on Qwen2.5-Coder-3B scores
+  **9 passed / 20 scored** on the held-out 20-task tool test after a
+  two-row output patch that fixed untrained tool-call markers (up
+  from 2/20 unpatched; tool-only 13/20 at full marks, mean 0.684;
+  0 malformed calls; parse failures 0/20). Base model: 1/20.
+  Patched-base control: **0 passed of 18 validly scored** (20
+  attempted; T15 + T19 invalid runner-error rows) — the patch alone
+  creates no skill; the LoRA's tool-calling skill is real.
+- **System:** assisted mode — grammar-constrained tool calls, a
+  repair layer, criteria-met early exit with claim grounding, a
+  progress guard, a deterministic first-step router, and one
+  compact-context reset per task — completes **13 of 20** held-out
+  tasks with verified end states, against **0 of 20** with
+  assistance off (same tasks, model, and LoRA; paired control).
+  The 13 = 7 from the first assisted run + 6 of the 13 failed
+  tasks recovered on a clean re-run after the context-reset
+  iteration; per-row provenance is recorded in the results file
+  (T01–T15 scored under pre-widening budgets; T16+ under widened
+  budgets with operator-authorized read-only diagnostics; re-run
+  rows tagged i11). Two of the 13 (T02, T20) are evidence-composed
+  finishes, disclosed separately from model-finished passes.
+  Per-mechanism saves across the 13 passes: early exit 13,
+  grammar 12, deterministic step 12, repair 5, claim check 5,
+  recovery 1. Embedding retrieval assist was measured separately
+  and is **kept off** (A/B: assist OFF 2/12 vs ON 0/10 valid —
+  the base 3B went inactive under guidance). The remaining 7
+  failures are model judgment/generation limits, not harness
+  defects: state-changing action refusal (T05, T06, T16),
+  feedback-application failure (T08, T11), and generation
+  corruption (T10, T14) — all harness-fixable classes are closed
+  (0 parse failures). The next release targets those classes with
+  deterministic completion handlers, error-driven repair, and a
+  degeneration guard. Evidence:
+  `benchmarks/tool-usage/results/assisted-lora-patched-i11-combined.json`
+  and `CEILING_EVIDENCE_i11clean.md` in the same directory.
+- **Safety:** sandbox escape suite **22/22 PASS** on the QEMU
+  toolchain guest (filesystem, subprocess, network, resources,
+  prompt injection).
+- **Predictive routing:** calibrated on 61 verified outcomes —
+  when the predictor confidently says a model will fail, it was
+  right 100% of the time (8–10 cases); precise mid-range
+  probabilities are weak, so it routes away from likely failure
+  rather than pretending to be an oracle.
+- **Tests:** full suite **847 tests, exit 0** (2026-12-16).
+
+### The console, in frame
+
+<table>
+<tr>
+<td width="50%"><img src="docs/engineering/screenshots/28-release-code-tab.png" alt="CETI code console — the code tab"><br><em>The code tab: jobs, criteria, and the verifier — model prose is a claim, never evidence.</em></td>
+<td width="50%"><img src="docs/engineering/screenshots/29-release-provider-manager.png" alt="Provider manager after a live connection test"><br><em>Provider manager: local-first routing, cloud only through your own keys and approval.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/engineering/screenshots/30-release-assisted-midrun.png" alt="Assisted mission mid-run with tool events and assisted telemetry"><br><em>Assisted mode mid-run: tool events and assisted telemetry on the headline measured task.</em></td>
+<td width="50%"><img src="docs/engineering/screenshots/31-release-verified-complete.png" alt="Verified completion with regula_core receipts"><br><em>Verified complete: criteria green, every action sealed as a regula_core receipt.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/engineering/screenshots/32-release-jobs-queue.png" alt="Jobs queue — running, waiting on you, queued, completed"><br><em>The jobs queue: running, waiting on you, queued, completed — crash-safe, never replayed.</em></td>
+<td width="50%"><img src="docs/engineering/screenshots/33-release-job-chat.png" alt="Job chat answer with citation chips"><br><em>Job chat: ask a running job what it did — answers cite the signed evidence.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/engineering/screenshots/34-release-file-browser.png" alt="Workspace file browser with rendered markdown"><br><em>Workspace file browser: GitHub-style markdown, sandboxed previews, workspace-confined.</em></td>
+<td width="50%"><img src="docs/engineering/screenshots/35-release-qemu-compile.png" alt="QEMU guest compiling C"><br><em>Inside the sandbox: a QEMU guest compiling C with the full toolchain, network restricted.</em></td>
+</tr>
+</table>
+
+- [Autonomy architecture](docs/AUTONOMY.md) — execution cycle, SQLite
+  schema, job/task states, provider profiles, approvals, receipts,
+  recovery, Phase A limitations.
+- [Security model](docs/SECURITY.md) — threat model, controls, what is
+  not a sandbox, and the disabled-by-default physical disk/firmware
+  policy.
+- [Autonomy benchmark protocol](docs/AUTONOMY-BENCHMARK.md) — matched
+  comparison protocol vs. pinned OpenClaw/Hermes baselines. Protocol
+  only: no results and no superiority claim exist yet.
+- [Phase A progress log](docs/engineering/PROGRESS.md) — baseline
+  (333 tests, 1 pre-existing failure, 1 Windows skip) through the
+  current 847-test suite, with every measured result and its
+  evidence.
+- [RTX 3060 runbook](docs/engineering/RTX3060-RUNBOOK.md) — exact
+  install/launch commands for running the local 7B on a 6 GB GPU.
+- [First mission: Hipstreet Titan](engineering/tablet/README.md) —
+  read-only hardware audit, sunxi research plan, and build plan that
+  stops at a checksummed image artifact. The original Android is
+  preserved; nothing writes to the device.
+
+## The CETI family
+
+Six chambers, one substrate. Export an identity or a chain from any chamber and it verifies in the others — the same `identity.dat` data cassette, the same signed blocks, the same rules. **[Tour the chambers at labs.darknet.ca](https://labs.darknet.ca)** — this repo is the brain they prove.
+
+<p align="center">
+  <img src="docs/artwork/ceti-family.webp" alt="Mya before the infinite mirrors at the JERO-NODE CORE — the CETI family" width="720">
+</p>
+
+<p align="center"><em>The CETI family — Mya before the infinite mirrors at the JERO-NODE CORE. Artwork produced with a custom model via MGPU.</em></p>
 
 CETI is built by **darknet.ca labs** — the lab behind darknet.ca, running since 2002. The lab's home is **[darknet.ca](https://darknet.ca)** (and **[labs.darknet.ca](https://labs.darknet.ca)**), and CETI lives at **[ceti.darknet.ca](https://ceti.darknet.ca)** — the CETI page, the [donate page](https://ceti.darknet.ca/donate.html), and the [infrastructure page](https://ceti.darknet.ca/infrastructure).
+
+One substrate runs through the whole family: **regula_core** — a secp256k1 node identity (`identity.dat`) and a signed, hash-chained ledger with 64-block checkpoints. The same identity and ledger format carries across every chamber below, so a story sealed in one verifies in another.
+
+One `identity.dat` data cassette loads in every chamber — JSON, raw or hex — and every chamber derives both names for the key (`node-…`/`NODE-…` and `jn1…`/`CETI-…`) plus the same Bitcoin address. Proven 2026-12-17: 30 cross-chamber checks, signatures cross-verify between Python and JS.
+
+- **[ceti-node](https://github.com/virtuehearts/ceti-node)** (this repo) — the sovereign local-first agent node: Hub, Mya agent, Community chain, discovery network, and the CETI code engineering console.
+- **[Jero Terminal](https://github.com/virtuehearts/jero-terminal)** · [play it](https://ceti.darknet.ca/jero-terminal/) — a 14-day-locked terminal story where Mya guides Jero through five endings; every run seals on regula_core.
+- **[StoryBlocks](https://github.com/virtuehearts/StoryBlocks)** · [open it](https://ceti.darknet.ca/storyblocks/) — a self-hosted story engine that seals every story block on the same signed ledger, with a branch map of your choices.
+- **[ceti-homelab / plantlab](https://github.com/virtuehearts/ceti-homelab)** · [visit the greenhouse](https://ceti.darknet.ca/plantlab/) — Mission CETI: Keeping Jero's Plants Alive — a living greenhouse simulation with a visual-novel custodian and a proof-of-work page.
+- **[Mya04](https://github.com/virtuehearts/Mya04)** · [try the demo](https://ceti.darknet.ca/mya04/) — the SICHI browser agent: a 1,364-pattern AIML archive with local Qwen + LoRAs, running entirely in your browser.
+- **[HiveMind // SEAR](https://github.com/virtuehearts/HiveMind)** · [Labs](https://labs.darknet.ca/) — portable EMU memory and signed build receipts, Chamber EMU.
+- **[Labs](https://labs.darknet.ca)** — the CETI family showcase: the four chambers, the artwork, and a live regula_core terminal demo.
+- **[Reiki](https://reiki.darknet.ca)** — a healing-room visual novel where Mya receives a five-chapter session, sealed on regula_core; the real Toronto practice is linked from its footer.
+- **[ceti.darknet.ca](https://ceti.darknet.ca)** · [ceti-node page](https://ceti.darknet.ca/ceti-node/) · [donate](https://ceti.darknet.ca/donate.html) — the hub for the whole family, and how to support it (money, hardware, compute, time).
 
 - **Web:** [darknet.ca](https://darknet.ca) · [labs.darknet.ca](https://labs.darknet.ca) · [ceti.darknet.ca](https://ceti.darknet.ca)
 - **X:** the original handle is [@darknet_ca](https://x.com/darknet_ca) (since 2008); the new one is [@virtue_hearts](https://x.com/virtue_hearts)
@@ -277,16 +430,4 @@ CETI is built by **darknet.ca labs** — the lab behind darknet.ca, running sinc
 ![CETI: Uncensored Node logo](docs/images/logo.svg)
 
 Own the machine, own the data, own the mind. Sovereign AI, from Canada, on your own iron. Welcome to the network.
-## The CETI family
 
-One identity format, one ledger format, every chamber linked:
-
-- [Jero Terminal](https://ceti.darknet.ca/jero-terminal/) — the terminal RPG ([repo](https://github.com/virtuehearts/jero-terminal))
-- [CETI plantlab](https://ceti.darknet.ca/plantlab/) — the greenhouse custodian simulation ([ceti-homelab](https://github.com/virtuehearts/ceti-homelab))
-- [StoryBlocks](https://ceti.darknet.ca/storyblocks/) — stories, sealed ([repo](https://github.com/virtuehearts/StoryBlocks))
-- [CETI home](https://ceti.darknet.ca/) · [ceti-node page](https://ceti.darknet.ca/ceti-node/)
-
-An identity.dat or a signed chain from any chamber verifies in the others.
-* **HiveMind // SEAR** — portable EMU memory and signed build receipts, Chamber EMU: [repo](https://github.com/virtuehearts/HiveMind) · [Labs](https://labs.darknet.ca/)
-
-One `identity.dat` data cassette loads in every chamber — JSON, raw or hex — and every chamber derives both names for the key (`node-…`/`NODE-…` and `jn1…`/`CETI-…`) plus the same Bitcoin address. Proven 2026-12-17: 30 cross-chamber checks, signatures cross-verify between Python and JS.

@@ -357,6 +357,11 @@ Autonomy rules are yours: the agent can't add or change one. Each names a server
 When you approve the same call three times in 30 days (`ProposalThreshold`), the bridge proposes
 the rule that would have allowed them. It never adds the rule itself.
 
+In the web UI, the Approvals panel (the shield in the header) lists the proposed rules, to accept or
+dismiss, and the rules in force. The number on the shield counts proposed rules along with waiting
+calls, and a notice under the header says when a new one arrives. From the command line,
+`rockbot approvals` lists the proposals, and `rockbot rule accept|dismiss <KEY>` decides one.
+
 Per server, `ToolEffects` overrides what a tool says it does (`"read-only"`, `"writes"` or
 `"destructive"`). Set `"TrustAnnotations": false` for a server whose hints mean nothing, such as an
 aggregator relaying other servers' tools; then every tool waits unless `ToolEffects` says otherwise.
@@ -597,8 +602,15 @@ a tailscale Ingress for the Host. See [deploy/k8s/README.md](deploy/k8s/README.m
 
 Phases 1 (the kernel), 2 (the bridge), 3 (operations: MCP tasks, questions and watches) and 4
 (A2A, out and in) are done: see the [scorecard](docs/scorecard.md) and the
-[phase 4 plan](docs/phase-4-plan.md). Phase 5 (side by side with RockBot, read-only on real
-accounts) is under way: [phase 5 plan](docs/phase-5-plan.md).
+[phase 4 plan](docs/phase-4-plan.md).
+
+Phase 5 (side by side with RockBot v1, on real accounts) is closed. It ended early, when v2
+replaced v1 on 2026-12-18, so its week-long briefing comparison was not finished: see
+[how phase 5 ended](docs/phase-5-plan.md#how-it-ended). Phase 6, the decision whether to replace v1,
+was yes, and it is done: v2 is the RockBot that runs day to day. The scorecard lists
+[what live use has shown since](docs/scorecard.md#live-use-after-the-side-by-side-run), and the few
+checklist items that have only passed on test servers.
+
 Version 1.0.0 is in preview.
 
 ## Releases

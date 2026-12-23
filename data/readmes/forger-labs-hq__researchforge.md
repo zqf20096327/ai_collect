@@ -12,6 +12,8 @@
 
 <p>⭐ If ResearchForge saves you a night of babysitting experiments, <a href="https://github.com/forger-labs-hq/researchforge">a star</a> helps other researchers find it.</p>
 
+<p>Results we publish, including the losses: <a href="https://www.researchforgehq.com/benchmarks">MLE-bench, where plain Claude Code still leads</a> · <a href="https://www.researchforgehq.com/blog/kaggle-standings-december-2026">our Kaggle standings, December 2026</a></p>
+
 <p>Give it a Kaggle competition or your repository before bed. On Kaggle it keeps your score current: every hour it finds the public notebooks scoring above you and turns them into rounds, then auto-run keeps experimenting on top of them. On your repository, an AI proposes experiments and ResearchForge measures each one against a frozen baseline, keeping only real wins. Nothing is submitted or shipped without your yes. Inspired by https://github.com/karpathy/autoresearch . </p>
 
 <p>
@@ -54,7 +56,7 @@ Baseline (frozen)  f1 0.75 · p95 latency 72 ms
               screening primary metric 0.5714 is 23.8% worse than the screening baseline 0.75 (> 10.0% margin)
 ```
 
-Demos in a system temporary directory are not added to the hub automatically. To list one, run `researchforge hub` from inside its project directory.
+Demos in a system temporary directory are not added to the hub automatically. To list one, run `researchforge hub` from inside its project directory. The dashboard still shows such a demo, from whatever folder you open it in, for as long as the folder exists: the demo leaves a marker in its own `.researchforge/` folder and writes nothing outside it, and the dashboard looks for that marker up to two folder levels down in the temporary folders.
 
 A better F1 that breaks the latency budget is thrown out, and a change that makes things worse never gets near your code. Then, in `researchforge-demo`: `researchforge dashboard --open` to see every run, `researchforge validate run-001` to confirm the winner, and `researchforge ship branch` for the winning change as a clean git branch. Needs Python 3.12+ and git.
 
@@ -223,6 +225,8 @@ researchforge auto-run service
 
 It stays inside daily limits and a time limit per launch, and waits out the driver's usage limit instead of failing. Submissions still wait for **Approve & submit**. Repository plans wait for **Approve plan**, unless you type a standing approval with `researchforge auto-run approval standing`. The machine running it has to stay on.
 
+`researchforge kaggle cost <name>` (or `researchforge auto-run cost` in a repository) lists what each launch cost, with the total for a run (`--since`, `--until`, `--run-id`). With Claude Code on a Claude plan that figure is a **Max-quota estimate**: what the launch would cost at API prices, counted against your plan's quota, not money charged. A launch cut off at its time limit is counted too, from Claude Code's own record of the session.
+
 # How it works
 
 ```mermaid
@@ -244,15 +248,15 @@ Winners become the starting point for the next round, independent wins are merge
 | | |
 |---|---|
 | **[Your choice of AI](https://www.researchforgehq.com/docs/drivers)** | Claude Code or Cursor on your plan (no API key), an Anthropic, Gemini or OpenAI key, or a local Ollama model. |
-| **[Compute & GPUs](https://www.researchforgehq.com/docs/compute)** | This machine (CUDA, Apple MPS or CPU), Kaggle GPU with a daily cap on runs, Google Colab through its CLI (Free to Pro+, T4 to H100), your SSH server, or RunPod and Lambda. Setup checks each option and recommends one, with the reason. Competition data stays on the compute you pick. |
+| **[Compute & GPUs](https://www.researchforgehq.com/docs/compute)** | This machine (CUDA, Apple MPS or CPU), Kaggle GPU with a daily cap on runs, a Kaggle CPU notebook (`--gpu kaggle_cpu`) for code that needs no GPU, which leaves the account's few GPU sessions free, Google Colab through its CLI (Free to Pro+, T4 to H100), your SSH server, or RunPod and Lambda. Setup checks each option and recommends one, with the reason. Competition data stays on the compute you pick. |
 | **[You approve what matters](https://www.researchforgehq.com/docs/submissions)** | **Approve & submit** sends a Kaggle round only after your click, checks Kaggle's daily limit first and never sends a round twice. Repository plans wait for **Approve plan**, where you type `approve`. Shipping a winner is `researchforge ship`. |
 | **Steer it like a chat** | "Stop tuning LightGBM, try a transformer": a direction for the next round, the next few, or every round, with the proposer's reply under it. **Up next** is one numbered queue: your directions first (newest on top), then ideas you pin, then the engine's own ranking; move any of them with ↑/↓ or drag. A **Next round** banner says what #1 is and when it starts. The next round must follow #1 or say why it can't. Rounds that followed you are marked 🧭 on Runs, DAG and Hypotheses; each one that wrote a submission file gets a Submit? offer, even if it did not beat the best, and those offers sit at the top of 🔔. Pause, resume, add an idea or rebuild the idea pool from the same page. |
 | **Failed submissions fix themselves** | When Kaggle fails a submission (a timeout on the hidden test set, out of memory, a wrong file), a 🔧 fix round goes to the top of Up next with Kaggle's reason and the run log. It must print `FIX_CHECK: passed <evidence>` before it is offered for submission, first in 🔔. Two tries, then it asks you. |
-| **[Questions & notifications](https://www.researchforgehq.com/docs/notifications)** | 🔔 has two tabs: **Needs you** (what the loop waits on) and **Submit?** (offers, nothing sent without your yes). When the loop needs you, it asks on your phone (ntfy), in the dashboard's 🔔 and on Home. Questions are grouped by competition, and submission offers show how many submissions are left today. An answer that names a settings change (⚙) applies it to Run configs when you pick it, never on its own. Only the ideas a question names wait. Every answer takes a comment that the next proposal follows. A morning briefing sums up the night. |
+| **[Questions & notifications](https://www.researchforgehq.com/docs/notifications)** | 🔔 has two tabs: **Needs you** (what the loop waits on) and **Submit?** (offers, nothing sent without your yes). When the loop needs you, it asks on your phone (ntfy), in the dashboard's 🔔 and on Home. Questions are grouped by competition, and submission offers show how many submissions are left today. Each submission question also says how much of the test set the public leaderboard scores, quoted from the competition's own pages, or "unknown" when no page states it; it is never guessed. An answer that names a settings change (⚙) applies it to Run configs when you pick it, never on its own. Only the ideas a question names wait. Every answer takes a comment that the next proposal follows. A morning briefing sums up the night. |
 | **Runs with nothing open** | Auto-run for competitions and repositories: launches run back to back (the next within 10 minutes), up to 20 rounds a day by default, with a time limit per launch and a wait for the driver's usage limit to reset. Questions waiting for you never stop it. |
 | **Background checks** | Public notebooks every hour (ranked by the score their author claims), new arXiv papers, your submissions being scored, stuck rounds, and your own shell checks. |
 | **Keeps your Kaggle score current** | Public notebooks that claim a better score than yours are tried first: adopted or merged as measured rounds on your compute, then offered to you as submissions. Auto-run builds on them with your directions, arXiv papers and its own results. Nothing from a notebook runs on your machine, and nothing is submitted without **Approve & submit**. |
-| **Knows the metric** | Reads the leaderboard to tell whether lower or higher is better, and says where that came from. |
+| **Knows the metric** | Reads the leaderboard to tell whether lower or higher is better, and says where that came from. When a score moves between evaluations (a seed, a verifier's salt), the round prints `SCORE_SPREAD: <sd>` and counts as better only by more than that. |
 | **One place for keys** | Every key (Kaggle, AI providers, Claude Code and Cursor tokens, Colab, cloud GPUs) set and tested on one page, stored in a file only you can read, never shown again and never typed into a chat. |
 
 # The dashboard
@@ -305,7 +309,7 @@ Every competition and repository project on the machine, updating live.
 
 **Do I need an API key?** No, if you use Claude Code or Cursor: your plan is the AI. A key (or a local Ollama model) is for the terminal-only path and for auto-run's `byok` option.
 
-**Does my computer have to stay on?** Yes, the machine running the loop does. With Kaggle GPU, Colab or a cloud GPU the experiments run there, but the loop that sends them runs on your machine and checks on them. While a round runs on Colab, ResearchForge keeps the machine from sleeping, but a closed lid on battery still sleeps it, and Colab then shuts the VM down, so keep it plugged in. Use an always-on machine if you want your laptop free.
+**Does my computer have to stay on?** Yes, the machine running the loop does. With Kaggle GPU, Colab or a cloud GPU the experiments run there, but the loop that sends them runs on your machine and checks on them. While a round runs on Colab, ResearchForge keeps the machine from sleeping, but a closed lid on battery still sleeps it. The VM then keeps running, and using Colab units, with nothing checking on it, until 30 minutes past the round's time limit, when it releases itself. That round's output is lost, so keep the machine plugged in. Use an always-on machine if you want your laptop free.
 
 **Will it submit to Kaggle or push code without me?** No. Kaggle submissions need **Approve & submit**, and code leaves your machine only when you run `researchforge ship pr`. Unattended runs can't submit, approve a plan, delete a round or ship.
 
@@ -316,6 +320,8 @@ Every competition and repository project on the machine, updating live.
 **Where are my keys stored?** Kaggle's in `~/.kaggle/`, the rest in `~/.config/researchforge/auto_run.env`, readable only by you. They're never asked for in a chat and never passed to an experiment unless you list them in the contract.
 
 **Will it ask me for anything?** Once. After the first round that beats your baseline, the CLI prints one line asking for a GitHub star, and the dashboard's Home shows a card you can dismiss. It never asks again. `RESEARCHFORGE_NO_STAR_PROMPT=1` turns the CLI line off. Nothing is sent anywhere: the star link just opens GitHub.
+
+**Can I trust my local score?** Run `researchforge audit` in the folder (or `researchforge audit path/to/folder`). It needs no project and changes nothing. It reads the split code for a held-out answer left on the training side, compares local with leaderboard scores where a Kaggle project has both, says what is known about run-to-run noise, and checks whether an experiment could edit its own benchmark. A benchmark that writes a split manifest (`artifacts/split_manifest.json`, held-out and training ids and any group columns) also gets the split checked on its rows. It ends with a verdict on the local score: trusted, not trusted, or unknown. On our own Enveda project it found the leak that made 0.93 locally score 0.20 on Kaggle. The project's history, which `audit log` used to show, is now `researchforge trail log`.
 
 <details>
 <summary><b>All slash commands</b> (Claude Code; the same names work with <code>@</code> in Cursor)</summary>

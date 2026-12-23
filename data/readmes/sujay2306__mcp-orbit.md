@@ -1,13 +1,13 @@
-<h1 align="center">mcp-orbit</h1>
+<p align="center"><img src="https://raw.githubusercontent.com/sujay2306/mcp-orbit/main/docs/public/favicon.svg" alt="mcp-orbit logo" width="96" height="96" /></p>
 
-<p align="center"><b>One MCP endpoint for all your MCP servers, without flooding your AI's context window.</b><br/>A self-hosted <b>MCP gateway</b> and proxy for Claude Code, Cursor, VS Code, Claude Desktop and your own agents.</p>
+<h1 align="center">mcp-orbit: one MCP gateway for all your MCP servers</h1>
+
+<p align="center"><b>Too many MCP tools? Put them all behind 3, so they don't fill your AI's context window.</b><br/>A self-hosted <b>MCP gateway</b> and proxy for Claude Code, Cursor, VS Code, Claude Desktop and your own agents.</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/mcp-orbit-gateway"><img src="https://img.shields.io/npm/v/mcp-orbit-gateway?color=7c3aed&label=npm" alt="npm version" /></a>
-  <a href="https://github.com/sujay2306/mcp-orbit/actions/workflows/ci.yml"><img src="https://github.com/sujay2306/mcp-orbit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/sujay2306/mcp-orbit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-7c3aed" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/node-%3E%3D22.13-7c3aed" alt="Node >= 22.13" />
   <a href="https://mcp-orbit-docs.vercel.app"><img src="https://img.shields.io/badge/docs-online-7c3aed" alt="Docs" /></a>
+  <a href="https://mcpservers.org/servers/sujay2306/mcp-orbit"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" /></a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/sujay2306/mcp-orbit/main/docs/public/demo.gif" alt="Demo: 8 MCP servers with 132 tools behind mcp-orbit, which lists 3 tools. John gets a token that expires in 1 hour, John's Claude Code finds and calls a tool, and the activity log shows each call" width="900" /></p>

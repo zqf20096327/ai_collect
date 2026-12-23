@@ -16,6 +16,8 @@ English | [中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
 Open the result in CapCut with every track still editable. capcut-cli works directly on the local draft store: JSON in, JSON out, with no upload, API, MCP server, or HTTP daemon. The one opt-in exception is the experimental `caption --cloud`, which uploads the audio it transcribes to ByteDance.
 
+> New: video automation tools from the same author ship on [github.com/renezander030](https://github.com/renezander030) first: [blender-cli](https://github.com/renezander030/blender-cli) for headless Blender scenes, [awesome-video-automation](https://github.com/renezander030/awesome-video-automation) for the rest of the toolchain. **[Follow](https://github.com/renezander030)** to get the next one.
+
 **Also from the maintainer:** [500 Years Frozen in Time: The Inca Children Mystery](https://www.youtube.com/watch?v=cl8SP3PjspQ), a 14:49 documentary from [Bronze Age Banter](https://www.youtube.com/@BronzeAgeBanter).
 
 `raw recording` → `silence-aware cuts + styled captions` → `editable CapCut / JianYing draft`
@@ -83,6 +85,8 @@ capcut info ./my-first/ -H
 Useful? [Star capcut-cli](https://github.com/renezander030/capcut-cli) to help other editors and agent builders find it.
 
 For more practical tools for AI agents, from video automation to checks before they ship, [follow René on GitHub](https://github.com/renezander030).
+
+Need this wired into your video pipeline? [Fixed-price setup](https://renezander.com/capcut-setup/?utm_source=github&utm_medium=readme&utm_campaign=capcut-setup) by the author.
 
 Build from source instead: `git clone https://github.com/renezander030/capcut-cli && cd capcut-cli && npm install && npm run build` (then `npm link` to expose `capcut`). Or run any command without installing: `npx capcut-cli <command>`.
 

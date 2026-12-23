@@ -2,7 +2,7 @@
 
 图片、视频、音频的本地增强工具。所有处理在本机完成,不上传文件、不收集数据,断网可用。
 
-当前版本 **v1.4.11**。官网:https://alhpro.cn
+当前版本 **v1.5.0**。官网:https://alhpro.cn
 
 - 下载:https://alhpro.cn/download.html
 - 更新日志:https://alhpro.cn/changelog.html
@@ -26,25 +26,25 @@
 
 ### 图片放大
 
-- 超分模型:动漫插画用 waifu2x,实拍照片用 Real-ESRGAN,倍率 1x(只增强不放大)到 4x
+- 超分模型:Real-ESRGAN(animevideov3 / x4plus-anime / x4plus / general-x4v3 / general-wdn-x4v3)与 Real-CUGAN(保守 / 不降噪 / 强降噪三档),倍率 1x 到 4x;waifu2x 用于预处理降噪与 ONNX 稳定备选
 - 降噪三档,照片模式带预处理降噪
 - 后处理:去雾、减少杂色、锐化、钝化蒙版、保留细节、去模糊、边缘增强、边缘抗锯齿
 - 批量处理,输出 JPG / PNG,多图自动分文件夹
 
 ### AI 抠图
 
-- 六款模型:U²-Net(通用、轻量)、ISNet(精细边缘、动漫)、BiRefNet(高精度,完整版附带)
+- 五款免费模型:BiRefNet(完整版 / 高精度)、ISNet(精细边缘)、U²-Net(通用、轻量);全部内置于完整版安装包,无需单独下载模型包
 - 前景阈值、背景阈值、边缘羽化、边缘增强、边缘清理
 - 棋盘格预览透明区域,按住可对比原图
 
 ### 视频处理
 
-- 超分:实拍用 Real-ESRGAN,动漫用 Real-CUGAN,1x 修复到 4x
-- 补帧:Real-RIFE,模型 v4.13 与 v4.6,输出帧率等于原帧率乘倍率
+- 超分:Real-ESRGAN(animevideov3 / x4plus-anime / general-x4v3 / wdn-x4v3 / x4plus)、Real-CUGAN 三档、Anime4K 1x 修复,共 9 个免费项,1x 修复到 4x
+- 补帧支持 Real-RIFE v4.13、v4.6、v4.26，可以选择 2x、3x、4x、8x、12x、16x 或指定帧率。
 - 去除重复帧:见上一节
 - 视频降噪、后处理、光流调整、转场识别与转场阈值
 - 批量管理:完成置灰、重新激活、拖拽排序、只处理选中项、完成后删除源文件
-- 输出 MP4 / MKV,H.264 或 H.265,码率可调,可静音导出
+- 支持 MP4、MKV 和 H.264、H.265 编码，可选低、中、高三档画质或静音导出。
 
 ### 音频处理
 
@@ -56,34 +56,36 @@
 ### 运行保障
 
 - 按本机显存、内存、CPU 自动定档,分块与批大小自适应,处理时降低进程优先级,可设置降温休息间隔
-- 启动时检测显卡,引擎不兼容时自动切到 DirectML 路线,结果不受影响
-- 显卡驱动过旧导致硬件编码不可用时,会自动换用旧版编码器;仍不可用则在开始前说明原因,不会静默跑成 CPU 编码
+- 启动时检测显卡。主引擎不兼容时，支持备用引擎的任务会提示是否改用 DirectML。
+- 显卡驱动过旧导致硬件编码不可用时,会自动换用旧版编码器;仍不可用则在开始前说明原因并停止,默认不会静默回退 CPU 软编。确需继续可在「设置」显式开启「无硬件编码器时允许 CPU 软编导出（较慢）」(默认关闭,CPU 导出明显更慢)
 
 ## 下载
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| `ALHPro_v1.4.11_Setup.exe` | 约 754 MB(790,635,140 字节) | 标准版,安装时可选下载抠图模型包 |
-| `ALHPro_v1.4.11_完整版.exe` | 约 2.15 GB(2,258,432,391 字节) | 含全部引擎与模型,装完即可用 |
-| `models_v1.1.zip` | 约 1.25 GB(1,315,275,949 字节) | 抠图模型包,只给标准版用 |
+| [ALHPro_v1.5.0_Setup.exe](https://github.com/AlLHHH/ALH-Pro/releases/download/v1.5.0/ALHPro_v1.5.0_Setup.exe) | 约 1.8 GiB | 免费完整版，已内置全部免费引擎与模型 |
 
-标准版在 Releases 页面下载:https://github.com/AlLHHH/ALH-Pro/releases
+安装前请退出 ALH Pro，包括托盘中的程序。文件大小和 SHA-256 见 [v1.5.0 发布页](https://github.com/AlLHHH/ALH-Pro/releases/tag/v1.5.0)。
 
-完整版超过 GitHub 单个附件 2 GB 的上限,放在百度网盘:https://pan.baidu.com/s/1XfUXwR685bV2XgmU-dycCQ?pwd=6eym 提取码 `6eym`
+从 v1.5.0 起不再拆分“标准版 + models_v1.1.zip 模型包 + 网盘完整版”：单个完整版安装包即含全部免费模型，可直接在 GitHub Releases 下载（小于 GitHub 单附件 2 GiB 上限）。
 
-GitHub 直连慢的时候,在链接前加镜像前缀:
+GitHub Releases：https://github.com/AlLHHH/ALH-Pro/releases
+
+国内镜像（百度网盘）：https://pan.baidu.com/s/1XfUXwR685bV2XgmU-dycCQ?pwd=6eym 提取码 `6eym`
+
+GitHub 直连慢的时候，在链接前加镜像前缀：
 
 - https://gh-proxy.com/ (即 `https://gh-proxy.com/https://github.com/...`)
 - https://ghproxy.net/
 
-安装包签名情况:当前安装包与主程序未做代码签名,首次运行时 Windows SmartScreen 会提示「更多信息 → 仍要运行」。完整版体积大,首次打开时安全软件会完整扫描一遍,双击后短暂没有反应属于正常,扫描结束后再打开就快了。
+安装包签名情况：当前安装包与主程序未做代码签名，首次运行时 Windows SmartScreen 会提示「更多信息 → 仍要运行」。完整版体积较大，首次打开时安全软件会完整扫描一遍，双击后短暂没有反应属于正常，扫描结束后再打开就快了。
 
-升级只需下载新安装包覆盖安装,引擎、模型和设置都会保留。安装前请先完全退出正在运行的 ALH Pro,否则覆盖安装会跳过被占用的文件。
+升级只需下载新安装包覆盖安装，引擎、模型和设置都会保留。安装前请先完全退出正在运行的 ALH Pro，否则覆盖安装会跳过被占用的文件。若抠图模型文件缺失或被安全软件误删，重新运行 `ALHPro_v1.5.0_Setup.exe` 覆盖安装即可修复。
 
 ## 系统要求
 
 - Windows 10 / 11,x64
-- 无独立显卡也能用,会自动降级到 CPU 处理,速度慢很多
+- 无独立显卡也能用:图片放大 / 抠图 / 音频处理会自动用 CPU 处理,速度慢很多;视频补帧优先走可用的 ncnn-Vulkan 显卡主路(能跑 Vulkan 的核显也可参与),跑不通时尝试 ONNX DirectML 回退,两条路都不可用时明确失败并提示,不会静默改用 CPU 补帧
 - 视频处理建议独立显卡加 16 GB 内存,临时目录预留足够空间(4K 素材建议 50 GB 以上)
 
 显卡支持情况:
@@ -97,9 +99,11 @@ GitHub 直连慢的时候,在链接前加镜像前缀:
 | GTX 10 系 | 可用,视驱动可能降级 | 可用 | 显卡 | 显卡 | CPU |
 | AMD 较新独显 | 可用,视驱动可能降级 | 可用 | 可用 | 可用 | CPU |
 | Intel Arc | 同上 | 同上 | 同上 | 同上 | CPU |
-| 核显 / 无独显 | CPU | CPU | CPU | CPU | CPU |
+| 核显 / 无独显 | CPU | CPU | 视显卡/驱动支持（失败明确提示） | CPU | CPU |
 
 抠图固定用 CPU,避免占满显卡拖慢整机。音频升采样目前也走 CPU。
+
+视频补帧优先走 ncnn-Vulkan 显卡主路(能跑 Vulkan 的核显也可参与),该卡上跑不通时自动尝试 ONNX DirectML 回退;两条路线都不可用时会明确失败并提示,不会静默改用 CPU 补帧(CPU 补帧过慢,默认不提供)。
 
 ## 从源码构建
 
@@ -126,6 +130,6 @@ dotnet build ImgUpscalerUI/ImgUpscalerUI.csproj -c Release -p:Platform=x64
 
 ## 声明
 
-官网与 GitHub Releases 是仅有的两个官方下载渠道,其它站点提供的 ALH Pro 安装包与本项目无关。
+官网、GitHub Releases 与作者百度网盘镜像（提取码 `6eym`）是官方下载渠道，其它站点提供的 ALH Pro 安装包与本项目无关。
 
 作者:AlL.H

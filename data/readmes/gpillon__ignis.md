@@ -95,9 +95,11 @@ experts that do not fit in VRAM stream from host RAM
 
 **Qwen3.8-27B is the dense one**, and the one with every feature today:
 structured output, strict tools and every `/v1/decide` question run on it.
-Structured output and strict tools are work in progress on Qwen4-35B-A3B,
-which from 0.12.2 answers `/v1/decide` except `locate` and the attention
-heads. Its NVFP4 loads on a single Blackwell card, an
+From 0.12.2 Qwen4-35B-A3B serves structured output and strict tools too, a
+JSON answer held to its schema at 0.978 of the speed of the same question
+answered free with its MTP head and a held tool call at 1.00 of a free one
+beside other requests, and answers `/v1/decide` except `locate` and the
+attention heads, as Flash-Next does. The 27B's NVFP4 loads on a single Blackwell card, an
 **RTX 5090** or an **RTX PRO 6000**, and on the 5090 writes a JSON answer at
 794 tok/s on one lane and eight of them at once at 2,144.
 
@@ -107,6 +109,10 @@ bits per weight on average (2 to 4 bits per expert, from calibration error); a
 VRAM cache holds the hot ones and the rest stream from pinned host RAM, about
 **100 tok/s at one lane on a PCIe 3.0 board**
 ([weights and numbers](https://huggingface.co/gpillon/Qwen3.8-Flash-Next-trellis-a25-ignis)).
+From 0.12.2 it serves structured output too, its MTP head kept: a JSON answer
+held to its schema at 1.10 of the speed of the same question answered free on
+the 5090
+([measured](docs/findings/2026-12-23-flash-next-holds-an-answer-to-its-schema-with-its-mtp-head.md)).
 On a 96 GB RTX PRO 6000 every expert stays in VRAM with no copy in host RAM,
 and the built-in `rtxpro6000` profile drafts with the model's own MTP head:
 about 258 tok/s at one lane on code and 427 tok/s across eight
@@ -474,7 +480,10 @@ guide's [Why ignis](https://gpillon.github.io/ignis/why-ignis/) section.
   out of 23, median 2.6 s**, with no long prefill and no token decoded
   ([zero-decode locate](docs/findings/2026-09-28-zero-decode-locate-very-long-logs-and-prose.md)).
 - A System One client reaches this engine by changing its base URL; `model`
-  is left out or names the model ignis serves.
+  is left out or names the model ignis serves. From 0.12.2 an answer also
+  carries the share of "the evidence does not settle this", so its
+  probabilities sum to less than 1; `"undetermined": "off"` answers as before,
+  byte for byte ([when the evidence does not settle the question](docs/user/api/decide.md#when-the-evidence-does-not-settle-the-question)).
 
 ### Images as evidence
 

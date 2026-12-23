@@ -58,8 +58,11 @@ pf seed --per-file          # one swarm per shared file (1 MiB+), on by default 
 pf seed --budget 200G       # download and seed the most-needed model files, in a dedicated folder
                             # (pf smart-seed --budget 200G is the same command)
                             # a saved account key is announced on its own tracker; seeding points count that
+                            # (--client qbittorrent runs the torrents in qBittorrent, which keeps seeding after pf stops)
+pf seed --build             # only build queued models and submit them; run it again to add a worker
 pf seed --budget 200G --build  # also build queued models, submit them under your account, and seed them
 pf submit --repo org/model FOLDER  # package and submit a folder (--dry-run to preview; still writes the output folder)
+                                   # stops if a file may hold a private key (--include-key-files packs it)
 pf work                    # build torrents for queued model requests, streamed from Hugging Face
 pf work --seed --budget 500G  # also keep what it builds and seed it, within a disk budget
 pf work --hashing-threads 3  # stream and hash up to three files of the same model at once
@@ -75,6 +78,8 @@ pf status                  # local hook settings, site reachability, cache usage
 After the first successful `pf download` or magnet seed on a machine, one line asks for a star. Set `PF_NO_STAR_HINT=1` or `PF_QUIET=1` to suppress it.
 
 `pf work` streams queued models from Hugging Face into memory and builds their torrents without saving model bytes to disk. By default it processes one file at a time, saving completed pieces and the unfinished file's SHA-256 state every few seconds. Without the native hasher it saves progress at file boundaries. A job whose file list would make a `.torrent` over the 3 MB upload limit is given back before any file is hashed.
+
+Files are read from Xet, Hugging Face's storage, with its own client `hf_xet`. The plain download link is used when a file is not in Xet, when `hf_xet` is missing or older than 1.7, when `HF_HUB_DISABLE_XET=1` is set, and when Xet sends nothing for a minute, which also happens on connections below about 1 MB/s. A file that makes no progress for three minutes on either route is tried again later. `--max-download-rate` holds on average: `hf_xet` can fetch up to about 64 MB ahead of it.
 
 Run `pf work --drain --name box-1` in another terminal to stop a local worker after its current job. Omit `--name` for the unnamed worker. Both commands must share the checkpoint directory. A claim already in flight can finish, and the worker retries a saved lease before exiting. An idle worker exits without asking for another job. A restart ignores earlier drain requests. Use Ctrl-C to interrupt immediately.
 
@@ -129,10 +134,18 @@ With `--once`, errors that normally trigger `retrying` end the run as `failed`. 
 - Kept models take at most a quarter of `--budget`. Models that fit in what is left come first. When none is queued, or there is no room, it builds and submits bigger ones without keeping them: their files are never written to disk.
 - Nothing that was downloaded is deleted to make room for a build. New downloads leave the rest of the share free, until no model was kept for two hours.
 - A build is never interrupted for a plan check, so new downloads wait until it is finished. Seeding goes on. `--max-size GiB` limits how big a model it takes (default: the server's 500 GiB cap, 0 for any size).
-- `pf seed --budget 0 --build` only builds and submits: it downloads nothing, keeps nothing it builds, and goes on seeding the files already in the directory.
-- `--hashing-threads N` (or `PF_HASHING_THREADS`) and `--connections N` apply to these builds. The defaults are one file at a time and 4 HTTP connections per file. Connections can be 1 to 8. A single large file still uses one hashing thread.
+- `pf seed --build` without a budget only builds and submits: it downloads nothing, keeps nothing it builds, and goes on seeding the files already in the directory. `--budget 0 --build` is the same.
+- To add a build-only worker on the same computer, run `pf seed --build` again. When the default directory is in use, the worker takes the first free name from `builder-2` up, with its own small folder beside the default one, such as `fleet-builder-2`. After a restart, it continues the job that a killed worker left under that name.
+- `--name b` picks the name yourself. The folder is then `fleet-b`, and the same name cannot run twice.
+- Start a node with a budget before the build-only workers: the first one to start takes the default directory.
+- A second node with a budget needs its own `--dir PATH`, because it uses that much more disk space.
+- `--hashing-threads N` (or `PF_HASHING_THREADS`) and `--connections N` apply to these builds. The defaults are one file at a time and 4 connections to Xet. Connections can be 1 to 8; the plain download link always uses one. A single large file still uses one hashing thread.
 - Without `--build` nothing is built, and models built earlier stay and are seeded.
 - The startup line names the worker. `pf work --drain --name NAME` stops its builds and leaves the seeding running.
+
+## What Smart Seeding is doing
+
+In a terminal, `pf seed --budget` keeps three rows at the bottom: `seeding` says what others can get from you, `up` how fast bytes leave and how many leechers take them right now, `down` how fast you download, or when pf looks for new files again. The models being pulled are named below them. Without a terminal it prints one line every 10 minutes on stderr. When it stops, it says how long it ran, how much it sent and to how many leechers. Two leechers behind one address count as one. `PF_QUIET=1` turns this off. With `--build` you get the plain lines; with `--client qbittorrent`, qBittorrent shows its transfers itself.
 
 ## Live Smart Seeding statistics
 
@@ -212,6 +225,8 @@ These settings also apply in Hugging Face hook mode, where no CLI flags are pars
 ## Development
 
 ```sh
+uv run pytest  # all tests, in parallel
+uv run python -m unittest tests.work.test_seed  # one module, class or test
 uv run --group dev ruff check
 ```
 

@@ -57,7 +57,7 @@ the admin API (`/__mokksy/*`). Matching, SSE/NDJSON streaming, delays and the re
 | [`mokksy-server`](jvm/mokksy-server/)           | Jar with the native server for Linux, macOS and Windows, and a Java launcher   |
 | [`mokksy-client`](jvm/mokksy-client/)                | Java client: starts or connects to a server, registers stubs                   |
 | [`mokksy-client-kotlin`](jvm/mokksy-client-kotlin/)        | Kotlin Multiplatform client and DSL (JVM, macOS arm64)                         |
-| [`typescript/mokksy`](typescript/mokksy/)       | Zero-dependency TypeScript server launcher and client (Node 24+)            |
+| [`typescript/mokksy`](typescript/mokksy/)       | Zero-dependency TypeScript server launcher and client (Node 22.18+)         |
 | [`typescript/examples`](typescript/examples/)   | Examples with the official SDKs, run as conformance tests                      |
 | [`python`](python/)                             | Python client with a pytest plugin; the wheel bundles the server (Python 3.13+) |
 
@@ -190,6 +190,15 @@ mokksy --host 0.0.0.0 --port 4242
 java -jar mokksy-server.jar --host 0.0.0.0 --port 4242
 ```
 
+Or run the [`mokksy/mokksy`](https://hub.docker.com/r/mokksy/mokksy) Docker image (Linux amd64 and arm64). Arguments
+after the image name go to the server, except `--host`: the image always listens on `0.0.0.0`. `--init` makes Ctrl-C
+work:
+
+```shell
+docker run --rm --init -p 127.0.0.1:4242:4242 mokksy/mokksy:<version>
+docker run --rm --init -p 127.0.0.1:4242:4242 -v "$PWD/stubs.yaml:/stubs.yaml:ro" mokksy/mokksy:<version> --config /stubs.yaml
+```
+
 Then connect to it instead of starting one:
 
 ```java
@@ -231,6 +240,9 @@ try (var scope = mokksy.scope()) {
     var health = scope.stub(HttpStub.Method.GET, "/health").reply("ok");
     // Run the application against scope.baseUrl().
     assertThat(health.matchCount()).isEqualTo(1);
+    scope.stub(HttpStub.Method.POST, "/items")
+        .replyHeader("Location", "/items/42")
+        .replyJson(201, "{\"id\":42}");
 }
 ```
 
@@ -461,7 +473,7 @@ Rust and client targets:
 | `make integration-test` | Builds the binary, then runs the Java/Kotlin (JUnit) and TypeScript client tests      |
 
 The client tests start the real `mokksy` binary and drive it with the official OpenAI and Anthropic SDKs.
-Requires a Rust toolchain (`cargo`), JDK 17+ and Node 24+.
+Requires a Rust toolchain (`cargo`), JDK 17+ and Node 22.18+.
 `make ci` (what CI runs) also needs `cargo-deny` and `cargo-llvm-cov`; `make rust-tools` installs them (`rustup component add llvm-tools-preview`, then
 `cargo install cargo-deny cargo-llvm-cov --locked`). `make ci` stops early if either is missing.
 

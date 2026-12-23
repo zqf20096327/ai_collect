@@ -37,6 +37,7 @@
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#speculative-decoding">Speculative &amp; MTP</a> ·
   <a href="#qwen4-moe">Qwen4 MoE</a> ·
+  <a href="#variants">Model Variants</a> ·
   <a href="#diffusion">Diffusion &amp; ComfyUI</a> ·
   <a href="#vulkan-engine">Vulkan &amp; Metal</a> ·
   <a href="#mistralrs">mistral.rs</a> ·
@@ -339,6 +340,35 @@ Full placement & prefill benchmarks: [docs/model-benchmarks.md#qwen4-35b-a3b-rou
 
 ---
 
+<a id="variants"></a>
+
+## 🧬 Model Variants (`--base`, `--variant`)
+
+An edited copy of a model (abliteration and other low-rank edits) costs almost nothing on disk and a fraction of the model in VRAM. Both are **bit-exact**: the delta restores the derived `.safetensors` byte for byte.
+
+```bash
+# On disk: only the difference from the base model
+amafloat compress --base base/model.safetensors derived/model.safetensors derived.amaf
+amafloat decompress derived.amaf restored.safetensors --base base/model.safetensors
+
+# In VRAM: serve both, the request's "model" picks one
+amafloat-serve --model base --hz --variant heretic=derived.amaf
+```
+
+| LFM3-1.7B + LFM3-1.7B-heretic | Without variants | With variants |
+| :--- | ---: | ---: |
+| Second model on disk | `3.458 GB` | **`17.2 MB`** |
+| Weights of both in VRAM (`--hz`) | `4500 MiB` (does not fit 4 GB) | **`2805 MiB`** |
+| Decode, RTX 3050 | `58.5 tok/s` | `58.2 tok/s` |
+
+- **Disk:** tensors equal to the base's are references; an edited matrix is stored as a rank-1 factor pair plus the exact correction per weight. 242 of the 286 tensors are identical here, 44 are deltas; encoding takes 13 s.
+- **VRAM:** identical tensors are loaded once; only the edited matrices get their own compressed copy. The kernels are unchanged, and the variant's output equals the derived model's own run.
+
+> [!NOTE]
+> A delta pays off when the edit is low-rank. An ordinary fine-tune changes every weight independently, so `compress --base` then stores those tensors as usual. `--variant` is for LFM3 on the CUDA megakernel, without `--kvz`, `--spec`, `--parallel` or `--gpus`.
+
+---
+
 <a id="diffusion"></a>
 
 ## 🎨 Diffusion Models: `diffusers` & ComfyUI
@@ -362,6 +392,12 @@ amafloat.set_budget(pipe.transformer) # optional: fill free VRAM with resident B
 ```
 
 Full `diffusers` API, `save`/`load`, ComfyUI nodes, and speed-vs-budget curves: [docs/diffusion.md](docs/diffusion.md) & [comfyui/README.md](comfyui/README.md).
+
+### Community checkpoints for ComfyUI
+
+[GavChap](https://github.com/GavChap) converted OpenMOSS-Team’s [MOSS Image Base](https://huggingface.co/anyMODE/MOSS-Image-AmaFloat/blob/main/moss_image_base_bf16.amaf.safetensors) and [MOSS Image SFT](https://huggingface.co/anyMODE/MOSS-Image-AmaFloat/blob/main/moss_image_sft_bf16.amaf.safetensors) to AmaFloat. Each checkpoint is 7.00 GB, down from 10.16 GB (31.18% smaller).
+
+In GavChap’s tests, SFT produced pixel-identical images to the BF16 reference with and without LoRAs. See the [model card](https://huggingface.co/anyMODE/MOSS-Image-AmaFloat) for setup instructions and verification details.
 
 ---
 
@@ -522,7 +558,7 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 - [ ] Vulkan: cooperative-matrix GEMM & prefill attention kernel; run and tune on AMD (Strix Halo)
 - [ ] Vulkan / Metal backends in `mistral.rs`
 - [ ] Support for the basalt / strata engines
-- [ ] Diffusion: FLUX.1 / Wan 14B / SD3.5 benchmarks & LoRA support on compressed layers
+- [ ] Diffusion: FLUX.1 / Wan 14B / SD3.5 benchmarks
 - [ ] FP16 (`F16`) weight inference support (~15–17% lossless reduction over raw storage)
 - [ ] Compressed N-gram tables beyond Qwen4's block-wise `.amaf` reads: fast O(1) entry lookup for general workloads
 - [ ] UQFF serialization (`serialize_uqff` / `deserialize_uqff`) & fused QKV / Gate+Up group kernels in `mistral.rs`

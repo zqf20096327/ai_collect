@@ -285,7 +285,25 @@ args = ["-y", "@iris-eval/mcp-server"]
 
 #### Gemini CLI
 
-Add the `mcpServers` JSON config above to `~/.gemini/settings.json`. Gemini CLI connects to MCP servers only in folders it trusts: if `gemini mcp list` shows `iris-eval` as Disabled, run `/permissions` in that folder.
+Add to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "iris-eval": {
+      "command": "npx",
+      "args": ["-y", "@iris-eval/mcp-server"],
+      "timeout": 600000
+    }
+  }
+}
+```
+
+`timeout` is the wait in milliseconds a Gemini CLI session gives a server by default. `gemini mcp list` waits 5 seconds for a server whose entry sets none, and on a slower machine it can show `iris-eval` as Disconnected while the server is still starting. `npx -y @iris-eval/mcp-server install gemini` writes the entry with it.
+
+Gemini CLI connects to MCP servers only in folders it trusts: if `gemini mcp list` shows `iris-eval` as Disabled, run `/permissions` in that folder.
+
+On native Windows, start it through `cmd /c`: `"command": "cmd", "args": ["/c", "npx", "-y", "@iris-eval/mcp-server"]`. Gemini CLI 0.74 shows a plain `npx` entry as Disconnected there, and `npx -y @iris-eval/mcp-server install gemini` writes the `cmd /c` form for you.
 
 #### Anything else that speaks MCP
 
@@ -332,7 +350,7 @@ Where this is going next: [the capability map](https://iris-eval.com/capabilitie
 
 ### Measured, not claimed
 
-Every built-in rule has a published precision, recall and F1 with 95% confidence intervals, measured on a labelled corpus that lives in this repository (`proof/corpus/`) and regenerates with one command — `npm run proof` — offline, with no key and no model in the loop. Those numbers are two different kinds, and the page never adds them together: some rules are measured against labels a model gave by reading the failure itself, which measures detection; the rest are checked against their own documented definition, applied independently, which shows the code implements its formula and says nothing about whether the formula catches the failure. `proof/RESULTS.md` and the proof page mark each rule. CI re-runs the measurement on every pull request and fails if the committed numbers differ from what the code produces, so a rule cannot change without its numbers changing with it. The numbers are on [iris-eval.com/proof](https://iris-eval.com/proof) and in [`proof/RESULTS.md`](https://github.com/iris-eval/mcp-server/blob/main/proof/RESULTS.md); how the corpus was made, what it is not, and how to read an interval are in [docs/proof.md](https://github.com/iris-eval/mcp-server/blob/main/docs/proof.md). The corpus is synthetic and model-labelled — a human blind label is pending, and the page says so; `node proof/blind-sample.mjs` draws the reproducible sample that will settle it.
+Every built-in rule has a published precision, recall and F1 with 95% confidence intervals, measured on a labelled corpus that lives in this repository (`proof/corpus/`) and regenerates with one command, `npm run proof`, offline, with no key and no model in the loop. Those numbers are two different kinds, and the page never adds them together: some rules are measured against labels a model gave by reading the failure itself, which measures detection; the rest are checked against their own documented definition, applied independently, which shows the code implements its formula and says nothing about whether the formula catches the failure. `proof/RESULTS.md` and the proof page mark each rule. CI re-runs the measurement on every pull request and fails if the committed numbers differ from what the code produces, so a rule cannot change without its numbers changing with it. The numbers are on [iris-eval.com/proof](https://iris-eval.com/proof) and in [`proof/RESULTS.md`](https://github.com/iris-eval/mcp-server/blob/main/proof/RESULTS.md); how the corpus was made, what it is not, and how to read an interval are in [docs/proof.md](https://github.com/iris-eval/mcp-server/blob/main/docs/proof.md). The corpus is synthetic and model-labelled, with no human label yet, and the page says so; `node proof/blind-sample.mjs` draws the reproducible sample a blind human label would read.
 
 ## MCP Tools
 

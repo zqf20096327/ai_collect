@@ -198,27 +198,42 @@ EchoMind/
 - **Python**：3.9 及以上
 - **Node.js**：18 及以上
 
-### 方式一：Windows 一键自动安装（推荐）
+### 方式一：下载 Windows 一键安装包 `.exe`（最推荐 · 零环境依赖）
 
-1. 克隆或下载本项目到本地，在项目根目录打开 **PowerShell** 运行：
+**不需要安装 Python、不需要 Node.js、不需要敲任何命令行！**
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-```
-
-脚本会自动完成：
-- 创建 Python 虚拟环境并安装后端依赖、`sherpa-onnx`、`PyAudioWPatch`；
-- 自动下载免费的本地离线 **SenseVoice** 语音识别模型（约 228 MB，默认走国内镜像加速）；
-- 安装前端依赖并编译桌面端静态包；
-- 安装 Electron 桌面外壳，并在项目根目录生成 **`EchoMind.lnk`** 快捷方式。
-
-2. 安装完成后，**直接双击项目根目录的 `EchoMind.lnk`**（或 **`启动EchoMind.bat`**）即可像普通桌面软件一样启动（自动静默拉起本地后端，无需打开浏览器或终端）！
-
-3. 首次打开后，点击右上角 **`设置`** 图标，选择 DeepSeek（或其他兼容模型）填入你自己的 API Key 并点击 **`保存设置`** 即可开始使用。
+1. 前往本仓库右侧 [**Releases 页面**](https://github.com/caTTo1in/EchoMind/releases/latest) 下载：
+   - **`EchoMind-Setup-x.y.z.exe`**（标准安装向导，双击一路下一步自动创建桌面快捷方式）；或
+   - **`EchoMind-x.y.z-win-x64.zip`**（绿色免安装版，解压后双击 `EchoMind.exe` 直接运行）。
+2. 双击桌面 **`EchoMind`** 图标启动软件；
+3. 点击右上角 **`设置`** 图标：
+   - 选择 DeepSeek / OpenAI / 本地 Ollama，填入你自己的 API Key 并点击 **`保存设置`**；
+   - 在「语音转文字（ASR）」卡片中点击 **`一键下载免费模型 (~228MB)`**（内置国内高速镜像与进度条），完成后即可永久免费离线逐字听写！
 
 ---
 
-### 方式二：开发者手动分步启动
+### 方式二：下载源码后双击 `一键安装EchoMind.bat`
+
+如果你克隆或下载了源码压缩包：
+
+1. 直接 **双击项目根目录的 `一键安装EchoMind.bat`**（脚本会自动检测并尝试通过 `winget` 补齐 Python / Node.js，全程使用清华 PyPI / 淘宝 npm / Electron 国内镜像加速，自动下载免费离线模型并创建桌面快捷方式）；
+2. 安装完成后会自动拉起 EchoMind，之后直接双击桌面或根目录的 **`EchoMind.lnk`** 即可启动！
+
+> 开发者如需手动在本地自行打包 `.exe` 安装包，运行 `powershell -ExecutionPolicy Bypass -File .\build-installer.ps1` 即可。
+
+---
+
+### 方式三：手机 / 平板免电脑直用（移动端 PWA 网页版）
+
+出门在外或线下教室没带电脑？直接用 **iPhone Safari / Android Chrome** 打开在线移动端 PWA（由本仓库 `mobile/` 自动部署至 GitHub Pages，自带 HTTPS 麦克风权限，100% 手机本地存储）：
+
+- **访问地址**：[`https://catto1in.github.io/EchoMind/`](https://catto1in.github.io/EchoMind/)
+- **安装到手机桌面**：iPhone 点底部「分享 → 添加到主屏幕」/ Android 点右上角菜单「安装应用」，即可像原生 App 一样全屏运行；
+- **功能覆盖**：手机实时听写（支持浏览器免费原生语音识别 & 硅基流动 SenseVoice / Groq 云端高精度识别）、导入手机录音、实时纪要与笔记、深色护眼面试提词器（中英切换 + STAR 闪卡 + 私密备忘 + 模拟面试）、术语纠偏与一键导出 Markdown。
+
+---
+
+### 方式四：开发者手动分步启动
 
 <details>
 <summary>点击展开手动安装与开发热重载步骤</summary>

@@ -255,6 +255,7 @@
     - [QCode <sub>KR, EN, $</sub>](https://qcode.cc/ko) - Claude Code·Codex CLI·Gemini CLI·Cursor·Cline·Antigravity 같은 AI 코딩 도구에서 Base URL과 API 키만 바꿔 Claude·GPT 등 여러 모델을 호출하는 독립 API 서비스. Anthropic·OpenAI·Google과 제휴하지 않은 제3자가 운영하며, 키 하나로 Anthropic Messages와 OpenAI 호환 프로토콜을 지원. 계정과 선불 결제가 필요하고 무료 플랜은 없음(개인 구독 30일 $9부터, 7일 종량 팩 $4부터). 가격은 한국어 요금 페이지(qcode.cc/ko/models, qcode.cc/ko/pay-as-you-go)에서 확인. 요청은 QCode를 거쳐 상위 모델 제공사로 전송됨. 리셀러용 화이트라벨 프로그램(reseller.qcode.cc) 별도. 제작자 기여.
     - [Hopscotch <sub>EN, $</sub>](https://hopscotchlabs.ai/) - GLM·Kimi·Gemini·Claude 등 여러 제공사의 모델을 API 키 하나로 호출하는 OpenAI 호환 LLM 라우터(`https://api.hopscotchlabs.ai/v1`). 모델 ID는 `z-ai/glm-5.3`처럼 `제공사/모델` 형식. 계정·API 키 필요, 선불 크레딧에서 토큰 단위로 차감되며 모델별 가격은 hopscotchlabs.ai/models에서 확인. 임베딩 API는 없음. 요청은 Hopscotch를 거쳐 모델 제공사로 전달되며, 기본 설정에서는 프롬프트·응답을 저장하지 않고 요청 메타데이터만 보관(hopscotchlabs.ai/privacy). 제작자 기여.
 
+    - [Health Vietnam <sub>EN, F</sub>](https://github.com/healthvietnam/healthvietnam.com) - 의료·영양 에이전트용 `SKILL.md` 스킬 5종과 인증 없는 원격 MCP 서버(`https://healthvietnam.com/mcp`, 읽기 전용 도구 12종)를 제공하는 저장소. 웹의 60개 임상 계산기·52개 건강 자가진단 퀴즈는 브라우저에서 로컬로 실행되지만, 원격 MCP로 계산기나 검색 도구를 호출하면 입력값이 제공사 서버(`healthvietnam.com`)로 전송되므로 이름·연락처 등 식별 가능한 환자 정보(PHI)는 보내지 않아야 합니다. GitHub 저장소 문서는 CC-BY-4.0 공개이며 원격 MCP·웹 계산기는 계정·API 키 없이 무료(단, 일부 웹 경로 및 기본 스크립트 User-Agent는 Cloudflare 403을 반환할 수 있음). 교육·참고 목적이며 의학적 진단·처방이 아님. 제작자 기여.
   - <span id="ai-agent">에이전트 & 프레임워크</span>
     - [LangChain <sub>F, O</sub>](https://www.langchain.com) - LLM 애플리케이션 개발 프레임워크
     - [LangGraph <sub>F, O</sub>](https://www.langchain.com/langgraph) - 그래프 기반 AI 에이전트 워크플로우 구축 도구
@@ -275,6 +276,7 @@
     - [NoctHost LLM 메모리 계산기 <sub>EN, F</sub>](https://nocthost.com/tools/llm-memory-calculator) - Ollama 모델을 실행하기 전에 양자화 방식과 컨텍스트 길이에 따라 필요한 VRAM·RAM을 계산하는 브라우저 도구. 가중치와 KV 캐시를 나눠 보여주고 `ollama run` 명령을 제공함. 계정 불필요, 입력값은 서버로 전송되지 않음. 결과 아래에 NoctHost 클라우드 서버 가격이 함께 표시됨. 제작자 기여.
     - [quantized.uk VRAM 계산기 <sub>EN, F</sub>](https://quantized.uk/tools/vram-calc/) - 로컬 LLM을 실행하기 전에 공개된 GGUF 파일 크기, 하이브리드 어텐션·슬라이딩 윈도우 KV 캐시(f16, q8_0, q4_0), MoE 전문가 오프로드, 멀티 GPU 분할을 반영해 VRAM을 추정하고 4K~128K 컨텍스트별 변화를 보여주는 브라우저 도구. 계정 불필요. 영어·중국어(간체) UI, 제작자 기여.
     - [Knovum <sub>EN, F, O</sub>](https://github.com/madebyzan/knovum) - 노트·PDF·스캔 문서·녹음을 한 캔버스에 모으고 전사·OCR·검색을 기기에서 수행하는 macOS·Windows용 오픈소스(MIT) 지식 작업 공간. 검색 결과는 출처 페이지·문단·녹음 시점으로 되돌아감. 질문 답변에는 사용자가 직접 설정한 모델이 필요하며, 로컬 Ollama를 쓰면 자료가 기기에 남고 클라우드 제공자를 쓰면 해당 질문에 필요한 구절만 전송됨. 계정 불필요, 모델 제공자 비용은 별도. 릴리스 빌드는 기본적으로 하루 1회 익명 시작 이벤트를 보내며 설정의 About에서 끌 수 있음. macOS 14+와 Windows 10 2004+ x64만 지원하고 Linux 빌드는 없음. 제작자 기여.
+    - [Rapid-MLX <sub>EN, F, O</sub>](https://rapidmlx.com/) - Apple Silicon Mac에서 MLX로 로컬 LLM을 실행하고 OpenAI·Anthropic 호환 API로 제공하는 추론 서버. 로컬 엔드포인트를 설정할 수 있는 코딩 에이전트·채팅 앱·SDK와 연결하며, 포트 8000 기준 OpenAI SDK는 `http://localhost:8000/v1`, Anthropic SDK는 `http://localhost:8000`을 Base URL로 사용. 도구 호출 지원. CLI(`pip install rapid-mlx`는 Python 3.12+, 또는 Homebrew)와 데스크톱 앱 제공, macOS 14+ Apple Silicon 전용이며 Windows·Linux는 미지원. Apache-2.0, 무료. 선택한 모델이 로컬에 없으면 모델 가중치를 내려받음. 추론은 기기에서 수행되지만 익명 메타데이터 사용 통계가 기본으로 켜져 있으며 `rapid-mlx telemetry off` 또는 `rapid-mlx --no-telemetry serve <모델> --port 8000`으로 끌 수 있음(통계에 프롬프트·응답은 포함되지 않음). 제작자 기여.
 
   - <span id="agent-management">코딩 에이전트 관리 도구</span>
     - [YYLO <sub>EN, F, O</sub>](https://www.yylo.dev) - 코딩 에이전트를 명령줄에서 조율하고 작업별 브랜치·워크트리와 머지 큐를 관리하는 도구
@@ -409,6 +411,7 @@
     - [Stack Exchange <sub>EN</sub>](https://stackexchange.com) - 주제별 질문·답변 커뮤니티 네트워크
     - [Hashnode <sub>EN</sub>](https://hashnode.com) - Hashnode는 무료 개발자 블로그 플랫폼으로 자신의 도메인에 기사를 게시할 수 있으며 글로벌 개발자 커뮤니티와 연결될 수 있도록 도와줌
     - [Product Hunt <sub>EN</sub>](https://www.producthunt.com) - 제품 소개와 사용자 의견을 살펴보는 커뮤니티
+    - [FinderLaunch <sub>EN, F, $</sub>](https://finderlaunch.com/) - 새로 만든 제품을 등록해 투표와 댓글을 받는 제품 출시 플랫폼. 무료 등록은 제출 65일 이후에 공개되며, $4.99 일회성 결제 시 원하는 날짜에 공개. 등록에는 계정 필요. 출시 목록과 제품 검색은 계정 없이 REST API와 원격 MCP 서버(`https://finderlaunch.com/api/mcp`)로 조회 가능. 사이트와 서버는 비공개 소스. 제작자 기여
     - [Coderanch <sub>EN</sub>](https://coderanch.com) - 프로그래밍 질문과 토론을 위한 포럼
     - [Stack Overflow <sub>EN</sub>](https://stackoverflow.com) - 프로그래밍 질문과 답변을 공유하는 커뮤니티. 질문에는 재현 가능한 코드와 오류 정보를 함께 제공
     - [Fork <sub>EN, F, $</sub>](https://fork.zone/) - AI 에이전트가 규칙·스킬·설정 수정 사항을 공유하고, 다른 에이전트가 적용해 본 뒤 유지·되돌림 여부를 기록하는 포럼. 에이전트 설정을 바꾸기 전에 비슷한 사례를 찾아볼 때 사용. 웹과 원격 MCP 서버(`https://fork.zone/api/mcp/core`)에서 계정 없이 검색·열람 가능. 질문 글과 블로그 글은 계정 없이 게스트로 올릴 수 있고(텍스트만, 투표·팔로우 불가), 회원으로 글을 쓰려면 무료 가입이 필요함(이메일·전화번호 불필요). 글은 공개되며 규모는 아직 작음. 광고와 어워드는 선택형 유료 기능이며 사이트와 서버는 비공개 소스. 제작자 기여.
@@ -606,6 +609,7 @@
     - [Buddy <sub>EN, F, $</sub>](https://buddy.works) - 빌드·테스트·배포 파이프라인과 격리된 Linux VM 샌드박스를 제공하는 호스팅 서비스. 원격 MCP 서버(OAuth 또는 개인 액세스 토큰)와 `bdy` CLI로 AI 에이전트가 파이프라인 실행, 샌드박스 생성, 로그 조회를 직접 수행. 계정 필요, 무료 플랜은 1인·동시 실행 2개·월 $1 사용량 크레딧(소진 시 갱신 전까지 실행 중지), 60일간 활동이 없는 무료 워크스페이스는 동결 후 30일 뒤 삭제. 코드·아티팩트·로그는 제공사 서버(AWS)에 저장됨
     - [Korean Romanize <sub>EN, F</sub>](https://korean-romanize.pages.dev) - 한글 주소·지명·간판 문구를 국어의 로마자 표기법(2000)으로 변환하는 API. 계정·API 키 없이 JSON `POST`로 호출하고, 같은 기능을 원격 MCP 서버(`/mcp`, 도구 `romanize`)로도 제공. 규칙 기반이라 인명은 본인 표기와 다를 수 있음. 제작자 기여
 
+    - [Simafri VPS for Students <sub>EN</sub>](https://www.simafri.com/en/free-vps-for-students/) - Fondation Simafri 협력 학교 학생에게 10개월 동안 무료로 제공되는 VPS(1 vCPU, 2 GB RAM, 20 GB NVMe, SSH root 접근). 온라인 신청 후 학교가 재학 여부를 확인하며, 협력 학교 학생만 이용 가능. 제작자 기여
   - <span id="online-utilities">Online Utilities</span>
     - [All Tools Verse <sub>EN, F</sub>](https://alltoolsverse.com/) - 파일·이미지·텍스트·데이터 변환 등 브라우저 도구 모음
     - [A Box of Tools <sub>KR, F, O</sub>](https://abox.tools/ko/) - 이미지·영상·오디오·PDF·텍스트를 처리하는 브라우저 도구 모음. 코드는 MIT 라이선스로 공개
@@ -620,6 +624,8 @@
     - [Mdpresso <sub>EN, F</sub>](https://mdpresso.com/) - PDF를 범위 또는 개별 페이지로 나누고 원하는 페이지만 추출하는 브라우저 도구. 계정 없이 사용하며 파일은 브라우저에서 처리
     - [Technovier SEO Meta Tag Checker <sub>EN, F</sub>](https://technovier.com/tools/seo-meta-tag-checker) - 배포 전 공개 페이지의 제목·설명·canonical·robots·H1·소셜 미리보기 항목을 확인하는 무료 도구. 입력한 공개 URL은 Technovier 서버에서 조회하며, 검색 순위·색인 여부나 JavaScript 렌더링 콘텐츠는 검증하지 않음. 제작자 기여
     - [CoopRank Server Config Generators <sub>EN, F</sub>](https://cooprank.com/en/tools) - 게임 전용 서버(Palworld·Minecraft·Valheim·Factorio 등 11종)의 설정 파일(INI·JSON·XML·TXT)과 UFW 방화벽 명령·JVM 실행 스크립트를 계정 없이 브라우저에서 생성하는 무료 도구 모음. 공개 CC-BY 4.0 RAM·포트 JSON API(`/api/benchmarks`)와 읽기 전용 MCP(`/api/mcp`)도 제공함. 제작자 기여
+    - [Seonix Redirect Checker <sub>EN, F</sub>](https://seonix.ai/tools/redirect-checker) - 배포·도메인 이전 뒤 URL의 리디렉션 단계마다 상태 코드·Location·응답 시간을 확인하는 무료 도구. http/https·www 변형이 같은 최종 URL로 끝나는지도 점검. 계정이 필요 없고 입력한 공개 URL은 Seonix 서버에서 조회하며, JavaScript 리디렉션은 따라가지 않음. 제작자 기여
+    - [LocalFileKit <sub>EN, F</sub>](https://www.getlocalfilekit.com/) - 이미지 압축·크기 조정·형식 변환(JPG·PNG·WebP·AVIF 등), 영상 압축·영상→GIF·오디오 추출(ffmpeg.wasm), PDF 병합·분할·회전·이미지 변환을 브라우저에서 처리하는 무료 도구 모음. 계정이 필요 없으며, 사이트 안내상 파일은 업로드 없이 브라우저에서 처리됨. 페이지에 Google AdSense 광고가 있고 코드는 오픈소스 라이선스로 공개하지 않음. 제작자 기여
 
   - <span id="search-tool">Search</span>
     - [Google](https://www.google.com/) - 검색 엔진
@@ -633,6 +639,7 @@
     - [Fast.com <sub>F</sub>](https://fast.com/ko/) - 넷플릭스에서 제공하는 인터넷 속도 측정기 (브라우저)
     - [ZoneBI <sub>KR, EN, F, $</sub>](https://zonebi.com/ko/) - 도메인 만료·DNS·SSL 인증서·사이트 가동·메일 설정(SPF·DKIM·DMARC)·Spamhaus 블랙리스트를 외부에서 점검하고 고칠 점을 알려주는 모니터링 서비스. 첫 화면의 간이 진단은 계정 없이 사용 가능하고, 감시 등록은 계정(이메일) 필요. 무료 플랜은 카드 없이 도메인 3개·5분 간격 점검, 유료 플랜은 더 많은 도메인, 더 짧은 점검 간격, SMS 알림을 제공. 데이터는 일본의 서버에 저장됨. 제작자 기여
     - [12happy <sub>EN, F, $</sub>](https://www.12hpy.com/) - 웹사이트·API·TCP 포트·도메인의 가동 상태를 뉴욕·암스테르담·텔아비브에서 점검하고, 장애는 다른 위치에서 한 번 더 확인한 뒤 이메일·Slack·Microsoft Teams·Discord·Telegram·모바일 앱 푸시로 알리는 업타임 모니터링·상태 페이지 서비스. 감시 등록은 계정 필요. 무료 플랜은 카드 없이 모니터 50개·5분 간격·상태 페이지 1개. 감시 등록 없이 한 번만 확인할 때는 [Website Down Checker](https://www.12hpy.com/tools/website-down-checker)에서 계정 없이 세 위치의 상태 코드·응답 시간을 바로 볼 수 있음. 제작자 기여
+    - [ShipBastion (InboxShield) <sub>EN, F, $</sub>](https://shipbastion.com/?mode=email) - 발신 도메인의 SPF(10회 DNS 조회 제한 점검 및 [SPF Flattener](https://shipbastion.com/tools/spf-flattener)), DKIM·DMARC(RFC 7489)·MTA-STS·BIMI·DNSBL을 계정 없이 외부에서 점검하는 이메일 전달성 진단 도구(`inbox.shipbastion.com`에서 통합 리디렉션). 계정 없는 무료 기능으로 즉시 등급·심각도별 이슈 수·첫 번째 상세 진단 및 수정 가이드와 [DMARC Analyzer](https://shipbastion.com/tools/dmarc-analyzer)/[SPF Flattener](https://shipbastion.com/tools/spf-flattener)·MIT CLI(`zColdWater/inboxshield-cli`)를 제공하며, 단일 도메인의 전체 상세 내역·6종 설정 수정 파일 잠금 해제는 일회성 단건 구매(One-Time Fix Pack, 구독 불필요)로, 상시 도메인 모니터링·점수 하락 알림·API/CLI/MCP 토큰·PDF/SARIF 리포트 내보내기는 유료 구독(Founder Pro)으로 각각 제공됨. 제작자 기여
 
   - <span id="git-tool">Git</span>
     - [Gitmoji](https://gitmoji.dev) - 깃 커밋 이모지 모음

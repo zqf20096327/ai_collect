@@ -8,8 +8,8 @@
 
 <br />
 
-[![Build](https://img.shields.io/github/actions/workflow/status/regularentropy/hakata/build-self-contained.yml?style=flat-square&label=build&labelColor=18181B)](https://github.com/regularentropy/hakata/actions/workflows/build-self-contained.yml)
-[![Release](https://img.shields.io/github/v/release/regularentropy/hakata?style=flat-square&label=release&color=F5C518&labelColor=18181B)](https://github.com/regularentropy/hakata/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/hakata-project/hakata/build-self-contained.yml?style=flat-square&label=build&labelColor=18181B)](https://github.com/hakata-project/hakata/actions/workflows/build-self-contained.yml)
+[![Release](https://img.shields.io/github/v/release/hakata-project/hakata?style=flat-square&label=release&color=F5C518&labelColor=18181B)](https://github.com/hakata-project/hakata/releases)
 [![.NET 10](https://img.shields.io/badge/.NET-10-F5C518?style=flat-square&labelColor=18181B)](https://dotnet.microsoft.com/)
 [![License: AGPLv3](https://img.shields.io/badge/license-AGPLv3-27272A?style=flat-square&labelColor=18181B)](LICENSE)
 
@@ -43,7 +43,7 @@
 - **Model routing** - a model and reasoning effort per tier, a cross-provider session model switcher in the header, plus formality, style, context, fidelity (`temperature`) and `max_tokens` options.
 - **385 languages** - searchable pickers with favorite stars, *Detect Language* as the source, a swap button.
 - **Auto-detect language routing** - with *Detect Language* as the source, rules map the detected language to a target (exact match or a `*` wildcard), separately for the main window and Quick Translate.
-- **Alternatives & Word Insights** - other phrasings with reasons, plus inline underlined nuance variants across the main workspace and Quick Translate with optional auto-run, configurable limits and explanation language, and smart AI or instant local apply modes.
+- **Alternatives & Word Insights** - other phrasings with reasons, plus inline underlined nuance variants across the main workspace and Quick Translate with optional auto-run, configurable limits, explanation language and an optional model of their own. Hovering an underlined word previews variants in the text, a click inserts exactly what is shown, and the model adjusts the phrase on request.
 - **Back-translation & editing** - back-translate results with version diff highlighting, edit outputs directly and apply one-click variant substitutions.
 - **Glossary** - per-language-pair and case-sensitivity rules to keep domain terms consistent.
 - **Presets** - name a wording setup and recall it with <kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd>.
@@ -65,12 +65,12 @@
 
 ### Windows
 
-1. Download the latest [release](https://github.com/regularentropy/hakata/releases/latest) (`Hakata-win-Setup.exe` for automatic updates, or the portable zip).
+1. Download the latest [release](https://github.com/hakata-project/hakata/releases/latest) (`Hakata-win-Setup.exe` for automatic updates, or the portable zip).
 2. Run `Hakata-win-Setup.exe` (or unzip and run `hakata.exe`). Self-contained: no .NET installation, no admin rights.
 
 ### Linux (AppImage)
 
-1. Download `Hakata.AppImage` from the latest [release](https://github.com/regularentropy/hakata/releases/latest).
+1. Download `Hakata.AppImage` from the latest [release](https://github.com/hakata-project/hakata/releases/latest).
 2. Make it executable and run it (`chmod +x Hakata.AppImage && ./Hakata.AppImage`). Self-contained and self-updating.
 
 #### Wayland (KDE Plasma, GNOME)
@@ -83,7 +83,7 @@ On **GNOME 49 and 50**, open Settings → Quick Translate, press **Install integ
 
 ### macOS
 
-1. Download `Hakata-osx-arm64-Setup.pkg` (Apple Silicon) or `Hakata-osx-x64-Setup.pkg` (Intel) from the latest [release](https://github.com/regularentropy/hakata/releases/latest) — or the matching `-Portable.zip` archive.
+1. Download `Hakata-osx-arm64-Setup.pkg` (Apple Silicon) or `Hakata-osx-x64-Setup.pkg` (Intel) from the latest [release](https://github.com/hakata-project/hakata/releases/latest) — or the matching `-Portable.zip` archive.
 2. Install and run `Hakata`. Self-contained: no .NET installation required. Builds are ad-hoc signed, so you may need to allow the app in System Settings → Privacy & Security on first launch.
 
 ### Beta versions (Hakata Midnight)
@@ -93,7 +93,7 @@ New features come out first as Hakata Midnight. Turn on **Receive Hakata Midnigh
 ### From source
 
 ```bash
-git clone https://github.com/regularentropy/hakata.git
+git clone https://github.com/hakata-project/hakata.git
 cd hakata
 dotnet run --project src/hakata
 ```
@@ -120,6 +120,7 @@ On the first run a three-step onboarding wizard walks you through adding a provi
 - **Local by default.** Settings, history and cached audio live in `%AppData%\hakata\profiles\default\` on Windows, `~/.config/hakata/profiles/default/` on Linux and `~/Library/Application Support/hakata/profiles/default/` on macOS; `HAKATA_HOME` moves them. Besides your provider, Hakata only contacts GitHub: it checks for updates at launch and loads the release notes once after an update. Both are on by default. In Settings → About you can turn off only the notes, or the check and the notes together.
 - **History is encrypted at rest.** On Windows a key bound to your account (DPAPI) unlocks it, and on macOS the key is sealed in Keychain with AES-256-GCM (falling back to owner-only `0600` file permissions if Keychain is locked or unavailable); on Linux the key is a file only your user can read. Settings → Security can wrap it in a password, which is also how you move the folder to another machine.
 - **Keys and cached audio are encrypted the same way.** An audio file is named after a keyed hash of its text, so it reveals nothing about what was said.
+- **Logs stay on your machine.** They are in the `logs` folder of the profile; Settings → About → *Open logs* shows it. `hakata.log` records starts, updates, warnings and errors, with the model and the address of a request that failed, but not the texts you translate; only the first 160 characters of a provider's error message are copied as they came. `requests.log` appears only at the *Maximum* level and holds the requests to models and their answers (no audio), with your texts, unencrypted even in a password-protected profile. API keys are cut out of both. A file past 5 MB is kept once as `.old`. The *Off* level stops both; files already written stay until you delete them.
 - **What it does not protect against:** something already running as you, on an unlocked machine. Full-disk encryption is the tool for that.
 
 ## Profiles
@@ -148,7 +149,7 @@ On macOS, press <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. The one exception is 
 
 If Hakata is useful to you, a star on GitHub helps other people find it.
 
-Issues and pull requests are welcome on [GitHub](https://github.com/regularentropy/hakata). For a translation that went wrong, include the provider, model, language pair and text. Before sending a pull request, run the tests: `dotnet test tests/Hakata.Tests`.
+Issues and pull requests are welcome on [GitHub](https://github.com/hakata-project/hakata). For a translation that went wrong, include the provider, model, language pair and text. Before sending a pull request, run the tests: `dotnet test tests/Hakata.Tests`.
 
 Pull requests require agreeing to the short [Contributor License Agreement](CLA.md): you keep full copyright to your code and public source releases stay under an OSI-approved open-source license, while giving the project flexibility for future refactoring, app store builds, and dual licensing.
 

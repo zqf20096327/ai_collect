@@ -7,11 +7,11 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![GitHub stars](https://img.shields.io/github/stars/Herdeny/awesome-dsh-plugins-2026?style=social)](https://github.com/Herdeny/awesome-dsh-plugins-2026)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last updated: 2026-12-21](https://img.shields.io/badge/last--updated-2026--12--21-brightgreen.svg)
-![Projects: 370](https://img.shields.io/badge/projects-370-orange.svg)
+![Last updated: 2026-12-23](https://img.shields.io/badge/last--updated-2026--12--23-brightgreen.svg)
+![Projects: 372](https://img.shields.io/badge/projects-372-orange.svg)
 
 <!-- catalog-summary:start -->
-收录 **370 个项目**：主目录 339 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
+收录 **372 个项目**：主目录 341 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
 <!-- catalog-summary:end -->
 
 <a id="find-by-need"></a>
@@ -37,12 +37,12 @@
 <!-- recent-additions:start -->
 | 收录日期 | 项目 | 用途 |
 | --- | --- | --- |
+| [2026-12-23](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/6c4bbf00daaf1080bab78d6ff7f931a52b8567e2) | [BullModel/dsh-plugin-bullmodel](https://github.com/BullModel/dsh-plugin-bullmodel) | 接入 BullModel 第三方模型网关并查询公开价格 |
+| [2026-12-23](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/fa790d092e41c18d53d844d8423aeb3e62423148) | [OakcoderX/solopup-memory](https://github.com/OakcoderX/solopup-memory) | 跨会话保留项目约定及原话来源 |
 | [2026-12-21](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/06f1f4b9628518449fe9e26f3c41eaa69711163c) | [TheStreamCode/deepseek-harness-theme-abyssal-whale](https://github.com/TheStreamCode/deepseek-harness-theme-abyssal-whale) | 根据外观设置切换明暗像素鲸主题 |
 | [2026-12-20](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/8f5103413de89f33c0a6e0f2fb9b2223821515fd) | [KyoMio/dsh-zen-remote](https://github.com/KyoMio/dsh-zen-remote) | 远程访问 DSH 会话，支持 Web/PWA 与桌面配对 |
 | [2026-12-20](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/09966c9ef941f3e21daa69f3be79541b4ac06316) | [beacon-ai-labs/dsh-explore](https://github.com/beacon-ai-labs/dsh-explore) | 在 DSH 侧栏试玩互动作品并起草带署名的改编提示词 |
 | [2026-12-15](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/0fc2ea6afc4128639c8e88134fa6eaae9ee52a86) | [Testiphi/dsh-stage-prose](https://github.com/Testiphi/dsh-stage-prose) | 长任务静默时播报进度，完成后折叠 |
-| [2026-12-14](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/089c780845149bfc1ee3ced3274f2c97ef5006f0) | [leliu/dsh-sidechat-plus](https://github.com/leliu/dsh-sidechat-plus) | 引用侧聊消息、追溯分支并跟踪跨会话回信 |
-| [2026-12-13](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/28e20e5d1b68cf17aa69e973f6aada12c7ec04f2) | [joesl3epy-cloud/dsh-hide-time](https://github.com/joesl3epy-cloud/dsh-hide-time) | 隐藏会话侧栏的相对时间，保留标题 |
 <!-- recent-additions:end -->
 
 <a id="contents"></a>
@@ -283,6 +283,7 @@
 - [amlyczz/dsh-agy-link](https://github.com/amlyczz/dsh-agy-link) - Google Antigravity (agy CLI) 模型桥接插件：多账号智能池化、流式对话/思考/工具活动/用量，界面内 Google OAuth 登录 (⭐42) · `插件`
 - [Axiaohungry/dsh-llm-workbuddy](https://github.com/Axiaohungry/dsh-llm-workbuddy) - 在 DSH 中使用 WorkBuddy API 作为 LLM 提供商（当公司只提供 WorkBuddy 积分时的选择） (⭐28) · `插件`
 - [BeforeWave/dsh-with-chatgpt](https://github.com/BeforeWave/dsh-with-chatgpt) - 把 ChatGPT 的推理能力带到本地代码库：直接工作，或把大型任务委派给 DSH (⭐47) · `插件`
+- [BullModel/dsh-plugin-bullmodel](https://github.com/BullModel/dsh-plugin-bullmodel) - 第三方 BullModel 网关 Provider（模型请求经 BullModel 转发，需已有余额的 BullModel API Key）及免 Key 公开比价与配置工具，支持 GitHub 安装 (⭐0) · `插件`
 - [ClapEcho233/dsh-cli-provider](https://github.com/ClapEcho233/dsh-cli-provider) - 把本机已登录的 Codex CLI 与 Claude Code 接入 DSH：复用订阅登录态、无需 API Key，支持模型发现、推理强度设置与工具调用适配 (⭐42) · `插件`
 - [ethan741205/dsh-strata-sync](https://github.com/ethan741205/dsh-strata-sync) - 在 DSH Desktop 中预览并同步 Strata Server 已加载模型的上下文、输出上限和压缩预算，应用前备份设置。需要已配置的 Strata Server (⭐2) · `插件`
 - [feibi-mochi/deepseek-harness-wallet](https://github.com/feibi-mochi/deepseek-harness-wallet) - 余额监控、会话级花费与 Token 追踪 (⭐65) 🛡️QC:58 🟡 · `插件`
@@ -423,6 +424,7 @@
 - [FuRongJun-1999/dsh-memory](https://github.com/FuRongJun-1999/dsh-memory) - 白箱 AGI 架构探索：元认知、持续学习、世界模型、自我改进，零 LLM 白箱管线与可审计信任护栏 (⭐136) · `插件`
 - [mnemon-dev/mnemon](https://github.com/mnemon-dev/mnemon) - LLM 监督的持久记忆：图召回 + 跨会话知识，单二进制，兼容 DSH 与任意 Agent 运行时 (⭐530) 🛡️QC:38 🟠 · `工具`
 - [modusensus/dsh-mneme](https://github.com/modusensus/dsh-mneme) - 持久化、自动整合的记忆插件 (⭐85) 🛡️QC:17 🔴 · `插件`
+- [OakcoderX/solopup-memory](https://github.com/OakcoderX/solopup-memory) - DSH 跨会话项目文字记忆：现行约定、例外及原话来源；默认自动抽取与闲置复核使用宿主模型（可能消耗额度），受限更正自动应用，可关闭 (⭐3) · `插件`
 - [omdsh-dev/dsh-mnemon](https://github.com/omdsh-dev/dsh-mnemon) - 跨 Agent、本地优先的持久记忆插件 (⭐341) 🛡️QC:59 🟡 · `插件`
 - [PerryLink/dsh-memento](https://github.com/PerryLink/dsh-memento) - 有界、分层、审批门控、可审计的跨会话记忆 (⭐97) 🛡️QC:70 🟢 · `插件`
 - [Phant0Meow/dsh-meow-memory](https://github.com/Phant0Meow/dsh-meow-memory) - 跨会话记忆插件：七层 SQLite 记忆库（灵魂/用户/项目/事实/课程/话题/规则）+ BM25 检索 (⭐337) · `插件`
@@ -549,7 +551,7 @@
 ## 评测说明与覆盖率
 
 <!-- qc-summary:start -->
-主目录 339 个项目中，**82 个有历史评分记录（24.2%）**，257 个未标注评分；31 个生态资源不计入此覆盖率。
+主目录 341 个项目中，**82 个有历史评分记录（24.0%）**，259 个未标注评分；31 个生态资源不计入此覆盖率。
 
 - 🟢 70-100: 6
 - 🟡 50-69: 36

@@ -1,16 +1,19 @@
 # make-no-mistakes-twice
 
 [![CI](https://github.com/kartikayverma56/make-no-mistakes-twice/actions/workflows/ci.yml/badge.svg)](https://github.com/kartikayverma56/make-no-mistakes-twice/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/kartikayverma56/make-no-mistakes-twice/blob/main/LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Cursor%20%C2%B7%20Copilot%20%C2%B7%20git-8A2BE2)
 
 **Stop your AI coding agent from repeating the bugs your team already fixed.**
 
-`make-no-mistakes-twice` reads your repo's git history, learns the mistakes that keep coming back,
-and checks every new edit against them, whether it comes from Claude Code, OpenAI Codex, Gemini CLI,
-Cursor, GitHub Copilot or a person. It works without good commit messages, in any language, and costs
-zero tokens while you code unless an edit touches a known mistake.
+![What an AI coding agent sees right after it edits a file where this repo has made the same mistake before](https://raw.githubusercontent.com/kartikayverma56/make-no-mistakes-twice/main/docs/demo.svg)
+
+`make-no-mistakes-twice` (`mnmt`) is a small CLI and Claude Code plugin. It reads your repo's git
+history, learns the mistakes that keep coming back, and checks every new edit against them, whether
+it comes from Claude Code, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot or a person. It works
+without good commit messages, in any language, and costs zero tokens while you code unless an edit
+touches a known mistake.
 
 ```
 pipx install git+https://github.com/kartikayverma56/make-no-mistakes-twice
@@ -18,7 +21,21 @@ mnmt init     # adds hooks to every AI coding tool it finds, plus a git pre-comm
 mnmt learn    # once per repo; commit .mnmt/ and your whole team shares what it learned
 ```
 
-What your AI agent sees right after it edits a risky file (example):
+- `mnmt init` merges into your existing config, keeps a backup, and `mnmt init --uninstall` removes
+  exactly what it added. The hooks make no network calls.
+- `mnmt learn` is the only step that uses a model: it sends compact diffs of about 200 commits to
+  the model you choose (30k to 50k input tokens on the repos measured below, or a local model
+  through Ollama).
+
+Or paste this into your AI coding agent and let it do the setup:
+
+```
+Install https://github.com/kartikayverma56/make-no-mistakes-twice with pipx, run `mnmt init`,
+then run `mnmt learn` in this repo and show me the traps it learned.
+```
+
+<details>
+<summary>The warning in the picture, as text</summary>
 
 ```
 make-no-mistakes-twice (this repo's fix history):
@@ -30,6 +47,21 @@ make-no-mistakes-twice (this repo's fix history):
     LocalDate due = LocalDate.now();
 - Usually changed together with InvoiceService.java: InvoiceResource.java. Check whether they need the same change.
 ```
+
+This is an example. Your repo's traps come from your repo's own history.
+
+</details>
+
+## Sound familiar?
+
+- "We fixed this bug last month and the AI just wrote it again."
+- "Claude Code keeps making the same mistake, even though the rule is in CLAUDE.md."
+- "QA keeps reopening the same kind of ticket."
+- "The agent fixed one endpoint and missed the two others that needed the same change."
+
+A rule written in `CLAUDE.md` or `AGENTS.md` sits in the context on every prompt, and a model can
+skip it. This tool uses hooks: the reminder arrives at the moment the agent edits the file where
+the mistake happened before, and a check runs on the lines it wrote before it finishes.
 
 ## Why
 
@@ -64,6 +96,15 @@ Other ways to install the same thing:
 
 - **npm:** `npx github:kartikayverma56/make-no-mistakes-twice init`
 - **From source:** `git clone` this repo, then `python mnmt/__main__.py init`
+- **[pre-commit](https://pre-commit.com) framework:** add this to `.pre-commit-config.yaml`:
+
+  ```yaml
+  repos:
+    - repo: https://github.com/kartikayverma56/make-no-mistakes-twice
+      rev: v0.2.1
+      hooks:
+        - id: mnmt
+  ```
 - **Claude Code plugin marketplace:**
   `/plugin marketplace add kartikayverma56/make-no-mistakes-twice`, then
   `/plugin install make-no-mistakes-twice@make-no-mistakes-twice`, then
@@ -94,6 +135,9 @@ candidates come from signals in the code itself:
 - lines changed again within 30 days of being written (rework);
 - reverts and review-round commits;
 - fix messages, when they exist.
+
+Commits that only touch kinds of file that no longer exist (a folder that was deleted or moved long
+ago) are skipped: a trap is tied to a kind of file, so that history cannot protect today's code.
 
 A cheap model reads each compact diff and answers in one line: was the old code wrong, which kind of
 mistake it was, and a regex for the bad line when there is one. The kinds are: access/scope, missing
@@ -127,18 +171,43 @@ CLI it finds (`claude`, `codex`, `gemini`). Failing both, it prints the agent-mo
 
 Local models work too: `--provider ollama --model <name>` keeps your code on your machine.
 
-**Cost, once per repo:** about 200 commits are read. That is roughly 85k input tokens of compact
-diffs on a cheap model, plus one call of about 4k tokens to write the traps. `mnmt update` reads only
+**Cost, once per repo:** about 200 commits are read. On the three repos measured below that was
+110 to 190 KB of compact diffs, roughly 30k to 50k input tokens on a cheap model, plus one call of
+about 4k tokens to write the traps. `mnmt update` reads only
 new commits. Agent mode costs more, because every subagent carries its own overhead.
 
 ## Does it work?
 
 The numbers below are published as they came out, including where it does not help.
 
-**Learning from diffs (0.2.0).** Results on public repositories will be published here as they are
-measured. Until then, measure it on yours with `mnmt backtest`. It learns from the older 75% of the
-fixes it read and replays the newer 25%. It reports the share of later fixes whose kind of mistake
-already had a trap for that kind of file.
+**What it learns (0.2.1).** One default `mnmt learn` run on three public repositories. Claude Haiku
+read the diffs (10 of the 564 commits were read by a larger Claude model) and Claude Sonnet wrote
+the traps.
+
+| Repo (commit) | Commits read | Were fixes of a mistake | Traps | Guards that catch the original bug | Later fixes whose kind of mistake already had a trap |
+|---|---|---|---|---|---|
+| expressjs/express (`43fca52d28`) | 179 | 123 | 10 | 7 | **52%** of 31 |
+| honojs/hono (`602ee7762c`) | 200 | 137 | 5 | 5 | 11% of 35 |
+| pallets/flask (`49943b5a94`) | 185 | 39 | 3 | 1 | 10% of 10: too few fixes to judge |
+
+The last column is `mnmt backtest`. It learns from the older 75% of the fixes it read and replays
+the newer 25%. It reports the share of later fixes whose kind of mistake already had a trap for that
+kind of file. That means a reminder would have been on screen during the edit. It does not mean the
+bug would have been prevented.
+
+Some of the traps, exactly as the tool wrote them:
+
+| Repo | Trap | Past fixes |
+|---|---|---|
+| express | When allow-listing redirect targets by host, also check protocol-relative and backslash-prefixed URLs, not only ones starting with http(s). | 2 |
+| express | When setting or comparing the aborted-request error code, spell it exactly ECONNABORTED, matching Node's code, not ECONNABORT. | 3 |
+| express | When ending a response differently for HEAD requests, put the body-carrying end() call in an else branch (or return early) so the response is never ended twice. | 2 |
+| hono | Test each Content-Type regex against parameters (charset), no space after ';', dotted +json subtypes and every legal boundary character, so valid requests are not refused. | 5 |
+| hono | When a type adds routes to the schema (route, use, on), build each path with the base path merged in (MergePath), not the raw sub-app or middleware path. | 3 |
+| flask | When registering a nested blueprint, make each option such as url_prefix or subdomain fall back to the parent's value when the child's is None. | 2 |
+
+The full output of these runs is in [benchmarks/](https://github.com/kartikayverma56/make-no-mistakes-twice/tree/main/benchmarks).
+Measure it on your own repo with `mnmt backtest`.
 
 **Hot files (free, since 0.1).** After an edit to a file that keeps needing fixes, how often did a
 fix touch that file within 14 days, compared with edits to other code files?
@@ -198,6 +267,17 @@ not to a parser.
 **Does my code leave my machine?** Only during `mnmt learn`, and only to the model you choose, as
 compact diffs. With Ollama nothing leaves at all. The hooks make no network calls.
 
+**How is it different from memory plugins and review bots?** They learn from other places:
+
+- Session-memory plugins (claude-mem and similar) remember what happened in your past chat sessions.
+- Correction-learning plugins (claude-reflect and similar) turn the corrections you type into rules.
+- Review bots with learned rules (Cursor Bugbot, Qodo) learn from pull request feedback, and speak
+  up after the pull request is open.
+
+This tool learns from the code history itself. So it also knows the bugs a teammate fixed, and the
+ones fixed before anybody used an AI tool. It speaks up while the edit is being made, and it keeps a
+check only if that check catches the original bug. It works alongside any of the others.
+
 **Does it replace code review, QA or linters?** No. It takes the repeats off their plate, so people
 can spend their time on new problems.
 
@@ -225,7 +305,7 @@ use, and nobody pays to learn them again.
 - Git runs with `--end-of-options` and without external diff drivers.
 - `mnmt init` only touches the hook entries it added.
 
-See [SECURITY.md](SECURITY.md).
+See [SECURITY.md](https://github.com/kartikayverma56/make-no-mistakes-twice/blob/main/SECURITY.md).
 
 ## Switches
 
@@ -251,7 +331,7 @@ The tests build throwaway repos with planted bugs and check:
 - hostile map files.
 
 Issues and pull requests are welcome, especially adapters for more tools and backtest results on
-public repositories.
+public repositories. See [CONTRIBUTING.md](https://github.com/kartikayverma56/make-no-mistakes-twice/blob/main/CONTRIBUTING.md).
 
 ## License
 

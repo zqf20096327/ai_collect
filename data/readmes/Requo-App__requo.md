@@ -37,13 +37,14 @@ screen, no Cloud checkout or webhook, no license check, and no phone-home
 dependency. It still includes inquiries, quotes, customers, invoices, manual
 customer payment records, AI workflows, email, files, and notifications.
 
-You provide your own PostgreSQL database, storage, auth secret, and optional
-AI/email provider credentials. The root `Dockerfile` builds a Node.js 24 image
-with Playwright Chromium for PNG/PDF exports; PostgreSQL, Redis, Inngest, and
-the cron scheduler stay external. See
-**[docs/self-hosting.md](docs/self-hosting.md)** for hosts, infrastructure,
-configuration, migrations, scheduling, deployment, and backups. Requo Cloud
-sets `REQUO_DEPLOYMENT_MODE=cloud`; a missing value also defaults to Cloud for
+You provide your own auth secret, branding, and optional AI/email provider
+credentials. The production Compose stack bundles PostgreSQL and a built-in background jobs worker, and
+the root `Dockerfile` builds a slim Node.js 24 standalone image; server-rendered
+PDF/PNG exports use an optional Playwright browser service (or the print view's
+browser print dialog). See **[docs/self-hosting.md](docs/self-hosting.md)** for
+the Compose quick start, hosts, infrastructure, configuration, migrations,
+scheduling, deployment, backups, restore, and upgrades. Requo Cloud sets
+`REQUO_DEPLOYMENT_MODE=cloud`; a missing value also defaults to Cloud for
 backward compatibility. Vercel is not a first-class target.
 
 ## Screenshots
@@ -97,8 +98,26 @@ No dispatch/job management, general calendar or crew scheduling, mobile app, mar
 | Storage / realtime | Supabase private storage (via authenticated server routes) and realtime notification plumbing |
 | Email | Resend, with Mailtrap then Brevo fallbacks |
 | AI | AI SDK with capacity-aware free-tier-first routing (Groq, Gemini, Cloudflare Workers AI, NVIDIA NIM, OpenRouter; NVIDIA hosted NIM is a documented production exception). Self-hosted installations can prepend any OpenAI-compatible provider with `AI_CUSTOM_BASE_URL` + `AI_CUSTOM_MODEL`. |
-| Background work | Inngest (local Dev Server) plus Worker cron-trigger route handlers |
+| Background work | Inngest on Cloud and local dev (`REQUO_JOBS_DRIVER=inngest`); built-in PostgreSQL worker on self-hosted (`REQUO_JOBS_DRIVER=postgres`) |
 | Billing | Requo Cloud only: Polar subscriptions/checkout; role authorization stays separate from plan entitlement, enforced server-side |
+
+## Self-host
+
+Requires Docker Engine with the Compose plugin and outbound HTTPS. On a server, download the Compose file and env template:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Requo-App/requo/main/compose.production.yml
+curl -fsSLO https://raw.githubusercontent.com/Requo-App/requo/main/.env.self-hosted.example
+cp .env.self-hosted.example .env.self-hosted
+```
+
+Set `REQUO_PUBLIC_URL`, `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET`, `REQUO_PRODUCT_NAME`, and `REQUO_SUPPORT_EMAIL` in `.env.self-hosted`, then start the stack:
+
+```bash
+docker compose --env-file .env.self-hosted -f compose.production.yml up -d
+```
+
+Open `REQUO_PUBLIC_URL`; the first account becomes the installation admin. Pin `REQUO_IMAGE=ghcr.io/requo-app/requo:0.2.0` in `.env.self-hosted` for predictable upgrades. See [docs/self-hosting.md](docs/self-hosting.md) for HTTPS with Caddy, PDF/PNG export browser service, backups, restores, and upgrades.
 
 ## Quick Start
 

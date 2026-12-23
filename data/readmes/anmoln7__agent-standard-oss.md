@@ -45,6 +45,7 @@ agent-standard keeps instruction files **honest** with:
 - One source of truth ([§1](STANDARD.md#1-one-source-of-truth)): `AGENTS.md` is canonical; `CLAUDE.md` is a one-line `@AGENTS.md` include (or a symlink)
 - Scoped instruction files ([§1](STANDARD.md#1-one-source-of-truth)): subdirectory `AGENTS.md`s and path-scoped rules for
   context that belongs to one part of the repo, zero duplication with the root
+- A test for every instruction line ([§1](STANDARD.md#1-one-source-of-truth)): leave out what the code already shows, delete rules that change nothing
 - An in-repo fix log ([§2](STANDARD.md#2-docssolutions-the-fix-log)): `docs/solutions/`, one past bug or gotcha per file,
   each opening with a small metadata header (frontmatter) so entries are searchable
 - Anti-drift sync contracts ([§3](STANDARD.md#3-anti-drift-sync-contracts)): a `## Keep in sync` block naming the file pairs that must agree
@@ -88,6 +89,7 @@ opting into:
 | --- | --- | --- |
 | **Instruction drift control** | `AGENTS.md` + `CLAUDE.md` include, `docs/solutions/` fix log, `## Keep in sync` blocks | Docs-only — no code runs, nothing is installed |
 | **Read-only checks** | `adopt --check`, `repo-audit`, the `standard-compliance` CI action | Read-only — scans and reports, changes nothing |
+| **Private log** | `friction` | Writes one file under `~/.config/agent-standard/`, never your repo |
 | **Local hooks** | `templates/hooks/` (SessionStart self-healing) and `templates/git/hooks/pre-commit` (secret scan) | Local automation — runs on your machine, you review the template before copying it in |
 | **Write-capable automation** | `adopt` (interactive/`--yes`), `land-safely`, `pr-approve`, `crew` | Write-capable — commits, pushes, or drives multi-agent work |
 
@@ -115,7 +117,8 @@ one command runs the wizard *and* fills in your AGENTS.md from the actual codeba
 /agent-standard:adopt
 ```
 
-(`/agent-standard:check` shows the read-only scorecard anytime.)
+(`/agent-standard:check` shows the read-only scorecard anytime. `/agent-standard:verify`
+checks your current change in a loop: gate, independent review, fix, repeat.)
 
 <p align="center"><img src=".github/demo.svg" alt="The adopt wizard: a 0/6 checkup scorecard, numbered plain-English steps, and a trophy 6/6 finish" width="680"></p>
 
@@ -191,9 +194,10 @@ STANDARD.md                        the spec
 install.sh                         one-line installer (curl | bash, no sudo)
 .gitattributes                     forces LF on all files (Windows/CRLF checkouts)
 VERSION                            single source of truth for the release version
-.claude-plugin/ + commands/        Claude Code plugin: /agent-standard:adopt, :check
+.claude-plugin/ + commands/        Claude Code plugin: /agent-standard:adopt, :check, :verify
 .codex-plugin/ + .cursor-plugin/   the same plugin for Codex and Cursor (one source, many hosts)
 AGENTS.md                          this repo's own instruction file (dogfooding the standard)
+docs/standard/                     full text of §7, §8, and §11 (read when the topic comes up)
 docs/solutions/                    this repo's own fix log — real past bugs, one per file
 bin/                               reusable agent-workflow scripts (bash, no deps)
   adopt                            friendly onboarding wizard (plain English, asks first)
@@ -203,6 +207,7 @@ bin/                               reusable agent-workflow scripts (bash, no dep
   pr-risk / pr-approve             classify a change routine vs novel; gate merges;
                                    sync GitHub-side approvals; list stale held PRs
   land-safely                      first-pass agent code to a clean reviewed PR
+  friction                         log what agents worked around; list repeats, close when fixed
   crew / wt                        run parallel agent tasks; manage git worktrees
                                    (worktree = a parallel checkout of the same repo)
   sync-version                     derive VERSION into the plugin manifests + README pin (maintainer)

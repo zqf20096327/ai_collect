@@ -1,4 +1,7 @@
-# camsnap
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-dark.png">
+  <img src="docs/assets/readme-banner-light.png" alt="camsnap: your cameras, in your terminal. A kitchen camera spots a cat reaching for a fish, and camsnap watch reports the motion and runs a command.">
+</picture>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/steipete/camsnap/ci.yml?branch=main&style=flat-square&label=ci)](https://github.com/steipete/camsnap/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/steipete/camsnap?style=flat-square)](https://github.com/steipete/camsnap/releases/latest)
@@ -6,7 +9,9 @@
 [![License](https://img.shields.io/github/license/steipete/camsnap?style=flat-square)](LICENSE)
 [![Homebrew](https://img.shields.io/badge/Homebrew-steipete%2Ftap-FBB040?style=flat-square&logo=homebrew)](https://github.com/steipete/homebrew-tap)
 
-camsnap is a command-line tool for capturing snapshots and short clips from RTSP cameras, discovering ONVIF devices, and running motion-triggered shell actions. It also captures local webcams on macOS and Linux; Windows builds support network cameras.
+**camsnap** takes snapshots and short clips from your network cameras, and runs a command of your choice when something moves. It finds ONVIF cameras on your network and captures over RTSP. On macOS and Linux it can use local webcams too.
+
+[Install](#install) · [Quick start](#quick-start) · [Commands](#commands) · [Motion actions](#motion-actions) · [Camera sources](#camera-sources) · [Changelog](CHANGELOG.md)
 
 ## Install
 
@@ -58,7 +63,11 @@ camsnap stores configuration in `~/.config/camsnap/config.yaml`, or `$XDG_CONFIG
 | `sweep` | Capture verified frames across a local PTZ camera's pan arc. |
 | `doctor` | Check `ffmpeg`, connectivity, and optional capture probes. |
 
-Run `camsnap <command> --help` for the complete flags and defaults.
+Run `camsnap <command> --help` or `camsnap help <command>` for the complete flags and defaults. A standalone `--help` or `-h` anywhere before `--` shows help for the selected command, even where a value is missing. No camera command runs.
+
+Omit an option to use its default. Blank values and blank camera names are errors, with one exception for [clearing an RTSP path](docs/rtsp-cameras.md#tokenized-stream-paths).
+
+Option values can start with a dash, as in `--user -name`, `--name "- porch"`, or `--pan -10`. If the value is itself a flag or looks like a long option, use `=` to pass it literally, as in `--user=--help`. Put a positional camera name starting with a dash after `--`, as in `camsnap snap -- "- porch"`.
 
 ### Clips
 

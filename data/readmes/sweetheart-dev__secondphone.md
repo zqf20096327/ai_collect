@@ -38,7 +38,7 @@ You need an Android 9+ phone (arm64), a USB **data** cable, and a Mac or Linux c
 ### 2. Run
 
 ```sh
-npx -y github:sweetheart-dev/secondphone#v0.4.11 setup --usb --agent claude
+npx -y github:sweetheart-dev/secondphone#v0.4.13 setup --usb --agent claude
 ```
 
 Another AI? Replace `claude` with a name from [the table](#connect-your-ai).
@@ -90,10 +90,10 @@ To stop the AI, tap **Pause** on Home. To cut it off for good, use **Revoke**. A
 
 ## Stuck?
 
-This checks everything and changes nothing:
+This checks everything. The one thing it can change: on a phone set up before 0.4.12, it lets SecondPhone [turn its own accessibility back on](docs/security.md#turning-accessibility-back-on).
 
 ```sh
-npx -y github:sweetheart-dev/secondphone#v0.4.11 doctor
+npx -y github:sweetheart-dev/secondphone#v0.4.13 doctor
 ```
 
 | What you see | Do this |
@@ -104,7 +104,7 @@ npx -y github:sweetheart-dev/secondphone#v0.4.11 doctor
 | The approval ran out (30 minutes) | Run the same command with `approve` instead of `doctor` |
 | Claude Code is not installed | Name your AI with `--agent`, or add `--no-claude` |
 | Paused | Tap **Resume** on the phone, or run `secondphone resume` with the cable in. An AI can call `phone_resume` only if you allowed it on the phone |
-| The phone restarted | Unlock it once |
+| The phone restarted | Unlock it once. On a spare phone only the AI uses, [no screen lock](docs/install.md#restarts-without-your-hands) saves you that |
 | No cable | [Set up over Wi-Fi](docs/install.md#advanced-wi-fi-instead-of-a-cable) |
 
 Still stuck? Ask in [Discussions](https://github.com/sweetheart-dev/secondphone/discussions).
@@ -131,13 +131,15 @@ Any arm64 Android 9+ phone you own or may use. **A spare phone is best:** the fe
 
 - **An approved AI acts as you.** In every app you have not blocked, it can read the screen, tap, type, call, change settings and send messages from your accounts. A read-only approval lets it look but not act.
 - **Passwords and the clipboard are included.** It can type into password fields and read sensitive clipboard contents, such as a copied password. Those values go only to that AI and are never written to Recent activity or the logs.
+- **A connected AI can let other AIs in.** On a new install, an AI you approved with control can approve and revoke other AIs without asking you; the phone shows a notice each time. An AI let in this way can use the phone but let in no one else, and revoking the one that let it in ends both. Turn it off: Home → **Protection & activity** → **AIs connect other AIs**. A phone that updated from a version before 0.4.12 keeps it off until you turn it on ([details](docs/security.md#approval-by-a-connected-ai)).
+- **Setup gives SecondPhone a strong Android permission.** Android calls it `WRITE_SECURE_SETTINGS`; an app holding it could change many protected settings. SecondPhone uses it for one thing: turning its own accessibility service back on when Android turned it off, so nobody has to touch the phone. If you turn it off, it stays off. No AI can use the permission for another setting ([details and how to take it back](docs/security.md#turning-accessibility-back-on)).
 - **Text can mislead it.** A message or web page on the screen can try to give the AI instructions.
 - **App terms are yours to follow.** Some apps restrict automated use, and what the AI does counts as you.
 - **Scripts and built-in recipes run without asking.** `kakao_share_send` sends a KakaoTalk message from your account. Switch any of them off under Settings → **Scripts**.
 - **Other automation tools can clash.** While mobile-mcp or `uiautomator` holds UiAutomation, SecondPhone cannot see the screen. `doctor` shows which one it is.
 - **The relay operator sees metadata.** They see IP addresses, the phone's hostname, and the time and size of traffic. The published relay code passes the content on without looking, but the operator, or someone who has broken into the server or its DNS, could get a new certificate for the phone's name and read and control the connection from the middle ([details](docs/security.md#what-the-relay-can-and-cannot-do)). If you do not want to trust an operator, [use your own relay and domain](docs/relay.md).
 
-What always stays: your block list, Pause, the phone's PIN, your approval of each new AI, and the signature check on updates.
+What always stays: your block list, Pause, the phone's PIN, your approval of the first AI (and of each new one, if you turn off **AIs connect other AIs**), and the signature check on updates.
 
 ## Roadmap
 

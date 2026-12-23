@@ -11,7 +11,7 @@
 [![CI](https://github.com/hrygo/inferbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hrygo/inferbench/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-1D4ED8.svg)](https://www.python.org/)
 [![Agent-First: 10 Skills](https://img.shields.io/badge/Agent--First-10%20Skills%20%C2%B7%2051%20Tools-0284C7.svg)](docs/architecture/inference-optimization/inferbench-agent-skills.md)
-[![Air-Gap: x86_64 | aarch64](https://img.shields.io/badge/Air--Gap-.run%20%7C%20x86__64%20%26%20aarch64-059669.svg)](docs/deployment.md)
+[![Air-Gap: x86_64 | aarch64](https://img.shields.io/badge/Air--Gap-.tar.gz%20%7C%20x86__64%20%26%20aarch64-059669.svg)](docs/deployment.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-334155.svg)](LICENSE)
 
 [核心优势](#为什么选择-inferbench) · [快速上手](#3-分钟快速上手) · [系统架构](#系统架构与-agent-skills) · [安全边界](#安全与合规) · [文档导航](#文档导航)
@@ -24,25 +24,26 @@
 
 | 维度 | 传统脚本 | InferBench |
 |---|---|---|
-| **交互与自动化** | 手工命令与界面两套口径 | **6 视图 Web 界面 + 10 个 Agent 技能（51 个工具接口）** 同步支持 |
+| **交互与自动化** | 手工命令与界面两套口径 | **6 视图 Web 界面 + 10 个 Agent 技能（52 个工具接口）** 同步支持 |
 | **生产安全** | 易误打生产、并发互踩 | **两阶段人工确认** + 独占租约看门狗 + **HBM ≥ 95% 实时熔断** |
 | **场景真实性** | 短 Prompt 闭环压测失真 | **双模 × 四引擎**，内置 **24 个 Profile**、**19 个原子实验**、**7 套场景配方** |
 | **拓扑与观测** | 依赖人工表格与命名猜测 | 自动识别 SGLang / vLLM / MindIE 并行策略与 PD 角色，**15s 滑窗实时监控** |
 | **评估与合规** | 日志散落、易混入原文 | 脱敏离线分析包 + **不可篡改的结果记录** + 4 类离线分析（含统一 500 题智能题库与分层判分） |
-| **离线交付** | 依赖外网装包、难回滚 | 支持 `x86_64` / `aarch64` **离线自解压安装**，升级失败 **60s 自动回滚** |
+| **离线交付** | 依赖外网装包、难回滚 | `x86_64` / `aarch64` 双平台**统一 installer** 各内嵌另一架构完整 Agent；Control 安装即预置全平台异构节点包，升级失败 **60s 自动回滚** |
 
 ## 3 分钟快速上手
 
 ### 方式 A：生产 / 内网离线部署（推荐）
 
-从 Release 获取对应服务器 CPU 架构的安装包后，三条命令完成安装与验收：
+从 Release 获取**与服务器 CPU 架构匹配**的 `inferbench-installer-<arch>-<date>.tar.gz` 统一安装包（可先用 `SHA256SUMS` 校验）。每个 installer 已内嵌另一架构的完整独立 Agent；安装后 Control 自动预置 `x86_64` 与 `aarch64` 完整 Agent 包，可直接通过 `deploy-agent` 纳管异构算力节点，无需再上传或解包重压：
 
 ```bash
-# 1. 校验安装包完整性
-bash inferbench-installer-<arch>-<date>.run --verify-only
+# 1. 解压统一安装包（含完整运行时、统一安装器与 QUICKSTART.md）
+tar -xzf inferbench-installer-<arch>-<date>.tar.gz
 
 # 2. 一键安装控制面 + 本机 Agent（自动适配 systemd 或纯进程托管）
-sudo bash inferbench-installer-<arch>-<date>.run --mode all
+sudo bash deploy/install-inferbench.sh \
+  --kit-tar ./inferbench-installer-<arch>-<date>.tar.gz --mode all
 
 # 3. 六项就绪门禁体检（全部 PASS 即就绪）
 inferbench doctor --strict
@@ -90,7 +91,7 @@ InferBench 采用 **Clean Architecture 分层架构**（`domain` / `application`
   <img src="docs/assets/agent-skills-map.svg" alt="InferBench 1+9 Agent Skills Ecosystem" width="100%" />
 </p>
 
-详见 [架构与领域不变量](docs/architecture.md) 与 [Agent Skills 体系总览（1+9 / 51 工具）](docs/architecture/inference-optimization/inferbench-agent-skills.md)。
+详见 [架构与领域不变量](docs/architecture.md) 与 [Agent Skills 体系总览（1+9 / 52 工具）](docs/architecture/inference-optimization/inferbench-agent-skills.md)。
 
 ## 安全与合规
 
@@ -104,9 +105,9 @@ InferBench 采用 **Clean Architecture 分层架构**（`domain` / `application`
 
 | 文档 | 内容 |
 |---|---|
-| [部署与配置](docs/deployment.md) | 离线 `.run` 安装器、多节点 SSH 纳管、环境变量、离线分析与 CLI 命令参考 |
+| [部署与配置](docs/deployment.md) | 双架构统一 installer 与完整 Agent 发布包、异构节点离线纳管、环境变量、离线分析与 CLI 命令参考 |
 | [架构设计](docs/architecture.md) | Clean Architecture 分层、状态机、遥测存储、拓扑发现与领域不变量 |
-| [Agent Skills 总览](docs/architecture/inference-optimization/inferbench-agent-skills.md) | 1+9 技能职责、51 个工具契约与同步门禁 |
+| [Agent Skills 总览](docs/architecture/inference-optimization/inferbench-agent-skills.md) | 1+9 技能职责、52 个工具契约与同步门禁 |
 | [内网模型智力测试基线](docs/architecture/inference-optimization/intel-baseline.md) | 统一 500 题 Qwen4 基线、评测协议与分维度结果 |
 | [贡献指南](CONTRIBUTING.md) | 本地开发环境、代码规范、测试与提交流程 |
 | [安全政策](SECURITY.md) | 安全边界说明与漏洞披露渠道 |

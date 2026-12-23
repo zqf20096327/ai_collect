@@ -3,69 +3,50 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Neovim](https://img.shields.io/badge/Neovim-%3E=0.10-blue)](https://neovim.io)
 
-Translate comments and strings directly in Neovim using hover or immersive inline views.
-Supports classic translation APIs as well as LLM backends, including fully local models via Ollama.
+Translate a comment or string in a Neovim popup, read comments alongside your
+code, or replace a Visual selection with its translation.
 
 ![Hover translation demo](assets/demo.gif)
 
-## Why This Plugin
+## Security and privacy
 
-Many translation plugins rely on external services only. `comment-translate.nvim` is designed for teams and individuals who want a practical choice:
+**The default `setup({})` enables automatic hover and uses Google.** Pausing
+on a comment or string in Normal or Insert mode can send that text to Google.
+The installation examples below start with automatic hover off.
 
-- Use hosted providers when you want quality and speed.
-- Use local LLMs when you need stronger privacy and control.
-- Keep your translation workflow inside Neovim.
+- Google, OpenAI, Anthropic, and Gemini receive text remotely.
+- For local translation, use [Ollama](#local-ollama) with its default endpoint.
+  Setting `llm.endpoint` to a remote URL sends requests there.
+- The plugin passes text and API keys to curl through standard input and keeps
+  cached translations in memory only.
 
-## Key Benefits
-
-- LLM translation support (`openai`, `anthropic`, `gemini`, `ollama`)
-- Local LLM workflow via Ollama (no source text sent to cloud APIs)
-- Hover translation for quick understanding
-- Immersive inline translation mode
-- Replace selected text with translation
-- Tree-sitter aware comment/string detection
-
-## Security and Privacy
-
-This plugin gives you control over where your text goes:
-
-- `translate_service = 'google'` or hosted `llm` providers: text is sent to the configured remote service.
-- `llm.provider = 'ollama'` with the default local endpoint keeps translation local; if `llm.endpoint` is set to a remote host, text is sent there.
-- API keys and source text/request bodies are passed to `curl` through stdin config, not through process arguments.
-- Cache is in-memory only and is not persisted to disk by this plugin. Results are
-  separated by translation service and effective LLM provider, model, endpoint, and
-  system prompt. Changing these settings can cause a new request on the next
-  translation; returning to matching settings can reuse a cached result.
-
-For sensitive repositories, local Ollama models are the recommended setup.
+Check the destination before translating sensitive text. See
+`:help comment-translate-privacy` for cache behavior and data handling.
 
 ## Requirements
 
-- Neovim 0.10+
-- `curl`
-- [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) (required)
-- Tree-sitter parser support for the languages you want to inspect (recommended)
+- Neovim 0.10 or later, [plenary.nvim](https://github.com/nvim-lua/plenary.nvim), and `curl`
+- Access to your translation service. Local Ollama can work offline.
 
-Note: Internet is not required when you use local translation only (for example, Ollama running locally).
-
-Parsers may come from bundled Neovim parsers, manual installation, or
-parser-providing plugin setups such as `nvim-treesitter`.
-`comment-translate.nvim` uses Neovim's built-in Tree-sitter APIs and does not
-require the `nvim-treesitter` plugin itself.
+For more precise detection, install Tree-sitter parsers and injection queries
+for your languages. You can use bundled parsers, manual installs, or
+`nvim-treesitter`. The plugin uses Neovim's built-in Tree-sitter APIs.
 
 ## Installation
+
+Choose one plugin manager. Both examples use Google for manual requests.
+For a different service, replace the `setup()` call with a
+[provider example](#llm-provider-examples) before translating.
 
 ### lazy.nvim
 
 ```lua
 {
-  'noir4y/comment-translate.nvim',
-  dependencies = {
-    'nvim-lua/plenary.nvim',
-  },
-  config = function()
-    require('comment-translate').setup({})
-  end,
+	'noir4y/comment-translate.nvim',
+	dependencies = { 'nvim-lua/plenary.nvim' },
+	config = function()
+		require('comment-translate').setup({ hover = { auto = false } })
+	end,
 }
 ```
 
@@ -73,275 +54,168 @@ require the `nvim-treesitter` plugin itself.
 
 ```lua
 use {
-  'noir4y/comment-translate.nvim',
-  requires = {
-    'nvim-lua/plenary.nvim',
-  },
-  config = function()
-    require('comment-translate').setup({})
-  end,
+	'noir4y/comment-translate.nvim',
+	requires = { 'nvim-lua/plenary.nvim' },
+	config = function()
+		require('comment-translate').setup({ hover = { auto = false } })
+	end,
 }
 ```
 
-If you already manage parsers through `nvim-treesitter`, you can keep doing so.
-
 ## Usage
 
-### Hover Translation
+Open a file and put the cursor on a comment. Press `<leader>th` to see its
+translation in a popup. The target language defaults to your system locale
+and falls back to English. To translate into Japanese, for example, add
+`target_language = 'ja'` to your `setup()` options.
 
-Hover popups are positioned near the displayed cursor, including after scrolling.
-They may overlap neighboring splits when space is limited.
+### Commands
 
-```lua
-vim.keymap.set('n', '<leader>th', '<cmd>CommentTranslateHover<CR>', { silent = true })
-```
+| Default key | Command | Action |
+| --- | --- | --- |
+| `<leader>th` | `:CommentTranslateHover` | Translate the comment or string at the cursor. |
+| `<leader>tc` | | Request a hover translation on demand. |
+| | `:CommentTranslateHoverToggle` | Turn automatic hover on or off. |
+| `<leader>tt` | `:CommentTranslateToggle` | Toggle inline comment translation globally. |
+| | `:CommentTranslateUpdate` | Refresh inline translations in the current buffer. |
+| `<leader>tr` | `:CommentTranslateReplace` | Replace the Visual selection with its translation. |
+| | `:CommentTranslateHealth` | Check dependencies and parser support for this buffer. |
+| | `:CommentTranslateSetup` | Reset to defaults, including Google and automatic hover. |
 
-### Immersive Translation
+Run `:checkhealth comment-translate` for general checks. To customize or
+disable a mapping, see `:help comment-translate-keymaps`.
 
-```vim
-:CommentTranslateToggle
-```
+### Translation targets and parsing
 
-### Replace Selected Text
+- Hover uses `targets.comment` and `targets.string`. Both default to `true`.
+  Automatic hover can send text after `CursorHold` or `CursorHoldI`.
+- Immersive mode translates comments only. It starts in the current buffer
+  and can send comments as you enter or save other buffers.
+- Visual replacement sends the selection independently of the target settings.
+  A block selection sends only the rectangle. If you edit the buffer before
+  the result arrives, the plugin skips replacement.
 
-```vim
-:CommentTranslateReplace
-```
+Tree-sitter identifies translation targets. Where the plugin falls back to
+regular expressions, it can mistake text inside a string for a comment.
+Ambiguous or incomplete embedded code can also prevent translation.
+See `:help comment-translate-parsing` for language-specific limits and
+`:help comment-translate-selection` for block replacement behavior.
 
-The Visual mapping (`<leader>tr` by default) sends only the text selected
-when it runs. Later motions in a macro leave that range unchanged. If you
-edit the buffer before the translation returns, the plugin skips replacement.
+### Reconfiguring translation
 
-Characterwise (`v`), linewise (`V`), and Visual Block (`Ctrl-V`) selections are
-supported. Characterwise selections preserve UTF-8 character boundaries and
-respect the `selection` option (`inclusive`, `exclusive`, or `old`).
-A block sends only the selected rectangle in one translation request.
-Result lines replace the selected portions from top to bottom, preserving the
-text on either side. If the result has fewer lines, the remaining selected
-portions are removed; additional lines are inserted after the selected rows,
-indented to the block's left edge. Tabs and wide characters that cross a block
-boundary use Neovim's native block semantics: the unselected cells are retained
-as spaces. All block changes can be undone together with one `u`.
+Each `setup()` call starts with the defaults. Omitting `translate_service`
+selects Google again. Enabling immersive mode with comments enabled can
+send text to the new service immediately. A buffer event can also trigger a
+request before your autocommand switches services.
 
-Manual hover requires the original window, buffer, and cursor position. A text
-edit, buffer reload, or newer manual attempt invalidates the pending result.
-Saving without changing the buffer text preserves it.
+Reconfiguration cancels pending work and ignores late results. Requests
+already sent can finish. See `:help comment-translate-reconfigure`.
 
-Turning off auto hover with `:CommentTranslateHoverToggle` cancels pending timers
-and suppresses their late results. HTTP requests already sent can still finish.
-Manual hover remains available with auto hover off.
+## LLM provider examples
 
-Editing or reloading the buffer stops the pending immersive batch. A normal
-save, re-entering the buffer, or running `:CommentTranslateUpdate` refreshes
-immersive translation. `:noautocmd write` preserves the pending batch if the
-buffer text stays the same. Editing alone does not start new requests. Already
-displayed inline translations remain until refreshed or immersive mode is
-disabled.
+Choose a model available to your provider. Both examples keep automatic
+hover off. For the full option reference, run `:help comment-translate-config`
+or read the [Vim help file](doc/comment-translate.txt).
 
-### Translation Targets and Parsing
+### Local Ollama
 
-Hover detection uses `targets.comment` and `targets.string`. Immersive mode
-translates comments only and uses `targets.comment`. Selection replacement
-translates the explicitly selected text independently of these detection settings.
-With automatic hover enabled, detected text can be submitted on `CursorHold` or
-`CursorHoldI`; manual hover submits it when invoked.
-
-A successful Tree-sitter parse is authoritative: excluded targets and a buffer
-with no comments are not reclassified by regex. If parsing is unavailable or fails,
-regex fallback remains available and uses the target settings.
-At an end-of-line insertion position, hover can resolve the preceding comment;
-this does not extend string detection beyond its node. Quoted-node extraction
-is restricted to the classified string node, including quoted content in
-Bash heredoc bodies, PHP nowdoc bodies, Vim assignment heredoc bodies,
-YAML block or plain string scalars, SQL literals, Dockerfile JSON instruction
-arguments, and PHP interpolated strings. Dockerfile COPY/ADD compatibility uses a
-parsed command token to validate its arguments on the same line, including compact
-JSON arrays and quoted paths containing # that older grammars misparse.
-Only complete single/double quoted fragments in valid path arguments are
-extracted; options, unquoted paths, and heredoc markers are excluded. Dockerfile
-escape directives are respected, and JSON forms keep JSON backslash escapes.
-Inline # in COPY/ADD arguments is data, so misparsed comments there are withheld
-from hover and immersive detection, including when string targets are disabled.
-This also applies to logical continuation rows under either escape directive;
-genuine full-line comments are preserved. Continuation rows retain parsed
-path-node extraction; recovery from grammar errors stays on the command's own line.
-Recovery cannot span gaps in the command's owning parse regions.
-Nowdoc and assignment heredoc extraction
-keeps the existing line-based quoted fragment and requires a complete enclosing
-node; it does not submit the whole body. With a PHP
-parser, hovering on an interpolation or its outer quote extracts the selected
-string node's complete content, including inner quotes and newlines. Outer quotes
-and an optional `b`/`B` prefix are removed; escape sequences remain unchanged.
-Literal fragments and strings inside an interpolation keep their existing
-nearest-node selection. Incomplete or erroneous selected string nodes are not
-extracted, and disabling `targets.string` suppresses extraction. Without a PHP
-parser, regex extraction remains line-based and may truncate nested quotes.
-
-Injected languages are parsed on first use. A host comment or string keeps its
-existing translation unit and target category, including strings used by
-`vim.cmd`. In Vim language heredocs, Markdown fenced or indented code, metadata,
-HTML blocks, inline content and table cells, HTML script/style content, Astro
-frontmatter, and Dockerfile shell fragments and RUN heredoc bodies, a missing
-injected parser or injection query allows regex fallback only within the unparsed
-embedded content. Unparsed fallback excludes Markdown metadata
-and heredoc delimiters. Hover and immersive fallback both subtract
-parsed child coverage, including partial coverage on the same line. Block
-comments cannot cross fallback ranges.
-Hover chooses injected languages by their individual included regions, so gaps
-between combined regions remain available to the host or another injected language.
-Nested targets and unparsed content are clipped to their owning parent tree's
-regions at each level; regions from separate parent trees are not pooled.
-Immersive ancestor exclusions use those same effective owning regions.
-When a nested query extends beyond provable parent ownership, its parsed overlap
-is withheld from fallback rather than extracted.
-A child owned by another parent does not suppress fallback in a sibling tree.
-Targets spanning disjoint combined injection regions are not submitted, because
-extracting their contiguous text could include intervening host code.
-
-In Vim buffers, `python3` and `py3` heredocs, including `trim`, are also detected
-with older Vim grammars. Detection preserves the buffer text and byte positions.
-The closing marker must be confirmed: with `trim`, its indentation must match
-the opening command's indentation exactly, including tabs. Without `trim`, the
-marker must occupy its own unindented line. A missing marker or a known
-compatibility failure preserves only complete host comments and strings before
-the first heredoc requiring recovery, subject to the target settings. The target
-must fit within one owning parse region and have no erroneous non-root ancestor.
-The header line and everything after it, erroneous prefix targets, and injected
-content remain withheld; unparsed prefix content does not use regex fallback.
-An unexpected compatibility error without a proven boundary still withholds
-hover and immersive requests for the entire buffer.
-
-Regex detection is approximate and can mistake delimiters inside strings for
-comments. Unparsed Markdown inline content and table cells also retain regex
-detection of quoted text or comment-like delimiters in ordinary prose, including
-automatic hover and immersive comment detection. Install the relevant parsers and
-injection queries for more precise detection; target settings alone cannot resolve
-ambiguous syntax in unparsed text.
-
-## Configuration Example
-
-If `target_language` is omitted, comment-translate uses your system locale and falls back to `en`.
+Start Ollama with the model installed. The default endpoint is
+`http://localhost:11434/api/chat`. Ollama requires no API key.
 
 ```lua
 require('comment-translate').setup({
-  target_language = 'ja', -- example override; default is system locale or 'en'
-  translate_service = 'google', -- 'google' or 'llm'
-
-  hover = {
-    enabled = true,
-    delay = 500,
-    auto = true,
-  },
-
-  immersive = {
-    enabled = false,
-  },
-
-  cache = {
-    enabled = true,
-    max_entries = 1000,
-  },
-
-  max_length = 5000,
-
-  targets = {
-    comment = true,
-    string = true,
-  },
-
-  llm = {
-    provider = 'openai', -- 'openai' | 'anthropic' | 'gemini' | 'ollama'
-    model = 'gpt-5.2',
-    api_key = nil, -- can also use provider-specific env vars
-    timeout = 20,
-    endpoint = nil, -- optional, http(s) only
-    system_prompt = nil,
-  },
-
-  keymaps = {
-    hover = '<leader>th',
-    hover_manual = '<leader>tc',
-    replace = '<leader>tr',
-    toggle = '<leader>tt',
-  },
+	translate_service = 'llm',
+	hover = { auto = false },
+	llm = { provider = 'ollama', model = 'translategemma:4b' },
 })
 ```
 
-## LLM Provider Examples
+### Hosted OpenAI
 
-### Local (Ollama)
+Set `OPENAI_API_KEY` in Neovim's environment. The plugin reads it when
+`llm.api_key` is unset.
 
 ```lua
 require('comment-translate').setup({
-  translate_service = 'llm',
-  llm = {
-    provider = 'ollama',
-    model = 'translategemma:4b',
-  },
+	translate_service = 'llm',
+	hover = { auto = false },
+	llm = { provider = 'openai', model = 'gpt-5.2' },
 })
 ```
 
-### Hosted (OpenAI)
-
-```lua
-require('comment-translate').setup({
-  translate_service = 'llm',
-  llm = {
-    provider = 'openai',
-    api_key = vim.env.OPENAI_API_KEY,
-    model = 'gpt-5.2',
-  },
-})
-```
-
-## Commands
-
-- `:CommentTranslateHover`       — Display translation under cursor
-- `:CommentTranslateHoverToggle` — Toggle auto hover on/off
-- `:CommentTranslateReplace`     — Replace selected text with translation
-- `:CommentTranslateToggle`      — Toggle immersive translation globally
-- `:CommentTranslateUpdate`      — Update immersive translation for current buffer
-- `:CommentTranslateSetup`       — Setup plugin with default settings
-- `:CommentTranslateHealth`      — Health check, including parser availability for the buffer that invoked it
-
-Use `:checkhealth comment-translate` for general dependency and configuration checks.
-Use `:CommentTranslateHealth` from the file buffer you want to inspect when you
-also want parser availability checked for that buffer.
+For Anthropic or Gemini, set `llm.provider` to `'anthropic'` or `'gemini'`,
+choose a matching model, and set `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`.
 
 ## Development
 
-- Setup test dependencies: `make deps`
-- Format: `make fmt`
-- Format check: `make fmt-check`
-- Lint: `make lint`
-- Quick tests: `make test`
-- Full tests with required real parsers: `make test-real-parsers`
+Run these commands at the repository root. Translation tests use fake jobs.
 
-For parser changes, run
-`make test-real-parsers FILE=tests/parser_targets_spec.lua` and
-`make test-real-parsers FILE=tests/parser_spec.lua` first, then run the full strict
-suite. CI runs strict tests on Neovim 0.10.0, stable, and nightly. Missing required
-parsers, load failures, and pending cases fail strict tests.
+| Task | Command |
+| --- | --- |
+| Install test dependencies | `make deps` |
+| Format or check formatting | `make fmt` or `make fmt-check` |
+| Lint | `make lint` |
+| Run quick tests | `make test` |
+| Run one spec | `make test-file FILE=tests/parser_targets_spec.lua` |
+| Run the full suite with pinned parsers | `make test-real-parsers` |
+| [Compare translation requests across revisions](tests/replay/README.md) | `tests/replay/compare HEAD main HEAD` |
+| Generate Vim help tags | `make docs` |
 
-Setup requires git, curl, gzip, tar, a C compiler, and Node (CI uses Node 22).
-It fetches fixed test-only nvim-treesitter tooling, its locked grammar revisions
-and matching queries/helpers, and Tree-sitter CLI 0.25.10 for Swift generation with ABI 14.
-All 25 fixture languages are installed under `/tmp/comment-translate-test-deps`
-by default; override this with `TEST_DEPS_DIR`. Personal parser installations
-are excluded from strict tests, and setup does not install into your Neovim
-configuration. These are development dependencies only; the plugin still does
-not require nvim-treesitter or a Tree-sitter CLI at runtime. The first setup needs
-network access; subsequent runs reuse the fixed artifacts. Setup rejects foreign
-or stale query/helper cache entries; select a fresh `TEST_DEPS_DIR` in that case.
-Translation requests
-in tests use fakes and do not contact translation services.
+For parser changes, start with `make test-real-parsers FILE=tests/parser_targets_spec.lua`
+and `make test-real-parsers FILE=tests/parser_spec.lua`. Then run the full
+strict suite. CI runs it on Neovim 0.10.0, stable, and nightly.
+Strict tests fail on missing parsers, load errors, or pending cases.
+In quick tests, a pending case can count as successful without running.
 
-`make test-file FILE=tests/parser_targets_spec.lua` remains available for quick
-checks. Optional parsers and queries can be supplied via
-`COMMENT_TRANSLATE_TEST_RTP`. Cases reported as `Pending` are unverified, even
-if also counted as `Success`. Strict summaries report executed and pending counts
-separately. Use `NVIM=/path/to/nvim` to select a test executable.
+The first strict run needs network access, Git, curl, gzip, tar, a C compiler,
+and Node.js. CI uses Node.js 22. The [test dependencies](tests/parser_requirements.lua)
+pin the parser tooling and the Tree-sitter CLI used for Swift. Setup reuses
+the parsers and queries in `/tmp/comment-translate-test-deps`. Strict tests
+exclude personal parser installations. If setup rejects stale files, set
+`TEST_DEPS_DIR` to a fresh directory.
+
+Use `NVIM=/path/to/nvim` to choose a test executable. For quick tests, set
+`COMMENT_TRANSLATE_TEST_RTP` to a runtime directory with parsers and queries.
+
+### Request comparison in pull requests
+
+For changes to plugin code, tests, the Makefile, or the comparison workflow,
+[CI](.github/workflows/request-comparison.yml) runs `tests/replay/compare`
+once alongside the strict matrix. It uses the PR head's fixtures for both
+the merge base and the head. CI does not infer a pre-fix commit.
+
+New failures, worsening cases, and incomplete results fail the job.
+A continuing failure only blocks the check if it gains a failure reason,
+makes extra attempts or requests, or changes an incorrect body to another
+incorrect body. Review each increase in fake HTTP requests, even when the
+head matches the expected result.
+
+Run `python3 -I .github/scripts/test_request_summary.py` to check the job
+summary and exit codes locally.
+
+### Replay the PHP hover regression
+
+Run `make test-php-hover-replay` to reproduce the failure in
+[issue #38](https://github.com/noir4y/comment-translate.nvim/issues/38).
+When HTML implicitly closed a tag that PHP helped generate, hover could
+send text from a string even with string translation disabled.
+
+If either commit is missing, run `git fetch origin refs/pull/32/head` first.
+The replay loads each revision in a temporary directory. Both runs use the
+same local tests and pinned parsers. The regular suite needs no Git history.
+
+The table applies to both `native` and `separate` HTML injections for each
+hover entry point (`CursorHold`, `CursorHoldI`, `manual`, and `command`).
+
+| Case ID | `81e62fb` (faulty) | `c91bcf0` (corrected) |
+| --- | --- | --- |
+| `implicit close blocked` | Unexpected translation attempt detected | 0 attempts, 0 fake requests |
+| `implicit close preceding` | 1 attempt, 1 fake request, exact match | 1 attempt, 1 fake request, exact match |
+
+The replay compares both bodies with the expected comment in memory.
+It fails if it misses the bug, the comment fails either check, or a case
+cannot run.
 
 ## License
 
-MIT
+[MIT](LICENSE)

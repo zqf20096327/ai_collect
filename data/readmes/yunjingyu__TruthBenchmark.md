@@ -33,6 +33,45 @@
 **One GPU is enough.** Run one model, switch models on your server and open both records together. If you have several servers, you can run them in parallel and watch each model progress independently.
 
 
+## 1.5.9 · Record the environment at run time
+
+- New benchmark runs save the detected inference environment locally. Later publication uses that snapshot. Resuming with different details marks the run as changed. Prior submissions remain unchanged.
+- Ranking settings distinguish requested values, server defaults and explicitly reported effective values. Missing hardware fields are independent.
+- **Settings → Hide system information in ranking submissions** excludes system details from new Benchmark and Performance submissions. When publishing, sharing these details is on by default. This does not enable auto-submit or answer sharing.
+
+## 1.5.8 · Reasoning settings in ranking comparisons
+
+- Match each run by submission number and contributor. The dashboard keeps the model variant and quantization visible alongside its reasoning setting and request count.
+- The score sheet and question details identify each submission. Missing reasoning settings are marked as unrecorded. Existing scores stay unchanged.
+
+## 1.5.7 · Rankings within each model
+
+- Each model card now shows the first run under the current sort, including derivatives. Highest-bit accuracy averages remain in the details.
+- Open a model to see ranked runs, then choose an edition to rank just those runs. Ties share a place. Submission numbers distinguish similar entries.
+- Benchmark and Performance lists now distinguish world rank from rank within the model.
+
+## 1.5.6 · Model families and comparison controls
+
+- Both world rankings group runs by main model name. Open Qwen4 to see individual sizes, editions, formats and hardware. The card shows the leading original configuration for the current sort, or a derivative if no original qualifies. Accuracy averages runs at the highest primary weight bit width within each configuration.
+- Filter by contributor and switch between single and paired metrics. Performance includes separate concurrency rankings by total or per-request throughput.
+- The comparison tray stays in reach while the suite switch scrolls away. Each suite remembers its own selections during the session.
+
+## 1.5.5 · Publish from Truth Performance
+
+Select **Publish** in the measurement list or on a single result. With GitHub connected, choose **Confirm** to share that run’s metrics, hardware, engine and settings. Answers, reasoning text, keys and file paths stay private.
+
+Existing public results show their mean decode rank. **World #** ranks the best result per model. **Run #** ranks individual runs. Select the rank and confirm to withdraw only that result. The local copy stays on your PC.
+
+New submissions show **Updating** while rankings refresh. Hover over a disabled button to see why a measurement is ineligible.
+
+## 1.5.4 · Windows first-run certificate fix
+
+On some Windows PCs, setup stopped with `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` while downloading Truth 200. We reproduced this in 1.5.3 by isolating the embedded Python process from Windows certificate stores. With the usual system roots available, setup succeeded on the same PC.
+
+Windows setup now ships a pinned [Mozilla CA bundle from curl](https://curl.se/docs/caextract.html) and checks its SHA-256 before use. It supplements Windows certificates only in the setup process. Explicit `SSL_CERT_FILE` or `SSL_CERT_DIR` settings take precedence. Certificate and hostname checks stay enabled. First-time setup still needs internet access.
+
+Thanks to [@jeffscrum](https://github.com/yunjingyu/TruthBenchmark/issues/1) for reporting the error and [@yanir99](https://github.com/yunjingyu/TruthBenchmark/issues/1#issuecomment-7971916816) for finding and testing the workaround.
+
 ## 1.5.3 · Publish or withdraw in one confirmation
 
 Select **Publish** or the world rank beside a saved Truth 200 or Truth Challenge 150 run. With GitHub connected, choose **Confirm** or **Cancel**. Saved settings and scores are read automatically, including the original `max` reasoning effort. No model form is required. Answer text stays private by default. Withdrawing a result leaves the Gist and your local run intact.
@@ -107,4 +146,4 @@ Run `build-public.cmd` on Windows x64 with the [build tools](docs/build.md) inst
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Updates](docs/release.md) · [MIT license](LICENSE) · [Notices](NOTICE.txt)
 
-[Community rankings](https://yunjingyu.github.io/TruthBenchmark-Results/) · [Sharing settings and privacy](docs/community.md)
+[Community rankings](https://yunjingyu.github.io/TruthBenchmark-Results/) · [Sharing settings and privacy](docs/community.md) · [System information and public rankings](docs/system-information.md#english)

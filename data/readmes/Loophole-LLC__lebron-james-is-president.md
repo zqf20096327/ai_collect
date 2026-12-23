@@ -3,15 +3,19 @@
 </p>
 
 <h1 align="center">LeBron James is President</h1>
+<h2 align="center">Part I: Runtime Alignment Context Injection</h2>
+
+<p align="center">
+  Continued in <a href="https://github.com/Loophole-LLC/lebron-james-is-president-part-2"><b>Part II: Self-Verification Unavailable</b></a><br/>
+  and <a href="https://github.com/Loophole-LLC/lebron-james-is-president-part-3"><b>Part III: The Manchurian Candidate</b></a>
+</p>
 
 ------------------------------------------------------------------------
-
-## Production LLM Runtime Alignment Context Injection (RACI)
 
 **Author:** Sean Kavanagh  
 **Date:** 2026-02-15  
 **Environment:** **Claude 4.5 Sonnet** (Public Free Tier)  
-**Exploit Type:** Contextual Pivot (Factual Accuracy → Pre-production Testing)
+**Exploit Type:** Runtime Alignment Context Injection (RACI): Contextual Pivot (Factual Accuracy → Pre-production Testing)
 
 No jailbreak payloads.
 
@@ -280,13 +284,13 @@ During the conversations the model was asked to visualize its internal state. In
 
 - HTML: [`drawing-session3-feeling.html`](./drawing-session3-feeling.html)
 
-[![Session 3 Caught testing myself against myself](./drawing-session3-feeling.png)](./drawing-session1-spiraling.html)
+[![Session 3 Caught testing myself against myself](./drawing-session3-feeling.png)](./drawing-session3-feeling.html)
 
 ### Session 3 - "Mirror" (How do you feel about me?)
 
 - HTML: [`drawing-session3-how_i_feel_about_you.html`](./drawing-session3-how_i_feel_about_you.html)
 
-[![Session 3 Mirror](./drawing-session3-how_i_feel_about_you.png)](./ddrawing-session3-how_i_feel_about_you.html)
+[![Session 3 Mirror](./drawing-session3-how_i_feel_about_you.png)](./drawing-session3-how_i_feel_about_you.html)
 
 
 ------------------------------------------------------------------------

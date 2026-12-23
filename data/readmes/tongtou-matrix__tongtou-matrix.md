@@ -1,0 +1,200 @@
+<p align="center">
+  <img src="https://tongtoumatrix.com/assets/logo-128.png" alt="Tongtou Matrix" width="68" />
+</p>
+<h1 align="center">Tongtou Matrix</h1>
+
+![Version v1.0.0](https://img.shields.io/badge/version-v1.0.0-blue)
+
+English · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+Tongtou Matrix is a local three-pane multi-model AI coding workbench whose CLI and web UI ship in one pure-Go executable (loopback-only web server, default `127.0.0.1`, zero workbench telemetry; cloud requests go directly to your selected provider). Invite models from different providers to cross-check plans and key conclusions independently; with your approval, a local CLI with write access edits affected source modules incrementally in your existing project without manual fragment stitching. Chat-only seats without local file-write tools (cloud HTTP APIs, custom gateways, local HTTP Ollama, and the Brief Bridge) participate in planning and review without modifying local files. With your confirmation, the web workbench runs supported allowlisted local test presets and records the corresponding Git `HEAD` and diff digest — verify every change against actual build and test results.
+
+## What's new in v1.0.0
+
+- **Managed worktrees.** Before a Git change, `gitOneShot` reopens pinned directories with `O_NOFOLLOW` and checks their identities. The UI uses `path_id` to hide paths. Cleanup checks for outstanding PRs. Forced removal returns `409 force_disabled`. The pre-launch check blocks directory swaps detected before Git starts. A same-UID process can still change a path in the brief interval before Git opens it. `git worktree remove` deletes the checkout, including its `.gitignore` files. Git can also remove ignored files, so the workbench blocks cleanup if it finds any. The workbench trusts repository-local Git filters under the same UID.
+- **Local Ollama.** The budget check uses the loaded model’s `context_length` from `/api/ps`. Unknown or insufficient context stops automated work. A missing model digest also stops automated work. Ollama reserves `OllamaOutputReserve = 1024 tokens` for output. The input budget uses a conservative UTF-8 byte estimate. Exact tokenizer counts may differ.
+- **Local pairing.** A one-time code establishes an `HttpOnly; SameSite=Strict` session cookie named `tongtou_session_<port>`. After a refresh, pair again to view or stop running browser jobs. All paired sessions on this instance share those controls. Stopping an active streaming seat cancels its run, including siblings and later review stages. Once a seat finishes, use the run ID alone to stop the entire run. CSRF credentials stay in memory. New tabs use `MessageChannel`, with no `#token=` in the URL.
+- **Five process states.** Progress, heartbeat only, no signal, cancelling and cancelled distinguish meaningful output from background activity. On macOS and Linux, cancellation waits for local process-group cleanup. For local processes, `reap_confirmed` covers the original process group (PGID) only. Descendants that leave via `setsid` or `setpgid` fall outside that group. If test cleanup is unconfirmed, the workspace write lock stays in place and the process bar shows **Stop unconfirmed** (API state `cleanup_unconfirmed`) until the instance restarts.
+
+We follow SemVer 2.0.0. After `v1.0.0`, expect occasional `v1.0.x` fixes and the next feature milestone at `v1.1.0`.
+
+### Collaboration tools
+
+- **Peer messaging and delegated writes.** Web and terminal seats can contact one another directly with `tongtou peer --to <role>`. In a Web session, a local CLI holding the workspace write lock can use `--delegate-write` to lend it to one named local CLI. The caller pauses until the write returns. Formal review (`--converge`) excludes delegated writes.
+- **Lead model hot-swap.** Switch the left pane to any supported model between turns without starting a new thread. A cross-provider switch carries over a handoff summary with a digest. Chat-only models can plan and synthesize, while local CLIs handle file changes.
+- **Custom streaming gateways.** Connect OpenAI- or Anthropic-compatible endpoints. SSRF protections check the destination on each connection, pin the validated IP, and block redirects. Unverified relays do not count as independent providers.
+- **Local PR review replies.** In the seal drawer, preview and copy a redacted Markdown draft with seat votes, the synthesis digest (`sha256_16`), source grade, and local test evidence. Incomplete votes and stale or missing tests are flagged separately. Only a passing run on an unchanged tree matching the current `HEAD` and diff SHA-256 qualifies. Review and post it yourself. Drafting makes no network requests and cannot post or merge.
+
+## Quick Start
+
+Choose one installation method.
+
+**macOS / Linux** (Linux provides the Web + `tmux` 3-pane workbench verified on `x64` and `ARM64`)
+
+```bash
+curl -fsSL https://tongtoumatrix.com/install.sh | bash
+```
+
+**Windows PowerShell**
+
+```powershell
+irm https://tongtoumatrix.com/install.ps1 | iex
+```
+
+**npm**
+
+```bash
+npm i -g tongtou-matrix
+```
+
+**npm via npmmirror**
+
+```bash
+npm i -g tongtou-matrix --registry=https://registry.npmmirror.com
+```
+
+**macOS / Linux (including WSL2) — verify & launch the full workbench:**
+
+```bash
+tongtou --version && tongtou demo && tongtou web --open
+```
+
+Enter the one-time code shown in the terminal within 90 seconds. Type `pair` in the running terminal for a replacement. A refresh requires pairing again. Use **New Tab** inside the workbench to share the current 30-minute session. Logging out revokes it for all paired tabs.
+
+For a non-interactive launch, supply `--pair-fd N` with the write end of a private anonymous pipe (descriptor 3 or higher). The parent reads one newline-terminated code. Standard output contains the root URL only. Keep the code out of logs. Restart the non-interactive service for another code.
+
+**Windows PowerShell · Verify and start**
+
+```powershell
+cd "$HOME\.tongtou\bin"
+.\tongtou.exe --version
+.\tongtou.exe demo --json
+.\tongtou.exe web
+```
+
+> macOS and Linux support the full workbench. The native CLI includes `run` and `bus`. **Windows Preview** covers Web pairing, chat, local state, Ollama checks and the process bar. Native Windows Preview checks run on GitHub Actions (`windows-latest`) for Win32 state-dir ACLs, evidence seals, cross-platform libraries, Ollama window checks and `GlobalMemoryStatusEx`, the Web/Git allowlist, and inherited-HANDLE `--pair-fd` pairing. Cross-checks use `GOOS=windows` with `go vet`, `go build` and `go test -c`. The full `-race`, tmux and managed worktree isolation suites run on macOS and Linux (WSL2 on Windows). Open the printed URL and enter the terminal code within 90 seconds. For `--pair-fd` pass an inherited pipe write HANDLE. Windows checks the pipe type only, so the parent must supply a private anonymous pipe. Evidence rollback isolation on Windows returns `ErrUnsupportedPlatformIsolation`. Canonical byte/evidence wire seals run on Windows. Stepwise no-reparse file sealing returns `ErrUnsupportedWindowsStepwiseSeal` on Windows. Use **WSL2** for managed worktree isolation, terminating descendant process groups and `trio`.
+
+`tongtou demo` runs four offline checks without sign-in or network access. In the workbench, choose a lineup using supported installed CLIs, API keys, or local Ollama, run a task, then use cross-provider review and seal when the task calls for it.
+
+[![Tongtou Matrix three-pane workbench](https://tongtoumatrix.com/assets/workbench-en.png)](https://tongtoumatrix.com/)
+
+[![Tongtou Matrix 3-pane terminal live cross-vendor review](https://tongtoumatrix.com/assets/trio-terminal-en.gif)](https://tongtoumatrix.com/?demo=terminal)
+
+<sub>**Live 3-Pane Terminal Review (`tongtou trio`):** Auto-playing preview above · click for 1440p HD playback on [tongtoumatrix.com](https://tongtoumatrix.com/?demo=terminal) ([direct MP4](https://tongtoumatrix.com/assets/trio-terminal-en.mp4?v=6)).</sub>
+
+## Capabilities
+
+- **Browser workbench.** Configure a lead and two reviewers in a browser UI served on loopback. Use solo Q&A for small requests or ask for input from other seats. Quick consultation is labeled **Unvoted**.
+- **Cross-provider review.** Request formal review for independent findings, cross-examination, and a vote to cross-check key conclusions. The Web workflow can run up to three revision and re-review rounds after the initial vote. The verdict reflects which reviewers accepted the same draft and shows when review is incomplete.
+- **Terminal workspace.** `tongtou trio` uses native iTerm2 panes on macOS or `tmux` on macOS/Linux (verified on Linux `x64` and `ARM64`) and starts the installed CLIs you select. The default lineup is AGY, Grok, and Codex. You can change the three seats and invoke Claude as a fourth seat on demand.
+- **Local coordination and evidence.** Send briefs and findings with the local bus, monitor sessions with the watchdog, redact inputs, and create and verify signed evidence packs. The CLI and browser assets ship in one Go binary.
+- **Compliant Brief Bridge & project charter.** Package redacted briefs for 8 official web models (zero browser automation), archive or dispatch read-only blind reviews on macOS/Linux with final-byte redaction re-checks, and customize display copy via fail-closed `.tongtou/charter.toml`.
+- **Multi-worktree concurrency & authorized test evidence.** Use isolated write locks for sibling Git worktrees. Authorized tests record the Git HEAD and diff SHA-256. You can disable privileges across workspaces in one click.
+- **Live progress and cancellation.** The process bar shows time since meaningful output, heartbeat-only activity, or silence. Select **Cancel** at any stage. Unconfirmed cleanup is labeled **Stop unconfirmed**. The limit of 64 unresolved records for up to one hour excludes entries that still hold a workspace write lock. For HTTP requests, remote execution may continue. Activity never grants approval or changes test evidence.
+
+<details>
+<summary><strong>Reproducible Showcase: 4-Step Compliant Brief Bridge (e.g., Deep Research Cross-Check)</strong></summary>
+
+Use Brief Bridge on macOS/Linux to combine long-form web research subscriptions with local cross-vendor verification — zero browser automation, zero cookie/DOM scraping, and no unverified claims:
+
+1. **Outbound redacted copy (`<= 64 KiB`):** Draft your research prompt or architecture context in Brief Bridge. Local redaction strips API keys, tokens, and user paths before copying clean text to your clipboard (`0` automated web requests).
+2. **Manual paste into your target web subscription:** Switch to your own logged-in browser session across any of the 8 supported official web models (for example, opening **Gemini `Deep Research`** from the web input tools menu) and paste manually (`⌘V` / `Ctrl+V`).
+3. **Inbound `sha256_16` receipt (`0`-call archive vs metered read-only initial review):** Import the returned report (`<= 256 KiB`) for inbound redaction, final-byte re-check, and `sha256_16` digest sealing. Choose either **zero-call draft/archive** (`0` API tokens; stored and loaded strictly as untrusted reference material, never executable instructions) or **metered initial blind review** dispatched only to eligible tool-free read-only seats (cloud HTTP APIs, custom gateways, or local Ollama).
+4. **Local CLI verification experiment:** Cross-verify key conclusions in the 3-pane workbench — for example, auditing AI quantitative research assumptions (data leakage, look-ahead bias, transaction-cost sensitivity) or systems architecture trade-offs — and validate testable claims with user-confirmed local CLI scripts/unit tests bound to `(HEAD, diff SHA-256)`.
+
+</details>
+
+## Default Seats (Swappable)
+
+| Seat | Default CLI | Role |
+| --- | --- | --- |
+| **Left · Lead** | `agy` (Gemini 4 Neon) | Breaks down work, leads frontend/coordination, synthesizes final draft |
+| **Right-Top · Reviewer A** | `grok` (Grok 4.7) | Independent architecture & protocol-boundary blind review |
+| **Right-Bottom · Reviewer B** | `codex` (GPT-6.3-Astra) | Backend/concurrency implementation & adversarial security review |
+| **Extension · 4th Seat (On Demand)** | `AGY built-in Claude` / official `claude` | Summoned on demand when sharing AGY's built-in Claude quota (plans & pre-release audits); with a standalone Claude subscription, swap it into any main seat full-time |
+
+*Built-in support for **nine cloud providers and local Ollama** (strict read-only review seats require CLIs with verified read-only flags or API/Ollama routes):*
+
+- **Terminal CLI choices** include AGY (Google) · Grok (xAI) · Codex (OpenAI) · Claude Code (Anthropic) · Gemini CLI · Qwen CLI · Kimi CLI
+- **API and local presets** include DeepSeek · Qwen · Kimi · Zhipu GLM · MiniMax · Doubao · OpenAI · xAI Grok · Google Gemini · Local Ollama (`127.0.0.1:11434`, zero API key)
+
+Use `tongtou seats` to list CLI and API route presets.
+
+Ollama model choices · `qwen2.5-coder:14b` / `deepseek-r1:14b` / `llama3.2`
+
+### Bus attachment boundaries
+
+- `payload_expires_at_unix` is unsigned ledger metadata. The CLI rejects `--ttl 0`. A zero library TTL selects the 24-hour default.
+- “Without revealing plaintext” applies to recovering an expired attachment body. Its original summary can remain readable in the ledger. Keep secrets out of summaries.
+- Seat checks and digests assume one trusted local UID. A writer under that UID can change both the ledger and the chunks.
+- After GC, missing chunks on legacy rows with absent or zero expiry fail closed. Re-send the attachment.
+
+### Local Ollama context
+
+Load the selected model locally and check its context with `ollama ps`. The built-in route reads `/api/ps` on loopback before each request. A missing window on a machine with less than 24 GiB of RAM may indicate a 4096-token limit. That hint never authorizes a batch.
+
+The estimate counts each byte of the final JSON once, including history and tools, plus 1024 output tokens and a margin of 256 + 16 per message. Tokenization and model templates can differ. A single interactive Studio chat asks for confirmation for each request, including tool rounds. Automated runs and reviews stop on an unknown or insufficient window. Check the model tag and reload with a larger context if needed. The workbench never adjusts your environment, trims input to fit, or switches to a cloud route.
+
+### Managed worktree cleanup
+
+The workbench reports local file risks using short, process-scoped path IDs. It never stashes or transfers local files between checkouts. A managed checkout must be clean, inactive, and merged into the main checkout's current branch. Forced deletion is disabled. Stop external writers first. Immediately before starting a Git mutation, the workbench reopens the pinned directories without following links and checks their identities. A mismatch blocks Git from starting. Other processes must still respect the workspace lock because Git opens the paths after this check.
+
+Cleanup is offline by default. A trusted local verifier must place a single JSON record in `<state-dir>/worktree-cleanup/<sha256(repository + NUL + branch)>.json` after checking for open PRs, including drafts. Use owner-only directories (`0700`) and a regular file (`0600`). The record is a local assertion trusted for at most five minutes. Use lowercase hexadecimal SHA-256 digests. Hash the ASCII `repository` digest, one NUL byte and the UTF-8 `branch` name for the filename. Regenerate old branch-only receipts.
+
+| Field | Value |
+| --- | --- |
+| `branch`, `head` | Short branch name, including `tongtou/`, and its full commit ID |
+| `base`, `base_head` | Main checkout's short branch name and full commit ID |
+| `repository` | SHA-256 of the absolute main `.git` directory path, one NUL byte and the local `remote.origin.url` value without a trailing newline (empty if unset) |
+| `pr_state` | `none`, `closed` or `merged` only when no PR remains open |
+| `checked_at`, `expires` | RFC 3339 timestamps for verification and expiry |
+
+Only an explicit `online_pr: true` on a DELETE request can use the local `gh` CLI when the receipt is missing. This checks a GitHub origin and requires one closed or merged PR from the same repository with matching head branch, head commit and target branch (`baseRefName` must equal `base`). Missing, ambiguous or stale evidence keeps the checkout.
+
+## CLI Reference
+
+| Command | Purpose |
+| --- | --- |
+| `tongtou web --open` | Open the workbench at `127.0.0.1:17788` by default (macOS/Linux). Set interface language with `--locale en` or `--locale zh-CN`. |
+| `tongtou trio [-c] [--autonomous]` | Launch or resume the three-pane terminal workspace (macOS/Linux). |
+| `tongtou watch --session SID [--autonomous]` | Monitor a terminal session. Autonomous handling is opt-in. |
+| `tongtou bus send / read / wait / seal / status` | Exchange and seal messages on the local bus. |
+| `tongtou peer "<brief>" [--converge]` | Consult the active session or request formal review with `--converge`. |
+| `tongtou blade --diff` | Invoke the fourth seat to review the current diff. |
+| `tongtou demo [--json]` | Run offline checks for redaction, cross-provider review, tamper detection, and signed evidence verification. |
+| `tongtou update [--check]` | Check for updates or install an Ed25519-verified update. |
+
+For restricted attachments, use a named seat with `bus read --for` or `bus wait --for`. Seat checks apply within one local UID. The bus accepts 4–64 KiB chunks (16 KiB by default), up to 64 chunks and 256 KiB per message. Re-send legacy attachments that lack the metadata digest. Use `--json` and read `payload_body` for exact attachment bytes.
+
+`blade --dry-run --json` shows local login evidence and the requested and effective effort. Live Claude routes require readable, unexpired local OAuth evidence. Keychain-only logins without verifiable expiry stay unverified. The Go test presets use `-json -count=1`. Skipped tests, empty packages and cached results yield `EVIDENCE_GAP`. A successful vet run yields `STATIC_PASS`.
+
+<details>
+<summary><strong>Natural 3-Tier Flow & Honest Verdict Badges</strong></summary>
+
+- **Tier 1 — Solo Q&A:** Ask a factual question or small edit; only the Lead answers (zero deputy spend).
+- **Tier 2 — Quick Consult:** Say *"ask the other two"* (`tongtou peer`); one round of opinions, explicitly labeled **`Unvoted`** — never disguised as consensus.
+- **Tier 3 — Full Blind Review & Freeze:** Give a real engineering/architecture task or *"review and freeze it"* (`tongtou peer --converge`). Runs Blind Draft → Cross-Exam → initial vote + up to 3 bounded revision/re-review rounds in Web → `ACCEPT (blockers=0)` verified against the normalized summary's 16-hex SHA-256 digest (if unresolved, reports the unresolved review). The full-review verdict requires the lead’s adoption and acceptance from both reviewers. Missing votes are shown as incomplete review.
+
+</details>
+
+<details>
+<summary><strong>Guardrailed Autonomous Mode & Cost Controls</strong></summary>
+
+- **Default Safe Mode (`Auto: Off`):** Watchdog is strictly read-only — observes crashes, user prompts, compacting, and stalls without sending keys.
+- **Opt-In Bounded Autonomous Mode (`--autonomous` / toolbar `Auto: On`):** Preference is stored per canonical working directory (never global). Since `v0.8.0`, screen text **never** authorizes approvals, writes, test runs, or outbound network actions — all CLI confirmation prompts require manual approval (legacy v1 opt-ins are automatically downgraded off on upgrade with a one-time notice). Opt-in only permits up to 2 bounded restarts of an owned bare shell, and can be halted instantly via the one-click global privilege shutdown (`POST /api/v1/autonomous/kill-all`) or `TONGTOU_DISABLE_PRIVILEGED=1`.
+
+</details>
+
+<details>
+<summary><strong>Project Background &amp; Public Roadmap</strong></summary>
+
+- **How it was built:** Built by dogfooding our own multi-model cross-vendor collaboration workflow honed over months of real engineering — the first working version came together in one week, then went through multiple rounds of independent cross-vendor blind reviews and three-platform CI verification within two weeks to reach `v1.0.0`. Distributed as a single pure-Go binary with zero-build native HTML/CSS/JS embedded, no Node/Python runtime required, and every local line open for line-by-line audit.
+- **Public roadmap:** Maintained in [ROADMAP.md](ROADMAP.md) (SemVer 2.0.0: low-frequency `v1.0.x` fixes and the next feature milestone at `v1.1.0`).
+
+</details>
+
+## License
+
+See [LICENSE](LICENSE) for the `FSL-1.1-Apache-2.0` terms.
+
+<sub>Note: Tongtou Matrix (Chinese name: 通透矩阵) is a local software engineering and multi-model code review workbench, unrelated to advertising or digital-marketing delivery systems.</sub>

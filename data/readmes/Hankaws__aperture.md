@@ -57,10 +57,12 @@ local in-process database (PGlite), so nothing else needs setting up.
   - **Open** brings it into Composer as its own run, staged and unapplied.
     If you changed the same file meanwhile, your edits and the run's are
     merged.
-  - If you changed the very same lines, the run waits under Needs you with
-    **Run again**, which starts the task over on your current files.
+  - If you changed the very same lines, you pick whose to keep before you
+    apply.
   - A run that was working when the tab closed says so after the reload; it
     does not resume. External agents (ACP) still run as server jobs on Pro.
+    A finished job's change joins the one that waits for Apply, or gets its
+    own copy where both changed the same lines.
 - **Best of 3, judged by the checks.** Type a task and pick **Best of 3**
   from the + menu: it shows what three runs cost on your key, then runs the
   task three times in the background, each checked like any other run. The
@@ -255,6 +257,7 @@ environment settings, never in a committed file.
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Session signing and the public URL when sign-in is on |
 | `APERTURE_SECRETS_KEY` | Encrypts saved API keys and tokens: any string of 32 or more characters, kept somewhere safe. Without it they are encrypted under `BETTER_AUTH_SECRET`, and changing that secret makes them unreadable. Set it in every environment that shares the database |
 | `APERTURE_SECRETS_KEY_PREVIOUS` | The old value while you rotate `APERTURE_SECRETS_KEY`: still read, and saved secrets move to the new key |
+| `APERTURE_CREDENTIALS_NOT_BEFORE` | Only after restoring the database without the isolated replay: a past UTC time (`2026-01-31T09:00:00Z`). Sessions, agent tokens and sandbox approvals issued earlier are refused. A malformed value refuses all of them. See `docs/credential-recovery.md` |
 | `GROK_AUTH_ISSUER`, `GROK_AUTH_CLIENT_ID`, `GROK_AUTH_CLIENT_SECRET` | "Continue with Google" and "Continue with X", the only way to make a new account. Only apps hosted by Grok App Builder have these. Email and password sign-up is closed; accounts that already have a password still sign in without them |
 | `APERTURE_TEST_PASSWORD_ACCOUNTS` | Test only. A JSON list of `{ "email", "password", "name" }` password accounts the launch smoke signs in with, since it cannot sign up. Ignored unless there is no `DATABASE_URL` and `BETTER_AUTH_URL` is a loopback address, so it cannot turn on in a deployment |
 | `GROK_PREVIEW_CLIENT_ID`, `GROK_PREVIEW_CLIENT_SECRET` | Optional. Lets "Sign in with Grok" work in the App Builder live preview (`*.grok-sandbox.com`) when the host does not inject `GROK_AUTH_*`. The id defaults to `grok_preview`. If the secret is unset, preview sign-in stays off; production is unchanged |

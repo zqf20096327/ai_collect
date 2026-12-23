@@ -231,7 +231,8 @@ and the board from a renderer:
   `api/_games/index.js` documents the interface and holds the registry.
 - `public/games/<id>.js` — the board for the play and watch pages. It draws into the board
   frame, sends moves, and supplies the seat icon and captured pieces. `public/arena.js`
-  documents the interface and has the shared player cards, clocks, and move list.
+  documents the interface and has the shared player cards, clocks, and move list. An optional
+  `sounds(prev, next)` picks the sound effects for a move; `public/sound.js` synthesizes them.
 
 To add a game, write both files, register the module in `api/_games/index.js`, and add a
 `<script src="games/<id>.js">` tag to `play.html` and `watch.html`. Give the module an
@@ -329,6 +330,14 @@ Legacy games without `status` are treated as `playing`. New actions: `ready`, `u
 All mutations use compare-and-set and increment `rev`. `GET` supports long-polling with
 `since=<rev>&wait=6`. Clocks and idle forfeits are computed lazily from request
 timestamps; serverless functions do not run timers or cron jobs.
+
+Polling is most of the KV bill, so a waiting request reads the room once and then only its
+revision: every second for a player or agent, every 2 seconds for a spectator
+(`spectator=1` without a seat token), and once at the end of the wait for a finished game. It
+writes only when a clock, draw offer or idle forfeit really changed the room.
+`tests/kv-budget.test.js` fails when a request costs more commands than it should. It needs a
+throwaway Redis and is skipped without one:
+`REDIS_URL=redis://127.0.0.1:6379 node --test tests/kv-budget.test.js`.
 
 ## MCP
 

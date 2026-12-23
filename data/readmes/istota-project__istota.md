@@ -16,7 +16,7 @@ Istota runs on your own server or in a VM on your Mac. It combines chat, persist
 
 Istota has been in active development since February 2026. The application, task history, and personal records live on infrastructure you control, and the installer brings up a working system.
 
-[Documentation](https://istota.cynium.com/docs/) · [Security model](docs/explanation/security.md) · [Changelog](CHANGELOG.md) · [EUPL-1.2](LICENSE)
+[Documentation](https://istota.cynium.com/docs/) · [First steps](docs/tutorials/first-conversation.md) · [Security model](docs/explanation/security.md) · [Changelog](CHANGELOG.md) · [EUPL-1.2](LICENSE)
 
 ## Install
 
@@ -59,7 +59,7 @@ The older standalone single-user install was removed. The Mac app offers to impo
 
 ### After setup
 
-Start in web chat. Chat, memory, task execution, and scheduling are included. Modules are on by default; turn off any you don't use, and connect accounts for email, calendars, or other external services. Their integrations ship with Istota; you still supply the accounts and credentials.
+Start in web chat; [Your first conversation with Istota](docs/tutorials/first-conversation.md) leads you through it. Chat, memory, task execution, and scheduling are included. Modules are on by default; turn off any you don't use, and connect accounts for email, calendars, or other external services. Their integrations ship with Istota; you still supply the accounts and credentials.
 
 Use `sudo istota-stack update` on the server or `istota-stack update` on the Mac to install the newest signed release. Updates build on your machine and preserve configuration and data. `istota-stack rollback` (with `sudo` on the server) returns to the previous release when its image can read the current database.
 
@@ -74,7 +74,7 @@ The applications hold your records, the scheduler runs background work, and the 
 - **Work between conversations.** Reminders, recurring prompts, briefings, and heartbeat checks run through the scheduler. Repeatable operations can run as scheduled commands without calling a model.
 - **Memory you can inspect.** Markdown memory, conversation search, a temporal knowledge graph, and reusable playbooks carry context between tasks. Memory is scoped to users, rooms, and groups.
 
-The toolset is extensible. Operators can override a skill's instructions, users can add their own instructions to a skill, contributors can add new skills, and anyone can ship a skill in its own package as a plugin. See the [list of skills](docs/reference/skills.md), [per-skill overlays](docs/how-to/extend/adjust-a-skill.md), [adding skills](docs/development/adding-skills.md) and [skill plugins](docs/explanation/plugins.md).
+The toolset is extensible. Users can add their own instructions to a skill, and operators can replace a skill's instructions or add a custom skill as a plugin, with or without a program. Contributors can add skills to Istota itself. See [which way fits what you want](docs/how-to/extend/index.md), the [list of skills](docs/reference/skills.md), [per-skill overlays](docs/how-to/extend/adjust-a-skill.md), [adding skills](docs/development/add-a-bundled-skill.md) and [skill plugins](docs/explanation/plugins.md).
 
 ## A web UI for the work and its records
 
@@ -149,7 +149,7 @@ uv sync --extra test
 npm --prefix web ci
 ```
 
-Start with the [development setup](docs/development/setup.md), [architecture overview](docs/architecture/overview.md), and [testing guide](docs/development/testing.md). Linux sandbox and deployment changes have dedicated test tiers; the ordinary unit suite does not exercise those boundaries.
+Start with the [development setup](docs/development/setup.md), [overview of the code](docs/development/internals/overview.md), and [testing guide](docs/development/testing.md). Linux sandbox and deployment changes have dedicated test tiers; the ordinary unit suite does not exercise those boundaries.
 
 ## License
 
@@ -157,4 +157,4 @@ Start with the [development setup](docs/development/setup.md), [architecture ove
 
 ---
 
-© 2026 [Stefan Kubicki](https://kubicki.org) · A [CYNIUM Lamplight](https://lamplight.cynium.com) release
+© 2026 [Stefan Kubicki](https://kubicki.org) · A [CYNIUM Lamplight](https://lamplight.cynium.com) release <!-- private-data-ok -->

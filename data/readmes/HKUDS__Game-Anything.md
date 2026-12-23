@@ -14,6 +14,10 @@ English · [简体中文](README_zh.md) · [Türkçe](README_tr.md) · [Portugu�
 
 <p><a href="https://agx.cool/"><img src="assets/readme/agx-mark.svg" height="28" align="absmiddle" alt="AGX logo"></a> <a href="https://agx.cool/"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/399204"><img src="https://trendshift.io/api/badge/trendshift/repositories/399204/daily" height="55" alt="Trendshift daily ranking"/></a>
+</p>
+
 <!-- BEGIN SITE BADGES -->
 
 [![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![CI workflow](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license] [![npm version](https://img.shields.io/npm/v/game-anything?style=flat&logo=npm&logoColor=white)](https://www.npmjs.com/package/game-anything)
@@ -82,6 +86,12 @@ Explore these subjects in [22 browser games][gamehub].
 In [Twelve Months at the Bank][play-monetary], you set interest rates. What if you bought stocks after each rate cut? Work with **[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)**, your personal trading agent, to define entry and exit rules, backtest the strategy, and track it in a paper trading account.
 
 ## 📰 News
+
+- **2026-12-24** 🎮 **When does the water stop flowing?** In [Three Glass Jars](eval/independent-player/README.md), one player guessed. After a change to the preview, a fresh player predicted the result before pouring. Configure an [independent player](integrations/HOSTS.md) to try this loop in your own game.
+
+  **30 editable game components** · [Sound, 3D and simulation](eval/code-to-anything/README.md) · [Three.js models](eval/three-atelier/README.md) · [Interactive art](eval/interactive-arts/README.md)
+
+- **2026-12-23** 🚂 **20 playable Canvas scenes to remix.** In [鲸落驿](harness/reuse/community/folio-whalefall), collect three sparks, light the signal and board the night train. Thanks to [@TAN-Yiyang](https://github.com/TAN-Yiyang) for contributing all 20 scenes in [#93](https://github.com/HKUDS/Game-Anything/pull/93). Search for `鲸落驿` with `find_parts` to try the demo and edit the code.
 
 - **2026-12-22** 🧠 **Teaching AI to design better games.** We've unified [38 specialist Skills](integrations/skills) in a shared library. [Playable examples](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) cover six design challenges across core mechanics, control feel, level progression, enemy behavior, economy balance and replayability. Your agent can [replay the same moves under different rules](integrations/skills/ga-game-design/references/tide-review.md), compare outcomes and refine the gameplay.
 

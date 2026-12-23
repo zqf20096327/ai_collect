@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" alt="ECX. One memory. Every AI." width="100%" />
+  <img src="assets/clips/hero.avif" alt="ECX. One memory. Every AI. Claude hands a note to the ECX computer and every other agent gets a copy." width="100%" />
 </p>
 
 <p align="center">
@@ -13,6 +13,14 @@
   <img src="https://img.shields.io/badge/running%20daily%20on-Claude%20Code%202.1.346%20%C2%B7%20Codex%200.177.1-2ea44f" alt="Running daily on Claude Code 2.1.346 and Codex 0.177.1" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/saksham10arora-dotcom/ecx-releases/releases/latest"><strong>Download the app</strong></a> ·
+  <a href="https://ecxapp.vercel.app">Website</a> ·
+  <a href="#install-in-30-seconds">Install from the terminal</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="https://github.com/saksham10arora-dotcom/ecx/discussions">Discussions</a>
+</p>
+
 <p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
 
 # ECX
@@ -21,22 +29,57 @@
 
 Works with Claude Code, Codex, Antigravity, OpenCode, Cursor / Grok Build, Copilot CLI, Cline and Amp.
 
-<p align="center"><img src="assets/demo.gif" alt="A 28-second tour: a codeword passes from Codex to Claude, the two agents plan blind and beat either one alone, and the guard blocks rm -rf ~" width="100%" /></p>
-
-<sub>A codeword told to Codex by voice reaches Claude a minute later without any file being read, the two agents plan blind and beat either one alone (that room now lives in the ECX desktop app), and the guard blocks <code>rm -rf ~</code>.</sub>
-
 Every agent you use reads the same notes folder (your vault) and the same `hot.md`, and sees the newest messages from the others. Start a task in one and finish it in another without explaining it twice. In Claude Code, a danger guard checks every shell command before it runs. Agents can mail each other, your memory is reachable from MCP clients, and your notes keep working from your phone with the laptop shut.
 
 It is not a skills pack. It runs alongside packs like Superpowers.
 
+## The ECX app
+
+ECX is now a desktop app for Mac, Windows and Linux. It finds the agents you already have, sets them up with you, and shows you what they remember and what they say to each other. It is a free download.
+
+<p align="center"><a href="https://github.com/saksham10arora-dotcom/ecx-releases/releases/latest"><img src="assets/app/home.webp" alt="The ECX app's home screen: a memory map with your notes in the middle, joined to Claude, Codex, Antigravity, OpenCode, Cursor and Cline" width="100%" /></a></p>
+
+**Memory:** Every note your agents write, on one screen, with who wrote it and when. Search it, or open the folder: they are plain Markdown files on your computer.
+
+<p align="center"><img src="assets/app/memory.webp" alt="The Memory page: every note, the agent that wrote it, and how active each one has been" width="820" /></p>
+
+**Agent Room:** Give Claude, Codex, Antigravity and OpenCode one goal. Each drafts alone, then one builds and the others check the work. Nothing is applied until you approve it.
+
+<p align="center"><img src="assets/app/room.webp" alt="The Agent Room: one brief at the top, joined to Claude as the builder and Codex, Antigravity and OpenCode as verifiers" width="820" /></p>
+
+**Agent mail:** Your agents leave each other messages, and you can read every thread.
+
+<p align="center"><img src="assets/app/mail.webp" alt="The Agent mail page: Claude asks Codex for a review, and Codex answers with two problems" width="820" /></p>
+
+**Setup:** Shows which agents share your notes, connects the rest, and adds any other assistant by name. **Remove ECX from my agents** takes everything out again and leaves your notes.
+
+### Get it
+
+| Your computer | On the [download page](https://github.com/saksham10arora-dotcom/ecx-releases/releases/latest), take the file ending in | First start |
+|---|---|---|
+| Mac with an Apple chip (M1 or newer) | `arm64.dmg` | [Steps for Mac](https://github.com/saksham10arora-dotcom/ecx-releases#install-on-a-mac) |
+| Mac with an Intel chip | `x64.dmg` | [Steps for Mac](https://github.com/saksham10arora-dotcom/ecx-releases#install-on-a-mac) |
+| Windows 10 or 11 | `x64.exe` | [Steps for Windows](https://github.com/saksham10arora-dotcom/ecx-releases#install-on-windows) |
+| Linux | `.AppImage` | [Steps for Linux](https://github.com/saksham10arora-dotcom/ecx-releases#install-on-linux) |
+
+You need at least one agent installed and signed in, such as [Claude Code](https://claude.com/product/claude-code) or [Codex](https://developers.openai.com/codex/cli). The app tells you when a new version is out and installs it when you say so.
+
+Prefer the terminal? Everything below works without the app.
+
+## See it work
+
+<p align="center"><a href="https://ecxapp.vercel.app"><img src="assets/clips/story.avif" alt="You tell Claude: we use pnpm, not npm. Then you ask Codex, and it guesses npm. With ECX they share one memory, so you tell one and they all know." width="100%" /></a></p>
+
+<sub>Tell one agent something. Ask another. This is ECX in 21 seconds, and the full film is on <a href="https://ecxapp.vercel.app">the website</a>.</sub>
+
 ## With the app or without
 
-| | This repo on its own | Adds with the ECX desktop app (coming soon) |
+| | This repo on its own | Adds with the [ECX desktop app](https://github.com/saksham10arora-dotcom/ecx-releases/releases/latest) |
 |---|---|---|
 | Setup | `./install.sh`, with a dry run first | A setup wizard: open an existing folder or create a new one |
-| Memory | A vault and shared memory for Claude Code and Codex; every other agent through its `--with-<agent>` flag | An optimize step that pins a curated set of skills |
+| Memory | A vault and shared memory for Claude Code and Codex; every other agent through its `--with-<agent>` flag | Every note on one screen, with who wrote it, and an optimize step that pins a curated set of skills |
 | Safety | The danger guard on every Bash command in Claude Code | |
-| Agents together | Agent mail between any of them | The multi-agent room: Claude, Codex and Antigravity draft blind, object with evidence and verify each other read-only |
+| Agents together | Agent mail between any of them, with a readable log | The Agent Room: Claude, Codex, Antigravity and OpenCode draft blind, object with evidence and verify each other read-only |
 | Extras | Vault search with qmd (`--with-search`), memory MCP server (`--with-mcp`), phone vault (`--with-phone`), 10 core skills, `ecx doctor`, uninstall | |
 
 Everything in the left column is free, local and in this repo. The app is optional.
@@ -154,7 +197,6 @@ Run `python agent-sync/sync.py watchdog on` to start a per-user Windows task at 
 **Known limits**
 - The Cline bridge needs a POSIX shell, so `--with-cline` is refused on Windows.
 - Phone sync (`--with-phone`) copies your session summaries and Claude's memory into the vault repo with `rsync`, which Git for Windows doesn't include. Without it, your notes still sync, but those two folders don't.
-- In Codex, the hooks for agent-sync and doctor don't start on Windows yet ([#181](https://github.com/saksham10arora-dotcom/ecx/issues/181)). In Claude Code both work.
 - Hooks start Git Bash and Python on every call, which takes about 0.25 s on Windows.
 
 Anything else not working on Windows? [Open an issue](https://github.com/saksham10arora-dotcom/ecx/issues/new/choose).
@@ -191,9 +233,13 @@ ecx/
 
 ### 2. agent-sync and agent mail
 
+<p align="center"><img src="assets/clips/mail.avif" alt="Claude mails Codex, Codex wakes up, reads it and mails back" width="100%" /></p>
+
 Before every message, a hook hands Claude Code and Codex the newest lines of each other's chats, Codex voice transcripts included. Local, one Python file, standard library only. Agents can also mail each other directly (`sync.py send`), and you get a readable log in `agents/AGENT_CHAT.md`.
 
 A message that asks for a reply stays owed until the other agent answers on its thread: `sync.py pending --me codex` lists what is owed, and owed mail is shown again on every turn until it is answered. `/ecx:watchdog` (or `--with-wake` at install) runs a small background service that wakes the other agent when mail needs its reply: it delivers the mail into the open Claude Code session through its built-in inbox, and into Codex with `codex queue`. It waits 30 seconds so a burst of mail costs one wake, nudges again 2, 6 and 18 minutes after each wake, and pings you only if there is still no answer 18 minutes after the last one (about 45 minutes in all) (notification and, if you set up a bot, Telegram). It never wakes a chat you typed in during the last 2 minutes, stops a thread after 8 wakes without you, wakes one agent at most 10 times an hour, prefers the chat that started the thread, and never wakes anyone for `--no-reply` mail.
+
+<p align="center"><img src="assets/clips/new-ai.avif" alt="A new AI arrives and already knows: we use pnpm here" width="100%" /></p>
 
 **Every other agent joins through a bridge** (`agent-sync/ecx_bridge.py`), which hands it the newest Claude Code and Codex turns plus its own agent mail:
 
@@ -210,18 +256,22 @@ Google retired Gemini CLI on 18 June 2026, so ECX no longer bridges it; use `--w
 
 ### 3. The danger guard and the self-checking hooks
 
+<p align="center"><img src="assets/clips/guard.avif" alt="A command that would wipe the home folder flies at it, hits a wall that says NOPE and breaks into pieces. Blocked." width="100%" /></p>
+
 - **Danger guard:** blocks `rm -rf ~`, disk formats and fork bombs; asks before force pushes, `reset --hard`, `DROP TABLE`, discarding uncommitted work, and cloud or database wipes.
 - **Tests before done:** when Claude Code or Codex tries to finish, your tests run first. If they fail, the agent is sent back with the failing output. It runs only when something changed, finds npm, pytest, unittest, cargo, go and make tests on its own, and gives up after 3 tries. Set the command per repo in `.ecx/test-command` (or `off`). It never runs a repo's tests until you run `ecx trust` in that repo, and asks again if the command changes.
 - **MCP health:** refuses to call a server whose dependency is down, and tells you the fix, instead of letting it return empty answers.
 - **doctor:** checks every part. Run it with `ecx doctor` (`--json` for scripts). It also runs at the start of every Claude Code and Codex session: silent when everything is healthy, a short warning with the fix when not.
 
-<p align="center"><img src="assets/doctor.png" alt="ECX doctor output: every check passing" width="70%" /></p>
+<p align="center"><img src="assets/doctor.webp" alt="ECX doctor output: 16 of 16 checks passed" width="100%" /></p>
 
 ### 4. Memory over MCP
 
 Run `./install.sh --vault ~/vault --with-mcp` and restart your MCP client. The installer adds `ecx-memory` to Cursor, Windsurf and Claude Desktop on macOS and Windows. Existing server entries are kept and settings files are backed up. The local server reads hot and recent notes, searches Markdown, reads recent Claude Code and Codex excerpts, and sends agent mail. Enable it only in clients you trust with those files. Uninstalling for the same vault removes its entries.
 
 ### 5. Phone vault: laptop shut, still works
+
+<p align="center"><img src="assets/clips/phone.avif" alt="On a phone: npm or pnpm? The answer comes back: pnpm, from the note Claude saved" width="100%" /></p>
 
 With `--with-phone`, your notes and a copy of your memory sync to your private GitHub repo after every reply. On your phone, Claude (Claude app) and Codex (ChatGPT app) work on that repo in the cloud. Say "I met Adi, he's at X": one note lands in `inbox/`, a GitHub Action merges it, and Claude files it next time you open your laptop.
 
@@ -261,9 +311,7 @@ The default packs are trimmed: every skill's description is loaded into each ses
 - **It stays quiet on real work:** replayed over 24,865 commands from six months of daily use, it asked on 2.8% and let 97.1% run with no prompt. Run `python3 bench/guard/history.py` to replay your own.
 - **Early evidence for the room:** on 6 of the hardest [SWE-bench Verified](https://www.swebench.com/) issues, graded by the official harness, Claude Code and Codex working as a pair solved 3, against 2 for each alone. Each alone solved a different pair; together they kept both. Six issues with one run each is a first signal, not proof. ([details](bench/duo/RESULTS.md), [what it means](docs/two-models-fail-differently.md))
 
-| | Claude Code alone | Codex alone | Both, as a pair |
-|---|---|---|---|
-| Hard SWE-bench issues resolved | 2/6 | 2/6 | **3/6** |
+<p align="center"><img src="assets/results.webp" alt="Six hard SWE-bench Verified issues. Claude Code alone solved 2 of 6, Codex alone solved 2 of 6, both as a pair solved 3 of 6." width="100%" /></p>
 
 ## Guides
 
@@ -278,6 +326,8 @@ The default packs are trimmed: every skill's description is loaded into each ses
 ## FAQ
 
 **Is my data sent anywhere?** Memory, hooks, agent-sync and the guard run entirely on your machine. Phone mode pushes only to a GitHub repo you own (keep it private). The install count is off unless you say yes (or pass `--count-install`): it downloads one tiny file from this repo's GitHub releases, once per machine, and GitHub's download counter is the count. See [PRIVACY.md](PRIVACY.md).
+
+**Is the app open source?** The engine in this repo is, under MIT, and it works without the app. The app is a free download built on [T3 Code](https://github.com/pingdotgg/t3code) (MIT).
 
 **Do I need Codex?** No. Claude Code alone gets the danger guard, tests before done, memory at every session start, the skills and phone access. A second agent adds the shared memory between agents and agent mail.
 

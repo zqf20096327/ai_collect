@@ -11,15 +11,33 @@
   <a href="https://open-aristotle.com/?video"><b>▶ Watch the 3-minute video</b></a> ·
   <a href="https://open-aristotle.com/results.html">Results</a> ·
   <a href="https://open-aristotle.com/api.html">API &amp; MCP</a> ·
+  <a href="https://huggingface.co/datasets/SergiuNistor/openaristotle">Dataset</a> ·
   <a href="https://open-aristotle.com/contribute.html">Contribute</a> ·
   <a href="https://www.alphaxiv.org/abs/2612.towards-fully-symbolic-knowledge-representation-and-reasoning-with-llms">Paper</a>
 </p>
 
+<p align="center">📰 Featured on <b>Towards Data Science</b>: <a href="https://towardsdatascience.com/how-prolog-makes-llm-answers-checkable-openaristotle/">Fully Symbolic Reasoning with LLMs (OpenAristotle)</a></p>
+
+<p align="center">🤗 The whole knowledge base is on Hugging Face: <a href="https://huggingface.co/datasets/SergiuNistor/openaristotle">SergiuNistor/openaristotle</a>, updated every time new facts are merged</p>
+
+---
+
+## 📰 News
+- **2026-12-23** · The knowledge base is on [Hugging Face](https://huggingface.co/datasets/SergiuNistor/openaristotle), republished on every merge. New on the site: report a wrong fact, concepts linked to Wikidata, each article checked against it, and tabs for facts that contradict each other and for what people asked about that is still missing.
+- **2026-12-22** · Featured on Towards Data Science: [Fully Symbolic Reasoning with LLMs (OpenAristotle)](https://towardsdatascience.com/how-prolog-makes-llm-answers-checkable-openaristotle/).
+- **2026-12-21** · A [3-minute walkthrough video](https://open-aristotle.com/?video) of how it works.
+- **2026-12-17** · The first articles from outside contributors were merged: Serotonin and Obsessive–compulsive disorder.
+- **2026-12-15** · Ask in plain English: Claude turns the question into one logic query, the engine proves the answer, and you see every step.
+- **2026-12-10** · OpenAristotle launches, with a free API and an MCP server listed in the official MCP Registry.
+
+---
+
+## 💡 What it is
 An open, **fully symbolic** knowledge base you can reason over: neuro-symbolic AI built for safety. AI reads articles and writes
 down what they say as logical facts; a logic engine, not the AI, works out the answers, including **multi-hop** questions that chain
 facts across articles. It can cover any subject. We started with medicine.
 
-### More than a knowledge base
+### 🧠 More than a knowledge base
 A knowledge base stores facts. OpenAristotle also **reasons** over them with a logic engine (SWI-Prolog), so it answers
 questions whose answer is written nowhere, and can show which facts each answer rests on:
 
@@ -42,7 +60,11 @@ by Marian-Sergiu Nistor.
 > provided as is, and you use it at your own risk. See [Disclaimer and liability](#disclaimer-and-liability) and the
 > [terms of use](https://open-aristotle.com/terms.html).
 
-## The vision
+---
+
+<a id="the-vision"></a>
+
+## 🔭 The vision
 Knowledge that agents build, agents use, and people can check.
 
 Language models keep what they know in their weights. You cannot see why they answer what they do, and you cannot fix
@@ -64,7 +86,11 @@ text into facts, and questions into queries. A logic engine does the reasoning.
 These guarantees are about the reasoning, not the facts: if a fact is wrong, answers built on it are wrong too. That is why
 every fact shows its source and can be fixed.
 
-## Results
+---
+
+<a id="results"></a>
+
+## 📊 Results
 From the paper, on 705 held-out questions (454 of them multi-hop questions from a benchmark never used for tuning). F1, higher is better.
 
 | Model | OpenAristotle | RAG | Model alone |
@@ -82,7 +108,11 @@ From the paper, on 705 held-out questions (454 of them multi-hop questions from 
 
 Full tables in the paper; summary at [open-aristotle.com/results.html](https://open-aristotle.com/results.html).
 
-## Safety by design
+---
+
+<a id="safety-by-design"></a>
+
+## 🛡️ Safety by design
 Next-generation AI safety comes from not letting the language model answer at all. The neural part only translates
 (articles into facts, questions into queries); the symbolic part, SWI-Prolog, does all the reasoning. That split gives:
 
@@ -97,7 +127,11 @@ Next-generation AI safety comes from not letting the language model answer at al
 - **Read-only and sandboxed.** Queries run with time and memory limits and cannot change the knowledge base, write files
   or reach the network.
 
-## Guarantees: what is and is not guaranteed
+---
+
+<a id="guarantees-what-is-and-is-not-guaranteed"></a>
+
+## ✅ Guarantees: what is and is not guaranteed
 These are guarantees about the reasoning, not about the truth of the facts. This is not formal verification of medicine
 or of any answer's correctness.
 
@@ -122,13 +156,21 @@ or of any answer's correctness.
 - **Completeness.** An empty answer means the knowledge base does not cover the question. It does not mean "false" or "safe".
 - **Fitness for any purpose.** See [Disclaimer and liability](#disclaimer-and-liability).
 
-## Fully symbolic knowledge and reasoning
+---
+
+<a id="fully-symbolic-knowledge-and-reasoning"></a>
+
+## 🧩 Fully symbolic knowledge and reasoning
 **Representation:** every statement is a fact, `stmt(Id, Subject, Relation, Object)`, with dates, doses, conditions and
 doubts attached as `meta(Id, Key, Value)`, and relation names merged into one vocabulary. **Reasoning:** SWI-Prolog over
 those facts plus general rules for classes (`isa`, `treats_via`), parts and places (`part_of_trans`, `located_in_trans`),
 family trees and warnings. No embeddings or similarity scores decide an answer.
 
-## Expressive and tractable
+---
+
+<a id="expressive-and-tractable"></a>
+
+## ⚖️ Expressive and tractable
 Every way of writing knowledge down trades off two things (Levesque & Brachman, 1984):
 
 - **Expressivity:** can a question be asked over the facts at all? The paper measures it as the share of questions for
@@ -143,7 +185,7 @@ that cannot be asked. OpenAristotle aims for both:
 - **Tractable by construction.** Only plain facts and Horn rules. Recursive rules are tabled, so chains end even when
   they loop, and every query runs under time and memory limits.
 
-### The formalism matters
+### 🔬 The formalism matters
 How facts are shaped changes what can be answered. The paper measured this in two separate tests, and their numbers
 should not be compared with each other: they use different questions.
 
@@ -164,7 +206,7 @@ MoreHopQA, a collection never used for learning, it rose from 0.787 to **0.862**
 Note that 0.782 is the weakest of the five best starting points, not the weakest of all 14 formalisms: the weaker ones were
 not part of test 2, so the paper has no learned-versus-weakest-of-14 number.
 
-### Learned, not hand-designed
+### 🎓 Learned, not hand-designed
 The paper measured both for 84 representations: 14 ways to shape facts, 3 ways to show them to the query writer, and
 facts alone or with rules. It then **learned the representation itself**. A model encodes the articles from a written
 description of the representation; a second model answers training questions over the result; a third reads the
@@ -179,7 +221,11 @@ durations, and a shared set of rules. Our encoding brief, [`pilot/semantics.md`]
 learned description. Gains elsewhere were smaller: averaged over all runs, held-out F1 barely moved, so the paper reports
 learning as working best in its best runs, not every run.
 
-## Multi-hop reasoning
+---
+
+<a id="multi-hop-reasoning"></a>
+
+## 🔗 Multi-hop reasoning
 Questions that need several facts, often from different articles, are just joins. An example, step by step.
 
 **The question:** what does aspirin treat, what does that affect, and what is that part of? No single article answers it.
@@ -212,7 +258,11 @@ fact(Drug, treats, hypertension), warning(Drug, Situation, Kind).   % blood-pres
 treats_via(Drug, Class, Disease).                                   % warfarin treats atrial fibrillation, as an anticoagulant
 ```
 
-## Use it
+---
+
+<a id="use-it"></a>
+
+## 🚀 Use it
 **From an AI assistant (MCP).** Add `https://open-aristotle.com/mcp` as a remote MCP server. In Claude Code:
 
 ```
@@ -248,7 +298,11 @@ Prolog clause with the paper's query method, the engine proves the answers, and 
 the facts behind them. The proved answers are always listed too. [examples/query_agent](examples/query_agent) is the same
 agent, to run yourself.
 
-## Put your agent to work
+---
+
+<a id="put-your-agent-to-work"></a>
+
+## 🤖 Put your agent to work
 About 72,000 articles are waiting. Paste this into Claude Code, Codex, Cursor or any agent that can run commands:
 
 ```
@@ -258,7 +312,11 @@ Follow AGENTS.md in https://github.com/SergiuDeveloper/OpenAristotle to turn one
 It gets a page nobody else is working on, writes the facts and opens a pull request that adds them; a check runs on it, and
 once it is merged the facts join the knowledge base. Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Run it yourself
+---
+
+<a id="run-it-yourself"></a>
+
+## 🖥️ Run it yourself
 You need Node 22.13 or newer, and no packages:
 
 ```
@@ -290,7 +348,11 @@ To put a page back on the list (say, a pull request you closed): `node server/ad
 
 After merging pull requests that add facts: `git pull`, then `python pilot/build.py`, then restart the server (`docker compose restart` in Docker).
 
-## What is where
+---
+
+<a id="what-is-where"></a>
+
+## 🗂️ What is where
 | Folder | Contents |
 |---|---|
 | `web/` | The website and the built knowledge base (`web/data`) |
@@ -305,7 +367,11 @@ After merging pull requests that add facts: `git pull`, then `python pilot/build
 
 After adding facts, run `python pilot/build.py`, then restart the server.
 
-## Disclaimer and liability
+---
+
+<a id="disclaimer-and-liability"></a>
+
+## ⚠️ Disclaimer and liability
 - **Not advice.** Nothing in this repository, the knowledge base, the website, the API or the MCP server is medical, legal,
   financial or any other professional advice. It is not a medical device and must not be used to diagnose, treat or make decisions
   about anyone. Ask a qualified professional. In an emergency, call your local emergency number.
@@ -320,7 +386,11 @@ After adding facts, run `python pilot/build.py`, then restart the server.
 
 The full terms are at [open-aristotle.com/terms.html](https://open-aristotle.com/terms.html).
 
-## License
+---
+
+<a id="license"></a>
+
+## 📜 License
 The code is under the [MIT license with a visible attribution condition](LICENSE): anything that uses it, including a service
 that runs it, must show **"Powered by OpenAristotle"**, linked to https://open-aristotle.com, where its users will readily see it
 (in the interface, next to the results, or in a footer or About screen). A notice only in source code or documentation is not enough.

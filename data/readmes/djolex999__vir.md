@@ -23,7 +23,7 @@ developer-tools, mcp, local-first, cross-platform, llm-wiki
   <a href="https://www.npmjs.com/package/@djolex999/vir-cli"><img src="https://img.shields.io/npm/v/@djolex999/vir-cli?color=7c6af7&label=npm" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/@djolex999/vir-cli"><img src="https://img.shields.io/npm/dw/@djolex999/vir-cli?color=4fd1a0" alt="npm downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="license"></a>
-  <a href="#project-status"><img src="https://img.shields.io/badge/tests-1826%20passing-22c55e" alt="tests"></a>
+  <a href="#project-status"><img src="https://img.shields.io/badge/tests-1858%20passing-22c55e" alt="tests"></a>
   <a href="#project-status"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-lightgrey" alt="platforms"></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-c084fc" alt="mcp"></a>
   <a href="#"><img src="https://img.shields.io/badge/local--first-yes-f59e0b" alt="local-first"></a>
@@ -189,8 +189,10 @@ worse results, not better."_ Fair. Vir addresses it in layers:
   are a visible state, never a silent default.
 - **Confidence scores on every note**, written into the frontmatter
   (`confidence: 0.xx`). A cheap heuristic pre-filter drops low-signal sessions
-  before any LLM call; classification then scores what survives, and anything
-  at or below `0.6` is dropped before the more expensive distill step.
+  before any LLM call; classification then rates how much each session is worth
+  remembering (0 to 3), and 0 or 1 is dropped before the more expensive distill
+  step. The reason is written to `~/.vir/daemon.log`, and `vir doctor` shows how
+  often it happens.
 - **Opt-in `CLAUDE.md` sync.** Nothing vir generates touches your prompt
   context automatically. `vir sync-claude` shows a diff and waits for your
   confirmation. You decide what reaches Claude. Notes that `vir audit` or
@@ -538,6 +540,7 @@ with your distro, init system, and Node version.
 | `vir doctor`                | cheap | 15 install/config checks                  |
 | `vir notifications`         | free  | Allow vir's macOS notifications + send a test |
 | `vir reconcile`             | $$    | Retry sessions that failed, cache-bypassed |
+| `vir reconcile --not-kept`  | $$    | Retry sessions dropped before 0.44.2      |
 | `vir mcp install`           | free  | Register the MCP server with Claude Code  |
 
 Most commands take `--dry-run`, `--yes`, or `--json` where they make sense;
@@ -796,8 +799,8 @@ improvements. Delete it any time; disable it with `"logQueries": false` in
 
 |                |                                           |
 | -------------- | ----------------------------------------- |
-| Version        | 0.44.1                                    |
-| Tests          | 1826 passing                              |
+| Version        | 0.45.1                                    |
+| Tests          | 1858 passing                              |
 | Platforms      | macOS (launchd), Linux (systemd/cron)     |
 | Node           | 20+                                       |
 | First-run cost | $1 to $5 (Kie.ai optional, ~72% cheaper)  |

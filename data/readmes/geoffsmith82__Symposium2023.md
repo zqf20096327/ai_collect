@@ -52,7 +52,7 @@ The example programs below is an attempt to demonstrate the capabilities availab
 	read back to you.
 	![image](./VoiceRecognition/screenshot-hal9000.png)
   - [Image generation](./ImageGeneration)
-    - generate an image using text that you provide using OpenAI's DALLE-2 and DALLE-3 API.
+    - generate an image using text that you provide using OpenAI's image API, Google Gemini, xAI, Replicate or Recraft.
   - [MCP](./MCP)
     - creates a Media Context Protocol (MCP) Server demonstrates the MCP protocol querying for current weather conditions.
   - [ProcessInvoice](./ProcessInvoice)
@@ -63,17 +63,31 @@ The example programs below is an attempt to demonstrate the capabilities availab
 	
 ### Project Supports LLM Features
 
-| Feature              | GPT-4o | Azure OpenAI Service | Groq | xAI's Grok | Anthropic's Claude | Google's Gemini | Mistral | DeekSeek |
-|----------------------|--------|-----------------------|------|------------|--------------------|-----------------|--------|----------|
-| **Vision Support**   | ✔     |   ✔                  | ✔    | ✔         | ✔                 |  ✔              |  ✔    |  *       |
-| **Function Calling** | ✔     |   ✔                  | ✔    | ✔         | ✔                 |  ✔              |  ✔    |  ✔      |
-| **Image Generation** |        |                      |       | ✔ %       |                    |                  |       |          |
-| **Audio Output**     |        |                      |       |            |                    |                  |       |          |
-| **Structured Outputs**|       |                      |       |            |                    |                  |       |          |
- 
- *Feature not currently supported/implementated
- 
- % Supported via separate Image Generation API.
+| Provider | Streaming | Vision Support | Function Calling | Structured Outputs | Image Generation | Audio Output |
+|----------|:---------:|:--------------:|:----------------:|:------------------:|:----------------:|:------------:|
+| **OpenAI**               | ✔ | ✔   | ✔   | ✔   | ✔ % | ✔ % |
+| **Azure OpenAI Service** | ✔ | ✔   | ✔   | ✔   |     |     |
+| **Anthropic's Claude**   | ✔ | ✔   | ✔   | ✔   |     |     |
+| **Google's Gemini**      | ✔ | ✔   | ✔   | ✔   | ✔ % |     |
+| **xAI's Grok**           | ✔ | ✔   | ✔   | ✔   | ✔ % |     |
+| **Mistral**              | ✔ | ✔   | ✔   | ✔   |     |     |
+| **Groq**                 | ✔ | ✔ # | ✔   | ✔ + |     |     |
+| **DeepSeek**             | ✔ | ✔ # | ✔   | *   |     |     |
+| **OpenRouter**           | ✔ | ✔ # | ✔ # | ✔ # |     |     |
+| **Hugging Face**         | ✔ | ✔ # | ✔ # |     |     |     |
+| **Ollama** (local)       | ✔ | ✔ # | ✔ # |     |     |     |
+
+A blank means the feature is not implemented in this project. The provider itself may still offer it.
+
+ \# Depends on the model you choose. For example, Groq's default model in this project does not accept images, and only DeepSeek's `deepseek-flash` does.
+
+ % Supported via a separate class: [image generation](./Libs/ImageGeneration) or [text to speech](./Libs/TextToSpeech).
+
+ \+ Cannot be used in the same request as function calling.
+
+ \* DeepSeek can return JSON, but does not enforce a schema.
+
+[Replicate](https://www.replicate.com) and [Recraft](https://www.recraft.ai) are supported for image generation only.
 	
 ### Questions / Need Help?	
    Create an issue and I will respond to it.
@@ -82,9 +96,10 @@ The example programs below is an attempt to demonstrate the capabilities availab
   - Google - Text to Speech, LLM, Translate
   - Microsoft Azure - Text to Speech, GPT, Translate
   - Amazon - [Text to Speech](https://aws.amazon.com/polly/), [Translate](https://aws.amazon.com/translate/)
-  - [Anthropic](https://www.anthropic.com) claude-3-opus, claude-3-7-sonnet and claude-3-5-haiku, supporting one of largest context windows currently available (200k tokens)
+  - [Anthropic](https://www.anthropic.com) Claude models (claude-opus-5, claude-sonnet-5, claude-haiku-4-5), supporting up to a 1M-token context window
   - [X.AI](https://x.ai) grok LLM
   - [Replicate](https://www.replicate.com) access a wide range of models
+  - [Recraft](https://www.recraft.ai) raster and vector (SVG) image generation
   - [Huggingface](https://huggingface.co/) access a wide range of models
   - [OpenRouter](https://openrouter.ai) access a wide range of models
   - [ElevenLabs](https://beta.elevenlabs.io/) Text to Speech and Voice Cloning

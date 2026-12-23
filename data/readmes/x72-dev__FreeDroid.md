@@ -1,0 +1,154 @@
+<div align="center">
+
+<br />
+
+<img src="src/freehand/web/favicon.svg" alt="FreeDroid — On-Device AI Coding Agent and Linux Workbench for Android" width="150" height="150" />
+
+<h1>FreeDroid — On-Device AI Coding Agent for Android</h1>
+
+<p>
+  <strong>A 100% on-device AI coding agent and Linux workbench for Android—no laptop, no root, and no cloud lock-in.</strong><br />
+  Run a real Alpine Linux shell, Python 3.11, and any AI model directly from your phone with hardware-backed Zero-Key-Exposure security.
+</p>
+
+<p>
+  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest"><img src="https://img.shields.io/github/v/release/ygunasekhar72-ops/FreeDroid?style=flat-square&color=6333FF&label=release" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Android-arm64--v8a-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android arm64-v8a" />
+  <img src="https://img.shields.io/badge/runtime-Alpine%20Linux%20%2B%20Python%203.11-0EA5E9?style=flat-square&logo=linux&logoColor=white" alt="Alpine Linux + Python 3.11" />
+  <img src="https://img.shields.io/badge/size-19.7%20MB-FF3377?style=flat-square&logo=android&logoColor=white" alt="19.7 MB APK" />
+  <br />
+  <img src="https://img.shields.io/badge/VirusTotal-0%2F52%20Clean-10B981?style=flat-square&logo=virustotal&logoColor=white" alt="VirusTotal 0/52 Clean" />
+  <img src="https://img.shields.io/badge/license-MIT-64748B?style=flat-square" alt="License" />
+  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/stargazers"><img src="https://img.shields.io/github/stars/ygunasekhar72-ops/FreeDroid?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
+</p>
+
+<br />
+
+<p>
+  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest">
+    <img src="https://img.shields.io/badge/DOWNLOAD%20FREEDROID%20APK-LATEST-6333FF?style=for-the-badge&logo=android&logoColor=white" alt="Download FreeDroid APK" />
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest">Download</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#built-100-on-mobile-with-freedroid">Built on Mobile</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#zero-key-exposure-security">Security</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#build--test">Build from Source</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#license--attribution">License</a>
+</p>
+
+</div>
+
+---
+
+<h3 align="center" id="built-100-on-mobile-with-freedroid">Built 100% on Android with FreeDroid</h3>
+<p align="center">Real 3D WebGL worlds planned, coded, tested, and exported entirely on a phone—no laptop involved. Click either preview to launch live:</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://ygunasekhar72-ops.github.io/FreeDroid/fuji.html">
+        <img src="docs/assets/fuji-preview.jpg" alt="Fuji — A walk in Yamanashi (3D WebGL built on Android in FreeDroid)" width="100%" />
+      </a>
+      <br />
+      <strong><a href="https://ygunasekhar72-ops.github.io/FreeDroid/fuji.html">▶ Launch Fuji — A walk in Yamanashi</a></strong>
+      <br />
+      <sub>6 Yamanashi stops, rowing boat, drivable van, wind &amp; chime physics · <a href="docs/fuji.html">Offline HTML</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://ygunasekhar72-ops.github.io/FreeDroid/rive-gauche.html">
+        <img src="docs/assets/rive-gauche-preview.jpg" alt="Paris · Rive Gauche (3D WebGL built on Android in FreeDroid)" width="100%" />
+      </a>
+      <br />
+      <strong><a href="https://ygunasekhar72-ops.github.io/FreeDroid/rive-gauche.html">▶ Launch Paris · Rive Gauche (3D)</a></strong>
+      <br />
+      <sub>Left Bank, Luxembourg Gardens, 4 enterable interiors &amp; photo quests · <a href="docs/rive-gauche.html">Offline HTML</a></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+> [!NOTE]
+> **FreeDroid** is an independent, Android-only mobile port built on the open-source [Microsoft FreeHand](https://github.com/microsoft/FreeHand) engine (MIT License). It is not affiliated with, sponsored by, or endorsed by Microsoft Corporation.
+
+## Features
+
+| Capability | Details |
+| :--- | :--- |
+| **On-Device Linux & Python** | Bundled **Python 3.11** (Chaquopy) + unprivileged **Alpine Linux PRoot** sandbox so `bash`, `git`, package installs, and local dev servers run natively on stock Android. |
+| **Zero-Key-Exposure Vault** | API keys and OAuth tokens are encrypted at rest with **AES-256-GCM** in Android Keystore—never written as plaintext `auth.json` and completely unreachable from `bash`. |
+| **Multi-Provider Model Support** | Connect **ChatGPT / OpenAI** (with live WebSocket `response.steer`), **Anthropic Claude**, **Google Gemini / Vertex**, **GitHub Copilot**, **Azure / Bedrock**, or local OpenAI-compatible gateways, with a unified model picker and live mid-chat switching. |
+| **Multimodal & Archive Inputs** | Attach images, `.zip`/binary files (with safe automatic extraction), and `.mp4`/`.mov`/`.webm` videos (on-device keyframe extraction + audio transcription and offline acoustic timeline). |
+| **Mobile-First Workbench** | Faithful FreeHand agent harness with plain-English `bash` progress, editable `transcript.json`, live token/cost/time meter, and a Termux-style Terminal Extra-Keys bar (`ESC`, `TAB`, sticky `CTRL`, arrows, pipes, `PASTE`). |
+| **True Background Execution** | Start a coding task and switch freely to any other app—the Foreground Service + smart `WakeLock` keeps your agent running uninterrupted and notifies you when it finishes. |
+| **Android-Native MCP & Extensions** | Built-in in-process JSON-RPC 2.0 MCP transport, HTTP/stdio MCP servers, optional 1-click extensions, on-device XPBD cloth physics (`nedo`), built-in 3D/game production skills, and Play Protect–clean Android folder access via Storage Access Framework (SAF). |
+
+## Zero-Key-Exposure Security
+
+Unlike desktop agents where `bash` runs under the same user that owns plaintext API keys, FreeDroid physically separates credentials from shell execution on-device:
+
+```mermaid
+flowchart LR
+    UI["Mobile UI & Agent Harness"] --> Vault["Android Keystore Vault<br/>(AES-256-GCM · No Plaintext auth.json)"]
+    UI --> Sandbox["Alpine Linux PRoot Sandbox<br/>(Scrubbed Env · No API Keys)"]
+    Sandbox --> Guard["Path Guards & Secret Redactor<br/>([REDACTED_SECRET])"]
+    Guard --> UI
+```
+
+1. **Hardware-Backed Vault (`KeystoreVault.kt` + `mobile_vault.py`):** Keys stay encrypted inside Android Keystore with Android cloud backup disabled.
+2. **Scrubbed Execution Environment (`ProotSandboxManager.kt` + `mobile_sandbox.py`):** Every `bash` command, hook, MCP stdio server, and PTY strips `*KEY*`, `*SECRET*`, `*TOKEN*`, and `FREEHAND_MOBILE_VAULT_*` before launch.
+3. **Hard Path Guards & Output Redaction:** App-private paths (`/data/data/`, `auth.json`, `/proc/*/environ`) are blocked, and any known secret pattern printed by a command is scrubbed to `[REDACTED_SECRET]` before reaching the model context or session log.
+
+Read the full threat model in **[SECURITY.md](SECURITY.md)**.
+
+## Install on Android
+
+1. Download the latest signed APK (`arm64-v8a`, ~19.7 MB) from **[GitHub Releases](https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest)**.
+2. Open the APK on your Android phone (Android 10+ / `arm64-v8a`) and allow installation from your browser or Files app.
+3. Launch **FreeDroid**, connect your preferred AI provider (**ChatGPT / OpenAI**, **Anthropic Claude**, **Google Gemini**, **GitHub Copilot**, or any **Custom OpenAI-compatible endpoint**), and start building directly on your phone.
+
+## Frequently Asked Questions
+
+- **Does FreeDroid require root or a laptop?** No. FreeDroid bundles Python 3.11 and an unprivileged Alpine Linux PRoot sandbox that runs 100% locally on stock Android phones.
+- **Can FreeDroid run AI coding tasks in the background?** Yes. Start a task and switch to other apps—FreeDroid's Foreground Service keeps the agent running and notifies you when it finishes.
+- **Are my API keys safe from terminal commands?** Yes. Keys live in Android Keystore (AES-256-GCM) and are scrubbed from every `bash` command, PTY terminal, and MCP server environment.
+
+## Support This Project
+
+FreeDroid was built out of a simple belief: **you shouldn't need an expensive laptop or a cloud IDE to build and ship real software—your phone should be enough.**
+
+**Give us a star only if you genuinely love this project.** We don't want empty numbers—we want real builders who believe in coding from anywhere. Every single star tells us this matters and motivates us to keep pushing FreeDroid further, faster, and smarter.
+
+## Build & Test
+
+<details>
+<summary><strong>Click to expand test & Android release build commands</strong></summary>
+
+### 1. Run Python Security, Launch-Readiness & Stress Tests
+```bash
+PYTHONPATH=src:tests python3 -m pytest -v tests/
+PYTHONPATH=src:tests python3 tests/stress_test.py
+```
+
+### 2. Build Signed Android APK
+Open `android/` in Android Studio (JDK 17, Android SDK 35, Python 3.11) or run via Gradle:
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+</details>
+
+## License & Attribution
+
+- **FreeDroid:** `Copyright (c) 2026 FreeDroid Contributors` — licensed under the **[MIT License](LICENSE)**.
+- **Upstream Microsoft FreeHand (`src/freehand/`):** Remains under the **MIT License** (`Copyright (c) Microsoft Corporation`). See [LICENSE](LICENSE).
+- **Third-Party Notices (PRoot GPL-2.0, Alpine Linux, Chaquopy, etc.):** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). All license notices are also bundled inside the APK under `assets/licenses/`.

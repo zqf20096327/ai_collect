@@ -42,6 +42,12 @@
 - **运行数据面板** — 设置页「数据」:工作强度日历、各模型用量与花费、缓存命中/工具成功率，逐个会话可下钻
 - **安全模型 + 自我运维** — 危险三档闸、手机审批；`vococo doctor` 自检、`restart_self` 安全重启、看门狗防假死
 
+### 网页聊天表格上色
+
+在 Markdown 表格的数据格开头写 `[红]`、`[绿]`、`[黄]`、`[蓝]` 或 `[灰]`，标记后留空格，例如 `| 某股票 | [红] +2.35% |`。只有明确标记的格子才变色；表头、正文和未标记的格子保持原样。写涨跌时保留正负号，不只靠颜色区分。
+
+可以直接请 AI「用 `[红] +2.35%`、`[绿] -1.20%` 的格式写涨跌，持平不加颜色」。这是 vococo 网页聊天的显示约定，其他 Markdown 阅读器可能显示原始标记。
+
 ## Agent 工作目录与权限
 
 Agent 的 `workdir` 保留项目身份及规则来源；`execution_mode=workspace` 时，从仓库外
@@ -89,7 +95,7 @@ Bash 与同步子代理使用正常系统网络和命令，不再注入业务沙
 | `brain` | `agent_id`：任务桥绑定的 Agent；`origin`：MCP 的 HTTPS 来源地址 |
 | `publishing` | `share_origin`：分享地址；`kimmy`：SSH 主机、发布目录、域名和部署脚本校验契约 |
 | `preferences` | `persona`、`memory_sections`、`memory_rules`（`{dir}` 为记忆目录）、`decision_rules`、`people_folders` |
-| `mcp` | `task_keywords`：工具名到关键词列表；`groups`：组名到工具名列表，`"all"` 表示所有已注册外部 MCP；`free_read_only`：自研引擎的外部只读工具审核名单 |
+| `mcp` | `task_keywords`：工具名到关键词列表；`groups`：组名到工具名列表，`"all"` 表示所有已注册外部 MCP |
 | `local_services` | `display_names`：launchd 标签到显示名；`proxy_launchd_label`：本机代理标签，不含 `gui/UID/`；未配置则不自动重启 |
 | `upwork` | `cdp_port`、`chrome_bin`、`chrome_profile`、`output_dir`、`search_queries`、`match_keywords`；路径为绝对路径，关键词列表可为空 |
 | `xhs_health` | `crawl_dir`：爬虫项目绝对路径；`cron_jobs_path`：正式任务 JSON 绝对路径；`publish_job_id`：发布任务编号；`publish_log_path`：远程发布日志位置（仅用于提示，不读取或执行） |
@@ -97,9 +103,15 @@ Bash 与同步子代理使用正常系统网络和命令，不再注入业务沙
 | `video_assets` | `library_dir`：视频素材库绝对路径；`VOCOCO_VIDEO_ASSETS_DIR` 可覆盖 |
 | `session_routing` | `env_file`：开发验收复用的认证文件绝对路径；`VOCOCO_SESSION_ENV_FILE` 可覆盖，仅在本安装没有 `.env` 时使用 |
 
-自研普通任务开放工作台项目/待办、定时状态和作品库的内部查询。待办查询不会触发过期日期滚动。已批准的写入仅限新建顶级人工待办、修改既有人工待办的标题、备注、日期或普通状态；不派 AI、不删除或移动任务。确认后校验任务及项目仍是批准时的版本。外部 MCP 首批只接无状态 Streamable HTTP JSON 的只读文本工具（不接 SSE、stdio 或跳转）：服务器须在设置中注册并启用，使用现有 `set_external_mcp` 在该会话显式挂载后才会发现；不按关键词自动挂载。自研暂不执行挂载/变更工具，可在同一会话切回 Claude SDK 操作再切回自研。主人的实例配置按注册服务器名、完整 URL 和具体工具审核，例如 `mcp.free_read_only.example = {"url":"https://example.invalid/mcp","tools":{"lookup":"查询公开目录"}}`。协议里的只读标记不能替代审核；自研仅接受有限标量参数的工具，实际调用前要批准外发参数。无配置不连接外部服务器；附件轮、聊天模式、后台任务及受限续接不挂载。返回的结构化 JSON 与普通文字一样限制大小并检查凭据，超限整份拒绝，不截断 JSON。
+### 自研网页聊天
 
-自研普通任务中的 `git_status` 只查看已登记且项目来源明确的本会话工作树。它用临时的干净 Git 配置和索引快照，在无网沙箱计算已追踪状态和 diff 统计，并排除私密路径；不读取原仓 Git 配置，也不修改索引、分支或源码。不含未追踪文件与子模块；业务工作区、新副本准备、网页仓库状态及归档流程不使用这个入口。
+自研仅用于手动网页聊天。普通任务、后台、委派和 AI 定时不走自研；既有 SDK、专用原生通道和纯脚本定时入口不变。旧自研任务的工具、Git 状态查询和专用审批均已删除；旧账本数据留存，不再由运行时读写。已有会话可切回 Claude SDK，历史、附件和副本保留，旧队列不会自动重发。退役实现见 Git 历史。
+
+- [模型表](vococo/core/free_provider.py)统一声明模型协议与图片能力。已登记的 GPT 使用现有本机 Codex 中转；Gemini API 需在供应商设置中填写 Google 官方兼容地址 `https://generativelanguage.googleapis.com/v1beta/openai` 和相应 API Key，并选择已登记模型。Gemini API 直连只用于自研聊天，不改变默认模型；已有 Antigravity / `agy-native:` 仍是独立原生通道，不复用其登录作为 API Key。
+- 文本和支持的 Office 文档在本地提取，长文本按需分页；音频仅将转写文字交给对话模型。支持图片的模型可发送去除元数据的静态预览和 PDF 可见页预览。自研不执行命令、不开放仓库与 MCP 工具，不支持原生视频和作品引用。
+- 公开网页只读用户给出或本轮搜索返回的无参数 HTTPS 链接；不带登录态、不执行页面脚本。设置 `VOCOCO_BRAVE_SEARCH_KEY` 后才开放 Brave Search；从「查广州天气」这类明确查询中只取本轮原话的关键词，不发旧对话或画像。可在一轮内先搜再读；无搜索凭据时可直接给公开链接。
+- 通用四则、日期天数和本会话当前段查找由宿主执行。旧附件查找只返回最近一批可复用文件名，正文仍按既有明确续用规则读取。
+- 工作台、日历和飞书等个人数据未开放给自研聊天，需要专门的单轮授权和历史隔离。
 
 旧安装升级前，从**改动前的提交**提取原值，只新建权限为 `0600` 的文件，不覆盖、不联网：
 

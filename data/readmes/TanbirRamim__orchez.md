@@ -1,3 +1,5 @@
+> **Archived (December 2026).** Orchez is no longer developed. I tested whether a team of agents writes better code than one well-prompted Claude Code session: on held-out bug fixes, on a 10-issue backlog, and on two large multi-file changes. It didn't. One good session matched or beat it at about half the cost. v0.3.0 stays on npm and still works, but for most work I'd use your agent CLI directly.
+
 # Orchez
 
 Describe the job, meet your team. Orchez is a local app that plans a small team of AI agents for it and runs them on one shared board, where a teammate reviews the work (and with Claude Code, runs it) before it counts as done.
@@ -23,11 +25,11 @@ Needs Node 22.13 or newer and git. Then open http://localhost:4317. Orchez uses 
 3. Agents pick up tasks from a shared board and message each other. Each one works in its own git worktree, and finished work is merged into one result folder.
 4. A reviewer on the team checks finished tasks and sends them back with notes until they pass. A task that still fails after two rounds of fixes (you can change the limit), or a question for you, waits under "Needs you".
 5. Checks run the work. With Claude Code, reviewers run commands in a sandbox, and Orchez opens web pages in a headless Chrome for them (Chrome or Chromium has to be installed). Each check says whether it ran the work, looked at the page or only read it.
-6. The run ends as "Tested", "Partly tested" or "Done, not tested", with a list of what was checked and how.
+6. The run ends as "Tested", "Partly tested" or "Done, not tested", with a list of what was checked and how. A check that passed with a reservation, or tests that fail now but passed before, make it "Done, with notes", with each note listed.
 
 A run can start from an empty folder to build something new, or from a git repository of yours: the team works on a copy and hands the change back as a branch, and your checkout isn't touched. See [Work in an existing project](#work-in-an-existing-project).
 
-A team is slower and costs more than one agent. On six small bug fixes taken from a real project (copied into an empty run folder), an Orchez run with Claude Code took about 5 times as long and cost about 4 times as much as a single Claude Code prompt, and the fixes passed the same tests. What the extra time bought: every run added a regression test, and a separate checker ran the work before calling it tested. For a quick fix you'll check yourself, one agent is the better tool.
+A team is slower and costs more than one agent. An Orchez run with Claude Code cost about twice as much as plain Claude Code on small bug fixes in the rich library, taking two to four times as long, and about six times as much on harder multi-file tasks. What the extra time bought on those small fixes: every run passed the upstream fix's hidden test, broke nothing that worked before and added a regression test, and a separate checker ran the work before calling it tested. For a quick fix you'll check yourself, one agent is the better tool.
 
 Orchez does not promise a good result. What it gives you is work you can see: who is doing what, what got reviewed, what was sent back and why. You can pause, step in with a message, edit a job card, add or remove an agent, and resume.
 
@@ -37,14 +39,14 @@ Claude Code (your subscription) is tested end to end. Codex, Antigravity, Ollama
 
 ## Status
 
-Early and local only. 0.2 is the first version where a finished run tells you what was actually tested. See "Not done yet" below before you rely on anything.
+Early and local only. 0.3 works in your own git repository and checks the work by clicking and typing in the page as well as running it. See "Not done yet" below before you rely on anything.
 
 ## Quick start
 
 Orchez needs the built-in `node:sqlite`, which is why it wants Node 22.13 or newer. `npx orchez serve` prints where it is running and which AI providers are ready:
 
 ```text
-  Orchez 0.2.0
+  Orchez 0.3.0
 
   Local      http://localhost:4317
   Runs       ~/.orchez
@@ -164,13 +166,16 @@ Point Orchez at a git repository and the team works on your code instead of an e
 - **What the team sees.** Orchez copies your last commit into the run's own `main/` (a clone, not a worktree, so nothing is written into your `.git` while the team works). The planner gets the file tree, the README, build files such as `package.json`, `pyproject.toml` or `Cargo.toml`, `CONTRIBUTING.md`, and the test command Orchez found. Agents are told to keep the project's style and change only what the job needs.
 - **What comes back.** When the run is done, the changes are one commit on top of the commit the team started from, on a new branch `orchez/<job>` in your repository. Your checked-out branch, your files and your index aren't touched. The app's Result tab lists only the changed files, with a diff, and shows the commands to look at the branch, merge it, or delete it. A name that's taken gets `-2`, `-3`; a branch you deleted is made again. `orchez handback <run>` (or **Make the branch now**) hands back what the team merged so far, from a run that is paused, stopped or still going.
 - **Dependencies.** An ignored `node_modules`, or a `.venv`, `venv` or `env` with a `pyvenv.cfg`, is linked into the folder of every agent that runs code in Claude Code's sandbox, so tests run without installing anything. Agents can read these folders but not change them. Without that sandbox (`--no-verify`, `--allow-shell`, other providers) nothing is linked, so an install can't reach your project. Test runs' caches (`__pycache__`, `.pytest_cache`, `.next` and the like) are never committed.
+- **Python versions and checkers.** For a Python project that runs code in the sandbox, Orchez itself prepares the Python versions `pyproject.toml` supports (from `requires-python` and its classifiers), each with the project's dependencies and pytest, plus the checkers its config names (mypy, ruff, flake8, black, isort, pylint), with [uv](https://docs.astral.sh/uv/). It does this before the agents start and outside their sandbox. It downloads only Python itself and ready-built wheels, never runs a package's build scripts, and keeps them in a cache (`~/Library/Caches/orchez/toolchains` on a Mac; `ORCHEZ_TOOLCHAIN_CACHE` moves it). Agents can run them but not change them, and still have no network. Without uv, with `--allow-shell`, on Windows, or with `ORCHEZ_TOOLCHAINS=off`, nothing is prepared.
+- **Done when.** The planner writes the job's acceptance criteria: what the finished work must do, including the cases an obvious fix would miss and the docs that must stay true. When the job asks to match something that exists ("the same way as options"), a criterion says what that thing does today, from its code, and how to compare the two side by side. With Claude Code the planner reads the project to find out, with read-only tools. Reviews and the final check tick each one with evidence. A criterion no check confirmed, or one that isn't met, makes the run "Done, with notes".
+- **A suggested approach is weighed, not followed.** When the job says how to do it, the maker lists the alternatives and their pitfalls, tries the one it picks, and says why; the review checks that choice for side effects.
 
 What it doesn't do yet:
 
 - Untracked files and the contents of submodules aren't copied. Orchez warns before the run.
 - Projects that use Git LFS are refused for now.
 - A dependency that has to write into `node_modules` or the venv at test time (some build caches, `pip install -e` in the sandbox) fails, because those folders are read-only to agents. An editable install in your venv points at your checkout, not the team's copy, so the team's tests import your unchanged code or can't read it at all: install the project normally, or run with `--no-verify`.
-- Workspaces (pnpm, npm or yarn) whose `node_modules` link to other packages of the repository (those links lead to your checkout, not the team's copy), Rust and Go projects that fetch crates or modules, and anything else that needs the network or caches in your home folder, won't build in the sandbox.
+- Workspaces (pnpm, npm or yarn) whose `node_modules` link to other packages of the repository (those links lead to your checkout, not the team's copy), Rust and Go projects that fetch crates or modules, and anything else that needs the network or caches in your home folder, won't build in the sandbox. Python is the exception: Orchez prepares its versions and checkers beforehand (see above), as long as every dependency has a wheel.
 - It never merges, pushes or opens a pull request. That stays with you.
 
 ## Which AI it uses
@@ -262,13 +267,27 @@ When the result has a web page, Orchez opens it for the reviewer in its own head
 
 Every check says how it was done: ran it, looked at the page, or read only. Orchez holds the claim against what happened on that turn: "I ran the tests" from a turn that ran no command counts as reading only, and the feed says so. A run where nothing was run or opened finishes as **Done, not tested**, in amber, not green. The Result tab and the CLI summary list what was checked and how, what wasn't, and any question the team still has for you. `orchez open <run>` and the **Open the page** button serve the result on `127.0.0.1`, read-only, on a port of its own.
 
+### Lean runs and test evidence
+
+In your project, the team doesn't run the whole test suite over and over:
+
+- While the planner thinks, Orchez runs the project's test command once on the commit the run started from, in a sandbox of its own (macOS only so far): no outgoing connections beyond this computer and none to Orchez's own ports, no reads of your home folder or other runs, no keychain, no opening apps, writes only in its folder. If the run is stopped first, it runs again when the run goes on; if the run finishes first, it says so. Tests that already failed then are listed for every agent as **already failing before this run**, and never counted against the team. If the suite can't run there, the finish says so, and old and new failures can't be told apart.
+- When a maker hands work over, Orchez runs the whole suite on exactly that code itself, in the same sandbox, if the starting commit's run took under two minutes; otherwise the maker runs it once, with exactly the project's test command, after its last change. Either run is recorded against the tree of the commit the turn produced. A review of exactly that code gets the result and doesn't run everything again; its "ran it" then names whose run it relied on. Any change makes a new tree, so a run never counts for code it didn't see. Two runs of the same code that disagree mark the suite as flaky, and neither is relied on.
+- A one-task job (one bug fix, say) in a project with a test command skips its separate final check when the whole suite passed on exactly the code the review approved and the run ends with, run by the reviewer or by Orchez, with at least as many tests as on the starting commit. Old failures keep the check: a runner that stops at the first failure would never have run the tests after it. A review that only relied on the maker's own run, or ran some other command, doesn't count either. The board and the finish say what was skipped and why.
+- Only pytest, jest and vitest results get reuse with old failures and can skip the final check, because only their output names every test in full and counts what passed, failed and was skipped. A green run of go, cargo or `node --test` is shown to the review as passing, with a warning that a skipped or removed test can't be seen, and the final check always runs.
+- A run that changes what the test command runs (`package.json`, a jest or vitest config, pytest's settings or a `conftest.py`, `Cargo.toml`, a Makefile) is never relied on, and neither is a maker's run in a folder holding build output git ignores (`.next/`, `*.tsbuildinfo`).
+- A run only counts when it finished and printed results Orchez can read: a test command started in the background, or run after a `cd` elsewhere or an `export` in an earlier call, isn't evidence.
+- Tests that fail on the final code and can't be compared with the starting commit (its run failed, was stopped, or there is no sandbox) are a note too, never a quiet green.
+
+A check that passes but has a reservation (a change in behaviour, an edge case, something it couldn't confirm) lists it, and so does Orchez for tests that fail now but didn't before, or flaky ones. Each note is **blocking**, **worth a look**, or **info**. A blocking or worth-a-look note ends the run as **Done, with notes**, in amber, with the note on the Result screen and in the CLI summary. Info notes (the check couldn't build the docs here, something is the same on the starting code) leave it green and are folded away; `orchez log <run> --verbose` lists them. An unmet criterion is always blocking, and a criterion nobody confirmed, or new tests that can't fail without the change, are always worth a look.
+
 Only Claude Code gets this sandbox. Codex and Antigravity checks run code only when you turn on shell access for the run, and then in the vendor's own sandbox, which still reads the whole disk. The API-key and Ollama providers can't run anything. With those, checks read the work (they still get Orchez's look at the page), and the finish says so. To turn all of this off for a run, pass `--no-verify`. Linux needs `bubblewrap` and `socat` installed (`sudo apt install bubblewrap socat`); without them, checks read only.
 
 ## How a run works
 
 1. **Plan.** The planner asks the AI for the smallest team that does the job well, as JSON: usually a maker and a checker, one maker per part for bigger jobs, reviews only where a second look adds something, and a final check. It is told what agents can and can't do and the turn budget. Before you start, the plan shows how many turns it is likely to need, and says so when that's more than the budget. If the reply can't be used after two tries, Orchez falls back to a simple maker and checker plan and tells you.
 2. **Pick work.** Each round the scheduler hands out reviews first, then fixes, then new tasks whose dependencies are done, up to the parallel limit.
-3. **Turn.** The agent gets its job card as the system prompt and a briefing with its task, the board, its unread messages and the files. It ends with a short JSON report: what it did, messages to send, and a verdict if it was reviewing.
+3. **Turn.** The agent gets its job card as the system prompt and a briefing with its task, the board, its unread messages and the files. It ends with a short JSON report: what it did, messages to send, and a verdict if it was reviewing or checking (`approve`, or `changes` with what to fix). Anything else is asked about once; notes beside an approval are shown to you as a remark. Only an approval vouches for the work: a check that gives no verdict reopens nothing, but doesn't count as checked.
 4. **Merge.** Its worktree is committed and merged into `main`. If the merge conflicts, the merge is aborted and the task goes back to the agent, who resolves it from its own worktree.
 5. **Review.** A finished task with a reviewer goes to review. "Changes" sends it back with the notes. After too many rounds (2 by default) it goes to "Needs you" on the board.
    **Questions.** When an agent asks you something, its task waits under "Needs you" until you answer, even if the agent said it was done. Your answer is recorded on the task and shown to every later turn in the run, so the reviewer and the final check see it too.
@@ -318,9 +337,9 @@ node scripts/smoke/check-tictactoe.mjs ~/.orchez/runs/<run>/main/index.html
   - Antigravity: that it reads the job card from stdin as its headless docs describe (`--input-format stream-json`), the parameter names of its file tools (the docs only show `run_command`), the wording of its sign-in, quota and permission messages (the docs promise them but don't quote them), and whether a worktree counts as a trusted workspace without a prompt.
   - Antigravity: if a CLI prints plain text instead of JSON events, Orchez uses that text as the reply. An exit with no output at all is treated as a failure, because before version 1.1.1 that is how a failed request (often a used-up quota) looked.
   - Antigravity's `auto` mode needs its terminal sandbox and a personal account. Where it isn't available, the CLI falls back to its default mode, and with `--allow-shell` file edits may then be refused.
-- Checks open a page and look at it, but they don't click through it yet. Agents can't use the internet, so research jobs rely on what the model already knows.
+- Agents can't use the internet, so research jobs rely on what the model already knows.
 - The sandboxed checks were tried on macOS (Claude Code 2.1). On Linux they rely on Claude Code's bubblewrap sandbox, which hasn't been tried with Orchez yet.
-- There's no desktop app yet (Tauri is planned). For now it runs from npm or from a clone.
+- The desktop app is still a beta, and its builds aren't signed yet. [desktop-v0.3.0-beta.1](https://github.com/TanbirRamim/orchez/releases/tag/desktop-v0.3.0-beta.1) says how to open them.
 - Tested on Node 22 and 24, on macOS, Linux and Windows (CI runs all six). An older Node stops with a message saying which version is needed. On Windows, checks read the work and open the page but don't run it, because Claude Code's sandbox is macOS and Linux only, and nobody has done a real run there yet.
 
 Smaller known problems are listed in [KNOWN-ISSUES.md](KNOWN-ISSUES.md).

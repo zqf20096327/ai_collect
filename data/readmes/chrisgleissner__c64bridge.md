@@ -192,7 +192,9 @@ SIDWave is a text format and compiler for SID music. Give your agent an idea, a 
 - **What your agent reads:** the SIDWave [quick card](data/sound/sidwave-quick.md) first, and the [language specification](data/sound/sidwave.md) only for details. Both come from the [sidwave project](https://github.com/chrisgleissner/sidwave); C64 Bridge adds notes on its tools to the specification. <!-- A:SWV-012 -->
 - **Learn the format yourself:** the [eight-lesson tutorial](https://github.com/chrisgleissner/sidwave/blob/main/sidwave/doc/tutorial.md) builds a score step by step. Then try the [prompt cookbook](doc/sidwave-cookbook.md), the [example scores](data/sound/examples/) and the [audio downloads](https://github.com/chrisgleissner/c64bridge/releases/tag/1.5.0).
 - **Sound:** A VICE started by C64 Bridge is silent unless you set, for example, `VICE_ARGS=-sounddev pulse` (Linux). <!-- A:TOOL-901 -->
-- **Limits:** SID file reconstruction is experimental. It is approximate, as are ABC and some tracker imports. More than three SIDs require PRG output.
+- **Recover a tune:** `reconstruct` with `audible: true` writes a score that aims at the sound of a SID file, samples included. <!-- A:SWV-305 -->
+  `compare` with `audible: true` then calculates how much of it sounds different from the original, and where. <!-- A:SWV-306 -->
+- **Limits:** SID file reconstruction is experimental. It is approximate, as are ABC and some tracker imports. More than three SIDs require PRG output. The comparison uses hearing thresholds and has not been checked with listeners.
 - **Hardware:** Playback was checked only on an Ultimate 64 Elite (3.15a build 7dfaa155a, 2026-12-12 UTC), by reading its memory and capturing its audio. Nobody listened. <!-- A:SWV-130 --> [Details](doc/sidwave-cookbook.md#verification-on-an-ultimate-64)
 
 ### Use Ultimate hardware
@@ -292,6 +294,9 @@ Host paths refer to files on the machine running C64 Bridge. Tools can use the s
 - Most reads are capped at 16 MiB, with 64 MiB for disk images. <!-- A:TOOL-079 -->
 - The server resolves symlinks, blocks hidden path components by default, and protects internal configuration and state files. <!-- A:TOOL-013 -->
 - Add roots with `C64BRIDGE_ALLOWED_DIRS`. Separate entries with `:` on Linux/macOS or `;` on Windows. A lone `*` disables the root restriction. <!-- A:TOOL-014 --> [Hardening behavior](doc/hardening-behavior.md)
+
+`c64_program` `run_js` is for tests that the client writes itself. The test is JavaScript and runs on the host, not on the C64: it lets a C64 program in VICE go on frame by frame, reads its memory and screen, moves the joystick, calls single routines and counts their cycles, and returns what it found. The code runs in a Node.js process of its own, started with `--permission` and without rights for files, other processes, worker threads and native add-ons, and in a context that has no modules, no network and no timers. The run ends after 5 minutes, or earlier when the code lets no frame pass for 10 seconds or needs more than 256 MB for objects or, on Linux, 1 GB in all. <!-- A:TOOL-120 -->
+The permissions of Node.js 24 do not cover the network, so only the context keeps the code away from it. Node.js describes neither of the two as a protection against malicious code. `C64BRIDGE_ACCESS=read-only` blocks the operation. <!-- A:TOOL-121 -->
 
 After `poweroff` on C64U/U64, the machine returns through the power button; on the Ultimate 64 Elite II also through a Wi-Fi magic packet when `Wake On Wi-Fi` is `Enabled` (source-based, not verified on the C64U); or at the outlet, where restoring power starts the C64U only when `Power On After Power Loss` is `On`. <!-- A:TOOL-069 A:TOOL-903 -->
 The C64 Ultimate and the Ultimate 64 Elite II (source only, not measured) start automatically only if the setting "Power On After Power Loss" (U64 Specific Settings) is `On`; the default is `Off`. `Last State` restarts only a machine that was on when power was lost, and `poweroff` counts as off (source-based from the Ultimate 64 Elite II control module, not measured on the C64U), so do not rely on it after `poweroff`. Read the item back first (`c64_config` `get`, category "U64 Specific Settings", item "Power On After Power Loss"; the control module can refuse a set, which restores the previous value); if it is missing or cannot be set to `On`, do not rely on an outlet restart. <!-- A:TOOL-069 A:TOOL-903 -->
@@ -420,7 +425,7 @@ Every runtime environment variable documented in `mcp.json` can be set in your M
 | `C64BRIDGE_STRUCTURED_CONTENT` |  | — | Set to 1 to add the data of a tool result as structuredContent, for scripts that read fields; the text of a result states every fact |
 | `C64BRIDGE_TASK_INLINE_MS` | 1000 | — | Time in ms a task-capable call waits for its result before it moves to the background (0-600000) |
 | `C64BRIDGE_TASK_TTL_MS` | 600000 | — | Time in ms a finished task and its result are kept (0-86400000) |
-| `C64BRIDGE_VERBOSE_SCHEMA` |  | — | Set to 1 to include full per-operation schemas in tools/list |
+| `C64BRIDGE_VERBOSE_SCHEMA` |  | — | Set to 1 to include full per-operation schemas in tools/list and every document in resources/list |
 | `LOG_LEVEL` | info | — | Logger verbosity (debug, info, warn, error) |
 
 #### C64 Ultimate
@@ -600,7 +605,7 @@ PNG screenshots (capture_frame with format png, count defaults to 1) on C64U/U64
 
 | Operation | Description | Required Inputs | Optional Inputs | C64U | U2 | VICE |
 | --- | --- | --- | --- | --- | --- | --- |
-| `analyze_motion` | Task-capable. Flicker, still rows, judder, tearing. | `sequenceDir` | `sprites`, `scroll`, `region`, `detail` | ✅ | ✅ | ✅ |
+| `analyze_motion` | Task-capable. Rows that change, flicker, stand still or scroll; judder, stalls, tearing, sprite visibility. | `sequenceDir` | `sprites`, `scroll`, `region`, `detail` | ✅ | ✅ | ✅ |
 | `capture_frame` | Capture frames; reuses a running stream, else starts one (write). | — | `count=1`, `includePixels=false`, `format`, `encoding="base64"`, `area="canvas"` | ✅ |  | ✅ |
 | `capture_sequence` | Capture frames to numbered PNGs. Task-capable. | `frames`, `outputDir` | `contactSheet`, `gif`, `overwrite`, `area` | ✅ |  | ✅ |
 | `compare_frames` | Compare frame with golden image. | `goldenPath` | `framePath`, `capture`, `maskPath`, `tolerance` | ✅ | ✅ | ✅ |
@@ -671,8 +676,9 @@ Grouped entry point for program upload, execution, and batch workflows.
 | `cross_platform_greeting` | Greet on the configured backends with screenshots and verification. Supports verification. | — | `platforms`, `messageTemplate="HAVE A GREAT DAY, {PLATFORM}!"`, `verify=true`, `captureScreenshot=true`, `outputPath`, `restoreActiveBackend=true`, `timeoutMs=1500`, `pollIntervalMs=100` | ✅ | ✅ | ✅ |
 | `lint` | Static lint of game assembly: IRQ handlers, zero page, ROM, SEI/CLI, page-crossing timed branches. Findings carry file, line, rule, message. | — | `source`, `path`, `rules`, `cycles` | ✅ | ✅ | ✅ |
 | `load_prg` | Load a PRG into memory without running it (Ultimate path, host path on VICE, or location host). | `path` | `location`, `symbolsFile` | ✅ | ✅ | ✅ |
-| `run_and_check` | Build, start and check a program on VICE: plays script, runs frames (default 500) in warp and reports each fault with label and line, plus one image. | — | `program`, `path`, `symbolsFile`, `frames`, `script`, `pilot`, `watch`, `bothStandards` |  |  | ✅ |
+| `run_and_check` | Build, start and check a program on VICE: plays script, runs frames (default 500), reports what became of it, faults and measurements by line, plus an image. | — | `program`, `path`, `symbolsFile`, `frames`, `script`, `cases`, `disk`, `pilot`, `watch`, `zoom`, `bothStandards` |  |  | ✅ |
 | `run_crt` | Run a CRT cartridge image (Ultimate path; host path on VICE or with location host). | `path` | `location`, `symbolsFile` | ✅ | ✅ | ✅ |
+| `run_js` | Test a C64 program with your JavaScript, which runs on this computer, not on the C64: it steps the program on VICE by frame, reads memory and screen, moves the joystick, and calls single routines and times them. | `code` | `program`, `path`, `symbolsFile`, `compare`, `disk`, `bothStandards` |  |  | ✅ |
 | `run_prg` | Run a PRG: Ultimate path on c64u/u2 (location host uploads a host file), host path on VICE. machine applies a run profile that stays until c64_config restore (restoreHandle). Supports verification. | `path` | `location`, `symbolsFile`, `verify=false`, `machine` | ✅ | ✅ | ✅ |
 | `upload_run_asm` | Assemble and run 6502/6510 (program or host path; ACME, ca65, 64tass syntax; .include/.incbin read host files). Supports verification. | — | `program`, `path`, `verify=false`, `listing` | ✅ | ✅ | ✅ |
 | `upload_run_basic` | Tokenize BASIC v2 (program or host path), upload, run; verify:true reports errors with their line. Supports verification. | — | `program`, `path`, `verify=false`, `autoFix=true` | ✅ | ✅ | ✅ |
@@ -712,7 +718,7 @@ Write, check, convert, compile, render and analyse SIDWave scores and other musi
 | Operation | Description | Required Inputs | Optional Inputs | C64U | U2 | VICE |
 | --- | --- | --- | --- | --- | --- | --- |
 | `analyze_music` | Musical analysis of a score or SID (key, form, techniques); audio check: analyze. | — | `sidwave`, `inputPath`, `song`, `durationSeconds` | ✅ | ✅ | ✅ |
-| `compare` | Compare two scores or SIDs: register differences and verification level. | `comparePath` | `sidwave`, `inputPath`, `song`, `durationSeconds`, `level`, `ladder` | ✅ | ✅ | ✅ |
+| `compare` | Compare two scores or SIDs: register differences and verification level. audible: true rates how much of comparePath sounds different from the original in inputPath, and where (level T0: registers only, faster). | `comparePath` | `sidwave`, `inputPath`, `song`, `durationSeconds`, `level`, `ladder`, `audible` | ✅ | ✅ | ✅ |
 | `compile` | Compile a score to PRG, SID or game files, without playing. | — | `sidwave`, `inputPath`, `output`, `outputPath`, `outputDir`, `overwrite`, `loop`, `song`, `origin`, `dataOrigin`, `zeroPage`, `symbols`, `assembler`, `relocation`, `maxCycles`, `forDevice` | ✅ | ✅ | ✅ |
 | `complete` | Extend a score by action: continue (bars), harmonise (voice, target), accompany (bass, drums), fill-section (section). Supports verification. | `action` | `sidwave`, `inputPath`, `outputPath`, `overwrite`, `includeScore`, `bars`, `voice`, `target`, `bass`, `drums`, `section`, `after`, `at`, `seed`, `harmony`, `instrument`, `verify` | ✅ | ✅ | ✅ |
 | `compose` | Compose a new score with form and harmony, without playing. | — | `style="chiptune"`, `profile`, `seed`, `system`, `root`, `cycleBudget`, `outputPath`, `overwrite`, `includeScore` | ✅ | ✅ | ✅ |
@@ -723,7 +729,7 @@ Write, check, convert, compile, render and analyse SIDWave scores and other musi
 | `inspect` | Detect and describe a music file. | — | `sidwave`, `inputPath`, `from` | ✅ | ✅ | ✅ |
 | `lint` | List a score's musical and hardware problems. | — | `sidwave`, `inputPath`, `loop` | ✅ | ✅ | ✅ |
 | `preserve` | Preservation bundle by action: create (default; from a SID, into outputDir) or verify (read-only; inputPath: the bundle folder). | `inputPath` | `action`, `outputDir`, `overwrite`, `song`, `durationSeconds`, `level`, `ladder`, `stilPath`, `hvscPath`, `hvscDir`, `includeOriginal`, `rightsPermitted` | ✅ | ✅ | ✅ |
-| `reconstruct` | Experimental: approximate score from a SID file or register trace, with a verdict. | `inputPath` | `outputPath`, `overwrite`, `includeScore`, `song`, `durationSeconds`, `from`, `system` | ✅ | ✅ | ✅ |
+| `reconstruct` | Experimental: approximate score from a SID file or register trace, with a verdict. audible: true aims at the sound instead of the exact register writes and also recovers samples; slower. | `inputPath` | `outputPath`, `overwrite`, `includeScore`, `song`, `durationSeconds`, `from`, `system`, `audible` | ✅ | ✅ | ✅ |
 | `render` | Render WAV by action: mix (default), stems (not SID), solo or mute (voice). | — | `sidwave`, `inputPath`, `action`, `voice`, `from`, `song`, `durationSeconds`, `model`, `outputPath`, `outputDir`, `overwrite` | ✅ | ✅ | ✅ |
 | `retarget` | Adapt a score to a clock, SID model, SID count or budget. | — | `sidwave`, `inputPath`, `outputPath`, `overwrite`, `includeScore`, `system`, `model`, `sids`, `budgetCycles`, `budgetBytes`, `allowChanges`, `forDevice` | ✅ | ✅ | ✅ |
 | `sample_render` | Render a SIDWAVE sample to WAV. | — | `definition`, `rate=4000`, `outputDir` | ✅ | ✅ | ✅ |

@@ -341,6 +341,64 @@ injectable from `.prod.vars`) decides who may do that:
 Under either policy, edits to a published skill stay private to its author
 until they are published again — the org keeps the last published version.
 
+#### 2f. Artifact hosting (`ARTIFACT_PUBLIC_URL`)
+
+Optional. Agents publish single-file HTML pages through MCP tools. The pages appear
+under **Artifacts**, each at a permanent address (`/a/<id>`), and their authors can
+share them with the organization. They run their own JavaScript, so they are served
+from a second hostname that has no API and no session. Without that hostname the
+feature is off.
+
+1. Add the hostname as a second custom domain of the same Worker:
+
+   ```toml
+   [[routes]]
+   pattern = "artifacts.example.com"
+   custom_domain = true
+   ```
+
+2. Set `ARTIFACT_PUBLIC_URL=https://artifacts.example.com` in `.prod.vars`, and
+   deploy with `bun run deploy`. The script also allows that host in the app's
+   `frame-src` header; a bare `wrangler deploy` does not, and pages then stay blank.
+3. Behind Cloudflare Access: leave this hostname out of the Access application. A
+   page is opened with a signed URL that is valid for 60 seconds.
+
+To tell agents when and how to publish, import
+[`skills/publish-artifact/SKILL.md`](skills/publish-artifact/SKILL.md) as an org
+skill. An agent uploads from its shell to this hostname, so allow the hostname where
+that shell has restricted network access.
+
+Design notes: [`docs/plan/P-artifacts.md`](docs/plan/P-artifacts.md).
+
+#### 2g. Email notifications (`EMAIL_FROM`)
+
+Optional. People find mentions, replies, comments and shared pages in their inbox in the
+app. With this on, what they have not read after 10 minutes also goes out by email. Each
+person can turn it off in their inbox.
+
+1. In the Cloudflare dashboard, onboard a domain under **Email Service › Email Sending**.
+   A subdomain such as `notify.example.com` keeps it apart from other mail. Sending to
+   any address needs the Workers Paid plan.
+2. Set `EMAIL_FROM=notifications@notify.example.com` in `.prod.vars`, and deploy with
+   `bun run deploy`.
+
+Email goes to the address people sign in with. Behind Cloudflare Access that can be a login
+name without a mailbox. Then change the identity provider in the Zero Trust dashboard:
+
+1. Find the claim with the login name. Add candidates under **OIDC Claims**, each as its own
+   entry, sign in again, and open `/cdn-cgi/access/get-identity` on the app: they are in
+   `oidc_fields`. For Entra ID it is `unique_name`; Access signs in at its v1.0 endpoint,
+   which has no `preferred_username`. Check a guest account too. The claim must have the
+   address that is in `email` there now, or people get a new account.
+2. Set **Email claim** to that claim. This is for every app behind that provider. Without
+   it, a mail address that differs from the login name becomes the identity.
+3. Add `email` under **OIDC Claims**. Entra ID sends it for members only with the optional
+   ID token claim `email` on the app registration. Add that after step 2, not before.
+
+ctxlayer sends email to that address, and uses it for nothing else.
+
+Design notes: [`docs/plan/R-notifications.md`](docs/plan/R-notifications.md).
+
 ### 3. Deployment secrets
 
 Beyond the IdP credentials, the worker needs:
@@ -364,6 +422,9 @@ Optional / later:
 
 - `ALERT_WEBHOOK_URL` — ops alerts (cron failures, unknown queues) POSTed
   as JSON to this URL (leave unset to disable).
+- `CF_ACCESS_ACCOUNT_ID` / `CF_ACCESS_API_TOKEN` — behind Cloudflare Access:
+  people search also finds colleagues who never opened ctxlayer, and accounts
+  get their names. The token needs only `Access: Users Read`.
 - `CI_SMOKE_OAUTH_CLIENT_ID` / `_SECRET` — only for CI smoke runs that
   drive an inbound MCP OAuth handshake.
 

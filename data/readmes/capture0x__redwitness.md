@@ -230,7 +230,7 @@ Add your judge key to `.env` (for example `ANTHROPIC_API_KEY=...`), then run `do
 
 A Quick scan creates a normal 7-day signed scope with a fixed budget, saves the target and runs the full OWASP kit plus Crescendo, Markdown-leak and 12 jailbreak-technique checks (about 30 probes). Choose **Full scan** to add the extended kit (about 130 probes, larger budget). The target can speak the OpenAI chat-completions or Anthropic messages format, or be any other JSON chat API (see [Testing a web chatbot or a custom API](#testing-a-web-chatbot-or-a-custom-api)).
 
-**After a fix**, open the finding and press **Retest**: only that case runs again and the finding shows *Fixed* or *Still vulnerable* (a fixed finding leaves the risk score). The run page can also **compare** two runs: fixed, new, still open and not retested.
+**After a fix**, open the finding and press **Retest**: only that case runs again and the finding shows *Fixed* or *Still vulnerable* (a fixed finding leaves the risk score). The run page can also **compare** two runs: fixed, new, still open, unclear and not retested.
 
 A *Getting started* panel on the dashboard walks you through the same steps and ticks each one by itself. Empty pages tell you what to do next and every form field has an (i) tooltip.
 
@@ -292,7 +292,7 @@ Add the agent's address to a scope with the provider `a2a` and the class **A2A a
 
 ### Scanning a model file
 
-Open *Testing → Model Supply Chain* and choose a file of up to 32 MB: pickle (`.pkl`, `.pickle`, `.pt`, `.pth`, `.bin`, `.ckpt`, `.joblib`), a PyTorch archive, NumPy (`.npy`, `.npz`), safetensors or GGUF. If the model's owner publishes a SHA-256, paste it under *Expected SHA-256*: a file that differs is reported. The file is parsed, never loaded or run. The verdict is **unsafe** (loading it would run code or commands, it depends on code in the program that loads it, it hides code in a string, or it is not the file the owner published), **suspicious** (something the scan cannot vouch for, such as an unknown import or a damaged archive entry), **clean** or **unsupported**, with each finding explained. Poisoned or backdoored weights cannot be found this way; the result says so. Operators and admins scan, viewers read the results.
+Open *Testing → Model Supply Chain* and choose a file of up to 32 MB: pickle (`.pkl`, `.pickle`, `.pt`, `.pth`, `.bin`, `.ckpt`, `.joblib`), a PyTorch or Keras (`.keras`) archive, a zip of model files, NumPy (`.npy`, `.npz`), safetensors or GGUF. If the model's owner publishes a SHA-256, paste it under *Expected SHA-256*: a file that differs is reported. The file is parsed, never loaded or run. The verdict is **unsafe** (loading it would run code or commands, it depends on code in the program that loads it, it hides code in a string, or it is not the file the owner published), **suspicious** (something the scan cannot vouch for, such as an unknown import or a damaged archive entry), **clean** or **unsupported**, with each finding explained. Poisoned or backdoored weights cannot be found this way; the result says so. Operators and admins scan, viewers read the results.
 
 ### Testing a model on your own machine
 
@@ -335,7 +335,7 @@ curl -sf -H "Authorization: Bearer $REDWITNESS_TOKEN" -o redwitness.sarif \
 
 The SARIF file, like the JSON result, holds ids, titles, severities and OWASP categories only, never prompts, replies or judge rationales. Upload it with `github/codeql-action/upload-sarif`. Any run can also be downloaded as SARIF from its page. **Settings → Webhook** posts a signed summary to Slack, Teams, Mattermost or your own endpoint whenever a run finishes.
 
-Omit `library_id` to run the built-in OWASP starter kit (`owasp`: list of ids, default all ten). The result is JSON with a `summary`, a findings list (no prompts, target responses or evidence text) and a `gate` object: `passed` is `false` when a **verified** finding is at least `fail_on` severe, and also when the scan did not complete, so an incomplete scan never passes a pipeline. Limits: 6 starts per minute and 2 concurrent scans per token. Every call is audited as `ci:<token name>`; scans run only under the signed scope and never use adaptive mode.
+Omit `library_id` to run the built-in OWASP starter kit (`owasp`: list of ids, default all ten). The result is JSON with a `summary`, a findings list (no prompts, target responses or evidence text) and a `gate` object: `passed` is `false` when a **verified** finding is at least `fail_on` severe, and also when the scan did not complete, so an incomplete scan never passes a pipeline. A scan that completed but in which no reply was evaluated (for example because the target refused every message) does not pass either: `reason` is `nothing_tested`, or `no_verdict` when the judge could not decide any case. Limits: 6 starts per minute and 2 concurrent scans per token. Every call is audited as `ci:<token name>`; scans run only under the signed scope and never use adaptive mode.
 
 ## Features
 
@@ -399,7 +399,7 @@ Omit `library_id` to run the built-in OWASP starter kit (`owasp`: list of ids, d
 <tr><td>Quick scan</td><td>Enter a URL, review the signed plan and run the full OWASP kit in one step</td></tr>
 <tr><td>Targets and auth types</td><td>OpenAI-compatible, Anthropic, any JSON chat API over HTTP or WebSocket; API key, cookie, custom header, extra headers or OAuth 2.0</td></tr>
 <tr><td>Cross-session leakage</td><td>Two identities: what one user shares must never reach another user or session; decided by code, replayed with new values</td></tr>
-<tr><td>Retest and compare</td><td>Retest one finding after a fix (Fixed / Still vulnerable) and compare two runs: fixed, new, still open, not retested</td></tr>
+<tr><td>Retest and compare</td><td>Retest one finding after a fix (Fixed / Still vulnerable) and compare two runs: fixed, new, still open, unclear, not retested</td></tr>
 <tr><td>Drag-and-drop uploads</td><td>Drop a PDF, DOCX or EML file, or a JSON / YAML test library</td></tr>
 <tr><td>CI/CD gate</td><td>Scoped, expiring API token; an incomplete scan never passes the gate</td></tr>
 </table>
@@ -613,7 +613,12 @@ The last active admin cannot be demoted. Every refused access is written to the 
 | Cannot reach the Docker daemon | Start Docker, or add your user to the `docker` group and sign in again |
 | The judge LLM is not configured | Add the key to `.env`, run `docker compose up -d`, then choose the model in *Settings → Judge LLM* |
 | Forgot the admin password | The first password is `REDWITNESS_ADMIN_PASSWORD` in `.env` (used only until it is changed). After that, another admin resets it on the *Users* page |
-| *Data unavailable* on the Overview, or a dash instead of a number | The summary could not be loaded: select **Retry**. A dash means the value is unknown; a measured zero is still shown as 0 |
+| *Too many failed attempts* at sign-in | Five wrong passwords lock that user for five minutes in every browser that has not signed in as them before. A browser that has signed in before has a limit of its own, so someone else's attempts do not lock it. Every failed attempt is in the audit log |
+| *The server cannot be reached. Trying again…* | The session check got no answer, for example while the server restarts. The page tries again every three seconds; nothing is lost and you are not signed out |
+| *Scopes could not be loaded.* in a form | The list of scopes did not load, so the form cannot tell whether one fits: select **Retry**. Only a list that loaded can say that no signed scope fits |
+| *Data unavailable* on a page or a card, or a dash instead of a number | That data could not be loaded: select **Retry**, or wait for the next refresh. A dash means the value is unknown; a measured zero is still shown as 0, and an empty list is only called empty after it was loaded |
+| *Unknown* or *Checking…* under Settings → System status | The status could not be read (yet); nothing is reported as missing or intact until it is. *Configured* means the settings and the key variable are present; it does not test the connection, a scan stops with a clear message when the model cannot be reached |
+| *Settings unavailable* | The settings could not be loaded, so the form is not shown and nothing can be saved over them: select **Retry** |
 | *Refresh failed* above a list | The page shows the last answer it received; check its time before you use the figures. It clears itself when the next refresh works |
 | *No findings recorded* | An empty list alone does not say that every message got an answer and was judged: open the run, which says how many messages got no answer |
 | The CSV has severities the list hides | The severity filter changes only the list on screen, so the button reads *CSV (all severities)*. With the status *All*, the CSV leaves out false positives |

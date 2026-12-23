@@ -20,12 +20,13 @@
 
 ## What is Byoky?
 
-**Byoky** (Bring Your Own Key) is a wallet for your AI credentials: a browser extension plus iOS and Android apps. You add your API keys and setup tokens once, and they're encrypted on your device. Apps connect to the wallet the way dapps connect to MetaMask. They ask for access, you approve, and the wallet makes their LLM calls for them. The app never sees the key.
+**Byoky** (Bring Your Own Key) is a wallet for your AI credentials: a browser extension plus iOS and Android apps. You add your API keys once, and they're encrypted on your device. Apps connect to the wallet the way dapps connect to MetaMask. They ask for access, you approve, and the wallet makes their LLM calls for them. The app never sees the key.
 
 - **One wallet, every provider.** Anthropic, OpenAI, Gemini, Mistral and nine more, plus local models through Ollama and LM Studio. Add a key once and use it in every Byoky-enabled app.
 - **Apps connect instead of copying keys.** No more pasting `sk-...` into a settings page. Approve an app, see every request it makes, set spending caps, revoke it with one click.
 - **No servers.** No accounts, no cloud sync, no relay. Byoky doesn't run anything that sits between you and your provider. The wallet talks only to the AI providers you add.
 - **Groups.** Bucket connected apps by purpose ("Personal", "Work"), pin each group to a credential and, if you like, to one of the models your key can use, then drag apps between groups to switch. Live sessions reroute without code changes.
+- **Backup keys.** Give a group a second key, or another provider and model. It answers when the first is over its limit or its provider is down, and the app sees one ordinary reply.
 - **Cross-provider routing.** Drag an app from a Claude group into a GPT group and the wallet translates on the fly: Anthropic ↔ OpenAI ↔ Gemini ↔ Cohere request bodies, response bodies and SSE streams.
 - **Fully open source.** Every component, including the mobile apps, is in this repo under MIT.
 
@@ -33,7 +34,7 @@
 
 ```
 1. Install the Byoky wallet → set a master password
-2. Add your API keys or a Claude setup token → encrypted on this device
+2. Add your API keys → encrypted on this device
 3. Open any Byoky-enabled app → approve access → the wallet proxies its calls
 ```
 
@@ -153,6 +154,12 @@ CLI app → HTTP → Bridge (localhost) → Native Messaging → Extension → L
 
 ```bash
 npm install -g @byoky/bridge
+byoky-bridge run codex   # or claude, opencode; `run -- <command>` for any other program
+```
+
+`run` asks for approval in the wallet and starts the tool with a key that only works while it runs. It changes no files. Each tool is an app of its own in the wallet, with its own model and cap, and waits when the wallet locks. To set a tool up yourself instead:
+
+```bash
 byoky-bridge install   # register native messaging host
 byoky-bridge connect   # approve a session, start the proxy on 127.0.0.1:19280
 
@@ -169,8 +176,6 @@ Use your Byoky wallet as the key provider for [OpenClaw](https://openclaw.ai). T
 OpenClaw → HTTP → Bridge (localhost) → Native Messaging → Extension → LLM API
 ```
 
-**Setup tokens work too.** OpenClaw (and other third-party agent frameworks) can use a Claude.ai setup token as the Anthropic credential, not just an `sk-ant-api03-...` API key. The bridge rewrites tool names and moves the framework's system prompt out of the system field on the way out, then reverses the tool names on the streaming response. Anthropic's first-party detection accepts the request and the agent behaves as before.
-
 ## Security
 
 | | |
@@ -178,32 +183,34 @@ OpenClaw → HTTP → Bridge (localhost) → Native Messaging → Extension → 
 | **AES-256-GCM** | Keys encrypted with a PBKDF2-derived key (600K iterations) via the Web Crypto API (Keychain / Keystore-backed on mobile) |
 | **Zero exposure** | API keys never leave the wallet. Apps get per-session tokens |
 | **No servers** | No accounts, no cloud sync, no relay, no telemetry. Requests go straight from your wallet to the provider |
+| **Auto-lock** | The wallet locks after 5 minutes, 15 (20 in the extension), 1 hour or 4 hours without use, as you choose. A longer time takes the master password |
+| **Face ID and fingerprint** | Optional, on iPhone and Android. The phone's secure hardware releases the unlock secret, only to the faces and fingers set up when you turned it on. The master password is still required every 14 days, for exports and to change a key's address |
 | **Password strength** | 12-character minimum with a real-time strength meter (entropy, patterns, common passwords) |
 | **Encrypted backup** | Export/import `.byoky` files protected by a separate export password, in every wallet. This is how you move keys between devices; no cloud involved |
 | **Audit log** | Every request logged locally: app origin, provider, status, timestamp |
-| **Spending caps** | Token allowances per app (total and per-provider), enforced at the proxy |
+| **Spending caps** | Dollars per month (estimated from list prices) or tokens, per app, enforced in the wallet |
 
 ## Supported Providers
 
-| Provider | API Key | OAuth | Status |
-|----------|:-------:|:-----:|--------|
-| Anthropic | ✓ | Setup Token | Available |
-| OpenAI | ✓ | — | Available |
-| Google Gemini | ✓ | — | Available |
-| Mistral | ✓ | — | Available |
-| Cohere | ✓ | — | Available |
-| xAI (Grok) | ✓ | — | Available |
-| DeepSeek | ✓ | — | Available |
-| Perplexity | ✓ | — | Available |
-| Groq | ✓ | — | Available |
-| Together AI | ✓ | — | Available |
-| Fireworks AI | ✓ | — | Available |
-| OpenRouter | ✓ | — | Available |
-| Azure OpenAI | ✓ | — | Available |
-| Ollama (local) | ✓ | — | Available |
-| LM Studio (local) | ✓ | — | Available |
+| Provider | Status |
+|----------|--------|
+| Anthropic | Available |
+| OpenAI | Available |
+| Google Gemini | Available |
+| Mistral | Available |
+| Cohere | Available |
+| xAI (Grok) | Available |
+| DeepSeek | Available |
+| Perplexity | Available |
+| Groq | Available |
+| Together AI | Available |
+| Fireworks AI | Available |
+| OpenRouter | Available |
+| Azure OpenAI | Available |
+| Ollama (local) | Available |
+| LM Studio (local) | Available |
 
-> **Setup Token**: Use your Claude Pro/Max subscription via `claude setup-token`. API keys use pay-per-use billing from the provider console.
+> Claude Pro and Max plans aren't supported: [Anthropic's terms](https://code.claude.com/docs/en/legal-and-compliance) keep them to its own apps. Versions up to 1.2.0 accept a setup token; the next one no longer uses it.
 
 ## Architecture
 

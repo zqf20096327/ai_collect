@@ -14,7 +14,7 @@ A comprehensive and scalable Chatbot Application that integrates multiple langua
 
 ## 📽️ TalkNexus APP Video
 
-https://github.com/user-attachments/assets/46b20f63-505e-424c-a93a-df60ded20051
+https://github.com/user-attachments/assets/588c99d8-27bd-4799-95a9-4201a0c32059
 
 ## 👏 Acknowledgments
 

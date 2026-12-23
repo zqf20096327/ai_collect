@@ -6,7 +6,7 @@ It runs at [tells.blowhorn.ai](https://tells.blowhorn.ai) as one Cloudflare Work
 
 ## Harness read path
 
-Read the finished report from the page. The Raw report panel, `pre#jsonOut` with `[data-tells-report="raw"]`, is the full `/api/report` response as JSON text. Parse that text. The interaction report is at `/client/interaction`, and its check statuses are the ones the server derived. It is complete when `/client/interaction/task/completed` is true. Before Submit, that element holds `No report yet.` or a report whose interaction is not completed.
+Read the finished report from the page. The Checks performed section filters by status (All, Pass, Warning, Fail, Not available) with live counts; filtering is display-only and does not change the report, scoring, or exports. The Raw report panel, `pre#jsonOut` with `[data-tells-report="raw"]`, is the full `/api/report` response as JSON text. Parse that text. The interaction report is at `/client/interaction`, and its check statuses are the ones the server derived. It is complete when `/client/interaction/task/completed` is true. Before Submit, that element holds `No report yet.` or a report whose interaction is not completed.
 
 ## What it checks
 
@@ -42,7 +42,7 @@ curl https://tells.blowhorn.ai/api/check
 | `/api/share` | POST | A private link to a redacted copy of a result, after the visitor presses Share this report |
 | `/s/<id>` | GET | The shared result page, until it expires (never indexed) |
 
-`GET /api/check` and `POST /api/report` success bodies include `schema_version` (integer `1`). The report schema is `schemas/report.schema.json` and the check schema is `schemas/check.schema.json` (draft 2020-12, `$id` under `https://tells.blowhorn.ai/schemas/v1/`). The check body is the report body without `client` and `detections`. Download JSON and Copy JSON serialize that response, including `schema_version`. Check rows, `server.cloudflareBotManagement`, the interaction report, fingerprint stability, extension discovery (`schemas/extension-discovery.schema.json`, echoed at `client.surfaces.extensions` when the page collected it) and the in-browser report comparison have their own schemas in `schemas/`; unit tests validate the real Worker output against them. Extension discovery is display-only: catalog version, method, probe results, inconclusive rows, and plain-language insights. Stored catalog rows omit those probe hits.
+`GET /api/check` and `POST /api/report` success bodies include `schema_version` (integer `1`). `POST /api/report` takes a JSON object of client readings; a scalar or array body is a 400 (an empty body scores with a null `client`), so a 200 body always matches the report schema. The report schema is `schemas/report.schema.json` and the check schema is `schemas/check.schema.json` (draft 2020-12, `$id` under `https://tells.blowhorn.ai/schemas/v1/`). The check body is the report body without `client` and `detections`. Download JSON and Copy JSON serialize that response, including `schema_version`. Check rows, `server.cloudflareBotManagement`, the interaction report, fingerprint stability, extension discovery (`schemas/extension-discovery.schema.json`, echoed at `client.surfaces.extensions` when the page collected it) and the in-browser report comparison have their own schemas in `schemas/`; unit tests validate the real Worker output against them. Extension discovery is display-only: catalog version, method, probe results, inconclusive rows, and plain-language insights. Stored catalog rows omit those probe hits.
 
 ## Methodology
 

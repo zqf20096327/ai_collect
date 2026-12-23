@@ -2,7 +2,10 @@
 
 Ollama models in Claude Code, in the terminal and Claude Desktop.
 
-![Claude Desktop and a terminal both using Kimi K3.1 Pro through Ollama in Full mode.](docs/screenshots/ollama-claude-code.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ollama-claude-code-dark.png">
+  <img alt="Claude Desktop and a terminal both using Kimi K3.1 Pro through Ollama in Full mode." src="docs/screenshots/ollama-claude-code.png">
+</picture>
 
 ## Install
 
@@ -14,7 +17,7 @@ claude plugin install ollama --marketplace ollama/ollama-claude-code
 
 ## Usage
 
-Run `/ollama model MODEL` to start using that model in **Full** mode. To browse local and cloud models, run `/ollama model` or click the model name in the Ollama bar or terminal welcome header.
+Run `/ollama model MODEL` to start using that model in **Full** mode. To browse local and cloud models, run `/ollama model` or click the model name in the Ollama bar or terminal welcome header. Desktop lists up to 64 models; use `/ollama model MODEL` for any others.
 
 Choosing a model in the picker also turns on **Full** for the chat and its subagents. To keep Claude in the main chat, switch to `/ollama subagent`.
 
@@ -33,8 +36,6 @@ When an Ollama model calls WebSearch, the search also runs through Ollama. Searc
 In the terminal, type to filter models and versions, use ↑ and ↓ to move, and press Enter to select or Esc to cancel. Open settings with `/ollama` or **…** in the bar.
 
 Each chat remembers its mode, model, effort and Ollama address from the first turn. Changing the mode, model or effort also sets the defaults for new chats. Changing **Advanced → Ollama address** affects only the current chat. New chats use the address saved by earlier versions, then `OLLAMA_HOST`, then localhost.
-
-Switching providers or servers within a chat can send earlier messages and tool results to the new destination. Start a fresh chat to keep that history separate.
 
 ## Uninstall
 

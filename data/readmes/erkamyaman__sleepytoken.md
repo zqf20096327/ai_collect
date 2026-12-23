@@ -110,6 +110,17 @@ sleepytoken report    # what got done, and where
 sleepytoken replay    # the whole night in 20 seconds
 ```
 
+### Watching a night run
+
+```sh
+sleepytoken serve     # http://127.0.0.1:7317, opened in your browser
+```
+
+A page with each agent and what it has left, the ranked ideas and a button that pins one for the
+next night, tonight's run as it happens (from `events.jsonl`), and the morning report. It listens
+on 127.0.0.1 only and answers nothing whose `Host` is not this machine, so a page on the internet
+cannot reach it. It reads the files the CLI already writes and stores nothing new.
+
 Prebuilt binaries for macOS, Linux and Windows are on each
 [GitHub release](https://github.com/erkamyaman/sleepytoken/releases). It keeps the machine
 awake for the night: `caffeinate` on macOS, `systemd-inhibit` on Linux (skipped when it is not installed) and
@@ -122,8 +133,8 @@ Every agent installed on your `PATH` takes part. Each one runs headless, in the 
 
 | Agent | Runs as | Knows its budget from |
 | --- | --- | --- |
-| Claude Code | `claude -p`, edits accepted, `Bash` allowed with `git push`, `gh`, `npm publish` and `cargo publish` blocked | its session logs: limit messages and reset time |
-| Codex | `codex exec --sandbox workspace-write`, network access on | its session files: 5-hour and weekly windows, used percent and reset time |
+| Claude Code | `claude -p`, edits accepted, `Bash` allowed with `git push`, `gh`, `npm publish` and `cargo publish` blocked (`sandbox = true` adds its sandbox) | its session logs: limit messages and reset time |
+| Codex | `codex exec --sandbox workspace-write`, network access on (`network = false` turns it off) | its session files: 5-hour and weekly windows, used percent and reset time |
 | Gemini CLI | `gemini --approval-mode yolo`, nothing blocked | its quota message; with `daily_requests` set, an estimate from the replies in its session files over the last 24 hours (it stores no quota itself) |
 | Antigravity CLI (`agy`) | `agy -p --mode accept-edits --sandbox`, `proceed-in-sandbox`, `git push`, `gh` and publishing denied | `agy usage --json`: 5-hour and weekly windows, remaining percent and reset time |
 | Grok CLI | `grok -p` | its limit message |
@@ -134,8 +145,13 @@ Every agent installed on your `PATH` takes part. Each one runs headless, in the 
 
 Where a budget is readable, sleepytoken plans with it: an agent already at its limit waits for its
 reset, and the picker runs on the agent with the most left. Where it is not, the agent runs until it
-says stop. Either way, a limit message ends that agent's turn, its task goes back in the queue with
+says stop, or until a custom `[stops.<name>]` command says to stop (see [Config](#config)). Either way, a limit message ends that agent's turn, its task goes back in the queue with
 its notes, and the agent comes back when its window resets, if that is before your wake time.
+`reserve_percent` holds an agent back by its 5-hour window, or by the week when that is all it
+reports; `weekly_reserve_percent` holds it back by the week whatever the 5-hour window says.
+For `agy` that is the week of the one model group sleepytoken reads: `--model` in `command` picks
+it, else it is the group with the least left in any window. `--reserve` does not change the weekly
+reserve.
 
 ### Where the ideas come from
 
@@ -191,6 +207,26 @@ line when you have no fix worktree left. Checkpoint commits use
 `--no-verify`, so your repository's `pre-commit` and `commit-msg` hooks do not run on them and a
 failing check never loses work; run your hooks on the branch before you merge or push it.
 
+### Decisions it will not make alone
+
+Off by default. With `[handoff] questions = true` a run may write `QUESTIONS.md` next to its other state files for a decision that is really yours: something that spends your money, changes data you would not forgive losing, or a choice you asked to keep. A question marked `blocking` stops that task until you answer it; the next run leaves it alone instead of guessing, and says so in the report.
+
+```sh
+sleepytoken questions          # what this night's tasks left, and which ones wait on you
+sleepytoken answer ~/sleepytoken/2026-12-08/fix-the-login-loop Q1 "the zone the output names"
+```
+
+The answer reaches the next run as a decision it may not reopen. Everything the agent can settle itself it still decides and writes into `NOTES.md`.
+
+### The comment on the issue
+
+Off by default. With `[handoff] drafts = true`, a task that came from a GitHub issue may write `ISSUE_COMMENT.md`: the comment it would leave there. Nothing is posted at night. `sleepytoken post <folder>` shows that comment with anything secret-shaped hidden, and posts exactly what it showed only when you add `--yes`, outside any run.
+
+```sh
+sleepytoken post ~/sleepytoken/2026-12-08/fix-the-login-loop
+sleepytoken post ~/sleepytoken/2026-12-08/fix-the-login-loop --yes
+```
+
 ## Commands
 
 | Command | Does |
@@ -198,9 +234,12 @@ failing check never loses work; run your hooks on the branch before you merge or
 | `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--at 23:30` (start later, keeping the machine awake until then), `--out ~/nights` (where this night's folders go, instead of `out` in the config; a relative folder is read from where you run it), `--dry-run` (shows the plan without starting an agent: the prompt and pins that run first, then the top ideas) |
 | `sleepytoken ideas` | the ranked ideas (`--json`, `--limit`) |
 | `sleepytoken status` | every known agent, whether it is installed, and its budget (`--json`) |
+| `sleepytoken serve` | a page on 127.0.0.1 only: agents and their budgets, the ranked ideas with a pin button, tonight's run as it happens, and the morning report (`--port 7317`, `0` for a free one; `--no-open` to leave the browser alone) |
 | `sleepytoken pin <text>` | queue something for the next night; `--repo ~/code/app` makes it a fix in that git repository, on a branch of its own (the same goes for `run [prompt] --repo`) |
 | `sleepytoken report [night]` | the latest morning report, or the one of a night folder like `sleepytoken report ~/sleepytoken/2026-12-08` (`--json`) |
 | `sleepytoken replay [night]` | play the latest night, or a night folder like `sleepytoken replay ~/sleepytoken/2026-12-08`, back in a few seconds (`--seconds 20`), made for screen recordings |
+| `sleepytoken questions [folder]` | the questions this night's tasks left, and which ones wait on an answer (`--json`); `sleepytoken answer <folder> Q1 "..."` records one |
+| `sleepytoken post <folder>` | the comment a task drafted for its issue, with secrets hidden; `--yes` posts it, `--issue <url>` names the issue (see [Decisions it will not make alone](#decisions-it-will-not-make-alone) and [The comment on the issue](#the-comment-on-the-issue)) |
 | `sleepytoken init` | create a starter `~/.sleepytoken/config.toml` tailored to installed agents (`--yes` for no questions, `--force` to overwrite) |
 | `sleepytoken config` | validate and print the active configuration |
 
@@ -234,14 +273,37 @@ repos = ["~/code"]              # where your repositories are
 enabled = false                 # skip an agent
 daily_requests = 1000           # or give Gemini your account's daily request limit, so `status` can show what is left
 
+[agents.claude]
+sandbox = true                  # claude only: Claude Code's sandbox, most files outside the task folder blocked (default: off)
+
 [agents.codex]
 reserve_percent = 20            # keep 20% for the morning (agents with usage; 0 = off)
+weekly_reserve_percent = 30     # also hold back at 30% of the week left (Codex and agy; 0 = off)
+network = false                 # codex only: no network for its sandboxed shell commands (default: on)
+
+[handoff]                       # off unless asked for
+drafts = true                   # a task may write ISSUE_COMMENT.md, posted only by `sleepytoken post --yes`
+questions = true                # a run may write QUESTIONS.md; a blocking question stops its task
 
 [agents.mine]                   # any other agent
 command = ["my-agent", "--yes", "{prompt}"]
 limit_patterns = ["(?mR)^Billing account balance exhausted$"]
 sessions = ["~/.my-agent/sessions"]  # replaces the built-in folders (.jsonl, .json, .zst); [] keeps them
+# stop = "my-budget"            # optional [stops.<name>] below
 ```
+
+**A custom stop condition.** When sleepytoken cannot read an agent's budget, like an agent running on another subscription through a custom command, a named stop condition decides when to stop it. Several agents can share one condition when they use the same subscription:
+
+```toml
+[stops.opencode-go]
+command = ["python3", "~/.sleepytoken/opencode-go-stop.py"]
+
+[agents.pi]
+command = ["pi", "--print", "{prompt}"]
+stop = "opencode-go"
+```
+
+The command is an argv array, run without a shell, and `~` at the start of an argument is expanded. It must exit 0 and print one JSON object on stdout: `{"stop": false}` or `{"stop": true, "recheck_at": "2026-12-24T09:00:00+08:00"}`. The optional `recheck_at` (RFC3339) tells when to look again: after `stop: true` the agent waits until then if it is before `wake`, and after `stop: false` the next check waits until then. `stop: true` stops the agent and saves a checkpoint, like `reserve_percent`; an agent with both stops when either one does. sleepytoken checks before the night starts, before the agent's next task, and every 60 seconds while an agent runs a task or picks more work. If the command fails, takes over 10 seconds, or prints invalid JSON, sleepytoken saves a checkpoint, stops that agent for the night and logs the failure instead of spending the rest. A `stop` that names no `[stops.<name>]` stops `run` and `sleepytoken config` with an error.
 
 **A second account.** `like` runs a built-in agent again with the files of another login, for example a personal and a work Claude subscription. They work in parallel and take over from each other like any two agents:
 
@@ -251,7 +313,7 @@ like = "claude"                 # or "codex"
 config_dir = "~/.claude-work"   # set as CLAUDE_CONFIG_DIR (CODEX_HOME for codex); sign in once with it set
 ```
 
-The entry keeps the built-in command, with its disallowed tools, its limit patterns and its usage reading, and reads sessions and limit resets from `config_dir` only. `limit_patterns`, `reserve_percent` and `enabled` work as for any agent. A non-empty `command` or `sessions` is refused together with `like` (an empty one keeps the built-in value, as for any built-in agent), so the safety list cannot be dropped by accident: write a whole `[agents.<name>]` with `command` instead if you need your own. Only `claude` and `codex` have a home folder variable, so `like` names one of them. An unknown `like`, a missing `config_dir`, or a folder another agent already uses (two accounts would share their usage) stops `run` and `sleepytoken config` with a message; a folder that does not exist yet is marked `(config_dir not found)`. The account's sessions are mined for ideas like any agent's; `sources.skip = ["claude-work"]` leaves them out.
+The entry keeps the built-in command, with its disallowed tools, its limit patterns and its usage reading, and reads sessions and limit resets from `config_dir` only. `limit_patterns`, `reserve_percent`, `weekly_reserve_percent` and `enabled` work as for any agent. A non-empty `command` or `sessions` is refused together with `like` (an empty one keeps the built-in value, as for any built-in agent), so the safety list cannot be dropped by accident: write a whole `[agents.<name>]` with `command` instead if you need your own. Only `claude` and `codex` have a home folder variable, so `like` names one of them. An unknown `like`, a missing `config_dir`, or a folder another agent already uses (two accounts would share their usage) stops `run` and `sleepytoken config` with a message; a folder that does not exist yet is marked `(config_dir not found)`. The account's sessions are mined for ideas like any agent's; `sources.skip = ["claude-work"]` leaves them out.
 
 sleepytoken keeps these files in `~/.sleepytoken`:
 
@@ -269,10 +331,28 @@ Set `SLEEPYTOKEN_HOME=/some/folder` to move that whole folder instead, for examp
   - Claude Code runs with `Bash` allowed and only `git push`, `gh`, `npm publish` and `cargo publish` blocked.
     `pnpm publish`, `yarn publish` or a `curl` POST are not blocked. The blocks match how a command
     starts, so `git -C . push` or `sh -c 'git push'` gets past them.
+    `sandbox = true` under `[agents.claude]` (or an agent with `like = "claude"`) runs shell commands in Claude
+    Code's own [sandbox](https://code.claude.com/docs/en/sandboxing.md), also when it picks. They and its file tools
+    then cannot reach most of your files outside the task folder.
+    - It is not a full boundary. Shell commands can read system files and, in a fix, write the main repository's
+      `.git`. WebFetch, WebSearch, hooks, MCP servers and your `sandbox.excludedCommands` run outside the sandbox.
+      Folders your own Claude Code settings open stay open.
+    - What it costs: tasks that need another of your folders fail, and so do builds and tests that need tools or
+      caches in your home folder (`~/.cargo`, `~/.nvm`, `~/.npm`), until you open those for shell commands with
+      `sandbox.filesystem.allowRead` and `allowWrite`. Package installs need their hosts in
+      `sandbox.network.allowedDomains`, and listening on a local port on macOS needs
+      `sandbox.network.allowLocalBinding`. Set these in `~/.claude/settings.json` (for a second account, in the
+      `settings.json` of its `config_dir`). The agent's signed commits fail, since `~/.ssh` and `~/.gnupg` are
+      hidden; sleepytoken's checkpoints do not.
+    - It needs Claude Code 2.1.314 or later (an older one may run without the file-tool blocks), and `bubblewrap`
+      and `socat` on Linux. Where the sandbox cannot start, as on native Windows, Claude Code refuses to run.
   - Antigravity CLI (`agy`) runs in its terminal sandbox, with `git push`, `gh`, `npm publish` and `cargo publish` denied.
   - Codex runs in its `workspace-write` sandbox, which limits where it can write, but with network access on
     (`sandbox_workspace_write.network_access=true`), so it can reach the internet for research and packages.
-    Nothing blocks a request it sends.
+    Nothing blocks a request it sends. `network = false` under `[agents.codex]` (or an agent with
+    `like = "codex"`) turns this off: Codex's sandboxed shell commands then have no network, so they cannot
+    fetch packages or read docs. A command your own Codex rules allow (`~/.codex/rules`) can still run outside
+    the sandbox, with network.
   - Copilot runs with all tools allowed and only `git push`, `gh`, `npm publish` and `cargo publish` denied.
   - Droid runs at `--auto medium`, its own middle level of what it may do without asking.
   - Gemini, Qwen, Cursor, Amp, Aider and the others (Grok, OpenCode, Goose, Crush) are started with no
@@ -290,8 +370,9 @@ Set `SLEEPYTOKEN_HOME=/some/folder` to move that whole folder instead, for examp
   GitHub issues other people can write. So Claude Code picks with no MCP servers and `Bash`, `Edit`, `Write`, `WebFetch` and
   `WebSearch` denied, Codex with its `read-only` sandbox (no network), and Gemini CLI and Qwen Code without
   their yolo mode, so their shell and file tools wait for an approval nobody is awake to give. Any other agent, and any agent given its own
-  `command` in the config, picks with the command it builds with, so with full access, and an MCP server you set up for Codex,
-  Gemini CLI or Qwen Code is still there when it picks.
+  `command` in the config (other than a copy of the built-in one), picks with the command it builds
+  with, so with full access, and an MCP server you set up for Codex, Gemini CLI or Qwen Code is still there when it
+  picks.
 - **Nothing is lost when the budget runs out.** Every task folder is a git repository (or a worktree
   branch of yours), and sleepytoken commits a checkpoint after every agent run, every 15 minutes
   during a long one, and as soon as Codex, Antigravity CLI or Gemini CLI (with `daily_requests`

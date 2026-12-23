@@ -35,7 +35,7 @@ A small model (100M-27B parameters) trained on the right context outperforms Ast
 
 `grad` makes training and deploying these models easy. It does that by providing a CLI to manage training jobs, and recipes you can apply to your production data to turn them into useful models.
 
-You can run it locally (`grad local`), self-host on Kubernetes, or use [Gradiated](https://gradiated.com). You keep your data and own your models, you can serve them yourself or let us serve them for you.
+You can run it locally (`grad ui`), self-host on Kubernetes, or use [Gradiated](https://gradiated.com). You keep your data and own your models, you can serve them yourself or let us serve them for you.
 
 > **Beta:** `grad` is in active development and currently in beta. APIs, CLI flags, and recipes may change between releases. If you hit a bug or have feedback, please [open an issue](https://github.com/Gradiated/grad/issues).
 
@@ -312,6 +312,59 @@ We've implemented popular training methods for you using the Trainer API:
 
 See more in the [paper library](https://gradiated.com/papers).
 
+## Run a text model
+
+```sh
+grad models list --local
+grad models recommend
+grad infer qwen/qwen3.5-0.8b "What is two plus two?" --local
+echo "What is two plus two?" | grad infer qwen/qwen3.5-0.8b --local --offline --json
+```
+
+A fresh install runs locally. The first local call downloads a pinned llama.cpp build and verified GGUF weights. Apple Silicon uses Metal. The managed Linux x86-64 and arm64 builds use CPU. Set `GRAD_LLAMA_SERVER` to an installed `llama-server` for other builds. These native builds run catalog models without Python. On other platforms, plain `grad infer` and `grad models pull` fall back to the Python runtime where supported. On Intel Macs, set `GRAD_TRAINER_PYTHON` to a compatible environment for that fallback. Pause with Ctrl+C and repeat to resume. To download ahead of time, run `grad models pull qwen/qwen3.5-0.8b`. Use `--max-download-gb 2` to limit uncached model files to 2 GB. Runtime dependencies are separate. Use `grad models remove MODEL` or `grad models prune` to preview cleanup, then repeat with `--yes` to apply.
+
+`cached_locally` indicates that the pinned files are present at the expected sizes. Pull and inference verify changed files before use. Concurrent pulls and inference for the same model wait for the active operation. Set `GRAD_MODEL_LOCK_TIMEOUT_SECONDS` to bound the wait, or use `0` to fail immediately if busy.
+
+`grad target` shows where inference runs. Signing in with `grad login` selects Cloud only when the login grants inference access and no target is saved. Training-only logins leave the target unchanged. A saved local target survives login and logout. A Cloud API key also selects Cloud when no target is saved. Cloud requests send the prompt to Gradiated and can incur charges. Use `grad target local` or `grad target cloud` to switch persistently, or pass `--local` or `--cloud` to override once. These settings apply to inference. Unflagged `grad models list` and `grad models get` query the training server. Use `--local` or `--cloud` for the inference catalog, or `grad capabilities` for the active inference target.
+
+### Chat, serve and launch coding agents
+
+```sh
+MODEL=qwen/qwen3.5-0.8b
+grad chat "$MODEL" --local
+grad chat --list --search hello
+grad chat --resume --local
+grad serve "$MODEL" --detach
+grad ps
+grad logs "$MODEL"
+grad stop "$MODEL"
+grad launch codex --model "$MODEL" --local
+```
+
+`grad chat` saves completed turns in a private local SQLite database. Use `--ephemeral` to skip history. Pipe a single turn to stdin for scripts and use `--resume ID` to continue one conversation. With no ID, `--resume` continues the latest chat on the selected target. The target must match the original chat. `grad launch` also accepts `claude` and `opencode`. Install the client first. Grad sets up a temporary authenticated connection for the child process. The client controls its own history, tool permissions and network access. Select `--cloud` for hosted chat or coding sessions.
+
+In an interactive terminal, the coding client handles Ctrl+C. To stop an interactive session from a supervisor, send SIGTERM to Grad. Sending SIGINT to the Grad PID alone leaves the client running.
+
+Local inference reuses one worker per model. Chats and coding clients keep their workers loaded. Private workers unload after five idle minutes. A local `.gguf` file also works in place of a model ID.
+
+Text sessions start with 8,192 tokens. `grad launch` raises the context to at least 32,768 tokens for coding agents. Use `--context` to override either default. Subsequent text sessions reuse the loaded context. Set `--quantization q4` for smaller weights or `--quantization q8` for higher precision.
+
+Grad reloads an idle private worker when you change its settings or replace the GGUF. Grad checks file identity, size and change time to catch rewrites that preserve modification time. Changing file permissions or hard links can also trigger a reload. For a model in use or exposed by `grad serve`, finish the session or run `grad stop MODEL` before changing settings. Stop the worker to change device or library settings for a custom runtime.
+
+Grad estimates memory use before downloading catalog weights for inference and checks again before loading. Use `grad models pull` to download weights even if the model won't fit on this machine.
+
+`grad serve` shares one unauthenticated loopback port (default 8000) across explicitly served models. Other processes on the same host can access it. Omit `--detach` to serve until Ctrl+C. Use `grad stop --all` to unload every model. For Cloud serving use `grad deploy`.
+
+```sh
+curl http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen/qwen3.5-0.8b","messages":[{"role":"user","content":"Hi"}],"stream":true}'
+```
+
+The API supports `GET /health`, `GET /v1/models` and streaming or nonstreaming text and tool requests at `POST /v1/chat/completions`, `POST /v1/responses` and `POST /v1/messages`. Send the full conversation each time. Server-side response storage, background responses and media inputs are unsupported. Tool quality depends on the model.
+
+For final `.grad.tar.gz` adapters and merged artifacts, install `convert_hf_to_gguf.py` on PATH with its Python dependencies. Grad uses the training runtime to merge adapters and the llama.cpp quantizer to cache a converted copy. Conversion can require the original full-precision weights, substantial RAM and temporary disk space. Plain `grad serve BUNDLE` keeps the training runtime and the `local` model alias. Pass `--detach`, `--context` or `--quantization` to opt into native bundle serving.
+
 ## Train locally
 
 Install the Grad release. The Rust CLI includes the training planner and Python trainer sources. Grad reuses uv when available. On Linux and macOS (x86-64 or arm64), it downloads a checksum-verified copy if needed, then caches Python and the dependencies for the selected device. A direct run needs no login, Docker, Node.js or Grad server.
@@ -352,36 +405,23 @@ Set `GRAD_TRAINER_PYTHON` to the absolute path of an existing trainer interprete
 
 ### Run a local queue and dashboard
 
-The release archives and Homebrew formula include `grad`, `grad-server` and a private Valkey server. You can run the CLI and dashboard without Docker or Node.js. Start the server in a terminal as a regular user. The first launch downloads a checksum-verified PostgreSQL 17 distribution on supported Linux and macOS systems. PostgreSQL and Valkey use private Unix sockets. Ctrl-C stops all three processes and preserves their data.
-
-```bash
-grad local --device cpu    # omit --device to detect hardware
-```
-
-From a second terminal in the directory containing `demo.jsonl`, run
+The release includes the CLI, API and dashboard. Choose the local profile to keep work on this machine. A first workspace request starts the loopback API automatically. It stays available after the command exits.
 
 ```bash
 export GRADIATED_PROFILE=local
 grad datasets import file ./demo.jsonl --dataset mini
 grad train --dataset mini --recipe sft --model test/tiny-qwen3 --name demo --wait
 grad ui
-grad artifacts export demo@latest --format peft_dir --output ./adapter
+grad artifacts download demo@latest --output ./adapter
 ```
 
-The Rust server serves the prebuilt dashboard at the API origin. It stores runs and datasets locally, starts a trainer on demand, and supports queued training, interactive sessions, evaluations, metrics, cancellation and artifact downloads. Some evaluations need an inference endpoint. Direct runs stay in the current project.
+Local projects, versioned records, runs, events and artifact metadata live in SQLite. Files such as model weights and artifact bundles stay on disk. Training starts Python on demand. The dashboard and SDK share the API. Run `grad ui --stop` to stop it once jobs finish. It refuses to stop with queued or active jobs. Use `grad ui --stop --force` only if you accept interrupting the active job. Direct file training with `grad train --local` and local inference work independently.
 
-Set `GRAD_DATABASE_URL` to use your own dedicated PostgreSQL database. Grad applies migrations there and leaves the database running on shutdown. Keep the local data directory (`$XDG_DATA_HOME/gradiated/local/native`, default `~/.local/share/gradiated/local/native`) with the database since it holds dataset and artifact files. Use a separate database from other Grad installations.
+Existing PostgreSQL workspaces stay in their original directory. See the [upgrade notes](docs/SELF_HOSTING.md#local-workspace) before switching. Interactive trainer sessions, hosted evals and connected imports need a hosted endpoint.
 
-For a source build, run `cargo build --bin grad --bin grad-server` and `scripts/build-valkey target/debug` (Linux needs musl-tools). You can also use `valkey-server` on PATH or set `GRAD_VALKEY_BIN`. To include the dashboard, first build `server/ui` with `pnpm -C server/ui install --frozen-lockfile` and `pnpm -C server/ui exec vite build`. Only the UI build needs Node.js for this path. A CLI-only Cargo installation needs a matching `grad-server` beside it or `GRAD_SERVER_BIN` set to its path for `grad local`.
+Save a run with `grad runs get NAME --yaml > replay.yaml`. New exports pin the dataset ID and version so `grad train -f replay.yaml` uses the original rows after an append. Use `--dataset NAME` to explicitly choose the latest version. Older files without a snapshot still resolve by name. A dataset referenced by any run, including a failed or completed run, is protected from deletion. Local workspaces currently retain that history indefinitely. Export a copy with `grad datasets download NAME --output backup.jsonl` before moving to another workspace.
 
-To leave the server running in the background, use these commands.
-
-```bash
-grad local up -d
-grad local status
-grad local logs --tail 50
-grad local down
-```
+For a source build, build the dashboard with `pnpm -C server/ui install --frozen-lockfile` and `pnpm -C server/ui exec vite build`, then run `cargo build --bin grad --bin grad-server`. A CLI-only installation needs a matching `grad-server` beside it or `GRAD_SERVER_BIN` set to its path for the workspace API.
 
 ## Self-hosting
 
@@ -399,7 +439,7 @@ Read through the [self-hosting guide](https://gradiated.com/docs/training/self-h
 | TypeScript | `npm install @gradiated/grad` ([npm](https://www.npmjs.com/package/@gradiated/grad)) | [`sdks/typescript/README.md`](sdks/typescript/README.md) |
 | Go | `go get github.com/Gradiated/grad/sdks/go@latest` ([pkg.go.dev](https://pkg.go.dev/github.com/Gradiated/grad/sdks/go)) | [`sdks/go/README.md`](sdks/go/README.md) |
 | Rust | `cargo add grad-sdk` ([crates.io](https://crates.io/crates/grad-sdk)) | [`sdks/rust/README.md`](sdks/rust/README.md) |
-| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.8.0`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
+| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.9.1`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
 
 The CLI is designed to be agent friendly, all commands support `--json` for scripts and running `--help` on any command will explain how to use it. The docs are also built in at `grad docs list`.
 

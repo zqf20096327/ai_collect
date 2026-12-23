@@ -117,7 +117,7 @@ Features:
 
 - NVIDIA GPU (Ampere or newer for `bf16` and Flash Attention) or AMD GPU
 - Python >=3.12 (3.12 recommended)
-- PyTorch ≥2.13.0 (2.13.0 recommended)
+- PyTorch ≥2.14.0 (2.14.1 recommended)
 
 ### Google Colab
 
@@ -136,7 +136,7 @@ export UV_TORCH_BACKEND=cu130
 uv venv --python 3.12
 source .venv/bin/activate
 
-uv pip install torch==2.14.0 torchvision
+uv pip install torch==2.14.1 torchvision
 uv pip install axolotl[deepspeed]
 
 # Download example axolotl configs, deepspeed configs
@@ -157,7 +157,7 @@ Other installation approaches are described [here](https://docs.axolotl.ai/docs/
 
 <details>
 
-- [RunPod](https://runpod.io/gsc?template=v2ickqhz9s&ref=6i7fkpdz)
+- [Runpod](https://runpod.io/gsc?template=v2ickqhz9s&ref=6i7fkpdz)
 - [Vast.ai](https://cloud.vast.ai?ref_id=62897&template_id=bdd4a49fa8bce926defc99471864cace&utm_source=github&utm_medium=developer_community&utm_campaign=template_launch_axolotl&utm_content=readme)
 - [PRIME Intellect](https://app.primeintellect.ai/dashboard/create-cluster?image=axolotl&location=Cheapest&security=Cheapest&show_spot=true)
 - [Modal](https://www.modal.com?utm_source=github&utm_medium=github&utm_campaign=axolotl)

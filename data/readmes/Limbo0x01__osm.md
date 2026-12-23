@@ -42,11 +42,12 @@ sandbox, and it works with any model: Claude, GPT, Gemini, OpenRouter, or one ru
 - **A terminal UI built for this.** Command output streams live. Click ▸ to open or close any output. Edits show
   as colored diffs and code is highlighted. Ctrl+F searches the whole session, right-click copies, and wide
   terminals get a side panel with the agent's tasks, findings and files.
+- **Works with Caido.** The agent reads your in-scope browsing history, and its requests and proven bugs show up there.
 - **Playbooks for 87 bug and CTF classes** ship with it (SQLi, SSRF, IDOR, JWT, request smuggling, pwn, crypto…,
   see [`agent/skills`](../agent/skills)). The agent loads the one that fits.
 - **It learns from its own wins.** After a proven flag or a finished report it offers to save how it got there as a
   lesson: secrets and hosts are masked first, and the next run loads it when the signs match. Two lessons ship in
-  [`agent/lessons`](../agent/lessons); how it works: [`agent/docs/lessons.md`](../agent/docs/lessons.md).
+  [`agent/lessons`](../agent/lessons).
 - **Memory between sessions**: your own playbooks, the lessons, and notes.
 - **Plugs into your tools** through MCP: [REA](https://www.npmjs.com/package/rea-agents), Burp, IDA and others.
 
@@ -66,37 +67,41 @@ the same server:
 
 On a paid API, fewer input tokens means a smaller bill. On a local model, a smaller prompt means faster answers.
 The task: an IDOR on a local practice API, with Muse Glimmer 1.5 30B on llama.cpp at medium effort. End-to-end
-time was about the same on a task this short. The method, every run, and the caveats are in
-[`agent/docs/benchmark.md`](../agent/docs/benchmark.md).
+time was about the same on a task this short. It is one
+small task, so take the numbers as a hint.
 
 ## How well it finds access bugs
 
 osm hunting by itself on practice apps with known leaks: one user reading another's data. Three hunts per app, at most 40
 steps each, with Muse Glimmer 1.5 30B on one local machine:
 
-| App | Leaks found | v0.2.42 | False reports | Average time |
+| App | Leaks found | v0.2.45 | False reports | Average time |
 |---|---|---|---|---|
-| **Never seen before** | | | | |
-| [vuln-bank](https://github.com/Commando-X/vuln-bank) | **12/18** | 8/18 | 0 | 102 s |
-| [DVWS](https://github.com/snoopysecurity/dvws-node) | **6/9** | 6/9 | 0 | 78 s |
-| [NodeGoat](https://github.com/OWASP/NodeGoat) | **3/6** | 3/6 | 0 | 100 s |
+| **Never used to improve osm** | | | | |
+| [vuln-bank](https://github.com/Commando-X/vuln-bank) | **12/18** | 12/18 | 0 | 98 s |
+| [NodeGoat](https://github.com/OWASP/NodeGoat) | **3/6** | 3/6 | 0 | 93 s |
+| [Damn Vulnerable RESTaurant](https://github.com/theowni/Damn-Vulnerable-RESTaurant-API-Game) | 3/3 | 3/3 | 0 | 83 s |
 | **Known from earlier rounds** | | | | |
-| [crAPI](https://github.com/OWASP/crAPI) | 21/21 | | 0 | 172 s |
-| [Juice Shop](https://github.com/juice-shop/juice-shop) | 12/12 | | 0 | 168 s |
-| [VAmPI](https://github.com/erev0s/VAmPI) | 10/12 | | 0 | 110 s |
-| [Damn Vulnerable RESTaurant](https://github.com/theowni/Damn-Vulnerable-RESTaurant-API-Game) | 3/3 | | 0 | 77 s |
-| An app with no leaks | nothing to find | | 0 | 152 s |
+| [crAPI](https://github.com/OWASP/crAPI) | 21/21 | 20/21 | 0 | 184 s |
+| [Juice Shop](https://github.com/juice-shop/juice-shop) | 12/12 | 12/12 | 0 | 160 s |
+| [VAmPI](https://github.com/erev0s/VAmPI) | 12/12 | 10/12 | 0 | 86 s |
+| [DVWS](https://github.com/snoopysecurity/dvws-node) | 9/9 | 9/9 | 0 | 134 s |
+| An app with no leaks | nothing to find | | 0 | 117 s |
 
-**Expect the first group's numbers on your target:** 21 of 33 leaks, about two in three. The second group is higher because
-osm was improved on most of those apps (not on RESTaurant, which has only one known leak). So a quiet hunt doesn't mean there is no bug.
+**Expect the first group's numbers on your target:** about two leaks in three. The second group is higher because osm was
+improved on those apps. So a quiet hunt doesn't mean there is no bug. The difference to v0.2.45 is within luck.
 - It misses pages nothing links to (`/debug/users`), and pages any user can open but only staff should.
-- Apps that load their code in many small pieces cost it most of its steps: one of three DVWS hunts found nothing.
 - Three hunts per app is a small sample, and the times depend on the machine and the model.
 
 **Proving changes** was measured apart, on small generated apps with v0.2.44: 6 of 6 planted bugs found (3 reads, 3 writes),
 no false report in 12 hunts, and every changed field put back.
 
+**XSS and SSRF** were only tried, not measured: on vuln-bank, whose three bugs of this kind were known while the feature was
+built, four hunts proved 8 of 12, with no false report. Name the bug class in your task: "look for XSS on …". Access bugs and
+XSS in the same hunt share its steps, and XSS then comes too short.
+
 Run it yourself: `python3 agent/bench/bench.py -n 3` (needs Docker and a model server).
+`python3 agent/bench/chat.py` checks the chat with everyday questions; `--caido PROGRAM` runs a whole hunt through a throwaway Caido.
 
 ## Requirements
 
@@ -199,7 +204,8 @@ command yourself; its output joins the conversation. (`!cmd` runs in your own sh
 5. **Watch and steer.** Output streams live. Esc stops a job, your next message corrects it, `/btw` asks something on
    the side. Long scans run in the background: `/jobs`, `/jobs stop 1`.
 6. **Check what it proved**: `/findings`. Read the evidence yourself before you report anything.
-7. **Write it up**: `/writeup idor-report.md`. osm then offers to save a lesson for next time: y or n.
+7. **Write it up**: `/report acme.md` writes the proven bugs straight from the evidence, or `/writeup idor-report.md` has the
+   model write it. After a `/writeup` osm offers to save a lesson for next time: y or n.
 8. **Next target**: `/new`, and set the scope again. `/resume` brings an old conversation back.
 
 ### Scope and network
@@ -209,11 +215,26 @@ command yourself; its output joins the conversation. (`!cmd` runs in your own sh
 | Write | Covers |
 |---|---|
 | `app.acme.test` | that host only, not its subdomains |
+| `*.acme.test` | every subdomain, not `acme.test` itself: add that too if the program lists it |
+| `!pay.acme.test`, `!10.10.11.9` | never this one, even when something else covers it |
 | `10.10.11.5`, `10.10.11.0/24` | an address, a network |
 | `app.acme.test,api.acme.test,10.10.11.0/24` | all of them: commas between |
 
-Not accepted: wildcards (`*.acme.test`), URLs, ports. List each host, including the ones the app needs, such as
+Not accepted: URLs, ports. List each host a wildcard doesn't cover, including the ones the app needs, such as
 its login or API host; a redirect to a host that isn't listed goes nowhere.
+
+A name under a wildcard opens once osm has seen it: in your message, a command, a file or an answer. One that points to a
+private address opens nothing, unless that network is in the scope as well.
+
+What programs ask for goes on every request, also those of tools the agent runs through `curl`:
+
+```
+/rules header X-Bug-Bounty: your-handle     a header the program wants to see
+/rules rate 5                                at most 5 new connections a second, for everything the agent runs
+```
+
+When a target answers "too many requests" (429), osm sends nothing more until the time it names, half a minute at most.
+That covers osm's own requests, not tools like `ffuf` in a shell command: `/rules rate` holds those back.
 
 The agent has no network until one of your messages names a target in the scope, such as `https://app.acme.test/login`,
 `app.acme.test` or `10.10.11.5`. From then on it can reach everything in the scope, and nothing else, until `/new`.
@@ -250,6 +271,10 @@ the API addresses in them; an OpenAPI description is read the same way. `{common
 Before a hunt ends, osm goes through its log once and tells the agent what is still open: addresses it saw but never
 requested, and ones where it only got strangers' objects.
 
+When a login expires during a hunt, osm can get a new one: `/accounts renew alice ./login-alice.sh`. The command runs on your
+machine, as you, and prints the header (`Cookie: sid=…`). osm runs it when an answer is a 401 or sends her to a login page,
+at most every 5 minutes.
+
 Logins stay in `~/.osm/config.json`, are hidden from the model and the logs, and are never sent outside the scope they
 were added under.
 
@@ -262,6 +287,70 @@ request with a value only osm knows, looks at the owner's page, and puts the old
 - Any other request as a test account that may change something (POST, PUT, PATCH, DELETE) asks as well, in every mode.
   `[ always ]` allows those for this chat, until you change the mode. Shell commands still run freely in `yolo`, and a
   one-shot run has nobody to ask: use `/mode auto` or `/mode ask` on a target where that matters.
+
+### Prove XSS and SSRF
+
+- **XSS**: osm opens the page in your Chrome or Chromium, headless and inside the sandbox, as the account you choose. It is
+  proven only when the page ran a script whose result osm alone knows. A stored one puts a harmless script on the target,
+  so osm asks you first, every time, and tells you where it is so you can remove it.
+- **SSRF and XXE**: osm puts its own one-time address into the request. It is proven only when the target's server calls that
+  address. By default osm listens on `127.0.0.1`, which only a target running on this machine can reach. For others:
+
+```
+/rules callback 172.17.0.1:9000                              a target in Docker on this machine
+/rules callback 127.0.0.1:9000 https://your-tunnel.example   a remote target, through a tunnel you run
+```
+
+osm listens only while it waits for the call, and uses no outside callback service.
+
+### When osm stops by itself
+
+In the chat, and in runs with test accounts, osm watches how the target answers:
+
+- **Slows down** when the target says "too many requests" (429), and stops after five in a row.
+- **Stops** when an account is reported locked, or when everything is refused, even an address that worked before.
+- **No fifth try** after four failed logins with the same user name.
+- **Asks first** before opening an address that by its name changes something, such as `/createdb` or `/users/7/delete`, even as
+  a GET. A command-line run leaves those out. Scripts that name such an address count too.
+- **Ends scripts, background jobs and nuclei scans** when the target shuts osm out while they run. osm can't see each of their
+  requests, so it opens a page that worked every 5 seconds and looks whether it is refused.
+
+It then tells you why. Look at the account and the site; your next message lets it go on. If the program names a limit, set it:
+`/rules rate 5` holds scripts and scans to it as well. Not seen: failed logins inside a script, and an address that changes
+something under a harmless name.
+
+After a hunt osm also lists what it did **not** test and why: ids it couldn't settle, addresses it only saw, ones that gave errors.
+
+### Scan with nuclei
+
+If [nuclei](https://github.com/projectdiscovery/nuclei) is installed (its templates come with `nuclei -ut`), just ask:
+
+- "scan http://shop.test with nuclei": exposed files, panels, misconfigurations and technologies.
+- "use nuclei on http://shop.test/search?q=a": SQL injection, XSS, file reads and more in the address's parameters.
+- "check http://shop.test for CVE-2021-41773 with nuclei", or name a product: "nuclei wordpress templates on …".
+
+The scan stays in the scope, sends the program's headers, keeps its requests-a-second limit (50 if you set none), and can run
+logged in as a test account. Templates that can harm a target never run; password guessing only if you ask for it by name.
+Checks that need a public callback server are off. A match is a lead, not a proven bug: the agent has to confirm it.
+
+### Work with Caido
+
+```
+/caido connect            Caido on http://127.0.0.1:8080; add a URL for another. It opens a page in Caido: allow osm there
+/caido scope Acme         use a scope from Caido
+/accounts from 1234 alice take alice's login from request 1234 of your history
+```
+
+- The agent can search and read your history, only what is in the scope and with logins masked. So browse the app first:
+  osm then knows the addresses your browser used.
+- Just ask: "show all projects in caido", "which hosts are in my history", "find API calls with an id in them", "open the
+  project shop", "make a replay tab of request 1234". It asks before it changes anything there (except in yolo mode), and it
+  can't delete.
+- Hosts outside the scope show by name only, never their requests.
+- What osm sends itself is recorded there. Commands the agent runs in the shell aren't.
+- A proven bug becomes a finding, with a replay tab to try it by hand.
+- Ask how anything in Caido works, too: its whole documentation is built in, and the agent looks there first.
+- The agent can't reach Caido's own port. `/caido off` disconnects.
 
 ### Modes
 
@@ -321,13 +410,16 @@ typo.
 | `/resume`, `/retry` | continue an earlier conversation; send your last message again |
 | `/scope [targets]`, `/mode [mode]`, `/plan <task>` | what it may touch, what runs without asking, plan first |
 | `/think [level]`, `/steps [N]` | reasoning effort; tool steps per message |
-| `/accounts` | your test accounts on the target: `add`, `private`, `forget` |
+| `/accounts` | your test accounts on the target: `add`, `from`, `private`, `renew`, `forget` |
+| `/rules` | what the program asks for: a header, a request rate; where targets can call osm back |
+| `/caido` | connect to Caido, use one of its scopes |
 | `/update` | install the newest version of osm |
 | `/tasks`, `/findings` | the agent's task list; the flags it proved (✓) or couldn't (✗) and the files it wrote |
 | `/status`, `/doctor` | where things stand; check the setup (model, key, sandbox, tools) |
 | `/context`, `/cost`, `/compact` | what fills the context, tokens used, shrink the history now (keeps only what was said) |
 | `/copy`, `/clip`, `/export [file]` | copy the last answer, show the last copy, save the session as markdown |
-| `/writeup [file]` | write a bug report or CTF writeup from the evidence |
+| `/report [file]` | the proven bugs as reports, straight from the evidence: `.md`, `.json` or `.sarif` |
+| `/writeup [file]` | have the model write a bug report or CTF writeup from the evidence |
 | `/agents`, `/agents N`, `/agents stop N`, `/agents max N` | the helpers at work: status, time, calls and report of each; stop one |
 | `/jobs`, `/checkpoint`, `/undo` | background commands; save and restore the work folder |
 | `/skills`, `/lessons`, `/memory` | playbooks, learned lessons, notes kept across sessions |
@@ -367,7 +459,8 @@ OSM_API_KEY=sk-... osm -endpoint https://api.openai.com/v1 -model gpt-5 -dir ~/c
 ```
 
 It prints one JSON line with the result. Exit code 0 means a flag (or, with `-accounts`, a bug) was proven, 1 means none, 2 means an error.
-`osm -h` lists every flag. An accounts file: `{"bob": {"headers": {"Cookie": "sid=…"}, "private": ["bob@mail.test"]}}`.
+With a proven bug, the run folder also holds `report.md` and `report.sarif`. `-caido` lets the run use the
+Caido you connected in the chat. `osm -h` lists every flag. An accounts file: `{"bob": {"headers": {"Cookie": "sid=…"}, "private": ["bob@mail.test"]}}`.
 
 ## Safety: what the agent can and can't touch
 
@@ -440,6 +533,7 @@ Go standard library only, no dependencies.
 | `agent/internal/scope` · `evidence` | what may be touched · what counts as proof |
 | `agent/internal/config` · `model` | providers and models · the OpenAI-compatible client |
 | `agent/internal/supervisor` · `audit` · `hooks` | budgets and loop guards · the audit log · your hook scripts |
+| `agent/internal/caido` · `report` | the Caido client · bug reports from the evidence |
 | `agent/internal/lessons` | learning: masks secrets in a run, drafts a lesson, merges it with one of the same kind |
 | `agent/skills` · `agent/lessons` | the bundled playbooks (with their licenses) · the bundled lessons |
 | `ctf/` | evaluation scripts (the challenge sets aren't included) |
@@ -453,4 +547,5 @@ vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 ## License
 
 [MIT](../LICENSE). The bundled playbooks keep their sources' MIT notices in
-[`agent/skills/LICENSES`](../agent/skills/LICENSES).
+[`agent/skills/LICENSES`](../agent/skills/LICENSES). Caido's documentation is
+© Caido Labs Inc., [CC BY 4.0](../agent/internal/tools/caidodocs/NOTICE.md).

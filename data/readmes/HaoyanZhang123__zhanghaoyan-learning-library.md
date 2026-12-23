@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="docs/images/learning-library-cover.png" alt="Cover: eight book spines of different heights standing on a shelf" width="100%">
-  <h1>Zhang Haoyan Learning Library</h1>
+  <h1>Open Self-Study Library</h1>
   <p>A public shelf of eight self-study textbooks across AI, data, biology, engineering, and product thinking.</p>
 </div>
 

@@ -2,6 +2,8 @@
 
 # Better Diffusion UI [![CI](https://github.com/OKTW-Network/Better-Diffusion-UI/actions/workflows/ci.yml/badge.svg)](https://github.com/OKTW-Network/Better-Diffusion-UI/actions/workflows/ci.yml) [![GitHub Release](https://img.shields.io/github/v/release/OKTW-Network/Better-Diffusion-UI)](https://github.com/OKTW-Network/Better-Diffusion-UI/releases) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/OKTW-Network/Better-Diffusion-UI/total)](https://github.com/OKTW-Network/Better-Diffusion-UI/releases/latest)
 
+繁體中文 | [English](README.en.md)
+
 在本機執行 AI 圖片生成模型，電腦與手機都能順手操作的網頁介面。
 
 | 電腦版 | 手機版 |
@@ -92,6 +94,7 @@
 所有個人檔案都存放在 `data/` 資料夾（想改放其他磁碟，可設定環境變數 `BETTER_DIFFUSION_UI_DATA`）：
 
 - **生成的圖片**：儲存在 `data/outputs/`（依日期分資料夾），生成參數會直接寫進 PNG 中。
+- **Profiles 設定檔**：儲存在 `data/profiles/`（每筆一個 `.json` 檔），可在左側 **Profiles** 面板快速切換、部分儲存／載入與直接編輯設定。
 - **自訂模型與 LoRA**：選單中的預設模型會自動下載。要使用自己的 `.safetensors` 模型（也支援分片權重），放入下方對應的資料夾後，在介面按下重新整理即可選用：
 
 | 架構 | 模型資料夾 | 元件子資料夾 |
@@ -110,7 +113,8 @@
   Text Encoder 與 VAE 會在第一次生成時自動下載。架構請選擇與權重對應的 Raw 或 Turbo（Turbo 預設 8 步、CFG 1、不使用負面提示詞）。
 - **模型管理與 Civitai**：左側的「模型管理」可以瀏覽本機模型、設定封面與觸發詞，也能自動從 Civitai 補上觸發詞與封面。按 **Civitai** 就能搜尋（或直接貼上模型網址）並一鍵下載，部分模型需要先在 Civitai 帳號設定建立 API 金鑰並貼上。
 - **LoRA**：支援常見 kohya、ComfyUI、diffusers 格式，放入架構的 `lora/` 資料夾即可在生成頁面調整強度。決定強度後若要大量生成，可在 **系統** 分頁開啟 **融合 LoRA** 減少每步的額外耗時。
-- **量化模型（省記憶體）**：支援 ComfyUI 與 Unsloth 常見的 FP8 / INT8 / W4A8 等 `.safetensors` 權重，放入對應元件資料夾即可自動辨識（**不支援 GGUF**）。建議開啟 **系統** 分頁的 **加速量化模型**（W4A4、FP8 模型與 Intel 顯示卡須同時開啟 `torch.compile`），獲得接近甚至超越原版的速度。
+- **量化模型（省記憶體）**：支援 ComfyUI 與 Unsloth 常見的 FP8 / INT8 / W4A8 等 `.safetensors` 權重，放入對應元件資料夾即可自動辨識。建議開啟 **系統** 分頁的 **加速量化模型**（W4A4、FP8 模型與 Intel 顯示卡須同時開啟 `torch.compile`），獲得接近甚至超越原版的速度。
+- **GGUF**：擴散模型與 Text Encoder 可使用 `.gguf`（Q2_K 到 Q8_0、IQ4），放入對應元件資料夾即可，適合 VRAM 較少的顯示卡。SDXL 只支援 UNet 的 GGUF，請選擇 Split 版。建議開啟 `torch.compile`，速度可接近原版。
 
 ---
 

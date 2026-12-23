@@ -178,7 +178,7 @@ window/level, volumes you can scrub cut by cut.
 **[example gallery](examples/README.md)**, each with its picture and the
 independent check it carries.
 
-How fast is it? **SEL costs about 1.8 s to start a program, then 1.3x hand-written JAX on heavy work; on small problems a purpose-built solver is a median 96x faster.**
+How fast is it? **SEL costs about 1.8 s to start a program, then 1.3x hand-written JAX on heavy work; on small problems a purpose-built solver is a median 79x faster.**
 **[The benchmark](examples/files/benchmark/README.md)**
 times each example's SEL solve against its own reference on the same
 machine, and says which comparisons are fair and why the rest are not.
@@ -263,7 +263,7 @@ by side with the results published here. It has its own README, its own
   [sel2metal](https://github.com/tjamescouch/sel2metal)), so an addition is
   three additions; `tools/language_surface.py` says how one is made.
 * The three implementations are held to one file. [conformance/](conformance/README.md)
-  is 105 small programs with what must be true of each (a value within a
+  is 107 small programs with what must be true of each (a value within a
   tolerance, a verdict, a refusal, a syntax error), most of them stated from a
   closed form. sel runs them on every pull request, and sel2metal and sel2rtl
   run the same `suite.json`.

@@ -83,7 +83,7 @@ Pause while you type and Pith shows the rest of your sentence in grey at the car
 
 Download [`pith-setup.exe`](https://github.com/kunalgoesbyken/pith/releases/latest/download/pith-setup.exe) and run it. It installs Pith for your account, without admin rights, and Pith then updates itself: it downloads each new version in the background and applies it the next time you start Pith (the tray says Update ready). Or download [`pith.exe`](https://github.com/kunalgoesbyken/pith/releases/latest/download/pith.exe) and run it: no install, and Pith only tells you about new versions. For a portable copy that keeps its settings and models next to it, unzip the `pith-<version>-x64-portable.zip` from the [latest release](https://github.com/kunalgoesbyken/pith/releases/latest) into a folder of your own and add a folder named `data` beside `pith.exe` ([how it works](docs/config.md)). On first start Pith downloads a model and shows a tray icon.
 
-The files are not code-signed yet, so Windows may say the publisher is unknown. Click **More info**, then **Run anyway**. You can [verify the download](docs/verify.md) first, and read the [code signing page](docs/code-signing.md).
+The files are not code-signed yet, so Windows may say the publisher is unknown. Click **More info**, then **Run anyway**. If Windows 11 says Smart App Control blocked it and offers no Run anyway button, Smart App Control only lets known programs run: turn it off in Windows Security, App and browser control, or build Pith from source (see [Smart App Control](docs/verify.md#smartscreen-and-smart-app-control)). You can [verify the download](docs/verify.md) first, and read the [code signing page](docs/code-signing.md).
 
 With [Scoop](https://scoop.sh):
 
@@ -135,12 +135,13 @@ More in [Using Pith](docs/using-pith.md): the tray, the pill, typo fixes, nearby
 
 - What you type is read from the focused field and the labels around it, kept in memory, never sent.
 - Connected sources (calendar from a .ics file or secret iCal address, classic Outlook, Thunderbird) are off until you turn each on. They are read straight into this PC, kept encrypted for at most 30 days and never sent. The only network use is the one iCal address you paste.
+- Waiting for you (Windows) is off until you turn it on. It only reads sentences Memory already keeps, decides with fixed rules on this PC, and never sends or clicks anything.
 - Your style is off until you turn it on. Then the sentences stay on this PC, encrypted on Windows.
 - Dictation records from the microphone only while you hold its key (or after a tap locks it, until the next press or 60 seconds), keeps the sound in memory, never saves it, and never starts in a password field.
 - The network is used once for the model download, one more time for the 44 MB speech model if you turn on Dictation, and for update checks: when you click Check for updates, when Pith starts and once a day (switch it off in Settings, General). Only a copy installed with `pith-setup.exe` downloads and applies updates; the others show a notice.
-- Password fields, password managers and sign-in screens are never read.
+- Password fields and password managers are never read, and nothing is kept from sign-in screens.
 - On Windows, suggestions are hidden from screen sharing, screenshots and recordings by default (Settings, Privacy & data).
-- On Windows there is no keyboard hook, so Pith never sees your keystrokes.
+- On Windows there is no always-on keyboard hook. For one second at most after each accept, and three seconds at most in a row, a short-lived one keeps the keys you type in that moment in order behind the inserted text. It passes every key on unchanged and never logs or saves it.
 - No telemetry.
 
 The full table is in [docs/privacy.md](docs/privacy.md). To check it on your own PC, see [Check it yourself](docs/verify.md#check-it-yourself-pith-makes-no-network-calls-except-these).

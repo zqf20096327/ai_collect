@@ -309,7 +309,7 @@ Guests can call a listed business or customer-care number found by OsmO, up to t
   scheduled calls in your local time or cancel them.
 - Tell you who called your OsmO number and what they wanted, with the transcript and recording.
 - Run your AI receptionist: pause the AI, choose who is put through live, edit VIP and block lists
-  and caller rules, switch the assistant or its language (English or Hindi), and read bookings,
+  and caller rules, switch the assistant or its language (English, Hindi or Spanish, depending on your country), and read bookings,
   Facts and calendar or Drive connection status. The greeting, assistant names and voice are
   changed in the OsmO app.
 - Read your chats with OsmO in the app.
@@ -358,7 +358,7 @@ Read the [privacy policy](https://getosmo.app/privacy) and [terms](https://getos
 ## Tools
 
 The server's `tools/list` is the source of truth. This is what a standard MCP client (Claude,
-Cursor, Codex, Gemini CLI, Grok and others) gets today: 27 tools. ChatGPT is served the release its
+Cursor, Codex, Gemini CLI, Grok and others) gets today: 30 tools. ChatGPT is served the release its
 directory review approved, so its tool text can differ slightly.
 
 | Tool | What it does | Changes something? |
@@ -369,12 +369,14 @@ directory review approved, so its tool text can differ slightly.
 | `list_scheduled_calls` | Calls booked for later (OsmO app plan) | no |
 | `list_calls` / `list_recent_calls` | Your calls, newest first, with summaries | no |
 | `get_call` | One call: summary, transcript, recording link | no |
+| `compare_calls` | Puts the answers from several businesses side by side. | no |
 | `find_business` | Businesses near a place, with phone numbers (Google Maps listings) | no |
 | `find_customer_care` | A company's customer-care numbers in your country | no |
 | `find_contact` | People in your call history | no |
 | `search_contacts` | Your phone book (contacts synced by the OsmO app) | no |
 | `get_settings` / `update_settings` | Receptionist settings: pause the AI, who is put through live, alerts, VIP and block lists | update: yes, after you confirm |
-| `get_assistant` / `update_assistant` | Which assistant answers your calls, and in which language (English or Hindi). The greeting, names and voice are changed in the OsmO app. | update: yes, after you confirm |
+| `add_to_skip_ai_list` / `remove_from_skip_ai_list` | Let one person's calls ring you directly, or send them back to the assistant. Changes happen after you confirm. | yes, after you confirm |
+| `get_assistant` / `update_assistant` | Which assistant answers your calls, and in which language (English, Hindi or Spanish, depending on your country). The greeting, names and voice are changed in the OsmO app. | update: yes, after you confirm |
 | `list_rules` / `add_rule` / `update_rule` / `delete_rule` | Call-screening rules | add, update, delete: yes, after you confirm |
 | `get_facts` | What your assistant tells callers (website, documents); read-only | no |
 | `get_connections` | Whether Google Calendar, Calendly and Google Drive are connected (status only) | no |

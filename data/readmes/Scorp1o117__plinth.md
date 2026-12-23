@@ -77,6 +77,8 @@ Also: optional LAN sharing with an admin page (off by default; no key needed on 
 2. **Choose a model.** Follow the first-run guide to search for a model or import a local one. Check compatibility before confirming a download.
 3. **Start chatting.** Start the model with the recommended settings. When it is ready, send your first message. To change the context length, open the model’s launch settings.
 
+If you placed a split GGUF by hand inside your library (`models/local/<model>/`), the desktop model list may not show it, and the import dialog refuses a folder already inside the library. [Hand-placed split GGUF: a read-only preview with an explicit path](docs/hand-placed-model-preview.md) explains how to check it with `plinth run <first-shard> --dry-run` without moving, copying or registering the files, or changing the list (quoted paths with spaces and standard split names included).
+
 ### On Linux (x86_64)
 
 Plinth ships Linux packages built on the pinned `ubuntu-24.04` runner: the **deb** for Debian/Ubuntu and derivatives, and the **AppImage** for everything else. Direct download: [.deb](https://plinth.sc117.org/download/deb/) · [AppImage](https://plinth.sc117.org/download/appimage/).
@@ -185,6 +187,20 @@ After `plinth instance stop alpha`, requests naming `alpha`/`alpha-chat` returne
 `alpha` and were not automatically routed to `beta`; `beta`/`beta-chat` kept answering. Reading the same file does not mean shared memory or zero extra resource
 use: these are two engine processes/ports with their own memory/context footprint. This covers official v0.2.0 local
 llama.cpp CPU only — not a GPU or all-engine guarantee.
+
+**Restarting the gateway normally.** For a non-default library, pass the same `--library <dir>` (or set
+`PLINTH_LIBRARY`) to every `plinth instance` command; `plinth stop` uses the gateway URL instead. Stop each instance
+normally, then stop the gateway: `plinth instance stop alpha --library <dir>`,
+`plinth instance stop beta --library <dir>`, `plinth stop --url http://127.0.0.1:<gateway-port>`. Start
+`plinth serve --instances --library <dir> --listen 127.0.0.1:<gateway-port>` in the foreground and run the next
+commands in another terminal. Before manually starting any instance, the same library still lists the definitions
+and aliases; `/v1/models` shows `alpha`, `alpha-chat`, `beta`, `beta-chat` all `loaded:false`, and requests naming any
+of them return 503 `instance_not_running` with alias `alpha` or `beta` and are not routed to the other instance. Then
+explicitly start only one: `plinth instance start alpha --library <dir>`. In the recorded official v0.2.0 local
+llama.cpp CPU check, `alpha`/`alpha-chat` became `loaded:true` and answered, while `beta`/`beta-chat` stayed
+`loaded:false` and `beta` stayed stopped (503 with alias `beta`). This covers only the normal
+stop-all-instances-then-gateway restart above; it does not describe restarting a gateway while instances are running,
+crash recovery, or other engines' automatic behavior.
 
 A reasoning model (Qwen3 and the templates like it) writes its thinking before the answer. Ask for none with
 `"reasoning_effort": "none"`, or `"chat_template_kwargs": {"enable_thinking": false}`; Anthropic's `/v1/messages` takes

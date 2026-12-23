@@ -12,8 +12,10 @@ Theophilus currently works with Claude Code, on the user's existing Claude subsc
 
 - **It remembers, so the user never explains twice.** Mind Palace, the memory component, records every conversation. Each day it consolidates what was said into events, profiles of the people and things discussed, and summaries of days and weeks. The agent starts every session with that context and can search the rest on demand.
 - **One continuous conversation.** There are no separate chats to start, name or find again. The user and the agent share a single ongoing conversation that picks up where it left off, across days and devices.
+- **The user sends it files.** Pictures, PDFs and text files in UTF-8, such as Markdown and CSV, go with a message from the App, at most ten to a message and each at most 20 MiB. Any other type is refused. The App sends each picture as a JPEG of at most 2,576 pixels on its long edge, and refuses one the browser cannot open. The agent reads each file before it answers.
+- **It hands over what it makes.** The agent writes files for the user under `outputs/` in the Workspace, its folder, and presents them in the conversation, at most ten to a reply. In the App, a picture opens full screen, Markdown and text of up to 64 KiB open in a reader, and a PDF or a longer document opens in a new tab, or in the share sheet on a phone.
 - **The memory belongs to the user.** It is stored on the user's machine in an encrypted SQLite database. When the user corrects the agent, the memory replaces the earlier record with the correction.
-- **The user controls what the agent does.** Every action that needs permission is checked against the grants the user has saved, or shown in the App for approval. A grant can be given once or always, and revoked at any time.
+- **The user controls what the agent does.** Every action that needs permission is checked against the grants the user has saved, or shown in the App for approval. A grant can be given once or always, and revoked at any time. Reading a file in the Workspace needs no permission, by Claude Code's own rule, and neither does a Write or an Edit that names, by its absolute path, a file whose real path lies under `outputs/` in the Workspace.
 - **It works with the tools the user already has.** The agent uses Claude Code's built-in tools, any MCP server the user adds, and the connectors of the user's Claude account.
 - **It runs on an existing Claude subscription.** Theophilus uses Claude Code as its provider, so no API key is required.
 - **It is available on desktop and phone.** The App runs in a browser, and can be opened from a phone over a private network.
@@ -120,9 +122,9 @@ Data is kept in three named volumes:
 |---|---|
 | `theophilus-data` | Settings, grants, the agent's photo, the memory, its key and the log. |
 | `theophilus-sign-in` | Claude Code's own files: its sign-in and the records of its runs. Theophilus stores no credentials itself. |
-| `theophilus-workspace` | The Workspace, the agent's files. |
+| `theophilus-workspace` | The Workspace, the agent's files. The files the user sends are kept in it under `uploads/`, and those the agent makes where it writes them. |
 
-A memory deleted together with its key cannot be recovered.
+A memory deleted together with its key cannot be recovered. The memory is encrypted, and the files in the Workspace are not.
 
 ### Stop, update and uninstall
 
@@ -132,7 +134,7 @@ Stop the container and keep the volumes:
 docker compose -f deploy/docker/compose.yaml down
 ```
 
-To start it again, run the same command with `up -d` in place of `down`. While the container is not stopped, Docker restarts it whenever Docker starts. To update, run `git pull`, then step 2. To uninstall, sign out and remove the container, the image and all three volumes:
+To start it again, run the same command with `up -d` in place of `down`. While the container is not stopped, Docker restarts it whenever Docker starts. To update, run `git pull`, then step 2. An update keeps the volumes. From an earlier version, it upgrades the memory to schema version 5 at the first start, after keeping a copy of the memory as it was, encrypted with the same key, beside it in `theophilus-data`: `memory/palace.db.version-4-copy`, named for the schema version it held. An earlier version does not open a memory at version 5. To uninstall, sign out and remove the container, the image and all three volumes:
 
 ```sh
 docker compose -f deploy/docker/compose.yaml exec theophilus claude auth logout
@@ -144,12 +146,15 @@ docker compose -f deploy/docker/compose.yaml down --volumes --rmi local
 - The server and the agent run as the same account, `theo`. The memory database, its key, the settings and the log are within the agent's reach.
 - The App has no authentication. The port is published on the host's loopback address only, where any local program can reach it.
 - The volumes are not backed up. Removing them deletes the memory.
+- At each start, Theophilus removes any file under `uploads/` in the Workspace that is more than 24 hours old and that no message carries.
+- A file is opened by its path in the Workspace. Once moved or removed, it stays in the conversation by its name and can no longer be opened.
+- The log is not encrypted, and keeps the path of each file the agent reads, writes or edits with Claude Code's file tools, and of each file it presents.
 
 ## Option 2: From source on macOS
 
 The agent runs as the user's own account and has that account's access to the Mac. The permissions granted in the App are the only control on it.
 
-**Requirements:** macOS 13 or later; Git; Python 3.11 or later; Node.js 20.19 or later, or 22.12 or later, with npm; and Claude Code on the login shell's `PATH`.
+**Requirements:** macOS 13 or later; Git; Python 3.11 or later; Node.js 20.19 or later, or 22.12 or later, with npm; and Claude Code on the login shell's `PATH`. Optional: poppler on the login shell's `PATH`, for the agent to read a PDF by page, installed with `brew install poppler`.
 
 1. Clone the repository.
 
@@ -173,9 +178,9 @@ The agent runs as the user's own account and has that account's access to the Ma
 - `~/Library/Application Support/Theophilus`: `Settings`, `Memory`, `Key`, `Log`, `Provider` (Claude Code's own files, including its sign-in), `Program` and `Runs`.
 - `~/Library/Logs/Theophilus/theophilus.log`: the server's output.
 - `~/Library/LaunchAgents`: `local.theophilus.plist` and `local.theophilus.awake.plist`.
-- `~/Theophilus`, or the folder chosen at install: the Workspace.
+- `~/Theophilus`, or the folder chosen at install: the Workspace. The files the user sends are kept in it under `uploads/`, and those the agent makes where it writes them.
 
-A memory deleted together with its key cannot be recovered.
+A memory deleted together with its key cannot be recovered. The memory is encrypted, and the files in the Workspace are not.
 
 ### Stop, update and uninstall
 
@@ -186,7 +191,7 @@ launchctl bootout gui/$(id -u)/local.theophilus
 launchctl bootout gui/$(id -u)/local.theophilus.awake
 ```
 
-To start Theophilus again, or to update it from a newer copy of the repository, run the installer again. It keeps the memory, the settings and the sign-in. After an update of the Python that runs Theophilus, run the installer with `--consents`. To uninstall:
+To start Theophilus again, or to update it from a newer copy of the repository, run the installer again. It keeps the memory, the settings and the sign-in. It leaves the Workspace and its files as they are. From an earlier version, the update upgrades the memory to schema version 5 at the first start, after keeping a copy of the memory as it was, encrypted with the same key, beside it in `Memory`: `palace.db.version-4-copy`, named for the schema version it held. An earlier version does not open a memory at version 5. After an update of the Python that runs Theophilus, run the installer with `--consents`. To uninstall:
 
 ```sh
 python3 deploy/mac/remove.py
@@ -194,15 +199,20 @@ python3 deploy/mac/remove.py
 
 It removes the program, the launch agents and `Runs`, and asks for confirmation before removing the data or signing out of Claude Code. The Workspace is never removed.
 
+### Limitations
+
+- At each start, Theophilus removes any file under `uploads/` in the Workspace that is more than 24 hours old and that no message carries.
+- A file is opened by its path in the Workspace. Once moved or removed, or when the Workspace is changed at an update, it stays in the conversation by its name and can no longer be opened.
+- The log is not encrypted, and keeps the path of each file the agent reads, writes or edits with Claude Code's file tools, and of each file it presents.
+
 ## Coming soon
 
-- **Files.** Photos and files sent to the agent from the App, and the files the agent makes shown in the conversation, with a reader for Markdown.
+- **Dashboard.** A screen of the App with a panel for each connected tool the user selects, showing that tool's current data.
 - **Voice.** Messages dictated by voice, and replies read aloud.
 - **Memory.** A revised consolidation that keeps each profile current and concise.
 - **API providers.** A model provider reached with an API key, as an alternative to Claude Code.
 - **iPhone app.** The App in a native shell on iPhone.
 - **Schedules and notifications.** Prompts that run at a set time, and messages the agent sends first.
-- **Dashboard.** A screen of the App with a panel for each connected tool the user selects, showing that tool's current data.
 - **Incognito chat.** A conversation that is not recorded in the memory.
 - **Hardened Docker deployment.** The memory kept out of the agent's reach, device pairing for the App, and backup and restore of the memory.
 

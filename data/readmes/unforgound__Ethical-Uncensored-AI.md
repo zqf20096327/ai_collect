@@ -1,6 +1,6 @@
  <div align="center">
 
-<img src="https://github.com/ethical-security-organization.png" alt="Ethical-Unsensord-Ai Logo" width="180">
+<img src="https://github.com/unforgound.png" alt="Ethical-Unsensord-Ai Logo" width="180">
 
 # Ethical-Uncensored-AI
 
@@ -207,12 +207,12 @@ GitHub: https://github.com/ethical-security-support
 
 <div align="center">
 
-<img src="https://github.com/ethical-security-organization.png" width="80" alt="ethical-security">
+<img src="https://github.com/unforgound.png" width="80" alt="unforgound">
 
 ### Ethical-Unsensord-Ai
 
 **Discover AI. Explore Models. Build Responsibly.**
 
-Maintained with ❤️ by [ethical-security](https://github.com/ethical-security-organization)
+Maintained with ❤️ by [Unforgound](https://github.com/unforgound)
 
 </div>

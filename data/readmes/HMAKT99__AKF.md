@@ -22,6 +22,11 @@
 </p>
 
 <p align="center">
+  <a href="https://akf.dev/#film"><img src="docs/images/film.jpg" alt="Watch AKF in 32 seconds: from one hidden test failure to the AI native file format" width="760" /></a>
+  <br/><sub><a href="https://akf.dev/#film">▶ Watch AKF in 32 seconds</a></sub>
+</p>
+
+<p align="center">
   <img src="docs/images/demo.gif" alt="akf receipts: audit your coding agents' test runs, then share the numbers" width="760" />
 </p>
 
@@ -48,8 +53,8 @@
 ## Receipts
 
 <p align="center">
-  <img src="docs/images/receipts-card.png" alt="My Claude Code audit: 1,350 test and build runs, 92% hid their own exit code, 225 printed failures but exited 0" width="700" />
-  <br/><sub>The maker's own audit across 10 projects. Make yours with <code>pipx run akf receipts --share</code>.</sub>
+  <img src="docs/images/receipts-card.png" alt="My AI coding agents, audited: 1,454 test and build runs, 91% hid their own exit code, 233 printed failures but exited 0" width="700" />
+  <br/><sub>The maker's own audit across 14 projects, 23 December 2026. Make yours with <code>pipx run akf receipts --share</code>.</sub>
 </p>
 
 What did your coding agent *claim*, and what did it *actually run*? One command, no setup, nothing sent anywhere:
@@ -90,7 +95,16 @@ akf receipts --history   # session summary, then the last 20 runs and the files 
 akf receipts --pr        # Markdown block for the PR: what ran, against which tree
 ```
 
-Receipts are written by the hook from the harness record, never by the model. They are AKF units, so any tool can read them. The hook also warns the agent when a run printed failures but exited 0.
+Did your real-path check run, not just the unit tests? Ask for it by name:
+
+```bash
+akf receipts --last --match test:staging   # OK (exit 0) only if that command passed on the code as it is now
+akf receipts --record ./smoke.sh           # AKF doesn't know your script? Record it from now on
+```
+
+AKF knows which command ran, not what data it used: it cannot tell whether test data looks like production. `--record` is saved in `.akf/config.json`, which stays on your computer unless you commit it.
+
+Receipts are written by the hook from the harness record, not from what the model says. They are AKF units, so any tool can read them. They are local, unsigned files: they catch honest mistakes and hidden failures, but an agent with shell access could still edit or forge one. To be sure, re-run the command yourself or in CI. The hook also warns the agent when a run printed failures but exited 0.
 
 ## Paste this to your agent
 
@@ -313,7 +327,7 @@ AKF works where AI agents work. Drop a config file, and every AI-generated file 
 
 | Agent | How it works |
 |-------|-------------|
-| **Claude Code** | Plugin: `/plugin marketplace add HMAKT99/AKF` → `/plugin install akf` — auto-stamp hook + check skill. Or reads `CLAUDE.md` |
+| **Claude Code** | Plugin: `/plugin marketplace add HMAKT99/AKF` → `/plugin install akf` (needs the `akf` command) — receipts hook + check skill. Or reads `CLAUDE.md` |
 | **Cursor** | Reads `.cursorrules` — stamps AI edits before you review |
 | **Windsurf** | Reads `.windsurfrules` — stamps AI edits with trust metadata |
 | **GitHub Copilot** | Reads `.github/copilot-instructions.md` (native) + shell hook for CLI |

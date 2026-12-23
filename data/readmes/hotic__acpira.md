@@ -1,12 +1,17 @@
-# Acpira
+<p align="center">
+  <img src="media/readme/app-icon.png" alt="" width="120" height="120">
+</p>
+<h1 align="center">Acpira</h1>
+<p align="center"><strong>A native workbench for coding agents.</strong></p>
 
-[![Release](https://img.shields.io/github/v/release/hotic/acpira?label=Release&color=2F81F7)](https://github.com/hotic/acpira/releases/latest)
-[![VS Marketplace](https://vsmarketplacebadges.dev/version/hotic.acpira.svg?label=VS%20Marketplace&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=hotic.acpira)
-[![Open VSX](https://img.shields.io/open-vsx/v/hotic/acpira?label=Open%20VSX&color=C160EF)](https://open-vsx.org/extension/hotic/acpira)
-[![JetBrains Plugin](https://img.shields.io/jetbrains/plugin/v/34192?label=JetBrains&color=FE315D)](https://plugins.jetbrains.com/plugin/34192-acpira)
-[![License](https://img.shields.io/github/license/hotic/acpira)](LICENSE)
-
-**A native workbench for coding agents.**
+<p align="center">
+  <a href="https://github.com/hotic/acpira/releases/latest"><img src="https://img.shields.io/github/v/release/hotic/acpira?label=Release&amp;color=2F81F7" alt="Release"></a>
+  <a href="https://testflight.apple.com/join/8Jt98JRD"><img src="https://img.shields.io/badge/iOS-TestFlight-007AFF" alt="iOS: TestFlight"></a>
+  <a href="https://github.com/hotic/acpira/releases/latest"><img src="https://img.shields.io/badge/Android-APK-3DDC84" alt="Android: APK"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=hotic.acpira"><img src="https://vsmarketplacebadges.dev/version/hotic.acpira.svg?label=VS%20Marketplace&amp;color=007ACC" alt="VS Marketplace"></a>
+  <a href="https://open-vsx.org/extension/hotic/acpira"><img src="https://img.shields.io/open-vsx/v/hotic/acpira?label=Open%20VSX&amp;color=C160EF" alt="Open VSX"></a>
+  <a href="https://plugins.jetbrains.com/plugin/34192-acpira"><img src="https://img.shields.io/jetbrains/plugin/v/34192?label=JetBrains&amp;color=FE315D" alt="JetBrains Plugin"></a>
+</p>
 
 Acpira is built on [ACP](https://agentclientprotocol.com) with a Rust core. It runs Claude Code and Codex on your own login and their own harness, or its built-in agent on any model API. The same engine powers a native desktop app, extensions for VS Code, Cursor, and IntelliJ IDEA, and paired phone apps for iPhone and Android.
 
@@ -163,7 +168,7 @@ The **Acpira** agent is built in and needs only a model endpoint and its key; se
 - [OpenCode](https://opencode.ai): `opencode` (`opencode acp`)
 - [DSH](https://deepseekdocs.com/en/docs/guides/acp-automation-server): `dsh` (`npm install -g @deepseek-ai/dsh`)
 - [Pi](https://github.com/svkozak/pi-acp): `pi` and `pi-acp` (`npm install -g @earendil-works/pi-coding-agent pi-acp`)
-- [Antigravity](https://antigravity.google/docs/ide/extensions): installed from its settings page as a checksum-verified native download. It has its own Google sign-in, separate from the `agy` CLI.
+- [Antigravity](https://antigravity.google/docs/ide/extensions) runs `agy acp`. With `agy` 1.6.1 and its default Google endpoint, Acpira forwards Cloud Code requests through a per-process loopback listener so Gemini can reuse prompt prefixes across native forks. Set `ACPIRA_AGY_FORK_CACHE=0` in the agent environment and restart the agent to disable forwarding. Cache hits depend on Google and the shared history.
 - [Droid](https://factory.ai/product/cli): `droid` (`droid exec --output-format acp`). The copy inside the Factory desktop app is found too.
 - [Hermes Agent](https://hermes-agent.nousresearch.com): `hermes` (`hermes acp`)
 - [Oh My Pi](https://github.com/can1357/oh-my-pi): `omp` (`omp acp`)

@@ -1,14 +1,47 @@
-# AiNiee-Next
+<h1 align="center">
+  <img src="Tools/WebUI/public/logo.jpg" alt="" width="112" height="112"><br>
+  AiNiee-Next
+</h1>
+
+<div align="center">
 
 [简体中文](README.md) | [English](Docs/README_EN.md) | [繁體中文](Docs/README_zh_CNTW.md) | [日本語](Docs/README_JA.md) | [한국어](Docs/README_KO.md) | [Русский](Docs/README_RU.md) | [Español](Docs/README_ES.md)
 
+</div>
+
 AiNiee-Next 是一个基于大语言模型的批量翻译工具，支持小说、电子书、文档、字幕、游戏文本以及实时音视频字幕的处理。
 
-程序核心运行在命令行与终端交互菜单（CLI/TUI）中，同时提供网页控制台，以及供外部 AI 客户端调用的 MCP 和 Skills 接口，既可以拿来快速翻单本文件，也适合长篇系列和批量任务的长期处理。
+可通过桌面 GUI、WebUI 或命令行与终端交互菜单（CLI/TUI）使用。漫画翻译工作台支持对照原图校对台词、调整嵌字并导出 CBZ。外部 AI 客户端可通过 MCP 和 Skills 接入。
 
 [下载最新正式版（Release）](https://github.com/ShadowLoveElysia/AiNiee-Next/releases/latest) · [V3.0.1 RLS 更新日志](Docs/update_log.md)
 
 [点击下载最新源码 ZIP](https://github.com/ShadowLoveElysia/AiNiee-Next/archive/HEAD.zip) — 下载默认分支当前最新提交的完整源码副本。下载后先解压，Windows 用户进入解压后的项目目录，依次运行 `Windows prepare.bat` 和 `Windows launch.bat`。
+
+## 桌面版任务监控
+
+以《[Re：ゼロから始める異世界生活 43](https://www.kadokawa.co.jp/product/322508001000/)》为例，展开任务即可查看翻译进度、吞吐量和原译对照。图中使用 DeepSeek，并发设为 80。运行数据为模拟值。
+
+[![简体中文任务页，显示翻译进度、RPM、TPM、书名对照和并发控制](Docs/Images/tasks-gui-zh_CN.png)](Docs/Images/tasks-gui-zh_CN.png)
+
+## 漫画翻译效果
+
+**[查看漫画翻译的设置与操作步骤 →](#漫画翻译工作台)**
+
+**以下对照图展示的是漫画嵌字效果。** 漫画文本的翻译质量取决于所调用的大语言模型（LLM）。
+
+左侧是日文原图，右侧是简体中文译图。两页均采用传统翻译流程，以 HighRes 检测气泡，用资源圆体重新嵌字。点击图片可查看原尺寸。
+
+[![跨页对白，日文原图与简体中文译图](Docs/Images/manga-before-after-695.png)](Docs/Images/manga-before-after-695.png)
+
+[![四格漫画，日文原图与简体中文译图](Docs/Images/manga-before-after-225.png)](Docs/Images/manga-before-after-225.png)
+
+作品版权归原作者及相关权利人所有。
+
+**桌面 GUI 中的漫画翻译工作台，左侧导航、页面缩略图和右侧翻译设置均已展开**
+
+[![桌面 GUI 中的漫画翻译工作台，左侧导航、页面缩略图和右侧翻译设置均已展开](Docs/Images/manga-gui-zh_CN.png)](Docs/Images/manga-gui-zh_CN.png)
+
+[查看漫画翻译的设置与操作步骤 →](#漫画翻译工作台)
 
 ---
 
@@ -110,6 +143,12 @@ GUI／新 WebUI 的“设置 → 关于”提供项目地址、当前版本、�
 
 使用 0.8.0 及以上扩展时，选择“传统翻译”即可在画布上校对。
 
+#### 嵌字与审校
+
+支持字体选项的扩展可在「设置 → 漫画翻译」或传统翻译侧栏选择中文对白字体与标点风格。默认隐藏换行、换列处的逗号，行内逗号照常显示。可选择保留原标点，或进一步精简句末标点。
+
+随附字体包括[资源圆体](https://github.com/CyanoHao/Resource-Han-Rounded)、[思源黑体](https://github.com/adobe-fonts/source-han-sans)、[思源宋体](https://github.com/adobe-fonts/source-han-serif)和[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)。自带字体由 Cyano Hao、Adobe、LXGW 与 Klee 项目作者提供，采用 SIL OFL 1.1。版权声明和许可全文随扩展收录在 `ainiee_manga/fonts/`。
+
 支持整卷自动处理的扩展会在「翻译整卷」侧栏提供三种工作流。默认「智能审校」完成后定位到问题页。「全自动」直接提供阅读稿和报告。「专业精修」停在台词稿。可以勾选同一语言方向的其他工程，按选择顺序连续处理，卷号递增，每卷分别限制调用次数。离开工作台后仍由扩展运行，请保持主程序和扩展开启。旧扩展沿用原有流程。
 
 「设置 → 漫画翻译 → 高级选项 → 自动修复」默认开启。开关保存在本机，作用于新任务。每个文字框最多尝试两轮局部清字、重排和核字。关闭后仍保留正常处理与质检。云端精简对白和整页视觉复核默认不勾选，需要单独授权，可能产生额外费用。终端新建传统任务可指定 `--no-auto-repair`。
@@ -125,7 +164,7 @@ GUI／新 WebUI 的“设置 → 关于”提供项目地址、当前版本、�
 
 支持精细排版的扩展可在“排版与字号”中开启“仅调排版”。拖动虚线框只改变译文位置和范围，原文字框和清字底图不变。“恢复自动排版”清除该框的手动排版设置，保留台词和人工换行。已有字号继续作为上限。固定字号放不下时，调整排字区、方向或换行后再保存。旧扩展不显示这些选项，含固定字号的新稿请使用兼容的扩展打开。
 
-传统排版参考 [Koharu](https://github.com/koharu-rs/koharu) 的整段断行、竖排混排和气泡分行思路，使用本地字体测量和现有分割蒙版独立实现。竖排从右向左齐头，短数字和成对问叹号可合占一格。缺少可靠气泡轮廓时退回矩形，保留人工检查和调整入口。
+传统排版参考 [Koharu](https://github.com/koharu-rs/koharu) 的整段断行、竖排混排和气泡分行思路，使用本地字体测量和现有分割蒙版独立实现。竖排从右向左齐头，短数字和连续问叹号可合占一格。中文断句确定后，整组竖排对白会在气泡安全区内移动，兼顾居中和边缘留白，不改变分列和标点。缺少可靠气泡轮廓时退回矩形，保留人工检查和调整入口。
 
 **HighRes** 是来自 [Koharu](https://github.com/koharu-rs/koharu) 的高分辨率漫画版面检测模型。[ONNX 权重](https://huggingface.co/erdeneetemp/koharu-layout-highres-onnx) 约 175 MB，采用 Apache-2.0。单模型标识仍为 `koharu_layout_highres`。
 
@@ -210,7 +249,7 @@ python Tools/Skills/cli.py list
 ## 注意事项
 
 1. **视频翻译范围**：离线视频流程目前只处理音轨语音，不识别视频画面里的内嵌文字；另外长视频的自动提词目前会把整段转录一次发给模型（还没来得及做分段预算切分），片子很长时建议手动填词表或使用长上下文模型。
-2. **外部工具依赖**：漫画导出分层 PSD 需要本机装有 Photoshop（否则只能导出 JSX 脚本）；压缩与解压 RAR/CBR 格式需要系统环境中存在对应的外部命令行工具。
+2. **漫画数据隐私**　本地识字、清字和嵌字在设备上完成。使用远程翻译时会发送获授权的台词及上下文，云端图像处理还可能发送整页图片。
 3. **远程访问安全**：Web 控制台默认只监听本机回环地址，内置的会话校验主要用于防止本地接口被跨站乱调，不是多用户账号权限系统。如需在远程访问，请务必在受信任内网使用，或前置反向代理和访问认证。
 
 ---

@@ -431,8 +431,9 @@ is enabled by default; `CLAUDIT_GUEST_LOGIN=0` turns it off.
 
 The first request blocks while ingest runs (~30s on a warm DB,
 several minutes for a cold cache against the full `claude` bucket).
-Subsequent ingests are incremental (etag + parser_version check per
-file). `POST /admin/ingest` with the `X-Admin-Token` header and a
+Subsequent ingests are incremental (each file's etag, and its parser
+version against the floor of its transcript format). `POST /admin/ingest`
+with the `X-Admin-Token` header and a
 same-origin `Origin` header forces an out-of-band run. The request is
 served on a worker thread (off the event loop), so the service keeps
 answering while the run proceeds.
@@ -585,7 +586,7 @@ matrix over Linux/macOS/Windows × Python 3.14/3.15 for the no-database
 subset; the canary job also measures one pytest pass against the
 committed suite-cost budgets), `lint`, `types`, `eslint`, `smoke` (boots the
 real server against the fixture mirror), `codeql`, `audit` (`pip-audit`,
-daily), `actionlint` (lints the workflows themselves),
+daily), `actionlint` (lints the workflows and composite actions),
 `version-guard` (refuses a tree `VERSION` naming an already-published
 release), and `release` (master pushes touching `VERSION` only). A branch without a
 PR is checked by dispatching a workflow on it: `gh workflow run

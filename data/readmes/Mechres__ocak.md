@@ -7,8 +7,9 @@ CPU fallback. It serves OpenAI- and Anthropic-compatible APIs, so tools like the
 Open WebUI or Claude Code can use local models directly.
 
 It is developed on, and tuned for, a consumer AMD desktop (Ryzen 5 5600, Radeon RX 6700 XT
-12 GB, Linux / Mesa RADV), and has also been verified on AMD RDNA3 (RX 7600 XT 16 GB) and
-NVIDIA (RTX 3080 Ti, RTX 5060) on Windows 11. It runs models from 1.7B to 95B parameters, including
+12 GB, Linux / Mesa RADV), and has also been verified on AMD RDNA2/3/4 (RX 6900 XT 16 GB,
+RX 7600 XT 16 GB, RX 9060 XT 16 GB), Intel Iris Xe (Linux / Mesa ANV), and NVIDIA (RTX 3080 Ti,
+RTX 5060) on Linux and Windows 11. It runs models from 1.7B to 95B parameters, including
 Mixture-of-Experts models larger than the card's VRAM.
 
 ## Demo
@@ -24,7 +25,7 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
   and up to **531k tokens of Q8 KV context** on an RX 6700 XT 12 GB (automatic VRAM expert
   budgeting, VRAM expert caches, GPU PLE, raw indexer keys in GTT, image input, prefix reuse) —
   and **880–960 tok/s prefill** on an RX 7600 XT 16 GB (Windows 11).
-- **Own GPU kernels.** 100+ GLSL compute shaders (int8 dot-product matmuls, flash attention,
+- **Own GPU kernels.** 130+ GLSL compute shaders (int8 dot-product matmuls, flash attention,
   split-K decode attention, fused norms, MoE dispatch) driven through raw Vulkan (`ash`). One
   GPU submit per generated token.
 - **Wide model support.** Llama / Qwen2, Liquid LFM2 / LFM3, Qwen3.5 / Qwen3.8 hybrids (Gated
@@ -113,7 +114,7 @@ Smaller Qwen4 quantizations are faster on a 12 GB card (Unsloth's UD-IQ4_XS deco
 
 ### Prebuilt binaries
 
-One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.14.0` to
+One-line install of the latest release (checks `SHA256SUMS.txt`; set `OCAK_VERSION=v0.16.0` to
 pin a version or `OCAK_INSTALL_DIR` to choose the folder):
 
 ```bash
@@ -173,9 +174,15 @@ ocak assess Qwen3-30B-A3B --ctx 32768
 # Before downloading: reads only the header from Hugging Face
 ocak assess unsloth/Qwen3-30B-A3B-GGUF:Q4_K_M
 
-# Generate from the command line (raw prompt, no chat template applied)
-ocak run --model ~/models/Qwen3.5-4B-Q4_K_M.gguf \
-  --prompt "The three laws of thermodynamics are" --max-tokens 96
+# A dense model a little too large for the GPU: make a 3-bit copy next to it. Faster once it fits, for some loss of
+# quality (Muse Glimmer 30B on 12 GB: 6.8 -> 27.6 tok/s, about 7 % higher perplexity than its Q4)
+ocak shrink Muse-Glimmer-1.5-30B-INT4-Q4_K
+
+# One question, no server: the answer goes to stdout, thinking and speeds to stderr
+ocak run --model ~/models/Qwen3.5-4B-Q4_K_M.gguf --prompt "Explain entropy in two sentences."
+# About a file, or piped text; --no-think answers directly, --raw sends the text without the chat format
+ocak run --model ~/models/Qwen3.5-4B-Q4_K_M.gguf --prompt-file notes.txt --prompt "Summarize this."
+git log -5 | ocak run --model ~/models/Qwen3.5-4B-Q4_K_M.gguf --prompt-file - --prompt "What changed?" --no-think
 
 # Start the server
 ocakd --models-dir ~/models --port 8090
@@ -199,9 +206,10 @@ everything else in the file, and saves a `.ocak-backup` copy before the first ch
 ### Windows
 
 Windows builds target the **Vulkan** and **CPU** backends. Verified on Windows 11 (Vulkan 1.3)
-with both **NVIDIA GeForce RTX 3080 Ti** (Qwen3-4B Q4_K_M decodes at 160 tok/s; server, web UI,
-chat and streaming work) and **AMD Radeon RX 7600 XT 16 GB** (RDNA3, including Qwen4-35B-A3B MoE
-with dynamic VRAM budgeting). Prebuilt `.zip` files are attached to GitHub Releases; to build
+with **NVIDIA GeForce RTX 3080 Ti** (Qwen3-4B Q4_K_M decodes at 160 tok/s; server, web UI,
+chat and streaming work), **AMD Radeon RX 7600 XT 16 GB** (RDNA3, including Qwen4-35B-A3B MoE
+with dynamic VRAM budgeting), and community-tested **AMD Radeon RX 6900 XT 16 GB** (RDNA2,
+Qwen4-35B-A3B at 1.4K tok/s prefill and 96–119 tok/s decode at 32K–60K context). Prebuilt `.zip` files are attached to GitHub Releases; to build
 from source install the [Vulkan SDK](https://vulkan.lunarg.com/) (for `glslangValidator`) and
 run `cargo build --release`.
 

@@ -155,7 +155,7 @@ http://127.0.0.1:8000/mcp`. Host, port and path live at the top of
 ## Tools
 
 Most tools take three shared parameters: `loc` is the country site, `"at"`
-(default) or `"de"`; `hloc` lists the shop countries to include and defaults to
+(default) or `"de"`; `hloc` adds another country's shops and defaults to
 `[loc]`; `lang` (`"en"` or `"de"`) sets the language of category names. Results
 come as compact JSON, and fields without a value are left out. Every product,
 hit and deal carries its `url`, and every shop offer a `url` straight to that
@@ -166,26 +166,27 @@ shop's offer; the server instructions ask the AI to link whatever it names.
 
 Search products by keyword or EAN, with filters for category and manufacturer, sorting
 and paging (`rows` 5 by default, up to 50). Every hit carries its current
-`best_price`, `avg_price`, `offer_count`, `currency`, cheapest `shop`,
+`best_price`, `avg_price`, `offer_count`, cheapest `shop`,
 `rating_*`, `category_code` and an `available` flag, so a plain
 price-or-rating question needs no follow-up call. Hits with no live offers add
 `alltime_price_min` / `alltime_price_max` / `alltime_last_date`, so even
 discontinued products come with a price, without a call per hit. The facets
-list the ten largest categories (with their names) and manufacturers, to narrow
+list the six largest categories (with their names) and manufacturers, to narrow
 the search with.
 
 `sort` takes `""` (relevance), `"p"` (cheapest first) or `"-p"` (most expensive first);
 Geizhals has no newest or rating order for a search. A price sort narrows the
 result set as well as ordering it: Geizhals cannot price-order a product that
-has no price, so unavailable products leave both `results` and `total`.
+has no price, so unavailable products leave both `results` and `total`. If
+nothing that matches has a price, the hits come by relevance with a `note`.
 
 </details>
 
 <details>
-<summary><code>get_product(product_id, n_offers=5, offer_sort="price", tests=0)</code>: get one product in full, with its cheapest shops</summary>
+<summary><code>get_product(product_id, n_offers=3, offer_sort="price", tests=0)</code>: get one product in full, with its cheapest shops</summary>
 
 Full detail of one product: current best price and offer count, name, category,
-rating, images, GTIN, `url`, all-time price range, test-review count and their
+rating, image, GTIN, `url`, all-time price range, test-review count and their
 average `test_score` out of 100.
 `offers` lists the cheapest shops with price, cheapest shipping, total, the
 shop's own stock text, its rating and a `url` straight to the shop's offer. A
@@ -228,9 +229,11 @@ up or down), `"n"` (newest listings) or `"bew"` (best rated). Hits use the same
 field names as `search_geizhals`. The category is named once at the top of the
 result rather than in every hit, and the `price_range` returned alongside is
 the category's real one (the search facet's is not). `filters` takes value ids
-from `get_category_filters`: values of the same filter are alternatives,
+from `get_category_filters`: values of the same filter are alternatives (brand, resolution) unless
+a product can have several of them (HDR formats), then it needs all;
 different filters must all apply. An unknown id is an error, because Geizhals
-itself would silently ignore it.
+itself would silently ignore it. `specs` adds the named specs to every hit,
+e.g. `["RAM", "Display"]`.
 
 </details>
 
@@ -252,7 +255,7 @@ has ("ab" is at least, "bis" at most).
 Compare up to ten products side by side, specs included. Properties that don't
 apply to a product are dropped rather than shown as empty, and the specs are in
 German because that is all Geizhals has. Discontinued products carry their
-last known price.
+last known price, and ids that don't exist are listed in `not_found`.
 
 </details>
 
@@ -265,10 +268,10 @@ amount off. Sort by biggest `percent` drop, `price`, `latest`, `popularity` or
 - `min_discount_percent` and `max_price`
 - `min_offer_count`: a drop at one or two shops is often a pricing error or one
   shop's clearance; 3 or more filters most of that out
-- `category`: a category code (`"gra16_512"`) or a name anywhere in the
-  category path, English or German (`"Hardware"`, `"Grafikkarten"`)
+- `category`: a category code (`"gra16_512"`) or a category name, English
+  or German (`"Hardware"`, `"Grafikkarten"`), with everything below it
 
-Filters and sorting work over every current drop (about two thousand), and
+Filters and sorting work over every current drop (about a thousand), and
 `limit` (10 by default, up to 50) is how many matches come back. The
 `alltime_best` and `top_deal` flags only appear on the deals they apply to.
 `next_offset` fetches the next page; the feed is cached for two minutes, so

@@ -50,6 +50,7 @@ Click a clip to watch the whole feature. More in the [gallery](docs/gallery/READ
 - Circle or box anything on any screen, then choose: Search in browser (Google Lens), Copy text, Translate, Ask AI or Snip.
 - Select text like on a desktop, in many languages including Arabic and mixed-language pages; right-click it for more.
 - `Ctrl+C` copies the picture, `Ctrl+S` saves it; the bar docks in six spots on any screen.
+- By touch or mouse: an optional [floating touch button](docs/shortcuts.md#touch-button-and-the-circle-to-search-entry) and a "Circle to Search" entry to pin.
 
 **Translate** (`Alt+Shift+T`)
 - The whole screen translated in place: the original is erased and the translation drawn with matching colour and size.
@@ -66,6 +67,7 @@ Click a clip to watch the whole feature. More in the [gallery](docs/gallery/READ
 - Pick a window, an area or the full screen (several screens too); copy at the original size or drag it into another app.
 - Mark up: shapes, arrows, pen, text, callouts, numbered steps, spotlight, magnifier, Hide (frost or pixelate) and Redact.
 - Long capture, Steps strip, pins, colour picker, screen ruler, Share (Windows).
+- Save the full screen with one key (`Alt+Shift+S`); HDR screens keep their colours (Windows).
 - From the picked area: Copy text, Ask AI, Translate, Open in Studio.
 
 **Record** (`Alt+Shift+R` video, `Alt+Shift+M` sound)
@@ -86,7 +88,6 @@ Click a clip to watch the whole feature. More in the [gallery](docs/gallery/READ
 ## Coming soon
 
 **Next**
-- The whole app in Spanish, French, German and Portuguese.
 - Glass for the floating widgets.
 - Every feature compared with the tools people know, then polished to match what you expect.
 - Richer right-click menus and a tip for each feature.

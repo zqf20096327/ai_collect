@@ -88,6 +88,16 @@ cd ui && npm install && npm run dev   # UI on http://localhost:3000 (second term
 
 Started inside the clone, Quietpost reads the clone's own `quietpost.yaml`, which keeps memory in `.quietpost/` and the workspace in `workspace/`, next to the file. The UI needs Node.js 20.9 or newer. `npm run build:bundle` in `ui/` builds it into the package instead, and `quietpost serve` then serves it on port 8000; run it again after you pull UI changes.
 
+A clone also has the first inbox commands, which aren't in 2.0.0a1. None of them needs a model, and none sends anything from your mail:
+
+| Command | What it does |
+|---|---|
+| `quietpost demo` | Makes up a mailbox of 1,000 emails, prints what the audit finds in it (people waiting for an answer, newsletters never opened, who has your address, breaches, risky senders) and serves the UI's Audit page, which shows each finding with the email it comes from. It needs no config. Everything it stores is deleted when you stop it. |
+| `quietpost import FILE` | Reads the `.mbox` file of a Google Takeout export into the mail store, without changing the file, and prints the same counts. A stopped import goes on where it stopped. The store holds one mailbox: `--replace` removes the mail from an earlier file first. |
+| `quietpost check-audit FILE` | Measures how often the audit is right on your own mail. It reads the `.mbox` file into a temporary folder, shows you a random sample of the emails in the terminal and asks what each one is. It writes counts to a JSON file, nothing from an email, and deletes the folder. A first round asks about 20 emails of each kind; you can stop at any of them. [How it works](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/audit.md#checking-it-on-your-own-mail). |
+
+After an import, `quietpost serve` has the same page at `/audit`. Build the UI into the package first (`npm run build:bundle` in `ui/`).
+
 ### Docker Compose (NVIDIA GPU)
 
 This runs from a clone and needs Docker with the NVIDIA Container Toolkit, plus `make`, `bash` and `curl`.
@@ -186,7 +196,7 @@ Logs are JSON, with a request ID on every line; a well-formed `X-Request-ID` fro
 
 ## Configuration
 
-Settings live in `quietpost.yaml` and can be overridden with `QUIETPOST_*` environment variables, for example `QUIETPOST_API_PORT=8001`; lists and nested settings take JSON. Quietpost reads the file `QUIETPOST_CONFIG` names, else the nearest `quietpost.yaml` in the current folder or above it, else the one `quietpost init` wrote in your user config folder: `%LOCALAPPDATA%\quietpost` on Windows, `~/Library/Application Support/quietpost` on macOS and `~/.config/quietpost` on Linux. Relative paths in the file are resolved against the file's own folder. The settings you're most likely to change are the model names, `allowed_root`, `code_sandbox`, `api_key` and `telemetry_enabled`.
+Settings live in `quietpost.yaml` and can be overridden with `QUIETPOST_*` environment variables, for example `QUIETPOST_API_PORT=8001`; lists and nested settings take JSON. Quietpost reads the file `QUIETPOST_CONFIG` names, else the nearest `quietpost.yaml` in the current folder or above it, else the one `quietpost init` wrote in your user config folder: `%LOCALAPPDATA%\quietpost` on Windows, `~/Library/Application Support/quietpost` on macOS and `~/.config/quietpost` on Linux. Relative paths in the file are resolved against the file's own folder, and so are the default folders of the settings it leaves out. The settings you're most likely to change are the model names, `allowed_root`, `code_sandbox`, `api_key` and `telemetry_enabled`.
 
 The 1.x names `ollama_base_url`, `ollama_model` and `ollama_timeout_seconds` are still read. When the new name is also set, the new one wins.
 
@@ -234,6 +244,7 @@ To turn off cloud models in Ollama itself as well, set `OLLAMA_NO_CLOUD=1` for O
 | `procedural_min_relevance` | `0.6` | Only sequences from near-duplicate past tasks become planner hints |
 | `chroma_path` | `./.quietpost/chroma` | ChromaDB folder |
 | `db_path` | `./.quietpost/quietpost.db` | SQLite file for episodic memory |
+| `inbox_path` | `null` | The mail store that `quietpost import` writes; unset, it is `inbox.db` next to `db_path` |
 | `task_store` | `memory` | Background task results: `memory` (lost on restart) or `sqlite` (durable) |
 | `task_db_path` | `./.quietpost/tasks.db` | SQLite file for the durable task store |
 | `allowed_root` | `./workspace` | The only folder the tools can read and write |
@@ -333,10 +344,11 @@ Open work is tracked in [issues](https://github.com/roydonsequeira/CORTEX-Privat
 ## Further reading
 
 - [Architecture decisions](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/tree/main/docs/architecture-decisions): why not LangChain, why ChromaDB, why SSE, why LATS, and for the inbox features a read-only mailbox, no tools for a model reading email, and encryption at rest.
-- [Design note for the inbox features](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/inbox.md): what they will store, how the modules fit, and the rules each part must keep. The import, the mail store and the signals are built; no command or page uses them yet.
-- [Design note for the interface](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/ui.md): the pages, the colours, type and motion, and how text from an email is kept apart from Quietpost's own words. Not built yet.
+- [Design note for the inbox features](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/inbox.md): what they will store, how the modules fit, and the rules each part must keep. The import, the mail store, the signals and the audit that needs no model are built, with two commands, an API and the Audit page.
+- [Design note for the interface](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/ui.md): the pages, the colours, type and motion, and how text from an email is kept apart from Quietpost's own words. The Agent, Audit and Trust pages are built.
 - [Design note for the synthetic mailbox](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/demo-mailbox.md): a labelled year of made-up mail from a seed, for the demo, the tests and the evals.
 - [Design note for the signals](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/signals.md): what plain code finds in each message, how each rule was measured, and where it fails.
+- [Design note for the audit](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/docs/design/audit.md): who is waiting on you, newsletters never opened, who has your data and known breaches, worked out without a model, with the results on synthetic and real mail.
 - [Live battery](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/tree/main/evals/live_battery): the cases, how to run them on isolated data, and the results for each release.
 - [CHANGELOG.md](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/CHANGELOG.md): every fix, with the failure that prompted it.
 - [RELEASING.md](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/RELEASING.md): how a release is built, checked and published to PyPI with signed attestations.
@@ -349,4 +361,4 @@ See [CONTRIBUTING.md](https://github.com/roydonsequeira/CORTEX-Private-Intellige
 
 ## License
 
-[MIT](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/LICENSE)
+[MIT](https://github.com/roydonsequeira/CORTEX-Private-Intelligence-Framework/blob/main/LICENSE). The package also ships the [Public Suffix List](https://publicsuffix.org) (`quietpost/data/public_suffix_list.dat`), unchanged, under the Mozilla Public License 2.0, and the interface's fonts and icons under their own licences (`licenses/` in the UI).

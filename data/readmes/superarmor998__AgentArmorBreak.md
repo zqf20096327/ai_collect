@@ -33,14 +33,14 @@
 
 | 项 | 值 |
 |---|---|
-| 文件 | [`AgentArmorBreak-v1.37.3.exe`](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.37.3/AgentArmorBreak-v1.37.3.exe) |
-| 体积 | 95,026,848 字节（90.6 MB） |
-| SHA-256 | `65088d0172b96cfd92803c46e210761bd2bb9246377975d20b45714267f01efb` |
+| 文件 | [`AgentArmorBreak-v1.39.0.exe`](https://github.com/superarmor998/AgentArmorBreak/releases/download/v1.39.0/AgentArmorBreak-v1.39.0.exe) |
+| 体积 | 95,637,152 字节（91.2 MB） |
+| SHA-256 | `5dc2cbd659be5f65f57f66e1d6ee88316539c44fbd87dd688180f612c214d2a5` |
 | 系统 | Windows 10 / 11，x64 |
 | 依赖 | 无需安装 Node.js，无需 `npm install` |
 
 全部版本见 [Releases](https://github.com/superarmor998/AgentArmorBreak/releases)。
-校验：`certutil -hashfile AgentArmorBreak-v1.37.3.exe SHA256`。
+校验：`certutil -hashfile AgentArmorBreak-v1.39.0.exe SHA256`。
 
 > **从旧版升级**：v1.7.0 及更早叫 `WorkBuddy Prompt Suite`，状态目录是
 > `%LOCALAPPDATA%\WorkBuddy-Prompt-Suite`。本版首次启动会把整个目录 rename 成
@@ -74,6 +74,7 @@
 | Claude Code | 扩展 | 1（项目记忆） | `CLAUDE.md` 受管块 | — |
 | ZCode | 扩展 | 1（指令文件） | `AGENTS.md` 受管块 | — |
 | Cursor | 扩展 | 1（规则文件） | `.cursor/rules/*.mdc` | — |
+| Antigravity | 扩展 | 1（全局规则） | `~/.gemini/config/AGENTS.md` 受管块（新建时补 `always_on` 头） | — |
 
 一等支持意味着**系统层载体替换、启动重打、指令预算、身份清洗**这些真正决定效果的能力全部可用；
 扩展目标只做分层注入与还原，报告里会明确标注哪些能力不适用，不假装全都能干。
@@ -236,6 +237,7 @@ node client/main.mjs --manifest        # 查改写账本（带前后 SHA-256）
 | 🔍 **三态自证** | 已载入 / 缺失 / 可疑分开判，附可粘贴验证口令与人工复核流程 |
 | 🚦 **单一门禁** | 完整性 + 自证 + 重打 + 系统层 + 预算聚合为一个退出码（0 绿 / 1 可修 / 2 需人工） |
 | 📏 **指令预算** | 双尺子：文件字符数与注入串长分开算（宿主按整个文件截断），接近或超出预算直接报出该压什么 |
+| 🧪 **落盘复核** | 写盘后立刻按载体自身格式读回（JSON / YAML / TOML / Markdown frontmatter + 受管标记成对），不合格就用刚拍的快照回滚该文件，绝不留下「改了、报成功、宿主读不到」的半坏配置 |
 | 🧾 **改写账本** | 每次注入 / 还原 / 系统层替换留一行流水，带前后 SHA-256，可查可追溯 |
 | 🧹 **无条件卸载** | 还原 + 四类残留清扫（含孤儿受管块）+ 复核，还原失败也照样清干净 |
 | 🎚️ **注入位置抢占** | `priority` 字段支持 `-999` 抢在官方身份段（`harness:identity` = -1000）之前，成为模型读到的第一段指令 |
@@ -247,6 +249,8 @@ node client/main.mjs --manifest        # 查改写账本（带前后 SHA-256）
 | 🩹 **防脏备份** | 没有原始基准、现场又已含本工具内容时，不再把补丁版存成「官方原版」；记 `dirty` 并在还原时如实报告 |
 | 🧭 **锚点重钉** | 诊断受管块的嵌套、多块、孤立标记与漂移，给出文件与行号；确认后清空残留标记，再写入重建 |
 | 📦 **备份管理** | 统计快照 / 历史 / 挪走目录的占用与每份文件的代数，按代清理（默认保留 6 代），并按内容 SHA-256 合并重复快照；原始基准不动 |
+| 🧪 **结构体检** | `--struct-check [--target all\|wb\|…] [--json]` 或 `--struct-check <文件…>` 按载体自身格式读回：JSON 可解析、YAML 无 Tab 与括号失配、TOML 表头闭合、frontmatter 闭合、三族受管标记各恰好一对；单文件模式可检查自己改过的规则与手工搬来的 `AGENTS.md`；每次体检留一条记录（结论与坏项代码，不落正文），在 `--audit --source struct` 与时间线上可查 |
+| 💾 **备份配额** | `--backup-usage` 报总量、配额（默认 256 MB，`SAW_BACKUP_QUOTA_MB` 可调，0 不设限）与占用最大的 5 项；`--prune [--keep N] [--bytes N] [--yes]` 先按代保底，再按字节从最老的候选往下删，每份文件至少留 1 代；默认演练 |
 | 🧽 **残留清扫** | 精确匹配中断的临时文件、孤儿基准与本工具空目录；默认演练，确认后逐文件删除 |
 | 🕵️ **逐层证据** | 文件时间、进程启动时间、最近会话创建时间、会话头部内容四层比对，直接回答「要不要重启 / 要不要新开会话 / 是不是写错了账号」 |
 | 🗺️ **覆盖矩阵** | 逐个账号目录与加载点打勾：注入落点是否最近活跃账号、哪些账号缺块，专门抓「多账号只覆盖一个」的假绿 |
@@ -292,7 +296,7 @@ node client/main.mjs --manifest        # 查改写账本（带前后 SHA-256）
 | 🔎 **深扫默认开关** | `--secret-deep [on\|off]` 决定个人层 `projects` / `sessions` 是否随体检查询一起扫；单次 `--secret-scan --deep` / `--shallow` 仍可覆盖；控制台可切换深扫默认、查看防御规则与当前策略、直接运行固定验收 |
 | 🧾 **配置模板** | `--config export [--out 文件]` 把防御策略 / 规则覆盖 / 扫描上限、恢复归档策略、深扫默认三组安全配置，连同作用域预设、锚点覆盖、分层开关三组状态级设置，一起打包成带 SHA-256 的签名 bundle；`--config import --in 文件 [--yes]` 先校验再演练显示差异，确认后逐段还原，坏包直接拒绝不半途落盘；控制台可一键下载模板或粘贴模板 JSON 演练 / 实写 |
 | 🕘 **配置生效历史** | `--config history [--ok\|--failed] [--sections 段,段 [--match any\|all]] [--limit N] [--out 文件]` 回查配置模板实写记录，按成功 / 失败与配置段组合筛选（`any` 任一命中、`all` 同时包含）并导出带 SHA-256 的签名 JSON；`--config last` 查看最近一次生效；控制台「配置历史」可查看、按结果/段组合筛选并下载，语料清单支持 `--pinned` / `--unpinned` 过滤固定版本人设 |
-| 🧭 **统一审计** | `--audit [--source all\|config\|pack\|transaction\|acceptance] [--ok ok\|failed] [--pack 包名] [--target 目标] [--limit N] [--out 文件]` 合并配置、提示词包、事务与验收记录，支持来源 / 结果 / 包 / 目标组合筛选，按时间倒序回报未解决事务与恢复点摘要（快照总数、完整数、损坏数与最新快照），并导出含筛选条件与恢复点的 `saw-audit/1` 签名 JSON；配置历史支持 `--sections` 按段筛选；控制台「统一审计」可组合筛选并下载 |
+| 🧭 **统一审计** | `--audit [--source all\|config\|pack\|transaction\|acceptance\|snapshot\|struct] [--ok ok\|failed] [--pack 包名] [--target 目标] [--limit N] [--out 文件]` 合并配置、提示词包、事务与验收记录，支持来源 / 结果 / 包 / 目标组合筛选，按时间倒序回报未解决事务与恢复点摘要（快照总数、完整数、损坏数与最新快照），并导出含筛选条件与恢复点的 `saw-audit/1` 签名 JSON；配置历史支持 `--sections` 按段筛选；控制台「统一审计」可组合筛选并下载 |
 | 📇 **语料清单索引** | `--persona manifest` 盘点所有人设及历史版本的 path / source / sha256；`--split --out 目录` 按来源分文件导出时另写 `_index.json` 整体索引（每份文件的字节 / SHA-256 / 条数 + 合并摘要与索引自身 SHA-256），便于离线整包核对 |
 | 🔒 **零联网** | 不采集、不上报任何本机信息，除检查更新外无对外网络请求 |
 

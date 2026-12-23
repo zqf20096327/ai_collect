@@ -1,10 +1,76 @@
 # AI Self-Media Tools
 
-[English](README.en.md) | 当前版本：`1.0.0`
+[English](README.en.md) | 当前版本：`3.0.0-studio` | [连续开发与交接文档（中文）](docs/CONTINUOUS_DEVELOPMENT_STUDIO.zh.md) · [Continuous Dev (EN)](docs/CONTINUOUS_DEVELOPMENT_STUDIO.en.md)
 
-AI Self-Media Tools 是一个面向自媒体运营者和 AI Agent 的多平台内容运营工具箱。它把账号数据复盘、运营策略、选题、图文/视频生成、素材授权、质量门禁、草稿/交接/发布和发布后复盘串成一条可检查、可追踪、可复用的工作流。
+AI Self-Media Tools 是一个**中立于具体 Agent 底座**的多平台内容运营与自媒体工作坊工具箱（Studio v3.0）。它支持零 Cookie 离线体验、标准 **MCP（HTTP + Stdio 代理，共 10 个工具）** 接入（适配 Hermes / OpenMausBot / Claude Desktop / Cursor），并将只读知识库沉淀、中文热榜与 GitHub Issues 痛点雷达、多模型 LLM（含 Critique-Refine 自审闭环与熔断器）、**Excalidraw 手绘风格架构图**、**「1 篇证据母稿 -> 4 端原生重构 + 个人数字花园 GEO + 双人音频播客」**、**单遍 FFmpeg 动态短视频 + 剪映原生草稿**以及真实草稿箱/手工包交付串联成完整闭环。
 
-这个仓库只包含公开源码、规则、示例配置和工具脚本，不包含作者个人 cookie、浏览器状态、API Key、代理节点、账号数据、作品、截图、日志或数据库。朋友通过 GitHub 使用时，需要绑定自己的账号和私有运行数据。
+这个仓库只包含公开源码、规则、示例配置和工具脚本，不包含作者个人 cookie、浏览器状态、API Key、代理节点、账号数据、作品、截图、日志或数据库。
+
+## Studio v3.0 核心升级（推荐入口）
+
+1. **统一基础设施与高并发性能层（`runtime.py` + `media.py`）**：
+   - **单线程 Chromium 守护池**：通过独立 `BrowserWorker` 线程复用单一无头 Chromium（180s 空闲自动回收 + 错误重建），彻底消除高并发下的跨线程 Playwright 崩溃与冷启动开销，小红书多卡片与 Excalidraw 渲染批量完成。
+   - **并行流水线 & 单遍编码**：趋势抓取 8 路并发 + 10 分钟 TTL 缓存；`generate` Stage 2 与 Excalidraw 架构图、小红书/花园/播客并行输出；`edge-tts` 4 路并发合成；短视频采用单遍 `ffmpeg -filter_complex` 与单遍 OpenCV + RapidOCR 预检，消除多次编解码损耗。
+   - **SQLite WAL 持久连接与严格校验**：HTTP/Stdio 服务复用持久 SQLite 连接（`UPSERT` 幂等去重指标），`sync.py` 校验 `rclone lsjson` 完整文件名集合；统一工作区边界锁、SSRF 外网校验与路径锁原子写入（`atomic_write_*`），Cookie 健康检查收窄为只读文件解析。
+
+1. **零 Cookie 一分钟运行体验（Mock Demo）**：一条命令离线产出选题简报、掘金/知乎/公众号（含 `doocs/md` 风格 Alert 与 `<figure>` 内联富文本 HTML）、Excalidraw `diagram.svg/png`、小红书 4 套主题 `1080×1440` 多版式卡片、个人数字花园 `index.md`（Schema.org JSON-LD + `checklist_kit.md`）、双人音频播客以及含剪映 `draft_content.json` 的萌宠科普短视频包。
+2. **一源多端原生重构与真实草稿交付（1 Master -> 4 Native + Garden + Podcast）**：
+   - **多模型 + 全文只读 KMM + Critique-Refine**：完整清洗 YAML frontmatter 防止元数据泄漏；支持 `/chat/completions` 与 `/v1/responses` 流式 SSE 路由、60s 熔断器，未过门禁自动带着 Hints 二次精修。
+   - **掘金 / 知乎 / 公众号真实草稿箱**：默认全部 **Draft-Only**，支持掘金草稿 API + ImageX 配图、知乎 Playwright 草稿保存、公众号白名单代理上传素材并写入草稿箱；小红书继续代码级硬锁定 `manual-handoff`。
+   - **小红书多主题多版式 3:4 卡片（`cards.py` + `diagrams.py`）**：词边界 `smart_xhs_title()` 杜绝英文词截断；支持封面标签区、步骤卡、Excalidraw 图解卡、对比卡与清单卡。
+   - **个人数字花园与双人音频概览（`garden.py` + `podcast.py`）**：产出带 `TechArticle` JSON-LD、TL;DR 与可下载清单包（不再仅强制绑定行政模板）以及双主持人（`edge-tts` + FFmpeg `loudnorm`）中文音频播客。
+   - **动态短视频与剪映草稿（`video.py` + `jianying.py`）**：支持 FFmpeg `zoompan` 动效、Pexels/Pixabay 无版权宠物 B-roll 补全、词级时间戳字幕烧录，并同步导出多轨道 `draft_content.json`。
+3. **五重安全、合规与去 AI 味门禁（`content_platform/studio/gates.py`）**：
+   - **EnterprisePIIGate**：阻断或脱敏手机号、身份证、邮箱、内网/私网 IP、密钥/Token、内部路径及自定义黑名单（`STUDIO_PII_BLOCKLIST_FILE`）。
+   - **AntiSlopGate v2 & PlatformComplianceGate**：拦截 AI 套话、YAML 元数据泄漏、英文词截断与机械句长均匀（Burstiness）；阻断“全网最强/100%有效”等极限词及硬引流触发词。
+   - **AIComplianceGate（GB 45438-2025）**：自动注入平台适配显式声明，并强制 FFmpeg 使用 `-map_metadata 0` 与 PNG `tEXt` 块保留隐式元数据（禁止 `-map_metadata -1` 抹除）。
+   - **PetSafetyGate**：无需真人出镜，固定虚拟宠物 IP 形象表 + 无版权/AI 素材 + OpenCV / PySceneDetect 静帧检测，强制检查有毒喂养禁忌与兽医免责声明。
+4. **只读 KMM 飞轮、中文痛点雷达 & 数据加权**：`scan` 融合 KMM 只读笔记、V2EX/DailyHot 中文热榜、GitHub Issues 痛点挖掘与近期播放/收藏权重反馈，并输出 4 项精简健康简报。
+
+### Studio v2 快速上手（无需 Cookie 或 API Key）
+
+```bash
+git clone https://github.com/mage0535/ai-self-media-tools.git
+cd ai-self-media-tools
+python -m pip install Pillow requests
+
+# 1. 运行端到端离线 Demo（生成 4 端草稿、小红书 3:4 PNG 卡片、萌宠分镜包与运行简报）
+python -m content_platform.cli studio demo --output ./studio_demo_out --no-video
+
+# 2. 运行 Studio v2 单元测试（无需任何私有配置）
+python -m unittest discover -s tests/studio -v
+
+# 3. 检查任意文本的企业脱敏与 AI 合规门禁
+python -m content_platform.cli studio check-gates --platform wechat --file draft.md --redact
+```
+
+### MCP 服务与客户端接入
+
+启动本地鉴权 HTTP + `/mcp` 服务（或通过 `scripts/media_studio_mcp_proxy.py` 暴露为任意 MCP 客户端可用的 Stdio 工具）：
+
+```bash
+export STUDIO_WORKSPACE=./my_studio_workspace
+export STUDIO_AUTH_TOKEN="replace-with-local-random-token"
+python -m content_platform.cli studio serve
+```
+
+在 Claude Desktop / Cursor / Hermes / OpenMausBot 中通过 Stdio 代理接入（10 个工具：`studio_scan_topics`、`studio_generate_bundle`、`studio_push_draft`、`studio_check_gates`、`studio_health_digest`、`studio_record_metrics`、`studio_sync_metrics`、`studio_build_video_pack`、`studio_build_podcast`、`studio_export_garden`）：
+
+```json
+{
+  "mcpServers": {
+    "media-studio": {
+      "command": "python3",
+      "args": ["-u", "scripts/media_studio_mcp_proxy.py"],
+      "env": {
+        "STUDIO_SERVICE_URL": "http://127.0.0.1:18862",
+        "STUDIO_AUTH_TOKEN": "replace-with-local-random-token",
+        "NO_PROXY": "127.0.0.1,localhost,::1"
+      }
+    }
+  }
+}
+```
 
 ## 适合解决什么问题
 

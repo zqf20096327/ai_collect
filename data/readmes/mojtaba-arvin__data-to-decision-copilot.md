@@ -149,6 +149,7 @@ runnable code.
 - Phase 12 injectable model-provider boundary that accepts only bounded strict JSON QueryPlans; model output never becomes SQL.
 - Phase 13 local Ollama provider using JSON Schema output, bounded non-streaming generation, finite timeouts, and loopback-only HTTP. No hosted API or SDK is required.
 - Deterministic tests that do not call an LLM or access a network.
+- Governed versioned business metrics are being added in the source tree through [D2D-03](docs/specs/0019-versioned-business-metrics.md); the evaluator binds metric results to exact semantic, dataset, quality, and execution evidence versions. This work is not part of the published 0.1.0 package.
 
 The journal is a local persistence adapter, not a distributed production ledger.
 
@@ -239,14 +240,7 @@ explicit PostgreSQL selection. Stop all SQLite writers before switching a tenant
 files, then run the verified import; startup checks the stored migration
 manifest and exact source digests, and rejects incomplete or post-import-modified sources.
 New tenants with no SQLite source files may initialize an empty PostgreSQL
-profile. This profile fences Evidence, DecisionTrace, and Query History only;
-DuckDB remains a local read-only source, while artifact publication, archive
-rotation, backup, restore, and authority recovery remain separate unfinished gates. The standalone MCP host is not supported
-with this profile. Do not enable multi-replica/active-active operation; see
-[#276](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/276)
-and follow-up issues [#449](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/449),
-[#450](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/450), and
-[#451](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/451).
+profile. This profile fences Evidence, DecisionTrace, and Query History in PostgreSQL transactions. It also provides PostgreSQL-native paired Evidence/DecisionTrace rotation: both journal tails are read under one fence, immutable segment artifacts and a digest-bound manifest are published idempotently, and both checkpoints plus the authoritative paired head advance in one fenced PostgreSQL transaction. Startup reconciles pending rotation intents and verifies the authoritative manifest/artifact pair. PostgreSQL-specific recovery bundles provide verified database/artifact backup, restartable restore, and authority-epoch rotation. These capabilities are opt-in and remain single-owner against one PostgreSQL primary; they do not make filesystem publication part of the PostgreSQL transaction, qualify remote S3/object-store semantics, or coordinate the embedded DuckDB + SQLite runtime bundle. The embedded default remains unchanged. The standalone MCP host is not supported with this profile. Do not enable multi-replica/active-active operation; cross-host partition, standby promotion, split-brain prevention, and managed-service failover remain gated by [#276](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/276) and [#451](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/451). See also the completed [paired-rotation implementation #479](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/479).
 
 
 The CLI query command always emits JSON. Successful queries exit with status
@@ -322,9 +316,7 @@ or MCP authentication, and it does not provide general-purpose user management,
 OAuth/SSO, billing, or per-user quotas. Tenant mode requires an administrator-owned
 resource map and separate catalog, Evidence, DecisionTrace, history, recovery, and
 archive paths per tenant. It is an opt-in, single-process deployment boundary, not
-a claim of completed production multi-tenant acceptance: the adversarial acceptance
-work remains tracked in [#236](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/236),
-and multi-replica fencing remains [#276](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/276).
+a claim of completed production multi-tenant acceptance: the original host-bound tenant partitioning foundation is tracked by the completed [#236](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/236), while cross-surface authorization, audit, retention, and secret-boundary hardening remains open in [#517](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/517). Multi-replica fencing and failover remain separate open qualification gates [#276](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/276) and [#451](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/451).
 Keep remote access behind a network firewall and do not expose it to untrusted
 networks. The MCP stdio server exposes `query_analytics` and `get_schema`; both
 call the same typed QueryPlanningRuntime and cannot execute arbitrary SQL. MCP

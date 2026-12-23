@@ -1,4 +1,9 @@
-# Schema Compass
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+    <img src="docs/banner-light.svg" width="100%" alt="Schema Compass: a compass needle swings to the source column for each target field and draws a line between them">
+  </picture>
+</h1>
 
 **Find the right source table and column for every field of a target data product, with a confidence score, a plain-language recommendation, and the evidence behind it.**
 
@@ -11,13 +16,13 @@ When teams migrate or consolidate data in Snowflake or Databricks, analysts spen
 - **Uses team knowledge.** Earlier source-to-target (S2T) sheets, Slack exports, notes and a project glossary confirm or warn against candidates.
 - **Learns from reviewers.** Approved mappings rank first in later searches; rejected ones are suppressed.
 - **Hands over a finished spec.** Exports an S2T workbook, draft load SQL or a dbt project with tests, and keeps the team posted in Slack or Teams as fields are assigned, discussed and signed off.
-- **Metadata only.** It never reads your actual data rows.
+- **Metadata only.** It never reads your actual data rows. Optional data checks run your quality rules in Databricks and bring back counts only.
 
 ### Watch the walkthrough
 
-[![Schema Compass walkthrough video: 4 minutes 58 seconds, narrated](docs/walkthrough-video.jpg)](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.12.0/schema-compass-demo.mp4)
+[![Schema Compass walkthrough video: 5 minutes 20 seconds, narrated](docs/walkthrough-video.jpg)](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.13.0/schema-compass-demo.mp4)
 
-A narrated tour for data and business analysts (4:58). It covers finding a source and its evidence, recording decisions, bulk mapping, value mappings, data quality rules, draft load SQL and sign-off, the dbt project for engineers, notifications, and how to adapt the app to your own migration. The link downloads the [MP4](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.12.0/schema-compass-demo.mp4) (14 MB). [Subtitles](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.12.0/schema-compass-demo.srt) and [chapter times](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.12.0/schema-compass-demo-chapters.txt) are also available. To record it again after changing the app, see [`scripts/demo`](scripts/demo/README.md).
+A narrated tour for data and business analysts (5:20). It covers finding a source and its evidence, recording decisions, bulk mapping, value mappings, data quality rules, draft load SQL and sign-off, the dbt project for engineers, data checks on the loaded table, notifications, and how to adapt the app to your own migration. The link downloads the [MP4](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.13.0/schema-compass-demo.mp4) (15 MB). [Subtitles](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.13.0/schema-compass-demo.srt) and [chapter times](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.13.0/schema-compass-demo-chapters.txt) are also available. To record it again after changing the app, see [`scripts/demo`](scripts/demo/README.md).
 
 ## Contents
 
@@ -93,7 +98,7 @@ Open **http://127.0.0.1:8000** and stop the server with `Ctrl+C`. Next time, `cd
 No clone needed. The image runs on Intel/AMD and Apple Silicon.
 
 ```bash
-docker run -d --name schema-compass -p 127.0.0.1:8000:8000 -v compass-data:/data ghcr.io/sidbhaumik/schema-compass-ai:1.12.0
+docker run -d --name schema-compass -p 127.0.0.1:8000:8000 -v compass-data:/data ghcr.io/sidbhaumik/schema-compass-ai:1.13.0
 ```
 
 Open **http://localhost:8000**.
@@ -265,6 +270,7 @@ Download the results as **Excel** or **CSV**. The download has the recommendatio
 - **dbt export:** **dbt project** (next to the S2T sheet downloads) or **dbt model** (in a table's **Table rules** box) downloads a dbt project for engineers: a model per target table built like Draft SQL but reading through `source()`, a `sources.yml`, and a `schema.yml` with descriptions and tests from the data quality rules (`not_null`, `unique`, `accepted_values`, and generic tests for patterns, ranges, lengths and the table's key). It needs dbt 1.10 or later; search the models for `TODO` before running `dbt build`.
 - **Value mappings:** for a field whose codes need translating (`A` to `ACTIVE`, `Y` to `true`), select **Add codes to translate** on its decision in **Find a source**, or **Values** on its row in a table's progress view. List each source value and the target value it becomes, and say what happens to any other value: empty, kept as it is, or a fixed value. Paste two columns from a spreadsheet, upload a CSV or Excel file with `source_value` and `target_value` columns, or start from the example values in an uploaded column profile. Draft SQL writes the mapping as a `CASE` expression and adds a check for source values it doesn't list. The S2T Excel sheet gets a **Value mappings** tab, and sign-offs freeze them.
 - **Data quality rules:** the acceptance criteria for each target field. A field can be required, unique, limited to allowed values, made to match a pattern, kept within a minimum and maximum, or given a maximum length. Open **Rules** on a field's row in a table's progress view, or **Add rules** on its decision in **Find a source**. A source column profile suggests rules (no nulls suggests required, all-distinct values suggest unique), and a value mapping's target values can become the allowed values. Draft SQL adds one check query that counts the rows breaking each rule, so every count should be 0. The S2T Excel sheet gets a **Data quality rules** tab, and sign-offs freeze the rules.
+- **Data checks:** once a table is loaded in Databricks, **Run checks** in its **Data checks** box runs its quality rules and key against the real table and shows how many rows break each rule, next to each field. Only counts come back, and on Databricks Apps each check runs with the person's own access. An admin turns it on by naming a SQL warehouse; see [Data checks](docs/configuration.md#data-checks).
 - **Sign-off:** when every field of a table is settled (mapped or no source) and nothing needs rechecking, a project owner can **sign off** the table under **Sign-off** in its progress view. That freezes a numbered version of every field's decision and the table rules, with who signed it, when and an optional note. If a decision, the rules or the target metadata changes afterwards, the table shows **Changed since v1** in the progress list, with a plain list of what changed and **Review changed fields one by one**. Sign off again to record version 2. Every version stays available: download it as Excel, or compare it with the current mapping or another version. The S2T Excel summary shows each table's signed-off version and whether it changed since.
 - **Decisions to recheck:** when you upload new metadata, Schema Compass checks every recorded decision against it. If a target or source column was dropped or renamed, or its data type changed, the decision is listed under **Decisions to recheck**, and the upload message says how many. Open each one, or select **Review these one by one**; a new decision clears the warning.
 
@@ -302,7 +308,7 @@ Out of the box, Schema Compass is single-user and has no sign-in, so keep it on 
 
 | Guide | Covers |
 | --- | --- |
-| [Walkthrough video](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.12.0/schema-compass-demo.mp4) | A narrated 5-minute tour of the whole workflow, from finding a source to sign-off and the dbt handover |
+| [Walkthrough video](https://github.com/sidbhaumik/schema-compass-ai/releases/download/v1.13.0/schema-compass-demo.mp4) | A narrated 5-minute tour of the whole workflow, from finding a source to sign-off, the dbt handover and data checks |
 | [Adapting it to your domain](docs/adapt-to-your-domain.md) | Measuring accuracy on your own fields, glossaries, documents, adding samples and benchmarks |
 | [How matching works](docs/how-it-works.md) | Matching signals, how documents become evidence, confidence bands, scale |
 | [Deploying for a team](docs/deploy.md) | Sign-in modes, roles, Docker, VM, Databricks Apps |

@@ -1,10 +1,14 @@
-# agent-cli-to-api
+<h1 align="center">agent-cli-to-api</h1>
 
-Expose popular **agent CLIs** as a small **OpenAI-compatible** HTTP API (`/v1/*`).
+<p align="center"><strong>Connect an OpenAI-compatible client to an agent CLI.</strong></p>
 
-Works great as a local gateway (localhost) or behind a reverse proxy.
+<p align="center">
+  <a href="#requirements">Requirements</a> · <a href="#install">Install</a> · <a href="#run-no-env-needed">Run</a> · <a href="#openai-sdk-examples">SDK examples</a> · <a href="#security-notes">Security</a>
+</p>
 
-Think of it as **LiteLLM for agent CLIs**: you point existing OpenAI SDKs/tools at `base_url`, and choose a backend by `model`.
+![An SDK request passes through the local gateway to a selected backend](docs/gateway.svg)
+
+Point your client’s `base_url` at the gateway, then select a provider with the `model` field. Start on localhost. Review the [security notes](#security-notes) before sharing a deployment.
 
 Supported backends:
 - **OpenAI Codex** - defaults to backend `/responses` for vision and **image generation** (DALL-E / `gpt-image`-class output); falls back to `codex exec`
@@ -17,7 +21,8 @@ Why this exists:
 - One gateway, multiple CLIs: pick a backend by `model` (with optional prefixes like `cursor:` / `claude:` / `gemini:`).
 - **Expose your ChatGPT Plus / Pro subscription's image generation as an HTTP API.** No `OPENAI_API_KEY` required — the gateway reuses the OAuth token from `codex login`, lets you call `image_generation` via plain chat completions, and returns the PNG inline (data URI). See [Image generation (ChatGPT subscription)](#image-generation-chatgpt-subscription).
 
-## Table of Contents
+<details>
+<summary>All configuration and API guides</summary>
 
 - [Requirements](#requirements)
 - [Install](#install)
@@ -31,6 +36,8 @@ Why this exists:
 - [Performance notes (important)](#performance-notes-important)
 - [Advanced setup (optional)](#advanced-setup-optional)
 - [Keywords (SEO)](#keywords-seo)
+
+</details>
 
 ## Requirements
 

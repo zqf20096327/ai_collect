@@ -61,7 +61,7 @@ Linux + NVIDIA GPU 機（例: **NVIDIA DGX Spark**）でも動作します。
 
 ### 4 つの柱
 
-1. **自治体実務を想定した機能** — 監査ログ（3 年以上保持）、利用者 CSV 一括管理、モデル利用制御、禁止語／個人情報検知（添付警告・ナレッジラベル、任意の GiNZA NER）、プロンプトテンプレート、ノートブック（資料を構造化して項目・対話・ヒアリングシート。標準起動）、日程調整（オプション profile）、書類領域分割チェック（オプション profile）、オンライン申請フォーム・手続き（申請束）・マイ手続き（オプション profile）、Markdown エディタ＋各種文書作成（調達仕様書・セキュリティポリシー/実施手順・業務マニュアル・アクションプラン等を AI 対話で。生成 API はプラガブル、オプション profile）、Web SSH 端末（オプション profile）、契約終了時の完全削除と報告書生成
+1. **自治体実務を想定した機能** — 監査ログ（3 年以上保持）、利用者 CSV 一括管理、モデル利用制御、禁止語／個人情報検知（添付警告・ナレッジラベル、任意の GiNZA NER）、プロンプトテンプレート、ノートブック（資料を構造化して項目・対話・ヒアリングシート。標準起動）、日程調整（オプション profile）、書類領域分割チェック（オプション profile）、文書比較（オプション profile）、保育所入所選考（オプション profile）、公用文点検（オプション profile）、オンライン申請フォーム・手続き（申請束）・マイ手続き（オプション profile）、Markdown エディタ＋各種文書作成（調達仕様書・セキュリティポリシー/実施手順・業務マニュアル・アクションプラン等を AI 対話で。生成 API はプラガブル、オプション profile）、Web SSH 端末（オプション profile）、契約終了時の完全削除と報告書生成
 2. **テナント（棟）＋チーム** — チームより上位に棟がある。主鍵で自棟、招待鍵で別棟、共通鍵で共有棟。主所属は1つ、兼務・プロジェクトは追加タグ。親チーム所属者は配下を閲覧できる。AI アプリ・RAG ナレッジ・チャット履歴・保存プロンプトは **活性棟** で分ける
 3. **源内 UI 制約の opt-in 拡張** — Form Spec v1（条件表示・リアクティブフォーム・プレビュー）、`dynamic_schema` による動的フォーム、各画面の折りたたみヘルプ。既存 exApp は無改修で従来どおり動作
 4. **成果物のオブジェクトストレージ** — AI アプリ（Dify 等）が生成したファイルを SeaweedFS に保存し、backend 経由で署名付き URL を提示
@@ -88,6 +88,8 @@ Linux + NVIDIA GPU 機（例: **NVIDIA DGX Spark**）でも動作します。
 | `lms-app/` | 研修（オプション・`profiles: ["lms"]`。詳細は [`docs/lms.md`](docs/lms.md)） |
 | `doccheck-app/` | 書類領域分割チェック（オプション・`profiles: ["doccheck"]`。詳細は [`docs/doccheck.md`](docs/doccheck.md)） |
 | `docdiff-app/` | 文書比較（オプション・`profiles: ["docdiff"]`。Word と文字入り PDF。詳細は [`docs/docdiff.md`](docs/docdiff.md)） |
+| `hoiku-app/` | 保育所入所選考（オプション・`profiles: ["hoiku"]`。詳細は [`docs/hoiku.md`](docs/hoiku.md)） |
+| `kouyoubun-app/` | 公用文点検（オプション・`profiles: ["kouyoubun"]`。機械で拾える表記の候補出し。詳細は [`docs/kouyoubun.md`](docs/kouyoubun.md)） |
 | `patchform-app/` | フォーム（オプション・`profiles: ["patchform"]`。詳細は [`docs/patchform.md`](docs/patchform.md)） |
 | `procedure-mcp/` | 手続きマスタ MCP（`profiles: ["patchform"]`。公開済みのみ。詳細は [`docs/procedure-mcp.md`](docs/procedure-mcp.md)） |
 | `procuretech-navigator-app/` | 情報化企画書ナビ（オプション・`profiles: ["procuretech-navigator"]`。詳細は [`docs/procuretech.md`](docs/procuretech.md)） |
@@ -97,6 +99,7 @@ Linux + NVIDIA GPU 機（例: **NVIDIA DGX Spark**）でも動作します。
 | `budget-app/` | 自治体予算（オプション・`profiles: ["budget"]`。市区町村の普通会計決算。詳細は [`budget-app/README.md`](budget-app/README.md)） |
 | `mail-app/` | メール（オプション・`profiles: ["mail"]`。IMAP / SMTP と右側チャット。詳細は [`docs/mail.md`](docs/mail.md)） |
 | `talk-app/` | トーク（オプション・`profiles: ["talk"]`。部屋とエージェント。ほかのチャットは `profiles: ["bridge"]` の Matterbridge。詳細は [`docs/talk.md`](docs/talk.md)） |
+| `calendar-app/` | カレンダー（オプション・`profiles: ["calendar"]`。Google / Outlook の ICS 重ね表示と公開フィード。詳細は [`docs/calendar.md`](docs/calendar.md)） |
 | `ssh-app/` | Web SSH 端末（オプション・`profiles: ["ssh"]`。詳細は [`docs/ssh.md`](docs/ssh.md)） |
 | `browser-app/` | Web ブラウザ（オプション・`profiles: ["browser"]`。サーバ上の Chromium。詳細は [`docs/browser.md`](docs/browser.md)） |
 | `sengoku-app/` | 戦国国取り（お遊びのシミュレーションゲーム。オプション・`profiles: ["sengoku"]`。詳細は [`docs/sengoku.md`](docs/sengoku.md)） |
@@ -434,6 +437,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile embed u
 - すべてのローカルモデルで **ドキュメント添付**が使えます（`doc` フラグを有効化済み）
 - 対応形式: `.pdf / .docx / .xlsx / .txt / .md / .csv / .html / .json` など
 - ローカル LLM はドキュメントを直接読めないため、**backend がテキストを抽出してプロンプトに注入**します（PDF=pypdf、Word=python-docx、Excel=openpyxl、テキスト=そのまま）
+- 文書はアップロード時に保存し、質問時は保存先の参照だけを送ります。抽出は別スレッドで行い、終わるまで空行で接続を維持します
 - 大きい添付は 30,000 文字で黙って打ち切らず、**その場でマップリデュース**（チャンク化 → 読み計画 → 抜粋 or バッチ要約）してから回答します。しきい値 `CHAT_DOC_INLINE_CHARS`（既定 60,000 文字）以下はそのまま全文注入、超過分は圧縮して参照し、「どう参照したか」を応答冒頭に短く明示します
 - 安全弁として全文抽出は `MAX_CHAT_DOC_CHARS`（既定 500,000 文字）を上限とし、超えた場合のみ明示注記を付けて先頭を保持します（全文が必要な場合はナレッジ登録を利用）。ベクトル RAG 簡易登録など従来経路は引き続き `MAX_DOC_CHARS`（既定 30,000 文字）で打ち切ります
 - レガシー形式（`.doc` / `.xls` のバイナリ旧形式）はテキスト抽出に未対応です

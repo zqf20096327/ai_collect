@@ -109,9 +109,16 @@ the ones where it lost, and the per-instance data are in
 
 ## How it compares
 
-**Short answer: it saves more than every competitor we tested, in like-for-like
-runs, except one small Claude Code task against Headroom, which is a tie.** The
-fairness notes and every loss are below the table.
+Results vary by workload and client. The table reports earlier campaigns.
+The [opt-in savings replay](bench/README.md#opt-in-savings-replay) measures
+the new switches separately and includes their losses and ties.
+
+> **Tokenizer change:** the benchmark harness now counts tokens on
+> `claude-sonnet-5-5` (the endpoint no longer accepts
+> `claude-sonnet-4-5-20250929`), and its counts were re-recorded. Figures taken
+> before and after the change are not comparable; which ones were re-measured,
+> and a table of all 18 Headroom workloads with nothing leaving the request,
+> are in [the comparison](docs/COMPARISON.md#with-nothing-leaving-the-request).
 
 | Competitor                 | How it was tested                                                  | Them                         | Token Optimizer                 | Result                                 |
 | -------------------------- | ------------------------------------------------------------------ | ---------------------------- | ------------------------------- | -------------------------------------- |
@@ -338,6 +345,20 @@ what it wrote, and names anything you have edited since. Step by step:
 [docs/INSTALLATION.md](docs/INSTALLATION.md#verify-it-check-it-remove-it).
 
 </details>
+
+### Optional token savings
+
+Set any of these variables to `1` before starting the corresponding process.
+Unset them or use `0` to keep the default behavior.
+
+| Variable | Effect |
+| --- | --- |
+| `TOKEN_OPTIMIZER_COMPACT_LOG_TIMESTAMPS` | The proxy shares repeated timestamp fragments and encodes verified regular UTC intervals. The library option is `compactLogTimestamps`. Use a matching decoder for saved output. Older decoders cannot read these markers. |
+| `TOKEN_OPTIMIZER_SHARE_GREP_CONTEXT` | The MCP server shares overlapping context within a file on one result page when the response gets smaller. A context note explains how to find the lines beside neighboring hits. |
+| `TOKEN_OPTIMIZER_SHORT_GUIDANCE` | The hooks shorten routing, recording and subagent instructions. Assist startup stays unchanged. |
+
+See the [replay instructions and measurements](bench/README.md#opt-in-savings-replay).
+The switches remain off pending live task and cost comparisons across clients.
 
 ## Documentation
 

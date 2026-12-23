@@ -20,7 +20,11 @@ The Claude companion for Laravel. It puts the [Anthropic API](https://platform.c
 - Usage
   - [Messages](https://mozex.dev/docs/anthropic-laravel/v1/usage/messages)
   - [Streaming](https://mozex.dev/docs/anthropic-laravel/v1/usage/streaming)
+  - [Message Threads](https://mozex.dev/docs/anthropic-laravel/v1/usage/threads)
+  - [Resumable Messages](https://mozex.dev/docs/anthropic-laravel/v1/usage/resumption)
+  - [Stored Conversations](https://mozex.dev/docs/anthropic-laravel/v1/usage/conversations)
   - [Tool Use](https://mozex.dev/docs/anthropic-laravel/v1/usage/tool-use)
+  - [Async Tools](https://mozex.dev/docs/anthropic-laravel/v1/usage/async-tools)
   - [Structured Output](https://mozex.dev/docs/anthropic-laravel/v1/usage/structured-output)
   - [Thinking](https://mozex.dev/docs/anthropic-laravel/v1/usage/thinking)
   - [Server Tools](https://mozex.dev/docs/anthropic-laravel/v1/usage/server-tools)
@@ -29,6 +33,11 @@ The Claude companion for Laravel. It puts the [Anthropic API](https://platform.c
   - [Models](https://mozex.dev/docs/anthropic-laravel/v1/usage/models)
   - [Batches](https://mozex.dev/docs/anthropic-laravel/v1/usage/batches)
   - [Files](https://mozex.dev/docs/anthropic-laravel/v1/usage/files)
+  - [Skills](https://mozex.dev/docs/anthropic-laravel/v1/usage/skills)
+  - [User Profiles](https://mozex.dev/docs/anthropic-laravel/v1/usage/user-profiles)
+  - [Managed Agents](https://mozex.dev/docs/anthropic-laravel/v1/usage/managed-agents)
+  - [Webhooks](https://mozex.dev/docs/anthropic-laravel/v1/usage/webhooks)
+  - [Admin API](https://mozex.dev/docs/anthropic-laravel/v1/usage/organization)
   - [Completions](https://mozex.dev/docs/anthropic-laravel/v1/usage/completions)
   - [Raw Requests](https://mozex.dev/docs/anthropic-laravel/v1/usage/raw-requests)
   - [Usage Ledger](https://mozex.dev/docs/anthropic-laravel/v1/usage/usage-ledger)
@@ -40,6 +49,8 @@ The Claude companion for Laravel. It puts the [Anthropic API](https://platform.c
   - [Testing](https://mozex.dev/docs/anthropic-laravel/v1/reference/testing)
   - [Using alongside laravel/ai](https://mozex.dev/docs/anthropic-laravel/v1/reference/laravel-ai)
   - [Diagnostics](https://mozex.dev/docs/anthropic-laravel/v1/reference/diagnostics)
+  - [Cloud Platforms](https://mozex.dev/docs/anthropic-laravel/v1/reference/platforms)
+  - [Credentials](https://mozex.dev/docs/anthropic-laravel/v1/reference/credentials)
 
 ## Support This Project
 
@@ -53,7 +64,7 @@ Business sponsors get logo placement in package READMEs. [**See sponsorship tier
 
 ## Why This Package
 
-**`Anthropic::` Facade for everything.** `Anthropic::messages()`, `Anthropic::models()`, `Anthropic::batches()`, `Anthropic::files()`, and the deprecated `Anthropic::completions()`. No client instantiation, no factory setup. The service provider handles it.
+**`Anthropic::` Facade for everything.** `Anthropic::messages()`, `Anthropic::models()`, `Anthropic::batches()`, `Anthropic::files()`, `Anthropic::skills()`, `Anthropic::userProfiles()`, `Anthropic::agents()`, `Anthropic::environments()`, `Anthropic::sessions()`, and the deprecated `Anthropic::completions()`. No client instantiation, no factory setup. The service provider handles it.
 
 **`Anthropic::fake()` in your tests.** Swap the real client with a fake, queue responses, and assert exactly which requests were sent. Pairs with Laravel's existing testing idioms like `Event::fake()` and `Queue::fake()`. [See the testing docs →](https://mozex.dev/docs/anthropic-laravel/v1/reference/testing)
 
@@ -71,15 +82,17 @@ Anthropic::fake([
 // Run your code...
 
 Anthropic::assertSent(Messages::class, function (string $method, array $parameters) {
-    return $parameters['model'] === 'claude-sonnet-5-5';
+    return $parameters['model'] === 'claude-sonnet-5-6';
 });
 ```
 
 **Batches the Laravel way.** `Anthropic::batch($requests)->then(fn ($batch) => ...)->dispatch()` sends a Message Batch at half the price and queues a job that polls it until it ends, then hands each result to a `BatchResultReceived` listener and runs your callback. [See batches →](https://mozex.dev/docs/anthropic-laravel/v1/usage/batches)
 
-**Named connections and tenant keys.** `Anthropic::connection('support')` gives a client of its own settings, `Anthropic::withApiKey($tenant->anthropic_key)` one for a key known only at runtime, and `Anthropic::organization()` the Admin API's. [See connections →](https://mozex.dev/docs/anthropic-laravel/v1/reference/configuration#connections)
+**Named connections and tenant keys.** `Anthropic::connection('support')` gives a client of its own settings, `Anthropic::withApiKey($tenant->anthropic_key)` one for a key known only at runtime, and `Anthropic::organization()` the Admin API, with the admin key. [See connections →](https://mozex.dev/docs/anthropic-laravel/v1/reference/configuration#connections)
 
 **Your logs, Telescope and Nightwatch see the calls.** Every request dispatches events without a credential in them, a logged API error carries its request ID, Context can carry the IDs into every log line, Telescope can record tagged entries, and Nightwatch picks the calls up on its own. [See the configuration docs →](https://mozex.dev/docs/anthropic-laravel/v1/reference/configuration#context)
+
+**Conversations in your database.** `$user->startClaudeConversation([...])->send('Hello')` stores every turn as the exact JSON the API takes back, so thinking signatures, tool calls and compaction replay as they came, and a lock keeps two requests from interleaving their turns. [See stored conversations →](https://mozex.dev/docs/anthropic-laravel/v1/usage/conversations)
 
 **A usage ledger of your own.** With `ANTHROPIC_LEDGER=true`, every billed call, stream and batch result writes its tokens to a table, billed to who `Anthropic::for($user, feature: 'summaries')` named, and `php artisan anthropic:usage` sums it by model, feature, user or day. `Anthropic::budget('user:'.$id)->perDay(200_000)->enforce()` (or the `anthropic.budget` route middleware) caps the tokens each user spends, refusing calls before they're sent. [See the usage ledger →](https://mozex.dev/docs/anthropic-laravel/v1/usage/usage-ledger) [See token budgets →](https://mozex.dev/docs/anthropic-laravel/v1/usage/token-budgets)
 
@@ -121,14 +134,14 @@ Use the `Anthropic` Facade anywhere in your app:
 use Anthropic\Laravel\Facades\Anthropic;
 
 $response = Anthropic::messages()->create([
-    'model' => 'claude-sonnet-5-5',
+    'model' => 'claude-sonnet-5-6',
     'max_tokens' => 1024,
     'messages' => [
         ['role' => 'user', 'content' => 'Hello!'],
     ],
 ]);
 
-echo $response->content[0]->text; // Hello! How can I assist you today?
+echo collect($response->content)->firstWhere('type', 'text')?->text; // Hello! How can I assist you today?
 ```
 
 ### Streaming
@@ -137,7 +150,7 @@ Stream the reply straight to the browser, for `useEventStream` from `@laravel/st
 
 ```php
 Route::get('/chat', fn () => Anthropic::messages()->createStreamed([
-    'model' => 'claude-sonnet-5-5',
+    'model' => 'claude-sonnet-5-6',
     'max_tokens' => 1024,
     'messages' => [
         ['role' => 'user', 'content' => 'Tell me a short story.'],
@@ -153,7 +166,7 @@ Give Claude tools to call, execute them in your code, send results back:
 
 ```php
 $response = Anthropic::messages()->create([
-    'model' => 'claude-sonnet-5-5',
+    'model' => 'claude-sonnet-5-6',
     'max_tokens' => 1024,
     'tools' => [
         [
@@ -185,7 +198,7 @@ Let Claude reason through complex problems before answering:
 
 ```php
 $response = Anthropic::messages()->create([
-    'model' => 'claude-opus-5-5',
+    'model' => 'claude-opus-5-6',
     'max_tokens' => 16000,
     'thinking' => ['type' => 'adaptive', 'display' => 'summarized'],
     'messages' => [

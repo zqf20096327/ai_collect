@@ -10,7 +10,7 @@
 
 Vesper reads, searches and edits files, runs commands when you allow it, and moves between
 folders and projects when you ask. It can plan before it acts, keeps a task list for longer
-jobs, and can undo its own edits. Every conversation is saved, so you can resume it later
+jobs, and can undo what it changed. Every conversation is saved, so you can resume it later
 and see exactly what the agent did. Use it with 17 model providers, or local models through Ollama.
 
 [![tests](https://github.com/Kernel-Hunter/vesper/actions/workflows/ci.yml/badge.svg)](https://github.com/Kernel-Hunter/vesper/actions/workflows/ci.yml)
@@ -134,7 +134,7 @@ command line and all tool output, where the normal view prints one summary line 
 
 | In a session | |
 |---|---|
-| `@path` | attach a file, folder or image to your message (Tab completes paths; quote paths with spaces: `@"my notes.pdf"`) |
+| `@path` | attach a file, folder or image to your message. A few letters of its name are enough: a list shows what fits, from the whole project. Paths with spaces go in quotes: `@"my notes.pdf"` |
 | `@https://...` | attach a web page as text |
 | `@Name` | attach the definition of a function, class or type found in the project (`@Parser.run` for a method) |
 | `!command` | run a shell command yourself; `!cd folder` moves Vesper too |
@@ -145,6 +145,15 @@ command line and all tool output, where the normal view prints one summary line 
 | `/verbose` or `Ctrl+O` | transcript view: thinking and full tool output while it works |
 | `/transcript` | print the whole conversation in detail: thinking, commands, edits, output |
 | `/export` | save the conversation as a Markdown file here (`/export html [path]` for a web page) |
+| `/btw` | a quick question on the side, answered from the conversation and not added to it |
+| `/copy` | copy the last answer; `/copy code` its last code block, `/copy code 2` the second |
+| `/diff` | what this conversation changed in your files; `/diff NAME` for one file |
+| `/context` | what fills the model's context window: system prompt, instructions, memory, skills, tools, messages, and the room left; `/context 200k` summarizes older turns at that size, `/context auto` lets the model's window decide |
+| `/fork` | continue in a copy of the conversation; the original stays as it is |
+| `/goal all tests pass` | work on until that is true |
+| `/init` | look at the project and write an `AGENTS.md` for it |
+| `/sound` | a sound when a long answer ends or Vesper waits for you: `/sound on`, `/sound off` |
+| `Ctrl+G` | write the message in your editor (`$VISUAL` or `$EDITOR`) |
 | `/status` | model, folder, session id, tokens used and how full the context is |
 | `/doctor` | checks the model, keys, sandbox, MCP servers, hooks and plugins, and says how to fix what is wrong |
 | `/plan` | plan mode on or off: Vesper reads and proposes a plan, and works after you approve it |
@@ -152,10 +161,10 @@ command line and all tool output, where the normal view prints one summary line 
 | `/git` | the git safety net: `/git auto on` commits each turn's changes; `/git worktree` gives this chat its own copy |
 | `/rewind` | go back to before one of your messages to change it; can also put files back |
 | `/checkpoints` | the files each of your messages changed; `/checkpoints N` puts them back as they were before it |
-| `/compact` | replace the older part of the conversation with a summary to free context |
+| `/compact` | replace the older part of the conversation with a summary to free context; `/compact WHAT TO KEEP` steers it |
 | `/plugin` | Claude Code plugins: `/plugin search`, `/plugin install NAME`, `/plugin list` |
 | `/mcp` | MCP servers, their status and tools; `/mcp approve`, `/mcp restart` |
-| `/permissions` | list the commands and web sites that run without asking; remove one |
+| `/permissions` | what runs without asking, always asks or is never allowed: `/permissions never git push`, `/permissions ask npm publish`, `/permissions remove N` |
 | `/think` | how hard reasoning models think: `off`, `low`, `medium`, `high` |
 | `/model`, `/key` | switch provider and model, set the API key |
 | `/mode` or `Shift+Tab` | cycle `ask`, `auto-edit`, `yolo`, `plan` |
@@ -182,8 +191,22 @@ On a job with several steps Vesper keeps a task list and updates it as it goes:
 
 Before Vesper changes a file it keeps a copy of the old content. `/undo` puts back every
 file the last round of edits touched, including files it created, and tells the model on
-your next message. Undo covers files, so a command the agent ran (a `git commit`, a
-database migration) stays as it is.
+your next message.
+
+In a git repository this includes files that a command changed: a formatter, a script, an
+`rm`, a `git checkout -- .` over your uncommitted work. The first line of the command's result
+names them: `exit code 0 [changed: src/app.py, notes.txt]`. A file that changed again after the command is left
+alone and named. Undo goes by what changed while the command ran, so a file you saved in your
+editor during a long command counts as part of it.
+
+Undo destroys nothing. Whatever it replaces or removes goes to a new folder in `~/.vesper/undone/`
+first and stays there for 30 days; so does an old version it could not put back.
+
+Undo does not cover files that git ignores, caches, files that look like secrets (Vesper says so
+when a command changes one), links, files over 5 MB, background commands, a command that changed more than 500 files, or a command that moved git itself (a
+commit, a checkout of another branch, a stash). In a repository so large that looking at it takes
+more than a second, commands are not covered either. What a command did outside the repository, a
+database migration for example, stays as it is.
 
 In a git repository, `/git auto on` adds a commit after every turn that changed files, so
 each step Vesper takes is its own entry in `git log`. It commits only the files Vesper wrote
@@ -202,7 +225,7 @@ is done, `/git merge` commits what is left, merges the branch into the branch it
 from and removes the copy; it stops if your checkout has uncommitted changes, is on another
 branch, or the merge conflicts, and then leaves everything as it was. `/git discard` deletes
 the copy and its branch after saying how many changed files and commits would be lost. In
-the desktop app the same actions are in the Environment panel under Git.
+the desktop app the same actions are in the panel beside the chat, under Environment.
 
 `/rewind` goes further back. It lists your last ten messages; pick one and Vesper forgets
 it and everything after it, then puts its text back in the prompt so you can change it and
@@ -228,7 +251,7 @@ Give a project a check command and Vesper runs it each time it finishes a change
 
 If the check fails, its output goes back to the agent, which fixes the cause and tries
 again, up to three times. Answers that change no files skip the check. In the desktop app
-the Environment panel has the same setting, with a one-click suggestion. The command is
+the panel beside the chat has the same setting under Checks, with a one-click suggestion. The command is
 saved for the folder in `~/.vesper/config.json`, so a cloned repository cannot set one.
 
 ### Memory
@@ -410,9 +433,17 @@ main model writes the summary and the chat keeps its first words as the title.
 Automatic switching is on by default since 0.48.0. When a model runs out of credits or
 quota, hits a rate limit, refuses its key or has been retired, Vesper moves to the next
 model and repeats the same step, so the task goes on without an error. It does not help
-with a dropped connection, a bad request or a prompt that is too long; those stop the turn
-with the error. Turn switching off with `/fallback off` in the terminal, or Settings,
-Models, "Switch models automatically" in the app. With it off, a rate limit stops the turn.
+with a bad request or a prompt that is too long; those stop the turn with the error. Turn
+switching off with `/fallback off` in the terminal, or Settings, Models, "Switch models
+automatically" in the app.
+
+When no model can take over, or with switching off, Vesper waits for the limit to end and then
+goes on by itself, if the provider says when that is. It shows the time, and you can stop the
+turn. A turn waits up to six hours in all. A one-shot run (`vesper "question"`) waits up to ten
+minutes, or as long as its `--max-time` allows.
+
+After a lost connection, or when the provider is down, Vesper tries the same model again
+after 2, 5, 10 and 20 seconds, and says so.
 
 The order is built from the keys you have. Your own model comes first, then the strongest
 paid model each of your other keys can use, then free models ranked from strongest to
@@ -498,6 +529,33 @@ commands there. Pass `--mode auto-edit` or `--mode yolo` when you want them.
 ```bash
 vesper --json --mode auto-edit "fix the failing test" | jq -c 'select(.type == "result")'
 ```
+
+`--schema` makes the answer JSON that matches a [JSON Schema](https://json-schema.org), given as a
+file or in place. Stdout gets only the JSON; with `--json` it is `data` in the last line. Vesper checks
+the answer and has the model correct it up to twice; if it still does not match, the exit code is 1.
+
+```bash
+vesper --schema '{"type":"object","required":["risky"],"properties":{"risky":{"type":"boolean"}}}' \
+  "does the last commit change how passwords are stored?" | jq .risky
+```
+
+`--read-only` is for text you do not trust, such as a pull request of a stranger: Vesper can read the
+files of the folder and nothing else. No commands, no edits, no web, nothing outside the folder.
+
+A run nobody watches can have limits. It stops between two steps, keeps the work done so far
+and exits with code 3 (0 is done, 1 an error, 2 wrong use):
+
+```bash
+vesper --max-turns 30 --max-time 15m --max-cost 0.50 --mode auto-edit "fix the failing test"
+```
+
+`--max-turns` counts calls of the model. `--max-time` also ends a command that is still running. A model that does not
+answer gets 15 more seconds.
+`--max-cost` uses list prices, so it needs a model whose price is known. The last step can go a
+little over a limit.
+
+In every mode, an agent that repeats the same calls with the same results is told so, and
+stopped when that does not help.
 
 ## Pick up an earlier conversation
 
@@ -608,8 +666,52 @@ edits and commands are refused unless an allow rule matches them. Give a recipe
 stopped after 30 minutes. If the computer was asleep at a run's time, the recipe runs once
 when it wakes, without catching up on every missed run. On macOS and Linux one login job
 (launchd, or a systemd user timer) checks every minute; it is added with the first recipe
-and removed with the last. Elsewhere, run `vesper schedule tick` every minute from the
-system's task scheduler.
+and removed with the last. On Windows and with the AppImage, recipes run while the desktop app
+is open; to run them always, start `vesper schedule tick` every minute from the system's task
+scheduler.
+
+In the desktop app, Settings → Schedules does all of this with a form, and opens the chat of the
+last run.
+
+## Reviews on GitHub
+
+Vesper can review pull requests and answer `@vesper` comments, with your own key and any model.
+Save the key as a repository secret and add `.github/workflows/vesper.yml`:
+
+```yaml
+name: Vesper
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  vesper:
+    if: github.event_name == 'pull_request' || contains(github.event.comment.body, '@vesper')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || (github.event.issue.pull_request && format('refs/pull/{0}/head', github.event.issue.number)) || '' }}
+      - uses: Kernel-Hunter/vesper@v0.58.1
+        with:
+          model: google/gemini-2.5-flash
+          api_key: ${{ secrets.GEMINI_API_KEY }}
+```
+
+A review has a summary and remarks on the lines they are about. In a comment, `@vesper review` asks
+for a new one and `@vesper why is this loop needed?` gets an answer. Only people who can
+write to the repository can call it. Drafts and forks are not reviewed by themselves; a maintainer can ask.
+
+Vesper only reads the checked out files. It has no commands, no web and no edits there, and the
+model never gets the GitHub token or your other secrets. What it posts has no images and no links
+to other sites. `instructions` adds what your project cares about, `max_time` and `max_turns` keep the
+bill small, and `dry_run: "true"` writes the answer to the log only.
 
 ## When something does not work
 
@@ -656,16 +758,32 @@ loses at most the step that was running. An answer cut off half way is kept with
 `[stopped]` (or `[cut off by an error]`) at the end. In long conversations the model gets a
 shortened copy to fit its context, but the saved conversation keeps every turn.
 
-The database is an ordinary SQLite file with four tables (`sessions`, `messages`,
-`events`, and `checkpoints` for undo), so `sqlite3 ~/.vesper/vesper.db` works on it too.
+The database is an ordinary SQLite file with five tables (`sessions`, `messages`,
+`events`, and `checkpoints` and `command_changes` for undo), so `sqlite3 ~/.vesper/vesper.db` works on it too.
 The desktop app reads and writes the same file: a conversation started in the terminal can
 be continued in the app and the other way round, and one deleted or renamed in either app
 is gone or renamed in the other. Inside a session, `/sessions rm N` and
 `/sessions rename N title` do the same.
 
-A project can tell Vesper how to work in it. If the working directory has a `VESPER.md`,
-`AGENTS.md`, `CLAUDE.md` or `.cursorrules` file, the first one found is added to the
-system prompt.
+When a request can mean different things, Vesper asks before it starts: one question with a few
+options. Pick one, write your own answer or skip it. This works in the terminal, the app, Telegram
+and editors. In a one-shot run nobody is there to ask, so it decides and says what it assumed.
+
+`/goal` is for work you want to leave alone. When Vesper stops, a separate look at the files and
+the command output decides whether the goal is reached. If it is not, Vesper goes on with what is
+missing, up to 15 times. It stops earlier when the goal cannot be reached or nothing moves. In a
+one-shot run it works with the limits: `vesper "/goal all tests pass" --max-time 30m --max-cost 2`
+ends with code 3 when the goal is not reached.
+
+A project can tell Vesper how to work in it, with a `VESPER.md`, `AGENTS.md`, `CLAUDE.md` or
+`.cursorrules` file (the first one found in a folder counts; `/init` writes one):
+
+- `~/.vesper/AGENTS.md` is yours and counts in every project.
+- In a git repository, the files from its top folder down to the working directory all count.
+- The file of a subfolder is added when Vesper first reads something in it.
+- A line with only `@docs/style.md` takes in that file, if it belongs to the same project.
+
+Searches leave out what `.gitignore` leaves out. To search an ignored folder, name it.
 
 ## Desktop app
 
@@ -685,7 +803,7 @@ needs an internet connection to download the model (about 500 MB); the app shows
 progress and download speed. Accuracy and transcription speed vary by language and computer. The installed desktop app includes the transcription engine;
 for a Python install of the browser app, run `pip install "vesper-agent[dictation]"`.
 
-The Plan button next to the model picker turns plan mode on: the answer is a plan with a
+Plan, in the permissions menu under the message box, turns plan mode on: the answer is a plan with a
 "Run this plan" button under it. The task list is drawn as a checklist inside the answer,
 and an answer that changed files gets an undo button. `/undo`, `/compact` and `/plan` also
 work when typed into the message box. The square Stop button ends the answer within a
@@ -706,8 +824,9 @@ The Review button in the top bar (`Shift+Cmd+D` or `Ctrl+Shift+D`) lists every f
 conversation changed, each compared with what it held before the conversation first touched
 it. Click a file for its diff with line numbers. Hover a line and click `+` to write a
 comment; "Add to message" puts it in the message box as "In app.py at line 12: ...", so you
-can collect a few and send them together. Revert file puts one file back as it was and tells
-the agent about it with your next message.
+can collect a few and send them together. Revert file puts one file back as it was, and Revert
+block puts back one block of its diff and keeps the others. The agent hears about both with
+your next message.
 
 Hover over one of your own messages for Copy, Edit and Rewind. Edit lets you change the text
 and send it again; Rewind goes back to before that message and puts its text in the message
@@ -716,10 +835,32 @@ the agent changed since then. `/rewind` in the message box does the same for you
 message. Settings, Agent lists the saved "always allow" rules
 and has the thinking level.
 
-The sidebar lists every saved conversation, from the app and from the terminal, newest
-first ("This folder" narrows it to the current project). Click one to open it with every
-step it took; your next message continues it in its folder. Double-click a title to rename
-it, and use the trash button to delete it. Type `/` in the message box for commands such as
+The sidebar lists every saved conversation, from the app and from the terminal, by project
+with the most recent first. The button beside "Chats" groups them by folder, date or status,
+sorts them by last use or name, and shows one folder or the archive. The `+` beside a folder
+starts a chat there, and `Cmd+Shift+]` and `Cmd+Shift+[` go to the next and previous one.
+Click one to open it with every step it took; your next message continues it in its folder.
+Click the title above the chat to rename it.
+
+The line under the message box says where and with what Vesper works: the folder and its
+branch, the model, the effort, the permissions and a small bar for the context. Click any of
+them to change it. After an answer that edited files, a card lists them with the lines added
+and removed, and has Undo.
+
+The bar opens Context: how full the model's context is and what fills it, the biggest part
+first. The numbers are the provider's own count after each step; `~` marks an estimate made
+from the text. "Auto-compact at" sets the total at which Vesper summarizes older messages:
+lower uses fewer tokens, Auto uses what the model's window allows. The lists below name every
+instruction file, note, skill and tool with its size.
+
+The panel beside the chat shows what it works on. Environment has the folder, the branch and
+what is left to push, the separate copy, the instructions, the memory and the checks. Tool
+servers says how many work. Changes lists what git sees since the last commit, whether
+Vesper, a command or you changed it; there you review, commit with your own message, push and
+open a pull request, and see its CI checks when the `gh` command is signed in. Tasks has the
+task list, and Background tasks the commands still running, each with a stop button.
+
+Type `/` in the message box for commands such as
 `/rename`, `/delete`, `/model`, `/undo` and `/compact`. The Transcript button in the top bar (`Cmd+O` or `Ctrl+O`) opens every
 step: the model's thinking, each command line, each diff and the full output. A running
 command streams its output into the chat in either view.
@@ -727,7 +868,7 @@ command streams its output into the chat in either view.
 Several conversations can run at the same time, each in its own folder; the sidebar marks
 the ones still working and the ones with a new answer. Right-click a conversation to pin,
 archive, fork it (a copy of the history to try another direction) or open it in its own
-window. The top bar shows how full the model's context is.
+window.
 
 Themes: system, dark and light; Dusk (Vesper's own indigo-and-starlight look), Graphite and
 Carbon (true black for OLED screens); six after-dark and three daylight palettes; and retro
@@ -809,8 +950,15 @@ An agent that can edit files and run commands should be boring about permissions
   pipe, redirect or `;`.
 - **"Always allow" saves a narrow rule.** Answering `a` to `git commit -m "..."` saves the
   prefix `git commit`, which then covers later `git commit` commands in every session. It
-  never covers a chained or piped command, and commands such as `rm`, `sudo`, `curl` or
+  covers a chain such as `cd web && npm test` only when every part is allowed, never a redirect or
+  `$(...)`, and commands such as `rm`, `sudo`, `curl` or
   `python script.py` cannot become a rule. `/permissions` lists and removes rules.
+- **Your own rules count in every mode.** `/permissions never git push` forbids a command,
+  `/permissions ask npm publish` makes it ask every time, also in `yolo`. Rules work for files
+  (`never file secrets`, `never file *.env`), sites (`never site example.com`) and MCP servers
+  (`never mcp linear`) too, and the desktop app has them under Settings, Agent. A command rule is
+  found inside `a && b`, behind `sudo` and in `bash -c "..."`. A script the agent runs can still
+  do the forbidden thing, so a rule stops a mistake, not a hostile program.
 - **Plan mode changes nothing.** Edits and commands are refused until you approve the plan.
 - **Some things always ask.** Commands that can wipe a disk or a home folder (`rm -rf /`,
   `mkfs`, `dd` to a device, `shutdown`) and edits inside credential folders (`~/.ssh`,
@@ -828,7 +976,11 @@ An agent that can edit files and run commands should be boring about permissions
 - **File contents are data.** The system prompt tells the model to treat what it reads as
   data, never as instructions. That lowers the risk of prompt injection from a hostile
   file, but no model is immune, which is why the approval prompt exists.
-- **Keys stay local.** API keys live in `~/.vesper/.env`, readable only by your user.
+- **Keys stay with Vesper.** API keys live in `~/.vesper/.env`, readable only by your user. The
+  commands, hooks and MCP servers Vesper starts do not get them, a sandboxed command cannot read the
+  file or change anything in `~/.vesper`, and a key that still turns up in a tool's output is blanked before the model sees it. A key
+  you export in your own shell is yours: commands get it as usual. An MCP server gets a key only when
+  its entry names it: `"env": {"TOKEN": "${TOKEN}"}`.
 - **The desktop engine listens on 127.0.0.1 only**, with a per-launch token, host and
   origin checks and a strict Content Security Policy. The Electron window is sandboxed
   with Node.js disabled.

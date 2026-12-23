@@ -183,7 +183,7 @@
 ### 3. 网络请求与隐私说明
 
 - 应用不含任何统计埋点或广告 SDK，不收集、不上传个人身份信息。
-- 体检期间会向以下外部端点发起必要只读请求：`api.github.com` / `github.com`（连通性与 Star 数检查）、Apple 公开探针域名（`ls.apple.com`、`guzzoni.apple.com`、`gs-loc.apple.com`、`apple-relay.*`、`mask-api.icloud.com`、`updates.cdn-apple.com`）、`cp4.cloudflare.com`（仅本地 DNS 解析检测 Fake-IP）、`chatgpt.com/cdn-cgi/trace`，以及 `my.ippure.com`（不可达时自动降级 `ipinfo.io`）用于评估出口纯净度。
+- 体检与自动更新期间会向以下外部端点发起必要只读请求：`api.github.com` / `github.com`（连通性、Star 数及 GitHub Releases 版本检查与更新包下载，下载包强制校验官方 SHA-256 与代码签名；仅当你主动配置自备 `https://` 加速镜像前缀时才会经镜像拉取更新包，仍强制按 GitHub 官方 SHA-256 校验）、Apple 公开探针域名（`ls.apple.com`、`guzzoni.apple.com`、`gs-loc.apple.com`、`apple-relay.*`、`mask-api.icloud.com`、`updates.cdn-apple.com`）、`cp4.cloudflare.com`（仅本地 DNS 解析检测 Fake-IP）、`chatgpt.com/cdn-cgi/trace`，以及 `my.ippure.com`（不可达时自动降级 `ipinfo.io`）用于评估出口纯净度。
 - 仅当你主动配置并启用 **「Siri 使用任何模型（千问桥接）」** 时，本地守护进程与配置弹窗才会向你自行填写的模型 API 端点（如 OpenAI / Anthropic / Gemini / xAI / DeepSeek 或自定义地址）发起模型拉取、连通测试与对话转发请求，并通过系统 DNS 或公共 DNS（`223.5.5.5` / `119.29.29.29` / `1.1.1.1`）绕过 `/etc/hosts` 透传官方千问 `+86` OAuth 登录（选择「免手机号一键本地授权」时零数据发往阿里）；API Key 仅以 `0600` 权限保存在本机，绝不写入脱敏报告或日志。
 - 完整公网 IP 仅在内存中完成分流比对后即刻脱敏为 `a.b.*.*` 并丢弃，界面展示、脱敏报告与 AI 提示词均不包含完整真实 IP、经纬度坐标、密码、API Key 或订阅链接（出口为 `CN` 或非代理本地家宽直连时进一步隐藏 ASN、运营商与城市信息）。
 - 使用「交给 AI 全搞定」时，脱敏指令会写入本机仅当前用户可读文件 `~/Library/Caches/MacOverseas/ai-handoff-latest.md`（权限 `0600`）；若主动点击网页版 AI（如 ChatGPT / Claude / Grok / Perplexity），脱敏指令会经由 URL 参数传给对应网页。

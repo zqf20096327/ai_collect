@@ -24,7 +24,7 @@
 
 ---
 
-**JANG** is an open quantization toolkit, file format family, and reference runtime collection for running frontier dense, MoE, Vision-Language (VLM), Omni (vision + audio), and speculative-decoding (MTP / DFlash / DSpark) models on Apple Silicon via MLX and Metal.
+**JANG** is an open quantization toolkit, file format family, and reference runtime collection for running frontier dense, MoE, Vision-Language (VLM), Omni (vision + audio), and speculative-decoding (MTP / DFlash / DSpark) models on Apple Silicon (MLX / Metal) and NVIDIA CUDA GPUs.
 
 Weights stay quantized in unified GPU memory with **per-tensor / per-unit mixed precision** (from sub-2-bit trellis and Hadamard codebooks up to 8-bit / MXFP8 / NVFP4 control planes), loaded directly via zero-copy page-aligned `safetensors` mmap.
 
@@ -38,12 +38,12 @@ JANG spans a family of MLX-native formats sharing one aligned `safetensors` bund
 
 | Format | Target | How It Works | Bundle Naming |
 |--------|--------|--------------|---------------|
-| **JANG v2 Affine** | Dense, MoE, VLM, Omni | Per-tensor mixed-precision MLX affine (`2–8` bit, per-tensor `group_size`, `bfloat16`/`float16` scales) with AWQ, imatrix, and GPTQ calibration | `<Model>-JANG_1L` … `JANG_8M` |
+| **JANG v2 Affine** | Dense, MoE, VLM, Omni | Per-tensor mixed-precision affine (`2–8` bit, per-tensor `group_size`, `bfloat16`/`float16` scales) with MSE-Clip+LS, crest-guarded SmoothQuant + `up->down` / `v->o` folding, and dual-activation mismatch-corrected GPTQ | `<Model>-JANG_1L` … `JANG_8M` |
 | **JANG Hadamard / Ternary** | Ultra-low-bit dense & MoE | Hadamard-rotated affine (`jang_hadamard`), 1-bit affine storage (`jang_affine_storage`), and 2-bit packed ternary (`PTQ1_0`) | `<Model>-JANG_2S` / `JANG_1.5` |
 | **JANGTQ (TurboQuant)** | MoE, MLA, VLM | Rotation + Lloyd-Max codebook + QJL residual quantization with pre-stacked `SwitchGLU` experts and `mxtq_bits` (flat or per-role dict) | `<Model>-JANGTQ` / `JANGTQ_2L` |
-| **JANGH (`tq2_*`)** | Sub-4-bit MoE & dense | Walsh-Hadamard-32 rotation + Gaussian Lloyd-Max codebook + per-row `fp16` scales + Hessian GPTQ (`tq2_packed`, `tq2_scales`) | `<Model>-JANGH2` / `JANGH3` / `JANGH4` |
-| **JANGT** | 2–3 bit MoE experts | Viterbi trellis-coded (`K=2, V=2, L=12/16`) routed experts with sensitivity-driven per-layer bit allocation | `<Model>-JANGT2` / `JANGT3` |
-| **JANGHT** | Frontier MoE (100B–1T+) | **Mixed JANGT trellis + JANGH Hadamard-codebook** (and optional MXFP8/NVFP4) per-layer / per-unit expert allocation under an exact byte budget | `<Model>-JANGHT2.5`, `JANGHT2.7`, … |
+| **JANGH (`tq2_*`)** | Sub-4-bit MoE & dense | Walsh-Hadamard-32 rotation + odd-cubic codebook (`2/3/4/6/8` bit) + per-row `fp16` scales + act-order mismatch-GPTQ / ALS with variance-preserving unit-gain (`tq2_packed`, `tq2_scales`) | `<Model>-JANGH2` / `JANGH3` / `JANGH4` |
+| **JANGT** | Sub-2 to 4-bit MoE experts | Overlapping lookahead Schur-weighted Viterbi trellis (`L=12, V=2`, 11 rates `1.00..4.00 bpw` in `0.25` steps), `H128` min-crest signs, and closed-form LS per-column scale refit (`jt_cs`) | `<Model>-JANGT1.5` / `JANGT2` / `JANGT3` |
+| **JANGHT** | Frontier MoE (30B–1T+) | **Mixed JANGT trellis + JANGH Hadamard-codebook + bit-exact MXFP8/MXFP4-INT8** all-component convex-hull knapsack allocation under an exact byte budget | `<Model>-JANGHT1.5`, `JANGHT2.3`, `JANGHT2.7`, … |
 | **Codebook VQ** | Vector-quantized MoE | Lookup-table codebook experts with dedicated Metal matvec/MoE kernels | `<Model>-VQ` |
 | **Image (mflux)** | Diffusion / DiT models | Mixed-precision quantization for Qwen-Image-2.1, Qwen-Image-2.1-Turbo, Ideogram-4, and FLUX-3 Klein | `jang_tools.mflux_image` |
 
@@ -62,12 +62,15 @@ jangq/
 │   │   ├── calibrate.py         # Activation / Hessian / imatrix calibration
 │   │   ├── awq*.py              # AWQ salient-channel scaling & norm folding
 │   │   ├── turboquant/          # JANGTQ (TurboQuant) codebooks, rotation, QJL, KV cache & Metal kernels
-│   │   ├── jangh/               # JANGH (tq2_*) encoder, GPTQ, Metal kernels, GLM-5.3 & Naive-N0.5 pipelines
-│   │   ├── jangt/               # JANGT trellis & JANGHT mixed-expert encoder, Viterbi core, allocator, kernels
+│   │   ├── pipeline/            # Unified multi-family JANG/JANGH/JANGHT/FP4-INT8/CUDA planner, mismatch-GPTQ, scale recovery, builder
+│   │   ├── smoothquant.py       # INT8-NAX crest-guarded SmoothQuant norm, up->down, and GQA v->o folding
+│   │   ├── qwen4_exp/           # Qwen4 MoE & Flash-Next JANG / JANGH / JANGHT converter, PLE isolation & MTP guard
+│   │   ├── dsv41/               # DeepSeek-V4.1 Engram aux exporter, DSpark converter & MLA/DSA helpers
+│   │   ├── jangh/               # JANGH (tq2_*) encoder, GPTQ, Metal kernels & unit-gain rescalers
+│   │   ├── jangt/               # JANGT fractional-rate (1.00..4.00 bpw) trellis, CUDA/MPS lookahead Viterbi + LS jt_cs, Metal kernels
 │   │   ├── mflux_image/         # Image model quantization (Qwen-Image-2.1, Turbo, Ideogram-4, FLUX-3)
 │   │   ├── dflash/              # DFlash / DFlash2 speculative drafter quantization & runtime helpers
-│   │   ├── pipelines/           # 20 model-family JANG/JANGH/JANGT/JANGHT/DSpark/DFlash/MTP/VL pipelines
-│   │   ├── format/              # Aligned safetensors writer, JANG v2 spec & metadata contracts
+│   │   ├── format/              # 16 KiB APFS/dtype-aligned safetensors writer, JANG v2 spec & metadata contracts
 │   │   ├── mtp_head_guard.py    # Measured-truth MTP proposal-head validator & stamper
 │   │   └── capabilities.py      # Authoritative model-family capability & parser registry
 │   └── tests/                   # Unit & contract test suite
@@ -133,31 +136,34 @@ jang convert /path/to/source-model --profile JANG_2L --imatrix calib.safetensors
 jang info /path/to/output-JANG_4M
 ```
 
-### Run a JANGH / JANGT / JANGHT Pipeline
-
-Calibrated sub-4-bit Hadamard-codebook (**JANGH**) and mixed trellis + Hadamard (**JANGHT**) pipelines follow a layer-streamed capture → per-unit error curves → budget-optimal allocation → GPTQ/Viterbi encode → aligned bundle assembly flow:
+### Run the Unified JANG / JANGH / JANGHT Pipeline (All Model Families, Apple Silicon & NVIDIA CUDA)
 
 ```bash
-# Disable TF32 during Hessian calibration and evaluation
-export MLX_ENABLE_TF32=0
+# List all 15 metadata-driven model families (or inspect any checkpoint's resolved contract)
+jang families
+jang families --model /path/to/checkpoint
 
-# 1. Verify JANGH kernel & SwitchGLU contracts
-python -m jang_tools.jangh.tests.test_jangtq2
-python -m jang_tools.jangh.tests.test_switch
+# Zero-RAM header-based planning across all components under exact bpw or GiB budget
+jang plan /path/to/Qwen4-35B-A3B --target-bpw 2.3
+jang plan /path/to/DeepSeek-V4.1-Flash --target-bpw 1.5 --v2-fractional --cuda-tp 2
 
-# 2. Example JANGH pipeline (see jang-tools/jang_tools/jangh/README.md)
-python -m jang_tools.jangh.glm53.stream_capture --help
-python -m jang_tools.jangh.glm53.calib_tq --help
-python -m jang_tools.jangh.glm53.plan --help
-python -m jang_tools.jangh.glm53.convert_tq --help
+# Stream-convert to 16 KiB-aligned JANGHT (mixed JANGT + JANGH + MXFP8 + DSpark/PLE/MTP/VL)
+jang janght /path/to/Qwen4-35B-A3B --target-bpw 2.3 -o /path/to/Qwen4-35B-A3B-JANGHT2.3
 
-# 3. Example JANGT / JANGHT mixed trellis + Hadamard pipeline (see jang-tools/jang_tools/jangt/README.md)
-python -m jang_tools.jangt.curves_jt --help
-python -m jang_tools.jangt.allocate --help
-python -m jang_tools.jangt.moe_encode --help
+# Stream-convert to JANGH (H32 odd-cubic + unit-gain) or JANG Affine (MSE-Clip+LS / Mismatch-GPTQ + Mac INT8 NAX prefill opt)
+jang jangh /path/to/Muse-Glimmer-1.5-30B --bits 2 -o /path/to/Muse-Glimmer-1.5-30B-JANGH2
+jang affine /path/to/Muse-Glimmer-1.5-30B --target-bpw 4.5 \
+  --smoothquant-stats stats.safetensors \
+  -o /path/to/Muse-Glimmer-1.5-30B-JANG4.5
+
+# Audit any bundle for Apple Silicon Mac INT8 NAX prefill readiness (Stage-1 crest, tile alignment, INT8 vs FP32 L2 parity)
+jang audit-int8 /path/to/Muse-Glimmer-1.5-30B-JANG4.5
+
+# Rewrite any existing bundle to strict 16 KiB APFS + dtype page alignment
+jang align /path/to/bundle
 ```
 
-See [`jang-tools/jang_tools/pipelines/README.md`](jang-tools/jang_tools/pipelines/README.md) for all 20 model-family quantization, calibration, DSpark, DFlash, MTP, and VL pipelines.
+See [`docs/QUANTIZATION-GUIDE.md`](docs/QUANTIZATION-GUIDE.md) for the complete calibration, sub-2-bpw JANGHT, JANGH, JANG Affine, Engram, DSpark, DFlash-2, MTP, and NVIDIA CUDA TP playbook.
 
 ### Run Inference / Inspect a Bundle
 
@@ -204,9 +210,9 @@ If you are an agent or developer automating model calibration, quantization, or 
   - General 3–8 bit mixed precision → `jang calibrate` + `jang convert` (`jang_tools/convert.py`, `allocate.py`)
   - Ultra-low-bit dense (Hadamard affine / 2-bit ternary `PTQ1_0`) → `jang_tools/convert_bonsai2_jang_affine.py`, `jang_tools/ternary_packed.py`
   - Sub-4-bit Hadamard codebook (**JANGH**, `tq2_*`) → `jang_tools/jangh/` (+ `jangh_gptq_chunked.py` for wide dense layers, `jangh/tools/rescale_bundle*.py` for low-bit unit-gain scale correction)
-  - Mixed trellis + Hadamard MoE (**JANGT / JANGHT**) → `jang_tools/jangt/` + model-family pipelines in `jang_tools/pipelines/`
+  - Mixed trellis + Hadamard MoE (**JANGT / JANGHT**) and universal multi-family planning/conversion → `jang plan` / `jang janght` / `jang jangh` / `jang affine` (`jang_tools/pipeline/`, `jang_tools/jangt/`, `jang_tools/qwen4_exp/janght.py`)
   - TurboQuant (**JANGTQ**) → `jang_tools/turboquant/` + `jang_tools/convert_*_jangtq.py` (preserve dual-form `mxtq_bits`: flat int and per-role dict)
-  - Speculative drafters → `jang_tools/mtp_head_guard.py` (MTP), `jang_tools/dflash/` & `pipelines/dflash2_drafter/` (DFlash/DFlash2), `dsv41/convert_dspark_jang.py` (DSpark)
+  - Speculative drafters → `jang_tools/mtp_head_guard.py` (MTP), `jang_tools/dflash/` (DFlash/DFlash2), `jang_tools/dsv41/convert_dspark_jang.py` & `jang_tools/pipeline/janght_builder.py` (DSpark JANGT + MXFP8)
   - Image models → `jang_tools/mflux_image/`
 - **Hard bundle invariants:**
   1. Never trust top-level uniform `config.json["quantization"]["bits"]` — infer and cross-check per-tensor bits directly from shard shapes: `bits = (weight_cols * 32) / (scales_cols * group_size)`. Hard-stop on config-vs-shard disagreement.
@@ -230,7 +236,7 @@ If you are an agent or developer automating model calibration, quantization, or 
 - [`examples/runtimes/README.md`](examples/runtimes/README.md) — Reference runtime modules extracted from vMLX
 - [`jang-tools/jang_tools/jangh/README.md`](jang-tools/jang_tools/jangh/README.md) — JANGH Hadamard-codebook pipeline guide
 - [`jang-tools/jang_tools/jangt/README.md`](jang-tools/jang_tools/jangt/README.md) — JANGT trellis & JANGHT mixed-expert pipeline guide
-- [`jang-tools/jang_tools/pipelines/README.md`](jang-tools/jang_tools/pipelines/README.md) — Model-family quantization, calibration, DSpark, DFlash, MTP, and VL pipelines
+- [`docs/QUANTIZATION-GUIDE.md`](docs/QUANTIZATION-GUIDE.md) — Unified multi-family JANG, JANGH, JANGT, JANGHT, DSpark, DFlash-2, MTP, Engram, VL, and CUDA quantization guide
 - [`jang-tools/jang_tools/mflux_image/README.md`](jang-tools/jang_tools/mflux_image/README.md) — Image model quantization scripts
 - [`docs/JANGPRESS.md`](docs/JANGPRESS.md) — JangPress cold-tier MoE `mmap` + `madvise` memory policy
 - [`docs/adoption/README.md`](docs/adoption/README.md) — App developer adoption kit & porting checklist

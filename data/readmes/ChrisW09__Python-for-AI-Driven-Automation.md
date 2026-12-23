@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-3da639.svg">
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg?logo=python&logoColor=white">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776ab.svg?logo=python&logoColor=white">
   <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-notebooks-f37726.svg?logo=jupyter&logoColor=white">
   <a href="#-open-any-notebook-in-colab"><img alt="Open in Colab" src="https://img.shields.io/badge/Open%20in-Colab-f9ab00.svg?logo=googlecolab&logoColor=white"></a>
   <img alt="Runs 100% offline" src="https://img.shields.io/badge/Runs-100%25%20offline-2ea44f.svg">
@@ -47,7 +47,7 @@
 - [Datasets](#-datasets)
 - [How each notebook works](#-how-each-notebook-works)
 - [LLM providers](#-llm-providers)
-- [Open any notebook in Colab](#-open-any-notebook-in-colab) — one-click links to all 122 notebooks
+- [Open any notebook in Colab](#-open-any-notebook-in-colab) — one-click links to all 134 notebooks
 - [Documentation site](#-documentation-site)
 - [About](#-about)
 - [Citation](#-citation)
@@ -57,7 +57,7 @@
 
 ## 🎓 Course slides
 
-These are the lecture decks for **AI-Driven Automation** (Bielefeld School of Business, HSBI, Winter Semester 2026/27). Each deck has a PDF and its LaTeX source. The source carries speaker notes on every content frame: uncomment `\def\WITHNOTES{}` at the top of the `.tex` to build the presenter version. → [`course_slides/`](./course_slides/)
+These are the lecture decks for **AI-Driven Automation** (Bielefeld School of Business, HSBI). Each deck has a PDF and its LaTeX source. The source carries speaker notes on every content frame: uncomment `\def\WITHNOTES{}` at the top of the `.tex` to build the presenter version. → [`course_slides/`](./course_slides/)
 
 <table>
 <tr>
@@ -86,7 +86,7 @@ From next-token prediction to tool-using agents: how LLMs work, using them well,
 
 - **End to end.** From `print("hello")` to a deployed, scheduled AI automation — no gaps assumed, no steps skipped.
 - **Runs anywhere.** One click into Google Colab, or `pip install` locally. Every notebook runs **100% offline** — no API key, no paid service required.
-- **Learn by doing.** **300+ exercises** — including a deliberate 🐞 debug-me in each lesson — every one shipping with a worked solution and the *reasoning* behind it.
+- **Learn by doing.** **300+ exercises** — including a deliberate 🐞 debug-me in most lessons — every one shipping with a worked solution and the *reasoning* behind it.
 - **Built for live teaching.** Every lesson is punctuated with short ✋ **Quick exercise** checkpoints (~2 min each) at natural section breaks, so a class can alternate ~20 minutes of instruction with a quick hands-on pause. **389 across the course**, each with a scaffolded starter and a collapsible solution — and every solution has been **executed in a fresh kernel to confirm it runs**.
 - **Modern, minimal code.** Charts in 1–3 lines (pandas `.plot()`, seaborn, sklearn's built-in plot helpers), pipelines over boilerplate — you learn the way practitioners actually write Python today.
 - **Visual where it counts.** Key ideas — train/test splits, k-fold cross-validation, grid search, RAG pipelines, MCP topology — come with clean diagrams embedded right in the notebooks.
@@ -96,14 +96,14 @@ From next-token prediction to tool-using agents: how LLMs work, using them well,
 
 ## ✨ What's new
 
-- **🎓 Course slides for Winter Semester 2026/27.** This adds two lecture decks with full speaker notes. *AI-Assisted Coding: From Idea to Working Prototype* covers VS Code, Copilot, and three POCs built with Streamlit, FastAPI, SQLite and XGBoost. *LLMs, RAG & Agentic AI* runs from next-token prediction to tool-using agents and ends with three LLM prototypes. → [Course slides](#-course-slides)
+- **🎓 Course slides.** This adds two lecture decks with full speaker notes. *AI-Assisted Coding: From Idea to Working Prototype* covers VS Code, Copilot, and three POCs built with Streamlit, FastAPI, SQLite and XGBoost. *LLMs, RAG & Agentic AI* runs from next-token prediction to tool-using agents and ends with three LLM prototypes. → [Course slides](#-course-slides)
 - **☕ A new module on Compound AI Evaluation.** *Which pipeline knob actually moved quality — and is the difference real?* Factorial designs over your system's factors, replication vs LLM noise, ANOVA attribution with effect sizes and interactions, cost/quality Pareto frontiers — built by hand, 100% offline, then expressed in a few lines of **[CAFE](https://github.com/fabian-lu/Cafe)** (Compound-AI Factorial Evaluation, [cafe-ai.de](https://cafe-ai.de)). → [Module 18](./18_compound_ai_evaluation/)
-- **🔥 A new PyTorch module — deep learning as full lessons.** Tensors → autograd → the five-step training loop (NB 20); the training craft — the two-curve overfitting diagnostic, dropout & weight decay, early stopping, LR schedules, save/load, a live four-bug clinic (NB 21); then embeddings for categorical data, an honest bake-off vs gradient boosting, a sklearn-style wrapper and TorchScript serving (NB 22) — all on the course's own churn data, 100% offline (Colab ships PyTorch preinstalled). The Module 5 appendix mini-track (A1–A3) stays as the condensed reference tour. → [Module 6](./06_pytorch/)
+- **🔥 A new PyTorch module — deep learning as full lessons.** Tensors → autograd → the five-step training loop (NB 20); the training craft — the two-curve overfitting diagnostic, dropout & weight decay, early stopping, LR schedules, save/load, a live four-bug clinic (NB 21); then embeddings for categorical data, an honest bake-off vs gradient boosting, a sklearn-style wrapper and model export for serving (NB 22) — all on the course's own churn data, 100% offline (Colab ships PyTorch preinstalled). The Module 5 appendix mini-track (A1–A3) stays as the condensed reference tour. → [Module 6](./06_pytorch/)
 - **🕸️ A new Web Scraping module.** BeautifulSoup fundamentals (`robots.txt`, politeness, pagination), managed scraping with **Firecrawl**, and the **OpenAlex** open scholarly API — the "check for an open API before you scrape" discipline, all runnable 100% offline. → [Module 4](./04_webscraping/)
 - **🛠️ Hands-on labs for shipping.** [CI/CD & Deployment](./14_cicd/) (Docker, GitHub Actions, DNS/HTTPS — *simulated in pure Python*, no Docker required) and [Django](./17_django/) (a real ORM/views/forms/auth app booted inside a notebook) now ship runnable lab notebooks alongside their mini-books.
 - **📦 A new Containers & Docker module.** What a container actually *is*: images &amp; layers, the overlay filesystem, namespaces &amp; cgroups, and Dockerfile patterns for Python/data-science/GPU workloads — a first-principles mini-book plus a 100% offline lab that rebuilds image layers, the build cache, and OverlayFS in pure Python. The fundamentals deep-dive behind Module 14. → [Module 19](./19_containers_docker/)
 - **🏎️ The fast track now spans the whole course.** 22 trimmed notebooks (~26.5 h): the 14 core essentials plus **8 breadth extensions** mirroring the applied modules — forecasting, model evaluation, industry applications, NLP, deployment, a capstone, and web scraping. → [`fast_track/`](./fast_track/)
-- **🧪 Module quizzes.** Seventeen short multiple-choice quizzes — one per content module — to check what actually stuck. → [`quizzes/`](./quizzes/)
+- **🧪 Module quizzes.** Seventeen short multiple-choice quizzes — one for nearly every module — to check what actually stuck. → [`quizzes/`](./quizzes/)
 - **✋ Interactive in-lesson checkpoints, built for live teaching.** Every lesson embeds short ~2-minute *Quick exercise* checkpoints at natural section breaks — **389 across the course** — each with a scaffolded starter and a collapsible solution, **executed in a fresh kernel to confirm it runs**. The lecture → try → reveal rhythm turns any lesson into an interactive class with zero prep. → [How each notebook works](#-how-each-notebook-works)
 - **🔌 100% offline, end to end.** Every notebook — including the LLM, RAG, agent, and scraping lessons — runs with no API key via a built-in `MockLLM` and offline stand-ins for the heavy libraries.
 
@@ -142,13 +142,13 @@ Every notebook is listed with its own Colab link in [Open any notebook in Colab]
 ### ⌥ Local Jupyter
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv             # Windows: py -m venv .venv
 source .venv/bin/activate         # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter lab
 ```
 
-Tested with **Python 3.10+**. Module 0 includes an environment-check cell. The heavier optional libraries (PyTorch for Module 6 and the ML appendices, Prophet, FAISS, LangChain, …) stay commented-out at the bottom of `requirements.txt` — every notebook that uses one still runs offline via a built-in stand-in or a graceful skip, so install them only to see the real library at work. (Colab ships PyTorch preinstalled, so Module 6 needs no install there at all.)
+Needs **Python 3.11 or newer** (last full run on 3.11). Module 0 includes an environment-check cell. The heavier optional libraries (PyTorch for Module 6 and the ML appendices, Prophet, FAISS, LangChain, …) stay commented-out at the bottom of `requirements.txt` — every notebook that uses one still runs offline via a built-in stand-in or a graceful skip, so install them only to see the real library at work. (Colab ships PyTorch preinstalled, so Module 6 needs no install there at all.)
 
 ---
 
@@ -158,7 +158,7 @@ Tested with **Python 3.10+**. Module 0 includes an environment-check cell. The h
 |---|---|---|
 | **Scope** | All 19 content modules + 29 optional appendices | The essentials, condensed |
 | **Notebooks** | 53 lessons + 7 labs (+ 29 appendices) | 23 (onboarding + 22 lessons) |
-| **Time** | ~125 hours | ~26.5 hours |
+| **Time** | ~129 hours | ~26.5 hours |
 | **Best for** | Depth — every exercise, stretch problem &amp; capstone | A credible end-to-end pass in a few evenings |
 | **Start here** | [`00_master_onboarding.ipynb`](./00_onboarding/00_master_onboarding.ipynb) | [`fast_track/`](./fast_track/) |
 
@@ -193,7 +193,7 @@ New here? [`00c_see_it_work.ipynb`](./00_onboarding/00c_see_it_work.ipynb) is a 
 | [**18 · Optional: Compound AI Evaluation**](./18_compound_ai_evaluation/) | 53 + 1 lab | Which pipeline knob drives quality? Factorial designs, replication, ANOVA attribution &amp; Pareto frontiers with [CAFE](https://cafe-ai.de) — plus a hands-on lab running a factorial study on the capstone assistant |
 | [**19 · Optional: Containers &amp; Docker**](./19_containers_docker/) | 1 lab | What a container *is*: images &amp; layers, OverlayFS, namespaces &amp; cgroups, data-science Dockerfiles, volumes &amp; networking — a mini-book + offline lab; pairs with Module 14 and can be read before it |
 
-> **29 optional appendices** (classical → deep-learning → foundation-model forecasting, regression analysis, PyTorch, pricing &amp; elasticity, A/B testing, credit-risk scorecards, causal inference &amp; uplift, Module 7's business-function tour — HR, finance, sales, procurement — and its growth &amp; operations set — marketing mix, service operations, routing, insurance, product analytics, bandits — vector stores, RAG/agent frameworks) live beside their modules — all runnable offline. **Modules 11–12 are optional, reference-style tracks** (text analytics + deep tabular), and **Modules 17 (Django), 18 (Compound AI Evaluation) and 19 (Containers &amp; Docker)** are optional closers — all fully offline. **Module 6 (PyTorch)** is the full-lesson treatment of the Module 5 appendix mini-track (A1–A3). Every content module also ships a short **[5-question quiz](./quizzes/)** to check what stuck; short on time? The **[fast track](./fast_track/)** condenses the whole course into 22 notebooks (~26.5 h).
+> **29 optional appendices** (classical → deep-learning → foundation-model forecasting, regression analysis, PyTorch, pricing &amp; elasticity, A/B testing, credit-risk scorecards, causal inference &amp; uplift, Module 7's business-function tour — HR, finance, sales, procurement — and its growth &amp; operations set — marketing mix, service operations, routing, insurance, product analytics, bandits — vector stores, RAG/agent frameworks) live beside their modules — all runnable offline. **Modules 11–12 are optional, reference-style tracks** (text analytics + deep tabular), and **Modules 17 (Django), 18 (Compound AI Evaluation) and 19 (Containers &amp; Docker)** are optional closers — all fully offline. **Module 6 (PyTorch)** is the full-lesson treatment of the Module 5 appendix mini-track (A1–A3). Nearly every module also ships a short **[5-question quiz](./quizzes/)** to check what stuck; short on time? The **[fast track](./fast_track/)** condenses the whole course into 22 notebooks (~26.5 h).
 
 ---
 
@@ -217,7 +217,7 @@ New here? [`00c_see_it_work.ipynb`](./00_onboarding/00c_see_it_work.ipynb) is a 
 | `scripts/` | Helpers — validate/execute every checkpoint (`test_checkpoints.py`), run every notebook end-to-end, regenerate the hero banner, check NB-number references and relative links |
 | `docs/` | Course-design notes (pedagogical review, module-descriptor coverage) |
 | `docs_site/` | Sphinx documentation site — every module guide + the mini-book chapters as a browsable website; see [Documentation site](#-documentation-site) |
-| `llm_providers.py` | Unified interface to OpenAI / Anthropic / Google / Ollama (+ offline `MockLLM`) |
+| `llm_providers.py` | Unified interface to OpenAI, Anthropic, Google, Mistral, OpenRouter, Ollama, LM Studio (+ offline `MockLLM`) |
 | `tests/` | Offline unit tests for `llm_providers.py` — `python -m pytest tests/` |
 | `previous_versions/` | The legacy flat 19-notebook layout, archived |
 
@@ -231,14 +231,13 @@ The course is **offline-first and reproducible**: almost every dataset is **synt
 
 ### Bundled sample files
 
-Small enough to fit on one screen and travel with the repo (see [`data/README.md`](./data/README.md)). The first four are disk copies of data the notebooks build inline; the last two are small **real** datasets bundled for the optional *try it on real data* sections.
+Small enough to fit on one screen and travel with the repo (see [`data/README.md`](./data/README.md)). The first three are disk copies of data the notebooks build inline; the last two are small **real** datasets bundled for the optional *try it on real data* sections.
 
 | File | Rows | What it is | Used by |
 |---|---|---|---|
 | `data/api_log.csv` | 50 | LLM API request log — `model`, `segment`, `quarter`, `tokens_in/out`, `latency_ms` | NB 7 — Pandas fundamentals |
 | `data/support_ops.csv` | 60 | Support-ops metrics by channel & month — tickets, automation rate, latency, satisfaction, cost | disk copy of the data NB 47 (Capstone A) builds inline |
 | `data/customer_feedback.csv` | 15 | Labelled feedback — `text`, `sentiment`, `topic` | sample mirroring the inline data in NB 17 & NB 28 |
-| `forecast.csv` | 28 | 7-day weather forecast for 4 cities, saved from the Open-Meteo API (lives at the repo root) | written by NB 12 — APIs & HTTP |
 | `data/penguins.csv` | 344 | **Real** — Palmer Penguins: 3 species' bill/flipper/mass measurements, with real missing values · CC0 | NB 9 — Visualization |
 | `data/bike_sharing_daily.csv` | 731 | **Real** — UCI Bike Sharing: daily rentals 2011–12 with weather & calendar features · CC BY 4.0 | NB 26 — Demand forecasting |
 
@@ -271,7 +270,7 @@ All generated inline (no downloads), grouped by the business problem they illust
 - **scikit-learn toy sets** — Iris & Wine (NB 17) and Breast Cancer (NB 18), used briefly to anchor the classic ML examples before switching to the synthetic SaaS data.
 - **Live public APIs** *(no key required)* — Open-Meteo (weather — the running example) and JSONPlaceholder (a fake REST API) in NB 12; **Firecrawl** web scraping into a RAG-ready dataset in the I/O appendix.
 - **Pretrained models** *(models, not datasets — fetched on first use when online, each with an offline fallback)* — sentence-transformers embeddings and small Hugging Face transformers in the embeddings/NLP lessons.
-- **`MockLLM`** — not a dataset, but the deterministic offline model that *produces* the text/JSON for 16 of the AI notebooks; swap one line in [`llm_providers.py`](./llm_providers.py) to call OpenAI / Anthropic / Google / Ollama instead.
+- **`MockLLM`** — not a dataset, but the deterministic offline model that *produces* the text/JSON for 16 of the AI notebooks; swap one line in [`llm_providers.py`](./llm_providers.py) to call a real model instead (OpenAI, Anthropic, Google, Mistral, OpenRouter, Ollama, LM Studio).
 
 ### Going further — real datasets to drop in
 
@@ -286,10 +285,10 @@ If you want to take a lesson onto real data, these fit the course's themes and m
 | **RAG Mini-Wikipedia** | `load_dataset("rag-datasets/rag-mini-wikipedia")` · corpus + Q/A | M8–M9 RAG (29, 35, 36) | CC BY 3.0 |
 | **Twitter Financial News Sentiment** | `load_dataset("zeroshot/twitter-financial-news-sentiment")` | M11 sentiment (43) | MIT |
 | **Adult / Census Income** | `sklearn.datasets.fetch_openml("adult", version=2)` | M16 governance & fairness (52), M12 (44) | public |
-| **Online Retail II** | [UCI #352](https://archive.ics.uci.edu/dataset/352/online+retail) · ~1M rows | M2 pandas-at-scale, M3 SQL (13), M7 RFM/CLV (25) | CC BY 4.0 |
+| **Online Retail II** | [UCI #502](https://archive.ics.uci.edu/dataset/502/online+retail+ii) · ~1M rows | M2 pandas-at-scale, M3 SQL (13), M7 RFM/CLV (25) | CC BY 4.0 |
 | **Credit Card Fraud** (ULB) | [Kaggle `mlg-ulb/creditcardfraud`](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) · 0.17% fraud | M7 fraud (24) | DbCL v1.0 |
 
-> **Key-free public APIs** for Module 3 (NB 12), beyond Open-Meteo: **REST Countries**, **Frankfurter** (FX rates), **USGS earthquakes** (GeoJSON), and **Hacker News** — each returns a different JSON shape to practise on.
+> **Key-free public APIs** for Module 3 (NB 12), beyond Open-Meteo: **Frankfurter** (FX rates), **USGS earthquakes** (GeoJSON), and **Hacker News** — each returns a different JSON shape to practise on.
 
 ---
 
@@ -311,7 +310,7 @@ Each checkpoint is a self-contained three-cell block:
 2. **`# ✍️ Your turn`** — a scaffolded starter cell to fill in.
 3. **✅ Solution** — a collapsible answer with a one-line explanation.
 
-There are **389 of these across the course** (3–4 per core lesson, 3 per fast-track lesson, 4 per CI/CD &amp; Django lab, per web-scraping and PyTorch lesson, and in the compound-AI-evaluation lesson), and every code solution has been **executed in a fresh Jupyter kernel to verify it actually runs** (the few file-content solutions — `__init__.py`, pytest, `pyproject.toml` — are validated by inspection). Run the structure-and-syntax check yourself with `python scripts/test_checkpoints.py`, or the full kernel test with `python scripts/test_checkpoints.py --exec`. They run 100% offline like everything else — no API key or network needed. Self-paced learners solve each one as they reach it; instructors use them as the built-in "pause and try" beats of a class. In the conceptual Business-AI lessons (43–46) the middle cell is a short written reflection/decision task instead of code.
+There are **389 of these across the course** (3–5 per core lesson, 3 per fast-track lesson, 4 per CI/CD &amp; Django lab, per web-scraping and PyTorch lesson, and in the compound-AI-evaluation lesson), and every code solution has been **executed in a fresh Jupyter kernel to verify it actually runs** (the few file-content solutions — `__init__.py`, pytest, `pyproject.toml` — are validated by inspection). Run the structure-and-syntax check yourself with `python scripts/test_checkpoints.py`, or the full kernel test with `python scripts/test_checkpoints.py --exec`. They run 100% offline like everything else — no API key or network needed. Self-paced learners solve each one as they reach it; instructors use them as the built-in "pause and try" beats of a class. In the conceptual Business-AI lessons (49–52) the middle cell is a short written reflection/decision task instead of code.
 
 > 🧑‍🏫 **Teaching live?** Lecture for ~20 minutes, then jump to the next ✋ checkpoint and give the room ~2 minutes to try it before you reveal the solution. With 3–4 per lesson, a 90-minute class gets several natural interactive breaks — no prep required.
 
@@ -324,14 +323,20 @@ Two more conventions you'll see throughout:
 
 ## 🔌 LLM providers
 
-Notebooks 27–32 and 42 run **entirely offline** with the built-in `MockLLM`. For real intelligence, swap one line — the unified interface in [`llm_providers.py`](./llm_providers.py) supports four providers:
+Notebooks 27–32 and 48 run **entirely offline**. NB 28, 29, 31, 32 and 48 use a built-in `MockLLM`; for a real model, swap one line as shown in the guide below. (NB 27 calls no model, and the agent in NB 30 needs the provider's own tool API.) The unified interface in [`llm_providers.py`](./llm_providers.py) supports these providers:
 
 | Provider | Class | When to use |
 |---|---|---|
-| 🟢 OpenAI | `OpenAILLM(model="gpt-5.4-mini")` | Reliable default |
-| 🟠 Anthropic | `AnthropicLLM(model="claude-haiku-4-5")` | Long context, careful tone |
-| 🔵 Google | `GoogleLLM(model="gemini-2.5-flash")` | Cheap at scale |
+| 🟢 OpenAI | `OpenAILLM(model="gpt-6-luna")` | Reliable default |
+| 🟠 Anthropic | `AnthropicLLM(model="claude-haiku-5-5")` | Long context, careful tone |
+| 🔵 Google | `GoogleLLM(model="gemini-3.5-flash-lite")` | Free tier to start with |
 | 🟣 Ollama | `OllamaLLM(model="llama3.2:3b")` | Local — no internet, key, or cost |
+| ⚪ Mistral | `get_llm("mistral")` | European provider |
+| ⚪ OpenRouter | `get_llm("openrouter", model="openai/gpt-oss-120b")` | Hundreds of models with one key |
+| ⚪ LM Studio | `get_llm("lmstudio", model="...")` | Local, with a graphical interface |
+| ⚪ Any other server | `get_llm("compatible")` | Your own or your university's server (`LLM_BASE_URL`) |
+
+**Every provider offers several models.** `show_models()` prints a selection; for Ollama, for example, `llama3.2:3b`, `ministral-3:3b`, `qwen3.5:4b`, `ministral-3:8b`, `qwen3.5:9b` and `gpt-oss:20b`. Pass the one you want as `model=`.
 
 Set the matching `*_API_KEY` env var for hosted providers (never inline). See [`08_ai_engineering/A1_llm_providers_guide.ipynb`](./08_ai_engineering/A1_llm_providers_guide.ipynb) for setup and cost notes. **Never commit API keys.**
 
@@ -392,7 +397,7 @@ Every notebook below runs in [Google Colab](https://colab.research.google.com/) 
 
 
 <details>
-<summary><b>3 · Real-world I/O</b> &nbsp;·&nbsp; 3 notebooks</summary>
+<summary><b>3 · Real-world I/O</b> &nbsp;·&nbsp; 4 notebooks</summary>
 
 | Notebook | Open |
 |---|---|
@@ -446,7 +451,7 @@ Every notebook below runs in [Google Colab](https://colab.research.google.com/) 
 
 
 <details>
-<summary><b>7 · Industry Applications</b> &nbsp;·&nbsp; 7 notebooks</summary>
+<summary><b>7 · Industry Applications</b> &nbsp;·&nbsp; 18 notebooks</summary>
 
 | Notebook | Open |
 |---|---|

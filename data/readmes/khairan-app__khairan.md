@@ -4,6 +4,15 @@
 
 *English · [Français](README.fr.md)*
 
+<!-- until-2.0.0: the 2.0.0 release PR removes this block (RELEASING.md) -->
+> **Khairan 2.0.0 is not published yet.** This page describes it; the latest release is still
+> **Sténo 1.2.1**. The [install command](#installation) below installs that one: the app is called
+> Sténo (`Steno.app` on a Mac) and its command is `steno`, so run `steno doctor` where this page says
+> `khairan doctor`. It has no `.dmg`, and on a Mac it is not notarized: the installer signs it on
+> your computer. Read the
+> [README of Sténo 1.2.1](https://github.com/khairan-app/khairan/blob/v1.2.1/README.md).
+<!-- /until-2.0.0 -->
+
 **Your notes and your meetings in one place, on your own computer.**
 
 Khairan keeps your notes, transcribes your meetings and writes sourced summaries of them;
@@ -51,6 +60,10 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   (menu bar, island, shortcut, voice). It can be turned off, and a confidential meeting does not
   show it. Stopped by mistake? "Resume listening", in that window or on the meeting's page, goes
   on with the same meeting, for 15 minutes after the stop and as long as no other one started.
+  When the call a meeting started from ends, Khairan says so once, if the call does not come
+  back within 30 seconds: a notification and the Live screen (and the island) say that the call
+  has ended and that listening goes on, with a "Stop listening" button. Nothing stops by itself.
+  While listening is paused, the message is hidden. Settings → Audio turns this notice off.
 - **Live transcription** on your computer, with your voice ("Me", microphone) kept apart from
   the others' (audio of the call app). Pause, mute the mic in Khairan, delete a sentence, filter
   out sentences hallucinated from noise. Your vocabulary fixes the spelling of service, team and
@@ -66,8 +79,10 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   interface language by default): no more French/English mix from the live pass.
 - **Speakers**: identified at the end of the meeting ("Speaker 1, 2…"), and renamable.
 - **A meeting page that is one document**: your notes, the summary, the extracts and the requests
-  follow one another on a single page, and the transcript opens in a side panel (beside the page,
-  or over it when narrow) from a note's time or from a summary source, at the right sentence.
+  follow one another on a single page (once the meeting has a summary, it comes first, with your
+  notes folded right below), and the transcript opens in a side panel (beside the page,
+  or over it when narrow) from a note's time or from a summary source, at the right sentence. Past
+  two screens, a row of links to its parts stays at the top and shows where you are.
 - **Speaking time** (transcript panel): each speaker's share and the total, worked out on your
   computer from the sentences' times. Until the speakers are told apart at the end of the meeting:
   you against the others. Asides, echoes and silences do not count; when two people talk at once,
@@ -81,10 +96,18 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **Edit the summary by hand** (Summary section, « Modify »): your text is saved as a new version, and the
   agent's versions stay in the history; « Restore this version » makes an earlier one current again, as
   a copy. Exports, the copy for chat and mail, `.khairan` files and `khairan mcp` read the edited text.
-  « Regenerate » asks before it replaces your edits. The decisions and actions tables do not change with
-  an edit yet.
+  « Regenerate » asks before it replaces your edits. Editing this text does not change the decisions and
+  actions tables: they are corrected on their own, see below.
+- **Correct an action or a decision** where it is shown (pencil): an action's text, owner and due date,
+  a decision's text, on the Summary tab, in « Decisions & actions », on a project and on a person.
+  An action that was never agreed can be removed, and brought back from the message that follows. What
+  you correct stays when the summary is written again, and a removed action does not come back. No AI
+  is called, so it works on a confidential meeting; exports, `.khairan` files and `khairan mcp` show
+  the corrected version.
+- **Tick an action off** on the home screen, « Decisions & actions », a project or a person: a message
+  says so, and its « Undo » puts the action back where it was.
 - **Import a recording**: an audio or video file (WAV, MP3, M4A/AAC, MP4/MOV, OGG/Opus, FLAC…)
-  becomes a meeting: "Import a recording…" in the Meetings window, or drop the file on it, or
+  becomes a meeting: "Import" → "An audio or video recording…" in the Meetings window, or drop the file on it, or
   `khairan import <file>`. Title, date, project, confidentiality and context are asked first;
   transcription runs on your computer in the project's language (otherwise the settings'), with
   speakers told apart, and can be cancelled. Not while a meeting is being listened to: import
@@ -94,7 +117,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   the package does not install it). On macOS, FLAC in Ogg and WebM/Matroska are not supported.
 - **Import a transcript** made by another tool: WebVTT (`.vtt`), SubRip (`.srt`), text (`.txt`,
   one `Name: sentence` per line, times optional) or Markdown (`.md`, kept as the meeting's notes; a
-  « Transcript » section in it is read as the transcript). "Import a transcript…" in the Meetings
+  « Transcript » section in it is read as the transcript). "Import" → "A transcript…" in the Meetings
   window, or drop the file on it, or `khairan import <file>`. Speakers keep their names, `Me` is you;
   the meeting has no audio. A Markdown file whose front matter gives an `id` is imported only once.
   No summary is written until you ask.
@@ -102,7 +125,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   transcript files (sub-folders included), such as the Markdown files Granola export tools write,
   or the CSV file Granola sends from Settings → Profile → "Generate CSV" (title, date, attendees,
   your notes and Granola's summary as the meeting's notes, the transcript when the export has it).
-  The folder icon in the Meetings window lists what was found and lets you pick, or drop the
+  "Import" → "A folder of transcripts or a Granola export…" in the Meetings window lists what was found and lets you pick, or drop the
   `.csv` on the window, or `khairan import <folder or export.csv>`. Notes already imported are
   recognised by their Granola id and skipped. Khairan does not read Granola's own files (encrypted) and
   does not connect to its service: only what you exported, on your computer.
@@ -111,7 +134,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   transcript to hear it: play/pause, ±5 s, speed. One compact track (your mic and the call mixed,
   about 11 MB per hour), asides cut out, kept on this computer only: never in an export, a
   `.khairan` file, the MCP server or a summary, and never for a confidential meeting. "Delete the
-  audio" on the meeting's page; it also goes with the meeting and with the transcript retention.
+  audio" on the meeting's page; it also goes with the meeting (once that one leaves the trash) and
+  with the transcript retention.
   Sentences received in a merged `.khairan` file have no audio. Tell the participants the meeting
   is recorded.
 - **Voice commands**: "*Hey Khairan, search Datadog errors on ms-booking since yesterday*",
@@ -123,8 +147,9 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   notes. Asides never appear in it.
 - **Notepad during the meeting**: type notes on the Live screen while Khairan listens (or in the
   island on macOS). Each line is placed on the transcript's timeline and saved as you type;
-  "Mark this moment" (⌘⇧M on the Live screen, ⌃⌥M anywhere) adds a line without typing. The
-  summary follows your headings and lists, gives your notes more weight and quotes the passage
+  "Mark this moment" (⌘⇧M on the Live screen, ⌃⌥M anywhere) adds a line without typing; on the
+  Live screen the cursor goes to it, so what you type next is its label (unless you are typing in
+  another field). The summary follows your headings and lists, gives your notes more weight and quotes the passage
   each one relates to under "My notes". Notes typed during an aside stay out of it. They are
   in the Markdown and PDF exports, `.khairan` files (with the transcript) and search.
 - **Local AI for summaries and note rewrites** (optional, supported in 1.0; the measurements are in
@@ -134,7 +159,9 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   part. Settings → AI agent → Local AI lists
   a catalogue of models (fast, balanced, best quality) with their download size, the memory
   they need, their languages and license, and which ones this computer can run with an
-  estimated time per meeting; download the one you want (nothing is downloaded at install
+  estimated time per meeting. The model recommended for this computer comes first: one
+  Khairan has tested, when this computer can run it, since a measured model is better advice than an
+  untried one. A model not tested yet is marked as such; download the one you want (nothing is downloaded at install
   time), delete it any time. It only writes summaries and rewrites notes: as the default agent, questions,
   correlation, action checks, project status and meeting preparation are greyed out (choose an
   AI agent for "Searches" and "Notes" to keep them). It runs after the meeting, at a lower
@@ -181,7 +208,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   ticket…), and you confirm or dismiss it. Khairan never closes an action by itself.
   On request, the agent also writes a project status (where it stands, points of attention,
   next steps), kept up to date after each new summary and forgotten when one of its meetings is
-  made confidential, deleted or moved (until the next summary). That meeting's open actions and
+  made confidential, deleted (moved to the trash included) or moved (until the next summary). That meeting's open actions and
   decisions are no longer sent either; what the saved summaries of other meetings already say stays
   in them unless you regenerate them, and a due date it gave to another meeting's action stays too. The agent may also suggest an update of the base
   context, which only applies if you accept it. When a meeting takes a decision that replaces an
@@ -209,6 +236,9 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   other installed agents (this time only), and Settings → AI agent → "Backup agent when the quota
   is used up" (off by default) hands such jobs to the agent you pick. Never for a confidential
   meeting or project, and always under the same read-only policy.
+- **AI agent missing**: when the agent chosen for summaries is not installed, the transcript is
+  kept and the meeting page offers Settings → AI agent, your other installed agents for this
+  summary, or the local AI. Nothing is sent to another agent without your click.
 - **Exports**: formatted copy for Teams/Slack/email, Markdown, PDF, `.txt` transcript,
   `.srt` / `.vtt` subtitles, and a `.khairan` file for another Khairan user (below).
 - **Extracts**: keep just the important moment of a meeting. In the transcript, "Choose a
@@ -225,8 +255,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   passage as a short audio file (`.m4a` on macOS, `.ogg` on Linux), only when you ask and where
   you choose: asides are never in it, and it is never put in the `.khairan` file. An extract points
   at its sentences rather than copying them: a retranscribed sentence
-  or a renamed speaker shows in it. Deleting a meeting or making it confidential deletes its
-  extracts, and a confidential meeting has none. Nothing is sent anywhere: you pass the text or
+  or a renamed speaker shows in it. Deleting a meeting hides its extracts with it until it leaves the trash; making it
+  confidential deletes them, and a confidential meeting has none. Nothing is sent anywhere: you pass the text or
   the file on yourself.
 - **Chapters and suggested extracts**: the summary also splits the meeting into topics, with no
   extra AI call (same agent, same policy). The transcript then shows a short table of contents and
@@ -248,7 +278,7 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   asked, the transcript without asides). Optionally, "Protect with a password" encrypts the file
   (8 characters at least; it cannot be recovered: give it to the recipient another way than the
   file). The recipient double-clicks it (macOS and Linux, also
-  while Khairan is running) or uses Meetings → "Open a Khairan file…" (and types the password of a
+  while Khairan is running) or uses Meetings → "Import" → "A Khairan file…" (and types the password of a
   protected file): a window shows what it holds
   (title, date, sender's name as they typed it, counts, transcript or not) and offers a new meeting
   (project, confidential or not) or "Merge with an existing meeting": your meeting at the same time
@@ -276,24 +306,35 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   meetings are not merged one by one into existing meetings (only a meeting file is). Command line:
   `khairan export-project <id> [--transcript] [--password-file <file>] [--out <dir>]`, and `khairan
   import` for both kinds of file.
+- **Put several meetings in a project at once**: check them in the Meetings list, then "Project…",
+  or use "Add meetings…" on a project page to search those without a project by title or date. A
+  confidential project is confirmed first, with the number of meetings it makes confidential.
+  Summaries already written are not redone: the message says so.
 - **Select several meetings or projects to share or delete them at once**: a checkbox on each row
   of the Meetings and Projects lists, "Select all" for the rows shown (after search and filters),
   Escape to clear. "Share…" saves one `.khairan` file per meeting (or per project, with its
   meetings), all in one `.zip`: you choose once whether the transcripts go in, and may set one
   password for all the files; confidential, planned or live meetings and confidential projects are
   left out and named before the archive is written. The recipient opens the `.zip` with Meetings →
-  "Open a Khairan file…": one window lists every meeting or project it holds (those already there
+  "Import" → "A Khairan file…": one window lists every meeting or project it holds (those already there
   marked) and imports the new ones in one click, the meetings into one project of their choice or
   none, each project into a new one or the one it went to before. Merging stays a one-file action.
   Double-clicking a `.zip` opens your system's archive tool; each `.khairan` file it holds also opens
   on its own. "Delete…": one confirmation says how many will be deleted and names, with the
   reason, those left out: a meeting being listened to or still to come; for projects, the same
-  choice as for one (keep their meetings, without a project, or delete them too: you then type how
-  many meetings will be deleted, as you type a project's name to delete it with its meetings), and
-  a project with a meeting being listened to is left out when its meetings would be deleted. Same
-  from the command line: `khairan export-selection --meetings <id>… | --projects <id>… --out <dir>
+  choice as for one (keep their meetings, without a project, or delete them too), and a project
+  with a meeting being listened to is left out when its meetings would be deleted. Meetings go to
+  the trash (below); projects, with their context and documents, are deleted for good. Same
+  from the command line (`meetings delete` deletes for good): `khairan export-selection --meetings <id>… | --projects <id>… --out <dir>
   [--transcript] [--password-file <file>]`, `khairan import <file>.zip`, `khairan meetings delete <id>…
   [--yes]`.
+- **A deleted meeting stays 30 days in the trash**: from its page, a right-click, a selection,
+  "Recent" or with its project, with no question for a single one but an "Undo" in the message
+  (a summary being written is dropped, and "Undo" asks for it again). "Trash" at the bottom of
+  Meetings lists them with the day they were deleted and the days left: "Restore" (without its
+  project if that one was deleted), "Delete permanently" and "Empty trash", which erase the
+  transcript, the summary and the kept audio at once, for good. Nothing reads a meeting in the
+  trash; the retention chosen in Settings keeps applying to it.
 - **Tags**: give a meeting your own tags ("hiring", "to review"…) under its title, or add and
   remove one on every selected meeting with the tag button of the Meetings list's selection bar; tags already used are
   suggested while you type, and case does not make two tags. The Meetings list (Filters) and the
@@ -314,16 +355,20 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   read-only MCP server (`khairan mcp`) for your agents, which also exposes projects (status, open
   actions with their checks, standing decisions), your extracts and your notes outside meetings
   (`list_notes`, `get_note`, with their folder), and filters every tool by project and notes by
-  folder.
+  folder. Your past questions to the AI and their answers are listed on the Search page while
+  its field is empty (latest first, by project), also from "See all" in the menu bar panel.
 - **Today**: Khairan opens on "Today" (first in the sidebar, then Notes, Meetings, Projects,
   Decisions & actions, Live and Settings, ⌘1 to ⌘7). It lists the day's meetings, notes and calendar
-  events in time order, with a "now" line, a field to write a note straight away, the open actions
-  and the recent notes. "New note" (⌘N) sits at the top of the sidebar, and "Recent" there mixes the
+  events in time order, with a "now" line, a field to write a note straight away, five open actions
+  (overdue first, marked as such) and the recent notes. "New note" (⌘N) sits at the top of the sidebar, and "Recent" there mixes the
   latest notes and meetings. What you type in the note field stays there as a draft, on this
   computer only, even when the window closes or Khairan restarts, until Enter turns it into a note;
   Escape clears it, and the toast's "Restore the draft" brings it back. A draft is not a note yet:
-  it has no "Confidential" switch. Nothing starts by itself: the screen never listens, calls the AI or
-  asks for the calendar permission. Collapsing the sidebar (⌘\, Ctrl+\ on Linux and Windows, or
+  it has no "Confidential" switch. While there is no note and no meeting yet, a card says where to
+  start (write a note, listen to a meeting, import one, show your calendar), until you hide it; the
+  open actions and the recent notes only appear once they hold something. Nothing starts by itself:
+  the screen never listens or calls the AI, and asks for the calendar permission only if you click
+  that card's button. Collapsing the sidebar (⌘\, Ctrl+\ on Linux and Windows, or
   the button) leaves a narrow icon rail (search, new note, the sections, listening) instead of
   hiding it.
 - **Notes outside meetings**: the "Notes" section (second in the sidebar, after "Today") keeps what
@@ -333,8 +378,8 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   above it too; Shift-Tab brings it back), ⌘↵ (Ctrl+Enter) to tick or untick the task of the
   current line, and a `/` menu (not in code; its divider leaves a blank line under a line of text,
   which would otherwise become a heading), your own tags (the same list as meetings), an optional project and a "Confidential" switch. A note in a confidential project is
-  confidential, and stays so if the project is deleted, moved or made public. Search, the tag filter
-  and project pages find them, and "Export as Markdown" saves one as a file. Retention never deletes
+  confidential, and stays so if the project is deleted, moved or made public. Search, ⌘K (by title
+  or text), the tag filter and project pages find them, and "Export as Markdown" saves one as a file. Retention never deletes
   notes; "Delete everything" does. Your agent reads the non-confidential ones through `khairan mcp`
   (`list_notes`, `get_note`). Saving a note only redoes what changed, and the `[[` menu never reads
   note texts; the `@` menu reads the people of your meetings once, then again only after something
@@ -457,6 +502,12 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   ⇧-click selects a range, ⌘A / Ctrl+A every note shown in the list, Esc clears; the "Select
   notes" button in the list shows a checkbox on each row. A bar then moves them all to the Trash
   (after a confirmation that says how many) or into a folder or project ("Move…"), in one go.
+  **Right-click** a note to open, select, rename, pin, duplicate, move, attach to a planned meeting or
+  delete it, without opening it first. On one of several selected notes, it acts on the whole
+  selection. On a folder of the tree or the title of a meeting's extract, it opens the same menu as
+  its `⋯` button. **Meetings** (rename, change project, tags, confidentiality, delete) and **projects**
+  (rename, archive, export, delete) have theirs in their lists, with the same rule for a selection,
+  and so do the "Recent" items of the sidebar.
 - **Khairan in your agent**: a skill and the MCP server installed in one click in Claude Code,
   Codex… ("*rewrite yesterday's summary as a client email*", "*what are my open actions?*",
   "*where does project Cygne stand?*", "*stick to project Cygne*").
@@ -537,8 +588,13 @@ No Rust, Node or Xcode needed:
 curl -fsSL https://khairan.app/install -o install.sh && sh install.sh
 ```
 
-`https://khairan.app/install` redirects to the `install.sh` attached to the latest release
-(<https://github.com/khairan-app/khairan/releases/latest/download/install.sh>, which you can use directly).
+If `khairan.app` is refused (some company web filters block it), get the same script from GitHub:
+
+```bash
+curl -fsSL https://github.com/khairan-app/khairan/releases/latest/download/install.sh -o install.sh && sh install.sh
+```
+
+`https://khairan.app/install` redirects to that file, the `install.sh` attached to the latest release.
 It is [`scripts/install.sh`](scripts/install.sh) as in the release's signed tag, listed in its
 signed `SHA256SUMS`: read it before running it if you like. A given version:
 `sh install.sh 2.0.0`.
@@ -562,6 +618,11 @@ Khairan.app), Khairan's **Today** screen offers to move it to the Trash: **Move 
 Trash** (on your click only, recoverable from the Trash, its login item removed too), **Later**
 (asks again at the next launch) or **Don't ask again**. While Sténo is open it is never moved
 nor quit: quit it first, then click **Check again**.
+
+<!-- until-2.0.0: the 2.0.0 release PR removes this block (RELEASING.md) -->
+> **The `.dmg` comes with 2.0.0.** Sténo 1.2.1, the latest release for now, has none: use the
+> install script above.
+<!-- /until-2.0.0 -->
 
 **macOS, manual install — `.dmg`**: download **`Khairan-X.Y.Z-macos-arm64.dmg`** from the
 [latest release](https://github.com/khairan-app/khairan/releases/latest) (signed with Apple
@@ -610,6 +671,7 @@ and says how to install any that are missing.
 
 | Message | Fix |
 |---|---|
+| `curl: (22) … 403` for `khairan.app` | a web filter refuses the site: `curl -fsSL https://github.com/khairan-app/khairan/releases/latest/download/install.sh -o install.sh && sh install.sh` |
 | `ssh-keygen is needed` | `sudo apt install openssh-client`, then run again |
 | `predates signed releases` | a version released before signed checksums: install a recent one, or `brew install gh` / `sudo apt install gh` |
 | `verification failed` | nothing was installed; try again later, report it if it persists |
@@ -638,8 +700,10 @@ choose "Allow", not "Always Allow" (see `SECURITY.md`). To install it elsewhere:
 
 On first launch, the assistant walks you through: macOS permissions (microphone, system audio,
 optional accessibility) or, on Linux, a sound and shortcut check; choosing and testing the
-agent; readable repositories; connectors; wake word and voice test. Command-line equivalent:
-`khairan init`. Diagnostics at any time: `khairan doctor`.
+agent (that step also asks your name, optional); readable repositories; connectors; wake word and voice test. Command-line equivalent:
+`khairan init`. Diagnostics at any time: `khairan doctor`. Without any agent installed, the
+agent step offers to install one, to write the summaries with the local AI (a model downloaded
+only if you ask), or to continue without AI.
 
 ### Linux (Debian, Ubuntu)
 
@@ -703,8 +767,8 @@ Linux specifics:
   `make install` again, at low priority (`nice`, and the idle disk class on Linux) so that a
   meeting starting during the build is not slowed down;
 - if you installed the prebuilt release, it downloads the new one, verifies its signature
-  and installs it. On a Mac the app is signed again with your local
-  identity; on Linux, `pkexec` asks for your password.
+  and installs it. On a Mac the app keeps its Apple Developer ID signature and notarization, so
+  its permissions too; on Linux, `pkexec` asks for your password.
 
 Installation can be automatic (outside meetings). By hand: `git pull && make install`,
 `sh install.sh`, or `khairan update --install`.
@@ -713,8 +777,8 @@ Installation can be automatic (outside meetings). By hand: `git pull && make ins
 updated (local changes, another branch, a missing build tool), Settings → Updates offers to
 install the prebuilt version instead, after you confirm (`khairan update --install --prebuilt`
 from the command line). You can also run the install command above at any time. Later updates
-then use the prebuilt release. Your meetings and settings are kept; on a Mac the app keeps the
-same signing identity, so its permissions too. On Linux, the install script removes the old
+then use the prebuilt release. Your meetings and settings are kept; on a Mac the signature changes
+from your local certificate to Apple's Developer ID, so macOS may ask for the permissions again. On Linux, the install script removes the old
 build from `~/.local` (`lib/khairan`, `bin/khairan`, `bin/steno`, `bin/khairan-app`, the desktop entry), so the
 menu does not show Khairan twice.
 
@@ -768,6 +832,10 @@ in the log (`RUST_LOG=debug`) and every other environment variable Khairan reads
 | Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick request · ⌃⌥M mark this moment in the notes · ⌃⌥D dictate a note (hold) · ⌃⌥J new note (Linux: Ctrl+Alt+…, or `khairan-app --toggle / --start / --stop / --aside / --note / --mark / --dictate / --new-note` bound in the desktop settings). Each one is set in Settings › Audio & transcription with a key recorder (Edit, then press the keys): one or two modifiers (⌃ ⌥ ⇧ ⌘) and one other key, or the same modifier pressed twice (`Alt+Alt`, `Shift+Shift`, `Fn+Fn` on macOS), nothing else; two shortcuts cannot share a value. A double press is watched by the audio helper, which only sees that a key is down (never which letters you type), and only while a double press is set: on macOS it needs the Accessibility permission, on Linux it works on X11 sessions only (not Wayland, even with XWayland), and on Windows it needs no permission but a lone Alt tap still opens the focused app's menu bar and a lone Windows tap opens Start. A shortcut that cannot be registered (taken by another app, no longer valid) is reported once by a notification and no longer shown in the menu. You can also dictate straight into an open note with the "Dictate here" button; closing the note before the text arrives still adds it at the end of the note, a transcription can be cancelled while it runs, and starting a meeting during a dictation ends the dictation first (its words become a note, never part of the meeting) |
 | CLI | `khairan ask "what did we decide about the export?"` · `khairan export <id> [--format txt|srt|vtt]` · `khairan export <id> --format khairan [--transcript] [--password-file <file>] [--out <dir>]` · `khairan export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `khairan import <file>.khairan [--project <id>] [--confidential] [--update] [--password-file <file>]` · `khairan import <file>.khairan --merge-into <meeting id>` · `khairan export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `khairan import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `khairan import <recording or transcript> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `khairan import <folder or Granola export.csv> [--project <id or name>] [--confidential]` · `khairan meetings delete <id>… [--yes]` · `khairan doctor` · `khairan mcp` · `khairan mcp call <tool>` · `khairan listen status | start [--title <title>] [--project <id or name>] | stop` · `khairan skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
+**Help**: Settings → Help (also in ⌘K) links to this documentation, lists the keyboard shortcuts,
+checks the installation (what `khairan doctor` checks) and opens the bug form in your browser with
+only the version and the platform filled in.
+
 `khairan ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
 request cancelled, timed out), 3 when the request is refused by design (confidential meeting or
 project, local AI only, publishing outside), so `khairan ask "…" > answer.md && …` stops there.
@@ -806,7 +874,8 @@ The interface language and the consent message are shared when the file has them
   The only audio kept longer is the one you asked to keep to play a meeting back (off by default,
   per meeting): one compact file per meeting in the `audio/` folder next to the database (mode
   600), without the asides, never for a confidential meeting (marking a meeting confidential
-  deletes it), deleted with the meeting, by the transcript retention or with "Delete the audio".
+  deletes it), deleted with the meeting (when it is permanently deleted; up to 30 days in the
+  trash before that), by the transcript retention or with "Delete the audio".
   It is in no export, `.khairan` file, MCP tool or prompt ([`docs/decisions.md`](docs/decisions.md), D-004).
 - **Notes outside meetings** (the "Notes" section) are stored on your computer like meetings.
   A confidential note never leaves it: no AI call, and `khairan mcp` answers "note not found"
@@ -823,22 +892,23 @@ The interface language and the consent message are shared when the file has them
   no account. Every file and folder Khairan keeps, and the ones you can add to customise it:
   [`docs/files.md`](docs/files.md).
 - **Delete everything** (Settings → Privacy) erases meetings, notes outside meetings, projects, saved repositories and
-  connectors, backups and logs, and rewrites the database so no deleted text is left in it.
+  connectors, the trash, backups and logs, and rewrites the database so no deleted text is left in it.
   Settings are kept; Claude Code and Codex sessions are cleaned, not the history of other agent
   CLIs (exact scope in [`SECURITY.md`](SECURITY.md)).
 - **Backups** (full copies of the database, mode 600) sit in the `backups/` folder next to it:
   one per day of use, kept 7 days at most (less with a shorter transcript retention), and the
-  last two taken before a database update. When you delete a meeting, permanently delete a note
-  (or empty the trash, or after a trashed note's 30-day delay), or when the retention deletes
+  last two taken before a database update. When you permanently delete a meeting or a note
+  (from its trash, by emptying it, or after its 30 days there), or when the retention deletes
   transcripts, Khairan replaces them all within a minute (at the next start if Khairan was closed
-  first) with a fresh copy that no longer holds them. While a deleted note waits in the 30-day
-  Trash, it remains in the database and backups so it can be restored, and is hidden from lists,
-  search, exports and MCP. Likewise, a passage erased from a note stays in its history for 90 days at
+  first) with a fresh copy that no longer holds them. While a deleted meeting or note waits in
+  its 30-day trash, it remains in the database and backups (a meeting's kept audio on disk too) so
+  it can be restored, and is hidden from lists, search, exports and MCP. To erase at once, use
+  "Delete permanently" or "Empty trash". Likewise, a passage erased from a note stays in its history for 90 days at
   most, unless you delete that history.
   A backup that fails (full disk…) never stops the retention or the deletion of old audio, but
   until one is written again the older backups keep what you deleted; you get a notification
   (once a day) and `khairan doctor` shows the cause.
-- **Deleting a meeting** also removes the sessions Claude Code and Codex kept of it in their own
+- **Permanently deleting a meeting** also removes the sessions Claude Code and Codex kept of it in their own
   history (`~/.claude/projects/`, `~/.codex/sessions/`); the other agents' history is not cleaned
   (see `SECURITY.md`).
 - **Only text is sent, and only to the AI agent you chose**: when you ask, at the end of the
@@ -978,14 +1048,16 @@ protocol, the database schema): [`docs/contracts.md`, Compatibility](docs/contra
 
 ## FAQ
 
-**Why does the installer sign the app on my Mac?** Khairan has no Apple developer account, so the
-app is not notarized and macOS would block a downloaded copy. The installer first checks the
-package (its SHA-256 must be in the release's `SHA256SUMS`, signed with the release key once the
-maintainer checked the package's GitHub artifact attestation), then signs it on your Mac with a
-certificate created once in your keychain ("Khairan Local Signing"), so macOS keeps the
-microphone and system audio permissions across updates (if that certificate cannot be used, it
-signs ad hoc and macOS asks for the permissions again after each update). See [Installation](#installation) and
-[`SECURITY.md`](SECURITY.md).
+**Is the app signed and notarized by Apple?** The published app is, from 2.0.0: it is signed with
+an Apple Developer ID and notarized, and the install script keeps that signature. The script also
+checks the package before installing it (its SHA-256 must be in the release's `SHA256SUMS`, signed
+with the release key once the maintainer checked the package's GitHub artifact attestation).
+
+An app you build from source (`make install`) is not notarized: it is signed on your Mac with a
+certificate created once in your keychain ("Khairan Local Signing"), so macOS keeps the microphone
+and system audio permissions from one build to the next (if that certificate cannot be used, it is
+signed ad hoc and macOS asks for the permissions again after each install). See
+[Installation](#installation) and [`SECURITY.md`](SECURITY.md#signing).
 
 **Does it join the call as a bot?** No. It listens to your computer: your microphone and the
 call app's audio. Nobody in the call sees it, which is why Khairan offers a message to tell the

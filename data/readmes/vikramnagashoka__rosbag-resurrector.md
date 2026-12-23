@@ -1,5 +1,7 @@
 # RosBag Resurrector
 
+<!-- mcp-name: io.github.vikramnagashoka/rosbag-resurrector -->
+
 **Stop letting your rosbag data rot. Analyze it.**
 
 <h3 align="center">Semantic search — describe the moment, find the frames</h3>
@@ -92,6 +94,87 @@ make -C packaging ubuntu   # on Linux; needs sudo gem install fpm
 ```
 
 The DMG lands in `dist/macos/`, the `.deb` in `dist/ubuntu/`.
+
+## Use with your agent
+
+Resurrector gives a coding agent (Claude Code, Codex, Cursor, VS Code Copilot) tools that read your bags directly: summaries, health checks, field statistics, event search, time-aligned tables, camera frames and ML exports. Every result is bounded in size, so the agent can work on a bag far bigger than its context.
+
+Pick one, in your project folder:
+
+```bash
+# MCP server + five skills, for the hosts this folder shows signs of (or --for claude,codex,cursor,vscode)
+resurrector agent install
+```
+
+```text
+# Claude Code plugin, typed into Claude Code (MCP server + skills; needs uv)
+/plugin marketplace add vikramnagashoka/rosbag-resurrector
+/plugin install resurrector@rosbag-resurrector
+```
+
+```bash
+# Skills only, for any host that reads Agent Skills (they call the resurrector command)
+npx skills add vikramnagashoka/rosbag-resurrector
+```
+
+Then restart the agent (Claude Code: approve the `resurrector` server when it asks; Codex: trust the project first; Cursor and VS Code: reload the window) and ask it something like "check the health of run_042.mcap". The dashboard's Help page has the same commands per host, with copy buttons.
+
+| Tool | What it returns |
+|---|---|
+| `find_bags` | Bags under a folder: duration, start time, size, topic count |
+| `bag_summary` | One bag's topics (type, count, rate, decodable), duration, start and end, size |
+| `health_check` | Score 0-100 and the problems: dropped messages, gaps, rate drops, out-of-order times |
+| `topic_stats` | Per-field count, min, max, mean, std and nulls for one topic, plus its rate and gaps |
+| `read_series` | Fields of one topic over a time window, downsampled to `max_points` (default 500) |
+| `find_events` | Time intervals where a Polars condition on one topic holds |
+| `explain_window` | Which topics were active or silent in a window, and the health issues that overlap it |
+| `get_frame` | The camera frame nearest a time, saved as a JPEG (attached as an image over MCP) |
+| `sync_topics` | Two or more topics time-aligned into one Parquet file, with match rates and a preview |
+| `export` | Topics to Parquet, CSV, HDF5, NumPy, Zarr, LeRobot or RLDS |
+| `compare_bags` | Topics added or removed between two bags, and count, rate and duration changes |
+| `run_qc` | Pass or fail for one bag or a folder, optionally against a contract |
+| `load_definitions` | Loads a folder of `.msg` files so undecodable topics can be read |
+
+The five skills (`resurrector-triage`, `-dataset`, `-ci-gate`, `-custom-messages`, `-python`) tell the agent which tools to chain for incident triage, building a training set, gating CI on bag quality, custom message types, and writing bounded-memory Python against `BagFrame`.
+
+### What gets installed
+
+`resurrector agent install` writes, for each host:
+
+| Host | MCP server entry | Skills |
+|---|---|---|
+| Claude Code | `.mcp.json` | `.claude/skills/` |
+| Codex | `.codex/config.toml`, between `# >>> resurrector >>>` markers | `.agents/skills/` |
+| Cursor | `.cursor/mcp.json` | `.agents/skills/` |
+| VS Code Copilot | `.mcp.json` (shared with Claude Code) | `.github/skills/` |
+
+- The server entry runs this install's `resurrector mcp` by full path, because hosts started from the Dock or an editor often lack your shell's PATH. `--command uvx` writes a version-pinned `uvx` command instead.
+- The tools read bags under your home folder, the temp folder and the project folder. Add others with `resurrector agent install --allow /path/to/bags`, or `--allow /opt/ros` for message definitions installed with ROS (with `--user` if you installed with it).
+- Outputs (exports, synced tables, frames) go to `resurrector_out/` in the project; with `--user`, to `~/resurrector_out/` for every project. The Claude Code plugin uses the project's `resurrector_out/`. An entry with no `--out` (the MCP Registry's, or one written by hand) uses `resurrector_out/` in the folder the host starts the server in, or `~/.resurrector/out` when that folder is `/` or read-only. `resurrector tool` writes to `./resurrector_out` (or `--out`). `RESURRECTOR_OUT` overrides all of these.
+- Skills are copied with a `.resurrector-managed` marker. A skill you edited is never overwritten without `--force`.
+- `--user` installs for every project instead of this folder. `--print` shows every change and writes nothing. `resurrector agent status` lists what's installed and flags a version mismatch; `resurrector agent uninstall` removes only what install wrote.
+- The server entries (`.mcp.json`, `.codex/config.toml`, `.cursor/mcp.json`) and the installed skills hold absolute paths from your machine, so don't commit them; teammates run `agent install` themselves. Install lists the files it wrote; add them and `resurrector_out/` to `.gitignore`.
+
+Host notes:
+
+- **Codex** reads `.codex/config.toml` only in projects you trust; in an untrusted folder use `--user`. Its default tool timeout is 60 s, so `agent install` writes `tool_timeout_sec = 900` (raised for big bags found in the folder, or set with `--tool-timeout`) and `startup_timeout_sec = 30`. It also writes `default_tools_approval_mode = "approve"`, so every tool runs without asking, `export` included (it writes only under the output folder): a tool set to ask always fails under `codex exec`. To have `export` ask first in the Codex app, add this table to `.codex/config.toml`; reinstalls keep it:
+
+  ```toml
+  [mcp_servers.resurrector.tools.export]
+  approval_mode = "prompt"
+  ```
+- **Claude Code**: the startup timeout is `MCP_TIMEOUT` (ms, default 30000) and the tool timeout `MCP_TOOL_TIMEOUT`. The plugin starts the server with `uvx --from rosbag-resurrector==<version>`, so `uv` must be on the PATH Claude Code sees.
+- **VS Code Copilot** reads the server from `.mcp.json` at the workspace root (checked in VS Code 1.148). If it doesn't appear, update VS Code.
+- **Cursor** documents no MCP timeout settings.
+- `npx skills add` installs the skills only. They fall back to `resurrector tool NAME`, which prints the same JSON as the MCP tool, so `rosbag-resurrector` must be installed and on PATH.
+
+### Bounded output, and other rules the tools follow
+
+- **A tool's output is bounded by a configured size, not by bag, topic or export size.** Each result is at most 24 KB of JSON as sent (about 6k tokens; non-ASCII text counts as its `\u` escapes; `RESURRECTOR_AGENT_MAX_BYTES` changes it). Lists are capped (topics 200, issues 50, events 50, series 2000 points). A trimmed list says `truncated: true` with the total and the argument that gets the rest. Synced tables, exports and frames go to files; the result has the path and a five-row preview.
+- Times in arguments are seconds from the bag's first message. Every result names its bag, topic and time window.
+- A topic with no usable message definition doesn't fail silently: hosts that support MCP elicitation ask you to load `.msg` definitions, go on with health only, or stop. Other hosts get an `undecodable_topics` error with the same choices and the exact follow-up call.
+- Text from bags (frame ids, log messages, string fields) is cut to 200 characters and the server tells the agent it's data, not instructions. No tool sends anything off your machine.
+- `resurrector mcp` serves the tools over stdio (`--http` for streamable HTTP on 127.0.0.1). `resurrector tool NAME` runs one tool from a shell, and `info`, `health`, `list`, `quicklook`, `export`, `report` and `dataset list` take `--json -`. See [examples/27_agent_tools.py](https://github.com/vikramnagashoka/rosbag-resurrector/blob/main/examples/27_agent_tools.py) for the tools from Python and over MCP.
 
 ## First 10 minutes
 
@@ -233,7 +316,7 @@ Run `resurrector doctor` any time to see which extras are active.
 
 ## Try every feature in 30 seconds
 
-The repo ships with **25 standalone exploration scripts** under [examples/](https://github.com/vikramnagashoka/rosbag-resurrector/tree/main/examples) — one per major feature. They use a synthetic sample bag (auto-generated on first run) so you don't need your own data:
+The repo ships with **26 standalone exploration scripts** under [examples/](https://github.com/vikramnagashoka/rosbag-resurrector/tree/main/examples) — one per major feature. They use a synthetic sample bag (auto-generated on first run) so you don't need your own data:
 
 ```bash
 python examples/01_bag_frame_basics.py        # the pandas-like API
@@ -255,7 +338,7 @@ Each script:
 - Auto-skips with install instructions when an optional extra (CLIP, OpenCV, etc.) isn't installed
 - Has a one-line "what this is and why" header so you can decide whether to keep reading
 
-Full index in [examples/README.md](https://github.com/vikramnagashoka/rosbag-resurrector/blob/main/examples/README.md). Running them in sequence also serves as a smoke test. On a fresh install with no extras, all 25 exit 0: `04`, `05` and `07` print what to install and skip the parts that need `[vision-lite]`, `[lerobot]`, tensorflow (RLDS) or a CLIP backend, and `15_dashboard_walkthrough.py` keeps the dashboard running until you press Ctrl+C.
+Full index in [examples/README.md](https://github.com/vikramnagashoka/rosbag-resurrector/blob/main/examples/README.md). Running them in sequence also serves as a smoke test. On a fresh install with no extras, all 26 exit 0: `04`, `05` and `07` print what to install and skip the parts that need `[vision-lite]`, `[lerobot]`, tensorflow (RLDS) or a CLIP backend, and `15_dashboard_walkthrough.py` keeps the dashboard running until you press Ctrl+C.
 
 ## Features
 
@@ -440,7 +523,7 @@ synced = bf.sync(["/imu/data", "/joint_states"], method="interpolate")
 synced = bf.sync(["/imu/data", "/camera/rgb"], method="sample_and_hold")
 ```
 
-The anchor topic's columns keep their dtypes. Every other topic's integer and float columns come back as Float64, with NaN where a row has no match; booleans, strings and lists keep their dtype, null where unmatched (`interpolate` makes booleans Float64 too). Topics over 1 M messages go through the streaming sync engine; where it differs from the eager one (mostly `interpolate` at a topic's edges) is listed in the [`sync.py`](https://github.com/vikramnagashoka/rosbag-resurrector/blob/main/resurrector/core/sync.py) module docstring. For a sync too big to hold, `resurrector.core.sync.iter_synchronize` yields the same rows a chunk at a time.
+The anchor topic's columns keep their dtypes. Every other topic's integer and float columns come back as Float64, with NaN where a row has no match; booleans, strings and lists keep their dtype, null where unmatched (`interpolate` makes booleans Float64 too). Topics over 1 M messages go through the streaming sync engine; where it differs from the eager one (mostly `interpolate` at a topic's edges; also, a field that starts after a topic's first 50,000 messages comes last) is listed in the [`sync.py`](https://github.com/vikramnagashoka/rosbag-resurrector/blob/main/resurrector/core/sync.py) module docstring. For a sync too big to hold, `resurrector.core.sync.iter_synchronize` yields the same rows a chunk at a time.
 
 ### Reproducible Datasets
 
@@ -521,7 +604,7 @@ Every topic you name must be in the bag; an unknown one fails the export before 
 
 `--split train=0.8 --split val=0.2` (or `split={"train": 0.8, "val": 0.2}`) writes one folder per split. The default `--split-strategy time` gives each split a contiguous time window; `random` sends each row (each synced row with `--sync`) to a split at random, the same way every run, reading the bag once per split. Both stream and honor the format, sync and downsample settings; `random` can't write LeRobot, whose episodes are contiguous.
 
-Memory bounds vary by format — see [Performance contract](#performance-contract) for the precise rule. Exports to Parquet, HDF5, CSV, Zarr, and RLDS are chunk-streamed (memory bounded by `chunk_size`, independent of topic size), with or without `--sync`: the synced table (also used by the `rlds` / `training-tabular` / `multimodal` presets) is written a chunk at a time. As in `bf.sync()`, topics under 1 M messages go through the eager sync engine, which loads them first; bigger ones stream. NumPy `.npz` accumulates per-topic and is hard-capped at 1 M rows; for very large topics, prefer Parquet. LeRobot streams its input but holds one episode's frame grid (duration × fps × numeric fields) in memory, because LeRobot's own writer buffers an episode before saving it; camera frames are spilled to disk.
+Memory bounds vary by format — see [Performance contract](#performance-contract) for the precise rule. Exports to Parquet, HDF5, CSV, Zarr, and RLDS are chunk-streamed (memory bounded by a fixed chunk size, independent of topic size), with or without `--sync`: the synced table (also used by the `rlds` / `training-tabular` / `multimodal` presets) is written a chunk at a time. As in `bf.sync()`, topics under 1 M messages go through the eager sync engine, which loads them first; bigger ones stream. NumPy `.npz` accumulates per-topic and is hard-capped at 1 M rows; for very large topics, prefer Parquet. LeRobot streams its input but holds one episode's frame grid (duration × fps × numeric fields) in memory, because LeRobot's own writer buffers an episode before saving it; camera frames are spilled to disk.
 
 | Format | Best For | Streaming |
 |--------|----------|-----------|
@@ -535,7 +618,7 @@ Memory bounds vary by format — see [Performance contract](#performance-contrac
 
 HDF5, Zarr and NumPy have no missing value for integers or booleans, so those columns are written as float64 with NaN marking a missing value (booleans as 1.0 / 0.0); `timestamp_ns` stays int64. Integers beyond ±2^53 lose precision there (a warning says so); Parquet writes each column's dtype unchanged, nulls included.
 
-String columns are written as text: variable-length UTF-8 in HDF5 and Zarr, fixed-width unicode in `.npz` (every row as wide as the column's longest string; a warning names any column over 256 MB). A missing string is written as an empty string. When a topic's fields change partway through, say a driver that starts publishing JointState velocity later, HDF5, Zarr and `.npz` fill the rows where a field is missing, so every column lines up with `timestamp_ns`; CSV and Parquet take their columns from the first chunk, so a column that first appears later is left out of the file and the export fails with `ExportError` naming it (CLI: exit 1) once that file is written; later topics, splits and bags are not exported. Export to HDF5 or Zarr to keep such a column. RLDS keeps one feature type per column: a missing float is NaN, a missing string is empty, and a missing integer or boolean is left out of that step; a column first seen after the first chunk (or null until then) is absent from the earlier steps, so read it with `VarLenFeature` or a default value. Zarr 3.0.x and 3.1.0 print zarr's own warning that variable-length strings aren't in the Zarr v3 spec yet; later versions don't.
+String columns are written as text: variable-length UTF-8 in HDF5 and Zarr, fixed-width unicode in `.npz` (every row as wide as the column's longest string; a warning names any column over 256 MB). A missing string is written as an empty string. When a topic's fields change partway through, say a driver that starts publishing JointState velocity later, HDF5, Zarr and `.npz` fill the rows where a field is missing, so every column lines up with `timestamp_ns`; CSV and Parquet take their columns from each topic's first 50,000 messages (from the whole topic with `--sync` when every topic is under 1 M messages), so a column that first appears later is left out of the file and the export fails with `ExportError` naming it (CLI: exit 1) once that file is written; later topics, splits and bags are not exported. Export to HDF5 or Zarr to keep such a column. RLDS keeps one feature type per column: a missing float is NaN, a missing string is empty, and a missing integer or boolean is left out of that step; a column first seen after those messages (or null until then) is absent from the earlier steps, so read it with `VarLenFeature` or a default value. Zarr 3.0.x and 3.1.0 print zarr's own warning that variable-length strings aren't in the Zarr v3 spec yet; later versions don't.
 
 LeRobot needs `pip install 'rosbag-resurrector[lerobot]'` (Python 3.12+, LeRobot's own floor). Zarr and RLDS need `pip install 'rosbag-resurrector[all-exports]'`. RLDS writes TFRecords with tensorflow, which the extra installs only where tensorflow publishes stable wheels: Python 3.10-3.13 on Linux (x86_64, aarch64), Apple-silicon macOS, and Windows x64, and Python 3.10-3.12 on Intel macOS, where it installs tensorflow 2.16 (the last Intel-macOS release, which needs numpy below 2). Elsewhere (Python 3.14, for one) the extra installs Zarr only, and `resurrector doctor` says why RLDS is unavailable.
 
@@ -771,8 +854,9 @@ Every knob below has a sensible default. Override per-call when you need to — 
 
 | Knob | Default | Where it applies | When to change it |
 |---|---|---|---|
-| `chunk_size=` | `50_000` | `iter_chunks()`, `materialize_ipc_cache()`, `stream_bucketed_minmax()`, all chunk-streaming exporters | Lower for tighter RSS budgets on small machines; raise to reduce per-chunk overhead on fast NVMe |
-| `chunk_size=` | `10_000` | `iter_synchronize()` and `export(sync=True)`: rows per chunk of the synced table | The streaming sync engine holds a chunk of rows per topic plus one of output, so memory follows this. Lower it for many-topic or wide syncs |
+| `chunk_size=` | `50_000` | `iter_chunks()`, `materialize_ipc_cache()`, `stream_bucketed_minmax()` | Lower for tighter RSS budgets on small machines; raise to reduce per-chunk overhead on fast NVMe |
+| `chunk_size=` | `10_000` | `iter_synchronize()`: rows per chunk of the synced table | The streaming sync engine holds a chunk of rows per topic plus one of output, so memory follows this, plus up to 64 MB. Lower it for many-topic or wide syncs. It doesn't change the table's columns: that engine takes them from each topic's first 50,000 messages |
+| `late_columns=` | `"drop"` | `iter_synchronize()`, streaming engine: a field that first appears after a topic's first 50,000 messages | `"drop"` leaves it out with a warning, so every chunk has the same columns. `"add"` adds it to the later chunks |
 | `max_buffer_messages=` | `100_000` | `bf.sync(engine="streaming")` per-topic lookahead buffer | Raise if a genuine rate mismatch trips `SyncBufferExceededError`; lower to fail faster on misconfigured topics |
 | `max_lateness_ms=` | `0.0` | `bf.sync(out_of_order="reorder")` watermark window | Set > 0 to admit late samples within the window when reordering. Ignored unless `out_of_order="reorder"` |
 | `tolerance_ms=` | required arg | `bf.sync()` match window | Per-call — depends on your sensor rates |

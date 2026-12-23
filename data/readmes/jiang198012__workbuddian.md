@@ -18,7 +18,7 @@ project: Workbuddian
 domain: Obsidian 插件 / AI 聊天 / 本地 AI agent / Hermes Agent / CodeBuddy CLI / WorkBuddy
 audience: Obsidian 桌面端用户（Windows / macOS），中文为主
 runtime: Obsidian 1.7.2+；CodeBuddy CLI、WorkBuddy 桌面端或 Hermes Agent
-status: stable (2.7.3)
+status: stable (2.8.0)
 license: MIT
 -->
 
@@ -78,7 +78,7 @@ license: MIT
 | 后端 | 适合 | 账号与额度 | 需要 |
 | --- | --- | --- | --- |
 | 官方 CodeBuddy CLI（推荐） | 想用 CodeBuddy 的完整能力 | 你自己的 CodeBuddy 账号 | Node.js |
-| WorkBuddy 桌面端 | 已经在用 WorkBuddy，不想另装 CLI | 沿用桌面端登录的账号与额度 | 桌面端保持登录并运行 |
+| WorkBuddy 桌面端（国内版；国际版目前不可用，[见说明](#workbuddy-桌面端)） | 已经在用 WorkBuddy，不想另装 CLI | 沿用桌面端登录的账号与额度 | 桌面端保持登录并运行 |
 | Hermes Agent | 已在本机部署 Hermes Agent | Hermes 里配置的模型服务 | 本机 hermes CLI，或可访问的 Hermes gateway |
 
 在 **设置 → Workbuddian → 后端连接 → 后端** 里选择 CodeBuddy 或 Hermes。前两种都属于 CodeBuddy 后端，区别只在用哪个 CLI。切换后端后需要重载插件才生效：按 Cmd/Ctrl + R 重新加载 Obsidian，或在第三方插件里关闭再启用 Workbuddian。
@@ -90,6 +90,8 @@ license: MIT
 3. 在设置里点「CodeBuddy 登录」下的「登录 CodeBuddy」按钮，或在命令面板运行「登录 CodeBuddy」。浏览器会打开登录页（Chinese Site / iOA / 企业域名 / International Site），登录成功后插件自动重连并刷新模型列表，不需要在终端里登录。
 
 ### WorkBuddy 桌面端
+
+> ⚠️ **国际版 WorkBuddy AI 5.12.4（Windows）和 5.12.5（macOS）目前不能聊天**：它不再允许插件使用它的账号发送聊天请求。插件能连上、能显示模型，但发消息时会提示改用其他后端。请改用[官方 CodeBuddy CLI](#官方-codebuddy-cli) 或 [Hermes Agent](#hermes-agent)。国内版 WorkBuddy 不受影响，5.13.2（macOS）实测可以正常聊天。
 
 1. 安装并登录 WorkBuddy 桌面端，保持它在运行。
 2. 「CodeBuddy 路径」留空。没有装官方 CLI 时，插件自动使用 WorkBuddy 内置的 CLI，例如：
@@ -255,7 +257,7 @@ agent 需要你做选择时，会在回复里弹出提问卡。一次可以有�
 | | 上下文窗口上限（token） | 上下文用量百分比的分母，按模型窗口调整 | 200000 |
 | 重置 | 重置为默认 | 清空自定义设置，恢复默认值 | — |
 | 导入 / 导出设置 | 导出设置 / 导入设置 | 用 JSON 文件备份、迁移设置；导出的文件含明文的 Hermes API Key，请妥善保管 | — |
-| 日志 | 查看日志 | 打开 `[WB]` 运行日志，排查问题用 | — |
+| 日志 | 查看日志 | 打开 `[WB]` 运行日志，排查问题用；「复制诊断信息」会连同版本和 CLI 状态一起复制，并隐藏能识别的用户名、邮箱和密钥 | — |
 | CodeBuddy 插件 | | 浏览和管理 CodeBuddy 插件 | — |
 
 模型和权限模式不在设置页，而在聊天输入框的工具栏里。
@@ -287,8 +289,8 @@ agent 需要你做选择时，会在回复里弹出提问卡。一次可以有�
    - macOS：`~/.local/bin`、`~/.npm-global/bin`、`~/.volta/bin`、`~/bin`、`/usr/local/bin`、`/opt/homebrew/bin`、nvm / npm 前缀目录；
    - 以上都没有时查 `PATH`；
 3. WorkBuddy 内置 CLI：
-   - Windows：`%LocalAppData%\Programs\WorkBuddy`、`%ProgramFiles%\WorkBuddy`、`%ProgramFiles(x86)%\WorkBuddy`，以及 C / D / E 盘 `Program Files` 和 `Program Files (x86)` 下的 WorkBuddy；
-   - macOS：`/Applications/WorkBuddy.app`、`~/Applications/WorkBuddy.app`；
+   - Windows：`%LocalAppData%\Programs\WorkBuddy`、`%ProgramFiles%\WorkBuddy`、`%ProgramFiles(x86)%\WorkBuddy`，以及 C / D / E 盘 `Program Files` 和 `Program Files (x86)` 下的 WorkBuddy；国际版的目录是 `WorkBuddyAI`，新版会再进入其中的 `versions\<版本>`；
+   - macOS：`/Applications` 和 `~/Applications` 下的 `WorkBuddy.app`、`WorkBuddy AI.app`；
    - 都没有时查 `PATH`。
 
 手动填写的路径和 `CODEBUDDY_PATH` 原样使用，失效时不会自动换成别的 CLI。
@@ -354,14 +356,14 @@ WorkBuddy 很可能以管理员身份运行，而 Obsidian 不是。完全退出
 括号里是服务端给出的原因（例如额度、模型不可用）。按原因处理；如果怀疑是插件问题，请带上 `[WB]` 日志提 issue。
 
 **发消息后一直没有回复？**
-先点「重试」。CLI 进程意外退出时，下次发送会自动重启并恢复会话上下文。仍不行时打开「查看日志」查看 `[WB]` 日志。
+先点「重试」。CLI 进程意外退出时，下次发送会自动重启并恢复会话上下文。仍不行时打开「查看日志」，点「复制诊断信息」，把内容贴到 issue 里。
 
 **Linux 能用吗？**
 暂不支持，只支持 Windows / macOS 桌面端。
 
 ## 最新版本
 
-**2.7.3**：修复 Windows 上用 `.cmd` 或 `.bat` 启动 CLI 的问题。路径里有空格、括号等符号时也能启动，自定义代理的内容能完整传给 CLI（太长时除外，见更新记录）。还修复了两处安全问题：插件名或自定义代理里的特殊字符，以前可能被当成命令执行。如果你在 Windows 上这样启动 CLI，请尽快更新。
+**2.8.0**：CodeBuddy 登录失效后可以在插件里重新登录；能找到新版 WorkBuddy 和国际版 WorkBuddy AI（国际版目前不能聊天，会说明原因）；日志窗口新增「复制诊断信息」，未登录的错误卡上可以直接登录。
 
 完整的版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 

@@ -174,9 +174,10 @@ homebutler report --json
 ## What else it does
 
 - **Install apps** — deploy Uptime Kuma, Jellyfin, Pi-hole, Gitea, Portainer, and more with one command
-- **Update them with a way back** — `update` copies an app's data first, and puts the old version and that data back when the new one does not work
+- **Update them with a way back** — `update` copies an app's data first, and puts the old version and that data back when the new one does not work, or later, when you say `--revert`
 - **Map your server** — see containers, exposed ports, system ports, and service topology
-- **Run a doctor check** — diagnose resource pressure, stopped containers, image tags their registry has moved, public ports, backup hygiene, notifications, report baseline readiness, configured Proxmox endpoint reachability, expiring certificates, and pending security updates or reboots
+- **See whether an update kept your data** — for any Docker Compose app, `update <project> --check` says before an update what is in the way of going back, and with `--since-backup` it says afterwards whether the app still has the volumes and folders it had
+- **Run a doctor check** — diagnose resource pressure, stopped containers, containers whose data a new one would start without, image tags their registry has moved, public ports, backup hygiene, notifications, report baseline readiness, configured Proxmox endpoint reachability, expiring certificates, and pending security updates or reboots
 - **Catch crashes** — save logs before/after Docker, systemd, or PM2 restarts and detect flapping loops
 - **Ask from Telegram** — `/report`, `/changes`, `/doctor` and `/status` in a private chat with the bot that sends your alerts, for the user IDs you list, or plain questions answered by a model you choose (Anthropic, OpenAI, or a local one such as Ollama) from homebutler's own tools; with `max_risk: write` a restart is proposed with Approve and Decline and runs only when you approve it, a hosted model is never sent container logs, and every request goes to an audit log ([docs](https://docs.homebutler.dev/monitoring/chat))
 - **Verify backups** — boot backups in isolated containers before you trust them; a restore keeps the data it replaced until you delete it
@@ -206,14 +207,14 @@ caller filters on it without reading the title:
 | Category | What it is about |
 | --- | --- |
 | `system` | CPU, memory, disk, pending updates, a pending reboot |
-| `docker` | containers that are stopped or unhealthy, an app update that was cut off, or a container whose tag names a different image upstream |
+| `docker` | containers that are stopped or unhealthy, an app update that was cut off, a container with data outside a named volume, or a container whose tag names a different image upstream |
 | `exposure` | ports listening on every interface, certificates near or past expiry |
 | `backup` | backups missing, stale, never drilled, or growing without a retention limit |
 | `report` | whether there is a baseline to compare against |
 | `watch` | targets listed with nothing polling them |
 | `notifications` | channels configured, or never tested |
 | `proxmox` | an endpoint that cannot be reached with the token it has |
-| `config` | the config file itself — permissions, keys homebutler does not know, an `mcp` block with which nobody can be asked for approval |
+| `config` | the config file itself — permissions, an `mcp` block with which nobody can be asked for approval. `homebutler config validate` finds the keys homebutler does not know |
 | `incomplete` | a collector did not answer, so this diagnosis is partial |
 | `overall` | reserved: older releases sent it as the all-clear, `No obvious issues found`; doctor no longer does |
 
@@ -576,6 +577,14 @@ homebutler install status uptime-kuma
 homebutler update uptime-kuma --dry-run
 homebutler update uptime-kuma
 
+# Changed your mind later? Says what going back would do, then how
+homebutler update uptime-kuma --revert
+
+# An app you installed yourself: look before you pull, and again afterwards
+homebutler update paperless --check
+homebutler backup --project paperless
+homebutler update paperless --check --since-backup
+
 # Stop (data preserved)
 homebutler install uninstall uptime-kuma
 
@@ -934,7 +943,7 @@ Commands:
   docker stop <n>     Stop a container
   docker logs <n>     Show container logs
   docker top <n>      Show processes running inside a container
-  docker inspect <n>  Show image, state, ports, mounts, networks, health
+  docker inspect <n>  Show image, state, ports, mounts, networks, health, data at risk
   report              What changed since the last snapshot
   actions             What homebutler did, and which way it was asked
   chat                Answer from Telegram, and ask before acting
@@ -1065,7 +1074,7 @@ Works with Claude Desktop, ChatGPT, Cursor, Windsurf, and any MCP client.
 ### Handing work to an agent
 
 - **Limit it.** `--max-risk` sets the highest class of tool an agent is offered; without it, every tool is. To let an agent look without being able to change anything, add `"--max-risk", "read"` to `args`. Tools that change something are not offered and are refused if called by name, `report` runs without saving a snapshot, and `install_update` only says whether there is an update. Read mode stops changes, not reading: logs, container details and everything else a read returns are still visible. [What read mode covers →](docs/mcp-server.md#read-only-mode)
-- **Approve it.** With an `mcp.approval` block in the config, homebutler after 1.16.0 asks you on Telegram before it runs a tool that changes something, and refuses when it cannot ask. Without one it does not ask, so the class you set is the limit. This covers what goes through `homebutler mcp`: an agent with a shell as you can go around it. [How to set it up →](https://docs.homebutler.dev/agents/phone-approval) In the [Telegram chat](https://docs.homebutler.dev/monitoring/chat) a model can only read until you raise `chat.max_risk`. Above `read` it proposes the call, which runs only when the person who asked taps Approve, within 5 minutes. A destructive call asks twice.
+- **Approve it.** With an `mcp.approval` block in the config, homebutler 1.17.0 or newer asks you on Telegram before it runs a tool that changes something, and refuses when it cannot ask. Without one it does not ask, so the class you set is the limit. This covers what goes through `homebutler mcp`: an agent with a shell as you can go around it. [How to set it up →](https://docs.homebutler.dev/agents/phone-approval) In the [Telegram chat](https://docs.homebutler.dev/monitoring/chat) a model can only read until you raise `chat.max_risk`. Above `read` it proposes the call, which runs only when the person who asked taps Approve, within 5 minutes. A destructive call asks twice.
 - **Check it.** `homebutler actions`, or `actions_history` over MCP, lists what homebutler did and which way it was asked for. An agent with a shell can still run `docker` itself, and [that is not in the list](https://docs.homebutler.dev/cli/actions).
 - **Put data back.** `backup drill` shows beforehand that an archive boots. A restore keeps the data it replaced until you delete it, unless you pass `--no-keep`.
 

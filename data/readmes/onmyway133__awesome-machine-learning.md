@@ -188,6 +188,7 @@ This will curates things mostly related to Core ML, and Swift. There are related
 ### Blogs
 
 - [Fritz Heartbeat](https://heartbeat.fritz.ai/) :star:
+- [Awesome AI Papers](https://github.com/zhaoyang97/awesome-papers) - Bilingual (English + Chinese) deep-reading notes for 131 landmark AI and ML papers (1958-2026), covering historical context, method breakdowns, failed baselines, idea lineage, and modern perspectives.
 
 ### Create ML
 
@@ -218,6 +219,7 @@ This will curates things mostly related to Core ML, and Swift. There are related
 - [MetalImageRecognition: Performing Image Recognition](https://developer.apple.com/library/content/samplecode/MetalImageRecognition/Introduction/Intro.html)
 - [Apple’s deep learning frameworks: BNNS vs. Metal CNN](http://machinethink.net/blog/apple-deep-learning-bnns-versus-metal-cnn/)
 - [Forge](https://github.com/hollance/Forge) A neural network toolkit for Metal
+- [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) Local LLM inference server for Apple Silicon, built on MLX and Metal, with OpenAI- and Anthropic-compatible APIs
 
 ### GamePlayKit
 
@@ -293,6 +295,7 @@ This will curates things mostly related to Core ML, and Swift. There are related
 - [FluidAudio](https://github.com/FluidInference/FluidAudio) Local audio AI SDK for Apple platforms with ASR, speaker diarization, VAD, and TTS optimized for Apple Neural Engine
 - [Voz](https://desertant.com/models/voz/) On-device speech recognition for iOS and macOS with word timestamps, running on the Neural Engine
 - [Plainsay](https://github.com/conrader/plainsay) MIT-licensed native Swift/AppKit + SwiftUI macOS menu bar dictation app for Apple silicon (macOS 14+) running on-device speech-to-text via WhisperKit or NVIDIA Parakeet v3 (FluidAudio) on the Neural Engine
+- [SpeechLanes](https://github.com/ivan-magda/swift-speech-lanes) On-device speech-to-text for audio in several languages, built on Apple's SpeechAnalyzer
 
 ### Speech Synthesizer
 

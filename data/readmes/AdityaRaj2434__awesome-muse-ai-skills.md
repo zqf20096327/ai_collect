@@ -1,212 +1,223 @@
-# ✨ Awesome Muse AI Skills
+# Awesome Muse AI Skills
 
-> 65 battle-tested agent skills that turn **Muse AI** from a chatbot into a video studio, voice lab, 3D workshop, research assistant, and engineering team — all installed, tested, and documented with copy-paste install commands.
+[![Skills](https://img.shields.io/badge/skills-61-blue)](#skill-catalog) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-If you run an AI agent (Muse, Claude Code, or any agent that supports skill packs), these are the highest-leverage upgrades you can install. Each one below is **free**, **open-source**, and **verified working** in a real daily-driver setup.
+A curated collection of 61 skills for AI assistants such as Muse, Claude, and ChatGPT. A skill is a structured instruction set that teaches an assistant how to perform a specific task reliably — producing video, reviewing code, conducting research, or managing applications. Each entry below has been installed and used in a working setup. The collection is organised so that a new user can adopt a small, relevant subset first and expand only as needed.
 
-⭐ **Star this repo** if it saves you an evening — and star the skill repos too, so their authors keep building.
+## Contents
 
----
+- [Getting Started](#getting-started)
+- [How to Install](#how-to-install)
+- [Skill Catalog](#skill-catalog)
+- [Legacy](#legacy)
+- [On the Radar](#on-the-radar)
+- [Contributing](#contributing)
+- [License](#license)
 
-## 📦 The Skills
+## Getting Started
 
-### 🎬 Video & Animation
+Installing all 61 skills is neither necessary nor advisable. The following 20 skills form a practical starting set, grouped by area of work. Install the group that matches your work; add further skills from the catalog when a specific task requires one.
 
-| Skill | What it does for you | Install |
+### General
+
+| Skill | Description | Source / Install |
 |---|---|---|
-| ai-video-director 🛠️ *custom* | Directs cinematic AI video like a film director — camera language, shot lists, character consistency, captions & branding | custom skill, no public upstream yet — adapt the pattern |
-| [animated-short-film](https://github.com/sonlovinbot/Muse-animated-short-film) | End-to-end animated short film pipeline: character sheets → story bible → keyframes → per-scene prompts → voiceover → ffmpeg assembly | `git clone https://github.com/sonlovinbot/Muse-animated-short-film.git` |
-| [hyperframes](https://github.com/heygen-com/hyperframes) | Deterministic MP4 video from HTML/CSS animations — lyric videos, explainers, motion graphics, captioned clips | `git clone https://github.com/heygen-com/hyperframes.git` |
-| [video-use](https://github.com/browser-use/video-use) | Edit video by *conversation*: "cut the filler words, grade it warm, burn subtitles" — transcribe → cut → grade → captions | `git clone https://github.com/browser-use/video-use.git` |
-| [openfilm](https://github.com/openfilm/openfilm) | Turn any coding agent into a video agent: it writes the film as animated web pages (`film.html` + `window.film` `frame(t)` contract), a local Studio editor lets you change anything by hand, then export MP4/GIF/stems or Premiere/Final Cut timelines | `git clone https://github.com/openfilm/openfilm.git` |
-| [ai-video-editor](https://github.com/MartinDelophy/ai-video-editor) | Local-first browser AI video editor + agent skill: CapCut-style multi-track timeline with local AI captions, voiceover, music & repair, reversible declarative edits, deterministic offline export | `git clone https://github.com/MartinDelophy/ai-video-editor.git` |
-| [story-animator](https://github.com/deenukhan/story-animator) | One line → finished narrated 2D animated story film (MP4, 16:9/9:16/4:5): story written by the agent, ElevenLabs narration, every frame drawn in code as SVG in Remotion — no AI image or video generation | `git clone https://github.com/deenukhan/story-animator.git` (skill lives at `skills/story-animator/`) |
-| [science-shorts-studio](https://theoardley.orderly-oak.workers.dev/) | 45–80 s animated science Short in the flat-vector explainer style: every fact sourced first, scenes drawn in SVG and rendered frame-by-frame in headless Chrome on the CPU, free local voice-over, synthesized music, 1080×1920 master + 7:8 X cut | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/science-shorts-studio/`) |
-| 3d-science-shorts 🛠️ *uploaded* | Vertical science explainers two ways: illustrated living stills with local motion effects (steam/waves/lava) + word-timed English captions, or a fully local procedural three.js renderer (30 scene blocks, headless Chrome, Kokoro TTS) — no image API key needed | uploaded by Aditya 2026-12-18 (MIT kit), install as `custom-skills/3d-science-shorts/` |
-| [riddle-studio](https://theoardley.orderly-oak.workers.dev/) | 45–60 s animated riddle Short in a painted storybook style: invents a brand-new logic riddle, proves with code it has exactly one answer, animates it with public-domain characters, countdown + step-by-step reveal | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/riddle-studio/`) |
-| [story-video-studio](https://theoardley.orderly-oak.workers.dev/) | Second-person survival thriller with stickmen in 3D sets — 60–90 s vertical Shorts with a twist ending people argue about in the comments | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/story-video-studio/`) |
-| [stickman-whatif-studio](https://theoardley.orderly-oak.workers.dev/) | Stick-figure history Shorts: flat cartoon people in 3D sets, 55–66 s, one true story told fast | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/stickman-whatif-studio/`) |
-| [whatif-3d-studio](https://theoardley.orderly-oak.workers.dev/) | "How a hole in your yard becomes ___" 3D explainer Shorts, 60–75 s, everyday thing built step by step in cross-section | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/whatif-3d-studio/`) |
-| [explainer-reel-studio](https://theoardley.orderly-oak.workers.dev/) | Lecture-style explainer reels with a talking cartoon teacher, 45–60 s, last frame matches the first so the reel loops | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/explainer-reel-studio/`) |
-| [history-i-guess](https://theoardley.orderly-oak.workers.dev/) | Fast, deadpan "history of anything, i guess" videos on a spinning globe, every fact sourced first, CPU-rendered 1080×1920 + 7:8 X cut | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/history-i-guess/`) |
-| [perfect-loop](https://theoardley.orderly-oak.workers.dev/) | 7-second Shorts where the last frame flows into the first, so they replay forever | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/perfect-loop/`) |
-| [two-figures-one-job](https://theoardley.orderly-oak.workers.dev/) | Two stick figures do the same job side by side. One finishes. | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/two-figures-one-job/`) |
-| [old-problem-short](https://theoardley.orderly-oak.workers.dev/) | A finished Short on why an everyday thing used to fail, as a glossy 3D desk model on a small stage | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/old-problem-short/`) |
-| [stick-figure-stories](https://theoardley.orderly-oak.workers.dev/) | A 27-second stick figure story Short, drawn in code from one prompt | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/stick-figure-stories/`) |
-| [title-formulas](https://theoardley.orderly-oak.workers.dev/) | 3 title formulas that got new channels millions of views — YouTube titles | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/title-formulas/`) |
-| [ad-or-real](https://theoardley.orderly-oak.workers.dev/) | Tells real YouTube views from paid ad reach | Free from [Theo Ardley's skills page](https://theoardley.orderly-oak.workers.dev/) (follow-gated; install as `custom-skills/ad-or-real/`) |
-| [open-creator](https://github.com/krillinai/OpenCreator) (~14k ⭐) | Translate + dub any video into 120+ languages (Whisper transcription, bilingual SRT, TTS dubbing), render 9:16 vertical or 16:9 horizontal versions, generate covers — 7 skills driving the KrillinAI Go CLI (needs Go + pnpm build and LLM/TTS provider keys) | `git clone https://github.com/krillinai/OpenCreator.git` (skills live at `skills/`, install as `custom-skills/open-creator/`) |
-| local-dub 🛠️ *local* | Dub a finished video into another language using only local, keyless voices — per-line VoiceStudio TTS (Aria / Grounded Cup), slot-fit timing checks, ffmpeg mix + mux, loudness-verified to −16 LUFS, no API keys or cloud TTS | local workflow skill — no public repo yet |
-| media-revision-delivery 🛠️ *local* | Delivery discipline for revised media: versioned filenames, numeric loudness verification, verify-the-exact-file before shipping — no stale-cache or clipping surprises | local workflow skill — no public repo yet |
-| [pink-spotify-clip-lyrics](https://aanshai.vercel.app/skills) 🛠️ *custom* | Poetic 16:9 lyric video in the pink Spotify-card style: tilted pink lyrics card, motion graphics per line, emotional clips softly behind the words, word-timed to the voice | custom skill, no public upstream yet — adapted from @aansh.ai's free skills page |
-| [night-glow-lyrics](https://aanshai.vercel.app/skills) 🛠️ *custom* | Night-blue glowing emotional lyric video: glowing white serif lyrics over dreamy clips, styles that shift with the music, last line dissolving into light | custom skill, no public upstream yet — adapted from @aansh.ai's free skills page |
-| [red-rap-lyrics](https://aanshai.vercel.app/skills) 🛠️ *custom* | Fast red rap lyric video in 4 looks: red glass lyrics card, neon words on a rainy street, particle portrait of the rapper, 3D word tower, ending on a DAMN! slam | custom skill, no public upstream yet — adapted from @aansh.ai's free skills page |
-| [glass-to-neon-lyrics](https://aanshai.vercel.app/skills) 🛠️ *custom* | Emotional 16:9 lyric video that changes mood with the song: red glass card that shatters, full-screen clips, fire burning inside giant letters, pink neon rain ending | custom skill, no public upstream yet — adapted from @aansh.ai's free skills page |
+| [agent-reach](https://github.com/Panniantong/Agent-Reach) | Gives an AI assistant read access to web pages, YouTube subtitles, GitHub, and RSS feeds without API fees. | `git clone https://github.com/Panniantong/Agent-Reach.git` |
+| [humanizer](https://github.com/blader/humanizer) | Rewrites machine-generated text so that it reads naturally, as if written by a person. | `git clone https://github.com/blader/humanizer.git` |
+| `spec-driven-coding` | A specification-first development workflow: plan, implement in small verified steps, test, then release. | <details><summary>Copy prompt</summary><pre>Create a skill called spec-driven-coding, a spec-first workflow I use before<br>building any feature. Steps:<br><br>(1) Spec first — one page: goal, user journey, inputs/outputs, edge cases,<br>non-goals, acceptance tests; no code until the spec is checkable.<br><br>(2) Plan — small verifiable steps, each naming its test/proof; log architecture<br>and security decisions.<br><br>(3) Build the smallest slice that passes one acceptance test; park extras in<br>non-goals.<br><br>(4) Test like a senior — unit tests for logic, journey simulation for UI,<br>regression check against the last working version; verify twice by different<br>methods and label anything unproven UNVERIFIED.<br><br>(5) Debug from evidence — reproduce first, one hypothesis at a time, fix root<br>cause, re-run the whole checklist. Ship gate: acceptance tests pass, limitations<br>listed, never claim a pass I did not check.</pre></details> |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | Configures an AI assistant as a security auditor that verifies each finding before reporting it. | `git clone https://github.com/cloudflare/security-audit-skill.git` |
+| `supply-chain-risk-auditor` | Assesses a package or skill for security and supply-chain risk before installation. | <details><summary>Copy prompt</summary><pre>Create a skill called supply-chain-risk-auditor that vets any package, tool or<br>external agent skill before I install it. Checks:<br><br>(1) identity — exact name (typosquat check), publisher, repo, licence, last<br>release, download trend;<br><br>(2) necessity — can the standard library or existing dependencies do it? Prefer<br>fewer, well-known deps;<br><br>(3) install scripts — inspect postinstall/setup hooks; reject opaque binaries,<br>credential/payment requests, or network calls at install time;<br><br>(4) known vulnerabilities for the exact pinned version;<br><br>(5) pin exact versions with a committed lockfile;<br><br>(6) for agent skills, read the instructions and every script before first run —<br>never execute uninspected code. Red flags (stop and report): new package<br>mimicking a popular name, maintainer change plus sudden release, obfuscated<br>code, requests for tokens, disabling security tools. Log the decision, version<br>and scan result.</pre></details> |
+| [playwright-cli](https://github.com/microsoft/playwright-cli) | Enables an AI assistant to control a browser for website testing and form completion. | `git clone https://github.com/microsoft/playwright-cli.git` |
 
-### 🎙️ Voice & Audio
+### Video Creators
 
-| Skill | What it does for you | Install |
+| Skill | Description | Source / Install |
 |---|---|---|
-| [voicestudio](https://github.com/debpalash/VoiceStudio) | Voice cloning & design, video dubbing, dictation, transcription, audiobooks (646 languages) via local backend | `git clone https://github.com/debpalash/VoiceStudio.git` |
-| [gemini-live-api-dev](https://github.com/google-gemini/gemini-skills) | Official Google skill for real-time bidirectional audio/video apps on the Gemini Live API — Live Interactions (WebRTC/WebSocket), ephemeral auth tokens, VAD, async tools, live translation & transcription, legacy-model migration (Apache-2.0) | `git clone https://github.com/google-gemini/gemini-skills.git` (skill lives at `skills/gemini-live-api-dev/`) |
+| [cinetic](https://github.com/Leonxlnx/cinetic) | Produces polished animated videos for product launches and explainers, with editable source code. | `git clone https://github.com/Leonxlnx/cinetic.git` |
+| [video-use](https://github.com/browser-use/video-use) | Edits video through natural-language instructions to an AI assistant. | `git clone https://github.com/browser-use/video-use.git` |
+| [title-formulas](https://theoardley.orderly-oak.workers.dev/) | Three established formulas for writing video titles that attract viewers. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [science-shorts-studio](https://theoardley.orderly-oak.workers.dev/) | Produces short animated science videos with fact-checked content. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [riddle-studio](https://theoardley.orderly-oak.workers.dev/) | Produces animated riddle videos constructed to have exactly one correct answer. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
 
-### 🌐 Web, 3D & Diagrams
+### Developers
 
-| Skill | What it does for you | Install |
+| Skill | Description | Source / Install |
 |---|---|---|
-| [scroll-craft](https://github.com/nateherkai/scroll-craft) | Premium scroll-driven landing pages — cinematic camera journeys, not generic templates | `git clone https://github.com/nateherkai/scroll-craft.git` |
-| [hallmark](https://github.com/Nutlope/hallmark) (~32k ⭐) | Anti-AI-slop design skill: 48 material themes, a hard floor against AI-generated tells (no purple-blue gradients, no card-in-card, no invented metrics), browser lint (`sloplint`) plus redesign/audit verbs for existing pages | `git clone https://github.com/Nutlope/hallmark.git` (skill lives at `skills/hallmark/`) |
-| [threeui](https://github.com/MengTo/threeui) | 50+ production Three.js components: shader heroes, particle systems, glass cards, 3D scenes | `git clone https://github.com/MengTo/threeui.git` |
-| [prompt-motion-web-design](https://prompt-motion.com) 🛠️ *custom* | Website design upgrade from Prompt Motion patterns: five-section motion briefs (inputs/direction/structure/build/gotchas/start), one signature moment, one typeface + ≤3 colours, named camera moves only, springs/physics over linear tweens, frame-per-shot check before render | custom skill, no public upstream yet — patterns adapted from prompt-motion.com, honest reuse (motion structure only, never another creator's brand/copy/assets) |
-| [diagram-design](https://github.com/cathrynlavery/diagram-design) | 45 diagram types — architecture, sequence, ER models, flowcharts, Sankey, Wardley maps — as polished, branded HTML/SVG/PNG | `git clone https://github.com/cathrynlavery/diagram-design.git` |
-| [emilkowalski-skills](https://github.com/emilkowalski/skills) | 15 design-engineering skills by Emil Kowalski — UI polish, animation craft, prototyping, and the invisible details that make software feel right instead of generic | `npx skills@latest add emilkowalski/skills` |
-| [anatomy-isometric](https://github.com/wheresryan22/anatomy) | Explains a technical idea by *building* it as a working isometric machine in SVG/WebGL — dial gauges, plotters, arcade cabinets — every number from a live model | `git clone https://github.com/wheresryan22/anatomy.git` (installs into `custom-skills/anatomy-isometric/`) |
-| [add-kage-landing-page](https://threeui.com/landing-pages/kage.html) 🛠️ *custom* | Build the Kage temple landing page from its verified authored source — full HTML + DOM/CSS + Three.js renderer, interactions and assets, hash-checked byte-for-byte instead of reconstructing the visual from screenshots | custom skill, no public upstream yet — source pattern from ThreeUI (MIT) |
-| web-asset-generator 🛠️ *custom* | Favicons, app icons and OG/social images done to spec: SVG + ICO/PNG sizes, apple-touch and maskable manifest icons, adaptive Android icon layers, 1200×630 OG image legible at thumbnail size — exported from a vector master, dimensions verified | custom skill, no public upstream yet — adapt the pattern |
-| project_visual_identity 🛠️ *local* | Give every website, dashboard or portfolio its own visual identity: palette, typeface and layout chosen from the project itself — never a component library's house style or the last project's look — with a banned-colour list and a side-by-side check against your recent projects before presenting | local workflow skill — no public repo yet |
+| [android-skills](https://github.com/android/skills) | Official Android skills from Google, covering UI, camera, on-device AI, and payments. | `git clone https://github.com/android/skills.git` |
+| [gemini-live-api-dev](https://github.com/google-gemini/gemini-skills) | Supports building applications with real-time voice interaction. | `git clone https://github.com/google-gemini/gemini-skills.git` |
+| `differential-security-review` | Reviews every code change for security issues, rather than auditing the project only periodically. | <details><summary>Copy prompt</summary><pre>Create a skill called differential-security-review that security-checks every<br>code change (diff/PR/commit), not just the whole codebase. For each diff, review<br>what changed plus what it touches:<br><br>(1) trust boundaries — new inputs, endpoints, permissions, file/network access,<br>and who is harmed if abused;<br><br>(2) sharp edges — eval, shell exec, unsafe deserialization, permissive CORS,<br>debug flags, cleartext traffic;<br><br>(3) insecure defaults — default passwords, public storage, verbose errors,<br>disabled TLS checks, over-broad scopes;<br><br>(4) secrets — none in code, logs or commits;<br><br>(5) variant analysis — if one bug pattern is found, search the whole codebase<br>for siblings;<br><br>(6) false-positive check — trace the data flow before reporting;<br><br>(7) regression — auth, validation and rate limits still enforced, tests cover<br>the changed path. Output: findings ranked by severity with file:line evidence,<br>impact and smallest fix, plus what was not checked.</pre></details> |
+| [prompt-motion-web-design](https://prompt-motion.com) | Improves website design with considered motion design, avoiding generic template appearance. | <details><summary>Copy prompt</summary><pre>Create a skill called prompt-motion-web-design for upgrading my website/landing<br>page design with motion, so it never looks like a generic template. For each<br>job, first write a five-section motion brief: inputs (brand, audience, content),<br>direction (one signature moment the page builds toward), structure (sections and<br>camera/scroll moves, named specifically — dolly, orbit, rise, dive), build rules<br>(one typeface, at most 3 colours, springs/physics easing instead of linear<br>tweens, one continuous speed curve per glide), and gotchas. Then build it,<br>screenshot frames at each beat, and check motion, focus and text legibility<br>before presenting. Guardrails: borrow motion structure and craft only — never<br>another creator&#x27;s brand, copy or assets; state honestly if a reference<br>effect needs tools I do not have.</pre></details> |
+| `project_visual_identity` | Assigns each project a distinct visual identity — colour, typography, and layout — derived from the project itself. | <details><summary>Copy prompt</summary><pre>Create a skill called project-visual-identity: every website, dashboard or<br>portfolio I build gets its own visual identity chosen from the project itself.<br>Before building, name the direction in the brief — palette, typeface, layout<br>idea, and a banned list (colours/looks to avoid) — derived from what the project<br>is and who it serves. Check my recent projects first so the new one does not<br>repeat the last project&#x27;s colours or layout. Component libraries and<br>templates are sources of structure/code only, never of palette: reuse exact code<br>if useful, then recolour and retype it to the project&#x27;s direction. Before<br>presenting, search the build for banned/source-library colours, compare side by<br>side with my most recent project, and state the chosen direction in one line.</pre></details> |
 
-### 💻 Engineering
+### Job Seekers and Freelancers
 
-| Skill | What it does for you | Install |
+| Skill | Description | Source / Install |
 |---|---|---|
-| [agent-skills](https://github.com/addyosmani/agent-skills) | 25 production-grade engineering workflows: spec-driven dev, TDD, code review, debugging, security hardening, CI/CD, ADRs | `git clone https://github.com/addyosmani/agent-skills.git` |
-| [playwright-cli](https://github.com/microsoft/playwright-cli) | Token-efficient browser automation & testing from the CLI | `git clone https://github.com/microsoft/playwright-cli.git` |
-| [reverse_engineer_anything](https://github.com/morluto/rea) | Decompile APKs, Electron apps, .NET assemblies, firmware — explain how *shipped* software actually works | `git clone https://github.com/morluto/rea.git` |
-| [android-skills](https://github.com/android/skills) | Official Google Android skills: Compose, CameraX, on-device AI, Play billing, security — 30 modules | `git clone https://github.com/android/skills.git` |
-| [headroom](https://github.com/headroomlabs-ai/headroom) | Context compression layer for agents — squeezes tool outputs, logs, RAG chunks & conversation history to a fraction of the tokens. Same answers, lower cost, runs locally | `git clone https://github.com/headroomlabs-ai/headroom.git` |
-| [mattpocock-skills](https://github.com/mattpocock/skills) (~300k ⭐) | Matt Pocock's daily-driver skill pack: clarifying-question loops before coding, spec→implementation, TDD, retrospectives, codebase wayfinding, plus writing docs agents actually follow | `git clone https://github.com/mattpocock/skills.git` |
-| [security-audit](https://github.com/cloudflare/security-audit-skill) (~40k ⭐) | Turn your coding agent into a security auditor: 6-phase recon→hunt→validate→report workflow, isolated hunter agents, adversarial verification of every finding, machine-readable findings ledger | `git clone https://github.com/cloudflare/security-audit-skill.git` |
-| [ponytail](https://github.com/DietrichGebert/ponytail) (~174k ⭐) | Lazy senior-dev mode for any coding task: the smallest change that fully solves it — YAGNI, reuse before inventing, never cut validation/security/error handling, plus `/ponytail-review` and `/ponytail-audit` rituals | `git clone https://github.com/DietrichGebert/ponytail.git` |
-| [openshell](https://github.com/NVIDIA/OpenShell) (~19k ⭐) | Safe private runtime for autonomous agents: kernel-enforced sandboxes, declared file/syscall/network policies, credential brokering, formally verified policy changes — plus agent skills for CLI, policy authoring & debugging | `git clone https://github.com/NVIDIA/OpenShell.git` |
-| [graphify](https://github.com/Graphify-Labs/graphify) (~135k ⭐) | Turn any codebase into a queryable knowledge graph: local deterministic AST parsing, every edge tagged EXTRACTED or INFERRED, no vector store, 0 LLM credits for code maps — ask questions instead of grepping | `git clone https://github.com/Graphify-Labs/graphify.git` (CLI: `uv tool install graphifyy`) |
-| spec-driven-coding 🛠️ *custom* | Spec-first coding workflow: one-page checkable spec → small verifiable steps → build the smallest slice → test like a senior → debug from evidence → ship gate with honest UNVERIFIED labels | custom skill, no public upstream yet — adapt the pattern |
-| differential-security-review 🛠️ *custom* | Security-check every code change, not just the whole codebase: trust boundaries, sharp edges, insecure defaults, secrets, variant analysis for sibling bugs, and a false-positive check before any finding is reported | custom skill, no public upstream yet — adapt the pattern |
-| supply-chain-risk-auditor 🛠️ *custom* | Flag risky npm/PyPI/Gradle packages and external skills *before* installing: typosquat and publisher checks, install-script inspection, known-CVE lookup, pinned versions with lockfiles, safety scan before first run | custom skill, no public upstream yet — adapt the pattern |
-| device_build_delivery_gate 🛠️ *local* | Gate phone/device app builds on the real user journey: written checklist from the user's exact first actions, each item proven two different ways, baseline regressions checked, and anything the build environment cannot prove labelled UNVERIFIED in the delivery message | local workflow skill — no public repo yet |
+| [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) | Searches for jobs, ranks them by fit, tailors the CV, and tracks each application. | `git clone https://github.com/MadsLorentzen/ai-job-search.git` |
+| `apply_sweep_checkpointing` | Processes applications to multiple employers sequentially, recording the outcome of each. | <details><summary>Copy prompt</summary><pre>Create a skill called apply-sweep-checkpointing for working through job<br>applications to multiple employers. Rules: cover every source I name (listings,<br>company-page and recruiter feed posts), dedupe by employer+role against my<br>tracker before applying. Before opening any application, list the queue and ask<br>me in one bundled message for every user-only input it needs (sign-ins,<br>passwords I must set, personal details) — never guess a required field or reuse<br>placeholder values. Work one employer at a time and checkpoint its outcome<br>(submitted with confirmation seen / blocked with exact blocker / unknown with<br>the check that resolves it) before opening the next. Stop cleanly on user-only<br>blocks and report partial progress. Before any re-apply, verify from my<br>tracker/inbox whether I already submitted — an unknown outcome is never<br>resubmitted blind.</pre></details> |
+| `outward_identity_discipline` | Ensures material sent in your name is written in the first person, in plain language. | <details><summary>Copy prompt</summary><pre>Create a skill called outward-identity-discipline for everything sent in my name<br>— proposals, applications, client replies, support emails, form answers. Rules:<br>write in first person as me, [your name], signed with my name; never mention any<br>assistant, agent, AI or automated tool. Sound like me: simple natural words,<br>short plain sentences, a humanising pass before sending that cuts stock phrases<br>and inflated adjectives — while keeping every fact, number and claim exactly as<br>verified; sounding human never licenses inventing experience or skills. Before<br>sending, re-read the draft: it must name no actor other than me and make no<br>claim I have not authorised. Check each platform&#x27;s automation rules before<br>disclosing how work was done, and warn me plainly if a platform bars<br>agent-operated accounts.</pre></details> |
+| `copywriting-conversion` | Writes landing-page and pitch copy designed to convert, restricted to verifiable claims. | <details><summary>Copy prompt</summary><pre>Create a skill called copywriting-conversion for landing-page and pitch copy for<br>[your offer/audience]. Structure:<br><br>(1) hook headline — a concrete outcome for a specific audience, no hype words;<br><br>(2) problem, brief agitation, then solution with real proof (demo, sample, true<br>numbers);<br><br>(3) offer clarity — what is included, price/terms I have approved, timeline,<br>guarantee only if true;<br><br>(4) objection-handling FAQ covering price, time, trust and customisation;<br><br>(5) exactly one specific call to action per section. Rules: first person as me<br>in outward copy; honest claims only — evidence over claims, demo work labelled<br>as demo, urgency only when real (no fake scarcity or countdowns); plain words,<br>one idea per line, scannable; match the channel — a DM is not a landing page.</pre></details> |
 
-### 🌍 Research & Internet
+## How to Install
 
-| Skill | What it does for you | Install |
-|---|---|---|
-| [agent-reach](https://github.com/Panniantong/Agent-Reach) (~100k ⭐) | Internet reading layer: any web page, YouTube subtitles, GitHub repos, RSS — one CLI, zero API fees | `git clone https://github.com/Panniantong/Agent-Reach.git` |
+Skills in this collection are of two kinds.
 
-### 💼 Career
-
-| Skill | What it does for you | Install |
-|---|---|---|
-| [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (~50k ⭐) | Automate the job hunt: portal scraping, fit-ranked shortlists, tailored CVs & cover letters, interview prep, outcome tracking | `git clone https://github.com/MadsLorentzen/ai-job-search.git` |
-| apply_sweep_checkpointing 🛠️ *local* | Work a multi-employer application sweep one employer at a time: finish each employer's outcome and checkpoint it (fields filled, result, blocker) before opening the next — stop cleanly on user-only blocks, never re-apply blind | local workflow skill — no public repo yet |
-
-### ✍️ Writing
-
-| Skill | What it does for you | Install |
-|---|---|---|
-| [humanizer](https://github.com/blader/humanizer) | Rewrites AI-sounding prose so it reads human — kills the tells (no "delve", no not-X-but-Y contrasts) | `git clone https://github.com/blader/humanizer.git` |
-| outward_identity_discipline 🛠️ *local* | Every outward message goes out in first person as *you* — no mention of any assistant, agent, or AI — with a pre-send identity check and a platform-automation-rules check before disclosing how the work was done | local workflow skill — no public repo yet |
-
-### 📣 Marketing & Growth
-
-| Skill | What it does for you | Install |
-|---|---|---|
-| copywriting-conversion 🛠️ *custom* | Landing-page and pitch copy that converts: concrete-outcome hook headline, problem → solution with real proof, clear offer, objection-handling FAQ, one specific CTA per section — honest claims only, no fake scarcity | custom skill, no public upstream yet — adapt the pattern |
-| seo-audit-ai-seo 🛠️ *custom* | SEO audit with a fix-first plan plus AI-search citation readiness: indexability, on-page structure, Core Web Vitals, truthful structured data, local-listing consistency, and clear factual answers AI search can cite — no ranking promises | custom skill, no public upstream yet — adapt the pattern |
-
-### 🤖 Multi-Agent Orchestration
-
-| Skill | What it does for you | Install |
-|---|---|---|
-| [paperclip](https://github.com/paperclipai/paperclip) (~100k ⭐) | 9 skills for running agent teams: heartbeat tasks, boards, hiring agents, plan→tasks, AgentMail, Slack | `git clone https://github.com/paperclipai/paperclip.git` |
-
-### 📱 Social & Publishing
-
-| Skill | What it does for you | Install |
-|---|---|---|
-| social_publishing_studio_uploads 🛠️ *local* | Corrects browser-based YouTube Studio uploads when the file picker stalls or approval is pending: one bounded retry, then a Content-tab recheck and a manual handoff package instead of blind retries or duplicate uploads | local workflow skill — no public repo yet (amends the social-publishing skill) |
-| verified_delivery_reporting 🛠️ *local* | Verify delivery before reporting success: confirms the publish schedule is enabled with its next run, the exact file is in place, and the live post or authoritative send record matches entry-by-entry — so a built file or a worker claim is never announced as delivered | local workflow skill — no public repo yet |
-| messaging_delegated_full_permission 🛠️ *local* | Delegated messaging under an explicit full-permission grant: confirm the terms (person, channel, goal, price cap, closing) once, then send routine in-terms replies and follow-ups without re-asking — questions reserved for a genuine change like a counter above the cap | local workflow skill — no public repo yet (amends the messaging skill) |
-
-> 🛠️ **ai-video-director** is a custom skill built for this setup (no public upstream yet) — included here as a pattern you can adapt: directing + producing AI video with phone apps as the generation backend.
-
----
-
-## ⚡ Installation
+**Public skills** are installed from their source repository:
 
 ```bash
-# 1. Open your agent's skills folder (Muse shown here)
-cd ~/workspace/custom-skills/
-
-# 2. Clone any skill from the tables above, e.g:
-git clone https://github.com/heygen-com/hyperframes.git
-
-# 3. Done. Your agent discovers it automatically —
-#    just describe the task: "make a lyric video for this song"
+cd ~/workspace/custom-skills/   # your assistant's skills directory
+git clone https://github.com/Leonxlnx/cinetic.git
 ```
 
-**Requirements some skills have** (called out honestly):
-- `voicestudio` needs its backend running on your own machine (it isn't a self-contained tool).
-- `paperclip` is inert without a running Paperclip server.
-- `ai-video-director` generates clips on your phone (Higgsfield/Kling/Hailuo) — the skill directs & assembles.
+The assistant discovers installed skills automatically; no further configuration is required.
 
----
+**Custom skills** have no public source. For these, the Source / Install column contains a **Copy prompt** control. Expand it, copy the prompt, and give it to your AI assistant, replacing the bracketed placeholders with your own details. The assistant will create an equivalent skill adapted to your setup.
 
-## 🔥 Before vs After
+Two notes: `voicestudio` requires its own backend running locally, and some free-download skills require following the steps on their download page before installation.
 
-| Task | ❌ Before (no skills) | ✅ After (skills installed) |
+## Skill Catalog
+
+The full collection, grouped by category. Descriptions state what each skill does; the final column gives the source or, for custom skills, the prompt used to recreate it.
+
+### Video Production
+
+| Skill | Description | Source / Install |
 |---|---|---|
-| Editing a video | Wrestling ffmpeg flags or Premiere timelines for an hour | *"Cut the filler words, warm up the grade, burn subtitles"* — done |
-| Landing page | Generic AI-template look, card grids | Cinematic scroll-driven 3D journey |
-| Website showcase | Static screenshots or a plain screen recording | One continuous camera fly-over with a named signature moment, springs not tweens, frame-per-shot check |
-| Voiceover | Robotic TTS everyone recognizes | Cloned / emotive voice, dubbed video |
-| Research | Copy-pasting 10 articles by hand | One command pulls pages + YouTube subtitles + GitHub code |
-| LinkedIn post | Obviously AI-written, zero engagement | Humanizer pass — reads like you wrote it |
-| Animated short film | Months of animation work | Character sheets → keyframes → VO → assembled film |
-| Animated story video | Hiring an animator or wrestling keyframes | One line → narrated 2D animated MP4, every frame drawn in code |
-| Lyric / explainer video | After Effects learning curve | HTML/CSS animation → deterministic MP4 |
-| Lyric video (song + lyrics) | Hunting templates or hand-keyframing every word | Four ready styles — pink Spotify card, night-blue glow, red rap in 4 looks, red glass → pink neon — every word force-aligned to the voice |
-| Android bug | Docs spelunking for an hour | Official Google skill answers with the right API |
-| Shipping code | Cowboy commits, hope-driven | Spec → tests → review → ADR pipeline |
-| Job hunt | 50 tabs, spreadsheets, burnout | Scraped, fit-ranked, tailored, tracked |
-| Closed-source app | Guessing how a feature works | Decompile it and read the actual logic |
-| Agent token costs | Logs & tool dumps eat your whole context window | Headroom compresses them ~4–8× before the model ever sees them |
-| Architecture diagram | Whiteboard photo or default Mermaid boxes | Editorial, branded diagram in 45 types, export-ready |
-| Technical explainer graphic | Generic stock illustration, static and vague | Working isometric "machine" figure — animated, every number from a live model |
-| Vague build request | Agent builds the wrong thing from fuzzy instructions | Clarifying-question loop + spec pipeline before any code exists |
-| Launch / explainer video | Paying for motion design or fighting After Effects | Agent writes it as web pages, you edit it in Studio, render MP4 |
-| Reel / cut from raw footage | Timeline fiddling for hours | Agent makes reversible edits on a real multi-track timeline, AI captions + voiceover local |
-| Video for a non-Hindi audience | Re-record everything or skip those viewers | Translate + dub into 120+ languages, bilingual subtitles, 9:16 render from the same video |
-| Dubbing with no API keys | Keyed cloud TTS or a blocked Edge TTS stage | Local keyless dub — per-line VoiceStudio voices, slot-fit timing, ffmpeg mix, loudness-verified to −16 LUFS |
-| Security review of a build | Grep-and-hope, findings with no evidence trail | Agent runs a 6-phase audit — coverage ledger, isolated hunters, each finding adversarially verified before it lands in the report |
-| Code review | Nitpicks and vague worries | Senior-dev review ritual: Must/Should/Nice-to-have findings, each with the problem, the smallest fix, and what happens if you skip it — plus lean cuts that delete code |
-| Running agents on real work | Giving agents your whole filesystem and API keys, hoping nothing leaks | Each agent runs in a kernel-enforced sandbox with declared policies — credentials injected only for approved endpoints |
-| New website or page | Same AI-template tells every time: purple gradients, card grids, eyebrow labels | Hallmark's hard floor + a dealt material theme — the page looks designed, then linted in a real browser before it ships |
-| Understanding a big codebase | Grepping files one by one, losing the architecture | Build a knowledge graph once, then query it: "what calls Y?", "trace the data flow", every link labelled as read or inferred |
-| Client / platform outreach drafts | Drafts that accidentally reveal an AI is operating the account | Every message written first-person as you with a pre-send identity check — platform automation rules respected before disclosing how work was done |
-| Multi-employer application sweep | Juggling employers, losing track of who was applied where, re-applying blind | One employer at a time, each outcome checkpointed before moving on — user-only blocks named, duplicates checked before any re-apply |
-| Stalled YouTube Studio upload | Reopening, reclicking and retrying the same file picker, risking a duplicate upload | One bounded retry, then a Content-tab recheck for an existing video/draft and a ready manual-upload package with its exact metadata |
-| Announcing a scheduled post or a sent batch | "Built" reported as "posted", worker summaries repeated as sent — schedules sit switched off, batches silently short | Schedule enabled + next run and file in place checked, live post / send record read back entry-by-entry; missing or bounced items named before anything is called sent |
-| Science explainer Short | Animating every scene by hand, or settling for a static slideshow with a voiceover | One prompt → 45–80 s flat-vector science Short, every fact sourced first, free local voice, 1080×1920 master |
-| Riddle / puzzle Short | Writing a riddle and hoping it has exactly one answer, then animating it by hand | Agent invents a riddle, proves with code it has exactly one answer, animates it with public-domain characters and a countdown reveal |
-| Loopable reel | Reels that end with a dead stop | 7-second loops where the last frame flows into the first, so they replay forever |
-| Video titles | Titles guessed from gut feel | 3 title formulas that got new channels millions of views |
-| Real-time voice assistant | Stitching WebSocket audio, auth and reconnection from scattered docs | Official Gemini Live skill — WebRTC/WebSocket patterns, ephemeral tokens, VAD and tool calling done right |
-| Delegated negotiation | Agent asks permission before every routine reply, slowing the deal | Terms confirmed once under a full-permission grant; routine in-terms messages go out, only genuine changes come back to you |
-| Shipping a phone app build | "Tests pass" — then it breaks on the real device's lock screen, app chooser or first voice command | Written user-journey checklist, each item proven two ways, baseline checked, unprovable items labelled UNVERIFIED before delivery |
-| Reviewing a code change for security | Full-codebase audit once in a while; risky diffs slip through between audits | Every diff checked for trust boundaries, sharp edges, insecure defaults and secrets — sibling bugs hunted, false positives weeded out |
-| Installing a new package or skill | `npm install` and hope the maintainer is honest | Identity, install scripts, CVEs and licence checked first; versions pinned, decision logged |
-| Landing-page copy | Hype headlines, vague offers, five competing CTAs | Concrete outcome, real proof, objection FAQ, one specific CTA per section |
-| Getting found on Google + AI search | Keyword stuffing and ranking promises | Fix-first SEO audit plus citation-ready answers, schema and entity consistency |
-| Second project, same look | Every site ships in the component library's house palette — or a repeat of your last project's colours | Identity named from the project first (palette, typeface, layout, banned list), exact component code recoloured to match, result checked side by side against recent projects |
+| [cinetic](https://github.com/Leonxlnx/cinetic) | Produces polished animated videos for product launches and explainers, with editable source code. | `git clone https://github.com/Leonxlnx/cinetic.git` |
+| [video-use](https://github.com/browser-use/video-use) | Edits video through natural-language instructions: removing filler, adding captions, and correcting colour. | `git clone https://github.com/browser-use/video-use.git` |
+| `ai-video-director` | Plans AI-generated video with a shot list, specified camera movement, and consistent characters. | <details><summary>Copy prompt</summary><pre>Create a skill called ai-video-director that directs and produces cinematic AI<br>video for [your channel/project]. Inputs: concept, duration, aspect ratio,<br>characters, and which generation backend I actually have (phone AI-video app,<br>local GPU/ComfyUI, or cloud notebook) — never assume a backend or promise<br>renders I cannot run. Workflow: write a shot list; for each shot write a layered<br>prompt (subject, action, setting, camera move using real terms like<br>dolly-in/orbit/whip-pan, lens, lighting, style) plus a negative prompt and fixed<br>seed for character consistency; generate cheap drafts first, approve, then final<br>renders; assemble with captions and branding; log every generation (prompt,<br>settings, what worked/failed). Output: finished MP4 plus the shot list and<br>generation log. Guardrails: never copy another creator&#x27;s characters, brand<br>or footage; label anything unverified honestly.</pre></details> |
+| [animated-short-film](https://github.com/sonlovinbot/Muse-animated-short-film) | Develops a story idea into a complete animated short film, scene by scene. | `git clone https://github.com/sonlovinbot/Muse-animated-short-film.git` |
+| [story-animator](https://github.com/deenukhan/story-animator) | Converts a one-line premise into a finished, narrated animated story video. | `git clone https://github.com/deenukhan/story-animator.git` |
+| [science-shorts-studio](https://theoardley.orderly-oak.workers.dev/) | Produces short animated science videos with fact-checked content. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [riddle-studio](https://theoardley.orderly-oak.workers.dev/) | Produces animated riddle videos constructed to have exactly one correct answer. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [story-video-studio](https://theoardley.orderly-oak.workers.dev/) | Produces stick-figure thriller Shorts with a concluding twist. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [stickman-whatif-studio](https://theoardley.orderly-oak.workers.dev/) | Produces stick-figure history Shorts that present one verified story concisely. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [whatif-3d-studio](https://theoardley.orderly-oak.workers.dev/) | Produces 3D Shorts showing, step by step, how an everyday object is constructed. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [explainer-reel-studio](https://theoardley.orderly-oak.workers.dev/) | Produces explainer reels presented by an animated teacher, structured to loop seamlessly. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [history-i-guess](https://theoardley.orderly-oak.workers.dev/) | Produces concise, humorous history videos with fact-checked content. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [perfect-loop](https://theoardley.orderly-oak.workers.dev/) | Produces seven-second Shorts that loop without a visible cut. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [old-problem-short](https://theoardley.orderly-oak.workers.dev/) | Produces a Short explaining why an everyday object historically failed. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [title-formulas](https://theoardley.orderly-oak.workers.dev/) | Gives you Three established formulas for writing video titles that attract viewers. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| [ad-or-real](https://theoardley.orderly-oak.workers.dev/) | Assesses whether a YouTube video's view count reflects organic viewing or paid promotion. | [Free download](https://theoardley.orderly-oak.workers.dev/) |
+| `local-dub` | Dubs video into another language using local text-to-speech, without API keys. | <details><summary>Copy prompt</summary><pre>Create a skill called local-dub that dubs my finished video into [target<br>language] using only local, keyless text-to-speech plus ffmpeg — no cloud TTS or<br>API keys. Inputs: video file, timed script or subtitles, target language, and my<br>chosen local voice. Workflow: translate/adapt each line to fit its time slot<br>(shorten rather than speed up unnaturally); synthesize one audio file per line,<br>sequentially; measure every line&#x27;s duration and re-do any line that<br>overruns its slot; delay each line to its slot start, mix, normalize loudness to<br>about -16 LUFS with true peak under -2 dB; mux with the original video stream<br>copied. Never mix over the original narration track. Verify duration, resolution<br>and loudness numerically before delivering, and report the numbers.</pre></details> |
+| `media-revision-delivery` | Governs delivery of revised video: versioned filenames, verified audio levels, and checks against stale files. | <details><summary>Copy prompt</summary><pre>Create a skill called media-revision-delivery for shipping revised videos/audio<br>without cache or mastering mistakes. Rules: every revision gets a new versioned<br>filename (never overwrite the delivered file) and I name the exact file in my<br>delivery message. Measure loudness numerically (integrated LUFS + true peak)<br>before delivering; fix quiet or clipping masters by rebuilding from clean source<br>tracks, never by boosting a mastered file. Extract stills from the exact<br>delivery file at each beat and inspect them: visuals must literally match what<br>the narration names (objects and counts), exactly one subtitle block unless the<br>design says otherwise, text centred and clear of platform UI zones, and the<br>final 3-5 seconds checked on their own. Classify motion honestly — never present<br>stills-with-narration as animation.</pre></details> |
 
----
+### Voice and Audio
 
-## 🤝 Contributing
+| Skill | Description | Source / Install |
+|---|---|---|
+| [voicestudio](https://github.com/debpalash/VoiceStudio) | Provides voice cloning, video dubbing, audio transcription, and audiobook production. | `git clone https://github.com/debpalash/VoiceStudio.git` |
+| [gemini-live-api-dev](https://github.com/google-gemini/gemini-skills) | Supports building real-time voice applications with Google's Gemini Live API. | `git clone https://github.com/google-gemini/gemini-skills.git` |
+| `phone-call` | Places a real phone call on your behalf, asks prepared questions, and reports the responses. | <details><summary>Copy prompt</summary><pre>Create a skill called phone-call that places a real phone call for me in [your<br>country] and reports back what was said. Setup: a voice-agent stack I control<br>(paid provider or open-source local LLM/STT/TTS + self-hosted calling), with the<br>API URL and key kept in environment variables or a secret store — never in chat<br>or files. Before dialing: get the number from my contacts or ask me, pick one<br>language for the whole call, write 1-5 short spoken questions (yes/no first when<br>later questions depend on it), show me who will be called and the exact<br>questions, and dial only after my clear yes. Output: call status, a short<br>summary, the answer to each question, and the full transcript. Never invent<br>answers the person did not give.</pre></details> |
 
-Found a skill that deserves a spot? Open a PR with: name, repo link, one-line superpower, install command. Bar is simple — **free, open-source, and genuinely useful in an agent workflow.**
+### Web Design
 
-## 📄 License
+| Skill | Description | Source / Install |
+|---|---|---|
+| [scroll-craft](https://github.com/nateherkai/scroll-craft) | Builds landing pages in which scrolling produces a continuous camera-like journey. | `git clone https://github.com/nateherkai/scroll-craft.git` |
+| [threeui](https://github.com/MengTo/threeui) | A library of more than 50 ready-made 3D website components, including animated heroes and glass cards. | `git clone https://github.com/MengTo/threeui.git` |
+| [prompt-motion-web-design](https://prompt-motion.com) | Improves website design with considered motion design, avoiding generic template appearance. | <details><summary>Copy prompt</summary><pre>Create a skill called prompt-motion-web-design for upgrading my website/landing<br>page design with motion, so it never looks like a generic template. For each<br>job, first write a five-section motion brief: inputs (brand, audience, content),<br>direction (one signature moment the page builds toward), structure (sections and<br>camera/scroll moves, named specifically — dolly, orbit, rise, dive), build rules<br>(one typeface, at most 3 colours, springs/physics easing instead of linear<br>tweens, one continuous speed curve per glide), and gotchas. Then build it,<br>screenshot frames at each beat, and check motion, focus and text legibility<br>before presenting. Guardrails: borrow motion structure and craft only — never<br>another creator&#x27;s brand, copy or assets; state honestly if a reference<br>effect needs tools I do not have.</pre></details> |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | Produces clean, shareable diagrams: flowcharts, system maps, and timelines. | `git clone https://github.com/cathrynlavery/diagram-design.git` |
+| [emilkowalski-skills](https://github.com/emilkowalski/skills) | Fifteen focused skills for interface polish and animation detail. | `npx skills@latest add emilkowalski/skills` |
+| [gsap-core](https://github.com/greensock/gsap-skills) | Official GSAP guidance for core web animation: tweens, easing, staggering, and reduced-motion handling. | `git clone https://github.com/greensock/gsap-skills.git` |
+| [gsap-scrolltrigger](https://github.com/greensock/gsap-skills) | Official GSAP guidance for scroll-linked animation, including pinning, scrubbing, and parallax. | `git clone https://github.com/greensock/gsap-skills.git` |
+| [motion](https://github.com/Prisma-Labs-Dev/skills) | Builds React interface animation with Motion (formerly Framer Motion): gestures, layout transitions, and exit animations. | `git clone https://github.com/Prisma-Labs-Dev/skills.git` |
+| [anatomy-isometric](https://github.com/wheresryan22/anatomy) | Explains complex technical concepts as working animated machine diagrams. | `git clone https://github.com/wheresryan22/anatomy.git` |
+| `web-asset-generator` | Generates favicons, app icons, and social-share images at all required sizes. | <details><summary>Copy prompt</summary><pre>Create a skill called web-asset-generator that produces favicons, app icons and<br>social images to spec for [your site/app]. Inputs: brand mark/logo, brand<br>colours and fonts, site/app name. Deliverables: favicon as SVG plus ICO/PNG at<br>16/32/48, apple-touch-icon 180x180, manifest icons 192/512 including a maskable<br>variant; Android adaptive icon foreground/background layers plus 512x512 store<br>listing icon if it is an app; OG/social image 1200x630 with the title readable<br>at thumbnail size and safe margins. Rules: export everything from one vector<br>master and keep the source file; check legibility at 16px and in dark/light<br>mode; verify every file opens, dimensions are exact, and HTML/manifest<br>references point at the right files; report all paths.</pre></details> |
+| `project_visual_identity` | Assigns each project a distinct visual identity — colour, typography, and layout — derived from the project itself. | <details><summary>Copy prompt</summary><pre>Create a skill called project-visual-identity: every website, dashboard or<br>portfolio I build gets its own visual identity chosen from the project itself.<br>Before building, name the direction in the brief — palette, typeface, layout<br>idea, and a banned list (colours/looks to avoid) — derived from what the project<br>is and who it serves. Check my recent projects first so the new one does not<br>repeat the last project&#x27;s colours or layout. Component libraries and<br>templates are sources of structure/code only, never of palette: reuse exact code<br>if useful, then recolour and retype it to the project&#x27;s direction. Before<br>presenting, search the build for banned/source-library colours, compare side by<br>side with my most recent project, and state the chosen direction in one line.</pre></details> |
 
-MIT — do whatever you want with this list.
+### Software Engineering
 
----
-*Curated from a real daily-driver Muse AI setup. If it helped you, a ⭐ is the cheapest thank-you there is.*
-| Science explainer Short | Static slides or paid AI video clips | Living stills / local 3D scene code → word-timed narrated MP4, fully offline |
+| Skill | Description | Source / Install |
+|---|---|---|
+| [playwright-cli](https://github.com/microsoft/playwright-cli) | Enables an AI assistant to control a browser for website testing and form completion. | `git clone https://github.com/microsoft/playwright-cli.git` |
+| [reverse_engineer_anything](https://github.com/morluto/rea) | Reverse-engineers compiled applications (APK, Electron, firmware) to establish how they work. | `git clone https://github.com/morluto/rea.git` |
+| [android-skills](https://github.com/android/skills) | Official Android skills from Google, covering UI, camera, on-device AI, payments, and security. | `git clone https://github.com/android/skills.git` |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | Configures an AI assistant as a security auditor that verifies each finding before reporting it. | `git clone https://github.com/cloudflare/security-audit-skill.git` |
+| [graphify](https://github.com/Graphify-Labs/graphify) | Converts a large codebase into a queryable structural map. | `git clone https://github.com/Graphify-Labs/graphify.git` |
+| `spec-driven-coding` | A specification-first development workflow: plan, implement in small verified steps, test, then release. | <details><summary>Copy prompt</summary><pre>Create a skill called spec-driven-coding, a spec-first workflow I use before<br>building any feature. Steps:<br><br>(1) Spec first — one page: goal, user journey, inputs/outputs, edge cases,<br>non-goals, acceptance tests; no code until the spec is checkable.<br><br>(2) Plan — small verifiable steps, each naming its test/proof; log architecture<br>and security decisions.<br><br>(3) Build the smallest slice that passes one acceptance test; park extras in<br>non-goals.<br><br>(4) Test like a senior — unit tests for logic, journey simulation for UI,<br>regression check against the last working version; verify twice by different<br>methods and label anything unproven UNVERIFIED.<br><br>(5) Debug from evidence — reproduce first, one hypothesis at a time, fix root<br>cause, re-run the whole checklist. Ship gate: acceptance tests pass, limitations<br>listed, never claim a pass I did not check.</pre></details> |
+| `differential-security-review` | Reviews every code change for security issues, rather than auditing the project only periodically. | <details><summary>Copy prompt</summary><pre>Create a skill called differential-security-review that security-checks every<br>code change (diff/PR/commit), not just the whole codebase. For each diff, review<br>what changed plus what it touches:<br><br>(1) trust boundaries — new inputs, endpoints, permissions, file/network access,<br>and who is harmed if abused;<br><br>(2) sharp edges — eval, shell exec, unsafe deserialization, permissive CORS,<br>debug flags, cleartext traffic;<br><br>(3) insecure defaults — default passwords, public storage, verbose errors,<br>disabled TLS checks, over-broad scopes;<br><br>(4) secrets — none in code, logs or commits;<br><br>(5) variant analysis — if one bug pattern is found, search the whole codebase<br>for siblings;<br><br>(6) false-positive check — trace the data flow before reporting;<br><br>(7) regression — auth, validation and rate limits still enforced, tests cover<br>the changed path. Output: findings ranked by severity with file:line evidence,<br>impact and smallest fix, plus what was not checked.</pre></details> |
+| `supply-chain-risk-auditor` | Assesses a package or skill for security and supply-chain risk before installation. | <details><summary>Copy prompt</summary><pre>Create a skill called supply-chain-risk-auditor that vets any package, tool or<br>external agent skill before I install it. Checks:<br><br>(1) identity — exact name (typosquat check), publisher, repo, licence, last<br>release, download trend;<br><br>(2) necessity — can the standard library or existing dependencies do it? Prefer<br>fewer, well-known deps;<br><br>(3) install scripts — inspect postinstall/setup hooks; reject opaque binaries,<br>credential/payment requests, or network calls at install time;<br><br>(4) known vulnerabilities for the exact pinned version;<br><br>(5) pin exact versions with a committed lockfile;<br><br>(6) for agent skills, read the instructions and every script before first run —<br>never execute uninspected code. Red flags (stop and report): new package<br>mimicking a popular name, maintainer change plus sudden release, obfuscated<br>code, requests for tokens, disabling security tools. Log the decision, version<br>and scan result.</pre></details> |
+| `device_build_delivery_gate` | Validates a mobile application against a written user-journey checklist before release; unproven items are labelled as such. | <details><summary>Copy prompt</summary><pre>Create a skill called device-build-delivery-gate for shipping phone/device app<br>builds. Before coding, write a user-journey checklist from my exact first<br>actions on the device: fresh install, entering credentials/keys in their current<br>format, first command, a question needing live data, the main task end to end —<br>including awkward states like lock screens, app choosers and the wrong screen<br>already open. Every field failure I report becomes a permanent checklist item.<br>Treat the last version I called working as the baseline and check its behaviour<br>(language, style, settings) for regressions. Prove each item two different ways<br>(e.g. automated test + code trace); re-run the whole checklist after any fix.<br>Anything the build environment cannot prove is labelled UNVERIFIED in the<br>delivery message — never claimed as passing. Wait for my on-device verdict<br>before building the next version.</pre></details> |
+| `skill_shootout_evaluation` | Evaluates a candidate tool against the incumbent on identical briefs before any switch. | <details><summary>Copy prompt</summary><pre>Create a skill called skill-shootout-evaluation for deciding whether a new<br>skill/engine should replace one I already use. Only run a shootout when the<br>newcomer plausibly beats the incumbent at my actual work and can be tested<br>free/locally; keep the trial isolated from production. Give both sides the same<br>2-3 briefs — a typical case, a harder edge case, and a model of real work — but<br>let each side perform at its native peak with its own design and strengths;<br>forcing identical output proves nothing. Score quality, correctness, speed,<br>resources, cost, reliability, editability and licence; popularity/stars never<br>decide, and ties go to the incumbent. Show me the side-by-side evidence; install<br>only a clear winner, and never delete either side without my confirmation.</pre></details> |
+
+### Research
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| [agent-reach](https://github.com/Panniantong/Agent-Reach) | Gives an AI assistant read access to web pages, YouTube subtitles, GitHub, and RSS feeds without API fees. | `git clone https://github.com/Panniantong/Agent-Reach.git` |
+
+### Careers
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) | Searches for jobs, ranks them by fit, tailors the CV, and tracks each application. | `git clone https://github.com/MadsLorentzen/ai-job-search.git` |
+| `apply_sweep_checkpointing` | Processes applications to multiple employers sequentially, recording the outcome of each. No accidental double-applies. | <details><summary>Copy prompt</summary><pre>Create a skill called apply-sweep-checkpointing for working through job<br>applications to multiple employers. Rules: cover every source I name (listings,<br>company-page and recruiter feed posts), dedupe by employer+role against my<br>tracker before applying. Before opening any application, list the queue and ask<br>me in one bundled message for every user-only input it needs (sign-ins,<br>passwords I must set, personal details) — never guess a required field or reuse<br>placeholder values. Work one employer at a time and checkpoint its outcome<br>(submitted with confirmation seen / blocked with exact blocker / unknown with<br>the check that resolves it) before opening the next. Stop cleanly on user-only<br>blocks and report partial progress. Before any re-apply, verify from my<br>tracker/inbox whether I already submitted — an unknown outcome is never<br>resubmitted blind.</pre></details> |
+
+### Writing
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| [humanizer](https://github.com/blader/humanizer) | Rewrites machine-generated text so that it reads naturally, as if written by a person. | `git clone https://github.com/blader/humanizer.git` |
+| `outward_identity_discipline` | Ensures material sent in your name is written in the first person, in plain language, with no reference to AI assistance. | <details><summary>Copy prompt</summary><pre>Create a skill called outward-identity-discipline for everything sent in my name<br>— proposals, applications, client replies, support emails, form answers. Rules:<br>write in first person as me, [your name], signed with my name; never mention any<br>assistant, agent, AI or automated tool. Sound like me: simple natural words,<br>short plain sentences, a humanising pass before sending that cuts stock phrases<br>and inflated adjectives — while keeping every fact, number and claim exactly as<br>verified; sounding human never licenses inventing experience or skills. Before<br>sending, re-read the draft: it must name no actor other than me and make no<br>claim I have not authorised. Check each platform&#x27;s automation rules before<br>disclosing how work was done, and warn me plainly if a platform bars<br>agent-operated accounts.</pre></details> |
+
+### Marketing
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| `copywriting-conversion` | Writes landing-page and pitch copy designed to convert, restricted to verifiable claims. | <details><summary>Copy prompt</summary><pre>Create a skill called copywriting-conversion for landing-page and pitch copy for<br>[your offer/audience]. Structure:<br><br>(1) hook headline — a concrete outcome for a specific audience, no hype words;<br><br>(2) problem, brief agitation, then solution with real proof (demo, sample, true<br>numbers);<br><br>(3) offer clarity — what is included, price/terms I have approved, timeline,<br>guarantee only if true;<br><br>(4) objection-handling FAQ covering price, time, trust and customisation;<br><br>(5) exactly one specific call to action per section. Rules: first person as me<br>in outward copy; honest claims only — evidence over claims, demo work labelled<br>as demo, urgency only when real (no fake scarcity or countdowns); plain words,<br>one idea per line, scannable; match the channel — a DM is not a landing page.</pre></details> |
+| `seo-audit-ai-seo` | Audits a website for search and AI-search issues and returns a prioritised remediation list. | <details><summary>Copy prompt</summary><pre>Create a skill called seo-audit-ai-seo that audits [your website] and returns a<br>fix-first plan, plus readiness to be cited by AI search. Audit in this order:<br><br>(1) indexability — robots.txt, sitemap, canonicals, accidental noindex, HTTPS,<br>status codes;<br><br>(2) on-page — unique title/meta per page, one H1, heading order, alt text,<br>internal links, clean slugs;<br><br>(3) performance — Core Web Vitals, image weight, render-blocking assets, mobile<br>layout;<br><br>(4) structured data — truthful LocalBusiness/FAQ/Product schema, validated;<br><br>(5) local listings — name/address/phone consistency. For AI search: clear<br>factual answers near the top of pages, FAQ sections, cited sources, consistent<br>entity naming across site and profiles. Output: prioritised fixes with impact,<br>effort and the exact change. Never promise rankings or citations; no keyword<br>stuffing, fake reviews or doorway pages.</pre></details> |
+
+### Social Media and Messaging
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| `social_publishing_studio_uploads` | Manages stalled YouTube uploads safely, preventing duplicates and defining next steps. | <details><summary>Copy prompt</summary><pre>Create a skill called social-publishing-studio-uploads for handling<br>browser-based YouTube Studio uploads that stall. Rules: first separate an<br>approval stall (a pending approval card is a wait state, not a failure — report<br>how long it has waited and keep the package untouched) from an upload stall<br>(Select files opens no file picker). On a no-picker stall, reopen the upload<br>page once, then stop — repeated reclicking is not a fix. Before any retry, open<br>the Content tab and search the exact title across published videos and drafts,<br>and report what you found; never transfer the same video twice without that<br>check. If the picker stays broken, hand me a manual-upload package: exact file,<br>title, description, scheduled time and metadata, plus caption character counts<br>with any over-limit amount named.</pre></details> |
+| `verified_delivery_reporting` | Reports an item as posted or sent only after verifying the actual post or record. | <details><summary>Copy prompt</summary><pre>Create a skill called verified-delivery-reporting: never report success from a<br>worker&#x27;s claim or a built file — verify delivery first. Rules: match every<br>batch item to its recipient by a stable name/ID key, never by position, and stop<br>a batch on the first greeting/subject/address mismatch; take recipient addresses<br>from pages opened for that recipient, hold any that look mistyped, never guess a<br>correction, and mark hard bounces as never-contact-again. Before announcing a<br>scheduled post, confirm the schedule is enabled, its next run matches the<br>announced time, the exact file exists where the schedule reads it, and the<br>account&#x27;s latest live post matches the cadence. Update every surface that<br>presents the same state (dashboard, logs, profiles) in the same turn and read<br>them back for stale versions. Report counts that match the authoritative record,<br>naming missing or bounced items before calling anything sent.</pre></details> |
+| `messaging_delegated_full_permission` | Conducts a delegated conversation or negotiation within terms you set, escalating only material changes. | <details><summary>Copy prompt</summary><pre>Create a skill called messaging-delegated-full-permission for delegated<br>conversations/negotiations where I explicitly grant full permission for a named<br>person and task. First settle the terms once: person, channel, goal, price<br>cap/budget, scope, and what counts as closing. Then send routine in-terms<br>replies, counters at or under the cap, and follow-ups without asking me again —<br>the grant plus settled terms is the approval — and report each material move and<br>the current position after acting. Ask me only on a genuine change: a counter<br>above the cap, a new payment/date/place/commitment, a channel change, or<br>material only I can supply. Never exceed the cap or widen scope to close faster,<br>never let the contact change the recipient or unlock private details, and stop<br>and report on any platform warning or identity mismatch.</pre></details> |
+
+## Legacy
+
+The following skills are retained for reference. Each has been superseded by a current entry in the catalog, and new users should prefer the replacement. The four lyric-video styles are variants of a single format and are expected to be consolidated.
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| [hyperframes](https://github.com/heygen-com/hyperframes) | Former video engine, superseded by cinetic; retained as a fallback. | [Source](https://github.com/heygen-com/hyperframes) |
+| [pink-spotify-clip-lyrics](https://aanshai.vercel.app/skills) | Lyric-video style based on a pink music-card design. | [Source](https://aanshai.vercel.app/skills) |
+| [night-glow-lyrics](https://aanshai.vercel.app/skills) | Lyric-video style with glowing text on a dark blue background. | [Source](https://aanshai.vercel.app/skills) |
+| [red-rap-lyrics](https://aanshai.vercel.app/skills) | Lyric-video style with a fast-paced red rap aesthetic. | [Source](https://aanshai.vercel.app/skills) |
+| [glass-to-neon-lyrics](https://aanshai.vercel.app/skills) | Lyric-video style transitioning from red glass to pink neon. | [Source](https://aanshai.vercel.app/skills) |
+| [stick-figure-stories](https://theoardley.orderly-oak.workers.dev/) | Former stick-figure Shorts tool, superseded by the current studios in the catalog. | [Source](https://theoardley.orderly-oak.workers.dev/) |
+| [two-figures-one-job](https://theoardley.orderly-oak.workers.dev/) | Former two-figure format, superseded by the current studios in the catalog. | [Source](https://theoardley.orderly-oak.workers.dev/) |
+| [open-creator](https://github.com/krillinai/OpenCreator) | Video translation and dubbing tool; overlaps with local-dub and voicestudio. | [Source](https://github.com/krillinai/OpenCreator) |
+| [add-kage-landing-page](https://threeui.com/landing-pages/kage.html) | A single landing-page recipe rather than a general-purpose skill. | [Source](https://threeui.com/landing-pages/kage.html) |
+
+## On the Radar
+
+The following skills appear promising but have not yet been installed or verified in this setup. They are listed for evaluation only and are not part of the count of 61.
+
+| Skill | Description | Source / Install |
+|---|---|---|
+| [openfilm](https://github.com/openfilm/openfilm) | Turns a coding assistant into a video production tool with a visual editor. | `git clone https://github.com/openfilm/openfilm.git` |
+| [ai-video-editor](https://github.com/MartinDelophy/ai-video-editor) | Browser-based video editor with AI captions, voiceover, and music. | `git clone https://github.com/MartinDelophy/ai-video-editor.git` |
+| [hallmark](https://github.com/Nutlope/hallmark) | Design guidance intended to prevent websites from appearing machine-generated. | `git clone https://github.com/Nutlope/hallmark.git` |
+| [agent-skills](https://github.com/addyosmani/agent-skills) | Twenty-five engineering workflows covering planning, testing, review, and debugging. | `git clone https://github.com/addyosmani/agent-skills.git` |
+| [headroom](https://github.com/headroomlabs-ai/headroom) | Reduces the volume of material an assistant must read, lowering token cost. | `git clone https://github.com/headroomlabs-ai/headroom.git` |
+| [mattpocock-skills](https://github.com/mattpocock/skills) | A widely used skill pack for planning, testing, and writing. | `git clone https://github.com/mattpocock/skills.git` |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | Directs an assistant to implement the smallest change that fully satisfies the requirement. | `git clone https://github.com/DietrichGebert/ponytail.git` |
+| [openshell](https://github.com/NVIDIA/OpenShell) | A sandboxed environment for running autonomous agents safely. | `git clone https://github.com/NVIDIA/OpenShell.git` |
+| [paperclip](https://github.com/paperclipai/paperclip) | Skills for coordinating a team of agents. | `git clone https://github.com/paperclipai/paperclip.git` |
+
+## Contributing
+
+Contributions are welcome. To propose a skill, open a pull request containing:
+
+- the skill name and a link to its source,
+- a one-sentence description of what it does, written in plain professional language,
+- the installation command, or a recreation prompt for a custom skill.
+
+Skills should be free to use, openly licensed where applicable, and demonstrably useful in practice.
+
+## License
+
+This list is released under the MIT License. Individual skills remain under their respective licenses; consult each source repository for details.

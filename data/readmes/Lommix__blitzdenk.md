@@ -1,12 +1,12 @@
 # Blitzdenk
 
-A minimal self improving coding harness for POSIX. No dependencies, vendored Lua.
+A minimal coding harness for POSIX. No dependencies, vendored Lua.
 Ships as a single <2MB binary using less then 99MB of ram.
 
-Blitzdenk is a mix between PI and DeepSeek-Harness. But native and based
+Blitzdenk is a mix between PI and DeepSeek-Harness. Native and based
 on Lua for extension.
 
-![demo](docs/assets/screenshot.png)
+![Blitzdenk builds its own sidebar, hot reloads it, then fixes a bug with three parallel reviewers](docs/assets/demo.gif)
 
 ```shell
 curl -fsSL https://raw.githubusercontent.com/Lommix/blitzdenk/master/install.sh | sh

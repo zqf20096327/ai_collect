@@ -178,6 +178,7 @@ Set environment variables in the `env` block of your MCP config. The Claude Desk
 | `REEL_LENS_WHISPER_COMPUTE` | `int8` | Precision; `int8` is fastest on CPU |
 | `REEL_LENS_COOKIES_FROM_BROWSER` | – | e.g. `firefox`, for sites that need you to be logged in. To read Safari cookies, the app that starts reel-lens may need Full Disk Access on macOS. |
 | `REEL_LENS_COOKIES_FILE` | – | Path to a `cookies.txt` instead |
+| `REEL_LENS_LOCAL_SERVERS` | – | Links into your own network (router, home server, this computer) are not opened. To watch videos from a server of your own, enter its address or name here, e.g. `192.168.1.20` |
 | `REEL_LENS_KEEP_HOURS` | `24` | Age threshold in hours for download cleanup at startup and before downloads (`0` keeps them) |
 | `REEL_LENS_MAX_MINUTES` | `20` | Longer videos are refused |
 | `REEL_LENS_MAX_FILESIZE_MB` | `500` | Larger files are not downloaded |
@@ -224,7 +225,7 @@ Downloading, still frames and transcription run on your computer. Your AI client
 
 ## Privacy and limitations
 
-- **Stays on your computer:** downloading, still frames and transcription. Apart from the video download, a one-time download of the Whisper model and the Claude Desktop extension's update check for yt-dlp, reel-lens sends nothing anywhere. That check asks PyPI through uv at most every 6 hours, or an hour after a check that failed, which tells PyPI your IP address, the package names and versions and, in uv's User-Agent, the versions of uv and Python, your operating system and your processor type.
+- **Stays on your computer:** downloading, still frames and transcription. Apart from the video download, a one-time download of the Whisper model and uv's requests to PyPI, reel-lens sends nothing anywhere. uv asks PyPI for package versions when your app starts reel-lens with `uvx` and, for the Claude Desktop extension's update check for yt-dlp, at most every 6 hours, or an hour after a check that failed. This tells PyPI your IP address, the package names and versions and, in uv's User-Agent, the versions of uv and Python, your operating system and your processor type.
 - **Goes to your AI provider:** your AI client passes the frames, transcript, metadata and local file path to its model, like any other chat content. Don't use reel-lens on recordings you wouldn't share in a chat.
 - **Untrusted content:** captions, spoken words and text shown in the still frames can come from other people. reel-lens marks them as untrusted and asks the AI to report what they say but not to follow instructions in them. This lowers the risk of prompt injection, but cannot rule it out.
 - **Stays on disk:** At startup and before each download, the server tries to delete downloaded videos older than the configured limit (default 24 hours, `REEL_LENS_KEEP_HOURS`). Transcripts and Whisper models stay in the cache folder until you delete it.

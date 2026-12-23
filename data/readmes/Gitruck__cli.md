@@ -8,6 +8,7 @@
 <p>剪口播 · 切高光 · 做解说 · 配画面 · 叠动效 · 上字幕</p>
 
 <p>
+<a href="#product-map">产品地图</a> ·
 <a href="#demo">观看演示</a> ·
 <a href="#quick-start">快速开始</a> ·
 <a href="https://hocassian.feishu.cn/wiki/HCFpwoF7SivIFbkKosgcFMcEnxk">使用教程</a> ·
@@ -32,6 +33,12 @@
 **gtrk 是为 AI Agent 准备的视频创作 CLI。** 在 Codex、Claude Code、Cursor、TRAE 等支持 Skills 的 Agent 里说需求，Agent 调用 gtrk 完成剪辑与装配，你在客户端里看效果、挑素材、调细节。
 
 从一条口播、一场访谈、一篇稿子或一组旅拍素材开始。把粗剪、配画面、动态图、配乐和字幕接成工作流，也可以单独调用其中一个工具。**你负责创意和判断，gtrk 负责执行。**
+
+<a id="product-map"></a>
+
+[![同合智创产品地图。即剪内置 Agent（penguin-harness）、外部 Agent 和脚本都能调用 gtrk-cli，配合 gtrk-library 与同合云引擎制作可编辑工程。网页工具箱和开发者 API 也可独立使用。](assets/readme/product-map.svg)](assets/readme/product-map.svg)
+
+例如，做一组访谈短片时，可以让 Agent 找出高光，用本地素材库按台词找补充画面，再到[即剪客户端](https://cloud.ai-mcn.tv/zh-CN/download)逐条精修。只想给一段录音降噪，可以直接用[同合智创工具箱](https://tools.ai-mcn.tv/zh-CN)。要把这些能力接入自己的产品，参阅[同合云 API 快速开始](https://cloud.ai-mcn.tv/zh-CN/docs/quick-start)。
 
 <a id="demo"></a>
 
@@ -169,16 +176,6 @@ codex plugin add gtrk@gitruck
 - **栏目风格可以复用。** 字体、配色、画面语言和创作规则可通过自己的 Skills 与栏目配置延续到下一期。
 
 ## 一份工程，贯穿全程
-
-```mermaid
-flowchart LR
-    A["你在 Agent 里说需求"] --> B["gtrk CLI 执行"]
-    B <--> C["同合云分析与处理"]
-    B --> D["本地 .gtrk 工程"]
-    D <--> E["客户端预览与精修"]
-    D --> F["CLI 渲染 MP4"]
-    E --> G["导出成片 / 支持的剪辑工程"]
-```
 
 **有两种对话方式：在客户端里点顶栏「导出」左边的「AI」按钮直接对话（内置 AI，按用量扣积分），或在你自己的 Agent 里对话。** 两条路改的是同一份工程，改完在客户端查看效果、继续精修；也可以用 `gtrk render` 渲染成片。需要云端渲染的动态图会单独计费，缓存可复用。
 

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="readme/README.ja.md">日本語</a> · <a href="readme/README.zh-CN.md">简体中文</a> · <a href="readme/README.ko.md">한국어</a> · <a href="readme/README.es.md">Español</a> · <a href="readme/README.pt-BR.md">Português (Brasil)</a>
+  <b>English</b> · <a href="readme/README.ja.md">日本語</a> · <a href="readme/README.zh-CN.md">简体中文</a> · <a href="readme/README.ko.md">한국어</a> · <a href="readme/README.es.md">Español</a> · <a href="readme/README.pt-BR.md">Português (Brasil)</a> · <a href="readme/README.id.md">Bahasa Indonesia</a>
 </p>
 
 <h3 align="center">Open-source 2D skeletal animation for games and film.</h3>
@@ -106,7 +106,7 @@ runtimes and the MCP server. The pages are also in [`docs/`](docs/).
 - **AutoRig**: a layered PSD, SVG or Aseprite file becomes an editable rig in one step: bones, joints,
   bending meshes and IK.
 - **An interface built on one design language**: dock any panel anywhere or into another's tabs, a Rig
-  panel, saved layouts, and themes (Rigby Dark, Mammoth, Rigby Light, or your own `.rigbytheme`).
+  panel, saved layouts, and themes (Rigby Dark, Mammoth, Mantis, Rigby Light, or your own `.rigbytheme`).
 - **Full rigging toolset**: bones and point bones, weighted meshes with locked points and holes, linked
   meshes, image sequences, skins, events, clipping and paths, with IK, transform, path, physics and
   slider constraints that never jump. Test a pose or let the bone wiggle while you paint weights, and
@@ -123,7 +123,8 @@ runtimes and the MCP server. The pages are also in [`docs/`](docs/).
   the runtimes. See [Scenes](https://rigby2d.com/docs/scenes.html).
 - **Your work is safe**: saves that never leave a half-written file, `.rigby1` backups like Blender's
   `.blend1`, auto-save, and crash recovery. See [Saving and recovery](https://rigby2d.com/docs/recovery.html).
-- **Preferences and add-ons**: the language (English, Japanese, Chinese, Korean, Spanish, Portuguese),
+- **Preferences and add-ons**: the language (English, Japanese, Simplified and Traditional Chinese, Korean, Spanish,
+  Portuguese, Russian, Italian, Indonesian),
   interface scale, shortcuts with Reference and Blender-like keys, and an add-on gallery for sandboxed
   Python add-ons. See [Add-ons](https://rigby2d.com/docs/addons.html).
 - **Coming from other tools**: opens Spine exports (with a migration checker), DragonBones projects and
@@ -198,7 +199,8 @@ See [Privacy](https://rigby2d.com/docs/privacy.html) for everything the app read
   or the `.deb` from [Releases](https://github.com/jaisurya-dev-art/rigby2d/releases). See
   [Installation](https://rigby2d.com/docs/installation.html) for the first start.
 - **AI assistants (optional):** install [Rigby2D-AI.mcpb](https://github.com/jaisurya-dev-art/rigby2d/releases/latest/download/Rigby2D-AI.mcpb)
-  in Claude Desktop, or see the [MCP guide](https://rigby2d.com/docs/mcp.html).
+  in Claude Desktop, or see the [MCP guide](https://rigby2d.com/docs/mcp.html). The
+  [Rigby2D skill](skills/rigby2d/SKILL.md) teaches an assistant the `.rigby` format, also without the server.
 - **From source** (Node.js 20+ and the [Tauri prerequisites](https://tauri.app/start/prerequisites/)):
 
 ```bash
@@ -217,6 +219,7 @@ src/core/       Runtime: data model, skeleton JSON/.skel + atlas I/O, pose evalu
 src/editor/     Editor UI: viewport, tree, inspector, dopesheet, graph editor, import/export, scripting
 src/webgl/      Reference WebGL renderer for the runtime
 src/mcp/        Model Context Protocol server for AI assistants
+skills/         Skill that teaches AI assistants the .rigby format
 runtimes/       Rust, C++ (Defold), Godot, Unity, Cocos Creator, Phaser, PixiJS and Ren'Py runtimes
 site/           Website and documentation site (GitHub Pages)
 docs/           Documentation pages and images

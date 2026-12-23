@@ -12,6 +12,13 @@ frugl app
 
 No Homebrew? See [other ways to install](docs/guide.md#install).
 
+Or paste this into your coding agent:
+
+```
+Set up frugl from https://github.com/ambujone/frugl and read its skill.
+Then make me a small AI that answers the questions in questions.csv.
+```
+
 **Start from a spreadsheet.** `frugl app` opens a page on your computer. Give it a CSV
 file with a question and the right answer in each row, train with a few clicks and see
 the answers before and after. In our run a small model sorted 0 of 31 new requests
@@ -20,7 +27,8 @@ cores. [Watch that run](https://ambujone.github.io/frugl/app.html).
 
 You pay nothing for a call. On 187 real receipts a tiny AI on a laptop got 154 fully
 right and Claude Opus got 169. For a million receipts Claude Opus costs about $9,000 at
-list price without discounts. [See the receipts](https://ambujone.github.io/frugl/receipts.html).
+list price without discounts. [Check every answer
+yourself](https://ambujone.github.io/frugl/receipts.html).
 
 It can also learn a style:
 
@@ -40,6 +48,7 @@ It can also learn a style:
 **[Pick a quickstart](#quickstarts)** or
 **[build your own AI in your browser](https://ambujone.github.io/frugl/teach.html)**
 with no login and no install.
+[Try it now on Hugging Face](https://huggingface.co/spaces/ambuj1/build-your-own-ai) in 3 presses.
 
 ## Quickstarts
 
@@ -96,19 +105,36 @@ score](docs/guide.md#training-with-a-reward-grpo) with your own test or a
 
 **$0 for a million receipts with your own AI and about $9,000 with Claude Opus.** Your
 data stays with you. [See the test](https://ambujone.github.io/frugl/receipts.html).
-This runs a small model on your computer behind OpenAI's API. The first run downloads
-269 MB:
+This runs a small model on your computer behind OpenAI's API at
+`http://127.0.0.1:8080/v1`. The first run downloads 269 MB:
 
 ```
 frugl serve HuggingFaceTB/SmolLM2-135M-Instruct
 ```
 
-```python
-client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="any")
+The guide has [the Python lines and how to serve a model that you
+trained](docs/guide.md#serving). You can also
+[run it in Ollama](docs/guide.md#use-your-model-in-ollama).
+
+### Train on an air-gapped computer
+
+**Teach, test and ask your AI with no network at all.** It fits work where data may not
+leave the building, as in defence, banks and hospitals. On a computer with internet get
+the model once:
+
+```
+frugl download HuggingFaceTB/SmolLM2-135M-Instruct
 ```
 
-To serve a model that you trained [give its files](docs/guide.md#serving). You can also
-[run it in Ollama](docs/guide.md#use-your-model-in-ollama).
+Copy `frugl` and the folder `~/.cache/frugl/hf` to the same places on the air-gapped
+computer. It also needs a C compiler. Then start from your own file there:
+
+```
+frugl new tickets.csv --job labels -o tickets
+```
+
+It prints the commands to train, score and ask. Your security team can
+[check frugl before you bring it in](docs/air-gapped.md).
 
 ### See if a model fits before you train it
 
@@ -119,6 +145,8 @@ frugl fit Qwen/Qwen3-0.6B --task lora
 ```
 
 It says how much memory the training needs and what to change if you have less.
+
+[See what you can train on your computer](https://ambujone.github.io/frugl/what-can-you-train.html) with 8 to 64 GB and copy the command.
 
 ### Change the model itself
 
@@ -160,9 +188,8 @@ was right. This tiny AI knows only the questions in your file. For questions in 
 words ask your agent to teach a small open model.
 
 It can also learn to sort your support tickets or pull the fields out of your
-receipts from a table with examples. Then your agent tests it on rows that it never
-saw. It shows you how many are right and how many you get right by always giving the
-most common answer.
+receipts. Then your agent [tests it on rows that it never
+saw](docs/guide.md#from-a-data-file-to-a-model).
 
 The training sends your data nowhere, but the company behind your agent gets what the
 agent reads.
@@ -200,12 +227,35 @@ training step from 15.40 GiB to 8.25 GiB and then ran it on a laptop with no fan
   [Check your model](https://ambujone.github.io/frugl/) in your browser.
 - **No outside packages.** You install frugl and a C compiler.
 
-frugl is a special-purpose programming language for LLMs, like SQL is for
-databases. You describe the model and the compiler plans the memory and writes
-the code.
+frugl is a programming language and compiler for training LLMs. You describe the
+model and the compiler plans the memory and writes the code.
 [The evidence](#the-evidence) has the numbers behind each line above.
 
 [![test](https://github.com/ambujone/frugl/actions/workflows/test.yml/badge.svg)](https://github.com/ambujone/frugl/actions/workflows/test.yml)
+
+## For LLM researchers
+
+**Write the model, the loss and the optimizer in one file.** frugl works out the
+gradients and compiles the training step.
+
+- **Shapes while you type.** [Set up your editor](editors/README.md) and it shows the
+  shape of every `let` and each error at its place.
+- **Your own optimizer.** [Muon takes 13 lines](docs/language.md#optimizers-that-see-the-whole-param)
+  of frugl: `frugl train examples/muon/muon.frugl`
+- **Your own loss.** [Train on preference pairs with DPO](docs/guide.md#training-on-preferences-dpo).
+  The loss is a few lines in your program.
+- **Benchmarks.** [Score HellaSwag, ARC and MMLU](docs/guide.md#multiple-choice-benchmarks)
+  the way lm-evaluation-harness does:
+  `frugl score HuggingFaceTB/SmolLM2-135M --choices arc_easy.jsonl`
+- **Sharpness.** [See how sharp the loss is](docs/how-it-works.md#gradients-of-gradients)
+  while a GPT trains. PyTorch gives the same largest eigenvalue on two small GPTs.
+- **Images.** [`conv2d`](docs/language.md#convolutions-with-conv2d) has the gradients of
+  PyTorch and you can take gradients of them again. [A small CNN](examples/cnn/cnn.frugl)
+  reads handwritten digits.
+- **Quick reruns.** frugl keeps the [compiled step](docs/guide.md#the-tiny-example), so the
+  next run of the same program starts without compiling.
+
+More to run is in the [examples](examples/README.md).
 
 ## Try it in 5 minutes
 
@@ -260,25 +310,21 @@ echo "Where should I go on holiday?" |
 Arr, choose a port city or island, matey, where the sea be calmer.
 ```
 
-On an M4 MacBook Air the training took 48 seconds plus 14 seconds of compiling
-the first time. On a free 4-CPU Kaggle machine it took 9 to 14 minutes. With
-an NVIDIA GPU and `nvcc` add `--backend cuda` to the `train` and `chat` lines.
+With an NVIDIA GPU and `nvcc` add `--backend cuda` to the `train` and `chat` lines.
+The guide has [the times](docs/guide.md#the-quick-start-in-detail).
 
-**4. Run it in Ollama.** This writes your model as one GGUF file that
-[Ollama](https://ollama.com/download) can run:
+**4. Run it in Ollama.** This writes your model as one GGUF file for
+[Ollama](https://ollama.com/download) and prints the command that loads it, which
+is the second line here:
 
 ```
-frugl export smol/pirate.frugl --load pirate.ck --merge-lora --gguf -o pirate.gguf
-cat > Modelfile <<'EOF'
-FROM ./pirate.gguf
-SYSTEM You are a helpful AI assistant named SmolLM, trained by Hugging Face
-PARAMETER temperature 0
-EOF
-ollama create pirate -f Modelfile
+frugl export smol/pirate.frugl --load pirate.ck --merge-lora --ollama -o pirate.gguf
+ollama create pirate -f pirate.Modelfile
 ollama run pirate "Where should I go on holiday?"
 ```
 
-It gave the same reply in Ollama 0.40.21 on an M4 MacBook Air. The guide says
+Ollama then writes the chat format that the model learned. With temperature 0 it
+gave the same reply in Ollama 0.40.21 on an M4 MacBook Air. The guide says
 [which models export this way](docs/guide.md#use-your-model-in-ollama).
 
 **5. Use your own data.** Put your chats in `smol/train.jsonl` with one on each
@@ -322,7 +368,7 @@ seconds the first time.
   on a Tesla T4 and at 2,564 MiB in PyTorch 2.16. A tiny GPT took 0.5 ms a step and
   1.2 ms in PyTorch at its fastest setting. All of it in 32 bits with the same losses
   ([the test](docs/benchmarks.md#against-pytorch-on-a-tesla-t4)).
-- **No outside packages.** All 12 packages in
+- **No outside packages.** All 13 packages in
   [Cargo.lock](https://github.com/ambujone/frugl/blob/main/Cargo.lock) are
   frugl's own. It needs a C compiler.
 
@@ -389,6 +435,10 @@ and I will add it to this list.
 - [Language](docs/language.md): how to write a model and its training run
 - [How it works](docs/how-it-works.md): one line followed from source to C
 - [What frugl checks, tests and trusts](docs/trust.md): how far you can rely on it
+- [Check frugl before you bring it in](docs/air-gapped.md): where it comes from,
+  what is inside and what it connects to
+- [Sealed runs](docs/sealed.md): let a program improve your model overnight
+  while frugl refuses a run that breaks your rules
 - [How it is checked](docs/architecture.md#how-it-is-checked),
   [what is next](docs/architecture.md#what-is-next) and the
   [examples](examples/README.md)

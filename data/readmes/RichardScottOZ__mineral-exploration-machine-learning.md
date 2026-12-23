@@ -1115,6 +1115,33 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 * [Magnetics Information Consortium](https://www2.earthref.org/MagIC/search) -> paleomagnetic, geomagnetic, rock magnetic
 * [Earthchem](https://www.earthchem.org/) -> Community-driven preservation, discovery, access, and visualization of geochemical, geochronological, and petrological data
 * [PANGAEA](https://www.pangaea.de/) -> Earth and environmental science data 
+* [Public-Mineral-Exploration-Data](https://github.com/RichardScottOZ/Public-Mineral-Exploration-Data) -> Unified 13-domain global mineral exploration catalog (163 portals, 227k+ curated rows across geophysics, geology maps, drilling, geochemistry, geochronology, deposits, 3D models, tenements & prospectivity)
+* [ASI PRISMA Hyperspectral Mission (30m VNIR-SWIR)](https://prisma.asi.it/) -> remote sensing (HDF5)
+* [AusGeochem / Lithodat Open Geochemistry & Geochronology Platform](https://www.ausgeochem.org/) -> geochemistry (REST_API)
+* [AuScope EarthBank (formerly AusGeochem — powered by Lithodat / LithoSurfer)](https://www.earthbank.au/) -> open cloud platform for U-Pb, Ar-Ar, fission-track, (U-Th)/He thermochronology, Lu-Hf/Sm-Nd isotopes & whole-rock geochemistry (73+ DataCite DOI packages `10.58024/*` incl. OSNACA + 4,894 IGSN samples; [Lithodat](https://www.lithodat.com/))
+* [Copernicus GLO-30 / GLO-90 Global Digital Elevation Model](https://dataspace.copernicus.eu/) -> topography
+* [DLR EnMAP Hyperspectral Satellite Mission (30m VNIR-SWIR)](https://www.enmap.org/) -> remote sensing (TIF)
+* [EarthChem Portal / GEOROC / PetDB Global Geochemistry](https://portal.earthchem.org) -> geochemistry (REST_API)
+* [EarthScope / IRIS EMC 3D Earth Model Catalog](https://data.earthscope.org/app/products/portal/emc_model_catalog.html) -> 3d models, geophysics
+* [Element 84 Earth Search STAC API (Sentinel-2 / Landsat / Copernicus DEM)](https://earth-search.aws.element84.com/v1) -> remote sensing (STAC_API)
+* [FABDEM (Forest And Buildings removed Copernicus 30m DEM)](https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn) -> topography (COG)
+* [GEBCO Global Bathymetry & Topography Grid (15 arc-sec)](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) -> topography (NC)
+* [GEOROC 2.0 / DIGIS Global Geochemistry of Rocks of the Oceans and Continents](https://georoc.eu/) -> geochemistry (DATAVERSE_CSV)
+* [Geochron.org (EarthChem / IEDA Global U-Pb & Ar-Ar Geochronology)](https://www.geochron.org/) -> geochronology (REST_API)
+* [IAEA UThDEPO (World Uranium & Thorium Deposits), NFCFDB & Radiometrics Publications](https://infcis.iaea.org/UTHDEPO/Deposits) -> geophysics
+* [ICGEM Global Gravity Field Models (GFZ)](https://icgem.gfz-potsdam.de/tom_longtime) -> geophysics
+* [Microsoft Planetary Computer STAC API (ASTER L1T / Sentinel-2 / Landsat / NASADEM)](https://planetarycomputer.microsoft.com/) -> remote sensing (STAC_API)
+* [NASA / JPL ECOSTRESS Spectral Library v1.0](https://speclib.jpl.nasa.gov/) -> remote sensing
+* [NASA / JPL EMIT L2B Estimated Surface Mineral Identification (ISS Hyperspectral)](https://earth.jpl.nasa.gov/emit/) -> remote sensing (NC)
+* [NASADEM / SRTM 1-Arc-Second Global (30m)](https://www.earthdata.nasa.gov/data/projects/nasadem) -> topography (COG)
+* [OneGeology Global Portal (WMS / WFS Registry)](https://portal.onegeology.org) -> geology maps (WFS)
+* [OpenTopography Global DEM & LiDAR API](https://opentopography.org/) -> topography (REST_API)
+* [PetDB — Petrological Database of the Ocean Floor (EarthChem / IEDA)](https://search.earthchem.org/) -> geochemistry (REST_API)
+* [USGS Global Airborne Electromagnetic (AEM) Catalog](https://apps.usgs.gov/aemcatalog/) -> geophysics (ARCGIS)
+* [USGS Spectral Library Version 7 & NASA/JPL EMIT / ECOSTRESS](https://crustal.usgs.gov/speclab/QueryAll07a.php) -> remote sensing
+### Antarctica
+* [British Antarctic Survey (BAS) Solid Earth & Polar Geophysics](https://data.bas.ac.uk/datasets.php?topic=Solid+Earth&term=Geomagnetism) -> geophysics, petrophysics
+* [SCAR ADMAP / Bedmap Antarctic Compilations](https://www.scar.org/science/admap/) -> geophysics
 
 ## Australia
 ### Geoscience Australia
@@ -1131,6 +1158,8 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
   * [Australian Borehole Stratigraphic Units](https://ecat.ga.gov.au/geonetwork/srv/eng/catalog.search#/metadata/147641) -> Compilation for groundwater of sedimentary units
  * [Geoscience Australia Geophysics thredds](https://dapds00.nci.org.au/thredds) -> OpendDAP and https access
  * [MORPH gdb](https://github.com/Neil-Symington/MORPH_gdb) -> Officer Musgrave drilling data
+* [Geoscience Australia Boreholes & AuScope NVCL HyLogger](https://portal.auscope.org.au/) -> drilling, petrophysics (WFS)
+* [Geoscience Australia NCI THREDDS Geophysics](https://thredds.nci.org.au/thredds/catalog/catalogs/iv65/catalog.html) -> geophysics (THREDDS)
 ### CSIRO
 * [Data Access Portal](https://data.csiro.au/)
 * [XT Exploration Toolkit](https://data.exploration.tools/)
@@ -1150,52 +1179,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 ### South Australia
 * [SARIG](https://map.sarig.sa.gov.au/) -> South Australia Geological Survey geospatial map based search
 * [SARIG Catalogue](https://catalog.sarig.sa.gov.au/geonetwork/srv/eng/catalog.search#/search) -> data catalogue
-  * [3D Models](https://catalog.sarig.sa.gov.au/geonetwork/srv/eng/catalog.search#/search?facet.q=type%2Fmodel&resultType=details&sortBy=popularity&from=1&to=20&fast=index&_content_type=json)
-	* [SA Wide](https://sarigbasis.pir.sa.gov.au/WebtopEw/ws/samref/sarig1/cat0/Record?w=catno%3D2036881+OR+catno%3D2036883+OR+catno%3D2036887&sid=c2ca73f5685c43249e6c1ab5ec7dc2e5&set=1&m=3)
-	 * [s3 location](https://dsd-gdp.s3.amazonaws.com/GDP00022.zip)
-  * [Data Packages](https://dem-sdp.s3-ap-southeast-2.amazonaws.com/index.html) - Annual update
-  * [s3 Reports](http://mer-env.s3-website-ap-southeast-2.amazonaws.com/) -> Reports and textracted versions in s3 bucket with web interface)
-  * [Reports](https://sarigbasis.pir.sa.gov.au/WebtopEw/ws/samref/sarig1/cat0/MSearch;jsessionid=492C6538B64080CE8B13E91C79F8B1BA)
-  * [Seismic](https://www.petroleum.sa.gov.au/data-centre/seismic-data)
-    * [Seismic downloads](https://sarigbasis.pir.sa.gov.au/WebtopEw/ws/segy2d/web/segy/ResultSet?siblingtreeid=e6d6d3af10d149d39ba2141b9d1ce660&sid=6fac787ca578408bad6cfb514eb15498&order=NATIVE%28%27LINE%2Fascend%27%29&rpp=-1&set=1&reorder=1&bclabel=Result+Set) -> One page of links
-### Northern Territory
-* [STRIKE](https://strike.nt.gov.au/wss.html) -> Northern Territory Geological Survey
-* [GEMIS](https://geoscience.nt.gov.au/gemis/)
-  * [McArthur Basin](https://geoscience.nt.gov.au/gemis/ntgsjspui/handle/1/81751) -> 3D Model
-  * [Geophysical Surveys](https://geoscience.nt.gov.au/downloads/NTWideDownloads.html)
-  * [Geophysics](https://geoscience.nt.gov.au/gemis/ntgsjspui/handle/1/81428) -> reference
-  * [Drilling and Geochemistry](https://geoscience.nt.gov.au/gemis/ntgsjspui/handle/1/81743) -> reference
-	  * [Data Package](https://geoscience.nt.gov.au/gemis/ntgsjspui/bitstream/1/81743/2/DIP001.zip) -> data package
-### Queensland
-* [Geological Survey of Queensland](https://geoscience.data.qld.gov.au/)
-* [Geophysical Surveys](http://qldspatial.information.qld.gov.au/catalogue/custom/search.page?q=%22Airborne%20geophysical%20survey%20-%20Queensland%22)
-* [Drilling and geochemistry](https://geoscience.data.qld.gov.au/data/geochemistry/whole-of-queensland-geochemistry-databases)
-### Western Australia
-* [GEOVIEW](https://geoview.dmp.wa.gov.au/geoview/?Viewer=GeoView) -> Western Australia Geological Survey
-* [DMIRS](https://dasc.dmirs.wa.gov.au/) -> DMIRS Data and Software Centre
- * [Download URLS](https://dasc.dmirs.wa.gov.au/Download/File/3599) -> dataset of download links
-* [Drilling and Geochemistry](https://wamexgeochem.net.au/)
- * [Download package](https://exp-gswa-mdhdb-bkt01.s3.ap-southeast-2.amazonaws.com/GSWA_Nov2022_FlatTables.zip) - improvement?
- * [Geochemistry](https://wamexgeochem.net.au/)
- * [Petroleum Wells with depths](https://wapims.dmp.wa.gov.au/WAPIMS/)
-* [data WA subset](https://catalogue.data.wa.gov.au/org/department-of-mines-industry-regulation-and-safety)
-## NSW
-* [MINVIEW](https://minview.geoscience.nsw.gov.au/) -> New South Wales Geological Survey
-* [DiGS](https://search.geoscience.nsw.gov.au/) -> Publications and Geotechnical collections
-## Tasmania
-* [MRT](https://www.mrt.tas.gov.au/products)
-* [MRT Maps](https://www.mrt.tas.gov.au/mrt_maps/app/list/map) -> Webmap
-## Victoria
-* [Earth Resources](https://earthresources.vic.gov.au/geology-exploration/maps-reports-data)
-  * [Geophysics](http://earthresources.efirst.com.au/categories.asp?cID=13)
-* [GeoVIC](https://earthresources.vic.gov.au/geology-exploration/maps-reports-data/geovic) -> Webmaps needs registration to be more useful
-## New Zealand
-* [Exploration Database](https://data.nzpam.govt.nz/GOLD/system/mainframe.asp) -> Online
-* [GERM](https://data.gns.cri.nz/germ/submitQuery.html) -> Geological Resource Map of New Zealand
-* [Geology](https://data.gns.cri.nz/geology/) -> Web Map
-  * https://maps.gns.cri.nz/gns/wfs 
-
-## South America
-### Argentina
-* [SIGAM](https://sigam.segemar.gov.ar/wordpress) -> Argentina Geological Survey
- * [SIGAM](https:
+  * [3D Models]

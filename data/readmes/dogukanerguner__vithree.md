@@ -1,0 +1,340 @@
+<h1 align="center">vithree</h1>
+
+<p align="center">
+  <b>Write three.js. Get a film.</b><br/>
+  Code-driven, frame-accurate 3D video — cartoons, motion graphics, promos — rendered straight from WebGL to mp4, with sound.
+</p>
+
+<p align="center">
+  <a href="https://dogukanerguner.github.io/vithree/"><b>Website and gallery (with sound)</b></a> ·
+  <a href="docs/getting-started.md">Getting started</a> ·
+  <a href="AGENTS.md">For AI agents</a> ·
+  <a href="https://github.com/dogukanerguner/vithree/discussions">Discussions</a> ·
+  <a href="README.tr.md">Türkçe</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-ff5d3b" /></a>
+  <a href="https://github.com/dogukanerguner/vithree/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/dogukanerguner/vithree?color=ffc247" /></a>
+  <a href="https://github.com/dogukanerguner/vithree/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/dogukanerguner/vithree?style=flat&color=5ee6c4" /></a>
+  <a href="https://github.com/dogukanerguner/vithree/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/dogukanerguner/vithree/actions/workflows/ci.yml/badge.svg" /></a>
+  <img alt="Built on three.js" src="https://img.shields.io/badge/built%20on-three.js-111" />
+</p>
+
+<p align="center">
+  <a href="https://dogukanerguner.github.io/vithree/"><img src="docs/media/catch-with-json.gif" width="100%" alt="A JSON screenplay on the left, the cartoon it renders on the right" /></a>
+</p>
+
+<p align="center">
+  <a href="https://dogukanerguner.github.io/vithree/"><img src="docs/media/little-bot.gif" width="49%" alt="Little Bot — a cartoon short rendered from code" /></a>
+  <a href="https://dogukanerguner.github.io/vithree/"><img src="docs/media/showreel.gif" width="49%" alt="vithree showreel" /></a>
+</p>
+
+<p align="center">
+  <sub>Both clips are in this repo as code. No video files, no audio files, no 3D models — every pixel and every sample is generated.<br/>
+  <a href="https://dogukanerguner.github.io/vithree/">▶ Watch everything in the gallery, with sound</a></sub>
+</p>
+
+---
+
+Tools like Remotion and Hyperframes showed that **video can be code**. vithree applies that idea to real-time 3D:
+your composition is a three.js scene, so anything three.js can draw — shaders, PBR materials, instancing,
+GPU particles, skeletal animation, post-processing — can become a video.
+
+```bash
+git clone https://github.com/dogukanerguner/vithree && cd vithree
+npm install
+npm run dev                    # studio: scrub the timeline, play with audio
+npm run render little-bot      # → out/little-bot.mp4  (1920×1080, 60 fps, with sound)
+```
+
+Requirements: Node 20+, `ffmpeg` on your PATH, and Chrome or Chromium installed (set `CHROME_PATH` if it lives somewhere unusual).
+
+| | vithree | Remotion | Hyperframes |
+| --- | --- | --- | --- |
+| The frame is | a three.js / WebGL scene | a React component (DOM) | an HTML page |
+| 3D | native | through a React Three Fiber integration | whatever the page embeds |
+| HTML / CSS layout | no — canvas only | yes | yes |
+| Built-in characters, lip sync, screenplay | yes | no | no |
+| Maturity | new, one maintainer | years of production use, cloud rendering | backed by a company |
+| Licence | MIT | source-available; company licence above a team size | open source |
+
+<sub>Written December 2026 from each project's public documentation; check them for the current state. If your video is mostly text, layout and data, use one of the others. If it is a world with a camera in it, try this.</sub>
+
+## Ask your AI agent for a cartoon
+
+A screenplay is plain data with a [JSON schema](docs/screenplay.schema.json) and error messages that name the step that is wrong,
+so a coding agent can write one, render stills, look at them and fix its own framing. [AGENTS.md](AGENTS.md) tells it how.
+
+> *"Make me a short cartoon: a robot finds a lonely balloon at night and makes a friend."*
+
+<p align="center"><img src="docs/media/moonlight-stills.jpg" width="100%" alt="Stills from Moonlight, a film written by an AI agent" /></p>
+
+That prompt, given to Claude Code with nothing but this repo, produced [`films/moonlight.json`](films/moonlight.json): a 28-second film,
+rendered after four rounds of the agent checking its own stills. The file is committed as the agent left it.
+
+## A film is a screenplay
+
+The fastest way in: describe a cast and a script. The kit builds the characters, the set, the camera work,
+the lip-synced voices, subtitles, sound effects and a score — and you get an mp4.
+
+```js
+import { film } from 'vithree/kit';
+
+export default film({
+  id: 'first-hello',
+  set: 'meadow',
+  music: 'playful',
+  cast: {
+    pip:  { kind: 'critter', color: '#ff9ec2', at: [-5.2, 0.2] },
+    bolt: { kind: 'robot',   color: '#2ec4b6', at: [1.5, 0] },
+  },
+  script: [
+    { shot: 'wide', title: 'FIRST HELLO', for: 2.6 },
+    { shot: 'full:pip', pip: ['walk', { to: [-0.6, 0.2] }] },
+    { shot: 'two', pip: ['say', 'Um... hello?'] },
+    { shot: 'close:bolt', bolt: 'surprise' },
+    { bolt: ['say', 'Oh! A visitor!'] },
+    { shot: 'wide', pip: 'cheer', bolt: 'jump' },
+  ],
+});
+```
+
+<p align="center"><img src="docs/media/first-hello.gif" width="62%" alt="First Hello — a film compiled from a screenplay" /></p>
+<p align="center"><img src="docs/media/first-hello-stills.jpg" width="100%" alt="The same screenplay in 16:9 and 9:16" /></p>
+
+```bash
+npm run new my-film        # scaffolds src/compositions/my-film from this template
+npm run render my-film
+```
+
+In the studio (`npm run dev`) every step of the screenplay is a block on the timeline: click one to jump to it.
+
+<p align="center"><img src="docs/media/studio.jpg" width="86%" alt="The studio with the screenplay's steps on the timeline" /></p>
+
+The script is plain data, so it can be written by hand, generated, or produced by a language model.
+Changing `size: [1080, 1920]` re-frames every shot for vertical video. When the screenplay is not enough,
+drop down a level: everything it uses (`createCharacter`, `createSet`, `createBand`, `Stage`) is public.
+
+The same thing works with no code at all: drop a `films/my-film.json` next to the examples (`npm run new my-film -- --json`).
+
+<p align="center"><img src="docs/media/catch-stills.jpg" width="100%" alt="Stills from Catch!, a film defined by a JSON file" /></p>
+
+Voices and music can be real: `npm run voice my-film` records the dialogue with ElevenLabs and re-times the film and the lip sync to the recordings, and `music: { file }` plays a track from `films/music/`.
+
+**Or leave cartoons behind entirely.** `first-light` is a 24-second flight at sunrise over procedural mountains, a lake with
+real reflections, a physical sky and 70,000 trees — no assets, every pixel computed from the frame number
+(`src/compositions/first-light.js`).
+
+<p align="center"><img src="docs/media/first-light.jpg" width="100%" alt="First Light: a procedural mountain lake at sunrise" /></p>
+
+**Depth of field** is one line: `stage.fx.dof = { focus, range, max }` in code, or `"dof": true` in a screenplay —
+the focus follows the actor and titles stay sharp.
+
+**Or a city.** `after-dark` is 5,264 buildings in one draw call, with windows generated in the shader, a wet street
+that really reflects, 900 cars and a camera that dives into the avenue. Still no assets.
+
+<p align="center"><img src="docs/media/after-dark.jpg" width="100%" alt="After Dark: a procedural city at night" /></p>
+
+**Bring your own models.** `loadModel()` plays glTF skeletal and keyframe animation from the frame number, so rigged
+characters and animated scenes render deterministically like everything else: a fox running along the lakeshore
+(`fox-run`), an animated diorama (`littlest-tokyo`). In a screenplay, `"kind": "model"` casts a rigged character
+next to the cartoon ones — it walks, runs, waves and dances with its own clips (`films/robot-and-fox.json`). `createLandscape()` gives any composition the terrain, sky and water.
+
+<p align="center"><img src="docs/media/models.jpg" width="100%" alt="A rigged fox running through the procedural landscape, the Littlest Tokyo glTF diorama, and a rigged robot in a screenplay" /></p>
+
+**Not everything has to look like a cartoon.** One word — `"look"` — repaints a film: swirling brush strokes,
+a woodblock print, abstract geometry, gold leaf, or a pond in three lights.
+
+<p align="center"><img src="docs/media/looks.jpg" width="100%" alt="Five looks: starry night, great wave, composition, gold leaf, water lilies" /></p>
+
+Five kinds of characters — robot, critter, blob, kid and bird — with hair, hats and colours to tell them apart,
+and a camera that knows over-the-shoulder shots, orbits, push-ins and a shake for hard landings (`films/new-friend.json`).
+
+<p align="center"><img src="docs/media/new-friend-stills.jpg" width="100%" alt="Stills from A New Friend: two kids and a bird" /></p>
+
+Films can span several locations and use props that characters pick up and hand over — see
+`src/compositions/the-gift` (meadow by day → night, a gift and a balloon).
+
+<p align="center"><img src="docs/media/the-gift-stills.jpg" width="100%" alt="Stills from The Gift" /></p>
+
+→ **[Screenplay reference](docs/screenplay.md)**
+
+## Ads and social videos
+
+Product ads, Instagram reels, app promos and sale posts come from templates. Fill in a brand, a product and the copy;
+the layout re-flows for 16:9, 1:1, 4:5 and 9:16.
+
+```bash
+npm run new my-ad -- --template product-launch
+npm run render my-ad
+```
+
+```json
+{
+  "template": "product-launch",
+  "formats": ["wide", "reel", "square"],
+  "brand": { "name": "FIZZ", "colors": { "bg": ["#ff6a13", "#ff9d0a"], "accent": "#fff1c9" } },
+  "product": { "kind": "can", "label": "FIZZ", "sub": "Sparkling mango" },
+  "headline": "MANGO FIZZ",
+  "tagline": "Sparkling. Real fruit. Zero sugar.",
+  "features": [{ "title": "Real mango", "body": "Pressed fruit, never flavouring." }],
+  "cta": { "title": "Taste the sun", "button": "Shop now", "handle": "@drinkfizz" }
+}
+```
+
+<p align="center"><img src="docs/media/promo-stills.jpg" width="100%" alt="Templates: product launch (wide and reel), app promo, event, testimonial, sale" /></p>
+
+Templates: `product-launch`, `reel`, `app-promo`, `sale`, `testimonial`, `event`. Products: can, bottle, box, phone with app screens, your own image (poster, product photo) or glTF model. Add a logo with `brand.logo`.
+The brands in the examples are made up. → **[Ads and social videos](docs/promo.md)**
+
+## The one rule
+
+**A composition is a pure function from a frame number to pixels.** No clocks, no `Math.random()`, no state carried
+between frames. That single constraint buys you everything else:
+
+- **Seek anywhere** — drag the timeline in the studio, or render just `--frames 600-900`.
+- **Parallel rendering** — frames are drawn in several browser tabs at once and reassembled in order.
+- **Reproducible output** — the same code renders the same film.
+
+```js
+import * as THREE from 'three';
+import { defineComposition, interpolate, spring, Easing } from 'vithree';
+
+export default defineComposition({
+  id: 'hello', width: 1280, height: 720, fps: 30, durationInFrames: 90,
+
+  setup({ renderer, width, height, fps }) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.z = 6;
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshNormalMaterial());
+    scene.add(cube);
+
+    return {
+      render({ frame }) {
+        cube.scale.setScalar(spring({ frame, fps, stiffness: 120, damping: 9 }));
+        cube.rotation.y = interpolate(frame, [0, 90], [0, Math.PI * 2], { easing: Easing.inOutCubic });
+        renderer.render(scene, camera);
+      },
+    };
+  },
+});
+```
+
+Save it as `src/compositions/hello.js` — every composition in that folder is picked up by the studio and the CLI.
+
+## Make a cartoon by hand
+
+For full control, write the film as code. `src/compositions/little-bot` is a 40-second animated short: two characters, a world, nine camera shots,
+dialogue with lip sync, subtitles, a score and sound effects — about 1,000 lines, no assets.
+
+<p align="center"><img src="docs/media/little-bot-stills.jpg" width="100%" alt="Stills from Little Bot" /></p>
+
+The toolkit it is built with:
+
+| You want | You use |
+| --- | --- |
+| Cel shading and ink outlines | `toon()`, `outline()`, `smoothNormals()` |
+| Animate anything over time | `track()` keyframes, `steps()`, `pulseAt()`, `spring()`, `interpolate()` |
+| Characters that talk | `speech()` — a synthesized voice that also returns `mouth(t)` for lip sync |
+| Subtitles, titles, credits | `createOverlay()`, `Subtitles`, `textLetters()` |
+| Shots, cuts and transitions | `Stage` — many cameras over one world, or many worlds |
+| Rigged models from Blender etc. | `loadActor()` — glTF clips with frame-accurate seeking and crossfades |
+| A score that follows the action | `audio(ctx)` — build a WebAudio graph; `ctx.beat` / `ctx.audio` drive the visuals |
+
+```js
+// A line of dialogue: one object drives the sound, the mouth and the subtitle.
+const line = speech('Whoa... a star!', { at: 8.4, pitch: 290 });
+line.render(audioCtx, destination);          // in audio()
+bot.apply({ face: { mouth: line.mouth(time) } }); // in render()
+
+// Keyframes: the third item is the easing of the segment arriving at that key.
+const jump = track([[0, 0], [20, 1.6, Easing.outCubic], [40, 0, Easing.inCubic]]);
+bot.apply({ y: jump(frame) });
+
+// A rigged glTF character, scrubbed by frame.
+const hero = await loadActor('/models/hero.glb');
+hero.schedule([{ clip: 'Idle', from: 0 }, { clip: 'Run', from: 90, fade: 12 }]);
+hero.seek(frame, fps);
+```
+
+→ **[Cartoon guide](docs/cartoon-guide.md)** walks through characters, shots, dialogue and music.
+
+## Motion graphics and promos
+
+`src/compositions/showreel` is a 32-second reel cut to a 120 BPM track that is itself synthesized in code:
+an iridescent noise-displaced blob, a 9,216-column city driven by the per-frame FFT of the music,
+an endless tunnel, chrome 3D type extruded from a font outline, and 320,000 particles in a single vertex shader.
+
+<p align="center"><img src="docs/media/showreel-stills.jpg" width="100%" alt="Stills from the showreel" /></p>
+
+## How it works
+
+```
+composition (three.js)
+      │  render(frame)
+      ▼
+headless Chrome + GPU ───── N tabs in parallel
+      │  gl.readPixels → raw RGBA over a binary WebSocket (lossless, no base64)
+      ▼
+ordered sink (reorders frames, applies back-pressure)
+      │  stdin
+      ▼
+ffmpeg → H.264 (bt709) + AAC → mp4
+```
+
+Audio takes the same road: your `audio(ctx)` builds a WebAudio graph, an `OfflineAudioContext` renders it,
+and the result is both muxed into the mp4 and analysed per frame (level + 32 FFT bands) for the visuals.
+
+On an Apple M5, the 40-second 1080p60 short (2,400 frames) renders in about 45 seconds with 4 tabs.
+
+## CLI
+
+```bash
+vithree new    <name> [--template <name>] [--format reel]
+vithree new    <name> [--json | --blank]
+vithree info   <composition> [--json]       # length and, for screenplays, each step's time and frames
+vithree tempo  <audio file>                 # BPM and first beat, for cutting promos on the beat
+vithree voice  <film> [--provider elevenlabs | say | import --from <dir>] [--script] [--force]
+vithree render <composition> [--out out/x.mp4] [--scale 0.5] [--concurrency 4]
+                             [--frames 600-900] [--crf 19] [--preset medium] [--debug]
+vithree still  <composition> --frame 120 [--out frame.png]
+vithree still  <composition> --frame 0,60,120 --out "out/frame-%d.png"
+npm test                     # seek-accuracy and determinism checks in headless Chrome
+```
+
+## Documentation
+
+- [Getting started](docs/getting-started.md) — your first composition, the studio, rendering
+- [Screenplay reference](docs/screenplay.md) — `film()`: cast, actions, shots, sets, music
+- [Ads and social videos](docs/promo.md) — `promo()`: templates, formats, brand, products
+- [Cartoon guide](docs/cartoon-guide.md) — building characters, shots, dialogue and music by hand
+- [Roadmap](ROADMAP.md) — where this is going
+- [API reference](docs/api.md) — everything exported from `vithree`
+- [Contributing](CONTRIBUTING.md)
+
+## Status and limits
+
+vithree is young (v0.15). What is true today:
+
+- Only the WebGL canvas is captured. There is no HTML/CSS layer; text is a canvas texture or real 3D geometry.
+- It is used from this repo (clone and add compositions). It is not published to npm yet.
+- Plain JavaScript; TypeScript types are not written yet.
+- Pixel-exact reproducibility holds on the same machine and GPU driver.
+- Effects that accumulate state (`AfterimagePass`, physics simulations) do not survive seeking. Use closed-form functions of `frame` instead.
+- Rendering is verified on macOS (Apple Silicon) and, with software GL, in Linux CI (`VITHREE_GL=software` for machines without a GPU; it works, at several seconds per frame). Windows is untested: [reports welcome](https://github.com/dogukanerguner/vithree/issues/5).
+- Source comments are currently in Turkish.
+
+See the [roadmap](ROADMAP.md) for what comes next.
+
+## Community
+
+- **Show what you made** in [Discussions → Show and tell](https://github.com/dogukanerguner/vithree/discussions/categories/show-and-tell). Good films get added to the gallery.
+- **Looking for a first contribution?** See the [good first issues](https://github.com/dogukanerguner/vithree/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — new characters, props, sets and templates are small, self-contained pieces.
+- If vithree is useful to you, a star helps other people find it.
+
+## License
+
+MIT. Simplex noise GLSL by Ian McEwan / Ashima Arts (MIT). Fonts: Inter and JetBrains Mono (SIL OFL).
+Built on [three.js](https://threejs.org).

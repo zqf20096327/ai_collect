@@ -29,7 +29,7 @@ System Information:
   GPU: NVIDIA GeForce RTX 4090 (Compute 8.9)
   Driver: ✅ NVIDIA 590.48 — supports CUDA up to 13.1
   Compiler: ✅ GCC 13.2
-  Storage: 412 GB available
+  Storage: 412.0 GB available for ~/.cudamgr
 
 $ cudamgr install 12.6 --minimal
   Version    12.6.3
@@ -141,7 +141,7 @@ write, it says so and points at `install.sh`.
 | `cudamgr current` | Which version is active, where it came from, and which `nvcc` wins in `PATH` |
 | `cudamgr init [shell]` | Print the shell hook for bash, zsh, fish or PowerShell (`--shell bash` works too) |
 | `cudamgr bugreport` | One redacted document to paste in an issue: version, an "At a glance" block, `doctor`/`list`/`current` JSON, log tail. Nothing is uploaded |
-| `cudamgr explain "<nvcc error>"` | What a compiler error means and what to do about it, from the same classification `verify` uses. Reads a file or stdin too |
+| `cudamgr explain "<nvcc error>"` | What a compiler error means and what to do about it, from the same classification `verify` uses. Reads a file or stdin too, and `--scan` reads a whole build log: every line it recognises, with the line number, and one explanation per kind |
 | `cudamgr list` | Installed versions (including system-detected ones) |
 | `cudamgr list --available` | Versions available to install, with the driver ceiling and a note on any version this driver cannot run |
 | `cudamgr verify <version>` | Prove an installed tree works: `nvcc`, header, runtime, whether this toolkit can build for this card, whether this driver can run it, and `--compile` to build a kernel. `--all` does the same for every installed toolkit |
@@ -158,7 +158,7 @@ write, it says so and points at `install.sh`.
 | `cudamgr download <version>...` | Fetch redistributables ahead of time; a later `install` uses them instead of downloading again |
 | `cudamgr uninstall <version>` | Remove a version |
 | `cudamgr adopt <version>` | Register a tree the registry lost, after verifying it, without downloading anything |
-| `cudamgr gc [--yes]` | Reclaim disk from trees and partial downloads no registry entry claims. Reports unless `--yes` |
+| `cudamgr gc [--yes]` | Reclaim disk from trees no registry entry claims. Reports unless `--yes`, and keeps partial downloads (a resume continues from them) and install archives (a reinstall reads them): `--include-partials` and `--include-archives` delete those too |
 
 ### Environment
 

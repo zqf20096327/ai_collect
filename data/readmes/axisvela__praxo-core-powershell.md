@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-ps` |
 | Registry | [PowerShell Gallery](https://www.powershellgallery.com/packages/praxo-core-ps) |
 | Install | `Install-Module praxo-core-ps` |
-| Current version | `0.18.0` |
+| Current version | `0.19.0` |
 | Registry publication | published |
-| Publication status | published 0.13.0; source tag powershell/v0.18.0 |
-| Canonical source tag | [`powershell/v0.18.0`](https://github.com/axisvela/praxo-core/tree/powershell/v0.18.0) |
+| Publication status | published 0.13.0; source tag powershell/v0.19.0 |
+| Canonical source tag | [`powershell/v0.19.0`](https://github.com/axisvela/praxo-core/tree/powershell/v0.19.0) |
 | Tier | Core (.NET) |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/powershell/ |

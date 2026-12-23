@@ -124,6 +124,29 @@ wire_api = "responses"
   `sequence_number`s are shifted so they stay consecutive.
 - Disable it without removing it with `URL_DATE_SLASH_RESTORE_DISABLE=1`.
 
+### Lemonade
+
+Lemonade Server listens on port 13305 and serves its API under `/api/v1`.
+
+```
+url-date-slash-restore-proxy --upstream http://127.0.0.1:13305 --port 8040
+```
+
+Point the app at `http://127.0.0.1:8040/api/v1` instead of Lemonade's
+address. `--upstream http://127.0.0.1:13305/api/v1` works too.
+
+### Ollama
+
+Only Ollama's OpenAI-compatible API (`/v1/...`) is repaired. Requests to its
+native API (`/api/chat`, `/api/generate`), which the official `ollama`
+Python and JavaScript libraries use, pass through unchanged.
+
+```
+url-date-slash-restore-proxy --upstream http://127.0.0.1:11434 --port 8040
+```
+
+Point an OpenAI client at `http://127.0.0.1:8040/v1`.
+
 ## Open WebUI
 
 [`integrations/open-webui/url_date_slash_restore_filter.py`](integrations/open-webui/url_date_slash_restore_filter.py)
@@ -156,7 +179,8 @@ litellm_settings:
 `pip install url-date-slash-restore` into the same environment as LiteLLM.
 It repairs `/chat/completions` responses (plain and streamed) with the same
 rules as the proxy. Other LiteLLM routes are left alone; for those, put
-`url-date-slash-restore-proxy` between LiteLLM and the model server. Set
+`url-date-slash-restore-proxy` (`pip install "url-date-slash-restore[proxy]"`)
+between LiteLLM and the model server. Set
 `URL_DATE_SLASH_RESTORE_LOG=/path/repairs.jsonl` to log decisions.
 
 ## Pydantic AI
@@ -310,6 +334,16 @@ spelling is restored only in the direction models break links (a `-` back to
 the user's `/`), never the reverse (logged `wrong_direction`). Assistant
 messages are never sources.
 
+A URL that the matcher has to cut inside itself, at a `)`, `]` or `}` that
+closes a bracket of its own (`.../Foo_(bar)`, `?filter[id]=1`) or at a raw
+ideograph in the path, is repaired only when its source was cut at the same
+place and went on with the same text. Otherwise the repair would join the source's start to the model's
+own ending, a URL no source contains, so it is left alone (logged
+`truncated`). Text glued onto a link (`...48217中文说明`) is still repaired
+when the source held the whole URL. That needs the source's text, so index
+with `add_text`. A URL given to `add_urls` alone has no context, and a
+reply cut at an ideograph is not repaired against it.
+
 The package only ever copies real source text back. It never edits a URL
 toward a spelling it merely thinks is more likely.
 
@@ -333,6 +367,20 @@ toward a spelling it merely thinks is more likely.
   affected.
 - With a model that also rewrites non-date separators, only date-shaped
   slips are restored, on purpose.
+- A URL is cut at fullwidth or CJK punctuation (`（`, `，`, `。`) as text
+  glued onto it, even when the punctuation is raw inside an IRI path.
+  Such URLs are rare (browsers and tools send them percent-encoded), and
+  one cut there is compared only up to the cut.
+- Some cut URLs are left unrepaired that could have been repaired: a URL
+  ending in its own `)` with Chinese text glued right after it, a Markdown
+  link whose text is the URL itself, and a URL seen with more than 16
+  different endings after the cut. A stray unmatched `)` inside a source
+  URL (`.../a)b`) is not recognized as part of it. A date that comes after
+  the first `]` or `)` of a URL (`.../items[0]/2025/11/19`, an IPv6 host
+  `https://[2001:db8::1]/...`) is not repaired, because the URL is matched
+  only up to that bracket.
+- In a stream, Chinese text glued right onto a cut URL is held back until
+  the next space or punctuation, so the repair sees the whole ending.
 
 ## Tests
 

@@ -56,6 +56,7 @@ Run LLMs on your machine.
 
 Use inference engines from your code.
 
+- [jebadiah-decide](https://github.com/getainode/jebadiah/tree/main/clients/python) - Python client for Jebadiah decision models: returns per-option probabilities instead of text. Runs on Ollama, llama-server, vLLM or MLX.
 - [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) - Python bindings for llama.cpp with OpenAI-compatible API server. The most popular way to use llama.cpp from Python.
 - [Ollama JS](https://github.com/ollama/ollama-js) - JavaScript/TypeScript client for Ollama.
 - [Ollama Python](https://github.com/ollama/ollama-python) - Python client for Ollama API. Simple, well-documented.
@@ -89,6 +90,7 @@ Train and adapt models on your own data locally.
 Build local knowledge systems without sending your data anywhere.
 
 - [ChromaDB](https://github.com/chroma-core/chroma) - Embedded vector database. pip install, start storing embeddings. No server needed.
+- [ClickHouse Loom](https://github.com/ClickHouse/loom) - Self-hosted memory for coding agents, linked to code, with a code index and doc search. Ollama works for LLM jobs.
 - [FAISS](https://github.com/facebookresearch/faiss) - Similarity search library from Meta. Fast, battle-tested. The underlying engine many tools use.
 - [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) - Encrypted local knowledge store with CLI/MCP search, device sync, and scoped, expiring access grants. Developer alpha.
 - [LangChain](https://github.com/langchain-ai/langchain) - Framework for chaining LLM calls with tools, memory, and retrieval. Large ecosystem of integrations.
@@ -117,6 +119,7 @@ Coordinate multiple models and tools locally.
 - [Open Interpreter](https://github.com/openinterpreter/openinterpreter) - Natural language interface to your computer. Runs code locally, controls files and apps. Works with local models via LiteLLM.
 - [Orkas](https://github.com/Orkas-AI/Orkas) - Desktop multi-agent workspace that can use local OpenAI-compatible model endpoints.
 - [Outlines](https://github.com/dottxt-ai/outlines) - Structured generation for LLMs. Force outputs to follow JSON schema, regex, or context-free grammars. Works with llama.cpp, vLLM, transformers.
+- [Praxi-Bot](https://github.com/emreocell/Praxi-Bot) - Desktop AI agent that asks before actions that change something. Works with Ollama, LM Studio or cloud APIs. Alpha.
 - [Semantic Kernel](https://github.com/microsoft/semantic-kernel) - Microsoft SDK for AI agent apps. .NET, Python, Java. Enterprise-focused.
 - [Tree Ring Memory](https://github.com/TerminallyLazy/Tree-Ring-Memory) - Local agent memory lifecycle with SQLite/FTS recall, audit, and forgetting.
 
@@ -176,6 +179,7 @@ Speech recognition and synthesis on your hardware.
 - [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) - 4x faster Whisper using CTranslate2. Same quality, less VRAM. Drop-in replacement.
 - [Kokoro TTS](https://github.com/hexgrad/kokoro) - Lightweight text-to-speech with natural-sounding voices. 82M parameters, runs on CPU. Apache 2.0 licensed.
 - [Live Translator](https://github.com/umutcetinkaya/live-translator) - Mac app: live translated subtitles for system audio, TranslateGemma on MLX. Some languages use Apple's online speech recognition.
+- [Overheard](https://github.com/anonbeat1/overheard) - Mac call recorder with on-device transcription to Markdown and speaker labels. Apple Silicon, macOS 15. Optional cloud transcription uploads audio.
 - [Piper](https://github.com/OHF-Voice/piper1-gpl) - Fast local text-to-speech. Runs on a Raspberry Pi. Many voice models available.
 - [Plainsay](https://github.com/conrader/plainsay) - Mac dictation with free Local Whisper or Parakeet, no account. MIT-licensed client; optional paid Cloud transcription uploads audio.
 - [Speaches](https://github.com/speaches-ai/speaches) - OpenAI-compatible speech API server. Drop-in local replacement for OpenAI TTS/STT.
@@ -242,8 +246,10 @@ Figure out what you need and what fits.
 - [AI Hardware Fit](https://jaeseok614.github.io/ai-hardware-fit/) - Match models to GPUs and compare quantization-aware VRAM needs, speed estimates, and hardware costs for local inference.
 - [Can I Run This Model?](https://huggingface.co/spaces/Vokturz/can-it-run-llm) - VRAM calculator. Enter your GPU, see what fits.
 - [GPU Benchmarks for LLM Inference](https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference) - Measured tokens/sec for RTX 3090, 4090, A100, H100 and Apple M1 to M3. Numbers date from 2024, so nothing newer is covered.
+- [Kextcache local LLM benchmarks](https://kextcache.com/local-llm-benchmarks/) - Measured llama-bench speed and peak VRAM for 13 models on an 8 GB RX 5700 XT (Vulkan). [CC BY 4.0 data](https://github.com/ayushere/kextcache-llm-benchmarks).
 - [llama.cpp Apple Silicon Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/4167) - Same idea for M-series Macs, M1 onward.
 - [llama.cpp CUDA Benchmarks](https://github.com/ggml-org/llama.cpp/discussions/15013) - Community llama-bench results on NVIDIA cards, RTX 50-series included. People post new hardware as they get it.
+- [Local AI Hardware Data](https://github.com/hypescale/local-ai-hardware-data) - CC BY 4.0 tables and an offline notebook with estimated memory needs by model, quantization and context length. Estimates, not measurements.
 - [LocalLLaMA Wiki](https://www.reddit.com/r/LocalLLaMA/wiki/) - Community-maintained knowledge base for local AI hardware and software.
 - [RigBase](https://getrigbase.com/) - Measured tokens/sec for local LLMs on home rigs, each result linked to its source. [CC BY 4.0 data](https://github.com/getrigbase/rigbase-data).
 

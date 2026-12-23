@@ -10,7 +10,7 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.156-alpha"><img alt="Version: 0.1.156-alpha" src="https://img.shields.io/badge/version-0.1.156--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.157-alpha"><img alt="Version: 0.1.157-alpha" src="https://img.shields.io/badge/version-0.1.157--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
@@ -76,11 +76,23 @@ going.
   travels between the phone and NIDO PC: a full backup only restores on
   the platform that made it.
 - **Acts on your requests**: reminders (once, or every day, week, month or
-  year), countdowns, notes, calendar events, unit conversions, arithmetic,
-  opening links. Anything with an effect outside the app asks for your
-  confirmation first. Text you paste or share from another app is never
+  year, with snooze and "done" on the notification), countdowns, notes,
+  lists, calendar events and opening links. NIDO asks for your confirmation
+  before it sends, saves or deletes anything outside the app. As soon as you
+  ask, it also opens an installed app, the camera, the clock's alarms or a
+  settings screen, sets an alarm in the clock, and handles the flashlight,
+  the volume and the music; you can turn that off. It also tells you the
+  battery, the free space and the phone's model, which changes nothing and
+  works either way (0.1.157). Text you paste or share from another app is never
   taken as a command, and when a message holds more than one request, NIDO
   shows the command as a button and waits for your tap.
+- **Answers everyday questions at once**, without the language model, in
+  Spanish, English and Portuguese (0.1.157): the time in another city, dates
+  and holidays, sunrise, sunset and the moon, arithmetic and percentages,
+  units, capitals and countries, phrases for a trip in six languages, and
+  where you are, what is nearby and how to get there with a downloaded map.
+  When something needs the internet, like the weather or the news, it says
+  so instead of making it up.
 - **Answers from your documents**: import `.txt`, `.md`, `.csv`, `.json` or
   `.pdf` files, and images and scanned PDFs too, whose text NIDO reads on
   the phone itself in Spanish, English or Portuguese, and NIDO indexes them
@@ -90,9 +102,8 @@ going.
   by NIDO (Essentials, NIDO Local (emergencies by country), Children and babies,
   Crisis and mental health, Living without utilities, Safe home,
   Disasters, Field and animals, Road and travel), with checked
-  emergency numbers for 69 countries. Essentials and NIDO Local
-  ship inside the app since 0.1.95; the other seven are
-  optional downloads. With multilingual search on, you
+  emergency numbers for 69 countries. All nine come inside the app since
+  0.1.157. With multilingual search on, you
   can ask in Spanish, Portuguese or English, and answers show the articles
   they come from, with a line that counts which sentences come from them and
   which come from the model with no source; when nothing in the base really
@@ -175,6 +186,23 @@ going.
   false alarms on everyday sayings. Checked against a list of more than
   13,000 phrases on every change. Plus safer downloads of large models
   and safer restores.
+- **Reminders that ring, and a first day that works** (0.1.157):
+  reminders did not ring at their time from 0.1.99 on; now they do,
+  with NIDO closed and after restarting the phone. The first-aid guides
+  that come inside the app are installed again, getting started takes
+  minutes instead of hours, dictation listens in NIDO's language, and
+  what you write no longer reaches Android's system log. Your pairing
+  code now makes the first connection post-quantum too.
+- **Emergency at the first tap, and dictation you can stop** (0.1.157):
+  the Emergency buttons answer in your language with one tap, and first
+  aid finds its guide (of 1,261 questions in three languages, 136 got
+  none before and 2 do now). A gas leak and an electric shock have their
+  own answer, written from official sources. Dictation gets more words
+  right in the three languages with the same model, says what it is
+  doing and can be stopped, and there is a larger, more accurate model to
+  download if the phone has 6 GB of memory. A reminder can be snoozed
+  from its notification, and every question NIDO asks uses the same
+  dialog, with a button that says what will happen.
 - **No more freezing with maps, and a place to meet** (0.1.156):
   0.1.155 could freeze for minutes after adding a map. Checking a large
   file and working out a route now run in native code, off the thread
@@ -457,6 +485,9 @@ going.
   yourself. Map data © OpenStreetMap contributors
   (ODbL). Packs appear in that screen as they are published
   ([how it works](docs/MAPS.md)).
+- **Can be set up over USB, with no internet on the phone**: a computer sends
+  the models and packs over a cable, and NIDO checks each one against its own
+  signed catalogue ([how to](docs/USB_SETUP.md)).
 - **Five sections one tap away**: Chat, Emergency, Library, NIDO and
   Settings, in a bottom bar. Settings is grouped and has a search box.
 - **Shows its network use**: every download the app makes, and every local
@@ -485,7 +516,7 @@ reading column instead of stretching across the whole width.
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.156-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.156-alpha).
+   [v0.1.157-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.157-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4
@@ -621,8 +652,8 @@ and the Bluetooth protocol are NIDO's own work.
 AI models are downloaded separately and keep their own licenses
 (Apache-2.0, MIT, the LFM Open License v1.0 for LFM2.5). Knowledge packs
 keep theirs too: CC BY-SA 4.0 for Wikipedia text, some of which ships
-inside the app, and CC BY 4.0 for NIDO's own guide packs, two of which
-(NIDO Essentials and NIDO Local) ship inside the app since 0.1.95. The
+inside the app, and CC BY 4.0 for NIDO's own guide packs, which
+all ship inside the app since 0.1.157. The
 open-source packages compiled into the app are listed with their license
 texts in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). All of it is also
 readable inside the app, in About → Licenses.

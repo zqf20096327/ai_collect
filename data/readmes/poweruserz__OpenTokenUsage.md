@@ -65,7 +65,7 @@ Either way it installs for your Windows user only (`%LOCALAPPDATA%\OpenTokenUsag
 ## What It Does
 
 - **One glance.** All your AI tools in one panel that opens in the corner of the screen, from the tray or a global shortcut. Pin it above other windows, have it open where you left it, or drag its left or right edge to make it wider.
-- **Next to the clock.** The tray shows the app icon, a percent, bars, or one number or logo ring per provider.
+- **Next to the clock.** The tray shows the app icon, a percent, bars, or one number or logo ring per provider. Turn off **Show the app icon next to the clock** to keep the app icon in the hidden icons menu without changing the taskbar strip.
 - **Taskbar strip (experimental).** Provider logos with session and weekly usage right in the taskbar, in your own fonts, colors and order, on one monitor or all of them. A dot on a logo shows its agent working (green) or waiting for you (yellow).
 - **[On the desktop too](#on-your-desktop).** Widgets you drag anywhere, and a rail on the screen's edge with today's spend and live tokens per minute.
 - **Spend.** Today, yesterday and the last 30 days across Claude, Codex and other CLIs' own logs, the models you used most, and, with your plan prices set, how many times its price each plan was worth.
@@ -113,6 +113,12 @@ Costs come from [ccusage](https://github.com/ryoppippi/ccusage), which runs thro
 
 Settings → **Taskbar & desktop** picks what sits next to the clock and puts logos with session and weekly numbers into the taskbar: choose up to 6 providers and their order, the font and size, and a color scale that warms up as you use more. The strip and the desktop widgets share this look.
 
+Choose **Session + Today** to put the session above the daily budget. Enable **Show labels** to prefix session, weekly and daily values with **H**, **W** and **T**.
+
+Enable **Time until reset next to each percentage** to add a countdown on the strip and the widgets, such as **9% · 3h 45m**. The edge dock is too narrow for it, and **Today** has no reset of its own.
+
+Choose **Today** for a provider with a weekly limit to see how much of that limit you can still use today. Each 24 hours from the weekly reset adds 1/7 (14.29%). On day two, 20% used leaves 9% for today (rounded). Savings carry over, and overspending reduces future allowances. The number always shows the share left in weekly percentage points. Today displays whole percentages without a bar. Select all seven days, Monday–Friday (20% each), or enter whole percentages totaling 100% for the week. The schedule applies to all providers showing Today. Days start at the reset hour, and each counts as the weekday that most of it falls on. A 0% day shows zero and preserves savings for the next active day within the same week. Missing or expired reset data shows **--** until refreshed.
+
 **Right** keeps the strip beside the notification area. The other choice follows how Windows aligns the taskbar icons: **Left** (the taskbar's left edge) when they are centered, **Center** when they are aligned left. The strip measures the Start, Widgets, app and tray buttons and stays in the free space next to them, so it never covers one; with no free space wide enough, it hides. **Offset (px)** adds spacing (0–4096, scaled with the display). The default stays Right with an 8 px offset, and the placement applies to every selected taskbar.
 
 ## At Home on Windows 11
@@ -143,7 +149,7 @@ Smart polls reuse successful local token-history scans for up to 15 minutes; man
 - [**Antigravity**](docs/providers/antigravity.md) / Gemini and Claude models, session and weekly
 - [**Claude**](docs/providers/claude.md) / session, weekly, Fable, extra usage, rate limit resets, local token usage (ccusage)
 - [**Codebuff**](docs/providers/codebuff.md) / credits, weekly limit
-- [**Codex**](docs/providers/codex.md) / session, weekly, reviews, credits, banked resets with expiry countdowns
+- [**Codex**](docs/providers/codex.md) / session, weekly, reviews, personal and workspace credits, banked resets with expiry countdowns
 - [**Copilot**](docs/providers/copilot.md) / credits, extra usage, chat, completions
 - [**Custom balances**](docs/providers/custom-balance.md) / New API, One API, Sub2API or your own endpoint (set up in Settings)
 - [**Cursor**](docs/providers/cursor.md) / credits, total usage, requests, auto usage, API usage, Grok Bot, on-demand, bonus spend, CLI auth

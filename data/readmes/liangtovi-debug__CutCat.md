@@ -1,651 +1,219 @@
-# CutCat Studio
+<div align="center">
 
-See [delivery and verification](DELIVERY.md#local-validation) for the current development baseline and platform status.
+<img src="lumen/assets/app/cutcat.png" alt="CutCat Logo" width="84" />
 
-## Session In/Out range preview
+# CutCat · 剪辑猫 Studio
 
-Set preview In/Out with `I` / `O` on the timeline, then `Shift+Space` to build and
-loop the final selected picture and mix. The viewer **Range preview** menu exposes
-all commands. Out includes its displayed frame; the ruler highlights the selected
-window. Marks are session-only, separate from persistent annotations and Undo.
-Existing 10-second / 600-frame limits, source checks, cancellation and explicit
-full-preview fallback remain. [Workflow and limits](docs/RANGE_PREVIEW.md#session-inout-selection).
+**免费、本地优先的原生桌面专业视频剪辑软件：左右分离影院级多布局 · 4K 原画实时预览 · 专业色轮与 3D LUT 调色 · AI 人像精修美颜与 DirectML 实时抠像 · 内置多模态剪辑 Agent 与 18 工具本机 MCP**
 
-Historical range-preview baseline: `c709771a3c587152a46facfeced5303e817fa0ec` (the four upstream CI files are retained exactly).
-Local review candidate only; no main update, Actions run or native package claim.
+![Version](https://img.shields.io/badge/Release-v0.9.0--beta.7-7B5CF5)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PySide6](https://img.shields.io/badge/UI-PySide6%20Native-41CD52?logo=qt&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/Engine-FFmpeg%206%2F7%2F8%20HDR%2F10--bit-007808?logo=ffmpeg&logoColor=white)
+![DirectML](https://img.shields.io/badge/AI%20Matting-DirectML%20%2B%20MODNet-0078D4)
+![MCP](https://img.shields.io/badge/MCP-JSON--RPC%202.0%20(18%20Tools)-8A6BFF)
+![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%20macOS-1F1F2E)
+![License](https://img.shields.io/badge/License-Free%20%2F%20No--Sale-6B4CD8)
 
-## Final A/V preview around the playhead
+[v0.9.0-beta.7 升级亮点](#-v090-beta7-全功能补齐核心升级) · [核心功能一览](#-核心功能亮点一览) · [图文功能详解](#-图文功能详解) · [MCP 与内置 Agent](#-mcp-本地接口与内置剪辑-agent) · [下载与安装](#-下载与快速开始) · [支持作者](#-支持与打赏作者)
 
-Build and play a bounded final SDR range (default ±2 seconds), with loop,
-original clip/global clocks and 48 kHz stereo mixing. No timeline/schema/history
-mutation; unsupported combinations explicitly fall back to the full preview.
-[Workflow, bounds, clock contract and evidence limits](docs/RANGE_PREVIEW.md).
+<br/>
 
-Based on accepted private main `f91f80ac101ea8fed59fa44497a019faa375f50f`.
-Local development only: matching frozen full/fresh acceptance and native
-Windows/macOS packages are separate gates. No remote publication or hosted CI
-is part of this round.
+<img src="docs/assets/showcase/02-studio-workspace-color.png" alt="CutCat 剪辑猫 Studio 2.2 主工作台" width="100%" />
 
-## Earlier rounds (historical descriptions below)
+</div>
 
-> New reconstructed candidate: [exact affine-linked A/V through-split](docs/AFFINE_LINKED_PAIR_SPLIT.md) preserves each role's J/L outer edges and residual tail. No historical validation is transferred to this candidate.
+---
 
-## Historical milestone — paired-edge trim for affine-linked J/L pairs (schema43 unchanged)
+## ✨ 项目简介
 
-Select exactly one complete linked V/A pair and drag either member's corresponding edge. One common integer timeline delta moves both own edges while preserving J/L offsets, independent rational tails and source-audio ownership. The preview shows separate canonical V/A durations; left gain keys rebase by each role's own global sample-boundary difference. Fades stay edge-anchored and audio may change. Affine through-split now has a separate bounded candidate; joint roll remains strict-v1-only. [Workflow, exact contract and evidence limits](docs/AFFINE_LINKED_EDGE_TRIM.md).
+**CutCat（剪辑猫 Studio）** 是一款完全免费、纯本地运行的专业桌面非线性视频剪辑软件，基于 **Python 3.12 + PySide6 原生桌面框架 + QtAV/OpenGL 实时管线 + DirectML/OpenColorIO 2.6 + FFmpeg 高精度渲染引擎** 构建：
 
-Baseline: private main `43022004f40fb6d8fede527121a6f16c52fd2b9f`, 1,054 files, identity `733a21df7198d071103c74f94565d249291c1bfcf357a537ddfa1b5cb04e1c2e`. Schema43, native version, renderer/audio compilers and dependencies are unchanged. Focused results belong to their individual frozen sources; current full/fresh, private-remote and native Windows/macOS package gates are not asserted here.
+- **无水印、无会员墙、无强制云端上传**：所有工程、素材、美颜抠像、预览与导出 100% 在本机完成，保护创作者隐私。
+- **一体化专业剪辑工作流**：集可视化工程管理、左右分离高效素材与检查器架构、多布局（横屏 / 9:16 竖屏 / 双屏专业四联示波器）、电影级多组色轮/曲线/3D LUT 调色、蒙版与空间抠像、全维度人像精修美颜与保守边界美体、独立特效轨道与复合片段，以及面向 AI 时代的 **内置剪辑 Agent + 标准 18 工具 MCP 服务端** 于一身。
+- **广色域与 HDR 通用兼容**：开箱兼容主流相机与手机实拍的 **HLG HDR (`arib-std-b67`)、PQ HDR10 (`smpte2084`)、Apple Log 1、BT.2020、Display P3、BT.601 及 90°/270° 竖拍旋转素材**，预览与导出全自动执行色调映射与正确方向还原。
 
-## Previous bounded rounds (historical descriptions below)
+---
 
-> Development candidate: [schema43 affine A/V relationship foundation](docs/LINKED_AV_AFFINE_FOUNDATION.md).
-> The separate [staged audio-cut roll/reset candidate](docs/LINKED_AUDIO_CUT_ROLL.md) is under UI/media validation; it is not yet a release.
-> Release gates remain pending; accepted strict-v1 editing behavior is retained.
+## 🆕 v0.9.0-beta.7 全功能补齐核心升级
 
-## Historical milestone — joint roll of two adjacent linked A/V pairs (schema42 unchanged)
+1. **音频工作台闭环：语音降噪 · 免模型人声伴奏分离 · 轨道内联混音台**
+   - 轨道混音引擎（`AudioStrip`）新增 **AI/频谱语音降噪（`highpass + afftdn`）**，并在右侧音频面板内置可折叠 **轨道混音台（人声降噪 / 3 段 EQ / 压缩器 / 完整多轨混音台直达）**，预览、分析与导出共享同一音频图。
+   - 新增免外部模型开箱可用的 **频谱人声与伴奏分离** 及 **一键智能人声降噪**，同时继续兼容可选本地进阶语音模型。
+2. **时间线可视化关键帧轨道 + 统一贝塞尔缓动曲线抽屉 & 多层逐字高亮字幕**
+   - 时间线片段直接绘制 **运动（青色）/ 蒙版（金色）/ 音量（翠绿）菱形关键帧**，时间线工具栏一键展开 **`◆ 关键帧`** 统一编辑器（支持单帧打点/删点/拖动改时 + 交互式贝塞尔 P1/P2 手柄与 6 套缓动预设）。
+   - 字幕系统升级支持 **逐字高亮（卡拉 OK）动画**、**半透明背景气泡框**、**立体阴影**与多轨道层叠标题，所见即所得直出 H.264 / HEVC / ProRes。
+3. **AI 透明人像抠像 · 通用任意物体追踪 · 10-bit ProRes 人像美颜**
+   - 右侧蒙版面板新增一键 **AI 透明人像抠像开关**（免绿幕 Alpha 通道直接叠轨）；新增 **通用物体追踪器**（框选任意非人脸物体，一键将轨迹绑定至画面蒙版、贴纸或字幕）。
+   - 人像精修新增 **三频段多尺度去油光** 与对称精细融合，并正式打通 **ProRes 422 HQ 10-bit SDR 人像美颜导出**。
+4. **专业剪辑操控与零门槛生态闭环**
+   - 完整实现 **J / K / L 多倍速穿梭播放（−4× ～ +4×）**、媒体库右键 **一键生成 720p 代理** + 监视器 **`代理 / 原片`** 一键切换胶囊（导出始终自动使用原片）、批量导出队列直达。
+   - 调色面板新增 **四节点可视化调色流（`01 基础 › 02 色轮 › 03 曲线 › 04 LUT`）**；新增 **离线品牌包（`.ccbrand.json`）**、**开源本地模型管理中心** 与 **FFmpeg 环境检测及引导安装向导**（支持自定义路径持久化与 Windows Winget 一键安装引导）。
 
-Select exactly two complete adjacent strict linked A/V pairs. The existing roll inspector previews all four roles at one shared absolute timeline cut, preserving both outer endpoints and the active role, then commits once. No new IDs or links, ripple, transition, ownership change or silent extra-selection reduction. Exact rational tails and all hidden right-side keys are retained/rebased; non-fitting fades, source/key bounds, locks and changed historical audio order reject atomically. Audio can intentionally change. [Workflow, exact contract, limits and official comparison](docs/LINKED_AV_PAIR_ROLL.md).
+---
 
-Based on accepted R5 linked-pair split source: schema42, 1,028 files, identity `dd2501d3462f7b21c6ac6f90932e7d4a41f1e08185d94e883fb77e46945f5bda`. Schema, renderer/audio compilers and dependencies are unchanged. Source/offscreen tests, frozen aggregate/fresh acceptance, private integration and Windows/macOS packages remain distinct gates; no new pass or delivery is inferred from this candidate description. Independent A/V timing/J/L, linked speed/ripple, multi-partner and external sync remain absent.
+## ✨ Studio 2.2 影院级界面与左右分离架构亮点
 
-## Previous bounded rounds (historical descriptions below)
+1. **Studio 2.2 影院级界面与左右分离架构全面重构**
+   - **彻底分离左侧资源库与右侧检查器**：左侧 48px 图标导航条专注于资源供给（`媒体 / 音效 / 字幕 / 贴纸 / 特效 / AI`），右侧检查器采用 **5 个平铺直达标签**（`画面 | 调色 | 美颜 | 音频 | 蒙版`），切换左侧素材或特效库时不再打断右侧调色/美颜/音频精修。
+   - **极简顶栏与纯净监看区**：顶栏画幅与布局合并为紧凑胶囊控件；监看区默认隐藏内联示波器与画面角标，配备全宽紫色进度条与单行悬浮图标播控，将最大视野留给画面本身。
+   - **全新视觉组件库**：引入现代药丸开关（`ToggleSwitch`）、2 列宽幅渐变波形音效卡（支持一键试听与右下角 `+` 快捷入轨）、3 列图标特效库与底部置顶双按钮（`添加到特效轨道` / `应用到片段`）、右侧音频 2×2 智能处理开关卡片、媒体库底部折叠整理抽屉，以及自适应高度容器彻底消除面板留白。
+2. **9:16 竖屏三栏工作区 & 双屏专业四联示波器升级**
+   - **9:16 竖屏剪辑布局**：独立通高竖屏监看窗口搭配紧凑单行播控，与右侧美颜/调色参数自然贴合，短视频精修一气呵成。
+   - **双屏专业模式**：主屏启用 **宽幅双栏调色台**（左侧 2×2 全部四组专业色轮 + 右侧实时 RGB 曲线编辑器首屏同屏直调）；副屏独立监看窗口升级 **专业 4-Up 示波器**（RGB 分量 / 亮度波形带 `100/75/50/25/0 IRE` 刻度、矢量示波器含肤色参考线、平滑 RGB 直方图）。
+3. **人像精修美颜、4K 实时预览与轻量安装包**
+   - 完整继承并打磨局部人像精修与保守边界美体（详见 [docs/PORTRAIT_PRECISION.zh-CN.md](docs/PORTRAIT_PRECISION.zh-CN.md)）、QtAV 4K 原画实时播放 + DirectML MODNet 实时抠像（256 / 384 / 512 预览精度可选）与 FFmpeg 6/7/8 全版本兼容。
+   - Windows 成品瘦身安装包约 **`165 MB`**，完整内置 DirectML、OpenColorIO 2.6、QtAV、MODNet、YuNet 与 FriBidi。
 
-## Historical milestone — qualified joint linked A/V through-split (schema42 unchanged)
+---
 
-Pause playback, select one complete same-source linked pair and choose Split at playhead. Preview and Apply each verify actual CFR timestamps and complete native-resolution RGB16 legacy/global timing sequences before one atomic edit. Left IDs/link remain; the new right pair is selected with the active V/A role preserved. All hidden keys rebase exactly; crossing fades, changed potential mix order and incompatible PCM sample boundaries reject. [Workflow, exact contract, limits and official comparison](docs/LINKED_AV_PAIR_SPLIT.md).
+## 📋 核心功能亮点一览
 
-First version: integer source In/Out, whole-frame 1×, exact source/project FPS, selected source union ≤ 30 seconds, fresh qualified media. Retimed/fractional/partial-tail/mixed-rate/VFR and active effects/stabilization/restoration reject; this is not J/L or arbitrary multi-component split. Based on accepted 1018-file edge-trim source identity `3bcb8e73ab42242e6dad3e5bf8b637b974597d405a8b2ad48510ff065f3f8d8c`. Schema, render/audio compilers and dependencies are unchanged. Matching frozen tests/independent/full/fresh acceptance, private remote/CI and native Windows/macOS packages are separate gates, not asserted here.
+| 模块 | 核心能力 |
+| :--- | :--- |
+| 🏠 **可视化工程管理 & 自由画幅规格** | 启动即进入工程库；新建工程支持 **画幅比例 × 分辨率 × 帧率** 自由组合（含 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9 / 2.39:1 与 720p~4K、23.976~120fps），或勾选 **随首段入轨影片自适应**；缩略图卡片/列表双视图、星标收藏与主页快捷返回 |
+| 🖥️ **5 套专业多布局 & 4K 原画实时监视器** | **标准横屏 / 9:16 竖屏剪辑 / 剪辑优先 / 调色精修 / 双屏剪辑**；原生 QtAV + OpenGL 4K 实时监看，支持 **25%~600% 及 1:1 原像素缩放平移**、**暂停自动刷新满分辨率高清静止帧**、**画面内直接拖拽贴纸与字幕**（中线磁吸与角点缩放） |
+| ✨ **全维度人像精修美颜 · 美体 · DirectML 抠像** | 内置轻量 **YuNet 五官关键点追踪**与 **「区分人像」头像选择器**；涵盖磨皮/美白/匀肤/红润/去黑眼圈/五官美型/去油光/祛痘/毛孔/泪沟法令纹光影修饰/防闪烁时序稳定/画笔局部保护；内置 **MODNet + DirectML** 实时人像抠像，支持按需导入本地校验模型解锁 478 点人脸网格、五官语义解析与保守边界美体塑形 |
+| 🎨 **电影级专业调色 & OpenColorIO 2.6** | **多组专业色轮**（一级 2×2 四联大轮、Log 阴影/中灰/高光轮、210px 单轮精调）、双屏宽幅色轮+曲线同屏台、色彩增强与中间调细节、RGB/色相曲线、**OpenColorIO 2.6 原生 3D `.cube` LUT** 导入导出、一键自动调色、镜头色彩匹配、参考静帧分屏/卷帘对比、实时 4-Up 示波器 |
+| 🎭 **蒙版 · 透明度 · 空间抠像** | 7 种羽化/反转几何蒙版（椭圆/矩形/线性/镜面/爱心/星形）、不透明度、7 种混合模式（滤色/正片叠底/叠加/变亮/变暗/线性减淡）、色度/色彩/亮度空间抠像与智能去溢色 |
+| 🎞️ **多轨剪辑 · 独立特效轨 · 嵌套复合片段** | 独立可自由拉伸/分割的 **特效轨道（`+FX`）**、**嵌套复合片段**（双击进入子时间线编辑并保存返回、递归嵌套与一键拆解）、视频编组、音画联动/分离/J-L 剪辑、曲线变速、**光流法 / 帧融合智能补帧** |
+| 🎧 **波形音效库 & 智能音频精修** | 109+ CC0 分类音效库配 2 列宽幅渐变波形试听卡；右侧音频面板集成增益快捷档位、实时电平表、淡入淡出，以及 **一键去静音气口 / -14 LUFS 响度标准化 / 人声自动闪避 / 自动音乐卡点** 2×2 智能卡片 |
+| 🤖 **多模态内置剪辑 Agent + 标准 MCP 服务** | 左侧 **「AI」面板内置剪辑 Agent** 与顶栏 **「AI剪片」** 共用双层决策引擎，支持 **🎙️ 语音直接剪片**、**👁️ 画面视觉感知** 与离线/自定义模型规划；内置 **18 项剪辑工具的 JSON-RPC 2.0 MCP 服务**（`127.0.0.1:18765/mcp` + stdio），API 凭据在 Windows 上经 **DPAPI 加密**持久化 |
+| 🪄 **分类图标特效库 · 贴纸 · 字幕 · 插件兼容** | 画面/人物/面部/转场分类图标特效库与外部视觉插件预设兼容；花字字幕预设 + 离线语音识别（Whisper）+ 离线配音（Kokoro）+ 本地字幕校对与语义检索 |
+| 🎥 **全格式导入与专业导出** | 兼容 MP4 / MOV / MKV / MXF / TS / FLV / WebM 及 HLG / PQ / Apple Log / BT.2020 / P3 / 旋转元数据；支持 **H.264 / HEVC / AV1 / ProRes 422 HQ 10-bit / 4K & 8K** 及 **XML / EDL / SRT / 音频混音** 导出 |
 
-## Previous bounded rounds (historical descriptions below)
+---
 
-## Historical milestone — joint non-ripple linked A/V edge trim (schema42 unchanged)
+## 🖼️ 图文功能详解
 
-Select exactly one complete same-source linked pair and drag either edge of either member. Both roles preview together and commit in one Undo, preserving exact source-tail residue, rebasing hidden keys correctly and keeping other objects fixed. Fades retain their frame lengths and follow their edges; newly selected audio is not promised to match retained PCM. Partner collisions, locks, key overflow and changed historical mixing order reject atomically. [Workflow, exactness, safeguards and official comparison](docs/LINKED_AV_EDGE_TRIM.md).
+### 1. 可视化工程管理（Project Manager）+ 顶部主页直达
 
-Based on accepted linked-A/V schema42 source (1011 files, tree identity `5f81be5a75af37d3e4eb99123b71145eab1db46a23ef0025ebf5acd8029eec43`). Schema, render/audio compilers and runtime dependencies remain unchanged. Linked split/roll/speed/ripple, independent A/V/J/L timing and external sync remain unsupported. Matching focused/oracle/UI, independent review, frozen aggregate and fresh-extraction gates remain separate; remote/main/CI and Windows/macOS packages are not asserted here.
+打开软件即进入可视化工程库，统一管理所有本地 `.lumen` 工程；编辑过程中随时点击顶栏 **「简易 | 专业」右侧的主页图标**（或按 `Ctrl+Shift+H`）返回工程管理。
 
-## Previous bounded rounds (historical descriptions below)
+- **缩略图封面卡片**：保存工程时自动抓取实时画面作为封面，新工程自动渲染清晰画幅线框，直观标注分辨率、帧率、片段数与时长。
+- **高效检索与自由规格**：支持全部工程 / 最近打开 / 星标收藏、关键词搜索、卡片/列表双视图切换，以及画幅 × 分辨率 × 帧率自由组合新建模板。
 
-## Historical milestone — persistent same-source linked A/V (schema42)
+<img src="docs/assets/showcase/01-project-manager.png" alt="可视化工程管理" width="100%" />
 
-Explicitly link one suppressed V clip and one enabled A clip with identical source/timeline maps. Select/move/delete/copy the complete pair, choose an active V/A role for parameters, and preview/apply exact joint source slip in one Undo. Link/Unlink is metadata only and never restores video audio. This earlier round did not include linked edge trim; the current candidate above adds it. Linked split/ripple/J/L/external sync remain unsupported. [Workflow, safeguards, schema and official comparison](docs/LINKED_AV_EDITING.md).
+---
 
-Based on the accepted 994-file final-frame schema41 source. Render/audio compilers and runtime dependencies remain unchanged. Frozen focused, actual RGB/PCM, independent review, EN/ZH DPI, aggregate and fresh-extraction receipts remain separate gates. No remote/main/CI or Windows/macOS package result is asserted here.
+### 2. 左右分离主工作台：分类图标特效库 + 专业多组色轮调色
 
-## Previous bounded round (accepted local source; historical text below)
+Studio 2.2 全面采用左右解耦布局：左侧专注于资源浏览与添加，右侧平铺 `画面 | 调色 | 美颜 | 音频 | 蒙版` 五大直达检查器，互不干扰。
 
-## Historical milestone — final composite SDR still preview
+- **左侧特效库**：支持实时搜索与分类筛选，3 列高亮图标卡片一目了然，底部置顶 **「添加到特效轨道」** 与 **「应用到片段」** 双操作按钮。
+- **右侧专业调色**：配备现代药丸启用开关、1 行 5 卡电影风格预设、一键自动调色/镜头色彩匹配、一级 2×2 四联色轮、Log 色轮、210px 单轮精调、曲线与 OpenColorIO 3D `.cube` LUT。
 
-Pause and explicitly refresh one complete final timeline picture without first encoding the whole timeline. Supported original SDR canvases up to 1920×1080 retain two-track grade/effect/geometry/alpha, caption and sticker order; unsupported active stabilization/transitions and other unverified inputs explicitly require the existing full preview. No audio, playback-cache replacement, proxy workflow or realtime claim. [Contract, limitations and official comparison](docs/FINAL_FRAME_PREVIEW.md).
+<img src="docs/assets/showcase/02-studio-workspace-color.png" alt="Studio 2.2 特效库与专业调色主工作台" width="100%" />
 
-Based on **locally accepted schema41** source `2c70ebb1e31733ee4d95fe20a43152ae0d38f5df`, including [clip volume keyframes](docs/AUDIO_GAIN_KEYFRAMES.md). This new candidate changes neither schema41 nor the existing renderer/audio/export/dependencies. Matching frozen-source focused, exact-pixel/performance, independent review, UI, aggregate and fresh-extraction gates remain separate. Remote/main/CI and Windows/macOS packages are not established by local-source evidence.
+---
 
-## Historical bounded-round descriptions below
+### 3. 渐变波形音效库 + 2×2 智能音频精修工作区
 
-Older “current candidate” headings and schema numbers below describe their original rounds, not the current source/schema or a fresh validation claim. The [current inventory](docs/CURRENT_EDITING_CAPABILITIES.zh-CN.md) distinguishes accepted foundations from this candidate.
+左侧 2 列宽幅波形卡直观呈现每段音效的时长与动态包络，点击播放即时试听、点击右下角 `+` 一键插入时间线；右侧同步提供精准音频混音工具：
 
-# Historical round: strict explicit source-audio reattachment
+- **增益快捷组 & 实时电平条**：`静音 / -12dB / -6dB / 0dB / +3dB` 一键切换，配合顺滑增益滑块与淡入淡出控制。
+- **2×2 智能音频处理卡片**：一键开启 **去静音气口**、**-14 LUFS 响度标准化**、**人声自动闪避（-8 dB）** 与 **自动音乐卡点标记**。
 
-Select exactly one source-audio-suppressed V0/V1 clip and one enabled A0/A1 clip. Preview the **two explicit IDs and the deletion of only that audio clip**, then Apply after a second source check. Both must share the same Media record, timeline start/duration and full exact rational source time map. The video retains every visual/source field and receives the selected audio's gain, mute, fades and effective historical mix slot. User-muted audio remains muted. One Undo restores both original records.
+<img src="docs/assets/showcase/03-sounds-audio-workspace.png" alt="渐变波形音效库与右侧智能音频精修面板" width="100%" />
 
-Schema **40**, render/audio compilers and dependencies remain unchanged. No automatic candidate matching, timing rebase/clamp, extraction, source writes, extra cleanup or persistent linked A/V relationship. Locks, groups, transition endpoints and ambiguous mix slots reject. Existing separated-component split/source-cut and copy policies remain. [Workflow, limits, exact PCM and official-editor comparison](docs/SOURCE_AUDIO_REATTACH.md).
+---
 
-This is a local candidate until matching frozen focused/UI, independent review, aggregate and fresh-extraction receipts are accepted. Private remote/CI and native Windows/macOS package results are separate gates; no paid-editor parity is claimed.
+### 4. 9:16 竖屏三栏布局 + 全维度人像精修美颜
 
-## Previous bounded round (historical scope)
+专为竖屏短视频与人像精修打造：切换 **「竖屏剪辑」** 后，界面自动排布为左侧素材+时间线、居中通高 9:16 大监看区、右侧人像美颜精修区。
 
-## Historical milestone — Separate source audio — independent clips
+- **人像精修与多维度美型**：顶部配备独立开关与「按住对比原图」，4 组风格化一键预设卡，细分美肤/面部/美妆/补光画质模块，底层支持去油光、祛痘、毛孔、眼袋泪沟法令纹光影修饰、防闪烁时序稳定、局部手动保护画笔，以及按需导入本地模型解锁 478 点人脸网格与保守边界美体塑形。
 
-Choose one committed video clip, explicitly choose free A0/A1, verify a staged preview, then Apply once. The new audio shares the original Media and complete timing/gain/mute/fades; the video's picture is unchanged and its source-audio component is structurally disabled. No extraction, clone-and-mute shortcut, automatic link or group. Delete/move/trim/mute are independent; Undo reverses the separation.
+<img src="docs/assets/showcase/04-portrait-beauty-workspace.png" alt="9:16 竖屏三栏工作区与人像精修美颜面板" width="100%" />
 
-Schema **40** adds strict emission state and a historical summation anchor. Only final audio mixing-label order changes; legacy picture/input traversal and old-project output remain unchanged. [Workflow, exact PCM contract, edit restrictions and official-editor comparison](docs/SOURCE_AUDIO_SEPARATION.md). Split and source cuts of separated components conservatively reject in this first version. Dependencies unchanged. Matching frozen focused/UI, independent review, aggregate and extraction receipts are required; remote/CI and native Windows/macOS packages remain separate gates.
+---
 
-## Previous bounded round (historical scope)
+### 5. 双屏专业模式：主屏宽幅色轮曲线台 + 副屏独立四联示波器
 
-## Historical milestone — private whole-clip Copy / Paste
+选择顶栏 **「双屏剪辑」**，主屏自动展开为宽幅双栏专业调色台——**左侧 2×2 四组色轮与右侧实时 RGB 曲线编辑器同屏并排调节**，无需反复切页：
 
-Copy committed clips and complete groups, then paste at the captured playhead or an explicitly entered project frame on original tracks with relative gaps. Whole timing/grade/effect/animation/audio parameters are frozen independently; source files are shared, freshly checked and never copied. Collision, locks, transition endpoints and incompatible sample phases reject atomically. One Undo restores the original project.
+<img src="docs/assets/showcase/05-dual-screen-color-deck.png" alt="双屏模式主屏宽幅四色轮与实时曲线调色台" width="100%" />
 
-Schema **39**, render/audio compilers and dependencies remain unchanged. [Workflow, dependency/resource limits and official-editor comparison](docs/CLIP_COPY_PASTE.md). This is window-private, same-session reuse, not system/cross-project clipboard, Cut, overwrite/insert Paste or paid-editor parity. Matching frozen-source focused/UI, independent review, aggregate and fresh-extraction receipts are required; source acceptance, remote/CI state and native Windows/macOS packages remain separate gates.
+与此同时弹出风格统一的 **独立副屏监视器窗口**，支持一键「移至第二屏幕」与 `F11` 全屏监看，下方集成专业 **4-Up 示波器**（含 `100/75/50/25/0 IRE` 刻度的 RGB 分量与亮度波形、带肤色参考线的矢量示波器以及平滑 RGB 直方图）：
 
-## Previous bounded round (historical scope)
+<img src="docs/assets/showcase/06-dual-screen-scopes-monitor.png" alt="双屏模式副屏独立监视器与专业四联示波器" width="100%" />
 
-## Historical milestone — persistent project timeline markers
+---
 
-Schema **39** adds named point/range annotations, comments, named colors, searchable list, an independent timeline lane and guarded navigation. Fixed project-frame metadata does not follow clips/ripple, extend project duration or modify rendered output. Shortened projects retain out-of-range annotations; navigation never silently clamps them.
+## 🔌 MCP 本地接口与内置剪辑 Agent
 
-[Workflow, strict persistence, preview lifecycle and official-editor comparison](docs/TIMELINE_MARKERS.md). No clip-attached markers, chapters, range export or paid-editor parity. This is a candidate until matching frozen-source focused/UI, independent review, aggregate and extraction receipts are accepted; native Windows/macOS packages remain a separate gate.
+剪辑猫内置双层决策剪辑 Agent 与标准 **Model Context Protocol (JSON-RPC 2.0)** 服务端：
 
-## Previous bounded round (historical scope)
+- **直接用自然语言对话剪辑**：在左侧 **「AI」** 面板或顶栏 **「AI剪片」** 输入指令（如 *「改成 9:16 竖屏，应用青橙电影调色，加自然清透美颜和柔光特效轨道，添加字幕“剪辑猫 Studio”」*），Agent 将自动编排并调用多步真实剪辑工具，每一步均可 `Ctrl+Z` 撤销；无外部 API 时可 100% 离线使用，也可配置自定义大模型与视觉/语音模型增强规划能力。
+- **GUI 实时 HTTP MCP 模式**（推荐）：在「AI → MCP 本地服务接口」勾选启用，即可在任意支持标准 MCP 的 AI 客户端中配置接入：
+  ```json
+  {
+    "mcpServers": {
+      "cutcat": {
+        "url": "http://127.0.0.1:18765/mcp",
+        "transport": "http"
+      }
+    }
+  }
+  ```
+- **命令行 stdio MCP 模式**（无需打开 GUI，直接操作 `.lumen` 工程）：
+  ```bash
+  python -m lumen.mcp_server --project path/to/your_project.lumen
+  ```
 
-## Historical milestone — close one captured interior gap
+**已开放的 18 项可撤销 MCP 剪辑工具**：
+`get_project_state` · `list_media` · `set_canvas_size` · `add_clip` · `split_clip` · `trim_clip` · `delete_clips` · `set_clip_speed` · `apply_color_grade` · `apply_mask_and_key` · `apply_beauty` · `add_fx_track_clip` · `add_caption` · `group_clips` · `create_compound_clip` · `assemble_movie_draft` · `undo` · `redo`
 
-Choose an explicit target track and Capture playhead, preview its real-neighbor gap, then Apply once. **No real clip is deleted.** Optional tracks/captions/stickers translate as whole records; intersections reject and unchecked items remain fixed. Exact local audio and one common sample shift are required even for target-only gap closure.
+---
 
-Schema **38**, renderers/audio compilers, dependencies and old ripple policies unchanged. [Workflow, interval identity, proof limits and official-editor comparison](docs/SINGLE_GAP_CLOSE.md). Not Delete All Gaps, persistent Sync Lock, general ripple trim or paid-editor parity. Acceptance requires matching frozen-source focused/UI, independent review, aggregate and extraction receipts; no native or remote publication claim.
+## 🚀 下载与快速开始
 
-## Previous bounded round (historical scope)
+### 方式一：下载 Windows 测试版安装包（免配 Python 环境）
 
-## Historical milestone — safe ripple delete with explicit participants
+前往本仓库右侧 **[Releases](https://github.com/liangtovi-debug/CutCat/releases)** 下载最新版 `CutCat-Studio-Beta-Windows-*.zip`（v0.9.0-beta.7 瘦身版约 165 MB，内置 DirectML / OpenColorIO 2.6 / QtAV / MODNet / YuNet）：
+1. 解压压缩包到本地目录；
+2. 双击 `LumenEdit-Draft.exe` 启动剪辑猫（若本机尚未安装 **FFmpeg 与 ffprobe**，可在顶部 **帮助 → FFmpeg 环境检测与安装向导** 中指定本机路径或通过 Winget 一键安装引导，兼容 FFmpeg 6 / 7 / 8）。
 
-Fixes fractional-frame downstream sample/fade corruption in the existing same-track action. A separate per-operation preview can include other Clip tracks, captions and stickers, deleting only the selected committed clip. Any intersecting follower rejects; unchecked items remain fixed and may lose synchronization. Exact local audio and common negative sample displacement are required.
+### 方式二：从源码运行（Windows / macOS）
 
-Schema **38**, renderer/audio compilers and dependencies unchanged. [Workflow, exact boundaries, compatibility tightening and official-editor comparison](docs/RIPPLE_DELETE_PARTICIPATION.md). Not persistent Sync Lock, arbitrary range Extract, multiselect ripple, linked A/V or paid-editor parity. Acceptance requires matching frozen-source focused/UI, independent review, aggregate and extraction receipts; no native or remote publication claim is made here.
+```bash
+# 1. 克隆仓库
+git clone https://github.com/liangtovi-debug/CutCat.git
+cd CutCat
 
-## Previous bounded round (historical scope)
-
-## Historical milestone — explicit Source Insert participation
-
-Choose additional Clip tracks and independently move downstream captions/stickers for one Insert. Destination-only remains the unchanged default. Crossing followers reject rather than split/stretch; nonparticipants stay fixed. All changed collections commit together, with one Undo. Cross-participant audio additionally requires one common integer sample displacement, not just local compiler equality.
-
-Schema **38**, renderer/audio compilers and dependencies remain unchanged. [Workflow, exact boundaries, proof limits and official-editor comparison](docs/SOURCE_INSERT_PARTICIPATION.md). No persistent Sync Lock, linked A/V/source patching, native-package delivery or paid-editor parity is claimed. Acceptance requires the matching frozen-source focused/UI, independent review, aggregate and fresh-extraction receipts; no remote/CI actions are part of this round.
-
-## Previous bounded round (historical scope)
-
-## Historical milestone — named reusable source ranges
-
-Save, recall, rename and delete exact named source selections in schema **38**. Reopened ranges are unverified until a fresh worker checks portable content/timing identity; exact current-grid mapping only, with no rounding, clamping or automatic rebind. Rename/Delete are single Undo steps; Recall changes source marks only and existing clips remain independent.
-
-Saved ranges protect media removal while Used/Unused still means timeline usage. Long metadata selections do not bypass the existing Insert/Overwrite 30-second proof and compatibility/resource limits. [Workflow, safety contract and official-editor comparison](docs/SAVED_SOURCE_RANGES.md).
-
-Candidate acceptance requires matching focused, independent review, aggregate and extraction receipts. No native package, remote publication or paid-editor parity is claimed.
-
-## Previous bounded round (historical scope)
-
-## Historical milestone — source marks → single-track Insert v1
-
-The source viewer now offers explicit **Insert / Overwrite**. Insert preserves eligible existing source content, splits at an interior destination and shifts only the chosen track's downstream clips by the selection length. **Other tracks, captions and stickers remain fixed: this is not cross-track synchronization.**
-
-Whole moved clips must retain their complete local audio compilation (including fades); only the final timeline delay may differ. Non-equivalent fractional-frame sample phases and unsupported clip relationships/settings reject the entire transaction. Schema37, legacy rendering/audio compilers and dependencies remain unchanged. [Workflow, compatibility and resource limits](docs/SOURCE_MARKS_INSERT.md) · [Current source-evidenced capability inventory](docs/CURRENT_EDITING_CAPABILITIES.zh-CN.md).
-
-Local candidate only. Matching frozen-source focused/UI, independent review, aggregate and fresh-extraction receipts are required before acceptance. This round claims no remote/CI publication, Windows/macOS package or paid-editor parity.
-
-## Previous bounded rounds (historical scope)
-
-## Historical milestone — exact source-audio windows
-
-Late AAC/MP3/FLAC and embedded-audio source windows use sparse session-only exact f32 preparation, without input seeking or changing schema37/rendering. The 30-second selected/proof limit remains. [Behavior, resource limits, measured cold/warm costs and paid-editor gaps](docs/EXACT_SOURCE_AUDIO_CACHE.md).
-
-Local candidate only: focused tests are not final aggregate acceptance, and no remote/native-package delivery is claimed.
-
-## Previous bounded rounds
-
-# CutCat cumulative integration · schema35 · non-destructive media bins
-
-Latest bounded round: four persistent track edit locks protect complete clip records, related groups/transitions and referenced source records atomically. Locked tracks remain in playback/export; this is not mute, sync-lock or final-output freeze. Schema 37. [Scope, history, limitations and paid-editor comparison](docs/TRACK_EDIT_LOCKS.zh-CN.md).
-
-Organize project media into nested bins without moving or deleting source files. Search names/paths inside the selected scope, filter by type and timeline usage, move selected entries explicitly, and remove only unused project entries. Imports are staged off the GUI thread and accepted as one undoable batch. [Workflow, safety boundaries and comparison](docs/MEDIA_BINS.md).
-
-Schema35 stores bin IDs and membership separately from media metadata. Older projects migrate to empty organization; older readers reject the new version. This is basic manual organization, not Smart Bins, semantic media search, proxies or collaborative locking. Native Windows/macOS packages and paid-editor parity are not claimed. Acceptance requires this round’s matching frozen source, full-suite, independent review, UI and fresh-extraction evidence.
-
-## Previous bounded rounds (historical scope and receipts)
-
-# CutCat cumulative integration · schema34 · accessible build help
-
-Build support and limitations now use selectable, wrapped, scrollable text with a persistent keyboard-accessible Close action, bounded to the available screen without shrinking fonts. Existing safety warnings remain intact. [Scope and local verification](docs/HELP_ACCESSIBILITY.md).
-
-No model, renderer, audio, dependency or schema changes. Native Windows/macOS packages, desktop scaling and assistive technology remain separate validation gates; this is not paid-editor parity.
-
-## Previous bounded rounds
-
-# CutCat cumulative integration · schema34 · measured loudness gain proposal
-
-Optional current analysis → choose target/estimated-peak ceiling → measure detached master-gain draft → explicit Apply. Actual remeasurement, not predicted LUFS, determines eligibility; peak-limited and target-miss cases are shown. No project changes before Apply, one Undo after. [Workflow and limitations](docs/MEASURED_LOUDNESS_PROPOSAL.md).
-
-This is a conservative user-confirmed gain proposal, not normalization, a limiter, compressor or encoded-file compliance. Targets are session-only; schema34 and the existing rendering path remain unchanged. Native packages and remote publication remain unverified.
-
-## Previous bounded rounds
-
-# CutCat cumulative integration · schema34 · manual master output gain
-
-Latest bounded round: Timeline → Master output gain stages one project-wide −96 to +24 dB output adjustment after the stereo mix and before encoding. Apply is one undo step; Cancel is a no-op. Default 0 dB preserves the previous mix, and old projects migrate to 0 dB. Clip settings stay unchanged. [Bilingual workflow, scope and UI validation](docs/MASTER_OUTPUT_GAIN.md).
-
-Apply gain → Build preview and listen → Analyze timeline audio again. The shared preview/export/analysis path includes master gain; old analysis results clear after a gain change. This is not automatic normalization, a limiter, compressor, master mute, live meter or clipping-prevention guarantee. Native Windows/macOS packages remain a separate verification gate.
-
-## Previous bounded rounds (historical scope and receipts)
-
-The analysis and true-peak entries below describe their original schema33 rounds. Their historical “no new project fields” and “unchanged export” statements do not describe this schema34 master-gain addition.
-
-# CutCat cumulative integration · schema33 · pre-encoding final mix audio analysis
-
-Latest bounded round: explicit cancellable analysis of the shared final stereo timeline mix before AAC encoding. Integrated loudness, per-channel sample/estimated true peaks (dBTP) and overload inspection support the existing manual gain-adjust/reanalyze workflow. Session-only, no automatic normalization or project changes. [Scope, validation and paid-editor comparison](docs/ESTIMATED_TRUE_PEAK.zh-CN.md).
-
-Not live track/master metering, true-peak certification or paid-editor parity. Local plain mono/stereo sources only, bounded immutable snapshots and streaming PCM. Schema33 and previous export semantics remain unchanged; native Windows/macOS packages and remote publication are not claimed. Final acceptance requires the matching frozen-source receipts.
-
-## Previous bounded rounds
-
-# CutCat cumulative integration · schema33 · real-handle video cross dissolve
-
-Latest bounded round: centered two-source Cross Dissolve on adjacent same-track 1x CFR clips. Actual decoded source handles are required; timeline length, original clip ranges and all audio remain unchanged. Separate transition markers and cancellable staged editing use one undo step. [Exact frame contract, supported settings and competitor comparison](docs/VIDEO_CROSS_DISSOLVE.zh-CN.md).
-
-This is intentionally not general paid-editor transition parity. Active effects, stabilization, picture/window animation, transparent compositing, retiming and VFR endpoints are rejected without changing their settings. Grade/LUT/restoration and static opaque geometry remain supported. No new dependencies, remote publication or Windows/macOS package claim is included. The accepted local test receipt is required before calling this source verified.
-
-## Previous bounded rounds
-
-# CutCat cumulative integration · schema32 · exact-pixel animation speedup
-
-Latest bounded round: frame-only motion-expression reuse in the existing RGB16/full-chroma compositor, with no geometry, alpha, color-range or precision downgrade. No new controls, project fields, dependencies or native-package claim. [Profiling, exact-byte regression and competitor comparison](docs/CLIP_MOTION_PERFORMANCE.zh-CN.md).
-
-This remains offline composition, not interactive playback parity. Same-fixture repeated 1080p/4K measurements and verified local-source delivery status are described in that report. Windows/macOS packages remain unverified; no remote/CI/publication is included.
-
-## Previous round
-
-# CutCat cumulative integration · schema32
-
-Latest bounded round: manual clip-local position, uniform scale and whole-picture opacity keyframes, with outgoing Hold/Linear interpolation and preserved hidden handles through left trims, splits and rolls. Static rotation, mirrors and transparent exterior remain independent; no-key clips keep their previous path. [Model, timeline semantics and compatibility](docs/CLIP_MOTION.zh-CN.md). Current Windows/macOS packages remain unverified.
-
-This is correct **offline animation support**, not interactive paid-editor usability parity. Apply changes, then build the existing preview or export. A bounded synthetic three-frame timing on this host took about 22 seconds at 1080p and 86–87 seconds at 4K; no realtime claim, native package certification, remote publication or new dependency is included. Performance optimization remains a priority.
-
-## Previous round
-
-# CutCat cumulative integration · schema31
-
-Latest bounded round: opt-in static picture-in-picture outside the transformed fitted canvas, plus constant clip opacity. Real black and existing fit/pad black bars remain picture content; audio is unchanged. Old defaults keep the exact opaque legacy path. [Workflow, pixel contract and official competitor comparison](docs/CLIP_COMPOSITE.zh-CN.md). Current Windows/macOS packages remain unverified.
-
-## Previous round
-
-# CutCat cumulative integration · schema30
-
-Latest bounded round: Shift-click timeline clip multi-selection, atomic same-delta movement and non-ripple batch deletion. Single-target tools are disabled for multi-selection; source waveforms and schema30 remain unchanged. [Workflow, safety semantics and paid-editor gap comparison](docs/CLIP_MULTI_SELECTION.zh-CN.md). Native Windows/macOS packages remain unverified.
-
-Current source includes the visual window-keyframe time editor, qualifier/window animation, experimental Apple Log 1 input and bounded high-bit SDR composition. Current native Windows/macOS packages remain unverified; historical package results do not cover this tree. Preserve project/media copies, because schema30 cannot be opened by the old schema9 build.
-
-[Current native status and first-start prerequisites](docs/NATIVE_TEST_QUICKSTART.zh-CN.md) · [Native acceptance gate](docs/NATIVE_VALIDATION_GATE.md) · [Window keyframe editor](docs/WINDOW_KEYFRAME_EDITOR.md). The sections below are historical implementation notes, not current delivery claims.
-
-## Historical implementation notes
-
-# Explicit Apple Log 1 input · experimental
-
-A separate explicit Apple Log 1 / BT.2020 import path now uses strict verified RGB16 / tagged10-bit YUV decoding, the pinned original Apple Log inverse, linear gamut conversion and a fixed CutCat SDR shoulder/gamut policy. It is synthetic-validated only: no arbitrary iPhone compatibility, Apple Log 2, Apple LUT/Resolve matching, HDR mastering or active stabilization claim. Existing SDR defaults remain unchanged. Schema29 persists the input interpretation separately from copied creative grades.
-
-[Supported formats, workflow, competitor comparison and limits](docs/APPLE_LOG_INPUT.md) · [Equations and license provenance](docs/APPLE_LOG_MATH.md). Native Windows/macOS builds and remote main have not been verified in this local source round. No upload is part of this checkpoint.
-
-## Historical implementation notes (state at that iteration)
-
-# Automatic paused color feedback
-
-The modeless current-frame grade preview now offers an opt-in “Automatically refresh while paused” checkbox. Changes are debounced for 300 ms after detection (200 ms polling), with at most one running capture and one latest pending request. Manual refresh remains the default. Cancel suppresses automatic retry until the editing context changes or the user explicitly refreshes/toggles the mode.
-
-It reuses the same full-canvas RGB16 → float32 grade capture, before effects and compositing. This is selected-clip still feedback, not live playback, final timeline compositing, HDR/RAW/Apple Log support or GPU acceleration. [Workflow and safety semantics](docs/AUTO_FRAME_GRADE_PREVIEW.md). Schema28 unchanged. Native Windows/macOS packages and remote main are not verified by this local source round.
-
-## Earlier implementation notes
-
-# Bounded vignette radius and feather
-
-The existing vignette now has radius and feather controls (0.25–2.00, defaults 1.00), saved in schema28. Exact default branches preserve prior H.264 and RGB16 output. Nondefault shape uses explicitly defined radial RGB8 processing for preview/H.264 and native RGB16 for ProRes. This changes the H.264 color-processing path, so even small departures from default can alter color as well as shape.
-
-CPU expressions can slow rendering; this is not realtime GPU, HDR, tracking, arbitrary windows or competitor algorithm parity. [Formula, migration, workflow, limitations and official competitor comparison](docs/VIGNETTE_CONTROLS.zh-CN.md). No new dependencies, native package or remote-main claim.
-
-## Historical implementation notes (state at that iteration)
-
-# Native RGB16 radial vignette for high-bit SDR export
-
-The existing vignette now works in ProRes 422 HQ 10-bit SDR using capability-checked RGB16 radial multiplication, not an 8-bit detour. Zero/disabled bypass and effect order are preserved; blur, basic captions and verified static PNG stickers remain supported. Unknown effects and animated packs remain outside the verified profile. Preview/H.264 remain legacy and are not pixel-identical to this high-bit path.
-
-This is encoded SDR code-value math, not HDR/ICC/linear light or realtime GPU finishing. The generic expression is measurably slower than legacy vignette. [Formula, geometry, performance, limitations and competitor comparison](docs/HIGH_BIT_VIGNETTE.zh-CN.md). Schema27 unchanged; no native package or remote-main claim.
-
-## Historical implementation notes (state at that iteration)
-
-# High-bit Gaussian blur without an 8-bit detour
-
-ProRes 422 HQ 10-bit SDR now accepts the existing Gaussian blur through capability-checked native RGB16 processing. Sigma remains 0–30 project pixels; zero/disabled effects are exact bypasses. The current effect catalog contains blur and vignette only; active vignette remains blocked, as do animated sticker packs. Preview and H.264 retain their legacy path.
-
-This is encoded Rec.709 code-value blur, not linear-light/HDR processing, an effect-keyframe system or Resolve parity. Runtime precision/behavior checks and no-auto-conversion rendering fail closed. [Exact stages, supported combinations, competitor comparison and validation](docs/HIGH_BIT_EFFECTS.zh-CN.md). Schema27 unchanged. Native package and remote-main status require separate verified evidence.
-
-## Earlier implementation notes
-
-# High-bit static PNG sticker composition
-
-Verified static PNG stickers now work with ProRes 422 HQ 10-bit SDR export without reducing the background to 8-bit. Existing position, scale, opacity and transform keyframes remain available; basic high-bit captions can be used together. Runtime pixel probes fail closed on incompatible FFmpeg builds. Animation packs and active vignette remain outside this profile; Gaussian blur support is described above.
-
-Artwork is still the existing Qt 8-bit RGBA layer with legacy gamma-coded SDR numeric interpretation, not linear-light, sRGB transfer conversion, ICC or HDR color management. [Precise scope, edge handling, competitor comparison and validation](docs/HIGH_BIT_STICKERS.zh-CN.md). Schema27 unchanged. This is cumulative source/offscreen validation, not a native Windows/macOS release or remote-main update.
-
-## Earlier implementation notes
-
-# Selected clip current frame grade review
-
-Review the current selected-clip frame after all stored color corrections without rebuilding the complete timeline. Explicit refresh, full-resolution RGB16/float32 processing and stale-result guards; this image is before effects, transforms and compositing, not final output. [Workflow, timing, stages and limits](docs/FRAME_GRADE_PREVIEW.md). No schema change, native package or remote-main claim.
-
-## Earlier implementation notes
-
-# Full-resolution color processing, less waiting
-
-Selective hue curves now use lower-allocation CPU evaluation while preserving the existing float32 math and full-resolution render path. No GPU/realtime claim, UI change or schema migration. [Measured scope, exact arithmetic, reproduction and competitor gap](docs/COLOR_PREVIEW_PERFORMANCE.md). Schema27 white balance, corrected YUV preview and queued-seek guards are retained.
-
-## Earlier implementation notes
-
-# Neutral-reference SDR white balance
-
-Pick a known neutral gray/white object from the normalized/restored source before creative grading. Bounded linear Rec.709 RGB gains neutralize that reference while preserving its luminance, not every pixel’s brightness. Artistic warm/tint remain separate. Schema27, disabled identity for old projects. [Math, workflow, compatibility, competitor comparison and limits](docs/WHITE_BALANCE.md). The prior corrected Qt YUV preview and queued-seek guards are retained. Source/offscreen validation only; no native package or remote-main claim.
-
-## Earlier implementation notes
-
-# Session-only cross-clip reference comparison
-
-Capture one immutable decoded preview still and compare it with another shot using side-by-side or wipe. Viewer-only, no automatic matching, no grade changes or project schema change. [Workflow, provenance, display limitations and competitor comparison](docs/COLOR_REFERENCE_COMPARISON.md). Final verification results are in the matching acceptance report.
-
-## Earlier implementation notes
-
-# Adjustable primary contrast pivot
-
-Basic color now pairs contrast with an explicitly encoded Rec.709 RGB pivot (0–1, default 0.5). Default arithmetic is bit-exact with the prior pipeline; contrast 1 bypasses pivot arithmetic. Schema26 preserves old projects at 0.5 and rejects silent downgrade. [Exact math, compatibility, workflow comparison and remaining gaps](docs/PRIMARY_CONTRAST_PIVOT.md). Source/offscreen verification only, not native packages or remote-main publication.
-
-## Earlier implementation notes
-
-# Independent qualifier channel switches
-
-Each base/add/exclude range now independently enables H, HSV-S and Y′ conditions while retaining stored core and feather values. Disabled means condition bypass, not muted range. All-off exclusion clears the key and prompts before applying active correction. Schema25 preserves legacy all-on output. [Exact semantics, sampling and limits](docs/QUALIFIER_CHANNEL_SWITCHES.md). Source/offscreen validation only, not native packages or remote-main publication.
-
-## Earlier implementation notes
-
-# Independent low/high qualifier feathers
-
-HSV-S and Y′ now expose separate low/high exterior feather controls for every selected base/add/exclude range. Source-pixel softness sampling changes only the sampled outside edge; Hue stays circular and symmetric. Schema24 preserves old symmetric values via explicit inheritance and prevents silent downgrade. [Exact compatibility and math](docs/QUALIFIER_ASYMMETRIC_FEATHERS.md). Frozen validation counts are recorded in the matching acceptance report; no native builds or remote-main update are claimed.
-
-## Earlier implementation notes
-
-# Selected-range source-pixel softness (local source)
-
-Select an existing base/include/exclude range and explicit H, HSV-S or Y′ channel, choose Soften, then pick frozen pre-qualifier float source. Only that feather extends; hard cores and unrelated settings remain unchanged. The sampled edge reaches at least 50% channel weight, not necessarily combined matte. Impossible bounds reject; gray hue rejects while S/Y measurement remains available. No-op picks do not add project history; Apply is one undo transaction. [Exact math and limitations](docs/QUALIFIER_SOFTNESS_SAMPLING.md). Schema23 and rendering are unchanged. No native builds or remote-main update are claimed.
-
-## Earlier source milestones
-
-## Historical milestone — additive/subtractive qualifier ranges
-
-Professional → Color → Hue / saturation / luma qualifier now provides explicit Replace, Add and Subtract source-sample modes, a separately editable range list, removal and clear-extras controls. Independent ranges do not silently expand disjoint colors into one interval. One primary range plus up to eight additions and eight exclusions compose by maximum-union then inverse-exclusion multiplication, before the existing single static window. All clicks sample frozen pre-qualifier float32 source, never display tint. Only Apply commits one undo transaction.
-
-Schema20 persists the bounded sets; schema18/19 migrate with empty extras, preserving their exact old output. [Exact math, limits and compatibility](docs/QUALIFIER_SETS.md). This is Linux source/offscreen verification, not a new Windows/macOS package or remote-main update. Current final counts are in the matching acceptance report; older entries below record historical milestones.
-
-## Historical milestones (superseded where noted above)
-
-# Static spatial color window (local source)
-
-One ellipse or rectangle now constrains the H/S/Y color key by fitted-canvas position, size and exterior feather, with optional window-only inversion. The same combined float key drives matte/overlay inspection and render corrections; Apply remains one undoable transaction. Schema19 protects the new geometry from silent downgrade. [Exact coordinate, arithmetic, comparison and limits](docs/STATIC_COLOR_WINDOW.md). No tracking, keyframes, native package or remote-main update is claimed.
-
-# Click-to-replace qualifier sampling
-
-The joint qualifier now initializes all three ranges from one deliberate source click, then shows the pending matte. It preserves feather, adjustments and enable state, reads exact pre-qualifier float32 grid samples, and commits only on Apply. This is replacement, not additive sampling. [Coordinates, tolerances, competitor comparison and limits](docs/QUALIFIER_PICKER.md). Local source only; no new native packages or remote-main publication.
-
-# Joint color-range qualification
-
-Professional → Color → Hue / saturation / luma qualifier opens a real RGB16-derived static range matte. One feathered hue/HSV-saturation/encoded-Y′ selection drives bounded hue, luma-relative saturation, and code-value gain adjustments in the shared float pipeline. Schema18 persists it; old projects migrate disabled. See [exact channels, arithmetic and limits](docs/QUALIFIER.md). Offline source verification only: no new native Windows/macOS build or remote-main publication is claimed.
-
-## Selective hue curves (local source milestone, 2026-10-22)
-
-## Static source hue picker (2026-10-22, local source)
-
-Pick from a dedicated selected-clip RGB16/float32 frame before selective curves and LUT, not the composited 8-bit viewer. Insert circular, line-preserving anchors in one undo, then edit the selected point. Gray/padding/out-of-range and stale source/project samples are rejected. Spatial restoration now runs on normalized float32 active-picture pixels before primary grading, with an explicit applied/bypassed label. Active stabilization, changing restoration geometry and transparent sources remain unsupported for picking. Actual non-neutral curve spans are shown, not an HSL/spatial mask. [Stage, usage, limits and competitor comparison](docs/COLOR_PICKER.md). No new native installers or remote-main publication is claimed.
-
-Professional → Curves now includes Hue vs Hue and Hue vs Saturation with periodic red endpoints, exact numeric point edits, keyboard controls and one-step undo. Both address the same original post-RGB-curve hue in the shared float32 SDR pipeline before LUT; default curves preserve old output exactly. Project schema17 rejects silent downgrade. These curves are separate from the new joint qualifier; neither is a spatial mask, HDR workflow or Resolve-equivalent algorithm. See [precise contract](docs/SELECTIVE_COLOR.md) and [comparison, limits and next bounded improvement](docs/SELECTIVE_COLOR_COMPARISON.zh-CN.md). Existing 8-bit preview and restricted ProRes10-bit delivery boundaries remain. No new Windows/macOS package or remote-main publication is claimed.
-
-## 色彩基础完善（2026-10-22，本地源码）
-
-新增 RGB Parade、Rec.709 矢量示波器、保留目标输入解释的调色复制/粘贴，以及明确区分的 H.264 8 位与 ProRes 422 HQ 10 位 SDR 导出。高位深路径保留 RGB16 调色结果并使用 10 位轨道合成，不是把旧 8 位结果重新封装。该档位支持现有基础字幕和已验证的静态 PNG 贴纸，分别要求实际通过 10 位 drawtext／overlay 能力检查的 FFmpeg；不兼容时明确拒绝，不将背景视频悄悄降为 8 位。动画贴纸包和生效中的暗角／未经验证特效仍不支持；高斯模糊可经原生 RGB16 能力检查后使用。贴纸图像仍由 Qt 生成 8 位 RGBA 图层，保留旧版伽马编码 SDR 数值外观，不新增线性光混合、sRGB 至 Rec.709 传递转换或 ICC/HDR 管理。预览仍是 8 位代理，不代表 10 位监看或显示器校色。详见[高位深贴纸与竞品边界](docs/HIGH_BIT_STICKERS.zh-CN.md)及[高位深字幕说明](docs/HIGH_BIT_CAPTIONS.zh-CN.md)。详见[色彩流程、验证与限制](docs/COLOR_FOUNDATION.zh-CN.md)。本轮不含新原生安装包或远程 main 更新声明。
-
-## 基础剪辑补齐（2026-10-22，源码里程碑）
-
-新增明确限定当前轨的波纹删除，以及可撤销/保存的主视频静态位置、缩放、旋转和镜像。普通删除保留空隙；变换仍是不透明黑画布，不是透明画中画或视频关键帧。新保存格式为 schema16。详见[基础功能差距、使用说明与交付限制](docs/BASIC_EDITING_COMPARISON.zh-CN.md)。这不是新版 Windows/macOS 安装包，也不代表已更新远程 main。
-
-## Experimental controlled edits (local source, 2026-10-21)
-
-The AI panel now previews and confirms exact subtitle-text and selected-clip gain
-changes as one undoable batch. This deterministic offline form is not an autonomous
-agent. Existing local proofreading uses the same strict transactional gate. A
-separate optional OpenAI Agents SDK 0.24.0 adapter is tested with a local fake model
-and remote tracing disabled, not a live API. See [scope and limits](docs/CONTROLLED_ASSISTANT.md).
-A new [three-step API settings dialog](docs/API_SETTINGS.md) prepares configuration
-in memory only, with local format checks and an honestly disabled connection test.
-No new native packages or remote publication are included in this source milestone.
-
-## Offline sound-effects library (local source, 2026-10-21)
-
-The independent **音效库 / Sounds** tab includes **77 offline sounds: 24 original procedural effects plus 53 third-party CC0 effects**. Bilingual category/search, author/source/license details, cancellable auditions, exact-frame/track insertion, atomic undo/redo and safe local import are included. Saved projects retain immutable provenance in the `.lumen` file and carry inserted WAVs in a neighboring `.assets` folder. No online catalog or paid API is required. [Usage, provenance, portability and verification limits](docs/SOUND_LIBRARY.md). This source milestone is not in the older Windows/macOS test packages; native playback/build validation remains separate.
-
-## Natural Mandarin ASR diagnostic (local source only, 2026-10-17)
-
-Three official Apache-2.0 AISHELL-3 human recordings were compared with base/small and auto/zh. Raw outputs, spelling-normalized supplementary scores and CPU runtimes are retained; this tiny test is not general accuracy certification. New local comparison tooling has135 targeted tests passing; production recognition behavior was not changed. See [results and reproducibility limits](docs/NATURAL_MANDARIN_ASR_VALIDATION.md).
-
-# CutCat — independent desktop prototype
-
-**CutCat** is the English display name of this independent native desktop editor project; its Chinese name is **剪辑猫**. Display branding follows the actual interface language. The interface supports Simplified Chinese and English with a persistent live language switch. Fresh settings default to Chinese; the actual chosen UI language, not the OS language, determines the displayed name. The repository remains `LumenEdit`; internal `lumen` identifiers, `.lumen` projects, settings locations and `LumenEdit-Draft` executable names stay unchanged for compatibility. It does not modify or replace StableFlowPro. It is an early engineering slice, not a finished professional editor, and makes no claim of superiority to another editor.
-
-The Chinese interface uses the separate `剪辑猫` name. Its font helper uses locally available Chinese fonts and falls back to `CutCat` with an explanatory tooltip if glyphs are missing. Fonts are never bundled or downloaded automatically.
-
-## Local component setup (source-only milestone)
-
-Settings and the Local AI panel now open a bilingual local-component setup dialog for ASR, TTS, semantic search and subtitle assistance. It saves explicit local paths and provides cancellable metadata/optional hash diagnostics without launching models or downloading anything. This change is Linux-source tested only; it is not included in the previously delivered Windows/macOS packages. See [setup guide and limitations](docs/LOCAL_COMPONENT_SETUP.md). Isolated beauty prototypes remain experimental.
-
-## Local ASR integration revalidation (2026-10-17, source only)
-
-Real official whisper.cpp CPU inference now has end-to-end setup, editable caption,
-undo/save/SRT, decoded preview and export evidence under a Linux development
-network-denial harness. Runtime subprocesses use a private working directory and
-scrub backend override variables. The small model matched one synthetic English
-fixture; Mandarin recognition remained substantially inaccurate and requires
-review. No model downloads happen in the app. This does not update the previously
-delivered native packages. See [exact results, pins and limits](docs/LOCAL_ASR_SETUP_VALIDATION.md).
-
-## Safe caption wrapping (local source only)
-
-Long captions now wrap within configurable safe margins in the shared preview/export graph. Original editable text, manual line breaks and SRT contents are preserved; overflow produces a clear error instead of truncation. New projects save as schema version 10, with older project migration. This Linux-source milestone is not yet in native packages. See [layout behavior and validation limits](docs/CAPTION_LAYOUT.md).
-
-## Local voice workflow revalidation (source only)
-
-Actual Kokoro v1.1 auditions now have reproducible network-denied Linux acceptance for four documented voice IDs in English/Chinese, saved full takes, cancellation, undo/save/relocation and decoded export. This validates existing optional functionality; no runtime/model binaries are bundled and native packages are unchanged. See [evidence scope and privacy limits](docs/LOCAL_TTS_SETUP_VALIDATION.md).
-
-## Consecutive subtitle takes (local source milestone)
-
-If a saved narration take overlaps an earlier clip, you can explicitly trim/move that blocker and retry the same full WAV without regenerating it. Reuse verifies the original caption, frame rate, edit session and audio hash; stale assumptions still reject. English/Chinese guidance and extended local voice/long-text acceptance are documented in [consecutive takes](docs/CONSECUTIVE_TTS_TAKES.md).
-
-## One-click Simple / Professional
-
-A fresh app starts in Simple. The top-bar buttons switch instantly to Professional without changing the project, render output, undo history or active jobs. Simple keeps core editing, basic color, captions, local voices/AI and sticker placement; Professional exposes implemented wheels/curves/LUTs, scopes, effects and sticker keyframes. Hidden active settings are explicitly reported and preserved. See [workspace modes](docs/workspace-modes.md).
-
-Input color now has explicit Rec.709, sRGB and linear Rec.709 assignments, separate from creative correction. Unsupported source gamut/HDR and known tag conflicts are rejected. This is an SDR transfer foundation, not automatic camera Log conversion, OCIO/HDR or calibrated display management.
-
-## UI alignment
-
-Current packages include live Simplified Chinese/English UI (剪辑猫 / CutCat) and local 3D .cube strength controls. Windows/macOS native build and re-extracted runtime validation passed at `2b7db2d`. See [package instructions](docs/NATIVE_TEST_QUICKSTART.zh-CN.md), [native validation](docs/BILINGUAL_LUT_NATIVE_VALIDATION.md), [localization](docs/LOCALIZATION.md) and [LUT workflow](docs/LUT_WORKFLOW.md) for exact scope and limits.
-
-Shared point-sized typography, aligned form labels/inputs, consistent controls and visible disclosure arrows now cover both workspaces. The viewer/timeline splitter adapts to smaller windows without overlapping playback/progress controls. Long labels wrap and long combo choices remain available in tooltips. See [UI acceptance](docs/UI_ALIGNMENT.md) for the real-Qt geometry/screenshot matrix and native validation boundaries.
-
-## Configurable PR-reference shortcuts
-
-Settings → Keyboard shortcuts… provides English/Chinese search, independent Windows/macOS profiles, local persistence, reset and conflict checks. Only implemented commands are included: Ctrl/Cmd+K splits, S toggles real snapping, and text/numeric/IME/dialog input keeps its own keys. See [shortcut behavior and native-validation limits](docs/KEYBOARD_SHORTCUTS.md).
-
-## Customer-local processing
-
-All current media processing is local. There are no cloud inference, media upload or telemetry APIs. FFmpeg source access is restricted to local file/pipe protocols. Dependencies must be installed first; actual editing/rendering does not need a network connection. Speech-to-text now has a tested local whisper.cpp adapter with explicit runtime/model selection and no downloader. Subtitle reading now has an experimental local Kokoro/sherpa-onnx adapter with actual English/Chinese synthesis, editable audio clips and immutable provenance. Optional runtime/model setup is explicit; see docs/LOCAL_TTS.md for component licensing limits.
-
-## Architecture and scope — dual workspace / SDR input milestone
-
-- Python 3.12 and PySide6 6.8.3 provide the native Qt desktop UI.
-- External FFmpeg and ffprobe inspect media and render the timeline. The supported FFmpeg build must include zscale, FFV1, libx264, AAC and drawtext with local font support.
-- An owned NumPy float32 SDR color evaluator implements linear-light exposure, RGB lift/gamma/gain, master/RGB curves, creative controls and 3D LUTs. Actual decoder input and intermediate transport are 16-bit RGB; delivery remains 8-bit H.264/AAC.
-- Preview-cache generation and final export use the same timeline render compiler. Preview must finish rendering before cached playback; this is not a real-time GPU effects engine.
-- The first slice is SDR Rec.709 only. Unsupported declared color spaces/HDR require conversion outside the app. Untagged media is interpreted as Rec.709, which may be wrong for some sources. Monitor calibration and display color management are not supplied.
-- There is no implemented C++ engine, GPU rendering pipeline, OpenColorIO integration, HDR mastering, calibrated display management or end-to-end float codec pipeline.
-
-The intended first-slice workflow includes bin import; four integer-frame tracks (two video tracks with embedded audio and two audio tracks); clip move, trim, split and delete; undo/redo; linear exposure, lift/gamma/gain wheels, master/RGB curves, legacy code gain, contrast, saturation, temperature/tint, shadows/highlights and LUT controls; before/after viewer snapshots; gain, mute and fades; rendered timeline preview and scopes; JSON project save/load with relative media paths and relinking; and export progress/cancellation with source-file protection. This workflow is implemented and exercised by the recorded local automated tests; see [recorded validation](docs/VALIDATION.md) for exact evidence and limitations. It is still a first-slice prototype, not full production readiness.
-
-[中文快速上手](docs/START_HERE.zh-CN.md) · [Validation record](docs/VALIDATION.md) · [Full feature roadmap](docs/ROADMAP.md)
-
-## Run from source
-
-Use Python **3.12**, then create an isolated environment:
-
-```sh
+# 2. 创建 Python 3.12 虚拟环境并安装依赖
 python -m venv .venv
-# macOS
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[test,build]"
-# Windows x64: use an x64 Visual Studio C++ build environment for this first-time setup.
-python -m lumen.provision_caption_runtime --build
+# Windows:
+.venv\Scripts\activate
+# macOS:
+# source .venv/bin/activate
+python -m pip install -e .
+
+# 3. 确认本机已安装 FFmpeg 与 ffprobe，启动剪辑猫
 python -m lumen
 ```
 
-Windows wheels include the same provisioning module. Install the wheel with the build extra (for example, `python -m pip install "lumen_edit_prototype-0.7.0.dev0-py3-none-any.whl[build]"`), then run `python -m lumen.provision_caption_runtime --build`. It verifies the pinned FriBidi source, builds with MSVC, and records the receipt in the current user's CutCat runtime directory. An existing verified payload can be used by setting `LUMEN_FRIBIDI_DIR` to its directory and running the same command without `--build`. Frozen drafts include the verified runtime. On macOS the provisioning command checks the native provider.
+> **提示**：建议先使用备份素材体验；可选本地语音转写（Whisper）、离线 TTS（Kokoro）、本地大模型（Qwen / MiniLM）及进阶人像模型（478 点人脸网格 / 五官语义 / 身体姿态）均不自动联网下载，可在界面向导中按需导入本地文件并经 SHA-256 校验后使用。
 
-Install FFmpeg and ffprobe separately from a trusted package source:
+---
 
-```sh
-# macOS with an existing Homebrew installation
-brew install ffmpeg@7
-export LUMEN_FFMPEG="$(brew --prefix ffmpeg@7)/bin/ffmpeg"
-export LUMEN_FFPROBE="$(brew --prefix ffmpeg@7)/bin/ffprobe"
-# Windows with an existing Windows Package Manager installation
-winget install --id Gyan.FFmpeg --exact --source winget
-```
+## 📜 许可说明
 
-Review package prompts and applicable terms. The project does not download or bundle FFmpeg automatically. FFmpeg publishes source; Windows binaries are supplied by third parties linked from its [official download page](https://ffmpeg.org/download.html). The package definitions are available from [Homebrew](https://formulae.brew.sh/formula/ffmpeg@7) and [Microsoft's winget repository](https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Gyan/FFmpeg).
+- 本项目采用 **CutCat 使用、修改及禁止售卖许可**（详见 [LICENSE](LICENSE) 与 [docs/LICENSING.md](docs/LICENSING.md)）：任何人均可免费使用、修改与免费分发，**禁止售卖本软件及其修改版本**；使用剪辑猫创作的视频作品归创作者所有，不受商业限制。
+- 仓库内标明 CC0 的音效资源与 Apache-2.0 许可文件各自遵循其原始许可条款。
 
-The app discovers executables on PATH or through the explicit LUMEN_FFMPEG and LUMEN_FFPROBE environment variables. Set each override to the full path of its executable, not a directory. Verify both executables:
+---
 
-```sh
-ffmpeg -version
-ffprobe -version
-```
+## ❤️ 支持与打赏作者
 
-A Finder-launched macOS application may not inherit your shell PATH. Set up a launch environment containing the required paths, or launch the app executable from a configured terminal. A distributable installation flow is still pending.
+> **因软件完全免费，所以作者没有收入，若有能力者打赏一些，以让作者平衡下开发成本不胜感激，也让作者有更新的动力。**
 
-## Basic workflow and acceptance checks
+<div align="center">
 
-1. Import short SDR Rec.709 video and audio fixtures; confirm metadata and unsupported-input errors.
-2. Add clips to the timeline. Check video stacking, embedded-audio mixing, audio-only tracks and gaps.
-3. Move, trim, split and delete clips; undo and redo each operation. Check frame boundaries.
-4. Apply grade and audio adjustments, render the preview cache, and compare the cached output with an export of the same range. Changes must invalidate stale preview results.
-5. Save a project, close it, reopen it, and test relinking after moving source media. Keep a backup; the prototype project format may change.
-6. Export to a new destination. Verify progress, cancellation, video/audio duration and source-file protection. Never test destructive cases against irreplaceable media.
+| 支付宝 (Alipay) | 微信支付 (WeChat Pay) | USDT (TRON · TRC20) |
+| :---: | :---: | :---: |
+| <img src="docs/assets/donate/alipay.jpg" alt="支付宝收款码" width="220" /> | <img src="docs/assets/donate/wechat.png" alt="微信支付收款码" width="220" /> | <img src="docs/assets/donate/usdt-trc20.jpg" alt="USDT TRC20 收款码" width="220" /> |
+| 支付宝扫一扫支持作者 | 微信扫一扫支持作者 | `TK4apXN935rJiDZyeAa8k8BrtpfuvCwJca` |
 
-Use small copied fixtures first. Long timelines can consume substantial render time and disk space. Codec availability depends on your FFmpeg build. Scopes describe the preview image; they are not a substitute for a calibrated monitoring path or certified measurement.
-
-## Tests and native draft builds
-
-```sh
-python -m pytest
-python scripts/build_app.py
-# Retain a diagnostic console:
-python scripts/build_app.py --console
-```
-
-Build on the target OS; [PyInstaller is not a cross-compiler](https://pyinstaller.org/en/v6.12.0/). The build script checks pinned dependency versions and creates an onedir draft in dist/. Windows and macOS must be built and validated separately. The macOS architecture follows the build machine; an arm64 build is not automatically universal or Intel-compatible. No installers, release signing, notarization or automatic updates are included. PyInstaller may apply its default local ad-hoc macOS signatures; these do not establish a trusted developer identity. Do not bypass operating-system security warnings.
-
-The CI definition targets Windows 2022 x64 and macOS 15 ARM runners. Its explicit developer provisioning step verifies a pinned Gyan Windows ZIP or a compatible Homebrew ffmpeg@7 bottle, then checks required filters/encoders with actual media before tests. FFmpeg remains external to the application package. Homebrew transitive dependencies are recorded but not fully locked. There is no in-app downloader. Native CI succeeded on 2026-10-15: Windows x64 983 passed / 7 POSIX-only skips; macOS 15 arm64 989 passed / 1 Windows-only skip. Both re-extracted frozen packages passed real media/Qt decoding smoke, including Chinese captions with an external verified test font. See [native package quickstart and limits](docs/NATIVE_TEST_QUICKSTART.zh-CN.md) and [the verified run](https://github.com/liangtovi-debug/LumenEdit/actions/runs/38774145073).
-
-Packages are archived before their smoke test; macOS uses tar.gz to retain executable bits and framework symlinks. CI tests the re-extracted package and retains failure diagnostics. Build success does not establish physical playback, clean-machine setup, accessibility, minimum-OS compatibility, or accurate monitor color. Intel macOS and Windows ARM are not covered by this initial matrix. Generated demonstrations in artifacts/ are delivered separately and excluded from the source-only repository upload.
-
-### Release gates
-
-Do not distribute a public release until native UI/playback tests, clean-machine installation tests, security/dependency review, codec licensing review, third-party notices, project ownership/license decision, approved branding, and platform signing/notarization have been completed. See [licensing](docs/LICENSING.md) and [roadmap](docs/ROADMAP.md).
-
-## Reproducible demo and headless tools
-
-```sh
-python scripts/create_demo.py my-new-demo --render
-python -m lumen.cli validate my-new-demo/first-cut.lumen
-python -m lumen.cli render my-new-demo/first-cut.lumen my-second-export.mp4
-python scripts/verify_long_reference.py
-```
-
-The demo uses generated test patterns and tones, not downloaded footage. Existing demo folders and output files are protected. A ready-made demo is included in `artifacts/demo-verified/`. The long reference is a 30-minute, low-resolution synthetic synchronization check; it is not a performance benchmark or production-media certification.
-
-## Color milestone
-
-The correction stack is visible and defined in [COLOR_PIPELINE.md](docs/COLOR_PIPELINE.md). Wheels/curve gestures commit one undo operation, and the Before viewer mode bypasses corrections in a snapshot without editing the project. Export always uses stored corrections.
-
-Generate a real high-bit-depth chart demonstration:
-
-```sh
-python scripts/create_color_demo.py my-new-color-demo --render
-```
-
-Open `artifacts/color-milestone/float-color.lumen`; `graded.mp4` and `before.mp4` are actual renders from its 16-bit generated source. Version2 projects retain all parameters; version1 loads with neutral new fields. The newly defined float creative controls can differ from old FFmpeg grades, so older looks may need adjustment.
-
-## Editable subtitles and local speech-to-text
-
-The Captions tab edits text, language and integer-frame timing on an independent subtitle track. It imports/exports UTF-8 SRT and supports undo. Frame quantization is nearest/half-up; actual overlaps or zero-frame cues are reported instead of silently rewriting them. Video edits do not automatically move subtitles.
-
-Caption burn-in uses the same preview/export graph and exact frame gates. Select an installed font with glyph coverage: the tested Linux bilingual demo uses Noto Sans CJK SC. Windows/macOS users may need a locally installed font such as Microsoft YaHei or PingFang SC; these native choices have not yet been tested. Fonts and models are not bundled. Long lines currently require explicit line breaks.
-
-For speech recognition, select an existing trusted whisper.cpp executable and multilingual model file in the Captions tab. The selected source clip's trim and position are applied to generated captions. Existing overlapping captions require explicit replacement approval, and recognition is one undoable operation. See [LOCAL_ASR.md](docs/LOCAL_ASR.md) for exact runtime/model provenance, setup, timing, errors and real inference results. Chinese recognition made a documented error: always review text and timing.
-
-Ready-made caption project/export: `artifacts/subtitle-milestone/`. [Full local-only product requirements](docs/FULL_OFFLINE_REQUIREMENTS.md) are a backlog, not a claim that every feature is implemented.
-
-## Local subtitle narration (experimental)
-
-Install the explicit optional runtime with `python -m pip install -e ".[tts]"`, then select and verify an existing complete Kokoro multilingual v1.0 or v1.1 pack in Captions. The installed version determines the actual voice catalog; filter by origin/text language, save favorites and audition before insertion. Review the subtitle text, choose a verified voice/speed/audio lane, and save a NEW WAV. Longer speech requires explicit acceptance; overlaps prevent insertion. No generated speech is silently truncated. Source text and generation hashes are preserved in project schema v6 (with v1–v5 migration). See `docs/LOCAL_TTS.md`, `docs/GENERATED_SPEECH.md`, and actual `artifacts/tts-demo/`.
-
-The default draft build excludes the optional TTS runtime pending component-license and native-packaging review. No model/runtime binary is included in this source delivery.
-
-## Offline effects and stickers
-
-Effects & stickers now provides original local static/animated PNG assets, safe explicit PNG/JSON-pack import, independent timed layers, position/scale/opacity linear keyframes, and ordered Gaussian blur/vignette with bypass and undo. Rendering is shared with preview/export, after clip color/effects and before captions. See `docs/STICKER_ASSETS.md` and `docs/OVERLAY_RENDER.md` for limits and exact semantics. This is an 8-bit SDR code-value compositor; it is not a linear-light/HDR or real-time GPU compositor.
-
-Actual combined project and export: `artifacts/effects-demo/`. The procedural original scene/stickers require no third-party art pack. Their provenance is included; an owner-selected distribution license remains pending. Native Windows/macOS builds remain unverified.
-
-## Local subtitle AI and voice browsing
-
-The Local AI tab registers explicit local files, stages Qwen proofreading as a reviewed diff, and builds semantic search over actual saved subtitles with precise frame jumps. One shared heavy AI task runs at a time. Source setup and boundaries: [Local AI models](docs/LOCAL_AI_MODELS.md).
-
-Captions now supports versioned Kokoro v1.0/v1.1 selection, verified installed voices only, source-origin/text-language filters, favorites and actual temporary auditions. Models/native runtimes remain unbundled; native Windows/macOS validation and component licensing are still pending.
-
-## Exact non-ripple source slip (local source, 2026-10-20)
-
-The Editing inspector now has a separate absolute source-in slip control. It shifts the selected source interval without changing timeline start, duration, speed, fades or its partial final source interval. Attached source audio follows the selection; timeline captions, stickers and separate audio clips do not. Undo/redo and bounds rejection are transactional. See [usage and validation limits](docs/EXACT_SOURCE_SLIP.md). No new native Windows/macOS package is included in this local milestone.
-
-## Adjacent cut roll (local source, 2026-10-20)
-
-The Editing inspector can now roll the shared boundary of two immediately adjacent clips on the same track. Their combined timeline span stays fixed, each side retains its exact speed/partial tail, and source/fade conflicts reject atomically. Separate captions, stickers and audio do not follow. Undo/redo, saved projects, real preview/export and decoded PCM are covered by local acceptance. See [usage, contract and limits](docs/ROLL_EDIT.md). This adds no new native Windows/macOS package.
-
-## Fractional-rate source tails
-
-New imports can retain the final decodable frame of fractional-rate media using bounded decoded-tail evidence rather than truncating rounded container duration. Project format 15 retains this optional evidence; legacy clips are not resized. This does not certify whole-file CFR or fix arbitrary VFR/shifted mixed-A/V duration metadata. See [scope and validation](docs/FRACTIONAL_FRAME_TAIL.zh-CN.md).
-
-## Local project recovery
-
-Unsaved content is checkpointed locally every 30 seconds, without copying media or writing API settings. File → Recover unsaved projects lists inactive sessions; restoring opens an unsaved copy and requires an explicit save destination. Closing the manager retains snapshots. Successful save or accepted abandonment of the current session clears its snapshots. This is not a backup of source media, and edits since the last checkpoint can still be lost. See [Chinese recovery guide](docs/PROJECT_RECOVERY.zh-CN.md).
-
-### Qualifier detail sampling
-
-The joint qualifier now offers exact local 512/256/128/64-pixel detail crops, scroll zoom, middle-drag pan and X/Y positioning. It reuses the immutable pre-qualifier RGB16-to-float32 snapshot, not a proxy or enlarged sparse grid. Resolution labels distinguish the sparse overview from full-resolution local matte evaluation. This means fitted project-canvas pixels, not pre-resize camera-native pixels. See [workflow and limits](docs/QUALIFIER_PICKER.md). Linux-source/offscreen validation only; no new native installers or remote main update is claimed.
-
-
-## Metadata-aware preview conversion (2026-10-23)
-
-Supported mapped YUV preview frames now use explicit matrix/range conversion instead of Qt 6.8.3 CPU fixed-BT.601 conversion. Unsupported or unknown YUV color metadata fails visibly, clears current scopes and disables capture rather than showing guessed colors. Reference pixels remain immutable and export/schema26 are unchanged. Already-RGB backend frames are passed through, not independently color-verified. See [conversion, evidence and limitations](docs/PREVIEW_COLOR.md). This change is not ICC/HDR monitoring or Windows/macOS native validation.
-
-## Manual animated color windows (local source)
-
-The color panel now supports explicitly keyed center and size for one qualifier
-window, with hold/linear interpolation on the clip-relative output timeline.
-Slow-motion duplicate source pictures still evaluate their own window geometry.
-Split/left-trim/roll preserve hidden interpolation keys; retiming and copy/paste
-retain local key timing without duration scaling. See [workflow and exact
-semantics](docs/WINDOW_ANIMATION.md). Schema 30; no automatic tracking, new native
-Windows/macOS builds, GPU/realtime claim, HDR output, or remote main update.
-
-### 时间线直接修边（本地源码轮）
-
-支持现有视频／音频轨道单片段左右边缘拖动，以工程整帧修剪，另一边和其他对象不动；候选轮廓只预览，松开一次提交／撤销。可延长到可用源素材范围，拒绝邻片段冲突和会缩短淡入淡出的候选。保留变速源尾段与隐藏颜色窗口关键帧。不是波纹或多轨联动编辑。详见 [直接修边的操作、验证与边界](docs/TIMELINE_EDGE_TRIMMING.md)。本轮未更新 Windows／macOS 安装包。
-
-## 有界画面动画合成线程
-
-普通画面动画支持经过精确像素验证的最多 4 个滤镜线程，复杂组合和静态路径保留标量调度；不是实时播放或 GPU 加速。见 [性能范围、复现与验证](docs/CLIP_MOTION_THREADS.zh-CN.md)。
-
-## 持久片段编组（本地源码）
-
-时间线片段可保存编组关系，按成员选中整组、同位移水平移动及非波纹整组删除；单个成员的修边等时间编辑要求先取消编组。不是轨道锁定、同步锁或音画链接。工程格式 36，详见[操作、竞品差距与验证边界](docs/PERSISTENT_CLIP_GROUPS.zh-CN.md)。本轮没有新的原生安装包或 main 更新声明。
-
-### Session source marks and atomic overwrite
-
-Select one bin item and use **Open source viewer…** to inspect source frames, set session-only In/Out marks, capture a destination track/playhead, preview the affected ranges and explicitly apply one atomic overwrite. Outside ranges and other tracks do not ripple. Source audition is a separate bounded source-only window, not the final timeline mix.
-
-The initial picture-edit subset requires matched-rate, verified CFR whole-frame sources and an aggregate 30-second selected/affected source proof budget. Mixed-rate inspection remains available but picture overwrite rejects it. Ambiguous historical trim phase, unsupported affected settings and non-preserving audio sample boundaries reject the whole operation. Schema 37 and established rendering semantics remain unchanged. See [Source marks and overwrite](docs/SOURCE_MARKS_OVERWRITE.md) for exact behavior, resource limits and deferred features.
-
-The next bounded round replaces the former 30-second compressed-audio origin-endpoint limit with session-only exact f32 PCM windows. Cold preparation scans from origin; warm windows can be reused after source/hash checks. Selected/affected proof remains 30 seconds combined, with a 120-second whole-operation deadline, 30-minute cumulative normalized origin-scan budget and 48 MiB shared retained/pending storage. Embedded picture-track audio now receives PCM completeness proof. [Exact contract, measurements and comparison](docs/EXACT_SOURCE_AUDIO_CACHE.md).
-
-
-## 片段音量关键帧（schema 41，本地源码）
-
-音频检查器新增最多 128 个手动音量关键帧，以 48 kHz 输出片段本地采样点定位，支持 dB 线性／保持插值。原有基础增益与包络偏移相加，不自动限幅；隐藏关键点保留，修剪／分割按全局采样边界重新定位。准确样本输入、毫秒显示及可取消的候选拖动均不按视频帧吸附。预览、导出和音频分析共用逐样本混音实现，空包络保持旧滤镜图与 PCM；源波形仍为处理前波形。见[时钟、编辑语义、竞品边界和验证](docs/AUDIO_GAIN_KEYFRAMES.md)。这不是轨道总线、自动 ducking、实时播放保证或新的 Windows／macOS 测试包声明。
+</div>

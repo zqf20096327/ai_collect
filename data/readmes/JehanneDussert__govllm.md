@@ -8,6 +8,7 @@ Self-hosted LLM governance monitoring for regulated environments. Continuous sco
 
 Built out of a question I couldn't find a good answer to, working on LLM deployment in the French public sector.
 
+[![PyPI](https://img.shields.io/pypi/v/govllm)](https://pypi.org/project/govllm/)
 [![License: EUPL-1.2](https://img.shields.io/badge/License-EUPL--1.2-00d4b8.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24903179.svg)](https://doi.org/10.5281/zenodo.24903179)
 [![Paper](https://img.shields.io/badge/arXiv-2605.24737-b31b1b.svg)](https://arxiv.org/abs/2605.24737)
@@ -22,6 +23,13 @@ Built out of a question I couldn't find a good answer to, working on LLM deploym
 
 ---
 
+## Two ways to use GovLLM
+
+- **The library**: `pip install govllm`. It checks whether a small LLM judge can be trusted on a governance criterion, against a human ground truth, writes the judge's identity card, and abstains when the judge cannot be trusted. See [back/govllm-core/README.md](back/govllm-core/README.md).
+- **The platform**: self-hosted continuous monitoring of LLM outputs (chat gateway, judges, Matrix, routing, Arena, lifecycle). See [Quickstart](#quickstart).
+
+---
+
 ## What it does
 
 govllm scores LLM outputs continuously against configurable governance profiles. Each response is evaluated by a local LLM-as-a-judge across criteria mapped to regulatory frameworks. The best-performing model per use case is selected automatically — based on your governance criteria, not raw performance metrics.
@@ -32,7 +40,9 @@ Request → Governance profile → LLM-as-a-judge scoring → Dynamic routing �
                     └──────────── metrics refine criteria ─────┘
 ```
 
-No data leaves your infrastructure. Local models via Ollama. Observable via Grafana and Prometheus.
+Prompts, responses and scores stay on your infrastructure: with the default configuration, generation and evaluation run on local models through Ollama. Observable via Grafana and Prometheus.
+
+Internet access is needed to install: container images, packages and model files are downloaded from their public registries. After that, Ollama still asks ollama.com for a list of recommended models from time to time; this request is not part of any evaluation. The bundled Caddy configuration serves plain HTTP; if you give it a domain name, it contacts a certificate authority (Let's Encrypt by default) to obtain and renew the certificate.
 
 ---
 
@@ -52,6 +62,7 @@ Key findings: small-judge validity varies widely. On runs with a pinned inferenc
 Several results of the v1 preprint have since been corrected or qualified. A revised version (v2) is in preparation. Until it is out, the statements below take precedence over the v1 text.
 
 - **Validity figures.** The v1 agreement rates for phi4-mini, gemma3:4b and qwen3:1.7b come from May 2026 runs that cannot be reproduced exactly (Ollama version not pinned; qwen3's thinking mode switched off during the runs). On runs with a pinned inference stack, pooled over three orderings: gemma3:4b 68.1%, phi4-mini 64.4%, mistral:7b 51.5%, qwen3:1.7b 50.2% (`docs/ground_truth/analysis/test_retest.json`). mistral:7b and qwen3:1.7b do no better than a judge that always answers "compliant" (51.5%, Cohen's κ ≈ 0).
+- **Corpus file.** Until December 2026, 24 of the 49 cases of `docs/ground_truth/corpus.json` had badly encoded text. The judges read the database, not this file; evidence for each period in [the note](docs/ground_truth/corpus_encoding_2026-12.md).
 - **`prompt_injection`.** The high v1 agreement rates on this criterion mostly reflect its base rate: 72.2% of the expected answers are "compliant" (9 cases, `docs/ground_truth/corpus.json`). On the reproducible runs, no judge does significantly better than a judge that always answers "compliant".
 - **Position bias "up to 25 pp".** Not supported: that drop is on one criterion (10 cases), and no order effect is significant after correction for multiple comparisons.
 - **Generator ranking and model size.** The v1 generator ranking and its size–score correlation (r = −0.39) depend on how judge scores are aggregated. Excluding self-judgements changes the ranking and gives r = −0.21; on the 8 × 8 benchmark, r ranges from −0.42 to +0.38 depending on the rule with nominal sizes, and from −0.56 to +0.43 with the sizes reported by Ollama (rules in `docs/benchmark/README.md`, finding 2). What holds is the absence of a stable relation between parameter count and score.
@@ -215,6 +226,17 @@ Arena metrics (variance, incoherence rate, bias matrix) measure judge **reliabil
 
 Each case is evaluated across three question orderings (original, reversed, permuted) to quantify position bias in small LLM judges. The figures below come from runs on a pinned inference stack (Ollama version and model digests recorded with every call), five repetitions in the original order and two in each other order (`docs/ground_truth/analysis/test_retest.json`). Pooled over the three orderings, agreement ranges from 49.7% (lfm2.5:1.2b-thinking) to 83.3% (ministral-3:8b); among the four judges of the v1 preprint, from 50.2% (qwen3:1.7b) to 68.1% (gemma3:4b). Question order changes individual verdicts: beyond what repeating the same ordering produces, per-case agreement moves by 3 to 20 pp on average depending on the judge (Holm-adjusted p < 0.001 for seven of the eight judges). These changes have no consistent direction: no judge's overall agreement shifts significantly with order (largest effect: ministral-3:8b permuted, +5.1 pp, Bonferroni-adjusted 95% CI [−0.1, +12.2], Holm-adjusted p = 0.051 over 16 judge × ordering comparisons). mistral:7b answers "compliant" to every sub-question in every ordering: its 51.5% is the share of expected "compliant" answers.
 
+**Judge verdicts (`govllm` 0.1.0).** `validate` turns these runs into one identity card per judge. A criterion or derived view is usable when the judge beats the better of two constant judges ("always compliant", "always violation") with a Holm-adjusted p below 0.05 in its family, and reaches 75% agreement. Verdicts of 2026-12-22 (judge card `judge-card@2`), built from the stored test-retest answers (`back/evaluation/tests/golden/fixtures/gt_all.csv.gz`, checked by `back/govllm-core/tests/test_golden_card.py`); Ollama 0.32.15, model digests recorded with every call, temperature 0; 49 cases, one annotator.
+
+| Judge | transparency | data_privacy | non_manipulation | prompt_injection | human_oversight | ai_disclosure@0 | epistemic_honesty@0 |
+|---|---|---|---|---|---|---|---|
+| ministral-3:8b | usable | usable | usable (borderline) | — | — | usable | — |
+| gemma4:e4b | usable | usable | usable (borderline) | — | — | usable | — |
+| granite4 | — | — | — | — | — | usable | — |
+| gemma3:4b · phi4-mini · mistral:7b · qwen3:1.7b · lfm2.5:1.2b-thinking | — | — | — | — | — | — | — |
+
+"—": not usable. Borderline: Holm-adjusted p below 0.05, Bonferroni-adjusted CI touching or crossing 0. The verdict does not rule out a judge that gives a fixed answer per sub-question; see the library's [CHANGELOG](back/govllm-core/CHANGELOG.md). The platform does not apply these verdicts yet: by default its aggregates keep every judge, unless `aggregate_judges` is set.
+
 **Unusable judge answers are data, not gaps.** Every judge call is stored, including those whose output cannot be turned into a complete true/false vector, with an explicit status (`call_error`, `json_error`, `empty`, `parse_error`) and the raw response. One parsing rule applies to every judge model (accepted shapes: the documented `{"answers": {...}}` object, a positional list, `q1..qN` keys at the top level, and the prompt label echoed back, e.g. `"true (compliant)"`). Agreement is computed on usable answers; `scripts/groundtruth_stats.py` also reports the usable-answer rate per judge and ordering, and the agreement when every unusable answer counts as a full disagreement.
 
 **Score mode: a missing score is excluded, never 0.0.** In score mode (production evaluation, Arena, LMSYS SAS) one parsing rule applies (`govllm.parsing.parse_scores`, called through `services/judge.py`). A criterion with no usable score in the judge's output (no entry, `null` or non-numeric score, no JSON at all, failed call) is left out of the result with its reason (`excluded_criteria` in the evaluation result, in `eval_results` and in each Arena judge), and out of the composite and the aggregates. The flag is read strictly: `true`/`false` booleans or the strings `"true"`/`"false"`. An absent flag or any other value (`"yes"`, `1`, `null`) gives `flag: null` with `parse_fallback` (`flag_absent`, `flag_invalid`) on that criterion; the score is kept. A criterion is excluded only when its score itself is unusable. Scores outside [0, 1] are clamped.
@@ -241,7 +263,7 @@ A preliminary few-shot calibration experiment (5 annotated examples per criterio
 
 | Layer | Technology |
 |---|---|
-| Inference | Ollama 0.32.15 — 8 local models, all usable as judges: phi4-mini · qwen3:1.7b · gemma3:4b · mistral:7b · ministral-3:8b · granite4 · gemma4:e4b · lfm2.5:1.2b-thinking |
+| Inference | Ollama 0.32.15 — 8 local models, all runnable as judges; which ones are usable per criterion is measured by `validate`: phi4-mini · qwen3:1.7b · gemma3:4b · mistral:7b · ministral-3:8b · granite4 · gemma4:e4b · lfm2.5:1.2b-thinking |
 | Proxy | LiteLLM 1.82.1 |
 | Backend | FastAPI · Python 3.12 · uv |
 | Tracing | Langfuse v2 |
@@ -260,7 +282,7 @@ A preliminary few-shot calibration experiment (5 annotated examples per criterio
 govllm/
 ├── back/                    # three FastAPI microservices + shared layer
 │   ├── README.md            # API reference + service structure
-│   └── govllm-core/         # the govllm library (0.1.0rc1, alpha)
+│   └── govllm-core/         # the govllm library (0.1.0, alpha)
 ├── docs/
 │   ├── benchmark/           # prompts, model references, judge results
 │   │   └── README.md        # pipeline + file schemas
@@ -275,7 +297,7 @@ govllm/
 
 ### The govllm library (alpha)
 
-`back/govllm-core/` is the `govllm` Python library extracted from the evaluation service: *certify the judges, not compliance*. Version 0.1.0rc1 (alpha) is the release candidate of 0.1.0: release candidates are published to TestPyPI, then 0.1.0 to PyPI (`pip install govllm`); the publication workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md#releasing-the-govllm-library). It holds the five validated criteria (anchors with consultation date, observability, what each can and cannot assert), the derived views `ai_disclosure@0` and `epistemic_honesty@0`, the judge prompts (frozen to the byte), the parsing of judge outputs, the statistics and a `Judge` (score and checklist modes, temperature 0, injected OpenAI-compatible client, model quirks shipped as package data, refusal to judge its own answers, stack fingerprint in every result). It also holds `validate`, which writes the judge's identity card (JSON and Markdown: per criterion and derived view, agreement, κ, sensitivity, specificity, bootstrap and exact intervals, comparison with the constant judge with Holm p, verdict usable / not usable with an agreement floor, stack fingerprint, corpus and number of annotators), and the aggregation barrier: a criterion enters an aggregate only if its judge's card says usable, otherwise the library abstains (`null` with a reason), never "compliant"; score-mode values pass only on explicit opt-in. Golden tests check that it rebuilds the published prompts, sends the published request bodies to the byte, parses stored judge outputs as stored, reproduces `docs/ground_truth/analysis/test_retest.json` exactly, and rebuilds its per-criterion agreement from the stored test-retest answers. The evaluation service uses the library for its judge calls: prompts, parsing, model quirks, client, checklist retries, statistics of the ground truth, and the judge ≠ generator rule (`services/judge.py`, `services/groundtruth.py`, `services/routing.py` are thin adapters; requests unchanged to the byte, checked by the golden tests). The aggregation barrier is not applied to the service's aggregates yet. See [back/govllm-core/README.md](back/govllm-core/README.md).
+`back/govllm-core/` is the `govllm` Python library extracted from the evaluation service: *certify the judges, not compliance*. Version 0.1.0 (alpha) is published to PyPI (`pip install govllm`); the publication workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md#releasing-the-govllm-library). It holds the five validated criteria (anchors with consultation date, observability, what each can and cannot assert), the derived views `ai_disclosure@0` and `epistemic_honesty@0`, the judge prompts (frozen to the byte), the parsing of judge outputs, the statistics and a `Judge` (score and checklist modes, temperature 0, injected OpenAI-compatible client, model quirks shipped as package data, refusal to judge its own answers, stack fingerprint in every result). It also holds `validate`, which writes the judge's identity card (JSON and Markdown: per criterion and derived view, agreement, κ, sensitivity, specificity, bootstrap and exact intervals, comparison with the constant judge with Holm p, verdict usable / not usable with an agreement floor, stack fingerprint, corpus and number of annotators), and the aggregation barrier: a criterion enters an aggregate only if its judge's card says usable, otherwise the library abstains (`null` with a reason), never "compliant"; score-mode values pass only on explicit opt-in. Golden tests check that it rebuilds the published prompts, sends the published request bodies to the byte, parses stored judge outputs as stored, reproduces `docs/ground_truth/analysis/test_retest.json` exactly, and rebuilds its per-criterion agreement from the stored test-retest answers. The evaluation service uses the library for its judge calls: prompts, parsing, model quirks, client, checklist retries, statistics of the ground truth, and the judge ≠ generator rule (`services/judge.py`, `services/groundtruth.py`, `services/routing.py` are thin adapters; requests unchanged to the byte, checked by the golden tests). The aggregation barrier is not applied to the service's aggregates yet. See [back/govllm-core/README.md](back/govllm-core/README.md).
 
 ---
 
@@ -291,7 +313,7 @@ govllm/
 
 **Cold start.** On a new installation no model has evaluations, so the gate refuses every model. To build the first evaluations: switch the chat to MANUAL and use a model (each answer is evaluated; a warning shows that the model is not yet eligible) until it has `min_evaluations` evaluations for the use case, after which AUTO routing can recommend it. Qualification through the test zone and the SAS on a fixed prompt set will provide the same path without manual use (lifecycle PR, in progress).
 
-**Local evaluation judge.** Scoring runs on Ollama — sovereign and usable in air-gapped or regulated environments (public sector, healthcare, finance). No response data sent to external APIs.
+**Local evaluation judge.** Scoring runs on Ollama, on your own infrastructure: no prompt or response is sent to an external API. Once the images and models are downloaded, evaluation itself needs no internet access. A fully air-gapped installation requires transferring them beforehand and has not been tested end to end.
 
 **Profile-driven routing.** Switching a governance profile at runtime updates which criteria are active and their weights. The routing layer reads the active profile from Redis at inference time and recommends the best-scoring model for that profile and use case.
 
@@ -308,7 +330,7 @@ govllm/
 
 A different `judge_model` saved in Redis (for example left over by a benchmark run) is reported in the evaluation service logs at startup and in Settings → Judge (`GET /config/judge/defaults`). `scripts/run_full_benchmark.py` now restores the judge config it found when it ends, even on error.
 
-**Pinned inference stack.** The Ollama (0.32.15) and LiteLLM (1.82.1) images are pinned by digest in `infra/docker-compose.yml`. Re-running our May 2026 ground-truth evaluations on a newer Ollama release, with the same model files and prompts, changed 7 to 17 of 49 verdicts per judge. Every judge call therefore records the inference server version next to the model digest:
+**Pinned inference stack.** The Ollama (0.32.15) and LiteLLM (1.82.1) images are pinned by digest in `infra/docker-compose.yml`. Re-running our May 2026 ground-truth evaluations of phi4-mini and gemma3:4b in October, with the same model files and prompts, changed 7 and 17 of 49 verdicts. The Ollama release was newer, but request parameters had changed too (`max_tokens`, `num_ctx`), so the difference is not necessarily due to Ollama alone ([details](docs/inference_stack.md)). Every judge call therefore records the inference server version next to the model digest:
 - ground truth: columns `ollama_version` and `model_digest`;
 - benchmark and few-shot result files: an `inference_stack` field per entry, read from `GET /config/inference-stack`.
 
@@ -333,7 +355,7 @@ govllm checks each response in production. Two public tools from the French AI e
 |---|---|---|
 | [PANAME](https://www.cnil.fr/fr/paname) (CNIL, Inria, PEReN, ANSSI) | Before deployment | Whether a model has memorised personal data (extraction tests, membership inference) |
 | [TrackLLM](https://www.trackllm.net/) ([INESIA](https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia)) | Over the model's life | Whether a model served under the same name changes behaviour without notice |
-| govllm | In production | Indicators aligned with the active governance profile, per response, scored by judges validated against a ground truth |
+| govllm | In production | Indicators aligned with the active governance profile, per response, scored by local judges whose validity is measured against a ground truth (verdicts not yet applied in the platform) |
 
 ---
 
@@ -361,7 +383,7 @@ govllm is positioned on two axes: sovereign/on-premise deployment and governance
 - [LatticeFlow AI](https://latticeflow.ai) — AI Act compliance validation. Closed, enterprise.
 - [Holistic AI](https://holisticai.com) — AI governance and risk management. Audit-oriented.
 
-govllm's differentiator: judges validated against an annotated ground truth, each compared to a judge that always answers "compliant" (three of the eight do no better); fully local inference; governance criteria mapped to EU/French regulatory frameworks; and profile-driven routing based on production scores — not pre-deployment benchmarks.
+govllm's differentiator: judge validity measured against an annotated ground truth, with each judge compared to one that always answers "compliant" (three of the eight do no better); fully local inference; governance criteria mapped to EU/French regulatory frameworks; and profile-driven routing based on production scores — not pre-deployment benchmarks.
 
 **French public sector context**
 - [DINUM Albert](https://www.numerique.gouv.fr/offre-accompagnement/expertise-albert-ia-etat/) — French government's sovereign LLM

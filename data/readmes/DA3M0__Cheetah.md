@@ -51,9 +51,14 @@ This section walks a new user from a clean machine to the first generated respon
 
 **The one-command path (recommended)** — the installer provisions a minimal
 Rust toolchain itself (the rustc + cargo + rust-std component tarballs from
-the official dist, no rustup), detects your CPU tier, builds the
-machine-optimal binary and installs it to `~/.local/bin`. The only
-prerequisites: a C compiler and curl or wget.
+the official dist, no rustup), detects your platform and CPU tier (the
+x86_64 extension tiers — AVX2 / AVX-VNNI / AVX-512 / AVX-512-VNNI, highest
+first), builds the machine-optimal binary and installs it to `~/.local/bin`.
+Linux (x86_64 / aarch64) and macOS (Intel / Apple Silicon): the CPU-native
+build everywhere — aarch64 is the portable scalar today, with the installer
+probing which of the ARM instruction tiers (fp16/dotprod/i8mm/sve) the cpu
+would take once they unlock in 1.6.1+. The mac GPU story (MoltenVK) and the
+Windows installer are separate follow-ups (issue #16).
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/DA3M0/Cheetah/main/install.sh | sh
@@ -477,6 +482,9 @@ The startup banner prints the backend capability list per architecture (`backend
 - [docs/REGISTRY.md](docs/REGISTRY.md) — the model resolution layer: architecture → chat template / backend capability / family constants, backend selection, and how to add an architecture, family, or backend.
 - [docs/MCP.md](docs/MCP.md) — MCP, both directions: the built-in `POST /mcp` server endpoint, client configuration, the agentic loop, streaming hold-back, and testing.
 - [docs/REDUCTIONS_VALIDATION.md](docs/REDUCTIONS_VALIDATION.md) — reduction operators vs the PyTorch reference: fixture method, deviation tables (max/argmax bit-exact; sum/mean at f32 rounding noise), and reproduction steps.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md) — cheetah vs llama.cpp: the benchmark protocol, the ratio tables (the CPU/Vulkan/memory-limits), and the findings ledger.
+- [docs/CAPABILITIES.md](docs/CAPABILITIES.md) — the capability-feature system: the per-domain architecture (image today; audio/video as the 2.0 lanes) and the policy.
+- [docs/MODEL_REGISTRATION.md](docs/MODEL_REGISTRATION.md) — registering a model family, step by step: the shape classification, the three registration tiers, the fused-checkpoint handling, and the validation workflow.
 - [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md) — coding conventions and the complete per-function reference (every function in the codebase, analyzed).
 
 ## Model inspection
@@ -623,5 +631,5 @@ Cheetah is distributed under the [Apache-2.0](LICENSE) license.
 
 **Third-party code:** the Windows directory shim (`substrate/platform/dirent.h`) is
 vendored from [tronkko/dirent](https://github.com/tronkko/dirent)
-(© Toni Ronkko, MIT license) — full license text in
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+(© Toni Ronkko, MIT license — the full license text lives in the file's
+header).

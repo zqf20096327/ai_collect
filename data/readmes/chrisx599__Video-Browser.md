@@ -18,6 +18,41 @@ VideoBrowser is an autonomous AI agent designed to research, watch, and analyze 
   <img src="assets/cover.jpeg" align="center" width="90%">
 </p>
 
+## Video-BrowseComp benchmark
+
+The [Online and Offline tracks](https://huggingface.co/datasets/chr1ce/Video-Browsecomp) are available on Hugging Face. You can run the reference BM25 search using only the video metadata and fetch individual MP4s by ID.
+
+| Resource | Records | Hugging Face config / split |
+| --- | ---: | --- |
+| [Online questions](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/resolve/main/online/questions.jsonl) and [reference images](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/tree/main/online) | 210 | `online` / `train` |
+| [Offline questions, answers and evidence](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/resolve/main/offline/questions.jsonl) | 450 | `offline` / `test` |
+| [Video metadata and transcripts](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/resolve/main/offline/videos.jsonl) | 12,189 | `offline_videos` / `corpus` |
+| [Video IDs, TAR offsets and checksums](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/resolve/main/offline/video_index.jsonl) | 12,189 | `video_index` / `corpus` |
+| [Hard-negative mappings](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/resolve/main/offline/hard_negatives.jsonl) | 310 questions | `hard_negatives` / `test` |
+
+The original `data.jsonl` moved to `online/questions.jsonl` unchanged. The online track remains the default and keeps the `train` split name for compatibility.
+
+### Try offline retrieval and download one video
+
+Run these commands in a fresh Python 3.10–3.13 environment. The first download fetches the scripts and metadata. The last command fetches one 8.2 MB sample.
+
+```bash
+uv pip install "huggingface_hub>=1.0,<3"
+hf download chr1ce/Video-Browsecomp --repo-type dataset --local-dir vbc \
+  --include "scripts/*" --include "offline/*.jsonl" --include "offline/SHA256SUMS"
+uv pip install -r vbc/scripts/requirements.txt
+python vbc/scripts/bm25.py "Stanford CS230 adversarial robustness" --top-k 3
+python vbc/scripts/download_videos.py --video-id=-5XusYbqSwI
+```
+
+The [video collection](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/tree/main/offline/videos) spans 146 uncompressed TAR shards (about 689 GB). See the [download guide](https://huggingface.co/datasets/chr1ce/Video-Browsecomp#access-offline-videos) for individual videos, selected shards and full downloads. For agent integration, use the [Python and local HTTP APIs](https://huggingface.co/datasets/chr1ce/Video-Browsecomp#quick-start-for-offline-retrieval).
+
+### Comparing results with the paper
+
+The paper used 12,455 videos. For the public release, we recovered missing metadata for 93 videos and excluded 266 cached videos with no searchable metadata. All 821 distinct videos referenced by the 450 offline questions and all 522 additional hard negatives remain in the pool. Join `video_index.jsonl` to `videos.jsonl` using `video_id` and `id`, respectively. The manifest flags 116 truncated files with `is_truncated`.
+
+Report the [dataset revision](https://huggingface.co/datasets/chr1ce/Video-Browsecomp/commit/ca2a4551f6baadd95d9f2db73e5479d467dff948) when comparing results. Reference BM25 uses only the title, description, channel and tags. Keep video roles, provenance labels, question-to-video links and hard-negative mappings out of agent inputs during evaluation.
+
 ## 🚀 Quick Start
 
 ### 1. Installation

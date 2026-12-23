@@ -371,6 +371,7 @@ If you find this repository helpful for your research, we would greatly apprecia
 #### Learning-based Defense
 | Time | Title                                                        |  Venue  |                            Paper                             |                             Code                             |
 | ---- | ------------------------------------------------------------ | :-----: | :----------------------------------------------------------: | :----------------------------------------------------------: |
+| 2026.10 | **Beyond Refusal Patterns: Safe-Role Internalization for Robust and Generalizable LLM Safety Alignment** | arXiv'26 | [link](https://arxiv.org/abs/2610.07023) | [link](https://github.com/Code-PJH/SSRFT) |
 | 2026.05 | **EmbedGuard: Cross-Layer Detection and Provenance Attestation for Adversarial Embedding Attacks in RAG Systems** | IJCESEN'26 | [link](https://doi.org/10.22399/ijcesen.4869) | [link](https://github.com/neerazz/embedguard) |
 | 2026.01 | **Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing** | arXiv'26 | [link](https://arxiv.org/abs/2601.10543) | [link](https://github.com/zyz13590/SafeProbing) |
 | 2025.12 | **Rethinking Jailbreak Detection of Large Vision Language Models with Representational Contrastive Scoring** | arXiv'25 | [link](https://arxiv.org/abs/2512.12069) | [link](https://github.com/sarendis56/Jailbreak_Detection_RCS) |
@@ -487,6 +488,7 @@ If you find this repository helpful for your research, we would greatly apprecia
 
 | Time    | Title                                                        |   Venue    |                            Paper                             |                             Code                             |
 | ------- | ------------------------------------------------------------ | :--------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
+| 2026.11 | **HaloGuard 2.0: An Open-Weights Constitutional Output Guard for Multilingual Response Safety (HaloGuard 2.0)** | arXiv'26 | [link](https://arxiv.org/abs/2611.02134) | [link](https://huggingface.co/collections/astroware/haloguard-20) |
 | 2026.09 | **HS-Guard Technical Report: Policy-Specific Streaming Moderation with a Hybrid-State Classifier (HS-Guard)** | Tech Report | [link](https://github.com/KrisLiu16/HS-Guard/blob/main/docs/technical_report.pdf) | [link](https://github.com/KrisLiu16/HS-Guard) |
 | 2026.06 | **SentGuard: Sentence-Level Streaming Guardrails for Large Language Models** | arXiv'26 | [link](https://arxiv.org/abs/2606.02041) | - |
 | 2026.05 | **Robust and Efficient Guardrails with Latent Reasoning (CoLaGuard)** | arXiv'26 | [link](https://arxiv.org/abs/2605.29068) | - |
@@ -600,6 +602,4 @@ If you find this repository helpful for your research, we would greatly apprecia
 | 2024.06 | **JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models (JailbreakBench)** |   NeurIPS'24   | [link](https://arxiv.org/pdf/2404.01318) |                             [link](https://github.com/JailbreakBench/jailbreakbench)                             |
 | 2024.06 | **Towards Understanding Jailbreak Attacks in LLMs: A Representation Space Analysis** |   arXiv    | [link](https://arxiv.org/pdf/2406.10794) |                             [link](https://github.com/yuplin2333/representation-space-jailbreak)                              |
 | 2024.06 | **JailbreakEval: An Integrated Toolkit for Evaluating Jailbreak Attempts Against Large Language Models (JailbreakEval)** |   arXiv    | [link](https://arxiv.org/pdf/2406.09321) |                              [link](https://github.com/ThuCCSLab/JailbreakEval)                               |
-| 2024.05 | **Rethinking How to Evaluate Language Model Jailbreak** |   arXiv    | [link](https://arxiv.org/pdf/2404.06407) |                             [link](https://github.com/controllability/jailbreak-evaluation)                               |
-| 2024.05 | **Enhancing Large Language Models Against Inductive Instructions with Dual-critique Prompting (INDust)** |   arXiv    | [link](https://arxiv.org/pdf/2305.13733) |                             [link](https://github.com/DevoAllen/INDust)                               |
-| 2024.05 | **Prompt Injection attack against LLM-integrated Ap
+| 2024.05 | **Rethinking How to Evaluate Language Model Jailbreak** |   arXiv    | [link](https://arxiv.org/pdf/2404.06407) |  

@@ -1,16 +1,56 @@
 # MemKernel
 
-**Memory as an operating system.** Fixed-byte memory for frontier LLM agents.
+**128 KB of memory cut DeepSeek's input tokens by 98.6%. Same score.**
 
-▶ **Watch the MemKernel v1.0.0 launch film (3:11 · 1080p60):** [https://youtu.be/4ENut2K-vUY](https://youtu.be/4ENut2K-vUY)
+**English** · [中文](README.zh-CN.md)
 
-**Configurable Fixed-Byte Semantic Paging Memory Kernel with Unified Ring-0 Math & Hardware-Enforced Trust Isolation (`U > T > A`) for Frontier LLM Agents.**
+| Watch | Language | Length |
+|---|---|---|
+| ▶ [**128 KB of memory, same score**](https://youtu.be/o7AsRiQhuhg) (YouTube) | English | 1:24 |
+| ▶ [**128 KB 记忆，分数一样**](https://www.bilibili.com/video/BV1arUmz8EYC) (Bilibili) | 中文 | 1:24 |
+| ▶ [v1.0.0 launch film: how it works inside](https://youtu.be/4ENut2K-vUY) (YouTube) | English | 3:11 |
 
-*面向强基座智能体的可配置定长语义分页记忆内核（v1.0.0 · Ring-0 数学引擎）——把记忆当作操作系统：原生 Windows + Linux 双平台、零 PyTorch、零数据库、零第三方运行库依赖、零语义正则、零动态提示补丁，硬件级 `U > T > A` 防注入隔离；128 KB 是默认，不是上限。*
+## In plain words
+
+Ask an AI about an old chat and it rereads everything. MemKernel gives it a separate, fixed-size memory instead, so it reads only what the question needs.
+
+| 100 long-memory questions, DeepSeek V4.1 Flash | Right answers | Average input tokens per question |
+|---|---:|---:|
+| Full chat history | 73 | 108,106 |
+| **MemKernel (128 KB)** | **73** | **1,567** |
+
+What it fixes:
+
+- **Longer chats, bigger bills.** Each turn loads about 1.2–1.6K tokens, however long the history gets.
+- **Compaction eats the details.** Ports, paths and rules are kept as exact facts, not blurred into a summary.
+- **New chat, explain it all again.** Preferences and project rules carry over to every new chat.
+- **Fixed yesterday, wrong again today.** New decisions replace old ones, and tool output can never overwrite your rules.
+
+It is written in C++, needs no database and no PyTorch, and runs on Windows and Linux, on CPU or an NVIDIA GPU. It also runs on [Apple silicon Macs](#1c-macos-on-apple-silicon-metal--ninja) with Metal, and on [ARM64 Linux](#1d-linux-on-arm64-aarch64--cpu-only) on the CPU. It works with DeepSeek, OpenAI-compatible APIs, llama.cpp and vLLM. The store can be set from 32 KB to 4 MB.
+
+Everyone is racing to a bigger context window. We went the other way: 128 KB. Kilobytes, not tokens.
+
+**Good to know**
+
+- 128 KB is the memory store only. The embedding and reranking models run separately (1.71 GB of VRAM for both on GPU).
+- Token counts are what the model reads to answer. Writing memories uses extra model calls in the background.
+- On all 500 LongMemEval-S questions MemKernel scores 67.8%. Full history was measured on the 100-question sample only.
+- On 19 real coding tasks MemKernel solved 12, the same as no memory at all, against 11 for full history and 10 for naive RAG. On the 8 tasks all four solved, it used 49.2% fewer input tokens than full history.
+- These are our own runs. See the [full results](#official-benchmark-results-v100--ring-0-engine-strict-128-kb-deepseek-v41-flash) and the [benchmark code](benchmarks/README.md).
+
+## Used in
+
+**[EchoBridge](https://github.com/flufy3d/EchoBridge)**, our own self-hosted realtime voice AI engine, runs MemKernel inside the same C++ process as its speech recognition and speech synthesis. All of its local models fit on one 8 GB RTX 3070, with the main LLM in the cloud. Adding long-term memory moved the median time to first audio from 45.7 ms to 47.0 ms, and after a restart it answered 8 of 8 questions about earlier conversations ([test details, in Chinese](https://github.com/flufy3d/EchoBridge/blob/main/docs/MEMKERNEL.md)).
+
+## Use it in DeepSeek Harness
+
+`memkernel serve` and the plugin in [`integrations/dsh`](integrations/dsh) give [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) a long-term memory per project. What you say in one session is recalled in later ones, without asking. Only what you typed yourself is trusted as yours. Setup, and what leaves your computer: [docs/dsh.md](docs/dsh.md).
 
 ---
 
 ## Why MemKernel?
+
+**Memory as an operating system.** A configurable fixed-byte semantic paging memory kernel with unified Ring-0 math and hardware-enforced trust isolation (`U > T > A`) for frontier LLM agents.
 
 > **A longer context window is not a longer story.**
 
@@ -58,17 +98,19 @@ flowchart LR
 
 ---
 
-## Launch Film
+## Films
 
-[▶ **MemKernel v1.0.0 launch film** — YouTube, 3:11, 1080p60](https://youtu.be/4ENut2K-vUY)
+- [**128 KB of memory, same score**](https://youtu.be/o7AsRiQhuhg) (YouTube, English, 1:24): the idea, the numbers and what is new since v1.0.0
+- [**128 KB 记忆，分数一样**](https://www.bilibili.com/video/BV1arUmz8EYC) (Bilibili, Chinese, 1:24): the same film in Chinese
+- [**MemKernel v1.0.0 launch film**](https://youtu.be/4ENut2K-vUY) (YouTube, English, 3:11): the four failures above, the Ring-0 engine, the measurements and a quickstart
 
-No voiceover: English on-screen copy carries the story, with a beat-matched score and sound design. The film walks through the four failures above, the Ring-0 engine and fixed-byte store, the measured results, capacity and the Pareto frontier, native delivery, and a quickstart — and closes with *Keep the story going.*
+None of them has a voiceover; the on-screen text carries the story.
 
 ---
 
 ## Official Benchmark Results (v1.0.0 · Ring-0 engine, Strict 128 KB, `deepseek-v4.1-flash`)
 
-Full breakdown and ablations in [`docs/v05_ring0_math.md`](docs/v05_ring0_math.md). Measured on the v0.5 Ring-0 engine and carried unchanged into the v1.0.0 release.
+Full breakdown and ablations in [`docs/v05_ring0_math.md`](docs/v05_ring0_math.md). Measured on the v0.5 Ring-0 engine and carried unchanged into the v1.0.0 release; the full benchmarks were not re-run for v1.1.0, v1.2.0 or v1.2.1.
 
 ### 1. LoCoMo Full 10 Dialogues (1,986 QAs, Strict 128 KB)
 
@@ -150,26 +192,32 @@ Inspect exact 5-zone allocations for any capacity tier with `memkernel layout`:
 
 ---
 
-## Quickstart (Prebuilt `v1.0.0` Releases or Source Build)
+## Quickstart (Prebuilt `v1.2.1` Releases or Source Build)
 
-### 0. Fast Deploy from GitHub Releases (`v1.0.0` — Zero Compiler Required)
+### 0. Fast Deploy from GitHub Releases (`v1.2.1` — Zero Compiler Required)
 
-**Windows. Linux. One wheel. No compiler.** Prebuilt binaries for **Windows x64** and **Linux x86_64** (both zero-CUDA universal **CPU AVX2** and **CUDA 13.0**) are attached to the [`v1.0.0` Release](https://github.com/flufy3d/MemKernel/releases/tag/v1.0.0):
+**Windows. Linux. macOS. One wheel. No compiler.** Prebuilt binaries for **Windows x64** and **Linux x86_64** (both zero-CUDA universal **CPU AVX2** and **CUDA 13.0**), **Linux ARM64** (**CPU**) and **macOS arm64** (**Metal**) are attached to the [`v1.2.1` Release](https://github.com/flufy3d/MemKernel/releases/tag/v1.2.1):
 
 ```bash
-# Python 3.12 self-contained CPU AVX2 wheels (zero CUDA / zero Visual Studio / zero LD_LIBRARY_PATH)
+# Python 3.12 self-contained wheels: CPU on Windows and Linux (AVX2 on x86-64), Metal on macOS (zero CUDA / zero Visual Studio / zero LD_LIBRARY_PATH)
 # Windows x64:
-pip install https://github.com/flufy3d/MemKernel/releases/download/v1.0.0/memkernel-1.0.0-cp312-cp312-win_amd64.whl
+pip install https://github.com/flufy3d/MemKernel/releases/download/v1.2.1/memkernel-1.2.1-cp312-cp312-win_amd64.whl
 
 # Linux x86_64 (glibc 2.39+ / Ubuntu 24.04+):
-pip install https://github.com/flufy3d/MemKernel/releases/download/v1.0.0/memkernel-1.0.0-cp312-cp312-linux_x86_64.whl
+pip install https://github.com/flufy3d/MemKernel/releases/download/v1.2.1/memkernel-1.2.1-cp312-cp312-linux_x86_64.whl
+
+# Linux ARM64 (ARMv8.2 with dot product and FP16, glibc 2.39+):
+pip install https://github.com/flufy3d/MemKernel/releases/download/v1.2.1/memkernel-1.2.1-cp312-cp312-linux_aarch64.whl
+
+# macOS 14+ on Apple silicon:
+pip install https://github.com/flufy3d/MemKernel/releases/download/v1.2.1/memkernel-1.2.1-cp312-cp312-macosx_14_0_arm64.whl
 
 # Verify install immediately (pure-CPU self-test & elegance audit):
 memkernel layout --kb 32 128 512 1024
 memkernel audit
 ```
 
-For **RTX GPU acceleration (CUDA 13.0, SM 86/120)** or **C/C++/Rust embedding**, download the matching SDK archive (`memkernel-1.0.0-{win-x64,linux-x86_64}-{cpu,cuda13-sm86_120-py312}.{zip,tar.gz}`) from the release page, or build from source below for other Python versions / CUDA architectures.
+For **RTX GPU acceleration (CUDA 13.0, SM 86/120)** or **C/C++/Rust embedding**, download the matching SDK archive (`memkernel-1.2.1-{win-x64,linux-x86_64}-{cpu,cuda13-sm86_120-py312}.{zip,tar.gz}`, `memkernel-1.2.1-linux-aarch64-cpu.tar.gz` or `memkernel-1.2.1-macos-arm64-metal.tar.gz`) from the release page, or build from source below for other Python versions / CUDA architectures.
 
 ---
 
@@ -180,6 +228,10 @@ Windows and Linux share the exact same checkout with isolated build trees (`buil
 Prerequisites: Visual Studio 2022 Build Tools (C++ workload + Windows SDK), NVIDIA CUDA Toolkit (`12.8+` / `13.x` for Blackwell), CMake, Ninja, Python 3.10+.
 
 ```powershell
+# 0. Get the llama.cpp fork next to this repo (upstream llama.cpp lacks the per-context stream-priority API)
+git clone https://github.com/flufy3d/llama.cpp ..\llama.cpp
+git -C ..\llama.cpp checkout 1ca68f57cadff1e1a4295f242d2698ec347d2b4a
+
 # 1. Create Windows Python environment (recommended via uv)
 uv venv .venv-win --python 3.12
 uv pip install --python .venv-win\Scripts\python.exe numpy nanobind pytest pyyaml
@@ -207,7 +259,13 @@ cmake --build build\win -j
 
 ### 1B. Linux / WSL2 (GCC/Clang + CUDA + Ninja)
 
+> **ARM64 note:** these flags are for x86_64. On aarch64, use the CPU-only build in [section 1D](#1d-linux-on-arm64-aarch64--cpu-only); CUDA on ARM is not supported or tested yet.
+
 ```bash
+# 0. Get the llama.cpp fork next to this repo (upstream llama.cpp lacks the per-context stream-priority API)
+git clone https://github.com/flufy3d/llama.cpp ../llama.cpp
+git -C ../llama.cpp checkout 1ca68f57cadff1e1a4295f242d2698ec347d2b4a
+
 # 1. Build llama.cpp shared libs
 cmake -S ../llama.cpp -B ../llama.cpp/build-memkernel -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
@@ -229,13 +287,95 @@ python3 -m memkernel.cli audit
 pytest
 ```
 
+### 1C. macOS on Apple silicon (Metal + Ninja)
+
+GitHub Actions builds and tests this for every release, but without models or a physical GPU. A contributor built it on an Apple M4 and ran the tests and the real models with Metal ([report](https://github.com/flufy3d/MemKernel/pull/3)). The prebuilt packages have not been tried on a physical Mac yet; [reports are welcome](https://github.com/flufy3d/MemKernel/issues).
+
+```bash
+# 0. Xcode command line tools, CMake, Ninja, Python 3.10+, and the llama.cpp fork next to this repo
+git clone https://github.com/flufy3d/llama.cpp ../llama.cpp
+git -C ../llama.cpp checkout 1ca68f57cadff1e1a4295f242d2698ec347d2b4a
+python3 -m venv .venv && source .venv/bin/activate
+pip install numpy nanobind pytest pyyaml
+
+# 1. Build llama.cpp shared libs
+export MACOSX_DEPLOYMENT_TARGET=14.0
+cmake -S ../llama.cpp -B ../llama.cpp/build-memkernel -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
+  -DGGML_NATIVE=OFF -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DGGML_OPENMP=OFF \
+  -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF
+cmake --build ../llama.cpp/build-memkernel --target llama
+
+# 2. Build libmemkernel.dylib, test_capi, and memkernel/_native*.so
+cmake -S cpp -B build/macos -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DPython_EXECUTABLE="$(which python)" \
+  -DLLAMA_CPP_DIR=../llama.cpp \
+  -DLLAMA_CPP_BUILD_DIR=../llama.cpp/build-memkernel
+cmake --build build/macos
+./build/macos/test_capi
+
+# 3. Install Python package & verify
+pip install -e ".[dev]"
+pytest
+```
+
+The first run compiles the Metal shaders and can take several seconds. CPU affinity and GPU stream priority have no effect on macOS.
+
+### 1D. Linux on ARM64 (aarch64) — CPU only
+
+The prebuilt wheel in section 0 covers Python 3.12. For other versions, build from source (verified on an NVIDIA DGX Spark, Ubuntu 24.04, GCC 13). CUDA on ARM is not supported or tested yet. Leave out the AVX/CUDA flags from 1B and build with `GGML_NATIVE=ON`:
+
+```bash
+# 0. Get the llama.cpp fork next to this repo (same pinned commit as 1B)
+git clone https://github.com/flufy3d/llama.cpp ../llama.cpp
+git -C ../llama.cpp checkout 1ca68f57cadff1e1a4295f242d2698ec347d2b4a
+
+# 1. Python env. The interpreter must ship development headers (Python.h) for the
+#    nanobind _native extension. On Debian/Ubuntu: apt install python3-dev, or use a
+#    uv/pyenv CPython (which bundles headers). A bare python3 without headers fails
+#    cmake with "missing: Python_INCLUDE_DIRS Development.Module".
+python3 -m venv .venv && source .venv/bin/activate
+pip install numpy nanobind pytest pyyaml
+
+# 2. Build llama.cpp shared libs (CPU; no AVX/CUDA flags)
+cmake -S ../llama.cpp -B ../llama.cpp/build-memkernel -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DGGML_NATIVE=ON \
+  -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF
+cmake --build ../llama.cpp/build-memkernel --target llama
+
+# 3. Build libmemkernel.so, test_capi, and memkernel/_native*.so
+cmake -S cpp -B build/linux -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DPython_EXECUTABLE="$(which python)" \
+  -DLLAMA_CPP_DIR=../llama.cpp \
+  -DLLAMA_CPP_BUILD_DIR=../llama.cpp/build-memkernel
+cmake --build build/linux
+./build/linux/test_capi
+
+# 4. Install Python package & verify
+pip install -e ".[dev]"
+pytest
+```
+
+Expected on a clean checkout: `test_capi` prints `ALL C11 ABI & CONCURRENCY CHECKS PASSED`, and `pytest` passes with only the GGUF-model tests skipped (when no models are present). Embedding and reranking with the real models have not been tried on ARM64 Linux yet; [reports are welcome](https://github.com/flufy3d/MemKernel/issues/4).
+
 ### 2. GGUF Model Lookup & Configuration
 
-Place `qwen3-embedding-0.6b-{q8_0,bf16}.gguf` and `qwen3-reranker-0.6b-{q8_0,bf16}.gguf` in any of the automatic search paths (checked in order):
+MemKernel needs two local models, about 1.3 GB in total. Download the ready-made Q8_0 files (on Windows, type `curl.exe` instead of `curl`):
+
+```bash
+curl -L -o qwen3-embedding-0.6b-q8_0.gguf https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf
+curl -L -o qwen3-reranker-0.6b-q8_0.gguf https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/resolve/main/qwen3-reranker-0.6b-q8_0.gguf
+```
+
+Keep these file names and place both files in any of the automatic search paths (checked in order):
 1. Explicit path in config
 2. `$MEMKERNEL_MODEL_DIR`
 3. `%LOCALAPPDATA%\memkernel\models` (Windows) / `~/.cache/memkernel/models` (Linux & Windows)
 4. `<repo>/data/models` or `<cwd>/data/models`
+
+Q8_0 is the default. The BF16 versions (`qwen3-embedding-0.6b-bf16.gguf`, `qwen3-reranker-0.6b-bf16.gguf`) are twice as large and have to be converted from the original models with llama.cpp's `convert_hf_to_gguf.py`; the benchmark preset uses them, because the published results were measured with them. If only one version is installed, MemKernel uses it and shows a warning. Existing stores work with either.
 
 Copy `.env.example` to `.env` (git-ignored) and pick any preset in [`configs/`](configs/):
 - `configs/default_128kb.json` — Recommended 128 KB with DeepSeek / OpenAI-compatible API
@@ -284,9 +424,10 @@ python scripts/bench_inference.py
 
 ## Benchmarks & Documentation
 
-- [**Launch film (YouTube, 3:11)**](https://youtu.be/4ENut2K-vUY) — MemKernel v1.0.0: the problem, the kernel, the measurements and quickstart in one film
+- **Films**: [English, 1:24](https://youtu.be/o7AsRiQhuhg) · [Chinese, 1:24](https://www.bilibili.com/video/BV1arUmz8EYC) · [v1.0.0 launch film, 3:11](https://youtu.be/4ENut2K-vUY)
 - [`docs/v05_ring0_math.md`](docs/v05_ring0_math.md) — v0.5 Ring-0 mathematical architecture & official LoCoMo Full-10 / LongMemEval-S pilot100 & Full-500 report
 - [`docs/industry_comparison.md`](docs/industry_comparison.md) — Industry comparison on LoCoMo & LongMemEval-S under strict 128 KB fixed-byte constraints vs. unbounded memory systems (Mem0, Zep, EverMemOS, etc.)
+- [`docs/dsh.md`](docs/dsh.md) — Long-term memory for DeepSeek Harness
 - [`docs/c_api.md`](docs/c_api.md) — Pure-C11 ABI reference, host model provider modes, and Windows/Linux build & link guide
 - [`benchmarks/README.md`](benchmarks/README.md) — Fair evaluation harnesses for LongMemEval-S, LoCoMo, and SWE-Bench-CL
 

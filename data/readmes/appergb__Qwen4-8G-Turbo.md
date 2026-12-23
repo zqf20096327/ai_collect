@@ -1,203 +1,269 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Qwen4-8G-Turbo Logo" width="112" height="112" />
+<img src="assets/logo.svg" alt="Qwen4-8G-Turbo Logo" width="128" height="128" />
 
 <h1>Qwen4-8G-Turbo</h1>
 
-<p><strong>面向 Linux / Windows 的源码优先本地推理方案</strong><br />
-Qwen4-35B-A3B（Heretic-v3 / Q4_K_Pure）+ PolyStrata 补丁引擎 + 参考 OpenAI 兼容网关</p>
+<p><strong>8G 显存电脑即可使用的 35B 无审查满血本地旗舰 AI 推理引擎</strong></p>
 
 <p>
-  <a href="#交付方式"><strong>交付方式</strong></a>
+  无需 4090、无需云端订阅、无需算力集群。在一台普通 <strong>8GB 显存游戏本</strong> 上，<br />
+  以高达 <strong>186.67 tok/s</strong> 的极速流畅运行 <strong>Qwen4-35B-A3B（无审查版）</strong>，支持完整 <strong>1,048,576 百万上下文</strong>、<strong>99.80% Agent 前缀缓存</strong> 与原生多模态。
+</p>
+
+<p>
+  <strong>8G 显存电脑即可使用 · 186.67 tok/s 峰值吐字 · 1M 上下文 &amp; 99.80% Agent 智能缓存</strong>
+</p>
+
+<p>
+  <a href="https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64"><strong>Hugging Face 便携包</strong></a>
   &nbsp;·&nbsp;
-  <a href="#完整流程"><strong>完整流程</strong></a>
+  <a href="#-实机压测数据一览"><strong>实机压测</strong></a>
   &nbsp;·&nbsp;
-  <a href="#4-自行接入或修改"><strong>自行接入与修改</strong></a>
+  <a href="#-核心架构亮点"><strong>核心亮点</strong></a>
   &nbsp;·&nbsp;
-  <a href="community-builds/README.md"><strong>社区构建支持列表</strong></a>
+  <a href="#-开箱即用快速上手"><strong>快速上手</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#-开源路线图"><strong>开源路线图</strong></a>
   &nbsp;·&nbsp;
   <strong>简体中文</strong> / <a href="README_EN.md">English</a>
 </p>
 
 <p>
   <a href="https://github.com/appergb/Qwen4-8G-Turbo/stargazers"><img src="https://img.shields.io/github/stars/appergb/Qwen4-8G-Turbo?style=flat-square&logo=github&color=8957e5&label=stars" alt="GitHub Stars" /></a>
+  <a href="https://github.com/appergb/Qwen4-8G-Turbo/releases"><img src="https://img.shields.io/badge/release-v1.1.1--turbo-2563eb?style=flat-square" alt="Release v1.1.1" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-16a34a?style=flat-square" alt="License" /></a>
-  <img src="https://img.shields.io/badge/source%20first-Linux%20%7C%20Windows-0f172a?style=flat-square" alt="Source first: Linux and Windows" />
+  <img src="https://img.shields.io/badge/source%20code-Open%20Sourced-16a34a?style=flat-square" alt="Source Code Open Sourced" />
 </p>
+
+<p>
+  <img src="https://img.shields.io/badge/VRAM-8GB%20Ready-0f172a?style=flat-square&logo=nvidia&logoColor=76b900" alt="8GB VRAM Ready" />
+  <img src="https://img.shields.io/badge/Decode-186.67%20tok%2Fs-06b6d4?style=flat-square" alt="Decode 186.67 tok/s" />
+  <img src="https://img.shields.io/badge/Prefill-2%2C989%20tok%2Fs-3b82f6?style=flat-square" alt="Prefill 2989 tok/s" />
+  <img src="https://img.shields.io/badge/Context-1%2C048%2C576-6366f1?style=flat-square" alt="1M Context" />
+  <img src="https://img.shields.io/badge/Prefix%20Cache-99.80%25%20Hit-10b981?style=flat-square" alt="99.80% Prefix Cache" />
+  <img src="https://img.shields.io/badge/API-OpenAI%20Compatible-111827?style=flat-square" alt="OpenAI Compatible" />
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078d4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11" />
+</p>
+
+<br />
+
+<img src="assets/cover_1920x1080.png" alt="Qwen4-8G-Turbo Flagship Banner" width="100%" />
 
 </div>
 
+---
+
 > [!IMPORTANT]
-> 本仓库**不再提供官方预编译引擎、便携包或内置模型权重**。Linux 和 Windows 都从源码编译；权重由用户自备，或通过仓库内脚本从官方来源下载。原生引擎以固定上游源码 + 补丁的形式交付，你可以自行接入、修改和二次分发。
+> **🚀 `v1.1.1-turbo`（2026-12-17）完整源代码、混合 DDR5 百万上下文无损 `q8_0` KV 引擎与硬件带宽极限优化版已正式发布！**
+>
+> - **完整源码现已合入本仓库**：包含 OpenAI 兼容服务端（`serve.py` / `qwen_local/`）、本地运维脚手架（`local.py` / `desktop.py`）、完整 C++/CUDA 引擎补丁（`native/qwen4-sm89.patch` + `native/build-info.json`）、打包流水线（`setup_tools/`）与 39 项单元测试（`tests/`）。
+> - **已下载旧版 33.6 GiB 便携包的老用户**：无需重下大包！直接前往 **[GitHub Releases (`v1.1.1-turbo`)](https://github.com/appergb/Qwen4-8G-Turbo/releases/tag/v1.1.1-turbo)** 或 **[Hugging Face 仓库](https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64)**（国内免代理可用 [`hf-mirror.com`](https://hf-mirror.com/TRIPqing/Qwen4-8G-Turbo-Win64)），仅下载 **`Qwen4-Update-20261217-Win64.zip`（约 28.9 MB）+ `Apply-Update.ps1`**，一行命令即可原地升级！
+> - **本次 v1.1.1 核心升级**：
+>   - **混合 DDR5 镜像（`STRATA_POLY_MIRROR_PIN_GIB`）— 32 GB Windows 跑满 1M 无损 `q8_0` KV 零 503/502 零掉速**：100% 全部 7,477 个冷专家（`12.5 GiB`）仍常驻连续 DDR5 内存以保证满血 CPU MoE 速度（首跑即 `119.2–120.1 tok/s`），仅对最热 `~3.0 GiB` 做 GPU 锁页注册，将 32 GB Windows WDDM 下 GPU 可写 `HOST_NUMA` KV 上限从 `3.25 GiB`（~350K）跃升至 **`11.00 GiB`**（完全覆盖 1M 无损 `q8_0` KV 所需的 `10.29 GiB`，实测 `198K` 大海捞针 100% 召回、`270K` 预填充 `934 tok/s`；建议 32 GB Windows 确保虚拟内存页面文件 ≥ 32 GB）；
+>   - **超 128K 上下文提速 `1.96×`**：新增单遍 `window=6/8` QSA 评分核 + 原生 **BF16 QSA `idx_pool`**（1M 全程 100% 常驻显存零 PCIe 溢出）+ `64 MiB` CUDA Q8 Prefill Staging + `STRATA_POLY_READ_MIB=256` 消除 2 GiB 锁页 OOM；`143.6K` 冷 Prefill 从 `260.0s`（`552 tok/s`）加速至 **`133.0s`（`1,080 tok/s`）**，热 TTFT 从 `378.2ms` 降至 **`155.5ms`**，Decode **`+17.5%`**；
+>   - **Decode 带宽再提 `+20.3%`**：开启 `STRATA_POLY_WIDE_MMA=1` + `DF2_GEMM_TC=1`，Code Decode `111.4 → 134.0 tok/s`，短上下文热 TTFT **`76.0 ms`**；
+>   - **多模态历史重放提速 `405×` + 方案 B 自适应历史图降采样**：新增 L1/L2 SHA-256 视觉缓存与常驻 `strata-vision.exe`（`--threads 16`），3 图重复轮次 TTFT 从 `79.41s` 降至 **`196 ms`**；新增**方案 B**，多轮超 `8,388,608` 像素时保留最新图片原分辨率并按从旧到新等比降采样历史旧图（下限 `224px`），实测 `5 × 1080p` 多轮对话 HTTP 200（彻底告别 HTTP 400），复放仅 **`392 ms`**（`99.71%` 缓存命中）！
 
-## 交付方式
+---
 
-| 部分 | 仓库提供什么 | 用户需要做什么 |
-| --- | --- | --- |
-| 参考服务与网关 | `serve.py`、`local.py`、`qwen_local/`、`config.md`、`config/context.txt` | 安装 Python 依赖后可直接使用，也可自行修改协议、界面或调度逻辑 |
-| 原生引擎 | 固定 PolyStrata 上游提交、`native/qwen4-sm89.patch` 与构建脚本 | 在 Linux / Windows 自行编译出 `qwen4-sm<arch>` 与 `strata-vision` |
-| 模型与辅助资产 | `setup_tools/fetch_lowbit.py` 的官方下载清单与 SHA-256 校验 | 运行脚本下载，或按目录布局自行准备权重；权重不会提交进 Git |
-| 参考部署脚本 | `deploy/linux/`、`deploy/windows/`、`deploy/*.ps1` | 可选；用于 systemd、Windows 服务、HTTPS 反代等参考配置 |
-| 社区支持列表 | `community-builds/` 模板、清单格式和审核流程 | 提交自己编译并验证通过的产物清单/下载地址与 PR |
+## ✨ 为什么选择 Qwen4-8G-Turbo？
 
-当前参考集成面向 **Qwen4-35B-A3B Heretic-v3 Q4_K_Pure**，原生引擎目标为 NVIDIA **SM89**（参考环境 RTX 4070 Laptop 8GB，CUDA 12.x）。其它 GPU 架构可以自行调整补丁、编译参数和接入代码。
+过去，想要在本地流畅运行 **35B 参数级别** 的旗舰大模型，往往意味着动辄数万元的多卡工作站或昂贵的云端 API 账单。**Qwen4-8G-Turbo** 打破硬件枷锁，将端侧显存调度、超长上下文管理与多轮 Agent 前缀缓存压榨至硬件物理极限：
 
-## 完整流程
+| 极限维度 | 实机实测成绩 | 对比常规本地部署 |
+| :--- | :---: | :--- |
+| ⚡ **单流峰值吐字（Decode）** | **`186.67 tok/s`** | 12 题综合均值 **`154.24 tok/s`**，较常规部署提速 **`2.16×`** |
+| 🚀 **极速首字吞吐（Prefill）** | **`2,989 tok/s`** | 16K 上下文冷启动逼近 3,000 tok/s，32K/48K 稳持 ~2,000 tok/s |
+| 🧠 **百万级上下文窗口** | **`1,048,576`** | 完整 1M 上下文，49K / 64K 大海捞针测试 **`100%`** 精准召回 |
+| 🎯 **Agent 智能前缀缓存** | **`99.80%` 命中率** | 15.7K 多轮历史热恢复仅 **`192.4 ms`**，首字响应提速 **`17.7×`** |
+| 🏆 **满血智商 & 实战 Agent** | **`100%` 全过** | HumanEval **`12/12`** · 自主工程 **`32/32`** · 高频工具调用 **`30/30`** |
+| 💻 **极致亲民硬件门槛** | **`8GB VRAM`** | **8G 显存电脑即可使用**（实机 RTX 4070 Laptop 8GB 满载仅 `48°C`） |
+| 🔓 **无审查 + 深度思考 + 多模态** | **全特性开箱即享** | 无审查版本 · 默认 **`xhigh`** 深度推理 · 原生图文 / PDF / 视频理解 |
 
-下面是从干净仓库到可运行服务的完整步骤。更详细的参数、目录说明、Windows 服务与 API 示例见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+---
 
-### 1. 获取源码
+## 📊 实机压测数据一览
 
-```bash
-git clone https://github.com/appergb/Qwen4-8G-Turbo.git
-cd Qwen4-8G-Turbo
+> 以下全部图表均采集自普通消费级 **8GB 显存笔记本电脑（NVIDIA GeForce RTX 4070 Laptop GPU 8GB）** 的真实 HTTP 生产服务流式压测，绝无水分。
+
+### 1. 极限吐字速度：峰值 186.67 tok/s · 2.16× 加速
+<p align="center">
+  <img src="assets/benchmarks/01_decode_speed_benchmark.png" alt="Decode Speed Benchmark - 186.67 tok/s" width="100%" />
+</p>
+
+### 2. 极速吞吐与百万上下文：16K 峰值 2,989 tok/s · 1,048,576 窗口
+<p align="center">
+  <img src="assets/benchmarks/02_prefill_and_1m_context.png" alt="Prefill & 1M Context Benchmark" width="100%" />
+</p>
+
+### 3. 多轮 Agent 前缀缓存：99.80% 命中率 · 192.4 ms 瞬时热恢复
+<p align="center">
+  <img src="assets/benchmarks/03_agent_prefix_cache.png" alt="Agent Prefix Cache - 99.80% Hit Rate" width="100%" />
+</p>
+
+### 4. 满血智商与实战 Agent 验收：代码 / 工具调用 / 无审查零失误
+<p align="center">
+  <img src="assets/benchmarks/04_intelligence_and_agent_combat.png" alt="Intelligence & Agent Verification" width="100%" />
+</p>
+
+### 5. 8G 显存实机遥测：7,799 / 8,188 MiB · 48°C 冷静稳跑
+<p align="center">
+  <img src="assets/benchmarks/05_8gb_vram_live_telemetry.png" alt="8GB VRAM Live Telemetry" width="100%" />
+</p>
+
+---
+
+## 🏗️ 核心架构亮点
+
+```mermaid
+flowchart LR
+    A["客户端 / AI Agent<br/>Cline · Roo Code · OpenCode<br/>Continue · Cherry Studio"] -->|"OpenAI 兼容 API<br/>/v1/chat/completions"| B["Qwen4-8G-Turbo 网关<br/>默认 xhigh 深度思考<br/>无审查 · 多模态解析"]
+    B --> C{"前缀缓存命中?<br/>99.80% Hit"}
+    C -->|"热命中 · 192.4 ms"| D["零重算瞬时续跑<br/>17.7× 首字加速"]
+    C -->|"冷启动 · 2,989 tok/s"| E["超高速 Prefill 引擎"]
+    D --> F["8GB 显存极限调度核心<br/>双层上下文虚拟内存池<br/>1,048,576 上下文窗口"]
+    E --> F
+    F -->|"186.67 tok/s 峰值流式输出"| A
 ```
 
-仓库锁定上游 PolyStrata 提交和补丁哈希，信息在 [`native/build-info.json`](native/build-info.json)；原生改动在 [`native/qwen4-sm89.patch`](native/qwen4-sm89.patch)。
+- **🔥 8G 显存极限压榨**：专为消费级 8GB 显卡深度调优，无需高端工作站即可稳跑 35B 旗舰级模型，显存占用精准锁控、高负载运行依然冷静静音。
+- **⚡ 毫秒级 Agent 多轮缓存**：针对长 System Prompt、密集 Tool Definitions 与多轮代码上下文，自动复用前缀计算状态，实跑已稳定复用 **760 万+ Tokens**，写代码、跑 Agent 告别重复等待。
+- **🧩 原生多模态 + 默认 `xhigh` 思考**：默认开启 `xhigh` 旗舰级深度推理模式，同时支持高分辨率图片、PDF 文档与视频内容原生理解，全场景主力无缝切换。
+- **🔒 100% 本地隐私与无审查自由**：所有推理与数据完全留存在你的个人电脑本地，断网可用、零云端上传、无内容审查限制、无按量计费焦虑。
+- **📦 零依赖绿色便携设计**：免装 Python、免配 CUDA 环境、免折腾依赖冲突，一键校验解压，桌面双击快捷方式即可一键启停。
 
-### 2. 准备权重（自备或官方下载）
+---
 
-**方式 A：使用官方下载脚本**
+## 🚀 开箱即用快速上手
 
-脚本从 Hugging Face / ModelScope 等官方上游仓库下载并校验 SHA-256，支持断点续传，Linux 和 Windows 通用：
+### 1. 获取完整离线便携包（Hugging Face Hub + 国内镜像）
 
-```bash
-python3 setup_tools/fetch_lowbit.py --list     # 查看全部 key 和目标路径
-python3 setup_tools/fetch_lowbit.py            # 下载当前 heretic-v3 所需完整集合
-python3 setup_tools/fetch_lowbit.py heretic heretic-ple ple --jobs 8
-```
+> [!TIP]
+> **Hugging Face Hub + `hf-mirror.com`（支持国内免代理高速下载 & 后续单文件增量升级）**
+>
+> - 👉 **Hugging Face 官方仓库**：[`https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64`](https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64)
+> - 👉 **国内镜像直达（免代理）**：[`https://hf-mirror.com/TRIPqing/Qwen4-8G-Turbo-Win64`](https://hf-mirror.com/TRIPqing/Qwen4-8G-Turbo-Win64)
+>
+> 下载本仓库或 HF 仓库中的 **`Install-From-HuggingFace.ps1`**，在 PowerShell 中一行命令自动优先走国内镜像、断点续传、SHA-256 校验并解压内置 Python 运行时（以后出新版只需重跑同一条命令，只下载改动的小文件）：
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File .\Install-From-HuggingFace.ps1 -Target "D:\Qwen4\Qwen4-35B-A3B-Heretic-v3-Q4_K_Pure-Win64"
+> ```
 
-Windows 上用 `python setup_tools\fetch_lowbit.py` 即可。不传 key 时默认下载 `heretic`、`heretic-ple`、`ple`、`vision`、`df2`、`df2-cfg`、`profile`、`draft-vocab` 共 8 个文件。下载结果位于仓库根目录的 `lowbit/`。
-
-**方式 B：自行准备权重**
-
-把文件放到以下位置（文件名和相对路径需与参考集成一致）：
-
-```text
-lowbit/
-├── Heretic-v3-Q4_K_Pure/
-│   ├── Qwen4-35B-A3B-Uncensored-Heretic-v3-Q4_K_Pure-00001-of-00002.gguf
-│   └── Qwen4-35B-A3B-Uncensored-Heretic-v3-Q4_K_Pure-00002-of-00002.gguf
-├── Qwen4-35B-A3B-ngram-Q8_0.gguf
-├── mmproj-BF16.gguf
-├── poly/
-│   ├── draft_vocab.bin
-│   ├── profiles/heretic-v3-q4k-pure.prof
-│   ├── qwen4-sm89           # 下一步编译生成的引擎（Windows 为 qwen4-sm89.exe）
-│   └── strata-vision        # 下一步编译生成的视觉编码器（Windows 为 strata-vision.exe）
-└── df2/
-    ├── model.safetensors
-    └── config.json
-```
-
-`lowbit/poly/ple-cache-*.bin` 是引擎运行时生成的行缓存，不需要预先下载。参考集成在 `qwen_local/package.json` 中固定了辅助文件与校验值；如果你更换了权重格式或文件，请自行修改 `qwen_local/lowbit_engine.py` / `package.json` 或直接接入引擎。
-
-### 3. 编译原生引擎
-
-**Linux**（需要 Git、Python 3、CUDA 12.x 开发工具包、CMake ≥ 3.24、Ninja、GCC/G++ 13）：
-
-```bash
-src="$(mktemp -d)/PolyStrata"
-deploy/linux/prepare-source.sh "$src"
-QWEN_CUDA_ARCH=89 QWEN_BUILD_JOBS=3 deploy/linux/build-engine.sh "$src"
-```
-
-产物：`lowbit/poly/qwen4-sm89`、`lowbit/poly/strata-vision`，以及 `native/build-info-linux*.json`（包含上游/补丁信息与引擎、视觉编码器的 SHA-256）。省略 `QWEN_CUDA_ARCH` 时脚本会尝试从 `nvidia-smi` 检测架构。准备脚本只创建新目录，并按 `native/build-info.json` 校验上游提交、补丁 SHA-256 和打完补丁后的源码树。
-
-**Windows**（需要 Python 3、Git、CMake ≥ 3.24、Ninja、Visual Studio 2022 Build Tools/MSVC 14.44、Windows SDK、CUDA 12.8，建议在 x64 Native Tools / Developer PowerShell 中执行）：
+### 2. 三步极速启动（Windows 10 / 11 + NVIDIA GPU）
 
 ```powershell
-$src = Join-Path $env:TEMP "PolyStrata-qwen4"
-.\deploy\windows\prepare-source.ps1 $src
-.\deploy\windows\build-engine.ps1 $src -CudaArch 89
+# Hugging Face 一键脚本：运行 Install-From-HuggingFace.ps1 后进入目标目录执行 .\Qwen4.cmd start
+# 如使用分卷包：将所有分卷下载至同一文件夹后运行一键校验与解压脚本
+.\Extract-Portable.ps1
+
+# 完成后双击桌面生成的「启动 Qwen4 推理服务」快捷方式，或在目录内运行 .\Qwen4.cmd start 即可投入使用！
 ```
 
-产物：`lowbit\poly\qwen4-sm89.exe`、`lowbit\poly\strata-vision.exe`，以及 `native\build-info-windows.json` 和 `native\build-info-windows-sm89.json`（包含上游/补丁信息与引擎、视觉编码器的 SHA-256）。
+### 3. 标准 OpenAI API 无缝接入
 
-在 Linux 和 Windows 上，参考运行时都使用**当前平台**构建元数据中的 `installed_sha256` 校验引擎，并要求视觉编码器（`strata-vision` / `strata-vision.exe`）存在；视觉编码器不再固定为历史便携包哈希，Windows 也不再要求旧便携包中的固定 DLL/视觉二进制哈希。若尚未生成平台构建元数据，参考运行时仍要求引擎与视觉编码器文件存在，但**不会**拿仓库历史 Windows `native/build-info.json` 中旧 `.exe` 的 `installed_sha256` 来校验本地引擎；该文件只作为上游提交、补丁和源码树信息来源。建议始终使用构建脚本生成平台元数据。
+服务启动后默认提供标准 OpenAI 兼容接口（`http://127.0.0.1:8051/v1`），模型名称填写 **`Qwen4-35B-A3B`**：
 
-> 修改了原生代码？请自行维护补丁或构建脚本，并让 `native/build-info-<platform>*.json` 的 `installed_sha256` 与实际二进制一致。也可以在社区构建清单中说明你的修改。
+```python
+from openai import OpenAI
 
-### 4. 自行接入或修改
+client = OpenAI(
+    base_url="http://127.0.0.1:8051/v1",
+    api_key="local-no-key-required",
+)
 
-本仓库提供的是**可运行的参考实现**，不是只能按固定方式使用的封闭产品。验证前或接入你自己的项目时，可以按需修改：
+stream = client.chat.completions.create(
+    model="Qwen4-35B-A3B",
+    messages=[{"role": "user", "content": "用 Python 写一个高性能异步任务调度器"}],
+    stream=True,
+)
 
-- **改配置**：`config.md` 统一管理服务、模型与原生参数；`config/context.txt` 控制上下文长度。修改配置前请阅读 `qwen_local/config.py` 的校验规则。
-- **改引擎**：从 `native/qwen4-sm89.patch` 和 `deploy/{linux,windows}` 构建脚本出发，修改 C++/CUDA 源码、补丁或 CMake 参数，重新构建后让 `native/build-info-<platform>*.json` 的 `installed_sha256` 与实际二进制一致。
-- **改接入**：`serve.py`、`qwen_local/`、`local.py` 都是普通 Python 源码。可以替换网关协议、鉴权、前端、调度策略，也可以直接调用 `qwen_local.lowbit_engine.poly_command()` 或原生引擎命令行，把它嵌入自己的应用。
-- **改权重方案**：替换权重时同步调整 `qwen_local/lowbit_engine.py` 的路径/格式与校验清单；不要提交权重或密钥。
-
-### 5. 安装依赖并验证参考服务
-
-Linux：
-
-```bash
-python3 -m venv venv
-venv/bin/python -m pip install -r setup_tools/requirements-local.txt
-venv/bin/python -B local.py check --full
-venv/bin/python -B local.py start --backend q4
+for chunk in stream:
+    if chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
-Windows：
+### 4. 主流 AI 编程与效率工具全兼容
 
-```powershell
-py -3.12 -m venv venv
-.\venv\Scripts\python.exe -m pip install -r setup_tools\requirements-local.txt
-.\venv\Scripts\python.exe -B local.py check --full
-.\venv\Scripts\python.exe -B local.py start --backend q4
-```
+| 客户端 / Agent 框架 | 接入方式 | 支持状态 |
+| :--- | :--- | :---: |
+| **Cline / Roo Code** | OpenAI Compatible · `http://127.0.0.1:8051/v1` | ✅ 完美支持（高频 Tool Calling + 缓存提速） |
+| **OpenCode / Continue** | OpenAI Compatible · `Qwen4-35B-A3B` | ✅ 完美支持（1M 上下文代码库级理解） |
+| **Cherry Studio / Chatbox** | 自定义 OpenAI 服务 | ✅ 完美支持（深度思考 + 原生图文多模态） |
+| **Cursor / LangChain / AutoGen** | 标准 `/v1/chat/completions` | ✅ 完美支持（流式输出 + 结构化 JSON） |
 
-`check --full` 会校验权重、辅助文件、原生引擎/视觉文件与 tokenizer 结构；缺少文件时会列出缺失路径，并提示使用下载器和构建脚本补齐。第一次运行还需要创建 API Key 配置（秘密文件 `config/api_keys.txt` 不要提交）；也可以先在受信任本机用 `--allow-anonymous` 做最小验证。
+---
 
-服务默认监听配置中的 `0.0.0.0:8051`，接口前缀 `/v1`，模型名 `Qwen4-35B-A3B`。上下文长度由 [`config/context.txt`](config/context.txt) 控制（默认 `262144`，支持 `0`/`1m` 等写法），修改后重启服务生效。所有运行时配置以 [`config.md`](config.md) 为准。
+## 🗺️ 开源路线图
 
-基本使用（Windows 将 `venv/bin/python` 换成 `.\venv\Scripts\python.exe`）：
+本仓库目前处于 **第一阶段（旗舰文档 + 实机压测 + 零依赖便携包首发）**，后续完整源码与跨平台工具链将按以下节奏陆续合入：
 
-```bash
-venv/bin/python -B local.py ask "用一句话介绍你自己"
-venv/bin/python -B local.py ask --effort high --max-new 16384 --show-reasoning "解释一下 Q4_K_M"
-venv/bin/python -B client_example.py --api-key <YOUR_API_KEY> --prompt "Hello"
-```
+- [x] **Phase 1 — 旗舰便携包与实测基准首发**
+  - [x] 8GB 显存端侧 35B 无审查模型 186.67 tok/s 极限调优落地
+  - [x] 1,048,576 上下文窗口与 99.80% Agent 前缀缓存生产验证
+  - [x] Windows 一键离线便携包与中文部署配置指南公开发布
+- [x] **Phase 2 — 完整工程源代码正式开源（✅ v1.1.0 已合入）**
+  - [x] 开源高性能推理调度层、前缀缓存管理器、方案 B 多模态降采样与 OpenAI 网关源码（`serve.py`, `qwen_local/`）
+  - [x] 开源完整 C++/CUDA 原生引擎优化补丁（`native/qwen4-sm89.patch`）与 39 项单元测试（`tests/`）
+  - [x] 开源便携包构建、校验与老用户 28 MB 原地热更新流水线脚本（`setup_tools/`, `Extract-Portable.ps1`, `Apply-Update.ps1`）
+- [ ] **Phase 3 — 跨平台生态扩展（📋 规划中）**
+  - [ ] Linux / Docker 一键生产部署支持
+  - [ ] 多卡并行与 12GB / 16GB / 24GB 显存自适应档位预设
+  - [ ] Web 实时遥测仪表盘（显存、吞吐、缓存命中率可视化）
 
-`local.py ask` 会自动读取当前环境变量、托管服务生成的 Key 或 `config/api_keys.txt` 中的 Key。`client_example.py` 默认使用较稳妥的 `--effort high` 与 `--max-output-tokens 16384`；需要更长推理时再显式提高，例如 `--effort xhigh --max-output-tokens 131072`。若响应状态为 `incomplete`（通常是 `max_output_tokens` 用尽）且全部预算耗在 reasoning、没有最终正文，这不是服务崩溃，而是达到输出上限；`local.py ask` 与 `client_example.py` 都会给出明确提示，可提高 `--max-new` / `--max-output-tokens` 或降低 `--effort`。
+---
 
-验收示例：
+## ❓ 常见问题（FAQ）
 
-```bash
-python3 deploy/Verify-Production.py --base-url http://127.0.0.1:8051 --api-key <YOUR_API_KEY>
-```
+<details>
+<summary><strong>1. 真的只需要 8G 显存电脑就能跑吗？</strong></summary>
 
-支持 OpenAI Responses、Chat Completions、Completions、Anthropic Messages 与 Gemini 兼容端点，完整协议、鉴权、流式错误处理和反向代理示例见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+是的！本文档展示的全部实测数据均跑在普通消费级 **8GB 显存游戏本（RTX 4070 Laptop 8GB）** 上，系统内存建议 `32GB` 及以上即可流畅获得完整的 35B 无审查满血能力与超长上下文体验。
 
-### 6. 提交编译产物到支持列表
+</details>
 
-你可以把自己编译并验证通过的引擎提交到 [`community-builds/`](community-builds/README.md)，让其他用户参考或使用：
+<details>
+<summary><strong>2. 源代码什么时候提交到本仓库？</strong></summary>
 
-1. Fork 本仓库并创建分支。
-2. 复制 [`community-builds/TEMPLATE.json`](community-builds/TEMPLATE.json) 为 `community-builds/<id>.json`，填写平台、GPU、工具链、源码提交/补丁哈希、产物 SHA-256/大小/公开下载地址及验证结果。
-3. 将编译好的引擎/视觉编码器发布到你自己的 GitHub Release、Hugging Face 或其他公开 HTTPS 地址；**不要把权重、二进制或凭据提交进 Git**。
-4. 在 PR 中说明构建环境和测试结果。提交前运行 `python3 tools/lint_repo.py` 与单元测试；维护者审核后合并到支持列表。
+当前我们正在进行代码脱敏、模块解耦与文档规范化，完成后将第一时间推送至本仓库。欢迎点击右上角 **⭐ Star** 与 **👀 Watch**，代码开源瞬间即可收到 GitHub 通知。
 
-## 常见问题
+</details>
 
-- **`local.py ask` / 客户端显示空回复或 `Localhost: an empty reply ... 167366 tokens`？** 先看响应状态是否为 `incomplete`（`incomplete_details.reason=max_output_tokens`）。当模型把全部输出预算用于 reasoning、随后被截断时，服务端返回空正文/incomplete 属于预期行为，并非进程崩溃；`local.py ask` 与 `client_example.py` 会区分 reasoning-only 截断和部分正文截断并给出提示。提高 `--max-new` / `--max-output-tokens`，或把 `--effort` 降到 `high` / `low` 即可。
-- **调用返回 HTTP 401？** 确认 `config/api_keys.txt`、`QWEN_API_KEYS_FILE` 或 `QWEN_API_KEY` 与服务启动时加载的 Key 一致；`local.py ask` 会自动读取这些配置。
-- **`local.py check` / `start` 报缺少文件？** 按提示补齐 `lowbit/` 中的文件：权重用 `setup_tools/fetch_lowbit.py` 下载或按布局自备，引擎/视觉编码器用 `deploy/linux/build-engine.sh` 或 `deploy/windows/build-engine.ps1` 编译，然后重跑 `local.py check --full`。
+<details>
+<summary><strong>3. 需要自己安装 Python、CUDA 或 PyTorch 吗？</strong></summary>
 
-## 目录速览
+完全不需要！官方提供的便携包已将所有运行环境与组件绿色封装，下载并运行 `Extract-Portable.ps1` 后即可双击桌面图标一键启停，真正做到开箱即用。
 
-```text
-config.md / config/context.txt    参考运行时配置
-serve.py / local.py / qwen_local/ 参考 OpenAI 兼容网关与运行时
-native/qwen4-sm89.patch           原生引擎源码补丁
-native/build-info.json            上游提交、补丁与源码树固定信息
-deploy/linux/                     Linux 源码准备、构建、systemd 参考脚本
-deploy/windows/                   Windows 源码准备、构建脚本
-deploy/*.ps1 / deploy/Verify-Production.py  Windows 服务与验收参考脚本
-setup_tools/fetch_lowbit.py       官方权重与辅助资产下载器
-community-builds/                 社区编译产物支持列表与提交模板
-```
+</details>
 
-## License
+<details>
+<summary><strong>4. 我的代码和对话数据会上传到任何服务器吗？</strong></summary>
 
-本仓库代码采用 [Apache License 2.0](LICENSE)。PolyStrata 上游代码遵循 [MIT License](native/PolyStrata-LICENSE)。模型权重与第三方资产遵循各自上游许可，本项目不再分发权重文件。
+绝不会。所有模型权重加载、上下文缓存与推理计算均 100% 运行在你的本地机器上，拔掉网线也能照常高速运行，彻底保护代码与个人隐私安全。
+
+</details>
+
+---
+
+## 📈 Star History
+
+<div align="center">
+
+如果你觉得「**8G 显存游戏本 186 tok/s 跑满血 35B**」足够硬核，请顺手点亮一颗 **⭐ Star**，这是推动完整源码加速开源的最大动力！
+
+<a href="https://star-history.com/#appergb/Qwen4-8G-Turbo&Date">
+  <img src="https://api.star-history.com/svg?repos=appergb/Qwen4-8G-Turbo&type=Date" alt="Star History Chart" width="100%" />
+</a>
+
+</div>
+
+---
+
+## 📄 License
+
+本项目文档及后续开源代码将采用 [Apache License 2.0](LICENSE) 协议发布。
+
+<div align="center">
+  <br />
+  <sub>Built with obsession for local AI performance · <strong>Qwen4-8G-Turbo</strong></sub>
+</div>

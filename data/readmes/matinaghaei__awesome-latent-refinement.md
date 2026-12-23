@@ -170,6 +170,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **RecurTrace**: "RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory". [![arXiv](https://img.shields.io/badge/arXiv-2609.03379-b31b1b.svg)](https://arxiv.org/abs/2609.03379)
 
+- **DeepLoop**: "Depth Scaling for Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2607.13491-b31b1b.svg)](https://arxiv.org/abs/2607.13491) [![Website](https://img.shields.io/badge/Website-Project-blue.svg)](https://yifanzhang-pro.github.io/DeepLoop/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/lszshu/DeepLoop)
+
 - **LOTUS**: "Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2606.31779-b31b1b.svg)](https://arxiv.org/abs/2606.31779) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://yingfan-bot.github.io/lotus/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/yingfan-bot/lotus) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/yingfanbot/looped-padded)
 
 - **Some Tokens Think, Others Remember: Separating Compute and Capacity in LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2605.30202-b31b1b.svg)](https://arxiv.org/abs/2605.30202v2)
@@ -186,6 +188,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **Thinking in Latents: Adaptive Anchor Refinement for Implicit Reasoning in LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2603.15051-b31b1b.svg)](https://arxiv.org/abs/2603.15051) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=fyWD8DDPKE)
 - **Thinking into the Future: Latent Lookahead Training for Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2603.20219-b31b1b.svg)](https://arxiv.org/abs/2603.20219) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=6eAZXd2Rei) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://machinelearning.apple.com/research/latent-lookahead)
+
+- **LoopRPT**: "Reinforcement Pre-Training for Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2603.19714-b31b1b.svg)](https://arxiv.org/abs/2603.19714) [![Website](https://img.shields.io/badge/Website-NeurIPS%20Slides-blue.svg)](https://nips.cc/media/neurips-2026/Slides/150580.pdf)
 
 - **Adaptive Loops and Memory in Transformers: Think Harder or Know More?**. [![arXiv](https://img.shields.io/badge/arXiv-2603.08391-b31b1b.svg)](https://arxiv.org/abs/2603.08391) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/pdf/4dc256baa47991af50557a88c5031b61646d672e.pdf)
 

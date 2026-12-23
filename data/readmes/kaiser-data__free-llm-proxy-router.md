@@ -7,7 +7,7 @@
 **One Go binary turns every free LLM tier you have into a single OpenAI-compatible endpoint.**<br>
 **When Groq says 429, your request moves on to Gemini, Cerebras or OpenRouter, and your tool never notices.**
 
-**420 free models, found for you** · **fallback across 15 providers** · **runs on a Pi Zero**
+**390 free models, found for you** · **fallback across 14 providers** · **runs on a Pi Zero**
 
 [![CI](https://github.com/kaiser-data/free-llm-proxy-router/actions/workflows/ci.yml/badge.svg)](https://github.com/kaiser-data/free-llm-proxy-router/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/kaiser-data/free-llm-proxy-router?color=2f7a4b)](https://github.com/kaiser-data/free-llm-proxy-router/releases/latest)
@@ -45,7 +45,7 @@ Other small gateways route to models you list by hand. This one **finds the free
 
 | | |
 |---|---|
-| **420 free models from 15 providers, found for you** | Discovered by scanning the providers' own model APIs, [rescanned every week](FREE_MODELS.md). No hand-kept list that goes stale, no model names to type. |
+| **390 free models from 14 providers, found for you** | Discovered by scanning the providers' own model APIs, [rescanned every week](FREE_MODELS.md). No hand-kept list that goes stale, no model names to type. |
 | **Fallback that reads the error** | A `429` waits out the provider's own reset time, a `404` retires the model for an hour, a bad key tries your next key, an empty reply tries another model. Your tool sees one normal `200` ([full table](#how-it-works)). |
 | **Prebuilt for the boards agents run on** | Pi Zero and Pi 1 (`armv6`), 32-bit Pi OS (`armv7`), RISC-V (`riscv64`), plus arm64, amd64, macOS and Windows, as archives and `.deb`/`.rpm`/`.apk`. One `curl \| sh` picks the right one. |
 | **One 9 MB binary** | Static Go, no runtime, no database. |
@@ -59,7 +59,7 @@ Other small gateways route to models you list by hand. This one **finds the free
 
 ## The idea
 
-Groq, Google AI Studio, Cerebras, OpenRouter, Mistral and NVIDIA all give away LLM inference on official API keys. Each tier is generous on its own, but small: a few requests per minute, a daily cap, models that disappear without notice. A script or a coding agent that leans on one of them stops working by the afternoon. Wiring all of them together by hand means juggling base URLs, model names, rate-limit headers and cooldowns in every tool.
+Groq, Google AI Studio, Cerebras, OpenRouter and NVIDIA all give away LLM inference on official API keys. Each tier is generous on its own, but small: a few requests per minute, a daily cap, models that disappear without notice. A script or a coding agent that leans on one of them stops working by the afternoon. Wiring all of them together by hand means juggling base URLs, model names, rate-limit headers and cooldowns in every tool.
 
 This proxy does that once, locally, for every tool you use.
 
@@ -106,24 +106,29 @@ LiteLLM and [OmniRoute](https://github.com/diegosouzapw/OmniRoute) are great whe
 | Free-model catalog | discovered from the providers' model APIs, [refreshed weekly](FREE_MODELS.md) | curated lists |
 | Prebuilt for | Linux (amd64, arm64, armv6 for the Pi Zero, armv7, riscv64), macOS, Windows; benchmarked on a Mac and a Jetson Orin Nano so far | servers |
 
-**OpenRouter is not an alternative but one of the providers.** Its free models are in the catalog, and the proxy uses OpenRouter's own `models[]` fallback and its `openrouter/free` router as the last resort. On its own, OpenRouter's free tier is one daily quota. Here it is one of 15 providers, and a 429 from it moves the request on to Groq, Gemini or Cerebras.
+**OpenRouter is not an alternative but one of the providers.** Its free models are in the catalog, and the proxy uses OpenRouter's own `models[]` fallback and its `openrouter/free` router as the last resort. On its own, OpenRouter's free tier is one daily quota. Here it is one of 14 providers, and a 429 from it moves the request on to Groq, Gemini or Cerebras.
 
 ## What's new
 
-Latest release: [**v0.1.22**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.22) (22 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+Latest release: [**v0.1.23**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.23) (23 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+
+- **Copes when a free tier disappears.** Mistral's free plan no longer includes API use: every chat request is answered with `402 Payment Required`. The proxy now rests such a key for an hour and tries the next one, or skips the provider. Before, one request could spend up to three attempts on it. If only one model costs money, only that model rests ([#129](https://github.com/kaiser-data/free-llm-proxy-router/pull/129)).
+- **390 free models from 14 providers:** Mistral is no longer listed as free. If you pay for it, its block is still in [`configs/config.example.yaml`](configs/config.example.yaml), commented out.
+
+In [v0.1.22](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.22) (22 Dec 2026):
 
 - **Back at once after a network drop.** When no provider can be reached, the proxy now blames the network and cools nothing down, so the best model answers as soon as the network returns. Before, models tried while offline sat out for five minutes ([#126](https://github.com/kaiser-data/free-llm-proxy-router/pull/126)).
 - **A full answer cache no longer slows the proxy down:** 166 → 2,010 requests per second with 16 clients and 16 KB prompts on a Jetson Orin Nano (four cores). Only a busy, shared proxy fills its cache. Peak memory under that load rose from 69 to 94 MiB; [`GOMEMLIMIT`](#run-it-on-a-10-board) keeps it low ([#127](https://github.com/kaiser-data/free-llm-proxy-router/pull/127)).
 - **420 free models instead of 426:** six Mistral OCR models cannot chat and are filtered out. The start-up log now counts free models and monthly-credit models separately ([#125](https://github.com/kaiser-data/free-llm-proxy-router/pull/125)).
+
+<details>
+<summary>Earlier releases: v0.1.9 to v0.1.21</summary>
 
 In [v0.1.21](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.21) (21 Dec 2026):
 
 - **`similar` ranking about 10× faster:** 2.50 ms → 236 µs per request, 1372 → 3 allocations, on one Jetson Orin Nano core. Model families and lowercased IDs are worked out once when the catalog loads ([#116](https://github.com/kaiser-data/free-llm-proxy-router/pull/116), [#120](https://github.com/kaiser-data/free-llm-proxy-router/pull/120)).
 - **See when a request fell back:** a new `X-Fallback-Attempts` header says how many upstream calls a request needed, when it took more than one ([#118](https://github.com/kaiser-data/free-llm-proxy-router/pull/118)).
 - **Bundled model list of 21 Dec 2026:** 426 free models across 15 providers plus 690 on a free monthly credit.
-
-<details>
-<summary>Earlier releases: v0.1.9 to v0.1.20</summary>
 
 In [v0.1.20](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.20) (18 Dec 2026):
 
@@ -310,11 +315,10 @@ Tool support comes from OpenRouter's own model list, or else from models.dev (fi
 
 ## Providers
 
-One key is enough to start, and every extra key adds capacity. The providers that are on by default serve **about 370 free models** (scan of 21 Dec 2026). [`FREE_MODELS.md`](FREE_MODELS.md), refreshed every Monday, has the current count: about 420 free-tier models in all, plus about 690 that run on a free monthly credit (Vercel AI Gateway, BazaarLink and others); those providers, and a few smaller free ones, ship disabled. **These providers are on by default and stay idle until their key is set:**
+One key is enough to start, and every extra key adds capacity. The providers that are on by default serve **about 340 free models** (scan of 21 Dec 2026). [`FREE_MODELS.md`](FREE_MODELS.md), refreshed every Monday, has the current count: about 390 free-tier models in all, plus about 690 that run on a free monthly credit (Vercel AI Gateway, BazaarLink and others); those providers, and a few smaller free ones, ship disabled. **These providers are on by default and stay idle until their key is set:**
 
 | Provider | Free models (scan of 7 Dec 2026) | Key env var | Get a key |
 |---|---:|---|---|
-| Mistral | 50 | `MISTRAL_API_KEY` | [console.mistral.ai](https://console.mistral.ai) |
 | HuggingFace | 46 | `HF_API_KEY` | [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) |
 | NVIDIA NIM | 23 | `NVIDIA_API_KEY` | [build.nvidia.com](https://build.nvidia.com) |
 | Google AI Studio (Gemini) | 21 | `GEMINI_API_KEY` | [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) |
@@ -323,7 +327,7 @@ One key is enough to start, and every extra key adds capacity. The providers tha
 | Cerebras | 2 | `CEREBRAS_API_KEY` | [cloud.cerebras.ai](https://cloud.cerebras.ai) |
 | UnoRouter, LLM7, Api.Airforce, ModelScope, Hetzner | see [list](FREE_MODELS.md) | see [`.env.example`](.env.example) | aggregators and smaller free tiers |
 
-About 25 more providers ship **disabled** in [`configs/config.example.yaml`](configs/config.example.yaml): gateways that also sell paid models, credit-based tiers, keyless endpoints and local servers (Ollama, LM Studio, llama.cpp…). Each has a comment saying why. Review one, then set `enabled: true`. For a gateway that mixes free and paid models, set `discovery.free_markers` (an ID suffix such as `:free`) or `discovery.free_detect_field` / `free_detect_value` (a field such as `isFree`), so that only its free models are cataloged.
+About 25 more providers ship **disabled** in [`configs/config.example.yaml`](configs/config.example.yaml): gateways that also sell paid models, credit-based tiers, keyless endpoints and local servers (Ollama, LM Studio, llama.cpp…). Each has a comment saying why. Mistral is no longer among the free ones: its free plan [does not include API use](https://docs.mistral.ai/admin/billing-usage/usage-limits.md) any more (checked 22 Dec 2026). Review one, then set `enabled: true`. For a gateway that mixes free and paid models, set `discovery.free_markers` (an ID suffix such as `:free`) or `discovery.free_detect_field` / `free_detect_value` (a field such as `isFree`), so that only its free models are cataloged.
 
 Several keys per provider are pooled automatically: add `GROQ_API_KEY_2`, `GROQ_API_KEY_3`… and on a 429 the proxy retries the same model with the next key. Free tiers change often, so check each provider's own terms.
 

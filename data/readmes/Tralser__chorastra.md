@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="Chorastra: Your AIs, one stellar chorus. An orrery with Claude, Codex, Gemini and local models orbiting Chorastra." width="100%">
+  <img src="docs/assets/hero.svg" alt="Chorastra: Your AIs, one stellar chorus. A musical score where Claude, Codex, Gemini and local models are the voices." width="100%">
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@ Some of this works today and some is still ahead. [Project status](#project-stat
 
 | When you use several AIs by hand | With Chorastra |
 |---|---|
-| One plan runs out midweek while another renews with most of its quota unused. | Quotas appear on one screen with their reset times (automatically for Codex and Antigravity, and from reply events, Claude Code's status line, or manual entry for Claude). |
+| One plan runs out midweek while another renews with most of its quota unused. | Quotas appear on one screen, update by themselves and show whether each plan will last until it renews. |
 | Each new chat starts from zero, and you explain the project again. | Projects keep a living brief, decisions and notes. Every model receives the parts that matter for the task. |
 | A one-line question quietly costs thousands of tokens. | You see the measured overhead of each provider and the size of your context before sending. |
 | An agent edits the files you are working on. | Agents work in an isolated copy. You review the diff and apply only the files or hunks you want. |
@@ -71,7 +71,7 @@ things we haven't found together in one place:
 | Focus | What it means |
 |---|---|
 | **The plans you already pay for** | Chorastra works through the official command-line clients of Claude, Codex and Antigravity, with your own sign-in. It needs no API keys and adds no per-token bill. |
-| **Every quota in one view** | It reads remaining quota at no token cost — automatically for Codex and Antigravity, and from response events, Claude Code's status line, or manual entry for Claude — and checks it before sending work. |
+| **Every quota in one view** | It reads what is left of your Claude, Codex and Antigravity plans at no token cost, keeps it current while the app or the console is open, and checks it before sending work. |
 | **One memory across vendors** | A project's brief, decisions and notes travel with the work, whichever company's model is doing it. |
 | **Cost before you send** | You see the overhead of each provider and the size of your context before a single token is spent. |
 | **Coordination at zero tokens** | Routing, memory selection and diffs are plain code. Models are used only for the work itself. |
@@ -100,8 +100,15 @@ And around them:
 | **Context you can see** | Before sending, a breakdown shows what is attached (instructions, memory, files, history) and how many tokens each part weighs. Remove any part with one click. |
 | **Quick mentions** | Type `@diff`, `@staged`, `@file` or `@map` in the composer to attach exactly that, resolved locally at zero tokens. |
 | **Project memory** | A living brief, notes, decisions and knowledge files per project, shared by every model. Export or import a whole project as one bundle, including its saved templates. |
+| **Today** | One page for all your projects: plans to approve, changes to review, duels to decide and answers that failed, with what is working now and which models answered in the last two weeks. |
+| **Already answered** | Before you send a question you asked before, Chorastra offers the earlier answer. Reading it again costs nothing. |
 | **Quotas and cost** | Remaining quota and reset times for every plan, the measured overhead of each provider, live cost estimates, and usage and quality panels for the last 7 and 30 days. |
+| **Duels** | Two or three agents do the same task, each in its own copy. Your tests compare the results, Chorastra suggests the smallest change that passes, and you choose. |
+| **Quota pace** | See when a plan will run out at the current pace, or how much of it would expire unused, before it happens. |
+| **Auto that spends well** | Between equally good models, Auto starts with the plan whose quota would expire unused and saves the one that would run out early. You see its choice before sending. |
+| **Send later** | Leave a message ready for a set time or for when a plan renews. It is sent once, while Chorastra is open. |
 | **Safe agents** | Agents work in an isolated copy. Your project's tests run automatically when they finish, you see green or red before applying, and `undo` reverts the last applied change. |
+| **Nothing gets lost** | A verified safety copy of your chats, attached files, memory and projects every day, restored with one click. Unsent drafts stay in their chat, also after closing the app. |
 | **App and CLI** | A desktop app with a full English and Spanish interface, and a CLI with the same features, a guided setup and `--json` output for scripts. |
 
 ## How it works
@@ -129,13 +136,18 @@ calls as reported input tokens minus the estimated prompt:
 | Provider | Fixed input tokens per call | Calls measured |
 |---|---:|---:|
 | Local models | ~0 | 30 |
-| Claude | ~2,600 | 2 |
+| Claude | ~2,000 | 2 |
 | Codex | ~8,700 | 9 |
 | Gemini, through Antigravity | ~13,300 | 49 |
 
 These are medians from one machine in December 2026. Some samples are small, and clients change. Run
 `python -m chorastra models` to see the figures for your own calls. [Token usage](docs/TOKEN_USAGE.md) explains
 how they are measured and what Chorastra does to lower them.
+
+Agents are where it adds up, because a client resends the conversation at every step. When the files a task needs fit
+in one message, Chorastra asks for the whole edit in a single call and applies it to the isolated copy itself. On the
+same small edits, all of them correct, that took Claude from about 26,700 input tokens per task to 2,400, and Gemini
+from about 65,600 to 14,600. Larger tasks still use the client's full agent.
 
 ## Quick start
 
@@ -189,15 +201,45 @@ python -m chorastra app  # Windows; use python -m chorastra ui --open on Linux
 
 Use a Python 3.15 interpreter for these commands. A source checkout keeps its state in its local `.state/` folder.
 
-<p align="center">
-  <img src="docs/assets/cli-check.png" alt="Output of python -m chorastra check showing paid plan quotas, a local Ollama model, and system health at zero tokens (example data)." width="82%">
-</p>
-<p align="center"><em><code>python -m chorastra check</code> — providers, quotas, local models and system health at zero tokens (example data).</em></p>
+**Windows installer.** `python packaging/windows/build.py` creates a folder that runs on computers without Python, and
+[Inno Setup](https://jrsoftware.org/isinfo.php) turns it into an installer with `packaging/windows/chorastra.iss`. It
+needs no administrator rights. The
+[Windows installer workflow](https://github.com/Tralser/chorastra/actions/workflows/windows-installer.yml) builds one,
+installs it, tests it, and keeps it as a downloadable artifact.
+
+### See it
 
 <p align="center">
-  <img src="docs/assets/app.png" alt="Chorastra desktop app in English showing the planetary orrery, side-by-side Council answers from Claude and Codex, example quota gauges, and usage metrics (example data)." width="100%">
+  <img src="docs/assets/app.png" alt="Chorastra desktop app in English showing the chat as a musical score, side-by-side Council answers from Claude, Gemini and Codex, and quotas as waning moons (example data)." width="100%">
 </p>
-<p align="center"><em>The Chorastra app — project chats, planetary orrery, side-by-side Council answers, quota readings and usage metrics (example data).</em></p>
+<p align="center"><em>Council: three models answer the same question on their own, and you pick the best. The score above shows who has spoken in the chat.</em></p>
+
+<p align="center">
+  <img src="docs/assets/app-today.png" alt="The Today page: six projects drawn as constellations, four things waiting for the user with one button each, a message that goes out later, and a score with the models that answered on each of the last two weeks (example data)." width="100%">
+</p>
+<p align="center"><em>Today: every project in one sky, what waits for you, and who has answered in the last two weeks.</em></p>
+
+<p align="center">
+  <img src="docs/assets/app-duel.png" alt="A duel between Claude, Gemini and a local Qwen model: one card per agent with tests, files, lines, tokens and time, and the suggested result highlighted, in the Daylight look (example data)." width="100%">
+</p>
+<p align="center"><em>Duel: three agents make the same change in separate copies, and your tests compare them.</em></p>
+
+<p align="center">
+  <img src="docs/assets/app-quotas.png" alt="A new chat with advice about which plan runs out early and which would expire unused, next to the Quotas panel with a pace mark on every bar (example data)." width="100%">
+</p>
+<p align="center"><em>Quota pace: which plan runs out early, and which one would expire unused.</em></p>
+
+<p align="center">
+  <img src="docs/assets/cli-console.png" alt="The interactive Chorastra console: the orbit banner with local and paid models, a question answered by a local Qwen model, and the input box with the current mode (example data)." width="82%">
+</p>
+<p align="center"><em><code>python -m chorastra</code>: the interactive console, here with an answer from a local model.</em></p>
+
+<p align="center">
+  <img src="docs/assets/cli-check.png" alt="Output of python -m chorastra check showing paid plan quotas, a local model, and system health at zero tokens (example data)." width="82%">
+</p>
+<p align="center"><em><code>python -m chorastra check</code>: plans, local models and system health at zero tokens.</em></p>
+
+<p align="center"><em>All screenshots use example data.</em></p>
 
 ### Path A — Free and local in 3 minutes (Ollama)
 
@@ -225,12 +267,6 @@ You can also add detected local models under **Settings → Models**, or edit `l
 2. Run `chorastra setup` or `chorastra check` (0 tokens) to verify what Chorastra sees.
    You can preview token overhead before sending with `chorastra ask "Explain Git worktrees" -p codex --estimate`.
 3. Enable explicit paid use in **Settings → Models** or set `"allow_commercial": true` in the state directory's `config.json`.
-4. *Optional, for Claude:* after installing Chorastra, add it as Claude Code's status line so your Claude quota is
-   read automatically at zero tokens. In `~/.claude/settings.json`:
-
-   ```json
-   "statusLine": { "type": "command", "command": "chorastra statusline claude" }
-   ```
 
 Illustrative examples once paid use is enabled (run `agent` inside your own project folder, not inside Chorastra's repo):
 
@@ -245,6 +281,8 @@ python -m chorastra agent /path/to/your-project "Add a parser test" -p agy --mod
 - **`python` is older than 3.15:** install Python 3.15+ and invoke it explicitly (`py -3.15 -m chorastra check` on Windows or `python3.15 -m chorastra check` on Linux).
 - **`msedge.exe` was not found:** run `python -m chorastra ui --open` to open Chorastra in your default browser.
 - **Ollama is not detected:** start it first (`ollama serve`) and rerun `chorastra local-models discover`.
+- **A paid provider shows as signed out or without a plan:** sign in with its official client. Chorastra skips it
+  meanwhile and uses it again by itself, with your project settings unchanged.
 - **A paid provider shows as limited:** its quota is used up until the reset time shown. Pick another model, or set
   a replacement order in your orchestrator chain; Chorastra never retries around a limit.
 
@@ -261,13 +299,16 @@ Existing Spanish command aliases such as `agente`, `ajustes`, and `consumo` stil
 | `chorastra setup` | Guided first-run check of clients, local models and language (0 tokens) |
 | `chorastra check` | Providers, quotas, limits and health at a glance (0 tokens) |
 | `chorastra app` | Open the desktop app |
-| `chorastra console` | Open the interactive terminal console (also opens when running `chorastra` in a terminal) |
+| `chorastra console` | Open the interactive terminal console (also opens when running `chorastra` in a terminal). `/` lists the commands, `Shift+Tab` changes mode, `@` mentions files, and `Esc` stops an answer |
 | `chorastra ask "…" -p auto` | Ask the best available model; repeat `-p` for a council |
 | `chorastra ask "…" -p codex --estimate` | Preview what a call would cost, without sending it |
 | `chorastra agent <folder> "…" -p codex --mode edit` | Run an agent in an isolated copy of a folder |
+| `chorastra duel <folder> "…" -p claude -p agy` | Give several agents the same task and compare the results |
 | `chorastra changes <task>` / `apply <task>` | Review an agent's diff, then apply it |
 | `chorastra undo` | Revert the last change an agent applied |
 | `chorastra list` / `show <task>` | Recent tasks, and one task in detail |
+| `chorastra today` | What waits for you in every project (0 tokens) |
+| `chorastra backup` / `backup now` / `backup restore <copy>` | List, make or restore safety copies of your chats and projects |
 | `chorastra usage` | Real token usage by model and mode (0 tokens) |
 | `chorastra settings language en\|es` | Switch the interface language |
 
@@ -275,7 +316,7 @@ Existing Spanish command aliases such as `agente`, `ajustes`, and `consumo` stil
 
 | Provider | Official client | Cost | Agent mode | Quota reading |
 |---|---|---|:---:|---|
-| Claude | Claude Code (`claude`) | Your plan | Yes | Reply events, Claude Code status line, or manual entry |
+| Claude | Claude Code (`claude`) | Your plan | Yes | Automatic |
 | Codex | Codex CLI (`codex`) | Your plan | Yes | Automatic |
 | Gemini | Antigravity CLI (`agy`) | Your plan | Yes | Automatic |
 | Agy Claude | Antigravity CLI (`agy -p agy-claude`) | Your plan | No | Automatic (Antigravity's separate Claude/GPT quota) |
@@ -371,7 +412,7 @@ exclude provider overhead.
 ## Remember model choices
 
 The composer remembers your choices per project and mode. Chat and Agent remember one provider and its
-selected model when a model picker is available. Council remembers the providers that answer in parallel,
+selected model when a model picker is available, and a duel remembers its two or three agents. Council remembers the providers that answer in parallel,
 Audit remembers the solver and reviewer with their selected models, and Plan remembers the ordered
 orchestration chain. Council and Plan use each provider's configured model for that mode.
 
@@ -406,10 +447,11 @@ Use `-p fake-a` to try the flow without a real provider. Repeat `--var FIELD=VAL
 | Project memory, quotas, usage metrics, diff review and project export/import | Working, early testing |
 | Automatic tests after an agent, undo of applied changes, commit from the app | Working, early testing |
 | Context breakdown before sending and `@` mentions | Working, early testing |
-| Automatic Claude quota through Claude Code's status line | Working, early testing |
+| Live quota for Claude, Codex and Antigravity | Working, early testing |
+| Duels between agents, quota pace and messages sent later | Working, early testing |
 | English and Spanish interface | Complete |
 | Guided first run and local models (Ollama, LM Studio, llama.cpp) | Working, early testing |
-| Standalone installer | Next |
+| Windows installer | Builds and passes its tests on every change; not signed or published as a release yet |
 | Migration to Rust or another compiled language | Planned (not started yet) |
 | Linux | Unit tests pass in CI; web UI via `chorastra ui` and app window/launcher via `chorastra app` (Edge/Chrome/Chromium/Brave) |
 | macOS | Browser discovery and `.command` launcher supported; not manually tested on macOS hardware yet |

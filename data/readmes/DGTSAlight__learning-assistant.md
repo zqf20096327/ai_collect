@@ -98,15 +98,30 @@ preview alongside them.
 
 ![Codex desktop test with two open-response questions next to an HTML explainer preview](docs/images/codex-learning-session.png)
 
+### Course review
+
+Tell the assistant whether to follow your material in order, rebuild the lesson around the
+target, or choose for you. When the choice matters, it will ask before reorganizing. The
+opening survey samples different skills first. Retries and variants wait until it ends.
+Ask for the remaining gaps or the full scope table. A correct guess and an independently
+verified skill are recorded separately. Course progress lives in the course's `STATUS.md`
+when notes are enabled. Read-only sessions can use a portable summary instead.
+
 ### Question cards, inside the chat
 
 When the host supports interactive cards, the skill can show single choice, multiple select,
 fill-in-the-blank, several blanks in one question, or several related questions together.
 
-In a multiple-question choice card, choosing an option reveals an optional reason field. The
-card checks the choice locally. Confirm once to send your answers, reasons, and any question
-comment together. You can also send a comment separately for one question or the whole set.
-Open responses are reviewed after submission. Two controls let you change the difficulty.
+Quiz cards appear in the reply. Choosing an option reveals an optional reason field and
+switching choices preserves separate drafts. Confirm once to send your answers, reasons, and
+any comment together. Every card lets you send a comment separately. For a set, you can
+address one question or the whole set.
+Open responses are reviewed after submission. Choose “Not sure” to withdraw that answer and submit the uncertainty without grading.
+Answer again to exit that state. Click a selected single option again to deselect it.
+You can mix formats or ask
+to withhold feedback. Say “only this set” or “for this course” to control how long changes
+last. The default card generator uses Node.js. Static examples and numbered chat questions
+remain available without it. Two controls let you change the difficulty.
 
 - Make it much easier
 - Make it much harder
@@ -121,6 +136,12 @@ send, it offers a copied or selectable message you can paste into chat.
 When a diagram helps you follow a process, compare cases, or see how ideas fit together, the
 skill can put the figure and explanation on one HTML page. The chat keeps the main conclusion,
 and the page stays available for later review.
+
+If a passage still makes no sense, point to the first unclear step. With permission and a
+compatible host, a separate lightweight reader can try the passage without chat history.
+The assistant can change the reading prompt or offer short alternative explanations.
+Say “stop independent reading checks” to turn it off. Without independent review, the author
+can self-check. Neither method proves that a learner has mastered a topic.
 
 ### Two kinds of notes
 
@@ -254,10 +275,10 @@ learning-assistant/
 │   ├── gates.md                      optional hard checks
 │   ├── domains/                      optional subject-specific guidance
 │   └── artifacts/                    what a session produces:
-│                                     presentation, technical figures, notes and review pages
+│                                     presentation, independent reading, figures and notes
 ├── assets/                           worked examples: question cards, a review page, a waveform
 ├── docs/images/                      screenshots used in this README
-├── scripts/                          a runnable waveform script and an optional gate check
+├── scripts/                          card renderer, preferences, waveform example and gates
 └── evals/                            25 trigger cases, 50 queries, Chinese and English
 ```
 

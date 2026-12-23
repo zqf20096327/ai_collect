@@ -77,6 +77,9 @@ RepoWiki respects `.gitignore` and `.repowikiignore` during scans. It also skips
 - **Circular import view**: `repowiki cycles` reports every strongly connected group of files plus one real closed import path per group. The sidebar's Import Cycles page serves the same report through `GET /api/project/{id}/cycles`, links each member and witness path into the file viewer, and filters groups locally. It reads the resolved static import graph only, not every possible loop or runtime import.
 - **Offline symbol search**: `repowiki symbols` finds Python classes, functions and class methods by a case-insensitive name substring, with signatures and exact source line ranges. Filter by kind or cap the result count; JSON includes the total and whether it was truncated. No LLM calls.
 - **Relative import check**: `repowiki relative-imports` finds explicit Python relative imports whose local module target is missing, with source lines and CI exit codes. It accepts empty modules and namespace packages without executing the repository. The web Relative Imports page reads `GET /api/project/{id}/relative-imports` for the same report, links each unresolved import to its source line and filters by file, module, target, reason or line.
+- **Class inheritance**: `repowiki inheritance` lists Python classes with the scanned classes they inherit from, resolving same-file bases, explicit imports that stay inside the scanned tree, and module-qualified bases. Other bases stay listed as unresolved. The web Class Inheritance page shows the same table with links to each class.
+- **Module coupling**: `repowiki coupling` reports each module's afferent coupling (distinct other modules importing it), efferent coupling (distinct other modules it imports) and instability Ce / (Ca + Ce) from the resolved import graph, using the same module grouping as the Mermaid module diagram. `GET /api/project/{id}/coupling` serves the same report.
+- **Function complexity**: `repowiki complexity` ranks Python functions and methods by cyclomatic complexity, starting at one and adding branches, loops, exception handlers, boolean decisions, comprehension filters and non-default match cases. Nested functions get their own entries instead of inflating the parent. `--min-complexity` and `--limit` focus the terminal report; JSON includes signatures and exact line ranges. The web Function Complexity page calls `GET /api/project/{id}/complexity`, links every function into the viewer and filters locally by name, path, signature and threshold. It is a review guide, not a maintainability score.
 - **Knowledge cards**: a cards page distills every module to one card: purpose, file count, the symbols and concepts it exposes, its internal links, the entry file to open first, and, when the repo has usable git history, the files with the most commits. It is the fastest way to pick a starting point before reading anything longer.
 - **Incremental re-runs**: the output directory keeps a `.repowiki-state.json` mapping each page to the inputs that generated it, so re-scanning only regenerates pages whose source changed and deletes pages of removed modules. JSON and HTML exports skip the write entirely when nothing changed. Pass `--full` to force a full rebuild. Unchanged pages also skip the LLM call itself: analysis results sit in a content-keyed SQLite cache (`~/.repowiki/cache.db`), so a re-scan after a small edit costs no API calls for untouched modules. To auto-refresh on commit, trigger a scan from `.git/hooks/post-commit` (`repowiki scan . --site -o docs/wiki &`) or from CI on push — the caches make that cheap, so no watcher daemon is needed.
 - **Review order for a diff** — `repowiki diff . main...HEAD` ranks a change's files by real importance (repo-wide PageRank plus each file's blast radius: how many files import it), so a reviewer starts where the change actually matters. Deleted files sort last but stay listed; `--format json` hands the same review order to an agent.
@@ -113,6 +116,9 @@ repowiki unused-imports . --format json # imported names with no static name loa
 repowiki unused-imports . --check       # CI exit code for unused imports
 repowiki check-exports . --format json # literal __all__ names missing from their module
 repowiki check-exports . --check       # CI exit code for undefined exports
+repowiki inheritance . --format json   # Python classes and their scanned base classes
+repowiki coupling . --format json      # module afferent/efferent coupling and instability
+repowiki complexity . --min-complexity 5 --format json # Python functions ranked by decision points
 repowiki scan . --site             # markdown export plus a GitHub Pages-ready loader
 ```
 
@@ -291,6 +297,34 @@ repowiki check-exports . --check
 ```
 
 `check-exports` parses Python modules with the standard AST and checks literal `__all__` assignments written as lists, tuples, sets or string concatenations. A name counts as defined when the module binds it at module scope: functions, classes, assignments, annotated assignments, names assigned inside module-level `if`/`for`/`with`/`try` blocks, and imports (including re-exports). Non-literal `__all__` expressions are skipped and counted in `dynamic_all_skipped`. JSON contains `root`, `violations` entries with `path`, `name` and `line`, `counts` and `parse_errors`. With `--check`, any violation exits `1`; partial coverage or parse errors with no violations exits `2`. The same report is available from `GET /api/project/{id}/exports`. Runtime star imports and dynamic `getattr` stay outside the static model.
+
+### See the class hierarchy
+
+```bash
+repowiki inheritance . --format json
+```
+
+`inheritance` parses Python files with the standard AST and lists every class with its base expressions. A base resolves to another scanned class when it names a class in the same file, comes from an explicit import that resolves inside the scanned tree, or uses a module-qualified name whose module resolves inside the tree. Third-party, dynamic and unimported bases stay in `unresolved_bases` and are counted, never guessed. JSON contains `root`, a `classes` array (`path`, `name`, `qualified_name`, `line`, `bases`, `resolved_bases`, `unresolved_bases`), `counts` (`python_files`, `classes`, `resolved_bases`, `unresolved_bases`, `parse_errors`) and `parse_errors`. The web Class Inheritance page serves the same report with a local filter and links to the class definitions.
+
+
+### Measure module coupling
+
+```bash
+repowiki coupling .
+repowiki coupling . --format json
+```
+
+`coupling` groups scanned files into the same modules the Mermaid module diagram uses: paths under `src`, `lib`, `pkg`, `internal` or `app` map to their child directory, other paths to their first directory, and top-level files to `root`. `afferent` (Ca) counts distinct other modules importing the module, `efferent` (Ce) counts distinct other modules it imports, and `instability` is Ce / (Ca + Ce), or 0 when the module has no cross-module edges. Many file-level imports between two modules still count as one dependency. JSON contains `root`, `counts` (`modules`, `files`, `inter_module_edges`) and `modules` entries with `module`, `files`, `afferent`, `efferent` and `instability`, sorted most unstable first, then by afferent coupling and name. `GET /api/project/{id}/coupling` serves the same report. It reads the resolved static import graph only.
+
+
+### Rank functions by decision points
+
+```bash
+repowiki complexity . --min-complexity 5 --limit 20 --format json
+```
+
+`complexity` parses Python files with the standard AST and reports top-level functions, class methods and nested functions. Scores start at one and add `if` and `elif` branches, loops, exception handlers, extra boolean operands, conditional expressions, comprehension filters and non-default or guarded match cases. Nested function bodies never count toward their parent. JSON contains exact line ranges, signatures, kind and async markers, sorted by descending complexity and then path and name. `--min-complexity` filters entries and `--limit` caps the report; counts distinguish all discovered functions from matching and reported rows. The web Function Complexity page reads `GET /api/project/{id}/complexity`, links each entry to its source and offers local text and threshold filters. Parse failures and partial scans stay visible. These decision-point counts are review guides, not maintainability scores or runtime coverage claims.
+
 
 ### Find tests affected by a change
 

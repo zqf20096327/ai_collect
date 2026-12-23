@@ -28,7 +28,8 @@ Computer Graphics Lab, POSTECH
 </p>
 
 ![](./images/teaser.png)   
-   
+
+<!--
 Most video editing systems still lack explicit layered video representations, limiting realistic compositing, object reuse, and consistent manipulation.
 This limitation is particularly evident in video object insertion and video layer decomposition, where existing methods lack direct supervision for foreground layers that capture both objects and their associated visual effects.
 We introduce **🔥TriLayer🔥**, a triplet video dataset containing aligned composite--background--foreground videos, where the foreground layers include both object appearance and associated visual effects. 
@@ -36,14 +37,16 @@ With aligned triplet supervision, **TriLayer** enables explicit supervised learn
 Building on this dataset, we propose **🔥DBL-Diffusion🔥**, a dual-branch diffusion framework that jointly models scene-level RGB content and RGBA foreground layers through cross-branch interaction during denoising.
 We instantiate the framework in two tasks: **⭐DBL-Insert⭐** for layered object insertion, which generates explicit RGBA layers for realistic compositing and flexible post-editing, and **⭐DBL-Decompose⭐** for video layer decomposition, which recovers foreground and background layers using triplet supervision. 
 Experiments demonstrate that explicit layer modeling substantially improves both insertion fidelity and decomposition quality.
+-->
 
 **🤗We will publicly release the code, dataset, and pretrained models soon ([issue #1](https://github.com/KyujinHan/DBL-Diffusion/issues/1)).🤗**  
 
-# News
-**[2026. 12. 18.] - DBL-Diffusion has been accepted to [ICLR 2027](https://openreview.net/forum?id=fDWkoNKQ9E&noteId=zwwPfhSXmg)! 🎉🎉**  
-**[2026. 09. 28.] - Release the recent version of [paper](https://arxiv.org/abs/2607.25802) on arXiv! Check out our improved results and more examples!😎😎**  
-**[2026. 09. 27.] - Release the [project-page](https://kyujinhan.github.io/dual-branch-layered-diffusion/) and teaser video! Explore controllable video editing with explicit RGB and RGBA layers🔥🔥**  
-~~[2026. 07. 26.] - Release the [paper](https://arxiv.org/abs/2607.25802v2) on arXiv!~~
+## 📢 News
+- **2026.12.24** 🔥 **TriLayer Dataset** is now available! Download it on [TriLayer-RGBA](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA).
+- **2026.12.23** 🔥 **Video Layer Decomposition Benchmark** is now available! Check out [VLD-Benchmark](https://huggingface.co/datasets/kyujinpy/VLD-Benchmark).
+- **2026.12.18** 🎉 **DBL-Diffusion** has been accepted to [ICLR 2027](https://openreview.net/forum?id=fDWkoNKQ9E&noteId=zwwPfhSXmg)!
+- **2026.09.27** 🚀 We have released our [project page](https://kyujinhan.github.io/dual-branch-layered-diffusion/) and teaser video! Explore controllable video editing with explicit RGB and RGBA layers.
+- ~~[2026. 07. 26.] - Release the [paper](https://arxiv.org/abs/2607.25802v2) on arXiv!~~
 
 # Table of Contents📖
 1. [TriLayer Datasets📚](https://github.com/KyujinHan/DBL-Diffusion#trilayer-dataset)
@@ -59,18 +62,43 @@ Experiments demonstrate that explicit layer modeling substantially improves both
 |:--:| 
 | *🔥TriLayer🔥 provides aligned composite, background, and foreground videos for each sample.* |
 
-The composite video contains the original scene with the object present. The foreground video and its alpha matte capture both opaque object regions and semi-transparent effects such as shadows and reflections. The background video contains neither the object nor its associated effects, serving as a clean reference for decomposition and as the input for layered object insertion. Although each sample contains three aligned videos, these are not independent layers; the composite is physically formed by alpha-compositing the foreground layer onto the background. The dataset contains **3,908 video triplets** spanning diverse objects, motions, environments, and lighting conditions.
+- The composite video contains the original scene with the object present.   
+- The foreground video and its alpha matte capture both opaque object regions and semi-transparent effects such as shadows and reflections.   
+- The background video contains neither the object nor its associated effects, serving as a clean reference for decomposition and as the input for layered object insertion.   
+  
+Although each sample contains three aligned videos, these are not independent layers; the composite is physically formed by alpha-compositing the foreground layer onto the background.   
+The dataset contains **3,908 video triplets** spanning diverse objects, motions, environments, and lighting conditions.
 
+```bash
+# Key File Description
+
+TriLayer-RGBA/
+├── transparency_pexels_final_alpha_quality_final.xlsx # Video Object Insertion Caption
+├── trilayer_inpainting_caption_final.xlsx # Video Inpainting Caption
+├── gt_video/ # Composite ground-truth
+│   └── {video_name}.mp4
+├── sam_mask_video/ # Object SAM binary mask
+│   └── Mask_{video_name}.mp4
+├── matanyone_mask_video/ # Object alpha matte
+│   ├── {video_name}_fgr.mp4
+│   └── {video_name}_pha.mp4
+├── bg_agbi_video/ # Refined BG ground-truth
+│   └── {video_name}_BG.mp4
+├── ROSE_bg_video/ # Naive BG videos
+│   └── ROSE_{video_name}.mp4
+├── gen_omnimatte_rgba_fg_video/
+│   └── {video_name}.mp4/
+│       ├── bg.mp4
+│       ├── fg00_alpha.mp4 # FG alpha matte w/ visual effect
+│       └── dt_fg00_rgb.mp4 # FG RGB w/ visual effect
 ```
-# TriLayer file structure (recommendation)
-(TODO)
-```
+> `{video_name}` denotes the video filename without the .mp4 extension, and the corresponding video names can be found in the Excel file.
 
 | Dataset | **Link🤗** | Number of videos | Frames | Resolution | Public |
 | --- | --- | --- | --- | --- | --- |
-| **TriLayer** | **[kyujinpy/TriLayer-RGBA🤗](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA)** | 3,908 | 81 | 480 x 832 | ❌(TODO) |
-| **VLD-Benchmark** | **[kyujinpy/VLD-Benchmark🤗](https://huggingface.co/datasets/kyujinpy/VLD-Benchmark)** | 50 | 81 | 480 x 832 | ❌(TODO) |
-> VLD-Benchmark: Independent video layer decomposition benchamark
+| **TriLayer** | **[kyujinpy/TriLayer-RGBA🤗](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA)** | 3,908 | 81 | 480 x 832 | ✅ |
+| **VLD-Benchmark** | **[kyujinpy/VLD-Benchmark🤗](https://huggingface.co/datasets/kyujinpy/VLD-Benchmark)** | 50 | 81 | 480 x 832 | ✅ |
+> VLD-Benchmark: Independent video layer decomposition benchmark
 
 ## Background refinement
 | ![](./images/agbi.jpg) | 
@@ -82,13 +110,20 @@ Existing video object removal methods can remove the target object and their vis
 To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)✨** for refining residual artifacts in object-removed backgrounds with appearance guidance from the source video.
 
 ```python
-(To be continue...)
+cd ./AGBI
+
+python agbi_refined.py
 ```  
+For more implementation details, please refer to the code [AGBI_README.md](https://github.com/KyujinHan/DBL-Diffusion/tree/master/AGBI)🤗.  
 > ✨Code reference: [Training-free video editing](https://github.com/KyujinHan/Awesome-Training-Free-WAN2.1-Editing). 
 
 # Conda🤖
-```python
-(To be continue...)
+```bash
+conda env create -f dbl_diffusion_environment.yml
+conda activate dbl-diffusion
+
+cd ./diffusers
+pip install -e .
 ```
   
 # Inference🌊
@@ -99,6 +134,7 @@ To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)�
 
 | Model | **Link🤗** | Frames | Resolution | CFG | Public |
 | --- | --- | --- | --- | --- | --- |
+| **RGBA VAE(WAN-Alpha)** | **[kyujinpy/WAN-Alpha-v1.0🤗](https://huggingface.co/kyujinpy/WAN-Alpha-v1.0)** | - | - | - | ✅ (unofficial) |
 | **DBL-Insert** | **[kyujinpy/DBL-Insert🤗](https://huggingface.co/kyujinpy/DBL-Insert)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
 | **DBL-Decompose** | **[kyujinpy/DBL-Decompose🤗](https://huggingface.co/kyujinpy/DBL-Decompose)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
 > ⚠️Inference time (`one A100 80GB`): about 60 min per video.
@@ -116,6 +152,11 @@ To this end, we propose the **✨Appearance-Guided Background Inpainting (AGBI)�
 # Training🤗
 First, you need to prepare [TriLayer](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA) dataset and ensure that its directory structure matches the format above.  
 Our training scripts are configured for `four NVIDIA A100 80GB GPUs`.  
+
+> [!WARNING]
+> Compatibility between the newly updated **TriLayer dataset** on HuggingFace
+> and our training code has not yet been tested.
+> Please verify the dataset structure before training.
 
 ## DBL-Insert⭐
 ```python
@@ -137,7 +178,7 @@ Our training scripts are configured for `four NVIDIA A100 80GB GPUs`.
 # TO-DO list
 - [x] Release demo video
 - [ ] Release inference code and weights
-- [ ] Release dataset and benchmark
+- [x] Release dataset and benchmark
 - [ ] Release training code
 - [ ] Release ComfyUI
 

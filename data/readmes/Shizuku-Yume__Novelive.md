@@ -64,6 +64,7 @@ Before upgrading, back up your project folders. Novelive doesn't migrate project
 - **Ready out of the box**: Requires no API keys or configuration. Double-click a file or import it in-app with an isolated local copy.
 - **Expressive visual stage**: Renders layered backgrounds, transparent character sprites, CGs, foregrounds, camera movement, particles, and visual filters.
 - **Rich text presentation**: Distinguishes dialogue, inner monologue, narration, and captions, with custom text styles, ruby annotations, pauses, and adjustable pacing.
+- **Enter the story**: In your own projects or installed packages, play as a character from the book or one you create, start from any scene, and change what happens next. Requires a language model.
 - **Comfortable reading and saves**: Includes autoplay, skip-read, backlog jump-back, hide UI, font size and speed controls, quick saves, manual saves, cross-chapter rollback, and chapter replay. When you update a package, saves that still match a line carry over. Unmatched saves are kept separately and can't be loaded in the new version.
 
 ### Novelive Agent Adaptation
@@ -165,15 +166,7 @@ pnpm --filter @novelive/desktop run package:macos
 ## Documentation
 
 - [Changelog](./CHANGELOG.md) (new entries: English first, then Simplified Chinese)
-- [Product Overview](./docs/product.md) (Chinese)
-- [UX & Flows](./docs/ux.md) (Chinese)
-- [Creation Pipeline](./docs/creation-pipeline.md) (Chinese)
-- [Visual Pipeline](./docs/visuals.md) (Chinese)
-- [Work Format & Projects](./docs/work-format.md) (Chinese)
-- [Story Bible & Glossary](./docs/bible.md) (Chinese)
-- [Player](./docs/player.md) (Chinese)
-- [Architecture](./docs/architecture.md) (Chinese)
-- [Agent Runtime](./docs/agent-runtime.md) (Chinese)
+- [Work Format](./docs/work-format.md) (Chinese): the `.novelive` package and script language
 
 ## License
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="dashboard/favicon.svg" alt="Aeris logo" width="96">
+<img src="docs/poster.jpg" alt="Aeris: see movement through Wi-Fi signals. A person walks between a router and an ESP32." width="100%">
 
 # Aeris
 
@@ -16,22 +16,20 @@ An ESP32 reads how a 2.4 GHz signal changes as a person moves, and a neural netw
 ![Hardware](https://img.shields.io/badge/hardware-ESP32-333333)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 
-<img src="docs/screenshots/landing.jpg" alt="Aeris landing page" width="860">
-
 </div>
 
 ## Overview
 
 Cameras and wearables are the usual ways to recognize movement. Cameras record images, and wearables have to be worn. Aeris asks a narrower question: **can ordinary Wi-Fi tell broad movements apart?**
 
-Wi-Fi reaches a receiver along many paths. A moving body changes those paths, and the change shows up in **Channel State Information (CSI)**, the per-subcarrier description of the radio channel. Aeris captures CSI with an ESP32 and classifies 3-second windows as **Quiet, Walking, Clapping, Squatting or Jumping**.
+Wi-Fi reaches a receiver along many paths. A moving body changes those paths, and the change shows up in **Channel State Information (CSI)**, the per-subcarrier description of the radio channel. Aeris captures CSI with an ESP32 and classifies windows of about 6 seconds as **Quiet, Walking, Clapping, Squatting or Jumping**.
 
 It is a university project for Artificial Neural Networks and Deep Learning, and a small research prototype. It is not a safety, security or medical system.
 
 <table>
 <tr>
+<td width="50%"><img src="docs/screenshots/landing.jpg" alt="Landing page"></td>
 <td width="50%"><img src="docs/screenshots/simulation.jpg" alt="Simulation page"></td>
-<td width="50%"><img src="docs/screenshots/closing.jpg" alt="The five movements"></td>
 </tr>
 </table>
 
@@ -42,6 +40,15 @@ It is a university project for Artificial Neural Networks and Deep Learning, and
 <td width="33%"><img src="docs/screenshots/mobile-simulation.jpg" alt="Mobile simulation"></td>
 </tr>
 </table>
+
+## At a glance
+
+| Question | Answer |
+| --- | --- |
+| What goes in? | Wi-Fi signal measurements from an ESP32 (no images, no audio) |
+| What comes out? | One of five movements, with a score for each |
+| What does the model? | A small 1D convolutional neural network in PyTorch |
+| How good is it? | 54% on a new recording session, one person, one room (chance is 20%) |
 
 ## What you can do
 
@@ -74,88 +81,77 @@ It is a university project for Artificial Neural Networks and Deep Learning, and
 flowchart LR
   R[2.4 GHz router] <--> E[ESP32<br>CSI capture]
   E -->|USB serial| H[Python host]
-  H --> P[53 subcarriers<br>Hampel filter<br>3 s windows]
+  H --> P[52 subcarriers<br>Hampel filter<br>6 s windows]
   P --> N[1D-CNN]
   N --> D[Browser dashboard]
 ```
 
 1. **Capture.** The ESP32 exchanges packets with the router and reports 64 CSI amplitudes, about 100 times a second.
-2. **Calibrate.** A short quiet-room recording sets the noise floor for that room.
-3. **Clean.** The host keeps 53 useful subcarriers, removes spikes with a Hampel filter and normalizes the signal.
-4. **Window.** The stream is cut into 3-second windows (300 readings) with 50% overlap.
+2. **Calibrate.** A short quiet-room recording sets the scale for the live view.
+3. **Clean.** The host keeps the 52 subcarriers that carry signal, removes spikes with a Hampel filter and normalizes the signal.
+4. **Window.** The stream is read as windows of about 6 seconds, with a new estimate twice a second.
 5. **Classify.** The CNN scores each window against the five labels.
 
 ## The model
 
 | | |
 | --- | --- |
-| **Input** | 3-second window, 53 channels |
+| **Input** | About 6 seconds of 52 subcarriers, sampled at 33 Hz (192 steps) |
+| **Normalisation** | Per window, so no room calibration is needed for prediction |
 | **Network** | Two Conv1D blocks (64 and 128 filters), global average pooling, classifier head |
-| **Size** | 59,141 trainable parameters |
-| **Training** | 50 epochs, AdamW, weighted cross-entropy, data augmentation |
-| **Output** | Five classes |
+| **Size** | 58,821 trainable parameters |
+| **Training** | 12 epochs, AdamW, one-cycle schedule, shift and gain augmentation |
+| **Weights** | [`host/pretrained/aeris_v2.pt`](host/pretrained/aeris_v2.pt), used by default |
 
-The code also contains a NumPy MLP written from scratch (with its own backpropagation and gradient check), a CNN-LSTM and a transformer.
+## Dataset
+
+31 recordings (about 26 minutes) made by the team lead with one ESP32 and router, in one room.
+
+| Movement | Quiet | Walking | Clapping | Squatting | Jumping |
+| --- | --- | --- | --- | --- | --- |
+| Recordings | 7 | 6 | 8 | 5 | 5 |
+
+The recordings are private and are not part of this repository.
 
 ## Results
 
-The deployed model was evaluated on whole recordings it never trained on.
+Two tests, both on recordings the model did not train on:
 
-| Split | Takes | Windows |
-| --- | --- | --- |
-| Training | 19 | 631 (augmented to 1,893) |
-| Validation | 6 | 232 |
-| Held-out test | 6 | 112 |
+- **Mixed sessions:** 5-fold cross-validation over whole recordings.
+- **New session:** train on one recording session, test on the other. This is closer to real use.
 
-| Held-out metric | Value |
-| --- | --- |
-| Window accuracy | **60.7%** |
-| Macro-F1 | **60.5%** |
+### Model comparison
 
-Uniform random guessing would average about 20%.
+| Network | Parameters | Mixed: accuracy | Mixed: macro-F1 | New session: accuracy | New session: macro-F1 |
+| --- | --- | --- | --- | --- | --- |
+| **1D-CNN (deployed)** | 58,821 | **70.3%** | **69.7%** | **53.8%** | **49.2%** |
+| MLP written from scratch in NumPy | 8,965 | 63.2% | 62.6% | 42.8% | 43.5% |
+| Transformer | 82,949 | 62.6% | 61.6% | 43.5% | 41.5% |
+| CNN-LSTM | 79,525 | 45.0% | 42.4% | 37.7% | 35.4% |
 
-**Read these numbers with care**
+The MLP uses two hand-made features per subcarrier; the others read the signal directly. Chance is about 20%.
 
-- The data is 31 recordings from **one person in one room**.
-- Six test recordings are very few, and overlapping windows are not independent.
-- Results may not carry over to other people, rooms, router positions or boards.
-- Confidence scores are not calibrated probabilities.
-- The deployed checkpoint was trained before the code started keeping the best validation epoch.
+### Deployed model, per movement
 
-## Experiments on a public dataset
+| Movement | Mixed: precision | Mixed: recall | New session: precision | New session: recall |
+| --- | --- | --- | --- | --- |
+| Quiet | 95% | 90% | 90% | 77% |
+| Walking | 66% | 65% | 32% | 56% |
+| Clapping | 79% | 53% | 60% | 66% |
+| Squatting | 62% | 62% | 5% | 1% |
+| Jumping | 54% | 80% | 57% | 58% |
 
-To test how far the approach can go with more data, we trained a separate CNN on the public ESP32 CSI dataset by Zhe Yu Lim and Lee-Yeng Ong ([Mendeley Data](https://doi.org/10.17632/x4x5xttvwt.1), CC BY 4.0; [our copy](https://github.com/i-anasop/dataset)): 8 people, 3 rooms, 52 subcarriers. The five classes (standing, walking, squatting, jumping jack, hand swing) were fixed before training.
+### Read these numbers with care
 
-| Test condition | Accuracy |
-| --- | --- |
-| Same people and rooms, unseen trials | 94.4% |
-| New people | 41.5% |
-| New people, after 2 trials per class from each | 88.8% |
-| New people, after 5 trials per class from each | 93.2% |
-| New room | 17.1% |
-| New room, after 2 trials per class per person | 77.1% |
-| New room, after 5 trials per class per person | 82.8% |
-| All 10 classes, same people and rooms | 88.5% |
+- One person, one room. Nothing shows the model works for anyone or anywhere else.
+- On a new session, squatting is mostly mistaken for walking.
+- Models and settings were compared on the same small dataset, so the best figures are likely a little optimistic.
+- Each network was trained once, with one random seed.
+- The deployed file is trained on all 31 recordings; the tables estimate how that method performs.
 
-Chance is 20% for five classes. **The model does not carry over to new people or rooms by itself; a short recording of the user recovers most of the accuracy.** These are single-seed results from one dataset. The preprocessing was chosen on a validation person, after an earlier variant had already been scored on the test people.
-
-This research model is **not** the one deployed on the website. Reproduce it with:
-
-```shell
-python research/train_public.py --data path/to/dataset
-```
+Reproduce with `python research/compare_models.py path/to/recordings`.
 
 ## Run it yourself
-
-### Docker, no hardware
-
-Demo mode with a synthetic signal and no trained model:
-
-```shell
-docker run --rm -p 127.0.0.1:8000:8000 ghcr.io/i-anasop/aeris:latest
-```
-
-Then open `http://localhost:8000`.
 
 ### With an ESP32
 
@@ -173,24 +169,18 @@ pip install -r host/requirements.txt
 2. Run `cd host` and `python live.py`.
 3. Open `http://localhost:8000/real` and follow the setup steps. Learn the room while nobody is in it.
 
-A fresh clone has **no recordings and no trained checkpoint**, so it shows the signal but makes no predictions until you train one.
+A fresh clone includes the trained model in `host/pretrained/`, but no recordings.
 
-### Record and train
+### Train it for your own room
 
-From `host/`:
+Accuracy depends heavily on the room and setup. From `host/`, record and train where you will use it:
 
 ```shell
-python record_pilot.py --port COM5 --consent     # use your own serial port
-python -m aeris.train --data ../data --model cnn1d
+python record_pilot.py --port COM5 --consent --repeats 5
+python train_room.py --data ../data
 ```
 
-The second command is a cross-validation experiment. To train the shared checkpoint the live host loads, start `python live.py` and run this in a second PowerShell window:
-
-```powershell
-Invoke-RestMethod -Uri http://localhost:8000/api/lab/train -Method Post -ContentType 'application/json' -Body '{"epochs":50,"learning_rate":0.001}'
-```
-
-Restart the host afterwards to load it.
+It prints precision and recall on takes left out of training and replaces the live model.
 
 ### Tests
 
@@ -225,6 +215,7 @@ aeris/
 ├── dashboard/    Landing page, guide, simulation and live UI
 ├── firmware/     ESP32 firmware (PlatformIO)
 ├── host/         Server, signal processing, training and tests
+├── research/     Model comparison and shared training code
 ├── docs/         Research notes, troubleshooting, screenshots
 ├── Dockerfile    Demo container
 └── render.yaml   Render service

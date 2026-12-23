@@ -121,7 +121,7 @@ Open the **Textport** (`Dialogs → Textport and DATs`), paste this **one line**
 press Enter:
 
 ```python
-import urllib.request; exec(urllib.request.urlopen("https://github.com/Pantani/tdmcp/raw/v0.15.0/td/bootstrap.py").read().decode())
+import urllib.request; exec(urllib.request.urlopen("https://github.com/Pantani/tdmcp/raw/v0.15.2/td/bootstrap.py").read().decode())
 ```
 
 If you get `HTTP Error 404`, that version's tag is still being published. Replace the
@@ -131,6 +131,9 @@ version in the URL with the one on the
 You should see `[tdmcp] bridge running on port 9980 (/project1/tdmcp_bridge)`.
 
 </details>
+
+If either one fails with `CERTIFICATE_VERIFY_FAILED` on macOS, see
+[this fix](https://pantani.github.io/tdmcp/guide/troubleshooting#certificate-verify-failed).
 
 Either way it's safe and reversible — it adds one tidy component; remove it later
 with `from mcp import install; install.uninstall()`. Other install methods (module
@@ -188,7 +191,8 @@ Full guide: [docs/CREATIVE_RAG.md](docs/CREATIVE_RAG.md).
 The bridge runs inside your TouchDesigner process and listens on port `9980` on all
 interfaces, so run it only on a trusted network.
 
-- **Other machines:** refused unless you set `TDMCP_BRIDGE_ALLOW_LAN=1` in TouchDesigner.
+- **Other machines:** refused unless you set both `TDMCP_BRIDGE_ALLOW_LAN=1` and
+  `TDMCP_BRIDGE_TOKEN` in TouchDesigner.
   Some TouchDesigner builds don't report the caller's address, and there this check
   doesn't apply.
 - **Arbitrary Python:** those endpoints stay closed unless you set
@@ -198,9 +202,10 @@ interfaces, so run it only on a trusted network.
   parameter before you click **Install**.
 
 The two `ALLOW` settings are on when the value is `1`, `true`, `yes` or `on`, in any case.
-The package's **Install** button overwrites two of these settings for the running
-TouchDesigner process: an empty **Token** clears `TDMCP_BRIDGE_TOKEN`, and **Allow Exec**
-sets `TDMCP_BRIDGE_ALLOW_EXEC`.
+The package's **Install** button changes two of these settings for the running
+TouchDesigner process: a filled **Token** replaces `TDMCP_BRIDGE_TOKEN`, and **Allow Exec**
+sets `TDMCP_BRIDGE_ALLOW_EXEC`. An empty **Token** keeps the current token; packages up to
+v0.15.0 may clear it.
 
 Details:
 [Security](https://pantani.github.io/tdmcp/reference/architecture#security).

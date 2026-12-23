@@ -12,7 +12,9 @@
 
 The core tooling (`doctor`, `probe`, `cuda-bench layer-probe`, `sass-audit`, `stats ab`, `ledger`) works for any GPU or CPU performance workload (inference, training, diffusion, or custom kernels) to measure where time and energy actually go instead of guessing from spec sheets. It runs across NVIDIA CUDA, AMD ROCm / Vulkan (including Strix Halo UMA), Apple Silicon (Metal / MLX), and x86/ARM CPUs, stays strictly measurement-driven, and keeps failed ideas documented next to the wins.
 
-![RTX 3090 Stock llama.cpp vs rooflab v0.6.2 + Physical VRAM Ceilings](https://raw.githubusercontent.com/scientist42-lab/rooflab/main/assets/figures/01_rtx3090_speedups_v062.png)
+> **Work in progress & collaborators welcome:** `rooflab` is under active development, and I rely on help, ideas, corrections, feedback, and real-world hardware measurements or tests from others. Collaborators and PRs are very welcome, whether you want to run a probe on your own GPU/CPU, add a hardware profile, challenge a roofline, fix a bug, or work on kernels and benchmarks. See the [status & ideas thread (#5)](https://github.com/scientist42-lab/rooflab/discussions/5), open an [issue](https://github.com/scientist42-lab/rooflab/issues), or check [CONTRIBUTING.md](CONTRIBUTING.md).
+
+![RTX 3090 Stock llama.cpp vs rooflab + Measured Physical Decode Limits](https://raw.githubusercontent.com/scientist42-lab/rooflab/main/assets/figures/01_rtx3090_speedups_v063.png)
 
 ---
 
@@ -113,18 +115,18 @@ See [docs/models/README.md](docs/models/README.md) (`16 / 24 / 32 / 128 GB` mode
 
 ## Reference Benchmarks (1x RTX 3090, 300 W cap)
 
-Same native GGUFs, `Q8_0` KV cache, flash attention on, 0 swap, counterbalanced `N=6 AB/BA` (`p <= 0.0312`), 0 register spills across `sm_80/86/89/90/120`. The `Plain STREAM Roof` column is the ideal `0K`-context weight-read ceiling (`884.1 GB/s` measured P0 STREAM / active GGUF weight bytes per token); actual physical decode limits are slightly tighter once P2 memory-clock clamping (`9501` vs `9751 MHz`), read+write bandwidth (`~820 GB/s`), KV reads at `ctx > 0`, and kernel launch / flash-attention floors are included.
+Same native GGUFs, `Q8_0` KV cache, flash attention on, 0 swap, counterbalanced `N=6 AB/BA` (`p <= 0.0312`), 0 register spills across `sm_80/86/89/90/120`. The `Graph+Host Cap / P2 DRAM` column reports both updated RTX 3090 single-token decode limits measured under compute `P2` clock clamping (`9501 MHz`, `861.5 GB/s` RO-STREAM, including `2x` R+W GDN recurrent state and excluding unused inline MTP blocks): `P2 DRAM` is the `0K`-context DRAM+state ceiling, while `Graph+Host Cap` adds measured CUDA Graph launch + host sync overhead for the current graph node count (reducible with further fusion or native PCIe x16). Green `v0.7.0 dev` diamonds in the hero chart are **work in progress** (`350 W` TDP, greedy single-suite peaks currently in testing; full `N=6 AB/BA` and public release pending, not yet shipped in the `v0.6.2` tarball/Docker image).
 
-| Model (Official Weights) | Mode | Stock `llama.cpp` | `rooflab` | Gain | Plain STREAM Roof | GPU Energy (`J/tok`) |
+| Model (Official Weights) | Mode | Stock `llama.cpp` | `rooflab` (`v0.6.2`) | Gain | Graph+Host Cap / P2 DRAM | GPU Energy (`J/tok`) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| `Gemma-4-E2B` | Plain `UD-Q4_K_XL` | `228.4` | **`398.1`** | `1.74x` | `688.9` (`58%`) | `-42.9%` |
-| `LFM2.5-24B-A2B` | Plain `Q4_0` | `275.0` | **`391.7`** | `1.42x` | `602.8` (`65%`) | `-34.8%` |
-| `Gemma-4-26B-A4B` | Plain `UD-Q4_K_XL` | `158.6` | **`279.3`** | `1.76x` | `403.8` (`69%`) | `-46.0%` |
-| `Gemma-4-26B-A4B` | Lossless `MTP K=6` | `150.9` | **`384.2`** | `2.55x` | *(breaks plain roof)* | `-61.9%` |
-| `Qwen3.6-35B-A3B` | Plain / `DFlash2` | `142.5` / `168.3` | **`219.8`** / **`273.4`** | `1.54x` / `1.62x` | `355.3` (`62%`) | `-36.8%` / `-41.1%` |
-| `Inkling-2-Mini-48L` | Plain `UD-IQ4_XS` | `60.1` | **`133.6`** | `2.22x` | `234.8` (`57%`) | `-54.5%` |
-| `Qwen3.8-27B` | Plain / `MTP K=6` | `41.4` / `73.8` | **`46.3`** / **`100.5`** | `1.12x` / `1.36x` | `52.5` (`88%`) | `-11.1%` / `-26.7%` |
-| `Qwen4-35B-A3B` *(stock + CLI)* | `v0.6.2` CLI `K=1` (`350 W`) | `128.3` | **`147.1`** | `1.15x` | `332.5` (`39%` plain) | `-11.6%` |
+| `Gemma-4-E2B` | Plain `UD-Q4_K_XL` | `228.4` | **`398.1`** | `1.74x` | `475` / `675` (`84%` cap) | `-42.9%` |
+| `LFM2.5-24B-A2B` | Plain `Q4_0` | `275.0` | **`391.7`** | `1.42x` | `521` / `587` (`75%` cap) | `-34.8%` |
+| `Gemma-4-26B-A4B` | Plain `UD-Q4_K_XL` | `158.6` | **`279.3`** | `1.76x` | `365` / `393` (`77%` cap) | `-46.0%` |
+| `Gemma-4-26B-A4B` | Lossless `MTP K=6` | `150.9` | **`384.2`** | `2.55x` | *(1.05x plain cap)* | `-61.9%` |
+| `Qwen3.6-35B-A3B` | Plain / `DFlash2` | `142.5` / `168.3` | **`219.8`** / **`273.4`** | `1.54x` / `1.62x` | `275` / `329` (`80%` cap) | `-36.8%` / `-41.1%` |
+| `Inkling-2-Mini-48L` | Plain `UD-IQ4_XS` | `60.1` | **`133.6`** | `2.22x` | `199` / `229` (`67%` cap) | `-54.5%` |
+| `Qwen3.8-27B` | Plain / `MTP K=6` | `41.4` / `73.8` | **`46.3`** / **`100.5`** | `1.12x` / `1.36x` | `50.0` / `51.3` (`93%` sat.) | `-11.1%` / `-26.7%` |
+| `Qwen4-35B-A3B` *(stock + CLI)* | `v0.6.2` CLI `K=1` (`350 W`) | `128.3` | **`147.1`** | `1.15x` | `262` / `310` (`K=1` CLI) | `-11.6%` |
 
 Across 4 NVIDIA GPUs (plain `Gemma-4-26B` `UD-Q4_K_XL`): RTX 5090 `269 -> 454 tok/s`, RTX 4090 `195 -> 317 tok/s`, RTX 3090 `159 -> 279 tok/s`, NVIDIA L4 `80 -> 101 tok/s`. Full 9-model, 4-GPU, 11-GPU atlas, `vLLM` vs `llama.cpp` 3-way comparison, and `vLLM` OCR Pareto sweeps live in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
@@ -168,7 +170,7 @@ python3 -B scripts/privacy_audit.py .
 
 ## Feedback, Contributing & License
 
-- **Feedback & Feature Requests:** Feedback, corrections, real hardware measurements, and improvement ideas are always welcome. Feel free to open an [issue](https://github.com/scientist42-lab/rooflab/issues) or reach out via [@scientist42lab](https://x.com/scientist42lab) if a roofline looks off or you want support for another GPU, engine, or workload.
+- **Feedback & Feature Requests:** Feedback, corrections, real hardware measurements, and improvement ideas are always welcome. Feel free to open an [issue](https://github.com/scientist42-lab/rooflab/issues), start a [discussion](https://github.com/scientist42-lab/rooflab/discussions), or reach out via [@scientist42lab](https://x.com/scientist42lab) if a roofline looks off or you want support for another GPU, engine, or workload.
 - **Contributing & Security:** See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), or open a [Bug Report](.github/ISSUE_TEMPLATE/bug_report.yml) / [Hardware Profile Request](.github/ISSUE_TEMPLATE/hardware_profile.yml).
 - **License:** MIT License. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Support Open Compute:** [ko-fi.com/scientist42](https://ko-fi.com/scientist42).

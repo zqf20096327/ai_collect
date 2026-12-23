@@ -102,13 +102,24 @@ Otherwise download directly from [GitHub Releases](https://github.com/MikkoParkk
 | Linux ARM64 (static musl) | `nab-aarch64-unknown-linux-musl` | `nab-mcp-aarch64-unknown-linux-musl` |
 | Windows x64 | `nab-x86_64-pc-windows-msvc.exe` | `nab-mcp-x86_64-pc-windows-msvc.exe` |
 
-Example install for macOS Apple Silicon (substitute the filename for your platform):
+The Linux ARM64 (glibc) and both static musl builds have every default feature except the TLS browser-fingerprint profiles (`impersonate`), whose BoringSSL does not build there. Every other platform above has them.
+
+**Verify a download.** Releases after v0.14.0 are signed. Put your download, `checksums-sha256.txt` and `nab-attestations.jsonl` from the same release in one folder, install the [GitHub CLI](https://cli.github.com/), and run this, with `vX.Y.Z` replaced by the version you meant to install and `FILE` by your download's exact name:
 
 ```bash
-shasum -a 256 -c checksums-sha256.txt --ignore-missing
-chmod +x nab-aarch64-apple-darwin
-mv nab-aarch64-apple-darwin /usr/local/bin/nab
-xattr -d com.apple.quarantine /usr/local/bin/nab 2>/dev/null || true
+gh attestation verify checksums-sha256.txt --bundle nab-attestations.jsonl --repo MikkoParkkola/nab --signer-workflow MikkoParkkola/nab/.github/workflows/release.yml --source-ref refs/tags/vX.Y.Z
+grep ' FILE$' checksums-sha256.txt | shasum -a 256 -c -
+```
+
+Both must succeed; the second prints `FILE: OK`. Otherwise do not run the file. On Windows, run the first command, then compare `Get-FileHash -Algorithm SHA256 FILE` with your file's line in `checksums-sha256.txt`.
+
+Then install it, for example on macOS Apple Silicon (substitute the filename for your platform):
+
+```bash
+grep ' nab-aarch64-apple-darwin$' checksums-sha256.txt | shasum -a 256 -c - &&
+chmod +x nab-aarch64-apple-darwin &&
+mv nab-aarch64-apple-darwin /usr/local/bin/nab &&
+(xattr -d com.apple.quarantine /usr/local/bin/nab 2>/dev/null || true)
 ```
 
 ### From crates.io (compiles from source)
@@ -118,6 +129,8 @@ Builds nab locally — requires the Rust toolchain (1.95 or newer) and takes a f
 ```bash
 cargo install nab
 ```
+
+**Building from source in mainland China?** Cargo's default registry can be slow or blocked from there. A crates.io mirror you trust, set as a source replacement in `~/.cargo/config.toml` ([Cargo's guide](https://doc.rust-lang.org/cargo/reference/source-replacement.html)), may help. Whoever runs a mirror becomes a party you trust for the download, and we run none. We have not tried this from mainland China.
 
 ### From source
 
@@ -517,7 +530,9 @@ async fn main() -> anyhow::Result<()> {
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, code style guidelines, testing instructions, and pull request process.
+Please write issues in English; machine translation is fine.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, code style guidelines, testing instructions, and pull request process. Outside contributors are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Responsible use
 

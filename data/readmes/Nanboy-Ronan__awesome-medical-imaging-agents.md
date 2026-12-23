@@ -18,23 +18,23 @@ For research planning, start with the [20-work comparison and evidence ledger](d
 - [Start Here](#start-here)
 - [Scope](#scope)
 - [Imaging Domains](#imaging-domains)
-  - [Radiology Agents (61)](#radiology-agents-61)
-  - [Pathology Agents (Whole-Slide Imaging · Digital Pathology) (52)](#pathology-agents-whole-slide-imaging--digital-pathology-52)
-  - [Ultrasound Agents (Echocardiography · Robotic Ultrasound) (34)](#ultrasound-agents-echocardiography--robotic-ultrasound-34)
+  - [Radiology Agents (62)](#radiology-agents-62)
+  - [Pathology Agents (Whole-Slide Imaging · Digital Pathology) (53)](#pathology-agents-whole-slide-imaging--digital-pathology-53)
+  - [Ultrasound Agents (Echocardiography · Robotic Ultrasound) (37)](#ultrasound-agents-echocardiography--robotic-ultrasound-37)
   - [Endoscopy and Surgical Imaging Agents (30)](#endoscopy-and-surgical-imaging-agents-30)
   - [Ophthalmology Agents (19)](#ophthalmology-agents-19)
 - [Cross-Domain Tasks and Representations](#cross-domain-tasks-and-representations)
   - [3D CT / MRI / Volumetric Imaging Agents (50)](#3d-ct--mri--volumetric-imaging-agents-50)
-  - [Segmentation and Annotation Agents (33)](#segmentation-and-annotation-agents-33)
-  - [Report Generation Agents (26)](#report-generation-agents-26)
+  - [Segmentation and Annotation Agents (34)](#segmentation-and-annotation-agents-34)
+  - [Report Generation Agents (27)](#report-generation-agents-27)
   - [Medical Vision-Language Model (VLM) Agents (47)](#medical-vision-language-model-vlm-agents-47)
 - [Tool-Using and Multi-Agent Frameworks](#tool-using-and-multi-agent-frameworks)
   - [Clinical Reasoning Agents (81)](#clinical-reasoning-agents-81)
   - [Workflow and Simulation Agents (65)](#workflow-and-simulation-agents-65)
-  - [Agent Skills and Tool Learning (19)](#agent-skills-and-tool-learning-19)
+  - [Agent Skills and Tool Learning (20)](#agent-skills-and-tool-learning-20)
 - [Benchmarks and Evaluation](#benchmarks-and-evaluation)
   - [Benchmark Overview](#benchmark-overview)
-  - [Benchmark Papers (68)](#benchmark-papers-68)
+  - [Benchmark Papers (71)](#benchmark-papers-71)
   - [Safety, Robustness, and Fairness (48)](#safety-robustness-and-fairness-48)
 - [Toolboxes](#toolboxes)
 - [Surveys and Position Papers (29)](#surveys-and-position-papers-29)
@@ -50,8 +50,8 @@ Classify each work along four independent axes: **where it is used**, **what it 
 | Browse by | Categories | Entry points |
 |---|---|---|
 | **Application and input** | Radiology, pathology, ultrasound, endoscopy/surgery, ophthalmology; CT/MRI/PET volumes; multimodal inputs | [Imaging domains](#imaging-domains) · [3D imaging](#3d-ct--mri--volumetric-imaging-agents-50) · [Medical VLMs](#medical-vision-language-model-vlm-agents-47) |
-| **Clinical task** | Acquisition and navigation; diagnosis and reasoning; segmentation and annotation; reporting; treatment planning; workflow and simulation | [Segmentation](#segmentation-and-annotation-agents-33) · [Reporting](#report-generation-agents-26) · [Reasoning](#clinical-reasoning-agents-81) · [Workflows](#workflow-and-simulation-agents-65) |
-| **Agent mechanism** | Tool use, retrieval, multi-agent collaboration, reinforcement learning, human feedback, memory and self-improvement | [Frameworks](#tool-using-and-multi-agent-frameworks) · [Skills](#agent-skills-and-tool-learning-19) · [Mechanism index](docs/themes.md#agent-mechanisms) |
+| **Clinical task** | Acquisition and navigation; diagnosis and reasoning; segmentation and annotation; reporting; treatment planning; workflow and simulation | [Segmentation](#segmentation-and-annotation-agents-34) · [Reporting](#report-generation-agents-27) · [Reasoning](#clinical-reasoning-agents-81) · [Workflows](#workflow-and-simulation-agents-65) |
+| **Agent mechanism** | Tool use, retrieval, multi-agent collaboration, reinforcement learning, human feedback, memory and self-improvement | [Frameworks](#tool-using-and-multi-agent-frameworks) · [Skills](#agent-skills-and-tool-learning-20) · [Mechanism index](docs/themes.md#agent-mechanisms) |
 | **Evaluation and resources** | Task/process evaluation; reliability, safety, fairness and privacy; benchmarks, datasets, tools, foundation models and surveys | [Benchmarks](#benchmarks-and-evaluation) · [Trustworthiness index](docs/themes.md#trustworthiness) · [Datasets](docs/datasets.md) · [Foundation models](docs/foundation-models.md) · [Surveys](#surveys-and-position-papers-29) |
 
 The main list gives each paper a primary home; the [themes index](docs/themes.md) provides overlapping views. Section counts describe entries in that section, not disjoint totals across the taxonomy. See the [classification guide](docs/taxonomy.md) for definitions, examples, and contribution rules.
@@ -85,10 +85,11 @@ Selected systems, surveys, and benchmarks across imaging domains.
 
 Browse by clinical specialty or imaging environment. Tasks and agent mechanisms can overlap across these domains.
 
-### Radiology Agents (61)
+### Radiology Agents (62)
 
 Agents for chest X-ray, CT, MRI, DICOM workflows, radiotherapy planning, and radiology decision support.
 
+- [Anatomy in the Loop: Prior-Guided Multi-Agent Vision-Language Reasoning for Complex Pancreas and Incidental Cyst Assessment on MRI](https://arxiv.org/abs/2612.26279) - PanAgent plans cyst and duct measurements on abdominal MRI, checks the resulting segmentations, and can replan before drafting a report with image evidence and guideline citations (arXiv, 2026).
 - [RadOncGym: An Agent-Based Framework for Radiotherapy Dose-Mimicking Optimization](https://arxiv.org/abs/2611.33821) - An LLM agent iteratively tunes 12 planning-objective weights for dose-mimicking optimization, using a surrogate verifier for fast feedback and deciding when to spend a limited budget of full planning solves; evaluated on 600 patient-prediction contexts from 60 OpenKBP head-and-neck patients against non-agent weight-tuning methods under the same solve budget (WACV 2027 accepted; preprint 2026; [Code](https://github.com/miaot-usc/RadOncGym)).
 - [LesionAgent: Training-Free Agentic Tumor Tracking and Response Assessment in Longitudinal CT](https://arxiv.org/abs/2611.27876) - Orchestrates frozen 3D imaging tools, maintains a cross-visit lesion registry, verifies tool outputs, and delegates measurements and response rules to a deterministic guideline engine; evaluated on four public longitudinal CT datasets and 23 clinical follow-ups, with matched-model harness comparisons (arXiv, 2026; [Code](https://github.com/MIC-DKFZ/LesionAgent)).
 - [TRACER: A Multimodal Multi-agent Workflow for Transparent Chest X-ray Assistance](https://doi.org/10.1007/s10278-026-02469-y) - Combines structured findings, Grad-CAM cues, report generation, and execution traces for CXR consultation and prior-report comparison; evaluates 2,000 frontal CXRs and 60 non-radiologist participants, with patient and clinician usefulness left for future evaluation (Journal of Imaging Informatics in Medicine, 2026).
@@ -151,10 +152,11 @@ Agents for chest X-ray, CT, MRI, DICOM workflows, radiotherapy planning, and rad
 - [Zero-Shot Large Language Model Agents for Fully Automated Radiotherapy Treatment Planning](https://arxiv.org/abs/2510.11754) - Planning agent automates radiotherapy workflows with iterative plan refinement via zero-shot LLM reasoning (arXiv, 2025).
 - [RadioRAG: Online Retrieval-Augmented Generation for Radiology Question Answering](https://arxiv.org/abs/2407.15621) - Streaming RAG agent that continuously pulls prior studies and reports while answering radiology questions (arXiv, 2024).
 
-### Pathology Agents (Whole-Slide Imaging · Digital Pathology) (52)
+### Pathology Agents (Whole-Slide Imaging · Digital Pathology) (53)
 
 Agents for whole-slide image analysis, digital pathology, pathology reports, and slide navigation.
 
+- [FociAgent: A Vision-Language Agent that Answers Whole-Slide Requests with Pixel-Grounded Programs](https://arxiv.org/abs/2612.14475) - Translates a whole-slide query into an executable program, verifies candidate regions with vision tools, and returns an answer with a supporting mask. NodeGround scores both the answer and its pixel-level evidence (arXiv, 2026).
 - [Thinking with Whole Slide Images: Learning to Reason through Interactive Exploration](https://arxiv.org/abs/2612.24837) - WholeSight uses each new slide view to decide where to zoom next, a strategy the authors compare with planning all inspections in advance (arXiv, 2026; [Code](https://github.com/HCOOH46/WholeSight)).
 - [PathStream: Towards Streaming Diagnostic Copilots for Whole-Slide Pathology](https://arxiv.org/abs/2611.30167) - Keeps slide navigation under pathologist control while a streaming copilot decides when to describe incoming views and synthesizes accumulated evidence; PathStreamBench uses five pathologists' trajectories over 1,791 TCGA slides across ten organs to evaluate response timing, morphology descriptions, and session-level diagnosis (arXiv, 2026).
 - [Learning Along the Way: Student-State Supervision for Interactive Gigapixel Pathology Image Reasoning](https://arxiv.org/abs/2612.05599) - STAGER separates spatial retrieval, handled by a frozen vision-language retriever, from WSI agent reasoning and supplies teacher guidance at the states the student actually visits before outcome-based GRPO; across five WSI tasks a 9B agent reaches 44.77% macro accuracy (35.25% untuned), comparable to an unadapted 35B agent under the same retrieval interface (arXiv, 2026).
@@ -208,10 +210,13 @@ Agents for whole-slide image analysis, digital pathology, pathology reports, and
 - [A Deep Reinforcement Learning Framework for Rapid Diagnosis of Whole Slide Pathological Images](https://arxiv.org/abs/2205.02850) - A search policy uses views at several magnifications to choose the next field of view while a separate classifier distinguishes melanoma from benign nevi (arXiv, 2022).
 - [Selecting Regions of Interest in Large Multi-Scale Images for Cancer Pathology](https://arxiv.org/abs/2007.01866) - Compares reinforcement learning and beam search for progressively zooming in on regions of interest in liver slides with hepatocellular carcinoma or cholangiocarcinoma (arXiv, 2020).
 
-### Ultrasound Agents (Echocardiography · Robotic Ultrasound) (34)
+### Ultrasound Agents (Echocardiography · Robotic Ultrasound) (37)
 
 Agents for echocardiography interpretation, fetal ultrasound, robotic scanning, and ultrasound-guided workflows.
 
+- [Large-scale clinical validation of a large language model-driven embodied intelligence system for autonomous robotic ultrasound](https://www.nature.com/articles/s41551-026-01856-8) - IS-MAN combines adaptive probe control with specialist agents for scan planning, interpretation, and reporting. A two-center prospective randomized crossover study compared its supervised thyroid workflow with examinations by senior and junior radiologists (Nature Biomedical Engineering, 2026; [Code](https://github.com/MedAI-UAIX/IS-MAN)).
+- [From Freehand Demonstrations to Autonomous Robotic Ultrasound: An Anatomy-Anchored Learning Framework](https://arxiv.org/abs/2610.32525) - Learns probe navigation from freehand scans using anatomy-relative poses, ultrasound images, probe-mounted camera views, and contact forces. Evaluates standard-plane acquisition and radial artery sweeps on 16 unseen participants (arXiv, 2026).
+- [Action-Conditioned World Model for Goal Plane Guidance in Robotic Neck Ultrasound](https://arxiv.org/abs/2607.21918) - Uses a diffusion world model to predict how probe movement changes the ultrasound image and to supply rewards for training a navigation policy. Closed-loop experiments reported 70% success for carotid guidance and 65% for thyroid guidance (arXiv, 2026).
 - [EchoMERIT: Unifying Clinical Experience, Tool Correction, and Deterministic Verification for Echocardiography Agents](https://arxiv.org/abs/2611.37877) - A deterministic verification harness checks tool outputs, physiological consistency, formulas, units, and evidence citations with bounded self-correction and refuses unsupported queries, while attribution-conditioned calibration corrects frozen cardiac-encoder errors and a read-only memory supplies workflow playbooks; on a benchmark built from MIMIC-IV-Echo and EchoNet, verification-guided training raises an 8B planner from 56.6% to 70.3% study accuracy and cuts invalid tool calls from 0.56 to 0.01 per query (arXiv, 2026; [Code](https://github.com/xy-liang22/EchoMERIT)).
 - [An agentic system for automated evidence-grounded echocardiography interpretation](https://arxiv.org/abs/2611.35311) - EchoKepler predicts acquisition views, selects among 24 diagnostic tools per patient over multiple turns, reflects on gathered evidence, and writes reports; on held-out UW Medicine cohorts it predicts surgical indications with 0.958 AUROC, selective tool invocation outperforms running every tool, and serial studies are compared to track disease progression (arXiv, 2026).
 - [SMILE: A Structured Multi-Agent Clinical Reasoning for Liver Ultrasound Understanding](https://arxiv.org/abs/2611.02581) - Combines image interpretation, clinical-stage reasoning, and targeted VQA agents through a judge-guided consensus step for liver ultrasound reporting, evaluated on public and internal datasets (WACV 2027 accepted; preprint 2026; [Code](https://github.com/CMME-Lab/SMILE)).
@@ -341,10 +346,4 @@ Agents for volumetric CT, MRI, PET, dosimetry, neuroimaging, and multi-organ ima
 - [NeuroClaw Technical Report](https://arxiv.org/abs/2604.24696) - A three-tier skill/agent hierarchy grounds decisions directly in raw neuroimaging data and BIDS metadata across sMRI, fMRI, dMRI, EEG, PET, ASL, and MEG, combining checkpointing, post-execution verification, and environment management to make multi-stage neuroimaging pipelines reproducible and auditable, evaluated with the accompanying NeuroBench system-level benchmark (arXiv, 2026; [Demo](https://cuhk-aim-group.github.io/NeuroClaw/index.html)).
 - [CyberNeuro: A Privacy-Preserving Agentic Workbench for Cohort-Scale Neuroimage and Clinical Data Analysis](https://arxiv.org/abs/2607.28841) - Four-agent workbench (Planner, Validator, Dispatcher, Reporter) coordinated over a secure MCP bridge automates metadata curation, pipeline execution, and quality control for cohort-scale neuroimaging and clinical data while preserving clinical-grade data privacy (arXiv, 2026).
 - [UniField++: A Unified Agentic Framework with Loop Reasoning for MRI Field-Strength Enhancement](https://arxiv.org/abs/2610.22982) - A VLM planner trained on radiologist annotations predicts hallucination-prone brain regions and correction plans, guiding a flow-matching enhancer that loops over high-risk regions across 64mT-to-3T and 3T-to-7T field-strength transitions and improves PSNR by 2.74 dB on average over comparison methods (arXiv, 2026; [Code](https://github.com/CUHK-AIM-Group/UniField_plusplus)).
-- [Multi-agent Test-Time Adaptation for Robust Medical Image-to-Image Translation](https://papers.miccai.org/miccai-2026/0680-Paper2376.html) - Splits test-time adaptation into task-execution, distribution-shift monitoring, adaptation-selection, and model-update agents so each sample receives only the adaptation it needs, evaluated on T1-to-T2 MRI translation and low-dose CT denoising across four public datasets (MICCAI 2026, 2026; [Code](https://github.com/arco-group/Multi-Agent-TTA)).
-- [Reinforcing intra-operative tumour localisation with weak supervision from pre-operative appearances](https://arxiv.org/abs/2610.31253) - A classifier trained on pre-operative MRI supplies weak tumour-presence signals that guide a reinforcement-learning agent to localise hepatocellular carcinoma on intra-operative CT without paired MR-CT data; translating CT into synthetic MR before localisation performs best on an external cohort (arXiv, 2026).
-- [CPAgents: Agentic Composite Phenotype Generation for Cardiac Disease Association](https://arxiv.org/abs/2606.28179) - Agentic framework that automatically constructs and validates interpretable composite phenotypes from cardiac imaging features to surface disease associations beyond single-variable phenome-wide studies (MICCAI 2026).
-- [3DMedAgent: Unified Perception-to-Understanding for 3D Medical Analysis](https://arxiv.org/abs/2602.18064) - Enables 2D MLLMs to perform general 3D CT analysis by coordinating visual and textual tools with a structured long-term memory for multi-step perception-to-understanding reasoning across 40+ tasks (arXiv, 2026).
-- [A multi-agent system for spine MRI report generation from multi-sequence imaging](https://arxiv.org/abs/2606.08897) - Coordinates 37 specialised agents for classification, localisation, segmentation, and image-report retrieval across multi-sequence (T1/T2) spine MRI, integrating their outputs into a report agent for radiologist-level clinical report generation (arXiv, 2026).
-- [Agentic Large Language Models for Training-Free Neuro-Radiological Image Analysis](https://arxiv.org/abs/2604.16729) - Tool-orchestrating LLM framework performs neuro-radiological analysis without retraining native 3D vision models (arXiv, 2026).
-- [BAAI Cardiac Agent: An intelligent multimodal agent for automated reasoning and diagnosis of cardiovascular diseases from cardiac magnetic resonance imaging](https://arxiv.org/abs/2604.04078) - Multimodal car
+- [Multi-agent Test-Time Adaptation for Robust Medical Image-to-Image Translation](https://papers.miccai.org/miccai-2026/0680-Paper2376.html) - Splits test-time adaptation into task-execution, distribution-shift monitoring, adaptation-selection, and model-update agents so each sample receives only the adaptation it needs, evaluated on T1-to-T2 MRI translation and low-dose CT denoising across four public datasets (MICCAI 202

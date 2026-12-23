@@ -1,16 +1,14 @@
 <div align="center">
 
-# Memory Sidecar v3.5.2
+# Memory Sidecar v4.0.0
 
-v3.5.2 adds privacy-safe synthetic and private memory evaluation registries, five quality metrics, additive governance policy metadata, and dry-run-first gbrain edge planning. See [the v3.5.2 release notes](docs/release-v3.5.2.md).
+v4.0.0 introduces a **Dual-Mode Architecture** (`hermes_memory/` Python package):
+- **Lite Mode (Zero-Infra, 30-second setup):** Single-file SQLite + **CJK 2-gram FTS5** + **bi-temporal knowledge updates (`valid_from` / `valid_to` / `superseded_by`)** + **Procedural/Skill Memory (`memory_procedure`)** + **Sleep-Time Consolidation** + **stdio & Streamable HTTP MCP Server** — zero PostgreSQL or Docker required.
+- **Pro Mode (Production Cluster):** Seamless scale-out to **PostgreSQL 16–18 + Hindsight 1.4+ + GBrain 0.60+ + KMM**, powering multi-agent **Hermes + OpenMausBot + OpenClaw + Claude Code + Cursor** deployments.
 
-The follow-up memory quality optimization adds canonical runtime path resolution, evaluation trend comparison, private registry linting, policy validity/conflict metadata, gbrain plan summaries, and an operator report. See [the optimization report](docs/memory-quality-optimization-report.md).
+**A publishable, agent-agnostic memory sidecar for Hermes, OpenMausBot, OpenClaw, Claude Code, Codex, and Cursor.**
 
-In production, runtime scripts execute from `$AGENT_HOME/scripts`. The sibling `$AGENT_HOME/memory-sidecar` directory supplies additive Python modules, docs, and installer assets. The memory-quality cron block is registered in a paused remediation state by default and is explicitly unpaused only after operational review.
-
-**A publishable, agent-agnostic memory sidecar for Hermes, Claude Code, Codex, Cursor, and similar agents.**
-
-[![Version](https://img.shields.io/badge/version-3.5.2-blue?style=flat-square)](https://github.com/mage0535/hermes-memory-installer/releases/tag/v3.5.2)
+[![Version](https://img.shields.io/badge/version-4.0.0-blue?style=flat-square)](https://github.com/mage0535/hermes-memory-installer/releases/tag/v4.0.0)
 [![Stars](https://img.shields.io/github/stars/mage0535/hermes-memory-installer?style=flat-square&logo=github&label=stars)](https://github.com/mage0535/hermes-memory-installer/stargazers)
 [![Python](https://img.shields.io/badge/python-3.9+-blue?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
@@ -84,9 +82,41 @@ Those two operational helpers are Hermes-oriented maintenance scripts with stron
 Supported examples:
 
 - Hermes Agent
+- OpenMausBot (multi-bot Markdown workspaces + `mcpServers`)
 - Claude Code
 - Codex / Codex-style local agents
 - Cursor-style shared data directory setups
+
+## Native MCP Server (Plug-and-Play)
+
+`scripts/memory_sidecar_mcp.py` is a zero-dependency JSON-RPC 2.0 stdio MCP server exposing 5 unified tools:
+
+- `memory_recall(query, scope, bot_id?, budget, limit)` — parallel fused recall across Hindsight 1.4+ (`scores`/`proof_count`), CJK 2-gram FTS5, and in-memory KMM notes with cross-layer RRF deduplication
+- `memory_remember(fact, source, bot_id?, tags?)` — pre-write secret-gated fact retention with deterministic SHA-256 IDs
+- `memory_entity(name)` — structured entity lookup across gbrain 0.60+, Hindsight, and local FTS5
+- `memory_forget(memory_id, reason)` — auditable soft-invalidation via local tombstone table
+- `memory_health()` — concurrent health probe of Hindsight, gbrain, embedder, and sync freshness
+
+Add to any MCP-compatible client (`config.json` / Claude Code / Cursor / OpenMausBot):
+
+```json
+{
+  "mcpServers": {
+    "memory-sidecar": {
+      "command": "python3",
+      "args": ["/path/to/hermes-memory-installer/scripts/memory_sidecar_mcp.py"]
+    }
+  }
+}
+```
+
+## Multi-Bot Incremental Sync (OpenMausBot)
+
+`scripts/openmausbot_memory_sync.py` crawls per-bot Markdown topic notes and daily logs read-only with:
+
+- O(1) `(mtime_ns, size)` stat fast-path and automatic orphan chunk garbage collection
+- 3-layer safety gate: sensitive filename denylist, paragraph-level secret scanner, and `<!-- memory-sidecar-recall -->` echo-loop stripping
+- Warm/cold tiering (`<= 3 days` & topic notes → shared Hindsight bank + CJK FTS5; `> 3 days` logs → cold FTS5 archive)
 
 ## Quick Start
 
@@ -146,7 +176,7 @@ python3 "$AGENT_HOME/scripts/sidecar_acceptance_check.py"
 
 ## Installed Script Set
 
-The public installer deploys 43 runtime, support, and observability scripts into `$AGENT_HOME/scripts/`.
+The public installer deploys 46 runtime, support, and observability scripts into `$AGENT_HOME/scripts/`.
 
 Entry scripts:
 
@@ -325,7 +355,40 @@ For operators, the main validation command after install is:
 python3 "$AGENT_HOME/scripts/sidecar_acceptance_check.py"
 ```
 
+## Reproducible Benchmark (`LongMemEval-Lite-Bilingual-v4.0`)
+
+Run locally anytime with `python3 -m hermes_memory.eval_bench`:
+
+| Metric | Score | Notes |
+|---|---|---|
+| Episodic Bilingual Recall@3 (ZH + EN + mixed) | **1.000** | CJK 2-gram + CJK↔ASCII boundary splitting |
+| Bi-Temporal Knowledge Update Accuracy | **1.000** | Active `fact_key` supersedes outdated values cleanly |
+| Procedural / Workflow Recall@3 | **1.000** | Outcome-reinforced playbooks (`success_count`) |
+| Abstention Accuracy (absent + forgotten facts) | **1.000** | Returns `abstained: true` / 0 hallucinations |
+| P95 Recall Latency (Lite SQLite) | **~1.5 ms** | Zero external network hops |
+
 ## Changelog
+
+### v4.0.0 (2026-12-22)
+
+- **Dual-Mode `hermes_memory/` Package:** **Lite Mode** (zero-infra single-file SQLite + CJK FTS5 + bi-temporal `fact_key` supersession + procedural memory) + **Pro Mode** (PG18 + Hindsight 1.4+ + GBrain 0.60+ + KMM)
+- **6-Tool Dual-Transport MCP Server (`hermes_memory.mcp_server`):** stdio + Streamable HTTP (`--http --port --token`), adding `memory_procedure` for verified operational playbooks with outcome reinforcement
+- **Sleep-Time Compute (`hermes_memory.sleep_consolidator`):** offline nightly deduplication, supersession, and stale-entry auditing
+- **Unified Workspace Connectors (`hermes_memory.connectors`):** auto-discovers OpenMausBot, OpenClaw, Claude Code, and Hermes Markdown workspaces with 3-layer secret/echo guardrails
+- **LongMemEval-Lite Bilingual Benchmark (`hermes_memory.eval_bench`):** reproducible CI benchmark covering episodic recall, knowledge updates, procedural recall, and abstention
+
+### v3.7.0 (2026-12-22)
+
+- **Performance:** 28.5x faster in-memory CJK-indexed KMM notes recall, O(1) `(mtime_ns, size)` stat fast-path in `openmausbot_memory_sync.py`, cached read-only SQLite connections, and parallel `ThreadPoolExecutor` fan-out for `memory_recall` and `memory_health`
+- **Reliability & Safety:** automatic orphan chunk GC on file shrink/delete, SQLite `DELETE` journal mode for multi-user read-only access, FTS5 control-char sanitization, cross-layer RRF content deduplication, deterministic SHA-256 `memory_remember` IDs, and paragraph-level secret filtering
+- **Packaging & Cleanup:** added `pyproject.toml` (`hermes-memory-mcp` / `openmausbot-memory-sync` entry points) and removed unreferenced legacy scripts (`-456` net LOC)
+
+### v3.6.0 (2026-12-22)
+
+- added zero-dependency **CJK 2-gram FTS5** tokenizer (`scripts/cjk_fts.py`) with CJK↔ASCII boundary splitting wired into `memory_governance_rebuild.py`
+- added native stdio **MCP Server** (`scripts/memory_sidecar_mcp.py`) with 5 unified tools (`memory_recall`, `memory_remember`, `memory_entity`, `memory_forget`, `memory_health`) leveraging Hindsight 1.4+ `scores`/`proof_count`
+- added read-only incremental **OpenMausBot workspace sync** (`scripts/openmausbot_memory_sync.py`) with sensitive-file denylist, secret scanner, and echo-loop dedup
+- added `.gitattributes` LF normalization and Python `3.10` / `3.12` + `memory_eval` CI matrix
 
 ### v3.5.2 (2026-12-22)
 

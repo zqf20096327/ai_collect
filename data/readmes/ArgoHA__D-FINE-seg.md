@@ -294,7 +294,7 @@ Enable **DDP** (multi-GPU) by setting `train.ddp.enabled: True` and `train.ddp.n
 
 > **Note**: ONNX and TensorRT graphs compute the deformable attention's bilinear sampling with gathers instead of `GridSample` (OpenVINO keeps `GridSample`, which is faster on Intel GPUs). TensorRT (10.13 to 11.4) mis-executes `GridSample` in this attention ([NVIDIA/TensorRT#4813](https://github.com/NVIDIA/TensorRT/issues/4813)): engines lost accuracy even at batch 1, and a batched engine returned different results per batch slot for identical images. With the gather graph a batched engine (`export.max_batch_size > 1`) is identical across slots and to batch 1. Engines exported before this change keep the problem - re-export them.
 
-After export, a parity self-check (`export.parity`, on by default) runs each backend on a shared input and writes one cosine per backend - over the sorted top-K detection scores vs torch - to `parity.csv` next to the weights.
+After export, a parity self-check (`export.parity`, on by default) runs each backend on a shared input and compares it with torch - the cosine and the largest gap of the sorted top-K detection scores, and the IoU of each confident torch box with its best same-label box (fused graphs: ONNX, TensorRT, CoreML) - and writes `parity.csv` next to the weights.
 
 From Python, `export` needs only a checkpoint, no config or run directory: the architecture comes from the weights and the input size from the checkpoint's metadata (else a `config.yaml` next to it, else 640x640). Artifacts are written next to the checkpoint under the same name, and it raises if a requested format is not produced. `dfine export` maps the config onto this same function; on a machine without CUDA it exports on the CPU and skips TensorRT, with a warning.
 
@@ -431,7 +431,7 @@ An engine stores no class names and no preprocessing settings: pass `names` and 
 | YOLO26-M | 26.98 | 640x640 | 0.25 | 0.599 | 0.688 | 0.53 | 0.312 | 5.32 | 2.05 |
 | RF-DETR-seg-medium | 35.4 | 432x432 | 0.35 | 0.62 | 0.789 | 0.51 | 0.346 | 16.81 | **1.77** |
 
-The 640 semantic segmentation comparison is superseded by the native-resolution results above. Metric definitions, the VisDrone and TACO benchmarks, COCO-style APs and the export-format comparisons: [docs/benchmarks.md](https://github.com/ArgoHA/D-FINE-seg/blob/main/docs/benchmarks.md)
+The 640 semantic segmentation comparison is superseded by the native-resolution results above. Metric definitions, the VisDrone and TACO benchmarks, COCO-style APs and the export-format comparisons: [docs/benchmarks.md](https://github.com/ArgoHA/D-FINE-seg/blob/main/docs/benchmarks.md). Steps to reproduce the VisDrone and TACO results: [paper_assets/src/reproduce.md](https://github.com/ArgoHA/D-FINE-seg/blob/main/paper_assets/src/reproduce.md)
 
 ### Person keypoints - COCO val2017
 
@@ -501,6 +501,10 @@ The [C++ core](https://github.com/ArgoHA/D-FINE-seg/blob/main/cpp/README.md) on 
 ## Contributing
 
 Questions, bug reports and change proposals go to [GitHub Issues](https://github.com/ArgoHA/D-FINE-seg/issues). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request: changes are discussed in an issue first.
+
+### Running tests
+
+In a clone, `uv sync` installs every extra and the test tools. `make test-fast` runs the CPU suite that CI runs; `make test` adds the slow tests (pretrained weights) and the GPU tests, including fixture-based regression tests over model outputs. Tests for a backend that is not installed, such as TensorRT, are skipped.
 
 ## Citation
 

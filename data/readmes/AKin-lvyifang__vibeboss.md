@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://vibeboss.io"><img src="https://img.shields.io/badge/官网-vibeboss.io-7C3AED?style=flat-square" alt="官网 vibeboss.io"></a>
-  <img src="https://img.shields.io/badge/version-0.1.98-0EA5E9?style=flat-square" alt="版本 0.1.98">
+  <img src="https://img.shields.io/badge/version-0.1.102-0EA5E9?style=flat-square" alt="版本 0.1.102">
   <img src="https://img.shields.io/badge/platform-macOS%20%2B%20Windows-16A34A?style=flat-square" alt="macOS 与 Windows">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569?style=flat-square" alt="MIT 许可"></a>
 </p>
@@ -155,7 +155,7 @@ VibeBoss 最早是给产品经理做的，现在更像一个个人办公助手�
 
 - **自己登录，自己的额度**：每个人登录自己的账号、用自己的额度。VibeBoss 不内置任何账号、令牌或中转网关。
 - **数据留在本机**：会话、待办、报告、知识库和记忆都保存在你的电脑上，不接 VibeBoss 自己的云服务。对话内容只发给你登录的那家模型服务；飞书消息由你登录的豆包读取和整理。
-- **不做遥测**：使用统计默认关闭。
+- **不做任何 AI 数据上报**：不上报、不检测、不存储你发给 AI 的任何内容。
 - **会改动的本机文件**：点“同步”时写入各家的全局规则文件，在技能页开关时写入对应智能体的配置，写入前都先备份。
 
 <details>

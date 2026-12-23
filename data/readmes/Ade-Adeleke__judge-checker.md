@@ -616,6 +616,21 @@ Ordinal: whole numbers (`3`, `"3"` and `3.0` are the same). Nominal: any text or
 (trimmed, case-sensitive). An empty cell is a missing human label (with several annotators, an
 annotator who skipped an item); the judge must answer every item. Bad input fails with the file name and line number.
 
+**From Promptfoo:** `load_promptfoo("results.json")` reads an `llm-rubric` (or other) judge's
+verdicts and the pass/fail ratings you gave in Promptfoo's web viewer. See
+[docs/integrations/promptfoo.md](docs/integrations/promptfoo.md).
+
+**From Inspect:** `load_inspect("log.eval", human="human")` reads a model grader's verdicts and the
+grades a person added to the log. See [docs/integrations/inspect.md](docs/integrations/inspect.md).
+
+**From DeepEval:** `load_deepeval("test_run.json", metric="Correctness [GEval]")` reads one metric's
+verdicts from a saved test run. DeepEval stores no human verdicts there, so you fill in the labels
+file it saves. See [docs/integrations/deepeval.md](docs/integrations/deepeval.md).
+
+**From MLflow:** `load_mlflow("traces.jsonl", judge="correctness")` reads a judge's verdicts and the
+human feedback on the same traces, from one or several reviewers. See
+[docs/integrations/mlflow.md](docs/integrations/mlflow.md).
+
 ## Performance
 
 End to end (loading the files included), `validate` on 100,000 items takes about 3 to 4 seconds
@@ -624,11 +639,12 @@ annotators. `tests/test_performance.py` guards this.
 
 ## Planned
 
-Next is v0.4: adapters that read results from Inspect, DeepEval, Promptfoo and MLflow, so you
-can check the judges you already run there. Then a README badge and a GitHub Action example
-(v0.5), and a stable API with a docs site (v1.0). The
-[roadmap issue](https://github.com/Ade-Adeleke/judge-checker/issues/40) tracks every item and
-its milestone. Ideas and requests are welcome as new issues.
+v0.4 is complete: adapters read results from [Promptfoo](docs/integrations/promptfoo.md),
+[Inspect](docs/integrations/inspect.md), [DeepEval](docs/integrations/deepeval.md) and
+[MLflow](docs/integrations/mlflow.md), so you can check the judges you already run there.
+Next is a README badge and a GitHub Action example (v0.5), and a stable API with a docs site
+(v1.0). The [roadmap issue](https://github.com/Ade-Adeleke/judge-checker/issues/40) tracks
+every item and its milestone. Ideas and requests are welcome as new issues.
 
 ## Development
 

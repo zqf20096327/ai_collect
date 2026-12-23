@@ -34,6 +34,18 @@ Morpheus is not meant to replace established coding agents. It is designed to wo
 - **TUI built from scratch in Rust** (Ratatui), inspired by OpenCode's UX. Providers, models and operating modes are configured right in the interface with almost zero manual setup.
 - **Independent crates**: the development tools live in crates decoupled from the application and can be reused as libraries outside Morpheus.
 
+## Issues dashboard (preview)
+
+> **Security and data warning:** the `/issues` dashboard is a prototype and is
+> not ready for production use. It reads public issues and pull request feedback
+> from GitHub. Anyone who can publish such content can spam reports and
+> manipulate the data shown in the charts, findings and local history. Treat
+> every count and rule suggestion as untrusted. Keep **Recurring practices**
+> disabled for public repositories and repositories that accept reports from
+> untrusted contributors. See the
+> [known spam limitation](./docs/usage/issue-practices.md#known-spam-limitation)
+> and the [step-by-step Issues guide](./docs/usage/issues.md).
+
 ## Installation
 
 Tested on Linux and Windows. macOS has not been tested yet; if anything fails, [open an issue](https://github.com/aidreamy/morpheus/issues) with as much detail as possible.
@@ -85,9 +97,12 @@ After installing, run `morpheus` in your terminal. If the install directory is n
 
 ## Roadmap
 
+See the [project roadmap](./ROADMAP.md) for planned features and the
+[contribution guide](./CONTRIBUTING.md) for how to report bugs and propose changes.
+
 - **Laya/ONNX decision engine**: optional `onnx` feature backed by the `morpheus-onnx` crate; see the [crate guide](./docs/onnx/onnx.md).
 - **Graph-based harness orchestration**: a new session mode for coordinating multiple harnesses.
 
 ## License
 
-GPL-3.0.
+AGPL-3.0-only. See [LICENSE](./LICENSE).

@@ -1,5 +1,14 @@
 # 微信公众号托管自动运营 Skill
 
+[![GitHub stars](https://img.shields.io/github/stars/oaze-aigc/wechat-official-account-ops-skill?style=social)](https://github.com/oaze-aigc/wechat-official-account-ops-skill/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/oaze-aigc/wechat-official-account-ops-skill?style=social)](https://github.com/oaze-aigc/wechat-official-account-ops-skill/forks)
+[![Release](https://img.shields.io/github/v/release/oaze-aigc/wechat-official-account-ops-skill)](https://github.com/oaze-aigc/wechat-official-account-ops-skill/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> **English**: An agent skill that hosts and auto-operates a WeChat Official Account (公众号) end to end — QR-login takeover, daily hotspot topic selection, original writing, licensed real-photo illustration, newspaper-style layout, and scheduled publishing (admin QR confirmation before publish, as WeChat requires). Say “帮我托管微信公众号” in Muse to trigger it.
+>
+> 如果这个 skill 帮你省了时间，欢迎点个 ⭐ Star，让更多运营公众号的人能找到它；用上了也欢迎在 [Discussions](https://github.com/oaze-aigc/wechat-official-account-ops-skill/discussions) 里晒一下你的栏目和日更节奏。
+
 **之前**：每天手动登录公众号后台找热点、写稿、找图、排版、掐点群发，一个人运营公众号像上第二份班。
 **之后**：在 Muse 环境下说一句「帮我托管微信公众号」，Muse 自动托管你的公众号账号（登录态接管、定时群发），skill 负责选题 → 写稿 → 配图 → 排版 → 定时群发的全链路自动发布，发表前的管理员扫码确认由你完成，你再看发后回报。
 
@@ -11,7 +20,19 @@
 
 ![流程示意图：说出触发词 → 管理员扫码授权 → 自动选题写稿配图排版 → 草稿箱成稿待发](docs/demo-flow.png)
 
-> 上图为流程示意图，非真实运行截图。真实运行 GIF（触发词 → 扫码 → 草稿/群发结果）后续补充替换。
+> 上图为流程示意图。下面是作者账号的真实运行截图。
+
+### 实机演示（真实运行）
+
+![实机演示：左侧 Muse 对话指挥，右侧公众号后台编辑器里文章已排版成稿，授权真图带来源标注](docs/real-demo.png)
+
+左边在 Muse 里对话指挥（换图、改标题字体、确认群发），右边是公众号后台编辑器：文章已写好排版、授权真实照片带来源图注，保存为草稿等管理员扫码发表。这就是这个 skill 每天真实跑的样子，不是效果图。
+
+### 真实收益（作者账号）
+
+![作者公众号流量主广告收入截图：累计收入 144.60 元，均为创作者分成广告收入](docs/ad-income.jpg)
+
+作者自己的公众号用这套流程托管日更，流量主累计广告收入 **144.60 元**（创作者分成）。先说清：这不是收益承诺——阅读和收入取决于选题与账号本身，作者号流量也不高；这个 skill 解决的是「一个人也能稳定日更」的生产链路，变现是日更跑起来之后的事。
 
 ## 安装
 
@@ -64,7 +85,9 @@ Muse 会自动托管账号并按全链路流程走：扫码登录接管 → 核�
 
 ## Changelog
 
-版本记录见 [Releases](https://github.com/oaze-aigc/wechat-official-account-ops-skill/releases)。
+**v1.3.0（2026-12-23）**：README 加入实机演示截图与作者账号真实流量主收入（144.60 元，附非收益承诺说明），演示区从「示意图」升级为真实运行证据。
+
+**v1.2.0（2026-12-23）**：真实托管一周复盘升级——配置清单、登录码/发表确认码辨别、发布前视觉 QA、草稿堆积治理、争议选题双源规则、数据止损线，另加文章骨架与配置模板（`templates/`）。详见 [CHANGELOG.md](CHANGELOG.md) 与 [Releases](https://github.com/oaze-aigc/wechat-official-account-ops-skill/releases)。
 
 ## 边界（完整版）
 
@@ -72,6 +95,17 @@ Muse 会自动托管账号并按全链路流程走：扫码登录接管 → 核�
 - 个人号用个人视角解读热点，不冒充新闻机构
 - AI 辅助写作保留 AI 声明；图片只用授权真实照片并标注来源
 - 删除旧内容等不可逆操作，先盘清单、经账号主人确认后才执行
+
+## 作者的其他 Skills
+
+同一个作者（[@oaze-aigc](https://github.com/oaze-aigc)）的其他开源 skill，装法相同，把仓库链接发给你的 Muse 即可：
+
+- [video-generation-skill](https://github.com/oaze-aigc/video-generation-skill) — 六段式提示词生成视频，分段生成 + 抽帧验收，触发词「帮我生成视频」
+- [douyin-aigc-ops-skill](https://github.com/oaze-aigc/douyin-aigc-ops-skill) — 抖音 AIGC 账号运营，触发词「帮我运营抖音」
+- [ai-street-photography-skill](https://github.com/oaze-aigc/ai-street-photography-skill) — AI 真实感街拍 / 写真，触发词「帮我生成街拍」
+- [wechat-clawbot-bridge-skill](https://github.com/oaze-aigc/wechat-clawbot-bridge-skill) — 把 Muse 接进个人微信（ClawBot），触发词「帮我接微信 ClawBot」
+- [voice-cloning-dubbing-skill](https://github.com/oaze-aigc/voice-cloning-dubbing-skill) — 克隆音色配音，触发词「用克隆音色配音」
+- [github-profile-diy-skill](https://github.com/oaze-aigc/github-profile-diy-skill) — GitHub 主页 DIY，触发词「帮我 DIY GitHub 主页」
 
 ## License
 

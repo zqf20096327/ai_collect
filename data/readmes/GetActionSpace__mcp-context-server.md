@@ -22,6 +22,8 @@ A high-performance Model Context Protocol (MCP) server providing persistent mult
 - **Anonymous Read Access**: Hand readers without an identity-provider account one shared token that reads `public` entries and can never write: the server refuses every write by the principal `ACCESS_CONTROL_ANONYMOUS_PRINCIPAL` names, and the token must expire. See [Anonymous Read Access](docs/authentication.md#anonymous-read-access)
 - **PostgreSQL Row-Level Security (optional)**: With `ENABLE_POSTGRESQL_RLS=true`, PostgreSQL also enforces the access model in the database, so a defect in how a query applies the access rules cannot expose another principal's entries. Reads go through an owner-owned, role-gated view that keeps every search index in use. See [Row-level security (PostgreSQL)](docs/database-backends.md#row-level-security-postgresql)
 - **Flexible Metadata Filtering**: Store custom structured data with any JSON-serializable fields and filter using 16 powerful operators
+- **Metadata Schemas per Thread (optional)**: JSON Schema rules from a file (`METADATA_SCHEMAS_FILE`) that refuse or report a write whose resulting metadata its thread's schema does not match: every store that sends metadata or creates an entry (absent metadata is checked as `{}`), and every update that sends `metadata` or `metadata_patch`. Entries already stored are never changed, `get_metadata_schema` tells an agent which fields a thread expects, and `mcp-context-server-migrate --check-metadata` lists the stored entries that do not match. See the [Metadata Schemas Guide](docs/metadata-schemas.md)
+- **Links Between Entries (optional)**: Connect entries under link types the operator declares beside the built-in `relates`, such as `blocks:blocked_by`, written from either entry and also found in a stored text that names entry ids. Every returned entry shows its links, limited to the entries the caller may read, and `traverse_context_links` walks them across several steps. Off by default (`ENABLE_CONTEXT_LINKS`); ids already kept in metadata convert with `mcp-context-server-migrate --plan-links` and `--import-links`; see the [Links Guide](docs/links.md)
 - **Date Range Filtering**: Filter context entries by creation timestamp using ISO 8601 format
 - **Tag-Based Organization**: Efficient context retrieval with normalized, indexed tags
 - **Summary Generation**: Optional automatic LLM-based summarization returned alongside truncated `text_content` in all search tool results for better agent context efficiency (enabled by default with Ollama)
@@ -82,21 +84,23 @@ For detailed configuration instructions including PostgreSQL setup with Docker, 
 
 ## API Reference
 
-The MCP Context Server exposes 21 MCP tools for context management:
+The MCP Context Server exposes 21 MCP tools, `get_metadata_schema` when a metadata schema file is configured, and `traverse_context_links` when links are on, for context management:
 
 **Core Operations:** `store_context`, `search_context`, `get_context_by_ids`, `delete_context`, `update_context`, `list_threads`, `get_statistics`
 
 **Search Tools:** `semantic_search_context`, `fts_search_context`, `hybrid_search_context`
 
-**Navigation Tools (locate / navigate / extract):** `grep_context`, `navigate_context`, `read_context_range`
+**Navigation Tools (locate / navigate / extract):** `grep_context`, `navigate_context`, `read_context_range`, `traverse_context_links` (registered only when `ENABLE_CONTEXT_LINKS` is true)
 
 **Sync Tools:** `plan_context_sync`, `list_ingest_state`
 
 **Sharing Tools:** `share_context`, `unshare_context`, `list_context_grants`
 
+**Schema Tool:** `get_metadata_schema` (registered only when `METADATA_SCHEMAS_FILE` is set)
+
 **Batch Operations:** `store_context_batch`, `update_context_batch`, `delete_context_batch`
 
-For complete tool documentation including parameters, return values, filtering options, and examples, see the [API Reference](docs/api-reference.md). For when to use grep vs full-text vs semantic search, the index_tree, and partial reads, see [Grep, Navigation & Partial Reads](docs/grep-navigation-partial-read.md). For hosting and syncing document corpora, see the [Knowledge Base Guide](docs/knowledge-base.md).
+For complete tool documentation including parameters, return values, filtering options, and examples, see the [API Reference](docs/api-reference.md). For when to use grep vs full-text vs semantic search, the index_tree, and partial reads, see [Grep, Navigation & Partial Reads](docs/grep-navigation-partial-read.md). For hosting and syncing document corpora, see the [Knowledge Base Guide](docs/knowledge-base.md). For links between entries, see the [Links Guide](docs/links.md).
 
 ## Docker Deployment
 

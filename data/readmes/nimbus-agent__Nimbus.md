@@ -34,17 +34,25 @@
 
 ## Start here
 
+[Install Nimbus](#1-install), then:
+
 ```bash
-nimbus init            # index the repo you're standing in — no account, no API key
-nimbus why src/auth.ts:42
-nimbus wow             # guided tour of what just got indexed; ends by showing which sockets are open and what left the machine
+nimbus demo            # a sample on-call incident, with nothing to set up
 ```
 
-Who wrote this line, when, and in which commit — answered from your local git history, with no LLM configured, no API key, and no cloud account. Connect GitHub and a ticket tracker (Jira or Linear) and an incident tool, and the same command extends its answer with the pull request that carried the change, the ticket that asked for it, and the incident it touched.
+In a few seconds it shows an alert that just fired, the deploy and pull request before it, why one line of code changed, and who owns it. The people, PRs and incidents are made up and kept apart from your real data. `nimbus demo reset` removes them.
 
-That is the whole first run. Much of what follows is what becomes available once you connect the tools you already use.
+Then use your own repository:
 
-No repo handy, or just want to see it work first? `nimbus demo` seeds a synthetic "Acme" org — people, PRs, incidents, deployments — into an isolated demo root that never touches your real config or data, then tours on-call triage, `why` and `owners` and closes on the locality panel. `nimbus demo stop` stops the demo gateway; `nimbus demo reset` removes the whole demo root.
+```bash
+cd ~/code/your-project
+nimbus init                                 # index this repo: no account, no API key
+nimbus connector detect --source gh         # connect GitHub with the login the gh CLI already has
+nimbus connector sync github
+nimbus why src/auth.ts:42                   # who changed this line, in which PR, and why
+```
+
+`nimbus why` needs no LLM. To ask questions in your own words with `nimbus ask`, [add a model](#4-ask-a-question). Connect a ticket tracker and an incident tool too, and `nimbus why` also shows the ticket that asked for the change and the incident it touched.
 
 ---
 
@@ -189,7 +197,7 @@ Nimbus maintains a local SQLite metadata index. Searching across 50,000 indexed 
 - **The HITL consent gate** is implemented in the executor, not the prompt. A model that generates a plan to skip confirmation produces a plan that simply does not execute.
 - **Connectors** run in sandboxed child processes. They receive only credentials for their declared service and cannot enumerate Vault keys or access other connectors. (Third-party extensions can be installed and are signature-verified, run sandboxed only after you approve them, and reach the model only when approved with `--model` — see [Extensible](#extensible).)
 - **Prompt injection** is mitigated by injecting file content and API responses as typed `<tool_output>` data blocks, never as instructions.
-- **Every authorized outbound action is ledgered.** An append-only, BLAKE3-chained egress ledger records what left the machine, and `nimbus prove` reports it. The structural rules behind all of this are enumerated in [`SECURITY-INVARIANTS.md`](./SECURITY-INVARIANTS.md); each of the sixty-five invariants — `I1`–`I65` — has a production wiring site *and* an enforcement test.
+- **Every authorized outbound action is ledgered.** An append-only, BLAKE3-chained egress ledger records what left the machine, and `nimbus prove` reports it. The structural rules behind all of this are enumerated in [`SECURITY-INVARIANTS.md`](./SECURITY-INVARIANTS.md); each numbered invariant there has a production wiring site *and* an enforcement test.
 
 ### True Cross-Platform
 
@@ -279,7 +287,8 @@ is the other no-`sudo` route: a portable single file.
 
 **Headless box** — server, container, SSH session or WSL? `libsecret` also needs
 a D-Bus session and an unlocked keyring, which those machines usually lack. Run
-`nimbus doctor`; it names which piece is missing. Full recipe:
+`nimbus doctor`; it names which piece is missing. Or keep credentials in one
+encrypted file and skip the keyring. Both recipes:
 [Headless Linux](https://nimbus-agent.dev/user-guide/install/#headless-linux-no-desktop-session).
 
 </details>
@@ -328,53 +337,48 @@ Package-manager and native-installer builds disable the self-updater (the packag
 
 **Verifying what you downloaded.** Every release artefact is covered by a GPG-signed SHA-256 manifest (`SHA256SUMS.asc`, key `5A20457CCD8B53FFAA945240886ADA6B487CAB6E`) — that manifest is the cross-platform integrity proof. Linux artefacts and the AppImage additionally ship an individual `.asc` sidecar; the macOS and Windows archives do not, so verify those against the manifest. The gateway and CLI binaries also carry GitHub build-provenance attestations. When it downloads a release, the installer runs the manifest check for you: it verifies `SHA256SUMS.asc` against a fingerprint pinned inside the script itself, refuses to install on a mismatched, expired or revoked key, then checks the downloaded archive against the manifest. If `gpg` is missing, or the signature file cannot be fetched, it installs on the checksum alone and says so — `SIGNATURE NOT CHECKED` — rather than letting a checksum pass read as a signature pass. To verify by hand, see [`verify-release-integrity.md`](./verify-release-integrity.md); the fingerprint is published at [`release/SIGNING-KEY.asc`](./release/SIGNING-KEY.asc) and in the [Security Policy](./SECURITY.md).
 
-### 2. Index a repo you already have
-
-No account, no token, no API key:
+### 2. See it work, then index your repo
 
 ```bash
+nimbus demo                # sample data, needs no account, key or keyring
 cd ~/code/your-project
 nimbus init
 ```
 
-`nimbus init` adds the repo to `nimbus.toml` with code indexing on, starts the gateway, and indexes it. It appends to your config — it never rewrites it, so your comments and existing settings survive (and it keeps a `nimbus.toml.bak`).
-
-### 3. Trace a line's provenance
-
-Who wrote it and when, answered from your local git history. Connect GitHub, a ticket tracker (Jira or Linear), and an incident tool, and the same command extends its answer with the pull request that carried the change, the ticket that asked for it, and the incident it responded to:
+`nimbus init` adds the repo to `nimbus.toml` with code indexing on, starts the gateway, and indexes it. It appends to your config and never rewrites it, so your comments and existing settings survive (and it keeps a `nimbus.toml.bak`). When the index found one, it prints a real `file:line` from your own repo to try first, and in a terminal offers to run `nimbus wow`, a short tour of what it indexed:
 
 ```bash
 nimbus why src/auth.ts:42
 ```
 
-When the index found one, `nimbus init` prints a real `file:line` from your own repo to try first and, in a terminal, offers to run `nimbus wow` right away; a repo the index has nothing to show for yet gets `nimbus wow` as a next step instead of the offer. Authorship — who wrote it, when, from your local git history — works with no credentials and no LLM configured; the PR, ticket, and incident need those tools connected.
+Authorship comes from your local git history, with no credentials and no LLM.
 
-### Optional: add an LLM
+### 3. Connect GitHub
 
-Indexing, `nimbus why`, and the agent briefs all work with **no LLM configured** — briefs render deterministically. An LLM buys you two things: `nimbus ask` (natural-language queries), and prose synthesis that rewrites those briefs into more readable narrative (`[agents] synthesis`, default `"local"`).
-
-It does **not** have to be a cloud one. Point Nimbus at a local model and nothing — not even prompts — leaves the machine:
-
-```toml
-# ~/.config/nimbus/nimbus.toml
-[llm]
-prefer_local = true
-local_model  = "llama3.1"     # served by Ollama on http://127.0.0.1:11434
-```
-
-See [Local & air-gapped LLM setup](https://nimbus-agent.dev/user-guide/first-run-setup/).
-
-### Optional: connect a cloud service
-
-To correlate across GitHub, Jira, PagerDuty, Slack and ~90 others, add a connector. The fastest path is a token-based one like GitHub:
+`nimbus init` offers to reuse the login of the `gh` CLI, if you have it. You can also do that later, or [create a token](https://github.com/settings/personal-access-tokens):
 
 ```bash
+nimbus connector detect --source gh                  # or:
 nimbus connector auth github --token <your_PAT>
+
 nimbus connector sync github
-nimbus ask "what PRs did I open in the last 7 days?"
+nimbus why src/auth.ts:42                            # now with the pull request, once the sync has it
 ```
 
-OAuth services — Google Drive, Gmail, Slack, … — use `nimbus connector auth <service>`, which opens your browser. See [Connect a service](https://nimbus-agent.dev/user-guide/connect-service/).
+A token in a command stays in your shell history; `NIMBUS_GITHUB_PAT` in the environment works too. Jira, Linear, PagerDuty and ~90 others connect the same way. Google, Slack and other browser sign-ins first need an OAuth client of your own; `nimbus connector auth <service>` says how to create it. See [Connect your first service](https://nimbus-agent.dev/user-guide/connect-your-first-service/).
+
+### 4. Ask a question
+
+`nimbus ask` is the one step here that needs an LLM. Keep it on your machine with [Ollama](https://ollama.com):
+
+```bash
+ollama pull llama3.1
+nimbus config set llm.local_model llama3.1
+nimbus stop && nimbus start
+nimbus ask "what changed in this repo this week?"
+```
+
+Use a model of 7B parameters or more: Nimbus does not answer questions with a smaller one unless you lower `[llm] min_reasoning_params`. For a hosted model instead, see [Add a model](https://nimbus-agent.dev/user-guide/first-run-setup/#add-a-model). With a model, the briefs also read as prose (`[agents] synthesis`, default `"local"`).
 
 ---
 
@@ -429,7 +433,7 @@ Nimbus uses phases, not calendar dates. A phase completes when its acceptance cr
 | 7 | The Cost Pack — spend joined to the deploy, the pull request and the owner | In progress (every cost slice shipped; the owner's launch of the agent-door copy and GCP's FOCUS export, still in preview, are open) |
 | 8 | Engineering Excellence — service catalog and ownership, feature flags, the excellence brief, two HTTP routes for the browser extension | ✅ Complete (2026-12-02) |
 | 8.5 | Contextual Surfaces — item lookup and fetch over IPC, the reviews you receive, an `editor` connection kind, smaller reads for the editor | ✅ Complete (2026-12-06) |
-| 9 | Desktop Distribution (the Tauri desktop app in each `vX.Y.Z` release, bundling the gateway and CLI; self-update, rollback and package-manager distribution) | ✅ Complete (2026-12-13) — the desktop app ships in each release since v12.5.0, unsigned and labelled experimental, with self-update, rollback, the apt/dnf repositories, Homebrew cask and winget package (a Nix flake covers the headless build); OS code signing moved to Phase 12 by owner ruling |
+| 9 | Desktop Distribution (the Tauri desktop app in each `vX.Y.Z` release, bundling the gateway and CLI; self-update, rollback and package-manager distribution) | ✅ Complete (2026-12-13) — the desktop app ships in each release since v12.5.0, unsigned and labelled experimental, with self-update, rollback, the apt/dnf repositories, Homebrew cask and winget package (a Nix flake covers the headless build); OS code signing is a separate owner item |
 | 11 | Compliance Receipts — the evidence bundle that gets Nimbus approved at work | Deferred until users ask (owner ruling 2026-12-13) |
 | 12 | Security Engineering | In progress (Wave 1 slices 1–6 shipped: normalized findings store, `nimbus security`, sandboxed Trivy scans, GitGuardian secret incidents, scanner triage writes, dependency-bot PR and code-import indexing) |
 | 13 | AI Engineering Loop | Planned |
@@ -574,7 +578,7 @@ Gateway binaries built with `bun build --compile` bundle JavaScript into a singl
 
 | Feature | Requirement | How to install |
 |---|---|---|
-| **Local LLM (Ollama)** | [Ollama](https://ollama.com/download) running on `localhost:11434`, plus at least one pulled model (e.g. `ollama pull llama3.2`) | Default endpoint: `http://127.0.0.1:11434`. Set the local model with `nimbus config set llm.local_model <model>` and prefer it with `nimbus config set llm.prefer_local true`. |
+| **Local LLM (Ollama)** | [Ollama](https://ollama.com/download) running on `localhost:11434`, plus at least one pulled model (e.g. `ollama pull llama3.1`) | Default endpoint: `http://127.0.0.1:11434`. Set the local model with `nimbus config set llm.local_model <model>` and prefer it with `nimbus config set llm.prefer_local true`. |
 | **Local LLM (llama.cpp)** | A `llama-server` HTTP endpoint reachable from the Gateway | Default endpoint: `http://127.0.0.1:8080`; override with `nimbus config set llm.llamacpp_server_path http://127.0.0.1:8080`. The key stores the HTTP base URL, not the binary path. |
 | **Cloud LLM (Anthropic / OpenAI / Gemini / xAI)** | That vendor's API key | Two independent halves, both required. Store the key in the Vault — `nimbus vault set anthropic.api_key` (or `openai` / `gemini` / `xai`) — and opt the vendor in with an `[llm.remote.<vendor>]` table carrying `enabled = true` and a `model`. **No environment variable enables a vendor**, so a key alone does nothing. See [`cli-reference.md`](./cli-reference.md#configuration-file). |
 | **GPU acceleration for embeddings or LLM** | Provider-specific (CUDA, ROCm, Metal). Nimbus serializes GPU access via `GpuArbiter` | Configure your provider's GPU support; Nimbus does not require any extra config. |
@@ -626,8 +630,8 @@ nimbus config edit                   # add the block below, then restart the Gat
 #   model   = "claude-sonnet-4-6"
 
 # OR fully local (no network calls; requires Ollama running)
-ollama pull llama3.2
-nimbus config set llm.local_model llama3.2
+ollama pull llama3.1
+nimbus config set llm.local_model llama3.1
 nimbus config set llm.prefer_local true
 ```
 
@@ -649,8 +653,8 @@ nimbus doctor    # Re-run any time something seems off — checks Bun, Vault, Ga
 
 ```bash
 # Cloud storage & communication
-nimbus connector auth google       # OAuth PKCE — opens browser
-nimbus connector auth microsoft
+nimbus connector auth google_drive # OAuth PKCE — opens browser; also gmail, google_calendar
+nimbus connector auth onedrive     # also outlook, teams
 
 # Developer services
 nimbus connector auth github       # PAT — stored in OS keystore
@@ -886,7 +890,7 @@ The complete command reference — every subcommand, flag, exit code, and the fu
 - **Connector isolation** — connectors run as sandboxed child processes (bwrap + seccomp on Linux, `sandbox-exec` on macOS, AppContainer on Windows), receive only their declared service's credentials, and cannot reach the Vault or other connectors. Third-party extension manifests are Ed25519-verified at install and on every Gateway startup. An installed extension runs only after the owner approves it to run (`nimbus extension approve`), sandboxed the same way, from a verified per-spawn copy of its install tree that is re-checked before every start (invariant I43); the owner invokes its tools with `nimbus connector call ext_<id>`, and they are offered to the model only when it was approved with `nimbus extension approve <id> --model` (each call still behind the owner's approval prompt).
 - **Full audit log** — every action, including every HITL decision, is recorded in a local BLAKE3-chained SQLite table before the action executes; `nimbus audit verify` proves the chain.
 - **Egress ledger** — every authorized outbound action is appended to an append-only, BLAKE3-chained ledger before dispatch, and a failed append aborts the action. `nimbus prove` reports what left the machine.
-- **Sixty-five enumerated invariants** — `I1`–`I65`, each with a production wiring site, a section in [`SECURITY-INVARIANTS.md`](./SECURITY-INVARIANTS.md), and an enforcement test. A static audit runs before the test suite; the runtime tests stay authoritative.
+- **Enumerated invariants** — each with a production wiring site, a section in [`SECURITY-INVARIANTS.md`](./SECURITY-INVARIANTS.md), and an enforcement test. A static audit runs before the test suite; the runtime tests stay authoritative.
 - **Internal security audit (B1, 2026-04-25)** — 8 trust surfaces reviewed; 78 unique findings filed (0 Critical); all High and Medium items closed pre-`v0.1.0`. One Low item (`S6-F1`) closed in `v0.1.0`, the Tauri-specific Low item `S4-F6` closed in Phase 9 slice 5a (2026-12-10), and `S4-F8` closed in Phase 9 slice 5b (2026-12-10); see [SECURITY.md](./SECURITY.md#security-audits) for the full record. A formal third-party penetration test is scheduled for Phase 20.
 
 > **Note:** Nimbus's guarantees hold at the process boundary. It is not a firewall, antivirus, or VPN application; endpoint protection (AV/EDR), network security (VPN/Firewall), and OS-level hardening are your responsibility. See [SECURITY.md](./SECURITY.md) for the full boundary definition.
@@ -938,4 +942,4 @@ Five-layer pyramid:
 4. **UI Components (Vitest + Testing Library)** — React components in the Tauri WebView. Vitest is used here because `bun test` does not support jsdom.
 5. **E2E Desktop (Playwright + Tauri WebDriver)** — full desktop flows on all three platforms. Runs on push to `main` only (a release tag does not run it), and on a PR only when it carries the `ci:e2e-desktop` label and touches `packages/ui/`.
 
-Run `bun run preflight` for full CI parity before opening a PR (`bun run preflight:fast` for the cheap static gates). Security scans: `bun audit`, `trivy`, and CodeQL on every PR; Dependabot alerts for vulnerable dependencies, with updates made in periodic manual passes ([`CONTRIBUTING.md` § Updating Dependencies](./CONTRIBUTING.md#updating
+Run `bun run preflight` for full CI parity before opening a PR (`bun run preflight:fast` for the cheap static gates). Security scans: `bun audit`, `trivy`, and CodeQL on every PR; Dependabot alerts for vulnerable dependencies, with updates made in periodic manual passes ([`CONTRIBUTING.md` § Updating Dependencies](./CONTRIBUTING.md#updating-dependencies)); SonarCloud as a blocking quality gate. HIGH/CRITICAL findings block merges, except an npm advisory with no fix that holds an open, dated acceptance (see [`security-hardening.md`](./security-hardening.md#acc

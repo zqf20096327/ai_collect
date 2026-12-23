@@ -114,7 +114,7 @@ chmod +x mentisdb && ./mentisdb --help
 
 Release images are published to GitHub Container Registry for `linux/amd64` and
 `linux/arm64` (first published with 0.10.10.55). Tags: the release tag (for example
-`0.12.3.60`), the crate version (`0.12.3`, moves with each release of that version)
+`0.13.0.61`), the crate version (`0.13.0`, moves with each release of that version)
 and `latest`. This is also the way to get full features, including local embeddings,
 on Linux distros older than glibc 2.39 (see [Prebuilt binaries](#prebuilt-binaries)).
 
@@ -637,6 +637,12 @@ and `cert` work on the data directory directly and do not need the daemon.
   period (twice the idle timeout) is over; a slower body fails with `408`. Default: `65536` (64 KiB/s);
   `0` switches the rule off (the idle timeout and deadlines still apply). Lower it for imports over a
   slow link, or on a busy server that reads bodies late; `0` to `1073741824`.
+- `MENTISDB_MAX_CONNECTIONS_PER_PEER`
+  Connections one remote IPv4 address or IPv6 `/64` may hold open across all listeners. Default: `256`;
+  `0` switches the cap off; at most `1000000`. Beyond it plain HTTP gets `503` with `Retry-After`, and TLS
+  is closed before the handshake. Loopback is exempt, so a reverse proxy on the same host is not capped by
+  the daemon (limit connections in the proxy). A proxy or container NAT on another address counts as one
+  peer: raise the cap or set `0`.
 - `MENTISDB_BEARER_TOKEN_ACCESS`
   Require bearer tokens for MCP requests. Default: `false`. Set `true` for remote
   or multi-user MCP servers. This can also be toggled live from the dashboard Settings screen.
@@ -1074,13 +1080,14 @@ REST and MCP errors map to HTTP statuses as follows:
 
 | Status | Meaning |
 |---|---|
-| `400` | Invalid input: malformed JSON, bad UUID, unknown thought type/role, invalid `chain_key`, a result window (`offset + limit`) above 10,000 or a standing-context `per_type_limit` above 100 |
+| `400` | Invalid input: malformed JSON, bad UUID, unknown thought type/role, invalid `chain_key`, an unknown `scope`, `graph.max_depth` above 32 or `graph.max_visited` above 4,096, a result window (`offset + limit`) above 10,000 or a standing-context `per_type_limit` above 100 |
 | `401` | Missing/invalid bearer token, or a token whose scope does not cover the operation |
 | `403` | Permission denied: missing or invalid signature on a signed skill upload, inactive agent, a write the chain's access policy refused, a `Host` outside the allowlist, or an operator-only route (`/v1/agents/keys`, `/v1/agents/keys/revoke`, `/v1/agents/disable`, `/v1/access/policy/set`) |
 | `404` | Unknown chain (see above) or another missing resource |
 | `408` | A request body stopped arriving for `MENTISDB_BODY_IDLE_TIMEOUT_SECS`, a small or anonymous body missed its total deadline (twice that), or any body fell below `MENTISDB_MIN_BODY_BYTES_PER_SEC` (64 KiB/s by default) in a window after its grace period (twice the idle timeout); on every route |
 | `409` | Conflict, e.g. `POST /v1/chains/branch` into a chain key that already exists |
 | `413` | Request body over the route's limit: 2 MiB, or `MENTISDB_MAX_BODY_BYTES` (default 64 MiB) on the import routes for an authenticated caller; over 1 MiB for a read proof (`X-Mentis-Auth`) that does not also send `X-Mentis-Content-Sha256` (see [Large request bodies](#large-request-bodies)). The `mentisdb` CLI and `pymentisdb` send it, so a large `memory import` works |
+| `422` | A search filter array (`thought_types`, `roles`, `tags_any`, `concepts_any`, `agent_ids`, `agent_names`, `agent_owners`) holds more than 100 entries; the message names it. MCP answers invalid params |
 | `500` | Server fault; the body says only `"internal server error"` and details go to the daemon log |
 | `501` | `POST /v1/extract-memories` on a build without the `llm-extraction` feature |
 | `503` | The chain is being migrated or is quarantined; the body names the state, and a migrating chain adds `Retry-After` and `retry_after_secs` (see [Upgrading and chain migrations](#upgrading-and-chain-migrations)). Also, with `Retry-After`, when the in-flight body budget is exhausted (see [Large request bodies](#large-request-bodies)) |
@@ -1236,7 +1243,7 @@ Current ranked-search behavior:
 - when `graph` is enabled alongside non-empty `text`, the backend becomes `lexical_graph` or `hybrid_graph` depending on whether vector scoring is available
 - graph expansion starts from lexical seed hits, walks `refs` and typed `relations`, and can surface supporting context that did not lexically match
 - `as_of` (RFC 3339 timestamp) filters to only relation edges that were valid at the given point in time, using each edge's `valid_at`/`invalid_at` temporal window — edges without temporal bounds are always included
-- `scope` narrows results to thoughts tagged with a matching memory scope (`user`, `session`, or `agent`); omitted scope returns all
+- `scope` narrows results to thoughts tagged with a matching memory scope (`user`, `session`, or `agent`); omitted scope returns all. It applies on top of every other filter (with `tags_any`, a hit needs one of those tags *and* the scope), and an unknown scope is refused with `400`
 - when `text` is absent or blank, the backend falls back to `heuristic`
 - heuristic ordering uses lightweight importance, confidence, and recency signals
 - `total_candidates` counts the hits after filter application and ranked-signal gating, before final `limit` truncation
@@ -1855,28 +1862,11 @@ Dashboard capabilities:
 - thought exploration with grouped ThoughtType filters, refs, and typed relations
 - chain-scoped ranked search with text and live-agent filters
 - grouped context bundles for seed-anchored supporting search context
+- 3D memory view of a chain (*3D view* on its page, or `/dashboard#graph/<chain>`): blocks from oldest to newest, one
+  lane in depth per thought type, height by importance, the hash chain between them and arcs for refs and relations.
+  Select a thought to light up what it links back to and read it; filter, search, or space the blocks by time. *Above* (`V`)
+  looks straight down, and dragging moves around like a map. Up to
+  50,000 thoughts load at once, longer chains by range. Needs WebGL 2; everything is embedded in the binary
 - ranked result inspection in the thought modal, including score breakdowns, matched terms, graph distance, relation kinds, and bundle support preview
 - per-chain vector sidecar inspection plus enable/disable, sync, and rebuild controls
-- agent detail management for display name, description, owner, status, and signing keys
-- latest agent-thought browsing without restarting the daemon after new thoughts are appended
-- chain import from `MEMORY.md`
-- cross-chain agent-memory copy with agent metadata preserved on the target chain
-- skill browsing, summary counts (total / active / revoked / deprecated), diffing, editing into new immutable versions, deprecation, revocation, and permanent delete of revoked skills
-- Settings tab to view and edit all `MENTISDB_*` environment variables with live apply, reset-to-default, and `.env` persistence
-
-Protect the dashboard with `MENTISDB_DASHBOARD_PIN` whenever the daemon is reachable
-outside localhost.
-
-### Host allowlist
-
-One list of `Host` names serves the dashboard, REST and MCP: `localhost`, `127.0.0.1`,
-`[::1]`, the configured `MENTISDB_BIND_HOST`, every entry of
-`MENTISDB_DASHBOARD_ALLOWED_HOSTS` and, when `MENTISDB_BIND_HOST` is `0.0.0.0` or `::`, the
-machine's own interface IPs. A VPS reached by its public IP or DNS name through a loopback
-bind and a reverse proxy lists that name in `MENTISDB_DASHBOARD_ALLOWED_HOSTS`.
-
-**The `my.mentisdb.com` alias is accepted on TLS listeners only** (HTTPS MCP, HTTPS REST and
-the dashboard, whose certificate carries the name). It is a public DNS record that points at
-`127.0.0.1`, but MentisDB does not control it: whoever controls that name (a lapsed domain, a
-compromised registrar account) could serve a page and rebind the name to your loopback
-daemon, and a pla
+- agent detail management for display name, description, o

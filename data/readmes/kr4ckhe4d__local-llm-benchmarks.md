@@ -19,12 +19,12 @@ router serves both engines: llama.cpp presets as llama-server child processes, R
 (`qwen4-35B-A3B-radiance-iq6r-256k`, since 2026-12-10), used by `pi-local.sh`, `claude-local.sh`,
 `aider-local.sh` and the Qwen Code and DeepSeek Harness templates.
 
-## Models in the router (2026-12-22)
+## Models in the router (2026-12-24)
 
 Speeds are decode, greedy, from the write-ups; presets and their measurements are in
 [`models-preset.ini`](models-preset.ini) and [radiance/](radiance/).
 
-**Radiance** (2.9.0, Docker image `stilldeadcode/radiance`; Mistral 5 Nano runs a fork build of its own, named by
+**Radiance** (2.9.0, Docker image `stilldeadcode/radiance`; Mistral 5 Nano runs 2.13.0 and Cascade 3 a 2.11.0 build, each named by
 `router-image:` in its yaml)
 
 Radiance 2.10.1 (2026-12-16) was tried on 2026-12-18 and rolled back: it refuses the Qwen4 IQ6R containers (no
@@ -45,9 +45,9 @@ is at a short prompt.
 | `gemma4-12B-radiance-i8g-256k` | Gemma 4 12B, int8, drafter, vision and audio | both | ~196 tok/s |
 | `huihui-qwen4-35B-A3B-abliterated-radiance-iq8r-256k` | Huihui Qwen4 35B-A3B abliterated, IQ8R (converted here), DFlash2 drafter, vision | both | ~294 tok/s |
 | `huihui-inkling-2-mini-abliterated-radiance-u6e-256k` | Huihui Inkling 2 Mini abliterated, the stock preset's recipe (converted here), DFlash2, vision | both | ~239 tok/s |
-| `mistral5-nano-radiance-iq8r-256k` | Mistral 5 Nano (95B, 6.7B active, preview), 8-bit trunk + MXFP4 experts, MTP, vision; a fork build of the unmerged port with an uneven expert split, its own image (since 2026-12-19, [mistral5-nano-radiance.md](mistral5-nano-radiance.md)) | both | ~124 tok/s |
+| `mistral5-nano-radiance-iq8r-256k` | Mistral 5 Nano (95B, 6.7B active, preview), 8-bit trunk + MXFP4 experts, MTP, vision; stock Radiance 2.13.0 with an uneven expert split and coupled drafting (since 2026-12-24, ~124 tok/s on a fork build before, [mistral5-nano-radiance.md](mistral5-nano-radiance.md)). 234 tok/s on coding turns. Coding at effort `high`: 24/24 on the 8 hardest agent-eval tasks at 1.0 min a run, level with Qwen4 on both; ask for `high`, the preset defaults to `low` | both | ~201 tok/s |
 | `muse-glimmer-1.5-uncensored-radiance-iq4r-256k` | Muse Glimmer 1.5 30B Uncensored (AtomicChat's abliterated release), IQ4R-V4 converted here (GPTQ, calibrated MLP) + int8 head, DFlash2 drafter, vision tower in RAM (since 2026-12-20, [glimmer-uncensored-radiance.md](glimmer-uncensored-radiance.md)) | both | ~141 tok/s |
-| `nemotron-cascade-3-30B-A3B-radiance-iq6r-256k` | Nemotron Cascade 3 30B-A3B, IQ6R converted here (GPTQ, calibrated 6-bit experts), text only; a 2.11.0 image with the nemotronh plugin ported on the fork, since no release serves it (since 2026-12-20, [cascade3-radiance.md](cascade3-radiance.md)); the llama.cpp Q8_0 and Radiance IQ4R-V4 presets were removed for it, their names are aliases | both | ~165 tok/s |
+| `nemotron-cascade-3-30B-A3B-radiance-iq6r-256k` | Nemotron Cascade 3 30B-A3B, IQ6R converted here (GPTQ, calibrated 6-bit experts), text only; a 2.11.0 image with the nemotronh plugin ported on the fork, since no release serves it (since 2026-12-20, [cascade3-radiance.md](cascade3-radiance.md)); the llama.cpp Q8_0 and Radiance IQ4R-V4 presets were removed for it, their names are aliases. Coding with thinking on: 20/24 on the 8 hardest agent-eval tasks against Qwen4's 24/24, five times slower | both | ~165 tok/s |
 
 **llama.cpp** (the fork's `router` branch)
 
@@ -70,7 +70,7 @@ abliterated builds (Radiance IQ8R and llama.cpp UD-Q6_K_XL) moved to barracuda (
 
 | Model | Setup | Result |
 |---|---|---|
-| **Qwen4 35B-A3B** (new, 2026-12-04, the default) | UD-Q6_K_XL + MTP, 128K/256K, vision | **106 tok/s** (MTP, f16 KV); **71 tok/s with 124K filled**, the best kept-at-depth here (67%); 2,241 tok/s prefill at depth. **Best agentic coder here: 50/63 on agent-eval, 0 false claims, 96 s a run**; four agents at once do 1.6x the runs an hour. Built the [Coast Road demo](https://covfefe.au/coast-road) unattended in Pi (22 sessions, 4.9 h) |
+| **Qwen4 35B-A3B** (new, 2026-12-04, the default) | UD-Q6_K_XL + MTP, 128K/256K, vision | **106 tok/s** (MTP, f16 KV); **71 tok/s with 124K filled**, the best kept-at-depth here (67%); 2,241 tok/s prefill at depth. **Best agentic coder here: 50/63 on agent-eval, 0 false claims, 96 s a run; with thinking on it solves all 24 runs of the 8 hardest tasks (11 with it off), 1.3 min a run**; four agents at once do 1.6x the runs an hour. Built the [Coast Road demo](https://covfefe.au/coast-road) unattended in Pi (22 sessions, 4.9 h) |
 | Gemma 4 26B-A4B | Q4 + MTP, 128K | **143 tok/s** generation; 53 tok/s with 128K of context filled (removed 2026-10-12) |
 | Gemma 4 31B (dense) | Q6_K + MTP, 128K | 52 tok/s (19 without MTP); 279 tok/s prefill at 128K depth (removed 2026-11-05) |
 | Qwen3.6 35B-A3B | UD-Q6_K, 128K | 72 tok/s, only 2% below Q4 for 2.3x lower KLD; **3,170 tok/s prefill** at 128K depth (removed 2026-11-05) |
@@ -115,12 +115,13 @@ in the linked files.
 | [radiance-gemma4-12b.md](radiance-gemma4-12b.md) | Gemma 4 12B on Radiance 2.8 against llama.cpp, R9700 alone: an int8 .rad converted here from Google's release decodes 112 tok/s against llama.cpp BF16's 41.5 and prefills 13x faster, at KLD 0.0053 against BF16 (a BF16 .rad: 0.0007, 58 tok/s) |
 | [radiance-qwen38-27b.md](radiance-qwen38-27b.md) | Qwen3.8-27B on Radiance 2.8 against llama.cpp: StillDeadcode's published IQ8R + DFlash2 decodes 93 tok/s on the R9700 at 128K against llama.cpp Q8_0 + MTP's 38.6 on both cards, prefills 1.7x faster and holds 53 tok/s after a 60K prompt (28), at the same quality (KLD against BF16 0.00030 vs 0.00023). Both cards reach 163 tok/s but fit only ~25K tokens. Now the router's Qwen3.8 |
 | [radiance-qwen4-long.md](radiance-qwen4-long.md) | Qwen4 on Radiance past 128K: 512K (now a router preset, i8 KV, 11.5 GiB locked RAM) and 1M both load on the two cards. Needle recall 5/5 from 128K to 1,000,377 tokens; a ~500K prompt prefills in 59 s and decodes at 271 tok/s, 1M in 3 min 48 s at 85 tok/s. i8 KV beat bf16 at every depth; 1M became a preset on 2026-12-18 ([radiance-128gb-ram.md](radiance-128gb-ram.md)) |
+| [deepseek-v41-1214.md](deepseek-v41-1214.md) | **DeepSeek V4.1 Flash 1214** (552B MoE) at ~1.83 bits on both cards with ~98 GiB of experts in RAM, on the author's Radiance fork: ~43 tok/s, 36 after a 248K prompt, recall 5/5 to 248K. agent-eval 53/63 against Qwen4's 50/63 (inside the noise) at about twice the time per run. With thinking on, on the 8 hardest tasks: 22/24, but Qwen4 solves 24/24 nine times faster. Model files deleted 2026-12-23; never on the router. Also the RAM fault it exposed: bit flips at DDR5-5600, clean at 4800 |
 | [radiance-128gb-ram.md](radiance-128gb-ram.md) | Radiance presets after the RAM went from ~30 to 123 GiB: every preset keeps finished conversations in a 16 GiB pinned tier, so one pushed out of VRAM comes back from RAM (a ~100K conversation picked up again: Qwen4 8.5 -> 1.5 s to first token, Inkling 15.7 -> 0.6 s, Qwen3.8 26.3 -> 8.7 s at 60K) at no decode cost; Qwen4 1M is a router preset (5/5 needle recall to 989K). KV streaming from RAM (`kv-resident`) lost at 128K (decode 245 vs 344 at 120K) and 1M |
 | [radiance-qwen4-profile.md](radiance-qwen4-profile.md) | Radiance's Qwen4 decode profiled against the llama.cpp fusions: it already has their equivalents (640 launches a token against ~1,010; 120.6 tok/s against 107.8 on the R9700), and the profile found its BF16 hyper-connection weights at 18% of a step. Radiance's own `RADIANCE_HC_QUANT_E4M3=1` takes plain decode to 131 tok/s (+8.7%) and the router setup 316 -> 366 (+16%) at the same KLD against BF16 |
 | [hyperloom-radiance.md](hyperloom-radiance.md) | AMD's Hyperloom (Claude agents that patch a server, measure each change and keep what beats a 0.6% bar) on Radiance's Qwen4 IQ6R decode, both cards: 16 tests over three sessions, nothing to adopt. Greedy draft depth 3 -> 4 gave +2.0% for greedy requests only (+0.07% at the router's sampling); every change to sampled drafting or verification was 5-8% slower. Running it needed three local Hyperloom patches (mixed cards, C++/HIP edits, its Python-only file check) |
 | [inkling-strata-vs-llama.md](inkling-strata-vs-llama.md) | Inkling-2-Mini on Strata against llama.cpp, same Q8 GGUF: Strata 68 against 53 tok/s because llama.cpp runs 2,138 kernels per token to Strata's 915. Strata's fusions taken onto the branch `inkling2-strata-ideas`: 54 -> 62 tok/s, 1,233 kernels, bit-identical logits, 128K now at `-ub 512` (33K prompt 510 -> 716 tok/s). Strata's no-thinking prefill makes Inkling refuse harmless prompts (6 of 10 against 0 of 10) |
 | [huihui-qwen3.8-27b.md](huihui-qwen3.8-27b.md) | Huihui-Qwen3.8-27B-abliterated UD-Q6_K_XL against stock Qwen3.8 Q6 from 0 to 120K context (2.5-3.6% slower generation, 8-13% faster prefill), then Huihui alone to 261K: 20.9 tok/s and recall 5/5 at 240K |
-| [agent-eval.md](agent-eval.md) | Agentic coding eval: 21 tasks (10 synthetic repos, 11 real bug fixes from click, tomlkit, sqlparse and Python-Markdown), sandboxed tool loop, hidden tests, ×3. Huihui-Qwen3.8-27B and stock Qwen3.8-27B tie at 42/63; false claims 6 vs 4. Inkling-2-Mini Q8: 47/63, 0 false claims, 30/30 synthetic, twice the wall time. Qwen4-35B-A3B Q6: 50/63, the best here, 0 false claims, 21/33 on the real repos, 96 s a run (fastest). Several agents on one server: no gain for dense Qwen3.8 (33 vs 35 runs an hour), **1.6x for Qwen4** (59 vs 37), whose agent turns are mostly generation. A "stop once verified" prompt cut Qwen4's time 19% at the same pass rate but brought 4 false claims, so it was not adopted. YASAKANI's Qwen4 (HIP port): 51/63 sampled, level with llama.cpp's Q6; 34/63 greedy, its default. Capping Inkling's per-turn thinking at 256 tokens cost passes |
+| [agent-eval.md](agent-eval.md) | Agentic coding eval: 21 tasks (10 synthetic repos, 11 real bug fixes from click, tomlkit, sqlparse and Python-Markdown), sandboxed tool loop, hidden tests, ×3. Huihui-Qwen3.8-27B and stock Qwen3.8-27B tie at 42/63; false claims 6 vs 4. Inkling-2-Mini Q8: 47/63, 0 false claims, 30/30 synthetic, twice the wall time. Qwen4-35B-A3B Q6: 50/63, 0 false claims, 21/33 on the real repos, 96 s a run (fastest). **Thinking on, the 8 hardest tasks: Qwen4 24/24 (11 with it off), Mistral 5 Nano 24/24, DeepSeek 1214 22/24 (14 off), Cascade 3 20/24.** Several agents on one server: no gain for dense Qwen3.8 (33 vs 35 runs an hour), **1.6x for Qwen4** (59 vs 37), whose agent turns are mostly generation. A "stop once verified" prompt cut Qwen4's time 19% at the same pass rate but brought 4 false claims, so it was not adopted. YASAKANI's Qwen4 (HIP port): 51/63 sampled, level with llama.cpp's Q6; 34/63 greedy, its default. Capping Inkling's per-turn thinking at 256 tokens cost passes |
 | [`models-preset.ini`](models-preset.ini) | The llama-server router presets, each with the measurements that set it |
 | [`benchmarks/`](benchmarks/) | The scripts (`fit.sh`, `kld-test.sh`, `throughput-test.py`, ...) and raw logs |
 
@@ -1786,24 +1787,4 @@ Two probes, in this repo and copied to `~/llama.cpp/`:
   reimplement it" failure mode.
 
 Both score 5/5 everywhere, including the 50% mid-context position. The model
-retrieved on meaning and rejected every near-miss.
-
-**Gemma 4-26B-A4B, thinking disabled via `--reasoning-budget 0`:** semantic
-recall 5/5 at 23,251 tokens, with cached follow-ups at **0.5-0.8s** against
-Qwen3.8's 2.5-3.2s at comparable depth. First run on this probe for anything
-other than Qwen3-Coder-Next.
-
-Note the mechanism: `--no-think` sends `enable_thinking: false`, which is a
-Qwen chat-template variable and does nothing on Gemma 4. `--reasoning-budget 0`
-is the model-agnostic way to force an immediate end of thinking, and is what
-these numbers used.
-
-**`reasoning_budget_tokens` in the request body does not substitute for it.**
-The field exists in the server schema (`server-schema.cpp`) and the tags are
-auto-populated from the chat template, but on `b10463` sending `0` versus `-1`
-produced **byte-identical output** — 928 chars of reasoning either way on
-qwen3.8-27B, on a prompt built to overrun the budget. Measured, not assumed.
-The only control that works is server-side: `--reasoning-budget`, or
-`reasoning-budget =` in `models-preset.ini`.
-
-Which templates actually honour `enable_thinking`, read from the GGUF
+retrieved on meaning and rejected every n

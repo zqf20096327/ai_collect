@@ -805,7 +805,9 @@ https://github.com/ipudu/awesome-molecular-dynamics
 
 
 
-
+* **Injecting new chemistry into a machine-learned coarse-grained protein foundation model** [2026]  
+Luca Sagresti, Lorenzo Giambagli, Jacopo Venturin, Klara Bonneau, Cecilia Clementi.  
+[arXiv:2612.31603(2026)](https://doi.org/10.48550/arXiv.2612.31603) | [code](https://github.com/ClementiGroup/mlcg)  
 
 * **Towards Atomistic Fidelity in Martini 3: A High-Resolution Protein Model** [2026]  
 Luís Borges-Araújo, Ilias Patmanidis, Valentina Corradi, Kasper B. Pedersen, Thaísa J. Uzan, Hanif M. Khan, Hafez Razmazma, Amita Rani Sahoo, Marc Gueroult, Thilo Duve, Luis F. Cofas-Vargas, F. Emil Thomasen, Fran Bačić Toplek, Christopher Brasnett, Satyajit Mayor, Melanie König, Tugba N. Ozturk, Fabian Grünewald, Solomon Aryee, Kai S. Stroh, Peter C. Kroon, Ana Borges-Araújo, Ayan Majumder, Sangram Prusty, Khaled Mehy-Dine, Sebastian Jimenez-Millan, Alex Peralvarez-Marin, Tatiana I. Morozova, Fabio Lolicato, Alexandre S. de Araujo, Matthieu Chavent, Marco Cecchini, Ivan R. Sasselli, Helgi I. Ingólfsson, Manuel N. Melo, John E. Straub, Matthias Buck, Sebastian Thallmair, Adolfo B. Poma, Phillip J. Stansfeld, Kresten Lindorff-Larsen, Siewert J. Marrink, D. Peter Tieleman, Paulo C. T. Souza.  
@@ -1516,9 +1518,4 @@ Riccardo Solazzo, Igor Gordiy, Sereina Riniker.
 [ChemRxiv (2026)](https://doi.org/10.26434/chemrxiv.15001723/v1) | [code](https://github.com/rinikerlab/rest2_ampmm)  
 
 * **Performance-Based Selection of Machine Learning Interatomic Potentials for Studying Solid-State Electrolytes** [2026]  
-Donghee Chang, Amir Taqieddin, and Forrest Laskowski.  
-[Chem. Mater. (2026)](https://doi.org/10.1021/acs.chemmater.5c02352)  
-
-* **Importance of Electronic Entropy for Machine Learning Interatomic Potentials** [2026]  
-Martin Hoffmann Petersen, Steen Lysgaard, Arghya Bhowmik, Kedar Hippalgaonkar, Juan Maria Garcia Lastra.  
-[arXiv:2603.26471 (2026)](https:
+Donghee Chang, Amir Taqieddin, and Forrest Laskowski. 

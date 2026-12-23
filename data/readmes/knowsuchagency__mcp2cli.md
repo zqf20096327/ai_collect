@@ -13,7 +13,7 @@ go install github.com/knowsuchagency/mcp2cli/v4@latest
 mcp2cli --version
 ```
 
-Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.3.0` to pin a release.
+Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.4.2` to pin a release.
 
 To build from a checkout instead:
 
@@ -213,6 +213,10 @@ mcp2cli --mcp-stdio "npx @modelcontextprotocol/server-filesystem /tmp" \
 mcp2cli --mcp-stdio "node server.js" --env API_KEY=sk-... --env DEBUG=1 \
   search --query "test"
 ```
+
+When a tool parameter's schema allows `null`, `--help` marks it `(or null)` and
+`--name null` sends JSON `null`, for example to clear a value. To send the text
+`"null"` instead, use `--req-json '{"name": "null"}'`.
 
 ### Raw tool definitions (`--schema`)
 

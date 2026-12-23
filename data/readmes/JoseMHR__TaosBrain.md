@@ -52,7 +52,7 @@ TaosBrain/
 ├── temas/                  # 158 carpetas temáticas (index.html + en/fr/it/de/pt.html)
 ├── i18n/                   # Diccionarios completos de interfaz y catálogo en 6 idiomas
 ├── _comun/                 # Motor compartido de renderizado, navegación y estilos (tema.js, tema.css)
-├── _herramientas/          # Validador automático (revisar.js) y comprobador de traducciones
+├── _herramientas/          # Validador (revisar.js), traducciones y SEO: metadatos y sitemap.xml (seo.js)
 └── _plantilla/             # Plantilla base y guía de redacción para nuevos temas
 ```
 

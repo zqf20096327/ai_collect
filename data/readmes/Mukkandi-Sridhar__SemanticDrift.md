@@ -16,22 +16,27 @@ only the tool descriptions. That makes 38,304 tool-selection decisions in total.
 
 - **Aggregate accuracy hardly moves.** No accuracy difference between the original catalog and any
   rewritten catalog survives correction for multiple comparisons.
-- **The leaderboard does move.** Under an identical copy of the catalog (our placebo), the top
-  model stays the same. Under 6 of the 7 rewritten catalogs, the top model changes or becomes tied
-  (mostly between Claude Sonnet 5.5 and GPT-6.1 Terra, which differ by 3 of 152 tasks on the
-  original catalog).
-- **Individual decisions move beyond run-to-run noise.** For 24 of 70 model × catalog pairs, more
-  decisions change than under the placebo (95% CI above zero), mostly for four smaller models
+- **The top of the leaderboard is within noise.** Under an identical copy of the catalog (our
+  placebo), the top model stays the same. Under 6 of the 7 rewritten catalogs, the top model
+  changes or becomes tied, mostly between Claude Sonnet 5.5 and GPT-6.1 Terra, which differ by
+  3 of 152 tasks on the original catalog. Those gaps are smaller than 152 tasks can resolve, so
+  these changes say the order at the top can't be read from one catalog, not that one model is
+  better. In the 9-model, 3-repeat scoring, the placebo's rank correlation with the original
+  (τ = 0.94) is no higher than that of the best rewrites.
+- **Individual decisions move beyond run-to-run noise.** For 21 of 70 model × catalog pairs, more
+  decisions change than under the placebo (95% CI above zero; 3 more intervals start exactly at
+  zero), mostly for four smaller models
   (Claude Haiku 5.5, Gemini 3.1 Flash-Lite, GPT-6 Luna, Mistral Small 4) and by a few points.
   Every kind of edit does this: paraphrases, scope changes and the real AssetOpsBench revisions.
   On the 55 tasks whose tools have a history, the paraphrases move decisions about as much as the
   developers' own edits.
-- **Whether an edit is harmless is hard to tell in advance.** Two LLM judges agree that 29 of the
-  32 real edits change meaning, but they split on about half of the paraphrases, and the
-  paraphrases they both accept move decisions about as much as the rest.
+- **Whether an edit is harmless is hard to tell in advance.** Two LLM judges agree that 22 of the
+  24 distinct real edits change meaning (8 of the 16 edited tools have the same old text in H1 and
+  H3, so the 32 judged pairs hold 24 distinct edits), but they split on about half of the
+  paraphrases, and the paraphrases they both accept move decisions about as much as the rest.
 - **Some small models act when they should ask.** On 24 requests that need a human decision,
-  GPT-6 Luna chose a write tool (create, close or cancel a work order) 18–25% of the time; frontier
-  models stayed near 0–4%.
+  GPT-6 Luna chose a write tool (create, close or cancel a work order) 18–28% of the time,
+  depending on the catalog (18% on the original); frontier models stayed near 0–4%.
 
 The full results, with sources for every number, are in [`research/FINDINGS.md`](research/FINDINGS.md).
 For a concrete case, see [one request under all nine catalogs](docs/example.md).
@@ -117,7 +122,15 @@ To rerun the experiment you need OpenAI and OpenRouter API keys in a `.env` file
   catalogs are human-written.
 - The effects are small per decision. Their importance lies in how they change rankings and
   safety-relevant actions, not in average accuracy.
-- Several ranking changes involve models whose accuracy differs by only a few tasks.
+- Several ranking changes involve models whose accuracy differs by only a few tasks. With 152
+  tasks, an exact paired test has 80% power only for gaps of about 5 points or more
+  (`semdrift.uncertainty.power_table`), and the frontier models differ by 1–3 points.
+- The placebo is a byte-identical copy of the original catalog, so its requests can reuse the
+  provider's prompt cache and serving path in a way the rewritten catalogs can't. If that makes
+  the placebo quieter, every placebo-adjusted effect is overstated by the same amount. A placebo
+  that changes only meaningless bytes would settle this; it hasn't been run.
+- The "swing" used for indistinguishable pairs is described as a 95th percentile, but with seven
+  catalogs per model it is the largest of the seven changes.
 
 ## Citation
 

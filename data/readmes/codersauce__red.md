@@ -18,9 +18,9 @@ without moving your cursor.
 [Documentation](#documentation) ·
 [Community](https://discord.gg/5PWvAUNRHU)
 
-<!-- current-release: 0.16.3 -->
+<!-- current-release: 0.17.0 -->
 The current documented release is
-[v0.16.3](https://github.com/codersauce/red/releases/tag/v0.16.3).
+[v0.17.0](https://github.com/codersauce/red/releases/tag/v0.17.0).
 
 ![Red editing its Rust rendering pipeline with the project tree open](docs/images/editor-overview.jpg)
 
@@ -92,7 +92,7 @@ Both packages provide the `red-editor` command.
 To pin a release or choose another directory:
 
 ```shell
-RED_VERSION=0.16.3 RED_INSTALL_DIR="$HOME/bin" \
+RED_VERSION=0.17.0 RED_INSTALL_DIR="$HOME/bin" \
   sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://getred.dev/install.sh)"
 ```
 
@@ -202,10 +202,10 @@ The current release includes:
 - Normal, Insert, Visual, Visual Line, Visual Block, and Command modes with
   expanding Vim motion and editing compatibility
 - optional [Helix editing](#helix-editing), built in and off by default
-- tree-sitter highlighting for Rust, Python, Markdown, JavaScript, TypeScript/TSX,
+- tree-sitter highlighting for Rust, Python, Blood, Markdown, JavaScript, TypeScript/TSX,
   JSON, TOML, YAML, HTML, Bash, Fish, PowerShell, Lua, and Husk
 - a first-party Husk language server plus built-in LSP defaults for Rust,
-  Python, Fish, TypeScript/JavaScript, Markdown, JSON, TOML, YAML, and Lua
+  Python, Blood, Fish, TypeScript/JavaScript, Markdown, JSON, TOML, YAML, and Lua
 - command and keymap discovery, fuzzy files, buffer navigation, symbols,
   references, project search, and diagnostics
 - native Git gutter signs, hunk actions, and a full-screen workspace for

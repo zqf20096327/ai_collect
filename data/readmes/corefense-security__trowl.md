@@ -17,14 +17,14 @@ Trowl is a post-build security scanner for embedded Linux images. It unpacks the
 Given an SBOM (`--sbom`), it compares its contents against what the image ships. With the matching kernel source (`--kernel-tree`), Trowl assigns VEX statuses to kernel CVEs and flags where they disagree with the SBOM.
 
 <p align="center">
-  <img src="assets/overview.png" alt="Trowl report overview of a Yocto core-image-minimal scan: key summary, unpatched CVEs, mounts, SBOM vs image and hardening coverage" width="900">
+  <img src="assets/overview.png" alt="Trowl report overview of a Yocto core-image-minimal scan: AI key summary, affected CVEs, secrets, mounts, SBOM vs image and hardening coverage" width="900">
 </p>
 
 ## What it checks
 - Privileged binaries and compiler hardening (e.g., NX, CFI, PIE, stack protection)
 - Kernel hardening (configurations, unsigned modules)
 - Filesystem security
-- Secrets and private keys
+- Secrets, private keys and weak crypto (key strength, certificate expiry)
 - SBOM dependencies and image discrepancies
 - Known CVEs, fixes, available kernel backports
 - SBOM VEX disagreements (e.g. code compiled but `.ko` module not shipped)

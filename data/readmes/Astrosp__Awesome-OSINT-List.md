@@ -294,6 +294,7 @@ Data Leak, scam, username, domain, social
 
 - [r/RealOrAI](https://www.reddit.com/r/RealOrAI/) - Reddit community for detecting AI-generated content.
 - [SlopTotal](https://sloptotal.com/) - Open-source AI text detector that runs 23 detection engines on pasted text, a URL or a document and shows each engine's score. Can also be self-hosted.
+- [IsThisPhoto.ai](https://isthisphoto.ai/) - Browser-based AI photo detector and image forensics workspace for inspecting EXIF metadata, C2PA Content Credentials, and compression heatmaps locally.
 
 ### AI Model Repository & Tools
 
@@ -655,6 +656,7 @@ It takes a 'snapshot' of a webpage that will always be online even if the origin
 - [Consumer Reports Security Planner](https://securityplanner.consumerreports.org/) - Get personalized recommendations to cut down on data collection and secure sensitive personal info.
 - [Security in a Box](https://securityinabox.org/en/) - Digital security tools and tactics.
 - [PRISM Break](https://prism-break.org/en/) - Opt out of global data survelliance programs like PRISM, XKeyscore and Tempora.
+- [F*ck Data Brokers](https://databrokers.dev/) - MIT-licensed local tool for preparing data-broker removal requests through your own mailbox; it does not search broker sites or prove deletion.
 - [Security First - Umbrella](https://secfirst.org/umbrella/) - Umbrella is the only security handbook you'll ever need in a free, open source app. It's up-to-date information you can trust. And it's always in your pocket.
 - [Matweb.info](https://matweb.info/) - Remove Metadata The file you see is just the tip of the iceberg. Remove the hidden metadata with MAT2.
 - [Metacleaner.com](https://metacleaner.com/) - MetaCleaner helps you stay anonymous Clean your files MetaData online.
@@ -1072,13 +1074,4 @@ It takes a 'snapshot' of a webpage that will always be online even if the origin
 - [Unlistedvideos.com](https://unlistedvideos.com/) - A website for submitting, searching for, and watching unlisted YouTube videos.
 - [Youtube Comments Downloader](https://youtubecommentsdownloader.com/) - Effortlessly export comments from YouTube videos, live streams, shorts, and community posts. Perfect for YouTubers, social media managers, researchers [PAID].
 - [ActiveTK](https://www.activetk.jp/tools/yt-not-well-known) - Search for YouTube videos filtered by number of views or likes.
-- [youtubetranscript](https://youtubetranscript.com/) - Extremely fast free online service for converting YouTube videos to text. Not perfect quality, but quite acceptable and very fast.
-- [Voqusa](https://www.voqusa.com/) - Free web tool and Chrome extension that converts a public TikTok, YouTube Shorts or Instagram Reels link into a text transcript with timestamps; useful for quoting and archiving short-video claims.
-
-<br>
-
-[⇧ Top](#index)
-
-## Reddit
-
-- [Vapo
+- [youtubetranscript](https://youtubetranscript.com/) - Extremely fast fr

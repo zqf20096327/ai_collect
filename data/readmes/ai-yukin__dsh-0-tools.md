@@ -2,6 +2,21 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
+## 30 秒上手
+
+给编程零基础的用户：一个脚本装好 DSH + 免费模型，不烧额度。
+
+```bash
+git clone https://github.com/ai-yukin/dsh-0-tools.git
+cd dsh-0-tools
+install.bat                          # Windows：双击运行
+# macOS / Linux 用：chmod +x install.sh && ./install.sh
+```
+
+装完桌面会出现「DeepSeek Harness」快捷方式。双击打开 → 在「① 零费用·免费模型管家中心」配一款免费模型（推荐智谱 GLM-4.7-Flash，注册即用）→ 直接开始对话。
+
+> 前置条件：**Node.js ≥ 24.9**（DSH 0.2.2 起强制要求；DSH 0.4+ 暂未适配）。完整图文步骤见下文「安装与使用」。
+
 ## 零号工具是什么
 
 零号工具是面向编程零基础的用户、初次使用 DeepSeek Harness（以下简称 DSH）场景而设计的工具，具有「零门槛、零费用、零失控、零困惑、零中断、零遗忘」的特性，希望帮助零基础用户获得更好的使用体验。
@@ -14,7 +29,7 @@
 **零门槛 · 零费用 · 零失控 · 零困惑 · 零中断 · 零遗忘**
 
 1. **【零门槛】** 一键安装 DSH 及本工具，桌面自动生成快捷方式，Windows / macOS / Linux 通用；
-2. **【零费用】** 一键接入多款国内可访问的永久免费大模型（智谱 / 硅基流动 / 讯飞星火 / OpenRouter / ……），配置后在关键时刻自动测速、超时智能提示，且**不烧免费额度**；
+2. **【零费用】** 一键接入多款国内可访问的免费大模型（智谱 / 硅基流动 / 讯飞星火 / OpenRouter / ……；其中讯飞星火为限时免费），配置后在关键时刻自动测速、超时智能提示，且**不烧免费额度**；
 3. **【零失控】** 若选择调用 DeepSeek 官方模型 API，将在 DSH 界面实时提示当前是高峰时段（原价）还是空闲时段（半价）；
 4. **【零困惑】** 小白帮助中心汇总 DSH 官方资料与社区精选资源，新手快速上手。
 
@@ -26,7 +41,7 @@
 
 ## 当前版本与兼容范围
 
-- 当前版本：**v1.17.1**
+- 当前版本：**v1.17.2**
 - 兼容 DSH 版本：**`0.1.5` ~ `0.3.x`**（实测适配 `0.1.7-rc.2` 与 `0.2.0-rc.2`；`0.3.0-rc.4` 已完成接口级静态核对）
   - DSH `0.1.x`、`0.2.x`、`0.3.x` 用**同一个插件包**，无需切换版本。
   - 关于 `0.3`：其破坏性变更集中在 `agent-loop` / `agents` 配置 / 会话投影，本插件未使用这些 API；已核对 `0.3.0-rc.4` 仍保留 `__ModuleLoader__` 加载协议、`sidebar.footer.action` 与 `settings.section` 两个插槽、`settings.*` / `credentials.*` 全部 RPC。**尚未在 0.3 实机上跑完整回归**，遇到问题请提 Issue。
@@ -37,13 +52,13 @@
 
 ## 免费模型清单
 
-零号工具目前接入 4 款永久免费大模型，建议全部配齐——当某个模型繁忙或报错时，可有更多更快更稳定免费模型备选，实现"模型越多，可切换的选择越多"：
+零号工具目前接入 4 款免费大模型（讯飞星火为官方标注的「限时免费」，其余长期免费），建议全部配齐——当某个模型繁忙或报错时，可有更多更快更稳定免费模型备选，实现"模型越多，可切换的选择越多"：
 
 | 模型 | 提供方 | 特点 |
 |------|--------|------|
 | GLM-4.7-Flash + GLM-4.6V-Flash | 智谱 | 文本 + 图片理解，永久免费 |
 | Qwen3-8B、Qwen2.5-7B、GLM-4-9B、DeepSeek-R1 蒸馏版等 | 硅基流动 | 永久免费，国内直连，128K上下文，支持工具调用 |
-| Spark-X2.6-1.7B | 讯飞星火 | 永久免费，1M 超长上下文，国内直连（X2.5 已于 2026-12-16 下线） |
+| Spark-X2.6-1.7B | 讯飞星火 | 限时免费（官方标注，0 元/百万 tokens），1M 超长上下文，国内直连（X2.5 已于 2026-12-16 下线） |
 | OpenRouter 免费池（`openrouter/free`） | OpenRouter | 官方免费路由，只从免费模型里挑，某款下架自动绕开 |
 
 > 每款模型均提供专属图文教程页，在"① 零费用·免费模型管家中心"点击「引导教程」即可查看手把手注册步骤。
@@ -71,6 +86,8 @@ cd dsh-0-tools
 > ```bash
 > git clone https://gitee.com/ai-yukin/dsh-0-tools.git
 > ```
+>
+> 不想装 Git 也行，直接从 [Gitee 发行版](https://gitee.com/ai-yukin/dsh-0-tools/releases) 下载 `dsh-0-tools-vX.Y.Z.zip`，国内直连、无需登录。
 
 **判断你拿到的版本是不是最新**：打开目录下的 `package.json`，看 `"version"` 字段。
 当前最新版本见本文开头的「当前版本与兼容范围」。
@@ -142,22 +159,24 @@ cd dsh-0-tools
 
 - **GitHub 主仓库**：`https://github.com/ai-yukin/dsh-0-tools`
 - **Gitee 镜像**：`https://gitee.com/ai-yukin/dsh-0-tools`
+- **Gitee 发行版（免 Git 直下 zip）**：`https://gitee.com/ai-yukin/dsh-0-tools/releases`
 
 说明：
 
 - 本仓库以 **GitHub 为主源仓库**，Gitee 为国内镜像。镜像由 GitHub Actions 自动同步（推送到 `main` 即触发），内容与主仓库保持一致；
 - Gitee 现已统一使用 `main` 作为唯一分支，早期遗留的 `master` 分支已删除，因此首页展示的 README 就是最新版；
-- 国内用户推荐从 Gitee 下载，访问速度更稳定；
+- 国内用户推荐从 Gitee 下载，访问速度更稳定；不想装 Git 的，直接去 [Gitee 发行版页](https://gitee.com/ai-yukin/dsh-0-tools/releases) 下 `dsh-0-tools-vX.Y.Z.zip`；
 - 如需反馈问题或建议，请在 GitHub 主仓库的 Issues 中提交。
 
-> **获取源码的三种方式**（都拿到同一份最新版）：
+> **获取源码的四种方式**（都拿到同一份最新版）：
 > | 方式 | 命令 / 位置 | 适合 |
 > |---|---|---|
 > | Git 克隆 | `git clone https://github.com/ai-yukin/dsh-0-tools.git` | 想要后续能`git pull` 升级 |
-> | Release 压缩包 | GitHub 仓库右侧 **Releases** → 下载 `dsh-0-tools-vX.Y.Z.zip` | 只想一次性安装，不想用 Git |
-> | Gitee 镜像 | `git clone https://gitee.com/ai-yukin/dsh-0-tools.git` | 国内网络访问 GitHub 慢 |
+> | Release 压缩包（GitHub） | GitHub 仓库右侧 **Releases** → 下载 `dsh-0-tools-vX.Y.Z.zip` | 只想一次性安装，不想用 Git |
+> | Release 压缩包（Gitee） | Gitee 仓库 **发行版** → 下载 `dsh-0-tools-vX.Y.Z.zip` | 国内直连、不想装 Git |
+> | Gitee 镜像 | `git clone https://gitee.com/ai-yukin/dsh-0-tools.git` | 国内访问 GitHub 慢，但想跟着升级 |
 >
-> Release 压缩包由 GitHub Actions 在推送 `v*` 标签时自动生成，
+> Release 压缩包由 GitHub Actions 在推送 `v*` 标签时自动生成，**GitHub 与 Gitee 各一份、内容相同**，
 > 内含顶层目录 `dsh-0-tools-vX.Y.Z/`，**解压后在解压出的目录里**运行安装脚本即可。
 
 ## 兼容性

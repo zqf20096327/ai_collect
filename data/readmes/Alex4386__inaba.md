@@ -70,6 +70,10 @@ inaba-server serve --listen :8080 --public-url https://inaba.example.com
 
 This one also prints the one-time link when it starts for the first time.
 
+### Or on the Mac you code on
+
+Just the one Mac? Inaba.app can be the server too: pick **Use this Mac** when it first asks for a server, or turn on **Run a server on this Mac** in Settings › General, which also makes its first account and connects the Mac to it. It runs while the app does, and only this Mac can reach it until you allow other devices.
+
 ### Then, on machines you code on
 
 Open your server in the browser and click **Add host**. It shows the one command to run on the machine, for macOS and Linux or for Windows, with your server's address already in it: copy, paste, done.
@@ -102,6 +106,20 @@ curl -fsSL https://raw.githubusercontent.com/Alex4386/inaba/main/scripts/install
 ```powershell
 $env:INABA_CHANNEL = 'pre-release'; irm https://raw.githubusercontent.com/Alex4386/inaba/main/scripts/install.ps1 | iex   # or 'release'
 ```
+
+</details>
+
+<details>
+<summary>Homebrew</summary>
+
+```sh
+brew tap alex4386/tap
+brew install inaba            # the host
+brew install inaba-server     # the server
+brew install --cask inaba-app # the Mac app (Inaba.app)
+```
+
+Each follows the newest release, pre-releases included. Update them with `brew upgrade`.
 
 </details>
 

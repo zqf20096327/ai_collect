@@ -10,17 +10,17 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-Crabforge exposes a single authenticated HTTP endpoint on the local machine. Clients select an upstream model by its `provider/model` ID or use a stable `group/name` ID for a routing policy. The Flutter desktop application and the CLI share a Rust gateway, model catalog and settings directory.
+Crabforge serves model APIs, subscription accounts and local GGUF inference through one authenticated HTTP gateway. Address an upstream as `provider/model` or use `group/name` to apply a routing policy. The desktop console and CLI share the Rust gateway, model catalog and settings directory.
 
 The gateway accepts OpenAI Chat Completions and Responses, Anthropic Messages, and Gemini Developer API requests. It forwards native calls and translates supported generation requests between protocols. Tool calls, reasoning controls, media generation and usage data depend on the upstream model and endpoint.
 
 ![Windows Routes view showing one request and two upstream attempts](docs/screenshots/windows-0.1.8/routes-en.png)
 
-*Windows integration test with local upstreams. The first attempt returned HTTP 503. The second streamed a successful response. Select a path to inspect the attempts for that request.*
+*Crabforge 0.1.8 on Windows with local upstreams. The first attempt returned HTTP 503 and the second streamed a reply.*
 
 ## Installation
 
-Download the package and its `.sha256` file from the [same release](https://github.com/blueokanna/Crabforge/releases). This README describes the source tree. For an older release, use the documentation at its Git tag.
+This source tree builds the Rust workspace and desktop assets at `0.1.9`. The Flutter application uses `0.1.9+1`. For a published build, download the package and its `.sha256` file from the same release and use the documentation at that release’s Git tag. [Releases](https://github.com/blueokanna/Crabforge/releases)
 
 | Platform | Package or entry point |
 | --- | --- |
@@ -30,7 +30,7 @@ Download the package and its `.sha256` file from the [same release](https://gith
 
 ## Connect an existing ChatGPT subscription
 
-Sign in to Codex with ChatGPT. Open **Providers → ChatGPT subscription · Codex** and select **Add existing subscription**. Crabforge asks the official App Server for the account and visible models. **Subscription usage** shows the quota windows supplied by OpenAI. **Disconnect** removes the link and keeps Codex signed in.
+Sign in to Codex with ChatGPT. Open **Providers → Add provider → ChatGPT subscription · Codex** and select **Add existing subscription**. Crabforge asks the official App Server for the account and visible models. **Subscription usage** shows the quota windows supplied by OpenAI. **Disconnect** removes the link and keeps Codex signed in. Use **Connect ChatGPT** or **Use a device code** to authorize a separate profile.
 
 This route accepts the local owner key only. An API key login does not qualify. If detection fails, set `CRABFORGE_CODEX` to the official CLI executable and restart Crabforge. [Discovery and authorization](docs/subscriptions.md#connect-a-chatgpt-subscription)
 
@@ -38,10 +38,12 @@ This route accepts the local owner key only. An API key login does not qualify. 
 
 ## Connect a client
 
-1. Open **Providers → Add provider**. Choose a preset or enter a compatible base URL. Supply the upstream key in **API key** or specify its environment variable under **Advanced settings**.
+1. Open **Providers → Add provider**. Search the API catalog by name, ID or hostname. Choose a preset or enter a compatible base URL. Enter the upstream key in **API key** or specify its environment variable under **Advanced settings**.
 2. Select **Load model catalog** or enter the model IDs published by the provider. Save the provider.
 3. In **Gateway**, select **Start gateway** and **Copy client key**. Open **Models** from the gateway menu and copy a full ID.
 4. In the client, enter the gateway address, the client key and the model ID. The default OpenAI-compatible base URL is `http://127.0.0.1:3330/v1`. Existing installations retain their saved port.
+
+**Providers** lists configured upstreams. Search by provider ID, host or model ID, and use the routing switch to exclude a provider from new requests. **Add provider** contains the API catalog, account integrations and browser proxy setup.
 
 With the desktop gateway running, the following PowerShell command lists the models available to clients. For a CLI-only session, start `./crabforge-cli.exe serve` in a separate terminal first.
 
@@ -64,6 +66,8 @@ Use `crabforge-cli import-backup backup.bin --provider work --group review --key
 ## Routing and failover
 
 Route groups can contain models and other groups. A group can select members by ID, catalog pattern or request rule. The gateway filters incompatible endpoints, disabled members and active rate limits before dispatch. The default strategy follows the configured order.
+
+**Routes** shows up to 128 recent attempts from the current gateway process. Select an attempt to inspect its client, upstream, outcome and reported usage. The overview counts distinct requests in the visible history window and shows additional attempts separately. **Usage history** opens persisted statistics when local history is enabled.
 
 ### Provider limits
 
@@ -115,7 +119,7 @@ crabforge-cli group show review
 crabforge-cli group share review
 ```
 
-Install a self-contained JavaScript module with `crabforge-cli routing-plugin install local ./routes.mjs`. Run `crabforge-cli routing-plugin list` to see the exported strategy names and usage observers. Groups, gateway keys and subscription policies can reference a strategy by its case-sensitive name. Shared groups carry the name only. Each gateway keeps its own source and options.
+Install a compiled WebAssembly routing module with `crabforge-cli routing-plugin install local ./routes.wasm`. Crabforge runs it in an embedded Rust interpreter with limits on memory and execution. Existing self-contained JavaScript modules use the same install command with a `.mjs` file. Both runtimes are built in and require no Bun installation. `crabforge-cli routing-plugin list` shows the runtime, exported strategies and usage observer availability. Groups, gateway keys and subscription policies reference case-sensitive strategy names. Shared groups carry only the name. Each gateway stores its module and options locally. [Routing plugin ABI](docs/gateway-behavior.md#webassembly-routing-abi)
 
 `--first-content` limits the wait for meaningful streamed output when a compatible fallback remains. Heartbeats do not satisfy the deadline. An explicit terminal event or upstream error is preserved. With a `--patience` budget, transient API failures respect a positive `Retry-After`. Without a usable delay, backoff doubles from 2 seconds to a maximum of 30 seconds. An HTTP 429 with a positive delay also pauses that provider and model across requests. Subscription plugins maintain their own account and model cooldowns.
 
@@ -261,18 +265,20 @@ If a relay requires a different submission name, set **Model sent upstream** or 
 | --- | --- |
 | ChatGPT subscription | Detect a local Codex sign-in or use **Connect ChatGPT** for independent browser or device authorization. Local owner only. |
 | GitHub Copilot | Rust adapter, official Copilot runtime and browser authorization through **Connect GitHub Copilot**. |
-| Antigravity CLI | [Install the official CLI](https://antigravity.google/docs/install/) and run `crabforge-cli agent agy` to sign in with Google. Personal entitlements stay in the CLI. |
+| Antigravity CLI | Open **Providers → Add provider → Antigravity CLI** for the official installation guide, detection and account tools. Personal entitlements stay in the CLI. [Official CLI setup](https://antigravity.google/docs/getting-started/?tab=cli) |
 | OpenAI, Anthropic and Gemini APIs | A key for the corresponding API. A subscription login in a client does not issue an API key. |
 | Kimi Code and GLM Coding Plan | A plan key and a preset matching the service and region. |
-| Native subscription plugins | **Providers → Native plugin registry** detects supported CLI runtimes. Profile sharing requires explicit consent. [Installation and protocol](docs/subscription-plugins.md#native-registry) |
+| Native subscription plugins | **Providers → Add provider → Native plugin registry** detects supported CLI runtimes. Profile sharing requires explicit consent. [Installation and protocol](docs/subscription-plugins.md#native-registry) |
 
 The [Zig adapters](plugins/subscriptions/README.md) use WorkBuddy Code, Qoder, TraeCode and Kiro through their official CLIs. OpenCode Zen Free lists only zero-price chat models available to the CLI. ZCode uses the standard Z.ai or BigModel API with separate billing. It cannot import a Coding Plan subscription.
 
 Plugins can report a model directory and account-wide or model-specific allowances. The account dialog and `subscription-plugin configure` control the usage cap, excluded models and tie order for each account, plus routing and session affinity for the pool. A plugin may authorize failover before submitting a turn. A failure after submission ends that request. [Account policies](docs/subscription-plugins.md#account-policies) · [Subscription setup](docs/subscriptions.md) · [Antigravity](docs/antigravity.md)
 
-**Providers → Browser proxy** requires Chrome and a compatible ChromeDriver. Download the driver for your Chrome build and place the extracted executable in the `tools` folder under Crabforge's data directory (`%LOCALAPPDATA%\com.blue.crabforge` on Windows by default). The app also checks beside its executable and on `PATH`. To use a specific driver, set `CRABFORGE_CHROMEDRIVER` to its executable path and restart Crabforge. [ChromeDriver version selection](https://developer.chrome.com/docs/chromedriver/downloads/version-selection)
+Open **Providers → Add provider → Direct API** to configure a provider’s published API. For example, choose **Perplexity / Sonar** and enter a Perplexity API key. To send a request through the browser, select the corresponding web model ID. The API and browser routes use separate model IDs, credentials and billing. [API presets and browser operation](docs/subscriptions.md#direct-api-and-browser-routing)
 
-Supported sites include DeepSeek, ChatGLM, Perplexity, ChatGPT, Doubao, Qwen and Tencent Yuanbao. Browser routes require a qualified ID and accept one active turn per site. Automatic fallback excludes them. A site restriction or verification challenge pauses automation until sign-in is verified again.
+**Browser proxy** uses Chrome and a compatible ChromeDriver. Place the extracted driver in the `tools` folder under Crabforge’s data directory (`%LOCALAPPDATA%\com.blue.crabforge` on Windows by default). To use a specific driver, set `CRABFORGE_CHROMEDRIVER` to its executable path and restart Crabforge. Chrome starts on demand. Reusable headless sessions close after 60 seconds of idle time, and Doubao can retain its verified tab for page-scoped login. [ChromeDriver version selection](https://developer.chrome.com/docs/chromedriver/downloads/version-selection)
+
+Supported sites include DeepSeek, ChatGLM, Perplexity, ChatGPT, Doubao, Qwen and Tencent Yuanbao. Verify sign-in on the provider card, then use `GET /v1/web/models` for qualified IDs and sign-in status. Each site accepts one active turn. A challenge, rate limit or uncertain submission pauses automation until the operator verifies the session. [Browser proxy endpoints and recovery](docs/subscriptions.md#verify-web-sign-in)
 
 ## Client configuration
 
@@ -283,6 +289,8 @@ Quick client setup also detects Pi, Oh My Pi, OmO, mu, Prime Agent, Crush, DevEc
 Run `crabforge-cli agent gemini <model-id>` with a fixed local gateway port. To reuse a selection, run `crabforge-cli client-setup gemini --model <model-id>` followed by `crabforge-cli agent gemini --saved`. The gateway uses a separate profile under `agents/gemini`. The launcher rejects ACP mode and additional model flags that could override this selection or its credentials. Run `gemini` directly for your usual Google account and settings.
 
 Run `crabforge-cli agent agy` to use your Google account in the [official CLI](docs/antigravity.md). For a gateway session, run `crabforge-cli agent agy <model-id>`. To reuse a selection, run `crabforge-cli client-setup agy --model <model-id>` and then `crabforge-cli agent agy --saved`. Setup accepts `--effort high` when the model offers that level. Configure [Antigravity desktop](docs/antigravity.md#connect-antigravity-desktop) separately with `crabforge-cli client-setup antigravity --model group/review:high` and set `AGY_LLM_GATEWAY_API_KEY` in the app’s environment.
+
+If the CLI cannot open a browser, run `crabforge-cli agent agy -- login --no-browser` and complete the authorization at the Google address printed in the terminal. Google determines account and regional eligibility. [Google CLI authentication](https://antigravity.google/docs/install/#signing-in-and-checking-status-from-the-shell)
 
 In **Quick client setup → Antigravity CLI**, **Subagent model** routes built-in Gemini requests from workers and from a main session switched to a built-in model. Set a listed target with `crabforge-cli agents agy-subagent group/review` or restore the requested model with `--clear`. For trusted projects, **Batch workspace tools** installs [Fast Tools](docs/antigravity.md#fast-tools) for the CLI and desktop. It can edit files and run shell commands. It starts disabled.
 

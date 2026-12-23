@@ -54,22 +54,22 @@ https://github.com/user-attachments/assets/4cae6e12-086c-4b58-9fd9-a56ed97c3d32
 
 This repository focuses on the trajectory planning stage, assuming a set of pre-determined points in 3D space, and generating a trajectory based on different classic methods. Finally the generated trajectories are tested in a real-world setup in order to showcase the systematic difference in positional accuracy.  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # Delta Robot Kinematics
 
@@ -180,6 +180,8 @@ For Forward Kinematics we numerically solve the above constraint equation for $(
 
 
 
+</br>
+
 # Point-to-Point Trajectory Generation Methods
 
 <img align="right" src="https://github.com/user-attachments/assets/9ce531d2-bc5e-4fe1-b94d-7343e57593a2" style="width: 50%;">
@@ -282,6 +284,8 @@ $$
 \end{aligned}
 $$
 
+</br>
+
 ## Trapezoidal Method
 
 As explained, the goal here is to basically use a trapezoidal diagram as a way to interpolate between two given motor rotations. The trapezoidal diagram is defined as the following:
@@ -340,6 +344,8 @@ where
 - $T = \frac{1}{3}$
 - $v_{\text{max}} = \frac{\theta_f - \theta_i}{1 - T}$
 - $a = 3 v_{\text{max}}$
+
+</br>
 
 ## S-curve Method
 
@@ -421,6 +427,8 @@ Where:
 - $v_{\text{max}} = \frac{\theta_f - \theta_i}{4T}$
 - $a_{\text{max}} = \frac{v_{\text{max}}}{2T}$
 - $j_{\text{max}} = \frac{a_{\text{max}}}{T}$
+
+</br>
 
 ## Interpolating Polynomials
 
@@ -548,30 +556,30 @@ $$
 |         <img src="https://github.com/user-attachments/assets/34f6998f-b737-44d6-90f1-c018b7d0799b" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/b79e04c0-35db-4c2c-8780-44855ce16d02" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/b86a731d-fb5a-453a-b687-7651932c5570" style="width: 85%;">         |
 | 5th-order polynomial | 7th-order polynomial | 9th-order polynomial |
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # Multi-Point Trajectory Generation Methods
 
@@ -612,6 +620,8 @@ The overall idea is to interpolate between each two points in the path, with a p
 |   Parabolic Method   |  Trapezoidal Method  |    S-curve Method    |
 |         <img src="https://github.com/user-attachments/assets/9194bb02-9a99-4314-9f1c-f3428874364b" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/3aedda25-22ec-43df-9f43-ce6109bb2838" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/0bf7c180-96a3-4058-9c9f-c3fc0fbc41a7" style="width: 85%;">         |
 | 5th order polynomial | 7th order polynomial | 9th order polynomial |
+
+</br>
 
 ## High-Order Polynomial Interpolation
 
@@ -750,6 +760,8 @@ $$
 |:--------------------:|:--------------------:|:--------------------:|
 |   7th-order polynomial   |  9th-order polynomial  |   11th-order polynomial    |
 
+</br>
+
 ## Cubic Spline 
 
 This method basically uses multiple polynomials on end for generating a trajectory between multiple path points. So if we are given $n+1$ path points, we'll need $n$ polynomials to interpolate and create the trajectory. Each polynomial will have a degree of $p$ based on the desired level of trajectory smoothness. As default we'll have $p=3$ which will give us a smooth velocity profile and a continuous acceleration profile. So the input is:
@@ -859,27 +871,29 @@ For better understanding please refer to [3] in the reference section.
 This one is a bit tough to explain so bear with me for a second. When you have a certain pattern the previous trajectory planning methods won't work. Why is that? Because in the previous methods we were given a few number of points and we wanted to generate a trajectory in-between those points, but with a 'pattern' we already have the trajectory that the robot needs to go. So in this instance what we should do is to sample that pattern which results in an array of values much like before, which we will give to the PID controller of the robot as a reference to follow. How do we sample the pattern? well what I do is this: I first sample at a constant rate (based on distance) then I'll repeat the values which correspond to the sharp edges of the pattern. This way I can emphasis on the sharp ends for the PID controller so it comes out sharper (because the PID controller will have more time to reach it's destination with more precision). That's it. 
 
 
+</br>
+
 |         <img src="https://github.com/user-attachments/assets/c2f24cb7-989e-4e96-93c5-830c49983ee4" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/90ff5ac1-673d-43e5-9707-50e9d943aa78" style="width: 85%;">         |
 |:--------------------:|:--------------------:|
 |         <img src="https://github.com/user-attachments/assets/d7c98be2-73a0-4f76-99cd-777819996db8" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/c3d8a05a-b94f-4369-851f-f6120818a5c8" style="width: 85%;">         |
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # Adept Cycle 
@@ -930,22 +944,22 @@ Well what is adept cycle? it's basically just four points in 3D space that the r
 |         <img src="https://github.com/user-attachments/assets/94fe0eef-fbe3-4690-bac8-78288c151bb7" style="width: 50%;">         |
 |   Adept Cycle Via Cubic Spline   |
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # Code Review

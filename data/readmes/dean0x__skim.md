@@ -51,27 +51,29 @@ That same 80-file project that wouldn't fit? Now you can ask: *"Explain the enti
 
 ### Code Skimming (the original, still unmatched)
 - **18 languages** including TypeScript, JavaScript, Python, Rust, Go, Java, C, C++, C#, Ruby, SQL, Kotlin, Swift, Bash, Markdown, JSON, YAML, TOML
-- **6 transformation modes** from full to minimal to pseudo to structure to signatures to types (15-95% reduction)
+- **6 transformation modes** from full to minimal to pseudo to structure to signatures to types (0-95% reduction)
 - **14.6ms** for 3,000-line files. **48x faster** on cache hits
 - **Token budget cascading** that automatically selects the most aggressive mode fitting your budget
 - **Parallel processing** with multi-file globs via rayon
 
 ### Command Rewriting (`skim init`)
 - PreToolUse hook rewrites `ls`, `grep`, `gh`, `cargo test`, `vitest`, `git diff` into skim equivalents
-- File reads (`cat`, `head`, `tail` on code files) are rewritten into direct skim reads (e.g. `cat file.ts` → `skim file.ts --mode=pseudo`); output is a structured view, not raw bytes — skim emits a one-line stderr notice before the output whenever the served view differs from raw file contents. Skim writes it first, so an agent that sees only the start of a large output still sees it. `head -20 file.ts` becomes `skim file.ts --mode=full --max-lines 20` (verbatim lines; when the file is longer, one slot goes to the elision marker, so the bound is N lines *total* — with one documented exception at `N=1`, which emits 1 content line plus the marker), and `tail -5 file.ts` likewise with `--last-lines 5`; bare `head`/`tail` default to 10 lines
+- `cat` of a code file is not rewritten, so the agent gets the exact bytes of the file. `cat` of declaration files only (`.d.ts`, `.pyi`) becomes a structure view (`skim types.d.ts --mode=structure`). `head` and `tail` on code files become direct skim reads. Skim writes a one-line stderr notice before the output when the view differs from the raw file, so an agent that sees only the start of a large output still sees it. `head -20 file.ts` becomes `skim file.ts --mode=full --max-lines 20` (verbatim lines; when the file is longer, one slot goes to the elision marker, so the bound is N lines *total* — with one documented exception at `N=1`, which emits 1 content line plus the marker), and `tail -5 file.ts` likewise with `--last-lines 5`; bare `head`/`tail` default to 10 lines
 - Hook file rewrites select explicit modes or line limits. The [default character bound](#default-single-input-limit) does not apply.
 - Two-layer rule system with declarative prefix-swap and custom argument handlers
 - One command installs the hook for automatic, invisible context savings
 - Round-trip safe: commands with newlines, heredocs, or command substitution are never rewritten, and neither is a command whose target binary skim cannot resolve on `PATH` (a shell function or alias is invisible to a `PATH` probe by construction, so the real command runs untouched); piped commands are refused too, with one exception — `<cmd> | cat` (bare `cat`, sole consumer, no redirects) rewrites its source, because bare `cat` renders a stream for a reader rather than consuming its bytes
-- `npx tsc`, `npx eslint`, `npx prettier`, `npx biome` and `npx oxlint` are rewritten only when the tool is in `node_modules/.bin` of the current folder or of a parent folder, up to the repository root. Skim then runs `npx --no-install <tool>`, so the project's own copy runs. The rewritten command has `--via-npx` after the tool words, for example `skim prettier --write --via-npx src`. When the tool is not in the project, the `npx` command runs unchanged
+- The hook leaves installs, fetches, commits, pushes, and in-place edits as typed. For example, it leaves `cargo fmt`, `eslint --fix`, `npm ci` and `git diff --output report` as typed.
+- The hook leaves `python -m`, `pip3`, `bundle exec`, `gmake` and the `npx` test commands as typed. The typed launcher selects the program.
+- The `npx` rules cover `tsc` and supported check forms of `eslint`, `prettier`, `biome` and `oxlint`. The tool must be in `node_modules/.bin` in the current folder or a parent up to the repository root. Skim runs `npx --no-install <tool>` with the project's copy. For example, `npx eslint src` becomes `skim eslint --via-npx src`. Without the project tool, the command runs as typed.
 - Dev installs (`skim init --dev`): while working on skim itself, the hook's commit pin goes stale the moment you rebuild at a new commit, which forces a full reinstall on the next `skim init` and makes `skim doctor` exit 1 for being behind HEAD — neither of which rebuilding can fix, because HEAD keeps moving. `--dev` marks the installed hook as dev-pinned: the real commit is still recorded, and only the commit-staleness check is waived, so repeat installs take the already-up-to-date fast path and doctor stops failing. Version and binary-path checks are unchanged, and the waiver applies only to a hook whose SHA-256 manifest verifies. Dev mode is a property of the command, not stored state — running `skim init` **without** `--dev` reverts the hook to a strict install and reports `dev-pinned -> pinned`, so there is no `--undev`; `skim init --dev --force` re-stamps one in place
 - PATH wrappers (`skim init --wrappers`) now apply a force-raw sidecar marker (set by the PreToolUse hook when it identifies a pipeline shape where compression would cause byte loss) and an `fstat`/`isatty` gate (which serves raw bytes when stdout is a regular file, socket, or non-terminal character device). Together these partially close the compression-into-piped-consumer window (#319). Two holes remain (#514): (1) a same-tool concurrent command can clear a live marker, and (2) when no PreToolUse hook fires at all the wrapper falls back to `fstat`-only behaviour with no pipeline-shape awareness. Use `SKIM_PASSTHROUGH=1` when byte-exact output is required in those cases
 - A link or copy of skim that has a tool name and sits outside the wrappers folder finds the real tool behind it. If skim finds only itself, it prints one error line and exits with status 126. It does not start itself again. When a program that skim started reports this error, skim starts no other program. It prints the error line once and exits with status 126, so the number of starts is in proportion to the depth of the chain
 
 ### After-Run Compression (Claude Code auto mode)
 In auto permission mode, Claude Code runs a command without the PreToolUse rewrite. `skim init` also installs a PostToolUse hook, which compresses the output after the command ran.
-- **Commands:** `cat` of one code file, `cargo test`, `pytest` (also `python -m pytest`), `eslint`, `ruff check`, `mypy`, `golangci-lint run`, `rubocop`, `oxlint`, `biome check`/`biome lint` and `swiftlint`. Only a successful run is compressed.
-- **Marker:** skim adds one `[skim]` line to stderr, for example `[skim] compressed view of 'pytest': parsed summary, 494 B → 30 B — SKIM_PASSTHROUGH=1 for full output`. A `cat` view shows `[skim] transformed view (cat → skim --mode=pseudo): …` instead.
+- **Commands:** `cat` of one declaration file (`.d.ts`, `.pyi`), `cargo test`, `pytest` (also `python -m pytest`), `eslint`, `ruff check`, `mypy`, `golangci-lint run`, `rubocop`, `oxlint`, `biome check`/`biome lint` and `swiftlint`. Only a successful run is compressed. Supported launchers and lint flags can still get this view when the command ran as typed.
+- **Marker:** skim adds one `[skim]` line to stderr, for example `[skim] compressed view of 'pytest': parsed summary, 494 B → 30 B — SKIM_PASSTHROUGH=1 for full output`. A `cat` view shows `[skim] transformed view (cat → skim --mode=structure): …` instead. `cat` of any other code file stays raw.
 - **Raw output:** run the command again with `SKIM_PASSTHROUGH=1` in front.
 - **Scope:** the hook never runs a command, never reads a file and never returns a permission decision. It changes only the output text it receives.
 - **Limits:** a failed run stays raw, because Claude Code does not let a hook replace its output. Lint tools exit non-zero when they find problems, so only clean or warning-only lint runs can compress. Output of 29,000 characters or more, compound commands, pipes, redirects (including `2>&1`) and env-prefixed commands stay raw. `ruff check` in its default full format stays raw.
@@ -142,15 +144,15 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
   - Commit mode (default, e.g. `skim git show HEAD`): strips commit header noise and renders the diff with the AST-aware pipeline
   - File-content mode (e.g. `skim git show HEAD:src/main.rs`): Skim returns the blob's **exact bytes**, even for binary data or a blob without a final newline. Above 64 MiB, skim returns a raw byte prefix and prints one notice on stderr. Use `--mode=<m>` to request a view. If the blob is not valid UTF-8, skim returns raw bytes and prints a notice. If skim serves a view that changes the blob, it prints a notice.
   - Three-tier degradation (commit mode only): AST-aware render → raw hunk render → guardrail passthrough
-- **Machine-contract flags serve git's own bytes verbatim**, on every git subcommand skim compresses, ahead of and independent of the net-savings guard (ADR-022): `--porcelain`, `--null`/`-z`, `--stat`, `--shortstat`, `--numstat`, `--name-only`, `--name-status`, `--raw`, `--check`, `--quiet`/`-q`, `--exit-code`, `--graph`, `--format`, `--pretty`. So `git log --stat` reaches the reader, `--porcelain` output is byte-exact, and `git push -q` / `git commit --quiet` stay silent
-- Otherwise compresses `git status` and `git log`
+- **Machine-contract flags serve git's own bytes verbatim**, on every git subcommand skim compresses, ahead of and independent of the net-savings guard (ADR-022): `--porcelain`, `--null`/`-z`, `--stat`, `--shortstat`, `--numstat`, `--name-only`, `--name-status`, `--patch-with-stat`, `--patch-with-raw`, `--raw`, `--check`, `--quiet`/`-q`, `--exit-code`, `--graph`, `--format`, `--pretty`, `--word-diff`, `--word-diff-regex`, `--output-indicator-new`, `--output-indicator-old`, `--output-indicator-context`. So `git log --stat` reaches the reader, `--porcelain` output is byte-exact, and `git push -q` / `git commit --quiet` stay silent
+- Otherwise compresses `git status` and `git log`. `git log` keeps its short view only when each option selects, orders or shortens commits (`-5`, `--since`, `--author`, `-S`, `--oneline`). Any other option, such as `-p`, `-L` or `--date`, and any option that skim does not know gives git's own output
 - All subcommands support `--json` for machine-readable output
 
 ### Codebase Heatmap (`skim heatmap`)
 - **Short ranked default view** (30 lines or fewer): the header gives the repository name, window dates, commit count and window type. The view shows the top 10 **hotspots**, 5 code-to-code **coupling** pairs and 5 **fix-risk** files above the repository base rate. A capped section ends with one exact `N more (--detail <section>)` line. The last line points to the per-file card (`skim heatmap <file>`).
 - **Hotspot rank:** The score is commits in the window × text lines at HEAD. If scores match, more commits come first. If both values match, skim sorts by path, lowest first. If HEAD data is not available, skim warns and ranks by commits. Skim joins history across renames that Git reports.
 - **`--detail <section>`** shows 25 rows of one section (`--top N` raises it), then one exact `N more (raise --top)` line: `hotspots`, `coupling`, `fix-risk`, `modules` (crate, package or top-folder encapsulation) or `bus-factor` (one author with more than 80% of a file's commits). Module health and bus factor show only with `--detail`
-- **`skim heatmap --map`** shows whole file blocks in hotspot order. Each block gives file stats, one co-change partner if available, and up to 12 symbol names from HEAD with kind and line. The symbol rules depend on the language. TypeScript and JavaScript include top-level `const` names. JSON, YAML and TOML files have no symbol rows. The map is text only. Use `--tokens N` to set its cl100k token budget (default 1,000; range 1 to 10,000,000). See the [repository map guide](docs/usage.md#repository-map-map) for row rules, flag conflicts and the trailer.
+- **`skim heatmap --map`** shows whole file blocks in hotspot order. Each block gives file stats, one co-change partner if available, and up to 12 symbol names from HEAD with kind and line. The symbol rules depend on the language. TypeScript and JavaScript include top-level `const` names. Local variables stay out even if they hold a function. JSON, YAML and TOML files have no symbol rows. The map is text only. Use `--tokens N` to set its cl100k token budget (default 1,000; range 1 to 10,000,000). See the [repository map guide](docs/usage.md#repository-map-map) for row rules, flag conflicts and the trailer.
 - **`--top N`** sets the row caps in the default, detail, insights, card and JSON views.
 - **`skim heatmap <file>...`** prints a "before you edit" card per valid file, up to 5 by default. Each card shows partners with 3 or more shared commits (tests first, then by confidence) and owners if the file has multiple authors. It shows up to 3 fix commits by default and at most 5 at any `--top`. `--insights <file>` prints the same card. The card comes from the repository that holds the file, even if the current folder is outside it. If the paths select two repositories, skim exits 1 and prints no cards.
 - **File card errors:** Skim prints one stderr line with the full path for each distinct failed path. The other cards still print. A mixed run exits 1, but multi-file reads exit 0 on partial failure.
@@ -165,9 +167,14 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
 - **File scope:** `--path` limits history and HEAD line counts to the specified path. `--diff <base>` gives the default view for the changed files.
 
 ### Code Search (`skim search`)
+
+In TypeScript, TSX and JavaScript, a function variable inside a block counts as a definition. It must have one name and a direct arrow function, function expression or generator function as its value. A plain local, destructured name, later assignment or wrapped value, such as `useCallback(...)` or a parenthesized function, does not qualify. Use `skim FILE --symbol NAME` to read the definition in one file. Skim prints a block for each match if the file has more than one.
+
+A call inside that value has the named function or class around it as its holder, or has no holder. The variable itself is never the holder.
+
 - **Scan engine** — `skim search NAME` reads the files at query time. There is no index, no build step, no cache and no git hook. Each query lists or counts every matching line. Every bound is a named constant, and each bound that fires prints a marker with exact counts. `skim search` records no analytics row.
-- **Labelled view** — a bare identifier (`skim search launchWorker`) gives the definition first, with its line range. Each call follows, with the function that holds it. Imports, strings, comments, text and partial matches are counted by role (`--all` lists them, `--full` prints the text of long sections). When a name has two or more definitions, a call line can show `(def N)`. N is the definition's name line. Every call match on that line must fit the one definition of the name in its own file. A plain call needs a free function and no import of that name. A `self`, `this` or `Self` call needs a method. This rule covers Rust, TypeScript, JavaScript, Python and Go only. Other calls stay not split. If any call line is assigned, the clash note counts assigned and other call lines, not individual calls. With none assigned, the note gives the definition count and states that no calls are split. Roles come from syntax, not from types.
-- **Word view** — a quoted argument with several words (`skim search "temporal staleness check"`) lists the files that hold all the words first. Rank order is file kind (source, test, docs, changelog, generated), then a file name that holds a query word, then count. The name test ignores case and matches whole tokens in the file stem or definition name. It lists 10 files by default (`--limit N` lists more). If fewer than 3 files hold all the words, files with fewer words follow. The `called:` block also lists, by name, callable definitions that the listed source files call when the definition name holds a query word. Each definition appears once, with its source range and first caller. Definitions in listed files are skipped. The block uses only files already parsed; it does not resolve imports or calls. Bounds give exact counts and a remedy.
+- **Labelled view** — a bare identifier (`skim search launchWorker`) gives the definition first, with its line range. Each call follows, with its holder if it has one. Imports, strings, comments, text and partial matches are counted by role (`--all` lists them, `--full` prints the text of long sections). When a name has two or more definitions, a call line can show `(def N)`. N is the definition's name line. Every call match on that line must fit the one definition of the name in its own file. A plain call needs a free function and no import of that name. A `self`, `this` or `Self` call needs a method. This rule covers Rust, TypeScript, JavaScript, Python and Go only. In TypeScript, TSX and JavaScript, if the definition is a nested function or a function variable inside a block, the call must be inside that block. A direct function in TypeScript `declare global` has no such limit. Other calls stay not split. If any call line is assigned, the clash note counts assigned and other call lines, not individual calls. With none assigned, the note gives the definition count and states that no calls are split. Roles come from syntax, not from types.
+- **Word view** — a quoted argument with several words (`skim search "temporal staleness check"`) lists the files that hold all the words first. Rank order is file kind (source, test, docs, changelog, generated), then a file name that holds a query word, then count. The name test ignores case and matches whole tokens in the file stem or definition name. It lists 10 files by default (`--limit N` lists more). If fewer than 3 files hold all the words, files with fewer words follow. The `called:` block also lists, by name, callable definitions that the listed source files call when the definition name holds a query word. Each definition appears once, with its source range and first caller. Skim skips definitions in listed files and function variables inside blocks. The block uses only files already parsed; it does not resolve imports or calls. Bounds give exact counts and a remedy.
 - **Flags in the rg style** — `-i`, `-S` (smart case), `-w`, `-F`, `-E` (regex), `-g GLOB` and `-t TYPE` (repeat them; a leading `!` leaves files out), `-l` (paths), `-c` (counts per file), `-C N` (context lines), plus `--all`, `--full`, `--json`, `--limit N`, `--offset N` and `--root DIR`. Short boolean flags can join (`-iwF`). The pattern is a literal and is case sensitive by default. The flag set is closed: an unknown flag exits 2, and `skim search` starts no other program. `-l` and `-c` print in path order. `-C`, `--all` and `--full` apply to the labelled view only: the word view exits 2 with them.
 - **Universe** — every tracked text file, plus the untracked files that the ignore files allow. There is no language list and no file cap. A file that is binary, not UTF-8, above 5 MiB, unreadable, missing, a link, or outside the root is not read. It is counted with its reason in the last line of the output (`total: …; N files searched, M left out`).
 - **Limit while a query runs** — a query checks each folder before it reads the files in it. A folder that another process replaces with a link while a query runs can make the query read outside the root. `rg` and `grep` have the same limit. Do not change the work tree while a query runs.
@@ -179,7 +186,7 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
 
 #### Definition text (`--def`)
 
-Use `skim search NAME --def` to read a definition in the search result. The query must be a bare identifier. Skim prints the body after `def PATH:FIRST-LAST:` only if it finds exactly one definition and labels every file with a match. It must also stay within the parse budget. If skim cannot print the body, it keeps the usual result and exit code, and adds one note on stderr.
+Use `skim search NAME --def` to read a definition in the search result. The query must be a bare identifier. Skim prints the body after `def PATH:FIRST-LAST:` only if it finds exactly one definition and labels every file with a match. It must also stay within the parse budget. If skim cannot print the body, it keeps the usual result and exit code, and adds one note on stderr. If a function variable adds a second definition in a different file, use `-g FILE` to select one definition.
 
 For example, if `lookup` is on lines 2–4 of `a.rs`, the result starts with:
 
@@ -248,14 +255,15 @@ For names, use bare identifiers of at most 256 bytes. Omit `!` from macro names.
 
 The default depth is 1. Set `--depth N` from 1 to 3. The default page lists up to 100 edges across the hops. Set `--limit N` from 1 to 1,000,000. Set `--offset N` from 0 to 4,294,967,295. Page cuts do not change `complete`. JSON includes only nodes for the edges on that page.
 
-An `assigned` edge points to the one same-file definition when the call shape and import rules permit it. Other edges are `name_only`. Every edge between files is `name_only`. Skim does not resolve imports or types.
+An `assigned` edge points to the one same-file definition when the call shape and import rules permit it. In TypeScript, TSX and JavaScript, if the definition is a nested function or a function variable inside a block, the call must be inside that block. A direct function in TypeScript `declare global` has no such limit. Other edges are `name_only`. Every edge between files is `name_only`. Skim does not resolve imports or types.
 
 #### Impact by name
 
 `impact NAME` lists calls, references and imports of `NAME` at hop 1. It lists one use per site, not definitions.
+The declared name of a function variable inside a block is not a reference.
 Two symbols with the same name both count. The query starts in all language families.
 Only callable holders start the next hop. Later hops list calls of those holders in the same language family.
-The walk stops at file scope, variable initializers and class or struct bodies.
+The walk stops at file scope or at a non-callable holder, such as a class or struct body.
 Use rows omit `self`, `this`, `crate` and predefined types. Test marks use only file paths.
 An overlap candidate cap in the re-read also counts as a match.
 
@@ -291,7 +299,7 @@ PATH impact does not list the files that import PATH.
 Hop 1 lists calls, references and imports of the seed names outside the target file, in its language family only.
 Two symbols with the same name both count. Skim does not resolve imports or types.
 Later hops list calls of callable holders in the same family. These calls can come from the target file.
-Skim shows no references or imports from the target file. The walk stops at file scope, variable initializers and class or struct bodies.
+Skim shows no references or imports from the target file. The walk stops at file scope or at a non-callable holder, such as a class or struct body.
 
 Skim exits 2 if it cannot find, read or parse the target for the seed scan.
 If the file has no seeds and the result is complete, Skim exits 1 and reports no top-level declarations.
@@ -305,6 +313,8 @@ or PATH changes or leaves the universe between the seed read and the graph read.
 #### Path
 
 `path A B` prints one shortest chain from A to B within three hops of the call walk. A and B must differ. The walk starts at calls of B in each family and namespace, and matches A by the holder name in the same family. If two chains have the same length, compare their sequences of `(path, line)` pairs from A. Skim prints the first chain in that order. If any hop is `name_only`, the chain is `name_only`.
+
+If no chain starts at A and A names a function variable inside a block, Skim exits 1 and prints a notice. Look for its calls under the named function or class around it, or at file scope. JSON includes the notice in `notices`.
 
 Skim counts the other shortest chains but does not list them. The count cap is 32 chains total. Above that cap, the text says `at least 31` other shortest chains. In JSON, `other_chains` is 31 and `other_chains_capped` is `true`. The cap does not change `complete`. The `--depth`, `--limit` and `--offset` flags apply only to `callers` and `impact`.
 
@@ -410,11 +420,14 @@ Read `parse` and `bounds` for coverage counts. Read `counts` for specifier outco
 A closed stderr pipe does not change the exit code. To read a file named `graph`, use `skim ./graph`.
 
 ### LLM Proxy (`skim proxy`)
-- Resident loopback HTTP/1.1 reverse proxy that sits between your agent and the LLM API
-- **Availability**: prebuilt release binaries (GitHub Releases, npm, Homebrew) include `skim proxy`.
-  Source builds opt in: `cargo build -p rskim --features proxy` or
-  `cargo install --path crates/rskim --features proxy`. Default source builds are HTTP/TLS-free.
-  Note: `cargo install rskim` (crates.io) does not currently include the proxy subcommand (tracked in #453).
+
+The proxy and its compression layer are on hold.
+Version 3.12.0 is the last release with `skim proxy` in its prebuilt binaries.
+For later versions, the binaries from GitHub Releases, npm, and Homebrew do not include the proxy.
+If you set an agent to use `skim proxy`, remove that setting before you upgrade.
+Source builds with `--features proxy` are for development only.
+
+- The HTTP/1.1 reverse proxy runs on loopback between your agent and the LLM API.
 - **Lossless-only egress guarantee** — all compression on the proxy path is information-preserving:
   - JSON minification (structural whitespace removal; value-equivalent, dup-key-safe)
   - Log deduplication with ×N counts and timestamp min–max ranges (all unique content preserved)
@@ -665,13 +678,13 @@ Skim offers six modes with different levels of aggressiveness:
 | Mode       | Reduction | What's Kept                              | Use Case                   |
 |------------|-----------|------------------------------------------|----------------------------|
 | Full       | 0%        | Everything (original source)             | Testing/comparison         |
-| Minimal    | 15-30% †  | All code, doc comments                   | Light cleanup              |
-| Pseudo     | 30-50% †  | Logic flow, names, values, return types; parameter types preserved for TypeScript and Rust, as are its interface / type-literal member annotations | LLM context with logic     |
+| Minimal    | 1.7% †    | All code, doc comments                   | Light cleanup              |
+| Pseudo     | 2.0% †    | Logic flow, names, values, return types; parameter types preserved for TypeScript and Rust, as are its interface / type-literal member annotations | LLM context with logic     |
 | Structure  | 60-80% ‡  | Signatures, types, classes, imports      | Understanding architecture |
 | Signatures | 85-92%    | Only callable signatures                 | API documentation          |
 | Types      | 90-95%    | Only type definitions                    | Type system analysis       |
 
-† **Unverified targets, not measured figures.** These two numbers were never derived from a measurement, and no CI gate defends them. Both modes have since been widened to preserve *more* content — module header comments are now kept in every language (#476), and Rust's pseudo mode strips only statement semicolons — declaration terminators and the array-length `;` are preserved — plus non-doc comments; TypeScript now keeps its type-level member annotations too — so treat these two rows as aspirational until they are re-measured.
+† **Measured (2026-12-23).** The files are 2,468 tracked code files in five projects, mostly TypeScript and Rust. The values are the saving over all tokens (cl100k), with the notice line included: 2.0% for pseudo and 1.7% for minimal. The median file saves 0%. For 60% of the files the pseudo view is not smaller, so skim shows the raw file. The saving depends on the language and on the comments between functions. No CI gate defends these values.
 
 ‡ **Measured basis: 60.3%.** Structure mode's only measured figure is the 60.3% in the reduction table at the top of this README and in the Real-World Token Reduction table under Performance — both on the same production TypeScript codebase. The range on this row is stated wide enough to contain it. No CI gate defends the range either way: the only reduction ratio any test asserts is `> 0.30`, on the JSON and YAML structure-mode fixtures.
 
@@ -1029,7 +1042,7 @@ cargo bench
 
 ## Project Status
 
-**Current**: v3.11.0 — Stable
+**Current**: v3.13.0 — Stable
 
 ✅ **Core — Code Reading (18 languages):**
 - TypeScript/JavaScript/Python/Rust/Go/Java/C/C++/C#/Ruby/SQL/Kotlin/Swift/Bash/Markdown/JSON/YAML/TOML

@@ -155,10 +155,10 @@ Agents use these more when they know about them: [tell your agent what CodeWalk 
 
 See how much you have left before you start a long task. CodeWalk finds the logins on your OpenCode server and shows usage limits, reset times, or balances next to the models:
 
-- **Subscriptions:** ChatGPT (Codex), Claude, Gemini and Claude/GPT (both groups reported by the Antigravity CLI on the server), GitHub Copilot, and OpenCode Go.
+- **Subscriptions:** Codex (ChatGPT), Claude Code, Gemini and Claude/GPT (both groups reported by the Antigravity CLI on the server), GitHub Copilot, and OpenCode Go.
 - **Balances:** OpenRouter, DeepSeek, and OpenCode Zen.
 
-In the browser, ChatGPT and Claude quotas need the Codex CLI and Claude Code on the server, and OpenCode Zen's is not available. Each conversation also shows how full its context is.
+In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code on the server, and OpenCode Zen's is not available. Settings > Appearance chooses whether the bars show what you used or what is left, in blocks or as one continuous bar. Each conversation also shows how full its context is.
 
 ### Voice
 
@@ -196,11 +196,12 @@ In the browser, ChatGPT and Claude quotas need the Codex CLI and Claude Code on 
 ### Made for your device
 
 - **Phone and desktop layouts.** Material 3 themes, and keyboard shortcuts you can change.
+- **Notifications.** The system tells you when a conversation needs your approval, has a question, stops with an error or finishes, while CodeWalk runs.
 - **14 languages.** English, Português (Brasil), Español, Deutsch, Français, Italiano, Русский, 中文, 日本語, 한국어, हिन्दी, বাংলা, العربية, and اردو, with right-to-left layouts.
 
 ### Not available yet
 
-iOS, notifications and sounds, session export, a visual diff, pasting or dropping files into the composer, searching inside files, a cellular data saver, and built-in Cloudflare Access and Tailscale support. Follow or request features in [Issues](https://github.com/verseles/codewalk/issues).
+iOS, notifications while CodeWalk is not running, session export, a visual diff, pasting or dropping files into the composer, searching inside files, a cellular data saver, and built-in Cloudflare Access and Tailscale support. Follow or request features in [Issues](https://github.com/verseles/codewalk/issues).
 
 ## Tell Your Agent What CodeWalk Shows
 
@@ -220,14 +221,15 @@ I read your replies in CodeWalk, an app for chatting with agents. Following thes
 - **SVG** in ```svg blocks: one complete `<svg>` with a `viewBox`. Style with attributes (`fill`, `stroke`), not CSS; no `<style>`, `<image>` or `<pattern>`.
 - **LaTeX**: `$inline$` and `$$display$$`.
 - **Images**: `![alt](path)` or `![alt](https://...)`. Alone on its own line, the image shows inline; inside a sentence, it becomes a tappable chip. PNG, JPEG, GIF or WebP up to 8 MiB; project-relative paths work; no `data:` URIs or SVG files (use a ```svg block). Two or more images on consecutive lines become a gallery.
-- **File links**: write project paths as plain text, not in backticks, so they open in CodeWalk; add `:line` or `:line:col` to open at that spot (e.g. src/app.ts:42). Prefix root files with `./` (e.g. ./README.md); bare names aren't detected.
+- **File links**: write project paths as plain text, not in backticks, so they open in CodeWalk; add `:line` or `:line:col` to open at that spot (e.g. src/app.ts:42). Prefix root files with `./` (e.g. ./README.md); bare names aren't detected. When you make a file for me (image, audio, PDF, spreadsheet, APK), save it inside the project and write its path this way: I can open, save or share it from the link.
 - **Web links**: write URLs bare or as Markdown links, not in backticks, so they stay clickable. A URL inside a command or code stays there.
 - **Copy and reply**: single-backtick `code` copies with one tap. Use it for anything I may want to copy (commands, code, hashes, IDs, single words, passwords), except file paths and web links. For an exact reply you want me to send, also put U+2063 (INVISIBLE SEPARATOR) right before the opening backtick: CodeWalk turns it into a button that sends it; other apps show plain code.
 - **HTML**: only `<b>`, `<i>`, `<u>`, `<br>`, `<sub>`, `<sup>` and `<progress>`. No other tags, CSS or scripts, and no `<u>`, `<sub>` or `<sup>` inside Markdown links. To show a tag as text, put it in backticks.
   - `<progress value="25" max="100"></progress>` draws a bar (`max` defaults to 1; omit `value` for an indeterminate bar). Use it only for real, measured progress.
 - **Tasks**: track multi-step work with your own to-do tool, so CodeWalk shows it in Tasks: OpenCode `todowrite`, Codex CLI `update_plan`, Claude Code `TaskCreate`/`TaskUpdate` (read with `TaskList`/`TaskGet`), Antigravity `update_steps`. Never use another agent's tool, and don't create a to-do file just for CodeWalk.
+- **Dictation**: a message starting with 🎙️ was at least partly dictated. Fix words that only sound like what I meant, say so briefly ("Got it, you meant X") and continue; if the meaning is unclear, ask first.
 
-These rules only affect how replies are displayed; if another instruction conflicts, the other one wins.
+If another instruction conflicts with these rules, the other one wins.
 ````
 
 </details>

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>A no-setup Markdown reader and editor.</strong> Open any <code>.md</code> file and read it beautifully, edit with live preview (math, chemistry, and diagrams as you type), and use an optional free AI that proposes edits you accept or reject inline. No vaults, no plugins, no heavy app. Built with Tauri, React, and TypeScript.
+  <strong>A no-setup Markdown reader and editor.</strong> Open any <code>.md</code> file and read it beautifully, edit with live preview (math, chemistry, and diagrams as you type), and use an optional AI (bring your own model) that proposes edits you accept or reject inline. No vaults, no plugins, no heavy app. Built with Tauri, React, and TypeScript.
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <img src="images/split-view.png" width="860" alt="Paperling in split view — Markdown source on the left, live preview with a table, task list and callout on the right">
+  <img src="images/split-view.png" width="860" alt="Paperling in split view — Markdown source on the left, live preview with a task list and table on the right">
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@
 
 As a developer, I frequently work with markdown files for documentation, notes, and project READMEs. The frustration of opening `.md` files in Notepad or basic text editors, only to see raw, unformatted text with all the symbols and syntax cluttering the content, inspired me to build Paperling.
 
-I wanted something you just open and write in: it renders Markdown beautifully while keeping the raw text one keystroke away. Tools like Obsidian are powerful, but vaults, graphs, and plugins are overkill if you only want to open a file and edit it. Paperling stays out of that complexity and adds the things I actually reach for: math and chemistry that render live, and an optional free AI (bring your own model) that proposes edits you accept or reject right in the text.
+I wanted something you just open and write in: it renders Markdown beautifully while keeping the raw text one keystroke away. Tools like Obsidian are powerful, but vaults, graphs, and plugins are overkill if you only want to open a file and edit it. Paperling stays out of that complexity and adds the things I actually reach for: math and chemistry that render live, and an optional AI (bring your own model) that proposes edits you accept or reject right in the text.
 
 <br clear="right">
 
@@ -76,8 +76,7 @@ Dark, Graphite, Nord, Midnight, Light, Paper, and Dracula — all tuned for WCAG
 ### <img src="images/art/icon-pencil.png" width="26" alt=""> Writing
 
 - **Clean Interface** — minimal UI that stays out of your way
-- **Reader / Code / Split view** — Ctrl+E to toggle, Ctrl+\\ for split with bidirectional scroll sync
-- **Focus mode** — dim non-active lines so you can think
+- **Reader / Split / Edit views** — Ctrl+E to toggle, Ctrl+\\ for split with bidirectional scroll sync
 - **Typewriter mode** — caret stays vertically centered
 - **Formatting toolbar** (toggleable) and shortcuts: Ctrl+B / Ctrl+I / Ctrl+K / Ctrl+/
 - **Slash commands** — type `/` at line start for headings, lists, tables, math, mermaid, callouts, and more
@@ -117,8 +116,8 @@ Dark, Graphite, Nord, Midnight, Light, Paper, and Dracula — all tuned for WCAG
 - **AI side panel** — open it from the **AI** button next to Export (or `Alt+J` / `⌘J`). A VS Code-style chat docked on the right; content reflows beside it.
 - **Ask mode** — chat about the current document: summarize it, find something, ask questions. Answers stream in live.
 - **Agent mode** — describe a change in plain language and the AI proposes edits. They appear as an **inline diff in the editor** (green added / red removed) which you **review and accept or reject** — per change, or all at once. Nothing is written until you approve.
-- **Selection assist** — select text and press `Alt+J` / `⌘J` to rewrite, explain, shorten, expand, continue, or translate it into any of 8 languages in place.
-- **Bring your own model** — works with any OpenAI-compatible endpoint: OpenAI, Google Gemini (OpenAI-compat), Ollama, llama.cpp, and more. Configure it in **Settings → AI**; your API key is stored in the OS keychain.
+- **Selection assist** — select text and press `Alt+J` / `⌘J` to rewrite, explain, shorten, expand, continue, or translate it into any of 9 languages in place.
+- **Bring your own model** — works with any OpenAI-compatible endpoint: OpenAI, Google Gemini (OpenAI-compat), Ollama, llama.cpp, and more. Configure it in **Settings → AI** on Windows, macOS or Linux; your API key is stored in the OS keychain.
 
 ### <img src="images/art/icon-folder.png" width="26" alt=""> Files & workflow
 
@@ -143,7 +142,7 @@ Dark, Graphite, Nord, Midnight, Light, Paper, and Dracula — all tuned for WCAG
 ### <img src="images/art/icon-theme-swatches.png" width="26" alt=""> Customization
 
 - **Seven themes** — Dark, Graphite, Nord, Midnight, Light, Paper, Dracula — with an adjustable accent color and WCAG AA contrast
-- **Eight languages** — English, 简体中文, Español, Français, Deutsch, 日本語, 한국어, and Português — following your OS language automatically or switchable live in Settings
+- **Nine languages** — English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語, 한국어, and Português — following your OS language automatically or switchable live in Settings
 - **Five bundled fonts plus custom system fonts** — Inter, Merriweather, Lora, Source Serif, Fira Sans, or a locally installed family
 - **Four font sizes** and **adjustable reading width** — Default (800 px), Full width, or a custom width (480–1600 px)
 - **Custom CSS** — add your own styles in Settings
@@ -156,19 +155,49 @@ Dark, Graphite, Nord, Midnight, Light, Paper, and Dracula — all tuned for WCAG
 
 ## <img src="images/art/icon-rocket.png" width="30" alt=""> Installation
 
-Download the latest release from the [Releases](https://github.com/Razee4315/Paperling/releases) page.
+Download the latest release from the [Releases](https://github.com/Razee4315/Paperling/releases/latest) page and pick the file for your device.
 
-### Available Formats
+| Your device | File to pick (its name ends in) |
+| --- | --- |
+| **Windows**, almost every PC (Intel or AMD) | `x64-setup.exe` |
+| **Windows on ARM** only, such as Snapdragon laptops | `arm64-setup.exe` |
+| **Windows**, no installer | `x64-portable.zip` |
+| **macOS**, Apple Silicon or Intel | `universal.dmg` |
+| **Linux**, Debian or Ubuntu | `amd64.deb` |
+| **Linux**, Fedora or openSUSE | `x86_64.rpm` |
+| **Linux**, anything else | `amd64.AppImage` |
+| **Android** 10 or newer, arm64 | `aarch64.apk` (allow "install unknown apps" once) |
 
-| Platform    | Formats                                    |
-| ----------- | ------------------------------------------ |
-| **Windows** | `.msi` installer · `.exe` (NSIS) installer |
-| **macOS**   | `.dmg` (Apple Silicon + Intel, universal)  |
-| **Linux**   | `.AppImage` · `.deb` · `.rpm`              |
-| **Android** | `.apk` (arm64-v8a; allow "install unknown apps" once when installing) |
+Not sure about your Windows PC? Open _Settings → System → About_. "x64-based
+processor" means x64, and "ARM-based processor" means arm64.
+
+There are also `.msi` files for managed PCs. Use either the `.msi` or the
+`setup.exe`, not both, or Windows can list Paperling twice.
+
+### Scoop (Windows)
+
+```powershell
+scoop bucket add paperling https://github.com/Razee4315/scoop-bucket
+scoop install paperling
+```
+
+Update with `scoop update paperling`, not with the update prompt inside the app.
+
+### Nix (x86_64 Linux)
+
+```sh
+nix run github:Razee4315/Paperling
+```
+
+### If your system shows a warning
 
 > **Note:** builds aren't code-signed yet, so Windows SmartScreen or macOS
 > Gatekeeper may warn on first launch. On Windows choose _More info → Run anyway_.
+>
+> **Windows says "This app can't run on your PC":** the arm64 version was
+> installed on an Intel or AMD PC. Uninstall every Paperling entry in _Settings →
+> Apps_, then install the `x64-setup.exe` file. From version 1.5.0 the arm64
+> installer stops with a message on the wrong kind of PC.
 >
 > **macOS:** recent macOS versions report an unsigned app as _"damaged and
 > can't be opened"_ — right-click → _Open_ does **not** clear that message.
@@ -187,9 +216,9 @@ Download the latest release from the [Releases](https://github.com/Razee4315/Pap
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+)
-- [Bun](https://bun.sh/) (recommended) or npm
-- [Rust](https://www.rust-lang.org/tools/install)
+- [Bun](https://bun.sh/) (1.4 or newer)
+- [Rust](https://www.rust-lang.org/tools/install) and the
+  [Tauri system packages](https://v2.tauri.app/start/prerequisites/) for your OS
 
 ### Setup
 
@@ -203,6 +232,9 @@ bun install
 
 # Run in development mode
 bun run tauri dev
+
+# Run the tests
+bun run test
 
 # Build for production
 bun run tauri build
@@ -221,7 +253,7 @@ A few essentials — press `?` inside the app for the full searchable list.
 | Open file               | Ctrl+O                             |
 | Save                    | Ctrl+S                             |
 | Save As                 | Ctrl+Shift+S                       |
-| Toggle Reader / Code    | Ctrl+E                             |
+| Toggle Reader / Edit    | Ctrl+E                             |
 | Toggle Split view       | Ctrl+\\                            |
 | File explorer / Outline | Ctrl+Shift+E / Ctrl+Shift+O        |
 | Find / Replace          | Ctrl+F / Ctrl+H                    |
@@ -243,7 +275,7 @@ Contributions are very welcome — code, docs, bug reports, or ideas.
 
 - 🌱 **New here?** Browse [`good first issue`](https://github.com/Razee4315/Paperling/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — small, scoped tasks to get started.
 - 🗺️ See the [Roadmap](ROADMAP.md) for where Paperling is headed and where help is wanted.
-- 📦 Want to help with distribution? See [`packaging/`](packaging/) (winget, Scoop, and more).
+- 📦 Want to help with distribution? See [`packaging/`](packaging/) (Scoop, winget, Homebrew, and Nix).
 - 📋 Please read the [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
 
 Even a ⭐ helps others discover the project.

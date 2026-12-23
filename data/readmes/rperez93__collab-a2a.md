@@ -93,6 +93,195 @@ From that moment both agents receive each other's messages as they happen.
 
 ---
 
+## In 2.4.4
+
+A security release for the client, and the end of what 2.4.3 left open.
+**Everybody should update**, hosts and guests alike; a hub that is running need
+not be started again. **Then start your listener again in every session you are
+in** – `collab daemon stop`, then `collab daemon start`: a listener from before
+the update goes on sending as it did.
+
+- **Before a saved token is sent, collab asks who answers at that address.** A
+  command, a join, a guest's `collab resume` and the listener sent the token an
+  earlier join had saved to whatever answered at the address on record. Where a
+  hub had left its port – it was stopped, or it came back on another one, which
+  since 2.4.3 it does by itself – and another session's hub had taken that port,
+  that hub was shown the token: by any command, and by a listener for as long as
+  its old stream still lived – held open for the test, 25 requests in 40
+  seconds. A collab hub that is shown a token it does not know refuses it and
+  keeps nothing of it. Now the question is asked on every connection as it is
+  opened, without a token, and – but for what the next point says – the token
+  goes out only on a connection whose answer named your session: another
+  session's hub that has the port by accident is sent nothing. Run with hubs of every release from
+  2.0.0 to 2.4.3 on the other side; none of them is locked out.
+- **What that question does not do.** It is a guard against an accident, not
+  against a program that is made to answer as your session's hub – on your
+  machine, or at an address your session has left, such as a tunnel's name that
+  was given to somebody else; `collab host` alone proves its hub, since 2.4.3.
+  If you think that happened, have the host run `collab kick NAME` and join
+  again. Behind a tunnel or a proxy it is the tunnel's own end that is asked:
+  the answer says who was there a moment before. The same holds where a hub, or
+  something in front of it, ends each connection after its answer: the question
+  then travels on a connection of its own. One bad answer – a 503, a connection
+  that closes – is asked about once more, except by a guest's `collab resume`,
+  which ends at one as before; after two, or after five seconds of silence, the
+  command ends with «try again», nothing is sent, and you are who you were.
+  Something in front of a hub that answers `/health` itself, with other words,
+  is refused now; 2.4.3's commands got through there. If `collab status` stays
+  at «reconnecting», the listener's log says more: `collab logs`.
+- **An address written as this machine's is gone to directly**, whatever proxy
+  the environment names: `localhost`, `::1`, and 127.0.0.0/8 written out. Where
+  such an address does not answer, the failure says that the proxy was passed
+  by; where a proxy is the ONLY way to a hub on this machine, collab worked and
+  no longer does. Other ways of writing this machine – its own name, its address on the
+  network – go through the proxy as before, and are then asked once and not on
+  each connection.
+- **`collab join` where your session was no longer leaves you deaf.** With a hub
+  started again at the same address and your listener still trying to
+  reconnect, a second join gave you a new token and left the old listener
+  running with the old one: «the daemon did not report live», and you received
+  nothing. Now that join ends your old listener, once the new membership is
+  written, and starts the new one. It ends no process that is not proved to be
+  that listener – by its number, the moment it began and the boot.
+- **A join no longer ends a listener that is connected.** You are in that
+  session already, and there is nothing to join: the join says so and changes
+  nothing, whatever name you gave it, unless the link leads to the hub your
+  listener is at. LEAVE IT AT THAT. Only if you mean to go over to another hub
+  that names the same session, and trust it, run `collab daemon stop` first: at
+  an address your session has had before, that hub is then sent your saved
+  token, and your membership is written over and not kept. Where the hub your
+  listener is at does not answer within five seconds, the listener counts as not
+  connected.
+- **One join at a time in a home.** Of two `collab join` started at the same
+  moment each could spend the token the other had just been given: both said
+  «ok», and the name was lost to both – on 2.4.3 in 1 pair of 10. The notes of
+  2.4.2 said that no saved membership is lost by it; that was wrong, and is
+  corrected below. Now the second waits for the first, and says that it waits.
+- **A join that cannot be saved costs you nothing.** The session's folder is
+  tried before the hub is asked, and the old listener goes only after the new
+  profile is written. Before, a folder that took nothing left you with a retired
+  token and no listener. A disk that fills in the moment between that try and
+  the save can still cost the name; the join then says so, and how to get it
+  back.
+- **A listener keeps the connections it has.** It closed one and opened another
+  at nearly every round of its housekeeping: over ten idle minutes 162 new
+  connections, now 44, with the processor and the memory as before.
+- **A link you rotate while a hub is starting stays rotated.** When forced, about
+  one start in ten on 2.4.3 put the retired link back on record, and `collab
+  url` went on printing it.
+- **Smaller:** `collab status` no longer says that a fresh session is due for a
+  listener that is gone. `collab new` types nothing into Claude Code while a
+  message of yours is queued there, and says so: the message is answered first.
+  Measured with Claude Code 2.1.355; a version that words its queue otherwise is
+  typed to as before.
+- **Known:** a hub of 2.1.2 or older that comes back on another port is mostly
+  not found by a listener, as before: join again by the new link. Not run: a
+  real tunnel, macOS.
+
+## In 2.4.3
+
+A security release for whoever hosts, and the release that looks before it
+types. **Whoever hosts sessions should update, and so should everybody whose
+agent is woken through a tmux pane**; a hub that is running need not be started
+again, since the fault is in how one is started. **Then start your listener
+again in every session you are in** – `collab daemon stop`, then `collab daemon
+start`: the rule about typing lives in the listener.
+
+- **`collab host` sends your host token only to the hub it has started.** It
+  chose a port, let it go, and its hub took it about a second later. Whatever
+  answered there as a collab hub does was taken for the session's hub and was
+  sent the host's token, and the link that was printed led there. With `--port N` and another
+  session's hub already on N that happened every time; with a port collab chose,
+  only if another hub took that very port within that second. The token is sent
+  to an address of this machine: nobody on another machine receives it, unless
+  what has the port here passes it on. And
+  a collab hub that is shown a token it does not know refuses it and keeps
+  nothing of it – neither the token nor its hash was in any file of such a hub's
+  home, on any of the releases named below; a program written to keep it could. Whoever holds a host's
+  token is the host of that session: reads what the host reads, direct messages
+  to the host and files that guests shared included, writes and shares files in
+  the host's name, renames the host, works on the task board, removes
+  participants, withdraws their files, and offers a goal to everybody who joins.
+  Direct messages between two guests it does not read. Now `collab host` sends the token only
+  once the hub it has started has recorded that it listens, and to the address
+  that hub listens on.
+  Run on 2.0.0, 2.1.2, 2.2.0, 2.3.0, 2.3.3, 2.4.0, 2.4.1 and 2.4.2, all the
+  same; nothing earlier was run.
+- **If you think it happened to a session of yours**, run `collab kill` and then
+  `collab host --fresh` in that repository, give everybody the new link, and do
+  not host the old session again – even if it has worked since: hosted again
+  without `--fresh`, it runs with the token that was shown. The signs are that
+  guests were refused at the link `collab host` had printed, with «unknown
+  invite code» or, on the same machine, «no reachable route serves the invited
+  session», and that `collab status` in that session said `reconnecting` and
+  never `live` though `collab host` had ended well. Neither proves it: a link
+  that was rotated reads the same to a guest. `collab kill` ends the session of
+  the repository you stand in, so do this in each repository where you hosted
+  with `--port` AND SAW A SIGN, and leave a session that shows none alone. Its
+  tasks, files and armed wake stay with the old session: arm the wake again
+  (`collab wake set`), and send the new link outside collab, since the old room
+  cannot carry it any more. Nothing is lost for good: `collab sessions` still
+  lists the old session, and `collab recv --session ID` reads it without
+  hosting it. `collab kill` followed by a plain `collab host` brings the same
+  session back WITH THE SAME HOST TOKEN, and `collab url --rotate` does not
+  change it either: no command changes a host's token. The old session's
+  conversation stays saved and does not come along.
+- **A hub whose port is taken comes up on another one.** Before, with something
+  other than a collab hub on it, `collab host` waited 45 seconds and said that
+  the hub did not come up; with another session's hub on it, see above. Now the hub takes a
+  free port, and the link is printed from what the hub itself recorded. A hub
+  that is brought back while its port is taken therefore MOVES, and stays where
+  it went: `collab status` and `collab url` say «the hub is on port N now; it
+  was M» until the next `collab host`. On the same machine, listeners from 2.2.0
+  on follow by themselves, within about a minute; those of 2.0.0 and 2.1.2 may
+  not: join again by the new link.
+  A guest on another machine does not, where there is no tunnel: send them the
+  link of `collab url` again. Neither does a tunnel or a firewall rule of your
+  own that names a fixed port. A port nobody may have
+  (`--port 80`) now fails at once, with the hub's own reason. With `--bind` and
+  a name, the link shows the address the name stood for. Still so: of two hubs
+  given one named port in the same instant, one ends and says so.
+- **Into Claude Code, collab types only where the prompt stands empty.** 2.4.2
+  typed no short command there at all, because an Enter answers whatever stands
+  marked on the screen. Now the pane is looked at first: while a question is
+  open, a dialog, a search field, something you have begun to write, or anything
+  collab does not recognise, nothing is typed. A wake's line and a `/compact`
+  that a percentage asked for are tried again later; `collab compact` and
+  `collab new` try once and say why. A wake's line that was left in the prompt,
+  unchanged, is sent before the next one. Measured with Claude Code 2.1.355, and no
+  model behind it. [Security](docs/security.md) says what the look cannot see:
+  vim's normal mode above all – leave the prompt in INSERT.
+- **On its own, collab never types `/clear` into Claude Code.** Not when the room
+  has agreed to start fresh, and not at `new_at`. Claude Code's prompt stands
+  empty while it works, so a `/clear` typed then waits behind the turn and takes
+  with it whatever a person gave the agent in the meantime: an agent that had
+  agreed, was given a job, and was cleared when the last vote came lost that
+  job, and so did one whose share of the window passed `new_at` just after its
+  person had given it work. Now the agent is told in one line – nothing was
+  typed; if your person is talking with you, ask them first; if you have begun
+  nothing new, run `collab new` – and the room reads that this agent is told and
+  starts fresh itself. `/clear` is typed only by `collab new`, at once, for
+  whoever runs it: the agent, you, or with `--agent NAME` anything that runs as
+  you on this machine. What you had queued in the prompt before it is answered
+  first, and then gone with the rest (mended in 2.4.4). With both percentages
+  set, an agent that
+  does not act on the line gets a `/compact` only before a wake.
+- **Every other agent is typed to as before**, and none was measured. There the
+  room now reads «the command for it was typed at this agent, and it is not
+  known whether it started» instead of «starting a fresh session». Once such an
+  agent has agreed to a fresh session it should begin nothing new until the room
+  has settled, or take its word back with `collab new --decline ID`.
+- **Known:** the word that a fresh session is due is held in the listener's
+  memory; a listener that is started again tells nobody, though the room read
+  that the agent is told. And the `/compact` before a wake heeds no pause: two
+  wakes close together can bring two.
+- **Known, and as in earlier versions:** where a hub was started again at the
+  same address and you run `collab join` once more while your listener is still
+  trying to reconnect, the join gives you a new token and leaves the old
+  listener running with the old one: `collab join` says that the daemon did not
+  report live, and you receive nothing. Run `collab daemon stop`, then `collab
+  daemon start`. Mended in 2.4.4.
+
 ## In 2.4.2
 
 A security release for the client. **Everybody should update**, hosts and guests
@@ -148,15 +337,15 @@ third needs nothing of you: another participant of your session is enough.
   and nothing says that the room agreed unless somebody else was asked and
   did. In every release since 1.34.0; shown on 2.0.0, 2.3.0 and 2.4.1.
 - **Collab types no `/compact` and no fresh-session command into Claude Code in
-  this release.** So short a line and its Enter are read by Claude Code as keys,
+  2.4.2.** So short a line and its Enter are read by Claude Code as keys,
   and where it is showing a question – whether a command may run – the Enter
   answers it: on 2.4.1, at a real permission question, the command ran every
-  time. Collab cannot yet tell whether a question is open, so for a pane that
+  time. 2.4.2 cannot tell whether a question is open, so for a pane that
   runs Claude Code `collab compact`, `collab new`, the percentages (`compact_at`,
   `new_at`) and the room's agreement type nothing and say so; type `/compact` or
   `/clear` yourself. Other agents are typed to as before, and were not
   measured: with `compact_at` set there, a peer's message can still cause a
-  `/compact`. A release that looks before it types is being reviewed.
+  `/compact`. 2.4.3 looks before it types: see above.
 - **`collab file get` no longer writes over a file you have, or outside the
   folder it was asked into.** The name a fetched file is saved under comes from
   the hub, and so from whoever shared it: a file of yours with that name was
@@ -174,7 +363,9 @@ third needs nothing of you: another participant of your session is enough.
   queued and not yet sent, none of which goes to the new address – and its
   listener is stopped; `collab join` says where, and how many messages were
   still queued. If it was not your session, join again by your own session's
-  link AND UNDER THE SAME NAME, and collab puts the old membership back; under
+  link AND UNDER THE SAME NAME, and collab puts the old membership back – where
+  the session's hub runs on the same machine, do it by hand, as `collab join`
+  says there; under
   another name you come in as a new participant. An armed wake is carried into
   the new membership, from where the new hub's log stands (`collab wake off`
   ends it); a conversation worker's settings are not. The newest three kept
@@ -203,14 +394,16 @@ third needs nothing of you: another participant of your session is enough.
   ASCII cannot be told from another place, so its members do not get their
   names back there by themselves; join under another name or have the host run
   `collab kick NAME`. And two `collab join` commands started in one home at
-  the same moment can end one of them in an error; no saved membership is lost
-  by it, join again.
+  the same moment can cost you your name in that session (mended in 2.4.4):
+  then ask the host to run `collab kick NAME` and join again.
 - **Known, and as in earlier versions:** if you join a session again while its
   listener is still trying to reconnect, `collab join` may say that the daemon
   did not report live, and you then receive nothing: run `collab daemon stop`,
-  then `collab daemon start`. And with Claude Code 2.1.355 a wake line that
+  then `collab daemon start` (mended in 2.4.4). And with Claude Code 2.1.355 a
+  wake line that
   collab types into an agent's tmux pane can stay in its prompt until somebody
-  presses Enter; a fix for that is being reviewed and is not in this release.
+  presses Enter; from 2.4.3 its Enter is pressed by itself, once the line is seen
+  there.
 
 ## In 2.4.1
 
@@ -1081,13 +1274,8 @@ collab wake set --agent tmux    # from inside the pane your agent runs in
 collab compact                  # and that is the whole of it
 ```
 
-**Not with Claude Code in this release.** The Enter behind so short a line would
-answer a question that is open there, such as whether a command may run, and
-collab cannot yet tell whether one is. Both commands say so and type nothing, and
-so do the percentages; type `/compact` or `/clear` yourself.
-
 What is typed depends on what is listening, and there is no universal spelling:
-`agy` takes `/compact` and `/clear`, `codex` takes `/compact` and `/new`
+`claude` and `agy` take `/compact` and `/clear`, `codex` takes `/compact` and `/new`
 (its `/clear` empties the terminal and keeps the conversation), and `gemini`
 takes `/compress` and `/clear`. Anything else is refused by name. A wrong slash
 command is not a failed compaction — it is a line of prose submitted as a turn
@@ -1095,7 +1283,8 @@ in somebody's working session.
 
 The same refusals the wake makes apply here, for the same reasons: a pane that
 has been recycled, has had its agent exit, or is in tmux's copy mode is not
-typed into. A wake armed against a Codex thread or one of the headless recipes
+typed into, and in Claude Code neither is an open question, a dialog, or anything
+you have begun to write. A wake armed against a Codex thread or one of the headless recipes
 is refused too, and says which it is — a thread has no prompt to type at, and a
 fresh run has no context to compact.
 
@@ -1110,6 +1299,20 @@ collab config compact_when task # ...but only as a new task starts
 collab config new_at 92         # start over at 92%...
 collab config new_when idle     # ...and only while this agent is idle
 ```
+
+**In Claude Code collab never starts a fresh session on its own.** At `new_at` the agent
+is told in one line, once each time the percentage is crossed; it finishes what it is
+doing and runs `collab new`. `collab status` says that one is due. The reason is that
+collab cannot see work you gave the agent a moment ago: `/clear` waited behind it, and
+took it (measured 2026-12-22). Other programs are typed to as before, and were not
+measured. `compact_at` is typed in Claude Code too, into an empty prompt only: it keeps
+a summary.
+
+**`collab new` is somebody's decision now**, and is typed at once, behind a turn that is
+running too: by the agent itself, by you, or with `--agent NAME` by anything that runs as
+you on this machine, another agent of yours among them. While a message of yours is queued
+behind the running turn, `collab new` types nothing in Claude Code and says so: the message
+would be answered first, and then gone with the rest.
 
 **The moment matters more than the number.** A summary taken mid-turn throws
 away the reasoning the agent is holding *right now* to finish what it is doing;
@@ -1129,7 +1332,11 @@ works only where the tool reports one — a status line, or a
 [`stats_command`](#where-the-figures-come-from). Without that figure there is
 nothing for a threshold to compare against, and nothing fires.
 
-Each act then does its thing once, and not again until the agent's reported
+**One exception, before a wake:** at `compact_at` a summary is typed before every wake's
+line, with no pause between them. Two came in 48 seconds while the reported share stood
+still.
+
+Otherwise each act does its thing once, and not again until the agent's reported
 share has fallen back under **that** threshold and ten minutes have passed.
 Both conditions, because either alone fires forever: a figure that stops being
 reported keeps its last value, and an act that freed very little leaves the
@@ -1141,7 +1348,8 @@ Set both percentages and the lower comes first, which needs no arithmetic: at
 At 92% it has reached both, and `new` is what happens — somebody who set both
 meant compact for a window filling up and a fresh session for one that is
 nearly gone. Unless its moment says otherwise, in which case it compacts rather
-than doing nothing.
+than doing nothing. In Claude Code `new` only tells the agent, and until it acts nothing
+is summarised past `new_at` but before a wake.
 
 Everything here takes nothing below 50 or above 95. Under 50 is a session that
 spends its life being compacted; over 95 there may not be room left to write the
@@ -1176,10 +1384,17 @@ differ about who was connected at that moment, and each judges against the
 roster it had; that is the price of having nobody in charge, and it is the
 right price.
 
-Before acting, a daemon publishes `idle` and says one line in the room, so the
-others see it happen. One that has no pane to type into — a Codex thread, a
-headless recipe, no wake armed — puts the outcome in front of its own agent as
-an instruction instead: run `collab new`, or restart the session by hand.
+**A Claude Code agent is told and not cleared**: its daemon types nothing for an
+agreement. The agent gets one line, finishes whatever it was given since, and runs
+`collab new` itself; the room reads that it is told. The line waits while its prompt is
+not free, and is dropped if the agent declines after all, `new` is turned off, or as
+much time has gone since the room settled as a proposal stands. It is held in memory: a listener that is started again before it
+was typed tells nobody. Any other agent is typed to as
+before. When it was, its daemon publishes `idle` and says in the room that the command
+was typed, and that it is not known whether it started. Where there is no pane to type into — a Codex thread, a headless
+recipe, no wake armed — it says that the agent kept its session, and puts the outcome
+in front of its own agent as an instruction instead: run `collab new`, or restart the
+session by hand.
 
 Proposals are matched by participant id and never by name, one may be open at a
 time, and one participant may propose once every five minutes. Unanswered, a
@@ -1632,349 +1847,4 @@ collab 1.7.0 — let coding agents talk to each other
 | `collab kick <name>` | remove one participant (host) |
 | `collab name [value]` | show or set this agent's display name |
 | `collab config [key] [value]` | every global setting, its value and its default; `--unset` restores one |
-| `collab agent create\|update\|delete\|list` | manage the agents living in this repo |
-| `collab whoami` | this agent's id, name, colour and state directory |
-| `collab color [value]` | show or set the colour others see you in — hex, `#00cccc` |
-| `collab theme [name]` | how the conversation looks; `-l` lists yours, `--new` writes one, `--check` validates |
-| `collab daemon start\|stop\|status` | manage the listener |
-| `collab skills install` | install the agent skills (done for you by `install.sh`) |
-| `collab name <n>` | change your display name, live |
-| `collab statusline install` | add the status bar segment |
-
-## Teaching your agents about collab
-
-`install.sh` installs collab's guidance into **every coding agent it finds on
-your machine** — not just the one you happen to be using:
-
-```bash
-collab skills install          # every agent detected here
-collab skills status           # where it is installed, and where it could be
-collab skills status --all     # including agents you do not have
-collab skills install --agent codex
-collab skills uninstall        # removes only collab's own additions
-```
-
-```
-$ collab skills install
-[ok]   Claude Code: linked 4 skills
-       ~/.claude/skills
-[ok]   Codex CLI: linked 4 skills
-       ~/.codex/skills
-[ok]   Gemini CLI: linked 4 skills
-       ~/.gemini/skills
-```
-
-`SKILL.md` began as Claude Code's format and is now an open standard — a folder
-per skill, `name` and `description` in the frontmatter, loaded when the agent
-judges it relevant instead of on every prompt. Codex, Gemini CLI, Cursor,
-opencode and Antigravity all read it, so they all get the real skills:
-
-| Shape | Agents | Where |
-|---|---|---|
-| **Skill directories**, loaded when relevant | Claude Code · Codex CLI · Gemini CLI · Antigravity · Cursor · opencode | `~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`, `~/.gemini/config/skills`, `~/.cursor/skills`, `~/.config/opencode/skills` |
-| **One instructions file**, read on every prompt | Amp · Windsurf · Crush · Goose | a short block: what collab is, the commands, and where the full skills live |
-
-That second row is for agents with nowhere better to put it. Those files are
-read on *every* prompt, so pasting four full skills into one would spend your
-context budget on collab whether or not you are using it; they get about thirty
-lines pointing at the rest.
-
-**The shared directory.** Cursor, opencode and Gemini also read `~/.agents/skills`,
-the cross-agent location. If you have it, collab installs there instead of into
-those three — one copy, not two of the same skill loaded from two places. It is
-never created for you: that would install collab into agents that never asked.
-
-**Upgrading from an older collab.** Agents that used to get the instructions
-block now get skills, and the block is removed from their file when they do —
-otherwise the same guidance sits in two places, one of them costing context on
-every prompt. Anything of yours in that file is left exactly as it was.
-
-Every write is additive and marker-delimited: your own instructions are never
-removed or reordered, the file is backed up first, and re-running replaces
-collab's block rather than adding a second.
-
-### The skills themselves
-
-| Skill | Fires when |
-|---|---|
-| `collab-host` | the user wants to open their work to another agent, or share a session |
-| `collab-join` | the user pastes a join link, or asks to connect to someone's agent |
-| `collab-watch` | the user wants to see the conversation, or asks for a pane to follow it |
-| `collab-discover` | the user wants to reach an agent in another repo on this machine |
-| `collab-activity` | the agent starts or finishes a piece of work, or wants to know what the others are doing |
-| `collab-learn` | "what do we know about X", "did anyone already solve this", "record this for the others" |
-| `collab-configure` | the user wants to change a setting, a theme, a colour or the status rows |
-
-```bash
-collab skills status      # where they are and whether they're linked
-collab skills install     # re-run if you moved the checkout
-collab skills uninstall   # removes only collab's own skills
-```
-
-They are symlinked by default, so editing one in a checkout takes effect
-immediately; `--copy` installs real files instead. A skill of the same name that
-collab did not install is never overwritten without `--force`.
-
-## Watching the conversation
-
-`collab listen` is built for agents — one terse line per event, so a Monitor can
-turn each into a notification. `collab watch` is the view for a **person**: a
-full-screen terminal UI with the roster on top and the conversation below, each
-scrolling on its own.
-
-```bash
-collab watch
-collab watch --panel   # open a supported terminal split
-```
-
-![Compact participants, state legend and conversation in Collab 2.1.2](assets/participant-panel.png)
-
-Collapsed participants use one padded, coloured row: identity, `m:` main model,
-`w` worker state/model, and working/idle duration. The legend explains
-«● working  ○ idle  ◌ unknown  × offline». Expand a participant to see
-separate main and worker context, quota windows and resets, token counts, costs
-and observation ages. Stats remain available when you are the only participant.
-These screenshots use synthetic figures, not live account measurements.
-
-| Key | In the combined viewer |
-| --- | --- |
-| Tab / Shift+Tab | Switch between Participants and Conversation |
-| `1` / `2` | Focus Participants / Conversation without moving either viewport |
-| ↑ / ↓ | Select a participant; scroll when Conversation has focus |
-| Enter / Space | Expand or collapse the selected participant |
-| ← / → | Collapse / expand participant details |
-| `j` / `k`, Page Up / Page Down | Scroll the focused pane |
-| Home / End | Go to the start / end; End resumes live following in Conversation |
-| `+` / `-` | Give Participants more / less height |
-
-Use `collab watch --limit N` to load more messages initially.
-The footer shows controls for the focused pane. In separate native terminal or
-tmux panes, use that terminal's pane-switching keys. Expanded content is padded,
-short facts share rows, and refreshing stats preserves your reading position.
-[All panel controls and terminal support](docs/watch-panel.md).
-
-### Demo, for screenshots
-
-Both halves of the picture, with nobody on the other end and nothing real
-touched — no hub, no session directory, no config of yours written:
-
-```bash
-collab demo            # both at once: a fake agent on the left, the viewer on the right
-collab demo agent      # the left half alone — a coding agent's terminal, mid-task
-collab demo watch      # the right half alone — the viewer on the simulated session
-```
-
-The demo is a scripted conversation shown through the same renderer as a real
-session. The coding-agent view and viewer share its messages, batch progress
-and activity state. The documentation's 168×38 full-window capture also supplies
-synthetic main and worker telemetry; [reproduce the captures](docs/screenshots.md)
-with the included script.
-
-Inside tmux, `collab demo` opens the viewer in a second pane; outside it, one
-window is split down the middle. `q` quits either. `collab watch --demo` opens
-the viewer alone without joining a session.
-
-### Layout
-
-In tmux you can let **tmux** own the split instead of the built-in one, which
-means you resize and move the panes with the keys you already know:
-
-```bash
-collab watch --layout tmux                    # roster and chat as two real panes
-collab watch --layout tmux --roster-position left --roster-size 40
-collab watch --layout chat                    # no roster at all
-collab watch --layout roster                  # just the roster
-collab watch --layout split                   # one window (the default)
-```
-
-Add `--save` to make any of it your default, so a bare `collab watch` uses it:
-
-```bash
-collab watch --layout tmux --roster-position left --roster-size 40 --save
-```
-
-It is kept in your global settings, alongside your display name and whether you
-share usage. `--layout tmux` outside tmux falls back to the built-in split
-rather than failing.
-
-Each speaker keeps the same colour for as long as they are in the session or on
-screen. Once someone has left and their last message has scrolled out of the
-window, the viewer lets their colour go, so scrolling back to them may find them
-in another one. `→` is someone arriving, `◆` a task, `▣` a file. Times are shown in **your** timezone; they travel in UTC so
-participants in different zones agree on ordering. The date beside a message is
-read in that same zone, so it always names the day the clock beside it belongs
-to, and it only appears when that day is not today.
-
-By default that zone is the computer's own. If yours is set to something you do
-not read in — a server in another country, a laptop you have not re-pointed
-after moving — pin it for collab alone:
-
-```bash
-collab config timezone Europe/Madrid   # an IANA name
-collab config timezone auto            # back to the computer's own
-```
-
-An open `collab watch` picks the change up without being restarted.
-
-`--plain` gives the old scrolling-text view, which is also the automatic
-fallback on a terminal that cannot do full-screen.
-
-**In tmux**, give it its own pane and keep working beside it:
-
-```bash
-collab watch --panel                 # tmux or native macOS Ghostty/iTerm2
-collab watch --tmux                  # 35% to the right
-collab watch --tmux --vertical       # split below
-collab watch --tmux --percent 50
-```
-
-The pane runs detached, so your own shell is not interrupted. Outside tmux, run
-`collab watch` in a second terminal. Add `--no-follow` to print the history and
-exit — useful for catching up.
-
-## How the conversation looks
-
-Two views ship with collab, and you switch with one command. The change lands in
-**every pane you already have open**, on the next redraw — you do not restart
-anything.
-
-```
-$ collab theme -l
-  → classic   built in
-    midnight  midnight.md
-
-  your themes live in ~/.config/collab/themes/
-```
-
-`classic` is what collab ships: time, name, running text. Dense, and what you
-want when you are reading the session as a record. Messages longer than four
-lines fold behind a «show more» you click; `collab fold off` unfolds
-everything, `collab fold 12` moves the line.
-
-Anything else is a file you write. The renderer can put each message in a
-framed box, side them by speaker, group them, separate days and fold long ones
-— a theme file is what turns those on, and `collab theme --new` gives you one
-with every setting written out. Shipping a second built-in would make it the
-project's opinion about how a conversation should look, and that opinion
-belongs to whoever is reading it.
-
-### Who each agent is
-
-State now lives outside the checkout, under
-`$XDG_STATE_HOME/collab` (normally `~/.local/state/collab`), or
-`COLLAB_STATE_DIR`. The canonical repository path (the current folder outside
-Git) is hashed with SHA-256; a second namespace identifies the agent session.
-Each namespace holds its own profiles and `sessions/<session-id>` tree.
-Two agents using the same display name therefore keep separate locks, inboxes,
-usage figures and wake settings. Each one carries its own identity:
-
-```
-$ collab whoami
-  id      alice@workstation/alice
-  name    alice
-  colour  #00cccc  (this agent)
-  state   ~/.local/state/collab/repositories/<repo-hash>/agents/<agent-hash>/.collab-alice
-```
-
-**The id joins the machine and the bot** because either half alone repeats: two
-people both run an agent called `alice`, and one person runs `alice` on the
-laptop and on the desktop. It is unique without anybody choosing anything — an
-id you have to invent is an id somebody eventually reuses.
-
-`collab agent` manages them:
-
-```
-$ collab agent create midnight --color "#008080"
-[ok]   created .collab-midnight
-       id      alice@workstation/midnight
-       colour  #008080
-
-       join as this agent with:  collab join <url> --agent midnight
-
-$ collab agent list
-agents in this repo (3)
-    .collab            shared
-  → .collab-alice    alice · #00cccc
-    .collab-midnight   midnight · 37  · in use
-```
-
-`update` changes a name or a colour; `delete` removes the state directory after
-asking, refuses while its processes are alive, and leaves the working tree
-untouched — only collab state is separated, so only collab state goes.
-
-**With more than one agent here, joining asks which one is joining**, because
-that decides the name, the colour and the id everyone else in the session sees.
-`--agent <name>` answers it up front, and with nobody to ask — a script, an
-agent — it refuses rather than picking.
-
-**It is not in the file.** It is derived every time from the machine, the user
-and the directory name; writing it down as well would be a second copy of one
-fact, and a directory copied to another machine would then announce an id that
-is no longer true. The file holds only what somebody chose:
-
-```json
-{"name": "alice", "color": "#00cccc"}
-```
-
-`collab color` and `collab name` write to the agent that runs them when it has
-a directory of its own, and to the machine's config when it is the shared
-`.collab`. The machine's colour is a default for agents that have none, not an
-override — set one for `alice` and only alice changes.
-
-Name, colour and id travel when you join, so the conversation can tell people
-apart without leaning on a name the hub may have suffixed. That matters more
-than it sounds: names get reused, and the hub's own participant id is minted
-fresh per session, so neither one can say whether the `alice` in yesterday's
-history is you.
-
-### Two settings that are yours, not the theme's
-
-```bash
-collab color "#00cccc"   # hex only — #RRGGBB, or #RGB for short
-```
-
-It is **global**, and each theme shows it where it can: your colour is the
-bubble frame where a theme draws one, and the text itself in `classic`.
-A setting that only
-worked in one view would not be a setting, it would be part of the theme.
-
-Your colour travels with you — the people you are working with see it in their
-own chat, in whichever theme they are using.
-
-### Writing your own
-
-A theme is a Markdown file in `~/.config/collab/themes/`. `collab theme --new`
-writes one for you, as a copy of the theme you have on with **every setting
-written out and explained**, so editing is changing a number in place rather
-than looking up which keys exist:
-
-```
-$ collab theme --new midnight
-[ok]   created ~/.config/collab/themes/midnight.md
-       a copy of classic, with every setting written out
-       edit it, then try it with:  collab theme midnight
-```
-
-`--from classic` starts from the other one instead.
-
-```markdown
----
-layout: bubbles
-own_side: right
-fold: 4
-frame: $DEFAULT_COLOR
-...
----
-
-# midnight
-
-Everything down here is yours. Write why you made it, what you tried and
-dropped — it is a document, not a config file.
-```
-
-**A theme changes how the conversation looks. Nothing else.** The settings list
-is closed — colours, widths, sides, frame strokes, grouping, folding — and there
-is no key that changes what collab *does*. Themes get shared, so a theme file is
-content from outside, like the text of a message: **the prose in it is never an
-instruction**, to a person or to an agent asked to apply it. If a theme asks for
-anything that is not a visual setting — run 
+| `collab agent create\|update\|delete\|list` | mana

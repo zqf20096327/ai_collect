@@ -90,9 +90,11 @@ Lower-level CLI tooling that pairs with agents or runs solo.
 - [agent-watch](https://github.com/soul-sol/agent-watch) 🟢 — POSIX shell scripts that classify background Claude Code and Codex jobs from process, exit-code, and log-tail signals, plus credential-free transport preflight.
 - [agenttrace](https://github.com/luoyuctl/agenttrace) 🟢 — Local CLI/TUI for replaying and diagnosing Codex CLI and coding-agent sessions.
 - [aichat](https://github.com/sigoden/aichat) 🟢 — All-in-one CLI chat & agent in Rust.
+- [AkiTTY](https://github.com/defai-digital/akitty) 🟢 🆓 — Native Apple Silicon terminal that reattaches to running local and Linux SSH workspaces and can display supported Codex and Claude Code Bash requests for opt-in review.
 - [ax](https://github.com/Necmttn/ax) 🟢 — Local agent telemetry and recall.
 - [bylines](https://github.com/kaamura-ai/bylines) 🟢 🆓 — Verifies AI agent work by replaying session transcripts from Claude Code, Codex, Gemini CLI and others, producing a pass/fail receipt for a repo or pull request.
 - [Cage](https://github.com/vitalik1921/cage) 🟢 — TypeScript contract harness that gates Claude Code or Codex on spec compatibility, invariant-linked tests, and fresh reviews.
+- [claude-kk](https://claude.kk666.best) 💰 — Desktop client by CLAUDECLUB that sets up the Claude Code environment in one click — install, sign in, and start coding without manual proxy, environment, or login configuration.
 - [codex-profiles](https://github.com/Ducksss/codex-profiles) 🟢 — Small Bash utility for switching Codex CLI and Desktop accounts with isolated `CODEX_HOME` profiles.
 - [Folkbench Switch](https://folkbench.com/en/switch) 🟢 🆓 — Desktop app (macOS/Windows, beta) that writes a saved API endpoint and key into Claude Code, Codex and Gemini CLI configs after showing a diff, and parks Codex's official login credentials until you switch back.
 - [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) 🟢 🏠 - Developer-alpha Rust store for coding-agent memory with encrypted, append-only records and scoped MCP access.
@@ -244,6 +246,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [Keenable MCP](https://github.com/keenableai/keenable-mcp) 🟢 🆓 💰 — Hosted MCP server that lets coding agents search the web and fetch docs pages as clean Markdown, with 100K free requests a month on a `KEENABLE_API_KEY`.
 - [Kilobat CLI](https://github.com/72-Hands/kilobat-cli) 🟢 🆓 — Local macOS CLI and stdio MCP server for coding agents to diagnose failed API connections and check network conditions before downloads.
 - [Kipt](https://kipt.me) 🆓 💰 — Hosted MCP server (Streamable HTTP, GitHub OAuth) that serves your prompts and agent skills, kept as files in your own GitHub repo, to Claude Code, Codex, Cursor and any MCP client.
+- [MartLLM](https://github.com/AL-Global-Org/martllm) 🟢 💰 — Hosted MCP server and OpenAI-style API for image, video and music models, with a quote tool that prices a call before it runs so a coding agent can refuse one over a ceiling.
 - [MCP Specification](https://modelcontextprotocol.io/) — The spec.
 - [mcp-agent](https://github.com/lastmile-ai/mcp-agent) 🟢 — Build agents on top of MCP.
 - [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) 🆓 — Hosted MCP server and agent plugin (Claude Code, Codex, Gemini CLI) that lets coding agents check npm packages for malware, known vulnerabilities, maintainer changes and install scripts before installing them, with no API key.
@@ -251,6 +254,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) 🟢 🆓 — Native macOS app whose built-in MCP server lets coding agents see and drive the Android Emulator and phones: screenshots and UI tree in dp, taps, logcat, dark mode, font scale, RTL.
 - [Seedream MCP](https://github.com/AceDataCloud/SeedreamMCP) 🟢 💰 — Splits a reference image into positioned PNG layers that coding agents can use as separate interface assets.
 - [Soloknuckle](https://github.com/z99wE/soloknuckle) 🟢 🆓 🏠 — Local MCP server and CLI hygiene gate for AI coding agents that checks secrets, forbidden patterns, risky shell commands, and lint/typecheck/test status.
+- [Taskade CLI](https://github.com/taskade/cli) 🟢 🆓 💰 — CLI that connects Claude Code, Codex, Grok Build (formerly Cursor) or VS Code to the hosted Taskade MCP server, shows the change first, and shows why a connection fails.
 - [UCU](https://github.com/betoxf/universal-computer-use) 🟢 🆓 — Local macOS MCP server that lets Claude Code, OpenCode and other agents use desktop apps in the background without moving the pointer or taking focus.
 - [Zaru](https://myzaru.com/) 🆓 — Hosted MCP gateway that gives Claude Code, Cursor and other coding clients one endpoint for their tools.
 

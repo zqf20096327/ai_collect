@@ -2,12 +2,13 @@
 
 **Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, local tool-routing, and an auditable savings meter. Memory is fully local and free.
 
-> **Current release: v20.23.0 — your own Ollama model, at full size**
-> Pick any Ollama model your plan allows: Prism runs it at its own context size,
-> for code and chat, and for images when the model can see them. Prism's safety
-> policy now comes from Synalux, verified by hash, and keeps working offline once
-> loaded. Sign in once in `prism dashboard` → **Account**.
-> [What's new](#whats-new-in-v20230)
+> **Current release: v20.24.1 — a session keeps its memory after a compaction**
+> When Claude Code or Codex compacts a long conversation, Prism gives the session
+> back its project and conversation id, so the next save lands in the same place.
+> After updating, run `prism connect --refresh --no-models` once and restart your
+> agents. In Codex, also trust the three Prism entries under `/hooks`. The plugin
+> alone does not include this; it needs `prism connect`.
+> [What's new](#whats-new-in-v20241)
 
 [![npm](https://img.shields.io/npm/v/prism-mcp-server?color=cb0000&label=npm)](https://www.npmjs.com/package/prism-mcp-server)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-00ADD8)](https://github.com/modelcontextprotocol/servers)
@@ -74,7 +75,7 @@ the products below are hosts Prism works inside, not only alternatives.
 
 | Product | Memory across sessions | Model routing | Skills or rules injection | Runs locally | MCP | Free / paid from |
 |---|---|---|---|---|---|---|
-| **Prism Coder** | Yes, shared by every connected agent | Automatic: local model by installed models, free RAM and context; cloud only if your plan and settings allow | Yes: by prompt, mid-session, and after compaction (Claude Code) | Yes; memory needs no account, local inference a free sign-in once | Yes | Free locally · Pro $9.99/mo · Team $14.99/mo for 2 seats |
+| **Prism Coder** | Yes, shared by every connected agent | Automatic: local model by installed models, free RAM and context; cloud only if your plan and settings allow | Yes: by prompt, mid-session, and after compaction (Claude Code and Codex) | Yes; memory needs no account, local inference a free sign-in once | Yes | Free locally · Pro $9.99/mo · Team $14.99/mo for 2 seats |
 | [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans) | Yes, paid plans | Automatic, among cloud models | Yes (agent skills) | — | Yes | Free tier · Pro $10/mo |
 | [Kilo Code](https://kilo.ai/pricing) | Yes, opt-in per project | Automatic, among cloud models | Yes (marketplace) | Partly | Yes | Free, usage billed · Teams $15/user |
 | [Claude Code](https://claude.com/pricing) | Yes (CLAUDE.md, auto memory) | You choose the model; fallback models | Yes (skills) | Partly | Yes | From Claude Pro $20/mo |
@@ -132,9 +133,11 @@ Cloud sync, cloud answers and team features come with a Synalux account that inc
   offline last-good recovery.
 - **Hook-free startup** — MCP metadata and native instructions request Prism's
   startup context without requiring lifecycle hooks or a Prism-owned launcher.
-  Where a host offers hooks (Claude Code, Codex), `prism connect` adds two
-  small ones on top: mid-session prompt routing, and a post-compaction
-  re-injection of the protected-floor digest.
+  Where a host offers hooks (Claude Code, Codex), `prism connect` adds three
+  small ones on top: mid-session prompt routing, a post-compaction
+  re-injection of the protected-floor digest and of the session's project and
+  `conversation_id`, and one after each Prism session call that keeps those two
+  values for it.
 - **Prompt-triggered Factory** — enabled by default for suitable bounded
   implementation requests with explicit files, an allowed write list, and a
   verification command. The host starts and monitors the recommended pipeline;
@@ -315,29 +318,37 @@ or by re-enabling after each run.
 
 ---
 
-## What's New in v20.23.0
+## What's New in v20.24.1
 
-- **Your Ollama model, at full size.** On a plan with the top size class, the
-  coder or reviewer model you choose runs at any size. Memory is estimated from
-  the model's weights and context cache plus a 2 GB reserve, so models refused before now
-  load. *Try it:* **Local AI → Models**, choose an Ollama model, then
-  **3. Test → Test saved model**.
-- **Its real context.** Prism uses the model's configured context (`num_ctx`)
-  instead of a fixed 4,096 tokens, so longer requests fit.
-- **One model for code and chat.** Chat uses your saved coder model; code stays
-  on your device.
-- **Images on Ollama.** A vision model saved under **Image model** reads images
-  after the safety classifier allows them, and the dashboard's image test is
-  offered for Ollama too. *Known limit:* a small classifier that thinks may run out
-  of its read and refuse the image.
+- **A session keeps its memory after a compaction.** When Claude Code or Codex
+  compacts a long conversation, Prism gives the session back its project and
+  conversation id. Before, only the rules came back, and a later save could go
+  under another id or be refused. This uses the hook that `prism connect`
+  installs; the plugin alone does not have it.
+- **The hourly drift reminder is harder to miss.** It now also starts the answers
+  to session saves, context loads, local model calls and prompt routing, as one
+  line, and it says when the last check gave no verdict.
+- **Prism Factory repairs a failed test run.** The output of the failed test
+  command reaches the next attempt. Closing a verified run needs no model.
+- **Security.** A Factory patch can change only the file it names. Before, a
+  patch could also change, create or delete other files in the working folder,
+  outside the allowed paths.
+- **Node 22 and 24.** Prism is tested on both, and the container image runs
+  Node 22.
 
-  ![Image model panel with Ollama as the image backend and a vision-capable Ollama model selected](docs/screenshots/local-ai-ollama-image-model.png)
-- **Sign in once, then offline.** Prism downloads its safety policy from
-  Synalux, checks its hash and keeps it on disk. Without it, local requests go
-  back to your agent instead of running unscreened.
-- **Fixes.** oMLX coding with no temperature now samples at 0, so drafts are
-  repeatable; React and TSX code no longer fails the TypeScript check; settings
-  inputs match the dark dialog.
+*After updating:* run `prism connect --refresh --no-models` once and restart every
+open agent. In Codex, trust the three Prism entries under `/hooks`.
+
+## What's New in v20.24.0
+
+- **Coder thinking.** Under **Account & Settings → Local AI**, choose Auto, On
+  or Off for local coding calls. Auto, the default, changes nothing.
+- **Settings that save the same way.** Except for the image model, an unsaved
+  edit or a refused save stays on the page while other sections save, and "Saved"
+  is shown only for the value that is stored.
+- **Security.** parse5 moves to 8.1.1 (GHSA-wp8c-jm64-5g84).
+- **Node versions.** The packages state what they need: Node 22.13 or later in
+  the 22 line, or Node 24 and later.
 
 ## Quickstart
 
@@ -1267,6 +1278,30 @@ Earlier releases, newest first. The full list is in [CHANGELOG.md](CHANGELOG.md)
 <details>
 <summary>Show earlier releases</summary>
 
+## What's New in v20.23.0
+
+- **Your Ollama model, at full size.** On a plan with the top size class, the
+  coder or reviewer model you choose runs at any size. Memory is estimated from
+  the model's weights and context cache plus a 2 GB reserve, so models refused before now
+  load. *Try it:* **Local AI → Models**, choose an Ollama model, then
+  **3. Test → Test saved model**.
+- **Its real context.** Prism uses the model's configured context (`num_ctx`)
+  instead of a fixed 4,096 tokens, so longer requests fit.
+- **One model for code and chat.** Chat uses your saved coder model; code stays
+  on your device.
+- **Images on Ollama.** A vision model saved under **Image model** reads images
+  after the safety classifier allows them, and the dashboard's image test is
+  offered for Ollama too. *Known limit:* a small classifier that thinks may run out
+  of its read and refuse the image.
+
+  ![Image model panel with Ollama as the image backend and a vision-capable Ollama model selected](docs/screenshots/local-ai-ollama-image-model.png)
+- **Sign in once, then offline.** Prism downloads its safety policy from
+  Synalux, checks its hash and keeps it on disk. Without it, local requests go
+  back to your agent instead of running unscreened.
+- **Fixes.** oMLX coding with no temperature now samples at 0, so drafts are
+  repeatable; React and TSX code no longer fails the TypeScript check; settings
+  inputs match the dark dialog.
+
 ## What's New in v20.22.5
 
 - **Exact coder and reviewer assignments:** save the backend and model for each
@@ -1827,38 +1862,4 @@ importance thresholds remain separate, and HRR drift detection remains independe
 
 - **Delivery that queues instead of failing.** Concurrent sessions no longer
   starve skill sync on the local config store (WAL + busy-timeout) — a failure
-  that previously reported only "partial" where nobody could see it.
-- **Withheld rules still bind.** When the context budget can't inline a
-  skill's text, the manifest of withheld names now states that those skills
-  still govern the work and names every way to load them before completion
-  claims.
-- **The budget the floor never spent.** A long-standing accounting bug meant
-  no unprotected skill ever inlined at any normal context level — the
-  always-inlined protected floor was debiting the budget meant for everything
-  else. Task-matched skills (like the completion-evidence checklist) now
-  actually arrive.
-
-## What's New in v20.8.2
-
-- **Skill delivery now admits failure instead of hiding it.** A filesystem
-  permission edge case (a umask stripping the owner-execute bit) could leave
-  skill sync writing nothing while reporting itself current. Broken managed directories are repaired in place,
-  every directory is created umask-proof, and the repair path refuses symlinks
-  via an `O_NOFOLLOW` descriptor.
-- **A stale install tells you at startup.** Prism now tracks the generation
-  that actually reached disk separately from the one the database accepted; if
-  they diverge, the startup banner says so in a warning placed where display
-  truncation cannot cut it. A successful sync clears it automatically.
-
-## What's New in v20.7 – v20.8.0
-
-- **First run proves the memory instead of describing it** — `session_bootstrap`
-  seeds one demo memory and shows it *recalled from disk*, so the save→recall
-  loop is felt in session 1. One-shot, contained in its own `prism-demo`
-  project, removable with one call.
-- **Dashboard fixed** — a quoting typo (shipped 2026-05-29) killed the inline
-  script at parse time, so every dashboard since rendered "Loading projects..."
-  forever. Fixed, and the ES5 lint now `node --check`s the built inline script
-  so an unparseable dashboard can never ship again.
-- **Trusted Publishing** — npm releases authenticate via GitHub OIDC. No stored
-  token 
+  that previously reported only "part

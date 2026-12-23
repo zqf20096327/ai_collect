@@ -179,6 +179,23 @@ actor_trainer = ActorTrainer(actor, encoder, goal_encoder, survival_encoder = su
 
 # or with LatentRolloutContrastiveRL (model_based = True or False)
 crl = LatentRolloutContrastiveRL(dim_state = 8, dim_action = 2, predict_survival = True)
+
+# factorized multi-head Safe-CRL (distinct one-bit hazard channels with per-head discounts & tolerances)
+from contrastive_rl_pytorch import (
+    TwinSurvivalPredictor,
+    calc_multi_survival_targets,
+    multi_survival_distance_penalty
+)
+
+surv_critic = TwinSurvivalPredictor(dim_state = 8, dim_action = 2, num_heads = 4, separate_heads = True)
+crl_multi = LatentRolloutContrastiveRL(
+    dim_state = 8,
+    dim_action = 2,
+    predict_survival = True,
+    num_survival_heads = 4,
+    survival_head_weights = (3.5, 1.5, 4.5, 7.5),
+    survival_head_tolerances = (0.90, 0.95, 0.94, 0.96)
+)
 ```
 
 `train_lunar_continuous.py` and `train_lunar.py` expose `--predict_survival` and `--mass_weighted_infonce`.
@@ -211,6 +228,14 @@ Stereo `VisionSimba` policy navigating a cluttered 6-room apartment with rigid-b
 
 <a href="./assets/microduck_apartment.mp4"><img src="./assets/microduck_apartment.webp" width="720px"></img></a>
 
+With `--inhabitants`, animated moving NPC inhabitants — a toy dog, toy cat, miniature human, and toy toddler — roam the 6-room apartment alongside MicroDuck. A factorized 4-head Safe-CRL critic (`static_col`, `fall`, `dynamic_dir_col`, and `vicinity_yield`, with FiLM state-action gating in `TwinSurvivalPredictor`) learns from one-bit hazard signals to stay still whenever any NPC enters unobstructed vicinity and never collide along the motion direction (**`0.0%`** dynamic collisions across 24 roaming routes and 8 dedicated Dog/Cat/Human/Toddler scenarios, **`99.8%`** roaming / **`98.0%`** scenario vicinity-yield accuracy, `1.16 cm` idle sway in vicinity vs `3.46 cm` cruising when clear):
+
+<a href="./assets/microduck_apartment_inhabitants.mp4"><img src="./assets/microduck_apartment_inhabitants.webp" width="720px"></img></a>
+
+Learned 4-head Safe-CRL action-space survival landscape (top: dog inside unobstructed vicinity carving a stay-still island at `(-1, 0)`; bottom: open path):
+
+<img src="./assets/microduck_inhabitants_safe_crl_landscape.png" width="640px"></img>
+
 ```shell
 $ uv run train_microduck_apartment.py
 
@@ -219,24 +244,37 @@ $ uv run train_microduck_apartment.py --block_doorways
 
 # pure-pixel recurrent navigation (32x32 stereo + GRU + IMU, no localizer)
 $ uv run train_microduck_apartment.py --vision_only
+
+# moving NPC inhabitants (dog, cat, human, toddler) with 4-head Safe-CRL
+$ uv run train_microduck_apartment.py --inhabitants
 ```
 
-### asimov-1 humanoid apartment navigation (wip)
+### asimov-1 humanoid apartment navigation
 
-25-DOF [Asimov-1](https://github.com/asimovinc/asimov-1) humanoid navigating a 5-room [SceneSmith](https://github.com/nepfaff/scenesmith) apartment (`House/scene_195`) with rigid-body contacts and fail-on-first-collision evaluation. Composable SuperMimic locomotion skills (`gait`, `turn`, `backwalk`, `stand`) are orchestrated by hyperbolic geodesic [LatentRolloutContrastiveRL](https://arxiv.org/abs/2610.20009) + Safe-CRL (`80%` zero-collision reach, `0%` falls across 20 cross-room routes):
+25-DOF [Asimov-1](https://github.com/asimovinc/asimov-1) humanoid navigating a 5-room [SceneSmith](https://github.com/nepfaff/scenesmith) apartment (`House/scene_195`) with rigid-body contacts and strict fail-on-first-collision evaluation. A unified omnidirectional SuperMimic locomotion policy (`omni.pt`: continuous 3D `(vx, vy, wz)` forward walking, lateral obstacle strafing, low-drift turning, backwalking, and stopping) is hardened with asymmetric `sim_context` PhysicsDR, critic- and lean-targeted impulsive shoves, sustained torso wrenches, and imagined world-model perturbations (`100%` survival across `8/9` OOD physics and force benchmarks including `0.40 m/s` shoves, `80 N` wrenches, `0.75x` weak servos, and combined OOD + push).
+
+Orchestrated at `4.2 Hz` by hyperbolic geodesic [LatentRolloutContrastiveRL](https://arxiv.org/abs/2610.20009) + 2-segment Latent CEM-AWR + Safe-CRL, then distilled via DAgger + latent alignment into a recurrent 4-camera permutation-equivariant `VGGTAggregator (pi^3) + GRU` policy (zero LiDAR at eval): **`20/20` (`100%`, `0.998` SPL, `0%` falls)** strict zero-collision reach (`10%` blind-camera ablation), **`58/60` (`96.7%`, `0.962` SPL, `0%` falls)** across unseen cross-room routes, and **`95–100%`** zero-collision reach under live mid-corridor `0.28 m/s` shoves and sustained `75 N` torso wrenches:
 
 <a href="./assets/asimov_apartment.mp4"><img src="./assets/asimov_apartment.webp" width="720px"></img></a>
+
+Live in-apartment adversarial push recovery (`0.38 m/s` mid-corridor shoves, pure 4-camera vision):
+
+<a href="./assets/asimov_apartment_push.mp4"><img src="./assets/asimov_apartment_push.webp" width="720px"></img></a>
 
 Learned hyperbolic geodesic distance map across the 5-room apartment (`c = 0.5`):
 
 <img src="./assets/asimov_geodesic_distance_map.png" width="560px"></img>
 
 ```shell
-$ uv run train_asimov_skills.py train --skill gait
-$ uv run train_asimov_skills.py train --skill turn --resume_from ./skills/asimov/gait.pt
-$ uv run train_asimov_skills.py train --skill backwalk --resume_from ./skills/asimov/gait.pt
+# train unified adversarially-hardened omnidirectional locomotion policy
+$ uv run train_asimov_skills.py train --skill omni
+$ uv run train_asimov_skills.py eval_robustness
 
-$ uv run train_asimov_apartment.py train --train_vision False
+# train Stage 2A (Hyperbolic CRL + 2-segment Latent CEM) + Stage 2B (4-cam VGGT-pi3)
+$ uv run train_asimov_apartment.py train
+
+# evaluate live in-apartment adversarial push stress
+$ uv run train_asimov_apartment.py eval_push_stress
 ```
 
 ### real2sim2real via phone-slam

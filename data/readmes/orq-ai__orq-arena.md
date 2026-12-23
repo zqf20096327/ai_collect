@@ -38,15 +38,15 @@ Models are called through the [orq.ai router gateway](https://docs.orq.ai/docs/a
 
 ## What you get
 
-- **A ranking you can defend.** The rating is [Bradley-Terry](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model), the statistical model behind chess-style ratings, fit over every judged round with bootstrapped 95% confidence intervals. When a run is too small to separate the top two, the report says exactly that, with the measured gap, instead of calling it a tie or hiding it. Judge-agreement stats ship with the standings.
-- **A report you can share.** One HTML per run. Verdict first, then the ELO ladder with error bars, a quality-vs-cost chart, latency, and the dollar spend: exact per model at catalog rates, and exact for the jury too, priced per judge call (logs recorded before that show the jury marked `≈`, estimated at the panel's mean rate).
+- **A ranking you can defend.** The rating is [Bradley-Terry](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model), the statistical model behind chess-style ratings, fit over every judged round with bootstrapped 95% confidence intervals. When a run is too small to separate the top two, the report says "Too close to call", with how often the leader came out ahead, instead of calling it a tie or hiding it. Judge-agreement stats ship with the standings.
+- **A report you can share.** One HTML page with the results, and a second one with every prompt, answer and vote, so you can share the results without your data. Verdict first, then the ELO ladder with error bars, a quality-vs-cost chart, latency, and the dollar spend: exact per model at catalog rates, and exact for the jury too, priced per judge call (logs recorded before that show the jury marked `≈`, estimated at the panel's mean rate).
 - **Raw data out the back.** Every judged round lands in `battles.jsonl`: both responses, each judge's vote, exact token counts, per-response timing. Real pairwise preference data for whatever you want to do next.
 - **Two kinds of jury.** Decision models (the default in the shipped configs; the code default is `judge_api: llm`) answer one A/B/tie question through the orq.ai Decisions API with a probability per option, for input tokens only; prompted LLM judges (`judge_api: llm`) write their reasons. On two 140-round pools the decision panel agreed with a strong reference jury better, decided about a third more rounds and cost about an eleventh as much: [LLM judges vs decision models](docs/research/llm-judges-vs-decision-models.md).
 - **Jury swaps.** The responses are already recorded, so re-judging with a different panel costs judge tokens only, and tells you how much the ranking depends on who judged it.
 - **Human spot-checks.** `annotate` renders a run into a blind page (no model names, no jury votes) you can send to human raters; `anchor` compares their votes with the panel's.
 - **Watch live.** `--tui` (optional extra) opens on a Run Plan consent screen (the full per-model cost table), then streams the run as a live arena with health bars and judge cards.
 
-The report is the artifact you can share, one self-contained HTML file:
+The report page:
 
 ![HTML report page: verdict banner with the top three models, badges, ELO leaderboard with CI bars, and the ELO-vs-cost value map](docs/assets/report-page.png)
 
@@ -72,7 +72,8 @@ No API key yet? Start with the committed [quickstart example](examples/quickstar
 
 Inspect its exact [config](examples/quickstart/config.yaml) and
 [battle log](examples/quickstart/battles.jsonl), then open the ready-to-view
-[HTML report](examples/quickstart/battles.report.html). The adjacent manifest records the run.
+[HTML report](examples/quickstart/battles.report.html) (it links to
+[every round](examples/quickstart/battles.rounds.html)). The adjacent manifest records the run.
 
 Regenerate the report locally without model calls, writing outside the repository so the
 committed artifact stays untouched:
@@ -99,6 +100,8 @@ Before spending anything, the preflight prints the exact number of API calls, wh
 orq-arena run --config orq_arena.yaml --prompts your_prompts.jsonl -y
 ```
 
+The default pool keeps only models that run with thinking off, so it is not always the newest ones. For the newest frontier models, a budget pool or a thinking-on pool, point `--config` at one of the [ready-made configs](configs/README.md).
+
 Bring your prompts either way:
 
 ```bash
@@ -124,7 +127,7 @@ Set expectations for the out-of-the-box run: the shipped 30-prompt bank and defa
 
 ![The live --tui show: the Run Plan cost table, a real match streaming side by side, judge cards with flip badges, and the final leaderboard](media/demo.gif)
 
-**Share the result**: the report (`<log>.report.html`) is one self-contained file. It opens with a verdict banner naming the top three models (win share, ELO, total cost), then the full ladder with error bars, a quality-vs-cost chart, speed, the win grid, and how the jury behaved. Regenerate it any time with `orq-arena report battles.jsonl`, no model calls needed.
+**Share the result**: the report (`<log>.report.html`) is one self-contained file with no prompt or answer text in it; every prompt, answer and vote is in `<log>.rounds.html` next to it. The report opens with a verdict banner naming the top three models (win share, ELO, total cost), then the full ladder with error bars, a quality-vs-cost chart, speed, the win grid, and how the jury behaved. Regenerate it any time with `orq-arena report battles.jsonl`, no model calls needed.
 
 **Re-judge with a different jury**: the responses are already in `battles.jsonl`, so swapping the panel costs judge tokens only: `orq-arena rejudge battles.jsonl --judge-api llm --judge mistral/mistral-small-2603` (`--judge-api llm` because the shipped config seats decision models and mistral is a chat model). It reports how the new jury behaved and how much the ranking moved. Multi-judge example: **[docs/cli.md](docs/cli.md)**.
 

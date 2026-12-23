@@ -368,7 +368,7 @@ claude mcp add arm -- D:\Development\lerobot-test\.venv\Scripts\roboglot.exe ser
 
 </details>
 
-Nine `robot_*` tools appear, behind the executor every run has: the same allowlist, budgets, feasibility verdict before anything moves, and refusal of a joint goal outside the range your calibration recorded. Unlike in a `--goal` run, you choose each verb and each number yourself. You can ask for one verb and stop, and ask a real arm for a camera frame on purpose. A call typed at `roboglot drive` does both too.
+Ten `robot_*` tools appear, behind the executor every run has: the same allowlist, budgets, feasibility verdict before anything moves, and refusal of a joint goal outside the range your calibration recorded. Unlike in a `--goal` run, you choose each verb and each number yourself. You can ask for one verb and stop, and ask a real arm for a camera frame on purpose. A call typed at `roboglot drive` does both too.
 
 **No MCP session has yet driven a real arm.** [Part 2 of docs/adapters/lerobot/first-run.md](docs/adapters/lerobot/first-run.md#part-2-from-claude-over-mcp) is that path in fifteen steps, the half of the page with the least behind it. It has both clients configured, what each tool answers, what every refusal means, and which moments move the arm without anybody asking.
 
@@ -569,17 +569,19 @@ The verbs the LLM can pick from are the robot's real, existing capabilities and 
 
 ## The three systems
 
-In Daniel Kahneman's *Thinking, Fast and Slow*, System 1 is fast and automatic and System 2 is slow and deliberate. Robotics borrowed both names: System 1 for the fast part that moves the robot, System 2 for the slow part that reads the scene and the words. In Roboglot System 1 is a learned policy, System 2 is an LLM that reasons, and a third stands beside them. **System 0 is Code as a Policy:** a Python program written for one task, which does no thinking at all while the arm moves. The loop above is System 2 alone.
+In Daniel Kahneman's *Thinking, Fast and Slow*, System 1 is fast and automatic and System 2 is slow and deliberate. Robotics borrowed both names: System 1 for the fast part that moves the robot, System 2 for the slow part that reads the scene and the words. In Roboglot System 1 is a learned policy, System 2 is an LLM that reasons, and a third stands beside them. The loop above is System 2 alone.
+
+**System 0 is Code as a Policy:** Python that does no thinking at all while the arm moves. It is either a program written for one task, or one of many small general movements, such as going down until something is touched, that an LLM chains into a task nobody prepared.
 
 | | System 0 | System 1 | System 2 |
 |---|---|---|---|
-| **What it is** | Code as a Policy: a Python program for one task | a learned policy: ACT or a VLA | an LLM, the pilot |
+| **What it is** | Code as a Policy: a Python program for one task, or a small general movement | a learned policy: ACT or a VLA | an LLM, the pilot |
 | **How it knows what to do** | a person wrote it down | it was trained on demonstrations | it reasons, from the arm's verbs and its datasheet |
 | **What its thinking costs** | no LLM call | no LLM call, and one inference per chunk of motion | an LLM call for every verb, and two more: the ten calls of [the run at the top](#what-happened-in-that-run) took 62.1 of its 78.8 seconds |
-| **What it is for** | the task it was written for | the motion it was trained on | a task nobody prepared |
-| **How a run names it** | `--policy-url`, to `roboglot policy serve --policy program:PATH --robot NAME` | `--policy-url`, to `roboglot policy serve --policy OWNER/NAME@REVISION` | `--llm VENDOR[:LLM]` |
-| **How far it has got** | 🧪 programs have run on the test suite's fake arm, and none on the real arm through Roboglot | 🧪 a trained ACT has answered Roboglot's client from a laptop's CPU, and none has driven the real arm | 🤖 two LLMs have flown the real arm, the first on 2026-09-15 |
-| **Read on** | [Code as a Policy](#code-as-a-policy-python-programs-for-the-arm) | [Learned policies and VLAs](#learned-policies-and-vlas) | [Pilot LLMs](#pilot-llms) |
+| **What it is for** | the task it was written for, or one step of any task | the motion it was trained on | a task nobody prepared |
+| **How a run names it** | `--policy-url`, to `roboglot policy serve --policy program:PATH --robot NAME`. A movement is a verb of the arm, as `move_joints` is | `--policy-url`, to `roboglot policy serve --policy OWNER/NAME@REVISION` | `--llm VENDOR[:LLM]` |
+| **How far it has got** | 🧪 programs have run on the test suite's fake arm, and none on the real arm through Roboglot. The movements are on [one simulated arm](docs/guides/robolab/README.md#the-movements) so far, and an LLM has chained them there in practice flights | 🧪 a trained ACT has answered Roboglot's client from a laptop's CPU, and none has driven the real arm | 🤖 two LLMs have flown the real arm, the first on 2026-09-15 |
+| **Read on** | [Code as a Policy](#code-as-a-policy-python-programs-for-the-arm), [the movements](docs/guides/robolab/README.md#the-movements) | [Learned policies and VLAs](#learned-policies-and-vlas) | [Pilot LLMs](#pilot-llms) |
 
 ```mermaid
 flowchart TD
@@ -900,7 +902,7 @@ Version 0.37, one real arm and mocks for the rest. No team and no learned policy
 | Piece | Status |
 |---|---|
 | Manifests and core verbs (`roboglot list-adapters`, `roboglot list-verbs --robot`) | ✅ eight adapters, twelve core verbs that appear only where the manifest meets their requirements, speed limits from the manifest, `manifest.schema.json` generated and drift tested |
-| MCP server (`roboglot serve-mcp`) | ✅ for Claude Code and Claude Desktop, its nine `robot_*` tools tested in process against the mocks, no Claude Desktop session on record |
+| MCP server (`roboglot serve-mcp`) | ✅ for Claude Code and Claude Desktop, its ten `robot_*` tools tested in process against the mocks, no Claude Desktop session on record |
 | Driving by hand (`roboglot drive`) | ✅ tested offline against the mock Microduck and the scripted pilot. 🧪 one session has driven a real robot from a keyboard, the SO-101 in [E186](docs/examples/lerobot/e186/README.md) ([docs/guides/drive.md](docs/guides/drive.md)) |
 | Memory between runs (`roboglot memory`, `remember`) | ✅ tested end to end offline. 🧪 the `remember` tool exercised by one cloud LLM on a real robot, `gpt-6-astra` on 2026-09-15 ([What happened in that run](#what-happened-in-that-run), [docs/guides/memory.md](docs/guides/memory.md)) |
 | Places (`mark_place`, `map`, `forget_place`, `go_to_place`, `roboglot map`, `roboglot places`) | ✅ against the Microduck mock's scripted pose, against a stand-in for a rosbridge base, and from the command line on `rosbridge:mock`. 🧪 Roboglot's `mapd` client has met only a stand-in, never `mapd`, the real duck's own mapper, which Roboglot read on a branch before robotd's releases had it (UNVERIFIED), and no real robot has walked back to a place ([docs/concepts/places.md](docs/concepts/places.md)) |
@@ -974,18 +976,19 @@ uv pip install "roboglot[microduck-camera]"              # the duck plus its Web
 uv pip install "roboglot[lerobot-vla]"                   # the arm's policy server: LeRobot, torch and transformers, Python 3.12 or 3.13
 uv tool install "roboglot[onboard]"                      # on a robot's own computer: roboglot onboard, Robot Passport, with --python 3.12 on JetPack 6
 uv pip install "roboglot[anthropic]"                     # the brain: or openai, gemini, grok, mistral, deepseek, cohere, qwen, kimi, glm, meta, openrouter, all
-git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: the core, all eight adapters and roboglot-caap, editable
+git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: every package here, all eight adapters among them, editable
 ```
 
 **The arm needs Python 3.12 or 3.13,** because those are what LeRobot has a build for. `roboglot[lerobot]` installs on every Python Roboglot runs on, 3.12 to 3.15, and on the others it leaves you with `lerobot:mock`. The install output does not say so and `roboglot doctor` does. What works on which Python: [docs/faq.md](docs/faq.md#which-python-do-i-need).
 
 <details>
-<summary>The other extras: the policy server, YOLO, LAN, onboard, Code as a Policy</summary>
+<summary>The other extras: the policy server, YOLO, LAN, onboard, Code as a Policy, RoboLab</summary>
 
 - `roboglot[lerobot-vla]` belongs wherever the policy runs rather than in the process that drives the arm ([Learned policies and VLAs](#learned-policies-and-vlas)).
 - `roboglot[yolo]` is the other detector, and `roboglot[lan]` is LAN discovery.
 - `roboglot[onboard]` goes on a robot's own computer ([what it brings](#putting-a-passport-on-a-robot)), and on a laptop for the `sim` board and its demo. It is not part of `roboglot[all]`.
 - `roboglot[caap]` is `roboglot-caap`, Code as a Policy: Python programs that drive the SO-101 arm through Roboglot's real backend, with the skills, planner and sandbox of the project it came from, and a dry run before the arm, coming over from that project a part at a time. Its commands so far are `roboglot caap cell`, an arm's cell, and `roboglot caap check`, which plays a program on the cell before the arm ([docs/guides/caap/README.md](docs/guides/caap/README.md)).
+- `roboglot[robolab]` is `roboglot-robolab`: the simulated arm of NVIDIA's RoboLab-120, a benchmark, as a robot Claude Code flies through Roboglot's MCP server. It is none of the eight robots and brings no simulator, and nothing of it has run on RoboLab's simulator yet ([docs/guides/robolab/README.md](docs/guides/robolab/README.md)).
 
 </details>
 
@@ -1000,7 +1003,7 @@ On 2026-12-03 the built wheel alone, in a new Python 3.12 environment, came to 1
 
 </details>
 
-**What a version promises.** The ten packages always ship together, with one version. A requirement that allows one minor takes every fix to it and nothing new.
+**What a version promises.** The eleven packages always ship together, with one version. A requirement that allows one minor takes every fix to it and nothing new.
 
 <details>
 <summary>While Roboglot is 0.x: what a patch and a minor may change</summary>
@@ -1061,4 +1064,4 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 | `roboglot serve-mcp` | Expose a robot (`--robot <adapter>:<backend>` or a registered name), or a team of them with `--robots name=<adapter>:<backend>,...` or `--team NAME` for a stored one, as MCP tools over stdio. `--yes` allows confirm gated verbs but never a `dangerous` one. `--policy-url`, `--accept-other-frame`, `--no-async-chunks` and `--map-address` work as on `run`, and it refuses `--controller`, since over MCP the client is the pilot |
 | `roboglot policy list\|serve\|check\|endpoint` | A learned policy for the arm, in a process of its own, so no Roboglot command loads a checkpoint beside the arm's serial bus. `run --policy-url` points the arm at a server, and `--policy-url hf:NAME` at an endpoint. `endpoint up NAME --policy OWNER/NAME@REVISION` starts one on a GPU Hugging Face bills by the hour, and asks before it bills. Roboglot has never created one. See [docs/guides/policies.md](docs/guides/policies.md) |
 | `roboglot caap cell new\|show` | An SO-101's cell, from `roboglot[caap]`: the one file of where everything on the arm and its table is, for the Python programs that will run on it, kept under the registry as `caap/cells/NAME.yaml`. `new --robot NAME` writes its template, every value measured at the arm left empty under a line on how to read it, and never writes over a cell. `show --robot NAME` lists every value missing or wrong by its field, where the arm's chain puts the jaws' tip for each pose, spot and mark, the offsets that three marks or more fit, which it suggests and never writes, and the cell's sha256, and exits 1 on a problem. It warns, and exits as it would without, where the arm's rest pose in the registry puts a body joint outside the cell's travel or near an end of it, since a run starts a program there. `--json` for a script. See [docs/guides/caap/README.md](docs/guides/caap/README.md) |
-| `roboglot caap check` | A Python program played on an SO-101's cell before the arm, from `roboglot[caap]`: in the sandbox, through the program runner and Roboglot's real backend, over a simulated arm and table built from the cell, twice, each play one `manipulate` segment: from the cell's home, and from the arm's rest pose as the registry records it, where a run starts the program, or from home alone where it records none. `check FILE --robot NAME` prints the program's sha256, the cell's and the rest pose, every move, every plan refused and the program's log from the cell's home, and from the rest pose too where only that play fails, and each play's verdict with the arm's time against the segment, the `policy.segment_s` of the task file `--task` names or Roboglot's default. FILE may be a folder, each `.py` file in it a program. A program that returns done in time in every play passes, and its pass is recorded in the registry's `caap/passes.jsonl` for that program, that cell, that rest pose, that roboglot-caap and the roboglot-lerobot and LeRobot installed with it, so it is checked again after a change to any
+| `roboglot caap check` | A Python program played on an SO-101's cell before the arm, from `roboglot[caap]`: in the sandbox, through the program runner and Roboglot's real backend, over a simulated arm and table built from the cell, twice, each play one `manipulate` segment: from the cell's home, and from the 

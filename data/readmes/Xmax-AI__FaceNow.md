@@ -8,6 +8,8 @@
 
 Introducing FaceNow, a desktop app that streams Xmax AI avatars into your video calls and live streams via a virtual camera. It delivers real-time, high-fidelity video transformation, letting you step into a completely new character on the fly using just a reference image and text prompts. Now that it’s open-source, you can easily extend it and build custom experiences for your own use cases.
 
+https://github.com/user-attachments/assets/5e46e7a8-fe70-4eb1-bf2f-9661d334c7c6
+
 <br>
 
 ## How It Works

@@ -65,7 +65,7 @@
 | 📈 **Proof, not vibes** | Optional per-target before/after measurements — tokens/s, memory bandwidth, temperature, GPU power, throttling and efficiency — saved for review in `doctor`. |
 | 🌐 **Your whole fleet from one terminal** | Target machines over SSH or roll out to a cluster; each host adapts to its own detected hardware. |
 
-Evidence, measurements, exclusions, and source links live in [docs/research.md](docs/research.md) and the [v0.4 evidence matrix](docs/v0.4-local-ai-evidence.md).
+Evidence, measurements, exclusions, and source links live in [docs/research.md](docs/research.md), the [v0.4 evidence matrix](docs/v0.4-local-ai-evidence.md), and the [graded evidence-hunt ledger](docs/evidence-hunt.md).
 
 <a id="whats-new-v04"></a>
 
@@ -83,7 +83,7 @@ Evidence, measurements, exclusions, and source links live in [docs/research.md](
 </p>
 
 - 🧭 **Detects your harness for you** — press `B` in the guided interface and it detects inference engines **serving right now** (Ollama, llama.cpp server, LM Studio, vLLM on their default ports) and measures through the engine's own API when it reports server-side tokens/s, plus installed Ollama, llama.cpp, vLLM, MLX, LM Studio, and exo harnesses — constructs the command for you to review and edit, and measures through your real workload. `--benchmark-harness auto` does the same non-interactively
-- 🔄 **Automatic rollback of unproven changes** — pass `--rollback-unproven PCT` and any target whose tokens/s regresses beyond your threshold is reverted on the spot, before the next one applies: the optimiser keeps only what earned its place
+- 🔄 **Automatic rollback of unproven changes** — pass `--rollback-unproven PCT` and any target whose tokens/s regresses beyond your threshold is reverted on the spot, before the next one applies. With repeated measurement runs the verdict is noise-aware: a regression inside the measured run spread is kept, because noise is not evidence of harm — the optimiser keeps only what earned its place, and never reverts on noise
 - 🙋 **Community-driven promotion** — experimental tweaks graduate to recommended only when real hardware measurements prove them (see *Validate on your hardware* below)
 
 ## 🆕 What is new in v0.4
@@ -105,7 +105,7 @@ Evidence, measurements, exclusions, and source links live in [docs/research.md](
 | 🩺 PCIe AI doctor | Read-only guidance covers persistence, evidence-labelled power/clock experiments, PCIe link degradation, datatype capability, memory temperature/clock behaviour, NUMA placement, batching, KV-cache/flash-attention, speculative-decoding, multi-GPU topology/split mode, memory-clock/P-state diagnosis, kernel-stability warnings, and MoE offload considerations, plus techniques deliberately not automated. | Users get practical next steps without unsafe firmware, driver, vBIOS, or kernel-module mutation. |
 | 🧪 Experimental UX retained | v0.3's separate default-off experimental menu, evidence/risk acknowledgement, final-review warnings, and rollback-first design remain intact. | Newer techniques are easy to try without being mistaken for stable defaults. |
 | 🍎 Apple Silicon support | macOS is detected as a unified-memory platform. Optional `macheadless` configures vendor `pmset` sleep/network-wake/power-return behaviour where the Mac reports support; the recommended opt-in `macgpu` can raise the Apple GPU wired-memory ceiling with boot persistence, while experimental `macpower` can set High/Low/Automatic charger power mode with rollback. | Larger models can remain GPU-resident and supported Macs can avoid severe Low Power throughput losses without pretending those controls are stable universal defaults. |
-| 🐧 Generic Linux, AMD Radeon/Ryzen, and Omarchy awareness | Unknown non-NVIDIA Linux no longer receives GB10 defaults. `doctor` reports distribution, CPU/platform power profile, AMD DRM/ROCm inventory, VRAM/GTT, power cap, temperature, PCIe link, and Omarchy ownership; explicit experimental `amdpower`, `amdpowercap`, and `amdmem` support affected AMD systems. | Users get useful measurement guidance and safe reversible controls without copying GB10/NVIDIA mutations onto the wrong machine. |
+| 🐧 Generic Linux, AMD Radeon/Ryzen, and Omarchy awareness | Unknown non-NVIDIA Linux no longer receives GB10 defaults. `doctor` reports distribution, CPU/platform power profile, AMD DRM/ROCm inventory, VRAM/GTT, power cap, temperature, PCIe link, and Omarchy ownership; explicit experimental `amdpower`/`amdpowercap` plus recommended opt-in `amdmem` support affected AMD systems. | Users get useful measurement guidance and safe reversible controls without copying GB10/NVIDIA mutations onto the wrong machine. |
 
 <a id="rtx-support"></a>
 
@@ -142,7 +142,7 @@ The detailed evidence labels, measurements, conflicting results, and excluded te
 | Platform | What v0.4 detects | What it can change | Evidence posture |
 | --- | --- | --- | --- |
 | Apple Silicon macOS | macOS version, ARM64 model/CPU, unified-memory size, `iogpu.wired_limit_mb`, charger power mode, `pmset` sleep/network-wake/power-return capabilities and values, Low Power Mode, and swap pressure | Optional capability-gated `macheadless`; recommended opt-in `macgpu`; explicit experimental `macpower`; no invisible stable baseline | Apple documents Energy settings, power-return behaviour, High Power Mode, and `pmset`; Apple's MLX documentation documents the wired-limit sysctl. |
-| AMD Radeon/Ryzen Linux | AMD DRM devices, driver-positive APU `vddnb` topology where exposed, PCI identity including unbound AMD display devices, VRAM/GTT use, `power_dpm_force_performance_level`, `power1_cap` limits/default, power/temperature, PCIe link, ROCm tools, RDNA3.5 kernel compatibility, IOMMU/PerfOpt state, deprecated `gttsize`, TTM `pages_limit`, and TTM `page_pool_size` | Explicit experimental `amdpower`, `amdpowercap`, and `amdmem`; no automatic power, clock, voltage, fan, runtime, or driver mutation | Kernel/AMD documentation plus reproducible RDNA3/RDNA3.5 measurements; power, thermal, memory-pressure, mixed-GPU, and hardware-specific risks are explicit. |
+| AMD Radeon/Ryzen Linux | AMD DRM devices, driver-positive APU `vddnb` topology where exposed, PCI identity including unbound AMD display devices, VRAM/GTT use, `power_dpm_force_performance_level`, `power1_cap` limits/default, power/temperature, PCIe link, ROCm tools, RDNA3.5 kernel compatibility, IOMMU/PerfOpt state, deprecated `gttsize`, TTM `pages_limit`, and TTM `page_pool_size` | Explicit experimental `amdpower`/`amdpowercap` and recommended opt-in `amdmem`; no automatic power, clock, voltage, fan, runtime, or driver mutation | Kernel/AMD documentation plus reproducible RDNA3/RDNA3.5 measurements; power, thermal, memory-pressure, mixed-GPU, and hardware-specific risks are explicit. |
 | Intel graphics Linux | Intel PCI display devices, xe/i915 driver binding, PCIe link, kernel PCI Resizable BAR exposure, and xe hwmon power limits where present | Read-only diagnostics plus explicit experimental `intelpowercap` when xe exposes `power1_max`/`power1_rated_max`; no boot flags, firmware changes, force-probe flags, fan control, or runtime selection | Intel documents topology/power/kernel checklist items and xe hwmon interfaces. xe-versus-i915 measurements are promising but version/stability-dependent, so force-probe boot flags remain non-automated. |
 | Generic Linux | Distribution, CPU governor/energy preference, power-profiles-daemon, ACPI platform profile, block-device read-ahead, memory pressure | Stable `storage`; explicit experimental `linuxpower` where power-profiles-daemon is available; experimental `thp` where appropriate; no GB10/NVIDIA mutation | Safe baseline only. Platform-specific controls are refused when the hardware is absent. |
 | Omarchy/Arch | Omarchy command presence plus power-profiles-daemon state | No power-profile takeover; `linuxpower` is refused and `doctor` advises native `omarchy powerprofiles set ac performance` | Omarchy owns per-source power-profile state. The optimiser must not fight that user/desktop policy. |
@@ -305,9 +305,9 @@ The guided interface uses a heavy visual hierarchy rather than one undifferentia
 
 | Detected setup | Automatic low-impact baseline | Default-on recommendation | Optional high-impact choices | Measurement-gated experiments |
 | --- | --- | --- | --- | --- |
-| GB10 / DGX Spark | `time` + 8192 KiB storage read-ahead | CPU 3000 MHz, GPU 2200 MHz, memory reserve 512 MiB/watermark 100, display Auto for desktop or 0.5 GiB when headless is chosen | Headless boot, idle-service reduction, DGX Dashboard removal | THP, UMA memory guard, coherent NUMA driver mode, CPPC/CPPC energy preference, Linux power profile |
-| PCIe NVIDIA / RTX Linux | 8192 KiB storage read-ahead | NVIDIA persistence daemon when that driver unit is detected | Headless boot, idle-service reduction | Power limit, clock ceiling, THP, Linux power profile |
-| Generic Linux, including AMD/Intel systems | 8192 KiB storage read-ahead | No additional universal recommendation | Headless boot, idle-service reduction | THP, Linux power profile, AMD power/cap/shared memory, Intel xe power cap only when the hardware interface is detected |
+| GB10 / DGX Spark | `time` + 256 KiB storage read-ahead | CPU 3000 MHz, GPU 2200 MHz, memory reserve 512 MiB/watermark 100, display Auto for desktop or 0.5 GiB when headless is chosen | Headless boot, idle-service reduction, DGX Dashboard removal | THP, UMA memory guard, coherent NUMA driver mode, CPPC/CPPC energy preference, Linux power profile |
+| PCIe NVIDIA / RTX Linux | 256 KiB storage read-ahead | NVIDIA persistence daemon when that driver unit is detected | Headless boot, idle-service reduction | Power limit, clock ceiling, THP, Linux power profile |
+| Generic Linux, including AMD/Intel systems | 256 KiB storage read-ahead | No additional universal recommendation | Headless boot, idle-service reduction | THP, Linux power profile, AMD power/cap/shared memory, Intel xe power cap only when the hardware interface is detected |
 | Apple Silicon macOS | None | No automatic recommendation | `macheadless` always-on power behaviour only when `pmset` reports support | `macpower` charger mode and `macgpu` wired-memory ceiling only when supported |
 | Unknown or unsupported | None | No mutation recommended until identified | None | None |
 
@@ -448,7 +448,7 @@ sudo systemoptimiser apply power --benchmark --benchmark-command 'your-inference
 systemoptimiser doctor
 ```
 
-Use `--benchmark-runs 3` when the inference command is short enough; noisy single runs should not decide rollback. Benchmarking adds load. A command supplied to `bench` or `apply` runs as the sudo-invoking user when available and otherwise inherits the optimiser's privileges, so use a trusted command and do not embed secrets; the command may be visible in process lists while running. sudo may use a restricted `PATH`; if your benchmark tool lives in a user-local directory, use its absolute path or prefix the command with `PATH="$HOME/.local/bin:$PATH"`. Only the command hash and measurements are saved. Completed target measurements are saved incrementally so an interrupted apply still leaves usable evidence; evidence is historical and is not automatically invalidated by later rollback or manual changes. Boot-, power-cycle-, or service-restart-dependent targets such as RTC/time-latch prevention, display memory, headless boot, coherent-memory mode, CPPC, AMD memory, kdump, service protection, and firmware are marked honestly rather than given a misleading immediate after-measurement. Sequential before/after numbers are evidence, not proof: thermals, memory pressure, runtime state, and previous targets can confound attribution. On SSH/multi-host applies, evidence is stored on each target rather than aggregated on the controller; remote targets are applied in separate safety invocations, but stable report identifiers combine those invocations into one per-host before/after report.
+Use `--benchmark-runs 3` when the inference command is short enough: repeated runs let the optimiser measure the noise spread, so deltas inside that spread are reported as unchanged and auto-rollback skips regressions the noise could explain; single runs cannot tell noise from regression. Benchmarking adds load. A command supplied to `bench` or `apply` runs as the sudo-invoking user when available and otherwise inherits the optimiser's privileges, so use a trusted command and do not embed secrets; the command may be visible in process lists while running. sudo may use a restricted `PATH`; if your benchmark tool lives in a user-local directory, use its absolute path or prefix the command with `PATH="$HOME/.local/bin:$PATH"`. Only the command hash and measurements are saved. Completed target measurements are saved incrementally so an interrupted apply still leaves usable evidence; evidence is historical and is not automatically invalidated by later rollback or manual changes. Boot-, power-cycle-, or service-restart-dependent targets such as RTC/time-latch prevention, display memory, headless boot, coherent-memory mode, CPPC, AMD memory, kdump, service protection, and firmware are marked honestly rather than given a misleading immediate after-measurement. Sequential before/after numbers are evidence, not proof: thermals, memory pressure, runtime state, and previous targets can confound attribution. On SSH/multi-host applies, evidence is stored on each target rather than aggregated on the controller; remote targets are applied in separate safety invocations, but stable report identifiers combine those invocations into one per-host before/after report.
 
 <p align="center">
   <img src="docs/screenshots/doctor-evidence.png" width="76%" alt="doctor showing saved before-and-after benchmark evidence">
@@ -573,7 +573,7 @@ Expand your platform, then the individual optimisation. Every entry names its be
 <details>
 <summary><strong>`storage` — persistent read-ahead (automatic baseline)</strong></summary>
 
-- **What it does:** Raises sequential read-ahead to 8192 KiB on the root disk and persists it through a managed udev rule.
+- **What it does:** Sets sequential read-ahead to 256 KiB on the root disk and persists it through a managed udev rule — fast model loads without the severe mmap-streaming decode penalty reproducibly measured at large values (1024 KiB and above).
 - **Benefit:** Large-model files load faster from disk; a production eight-Spark baseline and RTX evidence both support larger read-ahead for sequential model loads.
 - **Trade-offs:** Slightly more aggressive read-ahead for small random reads; bounded and reversible.
 - **Customise:** `--disk nvme0n1 --readahead 8192`
@@ -1130,17 +1130,4 @@ Service modes:
 
 `extended` intentionally avoids boot/storage/logging-critical services such as multipathd and rsyslog.
 
-`fwupd-refresh.timer` is kept enabled so firmware metadata does not become stale. It is already a non-resident systemd timer: it starts a `Type=oneshot` refresh service, which exits after checking. The optimiser schedules that timer daily at 06:00 by default; use `--firmware-refresh-time HH:MM` to choose the local time or `--firmware-refresh-time vendor` to keep the distro schedule.
-
-</details>
-
-## 🔁 What needs a reboot?
-
-<details>
-<summary><strong>🔁 Which changes need a reboot</strong></summary>
-
-- `display`: UEFI consumes the request and applies it at the next boot.
-- `headless`: takes effect at the next boot.
-- `kdump`: crashkernel memory already reserved by the current boot is reclaimed only after reboot.
-- `driver` and `cppc`: module-option changes regenerate initramfs and require reboot.
-- `protect`: weighting applies when the aff
+`fwupd-refresh.timer` is kept enabled so firmware metadata does not become stale. It is already a non-resident systemd timer: it starts a `Type=oneshot` refresh service, which exits after checking. The optimiser schedules that timer daily at 06:00 by default; use `--firmware-re

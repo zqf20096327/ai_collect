@@ -34,7 +34,7 @@ Connect to any running BEAM node via distributed Erlang. Inspect memory, top pro
 ### Persistent Intelligence
 
 - **CubDB warm starts (L2)**: AST entries, property graph, metric caches, and embeddings survive restarts. Files changed since they were cached (modification time, then content hash) are re-scanned incrementally; a Merkle tree over the cache backs integrity verification.
-- **ArcadeDB (L3)**: Multi-model graph database for cross-build history, consolidation queries, complexity drift detection, and coupling trend analysis.
+- **ArcadeDB (L3)**: Multi-model graph database holding a snapshot of the graph per daemon build, pruned to a retention window.
 
 ### External Tool Enrichment
 
@@ -131,9 +131,7 @@ LLM client / scripts
          | (L3)      |
          | :2480     |
          | History,  |
-         | trends,   |
-         | cross-    |
-         | build     |
+         | per build |
          +-----------+
 ```
 
@@ -221,7 +219,7 @@ Highlights from the Build 146 snapshot:
 
 ### Design commitments
 
-- **Graph synthesis**: 12 builder passes from AST to graph. Passes 7-11 synthesize edges for runtime-dispatched call sites the static walker can't resolve directly (defprotocol/defimpl, behaviour callbacks, Phoenix router actions, MFA tuples, `&` captures, `apply/3`, `Task.start_link(M, F, A)` form, and unqualified calls resolved through `use M`-injected imports); pass 12 adds the supervision topology. Universal mechanisms — no project-specific allowlists.
+- **Graph synthesis**: 14 builder passes from AST to graph. Passes 7-11 synthesize edges for runtime-dispatched call sites the static walker can't resolve directly (defprotocol/defimpl, behaviour callbacks, Phoenix router actions, MFA tuples, `&` captures, `apply/3`, `Task.start_link(M, F, A)` form, and unqualified calls resolved through `use M`-injected imports); pass 12 adds the supervision topology; pass 13 credits the calls in `Plug.Router` route bodies, and those made by `plug`, to the module; pass 14 does the same for functions that a project `__using__` injects. Universal mechanisms — no project-specific allowlists.
 - **Cross-store invariants**: the L1↔L2 and L1↔L3 verifiers behind `GET /api/knowledge/verify_l2` and `verify_l3` run in the test suite, with drift-detection tests that tamper L2/L3 state and assert the verifier catches the mismatch.
 - **Dead-code categorization**: every `dead_code` entry classified (`genuine | test_only | library_public_api | uncategorized`) so consumers see actionable vs irreducible residuals at a glance.
 - **External tool enrichment**: pluggable ingestion of Credo, Dialyzer (47-warning catalogue covered), Sobelow and ExCoveralls output attached to graph vertices and surfaced inline in `pre_impact_check` and `dead_code`. Decoupled from source-extraction lifecycle.

@@ -81,6 +81,12 @@ $ python train_suture_sgs.py --eval-hierarchical --drive-ckpt ckpts/drive.pt --h
 
 <a href="./assets/suture_sgs.mp4"><img src="./assets/suture_sgs.webp" width="640px"></img></a>
 
+### Hierarchical Knot Tying
+
+Bimanual knot tying learned from pure binary topological reward (Alexander polynomial + writhe) via Metal GPU XPBD suture physics, SGS, and `x-ppo` (`train_knot_sgs.py`).
+
+<a href="./assets/knot_sgs.mp4"><img src="./assets/knot_sgs.webp" width="640px"></img></a>
+
 ## Citations
 
 ```bibtex

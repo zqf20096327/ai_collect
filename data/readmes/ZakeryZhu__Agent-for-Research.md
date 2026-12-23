@@ -14,6 +14,7 @@
   <a href="https://github.com/ZakeryZhu/Agent-for-Research/releases/latest"><img src="https://img.shields.io/github/v/release/ZakeryZhu/Agent-for-Research?style=flat-square&amp;label=Release&amp;color=1f6feb" width="88" height="17" alt="Latest release" /></a>
   <a href="https://chromewebstore.google.com/detail/kicpmaiahhhhnebkneanhnfhfagnbgil" title="Install the extension from the Chrome Web Store"><img src="https://img.shields.io/badge/Chrome-Install-1967d2?style=flat-square" width="81" height="17" alt="Install the extension from the Chrome Web Store" /></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/ljjlhhokbinopdkjeioeodejpmhibdbg" title="Install the extension from Microsoft Edge Add-ons"><img src="https://img.shields.io/badge/Edge-Install-087c8b?style=flat-square" width="67" height="17" alt="Install the extension from Microsoft Edge Add-ons" /></a>
+  <a href="https://zotero-chinese.com/plugins/ZakeryZhu/Agent-for-Research" title="Listed in Zotero Chinese"><img src="https://zotero-chinese.com/badges/listed.svg" width="117" height="17" alt="Listed in Zotero Chinese" /></a>
   <a href="#quick-install"><img src="https://img.shields.io/badge/Zotero-8%20%7C%209%20%7C%2010%20%7C%2011-cc2936?style=flat-square" width="117" height="17" alt="Zotero 8 | 9 | 10 | 11" /></a>
   <a href="#quick-install"><img src="https://img.shields.io/badge/OS-macOS%20%7C%20Windows-4b5563?style=flat-square" width="116" height="17" alt="macOS (Apple Silicon) | Windows x64" /></a>
   <a href="https://github.com/ZakeryZhu/Agent-for-Research/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/ZakeryZhu/Agent-for-Research/quality.yml?branch=main&amp;style=flat-square&amp;label=CI" width="63" height="17" alt="CI status on main" /></a>
@@ -37,11 +38,7 @@
   <sub>Read the answer alongside the architecture diagram in <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</sub>
 </p>
 
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/580008d9-0f00-43be-ad22-d19db3bd317b">
-    <img src="assets/demo-cover-en.png" width="960" alt="Play the Agent for Research demo" />
-  </a>
-</p>
+https://github.com/user-attachments/assets/806bd78d-a757-4164-892a-2ac3a67f24f7
 
 <p align="center">
   <b>English</b> &nbsp;·&nbsp; <a href="README.zh-CN.md"><b>简体中文</b></a>

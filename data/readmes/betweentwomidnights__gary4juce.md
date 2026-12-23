@@ -10,18 +10,18 @@ https://thepatch.gumroad.com/l/gary4juce
 
 **latest stable releases:**
 
-- [gary4juce v5.1.0 (windows VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.1.0)
-- [gary4juce v5.1.0-mac (macOS AU/VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.1.0-mac)
+- [gary4juce v5.2.0 (windows VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.2.0)
+- [gary4juce v5.2.0-mac (macOS AU/VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.2.0-mac)
 
 **Linux preview:**
 
-- [gary4juce v5.1.0-linux-preview.1 (x64 + ARM64 VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.1.0-linux-preview.1)
+- [gary4juce v5.2.0-linux-preview.1 (x64 + ARM64 VST3 + standalone)](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.2.0-linux-preview.1)
 
 **recommended local companions:**
 
-- windows: [gary4local v0.8.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.8.0)
-- Linux (preview): [gary4local v0.8.0 (amd64 + arm64 .deb, or the headless console)](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.8.0)
-- macOS (Apple Silicon): [gary4local v0.8.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.8.0)
+- windows: [gary4local v0.9.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.0)
+- Linux (preview): [gary4local v0.9.0 (amd64 + arm64 .deb, or the headless console)](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.0)
+- macOS (Apple Silicon): [gary4local v0.9.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.0)
 
 the old MLX/Swift gary4local-mac is retired. its last update,
 [v0.4.2](https://github.com/betweentwomidnights/gary-localhost-installer-mac/releases/tag/v0.4.2), should still work with v5.0.8
@@ -43,7 +43,7 @@ videos about it here when i can: https://youtube.com/@thepatch_dev
 If you just want pure text-to-music, you probably do not need a VST. This
 project exists for people who want AI to sit inside the session with them.
 
-gary4juce now gives you **eight AI music models** directly in your DAW:
+gary4juce now gives you **nine AI music models** directly in your DAW:
 
 - **yuey** ([YuE2](https://github.com/multimodal-art-projection/YuE)) - songs with or without lyrics in your tempo and key, remixes of your audio through its own transcription, continuations, and a score you can edit and drag in as MIDI
 - **sa3** ([stable-audio-3](https://github.com/stability-ai/stable-audio-3)) - text-to-audio, loops, transforms, continuations, LoRA blending, seed recall, key/BPM-aware prompting
@@ -51,6 +51,7 @@ gary4juce now gives you **eight AI music models** directly in your DAW:
 - **jerry** ([stable-audio-open-small](https://huggingface.co/stabilityai/stable-audio-open-small)) - BPM-aware 12-second loop generation in under a second
 - **rc-jerry** ([foundation-1](https://huggingface.co/RoyalCities/Foundation-1)) - BPM and key-aware 4/8-bar loop generation with structured prompt assembly
 - **carey** ([ace-step](https://github.com/ace-step/ACE-Step-1.5)) - stem generation, audio continuation, and remix/cover with lyrics and multilingual support
+- **ACE Music** ([ACE Music](https://acemusic.ai) v1 Flash) - carey's other sub-tab. songs with or without lyrics, remixes, and continuations from a score or from the audio, with the score back as MIDI
 - **terry** ([melodyflow](https://huggingface.co/spaces/facebook/melodyflow)) - audio transformation. Turn your guitar into an orchestra
 - **darius** ([magenta-realtime 3](https://github.com/magenta/magenta-realtime)) - accompaniment for your recording or gary's output: pick the parts (bass, drums, other) and up to four weighted styles, and MRT3 renders them to fit. it's an offline render, not live. the old MRT1 continuations are still in their own sub-tab
 
@@ -66,29 +67,26 @@ Put it on your master, press play, record some audio, and start iterating.
 
 ## latest update
 
-### v5.1.0 - 12/15
+### v5.2.0 - 12/22
 
-**darius renders accompaniment now.** the darius tab splits in two. **MRT3** runs
-[magenta realtime 3](https://github.com/magenta/magenta-realtime), google's
-audio-to-audio model: hand it your recording or gary's output, pick the parts it
-plays (bass, drums, other, or a mix), and steer it with up to four weighted
-style prompts. the dice roll styles that fit the parts you picked, so drums
-won't roll a saxophone. it can listen to the first 1, 2 or 4 bars before it
-starts playing along, and the result lines up with the start of the source, so
-drop it at the same position. the advanced fold has the seed, temperature,
-top-k, and style, audio and role guidance.
+**carey has a second model.** the carey tab splits in two. **ACE-Step** is
+everything carey already did. **ACE Music** runs
+[ACE Music](https://acemusic.ai) v1 Flash, and it works like the yuey tab:
 
-MRT3 runs in [gary4local v0.8.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.8.0)
-through [mrt.cpp](https://github.com/betweentwomidnights/mrt.cpp), or on the
-remote backend when gary4local isn't running. **MRT1** is the darius tab you
-already had, still pointed at your own backend.
+- **create** a song in your tempo and key, with lyrics or instrumental.
+- **remix** your recording, gary's output or your own midi in a new style.
+- **continue** from the score, or from up to 240 seconds of the audio itself.
 
-if you'd rather jam live than render,
-[MRTIPlug2](https://github.com/betweentwomidnights/mrt.cpp/releases/tag/mrtiplug2-v0.7.0)
-plays along with your input in real time as a VST3 or standalone app. the Demo
-connects to gary4local's darius. the Embedded build runs without gary4local.
+renders with a score give it back, so you can edit it, render it again or drag it
+into your DAW as midi. pick a number of bars, or **let ACE Music choose** the
+length. lyrics, audio source and midi files are shared with ACE-Step and yuey, so
+it's easy to try the same idea on all three.
 
-every tab's action buttons now stay in view below a scrolling panel.
+it runs in [gary4local v0.9.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.0)
+through [acemusic.cpp](https://github.com/betweentwomidnights/acemusic.cpp), or on
+the remote backend when gary4local isn't running. to remix or continue a
+recording locally, press **add audio tools** in gary4local's ACE Music panel
+first.
 
 older release notes now live in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
@@ -101,6 +99,7 @@ older release notes now live in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 - [x] introduce optional lightweight native stem separator
 - [x] pick yuey LoRAs trained or imported in gary4local (v5.0.9, with gary4local v0.7.8). it works, but we're still not happy with the LoRAs we've trained for this model
 - [x] run darius locally: MRT3 through gary4local and [mrt.cpp](https://github.com/betweentwomidnights/mrt.cpp) (v5.1.0, with gary4local v0.8.0)
+- [x] add ACE Music beside ACE-Step through [acemusic.cpp](https://github.com/betweentwomidnights/acemusic.cpp) (v5.2.0, with gary4local v0.9.0)
 
 ---
 
@@ -141,7 +140,7 @@ and documented the exact Windows alpha environment here:
 
 ### linux (preview)
 
-both gary4juce and [gary4local v0.7.10](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.7.10)
+both gary4juce and [gary4local v0.9.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.0)
 have Ubuntu 24.04 builds for x64 PCs and ARM64 systems such as DGX Spark.
 choose the architecture that matches your machine.
 
@@ -151,7 +150,7 @@ the whole `gary4juce-standalone` folder and run `./gary4juce` inside it.
 
 for local generation, install the matching gary4local `.deb` and a Vulkan
 runtime through its UI, then download the models you want. see the
-[gary4local Linux install guide](https://github.com/betweentwomidnights/gary-localhost-installer/blob/v0.7.10/docs/linux-desktop.md).
+[gary4local Linux install guide](https://github.com/betweentwomidnights/gary-localhost-installer/blob/v0.9.0/docs/linux-desktop.md).
 GPU drivers, models and backend runtimes are separate downloads.
 
 Linux remains a preview. the gary4local arm64 build has been tested end to end
@@ -192,7 +191,7 @@ Remote base URL: `https://g4l.thecollabagepatch.com`
 
 Use [gary4local](https://github.com/betweentwomidnights/gary-localhost-installer) for localhost. it's one app on windows, macOS (Apple
 Silicon) and Linux, and it manages local runtimes for gary, terry, jerry,
-carey, foundation-1, SA3, yuey and darius on all three. windows supports CUDA or
+carey, ACE Music, foundation-1, SA3, yuey and darius on all three. windows supports CUDA or
 Vulkan, Linux uses Vulkan, and macOS uses Metal. the retired MLX/Swift
 [gary4local-mac](https://github.com/betweentwomidnights/gary-localhost-installer-mac) isn't developed anymore.
 
@@ -353,7 +352,21 @@ Learn more: https://github.com/facebookresearch/audiocraft
 
 ### carey tab
 
-carey uses ACE-Step.
+carey has two sub-tabs.
+
+**ACE Music** ([ACE Music](https://acemusic.ai) v1 Flash):
+
+- **create** - a song in your tempo and key, with lyrics or instrumental. "let
+  ACE Music plan" has the model compose the score first
+- **remix** - turn a recording, gary's output or midi into a score and render it
+  again in a new style
+- **continue** - from the score, or from up to 240 seconds of audio
+- the score window, midi import and midi drag work like they do in the
+  [yuey tab](#yuey-tab)
+- runs in gary4local (port 8009) or on the remote backend. locally, remixing or
+  continuing a recording needs **add audio tools** in gary4local's ACE Music panel
+
+**ACE-Step**:
 
 - **lego** - generate vocals/backing vocals over your audio
 - **complete** - extend audio into a full continuation
@@ -528,6 +541,7 @@ verification.
 - **stable-audio-open-small:** Stability AI
 - **foundation-1:** RoyalCities ([model](https://huggingface.co/RoyalCities/Foundation-1), [tools](https://github.com/RoyalCities/RC-stable-audio-tools))
 - **ace-step:** ACE-Step team ([repo](https://github.com/ace-step/ACE-Step-1.5))
+- [ACE Music](https://acemusic.ai) v1 Flash: TimeDomain ([model](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash))
 - **melodyflow:** Meta AI / Audiocraft team
 - **magenta-realtime:** Google Magenta team
 - **stems.cpp:** tinycrops ([repo](https://github.com/betweentwomidnights/stems.cpp)), the native runtime behind the stem separator
@@ -576,6 +590,8 @@ licenses:
 - foundation-1:
   [Stability AI Community License](https://huggingface.co/RoyalCities/Foundation-1)
 - ace-step 1.5: [MIT](https://github.com/ace-step/ACE-Step-1.5)
+- [ACE Music](https://acemusic.ai) v1 Flash:
+  [Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE)
 - melodyflow:
   [MIT code and CC-BY-NC-4.0 weights](https://huggingface.co/facebook/melodyflow-t24-30secs)
 - magenta-realtime: [Apache-2.0 code](https://github.com/magenta/magenta-realtime);

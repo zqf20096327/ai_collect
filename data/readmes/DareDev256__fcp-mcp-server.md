@@ -16,7 +16,7 @@ Python 3.10+ · Final Cut Pro for Mac 10.4 to 12.4 ([compatibility](#compatibili
 claude mcp add fcpxml -e FCP_PROJECTS_DIR=~/Movies -- uvx fcp-mcp-server
 ```
 
-Then `File → Export XML…` in Final Cut Pro, and ask Claude to work on the file.
+Then open your project in Final Cut Pro and ask Claude to fetch it and work on it. (`File → Export XML…` by hand works too.)
 
 If it saves you an edit, a star on GitHub is how the next editor finds it.
 
@@ -70,7 +70,7 @@ the whole cut, filmstrips with their waveforms, Final Cut's role colours, a glyp
 per marker kind, a playhead that snaps to cuts, buttons that call the other
 tools.
 
-**Cut it.** 15 grouped tools, 111 operations: trims, splits, silence removal,
+**Cut it.** 15 grouped tools, 123 operations: trims, splits, silence removal,
 markers from transcripts and beats, rough cuts, keyframes and speed ramps,
 transcript edits, cross-NLE export, and a push into a running Final Cut Pro.
 
@@ -97,6 +97,53 @@ operation is its `action` (`find.find_footage` is the `find` tool with `"action"
 | "Build a 60-second rough cut from the Interview clips and push it into Final Cut." | `generate.auto_rough_cut`, then `deliver.push_to_fcp` |
 
 More prompts, and the chain of calls behind each one: [docs/TOOLS.md](docs/TOOLS.md#prompt-cookbook).
+
+## New in 0.48.0
+
+**Know what changed since the client said yes.** Tell Claude a cut is approved. Later, ask what changed since then and
+get one plain sentence per change: "Wide shot" was trimmed at the end, "Hands" went from 100% to 200%. Ask for a
+receipt and the whole run fits on one page: asked, done, changed, checked, and how to undo each step.
+
+## New in 0.47.0
+
+**It can learn how you cut pauses.** Finish a rough cut by hand, export the XML, and ask what you changed. It names the
+pauses you cut or put back, the air you kept, and what you took out or moved, then may propose silence settings that
+match, tested on pauses it did not learn from. Nothing is saved or used until you name it. So far it is measured on
+simulated editors only. Usage: [Learn from a finished cut](docs/TOOLS.md#learn-from-a-finished-cut).
+
+## New in 0.46.0
+
+**Two fixes worth cutting again for.** At 23.98, 29.97 and 59.94 fps, cuts made from silence, a transcript or filler
+words landed early, by 0.6 s ten minutes into a clip. They land on the frame now: run them again from the original if
+you used them at those rates. And a clip whose sound you detached in Final Cut Pro 13 was black and silent in previews
+and missing from exports; both halves are read now. Details in [CHANGELOG.md](CHANGELOG.md).
+
+## New in 0.45.0
+
+**Ask for the project you have open.** `watch.fetch_open_project` presses `File > Export XML` for you, saves the file
+under a new name, and puts the app you were in back in front. It needs macOS's Accessibility permission once, never
+edits the project, and refuses if a dialog is open or the wrong project is in the timeline. With Final Cut Pro 13 or
+later, `watch.fetch_project` reads a saved project out of a library without touching the screen. What was tried, and
+what was not: [the run](docs/fetch-validation.md).
+
+## New in 0.44.0
+
+**Detached sound is heard once.** If you detach a clip's audio, or use only a clip's picture or only its sound,
+previews no longer play it twice, and the counts and checks read it right. The FCP7 XML export now keeps the
+storyline's sound when music sits below it, and writes a voiceover above it as sound. Export again if you sent
+one of those. Details in [CHANGELOG.md](CHANGELOG.md).
+
+## New in 0.43.0
+
+- **Cut the retakes.** `transcript.remove_retakes` finds a line you said twice and shows both takes with their
+  timecodes. Add `apply: true` to cut the earlier one into a new copy, with an optional J- or L-cut at the join.
+- **Captions both ways.** `transcript.transcript_to_captions` puts Final Cut captions on your clips from a
+  transcript. `transcript.captions_to_srt` writes a timeline's captions out as an `.srt`.
+- **Install it as a plugin** in Claude Code or Codex. See [Install](#install).
+- **Export fixes.** FCP7 XML in and out points now count from the start of the file, and the Resolve export keeps
+  compound clips. Export again if you sent either one from a camera file with timecode.
+
+Details in [CHANGELOG.md](CHANGELOG.md).
 
 ## New in 0.42.0
 
@@ -285,7 +332,7 @@ it needs `mcp` 2.x.
 ## Tools
 
 Fifteen groups: `inspect`, `diagnose`, `edit`, `mark`, `generate`, `transcript`, `deliver`, `preview`, `watch`,
-`index`, `scenes`, `organize`, `find`, `view` and `gen`. What each covers, all 111 operations, the built-in
+`index`, `scenes`, `organize`, `find`, `view` and `gen`. What each covers, all 123 operations, the built-in
 prompts, the environment variables and the timestamp formats are in [docs/TOOLS.md](docs/TOOLS.md).
 
 Every call takes the grouped form — the tool name is the group, and the
@@ -317,7 +364,7 @@ run time, so there is no fixture to keep.*
 
 | Page | What is in it |
 |---|---|
-| [Tool reference](docs/TOOLS.md) | The 15 groups, all 111 operations, built-in prompts, prompt cookbook, generative fill, MCP tasks and skills, timestamp parsing, environment variables |
+| [Tool reference](docs/TOOLS.md) | The 15 groups, all 123 operations, built-in prompts, prompt cookbook, generative fill, MCP tasks and skills, timestamp parsing, environment variables |
 | [Preview pictures](docs/PREVIEW.md) | The `preview://` page, the labelled proof pictures, the MCP Apps timeline |
 | [How it works](docs/HOW-IT-WORKS.md) | What Claude reads, the round trip, Live mode, design rules, the code layout, the tests |
 | [When to use it](docs/COMPARE.md) | What it is good for, and how it compares with SpliceKit, CommandPost and other tools |
@@ -344,7 +391,7 @@ curve actions, imported into Final Cut Pro 12.4 without warnings. See
 | Component | Supported Versions |
 |-----------|--------------------|
 | FCPXML format | reads v1.8 – v1.14, and 1.15 in part (below) · writes v1.13 (modified files keep their source version) |
-| Final Cut Pro | **for Mac** 10.4+ through 12.4. 13.0 (2026-11-18, FCPXML 1.15): one export, edit and import round trip passed on a generated test clip (a marker and a speed change, 2026-12-03). From 0.37.2 a new speed keeps a retimed clip's frame sampling; in the one `vsa-motion-blur` test Final Cut changed it to `nearest-neighbor` on import. Camera footage is not yet checked · flat `.fcpxml` and `.fcpxmld` bundles (sidecars preserved). Final Cut Pro for iPad has no documented FCPXML import or export, so it is not supported |
+| Final Cut Pro | **for Mac** 10.4+ through 12.4. 13.0 (2026-11-18, FCPXML 1.15): one export, edit and import round trip passed on a generated test clip (a marker and a speed change, 2026-12-03). From 0.37.2 a new speed keeps a retimed clip's frame sampling; in the one `vsa-motion-blur` test Final Cut changed it to `nearest-neighbor` on import. Captions, retake cuts and a J-cut opened in 13.0.1 (2026-12-23). Camera footage is not yet checked · flat `.fcpxml` and `.fcpxmld` bundles (sidecars preserved). Final Cut Pro for iPad has no documented FCPXML import or export, so it is not supported |
 | Python | 3.10, 3.11, 3.12 |
 | MCP protocol | Spec versions are dates; the installed `mcp` SDK negotiates one. `mcp` 1.28.1 speaks up to 2025-11-25 and `mcp` 2.3.0 up to 2026-07-28, the current spec (checked 2026-11-12). Tasks, elicitation by `InputRequiredResult` and skills over MCP need 2026-07-28, so `mcp` 2.x; on 1.x elicitation still works over `elicitation/create` |
 | `mcp` SDK | 1.21.1 through 2.x — both the decorator API and the `add_request_handler` API that replaced it. CI tests the declared floor and 2.x on every push |
@@ -415,7 +462,7 @@ uv run --extra dev pytest tests/ -v    # or: python3 -m pytest tests/ -v
 ruff check . --exclude docs/           # lint, must pass before committing
 ```
 
-3,109 tests across 123 test files on 0.40.0 (`pytest tests/ --collect-only -q` and `ls tests/test_*.py`,
+3,232 tests across 127 test files on 0.43.0 (`pytest tests/ --collect-only -q` and `ls tests/test_*.py`,
 2026-12-09). What they cover, and the mutation checks that prove each instrument can see the failure it
 guards: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md#testing).
 

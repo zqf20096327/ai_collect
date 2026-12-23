@@ -22,7 +22,10 @@ tools of your PC.
 ## What Muse can do on your PC
 
 - Run commands and keep terminals open between messages, as administrator too
-  if you turn that on.
+  if you turn that on. One that takes over a minute and a half (a build, an
+  install) goes on by itself: Muse does not sit waiting or run it again, and
+  your PC messages it in the chat when it ends. Meanwhile it can see how it is
+  going or stop it.
 - Read, search, create and edit files like a coding agent, with a backup of
   each file before it changes it. In Activity you see what changed and undo
   it yourself with one click.
@@ -499,7 +502,10 @@ first.
   another, and timed routines do not go out: the ones that came due go out
   when you resume, if it is still that day, you did not change them and you
   did not close the app. If
-  you choose so, pausing also closes the terminals Muse left open.
+  you choose so, pausing also closes the terminals Muse left open. A long
+  command still going in the background is always stopped, and also if you
+  close the app. Running commands and terminals can be seen, and stopped one by
+  one, on the "Running" page.
 - If you set mouse and keyboard to "Block" or "Ask" while Muse is in the
   middle of an order with several steps, the order stops before the next
   step.
@@ -534,6 +540,9 @@ So you know what you are installing:
   brightness, sleep, shut down), the voice call, the live mascot, "Act
   only" mode, and Muse looking at pictures and PDFs on disk (seen once with a
   real Muse; the rest, with test files).
+- **Seen with a real Muse, but little:** a long command going on by itself with
+  the PC telling Muse when it ends (twice; the last time, without spending turns
+  waiting). Stopping one from the app, only with stand-ins.
 - **New and not tested with a real Muse:** "No questions for a while",
   reading Word, Excel, PowerPoint and PDF documents, "Show to Muse", and
   having more than one Muse on the PC. They were tested with stand-ins and
@@ -664,7 +673,7 @@ itself.
 | ![Permissions: profile, and block, ask or allow for each kind of action](media/screenshots/02-permissions.png) | ![Home in the light theme](media/screenshots/12b-home-light.png) |
 | ![Activity](media/screenshots/01-activity.png) | ![Projects](media/screenshots/04-projects.png) |
 | ![Monitoring](media/screenshots/05-monitoring.png) | ![Presence and watches](media/screenshots/06-monitoring-presence-watches.png) |
-| ![Terminals: the terminals Muse left open](media/screenshots/03-permissions-chat-terminals.png) | ![Settings](media/screenshots/07-settings.png) |
+| ![Running: Muse's commands and terminals](media/screenshots/03-running.png) | ![Settings](media/screenshots/07-settings.png) |
 | ![A terminal Muse has open](media/screenshots/11-terminal.png) | ![Muse asks to see the screen](media/screenshots/10-ask-see-screen.png) |
 
 All screenshots and the video come from a demo copy with made-up data. More

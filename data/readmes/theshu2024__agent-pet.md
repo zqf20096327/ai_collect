@@ -1,26 +1,36 @@
 # agent-pet 🐱💻
 
-A high-performance, cross-platform (**macOS + Windows**) **Monorepo** separating:
-1. **`@agent-pet/agent-state`** (`packages/agent-state`) — A **UI-agnostic universal local AI Agent state SDK & SSE Hub** that normalizes hooks/events from DeepSeek Harness, WorkBuddy, Codex, 豆包工作, Claude Code, and Cursor into 9 clean canonical phases (`idle`, `listening`, `thinking`, `working`, `waiting_user`, `responding`, `completed`, `error`, `offline`) + granular activities.
-2. **`@agent-pet/pet-consumer`** (`packages/pet-consumer`) — A **Cozy Desk Kitten** desktop companion built purely on top of `@agent-pet/agent-state`, rendered natively at 60fps in **macOS Swift (`AppKit + SwiftUI`)** and **Windows `.NET 8 WPF`**!
+English | [简体中文](./README.zh-CN.md)
+
+A high-performance, cross-platform (**macOS + Windows**) **3-Layer Monorepo** cleanly separating:
+1. **`@agent-pet/agent-state`** (`packages/agent-state`) — **State Core Layer**: UI-agnostic canonical state machine (9 phases + granular activities), lease-based multi-agent registry, and local HTTP + SSE Hub (`127.0.0.1:47291`).
+2. **`@agent-pet/agent-adapters`** (`packages/agent-adapters`) — **Adapter & Dispatch Layer**: Listeners, protocol translators, hook installers, GUI lifecycle watcher (WorkBuddy / Cursor), DeepSeek Harness Cordis plugin, and unified middle-layer `service`.
+3. **`@agent-pet/pet-consumer`** (`packages/pet-consumer`) — **Presentation Consumer Layer**: Independent floating **Cozy Desk Kitten** presenter subscribing to Hub SSE, rendered natively at 60fps in **macOS Swift (`AppKit + SwiftUI`)** and **Windows `.NET 8 WPF`** (auto-hides at 0% CPU when no agent is open!).
 
 ---
 
-## 🏗️ Monorepo Architecture
+## 🏗️ 3-Layer Monorepo Architecture
 
 ```text
 [DeepSeek Harness | WorkBuddy | Codex | 豆包工作 | Claude Code | Cursor]
-                             │  Providers (Cordis / Hooks / Webhook)
+                             │
                              ▼
-            packages/agent-state (@agent-pet/agent-state)
-              • 9 Canonical Phases + Granular Activities (zero UI logic)
-              • Anti-flicker pacing, approval preemption, privacy-safe
-              • Local HTTP + One-to-Many SSE Hub (http://127.0.0.1:47291/v1/stream)
+      packages/agent-adapters (@agent-pet/agent-adapters)
+        • dsh/        — DeepSeek Harness Cordis Plugin + normalizer
+        • hooks/      — WorkBuddy / Codex / Claude / Cursor hooks & setup
+        • lifecycle/  — GUI app open/quit watcher + macOS LaunchAgent
+        • service.ts  — Unified middle-layer Hub & presenter orchestrator
+                             │  Normalized RawAgentSignal
+                             ▼
+        packages/agent-state (@agent-pet/agent-state)
+          • 9 Canonical Phases + Granular Activities (zero UI / agent coupling)
+          • Anti-flicker pacing, approval preemption, heartbeat lease expiry
+          • Local HTTP + One-to-Many SSE Hub (http://127.0.0.1:47291/v1/stream)
                     │                         │
-          (Consume via SDK/SSE)      (Consume via SDK/SSE)
+          (Consume via SSE)         (Consume via SSE)
                     ▼                         ▼
      packages/pet-consumer          Any Other Consumer!
-   (Cozy Desk Kitten: macOS/Win)   (Notifications, Menu Bar, CLI stream, Hardware)
+   (Floating Desk Kitten: macOS/Win) (Notifications, Menu Bar, CLI stream, Hardware)
 ```
 
 See [docs/plans/monorepo-agent-state-architecture.md](docs/plans/monorepo-agent-state-architecture.md) for the full design.
@@ -66,14 +76,15 @@ curl -X POST http://127.0.0.1:47291/v1/signals \
 ## 🔌 Zero-Friction Multi-Agent CLI
 
 ```bash
-npm run setup                     # Scan installed Agents on macOS/Windows
-npx agent-pet connect workbuddy   # One-click inject hooks (with .bak backup)
-npx agent-pet connect codex
-npx agent-pet connect claude-code
-npx agent-pet connect cursor
-npm run hub                       # Run standalone Hub + Desk Kitty without DSH
-npm run demo                      # Single-pet full action demo
-npm run demo:multi                # Multi-pet studio formation demo (1->2->3品字型->4田字型)
+npm run setup                       # Scan installed Agents on macOS/Windows
+npm run connect -- workbuddy        # Inject hooks + install background service (show on open, hide on quit!)
+npm run connect -- codex
+npm run connect -- claude-code
+npm run connect -- cursor
+npm run service:install             # Install/restart unified middle-layer service (Hub + Adapters + Pet)
+npm run pet                         # Optionally run standalone floating Pet presenter process (SSE client)
+npm run demo                        # Single-pet full action demo
+npm run demo:multi                  # Multi-pet studio formation demo (1->2->3品字型->4田字型)
 ```
 
 ---

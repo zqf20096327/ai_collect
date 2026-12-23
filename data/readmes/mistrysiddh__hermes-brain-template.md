@@ -248,14 +248,14 @@ This repo ships with **57 agent skills** in `_System/Scripts/` (the table below;
 | **smart-memory** | `_System/Scripts/smart_memory.py` | Smart memory & RAG — System-One control, multi-relational storage, RAG retrieval |
 | **knowledge-management** | `_System/Scripts/knowledge_management.py` | Knowledge management — decision systems, rules, ontology, datasets, knowledge map |
 | **borg** | `_System/Scripts/borg/cli.py` | Skill-pack digestion — artifact intake/TRUST/ART adapters, record schema ⟨M,R,C,P,T,N,X,E,D⟩, 7 kinds (Role, Skill, Orchestration, Trigger, Policy, Resource, Tool-binding), TRUST scanner, repo layout (§19.1). Phase 1 of skill-pack-digest v25.0. |
-| **pm-best-practices** | `_System/Scripts/pm_best_practices.py` | Kent Beck — Tidy First, TDD loops, simple design, behavior slicing, ADR lifecycle |
-| **pm-best-practices-fowler** | `_System/Scripts/pm_best_practices_fowler.py` | Martin Fowler — refactoring catalog, smell→refactor map, metrics, DI pack, ADR lifecycle |
-| **pm-best-practices-martin** | `_System/Scripts/pm_best_practices_martin.py` | Robert C. Martin — Clean Code rules, SOLID, Clean Architecture layers, ADR lifecycle |
-| **pm-best-practices-feathers** | `_System/Scripts/pm_best_practices_feathers.py` | Michael Feathers — characterization tests, seams & dependency breaking, legacy change algorithms |
-| **pm-best-practices-freeman-pryce** | `_System/Scripts/pm_best_practices_freeman_pryce.py` | Freeman & Pryce — GOOS object design, outside-in TDD, iterative design |
-| **pm-best-practices-farley** | `_System/Scripts/pm_best_practices_farley.py` | Dave Farley — delivery pipelines, automated acceptance gates, trunk-based development |
-| **pm-best-practices-meyer** | `_System/Scripts/pm_best_practices_meyer.py` | Bertrand Meyer — Design by Contract, Command-Query Separation, Open/Closed Principle |
-| **pm-best-practices-kerievsky** | `_System/Scripts/pm_best_practices_kerievsky.py` | Joshua Kerievsky — Strategic Refactoring / Refactoring to Patterns |
+| **pm-best-practices** | `_System/Scripts/pm_best_practices.py` | Kent Beck — Tidy First, TDD loops, simple design, behavior slicing, ADR lifecycle (reference catalogue and records; does not analyse code) |
+| **pm-best-practices-fowler** | `_System/Scripts/pm_best_practices_fowler.py` | Martin Fowler — refactoring catalog, smell→refactor map, metrics, DI pack, ADR lifecycle (reference catalogue and records; does not analyse code) |
+| **pm-best-practices-martin** | `_System/Scripts/pm_best_practices_martin.py` | Robert C. Martin — Clean Code rules, SOLID, Clean Architecture layers, ADR lifecycle (reference catalogue and records; does not analyse code) |
+| **pm-best-practices-feathers** | `_System/Scripts/pm_best_practices_feathers.py` | Michael Feathers — characterization tests, seams & dependency breaking, legacy change algorithms (reference catalogue and records; does not analyse code) |
+| **pm-best-practices-freeman-pryce** | `_System/Scripts/pm_best_practices_freeman_pryce.py` | Freeman & Pryce — GOOS object design, outside-in TDD, iterative design (reference catalogue and records; does not analyse code) |
+| **pm-best-practices-farley** | `_System/Scripts/pm_best_practices_farley.py` | Dave Farley — delivery pipelines, automated acceptance gates, trunk-based development (reference catalogue and records), plus `dora`: a read-only git analyser for deployment frequency and lead time from release tags (change failure rate and restore time are not measurable from git) |
+| **pm-best-practices-meyer** | `_System/Scripts/pm_best_practices_meyer.py` | Bertrand Meyer — Design by Contract, Command-Query Separation, Open/Closed Principle (reference catalogue and records; does not analyse code) |
+| **pm-best-practices-kerievsky** | `_System/Scripts/pm_best_practices_kerievsky.py` | Joshua Kerievsky — Strategic Refactoring / Refactoring to Patterns (reference catalogue and records; does not analyse code) |
 | **pm-best-practices-create-prd** | `_System/Scripts/pm_best_practices_create_prd.py` | PRD generator — eight-section product requirement document |
 | **pm-best-practices-sprint-planning** | `_System/Scripts/pm_best_practices_sprint_planning.py` | Sprint planning — sprint goal, backlog selection, capacity planning |
 | **pm-best-practices-user-stories** | `_System/Scripts/pm_best_practices_user_stories.py` | User stories — Three Cs + INVEST format |
@@ -288,7 +288,7 @@ This repo ships with **57 agent skills** in `_System/Scripts/` (the table below;
 | **pm-best-practices-approval** | `_System/Scripts/pm_best_practices_approval.py` | Bache & Falco — approval / golden-master testing: scrubbers, flaky-output refusal, secret guard, human-approved diffs |
 | **pm-best-practices-seemann** | `_System/Scripts/pm_best_practices_seemann.py` | Mark Seemann — cognitive load (complexity, length, width) and DI composition (over-injection, service locator, control freak) |
 | **pm-best-practices-wlaschin** | `_System/Scripts/pm_best_practices_wlaschin.py` | Scott Wlaschin — error-handling shape, annotation coverage, boolean/Optional state clusters; conventions lint, not compile-time checking |
-| **pm-best-practices-belshee** | `_System/Scripts/pm_best_practices_belshee.py` | Arlo Belshee — naming quality, extract/inline proposals, rename-plan checklist; detect and propose only, never edits source |
+| **pm-best-practices-belshee** | `_System/Scripts/pm_best_practices_belshee.py` | Arlo Belshee — naming quality, extract/inline proposals, rename-plan, and a read-only linter for Arlo's Commit Notation (`commits`: adoption, risk mix, format and size-rule candidates); detect and propose only, never edits source or history |
 | **pm-best-practices-hill** | `_System/Scripts/pm_best_practices_hill.py` | GeePaw Hill — micro-commit sizing and slicing proposals for uncommitted work; read-only git analysis |
 
 Each skill is also available as a GitHub Agent in `.github/agents/` — reference them as `@hermes-brain <skill-name>`.
@@ -309,7 +309,7 @@ Direction, not promises: **no dates**. Every item links to the issue or discussi
 | [#32](https://github.com/mistrysiddh/hermes-brain-template/issues/32) | Advanced `borg` skill update | — |
 | [#29](https://github.com/mistrysiddh/hermes-brain-template/issues/29) | Smart memory and RAG | — |
 
-[#44](https://github.com/mistrysiddh/hermes-brain-template/issues/44) is the umbrella for the PM Best Practices work. v1.73.0 shipped all 8 authors from [Discussion #40](https://github.com/mistrysiddh/hermes-brain-template/discussions/40); the follow-ups are below.
+[#44](https://github.com/mistrysiddh/hermes-brain-template/issues/44) is the umbrella for the PM Best Practices work. v1.73.0 shipped all 8 authors from [Discussion #40](https://github.com/mistrysiddh/hermes-brain-template/discussions/40). A gap review of all 15 author rows in the PM skill-feature tree (717 rows) found that the 8 older PM skills are reference catalogues, not analysers, and that few rows are covered by real checks. It produced 30 tracked issues, [#67](https://github.com/mistrysiddh/hermes-brain-template/issues/67) to [#96](https://github.com/mistrysiddh/hermes-brain-template/issues/96), labelled "[PM gap]". Nothing from that list is built yet. New discussion [#66](https://github.com/mistrysiddh/hermes-brain-template/discussions/66) covers skill-forging tools.
 
 ### Open discussions and what is (not) done
 
@@ -327,7 +327,7 @@ Direction, not promises: **no dates**. Every item links to the issue or discussi
 - **Self-critique scanner:** it flags test fixtures (a private-key header string, a dummy key) and a public SSH key as "critical". Teach it to skip those, then review the remaining hardcoded-path warnings.
 - **Duplicate script names:** 3 names exist in both `_System/Scripts/` and `_System/Scripts/features/experimental/`, with different content. Decide which copy is canonical.
 - **Verification coverage:** only the PM skills have an aggregate sweep (`verify_pm_skills.py`). Extend it to the rest.
-- **Repo hygiene:** review which archive files are tracked by git (see [Security notes](#security-notes)), and keep `VERSION` in step with release tags. [#9](https://github.com/mistrysiddh/hermes-brain-template/issues/9) is an unfilled issue-template stub.
+- **Repo hygiene:** the session transcripts and old profile are untracked but still in git history (no credentials found in a full-history scan; personal details remain), and keep `VERSION` in step with release tags. The tracked `04-Archives/Research/` notes were reviewed on 2026-12-23: all 84 are placeholder stubs with nothing sensitive. [#9](https://github.com/mistrysiddh/hermes-brain-template/issues/9) is an unfilled issue-template stub.
 - **Docs:** `docs/CHANGELOG.md` stops at v1.21.0. [GitHub Releases](https://github.com/mistrysiddh/hermes-brain-template/releases) are the source of truth.
 
 Want to take one? Comment on the issue first so work isn't duplicated.
@@ -369,10 +369,26 @@ Open a [Discussion](https://github.com/mistrysiddh/hermes-brain-template/discuss
 
 ## Security notes
 
-- **Never** commit real vault content back into this template repo — `Daily/`,
-  `Memory-Review/*` (except `TEMPLATE.md`), `Research/*` (except `README.md`),
-  `.smart-env/`, and all `.obsidian/plugins/*/data.json` files are already
-  git-ignored for exactly this reason.
+- **Never** commit real vault content back into this template repo. These are
+  git-ignored for exactly this reason: `Daily/`, `Memory-Review/*` (except
+  `TEMPLATE.md`), `04-Archives/Cron/sessions/` (session transcripts), `.smart-env/`,
+  and all `.obsidian/plugins/*/data.json` files.
+- `02-Areas/User-Profile.md` ships **blank**. It describes you personally, so keep
+  your filled-in copy out of any public repo (the installers preserve your copy
+  on update).
+- **Reviewed, safe to keep:** `04-Archives/Research/` holds 84 tracked notes. All
+  84 are auto-generated placeholder stubs (365 to 558 bytes) that exist to resolve
+  broken wikilinks, and a scan found no credentials, emails, IPs, personal paths
+  or phone numbers in them. 81 other notes link into them, so untracking would
+  break those links. They stay tracked. If you replace a stub with real research,
+  review that note before publishing a fork.
+- Earlier versions of this repo tracked 1,341 session transcripts and a filled-in
+  profile. They were untracked on 2026-12-23 but **remain in git history**, so a
+  fork or clone made before then may still contain them. A scan of all 3,378
+  commits for common credential formats (GitHub, AWS, Slack, Telegram, Google,
+  NVIDIA, Discord tokens, API keys, private keys) found only test fixtures, so
+  history was not rewritten. The transcripts do contain personal details (name,
+  local paths, private network addresses).
 - The Local REST API plugin generates its own API key on first enable —
   store it via your Hermes agent's protected env (`hermes config set
   env.OBSIDIAN_REST_API_KEY "..."`), never as a plaintext note in the vault.

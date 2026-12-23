@@ -22,6 +22,10 @@ when the tab closes, and the UI attaches to a live event stream with gap-free re
   and searches them with `memory_search`. Manage or extend them on the Memory page.
 - **Knowledge base.** Group notes, docs pages, `curl` output or whole folders into named entries with a
   "use when" hint; the agent finds them with `knowledge_search`. Manage them on the Knowledge page.
+- **Kanban boards the agent shares.** A board page with columns, drag (and `Alt`+arrow) moves, WIP limits,
+  priority, labels, checklists, assignees, due dates, estimates, blockers, comments and an activity log.
+  The agent reads and writes the same board through eight native tools, so delegated work has a place to
+  live after the chat ends.
 - **OpenAI-compatible providers.** 37 built-in providers, custom providers, and local Ollama /
   LM Studio. Models are discovered from `/v1/models` and cached with context window, pricing and
   vision metadata; anything missing can be entered manually (`128k`, `1m`, `200000`).
@@ -58,9 +62,11 @@ when the tab closes, and the UI attaches to a live event stream with gap-free re
   provider/model in your fallback chain or combo before it retries. A provider that failed is skipped
   for a short cooldown, then becomes eligible again. Settings → Failover builds the chain, combos and
   shows provider health; the chat composer shows the provider actually serving the run.
-- **Task modes.** Every prompt box has three modes. **Default** works normally, **Plan first** makes the
-  agent write and record a comprehensive plan before it changes anything, and **Ask** disables every tool
-  so the agent can only answer questions. The agent knows all three from its system prompt.
+- **Task modes.** Every prompt box has four modes. **Default** works normally, **Plan first** makes the
+  agent write and record a comprehensive plan before it changes anything, **Ask** disables every tool so
+  the agent can only answer questions, and **Swarm** turns the agent into an orchestrator: it splits the
+  job into independent units, creates the sub-agents it does not have yet, and runs every unit in
+  parallel. The agent knows all four from its system prompt.
 - **Your own modes.** A mode is reusable instructions plus a custom agent. Create it in Settings → Modes,
   pin the one you use most, and select it under the prompt box. Selecting it activates both the
   instructions and its agent; clearing it releases the agent.
@@ -69,6 +75,9 @@ when the tab closes, and the UI attaches to a live event stream with gap-free re
   profile, and a new profile starts completely empty. Logos are generated procedurally — scroll the
   picker for new designs or upload your own — and the default profile gets a random one on first boot.
   The active profile logo sits at the bottom of the sidebar and opens the profile menu.
+- **Task activity.** The profile page shows a GitHub-style year of work for the active profile: one
+  green square per day, darkest for a quiet day and brightest for a busy one (1 task dark, 5 tasks mid,
+  10+ tasks light). Hover or focus a square to read its date and task count.
 - **Local execution.** No sandbox: file and shell tools operate on your machine with absolute paths.
 - **Integrated terminal.** A real PTY terminal in the chat side panel (xterm.js) with ANSI/truecolor,
   full-screen programs, a persistent shell per chat, resize, copy/paste and restart. Commands run
@@ -427,6 +436,13 @@ The prompt box has a small mode picker and a row of your saved modes.
   `todo_write`, use `submit_plan` for large or risky work, and only then start changing files. **Ask**
   sends no tools at all and refuses any tool call, so the agent answers from the conversation and its own
   knowledge and says plainly what it cannot verify.
+- **Swarm** is delegation as a hard contract. The agent splits the request into independent units, calls
+  `list_sub_agents`, creates any missing role with `create_sub_agent`, and dispatches one
+  `call_sub_agents` entry per unit — all of them in parallel, each with its own absolute output path.
+  Ask for 100 landing pages and it builds the roster it needs and fans the work out, in batches sized to
+  the provider, then verifies the outputs, re-delegates the failures and reports a ledger. Sub-agents
+  cannot create or call other agents, so the roster is built by the main agent. A custom agent's tool
+  allow-list never removes the three delegation tools while Swarm is active.
 - **A mode** adds reusable instructions and a custom agent. Settings → **Modes** creates, edits, deletes
   and pins modes. One mode can be pinned so it appears first. Selecting a mode under the prompt box shows
   its name inside the box, activates its custom agent, and injects the instructions once when the mode
@@ -434,7 +450,7 @@ The prompt box has a small mode picker and a row of your saved modes.
 - **It survives a refresh.** The task mode and mode are stored on the session (`task_mode`, `mode_id`),
   and the mode block is part of the replayed user turn, so a reload, retry or compaction sees the same
   instructions. A deleted mode drops its instructions; the chat keeps its current agent.
-- **Editable prompts.** The full contracts for the three task modes live in
+- **Editable prompts.** The full contracts for the four task modes live in
   `src/agents/prompt/task-modes.md`, split by `<!-- mode:... -->` markers and loaded into the system prompt
   for the active mode. The base `system-prompt.md` keeps the short overview.
 - **API.** `GET/POST /api/modes`, `PATCH/DELETE /api/modes/:id`; session create and update accept
@@ -584,6 +600,33 @@ Open **Automations** in the rail to create, edit, pause, run and delete schedule
 - **Pause** stops the schedule (or the endpoint); **Duplicate** creates a paused copy; **Rotate secret**
   invalidates the old webhook URL. A run limit (minutes) aborts a runaway chat, and a failed run keeps
   its error on the card and in the history.
+
+### Kanban boards
+
+Open **Board** in the rail. A board is shared state between you and the agent: columns hold cards, and both
+of you move them.
+
+- **Columns** are typed (`backlog`, `todo`, `doing`, `review`, `done`), so moving a card into a doing column
+  starts its cycle and into a done column completes it. The header shows the card count and, when the column
+  has one, a WIP limit with a thin meter.
+- **WIP limits.** Turn on **Enforce WIP limits** in the board settings and a move — or a new card — that
+  would exceed a column's limit is refused with the reason. With it off the column is only flagged: amber at
+  the limit, red over it.
+- **Cards** carry a priority (a coloured rail on high and urgent only), free-text labels, a checklist, an
+  assignee, a due date (`Today`/`Tomorrow`/`Yesterday`, red when late), an estimate, an optional blocker
+  with a reason, and the chat that created them. The inspector is where the description, checklist,
+  comments and the full activity timeline live.
+- **Move without a mouse.** `Alt`+`←`/`→` moves a card between columns, `Alt`+`↑`/`↓` reorders inside one.
+  Drag and drop works too; the drop line shows exactly where the card will land.
+- **Find work.** Search across titles, descriptions, labels and assignees, filter by priority, label or
+  assignee, or switch the segmented control to **Blocked**, **Overdue** or **Unassigned**. The stats strip
+  above the board shows cards, in progress, done this week, blocked, overdue and the average cycle time.
+- **Agent tools.** `kanban_list_boards`, `kanban_get_board`, `kanban_create_board`, `kanban_update_board`,
+  `kanban_create_card`, `kanban_update_card`, `kanban_comment_card` and `kanban_delete_card`. Boards and
+  columns resolve by id or by name, positions are 1-based, and every answer ends with the next step and the
+  open URL (`/kanban?board=<id>`). A card the agent creates is linked to its chat, and the board refreshes
+  live while the agent works on it.
+- **Archive** moves every card in a done column off the board without deleting it.
 
 ### Channels (Telegram, WhatsApp, WeChat, Discord, Slack, webchat)
 
@@ -764,6 +807,18 @@ the client re-reads the snapshot. Result: refresh → instant history → live c
 | `POST` | `/api/automations/preview` | next N occurrences for a trigger (editor preview) |
 | `POST` · `GET` | `/api/automations/hooks/:id/:secret` | public webhook trigger (secret URL, HMAC or header token) |
 
+## Kanban API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/kanban` | boards with card counts plus the templates |
+| `POST` | `/api/kanban` | create a board (template or explicit columns) |
+| `GET` · `PATCH` · `DELETE` | `/api/kanban/:id` | full board view / update (incl. columns, WIP enforcement) / delete |
+| `POST` | `/api/kanban/:id/cards` | create a card |
+| `POST` | `/api/kanban/:id/archive-done` | archive every card in a done column |
+| `GET` · `PATCH` · `DELETE` | `/api/kanban/cards/:cardId` | card with its activity / update or move it / delete |
+| `POST` | `/api/kanban/cards/:cardId/comments` | append a comment |
+
 ## Tools
 
 All tools require absolute paths and run locally on your machine.
@@ -793,6 +848,14 @@ All tools require absolute paths and run locally on your machine.
 | `memory_search` | Search every persistent memory file and return matching lines |
 | `knowledge_search` | Search every knowledge entry and return matching lines |
 | `shall_tool` | Run a shell command with live stdout/stderr streaming |
+| `kanban_list_boards` | List boards with card counts, WIP usage and the open URL |
+| `kanban_get_board` | Read a board's columns, cards, WIP usage and stats |
+| `kanban_create_board` | Create a board from a template or an explicit column set |
+| `kanban_update_board` | Rename a board, edit its columns, toggle WIP enforcement |
+| `kanban_create_card` | Create a card with priority, labels, checklist, assignee, due date and estimate |
+| `kanban_update_card` | Move a card and/or edit any of its fields |
+| `kanban_comment_card` | Append a comment to a card's activity log |
+| `kanban_delete_card` | Delete a card permanently |
 | `list_available_mcp_servers` | List connected MCP servers, their status and enabled tools |
 | `connect_local_mcp_server` | Register a stdio MCP server from a pasted `mcpServers` JSON entry |
 | `connect_remote_mcp` | Register a remote MCP server over HTTP/SSE, running the OAuth flow when needed |

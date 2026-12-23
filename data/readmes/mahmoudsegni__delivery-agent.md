@@ -176,7 +176,7 @@ contract; `factory.py` picks the implementation from `INTEGRATION_PROVIDER`):
 | `github` | ✅ built | GitHub Issues; board columns via `board:*` labels, sprints = milestones |
 | `jira` | ✅ read + write | REST v3, status categories + review override, fixVersion = sprint; writes = fields PUT + transitions (PUSH_ENABLED), 410 → POST /search/jql |
 | `linear` | ✅ read + write | GraphQL API, state types + review override, cycle = sprint, estimate = story points; writes = issueCreate/issueUpdate via resolved team + workflow state (PUSH_ENABLED) |
-| `gitlab` | ✅ read | Issues (REST v4, gitlab.com or self-managed); board columns via `board:*` labels, sprints = milestones with real start/due dates, `weight` = story points; writes refused (follow-up) |
+| `gitlab` | ✅ read + write | Issues (REST v4, gitlab.com or self-managed); board columns via `board:*` labels, sprints = milestones with real start/due dates, `weight` = story points; writes = issue POST/PUT with recomputed labels, `state_event` for done, milestone by title (PUSH_ENABLED) |
 
 Adding one is implementing 5 async methods + 2 optional ones; `github_task_provider.py`
 (~300 lines) is the reference. All providers honor `PUSH_ENABLED=false` as a hard
@@ -201,6 +201,14 @@ created* and *Work item updated* with an Area Path filter matching
 `TFS_AREA_PATH` and *Resource details to send: None* — a bulk edit fires one
 event per item and each schedules a sync. ADO needs an HTTPS URL it can reach,
 and its docs say web hooks cannot target loopback or special-range addresses.
+
+GitLab is the fourth: Settings → Webhooks → *Issues events*, POSTing to
+`/api/v1/webhooks/gitlab` with `GITLAB_WEBHOOK_SECRET` set to the webhook's
+**secret token** (compared against `X-Gitlab-Token`, the ADO shape) or — what
+GitLab recommends for new webhooks — its **signing token** (`whsec_…`), which
+switches the route to the Standard-Webhooks `webhook-signature` HMAC over
+`webhook-id`, `webhook-timestamp` and the body. A label or milestone change is
+an issue edit and fires one event per issue; each schedules a sync.
 
 Chat transports: Telegram = standups + commands; Slack = morning brief + approved
 standup digest + watchdog DMs + standup questions answered right in the DM + inbound

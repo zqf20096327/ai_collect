@@ -17,18 +17,25 @@ _Click the diagram for the full [architecture reference](https://skainet-develop
 
 ## Start in 5 minutes
 
-SKaiNET is a Kotlin Multiplatform AI framework. New here? Choose the path that
-matches what you want to try first.
+Build, train and run neural networks in Kotlin and Java. SKaiNET is a Kotlin
+Multiplatform library: the same code runs on the JVM, on Android, on iOS and
+macOS, on Linux, in the browser and on WASI.
 
-| Goal | Start here | Time |
-|---|---|---:|
-| Run tensor operations | [Quickstart](#quickstart) (below) | 2–5 min |
-| Build and train a neural net | [Hello Neural Net](#hello-neural-net) (below) | 5 min |
-| Run a local GGUF model | [SKaiNET Transformers starter](https://github.com/SKaiNET-developers/SKaiNET-transformers#start-in-5-minutes) | 5 min after model setup |
-| Read low-bit weights (4-bit, ternary) | [Weights at 1.7 bits](docs/modules/ROOT/pages/tutorials/low-bit-weights-getting-started.adoc) | 10 min |
+Choose the line that says what you want to do first.
 
-Working in Java? SKaiNET ships first-class Java support — see the
-[Java getting-started guide](docs/modules/ROOT/pages/tutorials/java-getting-started.adoc).
+<!-- The docs homepage (docs/modules/ROOT/pages/index.adoc) has the same table.
+     StartPathsTest in skainet-docs-samples fails when the goals differ. -->
+<!-- tag::start[] -->
+| I want to | Start here |
+|---|---|
+| Use SKaiNET from Kotlin | [Kotlin getting started](https://skainet-developers.github.io/SKaiNET/skainet/tutorials/kotlin-getting-started.html), or the [Quickstart](#quickstart) below |
+| Use SKaiNET from Java | [Java getting started](https://skainet-developers.github.io/SKaiNET/skainet/tutorials/java-getting-started.html) |
+| Calculate with tensors | [Apply tensor operations](https://skainet-developers.github.io/SKaiNET/skainet/how-to/tensor-ops.html) |
+| Train a neural network | [Train your first network](https://skainet-developers.github.io/SKaiNET/skainet/tutorials/training-getting-started.html) |
+| Run a language model from a GGUF file | [SKaiNET-transformers](https://github.com/SKaiNET-developers/SKaiNET-transformers#start-in-5-minutes) |
+| Read weights of 4 bits and less | [Weights at 1.7 bits](https://skainet-developers.github.io/SKaiNET/skainet/tutorials/low-bit-weights-getting-started.html) |
+| Run on a board or a microcontroller | [Embedded targets](https://skainet-developers.github.io/SKaiNET/skainet/reference/ecosystem.html#_embedded_targets) |
+<!-- end::start[] -->
 
 > [!NOTE]
 > **Looking for LLM inference?** Llama, Qwen, Gemma, Apertus, BERT embeddings and
@@ -39,8 +46,8 @@ Working in Java? SKaiNET ships first-class Java support — see the
 > pinned together by the
 > [transformers BOM](https://central.sonatype.com/artifact/sk.ainet.transformers/skainet-transformers-bom).
 
-Use the version shown in this README as the source of truth for first-run snippets.
-If another page shows a different version, please open an issue or PR.
+The version in the snippets below and the version on the documentation site are the
+same: a test in the build compares them.
 
 ---
 
@@ -51,7 +58,7 @@ Add the core dependencies (Gradle Kotlin DSL):
 ```kotlin
 dependencies {
     // Recommended: import the umbrella BOM and drop versions on the engine modules.
-    implementation(platform("sk.ainet:skainet-bom:0.68.0"))
+    implementation(platform("sk.ainet:skainet-bom:0.69.0"))
 
     implementation("sk.ainet.core:skainet-lang-core")
     implementation("sk.ainet.core:skainet-backend-cpu")
@@ -107,11 +114,14 @@ StreamingGGUFReader.open(source).use { reader ->
 
 ## Ecosystem
 
-SKaiNET is a modular ecosystem. While this repository contains the core engine, specialized high-level libraries are maintained in standalone repositories:
+This repository is the general core: tensors and networks, and nothing about a particular kind of model or data. Work for one kind of model or data is built on it and has its own repository:
 
 | Project | Description |
 |---|---|
-| [SKaiNET-transformers](https://github.com/SKaiNET-developers/SKaiNET-transformers) | Pre-built transformer architectures and layers |
+| [SKaiNET-transformers](https://github.com/SKaiNET-developers/SKaiNET-transformers) | Language models: Llama, Qwen, Gemma, BERT embeddings, chat with a GGUF file |
+| [SKaiNET-vision](https://github.com/SKaiNET-developers/SKaiNET-vision) | Images: reading, resize, crop, letterbox, bounding boxes |
+| [SKaiNET-audio](https://github.com/SKaiNET-developers/SKaiNET-audio) | Audio: WAV, resampling, mel spectrograms, voice activity detection |
+| [SKaiNET-labs](https://github.com/SKaiNET-developers/SKaiNET-labs) | Experimental exporters, for example Minerva for microcontrollers |
 | [SKaiNET-examples](https://github.com/SKaiNET-developers/SKaiNET-examples) | Sample projects and integration demos |
 
 ---
@@ -282,31 +292,34 @@ val withoutLabel = dataPipeline<RawDataset>()
 
 ---
 
-## What's New in 0.68.0
+## What's New in 0.69.0
 
-More of the training toolbox, a vector index, and a fix for softmax collapse. This release has breaking changes in
-the memory planner; the changelog gives the migration.
+A core without use-case code, and much more of ONNX. This release has breaking changes: four modules left the
+core, and `argMax` returns `Int64` indices; the changelog gives the migration.
 
-- **A training run is a sequence** — `run.steps(...)` and `run.epochs(...)` give lazy sequences of reports. The
-  epoch limit is `take`, early stopping is `untilNoImprovement(patience) { }`, and there is no callback interface.
-  `clipGradNorm` and `clipGradValue` wrap any optimizer.
-- **More layers, losses and optimizers** — RMSProp, AdaGrad, AdaDelta, Adamax and LaProp; ReLU6, hard sigmoid,
-  hard swish, softplus, Mish, SELU and PReLU; global and 1D pooling; `ZeroPadding2d` and `Cropping2d`; MSLE and
-  MAPE losses; MAE and MSE metrics; `DistillationLoss`, `log1p` and `stopGradient`.
-- **A quantized vector index** — the new module `skainet-index-turbovec`, a port of the Rust library turbovec:
-  embeddings in 2 to 4 bits per coordinate, search by inner product, your own ids, and files that the Rust library
-  reads and writes. Start with the tutorial
-  [Vector search: getting started](https://skainet-developers.github.io/SKaiNET/skainet/tutorials/vector-index-getting-started.html).
-- **Softmax collapse is fixed** — `logSoftmax` and cross-entropy keep the gradient of a target whose logit
-  dominates. `logSoftmax` returns a number around `-1e-8` there, where it returned `0`.
-- **Attention trains faster** — a matrix product with batch dimensions on both operands has a kernel, and
-  `permute` and general broadcasts leave the per-element path: one self-attention of a Whisper-tiny encoder layer,
-  forward and backward at batch 1, went from 12.1 s to 0.24 s.
-- **The planner prices weights only** — its own transformer estimate, `ModelGeometry`, `KvCacheMode` and the
-  `kv`/`forward` fields are removed. What a model allocates besides its weights comes from the architecture
-  library as a `RuntimeCostModel`.
-- **Also** — every reference value of the ground-truth harness comes from `skainet-ground-truth`, and the harness
-  checks gradients and optimizers.
+- **Image and audio code live in their own libraries** — image I/O, image transforms and the image value types are
+  in [SKaiNET-vision](https://github.com/SKaiNET-developers/SKaiNET-vision), `Audio` and `ChannelLayout` in
+  [SKaiNET-audio](https://github.com/SKaiNET-developers/SKaiNET-audio). The C and Minerva exporters are in
+  [SKaiNET-labs](https://github.com/SKaiNET-developers/SKaiNET-labs). Core keeps the general transform pipeline.
+- **ONNX import: 94 operators** — up from 57, with integer and bool tensors, the operators of image classifiers,
+  transformer blocks and detection heads, and networks exported from PyTorch. 87 of the operators are checked
+  against ONNX Runtime, and a model that can not run is refused at import.
+- **`Bool` and exact `Int64`** — `Bool` is the element type of a mask, with comparisons, logic and `where`.
+  `Int64` tensors hold exact 64-bit integers, in memory and in SafeTensors and GGUF files.
+- **Operations for detection models** — `topK`, `gatherElements`, `gatherNd`, `scatterNd`, `nonMaxSuppression`
+  and `roiAlign`, with gradients and StableHLO export; also `floor`, `ceil`, `round`, `argMin`, `prod`, `cumSum`,
+  `remainder` and `fmod`.
+- **More for training** — checkpoints in memory and as files, seeds for initial weights, named initializers,
+  forward hooks that intervene, 3D pooling and transposed convolution, the FTRL optimizer.
+- **Layers are found by role and name** — `model.select(".block[0] .norm")` gives the normalization layers of the
+  first block; forward hooks take such a selection.
+- **Kotlin/Native uses the C kernels** — after `installNativeKernels()`, matrix products, softmax, normalization,
+  attention and convolution of the CPU operations run on the kernels of `skainet-backend-native-cpu`.
+- **Files that other tools read** — tensors written by `GGUFWriter` follow the dimension order of the format, and
+  the quantizers write the bytes llama.cpp writes. Files written by 0.68.0 or earlier keep their old
+  dimension order; write them again to correct them.
+- **Also** — the build uses Kotlin 2.5.0, and MNIST, Fashion-MNIST and CIFAR-10 load from their compressed files
+  on every target.
 
 See [CHANGELOG.md](CHANGELOG.md) for full release notes, including every prior release.
 
@@ -332,11 +345,15 @@ We love contributions! Whether it's a new operator, documentation, or a bug fix:
 
 Browse the full codebase documentation on [DeepWiki](https://deepwiki.com/SKaiNET-developers/SKaiNET).
 
-### Contributors (0.68.0)
+### Contributors (0.69.0)
 
-- **Michal Harakal** ([@michalharakal](https://github.com/michalharakal)) — the training run as a sequence, the new
-  optimizers, activations, pooling, padding, losses and metrics, the softmax collapse fix, the attention backward
-  kernels, the planner cleanup, the vector index, and the release
+- **Michal Harakal** ([@michalharakal](https://github.com/michalharakal)) — the move of image and audio code out
+  of core, the ONNX importer, `Bool` and `Int64`, the detection operations, checkpoints, layer selection, the
+  native kernels, and the release
+- **Jay** ([@jay23606](https://github.com/jay23606)) — IRPA: file ranges above 2 GiB, and file ranges on
+  Kotlin/Native through `mmap`
+- **Miro Hudak** ([@mocarancan](https://github.com/mocarancan)) — the first-convolution tutorial and the image
+  tensor helpers, which continue in SKaiNET-vision
 
 ---
 
@@ -351,7 +368,7 @@ from it). Ready-to-paste BibTeX:
   author       = {Harakal, Michal and {SKaiNET-developers contributors}},
   title        = {{SKaiNET}: A {Kotlin} Multiplatform {AI} Framework},
   year         = {2026},
-  note         = {Version 0.68.0. MIT License},
+  note         = {Version 0.69.0. MIT License},
   howpublished = {\url{https://github.com/SKaiNET-developers/SKaiNET}}
 }
 ```

@@ -49,7 +49,8 @@ pip install "nightskill[demo]"
 nightskill demo
 ```
 
-This starts Acme CRM and gives its tools to Claude Code. Leave it running, and ask in a second terminal:
+This starts Acme CRM and gives its tools to Claude Code. **Wait until it says "Now ask Claude Code"**, because a session
+opened earlier does not get the tools. Leave it running, and ask in a second terminal:
 
 ```bash
 claude "Which Acme CRM customers are leads? Make Linus Torvalds active."
@@ -71,7 +72,8 @@ Then just ask, in any folder, in your own words:
 claude "Add 'buy milk' to my tasks"
 ```
 
-There is nothing to start or keep open: the tool opens the app in the background when it is first used, and closes it
+nightskill's own agents do the learning, on the model you pick. Your agent uses the result: `--connect` takes `claude`,
+`codex`, `gemini`, `copilot` or `all`. There is nothing to start or keep open: the tool opens the app in the background when it is first used, and closes it
 after half an hour without use. Not sure yet? `-t "export the image as png"` learns only the tasks you name.
 
 ## How it works
@@ -84,7 +86,9 @@ after half an hour without use. Not sure yet? `-t "export the image as png"` lea
 4. **Use, and repair.** The tools are a normal MCP server. When the app changes, `nightskill heal` finds the broken ones and
    learns only those again.
 
-What sends or deletes for real is not tested on your data. It is marked, and every call waits for `nightskill approve`.
+While it learns a website, nightskill never presses the button that sends, posts, buys or deletes, and adds nothing just to
+delete it. Afterwards the tools do what you ask your agent for, without a second question, and answer the app's own "Delete
+this task?" themselves. `nightskill policy APP` sets what may run.
 [More on how it works](https://melih-unsal.github.io/nightskill/how-it-works/) and on [safety](https://melih-unsal.github.io/nightskill/safety/).
 
 ## Compared with screenshots and clicks
@@ -107,14 +111,41 @@ for something you do once. nightskill is for the apps your agent uses again and 
   <br><sub>A real run on openstreetmap.org, sped up where the badge says so, and cut. Map data from OpenStreetMap contributors. <a href="docs/videos/teach.mp4">The 54 second video</a></sub>
 </p>
 
+When you know the one task you want, show it once instead of learning the whole app. Who does it is up to you; the result is
+the same tested tool. All three need nightskill once:
+
 ```bash
-nightskill teach https://www.openstreetmap.org/directions \
-    "Get the driving directions from Berlin to Munich: the distance and the time"
+pip install "nightskill[lite]"
 ```
 
-An agent did this task once. 63 seconds and $0.037 later it was a tested tool for any two places, with its description,
-arguments and plan. After that, three calls took 4 to 7.4 seconds each, with no model in the tool. Your own agent can do the teaching
-too, and then nightskill needs no key: [teach by doing](https://melih-unsal.github.io/nightskill/record/).
+**nightskill's own agent** (uses the model key from `nightskill init`):
+
+```bash
+nightskill teach https://www.openstreetmap.org/directions "Get the driving directions from Berlin to Munich"
+```
+
+**Claude Code** (nightskill needs no key):
+
+```bash
+claude mcp add nightskill-teach -- nightskill teach --mcp
+claude "Use nightskill-teach: open https://www.openstreetmap.org/directions, get the driving directions from Berlin to Munich, and save that as a tool"
+```
+
+**Codex** (nightskill needs no key):
+
+```bash
+codex mcp add nightskill-teach -- nightskill teach --mcp
+codex "Use nightskill-teach: open https://www.openstreetmap.org/directions, get the driving directions from Berlin to Munich, and save that as a tool"
+```
+
+Then give the new tool to your agent, and ask for any two places:
+
+```bash
+nightskill install-skills www-openstreetmap-org        # or --agent codex
+```
+
+A lesson takes one to three minutes, most of it testing, and costs less than a cent with nightskill's own agent on Claude Haiku 5.5. It works for desktop apps too:
+`nightskill teach gimp "Create a new image 400 pixels wide and 300 pixels high"`. [More on teaching](https://melih-unsal.github.io/nightskill/record/).
 
 ## What to know first
 
@@ -183,7 +214,7 @@ learning them again.
 | [Quick start](https://melih-unsal.github.io/nightskill/getting-started/) | targets, web research, Docker and desktop apps |
 | [Why nightskill?](https://melih-unsal.github.io/nightskill/#why) | compared with computer use, browser agents and Playwright MCP |
 | [Real runs](https://melih-unsal.github.io/nightskill/examples/) | apps from the hub, their tools and what each run cost |
-| [Safety](https://melih-unsal.github.io/nightskill/safety/) | approvals, your own account, tools that act for real |
+| [Safety](https://melih-unsal.github.io/nightskill/safety/) | what may run, your own account, tools that act for real |
 | [Command line](https://melih-unsal.github.io/nightskill/cli/) | learn, record, heal, policy, qa, hub and the rest |
 | [How it works](https://melih-unsal.github.io/nightskill/how-it-works/) | the pipeline, memory and the control room |
 

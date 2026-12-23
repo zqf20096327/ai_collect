@@ -15,8 +15,7 @@
 A Cloudflare Worker that turns links, feeds and uploads into readable
 Resources. It reads the source, works out what it is (a paper's DOI, a video's
 channel, a post's author), stores the text in Postgres as a document tree, and
-then makes what is built on it: entities, translations, a search index and
-audio.
+then makes what is built on it: entities, translations and a search index.
 
 This repository also holds the [commonplot plugin](plugins/commonplot) for
 Claude.
@@ -81,10 +80,16 @@ it is not brought in for it.
 and translation runs that failed or died (five attempts at most), settles
 requests whose run went quiet, and merges entities that turn out to be the same.
 
-**On request**, the app asks Core over service RPC (`src/index.ts`) to translate
-a Resource, read a passage aloud, search, or find what is near a Resource or a
-reader's interests. Core knows nothing of plans or billing; the app
+**On request**, the app calls one of four methods over service RPC
+(`src/index.ts`). Core knows nothing of accounts, plans or billing; the app
 decides who may ask.
+
+| Method | What it does |
+| --- | --- |
+| `acquire` | Reads a link, or a Resource again. The app may give its own request id and follow the request by it. |
+| `derive` | Translates a Resource, or finds its entities again. |
+| `remove` | Deletes a Resource with its images and vectors. |
+| `search` | Finds the Resources nearest some words, or nearest other Resources. |
 
 Translations are into Traditional Chinese, English and Japanese. Only what a
 monitor found is translated without anyone asking, into Traditional Chinese.
@@ -94,7 +99,6 @@ monitor found is translated without anyone asking, into Traditional Chinese.
 | Work | Model | Through |
 | --- | --- | --- |
 | Translation, image reading | DeepSeek Flash | OpenRouter, on AI Gateway |
-| Reading aloud | Grok Voice TTS | OpenRouter, on AI Gateway |
 | Closed questions | Jev | AI Gateway |
 | Search vectors | bge-m3 | Workers AI |
 | Finding names | GLiNER 2.5 | Fastino |
@@ -113,7 +117,7 @@ src/
 ├── acquire/     a file per source; paper/ finds and describes works, pdf/ reads and draws PDFs
 ├── judge/       what Jev is asked about a document
 ├── ingest/      requests, and the Workflow that turns one into a Resource
-├── derive/      entities, translations and speech
+├── derive/      entities and translations
 ├── monitors/    feeds, YouTube channels and X accounts
 ├── search/      vectors and words, the Queue consumer, retrieval and backfill
 ├── store/       the database connection, and writing and finding Resources
@@ -155,8 +159,12 @@ Judging, writing and the follow-ups need no change.
 
 Core is one part of commonplot, not a product that runs alone. The database
 schema, its migrations and the app are not published, so running it means
-writing your own: the tables its SQL uses, and a Worker with a `DomainRpc`
-entrypoint that has `saveImportedResources(requestIds)`.
+writing your own: the tables its SQL uses. Core knows no users: your app keeps
+who asked for what, and names each request it makes.
+
+To hear when a request is done, give your app a Worker entrypoint with
+`requestsFulfilled(requestIds)` and bind it as `EVENTS`. Without one, take the
+binding out of `cloudflare.config.ts` and read `resource_requests` instead.
 
 You also need a Cloudflare account, PostgreSQL and Docker, which builds the
 container on deploy.

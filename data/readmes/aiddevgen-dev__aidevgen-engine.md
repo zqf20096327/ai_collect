@@ -15,10 +15,11 @@ of upstream llama.cpp), and — where it touches the math rather than just sched
 checked against the unflagged path for identical output before it ships. This repo is not
 affiliated with `ggml-org` or `ggml.ai`.
 
-**On an older build?** Run `--version` to check. The [usage guide](docs/usage.md) is written for
-the current release; features and defaults called out there as "v1.2.2" don't exist on v1.2.1 or
-earlier — see the [latest release](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest)
-to upgrade.
+**Use v1.2.3prod, the current release:** [download it here](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest).
+Every earlier release is superseded. v1.2.3prod is v1.2.3 with one fix: for the Kiwi and Durian models, v1.2.3 could
+download the small drafter file instead of the model. If you have an older version, please upgrade (`--version`
+shows which you have). The [usage guide](docs/usage.md) is written for v1.2.3prod; features and defaults called out
+there as "v1.2.2" don't exist on v1.2.1 or earlier.
 
 ## Highlights
 
@@ -26,6 +27,20 @@ These numbers are measured, not estimated, and are specific to the hardware list
 checked against the raw benchmark data behind it. **No numbers are published for any other
 hardware** — if your CPU or GPU isn't listed, treat these as directional,
 not a guarantee.
+
+### v1.2.3: faster on graphics cards
+
+Measured on one Windows PC (Ryzen 9 5900X, RTX 3060 12 GB, 64 GB RAM):
+
+| Setup | v1.2.2 | v1.2.3 | Processor cores used |
+|---|---|---|---|
+| NVIDIA card: launcher's settings plus the optional drafter file, Mango model | 66 tok/s | **84 tok/s** | 7 to 1 |
+| Vulkan on the same card, Mango model | 39 tok/s | **44 tok/s** | about the same |
+| Ternberry on the NVIDIA card, hand-set flags | 60 tok/s | **69 tok/s** | 7 to 1.5 |
+| Processor only | 26.5 tok/s | 26.8 tok/s | about the same |
+
+The [release notes](https://github.com/aiddevgen-dev/aidevgen-engine/releases/latest) list the
+fixes and the known limitations.
 
 ### v1.2.1: `--dld-profile` + `--mtp-override`, all 4 models, Ryzen 9 5900X / RTX 3060 12 GB
 
@@ -222,7 +237,8 @@ decoding). For most people, just using the launcher
   backend it picked (CUDA / Vulkan / CPU) and the CPU code path, so you can confirm it found your
   GPU. `--force cuda-cherry` and `--force vulkan-cherry` exist for testing a specific backend.
 
-Measured numbers, from one machine only (Ryzen 9 5900X, 64 GB RAM, RTX 3060 12 GB, Windows build):
+Earlier measurements with the Cherry model, from one machine only (Ryzen 9 5900X, 64 GB RAM,
+RTX 3060 12 GB, Windows build, before v1.2.3; the v1.2.3 numbers are under Highlights):
 
 - Cherry on the RTX 3060 (CUDA, max-speed profile): 59-68 tok/s
 - Cherry on the same RTX 3060 through Vulkan: about 40 tok/s
@@ -241,8 +257,8 @@ version:
   comes from them.
 - On CPU, set all ten `AIDEV_*` environment variables — the verified speed stack.
 - Pick the backend with `-dev none` (CPU), `-dev CUDA0` (NVIDIA), or `-dev Vulkan0` (AMD/Intel).
-- On GPU, add `-cmoe --moe-cache-mib N --moe-cache-cpu-share 0`, with `N` about 60% of your free
-  video memory.
+- On GPU, add `-cmoe --moe-cache-mib N --moe-cache-cpu-share 0`. On NVIDIA, `N` is your free video
+  memory in MiB minus 4000, and the usage guide's NVIDIA command also uses `-t 1`.
 - Keep `-ot per_layer_token_embd.weight=CPU -lm none --lazy-mode off -nr -np 1 -c 8192 --jinja`
   (plus `-ngl 99 -fa on -ub 1024` on GPU) exactly as shown — they're part of the measured setup.
 

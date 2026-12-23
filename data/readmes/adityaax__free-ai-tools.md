@@ -60,6 +60,16 @@ This repository aims to collect them all in one place.
 
 ---
 
+## 📝 Legend
+
+| Symbol | Meaning |
+|---------|--------|
+| 🟢 | Unlimited – No practical usage limits. |
+| 🔵 | Resetting Limits – Free usage resets periodically (messages, requests, or credits). |
+| 🔴 | Limited – Free trial, one-time credits, or major feature restrictions requiring an upgrade. |
+
+---
+
 ## 🧰 Free AI Tool Directory
 
 | S.No. | Capabilities | Tool | Website | Free Limit | Remarks |
@@ -142,16 +152,7 @@ This repository aims to collect them all in one place.
 | 76 | 🤖 🧩 🔓 🔍 📚 | Health Vietnam | https://healthvietnam.com/ | 🟢 Unlimited | Free, browser-private health encyclopedia (15 languages), 41 clinical/nutrition calculators, 5 Agent Skills & zero-auth Remote MCP (CC BY 4.0) |
 | 77 | 🧩 🛠️ | AutoCat | https://autocatsol.com/ | 🟢 Unlimited | AI-powered Solana analytics platform for token and wallet tracking |
 | 78 | 🔍 | SkipWaitlist | https://skipwaitlist.com/ | 🟢 Unlimited | SkipWaitlist is a community platform for sharing and claiming invite codes for exclusive AI tools and assistants |
-
----
-
-## 📝 Legend
-
-| Symbol | Meaning |
-|---------|--------|
-| 🟢 | Unlimited – No practical usage limits. |
-| 🔵 | Resetting Limits – Free usage resets periodically (messages, requests, or credits). |
-| 🔴 | Limited – Free trial, one-time credits, or major feature restrictions requiring an upgrade. |
+| 79 | 🤖 💻 🎨 | Seb AI | https://sebaioffical.lovable.app | 🔵 Resetting Limits | An AI‑powered platform that provides multiple proprietary models for chat, code, and image generation, along with a developer portal, API access, and related tools |
 
 ---
 

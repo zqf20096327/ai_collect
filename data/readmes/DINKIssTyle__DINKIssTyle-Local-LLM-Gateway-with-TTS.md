@@ -45,6 +45,16 @@ DKST LLM Chat Server는 강력한 지능형 기능을 결합한 차세대 로컬
 
 웹·메일·문서·일정 등 다단계 조회에는 [확정된 후속 판단 재사용](manual/WORKFLOW_REUSE.md)이 기본 적용됩니다. `DKST_HARNESSMM_READS=0`으로 끌 수 있습니다. 타이머 변경은 [타이머 실행 및 평가 안내](manual/HARNESSMM_TIMERS.md)에 따라 `DKST_HARNESSMM_TIMERS=1`로 별도 활성화합니다.
 
+### Apple Neural Engine으로 메모리 검색 가속
+
+Apple Silicon Mac에서 macOS 27 이상과 [uv](https://docs.astral.sh/uv/)가 있으면 **모델 관리자**에서 EmbeddingGemma 2 440M을 먼저 설치한 뒤 **740M ANE**를 설치할 수 있습니다. 게이트웨이가 전용 Python 3.13 환경과 [LiteRT-LM Core AI 모델](https://developers.google.com/edge/litert/next/litert_lm_npu#apple)을 준비합니다. 최초 컴파일에는 몇 분이 걸릴 수 있습니다. 별도 서버나 API 키는 필요하지 않습니다.
+
+* **자동**은 설치된 ANE를 우선하며 초기화에 실패하면 MediaPipe CPU를 사용합니다.
+* **Apple Neural Engine**은 740M으로 임베딩을 만듭니다. 기존 440M은 JEV 판단과 CPU 전환에 필요합니다.
+* **MediaPipe CPU**는 440M으로 임베딩을 만듭니다. 740M을 제거하면 활성 ANE 엔진은 CPU로 전환됩니다.
+
+두 엔진 모두 256차원으로 저장합니다. 실제 임베딩 모델이 바뀌면 기존 DB를 백업하고 메모리, 저장 대화, 웹 자료의 벡터를 다시 계산합니다. 재색인이 끝나기 전에 검색 대상이 바뀌면 이전 색인을 유지하므로 대화가 끝난 뒤 다시 시도하세요.
+
 ### 전제 조건
 *   [Go](https://go.dev/) 1.18 이상
 *   [Node.js](https://nodejs.org/) (npm)

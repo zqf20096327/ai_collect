@@ -108,7 +108,7 @@ How Lumiere compares to other interactive terminal code-review tools on features
 
 ### Performance
 
-Median of 5 runs on Linux (`aarch64`, 2 vCPU) using [`benches/tui/bench.py`](benches/tui/bench.py) (`lumiere 0.3.1`, `codiff 1.23.1` TUI, `revdiff 1.15.0`, `plannotator-tui 0.23.0`, `hunk 0.25.0`):
+Median of 5 runs on Linux (`aarch64`, 2 vCPU) using [`benches/tui/bench.py`](benches/tui/bench.py) (`lumiere 0.4.8`, `codiff 1.23.1` TUI, `revdiff 1.15.0`, `plannotator-tui 0.23.0`, `hunk 0.25.0`):
 
 <p align="center">
   <picture>
@@ -118,7 +118,7 @@ Median of 5 runs on Linux (`aarch64`, 2 vCPU) using [`benches/tui/bench.py`](ben
   </picture>
 </p>
 
-<sub>Lumiere also hits <strong>0.0% idle watch CPU</strong>, opens the 360k-line file in <strong>135.5 ms</strong> (193.9× faster than revdiff, skipped by hunk), and toggles full-file view in <strong>93.3 ms</strong> (patch-hunks only in codiff and plannotator-tui). See the full 21-metric breakdown (including <code>diffnav</code> and <code>lumen</code>) and reproduction steps in <a href="benches/tui/README.md#measured-results">benches/tui/README.md</a>.</sub>
+<sub>Lumiere also hits <strong>0.0% idle watch CPU</strong>, opens the 360k-line file in <strong>131.2 ms</strong> (200.3× faster than revdiff, skipped by hunk), and toggles full-file view in <strong>89.3 ms</strong> (patch-hunks only in codiff and plannotator-tui). See the full 21-metric breakdown (including <code>diffnav</code> and <code>lumen</code>) and reproduction steps in <a href="benches/tui/README.md#measured-results">benches/tui/README.md</a>.</sub>
 
 ---
 
@@ -200,13 +200,22 @@ Select lines with `v` or the mouse, or focus a hunk with `[` / `]`. With neither
 Agents and reviewers interact with stored threads and reviews via:
 
 ```bash
-lumiere thread list [--awaiting] [--all] [--json] [--repo PATH]
+lumiere thread list [--target TARGET | --all] [--awaiting] [--json] [--repo PATH]
 lumiere thread show <thread-id> [--json] [--repo PATH]
+lumiere thread new [REFERENCE | --pr N|URL [--origin REPO]] --file PATH [--line N[-M]] [--side new|old] (--body TEXT | --stdin) [--author NAME] [--json] [--repo PATH]
 lumiere thread reply <thread-id> (--body TEXT | --stdin) [--repo PATH] [--author NAME]
+lumiere thread resolve <thread-id>... [--json] [--repo PATH]
+lumiere thread reopen <thread-id>... [--json] [--repo PATH]
 
 lumiere review list [--json] [--repo PATH]
 lumiere review clear [--target TARGET | --all] [--repo PATH]
+
+lumiere skill setup [--agent AGENT]... [--project]
+lumiere skill remove [--agent AGENT]... [--project]
+lumiere skill show
 ```
+
+Run `lumiere skill setup` to install the built-in `lumiere` agent skill into detected coding agents (Claude Code, Codex, OpenCode, Pi, Antigravity, and Mistral Vibe) so agents can use `lumiere thread` and `lumiere review` commands without running `--help`.
 
 ### Multi-repository workspaces
 
@@ -220,7 +229,7 @@ lumiere diff origin/main...-
 - Opens the first repository (alphabetically) that has changes. Press `R` to switch repositories.
 - Each repository keeps its own threads, viewed markers, and scroll position.
 - Pressing `s` sends queued comments across every opened repository in one message.
-- Symlinks and plain folders are ignored. `--pr`, `--detect-pr`, and `--stacked` require a single repository.
+- Symlinks and plain folders are ignored. `--pr` / PR URLs match the corresponding repository in the workspace (pass a PR URL or `--origin <repo>` when multiple repositories are present); `--detect-pr` and standalone `--stacked` require a single repository.
 
 ### `pi` command (`/lumiere`)
 

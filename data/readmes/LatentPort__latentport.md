@@ -12,10 +12,24 @@ combine contexts, or branch and save state for later use.
   <img src="https://raw.githubusercontent.com/LatentPort/latentport/main/docs/assets/latentport-ascii.gif" alt="LatentPort: programmable model state" width="640">
 </p>
 
-[Website](https://latentport.com) | [Get started](#get-started) | [State operations](#state-operations) | [Supported transformations](#supported-transformations) | [vLLM](integrations/vllm/README.md) | [Cookbook](docs/cookbook.md) | [API](docs/api.md)
+[Website](https://latentport.com) | [Get started](#get-started) | [State operations](#state-operations) | [Supported transformations](#supported-transformations) | [vLLM](integrations/vllm/README.md) | [LPTune](docs/lptune/README.md) | [Cookbook](docs/cookbook.md) | [API](docs/api.md)
 
 ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 [![PyPI](https://img.shields.io/pypi/v/latentport)](https://pypi.org/project/latentport/)
+
+## LPTune for Qwen4
+
+**Native performance.** [LPTune-Qwen4-35b-Efficient](https://huggingface.co/latentport/LPTune-Qwen4-35b-Efficient)
+makes a learned edit to live internal state with zero changes to model weights.
+Across 100 matched coding evaluations with llama.cpp, LPTune used **37.0% fewer output tokens
+and 42.1% less time**. LPTune passed 64 cases and Native passed 63.
+
+```bash
+pip install lptune
+lptune serve qwen4
+```
+
+[Install for llama.cpp or vLLM](docs/lptune/README.md) · [Get the release](https://github.com/LatentPort/latentport/releases/tag/lptune-v1.1.0)
 
 ## Get started
 

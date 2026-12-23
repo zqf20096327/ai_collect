@@ -34,7 +34,7 @@ AskYourData is an AI chat that **reasons about your question, asks for what is m
 </div>
 
 > [!NOTE]
-> **v1.1.1 is released; the SDKs are in beta.** The app is usable end to end ([Project status](#project-status)). The three client SDKs first shipped on 2026-12-10 as `0.1.0b1` / `0.1.0-beta.1`; the registries list the latest beta. There is no prebuilt Docker image: clone the repository and Compose builds it. The documentation in [`docs/`](docs/README.md) is written in Spanish.
+> **v1.3.0 is released; the SDKs are in beta.** The app is usable end to end ([Project status](#project-status)). The three client SDKs first shipped on 2026-12-10 as `0.1.0b1` / `0.1.0-beta.1`; the registries list the latest beta. There is no prebuilt Docker image: clone the repository and Compose builds it. The documentation in [`docs/`](docs/README.md) is written in Spanish.
 
 ## Why it exists
 
@@ -69,10 +69,10 @@ curl -s http://localhost:8080/api/v1/health
 ```
 
 ```json
-{"status":"ok","version":"1.1.1"}
+{"status":"ok","version":"1.3.0"}
 ```
 
-Open <http://localhost:8080> and sign in with that email and password. On first use, as the administrator, you will see **"Load sample data?"**: pick **Ventas (demo)** (7 tables) or **Comercio omnicanal (demo)** (18 tables) and press load. It takes a few seconds, uses no internet (the fictional data is generated on your server) and creates the data source with its semantic model and roles. Prefer scripts or an unattended deploy? Run `POST /api/v1/demos/omnicanal` or set `ASKYOURDATA_DEMO=true|ventas|omnicanal` in `.env` (empty = no demo). To answer, it needs an AI provider: add one under **Providers** (Claude, ChatGPT, Gemini, Ollama...), then ask *"How much did I sell?"*; the agent asks for the period and you answer *"This month"*. The SDKs do not include the demo: it lives in the server image. More: [demo guide](docs/DEMO.md) (in Spanish).
+Open <http://localhost:8080> and sign in with that email and password. On first use, as the administrator, you will see **"Load sample data?"**: pick **Ventas (demo)** (7 tables) or **Comercio omnicanal (demo)** (26 tables) and press load. It takes a few seconds, uses no internet (the fictional data is generated on your server) and creates the data source with its semantic model and roles. Prefer scripts or an unattended deploy? Run `POST /api/v1/demos/omnicanal` or set `ASKYOURDATA_DEMO=true|ventas|omnicanal` in `.env` (empty = no demo). To answer, it needs an AI provider: add one under **Providers** (Claude, ChatGPT, Gemini, Ollama...), then ask *"How much did I sell?"*; the agent asks for the period and you answer *"This month"*. The SDKs do not include the demo: it lives in the server image. More: [demo guide](docs/DEMO.md) (in Spanish).
 
 ![AskYourData answering "How much did I sell?" on the demo, in the Spanish interface](docs/assets/demo.gif)
 
@@ -121,7 +121,7 @@ The demo data and the model's wording are Spanish, so the answer is too. The exa
 | 🛡️ | **Safe SQL** with [sqlguardllm](https://github.com/jmmana/sqlguardllm): one read-only statement, allowlisted tables and columns, denied functions, row limit | [`backend/app/engine/guard.py`](backend/app/engine/guard.py), [security](docs/SEGURIDAD.md) | stable |
 | 🔑 | **Roles and row filters** injected as derived tables, with attributes of the signed-in user | [`backend/app/engine/rls.py`](backend/app/engine/rls.py), [ADR 0004](docs/adr/0004-filtro-por-rol-como-tabla-derivada.md) | stable |
 | 🗂️ | **Semantic model studio**: import DDL, an Excel/CSV dictionary or the live schema; describe your business; AI suggestions you approve | [`backend/app/semantic`](backend/app/semantic), [semantic model](docs/MODELO_SEMANTICO.md) | stable |
-| 📌 | **Saved questions and dashboards**: repeat a question, or see up to 12 together, on today's data without using AI | [API](docs/API.md#preguntas-guardadas), [`frontend/src/features/dashboards`](frontend/src/features/dashboards) | new in 1.1.0 |
+| 📌 | **Saved questions and dashboards**: repeat a question, or see up to 12 together, on today's data without using AI; dashboards can be shared, and each person sees only what their role allows | [API](docs/API.md#preguntas-guardadas), [`frontend/src/features/dashboards`](frontend/src/features/dashboards) | new in 1.1.0 |
 | 📐 | **Metric catalog and summary tables**: define "net sales" once; the engine uses a summary table when it answers equally well | [`backend/app/engine/catalog.py`](backend/app/engine/catalog.py), [`summary.py`](backend/app/engine/summary.py) | stable |
 | 📅 | **Dates that do not fail**: "this month", "last quarter", "March 2025", "Q1", in Spanish and English, with your time zone and fiscal year | [`backend/app/engine/periods.py`](backend/app/engine/periods.py) | stable |
 | 🔌 | **AI provider hub** with per-task routing and automatic fallback | [`backend/app/llm`](backend/app/llm), [providers](docs/PROVEEDORES_IA.md) | stable |
@@ -134,7 +134,7 @@ The demo data and the model's wording are Spanish, so the answer is too. The exa
 | 📝 | **Rich answers**: a written analysis with facts checked against the data (off by default, `datasource.analysis`), a downloadable table (CSV, XLSX) and a SQL viewer | [ADR 0010](docs/adr/0010-analisis-del-resultado.md), [`backend/app/agent/analysis.py`](backend/app/agent/analysis.py) | experimental (analysis switch off by default) |
 | 👁️ | **Who can see the SQL** is decided per role and enforced in the backend | [ADR 0012](docs/adr/0012-quien-puede-ver-el-sql.md) | stable |
 | 🧰 | **Client SDKs** for Python, TypeScript and .NET: chat, typed SSE streaming, embed session tokens | [`sdks/`](sdks/README.md) | experimental (beta) |
-| 🗺️ | **Model diagrams, notes and comments** on the semantic model | [ADR 0009](docs/adr/0009-diagramas-notas-y-comentarios.md), [API](docs/API.md#diagramas-del-modelo) | experimental (API merged, interface in progress) |
+| 🗺️ | **Model diagrams, notes and comments**: the AI reads the notes on every question; comments are between people | [ADR 0009](docs/adr/0009-diagramas-notas-y-comentarios.md), [API](docs/API.md#diagramas-del-modelo) | new in 1.2.0 |
 
 *Stable* means shipped in [v1.0.0](https://github.com/jmmana/AskYourData/releases/tag/v1.0.0) and covered by tests in CI. *Experimental* means beta or still being built; expect changes.
 
@@ -251,7 +251,7 @@ AskYourData does not have to be another tab: it can live inside your product.
 
 | Mode | Who calls | Credential |
 |---|---|---|
-| **Full app** | People, from the AskYourData interface | User and password |
+| **Full app** | People, from the AskYourData interface | User and password, or [Google, Microsoft or another OpenID Connect provider](docs/DESPLIEGUE.md#entrar-con-google-o-microsoft) |
 | **Headless API** | Your backend: asks and receives SQL, result and answer | A **server API key** (`ayd_...`) with scopes, data sources and roles |
 | **Embedded chat** | Your frontend, with your colors and your users | A 15-minute **session token** that your backend issues; the API key never reaches the browser |
 
@@ -337,7 +337,7 @@ The Python package needs `"httpx<1"` for now: pip's `--pre` also accepts `httpx 
 
 ## Project status
 
-AskYourData is in **active development**. [v1.1.1](https://github.com/jmmana/AskYourData/releases/tag/v1.1.1) is released, and the main flow works end to end: sign in, load a sample dataset of your choice (Ventas or the 18-table omnichannel one), connect an AI provider (local Ollama included), chat with a streamed answer, a semantic model with roles, audit and metrics. Each task is an issue with a goal, verifiable acceptance criteria, files and size.
+AskYourData is in **active development**. [v1.3.0](https://github.com/jmmana/AskYourData/releases/tag/v1.3.0) is released, and the main flow works end to end: sign in, load a sample dataset of your choice (Ventas or the 26-table omnichannel one), connect an AI provider (local Ollama included), chat with a streamed answer, a semantic model with roles, audit and metrics. Each task is an issue with a goal, verifiable acceptance criteria, files and size.
 
 | Milestone | Delivers | State |
 |---|---|---|
@@ -347,7 +347,7 @@ AskYourData is in **active development**. [v1.1.1](https://github.com/jmmana/Ask
 | [**M3 · Enterprise ready**](https://github.com/jmmana/AskYourData/milestone/4) | Login and roles, audit, privacy levels, API keys, embeddable chat, SDKs | closed |
 | [**M4 · Measurable quality**](https://github.com/jmmana/AskYourData/milestone/5) | Evaluation set, observability, multi-engine tests, v1.0 | closed (v1.0.0) |
 
-**What is next:** the model diagrams interface, raising accuracy further ([#325](https://github.com/jmmana/AskYourData/issues/325)) and the interface migration to WarUI ([#234](https://github.com/jmmana/AskYourData/issues/234)). The product was renamed to AskYourData on 2026-12-09; the migration notes are in the [CHANGELOG](CHANGELOG.md). Detailed plan: [docs/ROADMAP.md](docs/ROADMAP.md) and the [project board](https://github.com/users/jmmana/projects/2).
+**What is next:** the interface migration to WarUI ([#234](https://github.com/jmmana/AskYourData/issues/234)). The product was renamed to AskYourData on 2026-12-09; the migration notes are in the [CHANGELOG](CHANGELOG.md). Detailed plan: [docs/ROADMAP.md](docs/ROADMAP.md) and the [project board](https://github.com/users/jmmana/projects/2).
 
 ### Tests
 

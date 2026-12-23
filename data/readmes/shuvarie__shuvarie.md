@@ -29,7 +29,7 @@
 - **Rule by the code of chivalry** — every tool call passes the permission wards: allowed, denied, or brought before your seat.
 - **Swear oaths (scenes)** — each scene bundles a system prelude, hooks, and a tool roster in KDL; `Ctrl+Alt+←`/`Ctrl+Alt+→` cycle them, `/scene` picks one. Built-in oaths: **Advisor** (read-only advice and planning), **Reviewer** (read-only review), and **Orchestrator** (delegates subtasks to subagents, then verifies and integrates).
 - **Gather a party** — one `subagent` tool: the main agent writes the brief, spawns as many subagents as the task needs (several in one reply ride out together), and each is a single block on the chat whose own conversation opens in a right-hand drawer (`Ctrl+O`, Enter, or a click; `Esc` closes it).
-- **Ride several quests at once (tabs)** — each tab is its own knight in its own keep: `/newtab [path]`, `/closetab`, `Alt+←`/`Alt+→`, `Alt+1…9`.
+- **Ride several quests at once (tabs)** — each tab is its own knight in its own keep: `/newtab [path]`, `/closetab`, `Alt+←`/`Alt+→`, `Ctrl+1…9`.
 - **Walk the threads of fate** — `/tree` walks, forks, and prunes the turn tree; `/undo` and `/replay` ride the roads not taken. No file is ever reverted.
 - **Employ scribes of Candlekeep** — the elder scrolls are condensed into a summary while the recent past stays verbatim.
 - **Fill the spellbook (skills)** — `SKILL.md` scrolls in `.agents/skills` are found, validated, shelved in the sidebar, and cast with `/skill:<name>`.
@@ -125,12 +125,47 @@ The whole hall can be sworn at once: `/scan-providers` reads every variable the 
 
 - `!command` — speak to your local spirits; no word of it reaches the patron
 - `/scene [name]` — swear another oath; `Ctrl+Alt+←`/`Ctrl+Alt+→` walk the configured scenes without the list
+- `/settings` — edit the global and local config layers in one overlay; stage changes and press `Ctrl+S` to save (a field set back to its default is removed from the file)
 - `/scan-providers` — read the air for API keys (`$OPENAI_API_KEY` and its kin) and offer every provider whose key is already there
 - `/tree` — gaze upon the threads of fate; walk them, fork them, strike them from the tale
 - `/undo`, `/replay` — turn back the wheel and ride the road again
 - `/export [path]` — have this quest's chronicle scribed to JSON
 - `/reload` — re-read the scrolls and spellbooks without leaving the saddle
 - `/skill:<name> [args]` — cast a learned spell
-- `/newtab [path]`, `/closetab` — summon another knight in another keep, or send one home; `Alt+←`/`Alt+→` and `Alt+1…9` ride between them
+- `/newtab [path]`, `/closetab` — summon another knight in another keep, or send one home; `Alt+←`/`Alt+→` and `Ctrl+1…9` ride between them
+
+### Key bindings
+
+> *Teach the knight your own signs:*
+
+Main-screen shortcuts live under a top-level `keys { … }` section in `shuvarie.kdl`
+or the global `config.kdl`. List one or more chord strings per action to replace
+its defaults, or name an action with no chords to unbind it:
+
+```kdl
+keys {
+    command-menu "Ctrl+K"
+    history-search "Ctrl+R" "F3"
+    cycle-variant          // unbound
+    scene-prev "Alt+,"     // scenes: also `scene-next`
+    tab-prev "Alt+H"       // tabs: also `tab-next`, `tab-1` … `tab-9`
+    attach-clipboard "Ctrl+V"
+}
+```
+
+Chords use `Ctrl`, `Alt`, `Shift`, and `Super` (also `Cmd`/`Command`) joined
+with `+`, plus `Esc`, `Enter`, `Tab`, `Backspace`, `Del`, `Ins`, `Home`, `End`,
+`PgUp`, `PgDn`, arrows (`Left` or `←`), `Space`, single characters, and `F1`–`F35`.
+Actions left out keep their defaults:
+
+`quit`, `copy`, `clear-input`, `cut`, `command-menu`, `history-search`,
+`cycle-variant`, `scene-prev`, `scene-next`, `tab-prev`, `tab-next`,
+`tab-1` … `tab-9`, `attach-clipboard`, `toggle-drawer`, `sidebar-toggle`,
+`recall-steered`, `recall-steered-stack`.
+
+`copy`, `clear-input`, and `quit` may share a chord because they act
+contextually (selection, draft, empty composer). Footer hints reflect the
+configured chords. Overlay-local keys and text-editing/navigation chords are
+not remapped by this section.
 
 > The wards are set, the pact is sworn, the dice are cast. Ride forth, True Soul — the dungeon awaits. ⚔️

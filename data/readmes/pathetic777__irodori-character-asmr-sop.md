@@ -28,10 +28,12 @@ Instead of feeding raw prompts and hoping the voice won't drift, clamp, truncate
 Give your AI agent [`SKILL.md`](./SKILL.md) directly, or drop this folder into your agent's skills directory (for example `.agents/skills/irodori-character-asmr-sop/` or `~/.claude/skills/irodori-character-asmr-sop/`):
 
 - Ask your agent: *"Follow `SKILL.md` to research character X, curate references, run Plan B / script QA, and synthesize a 3D binaural ASMR using Irodori-TTS."*
+- To package any finished audio file with uncropped cover artwork and pure-language burned-in subtitles, ask your agent: *"Follow `SUBTITLE_VIDEO_SKILL.md` to export SRT/LRC, embed the uncropped cover into MP3, render the translucent-pill subtitled MP4, and cut a <10 MB Discord preview clip."*
 
 ---
 
 ## Repository Contents
 
 - [`SKILL.md`](./SKILL.md) — Complete 7-stage Agent Skill SOP (YAML frontmatter + 45 official emoji whitelist + practical Irodori-TTS & *kuchikomori* engineering guide).
+- [`SUBTITLE_VIDEO_SKILL.md`](./SUBTITLE_VIDEO_SKILL.md) — Companion English Agent Skill for adding uncropped cover artwork, pixel-width-wrapped pure-language SRT/LRC, Taiwanese-ASMR-style translucent dark-glass burned-in MP4 (Pillow + FFmpeg `rawvideo` pipe), and `< 10 MB` Discord preview clips.
 - [`README.md`](./README.md) — Project overview and quick start guide.

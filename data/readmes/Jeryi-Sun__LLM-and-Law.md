@@ -75,6 +75,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- BASH@GermEval Shared Task 2026: Transformer Ensembles for German Harmful Content Detection in Social Media [paper](https://arxiv.org/abs/2612.36733) — Includes a GermEval subtask classifying German social-media posts using defamation labels defined by Sections 185–187 StGB. The GBERT-Large plus Qwen2.5-7B submission scored 0.76 macro F1 on this subtask; it is not a legal determination.
+
 - The Law in Force, Not Yet Online: A Staged Evaluation of German Legislative Consolidation [paper](https://arxiv.org/abs/2612.35459) — Evaluates a staged LLM pipeline for applying 1,862 amendments across four German statutes. It matched the later consolidated text exactly for 56.4% of units versus 37.2% for direct editing with the same model; unresolved and substantive errors preclude replacing authoritative sources.
 
 - ViMELD: Vietnamese Multi-view Enhanced Legal Decoupling Framework for Legal Document Retrieval [paper](https://arxiv.org/abs/2612.32971) — Combines lexical, dense and citation-graph retrieval with an independently weighted Qwen3-8B scorer for Vietnamese statutory retrieval. Reports 0.8996 macro F2 on ALQAC 2025; the result concerns retrieval, not legal answer accuracy.
@@ -375,6 +377,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Reasoning Models
 
+- Formalizing the Babylonian Talmud: Two-Layer Kernel Verification and Multi-Pass Consensus Across an Entire Legal Corpus [paper](https://arxiv.org/abs/2612.35870) — Combines language-model-assisted provenance checks with Lean 4 to formalize a historical legal corpus. Covers 37 tractates structurally and reports over 3,000 consensus theorems in 14 closed semantic kernels; kernel success is not exhaustive validation of legal interpretation.
+
 - Criterion-Activated Preference Synthesis: Attribution-Preserving Preference Data from Explicit Standards [paper](https://arxiv.org/abs/2611.18663) — Synthesizes and filters preference pairs from explicit criteria, including Chinese statutes, for DPO. Included for statute-grounded legal training; correlated model judges and single-seed experiments limit attribution and generalization claims.
 
 - Towards Better Legal Reasoning LLMs: Signal Balancing and Reward Scheduling [paper](https://arxiv.org/abs/2611.15346) — JurisCoT-SFT balances reasoning and answer learning signals through length-normalized objectives; LABPO retires auxiliary rewards and rolls back checkpoints using development objectives. Tests cover selected ChJGBench, LawBench and LegalBench tasks, not every task in those suites.
@@ -563,10 +567,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - CiteGuard-RAG: A Validation-Centered AI System for Evidence-Grounded Question Answering [paper](https://papers.cool/arxiv/2609.15830)
 - Building Legal Reward Models for Grounding and Abstention [paper](https://papers.cool/arxiv/2609.14739)
 - Algorithm Validation as a Policy Audit: Evidence from Race-blind Charging [paper](https://papers.cool/arxiv/2609.13174)
-- Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models [paper](https://papers.cool/arxiv/2609.13005)
-- BodyCam-VQA: Enhanced Body-Worn Camera Video Captioning via Multimodal Reasoning and Probe Question Generation [paper](https://papers.cool/arxiv/2609.10815)
-- GANDR: Claim Auditing for Verifiable Legal Answer Generation [paper](https://papers.cool/arxiv/2609.10293)
-- When Does Defendant Statement Matter? A Study of Bias and Persuasion in LLM-Simulated Jurors [paper](https://papers.cool/arxiv/2609.09887)
-- MUCnoHARM@GermEval Shared Task 2026: Retrieval-based In-Context Learning for Defamatory Offences, and Where It Falls Short [paper](https://papers.cool/arxiv/2609.09791)
-- Reading a Legal Question Word by Word: Embedding Trajectories of 2,144 Vietnamese Legal Headlines [paper](https://papers.cool/arxiv/2609.08372)
-- FramingQA: Does the Question Shape the Answer? Measuring the Compositional Framing Effect [paper
+- Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models [paper](https://papers.cool/arxiv

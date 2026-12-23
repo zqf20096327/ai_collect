@@ -460,3 +460,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 <p align="center">
   <sub>Built for developers who want freedom to use any model with Claude Code.</sub>
 </p>
+
+---
+
+Maintained by [Vibhek Soni](https://vibheksoni.com/) ([@vibheksoni](https://github.com/vibheksoni)). Backend systems, AI infrastructure and security research.

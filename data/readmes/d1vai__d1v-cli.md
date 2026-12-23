@@ -81,9 +81,12 @@ laptop, and for resuming long sessions. Measured on one machine (Apple M4, 24 GB
 estimated as bytes / 4. CodeBuddy is the CLI that WorkBuddy is built on.
 \* pi's figure is from an earlier, quieter run the same day; the recorded run gave 2.6 s.
 
+With a real model the gap is much smaller. As an estimate (not measured), with a model that takes 3 s,
+an answer arrives after about 3.0 s with d1vd, 3.25 s with Claude Code and 3.7 s with Codex.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/bench/agents-dark.svg">
-  <img alt="Time to answer one question, peak memory, fixed request size and long-session resume for d1vd, Claude Code, Codex, pi, OpenCode and CodeBuddy" src="docs/bench/agents-light.svg" width="100%">
+  <img alt="Agent overhead per question (model time excluded), peak memory, fixed request size and long-session resume for d1vd, Claude Code, Codex, pi, OpenCode and CodeBuddy" src="docs/bench/agents-light.svg" width="100%">
 </picture>
 
 - **Idle:** 4.0 MB of memory and 0.00% CPU over 120 s. Ten sessions with 20 background
@@ -101,9 +104,9 @@ Method, scripts and raw numbers: [bench/RESULTS.md](bench/RESULTS.md). Task comp
 ## Start in three steps
 
 1. **Install the app.** Download D1V for
-   [Apple silicon](https://github.com/d1vai/d1vai_app/releases/download/v2.0.4/D1V-AppleSilicon.dmg),
-   [Intel Macs](https://github.com/d1vai/d1vai_app/releases/download/v2.0.4/D1V-Intel.dmg) or
-   [Windows](https://github.com/d1vai/d1vai_app/releases/tag/windows-v2.0.1) (unsigned preview).
+   [Apple silicon](https://github.com/d1vai/d1v-app/releases/download/v2.0.4/D1V-AppleSilicon.dmg),
+   [Intel Macs](https://github.com/d1vai/d1v-app/releases/download/v2.0.4/D1V-Intel.dmg) or
+   [Windows](https://github.com/d1vai/d1v-app/releases/tag/windows-v2.0.1) (unsigned preview).
 2. **Choose a model.** Pick "Use Local Workbench Without an Account", then add a provider
    in Settings > Model Providers: your own API key, or a local server.
 3. **Start a session.** Choose a folder and send the first message. You can close the app

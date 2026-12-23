@@ -24,7 +24,7 @@ platforms: [
     .iOS(.v17),
 ],
 dependencies: [
-    .package(url: "https://github.com/openclaw/Tachikoma.git", from: "0.7.1"),
+    .package(url: "https://github.com/openclaw/Tachikoma.git", from: "0.7.2"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -114,6 +114,14 @@ Common hosted providers read these environment variables:
 | Kimi | `MOONSHOT_API_KEY` or `KIMI_API_KEY` |
 
 Use `TKAuthManager` when credentials should come from Tachikoma's stored profile instead. Hosts can change that profile root with `TachikomaConfiguration.profileDirectoryName`.
+
+## Command-line tools
+
+Build with `swift build` and run `swift run ai-cli --help`, `swift run gpt5cli --help` or `swift run tachikoma config --help`. All three tools report the package version with `--version`. Help works on every configuration subcommand before any validation, login or profile write.
+
+Omit `--model` for the default. The [AI CLI](Examples/AI-CLI/README.md) also accepts `-m`. Both tools require a nonblank model and a valid API mode when supplied. The GPT-5 example accepts `gpt-5`, `gpt-5-mini` and `gpt-5-nano` or their `gpt5` aliases.
+
+`tachikoma config status` (alias `show`) checks all providers and takes no provider argument. A supplied `--timeout` must be one finite, positive number of seconds. `config add` requires a provider and a nonblank secret. Valid inputs are stored even when online validation fails. `config login` supports `--no-browser`.
 
 ## Modules
 

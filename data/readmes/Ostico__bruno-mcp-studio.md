@@ -61,15 +61,16 @@ The files are Bruno's, and what this server implements is meant to behave as it 
 
 ### Known limits
 
-- **Auth:** AWS Signature v4, NTLM and WSSE are not applied. The run warns and sends the HTTP request without the credential; a gRPC or WebSocket request is refused.
-- **Script API:** the calls listed under [Scripts](#scripts) are the ones available. Others, such as `require()` or `bru.sendRequest`, are not.
+- **Auth:** NTLM and WSSE are not applied. The run warns and sends the HTTP request without the credential; a gRPC or WebSocket request is refused. AWS Signature v4 is for HTTP requests, and takes its keys from the file or from variables: `profileName` is not read, because it would use the AWS keys of the machine that runs the collection.
+- **Script API:** the calls listed under [Scripts](#scripts) are the ones available. Others, such as `bru.sendRequest`, are not, and `require()` offers `crypto-js` and `tv4` only.
 - **Workspace global environments** are not read.
 - **The shell's environment** is not exposed as `{{process.env.NAME}}`. Only the collection's `.env` file is.
 
 ### Deliberate differences
 
 - `bru.setVar` wins over a data row. In Bruno the row wins.
-- A value captured from a response is inserted as text and never expanded again.
+- A value captured from a response is inserted as text and never expanded again. The same goes for everything a script writes.
+- `bru.setEnvVar` and `bru.setCollectionVar` last for the run and never change a file. In a group of its own, a script's writes stay in that group.
 - A generator such as `{{$guid}}` inside a list of a JSON data row is run. Bruno sends the literal text.
 
 ## The contract
@@ -125,7 +126,7 @@ On the fork parent specifically, since this project owes it its existence: [maca
 - **Variable chaining** — `bru.setVar()`/`bru.getVar()` across requests, and `captureVariables` to read the values back out
 - **Async scripts** — top-level `await`, `bru.sleep(ms)`, `setTimeout`/`setInterval` inside the sandbox
 - **Inline scripts** — attach pre-request, post-response and test scripts directly when creating or modifying a request
-- **Auth applied for you** — bearer, basic, api-key, digest, OAuth 2.0 (client credentials and password grants), or `inherit` from the collection or folder
+- **Auth applied for you** — bearer, basic, api-key, digest, AWS Signature v4, OAuth 2.0 (client credentials and password grants), or `inherit` from the collection or folder
 - **Honest results** — per-group summaries, captured response bodies, per-request warnings, parse failures and missing requests all reported; a crashed group cannot make a run read green
 
 **Safety**
@@ -373,9 +374,9 @@ Notable options:
 
 - `body.type` — `json`, `text`, `xml`, `sparql`, `graphql`, `form-urlencoded`, `form-data`, `file`, `binary`, `none`
 - `body.type: "form-data"` — multipart uploads, per-part `contentType`, multi-file fields
-- `auth.type` — `bearer`, `basic`, `api-key`, `digest`, `oauth2`, `inherit`, `none`
+- `auth.type` — `bearer`, `basic`, `api-key`, `digest`, `oauth2`, `awsv4`, `inherit`, `none`
 - `scripts` — inline `pre-request`, `post-response`, `tests` (no separate `add_test_script` call needed)
-- `settings.timeout` — script and request timeout in ms
+- `settings.timeout` — script and request timeout in ms; a script gets 300000 (5 minutes) at most
 
 `name` and `filename` are independent, as they are in Bruno itself: `name` changes the request's name inside the file and `filename` moves the file, so pass both to keep them in step. A `filename` is a basename in the request's own folder, its extension is optional and must match the collection's format if given, and a name already taken by another file is refused. The path it moved to comes back in the response — use it as `filePath` from then on.
 
@@ -424,7 +425,8 @@ By default nothing stops a run early. A request that fails, a file that will not
 
 ### Stopping at the first failure
 
-`bail: true` stops the run at the first request that fails or whose tests fail. Twenty-three
+`bail: true` stops the run at the first request that fails or whose tests fail, or at the first
+group that cannot run. Twenty-three
 requests behind a login that stopped working is twenty-three failures for one cause, and the
 cause is the least visible of them.
 
@@ -453,8 +455,9 @@ run itself gains a `bail` object:
 }
 ```
 
-`reason` is either `request failure` (nothing came back) or `test failure` (it came back and a
-check failed). Later groups are skipped whole.
+`reason` is `request failure` (nothing came back), `test failure` (it came back and a check
+failed) or `group failure` (the group could not run, for example because its environment did not
+load; `at` is then the group). Later groups are skipped whole.
 
 Nothing cancels a request already in flight. With `parallel`, or with a group of its own that
 runs concurrently, the requests that had already started still finish and are reported
@@ -556,7 +559,7 @@ Scripts run in a V8 context inside a forked process (see [Security](#security)).
 | API | Notes |
 |---|---|
 | `test(name, fn)` | Wraps assertions. **Required for one to be reported** |
-| `expect(v)` | Chai-style: `.to.equal`, `.include`/`.contain`, `.match`, `.have.property`/`.lengthOf`/`.keys`, `.be.above`/`.below`/`.least`/`.most`/`.oneOf`, `.throw`, and `.to.not.*` for any of them |
+| `expect(v)` | Chai-style: `.to.equal`, `.to.deep.equal`/`.eql`, `.include`/`.contain`, `.deep.include`, `.match`, `.have.property`/`.lengthOf`, `.be.above`/`.below`/`.least`/`.most`/`.oneOf`, and `.to.not.*` for any of them |
 | `res.getStatus()` `res.getStatusText()` | |
 | `res.getHeader(name)` `res.getHeaders()` | Header lookup is case-insensitive |
 | `res.getSetCookies()` | Cookies the response set |
@@ -574,15 +577,36 @@ Scripts run in a V8 context inside a forked process (see [Security](#security)).
 | `bru.setVar(name, v)` `bru.getVar(name)` | Pass values to later requests as `{{name}}`. `getVar` reads every layer, the strongest first |
 | `bru.hasVar(name)` `bru.getAllVars()` | What scripts have set so far in the group, not what files declare |
 | `bru.deleteVar(name)` `bru.deleteAllVars()` | Drop what scripts have set. An authored variable of the same name is visible again |
-| `bru.getEnvVar(name)` `bru.hasEnvVar(name)` `bru.getAllEnvVars()` | The environment alone, whatever a script has set |
+| `bru.getEnvVar(name)` `bru.hasEnvVar(name)` `bru.getAllEnvVars()` | The environment alone, whatever `bru.setVar` has set |
+| `bru.setEnvVar(name, v)` `bru.deleteEnvVar(name)` `bru.deleteAllEnvVars()` | Change the environment for the rest of the group. The file stays as it is |
 | `bru.getCollectionVar(name)` `bru.hasCollectionVar(name)` `bru.getAllCollectionVars()` | The collection's own variables alone |
+| `bru.setCollectionVar(name, v)` `bru.deleteCollectionVar(name)` `bru.deleteAllCollectionVars()` | The same for the collection's variables |
 | `bru.getFolderVar(name)` `bru.getRequestVar(name)` | The folder's, or the request's, alone |
 | `bru.getProcessEnv(name)` | The collection's `.env` file. The environment of the server process is not readable |
 | `bru.getEnvName()` `bru.getCollectionName()` `bru.cwd()` | Where the script runs. `cwd` is the collection's folder |
+| `bru.interpolate(v)` | Fills the `{{placeholders}}` in a string or an object, generators such as `{{$guid}}` and paths such as `{{user.tags[0]}}` included |
+| `bru.setNextRequest(name)` | Where the group goes after this request. See [Steering the run](#steering-the-run) |
+| `bru.runner.skipRequest()` `bru.runner.stopExecution()` | Do not send this request, or end the group after it |
+| `bru.runner.iterationIndex` `bru.runner.totalIterations` `bru.runner.iterationData` | The place among the `data` rows, from 0, and the row itself: `.get(name)`, `.get()`, `.has(name)`, `.stringify()` |
+| `bru.getTestResults()` | After the response: `{ summary, results }` of the `test()` calls so far |
 | `bru.sleep(ms)` | Also `setTimeout`/`setInterval` and their `clear*` |
 | `atob(s)` `btoa(s)` | base64. Enough to read a JWT payload without a second request |
+| `require("crypto-js")` | Hashes, HMAC signatures and AES. See the example below |
+| `require("tv4")` | Checks a value against a JSON Schema, draft 4: `tv4.validate(res.getBody(), schema)`, then `tv4.error` |
 
-Environment, collection, folder and request variables are read-only: a script changes run-time variables, never a file. A value built from another, such as `https://{{host}}`, is worked out before the script starts: after `bru.setVar("host", …)` the request gets the new value, while `bru.getVar` in the same script still returns the old one.
+`require` knows these two libraries and nothing else: no Node module, no file of the collection and no other package. Signing a request, for an API that wants an HMAC of its body:
+
+```js
+// pre-request
+const CryptoJS = require("crypto-js");
+const body = bru.interpolate(req.getBody({ raw: true }));
+req.setBody(body);
+req.setHeader("X-Signature", CryptoJS.HmacSHA256(body, bru.getVar("webhookSecret")).toString());
+```
+
+`setBody` with the same text matters: after a script that sets a variable the request is built again, and a `{{$guid}}` in it would get a new value the signature does not cover. In Bruno `req.getBody()` gives an object for a JSON body, so ask for `raw`, which works in both.
+
+No script changes a file. Variables written by `setEnvVar` and `setCollectionVar` keep their layer, so a folder, request or data row variable of the same name still wins over them, and `bru.setVar` wins over all. Folder and request variables are read-only. A value built from another, such as `https://{{host}}`, is worked out before the script starts: after `bru.setVar("host", …)` the request gets the new value, while `bru.getVar` in the same script still returns the old one.
 
 **Every script** also reads the request through `req`. In a pre-request script the setters change what is sent; after the response `req` is the request that went out, and a setter changes only what that script sees.
 
@@ -595,9 +619,29 @@ Environment, collection, folder and request variables are read-only: a script ch
 | `req.setUrl(url)` `req.setMethod(method)` `req.setBody(body)` | A `GET` or `HEAD` request that still has a body fails, because the HTTP client refuses it |
 | `req.setHeader(name, v)` `req.setHeaders(headers)` | `setHeaders` replaces the whole set |
 | `req.deleteHeader(name)` `req.deleteHeaders(names)` | In any case. A header the HTTP client adds itself, such as `User-Agent`, is still sent |
-| `req.setTimeout(ms)` `req.setMaxRedirects(n)` | A `timeout` or `maxRedirects` in the request's settings wins, with a warning. `timeout: 0` does not count |
+| `req.setTimeout(ms)` `req.setMaxRedirects(n)` | A `timeout` or `maxRedirects` in the request's settings wins, with a warning. `timeout: 0` does not count. 50 redirects at most |
 
 On a gRPC request `req.setTimeout` is the call's deadline. `setMethod`, `setMaxRedirects` and, on a WebSocket request, `setTimeout` have nothing to act on there, and the result's `warnings` say so. On both, a generator such as `{{$guid}}` written in the URL or in a header runs again for `req`, so it does not show the value that was sent; set it with `bru.setVar` first if a test needs it.
+
+### Steering the run
+
+`bru.setNextRequest("Name")` sends the group to the request with that name once this one is finished, forwards or backwards. The last script to call it decides, and `null` ends the group. Polling is the usual reason:
+
+```js
+// after-response
+if (res.getBody().state !== "ready") {
+  await bru.sleep(500);
+  bru.setNextRequest("Check job");
+}
+```
+
+- A name the group does not have gives a warning on that result, and the run goes on with the next request.
+- More than 10,000 jumps count as an endless loop. The group stops with an `error`, which counts as one failure.
+- A request the run never reached is listed after the others with `skipped: true` and `skipReason: "script"`. It counts in `summary.skipped`, neither as passed nor as failed.
+- `bru.runner.skipRequest()` works in a pre-request script only. An OAuth2 token is fetched before that script runs, so its provider is still called.
+- `bru.runner.stopExecution()` ends its own group, or its own `data` row; the others run.
+- With `bail`, a failure stops the run whatever the scripts asked.
+- The requests of a `parallel` group have no order, so there `setNextRequest` only gives a warning, and `stopExecution` holds back the requests that have not started.
 
 ### Two things that catch people out
 
@@ -649,7 +693,7 @@ variables:
 
 The tools take variables as a flat object (`{"baseUrl": "..."}`) and write that array for you.
 
-`{{name}}` is substituted into urls, headers, bodies and auth. Disabled variables are skipped; unresolved ones are left as written and named in the run's warnings.
+`{{name}}` is substituted into urls, headers, bodies and auth. Disabled variables are skipped; unresolved ones are left as written and named in the run's warnings. An environment that does not exist, whose file cannot be read or parsed, or that has an entry without a `name`, fails its group before any request is sent.
 
 Precedence, lowest first: collection variables → environment file → run `variables` → folder variables, the nearest folder winning → a request's own `vars` → `data` / `dataFile` row → `bru.setVar` during the run. A folder variable therefore beats a run variable of the same name, as it does with Bruno's `--env-var`. The order is Bruno's except for the last pair: there a data row beats `bru.setVar`.
 
@@ -705,7 +749,7 @@ A collection may hold gRPC and WebSocket requests alongside HTTP ones. This serv
 
 **`run_collection` runs both.** A gRPC request performs one unary call against the service its `.proto` declares; a WebSocket request opens the socket, sends the frames the file stores and records what comes back until a bound is reached. Each reports its own detail: a gRPC result carries the gRPC status code, the details string and redacted trailing metadata, and a WebSocket result carries the transcript, the `stop_reason` that ended it and whether it was truncated. The gRPC code lives in its own field and is never mapped onto the result's `status`, because gRPC's OK is `0` and `0` is this API's refusal sentinel — a successful call and a security refusal would otherwise be indistinguishable in the field read first.
 
-A WebSocket session has no natural end, so it is bounded, and every bound is settable per run under `run_collection`'s `websocket` argument:
+A WebSocket session has no natural end, so it is bounded, and every bound below is settable per run under `run_collection`'s `websocket` argument:
 
 | Bound | Default | What it does |
 |---|---|---|
@@ -717,6 +761,8 @@ A WebSocket session has no natural end, so it is bounded, and every bound is set
 | `maxFrameBytes` | 65536 | Per-frame ceiling on recorded payload |
 | `maxTranscriptBytes` | 1048576 | Cumulative ceiling, counted from wire size |
 | `engineIoKeepalive` | `false` | Answer an engine.io `2` with a `3` |
+
+Two more are fixed: a frame above 8 MB fails the session, and 1000 ping and pong frames end it with `stop_reason: "bytes"` and a warning.
 
 The wall-clock ceiling is a safety bound rather than a schedule, so `idleTimeoutMs` is what usually ends a session: once nothing has arrived for 1500 ms it stops and reports `stop_reason: "idle"`, which is not counted as truncation because no cap bit and the ceiling went unspent. The clock is armed by the first frame, not at connect, so a listen-only request that authors no messages still waits out `maxDurationMs` for a peer that may yet speak. Set it to `0` for a protocol whose gaps are longer than its answers.
 

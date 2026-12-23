@@ -200,7 +200,7 @@ meshioplusplus geodesic   skin.stl dist.vtu --source 0     # surface distance fr
 meshioplusplus parameterize bunny.stl bunny.obj             # a UV atlas, written as texture coordinates
 meshioplusplus eigenmodes skin.stl modes.vtu -k 16         # lowest Laplace-Beltrami eigenpairs
 meshioplusplus morph      duct.vtu moved.vtu --array d     # move the boundary, carry it into the mesh
-meshioplusplus untangle   deformed.vtu fixed.vtu          # repair inverted tetrahedra and hexahedra
+meshioplusplus untangle   deformed.vtu fixed.vtu          # repair inverted volume cells
 meshioplusplus metric     flow.vtu sized.vtu --arrays m_p,m_T --target-vertices 20000  # combine metrics
 meshioplusplus coordinates rotor.vtu cyl.vtu --arrays U     # vectors/tensors in cylindrical components
 meshioplusplus hull       scan.xyz hull.stl                 # convex hull of a point cloud (--dimension 2: outline)
@@ -211,7 +211,17 @@ meshioplusplus delaunay   survey.pcd terrain.vtu            # Delaunay triangula
 meshioplusplus completion bash > ~/.local/share/bash-completion/completions/meshioplusplus  # also zsh, fish
 meshioplusplus convert    case.msh.gz case.vtu            # compressed input (.gz .bz2 .xz .zst .zip) read transparently
 meshioplusplus convert    s3://bucket/run/out.vtu out.msh # remote input through fsspec (Python CLI, [remote] extra)
+meshioplusplus diagnose   scan.stl                           # what is wrong with a mesh; exit 1 unless clean
 meshioplusplus repair     in.vtu out.vtu                     # orientation, holes, bowties
+meshioplusplus split-non-manifold in.vtu out.vtu            # cut non-manifold edges and bowtie points apart
+meshioplusplus fill-holes in.vtu out.vtu                    # close holes with patches that match their rim
+meshioplusplus fix-cell-orientation in.vtu out.vtu          # turn mirrored volume cells the right way round
+meshioplusplus stitch in.vtu out.vtu                        # join borders that lie on each other, cut T-junctions
+meshioplusplus remove-degenerate-faces in.vtu out.vtu       # collapse needles, flip caps
+meshioplusplus resolve-self-intersections in.vtu out.vtu    # cut out crossing cells and refill
+meshioplusplus wrap in.vtu out.vtu                          # a closed surface round a triangle soup
+meshioplusplus wrap in.vtu out.vtu --local                  # the same, only round the defects
+meshioplusplus repair-ladder in.vtu out.vtu                 # all of these in order, with a diagnosis before and after
 meshioplusplus shrinkwrap in.vtu scan.stl out.vtu           # project onto a target surface
 meshioplusplus sobolev-deform in.vtu out.vtu --array d --length-scale 0.5  # filter a displacement
 meshioplusplus isosurface in.vtu out.vtu --array T --values 350  # level set of a field
@@ -720,7 +730,7 @@ m = meshioplusplus.prepare_metric(mesh, ["m_p", "m_T"], target_vertices=20000, g
 
 #### Untangling
 
-**`meshioplusplus.untangle(mesh)`** repairs inverted tetrahedra and hexahedra by moving nodes until every corner has a positive signed volume (Escobar et al.'s untangling functional), keeping the connectivity and, by default, the boundary, and moving only the nodes near the tangles. See [untangling](doc/untangle.md).
+**`meshioplusplus.untangle(mesh)`** repairs inverted tetrahedra, hexahedra, wedges and pyramids by moving nodes until every corner has a positive signed volume (Escobar et al.'s untangling functional), keeping the connectivity and, by default, the boundary, and moving only the nodes near the tangles. See [untangling](doc/untangle.md).
 
 <!--pytest-codeblocks:skip-->
 
@@ -785,6 +795,26 @@ meshioplusplus.write_step_elements("datums.step", fitted)  # fitted planes, cyli
 ```python
 measured, report = meshioplusplus.measure(scan, "inspection.json")
 aligned, matrix = meshioplusplus.align_datums(measured, "A", "B", origin="C")
+```
+
+#### Diagnosing a mesh
+
+**`meshioplusplus.diagnose(mesh)`** reports everything that is wrong with a mesh in one read-only pass and says whether meshio++ can repair it: duplicate points, degenerate and duplicate cells, open and non-manifold edges, bowtie points, inconsistent winding, inside-out components, self-intersections and T-junctions of a surface, and the inverted, tangled, flat and non-conforming cells of a volume. On the command line it is a gate, with exit status 1 unless the mesh is clean. See [diagnose](doc/diagnose.md).
+
+```python
+report = meshioplusplus.diagnose(meshioplusplus.read("scan.stl"))
+report["verdict"], report["surface"]["num_boundary_edges"]   # ("repairable", 42)
+```
+
+#### Repairing a mesh
+
+**`meshioplusplus.repair_ladder(mesh)`** runs every repair operation in order, repeats them while that helps, and says what is left. Each is also an operation of its own: [`split_non_manifold`](doc/split_non_manifold.md), [`fill_holes`](doc/fill_holes.md), [`fix_cell_orientation`](doc/fix_cell_orientation.md), [`stitch`](doc/stitch.md), [`remove_degenerate_faces`](doc/remove_degenerate_faces.md) and [`resolve_self_intersections`](doc/resolve_self_intersections.md). [`wrap`](doc/wrap.md) makes a new closed surface round a soup that is past mending. See [the repair ladder](doc/repair.md#the-repair-ladder).
+
+<!--pytest-codeblocks:skip-->
+
+```python
+mesh, report = meshioplusplus.repair_ladder(meshioplusplus.read("scan.stl"), return_report=True)
+report["fully_repaired"], report["after"]["surface"]["num_boundary_edges"]
 ```
 
 #### Scan editing: islands, normals and clipping
@@ -952,26 +982,4 @@ The flips touch only interior faces/edges, so the boundary surface is preserved 
 
 #### Size-field tetrahedral remeshing
 
-**`meshioplusplus.adapt_volume`** turns a valid but over-refined tetrahedral mesh, typically `octree_mesh`'s graded output, into one with fewer, better-shaped tetrahedra: it collapses, splits, swaps and smooths towards an isotropic size field with a gradation and a bound on how far the boundary moves, keeping corners, ridges, materials, regions and boundary tags. Every edit is guarded by exact orientation tests and a quality floor, and the output is byte-identical across backends and thread counts. It is native and MIT-licensed, an alternative to the LGPL MMG backend's `adapt`. See `doc/adapt_volume.md`.
-
-<!--pytest-codeblocks:skip-->
-
-```python
-out, report = meshioplusplus.adapt_volume(tets, hgrad=1.5, return_report=True)
-print(report["num_tets_before"], report["num_tets_after"], report["max_boundary_deviation"])
-tets = meshioplusplus.octree_mesh(skin, post_adapt=True, adapt_hgrad=1.5)  # the same as a post-stage
-```
-
-#### Smoothing
-
-**`meshioplusplus.smooth`** relaxes point coordinates to improve element shape, leaving topology and every data value alone: **only the points move**. See `doc/smooth.md`.
-
-Three methods. **Laplacian** (`x <- x + lambda*L(x)`, the edge-neighbour centroid displacement) smooths strongly per pass but shrinks — over 40 iterations on a jittered 8×8 quad grid it contracts the bounding box by 57%. **Taubin** (the default) follows each `+lambda` pass with a larger-magnitude `-mu` pass that deliberately un-shrinks, leaving the same grid 3.6% smaller. **ODT** (optimal-Delaunay-triangulation smoothing, **tet-only**) instead moves each free interior vertex to the closed-form volume-weighted average of its incident tets' circumcenters — the "ODT" half of the volumetric-remeshing roadmap item, closed as *smoothing on existing connectivity* rather than remeshing. Neighbours for Laplacian/Taubin are the nodes joined by an actual cell *edge*, not the element clique, so a structured hex block is a fixed point rather than being bevelled toward a sphere. Boundary nodes, feature nodes (the endpoints of [feature edges](https://loumalouomega.github.io/meshioplusplus/feature_edges) — on a surface mesh its own creases as well as the corners of its boundary), an optional `frozen` mask, and the nodes of blocks whose edge topology is unknown are all pinned by default, and the inversion guard rejects any move that would turn a valid cell inverted.
-
-<!--pytest-codeblocks:skip-->
-
-```python
-relaxed = meshioplusplus.smooth(mesh)                          # 10 Taubin iterations
-harder = meshioplusplus.smooth(mesh, iterations=40)            # shrink-free even so
-lap = meshioplusplus.smooth(mesh, method="laplacian", lambda_=0.4)  # note the underscore
-odt = meshioplusplus.smooth(tet_mesh, method="odt", ite
+**`meshioplusplus.adapt_volume`** turns a valid but over-refined tetrahedral mesh, typically `octree_mesh`'s graded output, into one wit

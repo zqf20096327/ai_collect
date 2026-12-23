@@ -16,6 +16,10 @@ https://www.meetup.com/handsonprogrammingevents/
 ___________________________________________________________________________________________________________
 ### ======== 2026 ========   
     
+### Paper for December 29, 2026:    
+Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information    
+https://oasys-lab.org/papers/pedagogical-rl.pdf    
+    
 ### Paper for December 22, 2026:    
 Thoughtful Prediction for Data-Efficient Pretraining    
 https://arxiv.org/abs/2612.05253    
@@ -2305,9 +2309,4 @@ http://nuit-blanche.blogspot.com/2007/07/how-does-rice-one-pixel-camera-work.htm
 (BTW http://nuit-blanche.blogspot.com is a tremendous website.)  
 
 If we have time, we may discuss this paper:  
-Information Processing Using a Single Dynamical Node as Complex System.  
-https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3195233/pdf/ncomms1476.pdf  
-
-### Apr 10, 2017 - Hacker Dojo  
-
-https://arxiv.org/pdf/1603.08678.pdf - Instance-sensitive Fully C
+Information Processing Using a Single Dynamical Node as Complex System

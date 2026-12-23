@@ -6,6 +6,12 @@ MatrixCoreX develops this self-hosted AI agent platform in Rust for Raspberry Pi
 
 The [installation guide](https://rustclaw.matrixai.one/installation/) has steps for [64-bit Raspberry Pi](https://rustclaw.matrixai.one/raspberry-pi-install/), [Ubuntu x86_64](https://rustclaw.matrixai.one/installation/#ubuntu), and [macOS on Apple silicon or Intel](https://rustclaw.matrixai.one/installation/#macos). For a manual download, choose the newest release for your operating system and CPU architecture from [GitHub Releases](https://github.com/MatrixCoreX/RustClaw/releases) and [verify the signed package](docs/release_installation.md).
 
+**Three ways to try it**
+
+- Ask “Find last week's outfit videos and send the original files.” Ask for a ZIP if you prefer one download. File reuse checks ownership and integrity.
+- Ask “Check these two documents independently, then list the differences.” Independent read-only work can run in parallel. The task report shows each branch and its usage.
+- When work completes but the chat has no result, check delivery in the task report. Compare it with the original conversation before retrying. See [file delivery](docs/architecture/11-task-artifact-delivery.md).
+
 Connect external tools through the Model Context Protocol (MCP) and import your own documents into a retrieval-augmented generation (RAG) knowledge base. The agent can use a connected tool to look up a current order or cite your support handbook when answering a policy question.
 
 [MCP setup](https://rustclaw.matrixai.one/mcp/) · [RAG guide](https://rustclaw.matrixai.one/rag/) · [Order support example](https://rustclaw.matrixai.one/order-support/)
@@ -634,9 +640,11 @@ UI renders these same Markdown sources instead of maintaining a second copy:
 15. [AiAPP development guide](docs/architecture/15-aipp-development-guide.md)
 16. [Runtime resource admission and recovery](docs/architecture/16-runtime-resource-recovery.md)
 17. [RAG knowledge retrieval](docs/architecture/17-rag-knowledge-retrieval.md)
+18. [Feishu and Lark](docs/architecture/18-feishu-integration.md)
+19. [Remote access](docs/architecture/19-remote-access.md)
 
 Use the [architecture index](docs/architecture/README.md) for language selection and previous/next navigation.
-The [full documentation index](docs/README.md) links every engineering document in English and Simplified Chinese.
+The [full documentation index](docs/README.md) lists engineering documents and available translations.
 <!-- ai-learning-exclude:end -->
 
 <!-- ai-learning-stage: safety-operations -->
@@ -912,16 +920,4 @@ Useful endpoints (send `X-Agent-Key` for the current UI/user key):
 - `GET /v1/skills/store/{skill_name}/dependencies`: reports the manifest-declared dependencies and their observed installed, missing, or not-applicable state
 - `POST /v1/skills/store/install`: installs and enables a release-authorized optional bundled skill, then reloads runtime skill views; an external import remains installed and awaiting policy approval
 - `GET /v1/skills/policy-reviews` and `GET /v1/skills/{skill_name}/policy`: administrators review the immutable admitted manifest, requested access and current grant state
-- `POST /v1/skills/{skill_name}/policy`: explicitly approve or revoke an external skill, or discard an unapproved installation entry while retaining its files/data; approval binds the reviewed generation, manifest digest and capability-request digest and verifies installed receipts/artifacts before publication. Import-time `enabled` flags never grant execution authority
-- `POST /v1/skills/store/remove`: removes an optional skill from runtime and planner visibility while retaining its bundled or imported package for reinstallation; always-on core and tool skills reject this action
-
-Machine-local API example (`8787` must not be exposed or port-forwarded):
-
-```bash
-curl http://127.0.0.1:8787/v1/health \
-  -H "X-Agent-Key: rk-xxxx"
-
-curl -X POST http://127.0.0.1:8787/v1/tasks \
-  -H "Content-Type: application/json" \
-  -H "X-Agent-Key: rk-xxxx" \
-  -d '{"user_id":1,"chat_id":1,"user_key":"rk-xxxx","channel":"ui","external_user_id":"local-ui","external_chat_id":"local-ui","kind":"ask","payload":{"text":"hell
+- `POST /v1/skills/{skill_name}/policy`: explicitly approve or revoke an external skill, or discard an unapproved installation entry while retaining its files/data; approval binds the reviewed generation, manifest digest and capability-request digest and verifies installed receipts/artifacts before publication. Import-time `enabled` flag

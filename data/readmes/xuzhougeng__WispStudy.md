@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <b>A local-first literature library: collect, screen and read papers, and ask your library questions.</b><br>
+  <b>A local-first literature library: bring in the papers you have, or start from a search query; read, ask and write, and export a Word file with its citations done.</b><br>
   Drawn natively with Rust + GPUI. Your papers and PDFs stay on your computer, and each library is one folder.
 </p>
 
@@ -17,15 +17,17 @@
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey" alt="Windows and macOS">
   <img src="https://img.shields.io/badge/built%20with-Rust%20%2B%20GPUI-dea584?logo=rust" alt="Built with Rust and GPUI">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/xuzhougeng/WispStudy?color=green" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/status-alpha-orange" alt="Alpha">
+  <a href="https://github.com/xuzhougeng/WispStudy/releases/latest"><img src="https://img.shields.io/github/v/release/xuzhougeng/WispStudy?color=blue" alt="Latest release"></a>
+  <a href="https://github.com/xuzhougeng/WispStudy/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fcitebox.app%2Fdownloads.json" alt="Downloads"></a>
+  <a href="https://github.com/xuzhougeng/WispStudy/stargazers"><img src="https://img.shields.io/github/stars/xuzhougeng/WispStudy?style=flat&color=yellow" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://xuzhougeng.github.io/WispStudy/en/"><b>Home page</b></a> ·
+  <a href="https://citebox.app/en/"><b>Home page</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#faq">FAQ</a> ·
-  <a href="https://xuzhougeng.github.io/WispStudy/en/tutorials/">Tutorials</a> ·
+  <a href="https://citebox.app/en/tutorials/">Tutorials</a> ·
   <a href="docs/ZOTERO.md">Zotero import</a> ·
   <a href="docs/CLI.md">Command line and MCP</a> ·
   <a href="docs/DATA.md">Data and privacy</a> ·
@@ -37,7 +39,31 @@
 </p>
 
 > [!NOTE]
-> Wisp Study is at an early stage and changes fast. The interface comes in English and Chinese; switch in “Settings › General › Interface language” (设置 › 通用 › 界面语言). It takes effect at once and is saved. If this is your first time, follow the [tutorials](https://xuzhougeng.github.io/WispStudy/en/tutorials/) (also in the app: the book at the top right of the home page) and build a library from nothing; the later ones each cover one research task: close reading, asking, extracting, writing a review, writing a paper, revising. If you run into a problem or have an idea, [open an issue](https://github.com/xuzhougeng/WispStudy/issues), or better, send a pull request.
+> Wisp Study is ready for everyday research: importing, reading, asking, writing and exporting to Word all work, from one end to the other. It is still updated often, and libraries made with an earlier version open as before.
+>
+> - **First time here**: follow the [tutorials](https://citebox.app/en/tutorials/) (also in the app: the book at the top right of the home page) and build a library from nothing; the later ones each cover one research task, such as close reading, extracting, writing a review, writing a paper, revising.
+> - **Interface language**: English and Chinese; switch in “Settings › General › Interface language” (设置 › 通用 › 界面语言).
+> - **A problem or an idea**: [open an issue](https://github.com/xuzhougeng/WispStudy/issues), or better, send a pull request.
+
+## Two lines, both ending in a Word file with citations
+
+People arrive in two ways: with papers of their own, or with a topic and nothing yet. Each line works by itself, and the second half of the road is the same.
+
+**You have papers already: bring them in.** A library in EndNote or Zotero, a pile of PDFs on disk.
+
+1. **Bring them in.** Drop an EndNote `.enl` library (with the PDFs it keeps), reference files downloaded anywhere or a folder of PDFs onto the window; a Zotero library is read straight from its local database. Records, tags, notes and PDFs come along and duplicates are skipped; a bare PDF has its title, authors and journal recognised. What you bring in yourself is in the list at once, with nothing to screen again. → [Bring in the papers you already have](https://citebox.app/en/tutorials/migrate.html)
+2. **Organise, read, ask.** The list shows journal quartiles and impact factors, tags sit in the sidebar; the PDF is read beside it, with highlights, notes and a facing translation. Ask the whole library or one paper: a `[P3 p.5]` in an answer opens the PDF at that page. → [Read one paper closely](https://citebox.app/en/tutorials/read.html), [Ask the whole library](https://citebox.app/en/tutorials/ask.html)
+
+**A topic from scratch: search first, then screen.** You have a question and no papers yet.
+
+1. **Search.** Write down the topic; the assistant drafts queries for PubMed, Europe PMC, Crossref and arXiv and tries each one, you pick the ones that work and fetch in bulk, and they can be run again on a schedule.
+2. **Screen.** What was fetched waits under Screening: the assistant reads every paper and gives a suggestion, a reason and a sentence quoted word for word from the text, and you confirm each one. When there are too many, decide some and let Learn handle the rest. → [Start from a topic](https://citebox.app/en/tutorials/start.html), [Too many results](https://citebox.app/en/tutorials/learn.html)
+3. **Extract.** Read the included papers into a table: custom fields, filled in by the assistant and confirmed by you. → [Read a batch of papers into one table](https://citebox.app/en/tutorials/extract.html)
+
+**Then the same road: write, and hand it over.**
+
+- **Write.** Write the manuscript under Writing: cite a paper of the library at the caret, let the assistant find papers a sentence can cite, and every citation keeps the sentence it rests on; a review can be drafted by the assistant in stages. → [Write a paper](https://citebox.app/en/tutorials/write.html), [Write a review in stages](https://citebox.app/en/tutorials/review.html)
+- **Hand it over.** Export to Word: citations in the journal's style, the reference list at the end; they can also be written as citations EndNote or Zotero recognises, so co-authors go on in Word. A Word manuscript with EndNote citations comes in with its citations too, to be written on here.
 
 ## Why Wisp Study
 
@@ -114,7 +140,7 @@ Asking, the library wizard, screening, translation and the model's sectioning on
 ## Features
 
 - **Libraries**: several independent libraries, each with a name, a topic and an accent color.
-- **Collect**: paste a DOI or PMID, drop in PDFs or EPUBs (both are read in the app), import reference files (BibTeX, RIS, EndNote, PubMed's .nbib and others, told by their content), or enter a record by hand; you can also [import from a local Zotero database](docs/ZOTERO.md) its records, tags, notes and downloaded PDFs. Deduplicated by DOI, PMID and title. Bulk imports show progress and a summary of the result. Records that come in bare (Google Scholar gives no DOI, abstract or pages) are completed many at once: they are looked up in Crossref, Europe PMC and arXiv, and you tick in a table what is written.
+- **Collect**: paste a DOI or PMID, drop in PDFs, EPUBs, Word, Markdown, text or web page files (all read, highlighted and annotated in the app), import reference files (BibTeX, RIS, EndNote, PubMed's .nbib and others, told by their content), or enter a record by hand; you can also [import from a local Zotero database](docs/ZOTERO.md) its records, tags, notes and downloaded PDFs. Deduplicated by DOI, PMID and title. Bulk imports show progress and a summary of the result. Records that come in bare (Google Scholar gives no DOI, abstract or pages) are completed many at once: they are looked up in Crossref, Europe PMC and arXiv, and you tick in a table what is written.
 - **Organise**: search, filter, sort; reading status, inclusion decision, favorites, tags, notes; fields each library defines for itself; a trash; export to BibTeX, EndNote and CSV.
 - **Citation graph**: the papers of a list as a graph of who cites whom, by year; what several of them cite and the library has not got stands out and is added in one click; a line shows the sentences one paper cites another in.
 - **Saving notes**: “My notes” can be saved via Notion MCP, written to an [Obsidian vault](docs/OBSIDIAN.md), or exported as Markdown with images. Obsidian supports custom templates, linked PDF annotations, library indexes and optional two-way personal notes. The [desktop plugin](plugins/obsidian/README.md) is optional. On the Ask page you can pick earlier questions, preview them and save; the original notes and conversations stay. The assistant can call the same tools, see [exporting notes](docs/CLI.md#笔记保存与导出).
@@ -237,7 +263,7 @@ Apart from the tutorials, the documents below are in Chinese.
 
 | | |
 |---|---|
-| [Tutorials](https://xuzhougeng.github.io/WispStudy/en/tutorials/) | Thirty-five tutorials written around research tasks, with screenshots: building a library, screening too many results with Learn, talking first and building later, exploring a direction on a canvas, migrating, reading just one PDF, merging and splitting PDFs, close reading, mind maps, reading side by side, following the references, listening to a paper, group-meeting slides, asking, picking papers by impact factor and quartile, extracting, gathering your notes in one place, bringing them into Obsidian, writing a review, writing a paper, writing directly vs in Wisp Study, revising, writing with a co-author, translating a Chinese draft into English, refereeing a manuscript, keeping up with new papers, going on in another AI client, several topics at once, sharing a library with a group, letting the assistant remember your habits, browsing and asking on your phone, reaching your computer from your phone when away |
+| [Tutorials](https://citebox.app/en/tutorials/) | Thirty-six tutorials written around research tasks, with screenshots: building a library, screening too many results with Learn, talking first and building later, exploring a direction on a canvas, migrating, reading just one PDF, merging and splitting PDFs, close reading, mind maps, reading side by side, following the references, listening to a paper, group-meeting slides, asking, picking papers by impact factor and quartile, extracting, gathering your notes in one place, bringing them into Obsidian, writing a review, writing a paper, writing in LaTeX, writing directly vs in Wisp Study, revising, writing with a co-author, translating a Chinese draft into English, refereeing a manuscript, keeping up with new papers, going on in another AI client, several topics at once, sharing a library with a group, letting the assistant remember your habits, browsing and asking on your phone, reaching your computer from your phone when away |
 | [A library, start to finish](docs/TUTORIAL.md) | The original record of building a “plant single-cell transcriptomics” library from nothing (v0.2.0) |
 | [Features in detail](docs/FEATURES.md) | What each page can do |
 | [Data and privacy](docs/DATA.md) | Where the files are, and what leaves your computer |

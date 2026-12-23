@@ -25,6 +25,13 @@ _Renamed from PocketLLM Lite to Blorple on 2026-12-02. Same app, same MIT code, 
 
 ---
 
+<p align="center">
+  <img src="docs/screenshots/android/readme-chat.png" width="200" alt="A chat with a model that runs on the phone">
+  <img src="docs/screenshots/android/readme-documents.png" width="200" alt="An answer from a document, with its sources">
+  <img src="docs/screenshots/android/readme-model-store.png" width="200" alt="The Model Store with sizes and a fit label">
+  <img src="docs/screenshots/android/readme-network.png" width="200" alt="The network page with Strict Offline on">
+</p>
+
 ## What it is
 
 Blorple is a private, local-first offline AI chat app and local LLM runner for
@@ -45,7 +52,6 @@ no ads and no analytics SDK, and a regression test in
   desktop, uncompiled NPU and mismatched-chip builds).
 - **Remote servers:** [Ollama](https://ollama.com) (local or LAN), LM Studio,
   vLLM or any OpenAI-compatible `/v1` endpoint, from the same model switcher.
-- **Legacy:** Cactus bundles still load for older installs.
 - **Model Store:** pinned starter models with sizes, SHA-256 digests and
   licences; Hugging Face GGUF search (gated repos with your token); resumable,
   hash-verified downloads; import of any local `.gguf` file.
@@ -93,8 +99,9 @@ no ads and no analytics SDK, and a regression test in
 
 ## Voice, vision and media
 
-- On-device dictation and a hands-free voice mode using a SHA-256-verified
-  Whisper bundle; audio-file transcription.
+- Dictation and a hands-free voice mode through the phone's speech service.
+- Transcripts of recordings and audio files, made on the phone, with a time for
+  every phrase ([how it works](docs/TRANSCRIPTS.md)).
 - Text-to-speech through the phone's engine, or optional on-device neural TTS
   models.
 - Images: attach photos to models that support vision.
@@ -147,6 +154,7 @@ one switch. On-device inference never sends prompts or completions anywhere.
 | `r.jina.ai` or your own page reader | Reading a web page you approve | that page address |
 | MCP servers | Only servers you add | tool requests and the optional token you set |
 | Ollama / OpenAI-compatible servers | Only servers you configure | the prompt and context needed for a reply |
+| Paired computer | Your computer on the same network, encrypted when paired with a code ([guide](docs/PAIRED_COMPUTER.md)) | the prompt and context needed for a reply |
 | OpenAI (`auth.openai.com`, `api.openai.com`) | Only after you choose **Sign in with ChatGPT** in Chat | your prompts and the reply; tokens stay in Android secure storage and are left out of backups |
 | Cloud coding agents (Anthropic, OpenAI, Google, or the provider you set in `pi`) | Only when you start a Code mode session with an agent you installed in Termux and approved | the prompt, files the agent reads and tool output, sent by the agent's own CLI |
 | `raw.githubusercontent.com` | Skill import from a GitHub URL you give | the file request |
@@ -298,5 +306,7 @@ items. Report security issues privately via [`SECURITY.md`](SECURITY.md).
 [Changelog](CHANGELOG.md) ·
 [Release notes](RELEASE_NOTES.md) ·
 [Device compatibility](docs/DEVICE_COMPATIBILITY.md) ·
+[CPU, GPU and NPU](docs/GPU_AND_NPU.md) ·
+[Model certification](docs/MODEL_CERTIFICATION.md) ·
 [Known limitations](docs/KNOWN_LIMITATIONS.md) ·
 [Release signing](docs/RELEASE_SIGNING.md)

@@ -1,7 +1,7 @@
 <h1 align="center">Crustly 🥐</h1>
 
 <p align="center">
-  <img src="docs/images/crustly-badge.png" alt="Crustly, an AI coding assistant built with Rust" width="280">
+  <img src="docs/images/crustly-logo.png" alt="Crustly logo: a croissant around a terminal prompt, with the Rust gear" width="480">
 </p>
 
 <p align="center">
@@ -29,10 +29,10 @@
 ![Crustly analysing a project](docs/screenshots/deeply-analyse.png)
 
 Crustly reads your code, edits files and runs commands from a chat in your
-terminal, and asks before doing anything risky. It is a Rust reimplementation
-of Crush, focused on low resource use and on working well with local models.
+terminal, and asks before doing anything risky.
 
-> **Status:** under active development, not yet production-ready.
+> **Status:** the project is under active development, and not yet
+> production-ready.
 
 ## Quick start
 
@@ -264,12 +264,13 @@ For model choices and memory needs, see
 
 ## Features
 
-- **25 built-in tools:** read, edit and patch files, search, shell, web, notebooks, documents, sub-agents. More through [MCP](https://modelcontextprotocol.io) servers.
+- **26 built-in tools:** read, edit and patch files, search, shell, web, notebooks, documents, sub-agents. More through [MCP](https://modelcontextprotocol.io) servers.
 - **Long-term memory:** remembers facts and preferences between sessions, per project or everywhere. `/remember`, `/forget`, `/memories`. [Guide](docs/guides/MEMORY_GUIDE.md)
 - **Plan mode:** review and approve a step-by-step plan before anything runs. [Guide](docs/PLAN_MODE_USER_GUIDE.md)
 - **Skills:** `/review` checks a diff or PR in several passes; `/spec` goes from a specification to tested code. Add your own as Markdown files. [Guide](docs/guides/SKILLS_GUIDE.md)
 - **Sub-agents:** explorer, implementer and reviewer profiles work on a task and report back.
-- **Checks its own work:** after editing, it must see a check command pass, such as `cargo check`, before it answers.
+- **Checks the work:** after a change, Crustly runs the project's checks itself and shows the verdict ([guide](docs/guides/VERIFICATION_GUIDE.md)).
+- **Project guide:** `/init` finds how the project is built and tested, says where each fact comes from, and writes it to `AGENTS.md` after your review. `/map` outlines the code that matters. [Guide](docs/guides/PROJECT_GUIDE.md)
 - **Project notes:** reads `AGENTS.md`, `CLAUDE.md` and `CRUSTLY.md`.
 - **Comfortable terminal UI:** streaming, syntax highlighting, visible reasoning, saved sessions, token and cost tracking.
 
@@ -306,8 +307,8 @@ often it asks:
 | Level | What runs without asking |
 |---|---|
 | `Interactive` (default) | Safe operations, such as reading and searching, and shell commands you allowlisted |
-| `AutoPlan` | All low-risk tools; file changes, shell and code execution still ask |
-| `FullAuto` | Everything. Use with care |
+| `AutoPlan` | The same, plus, once you approve a plan, changes to the files it lists |
+| `FullAuto` | Everything, except what an [Architect / Editor](docs/guides/ARCHITECT_GUIDE.md) proposal does not cover. Use with care |
 
 The rules in `[security]` (`deny_tools`, `deny_paths`, `allow_bash`) apply at
 every level. `crustly run --auto-approve` skips approvals for one-shot runs.
@@ -320,7 +321,7 @@ every level. `crustly run --auto-approve` skips approvals for one-shot runs.
 |---|---|
 | Setup | [Configuration](docs/guides/CONFIGURATION_GUIDE.md) · [Build notes](docs/guides/BUILD_NOTES.md) · [Debug logs](docs/guides/DEBUG_LOGGING.md) |
 | Models | [Ollama](docs/guides/OLLAMA_GUIDE.md) · [Strata](docs/guides/STRATA_GUIDE.md) · [LM Studio](docs/guides/LM_STUDIO_GUIDE.md) · [llama.cpp](docs/guides/LLAMA_CPP_GUIDE.md) · [Qwen](docs/guides/QWEN_INTEGRATION.md) · [Hardware](docs/guides/REFERENCE_MODELS.md) |
-| Using Crustly | [User guide](docs/guides/README_USER_GUIDE.md) · [Prompting](docs/guides/PROMPT_BEST_PRACTICES.md) · [Plan mode](docs/PLAN_MODE_USER_GUIDE.md) · [Skills](docs/guides/SKILLS_GUIDE.md) · [Memory](docs/guides/MEMORY_GUIDE.md) |
+| Using Crustly | [User guide](docs/guides/README_USER_GUIDE.md) · [Prompting](docs/guides/PROMPT_BEST_PRACTICES.md) · [Plan mode](docs/PLAN_MODE_USER_GUIDE.md) · [Architect / Editor](docs/guides/ARCHITECT_GUIDE.md) · [Undo & commits](docs/guides/GIT_GUIDE.md) · [Skills](docs/guides/SKILLS_GUIDE.md) · [Memory](docs/guides/MEMORY_GUIDE.md) |
 | Project | [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) |
 
 ## Contributing
@@ -340,6 +341,7 @@ Avoid `--all-features`: it also turns on GPU backends that each need their own S
 [FSL-1.1-MIT](LICENSE.md): the Functional Source License, which becomes MIT two
 years after each release.
 
-Thanks to Crush, the original Go project, and to the Ratatui community.
+Thanks to Crush, which inspired the first versions of Crustly, and to the
+Ratatui community.
 
 *Why "Crustly"? Like a croissant: flaky layers, crusty outside, soft inside.* 🥐

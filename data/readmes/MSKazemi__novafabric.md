@@ -148,7 +148,7 @@ from novafabric.sdk.agent import agent
 
 @agent(name="research-agent", version="0.1.0", capsule_dir="capsules/")
 def run():
-    # OpenAI, Anthropic and httpx calls are captured automatically
+    # OpenAI and Anthropic SDK calls, and httpx calls to known model hosts, are captured
     return client.chat.completions.create(...)
 
 run()   # each call writes its own capsules/<run_id>/
@@ -177,7 +177,7 @@ hooks plug in through the `novafabric.hooks` entry-point group.
 
 **Redaction is a precondition.** Before a capsule is finalized, NovaFabric
 secret-scans the event streams, the manifest, `env.lock` and every file under `inputs/`
-and `outputs/` (19 API-key and token rules, one of them for the password in a
+and `outputs/` (27 API-key and token rules, one of them for the password in a
 `user:password@` URL; PII masking is a separate opt-in). Detected
 values are redacted in place, and a hash-chained `redaction-proof.json` records what was
 checked. The scanner matches **known key formats**: a capsule is *secret-scanned*, not
@@ -264,7 +264,7 @@ W3C PROV · C2PA (experimental). Each claim is listed, with how to check it, in
 
 ## Status
 
-**Beta: v0.120.0.**
+**Beta: v0.122.0.**
 
 - **Usable today:** local capture, replay, diff, lineage (SQLite), the trust layer
   (signing, secret scanning, redaction), the asset registry, policy and approval gates,
@@ -371,7 +371,7 @@ To cite a specific software release:
   author  = {Seyedkazemi Ardebili, Mohsen},
   title   = {{NovaFabric}: replayable, verifiable execution evidence for {AI} agents},
   url     = {https://github.com/MSKazemi/novafabric},
-  version = {0.120.0},
+  version = {0.122.0},
   license = {Apache-2.0}
 }
 ```

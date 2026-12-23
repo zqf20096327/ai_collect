@@ -185,6 +185,7 @@ Systems that preserve what happened, who the companion is, and what emotional st
 - [OptMem](https://github.com/VictorTaelin/OptMem) - Memory for CLI agents: an append-only note log plus a binary tree of one-line summaries the agent writes itself; wake reads a fixed-size view, zoom opens a line down to raw notes. No license. `Python` · `Any` · `infra`.
 - [Hindsight](https://github.com/vectorize-io/hindsight) - General agent memory server: LLM fact extraction, four-way recall (vector, BM25, entity graph, time), evidence-backed observations refined over time, per-bank MCP. MIT; paid Cloud optional. `Python` · `Self-host` · `infra`.
 - [Dusha](https://github.com/Somme4096/dusha) - Self-hosted companion LLM proxy that injects identity, SQLite FTS5 recall, and affect into compatible requests, with MCP tools and a proactive queue. Apache-2.0. `Python` · `Self-host` · `infra`.
+- [Amber Heart (琥珀之心)](https://github.com/lixiaomeng-eng/amber-heart-memory) - Three-layer self-hosted companion memory: fills in what's unsaid before keyword/vector/graph recall, shows each turn's recalls in a web UI, archives unused cards, merges old ones monthly. AGPL-3.0. `Python` · `Self-host` · `infra`.
 
 ### Affect & Drives
 
@@ -267,6 +268,7 @@ Evaluation resources for personality consistency, emotional intelligence, long-t
 - [INTIMA](https://huggingface.co/datasets/AI-companionship/INTIMA) - Benchmark for model behavior in human–AI companionship scenarios.
 - [EQ-Bench](https://github.com/EQ-bench/EQ-Bench) - A suite of emotional intelligence evaluations for language models.
 - [Spiral-Bench](https://github.com/sam-paech/spiral-bench) - Evaluates sycophancy and delusion reinforcement in multi-turn conversations.
+- [AIChatIndex Benchmarks](https://github.com/eternalsun2000/aichatindex-benchmarks) - 50-turn memory recall, 8K distractor Temporal Drift (Protocol v1.3), and AI slop & anti-sycophancy benchmarks across companion platforms and open-weight LLM APIs ([live leaderboard](https://aichatindex.com/benchmarks/models/)).
 - [InCharacter](https://github.com/Neph0s/InCharacter) - Uses psychological interviews to assess fidelity to a character’s personality.
 - [CharacterEval](https://github.com/morecry/CharacterEval) - Chinese benchmark for character portrayal and role-playing dialogue.
 - [PersonaGym](https://personagym.com/) - Dynamically evaluates persona-based agents across scenarios.

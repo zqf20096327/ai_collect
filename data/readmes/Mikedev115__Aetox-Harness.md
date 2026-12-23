@@ -229,7 +229,7 @@ model Anthropic describes — the profile rides with every request, and a branch
 - A specialised tool is kept as an index; the real detail loads only when it is called
 - A tool's token cost drops by up to 10×
 - Tools can be added freely, without swelling the context
-- Skills and specialised commands: 61 skills and 37 `/commands` ship with it, and the system names them — a line
+- Skills and specialised commands: 62 skills and 37 `/commands` ship with it, and the system names them — a line
   each in the prompt, the body only when a job opens it
 - 152 MCP servers wait on a shelf, half of them labelled with what they cost in tokens before you install one;
   a server adds names, not a whole set of schemas
@@ -346,7 +346,7 @@ measurement of that split; it is not re-run on every release.
 | **Teams** | Hand a whole job to a ready-made team; see who did what, what each handed over and what it cost | [Teams](https://aetox-landing.pages.dev/features/#teams) |
 | **Studio** | A long video becomes short clips with subtitles you keep editing | [Studio](https://aetox-landing.pages.dev/features/#studio) |
 | **Phone** | Your PC's Aetox on Android or iPhone; keys never leave the PC | [Phone setup](https://aetox-landing.pages.dev/download/#mobile-preview) |
-| **CLI** | The Code desk in your terminal, sharing the app's keys, chats and memory | [Install](#install) |
+| **CLI** | The Code desk in your terminal, sharing the app's keys, chats and memory. `aetox chat "…"` does one job and exits; `--test` tries a changed skill or agent without touching your data | [CLI](https://aetox-landing.pages.dev/docs/cli/) |
 
 The interface ships in **English, Thai and Chinese**.
 
@@ -382,8 +382,9 @@ update does not take: [the update guide](docs/UPDATING.md).
 - **Your data stays on your machine** — chats, files, browser data and everything it has learned live on your disk;
   no server of ours in between and no analytics. A cloud provider sees what its API normally sees.
 - **Keys** are locked to your Windows account and stripped from logs and tool results.
-- **You choose how much it may do** — Ask · Unsafe only · Full access. Publishing anything outside and stopping
-  programs by name are asked about at every level.
+- **You choose how much it may do** — Ask · Unsafe only · Full access. The first two stop before anything is
+  published outside or a program is closed by name. Full access does not: it still asks only before opening a `.env`
+  file and before the first login to another machine.
 - **Secret files are refused** — `.ssh`, `.aws`, Windows credential stores, browser profiles and Aetox's own key
   files cannot be opened by any tool.
 - **What enforces it** — these rules are checks inside Aetox's own code, not an operating-system sandbox. For a

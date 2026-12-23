@@ -5,7 +5,7 @@
   <strong>The machine for building agents, so you stop rebuilding the machine every time you want a new one.</strong>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/license-KohakuTerrarium--1.0-green" alt="License">
   <img src="https://img.shields.io/badge/version-2.0.0-orange" alt="Version">
 </p>
@@ -19,13 +19,19 @@
 
 ---
 
-## See it run (60 seconds)
+## See it run
 
 ```bash
-pip install kohakuterrarium                 # install
-kt login codex                              # authenticate a provider
-kt install @kt-biome                        # get the official creature pack
+# install (no Python needed)
+curl -fsSL https://github.com/Kohaku-Lab/KohakuTerrarium/releases/download/manifests-stable/install.sh | sh
+kt setup                                    # connect a model (the installer opens this by itself)
 kt run @kt-biome/creatures/swe --mode cli   # run a full coding agent
+```
+
+No Python needed: the installer brings its own. On Windows (PowerShell), replace the first line with:
+
+```powershell
+irm https://github.com/Kohaku-Lab/KohakuTerrarium/releases/download/manifests-stable/install.ps1 | iex
 ```
 
 That's an interactive shell with a complete coding agent: file tools, shell access, web search, sub-agents, resumable sessions. `Ctrl+D` exits; `kt resume --last` picks back up exactly where you stopped.
@@ -35,7 +41,7 @@ The same agent, as a library, is four lines:
 ```python
 from kohakuterrarium import Agent
 
-agent = await Agent.build("@kt-biome/creatures/swe")
+agent = await Agent.build("@kt-biome/creatures/swe", io="headless")
 await agent.start()
 result = await agent.run("Explain what this codebase does.")  # -> TurnResult
 print(result.text, result.usage)
@@ -89,7 +95,7 @@ A terrarium composes multiple creatures horizontally through channels, lifecycle
 - **Agent-level abstraction.** The six-module creature model is the first-class concept. A new agent shape is "write a config and maybe a few custom modules," not "rebuild the runtime."
 - **A real Python API.** `Agent.build`, typed `TurnResult` turns with timeouts that actually cancel, streaming typed events, `@kt.tool` to turn any function into an agent tool, direct LLM-instance injection, strict-by-default errors instead of silent fallbacks.
 - **Built-in session persistence and resume.** The engine mints and owns session files (`session=` / `Terrarium(session_dir=)`); resume hours later with `kt resume` or `Terrarium.resume`. `SessionReader` replays any finished run offline.
-- **Searchable session history.** Every event is indexed. `kt search` and the `search_memory` tool let you (and the agent) look up past work.
+- **Searchable session history.** Every event is indexed. `kt search` and the `search_history` tool let you (and the agent) look up past work.
 - **Non-blocking context compaction.** Long-running agents keep working while context compacts in the background.
 - **Comprehensive built-in tools and sub-agents.** File, shell, web, JSON, notebook, search, editing, bounded exploration and review, plus the `group_*` graph-editor tools on privileged nodes.
 - **Context-aware side conversations.** The default-on inspection-only `fork` helper and `/btw` use an isolated snapshot of parent context. Ask, reopen, and continue a side question without feeding it or its answer into the main task; opt out with `fork_enabled: false`. [Guide](docs/en/guides/sub-agents.md#context-forks-and-btw).
@@ -101,20 +107,38 @@ A terrarium composes multiple creatures horizontally through channels, lifecycle
 
 ## Quick start
 
-> **Recommended Python version**: 3.12 or newer. CI validates 3.12+; 3.10 and 3.11 still install and run (`requires-python = ">=3.10"`) but are supported best-effort.
-
 ### 1. Install KohakuTerrarium
 
 > Installed the desktop app (Windows installer or macOS `.dmg`)? The terminal commands
 > `kt`, `kt-cli` and `kt-tui` come with the app but stay off until you flip one switch —
 > see [Desktop app](#desktop-app) below.
 
-```bash
-# From PyPI
-pip install kohakuterrarium
-# Optional extras: pip install "kohakuterrarium[full]"
+One line, for your user only, no administrator rights and no Python of your own needed (it downloads about 150 MB and uses about 600 MB on disk):
 
-# Or from source (for development; uv is the project convention)
+```bash
+# Linux / macOS
+curl -fsSL https://github.com/Kohaku-Lab/KohakuTerrarium/releases/download/manifests-stable/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+irm https://github.com/Kohaku-Lab/KohakuTerrarium/releases/download/manifests-stable/install.ps1 | iex
+```
+
+At the end it opens `kt setup`, which connects a model and starts your first session. If `kt` is not found afterwards, open a new terminal. Update with `kt self-update`, remove with `kt self-uninstall`; details in [Terminal commands](docs/en/guides/terminal-commands.md).
+
+Builds exist for Linux x64 / arm64 (glibc 2.28 or newer: Debian 10, Ubuntu 20.04, RHEL 8 or later; not Alpine), macOS on Apple silicon, and Windows x64. On anything else, use pip.
+
+Using KohakuTerrarium as a Python library, or already managing your own environment? Install it with pip (only Python 3.12 and newer is tested):
+
+```bash
+pip install kohakuterrarium
+# optional extras: pip install "kohakuterrarium[full]"; the kt-ui terminal front end: "kohakuterrarium[ktui]"
+```
+
+Contributors install from source (uv is the project convention):
+
+```bash
 git clone https://github.com/Kohaku-Lab/KohakuTerrarium.git
 cd KohakuTerrarium
 uv pip install -e ".[dev]"
@@ -149,7 +173,7 @@ Supports Codex OAuth, OpenRouter/OpenAI, native Anthropic, Google Gemini, Kimi C
 
 ```bash
 kt run @kt-biome/creatures/swe --mode cli       # single creature
-kt terrarium run @kt-biome/terrariums/swe_team  # multi-agent team
+kt run @kt-biome/terrariums/swe_team --mode tui # multi-agent team
 kt serve start                                  # web dashboard
 kt app                                          # native desktop
 kt doctor                                       # check your setup
@@ -300,7 +324,7 @@ Plus **plugins**, which modify the connections *between* modules without forking
 ### Environment and session
 
 - **Environment**: shared terrarium state (shared channels).
-- **Session**: private creature state (scratchpad, private channels, sub-agent state).
+- **Session**: private creature state (memory, private channels, sub-agent state).
 
 Private by default, shared by opt-in.
 
@@ -324,6 +348,7 @@ async def main():
         "@kt-biome/creatures/general",
         llm="default",            # profile name, preset, or a provider instance
         tools=[count_words],      # plain functions become agent tools
+        io="headless",            # the script prints the answer itself
     )
     await agent.start()
     result = await agent.run("How many words in the README?", timeout=300)
@@ -447,7 +472,7 @@ kt embedding <session>                       # build FTS + vector indices
 kt search <session> "auth bug fix"           # hybrid/semantic/FTS search
 ```
 
-The agent can search its own history via the `search_memory` tool, and Python can replay any run:
+The agent can search its own history via the `search_history` tool, and Python can replay any run:
 
 ```python
 from kohakuterrarium import SessionReader
@@ -457,9 +482,9 @@ with SessionReader("runs/student-42.kohakutr") as r:
         print(turn.user_text, "->", turn.assistant_text[:80], turn.tool_calls)
 ```
 
-`.kohakutr` files store conversation, tool calls, events, scratchpad, sub-agent state, channel messages, jobs, resumable triggers, and config metadata.
+`.kohakutr` files store conversation, tool calls, events, memory, sub-agent state, channel messages, jobs, resumable triggers, and config metadata.
 
-See [Sessions](docs/en/guides/sessions.md), [Memory](docs/en/guides/memory.md).
+See [Sessions](docs/en/guides/sessions.md), [History search](docs/en/guides/history-search.md).
 
 ## Packages, defaults, and examples
 
@@ -477,7 +502,7 @@ Run installed configs with package references, and use them from Python:
 
 ```bash
 kt run @cool-creatures/creatures/my-agent
-kt terrarium run @cool-creatures/terrariums/my-team
+kt run @cool-creatures/terrariums/my-team --mode tui
 ```
 
 ```python
@@ -507,7 +532,7 @@ src/kohakuterrarium/
   terrarium/         # Runtime engine: creature graph, topology, channels, output wiring, hot-plug
   builtins/          # Built-in tools, sub-agents, I/O modules, TUI, user commands, CLI UI
   builtin_skills/    # Markdown skill manifests for on-demand docs
-  session/           # Session persistence, SessionReader, memory search, embeddings
+  session/           # Session persistence, SessionReader, history search, embeddings
   serving/           # Launch/transport helpers
   api/               # FastAPI HTTP + WebSocket adapters over Studio and Terrarium
   compose/           # Composition algebra primitives
@@ -535,7 +560,7 @@ Full docs live in [`docs/`](docs/en/README.md).
 [First Creature](docs/en/tutorials/first-creature.md) · [First Terrarium](docs/en/tutorials/first-terrarium.md) · [First Python Embedding](docs/en/tutorials/first-python-embedding.md) · [First Custom Tool](docs/en/tutorials/first-custom-tool.md) · [First Plugin](docs/en/tutorials/first-plugin.md)
 
 ### Guides
-[Getting Started](docs/en/guides/getting-started.md) · [Creatures](docs/en/guides/creatures.md) · [Terrariums](docs/en/guides/terrariums.md) · [Sessions](docs/en/guides/sessions.md) · [Memory](docs/en/guides/memory.md) · [Configuration](docs/en/guides/configuration.md) · [Programmatic Usage](docs/en/guides/programmatic-usage.md) · [Composition](docs/en/guides/composition.md) · [Custom Modules](docs/en/guides/custom-modules.md) · [Plugins](docs/en/guides/plugins.md) · [MCP](docs/en/guides/mcp.md) · [Packages](docs/en/guides/packages.md) · [Serving](docs/en/guides/serving.md) · [Laboratory](docs/en/guides/laboratory.md) · [Docker deployment](docs/en/guides/deployment-docker.md) · [systemd deployment](docs/en/guides/deployment-systemd.md) · [Reverse-proxy deployment](docs/en/guides/deployment-reverse-proxy.md) · [Examples](docs/en/guides/examples.md)
+[Getting Started](docs/en/guides/getting-started.md) · [Creatures](docs/en/guides/creatures.md) · [Terrariums](docs/en/guides/terrariums.md) · [Sessions](docs/en/guides/sessions.md) · [History search](docs/en/guides/history-search.md) · [Configuration](docs/en/guides/configuration.md) · [Programmatic Usage](docs/en/guides/programmatic-usage.md) · [Composition](docs/en/guides/composition.md) · [Custom Modules](docs/en/guides/custom-modules.md) · [Plugins](docs/en/guides/plugins.md) · [MCP](docs/en/guides/mcp.md) · [Packages](docs/en/guides/packages.md) · [Serving](docs/en/guides/serving.md) · [Laboratory](docs/en/guides/laboratory.md) · [Docker deployment](docs/en/guides/deployment-docker.md) · [systemd deployment](docs/en/guides/deployment-systemd.md) · [Reverse-proxy deployment](docs/en/guides/deployment-reverse-proxy.md) · [Examples](docs/en/guides/examples.md)
 
 ### Concepts
 [Glossary](docs/en/concepts/glossary.md) · [Why KohakuTerrarium](docs/en/concepts/foundations/why-kohakuterrarium.md) · [What is an agent](docs/en/concepts/foundations/what-is-an-agent.md) · [Composing an agent](docs/en/concepts/foundations/composing-an-agent.md) · [Modules](docs/en/concepts/modules/README.md) · [Agent as a Python object](docs/en/concepts/python-native/agent-as-python-object.md) · [Composition algebra](docs/en/concepts/python-native/composition-algebra.md) · [Multi-agent](docs/en/concepts/multi-agent/README.md) · [Patterns](docs/en/concepts/patterns.md) · [Boundaries](docs/en/concepts/boundaries.md)
@@ -582,7 +607,7 @@ Responsibilities stay separated: creatures own reasoning and tools, the engine o
 ### Installation & Setup
 
 **What Python version is required?**
-Python 3.10 or higher; **3.12+ is recommended** (that's what CI validates). Install via `pip install kohakuterrarium`.
+None with the one-line installer, which brings its own Python. For `pip install kohakuterrarium`, only Python 3.12 and newer is tested.
 
 **Which LLM providers are supported?**
 Codex OAuth, OpenAI/OpenRouter-style providers, native Anthropic, Google Gemini, Kimi Code, GLM Coding Plan, local OpenAI-compatible servers (Ollama, vLLM), and other OpenAI-compatible cloud providers. Configure with `kt login`, `kt config llm add`, or provider API keys. `kt doctor` verifies the setup.
@@ -618,7 +643,7 @@ Use Terrarium recipes / channels / output wiring for horizontal teams. Use `comp
 Run `kt doctor` first. It checks provider auth, profile resolution, and config validity in one shot. Then check network connectivity and API key validity.
 
 **How do I debug agent behavior?**
-Use `kt run --verbose` for detailed logs. Resume or inspect prior work with `kt resume`, search it with `kt search`, replay it with `SessionReader`, or use the Studio session viewer in the web/desktop UI.
+Use `kt run --log-level DEBUG` for detailed logs. Resume or inspect prior work with `kt resume`, search it with `kt search`, replay it with `SessionReader`, or use the Studio session viewer in the web/desktop UI.
 
 **Where can I get help?**
 - QQ Group: 1097666427

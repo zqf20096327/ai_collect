@@ -179,7 +179,7 @@ irm https://cdn.jsdelivr.net/npm/dreamcontext/install.ps1 | iex
 >
 > **Installing the Windows app by hand?** [`dreamcontext-beta_x64-setup.exe`](https://github.com/meanllbrl/dreamcontext/releases/latest/download/dreamcontext-beta_x64-setup.exe) is not code-signed yet, so the first time you run it Windows SmartScreen says "Windows protected your PC": click **More info → Run anyway**. It installs for your user only (no admin), and from then on the app updates itself.
 
-**Manual install (npm):**
+**Manual install (npm), only without the desktop app** (on a Mac the app brings its own `dreamcontext` command and keeps it current):
 
 ```bash
 npm install -g dreamcontext
@@ -873,9 +873,4 @@ dreamcontext upgrade [--check] / update  # CLI upgrade / refresh installed proje
 dreamcontext notify <title> [body] [--session <id> | --session-stdin | --automation <slug>] [--file <path>] [--vault <name>] [--link <url>]
                                          # A macOS banner whose click opens the exact chat, thread or page
 dreamcontext notify --owner <title> [body] [--vault <name>]
-                                         # An agent reaching the owner everywhere: phone app, Telegram and Mac at once
-```
-
-## Design Principles
-
-- **O
+                                         # 

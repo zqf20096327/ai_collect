@@ -143,7 +143,8 @@ not straight away. The bot replies at once to say what that review will
 evaluate, and when the comment names no `path:line` it says that nothing will
 be cleared. A trailing question mark (`@thrillhousebot resolved?`) makes it a
 question, which changes nothing. `resolved` is not `/resolve`: `/resolve`
-resolves review threads and does nothing to a finding that never opened one.
+resolves review threads and closes no finding, so the next review still counts
+and checks each one.
 
 **Learnings.** `/learnings`, `/remember` and `/forget` work only when the
 deployment sets `REVIEW_LEARNINGS_ENABLED=true`; otherwise the bot replies that
@@ -590,6 +591,35 @@ of the same commit was posted first (`reason=ALREADY_REVIEWED`), or when the PR
 was converted to a draft while it waited and drafts are skipped
 (`reason=DRAFT`; marking the PR ready reviews it). A kept review that a newer
 push of the same PR replaces is not counted: the newer push is reviewed.
+
+### Reviews a restart interrupts
+
+A review that is still running when the bot stops, whether on `SIGTERM` past
+the drain time or in a crash, is run again after the next start, once
+(`REVIEW_RERUN_INTERRUPTED_ENABLED`, default `true`). Only an interruption
+counts, never a review that failed for another reason, and only one from the
+last 24 hours; at most the 20 newest are looked at, two seconds apart. A re-run
+that is interrupted too is not run a third time.
+
+The pull request is read first. It is left alone when it was closed, merged or
+paused, when its account is no longer served, or when any review of it started
+since. An automatic review also passes the draft, label, author and base-branch
+filters again and takes a slot like any other. A `/review` keeps bypassing
+them. Commits pushed while the bot was down are part of the re-run: it reviews
+the current head.
+
+What the interrupted review had already posted is not posted again. A verdict
+that reached the pull request stands, and nothing is re-run unless commits were
+pushed since. Findings that got their thread are read as an earlier round's, so
+the re-run posts only the rest. A check run left in progress is concluded as
+cancelled, or, when `DASHBOARD_URL` is set, as the posted review says.
+
+If GitHub cannot be read, the bot tries again for about 40 minutes. After that,
+or at once when GitHub refuses, the review is counted as skipped
+(`reason=INTERRUPTED_NOT_RERUN`), and the next start tries again within those
+24 hours. Set `REVIEW_RERUN_INTERRUPTED_ENABLED=false` to leave interrupted
+reviews to the next push or `/review`. A review that was only waiting for its
+turn when the bot stopped is not run again.
 
 ### Dimension routing
 
@@ -1566,31 +1596,4 @@ cases:
   deduplicator's measure, or a title using two of the rule's words.
 - For a secret, it sits on the matched line and its title uses one of the
   rule's words.
-- For a generic secret assigned to a distinctive name (`apiToken`,
-  `SCHEDULER_API_TOKEN`), its title makes a secret claim and its text names
-  that identifier, at any distance. A finding in a documentation or
-  configuration file of the same pull request that names the identifier with a
-  credential word, or names the environment key it stands in for with a
-  credential claim in its title, is dropped the same way.
-- For an IaC rule, it is within three lines and its title uses a word that
-  names that rule's defect (`root`, `privileged`,
-  `hostNetwork`/`hostPID`/`hostIPC`, `SSH`/`RDP`/`WinRM`/`Telnet`, `public`,
-  `wildcard`/`administrator`, `encryption`/`encrypted`/`unencrypted`) and no
-  word naming a neighbouring defect (`filesystem`, `read-only`, `writable`,
-  `root-owned`, `subnet`).
-
-A title that only names a key (`PAYMENT_API_KEY is never read`) is a different
-defect and is kept. Nearby detections are indexed by file and line; distant
-secret duplicates are looked up by the identifiers their text names.
-
-An
-environment key aliases a secret only when its fallback expression reads that
-secret's simple identifier, or a comment directly above the declaration names
-the key. SQL/Lua `--` and HTML/XML/SVG `<!--` comments are recognized in
-those file types, along with `//`, `#`, `/*` and `*` comment lines. INI and
-systemd unit files accept `;`, including unit drop-in `.conf` files under
-`name.service.d/` or `service.d/` (and the other unit types); an arbitrary
-`.conf` extension does not establish this syntax. Properties files accept `!`.
-A complete standalone Python triple-quoted string (plain, raw or Unicode)
-may document the next declaration, with only whitespace or a trailing `#`
-comment after its closing delimiter. Ass
+- For a generic secret assigned to a distincti

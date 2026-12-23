@@ -17,7 +17,7 @@ Edit CMS content directly on your live pages. Annotate everything else.
 - **Per-Collection Configuration** — Enable or disable editing per Payload collection
 
 ## Demo
-https://github.com/user-attachments/assets/746a7f89-88c8-44b0-87ff-1c53a08c028f
+https://github.com/user-attachments/assets/ba338fb2-cd1d-482b-b476-0061cffa21bf
 
 ## Installation
 
@@ -155,6 +155,8 @@ pnpm dev
 
 Visit [http://localhost:3000](http://localhost:3000) to see the demo app.
 
+On first startup, the demo seeds the Tailark Dusk homepage. Later starts preserve edits. Run `pnpm seed` from the project root to replace the Home hero and layout and publish the seeded page again. This uses the database configured in `dev/.env`. An authenticated `POST /next/seed` performs the same reset.
+
 If you already have a SQLite demo database from before the block conversion, run `node dev/scripts/migrate-block-rich-text.mjs` with Node 24 before starting the dev server. The script backs up the database and converts the existing block and item copy in both pages and page versions. Fresh demo databases use the new fields automatically.
 
 ### Testing & Linting
@@ -184,7 +186,7 @@ Publishing uses npm trusted publishing from `release.yml` with the GitHub enviro
 
 This plugin is based on [Agentation](https://github.com/benjitaylor/agentation) by [Benji Taylor](https://github.com/benjitaylor). The original project provides an annotation toolbar for visual feedback on web pages. This plugin adapts those concepts and integrates them with Payload CMS for inline content editing and draft-aware annotation workflows.
 
-The dev server website design is based on [Tailark's Mist component kit](https://github.com/tailark/blocks) by [Méschac Irung](https://github.com/Meschacirung).
+The demo homepage adapts [Tailark’s Dusk Landing 7](https://tailark.com/pages/dusk/dusk/landing/seven?fullscreen=true) by [Méschac Irung](https://github.com/Meschacirung) into editable Payload blocks. The [original Tailark components](https://github.com/tailark/blocks) are available under the [MIT license](dev/blocks/Dusk/LICENSE.md).
 
 ## License
 

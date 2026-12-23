@@ -63,6 +63,12 @@ The sample style packs are not part of the skill: clone this repository, then ru
 **3. Ask for a video.** Say what you want in plain words: pick a row from [Five ways to make a video](#five-ways-to-make-a-video)
 and change the topic or the path.
 
+**Optional: generate pictures and clips with [CawCut](https://www.cawcut.com/).** VN-Design works without it. Use it
+when you have no picture or footage for a scene. CawCut is a creative workflow tool that turns ideas into structured,
+automated and reusable processes for making and editing content, with mainstream image and video models. Connect its
+MCP server, `https://mcp.cawcut.com/mcp`, and sign in ([steps for each agent](https://www.cawcut.com/mcp#skill-install)).
+Generating costs CawCut credits and sends your prompt to CawCut, and the agent asks you first.
+
 <!-- TODO(DESIGN-07): three annotated screenshots of turning on the MCP server in VN (Auto Edit -> MCP Server, copy the configuration). Put them in a <details> so they do not take the first screen. -->
 
 ## Made with VN-Design
@@ -70,60 +76,133 @@ and change the topic or the path.
 A style pack saves a look: the files, the recipe and the honest list of what VN can and cannot reproduce, so the next
 video is made the same way and others can use it. Click a preview to open the pack.
 
-<table width="100%">
+### Character Animation
+
+
+<table width="50%">
 <tr>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/bust-face-expressions"><img src="docs/assets/sample-bust-face-expressions.webp" width="182" height="102" alt="A flat bust-shot character in a red sweater on a dark navy background: her head tilts and her face changes between a smile, a wink, heart eyes and surprise while headwear pops up on her head, one piece after another"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/body-pose-actions"><img src="docs/assets/sample-body-pose-actions.webp" width="182" height="102" alt="A flat full-body runner on a dark navy parkour course: an opening shot of the course, a speed vault over a box, a jump-up climb onto a tall block, a leap across a gap, a drop from a deck and a forward roll, cut in six shots"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/splitscreen-relay-montage"><img src="docs/assets/sample-splitscreen-relay-montage.webp" width="182" height="102" alt="A 16:9 montage on a black background: slanted coloured strips, then bands, columns and a grid of cells fill the frame one after another and cut to black, ending on a full-screen colour field"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/beat-photo-stack"><img src="docs/assets/sample-beat-photo-stack.webp" width="182" height="102" alt="A dark 16:9 frame with white words in the four corners and a bracket on each side; a tilted photo lands in the centre every 0.2 seconds, each at a different angle, so a pile of photos grows, while soft streaks sweep sideways behind it"></a></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="top"><sub><b>Bust face expressions</b></sub><br><sub>a bust that changes face</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Body pose actions</b></sub><br><sub>35 joint-angle actions</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Splitscreen relay montage</b></sub><br><sub>a split-screen montage</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Beat photo stack</b></sub><br><sub>a growing pile of photos</sub></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/through-the-year-recap"><img src="docs/assets/sample-through-the-year-recap.webp" width="182" height="102" alt="A 16:9 year-in-review mini-vlog built only from VN colour blocks: a year knockout rolls up to 2026 and zooms through the digits, a serif title card says And with that the 2026 season comes to an end, then a different colour block cuts in every 0.3 seconds under four white corner labels"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/courseware/signal-card-promo"><img src="docs/assets/sample-signal-card-promo-anim.webp" width="182" height="102" alt="A dark card with a big number, a row of names and an orange card with a large title"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/effects/ai"><img src="docs/assets/sample-effects-ai-claude-code.webp" width="182" height="102" alt="A dark terminal window with a rounded welcome panel, a pixel mascot, tips and recent activity; a prompt about making a 15 second intro is typed, then a reply and three tool calls follow, each with a counting Running line that turns into its result"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/courseware/film-chapter-cards"><img src="docs/assets/sample-film-chapter-cards-anim.webp" width="182" height="102" alt="A wide film title card on a warm light-leak backdrop with a cream serif title"></a></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="top"><sub><b>Through the year recap</b></sub><br><sub>a year in review</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Signal card promo</b></sub><br><sub>cards with a huge title</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>AI interface scenes</b></sub><br><sub>chat, terminal and agent screens</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Film chapter cards</b></sub><br><sub>2.35:1 chapter titles</sub></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/datachart-motion-kit"><img src="docs/assets/sample-datachart-number-compare.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: a big number rolls up to 4.8M, a second number and a short bar appear, and a 15x ratio rolls in"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/datachart-motion-kit"><img src="docs/assets/sample-datachart-progress-rank.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: six city bars grow in rank order with a 40 percent threshold line and the cities above it highlighted"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/datachart-motion-kit"><img src="docs/assets/sample-datachart-line-trend.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: two lines fall over three years, the focus line ends with a minus 45 percent headline and a 4M label"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/datachart-motion-kit"><img src="docs/assets/sample-datachart-rose-donut.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: five rose-donut sectors grow around a picture frame, with a rolling 52 percent headline bar"></a></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="top"><sub><b>DataChart Motion Kit</b></sub><br><sub>number roll and ratio compare</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>DataChart Motion Kit</b></sub><br><sub>progress bars and ranking</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>DataChart Motion Kit</b></sub><br><sub>timeline line trend</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>DataChart Motion Kit</b></sub><br><sub>rose donut with a picture frame</sub></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/showreel-hud-promo"><img src="docs/assets/sample-showreel-hud-promo.webp" width="102" height="182" alt="The first 5 seconds of a vertical showreel promo: a black HUD screen with a typed terminal line and an orange dot, then an orange scene with the words MEASURE and BUILD in heavy type, then a cream scene with simple shapes and an italic serif word"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/pendulum-spotlight-steps"><img src="docs/assets/sample-pendulum-spotlight-steps.webp" width="102" height="182" alt="A vertical explainer: an orange ball swings like a pendulum and a spotlight reveals the words CLAUDE CLONES THE viral hit, then a rounded timeline lists the steps of how it works with small switch and terminal widgets"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/talk-nametag-kit"><img src="docs/assets/sample-talk-nametag-kit.gif" width="102" height="182" alt="A vertical 24 second talking-head sample: a woman speaks to camera while eight different name cards slide in over the lower left one after another, from a thin accent line to a news bar, a rounded pill with a step number, a neon strip and an outlined frame, each showing a name and a job title"></a></td>
-<td width="25%" align="center" valign="bottom"><a href="packs/video-style/linework-explainer-kit"><img src="docs/assets/sample-linework-explainer-kit.gif" width="102" height="182" alt="A vertical 27 second explainer in a hand-drawn stick-figure look on warm paper: a two-line heading, a worried stick figure beside a yellow sticky note, a red forgetting curve drawn on axes, stacked review notes and a cheering figure, with a two-line caption at the bottom"></a></td>
-</tr>
-<tr>
-<td width="25%" align="center" valign="top"><sub><b>Showreel HUD promo</b></sub><br><sub>a 15 s promo on the beat</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Pendulum spotlight steps</b></sub><br><sub>an explainer, no footage</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Talk nametag kit</b></sub><br><sub>14 name cards for talking heads</sub></td>
-<td width="25%" align="center" valign="top"><sub><b>Linework Explainer Kit</b></sub><br><sub>stick-figure explainers</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/character/bust-face-expressions"><img src="docs/assets/sample-bust-face-expressions.webp" width="182" height="102" alt="A flat bust-shot character in a red sweater on a dark navy background: her head tilts and her face changes between a smile, a wink, heart eyes and surprise while headwear pops up on her head, one piece after another"></a><br><sub><b>Bust Face Expressions</b></sub><br><sub>a bust that changes face</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/character/body-pose-actions"><img src="docs/assets/sample-body-pose-actions.webp" width="182" height="102" alt="A flat full-body runner on a dark navy parkour course: an opening shot of the course, a speed vault over a box, a jump-up climb onto a tall block, a leap across a gap, a drop from a deck and a forward roll, cut in six shots"></a><br><sub><b>Body Pose Actions</b></sub><br><sub>35 joint-angle actions</sub></td>
 </tr>
 </table>
+
+### Montage
+
+
+<table width="75%">
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/montage/splitscreen-relay-montage"><img src="docs/assets/sample-splitscreen-relay-montage.webp" width="182" height="102" alt="A 16:9 montage on a black background: slanted coloured strips, then bands, columns and a grid of cells fill the frame one after another and cut to black, ending on a full-screen colour field"></a><br><sub><b>Splitscreen Relay Montage</b></sub><br><sub>a split-screen montage</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/montage/beat-photo-stack"><img src="docs/assets/sample-beat-photo-stack.webp" width="182" height="102" alt="A dark 16:9 frame with white words in the four corners and a bracket on each side; a tilted photo lands in the centre every 0.2 seconds, each at a different angle, so a pile of photos grows, while soft streaks sweep sideways behind it"></a><br><sub><b>Beat Photo Stack</b></sub><br><sub>a growing pile of photos</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/montage/through-the-year-recap"><img src="docs/assets/sample-through-the-year-recap.webp" width="182" height="102" alt="A 16:9 year-in-review mini-vlog built only from VN colour blocks: a year knockout rolls up to 2026 and zooms through the digits, a serif title card says And with that the 2026 season comes to an end, then a different colour block cuts in every 0.3 seconds under four white corner labels"></a><br><sub><b>Through The Year Recap</b></sub><br><sub>a year in review</sub></td>
+</tr>
+</table>
+
+### Talking head
+
+
+<table width="100%">
+<tbody>
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/talking-head/talk-lime"><img src="docs/assets/sample-talk-lime-chart-reel.webp" width="182" height="102" alt="A 16:9 talking-head sample in an orange-black look, four effects one after another: a line that draws itself and tags its peak next to a round speaker window, a five-row ranking beside the speaker, five bars that rise with a growth tag, and four counting percentages with progress bars"></a><br><sub><b>Talk Lime</b></sub><br><sub>four chart looks in one video</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/talking-head/talk-lime"><img src="docs/assets/sample-talk-lime-signals.webp" width="182" height="102" alt="A 16:9 talking-head sample in an orange-black look: the speaker in a rounded window on the left, a two-colour title, and four percentages that count up with progress bars, one of them in the accent colour"></a><br><sub><b>Talk Lime</b></sub><br><sub>counting percentages and bars</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/talking-head/talk-lime"><img src="docs/assets/sample-talk-lime-growth.webp" width="182" height="102" alt="A 16:9 talking-head sample in an orange-black look: five bars rise one after another from grey through sand and amber to orange, the last one with a plus 328 percent tag, and a round speaker window at the right"></a><br><sub><b>Talk Lime</b></sub><br><sub>bars rise, the last gets a tag</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/talking-head/talk-lime"><img src="docs/assets/sample-talk-lime-ranking.webp" width="182" height="102" alt="A 16:9 talking-head sample in an orange-black look: the speaker in a rounded window on the left and a five-row ranking with bars and scores sliding in, the first row highlighted"></a><br><sub><b>Talk Lime</b></sub><br><sub>a ranking, first row lit</sub></td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/talking-head/talk-nametag-kit"><img src="docs/assets/sample-talk-nametag-kit.gif" width="102" height="182" alt="A vertical 24 second talking-head sample: a woman speaks to camera while eight different name cards slide in over the lower left one after another, from a thin accent line to a news bar, a rounded pill with a step number, a neon strip and an outlined frame, each showing a name and a job title"></a><br><sub><b>Talk Nametag Kit</b></sub><br><sub>14 name cards for talking heads</sub><br><img src="docs/assets/spacer.png" width="182" height="1" alt=""></td>
+<td width="25%" align="center" valign="top"><a href="packs/talking-head/talking-head-panel-kit"><img src="docs/assets/sample-talking-head-panel-kit.webp" width="102" height="182" alt="A vertical 12 second talking-head sample: a cut-out speaker fills the lower half while a white card in a pale grid panel shows a new clip every three seconds, with a short phrase under the card and bold word captions under the face"></a><br><sub><b>Talking Head Panel Kit</b></sub><br><sub>cut-out speaker and panels</sub><br><img src="docs/assets/spacer.png" width="182" height="1" alt=""></td>
+</tr>
+</tbody>
+</table>
+
 
 <sub>Looping previews cut from videos made with the sample packs, exported from VN.</sub>
 
 <!-- TODO(DESIGN-10): one 16:9 preview per pack, same size and tone (swiss-grid-stat-cards, panel-talk-clips, science-explainer and stickman-director-styles are missing). -->
+
+### Data charts
+
+
+<table width="100%">
+<tbody>
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-number-compare.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: a big number rolls up to 4.8M, a second number and a short bar appear, and a 15x ratio rolls in"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>number roll and ratio compare</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-progress-rank.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: six city bars grow in rank order with a 40 percent threshold line and the cities above it highlighted"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>progress bars and ranking</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-line-trend.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: two lines fall over three years, the focus line ends with a minus 45 percent headline and a 4M label"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>timeline line trend</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-rose-donut.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: five rose-donut sectors grow around a picture frame, with a rolling 52 percent headline bar"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>rose donut with a photo frame</sub></td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-diverging-bars.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: two sets of bars grow left and right of a centre line, with plus and minus value labels"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>diverging bars</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-donut-list.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: a donut ring with a rolling total in the centre and a four-row ranked list where the first row is highlighted"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>donut ring with a ranked list</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-highlight-card.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: highlighted text lines on a dark card next to a tilted 70 percent sticker with a small caption"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>highlight card, tilted sticker</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/data-chart/datachart-motion-kit"><img src="docs/assets/sample-datachart-kpi-share-bar.gif" width="182" height="102" alt="A 16:9 then 9:16 data-chart demo in an orange-white theme: four big numbers roll up above small progress bars, followed by a four-colour share bar"></a><br><sub><b>DataChart Motion Kit</b></sub><br><sub>KPI numbers and a share bar</sub></td>
+</tr>
+</tbody>
+</table>
+
+### Courseware and explainers
+
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/courseware/linework-explainer-kit"><img src="docs/assets/sample-linework-explainer-kit.gif" width="102" height="182" alt="A vertical 27 second explainer in a hand-drawn stick-figure look on warm paper: a two-line heading, a worried stick figure beside a yellow sticky note, a red forgetting curve drawn on axes, stacked review notes and a cheering figure, with a two-line caption at the bottom"></a><br><sub><b>Linework Explainer Kit</b></sub><br><sub>stick-figure explainers</sub><br><img src="docs/assets/spacer.png" width="182" height="1" alt=""></td>
+<td width="25%" align="center" valign="top"><a href="packs/courseware/pendulum-swing-wipe"><img src="docs/assets/sample-pendulum-swing-wipe-ink-dark.webp" width="102" height="182" alt="A vertical cream card with no footage and a voice-over: a pendulum string is the edge of a wipe that swaps one question phrase for the next, and the swing ends with a red dot landing on the full stop of the answer word."></a><br><sub><b>Pendulum Swing Wipe</b></sub><br><sub>ink-dark: a voiced string wipe</sub><br><img src="docs/assets/spacer.png" width="182" height="1" alt=""></td>
+<td width="25%" align="center" valign="top"><a href="packs/courseware/pendulum-swing-wipe"><img src="docs/assets/sample-pendulum-swing-wipe-lime-glow.webp" width="102" height="182" alt="A vertical blue glow card with no footage: a pendulum with a rounded logo mark swings, its string wipes one bold question for the next, with sound effects on every half swing."></a><br><sub><b>Pendulum Swing Wipe</b></sub><br><sub>lime-glow: a bobbing logo card</sub><br><img src="docs/assets/spacer.png" width="182" height="1" alt=""></td>
+<td width="25%" align="center" valign="top"><a href="packs/courseware/pendulum-spotlight-steps"><img src="docs/assets/sample-pendulum-spotlight-steps.webp" width="102" height="182" alt="A vertical explainer: an orange ball swings like a pendulum and a spotlight reveals the words CLAUDE CLONES THE viral hit, then a rounded timeline lists the steps of how it works with small switch and terminal widgets"></a><br><sub><b>Pendulum Spotlight Steps</b></sub><br><sub>an explainer, no footage</sub><br><img src="docs/assets/spacer.png" width="182" height="1" alt=""></td>
+</tr>
+</table>
+
+### Diagrams Steps
+
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/effects/diagrams-steps"><img src="docs/assets/sample-effects-diagrams-steps-split-triptych.webp" width="182" height="102" alt="A dark 16:9 page with a video card in the middle and a progress bar under it; two tilted tiles fan out from behind it and count up to 50 percent each, under a two-colour title"></a><br><sub><b>Split Triptych</b></sub><br><sub>video card and counting tiles</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/diagrams-steps"><img src="docs/assets/sample-effects-diagrams-steps-row-spotlight.webp" width="182" height="102" alt="A dark 16:9 page with a two-colour heading over four ranked rows, each with an icon, a name, a bar and a percentage; a green highlight box sweeps down the rows and locks onto the second one while the others dim and a tag appears"></a><br><sub><b>Row Spotlight</b></sub><br><sub>a ranked list, a highlight box</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/diagrams-steps"><img src="docs/assets/sample-effects-diagrams-steps-pan-trail.webp" width="182" height="102" alt="A dark 16:9 scene of three picture cards: a big picture settles into the first card, coloured tags and thin connectors appear, the view pans along the three cards and pulls back to a row under a heading"></a><br><sub><b>Pan Trail</b></sub><br><sub>cards linked by connectors</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/diagrams-steps"><img src="docs/assets/sample-effects-diagrams-steps-clip-sampler.webp" width="182" height="102" alt="A dark 16:9 page with a video player, a two-colour title and a short line; every 0.8 seconds the picture flashes and a still frame drops into the next of six numbered slots, with its time under it"></a><br><sub><b>Clip Sampler</b></sub><br><sub>a clip sampled into stills</sub></td>
+</tr>
+</table>
+
+### Logo Stings
+
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/effects/logo-stings"><img src="docs/assets/sample-effects-logo-stings-spotlight.webp" width="182" height="102" alt="A soft spotlight searches a graphite stage, then lands on a white app icon with the name VN Video Editor and its slogan under it"></a><br><sub><b>Spotlight</b></sub><br><sub>a spotlight lands on a logo</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/logo-stings"><img src="docs/assets/sample-effects-logo-stings-ink-bloom.webp" width="182" height="102" alt="A blue ink drop falls onto cream paper, blooms into a cloud on a cool white page and the UniFi icon and wordmark with the line Rethinking IT show through it"></a><br><sub><b>Ink Bloom</b></sub><br><sub>ink blooms into a logo</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/logo-stings"><img src="docs/assets/sample-effects-logo-stings-flood-sting.webp" width="182" height="102" alt="A ring hops across a row of five app tiles and picks the logo, then a dark navy sky with a thin glowing blue arc opens behind the CawCut logo, its name and its slogan"></a><br><sub><b>Flood Sting</b></sub><br><sub>a ring picks the logo</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/logo-stings"><img src="docs/assets/sample-effects-logo-stings-gravity-grid.webp" width="182" height="102" alt="A blue perspective grid sags into a well as a light blue mass falls through it, then the CawPlan logo, its name and its slogan settle inside a glowing ring"></a><br><sub><b>Gravity Grid</b></sub><br><sub>a mass bends a grid</sub></td>
+</tr>
+</table>
+
+### Graphic Looks
+
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/effects/graphic-looks"><img src="docs/assets/sample-effects-graphic-looks-synthwave.webp" width="182" height="102" alt="A night sky with a violet haze over a perspective grid: a yellow-to-pink sun cut by thin stripes sits on the horizon and the grid scrolls toward it"></a><br><sub><b>Synthwave</b></sub><br><sub>a neon horizon, a striped sun</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/graphic-looks"><img src="docs/assets/sample-effects-graphic-looks-brick-mosaic.webp" width="182" height="102" alt="Toy bricks in orange, violet, black and yellow drop in row by row from the bottom and build a pixel play button in a rounded frame with a progress bar"></a><br><sub><b>Brick Mosaic</b></sub><br><sub>toy bricks build a play button</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/graphic-looks"><img src="docs/assets/sample-effects-graphic-looks-comic-panels.webp" width="182" height="102" alt="A cream comic page with ink speed lines cracks along slanted gutters into an orange panel with a black burst that says ACTION"></a><br><sub><b>Comic Panels</b></sub><br><sub>a comic page cracks open</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/graphic-looks"><img src="docs/assets/sample-effects-graphic-looks-blueprint.webp" width="182" height="102" alt="An orange video camera on a cream ground wipes into a navy blueprint sheet, where it is redrawn in white lines with dimensions and a label"></a><br><sub><b>Blueprint</b></sub><br><sub>a camera wipes to blueprint</sub></td>
+</tr>
+</table>
+
+### Product Scenes
+
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top"><a href="packs/effects/product-scenes"><img src="docs/assets/sample-effects-product-scenes-device-grows-around.webp" width="182" height="102" alt="A name types in on a dark page, a phone frame grows around it and the screen fills with a dashboard of charts and numbers"></a><br><sub><b>Device Grows Around</b></sub><br><sub>a phone grows around the app</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/product-scenes"><img src="docs/assets/sample-effects-product-scenes-heat-drain-reveal.webp" width="182" height="102" alt="A glowing orange calendar rises, its heat drains down the grid and a clean dark month calendar remains"></a><br><sub><b>Heat Drain Reveal</b></sub><br><sub>a hot calendar drains clean</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/product-scenes"><img src="docs/assets/sample-effects-product-scenes-ai-image-grid.webp" width="182" height="102" alt="A prompt card types a request for a sailboat picture, four noisy tiles resolve into pictures and one grows into a large picture with its details"></a><br><sub><b>AI Image Grid</b></sub><br><sub>a prompt becomes a grid</sub></td>
+<td width="25%" align="center" valign="top"><a href="packs/effects/product-scenes"><img src="docs/assets/sample-effects-product-scenes-macro-click.webp" width="182" height="102" alt="A close-up of an editor toolbar: the pointer clicks Publish, the button turns into a green v2 check and the view pulls back to the whole editor"></a><br><sub><b>Macro Click</b></sub><br><sub>a close-up click, pull back</sub></td>
+</tr>
+</table>
 
 ## Five ways to make a video
 
@@ -243,9 +322,11 @@ repository; a pack ships only files you may license.
 <details>
 <summary>Does it need a video model, or cost credits?</summary>
 
-No video model. Reading a reference needs ffmpeg and nothing else. VN credits are spent only by VN's own paid tools (its
-voice, cloud captions, AI transitions, AI cutout); the plan lists them and what uploads your media before anything starts,
-and the agent quotes each price before it calls.
+No video model is required. Reading a reference needs ffmpeg and nothing else. VN credits are spent only by VN's own paid
+tools (its voice, cloud captions, AI transitions, AI cutout); the plan lists them and what uploads your media before
+anything starts, and the agent quotes each price before it calls. If you connect the optional CawCut MCP server to
+generate pictures or clips, that costs CawCut credits and sends the prompt to CawCut, and the agent asks before it
+generates.
 
 </details>
 

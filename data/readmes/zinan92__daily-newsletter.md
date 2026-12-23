@@ -84,6 +84,7 @@ cron 启动时 PATH 很短：`run-daily.sh` 会自动用仓库里的 `.venv`；�
 | `deepseek` + 自定义端点 | API | 任何 OpenAI 兼容的 `/chat/completions`（如 OpenRouter、Kimi、Qwen） | `PARKIO_DEEPSEEK_KEY` + `PARKIO_DEEPSEEK_ENDPOINT` + `PARKIO_DEEPSEEK_MODEL` |
 | `anthropic` | API | Anthropic API key | `ANTHROPIC_API_KEY`（模型默认 `claude-sonnet-5-5`，可改 `PARKIO_ANTHROPIC_MODEL`） |
 | `claude` | CLI | 装好 Claude Code 并登录过（`claude` 能用） | 不用填 key |
+| `gemini` | CLI | Gemini CLI 与 Google API key | `GEMINI_API_KEY` 或 `GOOGLE_API_KEY` |
 | `codex` | CLI | 装好 Codex CLI 并 `codex login` | 不用填 key |
 
 一天的日报大约要几十次 AI 调用。`PARKIO_LLM_FALLBACK_PROVIDER` 可以再指定一个备用的，主的挂了自动换。
@@ -306,12 +307,15 @@ python3 send-feishu-digest.py --date "$(date +%F)"   # Feishu：发送完整正�
 | 变量 | 说明 | 默认值 |
 |------|------|--------|
 | `PARKIO_HOME` | Park-IO 数据根目录 | `~/park-io` |
-| `PARKIO_LLM_PROVIDER` | LLM 提供方：API `deepseek` / `anthropic`，CLI `claude` / `codex` | `deepseek` |
+| `PARKIO_LLM_PROVIDER` | LLM 提供方：API `deepseek` / `anthropic`，CLI `claude` / `codex` / `gemini` | `deepseek` |
 | `PARKIO_SOURCES` | 来源清单路径 | `$PARKIO_HOME/_source management/sources.md`，没有就用仓库里的 `sources.md` |
 | `ANTHROPIC_API_KEY` | Anthropic 官方 API key（`anthropic` provider） | 无 |
 | `PARKIO_ANTHROPIC_MODEL` / `PARKIO_ANTHROPIC_ENDPOINT` | Anthropic 模型 / 端点 | 官方 key：`claude-sonnet-5-5` / `api.anthropic.com`；CLIProxy：见下 |
 | `PARKIO_CLAUDE_BIN` / `PARKIO_CLAUDE_MODEL` | Claude Code CLI 路径 / 模型（`claude` provider） | `claude` / CLI 默认 |
 | `PARKIO_LLM_FALLBACK_PROVIDER` | 主 LLM 余额/临时故障时的备用 provider；可选 `codex`、`anthropic`、`none` | `codex`（主 provider 为 DeepSeek 时） |
+| `PARKIO_GEMINI_BIN` | Gemini CLI 可执行文件，定时任务建议设为绝对路径 | `gemini` |
+| `PARKIO_GEMINI_MODEL` | 请求的模型，实际服务模型见运行日志里的 `served` | `gemini-2.5-flash` |
+| `PARKIO_GEMINI_KEY_ENV_FILE` | 可选。只读取文件中的 Google API key 赋值，不执行其中的命令 | 空 |
 | `PARKIO_CODEX_BIN` | Codex CLI 可执行文件 | `codex` |
 | `PARKIO_CODEX_WORKDIR` | Codex fallback 的工作目录；应保持为只读、隔离目录 | `/tmp` |
 | `PARKIO_DEEPSEEK_KEY` | DeepSeek API key（或写入 `~/park-io/_secrets/deepseek-key`） | 无（必填） |

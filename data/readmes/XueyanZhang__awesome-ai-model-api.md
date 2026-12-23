@@ -32,6 +32,7 @@ If this list helps you, please give it a star ⭐
   - [ModelFold](#modelfold)
   - [Modelflare](#modelflare)
   - [NLP Cloud](#nlp-cloud)
+  - [Outrun AI](#outrun-ai)
   - [Replicate](#replicate)
   - [RunAPI](#runapi)
   - [Teapot Router](#teapot-router)
@@ -224,6 +225,13 @@ NLP Cloud offers high performance NLP API based on top-tier ML models.
 [Models](https://nlpcloud.io/models) |
 [Pricing](https://nlpcloud.io/pricing)
 
+
+### Outrun AI
+Outrun AI is a prepaid OpenAI-compatible AI API for 117 text, image, video, and speech models, pay as you go with no monthly subscription.
+
+[Home](https://outrun.to) |
+[Models](https://outrun.to/model/) |
+[Pricing](https://outrun.to/pricing)
 ### MuAPI
 MuAPI provides a unified API for image, video, and audio generation with a live model catalog, model-specific endpoints, and asynchronous job results.
 

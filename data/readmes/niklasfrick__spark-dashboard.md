@@ -10,7 +10,7 @@ a React frontend.
 
 ![Stack](https://img.shields.io/badge/Rust-Axum-orange) ![Stack](https://img.shields.io/badge/React_19-TypeScript-blue) ![Stack](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4) ![Stack](https://img.shields.io/badge/Vite_8-646CFF) ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Spark Dashboard](./docs/spark-dashboard-demo-0-18-0.gif)
+![Spark Dashboard](./docs/spark-dashboard-demo-0-21-0.gif)
 
 ## Quick Start
 
@@ -41,7 +41,7 @@ docker run --rm --gpus all --pid=host -p 3000:3000 \
 ```
 
 `--group-add` puts the container in the host's `docker` group so it can read the
-mounted socket and discover vLLM **containers**. Skip it (or get the GID wrong)
+mounted socket and discover engine **containers**. Skip it (or get the GID wrong)
 and engine discovery silently falls back to host processes only — containerized
 engines won't appear. The named volume keeps saved dashboards across container
 replacement; without it they die with the container.
@@ -99,7 +99,7 @@ and go, and one with nothing loaded is running and idle.
 
 **Multi-Engine Support**
 - Run and monitor any number of inference engines side by side — each
-  vLLM process or container is detected automatically
+  supported process or container is detected automatically
 - Every engine panel follows the page's engine selection by default, so one
   layout works whether the host runs one engine or four
 - Pin a panel to a specific engine to watch two of them at once; a pinned
@@ -140,8 +140,11 @@ page is whatever set of panels you choose to put on it.
   a phone, derived from your desktop arrangement rather than authored twice
 - **Saved on the server**, shared by everyone who opens the instance, and
   outliving restarts, upgrades and container replacement
-- 15-minute rolling history with circular buffers, arc gauges, time-series
-  charts, per-core heatmap
+- **Figures that outlast a restart** — token and request totals, averages,
+  latencies and goodput are kept per model across engine and dashboard
+  restarts, until you reset them. See [Per-model retention](#per-model-retention)
+- 15-minute rolling history, kept by the server so a page opens with its charts
+  filled; line charts that scroll between samples, arc gauges, per-core heatmap
 - Connection status badge, staleness detection, auto-reconnect
 
 Every panel the palette offers:
@@ -182,8 +185,9 @@ traffic to the remote backend.
 
 ## Configuration
 
-All operator config lives in a repo-root `.env` file. Copy the template and
-edit:
+The dev scripts read their config from a repo-root `.env` file (an installed
+service reads `/etc/spark-dashboard/config.env`, see
+[Managing the service](#managing-the-service)). Copy the template and edit:
 
 ```bash
 cp dev/.env.example .env
@@ -198,8 +202,8 @@ cp dev/.env.example .env
 
 Legacy `SPARK_USER` / `SPARK_HOST` / `SPARK_DIR` are still accepted as a
 fallback when `DEPLOY_*` are unset — `dev.sh` prints a one-line deprecation
-note. The scripts in `dev/` source this file; Vite picks up `VITE_*` variables
-automatically. `.env` is gitignored — never commit it.
+note. `dev.sh` and `docker-dev.sh` source this file, and `dev.sh` passes
+`VITE_BACKEND_URL` on to Vite. `.env` is gitignored — never commit it.
 
 ## Install on your Linux host
 
@@ -258,8 +262,8 @@ sudo spark-dashboard service status       # same as `systemctl status`
 Optional overrides live in `/etc/spark-dashboard/config.env` — set
 `SPARK_DASHBOARD_PORT`, `SPARK_DASHBOARD_BIND`, `SPARK_DASHBOARD_POLL_INTERVAL`,
 `SPARK_DASHBOARD_GPU_INDEX`, `SPARK_DASHBOARD_STATE_DIR`,
-`SPARK_DASHBOARD_PROVIDER_API_KEY`, or `RUST_LOG`, then
-`sudo systemctl restart spark-dashboard`.
+`SPARK_DASHBOARD_PROVIDER_API_KEY`, `RUST_LOG`, or any other variable listed
+under [CLI options](#cli-options), then `sudo systemctl restart spark-dashboard`.
 
 ### Upgrade
 
@@ -291,6 +295,7 @@ spark-dashboard [OPTIONS]                 run the server (default)
 spark-dashboard service install [--prefix /usr/local]
 spark-dashboard service uninstall [--purge]
 spark-dashboard service status
+spark-dashboard healthcheck [--port 3000]  probe /healthz, exit 0 or 1
 
   -p, --port <PORT>           Listen port [default: 3000] [env: SPARK_DASHBOARD_PORT]
   -b, --bind <BIND>           Bind address [default: 0.0.0.0] [env: SPARK_DASHBOARD_BIND]
@@ -342,6 +347,10 @@ every metric panel names the flag instead of guessing. SGLang reports the
 metric groups its version exposes — acceptance rate and length for speculative
 decoding are gauges there, so vLLM's draft/accepted token counters stay "not
 reported" on an SGLang engine.
+SGLang counts a request's tokens only when the request finishes. The live decode
+rate is therefore SGLang's own `sglang:gen_throughput` gauge. The average decode
+rate and both prompt rates are read as requests finish, over the time those
+requests ran, so the live prompt rate stays at 0 until the first one finishes.
 
 llama.cpp (`llama-server`) is detected with no configuration: a host process or
 a container running `llama-server` is found and confirmed as llama.cpp by its
@@ -466,7 +475,12 @@ inter-token latency, KV cache use and preemptions read "not reported". Basalt
 adds a request's tokens to its counters only when it finishes, so while
 requests run the live decode rate adds what they have generated so far, from
 `/slots`; the live prefill rate is Basalt's own read rate, shown at the poll
-after a read reports it, and never the read before's. Serving a mixture-of-experts model, it also fills the Experts
+after a read reports it, and never the read before's. The average decode rate
+is the tokens of finished requests over the time they decoded, so it moves as
+each one finishes. Basalt does not time raw completions (`/v1/completions` and
+its KoboldCpp routes): they count in the tokens, the average and the request
+total, but not in the latencies or SLO goodput, whose panels then say how many
+requests they cover. Serving a mixture-of-experts model, it also fills the Experts
 panel: how many of the routed experts its GPU expert cache holds, the GPU
 memory that cache takes, and the host RAM their copy takes. On a GB10 both come
 out of the one unified memory pool; the panel shows them side by side and never
@@ -703,7 +717,8 @@ the dashboard returns, as long as the engine did not restart in between. Each
 engine in the metrics snapshot carries `retained_since`, the moment its
 model's figures began.
 
-One model's figures are reset with:
+The **Requests** panel shows since when its model's figures count (*Since …*);
+click it to reset them. The same reset over HTTP:
 
 ```
 DELETE /api/retention?engine_type=<type>&endpoint=<url>&model=<name>
@@ -792,7 +807,7 @@ page, and the page answers what it follows — which is what lets one saved
 arrangement be correct on a laptop running a single engine and on a server
 running four.
 
-You choose that answer from **Page config**, beside *Edit layout* in the header:
+You choose that answer from **Page config**, beside *Edit layout* above the panels:
 
 | Choice | What following panels show |
 | --- | --- |
@@ -892,7 +907,7 @@ split frames don't produce partial lines.
 
 ### Prerequisites
 
-- **Local machine** (macOS or Linux): Node.js 20+, npm, rsync, ssh
+- **Local machine** (macOS or Linux): Node.js 20.19+, 22.13+ or 24+, npm, rsync, ssh
 - **Remote host**: Linux + NVIDIA drivers, Rust 1.95+, SSH access with key-based auth (no password prompts)
 - Optional: `brew install fswatch` for instant file-change detection (the
   watcher falls back to 2s polling without it)
@@ -905,11 +920,12 @@ split frames don't produce partial lines.
 
 The script handles everything:
 
-1. **Syncs** the full project to the remote host via rsync
-2. **Builds** the Rust backend on the remote host (`cargo build --release`)
-3. **Starts** the backend on the remote host (port 3000)
-4. **Starts** the Vite dev server locally (port 5173)
-5. **Watches** `src/` and `Cargo.toml` for Rust changes — auto-syncs and rebuilds on the remote host
+1. **Builds** the frontend bundle locally (`npm run build`), for the backend to embed
+2. **Syncs** the full project to the remote host via rsync
+3. **Builds** the Rust backend on the remote host (`cargo build --release`)
+4. **Starts** the backend on the remote host (port 3000)
+5. **Starts** the Vite dev server locally (port 5173)
+6. **Watches** `src/` and `Cargo.toml` for Rust changes — auto-syncs and rebuilds on the remote host
 
 | What you edit                        | What happens                                                             |
 | ------------------------------------ | ------------------------------------------------------------------------ |
@@ -949,8 +965,9 @@ proxy is transparent — no code changes between dev and production.
 
 Releases are cut from `main` via [release-please](https://github.com/googleapis/release-please) —
 conventional commits drive the version bump, merging the release PR tags
-`vX.Y.Z` and triggers `cargo publish` to crates.io. `main` always reflects
-the latest stable version; see [CHANGELOG.md](./CHANGELOG.md) for release notes.
+`spark-dashboard-vX.Y.Z` and triggers `cargo publish` to crates.io and the
+container image build to GHCR. `main` always reflects the latest stable version;
+see [CHANGELOG.md](./CHANGELOG.md) for release notes.
 
 ## Testing
 
@@ -973,33 +990,44 @@ real NVML/procfs parsing on Linux, with compile-time stubs on other platforms.
 ```
 ├── src/
 │   ├── main.rs                 CLI args, task spawning, server startup
-│   ├── server.rs               Axum router, static file serving
+│   ├── server.rs               Axum router, API, static file serving
 │   ├── ws.rs                   WebSocket handler
+│   ├── feed.rs                 Snapshot broadcast + 15 min history
+│   ├── config_store.rs         Saved dashboard document
+│   ├── logs.rs                 Container log streaming (opt-in)
+│   ├── cli/                    `service` and `healthcheck` subcommands
 │   ├── metrics/
 │   │   ├── mod.rs              MetricsSnapshot, collector loop
 │   │   ├── gpu.rs              NVML GPU metrics + event detection
 │   │   ├── cpu.rs              CPU aggregate + per-core
 │   │   ├── memory.rs           System RAM + GPU VRAM + unified-memory detection
 │   │   ├── disk.rs             Disk I/O rates
-│   │   └── network.rs          Network I/O rates
+│   │   ├── network.rs          Network I/O rates
+│   │   ├── gpu_sim.rs          Simulated GPUs (`--simulate-gpus`)
+│   │   └── demo.rs             Simulated host metrics (`--demo`)
 │   └── engines/
 │       ├── mod.rs              Engine trait, state machine, collector
 │       ├── detector.rs         Process scan + Docker discovery
 │       ├── vllm.rs             vLLM adapter (Prometheus parsing)
+│       ├── sglang.rs           SGLang adapter (Prometheus parsing)
+│       ├── llamacpp.rs         llama.cpp adapter (Prometheus parsing)
 │       ├── infernix.rs         infernix adapter (Prometheus parsing)
 │       ├── hibana.rs           Hibana adapter (Prometheus parsing)
 │       ├── basalt.rs           Basalt adapter (Prometheus + stats document)
 │       ├── trtllm.rs           TensorRT-LLM adapter (Prometheus parsing)
 │       ├── tensorfold.rs       TensorFold adapter (Prometheus parsing)
 │       ├── dgpp.rs             DGPP adapter (Prometheus parsing)
+│       ├── ollama.rs           Ollama adapter (status + loaded models)
+│       ├── demo.rs             Simulated engines (`--demo`)
+│       ├── retention.rs        Per-model retention
 │       └── prometheus.rs       Prometheus text-format parser
 ├── frontend/
 │   └── src/
 │       ├── hooks/              useMetrics, metrics store, configuration
 │       ├── components/
-│       │   ├── grid/           GridPage, palette, panel settings
+│       │   ├── grid/           GridPage, edit bar, palette, page and panel settings
 │       │   │   └── panels/     One component per panel type
-│       │   ├── pages/          Header page tabs and page settings
+│       │   ├── pages/          Header page tabs, New page dialog
 │       │   ├── engines/        Engine tiles, gauges and per-panel controls
 │       │   ├── charts/         TimeSeriesChart, CoreHeatmap
 │       │   └── gauges/         ArcGauge, HBar
@@ -1020,10 +1048,14 @@ real NVML/procfs parsing on Linux, with compile-time stubs on other platforms.
 ├── dev/
 │   ├── dev.sh                  Dev loop (local frontend + remote backend)
 │   ├── docker-dev.sh           Containerized build/deploy harness
+│   ├── record-demo.sh          Records the README demo GIF
+│   ├── demo-load.sh            Chat load against running engines
+│   ├── vllm-multi/             Three-instance vLLM test rig
 │   ├── .env.example            Dev configuration template
 │   └── README.md               Operator docs
 ├── docs/
 │   ├── adr/                    Architecture decision records
+│   ├── engines/                Notes on engines' routes and metrics
 │   └── agents/                 Agent-facing workflow docs
 ├── CONTEXT.md                  Domain glossary, and what is out of scope
 ├── LICENSE                     MIT

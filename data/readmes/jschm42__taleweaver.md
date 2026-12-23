@@ -15,7 +15,7 @@ An open-source, local-first interactive fiction engine combining adaptive AI sto
 ![SQLite](https://img.shields.io/badge/SQLite-local%20data-003b57?logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ed?logo=docker&logoColor=white)
 
-[Features](#-key-features) · [Quick Start](#-quick-start) · [Agent Skills](#-create-with-ai-agents) · [AI Ecosystem](#-supported-ai-ecosystem) · [Docker](#-running-with-docker) · [Scripting](#-sandboxed-python-scripting)
+[Features](#-key-features) · [TaleClash](#-new-taleclash-card--dice-duels) · [Quick Start](#-quick-start) · [Agent Skills](#-create-with-ai-agents) · [AI Ecosystem](#-supported-ai-ecosystem) · [Docker](#-running-with-docker) · [Scripting](#-sandboxed-python-scripting)
 
 </div>
 
@@ -75,33 +75,55 @@ The result is a responsive narrative where player choices carry genuine mechanic
 <td width="50%" valign="top">
 
 ### 🧠 Adaptive Game Master & Gameplay
-- **Deterministic 2-Pass Loop:** High-speed mechanics verification followed by expressive storytelling.
-- **Comic-Style Presentation:** Turn feed with speech bubbles, speaker avatars, and character stage.
-- **Tactical Combat:** Turn initiative, weapon attack cards, status effects, and choreographed animations.
-- **Living NPCs & Companions:** Autonomous movement, memory of interactions, gossip, and recruitable sidekicks.
-- **Milestone Chronicles:** Automatic checkpoints at story beats with full rollback rewind.
-- **TaleClash (Experimental Card & Dice Game):** Built-in 3-path card-and-dice duel game enabled by default, featuring 200 Core cards with artwork, 5 unique starter decks (Quick & Standard), 3 default characters, 3 default arenas, an in-game Rules tab, a Card & Deck Designer, and `.cardz` / `.deckz` sharing.
-- **Adventure Journal:** Hero, quests, map, log, hints and memories share one full-screen dialog with a page column on the left; keys open each page directly (`C` hero, `I` inventory, `Q` quests, `M` map, `J` log, `H` hints, `R` memories; with `Alt` also while typing), `Esc` closes it.
-- **Regions, World Map & Cut-Scenes:** Group scenes into world sections (regions), expand running sessions with the Region Builder, navigate a tiled zoomable world map with travel times and fast travel points, and play multi-slide intro, chapter, script, victory, and game-over cut-scenes.
-- **Selectable Heroes & Character Library:** Adventures can offer several heroes at session start; players keep their own heroes (portraits in any image style, `.twe` import/export) under *My characters*.
-- **Your Own Music:** Under *My music*, players collect audio streams (e.g. a self-hosted Navidrome) and uploaded audio files, build playlists with a description and a link (such as the artist's website), and play a playlist, or a profile with one playlist for exploring and one for fights, in their adventures. It fills the silence an adventure leaves or replaces its music, and can be switched in the profile and in-game. Featured playlists shipped with TaleWeaver are available to everyone ([details](docs/specs/player_music.md)).
-- **Play-Agent (Auto-Play):** AI-driven hero mode for automated testing or guided exploration.
-- **Multi-User Server & Content Ratings:** Self-registration with admin approval, onboarding wizard on first login ([details](docs/user-registration.md)), configurable age ratings (`PG` / `PG-13` / `12+`) with server-wide enforcement, and AI transparency notices before first play.
+- **Deterministic 2-Pass Loop:** Rules and state checked first, expressive narration second.
+- **Comic-Style Presentation:** Turn feed with speech bubbles, avatars, and character stage.
+- **Tactical Combat:** Initiative, attack cards, status effects, and choreographed animations.
+- **Living NPCs & Companions:** Autonomous movement, memory, gossip, and recruitable sidekicks.
+- **Milestone Chronicles:** Automatic story-beat checkpoints with full rollback rewind.
+- **TaleClash Duels:** Built-in 3-path card-and-dice game with designer and `.cardz`/`.deckz` sharing ([more](#-new-taleclash-card--dice-duels)).
+- **Adventure Journal:** Full-screen dialog for hero, inventory, quests, map, log, hints, player guide, and memories (shortcuts `C`/`I`/`Q`/`M`/`J`/`H`/`G`/`R`).
+- **Player Guide:** Searchable in-app help with a table of contents and context-aware "Relevant now" topics (`/help`, sidebar → Player Guide; content in `frontend/src/content/help/`).
+- **Regions, World Map & Cut-Scenes:** Grouped regions, tiled zoomable map with fast travel, and multi-slide cut-scenes.
+- **Heroes & Custom Music:** Selectable heroes with `.twe` library export, plus custom streams, uploads, and explore/combat playlists ([music](docs/specs/player_music.md)).
+- **Play-Agent & Multi-User:** AI auto-play mode, self-registration with admin onboarding ([details](docs/user-registration.md)), age ratings, and AI notices.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🛠️ Authoring Studio & AI Tools
 - **Visual Workbench:** Full CRUD editor for scenes, exits, items, NPCs, containers, switches, and quests.
-- **Sandboxed Python Scripting:** Deterministic event hooks (`on_enter_scene`, `on_interact`) in a secure AST sandbox.
-- **Feature Modules & Token Budget:** Toggle adventure modules (`auto` / `on` / `off`) with per-adventure Pass 1 schemas, composed rule-text fragments, GM summaries, and live token budget estimates on the **Features & token budget** editor page ([details](docs/specs/feature_modules.md)).
-- **Dual-Tier Validation:** Graph reachability audits paired with LLM plot-hole detection and 1-click repairs.
-- **Agent Authoring Skills & MCP Server:** Pre-packaged skills for Claude Code, Cursor, and Antigravity via `npx taleweaver-skills`, plus a built-in MCP endpoint (`2026-07-28`, OAuth/OIDC) to design, edit, and illustrate adventures from your agent.
-- **Cinematic Audio & Voices:** Multi-provider TTS (Gemini, ElevenLabs, Kokoro, Browser), music generation (ElevenLabs, Suno MCP), and local Whisper STT with Push-to-Talk.
-- **Private & Local-First:** Self-hosted SQLite backend, encrypted credentials at rest, zero cloud lock-in.
+- **Sandboxed Python Scripting:** Event hooks (`on_enter_scene`, `on_interact`) in a secure AST sandbox.
+- **Feature Modules & Token Budget:** Toggle modules (`auto`/`on`/`off`) with live Pass 1 schema and token estimates ([details](docs/specs/feature_modules.md)).
+- **Dual-Tier Validation:** Graph reachability audits plus LLM plot-hole detection and 1-click repairs.
+- **Agent Skills & MCP Server:** Skills via `npx taleweaver-skills` and a built-in MCP endpoint (`2026-07-28`, OAuth/OIDC).
+- **Cinematic Audio & Voices:** TTS (Gemini, ElevenLabs, Kokoro, Browser), music gen (ElevenLabs, Suno MCP), and Whisper STT.
+- **Private & Local-First:** Self-hosted SQLite backend, encrypted credentials, zero cloud lock-in.
 
 </td>
 </tr>
+</table>
+
+---
+
+## 🃏 New: TaleClash Card & Dice Duels
+
+Need a break from the story? **TaleClash** is a fast card-and-dice duel built right into TaleWeaver (experimental, enabled by default). Place fighters on three paths (`Left`, `Middle`, `Right`), spend Ember and dice to boost attacks or trigger abilities, and bring your opponent's Vitality down to 0.
+
+- **Ready to play:** 200 illustrated Core cards, 5 starter decks, 3 characters and 3 arenas.
+- **Two modes:** *Quick* (15 cards, 12 Vitality) for a short match, *Standard* (30 cards, 20 Vitality) for the full duel.
+- **Build your own:** design cards and decks in the Card & Deck Designer and share them as `.cardz` / `.deckz` files.
+
+The complete rules are in the lobby's **Rules** tab ([TaleClash rules](frontend/src/content/taleclash_rules.md)).
+
+<table>
+  <tr>
+    <td width="60%"><a href="docs/screenshots/taleclash-duel.jpg"><img src="docs/screenshots/small/taleclash-duel.jpg" alt="TaleClash duel board" /></a></td>
+    <td width="40%"><a href="docs/screenshots/taleclash-card-library.jpg"><img src="docs/screenshots/small/taleclash-card-library.jpg" alt="TaleClash card library" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Duel Board</b>: fighters on three paths, dice and Ember, your hand at the bottom</sub></td>
+    <td align="center"><sub><b>Card Library</b>: browse and filter all 200 Core cards</sub></td>
+  </tr>
 </table>
 
 ---

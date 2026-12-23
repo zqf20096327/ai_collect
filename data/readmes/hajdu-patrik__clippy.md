@@ -326,7 +326,7 @@ work only on the computer that runs Clippy, need the `X-Clippy-Request` header, 
 | `CLIPPY_LLM_MODEL` | `clippy-qwen3:14b-q6k` | the model name for that backend |
 | `CLIPPY_LLM_BASE_URL`, `CLIPPY_LLM_API_KEY` | - | for hosted backends |
 | `CLIPPY_LLM_THINK` | `rerank` | where the model reasons when picking clips: `all`, `windows` (reading the transcript), `rerank` (the final reading of the best candidates and their post texts; `all` also reasons in the many short group comparisons) or `off` (`1` and `0` still mean all and off) |
-| `CLIPPY_LLM_THINK_BUDGET` | `0` | about how many tokens one reasoning answer may think before it answers from what it has (0: no cap) |
+| `CLIPPY_LLM_THINK_BUDGET` | `0` | about how many tokens one reasoning answer may think before it answers from what it has (0: no cap but the answer's own limit of 8192 tokens; past it, it answers from its notes) |
 | `CLIPPY_LLM_PARALLEL` | `2` | transcript windows the local model reads at once (2 or more needs `OLLAMA_NUM_PARALLEL` of 2 or more on the server, which `clippy start` sets) |
 | `CLIPPY_PICK_SPLITS`, `CLIPPY_PICK_TOPICS`, `CLIPPY_PICK_COMPARE` | `1`, `off`, `off` | window splits the picker reads and merges (1 to 3), whether it finds topic borders and keeps clips inside one topic (`on`), and whether the candidates meet in the tournament of small groups (`on`) |
 | `CLIPPY_LLM_CTX`, `CLIPPY_LLM_KEEP_ALIVE` | `16384`, `30m` | context size and how long the model stays in VRAM |

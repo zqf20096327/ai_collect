@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <sub><strong>Latest:</strong> <a href="https://github.com/Sh1fuIs/urPal/releases/latest">Fast urPal 0.1.9 for Windows</a> &nbsp;·&nbsp; <a href="https://github.com/Sh1fuIs/urPal/blob/main/CLASSIC-URPAL.md">Classic urPal</a></sub>
+  <sub><strong>Latest:</strong> <a href="https://github.com/Sh1fuIs/urPal/releases/latest">Fast urPal 0.3.0 for Windows</a> &nbsp;·&nbsp; <a href="https://github.com/Sh1fuIs/urPal/blob/main/CLASSIC-URPAL.md">Classic urPal</a></sub>
 </p>
 
 https://github.com/user-attachments/assets/e4834b9b-f71c-4d54-a213-03af6b39a838
@@ -61,15 +61,17 @@ In voice mode, say **“Check Croma instead of Flipkart.”** Pink switches. Ora
 - 🖱 **Leaves your mouse alone.** You can keep working while it does the task.
 - ✋ **You approve sends.** Sending, posting, buying or deleting stops on a card. You decide, every time.
 - 🎙 **Voice or keyboard.** Say a task or type it. Voice mode keeps listening, task after task, until you turn it off.
+- ✏️ **It draws the answer.** When a picture says it better than words, a paper plane draws it under the island: steps, a comparison, a timeline, how something works. It decides by itself, and the answer never waits for it.
 - 🔒 **Private by design.** Only the window it works in is shared, and only during a task. Your key, your PC.
-- 🎨 **A tiny island.** A small orb with Pal's eyes at the top of your screen. Four looks, one tap to switch.
+- 🐟 **A tiny koi pond.** A small orb with Pal's eyes at the top of your screen. Talk to it and it opens into moving water, with your words and its steps on it. Four looks, behind the three dots.
+- 🌊 **Never in the way.** When urPal has to click something under the pond, it dives away and comes up somewhere else.
 
 ## See it work
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/fast-island.png" alt="The Fast urPal island with its ask box"><br><sub>The island: hover it and ask.</sub></td>
-<td width="50%"><img src="docs/media/fast-voice.png" alt="Voice mode listening to a task"><br><sub>Voice mode: just say the task.</sub></td>
+<td width="50%"><img src="docs/media/fast-island.png" alt="The Fast urPal island: one line to type in, three dots, the mic, the four looks and Report, on koi water"><br><sub>The island: hover it and ask.</sub></td>
+<td width="50%"><img src="docs/media/fast-voice.png" alt="Voice mode: koi swim round the request and the step urPal is on"><br><sub>Voice mode: just say the task.</sub></td>
 </tr>
 <tr>
 <td><img src="docs/media/fast-maps.png" alt="Fast urPal adding stops on a map"><br><sub>Adding stops on a map.</sub></td>
@@ -77,7 +79,21 @@ In voice mode, say **“Check Croma instead of Flipkart.”** Pink switches. Ora
 </tr>
 </table>
 
-<sub>Stills from the concept animation above.</sub>
+<sub>The top two are the real island in 0.2.0. The bottom two are stills from the concept animation above.</sub>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/fast-dive.png">
+  <img src="docs/media/fast-dive.webp" width="100%" alt="The koi pond covers a search box, dives away with a splash and comes up at the side while the words are typed">
+</picture>
+
+<sub>In the way of a click? It dives. (The real animation, over a drawn page.)</sub>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/fast-draws.png">
+  <img src="docs/media/fast-draws.webp" width="100%" alt="How does a letter get to my grandma? Under the island a paper plane draws a mailbox, a truck, an airplane and a postman, with arrows and words">
+</picture>
+
+<sub>"How does a letter get to my grandma?" The answer comes first, then the drawing. (The real card, with what Gemini picked in a test.)</sub>
 
 ## How it clicks fast and hits the right button
 
@@ -114,15 +130,46 @@ When a real click is needed, your mouse is borrowed for a moment and put back wh
 
 <sub>One run of each on our own PC and test page. Your times depend on your PC, your internet and how fast Gemini answers.</sub>
 
+## How it listens
+
+You talk, and one model does everything: **Gemini 3.8 Live** hears you, sees the window and decides what to press. urPal sits in between and looks after your words.
+
+<table>
+<tr>
+<td width="25%" align="center" valign="top">🎙<br><strong>1. Only you</strong><br><sub>Your PC's own sound is taken out. Keys, coughs and fans are left out too: it listens for a voice, not for loudness.</sub></td>
+<td width="25%" align="center" valign="top">🧠<br><strong>2. Straight to Gemini</strong><br><sub>What you said goes to 3.8 Live at once, and it starts working from the sound.</sub></td>
+<td width="25%" align="center" valign="top">👂<br><strong>3. A second pair of ears</strong><br><sub>No words came back for something you clearly said? A second model gets the same few seconds and writes them down.</sub></td>
+<td width="25%" align="center" valign="top">💬<br><strong>4. It asks when unsure</strong><br><sub>"Did you say this?" Just answer yes or no.</sub></td>
+</tr>
+</table>
+
+| | Model | When it listens |
+|---|---|---|
+| Does the work | Gemini 3.8 Live | Always |
+| Second pair of ears | Gemini 3.1 Flash-Lite and 3.5 Flash-Lite, 500 free requests a day each | Only when words are missing or make no sense, for your answer on a card, and while two agents work |
+| Stand-ins | Two short Live sessions, 3.1 and 3.8 | When those free requests are used up. They only count when both heard the same |
+
+When your words arrive normally, the second pair of ears isn't asked and adds no time. Your voice is never saved to a file: the last few seconds stay in memory while voice mode is on.
+
+## How it draws
+
+You ask *why it rains* or *where your salary goes*. urPal answers as fast as before. Then a second, short Gemini session looks at the answer and decides whether a picture would help. If it would, a paper plane draws it.
+
+- **You don't have to say "show me".** It's decided from the answer, in any language.
+- **Ten kinds:** steps, a loop, side by side, amounts, up or down, parts, a family tree, a timeline, what two things share, and a small scene.
+- **342 little drawings,** most of them drawn by people playing Google's *Quick, Draw!*. If none really fits, you get a number or just the word: a wrong drawing is worse than none.
+- **Nothing waits for it.** In our tests the drawing began about 2 s after the answer. If you ask the next thing, it's dropped at once.
+- **It goes away when you speak,** when you close it, or after a minute and a half.
+
 ## Safety built in
 
-- ✋ **Asks before it acts for real.** Send, post, buy, delete, install: a card shows what's about to happen, and nothing goes until you click.
+- ✋ **Asks before it acts for real.** Send, post, buy, delete, install: a card shows what's about to happen, and nothing goes until you say yes. For what can't be undone, only a click counts as yes.
 - 🚫 **Skips ads and your tabs.** It never clicks ads, and it stays in the tabs and windows it opened unless you ask otherwise.
 - ⏹ **Stop any time.** One tap stops it. It also stops by itself when a step keeps failing, instead of guessing.
 
 ### How it stays fast and safe
 
-Fast urPal keeps a live view of only the one window it's working in, so it can act the moment something changes instead of waiting and re-checking. Anything that can't be undone, like sending, buying or deleting, still waits for your OK, and the view stops the moment the task ends. Your key and your history never leave your PC except to talk to Google's Gemini.
+Fast urPal keeps a live view of only the one window it's working in, so it can act the moment something changes instead of waiting and re-checking. Anything that can't be undone, like sending, buying or deleting, still waits for your OK, and the view stops the moment the task ends. Your key and your history never leave your PC except to talk to Google's Gemini. When urPal can't find an answer, it sends a few search words to DuckDuckGo, and tries to leave your own names out of them.
 
 ## Why Fast urPal
 
@@ -147,6 +194,112 @@ Fast urPal keeps a live view of only the one window it's working in, so it can a
 > Free Gemini keys let Google use what's sent to improve its products. Don't use Fast urPal on windows with things you wouldn't share.
 
 Fast urPal isn't code-signed yet. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
+
+## What's new in 0.3.0
+
+**It draws**
+- **A paper plane draws the answer** when a picture helps: steps, comparisons, amounts, timelines, how something works. It decides by itself. [See how](#how-it-draws).
+- **The answer still comes first.** The drawing is made in a session of its own, so no task gets slower.
+
+**Voice: more precise, also over a video**
+- **urPal filters your PC's sound itself.** It gets the sound straight from Windows and takes it out of what the microphone hears, so a video's words aren't taken for yours. It works on any PC, with nothing extra to install.
+- **People in the room aren't taken for you** just because they said something first, and a noise is never typed as the word "urPal".
+- **Short words over a fan are heard.** What urPal thinks about a voice never locks you out any more.
+- **What you say is done, also when no words come back.** "Pause" said twice stays paused, and there's no long wait after a video is clicked.
+- **"Done" goes away the moment you start to speak.**
+- **A short introduction to voice mode,** right under the island the first time. Skip it for later if you like.
+
+**Tasks**
+- **Faster in long chats.** Old pictures of your screen no longer pile up.
+- **It tries before it says "I can't",** and a page that opens empty is opened again.
+- **"Minimize all windows" is one step,** and nothing brings them back up.
+- **Full-screen videos are known by name,** so "pause it" works there too.
+
+## What's new in 0.2.1
+
+**Voice: it hears you, also over a video**
+- **Say yes or no to any card,** in any language. A card that can't be undone, like deleting, still needs your click for yes. "No" always works by voice.
+- **Clear words aren't lost any more.** With a video or a TV on, Gemini sometimes understood you and wrote no words down, and urPal threw the step away. Now simple steps, like clicking, scrolling or opening an app, are done anyway. Typing and closing still wait for your words.
+- **"Did you say this?"** When what it heard makes no sense, urPal listens once more, knowing which apps are open. If it still isn't sure, it asks you.
+- **Quiet microphones and soft voices are heard,** also next to a loud fan.
+- **One loud laugh no longer makes you "the TV".** Your normal voice counts right after it.
+- **Typing after you've spoken doesn't hold urPal up.** In our test it went from about 6 s to 0.7 s.
+- **Words that come a bit late don't cost a second round.**
+- **It keeps listening when a free limit is used up.** Two other models step in.
+
+**Voice: any place, any connection**
+- **Every language in your Windows is expected,** not only the first one, and every country gets the help with its accent that only India had.
+- **A dropped connection doesn't lose what you just said:** it goes to the next session. A connection that died quietly is noticed.
+- **A task that takes too long ends alone.** Voice mode used to turn off with it after five minutes.
+
+**Agents and tasks**
+- **You can say yes or no to the agents' cards too.**
+- **Nothing read is lost.** When Gemini drops out in the middle of a task, the next session gets the pages that were read, not only the clicks.
+- **It reads Word documents exactly:** the text that's in view goes along, without keys and card numbers.
+- **A price is looked up on the shop in front of you first,** and on Google only when no shop is open.
+- **"Done" waits for the last step.** If urPal wasn't sure about that step, it looks at the result first.
+
+## What's new in 0.2.0
+
+**A new look: the koi pond**
+- **The island is a koi pond.** Press the mic and its button turns into a fish that swims into the water. What you say drops onto the pond letter by letter, and the water moves with your voice.
+- **You see every step on the water:** what you asked, what urPal is doing now, and a big "Done" when it worked.
+- **One line to type in.** Pal's eyes, your words, three dots and the mic. The dots hold your quota, the four looks and Report. Long messages make the box grow downwards, and the buttons stay where they are.
+- **Every card is on the water too:** the OK cards, connecting Chrome, updates and the first start.
+- **A new installer:** a small see-through pond, right on your desktop.
+- **Light on your PC.** With the small orb only the eyes and a thin light move. The water runs when you point at it, talk or send something, and stays still if Windows' animations are off.
+
+**Clicks that land**
+- **The island is never in the way of a click.** When urPal needs a spot under it, the click goes straight through. Then the island dives away with a splash and comes up in a free place.
+- **Your own mouse is safe.** It only swims away from urPal's clicks, so you can always reach the stop button.
+- **Typing lands.** If something takes the cursor out of a box right after the click, urPal puts it back and types.
+- **urPal sees your screen without its own island on it,** so it reads what's underneath. Screen recordings don't show the island while it works either. Want it in your video? Right-click Pal in the taskbar and choose **Show in screen recordings**.
+
+**The microphone got a lot better**
+- **Small sounds are no longer you talking.** Breaths, keys, coughs, a door or a fan used to stop urPal in the middle of a step. Now it listens for a voice, not for loudness.
+- **A TV or people in the room get in the way far less.** Your voice goes first. Theirs waits, and urPal is told it most likely isn't you.
+- **No words, no action.** A knock on the desk could make Gemini open something by itself. Now nothing is done unless urPal heard you say something.
+- **It hears you in a noisy room.** It learns how loud your room is right away, so softer words in the middle of a sentence are no longer taken for its end.
+- **Long voice chats stay quick.** Gemini gets far fewer pictures of your screen, and a fresh session takes over quietly between two requests.
+- **It lets Gemini finish.** In a long chat Gemini answers slower, and your next words used to cut each answer off just before it came. Now urPal waits as long as Gemini really needs.
+- **Lost words get a second listener.** If you clearly said something and no words come back, a second quick model writes them down, so your request isn't thrown away.
+- **It asks when half is missing.** Say "can you open" and stop, and it asks "Open what?" after about a second. Go on talking, and it takes both parts together.
+- **It keeps listening.** Voice mode used to turn off after about ten minutes. Now it reconnects by itself and carries on, also when a headset is unplugged.
+- **The bubble steps aside when you talk,** and an update no longer wipes an answer you're still reading.
+- **Two agents by voice, more often.** "Which is cheaper, Amazon or Flipkart?" now goes to both agents when you say it, like when you type it. "Stop" is understood sooner while they work.
+
+**It finds the answer**
+- **It finds out where to look.** When the answer isn't on the pages it opened, urPal searches in the background for a site that shows it, opens that site and reads the answer there. It starts by itself.
+- **Your two agents can do it too,** both at the same time and each in its own window. An agent checking one shop's price stays on that shop.
+- **Less guessing.** A number has to stand on a page it opened, next to words that say what it counts. If not, urPal looks again or tells you it isn't checked.
+- **It reads the page, not only the buttons.** Prices, totals and dates now reach Gemini as text, not only as a small picture.
+- **No more going in circles.** It remembers the pages it has read and stops scrolling up and down the same one.
+- **"I couldn't find it" comes with where it looked,** and never as "it isn't public".
+
+**It gets what you mean**
+- **Ask the way you talk.** "Our app", loose wording and several wishes at once are understood.
+- **Tell it something once.** "Our app is urPal" is kept, and nothing gets clicked. It never keeps a key or a card number.
+- **Follow-ups work.** "Write that down" uses the whole last answer.
+- **Lists come whole,** one item per line.
+- **Short names count.** PS5 and PlayStation 5 are the same product.
+
+**Quicker and livelier**
+- **Normal steps run on Gemini 3.8 Live.** In our tests it chose right more often than 3.1 and decided about 0.15 s sooner.
+- **The cursor follows every step,** also when urPal uses a shortcut, and floats softly while it thinks.
+- **Pal speaks up when it matters,** like when the connection drops or gets slow.
+- **Longer tasks fit:** up to 90 actions instead of 60.
+
+**Fewer surprises**
+- **Notes come out right.** Notepad no longer turns your text into repeated letters.
+- **Long texts go in whole.** They were cut at 5,000 characters.
+- **One bad step no longer ends the task,** and a dropped connection picks up where it was.
+- **Half-typed searches aren't sent.** If the box doesn't show all of the text, Enter waits.
+- **A promise isn't an answer.** If Gemini only says "Sure, opening YouTube", it's sent back to do it.
+- **The Gemini limit is explained kindly:** it needs to cool down for a minute.
+- **Your phone and Chrome's side panel use Fast mode too.**
+
+**Updates by themselves**
+- **Fast urPal finds its own new versions,** shows a card and updates when you click it. On 0.1.8 or older, or if no card shows up, download it by hand this one time.
 
 ## What's new in 0.1.9
 
@@ -265,6 +418,8 @@ Each fix is made for every app, not just the one where the problem showed up.
 - Listens from your first word, even while it's still connecting.
 - Starts opening apps and sites before you finish the sentence.
 - Tells you when your microphone is muted in Windows.
+- Takes a spoken yes or no on every card.
+- Listens once more when words are missing or make no sense.
 
 **⚡ Speed**
 - Watches for a download and a new page at the same time, not one after the other.
@@ -282,9 +437,13 @@ Each fix is made for every app, not just the one where the problem showed up.
 
 </details>
 
-**Still not perfect:** Gemini can choose badly, so check before you book or buy. If a video is moving on screen, a click that did nothing can go unnoticed. Double-clicks aren't checked yet.
+**Still not perfect:** Gemini can choose badly, so check before you book or buy. A short, soft word over a loud video can still be missed. Closing an app by voice works best in English for now. If a video is moving on screen, a click that did nothing can go unnoticed. Double-clicks aren't checked yet.
 
 Found a button it can't press? [Tell us](https://github.com/Sh1fuIs/urPal/issues), and we'll try to fix it for every app.
+
+## Credits
+
+The small drawings are from [The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset), made available by Google, Inc. under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). We picked one drawing for each word and draw it with softer curves. A few drawings are our own.
 
 ## License
 

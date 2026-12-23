@@ -54,11 +54,16 @@ ______________________________________________________________________
 
 ## What's New in Ludwig 0.18
 
-| Feature             | Description                                                                                                            |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **GRPO training**   | Samples completions, scores them with your own Python reward function, and trains on the group-relative advantage      |
-| **LLM reliability** | Saved LLM models load back, beam search prediction works, and padding and EOS are masked correctly in training batches |
-| **torchao backend** | Post-training quantization and QAT work with torchao 0.17+, including with LoRA adapters                               |
+| Feature                 | Description                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **GRPO training**       | Samples completions, scores them with your own Python reward function, and trains on the group-relative advantage      |
+| **Preference training** | DPO and ORPO train on chosen and rejected responses, KTO on responses labeled good or bad (0.18.1)                     |
+| **Group split**         | `split: {type: group, column: user_id}` keeps rows that share a value in the same split (0.18.1)                       |
+| **Optuna search**       | `executor: {type: optuna}` runs trials without Ray, with a choice of sampler, pruning and storage (0.18.1)             |
+| **Preference metrics**  | `evaluate` reports reward margin and accuracy for DPO, KTO and ORPO models (0.18.2)                                    |
+| **Upload any model**    | `ludwig upload hf_hub` uploads every model type to the Hugging Face Hub, not only LLMs (0.18.2)                        |
+| **LLM reliability**     | Saved LLM models load back, beam search prediction works, and padding and EOS are masked correctly in training batches |
+| **torchao backend**     | Post-training quantization and QAT work with torchao 0.17+, including with LoRA adapters                               |
 
 ### Added in 0.16
 
@@ -227,7 +232,7 @@ ______________________________________________________________________
 - **Text encoders**: any HuggingFace Transformer (BERT, RoBERTa, ModernBERT, Qwen3, Llama-3.1, etc.), plus Mamba-2, Jamba
 - **Image encoders**: DINOv2, ConvNeXt, EfficientNet, ViT, CAFormer, ConvFormer, PoolFormer, TIMM (1000+ models)
 - **Timeseries encoders**: PatchTST, N-BEATS, CNN, RNN, Transformer; MASE and sMAPE metrics; `model.forecast()` API
-- **Combiners**: concat, transformer, tab_transformer, FT-Transformer, TabNet, TabPFN v2, HyperNetwork, ProjectAggregate, GatedFusion, Perceiver
+- **Combiners**: concat, transformer, tab_transformer, FT-Transformer, TabNet, HyperNetwork, ProjectAggregate, GatedFusion, Perceiver
 - **Multi-task learning**: multiple output features in a single model; Nash-MTL, Pareto-MTL, FAMO, GradNorm, uncertainty loss balancing
 - **Image segmentation**: UNet, SegFormer, FPN decoders
 
@@ -237,6 +242,7 @@ ______________________________________________________________________
 <summary><strong>Training Infrastructure</strong></summary>
 
 - **Distributed training**: HuggingFace Accelerate with DDP, FSDP, DeepSpeed (zero-code changes)
+- **Data splits**: random, stratified, datetime, fixed, hash, and group (rows sharing a value of a column never cross splits)
 - **Ray backend**: training across a Ray cluster, larger-than-memory datasets via Ray Data
 - **Automatic batch size selection** and learning rate range test
 - **Mixed precision** (fp16/bf16), gradient checkpointing, gradient accumulation

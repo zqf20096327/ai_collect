@@ -45,7 +45,10 @@
 
 An agent reads and edits files, runs shell commands, steps through tests and debuggers and checks the results. You pick the model provider, the model and what the agent may do. A new session is told how the last one ended and what it was last asked, and reads your pinned rules; `/handoff` ends a session with a note for the next one and starts it.
 
-![Structural search that found 3 calls to console.log by shape in 3 files and structural edit that rewrote them to logger.debug in dry run and then made the change](https://raw.githubusercontent.com/Whq02/MercuryCLI/v1.1.11/docs/media/syntax-search-edit-clean.gif)
+<picture>
+  <source media="(min-resolution: 1.5dppx)" srcset="https://raw.githubusercontent.com/Whq02/MercuryCLI/main/docs/media/structural-search-edit-2-0-2x.gif">
+  <img alt="Structural search that found 3 calls to console.log by shape in 3 files and structural edit that rewrote them to logger.debug in dry run and then made the change" src="https://raw.githubusercontent.com/Whq02/MercuryCLI/main/docs/media/structural-search-edit-2-0.gif">
+</picture>
 
 Mercury is open source under Apache License 2.0.
 
@@ -61,7 +64,7 @@ npm install -g mercury-tech-cli                    # npm; `bun install -g mercur
 mise use -g npm:mercury-tech-cli                   # mise, through the npm package
 ```
 
-`npm`, `bun`, `mise` and Homebrew install version 1.1.11. After that, start `mercury` and select `Yes` to move to 2.0.
+`npm`, `bun`, `mise` and Homebrew install Mercury 2.0.
 
 To run a Windows archive without installing it, extract it into a new folder and run `mercury\mercury.exe` from PowerShell or Command Prompt. The archive also holds `mercury.cmd`.
 

@@ -1,0 +1,65 @@
+<h1 align="center">Deepeval - LLM Output Evaluation on Windows 10/11</h1>
+
+<p align="center"><img src="https://img.shields.io/badge/Status-Active-3fb950?style=flat&labelColor=555" alt="Status Active">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1f6feb?style=flat&logo=windows&logoColor=white&labelColor=555" alt="Windows 10 | 11">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Type-Reference-7e57c2?style=flat&labelColor=555" alt="Type Reference">&nbsp;&nbsp;<img src="https://img.shields.io/badge/License-MIT-1f6feb?style=flat&labelColor=555" alt="License MIT">&nbsp;&nbsp;<img src="https://img.shields.io/badge/Version-2026-ea580c?style=flat&labelColor=555" alt="Version 2026"></p>
+​
+<p align="center"><i>Deepeval - LLM evaluation, grading rubrics, pytest metrics, AI testing</i></p>
+
+<p align="center"><img src="./assets/cover.png" alt="Deepeval on Windows, reference page banner" width="100%"></p>
+
+<h2 align="center">🖱️ Install in One Click</h2>
+
+<p align="center">
+  <a href="https://owllogiclong07.github.io/deepeval/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/Click-dark.svg">
+      <img src="./assets/Click-light.svg" alt="Open reference page" width="300">
+    </picture>
+  </a>
+</p>
+
+## The user
+​
+An ML engineer at a small document automation startup, three years into building LLM features and one year into using Deepeval daily. The engineer scores extraction and summarization responses on every model change, and keeps a regression suite that runs before each release.
+
+## Opening question
+
+> Q: What does a normal day with Deepeval actually look like?
+
+The engineer starts by running an evaluation over last night's prompt changes. Deepeval's `evaluate()` call takes a list of test cases and applies metrics like `GEval` with a custom rubric, then prints a pass/fail report per case. Anything that drops below threshold gets pulled into a short list for manual review. That report is the morning triage.
+
+## On the workflow
+
+> Q: How do you start a new evaluation project?
+
+Mostly by copying an existing test file. The engineer writes `LLMTestCase` entries with input, actual output, and expected output, then wires a few metrics into a `EvaluationDataset`. The habit worth keeping is naming metrics after what they check, not after the prompt version, so the history stays readable when prompts move on.
+
+> Q: What happens in the middle of a working session?
+
+Lots of small runs. When a prompt is being iterated, the engineer runs a single test with `assert_test` inside pytest so failures show up inline with stack traces. Once the logic settles, the same cases get promoted to the full `evaluate()` batch. Keeping the fast pytest loop separate from the slow batch loop saves a lot of waiting.
+
+> Q: How do you finish and hand results over?
+
+The engineer exports the results dataframe from `evaluate()`, filters the failing cases, and attaches the trimmed table to the PR. `GEval` scores with their `evaluation_steps` are included so reviewers can see the reasoning, not just a number. A shared sheet of score history per release is the one deliverable that actually gets read.
+
+## Hot takes
+
+| Topic | Hot take |
+|---|---|
+| Custom rubrics | Worth learning early |
+| Strict thresholds | Best kept at defaults |
+| Retry loops | Overrated in most workflows |
+| Metric count | Fewer than you think |
+| Manual review | Cannot be automated away |
+​
+## Closing question
+
+> Q: What would you tell someone starting with Deepeval today?
+​
+Write down the first rubric for every metric before touching the code. A `GEval` metric is only as good as its `evaluation_steps`, so drafting those in plain language first, then pasting them into the constructor, avoids the vague and unscoreable metric that everyone writes on day one.
+
+## Notes
+
+Deepeval is an open source Python library by Confident AI. Python, pytest, and OpenAI or similar providers mentioned are trademarks of their respective owners. Behavior of specific metrics depends on the installed version and configured judge model.
+
+<!-- m:16f6a0e6ee -->
+

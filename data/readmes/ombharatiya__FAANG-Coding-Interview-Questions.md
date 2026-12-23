@@ -40,6 +40,7 @@
 - [Complete ML Interview Preparation Guide](./ML_INTERVIEW_PREP.md)
 - [LLM and Generative AI Interview Questions](./ML_INTERVIEW_PREP.md#llm-and-generative-ai-interview-questions)
 - [Guide to Building AI Agents](./AGENT_BUILDING_GUIDE.md)
+- [AI Evals: How to Test LLMs, RAG and Agents](https://www.aievals.co), a separate site by the maintainer of this repo (most chapters need a free account)
 
 **Programming Resources**
 - [Python Resources](./PythonResources.md)
@@ -1066,8 +1067,4 @@ The engineers who land FAANG offers aren't the ones who *find* a resource. They'
 [![Twitter](https://img.shields.io/badge/Twitter-@ombharatiya-1DA1F2?style=flat-square&logo=twitter)](https://twitter.com/ombharatiya)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ombharatiya-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com/in/ombharatiya)
 
-**Preparing for a loop right now?** Book a mock interview or a 1:1 mentorship session with the maintainer: [Engine Bogie](https://enginebogie.com/u/ombharatiya) for mock interviews, [Topmate](https://topmate.io/ombharatiya) for mentorship and consultancy.
-
-</div>
-
-## L
+**Preparing for a loop right now?** Book a mock interview or a 1:1 mentorship session with the maintainer: [Engine

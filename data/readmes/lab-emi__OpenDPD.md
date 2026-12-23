@@ -37,6 +37,8 @@ OpenDPD is a PyTorch framework for power amplifier (PA) modeling and digital pre
 ## What's new
 
 <!-- --8<-- [start:studio-features] -->
+**OpenDPD 2.5.0** supports Python 3.11–3.15, accelerates recurrent models on Apple silicon and adds resumable comparisons of selected DPD models across random seeds. Studio reports training speed and changes in output power. See the [five-seed example](https://lab-emi.github.io/OpenDPD/tutorials/headless-cli/#compare-dpd-models-across-seeds) and [upgrade notes](https://lab-emi.github.io/OpenDPD/releases/2.5.0/).
+
 **OpenDPD 2.4.3** adds **Jeffrey’s Test Signals** to the Signal Generator. Load and preview 16 published 5G NR, Wi-Fi and single-carrier QAM reference waveforms, download the input dataset, or use it in Virtual PA. See the [signal generator guide](https://lab-emi.github.io/OpenDPD/guides/signal-generator/#jeffreys-test-signals) and [2.4.3 release notes](https://lab-emi.github.io/OpenDPD/releases/2.4.3/).
 
 **OpenDPD 2.4.2** reduces hosted VM memory residency while retaining the same 8 GiB guest capacity, compute limits and numerical behavior. See the [2.4.2 release notes](https://lab-emi.github.io/OpenDPD/releases/2.4.2/).
@@ -76,18 +78,18 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 mkdir opendpd-lab
 cd opendpd-lab
 uv venv --python 3.12
-uv pip install --python .venv "opendpd==2.4.3" --torch-backend=auto
+uv pip install --python .venv "opendpd==2.5.0" --torch-backend=auto
 uv run --no-project --python .venv opendpd gui
 ```
 
-PyTorch, Studio and pywebview install together; no Node.js is needed. uv selects a PyTorch backend for the detected platform/drivers. Studio prefers available CUDA or Apple MPS, then CPU. Keep the terminal running. **A `127.0.0.1` link opens on the computer running OpenDPD**; for SSH, use the [port-forwarding instructions](docs/install.md#ssh-or-another-computer).
+PyTorch, Studio and pywebview install together; no Node.js is needed. uv selects a PyTorch backend for the detected platform/drivers. Studio preselects the detected device that suits the model: CUDA, else the [Apple GPU](docs/performance/apple-silicon.md), else the CPU. Keep the terminal running. **A `127.0.0.1` link opens on the computer running OpenDPD**; for SSH, use the [port-forwarding instructions](docs/install.md#ssh-or-another-computer).
 
 Click **Get Started → Signal Generator**, or **Use an existing dataset**. See [Installation](docs/install.md) for drivers, Linux system libraries, native-window troubleshooting and pip; [Studio walkthrough](docs/tutorials/gui-quickstart.md) for your first experiment.
 
 Studio 2.3 adds **[DPD Arena](docs/guides/dpd-arena.md)** with Rank, Submit and Rules pages. The benchmark uses only **APA_200MHz_b**. Compare individual DPD configurations through one frozen TRes-GRU PA, using complete-symbol EVM, output ACLR and fixed-reference complexity FoM across a 250–2,000-parameter sweep. Inspect PA validation/test accuracy, actual parameter and operation counts, and four Pareto plots, or evaluate a validated custom backbone in your workspace. PA and DPD training, validation and test inputs come only from original measured captures; cascade outputs are PA-model predictions.
 
 <details>
-<summary>Develop from source (Git and Node.js 22.22+ required)</summary>
+<summary>Develop from source (Git and Node.js 22.22.2+, 24.15+ or 26+ required)</summary>
 
 <!-- --8<-- [start:source-install] -->
 ```sh

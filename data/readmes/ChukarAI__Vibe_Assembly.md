@@ -16,7 +16,7 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 1464 tests in the workspace (1462 passing locally; the 2
+**Current status:** 1524 tests in the workspace (1522 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -158,9 +158,8 @@ all launch and design-preview flags in its help output.
 ## Quick start
 
 ```bash
-# From the repository root, with target/release on PATH (Install
-# above), so templates/ is discoverable and the bare commands
-# below resolve after `cd`.
+# With target/release on PATH (Install above), so the bare
+# commands below resolve after `cd`.
 vibe-assembly init my-project
 cd my-project
 # Already standing in your project? `vibe-assembly init .` seeds .ai/ in place
@@ -450,7 +449,7 @@ Chat / Architect remains a hard read-only boundary.
 | `status` | Show the ticket queue and resume point (default command) |
 | `models` | Resolve model allocations for the five model roles (judge is deterministic; finder is agent-surface only) |
 | `doctor [--json]` | Run a workspace health check (`--json`: checks, failures, router_live, next_action) |
-| `init <name>` / `init .` | Create a workspace, or initialise the current directory in place; optionally with `--template <name>` |
+| `init <name>` / `init .` | Create a workspace, or initialise the current directory in place; optionally with `--template <name>` (shipped starters planner, todo, and website are embedded in the binary; `--templates-dir` binds alone when stated) |
 | `reset` | Reset volatile `.ai/` state to pristine template defaults |
 | `up` | Ensure Vibe Router + Vibe Local readiness, report authentication status, and discover LAN workers |
 | `repomap` | Print the token-budgeted, hash-anchored repository symbol map |
@@ -999,8 +998,10 @@ workspace members the canonical gate covers), `gate_toolchain` (the
 gate tools resolve on the gate child's PATH and answer their version
 probe), `router_reachable`, `router_assignment` (assigned
 roles/classes, warning when a `ready` role has never been observed
-completing), `models_resolvable`, `vibe_local_reachable`, and
-`local_models_resolvable` (when a local node is in play) — each check
+completing), `models_resolvable`, `vibe_local_reachable` (absence
+passes, a stated malformed local endpoint fails), `lan_discovery`
+(only when a stated VIBE_LOCAL_DISCOVERY_PORT cannot bind, which
+fails), and `local_models_resolvable` (when a local node is in play) — each check
 `{name, status pass|warn|fail, detail, fix}`. Exit 0 unless any check fails or a `--probe` completion proof fails.
 
 **`next_action` vocabulary.** Every agent surface names its next move
@@ -1115,7 +1116,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
 `va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **1464 tests (1462 passing locally; 2 pre-existing sandbox
+Current workspace: **1524 tests (1522 passing locally; 2 pre-existing sandbox
 UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
 Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock
