@@ -83,11 +83,11 @@
   }
  },
  "leptonai/leptonai": {
-  "commit_90d": 32,
+  "commit_90d": 28,
   "commit_7d": 0,
   "rel_ver": "0.48.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 19,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -100,10 +100,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5373,6 +5373,29 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "datopian/openbases": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 50,
+   "PLpgSQL": 27,
+   "Shell": 9,
+   "Python": 5,
+   "TypeScript": 5
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

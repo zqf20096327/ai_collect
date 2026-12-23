@@ -362,12 +362,12 @@
   }
  },
  "lee-to/ai-factory": {
-  "commit_90d": 248,
-  "commit_7d": 4,
-  "rel_ver": "2.23.0",
-  "rel_pub": "2026-11-09",
-  "rel_days": 31,
-  "rel_n90": 4,
+  "commit_90d": 227,
+  "commit_7d": 0,
+  "rel_ver": "2.24.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 11,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -382,10 +382,10 @@
    "Python": 6,
    "Makefile": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

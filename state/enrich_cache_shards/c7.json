@@ -6017,5 +6017,68 @@
    "contrib": "20261221",
    "lang": "20261221"
   }
+ },
+ "YeyingLab/S-Aware-network": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 68,
+   "Jupyter Notebook": 32,
+   "MATLAB": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "DotWang/ASSMN": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "sentdm-examples/ai-support-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 81,
+   "TypeScript": 12,
+   "JavaScript": 4,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
  }
 }

@@ -572,11 +572,11 @@
   }
  },
  "lhotse-speech/lhotse": {
-  "commit_7d": 4,
-  "commit_90d": 90,
+  "commit_7d": 0,
+  "commit_90d": 89,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 8,
+  "rel_days": 21,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -589,10 +589,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6280,6 +6280,32 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "arcee-ai/DALM": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "0.0.5",
+  "rel_pub": "2023-09-24",
+  "rel_days": 1186,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 11,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

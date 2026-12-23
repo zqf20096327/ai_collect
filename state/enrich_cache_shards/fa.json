@@ -265,12 +265,12 @@
   }
  },
  "ggml-org/Llama-macOS": {
-  "commit_7d": 13,
-  "commit_90d": 130,
-  "rel_ver": "0.51.1",
-  "rel_pub": "2026-12-04",
-  "rel_days": 8,
-  "rel_n90": 11,
+  "commit_7d": 7,
+  "commit_90d": 133,
+  "rel_ver": "0.52.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -282,10 +282,10 @@
    "Swift": 95,
    "HTML": 5
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

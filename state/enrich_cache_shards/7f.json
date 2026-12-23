@@ -302,11 +302,11 @@
   }
  },
  "jjang-ai/mlxstudio": {
-  "commit_7d": 1,
-  "commit_90d": 36,
-  "rel_ver": "v1.6.95",
-  "rel_pub": "2026-12-09",
-  "rel_days": 7,
+  "commit_7d": 10,
+  "commit_90d": 43,
+  "rel_ver": "v1.6.103",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -316,10 +316,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261202",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4759,11 +4759,11 @@
    "Python": 96,
    "HTML": 4
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261223",
   "dim_ts": {
    "commit": "20261221",
    "release": "20261221",
-   "security": "20261123",
+   "security": "20261223",
    "contrib": "20261123",
    "lang": "20261123"
   },

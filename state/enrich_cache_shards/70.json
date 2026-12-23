@@ -802,12 +802,12 @@
   }
  },
  "Nayjest/Gito": {
-  "commit_90d": 17,
-  "commit_7d": 3,
+  "commit_90d": 10,
+  "commit_7d": 0,
   "rel_ver": "v4.5.0",
   "rel_pub": "2026-09-05",
-  "rel_days": 79,
-  "rel_n90": 2,
+  "rel_days": 109,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -821,10 +821,10 @@
    "Inno Setup": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

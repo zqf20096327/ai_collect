@@ -1726,11 +1726,11 @@
   }
  },
  "Tencent-Hunyuan/Hy-Memory": {
-  "commit_7d": 1,
-  "commit_90d": 604,
+  "commit_7d": 4,
+  "commit_90d": 608,
   "rel_ver": "v1.0.8",
   "rel_pub": "2026-11-21",
-  "rel_days": 2,
+  "rel_days": 32,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1746,10 +1746,10 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5241,6 +5241,25 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "Lamport-Robotics/lamport-os": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

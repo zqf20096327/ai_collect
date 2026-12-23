@@ -186,12 +186,12 @@
   }
  },
  "withcatai/node-llama-cpp": {
-  "commit_90d": 23,
-  "commit_7d": 1,
-  "rel_ver": "v3.22.4",
-  "rel_pub": "2026-11-25",
-  "rel_days": 7,
-  "rel_n90": 7,
+  "commit_90d": 26,
+  "commit_7d": 5,
+  "rel_ver": "v3.22.5",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -206,10 +206,10 @@
    "Vue": 1,
    "CMake": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5872,6 +5872,52 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "HMetcalfeW/drydock": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 88,
+   "Shell": 8,
+   "Python": 2,
+   "HCL": 1,
+   "Go Template": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "utsrale/SwaraBumi": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 66,
+   "Python": 33,
+   "CSS": 1,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

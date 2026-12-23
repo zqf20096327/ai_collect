@@ -4836,11 +4836,11 @@
   }
  },
  "WeWorker/WeWorker": {
-  "commit_90d": 426,
+  "commit_90d": 390,
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -4856,10 +4856,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261205",
    "contrib": "20261102",
    "lang": "20261102"
@@ -5563,13 +5563,16 @@
    "Shell": 4,
    "NSIS": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261223"
+  },
+  "commit_90d": 33,
+  "commit_7d": 1
  },
  "JusticeFist/alfatherapp": {
   "rel_ver": "v1.1.1",
@@ -6325,6 +6328,33 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "wjsghk7664/AmpereXceed": {
+  "rel_ver": "v0.7.2",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Cuda": 55,
+   "C++": 44,
+   "Python": 1,
+   "CMake": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

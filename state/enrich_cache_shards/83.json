@@ -1308,12 +1308,12 @@
   }
  },
  "VictorButoi/FleXray": {
-  "commit_7d": 2,
+  "commit_7d": 0,
   "commit_90d": 6,
   "rel_ver": "v1.0.3",
   "rel_pub": "2026-11-22",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_days": 31,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1324,10 +1324,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -3635,9 +3635,9 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
@@ -5711,13 +5711,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261211",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261223"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "sanjoykumarmalik/modern-agentic-ai-patterns": {
   "rel_ver": null,
@@ -5899,6 +5902,70 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "bravekingzhang/text2video": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 80,
+   "JavaScript": 13,
+   "HTML": 6,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "SandeshYaar/zack-style-ai-video": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "ilynt/awesome-turkish-datasets": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 75,
+   "HTML": 25
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

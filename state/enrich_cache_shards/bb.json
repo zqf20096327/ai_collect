@@ -1380,7 +1380,7 @@
  },
  "pleasedodisturb/awesome-llm-token-optimization": {
   "commit_7d": 0,
-  "commit_90d": 10,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1391,9 +1391,9 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
+   "commit": "20261223",
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
@@ -6316,6 +6316,28 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "ViTAE-Transformer/ViTAE-Transformer-Remote-Sensing": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TeX": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

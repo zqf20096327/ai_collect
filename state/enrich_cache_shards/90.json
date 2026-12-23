@@ -5632,5 +5632,32 @@
    "contrib": "20261221",
    "lang": "20261221"
   }
+ },
+ "koven2049/abacat": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 91,
+   "CSS": 4,
+   "Shell": 4,
+   "HTML": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
  }
 }

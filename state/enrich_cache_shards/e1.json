@@ -290,11 +290,11 @@
   }
  },
  "SylphxAI/anymd": {
-  "commit_7d": 1,
-  "commit_90d": 467,
+  "commit_7d": 39,
+  "commit_90d": 451,
   "rel_ver": "v8.5.19",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -319,10 +319,10 @@
    "HTML": 4,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4415,10 +4415,10 @@
   }
  },
  "pardnchiu/Agenvoy": {
-  "commit_90d": 630,
-  "commit_7d": 56,
-  "rel_ver": "v1.3.23",
-  "rel_pub": "2026-11-22",
+  "commit_90d": 542,
+  "commit_7d": 38,
+  "rel_ver": "v1.6.17",
+  "rel_pub": "2026-12-22",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4435,10 +4435,10 @@
    "HTML": 2,
    "Python": 2
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024"

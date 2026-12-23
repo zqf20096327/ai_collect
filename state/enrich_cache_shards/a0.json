@@ -20,8 +20,8 @@
   }
  },
  "elder-plinius/CL4R1T4S": {
-  "commit_7d": 3,
-  "commit_90d": 16,
+  "commit_7d": 1,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -30,10 +30,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -786,8 +786,8 @@
   }
  },
  "changh95/slam_lecture_codes": {
-  "commit_90d": 50,
-  "commit_7d": 0,
+  "commit_90d": 52,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -802,10 +802,10 @@
    "Shell": 4,
    "CMake": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -3174,8 +3174,8 @@
   }
  },
  "daveshap/PostLaborEconomics": {
-  "commit_90d": 11,
-  "commit_7d": 0,
+  "commit_90d": 12,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -3186,10 +3186,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023"
@@ -5390,6 +5390,34 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "waleed-dev-0/UNO-Agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
+ },
+ "haoranyoung09-sys/passguard-web-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

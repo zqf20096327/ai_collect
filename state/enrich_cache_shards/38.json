@@ -4759,11 +4759,11 @@
   }
  },
  "Primordial-Order/Tianshu-harness": {
-  "commit_90d": 721,
-  "commit_7d": 0,
+  "commit_90d": 488,
+  "commit_7d": 24,
   "rel_ver": "v4.1.55-migration-b0eda79cd6ca9f2fc57a",
   "rel_pub": "2026-11-26",
-  "rel_days": 20,
+  "rel_days": 27,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4779,10 +4779,10 @@
    "Vue": 0,
    "C": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
@@ -5334,6 +5334,48 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "HK-hub/AgentSkills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 35,
+   "HTML": 32,
+   "Python": 18,
+   "C#": 7,
+   "MDX": 4
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "matteobertoli194/pmclone": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

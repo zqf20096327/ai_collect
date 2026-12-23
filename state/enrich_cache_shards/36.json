@@ -194,11 +194,11 @@
  },
  "modelscope/modelscope": {
   "commit_7d": 1,
-  "commit_90d": 32,
+  "commit_90d": 23,
   "rel_ver": "v1.40.3",
   "rel_pub": "2026-11-09",
-  "rel_days": 18,
-  "rel_n90": 3,
+  "rel_days": 44,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -213,10 +213,10 @@
    "Shell": 0,
    "Smarty": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -294,11 +294,11 @@
   }
  },
  "54yyyu/zotero-mcp": {
-  "commit_7d": 73,
-  "commit_90d": 1019,
+  "commit_7d": 1,
+  "commit_90d": 947,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-12-09",
-  "rel_days": 5,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -314,10 +314,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -347,11 +347,11 @@
   }
  },
  "acids-ircam/RAVE": {
-  "commit_7d": 0,
-  "commit_90d": 73,
+  "commit_7d": 3,
+  "commit_90d": 77,
   "rel_ver": "v2.3.1",
   "rel_pub": "2023-12-18",
-  "rel_days": 1094,
+  "rel_days": 1101,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -363,10 +363,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5475,6 +5475,47 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "metavert-io/hiddenbench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "Sahil-SS9/local-model-radar": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "JavaScript": 8,
+   "CSS": 6,
+   "HTML": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

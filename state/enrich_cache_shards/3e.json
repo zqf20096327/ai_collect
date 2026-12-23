@@ -162,11 +162,11 @@
   }
  },
  "tech-leads-club/agent-skills": {
-  "commit_90d": 99,
-  "commit_7d": 17,
+  "commit_90d": 91,
+  "commit_7d": 0,
   "rel_ver": "skills-catalog-v0.17.28",
   "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -182,10 +182,10 @@
    "Shell": 2,
    "HTML": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -594,7 +594,7 @@
  },
  "HUST-AI-HYZ/MemoryAgentBench": {
   "commit_90d": 5,
-  "commit_7d": 0,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -608,10 +608,10 @@
    "HTML": 0,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -827,10 +827,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

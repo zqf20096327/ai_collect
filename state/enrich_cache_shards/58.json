@@ -113,12 +113,12 @@
   }
  },
  "meizhong986/WhisperJAV": {
-  "commit_7d": 16,
-  "commit_90d": 1612,
+  "commit_7d": 0,
+  "commit_90d": 1555,
   "rel_ver": "v1.10.4",
   "rel_pub": "2026-12-14",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "rel_days": 9,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -133,10 +133,10 @@
    "Batchfile": 2,
    "HTML": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1322,11 +1322,11 @@
   }
  },
  "Leeroo-AI/kapso": {
-  "commit_7d": 36,
-  "commit_90d": 1294,
-  "rel_ver": "v0.9.4",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_7d": 20,
+  "commit_90d": 1011,
+  "rel_ver": "v0.9.9",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1341,10 +1341,10 @@
    "Dockerfile": 0,
    "PHP": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5836,16 +5836,16 @@
    "CSS": 2,
    "Python": 2
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261208",
+   "release": "20261223",
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208",
-   "commit": "20261210"
+   "commit": "20261223"
   },
-  "commit_90d": 7,
-  "commit_7d": 7
+  "commit_90d": 11,
+  "commit_7d": 0
  },
  "RecordBrakemanThrive/Gpt4all-Desktop-Full-Guide-Setup": {
   "rel_ver": null,

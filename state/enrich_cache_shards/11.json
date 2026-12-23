@@ -4843,13 +4843,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261201",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261223"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "Leehow/AiChatTrpg": {
   "rel_ver": null,

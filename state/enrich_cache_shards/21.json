@@ -4588,11 +4588,11 @@
   }
  },
  "different-ai/openwork": {
-  "commit_90d": 2525,
-  "commit_7d": 194,
-  "rel_ver": "v0.18.81",
-  "rel_pub": "2026-12-15",
-  "rel_days": 1,
+  "commit_90d": 2527,
+  "commit_7d": 148,
+  "rel_ver": "v0.18.83",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4608,10 +4608,10 @@
    "Swift": 2,
    "HCL": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
@@ -5079,6 +5079,110 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "sweetheart-dev/secondphone": {
+  "rel_ver": "v0.4.11",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Java": 49,
+   "Go": 33,
+   "JavaScript": 11,
+   "HTML": 5,
+   "Python": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "Reider85/OryaObservability": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 10,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 95,
+   "Shell": 3,
+   "PowerShell": 1,
+   "PLpgSQL": 1,
+   "HCL": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "sai-foundation/s-code": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-10-19",
+  "sec_ids": [
+   "GHSA-5x58-6823-cr3q(-,high)"
+  ],
+  "contrib_n": 7,
+  "lang": {
+   "Rust": 72,
+   "TypeScript": 10,
+   "Python": 6,
+   "Swift": 5,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "jjjjjjjjnnjnn/open-koma": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "HTML": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

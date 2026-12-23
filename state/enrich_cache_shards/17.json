@@ -341,12 +341,12 @@
   }
  },
  "jegly/Box": {
-  "commit_90d": 129,
+  "commit_90d": 135,
   "commit_7d": 9,
   "rel_ver": "3.5.8",
   "rel_pub": "2026-11-28",
-  "rel_days": 18,
-  "rel_n90": 5,
+  "rel_days": 25,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -361,10 +361,10 @@
    "JavaScript": 1,
    "CMake": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

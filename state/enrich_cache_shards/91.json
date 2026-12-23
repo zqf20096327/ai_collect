@@ -231,8 +231,8 @@
   }
  },
  "sambecker/exif-photo-blog": {
-  "commit_90d": 180,
-  "commit_7d": 11,
+  "commit_90d": 158,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -245,10 +245,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1132,10 +1132,10 @@
    "JavaScript": 1,
    "HTML": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

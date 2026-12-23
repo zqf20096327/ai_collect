@@ -5173,10 +5173,10 @@
   }
  },
  "TalyxTerminal/TalyxTerminal": {
-  "rel_ver": "v0.2.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_ver": "v0.3.90",
+  "rel_pub": "2026-12-19",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5191,9 +5191,9 @@
    "JavaScript": 0,
    "Inno Setup": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123",

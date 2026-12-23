@@ -4340,12 +4340,12 @@
   }
  },
  "shijue-aid/aid-studio": {
-  "commit_90d": 87,
-  "commit_7d": 2,
+  "commit_90d": 68,
+  "commit_7d": 1,
   "rel_ver": "v3.0.4",
   "rel_pub": "2026-12-07",
-  "rel_days": 9,
-  "rel_n90": 12,
+  "rel_days": 16,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4360,10 +4360,10 @@
    "Shell": 3,
    "Go": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261202",
    "contrib": "20261102",
    "lang": "20261102"
@@ -5699,6 +5699,28 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "DevnorsAI/devnors-data-python": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

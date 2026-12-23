@@ -1,7 +1,7 @@
 {
  "MLEveryday/100-Days-Of-ML-Code": {
   "commit_7d": 2,
-  "commit_90d": 24,
+  "commit_90d": 19,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -13,10 +13,10 @@
    "Python": 52,
    "Jupyter Notebook": 48
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1157,7 +1157,7 @@
  "AIPMAndy/dna-memory": {
   "rel_ver": "v3.1.1",
   "rel_pub": "2026-07-22",
-  "rel_days": 119,
+  "rel_days": 154,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1169,9 +1169,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261223",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5650,6 +5650,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Reider85/OryaSecurity": {
+  "rel_ver": "v2026.12.22-3",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "TypeScript": 7,
+   "Shell": 2,
+   "HTML": 1,
+   "Open Policy Agent": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

@@ -286,10 +286,10 @@
   }
  },
  "mohitagw15856/pm-claude-skills": {
-  "commit_7d": 11,
-  "commit_90d": 326,
-  "rel_ver": "v90.0.0",
-  "rel_pub": "2026-12-11",
+  "commit_7d": 8,
+  "commit_90d": 319,
+  "rel_ver": "v91.0.0",
+  "rel_pub": "2026-12-18",
   "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
@@ -306,10 +306,10 @@
    "Shell": 2,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -968,10 +968,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

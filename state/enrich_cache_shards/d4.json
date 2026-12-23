@@ -5060,8 +5060,8 @@
   }
  },
  "aimacode/aima-python": {
-  "commit_90d": 154,
-  "commit_7d": 128,
+  "commit_90d": 179,
+  "commit_7d": 25,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5076,10 +5076,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"

@@ -59,11 +59,11 @@
   }
  },
  "NVIDIA/cosmos": {
-  "commit_7d": 16,
-  "commit_90d": 45,
+  "commit_7d": 9,
+  "commit_90d": 49,
   "rel_ver": "Cosmos3",
   "rel_pub": "2026-06-01",
-  "rel_days": 198,
+  "rel_days": 205,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -79,10 +79,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -275,8 +275,8 @@
   }
  },
  "n2cholas/awesome-jax": {
-  "commit_90d": 12,
-  "commit_7d": 11,
+  "commit_90d": 16,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -285,10 +285,10 @@
   "sec_ids": [],
   "contrib_n": 81,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -339,12 +339,12 @@
   }
  },
  "nachifur/MulimgViewer": {
-  "commit_90d": 75,
-  "commit_7d": 10,
-  "rel_ver": "v4.0.0b1",
-  "rel_pub": "2026-12-04",
-  "rel_days": 12,
-  "rel_n90": 1,
+  "commit_90d": 119,
+  "commit_7d": 44,
+  "rel_ver": "v4.0.0b2",
+  "rel_pub": "2026-12-18",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -357,10 +357,10 @@
    "Nix": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5063,10 +5063,10 @@
   }
  },
  "ankitjha67/JARVIS": {
-  "rel_ver": "v0.8.1",
-  "rel_pub": "2026-11-21",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_ver": "v1.7.3",
+  "rel_pub": "2026-12-16",
+  "rel_days": 7,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5081,9 +5081,9 @@
    "Kotlin": 3,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261122",
+   "release": "20261223",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122",

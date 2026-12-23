@@ -498,10 +498,10 @@
    "TypeScript": 95,
    "JavaScript": 5
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1116,12 +1116,12 @@
   }
  },
  "mage0535/hermes-memory-installer": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v3.5.1",
-  "rel_pub": "2026-06-26",
-  "rel_days": 144,
-  "rel_n90": 0,
+  "commit_90d": 4,
+  "commit_7d": 4,
+  "rel_ver": "v3.7.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1134,10 +1134,10 @@
    "Shell": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5612,6 +5612,36 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Zara-1052/GPTPortal": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": "v1.1.2",
+  "rel_pub": "2024-02-27",
+  "rel_days": 1030,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 85,
+   "CSS": 9,
+   "HTML": 6,
+   "Python": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

@@ -905,11 +905,11 @@
   }
  },
  "lisphilar/covid19-sir": {
-  "commit_90d": 27,
+  "commit_90d": 18,
   "commit_7d": 2,
   "rel_ver": "3.1.2",
   "rel_pub": "2024-08-18",
-  "rel_days": 822,
+  "rel_days": 857,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -923,10 +923,10 @@
    "Python": 24,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4961,6 +4961,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Transilent/Better-Vocaloid-Workflow-Assistant": {
+  "rel_ver": "v4.1.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 82,
+   "QML": 12,
+   "C#": 3,
+   "C": 1,
+   "C++": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

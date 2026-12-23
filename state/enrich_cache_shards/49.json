@@ -284,11 +284,11 @@
   }
  },
  "diffgram/diffgram": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "1.25.3",
   "rel_pub": "2024-10-14",
-  "rel_days": 733,
+  "rel_days": 800,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -304,10 +304,10 @@
    "TypeScript": 6,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4796,11 +4796,11 @@
   }
  },
  "ooboqoo/shiping": {
-  "commit_90d": 137,
-  "commit_7d": 2,
+  "commit_90d": 134,
+  "commit_7d": 1,
   "rel_ver": "v3.7.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4816,10 +4816,10 @@
    "HTML": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261127",
    "contrib": "20261028",
    "lang": "20261028"
@@ -6779,6 +6779,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "abhishek085/open-spark-jev": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 90,
+   "Shell": 5,
+   "Jinja": 3,
+   "HTML": 2,
+   "Makefile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

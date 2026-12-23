@@ -1003,11 +1003,11 @@
   }
  },
  "QwenLM/qwen-code-examples": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 1,
   "rel_ver": "v0.1",
   "rel_pub": "2026-01-31",
-  "rel_days": 260,
+  "rel_days": 326,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1023,10 +1023,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5444,13 +5444,16 @@
    "TypeScript": 3,
    "HTML": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261223"
+  },
+  "commit_90d": 29,
+  "commit_7d": 1
  },
  "paipaiio/flotilla-mcp": {
   "rel_ver": null,
@@ -5560,6 +5563,33 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "The-Bazzar/SubFlow-Parakeet": {
+  "rel_ver": "v4.0.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "TypeScript": 18,
+   "PowerShell": 1,
+   "Rust": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

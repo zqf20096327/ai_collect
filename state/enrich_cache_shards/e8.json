@@ -1179,12 +1179,12 @@
   }
  },
  "jihadkhawaja/Egroo": {
-  "commit_90d": 0,
+  "commit_90d": 2,
   "commit_7d": 0,
-  "rel_ver": "0.2.8",
-  "rel_pub": "2026-03-15",
-  "rel_days": 253,
-  "rel_n90": 0,
+  "rel_ver": "0.3.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 11,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1198,10 +1198,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1349,8 +1349,8 @@
   }
  },
  "omroy07/AgriTech": {
-  "commit_90d": 50,
-  "commit_7d": 0,
+  "commit_90d": 20,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1365,10 +1365,10 @@
    "JavaScript": 5,
    "CSS": 4
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5908,12 +5908,12 @@
   }
  },
  "lymvista/DeskDive": {
-  "commit_90d": 25,
-  "commit_7d": 25,
-  "rel_ver": "v0.2.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 0,
-  "rel_n90": 3,
+  "commit_90d": 109,
+  "commit_7d": 90,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5928,10 +5928,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
@@ -5992,13 +5992,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261219",
    "security": "20261219",
    "contrib": "20261219",
-   "lang": "20261219"
-  }
+   "lang": "20261219",
+   "commit": "20261223"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "zum1nok41513-dotcom/korean-feynman-tutor-skill": {
   "rel_ver": "v1.0.0",

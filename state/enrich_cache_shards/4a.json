@@ -227,10 +227,10 @@
  },
  "google-deepmind/android_env": {
   "commit_7d": 3,
-  "commit_90d": 31,
+  "commit_90d": 34,
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-06-30",
-  "rel_days": 169,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -243,10 +243,10 @@
    "Python": 94,
    "Starlark": 6
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5372,6 +5372,31 @@
    "security": "20261219",
    "contrib": "20261219",
    "lang": "20261219"
+  }
+ },
+ "youpi0214/local-llm-lab": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 93,
+   "JavaScript": 4,
+   "TypeScript": 3
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

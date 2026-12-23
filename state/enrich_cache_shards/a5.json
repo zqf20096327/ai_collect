@@ -86,8 +86,8 @@
   }
  },
  "ginobefun/BestBlogs": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -101,10 +101,10 @@
    "JavaScript": 7,
    "Shell": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2234,8 +2234,8 @@
   }
  },
  "Jesseovo/last30days-skill-cn": {
-  "commit_90d": 40,
-  "commit_7d": 0,
+  "commit_90d": 42,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2249,10 +2249,10 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
@@ -5762,6 +5762,110 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "zejazefugob456-ctrl/lingyu": {
+  "rel_ver": "v3.77.2",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 91,
+   "CSS": 3,
+   "Python": 2,
+   "HTML": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "vntrevx/Cataly": {
+  "rel_ver": "v0.2.32",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 21,
+  "lang": {
+   "Rust": 96,
+   "TypeScript": 2,
+   "Shell": 1,
+   "PowerShell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "utkarsh623/AI-Powered-Assistant-for-On-Premises-and-Cloud-Infrastructure": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 52,
+   "TypeScript": 47,
+   "PLpgSQL": 1,
+   "HTML": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "A1ixiya/AI3D-Studio": {
+  "rel_ver": "v1.1.3",
+  "rel_pub": "2026-12-20",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 87,
+   "Tcl": 7,
+   "C": 4,
+   "HTML": 1,
+   "GSC": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

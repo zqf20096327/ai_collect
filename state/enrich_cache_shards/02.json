@@ -1025,11 +1025,11 @@
   }
  },
  "sixtysevenlf/dsh-blender-plugin": {
-  "commit_90d": 862,
-  "commit_7d": 2,
-  "rel_ver": "v3.1.0-alpha.1",
-  "rel_pub": "2026-11-08",
-  "rel_days": 38,
+  "commit_90d": 1013,
+  "commit_7d": 72,
+  "rel_ver": "v3.1.0-alpha.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -1044,10 +1044,10 @@
    "TypeScript": 4,
    "Shell": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"

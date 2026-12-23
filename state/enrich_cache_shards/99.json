@@ -470,12 +470,12 @@
   }
  },
  "kdsz001/OpenWiki": {
-  "commit_7d": 5,
-  "commit_90d": 35,
+  "commit_7d": 0,
+  "commit_90d": 14,
   "rel_ver": "v0.3.30",
   "rel_pub": "2026-11-20",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "rel_days": 33,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -490,10 +490,10 @@
    "CSS": 1,
    "Python": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4983,10 +4983,10 @@
   }
  },
  "benjiyaya/ComfyUI-ReaVideoBreakdown": {
-  "rel_ver": "v0.1.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 29,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4997,9 +4997,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123",
@@ -5612,6 +5612,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "jquatier/squinch": {
+  "rel_ver": "v0.27.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 8,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 91,
+   "HTML": 5,
+   "CSS": 2,
+   "JavaScript": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

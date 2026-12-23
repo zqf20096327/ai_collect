@@ -73,11 +73,11 @@
   }
  },
  "LaurentMazare/tch-rs": {
-  "commit_90d": 14,
-  "commit_7d": 9,
+  "commit_90d": 12,
+  "commit_7d": 3,
   "rel_ver": "mw",
   "rel_pub": "2022-04-02",
-  "rel_days": 1684,
+  "rel_days": 1726,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -93,10 +93,10 @@
    "OCaml": 1,
    "Python": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3043,9 +3043,9 @@
   }
  },
  "sunerpy/voltip": {
-  "rel_ver": "v0.3.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 13,
+  "rel_ver": "v0.3.3",
+  "rel_pub": "2026-12-03",
+  "rel_days": 20,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3061,9 +3061,9 @@
    "Shell": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",

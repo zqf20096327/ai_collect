@@ -332,11 +332,11 @@
   }
  },
  "i365dev/free4chat": {
-  "commit_7d": 8,
-  "commit_90d": 306,
+  "commit_7d": 11,
+  "commit_90d": 241,
   "rel_ver": "agent-v0.5.62",
   "rel_pub": "2026-10-21",
-  "rel_days": 56,
+  "rel_days": 63,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -352,10 +352,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5656,6 +5656,88 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "yushu-ing/MacOverseas": {
+  "commit_90d": 92,
+  "commit_7d": 92,
+  "rel_ver": "v1.3.4",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Swift": 92,
+   "Python": 7,
+   "Shell": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "onelpawarai-X/ZYRAXON-AI": {
+  "rel_ver": "v20.7.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 50,
+   "Python": 37,
+   "JavaScript": 6,
+   "MDX": 4,
+   "CSS": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "779235394/anchor": {
+  "rel_ver": "v1.8.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 71,
+   "Rust": 25,
+   "CSS": 3,
+   "Swift": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

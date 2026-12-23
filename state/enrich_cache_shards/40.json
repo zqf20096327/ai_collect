@@ -140,11 +140,11 @@
   }
  },
  "nextlevelbuilder/goclaw": {
-  "commit_7d": 42,
-  "commit_90d": 158,
-  "rel_ver": "v3.15.0-beta.326",
-  "rel_pub": "2026-12-15",
-  "rel_days": 1,
+  "commit_7d": 32,
+  "commit_90d": 183,
+  "rel_ver": "v3.15.0-beta.357",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -160,10 +160,10 @@
    "HTML": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5691,6 +5691,23 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "tfatykhov/awesome-agent-memory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 27,
+  "lang": {},
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

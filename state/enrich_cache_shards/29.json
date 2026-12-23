@@ -252,11 +252,11 @@
   }
  },
  "youssofal/MTPLX": {
-  "commit_90d": 2479,
-  "commit_7d": 183,
-  "rel_ver": "v3.0.1",
-  "rel_pub": "2026-12-11",
-  "rel_days": 2,
+  "commit_90d": 2455,
+  "commit_7d": 0,
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 9,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5572,6 +5572,52 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "bitbytelabio/noruma": {
+  "rel_ver": "v2.4.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 7,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 88,
+   "C": 12,
+   "Python": 0,
+   "C++": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "e-fiuza/llm-tone": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

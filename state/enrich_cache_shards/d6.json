@@ -5702,5 +5702,35 @@
    "contrib": "20261221",
    "lang": "20261221"
   }
+ },
+ "Plaer1/open-clank": {
+  "commit_90d": 578,
+  "commit_7d": 2,
+  "rel_ver": "v1.4.20-beta.4.20",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 294,
+  "lang": {
+   "TypeScript": 33,
+   "Python": 33,
+   "JavaScript": 15,
+   "Rust": 10,
+   "MDX": 6
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
  }
 }

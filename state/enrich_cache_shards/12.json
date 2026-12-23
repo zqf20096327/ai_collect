@@ -288,11 +288,11 @@
   }
  },
  "zcaceres/markdownify-mcp": {
-  "commit_7d": 57,
-  "commit_90d": 87,
+  "commit_7d": 2,
+  "commit_90d": 89,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 7,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -316,10 +316,10 @@
    "JavaScript": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1198,7 +1198,7 @@
   }
  },
  "chrisryugj/korean-dart-mcp": {
-  "commit_7d": 0,
+  "commit_7d": 6,
   "commit_90d": 20,
   "rel_ver": null,
   "rel_none": true,
@@ -1211,10 +1211,10 @@
    "TypeScript": 76,
    "JavaScript": 24
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

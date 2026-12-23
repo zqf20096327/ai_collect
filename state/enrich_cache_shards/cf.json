@@ -4276,12 +4276,12 @@
   }
  },
  "llm4s/llm4s": {
-  "commit_90d": 1003,
-  "commit_7d": 104,
-  "rel_ver": "v0.6.0",
-  "rel_pub": "2026-11-21",
-  "rel_days": 2,
-  "rel_n90": 5,
+  "commit_90d": 1609,
+  "commit_7d": 118,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 9,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4296,10 +4296,10 @@
    "Kotlin": 1,
    "Python": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024"
@@ -5344,10 +5344,10 @@
   "commit_7d": 11
  },
  "codewiththiha/mareader": {
-  "rel_ver": "v0.0.7",
-  "rel_pub": "2026-11-17",
+  "rel_ver": "v0.0.8",
+  "rel_pub": "2026-12-17",
   "rel_days": 6,
-  "rel_n90": 7,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5362,9 +5362,9 @@
    "WGSL": 0,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123",
@@ -6167,6 +6167,30 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "fex-leocadio/datastack": {
+  "rel_ver": "v0.0.8",
+  "rel_pub": "2026-12-19",
+  "rel_days": 4,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 90,
+   "Shell": 10
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

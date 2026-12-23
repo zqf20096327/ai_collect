@@ -1159,8 +1159,8 @@
   }
  },
  "oujingzhou/ai-coding-for-beginners": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1169,10 +1169,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5598,11 +5598,11 @@
   }
  },
  "chaitin/MonkeyAI": {
-  "commit_90d": 509,
-  "commit_7d": 15,
+  "commit_90d": 486,
+  "commit_7d": 18,
   "rel_ver": "v26072801",
   "rel_pub": "2026-07-28",
-  "rel_days": 141,
+  "rel_days": 148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5618,10 +5618,10 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
@@ -6154,6 +6154,23 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "pawsdaniyal488-oss/coregold-usdt-vcc-chatgpt-claude-gemini-dec-2026-payment-comparison": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

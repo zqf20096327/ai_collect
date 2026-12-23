@@ -5259,16 +5259,16 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261214",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114",
-   "commit": "20261123"
+   "commit": "20261223"
   },
-  "commit_90d": 17,
-  "commit_7d": 9
+  "commit_90d": 52,
+  "commit_7d": 10
  },
  "Igniaemage/Deadline-resp-Tracker-AI": {
   "rel_ver": null,

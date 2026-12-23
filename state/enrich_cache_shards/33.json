@@ -348,11 +348,11 @@
   }
  },
  "huggingface/AnyLanguageModel": {
-  "commit_7d": 2,
-  "commit_90d": 158,
-  "rel_ver": "1.5.1",
-  "rel_pub": "2026-12-15",
-  "rel_days": 1,
+  "commit_7d": 12,
+  "commit_90d": 166,
+  "rel_ver": "1.5.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -364,10 +364,10 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261218",
    "contrib": "20261017",
    "lang": "20261017"
@@ -501,7 +501,7 @@
  },
  "Gitruck/cli": {
   "commit_7d": 0,
-  "commit_90d": 606,
+  "commit_90d": 672,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -515,10 +515,10 @@
    "HTML": 2,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1359,13 +1359,13 @@
  },
  "DTDucas/chm-converter": {
   "commit_7d": 0,
-  "commit_90d": 8,
-  "rel_ver": "1.0.0.1",
+  "commit_90d": 0,
+  "rel_ver": null,
   "rel_pub": "2025-07-29",
   "rel_days": 446,
   "rel_n90": 0,
   "rel_pre": false,
-  "rel_none": false,
+  "rel_none": true,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1374,10 +1374,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5994,6 +5994,104 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "quanliew28/baremetal.llm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 88,
+   "Shell": 5,
+   "Python": 3,
+   "Kotlin": 3,
+   "Java": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "nbeitelman1/ratear": {
+  "rel_ver": "v7.2",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "catanet/orchalyst": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "zkloss/CDTV": {
+  "rel_ver": "v2026.11.19",
+  "rel_pub": "2026-11-19",
+  "rel_days": 34,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 33,
+   "Python": 27,
+   "Vue": 22,
+   "JavaScript": 12,
+   "HTML": 3
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

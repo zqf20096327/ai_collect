@@ -199,10 +199,10 @@
  },
  "cookiy-ai/user-research-skill": {
   "commit_7d": 1,
-  "commit_90d": 3,
+  "commit_90d": 4,
   "rel_ver": "latest",
   "rel_pub": "2026-04-16",
-  "rel_days": 240,
+  "rel_days": 251,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -212,10 +212,10 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -3420,9 +3420,9 @@
   }
  },
  "eee1723/dsh-houdini": {
-  "rel_ver": "v0.1.13",
-  "rel_pub": "2026-11-19",
-  "rel_days": 4,
+  "rel_ver": "v0.2.2",
+  "rel_pub": "2026-12-18",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3438,9 +3438,9 @@
    "PowerShell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
@@ -4712,11 +4712,11 @@
   }
  },
  "GetStream/Agents": {
-  "commit_90d": 2644,
-  "commit_7d": 164,
+  "commit_90d": 2707,
+  "commit_7d": 126,
   "rel_ver": "sdk-react-native-v0.9.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4732,10 +4732,10 @@
    "PHP": 3,
    "Rust": 3
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261218",
    "contrib": "20261118",
    "lang": "20261118"
@@ -4901,8 +4901,8 @@
   }
  },
  "yungSNAT/reformed-agent": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.25.3",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4915,16 +4915,20 @@
    "Shell": 1,
    "BibTeX Style": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261223",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124",
-   "commit": "20261205"
+   "commit": "20261223"
   },
-  "commit_90d": 965,
-  "commit_7d": 436
+  "commit_90d": 1668,
+  "commit_7d": 362,
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "ycui980429-hue/CodeShell": {
   "rel_ver": "v1.76.3",
@@ -5491,6 +5495,25 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "SandeshYaar/town-story-engine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

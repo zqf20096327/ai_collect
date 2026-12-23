@@ -1396,7 +1396,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 23,
+  "rel_days": 58,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1412,10 +1412,10 @@
    "Dockerfile": 1,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4860,11 +4860,11 @@
   }
  },
  "Neywa-Labs/mlx-audio": {
-  "commit_90d": 789,
-  "commit_7d": 101,
-  "rel_ver": "v0.6.12",
-  "rel_pub": "2026-12-15",
-  "rel_days": 1,
+  "commit_90d": 874,
+  "commit_7d": 103,
+  "rel_ver": "v0.6.13",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4879,10 +4879,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261204",
    "contrib": "20261104",
    "lang": "20261104"
@@ -6011,13 +6011,16 @@
    "C": 2,
    "Python": 2
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261213",
    "security": "20261213",
    "contrib": "20261213",
-   "lang": "20261213"
-  }
+   "lang": "20261213",
+   "commit": "20261223"
+  },
+  "commit_90d": 26,
+  "commit_7d": 4
  },
  "KITEG21/holly-manager": {
   "rel_ver": null,
@@ -6259,6 +6262,26 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "XHToken/community": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Makefile": 75,
+   "Go": 25
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

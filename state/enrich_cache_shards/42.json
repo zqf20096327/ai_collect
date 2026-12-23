@@ -5403,11 +5403,11 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261223",
   "dim_ts": {
    "commit": "20261221",
    "release": "20261221",
-   "security": "20261123",
+   "security": "20261223",
    "contrib": "20261123",
    "lang": "20261123"
   }

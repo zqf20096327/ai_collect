@@ -1049,8 +1049,8 @@
   }
  },
  "jtlicardo/bpmn-assistant": {
-  "commit_7d": 2,
-  "commit_90d": 11,
+  "commit_7d": 1,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1065,10 +1065,10 @@
    "JavaScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -109,11 +109,11 @@
   }
  },
  "mozilla-ai/llamafile": {
-  "commit_7d": 8,
-  "commit_90d": 25,
+  "commit_7d": 4,
+  "commit_90d": 29,
   "rel_ver": "0.10.7",
   "rel_pub": "2026-12-04",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Makefile": 7,
    "Shell": 5
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -686,12 +686,12 @@
   }
  },
  "sebattfg/ZeroScript-Free": {
-  "commit_90d": 2,
+  "commit_90d": 0,
   "commit_7d": 0,
-  "rel_ver": "v1.7.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_ver": "v1.9.6",
+  "rel_pub": "2026-12-17",
+  "rel_days": 6,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -706,10 +706,10 @@
    "Batchfile": 1,
    "Shell": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -3319,9 +3319,9 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261201",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
@@ -5331,6 +5331,26 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "YeyingLab/RaindropClarity": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

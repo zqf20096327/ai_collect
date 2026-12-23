@@ -3898,11 +3898,11 @@
    "Shell": 2,
    "Inno Setup": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261223",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261123",
+   "security": "20261223",
    "contrib": "20261024",
    "lang": "20261024"
   }
@@ -5165,6 +5165,84 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "open-mmlab/mmpose": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": "v1.3.2",
+  "rel_pub": "2024-07-12",
+  "rel_days": 894,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 114,
+  "lang": {
+   "Python": 99,
+   "C++": 1,
+   "Jupyter Notebook": 0,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "SandeshYaar/antigravity-animated-shorts": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 71,
+   "Python": 29,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "Ljhhhhhh/ai-inbox": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 33,
+   "Swift": 32,
+   "Kotlin": 27,
+   "HTML": 7,
+   "Shell": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

@@ -104,11 +104,11 @@
   }
  },
  "Nasiko-Labs/nasiko": {
-  "commit_7d": 271,
-  "commit_90d": 3202,
+  "commit_7d": 159,
+  "commit_90d": 3622,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-02-12",
-  "rel_days": 301,
+  "rel_days": 314,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -124,10 +124,10 @@
    "Go": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -186,8 +186,8 @@
   }
  },
  "openai/openai-cs-agents-demo": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 17,
+  "commit_90d": 17,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -201,11 +201,11 @@
    "CSS": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
-   "security": "20261115",
+   "commit": "20261223",
+   "release": "20261223",
+   "security": "20261223",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -630,10 +630,10 @@
   }
  },
  "ningbainb/deepseek-harness-desktop": {
-  "commit_7d": 48,
-  "commit_90d": 1057,
-  "rel_ver": "desktop-v8.0.0",
-  "rel_pub": "2026-12-15",
+  "commit_7d": 17,
+  "commit_90d": 1047,
+  "rel_ver": "desktop-v8.0.2",
+  "rel_pub": "2026-12-22",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -650,10 +650,10 @@
    "HTML": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261218",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5723,6 +5723,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "townsendmerino/ken": {
+  "rel_ver": "v1.20.1",
+  "rel_pub": "2026-11-26",
+  "rel_days": 27,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Go": 96,
+   "Python": 4,
+   "Shell": 1,
+   "Makefile": 0,
+   "PLpgSQL": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

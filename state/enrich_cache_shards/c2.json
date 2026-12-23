@@ -95,11 +95,11 @@
   }
  },
  "skorch-dev/skorch": {
-  "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_90d": 3,
+  "commit_7d": 0,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-05-14",
-  "rel_days": 183,
+  "rel_days": 223,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -114,10 +114,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -711,11 +711,11 @@
   }
  },
  "abcwyc/pi-agent-desktop": {
-  "commit_90d": 1305,
-  "commit_7d": 67,
-  "rel_ver": "v0.9.4",
-  "rel_pub": "2026-12-13",
-  "rel_days": 3,
+  "commit_90d": 1282,
+  "commit_7d": 58,
+  "rel_ver": "v0.9.6",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -731,10 +731,10 @@
    "Rust": 1,
    "HTML": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261221",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5365,9 +5365,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "release": "20261123",
+   "release": "20261223",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123",

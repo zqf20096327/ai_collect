@@ -5794,5 +5794,31 @@
    "contrib": "20261222",
    "lang": "20261222"
   }
+ },
+ "tiredsapps/tireds-ai-monitor": {
+  "rel_ver": "v1.5.1-beta",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "C#": 98,
+   "Python": 1,
+   "PowerShell": 1,
+   "Inno Setup": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
  }
 }

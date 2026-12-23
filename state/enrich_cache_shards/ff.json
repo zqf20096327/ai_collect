@@ -267,12 +267,12 @@
   }
  },
  "xororz/local-dream": {
-  "commit_90d": 46,
-  "commit_7d": 2,
-  "rel_ver": "v3.0.0-alpha.8",
-  "rel_pub": "2026-11-22",
-  "rel_days": 24,
-  "rel_n90": 8,
+  "commit_90d": 37,
+  "commit_7d": 1,
+  "rel_ver": "v3.0.0-alpha.9",
+  "rel_pub": "2026-12-19",
+  "rel_days": 4,
+  "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -287,10 +287,10 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -382,7 +382,7 @@
  },
  "openai/mle-bench": {
   "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -396,10 +396,10 @@
    "Dockerfile": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6249,6 +6249,23 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "jaronhonda387-design/coregold-usdt-vcc-openai-codex-16x-one-card-vs-multiple-cards": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

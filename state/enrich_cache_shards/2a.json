@@ -298,11 +298,11 @@
   }
  },
  "python-adaptive/adaptive": {
-  "commit_7d": 7,
+  "commit_7d": 0,
   "commit_90d": 22,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-12-08",
-  "rel_days": 4,
+  "rel_days": 15,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -315,10 +315,10 @@
    "Python": 90,
    "Jupyter Notebook": 10
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5893,6 +5893,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "WanX609/PhotoMind": {
+  "rel_ver": "v0.20.1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 2,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 64,
+   "JavaScript": 17,
+   "C#": 9,
+   "Rust": 4,
+   "CSS": 3
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

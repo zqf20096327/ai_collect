@@ -371,11 +371,11 @@
   }
  },
  "pavlin-policar/openTSNE": {
-  "commit_7d": 28,
-  "commit_90d": 123,
+  "commit_7d": 39,
+  "commit_90d": 162,
   "rel_ver": "v1.0.2",
   "rel_pub": "2024-08-13",
-  "rel_days": 855,
+  "rel_days": 862,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -391,10 +391,10 @@
    "C++": 9,
    "TeX": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -487,11 +487,11 @@
   }
  },
  "FuJacob/cotabby": {
-  "commit_7d": 18,
-  "commit_90d": 112,
+  "commit_7d": 0,
+  "commit_90d": 109,
   "rel_ver": "v0.7.0-beta",
   "rel_pub": "2026-11-23",
-  "rel_days": 21,
+  "rel_days": 30,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -505,10 +505,10 @@
    "Python": 5,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5620,8 +5620,8 @@
   }
  },
  "aimacode/aima-java": {
-  "commit_90d": 264,
-  "commit_7d": 263,
+  "commit_90d": 269,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_pub": "2016-12-18",
   "rel_days": 3634,
@@ -5638,10 +5638,10 @@
    "Jupyter Notebook": 14,
    "Python": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
@@ -6128,6 +6128,56 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "serefkaynak/AITokenBar": {
+  "rel_ver": "v1.34",
+  "rel_pub": "2026-12-22",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Swift": 65,
+   "Rust": 29,
+   "TypeScript": 4,
+   "CSS": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
+  }
+ },
+ "voidless-03/one-for-all": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 87,
+   "TypeScript": 9,
+   "HTML": 2,
+   "Shell": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

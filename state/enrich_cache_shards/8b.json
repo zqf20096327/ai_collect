@@ -4595,11 +4595,11 @@
   }
  },
  "materialsproject/matbench": {
-  "commit_90d": 113,
-  "commit_7d": 14,
+  "commit_90d": 147,
+  "commit_7d": 4,
   "rel_ver": "v0.6",
   "rel_pub": "2022-07-27",
-  "rel_days": 1580,
+  "rel_days": 1610,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4613,10 +4613,10 @@
    "Jupyter Notebook": 48,
    "Shell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024"

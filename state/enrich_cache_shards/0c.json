@@ -30,8 +30,8 @@
   }
  },
  "anthropics/claude-code-security-review": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -44,10 +44,10 @@
    "TypeScript": 7,
    "JavaScript": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261223",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5227,13 +5227,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261129",
+  "enriched_at": "20261223",
   "dim_ts": {
    "release": "20261129",
    "security": "20261129",
    "contrib": "20261129",
-   "lang": "20261129"
-  }
+   "lang": "20261129",
+   "commit": "20261223"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "askads/mcp-yandex-metrica": {
   "rel_ver": "v1.5.6",
